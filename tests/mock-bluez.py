@@ -123,7 +123,8 @@ def method(connection, sender, path, interface, name, args, invocation):
                 return
             paired = True
             invocation.return_value(None)
-            changed("org.bluez.Device1")
+            # Deliver the property update independently of the method reply.
+            GLib.timeout_add(200, lambda: (changed("org.bluez.Device1"), GLib.SOURCE_REMOVE)[1])
         if not agent:
             invocation.return_dbus_error("org.bluez.Error.NotReady", "No agent")
             return

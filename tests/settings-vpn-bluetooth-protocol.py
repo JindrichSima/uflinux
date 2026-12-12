@@ -57,9 +57,11 @@ with concurrent.futures.ThreadPoolExecutor() as pool:
     call({'action': 'bluetooth-reply', 'id': prompt['id'], 'answer': ''})
     pairing.result()
 assert not state()['bluetooth']['discovering']
+# Pair returning and the Settings snapshot publishing Paired are separate events.
+wait(lambda s: any(d['path'] == device and d['paired'] for d in s['bluetooth']['devices']),
+     'The fixture device did not pair')
 call({'action': 'bluetooth-rename', 'device': device, 'alias': 'My Headset'})
 wait(lambda s: device_view(s)['alias'] == 'My Headset', 'Rename failed')
-wait(lambda s: device_view(s)['paired'], 'The fixture device did not pair')
 call({'action': 'bluetooth-trust', 'device': device, 'enabled': True})
 wait(lambda s: device_view(s)['trusted'], 'The fixture device did not trust')
 assert not device_view(state())['module']
