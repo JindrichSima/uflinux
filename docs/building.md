@@ -77,11 +77,11 @@ After each compile the Cargo and compiler caches are made world-readable: abuild
 leaves them owned by uid 1000 with mode 640, and the host user that archives or
 restores a cache directory cannot read those files otherwise.
 
-GitHub compiles eight independent origins per architecture: `connman`,
+GitHub compiles seven independent origins per architecture: `connman`,
 `gpu-screen-recorder`, `musl`, `simp1e-cursors`, `uflinux`,
 `uflinux-regreet` and `uflinux-settings`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
-architecture alone. PR/main builds schedule nine compile jobs (x86_64 only).
+architecture alone. PR/main builds schedule eight compile jobs (x86_64 only).
 A release tag or a full-matrix manual run schedules one job per architecture and
 origin, with at most eight compile jobs running together.
 Each origin has its own VM, development signing key, timeout and cache. Heavy Rust
@@ -99,7 +99,7 @@ sudo --preserve-env=APK_REPOSITORY_URL python3 scripts/reproducibility.py \
   --arch x86_64 --version 0.1.0 --package uflinux-settings
 ```
 
-Repeat independently for the other origins, nine on x86_64 and eight elsewhere.
+Repeat independently for the other origins. There are eight in total on x86_64 and seven elsewhere.
 `--package` automatically uses
 `.state/ORIGIN` and `.cache/build/ORIGIN`, writing below
 `out/package-shards/ARCH/ORIGIN`. Explicit work/cache directory overrides must
@@ -179,12 +179,13 @@ compiling, and skips the compiler cache, the musl profiling tools, the compile a
 the clean-rebuild steps when the fetch produced a complete shard. Every job still
 uploads a shard, so image assembly is unaffected.
 
-Forty-seven custom APKs are built on the non-x86_64 architectures, and fifty-two
+Forty-one custom APKs are built on the non-x86_64 architectures, and forty-six
 on x86_64: patched ConnMan (runtime/OpenRC/dev/docs/debug, seven),
 ReGreet (one), the simp1e cursor theme (two: the
 Simp1e scheme and the Adwaita-dark variant), patched gpu-screen-recorder (runtime/dev/docs/debug, four), the Settings
-origin (nine: GUI, desktop shell, screencapture tool, installer UI, daemon/CLI, system
-helper, OpenRC, documentation and debug symbols) and the distribution packages (eleven).
+origin (eleven: GUI, desktop shell, capture tool, graphical installer, text installer,
+installer backend, daemon/CLI, system helper, OpenRC, documentation and debug symbols)
+and the distribution packages (eleven).
 The x86_64 extra is the NVIDIA driver origin (five: meta, libraries, utilities,
 firmware and OpenCL), which is published but not on the ISO, so it reaches an
 installed system through the Settings app rather than the image.
@@ -388,8 +389,10 @@ on physical disks where the scheduler is available and raises read-ahead on
 rotating media.
 
 Local sysctl overrides go in a later drop-in in `/etc/sysctl.d` or in
-`/etc/sysctl.conf`. A file of the same name in `/etc/udev/rules.d` overrides
-the vendor udev rule.
+`/etc/sysctl.conf`. TLP applies its active profile's `MAX_LOST_WORK_SECS` to
+`vm.dirty_writeback_centisecs` and `vm.dirty_expire_centisecs` after OpenRC's
+sysctl service. Configure those timers through TLP. A file of the same name in
+`/etc/udev/rules.d` overrides the vendor udev rule.
 
 ### UFLinux musl
 

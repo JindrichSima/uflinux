@@ -9,7 +9,7 @@ backend with application-local CSS, so the process that stays up for a whole ses
 links no Adwaita; the split is by crate, because a cargo feature cannot keep a
 dependency out of a library another crate in the same build already pulls in.
 Neither interface depends on GNOME Settings or GNOME Settings Daemon. Super+I
-opens the thirteen-page window. The split sidebar collapses at narrow widths.
+opens the Settings window. The split sidebar collapses at narrow widths.
 Use Back to return from a detail page or reveal the sidebar.
 
 Press **Ctrl+F** to search pages and individual settings. Type a setting or

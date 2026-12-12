@@ -2,13 +2,42 @@
 # GPL-3.0-only. Optional graphical boot decoration must never block startup.
 set -u
 state=/run/uflinux-splash
+process_identity() {
+	case "$1" in ''|*[!0-9]*|0|1) return 1 ;; esac
+	IFS= read -r stat < "/proc/$1/stat" || return 1
+	# Field 22 is the process start time. Strip the PID and parenthesized comm
+	# first, then split the remaining fields, which contain no glob characters.
+	# shellcheck disable=SC2086
+	set -- "$1" ${stat##*) }
+	[ "$#" -ge 21 ] || return 1
+	printf '%s %s\n' "$1" "${21}"
+}
+wait_for_exit() {
+	for _ in $(seq 1 10); do
+		[ "$(process_identity "$1" 2>/dev/null)" = "$2" ] || return 0
+		sleep 0.1
+	done
+	[ "$(process_identity "$1" 2>/dev/null)" != "$2" ]
+}
 stop_splash() {
 	[ -e "$state/started" ] || return 0
+	identity=$(cat "$state/process" 2>/dev/null) || identity=
+	pid=${identity%% *}
 	timeout 2 plymouth quit "$@" >/dev/null 2>&1 || :
-	# Restrict cleanup to this daemon's executable and private, root-owned pidfile.
-	start-stop-daemon --stop --quiet --exec /usr/sbin/plymouthd \
-		--pidfile "$state/pid" --retry TERM/1/KILL/1 >/dev/null 2>&1 || :
-	rm -f "$state/started" "$state/pid"
+	# The quit reply can precede process exit, and switch_root removes the
+	# initramfs executable. Use the launch identity even if Plymouth unlinks its pidfile.
+	if [ -n "$identity" ]; then
+		for signal in TERM KILL; do
+			wait_for_exit "$pid" "$identity" && break
+			[ "$(process_identity "$pid" 2>/dev/null)" = "$identity" ] || break
+			kill "-$signal" "$pid" 2>/dev/null || :
+		done
+		if ! wait_for_exit "$pid" "$identity"; then
+			logger -t uflinux-bootsplash "Plymouth process $pid did not exit"
+			return 0
+		fi
+	fi
+	rm -f "$state/started" "$state/pid" "$state/process"
 	printf '%s\n' stopped > "$state/completed"
 }
 case "${1:-}" in
@@ -34,9 +63,14 @@ case "${1:-}" in
 		if [ -f "$state/initramfs-ready" ] && [ ! -d /run/udev/data ]; then
 			set -- "--kernel-command-line=$(cat /proc/cmdline) plymouth.ignore-udev plymouth.use-legacy-input"
 		fi
-		if ! timeout 4 plymouthd "$@" --mode=boot --tty=/dev/tty1 --no-boot-log \
+		timeout 4 plymouthd "$@" --mode=boot --tty=/dev/tty1 --no-boot-log \
 			--ignore-serial-consoles --graphical-boot --pid-file="$state/pid" \
-			>"$state/daemon.log" 2>&1 || ! timeout 2 plymouth show-splash >>"$state/daemon.log" 2>&1; then
+			>"$state/daemon.log" 2>&1
+		status=$?
+		if IFS= read -r pid 2>/dev/null < "$state/pid"; then
+			process_identity "$pid" 2>/dev/null > "$state/process" || :
+		fi
+		if [ "$status" -ne 0 ] || ! timeout 2 plymouth show-splash >>"$state/daemon.log" 2>&1; then
 			stop_splash
 			logger -t uflinux-bootsplash 'Splash unavailable; continuing normal boot (see /run/uflinux-splash/daemon.log)'
 		else

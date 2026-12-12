@@ -58,8 +58,9 @@ it and retain normal boot output. No artificial delay is added to normal boot.
 
 Daemon startup and client calls are bounded. Renderer failure continues boot and
 records a short message; details are in `/run/uflinux-splash/daemon.log`. Runtime
-state is private to root. Cleanup matches the daemon executable and its private
-pidfile. No Plymouth daemon is intended to remain after the display handoff.
+state is private to root. Cleanup records the daemon's PID and process start
+time at launch and waits for that process to exit before marking the handoff
+complete, including when Plymouth was started in the initramfs.
 
 ## Validation
 

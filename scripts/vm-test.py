@@ -387,12 +387,34 @@ def guided_install_smoke(args, state, log, filesystem, method):
               admin=False)
 
 
+SPLASH_HANDOFF = """
+state=/run/uflinux-splash
+if [ ! -f "$state/completed" ] || [ ! -f "$state/shown" ] || pgrep -l -x plymouthd; then
+    echo 'Expected a shown and completed splash with no Plymouth daemon remaining'
+    ls -la "$state" || :
+    cat "$state/daemon.log" || :
+    ps -o pid,ppid,stat,comm | awk '$NF == "plymouthd"' || :
+    exit 1
+fi
+"""
+
+
 def wait_handoff(child):
-    guest(child, "for i in $(seq 1 60); do test ! -f /run/uflinux-splash/completed || break; sleep 1; done; "
-                 "test -f /run/uflinux-splash/completed; test -f /run/uflinux-splash/shown; "
-                 "! pgrep -x plymouthd || exit 1; "
-                 "for image in /media/*/desktop.squashfs; do test ! -f \"$image\" || "
-                 "test \"$(findmnt -no FSTYPE /)\" = overlay || exit 1; done")
+    guest(child, """
+        for i in $(seq 1 60); do
+            test ! -f /run/uflinux-splash/completed || break
+            sleep 1
+        done
+    """ + SPLASH_HANDOFF + """
+        for image in /media/*/desktop.squashfs; do
+            [ -f "$image" ] || continue
+            root_type=$(awk '$2 == "/" {print $3}' /proc/mounts)
+            [ "$root_type" = overlay ] || {
+                echo "Expected overlay root for $image, found $root_type"
+                exit 1
+            }
+        done
+    """)
 
 
 def splash_smoke(child, state, out):
@@ -403,7 +425,7 @@ def splash_smoke(child, state, out):
     # console back when cage exits, which OpenRC does not wait for. Give the
     # compositor a moment to leave, otherwise plymouthd loses the VT and the
     # re-open below fails for a reason unrelated to the boot splash itself.
-    guest(child, "test -f /run/uflinux-splash/completed; ! pgrep -x plymouthd; rc-service greetd stop; "
+    guest(child, SPLASH_HANDOFF + "rc-service greetd stop; "
                  "for n in $(seq 1 15); do pgrep -x cage >/dev/null || pgrep -x labwc >/dev/null || break; sleep 1; done; "
                  "chvt 1 || :")
     # Every probe is individually tolerated: guest() runs the script under sh -e, so a
@@ -446,7 +468,10 @@ def splash_smoke(child, state, out):
         context = guest(child, diagnostics)
         raise RuntimeError(str(failure) + "\n" + context) from None
     finally:
-        guest(child, "/usr/libexec/uflinux-bootsplash stop; ! pgrep -x plymouthd; rc-service greetd start")
+        try:
+            guest(child, "/usr/libexec/uflinux-bootsplash stop\n" + SPLASH_HANDOFF)
+        finally:
+            guest(child, "rc-service greetd start")
     return {"animated_frames": True, "original_logo_visible": True, "handoff_without_daemon": True,
             "dimensions": dimensions.decode(), "blue_pixels": blue, "white_pixels": white}
 

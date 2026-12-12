@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import threading
 import unittest
 import time
 
@@ -22,15 +23,16 @@ class SplashTests(unittest.TestCase):
         self.bin.mkdir()
         self.log = self.root / 'commands'
         self.log.touch()
-        for name in ('plymouthd', 'plymouth', 'start-stop-daemon', 'logger'):
+        for name in ('plymouthd', 'plymouth', 'logger'):
             script = self.bin / name
             script.write_text('''#!/bin/sh
 printf '%s %s\\n' "${0##*/}" "$*" >> "$SPLASH_TEST_LOG"
 case "${0##*/}:$1" in
  plymouthd:*)
   [ "${FAIL_STAGE:-}" != daemon ] || exit 1
-  for arg do case "$arg" in --pid-file=*) printf '99999999\\n' > "${arg#*=}";; esac; done ;;
+  for arg do case "$arg" in --pid-file=*) printf '%s\\n' "${SPLASH_TEST_PID:-99999999}" > "${arg#*=}";; esac; done ;;
  plymouth:show-splash) [ "${FAIL_STAGE:-}" != show ] || exit 1 ;;
+ plymouth:quit) rm -f "$SPLASH_TEST_PIDFILE" ;;
 esac
 exit 0
 ''')
@@ -44,7 +46,9 @@ exit 0
                                .replace('/dev/tty1', str(self.root / 'dev/tty1'))
                                .replace('/dev/dri/', str(self.root / 'dev/dri') + '/')
                                .replace('/dev/fb', str(self.root / 'dev/fb')))
-        self.env = dict(os.environ, PATH=str(self.bin) + ':' + os.environ['PATH'], SPLASH_TEST_LOG=str(self.log), FAIL_STAGE='')
+        self.env = dict(os.environ, PATH=str(self.bin) + ':' + os.environ['PATH'],
+                        SPLASH_TEST_LOG=str(self.log), SPLASH_TEST_PIDFILE=str(self.state / 'pid'),
+                        FAIL_STAGE='')
 
     def devices(self):
         # Harmless character-device stand-ins. The renderer itself is mocked.
@@ -76,6 +80,34 @@ exit 0
             time.sleep(.02)
         self.assertIn('plymouth quit --retain-splash', self.log.read_text())
         self.assertTrue((self.state / 'completed').exists())
+
+    def test_stop_reaps_daemon_after_quit_removes_pidfile(self):
+        self.devices()
+        daemon = subprocess.Popen(['sleep', '30'])
+        self.addCleanup(daemon.wait)
+        self.addCleanup(daemon.kill)
+        self.env['SPLASH_TEST_PID'] = str(daemon.pid)
+        self.run_helper('start')
+        # The test runner owns this child, so reap it as init would on boot.
+        reaper = threading.Thread(target=daemon.wait)
+        reaper.start()
+        self.run_helper('stop')
+        self.assertTrue((self.state / 'completed').exists())
+        self.assertEqual(daemon.poll(), -15)
+        reaper.join(timeout=1)
+
+    def test_stop_leaves_reused_pid_alone(self):
+        self.devices()
+        with subprocess.Popen(['sleep', '30']) as unrelated:
+            try:
+                self.env['SPLASH_TEST_PID'] = str(unrelated.pid)
+                self.run_helper('start')
+                (self.state / 'process').write_text(f'{unrelated.pid} 0\n')
+                self.run_helper('stop')
+                self.assertTrue((self.state / 'completed').exists())
+                self.assertIsNone(unrelated.poll())
+            finally:
+                unrelated.terminate()
 
     def test_explicit_opt_out_never_starts_renderer(self):
         self.devices()

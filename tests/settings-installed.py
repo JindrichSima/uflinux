@@ -31,12 +31,25 @@ DESKTOP_LOG = Path(f"/run/user/{user.pw_uid}/uflinux-desktop.log")
 # this here is what noticed that sizing before choosing the compressor left zram
 # unformatted and therefore absent on every installed machine.
 sysctl_defaults = Path("/etc/sysctl.d/60-uflinux.conf")
+# TLP applies its active profile after OpenRC loads the sysctl drop-ins.
+mode = subprocess.check_output(['tlp-stat', '-m'], text=True, timeout=30)
+profile = re.search(r'/(PRF|BAL|SAV)\b', mode)
+assert profile, f"TLP did not report an active profile: {mode.strip()}"
+setting = f"MAX_LOST_WORK_SECS_ON_{profile[1]}"
+config = subprocess.check_output(['tlp-stat', '-c'], text=True, timeout=30)
+seconds = re.search(rf'(?m)\b{setting}="?([0-9]+)"?[ \t]*$', config)
+assert seconds, f"TLP did not report a numeric {setting}"
+tlp_timers = {"vm.dirty_writeback_centisecs", "vm.dirty_expire_centisecs"}
 for line in sysctl_defaults.read_text().splitlines():
     key, separator, expected = line.partition("#")[0].partition("=")
-    if separator:
-        key = key.strip()
+    key = key.strip()
+    if separator and key not in tlp_timers:
         actual = (Path("/proc/sys") / key.replace(".", "/")).read_text().strip()
         assert actual == expected.strip(), f"{key}: expected {expected.strip()}, got {actual}"
+writeback_centisecs = int(seconds[1]) * 100
+for key in sorted(tlp_timers):
+    actual = int((Path("/proc/sys") / key.replace(".", "/")).read_text())
+    assert actual == writeback_centisecs, f"{key}: {setting} expects {writeback_centisecs}, got {actual}"
 for key in ("dirty_background_ratio", "dirty_ratio"):
     assert (Path("/proc/sys/vm") / key).read_text().strip() == "0", f"vm.{key} overrides the byte limits"
 swaps = [line.split() for line in Path("/proc/swaps").read_text().splitlines()[1:]]

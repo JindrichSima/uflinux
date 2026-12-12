@@ -21,9 +21,9 @@ full-matrix runs exercise all four architectures. RISC-V also checks the GRUB me
 | `spacemit-k1` | qemu-riscv64 | U-Boot distro boot with `extlinux` | experimental |
 | `vm` | native x86_64 and ARM64 runners | UEFI with GRUB | supported |
 
-Device images are supplementary: they are built on tags and attached to the
-release. The x86_64 and aarch64 VM device images each run a UEFI boot check
-before attachment. See [device images](device-images.md).
+Device images are built on tags and on full-matrix manual runs with device
+images enabled. QEMU checks the x86_64 and aarch64 VM images in UEFI and both
+x86_64 PC images in BIOS and UEFI. See [device images](device-images.md).
 
 Publication requires the build and ISO boot reports listed above. Device-image
 results are supplementary. The ISO test harnesses look up their QEMU firmware

@@ -37,11 +37,11 @@
    git push origin v0.1.0
    ```
 
-Pull requests and main pushes build x86_64; manual runs and version tags use all
-four architectures.
-Device disk images are built for version tags and for manual runs where the
-**Build device images** option is enabled. They are supplementary: an experimental
-board target may fail without failing the release, and the images are uploaded to
+Pull requests, main pushes, and default manual runs build x86_64. Version tags
+and manual runs with **Build and test all architectures** use all four architectures.
+Device disk images are built for version tags and for full-matrix manual runs where
+**Build device images** is also enabled. An experimental board target may fail
+without failing the release. The images are uploaded to
 the release only after it has been published, so a device problem cannot leave a
 release half published. See [device images](device-images.md).
 Only push events for valid version tags can publish. Manual runs never become
@@ -49,10 +49,10 @@ release builds by supplying a private key. Protect the default branch and releas
 tags according to the maintainer access you intend to grant.
 
 Compilation uses one independent job per package-origin published for the
-architecture, so nine per architecture plus a tenth for `uflinux-nvidia` on
-x86_64, with separate caches and development keys and a maximum of eight
-concurrent jobs. Each job
-first tries to reuse the origin's published packages, and only compiles when the
+architecture, so seven per architecture plus an eighth for `uflinux-nvidia` on
+x86_64. The full matrix has 29 jobs, up to eight concurrently, with separate
+caches and development keys. Each job first tries to reuse the origin's published
+packages and compiles when the
 repository has nothing matching to offer, so an unchanged origin costs a download
 instead of a build (see
 [published package reuse](building.md#published-package-reuse)). Every job still
