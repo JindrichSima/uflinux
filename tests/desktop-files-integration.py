@@ -146,7 +146,8 @@ app_marker = runtime / 'app-launch'
 )
 (apps / 'indexed-app.desktop').write_text(
     '[Desktop Entry]\nType=Application\nName=Indexed Fixture App\n'
-    f'Comment=RemoteSearchNeedle\nExec=/bin/touch {app_marker}\n'
+    # The local app catalog requires every query word. File search ranks partial matches.
+    f'Comment=RemoteSearchNeedle unmatchedword\nExec=/bin/touch {app_marker}\n'
 )
 (apps / 'file-handler.desktop').write_text(
     '[Desktop Entry]\nType=Application\nName=Fixture handler\nNoDisplay=true\n'
@@ -177,6 +178,20 @@ try:
     x, y = rect.x + rect.width // 2, rect.y + rect.height // 2
     pointer = os.environ['UFLINUX_POINTER_DRIVER']
     command(pointer, str(x), str(y), str(x), str(y), str(width), str(height))
+    command(pointer, str(x), str(y), str(x), str(y), str(width), str(height), 'right')
+    wait(lambda: find('Show in Files') and find('Move to Trash'), 'Right-click did not show desktop actions')
+    assert not file_marker.exists() and not marker.exists(), 'Opening a menu launched a file'
+    keys(keyboard, 'key Escape')
+    wait(lambda: not find('Show in Files'), 'Escape did not dismiss the menu')
+    keys(keyboard, 'key Menu')
+    wait(lambda: find('Show in Files'), 'Keyboard menu did not open')
+    keys(keyboard, 'key Escape')
+    wait(lambda: not find('Show in Files'), 'Keyboard menu did not close')
+    keys(keyboard, 'mod shift 1', 'key F10', 'mod shift 0')
+    wait(lambda: find('Show in Files'), 'Shift+F10 did not open the menu')
+    assert find('Open').queryAction().doAction(0)
+    wait(marker.exists, 'Open did not launch the desktop item')
+    marker.unlink()
     keys(keyboard, 'key Return')
     wait(marker.exists, f"Enter at desktop icon position ({x}, {y}) did not launch it")
     command(pointer, str(x), str(y), str(x + 96), str(y), str(width), str(height))

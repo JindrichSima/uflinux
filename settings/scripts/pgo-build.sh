@@ -110,9 +110,14 @@ has_profile() {
         exit 1
     fi
 }
-set -- --bins --frozen --target "$target" --target-dir "$work" \
+set -- --frozen --target "$target" --target-dir "$work" \
     -p uflinux-settings -p uflinux-desktop -p uflinux-installer -p uflinux-screencapture \
     -p uflinux-settings-daemon -p uflinux-settings-system
+# Only instrument binaries exercised by the training workload. The Bluetooth
+# helper has no connected device in the build environment.
+for name in $binaries; do
+    set -- "$@" --bin "$name"
+done
 cargo pgo info
 if [ "$replay" = 1 ]; then
     cp -R "$profiles/pgo-profiles" "$profiles/bolt-profiles" "$work/"
@@ -154,6 +159,8 @@ mkdir -p "$base/release"
 for name in $binaries; do
     install -m755 "$release/$name-bolt-optimized" "$base/release/$name"
 done
+cargo auditable build --release --frozen --bin devices -p uflinux-settings-daemon --target "$target" --target-dir "$work/headless"
+install -m755 "$work/headless/$target/release/devices" "$base/release/devices"
 cargo auditable build --release --frozen --target "$target" --target-dir "$work/headless" \
     -p uflinux-installer-core -p uflinux-installer-tui
 for name in uflinux-installer-backend uflinux-installer-tui; do

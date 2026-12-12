@@ -6,7 +6,8 @@ use std::{cell::RefCell, rc::Rc};
 /// redrawn from the published `Printing` block, so the daemon stays the single
 /// writer and the page never has to guess whether cupsd actually came up.
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let (status_group, body) = status(app);
+    let headline = summary(parent, "printer-symbolic", "Printing and scanning");
+    let (status_group, body) = status(app, &headline);
     let printers = printer_section(app);
     let discovery = discovery_section(app);
     let scanners = scanner_section(app);
@@ -31,10 +32,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 }
 
 /// Headline, the last helper error, the master switch and the service controls.
-fn status(app: &Rc<App>) -> (Group, gtk::Box) {
-    let group = group_box("Status");
-    let headline = description("");
-    group.append(&headline);
+fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
+    let group = group_box("");
     let problem = note("");
     problem.set_visible(false);
     group.append(&problem);
@@ -74,9 +73,7 @@ fn status(app: &Rc<App>) -> (Group, gtk::Box) {
     let body = column();
     body.set_visible(false);
     group.append(&body);
-    body.append(&description(
-        "Turning this on starts the print service and network discovery, adds your user to the printer and scanner device groups, and shows the Document Scanner app.",
-    ));
+
     toggle(
         app,
         Surface::Full,
@@ -91,11 +88,12 @@ fn status(app: &Rc<App>) -> (Group, gtk::Box) {
             },
         },
     );
-    body.append(&description(
-        "Device group membership and the Document Scanner shortcut take effect at the next sign-in.",
-    ));
+    let details = description(
+        "Enabling printing starts discovery. Printer and scanner group access and the Document Scanner shortcut take effect at the next sign-in.",
+    );
+    body.append(&details);
 
-    let controls = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    let controls = actions();
     controls.set_halign(gtk::Align::Start);
     body.append(&controls);
     let start = button(app, "Start service", || Action::PrintingSystem {
@@ -110,10 +108,10 @@ fn status(app: &Rc<App>) -> (Group, gtk::Box) {
     let stop_ref = stop.downgrade();
     app.bind_for(Surface::Full, &controls, move |state| {
         if let Some(start) = start_ref.upgrade() {
-            start.set_sensitive(state.printing.enabled && !state.printing.running);
+            start.set_visible(state.printing.enabled && !state.printing.running);
         }
         if let Some(stop) = stop_ref.upgrade() {
-            stop.set_sensitive(state.printing.running);
+            stop.set_visible(state.printing.running);
         }
     });
     (group, body)
@@ -125,7 +123,7 @@ fn printer_section(app: &Rc<App>) -> Group {
     let group = group_box("Printers");
     let list = column();
     group.append(&list);
-    let last = Rc::new(RefCell::new(String::new()));
+    let last = RefCell::new(None);
     let target = list.downgrade();
     let weak = Rc::downgrade(app);
     app.bind_for(Surface::Full, &list, move |state| {
@@ -147,10 +145,10 @@ fn printer_section(app: &Rc<App>) -> Group {
             })
             .collect::<Vec<_>>()
             .join("\u{2}");
-        if *last.borrow() == signature {
+        if last.borrow().as_ref() == Some(&signature) {
             return;
         }
-        last.replace(signature);
+        last.replace(Some(signature));
         let Some(list) = target.upgrade() else {
             return;
         };
@@ -162,30 +160,26 @@ fn printer_section(app: &Rc<App>) -> Group {
             list.append(&empty("No printers are configured yet."));
         }
         for queue in &state.printing.queues {
-            list.append(&printer_row(&app, queue));
+            list.append_row(&printer_row(&app, queue));
         }
     });
 
     let add = gtk::Button::with_label(&tr("Add printer…"));
-    add.set_halign(gtk::Align::Start);
+    primary(&add);
     let weak = Rc::downgrade(app);
     add.connect_clicked(move |_| {
         if let Some(app) = weak.upgrade() {
             add_printer(&app, None);
         }
     });
-    group.append(&add);
+    group.set_header_suffix(Some(&add));
     group
 }
 
 /// One queue: what it is, how it is reached, and the verbs that make sense for
 /// a queue. Pause and Resume are one button because a queue is either usable
 /// or it is not.
-fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> gtk::Box {
-    let box_row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    box_row.add_css_class("settings-row");
-    let summary = column();
-    summary.set_hexpand(true);
+fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
     let mut headline = format!("{} — {}", queue.name, queue.state.label());
     if queue.is_default {
         headline.push_str(" · default");
@@ -193,7 +187,7 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> gtk::Box {
     if !queue.accepting {
         headline.push_str(" · not accepting jobs");
     }
-    summary.append(&description(&headline));
+
     let mut detail = queue.kind.label().to_string();
     for part in [&queue.driver, &queue.uri, &queue.detail] {
         if !part.is_empty() {
@@ -201,14 +195,19 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> gtk::Box {
             detail.push_str(part);
         }
     }
-    summary.append(&muted(&detail));
-    box_row.append(&summary);
-
+    let box_row = adw::ExpanderRow::builder()
+        .use_markup(false)
+        .title(headline)
+        .subtitle(detail)
+        .build();
+    box_row.add_prefix(&icon("printer-symbolic", 24));
     let usable = queue.state != PrinterState::Stopped && queue.accepting;
-    let actions = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    actions.set_valign(gtk::Align::Center);
-    box_row.append(&actions);
-
+    let actions = actions();
+    actions.set_margin_top(10);
+    actions.set_margin_bottom(10);
+    actions.set_margin_start(10);
+    actions.set_margin_end(10);
+    box_row.add_row(&actions);
     let name = queue.name.clone();
     let weak = Rc::downgrade(app);
     let test = gtk::Button::with_label(&tr("Print test page"));
@@ -281,6 +280,7 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> gtk::Box {
             );
         }
     });
+    remove.add_css_class("destructive-action");
     actions.append(&remove);
     box_row
 }
@@ -288,27 +288,19 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> gtk::Box {
 /// Sharing, and the devices that were found but have no queue yet.
 fn discovery_section(app: &Rc<App>) -> Group {
     let group = group_box("Sharing and discovery");
-    group.append(&description(
-        "Discovery finds network printers advertised on the local network. Sharing offers your printers to other machines on it.",
+    group.set_description(Some(
+        "Find nearby printers and share yours on this network.",
     ));
-    let state = description("");
-    group.append(&state);
+    let state = info("Network discovery", "", "printer-network-symbolic");
+    group.add(&state);
     let target = state.downgrade();
     app.bind_for(Surface::Full, &group, move |state| {
         if let Some(label) = target.upgrade() {
-            label.set_text(&format!(
-                "Network discovery is {}. Printers are {}.",
-                if state.printing.discovery {
-                    "running"
-                } else {
-                    "not running"
-                },
-                if state.printing.shared {
-                    "shared"
-                } else {
-                    "not shared"
-                }
-            ));
+            label.set_subtitle(if state.printing.discovery {
+                "Running"
+            } else {
+                "Stopped"
+            });
         }
     });
     toggle(
@@ -324,7 +316,7 @@ fn discovery_section(app: &Rc<App>) -> Group {
 
     let list = column();
     group.append(&list);
-    let last = Rc::new(RefCell::new(String::new()));
+    let last = RefCell::new(None);
     let target = list.downgrade();
     let weak = Rc::downgrade(app);
     app.bind_for(Surface::Full, &list, move |state| {
@@ -335,10 +327,10 @@ fn discovery_section(app: &Rc<App>) -> Group {
             .map(|device| format!("{}\u{1}{}", device.uri, device.description))
             .collect::<Vec<_>>()
             .join("\u{2}");
-        if *last.borrow() == signature {
+        if last.borrow().as_ref() == Some(&signature) {
             return;
         }
-        last.replace(signature);
+        last.replace(Some(signature));
         let Some(list) = target.upgrade() else {
             return;
         };
@@ -351,24 +343,14 @@ fn discovery_section(app: &Rc<App>) -> Group {
             return;
         };
         for device in &state.printing.devices {
-            list.append(&discovered_row(&app, device));
+            list.append_row(&discovered_row(&app, device));
         }
     });
     group
 }
 
-fn discovered_row(app: &Rc<App>, device: &DiscoveredDevice) -> gtk::Box {
-    let box_row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    box_row.add_css_class("settings-row");
-    let summary = column();
-    summary.set_hexpand(true);
-    summary.append(&description(&format!(
-        "{} · {}",
-        device.description,
-        device.kind.label()
-    )));
-    summary.append(&muted(&device.uri));
-    box_row.append(&summary);
+fn discovered_row(app: &Rc<App>, device: &DiscoveredDevice) -> adw::ActionRow {
+    let box_row = info(&device.description, &device.uri, "printer-network-symbolic");
     let add = gtk::Button::with_label(&tr("Add…"));
     let weak = Rc::downgrade(app);
     let device = device.clone();
@@ -377,7 +359,8 @@ fn discovered_row(app: &Rc<App>, device: &DiscoveredDevice) -> gtk::Box {
             add_printer(&app, Some(&device));
         }
     });
-    box_row.append(&add);
+    add.set_valign(gtk::Align::Center);
+    box_row.add_suffix(&add);
     box_row
 }
 
@@ -385,12 +368,10 @@ fn discovered_row(app: &Rc<App>, device: &DiscoveredDevice) -> gtk::Box {
 /// SANE found and points at the application that uses it.
 fn scanner_section(app: &Rc<App>) -> Group {
     let group = group_box("Scanners");
-    group.append(&description(
-        "Document Scanner opens any device listed here. A USB scanner has to be connected before the service starts.",
-    ));
+    group.set_description(Some("Connect USB scanners before starting the service."));
     let list = column();
     group.append(&list);
-    let last = Rc::new(RefCell::new(String::new()));
+    let last = RefCell::new(None);
     let target = list.downgrade();
     app.bind_for(Surface::Full, &list, move |state| {
         let signature = state
@@ -400,10 +381,10 @@ fn scanner_section(app: &Rc<App>) -> Group {
             .map(|scanner| format!("{}\u{1}{}", scanner.name, scanner.title()))
             .collect::<Vec<_>>()
             .join("\u{2}");
-        if *last.borrow() == signature {
+        if last.borrow().as_ref() == Some(&signature) {
             return;
         }
-        last.replace(signature);
+        last.replace(Some(signature));
         let Some(list) = target.upgrade() else {
             return;
         };
@@ -413,14 +394,11 @@ fn scanner_section(app: &Rc<App>) -> Group {
             return;
         }
         for scanner in &state.printing.scanners {
-            let line = column();
-            line.append(&description(&format!(
-                "{} · {}",
-                scanner.title(),
-                scanner.kind.label()
-            )));
-            line.append(&muted(&scanner.name));
-            list.append(&line);
+            list.append_row(&info(
+                &scanner.title(),
+                &format!("{} · {}", scanner.kind.label(), scanner.name),
+                "scanner-symbolic",
+            ));
         }
     });
     let open = gtk::Button::with_label(&tr("Open Document Scanner"));

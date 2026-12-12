@@ -11,24 +11,60 @@ use std::{
 /// codec controls share one draft because `SetRdpCodecs` always writes the whole
 /// policy at once.
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let (status_group, body) = status(app);
-    let connectivity = connectivity(app);
-    let certificate = certificate(app);
-    let codecs = codec_section(app);
-    let sessions = session_section(app);
+    let headline = summary(
+        parent,
+        "preferences-desktop-remote-desktop-symbolic",
+        "Desktop sharing",
+    );
+    let (status_group, body) = status(app, &headline);
     parent.append(&status_group);
-    parent.append(&moonlight(app));
-    for group in [&connectivity, &certificate, &codecs, &sessions] {
-        parent.append(group);
-    }
-
-    // Everything except the headline is meaningless without the package.
-    let sections = vec![connectivity, certificate, codecs, sessions];
+    let settings = group(parent, "");
+    let moon = subpage(
+        app,
+        &settings,
+        "Moonlight",
+        "Pair devices and manage streaming clients",
+        "input-gaming-symbolic",
+        |app, parent| parent.append(&moonlight(app)),
+    );
+    let advanced = group(parent, "Connection settings");
+    subpage(
+        app,
+        &advanced,
+        "Connectivity",
+        "Remote Desktop and web ports",
+        "network-wired-symbolic",
+        |app, parent| parent.append(&connectivity(app)),
+    );
+    subpage(
+        app,
+        &advanced,
+        "Certificate",
+        "TLS certificate and private key",
+        "security-high-symbolic",
+        |app, parent| parent.append(&certificate(app)),
+    );
+    subpage(
+        app,
+        &advanced,
+        "Codecs",
+        "Video compression and hardware acceleration",
+        "camera-video-symbolic",
+        |app, parent| parent.append(&codec_section(app)),
+    );
+    let sessions = session_section(app);
+    parent.append(&sessions);
     app.bind_for(Surface::Full, parent, move |state| {
         body.set_visible(state.rdp.installed);
-        for group in &sections {
-            group.set_visible(state.rdp.installed);
-        }
+        advanced.set_visible(state.rdp.installed);
+        sessions.set_visible(state.rdp.installed);
+        moon.set_subtitle(if state.rdp.moonlight.listening {
+            "Ready for pairing"
+        } else if state.rdp.moonlight.installed {
+            "Pair devices and manage streaming clients"
+        } else {
+            "Install uflinux-rds-moonlight to stream games"
+        });
     });
 }
 
@@ -174,10 +210,8 @@ fn moonlight_action(app: &Weak<App>, operation: RdpSystemAction) {
 
 /// Headline, the "not installed" explanation and the last broker error. The second
 /// column holds the service switch and is hidden together with the other sections.
-fn status(app: &Rc<App>) -> (Group, gtk::Box) {
-    let group = group_box("Status");
-    let headline = description("");
-    group.append(&headline);
+fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
+    let group = group_box("");
     let problem = note("");
     problem.set_visible(false);
     group.append(&problem);
@@ -206,9 +240,7 @@ fn status(app: &Rc<App>) -> (Group, gtk::Box) {
     let body = column();
     body.set_visible(false);
     group.append(&body);
-    body.append(&description(
-        "Anyone allowed by the system can connect to this machine's desktop over the network.",
-    ));
+
     toggle(
         app,
         Surface::Full,
@@ -224,14 +256,14 @@ fn status(app: &Rc<App>) -> (Group, gtk::Box) {
         },
     );
     body.append(&description(
-        "Turning this on enables the service at boot and starts it now.",
+        "Authorized users can connect over the network. Sharing starts immediately and at each boot.",
     ));
     (group, body)
 }
 
 /// RDP port, browser client, its port, and HTTPS.
 fn connectivity(app: &Rc<App>) -> Group {
-    let group = group_box("Connectivity");
+    let group = group_box("");
     group.append(&description(
         "Both ports are reachable from every network this machine is joined to, so a non-standard port only hides the service.",
     ));
@@ -252,25 +284,42 @@ fn connectivity(app: &Rc<App>) -> Group {
 
     // Inline validation mirrors the daemon, so a mistake is visible before the
     // write is refused.
-    let weak = Rc::downgrade(app);
-    let live = warning.downgrade();
-    let rdp_text = rdp_port.clone();
-    let web_text = web_port.clone();
-    on_field_changed(&rdp_port, {
-        let (weak, live, rdp_text, web_text) = (weak, live, rdp_text, web_text);
-        move || check_ports(&weak, &live, &rdp_text, &web_text)
+    for field in [&rdp_port, &web_port] {
+        let weak = Rc::downgrade(app);
+        let live = warning.downgrade();
+        let ports = (rdp_port.downgrade(), web_port.downgrade());
+        on_field_changed(field, move || {
+            if let (Some(a), Some(b)) = (ports.0.upgrade(), ports.1.upgrade()) {
+                check_ports(&weak, &live, &a, &b);
+            }
+        });
+    }
+    let apply = gtk::Button::with_label(&tr("Apply"));
+    apply.update_property(&[gtk::accessible::Property::Label("Apply port settings")]);
+    let target = apply.downgrade();
+    let ports = (rdp_port.downgrade(), web_port.downgrade());
+    let owner = Rc::downgrade(app);
+    let update = Rc::new(move || {
+        if let (Some(a), Some(b), Some(button), Some(app)) = (
+            ports.0.upgrade(),
+            ports.1.upgrade(),
+            target.upgrade(),
+            owner.upgrade(),
+        ) {
+            let state = app.state.borrow();
+            let saved = &state.rdp;
+            let pair = parse_port(&field_text(&a)).zip(parse_port(&field_text(&b)));
+            button.set_sensitive(pair.is_some_and(|(rdp, web)| {
+                (rdp, web) != (saved.rdp_port, saved.web_port)
+                    && port_pair_problem(rdp, web, saved.web_enabled, saved.https).is_none()
+            }));
+        }
     });
-    let weak = Rc::downgrade(app);
-    let live = warning.downgrade();
-    let rdp_text = rdp_port.clone();
-    let web_text = web_port.clone();
-    on_field_changed(&web_port, {
-        let (weak, live, rdp_text, web_text) = (weak, live, rdp_text, web_text);
-        move || check_ports(&weak, &live, &rdp_text, &web_text)
-    });
-
-    let apply = gtk::Button::with_label(&tr("Apply port settings"));
-    apply.set_halign(gtk::Align::Start);
+    for field in [&rdp_port, &web_port] {
+        let changed = update.clone();
+        on_field_changed(field, move || changed());
+    }
+    primary(&apply);
     let weak = Rc::downgrade(app);
     let trouble = warning.downgrade();
     let rdp_entry = rdp_port.clone();
@@ -343,22 +392,26 @@ fn connectivity(app: &Rc<App>) -> Group {
         "Turning HTTPS off serves the browser client over plain HTTP, which sends the password unencrypted.",
     ));
 
-    // Both entries follow the daemon unless the user is mid-edit, and the web port
-    // only matters while the browser client is on.
+    // A background publication must not erase edits after focus moves to Apply.
+    let last = Cell::new(None);
     let rdp_target = rdp_port.downgrade();
     let web_target = web_port.downgrade();
     let row_target = web_row.downgrade();
     app.bind_for(Surface::Full, &group, move |state| {
-        if let Some(entry) = rdp_target.upgrade()
-            && !entry.has_focus()
-        {
-            set_field_text(&entry, &state.rdp.rdp_port.to_string());
+        let ports = (state.rdp.rdp_port, state.rdp.web_port);
+        if last.replace(Some(ports)) != Some(ports) {
+            if let Some(entry) = rdp_target.upgrade()
+                && !entry.has_focus()
+            {
+                set_field_text(&entry, &state.rdp.rdp_port.to_string());
+            }
+            if let Some(entry) = web_target.upgrade()
+                && !entry.has_focus()
+            {
+                set_field_text(&entry, &state.rdp.web_port.to_string());
+            }
         }
-        if let Some(entry) = web_target.upgrade()
-            && !entry.has_focus()
-        {
-            set_field_text(&entry, &state.rdp.web_port.to_string());
-        }
+        update();
         if let Some(row) = row_target.upgrade() {
             row.set_sensitive(state.rdp.web_enabled);
         }
@@ -368,7 +421,7 @@ fn connectivity(app: &Rc<App>) -> Group {
 
 /// Certificate source, the two custom paths, and the privileged apply step.
 fn certificate(app: &Rc<App>) -> Group {
-    let group = group_box("Certificate");
+    let group = group_box("");
     group.append(&description(
         "The certificate is what browser clients see when they connect. A self-signed certificate shows a warning the first time each browser is used.",
     ));
@@ -438,7 +491,7 @@ fn certificate(app: &Rc<App>) -> Group {
     });
 
     let apply = gtk::Button::with_label(&tr("Apply certificate"));
-    apply.set_halign(gtk::Align::Start);
+    primary(&apply);
     apply.add_css_class("suggested-action");
     let weak = Rc::downgrade(app);
     let mode = drop.clone();
@@ -551,7 +604,7 @@ fn certificate(app: &Rc<App>) -> Group {
 
 /// Encoder policy for the host and what the probe found.
 fn codec_section(app: &Rc<App>) -> Group {
-    let group = group_box("Codecs");
+    let group = group_box("");
     group.append(&description(
         "H.264 gives the smoothest picture but only native clients use it. A browser client never negotiates H.264 and always falls back to QOI or RemoteFX.",
     ));
@@ -660,8 +713,8 @@ fn codec_section(app: &Rc<App>) -> Group {
 /// Session limit and the live roster.
 fn session_section(app: &Rc<App>) -> Group {
     let group = group_box("Sessions");
-    group.append(&description(
-        "Every session holds a logged-in desktop. More sessions means more memory and more CPU shared between them.",
+    group.set_description(Some(
+        "Each session runs a separate desktop and uses additional memory.",
     ));
     let limit = gtk::SpinButton::with_range(1., f64::from(MAX_RDP_SESSIONS), 1.);
     limit.set_increments(1., 1.);
@@ -742,7 +795,7 @@ fn session_section(app: &Rc<App>) -> Group {
             return;
         };
         for session in &state.rdp.sessions {
-            list.append(&session_row(&app, session));
+            list.append_row(&session_row(&app, session));
         }
         for session in &state.rdp.moonlight.sessions {
             let client_state = match session.state.as_str() {
@@ -762,7 +815,7 @@ fn session_section(app: &Rc<App>) -> Group {
                     },
                 )
             });
-            list.append(&row(
+            list.append_row(&row(
                 &format!("{name} · Moonlight · {client_state}"),
                 &button,
             ));
@@ -773,15 +826,7 @@ fn session_section(app: &Rc<App>) -> Group {
 
 /// One live connection: who, how, which encoder, for how long, and the disconnect
 /// button.
-fn session_row(app: &Rc<App>, session: &RdpSession) -> gtk::Box {
-    let row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    row.add_css_class("settings-row");
-    let details = column();
-    details.set_hexpand(true);
-    let name = gtk::Label::new(Some(&tr(&session.username)));
-    name.set_xalign(0.);
-    name.add_css_class("network-name");
-    details.append(&name);
+fn session_row(app: &Rc<App>, session: &RdpSession) -> adw::ActionRow {
     let transport = if session.web {
         "Browser client"
     } else {
@@ -795,8 +840,7 @@ fn session_row(app: &Rc<App>, session: &RdpSession) -> gtk::Box {
     if let Some(detail) = session.codec_detail.as_deref() {
         line = format!("{line} · {detail}");
     }
-    details.append(&description(&line));
-    row.append(&details);
+    let row = info(&session.username, &line, "computer-symbolic");
 
     let drop = gtk::Button::with_label(&tr("Disconnect"));
     drop.set_valign(gtk::Align::Center);
@@ -812,7 +856,7 @@ fn session_row(app: &Rc<App>, session: &RdpSession) -> gtk::Box {
             );
         }
     });
-    row.append(&drop);
+    row.add_suffix(&drop);
     row
 }
 
@@ -876,13 +920,15 @@ fn path_field<W: Append + ?Sized>(
     browse.set_valign(gtk::Align::Center);
     let weak = Rc::downgrade(app);
     let title = chooser.to_string();
-    let target = field.clone();
+    let target = field.downgrade();
     browse.connect_clicked(move |_| {
         let Some(app) = weak.upgrade() else {
             return;
         };
         let title = title.clone();
-        let field = target.clone();
+        let Some(field) = target.upgrade() else {
+            return;
+        };
         glib::MainContext::default().spawn_local(async move {
             let dialog = gtk::FileDialog::builder().title(&title).build();
             if let Ok(file) = dialog.open_future(app.parent().as_ref()).await

@@ -73,10 +73,17 @@ wallpaper=dict(previous, wallpapers=[{'output':'*','file':'/usr/share/background
 call('Execute',{'action':'set-appearance','appearance':wallpaper})
 wait(lambda:call('GetState')['appearance']==wallpaper)
 stored=Path(os.environ['XDG_CONFIG_HOME'])/'uflinux/appearance.json'
-assert json.loads(stored.read_text())==wallpaper and stored.stat().st_mode&0o777==0o600
+assert json.loads(stored.read_text())==dict(wallpaper, color_scheme='default') and stored.stat().st_mode&0o777==0o600
 # The shell owns the pixels now, so a change is visible without a new client.
 wait(lambda:showing(wallpaper))
 assert not drawn()['failed'],drawn()['failed']
+# An output-specific color hides its inherited wallpaper.
+solid = dict(wallpaper, solid_backgrounds={'HEADLESS-1': '#804020'})
+call('Execute', {'action': 'set-appearance', 'appearance': solid})
+wait(lambda: (entry := on_output()) and entry['file'] is None and entry['color'] == '#804020')
+assert call('GetState')['appearance'] == solid
+call('Execute', {'action': 'set-appearance', 'appearance': wallpaper})
+wait(lambda: showing(wallpaper))
 # An image the service cannot read never reaches the screen, and the appearance
 # that was already drawn survives the rejected request.
 try:

@@ -2,7 +2,9 @@ use super::*;
 use std::{cell::RefCell, fs};
 
 pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
-    parent.append(&description("Choose from installed applications. Associations are saved for your account using the XDG standard."));
+    let internet = group(parent, "Internet");
+    let documents = group(parent, "Files and Documents");
+    let media = group(parent, "Media");
     for (name, types) in [
         (
             "Web browser",
@@ -24,8 +26,25 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
                 }
             }
         }
+        let group = match name {
+            "Web browser" | "Email" => &internet,
+            "Images" | "Music" | "Video" => &media,
+            _ => &documents,
+        };
+        let symbol = match name {
+            "Web browser" => "web-browser-symbolic",
+            "Email" => "mail-unread-symbolic",
+            "File manager" => "folder-symbolic",
+            "Text" => "text-x-generic-symbolic",
+            "Images" => "image-x-generic-symbolic",
+            "Music" => "audio-x-generic-symbolic",
+            "Video" => "video-x-generic-symbolic",
+            _ => "x-office-document-symbolic",
+        };
         if choices.is_empty() {
-            parent.append(&row(name, &description("No application installed")));
+            let row = info(name, "No application installed", symbol);
+            row.set_sensitive(false);
+            group.add(&row);
             continue;
         }
         let names = choices
@@ -35,7 +54,7 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
         let refs = names.iter().map(String::as_str).collect::<Vec<_>>();
         let current = gio::AppInfo::default_for_type(types[0], false);
         let drop = combo_row(
-            parent,
+            group,
             name,
             &refs,
             current
@@ -44,9 +63,20 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
                 .map(|p| p as u32)
                 .unwrap_or(gtk::INVALID_LIST_POSITION),
         );
+        let app_icon = icon(symbol, 24);
+        if let Some(icon) = current.and_then(|app| app.icon()) {
+            app_icon.set_from_gicon(&icon);
+        }
+        drop.add_prefix(&app_icon);
+        combo_enable_search(&drop, true);
         let weak = Rc::downgrade(app);
         drop.connect_selected_notify(move |drop| {
             if let Some(info) = choices.get(drop.selected() as usize) {
+                if let Some(icon) = info.icon() {
+                    app_icon.set_from_gicon(&icon);
+                } else {
+                    app_icon.set_icon_name(Some(symbol));
+                }
                 for mime in &types {
                     if let Err(error) = info.set_as_default_for_type(mime) {
                         if let Some(app) = weak.upgrade() {
@@ -58,7 +88,18 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
             }
         });
     }
+    subpage(
+        app,
+        &group(parent, ""),
+        "Other file types",
+        "Choose an application by MIME type",
+        "application-x-executable-symbolic",
+        other_types,
+    );
+}
+fn other_types(app: &Rc<App>, parent: &gtk::Box) {
     let mime = entry(parent, "Another MIME type", "");
+    parent.append(&description("Enter a MIME type such as text/markdown."));
     let choose = gtk::Button::with_label("Choose application…");
     let weak = Rc::downgrade(app);
     choose.connect_clicked(move |_| {
@@ -101,41 +142,91 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
     parent.append(&choose);
 }
 pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
-    let summary = description("");
-    parent.append(&summary);
-    let target = summary.downgrade();
-    app.bind_for(Surface::Full, &summary, move |s| {
-        if let Some(label) = target.upgrade() {
-            label.set_text(&format!(
-                "Timezone: {}\nAutomatic time: {} · Service: {} · Synchronization: {}",
-                s.datetime.timezone,
-                if s.datetime.time_sync_enabled {
-                    "enabled"
-                } else {
-                    "disabled"
-                },
-                if s.datetime.sntp_running {
-                    "running"
-                } else {
-                    "stopped"
-                },
-                match s.datetime.synchronized {
-                    Some(true) => "synchronized",
-                    Some(false) => "not synchronized",
-                    None => "unknown / unavailable",
+    let clock = gtk::Box::new(gtk::Orientation::Vertical, 4);
+    let time = gtk::Label::new(None);
+    time.add_css_class("title-1");
+    let date = description("");
+    date.set_xalign(0.5);
+    clock.append(&time);
+    clock.append(&date);
+    clock.set_margin_top(12);
+    parent.append(&clock);
+    let (a, b) = (time.downgrade(), date.downgrade());
+    let update = Rc::new(move |zone: &str| {
+        let (Some(time), Some(date)) = (a.upgrade(), b.upgrade()) else {
+            return;
+        };
+        if let Ok(now) = glib::DateTime::now_utc() {
+            let tz =
+                glib::TimeZone::from_identifier(Some(zone)).unwrap_or_else(glib::TimeZone::local);
+            if let Ok(local) = now.to_timezone(&tz) {
+                if let Ok(t) = local.format("%H:%M") {
+                    time.set_label(&t);
                 }
-            ));
+                if let Ok(d) = local.format("%A, %e %B %Y · %Z") {
+                    date.set_label(&d);
+                }
+            }
         }
     });
-    section(parent, "Time servers");
-    let servers = description("");
-    servers.set_wrap(true);
-    servers.set_xalign(0.);
-    parent.append(&servers);
-    let target = servers.downgrade();
+    let tz = Rc::new(RefCell::new(String::new()));
+    let (zone, tick) = (tz.clone(), update.clone());
+    // Align the first tick with the next minute rather than keeping the
+    // displayed clock up to 59 seconds behind the desktop clock.
+    let next = 60_000 - (glib::real_time() / 1000).rem_euclid(60_000);
+    let timer = Rc::new(std::cell::Cell::new(None));
+    let source = timer.clone();
+    timer.set(Some(glib::timeout_add_local_once(
+        std::time::Duration::from_millis(next as u64),
+        move || {
+            tick(&zone.borrow());
+            source.set(Some(glib::timeout_add_seconds_local(60, move || {
+                tick(&zone.borrow());
+                glib::ControlFlow::Continue
+            })));
+        },
+    )));
+    clock.connect_destroy(move |_| {
+        if let Some(source) = timer.take() {
+            source.remove();
+        }
+    });
+    let settings = group(parent, "");
+    let sync = info("Synchronization", "", "view-refresh-symbolic");
+    let target = sync.downgrade();
+    app.bind_for(Surface::Full, &sync, move |s| {
+        if let Some(row) = target.upgrade() {
+            if *tz.borrow() != s.datetime.timezone || tz.borrow().is_empty() {
+                tz.replace(s.datetime.timezone.clone());
+                update(&s.datetime.timezone);
+            }
+            row.set_subtitle(if !s.datetime.time_sync_enabled {
+                "Automatic time is off"
+            } else if !s.datetime.sntp_running {
+                "Time service stopped"
+            } else {
+                match s.datetime.synchronized {
+                    Some(true) => "Synchronized",
+                    Some(false) => "Not synchronized yet",
+                    None => "Status unknown",
+                }
+            });
+        }
+    });
+    let servers = adw::ExpanderRow::builder()
+        .title(tr("Time servers"))
+        .build();
+    let server_list = info(
+        "Network and fallback servers",
+        "",
+        "network-server-symbolic",
+    );
+    servers.add_row(&server_list);
+    let target = server_list.downgrade();
+
     app.bind_for(Surface::Full, &servers, move |s| {
         if let Some(label) = target.upgrade() {
-            label.set_text(&format!(
+            label.set_subtitle(&format!(
                 "{}\nConnMan uses servers announced by the connected network first, then its configured fallback list.",
                 if s.datetime.timeservers.is_empty() {
                     "No time server is currently configured.".to_string()
@@ -148,14 +239,16 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
     toggle(
         app,
         Surface::Full,
-        parent,
-        "Automatic date and time (ConnMan SNTP)",
+        &settings,
+        "Automatic date and time",
         |s| s.datetime.time_sync_enabled,
         |enabled| Action::System {
             operation: SystemAction::SetTimeSync { enabled },
         },
     );
-    section(parent, "Timezone");
+    settings.add(&sync);
+    settings.add(&servers);
+    let timezone_group = group(parent, "Time zone");
     let mut zones = vec!["UTC".to_string()];
     for line in fs::read_to_string("/usr/share/zoneinfo/zone1970.tab")
         .unwrap_or_default()
@@ -170,7 +263,7 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
     zones.dedup();
     let names = zones.iter().map(String::as_str).collect::<Vec<_>>();
     let timezone = combo_row(
-        parent,
+        &timezone_group,
         "Region / city",
         &names,
         zones
@@ -180,16 +273,52 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
     );
     // Several hundred zones: the list has to be searched, not scrolled.
     combo_enable_search(&timezone, true);
-    parent.append(&button(app, "Apply timezone", move || Action::System {
+    let zone = timezone.downgrade();
+    let apply = button(app, "Apply", move || Action::System {
         operation: SystemAction::SetTimezone {
             timezone: combo_text(&timezone),
         },
-    }));
-    section(parent, "Manual date and time");
+    });
+    apply.update_property(&[gtk::accessible::Property::Label("Apply time zone")]);
+    let target = apply.downgrade();
+    let changed_zone = zone.clone();
+    let weak = Rc::downgrade(app);
+    let update = move || {
+        if let (Some(row), Some(button), Some(app)) =
+            (zone.upgrade(), target.upgrade(), weak.upgrade())
+        {
+            let value = combo_text(&row);
+            button
+                .set_sensitive(!value.is_empty() && value != app.state.borrow().datetime.timezone);
+        }
+    };
+    let changed = update.clone();
+    if let Some(row) = changed_zone.upgrade() {
+        row.connect_selected_notify(move |_| changed());
+    }
+    app.bind_for(Surface::Full, &apply, move |_| update());
+    timezone_group.set_header_suffix(Some(&apply));
+    let manual = group(parent, "");
+    subpage(
+        app,
+        &manual,
+        "Manual date and time",
+        "Choose a date and enter the local time",
+        "x-office-calendar-symbolic",
+        manual_time,
+    );
+    let refresh = button(app, "Refresh clock status", || Action::RefreshPage {
+        page: "datetime".into(),
+    });
+    refresh.set_halign(gtk::Align::Center);
+    parent.append(&refresh);
+}
+
+fn manual_time(app: &Rc<App>, parent: &gtk::Box) {
     parent.append(&description("Disable automatic time before changing the clock. The selected date and time use the system timezone. The hardware clock remains in UTC."));
     let calendar = gtk::Calendar::new();
     parent.append(&calendar);
-    let time = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    let time = group(parent, "Local time");
     let hour = gtk::SpinButton::with_range(0., 23., 1.);
     let minute = gtk::SpinButton::with_range(0., 59., 1.);
     let second = gtk::SpinButton::with_range(0., 59., 1.);
@@ -199,9 +328,8 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
         second.set_value(now.second() as f64);
     }
     for (name, control) in [("Hour", &hour), ("Minute", &minute), ("Second", &second)] {
-        time.append(&row(name, control));
+        time.add(&row(name, control));
     }
-    parent.append(&time);
     let save = gtk::Button::with_label("Set date and time");
     let weak = Rc::downgrade(app);
     save.connect_clicked(move |button| {
@@ -241,14 +369,132 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
         }
     });
     parent.append(&save);
-    parent.append(&button(app, "Refresh clock status", || Action::Refresh {}));
+    primary(&save);
 }
+const BACKGROUNDS: &str = "/usr/share/backgrounds/uflinux";
+const WALLPAPER_FITS: [(&str, &str); 5] = [
+    ("fill", "Fill (crop)"),
+    ("fit", "Fit"),
+    ("stretch", "Stretch"),
+    ("center", "Center"),
+    ("tile", "Tile"),
+];
+
 pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
+    use settings_core::theme;
+
+    let style = group(parent, "Style");
+    let styles = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    styles.set_homogeneous(true);
+    style.add(&styles);
+    let dark = gtk::ToggleButton::new();
+    let light = gtk::ToggleButton::new();
+    light.set_group(Some(&dark));
+    let settings = theme::settings();
+    let mut desktops = Vec::new();
+    let swatch_color = Rc::new(RefCell::new(String::new()));
+    for (button, label, value, css) in [
+        (&dark, "Dark", theme::DARK, "appearance-dark"),
+        (&light, "Light", theme::LIGHT, "appearance-light"),
+    ] {
+        let card = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        let sample = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        sample.add_css_class("appearance-sample");
+        sample.add_css_class(css);
+        let header = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        header.add_css_class("appearance-sample-header");
+        sample.append(&header);
+        let content = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        for class in ["appearance-sample-sidebar", "appearance-sample-content"] {
+            let pane = gtk::Box::new(gtk::Orientation::Vertical, 0);
+            pane.add_css_class(class);
+            pane.set_hexpand(class == "appearance-sample-content");
+            content.append(&pane);
+        }
+        sample.append(&content);
+        let desktop = gtk::Overlay::new();
+        desktop.set_overflow(gtk::Overflow::Hidden);
+        desktop.add_css_class("sample-desktop");
+        let backdrop = gtk::DrawingArea::builder().content_height(122).build();
+        let fill = swatch_color.clone();
+        backdrop.set_draw_func(move |_, cr, _, _| {
+            if let Ok(color) = gtk::gdk::RGBA::parse(fill.borrow().as_str()) {
+                cr.set_source_rgb(
+                    color.red().into(),
+                    color.green().into(),
+                    color.blue().into(),
+                );
+                let _ = cr.paint();
+            }
+        });
+        desktop.set_child(Some(&backdrop));
+        let image = gtk::Picture::builder()
+            .content_fit(gtk::ContentFit::Cover)
+            .can_shrink(true)
+            .build();
+        desktop.add_overlay(&image);
+        desktops.push((image.downgrade(), backdrop.downgrade()));
+        sample.set_halign(gtk::Align::Center);
+        sample.set_valign(gtk::Align::Center);
+        desktop.add_overlay(&sample);
+        card.append(&desktop);
+        card.append(&gtk::Label::new(Some(&tr(label))));
+        button.set_child(Some(&card));
+        button.add_css_class("appearance-style-option");
+        button.update_property(&[gtk::accessible::Property::Label(&tr(label))]);
+        button.set_sensitive(settings.as_ref().is_some_and(|s| s.is_writable(theme::KEY)));
+        styles.append(button);
+        let weak = Rc::downgrade(app);
+        let settings = settings.clone();
+        button.connect_clicked(move |button| {
+            let Some(settings) = &settings else { return };
+            if !button.is_active() {
+                button.set_active(true);
+            }
+            if theme::effective(Some(settings)) != value
+                && let Err(error) = settings.set_string(theme::KEY, value)
+            {
+                if let Some(app) = weak.upgrade() {
+                    app.error(&error.to_string());
+                }
+            }
+        });
+    }
+    let buttons = (dark.downgrade(), light.downgrade());
+    let update = move |settings: Option<&gio::Settings>| {
+        let button = if theme::effective(settings) == theme::LIGHT {
+            buttons.1.upgrade()
+        } else {
+            buttons.0.upgrade()
+        };
+        if let Some(button) = button {
+            button.set_active(true);
+        }
+    };
+    if let Some(settings) = settings {
+        let refresh = update.clone();
+        let signal = std::cell::Cell::new(Some(settings.connect_changed(
+            Some(theme::KEY),
+            move |settings, _| {
+                refresh(Some(settings));
+            },
+        )));
+        update(Some(&settings));
+        styles.connect_destroy(move |_| {
+            if let Some(signal) = signal.take() {
+                settings.disconnect(signal);
+            }
+        });
+    } else {
+        update(None);
+    }
+
+    let preview_group = group(parent, "");
     let weak = Rc::downgrade(app);
     toggle(
         app,
         Surface::Full,
-        parent,
+        &preview_group,
         "Window previews",
         |s| s.appearance.window_previews,
         move |enabled| {
@@ -260,235 +506,515 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
             Action::SetAppearance { appearance }
         },
     );
-    let schemes = [
-        ("default", "Follow the desktop"),
-        ("prefer-dark", "Dark, if the theme allows"),
-        ("force-dark", "Always dark"),
-        ("force-light", "Always light"),
-    ];
-    let scheme = choose(
-        parent,
-        "Colour scheme",
-        &schemes,
-        &app.state.borrow().appearance.color_scheme,
-    );
-    let picker = Rc::downgrade(app);
-    let ids = schemes.iter().map(|(id, _)| *id).collect::<Vec<_>>();
-    scheme.connect_selected_notify(move |pick| {
-        let (Some(app), Some(id)) = (picker.upgrade(), ids.get(pick.selected() as usize)) else {
+    preview_group.set_description(Some("Show thumbnails on the taskbar and in Alt+Tab."));
+    let background = group(parent, "Background");
+    let displays = Rc::new(RefCell::new(vec!["*".to_string()]));
+    let names = gtk::StringList::new(&[&tr("All displays")]);
+    let output = adw::ComboRow::builder()
+        .title(tr("Display"))
+        .model(&names)
+        .build();
+    background.add(&output);
+    let target_output = output.downgrade();
+    let display_ids = displays.clone();
+    app.bind_for(Surface::Full, &output, move |state| {
+        let ids = std::iter::once("*".to_string())
+            .chain(state.displays.outputs.iter().map(|o| o.name.clone()))
+            .collect::<Vec<_>>();
+        let mut previous = display_ids.borrow_mut();
+        if *previous == ids {
+            return;
+        }
+        let Some(output) = target_output.upgrade() else {
             return;
         };
-        let mut appearance = app.appearance();
-        appearance.color_scheme = (*id).to_string();
-        app.execute(Action::SetAppearance { appearance }, None);
+        let current = previous.get(output.selected() as usize);
+        let index = current
+            .and_then(|id| ids.iter().position(|item| item == id))
+            .unwrap_or(0);
+        *previous = ids;
+        let labels = previous[1..].to_vec();
+        drop(previous);
+        let labels = labels.iter().map(String::as_str).collect::<Vec<_>>();
+        names.splice(1, names.n_items().saturating_sub(1), &labels);
+        output.set_selected(index as u32);
     });
-    parent.append(&description("The desktop’s own scheme is dark. A choice here wins over it and is saved with the wallpaper."));
-    parent.append(&description("Choose a local wallpaper. Images are limited to 16 megapixels and 32 MiB to keep memory use predictable."));
-    let mut outputs = vec![("*".to_string(), "All displays".to_string())];
-    outputs.extend(
-        app.state
-            .borrow()
-            .displays
-            .outputs
-            .iter()
-            .map(|o| (o.name.clone(), o.name.clone())),
-    );
-    let pairs = outputs
-        .iter()
-        .map(|p| (p.0.as_str(), p.1.as_str()))
-        .collect::<Vec<_>>();
-    let output = choose(parent, "Display", &pairs, "*");
-    let fit = choose(
-        parent,
-        "Fit",
-        &[
-            ("fill", "Fill (crop)"),
-            ("fit", "Fit"),
-            ("stretch", "Stretch"),
-            ("center", "Center"),
-            ("tile", "Tile"),
-        ],
-        "fill",
-    );
-    let appearance = app.state.borrow().appearance.clone();
-    let initial = appearance
-        .wallpapers
-        .first()
-        .map(|w| w.file.clone())
-        .unwrap_or_else(|| "/usr/share/backgrounds/uflinux/Dark_Ivy.jpg".into());
-    let selected = Rc::new(RefCell::new(initial.clone()));
-    let name = description(&initial);
-    parent.append(&name);
-    let preview = gtk::Picture::new();
-    preview.set_size_request(192, 108);
-    preview.set_can_shrink(true);
-    preview.set_content_fit(gtk::ContentFit::Contain);
-    parent.append(&preview);
-    let choose_image = gtk::Button::with_label("Choose wallpaper…");
-    parent.append(&choose_image);
+    let target = {
+        let displays = displays.clone();
+        let output = output.downgrade();
+        move || {
+            output
+                .upgrade()
+                .and_then(|output| displays.borrow().get(output.selected() as usize).cloned())
+                .unwrap_or_else(|| "*".into())
+        }
+    };
+    let fit = choose(&background, "Fit", &WALLPAPER_FITS, "fill");
+    let gallery = gtk::FlowBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .column_spacing(8)
+        .row_spacing(8)
+        .min_children_per_line(1)
+        .max_children_per_line(3)
+        .homogeneous(true)
+        .build();
+    parent.append(&gallery);
+    let mut tiles = Vec::new();
+    for (file, label) in [
+        ("Dark_Ivy", "Dark Ivy"),
+        ("ColdWarm", "Cold Warm"),
+        ("Endless-shapes", "Endless Shapes"),
+        ("Road", "Road"),
+        ("Symbolics-1", "Symbolics 1"),
+        ("Symbolics-2", "Symbolics 2"),
+    ] {
+        let file = format!("{BACKGROUNDS}/{file}.jpg");
+        let tile = gtk::Button::new();
+        let picture = wallpaper_picture();
+        let preview = gtk::Overlay::new();
+        preview.set_child(Some(&picture));
+        picture.set_overflow(gtk::Overflow::Hidden);
+        let check = icon("object-select-symbolic", 16);
+        check.add_css_class("checkmark");
+        check.set_halign(gtk::Align::End);
+        check.set_valign(gtk::Align::End);
+        preview.add_overlay(&check);
+        tile.set_child(Some(&preview));
+        tile.add_css_class("flat");
+        tile.add_css_class("gallery-tile");
+        tile.set_tooltip_text(Some(label));
+        tile.update_property(&[gtk::accessible::Property::Label(label)]);
+        gallery.insert(&tile, -1);
+        load_thumbnail(file.clone(), &picture);
+        let weak = Rc::downgrade(app);
+        let (target, fit, file_for_click) = (target.clone(), fit.clone(), file.clone());
+        tile.connect_clicked(move |button| {
+            if let Some(app) = weak.upgrade() {
+                save_wallpaper(
+                    &app,
+                    target(),
+                    file_for_click.clone(),
+                    WALLPAPER_FITS[fit.selected().min(4) as usize].0,
+                    Some(button.clone().upcast()),
+                );
+            }
+        });
+        tiles.push((
+            file,
+            tile.downgrade(),
+            check.downgrade(),
+            picture.downgrade(),
+        ));
+    }
+
+    let current_image = wallpaper_picture();
+    let current = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    current.append(&current_image);
+    let current_name = description("");
+    current.append(&current_name);
+    parent.append(&current);
+    let controls = actions();
+    parent.append(&controls);
+    let import = gtk::Button::with_label(&tr("Add Picture…"));
+    controls.append(&import);
     let weak = Rc::downgrade(app);
-    let path = selected.clone();
-    let image = preview.downgrade();
-    let label = name.downgrade();
-    choose_image.connect_clicked(move |_| {
-        let weak = weak.clone();
-        let path = path.clone();
-        let image = image.clone();
-        let label = label.clone();
-        glib::MainContext::default().spawn_local(async move {
-            let Some(app) = weak.upgrade() else {
-                return;
-            };
-            let chooser = gtk::FileDialog::builder().title("Choose wallpaper").build();
+    let (pick_target, pick_fit) = (target.clone(), fit.clone());
+    import.connect_clicked(move |_| {
+        let (Some(app), target, fit) = (
+            weak.upgrade(),
+            pick_target(),
+            WALLPAPER_FITS[pick_fit.selected().min(4) as usize].0,
+        ) else {
+            return;
+        };
+        glib::spawn_future_local(async move {
+            let dialog = gtk::FileDialog::builder()
+                .title(tr("Choose wallpaper"))
+                .build();
             let filter = gtk::FileFilter::new();
-            filter.set_name(Some("Images"));
             for mime in ["image/png", "image/jpeg", "image/webp", "image/svg+xml"] {
                 filter.add_mime_type(mime);
             }
-            chooser.set_default_filter(Some(&filter));
-            chooser
-                .set_initial_folder(Some(&gio::File::for_path("/usr/share/backgrounds/uflinux")));
-            if let Ok(file) = chooser.open_future(app.parent().as_ref()).await {
-                if let Some(chosen) = file.path() {
-                    let source = chosen.clone();
-                    let result = gio::spawn_blocking(move || {
-                        let size = fs::metadata(&source)
-                            .map_err(|_| "Cannot read image")?
-                            .len();
-                        let (_, w, h) =
-                            gdk_pixbuf::Pixbuf::file_info(&source).ok_or("Unsupported image")?;
-                        if size > 32 * 1024 * 1024
-                            || w <= 0
-                            || h <= 0
-                            || w as i64 * h as i64 > 16_777_216
-                        {
-                            return Err("Image exceeds the memory limit");
-                        }
-                        // Return pixel bytes, never a non-Send GTK object, to the main context.
-                        let pixbuf =
-                            gdk_pixbuf::Pixbuf::from_file_at_scale(&source, 192, 108, true)
-                                .map_err(|_| "Cannot preview image")?;
-                        let bytes = pixbuf
-                            .save_to_bufferv("png", &[])
-                            .map_err(|_| "Cannot encode preview")?;
-                        Ok(bytes)
-                    })
-                    .await;
-                    match result {
-                        Ok(Ok(bytes)) => {
-                            path.replace(chosen.to_string_lossy().to_string());
-                            if let Some(label) = label.upgrade() {
-                                label.set_text(&chosen.to_string_lossy());
-                            }
-                            if let Some(image) = image.upgrade() {
-                                if let Ok(texture) =
-                                    gtk::gdk::Texture::from_bytes(&glib::Bytes::from_owned(bytes))
-                                {
-                                    image.set_paintable(Some(&texture));
-                                }
-                            }
-                        }
-                        _ => app.error("Cannot preview this image, or it exceeds the memory limit"),
+            dialog.set_default_filter(Some(&filter));
+            dialog.set_initial_folder(Some(&gio::File::for_path(BACKGROUNDS)));
+            let Ok(file) = dialog.open_future(app.parent().as_ref()).await else {
+                return;
+            };
+            let Some(path) = file
+                .path()
+                .and_then(|path| path.into_os_string().into_string().ok())
+            else {
+                app.error("Choose a local image with a readable file name");
+                return;
+            };
+            save_wallpaper(&app, target, path, fit, None);
+        });
+    });
+    let swatch = gtk::DrawingArea::builder()
+        .content_width(26)
+        .content_height(22)
+        .build();
+
+    let value = swatch_color.clone();
+    swatch.set_draw_func(move |_, cr, width, height| {
+        if let Ok(color) = gtk::gdk::RGBA::parse(value.borrow().as_str()) {
+            cr.set_source_rgb(
+                color.red().into(),
+                color.green().into(),
+                color.blue().into(),
+            );
+            cr.rectangle(0., 0., width.into(), height.into());
+            let _ = cr.fill();
+        }
+    });
+    let contents = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    contents.append(&swatch);
+    contents.append(&gtk::Label::new(Some(&tr("Solid Color…"))));
+    let solid = gtk::Button::builder().child(&contents).build();
+    controls.append(&solid);
+    let weak = Rc::downgrade(app);
+    let (pick_target, value) = (target.clone(), swatch_color.clone());
+    solid.connect_clicked(move |_| {
+        let Some(app) = weak.upgrade() else { return };
+        let output = pick_target();
+        let rgba = gtk::gdk::RGBA::parse(value.borrow().as_str()).ok();
+        glib::spawn_future_local(async move {
+            let dialog = gtk::ColorDialog::builder()
+                .title(tr("Solid Color"))
+                .with_alpha(false)
+                .build();
+            let Ok(color) = dialog
+                .choose_rgba_future(app.parent().as_ref(), rgba.as_ref())
+                .await
+            else {
+                return;
+            };
+            let [r, g, b] = [color.red(), color.green(), color.blue()]
+                .map(|channel| (channel * 255.).round() as u8);
+            let mut appearance = app.appearance();
+            appearance
+                .solid_backgrounds
+                .insert(output.clone(), format!("#{r:02x}{g:02x}{b:02x}"));
+            appearance
+                .wallpapers
+                .retain(|wallpaper| wallpaper.output != output);
+            app.execute(Action::SetAppearance { appearance }, None);
+        });
+    });
+    let weak = Rc::downgrade(app);
+    let restore_target = target.clone();
+    controls.append(&button(app, "Restore default wallpaper", move || {
+        let mut appearance = weak
+            .upgrade()
+            .map(|app| app.appearance())
+            .unwrap_or_default();
+        let output = restore_target();
+        if output == "*" {
+            let defaults = Appearance::default();
+            appearance.wallpapers = defaults.wallpapers;
+            appearance.color = defaults.color;
+            appearance.solid_backgrounds.clear();
+        } else {
+            appearance
+                .wallpapers
+                .retain(|wallpaper| wallpaper.output != output);
+            appearance.solid_backgrounds.remove(&output);
+        }
+        Action::SetAppearance { appearance }
+    }));
+
+    let syncing = Rc::new(std::cell::Cell::new(false));
+    let selected_file = Rc::new(RefCell::new(String::new()));
+    // Share the selected tile's small texture between both style samples.
+    // Rebind on display or wallpaper changes, including in-flight loads.
+    let bindings = RefCell::new(Vec::<glib::Binding>::new());
+    let refresh = {
+        let (fit, target, syncing, selected_file) = (
+            fit.downgrade(),
+            target.clone(),
+            syncing.clone(),
+            selected_file.clone(),
+        );
+        let (current, picture, name, swatch) = (
+            current.downgrade(),
+            current_image.downgrade(),
+            current_name.downgrade(),
+            swatch.downgrade(),
+        );
+        Rc::new(move |appearance: &Appearance| {
+            let (Some(fit), Some(current), Some(picture), Some(name), Some(swatch)) = (
+                fit.upgrade(),
+                current.upgrade(),
+                picture.upgrade(),
+                name.upgrade(),
+                swatch.upgrade(),
+            ) else {
+                return;
+            };
+            let output = target();
+            let (wallpaper, color) = appearance.background(&output);
+            if swatch_color.borrow().as_str() != color {
+                swatch_color.replace(color.to_owned());
+                swatch.queue_draw();
+                for (_, backdrop) in &desktops {
+                    if let Some(area) = backdrop.upgrade() {
+                        area.queue_draw();
                     }
                 }
             }
-        });
-    });
-    let color = entry(parent, "Background color (#RRGGBB)", &appearance.color);
-    let weak = Rc::downgrade(app);
-    parent.append(&button(app, "Apply wallpaper", move || {
-        let id = outputs
-            .get(output.selected() as usize)
-            .map(|p| p.0.clone())
-            .unwrap_or_else(|| "*".into());
-        let mut appearance = weak
-            .upgrade()
-            .map(|a| a.state.borrow().appearance.clone())
-            .unwrap_or_default();
-        appearance.color = field_text(&color).to_string();
-        appearance.wallpapers.retain(|w| w.output != id);
-        appearance.wallpapers.push(Wallpaper {
-            output: id,
-            file: selected.borrow().clone(),
-            fit: ["fill", "fit", "stretch", "center", "tile"][fit.selected().min(4) as usize]
-                .into(),
-        });
-        // Defaults precede overrides, which the renderer resolves per output.
-        appearance
-            .wallpapers
-            .sort_by_key(|w| if w.output == "*" { 0 } else { 1 });
-        Action::SetAppearance { appearance }
-    }));
-    let weak = Rc::downgrade(app);
-    parent.append(&button(app, "Restore default wallpaper", move || {
-        let mut appearance = Appearance::default();
-        if let Some(app) = weak.upgrade() {
-            appearance.window_previews = app.appearance().window_previews;
-        }
-        Action::SetAppearance { appearance }
-    }));
-}
-pub fn about(app: &Rc<App>, parent: &gtk::Box) {
-    let logo = gtk::Image::from_icon_name("preferences-system");
-    logo.set_pixel_size(48);
-    logo.set_halign(gtk::Align::Start);
-    logo.update_property(&[gtk::accessible::Property::Label("UFLinux Settings icon")]);
-    parent.append(&logo);
-    let summary = gtk::Label::new(None);
-    summary.set_xalign(0.);
-    summary.set_yalign(0.);
-    summary.set_selectable(true);
-    summary.set_wrap(true);
-    parent.append(&summary);
-    let target = summary.downgrade();
-    app.bind_for(Surface::Full, &summary, move |s| {
-        if let Some(label) = target.upgrade() {
-            let mut rows = s
-                .about
-                .iter()
-                .map(|(name, value)| {
-                    let name = match name.as_str() {
-                        "PRETTY_NAME" => "Distribution",
-                        "VERSION_ID" => "Distribution version",
-                        "MemTotal" => "Installed memory",
-                        "MemAvailable" => "Available memory",
-                        name => name,
-                    };
-                    let value = if name.ends_with("memory") {
-                        value
-                            .split_whitespace()
-                            .next()
-                            .and_then(|s| s.parse::<f64>().ok())
-                            .map(|kib| format!("{:.0} MiB", kib / 1024.))
-                            .unwrap_or_else(|| value.clone())
+            let file = wallpaper.map_or("", |entry| entry.file.as_str());
+            for (path, tile, check, _) in &tiles {
+                if let Some(check) = check.upgrade() {
+                    check.set_visible(path == file);
+                }
+                if let Some(tile) = tile.upgrade() {
+                    if path == file {
+                        tile.add_css_class("selected");
                     } else {
-                        value.clone()
-                    };
-                    format!("{}: {value}", tr(name))
+                        tile.remove_css_class("selected");
+                    }
+                }
+            }
+            let selected = tiles
+                .iter()
+                .find(|(path, ..)| path == file)
+                .and_then(|tile| tile.3.upgrade());
+            current.set_visible(wallpaper.is_some() && selected.is_none());
+            if selected_file.borrow().as_str() != file {
+                selected_file.replace(file.into());
+                for binding in bindings.borrow_mut().drain(..) {
+                    binding.unbind();
+                }
+                let source = selected.as_ref().unwrap_or(&picture);
+                for (preview, _) in &desktops {
+                    if let Some(preview) = preview.upgrade() {
+                        bindings.borrow_mut().push(
+                            source
+                                .bind_property("paintable", &preview, "paintable")
+                                .sync_create()
+                                .build(),
+                        );
+                    }
+                }
+                picture.set_paintable(Option::<&gtk::gdk::Paintable>::None);
+                picture.set_tooltip_text(Some(file));
+                name.set_text(
+                    std::path::Path::new(file)
+                        .file_name()
+                        .and_then(|name| name.to_str())
+                        .unwrap_or(""),
+                );
+                if !file.is_empty() && current.is_visible() {
+                    load_thumbnail(file.to_owned(), &picture);
+                }
+            }
+            syncing.set(true);
+            fit.set_sensitive(wallpaper.is_some());
+            fit.set_selected(
+                wallpaper
+                    .and_then(|entry| WALLPAPER_FITS.iter().position(|(id, _)| *id == entry.fit))
+                    .unwrap_or(0) as u32,
+            );
+            syncing.set(false);
+        })
+    };
+    let repaint = refresh.clone();
+    app.bind_for(Surface::Full, &gallery, move |state| {
+        repaint(&state.appearance)
+    });
+    let weak = Rc::downgrade(app);
+    output.connect_selected_notify(move |_| {
+        if let Some(app) = weak.upgrade() {
+            refresh(&app.appearance());
+        }
+    });
+    let weak = Rc::downgrade(app);
+    fit.connect_selected_notify(move |fit| {
+        if !syncing.get()
+            && let Some(app) = weak.upgrade()
+        {
+            let file = selected_file.borrow().clone();
+            if !file.is_empty() {
+                save_wallpaper(
+                    &app,
+                    target(),
+                    file,
+                    WALLPAPER_FITS[fit.selected().min(4) as usize].0,
+                    None,
+                );
+            }
+        }
+    });
+}
+
+fn wallpaper_picture() -> gtk::Picture {
+    gtk::Picture::builder()
+        .width_request(136)
+        .height_request(102)
+        .content_fit(gtk::ContentFit::Cover)
+        .can_shrink(true)
+        .build()
+}
+
+fn load_thumbnail(file: String, picture: &gtk::Picture) {
+    picture.set_tooltip_text(Some(&file));
+    let requested = file.clone();
+    let picture = picture.downgrade();
+    glib::spawn_future_local(async move {
+        let bytes = gio::spawn_blocking(move || {
+            let path = std::path::Path::new(&file);
+            let info = fs::metadata(path).ok()?;
+            if !info.is_file() || info.len() > 32 * 1024 * 1024 {
+                return None;
+            }
+            let (_, w, h) = gdk_pixbuf::Pixbuf::file_info(path)?;
+            if w <= 0 || h <= 0 || i64::from(w) * i64::from(h) > 16_777_216 {
+                return None;
+            }
+            let p = gdk_pixbuf::Pixbuf::from_file_at_scale(path, 176, 99, true).ok()?;
+            Some((
+                p.read_pixel_bytes(),
+                p.has_alpha(),
+                p.width(),
+                p.height(),
+                p.rowstride(),
+            ))
+        })
+        .await;
+        if let Some(picture) = picture.upgrade() {
+            if picture.tooltip_text().as_deref() == Some(requested.as_str())
+                && let Ok(Some((pixels, alpha, width, height, stride))) = bytes
+            {
+                use gtk::gdk::{MemoryFormat, MemoryTexture};
+                let format = if alpha {
+                    MemoryFormat::R8g8b8a8
+                } else {
+                    MemoryFormat::R8g8b8
+                };
+                let texture = MemoryTexture::new(width, height, format, &pixels, stride as usize);
+                picture.set_paintable(Some(&texture));
+            }
+        }
+    });
+}
+
+fn save_wallpaper(
+    app: &Rc<App>,
+    output: String,
+    file: String,
+    fit: &str,
+    button: Option<gtk::Widget>,
+) {
+    let mut appearance = app.appearance();
+    appearance.solid_backgrounds.remove(&output);
+    appearance
+        .wallpapers
+        .retain(|wallpaper| wallpaper.output != output);
+    appearance.wallpapers.push(Wallpaper {
+        output,
+        file,
+        fit: fit.into(),
+    });
+    app.execute(Action::SetAppearance { appearance }, button);
+}
+
+pub fn about(app: &Rc<App>, parent: &gtk::Box) {
+    let logo = icon("uflinux", 86);
+    logo.set_margin_top(8);
+    parent.append(&logo);
+    let version = gtk::Label::new(None);
+    version.add_css_class("title-1");
+    parent.append(&version);
+    let hardware = group(parent, "Hardware");
+    let system = group(parent, "Software");
+    let graphics = group(parent, "Graphics");
+    let clipboard = Rc::new(RefCell::new(String::new()));
+    let report = clipboard.clone();
+    let heading = version.downgrade();
+    let groups = [
+        hardware.downgrade(),
+        system.downgrade(),
+        graphics.downgrade(),
+    ];
+    let rows = RefCell::new(std::collections::BTreeMap::<String, adw::ActionRow>::new());
+    app.bind_for(Surface::Full, parent, move |s| {
+        let Some(version) = heading.upgrade() else {
+            return;
+        };
+        version.set_text(s.about.get("PRETTY_NAME").map_or("UFlinux", String::as_str));
+        let mut lines = Vec::new();
+        let mut rows = rows.borrow_mut();
+        let mut values = s.about.clone();
+        values.insert("Renderer".into(), s.displays.renderer.clone());
+        values.insert(
+            "Displays".into(),
+            s.displays
+                .outputs
+                .iter()
+                .map(|o| {
+                    format!("{} {} {}", o.name, o.make, o.model)
+                        .trim()
+                        .to_owned()
                 })
-                .collect::<Vec<_>>();
-            rows.push(format!("Renderer: {}", s.displays.renderer));
-            rows.push(format!(
-                "Displays: {}",
-                s.displays
-                    .outputs
-                    .iter()
-                    .map(|o| format!("{} ({} {})", o.name, o.make, o.model))
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            ));
-            label.set_text(&rows.join("\n\n"));
+                .collect::<Vec<_>>()
+                .join(", "),
+        );
+        for (key, row) in rows.iter() {
+            row.set_visible(values.contains_key(key));
         }
+        for (key, mut value) in values {
+            let (idx, title, symbol) = match key.as_str() {
+                "PRETTY_NAME" => (1, "Distribution", "computer-symbolic"),
+                "VERSION_ID" => (1, "Distribution version", "help-about-symbolic"),
+                "MemTotal" => (0, "Installed memory", "media-flash-symbolic"),
+                "MemAvailable" => (0, "Available memory", "media-flash-symbolic"),
+                "Root storage" => (0, "Storage", "drive-harddisk-symbolic"),
+                "Architecture" | "Processor" => (0, key.as_str(), "computer-symbolic"),
+                "Renderer" | "Displays" => (2, key.as_str(), "video-display-symbolic"),
+                _ => (1, key.as_str(), ""),
+            };
+            if key.starts_with("Mem")
+                && let Some(n) = value
+                    .split_whitespace()
+                    .next()
+                    .and_then(|v| v.parse::<f64>().ok())
+            {
+                value = format!("{:.1} GiB", n / 1048576.);
+            }
+            if value.is_empty() {
+                value = "Unavailable".into();
+            }
+            lines.push(format!("{}: {value}", tr(title)));
+            if key == "PRETTY_NAME" {
+                continue;
+            }
+            let row = rows.entry(key.clone()).or_insert_with(|| {
+                let row = info(title, "", symbol);
+                row.set_subtitle_selectable(true);
+                if let Some(group) = groups[idx].upgrade() {
+                    group.add(&row);
+                }
+                row
+            });
+            row.set_subtitle(&value);
+        }
+        report.replace(lines.join("\n"));
     });
+    let controls = actions();
+    controls.set_halign(gtk::Align::Center);
     let copy = gtk::Button::with_label("Copy system information");
-    let text = summary.clone();
-    copy.connect_clicked(move |_| {
-        if let Some(display) = gtk::gdk::Display::default() {
-            display.clipboard().set_text(&text.text());
+    let weak = Rc::downgrade(app);
+    copy.connect_clicked(move |b| {
+        b.clipboard().set_text(&clipboard.borrow());
+        if let Some(app) = weak.upgrade() {
+            app.toast("System information copied");
         }
     });
-    parent.append(&copy);
-    parent.append(&button(app, "Refresh system information", || {
-        Action::Refresh {}
+    controls.append(&copy);
+    controls.append(&button(app, "Refresh system information", || {
+        Action::RefreshPage {
+            page: "about".into(),
+        }
     }));
+    parent.append(&controls);
 }

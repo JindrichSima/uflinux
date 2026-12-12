@@ -4,7 +4,7 @@ set -u
 state=/run/uflinux-splash
 stop_splash() {
 	[ -e "$state/started" ] || return 0
-	timeout 2 plymouth quit >/dev/null 2>&1 || :
+	timeout 2 plymouth quit "$@" >/dev/null 2>&1 || :
 	# Restrict cleanup to this daemon's executable and private, root-owned pidfile.
 	start-stop-daemon --stop --quiet --exec /usr/sbin/plymouthd \
 		--pidfile "$state/pid" --retry TERM/1/KILL/1 >/dev/null 2>&1 || :
@@ -26,15 +26,48 @@ case "${1:-}" in
 		umask 077
 		mkdir -p "$state" || exit 0
 		# Serial boot logs remain available; Plymouth owns only the local VT.
+		rm -f "$state/completed" "$state/shown"
 		touch "$state/started" || exit 0
-		if ! timeout 4 plymouthd --mode=boot --tty=/dev/tty1 --no-boot-log \
+		# Alpine uses mdev in the initramfs. Waiting for udev initialization
+		# there silently selects a text renderer even with a working DRM card.
+		set --
+		if [ -f "$state/initramfs-ready" ] && [ ! -d /run/udev/data ]; then
+			set -- "--kernel-command-line=$(cat /proc/cmdline) plymouth.ignore-udev plymouth.use-legacy-input"
+		fi
+		if ! timeout 4 plymouthd "$@" --mode=boot --tty=/dev/tty1 --no-boot-log \
 			--ignore-serial-consoles --graphical-boot --pid-file="$state/pid" \
 			>"$state/daemon.log" 2>&1 || ! timeout 2 plymouth show-splash >>"$state/daemon.log" 2>&1; then
 			stop_splash
 			logger -t uflinux-bootsplash 'Splash unavailable; continuing normal boot (see /run/uflinux-splash/daemon.log)'
+		else
+			touch "$state/shown"
 		fi
 		;;
+	release)
+		[ -e "$state/started" ] || exit 0
+		owner=greetd
+		[ ! -f /run/uflinux-live ] || owner=live
+		if ! install -m 600 -o "$owner" /dev/null /run/uflinux-first-frame ||
+			! timeout 2 plymouth deactivate; then
+			rm -f /run/uflinux-first-frame
+			stop_splash
+			exit 0
+		fi
+		# Do not block greetd, which is ordered after this service.
+		(
+			for _ in $(seq 1 150); do
+				[ -e "$state/started" ] || exit 0
+				if [ -s /run/uflinux-first-frame ]; then
+					stop_splash --retain-splash
+					break
+				fi
+				sleep 0.1
+			done
+			stop_splash
+			rm -f /run/uflinux-first-frame
+		) </dev/null >/dev/null 2>&1 &
+		;;
 	stop) stop_splash ;;
-	*) echo 'Usage: uflinux-bootsplash start|stop' >&2; exit 2 ;;
+	*) echo 'Usage: uflinux-bootsplash start|release|stop' >&2; exit 2 ;;
 esac
 exit 0

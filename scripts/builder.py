@@ -1462,6 +1462,7 @@ class Builder:
             stage_kernels(self, arch, directory, {LIVE_TARGET[arch]})
             command += ["--repository", kernel_index("/image-kernels", arch)]
         self.chroot(*command, extra_env={"UFLINUX_KERNEL_FLAVOR": live_flavor(arch),
+                                         "UFLINUX_COMPRESSED_LIVE": os.environ.get("UFLINUX_COMPRESSED_LIVE", "0"),
                                          "PATH": "/opt/uflinux/bin:" + self.env["PATH"],
                                          "complevel_zstd": "-" + str(LOCK["image"]["initramfs_level"]),
                                          "features_dir": "/project/aports/uflinux /etc/mkinitfs/features.d"})
@@ -1561,6 +1562,7 @@ class Builder:
         check_modloop_firmware_listing(listing)
         compression["modloop_device_firmware"] = False
         self.chroot("zstd", "--test", "/compression-check/" + initramfs)
+        self.chroot("sh", "/project/profiles/check-splash.sh", "zstd", "/compression-check/" + initramfs)
         report = self.out / "checks" / self.args.arch / "compression.json"
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps(compression, indent=2) + "\n")
@@ -1801,6 +1803,17 @@ class Builder:
         self.chroot("apk", "upgrade", "--repository", "/repo")
         self.verify_musl_installed()
         self.chroot("apk", "add", "--repository", "/repo", "uflinux", "uflinux-live", "uflinux-installer", "uflinux-installer-ui", "uflinux-installer-tui")
+        # Check the bundled entry points and split packages in the installed root.
+        self.chroot("apk", "info", "--installed",
+                    "gpu-screen-recorder", "uflinux-screencapture",
+                    "uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
+                    "uflinux-files-mount-helper", "uflinux-software", "uflinux-software-system",
+                    "uflinux-software-data", "uflinux-hardinfo2", "mission-center",
+                    "uflinux-rds", "uflinux-rds-server", "uflinux-rds-web",
+                    "uflinux-rds-system", "uflinux-rds-vaapi", "uflinux-rds-moonlight",
+                    "sshfs", "davfs2", "poppler-utils", "unzip", "fwupd", "vulkan-tools")
+        for program in ("gpu-screen-recorder", "gsr-kms-server", "uflinux-screencapture"):
+            self.chroot("test", "-x", f"/usr/bin/{program}")
         # Check the package trigger seeded both remotes before any user opens Flatpak.
         flatpak_repo = (self.root / "var/lib/flatpak/repo/config").read_text()
         for remote in ("flathub", "flatpark"):
@@ -1817,7 +1830,11 @@ class Builder:
             pass
         else:
             raise RuntimeError("apk accepted a damaged signed archive")
+        sysctl = "etc/sysctl.d/60-uflinux.conf"
+        if (self.root / sysctl).read_bytes() != (PROJECT / "aports/uflinux/uflinux-sysctl.conf").read_bytes():
+            raise RuntimeError(f"/{sysctl} differs from the packaged UFLinux defaults")
         defaults = {
+            sysctl: "\n# UFLinux upgrade preservation check\n",
             "etc/xdg/labwc/rc.xml": "\n<!-- UFLinux upgrade preservation check -->\n",
             "etc/xdg/xdg-desktop-portal/labwc-portals.conf": "\n# UFLinux upgrade preservation check\n",
         }

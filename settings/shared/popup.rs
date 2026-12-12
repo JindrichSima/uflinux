@@ -57,33 +57,39 @@ pub fn release_window_surface(window: &gtk::ApplicationWindow) {
         if window.is_visible() || !window.is_realized() {
             return;
         }
-        unsafe {
-            // The context is only present when accessibility is active; with
-            // GTK_A11Y=none there is no handler to drop and no abort to avoid.
-            let context = gtk::ffi::gtk_accessible_get_at_context(window.as_ptr().cast());
-            if !context.is_null() {
-                let signal = glib::gobject_ffi::g_signal_lookup(
-                    c"notify".as_ptr(),
-                    glib::translate::IntoGlib::into_glib(glib::Type::OBJECT),
-                );
-                let detail = glib::ffi::g_quark_from_static_string(c"realized".as_ptr());
-                glib::gobject_ffi::g_signal_handlers_disconnect_matched(
-                    context.cast(),
-                    glib::gobject_ffi::G_SIGNAL_MATCH_ID
-                        | glib::gobject_ffi::G_SIGNAL_MATCH_DETAIL
-                        | glib::gobject_ffi::G_SIGNAL_MATCH_DATA,
-                    signal,
-                    detail,
-                    std::ptr::null_mut(),
-                    std::ptr::null_mut(),
-                    window.as_ptr().cast(),
-                );
-                glib::gobject_ffi::g_object_unref(context.cast());
-            }
-        }
+        detach_surface_accessibility(&window);
         gtk::prelude::WidgetExt::unrealize(&window);
     });
 }
+/// A monitor can disappear before the delayed release runs. In that case
+/// the layer shell unrealizes the window itself.
+pub fn detach_surface_accessibility(window: &gtk::ApplicationWindow) {
+    unsafe {
+        // The context is only present when accessibility is active; with
+        // GTK_A11Y=none there is no handler to drop and no abort to avoid.
+        let context = gtk::ffi::gtk_accessible_get_at_context(window.as_ptr().cast());
+        if !context.is_null() {
+            let signal = glib::gobject_ffi::g_signal_lookup(
+                c"notify".as_ptr(),
+                glib::translate::IntoGlib::into_glib(glib::Type::OBJECT),
+            );
+            let detail = glib::ffi::g_quark_from_static_string(c"realized".as_ptr());
+            glib::gobject_ffi::g_signal_handlers_disconnect_matched(
+                context.cast(),
+                glib::gobject_ffi::G_SIGNAL_MATCH_ID
+                    | glib::gobject_ffi::G_SIGNAL_MATCH_DETAIL
+                    | glib::gobject_ffi::G_SIGNAL_MATCH_DATA,
+                signal,
+                detail,
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+                window.as_ptr().cast(),
+            );
+            glib::gobject_ffi::g_object_unref(context.cast());
+        }
+    }
+}
+
 pub const PANEL_HEIGHT: i32 = 40;
 
 pub fn select_monitor(window: &gtk::ApplicationWindow, output: &str) -> Option<gtk::gdk::Monitor> {

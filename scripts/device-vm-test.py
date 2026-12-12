@@ -8,6 +8,7 @@ import tempfile
 
 import pexpect
 
+from boot_frames import trace
 from kernel_packages import kernels
 from vm_control import SHELL_PROMPT
 
@@ -43,7 +44,8 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
     with disk.open("wb") as output:
         subprocess.run(["zstd", "-dc", args.image], stdout=output, check=True)
     command = ["qemu-system-" + args.arch, *platform, "-m", "2048", "-smp", "2",
-               "-nographic", "-no-reboot", "-snapshot",
+               "-display", "none", "-serial", "stdio", "-vga", "none",
+               "-device", "virtio-gpu-pci", "-qmp", f"unix:{disk.parent / 'qmp.sock'},server=on,wait=off", "-no-reboot", "-snapshot",
                "-drive", f"if=virtio,format=raw,file={disk}"]
     with args.log.open("w") as log:
         # Not `with pexpect.spawn(...)`: the context manager's teardown sends
@@ -55,7 +57,8 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
                               codec_errors="replace", timeout=300)
         try:
             guest.logfile_read = log
-            guest.expect("login:")
+            with trace(disk.parent, args.log.parent, args.log.stem):
+                guest.expect("login:")
             guest.sendline("user")
             guest.expect("Password:")
             guest.sendline("user")

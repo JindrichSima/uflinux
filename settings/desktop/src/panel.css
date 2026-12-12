@@ -17,10 +17,8 @@ popover.uflinux-popup-surface { padding: 8px; }
    needs its own rules. The card has a fixed width so the calendar and the
    notification list never resize the popover. */
 .uflinux-clock-card { min-width: 360px; }
-.uflinux-clock-card button,
-.uflinux-task-preview button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 8px; padding: 0 6px; min-height: 30px; margin: 0; }
-.uflinux-clock-card button:hover,
-.uflinux-task-preview button:hover { background: alpha(@theme_fg_color, 0.10); }
+.uflinux-clock-card button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 8px; padding: 0 6px; min-height: 30px; margin: 0; }
+.uflinux-clock-card button:hover { background: alpha(@theme_fg_color, 0.10); }
 .uflinux-clock-heading { opacity: 0.7; }
 .uflinux-clock-time { opacity: 0.7; }
 .uflinux-clock-card calendar { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; }
@@ -38,12 +36,64 @@ popover.uflinux-popup-surface { padding: 8px; }
 .uflinux-task-menu button:hover { background: alpha(@theme_fg_color, 0.10); }
 .uflinux-task-menu .uflinux-task-heading { opacity: 0.7; padding: 2px 6px 4px; }
 .uflinux-panel.software-renderer .uflinux-task-menu { box-shadow: none; }
-/* Each window preview has one icon/title/close header above its image.
-   The min-width stops the card resizing between apps. */
-.uflinux-task-preview { min-width: 260px; }
-.uflinux-task-preview .uflinux-preview-image { background: alpha(@theme_fg_color, 0.06); padding: 0; }
-.uflinux-task-preview .uflinux-preview-image:hover { background: alpha(@theme_fg_color, 0.10); }
-.uflinux-task-preview .uflinux-task-row { padding: 0; }
+/* Keep the shell's popup shape and let the tiles supply the inner spacing.
+   No transitions or effects on the captured texture itself. */
+popover.uflinux-preview-popup > contents {
+    padding: 5px;
+    border: 1px solid alpha(@theme_fg_color, 0.13);
+}
+.uflinux-task-preview button {
+    background: transparent;
+    color: @theme_fg_color;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    margin: 0;
+    padding: 0;
+    min-height: 28px;
+    min-width: 28px;
+    transition: none;
+}
+.uflinux-task-preview .uflinux-preview-tile {
+    border-radius: 10px;
+    padding: 6px;
+    font-weight: 600;
+}
+.uflinux-task-preview .uflinux-preview-tile.focused {
+    background: alpha(@theme_selected_bg_color, 0.09);
+    box-shadow: inset 0 -2px @theme_selected_bg_color;
+}
+.uflinux-task-preview .uflinux-preview-tile:hover,
+.uflinux-task-preview .uflinux-preview-nav:hover {
+    background: alpha(@theme_fg_color, 0.10);
+}
+.uflinux-task-preview .uflinux-preview-tile:active,
+.uflinux-task-preview .uflinux-preview-nav:active {
+    background: alpha(@theme_fg_color, 0.15);
+}
+.uflinux-task-preview .uflinux-preview-image {
+    background: alpha(@theme_fg_color, 0.055);
+    border-radius: 7px;
+    outline: 1px solid alpha(@theme_fg_color, 0.12);
+    outline-offset: -1px;
+}
+.uflinux-task-preview .uflinux-preview-close,
+.uflinux-task-preview .uflinux-preview-nav {
+    background: alpha(@theme_fg_color, 0.055);
+}
+.uflinux-task-preview .uflinux-preview-nav { min-height: 44px; }
+.uflinux-task-preview .uflinux-preview-close:hover {
+    background: var(--destructive-bg-color, #c42b1c);
+    color: var(--destructive-fg-color, white);
+}
+.uflinux-task-preview .uflinux-preview-close:active {
+    background: #a02217;
+    color: white;
+}
+.uflinux-task-preview button:focus-visible {
+    outline: 2px solid @theme_selected_bg_color;
+    outline-offset: -2px;
+}
 
 .desktop-icon {
     padding: 4px;

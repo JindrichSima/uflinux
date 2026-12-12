@@ -30,10 +30,12 @@ compressing.
 
 **Layout.** At or below `RAM_SPLIT_MIB` (4 GiB by default) the service sets up
 zram only, at priority 100, and leaves zswap off — a compressed cache in front
-of a compressed device would compress the same page twice. Above the split it
-sets up zram *and* a `/swapfile` at priority 10, and turns on zswap so the
-pages heading for that file are compressed first and written out only when the
-cache is full.
+of a compressed device would compress the same page twice. Above 4 GiB, the service can add disk swap at priority 10 in the background.
+It reserves at least 2 GiB or 15% of the filesystem, whichever is larger.
+MMC, USB and removable roots use zram alone unless `DISK_SWAP=yes` is set in
+`/etc/conf.d/uflinux-zram`. Use `DISK_SWAP=no` to skip disk swap everywhere.
+Zswap is global and may cache pages destined for zram too. Set `USE_ZSWAP=no`
+to skip enabling it. Check `/run/uflinux-zram/disk.log` for allocation failures.
 
 **Compressor.** LZ4 on low-end CPUs: `riscv64` or any CPU with two cores or fewer. Zstandard everywhere
 else. LZ4 wins where cores are scarce because it needs far less work per page;
@@ -70,7 +72,7 @@ so a `LABEL=` reference still names one thing.
 
 ## The swapfile
 
-A machine with more than 4 GiB gets a `/swapfile` because no UFLinux image
+An eligible machine can use a `/swapfile` because no UFLinux image
 creates a swap partition. The service creates it once, marks it `0600`, runs
 `mkswap -L uflinux-swap`, and enables it at the lower priority so zram is
 always filled first.

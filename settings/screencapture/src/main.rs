@@ -38,14 +38,14 @@ Usage:
   uflinux-screencapture --record [options]       Start a recording
 
 Options:
-  --target screen|window|area   What to capture (default: from settings)
+  --target screen|window|area   Window is for screenshots only (default: from settings)
   --delay SECONDS               Extra delay before capturing (max 30)
   --stop                        Stop the active recording
   --silent                      Do not show a notification on failure
   -h, --help                    Show this help
 
-Screenshots are written to the folder configured in Settings and copied to the
-clipboard. A recording is controlled from the taskbar.";
+Screenshots and recordings use the folder configured in Settings. With Window
+selected there, recording asks for an area. Control recording from the taskbar.";
 
 /// What the process was asked to do.
 #[derive(Clone, Copy, PartialEq, Eq)]

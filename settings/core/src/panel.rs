@@ -1,7 +1,7 @@
 //! Human-readable status and themed symbolic icon names for the panel.
 use crate::{Snapshot, power};
 
-pub fn status(s: &Snapshot) -> [(String, String); 3] {
+pub fn network_status(s: &Snapshot) -> (String, String) {
     let network = &s.network;
     let vpn_up = s
         .vpn
@@ -84,6 +84,11 @@ pub fn status(s: &Snapshot) -> [(String, String); 3] {
     } else {
         ("network-offline-symbolic".into(), "Disconnected".into())
     };
+    (net_icon, net_text)
+}
+
+pub fn status(s: &Snapshot) -> [(String, String); 3] {
+    let (net_icon, net_text) = network_status(s);
     let device = s
         .audio
         .outputs
@@ -154,6 +159,24 @@ pub fn status(s: &Snapshot) -> [(String, String); 3] {
 mod tests {
     use super::*;
     use crate::{AudioDevice, Battery, Service, VpnTunnel};
+    #[test]
+    fn wired_status_survives_wifi_block() {
+        let mut state = Snapshot::default();
+        state.network.available = true;
+        state.network.wifi_hardware_blocked = true;
+        state.network.services.push(Service {
+            kind: "ethernet".into(),
+            name: "Wired".into(),
+            state: "configuration".into(),
+            ..Default::default()
+        });
+        assert_eq!(network_status(&state).1, "Connecting to Wired");
+        state.network.services[0].state = "ready".into();
+        assert_eq!(network_status(&state).1, "Wired · limited connectivity");
+        state.network.services[0].state = "online".into();
+        assert_eq!(network_status(&state).1, "Wired");
+    }
+
     #[test]
     fn panel_tracks_connections_audio_and_battery() {
         let mut s = Snapshot::default();

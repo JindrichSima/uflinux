@@ -257,10 +257,10 @@ impl SettingsAggregator {
     }
 
     fn resolve_appearance(state: &mut SettingsState) {
-        let mut color_scheme_val = 0u32;
+        let mut color_scheme_val = 1u32;
         if let Some(cs) = state.get(NS_GNOME_DESKTOP_INTERFACE, KEY_COLOR_SCHEME) {
             if let Value::Str(s) = &*cs {
-                color_scheme_val = map_color_scheme(s.as_str());
+                color_scheme_val = map_color_scheme(s.as_str()).max(1);
             }
         } else if let Some(pref_dark) = state.get(
             NS_GNOME_DESKTOP_INTERFACE,

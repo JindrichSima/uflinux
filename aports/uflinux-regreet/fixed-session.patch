@@ -38,6 +38,26 @@ index 6b210dd..66cc6da 100644
                      connect_clicked => Self::Input::ToggleManualSess,
                  },
                  #[template_child]
+@@ -366,6 +366,19 @@
+ 
+         // For some reason, the GTK settings are reset when changing monitors, so apply them after
+         // full-screening.
++        // Release the retained boot frame only after GTK has painted.
++        root.add_tick_callback(|_, clock| {
++            let handler = std::rc::Rc::new(std::cell::RefCell::new(None));
++            let once = handler.clone();
++            let id = clock.connect_after_paint(move |clock| {
++                if let Some(id) = once.borrow_mut().take() {
++                    clock.disconnect(id);
++                }
++                let _ = std::fs::write("/run/uflinux-first-frame", b"greeter");
++            });
++            handler.replace(Some(id));
++            gtk::glib::ControlFlow::Break
++        });
+         setup_settings(&model, &root);
+         setup_users_sessions(&model, &widgets);
+ 
 diff --git a/src/gui/model.rs b/src/gui/model.rs
 index e9415da..2a3ab9f 100644
 --- a/src/gui/model.rs

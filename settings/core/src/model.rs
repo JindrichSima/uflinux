@@ -15,6 +15,8 @@ pub struct Snapshot {
     #[serde(default)]
     pub power: Power,
     #[serde(default)]
+    pub idle: crate::power::IdlePolicy,
+    #[serde(default)]
     pub boot: Boot,
     #[serde(default)]
     pub screen_capture: ScreenCapture,
@@ -78,17 +80,67 @@ pub struct Service {
     pub proxy: Proxy,
     pub config: ConnectionConfig,
 }
-/// BlueZ view. `available` is false when org.bluez has no owner, so the UI
-/// hides the tab entirely instead of showing an empty page.
-#[derive(Clone, Default, Serialize, Deserialize)]
+/// Device modules publish data only. The desktop owns the GTK controls.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BluetoothControl {
+    pub id: String,
+    pub label: String,
+    pub value: String,
+    #[serde(default)]
+    pub choices: Vec<String>,
+    #[serde(default)]
+    pub quick: bool,
+}
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct BluetoothPrompt {
+    pub id: u64,
+    pub device: String,
+    pub message: String,
+    pub input: bool,
+    pub display: bool,
+}
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct BluetoothTransfer {
+    pub id: String,
+    pub name: String,
+    pub status: String,
+    pub percent: Option<u8>,
+}
+
+/// Hardware detection is independent of BlueZ so the off switch remains reachable.
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Bluetooth {
+    pub enabled: bool,
+    pub blocked: bool,
+    pub running: bool,
+    pub prompt: Option<BluetoothPrompt>,
+    pub receiving: bool,
+    pub transfers: Vec<BluetoothTransfer>,
+    pub pairing: Option<String>,
     pub available: bool,
     pub powered: bool,
     pub discovering: bool,
     pub devices: Vec<BluetoothDevice>,
 }
-#[derive(Clone, Default, Serialize, Deserialize)]
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WatchAlerts {
+    pub apps: Vec<String>,
+    pub detail: u32,
+}
+
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BluetoothDevice {
+    pub busy: bool,
+    pub module_error: bool,
+    pub alerts: WatchAlerts,
+    pub address: String,
+    pub icon: String,
+    pub module: String,
+    pub controls: Vec<BluetoothControl>,
     pub path: String,
     pub name: String,
     pub alias: String,
@@ -249,11 +301,27 @@ pub struct Appearance {
     pub window_previews: bool,
     pub wallpapers: Vec<Wallpaper>,
     pub color: String,
-    /// `"default"`, `"prefer-dark"`, `"force-dark"` or `"force-light"`. The
-    /// window applies it to itself; the desktop shell's panels follow the theme.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub solid_backgrounds: std::collections::BTreeMap<String, String>,
+    /// Effective session scheme in snapshots. Older on-disk values are migrated to GSettings.
     #[serde(default = "follow_desktop")]
     pub color_scheme: String,
 }
+impl Appearance {
+    /// Resolve a display-specific choice before the shared background.
+    pub fn background(&self, output: &str) -> (Option<&Wallpaper>, &str) {
+        for target in [output, "*"] {
+            if let Some(color) = self.solid_backgrounds.get(target) {
+                return (None, color);
+            }
+            if let Some(wallpaper) = self.wallpapers.iter().rev().find(|w| w.output == target) {
+                return (Some(wallpaper), &self.color);
+            }
+        }
+        (None, &self.color)
+    }
+}
+
 impl Default for Appearance {
     fn default() -> Self {
         Self {
@@ -264,6 +332,7 @@ impl Default for Appearance {
                 fit: "fill".into(),
             }],
             color: "#102c46".into(),
+            solid_backgrounds: Default::default(),
             color_scheme: "default".into(),
         }
     }
@@ -313,6 +382,10 @@ pub struct ScreenCapture {
 #[derive(Clone, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct CaptureCapabilities {
+    /// None until the first probe finishes, or when reading an older snapshot.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub backend_installed: Option<bool>,
+    /// The installed recorder successfully reported its capabilities.
     pub backend_available: bool,
     pub image_formats: Vec<String>,
     pub video_codecs: Vec<String>,
@@ -436,9 +509,9 @@ pub enum CaptureTarget {
 impl CaptureTarget {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Screen => "Entire screen",
-            Self::Window => "Window",
-            Self::Area => "Selection",
+            Self::Screen => "Screen",
+            Self::Window => "Window (screenshots only)",
+            Self::Area => "Area",
         }
     }
 }
@@ -1115,6 +1188,12 @@ pub struct NvidiaGpu {
 #[serde(tag = "action", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum Action {
     Refresh {},
+    SetIdle {
+        policy: crate::power::IdlePolicy,
+    },
+    RefreshPage {
+        page: String,
+    },
     SetPowerProfile {
         profile: PowerProfile,
     },
@@ -1157,6 +1236,17 @@ pub enum Action {
         enabled: bool,
     },
     BluetoothScan {},
+    BluetoothStopScan {},
+    BluetoothCancelPair {},
+    BluetoothReply { id: u64, answer: Option<String> },
+    BluetoothRename { device: String, alias: String },
+    BluetoothRefresh { device: String },
+    BluetoothUnlock { device: String, key: String, remember: bool },
+    BluetoothAlerts { device: String, alerts: WatchAlerts },
+    BluetoothControl { device: String, id: String, value: String },
+    BluetoothReceive { enabled: bool },
+    BluetoothSend { device: String, files: Vec<String> },
+    BluetoothTransfer { id: String, accept: bool },
     BluetoothPair {
         device: String,
     },
@@ -1389,6 +1479,7 @@ pub enum NvidiaSystemAction {
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "operation", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum SystemAction {
+    Bluetooth { enabled: bool },
     Status {},
     PowerStatus {},
     SetPowerProfile {

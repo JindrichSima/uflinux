@@ -7,6 +7,11 @@ Papirus-Dark icons and the selected GTK theme. Login starts it hidden with its d
 widgets, layout and application catalog prepared. It retains these between
 openings; GTK and the compositor draw buffers when the window is mapped.
 
+Both Terminal shortcuts use Ptyxis and request a new window when available.
+Right-click a desktop icon or use Menu or Shift+F10 to open it, show it in
+Files, or move it to Trash. Escape dismisses the menu. Read-only desktops
+disable Move to Trash.
+
 The left column contains Files, Terminal, Settings and the default web browser
 when installed. All Applications opens the alphabetical catalog. Typing in
 Search shows indexed applications first, then matching file and folder names
@@ -54,13 +59,13 @@ catalog while hidden, and monitor removal dismisses the menu. Resident memory
 is part of the desktop's background cost; the old nonresident measurements in
 the validation record do not establish this version's memory or latency.
 
-The taskbar has separate Network, Sound and Power buttons with Papirus-Dark symbolic
+The taskbar has separate Network, [Bluetooth](bluetooth.md), Sound and Power buttons with Papirus-Dark symbolic
 icons. They track connection, output volume and battery state. Sound includes
 input/output and application controls; Power includes battery information,
-brightness and power profiles. Network and Sound are tabbed — Wi-Fi, Ethernet,
-Bluetooth and VPN, or Output and Input — inside one fixed frame, so switching
+brightness and power profiles. Network and Sound are tabbed — Wi-Fi, Ethernet
+and VPN, or Output and Input — inside one fixed frame, so switching
 tabs does not resize the flyout. The corresponding Settings page provides advanced
-controls. Open a panel directly with `uflinux-desktop --panel network|sound|power
+controls. Open a panel directly with `uflinux-desktop --panel network|bluetooth|sound|power
 --output NAME`. The settings service reads system batteries and updates the panel
 after device changes. Desktop systems use a bolt icon.
 
@@ -68,13 +73,17 @@ Beside the Start button, application buttons come from the pinned favourites in
 `$XDG_CONFIG_HOME/uflinux/taskbar.json` plus the running-window groups. A first
 session, which has no such file yet, starts from the web browser, Files and
 Software, in that order. Right click opens a menu listing the group's windows with
-a close button each, and,
-for applications, entries to launch another window, pin or unpin the button and
-close all windows. Resting the pointer on a running app opens thumbnail cards
-with activation and close controls. Each card uses the same bordered,
-shadow-raised surface as the clock and Start menu popovers, and a thumbnail
-keeps no hover highlight of its own, so only the title and close buttons react
-to the pointer. Settings → Appearance → Window previews controls both these
+a close button each. Apps advertising a new-window action offer New Window.
+Other apps offer Activate when running and Open when closed. The menu also
+allows pinning, unpinning and closing all windows. A missing pinned app can
+still be unpinned after a failed launch. Resting the pointer on a running app opens a preview
+with a tile for each window. Click anywhere on a tile to activate its window
+or use the separate close button in the upper corner. The focused window
+uses the taskbar's accent underline. Hover over a shortened title to read it
+in full. When a group overflows, the side arrows and mouse wheel move one
+window at a time. Narrow displays keep the horizontal scroller instead.
+
+Settings → Appearance → Window previews controls both these
 images and labwc's native Alt+Tab thumbnail grid; it defaults to enabled. With
 previews disabled, hover cards retain window titles and Alt+Tab uses the classic
 list. Pinned buttons can be rearranged by dragging one onto another; the new
@@ -85,13 +94,25 @@ the popover is open and dismisses notifications individually or together. Mako
 itself is styled as dark rounded cards grouped by summary, anchored bottom-right
 above the panel.
 
-Taskbar capture runs only while cards are visible, at up to two frames per second
-per window and four frames per second in total. Images are at most 320 × 180;
-the cache holds at most 64 images (under 16 MiB), expiring after 30 seconds.
-One source buffer at a time is limited to 16 megapixels / 64 MiB. Images stay in
-memory. Unsupported capture, oversized sources, and ambiguous app-ID/title pairs
-fall back to icons and titles. Minimized windows may show a cached image or the
-fallback. Alt+Tab rendering is handled directly by labwc.
+The taskbar starts preparing a preview after 80 ms of hover. The first card
+appears after 250 ms when its images are ready. Moving to another running app
+reuses the same popup on that monitor and aims for a 100 ms handoff. After
+500 ms the card opens with icons for any missing images. The image area stays
+the same size if a late snapshot arrives. The pointer has 250 ms to cross
+between a button and its card.
+
+Each new hover requests a fresh snapshot of each visible window. Scrolling
+requests snapshots for newly exposed tiles. The worker exits after each batch.
+Titles follow window changes without recapturing, and closing the card releases
+its images. There is no background refresh or cache between hovers.
+
+The shell allows four captures per rolling second across all monitors. It
+uses one source buffer at a time, limited to 16 megapixels / 64 MiB. A card
+holds up to 64 filtered images of at most 320 × 180 pixels each (under 15 MiB
+of pixel data). In larger groups, scrolling back to an evicted image can
+request it again. Unsupported capture, oversized sources, minimized windows
+and ambiguous app-ID/title pairs fall back to icons and titles.
+Alt+Tab rendering is handled directly by labwc.
 
 StatusNotifier icons sit behind a single chevron at the right end of the taskbar,
 like the hidden-icons flyout on Windows, so background apps never push the clock

@@ -100,6 +100,31 @@ def click(label):
     raise AssertionError(f'Could not activate {label} in the Files picker')
 
 
+def select_files(*names):
+    Atspi.init()
+    frame = find(Atspi.get_desktop(0), 'UFLinux Files Test', Atspi.Role.FRAME)
+    assert frame
+    remaining = set(names)
+    queue = [(frame, [])]
+    while queue and remaining:
+        node, ancestors = queue.pop(0)
+        for index in range(min(node.get_child_count(), 40)):
+            child = node.get_child_at_index(index)
+            if not child:
+                continue
+            trail = ancestors + [(node, index)]
+            name = child.get_name()
+            if name in remaining:
+                for parent, position in reversed(trail):
+                    selection = Atspi.Accessible.get_selection_iface(parent)
+                    if selection:
+                        assert Atspi.Selection.select_child(selection, position), name
+                        remaining.remove(name)
+                        break
+            queue.append((child, trail))
+    assert not remaining, remaining
+
+
 def dismiss(_path):
     click('Cancel')
 
@@ -135,4 +160,39 @@ with tempfile.TemporaryDirectory(prefix='uflinux-picker-') as scratch:
     assert response == 0, (response, results)
     assert results['uris'] == [(folder / 'report.txt').as_uri()], results
     assert not (folder / 'report.txt').exists(), 'The picker leaves file creation to the caller'
-print('Portal owner, Files activation and reuse, cancel and Save File passed')
+    response, results = response_for(
+        'OpenFile', dict(params, directory=GLib.Variant('b', True)), lambda _: click('Select'))
+    assert response == 0 and results['uris'] == [folder.as_uri()], (response, results)
+
+    report = folder / 'report.txt'
+    report.write_text('keep')
+    response, results = response_for('SaveFiles', dict(
+        params, files=GLib.Variant('aay', [b'report.txt\0', b'summary.txt\0'])), accept)
+    assert response == 0 and results['uris'] == [
+        Gio.File.new_for_path(str(folder / 'report (1).txt')).get_uri(), (folder / 'summary.txt').as_uri()], (response, results)
+    assert list(folder.iterdir()) == [report] and report.read_text() == 'keep'
+
+    text = ('Plain text', [(0, '*.txt')])
+    response, results = response_for('SaveFile', dict(
+        params,
+        current_name=GLib.Variant('s', 'summary.txt'),
+        filters=GLib.Variant('a(sa(us))', [text, ('All', [(0, '*')])]),
+        current_filter=GLib.Variant('(sa(us))', text),
+        choices=GLib.Variant('a(ssa(ss)s)', [('notes', 'Include notes', [], 'true')]),
+    ), accept)
+    assert response == 0 and results['uris'] == [(folder / 'summary.txt').as_uri()], results
+    assert results['choices'] == [('notes', 'true')] and results['current_filter'] == text, results
+
+    second = folder / 'another.txt'
+    second.write_text('also keep')
+    (folder / 'excluded.png').write_bytes(b'')
+
+    def open_both(_path):
+        select_files(report.name, second.name)
+        click('Open')
+
+    response, results = response_for('OpenFile', dict(
+        params, multiple=GLib.Variant('b', True), filters=GLib.Variant('a(sa(us))', [text]),
+    ), open_both)
+    assert response == 0 and set(results['uris']) == {report.as_uri(), second.as_uri()}, results
+print('Portal owner, reuse, cancellation, multi-select, folder selection, Save File, Save Files and options passed')

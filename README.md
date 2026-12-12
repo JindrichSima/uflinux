@@ -42,12 +42,12 @@ supplementary artifact and cannot block a release. A configured test is not evid
 successful run: use the workflow results and attached build records to determine
 which architectures have actually passed.
 
-The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre, Hardinfo2, Mission Center, Loupe, htop, Mako, Transmission, Celluloid, GNOME Disks, File Roller,
+The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre, Hardinfo2, Mission Center, Loupe, htop, Transmission, Celluloid, GNOME Disks, File Roller,
 and ConnMan with iwd, PipeWire with
 pipewire-pulse, WirePlumber, and UFLinux Settings in Rust and plain GTK4. ConnMan's
-SNTP client handles time synchronization. The taskbar opens a combined quick-settings
-flyout with Wi-Fi, Ethernet, Bluetooth and WireGuard VPN tabs, and separate Output and
-Input audio tabs. Mako shows GNOME-like notification cards above the clock at the bottom
+SNTP client handles time synchronization. The taskbar has dedicated Network, Sound and Power menus.
+[Bluetooth](docs/bluetooth.md) appears on systems with a radio and starts off
+on new installations. Its menu includes pairing and connected device controls. The desktop shows notification cards above the clock at the bottom
 right, and the clock opens a calendar with a notification centre. Taskbar buttons can be
 pinned, reordered by dragging and previewed on hover, and a first session starts with the
 web browser, Files and Software pinned, in that order. Print Screen opens a GNOME-style screenshot and recording tool that saves WebP
@@ -73,11 +73,11 @@ The live ISO also retains **live / live**, with passwordless local `doas`; root 
 and SSH is disabled. Installation creates a new password-protected user and does
 not copy the live account or its autologin settings.
 
-Installation uses an existing **XFS `/`** and a separate `/boot`: a **FAT32 ESP**
-for UEFI, or **ext4** for native BIOS and other non-UEFI boot. The installer does not partition
-or format disks. Architecture boot requirements still apply. Board images skip the
-installer entirely: they are written to the whole SD card or eMMC and carry their
-own bootloader, kernel and root partition.
+The graphical and text wizards can **erase and repartition a whole disk** or use
+prepared partitions. The mounted-target CLI requires existing filesystems.
+Use XFS or F2FS for root and a separate FAT32 boot partition for UEFI or
+x86 BIOS. Native POWER uses ext4 for boot. See the [installation guide](docs/installing.md)
+for additional boot partitions. Board images overwrite the whole target device.
 
 - [GitHub setup and publishing](docs/github.md)
 - [This repository’s signing and Pages setup](docs/github-setup.md)

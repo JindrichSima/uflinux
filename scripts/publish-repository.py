@@ -144,7 +144,6 @@ def main():
                     if arch == "riscv64":
                         if not result.get("grub_menu") or result.get("iso_sha256") != sha(iso):
                             raise ValueError("Missing RISC-V GRUB menu verification")
-                        continue
                     if result.get("musl") != LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]:
                         raise ValueError("Missing installed musl verification for " + arch)
                     if not result.get("xfs_install_reboot") or result.get("iso_sha256") != sha(iso):
@@ -156,7 +155,7 @@ def main():
                                                                "boot_menu_restored_by_cli")):
                             raise ValueError("Missing GRUB boot-mode verification for " + mode)
                         memory = result.get("settings_512m") or {}
-                        if memory.get("ram_mib") != 512 or memory.get("swap") is not False or memory.get("oom") is not False:
+                        if memory.get("ram_mib") != 512 or memory.get("swap") is not True or memory.get("disk_swap") is not False or memory.get("oom") is not False:
                             raise ValueError("Missing installed 512 MiB Settings acceptance for " + mode)
                         if mode == "bios" and not result.get("network_clock"):
                             raise ValueError("Missing real ConnMan+iwd and ConnMan SNTP verification")

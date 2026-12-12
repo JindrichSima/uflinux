@@ -69,8 +69,10 @@ required -= local
 # ones were already dropped by the rule that built `required`; mission-center is
 # the one this list saves from a demand Alpine cannot satisfy.
 APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
-                 "uflinux-software", "uflinux-hardinfo2", "mission-center",
-                 "uflinux-rds", "uflinux-rds-vaapi", "uflinux-rds-moonlight"}
+                 "uflinux-files-mount-helper", "uflinux-software", "uflinux-software-system",
+                 "uflinux-software-data", "uflinux-hardinfo2", "mission-center",
+                 "uflinux-rds", "uflinux-rds-server", "uflinux-rds-web", "uflinux-rds-system",
+                 "uflinux-rds-vaapi", "uflinux-rds-moonlight"}
 # The browser is decided in one place, so the gate cannot be a list someone has to
 # keep in step with it: whatever an image installs as its browser is demanded of the
 # apps index, and a name added to the browser set without a recipe behind it fails

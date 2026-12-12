@@ -186,21 +186,22 @@ for env_file in ("uflinux-session", "labwc-environment"):
     assert "ENV=/etc/profile.d/30-uflinux-prompt.sh" in (ROOT / "aports/uflinux" / env_file).read_text(), \
         f"{env_file} must export ENV so interactive ash loads the prompt"
 # The tuning is only live if the split package that every image installs owns
-# the drop-ins: the OpenRC sysctl and modules services apply /usr/lib/sysctl.d
-# and /usr/lib/modules-load.d, and udev applies /usr/lib/udev/rules.d. Dropping
+# the drop-ins: OpenRC applies /etc/sysctl.d and /usr/lib/modules-load.d,
+# and udev applies /usr/lib/udev/rules.d. Dropping
 # a path from the amove list ships the file in the umbrella package instead,
 # where no profile installs it, and the tuning silently stops applying.
-for path in ("/usr/lib/sysctl.d/60-uflinux.conf", "/usr/lib/modules-load.d/uflinux-fq-codel.conf",
+for path in ("/etc/sysctl.d/60-uflinux.conf", "/usr/lib/modules-load.d/uflinux-fq-codel.conf",
              "/usr/lib/udev/rules.d/60-uflinux-bfq.rules"):
     assert f'"$pkgdir{path}"' in uflinux_apkbuild, \
         f"the tuning drop-in must be installed to {path}"
-for claimed in ("usr/lib/sysctl.d", "usr/lib/modules-load.d", "usr/lib/udev/rules.d"):
+for claimed in ("etc/sysctl.d/60-uflinux.conf", "usr/lib/modules-load.d", "usr/lib/udev/rules.d"):
     assert claimed in uflinux_apkbuild.split("defaults() {", 1)[1].split("\n}", 1)[0], \
         f"uflinux-defaults must claim {claimed}"
 # fq_codel is a module in the UFLinux kernel, so the qdisc default is inert
 # without the load list; and the congestion control must stay unset so the
 # kernel's BBRv3 default survives.
 sysctl = (ROOT / "aports/uflinux/uflinux-sysctl.conf").read_text()
+assert "vm.swappiness = 130" in sysctl.splitlines()
 assert "net.core.default_qdisc = fq_codel" in sysctl
 assert "net.ipv4.tcp_congestion_control =" not in sysctl, \
     "Setting the congestion control here would override the kernel's BBRv3 default"
@@ -218,6 +219,9 @@ assert "modules sysctl" in device_rootfs, \
 # shell pins the same layout the desktop installs above; the libadwaita window
 # asks the toolkit for the layout, which is why the image has to set it.
 settings_shell = (ROOT / "settings/shared/widgets.rs").read_text()
+labwc = ET.parse(ROOT / "aports/uflinux/labwc-rc.xml")
+assert labwc.findtext("./theme/titlebar/layout") == ":iconify,max,close", \
+    "labwc title bars must omit the icon and retain all three window buttons"
 assert 'header.set_decoration_layout(Some("icon:minimize,maximize,close"))' in settings_shell, \
     "The Settings header bar must pin all three window buttons"
 assert "set_show_title_buttons(true)" in settings_shell, \

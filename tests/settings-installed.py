@@ -30,6 +30,15 @@ DESKTOP_LOG = Path(f"/run/user/{user.pw_uid}/uflinux-desktop.log")
 # which a real device is worth a second compression layer in front of. Checking
 # this here is what noticed that sizing before choosing the compressor left zram
 # unformatted and therefore absent on every installed machine.
+sysctl_defaults = Path("/etc/sysctl.d/60-uflinux.conf")
+for line in sysctl_defaults.read_text().splitlines():
+    key, separator, expected = line.partition("#")[0].partition("=")
+    if separator:
+        key = key.strip()
+        actual = (Path("/proc/sys") / key.replace(".", "/")).read_text().strip()
+        assert actual == expected.strip(), f"{key}: expected {expected.strip()}, got {actual}"
+for key in ("dirty_background_ratio", "dirty_ratio"):
+    assert (Path("/proc/sys/vm") / key).read_text().strip() == "0", f"vm.{key} overrides the byte limits"
 swaps = [line.split() for line in Path("/proc/swaps").read_text().splitlines()[1:]]
 assert len(swaps) == 1 and re.fullmatch(r"/dev/zram[0-9]+", swaps[0][0]), \
     f"zram must be the only swap device: {swaps}"
@@ -241,7 +250,13 @@ assert state()['audio']['available']
 assert list(processes('labwc')) and desktop_pid() == desktop
 messages = subprocess.check_output(['dmesg'], text=True)
 assert 'Out of memory' not in messages and 'Killed process' not in messages
-metrics = {'ram_mib': 512, 'swap': False, 'displays': 1,
+swaps = [line.split() for line in Path('/proc/swaps').read_text().splitlines()[1:]]
+metrics = {'ram_mib': 512, 'swap': bool(swaps),
+           'disk_swap': any(not row[0].startswith('/dev/zram') for row in swaps),
+           'zram_memory_bytes': sum(int((Path('/sys/block') / Path(row[0]).name / 'mm_stat').read_text().split()[2])
+                                    for row in swaps if row[0].startswith('/dev/zram')),
+           'swap_devices': [{'device': row[0], 'priority': int(row[4]), 'size_kib': int(row[2]), 'used_bytes': int(row[3]) * 1024}
+                            for row in swaps], 'displays': 1,
            'service_pss_bytes': pss(service_pid), 'desktop_initial_pss_bytes': initial_pss,
            'desktop_closed_pss_bytes': closed_pss, 'full_ui_pss_bytes': full_pss,
            'exercise_seconds': round(time.monotonic() - started, 2), 'oom': False,

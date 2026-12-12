@@ -264,20 +264,19 @@ pub fn rgba_pixels(
         (tw as f64 * scale).max(1.0) as u32,
         (th as f64 * scale).max(1.0) as u32,
     );
+    if (ow, oh) != (tw, th) {
+        return Some(filtered_thumbnail(
+            bytes,
+            (w, h),
+            format,
+            transform,
+            (ow, oh),
+        ));
+    }
     let mut out = Vec::with_capacity((ow * oh * 4) as usize);
     for y in 0..oh {
         for x in 0..ow {
-            let (tx, ty) = (x * tw / ow, y * th / oh);
-            let (sx, sy) = match transform {
-                0 => (tx, ty),
-                1 => (w - 1 - ty, tx),
-                2 => (w - 1 - tx, h - 1 - ty),
-                3 => (ty, h - 1 - tx),
-                4 => (w - 1 - tx, ty),
-                5 => (ty, tx),
-                6 => (tx, h - 1 - ty),
-                _ => (w - 1 - ty, h - 1 - tx),
-            };
+            let (sx, sy) = source_pixel(x, y, w, h, transform);
             let i = ((sy as usize * w as usize) + sx as usize) * 4;
             let p = u32::from_ne_bytes(bytes[i..i + 4].try_into().ok()?);
             let bgr = matches!(format, wl_shm::Format::Xbgr8888 | wl_shm::Format::Abgr8888);
@@ -303,6 +302,70 @@ pub fn rgba_pixels(
         }
     }
     Some((ow as i32, oh as i32, out))
+}
+// Average the source footprint in premultiplied space, before converting
+// to straight RGBA. Limit very large footprints to an evenly spaced grid
+// so work and memory access stay bounded even for ultrawide sources.
+fn filtered_thumbnail(
+    bytes: &[u8],
+    (w, h): (u32, u32),
+    format: wl_shm::Format,
+    transform: u32,
+    (ow, oh): (u32, u32),
+) -> (i32, i32, Vec<u8>) {
+    fn samples(index: u32, src: u32, dst: u32) -> impl Iterator<Item = u32> + Clone {
+        let start = (u64::from(index) * u64::from(src) / u64::from(dst)) as u32;
+        let end = (u64::from(index + 1) * u64::from(src) / u64::from(dst)) as u32;
+        let count = (end - start).min(8);
+        (0..count).map(move |i| start + (2 * i + 1) * (end - start) / (2 * count))
+    }
+    let (tw, th) = if transform % 2 == 1 { (h, w) } else { (w, h) };
+    let alpha = matches!(format, wl_shm::Format::Argb8888 | wl_shm::Format::Abgr8888);
+    let bgr = matches!(format, wl_shm::Format::Xbgr8888 | wl_shm::Format::Abgr8888);
+    let mut out = Vec::with_capacity((ow * oh * 4) as usize);
+    for y in 0..oh {
+        let rows = samples(y, th, oh);
+        for x in 0..ow {
+            let cols = samples(x, tw, ow);
+            let (mut r, mut g, mut b, mut a, mut n) = (0u32, 0u32, 0u32, 0u32, 0u32);
+            for ty in rows.clone() {
+                for tx in cols.clone() {
+                    let (sx, sy) = source_pixel(tx, ty, w, h, transform);
+                    let i = ((sy * w + sx) * 4) as usize;
+                    let p = u32::from_ne_bytes(bytes[i..i + 4].try_into().unwrap());
+                    r += (p >> 16) & 255;
+                    g += (p >> 8) & 255;
+                    b += p & 255;
+                    a += if alpha { p >> 24 } else { 255 };
+                    n += 1;
+                }
+            }
+            if bgr {
+                std::mem::swap(&mut r, &mut b);
+            }
+            let straight = |c: u32| ((c * 255 + a / 2) / a.max(1)).min(255) as u8;
+            out.extend_from_slice(&[
+                straight(r),
+                straight(g),
+                straight(b),
+                ((a + n / 2) / n) as u8,
+            ]);
+        }
+    }
+    (ow as i32, oh as i32, out)
+}
+
+fn source_pixel(tx: u32, ty: u32, w: u32, h: u32, transform: u32) -> (u32, u32) {
+    match transform {
+        0 => (tx, ty),
+        1 => (w - 1 - ty, tx),
+        2 => (w - 1 - tx, h - 1 - ty),
+        3 => (ty, h - 1 - tx),
+        4 => (w - 1 - tx, ty),
+        5 => (ty, tx),
+        6 => (tx, h - 1 - ty),
+        _ => (w - 1 - ty, h - 1 - tx),
+    }
 }
 fn wait(
     connection: &Connection,

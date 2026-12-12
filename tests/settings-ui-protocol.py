@@ -96,8 +96,7 @@ def network_tabs():
     labels=[]
     if 'wifi' in kinds or n['wifi_hardware_blocked'] or n['wifi_software_blocked']:labels.append('Wi-Fi')
     if 'ethernet' in kinds:labels.append('Ethernet')
-    if s['bluetooth']['available']:labels.append('Bluetooth')
-    if s['vpn']['available']:labels.append('VPN')
+    if s['vpn']['available'] or s['vpn']['activatable']:labels.append('VPN')
     return labels
 def diagnostics():
     try:
@@ -137,7 +136,7 @@ def window_size():
     frame=next(a for a in tree() if a.getRoleName()=='frame')
     return frame.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
 page('network')
-# The Store-style sidebar keeps search visible at the default window width.
+# Search stays visible at the default window width.
 search=wait(lambda:find('Search settings'),'The sidebar search field is missing')
 assert search.getRoleName() in ('entry','text'),'Sidebar search has an unexpected role: '+search.getRoleName()
 assert search.getState().contains(pyatspi.STATE_SHOWING),'Sidebar search is not visible'
@@ -164,16 +163,86 @@ wait(date_page_shown, 'Selecting Date & Time did not open its page')
 assert any(node.name == 'Date & Time' and node.getRoleName() == 'grouping'
            and node.getState().contains(pyatspi.STATE_SHOWING) for node in tree()), \
     'The Date & Time page heading is missing'
+def unchanged_apply(name):
+    button = wait(lambda: next((a for a in tree() if a.name in ('Apply', name)
+                                and a.getRoleName() in ('button', 'push button')
+                                and a.getState().contains(pyatspi.STATE_SHOWING)), None),
+                  'Missing '+name)
+    assert not button.getState().contains(pyatspi.STATE_SENSITIVE), name+' enabled without a change'
+
+unchanged_apply('Apply time zone')
+page('power')
+unchanged_apply('Apply power button settings')
 page('network')
-assert search.queryEditableText().setTextContents('clock')
-wait(date_page_shown, 'Searching for clock did not select Date & Time')
-assert search.queryEditableText().setTextContents('')
+def search_for(text, result):
+    command('wtype','-M','ctrl','-k','f','-m','ctrl')
+    wait(lambda:search.getState().contains(pyatspi.STATE_FOCUSED), 'Ctrl+F did not focus search')
+    assert search.queryEditableText().setTextContents(text)
+    wait(lambda:find(result), 'Search did not return '+result)
+
+search_for('clock','Automatic date and time')
+assert find('Connections') is not None, 'Typing changed the current page'
+command('wtype','-k','Return')
+wait(date_page_shown, 'Activating clock did not select Date & Time')
+search_for('xyzzy','No Results')
+command('wtype','-k','Escape')
+wait(date_page_shown, 'Escape did not restore the page list')
+search_for('sleep','Inactivity')
+command('wtype','-k','Return')
+wait(lambda:find('Plugged in','grouping'), lambda:'Inactivity subpage did not open '+diagnostics())
+unchanged_apply('Apply inactivity settings')
+for query, result, target in [
+    ('window previews', 'Window previews', 'Window previews'),
+    ('flash', 'Flash screen when capturing', 'Flash screen when capturing'),
+    ('delay', 'Delay before capture', 'Screenshots'),
+    ('capture target', 'Capture target', 'Capture target'),
+]:
+    page('network')
+    search_for(query, result)
+    command('wtype','-k','Return')
+    wait(lambda:find(target) and not search.getState().contains(pyatspi.STATE_FOCUSED),
+         lambda:'Search did not reveal '+target+diagnostics())
+    if query == 'window previews':
+        initial = state()['appearance']['window_previews']
+        for expected in (not initial, initial):
+            switch = wait(lambda:control_for(target, ('switch', 'check box', 'toggle button')),
+                          'Missing preview switch')
+            if switch.queryAction().nActions:
+                click(switch)
+            else:
+                output = next(o for o in state()['displays']['outputs'] if o['enabled'])
+                bounds = switch.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+                x, y = str(bounds.x + bounds.width // 2), str(bounds.y + bounds.height // 2)
+                command('/tmp/uflinux-ui-driver/pointer-driver', x, y, x, y,
+                        str(int(output['current']['width'] / output['scale'])),
+                        str(int(output['current']['height'] / output['scale'])))
+            wait(lambda:state()['appearance']['window_previews'] == expected,
+                 'Window previews did not reach the daemon')
+            config = Path(os.environ['XDG_CONFIG_HOME'], 'labwc/rc.xml').read_text()
+            assert ('style="thumbnail"' if expected else 'style="classic"') in config
+    if query == 'delay':
+        # Some libadwaita versions omit SpinRow from the accessibility tree.
+        # Verify focus by editing it with the keyboard and restoring the value.
+        delay = state()['screen_capture']['delay_seconds']
+        step = 1 if delay < 30 else -1
+        command('wtype', '-k', 'Up' if step == 1 else 'Down')
+        wait(lambda:state()['screen_capture']['delay_seconds'] == delay + step,
+             'Delay result did not focus the spin control')
+        command('wtype', '-k', 'Down' if step == 1 else 'Up')
+        wait(lambda:state()['screen_capture']['delay_seconds'] == delay, 'Delay was not restored')
+search_for('codec','Advanced recording')
+command('wtype','-k','Down','-s','100','-k','Return')
+wait(lambda:find('Video quality'), 'Second codec result did not reach Screen Capture')
+search_for('microphone','Microphone')
+command('wtype','-k','Return')
+wait(lambda:sidebar_row('Sound') and sidebar_row('Sound').getState().contains(pyatspi.STATE_SELECTED)
+     and find('Mute microphone'), 'Search did not reveal the Input tab')
 page('network')
 page('datetime')
 wait(date_page_shown, '--page datetime did not select Date & Time')
 page('network')
 
-sizes=[]
+sizes=[window_size()]
 for label in network_tabs():
     click(tab(label));sizes.append(window_size())
 assert len(set((s.width,s.height) for s in sizes))==1,'Network tabs changed the window size'
@@ -192,8 +261,8 @@ rect=canvas.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
 width=max(o['x']+o['current']['width']/o['scale'] for o in outputs if o['enabled'])
 height=max(o['y']+o['current']['height']/o['scale'] for o in outputs if o['enabled'])
 factor=min((rect.width-24)/width,(rect.height-24)/height)
-x=int(rect.x+12+(first['x']+first['current']['width']/first['scale']*.3)*factor)
-y=int(rect.y+12+(first['y']+first['current']['height']/first['scale']*.4)*factor)
+x=int(rect.x+(rect.width-width*factor)/2+(first['x']+first['current']['width']/first['scale']*.3)*factor)
+y=int(rect.y+(rect.height-height*factor)/2+(first['y']+first['current']['height']/first['scale']*.4)*factor)
 driver=str(Path('/tmp/uflinux-ui-driver/pointer-driver'))
 command(driver,str(x),str(y),str(x+30),str(y+8),str(int(width)),str(int(height)))
 wait(lambda:field.queryValue().currentValue!=before,'Dragging did not update the numeric position control')
@@ -234,9 +303,18 @@ while target.getRoleName()!='list item':
     target=target.parent
     assert target is not None, 'The browser item is outside the dropdown list'
 wait(lambda:target.getState().contains(pyatspi.STATE_SHOWING),'Browser choice is not visible')
-# Keep one virtual keyboard alive across popup creation and activation. Creating
-# a new keyboard after opening the popup can reset focus on wlroots compositors.
-command('wtype','-k','Escape','-s','100','-k','space','-s','100','-k','Down','-s','100','-k','Return','-s','200')
+# Filter the searchable picker before committing a choice. On Wayland a
+# virtual keyboard can move focus to the popup before the first row.
+entry=wait(lambda:next((node for node in tree() if node.getRoleName()=='entry'
+                        and node.name!='Search settings'
+                        and node.getState().contains(pyatspi.STATE_SHOWING)),None),
+           'Missing browser picker search')
+assert entry.queryEditableText().setTextContents('UFLinux Test B')
+wait(lambda:not any(node.name=='UFLinux Test A' and node.getRoleName()=='label'
+                    and node.getState().contains(pyatspi.STATE_SHOWING)
+                    and node.parent.getRoleName()=='list item' for node in tree()),
+     'The picker did not filter the browser list')
+command('wtype','-s','300','-k','Down','-s','150','-k','Down','-s','150','-k','Return')
 wait(lambda:(Gio.AppInfo.get_default_for_type('x-scheme-handler/http',False).get_id()=='uflinux-test-B.desktop'),'The browser selection was not saved through GIO')
 assert Gio.AppInfo.get_default_for_type('x-scheme-handler/https',False).get_id()=='uflinux-test-B.desktop'
 assert Gio.AppInfo.get_default_for_type('application/x-uflinux-unrelated',False).get_id()=='uflinux-test-A.desktop'

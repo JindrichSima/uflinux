@@ -1,5 +1,5 @@
 #!/bin/sh
-# shellcheck disable=SC2086
+# shellcheck disable=SC2086,SC3043
 # Render entries using paths relative to the GRUB root or U-Boot partition.
 boot_modes='standard debug tty'
 boot_label() {
@@ -16,7 +16,7 @@ boot_label() {
 mitigations_policy() {
 	local value="${UFLINUX_MITIGATIONS-}" key setting
 	if [ -z "$value" ] && [ -r /etc/uflinux/boot.conf ]; then
-		while IFS== read -r key setting || [ -n "$key" ]; do
+		while IFS='=' read -r key setting || [ -n "$key" ]; do
 			[ "$key" = mitigations ] && value="$setting"
 		done < /etc/uflinux/boot.conf
 	fi
@@ -33,7 +33,7 @@ mitigations_policy() {
 menu_visibility() {
 	local value="${UFLINUX_BOOT_MENU-}" key setting
 	if [ -z "$value" ] && [ -r /etc/uflinux/boot.conf ]; then
-		while IFS== read -r key setting || [ -n "$key" ]; do
+		while IFS='=' read -r key setting || [ -n "$key" ]; do
 			[ "$key" = boot_menu ] && value="$setting"
 		done < /etc/uflinux/boot.conf
 	fi
@@ -44,12 +44,14 @@ menu_visibility() {
 boot_arguments() {
 	local mode="$1" word
 	shift
+	# Each argument can contain several kernel options.
+	# shellcheck disable=SC2048
 	for word in $*; do
-		case "$word" in quiet|splash|loglevel=*|debug_init|plymouth.enable=*|rc_runlevel=*|uflinux.installer=*|mitigations=*) ;; *) printf '%s ' "$word" ;; esac
+		case "$word" in quiet|splash|vt.global_cursor_default=*|loglevel=*|debug_init|plymouth.enable=*|rc_runlevel=*|uflinux.installer=*|mitigations=*) ;; *) printf '%s ' "$word" ;; esac
 	done
 	printf 'mitigations=%s ' "$(mitigations_policy)"
 	case "$mode" in
-	standard) printf 'quiet splash' ;;
+	standard) printf 'quiet splash vt.global_cursor_default=0' ;;
 	debug) printf 'loglevel=7 ignore_loglevel debug_init plymouth.enable=0' ;;
 	tty) printf 'plymouth.enable=0 rc_runlevel=tty' ;;
 	text-installer) printf 'quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer=both' ;;

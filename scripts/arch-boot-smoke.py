@@ -18,11 +18,13 @@ vm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vm)
 
 
-def boot(command, disk, iso, log, arch):
+def boot(command, disk, iso, log, arch, command_state):
     # The PowerPC live root unpacks small files in 64 KiB pages.
     memory = "8192" if arch == "ppc64le" else "4096"
-    args = command + ["-m", memory, "-smp", "2", "-nographic", "-no-reboot"]
+    args = command + ["-m", memory, "-smp", "2", "-display", "none", "-serial", "stdio",
+                      "-no-reboot"]
     if disk is not None:
+        args += ["-device", "virtio-gpu-pci", "-qmp", f"unix:{command_state / 'qmp.sock'},server=on,wait=off"]
         args += ["-drive", f"if=none,id=target,format=raw,file={disk}",
                  "-device", "virtio-blk-pci,drive=target,bootindex=2"]
     if iso is not None:
@@ -36,7 +38,7 @@ def boot(command, disk, iso, log, arch):
 
 
 def run_install(child, mode, result, log):
-    vm.login(child, "live", "live")
+
     vm.guest(child, 'ls /media; cat /etc/apk/repositories; df -h; df -i; '
                     'for m in /media/*/apks/.boot_repository; do [ ! -f "$m" ] || '
                     'echo "${m%/.boot_repository}"; done > /tmp/media-repo')
@@ -91,9 +93,12 @@ def main():
         if args.arch == "riscv64":
             firmware = vm.locate(["/usr/share/qemu-efi-riscv64/RISCV_VIRT_CODE.fd",
                                   "/usr/share/qemu-efi-riscv64/*.fd"], "RISC-V UEFI firmware")
+            variables = disk.with_name("vars.fd")
+            shutil.copyfile(vm.locate(["/usr/share/qemu-efi-riscv64/*VARS*.fd"], "RISC-V variables"), variables)
             command = ["qemu-system-riscv64", "-machine", "virt", "-bios", "default",
+                       "-drive", f"if=pflash,unit=1,format=raw,file={variables}",
                        "-drive", f"if=pflash,unit=0,format=raw,readonly=on,file={firmware}"]
-            with boot(command, None, args.iso, log, args.arch) as child:
+            with boot(command, None, args.iso, log, args.arch, disk.parent) as child:
                 child.expect_exact("UFLinux (Standard)")
                 child.expect_exact("UFLinux (Text-based Installer)")
             result["grub_menu"] = True
@@ -110,17 +115,22 @@ def main():
                 # pseries keeps a standard VGA device, and QEMU only ships the
                 # x86 BIOS image that its model asks for.
                 command = ["qemu-system-ppc64", "-machine", "pseries", "-vga", "none"]
-            with boot(command, None, args.iso, log, args.arch) as child:
-                vm.serial_installer_session(child, "ttyAMA0" if args.arch == "aarch64" else "hvc0", log)
-            result["serial_installer"] = True
-            with boot(command, disk, args.iso, log, args.arch) as child:
-                result["installed_root_used_mib"] = run_install(child, mode, result, log)
-            with boot(command, disk, None, log, args.arch) as child:
+        with boot(command, None, args.iso, log, args.arch, disk.parent) as child:
+            vm.serial_installer_session(child, {"aarch64": "ttyAMA0", "riscv64": "ttyS0", "ppc64le": "hvc0"}[args.arch], log)
+        result["serial_installer"] = True
+        with boot(command, disk, args.iso, log, args.arch, disk.parent) as child:
+            with vm.trace(disk.parent, out, "live"):
+                vm.login(child, "live", "live")
+                vm.wait_handoff(child)
+            result["installed_root_used_mib"] = run_install(child, mode, result, log)
+        with boot(command, disk, None, log, args.arch, disk.parent) as child:
+            with vm.trace(disk.parent, out, "installed"):
                 vm.login(child, "alice", "uflinux-test-password")
-                musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
-                vm.guest(child, f"apk info -e musl={musl} musl-utils={musl}; "
-                         + root_filesystem("xfs"), admin=False)
-            result.update(xfs_install_reboot=True, musl=musl)
+                vm.wait_handoff(child)
+            musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
+            vm.guest(child, f"apk info -e musl={musl} musl-utils={musl}; "
+                     + root_filesystem("xfs"), admin=False)
+        result.update(xfs_install_reboot=True, musl=musl)
     if sha(args.iso) != digest:
         raise RuntimeError("ISO changed during boot verification")
     record.write_text(json.dumps(result, indent=2) + "\n")

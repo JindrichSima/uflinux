@@ -8,15 +8,31 @@ and the resident desktop shell compile the same page sources against a plain GTK
 backend with application-local CSS, so the process that stays up for a whole session
 links no Adwaita; the split is by crate, because a cargo feature cannot keep a
 dependency out of a library another crate in the same build already pulls in.
-Neither interface depends on GNOME Settings or GNOME Settings Daemon. Super+I opens
-the thirteen-page interface: the navigation sidebar stays visible and the header bar
-carries the settings search field plus minimize, maximize and close. Dynamic network
-lists use GtkListView; pages are constructed on demand and discarded when left.
-Image previews are bounded; arbitrary remote wallpapers are not downloaded.
-The Appearance page holds the wallpaper, the accent and the colour scheme. A scheme
-chosen there is saved with the rest of the appearance and applied to the window by
-`AdwStyleManager`, the one route that takes precedence over the image's own
-`color-scheme` setting; the taskbar popups follow the session theme either way.
+Neither interface depends on GNOME Settings or GNOME Settings Daemon. Super+I
+opens the thirteen-page window. The split sidebar collapses at narrow widths.
+Use Back to return from a detail page or reveal the sidebar.
+
+Press **Ctrl+F** to search pages and individual settings. Type a setting or
+related term, use the arrow keys to select a result, and press **Enter**.
+For example, “microphone” opens Sound → Input, “sleep” opens Power → Inactivity,
+and “codec” finds both recording and remote desktop options. **Escape** clears
+the query. Typing keeps the current page and edits intact. Selecting a result
+opens its page, tab or subpage and highlights the relevant control or group.
+A missing device or service can make a result unavailable.
+
+The index uses local labels and keywords. Searching does not build pages or
+contact the settings service. Dynamic network lists use GtkListView. Pages are
+constructed on demand and released when left. Image previews are bounded and
+arbitrary remote wallpapers are never downloaded.
+
+Appearance previews Dark and Light over the selected wallpaper or solid color. The choice updates the session's
+color scheme and applies to the Settings window and the taskbar and its menus.
+The managed GTK theme and labwc title colors follow the same choice. Personal
+themes and hand-edited decoration overrides remain in control. Window previews
+affects taskbar thumbnails and Alt+Tab together.
+Dark is the default. Choose a shipped wallpaper from the preview grid, add a
+local picture, or pick a solid color. A display-specific background takes
+precedence over the shared background.
 
 ```sh
 uflinux-settings --page network
@@ -32,9 +48,9 @@ uflinux-settingsctl power-profile balanced
 uflinux-settingsctl mitigations status
 ```
 
-Other page names are `displays`, `audio`, `power`, `performance`, `default-apps`, `datetime`, `appearance`,
+Other page names are `bluetooth`, `displays`, `audio`, `power`, `performance`, `default-apps`, `datetime`, `appearance`,
 `remote-desktop`, `printing`, `nvidia`, `screen-capture` and `about`. The Network panel provides connection selection, credentials and
-radio controls, split into Wi-Fi, Ethernet, Bluetooth and VPN tabs. Audio and the
+radio controls, split into Wi-Fi, Ethernet and VPN tabs. Audio and the
 Sound panel split devices into Output and Input tabs;
 Power provides battery status, brightness and power modes. Tabs share one fixed
 frame, so switching them never resizes the window or the flyout, and a tab is
@@ -48,12 +64,17 @@ process and exits after its last window closes; no shell processes poll status.
 
 Screen Capture configures `uflinux-screencapture`, the tool launched by Print Screen. It
 sets the screenshot format and folder, clipboard copying, flash, cursor capture and delay,
-plus the recording target, quality preset, audio source and frame rate. The remaining
+plus the shared capture target, quality preset, audio source and frame rate. The remaining
 recording options live behind an Advanced expander, mirroring the backend's own frontend;
 the expander state is itself a preference. The page also reports whether the
 `gpu-screen-recorder` backend was detected and can re-run that probe. Print Screen opens
 the dimmed capture overlay with Screen, Window, and Area modes. Record supports Screen
-and Area. Shift or Ctrl plus Print Screen starts a screen recording directly when Screen
+and Area. With Window selected, recording prompts for an area from either the
+overlay or the keyboard. If Settings cannot be reached, capture also asks
+for an area. An explicit `--record --target window` returns an error.
+Both screenshots and recordings use Save location.
+Choose a folder or apply an absolute path. Clear and apply to restore the
+Screenshots folder under Pictures. Shift or Ctrl plus Print Screen starts a screen recording directly when Screen
 is selected in Settings. Click the red timer in the taskbar to stop the recording, or
 right-click it to pause and resume.
 Hardware encoding needs a VA-API driver; the desktop meta ships the Mesa gallium driver
@@ -225,12 +246,10 @@ certificate/private key. A protected iwd profile performs authentication while
 ConnMan remains the connection controller. Profiles and imported certificates
 are machine-wide and root-readable; secrets are excluded from shared snapshots
 and preferences. Forgetting a connection removes its owned certificate files.
-The Bluetooth tab appears when a Bluetooth adapter is available and talks to BlueZ
-directly over the system bus: adapter power,
-scanning, pairing, unpairing, trusting and connecting devices, with signal and
-battery where the device reports them. Pairing uses BlueZ's default agent-less
-flow, so devices requiring an exchange of I/O capabilities can still fail to
-pair. The VPN tab manages `connman-vpnd` WireGuard tunnels: importing a client
+The [Bluetooth page and quick menu](bluetooth.md) appear with compatible
+hardware. Bluetooth is off by default. The desktop provides a pairing agent,
+file transfers, battery and audio integration, and on-demand device modules.
+The VPN tab manages `connman-vpnd` WireGuard tunnels: importing a client
 configuration creates the tunnel through the typed `vpn-import` request. The VPN
 tab stays available in Settings for setup and appears in quick settings when at
 least one tunnel is configured. Each
@@ -346,6 +365,10 @@ policy cannot hide the recovery entries by accident.
 
 ## Displays and other panels
 
+Select a numbered display in the preview or its matching tab. Drag to align
+edges and centers, or enter exact horizontal and vertical positions. An action
+bar appears after an edit. Cancel discards the draft and Apply tests it.
+
 Display settings use the compositor's output-management protocol for advertised
 resolution/refresh modes, fractional scale, transforms, placement and enablement.
 The compositor tests a configuration before applying it. The session service
@@ -380,11 +403,13 @@ response is fabricated.
 Audio controls use the PulseAudio client protocol against **pipewire-pulse**;
 PipeWire and WirePlumber remain the audio stack, without a PulseAudio server.
 Devices, profiles, ports, defaults, volume, balance, mute and application streams
-share state with the flyout. Default applications use GIO/XDG associations and
-preserve unrelated mappings. The shell draws wallpapers itself on background
+share state with the flyout. Default Applications groups searchable pickers by purpose.
+Use **Other file types** for a custom MIME type. Changes use GIO/XDG associations
+and preserve unrelated mappings. The shell draws wallpapers itself on background
 surfaces, from local files up to 32 MiB/16 megapixels, with fit/color and
 per-output preferences.
-About provides copyable information and tolerates unavailable hardware data.
+About groups hardware, software and graphics information and can copy a
+combined report. Missing hardware data is handled independently for each row.
 User preferences live under `$XDG_CONFIG_HOME/uflinux` (normally `~/.config/uflinux`)
 and personal labwc/GTK/XDG files; APK upgrades preserve user files.
 
@@ -412,3 +437,12 @@ separate hardware validation. See [recorded results](settings-validation.md).
 The resident [Start menu](start-menu.md) runs inside the taskbar's `uflinux-desktop`
 process and launches Settings when requested. See its [validation record](start-menu-validation.md) for launcher tests
 and measurements.
+
+## Idle actions
+
+Use **Power → Inactivity** to set separate timers for AC and battery power. Each timer counts
+minutes since the last input. Zero disables it. On AC the desktop locks after
+10 minutes and turns displays off after 15. On battery it dims after 3 minutes,
+locks after 5 and turns displays off after 6. Automatic suspend starts disabled.
+Local installed sessions also request a lock before sleep. The live desktop
+skips automatic lock and suspend. Use **Start → Lock** or **Super+L** to lock manually.

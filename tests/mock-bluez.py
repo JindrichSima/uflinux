@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """BlueZ D-Bus fixture. ObjectManager view of one adapter and one device."""
 import signal
+import os
+WATCH = os.environ.get("UFLINUX_TEST_WATCH") == "1"
 from gi.repository import Gio, GLib
 
 NAME = "org.bluez"
@@ -8,7 +10,6 @@ ADAPTER = "/org/bluez/hci0"
 DEVICE = "/org/bluez/hci0/dev_11_22_33_44_55_66"
 ADAPTER_XML = """<node>
 <interface name="org.bluez.Adapter1">
- <method name="SetProperty"><arg type="s" direction="in"/><arg type="v" direction="in"/></method>
  <method name="StartDiscovery"/>
  <method name="StopDiscovery"/>
  <method name="RemoveDevice"><arg type="o" direction="in"/></method>
@@ -17,7 +18,7 @@ ADAPTER_XML = """<node>
 </interface></node>"""
 DEVICE_XML = """<node>
 <interface name="org.bluez.Device1">
- <method name="SetProperty"><arg type="s" direction="in"/><arg type="v" direction="in"/></method>
+ <property name="Alias" type="s" access="readwrite"/>
  <method name="Pair"/>
  <method name="CancelPairing"/>
  <method name="Connect"/>
@@ -35,6 +36,10 @@ paired = False
 trusted = False
 connected = False
 removed = False
+alias = "PineTime" if WATCH else "UFLinux Test Headset"
+STEPS = DEVICE + "/service001/char002"
+ALERT = DEVICE + "/service003/char004"
+agent = None
 
 
 def properties():
@@ -44,8 +49,8 @@ def properties():
                                "Powered": GLib.Variant("b", powered),
                                "Discovering": GLib.Variant("b", discovering)},
         "org.bluez.Device1": {"Address": GLib.Variant("s", "11:22:33:44:55:66"),
-                              "Name": GLib.Variant("s", "UFLinux Test Headset"),
-                              "Alias": GLib.Variant("s", "UFLinux Test Headset"),
+                              "Name": GLib.Variant("s", "PineTime" if WATCH else "UFLinux Test Headset"),
+                              "Alias": GLib.Variant("s", alias),
                               "Paired": GLib.Variant("b", paired),
                               "Trusted": GLib.Variant("b", trusted),
                               "Connected": GLib.Variant("b", connected),
@@ -57,16 +62,18 @@ def managed_objects():
     objects = [(ADAPTER, [("org.bluez.Adapter1", properties()["org.bluez.Adapter1"])])]
     if not removed:
         objects.append((DEVICE, [("org.bluez.Device1", properties()["org.bluez.Device1"])]))
+    if WATCH and connected:
+        for path, uuid, flag in [(STEPS, "00030001-78fc-48fe-8e23-433b3a1942d0", "read"),
+                                 (ALERT, "00002a46-0000-1000-8000-00805f9b34fb", "write")]:
+            objects.append((path, [("org.bluez.GattCharacteristic1",
+                             {"UUID": GLib.Variant("s", uuid), "Flags": GLib.Variant("as", [flag])})]))
     return objects
 
 
 def changed(interface):
-    bus.emit_signal(None, ADAPTER, "org.freedesktop.DBus.ObjectManager", "InterfacesAdded",
-                    GLib.Variant("(oa{sa{sv}})", (DEVICE, [("org.bluez.Device1",
-                                                            properties()["org.bluez.Device1"])])))
     bus.emit_signal(None, ADAPTER if interface == "org.bluez.Adapter1" else DEVICE,
                     "org.freedesktop.DBus.Properties", "PropertiesChanged",
-                    GLib.Variant("(sa{sv}as)", (interface, {}, [])))
+                    GLib.Variant("(sa{sv}as)", (interface, properties()[interface], [])))
 
 
 def removed_signal():
@@ -78,21 +85,12 @@ def method(connection, sender, path, interface, name, args, invocation):
     global powered, discovering, paired, trusted, connected, removed
     if name == "GetManagedObjects":
         invocation.return_value(GLib.Variant("(a{oa{sa{sv}}})", (managed_objects(),)))
-    elif name == "SetProperty":
-        key, value = args.unpack()
-        if path == ADAPTER and key == "Powered":
-            powered = value
-            discovering = discovering and powered
-        elif path == DEVICE and key == "Trusted":
-            if not paired:
-                invocation.return_dbus_error("org.bluez.Error.NotAvailable", "Pair first")
-                return
-            trusted = value
-        else:
-            invocation.return_dbus_error("org.bluez.Error.InvalidArguments", "Unsupported fixture property")
-            return
+    elif name == "ReadValue" and path == STEPS and connected:
+        invocation.return_value(GLib.Variant("(ay)", ([0x34, 0x12, 0, 0],)))
+    elif name == "RegisterAgent":
+        global agent
+        agent = (sender, args.unpack()[0])
         invocation.return_value(None)
-        changed("org.bluez.Adapter1" if path == ADAPTER else "org.bluez.Device1")
     elif name == "StartDiscovery":
         if not powered:
             invocation.return_dbus_error("org.bluez.Error.NotReady", "Adapter is powered off")
@@ -116,9 +114,21 @@ def method(connection, sender, path, interface, name, args, invocation):
         if not powered:
             invocation.return_dbus_error("org.bluez.Error.NotReady", "Adapter is powered off")
             return
-        paired = True
-        invocation.return_value(None)
-        changed("org.bluez.Device1")
+        def confirmed(bus, result):
+            global paired
+            try:
+                bus.call_finish(result)
+            except GLib.Error:
+                invocation.return_dbus_error("org.bluez.Error.AuthenticationRejected", "Declined")
+                return
+            paired = True
+            invocation.return_value(None)
+            changed("org.bluez.Device1")
+        if not agent:
+            invocation.return_dbus_error("org.bluez.Error.NotReady", "No agent")
+            return
+        bus.call(*agent, "org.bluez.Agent1", "RequestConfirmation",
+                 GLib.Variant("(ou)", (DEVICE, 13579)), None, 0, 10000, None, confirmed)
     elif name == "Connect":
         if not paired:
             invocation.return_dbus_error("org.bluez.Error.NotPaired", "Pair first")
@@ -141,13 +151,37 @@ OM_XML = """<node>
  <signal name="InterfacesRemoved"><arg type="o" name="object_path"/><arg type="as" name="interfaces"/></signal>
 </interface></node>"""
 
+def set_prop(connection, sender, path, interface, key, value):
+    global powered, discovering, trusted, alias
+    if path == ADAPTER and key == "Powered":
+        powered = value.unpack()
+        discovering = discovering and powered
+    elif path == DEVICE and key == "Trusted" and paired:
+        trusted = value.unpack()
+    elif path == DEVICE and key == "Alias":
+        alias = value.unpack()
+    else:
+        return False
+    changed(interface)
+    return True
+
+
+MANAGER = """<node><interface name="org.bluez.AgentManager1">
+<method name="RegisterAgent"><arg type="o"/><arg type="s"/></method></interface></node>"""
+if WATCH:
+    char_node = Gio.DBusNodeInfo.new_for_xml("""<node><interface name="org.bluez.GattCharacteristic1">
+        <method name="ReadValue"><arg type="a{sv}" direction="in"/><arg type="ay" direction="out"/></method>
+        </interface></node>""")
+    bus.register_object(STEPS, char_node.interfaces[0], method, None, None)
+agent_node = Gio.DBusNodeInfo.new_for_xml(MANAGER)
+bus.register_object("/org/bluez", agent_node.interfaces[0], method, None, set_prop)
 # GDBus keeps interface infos as [transfer none]; the node infos must outlive registration.
 NODES = [Gio.DBusNodeInfo.new_for_xml(ADAPTER_XML),
          Gio.DBusNodeInfo.new_for_xml(DEVICE_XML),
          Gio.DBusNodeInfo.new_for_xml(OM_XML)]
-bus.register_object(ADAPTER, NODES[0].interfaces[0], method, None, None)
-bus.register_object(DEVICE, NODES[1].interfaces[0], method, None, None)
-bus.register_object("/", NODES[2].interfaces[0], method, None, None)
+bus.register_object(ADAPTER, NODES[0].interfaces[0], method, None, set_prop)
+bus.register_object(DEVICE, NODES[1].interfaces[0], method, None, set_prop)
+bus.register_object("/", NODES[2].interfaces[0], method, None, set_prop)
 loop = GLib.MainLoop()
 GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, lambda: (loop.quit(), False)[1])
 loop.run()

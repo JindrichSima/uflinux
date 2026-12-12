@@ -1,8 +1,8 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=35
-pkgdesc="UFLinux Settings, quick controls and resident Start menu"
+pkgrel=40
+pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="GPL-3.0-only"
@@ -69,6 +69,8 @@ package() {
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
 	install -Dm755 "$target/uflinux-settingsctl" "$pkgdir/usr/bin/uflinux-settingsctl"
+	install -Dm755 "$target/devices" "$pkgdir/usr/libexec/uflinux-bluetooth/devices"
+	install -Dm644 data/bluetooth/devices.json "$pkgdir/usr/share/uflinux/bluetooth/devices.json"
 	ln -s ../bin/uflinux-desktop "$pkgdir/usr/libexec/uflinux-settingsd"
 	install -Dm644 desktop/data/org.freedesktop.impl.portal.desktop.uflinux.service \
 		"$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service"
@@ -102,9 +104,9 @@ package() {
 	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
 desktop() {
-	pkgdesc="UFLinux panel, session settings, desktop portals and notifications"
+	pkgdesc="UFlinux panel, session settings, desktop portals and notifications"
 	license="GPL-3.0-only AND LGPL-2.1-only"
-	depends="$pkgname-system=$pkgver-r$pkgrel dbus elogind mesa-vulkan-ati gtk4.0>=4.24 xdg-desktop-portal uflinux-files-picker=1"
+	depends="$pkgname-system=$pkgver-r$pkgrel dbus dconf libsecret gsettings-desktop-schemas elogind mesa-vulkan-ati gtk4.0>=4.24 xdg-desktop-portal uflinux-files-picker=1"
 	case "$CARCH" in
 		x86_64) depends="$depends mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-virtio" ;;
 		aarch64) depends="$depends mesa-vulkan-asahi mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-imagination mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-panfrost mesa-vulkan-virtio" ;;
@@ -112,6 +114,7 @@ desktop() {
 	replaces="uflinux-settings-daemon xdg-desktop-portal-gtk4"
 	provides="xdg-desktop-portal-gtk4=1.6.6-r3"
 	amove usr/bin/uflinux-desktop usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
+	amove usr/libexec/uflinux-bluetooth
 	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
 	amove usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service
 	amove usr/share/xdg-desktop-portal/portals/uflinux.portal usr/share/xdg-desktop-portal/portals/gtk4.portal usr/share/uflinux
@@ -126,32 +129,32 @@ desktop() {
 		"$subpkgdir/usr/share/licenses/uflinux-desktop/portal-LICENSE"
 }
 screencapture() {
-	pkgdesc="UFLinux screenshot and screen recording tool"
-	depends="gpu-screen-recorder>=6.1.7-r3"
+	pkgdesc="UFlinux screenshot and screen recording tool"
+	depends="gpu-screen-recorder>=6.1.7-r6"
 	amove usr/bin/uflinux-screencapture usr/share/applications/org.uflinux.ScreenCapture.desktop
 }
 installer_ui() {
-	pkgdesc="Live UFLinux desktop installer"
+	pkgdesc="Live UFlinux desktop installer"
 	depends="uflinux-installer-backend=$pkgver-r$pkgrel gtk4.0>=4.24 libadwaita>=1.10"
 	amove usr/bin/uflinux-installer usr/share/applications/org.uflinux.Installer.desktop
 }
 installer_tui() {
-	pkgdesc="Live UFLinux terminal installer"
+	pkgdesc="Live UFlinux terminal installer"
 	depends="uflinux-installer-backend=$pkgver-r$pkgrel"
 	amove usr/bin/uflinux-installer-tui
 }
 installer_backend() {
-	pkgdesc="Shared live UFLinux installer backend"
+	pkgdesc="Shared live UFlinux installer backend"
 	depends="uflinux-installer f2fs-tools lsblk wipefs eudev tzdata xkeyboard-config"
 	amove usr/libexec/uflinux-installer-backend
 }
 daemon() {
-	pkgdesc="Compatibility package for session settings now hosted by UFLinux Desktop"
+	pkgdesc="Compatibility package for session settings now hosted by UFlinux Desktop"
 	depends="uflinux-desktop=$pkgver-r$pkgrel"
 	mkdir -p "$subpkgdir"
 }
 system() {
-	pkgdesc="Authorized UFLinux system settings helper"
+	pkgdesc="Authorized UFlinux system settings helper"
 	depends="polkit-elogind ddcutil tzdata openssl busybox-openrc lsblk tlp~1.11 tlp-openrc tlp-udev
 		!tlp-pd !power-profiles-daemon !acpid !acpid-openrc $pkgname-system-openrc=$pkgver-r$pkgrel"
 	amove usr/libexec/uflinux-settings-system usr/share/dbus-1/system-services usr/share/dbus-1/system.d
@@ -159,7 +162,7 @@ system() {
 	amove etc/uflinux etc/tlp.d etc/elogind
 }
 system_openrc() {
-	pkgdesc="UFLinux route restoration OpenRC startup hook"
+	pkgdesc="UFlinux route restoration OpenRC startup hook"
 	depends="openrc"
 	amove etc/init.d/uflinux-routes etc/init.d/uflinux-acpid
 }

@@ -108,7 +108,7 @@ impl App {
                     if w.czech { "cs" } else { "en" },
                 ),
                 Field::Action(self.tr("Open Live Shell")),
-                Field::Action(self.tr("Install UFLinux")),
+                Field::Action(self.tr("Install UFlinux")),
             ],
             1 => vec![Field::Choice(
                 self.tr("Keyboard layout"),
@@ -139,7 +139,7 @@ impl App {
                     choices(
                         "Installation method",
                         &[
-                            ("erase", "Erase disk and install UFLinux"),
+                            ("erase", "Erase disk and install UFlinux"),
                             ("prepared", "Use prepared partitions"),
                         ],
                         if w.prepared { "prepared" } else { "erase" },
@@ -685,7 +685,7 @@ impl App {
         .split(content);
         frame.render_widget(
             Paragraph::new(self.tr(if self.wizard.step == 0 {
-                "Welcome to UFLinux"
+                "Welcome to UFlinux"
             } else {
                 STEPS[self.wizard.step]
             }))
@@ -849,8 +849,8 @@ impl App {
                 "[>_]",
             ),
             (
-                "Install UFLinux",
-                "Choose how to install UFLinux on this computer.",
+                "Install UFlinux",
+                "Choose how to install UFlinux on this computer.",
                 "[==]",
             ),
         ]

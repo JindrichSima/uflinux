@@ -1,13 +1,13 @@
 const TRANSLATIONS: &[(&str, &str)] = &[
-    ("Try UFLinux", "Vyzkoušet UFLinux"),
-    ("Install UFLinux", "Nainstalovat UFLinux"),
+    ("Try UFlinux", "Vyzkoušet UFlinux"),
+    ("Install UFlinux", "Nainstalovat UFlinux"),
     (
-        "Explore the live desktop without installing UFLinux.",
-        "Prozkoumejte živou plochu bez instalace UFLinuxu.",
+        "Explore the live desktop without installing UFlinux.",
+        "Prozkoumejte živou plochu bez instalace UFlinuxu.",
     ),
     (
-        "Choose how to install UFLinux on this computer.",
-        "Zvolte, jak nainstalovat UFLinux na tento počítač.",
+        "Choose how to install UFlinux on this computer.",
+        "Zvolte, jak nainstalovat UFlinux na tento počítač.",
     ),
     ("Open Live Shell", "Otevřít živý shell"),
     (
@@ -81,10 +81,10 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Yes", "Ano"),
     ("Choose a valid time zone", "Vyberte platné časové pásmo"),
     ("Steps", "Kroky"),
-    ("Welcome to UFLinux", "Vítejte v UFLinuxu"),
+    ("Welcome to UFlinux", "Vítejte v UFlinuxu"),
     (
-        "Install UFLinux on this computer. Your choices are reviewed before anything is changed.",
-        "Nainstalujte UFLinux do tohoto počítače. Před provedením změn své volby zkontrolujete.",
+        "Install UFlinux on this computer. Your choices are reviewed before anything is changed.",
+        "Nainstalujte UFlinux do tohoto počítače. Před provedením změn své volby zkontrolujete.",
     ),
     ("Keyboard", "Klávesnice"),
     (
@@ -142,7 +142,7 @@ const TRANSLATIONS: &[(&str, &str)] = &[
         "I understand the listed disk changes",
         "Rozumím uvedeným změnám na disku",
     ),
-    ("Installing UFLinux", "Instaluje se UFLinux"),
+    ("Installing UFlinux", "Instaluje se UFlinux"),
     (
         "Keep your computer powered on until installation finishes.",
         "Do dokončení instalace ponechte počítač zapnutý.",
@@ -151,8 +151,8 @@ const TRANSLATIONS: &[(&str, &str)] = &[
     ("Installation details", "Podrobnosti instalace"),
     ("Installation complete", "Instalace dokončena"),
     (
-        "Restart to use your new UFLinux installation, or continue using the live session.",
-        "Restartujte počítač pro použití nového systému UFLinux nebo pokračujte v živém prostředí.",
+        "Restart to use your new UFlinux installation, or continue using the live session.",
+        "Restartujte počítač pro použití nového systému UFlinux nebo pokračujte v živém prostředí.",
     ),
     (
         "› Review disk changes · ←→ Scroll",
@@ -219,8 +219,8 @@ const TRANSLATIONS: &[(&str, &str)] = &[
         "Nepodporovaná architektura nebo režim firmwaru",
     ),
     (
-        "Another UFLinux installation is already running",
-        "Jiná instalace UFLinuxu již probíhá",
+        "Another UFlinux installation is already running",
+        "Jiná instalace UFlinuxu již probíhá",
     ),
     (
         "Disk is too small for an 8 GiB XFS root",

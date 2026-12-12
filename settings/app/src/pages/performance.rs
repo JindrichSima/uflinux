@@ -8,9 +8,21 @@ use super::*;
 /// firmware before anything is running. The menu has no running-kernel half: its
 /// entries are the whole of it, so its note says what the next restart will do.
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    parent.append(&description("UFLinux starts with the processor's runtime workarounds for CPU vulnerabilities switched off, which keeps the full speed of the machine. Enable them if this system runs code from untrusted sources directly on it, such as a shared login server or a browser opened on unknown websites."));
+    let security = group(parent, "CPU security");
+    let active = info("Running kernel", "", "security-high-symbolic");
+    let target = active.downgrade();
+    app.bind_for(Surface::Full, &active, move |s| {
+        if let Some(row) = target.upgrade() {
+            row.set_subtitle(match s.boot.applied {
+                Some(Mitigations::Auto) => "Automatic mitigations enabled",
+                Some(Mitigations::Off) => "Mitigations disabled",
+                None => "Current status unknown",
+            });
+        }
+    });
+    security.add(&active);
     let status = description("");
-    parent.append(&status);
+    security.set_description(Some("Disabling mitigations can expose sensitive information to untrusted code, including websites. Performance impact varies by processor and workload."));
     let target = status.downgrade();
     app.bind_for(Surface::Full, &status, move |state| {
         if let Some(label) = target.upgrade() {
@@ -20,33 +32,30 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     toggle(
         app,
         Surface::Full,
-        parent,
+        &security,
         "Workarounds for CPU vulnerabilities",
         |s| s.boot.configured == Mitigations::Auto,
         |enabled| Action::System {
             operation: SystemAction::SetMitigations { enabled },
         },
     );
-    section(parent, "What this costs");
-    parent.append(&description("With the workarounds off, speculative execution is unthrottled: file, network and compression work typically runs at full speed. With them on, the same work can take longer, from a few percent up to a third on older processors, depending on the workload and the CPU generation. The kernel chooses the cheapest workaround it believes it needs, so the exact cost is not reported here."));
-    let note = description("");
-    parent.append(&note);
-    let target = note.downgrade();
-    app.bind_for(Surface::Full, &note, move |state| {
-        if let Some(label) = target.upgrade() {
-            label.set_text(if state.boot.available {
-                "The setting is stored in /etc/uflinux/boot.conf and written into the boot entries when you change it. Changes require administrator authorization."
-            } else {
-                "Read the boot entries to change this setting."
-            });
+    parent.append(&status);
+    let restart = adw::Banner::new("Restart to apply the new CPU security setting.");
+    parent.prepend(&restart);
+    let target = restart.downgrade();
+    app.bind_for(Surface::Full, &restart, move |s| {
+        if let Some(b) = target.upgrade() {
+            b.set_revealed(s.boot.reboot_required);
         }
     });
-    section(parent, "Startup menu");
-    parent.append(&description("An installed UFLinux goes from the firmware straight to the startup animation, with no boot menu drawn at all: the machine does not stop, and the screen does not change on the way. Show the menu again to choose an entry at boot, such as the verbose startup, a text-only start when the graphics driver misbehaves, or the firmware's own setup screen. The installation media always shows its menu, because a machine that has not been installed yet is the one worth choosing on."));
+    let startup = group(parent, "Startup");
+    startup.set_description(Some(
+        "The boot menu provides access to recovery, verbose startup and firmware settings.",
+    ));
     toggle(
         app,
         Surface::Full,
-        parent,
+        &startup,
         "Show the boot menu",
         |s| s.boot.menu.configured == BootMenu::Menu,
         |visible| Action::System {
@@ -59,7 +68,11 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     app.bind_for(Surface::Full, &menu_note, move |state| {
         if let Some(label) = target.upgrade() {
             label.set_text(if state.boot.menu.available {
-                "The choice is recorded in /etc/uflinux/boot.conf and written into the boot entries at once, so the next restart shows the menu."
+                if state.boot.menu.configured == BootMenu::Menu {
+                    "The menu will appear at the next restart."
+                } else {
+                    "The next restart will skip the menu."
+                }
             } else {
                 state.boot.menu.reason.as_str()
             });

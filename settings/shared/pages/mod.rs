@@ -1,4 +1,5 @@
 mod audio;
+pub mod bluetooth;
 mod displays;
 mod network;
 mod power;
@@ -34,16 +35,19 @@ fn extra_page(_app: &Rc<App>, _page: &str, _parent: &gtk::Box) -> bool {
 }
 
 pub fn build(app: &Rc<App>, page: &str, parent: &gtk::Box) {
+    #[cfg(not(uflinux_adwaita))]
     let name = crate::app::PAGES
         .iter()
         .find(|p| p.0 == page)
         .map(|p| p.1)
         .unwrap_or("Settings");
+    #[cfg(not(uflinux_adwaita))]
     parent.append(&title(name));
     if extra_page(app, page, parent) {
         return;
     }
     match page {
+        "bluetooth" => bluetooth::build(app,parent,Surface::Full),
         "network" => network::page(app, parent),
         "audio" => audio::page(app, parent),
         "power" => power::page(app, parent),
@@ -53,12 +57,14 @@ pub fn build(app: &Rc<App>, page: &str, parent: &gtk::Box) {
 }
 pub fn quick(app: &Rc<App>, parent: &gtk::Box, panel: &str) {
     let (title_text, settings_page) = match panel {
+        "bluetooth" => ("Bluetooth","bluetooth"),
         "sound" => ("Sound", "audio"),
         "power" => ("Power", "power"),
         _ => ("Network", "network"),
     };
     parent.append(&title(title_text));
     match panel {
+        "bluetooth" => bluetooth::build(app,parent,Surface::Quick),
         "sound" => {
             audio::quick(app, parent);
         }

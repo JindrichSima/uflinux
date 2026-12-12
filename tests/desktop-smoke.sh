@@ -148,7 +148,7 @@ for _attempt in $(seq 1 120); do
 	sleep 1
 done
 test -n "$panel"
-grep -q 'UFLinux Desktop' "$results/notifications.txt"
+grep -q 'UFlinux Desktop' "$results/notifications.txt"
 settings_daemon=$panel
 # The shell is its own portal backend, so a client that touches a portal starts
 # the shell, and a desktop that activates itself inherits the session bus's

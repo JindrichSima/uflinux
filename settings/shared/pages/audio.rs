@@ -123,7 +123,7 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
     menu.set_tooltip_text(Some(accessible));
     menu.update_property(&[gtk::accessible::Property::Label(accessible)]);
     control.append(&menu);
-    group.append(&row(label, &control));
+    group.append_row(&row(label, &control));
     let target = list.downgrade();
     let popover = popover.downgrade();
     let weak = Rc::downgrade(app);
@@ -228,9 +228,6 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
 }
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    parent.append(&description(
-        "PipeWire audio with WirePlumber session management.",
-    ));
     unavailable(app, parent, Surface::Full);
     // One size-homogeneous stack for both directions: switching tabs never
     // resizes the page, and only one device list is realized at a time.
@@ -238,19 +235,23 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         .hhomogeneous(true)
         .vhomogeneous(true)
         .build();
+    stack.set_widget_name("page-tabs");
     let switcher = gtk::StackSwitcher::new();
+    switcher.set_halign(gtk::Align::Center);
     switcher.set_stack(Some(&stack));
     let frame = column();
     frame.append(&switcher);
     frame.append(&stack);
     parent.append(&frame);
     let output = column();
-    section(&output, "Default output");
-    selector(app, &output, Surface::Full, false);
+    output.set_widget_name("output");
+    let controls = group_box("");
+    output.append(&controls);
+    selector(app, &controls, Surface::Full, false);
     slider(
         app,
         Surface::Full,
-        &output,
+        &controls,
         "Output volume",
         |s| {
             s.audio
@@ -269,7 +270,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     toggle(
         app,
         Surface::Full,
-        &output,
+        &controls,
         "Mute output",
         |s| {
             s.audio
@@ -284,17 +285,20 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             muted,
         },
     );
+    bind_available(app, &controls, false);
     devices(app, &output, Surface::Full, false);
     profiles(app, &output);
     applications(app, &output, Surface::Full, false);
     stack.add_titled(&output, Some("output"), "Output");
     let input = column();
-    section(&input, "Default input");
-    selector(app, &input, Surface::Full, true);
+    input.set_widget_name("input");
+    let controls = group_box("");
+    input.append(&controls);
+    selector(app, &controls, Surface::Full, true);
     slider(
         app,
         Surface::Full,
-        &input,
+        &controls,
         "Input volume",
         |s| {
             s.audio
@@ -313,7 +317,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     toggle(
         app,
         Surface::Full,
-        &input,
+        &controls,
         "Mute microphone",
         |s| {
             s.audio
@@ -328,14 +332,32 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             muted,
         },
     );
+    bind_available(app, &controls, true);
     devices(app, &input, Surface::Full, true);
     applications(app, &input, Surface::Full, true);
     stack.add_titled(&input, Some("input"), "Input");
 }
 
+fn bind_available(app: &Rc<App>, target: &Group, input: bool) {
+    let weak = target.downgrade();
+    app.bind_for(Surface::Full, target, move |s| {
+        if let Some(row) = weak.upgrade() {
+            row.set_sensitive(
+                s.audio.available
+                    && if input {
+                        !s.audio.inputs.is_empty()
+                    } else {
+                        !s.audio.outputs.is_empty()
+                    },
+            );
+        }
+    });
+}
+
 fn profiles(app: &Rc<App>, parent: &gtk::Box) {
-    section(parent, "Device profiles");
     let group = column();
+    group.set_widget_name("Device profiles");
+    group.set_visible(false);
     parent.append(&group);
     let target = group.downgrade();
     let weak = Rc::downgrade(app);
@@ -355,6 +377,8 @@ fn profiles(app: &Rc<App>, parent: &gtk::Box) {
             return;
         };
         clear(&group);
+        group.set_visible(!state.audio.cards.is_empty());
+        section(&group, "Device profiles");
         for card in &state.audio.cards {
             let labels = card
                 .profiles
@@ -401,9 +425,25 @@ fn profiles(app: &Rc<App>, parent: &gtk::Box) {
 
 /// Per-application volume sliders, restricted to the tab's direction.
 fn applications(app: &Rc<App>, parent: &gtk::Box, surface: Surface, direction: bool) {
-    section(parent, "Applications");
     let group = column();
-    parent.append(&group);
+    if matches!(surface, Surface::Full) {
+        let area = column();
+        area.set_widget_name("Applications");
+        section(&area, "Applications");
+        let blank = description("Applications using this device will appear here.");
+        area.append(&blank);
+        parent.append(&area);
+        let target = blank.downgrade();
+        app.bind_for(surface, &blank, move |s| {
+            if let Some(blank) = target.upgrade() {
+                blank.set_visible(!s.audio.streams.iter().any(|v| v.input == direction));
+            }
+        });
+        area.append(&group);
+    } else {
+        section(parent, "Applications");
+        parent.append(&group);
+    }
     let target = group.downgrade();
     let weak = Rc::downgrade(app);
     let last = RefCell::new(Vec::<(u32, bool, String)>::new());
@@ -528,7 +568,7 @@ fn applications(app: &Rc<App>, parent: &gtk::Box, surface: Surface, direction: b
     });
 }
 
-fn selector(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
+fn selector(app: &Rc<App>, parent: &Group, surface: Surface, input: bool) {
     let model = gtk::StringList::new(&[]);
     let dropdown = combo_model(
         parent,
@@ -596,14 +636,6 @@ fn selector(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
     });
 }
 fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
-    section(
-        parent,
-        if input {
-            "Input devices"
-        } else {
-            "Output devices"
-        },
-    );
     let group = column();
     parent.append(&group);
     let target = group.downgrade();
@@ -628,8 +660,18 @@ fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
         };
         clear(&group);
         for device in devices {
-            let controls = group_box("");
-            controls.append(&description(&device.description));
+            #[cfg(uflinux_adwaita)]
+            let controls = adw::ExpanderRow::builder()
+                .title(&device.description)
+                .use_markup(false)
+                .subtitle(if input {
+                    "Input device"
+                } else {
+                    "Output device"
+                })
+                .build();
+            #[cfg(not(uflinux_adwaita))]
+            let controls = group_box(&device.description);
             let name = device.name.clone();
             let id = name.clone();
             slider(
@@ -759,7 +801,7 @@ fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
                     }
                 });
             }
-            group.append(&controls);
+            group.append_row(&controls);
         }
     });
 }

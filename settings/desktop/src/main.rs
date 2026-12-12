@@ -5,6 +5,7 @@ mod background;
 mod catalog;
 mod clock_watch;
 mod desktop_icons;
+mod idle;
 mod login_refresh;
 #[path = "../../start-menu/src/menu.rs"]
 mod menu;
@@ -134,7 +135,7 @@ fn forward() -> bool {
             eprintln!("Missing panel name");
             std::process::exit(2)
         };
-        if !["network", "sound", "power"].contains(&panel.as_str()) {
+        if !["network", "bluetooth", "sound", "power"].contains(&panel.as_str()) {
             eprintln!("Unknown panel: {panel}");
             std::process::exit(2);
         }

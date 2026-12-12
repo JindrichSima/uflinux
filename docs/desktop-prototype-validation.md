@@ -16,7 +16,7 @@ UFLINUX_DESKTOP_BIN=/path/to/uflinux-desktop sh tests/desktop-prototype-smoke.sh
 
 Set `UFLINUX_TEST_FILES_INTEGRATION=1` with `UFLINUX_FILES_PROVIDER_BIN` and
 `UFLINUX_SEARCHD_BIN` pointing to the built Files services. The test creates an
-isolated home and checks desktop icon launch and placement, provider restart,
+isolated home and checks desktop icon menus, Escape, Shift+F10, launch, placement, provider restart,
 and application, file and folder results in Start. Combine it with
 `UFLINUX_TEST_OUTPUT_HOTPLUG=1` to check icon placement across output changes. Set
 `UFLINUX_TEST_FILES_FALLBACK=1` and provide `UFLINUX_FILES_BIN` built with the
@@ -35,7 +35,8 @@ before the first registration and again after the last item disconnects. Add
 output hotplug, build the drivers with `tests/build-ui-driver.sh BUILD_DIR`,
 then set `UFLINUX_TEST_OUTPUT_HOTPLUG=1` and
 `UFLINUX_KEYBOARD_DRIVER=BUILD_DIR/keyboard-driver`. Set `UFLINUX_TEST_CATALOG=1`
-to exercise desktop-entry additions and removals in an isolated data directory.
+to exercise desktop-entry changes and both Terminal buttons in an isolated data
+directory. This builds the pointer driver and tests Ptyxis with and without Foot.
 These tests need labwc,
 GTK accessibility, GIO Python bindings, and a Wayland-capable environment.
 For a short painted-frame and accessibility diagnostic, also set
@@ -45,11 +46,11 @@ startup and accessibility observation overhead, so its times are upper bounds
 and do not replace the panel-input latency gate.
 
 The quick-settings tabs and the notification surfaces are covered by
-`tests/settings-ui-protocol.py`, which asserts the Wi-Fi, Ethernet, Bluetooth
+`tests/settings-ui-protocol.py`, which asserts the Wi-Fi, Ethernet
 and VPN tab labels, the Output and Input audio tabs, and identical window
 extents across tab switches. `tests/settings-vpn-bluetooth-protocol.py` drives
 the daemon against the BlueZ and ConnMan VPN fixtures in `tests/`, covering
-adapter power, scanning, pairing, trust, connect and disconnect plus a
+adapter power, scanning, pairing confirmation, rename, trust, connect and disconnect plus a
 WireGuard import, connect and remove; it also checks that an imported private
 key is never echoed back in a snapshot. It runs from `tests/settings-smoke.sh`
 when `UFLINUX_TEST_CONNMAN_FIXTURE=1` is set, which is how the builder runs it.
@@ -61,7 +62,9 @@ window control layout that gives every application all three buttons: the
 gschema `button-layout` override plus a matching `gtk-decoration-layout` in the
 system `settings.ini` cover client-side decorations, and
 `<theme><titlebar><layout>` in `labwc-rc.xml` covers server
-side decorations. The settings file is installed twice, under
+side decorations, with no icon on the left and all three buttons on the right.
+Client-side decorations may still show an icon according to the GTK layout or
+the application's own settings. The settings file is installed twice, under
 `/etc/xdg/gtk-{3,4}.0` and `/etc/gtk-{3,4}.0`: a toolkit reads the sysconfdir
 copy unconditionally, while the XDG copy is only found when
 `XDG_CONFIG_DIRS` still points at `/etc/xdg`. If none of them resolves, GTK

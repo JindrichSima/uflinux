@@ -31,8 +31,6 @@ pub struct Menu {
     card: gtk::Box,
     root: gtk::Overlay,
     search: gtk::SearchEntry,
-    apps_filter: gtk::ToggleButton,
-    files_filter: gtk::ToggleButton,
     store: gio::ListStore,
     selection: gtk::SingleSelection,
     view: gtk::ListView,
@@ -125,7 +123,21 @@ impl Menu {
         heading.add_css_class("start-heading");
         left.append(&heading);
         let store = gio::ListStore::new::<glib::BoxedAnyObject>();
-        let selection = gtk::SingleSelection::new(Some(store.clone()));
+        let grouped = gtk::SortListModel::new(Some(store.clone()), None::<gtk::Sorter>);
+        let file_group = |object: &glib::Object| {
+            matches!(
+                &*object
+                    .downcast_ref::<glib::BoxedAnyObject>()
+                    .unwrap()
+                    .borrow::<Row>(),
+                Row::File(_)
+            )
+        };
+        let sections = gtk::CustomSorter::new(move |left, right| {
+            file_group(left).cmp(&file_group(right)).into()
+        });
+        grouped.set_section_sorter(Some(&sections));
+        let selection = gtk::SingleSelection::new(Some(grouped));
         let factory = gtk::SignalListItemFactory::new();
         factory.connect_setup(|_, item| {
             let item = item.downcast_ref::<gtk::ListItem>().unwrap();
@@ -202,9 +214,26 @@ impl Menu {
             }
         });
         let view = gtk::ListView::new(Some(selection.clone()), Some(factory));
+        let headings = gtk::SignalListItemFactory::new();
+        headings.connect_setup(|_, object| {
+            let header = object.downcast_ref::<gtk::ListHeader>().unwrap();
+            let label = gtk::Label::new(Some(&tr("Files and folders")));
+            label.set_xalign(0.0);
+            label.add_css_class("start-heading");
+            header.set_child(Some(&label));
+        });
+        headings.connect_bind(move |_, object| {
+            let header = object.downcast_ref::<gtk::ListHeader>().unwrap();
+            if let Some(label) = header.child() {
+                label.set_visible(header.item().as_ref().is_some_and(file_group));
+            }
+        });
+        view.set_header_factory(Some(&headings));
         view.set_single_click_activate(true);
         view.add_css_class("start-apps");
-        view.update_property(&[gtk::accessible::Property::Label(&tr("Applications"))]);
+        view.update_property(&[gtk::accessible::Property::Label(&tr(
+            "Applications and files",
+        ))]);
         let scroll = gtk::ScrolledWindow::builder()
             .vexpand(true)
             .min_content_height(64)
@@ -224,22 +253,15 @@ impl Menu {
         let browse = shortcut("All Applications", "go-next-symbolic");
         left.append(&browse);
         let search = gtk::SearchEntry::builder()
-            .placeholder_text(tr("Search applications…"))
+            .placeholder_text(tr("Search applications and files…"))
             .hexpand(true)
             .build();
         search.set_width_chars(6);
         search.set_max_width_chars(24);
-        search.update_property(&[gtk::accessible::Property::Label(&tr("Search applications"))]);
+        search.update_property(&[gtk::accessible::Property::Label(&tr(
+            "Search applications and files",
+        ))]);
         left.append(&search);
-        let filters = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        filters.add_css_class("linked");
-        let apps_filter = gtk::ToggleButton::with_label(&tr("Apps"));
-        let files_filter = gtk::ToggleButton::with_label(&tr("Files"));
-        files_filter.set_group(Some(&apps_filter));
-        apps_filter.set_active(true);
-        filters.append(&apps_filter);
-        filters.append(&files_filter);
-        left.append(&filters);
         card.append(&left);
         let right = gtk::Box::new(gtk::Orientation::Vertical, 8);
         right.add_css_class("start-places");
@@ -273,6 +295,7 @@ impl Menu {
         let power_row = gtk::Box::new(gtk::Orientation::Horizontal, 2);
         power_row.set_halign(gtk::Align::End);
         let actions = [
+            ("Lock", "system-lock-screen-symbolic", "Lock"),
             ("Log out", "system-log-out-symbolic", "Logout"),
             ("Suspend", "media-playback-pause-symbolic", "Suspend"),
             ("Restart", "system-reboot-symbolic", "Reboot"),
@@ -305,8 +328,6 @@ impl Menu {
             card,
             root,
             search,
-            apps_filter,
-            files_filter,
             store,
             selection,
             view,
@@ -346,35 +367,11 @@ impl Menu {
             }
         });
         let weak = Rc::downgrade(&menu);
-        {
-            let weak = Rc::downgrade(&menu);
-            menu.files_filter.connect_toggled(move |filter| {
-                if let Some(menu) = weak.upgrade() {
-                    // The placeholder carries the ellipsis, which says a query is
-                    // still expected; the accessible name does not, because an
-                    // assistive technology reads it aloud, and it has to stay the
-                    // name the field is created with.
-                    let (placeholder, name) = if filter.is_active() {
-                        (tr("Search files…"), tr("Search files"))
-                    } else {
-                        (tr("Search applications…"), tr("Search applications"))
-                    };
-                    menu.search.set_placeholder_text(Some(&placeholder));
-                    menu.search
-                        .update_property(&[gtk::accessible::Property::Label(&name)]);
-                    menu.search.emit_by_name::<()>("changed", &[]);
-                }
-            });
-        }
         menu.search.connect_changed(move |_| {
             if let Some(menu) = weak.upgrade() {
                 menu.failure("");
                 menu.search_selection_explicit.set(false);
-                if menu.files_filter.is_active() {
-                    menu.indexed.set_text(&menu.search.text());
-                } else {
-                    menu.indexed.set_text("");
-                }
+                menu.indexed.set_text(&menu.search.text());
                 menu.rebuild();
                 if menu.store.n_items() != 0 {
                     menu.selection.set_selected(0);
@@ -391,6 +388,7 @@ impl Menu {
         menu.view.connect_activate(move |_, position| {
             if let Some(menu) = weak.upgrade() {
                 menu.selection.set_selected(position);
+                menu.search_selection_explicit.set(true);
                 menu.launch_selected();
             }
         });
@@ -398,15 +396,15 @@ impl Menu {
             let weak = Rc::downgrade(&menu);
             button.connect_clicked(move |_| {
                 if let Some(menu) = weak.upgrade() {
-                    if action == "Suspend" {
+                    if matches!(action, "Suspend" | "Lock") {
                         menu.session_action(action);
                     } else {
                         menu.confirm_action(label, action);
                     }
                 }
             });
-            if action != "Logout" {
-                Self::capability(&menu, button, action);
+            if !matches!(action, "Logout" | "Lock") {
+                Self::capability(&menu, button, label, action);
             }
         }
         menu.wire();
@@ -483,7 +481,6 @@ impl Menu {
         self.dismiss_confirmation();
         self.all.set(false);
         self.search.set_text("");
-        self.apps_filter.set_active(true);
         self.failure("");
         self.rebuild();
         if self.store.n_items() > 0 {
@@ -570,6 +567,8 @@ impl Menu {
         }
     }
     fn wire(self: &Rc<Self>) {
+        self.window
+            .connect_unrealize(crate::popup::detach_surface_accessibility);
         let weak = Rc::downgrade(self);
         self.window.connect_realize(move |window| {
             // Cairo has no shadow fast path: the card's box-shadow costs a
@@ -799,28 +798,23 @@ impl Menu {
         let searching = !query.trim().is_empty();
         let mut rows = Vec::new();
         let mut status = "";
-        if self.files_filter.is_active() {
-            if searching {
-                self.indexed.results(|files| {
-                    rows.extend(files.hits.iter().cloned().map(Row::File));
-                    status = if files.unavailable {
-                        "File search unavailable"
-                    } else if files.pending {
-                        "Searching…"
-                    } else {
-                        ""
-                    };
-                });
-            } else {
-                status = "Type a file name to search";
-            }
-        } else if searching {
+        if searching {
             rows.extend(
                 catalog::search(&data.entries, &query)
                     .into_iter()
                     .take(20)
                     .map(Row::App),
             );
+            self.indexed.results(|files| {
+                rows.extend(files.hits.iter().cloned().map(Row::File));
+                status = if files.unavailable {
+                    "File search unavailable"
+                } else if files.pending {
+                    "Searching for files…"
+                } else {
+                    ""
+                };
+            });
         } else {
             let entries = if self.all.get() {
                 &data.entries
@@ -932,8 +926,20 @@ impl Menu {
                     self.reload();
                     return;
                 };
+                if entry.id == catalog::TERMINAL
+                    && self.search.text().is_empty()
+                    && !self.all.get()
+                    && info.list_actions().iter().any(|a| a == "new-window")
+                {
+                    let context =
+                        gtk::prelude::WidgetExt::display(&self.window).app_launch_context();
+                    info.launch_action("new-window", Some(&context));
+                    self.hide();
+                    return;
+                }
                 (Launch::App(info), "Could not launch application")
             }
+            Row::File(_) if !self.loaded.get() && !self.search_selection_explicit.get() => return,
             Row::File(hit) => (
                 Launch::File(gio::File::for_path(&hit.path).uri()),
                 "Could not open file",
@@ -1012,17 +1018,16 @@ impl Menu {
         let weak = Rc::downgrade(self);
         terminal.connect_clicked(move |_| {
             if let Some(menu) = weak.upgrade() {
-                if let Some(entry) = menu
-                    .catalog
-                    .borrow()
-                    .entries
-                    .iter()
-                    .find(|a| a.id == "foot.desktop")
-                    .cloned()
-                {
-                    menu.store.remove_all();
-                    menu.store.append(&glib::BoxedAnyObject::new(entry));
-                    menu.launch_selected();
+                if let Some(info) = gio_unix::DesktopAppInfo::new(catalog::TERMINAL) {
+                    let context =
+                        gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
+                    if info.list_actions().iter().any(|a| a == "new-window") {
+                        info.launch_action("new-window", Some(&context));
+                    } else if let Err(error) = info.launch(&[], Some(&context)) {
+                        menu.failure(&format!("{}: {error}", tr("Could not launch application")));
+                        return;
+                    }
+                    menu.hide();
                 } else {
                     menu.failure(&tr("Terminal is not installed"));
                 }
@@ -1066,7 +1071,12 @@ impl Menu {
         }
         parent.append(&button);
     }
-    fn capability(menu: &Rc<Self>, button: &gtk::Button, action: &'static str) {
+    fn capability(
+        menu: &Rc<Self>,
+        button: &gtk::Button,
+        label: &'static str,
+        action: &'static str,
+    ) {
         button.set_sensitive(false);
         button.set_tooltip_text(Some(&tr("Checking whether this action is available…")));
         let target = button.downgrade();
@@ -1099,9 +1109,9 @@ impl Menu {
                     button.set_tooltip_text(Some(&match result {
                         Ok(v) if allowed => {
                             if v == "challenge" {
-                                tr("Authorization may be required").to_string()
+                                format!("{} · {}", tr(label), tr("Authorization may be required"))
                             } else {
-                                action.to_string()
+                                tr(label).to_string()
                             }
                         }
                         Ok(_) => tr("This action is unavailable on this system").to_string(),
@@ -1151,7 +1161,7 @@ impl Menu {
             return;
         }
         self.failure("");
-        if action != "Logout" {
+        if !matches!(action, "Logout" | "Lock") {
             if let Some(app) = self.app.upgrade() {
                 app.ensure_agent();
             }
@@ -1160,7 +1170,15 @@ impl Menu {
         let weak = Rc::downgrade(self);
         let presentation = self.presentation.get();
         glib::MainContext::default().spawn_local(async move {
-            let result = if action == "Logout" {
+            let result = if action == "Lock" {
+                match gio::Subprocess::newv(
+                    &["/usr/libexec/uflinux-lock"].map(std::ffi::OsStr::new),
+                    gio::SubprocessFlags::NONE,
+                ) {
+                    Ok(process) => process.wait_check_future().await.map_err(|e| e.to_string()),
+                    Err(e) => Err(e.to_string()),
+                }
+            } else if action == "Logout" {
                 match gio::Subprocess::newv(
                     &[
                         std::ffi::OsStr::new("labwc"),

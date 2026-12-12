@@ -56,7 +56,7 @@ impl Controls {
         let record = self.record.is_active();
         self.window.set_sensitive(!record);
         if record && self.window.is_active() {
-            self.screen.set_active(true);
+            self.area.set_active(true);
         }
         let area = self.area.is_active();
         self.selection.set_visible(area);
@@ -105,7 +105,7 @@ pub fn show(
     }
 
     let screen = gtk::ToggleButton::with_label("Screen");
-    let window = gtk::ToggleButton::with_label("Window");
+    let window = gtk::ToggleButton::with_label(CaptureTarget::Window.label());
     let area = gtk::ToggleButton::with_label("Area");
     window.set_group(Some(&screen));
     area.set_group(Some(&screen));

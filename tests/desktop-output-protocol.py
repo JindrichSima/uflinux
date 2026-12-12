@@ -44,7 +44,7 @@ def wait(predicate, message):
 
 def panels():
     return sum(1 for app in pyatspi.Registry.getDesktop(0) if app.name == 'uflinux-desktop'
-               for child in app if child.name == 'UFLinux panel')
+               for child in app if child.name == 'UFlinux panel')
 
 
 def status():

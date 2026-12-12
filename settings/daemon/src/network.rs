@@ -69,8 +69,26 @@ impl Client {
                 path,
                 None,
                 gio::DBusSignalFlags::NONE,
-                move |_| {
+                move |signal| {
                     if let Some(this) = weak.upgrade() {
+                        // Signal strength is frequent and never changes connection order.
+                        if interface == "net.connman.Service"
+                            && signal.signal_name == "PropertyChanged"
+                            && !this.scheduled.get()
+                            && let Some((key, value)) = signal.parameters.get::<(String, glib::Variant)>()
+                            && key == "Strength"
+                            && let Some(strength) = value.get::<u8>()
+                        {
+                            let mut view = this.view.borrow_mut();
+                            if let Some(service) = view.services.iter_mut().find(|s| s.path == signal.object_path) {
+                                if service.strength != strength {
+                                    service.strength = strength;
+                                    drop(view);
+                                    this.publish();
+                                }
+                                return;
+                            }
+                        }
                         this.schedule();
                     }
                 },

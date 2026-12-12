@@ -62,6 +62,7 @@ class InstallerTests(unittest.TestCase):
             installer.configure_early_graphics(target, '6-lts', drm)
             feature = target / 'etc/mkinitfs/features.d/uflinux-graphics.modules'
             self.assertEqual(feature.read_text(), 'kernel/drivers/gpu/drm/virtio/virtio_gpu.ko*\n')
+            self.assertEqual((target / 'etc/uflinux/early-gpu').read_text(), 'virtio_gpu\n')
             (driver / 'module').unlink()
             installer.configure_early_graphics(target, '6-lts', drm)
             self.assertEqual(feature.read_text(), '')

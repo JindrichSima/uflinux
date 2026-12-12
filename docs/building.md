@@ -376,8 +376,8 @@ terminal emulator started from the compositor gets the prompt too. A personal
 
 `uflinux-defaults` also carries the kernel and I/O tuning. OpenRC's `sysctl`
 service (enabled at `boot` in every profile) reads
-`/usr/lib/sysctl.d/60-uflinux.conf`, which raises the free-page watermarks,
-keeps the dentry cache, and caps the writeback backlog at fixed byte thresholds
+`/etc/sysctl.d/60-uflinux.conf`, which raises the free-page watermarks, sets
+`vm.swappiness=130`, keeps the dentry cache, and caps the writeback backlog at fixed byte thresholds
 so a flush can't stall a desktop session on a hard drive. It sets `fq_codel` as
 the default qdisc, which needs `sch_fq_codel` loaded first; the kernel builds
 it as a module, so `/usr/lib/modules-load.d/uflinux-fq-codel.conf` asks the
@@ -387,11 +387,9 @@ UFLinux kernel is built with BBRv3 as its default.
 on physical disks where the scheduler is available and raises read-ahead on
 rotating media.
 
-Both drop-ins sit in the vendor directory, so a machine overrides them the
-standard way: `sysctl` reads `/etc/sysctl.d` and `/etc/sysctl.conf` after the
-vendor path, and udev prefers `/etc/udev/rules.d` over `/usr/lib/udev/rules.d`.
-Either file can also be masked by dropping an empty file of the same name in
-its `/etc` counterpart.
+Local sysctl overrides go in a later drop-in in `/etc/sysctl.d` or in
+`/etc/sysctl.conf`. A file of the same name in `/etc/udev/rules.d` overrides
+the vendor udev rule.
 
 ### UFLinux musl
 

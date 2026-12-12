@@ -56,6 +56,7 @@ fn entry(info: &gio::AppInfo) -> Option<Entry> {
             .map(|value| value.to_string()),
     })
 }
+pub const TERMINAL: &str = "org.gnome.Ptyxis.desktop";
 pub fn load() -> Catalog {
     let mut entries = gio::AppInfo::all()
         .iter()
@@ -70,8 +71,8 @@ pub fn load() -> Catalog {
     entries.dedup_by(|a, b| a.id == b.id);
     let mut favorites = Vec::new();
     let files = gio::AppInfo::default_for_type("inode/directory", false)
-        .or_else(|| gio_unix::DesktopAppInfo::new("thunar.desktop").map(|a| a.upcast()));
-    let terminal = gio_unix::DesktopAppInfo::new("foot.desktop").map(|a| a.upcast());
+        .or_else(|| gio_unix::DesktopAppInfo::new("org.uflinux.Files.desktop").map(|a| a.upcast()));
+    let terminal = gio_unix::DesktopAppInfo::new(TERMINAL).map(|a| a.upcast());
     let settings =
         gio_unix::DesktopAppInfo::new("org.uflinux.Settings.desktop").map(|a| a.upcast());
     let browser = gio::AppInfo::default_for_type("x-scheme-handler/http", false);
@@ -81,10 +82,10 @@ pub fn load() -> Catalog {
                 continue;
             }
             // Familiar fixed role names; application metadata remains searchable.
-            if item.id == "foot.desktop" {
+            if item.id == TERMINAL {
                 item.name = crate::widgets::tr("Terminal").to_string();
             }
-            if item.id == "thunar.desktop" {
+            if item.id == "org.uflinux.Files.desktop" {
                 item.name = crate::widgets::tr("Files").to_string();
             }
             favorites.push(item);

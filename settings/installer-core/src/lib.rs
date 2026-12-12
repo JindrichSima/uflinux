@@ -419,6 +419,50 @@ impl Wizard {
         })
     }
 
+    // Approximation from the full live package database. Kernel, filesystem
+    // metadata and package changes during online installs can alter the result.
+    fn estimate(&self, storage: &Storage) -> Option<(f64, f64)> {
+        const MIB: u64 = 1 << 20;
+        let disk = &self.selected_disk()?.device;
+        let capacity = if self.prepared {
+            disk.children.iter().find(|p| p.path == storage.root)?.size
+        } else {
+            disk.size.saturating_sub(MIN_DISK - MIN_ROOT)
+        };
+        let installed = std::fs::read_to_string("/lib/apk/db/installed")
+            .ok()?
+            .lines()
+            .filter_map(|line| line.strip_prefix("I:")?.parse::<u64>().ok())
+            .sum::<u64>();
+        if installed == 0 {
+            return None;
+        }
+        let memory = std::fs::read_to_string("/proc/meminfo")
+            .ok()?
+            .lines()
+            .find_map(|line| {
+                line.strip_prefix("MemTotal:")?
+                    .split_whitespace()
+                    .next()?
+                    .parse::<u64>()
+                    .ok()
+            })?;
+        let available = capacity.saturating_sub(installed);
+        let requested = (memory / 2048).clamp(2048, 8192) * MIB;
+        let reserve = (capacity / 100 * 15).max(2048 * MIB);
+        let swap = if memory / 1024 > 4096
+            && !disk.path.starts_with("/dev/mmcblk")
+            && disk.tran.as_deref() != Some("usb")
+            && available >= reserve + requested
+        {
+            requested
+        } else {
+            0
+        };
+        let gib = (1024 * MIB) as f64;
+        Some(((available - swap) as f64 / gib, swap as f64 / gib))
+    }
+
     pub fn review(&self) -> Result<Vec<(String, String)>, String> {
         let storage = self.storage()?;
         let tr = |s: &str| translate(s, self.czech);
@@ -435,7 +479,7 @@ impl Wizard {
                 tr(if self.prepared {
                     "Use prepared partitions"
                 } else {
-                    "Erase disk and install UFLinux"
+                    "Erase disk and install UFlinux"
                 }),
             ),
             (
@@ -469,6 +513,17 @@ impl Wizard {
                     storage.filesystem.name().to_uppercase(),
                     tr("remaining space")
                 ),
+            ));
+        }
+        if let Some((free, swap)) = self.estimate(&storage) {
+            rows.push((
+                if self.czech {
+                    "Odhad volného místa po instalaci a swapu"
+                } else {
+                    "Estimated free space after installation and swap"
+                }
+                .into(),
+                format!("≈ {free:.1} GiB (swap ≈ {swap:.1} GiB)"),
             ));
         }
         rows.extend([

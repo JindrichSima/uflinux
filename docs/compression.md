@@ -86,3 +86,19 @@ All four supported architectures have both required Zstandard capabilities in
 Alpine's `linux-lts-6.18.62-r0` kernel APKs. The architecture set was narrowed after
 these x86_64 image tests; their recorded ISO hashes and inventories remain
 historical evidence, and the next build records the revised source lock.
+
+## Compressed live desktop candidate
+
+Set `UFLINUX_COMPRESSED_LIVE=1` in the image builder environment to test the
+full desktop on a read-only Zstandard SquashFS with a temporary writable layer.
+The build installs packages from the signed media repository and embeds the
+desktop digest in the initramfs. The regular live overlay still supplies session
+configuration. A missing or corrupt desktop falls back to the signed APK boot.
+The offline installer uses the unchanged repository, which duplicates data.
+
+Keep the APK boot default until the candidate fits the release asset limit and
+passes BIOS and UEFI on x86, Arm and RISC-V UEFI and native POWER. Check
+`findmnt -no FSTYPE /` for `overlay` so fallback cannot count as success.
+Measure peak RAM, free inodes and boot times at 2 and 4 GiB on x86. Verify
+serial recovery, offline XFS and F2FS installs, reboot and package updates.
+Compare the same desktop workload and display configuration on both builds.

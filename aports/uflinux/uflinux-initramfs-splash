@@ -1,17 +1,45 @@
 #!/bin/sh
 # Splash failures must not interfere with finding or mounting the root filesystem.
 case "$1" in
+	live-root)
+		# Only the verified lower layer is executable. If missing or corrupt,
+		# let Alpine build its usual tmpfs from the signed APK repository.
+		set -e
+		for image in /media/*/desktop.squashfs; do
+			[ -f "$image" ] || continue
+			sum=$(/bin/busybox sha256sum "$image")
+			[ "${sum%% *}" = "$(cat /desktop.sha256)" ] || continue
+			modprobe loop || :
+			modprobe squashfs || :
+			modprobe overlay || :
+			mkdir -p /run/desktop /run/changes
+			mount -t squashfs -o ro,loop "$image" /run/desktop
+			mount -t tmpfs -o "$3" tmpfs /run/changes
+			mkdir /run/changes/upper /run/changes/work
+			mount -t overlay -o lowerdir=/run/desktop,upperdir=/run/changes/upper,workdir=/run/changes/work overlay "$2"
+			exit 0
+		done
+		exit 1
+		;;
 	prepare)
 		case " $(cat /proc/cmdline) " in
 			*" splash=no "*|*" nosplash "*|*" plymouth.enable=0 "*) exit 0 ;;
 		esac
 		if grep -qs ' /run ' /proc/mounts || mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run; then
-			mkdir -p /run/cryptsetup /run/uflinux-splash
+			mkdir -p /run/cryptsetup
+			(umask 077; mkdir -p /run/uflinux-splash)
 			touch /run/uflinux-splash/initramfs-ready
 		fi
 		;;
 	start)
-		[ ! -e /run/uflinux-splash/initramfs-ready ] || /usr/libexec/uflinux-bootsplash start
+		[ -e /run/uflinux-splash/initramfs-ready ] || exit 0
+		if [ -s /etc/uflinux/early-gpu ] && [ ! -e /run/uflinux-splash/probed ]; then
+			touch /run/uflinux-splash/probed
+			while read -r driver; do
+				modprobe -q "$driver" || :
+			done < /etc/uflinux/early-gpu
+		fi
+		/usr/libexec/uflinux-bootsplash start
 		;;
 	handoff)
 		if [ -e /run/uflinux-splash/started ]; then

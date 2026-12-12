@@ -4,6 +4,18 @@ use std::io::Write;
 use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
+/// Empty preference means "$XDG_PICTURES_DIR/Screenshots", falling back to
+/// "$HOME/Pictures/Screenshots" when the user dir is not configured.
+pub fn screenshot_dir(configured: &str) -> PathBuf {
+    if !configured.is_empty() {
+        return PathBuf::from(configured);
+    }
+    glib::user_special_dir(glib::UserDirectory::Pictures)
+        .filter(|dir| !dir.as_os_str().is_empty())
+        .unwrap_or_else(|| glib::home_dir().join("Pictures"))
+        .join("Screenshots")
+}
+
 pub fn config_dir() -> PathBuf {
     std::env::var_os("XDG_CONFIG_HOME")
         .map(PathBuf::from)
@@ -386,6 +398,28 @@ mod preview_tests {
         assert!(set_window_previews_xml("<wrong/>", true).is_err());
         assert!(set_window_previews_xml("<labwc_config>", true).is_err());
     }
+    #[test]
+    fn solid_background_overrides_inherited_wallpaper_for_one_output() {
+        let mut appearance = crate::model::Appearance::default();
+        appearance
+            .solid_backgrounds
+            .insert("DP-1".into(), "#804020".into());
+        assert_eq!(appearance.background("DP-1").1, "#804020");
+        assert!(appearance.background("DP-1").0.is_none());
+        assert!(appearance.background("DP-2").0.is_some());
+
+        let wallpaper = appearance.wallpapers.pop().unwrap();
+        appearance
+            .solid_backgrounds
+            .insert("*".into(), "#401080".into());
+        appearance.wallpapers.push(crate::model::Wallpaper {
+            output: "DP-2".into(),
+            ..wallpaper
+        });
+        assert_eq!(appearance.background("DP-3").1, "#401080");
+        assert!(appearance.background("DP-2").0.is_some());
+    }
+
     #[test]
     fn existing_appearance_defaults_previews_on() {
         let appearance: crate::model::Appearance =

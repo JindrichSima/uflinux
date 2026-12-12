@@ -12,6 +12,7 @@ mod auth;
 mod pages;
 #[path = "../../shared/popup.rs"]
 mod popup;
+mod search;
 mod widgets;
 
 fn main() {

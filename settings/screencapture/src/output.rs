@@ -5,20 +5,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 /// Longest path accepted by `sockaddr_un` on Linux (108 bytes including the NUL).
 const SOCKET_PATH_LIMIT: usize = 107;
 
-/// Empty preference means "$XDG_PICTURES_DIR/Screenshots", falling back to
-/// "$HOME/Pictures/Screenshots" when the user dir is not configured.
-pub fn screenshot_dir(configured: &str) -> PathBuf {
-    if !configured.is_empty() {
-        return PathBuf::from(configured);
-    }
-    pictures_dir().join("Screenshots").to_path_buf()
-}
-
-fn pictures_dir() -> PathBuf {
-    glib::user_special_dir(glib::UserDirectory::Pictures)
-        .filter(|dir| !dir.as_os_str().is_empty())
-        .unwrap_or_else(|| glib::home_dir().join("Pictures"))
-}
+pub use settings_core::files::screenshot_dir;
 
 /// GNOME-style timestamped name. The time uses dashes rather than colons
 /// because colons in filenames break scp, rsync and several file managers.

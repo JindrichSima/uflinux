@@ -7,7 +7,7 @@ command_background=true
 pidfile="/run/uflinux-acpid.pid"
 start_stop_daemon_args="-g wheel -k 027"
 depend() {
-	need dev localmount dbus elogind tlp
+	need dev localmount dbus elogind
 	after hwdrivers modules udev-settle
 	before greetd
 	keyword -vserver -lxc

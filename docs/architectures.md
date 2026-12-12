@@ -5,11 +5,10 @@
 | x86_64 | native (q35 machine) | BIOS and UEFI |
 | aarch64 | native ARM64 runner | UEFI, serial installer and installed XFS reboot |
 | ppc64le | qemu-ppc64le | PowerPC firmware, serial installer and installed XFS reboot |
-| riscv64 | qemu-riscv64 | UEFI through the GRUB menu |
+| riscv64 | qemu-riscv64 | UEFI, serial installer, XFS installation and reboot |
 
 Pull requests and main pushes exercise x86_64. Version tags and manual
-full-matrix runs exercise all four architectures. The RISC-V ISO check ends
-at the GRUB menu, before the kernel starts.
+full-matrix runs exercise all four architectures. RISC-V also checks the GRUB menu before starting the installer.
 
 ## Device image targets
 

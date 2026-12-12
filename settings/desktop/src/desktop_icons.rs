@@ -552,18 +552,18 @@ impl DesktopIcons {
             glib::Propagation::Proceed
         });
         widget.add_controller(keys);
-        let context = gtk::GestureClick::new();
-        context.set_button(3);
         let id = item.id.clone();
         let weak = Rc::downgrade(self);
-        context.connect_pressed(move |_, count, _, _| {
-            if count == 1 {
-                if let Some(icons) = weak.upgrade() {
-                    icons.action("ContextMenu", json!({"method":"context-menu","id":id}));
-                }
+        icon_menu(widget.upcast_ref(), writable, move |index| {
+            if let Some(icons) = weak.upgrade() {
+                let (method, name) = [
+                    ("Launch", "launch"),
+                    ("Reveal", "reveal"),
+                    ("Trash", "trash"),
+                ][index];
+                icons.action(method, json!({"method":name,"id":id}));
             }
         });
-        widget.add_controller(context);
         if writable {
             let drag = gtk::GestureDrag::new();
             drag.set_button(1);
@@ -749,4 +749,81 @@ async fn thumbnail(bus: &gio::DBusConnection, job: &Thumbnail) -> Option<gdk_pix
     )
     .await
     .ok()
+}
+
+// Render on demand. Only the open menu owns a popup, regardless of icon count.
+fn icon_menu(anchor: &gtk::Widget, writable: bool, activate: impl Fn(usize) + 'static) {
+    thread_local! {
+        static OPEN: std::cell::RefCell<glib::WeakRef<gtk::Popover>> = Default::default();
+    }
+    let activate = Rc::new(activate);
+    let weak = anchor.downgrade();
+    let show = move || {
+        let Some(anchor) = weak.upgrade() else { return };
+        if let Some(old) = OPEN.with(|slot| slot.borrow().upgrade()) {
+            old.popdown();
+        }
+        anchor.grab_focus();
+        let menu = gtk::Popover::new();
+        OPEN.with(|slot| slot.replace(menu.downgrade()));
+        let rows = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        for (index, label) in ["Open", "Show in Files", "Move to Trash"]
+            .iter()
+            .enumerate()
+        {
+            let button = gtk::Button::with_label(label);
+            button.add_css_class("flat");
+            button.set_sensitive(index != 2 || writable);
+            let popup = menu.downgrade();
+            let action = activate.clone();
+            button.connect_clicked(move |_| {
+                if let Some(menu) = popup.upgrade() {
+                    menu.popdown();
+                    action(index);
+                }
+            });
+            rows.append(&button);
+        }
+        menu.set_child(Some(&rows));
+        menu.set_parent(&anchor);
+        menu.connect_closed(|menu| {
+            let popup = menu.clone();
+            glib::idle_add_local_once(move || {
+                if popup.parent().is_some() {
+                    popup.unparent();
+                }
+            });
+        });
+        menu.popup();
+    };
+    let click = gtk::GestureClick::new();
+    click.set_button(3);
+    let pointer = show.clone();
+    click.connect_pressed(move |_, n, _, _| {
+        if n == 1 {
+            pointer();
+        }
+    });
+    anchor.add_controller(click);
+    let keys = gtk::EventControllerKey::new();
+    keys.connect_key_pressed(move |_, key, _, mods| {
+        if key == gtk::gdk::Key::Menu
+            || (key == gtk::gdk::Key::F10 && mods.contains(gtk::gdk::ModifierType::SHIFT_MASK))
+        {
+            show();
+            return glib::Propagation::Stop;
+        }
+        glib::Propagation::Proceed
+    });
+    anchor.add_controller(keys);
+    anchor.connect_unmap(|widget| {
+        if let Some(menu) = OPEN.with(|slot| slot.borrow().upgrade())
+            && menu.parent().as_ref() == Some(widget)
+        {
+            menu.popdown();
+            if menu.parent().is_some() {
+                menu.unparent();
+            }
+        }
+    });
 }

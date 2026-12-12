@@ -19,7 +19,7 @@ def row(identity, pss, wakes=0.0):
 
 def session(cost, processes=None, **overrides):
     """A session as tests/session-idle-baseline.py emits it, at a chosen whole-system cost."""
-    result = {'accounting_version': 1, 'idle_seconds': 120, 'process_churn': 0,
+    result = {'accounting_version': 2, 'idle_seconds': 120, 'process_churn': 0,
               'pending_timers': 40,
               'environment': {'kernel': '6.12.0-uflinux', 'machine': 'x86_64',
                               'cmdline': 'BOOT_IMAGE=/vmlinuz-lts quiet splash',
@@ -27,7 +27,7 @@ def session(cost, processes=None, **overrides):
                               'outputs_sha256': 'same', 'wallpapers_sha256': 'same'},
               'memory': {'cost_bytes': cost, 'unattributed_bytes': cost // 4},
               'process_pss_total_bytes': 90 * MIB, 'session_pss_bytes': 60 * MIB,
-              'wakes_per_second': 4.0, 'counters': {'pgscan_kswapd': 0, 'pgscan_direct': 0,
+              'switches_per_second': 4.0, 'counters': {'pgscan_kswapd': 0, 'pgscan_direct': 0,
                                                     'allocstall_normal': 0},
               'processes': processes or [row('/usr/bin/labwc', 30 * MIB),
                                          row('/usr/bin/uflinux-desktop', 25 * MIB),
@@ -47,6 +47,12 @@ class SessionIdleSummaryTests(unittest.TestCase):
         self.assertIn('not a desktop release gate', result['scope'])
         self.assertIn('memory_cost_bytes', result['metrics'])
         self.assertEqual(result['metrics']['memory_cost_bytes']['baseline'], 380 * MIB)
+
+    def test_rejects_mismatched_comparison_groups(self):
+        for row in self.replacement:
+            row["environment"]["kernel"] = "other"
+        with self.assertRaisesRegex(ValueError, "kernel"):
+            summary.summarize(self.baseline, self.replacement)
 
     def test_detects_a_whole_system_regression(self):
         heavier = [session(420 * MIB) for _ in range(3)]
@@ -81,7 +87,7 @@ class SessionIdleSummaryTests(unittest.TestCase):
                                        row('/usr/bin/upowerd', 6 * MIB)]) for _ in range(3)]
         result = summary.summarize(self.baseline, noisier)
         self.assertIn('/usr/bin/upowerd: new resident process, 6291456 bytes', result['failures'])
-        self.assertIn('/usr/bin/uflinux-desktop: wake rate rose from 0.0 to 3.0 per second',
+        self.assertIn('/usr/bin/uflinux-desktop: context switch rate rose from 0.0 to 3.0 per second',
                       result['failures'])
 
     def test_a_removed_service_is_reported_rather_than_failed(self):
@@ -120,7 +126,7 @@ class SessionIdleSummaryTests(unittest.TestCase):
                 (lambda s: s[0]['environment'].__setitem__('cmdline', 'debug_init'), 'command line'),
                 (lambda s: s[0]['environment'].__setitem__('outputs_sha256', 'other'), 'outputs'),
                 (lambda s: s[0].__setitem__('idle_seconds', 45), 'idle window'),
-                (lambda s: s[0].__setitem__('accounting_version', 2), 'accounting')):
+                (lambda s: s[0].__setitem__('accounting_version', 1), 'accounting')):
             changed = copy.deepcopy(self.replacement)
             mutate(changed)
             with self.subTest(message):

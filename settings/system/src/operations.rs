@@ -68,6 +68,7 @@ async fn authorized(
         SystemAction::SetMitigations { .. } | SystemAction::SetBootMenu { .. } => {
             "org.uflinux.settings.boot-options"
         }
+        SystemAction::Bluetooth { .. } => "org.uflinux.settings.bluetooth",
         SystemAction::SetPowerProfile { .. } => "org.uflinux.settings.power-profile",
         SystemAction::SetPowerButtons { .. } => "org.uflinux.settings.power-admin",
         SystemAction::DdcDiscover {} | SystemAction::DdcBrightness { .. } => {
@@ -298,6 +299,14 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
             let path=iwd_path(&ssid,if passphrase.is_empty(){"open"}else{"psk"});private_directory(Path::new("/var/lib/iwd"))?;
             let security=if passphrase.is_empty(){String::new()}else{format!("[Security]\nPassphrase={}\n",escape(&passphrase))};
             files::atomic(&path,format!("{security}[Settings]\nHidden=true\nAutoConnect=false\n").as_bytes(),0o600)?;
+            Ok(serde_json::json!({"ok":true}))
+        }
+        SystemAction::Bluetooth { enabled } => {
+            command(
+                "/usr/libexec/uflinux-bluetooth-hotplug",
+                &[if enabled { "enable" } else { "disable" }],
+                30,
+            )?;
             Ok(serde_json::json!({"ok":true}))
         }
         SystemAction::Printing{printing}=>crate::printing::execute(printing),

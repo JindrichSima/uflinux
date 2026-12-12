@@ -1,0 +1,15 @@
+#!/bin/sh
+# Keep the marker until unlock. swayidle -w must return as soon as the
+# compositor confirms the lock, so pass readiness through a private pipe.
+lock=${XDG_RUNTIME_DIR:?}/uflinux-locked
+mkdir -m 700 "$lock" || exec swaylock -f -c 102c46
+if ! mkfifo -m 600 "$lock/ready"; then
+    rmdir "$lock"
+    exec swaylock -f -c 102c46
+fi
+(
+    swaylock --ready-fd 3 -c 102c46 3>"$lock/ready"
+    rm -f "$lock/ready"
+    rmdir "$lock"
+) &
+IFS= read -r ready <"$lock/ready"

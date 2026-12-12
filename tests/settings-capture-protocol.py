@@ -59,6 +59,7 @@ try:
     # The probe must answer even when the backend cannot report anything, which is
     # the case on a headless machine without a usable GPU.
     capabilities = call('Execute', {'action': 'screen-capture-capabilities'})
+    assert capabilities['backend_installed'] is True, capabilities
     assert isinstance(capabilities['backend_available'], bool)
     assert all(key in capabilities for key in
                ('image_formats', 'video_codecs', 'containers'))

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Only migrate pre-switch installations. Never undo a subsequent opt-out.
+[ "$(apk version -t "$2" 0.1.0-r54)" = '<' ] || exit 0
+[ -e /etc/runlevels/default/uflinux-bluetooth ] || exit 0
+for info in /var/lib/bluetooth/*:*/*:*/info; do
+    if [ -f "$info" ] && grep -qE '^\[(LinkKey|LongTermKey|SlaveLongTermKey|PeripheralLongTermKey)\]' "$info"; then
+        mkdir -p /etc/uflinux && touch /etc/uflinux/bluetooth-enabled
+        break
+    fi
+done

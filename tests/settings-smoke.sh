@@ -107,7 +107,7 @@ grep -q org.uflinux.Settings "$results/windows.txt"
 sh "$(dirname "$0")/build-ui-driver.sh" /tmp/uflinux-ui-driver
 python3 "$(dirname "$0")/settings-ui-protocol.py"
 python3 "$(dirname "$0")/start-menu-ui.py"
-for page in network displays audio power default-apps datetime appearance screen-capture printing nvidia about; do
+for page in network displays audio power performance default-apps datetime appearance screen-capture remote-desktop printing nvidia about; do
 	/usr/bin/uflinux-settings --page "$page"
 	sleep 1
 	kill -0 "$gui"
@@ -134,6 +134,7 @@ def ticks(pid):
 before=[ticks(pid) for pid in sys.argv[1:3]];start=time.monotonic();time.sleep(2);elapsed=time.monotonic()-start
 records['idle_cpu_percent']={name:round((ticks(pid)-initial)/os.sysconf('SC_CLK_TCK')/elapsed*100,3) for name,pid,initial in zip(('service','ui'),sys.argv[1:3],before)}
 records['first_usable_frame_ms']={name:[int(n) for n in re.findall(r'UFLINUX_FIRST_FRAME_MS=(\d+)',(directory/filename).read_text())] for name,filename in [('full','ui.log')]}
+records['search_ready_us']=[int(n) for n in re.findall(r'UFLINUX_SEARCH_READY_US=(\d+)',(directory/'ui.log').read_text())]
 Path(sys.argv[3]).write_text(json.dumps(records,indent=2)+'\n')
 maps=Path('/proc',sys.argv[1],'maps').read_text()
 assert 'libgtk-4' in maps and 'libadwaita' not in maps

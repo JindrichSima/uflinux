@@ -1,5 +1,7 @@
 # UFLinux Settings
 
+See [Bluetooth](../docs/bluetooth.md) for radio activation, supported models, the module protocol and test instructions.
+
 Rust, and two interfaces of one codebase: the window is libadwaita, the taskbar
 popups are plain GTK4. Neither pulls in a webview or a GNOME settings daemon, and
 the window exits when its last page closes.
@@ -15,8 +17,14 @@ state, ConnMan authentication and display rollback. The privileged system helper
 uses polkit and normally exits after 45 idle seconds; saved additional routes keep
 its ConnMan subscription alive. Authentication uses libpolkit-agent-1 and PAM.
 
-Open `uflinux-settings`, use `--page network|displays|audio|power|default-apps|datetime|appearance|screen-capture|printing|nvidia|about`,
-or `--panel network|sound|power --output DP-1` for the taskbar menus.
+The Settings sidebar searches a local index of pages and controls. Ctrl+F
+focuses search, Up/Down selects a result, Enter opens it and Escape clears the
+query. When adding a setting, update `app/src/search.rs` with its page id,
+label, target and synonyms. Targets are native preference row/group titles,
+named widgets or tab ids. Only rows explicitly marked as subpages are activated.
+
+Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|appearance|screen-capture|remote-desktop|printing|nvidia|about`,
+or `--panel network|bluetooth|sound|power --output DP-1` for the taskbar menus.
 `--quick-settings` remains an alias for the Network panel. The separate resident
 launcher runs as `uflinux-desktop start-menu [--output DP-1]`, toggling the
 ArcMenu-inspired launcher. It prepares its fixed

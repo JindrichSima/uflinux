@@ -433,7 +433,7 @@ fn lock() -> Result<File> {
         .custom_flags(libc::O_NOFOLLOW)
         .open("/run/uflinux-install.lock")?;
     if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
-        return Err("Another UFLinux installation is already running".into());
+        return Err("Another UFlinux installation is already running".into());
     }
     Ok(file)
 }
@@ -448,7 +448,7 @@ fn sync_mount(path: &Path) -> Result<()> {
 
 fn execute(request: Request) -> Result<()> {
     if unsafe { libc::geteuid() } != 0 || !Path::new(LIVE).exists() {
-        return Err("The installer backend requires the UFLinux live session".into());
+        return Err("The installer backend requires the UFlinux live session".into());
     }
     validate_request(&request)?;
     let _lock = lock()?;

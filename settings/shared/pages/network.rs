@@ -8,20 +8,19 @@ use std::{
 };
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let status = description("Connecting to ConnMan…");
-    parent.append(&status);
+    #[cfg(uflinux_adwaita)]
+    let status = summary(parent, "network-workgroup-symbolic", "Connections");
+    #[cfg(not(uflinux_adwaita))]
+    let status = {
+        let status = description("");
+        parent.append(&status);
+        status
+    };
     let target = status.downgrade();
     app.bind_for(Surface::Full, &status, move |s| {
         if let Some(label) = target.upgrade() {
-            label.set_text(if !s.network.available {
-                "ConnMan is unavailable. Check its OpenRC service."
-            } else if s.network.wifi_hardware_blocked {
-                "Wi-Fi is disabled by a hardware switch. Enable it on the device before connecting."
-            } else if s.network.wifi_software_blocked {
-                "Wi-Fi is blocked in software. Turn Wi-Fi on to reconnect."
-            } else {
-                "ConnMan manages addresses, DNS and routes; iwd handles Wi-Fi authentication."
-            });
+            let text = settings_core::panel::network_status(s).1;
+            label.set_text(&text);
         }
     });
     // No master Networking switch: each tab carries its own Wi-Fi/Ethernet
@@ -29,21 +28,21 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     tabs(app, parent, Surface::Full, false);
 }
 
-/// Wi-Fi / Ethernet / Bluetooth / VPN tabs over one size-homogeneous stack,
+/// Wi-Fi / Ethernet / VPN tabs over one size-homogeneous stack,
 /// so switching tabs never resizes the page. A tab is built only once its
 /// subsystem first appears in a snapshot and is hidden again if it vanishes;
 /// absent subsystems cost no widgets and no bindings beyond this one.
 pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
-    const TABS: [(&str, &str); 4] = [
+    const TABS: [(&str, &str); 3] = [
         ("wifi", "Wi-Fi"),
         ("ethernet", "Ethernet"),
-        ("bluetooth", "Bluetooth"),
         ("vpn", "VPN"),
     ];
     let stack = gtk::Stack::builder()
         .hhomogeneous(true)
         .vhomogeneous(true)
         .build();
+    stack.set_widget_name("page-tabs");
     let updating = Rc::new(Cell::new(false));
     let changing = updating.clone();
     let weak = Rc::downgrade(app);
@@ -59,6 +58,10 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
     });
     let switcher = gtk::StackSwitcher::new();
     switcher.set_stack(Some(&stack));
+    if !compact {
+        switcher.set_halign(gtk::Align::Center);
+        switcher.add_css_class("connection-tabs");
+    }
     let frame = column();
     frame.append(&switcher);
     frame.append(&stack);
@@ -66,28 +69,31 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
     let pages = Rc::new(RefCell::new(BTreeMap::<&'static str, gtk::StackPage>::new()));
     let weak = Rc::downgrade(app);
     let bound_stack = stack.clone();
+    let tabs = switcher.downgrade();
     app.bind_for(surface, &stack, move |s| {
         let present = [
             s.network.technologies.iter().any(|t| t.kind == "wifi")
                 || s.network.wifi_hardware_blocked
                 || s.network.wifi_software_blocked,
             s.network.technologies.iter().any(|t| t.kind == "ethernet"),
-            s.bluetooth.available,
             (s.vpn.available || s.vpn.activatable)
                 && (matches!(surface, Surface::Full) || !s.vpn.tunnels.is_empty()),
         ];
         let Some(app) = weak.upgrade() else {
             return;
         };
+        if !compact && let Some(tabs) = tabs.upgrade() {
+            tabs.set_visible(present.iter().filter(|v| **v).count() > 1);
+        }
         updating.set(true);
         for (index, (id, label)) in TABS.into_iter().enumerate() {
             if !pages.borrow().contains_key(id) && present[index] {
                 let child = match id {
                     "wifi" => wifi_tab(&app, surface, compact),
                     "ethernet" => ethernet_tab(&app, surface, compact),
-                    "bluetooth" => bluetooth_tab(&app, surface),
                     _ => vpn_tab(&app, surface),
                 };
+                child.set_widget_name(id);
                 let page = bound_stack.add_titled(&child, Some(id), label);
                 pages.borrow_mut().insert(id, page);
             }
@@ -101,6 +107,22 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
 
 fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
     let tab = column();
+    let warning = description("");
+    tab.append(&warning);
+    let weak = warning.downgrade();
+    app.bind_for(surface, &warning, move |s| {
+        if let Some(label) = weak.upgrade() {
+            let text = if s.network.wifi_hardware_blocked {
+                "Use the hardware switch to enable Wi-Fi."
+            } else if s.network.wifi_software_blocked {
+                "Wi-Fi is blocked. Turn Wi-Fi on to reconnect."
+            } else {
+                ""
+            };
+            label.set_text(text);
+            label.set_visible(!text.is_empty());
+        }
+    });
     toggle(
         app,
         surface,
@@ -114,6 +136,9 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
         },
         |enabled| Action::Wifi { enabled },
     );
+    #[cfg(uflinux_adwaita)]
+    let buttons = actions();
+    #[cfg(not(uflinux_adwaita))]
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     buttons.append(&button(app, "Scan", || Action::Scan {}));
     let hidden = gtk::Button::with_label("Join hidden network…");
@@ -146,137 +171,6 @@ fn ethernet_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
     tab
 }
 
-fn bluetooth_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
-    let tab = column();
-    toggle(
-        app,
-        surface,
-        &tab,
-        "Bluetooth",
-        |s| s.bluetooth.powered,
-        |enabled| Action::BluetoothPower { enabled },
-    );
-    tab.append(&button(app, "Scan", || Action::BluetoothScan {}));
-    let devices = column();
-    tab.append(&devices);
-    let signature = Rc::new(RefCell::new(Vec::<String>::new()));
-    let target = devices.downgrade();
-    let weak = Rc::downgrade(app);
-    app.bind_for(surface, &devices, move |s| {
-        let Some(app) = weak.upgrade() else {
-            return;
-        };
-        let listed = s.bluetooth.devices.iter().take(32).collect::<Vec<_>>();
-        let now = listed
-            .iter()
-            .map(|d| {
-                format!(
-                    "{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{:?}\u{1}{:?}",
-                    d.path, d.name, d.alias, d.paired, d.trusted, d.connected, d.rssi, d.battery
-                )
-            })
-            .collect::<Vec<_>>();
-        if *signature.borrow() == now {
-            return;
-        }
-        let Some(devices) = target.upgrade() else {
-            return;
-        };
-        *signature.borrow_mut() = now;
-        clear(&devices);
-        if listed.is_empty() {
-            devices.append(&empty(
-                "No Bluetooth devices found. Scan to look for nearby devices.",
-            ));
-            return;
-        }
-        for device in listed {
-            let line = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            line.add_css_class("settings-row");
-            let text = column();
-            text.set_hexpand(true);
-            let name =
-                gtk::Label::new(Some(if device.alias.is_empty() && device.name.is_empty() {
-                    "Unnamed device"
-                } else if device.alias.is_empty() {
-                    &device.name
-                } else {
-                    &device.alias
-                }));
-            name.set_xalign(0.);
-            name.set_ellipsize(gtk::pango::EllipsizeMode::End);
-            name.add_css_class("network-name");
-            text.append(&name);
-            let mut status = vec![
-                if device.connected {
-                    "Connected"
-                } else if device.paired {
-                    "Paired"
-                } else {
-                    "Not paired"
-                }
-                .to_string(),
-            ];
-            if device.trusted {
-                status.push("Trusted".into());
-            }
-            if let Some(battery) = device.battery {
-                status.push(format!("{battery}% battery"));
-            }
-            if let Some(rssi) = device.rssi {
-                status.push(format!("signal {rssi} dBm"));
-            }
-            text.append(&description(&status.join(" · ")));
-            line.append(&text);
-            let path = device.path.clone();
-            if device.paired {
-                let p = path.clone();
-                line.append(&button(&app, "Unpair", move || Action::BluetoothUnpair {
-                    device: p.clone(),
-                }));
-            } else {
-                let p = path.clone();
-                line.append(&button(&app, "Pair", move || Action::BluetoothPair {
-                    device: p.clone(),
-                }));
-            }
-            if device.paired {
-                let p = path.clone();
-                let connected = device.connected;
-                line.append(&button(
-                    &app,
-                    if connected { "Disconnect" } else { "Connect" },
-                    move || {
-                        if connected {
-                            Action::BluetoothDisconnect { device: p.clone() }
-                        } else {
-                            Action::BluetoothConnect { device: p.clone() }
-                        }
-                    },
-                ));
-            }
-            let trust = gtk::CheckButton::with_label("Trusted");
-            trust.set_active(device.trusted);
-            let p = path.clone();
-            let weak = Rc::downgrade(&app);
-            trust.connect_toggled(move |b| {
-                if let Some(app) = weak.upgrade() {
-                    app.execute(
-                        Action::BluetoothTrust {
-                            device: p.clone(),
-                            enabled: b.is_active(),
-                        },
-                        None,
-                    );
-                }
-            });
-            line.append(&trust);
-            devices.append(&line);
-        }
-    });
-    tab
-}
-
 fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
     let tab = column();
     let activate = button(app, "Start VPN service", || Action::VpnActivate {});
@@ -300,7 +194,7 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
     tab.append(&import);
     let tunnels = column();
     tab.append(&tunnels);
-    let signature = Rc::new(RefCell::new(Vec::<String>::new()));
+    let signature = RefCell::new(None);
     let target = tunnels.downgrade();
     let weak = Rc::downgrade(app);
     app.bind_for(surface, &tunnels, move |s| {
@@ -317,13 +211,13 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
                 )
             })
             .collect::<Vec<_>>();
-        if *signature.borrow() == now {
+        if signature.borrow().as_ref() == Some(&now) {
             return;
         }
         let Some(tunnels) = target.upgrade() else {
             return;
         };
-        *signature.borrow_mut() = now;
+        signature.replace(Some(now));
         clear(&tunnels);
         if listed.is_empty() {
             tunnels.append(&empty(
@@ -334,7 +228,14 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
         for tunnel in listed {
             let line = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             line.add_css_class("settings-row");
+            if matches!(surface, Surface::Full) {
+                line.add_css_class("card");
+                line.set_orientation(gtk::Orientation::Vertical);
+            }
             let text = column();
+            if matches!(surface, Surface::Full) {
+                text.set_spacing(3);
+            }
             text.set_hexpand(true);
             let name = gtk::Label::new(Some(if tunnel.name.is_empty() {
                 "VPN connection"
@@ -343,7 +244,11 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
             }));
             name.set_xalign(0.);
             name.set_ellipsize(gtk::pango::EllipsizeMode::End);
-            name.add_css_class("network-name");
+            name.add_css_class(if matches!(surface, Surface::Quick) {
+                "network-name"
+            } else {
+                "heading"
+            });
             text.append(&name);
             text.append(&description(&format!(
                 "{} · {} · {}{}",
@@ -357,10 +262,17 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
                 }
             )));
             line.append(&text);
+            let controls = if matches!(surface, Surface::Full) {
+                let controls = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+                line.append(&controls);
+                controls
+            } else {
+                line.clone()
+            };
             let active = ["ready", "configuration"].contains(&tunnel.state.as_str());
             let path = tunnel.path.clone();
             let p = path.clone();
-            line.append(&button(
+            controls.append(&button(
                 &app,
                 if active { "Disconnect" } else { "Connect" },
                 move || {
@@ -375,7 +287,7 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
                     }
                 },
             ));
-            line.append(&button(&app, "Remove", move || Action::VpnRemove {
+            controls.append(&button(&app, "Remove", move || Action::VpnRemove {
                 tunnel: p.clone(),
             }));
             tunnels.append(&line);
@@ -590,6 +502,20 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         let line = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         line.add_css_class("settings-row");
         let text = column();
+        if !compact {
+            text.set_spacing(3);
+            let symbol = if service.kind == "wifi" {
+                match service.strength {
+                    0..=24 => "network-wireless-signal-weak-symbolic",
+                    25..=49 => "network-wireless-signal-ok-symbolic",
+                    50..=74 => "network-wireless-signal-good-symbolic",
+                    _ => "network-wireless-signal-excellent-symbolic",
+                }
+            } else {
+                "network-wired-symbolic"
+            };
+            line.append(&gtk::Image::from_icon_name(symbol));
+        }
         text.set_hexpand(true);
         let name = gtk::Label::new(Some(if service.name.is_empty() {
             "Unnamed / hidden network"
@@ -598,22 +524,42 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         }));
         name.set_xalign(0.);
         name.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        name.add_css_class("network-name");
+        name.add_css_class(if compact { "network-name" } else { "heading" });
         text.append(&name);
-        text.append(&description(&format!(
-            "{} · {}{}",
-            service.kind,
-            service.state,
-            if service.kind == "wifi" {
-                format!(
-                    " · {}% · {}",
-                    service.strength,
-                    service.security.join(" / ")
-                )
-            } else {
-                String::new()
+        let status = if compact {
+            format!(
+                "{} · {}{}",
+                service.kind,
+                service.state,
+                if service.kind == "wifi" {
+                    format!(
+                        " · {}% · {}",
+                        service.strength,
+                        service.security.join(" / ")
+                    )
+                } else {
+                    String::new()
+                }
+            )
+        } else {
+            let mut parts = vec![];
+            match service.state.as_str() {
+                "ready" | "online" => parts.push(tr("Connected").to_string()),
+                "association" | "configuration" => parts.push(tr("Connecting…").to_string()),
+                "failure" => parts.push(tr("Connection failed").to_string()),
+                _ if service.favorite => parts.push(tr("Saved").to_string()),
+                _ if service.kind != "wifi" => parts.push(tr("Disconnected").to_string()),
+                _ => {}
             }
-        )));
+            if service.kind == "wifi" {
+                parts.push(format!("{}%", service.strength));
+                parts.extend(service.security.iter().map(|name| name.to_uppercase()));
+            } else if !service.address.is_empty() {
+                parts.push(service.address.clone());
+            }
+            parts.join(" · ")
+        };
+        text.append(&description(&status));
         line.append(&text);
         let active =
             ["ready", "online", "association", "configuration"].contains(&service.state.as_str());
@@ -635,6 +581,7 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         ));
         if !compact {
             let details = gtk::Button::from_icon_name("emblem-system-symbolic");
+            details.add_css_class("flat");
             details.set_tooltip_text(Some("Connection settings"));
             let weak = Rc::downgrade(&app);
             details.connect_clicked(move |_| {
@@ -655,6 +602,27 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         .propagate_natural_height(true)
         .child(&list)
         .build();
+    if !compact {
+        scroll.add_css_class("card");
+        scroll.set_overflow(gtk::Overflow::Hidden);
+        list.add_css_class("background");
+        list.set_show_separators(true);
+        let blank = empty(if kind == "wifi" {
+            "No Wi-Fi networks found"
+        } else {
+            "No wired connections"
+        });
+        parent.append(&blank);
+        let target = scroll.downgrade();
+        let fallback = blank.downgrade();
+        scroll.set_visible(false);
+        model.connect_items_changed(move |model, _, _, _| {
+            if let (Some(list), Some(blank)) = (target.upgrade(), fallback.upgrade()) {
+                list.set_visible(model.n_items() > 0);
+                blank.set_visible(model.n_items() == 0);
+            }
+        });
+    }
     parent.append(&scroll);
     let signature = Rc::new(RefCell::new(Vec::<String>::new()));
     let weak_model = model.downgrade();
@@ -831,12 +799,24 @@ fn connection(app: &Rc<App>, service: Service) {
             );
         }
     });
-    let advanced = gtk::Expander::builder()
-        .label("Addresses, DNS and proxy")
-        .build();
-    let form = column();
-    advanced.set_child(Some(&form));
-    parent.append(&advanced);
+    #[cfg(uflinux_adwaita)]
+    let form = {
+        let form = adw::ExpanderRow::builder()
+            .title(tr("Addresses, DNS and proxy"))
+            .build();
+        parent.append_row(&form);
+        form
+    };
+    #[cfg(not(uflinux_adwaita))]
+    let form = {
+        let advanced = gtk::Expander::builder()
+            .label("Addresses, DNS and proxy")
+            .build();
+        let form = column();
+        advanced.set_child(Some(&form));
+        parent.append(&advanced);
+        form
+    };
     let v4method = choose(
         &form,
         "IPv4",
@@ -1024,7 +1004,7 @@ fn split(value: &str) -> Vec<String> {
 }
 fn route_dialog(app: &Rc<App>, service: &Service) {
     let (window, parent) = dialog(app, "Additional routes");
-    parent.append(&description("Routes are saved for this connection and restored when it connects. Only routes created by UFLinux Settings are removed."));
+    parent.append(&description("Routes are saved for this connection and restored when it connects. Only routes created by UFlinux Settings are removed."));
     let current = route_summary(&service.interface);
     parent.append(&description(&current));
     let rows = Rc::new(RefCell::new(Vec::<(Field, Field, Field)>::new()));
@@ -1183,7 +1163,7 @@ fn route_summary(interface: &str) -> String {
 fn certificate(app: &Rc<App>, parent: &gtk::Box, label: &str) -> Rc<RefCell<String>> {
     let value = Rc::new(RefCell::new(String::new()));
     let button = gtk::Button::with_label("Choose file…");
-    parent.append(&row(label, &button));
+    parent.append_row(&row(label, &button));
     let weak = Rc::downgrade(app);
     let data = value.clone();
     button.connect_clicked(move |button| {

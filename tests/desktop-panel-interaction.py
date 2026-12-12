@@ -9,6 +9,7 @@ that caused it instead of at the end of the smoke run.
 import atexit
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 import time
@@ -67,11 +68,11 @@ def motion(x, y, settle=.2):
     time.sleep(settle)
 
 
-def hover(node):
+def hover(node, settle=.2):
     rect = node.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
     # GTK Wayland accessibility coordinates are relative to the layer
     # surface; this fixture anchors its panel to the bottom of a 720px output.
-    motion(rect.x + rect.width // 2, 720 - rect.height // 2)
+    motion(rect.x + rect.width // 2, 720 - rect.height // 2, settle=settle)
 
 
 def leave():
@@ -120,6 +121,126 @@ def wait_node(match, timeout=10):
 
 def step(label):
     print(f'--- {label}: alive={alive()} status={status()}', flush=True)
+
+
+def check_preview_switches(failures):
+    """Use unique app IDs so a handoff has to move the existing popup."""
+    fixtures = [('preview-a', 'Snapshot A'), ('preview-b', 'Snapshot B'),
+                ('preview-c', 'Duplicate'), ('preview-c', 'Duplicate')]
+    children = []
+    try:
+        for app_id, title in fixtures:
+            children.append(subprocess.Popen(['foot', '--app-id=' + app_id,
+                                              '--title=' + title, 'sleep', '30']))
+        tasks = {key: wait_node(lambda n: n.name == key)
+                 for key in ('preview-a', 'preview-b', 'preview-c')}
+        if any(node is None for node in tasks.values()):
+            failures.append('preview test windows did not open')
+            return
+        time.sleep(.3)
+        # A sweep shorter than the intent delay must not replace the card.
+        hover(tasks['preview-a'], settle=.05)
+        leave()
+        time.sleep(.35)
+        if status()['popup'] is not None:
+            failures.append('a cancelled hover displayed a preview')
+
+        for index, (app_id, title) in enumerate([fixtures[0], fixtures[1], fixtures[0], fixtures[2]]):
+            start = time.monotonic()
+            hover(tasks[app_id], settle=0)
+            missing_since = None
+            while time.monotonic() - start < 1:
+                pump()
+                try:
+                    showing = [n.name for n in nodes()
+                               if n.name in ('Snapshot A', 'Snapshot B', 'Duplicate', 'Preview of ' + title)
+                               and n.getState().contains(pyatspi.STATE_SHOWING)]
+                except Exception:
+                    # An accessible can disappear between enumeration and getState.
+                    continue
+                if title in showing:
+                    if ('Preview of ' + title in showing) != (title != 'Duplicate'):
+                        failures.append('incorrect snapshot or fallback for ' + title)
+                    break
+                if showing:
+                    missing_since = None
+                elif index:
+                    missing_since = missing_since or time.monotonic()
+                    if time.monotonic() - missing_since > .06:
+                        failures.append('blank interval between hover previews')
+                        return
+                time.sleep(.01)
+            else:
+                failures.append('preview did not switch to ' + title)
+                return
+            elapsed = time.monotonic() - start
+            print(f'--- {title} appeared after {elapsed:.3f}s', flush=True)
+            if elapsed > (.45 if index == 0 else .35):
+                failures.append('slow preview of ' + title)
+            if index == 0:
+                # The worker must exit while the card is still open.
+                time.sleep(.7)
+                threads = Path('/proc', os.environ['UFLINUX_DESKTOP_PID'], 'task')
+                for name in threads.glob('*/comm'):
+                    try:
+                        if name.read_text().strip() == 'window-previews':
+                            failures.append('capture worker running on a stationary hover')
+                    except FileNotFoundError:
+                        pass
+                # Move into the card and wait past the dismissal grace.
+                rect = tasks[app_id].queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+                motion(rect.x + rect.width // 2, 600, settle=.4)
+                if status()['popup'] != 'windows':
+                    failures.append('preview closed while entering the card')
+        leave()
+        time.sleep(.3)
+
+        # With five windows one is outside the viewport on the test output.
+        # The arrows should expose its image without dismissing the popover.
+        for index in range(5):
+            children.append(subprocess.Popen(['foot', '--app-id=preview-group',
+                                              f'--title=Grouped {index}', 'sleep', '30']))
+        group = wait_node(lambda n: n.name == 'preview-group')
+        if group is None:
+            failures.append('preview group did not open')
+            return
+        time.sleep(.8)
+        hover(group)
+        forward = wait_node(lambda n: n.name == 'Next window', timeout=2)
+        back = find(lambda n: n.name == 'Previous window')
+        if forward is None or back is None:
+            failures.append('missing controls for overflow windows')
+            return
+        def snapshots():
+            pump()
+            return {n.name for n in nodes() if n.name.startswith('Preview of Grouped ')
+                    and n.getState().contains(pyatspi.STATE_SHOWING)}
+        if len(snapshots()) != 4:
+            failures.append('expected four initial window snapshots')
+        click(forward)
+        deadline = time.monotonic() + 2
+        while len(snapshots()) < 5 and time.monotonic() < deadline:
+            time.sleep(.05)
+        if len(snapshots()) != 5:
+            failures.append('navigation did not load the fifth snapshot')
+        click(back)
+        time.sleep(.3)
+        if status()['popup'] != 'windows':
+            failures.append('navigation dismissed the preview')
+        close = find(lambda n: n.name == 'Close Grouped 0')
+        if close is None:
+            failures.append('missing window-specific close control')
+        else:
+            click(close)
+            try:
+                children[-5].wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                failures.append('close did not target the selected window')
+        leave()
+    finally:
+        for child in children:
+            child.terminate()
+            child.wait(timeout=5)
 
 
 def main():
@@ -197,7 +318,7 @@ def main():
             return card, image
 
         for expected_title in ('UFLinux preview fixture', 'UFLinux preview updated'):
-            hover(ptyxis)
+            hover(ptyxis, settle=0)
             # The card is built and captured offscreen, so nothing may be
             # visible while the hover dwell and the capture are still running.
             time.sleep(.1)
@@ -258,6 +379,7 @@ def main():
         if not alive():
             failures.append('favorite interaction killed the desktop')
 
+    check_preview_switches(failures)
     return finish(failures)
 
 

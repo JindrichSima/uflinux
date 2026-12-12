@@ -36,7 +36,7 @@ impl Client {
         let mainloop = libpulse_glib_binding::Mainloop::new(None)
             .ok_or("Cannot initialize audio event loop")?;
         let context =
-            Context::new(&mainloop, "UFLinux Settings").ok_or("Cannot initialize audio client")?;
+            Context::new(&mainloop, "UFlinux Settings").ok_or("Cannot initialize audio client")?;
         let this = Rc::new(Self {
             _mainloop: mainloop,
             context: RefCell::new(context),

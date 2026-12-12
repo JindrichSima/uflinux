@@ -465,7 +465,7 @@ fn storage(ui: &Ui, page: &gtk::Box, czech: bool) {
         &options,
         &tr("Installation method"),
         vec![
-            ("erase".into(), tr("Erase disk and install UFLinux")),
+            ("erase".into(), tr("Erase disk and install UFlinux")),
             ("prepared".into(), tr("Use prepared partitions")),
         ],
         if w.prepared { "prepared" } else { "erase" },
@@ -551,7 +551,7 @@ fn render(ui: &Ui) {
     navigation(ui);
     let tr = |key: &str| translate(key, czech);
     let headline = label(&tr(if step == 0 {
-        "Welcome to UFLinux"
+        "Welcome to UFlinux"
     } else {
         STEPS[step]
     }));
@@ -585,14 +585,14 @@ fn render(ui: &Ui) {
             for (install, title, description, icon) in [
                 (
                     false,
-                    "Try UFLinux",
-                    "Explore the live desktop without installing UFLinux.",
+                    "Try UFlinux",
+                    "Explore the live desktop without installing UFlinux.",
                     "video-display-symbolic",
                 ),
                 (
                     true,
-                    "Install UFLinux",
-                    "Choose how to install UFLinux on this computer.",
+                    "Install UFlinux",
+                    "Choose how to install UFlinux on this computer.",
                     "drive-harddisk-symbolic",
                 ),
             ] {
@@ -834,7 +834,7 @@ fn build(app: &adw::Application) {
     let logo = gtk::Image::from_icon_name("uflinux");
     logo.set_pixel_size(34);
     brand.append(&logo);
-    let name = label("UFLinux");
+    let name = label("UFlinux");
     name.add_css_class("title-3");
     brand.append(&name);
     sidebar_panel.append(&brand);
@@ -855,7 +855,7 @@ fn build(app: &adw::Application) {
         .build();
     let window = adw::ApplicationWindow::builder()
         .application(app)
-        .title("Install UFLinux")
+        .title("Install UFlinux")
         .default_width(960)
         .default_height(680)
         .content(&split)

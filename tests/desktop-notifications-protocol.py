@@ -20,7 +20,7 @@ def call(method, params=None):
 
 
 assert owner('org.uflinux.Desktop') == owner('org.uflinux.Settings1') == owner('org.freedesktop.Notifications')
-assert call('GetServerInformation')[0] == 'UFLinux Desktop'
+assert call('GetServerInformation')[0] == 'UFlinux Desktop'
 assert {'actions', 'body'} <= set(call('GetCapabilities')[0])
 closed = []
 dbus.signal_subscribe(

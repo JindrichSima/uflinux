@@ -1,22 +1,78 @@
 use super::*;
 use std::{cell::Cell, cell::RefCell, rc::Rc};
 
-/// The Screen Capture page edits one draft of the whole section and resubmits it with
-/// every change, so the daemon stays the single writer of screen-capture.json. The
-/// controls mirror the backend's own GTK frontend: quality presets are always shown,
-/// the remaining recording knobs live behind an expander bound to `advanced_view`.
+// Only one write in flight. A burst of edits replaces the waiting snapshot.
+#[derive(Default)]
+struct Editor {
+    busy: Cell<bool>,
+    initialized: Cell<bool>,
+    displayed_dir: RefCell<Option<String>>,
+    waiting: RefCell<Option<Action>>,
+    syncing: Cell<bool>,
+    refresh: RefCell<Vec<Box<dyn Fn(&Snapshot)>>>,
+    draft: RefCell<ScreenCapture>,
+}
+impl Editor {
+    fn sync(&self, state: &Snapshot) {
+        if self.busy.get()
+            || (self.initialized.replace(true) && *self.draft.borrow() == state.screen_capture)
+        {
+            return;
+        }
+        self.syncing.set(true);
+        self.draft.replace(state.screen_capture.clone());
+        for update in self.refresh.borrow().iter() {
+            update(state);
+        }
+        self.syncing.set(false);
+    }
+    fn save(self: &Rc<Self>, app: &Rc<App>, action: Action) {
+        if self.syncing.get() {
+            return;
+        }
+        self.waiting.replace(Some(action));
+        if self.busy.replace(true) {
+            return;
+        }
+        let editor = self.clone();
+        let app = app.clone();
+        let hold = app.application.hold();
+        glib::spawn_future_local(async move {
+            let _hold = hold;
+            loop {
+                let next = editor.waiting.take();
+                let Some(action) = next else { break };
+                match settings_core::bus::execute(&action).await {
+                    Ok(_) => {
+                        let value = match action {
+                            Action::SetScreenCapture { screen_capture } => screen_capture,
+                            Action::ResetScreenCapture {} => ScreenCapture::default(),
+                            _ => unreachable!(),
+                        };
+                        app.state.borrow_mut().screen_capture = value;
+                    }
+                    Err(e) => app.error(&e),
+                }
+            }
+            editor.busy.set(false);
+            // Changed is coalesced by the service. An older local snapshot
+            // must never overwrite a successful write before that signal.
+            editor.initialized.set(false);
+            editor.sync(&app.state.borrow());
+        });
+    }
+}
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    parent.append(&description(
-        "Screenshots and screen recordings are taken by uflinux-screencapture, launched with the Print Screen key.",
-    ));
-
-    let draft = Rc::new(RefCell::new(app.state.borrow().screen_capture.clone()));
+    let draft = Rc::new(Editor::default());
+    draft
+        .draft
+        .replace(app.state.borrow().screen_capture.clone());
     let sender = Rc::downgrade(app);
     let send_draft = draft.clone();
     let send: Rc<dyn Fn()> = Rc::new(move || {
         if let Some(app) = sender.upgrade() {
-            let screen_capture = send_draft.borrow().clone();
-            app.execute(Action::SetScreenCapture { screen_capture }, None);
+            let screen_capture = send_draft.draft.borrow().clone();
+            send_draft.save(&app, Action::SetScreenCapture { screen_capture });
         }
     });
 
@@ -25,27 +81,29 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     backend(app, parent);
     shortcuts(parent);
 
-    section(parent, "Restore defaults");
-    parent.append(&description(
-        "Return every option on this page, including the advanced view, to its original value.",
+    let reset = group(parent, "");
+    reset.set_description(Some(
+        "Restore all capture and recording options to their original values.",
     ));
-    parent.append(&button(app, "Restore defaults", || {
-        Action::ResetScreenCapture {}
-    }));
+    let restore = gtk::Button::with_label(&tr("Restore defaults"));
+    let weak = Rc::downgrade(app);
+    let editor = draft.clone();
+    restore.connect_clicked(move |_| {
+        if let Some(app) = weak.upgrade() {
+            editor.displayed_dir.take();
+            editor.draft.replace(ScreenCapture::default());
+            editor.save(&app, Action::ResetScreenCapture {});
+        }
+    });
+    app.bind_for(Surface::Full, parent, move |state| draft.sync(state));
+    restore.set_halign(gtk::Align::Start);
+    reset.add(&restore);
 }
 
 /// Screenshots group: format, folder, clipboard, flash, cursor, delay.
-fn screenshots(
-    app: &Rc<App>,
-    parent: &gtk::Box,
-    draft: &Rc<RefCell<ScreenCapture>>,
-    send: &Rc<dyn Fn()>,
-) {
-    section(parent, "Screenshots");
-    parent.append(&description(
-        "Images are saved to a folder and copied to the clipboard, like GNOME Screenshot.",
-    ));
-
+fn screenshots(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn Fn()>) {
+    let destination = group(parent, "Storage");
+    let parent = &group(parent, "Screenshots");
     let formats = [
         (CaptureFormat::Webp, "WebP (smaller files)"),
         (CaptureFormat::Png, "PNG (lossless)"),
@@ -56,7 +114,7 @@ fn screenshots(
         .map(|(_, label)| tr(label).to_string())
         .collect::<Vec<_>>();
     let format = dropdown(parent, "Image format", &labels);
-    bind_dropdown(app, &format, move |s| {
+    bind_dropdown(draft, &format, move |s| {
         formats
             .iter()
             .position(|(format, _)| *format == s.screen_capture.image_format)
@@ -66,44 +124,71 @@ fn screenshots(
     let draft1 = draft.clone();
     format.connect_selected_notify(move |drop| {
         if let Some((format, _)) = formats.get(drop.selected() as usize) {
-            draft1.borrow_mut().image_format = *format;
+            draft1.draft.borrow_mut().image_format = *format;
             send1();
         }
     });
 
-    let folder = entry(parent, "Screenshot folder", &draft.borrow().screenshot_dir);
-    set_placeholder(&folder, "Pictures/Screenshots");
-    let picker = gtk::Button::with_label(&tr("Choose…"));
+    let folder = entry(&destination, "Save location", "");
+    folder.set_show_apply_button(true);
+    destination.set_description(Some(&tr(
+        "Screenshots and recordings use the same folder. Clear the path to use the default.",
+    )));
+    let target = folder.downgrade();
+    let editor = Rc::downgrade(draft);
+    draft.refresh.borrow_mut().push(Box::new(move |s| {
+        let Some(editor) = editor.upgrade() else {
+            return;
+        };
+        let path = &s.screen_capture.screenshot_dir;
+        if editor.displayed_dir.borrow().as_ref() == Some(path) {
+            return;
+        }
+        editor.displayed_dir.replace(Some(path.clone()));
+        if let Some(folder) = target.upgrade() {
+            let dir = settings_core::files::screenshot_dir(path);
+            folder.set_text(&dir.to_string_lossy());
+            folder.set_tooltip_text(Some(&dir.to_string_lossy()));
+        }
+    }));
+    let picker = gtk::Button::from_icon_name("folder-open-symbolic");
+    picker.set_tooltip_text(Some(&tr("Choose save location")));
     picker.set_valign(gtk::Align::Center);
-    parent.append(&row("Change folder", &picker));
+    folder.add_suffix(&picker);
     let weak = Rc::downgrade(app);
-    let folder_text = folder.clone();
-    let send2 = send.clone();
-    let draft2 = draft.clone();
+    let folder_text = folder.downgrade();
     picker.connect_clicked(move |_| {
         let Some(app) = weak.upgrade() else {
             return;
         };
-        let folder = folder_text.clone();
-        let send = send2.clone();
-        let draft = draft2.clone();
+        let Some(folder) = folder_text.upgrade() else {
+            return;
+        };
         glib::MainContext::default().spawn_local(async move {
             let chooser = gtk::FileDialog::builder()
-                .title("Choose screenshot folder")
+                .title(tr("Choose save location"))
                 .build();
             if let Ok(file) = chooser.select_folder_future(app.parent().as_ref()).await {
                 if let Some(path) = file.path().map(|path| path.to_string_lossy().to_string()) {
                     folder.set_text(&path);
-                    draft.borrow_mut().screenshot_dir = path;
-                    send();
+                    folder.emit_by_name::<()>("apply", &[]);
                 }
             }
         });
     });
     let send4 = send.clone();
     let draft4 = draft.clone();
-    folder.connect_changed(move |entry| {
-        draft4.borrow_mut().screenshot_dir = field_text(&entry).to_string();
+    let weak = Rc::downgrade(app);
+    folder.connect_apply(move |entry| {
+        let path = field_text(entry);
+        if !path.is_empty() && (!std::path::Path::new(&path).is_absolute() || path.len() > 4096) {
+            if let Some(app) = weak.upgrade() {
+                app.error("Enter an absolute folder path.");
+            }
+            return;
+        }
+        draft4.displayed_dir.take();
+        draft4.draft.borrow_mut().screenshot_dir = path;
         send4();
     });
 
@@ -140,28 +225,29 @@ fn screenshots(
         "Delay before capture (seconds)",
         0.,
         MAX_DELAY_SECONDS as f64,
-        draft.borrow().delay_seconds as f64,
+        draft.draft.borrow().delay_seconds as f64,
     );
     let send5 = send.clone();
     let draft5 = draft.clone();
-    delay.connect_value_changed(move |spin| {
-        draft5.borrow_mut().delay_seconds = spin.value() as u8;
+    let target = delay.downgrade();
+    draft.refresh.borrow_mut().push(Box::new(move |s| {
+        if let Some(spin) = target.upgrade() {
+            spin.set_value(s.screen_capture.delay_seconds as f64);
+        }
+    }));
+    delay.connect_value_notify(move |spin| {
+        draft5.draft.borrow_mut().delay_seconds = spin.value() as u8;
         send5();
     });
 }
 
 /// Recording group: target, quality preset, audio, frame rate, and the advanced expander.
-fn recording(
-    app: &Rc<App>,
-    parent: &gtk::Box,
-    draft: &Rc<RefCell<ScreenCapture>>,
-    send: &Rc<dyn Fn()>,
-) {
-    section(parent, "Screen recording");
-    parent.append(&description(
-        "Recording uses the GPU screen recorder backend. Window capture goes through the desktop portal, where the frame rate follows the compositor rather than the value below.",
+fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn Fn()>) {
+    let target_group = group(parent, "Capture");
+    let parent = &group(parent, "Screen recording");
+    target_group.set_description(Some(
+        "Window is for screenshots only. Recording asks you to select an area instead.",
     ));
-
     let targets = [
         CaptureTarget::Screen,
         CaptureTarget::Window,
@@ -171,8 +257,8 @@ fn recording(
         .iter()
         .map(|t| tr(t.label()).to_string())
         .collect::<Vec<_>>();
-    let target = dropdown(parent, "Capture target", &labels);
-    bind_dropdown(app, &target, move |s| {
+    let target = dropdown(&target_group, "Capture target", &labels);
+    bind_dropdown(draft, &target, move |s| {
         targets
             .iter()
             .position(|t| *t == s.screen_capture.target)
@@ -182,7 +268,7 @@ fn recording(
     let draft1 = draft.clone();
     target.connect_selected_notify(move |drop| {
         if let Some(target) = targets.get(drop.selected() as usize) {
-            draft1.borrow_mut().target = *target;
+            draft1.draft.borrow_mut().target = *target;
             send1();
         }
     });
@@ -196,17 +282,16 @@ fn recording(
     ];
     let labels = qualities
         .iter()
-        .map(|quality| {
-            let hint = quality.hint();
-            if hint.is_empty() {
-                tr(quality.label()).to_string()
-            } else {
-                format!("{} ({})", tr(quality.label()), tr(hint))
-            }
-        })
+        .map(|quality| tr(quality.label()).to_string())
         .collect::<Vec<_>>();
     let quality = dropdown(parent, "Video quality", &labels);
-    bind_dropdown(app, &quality, move |s| {
+    let row = quality.downgrade();
+    draft.refresh.borrow_mut().push(Box::new(move |state| {
+        if let Some(row) = row.upgrade() {
+            row.set_subtitle(state.screen_capture.quality.hint());
+        }
+    }));
+    bind_dropdown(draft, &quality, move |s| {
         qualities
             .iter()
             .position(|q| *q == s.screen_capture.quality)
@@ -216,7 +301,7 @@ fn recording(
     let draft2 = draft.clone();
     quality.connect_selected_notify(move |drop| {
         if let Some(quality) = qualities.get(drop.selected() as usize) {
-            draft2.borrow_mut().quality = *quality;
+            draft2.draft.borrow_mut().quality = *quality;
             send2();
         }
     });
@@ -232,7 +317,7 @@ fn recording(
         .map(|a| tr(a.label()).to_string())
         .collect::<Vec<_>>();
     let audio = dropdown(parent, "Audio", &labels);
-    bind_dropdown(app, &audio, move |s| {
+    bind_dropdown(draft, &audio, move |s| {
         sources
             .iter()
             .position(|a| *a == s.screen_capture.audio_source)
@@ -242,7 +327,7 @@ fn recording(
     let draft3 = draft.clone();
     audio.connect_selected_notify(move |drop| {
         if let Some(source) = sources.get(drop.selected() as usize) {
-            draft3.borrow_mut().audio_source = *source;
+            draft3.draft.borrow_mut().audio_source = *source;
             send3();
         }
     });
@@ -252,12 +337,18 @@ fn recording(
         "Frame rate (frames per second)",
         1.,
         MAX_FPS as f64,
-        draft.borrow().fps as f64,
+        draft.draft.borrow().fps as f64,
     );
     let send4 = send.clone();
     let draft4 = draft.clone();
-    fps.connect_value_changed(move |spin| {
-        draft4.borrow_mut().fps = spin.value() as u8;
+    let target = fps.downgrade();
+    draft.refresh.borrow_mut().push(Box::new(move |s| {
+        if let Some(spin) = target.upgrade() {
+            spin.set_value(s.screen_capture.fps as f64);
+        }
+    }));
+    fps.connect_value_notify(move |spin| {
+        draft4.draft.borrow_mut().fps = spin.value() as u8;
         send4();
     });
 
@@ -268,27 +359,35 @@ fn recording(
         "Bitrate (kilobits per second)",
         1.,
         MAX_BITRATE_KBPS as f64,
-        draft.borrow().bitrate_kbps as f64,
+        draft.draft.borrow().bitrate_kbps as f64,
     );
     let send5 = send.clone();
     let draft5 = draft.clone();
-    bitrate.connect_value_changed(move |spin| {
-        draft5.borrow_mut().bitrate_kbps = spin.value() as u32;
+    let target = bitrate.downgrade();
+    draft.refresh.borrow_mut().push(Box::new(move |s| {
+        if let Some(spin) = target.upgrade() {
+            spin.set_value(s.screen_capture.bitrate_kbps as f64);
+        }
+    }));
+    bitrate.connect_value_notify(move |spin| {
+        draft5.draft.borrow_mut().bitrate_kbps = spin.value() as u32;
         send5();
     });
     let target = bitrate_row.downgrade();
-    app.bind_for(Surface::Full, &bitrate_row, move |state| {
+    draft.refresh.borrow_mut().push(Box::new(move |state| {
         if let Some(row) = target.upgrade() {
             row.set_visible(state.screen_capture.quality == CaptureQuality::ConstantBitrate);
         }
-    });
+    }));
 
     // The expander's open state is the persisted advanced_view flag. A guard swallows
     // the notify emitted when the flag is written back from state.
-    let advanced = gtk::Expander::new(Some(&tr("Advanced")));
-    parent.append(&advanced);
-    let box_ = column();
-    advanced.set_child(Some(&box_));
+    let advanced = adw::ExpanderRow::builder()
+        .title(tr("Advanced"))
+        .subtitle(tr("Codecs, container and color range"))
+        .build();
+    parent.add(&advanced);
+    let box_ = advanced.clone();
     let guard = Rc::new(Cell::new(false));
     let send6 = send.clone();
     let draft6 = draft.clone();
@@ -297,18 +396,18 @@ fn recording(
         if flag.get() {
             return;
         }
-        draft6.borrow_mut().advanced_view = expander.is_expanded();
+        draft6.draft.borrow_mut().advanced_view = expander.is_expanded();
         send6();
     });
     let target = advanced.downgrade();
     let guard_for_bind = guard.clone();
-    app.bind_for(Surface::Full, &advanced, move |state| {
+    draft.refresh.borrow_mut().push(Box::new(move |state| {
         if let Some(expander) = target.upgrade() {
             guard_for_bind.set(true);
             expander.set_expanded(state.screen_capture.advanced_view);
             guard_for_bind.set(false);
         }
-    });
+    }));
 
     option(
         app,
@@ -336,7 +435,7 @@ fn recording(
         .chain(codecs.iter().map(|c| tr(c.label()).to_string()))
         .collect::<Vec<_>>();
     let codec = dropdown(&box_, "Audio codec", &labels);
-    bind_dropdown(app, &codec, move |state| {
+    bind_dropdown(draft, &codec, move |state| {
         match state.screen_capture.audio_codec {
             None => 0,
             Some(codec) => codecs
@@ -349,7 +448,7 @@ fn recording(
     let send7 = send.clone();
     let draft7 = draft.clone();
     codec.connect_selected_notify(move |drop| {
-        draft7.borrow_mut().audio_codec = drop
+        draft7.draft.borrow_mut().audio_codec = drop
             .selected()
             .checked_sub(1)
             .and_then(|index| codecs.get(index as usize).copied());
@@ -367,7 +466,7 @@ fn recording(
         .map(|m| tr(m.label()).to_string())
         .collect::<Vec<_>>();
     let mode = dropdown(&box_, "Frame rate mode", &labels);
-    bind_dropdown(app, &mode, move |state| {
+    bind_dropdown(draft, &mode, move |state| {
         modes
             .iter()
             .position(|m| *m == state.screen_capture.framerate_mode)
@@ -377,7 +476,7 @@ fn recording(
     let draft8 = draft.clone();
     mode.connect_selected_notify(move |drop| {
         if let Some(mode) = modes.get(drop.selected() as usize) {
-            draft8.borrow_mut().framerate_mode = *mode;
+            draft8.draft.borrow_mut().framerate_mode = *mode;
             send8();
         }
     });
@@ -388,7 +487,7 @@ fn recording(
         .map(|r| tr(r.label()).to_string())
         .collect::<Vec<_>>();
     let range = dropdown(&box_, "Colour range", &labels);
-    bind_dropdown(app, &range, move |state| {
+    bind_dropdown(draft, &range, move |state| {
         ranges
             .iter()
             .position(|r| *r == state.screen_capture.color_range)
@@ -398,7 +497,7 @@ fn recording(
     let draft9 = draft.clone();
     range.connect_selected_notify(move |drop| {
         if let Some(range) = ranges.get(drop.selected() as usize) {
-            draft9.borrow_mut().color_range = *range;
+            draft9.draft.borrow_mut().color_range = *range;
             send9();
         }
     });
@@ -406,17 +505,15 @@ fn recording(
 
 /// Backend availability line plus a button that re-runs the capability probe.
 fn backend(app: &Rc<App>, parent: &gtk::Box) {
-    section(parent, "Backend");
-    let status = gtk::Label::new(None);
-    status.set_xalign(0.);
-    status.set_wrap(true);
-    parent.append(&row("GPU screen recorder", &status));
+    let parent = &group(parent, "Backend");
+    let status = info("GPU screen recorder", "", "camera-video-symbolic");
+    parent.add(&status);
     let target = status.downgrade();
     app.bind_for(Surface::Full, &status, move |state| {
         if let Some(status) = target.upgrade() {
             let caps = &state.capture_capabilities;
             if caps.backend_available {
-                status.set_text(&format!(
+                status.set_subtitle(&format!(
                     "{} — {} image formats, {} codecs, {} containers",
                     tr("Available"),
                     caps.image_formats.len(),
@@ -424,51 +521,55 @@ fn backend(app: &Rc<App>, parent: &gtk::Box) {
                     caps.containers.len()
                 ));
             } else {
-                status.set_text(&tr(
-                    "Not detected. Install gpu-screen-recorder to record video.",
-                ));
+                status.set_subtitle(&tr(match caps.backend_installed {
+                    Some(true) => {
+                        "Installed. Recording capabilities could not be detected for this session."
+                    }
+                    Some(false) => "Not installed. Install gpu-screen-recorder to record video.",
+                    None => "Checking the recorder…",
+                }));
             }
         }
     });
     let weak = Rc::downgrade(app);
     let refresh = gtk::Button::with_label(&tr("Refresh"));
     refresh.set_valign(gtk::Align::Center);
-    refresh.connect_clicked(move |_| {
+    refresh.connect_clicked(move |refresh| {
         if let Some(app) = weak.upgrade() {
-            app.execute(Action::ScreenCaptureCapabilities {}, None);
+            app.execute(
+                Action::ScreenCaptureCapabilities {},
+                Some(refresh.clone().upcast()),
+            );
         }
     });
-    parent.append(&row("Re-detect backend", &refresh));
+    status.add_suffix(&refresh);
 }
 
 /// Read-only shortcut rows, mirroring the labwc keybinds installed by uflinux-defaults.
 fn shortcuts(parent: &gtk::Box) {
-    section(parent, "Keyboard shortcuts");
+    let shortcuts = group(parent, "Keyboard shortcuts");
     for (keys, action) in [
         ("Print Screen", "Open the capture tool"),
         ("Shift + Print Screen", "Start a screen recording"),
         ("Ctrl + Print Screen", "Start a screen recording"),
     ] {
-        let label = gtk::Label::new(Some(&tr(action)));
-        label.set_xalign(0.);
-        label.set_hexpand(true);
-        label.set_wrap(true);
-        let shortcut = gtk::Label::new(Some(keys));
-        shortcut.add_css_class("dim-label");
-        let row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-        row.add_css_class("settings-row");
-        row.append(&label);
-        row.append(&shortcut);
-        parent.append(&row);
+        let row = info(action, "", "");
+        let shortcut = adw::ShortcutLabel::new(match keys {
+            "Print Screen" => "Print",
+            "Shift + Print Screen" => "<Shift>Print",
+            _ => "<Control>Print",
+        });
+        row.add_suffix(&shortcut);
+        shortcuts.add(&row);
     }
 }
 
 /// A "Backend default" plus fixed string list option (video codec, container). Index 0
 /// is the default (None); the remaining entries map to the given backend values.
 fn option(
-    app: &Rc<App>,
-    parent: &gtk::Box,
-    draft: &Rc<RefCell<ScreenCapture>>,
+    _app: &Rc<App>,
+    parent: &adw::ExpanderRow,
+    draft: &Rc<Editor>,
     send: &Rc<dyn Fn()>,
     label: &str,
     values: &'static [&'static str],
@@ -479,7 +580,7 @@ fn option(
         .chain(values.iter().map(|value| (*value).to_string()))
         .collect::<Vec<_>>();
     let drop = dropdown(parent, label, &labels);
-    bind_dropdown(app, &drop, move |state| {
+    bind_dropdown(draft, &drop, move |state| {
         current(&state.screen_capture)
             .and_then(|value| values.iter().position(|candidate| *candidate == value))
             .map(|index| index as u32 + 1)
@@ -492,7 +593,7 @@ fn option(
             .selected()
             .checked_sub(1)
             .and_then(|index| values.get(index as usize).map(|value| (*value).to_string()));
-        write(&mut draft.borrow_mut(), value);
+        write(&mut draft.draft.borrow_mut(), value);
         send();
     });
 }
@@ -507,60 +608,58 @@ fn dropdown<W: Append + ?Sized>(parent: &W, label: &str, strings: &[String]) -> 
 }
 
 /// Refresh a pick-one list's selection from state without echoing the change back.
-fn bind_dropdown(app: &Rc<App>, drop: &Combo, index: impl Fn(&Snapshot) -> u32 + 'static) {
+fn bind_dropdown(draft: &Rc<Editor>, drop: &Combo, index: impl Fn(&Snapshot) -> u32 + 'static) {
     let target = drop.downgrade();
-    app.bind_for(Surface::Full, drop, move |state| {
+    draft.refresh.borrow_mut().push(Box::new(move |state| {
         if let Some(drop) = target.upgrade() {
             let want = index(state);
             if drop.selected() != want {
                 drop.set_selected(want);
             }
         }
-    });
+    }));
 }
 
 /// A labelled switch that mutates one draft field and resubmits the whole section.
 fn switch(
-    app: &Rc<App>,
-    parent: &gtk::Box,
-    draft: &Rc<RefCell<ScreenCapture>>,
+    _app: &Rc<App>,
+    parent: &Group,
+    draft: &Rc<Editor>,
     send: &Rc<dyn Fn()>,
     name: &str,
     get: fn(&ScreenCapture) -> bool,
     set: fn(&mut ScreenCapture, bool),
 ) {
-    let control = gtk::Switch::new();
-    control.set_valign(gtk::Align::Center);
-    control.update_property(&[gtk::accessible::Property::Label(name)]);
-    control.set_active(get(&draft.borrow()));
-    parent.append(&row(name, &control));
+    let control = adw::SwitchRow::builder()
+        .title(tr(name))
+        .active(get(&draft.draft.borrow()))
+        .build();
+    parent.add(&control);
     let guard = Rc::new(Cell::new(false));
     let send = send.clone();
-    let draft = draft.clone();
+    let editing = draft.clone();
     let flag = guard.clone();
-    control.connect_state_set(move |_, value| {
+    control.connect_active_notify(move |control| {
+        let value = control.is_active();
         if !flag.get() {
-            set(&mut draft.borrow_mut(), value);
+            set(&mut editing.draft.borrow_mut(), value);
             send();
         }
-        glib::Propagation::Proceed
     });
     let target = control.downgrade();
-    app.bind_for(Surface::Full, &control, move |state| {
+    draft.refresh.borrow_mut().push(Box::new(move |state| {
         if let Some(control) = target.upgrade() {
             guard.set(true);
             control.set_active(get(&state.screen_capture));
             guard.set(false);
         }
-    });
+    }));
 }
 
-fn spin(parent: &gtk::Box, name: &str, min: f64, max: f64, value: f64) -> (gtk::SpinButton, Row) {
-    let spin = gtk::SpinButton::with_range(min, max, 1.);
+fn spin(parent: &Group, name: &str, min: f64, max: f64, value: f64) -> (adw::SpinRow, Row) {
+    let spin = adw::SpinRow::with_range(min, max, 1.);
+    spin.set_title(&tr(name));
     spin.set_value(value);
-    spin.set_valign(gtk::Align::Center);
-    spin.update_property(&[gtk::accessible::Property::Label(name)]);
-    let row = row(name, &spin);
-    parent.append(&row);
-    (spin, row)
+    parent.add(&spin);
+    (spin.clone(), spin.upcast())
 }

@@ -54,6 +54,13 @@ for _ in $(seq 1 100); do
     sleep .1
 done
 [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]
+if [ "${UFLINUX_TEST_PANEL_INTERACTION:-0}" = 1 ]; then
+    # The fixture needs a pinned terminal even on a fresh desktop profile.
+    export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences"
+    mkdir -p "$XDG_CONFIG_HOME/uflinux"
+    printf '%s\n' '{"pinned":["org.gnome.Ptyxis.desktop"]}' > "$XDG_CONFIG_HOME/uflinux/taskbar.json"
+    dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_SESSION_TYPE GSK_RENDERER XDG_CONFIG_HOME
+fi
 if [ "${UFLINUX_TEST_EXTERNAL_TRAY:-0}" = 1 ]; then
     python3 "$(dirname "$0")/desktop-tray-protocol.py" --watcher > "$XDG_RUNTIME_DIR/watcher.log" 2>&1 &
     watcher=$!
@@ -129,7 +136,7 @@ if [ "${UFLINUX_TEST_RESIDENT_BENCH:-0}" = 1 ]; then
     UFLINUX_DESKTOP_PID=$desktop UFLINUX_DESKTOP_LOG=$XDG_RUNTIME_DIR/desktop.log \
         python3 "$(dirname "$0")/start-menu-bench.py"
 fi
-if [ "${UFLINUX_TEST_FILES_INTEGRATION:-0}" = 1 ] || [ "${UFLINUX_TEST_OUTPUT_HOTPLUG:-0}" = 1 ]; then
+if [ "${UFLINUX_TEST_FILES_INTEGRATION:-0}" = 1 ] || [ "${UFLINUX_TEST_OUTPUT_HOTPLUG:-0}" = 1 ] || [ "${UFLINUX_TEST_CATALOG:-0}" = 1 ]; then
     sh "$(dirname "$0")/build-ui-driver.sh" "$XDG_RUNTIME_DIR/ui-driver"
 fi
 if [ "${UFLINUX_TEST_FILES_INTEGRATION:-0}" = 1 ]; then
@@ -147,7 +154,8 @@ if [ "${UFLINUX_TEST_OUTPUT_HOTPLUG:-0}" = 1 ]; then
         python3 "$(dirname "$0")/desktop-output-protocol.py"
 fi
 if [ "${UFLINUX_TEST_CATALOG:-0}" = 1 ]; then
-    python3 "$(dirname "$0")/desktop-catalog-protocol.py"
+    UFLINUX_POINTER_DRIVER="$XDG_RUNTIME_DIR/ui-driver/pointer-driver" \
+        python3 "$(dirname "$0")/desktop-catalog-protocol.py"
 fi
 if [ "${UFLINUX_TEST_FRAME_PROBE:-0}" = 1 ]; then
     python3 "$(dirname "$0")/desktop-frame-probe.py" --log "$XDG_RUNTIME_DIR/desktop.log" \

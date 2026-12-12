@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,6 +38,8 @@ exit 0
         original = (ROOT / 'aports/uflinux/uflinux-bootsplash').read_text()
         self.helper = self.root / 'helper'
         self.helper.write_text(original.replace('state=/run/uflinux-splash', 'state=' + str(self.state))
+                               .replace('/run/uflinux-first-frame', str(self.root / 'frame'))
+                               .replace('install -m 600 -o "$owner"', 'install -m 600')
                                .replace('/proc/cmdline', str(self.cmdline))
                                .replace('/dev/tty1', str(self.root / 'dev/tty1'))
                                .replace('/dev/dri/', str(self.root / 'dev/dri') + '/')
@@ -50,6 +53,29 @@ exit 0
 
     def run_helper(self, action):
         subprocess.run(['sh', str(self.helper), action], env=self.env, check=True)
+
+    def test_direct_rendering_before_udev(self):
+        self.devices()
+        self.state.mkdir(mode=0o700)
+        (self.state / 'initramfs-ready').touch()
+        self.helper.write_text(self.helper.read_text().replace('/run/udev/data', str(self.root / 'udev')))
+        self.run_helper('start')
+        self.assertIn('quiet console=ttyS0 plymouth.ignore-udev', self.log.read_text())
+
+    def test_handoff_waits_for_paint(self):
+        self.devices()
+        self.run_helper('start')
+        self.assertTrue((self.state / "shown").exists())
+        self.run_helper('release')
+        self.assertIn('plymouth deactivate', self.log.read_text())
+        self.assertFalse((self.state / 'completed').exists())
+        (self.root / 'frame').write_text('greeter')
+        for _ in range(100):
+            if (self.state / 'completed').exists():
+                break
+            time.sleep(.02)
+        self.assertIn('plymouth quit --retain-splash', self.log.read_text())
+        self.assertTrue((self.state / 'completed').exists())
 
     def test_explicit_opt_out_never_starts_renderer(self):
         self.devices()
@@ -70,6 +96,7 @@ exit 0
             self.env['FAIL_STAGE'] = stage
             self.run_helper('start')
             self.assertTrue((self.state / 'completed').exists())
+            self.assertFalse((self.state / "shown").exists())
             self.assertFalse((self.state / 'started').exists())
             self.assertFalse((self.state / 'pid').exists())
 

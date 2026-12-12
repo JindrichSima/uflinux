@@ -16,6 +16,7 @@ HARNESS = r'''
 set -eu
 . "$1"
 root="$2"
+runtime="$root/run"
 meminfo="$root/meminfo"
 cpuinfo="$root/cpuinfo"
 mounts="$root/mounts"
@@ -28,6 +29,7 @@ ebegin() { :; }
 eend() { [ "$1" = 0 ] || echo "failed $*" >> "$root/log"; }
 ewarn() { echo "warn $*" >> "$root/log"; }
 start
+wait
 '''
 
 
@@ -41,7 +43,7 @@ class ZramPolicyTests(unittest.TestCase):
 
     def stage(self, root, *, memory_kib, processors, machine, fstype='ext4',
               confd=None, zswap=True, zram_control=True, zram_device=True,
-              zram0_state='idle'):
+              zram0_state='0'):
         """Build a fake /proc, sysfs and mount table for one scenario."""
         root = Path(root)
         (root / "meminfo").write_text("MemTotal:       %d kB\n" % memory_kib)
@@ -56,7 +58,7 @@ class ZramPolicyTests(unittest.TestCase):
         # machine's zero. A fixture that pretends otherwise makes a service that
         # sizes the device it was handed indistinguishable from one that asks for
         # a second device and leaves the first unsized in /dev.
-        for name, state in (("zram0", zram0_state), ("zram1", "configured")):
+        for name, state in (("zram0", zram0_state), ("zram1", "1")):
             if not zram_device:
                 break
             block = root / "sys/block" / name
@@ -81,6 +83,8 @@ class ZramPolicyTests(unittest.TestCase):
         # A real fallocate and a real dd both leave the sized file behind, and
         # the service only formats what its own allocation produced. The size
         # after -l is an argument too, so it must not be taken for the target.
+        (commands / "df").write_text("#!/bin/sh\necho headers\necho disk 90000000 0 90000000 0 /\n")
+        (commands / "df").chmod(0o755)
         self.record(root, commands, "fallocate",
                     'skip=0\nfor argument in "$@"; do\n'
                     '  if [ "$skip" = 1 ]; then skip=0; continue; fi\n'
@@ -94,12 +98,16 @@ class ZramPolicyTests(unittest.TestCase):
         uname.chmod(0o755)
         return commands
 
-    def run_service(self, *, expect_success=True, **scenario):
+    def run_service(self, *, expect_success=True, low=False, stop=False, fail_dd=False, **scenario):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             commands = self.stage(root, **scenario)
+            if low:
+                self.record(root, commands, "df", "echo header; echo disk 8000000 0 4500000 0 /")
+            if fail_dd:
+                self.record(root, commands, "dd", "exit 1")
             completed = subprocess.run(
-                ["sh", "-c", HARNESS, "sh", str(SERVICE), str(root)],
+                ["sh", "-c", HARNESS + ("stop" if stop else ""), "sh", str(SERVICE), str(root)],
                 env=dict(os.environ,
                          PATH=str(commands) + os.pathsep + os.environ['PATH']))
             self.assertEqual(completed.returncode == 0, expect_success)
@@ -124,6 +132,20 @@ class ZramPolicyTests(unittest.TestCase):
                     "attributes": attributes,
                     "zswap": zswap,
                     "swapfile": str(root / "swapfile") if (root / "swapfile").exists() else None}
+
+    def test_reserve_and_write_failure_leave_zram_working(self):
+        for config in (dict(low=True), dict(fail_dd=True), dict(confd="DISK_SWAP=no")):
+            result = self.run_service(memory_kib=8192 * 1024, processors=4,
+                                      machine="aarch64", fstype="f2fs", **config)
+            self.assertIsNone(result["swapfile"])
+            self.assertIn("swapon -p 100 /dev/zram0", result["log"])
+            self.assertFalse(any(row.startswith("swapon -p 10 ") for row in result["log"]))
+
+    def test_stop_leaves_preexisting_device_alone(self):
+        result = self.run_service(memory_kib=2048 * 1024, processors=4,
+                                  machine="aarch64", stop=True)
+        self.assertEqual([row for row in result["log"] if row.startswith("swapoff ")],
+                         ["swapoff /dev/zram0"])
 
     def test_small_board_with_weak_cpu_gets_lz4_zram_only(self):
         result = self.run_service(memory_kib=3_612_672, processors=4, machine="riscv64")
@@ -191,7 +213,7 @@ class ZramPolicyTests(unittest.TestCase):
 
     def test_a_busy_first_device_falls_back_to_hot_add(self):
         result = self.run_service(memory_kib=3_612_672, processors=4, machine="x86_64",
-                                  zram0_state="configured")
+                                  zram0_state="1")
         self.assertEqual(result["devices"], ["zram1"])
         self.assertEqual(result["log"], ["mkswap -L uflinux-zram /dev/zram1",
                                          "swapon -p 100 /dev/zram1"])
@@ -211,7 +233,7 @@ class ZramPolicyTests(unittest.TestCase):
         # device carries a swap header before swapon will read it.
         service = SERVICE.read_text()
         position = service.index("set_zram_attribute comp_algorithm")
-        self.assertLess(position, service.index("set_zram_attribute disksize"))
+        self.assertLess(position, service.index(' > "$zram_block/$ZRAM_DEVICE/disksize"'))
         self.assertLess(position, service.index("set_zram_attribute mem_limit"))
         self.assertLess(service.index("mkswap -L uflinux-zram"),
                         service.index("swapon -p 100"))

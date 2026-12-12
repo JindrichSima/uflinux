@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Drive the Screen Capture page over AT-SPI and confirm the daemon records it."""
 import json
+import os
+from pathlib import Path
+import tempfile
 import subprocess
 import time
 import pyatspi
@@ -51,8 +54,18 @@ def find(name, roles=()):
 
 def click(a):
     action = a.queryAction()
-    assert action.nActions, 'Control has no keyboard/accessibility action: ' + a.name
-    assert action.doAction(0)
+    if action.nActions:
+        assert action.doAction(0)
+    else:
+        # GTK exposes the switch state on the row, without an AT-SPI
+        # action. Use the same maximized headless surface as the display test.
+        output = next(o for o in state()['displays']['outputs'] if o['enabled'])
+        rect = a.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+        x, y = str(rect.x + rect.width // 2), str(rect.y + rect.height // 2)
+        subprocess.run(['/tmp/uflinux-ui-driver/pointer-driver', x, y, x, y,
+                        str(int(output['current']['width'] / output['scale'])),
+                        str(int(output['current']['height'] / output['scale']))],
+                       check=True, timeout=5)
 
 
 def wait(predicate, description):
@@ -75,6 +88,8 @@ def active(a):
 
 
 # The page is already showing, and the whole section is written back on each change.
+subprocess.run(['wlrctl', 'toplevel', 'maximize', 'app_id:org.uflinux.Settings'], check=True, timeout=5)
+time.sleep(.3)
 before = state()['screen_capture']
 # Rows are looked up by their visible label, whichever widget set drew them:
 # GTK4 exposes a DropDown's accessible name differently across versions, and a
@@ -92,3 +107,65 @@ wait(lambda: active(find('Copy to clipboard', SWITCH_ROLES))
 click(find('Copy to clipboard', SWITCH_ROLES))
 wait(lambda: state()['screen_capture'] == before, 'Restoring the switch did not converge')
 print('Screen Capture page controls, switch round-trip and state echo passed')
+
+# A reset must replace the draft as well as the visible switch values.
+def write_capture(value):
+    subprocess.run(['uflinux-settingsctl', 'request'], input=json.dumps({
+        'action': 'set-screen-capture', 'screen_capture': value
+    }), text=True, check=True, timeout=15)
+    wait(lambda: state()['screen_capture'] == value, 'Cannot set capture fixture')
+
+try:
+    write_capture(dict(before, delay_seconds=5, flash=False, fps=30, screenshot_dir='/tmp/fixture'))
+    wait(lambda: not active(find('Flash screen when capturing', SWITCH_ROLES)), 'External update missed')
+    reset = wait(lambda: find('Restore defaults', ('push button', 'button')), 'Missing reset')
+    click(reset)
+    wait(lambda: active(find('Flash screen when capturing', SWITCH_ROLES)), 'Reset missed')
+    click(find('Flash screen when capturing', SWITCH_ROLES))
+    def reset_kept():
+        current = state()['screen_capture']
+        return (not current['flash'] and current['delay_seconds'] == 0
+                and current['fps'] == 60 and not current['screenshot_dir'])
+    wait(reset_kept, 'An edit after reset restored the old draft')
+finally:
+    write_capture(before)
+
+
+def capture_control(process, name):
+    todo = [a for a in pyatspi.Registry.getDesktop(0) if a.get_process_id() == process.pid]
+    while todo:
+        node = todo.pop()
+        if node.name == name and node.getState().contains(pyatspi.STATE_SHOWING):
+            return node
+        todo.extend(c for c in node if c)
+
+with tempfile.TemporaryDirectory() as testdir:
+    backend = Path(testdir, 'gpu-screen-recorder')
+    # A regression must never start a real recording during this test.
+    backend.symlink_to('/bin/false')
+    env = dict(os.environ, PATH=testdir + os.pathsep + os.environ['PATH'])
+    tool = ['uflinux-screencapture', '--silent']
+    try:
+        write_capture(dict(before, target='window'))
+        for args in ([], ['--record']):
+            process = subprocess.Popen(tool + args, env=env)
+            try:
+                if not args:
+                    wait(lambda: active(capture_control(process, 'Window (screenshots only)')), 'Saved Window target was not selected')
+                    record = wait(lambda: capture_control(process, 'Record'), 'Missing Record toggle')
+                    click(record)
+                wait(lambda: capture_control(process, 'Drag to select an area'), 'Missing area selection')
+                start = wait(lambda: capture_control(process, 'Start Recording'), 'Missing recording action')
+                assert not start.getState().contains(pyatspi.STATE_SENSITIVE)
+                click(wait(lambda: capture_control(process, 'Cancel'), 'Missing Cancel button'))
+                assert process.wait(timeout=5) == 0
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    process.wait(timeout=5)
+        rejected = subprocess.run(tool + ['--record', '--target', 'window'], env=env,
+                                  capture_output=True, timeout=5)
+        assert rejected.returncode == 1 and b'Window recording is unavailable' in rejected.stderr
+    finally:
+        write_capture(before)
+print('Overlay, recording shortcut and unsupported explicit target passed')

@@ -19,10 +19,14 @@ type LocalAction = Rc<dyn Fn(Action) -> std::pin::Pin<Box<dyn std::future::Futur
 pub struct App {
     pub application: gtk::Application,
     pub state: RefCell<Snapshot>,
+    #[cfg(uflinux_adwaita)]
+    pub bluetooth_item: glib::WeakRef<adw::SidebarItem>,
     pub agent: RefCell<Option<auth::Agent>>,
     pub authorization_active: Cell<bool>,
     pub submenu_open: Cell<bool>,
     pub submenu_epoch: Cell<u64>,
+    #[cfg(uflinux_adwaita)]
+    pub destination: Cell<Option<crate::search::Destination>>,
     full: RefCell<Option<gtk::Window>>,
     quick: RefCell<Option<gtk::ApplicationWindow>>,
     pub stack: RefCell<Option<gtk::Stack>>,
@@ -38,6 +42,7 @@ pub struct App {
     activation: Cell<Instant>,
     first_frame: Cell<bool>,
     loaded: Cell<bool>,
+    bluetooth_send: RefCell<Option<Vec<String>>>,
     desktop_mode: bool,
     desktop_quicks: RefCell<std::collections::HashMap<String, DesktopQuick>>,
     desktop_monitor: RefCell<Option<(gtk::gdk::Monitor, glib::SignalHandlerId)>>,
@@ -53,6 +58,7 @@ pub struct App {
 }
 pub const PAGES: &[(&str, &str)] = &[
     ("network", "Network"),
+    ("bluetooth", "Bluetooth"),
     ("displays", "Displays"),
     ("audio", "Sound"),
     ("power", "Power"),
@@ -75,9 +81,18 @@ pub fn run() {
     let controller: Rc<RefCell<Option<Rc<App>>>> = Rc::new(RefCell::new(None));
     let slot = controller.clone();
     application.connect_startup(move |application| {
+        #[cfg(uflinux_adwaita)]
+        adw::init().expect("initialize libadwaita");
+        widgets::apply_color_scheme(settings_core::theme::effective(
+            settings_core::theme::settings().as_ref(),
+        ));
         let css = gtk::CssProvider::new();
+        #[cfg(uflinux_adwaita)]
+        let style = include_str!("../app/src/settings.css");
+        #[cfg(not(uflinux_adwaita))]
+        let style = "";
         css.load_from_string(&format!(
-            "{}\n{}",
+            "{}\n{}\n{style}",
             crate::popup::CSS,
             include_str!("style.css")
         ));
@@ -95,7 +110,11 @@ pub fn run() {
             authorization_active: Cell::new(false),
             submenu_open: Cell::new(false),
             submenu_epoch: Cell::new(0),
+            #[cfg(uflinux_adwaita)]
+            destination: Cell::new(None),
             full: RefCell::new(None),
+            #[cfg(uflinux_adwaita)]
+            bluetooth_item: glib::WeakRef::new(),
             quick: RefCell::new(None),
             stack: RefCell::new(None),
             full_bindings: RefCell::new(Vec::new()),
@@ -110,6 +129,7 @@ pub fn run() {
             activation: Cell::new(began),
             first_frame: Cell::new(true),
             loaded: Cell::new(false),
+            bluetooth_send: RefCell::new(None),
             desktop_mode: false,
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
             desktop_monitor: RefCell::new(None),
@@ -151,9 +171,16 @@ pub fn run() {
                 .and_then(|i| args.get(i + 1))
                 .cloned()
         };
-        if args.iter().any(|s| s == "--quick-settings") || value("--panel").is_some() {
+        if args.get(1).map(String::as_str) == Some("--bluetooth-send") && args.len() > 2 {
+            app.open_page("bluetooth");
+            if app.loaded.get() {
+                pages::bluetooth::send(&app, args[2..].to_vec());
+            } else {
+                app.bluetooth_send.replace(Some(args[2..].to_vec()));
+            }
+        } else if args.iter().any(|s| s == "--quick-settings") || value("--panel").is_some() {
             let panel = value("--panel").unwrap_or_else(|| "network".into());
-            if !["network", "sound", "power"].contains(&panel.as_str()) {
+            if !["network", "bluetooth", "sound", "power"].contains(&panel.as_str()) {
                 eprintln!("Unknown panel: {panel}");
                 return glib::ExitCode::FAILURE;
             }
@@ -189,7 +216,7 @@ fn confirmation(action: &Action) -> Option<&'static str> {
         SetScreenCapture { .. } => Some("Recorder settings saved"),
         System {
             operation: SystemAction::SetTimezone { .. },
-        } => Some("Timezone updated"),
+        } => Some("Time zone updated"),
         System {
             operation: SystemAction::SetTime { .. },
         } => Some("Clock updated"),
@@ -224,7 +251,11 @@ impl App {
             authorization_active: Cell::new(false),
             submenu_open: Cell::new(false),
             submenu_epoch: Cell::new(0),
+            #[cfg(uflinux_adwaita)]
+            destination: Cell::new(None),
             full: RefCell::new(None),
+            #[cfg(uflinux_adwaita)]
+            bluetooth_item: glib::WeakRef::new(),
             quick: RefCell::new(None),
             stack: RefCell::new(None),
             full_bindings: RefCell::new(Vec::new()),
@@ -239,6 +270,7 @@ impl App {
             activation: Cell::new(began),
             first_frame: Cell::new(true),
             loaded: Cell::new(false),
+            bluetooth_send: RefCell::new(None),
             desktop_mode: true,
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
             desktop_monitor: RefCell::new(None),
@@ -366,7 +398,7 @@ impl App {
                         Err(_)=>{let _=glib::timeout_future(std::time::Duration::from_millis(200*(attempt+1))).await;}
                     }
                 }
-                match loaded{Some(raw)=>{app.update(&raw);app.execute(Action::Refresh {},None);},None=>app.error("The settings service could not start. Check the session D-Bus and service package.")}
+                match loaded{Some(raw)=>{app.update(&raw);},None=>app.error("The settings service could not start. Check the session D-Bus and service package.")}
             }
             Err(_)=>app.error("No user D-Bus session is available"),
         }
@@ -387,6 +419,11 @@ impl App {
                 request();
             }
         }
+        #[cfg(uflinux_adwaita)]
+        if let Some(item) = self.bluetooth_item.upgrade() {
+            use adw::prelude::SidebarItemExt;
+            item.set_visible(state.bluetooth.available);
+        }
         let first = !self.loaded.replace(true);
         if first {
             let page = self
@@ -396,6 +433,9 @@ impl App {
                 .and_then(|s| s.visible_child_name());
             if let Some(page) = page {
                 self.build_page(&page);
+            }
+            if let Some(files) = self.bluetooth_send.take() {
+                pages::bluetooth::send(self, files);
             }
         }
         for bindings in [&self.full_bindings, &self.quick_bindings] {
@@ -421,6 +461,28 @@ impl App {
             }
         }
     }
+    /// Keep a subpage's subscriptions alive only while it is on the
+    /// navigation stack. Pop releases closures even before the next snapshot.
+    #[cfg(uflinux_adwaita)]
+    pub fn bind_subpage(&self, page: &adw::NavigationPage, build: impl FnOnce()) {
+        let start = self.full_bindings.borrow().len();
+        build();
+        let callbacks = self.full_bindings.borrow_mut().split_off(start);
+        if callbacks.is_empty() {
+            return;
+        }
+        let owned = Rc::new(RefCell::new(callbacks));
+        let weak = Rc::downgrade(&owned);
+        page.connect_destroy(move |_| owned.borrow_mut().clear());
+        self.full_bindings.borrow_mut().push(Box::new(move |state| {
+            let Some(callbacks) = weak.upgrade() else {
+                return false;
+            };
+            callbacks.borrow_mut().retain(|callback| callback(state));
+            true
+        }));
+    }
+
     pub fn bind_for(
         self: &Rc<Self>,
         surface: Surface,
@@ -547,8 +609,10 @@ impl App {
         } else {
             "network"
         };
+        #[cfg(uflinux_adwaita)]
+        self.destination.set(None);
         if self.full.borrow().is_none() {
-            self.create_full();
+            self.create_full(page);
         }
         if let Some(stack) = &*self.stack.borrow() {
             stack.set_visible_child_name(page);
@@ -559,14 +623,17 @@ impl App {
         }
         self.close_start();
     }
-    fn create_full(self: &Rc<Self>) {
+    fn create_full(self: &Rc<Self>, page: &str) {
         let shell = widgets::full_window(self);
         self.stack.replace(Some(shell.stack.clone()));
         self.full.replace(Some(shell.window.clone()));
         self.banner.borrow_mut().push(shell.banner);
-        self.build_page("network");
+        if shell.stack.visible_child_name().as_deref() == Some(page) {
+            self.build_page(page);
+        }
         self.report_first_frame(&shell.window);
     }
+    #[cfg(not(uflinux_adwaita))]
     /// The header's search field jumps to the first page whose name, id or
     /// keywords contain the query.
     pub fn search_match(self: &Rc<Self>, query: &str) {
@@ -615,10 +682,16 @@ impl App {
         let (content, scroller) = widgets::page_body();
         container.append(&scroller);
         if !self.loaded.get() {
+            content.add_css_class("loading");
             content.append(&widgets::description("Loading settings…"));
             return;
         }
         pages::build(self, page, &content);
+        #[cfg(uflinux_adwaita)]
+        crate::search::reveal(self);
+        if matches!(page, "about" | "network" | "power" | "displays" | "performance" | "printing" | "nvidia") {
+            self.execute(Action::RefreshPage { page: page.into() }, None);
+        }
     }
     fn close_start(&self) {
         if self.desktop_mode {
@@ -644,6 +717,7 @@ impl App {
         let window = gtk::ApplicationWindow::builder()
             .application(&self.application)
             .title(match panel {
+                "bluetooth" => "Bluetooth",
                 "sound" => "Sound",
                 "power" => "Power",
                 _ => "Network",

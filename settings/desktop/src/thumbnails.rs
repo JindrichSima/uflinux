@@ -1,4 +1,4 @@
-//! On-demand window capture. No Wayland connection or timer survives the popup.
+//! One finite batch of visible windows. Dropping the request cancels any remaining work.
 use crate::wayland_capture::Client;
 use std::{
     sync::{
@@ -8,7 +8,6 @@ use std::{
     time::{Duration, Instant},
 };
 use uflinux_desktop::taskbar::{Window, WindowId};
-#[derive(Clone)]
 pub struct Image {
     pub id: WindowId,
     pub app_id: String,
@@ -17,22 +16,36 @@ pub struct Image {
     pub height: i32,
     pub pixels: Vec<u8>,
 }
-pub struct Request(Arc<AtomicBool>);
+impl Image {
+    pub fn matches(&self, window: &Window) -> bool {
+        self.id == window.id && self.app_id == window.app_id && self.title == window.title
+    }
+}
+
+pub struct Request {
+    cancel: Arc<AtomicBool>,
+    worker: Option<std::thread::Thread>,
+}
 impl Drop for Request {
     fn drop(&mut self) {
-        self.0.store(true, Ordering::Relaxed);
+        self.cancel.store(true, Ordering::Relaxed);
+        if let Some(worker) = &self.worker {
+            worker.unpark();
+        }
     }
 }
 pub fn start(windows: Vec<Window>) -> (Request, async_channel::Receiver<Image>) {
     let cancel = Arc::new(AtomicBool::new(false));
     let (tx, rx) = async_channel::bounded(4);
     let flag = cancel.clone();
-    let _ = std::thread::Builder::new()
+    let worker = std::thread::Builder::new()
         .name("window-previews".into())
         .spawn(move || {
             let _ = run(windows, flag, tx);
-        });
-    (Request(cancel), rx)
+        })
+        .ok()
+        .map(|handle| handle.thread().clone());
+    (Request { cancel, worker }, rx)
 }
 fn run(
     windows: Vec<Window>,
@@ -42,76 +55,180 @@ fn run(
     if windows.is_empty() {
         return Ok(());
     }
-    // Serialize workers across outputs and popup replacement. Cancellation is
-    // asynchronous, so a previous worker may still be releasing its frame.
-    static CAPTURE: std::sync::Mutex<()> = std::sync::Mutex::new(());
-    let _exclusive = loop {
+    // Serialize full-size buffers across monitors and successive hovers. Keep
+    // the rolling budget across batches, even when a hover was cancelled.
+    static CAPTURE: std::sync::Mutex<Budget> = std::sync::Mutex::new(Budget::new());
+    let mut budget = loop {
         if cancel.load(Ordering::Relaxed) {
             return Ok(());
         }
         match CAPTURE.try_lock() {
             Ok(guard) => break guard,
             Err(std::sync::TryLockError::WouldBlock) => {
-                std::thread::sleep(Duration::from_millis(20))
+                std::thread::sleep(Duration::from_millis(5))
             }
             Err(_) => return Err("Capture worker stopped".into()),
         }
     };
     let mut client = Client::connect(&cancel)?;
-    let mut index = 0;
-    while !cancel.load(Ordering::Relaxed) {
-        let started = Instant::now();
-        client.refresh(&cancel)?;
-        let window = &windows[index % windows.len()];
-        index += 1;
-        let unique = windows
-            .iter()
-            .filter(|w| w.app_id == window.app_id && w.title == window.title)
-            .count()
-            == 1;
-        let mut candidates = client
-            .windows()?
-            .filter(|w| w.app == window.app_id && w.title == window.title);
-        let target = candidates.next().cloned();
-        let unambiguous = candidates.next().is_none();
-        drop(candidates);
-        if let Some(target) = target.filter(|_| unique && unambiguous) {
-            if let Ok((width, height, pixels)) =
-                client.window_frame(&target, false, Some((320, 180)), &cancel)
-            {
-                // Metadata may have changed while capture was pending.
-                let mut matching = client
-                    .windows()?
-                    .filter(|w| w.app == window.app_id && w.title == window.title);
-                let valid = matching
-                    .next()
-                    .is_some_and(|w| w.identifier == target.identifier)
-                    && matching.next().is_none();
-                if valid && !cancel.load(Ordering::Relaxed) {
-                    let _ = tx.try_send(Image {
-                        id: window.id,
-                        app_id: window.app_id.clone(),
-                        title: window.title.clone(),
-                        width,
-                        height,
-                        pixels,
-                    });
-                }
-            }
+    for window in &windows {
+        if cancel.load(Ordering::Relaxed) {
+            break;
         }
-        // <= 4 captures/second globally, <= 2 per window. Sleep in cancellable chunks.
-        let interval = Duration::from_millis(if windows.len() == 1 { 500 } else { 250 });
-        while started.elapsed() < interval && !cancel.load(Ordering::Relaxed) {
-            std::thread::sleep(Duration::from_millis(20));
+        if window.minimized
+            || windows
+                .iter()
+                .filter(|w| w.app_id == window.app_id && w.title == window.title)
+                .count()
+                != 1
+        {
+            continue;
+        }
+        while let Some(delay) = budget.delay(Instant::now()) {
+            if cancel.load(Ordering::Relaxed) {
+                return Ok(());
+            }
+            std::thread::park_timeout(delay);
+        }
+        client.refresh(&cancel)?;
+        // Both before and after the frame, require a unique match across
+        // the compositor's entire list, including any offscreen siblings.
+        let resolve = |client: &Client| {
+            let mut candidates = client
+                .windows()
+                .ok()?
+                .filter(|w| w.app == window.app_id && w.title == window.title);
+            let first = candidates.next()?;
+            candidates.next().is_none().then(|| first.clone())
+        };
+        let Some(target) = resolve(&client) else {
+            continue;
+        };
+        budget.record(Instant::now());
+        let Ok((width, height, pixels)) =
+            client.window_frame(&target, false, Some((320, 180)), &cancel)
+        else {
+            continue;
+        };
+        if !cancel.load(Ordering::Relaxed)
+            && resolve(&client).is_some_and(|w| w.identifier == target.identifier)
+        {
+            let _ = tx.try_send(Image {
+                id: window.id,
+                app_id: window.app_id.clone(),
+                title: window.title.clone(),
+                width,
+                height,
+                pixels,
+            });
         }
     }
     Ok(())
+}
+
+// Permit a group of four to finish together without spacing its first
+// snapshots 250 ms apart. A fifth frame waits for the oldest slot.
+struct Budget(std::collections::VecDeque<Instant>);
+impl Budget {
+    const fn new() -> Self {
+        Self(std::collections::VecDeque::new())
+    }
+
+    fn delay(&mut self, now: Instant) -> Option<Duration> {
+        while self
+            .0
+            .front()
+            .is_some_and(|t| now.duration_since(*t) >= Duration::from_secs(1))
+        {
+            self.0.pop_front();
+        }
+        (self.0.len() >= 4).then(|| Duration::from_secs(1) - now.duration_since(self.0[0]))
+    }
+
+    fn record(&mut self, now: Instant) {
+        self.0.push_back(now);
+    }
 }
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::wayland_capture::{buffer_len, rgba_pixels};
     use wayland_client::protocol::wl_shm;
+
+    #[test]
+    fn capture_budget_survives_batch_changes() {
+        let start = Instant::now();
+        let mut budget = Budget::new();
+        for offset in [0, 20, 40, 60] {
+            let now = start + Duration::from_millis(offset);
+            assert_eq!(budget.delay(now), None);
+            budget.record(now);
+        }
+        assert_eq!(
+            budget.delay(start + Duration::from_millis(100)),
+            Some(Duration::from_millis(900))
+        );
+        assert_eq!(budget.delay(start + Duration::from_secs(1)), None);
+        budget.record(start + Duration::from_secs(1));
+        assert_eq!(
+            budget.delay(start + Duration::from_secs(1)),
+            Some(Duration::from_millis(20))
+        );
+    }
+
+    #[test]
+    fn averages_premultiplied_color_before_converting_to_straight_alpha() {
+        let bytes: Vec<_> = [0xffff0000u32, 0x00000000, 0xff0000ff, 0x00000000]
+            .into_iter()
+            .flat_map(u32::to_ne_bytes)
+            .collect();
+        let (_, _, image) =
+            rgba_pixels(&bytes, 2, 2, wl_shm::Format::Argb8888, 0, Some((1, 1))).unwrap();
+        assert_eq!(image, [128, 0, 128, 128]);
+        let (_, _, image) =
+            rgba_pixels(&bytes, 2, 2, wl_shm::Format::Xrgb8888, 0, Some((1, 1))).unwrap();
+        assert_eq!(image, [64, 0, 64, 255]);
+    }
+
+    #[test]
+    fn rejects_stale_metadata_and_reused_titles() {
+        let image = Image {
+            id: 1,
+            title: "Test".into(),
+            app_id: "editor".into(),
+            width: 1,
+            height: 1,
+            pixels: vec![0; 4],
+        };
+        let mut window = Window {
+            id: 1,
+            title: image.title.clone(),
+            app_id: image.app_id.clone(),
+            focused: true,
+            minimized: false,
+        };
+        assert!(image.matches(&window));
+        window.id = 2;
+        assert!(!image.matches(&window));
+        window.id = 1;
+        window.title = "Renamed".into();
+        assert!(!image.matches(&window));
+        window.title.clone_from(&image.title);
+        window.app_id = "terminal".into();
+        assert!(!image.matches(&window));
+    }
+
+    #[test]
+    fn filtered_rotation_preserves_aspect_and_color_order() {
+        let bytes: Vec<_> = (1..=6u32)
+            .flat_map(|x| [x; 2])
+            .flat_map(u32::to_ne_bytes)
+            .collect();
+        let (w, h, pixels) =
+            rgba_pixels(&bytes, 6, 2, wl_shm::Format::Xbgr8888, 1, Some((1, 3))).unwrap();
+        assert_eq!((w, h), (1, 3));
+        assert_eq!(pixels, [5, 0, 0, 255, 4, 0, 0, 255, 3, 0, 0, 255]);
+    }
 
     fn thumbnail(
         bytes: &[u8],
@@ -216,23 +333,25 @@ mod tests {
                 .count()
                 > image.pixels.len() / 8
         );
-        let sample = Instant::now();
-        let mut frames = 0;
-        while sample.elapsed() < Duration::from_secs(2) {
-            while rx.try_recv().is_ok() {
-                frames += 1;
-            }
-            std::thread::sleep(Duration::from_millis(20));
+        let deadline = Instant::now() + Duration::from_secs(1);
+        while !rx.is_closed() {
+            assert!(
+                Instant::now() < deadline,
+                "worker stayed alive after its snapshot"
+            );
+            std::thread::sleep(Duration::from_millis(10));
         }
-        assert!(frames <= 4, "single-window refresh exceeded 2 fps");
+        assert!(rx.try_recv().is_err(), "captured a second frame");
         drop(request);
-        let deadline = Instant::now() + Duration::from_secs(2);
+        let (request, rx) = start(vec![window.clone()]);
+        drop(request);
+        let deadline = Instant::now() + Duration::from_secs(1);
         while !rx.is_closed() {
             assert!(
                 Instant::now() < deadline,
                 "capture worker survived cancellation"
             );
-            std::thread::sleep(Duration::from_millis(20));
+            std::thread::sleep(Duration::from_millis(10));
         }
         let (duplicates, rx) = start(vec![
             window.clone(),

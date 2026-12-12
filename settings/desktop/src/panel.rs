@@ -1,4 +1,4 @@
-//! Experimental panel surface; the installed session remains on Ironbar.
+//! Taskbar, tray and clock for each desktop output.
 use crate::{app::App, catalog, textures, tray::Tray};
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
@@ -41,23 +41,9 @@ fn taskbar_config_path() -> std::path::PathBuf {
     settings_core::files::config_dir().join("taskbar.json")
 }
 
-/// Starts (or restarts) the short countdown that closes a preview card after
-/// the pointer leaves either the task button or the card itself.
-fn arm_preview_grace(grace: &Rc<std::cell::Cell<Option<glib::SourceId>>>, card: &gtk::Popover) {
-    if let Some(id) = grace.take() {
-        id.remove();
-    }
-    let card = card.clone();
-    let elapsed = grace.clone();
-    let id = glib::timeout_add_local_once(
-        std::time::Duration::from_millis(TASK_PREVIEW_GRACE_MS),
-        move || {
-            elapsed.take();
-            card.popdown();
-        },
-    );
-    grace.set(Some(id));
-}
+#[path = "preview.rs"]
+mod preview;
+use preview::Preview;
 
 /// Points the clock popover's calendar at a day.
 ///
@@ -85,190 +71,18 @@ const TRAY_MAX_COLUMNS: i32 = 8;
 /// Beyond this many icons deep the flyout scrolls rather than growing upwards
 /// past the panel and off the screen.
 const TRAY_FLYOUT_MAX_HEIGHT: i32 = 240;
-/// How long the pointer has to rest on a task before its preview starts
-/// preparing: the card is built offscreen and capture begins. Nothing at all
-/// happens before this, so sweeping the pointer across the taskbar is free.
-const TASK_PREVIEW_INTENT_DELAY_MS: u64 = 120;
-/// How long the pointer rests on a task before its finished window list
-/// previews itself. Capture runs during this window, so a card that can show a
-/// thumbnail appears with one already in it rather than swapping an icon for an
-/// image on screen.
-const TASK_PREVIEW_DELAY_MS: u64 = 450;
-/// Longest a preview waits for a first frame. A compositor that cannot capture,
-/// or a window it cannot identify, still gets a card with its app icons.
-const TASK_PREVIEW_REVEAL_TIMEOUT_MS: u64 = 900;
-/// How long the preview stays up after the pointer leaves the task, so the
-/// pointer can travel from the button into the card and close a window there.
-const TASK_PREVIEW_GRACE_MS: u64 = 250;
-
-/// Layout cell one preview tile occupies, including the gap that separates it
-/// from its neighbour. The card estimates how many thumbnails a hover has to be
-/// able to show before it has an allocation of its own from these.
-const PREVIEW_TILE_WIDTH: i32 = 260;
-const PREVIEW_TILE_SPACING: i32 = 8;
-/// How often a card that is still being prepared looks for a finished
-/// thumbnail. Halved once the card is on screen, where a repaint is a refresh
-/// rather than the difference between a finished card and an empty one.
-const TASK_PREVIEW_TICK_MS: u64 = 50;
-
-/// One tile of a preview card: the window it shows, the `Picture` its thumbnail
-/// is painted into, and the button whose label tracks the window title.
-struct PreviewTile {
-    window: uflinux_desktop::taskbar::Window,
-    picture: glib::WeakRef<gtk::Picture>,
-    title: glib::WeakRef<gtk::Button>,
-}
-
-/// A preview card built for a hovered task and kept offscreen until it is worth
-/// showing. `prefetch` is how many tiles the viewport can hold, estimated from
-/// the card width because the card has no allocation yet; that is the set
-/// capture is allowed to start from.
-struct PreviewCard {
-    content: gtk::Box,
-    scroll: gtk::ScrolledWindow,
-    tiles: Vec<PreviewTile>,
-    prefetch: usize,
-}
-
-/// Everything that deciding to show a prepared card needs, cheap enough to hand
-/// to the loop that may be the one to do it.
-#[derive(Clone)]
-struct PreviewReveal {
-    card: gtk::Popover,
-    content: gtk::Box,
-    /// Set once the card is on screen; from then on its own unmap owns the
-    /// capture worker and a preview handle is inert.
-    shown: Rc<std::cell::Cell<bool>>,
-    output: String,
-}
-impl PreviewReveal {
-    /// Puts a finished card on screen. Cheap to call repeatedly: the first
-    /// caller wins and every later call is a no-op.
-    fn reveal(&self, app: Option<&App>) {
-        if self.shown.get() {
-            return;
-        }
-        // The task may have ended while the card was being prepared, which
-        // unparents the popover; popping up an orphaned popover is a fatal GTK
-        // critical.
-        if self.card.parent().is_none() {
-            return;
-        }
-        self.shown.set(true);
-        if let Some(app) = app {
-            app.hide_except_task(&self.card);
-            app.task_opened(&self.output);
-        }
-        self.card.set_child(Some(&self.content));
-        self.card.popup();
-    }
-}
-
-/// A preview card that is being prepared, or is already shown, for one task
-/// button. Giving up on the handle is the only teardown path for a card that
-/// never appeared, so a hover that ends early cannot leave a capture worker or
-/// a Wayland connection behind.
-#[derive(Clone)]
-struct Preview {
-    reveal: PreviewReveal,
-    /// Shared with the paint loop, which stops as soon as it sees this set.
-    cancelled: Rc<std::cell::Cell<bool>>,
-    request: Rc<std::cell::RefCell<Option<crate::thumbnails::Request>>>,
-}
-impl Preview {
-    /// True while the card is still offscreen and can be thrown away.
-    fn prepared(&self) -> bool {
-        !self.reveal.shown.get()
-    }
-    /// Gives up on a card that never appeared. Its capture worker goes
-    /// immediately; the paint loop notices the next time it wakes.
-    fn abandon(&self) {
-        self.cancelled.set(true);
-        self.request.borrow_mut().take();
-    }
-}
-impl Drop for Preview {
-    fn drop(&mut self) {
-        // A task button can be dropped while its card is still being prepared,
-        // which must not leave the capture worker running for a card nobody
-        // will ever see.
-        if self.prepared() {
-            self.abandon();
-        }
-    }
-}
-
-/// State of the loop that paints one preview card, from the moment the card is
-/// built offscreen until it leaves the screen.
-struct PreviewLoop {
-    reveal: PreviewReveal,
-    cancelled: Rc<std::cell::Cell<bool>>,
-    request: Rc<std::cell::RefCell<Option<crate::thumbnails::Request>>>,
-    receiver: RefCell<Option<async_channel::Receiver<crate::thumbnails::Image>>>,
-    scroll: glib::WeakRef<gtk::ScrolledWindow>,
-    tiles: RefCell<Vec<PreviewTile>>,
-    /// How many tiles the card can show without scrolling. A thumbnail in one
-    /// of these is what a card waits for before it appears; the rest stream in
-    /// once it is up.
-    prefetch: usize,
-    /// Shortest a card is held back after being built, so a preview only ever
-    /// appears under a pointer that has actually rested on the task.
-    reveal_after: std::time::Duration,
-    /// Longest a card waits for a first frame. Past this it appears with the
-    /// app icons it already has.
-    deadline: std::time::Instant,
-    started: std::time::Instant,
-    /// What the capture worker is currently asked to produce.
-    active: RefCell<Vec<(WindowId, String, String)>>,
-    /// Ticks a shown card has spent off screen in a row.
-    hidden: std::cell::Cell<u8>,
-    /// The countdown to the next tick, re-armed by every tick because a card
-    /// that is being prepared looks for a finished thumbnail far more often
-    /// than one already on screen looks for a refresh.
-    source: std::cell::Cell<Option<glib::SourceId>>,
-}
-impl PreviewLoop {
-    /// Gives up on a card that never appeared, from inside the loop itself.
-    fn stop(&self) {
-        self.cancelled.set(true);
-        self.request.borrow_mut().take();
-    }
-}
-
-/// Turns a captured frame into something a `Picture` can show.
-fn paint_thumbnail(picture: &gtk::Picture, image: &crate::thumbnails::Image) {
-    let bytes = glib::Bytes::from_owned(image.pixels.clone());
-    let texture = gtk::gdk::MemoryTexture::new(
-        image.width,
-        image.height,
-        gtk::gdk::MemoryFormat::R8g8b8a8Premultiplied,
-        &bytes,
-        image.width as usize * 4,
-    );
-    picture.set_paintable(Some(&texture));
-}
-
 struct TaskButton {
     button: gtk::Button,
     image: gtk::Image,
     icon: String,
     menu: gtk::Popover,
-    preview: gtk::Popover,
-    /// The card being prepared for the current hover, once the pointer has
-    /// lingered long enough to be worth building one.
-    preview_state: Rc<std::cell::RefCell<Option<Preview>>>,
 }
 impl Drop for TaskButton {
     fn drop(&mut self) {
-        // A card that had not appeared yet is abandoned here, which releases
-        // its capture worker before the widgets it paints into go away.
-        self.preview_state.borrow_mut().take();
         // GTK aborts when a visible popover is destroyed, and a task button is
         // dropped as soon as its app stops advertising a window.
         self.menu.popdown();
-        self.preview.popdown();
         self.menu.unparent();
-        self.preview.unparent();
     }
 }
 struct TrayButton {
@@ -292,6 +106,7 @@ struct Surface {
     monitor: gtk::gdk::Monitor,
     window: gtk::ApplicationWindow,
     tasks: gtk::Box,
+    preview: Rc<Preview>,
     buttons: HashMap<String, TaskButton>,
     clock: gtk::Popover,
     clock_label: gtk::Label,
@@ -299,7 +114,6 @@ struct Surface {
 }
 pub struct Panel {
     previews_enabled: std::cell::Cell<bool>,
-    thumbnail_cache: RefCell<HashMap<WindowId, (std::time::Instant, crate::thumbnails::Image)>>,
     app: Weak<App>,
     surfaces: RefCell<Vec<Surface>>,
     taskbar: RefCell<Taskbar>,
@@ -317,13 +131,11 @@ impl Panel {
     pub fn set_previews_enabled(&self, enabled: bool) {
         if self.previews_enabled.replace(enabled) != enabled {
             self.hide_task_menus(None);
-            self.thumbnail_cache.borrow_mut().clear();
         }
     }
     pub fn new(app: &Rc<App>) -> Rc<Self> {
         let panel = Rc::new(Self {
             previews_enabled: std::cell::Cell::new(true),
-            thumbnail_cache: RefCell::new(HashMap::new()),
             app: Rc::downgrade(app),
             surfaces: RefCell::new(Vec::new()),
             taskbar: RefCell::new(Taskbar::new(
@@ -505,33 +317,14 @@ impl Panel {
         }
     }
     pub fn hide_task_menus(&self, except: Option<&gtk::Popover>) {
-        let buttons: Vec<_> = self
-            .surfaces
-            .borrow()
-            .iter()
-            .flat_map(|surface| {
-                surface.buttons.values().map(|item| {
-                    (
-                        item.menu.clone(),
-                        item.preview.clone(),
-                        item.preview_state.clone(),
-                    )
-                })
-            })
-            .collect();
-        for (menu, card, state) in &buttons {
-            // Any card that is not the one being kept open is finished with:
-            // one that had not appeared yet is thrown away, and one that was
-            // shown releases the capture worker it was keeping alive. A card
-            // that never appeared is invisible, so the loop below cannot see it.
-            if except != Some(card) {
-                state.borrow_mut().take();
+        let surfaces = self.surfaces.borrow();
+        for surface in surfaces.iter() {
+            if except != Some(&surface.preview.popup) {
+                surface.preview.close();
             }
-            // Only a shown popover has a hide handler to run, so skipping the
-            // rest keeps a close from reporting a status change that never was.
-            for popover in [menu, card] {
-                if except != Some(popover) && popover.is_visible() {
-                    popover.popdown();
+            for item in surface.buttons.values() {
+                if except != Some(&item.menu) && item.menu.is_visible() {
+                    item.menu.popdown();
                 }
             }
         }
@@ -732,18 +525,6 @@ impl Panel {
             }
         }
         self.window_ids.replace(ids);
-        let windows = self
-            .taskbar
-            .borrow()
-            .groups()
-            .into_iter()
-            .flat_map(|g| g.windows)
-            .collect::<Vec<_>>();
-        self.thumbnail_cache.borrow_mut().retain(|id, (_, image)| {
-            windows
-                .iter()
-                .any(|w| w.id == *id && w.app_id == image.app_id && w.title == image.title)
-        });
         self.render();
     }
     fn render(self: &Rc<Self>) {
@@ -754,13 +535,7 @@ impl Panel {
                 if wanted.contains(id.as_str()) {
                     true
                 } else {
-                    // Take a menu or preview down before the button that owns
-                    // it disappears; GTK aborts on a visible popover. A card
-                    // that had not appeared yet is abandoned by the same take
-                    // that releases its handle.
                     item.menu.popdown();
-                    item.preview.popdown();
-                    item.preview_state.borrow_mut().take();
                     surface.tasks.remove(&item.button);
                     false
                 }
@@ -784,43 +559,19 @@ impl Panel {
                             }
                         }
                     });
-                    // The hover preview and the right-click menu each own their content.
-                    let preview = gtk::Popover::builder().has_arrow(false).build();
-                    preview.add_css_class("uflinux-popup-surface");
-                    // A hover card must not take a pointer grab: that makes
-                    // the anchor receive leave, close the card, then enter
-                    // again even though the physical pointer never moved.
-                    preview.set_autohide(false);
-                    preview.set_position(gtk::PositionType::Top);
-                    // The button's 3px margin shifts its popup anchor down from the panel edge.
-                    preview.set_offset(0, -3);
-                    preview.set_parent(&button);
-                    let weak = Rc::downgrade(self);
-                    preview.connect_hide(move |popover| {
-                        popover.set_child(None::<&gtk::Widget>);
-                        if let Some(panel) = weak.upgrade() {
-                            if let Some(app) = panel.app.upgrade() {
-                                app.task_closed();
-                            }
-                        }
-                    });
-                    let preview_state = Rc::new(std::cell::RefCell::new(None::<Preview>));
+                    surface.preview.attach(&button, &menu, &group.id);
                     let click = gtk::GestureClick::new();
                     click.set_button(3);
                     let context_id = group.id.clone();
                     let context_menu = menu.clone();
-                    let context_preview = preview.clone();
+                    let context_preview = Rc::downgrade(&surface.preview);
                     let context_output = output.clone();
-                    let context_state = preview_state.clone();
                     let weak = Rc::downgrade(self);
                     click.connect_pressed(move |_, _, _, _| {
                         let Some(panel) = weak.upgrade() else { return };
                         context_menu.popdown();
-                        context_preview.popdown();
-                        // A card that was still being prepared would otherwise
-                        // keep capturing for a hover the menu just replaced.
-                        if let Some(preview) = context_state.borrow_mut().take() {
-                            preview.abandon();
+                        if let Some(preview) = context_preview.upgrade() {
+                            preview.close();
                         }
                         let Some(group) = panel
                             .taskbar
@@ -842,116 +593,18 @@ impl Panel {
                         context_menu.popup();
                     });
                     button.add_controller(click);
-                    // Resting the pointer on a task first builds its preview
-                    // card offscreen and starts capturing; the card only shows
-                    // once it is finished, so nothing pops in under the pointer.
-                    let hover = gtk::EventControllerMotion::new();
-                    let pending = Rc::new(std::cell::Cell::new(None::<glib::SourceId>));
-                    let grace = Rc::new(std::cell::Cell::new(None::<glib::SourceId>));
-                    hover.connect_enter({
-                        let pending = pending.clone();
-                        let grace = grace.clone();
-                        let menu = menu.clone();
-                        let card = preview.clone();
-                        let preview_id = group.id.clone();
-                        let preview_output = output.clone();
-                        let state = preview_state.clone();
-                        let weak = Rc::downgrade(self);
-                        move |_, _, _| {
-                            if let Some(id) = pending.take() {
-                                id.remove();
-                            }
-                            if let Some(id) = grace.take() {
-                                id.remove();
-                            }
-                            // Re-entering the anchor keeps an existing card up,
-                            // and a card already being prepared finishes on its
-                            // own schedule rather than being built twice.
-                            if menu.is_visible() || card.is_visible() || weak.upgrade().is_none() {
-                                return;
-                            }
-                            let prepared = state
-                                .borrow()
-                                .as_ref()
-                                .is_some_and(|preview| preview.prepared());
-                            if prepared {
-                                return;
-                            }
-                            // A card that was shown and has since closed left a
-                            // spent handle behind; dropping it here makes room
-                            // for the next one.
-                            state.borrow_mut().take();
-                            let weak = weak.clone();
-                            let card = card.clone();
-                            let grace = grace.clone();
-                            let id = preview_id.clone();
-                            let output = preview_output.clone();
-                            let elapsed = pending.clone();
-                            let state = state.clone();
-                            let hovered_at = std::time::Instant::now();
-                            let source = glib::timeout_add_local_once(
-                                std::time::Duration::from_millis(TASK_PREVIEW_INTENT_DELAY_MS),
-                                move || {
-                                    elapsed.take();
-                                    let Some(panel) = weak.upgrade() else { return };
-                                    // The task may have ended while the timer
-                                    // ran, which unparents the popover; popping
-                                    // up an orphaned popover is a fatal GTK
-                                    // critical.
-                                    if card.parent().is_none() {
-                                        return;
-                                    }
-                                    let Some(group) = panel
-                                        .taskbar
-                                        .borrow()
-                                        .groups()
-                                        .into_iter()
-                                        .find(|g| g.id == id)
-                                    else {
-                                        return;
-                                    };
-                                    if group.windows.is_empty() {
-                                        return;
-                                    }
-                                    // The handle keeps the card and its capture
-                                    // worker alive; the paint loop decides when
-                                    // the finished card is good enough to show.
-                                    let preview = panel.prefetch_preview(
-                                        &card, &group, &grace, &output, hovered_at,
-                                    );
-                                    *state.borrow_mut() = preview;
-                                },
-                            );
-                            pending.set(Some(source));
-                        }
-                    });
-                    hover.connect_leave({
-                        let pending = pending;
-                        let grace = grace.clone();
-                        let card = preview.clone();
-                        let state = preview_state.clone();
-                        move |_| {
-                            if let Some(id) = pending.take() {
-                                id.remove();
-                            }
-                            if card.is_visible() {
-                                arm_preview_grace(&grace, &card);
-                            } else if let Some(preview) = state.borrow_mut().take() {
-                                // A pointer that moved on before the card was
-                                // finished must not leave a capture running.
-                                preview.abandon();
-                            }
-                        }
-                    });
-                    button.add_controller(hover);
                     // Favorites can be rearranged by dragging one onto another.
                     if group.pinned {
                         let drag = gtk::DragSource::new();
                         drag.set_actions(gtk::gdk::DragAction::MOVE);
                         let dragged = group.id.clone();
                         let weak = Rc::downgrade(self);
+                        let preview = Rc::downgrade(&surface.preview);
                         drag.connect_prepare(move |_, _, _| {
                             let panel = weak.upgrade()?;
+                            if let Some(preview) = preview.upgrade() {
+                                preview.close();
+                            }
                             *panel.task_drag.borrow_mut() = Some(dragged.clone());
                             Some(gtk::gdk::ContentProvider::for_value(&glib::Value::from(
                                 dragged.as_str(),
@@ -1009,8 +662,12 @@ impl Panel {
                     button.set_child(Some(&image));
                     let group_id = group.id.clone();
                     let weak = Rc::downgrade(self);
+                    let preview = Rc::downgrade(&surface.preview);
                     button.connect_clicked(move |_| {
                         let Some(panel) = weak.upgrade() else { return };
+                        if let Some(preview) = preview.upgrade() {
+                            preview.close();
+                        }
                         let action = panel
                             .taskbar
                             .borrow()
@@ -1020,9 +677,7 @@ impl Panel {
                             .and_then(|g| g.activate());
                         match action {
                             Some(Activation::Launch(id)) => {
-                                if let Some(info) = gio_unix::DesktopAppInfo::new(&id) {
-                                    let _ = info.launch(&[], None::<&gio::AppLaunchContext>);
-                                }
+                                panel.launch(&id, false);
                             }
                             Some(Activation::Activate(id)) => {
                                 if let Some(tracker) = panel.tracker.borrow_mut().as_mut() {
@@ -1043,8 +698,6 @@ impl Panel {
                         image,
                         icon: String::new(),
                         menu,
-                        preview,
-                        preview_state,
                     }
                 });
                 if item.icon != group.icon {
@@ -1075,8 +728,36 @@ impl Panel {
                     .reorder_child_after(&item.button, previous.as_ref());
                 previous = Some(item.button.clone());
             }
+            surface.preview.update(&groups);
         }
     }
+    fn launch(&self, id: &str, new_window: bool) {
+        let Some(app) = self.app.upgrade() else {
+            return;
+        };
+        let Some(info) = gio_unix::DesktopAppInfo::new(id) else {
+            app.notifications.report(
+                "Application unavailable",
+                &format!("{id} could not be found. Right-click its icon to unpin it."),
+            );
+            return;
+        };
+        let context = gtk::gdk::Display::default().map(|d| d.app_launch_context());
+        if new_window && info.list_actions().iter().any(|a| a == "new-window") {
+            info.launch_action("new-window", context.as_ref());
+            return;
+        }
+        let notices = app.notifications.clone();
+        glib::spawn_future_local(async move {
+            if let Err(e) = info.launch_uris_future(&[], context.as_ref()).await {
+                notices.report(
+                    &format!("Could not open {}", info.display_name()),
+                    &e.to_string(),
+                );
+            }
+        });
+    }
+
     /// Persist the favorites order so the taskbar survives a restart.
     fn save_pinned(&self) {
         let pinned = self.taskbar.borrow().pinned().to_vec();
@@ -1087,7 +768,7 @@ impl Panel {
         );
     }
 
-    /// Shared contents for a task button's right-click menu and hover preview:
+    /// Contents for a task button's right-click menu, with
     /// one row per window plus the pin/launch/close-all actions. Returns `None`
     /// when there is nothing to show so the popover stays closed. The whole
     /// menu is rebuilt on demand and thrown away with the popover, keeping the
@@ -1145,7 +826,16 @@ impl Panel {
             column.append(&row);
         }
         if application {
-            let launch = gtk::Button::with_label("Launch a new window");
+            let can_create = gio_unix::DesktopAppInfo::new(&group.id)
+                .is_some_and(|info| info.list_actions().iter().any(|a| a == "new-window"));
+            let existing = group.windows.first().map(|w| w.id);
+            let launch = gtk::Button::with_label(if can_create {
+                "New Window"
+            } else if existing.is_some() {
+                "Activate"
+            } else {
+                "Open"
+            });
             launch.set_halign(gtk::Align::Fill);
             launch.add_css_class("flat");
             launch.add_css_class("uflinux-task-row");
@@ -1153,13 +843,15 @@ impl Panel {
             let popup = menu.clone();
             let id = group.id.clone();
             launch.connect_clicked(move |_| {
-                if let Some(app) = weak.upgrade().and_then(|panel| panel.app.upgrade()) {
-                    app.hide();
-                }
-                if let Some(info) = gio_unix::DesktopAppInfo::new(&id) {
-                    let _ = info.launch(&[], None::<&gio::AppLaunchContext>);
-                }
                 popup.popdown();
+                let Some(panel) = weak.upgrade() else { return };
+                if let Some(id) = existing.filter(|_| !can_create) {
+                    if let Some(tracker) = panel.tracker.borrow_mut().as_mut() {
+                        let _ = tracker.send(Command::Activate(id));
+                    }
+                } else {
+                    panel.launch(&id, can_create);
+                }
             });
             column.append(&launch);
 
@@ -1213,183 +905,6 @@ impl Panel {
         Some(column)
     }
 
-    /// Contents for the hover preview: one tile per window, with its icon,
-    /// title and close button above the thumbnail. Deliberately not the right-click menu, so resting the
-    /// pointer on a task never looks like a context menu appeared. The card is
-    /// built offscreen and thrown away when it closes.
-    fn task_preview(
-        self: &Rc<Self>,
-        card: &gtk::Popover,
-        group: &Group,
-        grace: &Rc<std::cell::Cell<Option<glib::SourceId>>>,
-    ) -> Option<PreviewCard> {
-        if group.windows.is_empty() {
-            return None;
-        }
-        let column = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        column.add_css_class("uflinux-task-preview");
-        let cards = gtk::Box::new(gtk::Orientation::Horizontal, PREVIEW_TILE_SPACING);
-        let available_width = self
-            .surfaces
-            .borrow()
-            .iter()
-            .find(|s| s.buttons.values().any(|b| b.preview == *card))
-            .map(|s| (s.monitor.geometry().width() - 32).clamp(160, 1100))
-            .unwrap_or(800);
-        let scroll = gtk::ScrolledWindow::builder()
-            .child(&cards)
-            .hscrollbar_policy(gtk::PolicyType::Automatic)
-            .vscrollbar_policy(gtk::PolicyType::Never)
-            .propagate_natural_height(true)
-            .min_content_width(available_width.min(PREVIEW_TILE_WIDTH))
-            .max_content_width(available_width)
-            .propagate_natural_width(true)
-            .build();
-        column.append(&scroll);
-        // Only the tiles the card can show without scrolling are captured up
-        // front; asking for more would spend Wayland round trips on thumbnails
-        // nobody has scrolled to yet. The card has no allocation while it is
-        // offscreen, so the count comes from the width it was built for.
-        let prefetch = (available_width / (PREVIEW_TILE_WIDTH + PREVIEW_TILE_SPACING))
-            .clamp(1, group.windows.len() as i32) as usize;
-        let mut tiles = Vec::with_capacity(group.windows.len());
-        let previews_enabled = self.previews_enabled.get();
-        for window in &group.windows {
-            let window_id = window.id;
-            let row = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-            let icon = gtk::Image::new();
-            icon.set_pixel_size(16);
-            if let Ok(gicon) = gio::Icon::for_string(&group.icon) {
-                icon.set_from_gicon(&gicon);
-            } else {
-                icon.set_icon_name(Some("application-x-executable"));
-            }
-            row.append(&icon);
-            let activate = gtk::Button::with_label(if window.title.is_empty() {
-                &group.name
-            } else {
-                &window.title
-            });
-            if let Some(label) = activate.child().and_downcast::<gtk::Label>() {
-                label.set_xalign(0.0);
-                label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-                label.set_max_width_chars(28);
-            }
-            activate.set_hexpand(true);
-            activate.set_halign(gtk::Align::Fill);
-            activate.set_tooltip_text(Some(&window.title));
-            activate.add_css_class("flat");
-            activate.add_css_class("uflinux-task-row");
-            let weak = Rc::downgrade(self);
-            let popup = card.clone();
-            activate.connect_clicked(move |_| {
-                popup.popdown();
-                if let Some(panel) = weak.upgrade() {
-                    if let Some(tracker) = panel.tracker.borrow_mut().as_mut() {
-                        let _ = tracker.send(Command::Activate(window_id));
-                    }
-                }
-            });
-            let tile = gtk::Box::new(gtk::Orientation::Vertical, 4);
-            tile.set_width_request(PREVIEW_TILE_WIDTH);
-            tile.append(&row);
-            let picture = gtk::Picture::new();
-            picture.set_size_request(256, 144);
-            picture.set_content_fit(gtk::ContentFit::Contain);
-            picture.set_can_shrink(true);
-            // Hidden until a thumbnail has actually been painted into it. A
-            // tile that cannot show an image shows the app icon instead, and
-            // the state of this node is also how a test can tell that a card
-            // appeared with its picture already in it.
-            picture.set_visible(false);
-            picture.update_property(&[gtk::accessible::Property::Label(&format!(
-                "Preview of {}",
-                window.title
-            ))]);
-            if previews_enabled {
-                let fallback = gtk::Image::new();
-                fallback.set_pixel_size(48);
-                if let Ok(icon) = gio::Icon::for_string(&group.icon) {
-                    fallback.set_from_gicon(&icon);
-                } else {
-                    fallback.set_icon_name(Some("application-x-executable"));
-                }
-                let stack = gtk::Stack::new();
-                stack.add_named(&fallback, Some("fallback"));
-                stack.add_named(&picture, Some("image"));
-                stack.set_visible_child_name("fallback");
-                let weak_stack = stack.downgrade();
-                picture.connect_paintable_notify(move |picture| {
-                    if let Some(stack) = weak_stack.upgrade() {
-                        let has_image = picture.paintable().is_some();
-                        picture.set_visible(has_image);
-                        stack.set_visible_child_name(if has_image { "image" } else { "fallback" });
-                    }
-                });
-                let image_button = gtk::Button::builder().child(&stack).build();
-                image_button.add_css_class("uflinux-preview-image");
-                image_button.set_overflow(gtk::Overflow::Hidden);
-                let target = activate.clone();
-                image_button.connect_clicked(move |_| target.emit_clicked());
-                tile.append(&image_button);
-            }
-            row.append(&activate);
-            let close = gtk::Button::from_icon_name("window-close-symbolic");
-            close.set_tooltip_text(Some("Close window"));
-            close.add_css_class("flat");
-            let weak = Rc::downgrade(self);
-            let popup = card.clone();
-            close.connect_clicked(move |_| {
-                popup.popdown();
-                if let Some(panel) = weak.upgrade() {
-                    if let Some(tracker) = panel.tracker.borrow_mut().as_mut() {
-                        let _ = tracker.send(Command::Close(window_id));
-                    }
-                }
-            });
-            row.append(&close);
-            cards.append(&tile);
-            tiles.push(PreviewTile {
-                window: window.clone(),
-                picture: picture.downgrade(),
-                title: activate.downgrade(),
-            });
-        }
-        if previews_enabled {
-            // A card that was shown trims what it left behind in the cache. A
-            // card that was abandoned never mapped at all and is torn down by
-            // the handle that owns it.
-            let weak = Rc::downgrade(self);
-            column.connect_unmap(move |_| {
-                if let Some(panel) = weak.upgrade() {
-                    panel
-                        .thumbnail_cache
-                        .borrow_mut()
-                        .retain(|_, (at, _)| at.elapsed().as_secs() < 30);
-                }
-            });
-        }
-        // The pointer has to be able to cross from the task button into the
-        // card, so the card gets its own copy of the leave countdown.
-        let motion = gtk::EventControllerMotion::new();
-        let grace_enter = grace.clone();
-        motion.connect_enter(move |_, _, _| {
-            if let Some(id) = grace_enter.take() {
-                id.remove();
-            }
-        });
-        let card_leave = card.clone();
-        let grace_leave = grace.clone();
-        motion.connect_leave(move |_| arm_preview_grace(&grace_leave, &card_leave));
-        column.add_controller(motion);
-        Some(PreviewCard {
-            content: column,
-            scroll,
-            tiles,
-            prefetch,
-        })
-    }
-
     fn sync(self: &Rc<Self>, monitors: &gio::ListModel) {
         let current: Vec<_> = (0..monitors.n_items())
             .filter_map(|i| monitors.item(i)?.downcast::<gtk::gdk::Monitor>().ok())
@@ -1407,6 +922,7 @@ impl Panel {
                     item.popover.unparent();
                 }
                 surface.overflow_popover.unparent();
+                surface.preview.close();
                 surface.window.close();
             }
             keep
@@ -1426,7 +942,7 @@ impl Panel {
         let app = self.app.upgrade()?;
         let window = gtk::ApplicationWindow::builder()
             .application(&app.application)
-            .title("UFLinux panel")
+            .title("UFlinux panel")
             .decorated(false)
             .build();
         if gtk4_layer_shell::is_supported() {
@@ -1487,6 +1003,7 @@ impl Panel {
         root.append(&start);
         let tasks = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         root.append(&tasks);
+        let preview = Preview::new(self, &tasks, monitor);
         let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         spacer.set_hexpand(true);
         root.append(&spacer);
@@ -1561,6 +1078,7 @@ impl Panel {
         scroll.set_max_content_width(overflow_columns * TRAY_CELL);
         for (index, name, fallback) in [
             (0, "network", "network-offline-symbolic"),
+            (3, "bluetooth", "bluetooth-disabled-symbolic"),
             (1, "sound", "audio-volume-muted-symbolic"),
             (2, "power", "thunderbolt-symbolic"),
         ] {
@@ -1570,6 +1088,22 @@ impl Panel {
             app.quick
                 .bind_for(settings_ui::app::Surface::Full, &button, move |snapshot| {
                     if let Some(button) = target.upgrade() {
+                        if name == "bluetooth" {
+                            let bt = &snapshot.bluetooth;
+                            button.set_visible(bt.available);
+                            let count = bt.devices.iter().filter(|d| d.connected).count();
+                            let (icon, label) = if !bt.powered {
+                                ("bluetooth-disabled-symbolic", "Bluetooth off".to_owned())
+                            } else if count == 0 {
+                                ("bluetooth-active-symbolic", "Bluetooth on".to_owned())
+                            } else {
+                                ("bluetooth-active-symbolic", format!("Bluetooth · {count} connected"))
+                            };
+                            button.set_icon_name(icon);
+                            button.set_tooltip_text(Some(&label));
+                            button.update_property(&[gtk::accessible::Property::Label(&label)]);
+                            return;
+                        }
                         let values = settings_core::panel::status(snapshot);
                         button.set_icon_name(&values[index].0);
                         button.set_tooltip_text(Some(&values[index].1));
@@ -1724,314 +1258,11 @@ impl Panel {
             monitor: monitor.clone(),
             window,
             tasks,
+            preview,
             buttons: HashMap::new(),
             clock,
             clock_label,
             clock_time,
         })
     }
-
-    /// Builds a preview card offscreen and starts capturing the thumbnails it
-    /// can show without scrolling, so that revealing it later hands over a
-    /// finished card instead of assembling one under the pointer. The returned
-    /// handle owns the card until it is shown or given up on.
-    fn prefetch_preview(
-        self: &Rc<Self>,
-        card: &gtk::Popover,
-        group: &Group,
-        grace: &Rc<std::cell::Cell<Option<glib::SourceId>>>,
-        output: &str,
-        hovered_at: std::time::Instant,
-    ) -> Option<Preview> {
-        let built = self.task_preview(card, group, grace)?;
-        let reveal = PreviewReveal {
-            card: card.clone(),
-            content: built.content.clone(),
-            shown: Rc::new(std::cell::Cell::new(false)),
-            output: output.to_owned(),
-        };
-        let cancelled = Rc::new(std::cell::Cell::new(false));
-        let request = Rc::new(std::cell::RefCell::new(None));
-        if !self.previews_enabled.get() {
-            // Without thumbnails there is nothing to wait for, so the card of
-            // app icons appears straight away and no loop is started for it.
-            reveal.reveal(self.app.upgrade().as_deref());
-            return Some(Preview {
-                reveal,
-                cancelled,
-                request,
-            });
-        }
-        // A frame captured for this window moments ago is already a finished
-        // tile, so re-hovering an app reveals as soon as the dwell is up.
-        {
-            let cache = self.thumbnail_cache.borrow();
-            for tile in built.tiles.iter().take(built.prefetch) {
-                let Some(picture) = tile.picture.upgrade() else {
-                    continue;
-                };
-                if let Some((_, image)) = cache.get(&tile.window.id)
-                    && image.app_id == tile.window.app_id
-                    && image.title == tile.window.title
-                {
-                    paint_thumbnail(&picture, image);
-                }
-            }
-        }
-        // Thumbnails of the windows that fit next to each other are what a user
-        // sees first; the rest stream in after the card is up and scrolled to.
-        let mut targets: Vec<uflinux_desktop::taskbar::Window> = built
-            .tiles
-            .iter()
-            .take(built.prefetch)
-            .map(|tile| tile.window.clone())
-            .collect();
-        targets.sort_by_key(|window| window.id);
-        targets.dedup();
-        let (worker, receiver) = crate::thumbnails::start(targets.clone());
-        request.replace(Some(worker));
-        let receiver = Some(receiver);
-        let scroll: glib::WeakRef<gtk::ScrolledWindow> = glib::WeakRef::new();
-        scroll.set(Some(&built.scroll));
-        // Both countdowns are measured from the hover, not from the moment the
-        // card was built, so the dwell a card waits for is the dwell the user
-        // actually gave the task.
-        let state = Rc::new(PreviewLoop {
-            reveal: reveal.clone(),
-            cancelled: cancelled.clone(),
-            request: request.clone(),
-            receiver: RefCell::new(receiver),
-            scroll,
-            tiles: RefCell::new(built.tiles),
-            prefetch: built.prefetch,
-            reveal_after: std::time::Duration::from_millis(TASK_PREVIEW_DELAY_MS),
-            deadline: hovered_at + std::time::Duration::from_millis(TASK_PREVIEW_REVEAL_TIMEOUT_MS),
-            started: hovered_at,
-            active: RefCell::new(
-                targets
-                    .iter()
-                    .map(|window| (window.id, window.app_id.clone(), window.title.clone()))
-                    .collect(),
-            ),
-            hidden: std::cell::Cell::new(0),
-            source: std::cell::Cell::new(None),
-        });
-        let weak = Rc::downgrade(self);
-        let source = {
-            let state = state.clone();
-            glib::timeout_add_local(
-                std::time::Duration::from_millis(TASK_PREVIEW_TICK_MS),
-                move || preview_tick(weak.clone(), state.clone()),
-            )
-        };
-        state.source.set(Some(source));
-        Some(Preview {
-            reveal,
-            cancelled,
-            request,
-        })
-    }
-}
-
-/// Repaints one preview card and decides whether it is finished enough to
-/// appear. The returned delay is when to look again; `None` ends the card.
-fn preview_tick(panel: Weak<Panel>, state: Rc<PreviewLoop>) -> glib::ControlFlow {
-    let Some(next) = preview_paint(&panel, &state) else {
-        state.source.take();
-        return glib::ControlFlow::Break;
-    };
-    // Re-armed every tick because a card that is still being prepared looks for
-    // a finished thumbnail far more often than one already on screen looks for
-    // a refresh, and a timer cannot change its own interval.
-    let id = {
-        let next_state = state.clone();
-        glib::timeout_add_local(next, move || {
-            preview_tick(panel.clone(), next_state.clone())
-        })
-    };
-    state.source.set(Some(id));
-    glib::ControlFlow::Break
-}
-
-/// True when the tile a picture belongs to is inside the card's viewport, so
-/// that a card with six windows only captures the two the user can see.
-fn tile_in_viewport(state: &PreviewLoop, picture: &gtk::Picture) -> bool {
-    let Some(scroll) = state.scroll.upgrade() else {
-        return false;
-    };
-    let Some(stack) = picture.parent().and_downcast::<gtk::Stack>() else {
-        return false;
-    };
-    if !stack.is_ancestor(&scroll) {
-        return false;
-    }
-    let Some(bounds) = stack.compute_bounds(&scroll) else {
-        return false;
-    };
-    bounds.x() < scroll.width() as f32 && bounds.x() + bounds.width() > 0.0
-}
-
-fn preview_paint(panel: &Weak<Panel>, state: &Rc<PreviewLoop>) -> Option<std::time::Duration> {
-    if state.cancelled.get() {
-        return None;
-    }
-    let panel = panel.upgrade()?;
-    let shown = state.reveal.shown.get();
-    if shown && !state.reveal.content.is_mapped() {
-        // The card was closed, or the panel it belongs to is hidden, so there
-        // is nothing left to paint into. A tick or two of grace covers a card
-        // that is briefly unmapped while another popup takes over.
-        state.hidden.set(state.hidden.get() + 1);
-        if state.hidden.get() >= 4 {
-            return None;
-        }
-    } else {
-        state.hidden.set(0);
-    }
-    if !panel.previews_enabled.get() {
-        return None;
-    }
-    let groups = panel.taskbar.borrow().groups();
-    let live: Vec<&uflinux_desktop::taskbar::Window> = groups
-        .iter()
-        .flat_map(|group| group.windows.iter())
-        .collect();
-    // Frames the worker finished since the last look go straight into the cache,
-    // which is what keeps a re-hover, a scroll and a second tile in the card
-    // from asking the compositor for the same picture twice.
-    let mut incoming = Vec::new();
-    if let Some(receiver) = state.receiver.borrow().as_ref() {
-        while let Ok(image) = receiver.try_recv() {
-            incoming.push(image);
-        }
-    }
-    if !incoming.is_empty() {
-        let mut cache = panel.thumbnail_cache.borrow_mut();
-        for image in incoming {
-            cache.insert(image.id, (std::time::Instant::now(), image));
-        }
-        while cache.len() > 64 {
-            let oldest = cache
-                .iter()
-                .min_by_key(|(_, (at, _))| *at)
-                .map(|(id, _)| *id);
-            let Some(id) = oldest else {
-                break;
-            };
-            cache.remove(&id);
-        }
-    }
-    let mut wanted = Vec::new();
-    {
-        let mut tiles = state.tiles.borrow_mut();
-        for (index, tile) in tiles.iter_mut().enumerate() {
-            let Some(window) = live.iter().find(|item| item.id == tile.window.id) else {
-                // The window ended. A card already on screen closes; one still
-                // being prepared is simply thrown away.
-                state.reveal.card.popdown();
-                state.stop();
-                return None;
-            };
-            if window.title != tile.window.title || window.app_id != tile.window.app_id {
-                let name = groups
-                    .iter()
-                    .find(|group| group.windows.iter().any(|item| item.id == window.id))
-                    .map(|group| group.name.as_str())
-                    .unwrap_or_default();
-                tile.window = (*window).clone();
-                let title = if window.title.is_empty() {
-                    name
-                } else {
-                    &window.title
-                };
-                if let Some(button) = tile.title.upgrade() {
-                    if let Some(label) = button.child().and_downcast::<gtk::Label>() {
-                        label.set_label(title);
-                    }
-                    button.set_tooltip_text(Some(&window.title));
-                }
-                if let Some(picture) = tile.picture.upgrade() {
-                    picture.update_property(&[gtk::accessible::Property::Label(&format!(
-                        "Preview of {}",
-                        window.title
-                    ))]);
-                }
-            }
-            let Some(picture) = tile.picture.upgrade() else {
-                // Previews are switched off, so the tile has no picture and a
-                // card made of icons has nothing to wait for.
-                continue;
-            };
-            if shown && !tile_in_viewport(state, &picture) {
-                if picture.paintable().is_some() {
-                    // Scrolled out of sight: hand the frame back.
-                    picture.set_paintable(None::<&gtk::gdk::Texture>);
-                }
-                continue;
-            }
-            if !shown && index >= state.prefetch {
-                continue;
-            }
-            wanted.push((*window).clone());
-            if picture.paintable().is_some() {
-                // A frame the user can look at is worth keeping past a trim.
-                if let Some(entry) = panel.thumbnail_cache.borrow_mut().get_mut(&window.id) {
-                    entry.0 = std::time::Instant::now();
-                }
-                continue;
-            }
-            let cache = panel.thumbnail_cache.borrow();
-            if let Some((at, image)) = cache.get(&window.id)
-                && at.elapsed() < std::time::Duration::from_secs(30)
-                && image.app_id == window.app_id
-                && image.title == window.title
-            {
-                paint_thumbnail(&picture, image);
-            }
-        }
-    }
-    wanted.sort_by_key(|window| window.id);
-    wanted.dedup();
-    let ids: Vec<_> = wanted
-        .iter()
-        .map(|window| (window.id, window.app_id.clone(), window.title.clone()))
-        .collect();
-    if ids != *state.active.borrow() && !state.cancelled.get() {
-        state.active.replace(ids);
-        let (request, receiver) = crate::thumbnails::start(wanted);
-        // Replacing the request stops the previous worker, which is what keeps
-        // a scrolled card from paying for tiles nobody can see.
-        *state.request.borrow_mut() = Some(request);
-        *state.receiver.borrow_mut() = Some(receiver);
-    }
-    if !state.reveal.shown.get() {
-        let elapsed = state.started.elapsed();
-        let waiting = state.request.borrow().is_some();
-        let painted = state
-            .tiles
-            .borrow()
-            .iter()
-            .take(state.prefetch)
-            .any(|tile| {
-                tile.picture
-                    .upgrade()
-                    .is_some_and(|picture| picture.paintable().is_some())
-            });
-        if (elapsed >= state.reveal_after && (!waiting || painted))
-            || std::time::Instant::now() >= state.deadline
-        {
-            state.reveal.reveal(panel.app.upgrade().as_deref());
-        }
-    }
-    if state.reveal.shown.get() {
-        return Some(std::time::Duration::from_millis(100));
-    }
-    let until_deadline = state
-        .deadline
-        .saturating_duration_since(std::time::Instant::now())
-        .max(std::time::Duration::from_millis(1));
-    Some(
-        std::time::Duration::from_millis(TASK_PREVIEW_TICK_MS)
-            .min(until_deadline.max(std::time::Duration::from_millis(1))),
-    )
 }

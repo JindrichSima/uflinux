@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Whole-session idle memory and wakeup baseline; root, inside the installed VM.
+"""Whole-session idle memory and context-switch baseline; root, inside the installed VM.
 
 Every earlier figure in this repository comes from a fixture that excludes the
 compositor and replaces the system services with mocks. This collector draws no
 such line: it accounts for every process that has an executable, splits the
 result between the graphical session and the rest of the system, and reports what
 the kernel and the filesystem together cost as the difference between installed
-and available memory. Context-switch deltas are the wakeup detector, so a stray
-periodic timer shows up as a number without needing ftrace or a profiling kernel.
+and available memory. Context switches include worker threads. Measuring scheduler
+wakeups separately requires a trace.
 
 Emits one `UFLINUX_SESSION_METRICS:{json}` line in the report file, the same shape
 the installed Settings harness uses, so the host can scrape it off the console.
@@ -125,6 +125,16 @@ def account(pid):
             entry['involuntary'] = int(value)
         elif name == 'Threads':
             entry['threads'] = int(value)
+    # /proc/PID/status covers only the leader. Compare surviving TIDs
+    # individually so worker exits cannot subtract switches from other threads.
+    entry['tasks'] = {}
+    for task in Path(f'/proc/{pid}/task').glob('[0-9]*'):
+        try:
+            values = dict(line.split(':', 1) for line in (task / 'status').read_text().splitlines() if ':' in line)
+            entry['tasks'][task.name] = (int(values['voluntary_ctxt_switches']),
+                                         int(values['nonvoluntary_ctxt_switches']))
+        except (KeyError, OSError, ValueError):
+            continue
     for line in rollup.splitlines():
         name, _, value = line.partition(':')
         if name in ROLLUP:
@@ -172,9 +182,33 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def display_configuration():
+    # Probe after the second snapshot so Settings activation cannot affect idle.
+    for path in Path('/proc').glob('[0-9]*/comm'):
+        try:
+            if path.read_text().strip() != 'uflinux-desktop':
+                continue
+            env = dict(item.split('=', 1) for item in (path.parent / 'environ').read_text().split('\0')
+                       if '=' in item)
+            if 'WAYLAND_DISPLAY' not in env:
+                continue
+            owner = path.stat()
+        except (OSError, UnicodeError):
+            continue
+        raw = subprocess.check_output(['/usr/bin/uflinux-settingsctl', 'status'], env=env,
+                                      user=owner.st_uid, group=owner.st_gid, extra_groups=[],
+                                      text=True, timeout=30)
+        state = json.loads(raw)['displays']
+        outputs = sorted((o['name'], o['scale'], o['transform'], o['current'])
+                         for o in state['outputs'] if o['enabled'])
+        if outputs:
+            return {'renderer': state['renderer'], 'outputs': outputs}
+    raise RuntimeError('No active UFLinux display configuration')
+
+
 def environment():
     """The inputs a set of sessions has to agree on before their figures compare."""
-    packages = subprocess.run(['apk', 'info'], text=True, stdout=subprocess.PIPE, check=True)
+    packages = subprocess.run(['apk', 'info', '-v'], text=True, stdout=subprocess.PIPE, check=True)
     runlevels = sorted(str(path.relative_to('/etc/runlevels'))
                        for path in Path('/etc/runlevels').glob('*/*'))
     modes = sorted(f'{path.parent.name}={mode}'
@@ -183,8 +217,14 @@ def environment():
                    for mode in (path.read_text(errors='replace').split('\n', 1)[0],) if mode)
     artwork = sorted(f'{path.name}:{path.stat().st_size}'
                      for path in Path('/usr/share/backgrounds/uflinux').glob('*'))
-    return {'kernel': os.uname().release, 'machine': os.uname().machine,
-            'cmdline': Path('/proc/cmdline').read_text().strip(),
+    swaps = [row.split() for row in Path('/proc/swaps').read_text().splitlines()[1:]]
+    return {'display': display_configuration(),
+            'package_versions': sorted(p for p in packages.stdout.split()
+                                       if p.startswith(('uflinux-', 'labwc-', 'mesa-', 'gtk4.0-'))),
+            'swap_config': [[s[0], s[2], s[4]] for s in swaps],
+            'kernel': os.uname().release, 'machine': os.uname().machine,
+            'cmdline': re.sub(r'\broot=(PART)?UUID=[a-fA-F0-9-]+', r'root=\1UUID=<disk>',
+                              Path('/proc/cmdline').read_text().strip()),
             'packages_sha256': digest('\n'.join(sorted(packages.stdout.split()))),
             'runlevels_sha256': digest('\n'.join(runlevels)),
             'outputs_sha256': digest('\n'.join(modes)),
@@ -220,8 +260,11 @@ def summarize(first, second, seconds):
         group['instances'] += 1
         for field in FIELDS + ('threads', 'file_descriptors'):
             group[field] += now[field]
-        for field in ('voluntary', 'involuntary', 'ticks'):
-            group[field] += now[field] - before[field]
+        group['ticks'] += max(0, now['ticks'] - before['ticks'])
+        for tid, pair in now['tasks'].items():
+            old = before.get('tasks', {}).get(tid, pair)
+            for field, a, b in zip(('voluntary', 'involuntary'), pair, old):
+                group[field] += max(0, a - b)
     rows = []
     for group in groups.values():
         row = dict(group)
@@ -253,7 +296,7 @@ def main():
     cost = memory['MemTotal'] - memory['MemAvailable']
     owned = sum(row['pss_anon_bytes'] + row['pss_shmem_bytes'] for row in processes)
     result = {
-        'accounting_version': 1,
+        'accounting_version': 2,
         'scope': 'whole installed session at the 512 MiB reference size, idle with no input',
         'environment': environment(),
         'idle_seconds': round(elapsed, 3),
@@ -272,9 +315,13 @@ def main():
         # What no process owns: kernel text and data, slab, page tables, and files in
         # tmpfs that nothing has mapped. The whole-system cost, minus double counting.
         'unattributed_bytes': max(0, cost - owned),
-        'wakes_per_second': round(sum(row['voluntary_switches_per_second']
+        'switches_per_second': round(sum(row['voluntary_switches_per_second']
                                       + row['involuntary_switches_per_second']
                                       for row in processes), 3),
+        'swap': [{'device': s[0], 'used_kib': int(s[3]), 'priority': int(s[4])}
+                 for s in (row.split() for row in Path('/proc/swaps').read_text().splitlines()[1:])],
+        'zram_memory_bytes': {p.parent.name: int(p.read_text().split()[2])
+                              for p in Path('/sys/block').glob('zram*/mm_stat')},
         'pressure_stalled_ms': difference(first['pressure'], second['pressure']),
         'counters': difference(first['counters'], second['counters']),
         'pending_timers': second['timers'],
@@ -288,15 +335,15 @@ def main():
                         'Measured after the desktop settled, not during login or first paint',
                         'Stall figures stay absent until the kernel sets CONFIG_PSI',
                         'Pending timers are absent where the kernel lists no timer entries, so a '
-                        'stray periodic timer can then show only in the wake rate']}
+                        'stray periodic timer can then show only in the context switch rate']}
     # The marker lives in the file rather than only on the console, the way the
     # installed Settings harness does it: one long line through the serial console
     # is the easiest thing to lose.
     Path(args.report).write_text('UFLINUX_SESSION_METRICS:' + json.dumps(result, separators=(',', ':')) + '\n')
-    print('session idle: %d MiB of %d MiB installed, %d MiB in %d processes, %.2f wake/s'
+    print('session idle: %d MiB of %d MiB installed, %d MiB in %d processes, %.2f switches/s'
           % (cost // 1048576, memory['MemTotal'] // 1048576,
              result['process_pss_total_bytes'] // 1048576, result['process_count'],
-             result['wakes_per_second']))
+             result['switches_per_second']))
     return 0
 
 

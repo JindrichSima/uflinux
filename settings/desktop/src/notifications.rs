@@ -94,6 +94,7 @@ impl Drop for Registration {
 pub struct Center {
     application: gtk::Application,
     model: RefCell<Model>,
+    pub settings: RefCell<Option<std::rc::Weak<uflinux_settings_daemon::Session>>>,
     preferences: RefCell<Preferences>,
     registration: RefCell<Option<Registration>>,
     window: RefCell<Option<gtk::ApplicationWindow>>,
@@ -113,6 +114,7 @@ impl Center {
         let center = Rc::new(Self {
             application: application.clone(),
             model: RefCell::new(Model::new()),
+            settings: RefCell::new(None),
             preferences: RefCell::new(settings_core::files::read_json(&config_path())),
             registration: RefCell::new(None),
             window: RefCell::new(None),
@@ -152,8 +154,8 @@ impl Center {
                     )),
                     "GetServerInformation" => invocation.return_value(Some(
                         &(
-                            "UFLinux Desktop",
-                            "UFLinux",
+                            "UFlinux Desktop",
+                            "UFlinux",
                             env!("CARGO_PKG_VERSION"),
                             "1.3",
                         )
@@ -191,6 +193,20 @@ impl Center {
         Ok(())
     }
 
+    pub fn report(self: &Rc<Self>, title: &str, body: &str) {
+        let args = (
+            "UFlinux Desktop",
+            0u32,
+            "dialog-error-symbolic",
+            title,
+            body,
+            Vec::<String>::new(),
+            HashMap::<String, glib::Variant>::new(),
+            6000i32,
+        );
+        self.notify("", &args.to_variant());
+    }
+
     fn notify(self: &Rc<Self>, sender: &str, parameters: &glib::Variant) -> Option<u32> {
         if parameters.size() > 256 * 1024 {
             return None;
@@ -226,6 +242,13 @@ impl Center {
         let app = bounded(&app, 256);
         let app_key = bounded(string_hint("desktop-entry").unwrap_or(&app), 256);
         let prefs = self.preferences.borrow();
+        if !prefs.do_not_disturb && !prefs.muted_banners.contains(&app_key)
+            && !hint("transient") && !hint("suppress-sound") && !hint("x-uflinux-private")
+            && !app_key.is_empty()
+            && let Some(settings) = self.settings.borrow().as_ref().and_then(std::rc::Weak::upgrade)
+        {
+            settings.forward_bluetooth(&app_key, &app, &title, &body);
+        }
         let has_center = self.history.borrow().is_some();
         let banner = !has_center
             && !prefs.muted_banners.contains(&app_key)

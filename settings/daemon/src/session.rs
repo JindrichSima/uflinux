@@ -44,12 +44,15 @@ struct App {
     reverting: Cell<bool>,
     applying: Cell<bool>,
     publishing: Cell<bool>,
+    last_signal: RefCell<String>,
+    refreshing: RefCell<std::collections::HashSet<String>>,
     restored: Cell<bool>,
     brightness_pending: Cell<bool>,
     ddc_pending: Cell<bool>,
     ddc_busy: Cell<bool>,
     ddc_dirty: Cell<bool>,
     /// A compositor reload is already queued behind the coalescing delay.
+    theme_sync: Cell<bool>,
     reconfigure_pending: Cell<bool>,
     /// Reloads requested while a reload was queued or in flight.
     reconfigure_dirty: Cell<bool>,
@@ -74,10 +77,17 @@ pub struct Session {
     registration: Option<gio::RegistrationId>,
     _power_monitors: Vec<gio::FileMonitor>,
     _devices: Option<devices::Monitor>,
+    _theme: Option<gio::Settings>,
     _subscriptions: [gio::SignalSubscription; 2],
 }
 
 impl Session {
+    pub fn forward_bluetooth(&self, key: &str, app: &str, title: &str, body: &str) {
+        if let Some(client) = self.app.bluetooth.borrow().as_ref() {
+            client.forward(key, app, title, body);
+        }
+    }
+
     pub async fn start(
         connection: gio::DBusConnection,
         local_change: Option<Change>,
@@ -92,7 +102,8 @@ impl Session {
         let system = gio::bus_get_future(gio::BusType::System)
             .await
             .map_err(|e| e.to_string())?;
-        let appearance = files::read_json(&files::config_dir().join("appearance.json"));
+        let theme = settings_core::theme::settings();
+        let appearance = settings_core::theme::load_appearance(theme.as_ref());
         let screen_capture: ScreenCapture =
             files::read_json(&files::config_dir().join("screen-capture.json"));
         let screen_capture = capture::validate(&screen_capture)
@@ -108,6 +119,7 @@ impl Session {
             view: RefCell::new(Snapshot {
                 appearance,
                 screen_capture,
+                idle: files::read_json(&files::config_dir().join("idle.json")),
                 ..Snapshot::default()
             }),
             network: RefCell::new(None),
@@ -121,11 +133,14 @@ impl Session {
             reverting: Cell::new(false),
             applying: Cell::new(false),
             publishing: Cell::new(false),
+            last_signal: RefCell::default(),
+            refreshing: RefCell::default(),
             restored: Cell::new(false),
             brightness_pending: Cell::new(false),
             ddc_pending: Cell::new(false),
             ddc_busy: Cell::new(false),
             ddc_dirty: Cell::new(false),
+            theme_sync: Cell::new(false),
             reconfigure_pending: Cell::new(false),
             reconfigure_dirty: Cell::new(false),
             clock_pending: Cell::new(false),
@@ -253,9 +268,10 @@ impl Session {
                 );
                 let weak = Rc::downgrade(&app);
                 let bluetooth_client = bluetooth::Client::new(
-                    &app.system,
+                    &app.system, &app.bus,
                     Rc::new(move |bluetooth| {
                         if let Some(app) = weak.upgrade() {
+                            if app.view.borrow().bluetooth == bluetooth { return; }
                             app.view.borrow_mut().bluetooth = bluetooth;
                             app.publish();
                         }
@@ -363,6 +379,19 @@ impl Session {
             }
         });
         let mut power_monitors = Vec::new();
+        if let Ok(monitor) = gio::File::for_path(glib::user_runtime_dir().join("uflinux-locked"))
+            .monitor_file(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE)
+        {
+            let weak = Rc::downgrade(&app);
+            monitor.connect_changed(move |_, _, _, event| {
+                if event == gio::FileMonitorEvent::Created
+                    && let Some(app) = weak.upgrade()
+                    && let Some(bt) = app.bluetooth.borrow().as_ref() {
+                    bt.lock();
+                }
+            });
+            power_monitors.push(monitor);
+        }
         for path in ["/run/tlp", "/etc/uflinux"] {
             if let Ok(monitor) = gio::File::for_path(path)
                 .monitor_directory(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE)
@@ -371,8 +400,12 @@ impl Session {
                 // boot.conf, whose change means the next boot differs from this one.
                 let boot = path == "/etc/uflinux";
                 let weak = Rc::downgrade(&app);
-                monitor.connect_changed(move |_, _, _, _| {
+                monitor.connect_changed(move |_, file, other, _| {
                     if let Some(app) = weak.upgrade() {
+                        if [Some(file), other].into_iter().flatten().any(|f| f.basename().as_deref()==Some(Path::new("bluetooth-enabled"))) {
+                            if let Some(bt) = app.bluetooth.borrow().as_ref() { bt.refresh(); }
+                            return;
+                        }
                         app.refresh_power();
                         if boot {
                             app.refresh_boot();
@@ -387,6 +420,9 @@ impl Session {
             if let Some(app) = weak.upgrade() {
                 if event.backlight || event.drm {
                     app.queue_brightness(event.drm);
+                }
+                if event.bluetooth && let Some(bt) = app.bluetooth.borrow().as_ref() {
+                    bt.refresh();
                 }
                 if event.power {
                     app.refresh_power();
@@ -410,6 +446,7 @@ impl Session {
                     if let Some(app) = weak.upgrade() {
                         app.queue_brightness(true);
                         app.refresh_power();
+                        if let Some(bt) = app.bluetooth.borrow().as_ref() { bt.refresh(); }
                         let task = app.clone();
                         glib::MainContext::default().spawn_local(async move {
                             let _ = task.restore_displays().await;
@@ -432,6 +469,21 @@ impl Session {
             }
             let _ = initial.set_appearance(appearance, false).await;
         });
+        if let Some(theme) = &theme {
+            let weak = Rc::downgrade(&app);
+            theme.connect_changed(Some(settings_core::theme::KEY), move |settings, _| {
+                if let Some(app) = weak.upgrade() {
+                    app.view.borrow_mut().appearance.color_scheme =
+                        settings_core::theme::effective(Some(settings)).into();
+                    app.sync_theme(Some(settings));
+                    app.publish();
+                }
+            });
+            // Reading the key on this Settings instance enables change notifications.
+            app.view.borrow_mut().appearance.color_scheme =
+                settings_core::theme::effective(Some(theme)).into();
+        }
+        app.sync_theme(theme.as_ref());
         app.refresh_power();
         app.publish();
         Ok(Self {
@@ -439,6 +491,7 @@ impl Session {
             registration: Some(registration),
             _power_monitors: power_monitors,
             _devices: _device_monitor,
+            _theme: theme,
             _subscriptions: [owner_subscription, resume_subscription],
         })
     }
@@ -495,18 +548,20 @@ impl App {
             probed.view.borrow_mut().rdp = state;
             probed.publish();
         });
-        let probed = app.clone();
-        glib::MainContext::default().spawn_local(async move {
-            let state = printing::query(&probed.system).await;
-            probed.view.borrow_mut().printing = state;
-            probed.publish();
-        });
-        let probed = app.clone();
-        glib::MainContext::default().spawn_local(async move {
-            let state = nvidia::query(&probed.system).await;
-            probed.view.borrow_mut().nvidia = state;
-            probed.publish();
-        });
+        for page in ["printing", "nvidia"] {
+            if !app.refreshing.borrow_mut().insert(page.into()) {
+                continue;
+            }
+            let probed = app.clone();
+            glib::MainContext::default().spawn_local(async move {
+                match page {
+                    "printing" => probed.refresh_printing().await,
+                    _ => probed.refresh_nvidia().await,
+                }
+                probed.refreshing.borrow_mut().remove(page);
+                probed.publish();
+            });
+        }
         app.refresh_boot();
     }
 
@@ -604,6 +659,60 @@ impl App {
             });
         });
     }
+    // Serialize the short-lived helper and let the existing compositor
+    // scheduler merge changes with HDR and window preview updates.
+    fn sync_theme(self: &Rc<Self>, interface: Option<&gio::Settings>) {
+        if let Some(settings) = interface
+            && std::env::var_os("GTK_THEME").is_none()
+            && settings
+                .settings_schema()
+                .is_some_and(|schema| schema.has_key("gtk-theme"))
+        {
+            let current = settings.string("gtk-theme");
+            let desired =
+                if settings_core::theme::effective(Some(settings)) == settings_core::theme::LIGHT {
+                    "adw-gtk3"
+                } else {
+                    "adw-gtk3-dark"
+                };
+            if matches!(current.as_str(), "adw-gtk3" | "adw-gtk3-dark")
+                && current != desired
+                && let Err(error) = settings.set_string("gtk-theme", desired)
+            {
+                eprintln!("Could not update GTK theme: {error}");
+            }
+        }
+        if std::env::var_os("LABWC_PID").is_none() || self.theme_sync.replace(true) {
+            return;
+        }
+        let app = self.clone();
+        glib::spawn_future_local(async move {
+            let mut changed = false;
+            loop {
+                let scheme = app.view.borrow().appearance.color_scheme.clone();
+                let arg = scheme.clone();
+                let status = gio::spawn_blocking(move || {
+                    Command::new("/usr/libexec/uflinux-theme-sync")
+                        .arg(arg)
+                        .status()
+                })
+                .await;
+                match status {
+                    Ok(Ok(s)) if s.code() == Some(10) => changed = true,
+                    Ok(Ok(s)) if s.success() => (),
+                    _ => eprintln!("Could not synchronize window decoration colors"),
+                }
+                if app.view.borrow().appearance.color_scheme == scheme {
+                    break;
+                }
+            }
+            app.theme_sync.set(false);
+            if changed {
+                app.schedule_reconfigure();
+            }
+        });
+    }
+
     /// Reloads the compositor once for a burst of requests. The saved file is the
     /// source of truth, so a failed reload is reported but cannot undo a save.
     fn schedule_reconfigure(self: &Rc<Self>) {
@@ -734,10 +843,14 @@ impl App {
         glib::timeout_add_local_once(Duration::from_millis(40), move || {
             this.publishing.set(false);
             let view = this.view.borrow().clone();
+            let raw = serde_json::to_string(&view).unwrap_or_default();
+            if *this.last_signal.borrow() == raw {
+                return;
+            }
+            this.last_signal.replace(raw.clone());
             if let Some(change) = &this.local_change {
                 change(&view);
             }
-            let raw = serde_json::to_string(&view).unwrap_or_default();
             let _ = this.bus.emit_signal(
                 None,
                 SESSION_PATH,
@@ -840,6 +953,42 @@ impl App {
 
     async fn execute(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
         match &action {
+            Action::SetIdle { policy } => {
+                files::save_json(&files::config_dir().join("idle.json"), policy, 0o600)?;
+                self.view.borrow_mut().idle = policy.clone();
+                self.publish();
+            }
+            Action::RefreshPage { page } => {
+                if !self.refreshing.borrow_mut().insert(page.clone()) {
+                    return Ok(serde_json::Value::Null);
+                }
+                match page.as_str() {
+                    "datetime" if !self.clock_pending.replace(true) => {
+                        self.refresh_clock().await;
+                        self.last_clock_read.set(Some(Instant::now()));
+                        self.clock_pending.set(false);
+                    }
+                    "about" => {
+                        if let Ok(about) = gio::spawn_blocking(information).await {
+                            self.view.borrow_mut().about = about;
+                        }
+                    }
+                    "network" => {
+                        let client = self.network.borrow().clone();
+                        if let Some(client) = client {
+                            let _ = client.reload().await;
+                        }
+                    }
+                    "printing" => self.refresh_printing().await,
+                    "nvidia" => self.refresh_nvidia().await,
+                    "displays" => self.queue_brightness(true),
+                    "performance" => self.refresh_boot(),
+                    "power" => self.refresh_power(),
+                    _ => {}
+                }
+                self.refreshing.borrow_mut().remove(page);
+                self.publish();
+            }
             Action::Refresh {} => {
                 self.start_details();
                 self.view.borrow_mut().error = None;
@@ -942,6 +1091,17 @@ impl App {
             }
             Action::BluetoothPower { .. }
             | Action::BluetoothScan {}
+            | Action::BluetoothStopScan {}
+            | Action::BluetoothReply { .. }
+            | Action::BluetoothRename { .. }
+            | Action::BluetoothCancelPair {}
+            | Action::BluetoothRefresh { .. }
+            | Action::BluetoothUnlock { .. }
+            | Action::BluetoothAlerts { .. }
+            | Action::BluetoothControl { .. }
+            | Action::BluetoothSend { .. }
+            | Action::BluetoothTransfer { .. }
+            | Action::BluetoothReceive { .. }
             | Action::BluetoothPair { .. }
             | Action::BluetoothUnpair { .. }
             | Action::BluetoothTrust { .. }
@@ -952,7 +1112,17 @@ impl App {
                     .borrow()
                     .clone()
                     .ok_or("Bluetooth is unavailable")?;
-                bluetooth.execute(&action).await?;
+                if let Action::BluetoothPower { enabled } = action
+                    && !bluetooth::fixture()
+                {
+                    self.system(&SystemAction::Bluetooth { enabled }).await?;
+                    bluetooth.reload().await?;
+                    if enabled {
+                        bluetooth.execute(&action).await?;
+                    }
+                } else {
+                    bluetooth.execute(&action).await?;
+                }
             }
             Action::VpnActivate {}
             | Action::VpnConnect { .. }
@@ -1078,10 +1248,6 @@ impl App {
                 self.publish();
             }
             Action::ScreenCaptureCapabilities {} => {
-                let caps = self.view.borrow().capture_capabilities.clone();
-                if caps.backend_available {
-                    return Ok(serde_json::to_value(caps).map_err(|_| "Invalid capture state")?);
-                }
                 let caps = capture::probe().await;
                 let value = serde_json::to_value(&caps).map_err(|_| "Invalid capture state")?;
                 self.view.borrow_mut().capture_capabilities = caps;
@@ -1505,14 +1671,25 @@ impl App {
             let view = self.view.borrow();
             view.appearance.wallpapers != appearance.wallpapers
                 || view.appearance.color != appearance.color
+                || view.appearance.solid_backgrounds != appearance.solid_backgrounds
         };
         let copy = appearance.clone();
         if !persist || background_changed {
             gio::spawn_blocking(move || {
+                let valid_color = |color: &str| {
+                    color.strip_prefix('#').is_some_and(|digits| {
+                        digits.len() == 6 && digits.bytes().all(|b| b.is_ascii_hexdigit())
+                    })
+                };
                 if copy.wallpapers.len() > 16
-                    || copy.color.len() != 7
-                    || !copy.color.starts_with('#')
-                    || !copy.color[1..].bytes().all(|b| b.is_ascii_hexdigit())
+                    || !valid_color(&copy.color)
+                    || copy.solid_backgrounds.len() > 16
+                    || copy.solid_backgrounds.iter().any(|(output, color)| {
+                        output.is_empty()
+                            || output.len() > 128
+                            || output.contains('\0')
+                            || !valid_color(color)
+                    })
                 {
                     return Err("Invalid background settings".to_string());
                 }
@@ -1556,11 +1733,7 @@ impl App {
             }
         }
         if persist {
-            if let Err(error) = files::save_json(
-                &files::config_dir().join("appearance.json"),
-                &appearance,
-                0o600,
-            ) {
+            if let Err(error) = settings_core::theme::save_appearance(&appearance) {
                 if update_switcher {
                     let _ = restore_xml(&path, &previous);
                     let _ = Command::new("labwc").arg("--reconfigure").status();
@@ -1568,7 +1741,13 @@ impl App {
                 return Err(error);
             }
         }
-        self.view.borrow_mut().appearance = appearance;
+        let mut view = self.view.borrow_mut();
+        let mut appearance = appearance;
+        appearance
+            .color_scheme
+            .clone_from(&view.appearance.color_scheme);
+        view.appearance = appearance;
+        drop(view);
         self.publish();
         Ok(())
     }

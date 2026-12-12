@@ -205,8 +205,8 @@ pub fn show_full_page(_window: &gtk::Window) {}
 pub fn toast(window: &gtk::Window, message: &str) {
     let _ = (window, message);
 }
-/// The user's own dark or light choice. The popups draw plain GTK and follow the
-/// session theme, so the choice belongs to the libadwaita window alone.
+/// The resident desktop applies the scheme to its GTK display before updating
+/// these shared popup widgets.
 pub fn apply_color_scheme(scheme: &str) {
     let _ = scheme;
 }

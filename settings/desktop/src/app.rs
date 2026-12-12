@@ -46,6 +46,25 @@ pub struct App {
     trim_scheduled: Rc<std::cell::Cell<bool>>,
 }
 
+fn apply_shell_theme(scheme: &str) {
+    if let Some(settings) = gtk::Settings::default() {
+        let (name, mode) = if scheme == settings_core::theme::LIGHT {
+            ("adw-gtk3", gtk::InterfaceColorScheme::Light)
+        } else {
+            ("adw-gtk3-dark", gtk::InterfaceColorScheme::Dark)
+        };
+        if matches!(
+            settings.gtk_theme_name().as_deref(),
+            Some("adw-gtk3" | "adw-gtk3-dark")
+        ) && settings.gtk_theme_name().as_deref() != Some(name)
+        {
+            settings.set_gtk_theme_name(Some(name));
+        }
+        if settings.gtk_interface_color_scheme() != mode {
+            settings.set_gtk_interface_color_scheme(mode);
+        }
+    }
+}
 pub fn run() {
     tune_allocator();
     // GDK queries the Settings portal during startup. This process hosts that
@@ -61,6 +80,9 @@ pub fn run() {
     let slot = controller.clone();
     application.connect_startup(move |application| {
         hold.replace(Some(application.hold()));
+        let theme = settings_core::theme::settings();
+        let appearance = settings_core::theme::load_appearance(theme.as_ref());
+        apply_shell_theme(&appearance.color_scheme);
         let css = gtk::CssProvider::new();
         css.load_from_string(&format!(
             "{}\n{}\n{}",
@@ -152,12 +174,15 @@ pub fn run() {
                 return;
             };
             let on_change = weak.clone();
+            let idle = crate::idle::Idle::default();
             let result = uflinux_settings_daemon::Session::start(
                 connection,
                 Some(Box::new(move |state| {
                     if let Some(refresh) = refresh.upgrade() {
                         refresh.network(&state.network);
+                        idle.update(&state.idle, state.power.on_battery);
                     }
+                    apply_shell_theme(&state.appearance.color_scheme);
                     if let Some(quick) = on_change.upgrade() {
                         quick.receive_snapshot(state);
                     }
@@ -169,6 +194,7 @@ pub fn run() {
                     Ok(service) => {
                         let service = Rc::new(service);
                         if let Some(shell) = shell.upgrade() {
+                            shell.notifications.settings.replace(Some(Rc::downgrade(&service)));
                             shell.session_settings.replace(Some(service.clone()));
                         }
                         quick.local_action.replace(Some(Rc::new(move |action| {
@@ -258,7 +284,7 @@ pub fn run() {
                 .and_then(|i| args.get(i + 1))
                 .map(String::as_str)
                 .unwrap_or("");
-            if !["network", "sound", "power"].contains(&panel.as_str()) {
+            if !["network", "bluetooth", "sound", "power"].contains(&panel.as_str()) {
                 return glib::ExitCode::FAILURE;
             }
             app.open_quick(panel, output);
@@ -364,7 +390,7 @@ impl App {
     }
     pub fn open_quick(self: &Rc<Self>, panel: &str, output: &str) {
         self.notifications.set_output(output);
-        if !["network", "sound", "power"].contains(&panel) {
+        if !["network", "bluetooth", "sound", "power"].contains(&panel) {
             return;
         }
         self.prepare_quick(panel);

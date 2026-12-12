@@ -4,9 +4,9 @@
 name="UFLinux bootsplash handoff"
 description="Release the display before greetd starts"
 depend() {
-	after uflinux-splash uflinux-live dbus elogind connman iwd tlp
+	after uflinux-splash uflinux-live dbus elogind
 	before greetd
 }
 start() {
-	/usr/libexec/uflinux-bootsplash stop
+	/usr/libexec/uflinux-bootsplash release
 }

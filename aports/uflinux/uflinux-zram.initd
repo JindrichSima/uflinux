@@ -6,6 +6,7 @@ description="Compressed swap sized from the installed RAM, with a CPU-matched co
 
 # The paths are variables so that the policy can be exercised against a fake
 # /proc and a fake sysfs without a device.
+runtime=/run/uflinux-zram
 conf_file="/etc/conf.d/uflinux-zram"
 meminfo="/proc/meminfo"
 cpuinfo="/proc/cpuinfo"
@@ -16,6 +17,8 @@ zswap_module="/sys/module/zswap/parameters"
 
 # Defaults; /etc/conf.d/uflinux-zram overrides them.
 RAM_SPLIT_MIB=4096
+DISK_SWAP=auto
+USE_ZSWAP=yes
 ZRAM_COMP=""
 ZRAM_DISKSIZE=""
 ZRAM_MEM_LIMIT=""
@@ -30,7 +33,7 @@ depend() {
 	# have to pull it in explicitly. Swapping cannot start before the module
 	# and filesystem services have done their work.
 	need sysfs
-	after modules localmount
+	after modules localmount uflinux-device
 	keyword -vserver -lxc
 }
 
@@ -112,8 +115,18 @@ set_zram_attribute() {
 # allocated. fallocate is used elsewhere because it is instant, and a write is
 # the fallback where it is unsupported.
 create_swapfile() {
+	[ ! -L "$SWAPFILE" ] || return 1
 	if [ -f "$SWAPFILE" ]; then return 0; fi
 	local fstype allocated
+	[ ! -e "$SWAPFILE" ] && [ ! -L "$SWAPFILE" ] || return 1
+	# Keep 15% or 2 GiB free, whichever is larger. Never shrink an override silently.
+	if ! df -Pk "$(dirname "$SWAPFILE")" | awk -v size="$SWAPFILE_MIB" '
+		NR == 2 { reserve = $2 * .15; if (reserve < 2097152) reserve = 2097152
+		          fits = ($4 - size * 1024 >= reserve) }
+		END { exit !fits }'; then
+		ewarn "insufficient space for $SWAPFILE and the system reserve"
+		return 1
+	fi
 	fstype="$(fs_type_of "$(dirname "$SWAPFILE")")"
 	allocated=1
 	ebegin "Creating $SWAPFILE"
@@ -166,7 +179,10 @@ start_zswap() {
 
 start() {
 	load_conf
-	local total device
+	local total device ZRAM_SLOT=""
+	umask 077
+	mkdir -p "$runtime" || return 1
+	[ ! -s "$runtime/device" ] || return 0
 	total="$(memory_mib)"
 	if [ "$total" -le 0 ]; then
 		ewarn "cannot read the installed memory from $meminfo, not configuring swap"
@@ -198,7 +214,7 @@ start() {
 	ZRAM_DEVICE=""
 	for device in "$zram_block"/zram*; do
 		[ -e "$device/initstate" ] || continue
-		[ "$(cat "$device/initstate" 2>/dev/null)" = idle ] || continue
+		[ "$(cat "$device/initstate" 2>/dev/null)" = 0 ] || continue
 		ZRAM_DEVICE="${device##*/}"
 		break
 	done
@@ -213,44 +229,84 @@ start() {
 	# rejection for a choice that was never possible. mem_limit is the opposite
 	# case, an attribute that only exists once the device is sized.
 	set_zram_attribute comp_algorithm "$ZRAM_COMP"
-	set_zram_attribute disksize "$ZRAM_DISKSIZE"
+	if ! printf '%s\n' "$ZRAM_DISKSIZE" > "$zram_block/$ZRAM_DEVICE/disksize"; then
+		if [ -n "$ZRAM_SLOT" ]; then
+			printf '%s\n' "$ZRAM_SLOT" > "${zram_control%/*}/hot_remove" || :
+		fi
+		eend 1 "cannot size $ZRAM_DEVICE"
+		return 1
+	fi
+	printf '%s\n' "$ZRAM_DEVICE" > "$runtime/device"
+	if [ -n "$ZRAM_SLOT" ]; then printf '%s\n' "$ZRAM_SLOT" > "$runtime/slot"; fi
 	set_zram_attribute mem_limit "$ZRAM_MEM_LIMIT"
 	# A zram device is an empty block device until something writes a swap header
 	# to it, and swapon reads that header before it accepts the device.
 	if ! mkswap -L uflinux-zram "/dev/$ZRAM_DEVICE" >/dev/null 2>&1; then
+		release_device
 		eend 1 "cannot format /dev/$ZRAM_DEVICE as swap"
 		return 1
 	fi
 	if ! swapon -p 100 "/dev/$ZRAM_DEVICE"; then
+		release_device
 		eend 1 "cannot activate /dev/$ZRAM_DEVICE"
 		return 1
 	fi
+	touch "$runtime/active"
 	eend 0
-
-	# Small systems keep the whole compressed pool in RAM: a second compression
-	# layer below zram only costs cycles there.
 	[ "$total" -gt "$RAM_SPLIT_MIB" ] || return 0
-	create_swapfile || return 1
-	if swapon -p 10 "$SWAPFILE"; then
-		start_zswap
+	case "$DISK_SWAP" in
+		yes) ;;
+		auto)
+			local rootdev
+			rootdev=$(awk '$2 == "/" {print $1; exit}' "$mounts")
+			case "$rootdev" in /dev/mmcblk*) return 0 ;; esac
+			if lsblk -snro RM,TRAN "$rootdev" 2>/dev/null | grep -Eq '^1|usb'; then
+				return 0
+			fi
+			;;
+		*) return 0 ;;
+	esac
+	# OpenRC must not wait for a multi-GiB zero fill. Serialize against stop.
+	( disk_swap 9>"$runtime/lock" ) </dev/null >"$runtime/disk.log" 2>&1 &
+}
+
+disk_swap() {
+	flock -x 9 || return 0
+	[ -e "$runtime/active" ] || return 0
+	if create_swapfile && swapon -p 10 "$SWAPFILE"; then
+		printf '%s\n' "$SWAPFILE" > "$runtime/file"
+		if [ "$USE_ZSWAP" = yes ]; then start_zswap; fi
 	else
-		ewarn "cannot activate $SWAPFILE, zswap stays off"
+		ewarn "disk swap unavailable, keeping compressed swap"
 	fi
 	return 0
 }
 
+release_device() {
+	local name
+	[ -s "$runtime/device" ] || return 0
+	name="$(cat "$runtime/device")"
+	if [ -e "$runtime/active" ]; then
+		swapoff "/dev/$name" || return 1
+		rm -f "$runtime/active"
+	fi
+	printf '1\n' > "$zram_block/$name/reset" || return 1
+	if [ -s "$runtime/slot" ]; then
+		cat "$runtime/slot" > "${zram_control%/*}/hot_remove" || return 1
+	fi
+	rm -f "$runtime/device" "$runtime/slot"
+}
+
 stop() {
-	load_conf
-	local device name
-	ebegin "Turning compressed swap off"
-	swapoff "$SWAPFILE" 2>/dev/null
-	for device in "$zram_block"/zram*; do
-		[ -e "$device" ] || continue
-		name="$(basename "$device")"
-		swapoff "/dev/$name" 2>/dev/null
-		printf '1\n' > "$device/reset" 2>/dev/null
-	done
-	eend 0
+	[ -d "$runtime" ] || return 0
+	(
+		flock -x 9 || exit 1
+		if [ -s "$runtime/file" ]; then
+			swapoff "$(cat "$runtime/file")" || exit 1
+			rm -f "$runtime/file"
+		fi
+		release_device
+	) 9>"$runtime/lock"
 }
 
 shutdown() {

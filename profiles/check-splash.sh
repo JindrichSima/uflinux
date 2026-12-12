@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+listing=$(mktemp)
+trap 'rm -f "$listing"' EXIT
+"$1" -dc "$2" | cpio -it | sed 's|^\./||' > "$listing"
+for file in init usr/libexec/uflinux-initramfs-splash usr/libexec/uflinux-bootsplash \
+    usr/bin/plymouth usr/sbin/plymouthd usr/lib/plymouth/two-step.so \
+    usr/lib/plymouth/renderers/drm.so usr/lib/plymouth/renderers/frame-buffer.so \
+    etc/plymouth/plymouthd.conf usr/share/plymouth/themes/uflinux/uflinux.plymouth \
+    usr/share/plymouth/themes/uflinux/bgrt-fallback.png \
+    usr/share/plymouth/themes/uflinux/watermark.png; do
+    grep -Fxq "$file" "$listing" || { echo "$2 missing $file" >&2; exit 1; }
+done
+for i in $(seq 1 24); do
+    frame=$(printf 'usr/share/plymouth/themes/uflinux/throbber-%04d.png' "$i")
+    grep -Fxq "$frame" "$listing" || { echo "$2 missing $frame" >&2; exit 1; }
+done

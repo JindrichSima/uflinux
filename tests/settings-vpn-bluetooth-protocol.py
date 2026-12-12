@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exercise settings service Bluetooth and VPN flows against the D-Bus fixtures."""
+import concurrent.futures
+import os
 import json
 import time
 from gi.repository import Gio, GLib
@@ -40,7 +42,7 @@ def tunnel(snapshot, number):
 
 # Bluetooth: the adapter fixture must appear, then power, scan and pairing all
 # round-trip through the real service and the mock adapter.
-wait(lambda s: s['bluetooth']['available'] and s['bluetooth']['devices'],
+wait(lambda s: s['bluetooth']['available'] and s['bluetooth']['powered'],
      'The Bluetooth fixture did not reach the settings service')
 call({'action': 'bluetooth-power', 'enabled': False})
 wait(lambda s: not s['bluetooth']['powered'], 'Bluetooth did not power off')
@@ -48,14 +50,32 @@ call({'action': 'bluetooth-power', 'enabled': True})
 wait(lambda s: s['bluetooth']['powered'], 'Bluetooth did not power on')
 call({'action': 'bluetooth-scan'})
 wait(lambda s: s['bluetooth']['discovering'], 'Bluetooth scan did not start')
-call({'action': 'bluetooth-pair', 'device': device})
+with concurrent.futures.ThreadPoolExecutor() as pool:
+    pairing = pool.submit(call, {'action': 'bluetooth-pair', 'device': device})
+    prompt = wait(lambda s: s['bluetooth']['prompt'], 'No confirmation')['bluetooth']['prompt']
+    assert '013579' in prompt['message']
+    call({'action': 'bluetooth-reply', 'id': prompt['id'], 'answer': ''})
+    pairing.result()
+assert not state()['bluetooth']['discovering']
+call({'action': 'bluetooth-rename', 'device': device, 'alias': 'My Headset'})
+wait(lambda s: device_view(s)['alias'] == 'My Headset', 'Rename failed')
 wait(lambda s: device_view(s)['paired'], 'The fixture device did not pair')
 call({'action': 'bluetooth-trust', 'device': device, 'enabled': True})
 wait(lambda s: device_view(s)['trusted'], 'The fixture device did not trust')
+assert not device_view(state())['module']
 call({'action': 'bluetooth-connect', 'device': device})
 wait(lambda s: device_view(s)['connected'], 'The fixture device did not connect')
+if os.environ.get("UFLINUX_TEST_WATCH") == "1":
+    watch = device_view(wait(lambda s: device_view(s)['controls'], "No watch controls"))
+    assert watch['module'] == 'pinetime'
+    assert any(c['id'] == 'steps' and c['value'] == '4660' for c in watch['controls'])
+    assert not watch['alerts']['apps']
+    call({'action': 'bluetooth-alerts', 'device': device, 'alerts': {'apps': ['org.example.Chat'], 'detail': 0}})
+    wait(lambda s: device_view(s)['alerts']['apps'], "Watch preferences did not update")
 call({'action': 'bluetooth-disconnect', 'device': device})
 wait(lambda s: not device_view(s)['connected'], 'The fixture device did not disconnect')
+
+assert not device_view(state())['controls'] and not device_view(state())['module']
 
 # VPN: an import becomes a ConnMan VPN provider, connects, and is removed again.
 wait(lambda s: s['vpn']['available'], 'The ConnMan VPN fixture did not reach the settings service')
@@ -76,6 +96,12 @@ call({'action': 'vpn-disconnect', 'tunnel': tunnel_path})
 wait(lambda s: tunnel(s, 'fixture1')['state'] == 'idle', 'The VPN tunnel never disconnected')
 call({'action': 'vpn-remove', 'tunnel': tunnel_path})
 wait(lambda s: not s['vpn']['tunnels'], 'The VPN tunnel was not removed')
+
+if os.environ.get("UFLINUX_TEST_OBEX") == "1":
+    import subprocess
+    import sys
+    from pathlib import Path
+    subprocess.run([sys.executable, Path(__file__).with_name("bluetooth-transfer-protocol.py")], check=True)
 
 # Unpairing removes the fixture device from the adapter view.
 call({'action': 'bluetooth-unpair', 'device': device})

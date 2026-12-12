@@ -1,7 +1,38 @@
 #!/bin/sh
+# Serialize coldplug, hotplug and the authorized Settings switch.
 set -eu
-# Coldplug is handled by the runlevel service. Leave explicitly disabled
-# installations alone and hand the actual startup off from the udev worker.
-[ -e /etc/runlevels/default/uflinux-bluetooth ] || exit 0
-[ -e /run/openrc/started/dbus ] || exit 0
-exec /sbin/start-stop-daemon --start --background --exec /sbin/rc-service -- --ifnotstarted bluetooth start
+flag=/etc/uflinux/bluetooth-enabled
+if [ "$#" = 0 ]; then
+    [ -e /run/openrc/started/dbus ] && [ -f "$flag" ] || exit 0
+    exec /sbin/start-stop-daemon --start --background --exec "$0" -- sync
+fi
+exec 9>/run/uflinux-bluetooth.lock
+flock 9
+present() {
+    for hci in /sys/class/bluetooth/hci[0-9]*; do
+        case "$hci" in *:*) continue;; esac
+        [ ! -d "$hci" ] || return 0
+    done
+    return 1
+}
+start() { /sbin/rc-service --ifnotstarted bluetooth start 9>&-; }
+stop() { /sbin/rc-service --ifstarted bluetooth stop 9>&-; }
+case "$1" in
+    enable)
+        present || exit 1
+        rfkill unblock bluetooth
+        start
+        mkdir -p /etc/uflinux
+        touch "$flag"
+        ;;
+    disable)
+        stop
+        if present; then rfkill block bluetooth || :; fi
+        rm -f "$flag"
+        ;;
+    sync)
+        [ -f "$flag" ] || exit 0
+        if present; then start; else stop; fi
+        ;;
+    *) exit 2;;
+esac

@@ -3,9 +3,12 @@
 # this list covers VMs and pre-simpledrm hardware; full GPU drivers (amdgpu,
 # i915, xe, nouveau, radeon) load from the real rootfs via udev instead of
 # being force-copied and force-loaded here.
+kernel/drivers/gpu/drm/tiny/simpledrm.ko*
+kernel/drivers/gpu/drm/sysfb/simpledrm.ko*
 kernel/drivers/gpu/drm/tiny/bochs.ko*
 kernel/drivers/gpu/drm/tiny/cirrus-qemu.ko*
 kernel/drivers/gpu/drm/virtio/virtio-gpu.ko*
+kernel/drivers/gpu/drm/virtio/virtio_gpu.ko*
 kernel/drivers/gpu/drm/vmwgfx/vmwgfx.ko*
 kernel/drivers/gpu/drm/qxl/qxl.ko*
 kernel/drivers/gpu/drm/ast/ast.ko*

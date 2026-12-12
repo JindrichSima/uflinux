@@ -12,7 +12,10 @@ pub struct Refresh {
 
 impl Refresh {
     pub fn painted(self: &Rc<Self>) {
-        self.painted.set(true);
+        if !self.painted.replace(true) {
+            let _ = std::fs::write("/run/uflinux-first-frame", b"desktop");
+            let _ = std::fs::write(glib::user_runtime_dir().join("uflinux-panel-painted"), b"ready");
+        }
         self.schedule();
     }
 
@@ -34,7 +37,7 @@ impl Refresh {
             return;
         }
         let weak = Rc::downgrade(self);
-        glib::idle_add_local_once(move || {
+        glib::timeout_add_local_once(Duration::from_secs(10), move || {
             if let Some(refresh) = weak.upgrade() {
                 refresh.queued.set(false);
                 if refresh.online.get() {

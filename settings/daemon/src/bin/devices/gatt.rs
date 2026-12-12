@@ -1,0 +1,432 @@
+//! BlueZ owns the ATT connection. Never scan or reconnect from a helper.
+use super::*;
+use glib::variant::{ObjectPath, ToVariant};
+use settings_core::bus::{self, Properties};
+use std::collections::HashMap;
+const CHAR: &str = "org.bluez.GattCharacteristic1";
+type Objects = HashMap<ObjectPath, HashMap<String, Properties>>;
+pub(super) struct Gatt {
+    pub(super) bus: gio::DBusConnection,
+    pub(super) chars: HashMap<String, (String, Vec<String>)>,
+}
+impl Gatt {
+    fn open(device: &str) -> Result<Self> {
+        let bus = gio::bus_get_sync(gio::BusType::System, gio::Cancellable::NONE)?;
+        let (objects,) = bus
+            .call_sync(
+                Some("org.bluez"),
+                "/",
+                "org.freedesktop.DBus.ObjectManager",
+                "GetManagedObjects",
+                None,
+                None,
+                gio::DBusCallFlags::NO_AUTO_START,
+                1500,
+                gio::Cancellable::NONE,
+            )?
+            .get::<(Objects,)>()
+            .ok_or("Malformed GATT tree")?;
+        let mut chars = HashMap::new();
+        let prefix = format!("{device}/");
+        for (p, i) in objects {
+            if !p.starts_with(&prefix) {
+                continue;
+            }
+            if let Some(c) = i.get(CHAR) {
+                let uuid = bus::text(c, "UUID").to_ascii_lowercase();
+                let id = uuid
+                    .strip_suffix("-0000-1000-8000-00805f9b34fb")
+                    .and_then(|s| s.strip_prefix("0000"))
+                    .unwrap_or(&uuid);
+                chars.insert(
+                    id.to_string(),
+                    (
+                        p.to_string(),
+                        c.get("Flags").and_then(|v| v.get()).unwrap_or_default(),
+                    ),
+                );
+            }
+        }
+        Ok(Self { bus, chars })
+    }
+    fn has(&self, id: &str, flag: &str) -> bool {
+        self.chars
+            .get(id)
+            .is_some_and(|(_, flags)| flags.iter().any(|f| f == flag))
+    }
+    pub(super) fn call(
+        &self,
+        id: &str,
+        method: &str,
+        args: Option<&glib::Variant>,
+    ) -> Result<glib::Variant> {
+        let (path, _) = self.chars.get(id).ok_or("Characteristic unavailable")?;
+        Ok(self.bus.call_sync(
+            Some("org.bluez"),
+            path,
+            CHAR,
+            method,
+            args,
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            1200,
+            gio::Cancellable::NONE,
+        )?)
+    }
+    pub(super) fn read(&self, id: &str) -> Option<Vec<u8>> {
+        if !self.has(id, "read") {
+            return None;
+        }
+        Some(
+            self.call(id, "ReadValue", Some(&(Properties::new(),).to_variant()))
+                .ok()?
+                .get::<(Vec<u8>,)>()?
+                .0,
+        )
+    }
+    pub(super) fn writable(&self, id: &str) -> bool {
+        self.has(id, "write") || self.has(id, "write-without-response")
+    }
+    pub(super) fn write(&self, id: &str, data: &[u8]) -> Result<()> {
+        if !self.writable(id) {
+            return Err("Read-only characteristic".into());
+        }
+        let mut options = Properties::new();
+        options.insert(
+            "type".into(),
+            if self.has(id, "write") {
+                "request"
+            } else {
+                "command"
+            }
+            .to_variant(),
+        );
+        self.call(id, "WriteValue", Some(&(data, options).to_variant()))?;
+        Ok(())
+    }
+    fn query(
+        &self,
+        rx: &str,
+        tx: &str,
+        commands: &[&[u8]],
+        parse: fn(&[u8]) -> Option<u8>,
+    ) -> Result<u8> {
+        let path = &self.chars.get(rx).ok_or("No notification endpoint")?.0;
+        let (sender, receiver) = async_channel::bounded(1);
+        let _sub = self.bus.subscribe_to_signal(
+            Some("org.bluez"),
+            Some("org.freedesktop.DBus.Properties"),
+            Some("PropertiesChanged"),
+            Some(path),
+            Some(CHAR),
+            gio::DBusSignalFlags::NONE,
+            move |s| {
+                if let Some((_, props, _)) = s.parameters.get::<(String, Properties, Vec<String>)>()
+                    && let Some(bytes) = props.get("Value").and_then(|v| v.get::<Vec<u8>>())
+                    && let Some(v) = parse(&bytes)
+                {
+                    let _ = sender.try_send(v);
+                }
+            },
+        );
+        self.call(rx, "StartNotify", None)?;
+        for cmd in commands {
+            self.write(tx, cmd)?;
+        }
+        let v = glib::MainContext::default().block_on(glib::future_with_timeout(
+            std::time::Duration::from_secs(2),
+            receiver.recv(),
+        ))??;
+        Ok(v)
+    }
+}
+fn preset(packet: &[u8]) -> Option<u8> {
+    let mut p = match packet {
+        [81, 88, 87, 0x27 | 0x28, 2, rest @ ..] => rest,
+        _ => return None,
+    };
+    while let [tag, len, rest @ ..] = p {
+        let value = rest.get(..*len as usize)?;
+        if *tag == 4 {
+            return value.first().copied();
+        }
+        p = &rest[*len as usize..];
+    }
+    None
+}
+fn jbl(p: &[u8]) -> Option<u8> {
+    match p {
+        [0xaa, 0x12, 3..=255, _, 0x44, b, ..] if b & 127 <= 100 => Some(b & 127),
+        _ => None,
+    }
+}
+fn alert(text: &str) -> Vec<u8> {
+    let mut data = vec![0, 1];
+    for c in text.chars() {
+        if data.len() + c.len_utf8() > 20 {
+            break;
+        }
+        data.extend_from_slice(c.encode_utf8(&mut [0; 4]).as_bytes())
+    }
+    data
+}
+pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
+    let g = Gatt::open(&r.device)?;
+    let mut controls = vec![];
+    if r.op == "notify" {
+        g.write("2a46", &alert(&r.value))?;
+        return Ok(controls);
+    }
+    const FOSSIL: &str = "3dda0002-957f-7d4a-34a6-74696673696d";
+    if r.profile == "fossil"
+        && g.writable(FOSSIL)
+        && let Ok(status) = g.query(FOSSIL, FOSSIL, &[&[1, 22]], |p| match p {
+            [3, 22, status] => Some(*status),
+            _ => None,
+        })
+    {
+        controls.push(info(
+            "pairing",
+            "Watch pairing",
+            if status == 1 {
+                "Confirmed"
+            } else {
+                "Incomplete"
+            },
+        ));
+    }
+    // Proprietary encrypted activity services can coexist with readable
+    // device information. Report only the endpoints the watch actually exports.
+    if r.profile == "garmin" {
+        let channels = g
+            .chars
+            .keys()
+            .filter(|s| s.starts_with("6a4e28") && s.ends_with("-667b-11e3-949a-0800200c9a66"))
+            .count();
+        if channels > 0 {
+            controls.push(info(
+                "gfdi",
+                "Garmin data link",
+                format!("Multi-link · {channels} endpoints"),
+            ))
+        } else if g.writable("6a4e4c80-667b-11e3-949a-0800200c9a66") {
+            controls.push(info("gfdi", "Garmin data link", "GFDI v1"))
+        } else if g.writable("df334c80-e6a7-d082-274d-78fc66f85e16") {
+            controls.push(info("gfdi", "Garmin data link", "GFDI v0"))
+        }
+    }
+    if r.profile == "band" {
+        for (rx, tx, name) in [
+            ("fe02", "fe01", "Huawei"),
+            (
+                "a563d757-b216-48bc-8a0f-e8dde1f916aa",
+                "2a5fc8bd-3de4-43cb-9449-354bcdeccc70",
+                "Honor",
+            ),
+            ("005e", "005f", "Xiaomi BLE v2"),
+            ("0051", "0052", "Xiaomi BLE"),
+            (
+                "16186f01-0000-1000-8000-00807f9b34fb",
+                "16186f02-0000-1000-8000-00807f9b34fb",
+                "Xiaomi BLE",
+            ),
+        ] {
+            if g.chars.contains_key(rx) && g.chars.contains_key(tx) {
+                controls.push(info("transport", "Watch connection", name));
+                break;
+            }
+        }
+    }
+    if r.profile == "huami" {
+        super::huami::controls(&g, r, &mut controls)?
+    }
+    if r.profile == "bw" && g.writable("ada50ce9-67b8-4a97-9d8e-37e1d083156c") {
+        let set = [
+            7,
+            11,
+            0x92,
+            2,
+            3,
+            1,
+            0,
+            if r.value == "ANC" { 3 } else { 1 },
+        ];
+        let mut cmds: Vec<&[u8]> = vec![];
+        if r.op == "set" {
+            cmds.push(&set)
+        }
+        cmds.push(&[4, 11, 0x12, 1, 3]);
+        let mode = g.query(
+            "cb909093-3559-4b0c-9a7f-3f1773122fdc",
+            "ada50ce9-67b8-4a97-9d8e-37e1d083156c",
+            &cmds,
+            |p| match p {
+                [12, 0x92, 1, 3, 0, 0, 1, 0, v @ (1 | 3)] => Some(*v),
+                _ => None,
+            },
+        )?;
+        controls.push(control(
+            "noise",
+            "Noise control",
+            if mode == 3 { "ANC" } else { "Off" },
+            &["Off", "ANC"],
+        ));
+    }
+    const POLAR: &str = "6217ff4d-91bb-91d0-7e2a-7cd3bda8a1f3";
+    if r.profile == "polar" && g.writable(POLAR) {
+        let set = [8, u8::from(r.value == "On")];
+        let mut cmds: Vec<&[u8]> = vec![];
+        if r.op == "set" {
+            cmds.push(&set)
+        }
+        cmds.push(&[9]);
+        let enabled = g.query(POLAR, POLAR, &cmds, |p| match p {
+            [240, 9, 1, v] => Some(*v),
+            _ => None,
+        })?;
+        controls.push(control(
+            "dual",
+            "Dual connection",
+            if enabled == 1 { "On" } else { "Off" },
+            &["Off", "On"],
+        ));
+    }
+    const SONY: &str = "00000208-37cb-11e3-8682-0002a5d5c51b";
+    if r.profile == "swr12" && g.writable(SONY) {
+        if r.op == "set" && r.id == "stamina" {
+            g.write(SONY, &[17, u8::from(r.value == "On"), 0])?
+        }
+        controls.push(control("stamina", "Stamina mode", "", &["Off", "On"]));
+    }
+    const SCANWATCH: &str = "00000024-5749-5448-005d-000000000000";
+    if r.profile == "withings"
+        && g.writable(SCANWATCH)
+        && let Ok(level) = g.query(SCANWATCH, SCANWATCH, &[&[1, 5, 4, 0, 0]], |p| match p {
+            [1, kind, 4, _, _, 5, 4, 0, 6, v, ..] if kind & 63 == 5 && *v <= 100 => Some(*v),
+            _ => None,
+        })
+    {
+        controls.push(info("watch", "Watch battery", format!("{level}%")));
+    }
+    if r.profile == "charge" {
+        let level = g.query(
+            "65786365-6c70-6f69-6e74-2e636f6d0001",
+            "65786365-6c70-6f69-6e74-2e636f6d0002",
+            &[&[0xaa, 0x11, 0]],
+            jbl,
+        )?;
+        controls.push(info("speaker", "Speaker battery", format!("{level}%")));
+    }
+    if r.profile == "fairbuds" {
+        let choices = ["Main", "Bass Boost", "Flat"];
+        let values = [0, 2, 3];
+        let mut cmds: Vec<&[u8]> = vec![];
+        let write;
+        if r.op == "set" {
+            let i = choices
+                .iter()
+                .position(|v| *v == r.value)
+                .ok_or("Unknown preset")?;
+            write = [81, 88, 87, 16, 1, 1, values[i]];
+            cmds.push(&write);
+        }
+        cmds.push(&[81, 88, 87, 0x27, 1, 1, 4]);
+        let v = g.query("ff13", "ff14", &cmds, preset)?;
+        let value = values
+            .iter()
+            .position(|i| *i == v)
+            .map(|i| choices[i])
+            .unwrap_or("Custom");
+        controls.push(control("eq", "Equalizer", value, &choices));
+    }
+    if r.profile == "qcy"
+        && let Some(p) = g.read("0008")
+    {
+        for ((key, label), b) in [("left", "Left"), ("right", "Right"), ("case", "Case")]
+            .into_iter()
+            .zip(p)
+        {
+            if (1..=100).contains(&(b & 127)) {
+                controls.push(info(key, label, format!("{}%", b & 127)));
+            }
+        }
+    }
+    if r.profile == "pinetime"
+        && let Some(p) = g.read("00030001-78fc-48fe-8e23-433b3a1942d0")
+        && let Ok(count) = p.try_into()
+    {
+        controls.push(info("steps", "Steps today", u32::from_le_bytes(count)));
+    }
+    if matches!(
+        r.profile.as_str(),
+        "huami"
+            | "pinetime"
+            | "band"
+            | "casio"
+            | "garmin"
+            | "swr12"
+            | "pebble"
+            | "fossil"
+            | "withings"
+    ) {
+        if g.writable("2a46") {
+            controls.push(info("alerts", "Watch notifications", "Supported"))
+        }
+        if g.writable("2a06") {
+            if r.op == "set" && r.id == "find" {
+                g.write("2a06", &[if r.value == "Ring" { 2 } else { 0 }])?;
+            }
+            controls.push(control("find", "Find device", "", &["Ring", "Stop"]));
+        }
+    }
+    if r.profile == "casio" && g.writable("2a2b") {
+        if r.op == "set" && r.id == "clock" {
+            let time = glib::DateTime::now_local()?;
+            let [lo, hi] = (time.year() as u16).to_le_bytes();
+            g.write(
+                "2a2b",
+                &[
+                    lo,
+                    hi,
+                    time.month() as u8,
+                    time.day_of_month() as u8,
+                    time.hour() as u8,
+                    time.minute() as u8,
+                    time.second() as u8,
+                    time.day_of_week() as u8,
+                    0,
+                    1,
+                ],
+            )?;
+        }
+        controls.push(control("clock", "Watch time", "", &["Sync"]));
+    }
+    for (uuid, id, label) in [
+        ("2a26", "firmware", "Firmware"),
+        ("2a28", "software", "Software"),
+        ("2a27", "hardware", "Hardware"),
+        ("2a24", "model", "Model"),
+        ("2a29", "manufacturer", "Manufacturer"),
+    ] {
+        if let Some(bytes) = g.read(uuid)
+            && let Ok(s) = String::from_utf8(bytes)
+        {
+            let s = s.trim_matches(char::is_control).trim();
+            if !s.is_empty() && s.len() <= 128 && !s.chars().any(char::is_control) {
+                controls.push(info(id, label, s))
+            }
+        }
+    }
+    Ok(controls)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn replies() {
+        assert_eq!(preset(&[81, 88, 87, 39, 2, 1, 2, 45, 46, 4, 1, 3]), Some(3));
+        assert_eq!(preset(&[81, 88, 87, 39, 2, 4, 10, 3]), None);
+        assert_eq!(jbl(&[170, 18, 3, 1, 68, 170]), Some(42));
+        assert_eq!(alert("12345678901234567€").len(), 19);
+    }
+}

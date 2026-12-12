@@ -168,3 +168,15 @@ mod battery_tests {
         );
     }
 }
+
+/// Minutes to dim, lock, switch displays off and suspend. Zero disables a timer.
+#[derive(Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct IdlePolicy {
+    pub ac: [u16; 4],
+    pub battery: [u16; 4],
+}
+impl Default for IdlePolicy {
+    fn default() -> Self {
+        Self { ac: [0, 10, 15, 0], battery: [3, 5, 6, 0] }
+    }
+}

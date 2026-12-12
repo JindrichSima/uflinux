@@ -1,22 +1,20 @@
 //! Reads user preferences from the desktop Settings service over D-Bus.
 //!
-//! The tool never writes preferences and never talks to the daemon again after
-//! this single call, which keeps it daemonless: if the daemon is not running the
-//! compiled-in defaults are used and the capture still works.
-use settings_core::{ScreenCapture, Snapshot};
+//! The chooser reads once at startup and again when the user confirms.
+//! If the service is unreachable, ask for a region before capturing anything.
+use settings_core::{CaptureTarget, ScreenCapture, Snapshot};
 
-/// A blocking `GetState` is safe here: it happens once, before any window is
-/// shown, and the daemon answers from memory. The timeout is short so a hung
-/// daemon degrades into defaults instead of freezing the PrintScreen key.
 const CALL_TIMEOUT_MS: i32 = 2000;
 
 pub fn load() -> ScreenCapture {
-    match state() {
-        Ok(json) => serde_json::from_str::<Snapshot>(&json)
-            .map(|snapshot| snapshot.screen_capture)
-            .unwrap_or_default(),
-        Err(_) => ScreenCapture::default(),
-    }
+    state()
+        .ok()
+        .and_then(|json| serde_json::from_str::<Snapshot>(&json).ok())
+        .map(|snapshot| snapshot.screen_capture)
+        .unwrap_or_else(|| ScreenCapture {
+            target: CaptureTarget::Area,
+            ..ScreenCapture::default()
+        })
 }
 
 fn state() -> settings_core::Result<String> {
@@ -29,7 +27,8 @@ fn state() -> settings_core::Result<String> {
             settings_core::SESSION_NAME,
             "GetState",
             Option::<&glib::Variant>::None,
-            Some(glib::VariantTy::STRING),
+            // D-Bus wraps even a single return value in a tuple (s).
+            None,
             gio::DBusCallFlags::NONE,
             CALL_TIMEOUT_MS,
             gio::Cancellable::NONE,

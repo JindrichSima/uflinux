@@ -108,13 +108,13 @@ def open_menu():
     assert not menu(), 'An earlier Start menu remained open'
     command('uflinux-desktop', '--start-menu', '--output', 'HEADLESS-1')
     wait(menu, 'Start menu did not appear')
-    wait(lambda: find('Search applications'), 'Search field is missing')
+    wait(lambda: find('Search applications and files'), 'Search field is missing')
     wait(lambda: not find('Loading applications…'), 'Application catalog did not load')
-    assert find('Search applications').queryText().getText(0, -1) == '', 'Search was retained after hiding'
+    assert find('Search applications and files').queryText().getText(0, -1) == '', 'Search was retained after hiding'
     assert not find('Back to favorites'), 'Application browser was retained after hiding'
     command('grim', str(results / 'start-menu-default.png'))
 def search(text):
-    field = wait(lambda: find('Search applications'), 'Search field is missing')
+    field = wait(lambda: find('Search applications and files'), 'Search field is missing')
     assert field.queryEditableText().setTextContents(text)
     time.sleep(.3)
 def close_menu():
@@ -358,21 +358,15 @@ try:
     command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '640x480@60Hz')
     open_menu(); command('grim', str(results / 'start-menu-small.png')); close_menu()
     command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '1280x720@60Hz')
-    # The search field queries one kind of result at a time, so it has to say
-    # which: the filters rename it, and the file filter says what it waits for.
-    # The places column has a 'Files' button too, so only the filter toggles will do.
-    # Neither name carries the placeholder's ellipsis, which an AT would read aloud.
     open_menu()
-    click(wait(lambda: find('Files', 'toggle button'), 'File search filter missing'))
-    wait(lambda: find('Search files'), 'File filter did not rename the search field')
-    wait(lambda: find('Type a file name to search'), 'File filter gave no empty-search status')
-    click(wait(lambda: find('Apps', 'toggle button'), 'Application search filter missing'))
-    wait(lambda: find('Search applications'), 'Application filter did not restore the search field')
+    assert not find('Files', 'toggle button')
+    assert not find('Apps', 'toggle button')
     close_menu()
+
     (results / 'start-menu.json').write_text(json.dumps({'gio_launch': True, 'unicode_search': True, 'visibility': True,
         'catalog_refresh': True, 'inline_errors': True, 'confirmation_cancel': True, 'super_keys': True,
         'outside_click': True, 'panel_toggle': True, 'small_display': True, 'fractional_scaling': True, 'output_removal': True, 'application_browser': True,
-        'search_result_filter': True}, indent=2) + '\n')
+        'unified_search': True}, indent=2) + '\n')
 except BaseException:
     diagnostics(*sys.exc_info())
     sys.excepthook = sys.__excepthook__

@@ -135,6 +135,7 @@ impl Background {
                         "output": surface.output.borrow().clone(),
                         "file": entry.as_ref().map(|entry| entry.0.clone()),
                         "fit": entry.as_ref().map(|entry| entry.1.clone()),
+                        "color": &*surface.color.borrow(),
                     })
                 })
                 .collect::<Vec<_>>(),
@@ -235,7 +236,7 @@ impl Background {
     fn create(self: &Rc<Self>, monitor: &gtk::gdk::Monitor) -> Option<Rc<Surface>> {
         let window = gtk::ApplicationWindow::builder()
             .application(&self.application)
-            .title("UFLinux wallpaper")
+            .title("UFlinux wallpaper")
             .decorated(false)
             .build();
         if gtk4_layer_shell::is_supported() {
@@ -304,10 +305,11 @@ impl Surface {
     /// dropping the decoded image so the next draw decodes the new one.
     fn retarget(&self, appearance: &Appearance) {
         let output = self.output.borrow();
-        let entry = resolve(appearance, &output);
-        let unchanged = entry == *self.entry.borrow() && *self.color.borrow() == appearance.color;
+        let (wallpaper, color) = appearance.background(&output);
+        let entry = wallpaper.map(|wallpaper| (wallpaper.file.clone(), wallpaper.fit.clone()));
+        let unchanged = entry == *self.entry.borrow() && *self.color.borrow() == color;
         *self.entry.borrow_mut() = entry;
-        *self.color.borrow_mut() = appearance.color.clone();
+        *self.color.borrow_mut() = color.to_owned();
         let retry = self.failed.take().is_some();
         if !unchanged || retry {
             self.image.take();
@@ -332,12 +334,17 @@ impl Surface {
         // away, fit leaves the colour showing as a letterbox. A tiled image is
         // anchored at the corner instead, so its grid does not shift with the
         // size of the output.
+        // The decode cap limits allocation, not the destination rectangle.
+        let (sx, sy) = paint_scale(&fit, (width, height), (pixbuf.width(), pixbuf.height()));
+        cr.rectangle(0., 0., f64::from(width), f64::from(height));
+        cr.clip();
+        cr.scale(sx, sy);
         let (x, y) = if fit == "tile" {
             (0., 0.)
         } else {
             (
-                f64::from(width - pixbuf.width()) / 2.,
-                f64::from(height - pixbuf.height()) / 2.,
+                (f64::from(width) / sx - f64::from(pixbuf.width())) / 2.,
+                (f64::from(height) / sy - f64::from(pixbuf.height())) / 2.,
             )
         };
         cr.set_source_pixbuf(&pixbuf, x, y);
@@ -352,8 +359,6 @@ impl Surface {
         } else {
             gtk::cairo::Extend::None
         });
-        cr.rectangle(0., 0., f64::from(width), f64::from(height));
-        cr.clip();
         let _ = cr.paint();
     }
 
@@ -447,23 +452,6 @@ impl Surface {
     }
 }
 
-/// The wallpaper an output shows: the last entry naming it exactly, or the last
-/// entry for every output. The Settings page keeps the wildcard entries first,
-/// so a per-output choice overrides the one for all displays.
-fn resolve(appearance: &Appearance, output: &str) -> Option<(String, String)> {
-    let mut wildcard = None;
-    let mut exact = None;
-    for wallpaper in &appearance.wallpapers {
-        let entry = (wallpaper.file.clone(), wallpaper.fit.clone());
-        if wallpaper.output == output {
-            exact = Some(entry);
-        } else if wallpaper.output == "*" {
-            wildcard = Some(entry);
-        }
-    }
-    exact.or(wildcard)
-}
-
 /// The size to decode a wallpaper at so the requested mode can be drawn without
 /// resampling the same image twice. `preserve_aspect` is false, so the decoded
 /// buffer is exactly this size and the drawing code never has to scale again.
@@ -525,5 +513,26 @@ fn parse_color(color: &str) -> (f64, f64, f64) {
     match (channel(0..2), channel(2..4), channel(4..6)) {
         (Some(red), Some(green), Some(blue)) => (red, green, blue),
         _ => FALLBACK,
+    }
+}
+
+fn paint_scale(mode: &str, (w,h): (i32,i32), (iw,ih): (i32,i32)) -> (f64,f64) {
+    let x = w.max(1) as f64 / iw.max(1) as f64;
+    let y = h.max(1) as f64 / ih.max(1) as f64;
+    match mode {
+        "stretch" => (x,y),
+        "fit" => (x.min(y), x.min(y)),
+        "center" | "tile" => (1.,1.),
+        _ => (x.max(y), x.max(y)),
+    }
+}
+
+#[test]
+fn capped_wallpapers_fill_the_canvas() {
+    for size in [(4096,1152), (2304,4096), (4096,2304)] {
+        let (x,y) = paint_scale("fill", (5120,2880), size);
+        assert!(x * size.0 as f64 >= 5120. && y * size.1 as f64 >= 2880.);
+        assert_eq!(x,y);
+        assert_eq!(paint_scale("tile",(5120,2880),size), (1.,1.));
     }
 }

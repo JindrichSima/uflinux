@@ -1,18 +1,10 @@
 # Startup animation
 
-UFLinux shows the same composition on every machine: the firmware's own boot
-logo keeps the centre of the screen, the UFLinux spinner rotates below it, and
-the original UFLinux logotype sits below the spinner. The layout follows what
-UEFI machines report through the ACPI BGRT table, so the vendor logo is never
-moved, scaled or overpainted.
-
-An installed machine draws nothing before that composition. Its boot entries
-hide the boot menu by default, and a GRUB configuration with the menu hidden
-loads no font, no video driver and no theme, so the firmware's own picture
-survives until the animation takes the display over. There is no mode change and
-no repaint in between, which is what makes the handoff flickerless. Showing the
-menu again in Settings → Performance brings back the themed five second choice,
-and with it the picture changing once on the way in.
+On supported displays Plymouth keeps the firmware logo when BGRT is available,
+with a spinner and UFLinux logotype below it. Installed GRUB configurations
+default to a hidden menu to preserve the firmware mode. Settings → Performance
+can restore the five-second menu. Firmware resets, GPU driver changes, display
+link training and compositor mode changes may still produce visible transitions.
 
 The theme uses Plymouth's `two-step` module with `UseFirmwareBackground=true`,
 which is the only Plymouth plugin that reads
@@ -38,7 +30,7 @@ configuration is `/etc/plymouth/plymouthd.conf`.
 
 ## Boot lifecycle and fallback
 
-`uflinux-initramfs-init` runs Alpine's own init with three injected hooks: it
+`uflinux-initramfs-init` runs Alpine's own init with boot hooks. First it
 prepares `/run` before the kernel options are read, starts the splash as soon as
 the boot-driver module probes finish (right after `simpledrm`, so the animation
 is up before root probing or the live image's APK unpacking), repeats that start
@@ -49,10 +41,16 @@ wrapper boots it unmodified and the OpenRC services take over.
 
 `uflinux-splash` starts in OpenRC's sysinit runlevel after udev/hardware
 discovery and `uflinux-splash-stop` releases the display before greetd starts.
-Both live and installed overlays enable these services, which also cover the
+Plymouth deactivates before greetd starts. The greeter or live panel signals
+its first paint through a private writable marker. The helper then requests
+a retained frame on quit. After 15 seconds without a signal it quits normally.
+Live, installed and device images enable these services, which also cover the
 case where the initramfs hooks were skipped. The existing Zstandard boot
 artifacts are retained.
 
+Alpine's early userspace uses mdev. Before the udev database exists,
+the helper passes `plymouth.ignore-udev` and `plymouth.use-legacy-input`
+directly to the daemon so it can open the available graphics device.
 The renderer uses the local VT and DRM/framebuffer device. Serial output remains
 available. Machines without a local VT or graphics device skip the splash. Add
 `splash=no`, `nosplash`, or `plymouth.enable=0` to the kernel command line to disable
@@ -75,6 +73,21 @@ It requires moving frames, blue spinner pixels and the original white logo, then
 checks daemon exit and restarts greetd. The installed 512 MiB acceptance test also
 runs through the normal splash-to-greetd handoff. Other graphics hardware requires
 separate validation; architecture support does not guarantee a usable local GPU.
+
+QMP samples during actual boots record resolution, black frames and colour
+counts in `*-frames.json`. Inspect the screenshots and verify transitions on
+physical displays with a camera. Sampling can miss brief black frames.
+
+### Isolated early boot checks, 12 December 2026
+
+A 512 MiB x86_64 QEMU guest with Alpine linux-virt 7.3.8, mkinitfs 3.15
+and UFLinux assets produced animated 1280 × 800 frames with both VirtIO GPU
+and standard VGA. The test deliberately omitted a root disk to exercise serial
+recovery. Another boot simulated the first-paint marker and verified Plymouth
+deactivation and exit. This leaves real greeter, physical display transitions,
+and complete ISO and board boots for the release matrix.
+
+## Historical results
 
 Completed locally on 8 November 2026, against the 22 custom APKs of that build and
 the Ironbar taskbar it shipped: 48 Python regression checks, ShellCheck,

@@ -31,6 +31,7 @@ class InitramfsWrapperTest(unittest.TestCase):
 # shared memory area (later system will need it)
 # read the kernel options.
 # workaround for vmware
+$MOCK mount -t tmpfs -o "$rootflags" tmpfs "$sysroot"
 if [ "$SINGLEMODE" = "yes" ]; then
  :
 fi
@@ -45,6 +46,8 @@ fi
 cat "$ROOT"/proc/mounts 2>/dev/null | while read -r _dev DIR _type _opts ; do :; done
 '''
         patched = self.run_wrapper(script)
+        self.assertEqual(patched.count('uflinux-initramfs-splash live-root'), 1)
+        self.assertIn('/desktop.sha256', patched)
         self.assertEqual(patched.count('uflinux-initramfs-splash prepare'), 1)
         self.assertEqual(patched.count('uflinux-initramfs-splash start'), 3)
         self.assertEqual(patched.count('uflinux-initramfs-splash handoff'), 2)

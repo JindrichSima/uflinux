@@ -16,7 +16,6 @@ if [ -n "${GSK_RENDERER:-}" ]; then dbus-update-activation-environment GSK_RENDE
 	/usr/bin/pipewire-pulse &
 	wait
 ) &
-/usr/libexec/uflinux-theme-sync &
 /usr/libexec/uflinux-printing-sync &
 # The desktop supervises its own restarts, so the session needs no extra
 # interpreter to keep a window owner resident.

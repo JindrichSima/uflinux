@@ -16,6 +16,7 @@ import time
 
 import pexpect
 from builder import LOCK, sha
+from boot_frames import trace
 from vm_control import (qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen,
                         greeter_button, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
                         root_filesystem)
@@ -112,6 +113,17 @@ def transfer(child, source, destination):
     guest(child, "base64 -d " + shlex.quote(temporary) + " > " + shlex.quote(destination) + "; rm " + shlex.quote(temporary))
 
 
+def collect_idle(child, destination):
+    transfer(child, ROOT / "tests/session-idle-baseline.py", "/run/uflinux-session-idle.py")
+    guest(child, "python3 /run/uflinux-session-idle.py --settle-seconds 30")
+    idle = guest(child, "cat /run/uflinux-session-idle.json")
+    baseline = re.search(r"UFLINUX_SESSION_METRICS:(\{[^\r\n]*\})", idle)
+    if not baseline:
+        raise RuntimeError("The session idle baseline was not recorded")
+    destination.write_text(
+        json.dumps(json.loads(baseline.group(1)), indent=2) + "\n")
+
+
 def graphical_login(child, state):
     """Use the installed greeter's controls; leave autologin disabled."""
     # The initial frame can appear before ReGreet finishes populating users and
@@ -150,10 +162,13 @@ def graphical_login(child, state):
         password = wait_for_login_button(initial[1] + 10)
         for character in "uflinux-test-password":
             press_key(request, "minus" if character == "-" else character)
+        login_start = time.monotonic()
         click(password)
     # Do not flood the serial console with the harness transfer while the new
     # graphical session is still authenticating or starting its compositor.
     guest(child, "for i in $(seq 1 90); do pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon' >/dev/null && exit 0; sleep 1; done; echo 'Installed graphical session did not start'; exit 1")
+    guest(child, 'for i in $(seq 1 900); do test ! -s /run/user/$(id -u alice)/uflinux-panel-painted || exit 0; sleep 0.1; done; exit 1')
+    return time.monotonic() - login_start
 
 
 def start(args, state, log, installed=False, usb=False):
@@ -372,6 +387,14 @@ def guided_install_smoke(args, state, log, filesystem, method):
               admin=False)
 
 
+def wait_handoff(child):
+    guest(child, "for i in $(seq 1 60); do test ! -f /run/uflinux-splash/completed || break; sleep 1; done; "
+                 "test -f /run/uflinux-splash/completed; test -f /run/uflinux-splash/shown; "
+                 "! pgrep -x plymouthd || exit 1; "
+                 "for image in /media/*/desktop.squashfs; do test ! -f \"$image\" || "
+                 "test \"$(findmnt -no FSTYPE /)\" = overlay || exit 1; done")
+
+
 def splash_smoke(child, state, out):
     # Verify real boot handoff, then reopen only inside this disposable guest to
     # capture two frames without inserting any artificial production boot delay.
@@ -441,7 +464,6 @@ def main():
     out = Path(args.outdir).resolve() / args.arch / args.mode
     out.mkdir(parents=True, exist_ok=True)
     (out / "verified.json").unlink(missing_ok=True)
-    began = time.monotonic()
     child = None
     settings_metrics = None
     installed_root_mib = None
@@ -465,9 +487,12 @@ def main():
                 # failure rather than a fixture detail, and on the architectures
                 # with the largest binaries it is a close one.
                 disk.truncate(12 * 1024**3)
+            began = time.monotonic()
             child = start(args, state, log)
-            login(child, "live", "live")
-            boot_seconds = time.monotonic() - began
+            with trace(state, out, "live"):
+                login(child, "live", "live")
+                boot_seconds = time.monotonic() - began
+                wait_handoff(child)
             log.flush()
             check_boot_errors(Path(log.name).read_text())
             guest(child, "df -h /; df -i /")
@@ -548,26 +573,30 @@ def main():
             child.sendline("doas poweroff")
             child.expect(pexpect.EOF)
             child.close()
+            installed_start = time.monotonic()
             child = start(args, state, log, installed=True)
-            login(child, "alice", "uflinux-test-password")
-            guest(child, 'case "$(uname -r)" in *-uflinux-x86_64) ;; *) exit 1 ;; esac', admin=False)
-            # No key was sent on the way in, so this shell being on the default
-            # entry is the fast path: the boot loader drew no menu and the machine
-            # never stopped between the firmware and the startup animation.
-            guest(child, "grep -qw splash /proc/cmdline; ! grep -qw loglevel=7 /proc/cmdline",
-                  admin=False)
-            guest(child, f"apk info -e musl={musl} musl-utils={musl}", admin=False)
-            guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e uflinux uflinux-desktop labwc linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k", admin=False)
-            # Authenticate doas normally before invoking the root-only test harness.
-            guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES', admin=False)
-            child.sendline("doas true")
-            child.expect(PASSWORD_PROMPT)
-            child.sendline("uflinux-test-password")
-            child.expect(SHELL_PROMPT)
-            guest(child, "test -f /run/uflinux-splash/completed; ! pgrep -x plymouthd")
+            with trace(state, out, "installed"):
+                login(child, "alice", "uflinux-test-password")
+                guest(child, 'case "$(uname -r)" in *-uflinux-x86_64) ;; *) exit 1 ;; esac', admin=False)
+                # No key was sent on the way in, so this shell being on the default
+                # entry is the fast path: the boot loader drew no menu and the machine
+                # never stopped between the firmware and the startup animation.
+                guest(child, "grep -qw splash /proc/cmdline; ! grep -qw loglevel=7 /proc/cmdline",
+                      admin=False)
+                guest(child, f"apk info -e musl={musl} musl-utils={musl}", admin=False)
+                guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e uflinux uflinux-desktop labwc linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k", admin=False)
+                # Authenticate doas normally before invoking the root-only test harness.
+                guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES', admin=False)
+                child.sendline("doas true")
+                child.expect(PASSWORD_PROMPT)
+                child.sendline("uflinux-test-password")
+                child.expect(SHELL_PROMPT)
+                wait_handoff(child)
             splash_report["installed_handoff_without_daemon"] = True
             try:
-                graphical_login(child, state)
+                handoff_seconds = time.monotonic() - installed_start
+                panel_seconds = graphical_login(child, state)
+                collect_idle(child, out / "session-idle-512m.json")
                 transfer(child, ROOT / "tests/settings-installed.py", "/run/uflinux-settings-installed.py")
                 guest(child, "python3 /run/uflinux-settings-installed.py")
             except RuntimeError:
@@ -587,17 +616,7 @@ def main():
                 raise RuntimeError("Installed Settings metrics were not recorded")
             settings_metrics = json.loads(records.group(1))
             (out / "settings-512m.json").write_text(json.dumps(settings_metrics, indent=2) + "\n")
-            # The whole-session baseline runs here, before the interactive launcher,
-            # authorization and power tests perturb the session. The settle window
-            # absorbs the Settings harness that has just closed its windows.
-            transfer(child, ROOT / "tests/session-idle-baseline.py", "/run/uflinux-session-idle.py")
-            guest(child, "python3 /run/uflinux-session-idle.py --settle-seconds 30")
-            idle = guest(child, "cat /run/uflinux-session-idle.json")
-            baseline = re.search(r"UFLINUX_SESSION_METRICS:(\{[^\r\n]*\})", idle)
-            if not baseline:
-                raise RuntimeError("The session idle baseline was not recorded")
-            (out / "session-idle-512m.json").write_text(
-                json.dumps(json.loads(baseline.group(1)), indent=2) + "\n")
+            collect_idle(child, out / "session-warmed-512m.json")
             # A real modifier-release opens the installed launcher on the
             # compositor-selected monitor; preserve a clean desktop screenshot.
             with qmp(state) as request:
@@ -673,6 +692,8 @@ def main():
             if sha(snapshot)!=iso_digest:
                 raise RuntimeError("The ISO changed while the VM was being tested")
         (out / "verified.json").write_text(json.dumps({"arch": args.arch, "mode": args.mode,
+            "installed_launch_to_handoff_seconds": round(handoff_seconds, 2),
+            "login_to_panel_seconds": round(panel_seconds, 2),
             "boot_seconds": round(boot_seconds, 2), "iso_bytes": iso_bytes,
             "installed_root_used_mib": installed_root_mib,
             "iso_sha256": iso_digest,

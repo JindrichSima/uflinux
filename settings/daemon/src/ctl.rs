@@ -95,6 +95,23 @@ fn run() -> Result<()> {
             Some("volume")=>Action::AdjustVolume{delta:number()?},
             Some("mute")=>Action::ToggleMute {},
             Some("network")=>Action::Networking{enabled:enabled()?},
+            Some("bluetooth") => {
+                let device=|| args.get(2).cloned().ok_or("Specify a Bluetooth device path");
+                match args.get(1).map(String::as_str) {
+                    Some("status")|None=>{let state: Snapshot=serde_json::from_str(&bus::session("GetState",None).await?).map_err(|_|"Invalid state")?;
+                        println!("{}",serde_json::to_string_pretty(&state.bluetooth).unwrap());return Ok(())},
+                    Some("on"|"off")=>Action::BluetoothPower{enabled:enabled()?},
+                    Some("scan")=>Action::BluetoothScan{},
+                    Some("stop")=>Action::BluetoothStopScan{},
+                    Some("pair")=>Action::BluetoothPair{device:device()?},
+                    Some("connect")=>Action::BluetoothConnect{device:device()?},
+                    Some("disconnect")=>Action::BluetoothDisconnect{device:device()?},
+                    Some("refresh")=>Action::BluetoothRefresh{device:device()?},
+                    Some("forget")=>Action::BluetoothUnpair{device:device()?},
+                    Some("set")=>Action::BluetoothControl{device:device()?,id:args.get(3).ok_or("Missing control")?.clone(),value:args.get(4).ok_or("Missing value")?.clone()},
+                    _=>return Err("Use bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set".into())
+                }
+            },
             Some("wifi")=>Action::Wifi{enabled:enabled()?},
             Some("scan")=>Action::Scan {},
             Some("vpn") if args.get(1).map(String::as_str)==Some("start")=>Action::VpnActivate {},
@@ -117,7 +134,7 @@ fn run() -> Result<()> {
                 if input.len()>MAX_REQUEST {return Err("Request too large".into());}
                 serde_json::from_str(&input).map_err(|_|"Invalid typed request".to_string())?
             }
-            _=>return Err("Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|vpn start|request|system-request < request.json".into()),
+            _=>return Err("Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn start|request|system-request < request.json".into()),
         };
         if system_boot
             && let Action::System { operation } = &action

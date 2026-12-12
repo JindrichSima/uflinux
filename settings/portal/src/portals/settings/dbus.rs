@@ -124,6 +124,14 @@ impl SettingsPortal {
                                     let _ = tx.try_send(());
                                 }
                             });
+                            // GSettings requires a read after subscribing to watch a key.
+                            if let Some(key) = key {
+                                let _ = settings.value(key);
+                            } else if let Some(schema) = settings.settings_schema() {
+                                for key in schema.list_keys() {
+                                    let _ = settings.value(&key);
+                                }
+                            }
                             // Keep the signal subscription for the lifetime of the portal.
                             std::mem::forget(settings);
                         }

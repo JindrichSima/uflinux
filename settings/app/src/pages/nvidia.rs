@@ -10,7 +10,8 @@ use std::{cell::RefCell, rc::Rc};
 /// edits, and the page is redrawn from the published `Nvidia` block, so the
 /// daemon stays the single writer and never has to guess whether apk worked.
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let (status_group, body) = status(app);
+    let headline = summary(parent, "applications-graphics-symbolic", "Graphics driver");
+    let (status_group, body) = status(app, &headline);
     let cards = card_section(app);
     let removal = removal_section(app);
     parent.append(&status_group);
@@ -36,17 +37,17 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 }
 
 /// Headline, the last helper error, the install switch and why it may be off.
-fn status(app: &Rc<App>) -> (Group, gtk::Box) {
-    let group = group_box("Status");
-    let headline_label = description("");
-    group.append(&headline_label);
+fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
+    let group = group_box("");
     let problem = note("");
     problem.set_visible(false);
     group.append(&problem);
     // Stays outside the body: on a machine with no NVIDIA card, including one
     // that is not 64-bit x86, this is the whole answer.
-    let no_card = note(NO_CARD_NOTE);
+    let no_card = description(NO_CARD_NOTE);
     no_card.set_visible(false);
+    no_card.set_justify(gtk::Justification::Center);
+    no_card.set_xalign(0.5);
     group.append(&no_card);
     let target = headline_label.downgrade();
     let trouble = problem.downgrade();
@@ -122,9 +123,6 @@ fn status(app: &Rc<App>) -> (Group, gtk::Box) {
 /// cannot drive it, because the reason it cannot is the page's main answer.
 fn card_section(app: &Rc<App>) -> Group {
     let group = group_box("NVIDIA graphics cards");
-    group.append(&description(
-        "Every NVIDIA PCI function in the machine, with the driver UFLinux recommends for it.",
-    ));
     let list = column();
     group.append(&list);
     let last = Rc::new(RefCell::new(String::new()));
@@ -156,7 +154,7 @@ fn card_section(app: &Rc<App>) -> Group {
             list.append(&empty("No NVIDIA graphics card was detected."));
         }
         for gpu in &state.nvidia.gpus {
-            list.append(&gpu_row(gpu));
+            list.append_row(&gpu_row(gpu));
         }
     });
     group
@@ -164,20 +162,24 @@ fn card_section(app: &Rc<App>) -> Group {
 
 /// One card: its PCI id, its name when something could supply one, and which
 /// driver it should be running.
-fn gpu_row(gpu: &NvidiaGpu) -> gtk::Box {
-    let box_row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    box_row.add_css_class("settings-row");
-    let summary = column();
-    summary.set_hexpand(true);
-    summary.append(&description(
-        gpu.name
-            .as_deref()
-            .filter(|name| !name.is_empty())
-            .unwrap_or("NVIDIA graphics card"),
-    ));
-    summary.append(&muted(&gpu_detail(gpu)));
-    box_row.append(&summary);
-    box_row
+fn gpu_row(gpu: &NvidiaGpu) -> adw::ExpanderRow {
+    let row = adw::ExpanderRow::builder()
+        .use_markup(false)
+        .title(
+            gpu.name
+                .as_deref()
+                .filter(|n| !n.is_empty())
+                .unwrap_or("NVIDIA graphics card"),
+        )
+        .subtitle(if gpu.open_compatible {
+            "Supports the NVIDIA open kernel module"
+        } else {
+            "Nouveau recommended"
+        })
+        .build();
+    row.add_prefix(&icon("video-display-symbolic", 24));
+    row.add_row(&info("Technical details", &gpu_detail(gpu), ""));
+    row
 }
 
 /// Removal, which is also the way back to the stock kernel. It is a button
@@ -194,6 +196,7 @@ fn removal_section(app: &Rc<App>) -> Group {
         }
     });
     remove.set_halign(gtk::Align::Start);
+    remove.add_css_class("destructive-action");
     let target = remove.downgrade();
     app.bind_for(Surface::Full, &remove, move |state| {
         if let Some(button) = target.upgrade() {
@@ -230,12 +233,12 @@ fn headline(nvidia: &Nvidia) -> String {
     }
     if !nvidia.installed && !nvidia.open_compatible {
         return format!(
-            "Your NVIDIA graphics card predates the Turing generation, so the open kernel module does not support it. UFLinux recommends staying on the open-source nouveau driver.{}",
+            "Your NVIDIA graphics card predates the Turing generation, so the open kernel module does not support it. UFlinux recommends staying on the open-source nouveau driver.{}",
             pre_turing(nvidia)
         );
     }
     if !nvidia.installed {
-        return "The NVIDIA open kernel module supports this graphics card. Installing it also installs the matching UFLinux kernel and switches the computer to it.".into();
+        return "The NVIDIA open kernel module supports this graphics card. Installing it also installs the matching UFlinux kernel and switches the computer to it.".into();
     }
     if nvidia.reboot_required {
         return "The driver is installed. Restart to finish.".into();
@@ -302,7 +305,7 @@ const NO_CARD_NOTE: &str = "The NVIDIA driver is only needed for NVIDIA hardware
 const INSTALL_BLOCKED_NOTE: &str = "The open kernel module cannot drive every card in this machine, so the driver cannot be installed on it.";
 const RESTART_NOTE: &str =
     "The installed driver and the running kernel disagree. Restart the computer to finish.";
-const REMOVAL_NOTE: &str = "The stock UFLinux kernel stays installed, and the computer goes back to the open-source nouveau driver the next time it starts.";
+const REMOVAL_NOTE: &str = "The stock UFlinux kernel stays installed, and the computer goes back to the open-source nouveau driver the next time it starts.";
 
 /// Secondary text inside a row: same look as a description, but not translated,
 /// because it is always data the machine produced.
@@ -403,7 +406,7 @@ mod tests {
         let state = card(false);
         assert_eq!(
             headline(&state),
-            "Your NVIDIA graphics card predates the Turing generation, so the open kernel module does not support it. UFLinux recommends staying on the open-source nouveau driver. Cards that have to stay on nouveau: 2204."
+            "Your NVIDIA graphics card predates the Turing generation, so the open kernel module does not support it. UFlinux recommends staying on the open-source nouveau driver. Cards that have to stay on nouveau: 2204."
         );
         assert!(!install_sensitive(&state));
         assert!(install_sensitive(&card(true)));
@@ -421,7 +424,7 @@ mod tests {
     fn an_open_ready_card_offers_the_install() {
         assert_eq!(
             headline(&card(true)),
-            "The NVIDIA open kernel module supports this graphics card. Installing it also installs the matching UFLinux kernel and switches the computer to it."
+            "The NVIDIA open kernel module supports this graphics card. Installing it also installs the matching UFlinux kernel and switches the computer to it."
         );
         assert!(install_sensitive(&card(true)));
     }

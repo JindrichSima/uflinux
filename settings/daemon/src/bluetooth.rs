@@ -1,7 +1,8 @@
-//! BlueZ client. Mirrors network.rs: an event-driven property cache that
-//! publishes a Bluetooth view into the settings snapshot. When org.bluez has
-//! no owner the view stays unavailable and costs nothing beyond one signal
-//! subscription on NameOwnerChanged.
+//! Settings owns one BlueZ cache for the entire desktop. No polling, including
+//! when an adapter is missing or bluetoothd isn't running.
+mod agent;
+mod modules;
+mod obex;
 use glib::variant::{ObjectPath, ToVariant};
 use settings_core::{
     bus::{self, Properties},
@@ -9,103 +10,163 @@ use settings_core::{
 };
 use std::{
     cell::{Cell, RefCell},
+    collections::{HashMap, HashSet},
+    fs,
+    path::Path,
     rc::Rc,
+    time::Duration,
 };
-
 const NAME: &str = "org.bluez";
 const ADAPTER: &str = "org.bluez.Adapter1";
 const DEVICE: &str = "org.bluez.Device1";
+const BATTERY: &str = "org.bluez.Battery1";
+const PROPS: &str = "org.freedesktop.DBus.Properties";
+const OM: &str = "org.freedesktop.DBus.ObjectManager";
+type Interfaces = HashMap<String, Properties>;
+type Objects = HashMap<ObjectPath, Interfaces>;
 
+pub fn fixture() -> bool {
+    std::env::var("UFLINUX_TEST_CONNMAN_FIXTURE").as_deref() == Ok("1")
+        && std::env::var("UFLINUX_TEST_BUS").as_deref() == Ok("1")
+}
+fn hardware() -> (bool, bool) {
+    if fixture() {
+        return (true, false);
+    }
+    if std::env::var("UFLINUX_RDS_SESSION").as_deref() == Ok("1") {
+        return (false, false);
+    }
+    let found = fs::read_dir("/sys/class/bluetooth")
+        .into_iter()
+        .flatten()
+        .flatten()
+        .any(|e| {
+            e.file_name()
+                .to_string_lossy()
+                .strip_prefix("hci")
+                .is_some_and(|s| s.parse::<u32>().is_ok())
+        });
+    let radios = fs::read_dir("/sys/class/rfkill")
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| {
+            fs::read_to_string(e.path().join("type")).is_ok_and(|s| s.trim() == "bluetooth")
+        })
+        .map(|e| fs::read_to_string(e.path().join("hard")).is_ok_and(|s| s.trim() == "1"))
+        .collect::<Vec<_>>();
+    (
+        found || !radios.is_empty(),
+        !radios.is_empty() && radios.iter().all(|v| *v),
+    )
+}
 pub struct Client {
-    subscriptions: RefCell<Vec<gio::SignalSubscription>>,
     bus: gio::DBusConnection,
+    session: gio::DBusConnection,
+    subscriptions: RefCell<Vec<gio::SignalSubscription>>,
+    objects: RefCell<Objects>,
+    owner: RefCell<String>,
+    epoch: Cell<u64>,
     view: RefCell<Bluetooth>,
-    /// Adapter paths from the last reload, so power/scan need no extra round trip.
-    adapters: RefCell<Vec<String>>,
     scheduled: Cell<bool>,
-    again: Cell<bool>,
+    scans: RefCell<HashSet<String>>,
+    scan_epoch: Cell<u64>,
+    agent: agent::Agent,
+    modules: modules::Modules,
+    obex: obex::Obex,
     emit: Rc<dyn Fn(Bluetooth)>,
 }
 impl Client {
     pub async fn new(
         system: &gio::DBusConnection,
+        session: &gio::DBusConnection,
         emit: Rc<dyn Fn(Bluetooth)>,
     ) -> Result<Rc<Self>> {
-        let bus = system.clone();
         let this = Rc::new(Self {
-            subscriptions: RefCell::new(Vec::new()),
-            bus,
-            view: RefCell::new(Bluetooth::default()),
-            adapters: RefCell::new(Vec::new()),
-            scheduled: Cell::new(false),
-            again: Cell::new(false),
+            bus: system.clone(),
+            session: session.clone(),
             emit,
+            objects: Default::default(),
+            subscriptions: Default::default(),
+            owner: Default::default(),
+            epoch: Default::default(),
+            view: Default::default(),
+            scheduled: Default::default(),
+            scans: Default::default(),
+            scan_epoch: Default::default(),
+            agent: Default::default(),
+            modules: Default::default(),
+            obex: Default::default(),
         });
-        // BlueZ reports everything through these three signals; subscribing
-        // narrowly (instead of every org.bluez signal) keeps reloads rare.
-        for (interface, member) in [
-            ("org.freedesktop.DBus.Properties", "PropertiesChanged"),
-            ("org.freedesktop.DBus.ObjectManager", "InterfacesAdded"),
-            ("org.freedesktop.DBus.ObjectManager", "InterfacesRemoved"),
-        ] {
-            let weak = Rc::downgrade(&this);
-            let subscription = this.bus.subscribe_to_signal(
+        let weak = Rc::downgrade(&this);
+        let dbus = "org.freedesktop.DBus";
+        this.subscriptions
+            .borrow_mut()
+            .push(system.subscribe_to_signal(
+                Some(dbus),
+                Some(dbus),
+                Some("NameOwnerChanged"),
+                None,
                 Some(NAME),
-                Some(interface),
-                Some(member),
-                None,
-                None,
                 gio::DBusSignalFlags::NONE,
                 move |_| {
                     if let Some(this) = weak.upgrade() {
-                        this.schedule();
+                        this.reset();
+                        this.refresh();
                     }
                 },
-            );
-            this.subscriptions.borrow_mut().push(subscription);
-        }
-        let weak = Rc::downgrade(&this);
-        let subscription = this.bus.subscribe_to_signal(
-            Some("org.freedesktop.DBus"),
-            Some("org.freedesktop.DBus"),
-            Some("NameOwnerChanged"),
-            Some("/org/freedesktop/DBus"),
-            Some(NAME),
-            gio::DBusSignalFlags::NONE,
-            move |_| {
-                if let Some(this) = weak.upgrade() {
-                    let task = this.clone();
-                    glib::MainContext::default().spawn_local(async move {
-                        task.initialize().await;
-                    });
-                }
-            },
-        );
-        this.subscriptions.borrow_mut().push(subscription);
-        this.initialize().await;
+            ));
+        let _ = this.reload().await;
         Ok(this)
     }
-    fn publish(&self) {
-        (self.emit)(self.view.borrow().clone());
-    }
-    fn schedule(self: &Rc<Self>) {
-        if self.scheduled.replace(true) {
-            self.again.set(true);
-            return;
-        }
-        let this = self.clone();
-        glib::idle_add_local_once(move || {
+    pub fn lock(self: &Rc<Self>) {
+        self.end_receive();
+        self.cancel_prompt();
+        let pairing = self.view.borrow().pairing.clone();
+        if let Some(path) = pairing {
+            let this = self.clone();
             glib::MainContext::default().spawn_local(async move {
-                let _ = this.reload().await;
-                this.scheduled.set(false);
-                if this.again.replace(false) {
-                    this.schedule();
-                }
+                let _ = this.call(&path, DEVICE, "CancelPairing", None).await;
             });
+        }
+        self.render();
+    }
+    fn reset(self: &Rc<Self>) {
+        self.epoch.set(self.epoch.get() + 1);
+        self.owner.borrow_mut().clear();
+        self.subscriptions.borrow_mut().truncate(1);
+        self.objects.borrow_mut().clear();
+        self.scans.borrow_mut().clear();
+        self.cancel_prompt();
+        self.view.borrow_mut().pairing = None;
+        self.render();
+    }
+    pub fn refresh(self: &Rc<Self>) {
+        let this = self.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let _ = this.reload().await;
         });
     }
-    async fn initialize(self: &Rc<Self>) {
-        let owner = bus::call(
+    pub async fn reload(self: &Rc<Self>) -> Result<()> {
+        let (available, blocked) = hardware();
+        let enabled = fixture() || Path::new("/etc/uflinux/bluetooth-enabled").exists();
+        {
+            let mut v = self.view.borrow_mut();
+            v.available = available;
+            v.blocked = blocked;
+            v.enabled = enabled;
+        }
+        if !available
+            || !enabled
+            || blocked
+            || std::env::var("UFLINUX_RDS_SESSION").as_deref() == Ok("1")
+        {
+            self.reset();
+            return Ok(());
+        }
+        let epoch = self.epoch.get() + 1;
+        self.epoch.set(epoch);
+        let result = bus::call(
             &self.bus,
             "org.freedesktop.DBus",
             "/org/freedesktop/DBus",
@@ -114,186 +175,371 @@ impl Client {
             Some(&(NAME,).to_variant()),
         )
         .await;
-        if owner.is_err() {
-            self.adapters.borrow_mut().clear();
-            *self.view.borrow_mut() = Bluetooth::default();
-            self.publish();
-            return;
+        if self.epoch.get() != epoch {
+            return Ok(());
         }
-        let _ = self.reload().await;
-    }
-    async fn managed_objects(&self) -> Result<glib::Variant> {
-        bus::call(
-            &self.bus,
-            NAME,
-            "/",
-            "org.freedesktop.DBus.ObjectManager",
-            "GetManagedObjects",
-            None,
-        )
-        .await
-    }
-    fn adapter_paths(&self) -> Vec<String> {
-        self.adapters.borrow().clone()
-    }
-    pub async fn reload(&self) -> Result<()> {
-        let reply = self.managed_objects().await?;
-        let Some(objects) = reply.get::<(
-            std::collections::HashMap<ObjectPath, std::collections::HashMap<String, Properties>>,
-        )>() else {
+        let Some((owner,)) = result.ok().and_then(|v| v.get::<(String,)>()) else {
+            self.reset();
+            return Ok(());
+        };
+        if *self.owner.borrow() != owner {
+            self.owner.replace(owner.clone());
+            self.subscriptions.borrow_mut().truncate(1);
+            for (interface, member) in [
+                (PROPS, "PropertiesChanged"),
+                (OM, "InterfacesAdded"),
+                (OM, "InterfacesRemoved"),
+            ] {
+                let weak = Rc::downgrade(self);
+                self.subscriptions
+                    .borrow_mut()
+                    .push(self.bus.subscribe_to_signal(
+                        Some(&owner),
+                        Some(interface),
+                        Some(member),
+                        None,
+                        None,
+                        gio::DBusSignalFlags::NONE,
+                        move |signal| {
+                            if let Some(this) = weak.upgrade() {
+                                this.change(signal)
+                            }
+                        },
+                    ));
+            }
+            self.register_agent(&owner);
+        }
+        let result = bus::call(&self.bus, &owner, "/", OM, "GetManagedObjects", None).await;
+        if self.epoch.get() != epoch {
+            return Ok(());
+        }
+        let Some((mut objects,)) = result?.get::<(Objects,)>() else {
             return Err("Invalid BlueZ object list".into());
         };
-        let mut view = Bluetooth::default();
-        let mut adapters = Vec::new();
-        for (path, interfaces) in objects.0 {
-            let path = path.to_string();
-            if let Some(adapter) = interfaces.get(ADAPTER) {
-                adapters.push(path.clone());
-                view.powered |= bus::boolean(adapter, "Powered");
-                view.discovering |= bus::boolean(adapter, "Discovering");
-            }
-            let Some(device) = interfaces.get(DEVICE) else {
-                continue;
-            };
-            let battery = interfaces
-                .get("org.bluez.Battery1")
-                .and_then(|p| p.get("Percentage"))
-                .and_then(|v| v.get::<u8>())
-                .or_else(|| device.get("Battery").and_then(|v| v.get::<u8>()));
-            view.devices.push(BluetoothDevice {
-                path,
-                name: bus::text(device, "Name"),
-                alias: bus::text(device, "Alias"),
-                paired: bus::boolean(device, "Paired"),
-                trusted: bus::boolean(device, "Trusted"),
-                connected: bus::boolean(device, "Connected"),
-                rssi: device.get("RSSI").and_then(|v| v.get::<i16>()),
-                battery,
-            });
-        }
-        view.available = !adapters.is_empty();
-        view.devices.sort_by(|a, b| {
-            (b.connected, b.paired, a.name.to_lowercase()).cmp(&(
-                a.connected,
-                a.paired,
-                b.name.to_lowercase(),
-            ))
+        objects.retain(|_, i| {
+            i.retain(|k, _| matches!(k.as_str(), DEVICE | ADAPTER | BATTERY));
+            !i.is_empty()
         });
-        view.devices.truncate(64);
-        *self.adapters.borrow_mut() = adapters;
-        *self.view.borrow_mut() = view;
-        self.publish();
+        self.objects.replace(objects);
+        self.render();
         Ok(())
     }
-    async fn device_call(&self, path: &str, method: &str) -> Result<()> {
-        validate::bluetooth_device(path)?;
-        if !self.view.borrow().devices.iter().any(|d| d.path == path) {
-            return Err("The Bluetooth device is no longer available".into());
+    fn change(self: &Rc<Self>, signal: gio::DBusSignalRef<'_>) {
+        if signal.sender_name != *self.owner.borrow() {
+            return;
         }
-        bus::call(&self.bus, NAME, path, DEVICE, method, None)
+        let mut objects = self.objects.borrow_mut();
+        let mut urgent = false;
+        match signal.signal_name {
+            "PropertiesChanged" => {
+                // GATT traffic can contain sensor readings or audio. Filter
+                // the interface before expanding any changed properties.
+                let interface = signal.parameters.child_value(0);
+                if !matches!(interface.str(), Some(ADAPTER | DEVICE | BATTERY)) {
+                    return;
+                }
+                let Some((iface, values, invalid)) =
+                    signal.parameters.get::<(String, Properties, Vec<String>)>()
+                else {
+                    return;
+                };
+                let Ok(path) = ObjectPath::try_from(signal.object_path) else {
+                    return;
+                };
+                let props = objects.entry(path).or_default().entry(iface).or_default();
+                urgent = values.contains_key("Connected") || values.contains_key("Powered");
+                props.extend(values);
+                for k in invalid {
+                    props.remove(&k);
+                }
+            }
+            "InterfacesAdded" => {
+                let Some((p, mut i)) = signal.parameters.get::<(ObjectPath, Interfaces)>() else {
+                    return;
+                };
+                i.retain(|k, _| matches!(k.as_str(), ADAPTER | DEVICE | BATTERY));
+                if i.is_empty() {
+                    return;
+                }
+                objects.entry(p).or_default().extend(i);
+            }
+            "InterfacesRemoved" => {
+                let Some((p, keys)) = signal.parameters.get::<(ObjectPath, Vec<String>)>() else {
+                    return;
+                };
+                if let Some(i) = objects.get_mut(&p) {
+                    for k in keys {
+                        i.remove(&k);
+                    }
+                    if i.is_empty() {
+                        objects.remove(&p);
+                    }
+                    urgent = true;
+                } else {
+                    return;
+                }
+            }
+            _ => return,
+        }
+        drop(objects);
+        if urgent {
+            self.render()
+        } else if !self.scheduled.replace(true) {
+            let weak = Rc::downgrade(self);
+            glib::timeout_add_local_once(Duration::from_millis(120), move || {
+                if let Some(this) = weak.upgrade() {
+                    this.scheduled.set(false);
+                    this.render()
+                }
+            });
+        }
+    }
+    fn adapters(&self, powered: bool) -> Vec<String> {
+        self.objects
+            .borrow()
+            .iter()
+            .filter_map(|(p, i)| {
+                i.get(ADAPTER)
+                    .filter(|a| !powered || bus::boolean(a, "Powered"))
+                    .map(|_| p.to_string())
+            })
+            .collect()
+    }
+    fn render(self: &Rc<Self>) {
+        let adapters = self.adapters(true);
+        let mut list = Vec::new();
+        for (path, i) in self.objects.borrow().iter() {
+            let Some(d) = i.get(DEVICE) else { continue };
+            if !adapters
+                .iter()
+                .any(|a| path.rsplit_once('/').is_some_and(|(p, _)| p == a))
+            {
+                continue;
+            }
+            let connected = bus::boolean(d, "Connected");
+            let paired = bus::boolean(d, "Paired");
+            if !connected
+                && !paired
+                && self.scans.borrow().is_empty()
+                && self.view.borrow().pairing.as_deref() != Some(path.as_str())
+            {
+                continue;
+            }
+            list.push(BluetoothDevice {
+                path: path.to_string(),
+                connected,
+                paired,
+                name: bus::text(d, "Name"),
+                alias: bus::text(d, "Alias"),
+                icon: bus::text(d, "Icon"),
+                address: bus::text(d, "Address"),
+                trusted: bus::boolean(d, "Trusted"),
+                rssi: if paired || connected {
+                    None
+                } else {
+                    d.get("RSSI").and_then(|v| v.get())
+                },
+                battery: i
+                    .get(BATTERY)
+                    .and_then(|b| b.get("Percentage"))
+                    .and_then(|v| v.get())
+                    .filter(|v: &u8| *v <= 100),
+                ..Default::default()
+            });
+        }
+        list.sort_by_cached_key(|d| {
+            (
+                !d.connected,
+                !d.paired,
+                d.alias.to_lowercase(),
+                d.path.clone(),
+            )
+        });
+        list.truncate(128);
+        self.modules.reconcile(self, &mut list);
+        if adapters.is_empty() {
+            self.scans.borrow_mut().clear();
+            self.cancel_prompt();
+            self.view.borrow_mut().pairing = None;
+            self.stop_obex();
+        }
+        let mut v = self.view.borrow_mut();
+        v.running = !self.owner.borrow().is_empty();
+        v.powered = !adapters.is_empty();
+        v.discovering = !self.scans.borrow().is_empty();
+        for d in &list {
+            if d.connected
+                && d.battery.is_some_and(|b| b <= 15)
+                && v.devices.iter().any(|old| {
+                    old.path == d.path && old.connected && old.battery.is_some_and(|b| b > 15)
+                })
+            {
+                self.notice(
+                    "Low Bluetooth battery",
+                    &format!("{} · {}%", d.alias, d.battery.unwrap()),
+                );
+            }
+        }
+        v.devices = list;
+        (self.emit)(v.clone());
+    }
+    async fn call(
+        &self,
+        path: &str,
+        iface: &str,
+        method: &str,
+        params: Option<&glib::Variant>,
+    ) -> Result<()> {
+        let owner = self.owner.borrow().clone();
+        if owner.is_empty() {
+            return Err("Bluetooth is off".into());
+        }
+        bus::call(&self.bus, &owner, path, iface, method, params)
             .await
             .map(|_| ())
     }
-    pub async fn execute(&self, action: &Action) -> Result<()> {
+    async fn set(&self, path: &str, iface: &str, key: &str, v: glib::Variant) -> Result<()> {
+        self.call(path, PROPS, "Set", Some(&(iface, key, v).to_variant()))
+            .await
+    }
+    async fn stop_scan(self: &Rc<Self>) {
+        self.scan_epoch.set(self.scan_epoch.get() + 1);
+        let scans = self.scans.take();
+        self.render();
+        for p in scans {
+            let _ = self.call(&p, ADAPTER, "StopDiscovery", None).await;
+        }
+    }
+    pub async fn execute(self: &Rc<Self>, action: &Action) -> Result<()> {
         match action {
             Action::BluetoothPower { enabled } => {
-                let adapters = self.adapter_paths();
-                if adapters.is_empty() {
-                    return Err("No Bluetooth adapter is available".into());
-                }
-                for path in adapters {
-                    bus::call(
-                        &self.bus,
-                        NAME,
-                        &path,
-                        ADAPTER,
-                        "SetProperty",
-                        Some(&("Powered", enabled.to_variant()).to_variant()),
-                    )
-                    .await?;
+                for p in self.adapters(false) {
+                    self.set(&p, ADAPTER, "Powered", enabled.to_variant())
+                        .await?;
                 }
             }
             Action::BluetoothScan {} => {
-                // BlueZ answers StartDiscovery with org.bluez.Error.InProgress
-                // when a discovery is already running, and refuses outright
-                // when the adapter is off. Telling those apart keeps an
-                // already-scanning adapter from reporting "turn Bluetooth on".
-                let adapters = self.adapter_paths();
-                if adapters.is_empty() {
-                    return Err("No Bluetooth adapter is available".into());
-                }
                 if !self.view.borrow().powered {
                     return Err("Turn Bluetooth on before scanning".into());
                 }
+                let generation = self.scan_epoch.get() + 1;
+                self.scan_epoch.set(generation);
                 let mut failure = None;
-                for path in adapters {
-                    if let Err(error) =
-                        bus::call(&self.bus, NAME, &path, ADAPTER, "StartDiscovery", None).await
-                    {
-                        // Already discovering counts as a started scan; the
-                        // PropertiesChanged signal refreshes the view anyway.
-                        if !error.contains("org.bluez.Error.InProgress") {
-                            failure.get_or_insert(error);
+                for p in self.adapters(true) {
+                    if self.scans.borrow().contains(&p) {
+                        continue;
+                    }
+                    match self.call(&p, ADAPTER, "StartDiscovery", None).await {
+                        Ok(()) if self.scan_epoch.get() == generation => {
+                            self.scans.borrow_mut().insert(p);
                         }
+                        Ok(()) => {
+                            let _ = self.call(&p, ADAPTER, "StopDiscovery", None).await;
+                        }
+                        Err(e) => failure = Some(e),
                     }
                 }
-                // A scan may already be running on every adapter, in which
-                // case the cached view says so even though each call failed.
-                if self.view.borrow().discovering {
-                    return Ok(());
+                if self.scans.borrow().is_empty() {
+                    return Err(failure.unwrap_or("Scan cancelled".into()));
                 }
-                if let Some(error) = failure {
-                    return Err(error);
-                }
+                self.render();
+                let weak = Rc::downgrade(self);
+                glib::timeout_add_local_once(Duration::from_secs(30), move || {
+                    if let Some(this) = weak.upgrade()
+                        && this.scan_epoch.get() == generation
+                    {
+                        glib::MainContext::default().spawn_local(async move {
+                            this.stop_scan().await;
+                        });
+                    }
+                });
             }
-            Action::BluetoothPair { device } => self.device_call(device, "Pair").await?,
-            Action::BluetoothUnpair { device } => {
+            Action::BluetoothStopScan {} => self.stop_scan().await,
+            Action::BluetoothReply { id, answer } => self.reply(*id, answer.as_deref())?,
+            Action::BluetoothCancelPair {} => {
+                self.cancel_prompt();
+                let path = self
+                    .view
+                    .borrow()
+                    .pairing
+                    .clone()
+                    .ok_or("No pending pairing")?;
+                self.call(&path, DEVICE, "CancelPairing", None).await?;
+            }
+            Action::BluetoothReceive { .. }
+            | Action::BluetoothTransfer { .. }
+            | Action::BluetoothSend { .. } => return self.transfer(action).await,
+            Action::BluetoothPair { device }
+            | Action::BluetoothUnpair { device }
+            | Action::BluetoothConnect { device }
+            | Action::BluetoothDisconnect { device }
+            | Action::BluetoothRename { device, .. }
+            | Action::BluetoothRefresh { device }
+            | Action::BluetoothUnlock { device, .. }
+            | Action::BluetoothAlerts { device, .. }
+            | Action::BluetoothControl { device, .. }
+            | Action::BluetoothTrust { device, .. } => {
                 validate::bluetooth_device(device)?;
-                if !self.view.borrow().devices.iter().any(|d| d.path == *device) {
-                    return Err("The Bluetooth device is no longer available".into());
+                let dev = self
+                    .view
+                    .borrow()
+                    .devices
+                    .iter()
+                    .find(|d| d.path == *device)
+                    .cloned()
+                    .ok_or("Bluetooth device is no longer available")?;
+                match action {
+                    Action::BluetoothPair { .. } => {
+                        if self.view.borrow().pairing.is_some() {
+                            return Err("Another pairing is in progress".into());
+                        }
+                        self.view.borrow_mut().pairing = Some(device.clone());
+                        self.stop_scan().await;
+                        let result = self.call(device, DEVICE, "Pair", None).await;
+                        self.cancel_prompt();
+                        self.view.borrow_mut().pairing = None;
+                        self.render();
+                        result?;
+                    }
+                    Action::BluetoothUnpair { .. } => {
+                        let (parent, _) =
+                            device.rsplit_once('/').ok_or("Invalid Bluetooth device")?;
+                        let p =
+                            ObjectPath::try_from(device.as_str()).map_err(|_| "Invalid device")?;
+                        self.call(parent, ADAPTER, "RemoveDevice", Some(&(p,).to_variant()))
+                            .await?;
+                        self.modules.forget(&dev);
+                    }
+                    Action::BluetoothConnect { .. } => {
+                        self.call(device, DEVICE, "Connect", None).await?
+                    }
+                    Action::BluetoothDisconnect { .. } => {
+                        self.call(device, DEVICE, "Disconnect", None).await?
+                    }
+                    Action::BluetoothTrust { enabled, .. } => {
+                        self.set(device, DEVICE, "Trusted", enabled.to_variant())
+                            .await?
+                    }
+                    Action::BluetoothRename { alias, .. } => {
+                        if alias.len() > 128 || alias.chars().any(char::is_control) {
+                            return Err("Invalid device name".into());
+                        }
+                        self.set(device, DEVICE, "Alias", alias.trim().to_variant())
+                            .await?;
+                    }
+                    Action::BluetoothRefresh { .. } => self.modules.probe(self, &dev)?,
+                    Action::BluetoothUnlock { key, remember, .. } => {
+                        self.modules.unlock(self, &dev, key, *remember)?
+                    }
+                    Action::BluetoothAlerts { alerts, .. } => self.modules.alerts(&dev, alerts)?,
+                    Action::BluetoothControl { id, value, .. } => {
+                        self.modules.set(self, &dev, id, value)?
+                    }
+                    _ => unreachable!(),
                 }
-                let _ = bus::call(&self.bus, NAME, device, DEVICE, "Disconnect", None).await;
-                let parent = device
-                    .rsplit_once('/')
-                    .map(|(parent, _)| parent.to_string())
-                    .unwrap_or_default();
-                if !self.adapters.borrow().iter().any(|a| *a == parent) {
-                    return Err("Invalid Bluetooth device".into());
-                }
-                let path =
-                    ObjectPath::try_from(device.clone()).map_err(|_| "Invalid Bluetooth device")?;
-                bus::call(
-                    &self.bus,
-                    NAME,
-                    &parent,
-                    ADAPTER,
-                    "RemoveDevice",
-                    Some(&(path,).to_variant()),
-                )
-                .await
-                .map(|_| ())?;
+                self.render();
             }
-            Action::BluetoothTrust { device, enabled } => {
-                validate::bluetooth_device(device)?;
-                if !self.view.borrow().devices.iter().any(|d| d.path == *device) {
-                    return Err("The Bluetooth device is no longer available".into());
-                }
-                bus::call(
-                    &self.bus,
-                    NAME,
-                    device,
-                    DEVICE,
-                    "SetProperty",
-                    Some(&("Trusted", enabled.to_variant()).to_variant()),
-                )
-                .await
-                .map(|_| ())?;
-            }
-            Action::BluetoothConnect { device } => self.device_call(device, "Connect").await?,
-            Action::BluetoothDisconnect { device } => {
-                self.device_call(device, "Disconnect").await?
-            }
-            _ => return Err("Not a Bluetooth action".into()),
+            _ => return Err("Unknown Bluetooth operation".into()),
         }
         Ok(())
     }

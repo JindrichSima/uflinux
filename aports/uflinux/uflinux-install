@@ -66,6 +66,11 @@ def configure_early_graphics(target, kernel, drm=Path('/sys/class/drm')):
                 paths.add(str(module.relative_to(target / 'lib/modules' / kernel)).split('.ko', 1)[0] + '.ko*')
     feature = target / 'etc/mkinitfs/features.d/uflinux-graphics.modules'
     feature.parent.mkdir(parents=True, exist_ok=True)
+    # Keep the initramfs load list independent from administrator /etc/modules.
+    names = {Path(path).name.split('.ko', 1)[0] for path in paths}
+    (target / 'etc/uflinux').mkdir(parents=True, exist_ok=True)
+    (target / 'etc/uflinux/early-gpu').write_text(''.join(name + '\n' for name in sorted(names)))
+    feature.with_suffix('.files').write_text('/etc/uflinux/early-gpu\n')
     feature.write_text(''.join(path + '\n' for path in sorted(paths)))
 
 

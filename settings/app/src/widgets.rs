@@ -51,11 +51,19 @@ const TOAST_KEY: &str = "uflinux-toasts";
 
 impl Append for gtk::Box {
     fn append_row(&self, row: &impl IsA<gtk::Widget>) {
-        if row.as_ref().is::<Combo>() {
-            // AdwComboRow relies on its parent list box to dispatch activation.
-            let group = group_box("");
+        if row.as_ref().is::<Row>() {
+            // Adjacent rows form one native boxed list, including dialog forms.
+            let group = self
+                .last_child()
+                .and_downcast::<Group>()
+                .filter(|g| g.has_css_class("auto-group"))
+                .unwrap_or_else(|| {
+                    let group = group_box("");
+                    group.add_css_class("auto-group");
+                    self.append(&group);
+                    group
+                });
             group.add(row.as_ref());
-            self.append(&group);
         } else {
             self.append(row);
         }
@@ -100,6 +108,7 @@ impl Banner {
     pub fn set_message(&self, message: &str) {
         if let Some(banner) = self.0.upgrade() {
             banner.set_title(message);
+            banner.set_revealed(!message.is_empty());
         }
     }
     pub fn is_alive(&self) -> bool {
@@ -116,6 +125,7 @@ pub fn tr(text: &str) -> glib::GString {
 pub fn description(text: &str) -> gtk::Label {
     let label = gtk::Label::new(Some(&tr(text)));
     label.set_wrap(true);
+    label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
     label.set_xalign(0.);
     label.add_css_class("dim-label");
     label
@@ -142,7 +152,11 @@ pub fn row(text: &str, control: &impl IsA<gtk::Widget>) -> Row {
     control
         .as_ref()
         .update_property(&[gtk::accessible::Property::Label(tr(text).as_ref())]);
-    let row = adw::ActionRow::builder().title(tr(text)).build();
+    let row = adw::ActionRow::builder()
+        .use_markup(false)
+        .title(tr(text))
+        .build();
+    control.as_ref().set_valign(gtk::Align::Center);
     row.add_suffix(control);
     row.set_activatable_widget(Some(control));
     // Making a control the row's activatable widget also labels it with the
@@ -164,7 +178,7 @@ pub fn row(text: &str, control: &impl IsA<gtk::Widget>) -> Row {
 pub fn group_box(name: &str) -> Group {
     let group = adw::PreferencesGroup::new();
     if !name.is_empty() {
-        group.set_title(tr(name).as_ref());
+        group.set_title(&glib::markup_escape_text(&tr(name)));
     }
     group
 }
@@ -201,10 +215,6 @@ pub fn set_field_text(field: &Field, text: &str) {
 pub fn on_field_changed(field: &Field, changed: impl Fn() + 'static) {
     field.connect_notify_local(Some("text"), move |_, _| changed());
 }
-/// A row's title doubles as its placeholder, so there is nothing to say here.
-pub fn set_placeholder(field: &Field, text: &str) {
-    let _ = (field, text);
-}
 pub fn focus(field: &Field) {
     field.grab_focus();
 }
@@ -222,6 +232,7 @@ pub fn combo_row<W: Append + ?Sized>(
     selected: u32,
 ) -> Combo {
     let combo = adw::ComboRow::builder()
+        .use_markup(false)
         .title(tr(name))
         .model(&gtk::StringList::new(items))
         .build();
@@ -237,19 +248,22 @@ pub fn combo_text(combo: &Combo) -> String {
         .map(|item| item.string().into())
         .unwrap_or_default()
 }
-/// Search inside a long list, when there is one. The property arrived in
-/// libadwaita 1.8; asking for it by name keeps the call harmless on a system
-/// that predates it, which is the same floor the package depends on.
+/// AdwComboRow needs an expression for filtering a string model.
 pub fn combo_enable_search(combo: &Combo, enabled: bool) {
-    if combo.find_property("enable-search").is_some() {
-        combo.set_property("enable-search", enabled);
-    }
+    combo.set_expression(Some(gtk::PropertyExpression::new(
+        gtk::StringObject::static_type(),
+        gtk::Expression::NONE,
+        "string",
+    )));
+    combo.set_search_match_mode(gtk::StringFilterMatchMode::Substring);
+    combo.set_enable_search(enabled);
 }
 /// A pick-one list whose contents change while the page stays open: the page
 /// holds the model and splices it, and the row shows what is in it now. No
 /// factory is needed: the items are strings, as they are for `GtkDropDown`.
 pub fn combo_model<W: Append + ?Sized>(parent: &W, name: &str, model: &gtk::StringList) -> Combo {
     let combo = adw::ComboRow::builder()
+        .use_markup(false)
         .title(tr(name))
         .model(model)
         .build();
@@ -260,6 +274,7 @@ pub fn combo_model<W: Append + ?Sized>(parent: &W, name: &str, model: &gtk::Stri
 /// status page, at the head of the space the list would have filled.
 pub fn empty(text: &str) -> gtk::Widget {
     let status = adw::StatusPage::builder().title(tr(text)).build();
+    status.add_css_class("compact");
     status.set_valign(gtk::Align::Start);
     status.set_margin_top(18);
     status.set_margin_bottom(18);
@@ -278,15 +293,11 @@ pub fn toast(window: &gtk::Window, message: &str) {
         overlay.add_toast(adw::Toast::builder().title(tr(message).as_str()).build());
     }
 }
-/// The user's own dark or light choice, applied to this process. The image's
-/// GSettings override is what `ColorScheme::Default` follows, so a choice here
-/// has to be an explicit one to take precedence over it.
+/// Apply the same effective session preference as the resident shell.
 pub fn apply_color_scheme(scheme: &str) {
     let want = match scheme {
-        "force-dark" => adw::ColorScheme::ForceDark,
-        "force-light" => adw::ColorScheme::ForceLight,
-        "prefer-dark" => adw::ColorScheme::PreferDark,
-        _ => adw::ColorScheme::Default,
+        settings_core::theme::LIGHT => adw::ColorScheme::ForceLight,
+        _ => adw::ColorScheme::ForceDark,
     };
     let manager = adw::StyleManager::default();
     if manager.color_scheme() != want {
@@ -312,6 +323,16 @@ pub fn toggle<W: Append + ?Sized>(
     action: impl Fn(bool) -> Action + 'static,
 ) {
     let switch = adw::SwitchRow::builder().title(tr(name)).build();
+    let symbol = match name {
+        "Mute output" => "audio-volume-muted-symbolic",
+        "Mute microphone" => "microphone-sensitivity-muted-symbolic",
+        "Wi-Fi" => "network-wireless-symbolic",
+        "Bluetooth" => "bluetooth-active-symbolic",
+        _ => "",
+    };
+    if !symbol.is_empty() {
+        switch.add_prefix(&icon(symbol, 18));
+    }
     let guard = Rc::new(Cell::new(false));
     let weak = Rc::downgrade(app);
     let flag = guard.clone();
@@ -341,7 +362,18 @@ pub fn slider<W: Append + ?Sized>(
     action: impl Fn(f64) -> Action + 'static,
 ) {
     let scale = slider_control(app, surface, name, get, action);
-    let row = adw::ActionRow::builder().title(tr(name)).build();
+    let row = adw::ActionRow::builder()
+        .use_markup(false)
+        .title(tr(name))
+        .build();
+    let symbol = match name {
+        "Input volume" => "audio-input-microphone-symbolic",
+        "Output volume" | "Volume" => "audio-volume-high-symbolic",
+        "Balance (left → right)" => "audio-speakers-symbolic",
+        _ if name.ends_with("(DDC/CI)") => "display-brightness-symbolic",
+        _ => "audio-x-generic-symbolic",
+    };
+    row.add_prefix(&icon(symbol, 18));
     row.add_suffix(&scale);
     parent.append_row(&row);
 }
@@ -357,7 +389,7 @@ pub fn slider_control(
     let scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0., 100., 1.);
     scale.set_valign(gtk::Align::Center);
     scale.set_hexpand(true);
-    scale.set_width_request(150);
+    scale.set_width_request(112);
     scale.set_draw_value(true);
     scale.set_digits(0);
     scale.update_property(&[gtk::accessible::Property::Label(&tr(name))]);
@@ -475,11 +507,14 @@ pub fn dialog(app: &Rc<App>, name: &str) -> (Dialog, gtk::Box) {
         .hscrollbar_policy(gtk::PolicyType::Never)
         .child(&content)
         .build();
+    let view = adw::ToolbarView::new();
+    view.add_top_bar(&adw::HeaderBar::new());
+    view.set_content(Some(&scroller));
     let dialog = adw::Dialog::builder()
         .title(name)
         .content_width(520)
         .content_height(420)
-        .child(&scroller)
+        .child(&view)
         .build();
     (Dialog(dialog, app.parent()), content)
 }
@@ -495,14 +530,15 @@ pub fn error_banner() -> (Banner, gtk::Widget) {
 /// the widget the stack page holds. A clamp keeps a group's lines to a readable
 /// width on a wide window, which a plain box lets run to the horizon.
 pub fn page_body() -> (gtk::Box, gtk::Widget) {
-    let content = column();
-    content.set_margin_start(24);
-    content.set_margin_end(24);
-    content.set_margin_top(18);
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 24);
+    content.set_widget_name("page-content");
+    content.set_margin_start(20);
+    content.set_margin_end(20);
+    content.set_margin_top(12);
     content.set_margin_bottom(24);
     let clamp = adw::Clamp::builder()
-        .maximum_size(760)
-        .tightening_threshold(600)
+        .maximum_size(700)
+        .tightening_threshold(540)
         .child(&content)
         .build();
     let scroller = gtk::ScrolledWindow::builder()
@@ -531,7 +567,6 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     window.set_widget_name("settings-window");
     let view = adw::ToolbarView::new();
     let (banner, strip) = error_banner();
-    view.add_top_bar(&strip);
     view.add_top_bar(&adw::HeaderBar::new());
     let search = gtk::SearchEntry::new();
     search.set_placeholder_text(Some(&tr("Search settings")));
@@ -546,28 +581,13 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     navigation.set_vexpand(true);
     let section = adw::SidebarSection::new();
     for (id, name) in crate::app::PAGES {
-        let icon = match *id {
-            "network" => "network-wired-symbolic",
-            "displays" => "video-display-symbolic",
-            "audio" => "audio-speakers-symbolic",
-            "power" => "battery-full-symbolic",
-            "performance" => "power-profile-performance-symbolic",
-            "default-apps" => "application-x-executable-symbolic",
-            "datetime" => "preferences-system-time-symbolic",
-            "appearance" => "preferences-desktop-wallpaper-symbolic",
-            "screen-capture" => "camera-photo-symbolic",
-            "remote-desktop" => "preferences-desktop-remote-desktop-symbolic",
-            "printing" => "printer-symbolic",
-            "nvidia" => "applications-graphics-symbolic",
-            "about" => "help-about-symbolic",
-            _ => "preferences-system-symbolic",
-        };
-        section.append(
-            adw::SidebarItem::builder()
-                .title(tr(name))
-                .icon_name(icon)
-                .build(),
-        );
+        let icon = page_icon(id);
+        let item=adw::SidebarItem::builder().title(tr(name)).icon_name(icon).build();
+        if *id=="bluetooth" {
+            app.bluetooth_item.set(Some(&item));
+            item.set_visible(app.state.borrow().bluetooth.available);
+        }
+        section.append(item);
     }
     navigation.append(section);
     navigation.set_selected(0);
@@ -578,7 +598,11 @@ pub fn full_window(app: &Rc<App>) -> Shell {
         .build();
     let sidebar_body = gtk::Box::new(gtk::Orientation::Vertical, 0);
     sidebar_body.append(&search);
-    sidebar_body.append(&sidebar_list);
+    let results = gtk::Stack::new();
+    results.set_vhomogeneous(false);
+    results.set_hhomogeneous(false);
+    results.add_named(&sidebar_list, Some("pages"));
+    sidebar_body.append(&results);
     let sidebar_header = adw::HeaderBar::new();
     sidebar_header.set_show_title(false);
     sidebar_header.set_visible(false);
@@ -588,9 +612,16 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     sidebar.set_content(Some(&sidebar_body));
     let sidebar_page = adw::NavigationPage::new(&sidebar, &tr("Settings"));
     let toasts = adw::ToastOverlay::new();
-    toasts.set_child(Some(&stack));
-    view.set_content(Some(&toasts));
-    let content_page = adw::NavigationPage::new(&view, &tr("Network"));
+    view.set_content(Some(&stack));
+    let root = adw::NavigationPage::with_tag(&view, &tr("Network"), "root");
+    let history = adw::NavigationView::new();
+    history.add(&root);
+    let frame = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    frame.append(&strip);
+    history.set_vexpand(true);
+    frame.append(&history);
+    toasts.set_child(Some(&frame));
+    let content_page = adw::NavigationPage::new(&toasts, &tr("Settings"));
     let split = adw::NavigationSplitView::builder()
         .sidebar(&sidebar_page)
         .content(&content_page)
@@ -599,7 +630,7 @@ pub fn full_window(app: &Rc<App>) -> Shell {
         .show_content(true)
         .build();
     window.set_content(Some(&split));
-    window.set_size_request(440, 420);
+    window.set_size_request(320, 420);
     let breakpoint = adw::Breakpoint::new(
         adw::BreakpointCondition::parse("max-width: 720sp").expect("valid breakpoint"),
     );
@@ -641,23 +672,8 @@ pub fn full_window(app: &Rc<App>) -> Shell {
             app.open_page(id);
         }
     });
-    let weak = Rc::downgrade(app);
-    let layout = split.downgrade();
-    search.connect_search_changed(move |search| {
-        if let (Some(app), Some(split)) = (weak.upgrade(), layout.upgrade())
-            && !split.is_collapsed()
-        {
-            app.search_match(&search.text().trim().to_lowercase());
-        }
-    });
-    let weak = Rc::downgrade(app);
-    search.connect_activate(move |search| {
-        if let Some(app) = weak.upgrade() {
-            app.search_match(&search.text().trim().to_lowercase());
-        }
-    });
-    search.connect_stop_search(|search| search.set_text(""));
-    stack_connect(app, &stack, &navigation, &content_page);
+    crate::search::install(app, &window, &split, &search, &results);
+    stack_connect(app, &stack, &navigation, &root);
     let weak = Rc::downgrade(app);
     window.connect_close_request(move |_| {
         if let Some(app) = weak.upgrade() {
@@ -728,6 +744,141 @@ pub fn show_full_page(window: &gtk::Window) {
         .and_then(|window| window.content())
         .and_downcast::<adw::NavigationSplitView>()
     {
+        if let Some(sidebar) = split.sidebar()
+            && let Some(entry) = find_widget::<gtk::SearchEntry>(sidebar.upcast_ref())
+        {
+            entry.set_text("");
+        }
+        if let Some(content) = split.content()
+            && let Some(history) = find_widget::<adw::NavigationView>(content.upcast_ref())
+        {
+            history.pop_to_tag("root");
+        }
         split.set_show_content(true);
     }
+}
+
+pub fn page_icon(id: &str) -> &'static str {
+    match id {
+        "network" => "network-wired-symbolic",
+        "bluetooth" => "bluetooth-active-symbolic",
+        "displays" => "video-display-symbolic",
+        "audio" => "audio-speakers-symbolic",
+        "power" => "battery-full-symbolic",
+        "performance" => "power-profile-performance-symbolic",
+        "default-apps" => "application-x-executable-symbolic",
+        "datetime" => "preferences-system-time-symbolic",
+        "appearance" => "preferences-desktop-wallpaper-symbolic",
+        "screen-capture" => "camera-photo-symbolic",
+        "remote-desktop" => "preferences-desktop-remote-desktop-symbolic",
+        "printing" => "printer-symbolic",
+        "nvidia" => "applications-graphics-symbolic",
+        "about" => "help-about-symbolic",
+        _ => "preferences-system-symbolic",
+    }
+}
+
+pub fn find_widget<T: IsA<gtk::Widget>>(root: &gtk::Widget) -> Option<T> {
+    if let Ok(widget) = root.clone().downcast::<T>() {
+        return Some(widget);
+    }
+    let mut child = root.first_child();
+    while let Some(w) = child {
+        if let Some(found) = find_widget(&w) {
+            return Some(found);
+        }
+        child = w.next_sibling();
+    }
+    None
+}
+
+pub fn group(parent: &gtk::Box, name: &str) -> Group {
+    let group = group_box(name);
+    parent.append(&group);
+    group
+}
+
+pub fn icon(name: &str, size: i32) -> gtk::Image {
+    let image = gtk::Image::from_icon_name(name);
+    image.set_pixel_size(size);
+    image
+}
+
+pub fn info(name: &str, subtitle: &str, symbol: &str) -> adw::ActionRow {
+    let row = adw::ActionRow::builder()
+        .use_markup(false)
+        .title(tr(name))
+        .subtitle(tr(subtitle))
+        .build();
+    if !symbol.is_empty() {
+        let image = icon(symbol, 22);
+        image.add_css_class("accent");
+        row.add_prefix(&image);
+    }
+    row
+}
+
+pub fn actions() -> adw::WrapBox {
+    adw::WrapBox::builder()
+        .child_spacing(8)
+        .line_spacing(8)
+        .build()
+}
+
+pub fn primary(button: &gtk::Button) {
+    button.add_css_class("suggested-action");
+    button.set_halign(gtk::Align::End);
+}
+
+pub fn subpage(
+    app: &Rc<App>,
+    group: &Group,
+    title: &'static str,
+    detail: &'static str,
+    symbol: &str,
+    build: impl Fn(&Rc<App>, &gtk::Box) + 'static,
+) -> adw::ActionRow {
+    let row = info(title, detail, symbol);
+    row.set_activatable(true);
+    row.add_css_class("subpage");
+    row.add_suffix(&icon("go-next-symbolic", 16));
+    let weak = Rc::downgrade(app);
+    row.connect_activated(move |row| {
+        let Some(app) = weak.upgrade() else { return };
+        let Some(nav) = row
+            .ancestor(adw::NavigationView::static_type())
+            .and_downcast::<adw::NavigationView>()
+        else {
+            return;
+        };
+        let (body, scroll) = page_body();
+        let view = adw::ToolbarView::new();
+        view.add_top_bar(&adw::HeaderBar::new());
+        view.set_content(Some(&scroll));
+        let page = adw::NavigationPage::new(&view, &tr(title));
+        app.bind_subpage(&page, || build(&app, &body));
+        nav.push(&page);
+    });
+    group.add(&row);
+    row
+}
+
+pub fn summary(parent: &gtk::Box, symbol: &str, title: &str) -> gtk::Label {
+    let area = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    area.set_margin_top(12);
+    let image = icon(symbol, 38);
+    image.set_halign(gtk::Align::Center);
+    image.add_css_class("status-icon");
+    area.append(&image);
+    let heading = gtk::Label::new(Some(&tr(title)));
+    heading.add_css_class("title-2");
+    heading.set_wrap(true);
+    area.append(&heading);
+    let text = description("");
+    text.set_justify(gtk::Justification::Center);
+    text.set_xalign(0.5);
+    text.set_max_width_chars(52);
+    area.append(&text);
+    parent.append(&area);
+    text
 }

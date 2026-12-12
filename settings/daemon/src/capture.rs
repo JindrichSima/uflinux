@@ -50,18 +50,26 @@ pub async fn probe() -> CaptureCapabilities {
 }
 
 fn read() -> CaptureCapabilities {
-    let output = Command::new(BACKEND)
-        .arg("--info")
-        .stdin(Stdio::null())
-        .stderr(Stdio::null())
-        .output()
-        .ok()
-        .filter(|o| o.status.success());
-    let Some(output) = output else {
-        return CaptureCapabilities::default();
-    };
-    let mut caps = parse(&String::from_utf8_lossy(&output.stdout));
-    caps.backend_available = true;
+    probe_program(glib::find_program_in_path(BACKEND).as_deref())
+}
+
+fn probe_program(program: Option<&std::path::Path>) -> CaptureCapabilities {
+    let output = program.and_then(|program| {
+        Command::new(program)
+            .arg("--info")
+            .stdin(Stdio::null())
+            .stderr(Stdio::null())
+            .output()
+            .ok()
+            .filter(|output| output.status.success())
+    });
+    let mut caps = output
+        .as_ref()
+        .map_or_else(CaptureCapabilities::default, |output| {
+            parse(&String::from_utf8_lossy(&output.stdout))
+        });
+    caps.backend_installed = Some(program.is_some());
+    caps.backend_available = output.is_some();
     caps
 }
 
@@ -162,6 +170,18 @@ mod tests {
         assert_eq!(caps.video_codecs, ["h264", "hevc", "av1", "h264_v4l2"]);
         assert_eq!(caps.containers, ["mp4", "mkv", "webm"]);
         assert!(!caps.backend_available);
+    }
+
+    #[test]
+    fn distinguishes_a_missing_recorder_from_an_installed_one_with_a_failed_probe() {
+        let missing = probe_program(None);
+        assert_eq!(missing.backend_installed, Some(false));
+        assert!(!missing.backend_available);
+
+        let failed = probe_program(Some(std::path::Path::new("/bin/false")));
+        assert_eq!(failed.backend_installed, Some(true));
+        assert!(!failed.backend_available);
+        assert!(!failed.video_codec_list().is_empty());
     }
 
     #[test]

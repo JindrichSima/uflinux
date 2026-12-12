@@ -27,6 +27,7 @@ unsafe extern "C" {
 pub struct Change {
     pub backlight: bool,
     pub drm: bool,
+    pub bluetooth: bool,
     pub power: bool,
 }
 struct Inner {
@@ -73,7 +74,7 @@ impl Monitor {
         if inner.monitor.is_null() {
             return Err("Cannot subscribe to device events".into());
         }
-        for subsystem in [c"backlight", c"drm", c"power_supply"] {
+        for subsystem in [c"backlight", c"drm", c"power_supply", c"bluetooth", c"rfkill"] {
             if unsafe {
                 udev_monitor_filter_add_match_subsystem_devtype(
                     inner.monitor,
@@ -113,6 +114,7 @@ impl Monitor {
                         if !subsystem.is_null() {
                             match CStr::from_ptr(subsystem).to_bytes() {
                                 b"backlight" => change.backlight = true,
+                                b"bluetooth" | b"rfkill" => change.bluetooth = true,
                                 b"drm" => change.drm = true,
                                 b"power_supply" => change.power = true,
                                 _ => {}
