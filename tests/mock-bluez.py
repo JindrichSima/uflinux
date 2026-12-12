@@ -36,6 +36,7 @@ paired = False
 trusted = False
 connected = False
 removed = False
+resolved = not WATCH
 alias = "PineTime" if WATCH else "UFLinux Test Headset"
 STEPS = DEVICE + "/service001/char002"
 ALERT = DEVICE + "/service003/char004"
@@ -54,6 +55,7 @@ def properties():
                               "Paired": GLib.Variant("b", paired),
                               "Trusted": GLib.Variant("b", trusted),
                               "Connected": GLib.Variant("b", connected),
+                              "ServicesResolved": GLib.Variant("b", resolved),
                               "RSSI": GLib.Variant("n", -60)},
     }
 
@@ -62,11 +64,17 @@ def managed_objects():
     objects = [(ADAPTER, [("org.bluez.Adapter1", properties()["org.bluez.Adapter1"])])]
     if not removed:
         objects.append((DEVICE, [("org.bluez.Device1", properties()["org.bluez.Device1"])]))
-    if WATCH and connected:
+    if WATCH and connected and resolved:
         for path, uuid, flag in [(STEPS, "00030001-78fc-48fe-8e23-433b3a1942d0", "read"),
                                  (ALERT, "00002a46-0000-1000-8000-00805f9b34fb", "write")]:
+            service = path.rsplit("/", 1)[0]
+            service_uuid = ("00030000-78fc-48fe-8e23-433b3a1942d0" if path == STEPS else
+                            "00001811-0000-1000-8000-00805f9b34fb")
+            objects.append((service, [("org.bluez.GattService1",
+                             {"UUID": GLib.Variant("s", service_uuid), "Device": GLib.Variant("o", DEVICE)})]))
             objects.append((path, [("org.bluez.GattCharacteristic1",
-                             {"UUID": GLib.Variant("s", uuid), "Flags": GLib.Variant("as", [flag])})]))
+                             {"Service": GLib.Variant("o", service),
+                              "UUID": GLib.Variant("s", uuid), "Flags": GLib.Variant("as", [flag])})]))
     return objects
 
 
@@ -82,7 +90,7 @@ def removed_signal():
 
 
 def method(connection, sender, path, interface, name, args, invocation):
-    global powered, discovering, paired, trusted, connected, removed
+    global powered, discovering, paired, trusted, connected, removed, resolved
     if name == "GetManagedObjects":
         invocation.return_value(GLib.Variant("(a{oa{sa{sv}}})", (managed_objects(),)))
     elif name == "ReadValue" and path == STEPS and connected:
@@ -137,7 +145,16 @@ def method(connection, sender, path, interface, name, args, invocation):
         connected = True
         invocation.return_value(None)
         changed("org.bluez.Device1")
+        if WATCH:
+            def complete_services():
+                global resolved
+                if connected:
+                    resolved = True
+                    changed("org.bluez.Device1")
+                return GLib.SOURCE_REMOVE
+            GLib.timeout_add(250, complete_services)
     elif name == "Disconnect":
+        resolved = not WATCH
         connected = False
         invocation.return_value(None)
         changed("org.bluez.Device1")

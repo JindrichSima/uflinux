@@ -63,8 +63,7 @@ gschema `button-layout` override plus a matching `gtk-decoration-layout` in the
 system `settings.ini` cover client-side decorations, and
 `<theme><titlebar><layout>` in `labwc-rc.xml` covers server
 side decorations, with no icon on the left and all three buttons on the right.
-Client-side decorations may still show an icon according to the GTK layout or
-the application's own settings. The settings file is installed twice, under
+The GTK default also leaves the leading side empty. The settings file is installed twice, under
 `/etc/xdg/gtk-{3,4}.0` and `/etc/gtk-{3,4}.0`: a toolkit reads the sysconfdir
 copy unconditionally, while the XDG copy is only found when
 `XDG_CONFIG_DIRS` still points at `/etc/xdg`. If none of them resolves, GTK

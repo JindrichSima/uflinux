@@ -263,7 +263,12 @@ fn device(app: &Rc<App>, d: &BluetoothDevice, quick: bool, audio: &[(String, boo
         state.push_str(&format!(" · {n}% battery"))
     }
     if !quick && d.module_error && !d.busy {
-        state.push_str(" · Device controls unavailable");
+        state.push_str(" · ");
+        state.push_str(if d.module_error_reason.is_empty() {
+            "Device controls unavailable"
+        } else {
+            &d.module_error_reason
+        });
     }
     text.append(&description(&state));
     header.append(&text);

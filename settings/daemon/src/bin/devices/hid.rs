@@ -124,6 +124,31 @@ fn logitech(r: &Request) -> Result<Control> {
     Err("No accessible HID++ pointer".into())
 }
 pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
+    // A Connected event may precede evdev registration. Retry only
+    // an empty initial probe, never a set (including a vibration test).
+    probe_with_retry(
+        &r.op,
+        || inspect(r),
+        || std::thread::sleep(Duration::from_millis(350)),
+    )
+}
+fn probe_with_retry(
+    op: &str,
+    mut inspect: impl FnMut() -> Result<Vec<Control>>,
+    wait: impl FnOnce(),
+) -> Result<Vec<Control>> {
+    let controls = inspect()?;
+    if op != "probe" || !controls.is_empty() {
+        return Ok(controls);
+    }
+    wait();
+    let controls = inspect()?;
+    if controls.is_empty() {
+        return Err(Failure::InputUnavailable.into());
+    }
+    Ok(controls)
+}
+fn inspect(r: &Request) -> Result<Vec<Control>> {
     let mut out = vec![];
     if r.profile == "logitech" {
         match logitech(r) {
@@ -219,6 +244,27 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn only_retry_empty_probes() {
+        let mut calls = 0;
+        let result = probe_with_retry(
+            "probe",
+            || {
+                calls += 1;
+                Ok(if calls == 1 {
+                    vec![]
+                } else {
+                    vec![info("input", "Input", "D-pad")]
+                })
+            },
+            || {},
+        )
+        .unwrap();
+        assert_eq!(calls, 2);
+        assert_eq!(result[0].value, "D-pad");
+        assert!(probe_with_retry("probe", || Ok(vec![]), || {}).is_err());
+        assert!(probe_with_retry("set", || Ok(vec![]), || panic!("retried a write")).is_ok());
+    }
     #[test]
     fn sysfs_words() {
         assert!(bit("4 0", usize::BITS as usize + 2));

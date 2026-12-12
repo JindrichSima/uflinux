@@ -131,11 +131,57 @@ pub struct WatchAlerts {
     pub detail: u32,
 }
 
+/// Only these error codes cross the helper boundary. Never show raw device
+/// output or stderr in the desktop session.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum BluetoothControlError {
+    MissingSdpTool,
+    ServiceLookup,
+    MissingChannel,
+    MissingService,
+    MissingCharacteristic,
+    InputUnavailable,
+    ResponseTimeout,
+    IncompatibleResponse,
+    Adapter,
+    Socket,
+    ChannelBusy,
+    ChannelConnect,
+    StatusTimeout,
+    InvalidStatus,
+    Unconfirmed,
+}
+impl std::fmt::Display for BluetoothControlError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::MissingSdpTool => "Bluetooth service lookup requires sdptool",
+            Self::ServiceLookup => "Bluetooth service lookup failed",
+            Self::MissingChannel => "Device did not advertise a control channel",
+            Self::MissingService => "Required Bluetooth service unavailable",
+            Self::MissingCharacteristic => "Required Bluetooth characteristic unavailable",
+            Self::InputUnavailable => "Bluetooth input device is not ready or accessible",
+            Self::ResponseTimeout => "Timed out waiting for the device to respond",
+            Self::IncompatibleResponse => "Unrecognized device response or unsupported firmware",
+            Self::Adapter => "Bluetooth adapter unavailable for controls",
+            Self::Socket => "Could not open a Bluetooth control socket",
+            Self::ChannelBusy => "Device control channel is busy",
+            Self::ChannelConnect => "Could not connect to the device control channel",
+            Self::StatusTimeout => "Timed out waiting for earbud status",
+            Self::InvalidStatus => "No valid earbud status received",
+            Self::Unconfirmed => "Earbuds did not confirm the change",
+        })
+    }
+}
+impl std::error::Error for BluetoothControlError {}
+
 #[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct BluetoothDevice {
     pub busy: bool,
     pub module_error: bool,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub module_error_reason: String,
     pub alerts: WatchAlerts,
     pub address: String,
     pub icon: String,

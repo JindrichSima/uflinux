@@ -222,12 +222,15 @@ settings_shell = (ROOT / "settings/shared/widgets.rs").read_text()
 labwc = ET.parse(ROOT / "aports/uflinux/labwc-rc.xml")
 assert labwc.findtext("./theme/titlebar/layout") == ":iconify,max,close", \
     "labwc title bars must omit the icon and retain all three window buttons"
-assert 'header.set_decoration_layout(Some("icon:minimize,maximize,close"))' in settings_shell, \
-    "The Settings header bar must pin all three window buttons"
+gtk_layout = ":minimize,maximize,close"
+gtk_settings = (ROOT / "aports/uflinux/gtk-settings.ini").read_text().splitlines()
+assert f"gtk-decoration-layout={gtk_layout}" in gtk_settings
+assert f'header.set_decoration_layout(Some("{gtk_layout}"))' in settings_shell, \
+    "The Settings header bar must omit the icon and retain all three window buttons"
 assert "set_show_title_buttons(true)" in settings_shell, \
     "The Settings header bar must show its window buttons"
 override = (ROOT / "aports/uflinux/90-uflinux.gschema.override").read_text()
-assert "button-layout='icon:minimize,maximize,close'" in override, \
+assert f"button-layout='{gtk_layout}'" in override, \
     "the image must set the window-button layout the libadwaita header follows"
 assert "color-scheme='prefer-dark'" in override, \
     "the image must set the colour scheme AdwStyleManager and GTK both read"

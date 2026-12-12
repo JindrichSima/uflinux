@@ -70,6 +70,8 @@ wait(lambda s: device_view(s)['connected'], 'The fixture device did not connect'
 if os.environ.get("UFLINUX_TEST_WATCH") == "1":
     watch = device_view(wait(lambda s: device_view(s)['controls'], "No watch controls"))
     assert watch['module'] == 'pinetime'
+    assert not watch['module_error'] and 'module_error_reason' not in watch
+    assert any(c['id'] == 'alerts' for c in watch['controls'])
     assert any(c['id'] == 'steps' and c['value'] == '4660' for c in watch['controls'])
     assert not watch['alerts']['apps']
     call({'action': 'bluetooth-alerts', 'device': device, 'alerts': {'apps': ['org.example.Chat'], 'detail': 0}})

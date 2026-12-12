@@ -101,18 +101,19 @@ impl Preview {
                 app.task_closed();
             }
         });
+        // Observe the entire popup, including its interactive descendants,
+        // before a button or the scroller can consume pointer events.
         let motion = gtk::EventControllerMotion::new();
+        motion.set_propagation_phase(gtk::PropagationPhase::Capture);
         let weak = Rc::downgrade(&owner);
-        motion.connect_enter(move |_, _, _| {
+        motion.connect_contains_pointer_notify(move |motion| {
             if let Some(owner) = weak.upgrade() {
-                owner.dismiss.cancel();
-                owner.cancel_pending();
-            }
-        });
-        let weak = Rc::downgrade(&owner);
-        motion.connect_leave(move |_| {
-            if let Some(owner) = weak.upgrade() {
-                owner.leave();
+                if motion.contains_pointer() {
+                    owner.dismiss.cancel();
+                    owner.cancel_pending();
+                } else {
+                    owner.leave();
+                }
             }
         });
         owner.popup.add_controller(motion);
@@ -166,6 +167,17 @@ impl Preview {
         self.cancel_pending();
         if self.shown.borrow().is_some() {
             self.dismiss.arm(self, GRACE, |owner| {
+                // The anchor and popup have separate Wayland surfaces. A
+                // late leave from the anchor must not dismiss a hovered card.
+                if let Some(surface) = owner.popup.surface()
+                    && let Some(pointer) = surface
+                        .display()
+                        .default_seat()
+                        .and_then(|seat| seat.pointer())
+                    && pointer.surface_at_position().0.as_ref() == Some(&surface)
+                {
+                    return;
+                }
                 owner.close();
             });
         }
@@ -262,11 +274,13 @@ impl Preview {
         self.reveal.cancel();
         self.pending.take();
         self.shown.replace(Some(card.clone()));
+        // Meet the button's hit area below its top margin. Anchoring at
+        // the panel edge leaves a dead strip on a slow crossing.
         self.popup.set_pointing_to(Some(&gdk::Rectangle::new(
             rect.x().round() as i32,
-            0,
+            rect.y().round() as i32,
             rect.width().round() as i32,
-            parent.height(),
+            rect.height().round() as i32,
         )));
         self.popup.set_child(Some(&card.content));
         if !self.popup.get_visible() {

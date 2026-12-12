@@ -1,5 +1,6 @@
 //! Classic Bluetooth transports and model-specific codecs. Wire-format
 //! sources and model limits are listed in docs/bluetooth.md.
+mod sony;
 use super::*;
 use std::os::unix::process::CommandExt;
 use std::{fs::File, io::Write, os::fd::FromRawFd, process::Command, time::Duration};
@@ -12,24 +13,121 @@ fn address(s: &str) -> Result<[u8; 6]> {
         .collect::<std::result::Result<_, _>>()?;
     data.try_into().map_err(|_| "Invalid address".into())
 }
+// Parse the class and protocol sections of the same SDP record. A
+// vendor UUID beginning with 0000 does not imply a Bluetooth short UUID.
 fn channel(records: &str, uuid: &str) -> Option<u8> {
-    let uuid = uuid.to_ascii_lowercase();
-    let mut matched = false;
-    for line in records.lines() {
-        let line = line.trim().to_ascii_lowercase();
-        if line.starts_with("service rec") || line.starts_with("service name") {
-            matched = false;
-        }
-        if line.contains(&uuid)
-            || (uuid.starts_with("0000") && line.contains(&format!("(0x{})", &uuid[4..8])))
-        {
-            matched = true;
-        }
-        if matched && let Some(n) = line.strip_prefix("channel: ") {
-            return n.parse().ok().filter(|n| (1..=30).contains(n));
+    let short = uuid
+        .strip_prefix("0000")
+        .and_then(|u| u.strip_suffix("-0000-1000-8000-00805f9b34fb"))
+        .filter(|s| s.len() == 4)
+        .map(|s| format!("(0x{s})"));
+    let (mut classes, mut matched, mut protocols, mut rfcomm) = (false, false, false, false);
+    for line in records.lines().map(str::trim) {
+        match line {
+            "Service Class ID List:" => {
+                (classes, matched, protocols, rfcomm) = (true, false, false, false);
+            }
+            "Protocol Descriptor List:" => {
+                protocols = classes && matched;
+                classes = false;
+                rfcomm = false;
+            }
+            _ if line.starts_with("Service ") || line.ends_with("List:") || line.is_empty() => {
+                (classes, matched, protocols, rfcomm) = (false, false, false, false);
+            }
+            _ if classes => {
+                matched |= line
+                    .strip_prefix("UUID 128: ")
+                    .is_some_and(|id| id.eq_ignore_ascii_case(uuid))
+                    || short
+                        .as_ref()
+                        .is_some_and(|id| line.split_whitespace().last() == Some(id.as_str()));
+            }
+            _ if protocols && line.starts_with('"') => {
+                rfcomm = line.ends_with("(0x0003)");
+            }
+            _ if protocols && rfcomm => {
+                if let Some(port) = line
+                    .strip_prefix("Channel: ")
+                    .and_then(|s| s.parse::<u8>().ok())
+                    .filter(|n| (1..=30).contains(n))
+                {
+                    return Some(port);
+                }
+            }
+            _ => (),
         }
     }
     None
+}
+fn browse_services(r: &Request, rfcomm: bool) -> std::result::Result<String, Failure> {
+    let mut browse = Command::new("/usr/bin/sdptool");
+    if !r.source.is_empty() {
+        browse.args(["-i", &r.source]);
+    }
+    // Do not leave an SDP transaction behind if the parent is cancelled.
+    let parent = std::process::id();
+    unsafe {
+        browse.pre_exec(move || {
+            if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL) == -1 {
+                return Err(std::io::Error::last_os_error());
+            }
+            if libc::getppid() as u32 != parent {
+                return Err(std::io::Error::from_raw_os_error(libc::ECANCELED));
+            }
+            Ok(())
+        });
+    }
+    browse.arg("browse");
+    if rfcomm {
+        // Search SDP records containing the RFCOMM protocol descriptor
+        // even if the device left them out of the public browse group.
+        browse.args(["--uuid", "0x0003"]);
+    }
+    let records = browse
+        .arg(&r.address)
+        .env("LC_ALL", "C")
+        .output()
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound {
+                Failure::MissingSdpTool
+            } else {
+                Failure::ServiceLookup
+            }
+        })?;
+    let output = String::from_utf8_lossy(&records.stdout);
+    // A nested public browse can fail after returning useful records.
+    if (!records.status.success() || output.contains("Service Search failed:"))
+        && !output.contains("Service RecHandle:")
+    {
+        return Err(Failure::ServiceLookup);
+    }
+    Ok(output.into_owned())
+}
+fn discover(
+    uuids: &[&str],
+    mut browse: impl FnMut(bool) -> std::result::Result<String, Failure>,
+) -> std::result::Result<u8, Failure> {
+    // Limit discovery to RFCOMM first. Full service searches can fail
+    // with EINVAL even on a connected device. Fall back for devices that
+    // only support public browsing.
+    let mut searched = false;
+    for rfcomm in [true, false] {
+        let records = match browse(rfcomm) {
+            Ok(records) => records,
+            Err(Failure::ServiceLookup) => continue,
+            Err(e) => return Err(e),
+        };
+        searched = true;
+        if let Some(port) = uuids.iter().find_map(|uuid| channel(&records, uuid)) {
+            return Ok(port);
+        }
+    }
+    Err(if searched {
+        Failure::MissingChannel
+    } else {
+        Failure::ServiceLookup
+    })
 }
 fn connect(r: &Request) -> Result<File> {
     let addr = address(&r.address)?;
@@ -47,34 +145,20 @@ fn connect(r: &Request) -> Result<File> {
             .iter()
             .find(|p| p["profile"] == r.profile)
             .ok_or("Unknown model")?;
-        let mut browse = Command::new("/usr/bin/sdptool");
-        if !r.source.is_empty() {
-            browse.args(["-i", &r.source]);
-        }
-        // Do not leave an SDP transaction behind if the parent is cancelled.
-        let parent = std::process::id();
-        unsafe {
-            browse.pre_exec(move || {
-                if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL) == -1 {
-                    return Err(std::io::Error::last_os_error());
-                }
-                if libc::getppid() as u32 != parent {
-                    return Err(std::io::Error::from_raw_os_error(libc::ECANCELED));
-                }
-                Ok(())
-            });
-        }
-        let records = browse
-            .args(["browse", &r.address])
-            .env("LC_ALL", "C")
-            .output()?;
-        let records = String::from_utf8_lossy(&records.stdout);
-        let port = p["uuids"]
+        let uuids: Vec<_> = p["uuids"]
             .as_array()
             .unwrap()
             .iter()
-            .find_map(|u| channel(&records, u.as_str()?))
-            .ok_or("No control channel")?;
+            .filter_map(|u| u.as_str())
+            .collect();
+        // The original Galaxy Buds Pro use SPP. Newer models expose
+        // unrelated SPP channels. Older callers omit the model hint.
+        let services = match (r.profile.as_str(), r.legacy_buds) {
+            ("samsung", Some(true)) => &uuids[1..],
+            ("samsung", Some(false)) => &uuids[..1],
+            _ => &uuids[..],
+        };
+        let port = discover(services, |rfcomm| browse_services(r, rfcomm))?;
         remote[2..8].copy_from_slice(&addr);
         remote[8] = port;
     }
@@ -92,14 +176,14 @@ fn connect(r: &Request) -> Result<File> {
         )
     };
     if fd < 0 {
-        return Err(std::io::Error::last_os_error().into());
+        return Err(Failure::Socket.into());
     }
     // sockaddr_rc and sockaddr_l2 both contain a native family and bdaddr_t.
     let f = unsafe { File::from_raw_fd(fd) };
     if !r.source.is_empty() {
         local[offset..offset + 6].copy_from_slice(&address(&r.source)?);
         if unsafe { libc::bind(fd, local.as_ptr().cast(), len) } != 0 {
-            return Err("Adapter unavailable".into());
+            return Err(Failure::Adapter.into());
         }
     }
     let timeout = libc::timeval {
@@ -116,9 +200,15 @@ fn connect(r: &Request) -> Result<File> {
             std::mem::size_of_val(&timeout) as _,
         ) != 0
             || libc::setsockopt(fd, 274, 4, security.as_ptr().cast(), 2) != 0
-            || libc::connect(fd, remote.as_ptr().cast(), len) != 0
         {
-            return Err(std::io::Error::last_os_error().into());
+            return Err(Failure::Socket.into());
+        }
+        if libc::connect(fd, remote.as_ptr().cast(), len) != 0 {
+            let code = match std::io::Error::last_os_error().raw_os_error() {
+                Some(libc::EBUSY | libc::EADDRINUSE | libc::EALREADY) => Failure::ChannelBusy,
+                _ => Failure::ChannelConnect,
+            };
+            return Err(code.into());
         }
     }
     Ok(f)
@@ -132,10 +222,9 @@ fn hex(s: &str) -> Vec<u8> {
 fn sum(p: &[u8]) -> u8 {
     p.iter().fold(0u8, |a, b| a.wrapping_add(*b))
 }
-fn samsung(mode: u8) -> Vec<u8> {
-    let mut v = vec![0xfd, 4, 0, 120, mode];
+fn samsung_crc(message: &[u8]) -> u16 {
     let mut crc = 0u16;
-    for n in &v[3..] {
+    for n in message {
         crc ^= (*n as u16) << 8;
         for _ in 0..8 {
             crc = if crc & 0x8000 != 0 {
@@ -145,9 +234,60 @@ fn samsung(mode: u8) -> Vec<u8> {
             }
         }
     }
-    v.extend(crc.to_le_bytes());
-    v.push(0xdd);
-    v
+    crc
+}
+fn samsung_frame(message: &[u8]) -> Vec<u8> {
+    let mut frame = vec![0xfd];
+    frame.extend(((message.len() + 2) as u16).to_le_bytes());
+    frame.extend(message);
+    frame.extend(samsung_crc(message).to_le_bytes());
+    frame.push(0xdd);
+    frame
+}
+fn samsung(mode: u8) -> Vec<u8> {
+    samsung_frame(&[120, mode])
+}
+
+// RFCOMM is a stream. Battery updates and the first fragment of the
+// extended status can share a read. Only accept complete, checked messages.
+fn samsung_read(reader: &mut impl Read, accept: impl Fn(&[u8]) -> bool) -> Result<Vec<u8>> {
+    let mut data = Vec::new();
+    let mut buf = [0; 1024];
+    let mut pos = 0;
+    while data.len() < 16384 {
+        let n = reader.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        data.extend_from_slice(&buf[..n]);
+        while pos + 3 <= data.len() {
+            if data[pos] != 0xfd {
+                pos += 1;
+                continue;
+            }
+            let len = (u16::from_le_bytes([data[pos + 1], data[pos + 2]]) & 0x3ff) as usize;
+            if len < 3 {
+                pos += 1;
+                continue;
+            }
+            let end = pos + 3 + len;
+            if end >= data.len() {
+                break;
+            }
+            let message = &data[pos + 3..end - 2];
+            if data[end] != 0xdd
+                || samsung_crc(message) != u16::from_le_bytes([data[end - 2], data[end - 1]])
+            {
+                pos += 1;
+                continue;
+            }
+            if accept(message) {
+                return Ok(message.to_vec());
+            }
+            pos = end + 1;
+        }
+    }
+    Err("No matching Samsung message".into())
 }
 fn nothing(mut v: Vec<u8>) -> Vec<u8> {
     let mut crc = 0xffffu16;
@@ -163,21 +303,6 @@ fn nothing(mut v: Vec<u8>) -> Vec<u8> {
     }
     v.extend(crc.to_le_bytes());
     v
-}
-fn sony(seq: u8, data: &[u8]) -> Vec<u8> {
-    let mut p = vec![14, seq, 0, 0, 0, data.len() as u8];
-    p.extend(data);
-    p.push(sum(&p));
-    let mut frame = vec![62];
-    for b in p {
-        if (60..=62).contains(&b) {
-            frame.extend([61, b & !16])
-        } else {
-            frame.push(b)
-        }
-    }
-    frame.push(60);
-    frame
 }
 fn pixel(mode: u8) -> Vec<u8> {
     let mut frame = hex("002b0310121dea71de7e251d9a8c9e2a04220268");
@@ -233,7 +358,21 @@ fn level(label: &str, id: &str, value: u8) -> Control {
     info(id, label, format!("{}%", value & 127))
 }
 pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
-    protocol(r, connect(r)?)
+    let file = connect(r)?;
+    protocol(r, file).map_err(|e| {
+        if e.is::<Failure>() {
+            return e;
+        }
+        if let Some(err) = e.downcast_ref::<std::io::Error>()
+            && matches!(
+                err.kind(),
+                std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
+            )
+        {
+            return Failure::ResponseTimeout.into();
+        }
+        Failure::IncompatibleResponse.into()
+    })
 }
 fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
     let mut controls = Vec::new();
@@ -276,15 +415,19 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             return Err("Missing watch response".into());
         }
         "samsung" => {
-            let p = recv(&mut f, &[0xfd], 17)?;
-            let p = p
-                .windows(4)
-                .position(|w| w[0] == 253 && w[3] == 97)
-                .and_then(|i| p.get(i + 4..))
-                .filter(|p| p.len() >= 13)
-                .ok_or("Missing status")?;
+            let status =
+                samsung_read(&mut f, |msg| msg.len() >= 14 && msg[0] == 97).map_err(|e| match e
+                    .downcast_ref::<std::io::Error>()
+                    .map(|e| e.kind())
+                {
+                    Some(std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut) => {
+                        Failure::StatusTimeout
+                    }
+                    _ => Failure::InvalidStatus,
+                })?;
+            let p = &status[1..];
             controls.extend([level("Left", "left", p[2]), level("Right", "right", p[3])]);
-            current = Some(p[12]);
+            current = (p[12] != 3).then_some(p[12]); // Adaptive on recent models
             write = samsung(mode);
             ack = vec![66, 120, mode];
         }
@@ -347,30 +490,16 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             ] {
                 f.write_all(&hex(packet))?;
             }
-            let p = recv(&mut f, &hex("0400040009000d"), 8)?;
-            current = p[7].checked_sub(1);
+            let p = recv(&mut f, &hex("0400040009000d"), 11)?;
+            current = match p[7] {
+                1..=3 => Some(p[7] - 1),
+                4 => None, // Adaptive is not offered by every generation.
+                _ => return Err(Failure::IncompatibleResponse.into()),
+            };
             write = vec![4, 0, 4, 0, 9, 0, 13, mode + 1, 0, 0, 0];
             ack = write.clone();
         }
-        "sony" => {
-            f.write_all(&sony(0, &[0x66, 0x17]))?;
-            let p = recv(&mut f, &[0x67, 0x17], 7)?;
-            f.write_all(&hex("3e010100000000023c"))?;
-            current = Some(if p[3] == 0 { 0 } else { 1 + p[4].min(1) });
-            write = sony(
-                1,
-                &[
-                    0x68,
-                    0x17,
-                    1,
-                    (mode > 0) as u8,
-                    (mode == 2) as u8,
-                    p[5],
-                    p[6],
-                ],
-            );
-            ack = hex("3e010000000000013c");
-        }
+        "sony" => return sony::controls(f, r),
         "soundpeats" | "earfun" => {
             let cmd = if profile == "soundpeats" { 16 } else { 20 };
             f.write_all(&[255, 4, 0, 0, 0, 10, 3, cmd + 1])?;
@@ -461,8 +590,12 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
         "skull" => {
             choices = &["Off", "ANC"];
             f.write_all(b"AT.UIAUDIO=anc\r\n")?;
-            let p = recv(&mut f, b":", 3)?;
-            current = Some(u8::from(p.starts_with(b":on")));
+            let p = recv(&mut f, b":", 4)?;
+            current = Some(match p.get(1..) {
+                Some([b'o', b'n', b'\r' | b'\n', ..]) => 1,
+                Some([b'o', b'f', b'f', ..]) => 0,
+                _ => return Err(Failure::IncompatibleResponse.into()),
+            });
             write = format!(
                 "AT.UIAUDIO=anc,{}\r\n",
                 if mode == 1 { "on" } else { "off" }
@@ -476,7 +609,8 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             current = p
                 .windows(2)
                 .find(|s| s[0] == 104)
-                .and_then(|s| s[1].checked_sub(1));
+                .and_then(|s| s[1].checked_sub(1))
+                .filter(|n| *n != 3);
             write = pixel(mode + 1);
             ack = hex("1d9a8c9e");
         }
@@ -541,6 +675,11 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
         }
         _ => return Err("Unknown codec".into()),
     }
+    if current.is_some_and(|n| n as usize >= choices.len())
+        || (current.is_none() && !matches!(profile, "apple" | "cambridge" | "samsung" | "pixel"))
+    {
+        return Err(Failure::IncompatibleResponse.into());
+    }
     if set {
         if r.id != id || write.is_empty() || ack.is_empty() {
             return Err("Unsupported command".into());
@@ -548,7 +687,16 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
         let n = idx(choices, &r.value)?;
         f.write_all(&write)?;
         std::thread::sleep(Duration::from_millis(40));
-        recv(&mut f, &ack, ack.len())?;
+        if profile == "samsung" {
+            samsung_read(&mut f, |msg| {
+                msg.starts_with(&ack)
+                    || msg == [119, mode]
+                    || (msg.first() == Some(&97) && msg.get(13) == Some(&mode))
+            })
+            .map_err(|_| Failure::Unconfirmed)?;
+        } else {
+            recv(&mut f, &ack, ack.len())?;
+        }
         current = Some(n);
     }
     controls.insert(
@@ -568,19 +716,153 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    const BUDS_SERVICE: &str = "2e73a4ad-332d-41fc-90e2-16bef06523f2";
+    #[test]
+    fn targeted_discovery() {
+        // The Buds4 expose a separate generic serial service as well.
+        let records = format!(
+            "Service RecHandle: 0x10001\nService Class ID List:\n  UUID 128: 00001101-0000-1000-8000-00805f9b34fb\nProtocol Descriptor List:\n  \"RFCOMM\" (0x0003)\n    Channel: 20\nService RecHandle: 0x10008\nService Class ID List:\n  UUID 128: {BUDS_SERVICE}\nProtocol Descriptor List:\n  \"RFCOMM\" (0x0003)\n    Channel: 27\n"
+        );
+        let port = discover(
+            &[BUDS_SERVICE, "00001101-0000-1000-8000-00805f9b34fb"],
+            |rfcomm| {
+                assert!(rfcomm, "a full browse would fail on this device");
+                Ok(records.clone())
+            },
+        )
+        .unwrap();
+        assert_eq!(port, 27);
+        let port = discover(&[BUDS_SERVICE], |rfcomm| {
+            if rfcomm {
+                return Err(Failure::ServiceLookup);
+            }
+            Ok(records.clone())
+        })
+        .unwrap();
+        assert_eq!(port, 27);
+        assert!(
+            discover(&[BUDS_SERVICE], |_| Ok(format!(
+                "UUID 128: {BUDS_SERVICE}\nService RecHandle: 0x02\nChannel: 5"
+            )))
+            .is_err()
+        );
+    }
+    #[test]
+    fn match_only_service_classes_with_an_rfcomm_channel() {
+        let record = |class: &str, protocol: &str, n: u8| {
+            format!(
+                "Service RecHandle: 0x06\nService Class ID List:\n  {class}\nProtocol Descriptor List:\n  \"{protocol}\" (0x{protocol})\n    Channel: {n}\n"
+            )
+        };
+        let generic = record("Serial Port (0x1101)", "0003", 9);
+        let vendor = record(&format!("UUID 128: {BUDS_SERVICE}"), "0003", 13);
+        assert_eq!(
+            channel(&generic, "00001101-d102-11e1-9b23-00025b00a5a5"),
+            None
+        );
+        assert_eq!(
+            channel(&generic, "00001101-0000-1000-8000-00805f9b34fb"),
+            Some(9)
+        );
+        let bad = record(&format!("UUID 128: {BUDS_SERVICE}"), "0003", 31);
+        let wrong = record(&format!("UUID 128: {BUDS_SERVICE}"), "0100", 6);
+        assert_eq!(
+            channel(&format!("{wrong}{bad}{generic}"), BUDS_SERVICE),
+            None
+        );
+        assert_eq!(
+            channel(
+                &format!("Service Search failed: Invalid argument\n{bad}{vendor}"),
+                BUDS_SERVICE
+            ),
+            Some(13)
+        );
+    }
+    #[test]
+    fn airpods_require_complete_listening_reply() {
+        use std::os::fd::OwnedFd;
+        use std::os::unix::net::UnixStream;
+        for (packet, valid) in [
+            ("0400040009000d02", false),
+            ("0400040009000dff000000", false),
+            ("0400040009000d02000000", true),
+        ] {
+            let (client, mut peer) = UnixStream::pair().unwrap();
+            peer.write_all(&hex(packet)).unwrap();
+            peer.shutdown(std::net::Shutdown::Write).unwrap();
+            let req = Request {
+                profile: "apple".into(),
+                op: "probe".into(),
+                ..Default::default()
+            };
+            let result = protocol(&req, File::from(OwnedFd::from(client)));
+            assert_eq!(result.is_ok(), valid);
+            if let Ok(controls) = result {
+                assert_eq!(controls[0].value, "ANC");
+            }
+        }
+    }
+    #[test]
+    fn discovery_errors() {
+        assert!(matches!(
+            discover(&[BUDS_SERVICE], |_| Err(Failure::ServiceLookup)),
+            Err(Failure::ServiceLookup)
+        ));
+        assert!(matches!(
+            discover(&[BUDS_SERVICE], |_| Ok(
+                "Service Search failed: Invalid argument\nChannel: 2".into()
+            )),
+            Err(Failure::MissingChannel)
+        ));
+        let mut calls = 0;
+        assert!(matches!(
+            discover(&[BUDS_SERVICE], |_| {
+                calls += 1;
+                Err(Failure::MissingSdpTool)
+            }),
+            Err(Failure::MissingSdpTool)
+        ));
+        assert_eq!(calls, 1);
+    }
+    #[test]
+    fn samsung_recorded_status() {
+        // GalaxyBudsClient Buds2 extended status with a length flag set.
+        let packet = hex(
+            "fd2810610a0364640101113300033f2201003c013c0102000366000100100000000011020101000000bea3dd",
+        );
+        let msg = samsung_read(&mut packet.as_slice(), |m| m[0] == 97).unwrap();
+        assert_eq!((msg[3], msg[4], msg[13]), (100, 100, 1));
+    }
+    #[test]
+    fn samsung_fragmented_status() {
+        let mut bad = samsung_frame(&[97; 64]);
+        bad[7] ^= 1;
+        let mut status = vec![97; 61];
+        status[13] = 1;
+        let packet = samsung_frame(&status);
+        let mut first = bad;
+        first.extend(samsung_frame(&[96; 20]));
+        first.extend(&packet[..6]);
+        let mut stream = first.as_slice().chain(&packet[6..]);
+        assert_eq!(
+            samsung_read(&mut stream, |msg| msg[0] == 97).unwrap(),
+            status
+        );
+        assert!(samsung_read(&mut &packet[..16], |_| true).is_err());
+    }
     #[test]
     fn noise_control_round_trip() {
         use std::os::fd::OwnedFd;
         use std::os::unix::net::UnixStream;
         let (client, mut peer) = UnixStream::pair().unwrap();
         let server = std::thread::spawn(move || {
-            let mut status = vec![0xfd, 18, 0, 97, 1, 1, 86, 92];
+            let mut status = vec![97, 1, 1, 86, 92];
             status.resize(17, 0);
-            peer.write_all(&status).unwrap();
+            peer.write_all(&samsung_frame(&status)).unwrap();
             let mut command = [0; 8];
             peer.read_exact(&mut command).unwrap();
             assert_eq!(command.as_slice(), hex("fd04007801d191dd"));
-            peer.write_all(&[66, 120, 1]).unwrap();
+            peer.write_all(&samsung_frame(&[66, 120, 1])).unwrap();
         });
         let r = Request {
             profile: "samsung".into(),
@@ -612,7 +894,7 @@ mod tests {
         );
         assert_eq!(
             channel(
-                "Service Name: Audio\nChannel: 4\nService Name: Serial\n Serial Port (0x1101)\nChannel: 7",
+                "Service Name: Audio\nChannel: 4\nService Name: Serial\nService Class ID List:\n Serial Port (0x1101)\nProtocol Descriptor List:\n  \"RFCOMM\" (0x0003)\nChannel: 7",
                 "00001101-0000-1000-8000-00805f9b34fb"
             ),
             Some(7)

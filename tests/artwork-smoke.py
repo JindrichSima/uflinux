@@ -35,6 +35,7 @@ assert s.get_property('gtk-icon-theme-name') == sys.argv[1], \\
     f'GTK3 icon theme: expected {sys.argv[1]!r}, got {s.get_property("gtk-icon-theme-name")!r}'
 assert s.get_property('gtk-cursor-theme-name') == 'simp1e-cursors-adw-dark'
 assert s.get_property('gtk-application-prefer-dark-theme')
+assert s.get_property('gtk-decoration-layout') == ':minimize,maximize,close'
 """, ICON_THEME], check=True)
 Gtk.init()
 settings = Gtk.Settings.get_default()
@@ -43,6 +44,7 @@ assert settings.get_property('gtk-cursor-theme-name') == 'simp1e-cursors-adw-dar
 actual = settings.get_property('gtk-theme-name')
 assert actual == 'adw-gtk3-dark', f'GTK4 theme: expected adw-gtk3-dark, got {actual!r}'
 assert settings.get_property('gtk-application-prefer-dark-theme')
+assert settings.get_property('gtk-decoration-layout') == ':minimize,maximize,close'
 # Schema and INI defaults must leave explicit personal preferences in control.
 # Isolate both stores so the probes cannot change the session's settings.
 with tempfile.TemporaryDirectory() as config:
@@ -85,6 +87,14 @@ for prop, expected in (('gtk-theme-name', 'Adwaita'), ('gtk-icon-theme-name', 'h
 """, version, ICON_THEME], check=True, env=environment)
 for version in ('gtk-3.0', 'gtk-4.0'):
     assert (Path('/usr/share/themes/adw-gtk3-dark') / version / 'gtk.css').is_file()
+for directory in ('/usr/share/themes', '/usr/share/uflinux/labwc-light'):
+    labwc_theme = Path(directory) / 'labAdwaita-dark/labwc'
+    for button in ('iconify', 'max', 'max_toggled', 'close'):
+        for interaction in ('', '_hover'):
+            for focus in ('active', 'inactive'):
+                path = labwc_theme / f'{button}{interaction}-{focus}.svg'
+                image = GdkPixbuf.Pixbuf.new_from_file(str(path))
+                assert (image.get_width(), image.get_height()) == (34, 34), path
 # The cursor theme is installed by the vendored simp1e-cursors package, and the
 # names GTK and labwc request must resolve to cursor files.
 cursors = Path('/usr/share/icons/simp1e-cursors-adw-dark/cursors')

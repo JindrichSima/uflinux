@@ -34,9 +34,12 @@ GTK4, both from one set of pages, and both follow this theme rather than their o
 No global `GTK_THEME` override is set,
 so personal themes and accessibility preferences can take precedence. The theme
 package version and hashes are recorded with the image's resolved APK inventory.
-Labwc uses `labAdwaita-dark` for window decorations and menus. A shell helper reads the selected GTK3 theme’s named header colors once at
-session startup and applies them to labwc. Theme changes take effect at the next
-login. It leaves a personal `~/.config/labwc/themerc-override` or labwc `rc.xml`
+Labwc uses `labAdwaita-dark` for window decorations and menus, with UFLinux
+window buttons styled to match the circular controls in Files and Settings.
+A shell helper reads the selected GTK3 theme’s named header colors and applies
+them to labwc at login and when the light or dark scheme changes. It also picks
+the matching window-button artwork. It leaves a personal
+`~/.config/labwc/themerc-override` or labwc `rc.xml`
 in control; edit the generated override’s first line to take control. Themes
 without simple named header colors, and GTK4 apps with separate theme overrides,
 may still look different.

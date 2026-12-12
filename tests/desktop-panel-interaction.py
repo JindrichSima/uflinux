@@ -187,11 +187,16 @@ def check_preview_switches(failures):
                             failures.append('capture worker running on a stationary hover')
                     except FileNotFoundError:
                         pass
-                # Move into the card and wait past the dismissal grace.
+                # Pause longer than the leave grace in the 3px top margin
+                # of the task button, then cross the card's child widgets.
                 rect = tasks[app_id].queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-                motion(rect.x + rect.width // 2, 600, settle=.4)
-                if status()['popup'] != 'windows':
-                    failures.append('preview closed while entering the card')
+                x = rect.x + rect.width // 2
+                for target, px, py in [('panel edge', x, 681), ('image', x, 600),
+                                       ('title', x - 30, 498), ('close button', x + 114, 498)]:
+                    motion(px, py, settle=.4)
+                    if status()['popup'] != 'windows' or find(lambda n: n.name == title) is None:
+                        failures.append('preview closed over the ' + target)
+                        break
         leave()
         time.sleep(.3)
 

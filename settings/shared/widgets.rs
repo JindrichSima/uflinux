@@ -451,7 +451,7 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     // environment: a theme or window manager with a "menu:close" default would
     // otherwise drop minimize and maximize.
     header.set_show_title_buttons(true);
-    header.set_decoration_layout(Some("icon:minimize,maximize,close"));
+    header.set_decoration_layout(Some(":minimize,maximize,close"));
     window.set_titlebar(Some(&header));
     let (banner, strip) = error_banner();
     root.append(&strip);

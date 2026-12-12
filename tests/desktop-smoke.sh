@@ -183,7 +183,7 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
         --object-path /org/freedesktop/portal/desktop --timeout 45 \
         --method org.freedesktop.portal.Settings.Read org.gnome.desktop.wm.preferences button-layout \
         > "$results/portal-window-layout.txt"
-    grep -q 'icon:minimize,maximize,close' "$results/portal-window-layout.txt"
+    grep -Fq "':minimize,maximize,close'" "$results/portal-window-layout.txt"
     gdbus call --session --dest org.freedesktop.portal.Desktop \
         --object-path /org/freedesktop/portal/desktop --timeout 45 \
         --method org.freedesktop.portal.Settings.Read org.freedesktop.appearance button-placement \

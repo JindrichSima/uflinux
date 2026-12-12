@@ -5,9 +5,82 @@ use settings_core::bus::{self, Properties};
 use std::collections::HashMap;
 const CHAR: &str = "org.bluez.GattCharacteristic1";
 type Objects = HashMap<ObjectPath, HashMap<String, Properties>>;
+const SERVICE: &str = "org.bluez.GattService1";
+type Characteristics = HashMap<String, (String, Vec<String>)>;
+
+fn short(uuid: &str) -> &str {
+    uuid.strip_suffix("-0000-1000-8000-00805f9b34fb")
+        .and_then(|s| s.strip_prefix("0000"))
+        .unwrap_or(uuid)
+}
+
+fn expected_service(id: &str) -> Option<&'static str> {
+    Some(match id {
+        "2a46" => "1811",
+        "2a06" => "1802",
+        "2a2b" => "1805",
+        "2a24" | "2a26" | "2a27" | "2a28" | "2a29" => "180a",
+        "ff13" | "ff14" => "ff12",
+        "0008" => "a001",
+        "6217ff4d-91bb-91d0-7e2a-7cd3bda8a1f3" => "6217ff4b-fb31-1140-ad5a-a45545d7ecf3",
+        "65786365-6c70-6f69-6e74-2e636f6d0001" | "65786365-6c70-6f69-6e74-2e636f6d0002" => {
+            "65786365-6c70-6f69-6e74-2e636f6d0000"
+        }
+        _ => return None,
+    })
+}
+
+// Resolve parent service objects once. Never let iteration order pick a
+// writable endpoint if the device exposes two plausible characteristics.
+fn characteristics(objects: &Objects, device: &str) -> Characteristics {
+    let mut chars = HashMap::new();
+    let mut ambiguous = std::collections::HashSet::new();
+    let prefix = format!("{device}/");
+    for (p, i) in objects {
+        let Some(c) = i.get(CHAR) else { continue };
+        let Some(parent) = c.get("Service").and_then(|v| v.get::<ObjectPath>()) else {
+            continue;
+        };
+        if !parent.starts_with(&prefix) || p.rsplit_once('/').map(|v| v.0) != Some(parent.as_str())
+        {
+            continue;
+        }
+        let Some(service) = objects.get(&parent).and_then(|i| i.get(SERVICE)) else {
+            continue;
+        };
+        if service
+            .get("Device")
+            .and_then(|v| v.get::<ObjectPath>())
+            .is_none_or(|d| d.as_str() != device)
+        {
+            continue;
+        }
+        let uuid = bus::text(c, "UUID").to_ascii_lowercase();
+        let id = short(&uuid);
+        let service_uuid = bus::text(service, "UUID").to_ascii_lowercase();
+        if id.is_empty()
+            || service_uuid.is_empty()
+            || expected_service(id).is_some_and(|s| s != short(&service_uuid))
+        {
+            continue;
+        }
+        let flags = c.get("Flags").and_then(|v| v.get()).unwrap_or_default();
+        if chars
+            .insert(id.to_owned(), (p.to_string(), flags))
+            .is_some()
+        {
+            ambiguous.insert(id.to_owned());
+        }
+    }
+    for id in ambiguous {
+        chars.remove(&id);
+    }
+    chars
+}
+
 pub(super) struct Gatt {
     pub(super) bus: gio::DBusConnection,
-    pub(super) chars: HashMap<String, (String, Vec<String>)>,
+    pub(super) chars: Characteristics,
 }
 impl Gatt {
     fn open(device: &str) -> Result<Self> {
@@ -26,26 +99,9 @@ impl Gatt {
             )?
             .get::<(Objects,)>()
             .ok_or("Malformed GATT tree")?;
-        let mut chars = HashMap::new();
-        let prefix = format!("{device}/");
-        for (p, i) in objects {
-            if !p.starts_with(&prefix) {
-                continue;
-            }
-            if let Some(c) = i.get(CHAR) {
-                let uuid = bus::text(c, "UUID").to_ascii_lowercase();
-                let id = uuid
-                    .strip_suffix("-0000-1000-8000-00805f9b34fb")
-                    .and_then(|s| s.strip_prefix("0000"))
-                    .unwrap_or(&uuid);
-                chars.insert(
-                    id.to_string(),
-                    (
-                        p.to_string(),
-                        c.get("Flags").and_then(|v| v.get()).unwrap_or_default(),
-                    ),
-                );
-            }
+        let chars = characteristics(&objects, device);
+        if chars.is_empty() {
+            return Err(Failure::MissingService.into());
         }
         Ok(Self { bus, chars })
     }
@@ -60,7 +116,10 @@ impl Gatt {
         method: &str,
         args: Option<&glib::Variant>,
     ) -> Result<glib::Variant> {
-        let (path, _) = self.chars.get(id).ok_or("Characteristic unavailable")?;
+        let (path, _) = self.chars.get(id).ok_or(Failure::MissingCharacteristic)?;
+        if method == "StartNotify" && !self.has(id, "notify") && !self.has(id, "indicate") {
+            return Err(Failure::MissingCharacteristic.into());
+        }
         Ok(self.bus.call_sync(
             Some("org.bluez"),
             path,
@@ -89,7 +148,7 @@ impl Gatt {
     }
     pub(super) fn write(&self, id: &str, data: &[u8]) -> Result<()> {
         if !self.writable(id) {
-            return Err("Read-only characteristic".into());
+            return Err(Failure::MissingCharacteristic.into());
         }
         let mut options = Properties::new();
         options.insert(
@@ -111,7 +170,13 @@ impl Gatt {
         commands: &[&[u8]],
         parse: fn(&[u8]) -> Option<u8>,
     ) -> Result<u8> {
-        let path = &self.chars.get(rx).ok_or("No notification endpoint")?.0;
+        let path = &self.chars.get(rx).ok_or(Failure::MissingCharacteristic)?.0;
+        let target = &self.chars.get(tx).ok_or(Failure::MissingCharacteristic)?.0;
+        if !self.writable(tx)
+            || path.rsplit_once('/').map(|p| p.0) != target.rsplit_once('/').map(|p| p.0)
+        {
+            return Err(Failure::MissingCharacteristic.into());
+        }
         let (sender, receiver) = async_channel::bounded(1);
         let _sub = self.bus.subscribe_to_signal(
             Some("org.bluez"),
@@ -133,10 +198,13 @@ impl Gatt {
         for cmd in commands {
             self.write(tx, cmd)?;
         }
-        let v = glib::MainContext::default().block_on(glib::future_with_timeout(
-            std::time::Duration::from_secs(2),
-            receiver.recv(),
-        ))??;
+        let v = glib::MainContext::default()
+            .block_on(glib::future_with_timeout(
+                std::time::Duration::from_secs(2),
+                receiver.recv(),
+            ))
+            .map_err(|_| Failure::ResponseTimeout)?
+            .map_err(|_| Failure::IncompatibleResponse)?;
         Ok(v)
     }
 }
@@ -417,11 +485,52 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
             }
         }
     }
+    if controls.is_empty() {
+        return Err(Failure::MissingCharacteristic.into());
+    }
     Ok(controls)
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn add_endpoint(objects: &mut Objects, device: &str, index: u8, uuid: &str) {
+        let path = ObjectPath::try_from(format!("{device}/service{index}")).unwrap();
+        let mut service = Properties::new();
+        service.insert(
+            "Device".into(),
+            ObjectPath::try_from(device).unwrap().to_variant(),
+        );
+        service.insert(
+            "UUID".into(),
+            format!("0000{uuid}-0000-1000-8000-00805f9b34fb").to_variant(),
+        );
+        objects.insert(path.clone(), HashMap::from([(SERVICE.into(), service)]));
+        let mut props = Properties::new();
+        props.insert("Service".into(), path.to_variant());
+        props.insert(
+            "UUID".into(),
+            "00002a06-0000-1000-8000-00805f9b34fb".to_variant(),
+        );
+        props.insert("Flags".into(), vec!["write"].to_variant());
+        objects.insert(
+            ObjectPath::try_from(format!("{}/char1", path.as_str())).unwrap(),
+            HashMap::from([(CHAR.into(), props)]),
+        );
+    }
+    #[test]
+    fn isolate_services_and_ignore_duplicates() {
+        let mut objects = Objects::new();
+        add_endpoint(&mut objects, "/dev1", 1, "1803"); // Link Loss also has Alert Level.
+        add_endpoint(&mut objects, "/dev2", 2, "1802");
+        assert!(characteristics(&objects, "/dev1").is_empty());
+        add_endpoint(&mut objects, "/dev1", 3, "1802");
+        assert_eq!(
+            characteristics(&objects, "/dev1")["2a06"].0,
+            "/dev1/service3/char1"
+        );
+        add_endpoint(&mut objects, "/dev1", 4, "1802");
+        assert!(characteristics(&objects, "/dev1").is_empty());
+    }
     #[test]
     fn replies() {
         assert_eq!(preset(&[81, 88, 87, 39, 2, 1, 2, 45, 46, 4, 1, 3]), Some(3));

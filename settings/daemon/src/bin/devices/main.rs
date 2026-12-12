@@ -4,7 +4,7 @@ mod gatt;
 mod hid;
 mod huami;
 use serde::Deserialize;
-use settings_core::BluetoothControl as Control;
+use settings_core::{BluetoothControl as Control, BluetoothControlError as Failure};
 use std::io::Read;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 #[derive(Deserialize, Default)]
@@ -16,6 +16,8 @@ struct Request {
     device: String,
     #[serde(default)]
     name: String,
+    #[serde(default)]
+    legacy_buds: Option<bool>,
     #[serde(default)]
     remember: bool,
     #[serde(default)]
@@ -38,6 +40,15 @@ fn info(id: &str, label: &str, value: impl ToString) -> Control {
     control(id, label, &value.to_string(), &[])
 }
 fn main() -> Result<()> {
+    let result = execute();
+    if let Err(err) = &result
+        && let Some(code) = err.downcast_ref::<Failure>()
+    {
+        serde_json::to_writer(std::io::stdout(), code)?;
+    }
+    result
+}
+fn execute() -> Result<()> {
     let request: Request = serde_json::from_reader(std::io::stdin().take(16384))?;
     if request.v != 1 || !matches!(request.op.as_str(), "set" | "probe" | "notify" | "unlock") {
         return Err("Unknown request".into());

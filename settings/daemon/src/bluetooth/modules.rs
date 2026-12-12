@@ -1,7 +1,9 @@
 //! The registry contains data only. A matching device may run one bounded
 //! request at a time. Never load a third-party library into the compositor.
+mod identify;
 use super::*;
 use gio::prelude::*;
+use identify::Identity;
 use serde::Deserialize;
 use std::os::unix::fs::MetadataExt;
 const REGISTRY: &str = "/usr/share/uflinux/bluetooth";
@@ -15,6 +17,10 @@ struct Profile {
     names: Vec<String>,
     #[serde(default)]
     uuids: Vec<String>,
+    #[serde(default)]
+    aliases: Vec<String>,
+    #[serde(default)]
+    live_check: bool,
 }
 fn identifier(s: &str) -> bool {
     !s.is_empty()
@@ -47,32 +53,13 @@ fn load() -> Vec<Profile> {
             }));
         }
     }
-    profiles.sort_by(|a, b| (&a.helper, &a.profile).cmp(&(&b.helper, &b.profile)));
     profiles
-}
-impl Profile {
-    fn matches(&self, name: &str, uuids: &[String]) -> bool {
-        self.names.iter().any(|n| {
-            name.eq_ignore_ascii_case(n)
-                || name
-                    .get(..n.len())
-                    .is_some_and(|s| s.eq_ignore_ascii_case(n))
-                    && name.get(n.len()..).is_some_and(|s| {
-                        s.starts_with([' ', '-'])
-                            && matches!(s.len(), 5 | 7 | 9)
-                            && s[1..].bytes().all(|b| b.is_ascii_hexdigit())
-                    })
-        }) && (self.uuids.is_empty()
-            || self
-                .uuids
-                .iter()
-                .any(|u| uuids.iter().any(|s| s.eq_ignore_ascii_case(u))))
-    }
 }
 #[derive(Default)]
 struct Active {
+    identity: Identity,
     source: String,
-    error: bool,
+    error: String,
     alerts: WatchAlerts,
     token: u64,
     helper: String,
@@ -120,14 +107,6 @@ impl Modules {
         let profiles = registry.as_ref().unwrap();
         for d in devices.iter_mut().filter(|d| d.connected) {
             let mut active = self.active.borrow_mut();
-            if let Some(a) = active.get(&d.path) {
-                d.module_error = a.error;
-                d.busy = a.child.is_some();
-                d.alerts = a.alerts.clone();
-                d.controls = a.controls.clone();
-                d.module = a.profile.clone();
-                continue;
-            }
             let objects = client.objects.borrow();
             let Ok(key) = ObjectPath::try_from(d.path.as_str()) else {
                 continue;
@@ -135,16 +114,40 @@ impl Modules {
             let Some(props) = objects.get(&key).and_then(|i| i.get(DEVICE)) else {
                 continue;
             };
-            if props.get("ServicesResolved").and_then(|v| v.get::<bool>()) == Some(false) {
+            let mut identity = Identity {
+                name: d.name.clone(),
+                uuids: props.get("UUIDs").and_then(|v| v.get()).unwrap_or_default(),
+                modalias: bus::text(props, "Modalias"),
+                resolved: props.get("ServicesResolved").and_then(|v| v.get()),
+            };
+            identity.uuids.sort_unstable();
+            // The common case is a battery/RSSI update. Do not select or probe again.
+            let mut selected = None;
+            if active.get(&d.path).is_none_or(|a| a.identity != identity) {
+                selected = identity.select(profiles);
+                if let Some(a) = active.get_mut(&d.path)
+                    && selected.is_some_and(|p| p.profile == a.profile && p.helper == a.helper)
+                    && !a.controls.is_empty()
+                    && (a.profile != "samsung"
+                        || a.identity.legacy_buds() == identity.legacy_buds())
+                {
+                    a.identity = std::mem::take(&mut identity);
+                } else {
+                    // Drop cancels any in-flight helper. The generation token
+                    // also prevents a late result reaching a replacement.
+                    active.remove(&d.path);
+                }
+            }
+            if let Some(a) = active.get(&d.path) {
+                d.module_error = !a.error.is_empty();
+                d.module_error_reason.clone_from(&a.error);
+                d.busy = a.child.is_some();
+                d.alerts = a.alerts.clone();
+                d.controls = a.controls.clone();
+                d.module = a.profile.clone();
                 continue;
             }
-            let uuids = props
-                .get("UUIDs")
-                .and_then(|v| v.get::<Vec<String>>())
-                .unwrap_or_default();
-            let Some(p) = profiles.iter().find(|p| p.matches(&d.name, &uuids)) else {
-                continue;
-            };
+            let Some(p) = selected else { continue };
             let Ok(address) = mac(&d.address) else {
                 continue;
             };
@@ -157,21 +160,21 @@ impl Modules {
                 .unwrap_or_default();
             d.module = p.profile.clone();
             let a = active.entry(d.path.clone()).or_default();
+            a.identity = identity;
             a.profile = p.profile.clone();
             a.helper = p.helper.clone();
             a.token = files::unique();
             a.source = source;
             a.alerts = files::read_json(&preferences(d));
             d.busy = true;
-            if run(
+            if let Err(error) = run(
                 client,
                 a,
                 d,
                 serde_json::json!({"op":"probe","address":address}),
-            )
-            .is_err()
-            {
-                a.error = true;
+            ) {
+                d.module_error_reason = error.clone();
+                a.error = error;
                 d.busy = false;
                 d.module_error = true;
             }
@@ -209,7 +212,7 @@ impl Modules {
             client,
             a,
             d,
-            serde_json::json!({"op":"unlock","value":key,"remember":remember,"name":d.name}),
+            serde_json::json!({"op":"unlock","value":key,"remember":remember}),
         )
     }
     pub(super) fn alerts(&self, d: &BluetoothDevice, prefs: &WatchAlerts) -> Result<()> {
@@ -378,6 +381,14 @@ fn run(
     if a.child.is_some() {
         return Err("Device is busy".into());
     }
+    if a.helper == "devices" {
+        if a.profile == "samsung" {
+            msg["legacy_buds"] = a.identity.legacy_buds().into();
+        }
+        if a.profile == "huami" {
+            msg["name"] = a.identity.model().into();
+        }
+    }
     msg["source"] = a.source.clone().into();
     msg["v"] = 1.into();
     msg["profile"] = a.profile.clone().into();
@@ -411,10 +422,16 @@ fn run(
                 client.render();
                 return;
             }
-            a.error = !matches!(&result,Ok(Ok(c)) if !c.is_empty());
-            if let Ok(Ok(controls)) = result {
-                a.controls = controls
-            } else if msg["op"] != "probe" {
+            a.error = match result {
+                Err(_) => "Device controls timed out".into(),
+                Ok(Err(reason)) => reason,
+                Ok(Ok(controls)) if controls.is_empty() => "No device controls found".into(),
+                Ok(Ok(controls)) => {
+                    a.controls = controls;
+                    String::new()
+                }
+            };
+            if !a.error.is_empty() && msg["op"] != "probe" {
                 client.notice("Bluetooth", "Device did not confirm the change.");
             }
             drop(active);
@@ -451,10 +468,11 @@ async fn exchange(child: &gio::Subprocess, input: String) -> Result<Vec<Bluetoot
             return Err("Module reply too large".into());
         }
     }
-    child
-        .wait_check_future()
-        .await
-        .map_err(|_| "Module failed")?;
+    if child.wait_check_future().await.is_err() {
+        return Err(serde_json::from_slice::<BluetoothControlError>(&buf)
+            .map(|code| code.to_string())
+            .unwrap_or_else(|_| "Device controls unavailable".into()));
+    }
     decode(&buf)
 }
 #[cfg(test)]
@@ -470,6 +488,45 @@ mod tests {
         }
     }
     #[test]
+    fn galaxy_buds_matching() {
+        let profiles: Vec<Profile> =
+            serde_json::from_str(include_str!("../../../data/bluetooth/devices.json")).unwrap();
+        let p = profiles.iter().find(|p| p.profile == "samsung").unwrap();
+        for id in ["0163", "0164", "0167", "0168", "0169"] {
+            assert!(p.matches(
+                "My earbuds",
+                &[format!("d908aab5-7a90-4cbe-8641-86a553db{id}")]
+            ));
+        }
+        assert!(!p.matches("SuperBuds4", &[]));
+        assert!(!p.matches("Galaxy Buds40", &[]));
+        for name in [
+            "Zařízení Buds4 uživatele Test",
+            "Galaxy Buds4",
+            "Sam’s Buds4 Pro",
+            "Galaxy Buds 4 (A123)",
+            "Galaxy Buds2 Pro (A123)",
+            "Galaxy Buds FE (8C22)",
+            "Galaxy Buds3 Pro(0123)",
+            "Samsung Galaxy Buds 2",
+            "Galaxy Buds Pro",
+        ] {
+            assert!(p.matches(name, &[]), "{name}");
+        }
+        assert!(p.matches(
+            "My earbuds",
+            &["D908AAB5-7A90-4CBE-8641-86A553DB0146".into()]
+        ));
+        for name in [
+            "Galaxy Buds+",
+            "Galaxy Buds Live",
+            "CMF Buds Pro 2",
+            "Galaxy Buds2 Clone",
+        ] {
+            assert!(!p.matches(name, &p.uuids), "{name}");
+        }
+    }
+    #[test]
     fn matching() {
         let p = Profile {
             version: 1,
@@ -477,6 +534,8 @@ mod tests {
             helper: "x".into(),
             names: vec!["Polar H10".into()],
             uuids: vec!["test".into()],
+            aliases: vec![],
+            live_check: false,
         };
         assert!(p.matches("POLAR H10 1AB4EF90", &["test".into()]));
         assert!(!p.matches("Polar H10", &[]));
