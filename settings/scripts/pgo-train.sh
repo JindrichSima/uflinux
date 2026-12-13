@@ -28,8 +28,7 @@ trap 'exit 1' HUP INT TERM
 export HOME="$scratch/home" XDG_RUNTIME_DIR="$scratch/runtime" XDG_CONFIG_HOME="$scratch/config"
 export XDG_DATA_HOME="$scratch/data" XDG_CACHE_HOME="$scratch/cache"
 export DBUS_SYSTEM_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS"
-export WAYLAND_DISPLAY=wayland-0 WLR_BACKENDS=headless WLR_RENDERER=pixman WLR_HEADLESS_OUTPUTS=1
-export WLR_LIBINPUT_NO_DEVICES=1 XDG_CURRENT_DESKTOP=labwc XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=pila XDG_SESSION_TYPE=wayland
 export GDK_BACKEND=wayland GSK_RENDERER=cairo GTK_A11Y=none
 mkdir -m 700 "$HOME" "$XDG_RUNTIME_DIR" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
 has_name() {
@@ -68,13 +67,9 @@ close_window() {
 }
 case "$name" in
     uflinux-settings|uflinux-desktop|uflinux-installer|uflinux-screencapture)
-        cat >"$XDG_CONFIG_HOME/rc.xml" <<'CONFIG'
-<labwc_config><keyboard><keybind key="A-F4"><action name="Close" /></keybind></keyboard></labwc_config>
-CONFIG
-        : >"$XDG_CONFIG_HOME/autostart"
-        labwc -C "$XDG_CONFIG_HOME" >"$scratch/labwc.log" 2>&1 &
-        compositor=$!
-        wait_for test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"
+        # shellcheck disable=SC1091
+        . /usr/libexec/pila-headless.sh
+        pila_headless_start "" "$scratch/pila.log"
         ;;
 esac
 case "$name" in

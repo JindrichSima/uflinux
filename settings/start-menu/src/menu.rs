@@ -393,6 +393,11 @@ impl Menu {
             }
         });
         for (button, (label, _, action)) in power_buttons.iter().zip(actions) {
+            if action == "Lock" && std::env::var_os("UFLINUX_RDS_MODE").is_some() {
+                button.set_sensitive(false);
+                button.set_tooltip_text(Some(&tr("Log out to end this remote session")));
+                continue;
+            }
             let weak = Rc::downgrade(&menu);
             button.connect_clicked(move |_| {
                 if let Some(menu) = weak.upgrade() {
@@ -1181,8 +1186,10 @@ impl Menu {
             } else if action == "Logout" {
                 match gio::Subprocess::newv(
                     &[
-                        std::ffi::OsStr::new("labwc"),
-                        std::ffi::OsStr::new("--exit"),
+                        std::ffi::OsStr::new("pila"),
+                        std::ffi::OsStr::new("msg"),
+                        std::ffi::OsStr::new("action"),
+                        std::ffi::OsStr::new("quit"),
                     ],
                     gio::SubprocessFlags::STDERR_PIPE,
                 ) {

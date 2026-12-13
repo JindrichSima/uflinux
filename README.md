@@ -1,6 +1,6 @@
 # UFLinux
 
-A minimal Alpine Linux desktop with labwc and a Windows 10-inspired taskbar built in
+A minimal Alpine Linux desktop with Pila and a Windows 10-inspired taskbar built in
 plain GTK4. The initial source baseline is Alpine **3.25.0**.
 
 The repository builds Alpine packages and ISO images for `x86_64`, `aarch64`,

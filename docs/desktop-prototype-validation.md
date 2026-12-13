@@ -8,7 +8,7 @@ comparison; the harness still takes `--ironbar` and `--legacy-dir` pointing at a
 older release. Do not run a second desktop beside the session's own panel: both
 provide panel and tray services.
 
-The isolated smoke test runs a headless labwc session with a private D-Bus bus:
+The isolated smoke test runs a headless Pila session with a private D-Bus bus:
 
 ```sh
 UFLINUX_DESKTOP_BIN=/path/to/uflinux-desktop sh tests/desktop-prototype-smoke.sh
@@ -37,7 +37,7 @@ then set `UFLINUX_TEST_OUTPUT_HOTPLUG=1` and
 `UFLINUX_KEYBOARD_DRIVER=BUILD_DIR/keyboard-driver`. Set `UFLINUX_TEST_CATALOG=1`
 to exercise desktop-entry changes and both Terminal buttons in an isolated data
 directory. This builds the pointer driver and tests Ptyxis with and without Foot.
-These tests need labwc,
+These tests need Pila,
 GTK accessibility, GIO Python bindings, and a Wayland-capable environment.
 For a short painted-frame and accessibility diagnostic, also set
 `UFLINUX_TEST_FRAME_PROBE=1` with `UFLINUX_TEST_SETTINGS=1`; optionally set
@@ -61,7 +61,7 @@ The packaged session also ships a Mako style with bottom-right cards and a
 window control layout that gives every application all three buttons: the
 gschema `button-layout` override plus a matching `gtk-decoration-layout` in the
 system `settings.ini` cover client-side decorations, and
-`<theme><titlebar><layout>` in `labwc-rc.xml` covers server
+`button-layout` in `/etc/xdg/pila/uflinux.toml` covers server
 side decorations, with no icon on the left and all three buttons on the right.
 The GTK default also leaves the leading side empty. The settings file is installed twice, under
 `/etc/xdg/gtk-{3,4}.0` and `/etc/gtk-{3,4}.0`: a toolkit reads the sysconfdir
@@ -70,10 +70,7 @@ copy unconditionally, while the XDG copy is only found when
 falls back to its built-in `menu:close` and apps show only a close button.
 A per-user `~/.config/gtk-{3,4}.0/settings.ini` always wins over both, and an
 app that sets its own decoration layout (dialogs, Firefox) ignores the
-setting. Note that labwc names the
-buttons `iconify` and `max` where GTK uses `minimize` and `maximize`. All of
-this is configuration, not prototype behaviour, and is not exercised by the
-headless harness.
+setting. Verify decorations separately in a graphical session.
 
 `tests/desktop-memory-bench.py` collects a single native private-session memory
 and idle-CPU sample. Run it separately for each implementation, with releasebinaries and no other benchmark sessions running. For example:

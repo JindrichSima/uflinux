@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run as an unprivileged user inside an existing headless labwc + PipeWire session.
+# Run as an unprivileged user inside an existing headless pila + PipeWire session.
 set -eu
 results=/tmp/uflinux-settings-smoke-results
 mkdir -p "$results"
@@ -98,7 +98,7 @@ python3 "$(dirname "$0")/start-menu-bench.py"
 G_DEBUG=fatal-criticals UFLINUX_SETTINGS_BENCH=1 /usr/bin/uflinux-settings --page network > "$results/ui.log" 2>&1 &
 gui=$!
 for _attempt in $(seq 1 30); do
-	wlrctl toplevel list > "$results/windows.txt"
+	pila msg --json windows > "$results/windows.txt"
 	grep -q org.uflinux.Settings "$results/windows.txt" && break
 	kill -0 "$gui"
 	sleep 1
@@ -142,7 +142,7 @@ assert 'libgtk-4' in maps and 'libadwaita' not in maps
 assert 'libadwaita' in Path('/proc',sys.argv[2],'maps').read_text()
 PY
 uflinux-desktop --panel network --output HEADLESS-1
-wlrctl toplevel close app_id:org.uflinux.Settings
+python3 "$(dirname "$0")/pila_control.py" close org.uflinux.Settings
 for _attempt in $(seq 1 10); do
 	kill -0 "$gui" 2>/dev/null || break
 	sleep 1

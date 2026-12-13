@@ -17,7 +17,7 @@ has since been merged into the taskbar binary, so the current Start menu runs in
   architecture and 22 custom APK outputs. Other architectures have not run locally.
 - A fresh root installs the signed packages, verifies signatures, rejects a
   damaged package, preserves modified defaults, checks ELF/library resolution,
-  validates Ironbar and runs actual GTK controls under headless labwc.
+  validates Ironbar and runs actual GTK controls under headless Pila.
 - GIO fixtures cover Unicode/token search, desktop visibility, missing TryExec,
   quoted executable paths and arguments, live desktop-file additions and inline
   D-Bus activation failure. Application metadata is loaded off the GTK thread;

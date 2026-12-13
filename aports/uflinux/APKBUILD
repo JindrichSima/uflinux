@@ -1,8 +1,8 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=58
-pkgdesc="Minimal Alpine desktop with labwc"
+pkgrel=61
+pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
 license="GPL-3.0-only"
@@ -11,7 +11,7 @@ subpackages="uflinux-release:release uflinux-defaults:defaults uflinux-desktop-m
 	uflinux-live:live uflinux-live-openrc:live_openrc uflinux-installer:installer
 	uflinux-bootsplash-openrc:bootsplash_openrc uflinux-initramfs:initramfs
 	uflinux-device:device uflinux-zram:zram"
-install="uflinux-release.post-upgrade uflinux-defaults.post-upgrade"
+install="uflinux-release.post-upgrade uflinux-defaults.pre-upgrade uflinux-defaults.post-upgrade"
 triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d"
 # Configuration and installer checks are run by scripts/check.py and verify.
 options="!check"
@@ -19,15 +19,13 @@ makedepends="rsvg-convert python3"
 builddir="$srcdir"
 source="uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
-	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire org.freedesktop.impl.portal.desktop.wlr.service uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync uflinux-install
-	uflinux-live.initd uflinux-live-console uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE labwc-rc.xml labwc-menu.xml
-	labwc-autostart labwc-environment labwc-window-controls.py
+	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync uflinux-install
+	uflinux-live.initd uflinux-live-console uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE pila.toml
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
-	labwc-portals.conf xdg-desktop-portal-wlr-labwc regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
+	pila-portals.conf regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux3.ec384.pub uflinux-webbrowser.ec384.pub uflinux-kernel.ec.pem.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules
-	https://download.gnome.org/sources/gnome-backgrounds/3.38/gnome-backgrounds-3.38.0.tar.xz
-	labwc-themes-6a2e3634.tar.gz::https://codeload.github.com/labwc/labwc-themes/tar.gz/6a2e3634eef03e7f124359ad28ed5da2d931f96d"
+	https://download.gnome.org/sources/gnome-backgrounds/3.38/gnome-backgrounds-3.38.0.tar.xz"
 
 build() {
 	# The two-step theme needs one image per throbber frame at a fixed 15-degree step.
@@ -117,7 +115,6 @@ package() {
 	install -Dm755 "$srcdir/uflinux-session" "$pkgdir/usr/bin/uflinux-session"
 	install -Dm755 "$srcdir/uflinux-autostart" "$pkgdir/usr/libexec/uflinux-autostart"
 	install -Dm755 "$srcdir/uflinux-wait-pipewire" "$pkgdir/usr/libexec/uflinux-wait-pipewire"
-	install -Dm644 "$srcdir/org.freedesktop.impl.portal.desktop.wlr.service" "$pkgdir/usr/share/uflinux/desktop-session/dbus-1/services/org.freedesktop.impl.portal.desktop.wlr.service"
 	install -Dm755 "$srcdir/uflinux-lock" "$pkgdir/usr/libexec/uflinux-lock"
 	install -Dm755 "$srcdir/uflinux-bluetooth.initd" "$pkgdir/etc/init.d/uflinux-bluetooth"
 	install -Dm755 "$srcdir/uflinux-bluetooth-hotplug" "$pkgdir/usr/libexec/uflinux-bluetooth-hotplug"
@@ -145,22 +142,8 @@ package() {
 	install -Dm644 "$backgrounds/COPYING_CCBYSA3" "$pkgdir/usr/share/licenses/uflinux-defaults/backgrounds-COPYING_CCBYSA3"
 	install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/uflinux-defaults/GPL-3.0"
 	install -Dm644 "$srcdir/artwork-NOTICE" "$pkgdir/usr/share/licenses/uflinux-defaults/artwork-NOTICE"
-	install -d "$pkgdir/usr/share/themes/labAdwaita-dark/labwc"
-	install -m644 "$srcdir"/labwc-themes-6a2e3634eef03e7f124359ad28ed5da2d931f96d/labAdwaita-dark/labwc/*.svg "$srcdir"/labwc-themes-6a2e3634eef03e7f124359ad28ed5da2d931f96d/labAdwaita-dark/labwc/themerc "$pkgdir/usr/share/themes/labAdwaita-dark/labwc/"
-	python3 "$srcdir/labwc-window-controls.py" \
-		"$pkgdir/usr/share/themes/labAdwaita-dark/labwc" \
-		"$pkgdir/usr/share/uflinux/labwc-light/labAdwaita-dark/labwc"
-	install -Dm644 "$srcdir/labwc-themes-6a2e3634eef03e7f124359ad28ed5da2d931f96d/LICENSE" "$pkgdir/usr/share/licenses/uflinux-defaults/labwc-themes-LICENSE"
-	install -Dm644 "$srcdir/labwc-rc.xml" "$pkgdir/etc/xdg/labwc/rc.xml"
-	install -Dm644 "$srcdir/labwc-menu.xml" "$pkgdir/etc/xdg/labwc/menu.xml"
-	install -Dm644 "$srcdir/labwc-autostart" "$pkgdir/etc/xdg/labwc/autostart"
-	install -Dm644 "$srcdir/labwc-environment" "$pkgdir/etc/xdg/labwc/environment"
-	install -Dm644 "$srcdir/labwc-portals.conf" "$pkgdir/etc/xdg/xdg-desktop-portal/labwc-portals.conf"
-	# Desktop-specific drop-in: portal-wlr checks
-	# <dir>/xdg-desktop-portal-wlr/$XDG_CURRENT_DESKTOP before the plain
-	# "config" file, and Alpine's xdg-desktop-portal-wlr package owns
-	# /etc/xdg/xdg-desktop-portal-wlr/config (apk refuses to overwrite it).
-	install -Dm644 "$srcdir/xdg-desktop-portal-wlr-labwc" "$pkgdir/etc/xdg/xdg-desktop-portal-wlr/labwc"
+	install -Dm644 "$srcdir/pila.toml" "$pkgdir/etc/xdg/pila/uflinux.toml"
+	install -Dm644 "$srcdir/pila-portals.conf" "$pkgdir/etc/xdg/xdg-desktop-portal/pila-portals.conf"
 	# The Firefox defaults go under both trees: an image installs firefox-esr,
 	# while anyone who later installs Alpine's firefox gets the same defaults.
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox/browser/defaults/preferences/uflinux.js"
@@ -187,7 +170,7 @@ package() {
 		sed -i 's/Papirus-Dark/Adwaita/g' \
 			"$pkgdir/etc/gtk-3.0/settings.ini" "$pkgdir/etc/gtk-4.0/settings.ini" \
 			"$pkgdir/etc/xdg/gtk-3.0/settings.ini" "$pkgdir/etc/xdg/gtk-4.0/settings.ini" \
-			"$pkgdir/etc/xdg/labwc/rc.xml" "$pkgdir/etc/greetd/regreet.toml" \
+			"$pkgdir/etc/greetd/regreet.toml" \
 			"$pkgdir/usr/share/glib-2.0/schemas/90-uflinux.gschema.override"
 	fi
 	install -Dm644 "$srcdir/regreet.css" "$pkgdir/etc/greetd/regreet.css"
@@ -224,8 +207,8 @@ release() {
 }
 
 defaults() {
-	pkgdesc="UFlinux labwc desktop defaults"
-	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND CC0-1.0"
+	pkgdesc="UFlinux Pila desktop defaults"
+	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC0-1.0"
 	depends="shared-mime-info adw-gtk3 adwaita-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel"
 	# Papirus alone has more entries than the live tmpfs has inodes on an
 	# 8 GiB PowerPC guest with 64 KiB pages.
@@ -234,7 +217,7 @@ defaults() {
 	fi
 	replaces="plymouth greetd greetd-agreety-config connman connman-openrc iwd busybox-openrc"
 	replaces_priority=100
-	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/share/uflinux/desktop-session usr/libexec/uflinux-theme-sync usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
+	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/libexec/uflinux-theme-sync usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
 	# Split functions run in $subpackages order and amove claims whole
 	# directories, so etc/conf.d is named per-file: amoving the directory
 	# here would delete etc/conf.d/uflinux-zram before the later zram()
@@ -242,7 +225,7 @@ defaults() {
 	amove etc/fonts etc/rc.conf.d etc/xdg etc/gtk-3.0 etc/gtk-4.0 etc/greetd etc/pam.d etc/connman etc/iwd etc/conf.d/connman usr/bin \
 		etc/sysctl.d/60-uflinux.conf usr/lib/udev/rules.d usr/lib/modules-load.d \
 		etc/profile.d/30-uflinux-prompt.sh \
-		usr/share/wayland-sessions usr/share/backgrounds usr/share/themes usr/share/uflinux/labwc-light usr/share/dbus-1 usr/share/mime \
+		usr/share/wayland-sessions usr/share/backgrounds usr/share/dbus-1 usr/share/mime \
 		usr/share/icons usr/share/flatpak/remotes.d usr/share/glib-2.0/schemas usr/lib/firefox usr/lib/firefox-esr usr/share/licenses/uflinux-defaults
 }
 
@@ -260,8 +243,8 @@ desktop() {
 	pkgdesc="UFlinux minimal desktop dependencies"
 	depends="uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel
-		swaylock swayidle wlopm brightnessctl playerctl xdg-user-dirs flatpak labwc uflinux-desktop>=0.1.0-r42 uflinux-settings uflinux-screencapture gpu-screen-recorder
-		xdg-desktop-portal xdg-desktop-portal-wlr ptyxis loupe htop
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r2 libnotify uflinux-desktop>=0.1.0-r45 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		xdg-desktop-portal ptyxis loupe htop
 		transmission-gtk celluloid gnome-disk-utility file-roller
 		eudev eudev-openrc elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
 		greetd greetd-openrc uflinux-regreet=0.2.0-r2 cage polkit-elogind
@@ -290,7 +273,7 @@ desktop() {
 	# browser_packages() in scripts/builder.py, and note that the taskbar's default
 	# favourites name whichever browser an image installs
 	# (settings/desktop/src/panel.rs).
-	depends="$depends uflinux-files uflinux-files-desktop uflinux-files-searchd uflinux-software
+	depends="$depends uflinux-files>=0.1.0-r27 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r15
 		uflinux-hardinfo2 mission-center"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -300,7 +283,7 @@ desktop() {
 	# the binaries until the user enables the service in Settings, and
 	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder as a separate
 	# package so that a system that never enables RDP can drop it.
-	depends="$depends uflinux-rds uflinux-rds-vaapi uflinux-rds-moonlight"
+	depends="$depends uflinux-rds>=0.1.0-r6 uflinux-rds-vaapi uflinux-rds-moonlight"
 	# Printing and scanning (CUPS + SANE). Everything is installed but inert:
 	# cupsd and avahi-daemon are in no runlevel and the Document Scanner stays
 	# hidden until the "Enable printing" toggle in Settings turns the stack on.
@@ -395,42 +378,36 @@ b5af280d82e376cfd2ac743f89ace033c68f1c8e18c2769faf85c0ba313e0504577947b42be7e633
 e92feea7df43f10d1191032283fd882e81a63046158d362fcfb018d89dd31ba2664b6f58aa1546acc749928b31b72d67c45c985ef7595a2c651be0cf7be4b124  uflinux-splash.initd
 7059ae90b1368d64aecd3fe9692f8a0f43328da44806d2572e67a1845ecb9d6ab6dbd02cab526393263115a7c61deaf72b749ff20a8e404abc1a48476d50fd03  uflinux-splash-stop.initd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
-bff6937972a828a174b46e05d6016d9df2fe8895a0a4847003aad7140c4e13e17ea8b8607a8b7a87bdd48eead646c6fd9d83f9f78b219f7347a47dee9be6f740  uflinux-session
-7a3bbd839ee47df223e8e56da804f3c091d01f2baf8bde76d878a11feb1a9fd77db3cd7115089b67f73b553bda62feae274ae0a7b615c6a802933e969e683a60  uflinux-compositor
+28e98217b449ed008710213709d4d6945a351b0dbd211a869bebf78a52437a616212cb4d58034b4e86a039b452334acfee04aa1932a05d4a03e92544989860ea  uflinux-session
+1dde5012023dad6f0ece3c7b1090c31a79acfc7291bd68c9d9f968453dbcd371d6abb0c2b1f0d140044cb6a20f4a0e9eab9ba3c99a444b553d12867225ac594c  uflinux-compositor
 8aa543ab3aa7627ee538935137fcdef8bd7d4aff809df567c0e14b4fccd7353665f027712c4ba66574c978e576da0f81639b469bd9efb870013cd00aac138038  uflinux-prompt.sh
-60a60b4e10c260bc197ab96879d5297a571d75ec8f9276feff06786acdab254282007f73885317f146937d3629d56c06021e0c6830f8da24ed4a189aae93d1bf  uflinux-autostart
+ec9c7d97cb2a7e837d4a8aea184f9d4a838c274b3099996781a0fa029d02624830790bd5ef257ebc50499751295c8833dbd53240d1c8d671fb5306a37a3ab87d  uflinux-autostart
 95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
-0d92781d24fadb4a85565eecc4a758ef5e0213892b3c881e1b713a248609c25c5f4287381964673ecbadc1bebfa474934ef5a6f4646fd9665018fb2f411547ab  org.freedesktop.impl.portal.desktop.wlr.service
-477cad40b37ceffdcaa446d8e2949d1165d66969ef76935521d9dde019d5c4e65be1b0fec8f04cad0212456a9ca78d66f9b3a1f50f35685050ced01c180f2385  uflinux-lock
+2ca84b7e0f23648f6c9e0238f2f1a69f742396faf929d387b89e0a09f0203421cdc7c0d832c83bb7dd4707e3a11010470a0c21a07fc3a77d07d876c5a0651220  uflinux-lock
 b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e52b35e5fb616f43535fb7522d92d0131fafc6e92022df0f7  uflinux-bluetooth.initd
 187da2f6d89a877a90fcb5e67082d25645b976464553a1baaef2467148d2260f5556b97a17f6d56978e72e40f8499063b2c0bc806d9684807c3f552112dbc426  uflinux-bluetooth-hotplug
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
-e67acdb2c90b920db9024d5a9ec3205ba11c056d0b2557a83706fd012654f95ca882ebc87a4f4b4fb8eca6eeb9a7c10fdecb621c5971c2289aeff64d481c1180  uflinux-theme-sync
+e9966eda42308b496bd4fe533284ea91c22a975addf602ce4071e19dba9be0def37357360f75e9453ea72a192507988a804583f18aca4749811e3cb6913f1f0a  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-acb37a1fafc1ad7d77b663d1834b13b5636c3ee17c87024565270b4d00d6993ab44ace47095925b204ad2372261d5cdf0f92e4b6a7ec8b830e78d91f03d9c829  uflinux-install
+22d60ee60afbe077d4e7949299ccd5681197e0c75d1d4e700bee52f49688826e053149ce02be515adda90f7285ef91cf78ac661150a522b83d578e03da9c7af8  uflinux-install
 c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
 4083532641830396a5df5564e7835fe8cf36ce4e6fca17dd9aa9054dcaccb2f1170f91d4c9a07c3bb36123cf1170283b4d0b8ca17e081139d5ac2b7608771ce6  uflinux-zram.initd
 d0d3d4b9dcb50db0bd02b5bb428e490ae465e31194b381a89b9da79b934a3b629cc4280a30c8b78ebdb76e753b34f8fe94fc316b7f4d9996968675d10edbf772  uflinux-zram.confd
-da58c430f91820ea9920c89e5e550c9081f75705545b2683f4a9986ac8d92d6350b05cbf4f19e16ed278c8f0b9bd4f4b9b66a15d9fe187f22ade5b06ecfd4b5f  uflinux.desktop
+7130b65199092e044d6a95bd10804a4978c07008eeee600961184b9d410c07d5f44c6b4722703c6145a3905c8428aec51849b2b978c1e5ddcd0ec163fefb3ce0  uflinux.desktop
 2c4bc926abc85b818305af2c8fcba0aff27d8c307d59fea20415c60c0c47874b63efc3cceccc95ba569587d748d607f54b94c768b66b9642f4e8c6089e180d13  uflinux-logo.svg
-f647415dbb8b79db50746984fba496e76e916eca17ed7a954264f388689e445cfcfa02b6dc240f85297a2362aae8dcb6d31b4860b92b8488ee9b10f48405bb9c  artwork-NOTICE
-15f7862fe491fe89e9ab4ddaa859335fb73f2feb3f0a470af437b3375e21c0bc2d26159af0530a836605d842b9dd4b79c866d1b6d3a936e943651e01f71755cc  labwc-rc.xml
-d0e6c9029fc9aaed622669d9bd896bc4b63c83e22e28f3e8b0e694b35ebcf116d2689801825aacdcad5b618e92b821e71246ceee557a8c8b72d97ace5de5e9f9  labwc-menu.xml
-f25b2a1b852ea3519078d149f2ab86eedaddb811a2f4c6437a4e572072ddf7b758fa8b2570c9ba6f266ed2ac585a5e3f11e056a8e6e77df3de89c8814f9acb7e  labwc-autostart
-7e2f7846e9f9e0dfad7384a2b2cf0b52c8a8c1709f5b0c0929e0d7ce98d1f163a2f46ae4de58da459042200fb876042051e0782bc07399d6e2e47ea490579242  labwc-environment
-7da0a884d67d803835f2698b37810e485ed868d2d1f7ad119c5e7dd88c984af8dba6e87fdac129b5cf1f8471c6b4914cb1156fe15f9c963109c68ac3189941ba  labwc-window-controls.py
-c59430be84ee23fdd784d8cb35f716d9042b0db8f38f6cefc3aa28f322f5afbe6d444ceac6fdcd730d8091d3cd15b85c3c45dc4d261fe02b627ce7f809696c05  gtk-settings.ini
+8d64cb980c28dd5ccdea4b24a98ba8cd08cb3915f291705da260b75a2ac09b0105a2c632a383d3fefe8cbd3a83d5da5e456acb659c17068c4f8af34f825deb39  artwork-NOTICE
+070695ea2f69b774ab6f6a13f9d4580f04d37f7092b5caee4f8916ada29705749479d8ea758577ced184486f3bde77cb1bca905c02f2a44d1c685209210d6a3a  pila.toml
+dc7c3404477bb9a9b859bc515eaedb86daf90f88546cdf15f5db0ae13e36cfc9b2ce20f0878d5863e6bdd8094b70c02c9e93c87cfbf17eb42cc9a5004fd2a0f2  gtk-settings.ini
 752cdb2f0f4774ac6966033edc989456764cf8fe9a2a97918c75ecfd47b2dacb567e98ede00168f780a8fc97ae6e413bb550ebd2323cb4aefb578469d9338a4d  flathub.flatpakrepo
 a3a818c30f8b64e87ceaf6782c410cc0a64cab43bfd284614309c171729c87fbb2e8f3bea7efe8675819400c14a3e0ff7d6518519acb7ed330283ca6cc02a3a3  flatpark.flatpakrepo
 a6ecba69bbbf82fa9104275c4845499909ab04ab4d373ef5a46170e9cf3672163d7df7216d784612d476a96b5f31238b8d8b9c3d87904e3d253a67714e0bc021  uflinux-mimeapps.list
 4df98903c55a8587047a267a2fed42ac0ab19eb30e265572417f9a7cca8428ebd34733dca756d0c14bcf6e770a97d33da6a25f9074663ea230f30363fb473a9b  uflinux-alpine-package.xml
-6a4e0d6515cab196fd06df15552fba2f7a699c6ec4f8b7667797251bca369a981d10325919bc6e3ddac7405e85f78ac93a9d3ae6ba642956d5b3a509ac30e272  90-uflinux.gschema.override
+793d708817025d97524142ee2c0f06f9ce02fe66a95e7fe251b366ebcadc6ffd5561ca04065b8e64718b88d555684bc7a2b150a1e3a4e57eb8ef1a0b098f1fc7  90-uflinux.gschema.override
 1209352f7b7d7d06bb842aafd88dfb4bfe0fabee3c734bc58308c482683767644d1c941da8d8a5e4c9dfc6f84415821c223d44b372e18da35459499e22567308  45-uflinux-fonts.conf
 e66c6e8e3c9381090221eb26517651c62dae180f1df7afac010d9e900da1e552fa22aa7b759724ad1a12592c50a44c119f0ed2103baacc3befa381fdeaa5096c  firefox-defaults.js
-b15aee1149cfddb010d53a142d07df2276a49b09039a58659ecf17d491755a7c88578baf4efc4c3b6ae72e124d994cfcdb85c94ec82ce30dd7d86e2931f63603  labwc-portals.conf
-360e66dc327cd0b15e2fd226db1eee5215bf483de20964bcf77b2675c2e07ec45863005cc9d01bf44a6aadc857d3f5fcddf20b2919b1a7ebd0572746540fa477  xdg-desktop-portal-wlr-labwc
+4f16c16b8e30e768b98fc4af98f634f2911486718557bda5e37e45fb1cde32f2217b6b070cd24d32636b17e1f699cf2ab57a8dc35301deef6fd2ea3b8886609e  pila-portals.conf
 69dacc844d96be67a357d0d314674f62fc4733ce039a84dfaa9adda0d040460585ae7c94a2e2caba7419460cd2dc9271d6809c20696a1c06fd2900ddb4804b6e  regreet.toml
 f74547b20fab4d4851c4759e34a27fb24ffb075c7f8d1dd8fbbb646ef02302ce6b98023e7e530ad922813bcbfcb8a5602f625841d3474e2920a20b8a7000015e  regreet.css
 54f1d10fa9d07c414bd69c368a025543e762cd6cafc65d1e74dee79addb964e8d7eaf87e236a7010cd35ac7af6e38e015e7ac9bfab4506f3effa3600f79d527c  greetd-installed.toml
@@ -448,5 +425,4 @@ b9b60fcb6cc9dea3bf6f20addcfa7215e036a4031730b16785d2a30b1dcea2db7605da9ff2e189ec
 71d9f9f0e725edbb1a4feff2c17db405ed394e74ad5ed4c9107e15e5092b6750ad16af7d37d5dbef71dd24815585eaebcb2d52d5334cdae44369c87a828cdf99  uflinux-fq-codel.conf
 5ba1d9b7ffca906edd39cd84776028fdc36c8a9eb6455f08a21d6a4b82ad122f8222127a892f9b2c1b62d9d597d9a6530393910647f5080304f603efd985c177  uflinux-bfq.rules
 01000409d6d54af81e520b8b292c24bb64e763a493c69cf71cabb9f885c7feee5a1805db40e2d0544834c40b7866f889c106e9816fd8e8b8f5273b0a099f1488  gnome-backgrounds-3.38.0.tar.xz
-ff78da5b5709a69cebbc11586d3a31d65229b6545d8d600c28fc93fc4b08332a8a9d9c21594e3680ee17f03a8e3fe5fc9b2cb8b3223e5d687aa680a2355b9747  labwc-themes-6a2e3634.tar.gz
 "

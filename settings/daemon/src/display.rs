@@ -194,7 +194,17 @@ fn worker(
             while wake.read(&mut bytes).is_ok() {}
         }
         if fds[0].revents & libc::POLLIN != 0 {
-            guard.read().map_err(|e| e.to_string())?;
+            // Readiness is advisory. A partial Wayland message can leave
+            // the nonblocking connection waiting for the next packet.
+            match guard.read() {
+                Ok(_) => {}
+                Err(wayland_client::backend::WaylandError::Io(error))
+                    if matches!(
+                        error.kind(),
+                        std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted
+                    ) => {}
+                Err(error) => return Err(error.to_string()),
+            }
         } else {
             drop(guard);
         }
@@ -259,7 +269,7 @@ impl State {
             let transform = wl_output::Transform::try_from(c.transform)
                 .map_err(|_| "Invalid display orientation")?;
             head.set_transform(transform);
-            if head.version() >= 4 {
+            if head.version() >= 4 && h.view.adaptive_sync_control {
                 head.set_adaptive_sync(if c.adaptive_sync {
                     zwlr_output_head_v1::AdaptiveSyncState::Enabled
                 } else {
@@ -308,14 +318,13 @@ impl Dispatch<ZwlrOutputManagerV1, ()> for State {
     ) {
         match event {
             zwlr_output_manager_v1::Event::Head { head } => {
-                let control = head.version() >= 4;
                 state.heads.insert(
                     head.id().protocol_id(),
                     Head {
                         proxy: head,
                         view: Output {
                             scale: 1.,
-                            adaptive_sync_control: control,
+                            adaptive_sync_control: false,
                             ..Output::default()
                         },
                         modes: HashMap::new(),
@@ -373,7 +382,11 @@ impl Dispatch<ZwlrOutputHeadV1, ()> for State {
             } => head.view.transform = value as u32,
             zwlr_output_head_v1::Event::AdaptiveSync {
                 state: WEnum::Value(value),
-            } => head.view.adaptive_sync = value == zwlr_output_head_v1::AdaptiveSyncState::Enabled,
+            } => {
+                // Pila advertises v4 on every head but sends this event only on VRR outputs.
+                head.view.adaptive_sync_control = true;
+                head.view.adaptive_sync = value == zwlr_output_head_v1::AdaptiveSyncState::Enabled;
+            }
             zwlr_output_head_v1::Event::CurrentMode { mode } => {
                 head.current = Some(mode.id().protocol_id())
             }

@@ -12,6 +12,7 @@ pub mod nvidia;
 pub mod panel;
 pub mod power;
 pub mod theme;
+pub mod tiling;
 pub mod validate;
 
 pub use model::*;

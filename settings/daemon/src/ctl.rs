@@ -1,3 +1,5 @@
+#[path = "session/migration.rs"]
+mod migration;
 use glib::variant::ToVariant;
 use settings_core::{bus, *};
 use std::io::{Read, Write};
@@ -32,42 +34,11 @@ async fn execute_system(operation: &SystemAction) -> Result<String> {
 fn run() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("renderer") {
-        let user_dir = files::config_dir().parent().unwrap().join("labwc");
-        let mut sources = vec![user_dir.join("environment")];
-        let mut extra = std::fs::read_dir(user_dir.join("environment.d"))
-            .into_iter()
-            .flatten()
-            .flatten()
-            .map(|e| e.path())
-            .filter(|p| p.extension().is_some_and(|x| x == "env"))
-            .collect::<Vec<_>>();
-        extra.sort();
-        sources.extend(extra);
-        let mut explicit = None;
-        for path in sources {
-            if let Ok(text) = std::fs::read_to_string(path) {
-                for line in text.lines() {
-                    if let Some((key, value)) = line.trim().split_once('=') {
-                        if key == "WLR_RENDERER" && ["vulkan", "gles2", "pixman"].contains(&value) {
-                            explicit = Some(value.to_string());
-                        }
-                    }
-                }
-            }
-        }
-        if let Some(renderer) = explicit {
-            println!("explicit:{renderer}");
-        } else {
-            println!(
-                "{}",
-                match uflinux_settings_daemon::renderer_probe() {
-                    2 => "vulkan",
-                    1 => "gles2",
-                    _ => "pixman",
-                }
-            );
-        }
+        println!("{}", std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_| "Pila / OpenGL ES".into()));
         return Ok(());
+    }
+    if args.first().map(String::as_str) == Some("migrate-pila") {
+        return migration::run();
     }
     // A boot policy command run through doas can come from a machine without
     // a desktop session. The system service authorizes and applies the change,

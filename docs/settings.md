@@ -27,7 +27,7 @@ arbitrary remote wallpapers are never downloaded.
 
 Appearance previews Dark and Light over the selected wallpaper or solid color. The choice updates the session's
 color scheme and applies to the Settings window and the taskbar and its menus.
-The managed GTK theme and labwc title colors follow the same choice. Personal
+The managed GTK theme and Pila title colors follow the same choice. Personal
 themes and hand-edited decoration overrides remain in control. Window previews
 affects taskbar thumbnails and Alt+Tab together.
 Dark is the default. Choose a shipped wallpaper from the preview grid, add a
@@ -48,7 +48,7 @@ uflinux-settingsctl power-profile balanced
 uflinux-settingsctl mitigations status
 ```
 
-Other page names are `bluetooth`, `displays`, `audio`, `power`, `performance`, `default-apps`, `datetime`, `appearance`,
+Other page names are `bluetooth`, `displays`, `audio`, `power`, `performance`, `default-apps`, `datetime`, `appearance`, `tiling`,
 `remote-desktop`, `printing`, `nvidia`, `screen-capture` and `about`. The Network panel provides connection selection, credentials and
 radio controls, split into Wi-Fi, Ethernet and VPN tabs. Audio and the
 Sound panel split devices into Output and Input tabs;
@@ -88,8 +88,8 @@ Remote Desktop administers `uflinux-rds`, the IronRDP-based server the apps repo
 publishes and every image installs, disabled until this page turns it on. The
 page turns the service on and off, sets the native RDP port and the web-client port, restricts
 logins to a user or group list, and caps concurrent sessions; each connected user gets a private
-headless `labwc` session inside `cage`, so the machine behaves like a terminal server rather than
-sharing one desktop. The codec section chooses H.264 (`auto`, `force` or `off`), RemoteFX and the
+headless Pila session with a private Wayland display and D-Bus session.
+The codec section chooses H.264 (`auto`, `force` or `off`), RemoteFX and the
 frame-rate cap. `auto` prefers the out-of-process `ffmpeg -c:v h264_vaapi` encoder, which needs
 the optional `uflinux-rds-vaapi` package, and falls back to software OpenH264 and then RemoteFX.
 The web client on port 3390 can be disabled entirely, switched from HTTPS to HTTP, and given a
@@ -363,6 +363,31 @@ message saying so; regenerating the entries from the installer puts the line
 there. Anything in the file but `hidden` is read as a menu, so a hand-edited
 policy cannot hide the recovery entries by accident.
 
+## Window Tiling
+
+Drag a resizable window toward the indicator at the top center of a display.
+Point at a tile to preview the placement and release to snap. The very top
+edge still maximizes. Press **Escape** to cancel. For keyboard placement,
+press **Super+Z**, navigate with the arrow keys, **Tab** or **Shift+Tab**,
+then press **Enter** or **Space**. **Super+Down** restores a snapped window.
+
+Open **Settings → Window Tiling** or run `uflinux-settings --page tiling`.
+You can change activation sensitivity, hide the indicator or preview, and
+turn off the shortcut or the whole flyout. Window gaps also apply to ordinary
+snapping and maximized windows. Pila applies saved changes during the session.
+
+The gallery starts with eight presets. Use the checkboxes to choose which
+layouts appear and each card's menu to reorder or duplicate a layout. To
+customize a preset, edit a copy. **New Layout** starts with one empty area.
+Select a tile and split it vertically or horizontally. Drag a divider or
+enter its position as a percentage. **Merge** rejoins two tiles from the
+same split. Use **Undo** to back up, then name and save the layout.
+
+Keep at least one layout visible. You can have up to 24 layouts, each with
+2–12 tiles spanning at least 10% of the width and height. Pila dims tiles
+that cannot fit the window. **Restore Defaults** removes custom layouts
+after confirmation.
+
 ## Displays and other panels
 
 Select a numbered display in the preview or its matching tab. Drag to align
@@ -380,19 +405,9 @@ recover to a usable preferred-mode display. A rejected saved combination receive
 one bounded fallback attempt. Compositor rejection is reported as an error.
 
 VRR controls require protocol support and still need compatible physical hardware.
-HDR is labwc's global “Use HDR where supported” request; it is not a per-monitor
-activation report. No mirroring is simulated by overlapping displays. These
-limitations follow the packaged compositor's capabilities. See the
-[labwc configuration manual](https://labwc.github.io/labwc-config.5).
+Pila 0.15 uses SDR and reports its OpenGL ES renderer to Settings. The HDR
+control is disabled. See the [Pila integration notes](pila.md) for limitations.
 
-The session wrapper probes hardware Vulkan, then hardware OpenGL, then pixman.
-It skips Vulkan on Sandy Bridge, Ivy Bridge and Bay Trail Intel graphics because
-their Vulkan support is incomplete.
-It skips software Vulkan, respects explicit renderer overrides and limits startup
-fallback attempts. A normal logout or a crash after desktop startup does not
-restart the session with another renderer. On software rendering, GTK uses Cairo
-unless explicitly overridden. Cairo quick-settings cards omit the blurred shadow
-to reduce software-rendering allocations.
 DDC uses bounded asynchronous ddcutil VCP 0x10
 operations against a connected DRM/EDID identity; unsupported monitors show an
 unavailable state. Backlight values and device hotplug refresh through filtered
@@ -411,7 +426,7 @@ per-output preferences.
 About groups hardware, software and graphics information and can copy a
 combined report. Missing hardware data is handled independently for each row.
 User preferences live under `$XDG_CONFIG_HOME/uflinux` (normally `~/.config/uflinux`)
-and personal labwc/GTK/XDG files; APK upgrades preserve user files.
+and personal Pila/GTK/XDG files; APK upgrades preserve user files.
 
 ## Resource and validation scope
 
@@ -424,7 +439,7 @@ and warm ≤500 ms are native reference targets, not emulated timing guarantees.
 The flyout budget includes GTK/Mesa's mapped shared libraries; their PSS share
 varies with the other desktop processes using them.
 
-Headless tests exercise real labwc output management, rollback and caller
+Headless tests exercise real Pila output management, rollback and caller
 isolation, PipeWire controls, UI pages and process lifetime. A separate D-Bus
 fixture tests ConnMan credential/cancellation and property transitions; it does
 not certify wireless association. The disposable x86_64 VM adds mac80211_hwsim,

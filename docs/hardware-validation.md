@@ -13,9 +13,7 @@ desktop, and whether the display works at all. The SpacemiT K1 image is expected
 to have no display output with the current mainline device tree.
 
 - **Graphics:** check the renderer in Displays and About, the actual GPU/driver,
-  launch/log out normally, and test supported Vulkan/OpenGL plus the software
-  fallback. Record explicit overrides. A configured renderer is not evidence of
-  hardware acceleration by itself.
+  launch and log out normally. Record the active EGL device and OpenGL ES renderer.
 - **Screen capture:** record the desktop on a board whose encoder is the
   Qualcomm Iris/Venus V4L2 device (for example the Arrow Dragon Q6A) and inspect
   the result for padding artefacts along the right and bottom edges. The
@@ -28,9 +26,7 @@ to have no display output with the current mainline device tree.
 - **VRR:** request VRR on compatible hardware and verify it using the panel's
   refresh indicator or an appropriate moving test pattern. Record GPU, connection,
   mode and observation. Protocol support alone is not a physical VRR pass.
-- **HDR:** use labwc's global HDR option with compatible hardware Vulkan. Record
-  monitor mode and an HDR test-image observation. The app does not claim to report
-  per-monitor activation; mark unavailable hardware explicitly.
+- **HDR** is unavailable on Pila 0.15. Verify the SDR-only indication in Settings.
 - **Brightness:** test the internal backlight in both Settings and the flyout,
   then change it with a hardware key. Both views should update from device events.
   Test monitor-specific DDC/CI, disconnect during a request and reconnect. Physical

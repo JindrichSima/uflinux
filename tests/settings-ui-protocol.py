@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Operate real GTK controls over AT-SPI and the private Wayland input protocol."""
 import json
+from pila_control import window as pila_window
 import os
 from pathlib import Path
 import subprocess
@@ -109,9 +110,9 @@ def diagnostics():
         nodes='tree failed: '+repr(error)
     return json.dumps({'network':network,'atspi':nodes})
 
-command('wlrctl','toplevel','focus','app_id:org.uflinux.Settings')
-command('wtype','-M','ctrl','-M','alt','-k','F9','-m','alt','-m','ctrl')
-command('wlrctl','toplevel','maximize','app_id:org.uflinux.Settings')
+pila_window('focus', app_id='org.uflinux.Settings')
+
+pila_window('maximize', app_id='org.uflinux.Settings')
 time.sleep(.3)
 # Every page tab must be a visible control, and switching tabs must not resize
 # the window (the stack keeps one homogeneous size request).
@@ -183,7 +184,7 @@ def search_for(text, result):
     # every round, the shortcut is given three rounds instead of one, and the
     # daemon state and the accessible tree are dumped when it still fails.
     for attempt in range(3):
-        command('wlrctl','toplevel','focus','app_id:org.uflinux.Settings')
+        pila_window('focus', app_id='org.uflinux.Settings')
         command('wtype','-M','ctrl','-k','f','-m','ctrl')
         try:
             wait(lambda:search.getState().contains(pyatspi.STATE_FOCUSED), 'focused')
@@ -232,8 +233,8 @@ for query, result, target in [
                         str(int(output['current']['height'] / output['scale'])))
             wait(lambda:state()['appearance']['window_previews'] == expected,
                  'Window previews did not reach the daemon')
-            config = Path(os.environ['XDG_CONFIG_HOME'], 'labwc/rc.xml').read_text()
-            assert ('style="thumbnail"' if expected else 'style="classic"') in config
+            config = Path(os.environ['XDG_CONFIG_HOME'], 'pila/uflinux-preferences.toml').read_text()
+            assert ('switcher-previews = ' + str(expected).lower()) in config
     if query == 'delay':
         # Some libadwaita versions omit SpinRow from the accessibility tree.
         # Verify focus by editing it with the keyboard and restoring the value.
@@ -280,7 +281,8 @@ y=int(rect.y+(rect.height-height*factor)/2+(first['y']+first['current']['height'
 driver=str(Path('/tmp/uflinux-ui-driver/pointer-driver'))
 command(driver,str(x),str(y),str(x+30),str(y+8),str(int(width)),str(int(height)))
 wait(lambda:field.queryValue().currentValue!=before,'Dragging did not update the numeric position control')
-new_x=int(field.queryValue().currentValue)
+# Pila puts the top-left display at the origin after a layout change.
+new_x=int(field.queryValue().currentValue) if len(outputs)>1 else 0
 click(find('Apply display settings','button'))
 wait(lambda:state()['displays']['pending'],'Dragging was not applied')
 wait(lambda:next(o['x'] for o in state()['displays']['outputs'] if o['name']==first['name'])==new_x,'Numeric field and applied layout differ')

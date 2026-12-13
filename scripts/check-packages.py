@@ -32,6 +32,7 @@ for block in re.findall(r'\bdepends="([^"]*)"', text):
             required.add(name)
 required.update({"linux-lts", "xfsprogs", "alpine-conf", "rust", "cargo", "cargo-auditable",
                  "gtk4.0-dev", "gtk4-layer-shell-dev", "pulseaudio-dev", "openssl-dev", "abuild"})
+required.update({"libseat-dev", "libinput-dev", "pipewire-dev", "clang23-dev", "foot", "grim", "mesa-egl", "xwayland"})
 required.update({"polkit-dev", "eudev-dev", "vulkan-loader-dev", "mesa-dev", "pkgconf",
                  "ddcutil", "tzdata", "vulkan-loader", "mesa-vulkan-ati"})
 required.update({"rsvg-convert", "libx11-dev", "make"})
@@ -133,6 +134,10 @@ def satisfies(have, operator, wanted):
         version = have.split("-")[0]
         return version == wanted or version.startswith(wanted + ".")
     ours, theirs = apk_parts(have), apk_parts(wanted)
+    if "-r" in wanted:
+        # App package updates often change only the APK release number.
+        ours += (int(have.partition("-r")[2] or 0),)
+        theirs += (int(wanted.partition("-r")[2]),)
     order = (ours > theirs) - (ours < theirs)
     return {">=": order >= 0, "<=": order <= 0, ">": order > 0, "<": order < 0,
             "=": order == 0}[operator]
@@ -261,10 +266,19 @@ def check_apps(arch):
     if missing:
         raise RuntimeError(f"{arch}: apps packages unavailable: {', '.join(sorted(missing))}")
     capabilities = {}
+    versions = {}
     for entry in index.split("\n\n"):
         fields = dict(line.split(":", 1) for line in entry.splitlines() if ":" in line)
         if package := fields.get("P"):
             capabilities.setdefault(package, set()).update(fields.get("p", "").split())
+            versions.setdefault(package, set()).add(fields["V"])
+    # Mixed desktop releases can pull in the old compositor through RDS.
+    outdated = []
+    for _, name, op, wanted in CONSTRAINTS:
+        if name in APPS_PACKAGES and not any(satisfies(v, op, wanted) for v in versions[name]):
+            outdated.append(f"{name}{op}{wanted}")
+    if outdated:
+        raise RuntimeError(f"{arch}: publish {', '.join(sorted(set(outdated)))} before assembling images")
     if not any(name.partition("=")[0] == "uflinux-rds-moonlight-session"
                for name in capabilities.get("uflinux-rds-server", ())):
         raise RuntimeError(f"{arch}: publish uflinux-rds-server with the Moonlight session provider")

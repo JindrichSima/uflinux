@@ -153,10 +153,10 @@ def main():
             # the first release. Initial publication has no previous version to test.
             initial = versions[-1]
             apk('add', 'uflinux-defaults=' + initial)
-            system_config = root / 'etc/xdg/labwc/rc.xml'
-            marker = '\n/* repository client preservation test */\n'
+            system_config = root / 'etc/gtk-3.0/settings.ini'
+            marker = '\n# repository client preservation test\n'
             system_config.write_text(system_config.read_text() + marker)
-            user_config = builder.put('home/validation/.config/labwc/rc.xml', '# personal override\n')
+            user_config = builder.put('home/validation/.config/pila/config.toml', '# personal override\n')
             # Normal world entries are unversioned. Remove the test's initial pin so
             # apk upgrade can select the current version from the signed index.
             world = root / 'etc/apk/world'
@@ -165,6 +165,8 @@ def main():
             apk('upgrade')
             builder.verify_musl_installed()
             apk('info', '-e', 'uflinux-defaults=' + versions[0])
+            if not (root / "etc/xdg/pila/uflinux.toml").is_file():
+                raise RuntimeError("Pila defaults missing after upgrade")
             if marker not in system_config.read_text() or user_config.read_text() != '# personal override\n':
                 raise RuntimeError('Repository upgrade changed local configuration')
             apk('fix', '--reinstall', 'uflinux-defaults')

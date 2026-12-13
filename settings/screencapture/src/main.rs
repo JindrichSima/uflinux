@@ -150,7 +150,7 @@ fn main() -> ExitCode {
     let record_target_needs_choice = mode == Some(Mode::Record) && target == CaptureTarget::Window;
     if record_target_needs_choice && options.target.is_some() {
         return startup_error(
-            "Window recording is unavailable on labwc. Choose Screen or Area.",
+            "Window recording is unavailable with this recorder. Choose Screen or Area.",
             options.silent,
         );
     }

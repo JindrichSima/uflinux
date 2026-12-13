@@ -10,52 +10,79 @@ import unittest
 import tomllib
 
 WRAPPER=Path(__file__).resolve().parents[1]/'aports/uflinux/uflinux-compositor'
-class RendererTests(unittest.TestCase):
-    def run_wrapper(self, **values):
+class SessionTests(unittest.TestCase):
+    def test_upgrade_preserves_keyboard_without_executing_environment(self):
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);record=root/'attempts'
-            probe=root/'uflinux-settingsctl'
-            probe.write_text('#!/bin/sh\nprintf "%s\\n" "$TEST_RENDERER"\n');probe.chmod(0o755)
-            compositor=root/'labwc'
-            compositor.write_text('#!'+sys.executable+'\n'+'''import json,os,sys
-from pathlib import Path
-with Path(os.environ['TEST_RECORD']).open('a') as output:
-    output.write(json.dumps([os.environ.get('WLR_RENDERER'),os.environ.get('GSK_RENDERER')])+'\\n')
-if os.environ.get('WLR_LIBINPUT_NO_DEVICES') != os.environ.get('TEST_INPUT_POLICY', '1'):
-    sys.exit(99)
-if os.environ.get('TEST_READY'):
-    (Path(os.environ['XDG_RUNTIME_DIR'])/'uflinux-compositor-ready').touch()
-sys.exit(0 if os.environ.get('WLR_RENDERER')==os.environ.get('TEST_SUCCEED') else 1)
-''');compositor.chmod(0o755)
-            environment=dict(os.environ,PATH=str(root)+os.pathsep+os.environ['PATH'],XDG_RUNTIME_DIR=str(root),
-                TEST_RECORD=str(record),TEST_RENDERER='vulkan',TEST_SUCCEED='pixman')
-            for key in ('WLR_RENDERER','GSK_RENDERER','WLR_LIBINPUT_NO_DEVICES'):environment.pop(key,None)
-            environment.update(values)
-            result=subprocess.run(['sh',str(WRAPPER)],env=environment,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-            return result.returncode,[json.loads(l) for l in record.read_text().splitlines()]
-    def test_startup_fallback_is_bounded_and_uses_cairo_for_software(self):
-        code,attempts=self.run_wrapper()
-        self.assertEqual(code,0);self.assertEqual(attempts,[['vulkan',None],['gles2',None],['pixman','cairo']])
-    def test_opengl_selection_falls_back_to_software(self):
-        code,attempts=self.run_wrapper(TEST_RENDERER='gles2')
-        self.assertEqual(code,0);self.assertEqual(attempts,[['gles2',None],['pixman','cairo']])
-    def test_normal_logout_does_not_retry(self):
-        code,attempts=self.run_wrapper(TEST_SUCCEED='vulkan')
-        self.assertEqual(code,0);self.assertEqual(len(attempts),1)
-    def test_crash_after_desktop_start_does_not_restart_session(self):
-        code,attempts=self.run_wrapper(TEST_READY='1')
-        self.assertEqual(code,1);self.assertEqual(len(attempts),1)
-    def test_explicit_renderer_does_not_fallback(self):
-        code,attempts=self.run_wrapper(WLR_RENDERER='gles2')
-        self.assertEqual(code,1);self.assertEqual(attempts,[['gles2',None]])
-    def test_explicit_gtk_renderer_survives_software_fallback(self):
-        code,attempts=self.run_wrapper(TEST_RENDERER='pixman',GSK_RENDERER='gl')
-        self.assertEqual(code,0);self.assertEqual(attempts,[['pixman','gl']])
+            root = Path(directory)
+            old = root / 'xdg/labwc/environment'
+            old.parent.mkdir(parents=True)
+            marker = root / 'executed'
+            old.write_text(f'XKB_DEFAULT_LAYOUT=cz,us\nXKB_DEFAULT_OPTIONS=grp:alt_shift_toggle\n'
+                           f'XKB_DEFAULT_MODEL=$(touch {marker})\nOTHER=1\n')
+            script = (WRAPPER.parent / 'uflinux-defaults.pre-upgrade').read_text()
+            script = script.replace('/etc/', directory + '/')
+            subprocess.run(['sh', '-ec', script], check=True)
+            target = root / 'uflinux-keyboard'
+            self.assertEqual(target.read_text(), 'XKB_DEFAULT_LAYOUT=cz,us\nXKB_DEFAULT_OPTIONS=grp:alt_shift_toggle\n')
+            old.write_text('XKB_DEFAULT_LAYOUT=de\n')
+            subprocess.run(['sh', '-ec', script], check=True)
+            self.assertIn('cz,us', target.read_text())
+            self.assertFalse(marker.exists())
 
-    def test_explicit_input_policy_is_preserved(self):
-        code, attempts = self.run_wrapper(WLR_LIBINPUT_NO_DEVICES='0', TEST_INPUT_POLICY='0')
-        self.assertEqual(code, 0)
+    def test_vulkan_selection_and_fallback(self):
+        cases = [
+            ({}, ['probe', 'zink'], 0),
+            ({'PROBE_FAIL': '1'}, ['probe', 'gles'], 0),
+            ({'INIT_FAIL': '1'}, ['probe', 'zink', 'gles'], 0),
+            ({'SESSION_FAIL': '1'}, ['probe', 'zink'], 7),
+            ({'UFLINUX_PILA_RENDERER': 'gles'}, ['gles'], 0),
+            ({'LIBGL_ALWAYS_SOFTWARE': '1'}, ['gles'], 0),
+            ({'MESA_LOADER_DRIVER_OVERRIDE': 'iris'}, ['iris'], 0),
+            ({'UFLINUX_RDS_SESSION': '1'}, ['gles'], 0),
+            ({'UFLINUX_RDS_SESSION': '1', 'WAYLAND_SOCKET': '3'}, ['gles'], 0),
+        ]
+        for extra, calls, status in cases:
+            with self.subTest(extra=extra), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for name, body in {
+                    'uflinux-settingsctl': 'exit 0',
+                    'probe': 'echo probe; test -z "$PROBE_FAIL"',
+                    'pila': """
+if [ "$1" = --check-config ]; then exit 0; fi
+test "$$" = "$UFLINUX_COMPOSITOR_PID" || exit 99
+echo "${MESA_LOADER_DRIVER_OVERRIDE:-gles}"
+if [ -n "$UFLINUX_PILA_ZINK" ]; then
+    if [ -n "$INIT_FAIL" ]; then exit 2; fi
+    touch "$XDG_RUNTIME_DIR/uflinux-compositor-ready"
+    if [ -n "$SESSION_FAIL" ]; then exit 7; fi
+fi
+""",
+                }.items():
+                    script = root / name
+                    script.write_text('#!/bin/sh\n' + body + '\n')
+                    script.chmod(0o755)
+                (root / 'uflinux-compositor-ready').touch()
+                launcher = WRAPPER.read_text().replace('/usr/lib/dri/zink_dri.so', '/dev/null')
+                launcher = launcher.replace('/usr/libexec/pila-vulkan-probe', str(root / 'probe'))
+                env = dict(PATH=directory + ':/usr/bin:/bin', HOME=directory, XDG_RUNTIME_DIR=directory, **extra)
+                result = subprocess.run(['sh', '-c', launcher], env=env, text=True, capture_output=True)
+                self.assertEqual(result.returncode, status, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), calls)
 
+    def test_backend_and_supervisor(self):
+        for extra, backend in [({}, 'udev'), ({'UFLINUX_RDS_SESSION':'1'}, 'headless'),
+                               ({'UFLINUX_RDS_SESSION':'1', 'WAYLAND_SOCKET':'3'}, 'winit')]:
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for name, body in [('uflinux-settingsctl','exit 0'),('pila',
+                        'test "$1" = --check-config && exit 0\ntest "$$" = "$UFLINUX_COMPOSITOR_PID" || exit 1\necho "$@"')]:
+                    script = root / name
+                    script.write_text('#!/bin/sh\n' + body + '\n')
+                    script.chmod(0o755)
+                env = dict(PATH=directory + ':/usr/bin:/bin', HOME=directory, XDG_RUNTIME_DIR=directory, **extra)
+                args = subprocess.check_output(['sh', WRAPPER], env=env, text=True)
+                self.assertIn('--backend ' + backend, args)
+                self.assertIn('--command /usr/libexec/uflinux-autostart', args)
 
 class GreeterInputTests(unittest.TestCase):
     def test_live_and_installed_greeters_allow_late_input_devices(self):
@@ -75,21 +102,3 @@ print(json.dumps([os.environ.get('WLR_LIBINPUT_NO_DEVICES'), sys.argv[1:]]))
                 self.assertEqual(policy, '1')
                 self.assertEqual(args[0], 'cage')
                 self.assertEqual(args[-1], 'regreet')
-
-class LegacyIntelTests(unittest.TestCase):
-    def test_pci_classification(self):
-        source = Path(__file__).resolve().parents[1] / 'settings/daemon/src'
-        with tempfile.TemporaryDirectory() as directory:
-            program = Path(directory) / 'test.c'
-            program.write_text('''#include "renderer_ids.h"
-int main(void) {
-    return !(uflinux_legacy_intel_gpu(0x8086, 0x0166) &&
-             uflinux_legacy_intel_gpu(0x8086, 0x0f31) &&
-             uflinux_legacy_intel_gpu(0x8086, 0x0126) &&
-             !uflinux_legacy_intel_gpu(0x8086, 0x0412) &&
-             !uflinux_legacy_intel_gpu(0x1002, 0x0166));
-}
-''')
-            binary = Path(directory) / 'test'
-            subprocess.run(['cc', '-Wall', '-Werror', '-I', str(source), str(program), '-o', str(binary)], check=True)
-            subprocess.run([str(binary)], check=True)

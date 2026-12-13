@@ -1,6 +1,23 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+/// The entire managed Pila tiling fragment. Pila owns the global gaps option.
+#[derive(Clone, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct WindowTiling {
+    pub gaps: u32,
+    pub tiling: crate::tiling::Tiling,
+}
+
+impl WindowTiling {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.gaps > 128 {
+            return Err("Window gaps must be between 0 and 128 pixels".into());
+        }
+        self.tiling.validate()
+    }
+}
+
 #[derive(Clone, Default, Serialize, Deserialize)]
 pub struct Snapshot {
     pub network: Network,
@@ -18,6 +35,8 @@ pub struct Snapshot {
     pub idle: crate::power::IdlePolicy,
     #[serde(default)]
     pub boot: Boot,
+    #[serde(default)]
+    pub window_tiling: WindowTiling,
     #[serde(default)]
     pub screen_capture: ScreenCapture,
     /// Probed from the capture backend at startup; runtime-only and never persisted.
@@ -1396,6 +1415,8 @@ pub enum Action {
     SetAppearance {
         appearance: Appearance,
     },
+    SetTiling { settings: WindowTiling },
+    ResetTiling {},
     SetScreenCapture {
         screen_capture: ScreenCapture,
     },

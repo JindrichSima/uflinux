@@ -182,7 +182,7 @@ assert 'install -Dm644 "$srcdir/90-uflinux.gschema.override"' in uflinux_apkbuil
 assert 'install -Dm644 "$srcdir/uflinux-prompt.sh" "$pkgdir/etc/profile.d/30-uflinux-prompt.sh"' in uflinux_apkbuild
 assert "etc/profile.d/30-uflinux-prompt.sh" in uflinux_apkbuild, \
     "uflinux-defaults must claim the profile.d prompt drop-in"
-for env_file in ("uflinux-session", "labwc-environment"):
+for env_file in ("uflinux-session",):
     assert "ENV=/etc/profile.d/30-uflinux-prompt.sh" in (ROOT / "aports/uflinux" / env_file).read_text(), \
         f"{env_file} must export ENV so interactive ash loads the prompt"
 # The tuning is only live if the split package that every image installs owns
@@ -219,9 +219,20 @@ assert "modules sysctl" in device_rootfs, \
 # shell pins the same layout the desktop installs above; the libadwaita window
 # asks the toolkit for the layout, which is why the image has to set it.
 settings_shell = (ROOT / "settings/shared/widgets.rs").read_text()
-labwc = ET.parse(ROOT / "aports/uflinux/labwc-rc.xml")
-assert labwc.findtext("./theme/titlebar/layout") == ":iconify,max,close", \
-    "labwc title bars must omit the icon and retain all three window buttons"
+pila = tomllib.loads((ROOT / "aports/uflinux/pila.toml").read_text())
+assert pila["button-layout"] == ":minimize,maximize,close"
+assert pila["direct-scanout"] and pila["render-late"] and not pila["tearing"]
+assert not pila["shadow"]["enabled"] and not pila["animations"]["enabled"]
+assert pila["tiling"]["enabled"] and pila["bindings"]["Super+z"] == "show-snap-layouts"
+recipe = (ROOT / "aports/pila/APKBUILD").read_text()
+assert (ROOT / "settings/core/src/tiling.rs").read_bytes() == (ROOT / "aports/pila/tiling.rs").read_bytes(), \
+    "Keep the Pila and Settings layout models in sync"
+for key in ("pila", "pila-vendor"):
+    assert lock["sources"][key]["sha512"] in recipe
+for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-desktop.patch",
+             "uflinux-session.patch", "uflinux-tiling.patch", "uflinux-vulkan.patch", "vulkan-probe.c"):
+    digest = hashlib.sha512((ROOT / "aports/pila" / name).read_bytes()).hexdigest()
+    assert f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}"
 gtk_layout = ":minimize,maximize,close"
 gtk_settings = (ROOT / "aports/uflinux/gtk-settings.ini").read_text().splitlines()
 assert f"gtk-decoration-layout={gtk_layout}" in gtk_settings
@@ -277,7 +288,7 @@ assert glibc_string["sha512"] in musl, "musl must verify the locked glibc-string
 assert glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
 )
-for origin in ("musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-settings"):
+for origin in ("pila", "musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-settings"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
     assert recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix"
 for name, digest in lock["image"]["patches"].items():

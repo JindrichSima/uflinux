@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise Files through the real xdg-desktop-portal frontend on headless labwc."""
+"""Exercise Files through the real xdg-desktop-portal frontend on headless pila."""
 import os
 from pathlib import Path
 import time

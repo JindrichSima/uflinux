@@ -26,22 +26,14 @@ class ThemeSync(unittest.TestCase):
                 result = subprocess.run(['sh', SCRIPT, scheme], env=env, timeout=5)
                 self.assertEqual(result.returncode, expected)
 
-            override = root / 'labwc/themerc-override'
-            controls = runtime / 'uflinux-labwc/themes'
-            run('prefer-dark', 10)
-            self.assertIn('#303030', override.read_text())
-            self.assertFalse(controls.is_symlink())
+            override = root / 'pila/uflinux-theme.toml'
             run('prefer-dark', 0)
-            run('prefer-light', 10)
-            self.assertIn('#ffffff', override.read_text())
-            self.assertEqual(controls.readlink(), Path('/usr/share/uflinux/labwc-light'))
+            self.assertIn('#303030', override.read_text())
+            mtime = override.stat().st_mtime_ns
+            run('prefer-dark', 0)
+            self.assertEqual(mtime, override.stat().st_mtime_ns)
             run('prefer-light', 0)
-            rc = root / 'labwc/rc.xml'
-            rc.write_text('<labwc_config><theme><name>Custom</name></theme></labwc_config>')
-            run('prefer-light', 10)
-            self.assertFalse(override.exists())
-            self.assertFalse(controls.is_symlink())
-            rc.unlink()
+            self.assertIn('#ffffff', override.read_text())
             override.write_text('personal configuration')
             run('prefer-dark', 0)
             self.assertEqual(override.read_text(), 'personal configuration')

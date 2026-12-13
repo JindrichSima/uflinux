@@ -23,7 +23,7 @@ query. When adding a setting, update `app/src/search.rs` with its page id,
 label, target and synonyms. Targets are native preference row/group titles,
 named widgets or tab ids. Only rows explicitly marked as subpages are activated.
 
-Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|appearance|screen-capture|remote-desktop|printing|nvidia|about`,
+Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|appearance|tiling|screen-capture|remote-desktop|printing|nvidia|about`,
 or `--panel network|bluetooth|sound|power --output DP-1` for the taskbar menus.
 `--quick-settings` remains an alias for the Network panel. The separate resident
 launcher runs as `uflinux-desktop start-menu [--output DP-1]`, toggling the
@@ -61,16 +61,16 @@ Shutdown/sleep inhibitors are checked and unsupported suspend is rejected.
 `uflinux-settingsctl system-request` accepts a typed SystemAction on stdin for
 console administration; the system helper still enforces polkit authorization.
 
-Display changes require confirmation within 15 seconds. HDR is a global request
-to labwc, not a claim of per-monitor activation. Mirroring is unavailable on this
-compositor. Brightness requires a kernel backlight or a responding DDC/CI display.
+Display changes require confirmation within 15 seconds. Pila 0.15 supports SDR.
+HDR and mirroring controls are unavailable. Brightness requires a kernel backlight
+or a responding DDC/CI display.
 Additional routes use protocol 242 and only recorded routes are removed. Wallpapers
 are local files with a 16-megapixel/32-MiB limit; previews are downscaled and the
 resident desktop draws the wallpaper itself, so no separate background client runs.
 
 `screencapture/` is the Print Screen tool shipped as the `uflinux-screencapture` package.
 It starts on demand and reads preferences from the Settings service over session D-Bus.
-The overlay captures screens, windows, and dragged areas through Labwc's image capture
+The overlay captures screens, windows, and dragged areas through Pila's image capture
 protocol. Screenshots go to the configured folder and can be copied to the clipboard.
 `uflinux-screencapture --screenshot --target screen` captures directly, while the window
 and area targets open their selectors. Screen and area recording use `gpu-screen-recorder`.

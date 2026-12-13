@@ -22,7 +22,7 @@ No GitHub Release or public Pages repository has been published from this worksp
 - 31 selected-feature Ironbar tests and six ConnMan C tests pass.
 - Fresh signed-package installation checks ELF architecture, PIE, shared-library
   resolution, rejection of damaged signatures and preservation of edited defaults.
-- Real headless labwc output-management checks exercise test/apply, exact modes,
+- Real headless Pila output-management checks exercise test/apply, exact modes,
   last-display rejection, the 15-second deadline and caller-loss rollback.
 - PipeWire subscriptions exercise outputs, defaults, volume, mute, recording and
   playback streams, and reconnect after a pipewire-pulse restart.
@@ -140,7 +140,7 @@ in this document.
 - Display dragging updates numeric coordinates. Mode, scale and rotation edits
   redraw the layout immediately. Saved layouts recover safely when a monitor or
   advertised mode disappears, including when the remaining output was disabled.
-- Real headless labwc tests cover fractional scaling, rotation, hotplug,
+- Real headless Pila tests cover fractional scaling, rotation, hotplug,
   saved-layout fallback and rollback after output loss. AT-SPI and virtual input
   exercise dragging and default-browser selection through the actual GTK UI.
 - Wallpapers are drawn by the shell itself, so they survive a session-service

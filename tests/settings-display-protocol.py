@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Exercise real labwc output test/apply/confirmation/rollback, not a display mock."""
+"""Exercise real pila output test/apply/confirmation/rollback, not a display mock."""
 import json
+from pila_control import output as hotplug_output
 import os
 import time
 import subprocess
@@ -146,17 +147,23 @@ try:
     raise AssertionError('All outputs were disabled')
 except GLib.Error:
     pass
+try:
+    call({'action':'apply-displays','outputs':before,'hdr':True})
+    raise AssertionError('The SDR compositor accepted HDR')
+except GLib.Error:
+    pass
+# Pila anchors a single output at the origin. Change its scale for rollback.
 changed=[dict(o) for o in before]
-changed[-1]['x']+=80
+changed[-1]['scale']=1.25
 identifier=call({'action':'apply-displays','outputs':changed,'hdr':False})['id']
-wait(lambda s:s['displays']['outputs'][-1]['x']==changed[-1]['x'])
+wait(lambda s:s['displays']['outputs'][-1]['scale']==changed[-1]['scale'])
 call({'action':'confirm-displays','id':identifier})
 assert state()['displays']['pending'] is None
 temporary=[dict(o) for o in changed]
-temporary[-1]['x']+=80
+temporary[-1]['scale']=1.5
 call({'action':'apply-displays','outputs':temporary,'hdr':False})
 wait(lambda s:s['displays']['pending'] is None,20)
-wait(lambda s:s['displays']['outputs'][-1]['x']==changed[-1]['x'])
+wait(lambda s:s['displays']['outputs'][-1]['scale']==changed[-1]['scale'])
 other=Gio.DBusConnection.new_for_address_sync(os.environ['DBUS_SESSION_BUS_ADDRESS'],
     Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT|Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION,None,None)
 identifier=call({'action':'apply-displays','outputs':temporary,'hdr':False},other)['id']
@@ -167,10 +174,10 @@ except GLib.Error:
     pass
 other.close_sync(None)
 wait(lambda s:s['displays']['pending'] is None)
-wait(lambda s:s['displays']['outputs'][-1]['x']==changed[-1]['x'])
+wait(lambda s:s['displays']['outputs'][-1]['scale']==changed[-1]['scale'])
 # Leave the reference compositor in its original layout.
 identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
-wait(lambda s:s['displays']['outputs'][-1]['x']==before[-1]['x'])
+wait(lambda s:s['displays']['outputs'][-1]['scale']==before[-1]['scale'])
 call({'action':'confirm-displays','id':identifier})
 # Exercise fractional scale and rotation against the actual compositor.
 scaled=[dict(o) for o in before]
@@ -180,20 +187,20 @@ wait(lambda s:abs(s['displays']['outputs'][0]['scale']-1.25)<.01 and s['displays
 call({'action':'confirm-displays','id':identifier})
 identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
 call({'action':'confirm-displays','id':identifier})
-# Private labwc test bindings create and remove a real headless output.
-subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F10','-m','alt','-m','ctrl'],check=True)
+# Private Pila control requests create and remove a real headless output.
+hotplug_output(True)
 wait(lambda s:any(o['name']=='UF-TEST' for o in s['displays']['outputs']))
 adopted('UF-TEST')
 with_virtual=config(state()['displays']['outputs'])
 virtual_only=[dict(o,enabled=o['name']=='UF-TEST') for o in with_virtual]
 identifier=call({'action':'apply-displays','outputs':virtual_only,'hdr':False})['id']
 call({'action':'confirm-displays','id':identifier})
-subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F11','-m','alt','-m','ctrl'],check=True)
+hotplug_output(False)
 wait(lambda s:len(s['displays']['outputs'])==len(before) and any(o['enabled'] for o in s['displays']['outputs']))
 # The confirmed change above leaves the stored configuration describing a head that
 # has just gone away, and the recovery of the last enabled output is still in flight.
 # A head that arrives into that churn is rebuilt by the daemon as soon as it is
-# announced, and labwc then takes the wl_output global back before an emulated
+# announced, and pila then takes the wl_output global back before an emulated
 # shell's bind has been read: GDK treats a global it can no longer bind as fatal.
 # Restoring the original layout and waiting for the session to go quiet is what
 # makes the next head one the daemon has no reason to touch.
@@ -201,13 +208,13 @@ identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
 call({'action':'confirm-displays','id':identifier})
 settle()
 # A disappearing output during an unconfirmed change must also release the transaction.
-subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F10','-m','alt','-m','ctrl'],check=True)
+hotplug_output(True)
 wait(lambda s:any(o['name']=='UF-TEST' for o in s['displays']['outputs']))
 adopted('UF-TEST')
 temporary=config(state()['displays']['outputs'])
 temporary[-1]['x']+=40
 call({'action':'apply-displays','outputs':temporary,'hdr':False})
-subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F11','-m','alt','-m','ctrl'],check=True)
+hotplug_output(False)
 wait(lambda s:s['displays']['pending'] is None and len(s['displays']['outputs'])==len(before) and any(o['enabled'] for o in s['displays']['outputs']))
 settle()
 identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']

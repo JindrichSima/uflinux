@@ -8,30 +8,17 @@ export XDG_RUNTIME_DIR
 XDG_RUNTIME_DIR=$(mktemp -d)
 chmod 700 "$XDG_RUNTIME_DIR"
 export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences" XDG_DATA_HOME="$XDG_RUNTIME_DIR/data" XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"
-export WAYLAND_DISPLAY=wayland-0 WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=1
-export WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1 GSK_RENDERER=cairo
-export XDG_CURRENT_DESKTOP=labwc XDG_SESSION_TYPE=wayland
+export GSK_RENDERER=cairo
+export UFLINUX_PILA_DEFAULTS=/etc/xdg/pila/uflinux.toml
 results=/tmp/uflinux-smoke-results
-mkdir -p "$results" "$XDG_RUNTIME_DIR/config"
-python3 - "$XDG_RUNTIME_DIR/config/rc.xml" <<'RC'
-import sys,xml.etree.ElementTree as E
-root=E.parse('/etc/xdg/labwc/rc.xml')
-keyboard=root.getroot().find('keyboard')
-for key,action in [('C-A-F10','VirtualOutputAdd'),('C-A-F11','VirtualOutputRemove')]:
-    binding=E.SubElement(keyboard,'keybind',key=key)
-    E.SubElement(binding,'action',name=action,output_name='UF-TEST')
-binding=E.SubElement(keyboard,'keybind',key='C-A-F9')
-E.SubElement(binding,'action',name='MoveToOutput',output='HEADLESS-1')
-E.SubElement(binding,'action',name='MoveTo',x='0',y='0')
-root.write(sys.argv[1])
-RC
-: > "$XDG_RUNTIME_DIR/config/autostart"
+mkdir -p "$results" "$XDG_CONFIG_HOME/pila"
+printf '[xwayland]\nenabled=false\n' >"$XDG_CONFIG_HOME/pila/config.toml"
 pids=""
 cleanup() {
 	status=$?
 	trap - EXIT HUP INT TERM
 	if [ "$status" -ne 0 ]; then
-		for log in "$results/desktop.log" "$results/labwc.log"; do
+		for log in "$results/desktop.log" "$results/pila.log"; do
 			if [ -f "$log" ]; then
 				printf '\n--- %s ---\n' "$log" >&2
 				tail -80 "$log" >&2 || :
@@ -86,29 +73,19 @@ popup_shown() {
 	done
 	return 1
 }
-labwc --config-dir "$XDG_RUNTIME_DIR/config" > "$results/labwc.log" 2>&1 &
-compositor=$!; pids="$pids $compositor"
-for _attempt in $(seq 1 60); do
-	[ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] && break
-	alive "$compositor" 'Compositor' "$results/labwc.log"
-	sleep 1
-done
-[ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]
-# The settings service reloads the compositor with `labwc --reconfigure`, which
-# signals the process named by LABWC_PID rather than the socket it just waited
-# for. A real session exports the identifier from its autostart script.
-export LABWC_PID=$compositor
+# shellcheck source=aports/pila/headless.sh
+. /usr/libexec/pila-headless.sh
+pila_headless_start "$XDG_CONFIG_HOME/pila/config.toml" "$results/pila.log"
+pids="$pids $compositor"
 # D-Bus activates a desktop from the environment the session bus saved, not this
 # shell's. Without this a desktop that has to activate itself, because the
 # resident one is gone or not registered yet, opens with no display and the
 # client ends up running a whole second shell in the foreground.
-dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_SESSION_TYPE LABWC_PID GSK_RENDERER XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_SESSION_TYPE UFLINUX_COMPOSITOR_PID PILA_SOCKET GSK_RENDERER XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
 wayland-info > "$results/wayland.txt"
 grep -q zwlr_foreign_toplevel_manager_v1 "$results/wayland.txt"
 # Start PipeWire before anything can D-Bus-activate the portals.
-# xdg-desktop-portal-wlr initializes its screencast source when it is first
-# activated; with no audio server yet it gives up and never re-publishes
-# org.freedesktop.portal.ScreenCast, so the portal checks below would fail.
+# Pila publishes its own ScreenCast, Screenshot and GlobalShortcuts portals.
 # Alpine 3.25 removed the pipewire-launcher shim that stood here, so this starts
 # what the session's own autostart starts: the server, then the policy, then the
 # PulseAudio endpoint.
@@ -175,7 +152,7 @@ for _attempt in $(seq 1 10); do
 done
 grep -q '50%' "$results/volume.txt"
 if [ "$(uname -m)" = x86_64 ]; then
-    python3 /project/tests/desktop-hotkeys.py > "$results/hotkeys.txt"
+    GTK_A11Y=none python3 /project/tests/desktop-hotkeys.py > "$results/hotkeys.txt"
 fi
 if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
     gdbus call --session --dest org.freedesktop.portal.Desktop \
@@ -222,10 +199,7 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
                 --method org.uflinux.MissionCenter.Telemetry1.NetworkTotals 2>&1 || :
         } > "$results/mission-center-telemetry.txt"
     fi
-    # The screencast interface is only exported once the portal has activated
-    # xdg-desktop-portal-wlr and that backend has finished initializing. Under
-    # emulation that can trail activation by seconds, so retry instead of
-    # trusting a single read.
+    # Wait until xdg-desktop-portal discovers the Pila backend.
     screencast_ready=0
     for _attempt in $(seq 1 30); do
         if gdbus call --session --dest org.freedesktop.portal.Desktop \
@@ -239,7 +213,7 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
         echo 'ScreenCast portal interface was never exported' >&2
         exit 1
     fi
-    for backend in uflinux wlr; do
+    for backend in uflinux pila; do
         backend_ready=0
         for _attempt in $(seq 1 30); do
             if gdbus call --session --dest org.freedesktop.DBus \
@@ -257,13 +231,16 @@ fi
 ptyxis --standalone --title=UFLinux-Smoke -x 'sleep 600' > "$results/ptyxis.log" 2>&1 &
 terminal=$!; pids="$pids $terminal"
 for _attempt in $(seq 1 60); do
-	wlrctl toplevel list > "$results/toplevels.txt"
+	pila msg --json windows > "$results/toplevels.txt"
 	grep -q org.gnome.Ptyxis "$results/toplevels.txt" && break
 	sleep 1
 done
 grep -q org.gnome.Ptyxis "$results/toplevels.txt"
-wlrctl toplevel minimize app_id:org.gnome.Ptyxis
-wlrctl toplevel focus app_id:org.gnome.Ptyxis
+python3 "$(dirname "$0")/pila_control.py" minimize org.gnome.Ptyxis
+python3 "$(dirname "$0")/pila_control.py" focus org.gnome.Ptyxis
+if [ "$(uname -m)" = x86_64 ]; then
+    python3 /project/tests/desktop-tiling.py
+fi
 sleep 3
 alive "$panel" 'Resident desktop' "$results/desktop.log"
 kill -0 "$terminal"

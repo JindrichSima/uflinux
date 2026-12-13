@@ -403,7 +403,17 @@ fn wait(
             return Err("Wayland disconnected".into());
         }
         if fd.revents & libc::POLLIN != 0 {
-            guard.read().map_err(|e| e.to_string())?;
+            // Readiness is advisory. A partial Wayland message can leave
+            // the nonblocking connection waiting for the next packet.
+            match guard.read() {
+                Ok(_) => {}
+                Err(wayland_client::backend::WaylandError::Io(error))
+                    if matches!(
+                        error.kind(),
+                        std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted
+                    ) => {}
+                Err(error) => return Err(error.to_string()),
+            }
         } else {
             drop(guard);
         }

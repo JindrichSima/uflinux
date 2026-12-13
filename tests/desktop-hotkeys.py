@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Send real key events to labwc and observe the desktop and audio effects."""
+"""Send real key events to Pila and observe the desktop and audio effects."""
 from contextlib import ExitStack
 import json
+from pila_control import headless_key, output as hotplug_output, window as pila_window
 import os
 from pathlib import Path
 import select
@@ -105,11 +106,13 @@ def audio_hotkeys(cleanup):
             os.close(write_fd)
         try:
             assert select.select([ready], [], [], 15)[0] and ready.read(1) == b'\n', 'Lock failed'
-            key('XF86AudioMicMute')
-            key('XF86Search')
-            key('XF86AudioMute')
+            # Pila blocks virtual keyboards during lock. Exercise the
+            # hardware input path on the private headless test seat.
+            headless_key('XF86AudioMicMute')
+            headless_key('XF86Search')
+            headless_key('XF86AudioMute')
             wait(lambda: mute_state() == (True, False), 'Locked speaker mute or mic policy failed')
-            key('XF86AudioLowerVolume')
+            headless_key('XF86AudioLowerVolume')
             wait(lambda: '55%' in command('pactl', 'get-sink-volume', sink),
                  'Speaker volume did not change under the lock')
             assert desktop_popup() is None, 'Start opened while locked'
@@ -168,6 +171,7 @@ def search_text(expected):
         item = queue.pop()
         try:
             if (item.getRoleName() in ('text', 'entry')
+                    and item.getState().contains(pyatspi.STATE_FOCUSED)
                     and item.queryText().getText(0, -1) == expected
                     and item.getState().contains(pyatspi.STATE_SHOWING)):
                 return True
@@ -188,7 +192,7 @@ def move_between_outputs(window):
         return display.get_monitor_at_surface(window.get_surface()).get_connector()
 
     first = output()
-    key('F10', 'ctrl', 'alt')
+    hotplug_output(True)
     try:
         wait(lambda: monitors.get_n_items() == 2, 'The second monitor was not added')
         key('Right', 'logo', 'shift')
@@ -196,7 +200,7 @@ def move_between_outputs(window):
         key('Left', 'logo', 'shift')
         wait(lambda: output() == first, 'Super+Shift+Left did not move the window back')
     finally:
-        key('F11', 'ctrl', 'alt')
+        hotplug_output(False)
         wait(lambda: monitors.get_n_items() == 1, 'The second monitor was not removed')
 
 
@@ -225,15 +229,16 @@ def desktop_hotkeys():
         key('Right', 'logo', 'ctrl', 'shift')
         key('Left', 'logo', 'ctrl')
         wait(secondary.is_active, 'Switching left did not return to the first workspace')
-        # Foreign-toplevel activation is also how the taskbar selects a window.
-        command('wlrctl', 'toplevel', 'focus', 'title:' + primary.get_title())
-        wait(primary.is_active, 'Taskbar activation did not follow the window to workspace two')
+        # Target the window on the other workspace by its stable Pila ID.
+        pila_window('focus', title=primary.get_title())
+        wait(primary.is_active, 'Activation did not follow the window to workspace two')
         key('Left', 'logo', 'ctrl', 'shift')
         key('m', 'logo')
         wait(secondary.is_active, 'Moving the window back and minimizing it did not restore focus')
         for symbol, modifiers in (('s', ('logo',)), ('XF86Search', ())):
             key(symbol, *modifiers)
             wait(lambda: desktop_popup() == 'start', f'{symbol} did not open Start')
+            wait(lambda: search_text(''), f'{symbol} did not focus the empty search field')
             command('wtype', 'hotkey-focus-test')
             wait(lambda: search_text('hotkey-focus-test'), f'{symbol} did not focus the search field')
             command('uflinux-desktop', '--hide')
@@ -246,9 +251,7 @@ def desktop_hotkeys():
 def personal_override():
     with tempfile.TemporaryDirectory() as runtime:
         root = Path(runtime)
-        (root / 'system/labwc').mkdir(parents=True)
         (root / 'personal/labwc').mkdir(parents=True)
-        (root / 'system/labwc/rc.xml').write_bytes(Path('/etc/xdg/labwc/rc.xml').read_bytes())
         marker = root / 'override-ran'
         (root / 'personal/labwc/rc.xml').write_text(
             '<labwc_config><keyboard><keybind key="XF86Search">'
@@ -256,10 +259,14 @@ def personal_override():
             '</keybind></keyboard></labwc_config>'
         )
         env = dict(os.environ, XDG_RUNTIME_DIR=runtime, XDG_CONFIG_HOME=str(root / 'personal'),
-                   XDG_CONFIG_DIRS=str(root / 'system'), WAYLAND_DISPLAY='wayland-0')
-        compositor = subprocess.Popen(['labwc', '--merge-config'], env=env)
+                   XDG_STATE_HOME=str(root / 'state'), UFLINUX_PILA_DEFAULTS='/etc/xdg/pila/uflinux.toml')
+        env.pop('DBUS_SESSION_BUS_ADDRESS', None)
+        command('uflinux-settingsctl', 'migrate-pila', env=env)
+        assert not marker.exists()
+        compositor = subprocess.Popen(['pila', '--backend', 'headless', '--command', ':'], env=env)
         try:
-            wait(lambda: (root / 'wayland-0').is_socket(), 'Override compositor did not start')
+            wait(lambda: any(root.glob('wayland-*.control')), 'Override compositor did not start')
+            env['WAYLAND_DISPLAY'] = next(root.glob('wayland-*.control')).stem
             command('wtype', '-k', 'XF86Search', env=env)
             wait(marker.exists, 'A personal keybind did not override the packaged keybind')
         finally:

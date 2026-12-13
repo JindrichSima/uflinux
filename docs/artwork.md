@@ -5,7 +5,7 @@ This desktop draws on the icon theme and default wallpaper selected by the
 Papirus and GNOME's `Dark_Ivy.jpg`. Those assets were third-party artwork used by
 the original distribution, rather than artwork authored by UFLinux.
 
-GTK3, GTK4, labwc, ReGreet and Mako select Papirus-Dark from Alpine's signed
+GTK3, GTK4, ReGreet and Mako select Papirus-Dark from Alpine's signed
 `papirus-icon-theme` package on x86_64, aarch64 and riscv64. PowerPC defaults to
 Adwaita to fit the live filesystem's inode budget. The desktop shell uses the
 GTK icon theme for its application icons. Personal preferences can override the
@@ -19,8 +19,8 @@ community repositories, and Alpine's 49 scheme subpackages would be wasted
 space. The variant ships as its own `simp1e-cursors-adw-dark` package, which
 depends on the base `simp1e-cursors` package so that selecting the variant also
 pulls the scheme it extends. GTK and GSettings pick it up from the drop-ins
-below, ReGreet from its `cursor_theme_name` option, and labwc (which has no
-cursor option in `rc.xml`) from `XCURSOR_THEME` in `/etc/xdg/labwc/environment`.
+below. ReGreet uses `cursor_theme_name` and Pila uses the `[cursor]` table in
+`/etc/xdg/pila/uflinux.toml`.
 
 GTK3 and GTK4 apps use `adw-gtk3-dark` from Alpine's signed `adw-gtk3` package.
 Both toolkit versions receive the theme name and dark preference through their
@@ -34,15 +34,10 @@ GTK4, both from one set of pages, and both follow this theme rather than their o
 No global `GTK_THEME` override is set,
 so personal themes and accessibility preferences can take precedence. The theme
 package version and hashes are recorded with the image's resolved APK inventory.
-Labwc uses `labAdwaita-dark` for window decorations and menus, with UFLinux
-window buttons styled to match the circular controls in Files and Settings.
-A shell helper reads the selected GTK3 theme’s named header colors and applies
-them to labwc at login and when the light or dark scheme changes. It also picks
-the matching window-button artwork. It leaves a personal
-`~/.config/labwc/themerc-override` or labwc `rc.xml`
-in control; edit the generated override’s first line to take control. Themes
-without simple named header colors, and GTK4 apps with separate theme overrides,
-may still look different.
+The session helper reads the GTK3 header colours and writes the Pila decoration
+colours to `~/.config/pila/uflinux-theme.toml` at login and on scheme changes.
+Use `~/.config/pila/config.toml` for personal overrides. Pila owns the window
+buttons and menus.
 
 Six original GNOME 3.38 wallpapers are installed without image modifications in
 `/usr/share/backgrounds/uflinux/`: Dark Ivy, Cold Warm, Endless Shapes, Road and

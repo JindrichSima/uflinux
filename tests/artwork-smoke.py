@@ -87,16 +87,11 @@ for prop, expected in (('gtk-theme-name', 'Adwaita'), ('gtk-icon-theme-name', 'h
 """, version, ICON_THEME], check=True, env=environment)
 for version in ('gtk-3.0', 'gtk-4.0'):
     assert (Path('/usr/share/themes/adw-gtk3-dark') / version / 'gtk.css').is_file()
-for directory in ('/usr/share/themes', '/usr/share/uflinux/labwc-light'):
-    labwc_theme = Path(directory) / 'labAdwaita-dark/labwc'
-    for button in ('iconify', 'max', 'max_toggled', 'close'):
-        for interaction in ('', '_hover'):
-            for focus in ('active', 'inactive'):
-                path = labwc_theme / f'{button}{interaction}-{focus}.svg'
-                image = GdkPixbuf.Pixbuf.new_from_file(str(path))
-                assert (image.get_width(), image.get_height()) == (34, 34), path
+import tomllib
+pila = tomllib.loads(Path('/etc/xdg/pila/uflinux.toml').read_text())
+assert pila['button-layout'] == ':minimize,maximize,close'
 # The cursor theme is installed by the vendored simp1e-cursors package, and the
-# names GTK and labwc request must resolve to cursor files.
+# names GTK and Pila request must resolve to cursor files.
 cursors = Path('/usr/share/icons/simp1e-cursors-adw-dark/cursors')
 for name in ('left_ptr', 'default', 'text', 'grabbing', 'not-allowed'):
     assert (cursors / name).is_file(), 'Missing cursor: ' + name

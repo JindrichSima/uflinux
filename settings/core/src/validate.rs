@@ -336,36 +336,8 @@ mod tests {
         );
     }
     #[test]
-    fn hdr_preserves_other_configuration() {
-        let s = "<labwc_config><!--keep--><core><gap>3</gap><hdr>no</hdr></core><keyboard/></labwc_config>";
-        let x = files::set_hdr_xml(s, true).unwrap();
-        assert!(x.contains("<!--keep-->"));
-        assert!(x.contains("<gap>3</gap><hdr>yes</hdr>"));
-        assert!(
-            files::set_hdr_xml("<labwc_config><keyboard/></labwc_config>", true)
-                .unwrap()
-                .contains("<core><hdr>yes</hdr></core>")
-        );
-    }
-    #[test]
     fn refusing_a_black_screen() {
         assert!(displays(&[], &[]).is_err());
-    }
-    #[test]
-    fn hdr_empty_elements_and_attributes_preserve_other_sections() {
-        for source in [
-            "<labwc_config/>",
-            "<labwc_config><core/></labwc_config>",
-            "<labwc_config><core gap=\"4\" hdr=\"no\"/><other><hdr>untouched</hdr></other></labwc_config>",
-        ] {
-            let changed = files::set_hdr_xml(source, true).unwrap();
-            assert_eq!(files::hdr_requested(&changed), Some(true));
-            if source.contains("untouched") {
-                assert!(changed.contains("<other><hdr>untouched</hdr></other>"));
-                assert!(changed.contains("gap=\"4\""));
-            }
-        }
-        assert!(files::set_hdr_xml("<wrong/>", true).is_err());
     }
     #[test]
     fn enterprise_requires_server_validation() {

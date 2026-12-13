@@ -37,7 +37,7 @@ fn main() {
             let Some(name) = args.next() else {
                 std::process::exit(2)
             };
-            if std::env::var_os("LABWC_PID").is_some()
+            if std::env::var_os("UFLINUX_COMPOSITOR_PID").is_some()
                 && std::env::var_os("WAYLAND_DISPLAY").is_some()
             {
                 std::process::exit(supervisor::run(Some(&name)));

@@ -59,8 +59,8 @@ for enabled in (False, True):
     changed = dict(previous, window_previews=enabled)
     call('Execute', {'action':'set-appearance', 'appearance':changed})
     wait(lambda: call('GetState')['appearance'] == changed)
-    xml = (Path(os.environ['XDG_CONFIG_HOME'])/'labwc/rc.xml').read_text()
-    assert ('style="thumbnail"' if enabled else 'style="classic"') in xml
+    preferences = (Path(os.environ['XDG_CONFIG_HOME'])/'pila/uflinux-preferences.toml').read_text()
+    assert ('switcher-previews = ' + str(enabled).lower()) in preferences
 call('Execute', {'action':'set-appearance', 'appearance':previous})
 wait(lambda: call('GetState')['appearance'] == previous)
 
@@ -93,7 +93,7 @@ except GLib.Error as error:
     assert Gio.DBusError.get_remote_error(error)=='org.uflinux.Settings.Error.Failed',error
 assert call('GetState')['appearance']==wallpaper
 assert showing(wallpaper)
-# Leave a real display change unconfirmed before crashing the shell. labwc
+# Leave a real display change unconfirmed before crashing the shell. Pila
 # keeps the candidate layout until the replacement Settings service reverts it.
 layout = call('GetState')['displays']
 original = next(output for output in layout['outputs'] if output['enabled'])

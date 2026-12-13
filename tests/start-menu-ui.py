@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Real GTK/labwc launcher interactions in the private desktop smoke session."""
+"""Real GTK/pila launcher interactions in the private desktop smoke session."""
 import json
+from pila_control import output as hotplug_output
 import os
 from pathlib import Path
 import subprocess
@@ -169,7 +170,7 @@ fixture('visible', 'UFLinux Fixture Straße')
 fixture('hidden', 'UFLinux Fixture Hidden', 'Hidden=true\n')
 fixture('nodisplay', 'UFLinux Fixture NoDisplay', 'NoDisplay=true\n')
 fixture('only', 'UFLinux Fixture GNOME', 'OnlyShowIn=GNOME;\n')
-fixture('not', 'UFLinux Fixture NotHere', 'NotShowIn=labwc;\n')
+fixture('not', 'UFLinux Fixture NotHere', 'NotShowIn=pila;\n')
 fixture('try', 'UFLinux Fixture MissingTryExec', 'TryExec=/uflinux-test-does-not-exist\n')
 broken = apps / 'org.uflinux.NonexistentFixture.desktop'
 broken.write_text('[Desktop Entry]\nType=Application\nName=UFLinux Fixture Broken\nDBusActivatable=true\n')
@@ -345,19 +346,19 @@ try:
     pointer(25, 700)
     time.sleep(.5); assert not menu(), 'Repeated Start click reopened instead of toggling closed'
     # The selected monitor disappearing must close its layer immediately.
-    command('wtype', '-M', 'ctrl', '-M', 'alt', '-k', 'F10', '-m', 'alt', '-m', 'ctrl')
+    hotplug_output(True)
     wait(lambda: 'UF-TEST' in subprocess.check_output(['wlr-randr'], text=True), 'Virtual monitor was not added')
     command('uflinux-desktop', '--start-menu', '--output', 'UF-TEST')
     wait(menu, 'Start did not open on the second output')
-    command('wtype', '-M', 'ctrl', '-M', 'alt', '-k', 'F11', '-m', 'alt', '-m', 'ctrl')
+    hotplug_output(False)
     wait(lambda: not menu(), 'Start survived removal of its monitor')
     command('wlr-randr', '--output', 'HEADLESS-1', '--scale', '1.25')
     open_menu(); command('grim', str(results / 'start-menu-scaled.png')); close_menu()
     command('wlr-randr', '--output', 'HEADLESS-1', '--scale', '1')
     # Exercise bounded height on a small output, then restore its mode.
-    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '640x480@60Hz')
+    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '640x480')
     open_menu(); command('grim', str(results / 'start-menu-small.png')); close_menu()
-    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '1280x720@60Hz')
+    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '1280x720')
     open_menu()
     assert not find('Files', 'toggle button')
     assert not find('Apps', 'toggle button')

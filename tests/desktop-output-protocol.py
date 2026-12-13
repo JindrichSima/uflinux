@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exercise desktop panel creation and popup dismissal on monitor hotplug."""
 import json
+from pila_control import output as hotplug_output
 import os
-import select
 import subprocess
 import time
 
@@ -11,21 +11,6 @@ from gi.repository import GLib
 
 
 desktop = os.environ['UFLINUX_DESKTOP_BIN']
-driver = os.environ['UFLINUX_KEYBOARD_DRIVER']
-keyboard = subprocess.Popen([driver], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            text=True, bufsize=1)
-
-
-def reply():
-    assert select.select([keyboard.stdout], [], [], 10)[0], 'Virtual keyboard timed out'
-    return keyboard.stdout.readline().strip()
-
-
-def key(name):
-    for request in ('mod ctrl 1', 'mod alt 1', 'key ' + name, 'mod alt 0', 'mod ctrl 0'):
-        keyboard.stdin.write(request + '\n')
-        keyboard.stdin.flush()
-        assert reply() == 'ok', request
 
 
 def wait(predicate, message):
@@ -58,17 +43,13 @@ def open_popup(name):
          f'{name} did not open on the new output')
 
 
-try:
-    assert reply() == 'ready'
-    wait(lambda: panels() == 1, 'Expected one initial panel')
-    for popup in ('start', 'network'):
-        key('F10')
-        wait(lambda: panels() == 2, 'Panel was not created for the added output')
-        open_popup(popup)
-        key('F11')
-        wait(lambda: panels() == 1, 'Removed output retained its panel')
-        wait(lambda: status()['popup'] is None, f'{popup} survived output removal')
-    print('Panel hotplug and Start/Network popup dismissal passed')
-finally:
-    keyboard.terminate()
-    keyboard.wait(timeout=5)
+
+wait(lambda: panels() == 1, 'Expected one initial panel')
+for popup in ('start', 'network'):
+    hotplug_output(True)
+    wait(lambda: panels() == 2, 'Panel was not created for the added output')
+    open_popup(popup)
+    hotplug_output(False)
+    wait(lambda: panels() == 1, 'Removed output retained its panel')
+    wait(lambda: status()['popup'] is None, f'{popup} survived output removal')
+print('Panel hotplug and Start/Network popup dismissal passed')

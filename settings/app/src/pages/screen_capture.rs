@@ -545,7 +545,7 @@ fn backend(app: &Rc<App>, parent: &gtk::Box) {
     status.add_suffix(&refresh);
 }
 
-/// Read-only shortcut rows, mirroring the labwc keybinds installed by uflinux-defaults.
+/// Read-only shortcut rows, mirroring the Pila keybinds installed by uflinux-defaults.
 fn shortcuts(parent: &gtk::Box) {
     let shortcuts = group(parent, "Keyboard shortcuts");
     for (keys, action) in [

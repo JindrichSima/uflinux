@@ -1,34 +1,58 @@
 #!/bin/sh
 set -eu
 : "${XDG_RUNTIME_DIR:?A login session is required}"
-# The theme helper exposes the light title-bar artwork here when needed.
-export XDG_DATA_DIRS="$XDG_RUNTIME_DIR/uflinux-labwc:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-# Start on boards with no keyboard/mouse connected yet; libinput still handles
-# devices plugged in later. Preserve an explicit stricter policy for debugging.
-export WLR_LIBINPUT_NO_DEVICES="${WLR_LIBINPUT_NO_DEVICES:-1}"
-if [ -n "${WLR_RENDERER:-}" ]; then
-	export UFLINUX_RENDERER="$WLR_RENDERER"
-	exec labwc --merge-config
+original_umask=$(umask)
+umask 077
+dir=${XDG_CONFIG_HOME:-"$HOME/.config"}/pila
+defaults=/etc/xdg/pila/uflinux.toml
+config=$dir/config.toml
+export UFLINUX_PILA_DEFAULTS=$defaults UFLINUX_COMPOSITOR_PID=$$
+export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}" XCURSOR_THEME="${XCURSOR_THEME:-simp1e-cursors-adw-dark}"
+# Never source arbitrary shell input as keyboard settings.
+if [ -r /etc/uflinux-keyboard ]; then
+    while IFS='=' read -r name value; do
+        case "$name" in
+            XKB_DEFAULT_LAYOUT|XKB_DEFAULT_VARIANT|XKB_DEFAULT_OPTIONS|XKB_DEFAULT_MODEL|XKB_DEFAULT_RULES)
+                export "$name=$value" ;;
+        esac
+    done </etc/uflinux-keyboard
 fi
-selected=$(uflinux-settingsctl renderer)
-case "$selected" in
-	explicit:*) export UFLINUX_RENDERER="${selected#explicit:}"; exec labwc --merge-config ;;
-	vulkan) candidates='vulkan gles2 pixman' ;;
-	gles2) candidates='gles2 pixman' ;;
-	*) candidates=pixman ;;
+if ! mkdir -p "$dir" || ! uflinux-settingsctl migrate-pila ||
+   ! pila --check-config --config "$config"; then
+    echo "Using distribution Pila defaults for this session" >&2
+    unset UFLINUX_PILA_DEFAULTS
+    config=$defaults
+fi
+umask "$original_umask"
+set -- --config "$config" --command /usr/libexec/uflinux-autostart
+case "${UFLINUX_RDS_SESSION:-0}" in
+    1)
+        if [ -n "${WAYLAND_SOCKET:-}" ]; then
+            set -- "$@" --backend winit
+        else
+            set -- "$@" --backend headless --headless-outputs "HEADLESS-1:${UFLINUX_RDS_MODE:-1280x720@60}/fixed"
+        fi ;;
+    *)
+        set -- "$@" --backend udev
+        # Probe only local sessions and respect user-selected Mesa drivers.
+        if [ "${UFLINUX_PILA_RENDERER:-auto}" = auto ] &&
+           [ -z "${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ] &&
+           [ -r /usr/lib/dri/zink_dri.so ] &&
+           [ -x /usr/libexec/pila-vulkan-probe ] &&
+           timeout 4 /usr/libexec/pila-vulkan-probe; then
+            ready="$XDG_RUNTIME_DIR/uflinux-compositor-ready"
+            rm -f "$ready"
+            # Limit the override to Pila. The supervisor needs its actual PID.
+            if MESA_LOADER_DRIVER_OVERRIDE=zink UFLINUX_PILA_ZINK=1 \
+                sh -c 'export UFLINUX_COMPOSITOR_PID=$$; exec pila "$@"' pila "$@"; then
+                exit 0
+            else
+                status=$?
+            fi
+            # Never restart an established desktop or undo an explicit logout.
+            [ ! -e "$ready" ] || exit "$status"
+            echo "Pila could not start with Vulkan via Zink, retrying direct GLES" >&2
+        fi ;;
 esac
-for renderer in $candidates; do
-	rm -f "$XDG_RUNTIME_DIR/uflinux-compositor-ready"
-	export WLR_RENDERER="$renderer" UFLINUX_RENDERER="$renderer"
-	if [ "$renderer" = pixman ] && [ -z "${GSK_RENDERER:-}" ]; then
-		export GSK_RENDERER=cairo
-	fi
-	if labwc --merge-config; then
-		exit 0
-	else
-		status=$?
-	fi
-	# Once a desktop started, a crash must not silently restart it with lost state.
-	[ ! -f "$XDG_RUNTIME_DIR/uflinux-compositor-ready" ] || exit "$status"
-done
-exit 1
+# exec keeps UFLINUX_COMPOSITOR_PID valid until logout, including after a shell restart.
+exec pila "$@"

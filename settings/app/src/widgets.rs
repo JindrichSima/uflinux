@@ -769,6 +769,7 @@ pub fn page_icon(id: &str) -> &'static str {
         "default-apps" => "application-x-executable-symbolic",
         "datetime" => "preferences-system-time-symbolic",
         "appearance" => "preferences-desktop-wallpaper-symbolic",
+        "tiling" => "view-grid-symbolic",
         "screen-capture" => "camera-photo-symbolic",
         "remote-desktop" => "preferences-desktop-remote-desktop-symbolic",
         "printing" => "printer-symbolic",

@@ -29,7 +29,7 @@ def session(cost, processes=None, **overrides):
               'process_pss_total_bytes': 90 * MIB, 'session_pss_bytes': 60 * MIB,
               'switches_per_second': 4.0, 'counters': {'pgscan_kswapd': 0, 'pgscan_direct': 0,
                                                     'allocstall_normal': 0},
-              'processes': processes or [row('/usr/bin/labwc', 30 * MIB),
+              'processes': processes or [row('/usr/bin/pila', 30 * MIB),
                                          row('/usr/bin/uflinux-desktop', 25 * MIB),
                                          row('/usr/bin/connmand', 4 * MIB)]}
     result.update(overrides)
@@ -61,7 +61,7 @@ class SessionIdleSummaryTests(unittest.TestCase):
         self.assertTrue(any('memory_cost_bytes' in failure for failure in result['failures']))
 
     def test_names_the_executable_that_grew(self):
-        grown = [session(378 * MIB, [row('/usr/bin/labwc', 30 * MIB),
+        grown = [session(378 * MIB, [row('/usr/bin/pila', 30 * MIB),
                                      row('/usr/bin/uflinux-desktop', 45 * MIB),
                                      row('/usr/bin/connmand', 4 * MIB)]) for _ in range(3)]
         result = summary.summarize(self.baseline, grown)
@@ -81,7 +81,7 @@ class SessionIdleSummaryTests(unittest.TestCase):
         self.assertEqual(result['metrics']['desktop_processes']['replacement']['pss_bytes'], 35 * MIB)
 
     def test_detects_a_new_timer_and_a_new_resident_service(self):
-        noisier = [session(378 * MIB, [row('/usr/bin/labwc', 30 * MIB),
+        noisier = [session(378 * MIB, [row('/usr/bin/pila', 30 * MIB),
                                        row('/usr/bin/uflinux-desktop', 25 * MIB, 3.0),
                                        row('/usr/bin/connmand', 4 * MIB),
                                        row('/usr/bin/upowerd', 6 * MIB)]) for _ in range(3)]
@@ -91,7 +91,7 @@ class SessionIdleSummaryTests(unittest.TestCase):
                       result['failures'])
 
     def test_a_removed_service_is_reported_rather_than_failed(self):
-        lighter = [session(360 * MIB, [row('/usr/bin/labwc', 30 * MIB),
+        lighter = [session(360 * MIB, [row('/usr/bin/pila', 30 * MIB),
                                        row('/usr/bin/uflinux-desktop', 25 * MIB)])
                    for _ in range(3)]
         result = summary.summarize(self.baseline, lighter)

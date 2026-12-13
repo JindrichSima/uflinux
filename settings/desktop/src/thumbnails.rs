@@ -287,7 +287,7 @@ mod tests {
         }
     }
     #[test]
-    #[ignore = "requires a disposable labwc session and foot"]
+    #[ignore = "requires a disposable Pila session and foot"]
     fn captures_real_window_and_cancels() {
         let mut child = std::process::Command::new("foot")
             .args([

@@ -202,7 +202,7 @@ impl Recorder {
         let source = job
             .target
             .recording_source()
-            .ok_or("Window recording is unavailable on labwc")?;
+            .ok_or("Window recording is unavailable with this recorder")?;
         let mut child = Command::new(program)
             .args(recording_args(job, source, socket))
             .stdin(Stdio::null())

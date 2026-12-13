@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Drive the Screen Capture page over AT-SPI and confirm the daemon records it."""
 import json
+from pila_control import window as pila_window
 import os
 from pathlib import Path
 import tempfile
@@ -88,7 +89,7 @@ def active(a):
 
 
 # The page is already showing, and the whole section is written back on each change.
-subprocess.run(['wlrctl', 'toplevel', 'maximize', 'app_id:org.uflinux.Settings'], check=True, timeout=5)
+pila_window('maximize', app_id='org.uflinux.Settings')
 time.sleep(.3)
 before = state()['screen_capture']
 # Rows are looked up by their visible label, whichever widget set drew them:

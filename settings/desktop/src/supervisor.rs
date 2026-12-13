@@ -188,7 +188,7 @@ fn lock(compositor: Pid) -> io::Result<Option<File>> {
     }
 }
 
-/// If D-Bus activation raced labwc autostart, allow the winning supervisor's
+/// If D-Bus activation raced Pila autostart, allow the winning supervisor's
 /// child to register the requested alias before this activation process exits.
 fn wait_for_owner(name: &str, compositor: Pid) -> bool {
     use glib::variant::ToVariant;
@@ -237,8 +237,8 @@ fn wait_for_owner(name: &str, compositor: Pid) -> bool {
 
 /// Entry point for `uflinux-desktop --supervise`; returns the exit status.
 pub fn run(activation: Option<&str>) -> i32 {
-    let Some(compositor) = compositor_pid(std::env::var("LABWC_PID").ok().as_deref()) else {
-        eprintln!("uflinux-desktop: LABWC_PID is required");
+    let Some(compositor) = compositor_pid(std::env::var("UFLINUX_COMPOSITOR_PID").ok().as_deref()) else {
+        eprintln!("uflinux-desktop: UFLINUX_COMPOSITOR_PID is required");
         return 1;
     };
     let _lock = match lock(compositor) {
@@ -280,7 +280,7 @@ mod tests {
         for (raw, expected) in [
             (None, None),
             (Some(""), None),
-            (Some("labwc"), None),
+            (Some("Pila"), None),
             (Some("0"), None),
             (Some("-1"), None),
             (Some("42"), Some(42)),
@@ -384,7 +384,7 @@ mod tests {
 
     #[test]
     fn a_missing_compositor_pid_is_a_startup_error() {
-        unsafe { std::env::set_var("LABWC_PID", "not-a-pid") };
+        unsafe { std::env::set_var("UFLINUX_COMPOSITOR_PID", "not-a-pid") };
         assert_eq!(run(None), 1, "the supervisor accepted an unusable pid");
     }
 }

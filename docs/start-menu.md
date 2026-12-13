@@ -39,7 +39,7 @@ it immediately. Start and the Network, Sound and Power menus replace each other 
 window can remain open.
 
 `uflinux-desktop --start-menu [--output NAME]` opens or toggles the menu on the
-specified monitor. With no monitor, labwc selects the keyboard activation output.
+specified monitor. With no monitor, Pila selects the keyboard activation output.
 Panel buttons supply their originating monitor. The transparent
 layer captures outside clicks and the Start button while leaving other taskbar
 controls usable. Output removal closes the menu. The card adapts to smaller
@@ -48,7 +48,7 @@ outputs and compositor scaling.
 The desktop connects to the Settings state service and provides the session
 polkit agent. Settings shortcuts open `uflinux-settings` in a separate process.
 The native desktop harness exercises GTK controls, state and tray fixtures in a
-private labwc session. See the [validation report](desktop-prototype-validation.md)
+private Pila session. See the [validation report](desktop-prototype-validation.md)
 for measurements and remaining release checks.
 
 `uflinux-desktop --daemon` starts or ensures the hidden resident process.
@@ -84,9 +84,9 @@ in full. When a group overflows, the side arrows and mouse wheel move one
 window at a time. Narrow displays keep the horizontal scroller instead.
 
 Settings → Appearance → Window previews controls both these
-images and labwc's native Alt+Tab thumbnail grid; it defaults to enabled. With
-previews disabled, hover cards retain window titles and Alt+Tab uses the classic
-list. Pinned buttons can be rearranged by dragging one onto another; the new
+images and Pila's Alt+Tab previews. With previews disabled, hover cards
+retain window titles and the switcher omits thumbnail images.
+Pinned buttons can be rearranged by dragging one onto another. The new
 order is written back to the same file, and an unreadable file falls back
 to the defaults rather than blocking the panel. The clock opens a popover with a
 month-navigable calendar and a notification centre that reads Mako's list while
@@ -112,7 +112,7 @@ holds up to 64 filtered images of at most 320 × 180 pixels each (under 15 MiB
 of pixel data). In larger groups, scrolling back to an evicted image can
 request it again. Unsupported capture, oversized sources, minimized windows
 and ambiguous app-ID/title pairs fall back to icons and titles.
-Alt+Tab rendering is handled directly by labwc.
+Alt+Tab rendering is handled directly by Pila.
 
 StatusNotifier icons sit behind a single chevron at the right end of the taskbar,
 like the hidden-icons flyout on Windows, so background apps never push the clock

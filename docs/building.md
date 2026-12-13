@@ -14,7 +14,7 @@ python3 scripts/preflight.py --arch ppc64le
 
 `config/sources.lock.json` pins minirootfs hashes, commit archive hashes for the
 vendored sources (aports, ConnMan, gnome-backgrounds, gpu-screen-recorder, the
-labwc themes and ReGreet), feature choices, and the default source epoch.
+Pila and ReGreet), feature choices, and the default source epoch.
 Downloaded files are checked again on every reuse. Alpine's official package
 repositories remain on the named
 stable branch so security revisions can be incorporated. Their resolved package
@@ -77,11 +77,11 @@ After each compile the Cargo and compiler caches are made world-readable: abuild
 leaves them owned by uid 1000 with mode 640, and the host user that archives or
 restores a cache directory cannot read those files otherwise.
 
-GitHub compiles seven independent origins per architecture: `connman`,
-`gpu-screen-recorder`, `musl`, `simp1e-cursors`, `uflinux`,
+GitHub compiles eight independent origins per architecture: `connman`,
+`gpu-screen-recorder`, `musl`, `pila`, `simp1e-cursors`, `uflinux`,
 `uflinux-regreet` and `uflinux-settings`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
-architecture alone. PR/main builds schedule eight compile jobs (x86_64 only).
+architecture alone. PR/main builds schedule nine compile jobs (x86_64 only).
 A release tag or a full-matrix manual run schedules one job per architecture and
 origin, with at most eight compile jobs running together.
 Each origin has its own VM, development signing key, timeout and cache. Heavy Rust
@@ -99,7 +99,7 @@ sudo --preserve-env=APK_REPOSITORY_URL python3 scripts/reproducibility.py \
   --arch x86_64 --version 0.1.0 --package uflinux-settings
 ```
 
-Repeat independently for the other origins. There are eight in total on x86_64 and seven elsewhere.
+Repeat independently for the other origins. There are nine in total on x86_64 and eight elsewhere.
 `--package` automatically uses
 `.state/ORIGIN` and `.cache/build/ORIGIN`, writing below
 `out/package-shards/ARCH/ORIGIN`. Explicit work/cache directory overrides must
@@ -107,7 +107,10 @@ remain distinct for concurrent builds. Shards support only `packages`/`bootstrap
 and never receive release keys. The ordinary `--stage all` command retains its
 existing sequential local-build behavior.
 
-The ConnMan and GPU Screen Recorder aports use Clang 22 with `-O3`, full LTO,
+The [Pila package](pila.md) uses the same profile archive and replay option
+as ConnMan and GPU Screen Recorder on native x86_64 and aarch64 builders.
+
+The ConnMan and GPU Screen Recorder aports use Clang 23 with `-O3`, full LTO,
 and instrumentation PGO on every package architecture. On x86_64 and aarch64,
 the builder also compiles the pinned LLVM BOLT tool and uses it to profile and
 rewrite the installed executables before packaging. The aports run the
@@ -179,8 +182,9 @@ compiling, and skips the compiler cache, the musl profiling tools, the compile a
 the clean-rebuild steps when the fetch produced a complete shard. Every job still
 uploads a shard, so image assembly is unaffected.
 
-Forty-one custom APKs are built on the non-x86_64 architectures, and forty-six
+Forty-four custom APKs are built on the non-x86_64 architectures, and forty-nine
 on x86_64: patched ConnMan (runtime/OpenRC/dev/docs/debug, seven),
+Pila (compositor, debug symbols and documentation), musl (five),
 ReGreet (one), the simp1e cursor theme (two: the
 Simp1e scheme and the Adwaita-dark variant), patched gpu-screen-recorder (runtime/dev/docs/debug, four), the Settings
 origin (eleven: GUI, desktop shell, capture tool, graphical installer, text installer,
@@ -306,7 +310,7 @@ symbols into the debug APKs. There is no `target-cpu=native` or host instruction
 
 For pushed release tags on native x86_64 and aarch64, the Settings origin builds
 all seven executables with `opt-level=3`, fat LTO, PGO and BOLT. It trains the
-instrumented binaries on private D-Bus and headless labwc and uses the same
+instrumented binaries on private D-Bus and headless Pila and uses the same
 workloads to check the final executables. To run that package shard locally on
 the matching architecture, add `--settings-pgo` to the package-stage command.
 The compile artifact includes `settings-pgo-profiles.tar.gz`. The native x86_64

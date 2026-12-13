@@ -11,7 +11,7 @@ pub struct Idle {
 impl Idle {
     pub fn update(&self, policy: &IdlePolicy, battery: bool) {
         if std::env::var("UFLINUX_RDS_SESSION").as_deref() == Ok("1")
-            || std::env::var_os("LABWC_PID").is_none()
+            || std::env::var_os("UFLINUX_COMPOSITOR_PID").is_none()
             || !Path::new("/usr/bin/swayidle").exists()
         {
             return;
@@ -43,7 +43,7 @@ impl Idle {
                 "brightnessctl -c backlight -r",
             ),
             (lock, ""),
-            ("wlopm --off '*'", "wlopm --on '*'"),
+            ("pila msg action power-off-monitors", "pila msg action power-on-monitors"),
             ("loginctl suspend", ""),
         ]) {
             if minutes == 0 {

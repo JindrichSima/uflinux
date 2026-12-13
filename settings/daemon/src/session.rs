@@ -1,3 +1,4 @@
+mod tiling;
 mod bluetooth_rules;
 use crate::{audio, bluetooth, capture, devices, display, network, nvidia, printing, rdp, vpn};
 use futures_util::future::join3;
@@ -18,10 +19,7 @@ use std::{
 struct Pending {
     id: u64,
     previous: Vec<OutputConfig>,
-    hdr: bool,
     caller: String,
-    previous_xml: Option<Vec<u8>>,
-    changed_hdr: bool,
 }
 struct Applying<'a>(&'a Cell<bool>);
 impl Drop for Applying<'_> {
@@ -53,11 +51,8 @@ struct App {
     ddc_pending: Cell<bool>,
     ddc_busy: Cell<bool>,
     ddc_dirty: Cell<bool>,
-    /// A compositor reload is already queued behind the coalescing delay.
+    /// Run one theme writer at a time.
     theme_sync: Cell<bool>,
-    reconfigure_pending: Cell<bool>,
-    /// Reloads requested while a reload was queued or in flight.
-    reconfigure_dirty: Cell<bool>,
     /// A clock poll is already in flight; the next one waits for it.
     clock_pending: Cell<bool>,
     last_clock_read: Cell<Option<Instant>>,
@@ -120,6 +115,7 @@ impl Session {
             local_change,
             view: RefCell::new(Snapshot {
                 appearance,
+                window_tiling: tiling::load(),
                 screen_capture,
                 idle: files::read_json(&files::config_dir().join("idle.json")),
                 ..Snapshot::default()
@@ -144,8 +140,6 @@ impl Session {
             ddc_busy: Cell::new(false),
             ddc_dirty: Cell::new(false),
             theme_sync: Cell::new(false),
-            reconfigure_pending: Cell::new(false),
-            reconfigure_dirty: Cell::new(false),
             clock_pending: Cell::new(false),
             last_clock_read: Cell::new(None),
             details_started: Cell::new(false),
@@ -156,11 +150,7 @@ impl Session {
         });
         app.view.borrow_mut().displays.renderer = std::env::var("UFLINUX_RENDERER")
             .unwrap_or_else(|_| "User-selected / compositor default".into());
-        app.view.borrow_mut().displays.hdr_requested = fs::read_to_string(hdr_path())
-            .ok()
-            .and_then(|s| files::hdr_requested(&s))
-            .unwrap_or(false);
-        app.view.borrow_mut().displays.hdr_status="Labwc applies HDR automatically where supported. Per-monitor activation is not reported by this protocol; mirroring is unavailable.".into();
+        app.view.borrow_mut().displays.hdr_status = "Pila supports SDR output only".into();
         let info = gio::DBusNodeInfo::for_xml(bus::SESSION_XML)
             .map_err(|e| e.to_string())?
             .interfaces()[0]
@@ -463,8 +453,7 @@ impl Session {
             let appearance = initial.view.borrow().appearance.clone();
             let enabled = appearance.window_previews;
             match write_window_previews(enabled) {
-                Ok(true) => initial.schedule_reconfigure(),
-                Ok(false) => {}
+                Ok(()) => {}
                 Err(error) => {
                     initial.view.borrow_mut().error = Some(error);
                     initial.publish();
@@ -685,12 +674,11 @@ impl App {
                 eprintln!("Could not update GTK theme: {error}");
             }
         }
-        if std::env::var_os("LABWC_PID").is_none() || self.theme_sync.replace(true) {
+        if std::env::var_os("UFLINUX_COMPOSITOR_PID").is_none() || self.theme_sync.replace(true) {
             return;
         }
         let app = self.clone();
         glib::spawn_future_local(async move {
-            let mut changed = false;
             loop {
                 let scheme = app.view.borrow().appearance.color_scheme.clone();
                 let arg = scheme.clone();
@@ -701,7 +689,6 @@ impl App {
                 })
                 .await;
                 match status {
-                    Ok(Ok(s)) if s.code() == Some(10) => changed = true,
                     Ok(Ok(s)) if s.success() => (),
                     _ => eprintln!("Could not synchronize window decoration colors"),
                 }
@@ -710,40 +697,9 @@ impl App {
                 }
             }
             app.theme_sync.set(false);
-            if changed {
-                app.schedule_reconfigure();
-            }
         });
     }
 
-    /// Reloads the compositor once for a burst of requests. The saved file is the
-    /// source of truth, so a failed reload is reported but cannot undo a save.
-    fn schedule_reconfigure(self: &Rc<Self>) {
-        self.reconfigure_dirty.set(true);
-        if self.reconfigure_pending.replace(true) {
-            return;
-        }
-        let weak = Rc::downgrade(self);
-        glib::timeout_add_local_once(Duration::from_millis(40), move || {
-            let Some(app) = weak.upgrade() else {
-                return;
-            };
-            app.reconfigure_pending.set(false);
-            if !app.reconfigure_dirty.replace(false) {
-                return;
-            }
-            glib::MainContext::default().spawn_local(async move {
-                let result =
-                    match gio::spawn_blocking(|| reconfigure_compositor(compositor_pid())).await {
-                        Ok(result) => result,
-                        Err(_) => reconfigure_compositor(compositor_pid()),
-                    };
-                if let Err(error) = result {
-                    eprintln!("uflinux-settingsd: {error}");
-                }
-            });
-        });
-    }
     /// Re-reads the clock without blocking the main context on timedatectl or ConnMan.
     async fn refresh_clock(self: &Rc<Self>) {
         let next = clock::status_async(&self.system).await;
@@ -1196,6 +1152,15 @@ impl App {
             Action::SetAppearance { appearance } => {
                 self.set_appearance(appearance.clone(), true).await?;
             }
+            Action::SetTiling { .. } | Action::ResetTiling {} => {
+                let settings = match action {
+                    Action::SetTiling { settings } => settings.clone(),
+                    _ => WindowTiling::default(),
+                };
+                tiling::save(&settings)?;
+                self.view.borrow_mut().window_tiling = settings;
+                self.publish();
+            }
             Action::SetScreenCapture { screen_capture } => {
                 capture::validate(screen_capture)?;
                 files::save_json(
@@ -1479,39 +1444,19 @@ impl App {
             .iter()
             .map(Output::config)
             .collect();
-        let previous_hdr = self.view.borrow().displays.hdr_requested;
-        let path = hdr_path();
-        let changed_hdr = hdr != previous_hdr;
-        if changed_hdr && hdr && self.view.borrow().displays.renderer != "vulkan" {
-            return Err("HDR needs the Vulkan renderer; log in using hardware Vulkan first".into());
+        if hdr {
+            return Err("Pila supports SDR output only".into());
         }
         let id = files::unique();
         let pending = Pending {
             id,
             previous,
-            hdr: previous_hdr,
             caller: caller.into(),
-            previous_xml: changed_hdr.then(|| fs::read(&path).ok()).flatten(),
-            changed_hdr,
         };
-        // The supervisor can restart the shell while labwc keeps the candidate
+        // The supervisor can restart the shell while Pila keeps the candidate
         // layout. Preserve the prior layout before the first compositor write.
         files::save_json(&self.display_journal, &pending, 0o600)?;
-        if changed_hdr {
-            match write_hdr(hdr) {
-                Ok(true) => self.schedule_reconfigure(),
-                Ok(false) => {}
-                Err(error) => {
-                    self.clear_display_journal()?;
-                    return Err(error);
-                }
-            }
-        }
         if let Err(error) = client.apply(outputs).await {
-            if changed_hdr {
-                restore_xml(&path, &pending.previous_xml)?;
-                self.schedule_reconfigure();
-            }
             self.clear_display_journal()?;
             return Err(error);
         }
@@ -1567,10 +1512,6 @@ impl App {
             return Ok(());
         }
         let _reverting = Applying(&self.reverting);
-        if pending.changed_hdr {
-            restore_xml(&hdr_path(), &pending.previous_xml)?;
-            self.schedule_reconfigure();
-        }
         let mut configs = current
             .iter()
             .map(|output| {
@@ -1598,7 +1539,6 @@ impl App {
         {
             let mut view = self.view.borrow_mut();
             view.displays.pending = None;
-            view.displays.hdr_requested = pending.hdr;
         }
         self.publish();
         Ok(())
@@ -1691,21 +1631,14 @@ impl App {
             .await
             .map_err(|_| "Wallpaper worker failed")??;
         }
-        let path = hdr_path();
-        let previous = fs::read(&path).ok();
-        let update_switcher =
-            persist && self.view.borrow().appearance.window_previews != appearance.window_previews;
-        if update_switcher {
-            let enabled = appearance.window_previews;
-            if write_window_previews(enabled)? {
-                self.schedule_reconfigure();
-            }
-        }
         if persist {
+            let previous = self.view.borrow().appearance.window_previews;
+            if previous != appearance.window_previews {
+                write_window_previews(appearance.window_previews)?;
+            }
             if let Err(error) = settings_core::theme::save_appearance(&appearance) {
-                if update_switcher {
-                    let _ = restore_xml(&path, &previous);
-                    let _ = Command::new("labwc").arg("--reconfigure").status();
+                if previous != appearance.window_previews {
+                    let _ = write_window_previews(previous);
                 }
                 return Err(error);
             }
@@ -1721,80 +1654,13 @@ impl App {
         Ok(())
     }
 }
-fn hdr_path() -> PathBuf {
-    files::config_dir().parent().unwrap().join("labwc/rc.xml")
-}
-/// Rewrites the thumbnail switcher setting. Returns whether the file changed and
-/// the compositor should be reloaded; the reload itself is coalesced by the caller.
-fn write_window_previews(enabled: bool) -> Result<bool> {
-    let path = hdr_path();
-    let previous = fs::read(&path).ok();
-    let source = match fs::read_to_string(&path) {
-        Ok(source) => source,
-        // The distribution configuration already enables thumbnails. Avoid
-        // creating a personal configuration just to repeat the default.
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound && enabled => return Ok(false),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => "<labwc_config/>".into(),
-        Err(_) => return Err("Cannot read your labwc configuration".into()),
-    };
-    let xml = files::set_window_previews_xml(&source, enabled)?;
-    if xml == source {
-        return Ok(false);
+fn write_window_previews(enabled: bool) -> Result<()> {
+    let path = files::config_dir().with_file_name("pila/uflinux-preferences.toml");
+    let value = format!("switcher-previews = {enabled}\n");
+    if fs::read_to_string(&path).ok().as_deref() != Some(&value) {
+        files::atomic(&path, value.as_bytes(), 0o600)?;
     }
-    if let Err(error) = files::atomic(&path, xml.as_bytes(), 0o600) {
-        let _ = restore_xml(&path, &previous);
-        return Err(error);
-    }
-    Ok(true)
-}
-fn write_hdr(enabled: bool) -> Result<bool> {
-    let path = hdr_path();
-    let previous = fs::read(&path).ok();
-    let xml = match fs::read_to_string(&path) {
-        Ok(xml) => xml,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            "<labwc_config></labwc_config>".into()
-        }
-        Err(_) => return Err("Cannot read your labwc configuration".into()),
-    };
-    let xml = files::set_hdr_xml(&xml, enabled)?;
-    if let Err(error) = files::atomic(&path, xml.as_bytes(), 0o600) {
-        let _ = restore_xml(&path, &previous);
-        return Err(error);
-    }
-    Ok(true)
-}
-/// labwc reloads its configuration when it is signalled through the identifier
-/// a session exports at startup, so a missing or stale identifier means there
-/// is no compositor to notify rather than a rejected configuration. The saved
-/// file still applies to the next session.
-fn compositor_pid() -> Option<libc::pid_t> {
-    live_compositor(std::env::var("LABWC_PID").ok())
-}
-fn live_compositor(published: Option<String>) -> Option<libc::pid_t> {
-    published?
-        .parse::<libc::pid_t>()
-        .ok()
-        .filter(|pid| *pid > 0 && unsafe { libc::kill(*pid, 0) } == 0)
-}
-fn reconfigure_compositor(compositor: Option<libc::pid_t>) -> Result<()> {
-    if compositor.is_none() {
-        eprintln!("uflinux-settingsd: no compositor to reload; applying at the next session");
-        return Ok(());
-    }
-    match Command::new("labwc").arg("--reconfigure").status() {
-        Ok(status) if status.success() => Ok(()),
-        _ => Err("Cannot reload compositor settings".into()),
-    }
-}
-fn restore_xml(path: &Path, previous: &Option<Vec<u8>>) -> Result<()> {
-    match previous {
-        Some(bytes) => files::atomic(path, bytes, 0o600),
-        None => {
-            let _ = fs::remove_file(path);
-            Ok(())
-        }
-    }
+    Ok(())
 }
 fn backlights() -> Vec<Brightness> {
     devices::backlights(Path::new("/sys/class/backlight"))
@@ -1857,29 +1723,7 @@ fn information() -> BTreeMap<String, String> {
             ),
         );
     }
-    data.insert("Session".into(), "labwc / Wayland".into());
+    data.insert("Session".into(), "Pila / Wayland".into());
     data.insert("Settings".into(), env!("CARGO_PKG_VERSION").into());
     data
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn an_unpublished_or_stale_compositor_is_not_notified() {
-        assert_eq!(live_compositor(None), None);
-        assert_eq!(live_compositor(Some("".into())), None);
-        assert_eq!(live_compositor(Some("not-a-pid".into())), None);
-        assert_eq!(live_compositor(Some("0".into())), None);
-        assert_eq!(live_compositor(Some("-1".into())), None);
-        assert_eq!(live_compositor(Some(libc::pid_t::MAX.to_string())), None);
-        let self_pid = std::process::id() as libc::pid_t;
-        assert_eq!(live_compositor(Some(self_pid.to_string())), Some(self_pid));
-    }
-
-    #[test]
-    fn settings_still_persist_without_a_running_compositor() {
-        assert!(reconfigure_compositor(None).is_ok());
-    }
 }

@@ -14,7 +14,7 @@ For a source update:
    and tags as build inputs; record immutable commits and actual archive hashes.
 3. Update the Settings APKBUILD version, source checksum and `pkgrel` when the
    workspace changes. Review its Cargo lockfile, minimum Rust/GTK requirements,
-   feature names, and labwc compatibility. The desktop shell, Start menu and
+   feature names, and Pila compatibility. The desktop shell, Start menu and
    screencapture tool build from the same workspace and APKBUILD.
 4. If changing Alpine branches, update the branch URLs in the UFLinux APKBUILD and
    overlay generator together with the lockfile and publishing path. Recheck the

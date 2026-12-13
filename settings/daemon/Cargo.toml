@@ -4,7 +4,6 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-build = "build.rs"
 
 [dependencies]
 settings-core.workspace = true
@@ -21,9 +20,8 @@ libpulse-glib-binding = "=2.29.0"
 wayland-client = "=0.31.14"
 wayland-protocols-wlr = { version = "=0.3.12", features = ["client"] }
 
-[build-dependencies]
-cc = "1"
-pkg-config = "0.3"
+quick-xml = "=0.39.2"
+toml = "=0.8.23"
 
 [[bin]]
 name = "uflinux-settingsctl"

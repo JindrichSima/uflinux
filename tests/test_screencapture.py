@@ -13,49 +13,30 @@ def read(path):
 
 
 class KeybindTests(unittest.TestCase):
-    def setUp(self):
-        self.rc = read(UFLINUX / 'labwc-rc.xml')
-
-    def test_print_opens_the_capture_tool(self):
-        self.assertIn('<keybind key="Print"><action name="Execute" command="uflinux-screencapture"/></keybind>', self.rc)
-
-    def test_modified_print_starts_a_recording(self):
-        for key in ('S-Print', 'C-Print'):
-            with self.subTest(key=key):
-                self.assertIn('<keybind key="%s"><action name="Execute" command="uflinux-screencapture --record"/></keybind>' % key, self.rc)
+    def test_print_bindings(self):
+        import tomllib
+        bindings = tomllib.loads(read(UFLINUX / 'pila.toml'))['bindings']
+        self.assertEqual(bindings['Print'], 'spawn uflinux-screencapture')
+        for key in ('Shift+Print', 'Ctrl+Print'):
+            self.assertEqual(bindings[key], 'spawn uflinux-screencapture --record')
 
 
 class PortalTests(unittest.TestCase):
-    """Screen sharing uses the wlr portal through two packaged drop-ins."""
-
     def setUp(self):
         self.apkbuild = read(UFLINUX / 'APKBUILD')
 
-    def test_both_drop_ins_are_shipped(self):
-        for name in ('labwc-portals.conf', 'xdg-desktop-portal-wlr-labwc'):
-            with self.subTest(name=name):
-                self.assertIn(name, self.apkbuild.split('build()')[0])
-
-    def test_drop_ins_land_in_the_xdg_directories(self):
-        self.assertIn('install -Dm644 "$srcdir/labwc-portals.conf" "$pkgdir/etc/xdg/xdg-desktop-portal/labwc-portals.conf"', self.apkbuild)
-        # Installed under the desktop-specific name (not "config"): Alpine's
-        # xdg-desktop-portal-wlr package owns /etc/xdg/xdg-desktop-portal-wlr/config.
-        self.assertIn('install -Dm644 "$srcdir/xdg-desktop-portal-wlr-labwc" "$pkgdir/etc/xdg/xdg-desktop-portal-wlr/labwc"', self.apkbuild)
-
-    def test_uflinux_is_default_and_screen_cast_uses_wlr(self):
-        # XDG_CURRENT_DESKTOP is labwc, and the file name must match it in lower case.
-        conf = read(UFLINUX / 'labwc-portals.conf')
+    def test_portal_routing(self):
+        self.assertIn('etc/xdg/xdg-desktop-portal/pila-portals.conf', self.apkbuild)
         config = ConfigParser()
-        config.read_string(conf)
+        config.read_string(read(UFLINUX / 'pila-portals.conf'))
         self.assertEqual(config['preferred']['default'], 'uflinux')
-        self.assertEqual(config['preferred']['org.freedesktop.impl.portal.ScreenCast'], 'wlr')
-
-    def test_portal_frame_rate_is_capped(self):
-        self.assertIn('max_fps=60', read(UFLINUX / 'xdg-desktop-portal-wlr-labwc'))
+        for interface in ('ScreenCast', 'Screenshot', 'GlobalShortcuts'):
+            self.assertEqual(config['preferred']['org.freedesktop.impl.portal.' + interface], 'pila')
+        self.assertNotIn('xdg-desktop-portal-wlr', self.apkbuild)
 
     def test_desktop_meta_pulls_in_the_capture_stack(self):
         desktop = self.apkbuild.split('desktop() {')[1]
-        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'xdg-desktop-portal-wlr'):
+        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'pila>=0.15.0-r2'):
             with self.subTest(package=package):
                 self.assertIn(package, desktop.split())
 

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Read the installed keyboard settings before apk retires the old environment.
+set -eu
+old=/etc/xdg/labwc/environment
+[ -f "$old" ] && [ ! -e /etc/uflinux-keyboard ] || exit 0
+tmp=$(mktemp /etc/uflinux-keyboard.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+awk '/^XKB_DEFAULT_(LAYOUT|VARIANT|MODEL|OPTIONS|RULES)=[A-Za-z0-9_,:()+.-]*$/' "$old" >"$tmp"
+if [ -s "$tmp" ]; then
+    chmod 644 "$tmp"
+    mv "$tmp" /etc/uflinux-keyboard
+fi

@@ -383,7 +383,7 @@ def make_overlay(directory, args, repositories=None, uefi=False):
         # every later kernel update.
         world += "zstd\n"
     if getattr(args, "gui_locale", False):
-        world += "musl-locales\nmusl-locales-lang\nglib-lang\ngtk4.0-lang\nlabwc-lang\n"
+        world += "musl-locales\nmusl-locales-lang\nglib-lang\ngtk4.0-lang\n"
     write(directory, "etc/apk/world", world)
     write(directory, "etc/shadow", "root:!:19000:0:99999:7:::\n", 0o600)
     write(directory, "etc/network/interfaces", "auto lo\niface lo inet loopback\n")
@@ -725,8 +725,7 @@ def apply_mounted():
     plan = preflight(args)
     install(args, plan, account["password"])
     write(target, "etc/uflinux-locale", request["locale"] + "\n")
-    with (target / "etc/xdg/labwc/environment").open("a") as stream:
-        stream.write("\nXKB_DEFAULT_LAYOUT=" + request["keyboard"] + "\n")
+    write(target, "etc/uflinux-keyboard", "XKB_DEFAULT_LAYOUT=" + request["keyboard"] + "\n")
     write(target, "etc/timezone", request["timezone"] + "\n")
     localtime = target / "etc/localtime"
     localtime.unlink(missing_ok=True)

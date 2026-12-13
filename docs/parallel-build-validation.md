@@ -15,7 +15,7 @@ match a present-day build.
   mismatched keys and an APK paired with another origin's public key. Temporary
   private keys were removed on success and failure.
 - Fresh-root verification installed the combined package set and passed the real
-  headless labwc, Ironbar and Settings suite, ELF/shared-library checks, damaged
+  headless Pila, Ironbar and Settings suite, ELF/shared-library checks, damaged
   signature rejection and configuration preservation checks.
 - Origin-specific rebuild input archives produced distinct release asset names.
   The local warm-cache run retained 13 archives because the two non-Rust caches

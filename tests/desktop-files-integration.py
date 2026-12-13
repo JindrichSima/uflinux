@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the real Files services from the resident shell in a private session."""
 import json
+from pila_control import output as hotplug_output
 import os
 from pathlib import Path
 import select
@@ -208,7 +209,7 @@ try:
     wait(lambda: find('Open Desktop Fixture'), 'Desktop icons did not recover after provider restart')
     assert slot() == moved, 'Provider restart lost the placement'
     if os.environ.get('UFLINUX_TEST_OUTPUT_HOTPLUG') == '1':
-        keys(keyboard, 'mod ctrl 1', 'mod alt 1', 'key F10', 'mod alt 0', 'mod ctrl 0')
+        hotplug_output(True)
         def two_outputs():
             monitors = provider('GetModel', 'get-model')['monitors']
             return monitors if len(monitors) == 2 else None
@@ -217,7 +218,7 @@ try:
         added = next(grid['monitor'] for grid in outputs if grid['monitor'] != moved['monitor'])
         provider('Place', 'place', id='fixture.desktop', monitor=added, col=0, row=0)
         wait(lambda: slot()['monitor'] == added, 'Icon was not placed on the added output')
-        keys(keyboard, 'mod ctrl 1', 'mod alt 1', 'key F11', 'mod alt 0', 'mod ctrl 0')
+        hotplug_output(False)
         wait(lambda: slot()['monitor'] == moved['monitor'], 'Icon was not repacked after removal')
 
     shell('--start-menu', '--output', 'HEADLESS-1')

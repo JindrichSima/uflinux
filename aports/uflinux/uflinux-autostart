@@ -1,8 +1,13 @@
 #!/bin/sh
 set -eu
 touch "$XDG_RUNTIME_DIR/uflinux-compositor-ready"
+# Keep GTK off the software GL path when Mesa is drawing on the CPU.
+case "${UFLINUX_RENDERER:-}" in
+    *llvmpipe*|*softpipe*|*swrast*) export GSK_RENDERER="${GSK_RENDERER:-cairo}" ;;
+esac
 # D-Bus activated applications need the compositor's environment.
-dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE LABWC_PID UFLINUX_RENDERER
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP PILA_SOCKET UFLINUX_COMPOSITOR_PID UFLINUX_RENDERER XCURSOR_THEME QT_QPA_PLATFORM
+if [ -n "${DISPLAY:-}" ]; then dbus-update-activation-environment DISPLAY XAUTHORITY; fi
 if [ -n "${GSK_RENDERER:-}" ]; then dbus-update-activation-environment GSK_RENDERER; fi
 # Start media services alongside the panel. Only media clients wait for them.
 /usr/bin/pipewire &
@@ -20,6 +25,11 @@ if [ -n "${GSK_RENDERER:-}" ]; then dbus-update-activation-environment GSK_RENDE
 # The desktop supervises its own restarts, so the session needs no extra
 # interpreter to keep a window owner resident.
 uflinux-desktop --supervise 2>>"$XDG_RUNTIME_DIR/uflinux-desktop.log" &
+if [ -f "$XDG_RUNTIME_DIR/uflinux-pila-notify" ]; then
+    report=$(cat "$XDG_RUNTIME_DIR/uflinux-pila-notify")
+    (notify-send "Desktop settings migration" "Some settings need attention. See $report" &&
+        rm -f "$XDG_RUNTIME_DIR/uflinux-pila-notify") &
+fi
 if [ "${UFLINUX_RDS_SESSION:-0}" != 1 ] && [ -f /run/uflinux-live ] && [ ! -e "$XDG_RUNTIME_DIR/uflinux-installer-started" ]; then
 	touch "$XDG_RUNTIME_DIR/uflinux-installer-started"
 	uflinux-installer &

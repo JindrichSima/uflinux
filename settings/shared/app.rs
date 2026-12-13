@@ -67,6 +67,7 @@ pub const PAGES: &[(&str, &str)] = &[
     ("default-apps", "Default Applications"),
     ("datetime", "Date & Time"),
     ("appearance", "Appearance"),
+    ("tiling", "Window Tiling"),
     ("screen-capture", "Screen Capture"),
     ("remote-desktop", "Remote Desktop"),
     ("printing", "Printing"),

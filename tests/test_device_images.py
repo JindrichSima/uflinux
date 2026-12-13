@@ -174,7 +174,7 @@ class DeviceRootfsTests(unittest.TestCase):
         for required in ("uflinux-desktop-meta", "uflinux-device", "alpine-base", "zstd",
                          "e2fsprogs-extra", "cloud-utils-growpart", "linux-uflinux-virt-x86_64=7.3.6-r14",
                          "linux-uflinux-virt-x86_64-modules=7.3.6-r14",
-                         "musl-locales", "labwc-lang", "uflinux-webbrowser", "vulkan-loader"):
+                         "musl-locales", "uflinux-webbrowser", "vulkan-loader"):
             self.assertIn(required, packages)
         # The kernel package depends on its modules package by exact version, so
         # an image that installed only the kernel would be unresolvable.

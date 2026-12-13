@@ -187,7 +187,7 @@ def device_packages(device, arch):
                 f"{kernel}-modules={version}"] + list(device["packages"])
     # The same desktop the live ISO installs, minus the live-only pieces.
     packages += ["musl-locales", "musl-locales-lang", "glib-lang", "gtk4.0-lang",
-                 "labwc-lang", "vulkan-loader", "xfsprogs"]
+                 "vulkan-loader", "xfsprogs"]
     # An XFS root is grown online, after the first boot, by uflinux-device, and
     # Alpine ships xfs_growfs in xfsprogs-extra rather than in the xfsprogs that
     # carries mkfs.xfs. Without it the service reports the growth as failed and
@@ -504,9 +504,11 @@ APPS_TRUSTED_KEYS = ((APPS_TRUSTED_KEY, APPS_BUNDLED_KEY),
                       PROJECT / ("aports/uflinux/" + BROWSER_KEY)))
 MUSL_BOLT_ARCHES = {"x86_64", "aarch64", "riscv64"}
 CLANG_APORT_BOLT_ARCHES = {"x86_64", "aarch64"}
-CLANG_APORTS = {"connman", "gpu-screen-recorder"}
+# Pila's rustc profiles share the LLVM toolchain and replay archive with the C ports.
+CLANG_APORTS = {"connman", "gpu-screen-recorder", "pila"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
 PACKAGE_NAMES = {
+    "pila": {"pila", "pila-dbg", "pila-doc"},
     "musl": {"musl", "musl-dev", "musl-dbg", "musl-utils", "musl-libintl"},
     "connman": {"connman", "connman-dbg", "connman-dev", "connman-doc", "connman-openrc",
                 "connman-vpn", "connman-vpn-openrc"},
@@ -1176,8 +1178,10 @@ class Builder:
         if "uflinux" in selected:
             artwork = download(LOCK["sources"]["gnome-backgrounds"], self.cache / "downloads")
             shutil.copy2(artwork, self.root / "var/cache/distfiles/gnome-backgrounds-3.38.0.tar.xz")
-            theme = download(LOCK["sources"]["labwc-themes"], self.cache / "downloads")
-            shutil.copy2(theme, self.root / "var/cache/distfiles/labwc-themes-6a2e3634.tar.gz")
+        if "pila" in selected or getattr(self.args, "settings_pgo", False):
+            for key, suffix in (("pila", ".tar.gz"), ("pila-vendor", "-vendor.tar.xz")):
+                archive = download(LOCK["sources"][key], self.cache / "downloads")
+                shutil.copy2(archive, self.root / "var/cache/distfiles" / ("pila-" + LOCK["pila"]["version"] + suffix))
         if "simp1e-cursors" in selected:
             # The recipe has two archives, so the generic naming rule above does
             # not apply and both distfiles names are written out literally.
@@ -1210,11 +1214,15 @@ class Builder:
             (source / "uflinux-settings" / f"uflinux-settings-{settings_version}.tar").write_bytes(settings_source)
             (self.cache / "downloads" / (settings_digest + ".tar")).write_bytes(settings_source)
         env = {"CARGO_HOME": "/cache/cargo", "CARGO_TARGET_DIR": "/cache/target",
+               "REPODEST": "/home/builder/packages",
                # Emulated architectures pay a large per-CRU cost under QEMU, so the
                # fan-out is configured per architecture rather than globally.
                "CARGO_BUILD_JOBS": os.environ.get(
                    "CARGO_BUILD_JOBS", str(ARCHES[self.args.arch]["jobs"]))}
         if getattr(self.args, "settings_pgo", False):
+            # Shards build independently, before the distribution repository exists.
+            self.build_origin("pila", dict(env, UFLINUX_PILA_BOOTSTRAP="1"))
+            self.chroot("sh", "-ec", "apk add /home/builder/packages/aports/*/pila-[0-9]*.apk")
             env["UFLINUX_SETTINGS_PGO"] = "1"
             profiles = "/cache/target/settings-training"
             profile_dir = self.cache / self.args.arch / "target/settings-training"
@@ -1434,7 +1442,7 @@ class Builder:
                 promote_apk(path, self.cache / self.args.arch / "image-apk")
         # A development key may change while APK control hashes stay the same.
         # Always fetch custom packages from the freshly signed local repository.
-        local_prefixes = ("uflinux-", "connman-", "gpu-screen-recorder-",
+        local_prefixes = ("pila-", "uflinux-", "connman-", "gpu-screen-recorder-",
                           "simp1e-cursors-")
         for path in (self.cache / self.args.arch / "image-apk").glob("*.apk"):
             if path.name.startswith(local_prefixes) or (
@@ -1784,7 +1792,7 @@ class Builder:
 
     def verify_installed(self):
         (self.out / "checks" / self.args.arch / "verified.json").unlink(missing_ok=True)
-        self.tools("pax-utils", "file", "dbus", "shadow", "wayland-utils", "wlrctl", "wlr-randr", "grim", "procps", "pulseaudio-utils", "libnotify", "py3-gobject3", "py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils")
+        self.tools("pax-utils", "file", "dbus", "shadow", "wayland-utils", "wlr-randr", "grim", "procps", "pulseaudio-utils", "libnotify", "py3-gobject3", "py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils")
         self.put(TRUSTED_KEY, (self.out / "repository" / (SIGNING_KEY + ".pub")).read_text())
         repo = self.root / "repo" / self.args.arch
         if repo.exists():
@@ -1835,8 +1843,8 @@ class Builder:
             raise RuntimeError(f"/{sysctl} differs from the packaged UFLinux defaults")
         defaults = {
             sysctl: "\n# UFLinux upgrade preservation check\n",
-            "etc/xdg/labwc/rc.xml": "\n<!-- UFLinux upgrade preservation check -->\n",
-            "etc/xdg/xdg-desktop-portal/labwc-portals.conf": "\n# UFLinux upgrade preservation check\n",
+            "etc/xdg/pila/uflinux.toml": "\n# UFLinux upgrade preservation check\n",
+            "etc/xdg/xdg-desktop-portal/pila-portals.conf": "\n# UFLinux upgrade preservation check\n",
         }
         original_defaults = {name: (self.root / name).read_text() for name in defaults}
         try:
@@ -1993,14 +2001,14 @@ def main(argv=None):
     parser.add_argument("--release", action="store_true")
     parser.add_argument("--settings-pgo", action="store_true", help="Build the native Settings shard with PGO and BOLT")
     parser.add_argument("--settings-pgo-profiles", type=Path, help="Replay archived Settings training profiles")
-    parser.add_argument("--clang-aport-profiles", type=Path, help="Replay archived ConnMan and GPU Screen Recorder profiles")
+    parser.add_argument("--clang-aport-profiles", type=Path, help="Replay archived Pila, ConnMan and GPU Screen Recorder profiles")
     musl_profiles = parser.add_mutually_exclusive_group()
     musl_profiles.add_argument("--musl-bolt-profiles", type=Path, help="Replay an archived musl BOLT profile")
     musl_profiles.add_argument("--refresh-musl-bolt-profile", action="store_true", help="Record a fresh musl BOLT profile")
     args = parser.parse_args(argv)
     if args.clang_aport_profiles and (
             args.stage not in {"packages", "all"} or args.package not in CLANG_APORTS | {None}):
-        parser.error("--clang-aport-profiles requires a ConnMan or GPU Screen Recorder package build")
+        parser.error("--clang-aport-profiles requires a Pila, ConnMan or GPU Screen Recorder package build")
     if (args.musl_bolt_profiles or args.refresh_musl_bolt_profile) and (
             args.stage not in {"packages", "all"} or args.package not in {None, "musl"}
             or args.arch not in MUSL_BOLT_ARCHES):

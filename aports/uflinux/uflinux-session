@@ -1,13 +1,12 @@
 #!/bin/sh
 set -eu
-export XDG_CURRENT_DESKTOP=labwc XDG_SESSION_DESKTOP=labwc XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=pila XDG_SESSION_DESKTOP=pila XDG_SESSION_TYPE=wayland
 export LIBSEAT_BACKEND=logind
 if [ -r /etc/uflinux-locale ]; then
 	IFS= read -r LANG < /etc/uflinux-locale || :
 fi
 export LANG=${LANG:-C.UTF-8}
-# busybox ash reads $ENV for interactive non-login shells; labwc also exports
-# this through /etc/xdg/labwc/environment for anything started later.
+# BusyBox ash reads $ENV for interactive non-login shells.
 export ENV=/etc/profile.d/30-uflinux-prompt.sh
 # Respect existing XDG paths and initialize standard places before any UI caches them.
 xdg-user-dirs-update || :

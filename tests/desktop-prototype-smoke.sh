@@ -1,5 +1,5 @@
 #!/bin/sh
-# Exercise the unfinished desktop in an isolated headless labwc session.
+# Exercise the unfinished desktop in an isolated headless pila session.
 set -eu
 if [ "${UFLINUX_TEST_BUS:-}" != 1 ]; then
     exec dbus-run-session -- env UFLINUX_TEST_BUS=1 sh "$0"
@@ -13,24 +13,14 @@ mkdir -p "$XDG_RUNTIME_DIR/config"
 if [ "${UFLINUX_TEST_FILES_INTEGRATION:-0}" = 1 ] || [ "${UFLINUX_TEST_FILES_FALLBACK:-0}" = 1 ]; then
     export HOME="$XDG_RUNTIME_DIR/home"
     export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences" XDG_DATA_HOME="$HOME/.local/share" XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"
-    export XDG_CURRENT_DESKTOP=labwc
+    export XDG_CURRENT_DESKTOP=pila
     mkdir -p "$HOME/Desktop" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME/applications"
 fi
 if [ "${UFLINUX_TEST_CATALOG:-0}" = 1 ]; then
     export XDG_DATA_HOME="$XDG_RUNTIME_DIR/data"
     mkdir -p "$XDG_DATA_HOME/applications"
 fi
-if [ "${UFLINUX_TEST_OUTPUT_HOTPLUG:-0}" = 1 ]; then
-    cat > "$XDG_RUNTIME_DIR/config/rc.xml" <<'EOF'
-<?xml version="1.0"?>
-<labwc_config><keyboard><default/>
-<keybind key="C-A-F10"><action name="VirtualOutputAdd" output_name="UF-TEST"/></keybind>
-<keybind key="C-A-F11"><action name="VirtualOutputRemove" output_name="UF-TEST"/></keybind>
-</keyboard></labwc_config>
-EOF
-fi
-export WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=1 WLR_RENDERER=pixman WLR_LIBINPUT_NO_DEVICES=1
-export WAYLAND_DISPLAY=wayland-0 XDG_SESSION_TYPE=wayland GSK_RENDERER=cairo G_DEBUG=fatal-criticals
+export GSK_RENDERER=cairo G_DEBUG=fatal-criticals
 if [ "${UFLINUX_TEST_FRAME_PROBE:-0}" = 1 ] || [ "${UFLINUX_TEST_RESIDENT_BENCH:-0}" = 1 ]; then export UFLINUX_SETTINGS_BENCH=1; fi
 compositor='' desktop='' watcher='' provider='' fallback=''
 cleanup() {
@@ -46,14 +36,9 @@ cleanup() {
     rm -rf "$XDG_RUNTIME_DIR"
 }
 trap cleanup EXIT HUP INT TERM
-labwc --config-dir "$XDG_RUNTIME_DIR/config" > "$XDG_RUNTIME_DIR/labwc.log" 2>&1 &
-compositor=$!
-for _ in $(seq 1 100); do
-    [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] && break
-    kill -0 "$compositor" || { cat "$XDG_RUNTIME_DIR/labwc.log"; exit 1; }
-    sleep .1
-done
-[ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]
+# shellcheck disable=SC1091
+. /usr/libexec/pila-headless.sh
+pila_headless_start
 if [ "${UFLINUX_TEST_PANEL_INTERACTION:-0}" = 1 ]; then
     # The fixture needs a pinned terminal even on a fresh desktop profile.
     export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences"
@@ -150,8 +135,7 @@ if [ "${UFLINUX_TEST_TRAY:-0}" = 1 ]; then
     python3 "$(dirname "$0")/desktop-tray-protocol.py"
 fi
 if [ "${UFLINUX_TEST_OUTPUT_HOTPLUG:-0}" = 1 ]; then
-    UFLINUX_KEYBOARD_DRIVER="$XDG_RUNTIME_DIR/ui-driver/keyboard-driver" \
-        python3 "$(dirname "$0")/desktop-output-protocol.py"
+    python3 "$(dirname "$0")/desktop-output-protocol.py"
 fi
 if [ "${UFLINUX_TEST_CATALOG:-0}" = 1 ]; then
     UFLINUX_POINTER_DRIVER="$XDG_RUNTIME_DIR/ui-driver/pointer-driver" \

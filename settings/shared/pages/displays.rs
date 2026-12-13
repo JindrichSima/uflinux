@@ -472,24 +472,16 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         }
     });
     let hdr = gtk::CheckButton::new();
-    hdr.set_active(app.state.borrow().displays.hdr_requested);
+    hdr.set_sensitive(false);
     let global = group_box("");
     global.append(&row("High dynamic range", &hdr));
-    global.append(&description(
-        "Use HDR on all supported displays. Requires a Vulkan hardware renderer.",
-    ));
+    global.append(&description("Pila currently supports SDR output only."));
     parent.append(&global);
-    let bar = dirty.downgrade();
-    hdr.connect_toggled(move |_| {
-        if let Some(bar) = bar.upgrade() {
-            bar.set_revealed(true);
-        }
-    });
     let configs = draft.clone();
     let apply = button(app, "Apply display settings", move || {
         Action::ApplyDisplays {
             outputs: configs.borrow().clone(),
-            hdr: hdr.is_active(),
+            hdr: false,
         }
     });
     apply.add_css_class("suggested-action");

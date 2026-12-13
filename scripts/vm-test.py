@@ -434,14 +434,14 @@ def splash_smoke(child, state, out):
     # compositor a moment to leave, otherwise plymouthd loses the VT and the
     # re-open below fails for a reason unrelated to the boot splash itself.
     guest(child, SPLASH_HANDOFF + "rc-service greetd stop; "
-                 "for n in $(seq 1 15); do pgrep -x cage >/dev/null || pgrep -x labwc >/dev/null || break; sleep 1; done; "
+                 "for n in $(seq 1 15); do pgrep -x cage >/dev/null || pgrep -x pila >/dev/null || break; sleep 1; done; "
                  "chvt 1 || :")
     # Every probe is individually tolerated: guest() runs the script under sh -e, so a
     # single unsupported path would abort the trace before the daemon log is printed.
     diagnostics = ("cat /proc/cmdline || :; ls -l /dev/dri /dev/fb[0-9] 2>&1 || :; "
                    "grep -w drm /proc/devices || :; cat /sys/class/vtconsole/vtcon*/name 2>&1 || :; "
                    "loginctl list-sessions 2>&1 || :; pgrep -l -x plymouthd || :; pgrep -l -x cage || :; "
-                   "pgrep -l -x labwc || :; dmesg | tail -40 || :; ls -l /run/uflinux-splash || :; "
+                   "pgrep -l -x pila || :; dmesg | tail -40 || :; ls -l /run/uflinux-splash || :; "
                    "plymouth --ping || :; echo uflinux-splash-daemon-log:; "
                    "cat /run/uflinux-splash/daemon.log 2>&1 || :")
     restart = "/usr/libexec/uflinux-bootsplash start; test -f /run/uflinux-splash/started; plymouth --ping"
@@ -532,11 +532,11 @@ def main():
             guest(child, "test -e /run/uflinux-live; test $(id -un) = root; ! rc-service sshd status")
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             guest(child, f"apk info -e musl={musl} musl-utils={musl}")
-            guest(child, "apk info -e uflinux uflinux-desktop labwc")
+            guest(child, "apk info -e uflinux uflinux-desktop pila")
             guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES; apk info -e linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k')
             guest(child, "test -x /usr/bin/uflinux-desktop")
             guest(child, "apk info -e connman iwd busybox-openrc uflinux-settings uflinux-settings-daemon uflinux-settings-system; connmanctl state; connmanctl services; ! pgrep -x ntpd; ! pgrep -x NetworkManager; ! pgrep -x chronyd; ! pgrep -x openntpd; ! pgrep -x wpa_supplicant")
-            guest(child, "for n in $(seq 1 30); do pgrep -x labwc >/dev/null && pgrep -f '[u]flinux-desktop --daemon' >/dev/null && break; sleep 1; done; if ! pgrep -x labwc || ! pgrep -f '[u]flinux-desktop --daemon'; then "
+            guest(child, "for n in $(seq 1 30); do pgrep -x pila >/dev/null && pgrep -f '[u]flinux-desktop --daemon' >/dev/null && break; sleep 1; done; if ! pgrep -x pila || ! pgrep -f '[u]flinux-desktop --daemon'; then "
                          "rc-status; cat /var/log/messages; "
                          "find /var/log -type f \\( -name '*greet*' -o -path '*/regreet/*' \\) "
                          "-exec tail -80 {} ';'; dmesg | tail -100; exit 1; fi")
@@ -617,7 +617,7 @@ def main():
                 guest(child, "grep -qw splash /proc/cmdline; ! grep -qw loglevel=7 /proc/cmdline",
                       admin=False)
                 guest(child, f"apk info -e musl={musl} musl-utils={musl}", admin=False)
-                guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e uflinux uflinux-desktop labwc linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k", admin=False)
+                guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e uflinux uflinux-desktop pila linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k", admin=False)
                 # Authenticate doas normally before invoking the root-only test harness.
                 guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES', admin=False)
                 child.sendline("doas true")
@@ -659,14 +659,14 @@ def main():
                 request("screendump", {"filename":str(out / "start-menu.ppm")})
                 request("send-key", {"keys":[{"type":"qcode","data":"meta_l"}],"hold-time":100})
             time.sleep(1)
-            # Launch from labwc so the agent belongs to the actual graphical session.
+            # Launch from pila so the agent belongs to the actual graphical session.
             with qmp(state) as request:
                 request("send-key", {"keys":[{"type":"qcode","data":"meta_l"},{"type":"qcode","data":"i"}]})
             time.sleep(2)
             transfer(child, ROOT / "tests/settings-auth-vm.py", "/run/uflinux-settings-auth.py")
             guest(child,"python3 /run/uflinux-settings-auth.py start-cancel")
             # The modal prompt maps asynchronously after polkit activates the
-            # lazily registered agent, and labwc only routes Alt+F4 to the
+            # lazily registered agent, and pila only routes Alt+F4 to the
             # focused window. Re-send the key until the agent records the
             # cancellation instead of racing the prompt's first frame.
             for _ in range(30):

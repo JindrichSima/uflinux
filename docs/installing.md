@@ -169,8 +169,8 @@ Review `.apk-new` files after upgrades if you have edited system defaults.
 The shell prompt is one of those defaults: `/etc/profile.d/30-uflinux-prompt.sh`
 sets it for every account, and a personal `~/.profile` or `~/.ashrc` overrides it.
 
-Use `~/.config/labwc/` for personal compositor overrides. Defaults live in
-`/etc/xdg`. Labwc merges the files, with personal keybindings taking precedence.
+Put personal compositor settings in `~/.config/pila/config.toml`. They override
+`/etc/xdg/pila/uflinux.toml` and the [imported settings](pila.md).
 The taskbar has separate Network, Sound and Power menus. The Power icon shows
 battery status where available and a bolt on desktops.
 
