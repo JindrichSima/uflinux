@@ -1,5 +1,9 @@
 //! Classic Bluetooth transports and model-specific codecs. Wire-format
 //! sources and model limits are listed in docs/bluetooth.md.
+mod apple;
+mod bose;
+mod buds;
+mod nothing;
 mod sony;
 use super::*;
 use std::os::unix::process::CommandExt;
@@ -187,7 +191,11 @@ fn connect(r: &Request) -> Result<File> {
         }
     }
     let timeout = libc::timeval {
-        tv_sec: 1,
+        tv_sec: if r.profile == "samsung" && r.id == "fit" {
+            4
+        } else {
+            1
+        },
         tv_usec: 200000,
     };
     let security = [2u8, 0];
@@ -354,6 +362,144 @@ fn idx(options: &[&str], v: &str) -> Result<u8> {
         .map(|i| i as u8)
         .ok_or_else(|| "Unsupported value".into())
 }
+// Samsung message 97 has several incompatible layouts. Only use the later
+// fields when the model UUID and the reported values agree with that layout.
+fn samsung_parts(model: Option<u16>, p: &[u8]) -> Vec<Control> {
+    let flags = if matches!(model, Some(355..=356 | 359..=361)) {
+        p.get(43).copied()
+    } else {
+        None
+    };
+    let mut parts = vec![];
+    for (id, label, n, mask, present) in [
+        ("left", "Left", p[2], 16, p[6] >> 4 != 0),
+        ("right", "Right", p[3], 4, p[6] & 15 != 0),
+        ("case", "Case", p[7], 1, true),
+    ] {
+        let charging = flags.map(|b| b & mask != 0);
+        if n > 100 || !present && charging != Some(true) {
+            continue;
+        }
+        let mut part = level(label, id, n);
+        part.style = Some(settings_core::ControlStyle {
+            kind: "battery".into(),
+            charging,
+            ..Default::default()
+        });
+        parts.push(part);
+    }
+    parts
+}
+
+struct BudsSetting {
+    control: Control,
+    offset: usize,
+    command: u8,
+}
+fn buds_settings(model: Option<u16>, p: &[u8]) -> Vec<BudsSetting> {
+    if !matches!(model, Some(355..=356 | 359..=361)) {
+        return vec![];
+    }
+    let mut list = vec![];
+    let mut add =
+        |id: &str, label: &str, offset: usize, command: u8, labels: &[&str], group: &str| {
+            let Some(value) = p.get(offset).and_then(|n| labels.get(*n as usize)) else {
+                return;
+            };
+            let mut c = control(id, label, value, labels);
+            c.quick = id == "eq" || id == "ambient_level" || id == "conversation";
+            c.style = Some(settings_core::ControlStyle {
+                kind: if id == "ambient_level" {
+                    "slider"
+                } else if labels.len() == 2 {
+                    "switch"
+                } else {
+                    "choice"
+                }
+                .into(),
+                group: group.into(),
+                order: list.len() as i16 + 1,
+                ..Default::default()
+            });
+            list.push(BudsSetting {
+                control: c,
+                offset,
+                command,
+            });
+        };
+    let toggle = &["Off", "On"];
+    add(
+        "eq",
+        "Equalizer",
+        9,
+        134,
+        &[
+            "Balanced",
+            "Bass boost",
+            "Smooth",
+            "Dynamic",
+            "Clear",
+            "Treble boost",
+            "Custom",
+        ],
+        "Sound",
+    );
+    add(
+        "one_bud",
+        "Noise control with one earbud",
+        28,
+        111,
+        toggle,
+        "Sound",
+    );
+    if matches!(model, Some(359..=361)) {
+        add(
+            "ambient_level",
+            "Ambient level",
+            23,
+            132,
+            &["0", "1", "2", "3", "4"],
+            "Sound",
+        );
+        add("conversation", "Voice detect", 26, 122, toggle, "Sound");
+        add(
+            "conversation_delay",
+            "Resume after",
+            27,
+            123,
+            &["5 s", "10 s", "15 s"],
+            "Sound",
+        );
+        add("auto_pause", "Pause when removed", 46, 108, toggle, "Sound");
+        add("siren", "Siren detection", 52, 222, toggle, "Sound");
+    }
+    add(
+        "sidetone",
+        "Ambient sound during calls",
+        33,
+        139,
+        toggle,
+        "Calls",
+    );
+    add(
+        "seamless",
+        "Seamless connection",
+        19,
+        175,
+        toggle,
+        "General",
+    );
+    add(
+        "reminder",
+        "Neck stretch reminder",
+        38,
+        201,
+        toggle,
+        "General",
+    );
+    list
+}
+
 fn level(label: &str, id: &str, value: u8) -> Control {
     info(id, label, format!("{}%", value & 127))
 }
@@ -384,7 +530,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
     let mut ack = Vec::new();
     let set = r.op == "set";
     let profile = r.profile.as_str();
-    let mode = if set && r.id == "noise" {
+    let mode = if set && r.id == "noise" && !matches!(profile, "apple" | "nothing") {
         idx(&ANC, &r.value)?
     } else {
         0
@@ -426,35 +572,37 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
                     _ => Failure::InvalidStatus,
                 })?;
             let p = &status[1..];
-            controls.extend([level("Left", "left", p[2]), level("Right", "right", p[3])]);
+            controls = samsung_parts(r.model_id, p);
+            let mut settings = buds_settings(r.model_id, p);
+            let handled = buds::extend(&mut f, r, p, &mut controls)?;
+            if set && r.id != "noise" && !handled {
+                let Some(setting) = settings
+                    .iter_mut()
+                    .find(|setting| setting.control.id == r.id)
+                else {
+                    return Err("Unsupported command".into());
+                };
+                let n = setting
+                    .control
+                    .choices
+                    .iter()
+                    .position(|v| v == &r.value)
+                    .ok_or("Unsupported value")? as u8;
+                let command = setting.command;
+                f.write_all(&samsung_frame(&[command, n]))?;
+                samsung_read(&mut f, |msg| {
+                    msg == [66, command, n]
+                        || (msg.first() == Some(&97) && msg.get(1 + setting.offset) == Some(&n))
+                })
+                .map_err(|_| Failure::Unconfirmed)?;
+                setting.control.value = r.value.clone();
+            }
+            controls.extend(settings.into_iter().map(|s| s.control));
             current = (p[12] != 3).then_some(p[12]); // Adaptive on recent models
             write = samsung(mode);
             ack = vec![66, 120, mode];
         }
-        "nothing" => {
-            f.write_all(&nothing(hex("5560011ec001000303")))?;
-            let p = recv(&mut f, &[0x1e, 0x40], 7)?;
-            current = match p[6] {
-                5 => Some(0),
-                1..=4 => Some(1),
-                7 => Some(2),
-                _ => None,
-            };
-            write = nothing(vec![
-                85,
-                96,
-                1,
-                15,
-                240,
-                3,
-                0,
-                4,
-                1,
-                [5, 1, 7][mode as usize],
-                0,
-            ]);
-            ack = vec![15, 112];
-        }
+        "nothing" => return nothing::controls(f, r),
         "q30" | "motion" => {
             let motion = profile == "motion";
             f.write_all(&hex(if motion {
@@ -482,23 +630,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
                 ack = hex("09ff0000010681");
             }
         }
-        "apple" => {
-            for packet in [
-                "00000400010002000000000000000000",
-                "040004004d00d700000000000000",
-                "040004000f00ffffffff",
-            ] {
-                f.write_all(&hex(packet))?;
-            }
-            let p = recv(&mut f, &hex("0400040009000d"), 11)?;
-            current = match p[7] {
-                1..=3 => Some(p[7] - 1),
-                4 => None, // Adaptive is not offered by every generation.
-                _ => return Err(Failure::IncompatibleResponse.into()),
-            };
-            write = vec![4, 0, 4, 0, 9, 0, 13, mode + 1, 0, 0, 0];
-            ack = write.clone();
-        }
+        "apple" => return apple::controls(f, r),
         "sony" => return sony::controls(f, r),
         "soundpeats" | "earfun" => {
             let cmd = if profile == "soundpeats" { 16 } else { 20 };
@@ -520,33 +652,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             write.push([0, 1, 3][mode as usize]);
             ack = hex("005e0001");
         }
-        "bose" | "soundlink" => {
-            f.write_all(&hex("00010100"))?;
-            recv(&mut f, &[0, 1, 3], 4)?;
-            if profile == "bose" {
-                choices = &["Quiet", "Aware"];
-                id = "listening";
-                label = "Listening mode";
-                f.write_all(&hex("1f030100"))?;
-                current = Some(recv(&mut f, &[31, 3, 3], 5)?[4]);
-                if set {
-                    write = vec![31, 3, 5, 2, idx(choices, &r.value)?, 0];
-                    ack = vec![31, 3, 6];
-                }
-            } else {
-                choices = &["Never", "5 min", "20 min", "1 hour"];
-                id = "standby";
-                label = "Standby timer";
-                f.write_all(&hex("01040100"))?;
-                let n = recv(&mut f, &[1, 4, 3], 5)?[4];
-                let times = [0, 5, 20, 60];
-                current = times.iter().position(|t| *t == n).map(|i| i as u8);
-                if set {
-                    write = vec![1, 4, 2, 1, times[idx(choices, &r.value)? as usize]];
-                    ack = vec![1, 4, 3];
-                }
-            }
-        }
+        "bose" | "soundlink" => return bose::controls(f, r),
         "jabra" => {
             f.write_all(&hex("04092a4713be01"))?;
             let p = recv(&mut f, &[19, 190, 1], 4)?;
@@ -680,7 +786,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
     {
         return Err(Failure::IncompatibleResponse.into());
     }
-    if set {
+    if set && !(profile == "samsung" && r.id != "noise") {
         if r.id != id || write.is_empty() || ack.is_empty() {
             return Err("Unsupported command".into());
         }
@@ -825,6 +931,36 @@ mod tests {
         assert_eq!(calls, 1);
     }
     #[test]
+    fn buds_widgets_require_model_and_valid_fields() {
+        let mut p = [0u8; 60];
+        p[2] = 65;
+        p[3] = 72;
+        p[6] = 0x10;
+        p[7] = 255;
+        p[43] = 16;
+        let parts = samsung_parts(Some(355), &p);
+        assert_eq!(parts.len(), 1);
+        assert_eq!(parts[0].style.as_ref().unwrap().charging, Some(true));
+        assert!(buds_settings(None, &p).is_empty());
+        assert!(buds_settings(Some(355), &p[..9]).is_empty());
+        assert!(
+            !buds_settings(Some(355), &p)
+                .iter()
+                .any(|s| s.command == 122)
+        );
+        assert!(
+            buds_settings(Some(359), &p)
+                .iter()
+                .any(|s| s.command == 122)
+        );
+        p[9] = 255;
+        assert!(
+            !buds_settings(Some(359), &p)
+                .iter()
+                .any(|s| s.command == 134)
+        );
+    }
+    #[test]
     fn samsung_recorded_status() {
         // GalaxyBudsClient Buds2 extended status with a length flag set.
         let packet = hex(
@@ -851,6 +987,43 @@ mod tests {
         assert!(samsung_read(&mut &packet[..16], |_| true).is_err());
     }
     #[test]
+    fn buds4_equalizer_requires_matching_confirmation() {
+        use std::{os::fd::OwnedFd, os::unix::net::UnixStream};
+        for returned in [1, 3] {
+            let (client, mut peer) = UnixStream::pair().unwrap();
+            let server = std::thread::spawn(move || {
+                let mut status = vec![0; 61];
+                status[0] = 97;
+                peer.write_all(&samsung_frame(&status)).unwrap();
+                let mut command = [0; 8];
+                peer.read_exact(&mut command).unwrap();
+                assert_eq!(command.as_slice(), samsung_frame(&[134, 3]));
+                peer.write_all(&samsung_frame(&[66, 134, returned]))
+                    .unwrap();
+            });
+            let r = Request {
+                profile: "samsung".into(),
+                op: "set".into(),
+                id: "eq".into(),
+                value: "Dynamic".into(),
+                model_id: Some(355),
+                ..Default::default()
+            };
+            let result = protocol(&r, File::from(OwnedFd::from(client)));
+            server.join().unwrap();
+            if returned == 3 {
+                assert!(
+                    result
+                        .unwrap()
+                        .iter()
+                        .any(|c| c.id == "eq" && c.value == "Dynamic")
+                );
+            } else {
+                assert!(result.is_err());
+            }
+        }
+    }
+    #[test]
     fn noise_control_round_trip() {
         use std::os::fd::OwnedFd;
         use std::os::unix::net::UnixStream;
@@ -858,6 +1031,8 @@ mod tests {
         let server = std::thread::spawn(move || {
             let mut status = vec![97, 1, 1, 86, 92];
             status.resize(17, 0);
+            status[7] = 0x11; // Both earbuds are worn.
+            status[8] = 255; // Case unavailable.
             peer.write_all(&samsung_frame(&status)).unwrap();
             let mut command = [0; 8];
             peer.read_exact(&mut command).unwrap();

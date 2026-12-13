@@ -19,6 +19,8 @@ struct Request {
     #[serde(default)]
     legacy_buds: Option<bool>,
     #[serde(default)]
+    model_id: Option<u16>,
+    #[serde(default)]
     remember: bool,
     #[serde(default)]
     source: String,
@@ -33,6 +35,7 @@ fn control(id: &str, label: &str, value: &str, options: &[&str]) -> Control {
         label: label.into(),
         value: value.into(),
         quick: !options.is_empty(),
+        style: None,
         choices: options.iter().map(|s| s.to_string()).collect(),
     }
 }
@@ -50,7 +53,12 @@ fn main() -> Result<()> {
 }
 fn execute() -> Result<()> {
     let request: Request = serde_json::from_reader(std::io::stdin().take(16384))?;
-    if request.v != 1 || !matches!(request.op.as_str(), "set" | "probe" | "notify" | "unlock") {
+    if request.v != 1
+        || !matches!(
+            request.op.as_str(),
+            "set" | "probe" | "notify" | "unlock" | "activity"
+        )
+    {
         return Err("Unknown request".into());
     }
     settings_core::validate::bluetooth_device(&request.device)?;

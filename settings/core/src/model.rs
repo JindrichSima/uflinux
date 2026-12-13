@@ -91,6 +91,8 @@ pub struct BluetoothControl {
     pub choices: Vec<String>,
     #[serde(default)]
     pub quick: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub style: Option<crate::ControlStyle>,
 }
 #[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct BluetoothPrompt {
@@ -178,6 +180,8 @@ impl std::error::Error for BluetoothControlError {}
 #[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct BluetoothDevice {
+    pub preferences: crate::DevicePreferences,
+    pub object_push: bool,
     pub busy: bool,
     pub module_error: bool,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -252,6 +256,10 @@ pub struct AudioDevice {
 }
 #[derive(Clone, Default, Serialize, Deserialize)]
 pub struct AudioStream {
+    #[serde(default)]
+    pub application: String,
+    #[serde(default)]
+    pub endpoint: u32,
     pub index: u32,
     pub name: String,
     pub input: bool,
@@ -1287,7 +1295,10 @@ pub enum Action {
     BluetoothReply { id: u64, answer: Option<String> },
     BluetoothRename { device: String, alias: String },
     BluetoothRefresh { device: String },
+    BluetoothActivity { device: String },
     BluetoothUnlock { device: String, key: String, remember: bool },
+    BluetoothPreferences { device: String, preferences: crate::DevicePreferences },
+    BluetoothPreset { device: String, name: String },
     BluetoothAlerts { device: String, alerts: WatchAlerts },
     BluetoothControl { device: String, id: String, value: String },
     BluetoothReceive { enabled: bool },

@@ -6,19 +6,61 @@ Bluetooth starts off on fresh installations. The switch changes a machine-wide
 preference, so turning it off also disconnects other users' devices. Have a
 wired input device available before switching off a Bluetooth keyboard or mouse.
 
-**Add Device** starts a 30-second scan. Select **Pair**, check any code on both
-devices and confirm. Use the gear beside a saved device to rename, trust or
-forget it. Connecting a supported device adds its controls to the card. The
-taskbar includes quick controls such as noise cancellation. **Refresh** reads
-the device again after a change made on the hardware. A device can still pair
-and play audio even if it has no module, another app owns its vendor channel,
-or the firmware uses a different protocol.
+Select the device name to open its controls. In the taskbar, **Back** or
+**Escape** returns to the fixed-height list and **More Settings** opens that
+device in a scrollable Settings dialog. The separate button at the end of
+each row pairs, connects or disconnects. **Add Device** starts a 30-second scan.
+Check any pairing code on both devices and confirm. Nearby devices disappear
+after the scan unless paired or connected. Only Settings can **Show unnamed
+devices**. A Bluetooth address used as the name counts as unnamed.
 
-* **Sound** uses PipeWire and WirePlumber. Choose **Use for Sound** on an
-  available Bluetooth output. Use Sound settings for profiles and microphones.
-* **Power** includes connected devices reporting a battery level. The desktop
-  reports a connected device crossing down to 15%. Separate earbud and case
-  readings appear in the device card when the module reports them.
+**Manage Device** provides rename, trust and forget actions. **Refresh**
+reads the device again after a change made on the hardware. Playback and
+pairing remain independent of module support.
+
+* The detail view shows volume, mute and **Set Default** for matching audio
+  inputs and outputs. Sound settings also provide profile selection.
+* The list, device view and Power settings use component levels where available
+  and fall back to the BlueZ battery. Charging indicators require an explicit
+  report. The low battery notification defaults to a downward crossing of 15%.
+* In **Preferences**, mark favorites, set the alert percentage (zero disables
+  it), and select or reorder taskbar controls. Favorites move to the front of
+  their connection group. The reconnect option makes one attempt when the
+  adapter session starts. Disconnecting manually does not trigger a retry.
+* Enter a name under **Save current controls** to capture the current settings.
+  Reusing a name updates a preset. Apply it in either detail view or select it
+  under **Apply on connection**. Each write requires a supported value and
+  runs in sequence. A failed write stops the sequence. Earlier changes remain.
+* Optional connection actions set the power profile, output or volume.
+  Audio actions wait up to 15 seconds for a matching audio event. Pause on
+  disconnect asks running MPRIS players to pause. Rules cannot run commands.
+* To link an application, start playback and open **Preferences → Playback
+  applications**. Choose **Route here** to move its playback to this device,
+  or link a saved preset on an audio or input device. For example, save a
+  mouse DPI preset, open a game's audio stream and link that game to the
+  preset. Matching uses the stream's application ID, with its process binary
+  or application name as fallbacks. Each stream moves once, so a later
+  manual move sticks. The first matching connected output in the device
+  list wins. If several applications match different presets, the stream
+  with the highest index wins. When the last one closes, the connection
+  preset returns if configured. Recording streams are excluded.
+* **Activity** reads available measurements once on opening and on refresh.
+  PineTime and compatible Huami watches supply steps. Standard Bluetooth
+  Heart Rate and Running Speed and Cadence services may also supply pulse,
+  speed and cadence. A missing measurement stays unavailable. The helper
+  releases its notification subscriptions after each request. Readings are
+  returned directly to the requester and omitted from the shared snapshot.
+* Step history, sensor history and folder synchronization are independent
+  and initially off. Step history keeps the last count for up to 30 dates.
+  Sensor history keeps up to 96 timestamped samples. Disabling either removes
+  its local history. Forgetting the device removes both.
+* **Sync readings** writes the latest sample to a per-device JSON file in
+  a folder you choose. This is a one-way export on each reading. You can
+  choose a folder managed by your own sync client. The file contains a Unix
+  timestamp, readings and units. It is created with mode 0600. Check the
+  folder's sharing settings before enabling this option. Turning it off
+  stops future exports and leaves existing copies intact.
+* For devices advertising Object Push, **Send Files** opens a local file picker.
 * In Files, select up to 64 local regular files and choose **Send via Bluetooth**.
   Select a paired recipient supporting Object Push. For incoming files, choose
   **Receive Files**. Only paired senders can request a transfer for the next
@@ -69,23 +111,26 @@ connection just to run a module.
 
 | Profiles and example devices | Features to test |
 | --- | --- |
-| Samsung Galaxy Buds2 Pro, Buds4 and Buds4 Pro, AirPods Pro, Sony WH-1000XM5, Soundcore Q30 | Noise mode, plus component levels on Galaxy Buds |
-| Bose QuietComfort Ultra | Quiet and Aware |
-| Pixel Buds Pro, Nothing Ear, CMF Buds Pro 2, Jabra Elite 7 Active, SoundPEATS H3, EarFun Air Pro 4, 1MORE EVO, Baseus Bowie MH1 | Noise mode |
+| Samsung Galaxy Buds2 Pro, Sony WH-1000XM5, Soundcore Q30 | Noise mode and component levels where reported |
+| Buds4 and Buds4 Pro | Noise mode, earbud and case charge. A matching model UUID enables EQ, single-bud noise control, ambient sound during calls, seamless connection and reminder settings. Also supports gesture switches, voice boost, volume normalization and 360 audio. Pro adds ambient level, voice detection and delay, auto pause, siren detection and ear tip fit when reported |
+| AirPods Pro | Adaptive mode and reduction level when advertised, component batteries, microphone, press and hold timing, ear detection, single-bud noise control, volume swipe, personalized volume and conversation awareness |
+| Bose QuietComfort Ultra | Quiet and Aware, voice prompts, multipoint and immersive audio where reported |
+| Nothing Ear, Ear (2), CMF Buds Pro 2 and Buds 2 Plus | Noise modes, including adaptive for recognized product IDs, low latency, dual connection and CMF spatial audio where reported |
+| Pixel Buds Pro, Jabra Elite 7 Active, SoundPEATS H3, EarFun Air Pro 4, 1MORE EVO, Baseus Bowie MH1 | Noise mode |
 | Sennheiser Momentum 4, Skullcandy Crusher ANC 2, Bowers & Wilkins Pi5 S2 | ANC on and off |
 | JBL Live Buds 3, Dell EB525 | Current noise filter |
 | Huawei FreeBuds Pro 2, Honor Magic Earbuds, OnePlus Buds 4, OPPO Enco X2, QCY N70, Moondrop Space Travel 2 | Component or earbud battery |
 | Cambridge Audio Melomania Touch, Fairphone Fairbuds | Sound through and firmware on Melomania, EQ presets on Fairbuds |
-| Bose SoundLink Color II, Soundcore Motion+, JBL Flip 7 and Charge 5 | Bose standby timer, Motion+ EQ, JBL battery |
-| Logitech MX Master, MX Anywhere, MX Ergo, MX Vertical, Signature M650, G604 | HID++ pointer resolution on feature 0x2201, input capabilities |
+| Bose SoundLink Color II, Soundcore Motion+, JBL Flip 7 and Charge 5 | Bose standby timer, voice prompts and charge, Motion+ EQ, JBL battery |
+| Logitech MX Master, MX Anywhere, MX Ergo, MX Vertical, Signature M650, G604 | HID++ DPI, SmartShift and secondary button remapping on supported devices |
 | Logitech MX Keys, Apple Magic Keyboard, Magic Mouse, Magic Trackpad, ZMK Corne | Input diagnostics including media keys, scrolling and multitouch when exposed |
-| DualSense, DualSense Edge, DualShock 3 and 4, Xbox One S, Series and Elite 2, Nintendo Joy-Con, Switch Pro, Wii Remote and Balance Board | Axis samples, input capabilities, 300 ms vibration test when supported |
+| DualSense, DualSense Edge, DualShock 3 and 4, Xbox One S, Series and Elite 2, Nintendo Joy-Con, Switch Pro, Wii Remote and Balance Board | Axis samples, joydev centering and face buttons, 300 ms vibration test. DualSense and Edge also have light bar and trigger resistance actions |
 | 8BitDo Pro 2, GameSir T4 Pro, GuliKit KingKong 2 Pro, Steam Controller, Luna, Stadia, SHIELD | Same controller functions through the kernel input driver |
 | Amazfit Bip, GTR, GTS, Cor, Band 5, Mi Band 3, Zepp E | Legacy watch authorization and current step count when available |
-| PineTime running InfiniTime | Steps and watch alerts |
+| PineTime running InfiniTime | Steps, standard sensors and watch alerts |
 | Pebble Time, Casio GB-5600B, Fossil Hybrid HR, Withings ScanWatch | Pebble firmware, Casio clock sync, Fossil pairing status, ScanWatch battery |
-| Sony SmartBand 2, Polar H10 | Stamina mode, dual connection respectively |
-| Garmin Forerunner 55, Huawei Band 6, Honor Band 5, Redmi Watch 3 | Connection protocol diagnostics and readable Device Information only. Proprietary activity sync and encrypted message forwarding are unavailable. |
+| Sony SmartBand 2, Polar H10 | Stamina mode and dual connection respectively, plus heart rate where exposed |
+| Garmin Forerunner 55, Huawei Band 6, Honor Band 5, Redmi Watch 3 | Connection diagnostics, readable Device Information and standard sensors when exposed. Proprietary activity sync and encrypted message forwarding are unavailable. |
 
 Input features depend on the kernel driver, current seat permissions and
 Bluetooth address association. No global access to input or hidraw devices
@@ -101,14 +146,15 @@ Each row applies to the listed UFLinux profile IDs.
 
 | Profiles | Verification beyond name matching |
 | --- | --- |
-| `samsung` | Physical Buds4 status and ANC round trip, recorded Buds2 packet, simulated fragmented messages |
-| `sony`, `apple` | Simulated Sony MDR v2 negotiation, noise change and readback, complete and truncated AirPods status replies |
-| `pinetime` | Private BlueZ bus with delayed services, step count and notification support |
+| `samsung` | Physical Buds4 status and ANC round trip, recorded Buds2 packet, simulated fragmented messages, model and placement checks, gesture encoding, EQ and paired-field acknowledgements |
+| `sony`, `apple` | Simulated Sony MDR v2 negotiation, noise change and readback, complete and truncated AirPods status replies, AirPods battery and adaptive-mode vectors |
+| `pinetime` | Private BlueZ bus with delayed services, step count, heart-rate notification, opt-in history, folder export and deletion checks |
 | `fairbuds`, `charge`, `huami` | Preset, battery and authentication test vectors |
-| `pixel`, `nothing` | Outgoing frame test vectors and shared serial discovery tests |
-| `bose`, `q30`, `jbl`, `huawei`, `hey`, `sennheiser`, `jabra`, `soundpeats`, `earfun`, `1more`, `skull`, `baseus`, `cambridge`, `moondrop`, `dell`, `soundlink`, `motion`, `pebble` | Shared serial discovery tests only |
+| `pixel`, `nothing` | Outgoing frames and serial discovery, simulated CMF product and low-latency readback |
+| `soundlink` | Simulated voice prompt change preserving the language, timer and battery |
+| `bose`, `q30`, `jbl`, `huawei`, `hey`, `sennheiser`, `jabra`, `soundpeats`, `earfun`, `1more`, `skull`, `baseus`, `cambridge`, `moondrop`, `dell`, `motion`, `pebble` | Shared serial discovery tests only |
 | `qcy`, `garmin`, `band`, `casio`, `fossil`, `withings`, `swr12`, `polar`, `bw` | Shared GATT service and duplicate characteristic tests only |
-| `logitech`, `magic`, `zmk`, `playstation`, `xbox`, `nintendo`, `gamepad` | Shared input capabilities and bounded readiness retry tests only |
+| `logitech`, `magic`, `zmk`, `playstation`, `xbox`, `nintendo`, `gamepad` | Input capability and retry tests, SmartShift readback, controller report flags and CRC, joydev calibration bounds and button order |
 
 The Sony helper uses the [MDR v2 protocol](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/sony/PROTOCOL.md).
 It checks the protocol version and supported functions before requesting noise
@@ -213,11 +259,25 @@ Unknown error output and standard error stay out of the snapshot.
 ```json
 [
   {"id":"noise","label":"Noise control","value":"ANC","choices":["Off","ANC","Ambient"],"quick":true},
-  {"id":"left","label":"Left","value":"84%"}
+  {"id":"left","label":"Left","value":"84%","style":{"kind":"battery","charging":true}},
+  {"id":"level","label":"Ambient level","value":"2","choices":["0","1","2","3"],"style":{"kind":"slider","group":"Sound","order":1}}
 ]
 ```
 
-* Omit choices for a read-only value. A single choice is a button. Two or three short choices use linked buttons.
+The [shared control types](../settings/core/src/bluetooth.rs) define the
+optional `style` object. The desktop and Settings render the same data with
+[shared widgets](../settings/shared/pages/bluetooth.rs).
+
+* Use `group` for the section title and `order` for placement. Keep controls
+  in one section adjacent. The taskbar uses `quick` by default. Users may
+  choose other interactive controls.
+* For `kind: "battery"`, return an integer percentage with the percent sign
+  and no choices. Use IDs `left`, `right` and `case` for the corresponding
+  artwork. Omit missing components and unknown `charging` flags.
+* Use `kind: "slider"` for ordered choices. Values sent back are always from
+  that list. Optional `unit` follows the displayed value. For a read-only
+  axis sample, use `kind: "meter"` with `range: [minimum, maximum, step]`.
+* A confirmed Off/On pair uses a switch. Omit choices for a read-only value. A single choice is a button. Two or three short choices use linked buttons.
   Longer lists use a drop-down. Only mark compact controls as quick.
 * A write has the same addressing fields, `"op":"set"`, `"id":"noise"` and
   `"value":"Ambient"`. The runner accepts only choices last returned by this
@@ -230,6 +290,10 @@ Unknown error output and standard error stay out of the snapshot.
   characters. Replies are limited to 32 KiB and operations to eight seconds.
   Only one operation runs per device. A disconnect cancels the helper and
   invalidates late replies. Avoid persistent children, polling and scans.
+* Use `kind: "action"` for a menu of write-only operations. Return an empty
+  current value and validate each command. Actions stay out of presets.
+  The built-in activity reader reserves `activity` and `sensors` for presence
+  hints. Never include personal readings in a probe, set or notify reply.
 * Reserve `auth` for the built-in Huami handler. A paired watch can advertise
   `alerts` to opt into the notification UI. A user-approved `notify` operation
   supplies text in `value`. Return `[]` after delivery. Never log the payload.
@@ -239,6 +303,33 @@ Unknown error output and standard error stay out of the snapshot.
   subscription, write and readback. The [audio codecs](../settings/daemon/src/bin/devices/audio.rs)
   include a socket-pair test for an ANC command. Add positive and malformed
   response vectors for new protocols.
+
+## Hardware limits
+
+* Buds4 and Buds4 Pro require a matching model UUID for extended writes.
+  Gesture changes preserve the other reported bits. **Find earbuds** is
+  available only when both earbuds report idle outside the ear. The helper
+  requests a short ring and sends stop. It never uses the override for
+  ringing while worn. **Ear tip fit** requires the Pro model and both
+  earbuds worn. The two results come from the earbuds. Spatial settings
+  change device flags. UFLinux does not render head-tracked audio itself.
+* Product IDs and verified status fields gate the additional Nothing and CMF
+  controls. The helper verifies an updated value after writes. Unsupported
+  options stay hidden. Bose controls also depend on replies to individual
+  capability queries.
+* SmartShift uses HID++ 0x2110 or 0x2111. Button editing uses 0x1B04
+  and limits choices to the middle, back and forward buttons in compatible
+  remapping groups. It never diverts keyboard events.
+* Under **Linux joystick applications**, release the sticks before pressing
+  **Center**. The helper rejects large offsets and adds a small dead zone.
+  **Reset** uses the kernel-reported axis limits and flat region. These
+  controls affect the matching joydev node for the current connection.
+  Games using evdev or direct HID may bypass it. The South and East buttons
+  can also be swapped. DualSense lighting and trigger feedback are write-only
+  actions. **Release** turns resistance off. Games can override these settings.
+* Device nodes must already be accessible to the logged-in user. No new
+  privileged service, global device permission or persistent input hook is
+  installed.
 
 ## Verification
 
@@ -267,6 +358,12 @@ controller and outcome without keys, personal data or addresses.
 The Bluetooth clients use [BlueZ GATT](https://github.com/bluez/bluez/blob/master/doc/org.bluez.GattCharacteristic.rst),
 [OBEX](https://github.com/bluez/bluez/blob/master/doc/org.bluez.obex.Agent.rst)
 and the [Linux input interface](https://docs.kernel.org/input/ff.html).
+Input report references include [SmartShift](https://github.com/PixlOne/logiops/blob/master/src/logid/backend/hidpp20/features/SmartShift.cpp),
+[Solaar HID++ mappings](https://github.com/pwr-Solaar/Solaar/blob/master/lib/logitech_receiver/hidpp20.py),
+[Linux joydev](https://github.com/torvalds/linux/blob/master/drivers/input/joydev.c)
+and [dualsensectl](https://github.com/nowrep/dualsensectl/blob/main/main.c).
+Sensor parsers use the GATT [heart rate](https://github.com/oesmith/gatt-xml/blob/master/org.bluetooth.characteristic.heart_rate_measurement.xml)
+and [running speed and cadence](https://github.com/oesmith/gatt-xml/blob/master/org.bluetooth.characteristic.rsc_measurement.xml) layouts.
 Audio packet layouts and test vectors draw on [PairFree](https://github.com/Omega-Destroyer/PairFree),
 [OpenSCQ30](https://github.com/Oppzippy/OpenSCQ30) and
 [JBLControl](https://github.com/ffrafat/JBLControl). Watch and accessory

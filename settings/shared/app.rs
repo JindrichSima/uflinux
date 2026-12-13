@@ -43,6 +43,7 @@ pub struct App {
     first_frame: Cell<bool>,
     loaded: Cell<bool>,
     bluetooth_send: RefCell<Option<Vec<String>>>,
+    bluetooth_device: RefCell<Option<String>>,
     desktop_mode: bool,
     desktop_quicks: RefCell<std::collections::HashMap<String, DesktopQuick>>,
     desktop_monitor: RefCell<Option<(gtk::gdk::Monitor, glib::SignalHandlerId)>>,
@@ -130,6 +131,7 @@ pub fn run() {
             first_frame: Cell::new(true),
             loaded: Cell::new(false),
             bluetooth_send: RefCell::new(None),
+            bluetooth_device: Default::default(),
             desktop_mode: false,
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
             desktop_monitor: RefCell::new(None),
@@ -178,6 +180,8 @@ pub fn run() {
             } else {
                 app.bluetooth_send.replace(Some(args[2..].to_vec()));
             }
+        } else if let Some(path) = value("--bluetooth-device") {
+            app.open_bluetooth_device(&path);
         } else if args.iter().any(|s| s == "--quick-settings") || value("--panel").is_some() {
             let panel = value("--panel").unwrap_or_else(|| "network".into());
             if !["network", "bluetooth", "sound", "power"].contains(&panel.as_str()) {
@@ -271,6 +275,7 @@ impl App {
             first_frame: Cell::new(true),
             loaded: Cell::new(false),
             bluetooth_send: RefCell::new(None),
+            bluetooth_device: Default::default(),
             desktop_mode: true,
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
             desktop_monitor: RefCell::new(None),
@@ -438,6 +443,9 @@ impl App {
                 pages::bluetooth::send(self, files);
             }
         }
+        if let Some(path) = self.bluetooth_device.take() {
+            pages::bluetooth::show_detail(self, &path);
+        }
         for bindings in [&self.full_bindings, &self.quick_bindings] {
             let mut previous = std::mem::take(&mut *bindings.borrow_mut());
             previous.retain(|callback| callback(state));
@@ -584,20 +592,35 @@ impl App {
             }
         });
     }
+    fn launch_settings(self: &Rc<Self>, args: [&str; 2]) {
+        self.hide_quick();
+        match std::process::Command::new("uflinux-settings").args(args).spawn() {
+            Ok(mut child) => {
+                std::thread::spawn(move || {
+                    let _ = child.wait();
+                });
+            }
+            Err(error) => self.error(&format!("Could not open Settings: {error}")),
+        }
+    }
+    pub fn open_bluetooth_device(self: &Rc<Self>, path: &str) {
+        if validate::bluetooth_device(path).is_err() {
+            return;
+        }
+        if self.desktop_mode {
+            self.launch_settings(["--bluetooth-device", path]);
+            return;
+        }
+        self.open_page("bluetooth");
+        if self.loaded.get() {
+            pages::bluetooth::show_detail(self, path);
+        } else {
+            self.bluetooth_device.replace(Some(path.into()));
+        }
+    }
     pub fn open_page(self: &Rc<Self>, page: &str) {
         if self.desktop_mode {
-            self.hide_quick();
-            match std::process::Command::new("uflinux-settings")
-                .args(["--page", page])
-                .spawn()
-            {
-                Ok(mut child) => {
-                    std::thread::spawn(move || {
-                        let _ = child.wait();
-                    });
-                }
-                Err(error) => self.error(&format!("Could not open Settings: {error}")),
-            }
+            self.launch_settings(["--page", page]);
             return;
         }
         let quick = self.quick.borrow_mut().take();

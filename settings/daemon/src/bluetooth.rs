@@ -3,6 +3,7 @@
 mod agent;
 mod modules;
 mod obex;
+mod preferences;
 use glib::variant::{ObjectPath, ToVariant};
 use settings_core::{
     bus::{self, Properties},
@@ -73,6 +74,7 @@ pub struct Client {
     scan_epoch: Cell<u64>,
     agent: agent::Agent,
     modules: modules::Modules,
+    prefs: preferences::Preferences,
     obex: obex::Obex,
     emit: Rc<dyn Fn(Bluetooth)>,
 }
@@ -96,6 +98,7 @@ impl Client {
             scan_epoch: Default::default(),
             agent: Default::default(),
             modules: Default::default(),
+            prefs: Default::default(),
             obex: Default::default(),
         });
         let weak = Rc::downgrade(&this);
@@ -330,6 +333,14 @@ impl Client {
                 connected,
                 paired,
                 name: bus::text(d, "Name"),
+                object_push: paired
+                    && d.get("UUIDs")
+                        .and_then(|v| v.get::<Vec<String>>())
+                        .is_some_and(|ids| {
+                            ids.iter().any(|id| {
+                                id.eq_ignore_ascii_case("00001105-0000-1000-8000-00805f9b34fb")
+                            })
+                        }),
                 alias: bus::text(d, "Alias"),
                 icon: bus::text(d, "Icon"),
                 address: bus::text(d, "Address"),
@@ -347,10 +358,13 @@ impl Client {
                 ..Default::default()
             });
         }
+        self.prefs.fill(self, &mut list);
         list.sort_by_cached_key(|d| {
             (
                 !d.connected,
                 !d.paired,
+                !d.preferences.favorite,
+                d.display_name().is_none(),
                 d.alias.to_lowercase(),
                 d.path.clone(),
             )
@@ -368,16 +382,28 @@ impl Client {
         v.powered = !adapters.is_empty();
         v.discovering = !self.scans.borrow().is_empty();
         for d in &list {
+            let threshold = d.preferences.threshold.unwrap_or(15);
             if d.connected
-                && d.battery.is_some_and(|b| b <= 15)
-                && v.devices.iter().any(|old| {
-                    old.path == d.path && old.connected && old.battery.is_some_and(|b| b > 15)
-                })
+                && threshold > 0
+                && let Some(old) = v.devices.iter().find(|o| o.path == d.path && o.connected)
             {
-                self.notice(
-                    "Low Bluetooth battery",
-                    &format!("{} · {}%", d.alias, d.battery.unwrap()),
-                );
+                let previous = old.batteries();
+                if let Some(part) = d.batteries().into_iter().find(|b| {
+                    b.percent <= threshold
+                        && previous
+                            .iter()
+                            .any(|p| p.id == b.id && p.percent > threshold)
+                }) {
+                    self.notice(
+                        "Low Bluetooth battery",
+                        &format!(
+                            "{} · {} {}%",
+                            d.display_name().unwrap_or("Bluetooth device"),
+                            part.label,
+                            part.percent
+                        ),
+                    );
+                }
             }
         }
         v.devices = list;
@@ -476,6 +502,8 @@ impl Client {
             | Action::BluetoothRename { device, .. }
             | Action::BluetoothRefresh { device }
             | Action::BluetoothUnlock { device, .. }
+            | Action::BluetoothPreferences { device, .. }
+            | Action::BluetoothPreset { device, .. }
             | Action::BluetoothAlerts { device, .. }
             | Action::BluetoothControl { device, .. }
             | Action::BluetoothTrust { device, .. } => {
@@ -509,6 +537,7 @@ impl Client {
                         self.call(parent, ADAPTER, "RemoveDevice", Some(&(p,).to_variant()))
                             .await?;
                         self.modules.forget(&dev);
+                        self.prefs.forget(&dev)?;
                     }
                     Action::BluetoothConnect { .. } => {
                         self.call(device, DEVICE, "Connect", None).await?
@@ -530,6 +559,19 @@ impl Client {
                     Action::BluetoothRefresh { .. } => self.modules.probe(self, &dev)?,
                     Action::BluetoothUnlock { key, remember, .. } => {
                         self.modules.unlock(self, &dev, key, *remember)?
+                    }
+                    Action::BluetoothPreferences { preferences, .. } => {
+                        modules::mac(&dev.address)?;
+                        self.prefs.save(&dev, preferences)?;
+                        if dev.preferences.sensor_history && !preferences.sensor_history {
+                            let _ = fs::remove_file(modules::sensor_history(&dev));
+                        }
+                        if dev.preferences.step_history && !preferences.step_history {
+                            let _ = fs::remove_file(modules::history(&dev));
+                        }
+                    }
+                    Action::BluetoothPreset { name, .. } => {
+                        self.modules.preset(self, &dev, name)?
                     }
                     Action::BluetoothAlerts { alerts, .. } => self.modules.alerts(&dev, alerts)?,
                     Action::BluetoothControl { id, value, .. } => {

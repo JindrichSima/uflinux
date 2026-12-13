@@ -11,7 +11,7 @@ use std::{
     time::Duration,
 };
 const AUTH: &str = "00000009-0000-3512-2118-0009af100700";
-const STEPS: &str = "00000007-0000-3512-2118-0009af100700";
+pub(super) const STEPS: &str = "00000007-0000-3512-2118-0009af100700";
 
 // OpenSSL 3 is part of the Alpine base system. One AES block, no padding.
 #[link(name = "libcrypto.so.3", kind = "dylib", modifiers = "+verbatim")]
@@ -179,15 +179,10 @@ pub(super) fn controls(g: &Gatt, r: &Request, out: &mut Vec<Control>) -> Result<
             }
         }
     }
-    if let Some(data) = g.read(STEPS)
-        && data.len() == 13
-    {
-        out.push(info(
-            "steps",
-            "Steps today",
-            u16::from_le_bytes([data[1], data[2]]),
-        ));
-    } else if g.writable(AUTH) {
+    if g.has(STEPS, "read") {
+        out.push(info("activity", "Steps today", "Available"));
+    }
+    if g.writable(AUTH) && r.op != "unlock" {
         out.push(info("auth", "Watch key", "Unlock"));
     }
     Ok(())

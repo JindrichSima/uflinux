@@ -1,3 +1,4 @@
+mod bluetooth_rules;
 use crate::{audio, bluetooth, capture, devices, display, network, nvidia, printing, rdp, vpn};
 use futures_util::future::join3;
 use gio::prelude::*;
@@ -37,6 +38,7 @@ struct App {
     bluetooth: RefCell<Option<Rc<bluetooth::Client>>>,
     vpn: RefCell<Option<Rc<vpn::Client>>>,
     audio: RefCell<Option<Rc<audio::Client>>>,
+    rules: bluetooth_rules::Rules,
     audio_retry: Cell<bool>,
     display: RefCell<Option<display::Client>>,
     pending: RefCell<Option<Pending>>,
@@ -126,6 +128,7 @@ impl Session {
             bluetooth: RefCell::new(None),
             vpn: RefCell::new(None),
             audio: RefCell::new(None),
+            rules: Default::default(),
             audio_retry: Cell::new(false),
             display: RefCell::new(None),
             pending: RefCell::new(pending),
@@ -272,7 +275,7 @@ impl Session {
                     Rc::new(move |bluetooth| {
                         if let Some(app) = weak.upgrade() {
                             if app.view.borrow().bluetooth == bluetooth { return; }
-                            app.view.borrow_mut().bluetooth = bluetooth;
+                            app.bluetooth_changed(bluetooth);
                             app.publish();
                         }
                     }),
@@ -866,6 +869,7 @@ impl App {
             if let Some(app) = weak.upgrade() {
                 let unavailable = !audio.available;
                 app.view.borrow_mut().audio = audio;
+                app.apply_audio_rules();
                 app.publish();
                 if unavailable {
                     app.retry_audio();
@@ -1089,6 +1093,10 @@ impl App {
                 let found=found.ok_or("Hidden network not found. Verify its name, signal and radio state, then scan again.")?;
                 network.execute(&Action::Connect { service: found }).await?;
             }
+            Action::BluetoothActivity { device } => {
+                let bluetooth = self.bluetooth.borrow().clone().ok_or("Bluetooth is unavailable")?;
+                return bluetooth.activity(device).await;
+            }
             Action::BluetoothPower { .. }
             | Action::BluetoothScan {}
             | Action::BluetoothStopScan {}
@@ -1097,6 +1105,8 @@ impl App {
             | Action::BluetoothCancelPair {}
             | Action::BluetoothRefresh { .. }
             | Action::BluetoothUnlock { .. }
+            | Action::BluetoothPreferences { .. }
+            | Action::BluetoothPreset { .. }
             | Action::BluetoothAlerts { .. }
             | Action::BluetoothControl { .. }
             | Action::BluetoothSend { .. }

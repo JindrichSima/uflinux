@@ -38,6 +38,7 @@ connected = False
 removed = False
 resolved = not WATCH
 alias = "PineTime" if WATCH else "UFLinux Test Headset"
+PULSE = DEVICE + "/service005/char006"
 STEPS = DEVICE + "/service001/char002"
 ALERT = DEVICE + "/service003/char004"
 agent = None
@@ -65,10 +66,12 @@ def managed_objects():
     if not removed:
         objects.append((DEVICE, [("org.bluez.Device1", properties()["org.bluez.Device1"])]))
     if WATCH and connected and resolved:
-        for path, uuid, flag in [(STEPS, "00030001-78fc-48fe-8e23-433b3a1942d0", "read"),
+        for path, uuid, flag in [(PULSE, "00002a37-0000-1000-8000-00805f9b34fb", "notify"),
+                                 (STEPS, "00030001-78fc-48fe-8e23-433b3a1942d0", "read"),
                                  (ALERT, "00002a46-0000-1000-8000-00805f9b34fb", "write")]:
             service = path.rsplit("/", 1)[0]
             service_uuid = ("00030000-78fc-48fe-8e23-433b3a1942d0" if path == STEPS else
+                            "0000180d-0000-1000-8000-00805f9b34fb" if path == PULSE else
                             "00001811-0000-1000-8000-00805f9b34fb")
             objects.append((service, [("org.bluez.GattService1",
                              {"UUID": GLib.Variant("s", service_uuid), "Device": GLib.Variant("o", DEVICE)})]))
@@ -93,6 +96,13 @@ def method(connection, sender, path, interface, name, args, invocation):
     global powered, discovering, paired, trusted, connected, removed, resolved
     if name == "GetManagedObjects":
         invocation.return_value(GLib.Variant("(a{oa{sa{sv}}})", (managed_objects(),)))
+    elif path == PULSE and name == "StartNotify" and connected:
+        invocation.return_value(None)
+        bus.emit_signal(None, PULSE, "org.freedesktop.DBus.Properties", "PropertiesChanged",
+                        GLib.Variant("(sa{sv}as)", ("org.bluez.GattCharacteristic1",
+                                     {"Value": GLib.Variant("ay", [6, 73])}, [])))
+    elif path == PULSE and name == "StopNotify":
+        invocation.return_value(None)
     elif name == "ReadValue" and path == STEPS and connected:
         invocation.return_value(GLib.Variant("(ay)", ([0x34, 0x12, 0, 0],)))
     elif name == "RegisterAgent":
@@ -188,8 +198,10 @@ MANAGER = """<node><interface name="org.bluez.AgentManager1">
 <method name="RegisterAgent"><arg type="o"/><arg type="s"/></method></interface></node>"""
 if WATCH:
     char_node = Gio.DBusNodeInfo.new_for_xml("""<node><interface name="org.bluez.GattCharacteristic1">
+        <method name="StartNotify"/><method name="StopNotify"/>
         <method name="ReadValue"><arg type="a{sv}" direction="in"/><arg type="ay" direction="out"/></method>
         </interface></node>""")
+    bus.register_object(PULSE, char_node.interfaces[0], method, None, None)
     bus.register_object(STEPS, char_node.interfaces[0], method, None, None)
 agent_node = Gio.DBusNodeInfo.new_for_xml(MANAGER)
 bus.register_object("/org/bluez", agent_node.interfaces[0], method, None, set_prop)

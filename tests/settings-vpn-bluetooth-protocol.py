@@ -72,7 +72,33 @@ if os.environ.get("UFLINUX_TEST_WATCH") == "1":
     assert watch['module'] == 'pinetime'
     assert not watch['module_error'] and 'module_error_reason' not in watch
     assert any(c['id'] == 'alerts' for c in watch['controls'])
-    assert any(c['id'] == 'steps' and c['value'] == '4660' for c in watch['controls'])
+    assert any(c['id'] == 'activity' for c in watch['controls'])
+    assert all(c['id'] not in ('steps', 'pulse') for c in watch['controls'])
+    assert call({'action': 'bluetooth-activity', 'device': device}) == {'steps': 4660, 'pulse': 73, 'history': {}}
+    prefs = {'favorite': True, 'threshold': 25, 'quick': [], 'step_history': True}
+    call({'action': 'bluetooth-preferences', 'device': device, 'preferences': prefs})
+    assert device_view(state())['preferences']['favorite']
+    assert list(call({'action': 'bluetooth-activity', 'device': device})['history'].values()) == [4660]
+    prefs['step_history'] = False
+    call({'action': 'bluetooth-preferences', 'device': device, 'preferences': prefs})
+    assert not call({'action': 'bluetooth-activity', 'device': device})['history']
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as folder:
+        prefs.update(sensor_history=True, sync_folder=folder)
+        call({'action': 'bluetooth-preferences', 'device': device, 'preferences': prefs})
+        reading = call({'action': 'bluetooth-activity', 'device': device})
+        assert list(reading['samples'].values()) == [{'pulse': 73}]
+        assert reading['synced'] and not reading['history']
+        export, = Path(folder).glob('uflinux-activity-*.json')
+        assert json.loads(export.read_text())['readings'] == {'steps': 4660, 'pulse': 73}
+        assert export.stat().st_mode & 0o777 == 0o600
+        prefs.update(sensor_history=False, sync_folder=None)
+        call({'action': 'bluetooth-preferences', 'device': device, 'preferences': prefs})
+        assert not list(Path(os.environ['XDG_CONFIG_HOME']).rglob("*.sensors.json"))
+        export.unlink()
+        assert 'samples' not in call({'action': 'bluetooth-activity', 'device': device})
+        assert not export.exists()
     assert not watch['alerts']['apps']
     call({'action': 'bluetooth-alerts', 'device': device, 'alerts': {'apps': ['org.example.Chat'], 'detail': 0}})
     wait(lambda s: device_view(s)['alerts']['apps'], "Watch preferences did not update")

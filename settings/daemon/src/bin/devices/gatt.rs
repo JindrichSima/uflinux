@@ -17,6 +17,9 @@ fn short(uuid: &str) -> &str {
 fn expected_service(id: &str) -> Option<&'static str> {
     Some(match id {
         "2a46" => "1811",
+        "2a37" => "180d",
+        "2a53" => "1814",
+        "00030001-78fc-48fe-8e23-433b3a1942d0" => "00030000-78fc-48fe-8e23-433b3a1942d0",
         "2a06" => "1802",
         "2a2b" => "1805",
         "2a24" | "2a26" | "2a27" | "2a28" | "2a29" => "180a",
@@ -105,7 +108,7 @@ impl Gatt {
         }
         Ok(Self { bus, chars })
     }
-    fn has(&self, id: &str, flag: &str) -> bool {
+    pub(super) fn has(&self, id: &str, flag: &str) -> bool {
         self.chars
             .get(id)
             .is_some_and(|(_, flags)| flags.iter().any(|f| f == flag))
@@ -238,9 +241,127 @@ fn alert(text: &str) -> Vec<u8> {
     }
     data
 }
+const PINE_STEPS: &str = "00030001-78fc-48fe-8e23-433b3a1942d0";
+fn supports_activity(profile: &str) -> bool {
+    matches!(
+        profile,
+        "pinetime"
+            | "huami"
+            | "band"
+            | "casio"
+            | "swr12"
+            | "withings"
+            | "garmin"
+            | "polar"
+            | "fossil"
+    )
+}
+fn heart_rate(p: &[u8]) -> Option<u16> {
+    let flags = *p.first()?;
+    if flags & 0xe0 != 0 || flags & 6 == 4 {
+        return None;
+    }
+    let wide = flags & 1 != 0;
+    let base = 2 + usize::from(wide) + 2 * usize::from(flags & 8 != 0);
+    let extra = p.len().checked_sub(base)?;
+    if (flags & 16 == 0 && extra != 0) || (flags & 16 != 0 && (extra < 2 || extra % 2 != 0)) {
+        return None;
+    }
+    let n = if wide {
+        u16::from_le_bytes([p[1], p[2]])
+    } else {
+        p[1] as u16
+    };
+    (n != 0).then_some(n)
+}
+fn running(p: &[u8]) -> Option<(u32, u8)> {
+    let flags = *p.first()?;
+    if flags & 0xf8 != 0
+        || p.len() != 4 + 2 * usize::from(flags & 1 != 0) + 4 * usize::from(flags & 2 != 0)
+    {
+        return None;
+    }
+    let speed = u16::from_le_bytes([p[1], p[2]]) as u32;
+    Some(((speed * 100 + 128) / 256, p[3]))
+}
+impl Gatt {
+    fn readable_sensor(&self, key: &str) -> bool {
+        self.has(key, "read") || self.has(key, "notify") || self.has(key, "indicate")
+    }
+    // One fresh sample per request, scoped to this characteristic. Drop the
+    // notification registration on success, malformed data or timeout.
+    fn sample(&self, key: &str) -> Option<Vec<u8>> {
+        if let Some(data) = self.read(key) {
+            return Some(data);
+        }
+        let path = &self.chars.get(key)?.0;
+        let (send, recv) = async_channel::bounded(1);
+        let _subscription = self.bus.subscribe_to_signal(
+            Some("org.bluez"),
+            Some("org.freedesktop.DBus.Properties"),
+            Some("PropertiesChanged"),
+            Some(path),
+            Some(CHAR),
+            gio::DBusSignalFlags::NONE,
+            move |s| {
+                if let Some((_, properties, _)) =
+                    s.parameters.get::<(String, Properties, Vec<String>)>()
+                    && let Some(data) = properties.get("Value").and_then(|v| v.get::<Vec<u8>>())
+                    && data.len() <= 512
+                {
+                    let _ = send.try_send(data);
+                }
+            },
+        );
+        self.call(key, "StartNotify", None).ok()?;
+        let data = glib::MainContext::default().block_on(glib::future_with_timeout(
+            std::time::Duration::from_secs(2),
+            recv.recv(),
+        ));
+        let _ = self.call(key, "StopNotify", None);
+        data.ok()?.ok()
+    }
+    fn activity(&self, profile: &str) -> Result<Vec<Control>> {
+        if !supports_activity(profile) {
+            return Err("Unsupported sensor".into());
+        }
+        let mut out = vec![];
+        let steps = match profile {
+            "pinetime" => self
+                .read(PINE_STEPS)
+                .and_then(|v| v.try_into().ok())
+                .map(u32::from_le_bytes),
+            "huami" => self
+                .read(super::huami::STEPS)
+                .filter(|v| v.len() == 13)
+                .map(|v| u16::from_le_bytes([v[1], v[2]]) as u32),
+            _ => None,
+        };
+        if let Some(n) = steps {
+            out.push(info("steps", "Steps today", n));
+        }
+        if let Some(n) = self.sample("2a37").and_then(|p| heart_rate(&p)) {
+            out.push(info("pulse", "Heart rate", n));
+        }
+        if let Some((speed, cadence)) = self.sample("2a53").and_then(|p| running(&p)) {
+            out.push(info("speed", "Speed", speed));
+            out.push(info("cadence", "Cadence", cadence));
+        }
+        if out.is_empty() {
+            return Err(Failure::InvalidStatus.into());
+        }
+        Ok(out)
+    }
+}
 pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
     let g = Gatt::open(&r.device)?;
     let mut controls = vec![];
+    if r.op == "activity" {
+        return g.activity(&r.profile);
+    }
+    if supports_activity(&r.profile) && (g.readable_sensor("2a37") || g.readable_sensor("2a53")) {
+        controls.push(info("sensors", "Live sensors", "Available"));
+    }
     if r.op == "notify" {
         g.write("2a46", &alert(&r.value))?;
         return Ok(controls);
@@ -419,11 +540,8 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
             }
         }
     }
-    if r.profile == "pinetime"
-        && let Some(p) = g.read("00030001-78fc-48fe-8e23-433b3a1942d0")
-        && let Ok(count) = p.try_into()
-    {
-        controls.push(info("steps", "Steps today", u32::from_le_bytes(count)));
+    if r.profile == "pinetime" && g.has(PINE_STEPS, "read") {
+        controls.push(info("activity", "Steps today", "Available"));
     }
     if matches!(
         r.profile.as_str(),
@@ -530,6 +648,16 @@ mod tests {
         );
         add_endpoint(&mut objects, "/dev1", 4, "1802");
         assert!(characteristics(&objects, "/dev1").is_empty());
+    }
+    #[test]
+    fn measurements() {
+        assert_eq!(heart_rate(&[6, 72]), Some(72));
+        assert_eq!(heart_rate(&[4, 72]), None);
+        assert_eq!(heart_rate(&[1, 10, 1]), Some(266));
+        assert_eq!(heart_rate(&[16, 80, 1]), None);
+        assert_eq!(heart_rate(&[16, 80, 0, 4]), Some(80));
+        assert_eq!(running(&[0, 128, 1, 86]), Some((150, 86)));
+        assert_eq!(running(&[1, 128, 1, 86]), None);
     }
     #[test]
     fn replies() {

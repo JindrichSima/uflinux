@@ -1,4 +1,6 @@
 //! Shared wire types and validation. This crate deliberately has no GTK dependency.
+pub mod bluetooth;
+pub use bluetooth::*;
 pub mod boot;
 pub mod bus;
 pub mod clock;

@@ -64,7 +64,7 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box, panel: &str) {
     };
     parent.append(&title(title_text));
     match panel {
-        "bluetooth" => bluetooth::build(app,parent,Surface::Quick),
+        "bluetooth" => return bluetooth::build(app,parent,Surface::Quick),
         "sound" => {
             audio::quick(app, parent);
         }

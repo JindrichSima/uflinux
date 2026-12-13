@@ -211,6 +211,13 @@ impl Client {
                             .borrow_mut()
                             .insert((false, info.index), info.volume);
                         items.borrow_mut().push(AudioStream {
+                            application: info
+                                .proplist
+                                .get_str("application.id")
+                                .or_else(|| info.proplist.get_str("application.process.binary"))
+                                .or_else(|| info.proplist.get_str("application.name"))
+                                .unwrap_or_default(),
+                            endpoint: info.sink,
                             index: info.index,
                             name: info
                                 .proplist
@@ -242,6 +249,13 @@ impl Client {
                             .borrow_mut()
                             .insert((true, info.index), info.volume);
                         items.borrow_mut().push(AudioStream {
+                            application: info
+                                .proplist
+                                .get_str("application.id")
+                                .or_else(|| info.proplist.get_str("application.process.binary"))
+                                .or_else(|| info.proplist.get_str("application.name"))
+                                .unwrap_or_default(),
+                            endpoint: info.source,
                             index: info.index,
                             name: info
                                 .proplist
@@ -294,6 +308,14 @@ impl Client {
                 }
             }
         });
+    }
+    pub fn route_playback(&self, index: u32, sink: u32) {
+        if self.ready() {
+            self.context
+                .borrow()
+                .introspect()
+                .move_sink_input_by_index(index, sink, None);
+        }
     }
     pub async fn execute(self: &Rc<Self>, action: &Action) -> Result<()> {
         if !self.ready() {

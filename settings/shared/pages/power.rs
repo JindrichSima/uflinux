@@ -13,13 +13,28 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
         };
         let power = &s.power;
         let mut batteries = power.batteries.clone();
-        for d in s.bluetooth.devices.iter().filter(|d| d.connected && d.battery.is_some()) {
-            let name = if d.alias.is_empty() { &d.name } else { &d.alias };
-            if !batteries.iter().any(|b| b.name == *name) {
+        for d in s.bluetooth.devices.iter().filter(|d| d.connected) {
+            let Some(name) = d.display_name() else {
+                continue;
+            };
+            for part in d.batteries() {
+                let name = if part.id == "device" {
+                    name.into()
+                } else {
+                    format!("{name} · {}", part.label)
+                };
+                if batteries.iter().any(|b| b.name == name) {
+                    continue;
+                }
                 batteries.push(Battery {
-                    name: name.clone(),
-                    percent: d.battery,
-                    status: "Bluetooth".into(),
+                    name,
+                    percent: Some(part.percent),
+                    status: if part.charging == Some(true) {
+                        "Charging"
+                    } else {
+                        "Bluetooth"
+                    }
+                    .into(),
                     energy_full: None,
                 });
             }

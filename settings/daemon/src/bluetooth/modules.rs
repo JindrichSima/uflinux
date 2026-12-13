@@ -58,6 +58,8 @@ fn load() -> Vec<Profile> {
 #[derive(Default)]
 struct Active {
     identity: Identity,
+    queue: std::collections::VecDeque<(String, String)>,
+    initial: bool,
     source: String,
     error: String,
     alerts: WatchAlerts,
@@ -129,7 +131,8 @@ impl Modules {
                     && selected.is_some_and(|p| p.profile == a.profile && p.helper == a.helper)
                     && !a.controls.is_empty()
                     && (a.profile != "samsung"
-                        || a.identity.legacy_buds() == identity.legacy_buds())
+                        || (a.identity.legacy_buds() == identity.legacy_buds()
+                            && a.identity.model_id() == identity.model_id()))
                 {
                     a.identity = std::mem::take(&mut identity);
                 } else {
@@ -160,6 +163,7 @@ impl Modules {
                 .unwrap_or_default();
             d.module = p.profile.clone();
             let a = active.entry(d.path.clone()).or_default();
+            a.initial = true;
             a.identity = identity;
             a.profile = p.profile.clone();
             a.helper = p.helper.clone();
@@ -188,6 +192,8 @@ impl Modules {
     pub(super) fn forget(&self, d: &BluetoothDevice) {
         if mac(&d.address).is_ok() {
             let _ = fs::remove_file(preferences(d));
+            let _ = fs::remove_file(history(d));
+            let _ = fs::remove_file(sensor_history(d));
         }
     }
     pub(super) fn unlock(
@@ -232,6 +238,46 @@ impl Modules {
         let a = active.get_mut(&d.path).ok_or("Device disconnected")?;
         files::save_json(&preferences(d), prefs, 0o600)?;
         a.alerts = prefs.clone();
+        Ok(())
+    }
+    pub(super) fn preset(
+        &self,
+        client: &Rc<Client>,
+        d: &BluetoothDevice,
+        name: &str,
+    ) -> Result<()> {
+        if obex::locked() || !d.paired {
+            return Err("Device unavailable".into());
+        }
+        let mut active = self.active.borrow_mut();
+        let a = active.get_mut(&d.path).ok_or("Device disconnected")?;
+        if a.child.is_some() {
+            return Err("Device is busy".into());
+        }
+        let values = d.preferences.presets.get(name).ok_or("Unknown preset")?;
+        if values.iter().any(|(id, value)| {
+            !a.controls
+                .iter()
+                .any(|c| c.id == *id && c.preset_value(value))
+        }) {
+            return Err("Preset contains unavailable settings".into());
+        }
+        a.queue = values
+            .iter()
+            .filter(|(id, v)| a.controls.iter().any(|c| c.id == **id && c.value != **v))
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect();
+        if let Some((id, value)) = a.queue.pop_front() {
+            if let Err(e) = run(
+                client,
+                a,
+                d,
+                serde_json::json!({"op":"set","id":id,"value":value}),
+            ) {
+                a.queue.clear();
+                return Err(e);
+            }
+        }
         Ok(())
     }
     pub(super) fn set(
@@ -337,7 +383,7 @@ impl Client {
         });
     }
 }
-fn mac(s: &str) -> Result<&str> {
+pub(super) fn mac(s: &str) -> Result<&str> {
     if s.len() == 17
         && s.split(':').count() == 6
         && s.split(':')
@@ -359,6 +405,17 @@ fn decode(bytes: &[u8]) -> Result<Vec<BluetoothControl>> {
                 || c.label.trim().is_empty()
                 || c.label.len() > 80
                 || c.value.len() > 256
+                || c.style.as_ref().is_some_and(|s| {
+                    s.group.len() > 64
+                        || s.unit.len() > 12
+                        || s.kind.len() > 24
+                        || s.group.chars().chain(s.unit.chars()).any(char::is_control)
+                        || s.range.is_some_and(|[lo, hi, step]| {
+                            lo >= hi
+                                || step <= 0
+                                || s.kind != "meter" && hi.saturating_sub(lo) / step > 10000
+                        })
+                })
                 || c.choices.len() > 48
                 || c.choices.iter().any(|v| v.trim().is_empty())
                 || c.choices.iter().collect::<HashSet<_>>().len() != c.choices.len()
@@ -372,6 +429,18 @@ fn decode(bytes: &[u8]) -> Result<Vec<BluetoothControl>> {
     }
     Ok(controls)
 }
+fn launch(a: &mut Active) -> Result<gio::Subprocess> {
+    let exe = Path::new(LIBEXEC).join(&a.helper);
+    let child = gio::Subprocess::newv(
+        &[exe.as_os_str()],
+        gio::SubprocessFlags::STDIN_PIPE | gio::SubprocessFlags::STDOUT_PIPE,
+    )
+    .map_err(|_| "Cannot start Bluetooth module")?;
+    a.child = Some(child.clone());
+    Ok(child)
+}
+mod activity;
+pub(super) use activity::{history, sensor_history};
 fn run(
     client: &Rc<Client>,
     a: &mut Active,
@@ -383,6 +452,7 @@ fn run(
     }
     if a.helper == "devices" {
         if a.profile == "samsung" {
+            msg["model_id"] = a.identity.model_id().into();
             msg["legacy_buds"] = a.identity.legacy_buds().into();
         }
         if a.profile == "huami" {
@@ -394,13 +464,7 @@ fn run(
     msg["profile"] = a.profile.clone().into();
     msg["address"] = d.address.clone().into();
     msg["device"] = d.path.clone().into();
-    let exe = Path::new(LIBEXEC).join(&a.helper);
-    let child = gio::Subprocess::newv(
-        &[exe.as_os_str()],
-        gio::SubprocessFlags::STDIN_PIPE | gio::SubprocessFlags::STDOUT_PIPE,
-    )
-    .map_err(|_| "Cannot start Bluetooth module")?;
-    a.child = Some(child.clone());
+    let child = launch(a)?;
     let path = d.path.clone();
     let token = a.token;
     let weak = Rc::downgrade(client);
@@ -433,6 +497,45 @@ fn run(
             };
             if !a.error.is_empty() && msg["op"] != "probe" {
                 client.notice("Bluetooth", "Device did not confirm the change.");
+            }
+            let initial = std::mem::take(&mut a.initial);
+            let d = client
+                .view
+                .borrow()
+                .devices
+                .iter()
+                .find(|d| d.path == path)
+                .cloned();
+            if !a.error.is_empty() || obex::locked() {
+                a.queue.clear();
+            } else if let Some(d) = d {
+                if initial && !d.preferences.on_connect.is_empty() {
+                    drop(active);
+                    if let Err(e) = client
+                        .modules
+                        .preset(&client, &d, &d.preferences.on_connect)
+                    {
+                        client.notice("Bluetooth", &e);
+                    }
+                    client.render();
+                    return;
+                }
+                if let Some((id, value)) = a.queue.pop_front()
+                    && (!a
+                        .controls
+                        .iter()
+                        .any(|c| c.id == id && c.preset_value(&value))
+                        || run(
+                            &client,
+                            a,
+                            &d,
+                            serde_json::json!({"op":"set","id":id,"value":value}),
+                        )
+                        .is_err())
+                {
+                    a.error = "Preset partially applied".into();
+                    a.queue.clear();
+                }
             }
             drop(active);
             client.render();

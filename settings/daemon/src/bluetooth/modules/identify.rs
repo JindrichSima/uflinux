@@ -97,6 +97,9 @@ impl Identity {
     pub fn model(&self) -> String {
         model_name(&normalize(&self.name)).to_owned()
     }
+    pub fn model_id(&self) -> Option<u16> {
+        self.uuids.iter().find_map(|s| samsung_id(s))
+    }
     pub fn legacy_buds(&self) -> bool {
         match self.uuids.iter().find_map(|s| samsung_id(s)) {
             Some(id) => matches!(id, 298..=301),
