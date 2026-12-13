@@ -159,6 +159,9 @@ pub fn run() {
         app.apply_appearance();
         let connection = application.dbus_connection();
         if let Some(connection) = &connection {
+            if let Err(error) = auth::export(connection, Rc::downgrade(&app)) {
+                eprintln!("uflinux-desktop authorization: {error}");
+            }
             if let Err(error) = app.notifications.register(connection) {
                 eprintln!("uflinux-desktop notifications: {error}");
             }
@@ -194,7 +197,10 @@ pub fn run() {
                     Ok(service) => {
                         let service = Rc::new(service);
                         if let Some(shell) = shell.upgrade() {
-                            shell.notifications.settings.replace(Some(Rc::downgrade(&service)));
+                            shell
+                                .notifications
+                                .settings
+                                .replace(Some(Rc::downgrade(&service)));
                             shell.session_settings.replace(Some(service.clone()));
                         }
                         quick.local_action.replace(Some(Rc::new(move |action| {

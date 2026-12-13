@@ -35,6 +35,13 @@ to have no display output with the current mainline device tree.
   then change it with a hardware key. Both views should update from device events.
   Test monitor-specific DDC/CI, disconnect during a request and reconnect. Physical
   monitor-button brightness changes need a rescan: DDC/CI supplies no push event.
+- **Laptop hotkeys.** On a T430, press and hold speaker mute and microphone mute
+  separately. Each should toggle its own device once per press. Compare
+  `pactl get-sink-mute @DEFAULT_SINK@` and `pactl get-source-mute @DEFAULT_SOURCE@`
+  with the button LEDs. Check speaker controls while locked and confirm the mic
+  state stays the same. Test the playback and display keys. If a button has no
+  effect, use `evtest` on both the keyboard and ThinkPad hotkey input device
+  to record the reported key code and distinguish it from an audio or LED issue.
 - **Power:** switch all three TLP modes and reboot to check the selected default.
   Test charger transitions, then configure each physical power-button action on
   AC and battery. Check inhibitors, suspend and resume, networking/audio after

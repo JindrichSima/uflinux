@@ -8,31 +8,51 @@
     <font place="ActiveWindow"><name>Ubuntu Nerd Font</name><size>10</size></font>
   </theme>
   <windowSwitcher preview="yes" outlines="yes"><osd show="yes" style="thumbnail" output="focused"/></windowSwitcher>
+  <desktops number="4"/>
   <keyboard>
     <default/>
     <keybind key="Super_L" onRelease="yes"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
     <keybind key="Super_R" onRelease="yes"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
-    <keybind key="W-r"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
-    <keybind key="W-space"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
+    <keybind key="W-r" onRelease="yes"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
+    <keybind key="W-space" onRelease="yes"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
+    <keybind key="W-s" onRelease="yes"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
+    <keybind key="XF86Search" onRelease="yes"><action name="Execute" command="uflinux-desktop --start-menu"/></keybind>
     <keybind key="W-Return"><action name="Execute" command="ptyxis --new-window"/></keybind>
     <keybind key="W-e"><action name="Execute" command="uflinux-files"/></keybind>
-    <keybind key="W-l"><action name="Execute" command="/usr/libexec/uflinux-lock"/></keybind>
+    <keybind key="W-l" onRelease="yes"><action name="Execute" command="/usr/libexec/uflinux-lock"/></keybind>
+    <keybind key="XF86ScreenSaver" onRelease="yes"><action name="Execute" command="/usr/libexec/uflinux-lock"/></keybind>
     <keybind key="W-i"><action name="Execute" command="uflinux-settings"/></keybind>
+    <keybind key="W-p" onRelease="yes"><action name="Execute" command="uflinux-settings --page displays"/></keybind>
+    <keybind key="XF86Display" onRelease="yes"><action name="Execute" command="uflinux-settings --page displays"/></keybind>
+    <keybind key="XF86WLAN" onRelease="yes"><action name="Execute" command="uflinux-settings --page network"/></keybind>
     <keybind key="W-d"><action name="ToggleShowDesktop"/></keybind>
     <keybind key="A-Tab"><action name="NextWindow"/></keybind>
     <keybind key="A-F4"><action name="Close"/></keybind>
+    <keybind key="W-m" onRelease="yes"><action name="Iconify"/></keybind>
     <keybind key="W-Left"><action name="SnapToEdge" direction="left"/></keybind>
     <keybind key="W-Right"><action name="SnapToEdge" direction="right"/></keybind>
     <keybind key="W-Up"><action name="Maximize"/></keybind>
-    <keybind key="W-Down"><action name="UnMaximize"/></keybind>
+    <keybind key="W-Down"><action name="UnSnap"/></keybind>
+    <keybind key="W-S-Left" onRelease="yes"><action name="MoveToOutput" direction="left" wrap="no"/></keybind>
+    <keybind key="W-S-Right" onRelease="yes"><action name="MoveToOutput" direction="right" wrap="no"/></keybind>
+    <keybind key="W-C-Left" onRelease="yes"><action name="GoToDesktop" to="left" wrap="no"/></keybind>
+    <keybind key="W-C-Right" onRelease="yes"><action name="GoToDesktop" to="right" wrap="no"/></keybind>
+    <keybind key="W-C-S-Left" onRelease="yes"><action name="SendToDesktop" to="left" follow="yes" wrap="no"/></keybind>
+    <keybind key="W-C-S-Right" onRelease="yes"><action name="SendToDesktop" to="right" follow="yes" wrap="no"/></keybind>
     <keybind key="Print"><action name="Execute" command="uflinux-screencapture"/></keybind>
     <keybind key="S-Print"><action name="Execute" command="uflinux-screencapture --record"/></keybind>
     <keybind key="C-Print"><action name="Execute" command="uflinux-screencapture --record"/></keybind>
-    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="uflinux-settingsctl volume 5"/></keybind>
-    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="uflinux-settingsctl volume -5"/></keybind>
-    <keybind key="XF86AudioMute"><action name="Execute" command="uflinux-settingsctl mute"/></keybind>
-    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="uflinux-settingsctl brightness 5"/></keybind>
-    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="uflinux-settingsctl brightness -5"/></keybind>
+    <keybind key="XF86AudioRaiseVolume" allowWhenLocked="yes"><action name="Execute" command="uflinux-settingsctl volume 5"/></keybind>
+    <keybind key="XF86AudioLowerVolume" allowWhenLocked="yes"><action name="Execute" command="uflinux-settingsctl volume -5"/></keybind>
+    <keybind key="XF86AudioMute" onRelease="yes" allowWhenLocked="yes"><action name="Execute" command="uflinux-settingsctl mute"/></keybind>
+    <keybind key="XF86AudioMicMute" onRelease="yes"><action name="Execute" command="uflinux-settingsctl mic-mute"/></keybind>
+    <keybind key="XF86AudioPlay" onRelease="yes"><action name="Execute" command="playerctl --no-messages play-pause"/></keybind>
+    <keybind key="XF86AudioPause" onRelease="yes"><action name="Execute" command="playerctl --no-messages pause"/></keybind>
+    <keybind key="XF86AudioPrev" onRelease="yes"><action name="Execute" command="playerctl --no-messages previous"/></keybind>
+    <keybind key="XF86AudioNext" onRelease="yes"><action name="Execute" command="playerctl --no-messages next"/></keybind>
+    <keybind key="XF86AudioStop" onRelease="yes"><action name="Execute" command="playerctl --no-messages stop"/></keybind>
+    <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="uflinux-settingsctl brightness 5"/></keybind>
+    <keybind key="XF86MonBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="uflinux-settingsctl brightness -5"/></keybind>
   </keyboard>
   <mouse><default/></mouse>
 </labwc_config>

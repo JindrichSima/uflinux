@@ -897,13 +897,11 @@ impl App {
             }
         });
     }
-    async fn wait_for_audio(&self, default_output: bool) -> Result<Rc<audio::Client>> {
+    async fn wait_for_audio(&self) -> Result<Rc<audio::Client>> {
         let deadline = std::time::Instant::now() + Duration::from_secs(5);
         loop {
             let audio = self.audio.borrow().clone();
-            if let Some(audio) = audio.filter(|client| {
-                client.ready() && (!default_output || client.device(false, "").is_ok())
-            }) {
+            if let Some(audio) = audio.filter(|client| client.ready()) {
                 return Ok(audio);
             }
             if std::time::Instant::now() >= deadline {
@@ -1148,50 +1146,11 @@ impl App {
             | Action::SetBalance { .. }
             | Action::SetPort { .. }
             | Action::SetProfile { .. }
-            | Action::SetStream { .. } => {
-                let audio = self.wait_for_audio(false).await?;
+            | Action::SetStream { .. }
+            | Action::AdjustVolume { .. }
+            | Action::ToggleMute { .. } => {
+                let audio = self.wait_for_audio().await?;
                 audio.execute(&action).await?;
-            }
-            Action::AdjustVolume { delta } => {
-                if !delta.is_finite() || delta.abs() > 100. {
-                    return Err("Invalid volume adjustment".into());
-                }
-                let audio = self.wait_for_audio(true).await?;
-                let device = audio.device(false, "")?;
-                let volume = audio
-                    .view
-                    .borrow()
-                    .outputs
-                    .iter()
-                    .find(|d| d.name == device)
-                    .map(|d| d.volume)
-                    .unwrap_or(0.);
-                audio
-                    .execute(&Action::SetVolume {
-                        input: false,
-                        device,
-                        percent: (volume + delta).clamp(0., 100.),
-                    })
-                    .await?;
-            }
-            Action::ToggleMute {} => {
-                let audio = self.wait_for_audio(true).await?;
-                let device = audio.device(false, "")?;
-                let muted = !audio
-                    .view
-                    .borrow()
-                    .outputs
-                    .iter()
-                    .find(|d| d.name == device)
-                    .map(|d| d.muted)
-                    .unwrap_or(false);
-                audio
-                    .execute(&Action::SetMute {
-                        input: false,
-                        device,
-                        muted,
-                    })
-                    .await?;
             }
             Action::Brightness { id, percent } => {
                 self.brightness(id, *percent).await?;

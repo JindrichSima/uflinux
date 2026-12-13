@@ -174,6 +174,9 @@ for _attempt in $(seq 1 10); do
 	sleep 1
 done
 grep -q '50%' "$results/volume.txt"
+if [ "$(uname -m)" = x86_64 ]; then
+    python3 /project/tests/desktop-hotkeys.py > "$results/hotkeys.txt"
+fi
 if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
     gdbus call --session --dest org.freedesktop.portal.Desktop \
         --object-path /org/freedesktop/portal/desktop --timeout 45 \

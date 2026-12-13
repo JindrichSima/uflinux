@@ -93,7 +93,8 @@ fn run() -> Result<()> {
             Some("status")=> { println!("{}",bus::session("GetState",None).await?); return Ok(()); }
             Some("brightness")=>Action::AdjustBrightness{delta:number()?},
             Some("volume")=>Action::AdjustVolume{delta:number()?},
-            Some("mute")=>Action::ToggleMute {},
+            Some("mute")=>Action::ToggleMute { input: false },
+            Some("mic-mute")=>Action::ToggleMute { input: true },
             Some("network")=>Action::Networking{enabled:enabled()?},
             Some("bluetooth") => {
                 let device=|| args.get(2).cloned().ok_or("Specify a Bluetooth device path");
@@ -134,7 +135,7 @@ fn run() -> Result<()> {
                 if input.len()>MAX_REQUEST {return Err("Request too large".into());}
                 serde_json::from_str(&input).map_err(|_|"Invalid typed request".to_string())?
             }
-            _=>return Err("Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn start|request|system-request < request.json".into()),
+            _=>return Err("Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|mic-mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn start|request|system-request < request.json".into()),
         };
         if system_boot
             && let Action::System { operation } = &action

@@ -1389,7 +1389,10 @@ pub enum Action {
     AdjustVolume {
         delta: f64,
     },
-    ToggleMute {},
+    ToggleMute {
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        input: bool,
+    },
     SetAppearance {
         appearance: Appearance,
     },

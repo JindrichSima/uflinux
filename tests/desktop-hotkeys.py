@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Send real key events to labwc and observe the desktop and audio effects."""
+from contextlib import ExitStack
+import json
+import os
+from pathlib import Path
+import select
+import signal
+import subprocess
+import tempfile
+import time
+
+import gi
+import pyatspi
+gi.require_version('Gdk', '4.0')
+gi.require_version('Gtk', '4.0')
+from gi.repository import Gdk, Gio, GLib, Gtk
+
+
+def command(*args, **kwargs):
+    return subprocess.check_output(args, text=True, timeout=30, **kwargs).strip()
+
+
+def key(name, *modifiers):
+    before = [arg for mod in modifiers for arg in ('-M', mod)]
+    after = [arg for mod in reversed(modifiers) for arg in ('-m', mod)]
+    command('wtype', *before, '-k', name, *after)
+
+
+def wait(predicate, message):
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        while GLib.MainContext.default().pending():
+            GLib.MainContext.default().iteration(False)
+        if predicate():
+            return
+        time.sleep(.025)
+    raise AssertionError(message)
+
+
+def mute_state():
+    return (
+        command('pactl', 'get-sink-mute', sink).endswith('yes'),
+        command('pactl', 'get-source-mute', source).endswith('yes'),
+    )
+
+
+def audio_hotkeys(cleanup):
+    # Separate virtual devices make it possible to spot a toggle on the wrong side.
+    server_before = json.loads(command('pactl', '-f', 'json', 'info'))
+    output_module = command('pactl', 'load-module', 'module-null-sink', f'sink_name={sink}')
+    cleanup.callback(command, 'pactl', 'unload-module', output_module)
+    input_module = command('pactl', 'load-module', 'module-remap-source',
+                           f'master={sink}.monitor', f'source_name={source}')
+    cleanup.callback(command, 'pactl', 'unload-module', input_module)
+    for kind, name in (('sink', sink), ('source', source)):
+        previous = server_before.get(f'default_{kind}_name')
+        devices = command('pactl', 'list', 'short', kind + 's').splitlines()
+        if any(line.split('\t')[1] == previous for line in devices):
+            cleanup.callback(command, 'pactl', f'set-default-{kind}', previous)
+        command('pactl', f'set-default-{kind}', name)
+        wait(lambda: command('pactl', f'get-default-{kind}') == name,
+             f'Test {kind} did not become the default')
+        command('pactl', f'set-{kind}-mute', name, '0')
+
+    for symbol, muted in (
+        ('XF86AudioMute', (True, False)), ('XF86AudioMicMute', (False, True)),
+    ):
+        with subprocess.Popen(['wtype', '-P', symbol, '-s', '1200', '-p', symbol]) as held:
+            time.sleep(.9)
+            assert held.poll() is None, f'{symbol} was released before the hold check'
+            assert mute_state() == (False, False), f'{symbol} fired while held'
+            assert held.wait(timeout=5) == 0
+        wait(lambda: mute_state() == muted, f'{symbol} did not toggle its device once')
+        key(symbol)
+        wait(lambda: mute_state() == (False, False), f'{symbol} did not toggle back')
+
+    # The old request payload still targets the speaker. Overlapping requests
+    # must each read the state left behind by the previous request.
+    def overlapping(*args):
+        with ExitStack() as children:
+            processes = [children.enter_context(subprocess.Popen(
+                ['uflinux-settingsctl', *args], stdin=subprocess.PIPE)) for _ in range(2)]
+            for process in processes:
+                if args == ('request',):
+                    process.stdin.write(b'{"action":"toggle-mute"}')
+                process.stdin.close()
+            for process in processes:
+                assert process.wait(timeout=25) == 0
+
+    overlapping('request')
+    assert mute_state() == (False, False), 'Two rapid speaker toggles collapsed into one'
+    overlapping('mic-mute')
+    assert mute_state() == (False, False), 'Two rapid microphone toggles collapsed into one'
+    command('pactl', 'set-sink-volume', sink, '50%')
+    overlapping('volume', '5')
+    assert '60%' in command('pactl', 'get-sink-volume', sink), 'Rapid volume steps were lost'
+
+    read_fd, write_fd = os.pipe()
+    with os.fdopen(read_fd, 'rb', buffering=0) as ready:
+        try:
+            locker = subprocess.Popen(['swaylock', '--ready-fd', str(write_fd)],
+                                      pass_fds=(write_fd,))
+        finally:
+            os.close(write_fd)
+        try:
+            assert select.select([ready], [], [], 15)[0] and ready.read(1) == b'\n', 'Lock failed'
+            key('XF86AudioMicMute')
+            key('XF86Search')
+            key('XF86AudioMute')
+            wait(lambda: mute_state() == (True, False), 'Locked speaker mute or mic policy failed')
+            key('XF86AudioLowerVolume')
+            wait(lambda: '55%' in command('pactl', 'get-sink-volume', sink),
+                 'Speaker volume did not change under the lock')
+            assert desktop_popup() is None, 'Start opened while locked'
+            assert mute_state() == (True, False), 'Microphone toggled while locked'
+        finally:
+            if locker.poll() is None:
+                locker.send_signal(signal.SIGUSR1)
+                assert locker.wait(timeout=10) == 0
+
+
+def media_hotkeys():
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    name = 'org.mpris.MediaPlayer2.UFLinuxHotkeyTest'
+    interface = 'org.mpris.MediaPlayer2.Player'
+    keys = {'XF86AudioPlay': 'PlayPause', 'XF86AudioPause': 'Pause',
+            'XF86AudioPrev': 'Previous', 'XF86AudioNext': 'Next', 'XF86AudioStop': 'Stop'}
+    properties = ('CanControl', 'CanPlay', 'CanPause', 'CanGoNext', 'CanGoPrevious', 'CanSeek')
+    methods = ''.join(f'<method name="{method}"/>' for method in keys.values())
+    declarations = ''.join(f'<property name="{prop}" type="b" access="read"/>' for prop in properties)
+    node = Gio.DBusNodeInfo.new_for_xml(
+        f'<node><interface name="{interface}">{methods}{declarations}'
+        '<property name="PlaybackStatus" type="s" access="read"/></interface></node>'
+    )
+    received = []
+
+    def invoke(_connection, _sender, _path, _interface, method, _args, reply):
+        received.append(method)
+        reply.return_value(None)
+
+    def read_property(_connection, _sender, _path, _interface, prop):
+        return GLib.Variant('s', 'Playing') if prop == 'PlaybackStatus' else GLib.Variant('b', True)
+
+    handler = bus.register_object('/org/mpris/MediaPlayer2', node.interfaces[0], invoke,
+                                  read_property, None)
+    owner = Gio.bus_own_name_on_connection(bus, name, Gio.BusNameOwnerFlags.NONE, None, None)
+    try:
+        wait(lambda: name.removeprefix('org.mpris.MediaPlayer2.') in
+             command('playerctl', '--list-all').splitlines(), 'MPRIS fixture did not register')
+        for symbol, method in keys.items():
+            key(symbol)
+            wait(lambda: received, f'Media key {symbol} did not reach the player')
+            assert received == [method], received
+            received.clear()
+    finally:
+        Gio.bus_unown_name(owner)
+        bus.unregister_object(handler)
+
+
+def desktop_popup():
+    return json.loads(command('uflinux-desktop', '--status'))['popup']
+
+
+def search_text(expected):
+    queue = [app for app in pyatspi.Registry.getDesktop(0) if app.name == 'uflinux-desktop']
+    while queue:
+        item = queue.pop()
+        try:
+            if (item.getRoleName() in ('text', 'entry')
+                    and item.queryText().getText(0, -1) == expected
+                    and item.getState().contains(pyatspi.STATE_SHOWING)):
+                return True
+        except (GLib.Error, NotImplementedError, RuntimeError):
+            continue
+        try:
+            queue.extend(child for child in item if child)
+        except (GLib.Error, RuntimeError):
+            pass
+    return False
+
+
+def move_between_outputs(window):
+    display = Gdk.Display.get_default()
+    monitors = display.get_monitors()
+
+    def output():
+        return display.get_monitor_at_surface(window.get_surface()).get_connector()
+
+    first = output()
+    key('F10', 'ctrl', 'alt')
+    try:
+        wait(lambda: monitors.get_n_items() == 2, 'The second monitor was not added')
+        key('Right', 'logo', 'shift')
+        wait(lambda: output() == 'UF-TEST', 'Super+Shift+Right did not move the window')
+        key('Left', 'logo', 'shift')
+        wait(lambda: output() == first, 'Super+Shift+Left did not move the window back')
+    finally:
+        key('F11', 'ctrl', 'alt')
+        wait(lambda: monitors.get_n_items() == 1, 'The second monitor was not removed')
+
+
+def desktop_hotkeys():
+    primary = Gtk.Window(title='UFLinux hotkey window')
+    secondary = Gtk.Window(title='UFLinux reference window')
+    for window in (primary, secondary):
+        window.set_default_size(360, 240)
+    secondary.present()
+    wait(secondary.is_active, 'Reference window did not take focus')
+    primary.present()
+    wait(primary.is_active, 'Hotkey window did not take focus')
+    width = primary.get_width()
+    try:
+        key('Left', 'logo')
+        wait(lambda: primary.get_width() != width and primary.get_height() > 240,
+             'Super+Left did not snap the window')
+        key('Down', 'logo')
+        wait(lambda: primary.get_width() == width, 'Super+Down did not restore the snapped window')
+        key('Up', 'logo')
+        wait(primary.is_maximized, 'Super+Up did not maximize')
+        key('Down', 'logo')
+        wait(lambda: not primary.is_maximized() and primary.get_width() == width,
+             'Super+Down did not restore the maximized window')
+        move_between_outputs(primary)
+        key('Right', 'logo', 'ctrl', 'shift')
+        key('Left', 'logo', 'ctrl')
+        wait(secondary.is_active, 'Switching left did not return to the first workspace')
+        # Foreign-toplevel activation is also how the taskbar selects a window.
+        command('wlrctl', 'toplevel', 'focus', 'title:' + primary.get_title())
+        wait(primary.is_active, 'Taskbar activation did not follow the window to workspace two')
+        key('Left', 'logo', 'ctrl', 'shift')
+        key('m', 'logo')
+        wait(secondary.is_active, 'Moving the window back and minimizing it did not restore focus')
+        for symbol, modifiers in (('s', ('logo',)), ('XF86Search', ())):
+            key(symbol, *modifiers)
+            wait(lambda: desktop_popup() == 'start', f'{symbol} did not open Start')
+            command('wtype', 'hotkey-focus-test')
+            wait(lambda: search_text('hotkey-focus-test'), f'{symbol} did not focus the search field')
+            command('uflinux-desktop', '--hide')
+            wait(lambda: desktop_popup() is None, 'Start did not close')
+    finally:
+        primary.destroy()
+        secondary.destroy()
+
+
+def personal_override():
+    with tempfile.TemporaryDirectory() as runtime:
+        root = Path(runtime)
+        (root / 'system/labwc').mkdir(parents=True)
+        (root / 'personal/labwc').mkdir(parents=True)
+        (root / 'system/labwc/rc.xml').write_bytes(Path('/etc/xdg/labwc/rc.xml').read_bytes())
+        marker = root / 'override-ran'
+        (root / 'personal/labwc/rc.xml').write_text(
+            '<labwc_config><keyboard><keybind key="XF86Search">'
+            f'<action name="Execute" command="touch {marker}"/>'
+            '</keybind></keyboard></labwc_config>'
+        )
+        env = dict(os.environ, XDG_RUNTIME_DIR=runtime, XDG_CONFIG_HOME=str(root / 'personal'),
+                   XDG_CONFIG_DIRS=str(root / 'system'), WAYLAND_DISPLAY='wayland-0')
+        compositor = subprocess.Popen(['labwc', '--merge-config'], env=env)
+        try:
+            wait(lambda: (root / 'wayland-0').is_socket(), 'Override compositor did not start')
+            command('wtype', '-k', 'XF86Search', env=env)
+            wait(marker.exists, 'A personal keybind did not override the packaged keybind')
+        finally:
+            compositor.terminate()
+            compositor.wait(timeout=10)
+
+
+sink = 'uflinux_hotkey_output'
+source = 'uflinux_hotkey_input'
+with ExitStack() as cleanup:
+    audio_hotkeys(cleanup)
+media_hotkeys()
+desktop_hotkeys()
+personal_override()
+print('Audio hotkeys, lock policy, media playback, window shortcuts, Start and personal overrides passed')

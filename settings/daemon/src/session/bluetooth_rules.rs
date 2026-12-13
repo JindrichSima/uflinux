@@ -213,7 +213,7 @@ impl App {
             let weak = Rc::downgrade(self);
             glib::MainContext::default().spawn_local(async move {
                 let Some(app) = weak.upgrade() else { return };
-                let Ok(audio) = app.wait_for_audio(false).await else {
+                let Ok(audio) = app.wait_for_audio().await else {
                     return;
                 };
                 let prefs = || {

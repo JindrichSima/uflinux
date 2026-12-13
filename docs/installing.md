@@ -170,12 +170,27 @@ The shell prompt is one of those defaults: `/etc/profile.d/30-uflinux-prompt.sh`
 sets it for every account, and a personal `~/.profile` or `~/.ashrc` overrides it.
 
 Use `~/.config/labwc/` for personal compositor overrides. Defaults live in
-`/etc/xdg`. The desktop shell uses its packaged defaults when user files are absent. The Power icon
-shows battery status where available and a bolt on desktops. Super+Space opens the
-launcher; Super+Enter opens a terminal; Super+E opens files; Super+D shows the
-desktop. Super+I opens Settings; the taskbar has separate Network, Sound and Power menus.
-Print Screen opens the screenshot and recording tool, and Shift or Ctrl plus Print Screen
-starts a screen recording. Audio and brightness hotkeys use the same settings backend.
+`/etc/xdg`. Labwc merges the files, with personal keybindings taking precedence.
+The taskbar has separate Network, Sound and Power menus. The Power icon shows
+battery status where available and a bolt on desktops.
+
+- Tap either Super key or press Super+Space, Super+R, Super+S or the Search key
+  to open Start with search focused. Super+Enter opens a terminal, Super+E opens
+  Files, Super+I opens Settings and Super+L locks the session.
+- Super+Left or Right snaps a window to half the screen. Super+Up maximizes it,
+  Super+Down restores it and Super+M minimizes it. Super+Shift+Left or Right moves
+  it to an adjacent monitor. Alt+Tab and Alt+Shift+Tab cycle through windows.
+- Super+Ctrl+Left or Right switches between four workspaces. Add Shift to take
+  the focused window with you. Selecting an open window on the taskbar brings
+  you to its workspace. Super+D shows the desktop.
+- The display key or Super+P opens Displays. The WLAN key opens Network Settings.
+  The screen-lock key locks the session. These hardware shortcuts depend on the
+  Linux key events the keyboard reports.
+- Speaker mute, volume and display brightness work while locked. The microphone
+  mute key toggles the default input while unlocked. Playback keys control a
+  running MPRIS-compatible player, such as Celluloid or a supported browser.
+- Print Screen opens the screenshot and recording tool. Shift or Ctrl plus
+  Print Screen starts a screen recording.
 
 To roll back a custom package, inspect the retained versions with `apk policy`,
 then explicitly select the matching older package and dependency versions. For

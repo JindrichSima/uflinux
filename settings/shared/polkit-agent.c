@@ -15,16 +15,25 @@ static void finish(UfAgent *agent, gboolean canceled) {
     if (agent->cancel && agent->cancel_id) g_cancellable_disconnect(agent->cancel,agent->cancel_id);
     agent->cancel_id=0;g_clear_object(&agent->cancel);g_clear_object(&agent->session);
     agent->callback(2,"","",0,agent->data);
-    if (canceled) g_task_return_new_error(task,G_IO_ERROR,G_IO_ERROR_CANCELLED,"Authentication canceled");
+    if (canceled) g_task_return_new_error(task,POLKIT_ERROR,POLKIT_ERROR_CANCELLED,"Authentication canceled");
     else g_task_return_boolean(task,TRUE);
     g_object_unref(task);g_clear_pointer(&agent->message,g_free);
 }
 static void completed(PolkitAgentSession *session, gboolean gained, UfAgent *agent) {(void)session;(void)gained;finish(agent,FALSE);}
 static void request(PolkitAgentSession *session,const gchar *prompt,gboolean echo,UfAgent *agent){(void)session;agent->callback(0,prompt,agent->message,echo,agent->data);}
 static void information(PolkitAgentSession *session,const gchar *text,UfAgent *agent){(void)session;agent->callback(1,text,agent->message,0,agent->data);}
+static void cancel_session(UfAgent *agent) {
+    if (agent->session) {
+        /* cancel() can emit completed synchronously. Finish with the explicit
+         * cancellation result before any ordinary completion can win. */
+        g_signal_handlers_disconnect_by_data(agent->session, agent);
+        polkit_agent_session_cancel(agent->session);
+    }
+    finish(agent, TRUE);
+}
 static void canceled(GCancellable *cancel,UfAgent *agent){(void)cancel;
     /* Do not disconnect a cancellable from inside its own signal handler. */
-    agent->cancel_id=0;if(agent->session)polkit_agent_session_cancel(agent->session);finish(agent,TRUE);
+    agent->cancel_id=0;cancel_session(agent);
 }
 static void begin(PolkitAgentListener *listener,const gchar *action,const gchar *message,const gchar *icon,
     PolkitDetails *details,const gchar *cookie,GList *identities,GCancellable *cancel,GAsyncReadyCallback callback,gpointer data){
@@ -54,5 +63,5 @@ void *uf_polkit_register(UfCallback callback,void *data){
     g_object_unref(subject);if(!agent->registration){g_clear_error(&error);g_object_unref(agent);return NULL;}return agent;
 }
 void uf_polkit_response(void *ptr,const char *response){UfAgent *agent=ptr;if(agent&&agent->session)polkit_agent_session_response(agent->session,response);}
-void uf_polkit_cancel(void *ptr){UfAgent *agent=ptr;if(agent&&agent->session)polkit_agent_session_cancel(agent->session);if(agent)finish(agent,TRUE);}
+void uf_polkit_cancel(void *ptr){if(ptr)cancel_session(ptr);}
 void uf_polkit_unregister(void *ptr){UfAgent *agent=ptr;if(!agent)return;uf_polkit_cancel(ptr);if(agent->registration)polkit_agent_listener_unregister(agent->registration);g_object_unref(agent);}

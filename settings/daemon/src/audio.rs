@@ -1,4 +1,5 @@
 //! Event-driven PulseAudio protocol client, connected to pipewire-pulse.
+use futures_util::lock::Mutex;
 use libpulse_binding as pulse;
 use pulse::{
     callbacks::ListResult,
@@ -11,6 +12,7 @@ use std::{
     cell::{Cell, RefCell},
     collections::HashMap,
     rc::Rc,
+    time::Duration,
 };
 
 pub struct Client {
@@ -19,6 +21,7 @@ pub struct Client {
     pub view: RefCell<Audio>,
     volumes: RefCell<HashMap<(bool, String), (ChannelVolumes, Map)>>,
     stream_volumes: RefCell<HashMap<(bool, u32), ChannelVolumes>>,
+    changes: Mutex<()>,
     scheduled: Cell<bool>,
     emit: Rc<dyn Fn(Audio)>,
 }
@@ -43,6 +46,7 @@ impl Client {
             view: RefCell::new(Audio::default()),
             volumes: RefCell::new(HashMap::new()),
             stream_volumes: RefCell::new(HashMap::new()),
+            changes: Mutex::new(()),
             scheduled: Cell::new(false),
             emit,
         });
@@ -318,6 +322,47 @@ impl Client {
         }
     }
     pub async fn execute(self: &Rc<Self>, action: &Action) -> Result<()> {
+        // Include queue time in the deadline so a stalled PipeWire request
+        // cannot make subsequent hotkey requests outlive their D-Bus callers.
+        glib::future_with_timeout(Duration::from_secs(20), async {
+            let _change = self.changes.lock().await;
+            self.execute_change(action).await
+        })
+        .await
+        .map_err(|_| "The audio server did not acknowledge this change")?
+    }
+
+    async fn default_device(&self, input: bool) -> Result<(u32, ChannelVolumes, bool)> {
+        let (send, receive) = async_channel::bounded(1);
+        let introspect = self.context.borrow().introspect();
+        if input {
+            introspect.get_source_info_by_name("@DEFAULT_SOURCE@", move |result| match result {
+                ListResult::Item(info) => {
+                    let _ = send.try_send((info.index, info.volume, info.mute));
+                }
+                ListResult::End | ListResult::Error => {
+                    send.close();
+                }
+            });
+        } else {
+            introspect.get_sink_info_by_name("@DEFAULT_SINK@", move |result| match result {
+                ListResult::Item(info) => {
+                    let _ = send.try_send((info.index, info.volume, info.mute));
+                }
+                ListResult::End | ListResult::Error => {
+                    send.close();
+                }
+            });
+        }
+        let missing = if input {
+            "No default audio input"
+        } else {
+            "No default audio output"
+        };
+        Ok(receive.recv().await.map_err(|_| missing)?)
+    }
+
+    async fn execute_change(self: &Rc<Self>, action: &Action) -> Result<()> {
         if !self.ready() {
             return Err("PipeWire audio is unavailable".into());
         }
@@ -327,6 +372,22 @@ impl Client {
         };
         let mut introspect = self.context.borrow().introspect();
         match action {
+            Action::AdjustVolume { delta } => {
+                if !delta.is_finite() || delta.abs() > 100. {
+                    return Err("Invalid volume adjustment".into());
+                }
+                let (index, mut volume, _) = self.default_device(false).await?;
+                volume.scale(value(percent(&volume) + delta));
+                introspect.set_sink_volume_by_index(index, &volume, Some(Box::new(callback)));
+            }
+            Action::ToggleMute { input } => {
+                let (index, _, muted) = self.default_device(*input).await?;
+                if *input {
+                    introspect.set_source_mute_by_index(index, !muted, Some(Box::new(callback)));
+                } else {
+                    introspect.set_sink_mute_by_index(index, !muted, Some(Box::new(callback)));
+                }
+            }
             Action::SetVolume {
                 input,
                 device,
@@ -442,27 +503,11 @@ impl Client {
             }
             _ => return Err("Not an audio operation".into()),
         }
-        // Under heavy emulation the server can silently drop an operation's
-        // completion callback. Bound the wait (and fail fast when the context
-        // dies) so every Execute gets a reply before the caller's D-Bus
-        // timeout instead of wedging on it.
-        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
-        let success = loop {
-            match receive.try_recv() {
-                Ok(success) => break Some(success),
-                Err(async_channel::TryRecvError::Closed) => break None,
-                _ => {
-                    if !self.ready() {
-                        return Err("PipeWire audio is unavailable".into());
-                    }
-                    if std::time::Instant::now() >= deadline {
-                        return Err("The audio server did not acknowledge this change".into());
-                    }
-                    glib::timeout_future(std::time::Duration::from_millis(50)).await;
-                }
-            }
-        };
-        if !success.ok_or("Audio operation canceled")? {
+        if !receive
+            .recv()
+            .await
+            .map_err(|_| "Audio operation canceled")?
+        {
             return Err("The audio server rejected this change".into());
         }
         self.schedule();

@@ -24,6 +24,7 @@ struct Event {
     echo: i32,
 }
 enum Command {
+    Ready(async_channel::Sender<bool>),
     Respond(Secret),
     Cancel,
     Stop,
@@ -77,6 +78,10 @@ impl Agent {
                                 }
                             };
                             match command {
+                                Command::Ready(reply) => {
+                                    let _ = reply.try_send(!ptr.is_null());
+                                }
+                                Command::Respond(_) | Command::Cancel if ptr.is_null() => continue,
                                 Command::Respond(text) => {
                                     if let Ok(response) = CString::new(text.0.as_str()) {
                                         unsafe {
@@ -181,7 +186,7 @@ fn handle_event(weak: &Weak<App>, event: Event) {
     app.authorization_active.set(true);
     let window = gtk::ApplicationWindow::builder()
         .application(&app.application)
-        .title("Administrator authorization")
+        .title("Authentication Required")
         .default_width(380)
         .resizable(false)
         .modal(true)
@@ -250,4 +255,39 @@ fn handle_event(weak: &Weak<App>, event: Event) {
     window.present();
     entry.grab_focus();
     DIALOG.with(|d| d.replace(Some(window.upcast())));
+}
+
+/// Readiness only. The caller still has to request its own polkit action.
+pub fn export(
+    bus: &gio::DBusConnection,
+    app: Weak<App>,
+) -> Result<gio::RegistrationId, glib::Error> {
+    let info = gio::DBusNodeInfo::for_xml(
+        r#"<node>
+        <interface name="org.uflinux.Desktop.Authorization1">
+            <method name="EnsureAuthorizationAgent"/>
+        </interface>
+    </node>"#,
+    )?;
+    bus.register_object("/org/uflinux/Desktop/Authorization", &info.interfaces()[0])
+        .method_call(move |_, _, _, _, _, _, invocation| {
+            let (reply, result) = async_channel::bounded(1);
+            if let Some(app) = app.upgrade() {
+                app.ensure_agent();
+                if let Some(agent) = app.agent.borrow().as_ref() {
+                    let _ = agent.commands.try_send(Command::Ready(reply));
+                }
+            }
+            glib::spawn_future_local(async move {
+                if result.recv().await == Ok(true) {
+                    invocation.return_value(None);
+                } else {
+                    invocation.return_dbus_error(
+                        "org.uflinux.Desktop.Authorization1.Unavailable",
+                        "The desktop could not register its polkit agent for this session.",
+                    );
+                }
+            });
+        })
+        .build()
 }
