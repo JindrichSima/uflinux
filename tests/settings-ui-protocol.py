@@ -175,8 +175,22 @@ page('power')
 unchanged_apply('Apply power button settings')
 page('network')
 def search_for(text, result):
-    command('wtype','-M','ctrl','-k','f','-m','ctrl')
-    wait(lambda:search.getState().contains(pyatspi.STATE_FOCUSED), 'Ctrl+F did not focus search')
+    # Ctrl+F is a window shortcut, so it reaches the search field only while the
+    # settings window holds the keyboard, and a test that runs for minutes can
+    # lose that to a portal dialog or a notification on the way here. The PowerPC
+    # run of one release build stopped on exactly this line with the field
+    # unfocused and nothing else to say, so the precondition is put back before
+    # every round, the shortcut is given three rounds instead of one, and the
+    # daemon state and the accessible tree are dumped when it still fails.
+    for attempt in range(3):
+        command('wlrctl','toplevel','focus','app_id:org.uflinux.Settings')
+        command('wtype','-M','ctrl','-k','f','-m','ctrl')
+        try:
+            wait(lambda:search.getState().contains(pyatspi.STATE_FOCUSED), 'focused')
+            break
+        except AssertionError:
+            if attempt == 2:
+                raise AssertionError('Ctrl+F did not focus search: '+diagnostics())
     assert search.queryEditableText().setTextContents(text)
     wait(lambda:find(result), 'Search did not return '+result)
 
