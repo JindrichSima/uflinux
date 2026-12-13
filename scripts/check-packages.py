@@ -273,18 +273,18 @@ def check_apps(arch):
             capabilities.setdefault(package, set()).update(fields.get("p", "").split())
             versions.setdefault(package, set()).add(fields["V"])
     # Mixed desktop releases can pull in the old compositor through RDS.
-    outdated = []
+    outdated = set()
     for _, name, op, wanted in CONSTRAINTS:
         if name in APPS_PACKAGES and not any(satisfies(v, op, wanted) for v in versions[name]):
-            outdated.append(f"{name}{op}{wanted}")
-    if outdated:
-        raise RuntimeError(f"{arch}: publish {', '.join(sorted(set(outdated)))} before assembling images")
+            outdated.add(name)
+    if outdated and (APPS_REQUIRED or not outdated <= ci_matrix.PREVIEW_APPS):
+        raise RuntimeError(f"{arch}: publish {', '.join(sorted(outdated))} before assembling images")
     if not any(name.partition("=")[0] == "uflinux-rds-moonlight-session"
                for name in capabilities.get("uflinux-rds-server", ())):
         raise RuntimeError(f"{arch}: publish uflinux-rds-server with the Moonlight session provider")
     if "uflinux-files-picker=1" not in capabilities.get("uflinux-files", ()):
         raise RuntimeError(f"{arch}: publish uflinux-files with Picker1 before assembling desktop images")
-    return f"{arch}: apps index provides {len(found)} packages"
+    return f"{arch}: apps index provides {len(found)} packages", sorted(outdated)
 
 
 # Both keys the image trusts have to still be published. The apps repository
@@ -301,6 +301,7 @@ def check_keys():
 
 
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    preview = {}
     keys = pool.submit(check_keys)
     futures = {arch: pool.submit(check_apps, arch) for arch in apps["arches"]}
     try:
@@ -311,11 +312,20 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         print(f"warning: {error} (the apps repository is only required for releases)")
     for arch, future in futures.items():
         try:
-            print(future.result())
+            message, outdated = future.result()
+            print(message)
+            if outdated:
+                preview[arch] = outdated
+                print(f"{arch}: building unpublished revisions from pinned apps sources: {outdated}")
         except Exception as error:
             if APPS_REQUIRED:
                 raise
             print(f"warning: {error} (the apps repository is only required for releases)")
+
+
+if output := os.environ.get("GITHUB_OUTPUT"):
+    with open(output, "a") as stream:
+        print("preview=" + json.dumps(preview), file=stream)
 
 
 # The kernel is deliberately not pinned: a build takes the newest kernel release, and

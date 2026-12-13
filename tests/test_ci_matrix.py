@@ -22,6 +22,36 @@ class MatrixTests(unittest.TestCase):
             self.assertEqual(ci.configuration(event, ref)['release'],
                              'true' if expected else 'false')
 
+    def test_only_stale_apps_for_selected_targets_are_built(self):
+        preview = {'x86_64': ['uflinux-rds', 'uflinux-files', 'uflinux-software'],
+                   'aarch64': ['uflinux-files']}
+        result = ci.configuration('push', 'refs/heads/main', preview=preview)
+        self.assertEqual(result['preview_enabled'], 'true')
+        jobs = result['preview']['include']
+        self.assertEqual({job['package'] for job in jobs}, set(preview['x86_64']))
+        self.assertEqual({job['arch'] for job in jobs}, {'x86_64'})
+        full = ci.configuration('workflow_dispatch', 'refs/heads/main', full=True, preview=preview)
+        self.assertEqual([(job['arch'], job['package']) for job in full['preview']['include']
+                          if job['arch'] != 'x86_64'], [('aarch64', 'uflinux-files')])
+
+    def test_current_indexes_and_releases_need_no_preview_jobs(self):
+        for result in (ci.configuration('pull_request', 'refs/pull/1/merge'),
+                       ci.configuration('push', 'refs/tags/v1.0.0', preview={'x86_64': ['uflinux-rds']})):
+            self.assertEqual(result['preview_enabled'], 'false')
+            self.assertEqual(result['preview']['include'], [])
+
+    def test_release_refuses_leftover_preview_artifacts_before_signing(self):
+        from builder import Builder
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        with TemporaryDirectory() as directory:
+            build = Builder.__new__(Builder)
+            build.out = Path(directory)
+            build.args = SimpleNamespace(arch='x86_64', release=True)
+            (build.out / 'preview-apps/x86_64').mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, 'published apps'):
+                build.sign()
+
     def test_main_and_prs_smoke_without_release_secrets(self):
         for event,ref in [('push','refs/heads/main'),('pull_request','refs/tags/v0.1.0')]:
             result=ci.configuration(event,ref)

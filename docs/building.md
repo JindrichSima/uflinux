@@ -37,6 +37,13 @@ instead of failing. A release still fails, because its images cannot resolve the
 desktop's own software without it. `check-packages.py` reads `EVENT` and `REF` to make
 that decision, and retries a transient 5xx from any index before reporting it.
 
+When Files, Software or RDS lag behind the desktop's minimum versions, non-release
+CI builds the affected apps and their subpackages from the apps commit pinned in
+the `preview-apps` job. Update that pin when raising a minimum beyond the pinned
+recipes. The image job verifies each shard with its temporary public key and
+signs the packages with the test image key. Once the published versions catch up,
+CI automatically uses them again. Release builds always require published versions.
+
 Kernel packages are fetched from the [kernel releases](https://github.com/UFlinux-project/kernel/releases)
 and are not pinned by tag either: a build resolves the newest release and checks
 each asset against the SHA-256 digest GitHub publishes with it.
