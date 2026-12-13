@@ -5,10 +5,16 @@
 | x86_64 | native (q35 machine) | BIOS and UEFI |
 | aarch64 | native ARM64 runner | UEFI, serial installer and installed XFS reboot |
 | ppc64le | qemu-ppc64le | PowerPC firmware, serial installer and installed XFS reboot |
-| riscv64 | qemu-riscv64 | UEFI, serial installer, XFS installation and reboot |
+| riscv64 | qemu-riscv64 | UEFI, serial installer, F2FS installation and reboot |
 
 Pull requests and main pushes exercise x86_64. Version tags and manual
 full-matrix runs exercise all four architectures. RISC-V also checks the GRUB menu before starting the installer.
+
+Each installed test boots the machine the installer left and requires the boot
+runlevel to finish: the splash has to hand over to the greeter, and the root has
+to be mounted as the filesystem the installer wrote. That filesystem is XFS
+except on riscv64, whose Alpine `linux-lts` kernel has no XFS at all, so the
+installer writes F2FS there and the test asks the installer which one to format.
 
 ## Device image targets
 

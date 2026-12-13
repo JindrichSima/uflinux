@@ -58,6 +58,12 @@ partitions** accepts an existing empty XFS or F2FS root and a compatible
 unmounted boot partition on the same drive. It preserves the partition table
 and existing filesystems. Boot files and bootloader sectors may be replaced.
 
+The root has to be a filesystem the machine's own kernel can mount, which is
+XFS on every architecture but the generic riscv64 ISO: Alpine's riscv64
+`linux-lts` configuration has no XFS at all, so choose **F2FS** there. The
+installer checks this before it writes anything and names the filesystem it
+will use if the one it was handed is not available.
+
 The installers exclude mounted, in-use, read-only, and live-media drives. DASD
 and board-specific U-Boot layouts are outside the ISO installer. During an
 installation, closing the graphical window hides it. Reopen **Install UFLinux**
@@ -70,9 +76,12 @@ commands destroy data; the CLI installer intentionally does not run them.
 
 Required layout:
 
-- `/mnt`: a writable, empty XFS filesystem, normally at least 8 GiB for use. The
-  VM smokes record how much an installed root actually occupies, per
-  architecture, in `installed_root_used_mib`.
+- `/mnt`: a writable, empty filesystem the machine's kernel mounts as root,
+  normally at least 8 GiB for use. That is XFS on x86_64, aarch64 and ppc64le,
+  and F2FS on the generic riscv64 ISO; `uflinux-install --print-root-filesystem`
+  reports the one this machine will be installed with, so a prepared partition
+  can be formatted without guessing. The VM smokes record how much an installed
+  root actually occupies, per architecture, in `installed_root_used_mib`.
 - UEFI: a FAT32 EFI system partition mounted at `/mnt/boot`; 1 GiB is a practical default.
 - BIOS: FAT32 at `/mnt/boot` and a separate 1 MiB BIOS boot partition on GPT. MBR disks need 1 MiB before the first partition.
 - PowerPC: a separate ext4 filesystem at `/mnt/boot` and a PReP partition.

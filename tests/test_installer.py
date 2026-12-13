@@ -40,9 +40,63 @@ class MountTests(unittest.TestCase):
 
 
 class InstallerTests(unittest.TestCase):
+    def setUp(self):
+        # Whether a kernel can mount a filesystem is a fact about the machine being
+        # installed on, and a unit test is not that machine: pretend everything
+        # this installer can write is available unless a test says otherwise.
+        patcher = patch.object(installer, "kernel_mounts", return_value=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def args(self, target, **overrides):
         return SimpleNamespace(**dict(dict(target=str(target), user="alice", hostname="uflinux", arch="x86_64",
                                           boot_mode="bios", boot_disk=None, dry_run=True), **overrides))
+
+    def test_a_kernel_without_xfs_installs_f2fs(self):
+        # Alpine's riscv64 linux-lts configuration has no XFS at all, and an XFS
+        # root there is a machine that cannot mount its own root.
+        with patch.object(installer, "kernel_mounts", side_effect=lambda name: name == "f2fs"):
+            self.assertEqual(installer.choose_root_filesystem(), "f2fs")
+            with self.assertRaisesRegex(installer.InstallError, "f2fs"):
+                installer.choose_root_filesystem("xfs")
+
+    def test_a_kernel_with_xfs_still_installs_xfs(self):
+        with patch.object(installer, "kernel_mounts", side_effect=lambda name: name in ("xfs", "f2fs")):
+            self.assertEqual(installer.choose_root_filesystem(), "xfs")
+            self.assertEqual(installer.choose_root_filesystem("f2fs"), "f2fs")
+
+    def test_a_kernel_with_neither_says_so(self):
+        with patch.object(installer, "kernel_mounts", return_value=False):
+            with self.assertRaisesRegex(installer.InstallError, "xfs"):
+                installer.choose_root_filesystem()
+
+    def test_installed_fstab_leaves_only_the_root_to_fsck(self):
+        # setup-disk gives every entry it wrote a pass number, and a filesystem
+        # fsck cannot check aborts the boot runlevel, which is what left a PowerPC
+        # installation with a splash that never handed over and no greeter.
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            (target / "etc").mkdir()
+            (target / "etc/fstab").write_text(
+                "# /etc/fstab\n"
+                "UUID=root\t/\t\txfs\trw,seclabel,attr2,inode64\t0 1\n"
+                "UUID=boot\t/boot\t\text4\trw,seclabel,relatime\t0 2\n"
+                "UUID=root\t/var/cache/apk\txfs\trw,seclabel,attr2,inode64\t0 2\n")
+            installer.relax_installed_fstab(target)
+            lines = (target / "etc/fstab").read_text().splitlines()
+        self.assertEqual(lines[0], "# /etc/fstab")
+        self.assertTrue([line for line in lines if line.split()[1:2] == ["/"]
+                         and line.split()[5] == "1"], "the root keeps its pass number")
+        boot = next(line for line in lines if line.split()[1:2] == ["/boot"])
+        self.assertEqual(boot.split()[5], "0", "the boot partition is not checked at boot")
+        self.assertFalse([line for line in lines if "/var/cache/apk" in line],
+                         "the installer's own cache mount is not the machine's")
+
+    def test_a_missing_fstab_is_not_an_error(self):
+        # The installer runs this after setup-disk, which is what writes the file;
+        # a target without one is nothing for this step to undo.
+        with tempfile.TemporaryDirectory() as tmp:
+            installer.relax_installed_fstab(Path(tmp))
 
     def test_early_graphics_selects_only_active_gpu_modules(self):
         with tempfile.TemporaryDirectory() as tmp:

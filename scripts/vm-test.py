@@ -394,6 +394,14 @@ if [ ! -f "$state/completed" ] || [ ! -f "$state/shown" ] || pgrep -l -x plymout
     ls -la "$state" || :
     cat "$state/daemon.log" || :
     ps -o pid,ppid,stat,comm | awk '$NF == "plymouthd"' || :
+    # The handoff service is in the default runlevel, so anything that stopped the
+    # boot runlevel shows up as a splash that never finished. The fstab the
+    # installer left behind is what fsck acted on, and rc-status says how far the
+    # boot actually got.
+    echo 'installed fstab:'
+    cat /etc/fstab || :
+    echo 'boot runlevel:'
+    rc-status boot || :
     exit 1
 fi
 """

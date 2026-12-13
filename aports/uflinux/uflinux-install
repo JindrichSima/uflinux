@@ -28,6 +28,79 @@ def output(*args, **kwargs):
     return run(*args, stdout=subprocess.PIPE, **kwargs).stdout.strip()
 
 
+ROOT_FILESYSTEMS = ("xfs", "f2fs")
+
+
+def kernel_mounts(filesystem):
+    """Whether this machine's running kernel can mount `filesystem` at all."""
+    subprocess.run(["modprobe", "--quiet", "--", filesystem], check=False,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return filesystem in Path("/proc/filesystems").read_text().split()
+
+
+def choose_root_filesystem(requested=None):
+    """The filesystem to write as this machine's root, preferring XFS.
+
+    The installer is told which filesystem to use by the guided installers, and the
+    text installer has always written XFS. Neither can be right on every machine:
+    Alpine's riscv64 `linux-lts` configuration has no CONFIG_XFS_FS line at all, so
+    an XFS root written there is a system that cannot mount its own root and stops
+    in the initramfs. Asking the kernel that will do the mounting is what turns
+    that into a message rather than an unbootable machine, and it stays correct
+    when a configuration changes or another filesystem is added here.
+    """
+    if requested is not None and requested not in ROOT_FILESYSTEMS:
+        raise InstallError("Unsupported root filesystem")
+    supported = [name for name in ROOT_FILESYSTEMS if kernel_mounts(name)]
+    if requested:
+        if requested not in supported:
+            raise InstallError(f"The running kernel cannot mount {requested}"
+                               + (f"; this machine installs as {' or '.join(supported)}" if supported else
+                                  ", and no root filesystem this installer writes is available"))
+        return requested
+    if not supported:
+        raise InstallError("The running kernel supports neither " + " nor ".join(ROOT_FILESYSTEMS))
+    return supported[0]
+
+
+def relax_installed_fstab(target):
+    """Leave the installed machine's boot runlevel able to finish.
+
+    setup-disk records an fstab entry for every filesystem the installation had
+    mounted, each with a pass number, so OpenRC's fsck service checks /boot on
+    every start. fsck counts a filesystem it cannot check as a failure, a failed
+    service aborts the boot runlevel, and a machine whose boot runlevel aborted
+    never reaches the desktop or even a login prompt on its graphical console.
+    GRUB has read /boot long before fsck is asked about it, so that check cannot
+    protect the boot; it can only block it. The package cache the installer binds
+    over its own directory is not a filesystem the installed machine mounted
+    either: the directory is emptied before the first boot, and its entry would
+    have the root device mounted and checked a second time.
+    """
+    path = target / "etc/fstab"
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return
+    root = ""
+    for line in lines:
+        fields = line.split()
+        if len(fields) >= 6 and fields[1] == "/":
+            root = fields[0]
+            break
+    kept = []
+    for line in lines:
+        fields = line.split()
+        if len(fields) >= 6 and fields[1] == "/var/cache/apk" and fields[0] == root:
+            continue
+        if len(fields) >= 6 and fields[1] != "/" and fields[5] != "0":
+            # The pass number is the last field; rewriting only it keeps the
+            # separators the entry was written with.
+            line = re.sub(r"\d+$", "0", line.rstrip())
+        kept.append(line)
+    path.write_text("\n".join(kept) + "\n")
+
+
 def describe_apk_log(target):
     """Report what apk recorded, since setup-disk only says that it failed.
 
@@ -147,7 +220,8 @@ def preflight(args):
     target = Path(args.target).resolve()
     if str(target) in {"/", "/boot", "/home", "/etc", "/usr", "/var"}:
         raise InstallError("Refusing to use a live system directory as the installation root")
-    root = mounted(target, getattr(args, "filesystem", "xfs"))
+    args.filesystem = choose_root_filesystem(getattr(args, "filesystem", None))
+    root = mounted(target, args.filesystem)
     mode = args.boot_mode
     if mode == "auto":
         mode = "uefi" if Path("/sys/firmware/efi").exists() else "native"
@@ -547,6 +621,7 @@ def install(args, plan, password):
     # installation; the index files stay, because apk would only fetch them again.
     for cached in target_cache.glob("*.apk"):
         cached.unlink()
+    relax_installed_fstab(target)
     # setup-disk generates its own mkinitfs.conf, so extend it after installation.
     initfs_conf = target / "etc/mkinitfs/mkinitfs.conf"
     kernels = sorted((target / "lib/modules").glob("*-" + flavor))
@@ -594,7 +669,7 @@ def apply_mounted():
     if target.parent != Path("/run") or not target.name.startswith("uflinux-target-"):
         raise InstallError("Invalid installer target")
     filesystem = request["filesystem"]
-    if filesystem not in ("xfs", "f2fs"):
+    if filesystem not in ROOT_FILESYSTEMS:
         raise InstallError("Unsupported root filesystem")
     account = request["account"]
     args = argparse.Namespace(target=str(target), user=account["user"], hostname=account["hostname"],
@@ -613,7 +688,17 @@ def apply_mounted():
 
 
 def main(argv=None):
-    if (sys.argv[1:] if argv is None else argv) == ["--apply-mounted"]:
+    invocation = sys.argv[1:] if argv is None else argv
+    if invocation == ["--print-root-filesystem"]:
+        # The manual installation path formats the partitions itself, so it has to
+        # be able to ask which filesystem this machine's kernel will mount as root.
+        try:
+            print(choose_root_filesystem())
+            return 0
+        except (InstallError, OSError) as exc:
+            print(f"uflinux-install: {exc}", file=sys.stderr)
+            return 1
+    if invocation == ["--apply-mounted"]:
         try:
             apply_mounted()
             return 0

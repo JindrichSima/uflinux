@@ -45,6 +45,11 @@ def run_install(child, mode, result, log):
     log.flush()
     check_boot_errors(Path(log.name).read_text())
     result["media_repository"] = vm.guest(child, "wc -c < /tmp/media-repo").strip().splitlines()[-1].strip() != "0"
+    # The installer decides which filesystem it can write as the root from the
+    # kernel that will have to mount it, and this function has to format the same
+    # one, so it asks the installer rather than repeating the rule here.
+    filesystem = vm.guest(child, "uflinux-install --print-root-filesystem").strip().splitlines()[-1].strip()
+    result["root_filesystem"] = filesystem
     if mode == "uefi":
         layout = ["size=1G,type=U", "type=L"]
         boot_part, root_part = 1, 2
@@ -55,7 +60,7 @@ def run_install(child, mode, result, log):
         mkboot = "mkfs.ext4 -F /dev/vda2"
     table = " ".join(map(shlex.quote, ["label: gpt", *layout]))
     vm.guest(child, f"printf '%s\\n' {table} | sfdisk /dev/vda; "
-             f"{mkboot}; mkfs.xfs -f /dev/vda{root_part}; "
+             f"{mkboot}; mkfs.{filesystem} -f /dev/vda{root_part}; "
              f"mount /dev/vda{root_part} /mnt; mkdir /mnt/boot; mount /dev/vda{boot_part} /mnt/boot")
     vm.install_to_mounted_target(child, mode)
     # What the installation actually occupies, measured while the target is still
@@ -129,8 +134,8 @@ def main():
                 vm.wait_handoff(child)
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             vm.guest(child, f"apk info -e musl={musl} musl-utils={musl}; "
-                     + root_filesystem("xfs"), admin=False)
-        result.update(xfs_install_reboot=True, musl=musl)
+                     + root_filesystem(result["root_filesystem"]), admin=False)
+        result.update({result["root_filesystem"] + "_install_reboot": True}, musl=musl)
     if sha(args.iso) != digest:
         raise RuntimeError("ISO changed during boot verification")
     record.write_text(json.dumps(result, indent=2) + "\n")

@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=56
+pkgrel=57
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -360,8 +360,11 @@ bootsplash_openrc() {
 }
 
 installer() {
-	pkgdesc="UFlinux mounted-partition XFS installer"
-	depends="uflinux-release=$pkgver-r$pkgrel python3 alpine-conf util-linux util-linux-misc sfdisk xfsprogs e2fsprogs dosfstools shadow"
+	pkgdesc="UFlinux mounted-partition installer"
+	# f2fs-tools is not optional here: the installer writes an F2FS root wherever
+	# the kernel cannot mount XFS, and the guided installer offers F2FS on every
+	# architecture, so the live image has to be able to format one.
+	depends="uflinux-release=$pkgver-r$pkgrel python3 alpine-conf util-linux util-linux-misc sfdisk xfsprogs f2fs-tools e2fsprogs dosfstools shadow"
 	amove usr/sbin/uflinux-install
 }
 
@@ -404,7 +407,7 @@ b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
 e67acdb2c90b920db9024d5a9ec3205ba11c056d0b2557a83706fd012654f95ca882ebc87a4f4b4fb8eca6eeb9a7c10fdecb621c5971c2289aeff64d481c1180  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-91026730d9d8b4e47d39c2753f4803129fa6fba51fedafe7c8e5ab2effe6ecc6c311c968d43b87e411fa33b0ed18b9510a5a9cd8830f05dbdee7acc8bfca0692  uflinux-install
+4edba10d17221cf0486402d94d268d08bac7be84dfcc7b965810449e764ed8db18a9f4e69771c2c2b5965e3bc3461482016af7abf103916dd5351cd07a87ebfc  uflinux-install
 c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
