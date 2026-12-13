@@ -89,6 +89,7 @@ grep -q zwlr_foreign_toplevel_manager_v1 "$results/wayland.txt"
 # Alpine 3.25 removed the pipewire-launcher shim that stood here, so this starts
 # what the session's own autostart starts: the server, then the policy, then the
 # PulseAudio endpoint.
+(umask 077; mkdir -p "$XDG_RUNTIME_DIR/pulse")
 {
 	/usr/bin/pipewire &
 	for _attempt in $(seq 1 30); do
@@ -108,6 +109,27 @@ if ! pactl info | grep -q 'PipeWire'; then
 	cat "$results/audio.log" >&2
 	ls -l "$XDG_RUNTIME_DIR" >&2
 	exit 1
+fi
+# Establish the virtual audio graph before the resident Pulse client connects.
+pactl load-module module-null-sink sink_name=uflinux_test > "$results/audio-module.txt"
+for _attempt in $(seq 1 30); do
+	if pactl set-default-sink uflinux_test 2> "$results/audio-default-error.txt" &&
+		pactl info > "$results/pulse.txt" && grep -Fxq 'Default Sink: uflinux_test' "$results/pulse.txt"; then break; fi
+	sleep 1
+done
+if ! grep -Fxq 'Default Sink: uflinux_test' "$results/pulse.txt"; then
+	cat "$results/audio-default-error.txt" "$results/audio.log" >&2
+	exit 1
+fi
+if [ "$(uname -m)" = x86_64 ]; then
+    pactl load-module module-remap-source master=uflinux_test.monitor \
+        source_name=uflinux_hotkey_input > "$results/mic-module.txt"
+    for _attempt in $(seq 1 30); do
+        if pactl set-default-source uflinux_hotkey_input &&
+            [ "$(pactl get-default-source)" = uflinux_hotkey_input ]; then break; fi
+        sleep 1
+    done
+    [ "$(pactl get-default-source)" = uflinux_hotkey_input ]
 fi
 mkdir -p /tmp/uflinux-settings-smoke-results
 G_MESSAGES_DEBUG=Gdk WAYLAND_DEBUG=client G_DEBUG=fatal-criticals UFLINUX_SETTINGS_BENCH=1 /usr/bin/uflinux-desktop --supervise > "$results/desktop.log" 2>&1 &
@@ -134,16 +156,6 @@ settings_daemon=$panel
 # artwork probe, whose GTK4 defaults read activates the portal, runs only now: a
 # later activation finds this process and asks it for the name, as in a session.
 python3 /project/tests/artwork-smoke.py > "$results/artwork.txt"
-pactl load-module module-null-sink sink_name=uflinux_test > "$results/audio-module.txt"
-for _attempt in $(seq 1 30); do
-	if pactl set-default-sink uflinux_test 2> "$results/audio-default-error.txt" &&
-		pactl info > "$results/pulse.txt" && grep -Fxq 'Default Sink: uflinux_test' "$results/pulse.txt"; then break; fi
-	sleep 1
-done
-if ! grep -Fxq 'Default Sink: uflinux_test' "$results/pulse.txt"; then
-	cat "$results/audio-default-error.txt" "$results/audio.log" >&2
-	exit 1
-fi
 for _attempt in $(seq 1 10); do
 	pactl set-sink-volume uflinux_test 50%
 	pactl get-sink-volume uflinux_test > "$results/volume.txt"
@@ -153,6 +165,7 @@ done
 grep -q '50%' "$results/volume.txt"
 if [ "$(uname -m)" = x86_64 ]; then
     GTK_A11Y=none python3 /project/tests/desktop-hotkeys.py > "$results/hotkeys.txt"
+    pactl unload-module "$(cat "$results/mic-module.txt")"
 fi
 if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
     gdbus call --session --dest org.freedesktop.portal.Desktop \

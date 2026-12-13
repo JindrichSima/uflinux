@@ -21,14 +21,14 @@ popover.uflinux-popup-surface > contents {
 
 /// Comfortably longer than GTK's tooltip hover timeout, which is 500 ms and
 /// drops to 60 ms once tooltip browse mode is on. See
-/// [release_window_surface] for why the release has to wait that long.
+/// [manage_popup_surface] for why the release has to wait that long.
 const SURFACE_RELEASE_DELAY: std::time::Duration = std::time::Duration::from_millis(600);
 
 /// Release a hidden popup window's Wayland surface, renderer and full-output
-/// back buffer, which unmapping alone keeps for the whole session. The window
-/// is expected to be hidden already; showing it again realizes it afresh.
+/// back buffer, which unmapping alone keeps for the whole session. Install
+/// this once when creating the window.
 ///
-/// The unrealize is deferred rather than done inline, for two GTK 4.22 defects
+/// The unrealize is deferred rather than done inline, for two GTK defects
 /// that only surface (`gtk_native_get_surface() == NULL`) once a window is
 /// unrealized while it is still alive:
 ///
@@ -49,21 +49,38 @@ const SURFACE_RELEASE_DELAY: std::time::Duration = std::time::Duration::from_mil
 ///   Dropping the handler as the surface goes away covers that; GTK registers
 ///   it again, and re-publishes the a11y properties, on the next realize.
 ///
-/// A window that is visible again by the time the delay expires is left as it
-/// is, so re-presenting a popup inside the window cancels its release.
-pub fn release_window_surface(window: &gtk::ApplicationWindow) {
-    let window = window.clone();
-    glib::timeout_add_local_once(SURFACE_RELEASE_DELAY, move || {
+/// Each hide needs a full grace period. A timer from a previous hide could
+/// fire just after a quick reopen and close, before the new tooltip timeout.
+pub fn manage_popup_surface(window: &gtk::ApplicationWindow) {
+    let pending = std::rc::Rc::new(std::cell::Cell::new(None::<glib::SourceId>));
+    window.connect_unrealize(detach_surface_accessibility);
+    window.connect_visible_notify(move |window| {
+        if let Some(id) = pending.take() {
+            id.remove();
+        }
         if window.is_visible() || !window.is_realized() {
             return;
         }
-        detach_surface_accessibility(&window);
-        gtk::prelude::WidgetExt::unrealize(&window);
+        let target = window.downgrade();
+        let timer = pending.clone();
+        pending.set(Some(glib::timeout_add_local_once(
+            SURFACE_RELEASE_DELAY,
+            move || {
+                timer.take();
+                if let Some(window) = target.upgrade()
+                    && !window.is_visible()
+                    && window.is_realized()
+                {
+                    gtk::prelude::WidgetExt::unrealize(&window);
+                }
+            },
+        )));
     });
 }
+
 /// A monitor can disappear before the delayed release runs. In that case
 /// the layer shell unrealizes the window itself.
-pub fn detach_surface_accessibility(window: &gtk::ApplicationWindow) {
+fn detach_surface_accessibility(window: &gtk::ApplicationWindow) {
     unsafe {
         // The context is only present when accessibility is active; with
         // GTK_A11Y=none there is no handler to drop and no abort to avoid.

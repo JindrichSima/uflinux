@@ -10,6 +10,8 @@ dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSI
 if [ -n "${DISPLAY:-}" ]; then dbus-update-activation-environment DISPLAY XAUTHORITY; fi
 if [ -n "${GSK_RENDERER:-}" ]; then dbus-update-activation-environment GSK_RENDERER; fi
 # Start media services alongside the panel. Only media clients wait for them.
+# Avoid a mkdir race between libpulse clients and pipewire-pulse at login.
+(umask 077; mkdir -p "$XDG_RUNTIME_DIR/pulse")
 /usr/bin/pipewire &
 (
 	/usr/libexec/uflinux-wait-pipewire || exit 1

@@ -51,19 +51,26 @@ def audio_hotkeys(cleanup):
     server_before = json.loads(command('pactl', '-f', 'json', 'info'))
     output_module = command('pactl', 'load-module', 'module-null-sink', f'sink_name={sink}')
     cleanup.callback(command, 'pactl', 'unload-module', output_module)
-    input_module = command('pactl', 'load-module', 'module-remap-source',
-                           f'master={sink}.monitor', f'source_name={source}')
-    cleanup.callback(command, 'pactl', 'unload-module', input_module)
+    # The smoke session supplies a microphone backed by a separate sink.
     for kind, name in (('sink', sink), ('source', source)):
         previous = server_before.get(f'default_{kind}_name')
         devices = command('pactl', 'list', 'short', kind + 's').splitlines()
-        if any(line.split('\t')[1] == previous for line in devices):
+        if previous != name and any(line.split('\t')[1] == previous for line in devices):
             cleanup.callback(command, 'pactl', f'set-default-{kind}', previous)
         command('pactl', f'set-default-{kind}', name)
         wait(lambda: command('pactl', f'get-default-{kind}') == name,
              f'Test {kind} did not become the default')
         command('pactl', f'set-{kind}-mute', name, '0')
 
+    # pactl uses a fresh connection for each request. Wait for the resident
+    # Settings client to see both new defaults and their device records too.
+    def defaults_ready():
+        audio = json.loads(command('uflinux-settingsctl', 'status'))['audio']
+        return all(audio['default_' + kind] == name and
+                   any(d['name'] == name and not d['muted'] for d in audio[kind + 's'])
+                   for kind, name in (('output', sink), ('input', source)))
+
+    wait(defaults_ready, 'Settings did not observe the test speaker and microphone')
     for symbol, muted in (
         ('XF86AudioMute', (True, False)), ('XF86AudioMicMute', (False, True)),
     ):
@@ -277,7 +284,13 @@ def personal_override():
 sink = 'uflinux_hotkey_output'
 source = 'uflinux_hotkey_input'
 with ExitStack() as cleanup:
-    audio_hotkeys(cleanup)
+    try:
+        audio_hotkeys(cleanup)
+    except Exception:
+        # Capture state before ExitStack unloads the virtual devices.
+        for args in (('info',), ('list', 'short', 'sinks'), ('list', 'short', 'sources')):
+            subprocess.run(['pactl', *args], timeout=5)
+        raise
 media_hotkeys()
 desktop_hotkeys()
 personal_override()

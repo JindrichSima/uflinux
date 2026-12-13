@@ -482,7 +482,6 @@ impl Menu {
         if gtk4_layer_shell::is_supported() {
             self.window.set_keyboard_mode(KeyboardMode::None);
         }
-        self.release_surface();
         self.dismiss_confirmation();
         self.all.set(false);
         self.search.set_text("");
@@ -495,14 +494,6 @@ impl Menu {
         if let Some(app) = self.app.upgrade() {
             app.report_status();
         }
-    }
-    // Unmapping alone keeps the Wayland surface, the renderer and its back
-    // buffer, so a hidden shell would hold a full-output allocation for the
-    // rest of the session. Unrealizing releases all three; GTK realizes the
-    // window again on the next presentation and gtk4-layer-shell recreates the
-    // layer surface from the state already configured for this window.
-    fn release_surface(&self) {
-        crate::popup::release_window_surface(&self.window);
     }
     // Build and allocate the default screen without mapping a Wayland surface.
     // GTK/compositor buffers are created on presentation, not by flashing a window.
@@ -572,8 +563,7 @@ impl Menu {
         }
     }
     fn wire(self: &Rc<Self>) {
-        self.window
-            .connect_unrealize(crate::popup::detach_surface_accessibility);
+        crate::popup::manage_popup_surface(&self.window);
         let weak = Rc::downgrade(self);
         self.window.connect_realize(move |window| {
             // Cairo has no shadow fast path: the card's box-shadow costs a

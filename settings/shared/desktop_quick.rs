@@ -44,6 +44,7 @@ impl App {
             .build();
         window.add_css_class("uflinux-settings");
         window.add_css_class("status-shell");
+        crate::popup::manage_popup_surface(&window);
         window.connect_realize(|window| {
             if window
                 .renderer()

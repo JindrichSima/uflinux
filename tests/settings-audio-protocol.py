@@ -3,6 +3,7 @@
 import json
 import platform
 from pathlib import Path
+from pila_control import pointer_click
 import subprocess
 import tempfile
 import time
@@ -114,7 +115,13 @@ try:
             except (NotImplementedError,RuntimeError,AttributeError): pass
             queue.extend(accessible_children(item))
         raise AssertionError('Control has no accessible action')
-    click(wait_control('Choose output device'))
+    def click_selector():
+        # Pila needs a real input serial for the menu's Wayland popup grab.
+        # The quick panel covers the entire output, including its backdrop.
+        button=wait_control('Choose output device')
+        rect=button.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+        pointer_click(rect.x+rect.width//2, rect.y+rect.height//2)
+    click_selector()
     # WirePlumber may already have made the new sink the default.
     click(wait_control('UFLinux-Alternate-Output', 'UFLinux-Alternate-Output (selected)'))
     wait(lambda s:s['default_output']=='uflinux_alternate')
@@ -128,10 +135,10 @@ try:
         time.sleep(.05)
     else:
         raise AssertionError('Output selector did not close after selection')
-    click(wait_control('Choose output device'))
+    click_selector()
     wait_control('UFLinux-Alternate-Output (selected)')
     # Close the popover and panel before continuing the backend checks.
-    click(wait_control('Choose output device'))
+    click_selector()
     subprocess.run(['uflinux-desktop','--hide'],check=True)
     execute({'action':'set-volume','input':False,'device':'','percent':34})
     execute({'action':'set-mute','input':False,'device':'','muted':True})

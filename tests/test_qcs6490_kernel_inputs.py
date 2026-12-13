@@ -81,15 +81,17 @@ class QcomKernelInputTests(unittest.TestCase):
             # owns; depmod resolves that absolute link against the host root, so
             # drop it rather than pretending the kernel package is installed.
             (modules / "vmlinuz").unlink(missing_ok=True)
-            # Run the profile's actual kernel-preparation section. Only ls
-            # and the depmod base directory are redirected to our fixture.
+            # Redirect the profile's module glob and depmod to the fixture.
             profile = (ROOT / "profiles/device-rootfs.sh").read_text()
-            section = profile[profile.index("# One kernel per device image;"):]
-            section = section.split("# The marker", 1)[0]
+            section = profile[profile.index("kflavor=${UFLINUX_KERNEL_FLAVOR:?}"):]
+            depmod = 'depmod -a "$kversion"'
+            section = section[:section.index(depmod) + len(depmod)]
+            self.assertIn('for tree in /lib/modules/*', section)
+            section = section.replace('/lib/modules/*', '"$TEST_MODULE_ROOT"/lib/modules/*')
             script = '''
 set -eu
 device=qcs6490
-ls() { command ls "$TEST_MODULE_ROOT/lib/modules"; }
+arch=aarch64
 depmod() { command depmod -b "$TEST_MODULE_ROOT" "$@"; }
 ''' + section
             subprocess.run(["sh", "-c", script], check=True,

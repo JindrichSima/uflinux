@@ -10,6 +10,18 @@ def headless_key(name):
     _request({"cmd": "key", "key": name, "state": "tap"})
 
 
+def primary_size():
+    info = subprocess.check_output(['pila', 'msg', '--json', 'outputs'], timeout=5)
+    primary = next(o for o in json.loads(info)['outputs'] if o['name'] == 'HEADLESS-1')
+    return primary['width'], primary['height']
+
+
+def pointer_click(x, y):
+    width, height = primary_size()
+    subprocess.run(['/tmp/uflinux-ui-driver/pointer-driver', str(x), str(y), str(x), str(y),
+                    str(width), str(height)], check=True, timeout=20)
+
+
 def output(connected):
     _request({"cmd": "output_add", "spec": "UF-TEST:1280x720@60"} if connected
              else {"cmd": "output_remove", "name": "UF-TEST"})

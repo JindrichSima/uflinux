@@ -333,10 +333,58 @@ impl Client {
     }
 
     async fn default_device(&self, input: bool) -> Result<(u32, ChannelVolumes, bool)> {
+        let alias = if input {
+            "@DEFAULT_SOURCE@"
+        } else {
+            "@DEFAULT_SINK@"
+        };
+        if let Some(device) = self.device_info(input, alias).await {
+            return Ok(device);
+        }
+        // PipeWire can publish a new default before the alias resolves on
+        // this connection. Ask the server for the current name, never guess
+        // from the device list. Retry reads only, while holding the change lock.
+        for delay in [0, 25, 75, 150] {
+            if delay != 0 {
+                glib::timeout_future(Duration::from_millis(delay)).await;
+            }
+            if !self.ready() {
+                break;
+            }
+            let (send, receive) = async_channel::bounded(1);
+            self.context
+                .borrow()
+                .introspect()
+                .get_server_info(move |info| {
+                    let name = if input {
+                        &info.default_source_name
+                    } else {
+                        &info.default_sink_name
+                    };
+                    let _ = send.try_send(label(name));
+                });
+            let Ok(name) = receive.recv().await else {
+                break;
+            };
+            if !name.is_empty() && self.ready() {
+                if let Some(device) = self.device_info(input, &name).await {
+                    return Ok(device);
+                }
+            }
+        }
+        Err(if input {
+            "No default audio input"
+        } else {
+            "No default audio output"
+        }
+        .into())
+    }
+
+    async fn device_info(&self, input: bool, name: &str) -> Option<(u32, ChannelVolumes, bool)> {
         let (send, receive) = async_channel::bounded(1);
         let introspect = self.context.borrow().introspect();
         if input {
-            introspect.get_source_info_by_name("@DEFAULT_SOURCE@", move |result| match result {
+            introspect.get_source_info_by_name(name, move |result| match result {
                 ListResult::Item(info) => {
                     let _ = send.try_send((info.index, info.volume, info.mute));
                 }
@@ -345,7 +393,7 @@ impl Client {
                 }
             });
         } else {
-            introspect.get_sink_info_by_name("@DEFAULT_SINK@", move |result| match result {
+            introspect.get_sink_info_by_name(name, move |result| match result {
                 ListResult::Item(info) => {
                     let _ = send.try_send((info.index, info.volume, info.mute));
                 }
@@ -354,12 +402,7 @@ impl Client {
                 }
             });
         }
-        let missing = if input {
-            "No default audio input"
-        } else {
-            "No default audio output"
-        };
-        Ok(receive.recv().await.map_err(|_| missing)?)
+        receive.recv().await.ok()
     }
 
     async fn execute_change(self: &Rc<Self>, action: &Action) -> Result<()> {

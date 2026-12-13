@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real GTK/pila launcher interactions in the private desktop smoke session."""
 import json
-from pila_control import output as hotplug_output
+from pila_control import output as hotplug_output, pointer_click, primary_size
 import os
 from pathlib import Path
 import subprocess
@@ -121,8 +121,15 @@ def search(text):
 def close_menu():
     command('uflinux-desktop', '--start-menu')
     wait(lambda: not menu(), 'Super-style toggle failed to close Start')
-def pointer(x, y, width=1280, height=720):
-    command('/tmp/uflinux-ui-driver/pointer-driver', str(x), str(y), str(x), str(y), str(width), str(height))
+def panel_click(name):
+    # Translate the bottom panel's surface coordinates into output coordinates.
+    # A proportional click can land on a different button at another resolution.
+    panel = wait(lambda: find('UFlinux panel', 'frame'), 'Taskbar is missing')
+    button = wait(lambda: next((a for a in tree(panel) if name_of(a) == name
+                                and role_of(a) in ('button', 'push button')), None),
+                  f'Taskbar button is missing: {name}')
+    x, y, w, h = surface_bounds(button)
+    pointer_click(x + w // 2, primary_size()[1] - surface_bounds(panel)[3] + y + h // 2)
 def bounds(item):
     rect = item.queryComponent().getExtents(pyatspi.DESKTOP_COORDS)
     return (rect.x, rect.y, rect.width, rect.height)
@@ -292,7 +299,7 @@ try:
     wait(lambda: not menu(), 'Desktop command did not hide Start')
     command('uflinux-desktop', '--panel', 'network', '--output', 'HEADLESS-1')
     wait(lambda: find('Network', 'frame'), 'Network panel did not appear')
-    pointer(100, 100)
+    pointer_click(100, 100)
     wait(lambda: not find('Network', 'frame'), 'Outside click did not dismiss the Network panel')
     for panel, title, control in [('network', 'Network', 'Network Settings…'), ('sound', 'Sound', 'Sound Settings…'), ('power', 'Power', 'Power Settings…')]:
         command('uflinux-desktop', '--panel', panel, '--output', 'HEADLESS-1')
@@ -328,8 +335,8 @@ try:
     wait(lambda: not menu(), 'Quick settings did not replace Start')
     command('uflinux-desktop', '--panel', 'network', '--output', 'HEADLESS-1')
     open_menu()
-    pointer(1160, 700)
-    wait(lambda: any(find(name, 'frame') for name in ('Network', 'Sound', 'Power')), 'Other taskbar controls were blocked by Start')
+    panel_click('External power')
+    wait(lambda: find('Power', 'frame'), 'Taskbar power button was blocked by Start')
     assert not menu(), 'Taskbar quick-settings click left Start open'
     command('uflinux-desktop', '--start-menu', '--output', 'HEADLESS-1')
     wait(menu, 'Start did not replace panel')
@@ -337,13 +344,13 @@ try:
     open_menu()
     command('grim', str(results / 'start-menu.png'))
     # A genuine outside click dismisses the transparent layer.
-    pointer(900, 80)
+    pointer_click(900, 80)
     wait(lambda: not menu(), 'Clicking outside the card did not dismiss it')
     # Click the real Start button, then the same point again. The second
     # click is captured by the dismissal layer, without reopening on release.
-    pointer(25, 700)
+    panel_click('Menu')
     wait(menu, 'Desktop Start button did not open the launcher')
-    pointer(25, 700)
+    panel_click('Menu')
     time.sleep(.5); assert not menu(), 'Repeated Start click reopened instead of toggling closed'
     # The selected monitor disappearing must close its layer immediately.
     hotplug_output(True)
@@ -356,9 +363,10 @@ try:
     open_menu(); command('grim', str(results / 'start-menu-scaled.png')); close_menu()
     command('wlr-randr', '--output', 'HEADLESS-1', '--scale', '1')
     # Exercise bounded height on a small output, then restore its mode.
+    output_size = primary_size()
     command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '640x480')
     open_menu(); command('grim', str(results / 'start-menu-small.png')); close_menu()
-    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '1280x720')
+    command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '%dx%d' % output_size)
     open_menu()
     assert not find('Files', 'toggle button')
     assert not find('Apps', 'toggle button')
