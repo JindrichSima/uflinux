@@ -146,7 +146,12 @@ def main():
                             raise ValueError("Missing RISC-V GRUB menu verification")
                     if result.get("musl") != LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]:
                         raise ValueError("Missing installed musl verification for " + arch)
-                    if not result.get("xfs_install_reboot") or result.get("iso_sha256") != sha(iso):
+                    if not any(result.get(filesystem + "_install_reboot")
+                               for filesystem in ("xfs", "f2fs")) \
+                            or result.get("iso_sha256") != sha(iso):
+                        # The key carries the name of the filesystem the machine was
+                        # given, which is the one its own kernel can mount: an XFS root
+                        # is not an option on every architecture.
                         raise ValueError("Missing installed-system boot verification for " + arch)
                     if arch == "x86_64":
                         if not all(result.get(key) for key in ("grub_usb_tty", "grub_installed_debug",

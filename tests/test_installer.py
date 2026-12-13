@@ -1,8 +1,10 @@
 import importlib.machinery
 import importlib.util
+import io
 import json
 from pathlib import Path
 import stat
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -285,6 +287,44 @@ class InstallerTests(unittest.TestCase):
                     self.assertEqual(path.read_text(), "/media/cdrom/apks\n")
                     raise RuntimeError("simulated install failure")
             self.assertEqual(path.read_text(), "https://original.example/apk\n")
+
+
+class TraceTests(unittest.TestCase):
+    """A setup-disk that gives up quietly has to say where it stopped."""
+
+    def failing(self, trace):
+        """Run a command that fails after an error of its own, and return the console."""
+        command = ["sh", "-x", "-c", "true; echo 'ERROR: nothing mounted' >&2; false"]
+        with patch("sys.stderr", new_callable=io.StringIO) as console:
+            with self.assertRaises(subprocess.CalledProcessError):
+                installer.run_logged(command, trace)
+        return console.getvalue()
+
+    def test_the_trace_keeps_every_command(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            trace = Path(tmp) / "setup-disk.trace"
+            self.failing(trace)
+            self.assertIn("+ true", trace.read_text())
+
+    def test_only_real_errors_reach_the_console(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            console = self.failing(Path(tmp) / "setup-disk.trace")
+        self.assertIn("ERROR: nothing mounted", console)
+        self.assertNotIn("+ true", console)
+
+    def test_the_report_names_the_last_commands(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            trace = Path(tmp) / "setup-disk.trace"
+            self.failing(trace)
+            with patch("sys.stderr", new_callable=io.StringIO) as console:
+                installer.describe_trace(trace)
+        self.assertIn("stopped after", console.getvalue())
+        self.assertIn("+ false", console.getvalue())
+
+    def test_a_missing_trace_is_said_so(self):
+        with patch("sys.stderr", new_callable=io.StringIO) as console:
+            installer.describe_trace(Path("/nonexistent/setup-disk.trace"))
+        self.assertIn("no trace", console.getvalue())
 
 
 class TargetBootPolicyTests(unittest.TestCase):

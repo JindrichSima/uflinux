@@ -105,8 +105,10 @@ doas uflinux-install --target /mnt --user alice --boot-disk /dev/sda --dry-run
 After checking the displayed devices, run the corresponding command without
 `--dry-run`. Type the confirmation containing the root filesystem UUID, then
 choose and repeat a password of at least eight characters. Optional flags:
-`--hostname NAME`, and `--boot-mode uefi|bios|native|auto`. Use `bios` for
-x86_64 legacy BIOS and `native` for PowerPC firmware.
+`--hostname NAME`, `--boot-mode uefi|bios|native|auto`, and `--filesystem xfs|f2fs`;
+without the last one the installer uses the filesystem this machine's kernel can
+mount, preferring XFS. Use `bios` for x86_64 legacy BIOS and `native` for PowerPC
+firmware.
 
 The live ISO and fresh installation use the matching UFlinux project kernel
 on x86_64 and aarch64. The generic riscv64 and ppc64le ISOs and installers use

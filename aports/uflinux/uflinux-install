@@ -28,6 +28,48 @@ def output(*args, **kwargs):
     return run(*args, stdout=subprocess.PIPE, **kwargs).stdout.strip()
 
 
+# A line of `sh -x` output: the shell marks every command it runs with pluses and
+# continues a command spanning several lines with indentation.
+TRACE_LINE = re.compile(r"^\+{1,2}[ \t]|^\s")
+
+
+def run_logged(command, trace, env=None):
+    """Run `command` with its standard error copied into the file `trace`.
+
+    Alpine's setup-disk reports one kind of failure by its exit status alone. Its
+    mounted-root path ends in `init_progs || return 1`, and a `return` outside a
+    function makes the shell leave the script without a word; the `apk add --quiet`
+    whose failure that is keeps its own summary to itself, because --quiet is what
+    hides the "N errors" line. A RISC-V installation that stopped exactly there said
+    nothing at all, so the script runs under `sh -x` and the trace is kept: the last
+    lines name the command that gave up. The trace itself is not shown as it goes,
+    which is thousands of lines of shell, and neither is the progress apk writes to
+    standard output, which reaches the console untouched.
+    """
+    with open(trace, "w", encoding="utf8", errors="replace") as sink:
+        with subprocess.Popen(command, env=env, stderr=subprocess.PIPE,
+                              text=True, errors="replace") as process:
+            for line in process.stderr:
+                sink.write(line)
+                if not TRACE_LINE.match(line):
+                    print(line, end="", file=sys.stderr, flush=True)
+            status = process.wait()
+    if status:
+        raise subprocess.CalledProcessError(status, command)
+
+
+def describe_trace(trace, limit=40):
+    """Report where a traced command gave up, as far as its own trace shows."""
+    try:
+        lines = Path(trace).read_text(errors="replace").splitlines()
+    except OSError:
+        print("uflinux-install: the failed step left no trace", file=sys.stderr)
+        return
+    print("uflinux-install: the failed step stopped after:", file=sys.stderr)
+    for line in lines[-limit:]:
+        print("  " + line, file=sys.stderr)
+
+
 ROOT_FILESYSTEMS = ("xfs", "f2fs")
 
 
@@ -579,9 +621,12 @@ def install(args, plan, password):
         # the theme and the platform image are all written above, so setup-disk
         # is asked for none of it and no disk is handed to it for that purpose.
         # Asking it for GRUB was already wrong for UEFI and BIOS, and for
-        # PowerPC it left a machine that boots back into Open Firmware.
-        command = ["setup-disk", "-m", "sys", "-k", flavor, "-B", "none", "-o", str(archive)]
-        command.append(str(target))
+        # PowerPC it left a machine that boots back into Open Firmware. The trace
+        # of the run is kept for the failure report, and -v is what makes it say
+        # which devices and filesystems it took the target to be.
+        trace = temporary / "setup-disk.trace"
+        command = ["sh", "-x", "/usr/sbin/setup-disk", "-v", "-m", "sys", "-k", flavor,
+                   "-B", "none", "-o", str(archive), str(target)]
         env = dict(os.environ, ROOTFS=getattr(args, "filesystem", "xfs"), BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
         if plan["mode"] == "uefi":
             env["USE_EFI"] = "1"
@@ -603,8 +648,9 @@ def install(args, plan, password):
         with temporary_repositories(source_repositories, install_repositories):
             run("mount", "--bind", str(target_cache), str(live_cache))
             try:
-                run(*command, env=env)
+                run_logged(command, trace, env=env)
             except subprocess.CalledProcessError:
+                describe_trace(trace)
                 describe_apk_log(target)
                 # The same errno covers full filesystems and exhausted inodes.
                 paths = ["/", str(target), str(target / "boot"), str(live_cache)]
@@ -711,6 +757,8 @@ def main(argv=None):
     parser.add_argument("--hostname", default="uflinux")
     parser.add_argument("--boot-disk")
     parser.add_argument("--boot-mode", choices=["auto", "uefi", "bios", "native"], default="auto")
+    parser.add_argument("--filesystem", choices=ROOT_FILESYSTEMS,
+                        help="Root filesystem; the one this machine's kernel can mount, preferring XFS, if not given")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--online", action="store_true", help="Allow official Alpine mirrors for packages absent from the media")
     args = parser.parse_args(argv)
