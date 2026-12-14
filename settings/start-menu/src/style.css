@@ -6,6 +6,8 @@
 .uflinux-start-menu.start-shell.software-renderer .uflinux-popup-card { box-shadow: none; }
 .uflinux-start-menu .start-heading { opacity: 0.7; padding: 3px 8px; }
 .uflinux-start-menu .start-apps { background: transparent; }
+/* Let empty application headers collapse and let the file heading set its own height. */
+.uflinux-start-menu .start-apps > header { min-height: 0; padding: 0; }
 .uflinux-start-menu .start-apps row { border-radius: 6px; padding: 0; }
 .uflinux-start-menu .start-apps row:selected { background: alpha(@theme_selected_bg_color, 0.45); }
 .uflinux-start-menu .start-app-row { min-height: 38px; padding: 2px 8px; }

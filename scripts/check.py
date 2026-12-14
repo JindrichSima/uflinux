@@ -229,8 +229,11 @@ assert (ROOT / "settings/core/src/tiling.rs").read_bytes() == (ROOT / "aports/pi
     "Keep the Pila and Settings layout models in sync"
 for key in ("pila", "pila-vendor"):
     assert lock["sources"][key]["sha512"] in recipe
-for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-desktop.patch",
-             "uflinux-session.patch", "uflinux-tiling.patch", "uflinux-vulkan.patch", "vulkan-probe.c"):
+pila_sources = shlex.split(re.search(r'^source="([^"]+)"', recipe, re.M).group(1))
+for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-adaptive-vblank.patch",
+             "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
+             "uflinux-vulkan.patch", "vulkan-probe.c"):
+    assert pila_sources.count(name) == 1, f"List {name} once in Pila's source array"
     digest = hashlib.sha512((ROOT / "aports/pila" / name).read_bytes()).hexdigest()
     assert f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}"
 gtk_layout = ":minimize,maximize,close"

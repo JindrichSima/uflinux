@@ -20,6 +20,47 @@ For RDP, log out to end the session. Pila rejects virtual keyboard input
 while locked, so the RDP desktop disables Lock and warns on Super+L.
 Local and nested sessions retain the normal lock screen.
 
+## Adaptive VBlank scheduling
+
+On local fixed-refresh displays, `render-late = true` uses the UFlinux
+adaptation of [Gamescope's VBlank scheduler](https://github.com/ValveSoftware/gamescope/blob/3b7dddb3841989c48c5a47f3c9675e46ceb9754c/src/vblankmanager.cpp).
+Pila learns how early to start each frame from the time between the scheduled
+wake and the later of KMS submission and GPU fence completion. This includes
+time lost when the event loop wakes late. Direct scanout measures submission
+alone and preserves the estimate for when compositing resumes.
+
+Each output starts with a 3 ms estimate. A sample more than 0.825 ms above
+the estimate replaces it immediately. Otherwise the new sample contributes
+2%. Composited samples have a 2.4 ms floor. Pila adds a 1.65 ms safety margin
+and allows for the busiest other output with a redraw pending. A mode change
+resets the estimates. This replaces two 128-frame histories and their scans
+with fixed-size state per output. It reuses the event loop's one-shot timer
+and adds no periodic wake-ups.
+
+If there is too little time left, Pila draws immediately. A held frame that
+misses its refresh disables holding on that output for two seconds. Locks,
+animations, newly opened or resized windows, missing GPU timing and stale
+VBlank timestamps retain Pila's early drawing safeguards. VRR and tearing
+bypass fixed-refresh scheduling. Headless and nested sessions are unchanged.
+Set `render-late = false` in your personal configuration for immediate drawing.
+
+### Defaults worth testing
+
+These are candidates for specific hardware profiles. The shipped settings
+are unchanged.
+
+* **Low-power or software rendering** — Turn off **Window previews** in
+  Settings. This also sets `switcher-previews = false`, avoiding live Alt+Tab
+  thumbnail rendering and frame callbacks to otherwise hidden windows.
+* **High-refresh panels** — If the preferred mode is 60 Hz and the native
+  resolution supports 120 Hz, try 120 Hz in Displays on mains power. Check
+  missed refreshes and power use before saving that mode as a default.
+  At 120 Hz the compositor has 8.33 ms per frame, half the 60 Hz budget.
+* **VRR displays** — Try **Variable refresh rate** per monitor for
+  variable-rate fullscreen workloads. Check desktop flicker at low frame
+  rates and transitions out of fullscreen before making it the default
+  for that display.
+
 ## Local GPU selection
 
 Pila 0.15 renders with OpenGL ES. On local DRM sessions UFlinux first checks
@@ -131,7 +172,39 @@ of baseline PSS and within 0.2 percentage points of baseline idle CPU with
 a 1% ceiling. Run separate physical tests for VRR, mixed refresh, fullscreen
 scanout and input latency. Headless results only exercise the software path.
 
+To isolate the scheduling change, compare otherwise identical Pila builds
+with and without `uflinux-adaptive-vblank.patch`, keeping `render-late` on
+in both. Start each session with `RUST_LOG=pila::frames=debug`. Check
+`held`, `margin_avg_ms`, `spare_min_ms`, `late`, `missed` and
+`latency_avg_ms` per output. The latency statistic measures redraw request
+to presentation. For a composited workload confirm `gpu_frames` is nonzero.
+For fullscreen scanout confirm `direct` is nonzero. A run with zero held
+frames cannot establish a benefit from adaptive timing.
+
 ## Local validation
+
+### Adaptive scheduling on virtual KMS
+
+Three alternating runs per debug build on x86_64 Alpine 3.25 used a
+fullscreen DMA-BUF client on a 1024×768 virtual KMS display at 60.004 Hz.
+Each run measured 600 presentations after 60 warm-up frames. Both builds
+used direct scanout, missed no measured refreshes and discarded no frames.
+The table gives medians. Pila's timing columns use the second five-second
+report of each run.
+
+| Scheduling | p99 in periods | Mean wake lead | Mean redraw to presentation | Mean frame CPU time |
+| --- | ---: | ---: | ---: | ---: |
+| Pila 0.15.0-r3 | 1.000 | 8.33 ms | 23.93 ms | 0.41 ms |
+| Adaptive 0.15.0-r4 | 1.000 | 2.17 ms | 17.74 ms | 0.44 ms |
+
+The later wake reduced redraw latency in this workload and left less time
+to absorb unexpected work. The test does not measure input-to-photon latency
+or establish an improvement on a composited desktop. The VM's software GPU
+lacked native fences. In a separate release APK test, Pila drew immediately
+when opening a software-rendered client and changing modes. Two frames were
+late during these transitions. Rendering resumed after a display power cycle.
+
+### Headless builds
 
 On x86_64 Alpine, three headless runs of 600 measured frames each at
 1920×1080 and 60 Hz with software rendering, Xwayland disabled, no desktop
