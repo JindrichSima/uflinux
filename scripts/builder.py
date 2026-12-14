@@ -496,7 +496,6 @@ BUILD_KEY = "build.ec.pub"
 # the desktop meta package cannot be resolved. The apps repository publishes both
 # keys at its root and the lock pins both.
 APPS_KEY = "uflinux3.ec384.pub"
-PREVIEW_APPS = {"uflinux-files", "uflinux-software", "uflinux-rds"}
 BROWSER_KEY = "uflinux-webbrowser.ec384.pub"
 APPS_TRUSTED_KEY = "etc/apk/keys/" + APPS_KEY
 APPS_BUNDLED_KEY = PROJECT / ("aports/uflinux/" + APPS_KEY)
@@ -1299,9 +1298,6 @@ class Builder:
             archive_tree(cargo, inputs / "cargo-sources.tar.gz", self.epoch, names)
 
     def sign(self):
-        preview = self.out / "preview-apps" / self.args.arch
-        if self.args.release and preview.exists():
-            raise ValueError("Release images require published apps")
         if not list(self.packages_dir.glob("*.apk")):
             raise RuntimeError("No package artifacts; run the packages stage first")
         self.tools()
@@ -1323,27 +1319,6 @@ class Builder:
             if keys is not None:
                 (incoming / (SIGNING_KEY + ".pub")).write_text(keys[package.name])
             self.resign(package, repo, "/incoming")
-        # Preview APKs come from the pinned apps build, each with its own
-        # ephemeral key. Never install those keys into the image trust store.
-        if preview.exists():
-            from sbom import apk_metadata
-            for shard in sorted(preview.iterdir()):
-                if shard.name not in PREVIEW_APPS:
-                    raise ValueError("Unexpected preview app: " + shard.name)
-                key_dir = incoming / shard.name
-                key_dir.mkdir(exist_ok=True)
-                shutil.copy2(shard / APPS_KEY, key_dir / APPS_KEY)
-                packages = sorted(shard.glob("*.apk"))
-                if not packages:
-                    raise ValueError("No preview APKs for " + shard.name)
-                for package in packages:
-                    info = apk_metadata(package)
-                    if (info["origin"] != shard.name or info["arch"] not in {self.args.arch, "noarch"}
-                            or not package.name.startswith(shard.name + "-")
-                            or package.name != f"{info['pkgname']}-{info['pkgver']}.apk"
-                            or (repo / package.name).exists()):
-                        raise ValueError("Invalid preview APK: " + package.name)
-                    self.resign(package, repo, "/incoming/" + shard.name)
         self.index(repo)
         final = self.out / "repository" / self.args.arch
         if final.exists():

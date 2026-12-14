@@ -27,8 +27,6 @@ jobs:
   checks:
     runs-on: ubuntu-26.04
     outputs:
-      preview: ${{ steps.matrix.outputs.preview }}
-      preview_enabled: ${{ steps.matrix.outputs.preview_enabled }}
       matrix: ${{ steps.matrix.outputs.matrix }}
       vm: ${{ steps.matrix.outputs.vm }}
       packages: ${{ steps.matrix.outputs.packages }}
@@ -54,11 +52,16 @@ jobs:
           # request only until the runner's shared IP uses up the quota.
           GH_TOKEN: ${{ github.token }}
         run: echo "tag=$(python3 scripts/kernel-release.py)" >> "$GITHUB_OUTPUT"
-      - name: Check Alpine package availability across all targets
-        id: availability
+      - id: matrix
         env:
           EVENT: ${{ github.event_name }}
           REF: ${{ github.ref }}
+          FULL: ${{ inputs.full_matrix }}
+          DEVICES: ${{ inputs.device_images }}
+        run: python3 scripts/ci-matrix.py
+      - name: Check Alpine and published apps package availability
+        env:
+          IMAGE_MATRIX: ${{ steps.matrix.outputs.matrix }}
           UFLINUX_KERNEL_TAG: ${{ steps.kernel.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/check-packages.py
@@ -71,14 +74,6 @@ jobs:
           shellcheck -x -S warning scripts/*.sh profiles/*.sh tests/*.sh settings/scripts/*.sh aports/uflinux/uflinux-session aports/uflinux/uflinux-autostart aports/uflinux/uflinux-compositor aports/uflinux/uflinux-network-init aports/connman/connman-vpn.initd settings/data/uflinux-acpid.initd settings/data/uflinux-power-button
           go install github.com/rhysd/actionlint/cmd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca
           "$(go env GOPATH)/bin/actionlint" -config-file .github/actionlint.yaml .github/workflows/build.yml
-      - id: matrix
-        env:
-          EVENT: ${{ github.event_name }}
-          REF: ${{ github.ref }}
-          PREVIEW: ${{ steps.availability.outputs.preview }}
-          FULL: ${{ inputs.full_matrix }}
-          DEVICES: ${{ inputs.device_images }}
-        run: python3 scripts/ci-matrix.py
 
   compile:
     needs: checks
@@ -171,52 +166,10 @@ jobs:
           compression-level: 0
           overwrite: true
 
-  # App main-branch builds do not publish. During the gap before the next
-  # apps release, build only the missing origins with throwaway keys.
-  preview-apps:
-    needs: checks
-    if: needs.checks.outputs.preview_enabled == 'true'
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.checks.outputs.preview) }}
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 360
-    env:
-      SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
-      ARCH: ${{ matrix.arch }}
-      PACKAGE: ${{ matrix.package }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: UFlinux-project/apps
-          ref: f450d76be14d5e19aea8c59443492d3a82e489a7
-          persist-credentials: false
-      - name: Prepare architecture emulation
-        if: matrix.arch != 'x86_64' && matrix.arch != 'aarch64'
-        run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y qemu-user-binfmt binfmt-support
-      - name: Build the app and its matching subpackages
-        run: |
-          sudo --preserve-env=SOURCE_DATE_EPOCH unshare --mount --pid --fork --kill-child \
-            python3 scripts/build.py --arch "$ARCH" --package "$PACKAGE" --stage packages
-          mkdir -p "preview/$PACKAGE"
-          cp "out/packages/$ARCH/"*.apk "preview/$PACKAGE/"
-          sudo cp ".state/$ARCH/root/var/lib/uflinux-apps/keys/uflinux3.ec384.pub" "preview/$PACKAGE/"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: preview-${{ matrix.arch }}-${{ matrix.package }}
-          path: preview
-          retention-days: 7
-          compression-level: 0
-          if-no-files-found: error
-          overwrite: true
-
   images:
-    needs: [checks, compile, preview-apps]
+    needs: [checks, compile]
     if: >-
-      !cancelled() && needs.checks.result == 'success' && needs.compile.result == 'success' &&
-      (needs.checks.outputs.preview_enabled != 'true' || needs.preview-apps.result == 'success')
+      !cancelled() && needs.checks.result == 'success' && needs.compile.result == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -238,12 +191,6 @@ jobs:
           pattern: package-shard-${{ matrix.arch }}-*
           merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.checks.outputs.preview_enabled == 'true'
-        with:
-          pattern: preview-${{ matrix.arch }}-*
-          merge-multiple: true
-          path: out/preview-apps/${{ matrix.arch }}
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
       - run: |
@@ -350,12 +297,11 @@ jobs:
           overwrite: true
 
   device-images:
-    needs: [checks, compile, preview-apps]
+    needs: [checks, compile]
     # Outside releases and explicit manual requests the devices matrix is empty,
     # and Actions refuses to evaluate a strategy with no vectors at all.
     if: >-
-      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.compile.result == 'success' &&
-      (needs.checks.outputs.preview_enabled != 'true' || needs.preview-apps.result == 'success')
+      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.compile.result == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -380,12 +326,6 @@ jobs:
           pattern: package-shard-${{ matrix.arch }}-*
           merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: needs.checks.outputs.preview_enabled == 'true'
-        with:
-          pattern: preview-${{ matrix.arch }}-*
-          merge-multiple: true
-          path: out/preview-apps/${{ matrix.arch }}
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
       - run: |

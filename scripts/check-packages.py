@@ -2,7 +2,6 @@
 """Check declared desktop/installer dependencies against every target repository."""
 import concurrent.futures
 import hashlib
-import importlib
 import io
 import json
 import os
@@ -17,9 +16,6 @@ import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from builder import browser_packages, device_packages, firmware_packages, kernels
-
-# ci-matrix owns the single definition of what counts as a release.
-ci_matrix = importlib.import_module("ci-matrix")
 
 root = Path(__file__).resolve().parents[1]
 lock = json.loads((root / "config/sources.lock.json").read_text())
@@ -241,13 +237,12 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 # input and the packages are checked against the live index (same policy as the
 # Nura suite).
 #
-# Only a release tag is gated on the result. The apps repository is published
-# independently of this one, so an ordinary check build must not fail because it
-# is briefly unavailable or mid-republish; there the outcome is a warning. The
-# image stage still needs the packages, so a release candidate cannot ship an
-# image that could not resolve them.
+# Every image uses the published apps. Fail before compilation if a target
+# architecture cannot resolve them, and report problems on other arches.
 apps = lock["apps"]
-APPS_REQUIRED = ci_matrix.is_release(os.environ.get("EVENT", ""), os.environ.get("REF", ""))
+image_matrix = os.environ.get("IMAGE_MATRIX")
+required_apps_arches = ({job["arch"] for job in json.loads(image_matrix)["include"]}
+                        if image_matrix is not None else set(apps["arches"]))
 
 
 def check_apps(arch):
@@ -277,14 +272,14 @@ def check_apps(arch):
     for _, name, op, wanted in CONSTRAINTS:
         if name in APPS_PACKAGES and not any(satisfies(v, op, wanted) for v in versions[name]):
             outdated.add(name)
-    if outdated and (APPS_REQUIRED or not outdated <= ci_matrix.PREVIEW_APPS):
+    if outdated:
         raise RuntimeError(f"{arch}: publish {', '.join(sorted(outdated))} before assembling images")
     if not any(name.partition("=")[0] == "uflinux-rds-moonlight-session"
                for name in capabilities.get("uflinux-rds-server", ())):
         raise RuntimeError(f"{arch}: publish uflinux-rds-server with the Moonlight session provider")
     if "uflinux-files-picker=1" not in capabilities.get("uflinux-files", ()):
         raise RuntimeError(f"{arch}: publish uflinux-files with Picker1 before assembling desktop images")
-    return f"{arch}: apps index provides {len(found)} packages", sorted(outdated)
+    return f"{arch}: apps index provides {len(found)} packages"
 
 
 # Both keys the image trusts have to still be published. The apps repository
@@ -301,31 +296,16 @@ def check_keys():
 
 
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-    preview = {}
     keys = pool.submit(check_keys)
     futures = {arch: pool.submit(check_apps, arch) for arch in apps["arches"]}
-    try:
-        print(keys.result())
-    except Exception as error:
-        if APPS_REQUIRED:
-            raise
-        print(f"warning: {error} (the apps repository is only required for releases)")
+    print(keys.result())
     for arch, future in futures.items():
         try:
-            message, outdated = future.result()
-            print(message)
-            if outdated:
-                preview[arch] = outdated
-                print(f"{arch}: building unpublished revisions from pinned apps sources: {outdated}")
+            print(future.result())
         except Exception as error:
-            if APPS_REQUIRED:
+            if arch in required_apps_arches:
                 raise
-            print(f"warning: {error} (the apps repository is only required for releases)")
-
-
-if output := os.environ.get("GITHUB_OUTPUT"):
-    with open(output, "a") as stream:
-        print("preview=" + json.dumps(preview), file=stream)
+            print(f"warning: {error}")
 
 
 # The kernel is deliberately not pinned: a build takes the newest kernel release, and

@@ -30,19 +30,11 @@ policy as the Nura suite).
 `aports/uflinux/uflinux3.ec384.pub` matches the published key, and
 `scripts/check-packages.py` re-checks the live indexes. Architectures the apps
 repository does not index never list it, because apk fails on an unreachable
-repository line. The apps index is only a hard gate on a release tag: the
-repository is published independently of this one, so an ordinary PR, main or
-manual build reports an unreachable or incomplete apps index as a warning
-instead of failing. A release still fails, because its images cannot resolve the
-desktop's own software without it. `check-packages.py` reads `EVENT` and `REF` to make
-that decision, and retries a transient 5xx from any index before reporting it.
-
-When Files, Software or RDS lag behind the desktop's minimum versions, non-release
-CI builds the affected apps and their subpackages from the apps commit pinned in
-the `preview-apps` job. Update that pin when raising a minimum beyond the pinned
-recipes. The image job verifies each shard with its temporary public key and
-signs the packages with the test image key. Once the published versions catch up,
-CI automatically uses them again. Release builds always require published versions.
+repository line. All builds install apps from the published repository. CI checks the
+signing keys and minimum package versions before compiling. A missing, outdated or
+unreachable index fails the check for architectures in the image matrix and produces
+a warning for the other architectures. The check retries transient HTTP 5xx errors.
+Publish updated app packages before raising the desktop's minimum versions.
 
 Kernel packages are fetched from the [kernel releases](https://github.com/UFlinux-project/kernel/releases)
 and are not pinned by tag either: a build resolves the newest release and checks

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from builder import PREVIEW_APPS, origins_for
+from builder import origins_for
 
 root = Path(__file__).resolve().parents[1]
 arches = json.loads((root / "config/architectures.json").read_text())
@@ -19,7 +19,7 @@ def is_release(event, ref):
     return event == "push" and ref.startswith("refs/tags/v")
 
 
-def configuration(event, ref, full=False, device_builds=False, preview=None):
+def configuration(event, ref, full=False, device_builds=False):
     release = is_release(event, ref)
     version = ref.removeprefix("refs/tags/v") if release else lock["distribution"]["version"]
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:_(?:alpha|beta|rc)[0-9]+)?", version):
@@ -27,9 +27,6 @@ def configuration(event, ref, full=False, device_builds=False, preview=None):
     # Ordinary commits smoke-test x86_64 only; releases and a full-matrix manual
     # dispatch cover every architecture.
     selected = list(arches) if release or full else ["x86_64"]
-    preview = {} if release else (preview or {})
-    app_jobs = [{"arch": arch, "runner": arches[arch]["runner"], "package": name}
-                for arch in selected for name in sorted(PREVIEW_APPS.intersection(preview.get(arch, [])))]
     matrix = {"include": [{"arch": arch, "runner": arches[arch]["runner"],
                            "cargo_jobs": arches[arch]["jobs"]} for arch in selected]}
     packages = {"include": [{"arch": arch, "runner": arches[arch]["runner"], "package": package,
@@ -47,8 +44,7 @@ def configuration(event, ref, full=False, device_builds=False, preview=None):
                                   "status": device["status"], "experimental": str(device["status"] == "experimental").lower()}
                                  for device_id, device in sorted(devices.items())
                                  for arch in device["arches"] if enabled]}
-    return {"preview": {"include": app_jobs}, "preview_enabled": str(bool(app_jobs)).lower(),
-            "matrix": matrix, "packages": packages, "vm": vm, "devices": device_matrix,
+    return {"matrix": matrix, "packages": packages, "vm": vm, "devices": device_matrix,
             "devices_enabled": str(enabled).lower(),
             "version": version, "release": str(release).lower()}
 
@@ -63,8 +59,7 @@ def main():
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         for key, value in {**configuration(os.environ.get("EVENT", ""),os.environ.get("REF", ""),
                            os.environ.get("FULL", "").lower() in ("true", "1"),
-                           os.environ.get("DEVICES", "").lower() in ("true", "1"),
-                           json.loads(os.environ.get("PREVIEW") or "{}")),
+                           os.environ.get("DEVICES", "").lower() in ("true", "1")),
                            "epoch": epoch, "cache": dependencies.hexdigest()}.items():
             output.write(f"{key}={json.dumps(value) if isinstance(value,dict) else value}\n")
 
