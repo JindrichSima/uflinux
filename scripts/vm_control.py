@@ -6,6 +6,13 @@ import re
 import socket
 import time
 
+# The resident desktop provides org.uflinux.Settings1. The old daemon APK
+# exists for upgrades and is deliberately absent from fresh installations.
+DESKTOP_PACKAGES = (
+    "uflinux", "uflinux-desktop", "pila", "uflinux-settings", "uflinux-settings-system",
+    "connman", "iwd", "busybox-openrc",
+)
+
 # The console prompt the boot tests wait for before sending a command. The
 # shipped prompt ends in "❯ " (etc/profile.d/30-uflinux-prompt.sh), but the
 # tests also drive shells without that drop-in: the initramfs rescue shell,

@@ -17,7 +17,7 @@ import time
 import pexpect
 from builder import LOCK, sha
 from boot_frames import trace
-from vm_control import (qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen,
+from vm_control import (qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen, DESKTOP_PACKAGES,
                         greeter_button, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
                         root_filesystem)
 
@@ -43,7 +43,12 @@ def command(args, state, installed=False, usb=False):
     if not shutil.which(emulator):
         raise RuntimeError("Missing " + emulator)
     memory = str(memory_mib(installed))
-    cmd = [emulator, "-machine", ARCHES["x86_64"]["machine"], "-m", memory, "-smp", "2",
+    machine = ARCHES["x86_64"]["machine"]
+    if args.mode == "uefi":
+        # With OVMF and Q35 the emulated HPET can intercept IRQ 8 on live
+        # boots. Route it directly to the RTC so hwclock receives its tick.
+        machine += ",hpet=off"
+    cmd = [emulator, "-machine", machine, "-m", memory, "-smp", "2",
            "-nographic", "-no-reboot",
            "-qmp", f"unix:{state / 'qmp.sock'},server=on,wait=off",
            "-vga", "none", "-device", "virtio-vga", "-device", "virtio-tablet-pci"]
@@ -358,9 +363,9 @@ def text_install_reboot_smoke(args, state, log):
             child.send("\r\x15" + value + "\t")
         wizard_next(child, screen, "I understand the listed disk changes")
         child.send("\t ")  # the acknowledgement is the control after the summary
-        # The progress page is what proves the install started. The page it ends on
-        # says both that it finished and how to leave it, so one wait covers both.
-        wizard_next(child, screen, "Preparing storage")
+        # Storage preparation can finish between two console reads. The log
+        # control stays visible through every phase of the running installer.
+        wizard_next(child, screen, "Scroll log")
         wait_for_screen(child, screen, "Installation complete", "Restart now", timeout=1800)
         child.send("\r")
         if child.expect([pexpect.EOF, "Restart failed", "Interactive authentication required"]) != 0:
@@ -530,16 +535,35 @@ def main():
             check_boot_errors(Path(log.name).read_text())
             guest(child, "df -h /; df -i /")
             guest(child, "test -e /run/uflinux-live; test $(id -un) = root; ! rc-service sshd status")
+            if args.mode == "uefi":
+                guest(child, "rc-service hwclock status; hwclock --show")
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             guest(child, f"apk info -e musl={musl} musl-utils={musl}")
-            guest(child, "apk info -e uflinux uflinux-desktop pila")
+            guest(child, "apk info -e " + shlex.join(DESKTOP_PACKAGES))
             guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES; apk info -e linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k')
             guest(child, "test -x /usr/bin/uflinux-desktop")
-            guest(child, "apk info -e connman iwd busybox-openrc uflinux-settings uflinux-settings-daemon uflinux-settings-system; connmanctl state; connmanctl services; ! pgrep -x ntpd; ! pgrep -x NetworkManager; ! pgrep -x chronyd; ! pgrep -x openntpd; ! pgrep -x wpa_supplicant")
+            guest(child, "connmanctl state; connmanctl services")
+            guest(child, "for name in ntpd NetworkManager chronyd openntpd wpa_supplicant; do "
+                         "if pgrep -x \"$name\"; then echo \"Unexpected service: $name\"; exit 1; fi; done")
             guest(child, "for n in $(seq 1 30); do pgrep -x pila >/dev/null && pgrep -f '[u]flinux-desktop --daemon' >/dev/null && break; sleep 1; done; if ! pgrep -x pila || ! pgrep -f '[u]flinux-desktop --daemon'; then "
                          "rc-status; cat /var/log/messages; "
                          "find /var/log -type f \\( -name '*greet*' -o -path '*/regreet/*' \\) "
                          "-exec tail -80 {} ';'; dmesg | tail -100; exit 1; fi")
+            # The serial login does not inherit the graphical session's private
+            # bus. The process can appear before it has registered Settings.
+            guest(child, r"""
+                for n in $(seq 1 30); do
+                    if pid=$(pgrep -u live -f '^/usr/bin/uflinux-desktop --daemon'); then
+                        bus=$(tr '\000' '\n' < "/proc/$pid/environ" | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+                        if [ -n "$bus" ] && DBUS_SESSION_BUS_ADDRESS="$bus" uflinux-settingsctl status >/dev/null; then
+                            exit 0
+                        fi
+                    fi
+                    sleep 1
+                done
+                echo 'Live Settings service did not answer on the desktop session bus'
+                exit 1
+            """, admin=False)
             if args.network_tests:
                 guest(child, "touch /run/uflinux-test-vm; apk add hostapd dnsmasq iw py3-gobject3")
                 transfer(child, ROOT / "tests/settings-network-vm.py", "/run/uflinux-settings-network.py")
@@ -617,7 +641,9 @@ def main():
                 guest(child, "grep -qw splash /proc/cmdline; ! grep -qw loglevel=7 /proc/cmdline",
                       admin=False)
                 guest(child, f"apk info -e musl={musl} musl-utils={musl}", admin=False)
-                guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e uflinux uflinux-desktop pila linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k", admin=False)
+                guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e "
+                      + shlex.join(DESKTOP_PACKAGES) + " linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k",
+                      admin=False)
                 # Authenticate doas normally before invoking the root-only test harness.
                 guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES', admin=False)
                 child.sendline("doas true")

@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import builder
+from vm_control import DESKTOP_PACKAGES
 from sbom import apk_metadata, generate
 
 
@@ -214,6 +215,9 @@ class PublicationTests(unittest.TestCase):
         for name in sorted(publisher.ALLOWED):
             if name in edges and publisher.required_in_iso(name):
                 self.assertIn(name, reachable, f"{name} is published but never installed")
+        for name in DESKTOP_PACKAGES:
+            self.assertNotIn(name, builder.ISO_EXCLUDED_PACKAGES)
+            self.assertIn(name, reachable, f"The VM expects {name} but the live profile does not install it")
 
     def test_retention_keeps_current_and_two_previous_generations(self):
         packages = {arch: ["uflinux-0.1.0-r0.apk"] for arch in publisher.ARCHES}

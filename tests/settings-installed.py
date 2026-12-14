@@ -61,23 +61,28 @@ assert not Path("/swapfile").exists(), "512 MiB of RAM is under the split, so no
 memory = int(next(l.split()[1] for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemTotal:")))
 assert memory <= 512 * 1024, "Run the reference test with 512 MiB RAM"
 
-def processes(name):
+def processes(name, argument=None):
     for path in Path("/proc").glob("[0-9]*/comm"):
         try:
-            if path.read_text().strip() == name and path.stat().st_uid == user.pw_uid:
-                yield int(path.parent.name)
-        except (OSError, ProcessLookupError):
+            if path.read_text().strip() != name or path.stat().st_uid != user.pw_uid:
+                continue
+            if argument and argument not in (path.parent / "cmdline").read_bytes().split(b"\0"):
+                continue
+            yield int(path.parent.name)
+        except OSError:
             pass
 
+def desktop_pid():
+    # The supervisor and the shell share an executable. Only the shell owns
+    # Settings, paints popups and must survive the entire exercise.
+    return next(processes("uflinux-desktop", b"--daemon"), None)
+
 for _ in range(90):
-    daemons = list(processes("uflinux-desktop"))
-    daemons = [pid for pid in daemons
-               if b"--daemon" in Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")]
-    if daemons:
+    service_pid = desktop_pid()
+    if service_pid:
         break
     time.sleep(1)
-assert daemons, "The installed graphical login did not start Settings service"
-service_pid = daemons[0]
+assert service_pid, "The installed graphical login did not start Settings service"
 environment = dict(item.split("=", 1) for item in Path(f"/proc/{service_pid}/environ").read_bytes().decode().split("\0") if "=" in item)
 environment["UFLINUX_SETTINGS_BENCH"] = "1"
 assert environment.get("WAYLAND_DISPLAY") and environment.get("DBUS_SESSION_BUS_ADDRESS")
@@ -124,15 +129,6 @@ def gui_pid():
 def desktop_status():
     return json.loads(run('uflinux-desktop', '--status'))
 
-def desktop_pid():
-    for path in Path('/proc').glob('[0-9]*/exe'):
-        try:
-            if path.resolve().name == 'uflinux-desktop' and path.parent.stat().st_uid == user.pw_uid:
-                return int(path.parent.name)
-        except OSError:
-            pass
-    raise AssertionError('Resident desktop was not found')
-
 # "ready" only reports the start menu's catalog, and a desktop that is absent,
 # unregistered, or still loading all answer with the same fallback document, so
 # keep the last reply and the process state for the failure message.
@@ -146,17 +142,15 @@ for _ in range(180):
         pass
     time.sleep(.5)
 else:
-    try:
-        alive = str(desktop_pid())
-    except AssertionError as missing:
-        alive = str(missing)
+    alive = str(desktop_pid() or 'missing')
     reason = subprocess.run(['pgrep', '-a', '-u', str(user.pw_uid), 'uflinux-desktop'],
                             text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
     raise AssertionError('Desktop did not become ready: last status ' + last_status
                          + ', desktop process ' + alive
                          + ', supervisor log ' + (DESKTOP_LOG.read_text()[-2000:] if DESKTOP_LOG.exists() else 'missing')
                          + ', desktop processes ' + (reason or 'none'))
-desktop = desktop_pid()
+desktop = service_pid
+assert desktop_pid() == desktop, 'Desktop restarted during login'
 initial_pss = pss(desktop)
 output = snapshot['displays']['outputs'][0]['name']
 started = time.monotonic()

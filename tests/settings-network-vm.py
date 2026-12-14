@@ -160,9 +160,6 @@ def connect(service, ssid):
 original_iwd = Path('/etc/conf.d/iwd').read_bytes()
 original_main = Path('/etc/iwd/main.conf').read_bytes()
 original_connman = Path('/etc/conf.d/connman').read_bytes()
-command('modprobe', 'mac80211_hwsim', 'radios=2')
-phys=sorted(p.name for p in Path('/sys/class/ieee80211').iterdir())
-assert len(phys)==2, 'The isolated VM must have exactly two simulated Wi-Fi radios'
 ap, station = 'ufap0', 'ufsta0'
 # The headless CLI has no polkit agent. Permit only this disposable VM's live
 # user to perform the connect/forget authorization exercised by this fixture.
@@ -177,6 +174,12 @@ try:
     policy_rule.chmod(0o644)
     command('rc-service', 'connman', 'stop')
     command('rc-service', 'iwd', 'stop')
+    # iwd replaces the default interfaces on discovery and deletes them on
+    # shutdown. Create the radios only after it has stopped so that the
+    # interface names stay valid between the sysfs lookup and iw dev del.
+    command('modprobe', 'mac80211_hwsim', 'radios=2')
+    phys=sorted(p.name for p in Path('/sys/class/ieee80211').iterdir())
+    assert len(phys)==2, 'The isolated VM must have exactly two simulated Wi-Fi radios'
     for entry in Path('/sys/class/net').iterdir():
         if (entry/'phy80211').exists(): command('iw','dev',entry.name,'del')
     command('iw','phy',phys[0],'interface','add',ap,'type','__ap')
@@ -336,5 +339,6 @@ finally:
     Path('/etc/conf.d/iwd').write_bytes(original_iwd)
     Path('/etc/iwd/main.conf').write_bytes(original_main)
     Path('/etc/conf.d/connman').write_bytes(original_connman)
-    command('modprobe','-r','mac80211_hwsim')
+    if Path('/sys/module/mac80211_hwsim').exists():
+        command('modprobe','-r','mac80211_hwsim')
     command('rc-service','iwd','start');command('rc-service','connman','start')
