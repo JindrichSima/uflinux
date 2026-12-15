@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cert=/etc/uflinux-repo/origin.pem
+openssl x509 -in "$cert" -checkend 86400 -noout
+openssl x509 -in "$cert" -text -noout | grep -q 'ASN1 OID: secp384r1'
+openssl verify -verify_hostname repo.uflinux.org -untrusted "$cert" "$cert"
+/usr/sbin/nginx -t
+/sbin/rc-service nginx reload

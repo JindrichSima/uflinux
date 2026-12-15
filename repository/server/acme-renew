@@ -1,0 +1,30 @@
+#!/bin/sh
+# Alpine runs this as root from /etc/periodic/weekly.
+set -eu
+umask 077
+export HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin
+domain=repo.uflinux.org
+certdir=/etc/acme/${domain}_ecc
+target=/etc/uflinux-repo
+test -s "$certdir/fullchain.cer" || exit 0
+acme() {
+    /usr/bin/acme.sh --home /usr/share/acme.sh --config-home /etc/acme "$@"
+}
+serving_current() {
+    expected=$(openssl x509 -in "$certdir/fullchain.cer" -noout -fingerprint -sha256) || return 1
+    served=$(timeout 10 openssl s_client -connect '[::1]:443' -servername "$domain" \
+        -verify_hostname "$domain" -verify_return_error </dev/null 2>/dev/null |
+        openssl x509 -noout -fingerprint -sha256) || return 1
+    test "$served" = "$expected"
+}
+trap 'if [ "$?" -ne 0 ]; then logger -p daemon.err -t uflinux-acme "Certificate renewal or nginx verification failed for $domain"; fi' EXIT
+acme --cron
+# Recover a missed installation or reload even if renewal is no longer due.
+if ! cmp -s "$certdir/fullchain.cer" "$target/origin.pem" ||
+   ! cmp -s "$certdir/$domain.key" "$target/origin.key" || ! serving_current; then
+    acme --install-cert -d "$domain" --ecc --key-file "$target/origin.key" \
+        --fullchain-file "$target/origin.pem" --reloadcmd "$target/acme-reload"
+    sleep 2
+    serving_current
+fi
+openssl x509 -in "$target/origin.pem" -checkend 604800 -noout

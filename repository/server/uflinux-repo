@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+description="Publish verified UFLinux APK snapshots"
+supervisor=supervise-daemon
+command=/usr/bin/python3
+command_args="-B -u /etc/uflinux-repo/activate.py"
+command_user=repo-publish
+output_log=/var/log/uflinux-repo.log
+error_log=/var/log/uflinux-repo.log
+umask=0022
+depend() {
+    need localmount
+}
