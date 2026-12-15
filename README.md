@@ -16,16 +16,18 @@ sudo env APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.25/uflinux \
   bash scripts/build.sh --arch x86_64 --version 0.1.0 --outdir out
 ```
 
-`APK_REPOSITORY_URL` is optional: builds default to the custom Pages domain
-`https://repo.uflinux.org/apk/v3.25/uflinux` for this repository (forks derive
-a `github.io` URL from `GITHUB_REPOSITORY`).
+UFLinux publishes applications, system packages, GPU drivers and kernels together.
+Keep the Alpine 3.25 main and community entries. On an existing 3.25 system,
+replace all previous UFLinux entries in `/etc/apk/repositories` and
+`/etc/apk/repositories.d/*.list` with this single line.
 
-Images additionally subscribe to UFLinux's apps repository
-`https://apps-repo.uflinux.org/`, which publishes the desktop's own software —
-`uflinux-files`, the software centre `uflinux-software`, the hardware inspector
-`uflinux-hardinfo2` and the system monitor `mission-center` — and installs it by
-default on the four architectures it indexes. It has its own signing key and
-its own pins in `config/sources.lock.json` (see `docs/building.md`).
+```text
+v3 https://repo.uflinux.org/apk/v3.25/uflinux
+```
+
+Check the signing keys in `/etc/apk/keys` against the distribution source before
+running `doas apk update` and `doas apk upgrade`. The signed index for each
+architecture is `Packages.adb`. Old repository addresses have no redirects.
 
 Run privileged builds on a disposable Linux host. Other architectures require
 QEMU binfmt registration. Local builds use development signing keys unless
@@ -81,7 +83,7 @@ x86 BIOS. Native POWER uses ext4 for boot. See the [installation guide](docs/ins
 for additional boot partitions. Board images overwrite the whole target device.
 
 - [GitHub setup and publishing](docs/github.md)
-- [This repository’s signing and Pages setup](docs/github-setup.md)
+- [This repository’s signing and SFTP setup](docs/github-setup.md)
 - [Build stages, outputs, and source verification](docs/building.md)
 - [Parallel package build validation](docs/parallel-build-validation.md)
 - [Boot-image compression](docs/compression.md)

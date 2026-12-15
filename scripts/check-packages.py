@@ -146,7 +146,7 @@ RETRIES = 3
 RETRY_DELAY = 10
 
 
-def index_entries(url):
+def fetch(url):
     for attempt in range(RETRIES):
         try:
             with urllib.request.urlopen(url, timeout=60) as response:
@@ -159,7 +159,11 @@ def index_entries(url):
             if attempt + 1 == RETRIES:
                 raise
         time.sleep(RETRY_DELAY * (attempt + 1))
-    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+    return data
+
+
+def index_entries(url):
+    with tarfile.open(fileobj=io.BytesIO(fetch(url)), ignore_zeros=True) as archive:
         return archive.extractfile("APKINDEX").read().decode()
 
 
@@ -245,28 +249,20 @@ required_apps_arches = ({job["arch"] for job in json.loads(image_matrix)["includ
                         if image_matrix is not None else set(apps["arches"]))
 
 
+catalog = json.loads(fetch(apps["url"] + "/manifest.json"))["catalog"]
+
+
 def check_apps(arch):
-    url = f"{apps['url']}/{arch}/APKINDEX.tar.gz"
-    try:
-        index = index_entries(url)
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            raise RuntimeError(
-                f"{arch}: apps repository index is missing at {url}; "
-                "restore the architecture in the apps repository before building"
-            ) from error
-        raise
-    found = set(re.findall(r"^P:(.+)$", index, re.M))
+    packages = [item for item in catalog[arch].values() if item["project"] == "apps"]
+    found = {item["name"] for item in packages}
     missing = APPS_PACKAGES - found
     if missing:
         raise RuntimeError(f"{arch}: apps packages unavailable: {', '.join(sorted(missing))}")
     capabilities = {}
     versions = {}
-    for entry in index.split("\n\n"):
-        fields = dict(line.split(":", 1) for line in entry.splitlines() if ":" in line)
-        if package := fields.get("P"):
-            capabilities.setdefault(package, set()).update(fields.get("p", "").split())
-            versions.setdefault(package, set()).add(fields["V"])
+    for item in packages:
+        capabilities.setdefault(item["name"], set()).update(item.get("provides", []))
+        versions.setdefault(item["name"], set()).add(item["version"])
     # Mixed desktop releases can pull in the old compositor through RDS.
     outdated = set()
     for _, name, op, wanted in CONSTRAINTS:

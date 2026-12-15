@@ -15,7 +15,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import builder
-from kernel_packages import SITE as KERNEL_SITE
 from builder import (DEVICES, device_environment, device_image_name, device_nura_repository,
                      device_partitions, device_partition_script, device_packages,
                      device_repositories, device_target, device_uuids, device_verify_image)
@@ -139,18 +138,14 @@ class DeviceRootfsTests(unittest.TestCase):
         lines = device_repositories("/repo", "aarch64").splitlines()
         self.assertEqual(lines[0], "/repo")
         self.assertEqual(len(lines), 5, lines)
-        self.assertTrue(all(line in ("/repo", "/repo/aarch64/Packages.adb") or line.startswith("https://") for line in lines),
+        self.assertTrue(all(line in ("/repo", "/repo/aarch64/Packages.adb", "/image-apps.adb") or line.startswith("https://") for line in lines),
                         lines)
 
     def test_shipped_image_points_at_the_published_repository(self):
         lines = device_repositories("https://example.invalid/uflinux/0.1.0", "aarch64").splitlines()
-        self.assertEqual(lines[0], "https://example.invalid/uflinux/0.1.0")
-        # A shipped machine reads the kernel from the kernel repository's own site rather
-        # than from copies this release carried, and that line is the one that is not a
-        # plain URL: apk needs the keyword to ask for the index format the site serves.
-        self.assertEqual(lines[-1], "v3 " + KERNEL_SITE)
-        self.assertTrue(all(line.startswith("https://") for line in lines[:-1]), lines)
-        self.assertEqual(len(lines), 5, lines)
+        self.assertEqual(lines, ["v3 https://example.invalid/uflinux/0.1.0",
+                                 "https://cdn.alpinelinux.org/v3.25/main",
+                                 "https://cdn.alpinelinux.org/v3.25/community"])
 
     def test_nura_suite_stays_out_of_the_repositories_file(self):
         # A visible Nura line makes apk's solver unresolvable for any install
@@ -167,7 +162,7 @@ class DeviceRootfsTests(unittest.TestCase):
         for arch in builder.ARCHES:
             with self.subTest(arch=arch):
                 lines = device_repositories("/repo", arch).split()
-                self.assertIn(builder.LOCK["apps"]["url"], lines)
+                self.assertIn("/image-apps.adb", lines)
 
     def test_shared_desktop_and_boot_tools_are_installed(self):
         packages = device_packages(DEVICES["vm"], "x86_64")

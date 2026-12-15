@@ -20,21 +20,11 @@ repositories remain on the named
 stable branch so security revisions can be incorporated. Their resolved package
 versions and hashes are recorded; a pinned minirootfs does not freeze those repos.
 
-The `apps` section pins UFLinux's own apps repository, which publishes the
-desktop's own software (`uflinux-files`, `uflinux-software`, `uflinux-hardinfo2`
-and `mission-center`, all installed by default): its URL, signing key, key hash
-and indexed architectures. The index itself is not pinned by hash: the repository
-is republished whenever its packages are rebuilt, so the URL is the pin (the same
-policy as the Nura suite).
-`scripts/check.py` verifies the pins and that
-`aports/uflinux/uflinux3.ec384.pub` matches the published key, and
-`scripts/check-packages.py` re-checks the live indexes. Architectures the apps
-repository does not index never list it, because apk fails on an unreachable
-repository line. All builds install apps from the published repository. CI checks the
-signing keys and minimum package versions before compiling. A missing, outdated or
-unreachable index fails the check for architectures in the image matrix and produces
-a warning for the other architectures. The check retries transient HTTP 5xx errors.
-Publish updated app packages before raising the desktop's minimum versions.
+The `apps` section pins the unified repository URL, public key hashes and architectures.
+Image builds verify the signed `Packages.adb` and filter it to application origins.
+This keeps the staged OS packages and exact kernel release authoritative during assembly.
+The temporary application index is signed using a disposable build key.
+Publish new applications before raising minimum desktop dependency versions.
 
 Kernel packages are fetched from the [kernel releases](https://github.com/UFlinux-project/kernel/releases)
 and are not pinned by tag either: a build resolves the newest release and checks
@@ -62,9 +52,7 @@ export APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.25/uflinux
 sudo --preserve-env=APK_REPOSITORY_URL bash scripts/build.sh --arch x86_64
 ```
 
-`APK_REPOSITORY_URL` is optional: builds from the distribution repository
-default to `https://repo.uflinux.org/apk/v3.25/uflinux`, and other repositories
-derive `https://OWNER.github.io/REPO/apk/v3.25/uflinux` from `GITHUB_REPOSITORY`.
+The default `APK_REPOSITORY_URL` is `https://repo.uflinux.org/apk/v3.25/uflinux`.
 
 `--stage` accepts `bootstrap`, `packages`, `sign`, `image`, `device`, `verify`, or `all`.
 With `--device TARGET`, `device` (or `all`) assembles an installed device disk

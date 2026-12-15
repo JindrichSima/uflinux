@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare a draft before Pages deployment, then publish it after deployment succeeds."""
+"""Prepare a draft before APK deployment, then publish it after deployment succeeds."""
 import argparse
 import json
 import os

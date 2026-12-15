@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Fetch the published repository history before replacing the Pages site."""
+"""Fetch the published repository history before publishing a new OS generation."""
 import json
 import os
 from pathlib import Path
 import re
-import subprocess
 import time
 import urllib.error
 import urllib.request
 
-from builder import ARCHES, LOCK, repository_url
+from builder import ARCHES, repository_url
 
 
 def open_repository_url(url, timeout):
@@ -25,42 +24,10 @@ def open_repository_url(url, timeout):
             time.sleep(retry_delay)
 
 
-def earlier_branch_publishes(url):
-    """Whether the Alpine branch this one replaces still publishes a repository.
-
-    The first release of a new branch has no history under its own path, and that
-    404 has to be distinguishable from a site that went missing or a URL that was
-    typed wrong: the previous branch answering is what says the site is alive and
-    this branch simply starts here."""
-    branch = LOCK['alpine']['branch']
-    major, _, minor = branch.removeprefix('v').partition('.')
-    if not minor.isdigit() or int(minor) == 0:
-        return False
-    earlier = url.replace(f'/apk/{branch}/', f'/apk/v{major}.{int(minor) - 1}/')
-    try:
-        with urllib.request.urlopen(earlier + '/releases.json', timeout=30) as response:
-            return bool(response.read(1))
-    except (urllib.error.URLError, OSError):
-        return False
-
-
 repository = repository_url(os.environ.get('APK_REPOSITORY_URL'))
 destination = Path('out/previous/repository')
-try:
-    with open_repository_url(repository + '/releases.json', timeout=30) as response:
-        manifest = response.read(1024 * 1024 + 1)
-except urllib.error.HTTPError as error:
-    if error.code != 404:
-        raise
-    # A missing Pages repository is only acceptable before the first release.
-    result = subprocess.run(['gh', 'api', 'repos/{}/releases/latest'.format(os.environ['GITHUB_REPOSITORY'])],
-                            text=True, capture_output=True)
-    if result.returncode == 0 or 'HTTP 404' not in result.stderr:
-        if not earlier_branch_publishes(repository):
-            raise RuntimeError('Published repository history is unavailable: ' + result.stderr) from error
-        print(f'{repository} publishes for the first time; the history starts with this release.',
-              flush=True)
-else:
+with open_repository_url(repository + '/releases.json', timeout=30) as response:
+    manifest = response.read(1024 * 1024 + 1)
     if len(manifest) > 1024 * 1024:
         raise ValueError('Repository history exceeds its size limit')
     history = json.loads(manifest)

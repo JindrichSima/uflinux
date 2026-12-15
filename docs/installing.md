@@ -183,16 +183,18 @@ not copied by the installer.
 
 ## Updates and configuration
 
-The installed repository list contains UFLinux's signed custom repository, the
-matching Alpine stable `main` and `community` repositories, and UFLinux's apps
-repository (`https://apps-repo.uflinux.org/`, which publishes the desktop's own
-software and is signed by its own `uflinux3.ec384.pub` key that
-`uflinux-release` installs).
+UFLinux publishes applications, system packages, GPU drivers and kernels together.
+Keep the Alpine 3.25 main and community entries. On an existing 3.25 system,
+replace all previous UFLinux entries in `/etc/apk/repositories` and
+`/etc/apk/repositories.d/*.list` with this single line.
 
-```sh
-doas apk update
-doas apk upgrade
+```text
+v3 https://repo.uflinux.org/apk/v3.25/uflinux
 ```
+
+Check the signing keys in `/etc/apk/keys` against the distribution source before
+running `doas apk update` and `doas apk upgrade`. The signed index for each
+architecture is `Packages.adb`. Old repository addresses have no redirects.
 
 Do not mix edge packages or another Alpine release branch into this system. A
 branch upgrade requires an explicitly tested UFLinux release for the new branch.

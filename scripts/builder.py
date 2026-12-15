@@ -24,7 +24,7 @@ import zlib
 import zipfile
 
 from kernel_packages import (KEY as KERNEL_KEY, LIVE_TARGET, kernel_index, kernels,
-                             kernel_fingerprint, kernel_repository, live_flavor, stage_kernels)
+                             kernel_fingerprint, live_flavor, stage_kernels)
 
 PROJECT = Path(__file__).resolve().parents[1]
 LOCK = json.loads((PROJECT / "config/sources.lock.json").read_text())
@@ -106,33 +106,15 @@ def device_partition_script(layout, uuids, bios=False):
 
 
 def device_repositories(source, arch):
-    """Package sources for a device rootfs: the UFLinux repo, Alpine, then apps.
-
-    *source* is the UFLinux repository line: the path of the copied signed
-    repository while building, or the published URL in a shipped image. The
-    pinned Nura suite is deliberately not listed here: apk solves against every
-    repository in the file, and Nura's postmarketos-mkinitfs conflicts with the
-    Alpine mkinitfs that uflinux-initramfs requires, so a visible Nura line
-    makes any install that pulls in a kernel unresolvable. The profile reaches
-    Nura through `apk fetch --repository` instead (device_nura_repository).
-    The apps repository is listed, because uflinux-desktop-meta depends on the
-    desktop's own software, which only it carries. It indexes few architectures
-    and apk 3 fails the whole transaction on a line whose index 404s, so the
-    line is omitted elsewhere.
-    """
+    """Keep local, pinned kernel and system packages authoritative during builds."""
     alpine = LOCK["alpine"]
-    lines = [source, f"{alpine['mirror']}/{alpine['branch']}/main",
+    remote = "://" in source
+    lines = ["v3 " + source if remote else source, f"{alpine['mirror']}/{alpine['branch']}/main",
              f"{alpine['mirror']}/{alpine['branch']}/community"]
-    if arch in LOCK["apps"]["arches"]:
-        lines.append(LOCK["apps"]["url"])
-    if arch in kernels()["packages"]:
-        # A build resolves the kernel from the copies of this release's kernel that it
-        # staged itself, so a kernel published between two of its steps cannot change
-        # the kernel half way through. A shipped system reads the kernel repository's
-        # own site, since those copies exist only inside the build that made them.
-        line = kernel_repository(arch) if "://" in source else kernel_index(source, arch)
-        if line:
-            lines.append(line)
+    if not remote:
+        lines.append("/image-apps.adb")
+        if arch in kernels()["packages"]:
+            lines.append(kernel_index(source, arch))
     return "\n".join(lines) + "\n"
 
 
@@ -886,21 +868,9 @@ def signature_names(path):
     return names
 
 
-# The distribution repository is published on GitHub Pages with a custom
-# domain; unless APK_REPOSITORY_URL overrides it (e.g. a fork on github.io),
-# images point here by default.
-DEFAULT_REPOSITORY_HOST = "repo.uflinux.org"
-
-
 def repository_url(value):
     if not value:
-        repo = os.environ.get("GITHUB_REPOSITORY", "")
-        if repo and repo.split("/", 1)[0].lower() != "uflinux-project":
-            owner, name = repo.split("/", 1)
-            suffix = "" if name.lower() == owner.lower() + ".github.io" else "/" + name
-            value = f"https://{owner.lower()}.github.io{suffix}/apk/{LOCK['alpine']['branch']}/uflinux"
-        else:
-            value = f"https://{DEFAULT_REPOSITORY_HOST}/apk/{LOCK['alpine']['branch']}/uflinux"
+        value = LOCK["apps"]["url"]
     parsed = urllib.parse.urlsplit(value)
     if parsed.scheme != "https" or not parsed.netloc or parsed.username is not None or parsed.password is not None or parsed.query or parsed.fragment:
         raise ValueError("APK_REPOSITORY_URL must be an HTTPS directory URL")
@@ -942,6 +912,39 @@ class Builder:
         """Trust every key a package from the apps repository can be signed by."""
         for name, bundled in APPS_TRUSTED_KEYS:
             self.put(name, bundled.read_text())
+
+    def stage_apps_index(self):
+        """Filter signed metadata so live OS packages cannot supersede the image inputs."""
+        self.put_apps_keys()
+        arch = self.args.arch
+        source = LOCK["apps"]["url"]
+        index = self.root / "unified.adb"
+        with urllib.request.urlopen(f"{source}/{arch}/Packages.adb", timeout=60) as response:
+            index.write_bytes(response.read(8 * 1024**2))
+        trusted = self.root / "index-trust"
+        trusted.mkdir(exist_ok=True)
+        shutil.copyfile(APPS_BUNDLED_KEY, trusted / APPS_KEY)
+        self.chroot("apk", "--keys-dir", "/index-trust", "verify", "/unified.adb")
+        data = json.loads(self.chroot("apk", "adbdump", "--format", "json", "/unified.adb",
+                                      stdout=subprocess.PIPE).stdout)
+        origins = {"hylki", "mission-center", "uflinux-files", "uflinux-hardinfo2", "uflinux-rds",
+                   "uflinux-rds-moonlight", "uflinux-software", "uflinux-webbrowser"}
+        files = [p["name"] + "-" + p["version"] + ".apk" for p in data["packages"]
+                 if p.get("origin", p["name"]) in origins]
+        if not files:
+            raise RuntimeError("Missing desktop applications in unified index")
+        # This temporary key signs only the build's filtered index.
+        with tempfile.TemporaryDirectory(dir=self.root) as temp:
+            private = Path(temp) / "image-apps"
+            run(["openssl", "ecparam", "-name", "secp384r1", "-genkey", "-noout", "-out", private])
+            run(["openssl", "pkey", "-in", private, "-pubout", "-out",
+                 self.root / "etc/apk/keys/image-apps.pub"])
+            self.chroot("apk", "mkndx", "--index", "/unified.adb", "--filter-spec",
+                        "${name}-${version}.apk", "--pkgname-spec",
+                        source + "/" + arch + "/${hash}/${name}-${version}.apk",
+                        "--sign-key", "/" + str(private.relative_to(self.root)),
+                        "-o", "/image-apps.adb", *files)
+        self.chroot("apk", "verify", "/image-apps.adb")
 
     def bind(self, source, destination):
         path = self.root / destination.lstrip("/")
@@ -1459,12 +1462,8 @@ class Builder:
                    "--repository", "/repo", "--repository", f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/main",
                    "--repository", f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/community"]
         if self.args.arch in LOCK["apps"]["arches"]:
-            # uflinux-desktop-meta pulls the desktop's own software, which only
-            # the apps repository carries. mkimage seeds the APKROOT keyring from
-            # the chroot, so trust the apps keys there for the run;
-            # uflinux-release ships the same files in the installed system.
-            self.put_apps_keys()
-            command += ["--repository", LOCK["apps"]["url"], "--hostkeys"]
+            self.stage_apps_index()
+            command += ["--repository", "/image-apps.adb", "--hostkeys"]
         arch = self.args.arch
         if arch in LIVE_TARGET:
             directory = self.root / "image-kernels" / arch
@@ -1606,21 +1605,7 @@ class Builder:
             raise RuntimeError("Missing signed repository; run the sign stage first")
         self.put(TRUSTED_KEY, public.read_text())
         if arch in LOCK["apps"]["arches"]:
-            # uflinux-desktop-meta pulls the desktop's own software from the apps
-            # repository, so the device rootfs needs its index and signing keys up
-            # front. The second key is the web browser's own, which the apps
-            # repository's copy of those packages keeps.
-            apps = LOCK["apps"]
-            for name, url, sha256 in ((APPS_KEY, apps["repository_key"], apps["repository_key_sha256"]),
-                                      (BROWSER_KEY, apps["browser_key"], apps["browser_key_sha256"])):
-                key = self.cache / "downloads" / ("apps-" + name)
-                download_pinned(url, sha256, "sha256", key)
-                (keys / name).write_bytes(key.read_bytes())
-                (keys / name).chmod(0o644)
-            # The apps index is deliberately not pinned: the repository is
-            # republished whenever its packages are rebuilt, so the URL itself is
-            # the pin. apk fetch below downloads the current index itself, so
-            # there is nothing to cache here.
+            self.stage_apps_index()
         if nura:
             # The key file name is what apk records in the signature check.
             name = urllib.parse.urlparse(nura["repository_key"]).path.rsplit("/", 1)[-1]
@@ -1701,6 +1686,9 @@ class Builder:
             # not part of the image; the shipped system points at the published
             # release repository instead, as uflinux-release advertises.
             root.put("etc/apk/repositories", device_repositories(self.url, arch))
+            for scratch in ("image-apps.adb", "unified.adb", "etc/apk/keys/image-apps.pub"):
+                (root.root / scratch).unlink(missing_ok=True)
+            remove_tree(root.root / "index-trust")
             snapshot = self.root / "device-image" / name
             remove_tree(snapshot)
             staging = snapshot / "rootfs"
@@ -1796,14 +1784,11 @@ class Builder:
             shutil.rmtree(repo)
         shutil.copytree(self.out / "repository" / self.args.arch, repo)
         if self.args.arch in LOCK["apps"]["arches"]:
-            # uflinux-desktop-meta pulls the desktop's own software, which only
-            # the apps repository carries, and the build chroot lists Alpine
-            # alone.
-            self.put_apps_keys()
+            self.stage_apps_index()
             repositories = self.root / "etc/apk/repositories"
             text = repositories.read_text()
-            if LOCK["apps"]["url"] not in text:
-                repositories.write_text(text + LOCK["apps"]["url"] + "\n")
+            if "/image-apps.adb" not in text:
+                repositories.write_text(text + "/image-apps.adb\n")
             self.chroot("apk", "update")
         self.chroot("apk", "upgrade", "--repository", "/repo")
         self.verify_musl_installed()
