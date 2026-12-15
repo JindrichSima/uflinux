@@ -34,11 +34,18 @@ class DesktopDefaults(unittest.TestCase):
             marker = home / ".uflinux-amberol-first"
             music = home / "My Music"
             music.mkdir()
-            env = dict(os.environ, HOME=tmp, XDG_CACHE_HOME=str(home / "cache"))
+            # dash rejects hyphens in function names. Put the mock on PATH
+            # so the launcher resolves the same executable name on every shell.
+            lookup = home / "xdg-user-dir"
+            lookup.write_text('#!/bin/sh\necho "$HOME/My Music"\n')
+            lookup.chmod(0o755)
+            env = dict(os.environ, HOME=tmp, XDG_CACHE_HOME=str(home / "cache"),
+                       PATH=tmp + os.pathsep + os.environ["PATH"])
+
             def launch(*args):
                 return subprocess.check_output(
-                    ["sh", "-c", 'xdg-user-dir() { echo "$HOME/My Music"; }\n' + script, "test", *args],
-                    text=True, env=env)
+                    ["sh", "-c", script, "test", *args], text=True, env=env)
+
             self.assertEqual(launch(), "")
             marker.touch()
             self.assertEqual(launch(), str(music))
