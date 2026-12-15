@@ -1,0 +1,32 @@
+#!/bin/sh
+# Read a Cloudflare token on stdin. acme.sh persists it in the root-only config for renewal.
+set -eu
+umask 077
+export HOME=/root
+CF_Token=$(cat)
+case "$CF_Token" in
+    ''|*[!A-Za-z0-9_-]*) echo 'Missing or invalid Cloudflare token' >&2; exit 1 ;;
+esac
+export CF_Token
+CF_Zone_ID=$(cat /etc/uflinux-repo/cloudflare-zone)
+export CF_Zone_ID
+acme() {
+    /usr/bin/acme.sh --home /usr/share/acme.sh --config-home /etc/acme --server letsencrypt "$@"
+}
+result=0
+# When replacing a token, run a new DNS challenge so the hook persists it.
+set --
+if [ -s /etc/acme/repo.uflinux.org_ecc/fullchain.cer ] &&
+   ! printf "%s\n" "CF_Token='$CF_Token'" | grep -Fxq -f - /etc/acme/repo.uflinux.org_ecc/repo.uflinux.org.conf; then
+    set -- --force
+fi
+acme --issue "$@" --dns dns_cf -d repo.uflinux.org --keylength ec-384 --dnssleep 60 || result=$?
+case $result in
+    0|2) ;;
+    *) exit "$result" ;;
+esac
+unset CF_Token
+acme --install-cert -d repo.uflinux.org --ecc \
+    --key-file /etc/uflinux-repo/origin.key \
+    --fullchain-file /etc/uflinux-repo/origin.pem \
+    --reloadcmd /etc/uflinux-repo/acme-reload

@@ -1,0 +1,69 @@
+name: Publish unified APK repository
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      publisher_sha:
+        required: true
+        type: string
+      epoch:
+        required: true
+        type: string
+      revision:
+        required: true
+        type: string
+    secrets:
+      APK_SIGNING_PRIVATE_KEY:
+        required: true
+      REPO_SFTP_PRIVATE_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: >-
+      github.repository_owner == 'UFlinux-project' &&
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    concurrency:
+      group: unified-repository-publication
+      cancel-in-progress: false
+    env:
+      PROJECT: ${{ github.event.repository.name }}
+      REPO_SFTP_HOST: ${{ vars.REPO_SFTP_HOST }}
+      REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
+      REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
+      REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
+      BOOTSTRAP: ${{ !inputs.publisher_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: UFlinux-project/uflinux
+          ref: ${{ inputs.publisher_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: inputs.publisher_sha != ''
+        with:
+          name: repository-input
+          path: input
+      - name: Prepare isolated publisher and check IPv6
+        run: |
+          set -eu
+          mkdir -p input
+          docker build -t uf-publisher repository
+          bash repository/ipv6.sh
+      - name: Verify, sign and deliver
+        env:
+          SIGNING_KEY: ${{ secrets.APK_SIGNING_PRIVATE_KEY }}
+          DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+          EPOCH: ${{ inputs.epoch || '0' }}
+          REVISION: ${{ inputs.revision || github.sha }}
+        run: |
+          docker run --rm --network host --tmpfs /tmp:mode=1777 \
+            -v "$PWD:/src:ro" -v "$PWD/input:/input:ro" \
+            -e PROJECT -e BOOTSTRAP -e SIGNING_KEY -e DEPLOY_KEY -e REVISION -e EPOCH \
+            -e REPO_SFTP_HOST -e REPO_SFTP_PORT -e REPO_SFTP_USER -e REPO_SFTP_KNOWN_HOSTS uf-publisher

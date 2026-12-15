@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Single writer. Work only on private copies of untrusted incoming files."""
+import fcntl
+import json
+import os
+import re
+import shutil
+import stat
+import tempfile
+import time
+import traceback
+from pathlib import Path
+
+from feed import (ARCHES, PROJECTS, EXTRA, NAME, DIGEST, catalog, metadata, require,
+                  sha, verify_manifest)
+
+BASE = Path('/srv/uflinux')
+LIVE = BASE / 'live'
+KEYS = Path('/etc/uflinux-repo/keys')
+RESERVE = 5 * 1024**3
+
+
+def copy_regular(source, dest, limit):
+    fd = os.open(source, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        info = os.fstat(fd)
+        require(stat.S_ISREG(info.st_mode) and info.st_size <= limit, 'invalid upload')
+        require(shutil.disk_usage(BASE).free > RESERVE + info.st_size, 'space reserve')
+        with dest.open('xb') as out:
+            remaining = info.st_size
+            while remaining:
+                data = stream.read(min(remaining, 1024**2))
+                require(data, 'short upload')
+                out.write(data)
+                remaining -= len(data)
+
+
+def allowed(path):
+    if path in {n for files in EXTRA.values() for n in files}:
+        return True
+    arch, _, name = path.partition('/')
+    return arch in ARCHES and (name == 'Packages.adb' or NAME.fullmatch(name))
+
+
+def unchanged(files, project):
+    return {path: value for path, value in files.items() if value[0] not in (project, 'index')}
+
+
+def activate(project, job, staging):
+    prefix = BASE / 'incoming' / project / job
+    copy_regular(prefix.with_suffix('.ready'), staging / 'manifest.json', 8 << 20)
+    copy_regular(prefix.with_suffix('.sig'), staging / 'manifest.sig', 4096)
+    manifest = verify_manifest(staging, KEYS)
+    require(manifest['id'] == job and manifest['project'] == project, 'wrong uploader')
+    current = LIVE / 'current'
+    old = verify_manifest(current, KEYS) if current.exists() else None
+    if manifest['base'] != (old['id'] if old else None):
+        return 'conflict'
+    files = manifest['files']
+    if old:
+        require(unchanged(files, project) == unchanged(old['files'], project), 'foreign changes')
+        before, after = old['versions'], manifest['versions']
+        require(set(after) == set(PROJECTS), 'invalid projects')
+        for other in PROJECTS:
+            if other != project:
+                require(before[other] == after[other], 'changed other revision')
+        require(after[project]['epoch'] >= before[project]['epoch'], 'older revision')
+    else:
+        require(project == 'uflinux', 'only uflinux can initialize')
+        seed = json.loads((BASE / 'seed/seed.json').read_text())
+        expected = {p.split('/', 1)[1]: [p.split('/')[0], h] for p, h in seed.items()}
+        require({p: v for p, v in files.items() if v[0] != 'index'} == expected, 'seed mismatch')
+    for arch in ARCHES:
+        (staging / arch).mkdir()
+    for path, (owner, digest) in files.items():
+        require(allowed(path) and DIGEST.fullmatch(digest), 'invalid path or hash')
+        obj = BASE / 'objects' / digest
+        if not obj.exists():
+            source = (BASE / 'seed' / owner / path if not old and owner in PROJECTS
+                      else prefix.with_suffix('.' + digest))
+            tmp = staging / 'blob'
+            copy_regular(source, tmp, 2 << 30)
+            require(sha(tmp) == digest, 'checksum mismatch')
+            tmp.chmod(0o644)
+            tmp.rename(obj)
+        os.link(obj, staging / path)
+    records = catalog(staging, KEYS)
+    require(records == manifest['catalog'] and metadata(staging, records) == files,
+            'catalog, ownership or content mismatch')
+    history = json.loads((staging / 'releases.json').read_bytes())
+    for arch, entries in records.items():
+        require({name for row in history for name in row['packages'][arch]} ==
+                {n for n, p in entries.items() if p['project'] == 'uflinux'}, 'OS history mismatch')
+        for name, item in entries.items():
+            dest = staging / arch / item['hashes']
+            dest.mkdir(exist_ok=True)
+            os.link(staging / arch / name, dest / name)
+    for key in KEYS.glob('*.pub'):
+        shutil.copyfile(key, staging / key.name)
+    shutil.copyfile(Path(__file__).with_name('index.html'), staging / 'index.html')
+    staging.chmod(0o755)
+    target = LIVE / job
+    require(not target.exists(), 'duplicate publication')
+    staging.rename(target)
+    link = LIVE / '.next'
+    link.unlink(missing_ok=True)
+    link.symlink_to(job)
+    link.replace(current)
+    return 'active'
+
+
+def cleanup():
+    now = time.time()
+    snapshots = sorted((p for p in LIVE.iterdir() if re.fullmatch('[a-f0-9]{32}', p.name)
+                        and p != (LIVE / 'current').resolve()), key=lambda p: p.stat().st_mtime)
+    for path in snapshots[:-2]:
+        shutil.rmtree(path)
+    for obj in (BASE / 'objects').iterdir():
+        if obj.stat().st_nlink == 1:
+            obj.unlink()
+    for pattern in ('incoming/*/*', 'status/*'):
+        for path in BASE.glob(pattern):
+            if now - path.lstat().st_mtime > 86400:
+                if path.is_dir() and not path.is_symlink():
+                    shutil.rmtree(path)
+                else:
+                    path.unlink(missing_ok=True)
+
+
+def process():
+    for project in PROJECTS:
+        for ready in (BASE / 'incoming' / project).glob('*.ready'):
+            job = ready.stem
+            if not re.fullmatch('[a-f0-9]{32}', job) or not ready.is_file():
+                continue
+            status = BASE / 'status' / (project + '-' + job)
+            try:
+                with tempfile.TemporaryDirectory(dir=LIVE) as tmp:
+                    state = activate(project, job, Path(tmp))
+            except Exception:
+                traceback.print_exc()
+                state = 'rejected'
+            print(project, job, state, flush=True)
+            status.with_suffix('.tmp').write_text(state + '\n')
+            status.with_suffix('.tmp').replace(status)
+            for path in ready.parent.glob(job + '.*'):
+                if not path.is_dir():
+                    path.unlink(missing_ok=True)
+            cleanup()
+
+
+if __name__ == '__main__':
+    with (LIVE / 'lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        last = 0
+        while True:
+            try:
+                process()
+                if time.time() - last > 3600:
+                    cleanup()
+                    last = time.time()
+            except Exception:
+                traceback.print_exc()
+            time.sleep(3)

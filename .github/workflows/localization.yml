@@ -15,7 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     container: fedora:latest
     steps:
-      - run: dnf -qy install git make gettext python3
+      # diffutils: the step below compares the regenerated CLI template with the
+      # committed one through `diff`, and the container's git does not provide it.
+      - run: dnf -qy install git make gettext python3 diffutils
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Extract and validate translations
         working-directory: settings/po
