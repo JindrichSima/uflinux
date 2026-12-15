@@ -1,0 +1,19 @@
+--- a/src/blur.rs
++++ b/src/blur.rs
+@@ -1263,7 +1263,15 @@
+         let region = RegionAttributes { rects };
+         let started = std::time::Instant::now();
+         let out = region_rects(&region, bounds);
+-        assert!(started.elapsed() < std::time::Duration::from_millis(5));
++        // The budget is a wall-clock one, and the packaging build runs this test on
++        // architectures it emulates, where the same work takes longer without
++        // anything about the compositor being slower. The recipe raises it there.
++        // The assertions below are the ones that say the decomposition worked.
++        let budget_ms = std::env::var("PILA_TEST_REGION_BUDGET_MS")
++            .ok()
++            .and_then(|budget| budget.parse().ok())
++            .unwrap_or(5);
++        assert!(started.elapsed() < std::time::Duration::from_millis(budget_ms));
+         assert!(out.len() <= MAX_REGION_RECTS, "{} rects", out.len());
+         assert!(out.iter().any(|r| r.contains((1, 1))));
+         assert!(out.iter().any(|r| r.contains((998, 998))));
