@@ -20,7 +20,7 @@ from gi.repository import GLib
 
 
 MENUS = ('start', 'network', 'sound', 'power')
-TITLES = {'start': 'Start menu', 'network': 'Network', 'sound': 'Sound', 'power': 'Power'}
+TITLES = {'start': 'Start menu', 'network': 'Network', 'sound': 'Sound', 'power': 'Power', 'bluetooth': 'Bluetooth'}
 BUTTONS = {'start': 'Menu', 'network': 'Network unavailable', 'sound': 'Audio unavailable', 'power': 'External power'}
 
 
@@ -71,7 +71,12 @@ def main():
     parser.add_argument('--desktop-pid', type=int)
     parser.add_argument('--rounds', type=int, default=100)
     parser.add_argument('--input', choices=('cli', 'panel', 'pointer'), default='cli')
+    parser.add_argument('--include-bluetooth', action='store_true',
+                        help='Also exercise Bluetooth via CLI, even without an adapter')
     args = parser.parse_args()
+    if args.include_bluetooth and args.input != 'cli':
+        parser.error('Bluetooth can only be opened reliably via CLI without an adapter')
+    menus = (*MENUS, 'bluetooth') if args.include_bluetooth else MENUS
     if args.rounds < 1:
         parser.error('rounds must be positive')
     binary = os.environ['UFLINUX_DESKTOP_BIN']
@@ -138,14 +143,14 @@ def main():
     results = {}
     memory = {}
     try:
-        # Exercise all four controls before measuring retained resources.
-        for menu in MENUS:
+        # Exercise all selected controls before measuring retained resources.
+        for menu in menus:
             results[menu] = {'initial': measure(menu), 'samples': []}
         if args.desktop_pid:
             time.sleep(1)
             memory['warm'] = resources()
         for _ in range(args.rounds):
-            for menu in MENUS:
+            for menu in menus:
                 results[menu]['samples'].append(measure(menu))
         for result in results.values():
             for field, summary in [('paint_ms', 'paint_p95_ms'),

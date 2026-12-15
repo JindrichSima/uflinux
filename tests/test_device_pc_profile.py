@@ -109,14 +109,27 @@ class DevicePcProfileTests(unittest.TestCase):
             self.assertEqual(line.count("mitigations="), 1, line)
             self.assertIn("mitigations=off", line)
 
-    def test_the_media_shows_the_menu_for_five_seconds(self):
-        # The shipped policy, and a machine that has never recorded a choice.
+    def test_live_media_always_shows_the_menu_for_thirty_seconds(self):
+        for policy, environment in (
+            (None, None),
+            ("boot_menu=hidden\n", None),
+            ("boot_menu=menu\n", {"UFLINUX_BOOT_MENU": "hidden"}),
+        ):
+            with self.subTest(policy=policy, environment=environment):
+                result = self.menu(policy=policy, environment=environment, variant="live")
+                self.assertIn("set uflinux_menu=1\n", result)
+                self.assertIn('if [ "$uflinux_menu" = 1 ]; then\n'
+                              '    set timeout=30\n    set timeout_style=menu\n', result)
+
+    def test_an_installed_machine_can_show_the_menu_for_five_seconds(self):
         result = self.menu("root=UUID=abc", policy="mitigations=off\nboot_menu=menu\n")
         self.assertIn("set uflinux_menu=1", result)
-        self.assertIn("set timeout=5", result)
+        self.assertIn("set timeout=5\n", result)
+        self.assertNotIn("set timeout_style=", result)
 
     def test_an_installed_machine_boots_straight_through_the_boot_loader(self):
         result = self.menu("root=UUID=abc", policy="mitigations=off\nboot_menu=hidden\n")
+        self.assertIn("set timeout=0\n", result)
         self.assertIn("set uflinux_menu=0", result)
         # The countdown is only asked for inside the block the line guards, so a
         # hidden menu never sets a video mode and the screen is never repainted.

@@ -49,18 +49,29 @@ uflinux-settingsctl mitigations status
 ```
 
 Other page names are `bluetooth`, `displays`, `audio`, `power`, `performance`, `default-apps`, `datetime`, `appearance`, `tiling`,
-`remote-desktop`, `printing`, `nvidia`, `screen-capture` and `about`. The Network panel provides connection selection, credentials and
-radio controls, split into Wi-Fi, Ethernet and VPN tabs. Audio and the
-Sound panel split devices into Output and Input tabs;
-Power provides battery status, brightness and power modes. Tabs share one fixed
-frame, so switching them never resizes the window or the flyout, and a tab is
-built only once its hardware appears in a snapshot. Controls for absent
-hardware are hidden; use the arrow beside an input or output volume slider to
-choose its audio device. Advanced options are
-available from each panel's Settings link. `--quick-settings` is an alias for the
-Network panel. Escape, an outside click or a repeated taskbar click dismisses the
-active panel. The taskbar draws the flyout on the monitor that owns it. The GUI reuses its
-process and exits after its last window closes; no shell processes poll status.
+`remote-desktop`, `printing`, `nvidia`, `screen-capture` and `about`.
+
+Each taskbar panel has a gear that opens its page in Settings. Short lists fit
+their contents and long lists scroll. Switching tabs keeps the panel size stable.
+
+* **Network** shows Wi-Fi, Ethernet and VPN tabs when multiple connection types
+  are available. The switch in the Wi-Fi view controls only that radio.
+  Use **Scan** to refresh networks or **More options** to join hidden or
+  enterprise networks. A VPN connection's menu includes **Remove**.
+* **Bluetooth** puts the radio switch beside the title. Choose **Add Device**
+  to scan, **More options** to receive files or a device name to see its controls.
+* **Sound** has Output and Input tabs. Select the device name to change the
+  default device. Select a speaker or microphone icon to mute that device or
+  application. Applications appear while they have active audio streams.
+* **Power** shows battery levels and brightness for controllable displays.
+  When power modes are available, select the leaf for **Power saver**, the
+  scales for **Balanced** or the speedometer for **Performance**. The
+  highlighted icon shows the active mode.
+
+`--quick-settings` is an alias for the Network panel. Escape, an outside
+click or a repeated taskbar click dismisses the active panel. The taskbar
+draws the flyout on the monitor that owns it. The GUI reuses its process
+and exits after its last window closes. No shell processes poll status.
 
 Screen Capture configures `uflinux-screencapture`, the tool launched by Print Screen. It
 sets the screenshot format and folder, clipboard copying, flash, cursor capture and delay,
@@ -132,19 +143,15 @@ status needs no polkit action because the daemon only stats the runlevel and
 started markers. Driver packages such as `hplip` or `gutenprint` are not
 shipped and install on demand.
 
-NVIDIA Graphics installs the open NVIDIA driver, which is published as the
-optional `uflinux-nvidia` package rather than shipped on the ISO. One switch
-runs `apk add`, and because the package pins `linux-uflinux-nvidia-nvidia-open`
-to its own version, the transaction also pulls the matching `nvidia` kernel
-flavour, so the shared libraries and the GPU kernel modules always agree. The
-page is the supported way to install the package: an `apk add` in a terminal
-resolves and runs the triggers, but it adds no boot entry, so the machine keeps
-booting the stock kernel and the driver stays unloaded. Nothing else in the
-system can pick that kernel up: the boot partition is only mounted while the
-machine is being installed, and the boot entries are a static file the
-installer wrote for the one kernel the image shipped with, so the same switch
-also copies the new kernel and initramfs onto the boot partition and adds an
-entry for them. That entry comes from the same generator the installer used, so
+On compatible x86_64 hardware the installer downloads `uflinux-nvidia` when
+online. The NVIDIA Graphics switch in Settings also lets you install it later.
+The package depends on the bootable `linux-uflinux-nvidia` kernel and pins
+`linux-uflinux-nvidia-nvidia-open` to the userspace driver version. A private
+GLVND dispatch directory lets the desktop use both the NVIDIA and Mesa graphics
+libraries. The installer builds the initramfs on the mounted boot partition.
+When installing later, Settings copies the kernel and initramfs there.
+Both paths add a boot entry, which running `apk add` alone would omit.
+That entry comes from the same generator the installer used, so
 it offers the same three boot modes, reuses the root device, microcode files
 and arguments of the entry already there, and picks up the mitigation policy
 the Performance page maintains. It is inserted as a fenced block ahead of the
@@ -391,8 +398,11 @@ after confirmation.
 ## Displays and other panels
 
 Select a numbered display in the preview or its matching tab. Drag to align
-edges and centers, or enter exact horizontal and vertical positions. An action
-bar appears after an edit. Cancel discards the draft and Apply tests it.
+edges and centers, or expand **Position** to enter exact horizontal and vertical
+coordinates. Drag the **Scale** slider or use the arrow keys to step from
+50% to 400% in 25-point increments. The slider also includes a stop for the
+display's current custom scale. An action bar appears after an edit. Cancel
+discards the draft and Apply tests it.
 
 Display settings use the compositor's output-management protocol for advertised
 resolution/refresh modes, fractional scale, transforms, placement and enablement.
@@ -404,9 +414,9 @@ Missing outputs, duplicate identities, unavailable modes and invalid saved layou
 recover to a usable preferred-mode display. A rejected saved combination receives
 one bounded fallback attempt. Compositor rejection is reported as an error.
 
-VRR controls require protocol support and still need compatible physical hardware.
-Pila 0.15 uses SDR and reports its OpenGL ES renderer to Settings. The HDR
-control is disabled. See the [Pila integration notes](pila.md) for limitations.
+The **Variable refresh rate** switch appears only on displays that advertise
+adaptive sync. Searching for VRR takes you to a compatible monitor when one is
+available. See the [Pila integration notes](pila.md) for hardware limitations.
 
 DDC uses bounded asynchronous ddcutil VCP 0x10
 operations against a connected DRM/EDID identity; unsupported monitors show an

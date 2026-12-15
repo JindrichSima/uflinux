@@ -111,7 +111,7 @@ for _ in $(seq 1 100); do
     sleep .1
 done
 "$UFLINUX_DESKTOP_BIN" --status | python3 -c 'import json,sys; assert json.load(sys.stdin)["ready"]'
-for panel in network sound power; do
+for panel in network bluetooth sound power; do
     "$UFLINUX_DESKTOP_BIN" --panel "$panel" --output HEADLESS-1
     "$UFLINUX_DESKTOP_BIN" --status | python3 -c 'import json,sys; s=json.load(sys.stdin); assert s["popup"] == sys.argv[1] and s["output"] == "HEADLESS-1", s' "$panel"
     "$UFLINUX_DESKTOP_BIN" --panel "$panel" --output HEADLESS-1
@@ -186,7 +186,7 @@ if [ "${UFLINUX_TEST_TASKBAR:-0}" = 1 ]; then
     "$UFLINUX_DESKTOP_BIN" --status | python3 -c 'import json,sys; assert json.load(sys.stdin)["popup"] is None'
 fi
 for _ in $(seq 1 10); do
-    for panel in network sound power; do
+    for panel in network bluetooth sound power; do
         "$UFLINUX_DESKTOP_BIN" --panel "$panel" --output HEADLESS-1
     done
     "$UFLINUX_DESKTOP_BIN" --start-menu --output HEADLESS-1

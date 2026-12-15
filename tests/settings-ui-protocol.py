@@ -268,17 +268,35 @@ page('displays')
 canvas=wait(lambda:find('Display layout'),'The layout preview must have an accessible name')
 outputs=state()['displays']['outputs']
 first=next(o for o in outputs if o['enabled'])
+position=wait(lambda:find('Position','list item'),'Missing Position expander')
+assert not any(a.name.startswith(('Horizontal position','Vertical position','Drag displays to arrange'))
+               or a.name in ('High dynamic range','Pila currently supports SDR output only.')
+               for a in tree() if a.getState().contains(pyatspi.STATE_SHOWING))
+scale=wait(lambda:find('Scale','slider'),'Missing stepped Scale slider')
+stops=sorted({step/4 for step in range(2,17)} | {outputs[0]['scale']})
+percent=f"{outputs[0]['scale']*100:.2f}".rstrip('0').rstrip('.')+'%'
+assert scale.queryValue().currentValue==stops.index(outputs[0]['scale']) and find(percent,'label'), \
+    'Scale must show the current percentage at its matching stop'
+if outputs[0]['adaptive_sync_control']:
+    assert find('Variable refresh rate','switch'), 'VRR must be a switch'
+else:
+    assert find('Variable refresh rate') is None, 'Unsupported display offered VRR'
+width=max(o['x']+o['current']['width']/o['scale'] for o in outputs if o['enabled'])
+height=max(o['y']+o['current']['height']/o['scale'] for o in outputs if o['enabled'])
+driver=str(Path('/tmp/uflinux-ui-driver/pointer-driver'))
+# The expander's header is an AdwActionRow without an AT-SPI click action.
+rect=position.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+x,y=str(rect.x+rect.width//2),str(rect.y+rect.height//2)
+command(driver,x,y,x,y,str(int(width)),str(int(height)))
 field=wait(lambda:find('Horizontal position · '+first['name'],'spin button'),
            lambda:'Horizontal position is unavailable: '+diagnostics())
+assert find('Vertical position · '+first['name'],'spin button')
 before=field.queryValue().currentValue
 # The frame contains the fitted layout; choose a point within its first monitor.
 rect=canvas.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-width=max(o['x']+o['current']['width']/o['scale'] for o in outputs if o['enabled'])
-height=max(o['y']+o['current']['height']/o['scale'] for o in outputs if o['enabled'])
 factor=min((rect.width-24)/width,(rect.height-24)/height)
 x=int(rect.x+(rect.width-width*factor)/2+(first['x']+first['current']['width']/first['scale']*.3)*factor)
 y=int(rect.y+(rect.height-height*factor)/2+(first['y']+first['current']['height']/first['scale']*.4)*factor)
-driver=str(Path('/tmp/uflinux-ui-driver/pointer-driver'))
 command(driver,str(x),str(y),str(x+30),str(y+8),str(int(width)),str(int(height)))
 wait(lambda:field.queryValue().currentValue!=before,'Dragging did not update the numeric position control')
 # Pila puts the top-left display at the origin after a layout change.

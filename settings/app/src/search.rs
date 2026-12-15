@@ -5,6 +5,7 @@ use crate::{
     widgets::{page_icon, tr},
 };
 use adw::prelude::*;
+use settings_core::Displays;
 use std::{cell::RefCell, rc::Rc};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -28,7 +29,6 @@ const SETTINGS: &[(&str,&str,&str,&str)] = &[
     ("displays", mark("Scale"), "Scale", mark("zoom dpi size")),
     ("displays", mark("Orientation"), "Orientation", mark("rotation rotate")),
     ("displays", mark("Variable refresh rate"), "Variable refresh rate", mark("vrr adaptive sync")),
-    ("displays", mark("High dynamic range"), "High dynamic range", mark("hdr")),
     ("displays", mark("Brightness"), "Brightness", mark("backlight ddc")),
     ("audio", mark("Output volume"), "output", mark("sound speakers headphones mute balance playback")),
     ("audio", mark("Microphone"), "input", mark("sound mic input volume mute recording")),
@@ -208,6 +208,27 @@ fn rank(entries: &[Entry], query: &str) -> Vec<usize> {
     results.into_iter().map(|(_, i)| i).collect()
 }
 
+fn vrr_monitor<'a>(displays: &'a Displays, selected: Option<&str>) -> Option<&'a str> {
+    if !displays.available {
+        return None;
+    }
+    displays
+        .outputs
+        .iter()
+        .filter(|o| o.adaptive_sync_control)
+        .min_by_key(|o| (Some(o.name.as_str()) != selected, !o.enabled))
+        .map(|o| o.name.as_str())
+}
+
+pub fn refresh_availability(app: &App, previous: &Displays, current: &Displays) {
+    if vrr_monitor(previous, None).is_some() != vrr_monitor(current, None).is_some()
+        && let Some(entry) = app.search_entry.upgrade()
+        && !entry.text().is_empty()
+    {
+        entry.emit_by_name::<()>("changed", &[]);
+    }
+}
+
 pub fn install(
     app: &Rc<App>,
     window: &adw::ApplicationWindow,
@@ -215,6 +236,7 @@ pub fn install(
     search: &gtk::SearchEntry,
     sidebar: &gtk::Stack,
 ) {
+    app.search_entry.set(Some(search));
     let entries = Rc::new(std::cell::LazyCell::new(index));
     let matches = Rc::new(RefCell::new(Vec::new()));
     let list = gtk::ListBox::new();
@@ -250,8 +272,14 @@ pub fn install(
             found.clear();
         } else {
             *found = rank(&index, &text);
-            if !settings.upgrade().is_some_and(|app| app.state.borrow().bluetooth.available) {
-                found.retain(|i| index[*i].destination.page != "bluetooth");
+            if let Some(app) = settings.upgrade() {
+                let state = app.state.borrow();
+                let vrr = vrr_monitor(&state.displays, None).is_some();
+                found.retain(|i| {
+                    let dest = index[*i].destination;
+                    (state.bluetooth.available || dest.page != "bluetooth")
+                        && (vrr || dest.target != "Variable refresh rate")
+                });
             }
         }
         rows.remove_all();
@@ -421,6 +449,15 @@ pub fn reveal(app: &Rc<App>) {
         return;
     }
     app.destination.set(None);
+    if dest.target == "Variable refresh rate"
+        && let Some(monitors) = find(&body, "monitors").and_downcast::<gtk::Stack>()
+        && let Some(name) = vrr_monitor(
+            &app.state.borrow().displays,
+            monitors.visible_child_name().as_deref(),
+        )
+    {
+        monitors.set_visible_child_name(name);
+    }
     if let Some(tabs) = find(&body, "page-tabs").and_downcast::<gtk::Stack>() {
         let tab = match dest.target {
             "Device profiles" | "Applications" | "Mute output" => "output",
@@ -485,6 +522,28 @@ pub fn reveal(app: &Rc<App>) {
 mod tests {
     use super::*;
     #[test]
+    fn vrr_search_selects_a_capable_monitor_even_when_vrr_is_off() {
+        let mut displays = Displays {
+            available: true,
+            outputs: ["HDMI-1", "DP-1", "DP-2"]
+                .map(|name| settings_core::Output {
+                    name: name.into(),
+                    enabled: true,
+                    ..Default::default()
+                })
+                .into(),
+            ..Default::default()
+        };
+        assert_eq!(vrr_monitor(&displays, None), None);
+        displays.outputs[1].adaptive_sync_control = true;
+        displays.outputs[2].adaptive_sync_control = true;
+        assert_eq!(vrr_monitor(&displays, Some("HDMI-1")), Some("DP-1"));
+        assert_eq!(vrr_monitor(&displays, Some("DP-2")), Some("DP-2"));
+        displays.available = false;
+        assert_eq!(vrr_monitor(&displays, None), None);
+    }
+
+    #[test]
     fn ranked_destinations() {
         let entries = index();
         for (q, page, target) in [
@@ -492,6 +551,7 @@ mod tests {
             ("microhpone", "audio", "input"),
             ("clock", "datetime", "Automatic date and time"),
             ("flash", "screen-capture", "Flash screen when capturing"),
+            ("vrr", "displays", "Variable refresh rate"),
             ("delay", "screen-capture", "Delay before capture (seconds)"),
             ("capture target", "screen-capture", "Capture target"),
             ("audio source", "screen-capture", "Audio"),
@@ -514,7 +574,7 @@ mod tests {
                 "{q}"
             );
         }
-        for q in ["", "  ", "xyzzy"] {
+        for q in ["", "  ", "xyzzy", "hdr", "high dynamic range"] {
             assert!(rank(&entries, q).is_empty());
         }
         let hits = rank(&entries, "codec");

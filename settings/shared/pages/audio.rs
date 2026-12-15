@@ -4,104 +4,180 @@ use std::cell::{Cell, RefCell};
 /// Compact controls for the status menu. Full Settings retains its detailed selectors.
 pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
     unavailable(app, parent, Surface::Quick);
+    let frame = column();
+    parent.append(&frame);
+    let target = frame.downgrade();
+    let weak = Rc::downgrade(app);
+    app.bind_for(Surface::Quick, &frame, move |s| {
+        let (Some(frame), Some(app)) = (target.upgrade(), weak.upgrade()) else {
+            return;
+        };
+        frame.set_visible(s.audio.available);
+        if s.audio.available && frame.first_child().is_none() {
+            quick_tabs(&app, &frame);
+        }
+    });
+}
+
+fn quick_tabs(app: &Rc<App>, frame: &gtk::Box) {
     let stack = gtk::Stack::builder()
         .hhomogeneous(true)
         .vhomogeneous(true)
         .build();
     let switcher = gtk::StackSwitcher::new();
     switcher.set_stack(Some(&stack));
-    let frame = column();
     frame.append(&switcher);
     frame.append(&stack);
-    parent.append(&frame);
     let output = column();
     quick_device(app, &output, false);
     applications(app, &output, Surface::Quick, false);
-    stack.add_titled(&output, Some("output"), "Output");
+    stack.add_titled(&output, Some("output"), &tr("Output"));
     let input = column();
     quick_device(app, &input, true);
     applications(app, &input, Surface::Quick, true);
-    stack.add_titled(&input, Some("input"), "Input");
+    stack.add_titled(&input, Some("input"), &tr("Input"));
 }
 
 fn unavailable(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
-    let label = description("");
+    let label = description("Audio is unavailable or still starting.");
     parent.append(&label);
     let target = label.downgrade();
     app.bind_for(surface, &label, move |state| {
         if let Some(label) = target.upgrade() {
             label.set_visible(!state.audio.available);
-            label.set_text(&crate::widgets::tr("Audio is unavailable or still starting."));
         }
     });
 }
 
-fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
-    let group = column();
-    parent.append(&group);
-    let target = group.downgrade();
-    app.bind_for(Surface::Quick, &group, move |state| {
-        if let Some(group) = target.upgrade() {
-            group.set_visible(if input {
-                !state.audio.inputs.is_empty()
-            } else {
-                !state.audio.outputs.is_empty()
-            });
+fn default_device(audio: &Audio, input: bool) -> Option<&AudioDevice> {
+    if input {
+        audio.inputs.iter().find(|d| d.name == audio.default_input)
+    } else {
+        audio
+            .outputs
+            .iter()
+            .find(|d| d.name == audio.default_output)
+    }
+}
+
+pub(super) fn mute_button(
+    app: &Rc<App>,
+    input: bool,
+    name: &str,
+    read: impl Fn(&Snapshot) -> bool + 'static,
+    action: impl Fn(bool) -> Action + 'static,
+) -> gtk::ToggleButton {
+    let mute = gtk::ToggleButton::new();
+    mute.add_css_class("flat");
+    mute.add_css_class("quick-icon");
+    flyout::named(&mute, name);
+    let weak = Rc::downgrade(app);
+    let updating = Rc::new(Cell::new(false));
+    let guard = updating.clone();
+    mute.connect_toggled(move |button| {
+        if !guard.get()
+            && let Some(app) = weak.upgrade()
+        {
+            app.execute(action(button.is_active()), None);
         }
     });
-    let label = if input {
-        "Input volume"
+    let target = mute.downgrade();
+    app.bind_for(Surface::Quick, &mute, move |s| {
+        if let Some(button) = target.upgrade() {
+            let muted = read(s);
+            updating.set(true);
+            button.set_active(muted);
+            updating.set(false);
+            let icon = match (input, muted) {
+                (true, true) => "microphone-sensitivity-muted-symbolic",
+                (true, false) => "microphone-sensitivity-high-symbolic",
+                (false, true) => "audio-volume-muted-symbolic",
+                (false, false) => "audio-volume-high-symbolic",
+            };
+            if button.icon_name().as_deref() != Some(icon) {
+                button.set_icon_name(icon);
+            }
+        }
+    });
+    mute
+}
+
+fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
+    let group = flyout::group();
+    parent.append(&group);
+    let empty = if input {
+        description("No input devices")
     } else {
-        "Output volume"
+        description("No output devices")
     };
-    section(&group, if input { "Input" } else { "Output" });
-    let control = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-    control.set_hexpand(true);
+    parent.append(&empty);
+    let device_name = flyout::label("");
+    device_name.add_css_class("heading");
+    let target = group.downgrade();
+    let heading = device_name.downgrade();
+    app.bind_for(Surface::Quick, &group, move |s| {
+        if let (Some(group), Some(heading)) = (target.upgrade(), heading.upgrade()) {
+            let devices = if input {
+                &s.audio.inputs
+            } else {
+                &s.audio.outputs
+            };
+            group.set_visible(!devices.is_empty());
+            empty.set_visible(s.audio.available && devices.is_empty());
+            let current = default_device(&s.audio, input);
+            let name = current.map(|device| {
+                if device.description.is_empty() {
+                    &device.name
+                } else {
+                    &device.description
+                }
+            });
+            if let Some(name) = name {
+                heading.set_text(name);
+            } else {
+                heading.set_text(&tr("Choose a device"));
+            }
+        }
+    });
+    let device = flyout::line();
+    device.append(&device_name);
+    device.append(&gtk::Image::from_icon_name("go-next-symbolic"));
+    let control = flyout::line();
+    control.add_css_class("quick-row");
+    control.append(&mute_button(
+        app,
+        input,
+        &if input {
+            tr("Mute microphone")
+        } else {
+            tr("Mute output")
+        },
+        move |s| default_device(&s.audio, input).is_some_and(|d| d.muted),
+        move |muted| Action::SetMute {
+            input,
+            device: String::new(),
+            muted,
+        },
+    ));
     let scale = slider_control(
         app,
         Surface::Quick,
-        label,
-        move |state| {
-            let (devices, current) = if input {
-                (&state.audio.inputs, &state.audio.default_input)
-            } else {
-                (&state.audio.outputs, &state.audio.default_output)
-            };
-            devices
-                .iter()
-                .find(|device| &device.name == current)
-                .map(|device| device.volume)
-                .unwrap_or(0.)
+        if input {
+            flyout::mark("Input volume")
+        } else {
+            flyout::mark("Output volume")
         },
+        move |s| default_device(&s.audio, input).map_or(0., |device| device.volume),
         move |percent| Action::SetVolume {
             input,
             device: String::new(),
             percent,
         },
     );
+    flyout::percent(&scale);
     control.append(&scale);
-    let popover = gtk::Popover::new();
-    let weak = Rc::downgrade(app);
-    popover.connect_show(move |_| {
-        if let Some(app) = weak.upgrade() {
-            app.submenu_epoch
-                .set(app.submenu_epoch.get().wrapping_add(1));
-            app.submenu_open.set(true);
-        }
-    });
-    let weak = Rc::downgrade(app);
-    popover.connect_closed(move |_| {
-        // The compositor can report focus loss while the popup is being dismissed.
-        let epoch = weak.upgrade().map(|app| app.submenu_epoch.get());
-        let weak = weak.clone();
-        glib::timeout_add_local_once(std::time::Duration::from_millis(250), move || {
-            if let Some(app) = weak.upgrade() {
-                if Some(app.submenu_epoch.get()) == epoch {
-                    app.submenu_open.set(false);
-                }
-            }
-        });
-    });
+    group.append(&control);
+    let popover = flyout::popover(app);
     let list = column();
     list.add_css_class("audio-devices");
     let scroll = gtk::ScrolledWindow::builder()
@@ -112,18 +188,18 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
         .build();
     popover.set_child(Some(&scroll));
     let menu = gtk::MenuButton::builder()
-        .icon_name("go-next-symbolic")
+        .direction(gtk::ArrowType::Up)
+        .child(&device)
         .popover(&popover)
         .build();
+    menu.add_css_class("quick-selector");
     let accessible = if input {
-        "Choose input device"
+        tr("Choose input device")
     } else {
-        "Choose output device"
+        tr("Choose output device")
     };
-    menu.set_tooltip_text(Some(accessible));
-    menu.update_property(&[gtk::accessible::Property::Label(accessible)]);
-    control.append(&menu);
-    group.append_row(&row(label, &control));
+    flyout::named(&menu, &accessible);
+    group.prepend(&menu);
     let target = list.downgrade();
     let popover = popover.downgrade();
     let weak = Rc::downgrade(app);
@@ -154,29 +230,23 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
         clear(&list);
         for (name, description, selected) in next {
             let content = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            let label = gtk::Label::new(Some(if description.is_empty() {
+            let label = flyout::label(if description.is_empty() {
                 &name
             } else {
                 &description
-            }));
-            label.set_xalign(0.);
-            label.set_hexpand(true);
-            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            });
+            label.set_max_width_chars(32);
             content.append(&label);
             if selected {
                 content.append(&gtk::Image::from_icon_name("object-select-symbolic"));
             }
             let button = gtk::Button::builder().child(&content).build();
             button.add_css_class("flat");
-            let accessible = format!(
-                "{}{}",
-                if description.is_empty() {
-                    &name
-                } else {
-                    &description
-                },
-                if selected { " (selected)" } else { "" }
-            );
+            let accessible = if selected {
+                format!("{} {}", label.text(), tr("(selected)"))
+            } else {
+                label.text().to_string()
+            };
             button.update_property(&[gtk::accessible::Property::Label(&accessible)]);
             let weak = weak.clone();
             let popover = popover.clone();
@@ -199,32 +269,6 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
             list.append(&button);
         }
     });
-    toggle(
-        app,
-        Surface::Quick,
-        &group,
-        if input {
-            "Mute microphone"
-        } else {
-            "Mute output"
-        },
-        move |state| {
-            let (devices, current) = if input {
-                (&state.audio.inputs, &state.audio.default_input)
-            } else {
-                (&state.audio.outputs, &state.audio.default_output)
-            };
-            devices
-                .iter()
-                .find(|device| &device.name == current)
-                .is_some_and(|device| device.muted)
-        },
-        move |muted| Action::SetMute {
-            input,
-            device: String::new(),
-            muted,
-        },
-    );
 }
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
@@ -441,8 +485,20 @@ fn applications(app: &Rc<App>, parent: &gtk::Box, surface: Surface, direction: b
         });
         area.append(&group);
     } else {
-        section(parent, "Applications");
-        parent.append(&group);
+        let area = column();
+        let heading = flyout::label(&tr("Applications"));
+        heading.add_css_class("quick-caption");
+        area.append(&heading);
+        group.add_css_class("quick-group");
+        group.set_spacing(0);
+        area.append(&flyout::scroll(&group, 230));
+        parent.append(&area);
+        let target = area.downgrade();
+        app.bind_for(surface, &area, move |s| {
+            if let Some(area) = target.upgrade() {
+                area.set_visible(s.audio.streams.iter().any(|v| v.input == direction));
+            }
+        });
     }
     let target = group.downgrade();
     let weak = Rc::downgrade(app);
@@ -490,76 +546,50 @@ fn applications(app: &Rc<App>, parent: &gtk::Box, surface: Surface, direction: b
                 previous = Some(row.clone());
                 continue;
             }
-            let stream_row = column();
             let weak = Rc::downgrade(&app);
-            slider(
-                &app,
-                surface,
-                &stream_row,
-                &name,
-                move |s| {
-                    s.audio
-                        .streams
-                        .iter()
-                        .find(|v| v.index == id && v.input == input)
-                        .map(|v| v.volume)
-                        .unwrap_or(0.)
-                },
-                move |percent| {
-                    let muted = weak
-                        .upgrade()
-                        .and_then(|a| {
-                            a.state
-                                .borrow()
-                                .audio
-                                .streams
-                                .iter()
-                                .find(|v| v.index == id && v.input == input)
-                                .map(|v| v.muted)
-                        })
-                        .unwrap_or(false);
-                    Action::SetStream {
-                        input,
-                        index: id,
-                        percent,
-                        muted,
-                    }
-                },
-            );
+            let volume = move |s: &Snapshot| {
+                s.audio
+                    .streams
+                    .iter()
+                    .find(|v| v.index == id && v.input == input)
+                    .map_or(0., |stream| stream.volume)
+            };
+            let muted = move |s: &Snapshot| {
+                s.audio
+                    .streams
+                    .iter()
+                    .find(|v| v.index == id && v.input == input)
+                    .is_some_and(|stream| stream.muted)
+            };
+            let set_volume = move |percent| Action::SetStream {
+                input,
+                index: id,
+                percent,
+                muted: weak.upgrade().is_some_and(|a| muted(&a.state.borrow())),
+            };
             let weak = Rc::downgrade(&app);
-            toggle(
-                &app,
-                surface,
-                &stream_row,
-                "Mute application",
-                move |s| {
-                    s.audio
-                        .streams
-                        .iter()
-                        .find(|v| v.index == id && v.input == input)
-                        .is_some_and(|v| v.muted)
-                },
-                move |muted| {
-                    let percent = weak
-                        .upgrade()
-                        .and_then(|a| {
-                            a.state
-                                .borrow()
-                                .audio
-                                .streams
-                                .iter()
-                                .find(|v| v.index == id && v.input == input)
-                                .map(|v| v.volume)
-                        })
-                        .unwrap_or(0.);
-                    Action::SetStream {
-                        input,
-                        index: id,
-                        percent,
-                        muted,
-                    }
-                },
-            );
+            let set_mute = move |muted| Action::SetStream {
+                input,
+                index: id,
+                muted,
+                percent: weak.upgrade().map_or(0., |a| volume(&a.state.borrow())),
+            };
+            let stream_row = if matches!(surface, Surface::Quick) {
+                let row = flyout::line();
+                row.add_css_class("quick-row");
+                let mute_name = format!("{} · {name}", tr("Mute application"));
+                row.append(&mute_button(&app, input, &mute_name, muted, set_mute));
+                row.append(&flyout::slider_label(&name));
+                let scale = slider_control(&app, surface, &name, volume, set_volume);
+                flyout::percent(&scale);
+                row.append(&scale);
+                row
+            } else {
+                let row = column();
+                slider(&app, surface, &row, &name, volume, set_volume);
+                toggle(&app, surface, &row, "Mute application", muted, set_mute);
+                row
+            };
             group.append(&stream_row);
             group.reorder_child_after(&stream_row, previous.as_ref());
             previous = Some(stream_row.clone());

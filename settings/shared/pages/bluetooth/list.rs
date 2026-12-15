@@ -7,10 +7,7 @@ pub(super) struct Navigation {
 }
 impl Navigation {
     pub fn new(parent: &gtk::Box, list: &gtk::Box) -> Rc<Self> {
-        let stack = gtk::Stack::builder()
-            .transition_type(gtk::StackTransitionType::SlideLeftRight)
-            .transition_duration(165)
-            .build();
+        let stack = gtk::Stack::builder().vhomogeneous(false).build();
         let detail = column();
         stack.add_named(list, Some("list"));
         stack.add_named(&detail, Some("detail"));
@@ -33,14 +30,6 @@ impl Navigation {
         stack.add_controller(keys);
         let n = nav.clone();
         stack.connect_unmap(move |_| n.back());
-        let n = nav.clone();
-        stack.connect_transition_running_notify(move |stack| {
-            if !stack.is_transition_running()
-                && stack.visible_child_name().as_deref() == Some("list")
-            {
-                clear(&n.detail);
-            }
-        });
         nav
     }
     pub fn back(&self) {
@@ -51,9 +40,6 @@ impl Navigation {
             {
                 b.grab_focus();
             }
-            if stack.is_transition_running() && stack.is_mapped() {
-                return;
-            }
         }
         clear(&self.detail);
     }
@@ -63,29 +49,23 @@ impl Navigation {
         };
         self.focus.replace(button.downgrade());
         clear(&self.detail);
-        let back = gtk::Button::from_icon_name("go-previous-symbolic");
-        back.add_css_class("flat");
-        back.set_tooltip_text(Some(&crate::widgets::tr("Back")));
+        let back = flyout::icon_button("go-previous-symbolic", &tr("Back"));
         let n = Rc::downgrade(self);
         back.connect_clicked(move |_| {
             if let Some(n) = n.upgrade() {
                 n.back()
             }
         });
-        let header = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        let header = flyout::line();
+        header.add_css_class("quick-header");
         header.append(&back);
-        let heading = line_label();
-        heading.add_css_class("heading");
+        let heading = flyout::label("");
+        heading.add_css_class("quick-title");
         header.append(&heading);
         self.detail.append(&header);
         let body = column();
-        let scroll = gtk::ScrolledWindow::builder()
-            .hscrollbar_policy(gtk::PolicyType::Never)
-            .vexpand(true)
-            .child(&body)
-            .build();
-        self.detail.append(&scroll);
-        let more = gtk::Button::with_label(&crate::widgets::tr("More Settings…"));
+        self.detail.append(&flyout::bounded_scroll(&body, 420, 160));
+        let more = flyout::icon_button("emblem-system-symbolic", &tr("More Settings…"));
         let p = path.to_string();
         let weak = Rc::downgrade(app);
         more.connect_clicked(move |_| {
@@ -93,7 +73,7 @@ impl Navigation {
                 app.open_bluetooth_device(&p)
             }
         });
-        self.detail.append(&more);
+        header.append(&more);
         stack.set_visible_child_name("detail");
         back.grab_focus();
         let n = Rc::downgrade(self);
@@ -123,7 +103,7 @@ pub(super) struct DeviceRow {
 impl DeviceRow {
     pub fn new(app: &Rc<App>, path: &str, nav: Option<&Rc<Navigation>>) -> Self {
         let root = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-        root.set_height_request(66);
+        root.set_height_request(if nav.is_some() { 54 } else { 66 });
         root.add_css_class("bt-device");
         let button = gtk::Button::new();
         button.add_css_class("flat");
@@ -136,7 +116,7 @@ impl DeviceRow {
         h.append(&icon);
         let labels = column();
         labels.set_spacing(3);
-        let label = line_label();
+        let label = flyout::label("");
         label.add_css_class("heading");
         let subtitle = gtk::Box::new(gtk::Orientation::Horizontal, 5);
         subtitle.add_css_class("bt-secondary");
@@ -224,10 +204,15 @@ impl DeviceRow {
         } else if d.paired {
             ("Saved", "Connect", "network-transmit-receive-symbolic")
         } else {
-            ("Nearby", "Pair", "list-add-symbolic")
+            (
+                flyout::mark("Nearby"),
+                flyout::mark("Pair"),
+                "list-add-symbolic",
+            )
         };
         self.connect.set_icon_name(icon);
-        self.connect.set_tooltip_text(Some(action));
+        let action = tr(action);
+        self.connect.set_tooltip_text(Some(&action));
         self.connect
             .update_property(&[gtk::accessible::Property::Label(&format!(
                 "{action} {}",

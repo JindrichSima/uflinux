@@ -1,6 +1,55 @@
 use super::*;
 use std::cell::{Cell, RefCell};
 
+fn scale_choices(current: f64) -> (Vec<f64>, usize) {
+    let mut scales = (2..=16).map(|step| step as f64 / 4.).collect::<Vec<_>>();
+    // Keep an existing custom scale selectable without rounding the saved value.
+    let selected = match scales.binary_search_by(|scale| scale.total_cmp(&current)) {
+        Ok(index) => index,
+        Err(index) => {
+            scales.insert(index, current);
+            index
+        }
+    };
+    (scales, selected)
+}
+
+fn scale_label(scale: f64) -> String {
+    let percent = format!("{:.2}", scale * 100.);
+    format!("{}%", percent.trim_end_matches('0').trim_end_matches('.'))
+}
+
+fn scale_slider(current: f64, changed: impl Fn(f64) + 'static) -> gtk::Scale {
+    // Use one integer stop per choice, including any custom scale.
+    let (scales, selected) = scale_choices(current);
+    let scale = gtk::Scale::with_range(
+        gtk::Orientation::Horizontal,
+        0.,
+        (scales.len() - 1) as f64,
+        1.,
+    );
+    scale.set_hexpand(true);
+    scale.set_width_request(180);
+    scale.set_valign(gtk::Align::Center);
+    scale.set_draw_value(true);
+    scale.set_value_pos(gtk::PositionType::Right);
+    scale.set_digits(0);
+    scale.set_round_digits(0);
+    for index in 0..scales.len() {
+        scale.add_mark(index as f64, gtk::PositionType::Bottom, None);
+    }
+    let labels = scales.iter().copied().map(scale_label).collect::<Vec<_>>();
+    scale.set_format_value_func(move |_, index| labels[index.round() as usize].clone());
+    scale.set_value(selected as f64);
+    scale.update_property(&[gtk::accessible::Property::ValueText(&scale_label(current))]);
+    scale.connect_value_changed(move |slider| {
+        let value = scales[slider.value().round() as usize];
+        slider.update_property(&[gtk::accessible::Property::ValueText(&scale_label(value))]);
+        changed(value);
+    });
+    scale
+}
+
 fn extent(c: &OutputConfig) -> (f64, f64) {
     let (w, h) = c.mode.as_ref().map_or((1024., 768.), |m| {
         (m.width as f64 / c.scale, m.height as f64 / c.scale)
@@ -55,16 +104,12 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         .hexpand(true)
         .build();
     let preview = gtk::Frame::builder().child(&canvas).build();
-    preview.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Display layout"))]);
+    preview.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+        "Display layout",
+    ))]);
     preview.set_widget_name("Display layout");
     preview.add_css_class("preview");
     arrangement.append(&preview);
-    let hint = description(
-        "Drag displays to arrange them. Confirm changes within 15 seconds to keep them.",
-    );
-    hint.set_xalign(0.5);
-    hint.set_justify(gtk::Justification::Center);
-    arrangement.append(&hint);
     arrangement.append(&switcher);
     let selected = monitors.downgrade();
     let target = canvas.downgrade();
@@ -329,11 +374,20 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     })
                     .unwrap_or(0) as u32,
             );
-            let scale = gtk::SpinButton::with_range(0.5, 4., 0.25);
-            scale.set_digits(2);
-            scale.set_value(output.scale);
+            let name = output.name.clone();
+            let state = configurations.clone();
+            let dirty = changed.clone();
+            let draw = drawing.clone();
+            let scale = scale_slider(output.scale, move |value| {
+                if let Some(c) = state.borrow_mut().iter_mut().find(|c| c.name == name) {
+                    c.scale = value;
+                    dirty.set_revealed(true);
+                }
+                if let Some(draw) = draw.upgrade() {
+                    draw.queue_draw();
+                }
+            });
             form.append(&row("Scale", &scale));
-            scale.set_tooltip_text(Some(&crate::widgets::tr("1.25 is 125%")));
             let rotation = choose(
                 &form,
                 "Orientation",
@@ -349,27 +403,70 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 ],
                 &output.transform.to_string(),
             );
+            if output.adaptive_sync_control {
+                #[cfg(uflinux_adwaita)]
+                let vrr = {
+                    let switch = adw::SwitchRow::builder()
+                        .title(tr("Variable refresh rate"))
+                        .active(output.adaptive_sync)
+                        .build();
+                    form.append(&switch);
+                    switch
+                };
+                #[cfg(not(uflinux_adwaita))]
+                let vrr = {
+                    let switch = gtk::Switch::builder()
+                        .active(output.adaptive_sync)
+                        .valign(gtk::Align::Center)
+                        .build();
+                    form.append(&row("Variable refresh rate", &switch));
+                    switch
+                };
+                let name = output.name.clone();
+                let state = configurations.clone();
+                let dirty = changed.clone();
+                vrr.connect_active_notify(move |switch| {
+                    if let Some(c) = state.borrow_mut().iter_mut().find(|c| c.name == name) {
+                        c.adaptive_sync = switch.is_active();
+                        dirty.set_revealed(true);
+                    }
+                });
+            }
+            #[cfg(uflinux_adwaita)]
+            let position = {
+                let expander = adw::ExpanderRow::builder().title(tr("Position")).build();
+                form.append(&expander);
+                expander
+            };
+            #[cfg(not(uflinux_adwaita))]
+            let position = {
+                let fields = column();
+                let expander = gtk::Expander::builder()
+                    .label(tr("Position"))
+                    .child(&fields)
+                    .build();
+                form.append(&expander);
+                fields
+            };
             let x = gtk::SpinButton::with_range(-32768., 32768., 10.);
             x.set_value(output.x as f64);
             let y = gtk::SpinButton::with_range(-32768., 32768., 10.);
             y.set_value(output.y as f64);
-            form.append(&row("Horizontal position", &x));
-            form.append(&row("Vertical position", &y));
+            position.append(&row("Horizontal position", &x));
+            position.append(&row("Vertical position", &y));
             x.update_property(&[gtk::accessible::Property::Label(&format!(
-                "Horizontal position · {}",
+                "{} · {}",
+                tr("Horizontal position"),
                 output.name
             ))]);
             y.update_property(&[gtk::accessible::Property::Label(&format!(
-                "Vertical position · {}",
+                "{} · {}",
+                tr("Vertical position"),
                 output.name
             ))]);
             controls
                 .borrow_mut()
                 .insert(output.name.clone(), (x.downgrade(), y.downgrade()));
-            let vrr = gtk::CheckButton::new();
-            vrr.set_active(output.adaptive_sync);
-            vrr.set_sensitive(output.adaptive_sync_control);
-            form.append(&row("Variable refresh rate", &vrr));
             let name = output.name.clone();
             let state = configurations.clone();
             let dirty = changed.clone();
@@ -394,19 +491,6 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     available.get(d.selected() as usize),
                 ) {
                     c.mode = Some(m.clone());
-                    dirty.set_revealed(true);
-                }
-                if let Some(draw) = draw.upgrade() {
-                    draw.queue_draw();
-                }
-            });
-            let name = output.name.clone();
-            let state = configurations.clone();
-            let dirty = changed.clone();
-            let draw = drawing.clone();
-            scale.connect_value_changed(move |b| {
-                if let Some(c) = state.borrow_mut().iter_mut().find(|c| c.name == name) {
-                    c.scale = b.value();
                     dirty.set_revealed(true);
                 }
                 if let Some(draw) = draw.upgrade() {
@@ -449,15 +533,6 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     }
                 });
             }
-            let name = output.name.clone();
-            let state = configurations.clone();
-            let dirty = changed.clone();
-            vrr.connect_toggled(move |b| {
-                if let Some(c) = state.borrow_mut().iter_mut().find(|c| c.name == name) {
-                    c.adaptive_sync = b.is_active();
-                    dirty.set_revealed(true);
-                }
-            });
             let title = if s.displays.outputs.len() > 2 {
                 (index + 1).to_string()
             } else {
@@ -471,12 +546,6 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             group.set_visible_child_name(&selected);
         }
     });
-    let hdr = gtk::CheckButton::new();
-    hdr.set_sensitive(false);
-    let global = group_box("");
-    global.append(&row("High dynamic range", &hdr));
-    global.append(&description("Pila currently supports SDR output only."));
-    parent.append(&global);
     let configs = draft.clone();
     let apply = button(app, "Apply display settings", move || {
         Action::ApplyDisplays {
@@ -527,8 +596,16 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
         });
     }
     container.set_widget_name("Brightness");
-    section(&container, "Brightness");
-    let group = column();
+    let quick = matches!(surface, Surface::Quick);
+    let group = if quick {
+        let heading = flyout::label(&tr("Brightness"));
+        heading.add_css_class("quick-caption");
+        container.append(&heading);
+        flyout::group()
+    } else {
+        section(&container, "Brightness");
+        column()
+    };
     container.append(&group);
     let target = group.downgrade();
     let weak = Rc::downgrade(app);
@@ -560,28 +637,37 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
         for device in &s.displays.brightness {
             let id = device.id.clone();
             let source = id.clone();
-            slider(
-                &app,
-                surface,
-                &group,
-                &format!(
-                    "{}{}",
-                    device.name,
-                    if device.ddc { " (DDC/CI)" } else { "" }
-                ),
-                move |s| {
-                    s.displays
-                        .brightness
-                        .iter()
-                        .find(|b| b.id == source)
-                        .map(|b| b.percent)
-                        .unwrap_or(0.)
-                },
-                move |percent| Action::Brightness {
-                    id: id.clone(),
-                    percent,
-                },
+            let name = format!(
+                "{}{}",
+                device.name,
+                if device.ddc { " (DDC/CI)" } else { "" }
             );
+            let read = move |s: &Snapshot| {
+                s.displays
+                    .brightness
+                    .iter()
+                    .find(|b| b.id == source)
+                    .map(|b| b.percent)
+                    .unwrap_or(0.)
+            };
+            let write = move |percent| Action::Brightness {
+                id: id.clone(),
+                percent,
+            };
+            if quick {
+                let row = flyout::line();
+                row.add_css_class("quick-row");
+                row.append(&gtk::Image::from_icon_name("display-brightness-symbolic"));
+                let label = flyout::slider_label(&device.name);
+                label.set_tooltip_text(Some(&name));
+                row.append(&label);
+                let scale = slider_control(&app, surface, &name, read, write);
+                flyout::percent(&scale);
+                row.append(&scale);
+                group.append(&row);
+            } else {
+                slider(&app, surface, &group, &name, read, write);
+            }
         }
     });
 }
@@ -614,6 +700,21 @@ pub fn confirmation(app: &Rc<App>, id: u64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn percentage_presets_and_custom_scales_round_trip() {
+        let (scales, selected) = scale_choices(1.25);
+        assert_eq!(scales.len(), 15);
+        assert_eq!(scale_label(scales[0]), "50%");
+        assert_eq!(scale_label(scales[2]), "100%");
+        assert_eq!(scale_label(scales[selected]), "125%");
+        assert_eq!(scale_label(scales[14]), "400%");
+
+        let (scales, selected) = scale_choices(1.375);
+        assert_eq!(scales[selected], 1.375);
+        assert_eq!(scale_label(scales[selected]), "137.5%");
+        assert!(scales.windows(2).all(|pair| pair[0] < pair[1]));
+    }
+
     #[test]
     fn drag_snaps_to_edges_and_centers_only_inside_threshold() {
         for (position, want) in [

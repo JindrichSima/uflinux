@@ -21,6 +21,8 @@ pub struct App {
     pub state: RefCell<Snapshot>,
     #[cfg(uflinux_adwaita)]
     pub bluetooth_item: glib::WeakRef<adw::SidebarItem>,
+    #[cfg(uflinux_adwaita)]
+    pub search_entry: glib::WeakRef<gtk::SearchEntry>,
     pub agent: RefCell<Option<auth::Agent>>,
     pub authorization_active: Cell<bool>,
     pub submenu_open: Cell<bool>,
@@ -120,6 +122,8 @@ pub fn run() {
             full: RefCell::new(None),
             #[cfg(uflinux_adwaita)]
             bluetooth_item: glib::WeakRef::new(),
+            #[cfg(uflinux_adwaita)]
+            search_entry: glib::WeakRef::new(),
             quick: RefCell::new(None),
             stack: RefCell::new(None),
             full_bindings: RefCell::new(Vec::new()),
@@ -264,6 +268,8 @@ impl App {
             full: RefCell::new(None),
             #[cfg(uflinux_adwaita)]
             bluetooth_item: glib::WeakRef::new(),
+            #[cfg(uflinux_adwaita)]
+            search_entry: glib::WeakRef::new(),
             quick: RefCell::new(None),
             stack: RefCell::new(None),
             full_bindings: RefCell::new(Vec::new()),
@@ -417,6 +423,8 @@ impl App {
 
     pub fn receive_snapshot(self: &Rc<Self>, state: &Snapshot) {
         let previous = self.state.replace(state.clone());
+        #[cfg(uflinux_adwaita)]
+        crate::search::refresh_availability(self, &previous.displays, &state.displays);
         widgets::apply_color_scheme(&state.appearance.color_scheme);
         if self.desktop_mode && previous.appearance != state.appearance {
             if let Some(request) = self.background_request.borrow().as_ref() {
@@ -665,7 +673,16 @@ impl App {
         if let Some((id, _)) = PAGES.iter().find(|(id, name)| {
             let keywords = match *id {
                 "network" => "wifi wi-fi ethernet internet dns proxy routes addressing",
-                "displays" => "screen resolution refresh scale rotation brightness hdr vrr monitors",
+                "displays" => {
+                    let state = self.state.borrow();
+                    if state.displays.available
+                        && state.displays.outputs.iter().any(|o| o.adaptive_sync_control)
+                    {
+                        "screen resolution refresh scale rotation brightness vrr monitors"
+                    } else {
+                        "screen resolution refresh scale rotation brightness monitors"
+                    }
+                }
                 "audio" => "sound volume microphone speakers headphones mute",
                 "power" => "battery energy power saver suspend sleep button shutdown tlp",
                 "performance" => "cpu vulnerabilities mitigations speculative speed slowdown boot restart spectre meltdown",

@@ -5,9 +5,9 @@ plain GTK4. The initial source baseline is Alpine **3.25.0**.
 
 The repository builds Alpine packages and ISO images for `x86_64`, `aarch64`,
 `ppc64le`, and `riscv64`.
-On release tags it additionally builds installed disk images for four device
-targets: Dragon Q6A-class QCOM boards, Raspberry Pi 3–5, SpacemiT K1 boards such
-as the Orange Pi RV2, and virtual machines.
+On release tags it also builds installed disk images for six targets. They cover
+x86_64 PCs with XFS or F2FS, Dragon Q6A-class boards, Raspberry Pi 3–5,
+SpacemiT K1 boards, and virtual machines.
 The [startup animation](docs/bootsplash.md) uses the simplified leaf logo from [uflinux.org](https://uflinux.org/).
 
 ```sh
@@ -36,15 +36,16 @@ installed board image instead of an ISO.
 GitHub Actions compiles packages without release secrets, signs and assembles
 images in separate jobs, checks the desktop, boots the x86_64 ISO in QEMU in both
 BIOS and UEFI mode, installs onto preformatted XFS, and reboots from the installed
-disk. Tagged releases publish only after the full package matrix and both x86_64
-boot tests pass. Device disk images are built on tags as a
+disk. Tagged releases require the full package matrix and the configured ISO
+boot and installation jobs on all four architectures. Device disk images are built on tags as a
 supplementary artifact and cannot block a release. A configured test is not evidence of a
 successful run: use the workflow results and attached build records to determine
 which architectures have actually passed.
 
-The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre, Hardinfo2, Mission Center, Loupe, htop, Transmission, Celluloid, GNOME Disks, File Roller,
-and ConnMan with iwd, PipeWire with
-pipewire-pulse, WirePlumber, and UFLinux Settings in Rust and plain GTK4. ConnMan's
+The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre,
+Hardinfo2, Mission Center, Loupe, htop, Transmission, Celluloid, GNOME Disks,
+File Roller, GNOME Text Editor, Amberol, GNOME Papers, Hylki, ConnMan with iwd,
+PipeWire with pipewire-pulse, WirePlumber, and UFLinux Settings in Rust and plain GTK4. ConnMan's
 SNTP client handles time synchronization. The taskbar has dedicated Network, Sound and Power menus.
 [Bluetooth](docs/bluetooth.md) appears on systems with a radio and starts off
 on new installations. Its menu includes pairing and connected device controls. The desktop shows notification cards above the clock at the bottom

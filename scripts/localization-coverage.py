@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Check all UFLinux catalogs and report translation coverage in a shared checkout."""
+"""Validate UFLinux catalogs and report coverage against current source messages."""
+import argparse
 import collections
-import os
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 
@@ -25,13 +26,65 @@ DOMAINS = {
     "webpage/po": "uflinux-webpage",
 }
 
-def main():
+def messages(mo):
+    """Return fully translated MO entries, including context and plural source IDs."""
+    endian = "<" if mo[:4] == b"\xde\x12\x04\x95" else ">"
+    magic, _version, size, originals, translations = struct.unpack_from(endian + "5I", mo)
+    if magic != 0x950412DE:
+        raise ValueError("Invalid gettext message catalog")
+
+    def strings(offset):
+        for length, pos in struct.iter_unpack(endian + "2I", mo[offset:offset + 8 * size]):
+            yield mo[pos:pos + length]
+
+    entries = dict(zip(strings(originals), strings(translations), strict=True))
+    header = entries.pop(b"", b"")
+    plural_forms = re.search(rb"(?im)^Plural-Forms:.*?nplurals\s*=\s*(\d+)", header)
+    nplurals = int(plural_forms[1]) if plural_forms else 2
+    return {
+        key for key, value in entries.items()
+        if value and (b"\0" not in key
+                      or (value.count(b"\0") == nplurals - 1 and all(value.split(b"\0"))))
+    }
+
+
+def template_messages(path):
+    # msgen gives template entries a temporary translation so msgfmt emits them.
+    template = path.read_bytes().replace(b"charset=CHARSET", b"charset=UTF-8")
+    template = template.replace(b"nplurals=INTEGER; plural=EXPRESSION;", b"nplurals=2; plural=n != 1;")
+    source = subprocess.check_output(["msgen", "-o", "-", "-"], input=template)
+    return messages(subprocess.check_output(["msgfmt", "-o", "-", "-"], input=source))
+
+
+def inherited_from(code):
+    # Mirrors Language::catalog_codes in settings/locale. A script variant must
+    # never take translations from a catalog for a different script.
+    if code in {"az_IR", "be@latin", "en@shaw", "kk@latin", "sr@latin", "uz@cyrillic", "zh_CN", "zh_TW"}:
+        return None
+    if code == "zh_HK":
+        return "zh_TW"
+    if code in {"ca@valencia", "sr@ije"}:
+        return code.split("@", 1)[0]
+    return code.split("_", 1)[0] if "_" in code else None
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--csv", action="store_true")
+    parser.add_argument("--domain", action="append", choices=DOMAINS.values(),
+                        help="Check only this domain. May be repeated.")
+    parser.add_argument("--staged", type=Path, help="Read installed catalogs from this package staging root.")
+    parser.add_argument("--require-complete", action="store_true",
+                        help="Fail if any supported locale still needs translations.")
+    args = parser.parse_args(argv)
     by_locale = collections.Counter()
     expected = None
     valid = True
-    if "--csv" in sys.argv:
+    if args.csv:
         print("domain,locale,translated,source_messages")
     for directory, domain in DOMAINS.items():
+        if args.domain and domain not in args.domain:
+            continue
         path = ROOT / directory
         codes = sorted(line for line in (path / "GNOME-LINGUAS").read_text().splitlines()
                        if line and not line.startswith("#"))
@@ -39,32 +92,40 @@ def main():
             expected = codes
         if expected != codes or len(set(codes)) != len(codes):
             raise SystemExit(f"{path}: locale list differs from the other domains")
-        messages = sum(line.startswith("msgid ") for line in
-                       (path / f"{domain}.pot").read_text().splitlines()) - 1
-        completed = 0
-        empty = 0
+        source = template_messages(path / f"{domain}.pot")
+        catalogs = {}
         for code in codes:
             filename = f"{domain}-{code}.po" if domain == "uflinux-install" else f"{code}.po"
-            result = subprocess.run(
-                ["msgfmt", "--check", "--statistics", "-o", os.devnull, path / filename],
-                stderr=subprocess.PIPE, text=True, env={**os.environ, "LC_ALL": "C"},
-            )
-            if result.returncode:
-                print(result.stderr, file=sys.stderr, end="")
+            try:
+                if args.staged:
+                    mo = (args.staged / "usr/share/locale" / code / "LC_MESSAGES" / f"{domain}.mo").read_bytes()
+                else:
+                    mo = subprocess.check_output(["msgfmt", "--check", "-o", "-", path / filename])
+                catalogs[code] = messages(mo) & source
+            except (OSError, ValueError, struct.error, subprocess.CalledProcessError) as error:
+                print(f"{domain} {code}: {error}", file=sys.stderr)
                 valid = False
-                continue
-            match = re.search(r"(\d+) translated messages?", result.stderr)
-            translated = int(match[1]) if match else 0
-            by_locale[code] += translated
-            completed += translated
-            empty += translated == 0
-            if "--csv" in sys.argv:
-                print(f"{domain},{code},{translated},{messages}")
-        if "--csv" not in sys.argv:
-            print(f"{domain}: {completed:,}/{len(codes) * messages:,} translated; "
-                  f"{empty} of {len(codes)} catalogs have no translated entries")
-    if "--csv" not in sys.argv:
-        print("Locales with zero translated entries across all domains:",
+        completed = 0
+        empty = 0
+        incomplete = []
+        for code in codes:
+            direct = catalogs.get(code, set())
+            effective = direct | catalogs.get(inherited_from(code), set())
+            by_locale[code] += len(effective)
+            completed += len(effective)
+            empty += not effective
+            if len(effective) != len(source):
+                incomplete.append(f"{code} ({len(source) - len(effective)})")
+            if args.csv:
+                print(f"{domain},{code},{len(effective)},{len(source)}")
+        if not args.csv:
+            print(f"{domain}: {completed:,}/{len(codes) * len(source):,} translated, including locale fallback; "
+                  f"{empty} of {len(codes)} locales have no translated entries")
+        if args.require_complete and incomplete:
+            print(f"{domain}: missing translations for {', '.join(incomplete)}", file=sys.stderr)
+            valid = False
+    if not args.csv:
+        print("Locales with zero translated entries across the checked domains:",
               ", ".join(sorted(code for code in expected if not by_locale[code])) or "none")
     return 0 if valid else 1
 

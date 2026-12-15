@@ -19,12 +19,27 @@ if args.operation == "publish":
 else:
     Path("out").mkdir(exist_ok=True)
     notes = Path("out/release-notes.md")
-    notes.write_text(f"UFLinux {args.version}, based on Alpine {LOCK['alpine']['version']}, with Pila and UFLinux Desktop.\n\n"
-                     "Install into existing partitions with XFS root and a separate /boot: FAT32 for UEFI or x86 BIOS, or ext4 for PowerPC. See the repository installation guide before writing media.\n\n"
-                     "Live login: live / live. The live account has local administrative access. Installed systems use a new password and have no live autologin.\n\n"
-                     "Device images are raw GPT disk images compressed with zstd. Uncompress and write them to an SD card or eMMC with `zstd -d < image.img.zst | sudo dd of=/dev/sdX bs=8M oflag=direct status=progress`. The root partition grows to fill the media on first boot. Images boot straight to the login screen and ship no regular user: log in as root (empty password), create an account with `adduser -G wheel,audio,video,netdev,input user` and set a root password with `passwd` before exposing the board to a network.\n\n"
-                     "The x86_64 ISO passed QEMU boot and install checks in BIOS and UEFI mode. The aarch64 and ppc64le ISOs passed serial-installer and installed XFS reboot checks. The riscv64 ISO reached the GRUB menu under UEFI. Physical hardware compatibility depends on its firmware and graphics support. Device images marked experimental are published as a technology preview.\n\n"
-                     "Verify SHA256SUMS or the device image's checksum and GitHub artifact attestations before use.\n")
+    notes.write_text(
+        f"UFLinux {args.version}, based on Alpine {LOCK['alpine']['version']}, with Pila and UFLinux Desktop.\n\n"
+        "The graphical and text installers can erase a disk or use prepared partitions. "
+        "The mounted-target installer uses prepared partitions. Select XFS or F2FS where "
+        "supported and use F2FS on the generic riscv64 ISO. The base system installs from "
+        "signed media. Optional software and automatic NVIDIA driver installation on "
+        "compatible x86_64 hardware require internet access. See the "
+        f"[installation guide](https://github.com/{repository}/blob/{tag}/docs/installing.md).\n\n"
+        "Sign in on a live console as `live` with password `live`. The live account has "
+        "local administrative access. An ISO installation creates the account you choose.\n\n"
+        "Device images are Zstandard-compressed raw GPT disks. Decompress and write the "
+        "image to the whole target drive. The root partition grows on first boot. Sign in "
+        "as `user` with password `user` and change the password with `passwd`. The root "
+        "account is locked. See the "
+        f"[device image guide](https://github.com/{repository}/blob/{tag}/docs/device-images.md).\n\n"
+        "Release checks cover x86_64 BIOS and UEFI, aarch64 UEFI, PowerPC firmware, "
+        "and riscv64 UEFI with installation and reboot. The riscv64 check uses F2FS. "
+        "Device images have separate checks, and experimental boards require hardware "
+        "validation. See the release workflow's logs and artifacts for results.\n\n"
+        "Verify the image with the matching checksum and GitHub artifact attestation.\n"
+    )
     result = subprocess.run(["gh", "release", "view", tag, "--repo", repository, "--json", "isDraft"], capture_output=True, text=True)
     if result.returncode:
         if "release not found" not in result.stderr.lower() and "HTTP 404" not in result.stderr:

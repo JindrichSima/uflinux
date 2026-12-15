@@ -40,4 +40,11 @@ translation empty and review draft wording in context before replacing it.
 
 Run `python3 scripts/localization-coverage.py` from the UFLinux checkout when all
 ten repositories share a parent directory. Use `--csv` for one row per locale and
-domain, including the translated and source message counts.
+domain, including the translated and source message counts. Use repeated
+`--domain` options to check just the selected catalogs from this checkout.
+Use `--staged` with the package staging root to verify the catalogs that ship.
+
+Before releasing these Settings and installer translations, run the Localization
+workflow with `require_complete` enabled. Record fluent review of the installer
+and Settings deletion and authentication text for each locale against the
+release revision. This review includes errors, confirmations and polkit prompts.

@@ -63,11 +63,11 @@ required -= local
 # The desktop's own software is not Alpine's either: uflinux-desktop-meta asks for
 # it, and only the apps repository carries it, so these names are held against that
 # index by check_apps() below instead of against Alpine's. The uflinux- prefixed
-# ones were already dropped by the rule that built `required`; mission-center is
-# the one this list saves from a demand Alpine cannot satisfy.
+# ones were already dropped by the rule that built `required`; the unprefixed
+# names are excluded from the Alpine check here.
 APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
                  "uflinux-files-mount-helper", "uflinux-software", "uflinux-software-system",
-                 "uflinux-software-data", "uflinux-hardinfo2", "mission-center",
+                 "uflinux-software-data", "uflinux-hardinfo2", "mission-center", "hylki",
                  "uflinux-rds", "uflinux-rds-server", "uflinux-rds-web", "uflinux-rds-system",
                  "uflinux-rds-vaapi", "uflinux-rds-moonlight"}
 # The browser is decided in one place, so the gate cannot be a list someone has to

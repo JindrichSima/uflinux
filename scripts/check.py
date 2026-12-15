@@ -331,7 +331,8 @@ assert "mitigations=*)" in menu, "boot_arguments must strip an inherited mitigat
 assert "set uflinux_menu=$visible" in menu, \
     "the generator must record the menu decision on the line the helper rewrites"
 assert '$uflinux_menu" = 1' in menu, "the menu decision must guard a conditional block"
-for repaint in ("set timeout=5", "set gfxmode=", "loadfont", "gfxterm", "set theme="):
+for repaint in ("set timeout=$timeout", "set timeout_style=menu", "set gfxmode=",
+                "loadfont", "gfxterm", "set theme="):
     assert menu.index('$uflinux_menu" = 1') < menu.index(repaint), \
         f"{repaint} must sit behind the menu guard, or a hidden menu still repaints"
 shipped_policy = (ROOT / "settings/data/uflinux-boot.conf").read_text()
@@ -344,7 +345,7 @@ records = {key: value for key, _, value in
 assert records.get("mitigations") == "off", \
     "The shipped boot policy must carry exactly one mitigations assignment"
 assert records.get("boot_menu") == "menu", \
-    "The media the policy ships on is the machine worth choosing an entry on"
+    "The packaged boot policy must default to a visible menu"
 installer = (ROOT / "aports/uflinux/uflinux-install").read_text()
 assert "UFLINUX_BOOT_MENU=boot_menu(records)" in installer, \
     "The installer must decide the menu of the machine it installs"

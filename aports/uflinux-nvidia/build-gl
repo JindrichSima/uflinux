@@ -1,0 +1,38 @@
+# Private libglvnd dispatch for the NVIDIA desktop. Alpine Mesa owns the
+# system GL, EGL and GLES filenames and remains the stock boot's renderer.
+build_dispatch() {
+	local mesa="$srcdir/mesa-$_mesaver" dest="$builddir/glvnd-root"
+	meson setup --prefix=/usr --libdir=lib --buildtype=release \
+		-Dtls=false -Ddispatch-tls=false glvnd-build "$srcdir/libglvnd-1.7.0"
+	DESTDIR="$dest" meson install -C glvnd-build
+
+	# Build just Mesa's two GLVND vendors for integrated GPUs, linking to
+	# Alpine's versioned Gallium ABI instead of duplicating its drivers.
+	export PKG_CONFIG_PATH="$dest/usr/lib/pkgconfig"
+	export CFLAGS="$CFLAGS -I$dest/usr/include"
+	export LDFLAGS="$LDFLAGS -L$dest/usr/lib"
+	sed -i "s/link_for_egl += libgallium_dri/link_args_for_egl += ['-l:libgallium-$_mesaver.so']/" "$mesa/src/egl/meson.build"
+	sed -i "s/glx_gallium_link += libgallium_dri/extra_ld_args_libgl += ['-l:libgallium-$_mesaver.so']/" "$mesa/src/glx/meson.build"
+	meson setup --prefix=/usr --libdir=lib --buildtype=release --wrap-mode=nodownload \
+		-Dglvnd=enabled -Dgallium-drivers=softpipe -Dllvm=disabled -Dvulkan-drivers= \
+		-Dplatforms=x11,wayland -Dglx=dri -Degl=enabled -Dgbm=enabled \
+		-Dgallium-va=disabled mesa-build "$mesa"
+	ninja -C mesa-build -j"${JOBS:-2}" src/egl/libEGL_mesa.so.0.0.0 src/glx/libGLX_mesa.so.0.0.0
+}
+
+# Adapted from Chimera cports user/nvidia620 and user/nvidia580/files
+# at 92cdae2c17c11737d39df02ada4204e9ab6c9ce3. See COPYING.chimera.
+adapt_elf() {
+	local file="$1"
+	set -- --remove-needed ld-linux-x86-64.so.2 --remove-needed libdl.so.2 \
+		--remove-needed libm.so.6 --remove-needed libpthread.so.0 \
+		--remove-needed librt.so.1 --replace-needed libc.so.6 libc.musl-x86_64.so.1 \
+		--add-needed libnvcompat.so.0 --remove-rpath
+	case "$file" in
+	*/bin/*) set -- "$@" --set-interpreter /lib/ld-musl-x86_64.so.1 ;;
+	esac
+	if nm -D --undefined-only "$file" | grep -q 'pthread_mutex_.*lock'; then
+		set -- "$@" --rename-dynamic-symbols "$srcdir/libnvcompat.map"
+	fi
+	patchelf "$@" "$file"
+}

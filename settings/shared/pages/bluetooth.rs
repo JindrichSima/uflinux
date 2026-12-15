@@ -32,33 +32,44 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         root.append(&list);
     }
     let parent = &list;
-    #[cfg(uflinux_adwaita)]
-    let status = if !quick {
-        summary(parent, "bluetooth-active-symbolic", "Bluetooth")
+    let toolbar = flyout::line();
+    let (status, power): (_, gtk::Widget) = if quick {
+        let slot = flyout::header(app, parent, "bluetooth");
+        let power = flyout::switch(
+            app,
+            &tr("Bluetooth"),
+            |s| s.bluetooth.enabled,
+            |enabled| Action::BluetoothPower { enabled },
+        );
+        slot.append(&power);
+        let status = description("");
+        status.set_hexpand(true);
+        toolbar.append(&status);
+        parent.append(&toolbar);
+        (status, power.upcast())
     } else {
-        let l = description("");
-        parent.append(&l);
-        l
+        #[cfg(uflinux_adwaita)]
+        let status = summary(parent, "bluetooth-active-symbolic", "Bluetooth");
+        #[cfg(not(uflinux_adwaita))]
+        let status = {
+            let status = description("");
+            parent.append(&status);
+            status
+        };
+        let power = group_box("");
+        toggle(
+            app,
+            surface,
+            &power,
+            "Bluetooth",
+            |s| s.bluetooth.enabled,
+            |enabled| Action::BluetoothPower { enabled },
+        );
+        parent.append(&power);
+        (status, power.upcast())
     };
-    #[cfg(not(uflinux_adwaita))]
-    let status = {
-        let l = description("");
-        parent.append(&l);
-        l
-    };
-    let power = group_box("");
-    toggle(
-        app,
-        surface,
-        &power,
-        "Bluetooth",
-        |s| s.bluetooth.enabled,
-        |enabled| Action::BluetoothPower { enabled },
-    );
-    parent.append(&power);
     let controls = column();
     parent.append(&controls);
-    let toolbar = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let add = gtk::Button::with_label(&crate::widgets::tr("Add Device…"));
     add.add_css_class("suggested-action");
     let weak = Rc::downgrade(app);
@@ -80,55 +91,40 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         }
     });
     toolbar.append(&add);
-    toolbar.append(&receive);
-    controls.append(&toolbar);
     let contents = column();
     let mut list_scroll = None;
-    let show = gtk::CheckButton::with_label(&crate::widgets::tr("Show unnamed devices"));
-    if quick {
-        let scroll = gtk::ScrolledWindow::builder()
-            .hscrollbar_policy(gtk::PolicyType::Never)
-            .min_content_height(272)
-            .max_content_height(272)
-            .propagate_natural_height(true)
-            .child(&contents)
-            .build();
-        scroll.connect_map(|w| {
-            let h = w
-                .native()
-                .and_then(|n| n.surface())
-                .and_then(|s| s.display().monitor_at_surface(&s))
-                .map_or(272, |m| (m.geometry().height() - 388).clamp(100, 272));
-            w.set_min_content_height(-1);
-            w.set_max_content_height(h);
-            w.set_min_content_height(h);
-        });
+    let show = (!quick).then(|| gtk::CheckButton::with_label(&tr("Show unnamed devices")));
+    let more = if quick {
+        let menu = flyout::more(app, &[&receive]);
+        toolbar.append(&menu);
+        let scroll = flyout::bounded_scroll(&contents, 320, 220);
         controls.append(&scroll);
         list_scroll = Some(scroll.downgrade());
-        let settings = gtk::Button::with_label(&crate::widgets::tr("Bluetooth Settings…"));
-        let weak = Rc::downgrade(app);
-        settings.connect_clicked(move |_| {
-            if let Some(app) = weak.upgrade() {
-                app.open_page("bluetooth")
-            }
-        });
-        parent.append(&settings);
+        Some(menu)
     } else {
-        controls.append(&show);
+        toolbar.append(&receive);
+        controls.append(&toolbar);
+        if let Some(show) = &show {
+            controls.append(show);
+        }
         controls.append(&contents);
-    }
+        None
+    };
     let prompts = column();
     let transfers = column();
     let rows = column();
     rows.set_spacing(0);
     rows.add_css_class("bt-list");
-    let empty = description("No devices to show");
-    empty.set_halign(gtk::Align::Center);
-    empty.set_margin_top(18);
     contents.append(&prompts);
     contents.append(&transfers);
     contents.append(&rows);
-    contents.append(&empty);
+    let empty = (!quick).then(|| {
+        let label = description("No devices to show");
+        label.set_halign(gtk::Align::Center);
+        label.set_margin_top(18);
+        contents.append(&label);
+        label
+    });
     let cache = Rc::new(RefCell::new(HashMap::<String, DeviceRow>::new()));
     let refresh = {
         let rows = rows.downgrade();
@@ -168,21 +164,25 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                 prev = Some(r.root.clone().upcast::<gtk::Widget>());
             }
             rows.set_visible(!cache.is_empty());
-            empty.set_visible(cache.is_empty() && b.pairing.is_none());
-            empty.set_text(if b.discovering {
-                "Looking for nearby devices…"
-            } else {
-                "No devices to show"
-            });
+            if let Some(empty) = &empty {
+                empty.set_visible(cache.is_empty() && b.pairing.is_none());
+                empty.set_text(&if b.discovering {
+                    tr("Looking for nearby devices…")
+                } else {
+                    tr("No devices to show")
+                });
+            }
         })
     };
-    let weak = Rc::downgrade(app);
-    let update = refresh.clone();
-    show.connect_toggled(move |w| {
-        if let Some(app) = weak.upgrade() {
-            update(&app.state.borrow().bluetooth, w.is_active())
-        }
-    });
+    if let Some(show) = &show {
+        let weak = Rc::downgrade(app);
+        let update = refresh.clone();
+        show.connect_toggled(move |w| {
+            if let Some(app) = weak.upgrade() {
+                update(&app.state.borrow().bluetooth, w.is_active())
+            }
+        });
+    }
     let weak = Rc::downgrade(app);
     let last = RefCell::new(None::<Bluetooth>);
     let target = parent.downgrade();
@@ -197,38 +197,56 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         }
         let old = last.get_or_insert_default();
         power.set_visible(b.available);
-        controls.set_visible(b.powered);
+        let has_devices = !quick || b.devices.iter().any(|d| d.display_name().is_some());
+        controls.set_visible(
+            b.powered
+                && (has_devices || b.pairing.is_some() || !b.transfers.is_empty() || b.receiving),
+        );
         let count = b.devices.iter().filter(|d| d.connected).count();
+        if let Some(menu) = &more {
+            add.set_visible(b.powered);
+            menu.set_visible(b.powered);
+            power.set_sensitive(!b.blocked);
+        }
         let text = if !b.available {
-            "No Bluetooth adapter found".into()
+            tr("No Bluetooth adapter found").to_string()
         } else if b.blocked {
-            "Use the hardware switch to unblock Bluetooth".into()
+            tr("Use the hardware switch to unblock Bluetooth").to_string()
         } else if !b.enabled {
-            "Turn on Bluetooth to connect your devices".into()
+            tr("Turn on Bluetooth to connect your devices").to_string()
         } else if !b.running {
-            "Waiting for Bluetooth service…".into()
+            tr("Waiting for Bluetooth service…").to_string()
         } else if !b.powered {
-            "Radio off · check airplane mode".into()
+            tr("Radio off · check airplane mode").to_string()
         } else if b.discovering {
-            "Looking for nearby devices…".into()
+            tr("Looking for nearby devices…").to_string()
+        } else if !has_devices {
+            tr("No devices to show").to_string()
         } else if count == 0 {
-            "No devices connected".into()
-        } else if count == 1 {
-            "1 device connected".into()
+            tr("No devices connected").to_string()
+        } else if quick {
+            tr("Connected · {count}")
+                .replace("{count}", &uflinux_locale::format::number(count as f64, 0))
         } else {
-            format!("{count} devices connected")
+            glib::dngettext(
+                Some("uflinux-settings"),
+                "{count} device connected",
+                "{count} devices connected",
+                libc::c_ulong::try_from(count).unwrap_or(libc::c_ulong::MAX),
+            )
+            .replace("{count}", &uflinux_locale::format::number(count as f64, 0))
         };
         status.set_text(&text);
-        add.set_label(if b.discovering {
-            "Stop Scan"
+        add.set_label(&if b.discovering {
+            tr("Stop Scan")
         } else {
-            "Add Device…"
+            tr("Add Device…")
         });
         add.set_sensitive(b.pairing.is_none());
-        receive.set_label(if b.receiving {
-            "Stop Receiving"
+        receive.set_label(&if b.receiving {
+            tr("Stop Receiving")
         } else {
-            "Receive Files"
+            tr("Receive Files")
         });
         let incoming = b.transfers.iter().any(|t| {
             t.status == "Incoming"
@@ -259,7 +277,20 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                     .find(|d| &d.path == path)
                     .map(name)
                     .unwrap_or("device");
-                prompts.append(&title(&format!("Pairing with {target}")));
+                let text = tr("Pairing with {device}").replace("{device}", target);
+                let actions = if quick {
+                    let heading = flyout::label(&text);
+                    heading.add_css_class("heading");
+                    prompts.append(&heading);
+                    let actions = flyout::line();
+                    actions.set_homogeneous(true);
+                    actions
+                } else {
+                    prompts.clone()
+                };
+                if !quick {
+                    prompts.append(&title(&text));
+                }
                 if let Some(p) = &b.prompt {
                     prompts.append(&description(&p.message));
                     let id = p.id;
@@ -270,13 +301,20 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                         prompts.append(&field);
                     }
                     if !p.display {
-                        prompts.append(&button(&app, "Confirm", move || Action::BluetoothReply {
+                        let confirm = button(&app, "Confirm", move || Action::BluetoothReply {
                             id,
                             answer: Some(field.text().to_string()),
-                        }));
+                        });
+                        if quick {
+                            confirm.add_css_class("suggested-action");
+                        }
+                        actions.append(&confirm);
                     }
                 }
-                prompts.append(&button(&app, "Cancel", || Action::BluetoothCancelPair {}));
+                actions.append(&button(&app, "Cancel", || Action::BluetoothCancelPair {}));
+                if quick {
+                    prompts.append(&actions);
+                }
             }
         }
         if old.transfers != b.transfers || old.receiving != b.receiving {
@@ -287,7 +325,12 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                 ));
             }
             for t in &b.transfers {
-                transfers.append(&description(&format!("{} · {}", t.name, t.status)));
+                let text = format!("{} · {}", t.name, t.status);
+                if quick {
+                    transfers.append(&flyout::label(&text));
+                } else {
+                    transfers.append(&description(&text));
+                }
                 if let Some(n) = t.percent {
                     transfers.append(
                         &gtk::ProgressBar::builder()
@@ -295,9 +338,16 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                             .build(),
                     );
                 }
+                let actions = if quick {
+                    let line = flyout::line();
+                    transfers.append(&line);
+                    line
+                } else {
+                    transfers.clone()
+                };
                 if t.status == "Incoming" {
                     let id = t.id.clone();
-                    transfers.append(&button(&app, "Save to Downloads", move || {
+                    actions.append(&button(&app, "Save to Downloads", move || {
                         Action::BluetoothTransfer {
                             id: id.clone(),
                             accept: true,
@@ -305,13 +355,13 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                     }));
                 }
                 let id = t.id.clone();
-                transfers.append(&button(&app, "Cancel", move || Action::BluetoothTransfer {
+                actions.append(&button(&app, "Cancel", move || Action::BluetoothTransfer {
                     id: id.clone(),
                     accept: false,
                 }));
             }
         }
-        refresh(b, show.is_active());
+        refresh(b, show.as_ref().is_some_and(|show| show.is_active()));
         *old = b.clone();
     });
 }
@@ -619,7 +669,8 @@ fn manage(app: &Rc<App>, d: &BluetoothDevice) {
     let (dialog, body) = dialog(app, name(d));
     body.append(&description(&d.address));
     if !d.module.is_empty() {
-        body.append(&description(&format!("Device module · {}", d.module)));
+        let module = tr("Device module · {module}").replace("{module}", &d.module);
+        body.append(&description(&module));
     }
     let group = group_box("");
     let field = entry(&group, "Name", name(d));

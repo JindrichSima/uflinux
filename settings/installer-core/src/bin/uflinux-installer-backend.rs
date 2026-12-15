@@ -9,6 +9,7 @@ use std::process::{Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 use uflinux_installer_core::*;
+use uflinux_locale::Language;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const LIVE: &str = "/run/uflinux-live";
@@ -23,6 +24,7 @@ fn event(kind: &str, message: &str) {
             version: VERSION,
             event: kind.into(),
             message: message.into(),
+            progress: None,
         },
     );
     let _ = out.write_all(b"\n");
@@ -56,13 +58,24 @@ fn clean_log_line(line: &[u8], secret: &str) -> String {
         .collect()
 }
 
-fn run(program: &str, args: &[&str], input: Option<&[u8]>, secret: &str) -> Result<()> {
-    let mut child = Command::new("/bin/sh")
+fn run(
+    program: &str,
+    args: &[&str],
+    input: Option<&[u8]>,
+    secret: &str,
+    language: Option<Language>,
+) -> Result<()> {
+    let mut command = Command::new("/bin/sh");
+    command
         .arg("-c")
         .arg("exec 2>&1; exec \"$@\"")
         .arg("uflinux-installer")
         .arg(program)
-        .args(args)
+        .args(args);
+    if let Some(language) = language {
+        command.env("UFLINUX_INSTALL_LANGUAGES", language.catalog_codes().join(":"));
+    }
+    let mut child = command
         .stdin(if input.is_some() {
             Stdio::piped()
         } else {
@@ -71,7 +84,18 @@ fn run(program: &str, args: &[&str], input: Option<&[u8]>, secret: &str) -> Resu
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()?;
-    let write = input.map(|bytes| child.stdin.take().expect("piped stdin").write_all(bytes));
+    let interactive = program == "/usr/sbin/uflinux-install";
+    let mut pipe = child.stdin.take();
+    if let Some(bytes) = input {
+        let stdin = pipe.as_mut().expect("piped stdin");
+        stdin.write_all(bytes)?;
+        if interactive {
+            stdin.write_all(b"\n")?;
+        }
+    }
+    if !interactive {
+        pipe = None;
+    }
     let mut log = BufReader::new(child.stdout.take().expect("piped stdout"));
     let mut line = Vec::new();
     loop {
@@ -102,15 +126,37 @@ fn run(program: &str, args: &[&str], input: Option<&[u8]>, secret: &str) -> Resu
         if oversized {
             continue;
         }
+        if interactive
+            && let Some(data) = line.strip_prefix(b"UFLINUX-EVENT ")
+            && let Ok(mut item) = serde_json::from_slice::<Event>(data)
+            && (matches!(item.event.as_str(), "retry" | "skipped")
+                || (item.event == "progress"
+                    && item
+                        .progress
+                        .as_ref()
+                        .is_some_and(|p| p.percent < 100 && p.stage < STAGES.len())))
+        {
+            item.version = VERSION;
+            let _ = writeln!(io::stdout().lock(), "{}", serde_json::to_string(&item)?);
+            if item.event == "retry" {
+                let mut answer = String::new();
+                io::stdin().lock().take(16).read_line(&mut answer)?;
+                let action = if answer.trim() == "retry" {
+                    "retry"
+                } else {
+                    "skip"
+                };
+                writeln!(pipe.as_mut().expect("interactive input"), "{action}")?;
+            }
+            continue;
+        }
         let message = clean_log_line(&line, secret);
         if !message.is_empty() {
             event("log", &message);
         }
     }
     let status = child.wait()?;
-    if let Some(write) = write {
-        write?;
-    }
+
     if !status.success() {
         return Err(format!("{program} failed ({status})").into());
     }
@@ -254,7 +300,7 @@ fn validate_request(request: &Request) -> Result<()> {
         || !uflinux_locale::valid_keyboard(&request.keyboard, &request.keyboard_variant)
         || !zones::valid(&request.timezone)
     {
-        return Err("Invalid installer request".into());
+        return Err(mark("Invalid installer request").into());
     }
     validate_account(&request.account)?;
     Ok(())
@@ -264,7 +310,7 @@ fn prepared_preflight(state: &Discovery, disk: &Device, boot: &str) -> Result<()
     if state.mode != "native"
         && text("blkid", &["--probe", "-s", "VERSION", "-o", "value", boot])? != "FAT32"
     {
-        return Err("The boot partition must be FAT32".into());
+        return Err(mark("The boot partition must be FAT32").into());
     }
     if state.mode == "native"
         && !disk.children.iter().any(|p| {
@@ -281,7 +327,7 @@ fn prepared_preflight(state: &Discovery, disk: &Device, boot: &str) -> Result<()
         let table = &data["partitiontable"];
         let parts = table["partitions"]
             .as_array()
-            .ok_or("Cannot inspect BIOS partitions")?;
+            .ok_or(mark("Cannot inspect BIOS partitions"))?;
         let sector = table["sectorsize"].as_u64().unwrap_or(512);
         let good = match table["label"].as_str() {
             Some("gpt") => {
@@ -303,7 +349,7 @@ fn prepared_preflight(state: &Discovery, disk: &Device, boot: &str) -> Result<()
             _ => false,
         };
         if !good {
-            return Err("The drive has no compatible BIOS boot layout".into());
+            return Err(mark("The drive has no compatible BIOS boot layout").into());
         }
     }
     Ok(())
@@ -341,7 +387,7 @@ fn wait_partitions(disk: &Device, paths: [&str; 2]) -> Result<()> {
             }
         }
         if Instant::now() >= deadline {
-            return Err("The target partitions did not appear".into());
+            return Err(mark("The target partitions did not appear").into());
         }
         thread::sleep(Duration::from_millis(100));
     }
@@ -362,17 +408,17 @@ fn format_partition(disk: &Device, path: &str, fs: &str) -> Result<()> {
                 && partition_identity(disk, p)
         })
     }) {
-        return Err("The target partition changed".into());
+        return Err(mark("The target partition changed").into());
     }
     let (tool, options) = match fs {
         "xfs" => ("mkfs.xfs", &["-f", "-K"][..]),
         "f2fs" => ("mkfs.f2fs", &["-f", "-t", "0"][..]),
         "ext4" => ("mkfs.ext4", &["-F", "-E", "nodiscard"][..]),
         "vfat" => ("mkfs.vfat", &["-F", "32"][..]),
-        _ => return Err("Unsupported filesystem".into()),
+        _ => return Err(mark("Unsupported filesystem").into()),
     };
     let args = options.iter().copied().chain([path]).collect::<Vec<_>>();
-    run(tool, &args, None, "")
+    run(tool, &args, None, "", None)
 }
 
 fn erase(state: &Discovery, disk: &Device, fs: Filesystem) -> Result<(String, String)> {
@@ -387,9 +433,9 @@ fn erase(state: &Discovery, disk: &Device, fs: Filesystem) -> Result<(String, St
     for part in &disk.children {
         check_disk(disk)?;
         if !partition_identity(disk, part) {
-            return Err("The target partition changed".into());
+            return Err(mark("The target partition changed").into());
         }
-        run("wipefs", &["--all", "--lock=yes", &part.path], None, "")?;
+        run("wipefs", &["--all", "--lock=yes", &part.path], None, "", None)?;
     }
     check_disk(disk)?;
     let table = format!("label: gpt\n{}\n", layout.join("\n"));
@@ -405,6 +451,7 @@ fn erase(state: &Discovery, disk: &Device, fs: Filesystem) -> Result<(String, St
         ],
         Some(table.as_bytes()),
         "",
+        None,
     )?;
     wait_partitions(disk, [&boot, &root])?;
     if disk.rota {
@@ -447,11 +494,18 @@ fn sync_mount(path: &Path) -> Result<()> {
 
 fn execute(request: Request) -> Result<()> {
     if unsafe { libc::geteuid() } != 0 || !Path::new(LIVE).exists() {
-        return Err("The installer backend requires the UFlinux live session".into());
+        return Err(mark("The installer backend requires the UFlinux live session").into());
     }
     validate_request(&request)?;
     let _lock = lock()?;
     let state = discover()?;
+    validate_suites(&request.suites, &state.arch)?;
+    if request.nvidia
+        && (state.arch != "x86_64"
+            || text("/usr/sbin/uflinux-install", &["--nvidia-supported"])? != "true")
+    {
+        return Err(mark("NVIDIA hardware changed since review").into());
+    }
     let disk = &state.validate_storage(&request.storage)?.device;
     let repositories = fs::read_to_string("/etc/apk/repositories")?;
     let media: Vec<_> = repositories
@@ -471,7 +525,7 @@ fn execute(request: Request) -> Result<()> {
                 .is_file()
         })
     {
-        return Err("Installation media is missing its kernel repository".into());
+        return Err(mark("Installation media is missing its kernel repository").into());
     }
     if state.mode == "uefi" && !Path::new("/sys/firmware/efi/efivars").is_dir() {
         return Err(mark("UEFI variables are unavailable").into());
@@ -505,14 +559,15 @@ fn execute(request: Request) -> Result<()> {
         .tempdir_in("/run")?
         .keep();
     let target = temp.as_path();
-    let target_str = target.to_str().ok_or("Invalid target path")?;
+    let target_str = target.to_str().ok_or(mark("Invalid target path"))?;
     let boot_dir = target.join("boot");
-    let boot_str = boot_dir.to_str().ok_or("Invalid boot path")?;
+    let boot_str = boot_dir.to_str().ok_or(mark("Invalid boot path"))?;
     if let Err(error) = run(
         "mount",
         &["-t", request.storage.filesystem.name(), &root, target_str],
         None,
         "",
+        None,
     ) {
         let _ = fs::remove_dir(target);
         return Err(error);
@@ -534,20 +589,21 @@ fn execute(request: Request) -> Result<()> {
             Err(e) if e.kind() == io::ErrorKind::NotFound => fs::create_dir(&boot_dir)?,
             Err(e) => return Err(e.into()),
         }
-        run("mount", &["-t", state.boot_fs(), &boot, boot_str], None, "")?;
+        run("mount", &["-t", state.boot_fs(), &boot, boot_str], None, "", None)?;
         mounted_boot = true;
         event("phase", mark("Installing system packages and bootloader"));
         let payload = serde_json::to_vec(&json!({
             "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
             "boot_mode": state.mode, "filesystem": request.storage.filesystem, "account": request.account,
             "locale": request.locale, "region":request.region, "keyboard_variant":request.keyboard_variant, "keyboard": request.keyboard, "timezone": request.timezone,
-            "online": request.online,
+            "suites":request.suites, "nvidia":request.nvidia,
         }))?;
         run(
             "/usr/sbin/uflinux-install",
             &["--apply-mounted"],
             Some(&payload),
             &request.account.password,
+            Some(Language::from_code(&request.locale)),
         )?;
         event("phase", mark("Finishing installation"));
         sync_mount(&boot_dir)?;
@@ -555,11 +611,11 @@ fn execute(request: Request) -> Result<()> {
         Ok(())
     })();
     let boot_cleanup = if mounted_boot {
-        run("umount", &[boot_str], None, "")
+        run("umount", &[boot_str], None, "", None)
     } else {
         Ok(())
     };
-    let root_cleanup = run("umount", &[target_str], None, "");
+    let root_cleanup = run("umount", &[target_str], None, "", None);
     if boot_cleanup.is_err() || root_cleanup.is_err() {
         event("log", "Could not unmount an installation filesystem");
     }
@@ -579,14 +635,17 @@ fn main() -> std::process::ExitCode {
         }
         [arg] if arg == "--install" => {
             let mut raw = Vec::new();
-            io::stdin().take(65_537).read_to_end(&mut raw)?;
+            io::stdin()
+                .lock()
+                .take(65_537)
+                .read_until(b'\n', &mut raw)?;
             if raw.len() > 65_536 {
-                return Err("Installer request too large".into());
+                return Err(mark("Installer request too large").into());
             }
             let request = serde_json::from_slice(&raw)?;
             execute(request)
         }
-        _ => Err("Invalid backend operation".into()),
+        _ => Err(mark("Invalid backend operation").into()),
     })();
     match result {
         Ok(()) => std::process::ExitCode::SUCCESS,

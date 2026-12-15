@@ -1,5 +1,13 @@
 name: Localization
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      require_complete:
+        description: Require full translation coverage in Settings and both installer domains
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -16,8 +24,24 @@ jobs:
           make pot
           make check
           make install DESTDIR="$RUNNER_TEMP/stage"
-          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot'
           cd ../../aports/uflinux
-          msgfmt --check -o /dev/null uflinux-install-cs.po
           xgettext --from-code=UTF-8 --no-location -L Python -ktr -kInstallError -o "$RUNNER_TEMP/cli.pot" uflinux-install
+          sed -i '/^"POT-Creation-Date:/d' "$RUNNER_TEMP/cli.pot"
+          diff -u uflinux-install.pot "$RUNNER_TEMP/cli.pot"
           msgcmp uflinux-install-cs.po "$RUNNER_TEMP/cli.pot"
+          for po in uflinux-install-*.po; do
+            locale=${po#uflinux-install-}
+            dest="$RUNNER_TEMP/stage/usr/share/locale/${locale%.po}/LC_MESSAGES"
+            mkdir -p "$dest"
+            msgfmt --check -o "$dest/uflinux-install.mo" "$po"
+          done
+          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot'
+      - name: Report staged coverage
+        run: |
+          python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" \
+            --domain uflinux-settings --domain uflinux-installer --domain uflinux-install
+      - name: Require complete staged catalogs
+        if: inputs.require_complete
+        run: |
+          python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" --require-complete \
+            --domain uflinux-settings --domain uflinux-installer --domain uflinux-install

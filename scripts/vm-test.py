@@ -348,7 +348,6 @@ def text_install_reboot_smoke(args, state, log):
         # than a login prompt; from there every wait is for the page a key opens.
         wait_for_screen(child, screen, "Open Live Shell")
         wizard_next(child, screen, "Keyboard layout")
-        wizard_next(child, screen, "Signed installation media")
         wizard_next(child, screen, "Find a city or time zone")
         wizard_next(child, screen, "/dev/vda")
         # The page holds its cursor on the first disk that can be installed to, so
@@ -361,8 +360,10 @@ def text_install_reboot_smoke(args, state, log):
         for value in ("Alice", "alice", "uflinux-text", "uflinux-test-password",
                       "uflinux-test-password"):
             child.send("\r\x15" + value + "\t")
-        wizard_next(child, screen, "I understand the listed disk changes")
-        child.send("\t ")  # the acknowledgement is the control after the summary
+        wizard_next(child, screen, "Selected suites")
+        wizard_next(child, screen, "Review disk changes")
+        press_for_screen(child, screen, "\t", "I understand the listed disk changes", (30, 30))
+        child.send(" ")
         # Storage preparation can finish between two console reads. The log
         # control stays visible through every phase of the running installer.
         wizard_next(child, screen, "Scroll log")

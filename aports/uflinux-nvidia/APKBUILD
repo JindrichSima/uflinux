@@ -7,24 +7,18 @@
 # and the GPU kernel modules speak the same internal ABI and refuse to work
 # together when the two disagree.
 #
-# NOTE: milestone 1 only. The vendor binaries are installed exactly as NVIDIA
-# ships them, i.e. unmodified glibc ELFs. The ELF sanitisation pass (patchelf
-# interpreter and rpath rewrite, libnvcompat, gcompat shims) and the libglvnd/mesa
-# rebuild that makes the EGL and Vulkan vendor JSON files resolve against musl
-# libglvnd are milestone 2 and are not implemented yet, so this recipe currently
-# establishes the file layout, the module configuration and the firmware; the GL
-# path still needs that work before it is usable.
 pkgname=uflinux-nvidia
 # Newest driver series whose open kernel modules cover every supported GPU. Bump
 # this in step with the kernel repository: the exact pin below turns a lag into a
 # failed install rather than a broken system.
 _driverver=620.85.02
 pkgver=$_driverver
-pkgrel=0
+pkgrel=1
+_mesaver=26.3.1
 pkgdesc="NVIDIA open kernel module userspace driver"
 url="https://www.nvidia.com/Download/index.aspx"
 arch="x86_64"
-license="LicenseRef-NVIDIA"
+license="LicenseRef-NVIDIA AND MIT AND BSD-2-Clause"
 # The kernel pin is the version-coupling requirement. It uses the fuzzy operator
 # "~" because apk reads "=" as a match on the whole version including the
 # revision, and the kernel repository bumps that revision whenever it rebuilds a
@@ -36,6 +30,7 @@ license="LicenseRef-NVIDIA"
 # firmware in. The split pins also keep a partial upgrade from leaving the tools
 # and the libraries at different driver versions.
 depends="
+	linux-uflinux-nvidia
 	linux-uflinux-nvidia-nvidia-open~$_driverver
 	uflinux-nvidia-libs=$pkgver-r$pkgrel
 	uflinux-nvidia-utils=$pkgver-r$pkgrel
@@ -46,7 +41,7 @@ depends="
 # script uses whatever zstd is in PATH and only falls back to the glibc binary it
 # embeds when there is none, which cannot run under musl, so zstd has to be
 # present while the tree is unpacked.
-makedepends="zstd"
+makedepends="zstd meson samurai mesa mesa-dev libx11-dev libxext-dev libxfixes-dev libxrandr-dev libxxf86vm-dev libxshmfence-dev libxdamage-dev libdrm-dev libxml2-dev wayland-dev wayland-protocols xorgproto zlib-dev zstd-dev py3-mako py3-yaml py3-packaging py3-cparser python3 bison flex expat-dev eudev-dev gcompat patchelf"
 # The vendor ships pre-linked, already stripped binaries: stripping them again
 # would only disturb the notes the loader reads, and a -dbg split of third-party
 # blobs has nothing to debug. Neither -dbg nor -doc is in the published package
@@ -54,18 +49,17 @@ makedepends="zstd"
 # nvidia-modprobe is shipped setuid root by the vendor: it lets an X session
 # create /dev/nvidia* with the right ownership, and the vendor binary is built
 # that way. abuild rejects a setuid executable unless the recipe says so.
-# Auto dependency tracing is off: the vendor binaries are linked against glibc,
-# so tracing them asks for ld-linux-x86-64.so.2, which does not exist inside the
-# musl chroot and makes packaging fail. Every runtime dependency is listed by
-# hand below instead, and gcompat is what supplies the glibc loader, libc and
-# threading stubs on the target.
+# Private GLVND libraries must not provide the system Mesa sonames.
 options="!check !strip !dbg !doc suid !tracedeps"
 subpackages="uflinux-nvidia-libs:libs uflinux-nvidia-utils:utils uflinux-nvidia-firmware:firmware uflinux-nvidia-opencl:opencl"
 _runname="NVIDIA-Linux-x86_64-${_driverver}.run"
 source="https://us.download.nvidia.com/XFree86/Linux-x86_64/${_driverver}/$_runname
 	nvidia.conf
 	70-nvidia.rules
-	50-nvidia-sleep.conf"
+	50-nvidia-sleep.conf
+	libnvcompat.c libnvcompat.map COPYING.chimera build-gl
+	libglvnd-1.7.0.tar.gz::https://codeload.github.com/NVIDIA/libglvnd/tar.gz/refs/tags/v1.7.0
+	https://archive.mesa3d.org/mesa-$_mesaver.tar.xz"
 builddir="$srcdir/NVIDIA-Linux-x86_64-${_driverver}"
 
 # The installer is a shell archive rather than a tarball, so abuild only links it
@@ -74,6 +68,13 @@ prepare() {
 	default_prepare
 	cd "$srcdir" || return 1
 	sh "./$_runname" -x
+}
+
+build() {
+	. "$srcdir/build-gl"
+	cc -fPIC -shared -nodefaultlibs -Wl,-soname,libnvcompat.so.0 -Wl,--no-as-needed \
+		-o libnvcompat.so.0 "$srcdir/libnvcompat.c" -l:libgcompat.so.0
+	build_dispatch
 }
 
 # Lay the vendor tree out in the FHS shape the split functions expect.
@@ -154,6 +155,21 @@ package() {
 		nvidia-cuda-mps-server nvidia-bug-report.sh; do
 		install -m755 "$run/$f" "$pkgdir/usr/bin/$f"
 	done
+	. "$srcdir/build-gl"
+	for f in "$pkgdir"/usr/lib/*.so* "$pkgdir"/usr/lib/vdpau/*.so* \
+		"$pkgdir"/usr/lib/xorg/modules/*/*.so* "$pkgdir"/usr/bin/*; do
+		case "$f" in *.sh) continue ;; esac
+		adapt_elf "$f"
+	done
+	local dispatch="$pkgdir/usr/lib/uflinux-nvidia"
+	install -d "$dispatch"
+	cp -a glvnd-root/usr/lib/*.so* "$dispatch/"
+	install -m755 mesa-build/src/egl/libEGL_mesa.so.0.0.0 "$dispatch/libEGL_mesa.so.0"
+	install -m755 mesa-build/src/glx/libGLX_mesa.so.0.0.0 "$dispatch/libGLX_mesa.so.0"
+	install -Dm644 mesa-build/src/egl/50_mesa.json "$pkgdir/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+	install -m755 libnvcompat.so.0 "$pkgdir/usr/lib/"
+	install -Dm644 "$srcdir/COPYING.chimera" "$pkgdir/usr/share/licenses/$pkgname/COPYING.chimera"
+
 	# nvidia-modprobe is setuid root: it creates /dev/nvidia-uvm and the rest of
 	# the device nodes on demand, which is how the driver works without systemd's
 	# device manager. The vendor ships it 4755.
@@ -254,10 +270,9 @@ package() {
 
 libs() {
 	pkgdesc="NVIDIA driver userspace libraries"
-	# gcompat supplies the glibc loader and the compatibility objects the
-	# unmodified vendor ELFs ask for. The rest are the libraries the shipped
-	# objects have load-time dependencies on.
 	depends="
+		mesa~$_mesaver
+		musl>=99.1.2.6-r8
 		gcompat
 		libdrm
 		libgcc
@@ -276,6 +291,7 @@ libs() {
 	# before that directory does; moving it afterwards would leave it dangling.
 	amove \
 		usr/lib/libvdpau_nvidia.so \
+		usr/lib/uflinux-nvidia \
 		usr/lib/gbm \
 		usr/lib/vdpau \
 		usr/lib/xorg \
@@ -312,6 +328,7 @@ utils() {
 }
 
 firmware() {
+	depends=""
 	pkgdesc="NVIDIA GPU firmware"
 	provides="nvidia-firmware"
 	mkdir -p "$subpkgdir"
@@ -333,4 +350,10 @@ sha512sums="
 ee4c0eadc2d6ad188ba4276006a661c6443174d286897b60dc1556040061a04f9d1dfb43382b339816ae373b435baa1d916fbeb9e8e010191256c14b4226d2df  nvidia.conf
 0447c5423621be7dfde404ec35cbc1787d75e99d8897c530fb09f3535af9fa0d4dcc4d1f672edc86da090e0406c8352e8e32a9f3efcbfffe61c16c4202890621  70-nvidia.rules
 89f11d06c3981dfd2811a3bfc72046a4926ac3aab753598ecb374336dc319107cdb4e63efbb48cd88124aab3daaf1189ef3a4eccfcd6f55e1fb08ed15a3710cc  50-nvidia-sleep.conf
+3b3acbf719ccde671af16997270a90cc94d660e87948e5e33082a6be04be36bb954804c1b07e5d1ac81eda9c7145dbfb2c33705facf9c208dc768476f1d0db24  libnvcompat.c
+a9b4a3772ee14d2bbcee5d13cfbbc7ab75172c19dbc5c14ca03d8472f234eacdd972cf30a3f811bdcc2b6b52494dff50d05225e17f6a5dc629b0e17a3c216bd8  libnvcompat.map
+cc92a19c37cadf9b1349053a2ca2b4cba1a4b89d4a5be521d6d764c58acd9b60fb4bf6935473c7f7431ed0d5c6bd5dde99150f5c68b9a4ad9dd3625481aec89c  COPYING.chimera
+6a7ef48d254c9a214fb1c02a68cf0c215db9f599e160e697a24ff3b7b7876c6c7c83f409b08869af32467b32263090898ad532741d229a95055f5527116fdbf4  build-gl
+793dc1fbbcd6161a9f82aa1640eb633de17c8c9fcbdbe4b1e68907a07024e45ae952dda32fc3c4ca9c445e4751aa67246414bc48c9fac9a8570146b21e86159c  libglvnd-1.7.0.tar.gz
+9d56fe98a0b3199f671363c1e3c195eaf5a7465cff6b4fddf6663ca2272537f950b666c466468f5e94318d660f6ef503c4e523feda42c0d1ef89b31392a26272  mesa-26.3.1.tar.xz
 "

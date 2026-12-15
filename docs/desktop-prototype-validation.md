@@ -50,10 +50,19 @@ PSS, threads and descriptors at 100 or more cycles. The fixture needs a
 working settings backend and accessible Network, Sound and Power controls.
 The results are diagnostic upper bounds on this system.
 
-The quick-settings tabs and the notification surfaces are covered by
-`tests/settings-ui-protocol.py`, which asserts the Wi-Fi, Ethernet
-and VPN tab labels, the Output and Input audio tabs, and identical window
-extents across tab switches. `tests/settings-vpn-bluetooth-protocol.py` drives
+Run `cargo test -p settings-ui --lib quick_panels -- --ignored` from
+`settings/` in a private Wayland session with D-Bus. The GTK test feeds
+synthetic snapshots to all four resident panels and checks tab sizes, radio
+controls, authentication, audio streams, battery and brightness controls,
+Bluetooth navigation and pairing. To capture each state, point
+`UFLINUX_QUICK_SCREENSHOTS` at an existing directory and install `grim`.
+Run once per theme and include a small output with Czech translations.
+The CLI frame probe accepts `--include-bluetooth` to exercise the Bluetooth
+panel even on a headless system without an adapter.
+
+`tests/start-menu-ui.py` checks the taskbar panels through AT-SPI.
+`tests/settings-ui-protocol.py` checks the full Settings window.
+`tests/settings-vpn-bluetooth-protocol.py` drives
 the daemon against the BlueZ and ConnMan VPN fixtures in `tests/`, covering
 adapter power, scanning, pairing confirmation, rename, trust, connect and disconnect plus a
 WireGuard import, connect and remove; it also checks that an imported private

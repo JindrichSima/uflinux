@@ -36,6 +36,8 @@ case "$1" in
 		if [ -s /etc/uflinux/early-gpu ] && [ ! -e /run/uflinux-splash/probed ]; then
 			touch /run/uflinux-splash/probed
 			while read -r driver; do
+				# A later mkinitfs run can reuse the stock GPU list for both kernels.
+				case "$driver:$(uname -r)" in nouveau:*-uflinux-nvidia) continue ;; esac
 				modprobe -q "$driver" || :
 			done < /etc/uflinux/early-gpu
 		fi

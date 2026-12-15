@@ -27,6 +27,7 @@ int uf_session_format(int style, double value, char *out, int capacity) {
     void **slot = &formats->slots[style];
     if (!*slot) {
         const char *id = g_getenv("LC_ALL");
+        if (!id || !*id) id = g_getenv("UFLINUX_REGIONAL_LOCALE");
         if (!id || !*id) id = g_getenv(style < 3 ? "LC_TIME" : "LC_NUMERIC");
         if (!id || !*id) id = g_getenv("LANG");
         if (!id || !*id || !strcmp(id,"POSIX") || !strcmp(id,"C") || g_str_has_prefix(id,"C.")) return 0;

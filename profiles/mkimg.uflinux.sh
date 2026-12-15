@@ -27,9 +27,7 @@ profile_uflinux() {
 	# Alpine's firmware metapackage pins every vendor, so the list that keeps the
 	# Snapdragon-only blobs off the release ISO is shared with the profile.
 	initfs_cmdline="$initfs_cmdline rootflags=mode=0755,size=75%"
-	# Boot straight past the loader menu with minimal console chatter; warnings
-	# and errors still reach the serial log. Hold a key before the loader
-	# initializes to select another entry in the GRUB menu.
+	# Keep kernel output quiet after GRUB boots the standard entry.
 	kernel_cmdline="$kernel_cmdline quiet"
 	modloop_addons="$modloop_addons uflinux-initramfs"
 	apks="$apks musl musl-utils uflinux uflinux-live uflinux-installer uflinux-installer-ui uflinux-installer-tui musl-locales musl-locales-lang glib-lang gtk4.0-lang $(grep -v '^#' /project/config/firmware-packages.txt)

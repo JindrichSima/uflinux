@@ -85,19 +85,20 @@ Outputs:
 
 ## Disk layout and boot
 
-Every image has the same two-partition GPT layout, built without loop devices or
-mounts so that it is identical on a runner and on a developer machine:
+Every image has a GPT with a FAT32 boot partition and a root partition.
+The two PC profiles include a BIOS boot partition between them.
 
 | Partition | Start (512 B sectors) | Size | Filesystem |
 | --- | --- | --- | --- |
 | ESP | 2048 | 1 048 576 (512 MiB) | FAT32, label `UFLINUX` |
-| ROOT | 1 050 624 | rest of the disk minus one alignment gap | f2fs on boards and `pc-f2fs`, XFS on `vm` and `pc-xfs`, label `UFLINUX_ROOT` |
+| BIOS (PC only) | 1 050 624 | 2048 (1 MiB) | GRUB BIOS boot partition |
+| ROOT | 1 050 624, or 1 052 672 on PC | rest of the disk minus one alignment gap | f2fs on boards and `pc-f2fs`, XFS on `vm` and `pc-xfs`, label `UFLINUX_ROOT` |
 
 f2fs is the root filesystem on the SBC targets because it is built for the
 wear-levelling and small-write behaviour of SD cards and eMMC, and `pc-f2fs`
 uses it for the same reason on USB flash drives and SD cards in a PC. The `vm`
-and `pc-xfs` images use XFS, the same filesystem as the installed ISO target,
-since a hard drive, SSD or virtual disk has none of those constraints.
+and `pc-xfs` images use XFS, the default ISO installer filesystem where the
+kernel supports it.
 `mkfs.f2fs` and `mkfs.xfs` cannot write a tree at a partition offset inside a
 disk image the way `mke2fs -d` does, so those two roots
 are built as a standalone volume file (`mkfs.f2fs` plus `sload.f2fs`, or

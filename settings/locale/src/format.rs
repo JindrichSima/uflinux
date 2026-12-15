@@ -27,7 +27,7 @@ pub fn session(category: &str) -> &'static str {
     static NUM: OnceLock<String> = OnceLock::new();
     let cell = if category == "LC_TIME" { &DATE } else { &NUM };
     cell.get_or_init(|| {
-        ["LC_ALL", category, "LANG"]
+        ["LC_ALL", "UFLINUX_REGIONAL_LOCALE", category, "LANG"]
             .into_iter()
             .filter_map(|k| std::env::var(k).ok())
             .find(|s| !s.is_empty())

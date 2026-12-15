@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=50
+pkgrel=51
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -63,6 +63,8 @@ check() {
 	cargo test --workspace --frozen
 }
 package() {
+	# The wallpaper files are a runtime dependency built in another package shard.
+	depends="$depends uflinux-defaults"
 	install -Dm755 libuflinux-format.so.1 "$pkgdir/usr/lib/libuflinux-format.so.1"
 	local target="${CARGO_TARGET_DIR:-target}/release"
 	install -Dm755 "$target/uflinux-installer" "$pkgdir/usr/bin/uflinux-installer"
@@ -146,6 +148,11 @@ installer_ui() {
 	pkgdesc="Live UFlinux desktop installer"
 	depends="uflinux-installer-backend=$pkgver-r$pkgrel gtk4.0>=4.24 libadwaita>=1.10"
 	amove usr/bin/uflinux-installer usr/share/applications/org.uflinux.Installer.desktop
+	for icon in "$builddir"/installer/icons/*.svg; do
+		install -Dm644 "$icon" "$subpkgdir/usr/share/uflinux/installer-icons/${icon##*/}"
+	done
+	install -Dm644 "$builddir/NOTICE" "$subpkgdir/usr/share/licenses/$subpkgname/NOTICE"
+	install -Dm644 "$builddir/LICENSE" "$subpkgdir/usr/share/licenses/$subpkgname/LICENSE"
 }
 installer_tui() {
 	pkgdesc="Live UFlinux terminal installer"

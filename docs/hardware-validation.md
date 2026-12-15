@@ -23,10 +23,11 @@ to have no display output with the current mainline device tree.
   arrangement. Leave a change unconfirmed to check the 15-second rollback. Unplug
   the enabled external display after saving a disabled internal display, then
   reconnect. Confirm that a usable display recovers and the saved layout returns.
-- **VRR:** request VRR on compatible hardware and verify it using the panel's
+- **VRR:** check that only compatible monitors show the switch, including when
+  VRR is off. Enable VRR, apply the change and verify it using the panel's
   refresh indicator or an appropriate moving test pattern. Record GPU, connection,
   mode and observation. Protocol support alone is not a physical VRR pass.
-- **HDR** is unavailable on Pila 0.15. Verify the SDR-only indication in Settings.
+- Check that Displays and Settings search omit HDR controls on Pila 0.15.
 - **Brightness:** test the internal backlight in both Settings and the flyout,
   then change it with a hardware key. Both views should update from device events.
   Test monitor-specific DDC/CI, disconnect during a request and reconnect. Physical

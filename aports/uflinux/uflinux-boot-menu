@@ -60,8 +60,14 @@ boot_arguments() {
 
 grub_menu() {
 	local kernel="$1" initrds="$2" dtb="$3" options="$4" dir="$5" mode hotkey visible modes="$boot_modes"
-	[ "${6:-installed}" != live ] || modes='standard debug text-installer'
-	case "$(menu_visibility)" in hidden) visible=0 ;; *) visible=1 ;; esac
+	local variant="${6:-installed}" timeout=5
+	if [ "$variant" = live ]; then
+		modes='standard debug text-installer'
+		visible=1
+		timeout=30
+	else
+		case "$(menu_visibility)" in hidden) visible=0 ;; *) visible=1 ;; esac
+	fi
 	cat <<CONFIG
 set default=0
 set timeout=0
@@ -77,7 +83,12 @@ fi
 # hidden menu loads no font, no video driver and no theme: nothing is drawn
 # between the firmware and the kernel.
 if [ "\$uflinux_menu" = 1 ]; then
-    set timeout=5
+    set timeout=$timeout
+CONFIG
+	if [ "$variant" = live ]; then
+		printf '%s\n' '    set timeout_style=menu'
+	fi
+	cat <<CONFIG
     set gfxmode=1024x768,800x600,640x480,auto
     if loadfont (\$root)$dir/themes/uflinux/Ubuntu.pf2; then
         insmod all_video

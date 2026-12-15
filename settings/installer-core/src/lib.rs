@@ -3,22 +3,26 @@ use std::io::{BufRead, BufReader};
 use std::os::unix::process::CommandExt;
 use std::process::{Command, Stdio};
 
+mod software;
+pub use software::*;
+use std::collections::BTreeSet;
+use std::io::Write;
 mod translation;
 pub use translation::translate;
 pub use uflinux_locale::{Kind, Language, Preferences};
 pub mod zones;
 
 pub const BACKEND: &str = "/usr/libexec/uflinux-installer-backend";
-pub const VERSION: u8 = 3;
+pub const VERSION: u8 = 4;
 pub const MIN_ROOT: u64 = 8 * 1024 * 1024 * 1024;
 pub const MIN_DISK: u64 = MIN_ROOT + 1024 * 1024 * 1024 + 32 * 1024 * 1024;
 pub const STEPS: [&str; 8] = [
     mark("Welcome"),
     mark("Region & Keyboard"),
-    mark("Installation source"),
     mark("Time zone"),
     mark("Storage"),
     mark("Create your account"),
+    mark("Software suites"),
     mark("Review your choices"),
     mark("Install"),
 ];
@@ -131,7 +135,8 @@ pub struct Request {
     pub keyboard_variant: String,
     pub region: String,
     pub timezone: String,
-    pub online: bool,
+    pub suites: BTreeSet<String>,
+    pub nvidia: bool,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -147,9 +152,33 @@ pub struct Storage {
 
 #[derive(Deserialize, Serialize)]
 pub struct Event {
+    #[serde(default)]
     pub version: u8,
     pub event: String,
     pub message: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub progress: Option<Progress>,
+}
+
+#[derive(Deserialize, Serialize, Default, Clone)]
+pub struct Progress {
+    pub percent: u8,
+    pub stage: usize,
+    #[serde(default)]
+    pub operation: String,
+    #[serde(default)]
+    pub completed: u64,
+    #[serde(default)]
+    pub total: u64,
+}
+impl Progress {
+    pub fn detail(&self, language: Language) -> String {
+        let mut text = software_name(&self.operation, language);
+        if self.total > 0 {
+            text.push_str(&format!("  {}/{}", self.completed, self.total));
+        }
+        text
+    }
 }
 
 pub const BIOS_GUID: &str = "21686148-6449-6e6f-744e-656564454649";
@@ -266,7 +295,9 @@ pub struct Wizard {
     pub keyboard_variant: String,
     pub region: String,
     pub timezone: String,
-    pub online: bool,
+    pub suites: BTreeSet<String>,
+    pub software: Software,
+    pub sizes: Sizes,
     pub discovery: Discovery,
     pub disk: Option<(String, String)>,
     pub prepared: bool,
@@ -292,7 +323,9 @@ impl Default for Wizard {
                 .unwrap_or_else(|_| "UTC".into())
                 .trim()
                 .into(),
-            online: false,
+            suites: BTreeSet::new(),
+            software: Software::default(),
+            sizes: Sizes::default(),
             discovery: Discovery::default(),
             disk: None,
             prepared: false,
@@ -325,8 +358,8 @@ impl Wizard {
             self.disk = None;
             self.root.clear();
             self.boot.clear();
-            self.edit(4);
-            self.step = self.step.min(4);
+            self.edit(3);
+            self.step = self.step.min(3);
         }
     }
 
@@ -349,7 +382,7 @@ impl Wizard {
         self.disk = Some((path, fingerprint));
         self.root.clear();
         self.boot.clear();
-        self.edit(4);
+        self.edit(3);
     }
 
     pub fn storage(&self) -> Result<Storage, String> {
@@ -416,12 +449,19 @@ impl Wizard {
             1 if !self.preferences().validate() => {
                 Err(mark("Choose a valid region and keyboard layout").into())
             }
-            3 if !zones::valid(&self.timezone) => Err(mark("Choose a valid time zone").into()),
-            4 => self.storage().map(|_| ()),
+            2 if !zones::valid(&self.timezone) => Err(mark("Choose a valid time zone").into()),
+            3 => self.storage().map(|_| ()),
             5 => {
+                validate_suites(&self.suites, &self.discovery.arch)?;
+                if !self.suites.is_empty() && !self.software.connected {
+                    return Err(OFFLINE.into());
+                }
+                Ok(())
+            }
+            4 => {
                 validate_account(&self.account)?;
                 if self.account.password != self.repeat {
-                    return Err("Passwords do not match".into());
+                    return Err(mark("Passwords do not match").into());
                 }
                 Ok(())
             }
@@ -439,7 +479,7 @@ impl Wizard {
     }
 
     pub fn request(&self) -> Result<Request, String> {
-        for step in [1, 3, 4, 5] {
+        for step in [1, 2, 3, 4, 5] {
             self.validate(step)?;
         }
         if !self.acknowledgement {
@@ -454,12 +494,13 @@ impl Wizard {
             keyboard_variant: self.keyboard_variant.clone(),
             region: self.region.clone(),
             timezone: self.timezone.clone(),
-            online: self.online,
+            suites: self.suites.clone(),
+            nvidia: self.software.nvidia && self.software.connected,
         })
     }
 
     // Approximation from the full live package database. Kernel, filesystem
-    // metadata and package changes during online installs can alter the result.
+    // metadata and optional software downloads can alter the result.
     fn estimate(&self, storage: &Storage) -> Option<(f64, f64)> {
         const MIB: u64 = 1 << 20;
         let disk = &self.selected_disk()?.device;
@@ -486,7 +527,15 @@ impl Wizard {
                     .parse::<u64>()
                     .ok()
             })?;
-        let available = capacity.saturating_sub(installed);
+        let extras = self
+            .suites
+            .iter()
+            .map(|id| self.sizes.get(id).map(|p| p[1]))
+            .sum::<Option<u64>>()?;
+        if self.software.nvidia && self.software.connected {
+            return None;
+        }
+        let available = capacity.saturating_sub(installed).saturating_sub(extras);
         let requested = (memory / 2048).clamp(2048, 8192) * MIB;
         let reserve = (capacity / 100 * 15).max(2048 * MIB);
         let swap = if memory / 1024 > 4096
@@ -577,14 +626,6 @@ impl Wizard {
                     self.language.locale,
                 ),
             ),
-            (
-                tr("Installation source"),
-                tr(if self.online {
-                    mark("Media and Alpine mirrors")
-                } else {
-                    mark("Signed installation media")
-                }),
-            ),
             (tr("Time zone"), self.timezone.clone()),
             (
                 tr("Account"),
@@ -594,6 +635,28 @@ impl Wizard {
                 ),
             ),
         ]);
+        let selected = suites(&self.discovery.arch)
+            .filter(|s| self.suites.contains(s.id))
+            .map(|s| tr(s.name))
+            .collect::<Vec<_>>();
+        rows.push((
+            tr("Software suites"),
+            if selected.is_empty() {
+                tr(mark("None"))
+            } else {
+                selected.join(", ")
+            },
+        ));
+        if self.software.nvidia {
+            let note = if self.software.connected {
+                mark(
+                    "UFlinux will download the NVIDIA driver and boot its kernel by default. The stock kernel stays available in the boot menu.",
+                )
+            } else {
+                mark("Offline. Install the NVIDIA driver later in Settings.")
+            };
+            rows.push((tr(mark("NVIDIA graphics detected")), tr(note)));
+        }
         Ok(rows)
     }
 }
@@ -648,7 +711,11 @@ pub fn discover() -> Result<Discovery, String> {
     Ok(discovery)
 }
 
-pub fn install(request: Request, mut update: impl FnMut(Event)) -> Result<(), String> {
+pub fn install(
+    request: Request,
+    mut update: impl FnMut(Event),
+    replies: std::sync::mpsc::Receiver<bool>,
+) -> Result<(), String> {
     let mut child = Command::new("doas")
         .args(["-n", BACKEND, "--install"])
         .process_group(0)
@@ -657,8 +724,15 @@ pub fn install(request: Request, mut update: impl FnMut(Event)) -> Result<(), St
         .stderr(Stdio::null())
         .spawn()
         .map_err(|e| e.to_string())?;
-    let write = serde_json::to_writer(child.stdin.take().expect("piped stdin"), &request);
+    let mut input = child.stdin.take().expect("piped stdin");
+    let write = serde_json::to_writer(&mut input, &request)
+        .and_then(|_| input.write_all(b"\n").map_err(serde_json::Error::io));
     drop(request);
+    if let Err(error) = write {
+        drop(input);
+        let _ = child.wait();
+        return Err(error.to_string());
+    }
     let mut complete = false;
     let mut error = None;
     for line in BufReader::new(child.stdout.take().expect("piped stdout"))
@@ -672,13 +746,21 @@ pub fn install(request: Request, mut update: impl FnMut(Event)) -> Result<(), St
             continue;
         }
         match event.event.as_str() {
+            "retry" => {
+                update(event);
+                let answer = if replies.recv().unwrap_or(false) {
+                    "retry"
+                } else {
+                    "skip"
+                };
+                let _ = writeln!(input, "{answer}");
+            }
             "complete" => complete = true,
             "error" => error = Some(event.message),
             _ => update(event),
         }
     }
     let status = child.wait().map_err(|e| e.to_string())?;
-    write.map_err(|e| e.to_string())?;
     if status.success() && complete {
         Ok(())
     } else {
@@ -743,6 +825,44 @@ mod tests {
     }
 
     #[test]
+    fn software_is_optional_and_architecture_checked() {
+        let mut w = wizard();
+        assert!(w.suites.is_empty());
+        assert!(w.validate(5).is_ok());
+        assert_eq!(suites("x86_64").count(), 6);
+        for arch in ["aarch64", "ppc64le", "riscv64"] {
+            assert_eq!(suites(arch).count(), 5);
+            assert!(validate_suites(&BTreeSet::from(["gaming".into()]), arch).is_err());
+        }
+        w.suites = BTreeSet::from(["office".into(), "gaming".into()]);
+        assert_eq!(w.validate(5).unwrap_err(), OFFLINE);
+        w.update_software(Software {
+            connected: true,
+            nvidia: true,
+        });
+        w.acknowledgement = true;
+        let request = w.request().unwrap();
+        assert!(request.nvidia);
+        assert_eq!(request.suites, w.suites);
+        assert!(
+            w.review()
+                .unwrap()
+                .iter()
+                .any(|(_, v)| v.contains("stock kernel"))
+        );
+        w.update_software(Software {
+            connected: false,
+            nvidia: true,
+        });
+        assert!(!w.acknowledgement);
+        w.suites.clear();
+        w.acknowledgement = true;
+        assert!(!w.request().unwrap().nvidia);
+        w.suites.insert("arbitrary-package".into());
+        assert!(w.request().is_err());
+    }
+
+    #[test]
     fn supported_firmware_layouts() {
         for (arch, mode, boot, root) in [
             ("x86_64", "uefi", 1, 2),
@@ -803,7 +923,7 @@ mod tests {
         assert!(wizard.disk.is_none());
         assert!(wizard.root.is_empty());
         assert!(!wizard.acknowledgement);
-        assert_eq!((wizard.step, wizard.reached), (4, 4));
+        assert_eq!((wizard.step, wizard.reached), (3, 3));
     }
 
     #[test]

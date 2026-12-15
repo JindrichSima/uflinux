@@ -301,7 +301,7 @@ try:
     wait(lambda: find('Network', 'frame'), 'Network panel did not appear')
     pointer_click(100, 100)
     wait(lambda: not find('Network', 'frame'), 'Outside click did not dismiss the Network panel')
-    for panel, title, control in [('network', 'Network', 'Network Settings…'), ('sound', 'Sound', 'Sound Settings…'), ('power', 'Power', 'Power Settings…')]:
+    for panel, title, control in [('network', 'Network', 'Network Settings…'), ('bluetooth', 'Bluetooth', 'Bluetooth Settings…'), ('sound', 'Sound', 'Sound Settings…'), ('power', 'Power', 'Power Settings…')]:
         command('uflinux-desktop', '--panel', panel, '--output', 'HEADLESS-1')
         frame = wait(lambda: find(title, 'frame'), title + ' panel did not appear')
         wait(lambda: find(control), title + ' control missing')
@@ -311,8 +311,21 @@ try:
         if panel == 'network':
             wifi = any(t['kind'] == 'wifi' for t in snapshot['network']['technologies']) or snapshot['network']['wifi_hardware_blocked'] or snapshot['network']['wifi_software_blocked']
             wait(lambda: shown('Wi-Fi') == wifi, 'Wi-Fi visibility did not match the hardware')
-            assert shown('Scan') == wifi, 'Wi-Fi scan was shown without Wi-Fi hardware'
+            n = snapshot['network']
+            powered = any(t['kind'] == 'wifi' and t['powered'] for t in n['technologies'])
+            can_scan = powered and not n['wifi_hardware_blocked'] and not n['wifi_software_blocked']
+            assert shown('Scan') == can_scan, 'Wi-Fi scan visibility did not match radio state'
+            if can_scan:
+                assert shown('More options'), 'Missing Wi-Fi actions menu'
+        elif panel == 'bluetooth':
+            bt = snapshot['bluetooth']
+            wait(lambda: shown('More options') == bt['powered'], 'Bluetooth menu did not match radio state')
+            assert any(role_of(a) == 'switch' and showing(a) for a in tree(frame)) == bt['available']
         elif panel == 'sound':
+            if not snapshot['audio']['available']:
+                assert shown('Audio is unavailable or still starting.')
+                assert not shown('Choose output device')
+                continue
             # The quick sound panel is a GtkStack that opens on Output, and GTK
             # prunes a hidden page's accessibles entirely, so the input controls
             # are only reachable after selecting the Input tab. The panel lives

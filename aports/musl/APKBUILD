@@ -3,7 +3,7 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=musl
 pkgver=99.1.2.6
-pkgrel=7
+pkgrel=8
 _upstreamver=1.2.6
 _mimallocver=3.7.0
 _glibc_stringver=2.43.1
@@ -99,6 +99,9 @@ build() {
 
 	# Append the optimization flags after the distribution defaults.
 	export CFLAGS="$CFLAGS -O3 -fno-plt"
+	if [ "$CARCH" = x86_64 ]; then
+		CFLAGS="$CFLAGS -DLIBC_NVIDIA_BUILD"
+	fi
 
 	case "$CARCH" in
 	x86_64|aarch64|riscv64)
@@ -312,3 +315,12 @@ e1961e6c73ddc120e47714bf386302132a94bd40c887d6c1417552fc4b6b45512a0940b403eaf738
 	"
 ;;
 esac
+
+# Chimera cports 92cdae2c17c11737d39df02ada4204e9ab6c9ce3, main/musl.
+# NVIDIA's dynamically loaded GL core uses initial-exec TLS.
+if [ "$CARCH" = x86_64 ]; then
+	source="$source 091-nvidia-ldso-tls-prealloc.patch"
+	sha512sums="$sha512sums
+2ee1f1aa8d34f069cdd6a92be9e7c9a280b0769917f5ef3af5f48235a42ac3fa5f7d378c99b8a72bc3547843431ff24a09ce67cc8fbe4b4fd4cb6b89064add26  091-nvidia-ldso-tls-prealloc.patch
+	"
+fi

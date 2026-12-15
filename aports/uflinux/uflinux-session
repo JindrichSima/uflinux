@@ -1,5 +1,8 @@
 #!/bin/sh
 set -eu
+if [ -d /sys/module/nvidia ] && [ -d /usr/lib/uflinux-nvidia ]; then
+    export LD_LIBRARY_PATH=/usr/lib/uflinux-nvidia${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+fi
 export XDG_CURRENT_DESKTOP=pila XDG_SESSION_DESKTOP=pila XDG_SESSION_TYPE=wayland
 export LIBSEAT_BACKEND=logind
 if [ -r /etc/uflinux-locale ]; then
@@ -24,7 +27,7 @@ EOF
 fi
 export LANG=${LANG:-C.UTF-8}
 case "$region" in ''|auto) region=$LANG ;; esac
-unset LC_ALL LANGUAGE UFLINUX_DISPLAY_LOCALE
+unset LC_ALL LANGUAGE UFLINUX_DISPLAY_LOCALE UFLINUX_REGIONAL_LOCALE
 export LC_MESSAGES="$LANG" LC_NUMERIC="$region" LC_MONETARY="$region" LC_TIME="$region"
 languages=$(uflinux-settingsctl message-language "$LANG" || :)
 if [ -n "$languages" ]; then
@@ -36,10 +39,12 @@ if [ -n "$languages" ]; then
             printf '%s\n' "$installed" | grep -Fxq "$(printf '%s' "$1" | normalize_locale)"
         }
         if ! locale_available "$LANG"; then
-            export LANG=C.UTF-8 LC_MESSAGES=C.UTF-8
+            # GNU gettext skips LANGUAGE when the message locale is C.
+            export LANG=C.UTF-8 LC_MESSAGES=en_US.UTF-8
         fi
         if ! locale_available "$region"; then
             export LC_NUMERIC=C.UTF-8 LC_MONETARY=C.UTF-8 LC_TIME=C.UTF-8
+            export UFLINUX_REGIONAL_LOCALE="$region"
         fi
     fi
 fi

@@ -7,9 +7,11 @@ preference, so turning it off also disconnects other users' devices. Have a
 wired input device available before switching off a Bluetooth keyboard or mouse.
 
 Select the device name to open its controls. In the taskbar, **Back** or
-**Escape** returns to the fixed-height list and **More Settings** opens that
-device in a scrollable Settings dialog. The separate button at the end of
-each row pairs, connects or disconnects. **Add Device** starts a 30-second scan.
+**Escape** returns to the device list. The gear opens Bluetooth Settings
+from the list and the selected device’s settings from its detail view.
+The list grows as devices appear and scrolls when space runs out. The button
+at the end of each row pairs, connects or disconnects. **Add Device** starts
+a 30-second scan.
 Check any pairing code on both devices and confirm. Nearby devices disappear
 after the scan unless paired or connected. Only Settings can **Show unnamed
 devices**. A Bluetooth address used as the name counts as unnamed.
@@ -63,7 +65,8 @@ pairing remain independent of module support.
 * For devices advertising Object Push, **Send Files** opens a local file picker.
 * In Files, select up to 64 local regular files and choose **Send via Bluetooth**.
   Select a paired recipient supporting Object Push. For incoming files, choose
-  **Receive Files**. Only paired senders can request a transfer for the next
+  **More options → Receive Files** in the taskbar panel or **Receive Files**
+  in Bluetooth Settings. Only paired senders can request a transfer for the next
   ten minutes. Approve each file within 30 seconds. Downloads keeps a numbered
   copy on a name collision. Locking ends the receive window. The desktop also
   closes the window on logout, radio loss or OBEX service loss.

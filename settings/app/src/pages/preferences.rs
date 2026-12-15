@@ -585,10 +585,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
     ] {
         let file = format!("{BACKGROUNDS}/{file}.jpg");
         let tile = gtk::Button::new();
-        let picture = wallpaper_picture();
-        let preview = gtk::Overlay::new();
-        preview.set_child(Some(&picture));
-        picture.set_overflow(gtk::Overflow::Hidden);
+        let (preview, picture) = wallpaper_picture();
         let check = icon("object-select-symbolic", 16);
         check.add_css_class("checkmark");
         check.set_halign(gtk::Align::End);
@@ -622,9 +619,9 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
         ));
     }
 
-    let current_image = wallpaper_picture();
+    let (current_preview, current_image) = wallpaper_picture();
     let current = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    current.append(&current_image);
+    current.append(&current_preview);
     let current_name = description("");
     current.append(&current_name);
     parent.append(&current);
@@ -862,13 +859,26 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
     });
 }
 
-fn wallpaper_picture() -> gtk::Picture {
-    gtk::Picture::builder()
+fn wallpaper_picture() -> (gtk::Overlay, gtk::Picture) {
+    let picture = gtk::Picture::builder()
         .width_request(136)
         .height_request(102)
         .content_fit(gtk::ContentFit::Cover)
         .can_shrink(true)
-        .build()
+        .overflow(gtk::Overflow::Hidden)
+        .build();
+    let preview = gtk::Overlay::new();
+    preview.set_child(Some(&picture));
+    let missing = icon("image-missing-symbolic", 24);
+    missing.add_css_class("dim-label");
+    missing.set_halign(gtk::Align::Center);
+    missing.set_valign(gtk::Align::Center);
+    missing.set_can_target(false);
+    preview.add_overlay(&missing);
+    picture.connect_paintable_notify(move |picture| {
+        missing.set_visible(picture.paintable().is_none());
+    });
+    (preview, picture)
 }
 
 fn load_thumbnail(file: String, picture: &gtk::Picture) {
@@ -876,41 +886,82 @@ fn load_thumbnail(file: String, picture: &gtk::Picture) {
     let requested = file.clone();
     let picture = picture.downgrade();
     glib::spawn_future_local(async move {
-        let bytes = gio::spawn_blocking(move || {
-            let path = std::path::Path::new(&file);
-            let info = fs::metadata(path).ok()?;
-            if !info.is_file() || info.len() > 32 * 1024 * 1024 {
-                return None;
-            }
-            let (_, w, h) = gdk_pixbuf::Pixbuf::file_info(path)?;
-            if w <= 0 || h <= 0 || i64::from(w) * i64::from(h) > 16_777_216 {
-                return None;
-            }
-            let p = gdk_pixbuf::Pixbuf::from_file_at_scale(path, 176, 99, true).ok()?;
-            Some((
-                p.read_pixel_bytes(),
-                p.has_alpha(),
-                p.width(),
-                p.height(),
-                p.rowstride(),
-            ))
-        })
-        .await;
-        if let Some(picture) = picture.upgrade() {
-            if picture.tooltip_text().as_deref() == Some(requested.as_str())
-                && let Ok(Some((pixels, alpha, width, height, stride))) = bytes
-            {
-                use gtk::gdk::{MemoryFormat, MemoryTexture};
-                let format = if alpha {
-                    MemoryFormat::R8g8b8a8
-                } else {
-                    MemoryFormat::R8g8b8
-                };
-                let texture = MemoryTexture::new(width, height, format, &pixels, stride as usize);
-                picture.set_paintable(Some(&texture));
-            }
+        let texture =
+            gio::spawn_blocking(move || decode_thumbnail(std::path::Path::new(&file))).await;
+        if let Some(picture) = picture.upgrade()
+            && picture.tooltip_text().as_deref() == Some(requested.as_str())
+            && let Ok(Some(texture)) = texture
+        {
+            picture.set_paintable(Some(&texture));
         }
     });
+}
+
+fn decode_thumbnail(path: &std::path::Path) -> Option<gtk::gdk::MemoryTexture> {
+    use gdk_pixbuf::Pixbuf;
+    use gtk::gdk::{MemoryFormat, MemoryTexture, Texture, TextureDownloader};
+    use settings_core::image::{ImageDimensions, probe_file};
+
+    const WIDTH: i32 = 176;
+    const HEIGHT: i32 = 99;
+    const MAX_PIXELS: i64 = 16_777_216;
+    let info = fs::metadata(path).ok()?;
+    if !info.is_file() || info.len() > 32 * 1024 * 1024 {
+        return None;
+    }
+    let dimensions = probe_file(path).ok();
+    let (width, height) = match dimensions {
+        Some(ImageDimensions::Pixels { width, height }) => (i64::from(width), i64::from(height)),
+        _ => {
+            let (_, width, height) = Pixbuf::file_info(path)?;
+            (i64::from(width), i64::from(height))
+        }
+    };
+    if width <= 0 || height <= 0 || width.saturating_mul(height) > MAX_PIXELS {
+        return None;
+    }
+    let thumbnail = Pixbuf::from_file_at_scale(path, WIDTH, HEIGHT, true)
+        .ok()
+        .or_else(|| {
+            // GDK can decode JPEG and PNG when GdkPixbuf's loader is unavailable.
+            let texture = Texture::from_filename(path).ok()?;
+            let (width, height) = (texture.width(), texture.height());
+            if width <= 0 || height <= 0 || i64::from(width) * i64::from(height) > MAX_PIXELS {
+                return None;
+            }
+            let mut downloader = TextureDownloader::new(&texture);
+            downloader.set_format(MemoryFormat::R8g8b8a8);
+            let (pixels, stride) = downloader.download_bytes();
+            let image = Pixbuf::from_bytes(
+                &pixels,
+                gdk_pixbuf::Colorspace::Rgb,
+                true,
+                8,
+                width,
+                height,
+                stride as i32,
+            );
+            let scale =
+                (f64::from(WIDTH) / f64::from(width)).min(f64::from(HEIGHT) / f64::from(height));
+            let scaled = |size| (f64::from(size) * scale).round().max(1.) as i32;
+            image.scale_simple(
+                scaled(width),
+                scaled(height),
+                gdk_pixbuf::InterpType::Bilinear,
+            )
+        })?;
+    let format = if thumbnail.has_alpha() {
+        MemoryFormat::R8g8b8a8
+    } else {
+        MemoryFormat::R8g8b8
+    };
+    Some(MemoryTexture::new(
+        thumbnail.width(),
+        thumbnail.height(),
+        format,
+        &thumbnail.read_pixel_bytes(),
+        thumbnail.rowstride() as usize,
+    ))
 }
 
 fn save_wallpaper(

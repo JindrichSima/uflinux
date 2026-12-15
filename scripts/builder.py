@@ -1534,22 +1534,16 @@ class Builder:
                     "-extract", "/boot/grub", "/iso-grub")
         self.chroot("grub-script-check", "/iso-grub/grub.cfg")
         menu = (destination / "grub.cfg").read_text()
-        # Which entries the media offers is the packaged menu script's decision, and
-        # it deliberately differs from an installed machine's: the media is where a
-        # console is chosen before anything is written, so it renders the text and
-        # serial installers in place of a plain desktop. The list is read from the
-        # script rather than repeated here, so what this checks is that each entry
-        # the script asks for really rendered, and that nothing else appeared.
+        # Check that the ISO contains each entry requested by the live mode list.
         script = (PROJECT / "aports/uflinux/uflinux-boot-menu").read_text()
-        live = re.search(r"\|\|\s*modes='([a-z -]+)'", script).group(1).split()
+        live = re.search(r"^[ \t]+modes='([a-z -]+)'$", script, re.M).group(1).split()
         rendered = re.findall(r"--id uflinux-([a-z-]+) ", menu)
         if rendered != live:
             raise RuntimeError(f"{arch}: installer ISO menu offers {rendered}, "
                                f"the packaged menu asks for {live}")
-        # The media is the machine worth choosing an entry on, so it keeps the
-        # five second menu even though a machine it installs stops showing one.
-        if "set uflinux_menu=1" not in menu:
-            raise RuntimeError(f"{arch}: installer media stopped offering its menu")
+        settings = {line.strip() for line in menu.splitlines()}
+        if not {"set uflinux_menu=1", "set timeout=30", "set timeout_style=menu"} <= settings:
+            raise RuntimeError(f"{arch}: installer media must offer a visible 30-second GRUB menu")
         if (destination / "themes/uflinux/splash.png").read_bytes() != (
                 PROJECT / "aports/uflinux/splash.png").read_bytes():
             raise RuntimeError(f"{arch}: GRUB splash differs from the packaged theme")
@@ -1817,14 +1811,30 @@ class Builder:
         # Check the bundled entry points and split packages in the installed root.
         self.chroot("apk", "info", "--installed",
                     "gpu-screen-recorder", "uflinux-screencapture",
+                    "gnome-text-editor", "amberol", "papers", "hylki",
                     "uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
                     "uflinux-files-mount-helper", "uflinux-software", "uflinux-software-system",
                     "uflinux-software-data", "uflinux-hardinfo2", "mission-center",
                     "uflinux-rds", "uflinux-rds-server", "uflinux-rds-web",
                     "uflinux-rds-system", "uflinux-rds-vaapi", "uflinux-rds-moonlight",
-                    "sshfs", "davfs2", "poppler-utils", "unzip", "fwupd", "vulkan-tools")
+                    "sshfs", "fuse3", "rclone", "poppler-utils", "unzip", "fwupd", "vulkan-tools")
         for program in ("gpu-screen-recorder", "gsr-kms-server", "uflinux-screencapture"):
             self.chroot("test", "-x", f"/usr/bin/{program}")
+        for mime, desktop in (
+            ("inode/directory", "org.uflinux.Files.desktop"),
+            ("text/plain", "org.gnome.TextEditor.desktop"),
+            ("application/pdf", "org.gnome.Papers.desktop"),
+            ("audio/mpeg", "io.bassi.Amberol.desktop"),
+            ("audio/ogg", "io.bassi.Amberol.desktop"),
+            ("audio/flac", "io.bassi.Amberol.desktop"),
+            ("x-scheme-handler/mailto", "co.hyprlab.Hylki.desktop"),
+            ("message/rfc822", "co.hyprlab.Hylki.desktop"),
+        ):
+            result = self.chroot("gio", "mime", mime, stdout=subprocess.PIPE, text=True,
+                                 extra_env={"LC_ALL": "C", "XDG_CURRENT_DESKTOP": "pila"}).stdout
+            default = result.partition("\n")[0].partition(": ")[2]
+            if default != desktop:
+                raise RuntimeError(f"{mime}: expected {desktop}, got {default or 'no default'}")
         # Check the package trigger seeded both remotes before any user opens Flatpak.
         flatpak_repo = (self.root / "var/lib/flatpak/repo/config").read_text()
         for remote in ("flathub", "flatpark"):

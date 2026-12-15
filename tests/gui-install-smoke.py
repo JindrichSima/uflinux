@@ -41,13 +41,13 @@ def main(mode, filesystem, prepared):
     discovery = json.loads(subprocess.check_output(["su", "-s", "/bin/sh", "live", "-c", BACKEND + " --discover"]))
     entry = next(item for item in discovery["disks"] if item["device"]["path"] == DISK)
     request = {
-        "version": 3,
+        "version": 4,
         "storage": {"mode": "prepared" if prepared else "erase", "disk": DISK,
                     "fingerprint": entry["fingerprint"], "filesystem": filesystem, "boot": DISK + "1" if prepared else "",
                     "root": DISK + "2" if prepared else ""},
         "account": {"name": "Alice", "user": "alice", "hostname": "uflinux-gui",
                     "password": "uflinux-test-password"},
-        "locale": "en_US.UTF-8", "region": "cs_CZ.UTF-8", "keyboard_variant": "intl", "keyboard": "us", "timezone": "Etc/UTC", "online": False,
+        "locale": "en_US.UTF-8", "region": "cs_CZ.UTF-8", "keyboard_variant": "intl", "keyboard": "us", "timezone": "Etc/UTC", "suites": [], "nvidia": False,
     }
     started = time.monotonic()
     phases = {}
@@ -64,6 +64,10 @@ def main(mode, filesystem, prepared):
                 phases[event["message"]] = time.monotonic() - started
         assert backend.wait() == 0, events[-25:]
     assert events[-1]["event"] == "complete", events[-25:]
+    progress = [event["progress"] for event in events if event["event"] == "progress"]
+    assert {p["stage"] for p in progress} >= {1, 4, 5}, progress
+    percentages = [p["percent"] for p in progress]
+    assert percentages == sorted(percentages) and percentages[-1] < 100, percentages
     print("UFLINUX_INSTALL_TIMING:" + json.dumps({
         "method": "prepared" if prepared else "erase",
         "filesystem": filesystem,

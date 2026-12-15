@@ -11,9 +11,10 @@ The live desktop and its core packages boot from the media without a network.
 The live image and installed system include Alpine’s `linux-firmware` collection
 except the Snapdragon-only `linux-firmware-qcom`, which only ships in the Arrow
 Dragon Q6A device image; see [the firmware list](../config/firmware-packages.txt).
-Installation
-uses the signed media repository by default. Add
-`--online` to allow official Alpine mirrors for packages absent from the media.
+The installer always uses the signed repository on the installation media for
+the base system. If the media repository is missing, installation stops. The
+welcome page checks for internet access and lets you check again after
+connecting in Settings or with `connmanctl`. You can continue offline.
 
 An installation needs room for the packages twice: once as the `.apk` copies that
 apk keeps in its cache, and once as the installed files. The installer pins that
@@ -23,8 +24,9 @@ the 64 KiB page size increases memory use when unpacking small files into the
 live filesystem. PowerPC uses the Adwaita icon theme by default.
 
 From the ISO boot menu, choose **Text-based Installer** (`T`) to open the
-installer on the attached monitor and the configured serial console. Choose
-**Open Live Shell** to use an interactive shell as `live` on that console.
+installer on the attached monitor and the configured serial console. On the
+installer's welcome screen, choose **Open Live Shell** to use an interactive shell
+as `live` on that console.
 Exiting the shell or installer returns that console to its live login prompt.
 
 The graphical installer opens automatically on the live desktop. Choose
@@ -41,10 +43,37 @@ keeps what you type after it, so Ctrl-U clears the field first. The installation
 log stays visible during the install. Use Up and Down to scroll it during
 progress.
 
-Configure networking in Settings or with `connmanctl` before an online install.
+Choose the language, keyboard, time zone, drive and account. On **Software
+suites**, select any combination or leave everything unchecked. The installer
+downloads these optional packages after installing the base system.
 
-Choose a language, keyboard, source, time zone, drive, and account, then review
-the proposed changes. Nothing is written to the selected drive until you
+| Suite | Software |
+| --- | --- |
+| Office | LibreOffice, including Writer, Calc, Impress, Draw, Base and Math |
+| Graphics | GIMP and Inkscape |
+| Development | GNOME Builder, Git, GCC, G++, Make and other build tools |
+| HTPC | Kodi for Wayland |
+| Gaming | Steam and Discord from Flathub, installed system-wide on x86_64 only |
+| Virtualization | Virtual Machine Manager, libvirt and native QEMU/KVM tools |
+
+The five native suites use Alpine packages on all supported architectures.
+Virtualization enables libvirtd and adds the new account to the libvirt group.
+KVM acceleration requires hardware and kernel support. Download sizes are
+approximate and shared dependencies can reduce the total.
+
+On x86_64 with an internet connection, the installer also downloads the UFlinux
+NVIDIA packages if every NVIDIA graphics card supports the open kernel modules
+(Turing, including GTX 16 and RTX 20, or newer). Review shows the driver plan.
+The NVIDIA kernel boots by default and the stock entries remain available in
+GRUB. An offline installation keeps the stock kernel. You can install the
+driver later in Settings. Mixed supported and older NVIDIA cards stay on the
+stock driver.
+
+The progress bar tracks installation stages and available package counts.
+If a download fails, retry it or skip that item and finish installing.
+In the terminal, press R to retry or S to skip.
+
+Review the proposed changes. Nothing is written to the selected drive until you
 acknowledge the changes and select **Install**. A review is of the drive itself
 — its node, size and hardware identifiers — so a partition that gets formatted
 or mounted while the review is on screen does not invalidate it, and installing
@@ -108,7 +137,10 @@ choose and repeat a password of at least eight characters. Optional flags:
 `--hostname NAME`, `--boot-mode uefi|bios|native|auto`, and `--filesystem xfs|f2fs`;
 without the last one the installer uses the filesystem this machine's kernel can
 mount, preferring XFS. Use `bios` for x86_64 legacy BIOS and `native` for PowerPC
-firmware.
+firmware. Repeat `--suite` to request downloads, for example
+`--suite office --suite graphics`. The available names are `office`,
+`graphics`, `development`, `htpc`, `virtualization` and, on x86_64, `gaming`.
+The dry run lists the suites and any automatic NVIDIA installation.
 
 The live ISO and fresh installation use the matching UFlinux project kernel
 on x86_64 and aarch64. The generic riscv64 and ppc64le ISOs and installers use
@@ -127,13 +159,13 @@ installation are outside this ISO installer. An ESP must be FAT32 and have the E
 registers UFLinux in UEFI firmware as well as installing its fallback boot path.
 
 Alpine's `setup-disk` receives a clean overlay and writes UUID-based mounts and
-XFS initramfs configuration; it is asked for no boot loader, because the
-installer writes one itself on every firmware. UEFI uses GRUB with its kernel and
+initramfs configuration for the selected filesystem. UFLinux writes the boot
+loader for every supported firmware. UEFI uses GRUB with its kernel and
 initramfs directly on the ESP, so package updates update the files that firmware
 will actually boot. On PowerPC GRUB's core image goes to the PReP partition,
 which is where Open Firmware looks for it. The installed system gets a new
 regular user, password-authenticated `doas`, locked root, and a
-a ReGreet login using the adw-gtk3 dark theme. ReGreet starts the UFLinux desktop directly without a session selector. Live credentials, live autologin, and live-only services are
+ReGreet login using the adw-gtk3 dark theme. ReGreet starts the UFLinux desktop directly without a session selector. Live credentials, live autologin, and live-only services are
 excluded. If installation fails, do not boot the partial target; inspect the
 reported failure and clean/reprepare the target before retrying.
 

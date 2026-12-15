@@ -1,5 +1,5 @@
 [terminal]
 vt = 1
 [default_session]
-command = "env WLR_LIBINPUT_NO_DEVICES=1 dbus-run-session cage -s -mlast -d -- regreet"
+command = "sh -c 'case $(uname -r) in *-uflinux-nvidia) export LD_LIBRARY_PATH=/usr/lib/uflinux-nvidia ;; esac; exec env WLR_LIBINPUT_NO_DEVICES=1 dbus-run-session cage -s -mlast -d -- regreet'"
 user = "greetd"

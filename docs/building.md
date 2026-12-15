@@ -228,14 +228,12 @@ Every boot file a stage produces — the ISO's GRUB menu, the installer's
 with the speculative-execution workarounds disabled. To ship the kernel's own
 choice instead, set `mitigations=auto` in that file; a token written into a
 board command line in `config/devices.json` is discarded, because the generator
-strips any inherited `mitigations=` before appending its own. The same file's
-`boot_menu` token decides whether a GRUB configuration draws its menu: the
-shipped `menu` keeps the themed five second choice, and the installer passes
-`UFLINUX_BOOT_MENU=hidden` for the machine it installs, which is why that machine
-boots straight to the startup animation. Both tokens are read from the file so a
-running system needs no helper; a caller generating for another root passes
-`UFLINUX_MITIGATIONS` and `UFLINUX_BOOT_MENU`, because the file that matters
-there is not the running one. See
+strips any inherited `mitigations=` before appending its own. The live ISO always
+shows the themed GRUB menu for 30 seconds. On an installed system, the file's
+`boot_menu` token controls visibility. `menu` shows the theme for five seconds,
+and the installer defaults to `hidden` for boots that go straight to the startup
+animation. A caller generating for another root can pass `UFLINUX_MITIGATIONS`
+and `UFLINUX_BOOT_MENU` to supply the target's policy. See
 [Settings](settings.md#cpu-vulnerability-mitigations).
 
 The chroot exposes proc and selected device nodes, but not host sysfs. It is a

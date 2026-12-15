@@ -101,18 +101,18 @@ pub(super) fn bind_detail(
             } else {
                 ("Nearby", "Pair")
             };
-            state.set_text(label);
-            connect.set_label(action);
+            state.set_text(&tr(label));
+            connect.set_label(&tr(action));
             refresh.set_visible(d.connected && !d.module.is_empty());
             refresh.set_sensitive(!d.busy);
             status.set_visible(d.module_error || d.busy);
-            status.set_text(if d.busy {
-                "Updating controls…"
+            status.set_text(&tr(if d.busy {
+                flyout::mark("Updating controls…")
             } else if d.module_error_reason.is_empty() {
-                "Device controls unavailable"
+                flyout::mark("Device controls unavailable")
             } else {
                 &d.module_error_reason
-            });
+            }));
             let parts = d.batteries();
             if last.as_ref().is_none_or(|old| old.batteries() != parts) {
                 clear(&batteries);
@@ -175,15 +175,24 @@ pub(super) fn bind_detail(
             (true, &s.audio.inputs, &s.audio.default_input),
         ] {
             for item in items.iter().filter(|a| d.matches_audio(&a.name)) {
-                devices.push((item.name.clone(), input, item.muted, item.name == *default));
+                devices.push((
+                    item.name.clone(),
+                    input,
+                    !quick && item.muted,
+                    item.name == *default,
+                ));
             }
         }
         if *endpoints.borrow() != devices {
             clear(&audio);
             audio.set_visible(!devices.is_empty());
             for (device, input, muted, active) in devices.iter().cloned() {
-                let name = if input { "Microphone" } else { "Volume" };
-                let group = group_box("");
+                let name = match (quick, input) {
+                    (true, true) => "Input volume",
+                    (true, false) => "Output volume",
+                    (false, true) => "Microphone",
+                    (false, false) => "Volume",
+                };
                 let key = device.clone();
                 let id = device.clone();
                 let slider = slider_control(
@@ -207,6 +216,57 @@ pub(super) fn bind_detail(
                         percent,
                     },
                 );
+                if quick {
+                    let group = flyout::group();
+                    let line = flyout::line();
+                    line.add_css_class("quick-row");
+                    let key = device.clone();
+                    let id = device.clone();
+                    let mute = audio::mute_button(
+                        &app,
+                        input,
+                        &if input {
+                            tr("Mute microphone")
+                        } else {
+                            tr("Mute output")
+                        },
+                        move |s| {
+                            let devices = if input {
+                                &s.audio.inputs
+                            } else {
+                                &s.audio.outputs
+                            };
+                            devices
+                                .iter()
+                                .find(|d| d.name == key)
+                                .is_some_and(|d| d.muted)
+                        },
+                        move |muted| Action::SetMute {
+                            input,
+                            device: id.clone(),
+                            muted,
+                        },
+                    );
+                    line.append(&mute);
+                    flyout::percent(&slider);
+                    line.append(&slider);
+                    if !active {
+                        let source = flyout::line();
+                        source.add_css_class("quick-row");
+                        let label = flyout::label(&if input { tr("Input") } else { tr("Output") });
+                        label.add_css_class("heading");
+                        source.append(&label);
+                        source.append(&button(&app, "Set Default", move || Action::SetDefault {
+                            input,
+                            device: device.clone(),
+                        }));
+                        group.append(&source);
+                    }
+                    group.append(&line);
+                    audio.append(&group);
+                    continue;
+                }
+                let group = group_box("");
                 group.append_row(&row(name, &slider));
                 let id = device.clone();
                 let mute = button(&app, if muted { "Unmute" } else { "Mute" }, move || {

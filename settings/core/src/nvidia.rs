@@ -3,11 +3,9 @@
 //!
 //! The open modules talk to the GPU through the GSP firmware, which only exists
 //! from Turing onward, so a Maxwell, Pascal or Volta card has to stay on
-//! nouveau. Rather than list the architectures, the check uses RPM Fusion's
-//! denylist of pre-Turing device ids: a listed card is reported as incompatible
-//! and anything the list has never seen is assumed to work, which is the same
-//! rule NVIDIA applies and keeps a newly released GPU working without a
-//! Settings update. The PCI `rev` field is not consulted; no distribution uses
+//! nouveau. Check both the first Turing device ID and RPM Fusion's
+//! denylist so legacy hardware stays on nouveau and newer IDs can work
+//! without a Settings update. The PCI `rev` field is not consulted; no distribution uses
 //! it for this, and it does not separate the generations.
 use crate::*;
 use std::{collections::BTreeSet, fs, path::Path};
@@ -58,7 +56,11 @@ pub fn scan(sysfs: &Path, denylist: &BTreeSet<u16>) -> Vec<NvidiaGpu> {
                     .ok()
                     .and_then(|text| hex_id(text.trim()))
             };
-            if read("vendor")? != VENDOR {
+            if read("vendor")? != VENDOR
+                || !fs::read_to_string(path.join("class"))
+                    .ok()?
+                    .starts_with("0x03")
+            {
                 return None;
             }
             let device = read("device")?;
@@ -67,7 +69,8 @@ pub fn scan(sysfs: &Path, denylist: &BTreeSet<u16>) -> Vec<NvidiaGpu> {
                 // sysfs carries no human-readable name; the daemon fills this
                 // in from the package database or lspci when it has one.
                 name: None,
-                open_compatible: !denylist.contains(&device),
+                // Turing starts at 1e00. Older legacy branches are absent from the list.
+                open_compatible: (0x1e00..0xffff).contains(&device) && !denylist.contains(&device),
             })
         })
         .collect::<Vec<_>>();
@@ -104,6 +107,7 @@ mod tests {
     fn fake_device(root: &Path, slot: &str, vendor: &str, device: &str) {
         let dir = root.join("bus/pci/devices").join(slot);
         fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("class"), "0x030000\n").unwrap();
         fs::write(dir.join("vendor"), format!("{vendor}\n")).unwrap();
         fs::write(dir.join("device"), format!("{device}\n")).unwrap();
     }
@@ -187,6 +191,12 @@ mod tests {
         let root = temp_sysfs("mixed");
         fake_device(&root, "0000:00:02.0", "0x8086", "0xa780");
         fake_device(&root, "0000:01:00.0", "0x10de", "0x1eb8");
+        fake_device(&root, "0000:01:00.1", "0x10de", "0x10f8");
+        fs::write(
+            root.join("bus/pci/devices/0000:01:00.1/class"),
+            "0x040300\n",
+        )
+        .unwrap();
         let broken = root.join("bus/pci/devices/0000:02:00.0");
         fs::create_dir_all(&broken).unwrap();
         fs::write(broken.join("vendor"), "0x10de\n").unwrap();

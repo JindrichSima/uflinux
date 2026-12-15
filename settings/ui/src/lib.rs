@@ -13,3 +13,6 @@ mod pages;
 mod popup;
 #[path = "../../shared/widgets.rs"]
 mod widgets;
+
+#[cfg(test)]
+mod quick_tests;

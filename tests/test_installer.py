@@ -68,6 +68,23 @@ class InstallerTests(unittest.TestCase):
                              "XKB_DEFAULT_LAYOUT=cz\nXKB_DEFAULT_VARIANT=qwerty\n")
             self.assertEqual((etc / "localtime").readlink(), Path("/usr/share/zoneinfo/Europe/Prague"))
 
+    def test_guided_helper_uses_wizard_catalogs_without_overriding_manual_cli(self):
+        with patch.dict(installer.os.environ, {"UFLINUX_INSTALL_LANGUAGES": "zh_HK:zh_TW",
+                                               "LANG": "sr_RS.UTF-8@latin"}, clear=True):
+            self.assertEqual(installer.message_codes(["--apply-mounted"]), ["zh_HK", "zh_TW"])
+            self.assertEqual(installer.message_codes(["--help"]), ["sr@latin"])
+        with patch.dict(installer.os.environ, {"LANGUAGE": "ca_ES.UTF-8@valencia:C:sr"}, clear=True):
+            self.assertEqual(installer.message_codes([]), ["ca@valencia", "ca"])
+
+    def test_guided_errors_translate_before_substituting_values(self):
+        error = installer.InstallError("Expected exactly one mount at {path}", path="/run/target")
+        with patch.object(installer, "apply_mounted", side_effect=error), \
+                patch.object(installer, "tr", return_value="V {path} musí být právě jeden přípojný bod") as translate, \
+                patch.object(installer.sys, "stderr", new_callable=io.StringIO) as stderr:
+            self.assertEqual(installer.main(["--apply-mounted"]), 1)
+            translate.assert_called_once_with("Expected exactly one mount at {path}")
+            self.assertEqual(stderr.getvalue(), "uflinux-install: V /run/target musí být právě jeden přípojný bod\n")
+
     def test_a_kernel_without_xfs_installs_f2fs(self):
         # Alpine's riscv64 linux-lts configuration has no XFS at all, and an XFS
         # root there is a machine that cannot mount its own root.
@@ -194,7 +211,7 @@ class InstallerTests(unittest.TestCase):
                     return live_world
                 return original_read(path, *args, **kwargs)
             with patch.object(Path, "read_text", read), patch.object(Path, "glob", return_value=[]):
-                installer.make_overlay(root, self.args("/mnt"))
+                installer.make_overlay(root, self.args("/mnt"), "/media/apks\n")
             self.assertEqual((root / "etc/shadow").read_text(), "root:!:19000:0:99999:7:::\n")
             world = (root / "etc/apk/world").read_text().splitlines()
             self.assertNotIn("live", world)
@@ -216,7 +233,7 @@ class InstallerTests(unittest.TestCase):
                     return "https://example.org/apk\n"
                 return original_read(path, *args, **kwargs)
             with patch.object(Path, "read_text", read), patch.object(Path, "glob", return_value=[]):
-                installer.make_overlay(root, self.args("/mnt"))
+                installer.make_overlay(root, self.args("/mnt"), "/media/apks\n")
             world = (root / "etc/apk/world").read_text().splitlines()
             self.assertIn("linux-firmware", world)
 
@@ -301,6 +318,143 @@ class InstallerTests(unittest.TestCase):
                     self.assertEqual(path.read_text(), "/media/cdrom/apks\n")
                     raise RuntimeError("simulated install failure")
             self.assertEqual(path.read_text(), "https://original.example/apk\n")
+
+
+class SoftwareTests(unittest.TestCase):
+    def test_base_requires_local_repositories_even_with_remote_mirrors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repos = root / "repositories"
+            repos.write_text(f"https://example.org/main\n{root}\n")
+            with self.assertRaisesRegex(installer.InstallError, "media repository"):
+                installer.media_repositories("x86_64", repos)
+            (root / ".boot_repository").touch()
+            with self.assertRaisesRegex(installer.InstallError, "kernel repository"):
+                installer.media_repositories("x86_64", repos)
+            kernel = root / "kernels/x86_64/Packages.adb"
+            kernel.parent.mkdir(parents=True)
+            kernel.touch()
+            self.assertEqual(installer.media_repositories("x86_64", repos), f"{root}\n{kernel}\n")
+
+    def test_only_allowlisted_suites_and_native_emulators(self):
+        for arch, emulator in [("x86_64", "x86_64"), ("aarch64", "aarch64"),
+                               ("riscv64", "riscv64"), ("ppc64le", "ppc64")]:
+            packages = installer.suite_packages("virtualization", arch)
+            self.assertEqual([p for p in packages if p.startswith("qemu-system-")], ["qemu-system-" + emulator])
+            self.assertIn("virt-manager", packages)
+            self.assertCountEqual(installer.suite_packages("development", arch),
+                                  ("gnome-builder", "git", "build-base"))
+            for name in ("graphics", "htpc", "office"):
+                self.assertEqual(installer.suite_packages(name, arch), installer.SUITES[name])
+            for bad in ["--allow-untrusted", "anything"] + (["gaming"] if arch != "x86_64" else []):
+                with self.assertRaises(installer.InstallError):
+                    installer.suite_packages(bad, arch)
+
+    def test_only_supported_nvidia_graphics_devices_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pci = Path(tmp)
+            denylist = PACKAGE.parents[2] / "settings/data/nvidia-noopen-pciids.txt"
+
+            def device(slot, pci_id, vendor="0x10de", kind="0x030000"):
+                path = pci / slot
+                path.mkdir(exist_ok=True)
+                for key, value in (("class", kind), ("vendor", vendor), ("device", pci_id)):
+                    (path / key).write_text(value + "\n")
+
+            device("integrated", "0x0001", vendor="0x8086")
+            device("audio", "0x10fe", kind="0x040300")
+            self.assertFalse(installer.supported_nvidia("x86_64", pci, denylist))
+            device("gtx1660", "0x2184")
+            device("rtx2080", "0x1e87", kind="0x030200")
+            self.assertTrue(installer.supported_nvidia("x86_64", pci, denylist))
+            self.assertFalse(installer.supported_nvidia("aarch64", pci, denylist))
+            self.assertFalse(installer.supported_nvidia("x86_64", pci, pci / "missing"))
+            for old in ("0x1b00", "0x1180", "0xffff"):
+                device("old", old)
+                self.assertFalse(installer.supported_nvidia("x86_64", pci, denylist))
+
+    def test_grub_preserves_stock_and_boots_nvidia_first(self):
+        stock = installer.output("sh", str(PACKAGE.with_name("uflinux-boot-menu")), "/vmlinuz-uflinux-x86_64",
+                                 "/intel-ucode.img /initramfs-uflinux-x86_64", "", "root=UUID=abc rw", "/grub")
+        cfg = installer.nvidia_menu(stock)
+        start, rest = cfg.split("# uflinux-nvidia begin\n")
+        nvidia, end = rest.split("# uflinux-nvidia end\n")
+        self.assertEqual(start + end, stock)
+        self.assertIn("set default=0", start)
+        self.assertEqual(nvidia.count("linux /vmlinuz-uflinux-nvidia root=UUID=abc"), 3)
+        self.assertEqual(nvidia.count("initrd /intel-ucode.img /initramfs-uflinux-nvidia"), 3)
+        self.assertIn("--id uflinux-nvidia-standard", nvidia)
+        self.assertNotIn("--hotkey", nvidia)
+
+    def test_offline_base_does_not_mount_or_download_extras(self):
+        plan = dict(suites=[], nvidia=False)
+        with patch.object(installer, "target_runtime") as runtime:
+            installer.optional_software(Path("/target"), plan, "alice", installer.Progress(plan, True))
+            runtime.assert_not_called()
+
+    def test_target_resolver_and_mounts_are_restored_even_on_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "etc").mkdir()
+            resolver = root / "etc/resolv.conf"
+            resolver.symlink_to("/run/connman/resolv.conf")
+            with patch.object(installer, "run") as run:
+                with self.assertRaises(RuntimeError):
+                    with installer.target_runtime(root):
+                        self.assertFalse(resolver.is_symlink())
+                        raise RuntimeError("interrupted")
+                unmounts = [call.args[1] for call in run.call_args_list if call.args[0] == "umount"]
+                self.assertEqual(unmounts, [str(root / name) for name in ("sys", "proc", "dev")])
+            self.assertEqual(resolver.readlink(), Path("/run/connman/resolv.conf"))
+
+    def test_driver_precedes_system_flatpaks_and_libvirt_is_enabled(self):
+        plan = dict(suites=["gaming", "virtualization"], arch="x86_64", nvidia=True)
+        with patch.object(installer, "target_runtime"), patch.object(installer, "clear_package_cache"), \
+             patch.object(installer, "prepare_nvidia") as prepare, \
+             patch.object(installer, "stream_command") as execute, patch.object(installer, "run") as run, \
+             patch.object(installer, "output", return_value='[{"version":"620.85.02-r1"}]'):
+            installer.optional_software(Path("/target"), plan, "alice", installer.Progress(plan, False))
+        prepare.assert_called_once()
+        self.assertTrue(plan["driver_ready"])
+        driver, gaming, virt = execute.call_args_list
+        self.assertIn("uflinux-nvidia", driver.args[0][-1])
+        self.assertEqual(gaming.args[0][2:], ["flatpak", "install", "--system", "--noninteractive", "-y",
+                                              "flathub", "com.valvesoftware.Steam", "com.discordapp.Discord"])
+        self.assertIn("nvidia-620-85-02", gaming.kwargs["env"]["FLATPAK_GL_DRIVERS"])
+        self.assertIn("libvirt-qemu", virt.args[0])
+        run.assert_any_call("chroot", "/target", "rc-update", "add", "libvirtd", "default")
+        run.assert_any_call("chroot", "/target", "addgroup", "alice", "libvirt")
+
+    def test_optional_failure_retries_then_skips_and_continues(self):
+        plan = dict(suites=["office", "htpc"], arch="x86_64", nvidia=False)
+        progress = installer.Progress(plan, True)
+        with patch.object(installer, "target_runtime"), patch.object(installer, "clear_package_cache"), \
+             patch.object(installer, "stream_command",
+                side_effect=[OSError(), OSError(), None]) as command, patch.object(progress, "send") as send, \
+             patch("sys.stdin", io.StringIO("retry\nskip\n")), patch("sys.stderr", io.StringIO()):
+            installer.optional_software(Path("/target"), plan, "alice", progress)
+        self.assertEqual(command.call_count, 3)
+        self.assertEqual(command.call_args.args[0][-1], "kodi-wayland")
+        self.assertEqual(progress.skipped, ["office"])
+        send.assert_any_call("skipped", "office")
+
+    def test_progress_never_regresses_or_finishes_before_cleanup(self):
+        progress = installer.Progress(dict(suites=["office"], nvidia=True), True)
+        with patch.object(progress, "send") as send, patch("time.monotonic", side_effect=range(20)):
+            for stage in range(6):
+                progress.report(stage, .75)
+                progress.report(stage, .1)
+            progress.report(5, 1)
+        values = [call.kwargs["progress"]["percent"] for call in send.call_args_list]
+        self.assertEqual(values, sorted(values))
+        self.assertEqual(values[-1], 99)
+        with patch("sys.stderr", io.StringIO()):
+            events = []
+            installer.stream_command(["printf", "( 2/12) Installing git (1.0)\\n"], lambda *args: events.append(args))
+            self.assertEqual(events, [(1 / 12, "git", 2, 12)])
+            repaint = "\x1b7 42% ####  \x1b8\x1b[0K"
+            installer.stream_command(["printf", "%s", repaint], lambda *args: events.append(args), io.StringIO())
+            self.assertEqual(events[-1], (.42, "", 0, 0))
 
 
 class TraceTests(unittest.TestCase):

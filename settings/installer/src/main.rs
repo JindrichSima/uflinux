@@ -1,5 +1,6 @@
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
+mod software;
 use adw::prelude::*;
 use gtk::glib;
 use std::{cell::RefCell, collections::VecDeque, rc::Rc};
@@ -8,7 +9,9 @@ use uflinux_installer_core::*;
 type Ui = Rc<RefCell<Installer>>;
 enum Update {
     Disks(Result<Discovery, String>),
-    Phase(String),
+    Phase(Event),
+    Network(Software),
+    Sizes(Sizes),
     Logs,
     Finished(Result<(), String>),
     ZoneTime(String, String),
@@ -18,7 +21,6 @@ struct Installer {
     wizard: Wizard,
     window: adw::ApplicationWindow,
     sidebar: gtk::Box,
-    title: gtk::Label,
     page: gtk::Box,
     scroll: gtk::ScrolledWindow,
     back: gtk::Button,
@@ -26,6 +28,13 @@ struct Installer {
     footer: gtk::Box,
     error: gtk::Label,
     phase: gtk::Label,
+    network_busy: bool,
+    sizing: bool,
+    bar: gtk::ProgressBar,
+    detail: gtk::Label,
+    stages: gtk::Label,
+    skipped: Vec<String>,
+    reply: Option<std::sync::mpsc::Sender<bool>>,
     log: gtk::TextBuffer,
     loading: bool,
     runs: bool,
@@ -142,13 +151,15 @@ fn navigation(ui: &Ui) {
             };
             if ui.borrow().wizard.step != i {
                 ui.borrow_mut().wizard.step = i;
+                if matches!(i, 0 | 5 | 6) {
+                    software::probe(&ui);
+                }
                 render(&ui);
             }
         });
         state.sidebar.append(&button);
     }
     state.window.set_title(Some(&tr("Install UFlinux")));
-    state.title.set_text(&tr(STEPS[w.step]));
     state.back.set_label(&tr("Back"));
     state.back.set_visible(w.step > 0 && w.step < 7);
     state.next.set_label(&tr(if w.step == 6 {
@@ -157,6 +168,7 @@ fn navigation(ui: &Ui) {
         mark("Next")
     }));
     state.next.set_visible((1..7).contains(&w.step));
+    state.next.set_sensitive(w.step != 6 || !state.network_busy);
     state.footer.set_visible(w.step != 0);
 }
 
@@ -311,7 +323,7 @@ fn timezone(ui: &Ui, page: &gtk::Box, language: Language) {
             if ui.borrow().wizard.timezone == zone {
                 return;
             }
-            edit(&ui, 3, |w| w.timezone = zone.clone());
+            edit(&ui, 2, |w| w.timezone = zone.clone());
             summary.set_text(&zone);
             map.queue_draw();
             zone_time(ui.borrow().sender.clone(), zone);
@@ -453,7 +465,7 @@ fn storage(ui: &Ui, page: &gtk::Box, language: Language) {
                     });
                     return;
                 }
-                edit(&ui, 4, |w| w.select_disk(path.clone(), fingerprint.clone()));
+                edit(&ui, 3, |w| w.select_disk(path.clone(), fingerprint.clone()));
                 if ui.borrow().wizard.prepared {
                     glib::idle_add_local_once(move || render(&ui));
                 }
@@ -477,7 +489,7 @@ fn storage(ui: &Ui, page: &gtk::Box, language: Language) {
         if w.prepared { "prepared" } else { "erase" },
         move |value| {
             if let Some(ui) = link.upgrade() {
-                edit(&ui, 4, |w| w.prepared = value == "prepared");
+                edit(&ui, 3, |w| w.prepared = value == "prepared");
                 glib::idle_add_local_once(move || render(&ui));
             }
         },
@@ -514,7 +526,7 @@ fn storage(ui: &Ui, page: &gtk::Box, language: Language) {
                     if let Some(ui) = link.upgrade() {
                         edit(
                             &ui,
-                            4,
+                            3,
                             |w| if root { w.root = value } else { w.boot = value },
                         );
                     }
@@ -530,7 +542,7 @@ fn storage(ui: &Ui, page: &gtk::Box, language: Language) {
             w.filesystem.name(),
             move |value| {
                 if let Some(ui) = link.upgrade() {
-                    edit(&ui, 4, |w| {
+                    edit(&ui, 3, |w| {
                         w.filesystem = if value == "f2fs" {
                             Filesystem::F2fs
                         } else {
@@ -648,6 +660,7 @@ fn render(ui: &Ui) {
                 choices.append(&button);
             }
             page.append(&choices);
+            software::notice(ui, &page);
         }
         1 => {
             locale_choice(ui, &page, Kind::Region, language);
@@ -656,31 +669,9 @@ fn render(ui: &Ui) {
             locale_ui::preview(&page, p.formats(), &translate);
             locale_choice(ui, &page, Kind::Keyboard, language);
         }
-        2 => {
-            page.append(&label(&tr("The signed installation media is used by default. Online packages require an existing connection.")));
-            let link = Rc::downgrade(ui);
-            choice(
-                &group(&page),
-                &tr("Installation source"),
-                vec![
-                    ("media".into(), tr("Signed installation media")),
-                    ("online".into(), tr("Media and Alpine mirrors")),
-                ],
-                if ui.borrow().wizard.online {
-                    "online"
-                } else {
-                    "media"
-                },
-                move |value| {
-                    if let Some(ui) = link.upgrade() {
-                        edit(&ui, 2, |w| w.online = value == "online");
-                    }
-                },
-            );
-        }
-        3 => timezone(ui, &page, language),
-        4 => storage(ui, &page, language),
-        5 => {
+        2 => timezone(ui, &page, language),
+        3 => storage(ui, &page, language),
+        4 => {
             let form = group(&page);
             let state = ui.borrow();
             let account = &state.wizard.account;
@@ -697,7 +688,7 @@ fn render(ui: &Ui) {
                 let link = Rc::downgrade(ui);
                 let changed = move |value| {
                     if let Some(ui) = link.upgrade() {
-                        edit(&ui, 5, |w| match i {
+                        edit(&ui, 4, |w| match i {
                             0 => w.account.name = value,
                             1 => w.account.user = value,
                             2 => w.account.hostname = value,
@@ -723,7 +714,9 @@ fn render(ui: &Ui) {
                 }
             }
         }
+        5 => software::cards(ui, &page),
         6 => {
+            software::notice(ui, &page);
             let state = ui.borrow();
             let summary = group(&page);
             if let Ok(rows) = state.wizard.review() {
@@ -754,6 +747,17 @@ fn render(ui: &Ui) {
             if state.phase.parent().is_none() {
                 page.append(&state.phase);
             }
+            state.bar.add_css_class("install-progress");
+            state.stages.add_css_class("install-stages");
+            state.detail.add_css_class("dim-label");
+            page.append(&state.bar);
+            page.append(&state.detail);
+            page.append(&state.stages);
+            if !state.skipped.is_empty() {
+                let warning = label(&format!("{} · {}", tr(SKIPPED), state.skipped.join(", ")));
+                warning.add_css_class("warning");
+                page.append(&warning);
+            }
             let log = gtk::TextView::builder()
                 .buffer(&state.log)
                 .editable(false)
@@ -770,9 +774,6 @@ fn render(ui: &Ui) {
                 )
                 .build();
             page.append(&details);
-            if state.runs {
-                page.prepend(&adw::Spinner::new());
-            }
         }
     }
 }
@@ -783,7 +784,11 @@ fn advance(ui: &Ui) {
         if state.wizard.step < 6 {
             match state.wizard.next_step() {
                 Ok(()) => {
+                    let refresh = matches!(state.wizard.step, 5 | 6);
                     drop(state);
+                    if refresh {
+                        software::probe(ui);
+                    }
                     render(ui);
                 }
                 Err(e) => state.error.set_text(&translate(&e, state.wizard.language)),
@@ -799,6 +804,7 @@ fn advance(ui: &Ui) {
                 state.wizard.account.password.clear();
                 state.wizard.repeat.clear();
                 state.runs = true;
+                software::progress(&state, &Progress::default());
                 state
                     .phase
                     .set_text(&translate(mark("Preparing storage"), state.wizard.language));
@@ -813,28 +819,36 @@ fn advance(ui: &Ui) {
     render(ui);
     let sender = ui.borrow().sender.clone();
     let pending = ui.borrow().pending_logs.clone();
+    let (reply, replies) = std::sync::mpsc::channel();
+    ui.borrow_mut().reply = Some(reply);
     std::thread::spawn(move || {
-        let result = install(request, |event| {
-            if event.event == "log" {
-                let mut logs = pending.lock().expect("log buffer");
-                let empty = logs.is_empty();
-                if logs.len() >= 500 {
-                    logs.pop_front();
+        let result = install(
+            request,
+            |event| {
+                if event.event == "log" {
+                    let mut logs = pending.lock().expect("log buffer");
+                    let empty = logs.is_empty();
+                    if logs.len() >= 500 {
+                        logs.pop_front();
+                    }
+                    logs.push_back(event.message);
+                    if empty {
+                        let _ = sender.try_send(Update::Logs);
+                    }
+                } else {
+                    let _ = sender.send_blocking(Update::Phase(event));
                 }
-                logs.push_back(event.message);
-                if empty {
-                    let _ = sender.try_send(Update::Logs);
-                }
-            } else {
-                let _ = sender.send_blocking(Update::Phase(event.message));
-            }
-        });
+            },
+            replies,
+        );
         let _ = sender.send_blocking(Update::Finished(result));
     });
 }
 
 fn build(app: &adw::Application) {
+    let view = adw::ToolbarView::new();
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    view.set_content(Some(&content));
     let sidebar = gtk::Box::new(gtk::Orientation::Vertical, 5);
     sidebar.add_css_class("installer-sidebar");
     let sidebar_panel = gtk::Box::new(gtk::Orientation::Vertical, 10);
@@ -857,7 +871,7 @@ fn build(app: &adw::Application) {
     );
     let split = adw::OverlaySplitView::builder()
         .sidebar(&sidebar_panel)
-        .content(&content)
+        .content(&view)
         .min_sidebar_width(210.0)
         .max_sidebar_width(244.0)
         .show_sidebar(true)
@@ -875,11 +889,7 @@ fn build(app: &adw::Application) {
     breakpoint.add_setter(&split, "collapsed", Some(&true.to_value()));
     breakpoint.add_setter(&split, "show-sidebar", Some(&false.to_value()));
     window.add_breakpoint(breakpoint);
-    let title = label("");
-    title.set_wrap(false);
-    title.set_ellipsize(gtk::pango::EllipsizeMode::End);
-    title.add_css_class("heading");
-    let header = adw::HeaderBar::builder().title_widget(&title).build();
+    let header = adw::HeaderBar::new();
     let menu = gtk::ToggleButton::builder()
         .icon_name("sidebar-show-symbolic")
         .tooltip_text(mark("Steps"))
@@ -901,7 +911,7 @@ fn build(app: &adw::Application) {
         .build();
     header.pack_start(&compact_logo);
     header.pack_start(&menu);
-    content.append(&header);
+    view.add_top_bar(&header);
     let page = gtk::Box::new(gtk::Orientation::Vertical, 16);
     page.add_css_class("installer-page");
     let clamp = adw::Clamp::builder().maximum_size(880).child(&page).build();
@@ -928,7 +938,6 @@ fn build(app: &adw::Application) {
         wizard: Wizard::default(),
         window: window.clone(),
         sidebar,
-        title,
         page,
         scroll,
         back: back.clone(),
@@ -936,6 +945,13 @@ fn build(app: &adw::Application) {
         footer,
         error,
         phase: label(""),
+        network_busy: false,
+        sizing: false,
+        bar: gtk::ProgressBar::builder().show_text(true).build(),
+        detail: label(""),
+        stages: label(""),
+        skipped: Vec::new(),
+        reply: None,
         log: gtk::TextBuffer::new(None),
         loading: false,
         runs: false,
@@ -950,6 +966,9 @@ fn build(app: &adw::Application) {
                 let step = ui.borrow().wizard.step;
                 if step > 0 && step < 7 {
                     ui.borrow_mut().wizard.step -= 1;
+                    if matches!(step, 1 | 6) {
+                        software::probe(&ui);
+                    }
                     render(&ui);
                 }
             }
@@ -994,7 +1013,7 @@ fn build(app: &adw::Application) {
                         let step = state.wizard.step;
                         let error = result.as_ref().err().cloned();
                         state.wizard.update_disks(result.unwrap_or_default());
-                        let rerender = state.wizard.step != step || step == 4;
+                        let rerender = state.wizard.step != step || step == 3;
                         drop(state);
                         if rerender {
                             render(&ui);
@@ -1004,11 +1023,74 @@ fn build(app: &adw::Application) {
                             state.error.set_text(&translate(&e, state.wizard.language));
                         }
                     }
-                    Update::Phase(phase) => {
-                        let state = ui.borrow();
-                        state
-                            .phase
-                            .set_text(&translate(&phase, state.wizard.language));
+                    Update::Network(status) => {
+                        let mut state = ui.borrow_mut();
+                        state.network_busy = false;
+                        if state.wizard.step == 7 {
+                            continue;
+                        }
+                        state.wizard.update_software(status);
+                        if state.wizard.step == 5
+                            && state.wizard.software.connected
+                            && !state.sizing
+                            && state.wizard.sizes.is_empty()
+                        {
+                            state.sizing = true;
+                            let sender = state.sender.clone();
+                            std::thread::spawn(move || {
+                                let _ = sender.send_blocking(Update::Sizes(suite_sizes()));
+                            });
+                        }
+                        let refresh = matches!(state.wizard.step, 0 | 5 | 6);
+                        drop(state);
+                        if refresh {
+                            render(&ui);
+                        }
+                    }
+                    Update::Sizes(sizes) => {
+                        let mut state = ui.borrow_mut();
+                        state.sizing = false;
+                        state.wizard.sizes = sizes;
+                        let refresh = state.wizard.step == 5;
+                        drop(state);
+                        if refresh {
+                            render(&ui);
+                        }
+                    }
+                    Update::Phase(event) => {
+                        let mut state = ui.borrow_mut();
+                        let language = state.wizard.language;
+                        let name = software_name(&event.message, language);
+                        match event.event.as_str() {
+                            "retry" => {
+                                let dialog = adw::AlertDialog::builder()
+                                    .heading(translate(FAILED, language))
+                                    .body(name)
+                                    .build();
+                                dialog.add_response("skip", &translate(SKIP, language));
+                                dialog.add_response("retry", &translate(RETRY, language));
+                                dialog.set_close_response("skip");
+                                dialog.set_default_response(Some("retry"));
+                                let reply = state.reply.clone();
+                                dialog.connect_response(None, move |_, answer| {
+                                    if let Some(tx) = &reply {
+                                        let _ = tx.send(answer == "retry");
+                                    }
+                                });
+                                state.window.present();
+                                dialog.present(Some(&state.window));
+                            }
+                            "skipped" => state.skipped.push(name),
+                            "progress" => {
+                                if let Some(progress) = event.progress {
+                                    software::progress(&state, &progress);
+                                    state
+                                        .phase
+                                        .set_text(&translate(STAGES[progress.stage], language));
+                                }
+                            }
+                            _ => state.phase.set_text(&translate(&event.message, language)),
+                        }
                     }
                     Update::Logs => {
                         let weak = Rc::downgrade(&ui);
@@ -1042,6 +1124,16 @@ fn build(app: &adw::Application) {
                         {
                             let mut state = ui.borrow_mut();
                             state.runs = false;
+                            state.reply = None;
+                            if result.is_ok() {
+                                software::progress(
+                                    &state,
+                                    &Progress {
+                                        percent: 100,
+                                        ..Default::default()
+                                    },
+                                );
+                            }
                             state.phase.set_text(&translate(
                                 if result.is_ok() {
                                     mark("Installation complete")
@@ -1093,6 +1185,7 @@ fn build(app: &adw::Application) {
             }
         }
     });
+    software::probe(&ui);
     render(&ui);
     window.present();
     refresh(&ui);
@@ -1107,6 +1200,27 @@ fn main() -> glib::ExitCode {
         .application_id("org.uflinux.Installer")
         .build();
     app.connect_startup(|_| {
+        // The live session can start before the desktop portal is available.
+        let style = adw::StyleManager::default();
+        if let Some(schema) = gtk::gio::SettingsSchemaSource::default()
+            .and_then(|source| source.lookup("org.gnome.desktop.interface", true))
+            .filter(|schema| schema.has_key("color-scheme"))
+        {
+            gtk::gio::Settings::new_full(&schema, gtk::gio::SettingsBackend::NONE, None)
+                .bind("color-scheme", &style, "color-scheme")
+                .get_only()
+                .mapping(|value, _| {
+                    let scheme = match value.str()? {
+                        "prefer-light" => adw::ColorScheme::ForceLight,
+                        "prefer-dark" => adw::ColorScheme::ForceDark,
+                        _ => adw::ColorScheme::PreferDark,
+                    };
+                    Some(scheme.to_value())
+                })
+                .build();
+        } else {
+            style.set_color_scheme(adw::ColorScheme::PreferDark);
+        }
         let css = gtk::CssProvider::new();
         css.load_from_string(include_str!("installer.css"));
         if let Some(display) = gtk::gdk::Display::default() {

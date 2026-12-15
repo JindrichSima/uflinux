@@ -13,8 +13,8 @@ Window previews preference. Software GL sessions default to GTK Cairo.
 Pila supplies ScreenCast, Screenshot and GlobalShortcuts portals. UFlinux
 provides the remaining desktop portals.
 
-Pila 0.15 uses SDR. Settings disables HDR and rejects HDR requests. VRR depends
-on the output advertising adaptive sync. Touchscreen and drawing tablet support
+Pila 0.15 uses SDR. Settings shows the **Variable refresh rate** switch only
+when the output advertises adaptive sync. Touchscreen and drawing tablet support
 are missing in this version. Use a keyboard and mouse for installation and login.
 For RDP, log out to end the session. Pila rejects virtual keyboard input
 while locked, so the RDP desktop disables Lock and warns on Super+L.

@@ -1,6 +1,7 @@
 mod audio;
 pub mod bluetooth;
 mod displays;
+mod flyout;
 mod network;
 mod power;
 // The pages below only ever appear in the full Settings window, so they are
@@ -47,7 +48,7 @@ pub fn build(app: &Rc<App>, page: &str, parent: &gtk::Box) {
         return;
     }
     match page {
-        "bluetooth" => bluetooth::build(app,parent,Surface::Full),
+        "bluetooth" => bluetooth::build(app, parent, Surface::Full),
         "network" => network::page(app, parent),
         "audio" => audio::page(app, parent),
         "power" => power::page(app, parent),
@@ -55,76 +56,27 @@ pub fn build(app: &Rc<App>, page: &str, parent: &gtk::Box) {
         _ => {}
     }
 }
+
 pub fn quick(app: &Rc<App>, parent: &gtk::Box, panel: &str) {
-    let (title_text, settings_page) = match panel {
-        "bluetooth" => ("Bluetooth","bluetooth"),
-        "sound" => ("Sound", "audio"),
-        "power" => ("Power", "power"),
-        _ => ("Network", "network"),
-    };
-    parent.append(&title(title_text));
+    parent.set_spacing(8);
     match panel {
-        "bluetooth" => return bluetooth::build(app,parent,Surface::Quick),
+        "bluetooth" => bluetooth::build(app, parent, Surface::Quick),
         "sound" => {
+            flyout::header(app, parent, "sound");
             audio::quick(app, parent);
         }
-        "power" => {
-            let status = description("");
-            parent.append(&status);
-            let target = status.downgrade();
-            app.bind_for(Surface::Quick, &status, move |state| {
-                if let Some(label) = target.upgrade() {
-                    let text = if state.power.batteries.is_empty() {
-                        "External power".into()
-                    } else {
-                        state
-                            .power
-                            .batteries
-                            .iter()
-                            .map(|battery| {
-                                format!(
-                                    "{}: {} · {}",
-                                    battery.name,
-                                    battery
-                                        .percent
-                                        .map(|p| format!("{p}%"))
-                                        .unwrap_or_else(|| "Unknown charge".into()),
-                                    battery.status
-                                )
-                            })
-                            .collect::<Vec<_>>()
-                            .join("\n")
-                    };
-                    label.set_text(&text);
-                }
-            });
-            displays::brightness(app, parent, Surface::Quick);
-            let profiles = column();
-            parent.append(&profiles);
-            let target = profiles.downgrade();
-            app.bind_for(Surface::Quick, &profiles, move |state| {
-                if let Some(profiles) = target.upgrade() {
-                    profiles.set_visible(state.power.available);
-                }
-            });
-            power::profile(app, &profiles, Surface::Quick);
-        }
+        "power" => power::quick(app, parent),
         _ => {
-            // No summary line and no master Networking switch here: the tabs
-            // below already say which subsystem is on or off, and the whole
-            // stack can be switched from the full settings page.
             network::tabs(app, parent, Surface::Quick, true);
             let auth = column();
+            let target = auth.downgrade();
+            app.bind_for(Surface::Quick, &auth, move |s| {
+                if let Some(area) = target.upgrade() {
+                    area.set_visible(s.network.authentication.is_some());
+                }
+            });
             parent.append(&auth);
             app.quick_auth.replace(Some(auth));
         }
     }
-    let settings = gtk::Button::with_label(&format!("{title_text} Settings…"));
-    let weak = Rc::downgrade(app);
-    settings.connect_clicked(move |_| {
-        if let Some(app) = weak.upgrade() {
-            app.open_page(settings_page);
-        }
-    });
-    parent.append(&settings);
 }

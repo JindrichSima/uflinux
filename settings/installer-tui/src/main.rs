@@ -20,7 +20,9 @@ use uflinux_installer_core::*;
 
 enum Update {
     Disks(Result<Discovery, String>),
-    Phase(String),
+    Phase(Event),
+    Network(Software),
+    Sizes(Sizes),
     Finished(Result<(), String>),
     Time(String, String),
     Ready,
@@ -31,6 +33,7 @@ enum Field {
     Choice(String, Vec<(String, String)>, String),
     Input(String, String, bool),
     Action(String),
+    Suite(&'static str, String),
     Drives,
     Review,
 }
@@ -49,6 +52,12 @@ struct App {
     loading: bool,
     error: String,
     phase: String,
+    network_busy: bool,
+    sizing: bool,
+    retry: Option<String>,
+    skipped: Vec<String>,
+    reply: Option<mpsc::Sender<bool>>,
+    progress: Progress,
     logs: Arc<Mutex<VecDeque<String>>>,
     new_logs: Arc<AtomicUsize>,
     log_scroll: usize,
@@ -75,6 +84,12 @@ impl App {
             loading: false,
             error: String::new(),
             phase: String::new(),
+            network_busy: false,
+            sizing: false,
+            retry: None,
+            skipped: Vec::new(),
+            reply: None,
+            progress: Progress::default(),
             logs: Default::default(),
             new_logs: Default::default(),
             log_scroll: 0,
@@ -109,6 +124,7 @@ impl App {
                 Field::Picker(Kind::Display, w.language.native()),
                 Field::Action(self.tr(mark("Open Live Shell"))),
                 Field::Action(self.tr(mark("Install UFlinux"))),
+                Field::Action(self.tr(CHECK)),
             ],
             1 => {
                 let p = w.preferences();
@@ -132,15 +148,7 @@ impl App {
                     ),
                 ]
             }
-            2 => vec![choices(
-                mark("Installation source"),
-                &[
-                    ("media", mark("Signed installation media")),
-                    ("online", mark("Media and Alpine mirrors")),
-                ],
-                if w.online { "online" } else { "media" },
-            )],
-            3 => vec![
+            2 => vec![
                 input(mark("Find a city or time zone"), &self.query, false),
                 Field::Choice(
                     self.tr(mark("Time zone")),
@@ -150,7 +158,7 @@ impl App {
                     w.timezone.clone(),
                 ),
             ],
-            4 => {
+            3 => {
                 let mut fields = vec![
                     Field::Drives,
                     choices(
@@ -204,13 +212,42 @@ impl App {
                 })));
                 fields
             }
-            5 => vec![
+            4 => vec![
                 input(mark("Your name"), &w.account.name, false),
                 input(mark("Username"), &w.account.user, false),
                 input(mark("Computer name"), &w.account.hostname, false),
                 input(mark("Password"), &w.account.password, true),
                 input(mark("Repeat password"), &w.repeat, true),
             ],
+            5 => {
+                let mut fields = suites(&w.discovery.arch)
+                    .map(|s| {
+                        let check = if w.suites.contains(s.id) {
+                            "x"
+                        } else if w.software.connected {
+                            " "
+                        } else {
+                            "-"
+                        };
+                        let size = w
+                            .sizes
+                            .get(s.id)
+                            .map(|m| format!(" · ≈ {} MiB", m[0].div_ceil(1 << 20)))
+                            .unwrap_or_default();
+                        Field::Suite(
+                            s.id,
+                            format!(
+                                "[{check}] {}{size}{}\n    {}",
+                                self.tr(s.name),
+                                if s.id == "gaming" { " · Flatpak" } else { "" },
+                                self.tr(s.description)
+                            ),
+                        )
+                    })
+                    .collect::<Vec<_>>();
+                fields.push(Field::Action(self.tr(CHECK)));
+                fields
+            }
             6 => vec![
                 Field::Review,
                 choices(
@@ -270,12 +307,26 @@ impl App {
             .unwrap_or(0)
     }
 
+    fn probe(&mut self) {
+        if self.network_busy {
+            return;
+        }
+        self.network_busy = true;
+        let sender = self.sender.clone();
+        std::thread::spawn(move || {
+            let _ = sender.send(Update::Network(software_status()));
+        });
+    }
+
     fn page_changed(&mut self) {
+        if matches!(self.wizard.step, 0 | 5 | 6) {
+            self.probe();
+        }
         self.focus = 0;
         self.editing = false;
         self.scroll = None;
         self.error.clear();
-        if self.wizard.step == 3 {
+        if self.wizard.step == 2 {
             self.refresh_time();
         }
     }
@@ -287,6 +338,10 @@ impl App {
                 Err(e) => self.error = self.tr(&e),
             }
         } else if self.wizard.step == 6 {
+            if self.network_busy {
+                self.error = self.tr(CHECKING);
+                return;
+            }
             match self.wizard.request() {
                 Ok(request) => {
                     self.wizard.account.password.clear();
@@ -296,21 +351,27 @@ impl App {
                     self.running = true;
                     self.phase = self.tr(mark("Preparing storage"));
                     let sender = self.sender.clone();
+                    let (reply, replies) = mpsc::channel();
+                    self.reply = Some(reply);
                     let logs = self.logs.clone();
                     let new_logs = self.new_logs.clone();
                     std::thread::spawn(move || {
-                        let status = install(request, |event| {
-                            if event.event == "log" {
-                                let mut logs = logs.lock().expect("log buffer");
-                                if logs.len() >= 500 {
-                                    logs.pop_front();
+                        let status = install(
+                            request,
+                            |event| {
+                                if event.event == "log" {
+                                    let mut logs = logs.lock().expect("log buffer");
+                                    if logs.len() >= 500 {
+                                        logs.pop_front();
+                                    }
+                                    logs.push_back(event.message);
+                                    new_logs.fetch_add(1, Ordering::Release);
+                                } else {
+                                    let _ = sender.send(Update::Phase(event));
                                 }
-                                logs.push_back(event.message);
-                                new_logs.fetch_add(1, Ordering::Release);
-                            } else {
-                                let _ = sender.send(Update::Phase(event.message));
-                            }
-                        });
+                            },
+                            replies,
+                        );
                         let _ = sender.send(Update::Finished(status));
                     });
                 }
@@ -322,16 +383,15 @@ impl App {
     fn choose(&mut self, value: &str) {
         let w = &mut self.wizard;
         match (w.step, self.focus) {
-            (2, 0) => w.online = value == "online",
-            (3, 1) => {
+            (2, 1) => {
                 w.timezone = value.into();
                 self.time.clear();
                 self.refresh_time();
             }
-            (4, 1) => w.prepared = value == "prepared",
-            (4, 2) if w.prepared => w.root = value.into(),
-            (4, 3) if w.prepared => w.boot = value.into(),
-            (4, 2) => {
+            (3, 1) => w.prepared = value == "prepared",
+            (3, 2) if w.prepared => w.root = value.into(),
+            (3, 3) if w.prepared => w.boot = value.into(),
+            (3, 2) => {
                 w.filesystem = if value == "f2fs" {
                     Filesystem::F2fs
                 } else {
@@ -421,12 +481,12 @@ impl App {
         if self.editing {
             let w = &mut self.wizard;
             let value = match (w.step, self.focus) {
-                (3, 0) => &mut self.query,
-                (5, 0) => &mut w.account.name,
-                (5, 1) => &mut w.account.user,
-                (5, 2) => &mut w.account.hostname,
-                (5, 3) => &mut w.account.password,
-                (5, 4) => &mut w.repeat,
+                (2, 0) => &mut self.query,
+                (4, 0) => &mut w.account.name,
+                (4, 1) => &mut w.account.user,
+                (4, 2) => &mut w.account.hostname,
+                (4, 3) => &mut w.account.password,
+                (4, 4) => &mut w.repeat,
                 _ => {
                     self.editing = false;
                     return false;
@@ -438,8 +498,8 @@ impl App {
                 // every character of the suggestion.
                 KeyCode::Char('u') if key.modifiers.contains(KeyModifiers::CONTROL) => {
                     value.clear();
-                    if w.step == 5 {
-                        w.edit(5);
+                    if w.step == 4 {
+                        w.edit(4);
                     }
                 }
                 KeyCode::Char(ch)
@@ -447,14 +507,14 @@ impl App {
                         && value.chars().count() < 1024 =>
                 {
                     value.push(ch);
-                    if w.step == 5 {
-                        w.edit(5);
+                    if w.step == 4 {
+                        w.edit(4);
                     }
                 }
                 KeyCode::Backspace => {
                     value.pop();
-                    if w.step == 5 {
-                        w.edit(5);
+                    if w.step == 4 {
+                        w.edit(4);
                     }
                 }
                 KeyCode::Enter | KeyCode::Esc => self.editing = false,
@@ -470,6 +530,15 @@ impl App {
             return false;
         }
         if self.wizard.step == 7 {
+            if self.retry.is_some() {
+                if let KeyCode::Char(c @ ('r' | 's' | 'R' | 'S')) = key.code {
+                    if let Some(reply) = &self.reply {
+                        let _ = reply.send(c.eq_ignore_ascii_case(&'r'));
+                    }
+                    self.retry = None;
+                }
+                return false;
+            }
             let delta = match key.code {
                 KeyCode::PageUp => 8,
                 KeyCode::PageDown => -8,
@@ -555,15 +624,28 @@ impl App {
                     }
                     Some(Field::Drives) => self.drive_key(key.code),
                     Some(Field::Input(..)) if activate => self.editing = true,
+                    Some(Field::Suite(id, _)) if activate => {
+                        let w = &mut self.wizard;
+                        if !w.suites.remove(*id) {
+                            if !w.software.connected {
+                                self.error = self.tr(OFFLINE);
+                                return false;
+                            }
+                            w.suites.insert((*id).into());
+                        }
+                        w.edit(5);
+                    }
                     Some(Field::Action(_)) if activate => match (self.wizard.step, self.focus) {
                         (0, 1) => {
                             self.open_shell = true;
                             return true;
                         }
                         (0, 2) => self.next(),
+                        (0, 3) => self.probe(),
                         (1..=6, i) if i == fields.len() - 2 => self.back(),
                         (1..=6, i) if i == fields.len() - 1 => self.next(),
-                        (4, _) => self.refresh(),
+                        (3, _) => self.refresh(),
+                        (5, _) => self.probe(),
                         (7, 0) if self.done => self.restart(),
                         (7, _) if self.done => return true,
                         _ => {}
@@ -637,12 +719,48 @@ impl App {
                     }
                 }
             }
-            Update::Phase(message) => self.phase = self.tr(&message),
+            Update::Network(status) => {
+                self.network_busy = false;
+                self.error.clear();
+                if self.wizard.step == 7 {
+                    return;
+                }
+                self.wizard.update_software(status);
+                if self.wizard.step == 5
+                    && self.wizard.software.connected
+                    && !self.sizing
+                    && self.wizard.sizes.is_empty()
+                {
+                    self.sizing = true;
+                    let sender = self.sender.clone();
+                    std::thread::spawn(move || {
+                        let _ = sender.send(Update::Sizes(suite_sizes()));
+                    });
+                }
+            }
+            Update::Sizes(sizes) => {
+                self.sizing = false;
+                self.wizard.sizes = sizes;
+            }
+            Update::Phase(event) => match event.event.as_str() {
+                "retry" => self.retry = Some(software_name(&event.message, self.wizard.language)),
+                "skipped" => self
+                    .skipped
+                    .push(software_name(&event.message, self.wizard.language)),
+                "progress" => {
+                    if let Some(progress) = event.progress {
+                        self.phase = self.tr(STAGES[progress.stage]);
+                        self.progress = progress;
+                    }
+                }
+                _ => self.phase = self.tr(&event.message),
+            },
             Update::Finished(result) => {
                 self.running = false;
                 match result {
                     Ok(()) => {
                         self.done = true;
+                        self.progress.percent = 100;
                         self.phase = self.tr(mark("Installation complete"));
                     }
                     Err(e) => {
@@ -716,12 +834,14 @@ impl App {
         } else {
             rows[1]
         };
+        // Leave room for all six suites on an 80×24 console.
+        let compact = area.height < 18 || (self.wizard.step == 5 && area.height < 28);
         let chunks = Layout::vertical([
-            Constraint::Length(if area.height < 18 { 1 } else { 2 }),
+            Constraint::Length(if compact { 1 } else { 2 }),
             Constraint::Min(1),
         ])
         .horizontal_margin(1)
-        .vertical_margin(u16::from(area.height >= 18))
+        .vertical_margin(u16::from(!compact))
         .split(content);
         frame.render_widget(
             Paragraph::new(self.tr(if self.wizard.step == 0 {
@@ -739,7 +859,7 @@ impl App {
             self.draw_footer(frame, rows[2]);
             return;
         }
-        if self.wizard.step == 4 {
+        if self.wizard.step == 3 {
             let controls = if self.wizard.prepared { 7 } else { 5 };
             let controls = controls.min(form.height / 2);
             let section =
@@ -748,6 +868,21 @@ impl App {
             form = section[1];
         }
         let mut lines = Vec::new();
+        if self.wizard.step == 5 {
+            if !self.wizard.software.connected {
+                let notice = self.tr(if self.network_busy { CHECKING } else { OFFLINE });
+                lines.extend(
+                    wrap_words(&notice, form.width, "")
+                        .into_iter()
+                        .map(|line| Line::from(line).fg(Color::Yellow)),
+                );
+            }
+            lines.extend(
+                wrap_words(&self.wizard.software_summary(), form.width, "")
+                    .into_iter()
+                    .map(Line::from),
+            );
+        }
         if self.wizard.step == 6 {
             lines.push(Line::from(if self.focus == 0 {
                 self.tr(mark("› Review disk changes · ←→ Scroll"))
@@ -757,10 +892,14 @@ impl App {
                 self.tr(mark("  Review disk changes")).into()
             }));
             if let Ok(rows) = self.wizard.review() {
-                lines.extend(
-                    rows.into_iter()
-                        .map(|(key, value)| ratatui::text::Line::from(format!("{key}  {value}"))),
-                );
+                for (key, value) in rows {
+                    let row = format!("{key}  {value}");
+                    lines.extend(
+                        wrap_words(&row, form.width, "  ")
+                            .into_iter()
+                            .map(Line::from),
+                    );
+                }
             }
             lines.push(
                 self.tr(if self.wizard.prepared {
@@ -777,7 +916,7 @@ impl App {
             self.draw_footer(frame, rows[2]);
             return;
         }
-        if self.wizard.step == 3 && !self.time.is_empty() {
+        if self.wizard.step == 2 && !self.time.is_empty() {
             lines.push(self.time.clone().into());
         }
         if self.wizard.step == 1 {
@@ -796,7 +935,7 @@ impl App {
                 Field::Choice(title, values, active) => {
                     let current = values.iter().position(|(id, _)| *id == active);
                     let selected = current.map(|p| values[p].1.as_str()).unwrap_or_else(|| {
-                        if self.wizard.step == 3 {
+                        if self.wizard.step == 2 {
                             &active
                         } else {
                             "—"
@@ -808,7 +947,7 @@ impl App {
                     } else {
                         inline
                     };
-                    if self.wizard.step == 3 && values.is_empty() {
+                    if self.wizard.step == 2 && values.is_empty() {
                         line.push_str(&format!(
                             "\n    {}",
                             self.tr(mark("No matching time zones"))
@@ -839,6 +978,7 @@ impl App {
                     }
                 ),
                 Field::Picker(_, value) => value,
+                Field::Suite(_, title) => title,
                 Field::Action(title) => format!("[ {title} ]"),
                 Field::Drives | Field::Review => continue,
             };
@@ -849,16 +989,34 @@ impl App {
                     "  "
                 };
                 let line = format!("{prefix}{row}");
-                lines.push(if i == self.focus {
-                    line.fg(accent).bold().into()
+                let style = if i == self.focus {
+                    Style::new().fg(accent).bold()
                 } else {
-                    line.into()
-                });
+                    Style::default()
+                };
+                if self.wizard.step == 5 && j > 0 {
+                    lines.extend(
+                        wrap_words(&line, form.width, "      ")
+                            .into_iter()
+                            .map(|line| Line::styled(line, style)),
+                    );
+                } else {
+                    lines.push(Line::styled(line, style));
+                }
+            }
+            if self.wizard.step == 5 && i == self.focus {
+                focus_row = lines.len().saturating_sub(1);
             }
         }
         let offset = self
             .scroll
-            .unwrap_or_else(|| focus_row.saturating_sub(form.height.saturating_sub(2) as usize))
+            .unwrap_or_else(|| {
+                if self.focus == 0 {
+                    0
+                } else {
+                    focus_row.saturating_sub(form.height.saturating_sub(2) as usize)
+                }
+            })
             .min(lines.len().saturating_sub(form.height as usize));
         frame.render_widget(
             Paragraph::new(lines).scroll((offset.min(u16::MAX as usize) as u16, 0)),
@@ -887,7 +1045,26 @@ impl App {
             .style(language_style),
             choices[0],
         );
-        let mut action_area = choices[1];
+        let split = Layout::vertical([
+            Constraint::Min(2),
+            Constraint::Length(choices[1].height.saturating_sub(2).min(6)),
+        ])
+        .split(choices[1]);
+        let mut notice = vec![Line::from(self.tr(NETWORK_NOTE))];
+        if self.network_busy {
+            notice.push(self.tr(CHECKING).into());
+        } else if !self.wizard.software.connected {
+            notice.push(self.tr(OFFLINE).fg(Color::Yellow).into());
+        }
+        let mut check = format!("[ {} ]", self.tr(CHECK)).into();
+        if self.focus == 3 {
+            check = Line::from(format!("> [ {} ]", self.tr(CHECK)))
+                .fg(Color::LightCyan)
+                .bold();
+        }
+        notice.insert(0, check);
+        frame.render_widget(Paragraph::new(notice).wrap(Wrap { trim: true }), split[1]);
+        let mut action_area = split[0];
         action_area.height = action_area.height.min(11);
         let cards = Layout::vertical([Constraint::Fill(1), Constraint::Fill(1)])
             .spacing(u16::from(action_area.height >= 9))
@@ -946,9 +1123,9 @@ impl App {
         }
         self.drive_columns = if area.width >= 71 { 2 } else { 1 };
         let row_height = if area.height >= 10 {
-            5
-        } else if area.height >= 8 {
             4
+        } else if area.height >= 8 {
+            3
         } else {
             area.height.min(5)
         };
@@ -1043,20 +1220,52 @@ impl App {
     }
 
     fn draw_progress(&mut self, frame: &mut Frame, area: Rect) {
-        let sections = Layout::vertical([
+        let status = if let Some(name) = &self.retry {
+            format!(
+                "{} · {name}  [R] {}  [S] {}",
+                self.tr(FAILED),
+                self.tr(RETRY),
+                self.tr(SKIP)
+            )
+        } else if !self.skipped.is_empty() {
+            format!("{} · {}", self.tr(SKIPPED), self.skipped.join(", "))
+        } else {
+            self.progress.detail(self.wizard.language)
+        };
+        let rows = Layout::vertical([
             Constraint::Length(1),
+            Constraint::Length(1),
+            Constraint::Length(if status.is_empty() { 0 } else { 2 }),
+            Constraint::Min(1),
+        ])
+        .split(area);
+        // Keep the percentage on the terminal background even as the bar fills.
+        let bar = Layout::horizontal([Constraint::Min(0), Constraint::Length(5)]).split(rows[1]);
+        frame.render_widget(
+            Gauge::default()
+                .label("")
+                .gauge_style(Style::new().fg(Color::LightCyan))
+                .percent(self.progress.percent.into()),
+            bar[0],
+        );
+        frame.render_widget(
+            Paragraph::new(format!("{:>4}%", self.progress.percent)).bold(),
+            bar[1],
+        );
+        frame.render_widget(Paragraph::new(status).wrap(Wrap { trim: true }), rows[2]);
+        let sections = Layout::vertical([
             Constraint::Min(1),
             Constraint::Length(if self.done { 2 } else { 0 }),
         ])
-        .split(area);
+        .split(rows[3]);
         let phase = if self.restarting {
             self.tr(mark("Restarting…"))
         } else {
             self.phase.clone()
         };
-        frame.render_widget(Paragraph::new(phase).bold(), sections[0]);
+        frame.render_widget(Paragraph::new(phase).bold(), rows[0]);
         let logs = self.logs.lock().expect("log buffer");
-        let height = usize::from(sections[1].height);
+        let height = usize::from(sections[0].height);
         self.log_scroll = self.log_scroll.min(logs.len().saturating_sub(height));
         let end = logs.len().saturating_sub(self.log_scroll);
         let lines: Vec<Line> = logs
@@ -1065,7 +1274,7 @@ impl App {
             .take(height.min(end))
             .map(|line| Line::from(line.as_str()))
             .collect();
-        frame.render_widget(Paragraph::new(lines), sections[1]);
+        frame.render_widget(Paragraph::new(lines), sections[0]);
         if self.done {
             let lines: Vec<Line> = self
                 .fields()
@@ -1083,7 +1292,7 @@ impl App {
                     })
                 })
                 .collect();
-            frame.render_widget(Paragraph::new(lines), sections[2]);
+            frame.render_widget(Paragraph::new(lines), sections[1]);
         }
     }
 
@@ -1116,6 +1325,27 @@ impl App {
             area,
         );
     }
+}
+
+// Account for wrapped rows when scrolling to a control on a narrow console.
+fn wrap_words(text: &str, width: u16, continuation: &str) -> Vec<String> {
+    let mut result = Vec::new();
+    let mut row = String::new();
+    let mut used = 0;
+    for word in text.split_inclusive(' ') {
+        let n = Line::from(word).width();
+        if !row.trim().is_empty()
+            && used + n.saturating_sub(usize::from(word.ends_with(' '))) > usize::from(width)
+        {
+            result.push(row);
+            row = continuation.to_owned();
+            used = continuation.len();
+        }
+        row.push_str(word);
+        used += n;
+    }
+    result.push(row);
+    result
 }
 
 fn ascii_box(style: Style) -> Block<'static> {
@@ -1199,6 +1429,7 @@ fn main() -> io::Result<()> {
     ratatui::run(|terminal| -> io::Result<()> {
         terminal.draw(|frame| app.draw(frame))?;
         app.refresh();
+        app.probe();
         let sender = app.sender.clone();
         std::thread::spawn(move || {
             zones::all();
@@ -1217,7 +1448,7 @@ fn main() -> io::Result<()> {
             if app.restart_accepted {
                 break;
             }
-            if event::poll(if app.running || app.loading || app.wizard.step == 3 {
+            if event::poll(if app.running || app.loading || app.wizard.step == 2 {
                 Duration::from_millis(32)
             } else {
                 Duration::from_millis(100)
@@ -1329,7 +1560,7 @@ mod tests {
     #[test]
     fn drive_focus_is_separate_from_selection_and_refresh_checks_identity() {
         let mut app = app();
-        app.wizard.step = 4;
+        app.wizard.step = 3;
         app.wizard.discovery.disks =
             vec![drive("/dev/vda", "a", false), drive("/dev/vdb", "b", true)];
         key(&mut app, KeyCode::Enter);
@@ -1348,7 +1579,7 @@ mod tests {
     #[test]
     fn a_drive_page_opens_on_a_drive_that_can_be_chosen() {
         let mut app = app();
-        app.wizard.step = 4;
+        app.wizard.step = 3;
         // How a machine reached from USB looks: the media itself is listed, first,
         // and it can never be the destination.
         let mut discovery = app.wizard.discovery.clone();
@@ -1363,7 +1594,7 @@ mod tests {
         assert!(!key(&mut app, KeyCode::Enter));
         assert_eq!(app.wizard.selected_disk().unwrap().device.path, "/dev/vda");
         app.next();
-        assert_eq!((app.wizard.step, app.error.as_str()), (5, ""));
+        assert_eq!((app.wizard.step, app.error.as_str()), (4, ""));
     }
 
     #[test]
@@ -1400,8 +1631,6 @@ mod tests {
         advance(&mut app);
         shows(&mut app, "Keyboard layout");
         advance(&mut app);
-        shows(&mut app, "Signed installation media");
-        advance(&mut app);
         shows(&mut app, "Find a city or time zone");
         advance(&mut app);
         shows(&mut app, "/dev/vda");
@@ -1435,8 +1664,22 @@ mod tests {
             "Tab should move one field on, and Ctrl-U should replace a suggestion"
         );
         advance(&mut app);
-        shows(&mut app, "I understand the listed disk changes");
+        shows(&mut app, "Selected suites");
+        shows(&mut app, "Office");
+        shows(&mut app, "Math");
+        shows(&mut app, "GNOME Builder");
+        shows(&mut app, "Virtualization");
+        assert!(app.wizard.suites.is_empty());
+        app.wizard.software.connected = true;
+        key(&mut app, KeyCode::Char(' '));
+        assert!(app.wizard.suites.contains("office"));
+        key(&mut app, KeyCode::Enter);
+        assert!(app.wizard.suites.is_empty());
+        advance(&mut app);
+        app.update(Update::Network(Software::default()));
+        shows(&mut app, "Review disk changes");
         key(&mut app, KeyCode::Tab);
+        shows(&mut app, "I understand the listed disk changes");
         key(&mut app, KeyCode::Char(' '));
         advance(&mut app);
         assert_eq!(
@@ -1452,7 +1695,7 @@ mod tests {
         // does at a shell line, so the way to answer the suggestion with something else
         // has to be one key and not a backspace for every character of it.
         let mut app = app();
-        app.wizard.step = 5;
+        app.wizard.step = 4;
         key(&mut app, KeyCode::Tab);
         key(&mut app, KeyCode::Tab);
         assert_eq!(app.focus, 2);
@@ -1472,13 +1715,6 @@ mod tests {
     fn arrow_navigation_changes_only_the_focused_control() {
         let mut app = app();
         app.wizard.step = 2;
-        key(&mut app, KeyCode::Right);
-        assert!(app.wizard.online);
-        key(&mut app, KeyCode::Down);
-        key(&mut app, KeyCode::Down);
-        key(&mut app, KeyCode::Char(' '));
-        assert_eq!(app.wizard.step, 3);
-
         key(&mut app, KeyCode::Enter);
         for character in "New York".chars() {
             key(&mut app, KeyCode::Char(character));
@@ -1494,6 +1730,16 @@ mod tests {
         let mut app = app();
         app.wizard.step = 7;
         app.running = true;
+        app.update(Update::Phase(Event {
+            version: VERSION,
+            event: "progress".into(),
+            message: String::new(),
+            progress: Some(Progress {
+                percent: 42,
+                stage: 1,
+                ..Default::default()
+            }),
+        }));
         app.logs
             .lock()
             .unwrap()
@@ -1510,9 +1756,19 @@ mod tests {
                 .collect::<String>()
         };
         assert!(screen(&terminal).contains("Writing boot files"));
+        assert!(screen(&terminal).contains("42%"));
         assert!(!screen(&terminal).contains("Installation details"));
         app.update(Update::Finished(Ok(())));
         terminal.draw(|frame| app.draw(frame)).unwrap();
+        assert!(screen(&terminal).contains("100%"));
+        let percent = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .find(|cell| cell.symbol() == "%")
+            .unwrap();
+        assert_eq!(percent.bg, Color::Reset);
         assert!(screen(&terminal).contains("Restart now"));
         assert!(screen(&terminal).contains("Writing boot files"));
     }
@@ -1535,7 +1791,7 @@ mod tests {
     #[test]
     fn cards_adapt_and_keep_the_focused_drive_visible() {
         let mut app = app();
-        app.wizard.step = 4;
+        app.wizard.step = 3;
         app.wizard.discovery.disks = vec![
             drive("/dev/vda", "a", false),
             drive("/dev/vdb", "b", false),

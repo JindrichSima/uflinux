@@ -15,9 +15,58 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 
 
-tr = gettext.translation("uflinux-install", "/usr/share/locale", fallback=True).gettext
+def message_codes(args):
+    variables = ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG")
+    if args == ["--apply-mounted"]:
+        variables = ("UFLINUX_INSTALL_LANGUAGES", *variables)
+    preferred = next((os.environ[key] for key in variables if os.environ.get(key)), "")
+    codes = []
+    for locale in preferred.split(":"):
+        # Match the session's Language::catalog_codes, including script variants.
+        match = re.fullmatch(r"([a-zA-Z]+)(?:_([a-zA-Z0-9]+))?(?:\.[a-zA-Z0-9-]+)?(?:@([a-zA-Z]+))?", locale)
+        if not match:
+            continue
+        language, territory, variant = match.groups()
+        if language in {"C", "POSIX"}:
+            break
+        base = language.lower()
+        code = f"{base}_{territory.upper()}" if territory else base
+        if variant:
+            codes.append(f"{base}@{variant.lower()}")
+            if (base, variant.lower()) in {("ca", "valencia"), ("sr", "ije")}:
+                codes.append(base)
+        else:
+            codes.append(code)
+            if code == "zh_HK":
+                codes.append("zh_TW")
+            elif code not in {"az_IR", "zh_CN", "zh_TW"}:
+                codes.append(base)
+    return list(dict.fromkeys(codes))
+
+
+def message_catalog(args):
+    catalog = gettext.NullTranslations()
+    for code in message_codes(args):
+        path = Path("/usr/share/locale") / code / "LC_MESSAGES/uflinux-install.mo"
+        try:
+            with path.open("rb") as stream:
+                catalog.add_fallback(gettext.GNUTranslations(stream))
+        except FileNotFoundError:
+            continue
+    return catalog
+
+
+tr = message_catalog(sys.argv[1:]).gettext
+
+
+class InstallerHelp(argparse.HelpFormatter):
+    def add_usage(self, usage, actions, groups, prefix=None):
+        if prefix is None:
+            prefix = tr("Usage:") + " "
+        super().add_usage(usage, actions, groups, prefix)
 
 
 class InstallError(RuntimeError):
@@ -44,29 +93,9 @@ def output(*args, **kwargs):
 TRACE_LINE = re.compile(r"^\+{1,2}[ \t]|^\s")
 
 
-def run_logged(command, trace, env=None):
-    """Run `command` with its standard error copied into the file `trace`.
-
-    Alpine's setup-disk reports one kind of failure by its exit status alone. Its
-    mounted-root path ends in `init_progs || return 1`, and a `return` outside a
-    function makes the shell leave the script without a word; the `apk add --quiet`
-    whose failure that is keeps its own summary to itself, because --quiet is what
-    hides the "N errors" line. A RISC-V installation that stopped exactly there said
-    nothing at all, so the script runs under `sh -x` and the trace is kept: the last
-    lines name the command that gave up. The trace itself is not shown as it goes,
-    which is thousands of lines of shell, and neither is the progress apk writes to
-    standard output, which reaches the console untouched.
-    """
+def run_logged(command, trace, env=None, report=lambda *_: None):
     with open(trace, "w", encoding="utf8", errors="replace") as sink:
-        with subprocess.Popen(command, env=env, stderr=subprocess.PIPE,
-                              text=True, errors="replace") as process:
-            for line in process.stderr:
-                sink.write(line)
-                if not TRACE_LINE.match(line):
-                    print(line, end="", file=sys.stderr, flush=True)
-            status = process.wait()
-    if status:
-        raise subprocess.CalledProcessError(status, command)
+        stream_command(command, report, trace=sink, env=env)
 
 
 def describe_trace(trace, limit=40):
@@ -338,7 +367,19 @@ def preflight(args):
             validate_bios_disk(table)
             if output("blkid", "--probe", "-s", "VERSION", "-o", "value", boot["source"]) != "FAT32":
                 raise InstallError("BIOS /boot must be FAT32")
-    return {"target": str(target), "root": root, "boot": boot, "esp": esp, "prep": prep,
+    media_repositories(arch)
+    suites = list(dict.fromkeys(getattr(args, "suite", [])))
+    for suite in suites:
+        suite_packages(suite, arch)
+    supported = supported_nvidia(arch)
+    if getattr(args, "backend", False):
+        if args.nvidia and not supported:
+            raise InstallError("NVIDIA hardware changed since review")
+        nvidia = args.nvidia
+    else:
+        nvidia = supported and connected(arch)
+    return {"suites": suites, "nvidia": nvidia, "nvidia_supported": supported,
+            "target": str(target), "root": root, "boot": boot, "esp": esp, "prep": prep,
             "arch": arch, "mode": mode, "loader": loader, "boot_disk": args.boot_disk,
             "efi_target": efi_target}
 
@@ -378,7 +419,7 @@ def firmware_world():
     return "".join(line + "\n" for line in kept) or "linux-firmware\n"
 
 
-def make_overlay(directory, args, repositories=None, uefi=False):
+def make_overlay(directory, args, repositories, uefi=False):
     write(directory, "etc/hostname", args.hostname + "\n")
     filesystem_tools = {"xfs": "xfsprogs", "f2fs": "f2fs-tools"}[getattr(args, "filesystem", "xfs")]
     world = f"alpine-base\nmusl\nmusl-utils\nuflinux\n{filesystem_tools}\n" + firmware_world()
@@ -406,7 +447,7 @@ def make_overlay(directory, args, repositories=None, uefi=False):
           "::wait:/sbin/openrc default\ntty2::respawn:/sbin/getty 38400 tty2\n"
           f"{serial}::respawn:/sbin/getty -L 115200 {serial} vt100\n"
           "::ctrlaltdel:/sbin/reboot\n::shutdown:/sbin/openrc shutdown\n")
-    write(directory, "etc/apk/repositories", repositories if repositories is not None else Path("/usr/share/uflinux/repositories").read_text())
+    write(directory, "etc/apk/repositories", repositories)
     keys = directory / "etc/apk/keys"
     keys.mkdir(parents=True)
     for key in Path("/etc/apk/keys").glob("*.pub"):
@@ -556,6 +597,8 @@ def install_grub(target, plan, records):
                     f"root=UUID={plan['root']['uuid']} rootfstype={plan['root']['fstype']} rw console=tty0 console={serial},115200", "/grub",
                     env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(records),
                              UFLINUX_BOOT_MENU=boot_menu(records)))
+    if plan.get("driver_ready"):
+        config = nvidia_menu(config)
     write(boot, "grub/grub.cfg", config + "\n")
     write(target, "etc/uflinux/boot.conf", boot_policy(records))
     write(target, "etc/update-grub.conf", "disable_trigger=1\n")
@@ -590,33 +633,298 @@ def install_grub(target, plan, records):
         "--loader", "\\EFI\\UFLinux\\" + binary.name)
 
 
+SUITES = {
+    "office": ("libreoffice", "libreoffice-gtk"),
+    "graphics": ("gimp", "inkscape"),
+    "development": ("gnome-builder", "git", "build-base"),
+    "htpc": ("kodi-wayland",),
+    "gaming": ("com.valvesoftware.Steam", "com.discordapp.Discord"),
+    "virtualization": ("virt-manager", "virt-install", "libvirt-qemu", "libvirt-daemon-openrc",
+                       "qemu-img", "qemu-ui-spice-core", "qemu-chardev-spice", "qemu-audio-spice",
+                       "qemu-hw-display-virtio-gpu-pci"),
+}
+EMULATORS = {
+    "x86_64": ("qemu-system-x86_64", "qemu-hw-display-virtio-vga", "qemu-hw-display-qxl", "ovmf", "seabios"),
+    "aarch64": ("qemu-system-aarch64", "edk2"),
+    "ppc64le": ("qemu-system-ppc64", "qemu-ppc-firmware"),
+    "riscv64": ("qemu-system-riscv64", "opensbi", "edk2"),
+}
+RELEASE_REPOS = Path("/usr/share/uflinux/repositories")
+
+
+def suite_packages(suite, arch):
+    if suite not in SUITES or (suite == "gaming" and arch != "x86_64"):
+        raise InstallError("Unsupported software suite")
+    return SUITES[suite] + (EMULATORS[arch] if suite == "virtualization" else ())
+
+
+def supported_nvidia(arch, pci=Path("/sys/bus/pci/devices"),
+                     denylist=Path("/usr/share/uflinux/nvidia-noopen-pciids.txt")):
+    if arch != "x86_64":
+        return False
+    try:
+        blocked = {int(s, 16) for line in denylist.read_text().splitlines()
+                   if re.fullmatch("[0-9a-fA-F]{4}", s := line.split("#")[0].strip())}
+        cards = [int((p / "device").read_text(), 16) for p in pci.iterdir()
+                 if (p / "vendor").read_text().strip() == "0x10de"
+                 and int((p / "class").read_text(), 16) >> 16 == 3]
+        return bool(blocked and cards) and all(0x1e00 <= device < 0xffff and device not in blocked for device in cards)
+    except (OSError, ValueError):
+        return False
+
+
+def connected(arch):
+    # ConnMan has OnlineCheckMode=none. Bound DNS as well as TLS latency.
+    import http.client
+    import signal
+    import urllib.request
+    def timeout(*_):
+        raise TimeoutError
+    previous = signal.signal(signal.SIGALRM, timeout)
+    signal.alarm(5)
+    try:
+        main = next(url for url in RELEASE_REPOS.read_text().splitlines()
+                    if url.startswith("https://") and url.endswith("/main"))
+        with urllib.request.urlopen(f"{main}/{arch}/APKINDEX.tar.gz", timeout=4) as response:
+            return response.read(2) == b"\x1f\x8b"
+    except (OSError, StopIteration, ValueError, http.client.HTTPException):
+        return False
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def suite_sizes(arch):
+    # Only use a temporary index cache. No root privileges or package downloads.
+    result = {}
+    installed = {line[2:] for line in Path("/lib/apk/db/installed").read_text().splitlines()
+                 if line.startswith("P:")}
+    with tempfile.TemporaryDirectory() as cache:
+        for suite in SUITES:
+            if suite == "gaming":
+                continue  # runtime sharing makes a static Flatpak size misleading
+            try:
+                data = subprocess.run(["apk", "--cache-dir", cache, "--repositories-file", str(RELEASE_REPOS),
+                                       "--timeout", "4", "query", "--recursive", "--format", "json",
+                                       "--fields", "name,file-size,installed-size", *suite_packages(suite, arch)],
+                                      capture_output=True, check=True, timeout=12)
+                extra = [p for p in json.loads(data.stdout) if p["name"] not in installed]
+                result[suite] = [sum(p.get(key, 0) for p in extra) for key in ("file-size", "installed-size")]
+            except subprocess.TimeoutExpired:
+                break
+            except (OSError, subprocess.SubprocessError, KeyError, ValueError, TypeError):
+                continue
+    return result
+
+
+def media_repositories(arch, source=Path("/etc/apk/repositories")):
+    media = [s for line in source.read_text().splitlines() if (s := line.strip()).startswith("/")
+             and (Path(s) / ".boot_repository").is_file()]
+    if not media:
+        raise InstallError("Signed installation media repository is unavailable")
+    indexes = [str(p) for d in media if (p := Path(d) / "kernels" / arch / "Packages.adb").is_file()]
+    if kernel_flavor(arch) != "lts" and not indexes:
+        raise InstallError("Installation media is missing its kernel repository")
+    return "\n".join(media + indexes) + "\n"
+
+
+class Progress:
+    def __init__(self, plan, backend):
+        self.backend = backend
+        self.weights = [5, 45, 15 if plan["nvidia"] else 0, 20 if plan["suites"] else 0, 10, 5]
+        self.labels = [tr("Preparing storage"), tr("Installing base system"), tr("Installing NVIDIA drivers"),
+                       tr("Installing software suites"), tr("Configuring the system"), tr("Finishing installation")]
+        self.percent = 0
+        self.last = 0
+        self.stage = -1
+        self.skipped = []
+
+    def send(self, kind, message, **data):
+        print("UFLINUX-EVENT " + json.dumps(dict(event=kind, message=message, **data)), flush=True)
+
+    def report(self, stage, fraction=0, operation="", completed=0, total=0):
+        now = time.monotonic()
+        if self.stage == stage and now - self.last < .2 and fraction != 1:
+            return
+        self.stage, self.last = stage, now
+        work = sum(self.weights[:stage]) + self.weights[stage] * min(1, fraction)
+        self.percent = max(self.percent, min(99 if self.backend else 100, int(100 * work / sum(self.weights))))
+        if self.backend:
+            self.send("progress", "", progress=dict(stage=stage, percent=self.percent, operation=operation,
+                                                    completed=completed, total=total))
+        elif sys.stderr.isatty():
+            fill = self.percent // 5
+            print(f"\r\033[K[{'#' * fill}{'-' * (20-fill)}] {self.percent:3}% {self.labels[stage]} {operation}",
+                  end="\n" if self.percent == 100 else "", file=sys.stderr, flush=True)
+
+    def retry(self, name):
+        if self.backend:
+            self.send("retry", name)
+            return sys.stdin.readline().strip() == "retry"
+        print(tr("Could not install optional software"), name, file=sys.stderr)
+        return sys.stdin.isatty() and input(tr("Retry? [y/N] ")).lower() == "y"
+
+
+def command_lines(stream):
+    # setup-disk runs apk --quiet --progress. apk saves and restores the
+    # cursor for each repaint without ever writing a newline. Flatpak uses CR.
+    pending = b""
+    for chunk in iter(lambda: stream.read1(8192), b""):
+        parts = re.split(rb"\r|\n|\x1b8\x1b\[0K", pending + chunk)
+        pending = parts.pop()
+        for part in parts:
+            if part:
+                yield part.decode(errors="replace")
+        if len(pending) > 65536:
+            yield pending.decode(errors="replace")
+            pending = b""
+    if pending:
+        yield pending.decode(errors="replace")
+
+
+def stream_command(command, report, trace=None, env=None):
+    """Stream bounded apk/Flatpak output, keeping shell traces out of the UI."""
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          stdin=subprocess.DEVNULL, env=env) as process:
+        for line in command_lines(process.stdout):
+            if trace:
+                trace.write(line + "\n")
+            if "\x1b7" in line:
+                line, repaint = line.split("\x1b7", 1)
+                if percent := re.match(r"\s*(\d{1,3})%", repaint):
+                    report(min(int(percent[1]), 99) / 100, "", 0, 0)
+            if not line or (trace and TRACE_LINE.match(line)):
+                continue
+            counter = re.search(r"\(\s*(\d+)/(\d+)\)\s+\S+\s+(\S+)", line)
+            if counter:
+                current, total = map(int, counter.groups()[:2])
+                if 0 < current <= total:
+                    report((current - 1) / total, counter[3], current, total)
+            elif not trace and (percent := re.search(r"(\d{1,3})%", line)):
+                report(min(int(percent[1]), 99) / 100, "", 0, 0)
+            if not sys.stderr.isatty() or not counter:
+                # The backend merges stderr and stdout. Only Progress can send events.
+                if line.startswith("UFLINUX-EVENT "):
+                    line = " " + line
+                print(line.rstrip(), file=sys.stderr, flush=True)
+        if process.wait():
+            raise subprocess.CalledProcessError(process.returncode, command)
+
+
+@contextlib.contextmanager
+def target_runtime(target):
+    # The boot partition is already mounted. Keep runtime mounts and DNS local
+    # to this operation and restore the installed resolver even on failure.
+    resolver = target / "etc/resolv.conf"
+    saved = resolver.with_name(".uflinux-resolv.saved")
+    if resolver.is_symlink() or resolver.exists():
+        resolver.rename(saved)
+    try:
+        resolver.write_bytes(Path("/etc/resolv.conf").read_bytes())
+        with contextlib.ExitStack() as mounts:
+            for name in ("dev", "proc", "sys"):
+                directory = target / name
+                run("mount", "--bind", "/" + name, str(directory))
+                mounts.callback(run, "umount", str(directory))
+            yield
+    finally:
+        resolver.unlink(missing_ok=True)
+        if saved.is_symlink() or saved.exists():
+            saved.rename(resolver)
+
+
+def clear_package_cache(cache):
+    # Keep signed indexes but release downloaded packages between suites.
+    for cached in cache.glob("*.apk"):
+        cached.unlink()
+
+
+def optional_software(target, plan, user, progress):
+    if not (plan["suites"] or plan["nvidia"]):
+        return
+    root = ["chroot", str(target)]
+    with target_runtime(target):
+        tasks = list(plan["suites"])
+        # Install the driver first so Flatpak resolves the target's GL extensions.
+        if plan["nvidia"]:
+            tasks.insert(0, "NVIDIA")
+        for name in tasks:
+            driver = name == "NVIDIA"
+            stage = 2 if driver else 3
+            count = 1 if driver else len(plan["suites"])
+            index = 0 if driver else plan["suites"].index(name)
+            def report(fraction, package, done, total):
+                progress.report(stage, (index + fraction) / count, package or name, done, total)
+            while True:
+                report(0, name, 0, 0)
+                try:
+                    env = os.environ.copy()
+                    if name == "gaming":
+                        if plan["nvidia"] and "NVIDIA" not in progress.skipped:
+                            version = output(*root, "apk", "query", "--installed", "--format", "json",
+                                             "--fields", "version", "uflinux-nvidia")
+                            v = json.loads(version)[0]["version"].split("-r")[0].replace(".", "-")
+                            env["FLATPAK_GL_DRIVERS"] = f"nvidia-{v}:default:host"
+                        command = ["flatpak", "install", "--system", "--noninteractive", "-y", "flathub", *SUITES[name]]
+                    else:
+                        packages = ("uflinux-nvidia>=620.85.02-r1",) if driver else suite_packages(name, plan["arch"])
+                        command = ["apk", "--timeout", "25", "--progress", "--cache-predownload",
+                                   "add", *packages]
+                    stream_command(root + command, report, env=env)
+                    if name == "virtualization":
+                        run(*root, "rc-update", "add", "libvirtd", "default")
+                        run(*root, "addgroup", user, "libvirt")
+                    if driver:
+                        prepare_nvidia(target)
+                        plan["driver_ready"] = True
+                    break
+                except (OSError, subprocess.CalledProcessError, InstallError, ValueError, IndexError, KeyError) as error:
+                    print(error, file=sys.stderr, flush=True)
+                    if progress.retry(name):
+                        continue
+                    if driver and subprocess.run([*root, "apk", "info", "-e", "uflinux-nvidia"]).returncode == 0:
+                        run(*root, "apk", "--no-network", "del", "uflinux-nvidia")
+                    progress.skipped.append(name)
+                    if progress.backend:
+                        progress.send("skipped", name)
+                    break
+            clear_package_cache(target / "var/cache/apk")
+
+
+def prepare_nvidia(target):
+    modules = sorted((target / "lib/modules").glob("*-uflinux-nvidia"))
+    if not modules or not (target / "boot/vmlinuz-uflinux-nvidia").is_file():
+        raise InstallError("NVIDIA kernel is missing")
+    version = modules[-1].name
+    run("chroot", str(target), "depmod", "-a", version)
+    run("chroot", str(target), "mkinitfs", "-o", "/boot/initramfs-uflinux-nvidia", version)
+    if not (target / "boot/initramfs-uflinux-nvidia").stat().st_size:
+        raise InstallError("NVIDIA initramfs is missing")
+
+
+def nvidia_menu(config):
+    # Use the same fences and IDs as Settings so removal restores the stock default.
+    start = config.index("menuentry ")
+    entries = re.findall(r"^menuentry 'UFLinux \(.*?^}", config, flags=re.M | re.S)
+    if len(entries) != 3:
+        raise InstallError("Unexpected boot menu layout")
+    block = "\n".join(entries).replace("UFLinux (", "UFLinux (NVIDIA driver, ")
+    block = block.replace("--id uflinux-", "--id uflinux-nvidia-")
+    block = re.sub(r" --hotkey=\S+", "", block)
+    block = block.replace("-uflinux-x86_64", "-uflinux-nvidia")
+    return config[:start] + "# uflinux-nvidia begin\n" + block + "\n# uflinux-nvidia end\n" + config[start:]
+
+
 def install(args, plan, password):
     target = Path(plan["target"])
     args.arch = plan["arch"]
     flavor = kernel_flavor(args.arch)
     full_repositories = Path("/usr/share/uflinux/repositories").read_text()
     source_repositories = Path("/etc/apk/repositories")
-    media = [line.strip() for line in source_repositories.read_text().splitlines()
-             if line.startswith("/") and (Path(line.strip()) / ".boot_repository").is_file()]
-    if media:
-        # A first release is tested before its public custom repository exists.
-        # Its custom packages come from the signed ISO instead.
-        kernel_indexes = [str(path) for directory in media
-                          if (path := Path(directory) / "kernels" / args.arch / "Packages.adb").is_file()]
-        if flavor != "lts" and not kernel_indexes:
-            raise InstallError("Installation media is missing its kernel repository")
-        # The installation takes its kernel from the media above, so the line that names
-        # where kernel upgrades come from is left out of the online set: a site serving a
-        # newer kernel than the ISO's would otherwise decide which kernel lands on the
-        # machine, and the ISO was verified with the one it carries. The installed system
-        # reads that line from its own repositories file, written below.
-        kernel_repository = Path("/usr/share/uflinux/kernel-repository")
-        upgrade_line = kernel_repository.read_text().strip() if kernel_repository.is_file() else None
-        online = [line for line in full_repositories.splitlines()[1:] if line != upgrade_line]
-        repositories = media + kernel_indexes + (online if args.online else [])
-        install_repositories = "\n".join(repositories) + "\n"
-    else:
-        install_repositories = full_repositories
+    install_repositories = media_repositories(args.arch, source_repositories)
+    progress = Progress(plan, getattr(args, "backend", False))
+    if not progress.backend:
+        progress.report(0)
     # What the machine being installed already decided about its own boot, read
     # here rather than when the boot loader is written: the packages about to
     # land bring their /etc/uflinux/boot.conf, and from then on there is no
@@ -662,7 +970,8 @@ def install(args, plan, password):
         with temporary_repositories(source_repositories, install_repositories):
             run("mount", "--bind", str(target_cache), str(live_cache))
             try:
-                run_logged(command, trace, env=env)
+                progress.report(1)
+                run_logged(command, trace, env=env, report=lambda *args: progress.report(1, *args))
             except subprocess.CalledProcessError:
                 describe_trace(trace)
                 describe_apk_log(target)
@@ -676,24 +985,9 @@ def install(args, plan, password):
                 # directory mounted over the live one would hide it from whatever
                 # runs apk on this machine next.
                 subprocess.run(["umount", str(live_cache)], check=False)
-    # The cached copies are what the installation fetched on the target's behalf.
-    # An installed machine starts without them, the way it would after any other
-    # installation; the index files stay, because apk would only fetch them again.
-    for cached in target_cache.glob("*.apk"):
-        cached.unlink()
+    # Free the installation copies before downloading any optional software.
+    clear_package_cache(target_cache)
     relax_installed_fstab(target)
-    # setup-disk generates its own mkinitfs.conf, so extend it after installation.
-    initfs_conf = target / "etc/mkinitfs/mkinitfs.conf"
-    kernels = sorted((target / "lib/modules").glob("*-" + flavor))
-    if not kernels:
-        raise InstallError("Installed kernel modules are missing; cannot build initramfs")
-    configure_early_graphics(target, kernels[-1].name)
-    with initfs_conf.open("a") as config:
-        config.write('\nfeatures="$features uflinux-graphics uflinux-plymouth"\ninit=/usr/libexec/uflinux-initramfs-init\n')
-    run("chroot", str(target), "mkinitfs", "-o", f"/boot/initramfs-{flavor}", kernels[-1].name)
-    if plan["mode"] == "uefi" and args.arch == "aarch64":
-        install_arm64_efi_hook(target, flavor)
-    install_grub(target, plan, boot_records)
     write(target, "etc/apk/repositories", full_repositories)
     user_command = ["chroot", str(target), "adduser", "-D", "-s", "/bin/ash", "-G", "users"]
     if getattr(args, "display_name", None):
@@ -716,15 +1010,36 @@ def install(args, plan, password):
     # All persistent login settings come from the installed defaults package.
     if (target / "etc/doas.d/uflinux-live.conf").exists() or (target / "home/live").exists():
         raise InstallError("Live account contamination detected; do not boot this installation")
+    optional_software(target, plan, args.user, progress)
+    progress.report(4)
+    # setup-disk generates its own mkinitfs.conf, so extend it after installation.
+    initfs_conf = target / "etc/mkinitfs/mkinitfs.conf"
+    kernels = sorted((target / "lib/modules").glob("*-" + flavor))
+    if not kernels:
+        raise InstallError("Installed kernel modules are missing; cannot build initramfs")
+    configure_early_graphics(target, kernels[-1].name)
+    with initfs_conf.open("a") as config:
+        config.write('\nfeatures="$features uflinux-graphics uflinux-plymouth"\ninit=/usr/libexec/uflinux-initramfs-init\n')
+    run("chroot", str(target), "mkinitfs", "-o", f"/boot/initramfs-{flavor}", kernels[-1].name)
+    if plan["mode"] == "uefi" and args.arch == "aarch64":
+        install_arm64_efi_hook(target, flavor)
+    progress.report(4, .65)
+    if plan.get("driver_ready"):
+        boot_records.setdefault("boot_menu", "menu")
+    install_grub(target, plan, boot_records)
+    progress.report(5)
     if not getattr(args, "backend", False):
         run("sync")
+        progress.report(5, 1)
+        if progress.skipped:
+            print(tr("Skipped software"), ", ".join(progress.skipped), file=sys.stderr)
 
 
 def apply_mounted():
     """Private entry point. The Rust backend owns the install lock and mounts."""
     if os.geteuid() != 0 or not Path("/run/uflinux-live").exists():
         raise InstallError("The installer backend requires the UFLinux live session")
-    request = json.load(sys.stdin)
+    request = json.loads(sys.stdin.readline())
     target = Path(request["target"])
     if target.parent != Path("/run") or not target.name.startswith("uflinux-target-"):
         raise InstallError("Invalid installer target")
@@ -734,7 +1049,7 @@ def apply_mounted():
     account = request["account"]
     args = argparse.Namespace(target=str(target), user=account["user"], hostname=account["hostname"],
                               boot_disk=request["boot_disk"], boot_mode=request["boot_mode"],
-                              online=request["online"], filesystem=filesystem, gui_locale=True,
+                              suite=request["suites"], nvidia=request["nvidia"], filesystem=filesystem, gui_locale=True,
                               display_name=account["name"], backend=True)
     plan = preflight(args)
     install(args, plan, account["password"])
@@ -755,6 +1070,15 @@ def write_localization(target, request):
 
 def main(argv=None):
     invocation = sys.argv[1:] if argv is None else argv
+    if invocation in (["--software-status"], ["--suite-sizes"], ["--nvidia-supported"]):
+        arch = output("apk", "--print-arch")
+        if invocation == ["--suite-sizes"]:
+            print(json.dumps(suite_sizes(arch)))
+        elif invocation == ["--nvidia-supported"]:
+            print(json.dumps(supported_nvidia(arch)))
+        else:
+            print(json.dumps(dict(connected=connected(arch), nvidia=supported_nvidia(arch))))
+        return 0
     if invocation == ["--print-root-filesystem"]:
         # The manual installation path formats the partitions itself, so it has to
         # be able to ask which filesystem this machine's kernel will mount as root.
@@ -762,29 +1086,39 @@ def main(argv=None):
             print(choose_root_filesystem())
             return 0
         except (InstallError, OSError) as exc:
-            print(f"uflinux-install: {exc}", file=sys.stderr)
+            print(f"uflinux-install: {exc.localized(tr) if isinstance(exc, InstallError) else exc}", file=sys.stderr)
             return 1
     if invocation == ["--apply-mounted"]:
         try:
             apply_mounted()
             return 0
         except (InstallError, subprocess.CalledProcessError, OSError, ValueError, KeyError) as exc:
-            print(f"uflinux-install: {exc}", file=sys.stderr)
+            print(f"uflinux-install: {exc.localized(tr) if isinstance(exc, InstallError) else exc}", file=sys.stderr)
             return 1
-    parser = argparse.ArgumentParser(description=tr("Install to mounted, preformatted partitions without formatting them."))
-    parser.add_argument("--target", required=True)
-    parser.add_argument("--user", required=True)
-    parser.add_argument("--hostname", default="uflinux")
-    parser.add_argument("--boot-disk")
-    parser.add_argument("--boot-mode", choices=["auto", "uefi", "bios", "native"], default="auto")
-    parser.add_argument("--filesystem", choices=ROOT_FILESYSTEMS,
-                        help=tr("Root filesystem; the one this machine's kernel can mount, preferring XFS, if not given"))
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--online", action="store_true", help=tr("Allow official Alpine mirrors for packages absent from the media"))
+    parser = argparse.ArgumentParser(
+        description=tr("Install to mounted, preformatted partitions without formatting them."),
+        formatter_class=InstallerHelp, add_help=False,
+    )
+    options = parser.add_argument_group(tr("Options"))
+    options.add_argument("-h", "--help", action="help", help=tr("Show this help message and exit."))
+    options.add_argument("--target", required=True, help=tr("Mount point of the installation root."))
+    options.add_argument("--user", required=True, help=tr("User name for the new account."))
+    options.add_argument("--hostname", default="uflinux", help=tr("Host name for the installed system."))
+    options.add_argument("--boot-disk", help=tr("Whole disk to use for the bootloader."))
+    options.add_argument("--boot-mode", choices=["auto", "uefi", "bios", "native"], default="auto",
+                         help=tr("Select the boot mode."))
+    options.add_argument("--filesystem", choices=ROOT_FILESYSTEMS,
+                         help=tr("Root filesystem; the one this machine's kernel can mount, preferring XFS, if not given"))
+    options.add_argument("--dry-run", action="store_true", help=tr("Print the installation plan and exit."))
+    choices = [name for name in SUITES if name != "gaming" or os.uname().machine == "x86_64"]
+    options.add_argument("--suite", action="append", default=[], choices=choices,
+                         help=tr("Download a software suite after installing from media. May be repeated."))
     args = parser.parse_args(argv)
     try:
         plan = preflight(args)
         print(json.dumps(plan, indent=2))
+        if plan.get("nvidia_supported") and not plan["nvidia"]:
+            print(tr("Offline. Install the NVIDIA driver later in Settings."), file=sys.stderr)
         if args.dry_run:
             return 0
         confirmation = f"INSTALL {plan['root']['uuid']}"

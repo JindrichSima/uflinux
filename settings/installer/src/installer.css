@@ -5,9 +5,19 @@
 .installer-step { padding: 8px 10px; border-radius: 8px; }
 .installer-current { background: var(--accent-bg-color); color: var(--accent-fg-color); font-weight: bold; }
 .installer-page { padding: 24px; }
+.installer-page .dim-label, .installer-page .subtitle, .install-progress text { opacity: .8; }
 .installer-footer { padding: 12px 20px; border-top: 1px solid alpha(currentColor, 0.12); }
 .drive-card { padding: 14px 9px; border: 2px solid transparent; border-radius: 12px; }
-.drive-card:checked { border-color: @accent_color; background: alpha(@accent_color, 0.16); }
 .installer-map { border-radius: 12px; }
 .welcome-choice { min-width: 190px; padding: 22px 14px; border-radius: 14px; }
 .welcome-description { font-weight: normal; }
+.suite-card { min-width: 196px; padding: 14px; border-radius: 14px; border: 2px solid transparent; background: var(--card-bg-color); box-shadow: 0 1px 3px alpha(black, .1); }
+.suite-card:hover:not(:disabled) { background: color-mix(in srgb, var(--card-bg-color), var(--accent-bg-color) 7%); }
+.drive-card:checked, .suite-card:checked { border-color: var(--accent-color); background: alpha(var(--accent-bg-color), .14); }
+.suite-card:disabled { filter: none; opacity: .8; padding: 6px 14px; }
+.suite-card:disabled .dim-label { opacity: .9; }
+.suite-icon { padding: 2px; border-radius: 8px; background: color-mix(in srgb, var(--window-bg-color), white 80%); }
+.suite-badge { border-radius: 8px; padding: 3px 7px; background: alpha(currentColor,.08); }
+.connection-note { padding: 10px 12px; border-radius: 12px; background: alpha(currentColor,.08); }
+.install-progress trough, .install-progress progress { min-height: 9px; border-radius: 8px; }
+.install-stages { line-height: 1.65; }
