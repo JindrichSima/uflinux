@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, greeter_button, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT, root_filesystem
+from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT, root_filesystem
 
 
 class GreeterTests(unittest.TestCase):
@@ -44,6 +44,27 @@ class GreeterTests(unittest.TestCase):
     def test_truncated_frame_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError, 'screenshot format'):
             greeter_button(self.frame()[:-1])
+
+
+class LiveChoiceTests(unittest.TestCase):
+    def test_sidebar_is_ignored_when_finding_try(self):
+        width, height = 1280, 800
+        pixels = bytearray(width * height * 3)
+        def rect(x, y, w, h):
+            for row in range(y, y + h):
+                start = (row * width + x) * 3
+                pixels[start:start + 3*w] = bytes((53, 132, 228)) * w
+        def frame():
+            return f'P6\n{width} {height}\n255\n'.encode() + pixels
+        rect(10, 70, 220, 32)
+        self.assertIsNone(live_choices(frame()))
+        rect(770, 415, 360, 140)
+        trial, install = live_choices(frame())
+        self.assertIn(trial[0], range(390, 750))
+        self.assertIn(install[0], range(770, 1130))
+        self.assertIn(trial[1], range(415, 555))
+        with self.assertRaises(RuntimeError):
+            live_choices(frame()[:-1])
 
 
 class ControlTests(unittest.TestCase):

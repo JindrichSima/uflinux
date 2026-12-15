@@ -76,11 +76,8 @@ impl App {
         content.append(&strip);
         self.banner.borrow_mut().push(banner);
         pages::quick(self, &content, panel);
-        let scroll = gtk::ScrolledWindow::builder()
-            .hscrollbar_policy(gtk::PolicyType::Never)
-            .propagate_natural_height(true)
-            .child(&content)
-            .build();
+        let scroll = pages::quick_scroll(&content);
+        scroll.set_max_content_height(536);
         let card = gtk::Box::new(gtk::Orientation::Vertical, 0);
         card.add_css_class("uflinux-popup-card");
         card.set_halign(gtk::Align::End);
@@ -196,7 +193,7 @@ impl App {
                     .set_size_request((geometry.width() - 16).max(200).min(400), -1);
                 quick
                     .scroll
-                    .set_max_content_height((geometry.height() - 88).max(136));
+                    .set_max_content_height(pages::panel_height(geometry.height(), panel == "power"));
             }
             let weak = Rc::downgrade(self);
             let id = monitor.connect_invalidate(move |_| {

@@ -4,7 +4,7 @@ POS := $(sort $(wildcard *.po))
 .PHONY: pot update check install $(DOMAIN).pot
 pot: $(DOMAIN).pot
 $(DOMAIN).pot:
-	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -ktranslate -ktrn:1,2 -ktrc:1c,2 -o $@ $$(find ../../shared/locale_ui.rs ../../installer/src ../../installer-core/src ../../installer-tui/src -name "*.rs" | LC_ALL=C sort)
+	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -kinstall_msg -kinstall_tr -ktranslate -ktrn:1,2 -ktrc:1c,2 -o $@ $$(find ../../shared/locale_ui.rs ../../installer/src ../../installer-core/src ../../installer-tui/src -name "*.rs" ! -name oobe.rs | LC_ALL=C sort)
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../../data/org.uflinux.Installer.desktop
 	sed -i '/^"POT-Creation-Date:/d' $@
 update: pot

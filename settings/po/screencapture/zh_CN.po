@@ -16,13 +16,13 @@ msgid "Screen"
 msgstr "屏幕"
 
 msgid "Window (screenshots only)"
-msgstr ""
+msgstr "窗口（仅限截图）"
 
 msgid "Area"
-msgstr ""
+msgstr "区域"
 
 msgid "Recorder exited before the request finished"
-msgstr ""
+msgstr "录制器在请求完成前已退出"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -42,18 +42,34 @@ msgid ""
 "Screenshots and recordings use the folder configured in Settings. With Window\n"
 "selected there, recording asks for an area. Control recording from the taskbar."
 msgstr ""
+"uflinux-screencapture - 截图和屏幕录制\n"
+"\n"
+"用法：\n"
+"  uflinux-screencapture [options]                显示捕获方式选择窗口\n"
+"  uflinux-screencapture --screenshot [options]   截取屏幕图像\n"
+"  uflinux-screencapture --record [options]       开始录制\n"
+"\n"
+"选项：\n"
+"  --target screen|window|area   窗口模式仅用于截图（默认值取自设置）\n"
+"  --delay SECONDS               捕获前的额外延时（最长 30 秒）\n"
+"  --stop                        停止正在进行的录制\n"
+"  --silent                      失败时不显示通知\n"
+"  -h, --help                    显示此帮助\n"
+"\n"
+"截图和录制文件保存在设置中指定的文件夹。若设置中选择了窗口模式，\n"
+"录制时将提示选择区域。可从任务栏控制录制。"
 
 msgid "--delay needs a value"
-msgstr ""
+msgstr "--delay 需要一个值"
 
 msgid "--target needs a value"
-msgstr ""
+msgstr "--target 需要一个值"
 
 msgid "--target needs --screenshot or --record"
-msgstr ""
+msgstr "--target 需要 --screenshot 或 --record"
 
 msgid "Start Recording"
-msgstr ""
+msgstr "开始录制"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Capture"
@@ -64,27 +80,27 @@ msgid "Screenshot"
 msgstr "截图"
 
 msgid "Record"
-msgstr ""
+msgstr "录制"
 
 msgid "Drag to select an area"
-msgstr ""
+msgstr "拖动以选择区域"
 
 msgid "Finding windows…"
-msgstr ""
+msgstr "正在查找窗口…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "取消"
 
 msgid "No windows available"
-msgstr ""
+msgstr "没有可用的窗口"
 
 msgid "Bad GetState reply"
-msgstr ""
+msgstr "获取状态回复无效"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen Capture"
 msgstr "屏幕捕获"
 
 msgid "Take a screenshot or record the screen"
-msgstr ""
+msgstr "截取屏幕截图或录制屏幕"

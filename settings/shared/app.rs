@@ -61,6 +61,10 @@ pub struct App {
 }
 const fn mark(s: &str) -> &str { s }
 
+#[cfg(all(test, uflinux_adwaita))]
+#[path = "../app/src/window_tests.rs"]
+mod window_tests;
+
 pub const PAGES: &[(&str, &str)] = &[
     ("network", mark("Network")),
     ("bluetooth", mark("Bluetooth")),
@@ -542,6 +546,27 @@ impl App {
         }
     }
     pub fn execute(self: &Rc<Self>, action: Action, button: Option<gtk::Widget>) {
+        self.execute_with_completion(action, button, |_, _| {});
+    }
+
+    /// Background reads never need an authorization agent or a global banner.
+    pub(crate) fn refresh_quick(&self, action: Action, done: impl FnOnce(Result<()>) + 'static) {
+        let local = self.local_action.borrow().clone();
+        glib::MainContext::default().spawn_local(async move {
+            let result = match local {
+                Some(execute) => execute(action).await,
+                None => bus::execute(&action).await,
+            };
+            done(result.map(|_| ()));
+        });
+    }
+
+    pub(crate) fn execute_with_completion(
+        self: &Rc<Self>,
+        action: Action,
+        button: Option<gtk::Widget>,
+        done: impl FnOnce(&Rc<Self>, bool) + 'static,
+    ) {
         if let Some(widget) = &button {
             widget.set_sensitive(false);
         }
@@ -583,6 +608,7 @@ impl App {
                 widget.set_sensitive(true);
             }
             if let Some(app) = weak.upgrade() {
+                let success = result.is_ok();
                 match result {
                     Err(error) => app.error(&error),
                     Ok(value) => {
@@ -596,6 +622,7 @@ impl App {
                         }
                     }
                 }
+                done(&app, success);
             }
         });
     }
@@ -794,7 +821,9 @@ impl App {
         }
         let monitor = crate::popup::select_monitor(&window, &output);
         let geometry = monitor.as_ref().map(|m| m.geometry());
-        let available_height = geometry.map(|g| (g.height() - 64).max(160)).unwrap_or(560);
+        let available_height = geometry
+            .map(|g| pages::panel_height(g.height(), panel == "power"))
+            .unwrap_or(536);
         let available_width = geometry.map(|g| (g.width() - 16).max(200)).unwrap_or(400);
         if let Some(monitor) = monitor {
             let target = window.downgrade();
@@ -822,12 +851,8 @@ impl App {
         content.append(&strip);
         self.banner.borrow_mut().push(banner);
         pages::quick(self, &content, panel);
-        let scroll = gtk::ScrolledWindow::builder()
-            .hscrollbar_policy(gtk::PolicyType::Never)
-            .max_content_height(available_height - 24)
-            .propagate_natural_height(true)
-            .child(&content)
-            .build();
+        let scroll = pages::quick_scroll(&content);
+        scroll.set_max_content_height(available_height);
         let card = gtk::Box::new(gtk::Orientation::Vertical, 0);
         card.add_css_class("uflinux-popup-card");
         card.set_halign(gtk::Align::End);

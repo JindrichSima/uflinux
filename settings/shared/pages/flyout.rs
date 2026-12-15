@@ -17,6 +17,26 @@ pub(super) fn group() -> gtk::Box {
     group
 }
 
+/// Compound rows contain independently operable buttons. The list supplies
+/// row boundaries, while focus and activation belong to those controls.
+pub(super) fn compound_list(parent: &gtk::Box) -> gtk::ListBox {
+    let list = gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .build();
+    list.add_css_class("quick-group");
+    parent.append(&list);
+    list
+}
+
+pub(super) fn compound_row(child: &gtk::Box) -> gtk::ListBoxRow {
+    gtk::ListBoxRow::builder()
+        .child(child)
+        .activatable(false)
+        .selectable(false)
+        .focusable(false)
+        .build()
+}
+
 pub(super) fn label(text: &str) -> gtk::Label {
     let label = gtk::Label::builder()
         .ellipsize(gtk::pango::EllipsizeMode::End)
@@ -103,6 +123,7 @@ pub(super) fn header(app: &Rc<App>, parent: &gtk::Box, panel: &str) -> gtk::Box 
 
 pub(super) fn switch(
     app: &Rc<App>,
+    surface: Surface,
     name: &str,
     read: impl Fn(&Snapshot) -> bool + 'static,
     action: impl Fn(bool) -> Action + 'static,
@@ -122,7 +143,7 @@ pub(super) fn switch(
         glib::Propagation::Proceed
     });
     let target = switch.downgrade();
-    app.bind_for(Surface::Quick, &switch, move |s| {
+    app.bind_for(surface, &switch, move |s| {
         if let Some(switch) = target.upgrade() {
             updating.set(true);
             switch.set_active(read(s));
@@ -149,31 +170,67 @@ pub(super) fn percent(scale: &gtk::Scale) {
     scale.add_css_class("quick-percent");
 }
 
-/// Let short lists shrink. Recompute the cap when a cached panel changes monitor.
-pub(super) fn scroll(child: &impl IsA<gtk::Widget>, cap: i32) -> gtk::ScrolledWindow {
-    bounded_scroll(child, cap, 300)
+/// Names distinguish devices that often share a long prefix. Let the row grow
+/// even for identifiers without spaces, leaving trailing actions their own space.
+pub(super) fn name_label(text: &str) -> gtk::Label {
+    gtk::Label::builder()
+        .label(text)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .hexpand(true)
+        .xalign(0.)
+        .build()
 }
 
-pub(super) fn bounded_scroll(
-    child: &impl IsA<gtk::Widget>,
-    cap: i32,
-    reserved: i32,
-) -> gtk::ScrolledWindow {
+/// Only the outer card has a height budget. Inner lists contribute their
+/// natural height but can shrink to the space left by headers and controls.
+pub(crate) fn scroll(child: &impl IsA<gtk::Widget>) -> gtk::ScrolledWindow {
     let scroll = gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
-        .max_content_height(cap)
         .propagate_natural_height(true)
         .child(child)
         .build();
-    scroll.connect_map(move |w| {
-        let height = w
-            .native()
-            .and_then(|n| n.surface())
-            .and_then(|s| s.display().monitor_at_surface(&s))
-            .map_or(cap, |m| (m.geometry().height() - reserved).clamp(96, cap));
-        w.set_max_content_height(height);
+    let target = child.as_ref().downgrade();
+    let owner = scroll.downgrade();
+    scroll.vadjustment().connect_changed(move |adj| {
+        let (Some(child), Some(owner)) = (target.upgrade(), owner.upgrade()) else {
+            return;
+        };
+        // Keep a gap even when GTK expands its overlay thumb on hover.
+        let gutter = if owner.is_overlay_scrolling() && adj.upper() > adj.page_size() {
+            owner
+                .vscrollbar()
+                .measure(gtk::Orientation::Horizontal, -1)
+                .1
+                .max(12)
+                + 4
+        } else {
+            0
+        };
+        if child.margin_end() != gutter {
+            child.set_margin_end(gutter);
+            // ListView updates the adjustment during allocation. Request a
+            // fresh allocation after GTK finishes the current pass.
+            let owner = owner.downgrade();
+            glib::idle_add_local_once(move || {
+                if let Some(scroll) = owner.upgrade() {
+                    scroll.queue_resize();
+                }
+            });
+        }
     });
     scroll
+}
+
+pub(crate) fn panel_height(height: i32, full: bool) -> i32 {
+    // Preserve the taskbar, the gap above it, top clearance and card padding.
+    let available = (height - crate::popup::PANEL_HEIGHT - 8 - 16).max(160);
+    let card = if full {
+        available
+    } else {
+        available.min((height * 3 / 4).max(416))
+    };
+    card - 24
 }
 
 pub(super) fn more(app: &Rc<App>, items: &[&gtk::Button]) -> gtk::MenuButton {
@@ -200,7 +257,7 @@ pub(super) fn more(app: &Rc<App>, items: &[&gtk::Button]) -> gtk::MenuButton {
     menu
 }
 
-pub(super) fn popover(app: &Rc<App>) -> gtk::Popover {
+fn popover(app: &Rc<App>) -> gtk::Popover {
     let popover = gtk::Popover::builder().has_arrow(false).build();
     let weak = Rc::downgrade(app);
     popover.connect_show(move |_| {

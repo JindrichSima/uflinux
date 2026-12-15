@@ -1319,6 +1319,8 @@ pub enum Action {
     BluetoothReply { id: u64, answer: Option<String> },
     BluetoothRename { device: String, alias: String },
     BluetoothRefresh { device: String },
+    /// A visible quick panel requests one read. Only details supply a path.
+    BluetoothPoll { device: Option<String> },
     BluetoothActivity { device: String },
     BluetoothUnlock { device: String, key: String, remember: bool },
     BluetoothPreferences { device: String, preferences: crate::DevicePreferences },

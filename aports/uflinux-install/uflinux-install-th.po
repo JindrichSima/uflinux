@@ -1,0 +1,298 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Usage:"
+msgstr "วิธีใช้:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: ขั้นตอนที่ล้มเหลวไม่ทิ้งร่องรอยไว้"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: ขั้นตอนที่ล้มเหลวหยุดลงหลังจาก:"
+
+msgid "Unsupported root filesystem"
+msgstr "ระบบไฟล์รากที่ไม่รองรับ"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"เคอร์เนลที่กำลังทำงานไม่สามารถติดตั้ง {requested}; เครื่องนี้จะติดตั้งเป็น "
+"{supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"เคอร์เนลที่กำลังทำงานไม่สามารถติดตั้ง {requested} "
+"และไม่มีระบบไฟล์รากที่โปรแกรมติดตั้งนี้เขียนไว้ให้ใช้งาน"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr "เคอร์เนลที่กำลังทำงานไม่รองรับระบบไฟล์เหล่านี้: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: เป้าหมายไม่มี var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log ไม่มีข้อผิดพลาดหรือคำเตือน"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: รายการบันทึกสุดท้ายของ apk:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} ต้องเป็นจุดติดตั้งที่ระบุชัดเจน"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "คาดหมายว่าจะมีจุดติดตั้งเพียงจุดเดียวที่ {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} ต้องติดตั้งเป็น {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} ต้องเขียนได้และมีระบบไฟล์ UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} ต้องรองรับด้วยอุปกรณ์บล็อก"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS บน GPT ต้องการพาร์ติชันบูตเฉพาะ BIOS หนึ่งพาร์ติชันที่มีขนาดอย่างน้อย 1"
+" MiB"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS บน MBR ต้องการอย่างน้อย 1 MiB ก่อนพาร์ติชันแรก"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot ต้องเป็นพาร์ติชันระบบ EFI ที่เชื่อมต่อโดยตรงและมีประเภทพาร์ติชัน EFI"
+
+msgid "Run this installer with doas from the live session"
+msgstr "เรียกใช้โปรแกรมติดตั้งนี้ด้วย doas จากเซสชันไลฟ์"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "เลือกชื่อผู้ใช้ทั่วไปที่ไม่ใช่ root, live หรือ greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "ชื่อโฮสต์ผิดรูปแบบ"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "ปฏิเสธการใช้ไดเรกทอรีของระบบ live เป็นรากของการติดตั้ง"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot ต้องเป็นระบบไฟล์แยกต่างหาก"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr "รากเป้าหมายต้องว่างเปล่า ยกเว้น boot และ lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "สถาปัตยกรรมที่ไม่รองรับ: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "โหมด BIOS มีให้ใช้เฉพาะสำหรับ x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI ไม่รองรับสำหรับ {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "พาร์ติชันระบบ EFI ต้องเป็น FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk จำเป็นสำหรับการติดตั้ง BIOS และ PowerPC"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"บูต ISO {arch} ผ่าน UEFI; การติดตั้ง U-Boot "
+"เฉพาะบอร์ดอยู่นอกขอบเขตของโปรแกรมติดตั้งนี้"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk ต้องระบุอุปกรณ์บล็อกทั้งตัว"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk ต้องระบุดิสก์ทั้งตัว ไม่ใช่พาร์ติชัน"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr "ปฏิเสธการเขียนบูตโหลดเดอร์ไปยังดิสก์ที่มีสื่อ live ที่ถูกเมาท์อยู่"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "ระบบไฟล์บูตไม่ได้อยู่บน --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC ต้องการพาร์ติชันบูต PReP ที่มีอยู่เดิม"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "ไม่สามารถตรวจสอบตารางพาร์ติชันของดิสก์บูต BIOS ได้"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot ต้องเป็น FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "ฮาร์ดแวร์ NVIDIA เปลี่ยนแปลงไปตั้งแต่การตรวจสอบ"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "ตัวแปร UEFI ไม่พร้อมใช้งาน; บูตโปรแกรมติดตั้งในโหมด UEFI"
+
+msgid "Unsupported software suite"
+msgstr "ชุดซอฟต์แวร์ที่ไม่รองรับ"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "คลังข้อมูลสื่อติดตั้งที่มีลายเซ็นไม่พร้อมใช้งาน"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "สื่อติดตั้งไม่มีคลังข้อมูลเคอร์เนล"
+
+msgid "Preparing storage"
+msgstr "กำลังเตรียมพื้นที่จัดเก็บ"
+
+msgid "Installing base system"
+msgstr "กำลังติดตั้งระบบพื้นฐาน"
+
+msgid "Installing NVIDIA drivers"
+msgstr "กำลังติดตั้งไดรเวอร์ NVIDIA"
+
+msgid "Installing software suites"
+msgstr "กำลังติดตั้งชุดซอฟต์แวร์"
+
+msgid "Configuring the system"
+msgstr "กำลังกำหนดค่าระบบ"
+
+msgid "Finishing installation"
+msgstr "กำลังดำเนินการติดตั้งให้เสร็จสิ้น"
+
+msgid "Could not install optional software"
+msgstr "ไม่สามารถติดตั้งซอฟต์แวร์เสริมได้"
+
+msgid "Retry? [y/N] "
+msgstr "ลองใหม่? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "ขาดเคอร์เนล NVIDIA"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "ขาด NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "โครงสร้างเมนูบูตไม่ถูกต้องตามคาด"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "ตรวจพบการปนเปื้อนของบัญชี Live; ห้ามบูตการติดตั้งนี้"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "ขาดโมดูลเคอร์เนลที่ติดตั้งแล้ว; ไม่สามารถสร้าง initramfs ได้"
+
+msgid "Skipped software"
+msgstr "ซอฟต์แวร์ที่ข้ามไป"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "ส่วนหลังของโปรแกรมติดตั้งต้องการเซสชัน live ของ UFLinux"
+
+msgid "Invalid installer target"
+msgstr "เป้าหมายของโปรแกรมติดตั้งไม่ถูกต้อง"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"ติดตั้งไปยังพาร์ติชันที่ติดตั้งไว้แล้วและจัดรูปแบบไว้แล้ว "
+"โดยไม่จัดรูปแบบใหม่"
+
+msgid "Options"
+msgstr "ตัวเลือก"
+
+msgid "Show this help message and exit."
+msgstr "แสดงข้อความช่วยเหลือนี้และออก"
+
+msgid "Mount point of the installation root."
+msgstr "จุดติดตั้งของระบบไฟล์ราก (root)"
+
+msgid "User name for the new account."
+msgstr "ชื่อผู้ใช้สำหรับบัญชีใหม่"
+
+msgid "Host name for the installed system."
+msgstr "ชื่อโฮสต์สำหรับระบบที่ติดตั้ง"
+
+msgid "Whole disk to use for the bootloader."
+msgstr "ดิสก์ทั้งหมดที่จะใช้สำหรับตัวบูตโหลดเดอร์"
+
+msgid "Select the boot mode."
+msgstr "เลือกโหมดการบูต"
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"ระบบไฟล์ราก (root); ระบบไฟล์ที่เคอร์เนลของเครื่องนี้สามารถติดตั้งได้ "
+"โดยให้ความสำคัญกับ XFS หากไม่ได้ระบุ"
+
+msgid "Print the installation plan and exit."
+msgstr "พิมพ์แผนการติดตั้งและออก"
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "ดาวน์โหลดชุดซอฟต์แวร์หลังจากติดตั้งจากสื่อ อาจระบุซ้ำได้"
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "ออฟไลน์ ติดตั้งไดรเวอร์ NVIDIA ในภายหลังในตั้งค่า"
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"ไฟล์ที่มีอยู่ในระบบไฟล์บูตเป้าหมายอาจถูกแทนที่\n"
+"พิมพ์ {confirmation} เพื่อติดตั้ง: "
+
+msgid "Installation cancelled"
+msgstr "ยกเลิกการติดตั้ง"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "รหัสผ่านสำหรับ {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "ใช้ตัวอักษรอย่างน้อยแปดตัว โดยไม่มีเครื่องหมายสองจุดหรือบรรทัดใหม่"
+
+msgid "Repeat password: "
+msgstr "ป้อนรหัสผ่านซ้ำ: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "รหัสผ่านไม่ตรงกัน"
+
+msgid "Another UFLinux installation is already running"
+msgstr "การติดตั้ง UFLinux อื่นกำลังดำเนินการอยู่"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr "ติดตั้งเสร็จสมบูรณ์ ถอดระบบไฟล์เป้าหมายออกก่อนรีสตาร์ท"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"การติดตั้งแบบ OEM จะเลื่อนการตั้งค่าส่วนบุคคลไปจนกว่าจะเปิดเครื่องครั้งแรก"
+
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"ให้เจ้าของเครื่องดำเนินการตั้งค่าให้เสร็จสมบูรณ์เมื่อเปิดเครื่องครั้งแรก"

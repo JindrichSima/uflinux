@@ -9,7 +9,20 @@ use std::{
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     #[cfg(uflinux_adwaita)]
-    let status = summary(parent, "network-workgroup-symbolic", "Connections");
+    let (_, status) = summary(
+        app,
+        parent,
+        "Connections",
+        "network-workgroup-symbolic",
+        |s| {
+            s.network.available
+                && !s.network.offline
+                && s.network
+                    .services
+                    .iter()
+                    .any(|service| connected(&service.state))
+        },
+    );
     #[cfg(not(uflinux_adwaita))]
     let status = {
         let status = description("");
@@ -61,8 +74,8 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
     let empty_state = compact.then(|| {
         let slot = flyout::header(app, parent, "network");
         slot.append(&gtk::Label::new(Some(&tr("Wi-Fi"))));
-        let radio = flyout::switch(app, &tr("Wi-Fi"), wifi_enabled, |enabled| Action::Wifi {
-            enabled,
+        let radio = flyout::switch(app, surface, &tr("Wi-Fi"), wifi_enabled, |enabled| {
+            Action::Wifi { enabled }
         });
         slot.append(&radio);
         slot.set_visible(false);
@@ -151,6 +164,61 @@ fn wifi_enabled(s: &Snapshot) -> bool {
         .any(|t| t.kind == "wifi" && t.powered)
 }
 
+// GTK maps this button only when the panel, Wi-Fi tab and ready toolbar
+// are all visible. A pending scan survives a quick tab switch or reopen.
+fn quick_scan(app: &Rc<App>) -> gtk::Button {
+    let refresh = flyout::icon_button("view-refresh-symbolic", &tr("Refresh"));
+    refresh.add_css_class("wifi-refresh");
+    let spinner = gtk::Spinner::builder()
+        .halign(gtk::Align::Center)
+        .valign(gtk::Align::Center)
+        .width_request(16)
+        .height_request(16)
+        .build();
+    let weak = Rc::downgrade(app);
+    let start = Rc::new(move |button: &gtk::Button, manual: bool| {
+        let Some(app) = weak.upgrade() else { return };
+        if !button.is_mapped() || !button.is_sensitive() || !wifi_ready(&app.state.borrow()) {
+            return;
+        }
+        button.set_sensitive(false);
+        button.update_state(&[gtk::accessible::State::Busy(true)]);
+        button.set_child(Some(&spinner));
+        spinner.start();
+        let button = button.downgrade();
+        let spinner = spinner.clone();
+        let weak = Rc::downgrade(&app);
+        app.refresh_quick(Action::Scan {}, move |result| {
+            spinner.stop();
+            if let Some(button) = button.upgrade() {
+                button.set_icon_name("view-refresh-symbolic");
+                button.update_state(&[gtk::accessible::State::Busy(false)]);
+                button.set_sensitive(true);
+                if manual
+                    && button.is_mapped()
+                    && let Err(error) = result
+                    && let Some(app) = weak.upgrade()
+                {
+                    app.error(&error);
+                }
+            }
+        });
+    });
+    let auto = start.clone();
+    refresh.connect_map(move |button| auto(button, false));
+    refresh.connect_clicked(move |button| start(button, true));
+    refresh
+}
+
+fn wifi_ready(s: &Snapshot) -> bool {
+    s.network.available
+        && !s.network.offline
+        && s.network.authentication.is_none()
+        && wifi_enabled(s)
+        && !s.network.wifi_hardware_blocked
+        && !s.network.wifi_software_blocked
+}
+
 fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
     let tab = column();
     let warning = description("");
@@ -171,7 +239,6 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
             label.set_visible(!text.is_empty());
         }
     });
-    let scan = button(app, "Scan", || Action::Scan {});
     let hidden = gtk::Button::with_label(&crate::widgets::tr("Join hidden network…"));
     let weak = Rc::downgrade(app);
     hidden.connect_clicked(move |_| {
@@ -191,7 +258,7 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
         let heading = flyout::label(&tr("Available networks"));
         heading.add_css_class("quick-caption");
         toolbar.append(&heading);
-        toolbar.append(&scan);
+        toolbar.append(&quick_scan(app));
         toolbar.append(&flyout::more(app, &[&hidden, &enterprise]));
         tab.append(&toolbar);
         let networks = column();
@@ -200,9 +267,7 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
         let target = networks.downgrade();
         app.bind_for(surface, &networks, move |s| {
             if let Some(networks) = target.upgrade() {
-                let ready = wifi_enabled(s)
-                    && !s.network.wifi_hardware_blocked
-                    && !s.network.wifi_software_blocked;
+                let ready = wifi_ready(s);
                 networks.set_visible(ready);
                 toolbar.set_visible(ready);
             }
@@ -215,7 +280,7 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
         let buttons = actions();
         #[cfg(not(uflinux_adwaita))]
         let buttons = flyout::line();
-        buttons.append(&scan);
+        buttons.append(&button(app, "Scan", || Action::Scan {}));
         buttons.append(&hidden);
         buttons.append(&enterprise);
         tab.append(&buttons);
@@ -233,6 +298,24 @@ fn ethernet_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
     }
     list(app, &tab, surface, compact, "ethernet");
     tab
+}
+
+fn connected(state: &str) -> bool {
+    matches!(state, "ready" | "online")
+}
+
+// Measure both translated actions so a state change cannot rewrap the name.
+fn connection_button(button: &gtk::Button, active: bool) {
+    let labels = gtk::Stack::new();
+    let connect = gtk::Label::new(Some(&tr("Connect")));
+    let disconnect = gtk::Label::new(Some(&tr("Disconnect")));
+    labels.add_child(&connect);
+    labels.add_child(&disconnect);
+    let current = if active { &disconnect } else { &connect };
+    labels.set_visible_child(current);
+    button.update_property(&[gtk::accessible::Property::Label(&current.text())]);
+    button.set_child(Some(&labels));
+    button.set_valign(gtk::Align::Center);
 }
 
 fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
@@ -257,14 +340,15 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
     });
     tab.append(&import);
     let tunnels = column();
-    if matches!(surface, Surface::Quick) {
-        tunnels.add_css_class("quick-group");
+    let native = matches!(surface, Surface::Quick).then(|| flyout::compound_list(&tunnels));
+    if native.is_some() {
         tunnels.set_spacing(0);
-        tab.append(&flyout::scroll(&tunnels, 280));
+        tab.append(&flyout::scroll(&tunnels));
     } else {
         tab.append(&tunnels);
     }
     let signature = RefCell::new(None);
+    let cached = RefCell::new(BTreeMap::new());
     let target = tunnels.downgrade();
     let weak = Rc::downgrade(app);
     app.bind_for(surface, &tunnels, move |s| {
@@ -287,32 +371,58 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
         let Some(tunnels) = target.upgrade() else {
             return;
         };
-        signature.replace(Some(now));
-        clear(&tunnels);
-        if listed.is_empty() {
+        let mut cache = cached.borrow_mut();
+        if let Some(list) = &native {
+            cache.retain(|key, row: &mut gtk::ListBoxRow| {
+                let keep = now.contains(key);
+                if !keep {
+                    list.remove(row);
+                }
+                keep
+            });
+        } else {
+            clear(&tunnels);
+        }
+        if listed.is_empty() && native.is_none() {
+            signature.replace(Some(now));
             tunnels.append(&empty(
                 "No VPN connections yet. Import a WireGuard client configuration to add one.",
             ));
             return;
         }
-        for tunnel in listed {
+        for (index, (tunnel, key)) in listed.into_iter().zip(&now).enumerate() {
+            if let Some(list) = &native
+                && let Some(row) = cache.get(key)
+            {
+                if row.index() != index as i32 {
+                    list.remove(row);
+                    list.insert(row, index as i32);
+                }
+                continue;
+            }
             let line = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             line.add_css_class("settings-row");
-            if matches!(surface, Surface::Full) {
+            let header = if matches!(surface, Surface::Full) {
                 line.add_css_class("card");
                 line.set_orientation(gtk::Orientation::Vertical);
+                let header = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+                line.append(&header);
+                header
             } else {
-                line.append(&gtk::Image::from_icon_name("network-vpn-symbolic"));
-            }
+                line.clone()
+            };
+            header.append(&device_icon(
+                "network-vpn-symbolic",
+                connected(&tunnel.state),
+            ));
             let text = column();
             text.set_spacing(3);
             text.set_hexpand(true);
-            let name = gtk::Label::new(Some(&tunnel.name));
+            let name = flyout::name_label(&tunnel.name);
             if tunnel.name.is_empty() {
                 name.set_text(&tr("VPN connection"));
             }
             name.set_xalign(0.);
-            name.set_ellipsize(gtk::pango::EllipsizeMode::End);
             name.add_css_class(if matches!(surface, Surface::Quick) {
                 "network-name"
             } else {
@@ -320,7 +430,6 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
             });
             text.append(&name);
             if matches!(surface, Surface::Quick) {
-                name.set_tooltip_text(Some(&name.label()));
                 let status = match tunnel.state.as_str() {
                     "ready" | "online" => tr("Connected"),
                     "configuration" => tr("Connecting…"),
@@ -344,7 +453,7 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
                     }
                 )));
             }
-            line.append(&text);
+            header.append(&text);
             let controls = if matches!(surface, Surface::Full) {
                 let controls = gtk::Box::new(gtk::Orientation::Horizontal, 8);
                 line.append(&controls);
@@ -355,7 +464,7 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
             let active = ["ready", "online", "configuration"].contains(&tunnel.state.as_str());
             let path = tunnel.path.clone();
             let p = path.clone();
-            controls.append(&button(
+            let connect = button(
                 &app,
                 if active { "Disconnect" } else { "Connect" },
                 move || {
@@ -369,17 +478,28 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
                         }
                     }
                 },
-            ));
+            );
+            connection_button(&connect, active);
+            controls.append(&connect);
             let remove = button(&app, "Remove", move || Action::VpnRemove {
                 tunnel: p.clone(),
             });
             if matches!(surface, Surface::Quick) {
-                controls.append(&flyout::more(&app, &[&remove]));
+                let menu = flyout::more(&app, &[&remove]);
+                menu.set_valign(gtk::Align::Center);
+                controls.append(&menu);
             } else {
                 controls.append(&remove);
             }
-            tunnels.append(&line);
+            if let Some(list) = &native {
+                let row = flyout::compound_row(&line);
+                list.insert(&row, index as i32);
+                cache.insert(key.clone(), row);
+            } else {
+                tunnels.append(&line);
+            }
         }
+        signature.replace(Some(now));
     });
     tab
 }
@@ -587,7 +707,7 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         };
         let container = item.child().and_downcast::<gtk::Box>().unwrap();
         clear(&container);
-        let line = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        let line = gtk::Box::new(gtk::Orientation::Horizontal, if compact { 8 } else { 12 });
         line.add_css_class("settings-row");
         let text = column();
         text.set_spacing(3);
@@ -601,21 +721,13 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         } else {
             "network-wired-symbolic"
         };
-        let icon = gtk::Image::from_icon_name(symbol);
-        if compact {
-            icon.add_css_class("quick-symbol");
-            if matches!(service.state.as_str(), "ready" | "online") {
-                icon.add_css_class("quick-connected");
-            }
-        }
-        line.append(&icon);
+        line.append(&device_icon(symbol, connected(&service.state)));
         text.set_hexpand(true);
-        let name = gtk::Label::new(Some(&service.name));
+        let name = flyout::name_label(&service.name);
         if service.name.is_empty() {
             name.set_text(&tr("Unnamed / hidden network"));
         }
         name.set_xalign(0.);
-        name.set_ellipsize(gtk::pango::EllipsizeMode::End);
         name.add_css_class(if compact { "network-name" } else { "heading" });
         text.append(&name);
         let status = {
@@ -637,7 +749,6 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
             parts.join(" · ")
         };
         if compact {
-            name.set_tooltip_text(Some(&name.label()));
             let subtitle = flyout::label(&status);
             subtitle.add_css_class("description");
             text.append(&subtitle);
@@ -648,7 +759,7 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         let active =
             ["ready", "online", "association", "configuration"].contains(&service.state.as_str());
         let path = service.path.clone();
-        line.append(&button(
+        let connect = button(
             &app,
             if active { "Disconnect" } else { "Connect" },
             move || {
@@ -662,10 +773,13 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
                     }
                 }
             },
-        ));
+        );
+        connection_button(&connect, active);
+        line.append(&connect);
         if !compact {
             let details = gtk::Button::from_icon_name("emblem-system-symbolic");
             details.add_css_class("flat");
+            details.set_valign(gtk::Align::Center);
             details.set_tooltip_text(Some(&crate::widgets::tr("Connection settings")));
             let weak = Rc::downgrade(&app);
             details.connect_clicked(move |_| {
@@ -681,7 +795,7 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
     list.set_single_click_activate(false);
     let scroll = if compact {
         list.add_css_class("quick-group");
-        flyout::scroll(&list, 280)
+        flyout::scroll(&list)
     } else {
         let scroll = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)

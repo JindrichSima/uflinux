@@ -12,6 +12,12 @@ from the list and the selected device’s settings from its detail view.
 The list grows as devices appear and scrolls when space runs out. The button
 at the end of each row pairs, connects or disconnects. **Add Device** starts
 a 30-second scan.
+
+While the Bluetooth radio is on, the taskbar panel reads the device list,
+connection state and battery levels when opened and every two seconds until
+closed. Opening device details includes that device’s supported controls
+in the refresh. These checks leave nearby device discovery and personal
+activity readings under your control.
 Check any pairing code on both devices and confirm. Nearby devices disappear
 after the scan unless paired or connected. Only Settings can **Show unnamed
 devices**. A Bluetooth address used as the name counts as unnamed.
@@ -245,7 +251,9 @@ before exposing writable controls.
 
 The [runner](../settings/daemon/src/bluetooth/modules.rs) invokes the helper
 without arguments. Read one UTF-8 JSON object from standard input until EOF.
-The initial probe and manual refresh look like this.
+The initial probe, manual refresh and visible device detail refresh use
+the same request. A user operation can cancel a periodic probe. The helper
+must leave the device unchanged on a probe.
 
 ```json
 {"v":1,"op":"probe","profile":"example-pro","address":"11:22:33:44:55:66","source":"00:11:22:33:44:55","device":"/org/bluez/hci0/dev_11_22_33_44_55_66"}

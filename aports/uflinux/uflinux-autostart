@@ -32,8 +32,4 @@ if [ -f "$XDG_RUNTIME_DIR/uflinux-pila-notify" ]; then
     (notify-send "Desktop settings migration" "Some settings need attention. See $report" &&
         rm -f "$XDG_RUNTIME_DIR/uflinux-pila-notify") &
 fi
-if [ "${UFLINUX_RDS_SESSION:-0}" != 1 ] && [ -f /run/uflinux-live ] && [ ! -e "$XDG_RUNTIME_DIR/uflinux-installer-started" ]; then
-	touch "$XDG_RUNTIME_DIR/uflinux-installer-started"
-	uflinux-installer &
-fi
 wait

@@ -68,11 +68,18 @@ Printing and scanning (CUPS, SANE and GNOME Document Scanner) ship installed but
 disabled: the Printing page's single switch starts the services, grants the
 account printer and scanner device access and reveals the scanner app, and
 nothing runs until it is turned on.
-All live ISOs and board/VM disk images provide **user / user**, with
-password-authenticated `sudo` and `doas` access and the UFLinux graphical session.
-The live ISO also retains **live / live**, with passwordless local `doas`; root is locked
-and SSH is disabled. Installation creates a new password-protected user and does
-not copy the live account or its autologin settings.
+Boot **Standard** on a live ISO to open the [installer](docs/installing.md)
+directly. Choose **Install UFlinux** to install without starting the desktop, or
+**Try UFlinux** to open Pila and explore the system. The application menu
+lets you reopen the installer in a window while your other apps stay open.
+
+Live ISOs provide **live / live** with passwordless local `doas` and **user / user**
+with password-authenticated `sudo` and `doas`. Root is locked and SSH is disabled.
+Preinstalled PC, board and VM images open [UFlinux Setup](docs/first-boot.md) on first boot.
+Create your own administrator account on the display or a local or serial console.
+Choose **OEM installation** on the ISO to prepare a computer for someone else
+with the same first-boot experience. Ordinary installations create the account
+during installation.
 
 The graphical and text wizards can **erase and repartition a whole disk** or use
 prepared partitions. The mounted-target CLI requires existing filesystems.

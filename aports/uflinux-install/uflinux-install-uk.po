@@ -1,0 +1,317 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+
+msgid "Usage:"
+msgstr "Використання:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: невдала дія не залишила слідів"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: невдала дія зупинилася після:"
+
+msgid "Unsupported root filesystem"
+msgstr "Непідтримувана коренева файловая система"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"Поточне ядро не може монтувати {requested}; на цьому комп’ютері "
+"встановлюється як {supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"Поточне ядро не може монтувати {requested}, і немає доступної кореневої "
+"файлової системи, яку може записати цей інсталятор"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr "Поточне ядро не підтримує жодної з цих файлових систем: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: на цільовому носії відсутній файл var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: у файлі var/log/apk.log немає помилок чи попереджень"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: останні записи журналу apk:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} має бути явно вказаною точкою монтування"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Очікувалося рівно одне монтування у {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} має бути змонтовано як {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} має бути доступним для запису та мати UUID файлової системи"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} має базуватися на блочному пристрої"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS на GPT вимагає одну спеціалізовану розділ завантаження BIOS розміром "
+"щонайменше 1 МБ"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS на MBR вимагає щонайменше 1 МБ перед першим розділом"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot має бути безпосередньо підключеним системним розділом EFI з типом "
+"розділу EFI"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Запустіть цей інсталятор через doas із сесії live"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Оберіть звичайне ім’я користувача, відмінне від root, live або greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Неправильна назва вузла"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "Відмова використовувати каталог live-системи як корінь встановлення"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot має бути окремою файловою системою"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr "Корінь цільової системи має бути порожнім, крім boot та lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Непідтримувана архітектура: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "Режим BIOS доступний лише для x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI не підтримується для {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "Системний розділ EFI має бути FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk є обов’язковим для встановлень BIOS та PowerPC"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Завантажте ISO {arch} через UEFI; встановлення U-Boot, специфічне для плати,"
+" виходить за межі цього інсталятора"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk має ідентифікувати цілий блочний пристрій"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk має ідентифікувати цілий диск, а не розділ"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Відмова записувати завантажувач на диск, що містить змонтовані live-медіа"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Файлова система завантаження не знаходиться на --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC вимагає наявного розділу завантаження PReP"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "Не вдалося перевірити таблицю розділів диска завантаження BIOS"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot має бути FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "Апаратне забезпечення NVIDIA змінилося з моменту перевірки"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "Змінні UEFI недоступні; запустіть інсталятор у режимі UEFI"
+
+msgid "Unsupported software suite"
+msgstr "Непідтримуваний набір програмного забезпечення"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Репозиторій підписаних носіїв встановлення недоступний"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "У носії встановлення відсутній репозиторій ядра"
+
+msgid "Preparing storage"
+msgstr "Підготовка сховища"
+
+msgid "Installing base system"
+msgstr "Встановлення базової системи"
+
+msgid "Installing NVIDIA drivers"
+msgstr "Встановлення драйверів NVIDIA"
+
+msgid "Installing software suites"
+msgstr "Встановлення наборів програмного забезпечення"
+
+msgid "Configuring the system"
+msgstr "Налаштування системи"
+
+msgid "Finishing installation"
+msgstr "Завершення встановлення"
+
+msgid "Could not install optional software"
+msgstr "Не вдалося встановити додаткове програмне забезпечення"
+
+msgid "Retry? [y/N] "
+msgstr "Повторити? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Відсутнє ядро NVIDIA"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Відсутній initramfs NVIDIA"
+
+msgid "Unexpected boot menu layout"
+msgstr "Неочікувана структура меню завантаження"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr ""
+"У встановленій системі виявлено обліковий запис сеансу Live. Не завантажуйте"
+" цю систему."
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Відсутні встановлені модулі ядра; неможливо створити initramfs"
+
+msgid "Skipped software"
+msgstr "Пропущене програмне забезпечення"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Бекенд інсталятора вимагає Live-сесії UFLinux"
+
+msgid "Invalid installer target"
+msgstr "Недійсна ціль інсталятора"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Встановити на підключені, попередньо відформатовані розділи без їх "
+"форматування."
+
+msgid "Options"
+msgstr "Параметри"
+
+msgid "Show this help message and exit."
+msgstr "Показати це повідомлення довідки та вийти."
+
+msgid "Mount point of the installation root."
+msgstr "Точка монтування кореневої файлової системи встановлення."
+
+msgid "User name for the new account."
+msgstr "Ім'я користувача для нового облікового запису."
+
+msgid "Host name for the installed system."
+msgstr "Назва вузла для встановленої системи."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Цілий диск для використання завантажувачем."
+
+msgid "Select the boot mode."
+msgstr "Виберіть режим завантаження."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Коренева файлова система; та, яку може монтувати ядро цього комп'ютера, за "
+"замовчуванням XFS, якщо не вказано"
+
+msgid "Print the installation plan and exit."
+msgstr "Вивести план встановлення та вийти."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Завантажити набір програмного забезпечення після встановлення з носія. Можна"
+" вказати кілька разів."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Офлайн. Встановіть драйвер NVIDIA пізніше в Налаштуваннях."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Існуючі файли в цільовій файловій системі завантаження можуть бути замінені.\n"
+"Введіть {confirmation}, щоб встановити: "
+
+msgid "Installation cancelled"
+msgstr "Встановлення скасовано"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "Пароль для {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr ""
+"Використовуйте щонайменше вісім символів, без двокрапок або нових рядків"
+
+msgid "Repeat password: "
+msgstr "Повторіть пароль: "
+
+msgid "Passwords do not match"
+msgstr "Паролі не збігаються"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Інше встановлення UFLinux вже виконується"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Встановлення завершено. Відмонтуйте цільові файлові системи перед "
+"перезавантаженням."
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Встановлення OEM відкладає налаштування особистих параметрів до першого "
+"завантаження"
+
+msgid "Setup is not pending"
+msgstr "Налаштування не очікує"
+
+msgid "Resume setup with the original user name"
+msgstr "Продовжити налаштування з початковим іменем користувача"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Виберіть ім'я користувача, яке ще не використовується"
+
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Дозволити власнику завершити налаштування під час першого завантаження."

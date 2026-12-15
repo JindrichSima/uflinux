@@ -1,0 +1,325 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Galician\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Usage:"
+msgstr "Uso:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: o paso que fallou non deixou rastro"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: o paso que fallou detívose despois de:"
+
+msgid "Unsupported root filesystem"
+msgstr "Sistema de ficheiros raíz non admitido"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"O núcleo en execución non pode montar o sistema de ficheiros {requested}. "
+"Neste equipo pódese instalar con: {supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"O núcleo en execución non pode montar {requested} e non hai ningún sistema "
+"de ficheiros raíz dispoñible no que poida escribir o instalador"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"O núcleo en execución non admite ningún destes sistemas de ficheiros: "
+"{filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: falta var/log/apk.log no destino da instalación"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log non contén erros nin avisos"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: últimos rexistros do log de apk:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} debe ser un punto de montaxe explícito"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Agardábase exactamente un sistema de ficheiros montado en {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} debe montarse como {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr ""
+"Debe ser posible escribir en {path} e o seu sistema de ficheiros debe ter un"
+" UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} debe estar nun dispositivo de bloques"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"O arranque por BIOS desde un disco GPT require unha partición de arranque de"
+" BIOS dedicada de polo menos 1 MiB"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr ""
+"O arranque por BIOS desde un disco MBR require polo menos 1 MiB de espazo "
+"libre antes da primeira partición"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot debe ser unha partición de sistema EFI conectada directamente co tipo "
+"de partición EFI"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Execute este instalador con doas desde a sesión en vivo"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Elixa un nome de usuario normal distinto de root, live ou greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "O nome do host non é válido"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr ""
+"Non se permite usar un directorio do sistema en vivo como directorio raíz da"
+" instalación"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot debe ser un sistema de ficheiros separado"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"O directorio raíz de destino debe estar baleiro, agás os directorios boot e "
+"lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Arquitectura non admitida: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "O modo BIOS só está dispoñible para x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI non está admitido para {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "A partición de sistema EFI debe ser FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk é necesario para instalacións de BIOS e PowerPC"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Arranque a imaxe ISO {arch} por UEFI. Este instalador non instala versións "
+"de U-Boot específicas da placa"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk debe identificar un dispositivo de bloques completo"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk debe identificar un disco enteiro, non unha partición"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Non se escribirá o cargador de arranque nun disco que conteña un medio en "
+"vivo montado"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr ""
+"O sistema de ficheiros de arranque non está no disco indicado con --boot-"
+"disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC require unha partición de arranque PReP existente"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr ""
+"Non se pode inspeccionar a táboa de particións do disco de arranque BIOS"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "No modo BIOS, o sistema de ficheiros de /boot debe ser FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "O hardware NVIDIA cambiou desde a revisión"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr ""
+"As variables UEFI non están dispoñibles; inicie o instalador en modo UEFI"
+
+msgid "Unsupported software suite"
+msgstr "Conxunto de software non admitido"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "O repositorio asinado do medio de instalación non está dispoñible"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Falta o repositorio do núcleo no medio de instalación"
+
+msgid "Preparing storage"
+msgstr "Preparando o almacenamento"
+
+msgid "Installing base system"
+msgstr "Instalando o sistema base"
+
+msgid "Installing NVIDIA drivers"
+msgstr "Instalando os controladores de NVIDIA"
+
+msgid "Installing software suites"
+msgstr "Instalando os conxuntos de software"
+
+msgid "Configuring the system"
+msgstr "Configurando o sistema"
+
+msgid "Finishing installation"
+msgstr "Rematando a instalación"
+
+msgid "Could not install optional software"
+msgstr "Non se puido instalar o software opcional"
+
+msgid "Retry? [y/N] "
+msgstr "Reintentar? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Falta o núcleo NVIDIA"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Falta NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "Disposición inesperada do menú de arranque"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr ""
+"Atopáronse datos da conta da sesión en vivo no sistema instalado. Non "
+"arranque este sistema"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Faltan os módulos do núcleo instalado. Non se pode xerar initramfs"
+
+msgid "Skipped software"
+msgstr "Software omitido"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "O backend do instalador require a sesión en vivo UFLinux"
+
+msgid "Invalid installer target"
+msgstr "Destino de instalación non válido"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Instale nas particións xa montadas e formatadas sen volver formatar ningunha"
+" delas."
+
+msgid "Options"
+msgstr "Opcións"
+
+msgid "Show this help message and exit."
+msgstr "Amosar esta mensaxe de axuda e saír."
+
+msgid "Mount point of the installation root."
+msgstr "Punto de montaxe da raíz da instalación."
+
+msgid "User name for the new account."
+msgstr "Nome de usuario para a nova conta."
+
+msgid "Host name for the installed system."
+msgstr "Nome do equipo para o sistema instalado."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Disco enteiro no que se escribirá o cargador de arranque."
+
+msgid "Select the boot mode."
+msgstr "Seleccionar o modo de arranque."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
+" not given"
+msgstr ""
+"Sistema de ficheiros raíz. Se non se indica, escóllese un sistema de "
+"ficheiros que o núcleo deste equipo poida montar e dáse preferencia a XFS"
+
+msgid "Print the installation plan and exit."
+msgstr "Imprimir o plan de instalación e saír."
+
+msgid ""
+"Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Descargue un conxunto de software tras a instalación desde o medio. Pode "
+"repetir esta opción."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr ""
+"Sen conexión. Instale o controlador de NVIDIA máis tarde na Configuración."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Os ficheiros existentes no sistema de ficheiros de arranque de destino poden ser substituídos.\n"
+"Escriba {confirmation} para instalar: "
+
+msgid "Installation cancelled"
+msgstr "Instalación cancelada"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "Contrasinal para {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "Usar polo menos oito caracteres, sen dous puntos nin saltos de liña"
+
+msgid "Repeat password: "
+msgstr "Repetir contrasinal: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "Os contrasinais non coinciden"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Xa hai outra instalación de UFLinux en curso"
+
+msgid ""
+"Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Instalación completada. Desmonte os sistemas de ficheiros do destino antes "
+"de reiniciar."
+
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"A instalación OEM adía a configuración persoal ata o primeiro arranque"
+
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Deixe que a persoa propietaria remate a configuración no primeiro arranque."

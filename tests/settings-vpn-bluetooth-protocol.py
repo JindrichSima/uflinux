@@ -48,6 +48,8 @@ call({'action': 'bluetooth-power', 'enabled': False})
 wait(lambda s: not s['bluetooth']['powered'], 'Bluetooth did not power off')
 call({'action': 'bluetooth-power', 'enabled': True})
 wait(lambda s: s['bluetooth']['powered'], 'Bluetooth did not power on')
+call({'action': 'bluetooth-poll'})
+assert not state()['bluetooth']['discovering']
 call({'action': 'bluetooth-scan'})
 wait(lambda s: s['bluetooth']['discovering'], 'Bluetooth scan did not start')
 with concurrent.futures.ThreadPoolExecutor() as pool:
@@ -74,6 +76,9 @@ if os.environ.get("UFLINUX_TEST_WATCH") == "1":
     assert any(c['id'] == 'alerts' for c in watch['controls'])
     assert any(c['id'] == 'activity' for c in watch['controls'])
     assert all(c['id'] not in ('steps', 'pulse') for c in watch['controls'])
+    call({'action': 'bluetooth-poll', 'device': device})
+    assert not device_view(state())['busy']
+    # A user request takes priority even when a background read is pending.
     assert call({'action': 'bluetooth-activity', 'device': device}) == {'steps': 4660, 'pulse': 73, 'history': {}}
     prefs = {'favorite': True, 'threshold': 25, 'quick': [], 'step_history': True}
     call({'action': 'bluetooth-preferences', 'device': device, 'preferences': prefs})

@@ -40,8 +40,29 @@ stop_splash() {
 	rm -f "$state/started" "$state/pid" "$state/process"
 	printf '%s\n' stopped > "$state/completed"
 }
+# show-splash acknowledges a request even when Plymouth selected text.
+# After udev settles, check the actual device still held by the early daemon.
+renderer_alive() {
+	identity=$(cat "$state/process" 2>/dev/null) || return 1
+	pid=${identity%% *}
+	[ "$(process_identity "$pid" 2>/dev/null)" = "$identity" ] || return 1
+	timeout 1 plymouth --ping >/dev/null 2>&1 || return 1
+	for fd in /proc/"$pid"/fd/*; do
+		device=$(readlink "$fd") || continue
+		case "$device" in
+			/dev/dri/card[0-9]*|/dev/fb[0-9]*)
+				[ -c "$device" ] || continue
+				[ "$(stat -Lc '%t:%T' "$fd")" = "$(stat -Lc '%t:%T' "$device")" ] || continue
+				# A native driver can replace simpledrm at the same minor.
+				binding=$(readlink -f "/sys/class/drm/${device##*/}/device/driver" || :)
+				printf '%s %s\n' "$device" "$binding" > "$state/renderer"
+				return 0 ;;
+		esac
+	done
+	return 1
+}
 case "${1:-}" in
-	start)
+	start|settled)
 		case " $(cat /proc/cmdline) " in
 			*" splash=no "*|*" nosplash "*|*" plymouth.enable=0 "*) exit 0 ;;
 		esac
@@ -51,21 +72,50 @@ case "${1:-}" in
 			[ ! -c "$device" ] || graphics=yes
 		done
 		[ "$graphics" = yes ] || exit 0
-		[ ! -e "$state/started" ] || exit 0
 		umask 077
 		mkdir -p "$state" || exit 0
+		if [ -e "$state/started" ]; then
+			if [ "$1" != settled ]; then
+				# Direct rendering cannot track a DRM device replaced by udev.
+				[ ! -f "$state/renderer" ] || renderer_alive || stop_splash
+				[ ! -e "$state/started" ] || exit 0
+			else
+				early=$(cat "$state/renderer" 2>/dev/null || :)
+				if renderer_alive && [ "$early" = "$(cat "$state/renderer")" ]; then
+					exit 0
+				fi
+				echo 'Reacquiring graphics after device discovery' >> "$state/daemon.log"
+				stop_splash
+				[ ! -e "$state/started" ] || exit 0
+			fi
+		fi
+		rm -f "$state/renderer"
+		echo "$1: available graphics devices" >> "$state/daemon.log"
+		ls /dev/dri/card* /dev/fb[0-9] >> "$state/daemon.log" 2>/dev/null || :
 		# Serial boot logs remain available; Plymouth owns only the local VT.
 		rm -f "$state/completed" "$state/shown"
 		touch "$state/started" || exit 0
 		# Alpine uses mdev in the initramfs. Waiting for udev initialization
 		# there silently selects a text renderer even with a working DRM card.
+		phase=$1
+		alias_target=
 		set --
-		if [ -f "$state/initramfs-ready" ] && [ ! -d /run/udev/data ]; then
+		if [ "$phase" != settled ] && [ -f "$state/initramfs-ready" ] && [ ! -d /run/udev/data ]; then
+			# With no udev, Plymouth opens card0 by name. After native KMS
+			# replaces simpledrm the only card may be card1. Expose that
+			# card just during daemon initialization, before coldplug.
+			if [ ! -e /dev/dri/card0 ]; then
+				for card in /dev/dri/card[0-9]*; do
+					[ -c "$card" ] || continue
+					ln -s "$card" /dev/dri/card0 2>/dev/null && alias_target=$card
+					break
+				done
+			fi
 			set -- "--kernel-command-line=$(cat /proc/cmdline) plymouth.ignore-udev plymouth.use-legacy-input"
 		fi
 		timeout 4 plymouthd "$@" --mode=boot --tty=/dev/tty1 --no-boot-log \
 			--ignore-serial-consoles --graphical-boot --pid-file="$state/pid" \
-			>"$state/daemon.log" 2>&1
+			>>"$state/daemon.log" 2>&1
 		status=$?
 		if IFS= read -r pid 2>/dev/null < "$state/pid"; then
 			process_identity "$pid" 2>/dev/null > "$state/process" || :
@@ -75,6 +125,20 @@ case "${1:-}" in
 			logger -t uflinux-bootsplash 'Splash unavailable; continuing normal boot (see /run/uflinux-splash/daemon.log)'
 		else
 			touch "$state/shown"
+			# The daemon forks before opening its renderer. Keep the temporary
+			# alias until it has opened the real card, bounded on failure.
+			for attempt in 1 2 3 4 5; do
+				renderer_alive && break
+				sleep 0.1
+			done
+			if [ -s "$state/renderer" ]; then
+				cat "$state/renderer" >> "$state/daemon.log"
+			else
+				echo 'Renderer pending or unavailable' >> "$state/daemon.log"
+			fi
+		fi
+		if [ -n "$alias_target" ] && [ "$(readlink /dev/dri/card0)" = "$alias_target" ]; then
+			rm /dev/dri/card0
 		fi
 		;;
 	release)
@@ -102,6 +166,6 @@ case "${1:-}" in
 		) </dev/null >/dev/null 2>&1 &
 		;;
 	stop) stop_splash ;;
-	*) echo 'Usage: uflinux-bootsplash start|release|stop' >&2; exit 2 ;;
+	*) echo 'Usage: uflinux-bootsplash start|settled|release|stop' >&2; exit 2 ;;
 esac
 exit 0

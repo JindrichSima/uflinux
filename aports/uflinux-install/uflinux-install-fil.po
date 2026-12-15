@@ -1,0 +1,320 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Filipino\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
+"|| n % 10 == 6 || n % 10 == 9);\n"
+
+msgid "Usage:"
+msgstr "Paggamit:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: ang nabigo na hakbang ay walang naiwan na bakas"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: ang nabigo na hakbang ay huminto pagkatapos ng:"
+
+msgid "Unsupported root filesystem"
+msgstr "Hindi suportadong root filesystem"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"Hindi maaaring i-mount ng kasalukuyang kernel ang {requested}; ang makina ay"
+" nag-i-install bilang {supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"Hindi maaaring i-mount ng kasalukuyang kernel ang {requested}, at walang "
+"available na root filesystem na isusulat ng installer na ito"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"Hindi sinusuportahan ng kasalukuyang kernel ang alinman sa mga filesystem na"
+" ito: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: walang var/log/apk.log ang target"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: walang mga error o babala sa var/log/apk.log"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: huling mga rekord ng apk log:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "Ang {path} ay dapat isang eksplisitong mount point"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Inaasahan ang eksaktong isang mount sa {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "Ang {path} ay dapat i-mount bilang {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "Ang {path} ay dapat maaaring isulat at mayroong filesystem UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "Ang {path} ay dapat suportado ng isang block device"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"Ang BIOS sa GPT ay nangangailangan ng isa lamang dedikadong BIOS boot "
+"partition na hindi bababa sa 1 MiB"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr ""
+"Ang BIOS sa MBR ay nangangailangan ng hindi bababa sa 1 MiB bago ang unang "
+"partition"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"Ang /boot ay dapat isang direktang nakakabit na EFI system partition na may "
+"EFI partition type"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Patakbuhin ang installer na ito gamit ang doas mula sa live session"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Pumili ng karaniwang pangalan ng user maliban sa root, live, o greetd"
+
+msgid "Invalid hostname"
+msgstr "Hindi wastong hostname"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr ""
+"Tumatanggi na gamitin ang direktoryo ng live system bilang installation root"
+
+msgid "/boot must be a separate filesystem"
+msgstr "Ang /boot ay dapat hiwalay na filesystem"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr "Ang target root ay dapat walang laman maliban sa boot at lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Hindi suportadong arkitektura: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "Ang BIOS mode ay available lamang para sa x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "Hindi suportado ang UEFI para sa {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "Ang EFI system partition ay dapat FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "Kinakailangan ang --boot-disk para sa BIOS at PowerPC installations"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"I-boot ang {arch} ISO sa pamamagitan ng UEFI; ang board-specific na U-Boot "
+"installation ay nasa labas ng installer na ito"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "Ang --boot-disk ay dapat tukuyin ang buong block device"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "Ang --boot-disk ay dapat tukuyin ang buong disk, hindi partition"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Tumatanggi na isulat ang bootloader sa disk na naglalaman ng mounted live "
+"media"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Ang boot filesystem ay nasa --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "Kailangan ng PowerPC ng umiiral na PReP boot partition"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "Hindi ma-inspect ang BIOS boot disk partition table"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "Ang BIOS /boot ay dapat FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "Nagbago ang NVIDIA hardware mula noong review"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr ""
+"Hindi available ang mga UEFI variable; i-boot ang installer sa UEFI mode"
+
+msgid "Unsupported software suite"
+msgstr "Hindi suportadong software suite"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Hindi available ang repository ng signed installation media"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Kulang ang kernel repository ng installation media"
+
+msgid "Preparing storage"
+msgstr "Inihahanda ang storage"
+
+msgid "Installing base system"
+msgstr "Inilalagay ang base system"
+
+msgid "Installing NVIDIA drivers"
+msgstr "Inilalagay ang mga NVIDIA driver"
+
+msgid "Installing software suites"
+msgstr "Inilalagay ang mga software suite"
+
+msgid "Configuring the system"
+msgstr "Ini-configure ang sistema"
+
+msgid "Finishing installation"
+msgstr "Tapusin ang pag-install"
+
+msgid "Could not install optional software"
+msgstr "Hindi ma-install ang optional na software"
+
+msgid "Retry? [y/N] "
+msgstr "Subukan ulit? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Kulang ang NVIDIA kernel"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Kulang ang NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "Hindi inaasahang layout ng boot menu"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr ""
+"May nakitang account mula sa live session sa naka-install na system. Huwag "
+"i-boot ang system na ito."
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Kulang ang mga installed na kernel module; hindi makabuo ng initramfs"
+
+msgid "Skipped software"
+msgstr "Laktawan na software"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Kinakailangan ng installer backend ang UFLinux live session"
+
+msgid "Invalid installer target"
+msgstr "Hindi wastong target ng installer"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"I-install sa mga nakamont, preformatted na partition nang hindi pinaporma "
+"ang mga ito."
+
+msgid "Options"
+msgstr "Mga Opsyon"
+
+msgid "Show this help message and exit."
+msgstr "Ipakita ang mensahe ng tulong na ito at lumabas."
+
+msgid "Mount point of the installation root."
+msgstr "Mount point ng installation root."
+
+msgid "User name for the new account."
+msgstr "Pangalan ng gumagamit para sa bagong account."
+
+msgid "Host name for the installed system."
+msgstr "Pangalan ng host para sa installed na sistema."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Buong disk na gagamitin para sa bootloader."
+
+msgid "Select the boot mode."
+msgstr "Pumili ng boot mode."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Root filesystem; ang isa na ma-mount ng kernel ng makina na ito, pinipili "
+"ang XFS, kung hindi ibinigay"
+
+msgid "Print the installation plan and exit."
+msgstr "I-print ang plano ng installation at lumabas."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"I-download ang isang software suite pagkatapos mag-install mula sa media. "
+"Maaaring ulitin."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Offline. I-install ang NVIDIA driver mamaya sa Settings."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Ang mga umiiral na file sa target boot filesystem ay maaaring palitan.\n"
+"I-type ang {confirmation} para mag-install: "
+
+msgid "Installation cancelled"
+msgstr "Kinansela ang pag-install"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "Password para kay {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr ""
+"Gumamit ng hindi bababa sa walong karakter, nang walang colon o newline"
+
+msgid "Repeat password: "
+msgstr "Ulitin ang password: "
+
+msgid "Passwords do not match"
+msgstr "Hindi tugma ang mga password"
+
+msgid "Another UFLinux installation is already running"
+msgstr "May isang UFLinux installation na tumatakbo na"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Kompleto na ang pag-install. I-unmount ang mga target filesystem bago mag-"
+"reboot."
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "Inilalagay ang OEM ang mga personal na setting sa unang boot"
+
+msgid "Setup is not pending"
+msgstr "Walang nakabinbing setup"
+
+msgid "Resume setup with the original user name"
+msgstr "Ituloy ang setup gamit ang orihinal na pangalan ng user"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Pumili ng pangalan ng user na hindi pa ginagamit"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Hayaan ang may-ari na tapusin ang setup sa unang pag-boot."

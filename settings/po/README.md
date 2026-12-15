@@ -4,7 +4,7 @@ English source text is the fallback. Maintain UTF-8 PO catalogs alongside the
 application. Use GNU gettext with Rust support for extraction.
 
 Run these commands from a catalog directory in this repository. The available
-directories are settings/po/settings, settings/po/installer, settings/po/portal, settings/po/screencapture.
+directories are settings/po/settings, settings/po/installer, settings/po/oobe, settings/po/portal, settings/po/screencapture.
 
     make pot
     # For a new language, replace fr with its locale code.
@@ -30,10 +30,22 @@ The installer uses one catalog for the GTK and terminal interfaces. The picker
 and installer backend use the same ICU territory locales. Add a language PO
 such as fr.po or a regional override such as fr_CA.po to the installer directory.
 English is the fallback when the catalog is unavailable.
-The separate manual installer uses uflinux-install-LOCALE.po in aports/uflinux.
-Register its source and SHA-512 in the uflinux recipe.
+First-boot setup ships its own `uflinux-oobe` domain with the same locale list
+and fallback rules. Mark shared strings with `mark`, setup-only strings with
+`setup_msg`, and live-only strings with `install_msg` in shared Rust code.
+The OOBE template also includes errors from the private Python worker.
+Run `make -C settings/po/oobe check` to validate all catalogs and check full
+Czech coverage. Compare the installed
+files with `python3 scripts/localization-coverage.py --domain uflinux-oobe --staged ROOT`.
 
-Each gettext domain tracks the GNOME languages with translation teams in
+The `uflinux-install` APK ships the GUI and TUI domain `uflinux-installer`
+and a separate `uflinux-install` domain for the mounted-target CLI. Edit
+`aports/uflinux-install/uflinux-install-LOCALE.po` for CLI messages.
+Extract both the CLI and the shared `aports/uflinux/uflinux_setup.py` helper
+as shown in the Localization workflow. Register new catalogs in the installer
+APKBUILD and run `python3 scripts/update-checksums.py` after editing them.
+
+Each gettext domain tracks the UFLinux languages with translation teams in
 `GNOME-LINGUAS`. The desktop picker maps those codes to regional and script
 variants through `settings/locale/display-locales.tsv`. Leave entries that need
 translation empty and review draft wording in context before replacing it.

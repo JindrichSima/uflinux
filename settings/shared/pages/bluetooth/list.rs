@@ -4,18 +4,57 @@ pub(super) struct Navigation {
     stack: glib::WeakRef<gtk::Stack>,
     detail: gtk::Box,
     focus: RefCell<glib::WeakRef<gtk::Button>>,
+    device: RefCell<Option<String>>,
+    timer: RefCell<Option<glib::SourceId>>,
+    reading: std::cell::Cell<bool>,
 }
 impl Navigation {
-    pub fn new(parent: &gtk::Box, list: &gtk::Box) -> Rc<Self> {
+    pub fn new(app: &Rc<App>, parent: &gtk::Box, list: &gtk::Box) -> Rc<Self> {
         let stack = gtk::Stack::builder().vhomogeneous(false).build();
         let detail = column();
         stack.add_named(list, Some("list"));
         stack.add_named(&detail, Some("detail"));
         parent.append(&stack);
+        stack.connect_visible_child_name_notify(|stack| {
+            let Some(scroll) = stack
+                .ancestor(gtk::ScrolledWindow::static_type())
+                .and_downcast::<gtk::ScrolledWindow>()
+            else {
+                return;
+            };
+            if let Some(monitor) = stack
+                .native()
+                .and_then(|n| n.surface())
+                .and_then(|s| s.display().monitor_at_surface(&s))
+            {
+                let detail = stack.visible_child_name().as_deref() == Some("detail");
+                scroll.set_max_content_height(flyout::panel_height(
+                    monitor.geometry().height(),
+                    detail,
+                ));
+            }
+        });
         let nav = Rc::new(Self {
             stack: stack.downgrade(),
             detail,
             focus: Default::default(),
+            device: Default::default(),
+            timer: Default::default(),
+            reading: Default::default(),
+        });
+        let weak = Rc::downgrade(app);
+        let n = nav.clone();
+        stack.connect_map(move |_| {
+            if let Some(app) = weak.upgrade() {
+                n.sync_poll(&app, &app.state.borrow().bluetooth);
+            }
+        });
+        let weak = Rc::downgrade(app);
+        let target = Rc::downgrade(&nav);
+        app.bind_for(Surface::Quick, &stack, move |s| {
+            if let (Some(nav), Some(app)) = (target.upgrade(), weak.upgrade()) {
+                nav.sync_poll(&app, &s.bluetooth);
+            }
         });
         let keys = gtk::EventControllerKey::new();
         let n = nav.clone();
@@ -29,10 +68,59 @@ impl Navigation {
         });
         stack.add_controller(keys);
         let n = nav.clone();
-        stack.connect_unmap(move |_| n.back());
+        stack.connect_unmap(move |_| {
+            n.stop_poll();
+            n.back();
+        });
         nav
     }
+
+    fn sync_poll(self: &Rc<Self>, app: &Rc<App>, bt: &Bluetooth) {
+        if !bt.powered
+            || !bt.running
+            || !bt.enabled
+            || bt.blocked
+            || !self.stack.upgrade().is_some_and(|s| s.is_mapped())
+        {
+            self.stop_poll();
+        } else if self.timer.borrow().is_none() {
+            self.read(app);
+            let nav = Rc::downgrade(self);
+            let weak = Rc::downgrade(app);
+            self.timer.replace(Some(glib::timeout_add_local(
+                std::time::Duration::from_secs(2),
+                move || {
+                    let (Some(nav), Some(app)) = (nav.upgrade(), weak.upgrade()) else {
+                        return glib::ControlFlow::Break;
+                    };
+                    nav.read(&app);
+                    glib::ControlFlow::Continue
+                },
+            )));
+        }
+    }
+
+    fn read(self: &Rc<Self>, app: &Rc<App>) {
+        if self.reading.replace(true) {
+            return;
+        }
+        let device = self.device.borrow().clone();
+        let target = Rc::downgrade(self);
+        app.refresh_quick(Action::BluetoothPoll { device }, move |_| {
+            if let Some(nav) = target.upgrade() {
+                nav.reading.set(false);
+            }
+        });
+    }
+
+    fn stop_poll(&self) {
+        if let Some(timer) = self.timer.take() {
+            timer.remove();
+        }
+    }
+
     pub fn back(&self) {
+        self.device.take();
         if let Some(stack) = self.stack.upgrade() {
             stack.set_visible_child_name("list");
             if stack.is_mapped()
@@ -59,12 +147,12 @@ impl Navigation {
         let header = flyout::line();
         header.add_css_class("quick-header");
         header.append(&back);
-        let heading = flyout::label("");
+        let heading = flyout::name_label("");
         heading.add_css_class("quick-title");
         header.append(&heading);
         self.detail.append(&header);
         let body = column();
-        self.detail.append(&flyout::bounded_scroll(&body, 420, 160));
+        self.detail.append(&flyout::scroll(&body));
         let more = flyout::icon_button("emblem-system-symbolic", &tr("More Settings…"));
         let p = path.to_string();
         let weak = Rc::downgrade(app);
@@ -74,6 +162,7 @@ impl Navigation {
             }
         });
         header.append(&more);
+        self.device.replace(Some(path.to_owned()));
         stack.set_visible_child_name("detail");
         back.grab_focus();
         let n = Rc::downgrade(self);
@@ -93,7 +182,7 @@ pub(super) fn line_label() -> gtk::Label {
 }
 
 pub(super) struct DeviceRow {
-    pub root: gtk::Box,
+    pub root: gtk::Widget,
     icon: gtk::Image,
     label: gtk::Label,
     subtitle: gtk::Box,
@@ -103,20 +192,20 @@ pub(super) struct DeviceRow {
 impl DeviceRow {
     pub fn new(app: &Rc<App>, path: &str, nav: Option<&Rc<Navigation>>) -> Self {
         let root = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-        root.set_height_request(if nav.is_some() { 54 } else { 66 });
+        root.set_height_request(54);
         root.add_css_class("bt-device");
         let button = gtk::Button::new();
         button.add_css_class("flat");
         button.set_hexpand(true);
-        let h = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-        let icon = gtk::Image::new();
-        icon.set_pixel_size(21);
-        icon.set_valign(gtk::Align::Center);
-        icon.add_css_class("bt-icon");
+        let h = gtk::Box::new(
+            gtk::Orientation::Horizontal,
+            if nav.is_some() { 10 } else { 12 },
+        );
+        let icon = device_icon("", false);
         h.append(&icon);
         let labels = column();
         labels.set_spacing(3);
-        let label = flyout::label("");
+        let label = flyout::name_label("");
         label.add_css_class("heading");
         let subtitle = gtk::Box::new(gtk::Orientation::Horizontal, 5);
         subtitle.add_css_class("bt-secondary");
@@ -160,7 +249,11 @@ impl DeviceRow {
         });
         root.append(&connect);
         Self {
-            root,
+            root: if nav.is_some() {
+                flyout::compound_row(&root).upcast()
+            } else {
+                root.upcast()
+            },
             icon,
             label,
             subtitle,
@@ -186,7 +279,7 @@ impl DeviceRow {
         } else {
             name(d).into()
         });
-        let icon = format!("{}-symbolic", d.icon);
+        let icon = format!("{}-symbolic", d.icon.trim_end_matches("-symbolic"));
         self.icon.set_icon_name(Some(
             if gtk::IconTheme::for_display(&self.icon.display()).has_icon(&icon) {
                 &icon
@@ -194,11 +287,7 @@ impl DeviceRow {
                 "bluetooth-active-symbolic"
             },
         ));
-        if d.connected {
-            self.icon.add_css_class("bt-connected");
-        } else {
-            self.icon.remove_css_class("bt-connected");
-        }
+        highlight_icon(&self.icon, d.connected);
         let (state, action, icon) = if d.connected {
             ("Connected", "Disconnect", "network-offline-symbolic")
         } else if d.paired {

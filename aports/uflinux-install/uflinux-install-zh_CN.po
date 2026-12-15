@@ -1,0 +1,292 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Chinese (China)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Usage:"
+msgstr "用法："
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: 失败的步骤未留下记录"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: 失败的步骤在执行以下操作后停止："
+
+msgid "Unsupported root filesystem"
+msgstr "不支持的根文件系统"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr "当前运行的内核无法挂载 {requested}；此机器将安装为 {supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr "当前运行的内核无法挂载 {requested}，且此安装程序写入的任何根文件系统均不可用"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr "当前运行的内核不支持以下任何文件系统：{filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: 目标系统中没有 var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log 中没有错误或警告"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: 最新的 apk 日志记录："
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} 必须是显式挂载点"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "预期在 {path} 处恰好有一个挂载"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} 必须挂载为 {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} 必须可写并具有文件系统 UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} 必须由块设备支持"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr "GPT 上的 BIOS 需要一个至少 1 MiB 的专用 BIOS 启动分区"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "MBR 上的 BIOS 要求在第一个分区之前至少有 1 MiB"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr "/boot 必须是直接附加的 EFI 系统分区，并具有 EFI 分区类型"
+
+msgid "Run this installer with doas from the live session"
+msgstr "从实时会话中使用 doas 运行此安装程序"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "选择一个不同于 root、live 或 greetd 的普通用户名"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "无效的主机名"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "拒绝使用实时系统目录作为安装根目录"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot 必须是单独的文件系统"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr "目标根目录除 boot 和 lost+found 外必须为空"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "不支持的架构：{arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "BIOS 模式仅适用于 x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "{arch} 不支持 UEFI"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "EFI 系统分区必须是 FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "BIOS 和 PowerPC 安装需要 --boot-disk"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr "通过 UEFI 启动 {arch} ISO；特定于主板的 U-Boot 安装在此安装程序范围之外"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk 必须标识整个块设备"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk 必须标识整个磁盘，而不是分区"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr "拒绝将引导程序写入包含已挂载实时介质的磁盘"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "引导文件系统不在 --boot-disk 上"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC 需要现有的 PReP 启动分区"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "无法检查 BIOS 启动磁盘分区表"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot 必须是 FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA 硬件自审核以来已更改"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "UEFI 变量不可用；请在 UEFI 模式下启动安装程序"
+
+msgid "Unsupported software suite"
+msgstr "不支持的软件套件"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "已签名的安装介质仓库不可用"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "安装介质缺少内核仓库"
+
+msgid "Preparing storage"
+msgstr "正在准备存储"
+
+msgid "Installing base system"
+msgstr "正在安装基础系统"
+
+msgid "Installing NVIDIA drivers"
+msgstr "正在安装 NVIDIA 驱动程序"
+
+msgid "Installing software suites"
+msgstr "正在安装软件套件"
+
+msgid "Configuring the system"
+msgstr "正在配置系统"
+
+msgid "Finishing installation"
+msgstr "正在完成安装"
+
+msgid "Could not install optional software"
+msgstr "无法安装可选软件"
+
+msgid "Retry? [y/N] "
+msgstr "重试？[y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "缺少 NVIDIA 内核"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "缺少 NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "意外的启动菜单布局"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "发现已安装的系统中残留有 Live 会话的账户。请勿启动此系统。"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "缺少已安装的内核模块；无法构建 initramfs"
+
+msgid "Skipped software"
+msgstr "已跳过的软件"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "安装程序后端需要 UFLinux Live 会话"
+
+msgid "Invalid installer target"
+msgstr "无效的安装程序目标"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr "安装到已挂载、已预格式化的分区，而不对其进行格式化。"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Show this help message and exit."
+msgstr "显示此帮助消息并退出。"
+
+msgid "Mount point of the installation root."
+msgstr "安装根目录的挂载点。"
+
+msgid "User name for the new account."
+msgstr "新账户的用户名。"
+
+msgid "Host name for the installed system."
+msgstr "已安装系统的主机名。"
+
+msgid "Whole disk to use for the bootloader."
+msgstr "用于引导程序的整个磁盘。"
+
+msgid "Select the boot mode."
+msgstr "选择启动模式。"
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr "根文件系统；如果未指定，则使用本机内核可挂载的文件系统，优先选择 XFS"
+
+msgid "Print the installation plan and exit."
+msgstr "打印安装计划并退出。"
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "从介质安装后下载软件套件。可重复指定。"
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "离线。稍后在设置中安装 NVIDIA 驱动程序。"
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"目标引导文件系统中的现有文件可能会被覆盖。\n"
+"输入 {confirmation} 开始安装： "
+
+msgid "Installation cancelled"
+msgstr "安装已取消"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "{user} 的密码： "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "至少使用八个字符，不包含冒号或换行符"
+
+msgid "Repeat password: "
+msgstr "再次输入密码： "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "密码不匹配"
+
+msgid "Another UFLinux installation is already running"
+msgstr "另一个 UFLinux 安装程序已在运行"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr "安装完成。重启前请卸载目标文件系统。"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM 安装将个人设置推迟到首次启动时完成"
+
+msgid "Setup is not pending"
+msgstr "设置尚未挂起"
+
+msgid "Resume setup with the original user name"
+msgstr "使用原始用户名继续设置"
+
+msgid "Choose a user name that is not already in use"
+msgstr "选择一个尚未使用的用户名"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "让所有者在首次启动时完成设置。"

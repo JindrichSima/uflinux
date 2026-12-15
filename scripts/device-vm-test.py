@@ -10,7 +10,7 @@ import pexpect
 
 from boot_frames import trace
 from kernel_packages import kernels
-from vm_control import SHELL_PROMPT
+from vm_control import complete_first_boot
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--arch", choices=("x86_64", "aarch64"), required=True)
@@ -58,11 +58,13 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
         try:
             guest.logfile_read = log
             with trace(disk.parent, args.log.parent, args.log.stem):
-                guest.expect("login:")
-            guest.sendline("user")
-            guest.expect("Password:")
-            guest.sendline("user")
-            guest.expect(SHELL_PROMPT)
+                complete_first_boot(guest)
+            guest.sendline('test "$(id -un)" = alice && test "$(hostname)" = uflinux-oem && '
+                           'test ! -f /var/lib/uflinux/oobe/pending && ! id user && ! id live && '
+                           '! apk info -e uflinux-install && test -x /usr/bin/uflinux-oobe && test ! -e /usr/sbin/uflinux-install && '
+                           'test ! -e /usr/libexec/uflinux-installer-backend && '
+                           'printf "UFLINUX_%s\\n" SETUP_OK')
+            guest.expect("UFLINUX_SETUP_OK")
             guest.sendline(f'test "$(uname -r)" = "{abi}" && test -b /dev/vda && '
                            f'test "$(findmnt -no FSTYPE /)" = {filesystem} && printf "UFLINUX_%s\\n" BOOT_OK')
             guest.expect("UFLINUX_BOOT_OK")

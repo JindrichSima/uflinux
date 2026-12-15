@@ -1,0 +1,321 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Basque\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Usage:"
+msgstr "Erabilera:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: huts egin duen urratzak ez du arrastorik utzi"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: huts egin duen urratza honen ondoren gelditu zen:"
+
+msgid "Unsupported root filesystem"
+msgstr "Euskarri gabeko root fitxategi-sistema"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"Kernel abian dagoenak ezin du {requested} muntatu; makina honek {supported} "
+"gisa instalatzen du"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"Kernel abian dagoenak ezin du {requested} muntatu, eta instalatzaile honek "
+"idazten duen root fitxategi-sistemarik ez dago erabilgarri"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"Kernel abian dagoenak fitxategi-sistema hauek ez du bat ere euskarritzen: "
+"{filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: helburuak ez du var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log-ek ez du akatsik edo abisurik"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: azken apk erregistro-erregistroak:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} muntatze-puntu esplizitu bat izan behar du"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "{path}-n zehazki muntaketa bat espero zen"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} {filesystem} gisa muntatuta egon behar du"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr ""
+"{path} idazteko modukoa izan behar du eta UUID fitxategi-sistema bat izan "
+"behar du"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} bloke-gailu batek eusteko izan behar du"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS GPT-n BIOS abiarazte-partizio dedikatua bat behar du, gutxienez 1 MiB "
+"tamainakoak"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS MBR-n gutxienez 1 MiB behar du lehen partizioaren aurretik"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot zuzenean konektatutako EFI sistema-partizio bat izan behar du, EFI "
+"partizio-motakoak"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Exekutatu instalatzaile hau doas-rekin saio bizitik"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Aukeratu root, live edo greetd ez den erabiltzaile-izen arrunt bat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Ostalari-izen baliogabea"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr ""
+"Ez da onartzen sistema biziaren direktorioa instalazioaren root gisa "
+"erabiltzea"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot fitxategi-sistema bereizita bat izan behar du"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"Helburuko erroko fitxategi-sistemak hutsik egon behar du, boot eta "
+"lost+found direktorioak izan ezik"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Euskarri gabeko arkitektura: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "BIOS modua x86_64-rentzat soilik dago erabilgarri"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI ez da euskarritzen {arch}-rentzat"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "EFI sistema-partizioa FAT32 izan behar du"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk beharrezkoa da BIOS eta PowerPC instalazioetarako"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Abiarazi {arch} ISO-a UEFI bidez; plaka espezifikoko U-Boot instalazioa ez "
+"dago instalatzaile honen barruan"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk bloke-gailu oso bat identifikatu behar du"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk disko oso bat identifikatu behar du, ez partizio bat"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Ez da onartzen abiarazte-kargatzailea disko batean idaztea, muntatutako "
+"bizi-medioak dituen"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Abiarazte-fitxategi-sistema ez dago --boot-disk-n"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC PReP abiarazte-partizioa lehendik dagoen bat behar du"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "Ezin da BIOS abiarazte-diskoaren partizio-taula aztertu"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot FAT32 izan behar du"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA hardwarea aldatu da berrikusketaren ondoren"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr ""
+"UEFI aldagaiak ez daude erabilgarri; abiarazi instalatzailea UEFI moduan"
+
+msgid "Unsupported software suite"
+msgstr "Software suite euskaratua ez"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Sinatutako instalazio-baliabideen biltegia ez dago eskuragarri"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Instalazio-baliabideek ez dute kernel-biltegia"
+
+msgid "Preparing storage"
+msgstr "Biltegiratzea prestatzen"
+
+msgid "Installing base system"
+msgstr "Oinarrizko sistema instalatzen"
+
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA gidatzaileak instalatzen"
+
+msgid "Installing software suites"
+msgstr "Software suiteak instalatzen"
+
+msgid "Configuring the system"
+msgstr "Sistema konfiguratzen"
+
+msgid "Finishing installation"
+msgstr "Instalazioa amaitzen"
+
+msgid "Could not install optional software"
+msgstr "Ezin izan da aukerako softwarea instalatu"
+
+msgid "Retry? [y/N] "
+msgstr "Berriro saiatu? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "NVIDIA kernela falta da"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "NVIDIA initramfs falta da"
+
+msgid "Unexpected boot menu layout"
+msgstr "Abio-menuaren diseinu aurreikusi gabea"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "Live kontuaren kutsadura detektatu da; ez abiarazi instalazio hau"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Instalatutako kernel-moduluak falta dira; ezin da initramfs eraiki"
+
+msgid "Skipped software"
+msgstr "Saltzatutako softwarea"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Instalatzailearen atzekoak UFLinux live saioa behar du"
+
+msgid "Invalid installer target"
+msgstr "Instalatzailearen helburu baliogabea"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr "Instalatu formatutako partizio muntatuetan, haiek formatu gabe."
+
+msgid "Options"
+msgstr "Aukerak"
+
+msgid "Show this help message and exit."
+msgstr "Erakutsi laguntza-mezu hau eta irten."
+
+msgid "Mount point of the installation root."
+msgstr "Instalazioaren erroaren muntatze-puntua."
+
+msgid "User name for the new account."
+msgstr "Kontu berriaren erabiltzaile-izena."
+
+msgid "Host name for the installed system."
+msgstr "Instalatutako sistemaren ostalari-izena."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Abio-kargatzailearentzat erabiliko den disko osoa."
+
+msgid "Select the boot mode."
+msgstr "Aukeratu abio-modua."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Erro-sistema; makina honen kernelak munta dezakeena, XFS lehenetsiz, ez bada"
+" eman"
+
+msgid "Print the installation plan and exit."
+msgstr "Inprimatu instalazio- plana eta irten."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Deskargatu software suite bat baliabideetatik instalatu ondoren. Errepikatu "
+"daiteke."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Lineaz kanpo. Instalatu NVIDIA gidatzailea geroago Ezarpenetan."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Helburuaren abio-sistemako fitxategi existenteak ordezka daitezke.\n"
+"Idatzi {confirmation} instalatzeko: "
+
+msgid "Installation cancelled"
+msgstr "Instalazioa utzita"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "{user}-ren pasahitza: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr ""
+"Erabili gutxienez zortzi karaktere, bihurketa edo lerro-aldaketarik gabe"
+
+msgid "Repeat password: "
+msgstr "Errepikatu pasahitza: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "Pasahitzak ez datoz bat"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Beste UFLinux instalazio bat dagoeneko martxan"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Instalazioa osatuta. Desmuntatu helburuaren sistema-fitxategiak berrabiarazi"
+" aurretik."
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"OEM instalazioak pertsonal konfigurazioak lehen abioan atzeratzen ditu"
+
+msgid "Setup is not pending"
+msgstr "Konfigurazioa ez dago zain"
+
+msgid "Resume setup with the original user name"
+msgstr "Jarraitu konfigurazioa jatorrizko erabiltzaile-izenarekin"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Aukeratu erabiltzaile-izen bat, ez dena oraindik erabileran"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Utzi jabeak konfigurazioa osatzen lehen abioan."

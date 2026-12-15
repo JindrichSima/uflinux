@@ -1,0 +1,311 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Lithuanian\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && (n % 100 < 11 || n % 100 > "
+"19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : "
+"2;\n"
+
+msgid "Usage:"
+msgstr "Naudojimas:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: nepavykusiam žingsniui nepaliko pėdsakų"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: nepavykusiam žingsniui sustojo po:"
+
+msgid "Unsupported root filesystem"
+msgstr "Nepalaikoma šakninė failų sistema"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"Veikiantis branduolys negali prijungti {requested}; šis kompiuteris "
+"įdiegiamas kaip {supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"Veikiantis branduolys negali prijungti {requested}, ir jokia šio įdiegimo "
+"programos rašoma šakninė failų sistema nėra prieinama"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"Veikiantis branduolys nepalaiko nė vienos iš šių failų sistemų: "
+"{filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: tikslinėje vietoje nėra var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log neturi klaidų ar įspėjimų"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: paskutiniai apk žurnalo įrašai:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} turi būti aiškiai nurodyta prijungimo vieta"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Tikėta, kad tikslinėje vietoje {path} bus prijungta tik viena vieta"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} turi būti prijungta kaip {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} turi būti rašoma ir turėti failų sistemą UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} turi būti remiama blokinio įrenginio"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS GPT reikalauja vieno skirtos BIOS paleidimo skilties, kuri turi būti "
+"bent 1 MiB"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS MBR reikalauja bent 1 MiB prieš pirmąją skiltį"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot turi būti tiesiogiai prijungta EFI sistemos skiltis su EFI skilties "
+"tipu"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Paleiskite šią įdiegimo programą su doas iš gyvos sesijos"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Pasirinkite įprastą vartotojo vardą, kuris nėra root, live ar greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Klaidingas kompiuterio vardas"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "Atsisakoma naudoti gyvos sistemos katalogą kaip įdiegimo šaknį"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot turi būti atskira failų sistema"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"Paskirties šakninė failų sistema turi būti tuščia, išskyrus katalogus boot "
+"ir lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Nepalaikoma architektūra: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "BIOS režimas prieinamas tik x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI nepalaikoma {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "EFI sistemos skiltis turi būti FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk būtina BIOS ir PowerPC įdiegimams"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Paleiskite {arch} ISO per UEFI; plokščių specifikos U-Boot įdiegimas yra už "
+"šios įdiegimo programos ribų"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk turi nurodyti visą blokinį įrenginį"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk turi nurodyti visą diską, o ne skiltį"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Atsisakoma rašyti paleidimo įkėliklį į diską, kuriame yra prijungtos gyvos "
+"terpės"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Paleidimo failų sistema nėra --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC reikalauja esamos PReP paleidimo skilties"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "Nepavyksta apžiūrėti BIOS paleidimo disko skilties lentelės"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot turi būti FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA aparatinė įranga pasikeitė nuo peržiūros"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "UEFI kintamieji neprieinami; paleiskite įdiegimo programą UEFI režimu"
+
+msgid "Unsupported software suite"
+msgstr "Nepalaikoma programinės įrangos rinkinys"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Pasirašytos diegimo terpės saugyklos negalima pasiekti"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Diegimo terpėje trūksta branduolio saugyklos"
+
+msgid "Preparing storage"
+msgstr "Paruošiama saugykla"
+
+msgid "Installing base system"
+msgstr "Diegiama bazinė sistema"
+
+msgid "Installing NVIDIA drivers"
+msgstr "Diegiami NVIDIA tvarkyklės"
+
+msgid "Installing software suites"
+msgstr "Diegiami programinės įrangos rinkiniai"
+
+msgid "Configuring the system"
+msgstr "Konfigūruojama sistema"
+
+msgid "Finishing installation"
+msgstr "Baigiamas diegimas"
+
+msgid "Could not install optional software"
+msgstr "Nepavyko įdiegti nepriklausomos programinės įrangos"
+
+msgid "Retry? [y/N] "
+msgstr "Pabandyti dar kartą? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Trūksta NVIDIA branduolio"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Trūksta NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "Nebūdingas paleidimo meniu išdėstymas"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "Aptikta gyvosios paskyros tarša; nepaleiskite šio diegimo"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Trūksta įdiegtų branduolio modulių; negalima sukurti initramfs"
+
+msgid "Skipped software"
+msgstr "Praleista programinė įranga"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Diegimo galiniam galiui reikalinga UFLinux gyvoji sesija"
+
+msgid "Invalid installer target"
+msgstr "Netinkamas diegimo tikslas"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Įdiegti į sumontuotus, iš anksto suformatuotus skirsnius, jų "
+"nesuformatuojant."
+
+msgid "Options"
+msgstr "Parinktys"
+
+msgid "Show this help message and exit."
+msgstr "Parodyti šį pagalbos pranešimą ir išeiti."
+
+msgid "Mount point of the installation root."
+msgstr "Diegimo šakninės sistemos montavimo taškas."
+
+msgid "User name for the new account."
+msgstr "Naujos paskyros vartotojo vardas."
+
+msgid "Host name for the installed system."
+msgstr "Įdiegtos sistemos kompiuterio vardas."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Visas diskas, naudojamas paleidimo įkrovikliui."
+
+msgid "Select the boot mode."
+msgstr "Pasirinkti paleidimo režimą."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Šakninė failų sistema; ta, kurią šio kompiuterio branduolys gali sumontuoti,"
+" pirmenybė teikiama XFS, jei nenurodyta"
+
+msgid "Print the installation plan and exit."
+msgstr "Atspausdinti diegimo planą ir išeiti."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Atsisiųsti programinės įrangos rinkinį po diegimo iš terpės. Galima "
+"pakartoti."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Be interneto. NVIDIA tvarkyklę įdiegsite vėliau „Nustatymuose“."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Egzistuojantys failai tikslinėje paleidimo failų sistemoje gali būti pakeisti.\n"
+"Įveskite {confirmation}, kad įdiegtumėte: "
+
+msgid "Installation cancelled"
+msgstr "Diegimas atšauktas"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "{user} slaptažodis: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "Naudokite bent aštuonis simbolius, be dvitaškių ir naujų eilučių"
+
+msgid "Repeat password: "
+msgstr "Pakartokite slaptažodį: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "Slaptažodžiai nesutampa"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Jau vyksta kitas UFLinux diegimas"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Diegimas baigtas. Prieš perkraunant, atmontuokite tikslines failų sistemas."
+
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Diegiant OEM režimu asmeniniai nustatymai atidedami iki pirmojo sistemos "
+"paleidimo"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Leisti savininkui užbaigti sąranką pirmą kartą paleidus sistemą."

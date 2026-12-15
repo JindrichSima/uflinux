@@ -1,0 +1,165 @@
+#!/usr/bin/python3 -I
+"""Private first-boot worker. Only software probes are available unprivileged."""
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, "/usr/lib/uflinux")
+from uflinux_setup import (InstallError, Progress, connected, message_catalog, output, run,
+                           stream_command, suite_command, suite_packages, suite_sizes,
+                           write, write_localization)
+
+
+def checkpoint(path, state):
+    """Only non-secret progress lives here. The pending inode is the UI lock."""
+    with tempfile.NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as stream:
+        json.dump(state, stream)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(stream.name, path)
+    directory = os.open(path.parent, os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
+def setup_suites(request, arch, state, journal, progress):
+    def record(name):
+        state["installed"].append(name)
+        checkpoint(journal, state)
+
+    remaining = [name for name in request["suites"] if name not in state["installed"]]
+    for index, name in enumerate(remaining):
+        def report(fraction, package, done, total):
+            progress.report(3, (index + fraction) / len(remaining), package or name, done, total)
+        while True:
+            report(0, name, 0, 0)
+            try:
+                stream_command(suite_command(name, arch), report)
+            except (OSError, subprocess.CalledProcessError) as error:
+                print(error, file=sys.stderr, flush=True)
+                if progress.retry(name):
+                    continue
+                progress.send("skipped", name)
+            else:
+                record(name)
+            break
+
+
+def restore_consoles(inittab):
+    """Keep unrelated inittab edits and remove the dependency on setup at boot."""
+    wrapper = "::respawn:/usr/libexec/uflinux-oobe-console "
+    original = inittab.read_text()
+    if wrapper not in original:
+        return
+    with tempfile.NamedTemporaryFile(dir=inittab.parent, mode="w", delete=False) as stream:
+        stream.write(original.replace(wrapper, "::respawn:/sbin/getty "))
+        os.fchmod(stream.fileno(), stat.S_IMODE(inittab.stat().st_mode))
+    os.replace(stream.name, inittab)
+
+
+def finish_setup(pending, journal):
+    # Revoke the backend entry point as soon as the pending marker disappears.
+    os.sync()
+    pending.unlink()
+    journal.unlink(missing_ok=True)
+    Path("/etc/doas.d/uflinux-oobe.conf").unlink(missing_ok=True)
+    subprocess.run(["delgroup", "greetd", "netdev"], check=False)
+    # BusyBox init still has the wrapper in memory until reboot. It falls
+    # through to getty when the marker is absent, even if this edit fails.
+    try:
+        restore_consoles(Path("/etc/inittab"))
+    except OSError as error:
+        print(error, file=sys.stderr)
+    os.sync()
+
+
+def apply_setup():
+    """Apply the personal preferences validated by the locked OOBE backend."""
+    import grp
+    import pwd
+    base = Path("/var/lib/uflinux/oobe")
+    pending = base / "pending"
+    if os.geteuid() != 0 or Path("/run/uflinux-live").exists() or not pending.is_file():
+        raise InstallError("Setup is not pending")
+    request = json.loads(sys.stdin.readline())
+    account = request["account"]
+    user = account["user"]
+    arch = output("apk", "--print-arch")
+    for suite in request["suites"]:
+        suite_packages(suite, arch)
+    journal = base / "progress"
+    state = json.loads(journal.read_text()) if journal.is_file() else {"installed": []}
+    if "owner" in state and state["owner"] != user:
+        raise InstallError("Resume setup with the original user name")
+    try:
+        record = pwd.getpwnam(user)
+    except KeyError:
+        record = None
+    if record and (state.get("owner") != user or record.pw_uid < 1000 or record.pw_dir != "/home/" + user):
+        raise InstallError("Choose a user name that is not already in use")
+    if record:
+        # Power may have been lost between unlocking and deleting the marker.
+        # An active account is complete. Never reset it or grant console login.
+        shadow = next(line.split(":")[1] for line in Path("/etc/shadow").read_text().splitlines()
+                      if line.startswith(user + ":"))
+        if not shadow.startswith(("!", "*")):
+            finish_setup(pending, journal)
+            return
+    progress = Progress(dict(nvidia=False, suites=request["suites"]), True)
+    progress.weights = [0, 0, 0, 70 if request["suites"] else 0, 25, 5]
+    setup_suites(request, arch, state, journal, progress)
+    progress.report(4)
+    write_localization(Path("/"), request)
+    write(Path("/"), "etc/hostname", account["hostname"] + "\n")
+    run("hostname", account["hostname"])
+    if not record:
+        state["owner"] = user
+        checkpoint(journal, state)
+        run("adduser", "-D", "-s", "/bin/ash", "-G", "users", "-g", account["name"], user)
+    groups = ["wheel", "netdev"]
+    for group in ("audio", "video", "input", "render", "lp", "scanner"):
+        try:
+            grp.getgrnam(group)
+            groups.append(group)
+        except KeyError:
+            pass
+    if "virtualization" in state["installed"]:
+        run("rc-update", "add", "libvirtd", "default")
+        groups.append("libvirt")
+    for group in groups:
+        if user not in grp.getgrnam(group).gr_mem:
+            run("addgroup", user, group)
+    write(Path("/"), "etc/doas.d/uflinux.conf", "permit persist :wheel as root\n", 0o600)
+    write(Path("/"), "etc/sudoers.d/uflinux-owner", f"{user} ALL=(ALL:ALL) ALL\n", 0o440)
+    progress.report(5)
+    run("chpasswd", input=f"{user}:{account['password']}\n")
+    if request.get("console"):
+        write(Path("/"), "run/uflinux-oobe-console", f"{request['console']} {user}\n", 0o600)
+    finish_setup(pending, journal)
+
+
+def main(args):
+    if args == ["--software-status"]:
+        print(json.dumps(dict(connected=connected(output("apk", "--print-arch")), nvidia=False)))
+    elif args == ["--suite-sizes"]:
+        print(json.dumps(suite_sizes(output("apk", "--print-arch"))))
+    elif not args:
+        apply_setup()
+    else:
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (InstallError, subprocess.CalledProcessError, OSError, ValueError, KeyError) as exc:
+        tr = message_catalog(["--apply-setup"], "uflinux-oobe").gettext
+        print(exc.localized(tr) if isinstance(exc, InstallError) else exc, file=sys.stderr)
+        sys.exit(1)

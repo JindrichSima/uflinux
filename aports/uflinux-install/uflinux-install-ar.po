@@ -1,0 +1,302 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % "
+"100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5);\n"
+
+msgid "Usage:"
+msgstr "الاستخدام:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: لم يترك الخطوة الفاشلة أي أثر"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: توقفت الخطوة الفاشلة بعد:"
+
+msgid "Unsupported root filesystem"
+msgstr "نظام ملفات الجذر غير مدعوم"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"لا يمكن للنواة قيد التشغيل تحميل {requested}؛ يتم تثبيت هذه الآلة كـ "
+"{supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"لا يمكن للنواة قيد التشغيل تحميل {requested}، ولا يتوفر أي نظام ملفات جذر "
+"يكتبه هذا المثبت"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr "لا تدعم النواة قيد التشغيل أيًا من هذه الأنظمة الملفات: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: الهدف لا يحتوي على var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: لا يحتوي var/log/apk.log على أخطاء أو تحذيرات"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: سجلات apk الأخيرة:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "يجب أن يكون {path} نقطة تحميل صريحة"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "من المتوقع وجود تحميل واحد بالضبط عند {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "يجب تحميل {path} كـ {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr ""
+"يجب أن يكون {path} قابلاً للكتابة وأن يحتوي على معرف UUID لنظام الملفات"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "يجب أن يكون {path} مدعومًا بجهاز كتلة"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr "يتطلب BIOS على GPT قسم إقلاع BIOS مخصص واحد بحجم 1 ميغابايت على الأقل"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "يتطلب BIOS على MBR مساحة 1 ميغابايت على الأقل قبل القسم الأول"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr "يجب أن يكون /boot قسم نظام EFI متصلًا مباشرةً وبه نوع قسم EFI"
+
+msgid "Run this installer with doas from the live session"
+msgstr "شغّل هذا المثبت باستخدام doas من الجلسة المباشرة"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "اختر اسم مستخدم عادي غير root أو live أو greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "اسم المستضيف غير سليم"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "الرفض لاستخدام دليل نظام مباشر كجذر التثبيت"
+
+msgid "/boot must be a separate filesystem"
+msgstr "يجب أن يكون /boot نظام ملفات منفصلًا"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr "يجب أن يكون جذر الهدف فارغًا باستثناء boot و lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "بنية غير مدعومة: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "وضع BIOS متاح فقط لـ x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI غير مدعوم لـ {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "يجب أن يكون قسم نظام EFI بصيغة FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk مطلوب لتثبيتات BIOS و PowerPC"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"أقلم صورة ISO الخاصة بـ {arch} عبر UEFI؛ تثبيت U-Boot الخاص بلوحة الأم خارج "
+"نطاق هذا المثبت"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "يجب أن يحدد --boot-disk جهاز كتلة كاملًا"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "يجب أن يحدد --boot-disk قرصًا كاملًا، وليس قسمًا"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr "الرفض لكتابة محمّل إقلاع إلى قرص يحتوي على وسائط مباشرة محمّلة"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "نظام ملفات الإقلاع ليس على --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "يتطلب PowerPC قسم إقلاع PReP موجود مسبقًا"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "تعذّر فحص جدول أقسام قرص إقلاع BIOS"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "يجب أن يكون نظام ملفات /boot بنمط FAT32 عند استخدام BIOS"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "تغيرت أجهزة NVIDIA منذ المراجعة"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "المتغيرات الخاصة بـ UEFI غير متوفرة؛ قم بإقلاع المثبت في وضع UEFI"
+
+msgid "Unsupported software suite"
+msgstr "مجموعة برمجية غير مدعومة"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "مستودع وسائط التثبيت الموقعة غير متوفر"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "وسائط التثبيت تفتقر إلى مستودع النواة"
+
+msgid "Preparing storage"
+msgstr "جارٍ تحضير التخزين"
+
+msgid "Installing base system"
+msgstr "جارٍ تثبيت النظام الأساسي"
+
+msgid "Installing NVIDIA drivers"
+msgstr "جارٍ تثبيت برامج تشغيل NVIDIA"
+
+msgid "Installing software suites"
+msgstr "جارٍ تثبيت المجموعات البرمجية"
+
+msgid "Configuring the system"
+msgstr "جارٍ تكوين النظام"
+
+msgid "Finishing installation"
+msgstr "جارٍ إنهاء التثبيت"
+
+msgid "Could not install optional software"
+msgstr "تعذر تثبيت البرامج الاختيارية"
+
+msgid "Retry? [y/N] "
+msgstr "إعادة المحاولة؟ [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "نواة NVIDIA مفقودة"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "initramfs الخاص بـ NVIDIA مفقود"
+
+msgid "Unexpected boot menu layout"
+msgstr "تخطيط غير متوقع لقائمة الإقلاع"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "عُثر على حساب من الجلسة الحية في النظام المثبّت. لا تُقلع هذا النظام."
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "وحدات النواة المثبتة مفقودة؛ لا يمكن بناء initramfs"
+
+msgid "Skipped software"
+msgstr "برامج تم تخطيها"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "يتطلب الخلفي للمثبت جلسة UFLinux الحية"
+
+msgid "Invalid installer target"
+msgstr "هدف المثبت غير سليم"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr "التثبيت على أقسام مُعلَّمة ومُهيَّأة مسبقًا دون إعادة تنسيقها."
+
+msgid "Options"
+msgstr "خيارات"
+
+msgid "Show this help message and exit."
+msgstr "اعرض رسالة المساعدة هذه وأخرج."
+
+msgid "Mount point of the installation root."
+msgstr "نقطة التثبيت لجذر التثبيت."
+
+msgid "User name for the new account."
+msgstr "اسم المستخدم للحساب الجديد."
+
+msgid "Host name for the installed system."
+msgstr "اسم المستضيف للنظام المثبت."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "القرص الكامل المراد استخدامه لمُحمِّل الإقلاع."
+
+msgid "Select the boot mode."
+msgstr "حدد وضع الإقلاع."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"نظام الملفات الجذري؛ الذي يمكن لنواة هذه الآلة تثبيته، مع تفضيل XFS إذا لم "
+"يُحدد"
+
+msgid "Print the installation plan and exit."
+msgstr "اطبع خطة التثبيت وأخرج."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "نزّل مجموعة برمجية بعد التثبيت من الوسائط. يمكن تكرار ذلك."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "غير متصل. قم بتثبيت برنامج تشغيل NVIDIA لاحقًا في الإعدادات."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"قد يتم استبدال الملفات الموجودة في نظام ملفات الإقلاع المستهدف.\n"
+"اكتب {confirmation} للتثبيت: "
+
+msgid "Installation cancelled"
+msgstr "تم إلغاء التثبيت"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "كلمة مرور {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "استخدم ثمانية أحرف على الأقل، بدون نقطتين أو أسطر جديدة"
+
+msgid "Repeat password: "
+msgstr "أعد كتابة كلمة المرور: "
+
+msgid "Passwords do not match"
+msgstr "كلمتا المرور غير متطابقتين"
+
+msgid "Another UFLinux installation is already running"
+msgstr "تعمل عملية تثبيت UFLinux أخرى بالفعل"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"اكتمل التثبيت. قم بفك تحميل أنظمة الملفات المستهدفة قبل إعادة التشغيل."
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "تأجيل الإعدادات الشخصية في تثبيت OEM حتى أول إقلاع"
+
+msgid "Setup is not pending"
+msgstr "الإعداد ليس معلقًا"
+
+msgid "Resume setup with the original user name"
+msgstr "استئناف الإعداد باسم المستخدم الأصلي"
+
+msgid "Choose a user name that is not already in use"
+msgstr "اختر اسم مستخدم غير مستخدم مسبقًا"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "اترك للمالك إكمال الإعداد عند أول إقلاع."

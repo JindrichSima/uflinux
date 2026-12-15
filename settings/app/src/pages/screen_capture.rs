@@ -512,6 +512,7 @@ fn backend(app: &Rc<App>, parent: &gtk::Box) {
     app.bind_for(Surface::Full, &status, move |state| {
         if let Some(status) = target.upgrade() {
             let caps = &state.capture_capabilities;
+            highlight_icon(&status, caps.backend_available);
             if caps.backend_available {
                 status.set_subtitle(&format!(
                     "{} — {} image formats, {} codecs, {} containers",

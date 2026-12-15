@@ -215,6 +215,7 @@ class ReuseTests(ShardTests):
         # the merge and the release asset set still expect the archive names.
         for origin, extra in (('musl', ('musl-bolt-profiles.tar.gz',)),
                               ('connman', ('clang-aport-profiles.tar.gz',)),
+                              ('uflinux-install', ('cargo-sources.tar.gz',)),
                               ('uflinux-settings', ('cargo-sources.tar.gz',))):
             with self.subTest(origin=origin), tempfile.TemporaryDirectory() as temporary:
                 out = Path(temporary)
@@ -330,9 +331,10 @@ class InputArchiveTests(unittest.TestCase):
             command=[sys.executable,str(builder.PROJECT/'scripts/release-inputs.py'),'--arch','x86_64','--version','0.1.0']
             subprocess.run(command,cwd=root,check=True,capture_output=True)
             entries=(root/'out/SHA256SUMS-x86_64-inputs').read_text().splitlines()
-            self.assertEqual(len(entries),25)
-            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),25)
-            (directory/'uflinux-settings/cargo-sources.tar.gz').unlink()
+            self.assertEqual(len(entries),31)
+            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),31)
+            self.assertTrue(any("uflinux-install-cargo-sources.tar.gz" in line for line in entries))
+            (directory/'uflinux-install/cargo-sources.tar.gz').unlink()
             rejected=subprocess.run(command,cwd=root,capture_output=True)
             self.assertNotEqual(rejected.returncode,0)
 

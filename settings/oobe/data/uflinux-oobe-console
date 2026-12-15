@@ -1,0 +1,23 @@
+#!/bin/sh
+# BusyBox getty configures the serial line and controlling terminal before --.
+set -eu
+pending=/var/lib/uflinux/oobe/pending
+if [ "${1-}" = -- ]; then
+	[ -f "$pending" ] || exit 0
+	# Only the controlling console that completed setup may start a login.
+	token=$(tr -d '-' </proc/sys/kernel/random/uuid)
+	export UFLINUX_SETUP_CONSOLE="$token"
+	su -s /bin/sh greetd -c 'exec /usr/bin/uflinux-oobe-tui' || exit 0
+	[ ! -e "$pending" ] || exit 0
+	result=/run/uflinux-oobe-console
+	[ -f "$result" ] || exit 0
+	read -r nonce owner < "$result"
+	[ "$nonce" = "$token" ] || exit 0
+	rm -f "$result"
+	unset UFLINUX_SETUP_CONSOLE
+	exec /bin/login -f "$owner"
+fi
+if [ -f "$pending" ]; then
+	exec /sbin/getty -i -n -l "$0" "$@"
+fi
+exec /sbin/getty "$@"

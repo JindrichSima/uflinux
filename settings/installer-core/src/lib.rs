@@ -3,14 +3,27 @@ use std::io::{BufRead, BufReader};
 use std::os::unix::process::CommandExt;
 use std::process::{Command, Stdio};
 
+pub mod backend;
+pub mod live;
 mod software;
 pub use software::*;
 use std::collections::BTreeSet;
 use std::io::Write;
 mod translation;
-pub use translation::translate;
+pub use translation::{catalog_domain, setup_process, translate, use_setup_catalog};
 pub use uflinux_locale::{Kind, Language, Preferences};
 pub mod zones;
+
+pub mod setup;
+pub use setup::*;
+
+// Distinguish messages exclusive to each flow during gettext extraction.
+pub const fn setup_msg(s: &str) -> &str {
+    s
+}
+pub const fn install_msg(s: &str) -> &str {
+    s
+}
 
 pub const BACKEND: &str = "/usr/libexec/uflinux-installer-backend";
 pub const VERSION: u8 = 4;
@@ -20,11 +33,11 @@ pub const STEPS: [&str; 8] = [
     mark("Welcome"),
     mark("Region & Keyboard"),
     mark("Time zone"),
-    mark("Storage"),
+    install_msg("Storage"),
     mark("Create your account"),
     mark("Software suites"),
     mark("Review your choices"),
-    mark("Install"),
+    install_msg("Install"),
 ];
 
 #[derive(Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -83,9 +96,10 @@ impl Device {
             .as_deref()
             .map(str::trim)
             .filter(|s| !s.is_empty())
-            .unwrap_or("Drive");
+            .map(|name| format!("{name} · "))
+            .unwrap_or_default();
         format!(
-            "{model} · {} GiB · {}{}",
+            "{model}{} GiB · {}{}",
             gib(self.size, region),
             self.path,
             self.tran
@@ -127,6 +141,8 @@ pub struct Account {
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Request {
+    #[serde(default)]
+    pub oem: bool,
     pub version: u8,
     pub storage: Storage,
     pub account: Account,
@@ -209,7 +225,7 @@ impl Discovery {
                 2,
                 3,
             ),
-            _ => return Err(mark("Unsupported architecture or firmware mode").into()),
+            _ => return Err(install_msg("Unsupported architecture or firmware mode").into()),
         };
         Ok(layout)
     }
@@ -250,7 +266,9 @@ impl Discovery {
             .disks
             .iter()
             .find(|d| d.device.path == storage.disk && d.fingerprint == storage.fingerprint)
-            .ok_or(mark("Disk changed since review; review storage again"))?;
+            .ok_or(install_msg(
+                "Disk changed since review; review storage again",
+            ))?;
         if let Some(reason) = &disk.unavailable {
             return Err(reason.clone());
         }
@@ -260,7 +278,7 @@ impl Discovery {
                     && storage.root.is_empty()
                     && storage.boot.is_empty() => {}
             "erase" => {
-                return Err(mark(
+                return Err(install_msg(
                     "Select a drive with room for an 8 GiB root and the boot partitions",
                 )
                 .into());
@@ -276,7 +294,7 @@ impl Discovery {
                         .iter()
                         .any(|p| p.path == storage.boot) => {}
             _ => {
-                return Err(mark(
+                return Err(install_msg(
                     "Select separate compatible root and boot partitions on the selected disk",
                 )
                 .into());
@@ -287,6 +305,7 @@ impl Discovery {
 }
 
 pub struct Wizard {
+    pub mode: Mode,
     pub step: usize,
     pub reached: usize,
     pub language: Language,
@@ -312,6 +331,7 @@ pub struct Wizard {
 impl Default for Wizard {
     fn default() -> Self {
         Self {
+            mode: Mode::Standard,
             step: 0,
             reached: 0,
             language: Language::session(),
@@ -386,7 +406,10 @@ impl Wizard {
     }
 
     pub fn storage(&self) -> Result<Storage, String> {
-        let (disk, fingerprint) = self.disk.clone().ok_or(mark("Select an available drive"))?;
+        let (disk, fingerprint) = self
+            .disk
+            .clone()
+            .ok_or(install_msg("Select an available drive"))?;
         let filesystem = if self.prepared {
             match self
                 .selected_disk()
@@ -395,7 +418,7 @@ impl Wizard {
             {
                 Some("xfs") => Filesystem::Xfs,
                 Some("f2fs") => Filesystem::F2fs,
-                _ => return Err(mark("Select a prepared root partition").into()),
+                _ => return Err(install_msg("Select a prepared root partition").into()),
             }
         } else {
             self.filesystem
@@ -450,6 +473,7 @@ impl Wizard {
                 Err(mark("Choose a valid region and keyboard layout").into())
             }
             2 if !zones::valid(&self.timezone) => Err(mark("Choose a valid time zone").into()),
+            3 if self.mode == Mode::FirstBoot => Ok(()),
             3 => self.storage().map(|_| ()),
             5 => {
                 validate_suites(&self.suites, &self.discovery.arch)?;
@@ -472,20 +496,29 @@ impl Wizard {
     pub fn next_step(&mut self) -> Result<(), String> {
         self.validate(self.step)?;
         if self.step < 6 {
-            self.step += 1;
+            self.step = self
+                .steps()
+                .iter()
+                .copied()
+                .find(|&i| i > self.step)
+                .unwrap_or(6);
             self.reached = self.reached.max(self.step);
         }
         Ok(())
     }
 
     pub fn request(&self) -> Result<Request, String> {
-        for step in [1, 2, 3, 4, 5] {
+        if self.mode == Mode::FirstBoot {
+            return Err(mark("Invalid installer request").into());
+        }
+        for &step in self.steps() {
             self.validate(step)?;
         }
         if !self.acknowledgement {
-            return Err(mark("I understand the listed disk changes").into());
+            return Err(install_msg("I understand the listed disk changes").into());
         }
         Ok(Request {
+            oem: self.mode == Mode::Oem,
             version: VERSION,
             storage: self.storage()?,
             account: self.account.clone(),
@@ -551,31 +584,31 @@ impl Wizard {
         Some(((available - swap) as f64 / gib, swap as f64 / gib))
     }
 
-    pub fn review(&self) -> Result<Vec<(String, String)>, String> {
+    fn disk_review(&self) -> Result<Vec<(String, String)>, String> {
         let storage = self.storage()?;
-        let tr = |s: &str| translate(s, self.language);
+        let install_tr = |s: &str| translate(s, self.language);
         let mut rows = vec![
             (
-                tr("Disk"),
+                install_tr("Disk"),
                 self.selected_disk()
                     .expect("storage validated")
                     .device
                     .label(self.preferences().formats()),
             ),
             (
-                tr("Installation method"),
-                tr(if self.prepared {
+                install_tr("Installation method"),
+                install_tr(if self.prepared {
                     "Use prepared partitions"
                 } else {
                     "Erase disk and install UFlinux"
                 }),
             ),
             (
-                tr("Root filesystem"),
+                install_tr("Root filesystem"),
                 storage.filesystem.name().to_uppercase(),
             ),
             (
-                tr("Boot layout"),
+                install_tr("Boot layout"),
                 format!(
                     "{} · {}",
                     self.discovery.mode.to_uppercase(),
@@ -585,77 +618,94 @@ impl Wizard {
         ];
         if self.prepared {
             rows.push((
-                tr("Root and boot"),
+                install_tr("Root and boot"),
                 format!("{} · {}", storage.root, storage.boot),
             ));
         } else {
             let boot = match self.discovery.mode.as_str() {
-                "uefi" => tr("EFI system partition (1 GiB)"),
-                "bios" => tr("BIOS boot partition (1 MiB) and boot filesystem (1 GiB)"),
-                _ => tr("PReP partition (8 MiB) and boot filesystem (1 GiB)"),
+                "uefi" => install_tr("EFI system partition (1 GiB)"),
+                "bios" => install_tr("BIOS boot partition (1 MiB) and boot filesystem (1 GiB)"),
+                _ => install_tr("PReP partition (8 MiB) and boot filesystem (1 GiB)"),
             };
             rows.push((
-                tr("New partitions"),
+                install_tr("New partitions"),
                 format!(
                     "{boot} · {} ({})",
                     storage.filesystem.name().to_uppercase(),
-                    tr("remaining space")
+                    install_tr("remaining space")
                 ),
             ));
         }
         if let Some((free, swap)) = self.estimate(&storage) {
-            rows.push((tr("Estimated free space after installation and swap"), {
-                let p = self.preferences();
-                let decimal = |n| {
-                    uflinux_locale::format::render(p.formats(), 4, n)
-                        .unwrap_or_else(|| format!("{n:.1}"))
-                };
-                format!("≈ {} GiB (swap ≈ {} GiB)", decimal(free), decimal(swap))
-            }));
+            rows.push((
+                install_tr("Estimated free space after installation and swap"),
+                {
+                    let p = self.preferences();
+                    let decimal = |n| {
+                        uflinux_locale::format::render(p.formats(), 4, n)
+                            .unwrap_or_else(|| format!("{n:.1}"))
+                    };
+                    format!("≈ {} GiB (swap ≈ {} GiB)", decimal(free), decimal(swap))
+                },
+            ));
         }
-        rows.extend([
-            (tr("Language"), self.language.native()),
-            (
-                tr("Regional formats"),
-                uflinux_locale::name(self.preferences().formats(), self.language.locale),
-            ),
-            (
-                tr("Keyboard layout"),
-                uflinux_locale::keyboard_name(
-                    &self.preferences().keyboard_id(),
-                    self.language.locale,
+        Ok(rows)
+    }
+
+    pub fn review(&self) -> Result<Vec<(String, String)>, String> {
+        let tr = |s: &str| translate(s, self.language);
+        let mut rows = if self.mode == Mode::FirstBoot {
+            vec![]
+        } else {
+            self.disk_review()?
+        };
+        if self.mode == Mode::Oem {
+            rows.push((tr(OEM), tr(OEM_NOTE)));
+        } else {
+            rows.extend([
+                (tr("Language"), self.language.native()),
+                (
+                    tr("Regional formats"),
+                    uflinux_locale::name(self.preferences().formats(), self.language.locale),
                 ),
-            ),
-            (tr("Time zone"), self.timezone.clone()),
-            (
-                tr("Account"),
-                format!(
-                    "{} · {}@{}",
-                    self.account.name, self.account.user, self.account.hostname
+                (
+                    tr("Keyboard layout"),
+                    uflinux_locale::keyboard_name(
+                        &self.preferences().keyboard_id(),
+                        self.language.locale,
+                    ),
                 ),
-            ),
-        ]);
-        let selected = suites(&self.discovery.arch)
-            .filter(|s| self.suites.contains(s.id))
-            .map(|s| tr(s.name))
-            .collect::<Vec<_>>();
-        rows.push((
-            tr("Software suites"),
-            if selected.is_empty() {
-                tr(mark("None"))
-            } else {
-                selected.join(", ")
-            },
-        ));
-        if self.software.nvidia {
+                (tr("Time zone"), self.timezone.clone()),
+                (
+                    tr("Account"),
+                    format!(
+                        "{} · {}@{}",
+                        self.account.name, self.account.user, self.account.hostname
+                    ),
+                ),
+            ]);
+            let selected = suites(&self.discovery.arch)
+                .filter(|s| self.suites.contains(s.id))
+                .map(|s| tr(s.name))
+                .collect::<Vec<_>>();
+            rows.push((
+                tr("Software suites"),
+                if selected.is_empty() {
+                    tr(mark("None"))
+                } else {
+                    selected.join(", ")
+                },
+            ));
+        }
+        if self.mode != Mode::FirstBoot && self.software.nvidia {
             let note = if self.software.connected {
-                mark(
+                install_msg(
                     "UFlinux will download the NVIDIA driver and boot its kernel by default. The stock kernel stays available in the boot menu.",
                 )
             } else {
-                mark("Offline. Install the NVIDIA driver later in Settings.")
+                install_msg("Offline. Install the NVIDIA driver later in Settings.")
             };
-            rows.push((tr(mark("NVIDIA graphics detected")), tr(note)));
+            rows.push((tr(install_msg("NVIDIA graphics detected")), tr(note)));
         }
         Ok(rows)
     }
@@ -675,7 +725,7 @@ pub fn validate_account(account: &Account) -> Result<(), String> {
             .all(|&c| valid_lower(c) || [b'_', b'-'].contains(&c))
         || matches!(account.user.as_str(), "root" | "live" | "greetd")
     {
-        return Err("Invalid user name".into());
+        return Err(mark("Invalid user name").into());
     }
     let hostname = account.hostname.as_bytes();
     if hostname.is_empty()
@@ -683,13 +733,13 @@ pub fn validate_account(account: &Account) -> Result<(), String> {
         || !valid_lower(hostname[0])
         || !hostname.iter().all(|&c| valid_lower(c) || c == b'-')
     {
-        return Err("Invalid hostname".into());
+        return Err(mark("Invalid hostname").into());
     }
     if !(1..=128).contains(&account.name.chars().count()) || forbidden(&account.name) {
-        return Err("Invalid display name".into());
+        return Err(mark("Invalid display name").into());
     }
     if !(8..=1024).contains(&account.password.chars().count()) || forbidden(&account.password) {
-        return Err("Invalid password".into());
+        return Err(mark("Invalid password").into());
     }
     Ok(())
 }
@@ -702,7 +752,7 @@ pub fn discover() -> Result<Discovery, String> {
     if !output.status.success() {
         return Err(serde_json::from_slice::<Event>(&output.stdout)
             .map(|ev| ev.message)
-            .unwrap_or_else(|_| mark("Could not inspect disks.").into()));
+            .unwrap_or_else(|_| install_msg("Could not inspect disks.").into()));
     }
     let discovery: Discovery = serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())?;
     if discovery.version != VERSION {
@@ -712,12 +762,16 @@ pub fn discover() -> Result<Discovery, String> {
 }
 
 pub fn install(
-    request: Request,
+    request: Submission,
     mut update: impl FnMut(Event),
     replies: std::sync::mpsc::Receiver<bool>,
 ) -> Result<(), String> {
+    let (backend, action) = match &request {
+        Submission::Setup(_) => ("/usr/libexec/uflinux-oobe-backend", "--apply"),
+        Submission::Install(_) => (BACKEND, "--install"),
+    };
     let mut child = Command::new("doas")
-        .args(["-n", BACKEND, "--install"])
+        .args(["-n", backend, action])
         .process_group(0)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -764,8 +818,9 @@ pub fn install(
     if status.success() && complete {
         Ok(())
     } else {
-        Err(error
-            .unwrap_or_else(|| mark("Installation failed. The target may be incomplete.").into()))
+        Err(error.unwrap_or_else(|| {
+            install_msg("Installation failed. The target may be incomplete.").into()
+        }))
     }
 }
 
@@ -822,6 +877,54 @@ mod tests {
             repeat: "example password".into(),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn oem_skips_personal_pages_but_requires_disk_confirmation() {
+        let mut w = wizard();
+        w.choose_install(Mode::Oem);
+        w.next_step().unwrap();
+        assert_eq!(w.step, 3);
+        assert!(w.next_step().is_err());
+        w.select_disk("/dev/nvme0n1".into(), "reviewed".into());
+        w.next_step().unwrap();
+        assert_eq!(w.step, 6);
+        assert!(w.submission().is_err());
+        w.acknowledgement = true;
+        let request = w.request().unwrap();
+        assert!(
+            request.oem && request.account.user.is_empty() && request.account.password.is_empty()
+        );
+        assert!(w.review().unwrap().iter().all(|(k, _)| k != "Account"));
+        w.previous();
+        assert_eq!(w.step, 3);
+        w.previous();
+        assert_eq!(w.step, 0);
+    }
+
+    #[test]
+    fn setup_without_disks_uses_a_restricted_request() {
+        let mut w = wizard();
+        w.mode = Mode::FirstBoot;
+        w.discovery.disks.clear();
+        w.disk = None;
+        w.software.nvidia = true;
+        assert!(w.request().is_err());
+        assert!(
+            w.review()
+                .unwrap()
+                .iter()
+                .all(|(k, _)| !matches!(k.as_str(), "Disk" | "NVIDIA graphics detected"))
+        );
+        let mut data = serde_json::to_value(w.submission().unwrap()).unwrap();
+        assert!(data.get("storage").is_none() && data.get("nvidia").is_none());
+        let mut request: SetupRequest = serde_json::from_value(data.clone()).unwrap();
+        request.console = Some("../bad".into());
+        assert!(request.validate("x86_64").is_err());
+        data["target"] = "/dev/vda".into();
+        assert!(serde_json::from_value::<SetupRequest>(data).is_err());
+        w.repeat.clear();
+        assert!(w.submission().is_err());
     }
 
     #[test]
@@ -932,7 +1035,7 @@ mod tests {
         wizard.discovery.disks[0].device.size = MIN_DISK - 1;
         assert!(wizard.storage().is_err());
         wizard.discovery.disks[0].device.size = MIN_DISK;
-        wizard.discovery.disks[0].unavailable = Some(mark("Drive is in use").into());
+        wizard.discovery.disks[0].unavailable = Some(install_msg("Drive is in use").into());
         assert!(wizard.storage().is_err());
     }
 

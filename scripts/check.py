@@ -125,10 +125,10 @@ assert hashlib.sha256((ROOT / "aports/uflinux/uflinux-webbrowser.ec384.pub").rea
 for device_id, device in devices.items():
     if device["nura"]:
         assert set(device["arches"]) <= set(nura["arches"]), f"{device_id} uses Nura on an unpinned architecture"
-for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-install", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
+for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
     ast.parse(path.read_text(), filename=str(path))
 for path in [*ROOT.glob("scripts/*.sh"), *ROOT.glob("tests/*.sh"), *ROOT.glob("profiles/*.sh"), *ROOT.glob("aports/*/APKBUILD"),
-             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
+             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-live-session", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh")], *[ROOT / "settings/oobe/data" / ("uflinux-oobe-" + suffix) for suffix in ("console", "prepare", "session")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
     subprocess.run(["sh", "-n", str(path)], check=True)
 for path in (ROOT / "aports/uflinux").glob("*.xml"):
     ET.parse(path)
@@ -293,7 +293,7 @@ assert glibc_string["sha512"] in musl, "musl must verify the locked glibc-string
 assert glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
 )
-for origin in ("pila", "musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-settings"):
+for origin in ("pila", "musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
     assert recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix"
 for name, digest in lock["image"]["patches"].items():
@@ -313,7 +313,7 @@ for origin in ("connman", "gpu-screen-recorder"):
     for flag in ("clang-23", "-O3", "-flto=full", "-fprofile-generate", "-fprofile-use=", "llvm-bolt"):
         assert flag in recipe, f"{origin} recipe is missing {flag}"
 assert "debug" not in profile, "Settings release profile must use Cargo's default debug level"
-for origin in ("uflinux-settings",):
+for origin in ("uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe = (ROOT / "aports" / origin / "APKBUILD").read_text()
     assert "unset CARGO_PROFILE_RELEASE_DEBUG" in recipe, f"{origin} must clear abuild's debug override"
 # Every boot entry is rendered by the one generator, and it has to append the
@@ -346,7 +346,7 @@ assert records.get("mitigations") == "off", \
     "The shipped boot policy must carry exactly one mitigations assignment"
 assert records.get("boot_menu") == "menu", \
     "The packaged boot policy must default to a visible menu"
-installer = (ROOT / "aports/uflinux/uflinux-install").read_text()
+installer = (ROOT / "aports/uflinux-install/uflinux-install").read_text()
 assert "UFLINUX_BOOT_MENU=boot_menu(records)" in installer, \
     "The installer must decide the menu of the machine it installs"
 assert 'write(target, "etc/uflinux/boot.conf", boot_policy(records))' in installer, \

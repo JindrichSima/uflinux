@@ -68,6 +68,19 @@ struct Active {
     profile: String,
     controls: Vec<BluetoothControl>,
     child: Option<gio::Subprocess>,
+    polling: bool,
+}
+impl Active {
+    // A user operation takes precedence over a speculative read. Invalidate
+    // the old token before starting a replacement so a late reply is harmless.
+    fn cancel_poll(&mut self) {
+        if std::mem::take(&mut self.polling) {
+            self.token = files::unique();
+            if let Some(child) = self.child.take() {
+                child.force_exit();
+            }
+        }
+    }
 }
 impl Drop for Active {
     fn drop(&mut self) {
@@ -144,7 +157,7 @@ impl Modules {
             if let Some(a) = active.get(&d.path) {
                 d.module_error = !a.error.is_empty();
                 d.module_error_reason.clone_from(&a.error);
-                d.busy = a.child.is_some();
+                d.busy = a.child.is_some() && !a.polling;
                 d.alerts = a.alerts.clone();
                 d.controls = a.controls.clone();
                 d.module = a.profile.clone();
@@ -184,6 +197,19 @@ impl Modules {
             }
         }
     }
+    pub(super) fn poll(&self, client: &Rc<Client>, device: &BluetoothDevice) {
+        let mut active = self.active.borrow_mut();
+        let Some(a) = active.get_mut(&device.path) else {
+            return;
+        };
+        if a.child.is_some() || !a.queue.is_empty() || a.initial {
+            return;
+        }
+        if run(client, a, device, serde_json::json!({"op":"probe"})).is_ok() {
+            a.polling = true;
+        }
+    }
+
     pub(super) fn probe(&self, client: &Rc<Client>, device: &BluetoothDevice) -> Result<()> {
         let mut active = self.active.borrow_mut();
         let a = active.get_mut(&device.path).ok_or("Device disconnected")?;
@@ -251,6 +277,7 @@ impl Modules {
         }
         let mut active = self.active.borrow_mut();
         let a = active.get_mut(&d.path).ok_or("Device disconnected")?;
+        a.cancel_poll();
         if a.child.is_some() {
             return Err("Device is busy".into());
         }
@@ -447,6 +474,7 @@ fn run(
     d: &BluetoothDevice,
     mut msg: serde_json::Value,
 ) -> Result<()> {
+    a.cancel_poll();
     if a.child.is_some() {
         return Err("Device is busy".into());
     }
@@ -481,6 +509,20 @@ fn run(
                 return;
             };
             a.child = None;
+            if std::mem::take(&mut a.polling) {
+                // A failed background read must not replace confirmed controls,
+                // post an error or advance a preset queue.
+                if let Ok(Ok(controls)) = result
+                    && !controls.is_empty()
+                    && !obex::locked()
+                    && controls != a.controls
+                {
+                    a.controls = controls;
+                    drop(active);
+                    client.render();
+                }
+                return;
+            }
             if msg["op"] == "notify" {
                 drop(active);
                 client.render();

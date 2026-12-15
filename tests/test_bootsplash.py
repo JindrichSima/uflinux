@@ -31,7 +31,9 @@ case "${0##*/}:$1" in
  plymouthd:*)
   [ "${FAIL_STAGE:-}" != daemon ] || exit 1
   for arg do case "$arg" in --pid-file=*) printf '%s\\n' "${SPLASH_TEST_PID:-99999999}" > "${arg#*=}";; esac; done ;;
- plymouth:show-splash) [ "${FAIL_STAGE:-}" != show ] || exit 1 ;;
+ plymouth:show-splash)
+  if [ -n "${EXPECT_CARD:-}" ]; then [ -c "$EXPECT_CARD" ] || exit 1; fi
+  [ "${FAIL_STAGE:-}" != show ] || exit 1 ;;
  plymouth:quit) rm -f "$SPLASH_TEST_PIDFILE" ;;
 esac
 exit 0
@@ -65,6 +67,26 @@ exit 0
         self.helper.write_text(self.helper.read_text().replace('/run/udev/data', str(self.root / 'udev')))
         self.run_helper('start')
         self.assertIn('quiet console=ttyS0 plymouth.ignore-udev', self.log.read_text())
+
+    def test_native_driver_replaced_card_zero_before_direct_rendering(self):
+        self.devices()
+        self.state.mkdir(mode=0o700)
+        (self.state / 'initramfs-ready').touch()
+        self.helper.write_text(self.helper.read_text().replace('/run/udev/data', str(self.root / 'udev')))
+        card = self.root / 'dev/dri/card0'
+        native = card.with_name('card1')
+        card.rename(native)
+        self.env['EXPECT_CARD'] = str(card)
+        self.run_helper('start')
+        self.assertTrue((self.state / 'shown').exists())
+        self.assertFalse(card.is_symlink())
+        self.assertTrue(native.is_char_device())
+        # A daemon that acknowledged a request without holding a renderer
+        # must be replaced once normal device discovery finishes.
+        native.rename(card)
+        self.run_helper('settled')
+        self.assertEqual(self.log.read_text().count('plymouthd '), 2)
+        self.assertTrue(card.is_char_device())
 
     def test_handoff_waits_for_paint(self):
         self.devices()

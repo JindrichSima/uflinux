@@ -1,0 +1,59 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=uflinux-oobe
+# Keep the distribution version and supersede the former noarch subpackage.
+pkgver=0.1.0
+pkgrel=71
+pkgdesc="UFlinux graphical and console first-boot setup"
+url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
+arch="x86_64 aarch64 riscv64 ppc64le"
+license="GPL-3.0-only"
+makedepends="icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 pkgconf"
+checkdepends="icu-data-full xkeyboard-config"
+options="net"
+_workspace_version=0.1.0
+source="uflinux-settings-$_workspace_version.tar"
+builddir="$srcdir/uflinux-settings-$_workspace_version"
+export CARGO_INCREMENTAL=0
+export CARGO_PROFILE_TEST_DEBUG=0
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=s
+export CARGO_PROFILE_RELEASE_LTO=fat
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=8
+export CARGO_PROFILE_RELEASE_PANIC=abort
+
+prepare() {
+	default_prepare
+	cargo fetch --locked --target="$CTARGET"
+	# Normalized timestamps can hide local changes in a restored target cache.
+	local packages="-p uflinux-oobe -p uflinux-installer -p uflinux-installer-tui -p uflinux-installer-core -p settings-core -p uflinux-locale"
+	cargo clean $packages
+	cargo clean --release $packages
+}
+build() {
+	unset CARGO_PROFILE_RELEASE_DEBUG
+	RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-oobe" \
+		cargo auditable build -p uflinux-oobe --release --frozen
+}
+check() {
+	cargo test -p uflinux-oobe -p uflinux-installer-core --frozen
+}
+package() {
+	# These distribution packages are produced by independent build jobs.
+	depends="uflinux-defaults uflinux-setup-common doas sudo shadow util-linux-login
+		greetd cage dbus-x11 elogind icu-data-full xkeyboard-config xkeyboard-config-lang
+		tzdata font-noto-emoji gtk4.0>=4.24 libadwaita>=1.10"
+	local target="${CARGO_TARGET_DIR:-target}/release" program icon
+	for program in uflinux-oobe uflinux-oobe-tui; do
+		install -Dm755 "$target/$program" "$pkgdir/usr/bin/$program"
+	done
+	install -Dm755 "$target/uflinux-oobe-backend" "$pkgdir/usr/libexec/uflinux-oobe-backend"
+	for program in oobe/data/uflinux-oobe-*; do
+		install -Dm755 "$program" "$pkgdir/usr/libexec/${program##*/}"
+	done
+	for icon in installer/icons/*.svg; do
+		install -Dm644 "$icon" "$pkgdir/usr/share/uflinux/oobe-icons/${icon##*/}"
+	done
+	make -C po/oobe DESTDIR="$pkgdir" install
+}
+
+# The builder supplies the digest of the deterministic workspace archive.
+sha512sums=""

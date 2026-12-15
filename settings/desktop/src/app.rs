@@ -117,9 +117,8 @@ pub fn run() {
             quick_prepared: RefCell::new(std::collections::HashSet::new()),
             trim_scheduled: Rc::new(std::cell::Cell::new(false)),
         });
-        // Quick controls own their authorized actions, so they ask this process
-        // to start the authorization agent instead of it being registered up
-        // front for a session that may never authorize anything.
+        // Quick controls can request authorization before the first panel
+        // frame. Both paths share the session's single agent.
         let weak = Rc::downgrade(&app);
         app.quick.agent_request.replace(Some(Rc::new(move || {
             if let Some(app) = weak.upgrade() {

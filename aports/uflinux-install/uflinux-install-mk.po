@@ -1,0 +1,312 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Macedonian\n"
+"Language: mk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
+
+msgid "Usage:"
+msgstr "Користење:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: неуспешниот чекор не остави никаква трага"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: неуспешниот чекор застана по:"
+
+msgid "Unsupported root filesystem"
+msgstr "Неподдржана коренска датотека"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"Активното кернел не може да го прикачи {requested}; овој уред се инсталира "
+"како {supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"Активното кернел не може да го прикачи {requested}, и нема достапна коренска"
+" датотека што овој инсталер ја пишува"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"Активното кернел не ги поддржува ниту едните од овие датотеки: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: целта не содржи var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log нема грешки или предупредувања"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: последни записи во apk дневникот:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} мора да биде експлицитна точка за прикачување"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Се очекуваше точно едно прикачување на {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} мора да биде прикачено како {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} мора да биде за пишување и да има датотека UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} мора да биде поддржано од блок уред"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS на GPT бара една посветена BIOS партиција за подигнување од најмалку 1 "
+"MiB"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS на MBR бара најмалку 1 MiB пред првата партиција"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot мора да биде директно приклучена EFI системска партиција со тип на "
+"партиција EFI"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Извршете го овој инсталер со doas од живата сесија"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Изберете обично корисничко име што не е root, live или greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Невалидно име на хост"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr ""
+"Одбиваме да се користи директориум на жив систем како корен за инсталација"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot мора да биде посебна датотека"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"Целниот коренски датотечен систем мора да биде празен, со исклучок на "
+"директориумите boot и lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Неподдржана архитектура: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "Режимот BIOS е достапен само за x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI не е поддржан за {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "Системската партиција EFI мора да биде FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk е потребно за инсталациите BIOS и PowerPC"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Подигнете го ISO {arch} преку UEFI; инсталацијата на U-Boot специфична за "
+"таблата е надвор од овој инсталер"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk мора да идентификува целосен блок уред"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk мора да идентификува целосен диск, а не партиција"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Одбиваме да се запише подигнувач на диск што содржи прикачени живи медиуми"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Датотеката за подигнување не е на --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC бара постојана PReP партиција за подигнување"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr ""
+"Не може да се прегледа табелата на партиции на дискот за подигнување BIOS"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot мора да биде FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA хардверот се промени по прегледот"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr ""
+"UEFI променливите не се достапни; подигнете го инсталерот во режим UEFI"
+
+msgid "Unsupported software suite"
+msgstr "Неподдржана софтверска збирка"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Репозиториот за потпишани медиуми за инсталација не е достапен"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Медиумот за инсталација му недостасува репозиториј за кернел"
+
+msgid "Preparing storage"
+msgstr "Припрема на складиштето"
+
+msgid "Installing base system"
+msgstr "Инсталирање на основниот систем"
+
+msgid "Installing NVIDIA drivers"
+msgstr "Инсталирање на NVIDIA драјвери"
+
+msgid "Installing software suites"
+msgstr "Инсталирање на софтверски збирки"
+
+msgid "Configuring the system"
+msgstr "Конфигурирање на системот"
+
+msgid "Finishing installation"
+msgstr "Завршување на инсталацијата"
+
+msgid "Could not install optional software"
+msgstr "Неможе да се инсталира опционалниот софтвер"
+
+msgid "Retry? [y/N] "
+msgstr "Обид повторно? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Недостасува NVIDIA кернел"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Недостасува NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "Неочекувана распоредба на менито за старт"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr ""
+"Откриено загадување на живо сметка; не ставајте го овој систем во старт"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr ""
+"Недостасуваат инсталирани кернел-модули; не може да се изгради initramfs"
+
+msgid "Skipped software"
+msgstr "Прескокнат софтвер"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Бекендот на инсталаторот бара UFLinux сесија во живо"
+
+msgid "Invalid installer target"
+msgstr "Невалидна цел на инсталаторот"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Инсталирај на прикачени, претходно форматираните партиции без да ги "
+"форматираш."
+
+msgid "Options"
+msgstr "Опции"
+
+msgid "Show this help message and exit."
+msgstr "Прикажи ја оваа порака за помош и излези."
+
+msgid "Mount point of the installation root."
+msgstr "Точка за прикачување на коренот на инсталацијата."
+
+msgid "User name for the new account."
+msgstr "Корисничко име за новата сметка."
+
+msgid "Host name for the installed system."
+msgstr "Име на хост за инсталираниот систем."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Целосен диск за користење за бут-терминаторот."
+
+msgid "Select the boot mode."
+msgstr "Избери го режимот на старт."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Коренски датотечен систем; оној што кернелот на овој уред може да го "
+"прикачи, со приоритет на XFS, ако не е даден"
+
+msgid "Print the installation plan and exit."
+msgstr "Исчисти го планот за инсталација и излези."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Преземи софтверска збирка по инсталирањето од медиум. Може да се повторува."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Офлајн. Инсталирај го NVIDIA драјверот подоцна во Поставките."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Постоечките датотеки во целниот датотечен систем за старт може да се заменат.\n"
+"Внеси {confirmation} за инсталација: "
+
+msgid "Installation cancelled"
+msgstr "Инсталацијата е откажана"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "Лозинка за {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "Користи најмалку осум знаци, без двојници или нови редови"
+
+msgid "Repeat password: "
+msgstr "Повтори лозинка: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "Лозинките не се совпаѓаат"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Веќе се извршува друга UFLinux инсталација"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Инсталацијата е завршена. Откачи ги целните датотечни системи пред рестарт."
+
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"При OEM-инсталација, личните поставки се одложуваат до првото подигнување"
+
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Овозможи му на сопственикот да го заврши поставувањето при првото "
+"подигнување."

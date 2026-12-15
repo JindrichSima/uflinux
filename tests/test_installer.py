@@ -14,11 +14,46 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import builder
 
-PACKAGE = Path(__file__).resolve().parents[1] / "aports/uflinux/uflinux-install"
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "aports/uflinux-install/uflinux-install"
+sys.path.insert(0, str(ROOT / "aports/uflinux"))
 loader = importlib.machinery.SourceFileLoader("uflinux_installer", str(PACKAGE))
 spec = importlib.util.spec_from_loader(loader.name, loader)
 installer = importlib.util.module_from_spec(spec)
 loader.exec_module(installer)
+worker = ROOT / "settings/oobe/data/uflinux-oobe-apply"
+loader = importlib.machinery.SourceFileLoader("uflinux_oobe", str(worker))
+oobe = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+loader.exec_module(oobe)
+
+
+class InstallerPackageTests(unittest.TestCase):
+    def test_installer_is_a_single_distribution_package_with_legacy_names(self):
+        old = {"uflinux-installer", "uflinux-installer-ui", "uflinux-installer-backend",
+               "uflinux-installer-tui"}
+        self.assertEqual(builder.PACKAGE_NAMES["uflinux-install"], {"uflinux-install"})
+        self.assertIn("uflinux-install", builder.CARGO_ORIGINS)
+        self.assertEqual(builder.package_version("uflinux-install", "2.3.4"), "2.3.4")
+        for arch in builder.ARCHES:
+            self.assertIn("uflinux-install", builder.allowed_packages(arch))
+            self.assertTrue(old.isdisjoint(builder.allowed_packages(arch)))
+        recipe = PACKAGE.with_name("APKBUILD")
+        provides, replaces, version = subprocess.check_output(
+            ["sh", "-ec", '. "$1"; echo $provides; echo $replaces; echo "$pkgver-r$pkgrel"',
+             "test", recipe], text=True).splitlines()
+        self.assertEqual(set(provides.split()), {f"{name}={version}" for name in old})
+        self.assertEqual(set(replaces.split()), old)
+
+    def test_live_media_and_cli_catalogs(self):
+        for profile in ("genapkovl-uflinux.sh", "mkimg.uflinux.sh"):
+            packages = (ROOT / "profiles" / profile).read_text().split()
+            self.assertIn("uflinux-install", packages)
+            self.assertFalse(any(name.startswith("uflinux-installer") for name in packages))
+        languages = (PACKAGE.parent / "GNOME-LINGUAS").read_text().splitlines()
+        catalogs = {f"uflinux-install-{code}.po" for code in languages if code and not code.startswith("#")}
+        sources = subprocess.check_output(
+            ["sh", "-ec", '. "$1"; echo $source', "test", PACKAGE.with_name("APKBUILD")], text=True)
+        self.assertEqual({name for name in sources.split() if name.endswith(".po")}, catalogs)
 
 
 class MountTests(unittest.TestCase):
@@ -53,6 +88,82 @@ class InstallerTests(unittest.TestCase):
     def args(self, target, **overrides):
         return SimpleNamespace(**dict(dict(target=str(target), user="alice", hostname="uflinux", arch="x86_64",
                                           boot_mode="bios", boot_disk=None, dry_run=True), **overrides))
+
+    def test_oem_cli_has_no_owner_or_software(self):
+        for conflict in (["--user", "alice"], ["--hostname", "pc"], ["--suite", "office"]):
+            with patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
+                installer.main(["--target", "/mnt", "--oem", *conflict])
+        with patch.object(installer, "preflight", return_value={"oem": True}) as preflight, \
+                patch("sys.stdout", io.StringIO()):
+            self.assertEqual(installer.main(["--target", "/mnt", "--oem", "--dry-run"]), 0)
+        args = preflight.call_args.args[0]
+        self.assertIsNone(args.user)
+        self.assertEqual(args.hostname, "uflinux")
+        self.assertTrue(args.oem)
+
+    def test_only_oem_targets_carry_setup(self):
+        for oem in (False, True):
+            with tempfile.TemporaryDirectory() as d, patch.object(installer, "firmware_world", return_value=""):
+                root = Path(d)
+                installer.make_overlay(root, self.args("/mnt", oem=oem), "/media/apks\n")
+                world = (root / "etc/apk/world").read_text().splitlines()
+                self.assertEqual("uflinux-oobe" in world, oem)
+                self.assertNotIn("uflinux-live", world)
+                self.assertNotIn("uflinux-install", world)
+                self.assertIn("root:!:", (root / "etc/shadow").read_text())
+
+    def test_oobe_worker_has_no_installer_operations(self):
+        for arg in ("--apply-mounted", "--install", "--user", "--target", "--oem"):
+            with self.subTest(arg=arg), patch.object(oobe, "apply_setup") as apply:
+                self.assertEqual(oobe.main([arg]), 2)
+                apply.assert_not_called()
+        with patch.object(oobe.os, "geteuid", return_value=1000):
+            with self.assertRaisesRegex(oobe.InstallError, "Setup is not pending"):
+                oobe.main([])
+
+    def test_first_boot_can_retry_and_skip_individual_suites(self):
+        request = {"suites": ["office", "graphics", "htpc"]}
+        state = {"installed": []}
+        progress = oobe.Progress(dict(nvidia=False, suites=request["suites"]), True)
+        with tempfile.TemporaryDirectory() as directory, patch("sys.stdout", io.StringIO()), \
+                patch.object(progress, "retry", side_effect=[True, False]) as retry, \
+                patch.object(oobe, "stream_command", side_effect=[OSError(), None, OSError(), None]), \
+                patch("sys.stderr", io.StringIO()):
+            path = Path(directory) / "progress"
+            oobe.setup_suites(request, "x86_64", state, path, progress)
+            self.assertEqual([call.args[0] for call in retry.call_args_list], ["office", "graphics"])
+            self.assertEqual(json.loads(path.read_text()), {"installed": ["office", "htpc"]})
+
+    def test_setup_restores_normal_local_and_serial_login(self):
+        normal = ("tty2::respawn:/sbin/getty 38400 tty2\n"
+                  "ttyAMA0::respawn:/sbin/getty -L 115200 ttyAMA0 vt100\n"
+                  "::shutdown:/sbin/openrc shutdown\n")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "inittab"
+            path.write_text(normal.replace("/sbin/getty", "/usr/libexec/uflinux-oobe-console"))
+            path.chmod(0o644)
+            for _ in range(2):
+                oobe.restore_consoles(path)
+                self.assertEqual(path.read_text(), normal)
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o644)
+
+    def test_resume_skips_installed_suites_without_saving_secrets(self):
+        request = {"suites": ["office", "graphics"], "account": {"password": "test-secret"}}
+        state = {"installed": ["office"]}
+        progress = installer.Progress(dict(nvidia=False, suites=request["suites"]), True)
+        with tempfile.TemporaryDirectory() as directory, patch.object(oobe, "stream_command") as stream, \
+                patch.object(installer, "target_runtime") as mount, patch("sys.stdout", io.StringIO()):
+            journal = Path(directory) / "progress"
+            oobe.setup_suites(request, "x86_64", state, journal, progress)
+            mount.assert_not_called()
+            self.assertEqual(stream.call_count, 1)
+            command = stream.call_args.args[0]
+            self.assertEqual(command[0], "apk")
+            self.assertIn("gimp", command)
+            self.assertEqual(json.loads(journal.read_text()), {"installed": ["office", "graphics"]})
+            self.assertEqual(stat.S_IMODE(journal.stat().st_mode), 0o600)
+            oobe.setup_suites(request, "x86_64", state, journal, progress)
+            self.assertEqual(stream.call_count, 1)
 
     def test_guided_locale_defaults(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -353,7 +464,7 @@ class SoftwareTests(unittest.TestCase):
     def test_only_supported_nvidia_graphics_devices_count(self):
         with tempfile.TemporaryDirectory() as tmp:
             pci = Path(tmp)
-            denylist = PACKAGE.parents[2] / "settings/data/nvidia-noopen-pciids.txt"
+            denylist = ROOT / "settings/data/nvidia-noopen-pciids.txt"
 
             def device(slot, pci_id, vendor="0x10de", kind="0x030000"):
                 path = pci / slot
@@ -374,7 +485,7 @@ class SoftwareTests(unittest.TestCase):
                 self.assertFalse(installer.supported_nvidia("x86_64", pci, denylist))
 
     def test_grub_preserves_stock_and_boots_nvidia_first(self):
-        stock = installer.output("sh", str(PACKAGE.with_name("uflinux-boot-menu")), "/vmlinuz-uflinux-x86_64",
+        stock = installer.output("sh", str(ROOT / "aports/uflinux/uflinux-boot-menu"), "/vmlinuz-uflinux-x86_64",
                                  "/intel-ucode.img /initramfs-uflinux-x86_64", "", "root=UUID=abc rw", "/grub")
         cfg = installer.nvidia_menu(stock)
         start, rest = cfg.split("# uflinux-nvidia begin\n")

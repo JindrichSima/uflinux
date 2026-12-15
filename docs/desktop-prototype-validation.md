@@ -54,13 +54,19 @@ Run `cargo test -p settings-ui --lib quick_panels -- --ignored` from
 `settings/` in a private Wayland session with D-Bus. The GTK test feeds
 synthetic snapshots to all four resident panels and checks tab sizes, radio
 controls, authentication, audio streams, battery and brightness controls,
-Bluetooth navigation and pairing. To capture each state, point
+Bluetooth navigation and pairing. It checks wrapped names, audio device
+removal and scrollbar clearance on long lists and Bluetooth details.
+During refreshes it verifies Wi-Fi scan timing, Bluetooth polling while
+visible, stable control positions and keyboard focus. To capture each
+state, point
 `UFLINUX_QUICK_SCREENSHOTS` at an existing directory and install `grim`.
 Run once per theme and include a small output with Czech translations.
 The CLI frame probe accepts `--include-bluetooth` to exercise the Bluetooth
 panel even on a headless system without an adapter.
 
 `tests/start-menu-ui.py` checks the taskbar panels through AT-SPI.
+`tests/settings-audio-protocol.py` exercises the Sound device list with
+PipeWire, including selection, the current device marker, Escape and Back.
 `tests/settings-ui-protocol.py` checks the full Settings window.
 `tests/settings-vpn-bluetooth-protocol.py` drives
 the daemon against the BlueZ and ConnMan VPN fixtures in `tests/`, covering

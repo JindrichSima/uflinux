@@ -5,137 +5,9 @@ use gtk::prelude::*;
 use settings_core::*;
 use std::{cell::RefCell, rc::Rc, time::Duration};
 
-fn fixture() -> Snapshot {
-    let mut s = Snapshot::default();
-    s.network.available = true;
-    for kind in ["wifi", "ethernet"] {
-        s.network.technologies.push(Technology {
-            kind: kind.into(),
-            powered: true,
-            ..Default::default()
-        });
-    }
-    for (name, state, strength) in [
-        ("Studio", "online", 98),
-        (
-            "Guest network with a very long name that needs truncation",
-            "idle",
-            74,
-        ),
-        ("Library", "idle", 48),
-    ] {
-        s.network.services.push(Service {
-            name: name.into(),
-            state: state.into(),
-            strength,
-            kind: "wifi".into(),
-            security: vec!["wpa2".into()],
-            ..Default::default()
-        });
-    }
-    s.vpn.available = true;
-    s.vpn.tunnels.push(VpnTunnel {
-        name: "Home".into(),
-        kind: "WireGuard".into(),
-        state: "idle".into(),
-        ..Default::default()
-    });
-    let bt = &mut s.bluetooth;
-    bt.available = true;
-    bt.enabled = true;
-    bt.powered = true;
-    bt.running = true;
-    bt.devices.push(BluetoothDevice {
-        path: "/org/bluez/hci0/dev_11_22_33_44_55_66".into(),
-        address: "11:22:33:44:55:66".into(),
-        name: "Studio Buds".into(),
-        icon: "audio-headphones".into(),
-        connected: true,
-        paired: true,
-        controls: [
-            ("left", "Left", "86%"),
-            ("right", "Right", "79%"),
-            ("case", "Case", "60%"),
-        ]
-        .into_iter()
-        .map(|(id, label, value)| BluetoothControl {
-            id: id.into(),
-            label: label.into(),
-            value: value.into(),
-            ..Default::default()
-        })
-        .collect(),
-        ..Default::default()
-    });
-    s.audio.available = true;
-    s.audio.default_output = "speakers".into();
-    s.audio.outputs.push(AudioDevice {
-        name: "speakers".into(),
-        description: "Built-in speakers".into(),
-        volume: 67.,
-        ..Default::default()
-    });
-    s.audio.outputs.push(AudioDevice {
-        name: "bluez_output.11_22_33_44_55_66.1".into(),
-        description: "Studio Buds".into(),
-        volume: 35.,
-        ..Default::default()
-    });
-    s.audio.default_input = "microphone".into();
-    s.audio.inputs.push(AudioDevice {
-        name: "microphone".into(),
-        description: "Internal microphone".into(),
-        volume: 40.,
-        muted: true,
-        ..Default::default()
-    });
-    for (index, name) in ["Music", "Web Browser"].into_iter().enumerate() {
-        s.audio.streams.push(AudioStream {
-            name: name.into(),
-            index: index as u32,
-            volume: 80. - 40. * index as f64,
-            muted: index == 1,
-            ..Default::default()
-        });
-    }
-    s.power.available = true;
-    s.power.profile = Some(PowerProfile::Balanced);
-    s.power.batteries.push(Battery {
-        name: "BAT0".into(),
-        percent: Some(84),
-        status: "Charging".into(),
-        ..Default::default()
-    });
-    for (name, percent, ddc) in [
-        ("Built-in display", 75., false),
-        ("Studio monitor", 55., true),
-    ] {
-        s.displays.brightness.push(Brightness {
-            id: name.into(),
-            name: name.into(),
-            percent,
-            ddc,
-        });
-    }
-    s
-}
-
-fn find(root: &gtk::Widget, predicate: &impl Fn(&gtk::Widget) -> bool) -> Option<gtk::Widget> {
-    if !root.is_mapped() {
-        return None;
-    }
-    if predicate(root) {
-        return Some(root.clone());
-    }
-    let mut child = root.first_child();
-    while let Some(w) = child {
-        if let Some(found) = find(&w, predicate) {
-            return Some(found);
-        }
-        child = w.next_sibling();
-    }
-    None
-}
+#[path = "../../shared/test_snapshot.rs"]
+mod test_snapshot;
+use test_snapshot::{check_name, find, fixture};
 
 fn paint(name: &str) {
     glib::MainContext::default().block_on(glib::timeout_future(Duration::from_millis(180)));
@@ -148,6 +20,139 @@ fn paint(name: &str) {
                 .success()
         );
     }
+}
+
+/// The outer safety scroller must not compete with a scrollable list.
+fn check_scroll(card: &gtk::Widget, expected: bool) {
+    let overflow = |scroll: &gtk::ScrolledWindow| {
+        let adj = scroll.vadjustment();
+        adj.upper() > adj.page_size() + 1.
+    };
+    let outer = card
+        .first_child()
+        .and_downcast::<gtk::ScrolledWindow>()
+        .unwrap();
+    assert!(!overflow(&outer), "outer scroller took over");
+    let inner = find(card, &|w| {
+        w.downcast_ref::<gtk::ScrolledWindow>()
+            .is_some_and(overflow)
+    });
+    assert_eq!(inner.is_some(), expected);
+    if let Some(inner) = inner {
+        let scroll = inner.downcast::<gtk::ScrolledWindow>().unwrap();
+        let child = scroll.child().unwrap();
+        let content = if child.is::<gtk::Viewport>() {
+            child.first_child().unwrap()
+        } else {
+            child
+        };
+        if scroll.is_overlay_scrolling() {
+            assert!(content.margin_end() >= 12);
+            assert!(
+                content.width() + content.margin_end() <= scroll.width(),
+                "gutter missing on {} ({} + {} > {})",
+                content.type_(),
+                content.width(),
+                content.margin_end(),
+                scroll.width()
+            );
+        }
+    }
+}
+
+fn sound_picker(
+    app: &Rc<App>,
+    card: &gtk::Widget,
+    tabs: &gtk::Stack,
+    state: &mut Snapshot,
+    actions: &RefCell<Vec<Action>>,
+) {
+    let choose = || {
+        find(card, &|w| w.has_css_class("quick-selector"))
+            .unwrap()
+            .downcast::<gtk::Button>()
+            .unwrap()
+    };
+    let picker = || {
+        find(card, &|w| w.has_css_class("audio-devices"))
+            .unwrap()
+            .downcast::<gtk::ListView>()
+            .unwrap()
+    };
+    for suffix in ["Front", "Rear"] {
+        state.audio.outputs.push(AudioDevice {
+            name: format!("usb-{suffix}"),
+            description: format!(
+                "Professional USB Audio Interface • Studio Monitor Output ({suffix})"
+            ),
+            ..Default::default()
+        });
+    }
+    let long = "alsa_output.usb-0123456789abcdef0123456789abcdef0123456789abcdef-00.analog-stereo";
+    state.audio.outputs.push(AudioDevice {
+        name: long.into(),
+        ..Default::default()
+    });
+    app.receive_snapshot(state);
+    let button = choose();
+    button.emit_clicked();
+    paint("devices");
+    for device in &state.audio.outputs[2..4] {
+        check_name(card, &device.description);
+    }
+    check_name(card, long);
+    check_scroll(card, false);
+    let view = picker();
+    let model = view.model().unwrap();
+    let first = model.item(0).unwrap();
+    state.audio.outputs[0].volume = 53.;
+    state.audio.outputs.remove(1);
+    app.receive_snapshot(state);
+    assert_eq!(model.item(0).unwrap(), first);
+    view.emit_by_name::<()>("activate", &[&2u32]);
+    paint("chosen");
+    assert!(button.is_focus());
+    assert!(
+        actions.borrow().iter().any(
+            |a| matches!(a, Action::SetDefault { input: false, device } if device == "usb-Rear")
+        )
+    );
+    state.audio.default_output = "usb-Rear".into();
+    app.receive_snapshot(state);
+    paint("long-device");
+    check_name(card, &state.audio.outputs[2].description);
+    tabs.set_visible_child_name("input");
+    choose().emit_clicked();
+    paint("input-devices");
+    let view = picker();
+    view.emit_by_name::<()>("activate", &[&0u32]);
+    paint("input-selected");
+    assert!(choose().is_focus());
+    assert_eq!(tabs.visible_child_name().as_deref(), Some("input"));
+    choose().emit_clicked();
+    state.audio.inputs.clear();
+    app.receive_snapshot(state);
+    paint("unplugged");
+    assert!(!view.is_mapped());
+    tabs.set_visible_child_name("output");
+    for i in 0..22 {
+        state.audio.outputs.push(AudioDevice {
+            name: format!("Output {i}"),
+            ..Default::default()
+        });
+    }
+    app.receive_snapshot(state);
+    choose().emit_clicked();
+    paint("device-list");
+    check_scroll(card, true);
+    let back = find(card, &|w| {
+        w.downcast_ref::<gtk::Button>()
+            .is_some_and(|b| b.icon_name().as_deref() == Some("go-previous-symbolic"))
+    })
+    .unwrap();
+    back.downcast::<gtk::Button>().unwrap().emit_clicked();
+    paint("levels");
+    assert!(button.is_focus());
 }
 
 #[test]
@@ -168,9 +173,38 @@ fn quick_panels() {
     let app = App::for_desktop(&application);
     let actions = Rc::new(RefCell::new(Vec::new()));
     let writes = actions.clone();
+    let hold_scan = Rc::new(std::cell::Cell::new(true));
+    let scan_gate = hold_scan.clone();
+    let fail_scan = Rc::new(std::cell::Cell::new(false));
+    let failure = fail_scan.clone();
+    let scans = || {
+        actions
+            .borrow()
+            .iter()
+            .filter(|a| matches!(a, Action::Scan {}))
+            .count()
+    };
+    let polls = || {
+        actions
+            .borrow()
+            .iter()
+            .filter(|a| matches!(a, Action::BluetoothPoll { .. }))
+            .count()
+    };
     app.local_action.replace(Some(Rc::new(move |action| {
+        let scan = matches!(action, Action::Scan {});
+        let gate = scan_gate.clone();
+        let fail = scan && failure.replace(false);
         writes.borrow_mut().push(action);
-        Box::pin(async { Ok(serde_json::Value::Null) })
+        Box::pin(async move {
+            while scan && gate.get() {
+                glib::timeout_future(Duration::from_millis(10)).await;
+            }
+            if fail {
+                return Err("Scan failed".into());
+            }
+            Ok(serde_json::Value::Null)
+        })
     })));
     let mut state = fixture();
     for panel in ["network", "sound", "power", "bluetooth"] {
@@ -201,10 +235,44 @@ fn quick_panels() {
         }
         match panel {
             "network" | "sound" => {
-                let stack = find(&card, &|w| w.is::<gtk::Stack>())
+                let stack = find(&card, &|w| w.is::<gtk::StackSwitcher>())
                     .unwrap()
-                    .downcast::<gtk::Stack>()
+                    .downcast::<gtk::StackSwitcher>()
+                    .unwrap()
+                    .stack()
                     .unwrap();
+                if panel == "network" {
+                    assert_eq!(scans(), 1);
+                    let refresh = find(&card, &|w| w.has_css_class("wifi-refresh"))
+                        .unwrap()
+                        .downcast::<gtk::Button>()
+                        .unwrap();
+                    assert!(find(refresh.upcast_ref(), &|w| w.is::<gtk::Spinner>()).is_some());
+                    assert!(!refresh.is_sensitive());
+                    let bounds = refresh.compute_bounds(&card).unwrap();
+                    stack.set_visible_child_name("ethernet");
+                    stack.set_visible_child_name("wifi");
+                    app.receive_snapshot(&state);
+                    hold_scan.set(false);
+                    paint("scan-ready");
+                    assert_eq!(scans(), 1, "overlapping scan");
+                    assert_eq!(
+                        refresh.icon_name().as_deref(),
+                        Some("view-refresh-symbolic")
+                    );
+                    assert!(refresh.is_sensitive());
+                    assert_eq!(refresh.compute_bounds(&card).unwrap(), bounds);
+                    assert_eq!(size(), original);
+                    refresh.emit_clicked();
+                    paint("manual-refresh");
+                    assert_eq!(scans(), 2);
+                    let mut connecting = state.clone();
+                    connecting.network.services[1].state = "association".into();
+                    app.receive_snapshot(&connecting);
+                    paint("connecting");
+                    assert_eq!(size(), original);
+                    app.receive_snapshot(&state);
+                }
                 for page in if panel == "network" {
                     &["ethernet", "vpn", "wifi"][..]
                 } else {
@@ -213,6 +281,9 @@ fn quick_panels() {
                     stack.set_visible_child_name(page);
                     paint(page);
                     assert_eq!(size(), original, "switched to {page}");
+                    if *page == "vpn" {
+                        check_name(&card, &state.vpn.tunnels[0].name);
+                    }
                     if panel == "network" {
                         assert_eq!(
                             find(&header, &|w| w.is::<gtk::Switch>()).is_some(),
@@ -221,10 +292,32 @@ fn quick_panels() {
                     }
                 }
                 if panel == "network" {
+                    assert_eq!(scans(), 3);
+                    check_name(&card, &state.network.services[1].name);
+                    let mut crowded = state.clone();
+                    for i in 0..28 {
+                        crowded.network.services.push(Service {
+                            name: format!("Guest network {i}"),
+                            kind: "wifi".into(),
+                            ..Default::default()
+                        });
+                    }
+                    app.receive_snapshot(&crowded);
+                    paint("networks");
+                    check_scroll(&card, true);
+                    let height = card.height();
+                    stack.set_visible_child_name("vpn");
+                    paint("vpn-long");
+                    assert_eq!(height, card.height());
+                    stack.set_visible_child_name("wifi");
+                    app.receive_snapshot(&state);
+                    paint("networks-short");
+                    check_scroll(&card, false);
                     let wifi = find(&header, &|w| w.is::<gtk::Switch>())
                         .unwrap()
                         .downcast::<gtk::Switch>()
                         .unwrap();
+                    let before = scans();
                     wifi.set_active(false);
                     state.network.technologies.truncate(1);
                     state.network.technologies[0].powered = false;
@@ -252,9 +345,35 @@ fn quick_panels() {
                     app.receive_snapshot(&state);
                     paint("auth");
                     assert!(find(&card, &|w| w.is::<gtk::Entry>()).is_some());
+                    assert_eq!(scans(), before, "scanned while off or authenticating");
                     state.network.authentication = None;
                     app.receive_snapshot(&state);
+                    paint("wifi-resumed");
+                    assert_eq!(scans(), before + 1);
+                    state.network.wifi_hardware_blocked = true;
+                    app.receive_snapshot(&state);
+                    app.hide_quick();
+                    app.open_quick(String::new(), "network");
+                    paint("wifi-blocked");
+                    assert_eq!(scans(), before + 1);
+                    assert!(find(&card, &|w| w.has_css_class("wifi-refresh")).is_none());
+                    fail_scan.set(true);
+                    state.network.wifi_hardware_blocked = false;
+                    app.receive_snapshot(&state);
+                    paint("wifi-failed");
+                    assert_eq!(scans(), before + 2);
+                    assert!(
+                        find(&card, &|w| w.has_css_class("wifi-refresh"))
+                            .unwrap()
+                            .is_sensitive()
+                    );
+                    assert!(find(&card, &|w| w.has_css_class("error")).is_none());
+                    app.hide_quick();
+                    app.open_quick(String::new(), "network");
+                    paint("wifi-reopened");
+                    assert_eq!(scans(), before + 3);
                 } else {
+                    sound_picker(&app, &card, &stack, &mut state.clone(), &actions);
                     let mute = find(&card, &|w| {
                         w.has_css_class("quick-icon") && w.is::<gtk::ToggleButton>()
                     })
@@ -294,30 +413,89 @@ fn quick_panels() {
                     .unwrap()
                 });
                 assert!(steps[1].is_active());
+                let group = steps[1].parent().unwrap();
+                let label = group
+                    .prev_sibling()
+                    .unwrap()
+                    .last_child()
+                    .unwrap()
+                    .downcast::<gtk::Label>()
+                    .unwrap();
+                let assert_selected = |i: usize, mode: PowerProfile| {
+                    assert_eq!(label.text(), crate::widgets::tr(mode.label()));
+                    for (j, step) in steps.iter().enumerate() {
+                        assert!(step.is_sensitive());
+                        assert_eq!(step.is_active(), j == i);
+                    }
+                };
                 for (i, mode) in [
                     (0, PowerProfile::PowerSaver),
                     (2, PowerProfile::Performance),
                     (1, PowerProfile::Balanced),
                 ] {
                     steps[i].emit_clicked();
-                    assert!(!steps[i].is_active(), "wait for the mode to be confirmed");
+                    assert_selected(i, mode);
+                    app.receive_snapshot(&state);
+                    assert_selected(i, mode);
+                    if mode == PowerProfile::PowerSaver {
+                        // The action succeeds before the service publishes its state.
+                        glib::MainContext::default()
+                            .block_on(glib::timeout_future(Duration::from_millis(350)));
+                        app.receive_snapshot(&state);
+                        assert_selected(i, mode);
+                    }
                     state.power.profile = Some(mode);
                     app.receive_snapshot(&state);
                     paint(mode.name());
                     assert!(actions.borrow().iter().any(|a| matches!(a,
                         Action::SetPowerProfile { profile } if *profile == mode)));
                     assert_eq!(size(), original);
-                    for (j, step) in steps.iter().enumerate() {
-                        assert_eq!(step.is_active(), j == i);
-                    }
+                    assert_selected(i, mode);
                 }
                 steps[1].emit_clicked();
+                // Rapid selections keep the final choice visible while an
+                // earlier write and its delayed snapshot catch up.
+                steps[0].emit_clicked();
+                steps[1].emit_clicked();
+                steps[2].emit_clicked();
+                assert_selected(2, PowerProfile::Performance);
+                glib::MainContext::default()
+                    .block_on(glib::timeout_future(Duration::from_millis(10)));
+                state.power.profile = Some(PowerProfile::PowerSaver);
+                app.receive_snapshot(&state);
+                assert_selected(2, PowerProfile::Performance);
+                state.power.profile = Some(PowerProfile::Performance);
+                app.receive_snapshot(&state);
+                let writes = actions
+                    .borrow()
+                    .iter()
+                    .filter_map(|a| match a {
+                        Action::SetPowerProfile { profile } => Some(*profile),
+                        _ => None,
+                    })
+                    .collect::<Vec<_>>();
+                assert_eq!(writes.len(), 5);
+                assert_eq!(
+                    writes[3..],
+                    [PowerProfile::PowerSaver, PowerProfile::Performance]
+                );
+
+                let handler = app.local_action.replace(Some(Rc::new(|_| {
+                    Box::pin(async { Err("Power profile change denied".into()) })
+                })));
+                steps[0].emit_clicked();
+                assert_selected(0, PowerProfile::PowerSaver);
+                paint("power-denied");
+                assert_selected(2, PowerProfile::Performance);
+                app.local_action.replace(handler);
+                state.power.profile = Some(PowerProfile::Balanced);
+                app.receive_snapshot(&state);
+                assert_selected(1, PowerProfile::Balanced);
                 state.power.profile = Some(PowerProfile::Performance);
                 app.receive_snapshot(&state);
                 paint("external");
                 assert!(steps[2].is_active());
                 assert!(steps[2].grab_focus());
-                let group = steps[2].parent().unwrap();
                 assert!(group.child_focus(gtk::DirectionType::Left));
                 assert!(steps[1].is_focus());
                 state.power.profile = None;
@@ -333,7 +511,7 @@ fn quick_panels() {
                         .iter()
                         .filter(|a| matches!(a, Action::SetPowerProfile { .. }))
                         .count(),
-                    3
+                    5
                 );
                 let scale = find(&card, &|w| w.is::<gtk::Scale>())
                     .unwrap()
@@ -350,6 +528,13 @@ fn quick_panels() {
                 );
             }
             _ => {
+                assert_eq!(polls(), 1);
+                assert!(
+                    actions
+                        .borrow()
+                        .iter()
+                        .any(|a| matches!(a, Action::BluetoothPoll { device: None }))
+                );
                 let device = find(&card, &|w| w.has_css_class("bt-device")).unwrap();
                 device
                     .first_child()
@@ -358,12 +543,99 @@ fn quick_panels() {
                     .unwrap()
                     .emit_clicked();
                 paint("detail");
+                check_scroll(&card, false);
+                let controls = &mut state.bluetooth.devices[0].controls;
+                for (i, label) in [
+                    "Noise cancellation",
+                    "Transparency",
+                    "Spatial audio",
+                    "Auto pause",
+                    "Wear detection",
+                ]
+                .iter()
+                .enumerate()
+                {
+                    controls.push(BluetoothControl {
+                        id: format!("switch{i}"),
+                        label: (*label).into(),
+                        quick: true,
+                        choices: vec!["Off".into(), "On".into()],
+                        value: "On".into(),
+                        ..Default::default()
+                    });
+                }
+                app.receive_snapshot(&state);
+                paint("detail-expanded");
+                if window.height() >= 720 {
+                    assert!(card.height() > 420);
+                    check_scroll(&card, false);
+                } else if window.height() <= 480 {
+                    check_scroll(&card, true);
+                }
+                let stable = size();
+                let toggle = find(&card, &|w| w.is::<gtk::Switch>())
+                    .unwrap()
+                    .downcast::<gtk::Switch>()
+                    .unwrap();
+                assert!(toggle.grab_focus());
+                let bounds = toggle.compute_bounds(&card).unwrap();
+                state.bluetooth.devices[0].busy = true;
+                app.receive_snapshot(&state);
+                paint("detail-writing");
+                assert_eq!(size(), stable);
+                assert_eq!(toggle.compute_bounds(&card).unwrap(), bounds);
+                state.bluetooth.devices[0].busy = false;
+                state.bluetooth.devices[0].controls[3].value = "Off".into();
+                state.audio.default_output = state.audio.outputs[1].name.clone();
+                app.receive_snapshot(&state);
+                paint("detail-default");
+                assert_eq!(size(), stable);
+                assert!(toggle.is_mapped() && !toggle.is_active());
+                assert!(toggle.is_focus(), "focus lost on write");
+                assert_eq!(toggle.compute_bounds(&card).unwrap(), bounds);
+                glib::MainContext::default()
+                    .block_on(glib::timeout_future(Duration::from_millis(2100)));
+                assert!(actions.borrow().iter().any(|a| matches!(a, Action::BluetoothPoll { device: Some(path) } if *path == state.bluetooth.devices[0].path)));
+                assert!(!actions.borrow().iter().any(|a| matches!(
+                    a,
+                    Action::BluetoothScan {} | Action::BluetoothControl { .. }
+                )));
+                let mut crowded = state.clone();
+                let controls = &mut crowded.bluetooth.devices[0].controls;
+                let toggle = controls.last().unwrap().clone();
+                for i in 0..36 {
+                    controls.push(BluetoothControl {
+                        id: format!("option{i}"),
+                        label: format!("Option {i}"),
+                        ..toggle.clone()
+                    });
+                }
+                app.receive_snapshot(&crowded);
+                paint("detail-scroll");
+                check_scroll(&card, true);
+                assert!(card.height() <= window.height() - crate::popup::PANEL_HEIGHT - 24);
+                let scroller = find(&card, &|w| {
+                    w.downcast_ref::<gtk::ScrolledWindow>()
+                        .is_some_and(|s| s.vadjustment().upper() > s.vadjustment().page_size())
+                })
+                .unwrap();
+                let scroll = scroller
+                    .downcast::<gtk::ScrolledWindow>()
+                    .unwrap()
+                    .vadjustment();
+                scroll.set_value(120.);
+                crowded.bluetooth.devices[0].controls[0].value = "81%".into();
+                app.receive_snapshot(&crowded);
+                paint("detail-reading");
+                assert_eq!(scroll.value(), 120.);
                 let back = find(&card, &|w| {
                     w.downcast_ref::<gtk::Button>()
                         .is_some_and(|b| b.icon_name().as_deref() == Some("go-previous-symbolic"))
                 })
                 .unwrap();
                 back.downcast::<gtk::Button>().unwrap().emit_clicked();
+                state.bluetooth.devices[0].name =
+                    "Studio Buds • Wireless noise cancelling headphones".into();
                 for index in 1..=12 {
                     state.bluetooth.devices.push(BluetoothDevice {
                         name: format!("Keyboard {index}"),
@@ -374,6 +646,10 @@ fn quick_panels() {
                 }
                 app.receive_snapshot(&state);
                 paint("many");
+                check_name(&card, &state.bluetooth.devices[0].name);
+                if window.height() <= 960 {
+                    check_scroll(&card, true);
+                }
                 assert!(card.height() > original.1 && card.height() < window.height());
                 state.bluetooth.pairing = Some(state.bluetooth.devices[0].path.clone());
                 state.bluetooth.prompt = Some(BluetoothPrompt {
@@ -396,6 +672,20 @@ fn quick_panels() {
                 app.receive_snapshot(&state);
                 paint("off");
                 assert!(card.height() < original.1);
+                let before = polls();
+                state.bluetooth.enabled = true;
+                state.bluetooth.powered = true;
+                app.receive_snapshot(&state);
+                paint("bt-resumed");
+                assert_eq!(polls(), before + 1);
+                app.hide_quick();
+                glib::MainContext::default()
+                    .block_on(glib::timeout_future(Duration::from_millis(2200)));
+                assert_eq!(
+                    polls(),
+                    before + 1,
+                    "Bluetooth polling continued while hidden"
+                );
                 assert!(
                     !actions
                         .borrow()

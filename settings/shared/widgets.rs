@@ -11,6 +11,9 @@
 // binary compiles differ: an item only the other side's pages call is still part
 // of the contract.
 #![allow(dead_code)]
+#[path = "icons.rs"]
+mod icons;
+pub use icons::{device_icon, highlight_icon};
 use crate::app::{App, Surface};
 pub use crate::append::Append;
 use gtk::prelude::*;
@@ -257,6 +260,7 @@ pub fn slider<W: Append + ?Sized>(
     surface: Surface,
     parent: &W,
     name: &str,
+    _symbol: &str,
     get: impl Fn(&Snapshot) -> f64 + 'static,
     action: impl Fn(f64) -> Action + 'static,
 ) {

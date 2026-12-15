@@ -1,0 +1,284 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Usage:"
+msgstr "사용법:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: 실패한 단계가 흔적을 남기지 않았습니다"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: 실패한 단계가 다음 시점에 중단되었습니다:"
+
+msgid "Unsupported root filesystem"
+msgstr "지원되지 않는 루트 파일 시스템"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr "실행 중인 커널이 {requested}를 마운트할 수 없습니다. 이 기기는 {supported}로 설치됩니다"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"실행 중인 커널이 {requested}를 마운트할 수 없으며, 이 설치 프로그램이 작성하는 루트 파일 시스템이 사용 가능하지 않습니다"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr "실행 중인 커널이 다음 파일 시스템을 지원하지 않습니다: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: 대상에 var/log/apk.log이 없습니다"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log에 오류나 경고가 없습니다"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: 마지막 apk 로그 기록:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path}은(는) 명시적인 마운트 포인트여야 합니다"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "{path}에 정확히 하나의 마운트가 예상됩니다"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path}은(는) {filesystem}로 마운트되어야 합니다"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path}은(는) 쓰기 가능하고 파일 시스템 UUID을(를) 가져야 합니다"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path}은(는) 블록 디바이스에 의해 뒷받침되어야 합니다"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr "BIOS GPT에는 최소 1 MiB인 전용 BIOS 부팅 파티션이 하나 필요합니다"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS MBR에는 첫 번째 파티션 전에 최소 1 MiB이 필요합니다"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr "/boot은(는) EFI 파티션 유형을 가진 직접 연결된 EFI 시스템 파티션이어야 합니다"
+
+msgid "Run this installer with doas from the live session"
+msgstr "라이브 세션에서 doas와 함께 이 설치 프로그램을 실행하세요"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "root, live 또는 greetd이 아닌 일반 사용자 이름을 선택하세요"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "잘못된 호스트 이름"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "라이브 시스템 디렉토리를 설치 루트로 사용하는 것을 거부합니다"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot은(는) 별도의 파일 시스템이어야 합니다"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr "대상 루트 파일 시스템에는 boot 및 lost+found 디렉터리만 있어야 합니다"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "지원되지 않는 아키텍처: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "BIOS 모드는 x86_64에서만 사용할 수 있습니다"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI은(는) {arch}에 대해 지원되지 않습니다"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "EFI 시스템 파티션은 FAT32이어야 합니다"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "BIOS 및 PowerPC 설치에 --boot-disk이 필요합니다"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr "UEFI을(를) 통해 {arch} ISO를 부팅하세요. 보드별 U-Boot 설치 기능은 이 설치 프로그램의 범위를 벗어납니다"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk은(는) 전체 블록 디바이스를 식별해야 합니다"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk은(는) 파티션이 아닌 전체 디스크를 식별해야 합니다"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr "마운트된 라이브 미디어가 포함된 디스크에 부트 로더를 작성하는 것을 거부합니다"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "부팅 파일 시스템이 --boot-disk에 없습니다"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC에는 기존 PReP 부팅 파티션이 필요합니다"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "BIOS 부팅 디스크 파티션 테이블을 검사할 수 없습니다"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot은(는) FAT32이어야 합니다"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA 하드웨어가 검토 이후 변경되었습니다"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "UEFI 변수를 사용할 수 없습니다. UEFI 모드로 설치 프로그램을 부팅하세요"
+
+msgid "Unsupported software suite"
+msgstr "지원되지 않는 소프트웨어 스위트"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "서명된 설치 미디어 저장소를 사용할 수 없습니다"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "설치 미디어에 커널 저장소가 없습니다"
+
+msgid "Preparing storage"
+msgstr "저장소 준비 중"
+
+msgid "Installing base system"
+msgstr "기본 시스템 설치 중"
+
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA 드라이버 설치 중"
+
+msgid "Installing software suites"
+msgstr "소프트웨어 스위트 설치 중"
+
+msgid "Configuring the system"
+msgstr "시스템 구성 중"
+
+msgid "Finishing installation"
+msgstr "설치 마무리 중"
+
+msgid "Could not install optional software"
+msgstr "선택적 소프트웨어를 설치할 수 없습니다"
+
+msgid "Retry? [y/N] "
+msgstr "다시 시도할까요? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "NVIDIA 커널이 없습니다"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "NVIDIA initramfs(이)가 없습니다"
+
+msgid "Unexpected boot menu layout"
+msgstr "예기치 않은 부팅 메뉴 레이아웃"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "라이브 계정 오염이 감지되었습니다. 이 설치를 부팅하지 마세요"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "설치된 커널 모듈이 없습니다. initramfs을(를) 빌드할 수 없습니다"
+
+msgid "Skipped software"
+msgstr "건너뛴 소프트웨어"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "설치 프로그램 백엔드에 UFLinux 라이브 세션이 필요합니다"
+
+msgid "Invalid installer target"
+msgstr "잘못된 설치 프로그램 대상"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr "포맷하지 않고 마운트된 사전 포맷된 파티션에 설치합니다."
+
+msgid "Options"
+msgstr "옵션"
+
+msgid "Show this help message and exit."
+msgstr "이 도움말 메시지를 표시하고 종료합니다."
+
+msgid "Mount point of the installation root."
+msgstr "설치 루트의 마운트 지점입니다."
+
+msgid "User name for the new account."
+msgstr "새 계정의 사용자 이름입니다."
+
+msgid "Host name for the installed system."
+msgstr "설치된 시스템의 호스트 이름입니다."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "부트 로더에 사용할 전체 디스크입니다."
+
+msgid "Select the boot mode."
+msgstr "부팅 모드를 선택합니다."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr "루트 파일 시스템입니다. 지정되지 않은 경우 이 기기의 커널이 마운트할 수 있는 것을 선호하며, XFS을(를) 우선합니다"
+
+msgid "Print the installation plan and exit."
+msgstr "설치 계획을 표시하고 종료합니다."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "미디어에서 설치한 후 소프트웨어 스위트를 다운로드합니다. 반복할 수 있습니다."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "오프라인입니다. 나중에 설정에서 NVIDIA 드라이버를 설치하세요."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"대상 부팅 파일 시스템의 기존 파일이 대체될 수 있습니다.\n"
+"설치하려면 {confirmation}을(를) 입력하세요: "
+
+msgid "Installation cancelled"
+msgstr "설치가 취소되었습니다"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "{user}의 비밀번호: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "콜론이나 줄바꿈 없이 최소 8자리를 사용하세요"
+
+msgid "Repeat password: "
+msgstr "비밀번호 반복: "
+
+msgid "Passwords do not match"
+msgstr "비밀번호가 일치하지 않습니다"
+
+msgid "Another UFLinux installation is already running"
+msgstr "다른 UFLinux 설치가 이미 실행 중입니다"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr "설치가 완료되었습니다. 재부팅하기 전에 대상 파일 시스템을 언마운트하십시오."
+
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM 설치에서는 첫 부팅 시 개인 설정을 구성합니다"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "소유자가 첫 부팅 시 설정을 완료하도록 합니다."

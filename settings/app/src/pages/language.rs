@@ -32,6 +32,7 @@ impl Editor {
                 } else {
                     display
                 },
+                "uflinux-installer",
                 translate.clone(),
                 move |id| {
                     if let Some(editor) = weak.upgrade() {
@@ -62,7 +63,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let reset = gtk::Button::with_label(&tr("Restore system defaults"));
     reset.set_halign(gtk::Align::Start);
     reset.add_css_class("flat");
-    let links = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    let links = actions();
     links.append(&reset);
     links.append(&timezone);
     parent.append(&links);

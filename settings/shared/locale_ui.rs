@@ -19,6 +19,7 @@ pub fn row(
     kind: Kind,
     p: &Preferences,
     display: &str,
+    setup_domain: &'static str,
     tr: Translate,
     change: impl Fn(String) + 'static,
 ) {
@@ -56,7 +57,15 @@ pub fn row(
     let display = display.to_owned();
     let change = Rc::new(change);
     row.connect_activated(move |row| {
-        picker(row, kind, &display, &selected, tr.clone(), change.clone())
+        picker(
+            row,
+            kind,
+            &display,
+            &selected,
+            setup_domain,
+            tr.clone(),
+            change.clone(),
+        )
     });
     group.add(&row);
     parent.append(&group);
@@ -138,6 +147,7 @@ fn picker(
     kind: Kind,
     display: &str,
     selected: &str,
+    setup_domain: &'static str,
     tr: Translate,
     change: Rc<dyn Fn(String)>,
 ) {
@@ -321,23 +331,23 @@ fn picker(
             }
             Kind::Display => {
                 let lang = Language::from_code(&id);
-                let message =
-                    if !lang.fallback("uflinux-settings") && !lang.fallback("uflinux-installer") {
-                        tr("Translation available")
-                    } else if [
-                        "uflinux-settings",
-                        "uflinux-portal",
-                        "uflinux-installer",
-                        "uflinux-files",
-                        "uflinux-software",
-                    ]
-                    .iter()
-                    .any(|d| !lang.fallback(d))
-                    {
-                        tr("Partially translated · English fallback")
-                    } else {
-                        tr("UFlinux will use English where translations are unavailable")
-                    };
+                let message = if !lang.fallback("uflinux-settings") && !lang.fallback(setup_domain)
+                {
+                    tr("Translation available")
+                } else if [
+                    "uflinux-settings",
+                    "uflinux-portal",
+                    setup_domain,
+                    "uflinux-files",
+                    "uflinux-software",
+                ]
+                .iter()
+                .any(|d| !lang.fallback(d))
+                {
+                    tr("Partially translated · English fallback")
+                } else {
+                    tr("UFlinux will use English where translations are unavailable")
+                };
                 hint.set_text(&message);
             }
             Kind::Region => {

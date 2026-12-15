@@ -3,7 +3,11 @@ set -eu
 listing=$(mktemp)
 trap 'rm -f "$listing"' EXIT
 "$1" -dc "$2" | cpio -it | sed 's|^\./||' > "$listing"
-for file in init usr/libexec/uflinux-initramfs-splash usr/libexec/uflinux-bootsplash \
+# Stock Alpine init also has an /init. Verify the actual entry point.
+"$1" -dc "$2" | cpio -i --to-stdout init ./init 2>/dev/null | grep -q 'uflinux-initramfs-splash prepare' || {
+    echo "$2 missing UFlinux init wrapper" >&2; exit 1
+}
+for file in init usr/share/mkinitfs/initramfs-init usr/libexec/uflinux-initramfs-splash usr/libexec/uflinux-bootsplash \
     usr/bin/plymouth usr/sbin/plymouthd usr/lib/plymouth/two-step.so \
     usr/lib/plymouth/renderers/drm.so usr/lib/plymouth/renderers/frame-buffer.so \
     etc/plymouth/plymouthd.conf usr/share/plymouth/themes/uflinux/uflinux.plymouth \

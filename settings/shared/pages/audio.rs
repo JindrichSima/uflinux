@@ -1,11 +1,18 @@
 use super::*;
+mod picker;
 use std::cell::{Cell, RefCell};
 
 /// Compact controls for the status menu. Full Settings retains its detailed selectors.
 pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
-    unavailable(app, parent, Surface::Quick);
+    let pages = gtk::Stack::builder().vhomogeneous(false).build();
+    let main = column();
+    flyout::header(app, &main, "sound");
+    unavailable(app, &main, Surface::Quick);
     let frame = column();
-    parent.append(&frame);
+    main.append(&frame);
+    pages.add_named(&main, Some("levels"));
+    parent.append(&pages);
+    let pages = pages.downgrade();
     let target = frame.downgrade();
     let weak = Rc::downgrade(app);
     app.bind_for(Surface::Quick, &frame, move |s| {
@@ -13,13 +20,16 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
             return;
         };
         frame.set_visible(s.audio.available);
-        if s.audio.available && frame.first_child().is_none() {
-            quick_tabs(&app, &frame);
+        if s.audio.available
+            && frame.first_child().is_none()
+            && let Some(pages) = pages.upgrade()
+        {
+            quick_tabs(&app, &frame, &picker::Picker::new(&app, &pages));
         }
     });
 }
 
-fn quick_tabs(app: &Rc<App>, frame: &gtk::Box) {
+fn quick_tabs(app: &Rc<App>, frame: &gtk::Box, picker: &Rc<picker::Picker>) {
     let stack = gtk::Stack::builder()
         .hhomogeneous(true)
         .vhomogeneous(true)
@@ -29,11 +39,11 @@ fn quick_tabs(app: &Rc<App>, frame: &gtk::Box) {
     frame.append(&switcher);
     frame.append(&stack);
     let output = column();
-    quick_device(app, &output, false);
+    quick_device(app, &output, false, picker);
     applications(app, &output, Surface::Quick, false);
     stack.add_titled(&output, Some("output"), &tr("Output"));
     let input = column();
-    quick_device(app, &input, true);
+    quick_device(app, &input, true, picker);
     applications(app, &input, Surface::Quick, true);
     stack.add_titled(&input, Some("input"), &tr("Input"));
 }
@@ -102,7 +112,7 @@ pub(super) fn mute_button(
     mute
 }
 
-fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
+fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool, picker: &Rc<picker::Picker>) {
     let group = flyout::group();
     parent.append(&group);
     let empty = if input {
@@ -111,7 +121,7 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
         description("No output devices")
     };
     parent.append(&empty);
-    let device_name = flyout::label("");
+    let device_name = flyout::name_label("");
     device_name.add_css_class("heading");
     let target = group.downgrade();
     let heading = device_name.downgrade();
@@ -125,13 +135,7 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
             group.set_visible(!devices.is_empty());
             empty.set_visible(s.audio.available && devices.is_empty());
             let current = default_device(&s.audio, input);
-            let name = current.map(|device| {
-                if device.description.is_empty() {
-                    &device.name
-                } else {
-                    &device.description
-                }
-            });
+            let name = current.map(picker::display_name);
             if let Some(name) = name {
                 heading.set_text(name);
             } else {
@@ -177,98 +181,17 @@ fn quick_device(app: &Rc<App>, parent: &gtk::Box, input: bool) {
     flyout::percent(&scale);
     control.append(&scale);
     group.append(&control);
-    let popover = flyout::popover(app);
-    let list = column();
-    list.add_css_class("audio-devices");
-    let scroll = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .max_content_height(300)
-        .propagate_natural_height(true)
-        .child(&list)
-        .build();
-    popover.set_child(Some(&scroll));
-    let menu = gtk::MenuButton::builder()
-        .direction(gtk::ArrowType::Up)
-        .child(&device)
-        .popover(&popover)
-        .build();
+    let menu = gtk::Button::builder().child(&device).build();
     menu.add_css_class("quick-selector");
-    let accessible = if input {
-        tr("Choose input device")
-    } else {
-        tr("Choose output device")
-    };
-    flyout::named(&menu, &accessible);
-    group.prepend(&menu);
-    let target = list.downgrade();
-    let popover = popover.downgrade();
+    flyout::named(&menu, &picker::title(input));
+    let picker = picker.clone();
     let weak = Rc::downgrade(app);
-    let last = RefCell::new(Vec::<(String, String, bool)>::new());
-    app.bind_for(Surface::Quick, &list, move |state| {
-        let (devices, current) = if input {
-            (&state.audio.inputs, &state.audio.default_input)
-        } else {
-            (&state.audio.outputs, &state.audio.default_output)
-        };
-        let next = devices
-            .iter()
-            .map(|device| {
-                (
-                    device.name.clone(),
-                    device.description.clone(),
-                    &device.name == current,
-                )
-            })
-            .collect::<Vec<_>>();
-        if *last.borrow() == next {
-            return;
-        }
-        last.replace(next.clone());
-        let Some(list) = target.upgrade() else {
-            return;
-        };
-        clear(&list);
-        for (name, description, selected) in next {
-            let content = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            let label = flyout::label(if description.is_empty() {
-                &name
-            } else {
-                &description
-            });
-            label.set_max_width_chars(32);
-            content.append(&label);
-            if selected {
-                content.append(&gtk::Image::from_icon_name("object-select-symbolic"));
-            }
-            let button = gtk::Button::builder().child(&content).build();
-            button.add_css_class("flat");
-            let accessible = if selected {
-                format!("{} {}", label.text(), tr("(selected)"))
-            } else {
-                label.text().to_string()
-            };
-            button.update_property(&[gtk::accessible::Property::Label(&accessible)]);
-            let weak = weak.clone();
-            let popover = popover.clone();
-            button.connect_clicked(move |_| {
-                // Dismiss before dispatching: a state update can rebuild this list
-                // while the selected button's click handler is still running.
-                if let Some(popover) = popover.upgrade() {
-                    popover.popdown();
-                }
-                if let Some(app) = weak.upgrade() {
-                    app.execute(
-                        Action::SetDefault {
-                            input,
-                            device: name.clone(),
-                        },
-                        None,
-                    );
-                }
-            });
-            list.append(&button);
+    menu.connect_clicked(move |button| {
+        if let Some(app) = weak.upgrade() {
+            picker.open(button, input, &app.state.borrow().audio);
         }
     });
+    group.prepend(&menu);
 }
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
@@ -297,6 +220,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         Surface::Full,
         &controls,
         "Output volume",
+        "audio-volume-high-symbolic",
         |s| {
             s.audio
                 .outputs
@@ -344,6 +268,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         Surface::Full,
         &controls,
         "Input volume",
+        "audio-input-microphone-symbolic",
         |s| {
             s.audio
                 .inputs
@@ -491,7 +416,7 @@ fn applications(app: &Rc<App>, parent: &gtk::Box, surface: Surface, direction: b
         area.append(&heading);
         group.add_css_class("quick-group");
         group.set_spacing(0);
-        area.append(&flyout::scroll(&group, 230));
+        area.append(&flyout::scroll(&group));
         parent.append(&area);
         let target = area.downgrade();
         app.bind_for(surface, &area, move |s| {
@@ -586,7 +511,15 @@ fn applications(app: &Rc<App>, parent: &gtk::Box, surface: Surface, direction: b
                 row
             } else {
                 let row = column();
-                slider(&app, surface, &row, &name, volume, set_volume);
+                slider(
+                    &app,
+                    surface,
+                    &row,
+                    &name,
+                    "audio-x-generic-symbolic",
+                    volume,
+                    set_volume,
+                );
                 toggle(&app, surface, &row, "Mute application", muted, set_mute);
                 row
             };
@@ -603,9 +536,9 @@ fn selector(app: &Rc<App>, parent: &Group, surface: Surface, input: bool) {
     let dropdown = combo_model(
         parent,
         if input {
-            "Input device"
+            "Choose input device"
         } else {
-            "Output device"
+            "Choose output device"
         },
         &model,
     );
@@ -644,13 +577,13 @@ fn selector(app: &Rc<App>, parent: &Group, surface: Surface, input: bool) {
         };
         if let (Some(drop), Some(model)) = (target.upgrade(), weak_model.upgrade()) {
             guard.set(true);
-            let next = devices.iter().map(|d| d.name.clone()).collect::<Vec<_>>();
-            if *ids.borrow() != next {
-                ids.replace(next);
-                let values = devices
-                    .iter()
-                    .map(|d| d.description.as_str())
-                    .collect::<Vec<_>>();
+            let changed = !ids.borrow().iter().eq(devices.iter().map(|d| &d.name))
+                || devices.iter().enumerate().any(|(i, device)| {
+                    model.string(i as u32).as_deref() != Some(picker::display_name(device))
+                });
+            if changed {
+                ids.replace(devices.iter().map(|d| d.name.clone()).collect());
+                let values = devices.iter().map(picker::display_name).collect::<Vec<_>>();
                 model.splice(0, model.n_items(), &values);
             }
             drop.set_sensitive(!devices.is_empty());
@@ -670,21 +603,24 @@ fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
     parent.append(&group);
     let target = group.downgrade();
     let weak = Rc::downgrade(app);
-    let last = RefCell::new(String::new());
+    let last = RefCell::new(Vec::<AudioDevice>::new());
     app.bind_for(surface, &group, move |s| {
         let devices = if input {
             &s.audio.inputs
         } else {
             &s.audio.outputs
         };
-        let signature = devices
-            .iter()
-            .map(|d| format!("{}:{:?}", d.name, d.ports))
-            .collect::<String>();
-        if *last.borrow() == signature {
+        // Volume, mute and default-device changes only update existing controls.
+        if last.borrow().len() == devices.len()
+            && last.borrow().iter().zip(devices).all(|(old, device)| {
+                old.name == device.name
+                    && old.description == device.description
+                    && old.ports == device.ports
+            })
+        {
             return;
         }
-        last.replace(signature);
+        last.borrow_mut().clone_from(devices);
         let (Some(app), Some(group)) = (weak.upgrade(), target.upgrade()) else {
             return;
         };
@@ -692,14 +628,42 @@ fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
         for device in devices {
             #[cfg(uflinux_adwaita)]
             let controls = adw::ExpanderRow::builder()
-                .title(&device.description)
+                .title(picker::display_name(device))
                 .use_markup(false)
-                .subtitle(if input {
-                    "Input device"
-                } else {
-                    "Output device"
-                })
                 .build();
+            #[cfg(uflinux_adwaita)]
+            {
+                controls.add_css_class("device-row");
+                let symbol = if input {
+                    "audio-input-microphone-symbolic"
+                } else if device.name.starts_with("bluez_output.") {
+                    "audio-headphones-symbolic"
+                } else {
+                    "audio-speakers-symbolic"
+                };
+                let icon = device_icon(symbol, false);
+                controls.add_prefix(&icon);
+                let target = icon.downgrade();
+                let row = controls.downgrade();
+                let id = device.name.clone();
+                let direction = if input { tr("Input") } else { tr("Output") };
+                let selected = format!("{direction}{}", tr(" · default"));
+                let previous = Cell::new(None);
+                app.bind_for(surface, &icon, move |s| {
+                    if let (Some(icon), Some(row)) = (target.upgrade(), row.upgrade()) {
+                        let current = if input {
+                            &s.audio.default_input
+                        } else {
+                            &s.audio.default_output
+                        };
+                        let active = *current == id;
+                        if previous.replace(Some(active)) != Some(active) {
+                            highlight_icon(&icon, active);
+                            row.set_subtitle(if active { &selected } else { &direction });
+                        }
+                    }
+                });
+            }
             #[cfg(not(uflinux_adwaita))]
             let controls = group_box(&device.description);
             let name = device.name.clone();
@@ -709,6 +673,7 @@ fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
                 surface,
                 &controls,
                 "Volume",
+                "audio-volume-high-symbolic",
                 move |s| {
                     let devices = if input {
                         &s.audio.inputs
@@ -758,6 +723,7 @@ fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
                 surface,
                 &controls,
                 "Balance (left → right)",
+                "audio-speakers-symbolic",
                 move |s| {
                     let devices = if input {
                         &s.audio.inputs

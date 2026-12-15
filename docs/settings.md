@@ -52,24 +52,33 @@ Other page names are `bluetooth`, `displays`, `audio`, `power`, `performance`, `
 `remote-desktop`, `printing`, `nvidia`, `screen-capture` and `about`.
 
 Each taskbar panel has a gear that opens its page in Settings. Short lists fit
-their contents and long lists scroll. Switching tabs keeps the panel size stable.
+their contents. Long lists grow to about three quarters of the screen before
+scrolling. The scrollbar has its own space beside the controls. Device and
+connection names wrap, and switching tabs keeps the panel size stable.
 
 * **Network** shows Wi-Fi, Ethernet and VPN tabs when multiple connection types
   are available. The switch in the Wi-Fi view controls only that radio.
-  Use **Scan** to refresh networks or **More options** to join hidden or
-  enterprise networks. A VPN connection's menu includes **Remove**.
+  Opening the Wi-Fi tab or switching the radio on starts a scan. Existing
+  results stay visible. When the spinner stops, select **Refresh** to scan
+  again. Use **More options** to join hidden or enterprise networks.
+  A VPN connection's menu includes **Remove**.
 * **Bluetooth** puts the radio switch beside the title. Choose **Add Device**
   to scan, **More options** to receive files or a device name to see its controls.
-* **Sound** has Output and Input tabs. Select the device name to change the
-  default device. Select a speaker or microphone icon to mute that device or
-  application. Applications appear while they have active audio streams.
+  While open, the panel refreshes every two seconds. Device details can use
+  the full height available above the taskbar.
+* **Sound** has Output and Input tabs. Select the device name to open the
+  device list. A checkmark identifies the default. Choosing a device returns
+  you to the volume controls on the same tab. Select a speaker or microphone
+  icon to mute that device or application. Applications appear while they
+  have active audio streams.
 * **Power** shows battery levels and brightness for controllable displays.
   When power modes are available, select the leaf for **Power saver**, the
   scales for **Balanced** or the speedometer for **Performance**. The
   highlighted icon shows the active mode.
 
-`--quick-settings` is an alias for the Network panel. Escape, an outside
-click or a repeated taskbar click dismisses the active panel. The taskbar
+`--quick-settings` is an alias for the Network panel. In the Sound device list
+and Bluetooth details, **Back** or Escape returns to the main panel. Escape
+on the main panel, an outside click or a repeated taskbar click dismisses it. The taskbar
 draws the flyout on the monitor that owns it. The GUI reuses its process
 and exits after its last window closes. No shell processes poll status.
 

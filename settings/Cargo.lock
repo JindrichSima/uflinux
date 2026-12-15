@@ -2300,11 +2300,15 @@ dependencies = [
 name = "uflinux-installer-core"
 version = "0.1.0"
 dependencies = [
+ "async-channel",
  "blake3",
  "gettext",
+ "gio",
+ "glib",
  "libc",
  "serde",
  "serde_json",
+ "settings-core",
  "tempfile",
  "uflinux-locale",
 ]
@@ -2326,6 +2330,17 @@ dependencies = [
  "cc",
  "gettext",
  "serde",
+]
+
+[[package]]
+name = "uflinux-oobe"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "serde_json",
+ "uflinux-installer",
+ "uflinux-installer-core",
+ "uflinux-installer-tui",
 ]
 
 [[package]]

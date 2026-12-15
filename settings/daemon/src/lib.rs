@@ -3,7 +3,7 @@ mod bluetooth;
 mod capture;
 mod devices;
 mod display;
-mod network;
+use settings_core::connman as network;
 mod nvidia;
 mod printing;
 mod rdp;

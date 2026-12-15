@@ -1,5 +1,5 @@
 [terminal]
 vt = 1
 [default_session]
-command = "sh -c 'case $(uname -r) in *-uflinux-nvidia) export LD_LIBRARY_PATH=/usr/lib/uflinux-nvidia ;; esac; exec env WLR_LIBINPUT_NO_DEVICES=1 dbus-run-session cage -s -mlast -d -- regreet'"
+command = "sh -c 'case $(uname -r) in *-uflinux-nvidia) export LD_LIBRARY_PATH=/usr/lib/uflinux-nvidia ;; esac; export WLR_LIBINPUT_NO_DEVICES=1; if [ -f /var/lib/uflinux/oobe/pending ]; then exec dbus-run-session /usr/libexec/uflinux-oobe-session; fi; if [ -r /etc/uflinux-keyboard ]; then while IFS== read -r key value; do case $key in XKB_DEFAULT_LAYOUT|XKB_DEFAULT_VARIANT) export \"$key=$value\" ;; esac; done </etc/uflinux-keyboard; fi; exec dbus-run-session cage -s -mlast -d -- regreet'"
 user = "greetd"

@@ -1,0 +1,318 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Azerbaijani\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Usage:"
+msgstr "İstifadə:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: uğursuz addım iz qoymadı"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: uğursuz addım burada dayandı:"
+
+msgid "Unsupported root filesystem"
+msgstr "Dəstəklənməyən kök fayl sistemi"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"İşləyən kernel {requested}-i bağlaya bilmir; bu maşın {supported} kimi "
+"quraşdırılır"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"İşləyən kernel {requested}-i bağlaya bilmir və bu quraşdırıcının yazdığı kök"
+" fayl sistemindən heç biri mövcud deyil"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"İşləyən kernel bu fayl sistemlərindən heç birini dəstəkləmir: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: hədəf var/log/apk.log saxlamır"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr ""
+"uflinux-install: var/log/apk.log heç bir xəta və ya xəbərdarlıq saxlamır"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: son apk jurnal qeydləri:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} aydın bağlanma nöqtəsi olmalıdır"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "{path}-də tam olaraq bir bağlanma gözlənilir"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} {filesystem} kimi bağlanmalıdır"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} yazıla bilən və UUID fayl sistemli olmalıdır"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} blok cihazı tərəfindən dəstəklənməlidir"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS GPT-də ən azı 1 MiB ölçüsündə bir həsr olunmuş BIOS açılış bölməsi "
+"tələb edir"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS MBR-də ilk bölmədən əvvəl ən azı 1 MiB tələb edir"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot birbaşa qoşulmuş EFI sistem bölməsi olmalı və EFI bölmə növünə malik "
+"olmalıdır"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Bu quraşdırıcıyı canlı sessiyadan doas ilə işə salın"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "root, live və ya greetd-dan fərqli adi istifadəçi adı seçin"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Hökmsüz qovşaq adı"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr ""
+"Canlı sistem qovluğunu quraşdırma kökü kimi istifadə etmək rədd edilir"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot ayrıca fayl sistemi olmalıdır"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"Hədəfin kök kataloqu boot və lost+found qovluqları istisna olmaqla boş "
+"olmalıdır"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Dəstəklənməyən arxitektura: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "BIOS rejimi yalnız x86_64 üçün mövcuddur"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI {arch} üçün dəstəklənmir"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "EFI sistem bölməsi FAT32 olmalıdır"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "BIOS və PowerPC quraşdırmaları üçün --boot-disk tələb olunur"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"{arch} ISO-nu UEFI vasitəsilə açın; lövhəyə xas U-Boot quraşdırması bu "
+"quraşdırıcının xaricindədir"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk tam blok cihazını müəyyən etməlidir"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk tam diski, bölməni deyil, müəyyən etməlidir"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Bağlanmış canlı medianı ehtiva edən disklə açılış yükləyicisi yazmaq rədd "
+"edilir"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Açılış fayl sistemi --boot-disk-də deyil"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC mövcud PReP açılış bölməsini tələb edir"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "BIOS açılış disk bölmə cədvəlini yoxlamaq mümkün deyil"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot FAT32 olmalıdır"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA donanımı icmaladan bəri dəyişdi"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr ""
+"UEFI dəyişənləri əlçatan deyil; quraşdırıcıyı UEFI rejimində işə salın"
+
+msgid "Unsupported software suite"
+msgstr "Dəstəklənməyən proqram dəsti"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "İmzalanmış quraşdırma medianı anbarı əlçatmazdır"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Quraşdırma medianı öz kernel anbarından məhrumdur"
+
+msgid "Preparing storage"
+msgstr "Yaddaşı hazırlanır"
+
+msgid "Installing base system"
+msgstr "Əsas sistem quraşdırılır"
+
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA sürücüləri quraşdırılır"
+
+msgid "Installing software suites"
+msgstr "Proqram dəstləri quraşdırılır"
+
+msgid "Configuring the system"
+msgstr "Sistem konfiqurasiyası edilir"
+
+msgid "Finishing installation"
+msgstr "Quraşdırma başa çatdırılır"
+
+msgid "Could not install optional software"
+msgstr "İhtiyari proqramlar quraşdırıla bilmədi"
+
+msgid "Retry? [y/N] "
+msgstr "Təkrar cəhd? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "NVIDIA kerneli tapılmadı"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "NVIDIA initramfs tapılmadı"
+
+msgid "Unexpected boot menu layout"
+msgstr "Gözlənilməyən açılış menyu düzülüşü"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "Canlı hesab çirklənməsi aşkarlandı; bu quraşdırmanı açmayın"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Quraşdırılmış kernel modulları tapılmadı; initramfs qurulmaya bilər"
+
+msgid "Skipped software"
+msgstr "Keçirilən proqramlar"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Quraşdırıcı backend UFLinux canlı sessiyasını tələb edir"
+
+msgid "Invalid installer target"
+msgstr "Hökmsüz quraşdırıcı hədəfi"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Quraşdırma hədəfi olaraq formatlanmış, qoşulmuş bölmələrə formatlamadan "
+"quraşdırın."
+
+msgid "Options"
+msgstr "Seçimlər"
+
+msgid "Show this help message and exit."
+msgstr "Bu kömək mesajını göstər və çıx."
+
+msgid "Mount point of the installation root."
+msgstr "Quraşdırma kök sisteminin qoşulma nöqtəsi."
+
+msgid "User name for the new account."
+msgstr "Yeni hesab üçün istifadəçi adı."
+
+msgid "Host name for the installed system."
+msgstr "Quraşdırılan sistem üçün qovşaq adı."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Açılış yükləyicisi üçün istifadə ediləcək bütün disk."
+
+msgid "Select the boot mode."
+msgstr "Açılış rejimini seçin."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Kök fayl sistemi; bu maşının kernelinin qoşa biləcəyi, verilərsə XFS "
+"üstünlük verilən"
+
+msgid "Print the installation plan and exit."
+msgstr "Quraşdırma planını çap et və çıx."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Medianı quraşdırdıqdan sonra proqram dəstini yüklə. Təkrar edilə bilər."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Oflayn. NVIDIA sürücüsünü daha sonra Parametrlərdə quraşdırın."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Hədəf açılış fayl sisteminə mövcud fayllar əvələnə bilər.\n"
+"Quraşdırmaq üçün {confirmation} yazın: "
+
+msgid "Installation cancelled"
+msgstr "Quraşdırma ləğv edildi"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "{user} üçün şifrə: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr ""
+"Ən azı səkkiz simvol istifadə edin, iki nöqtə və ya yeni sətir olmadan"
+
+msgid "Repeat password: "
+msgstr "Şifrəni təkrarlayın: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "Şifrələr uyğun gəlmir"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Artıq başqa bir UFLinux quraşdırması işləyir"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Quraşdırma tamamlandı. Yenidən başladmazdan əvvəl hədəf fayl sistemlərini "
+"ayırın."
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM quraşdırması şəxsi parametrləri ilk açılışa təxirə salır"
+
+msgid "Setup is not pending"
+msgstr "Quraşdırma gözləməkdə deyil"
+
+msgid "Resume setup with the original user name"
+msgstr "Quraşdırmanı ilkin istifadəçi adı ilə davam etdirin"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Artıq istifadədə olmayan istifadəçi adı seçin"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Sahibin quraşdırmanı ilk açılışda tamamlamasına icazə verin."

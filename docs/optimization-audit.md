@@ -521,7 +521,7 @@ available.
 
 ### 23. Find out what an installed machine actually mounts
 
-Neither `aports/uflinux/uflinux-install` nor any profile writes `/etc/fstab`, and
+Neither `aports/uflinux-install/uflinux-install` nor any profile writes `/etc/fstab`, and
 `localmount` is in no runlevel in either list (`uflinux-install:267-277`,
 `profiles/genapkovl-uflinux.sh:44-47`, `profiles/device-rootfs.sh:170-172`). Root is
 mounted by the initramfs, so booting does not depend on it, but nothing here mounts

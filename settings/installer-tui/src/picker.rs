@@ -131,8 +131,16 @@ impl Picker {
         frame.render_widget(Paragraph::new(lines), parts[1]);
         if let Some(id) = self.selected() {
             let detail = match self.kind {
-                Kind::Display if Language::from_code(id).fallback("uflinux-installer") => {
-                    tr("The installer will use English. Your selected language will be installed.")
+                Kind::Display if Language::from_code(id).fallback(catalog_domain()) => {
+                    tr(if setup_process() {
+                        setup_msg(
+                            "Setup will continue in English. Your desktop will use the selected language.",
+                        )
+                    } else {
+                        install_msg(
+                            "The installer will use English. Your selected language will be installed.",
+                        )
+                    })
                 }
                 Kind::Display => tr("Translation available"),
                 Kind::Region => {

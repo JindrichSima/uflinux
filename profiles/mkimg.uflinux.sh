@@ -30,7 +30,7 @@ profile_uflinux() {
 	# Keep kernel output quiet after GRUB boots the standard entry.
 	kernel_cmdline="$kernel_cmdline quiet"
 	modloop_addons="$modloop_addons uflinux-initramfs"
-	apks="$apks musl musl-utils uflinux uflinux-live uflinux-installer uflinux-installer-ui uflinux-installer-tui musl-locales musl-locales-lang glib-lang gtk4.0-lang $(grep -v '^#' /project/config/firmware-packages.txt)
+	apks="$apks musl musl-utils uflinux uflinux-live uflinux-install uflinux-oobe musl-locales musl-locales-lang glib-lang gtk4.0-lang $(grep -v '^#' /project/config/firmware-packages.txt)
 		grub mkinitfs kmod xfsprogs e2fsprogs dosfstools util-linux vulkan-loader mesa-vulkan-ati"
 	# create_image_iso unwraps the kernel as it builds media, and the release
 	# kernel is a Zstandard container on every architecture but x86_64. Alpine's
@@ -55,9 +55,11 @@ profile_uflinux() {
 		x86_64)
 
 			apks="$apks grub-bios grub-efi amd-ucode intel-ucode"
+			initfs_features="$initfs_features uflinux-live-intel"
+			modloop_addons="$modloop_addons linux-firmware-i915"
 			boot_addons="amd-ucode intel-ucode"
 			initrd_ucode="/boot/amd-ucode.img /boot/intel-ucode.img"
-			kernel_cmdline="$kernel_cmdline console=tty0 console=ttyS0,115200"
+			kernel_cmdline="$kernel_cmdline console=ttyS0,115200 console=tty0"
 			;;
 		ppc64le) apks="$apks grub-ieee1275" ;;
 		aarch64) apks="$apks grub-efi"; kernel_cmdline="$kernel_cmdline console=tty0 console=ttyAMA0,115200" ;;

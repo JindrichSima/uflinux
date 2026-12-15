@@ -1,0 +1,303 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Slovak\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+
+msgid "Usage:"
+msgstr "Použitie:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: zlyhalý krok nezanechal žiadnu stopu"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: zlyhalý krok sa zastavil po:"
+
+msgid "Unsupported root filesystem"
+msgstr "Nepodporovaný koreňový súborový systém"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"Beciace jadro nemôže pripojiť {requested}; tento počítač sa inštaluje ako "
+"{supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"Beciace jadro nemôže pripojiť {requested} a nie je k dispozícii žiadny "
+"koreňový súborový systém, ktorý by tento inštalátor zapísal"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"Beciace jadro nepodporuje žiadny z týchto súborových systémov: {filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: cieľ neobsahuje žiadny var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr ""
+"uflinux-install: var/log/apk.log neobsahuje žiadne chyby ani varovania"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: posledné záznamy v denníku apk:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} musí byť explicitný bod pripojenia"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Očakávalo sa presne jedno pripojenie na {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} musí byť pripojené ako {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} musí byť zapisovateľné a musí mať súborový systém UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} musí byť podložené blokovým zariadením"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS na GPT vyžaduje jednu vyhradenú BIOS bootovaciu partíciu s veľkosťou "
+"aspoň 1 MiB"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS na MBR vyžaduje aspoň 1 MiB pred prvou partíciou"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot musí byť priamo pripojená EFI systémová partícia s typom partície EFI"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Spustite tento inštalátor s doas z live relácie"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Vyberte bežné používateľské meno iné ako root, live alebo greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Neplatný názov hostiteľa"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "Odmieta sa použiť adresár live systému ako koreň inštalácie"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot musí byť samostatný súborový systém"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"Cieľový koreňový súborový systém musí byť prázdny okrem adresárov boot a "
+"lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Nepodporovaná architektúra: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "Režim BIOS je k dispozícii len pre x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI nie je podporované pre {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "EFI systémová partícia musí byť FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk je potrebné pre inštalácie BIOS a PowerPC"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Načítajte ISO {arch} cez UEFI; inštalácia U-Boot špecifickej pre danú dosku "
+"je mimo rozsahu tohto inštalátora"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk musí identifikovať celé blokové zariadenie"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk musí identifikovať celý disk, nie partíciu"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Odmieta sa zapísať bootloader na disk obsahujúci pripojené live médium"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Bootovací súborový systém nie je na --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC vyžaduje existujúcu PReP bootovaciu partíciu"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "Nemožno skúmať tabuľku partícií bootovacieho disku BIOS"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot musí byť FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA hardvér sa zmenil od preskúmania"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "Premenné UEFI nie sú k dispozícii; spustite inštalátor v režime UEFI"
+
+msgid "Unsupported software suite"
+msgstr "Nepodporovaná sada softvéru"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Repozitár podpísaného inštalačného média nie je k dispozícii"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Inštalačné médium chýba o kernelový repozitár"
+
+msgid "Preparing storage"
+msgstr "Príprava úložiska"
+
+msgid "Installing base system"
+msgstr "Inštalácia základného systému"
+
+msgid "Installing NVIDIA drivers"
+msgstr "Inštalácia ovládačov NVIDIA"
+
+msgid "Installing software suites"
+msgstr "Inštalácia sadieb softvéru"
+
+msgid "Configuring the system"
+msgstr "Konfigurovanie systému"
+
+msgid "Finishing installation"
+msgstr "Dokončovanie inštalácie"
+
+msgid "Could not install optional software"
+msgstr "Nepodarilo sa nainštalovať voliteľný softvér"
+
+msgid "Retry? [y/N] "
+msgstr "Skúsiť znova? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Chýba kernel NVIDIA"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Chýba NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "Neočakávaná štruktúra spúšťacieho menu"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "Zistené kontaminovanie live účtu; nespúšťajte túto inštaláciu"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Chýbajú nainštalované moduly kernelu; nemožno zostaviť initramfs"
+
+msgid "Skipped software"
+msgstr "Preskočený softvér"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Zadná časť inštalátora vyžaduje live reláciu UFLinux"
+
+msgid "Invalid installer target"
+msgstr "Neplatný cieľ inštalátora"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Inštalácia na namontované, predformátované oddiely bez ich formátovania."
+
+msgid "Options"
+msgstr "Možnosti"
+
+msgid "Show this help message and exit."
+msgstr "Zobraziť túto pomocnú správu a ukončiť."
+
+msgid "Mount point of the installation root."
+msgstr "Bod pripojenia koreňového súborového systému inštalácie."
+
+msgid "User name for the new account."
+msgstr "Používateľské meno pre nový účet."
+
+msgid "Host name for the installed system."
+msgstr "Názov hostiteľa pre inštalovaný systém."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Celý disk na použitie pre spúšťač."
+
+msgid "Select the boot mode."
+msgstr "Vyberte režim spúšťania."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Koreňový súborový systém; ten, ktorý môže kernel tohto počítača pripojiť, s "
+"preferenciou XFS, ak nie je zadaný"
+
+msgid "Print the installation plan and exit."
+msgstr "Vytlačiť plán inštalácie a ukončiť."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "Stiahnuť sadu softvéru po inštalácii z média. Môže sa zopakovať."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Offline. Ovládač NVIDIA nainštalujte neskôr v Nastaveniach."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Existujúce súbory v cieľovom spúšťacom súborovom systéme môžu byť nahradené.\n"
+"Zadajte {confirmation} pre inštaláciu: "
+
+msgid "Installation cancelled"
+msgstr "Inštalácia zrušená"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "Heslo pre {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "Použite aspoň osem znakov, bez dvojbodiek alebo nových riadkov"
+
+msgid "Repeat password: "
+msgstr "Zopakujte heslo: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "Heslá sa nezhodujú"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Už beží iná inštalácia UFLinux"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Inštalácia dokončená. Pred reštartovaním odpojte cieľové súborové systémy."
+
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Pri inštalácii OEM sa osobné nastavenia vykonajú až pri prvom spustení"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Umožniť vlastníkovi dokončiť nastavenie pri prvom spustení."

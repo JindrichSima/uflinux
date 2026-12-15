@@ -10,7 +10,13 @@ use std::{cell::RefCell, rc::Rc};
 /// edits, and the page is redrawn from the published `Nvidia` block, so the
 /// daemon stays the single writer and never has to guess whether apk worked.
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let headline = summary(parent, "applications-graphics-symbolic", "Graphics driver");
+    let (_, headline) = summary(
+        app,
+        parent,
+        "Graphics driver",
+        "applications-graphics-symbolic",
+        |s| s.nvidia.modules_loaded,
+    );
     let (status_group, body) = status(app, &headline);
     let cards = card_section(app);
     let removal = removal_section(app);
@@ -177,7 +183,8 @@ fn gpu_row(gpu: &NvidiaGpu) -> adw::ExpanderRow {
             "Nouveau recommended"
         })
         .build();
-    row.add_prefix(&icon("video-display-symbolic", 24));
+    row.add_css_class("device-row");
+    row.add_prefix(&device_icon("video-display-symbolic", false));
     row.add_row(&info("Technical details", &gpu_detail(gpu), ""));
     row
 }

@@ -29,7 +29,8 @@ impl Refresh {
     }
 
     fn schedule(self: &Rc<Self>) {
-        if !self.painted.get()
+        if Path::new("/run/uflinux-live").exists()
+            || !self.painted.get()
             || !self.online.get()
             || self.attempts.get() >= 2
             || self.queued.replace(true)

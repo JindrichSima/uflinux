@@ -141,7 +141,7 @@ impl Language {
     pub fn catalog_codes(self) -> Vec<&'static str> {
         let full = base(self.locale);
         match display_locale(self.locale).map(|row| row[0]) {
-            Some(code @ ("be@latin" | "en@shaw" | "kk@latin" | "sr@latin" | "uz@cyrillic" | "az_IR")) => vec![code],
+            Some(code @ ("be@latin" | "sr@latin" | "uz@cyrillic")) => vec![code],
             Some("zh_CN") => vec!["zh_CN", "zh"],
             Some("zh_HK") => vec!["zh_HK", "zh_TW"],
             Some("zh_TW") => vec!["zh_TW"],
@@ -405,8 +405,10 @@ pub fn choices(kind: Kind, display: &str, current: &str, follow: &str) -> Vec<Ch
             })
             .collect()
     } else if kind == Kind::Display {
+        let regional_english = valid(current) && base(current).split('_').next() == Some("en");
         let mut rows: Vec<_> = display_locales()
             .map(|[code, locale, _, native]| {
+                let locale = if code == "en" && regional_english { current } else { locale };
                 Choice::new(locale.into(), native.into(), code.into(), flag(locale), &name(locale, "en"))
             })
             .collect();
@@ -491,12 +493,15 @@ mod tests {
         assert_eq!(preview("en_US.UTF-8")[0], "1,234,567.89");
     }
     #[test]
-    fn gnome_variants_retain_their_catalogs() {
+    fn supported_variants_retain_their_catalogs() {
         assert_eq!(Language::from_code("sr-Latn").catalog_codes(), ["sr@latin"]);
         assert_eq!(Language::from_code("ca_ES.UTF-8@valencia").catalog_codes(), ["ca@valencia", "ca"]);
         assert_eq!(Language::from_code("pt").locale, "pt_PT.UTF-8");
         assert_eq!(Language::from_code("pt-BR").locale, "pt_BR.UTF-8");
-        assert!(choices(Kind::Display, "en", "", "").iter().any(|row| row.detail == "nhn"));
+        let rows = choices(Kind::Display, "en", "en_GB.UTF-8", "");
+        assert_eq!(rows.iter().filter(|row| row.detail.starts_with("en")).count(), 1);
+        assert!(rows.iter().any(|row| row.detail == "en" && row.id == "en_GB.UTF-8"));
+        assert!(!rows.iter().any(|row| row.detail == "nhn"));
     }
     #[test]
     fn overrides_and_fallback() {

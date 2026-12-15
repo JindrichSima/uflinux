@@ -61,8 +61,11 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
             source.add(&row);
             rows.push(row);
         }
-        for battery in &batteries {
+        for (index, battery) in batteries.iter().enumerate() {
             let row = info(&battery.name, &battery.status, "battery-symbolic");
+            row.add_css_class("device-row");
+            let connected_accessory = index >= power.batteries.len();
+            highlight_icon(&row, connected_accessory || battery.status == "Charging");
             if let Some(percent) = battery.percent {
                 let meter = gtk::LevelBar::builder()
                     .min_value(0.)
@@ -75,7 +78,18 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
                 meter.add_offset_value("high", 90.);
                 meter.update_property(&[gtk::accessible::Property::Label(&battery.name)]);
                 row.add_suffix(&meter);
-                row.add_suffix(&gtk::Label::new(Some(&format!("{percent}%"))));
+                let value = gtk::Label::builder()
+                    .label(format!("{percent}%"))
+                    .width_chars(5)
+                    .xalign(1.)
+                    .css_classes(["numeric"])
+                    .build();
+                if percent <= 10 {
+                    value.add_css_class("error");
+                } else if percent < 20 {
+                    value.add_css_class("warning");
+                }
+                row.add_suffix(&value);
             }
             source.add(&row);
             rows.push(row);
@@ -113,7 +127,11 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
         profiles.add(&row);
         let weak = Rc::downgrade(app);
         let syncing = guard.clone();
+        let target = row.downgrade();
         option.connect_toggled(move |check| {
+            if let Some(row) = target.upgrade() {
+                highlight_icon(&row, check.is_active());
+            }
             if !syncing.get()
                 && check.is_active()
                 && let Some(app) = weak.upgrade()
@@ -417,6 +435,91 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
     profile(app, parent, Surface::Quick);
 }
 
+struct ProfileSelection {
+    action: gio::SimpleAction,
+    label: gtk::Label,
+    selected: Cell<Option<PowerProfile>>,
+    reported: Cell<Option<PowerProfile>>,
+    writing: Cell<bool>,
+    settle: Cell<Option<glib::SourceId>>,
+}
+
+impl ProfileSelection {
+    fn show(&self, mode: Option<PowerProfile>) {
+        if self.selected.replace(mode) != mode {
+            self.action
+                .set_state(&mode.map_or("", PowerProfile::name).to_variant());
+            self.label
+                .set_label(&tr(mode.map_or("", PowerProfile::label)));
+        }
+    }
+
+    fn choose(self: &Rc<Self>, app: &Rc<App>, profile: PowerProfile) {
+        let previous = self.selected.get();
+        if previous == Some(profile) {
+            return;
+        }
+        self.show(Some(profile));
+        if !self.writing.replace(true) {
+            if let Some(timer) = self.settle.take() {
+                timer.remove();
+            }
+            self.save(app, profile, previous);
+        }
+    }
+
+    fn save(self: &Rc<Self>, app: &Rc<App>, profile: PowerProfile, previous: Option<PowerProfile>) {
+        let selection = self.clone();
+        app.execute_with_completion(Action::SetPowerProfile { profile }, None, move |app, ok| {
+            let confirmed = if ok { Some(profile) } else { previous };
+            // Serialize writes. Later clicks already changed the UI, so only
+            // the most recent choice needs to follow this request.
+            if let Some(next) = selection.selected.get()
+                && next != profile
+                && Some(next) != confirmed
+            {
+                selection.save(app, next, confirmed);
+                return;
+            }
+            selection.writing.set(false);
+            selection.show(confirmed);
+            let before = selection.reported.get();
+            if before != confirmed {
+                // Reports are batched separately from replies. Allow intermediate
+                // reports to settle, but never undo a successful write just
+                // because the service hasn't sent a new profile yet.
+                let target = Rc::downgrade(&selection);
+                selection.settle.set(Some(glib::timeout_add_local_once(
+                    std::time::Duration::from_millis(250),
+                    move || {
+                        if let Some(selection) = target.upgrade() {
+                            selection.settle.take();
+                            let latest = selection.reported.get();
+                            if latest != before {
+                                selection.show(latest);
+                            }
+                        }
+                    },
+                )));
+            }
+        });
+    }
+
+    fn sync(&self, mode: Option<PowerProfile>) {
+        if self.reported.replace(mode) == mode || self.writing.get() {
+            return;
+        }
+        if let Some(timer) = self.settle.take() {
+            if mode != self.selected.get() {
+                self.settle.set(Some(timer));
+                return;
+            }
+            timer.remove();
+        }
+        self.show(mode);
+    }
+}
+
 fn profile(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
     let modes = [
         (
@@ -454,26 +557,30 @@ fn profile(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
     steps.update_relation(&[gtk::accessible::Relation::LabelledBy(&[title.upcast_ref()])]);
     group.append(&steps);
 
-    // Keep the selection on the last confirmed mode while authorization is pending.
     let action =
         gio::SimpleAction::new_stateful("profile", Some(glib::VariantTy::STRING), &"".to_variant());
     let actions = gio::SimpleActionGroup::new();
     actions.add_action(&action);
     steps.insert_action_group("power", Some(&actions));
     let weak = Rc::downgrade(app);
-    let target = steps.downgrade();
-    action.connect_activate(move |action, value| {
-        if action.state().as_ref() == value {
-            return;
-        }
-        if let (Some(app), Some(steps), Some(profile)) = (
+    let selection = Rc::new(ProfileSelection {
+        action,
+        label: current,
+        selected: Cell::new(None),
+        reported: Cell::new(None),
+        writing: Cell::new(false),
+        settle: Cell::new(None),
+    });
+    let target = Rc::downgrade(&selection);
+    selection.action.connect_activate(move |_, value| {
+        if let (Some(app), Some(selection), Some(profile)) = (
             weak.upgrade(),
             target.upgrade(),
             value
                 .and_then(|v| v.str())
                 .and_then(|name| PowerProfile::parse(name).ok()),
         ) {
-            app.execute(Action::SetPowerProfile { profile }, Some(steps.upcast()));
+            selection.choose(&app, profile);
         }
     });
 
@@ -512,17 +619,11 @@ fn profile(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
     }
 
     let target = group.downgrade();
-    let last = Cell::new(None);
     app.bind_for(surface, &group, move |s| {
         let Some(group) = target.upgrade() else {
             return;
         };
         group.set_visible(s.power.available);
-        let mode = s.power.profile;
-        if last.replace(mode) == mode {
-            return;
-        }
-        action.set_state(&mode.map_or("", PowerProfile::name).to_variant());
-        current.set_label(&tr(mode.map_or("", PowerProfile::label)));
+        selection.sync(s.power.profile);
     });
 }

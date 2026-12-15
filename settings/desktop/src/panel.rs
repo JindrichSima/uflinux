@@ -1289,6 +1289,10 @@ impl Panel {
                 }
                 if let Some(app) = weak.upgrade() {
                     app.refresh.painted();
+                    // External UDisks clients (including GNOME Disks) cannot
+                    // call our private readiness method. Register once, off
+                    // the UI thread, after the first frame has been presented.
+                    app.ensure_agent();
                 }
             });
             paint.replace(Some(id));

@@ -666,7 +666,15 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
                 row.append(&scale);
                 group.append(&row);
             } else {
-                slider(&app, surface, &group, &name, read, write);
+                slider(
+                    &app,
+                    surface,
+                    &group,
+                    &name,
+                    "display-brightness-symbolic",
+                    read,
+                    write,
+                );
             }
         }
     });

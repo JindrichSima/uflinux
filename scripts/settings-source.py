@@ -46,12 +46,19 @@ def main():
     recipe_path = ROOT / "aports/uflinux-settings/APKBUILD"
     lock = json.loads(lock_path.read_text())
     recipe = recipe_path.read_text()
+    consumers = [ROOT / "aports" / name / "APKBUILD" for name in ("uflinux-install", "uflinux-oobe")]
     if args.update:
         lock["settings"] = {"version": version}
         lock_path.write_text(json.dumps(lock, indent=2) + "\n")
         recipe = re.sub(r"^pkgver=.*$", "pkgver=" + version, recipe, flags=re.M)
         recipe_path.write_text(recipe)
+        for path in consumers:
+            path.write_text(re.sub(r"^_workspace_version=.*$", "_workspace_version=" + version,
+                                   path.read_text(), flags=re.M))
     elif args.check:
+        for path in consumers:
+            if f"_workspace_version={version}" not in path.read_text().splitlines():
+                raise SystemExit(f"{path} workspace version changed; run python3 scripts/settings-source.py --update")
         if lock.get("settings") != {"version": version} or not re.search(r"^pkgver=" + re.escape(version) + r"$", recipe, re.M):
             raise SystemExit("Settings version changed; run python3 scripts/settings-source.py --update")
     if args.output:

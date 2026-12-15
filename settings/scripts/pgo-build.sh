@@ -47,7 +47,7 @@ case "$target" in
     aarch64-*-linux-musl*) RUSTFLAGS="$RUSTFLAGS -Clink-arg=-Wl,-fini,0" ;;
 esac
 export RUSTFLAGS
-binaries="uflinux-settings uflinux-desktop uflinux-installer uflinux-screencapture uflinux-settingsctl uflinux-settings-system"
+binaries="uflinux-settings uflinux-desktop uflinux-screencapture uflinux-settingsctl uflinux-settings-system"
 release=$work/$target/release
 # Each workload gets a private temp directory, session bus and headless
 # compositor, so several of them can train at once. PGO only runs on the native
@@ -111,7 +111,7 @@ has_profile() {
     fi
 }
 set -- --frozen --target "$target" --target-dir "$work" \
-    -p uflinux-settings -p uflinux-desktop -p uflinux-installer -p uflinux-screencapture \
+    -p uflinux-settings -p uflinux-desktop -p uflinux-screencapture \
     -p uflinux-settings-daemon -p uflinux-settings-system
 # Only instrument binaries exercised by the training workload. The Bluetooth
 # helper has no connected device in the build environment.
@@ -131,7 +131,7 @@ else
     # nothing to reuse in that case, which is all the clean is for.
     if [ -f "$work/CACHEDIR.TAG" ]; then
         cargo clean --release --target "$target" --target-dir "$work" \
-            -p settings-core -p uflinux-settings -p uflinux-desktop -p uflinux-installer \
+            -p settings-core -p uflinux-settings -p uflinux-desktop \
             -p uflinux-screencapture -p uflinux-settings-daemon -p uflinux-settings-system
     fi
     cargo pgo build -- "$@"
@@ -161,9 +161,4 @@ for name in $binaries; do
 done
 cargo auditable build --release --frozen --bin devices -p uflinux-settings-daemon --target "$target" --target-dir "$work/headless"
 install -m755 "$work/headless/$target/release/devices" "$base/release/devices"
-cargo auditable build --release --frozen --target "$target" --target-dir "$work/headless" \
-    -p uflinux-installer-core -p uflinux-installer-tui
-for name in uflinux-installer-backend uflinux-installer-tui; do
-    install -m755 "$work/headless/$target/release/$name" "$base/release/$name"
-done
 rm -rf "$work"

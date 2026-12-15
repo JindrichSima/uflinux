@@ -1,57 +1,27 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=67
+pkgrel=72
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
 license="GPL-3.0-only"
 depends="uflinux-desktop-meta=$pkgver-r$pkgrel"
 subpackages="uflinux-release:release uflinux-defaults:defaults uflinux-desktop-meta:desktop
-	uflinux-live:live uflinux-live-openrc:live_openrc uflinux-installer:installer
+	uflinux-live:live uflinux-live-openrc:live_openrc
 	uflinux-bootsplash-openrc:bootsplash_openrc uflinux-initramfs:initramfs
-	uflinux-device:device uflinux-zram:zram"
+	uflinux-device:device uflinux-zram:zram uflinux-setup-common:setup_common"
 install="uflinux-release.post-upgrade uflinux-defaults.pre-upgrade uflinux-defaults.post-upgrade"
-triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d"
+triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/applications"
 # Configuration and installer checks are run by scripts/check.py and verify.
 options="!check"
-makedepends="gettext rsvg-convert python3"
+makedepends="rsvg-convert python3"
 builddir="$srcdir"
-source="uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
+source="uflinux-templates.py uflinux-amberol Road.webp ColdWarm.webp Carefree.opus DreamCulture.opus BellevueCanyon.mp4
+	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
-	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync uflinux-install uflinux-install-cs.po
-	uflinux-install-ab.po uflinux-install-af.po uflinux-install-ak.po uflinux-install-am.po uflinux-install-an.po
-	uflinux-install-ang.po uflinux-install-ar.po uflinux-install-as.po uflinux-install-ast.po uflinux-install-az.po
-	uflinux-install-az_IR.po uflinux-install-bal.po uflinux-install-be.po uflinux-install-be@latin.po uflinux-install-bem.po
-	uflinux-install-bg.po uflinux-install-bn.po uflinux-install-bn_IN.po uflinux-install-bo.po uflinux-install-br.po
-	uflinux-install-brx.po uflinux-install-bs.po uflinux-install-ca.po uflinux-install-ca@valencia.po uflinux-install-ckb.po
-	uflinux-install-crh.po uflinux-install-cy.po uflinux-install-da.po uflinux-install-de.po uflinux-install-de_CH.po
-	uflinux-install-dv.po uflinux-install-dz.po uflinux-install-el.po uflinux-install-en@shaw.po uflinux-install-en_AU.po
-	uflinux-install-en_CA.po uflinux-install-en_GB.po uflinux-install-eo.po uflinux-install-es.po uflinux-install-es_MX.po
-	uflinux-install-et.po uflinux-install-eu.po uflinux-install-fa.po uflinux-install-ff.po uflinux-install-fi.po
-	uflinux-install-fil.po uflinux-install-fo.po uflinux-install-fr.po uflinux-install-fur.po uflinux-install-fy.po
-	uflinux-install-ga.po uflinux-install-gd.po uflinux-install-gl.po uflinux-install-gn.po uflinux-install-gu.po
-	uflinux-install-guc.po uflinux-install-gv.po uflinux-install-ha.po uflinux-install-he.po uflinux-install-hi.po
-	uflinux-install-hr.po uflinux-install-ht.po uflinux-install-hu.po uflinux-install-hy.po uflinux-install-ia.po
-	uflinux-install-id.po uflinux-install-ie.po uflinux-install-io.po uflinux-install-is.po uflinux-install-it.po
-	uflinux-install-ja.po uflinux-install-ka.po uflinux-install-kab.po uflinux-install-kg.po uflinux-install-kk.po
-	uflinux-install-kk@latin.po uflinux-install-km.po uflinux-install-kn.po uflinux-install-ko.po uflinux-install-ks.po
-	uflinux-install-ku.po uflinux-install-kw.po uflinux-install-ky.po uflinux-install-la.po uflinux-install-lg.po
-	uflinux-install-li.po uflinux-install-ln.po uflinux-install-lo.po uflinux-install-lt.po uflinux-install-lv.po
-	uflinux-install-mai.po uflinux-install-mg.po uflinux-install-mi.po uflinux-install-mjw.po uflinux-install-mk.po
-	uflinux-install-ml.po uflinux-install-mn.po uflinux-install-mr.po uflinux-install-ms.po uflinux-install-my.po
-	uflinux-install-nb.po uflinux-install-nds.po uflinux-install-ne.po uflinux-install-nhn.po uflinux-install-nl.po
-	uflinux-install-nn.po uflinux-install-nso.po uflinux-install-oc.po uflinux-install-or.po uflinux-install-os.po
-	uflinux-install-pa.po uflinux-install-pl.po uflinux-install-ps.po uflinux-install-pt.po uflinux-install-pt_BR.po
-	uflinux-install-quz.po uflinux-install-ro.po uflinux-install-ru.po uflinux-install-rw.po uflinux-install-sat.po
-	uflinux-install-si.po uflinux-install-sk.po uflinux-install-sl.po uflinux-install-so.po uflinux-install-sq.po
-	uflinux-install-sr.po uflinux-install-sr@ije.po uflinux-install-sr@latin.po uflinux-install-sv.po uflinux-install-sw.po
-	uflinux-install-szl.po uflinux-install-ta.po uflinux-install-te.po uflinux-install-tg.po uflinux-install-th.po
-	uflinux-install-tk.po uflinux-install-tl.po uflinux-install-tr.po uflinux-install-ts.po uflinux-install-tt.po
-	uflinux-install-ug.po uflinux-install-uk.po uflinux-install-ur.po uflinux-install-uz.po uflinux-install-uz@cyrillic.po
-	uflinux-install-vi.po uflinux-install-wa.po uflinux-install-xh.po uflinux-install-yi.po uflinux-install-yo.po
-	uflinux-install-zh_CN.po uflinux-install-zh_HK.po uflinux-install-zh_TW.po uflinux-install-zu.po
-	uflinux-live.initd uflinux-live-console uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE pila.toml
+	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync
+	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE pila.toml
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	pila-portals.conf regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux3.ec384.pub uflinux-webbrowser.ec384.pub uflinux-kernel.ec.pem.pub
@@ -77,6 +47,19 @@ build() {
 }
 
 package() {
+	local samples="$pkgdir/usr/share/uflinux/samples"
+	python3 "$srcdir/uflinux-templates.py" "$samples"
+	install -m644 "$srcdir"/Road.webp "$srcdir"/ColdWarm.webp "$srcdir"/Carefree.opus \
+		"$srcdir"/DreamCulture.opus "$srcdir"/BellevueCanyon.mp4 "$samples/"
+	install -d "$pkgdir/etc/skel" "$pkgdir/usr/share/licenses/uflinux-defaults"
+	install -m644 "$srcdir"/samples-NOTICE "$srcdir"/CC-BY-4.0.txt "$srcdir"/CC0-1.0.txt \
+		"$pkgdir/usr/share/licenses/uflinux-defaults/"
+	touch "$pkgdir/etc/skel/.uflinux-seed" "$pkgdir/etc/skel/.uflinux-amberol-first"
+	install -Dm755 "$srcdir/uflinux-amberol" "$pkgdir/usr/libexec/uflinux-amberol"
+	# XDG_DATA_DIRS places this directory before Alpine's applications.
+	install -d "$pkgdir/usr/share/uflinux/desktop-session/applications"
+	printf '%s\n' '[Desktop Entry]' Type=Application Name=htop Exec=htop Terminal=true NoDisplay=true Hidden=true \
+		> "$pkgdir/usr/share/uflinux/desktop-session/applications/htop.desktop"
 	install -Dm755 "$srcdir/uflinux-boot-menu" "$pkgdir/usr/libexec/uflinux-boot-menu"
 	install -d "$pkgdir/usr/share/uflinux/grub-theme"
 	install -m644 "$srcdir"/Ubuntu.pf2 "$srcdir"/theme.txt "$srcdir"/splash.png "$srcdir"/NOTICE "$pkgdir/usr/share/uflinux/grub-theme/"
@@ -156,8 +139,8 @@ package() {
 	install -Dm644 "$srcdir/uflinux-prompt.sh" "$pkgdir/etc/profile.d/30-uflinux-prompt.sh"
 	install -Dm755 "$srcdir/uflinux-network-init" "$pkgdir/usr/libexec/uflinux-network-init"
 	install -Dm755 "$srcdir/uflinux-image-user" "$pkgdir/usr/libexec/uflinux-image-user"
-	install -Dm755 "$srcdir/uflinux-install" "$pkgdir/usr/sbin/uflinux-install"
 	install -Dm755 "$srcdir/uflinux-live-console" "$pkgdir/usr/libexec/uflinux-live-console"
+	install -Dm755 "$srcdir/uflinux-live-session" "$pkgdir/usr/libexec/uflinux-live-session"
 	install -Dm755 "$srcdir/uflinux-live.initd" "$pkgdir/etc/init.d/uflinux-live"
 	install -Dm644 "$srcdir/greetd-live.toml" "$pkgdir/usr/share/uflinux/greetd-live.toml"
 	install -Dm644 "$srcdir/uflinux.desktop" "$pkgdir/usr/share/wayland-sessions/uflinux.desktop"
@@ -239,7 +222,7 @@ release() {
 
 defaults() {
 	pkgdesc="UFlinux Pila desktop defaults"
-	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC0-1.0"
+	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC0-1.0 AND CC-BY-4.0"
 	depends="shared-mime-info adw-gtk3 adwaita-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel"
 	# Papirus alone has more entries than the live tmpfs has inodes on an
 	# 8 GiB PowerPC guest with 64 KiB pages.
@@ -248,6 +231,7 @@ defaults() {
 	fi
 	replaces="plymouth greetd greetd-agreety-config connman connman-openrc iwd busybox-openrc"
 	replaces_priority=100
+	amove etc/skel usr/share/uflinux/samples usr/share/uflinux/desktop-session/applications usr/libexec/uflinux-amberol
 	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/libexec/uflinux-theme-sync usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
 	# Split functions run in $subpackages order and amove claims whole
 	# directories, so etc/conf.d is named per-file: amoving the directory
@@ -274,9 +258,11 @@ desktop() {
 	pkgdesc="UFlinux minimal desktop dependencies"
 	depends="uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r6 libnotify uflinux-desktop>=0.1.0-r46 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r6 libnotify uflinux-desktop>=0.1.0-r56 uflinux-settings uflinux-screencapture gpu-screen-recorder
 		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
 		transmission-gtk celluloid gnome-disk-utility file-roller
+		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
+		xfsprogs f2fs-tools btrfs-progs cryptsetup smartmontools
 		eudev eudev-openrc elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
 		greetd greetd-openrc uflinux-regreet=0.2.0-r2 cage polkit-elogind
 		connman=2.0-r6 connman-openrc=2.0-r6 connman-vpn=2.0-r6 connman-vpn-openrc=2.0-r6
@@ -297,7 +283,7 @@ desktop() {
 	esac
 	depends="$depends $vaapi_drivers"
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
-	depends="$depends uflinux-files>=0.1.0-r27 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r15
+	depends="$depends uflinux-files>=0.1.0-r33 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r21
 		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -322,8 +308,8 @@ desktop() {
 
 live() {
 	pkgdesc="Ephemeral UFlinux live session setup; never install on disk"
-	depends="uflinux-desktop-meta=$pkgver-r$pkgrel uflinux-live-openrc=$pkgver-r$pkgrel shadow"
-	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console
+	depends="uflinux-desktop-meta=$pkgver-r$pkgrel uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install cage dbus-x11"
+	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console usr/libexec/uflinux-live-session
 }
 
 live_openrc() {
@@ -366,23 +352,25 @@ bootsplash_openrc() {
 	amove etc/init.d/uflinux-splash etc/init.d/uflinux-splash-stop
 }
 
-installer() {
-	pkgdesc="UFlinux mounted-partition installer"
-	# f2fs-tools is not optional here: the installer writes an F2FS root wherever
-	# the kernel cannot mount XFS, and the guided installer offers F2FS on every
-	# architecture, so the live image has to be able to format one.
-	depends="uflinux-release=$pkgver-r$pkgrel python3 alpine-conf util-linux util-linux-misc sfdisk xfsprogs f2fs-tools e2fsprogs dosfstools shadow"
-	amove usr/sbin/uflinux-install
-	for po in "$srcdir"/uflinux-install-*.po; do
-		local lang=${po##*install-}
-		local dir="$subpkgdir/usr/share/locale/${lang%.po}/LC_MESSAGES"
-		mkdir -p "$dir"
-		msgfmt --check "$po" -o "$dir/uflinux-install.mo" || return 1
-	done
+setup_common() {
+	pkgdesc="Shared UFlinux software selection and localization helpers"
+	depends="python3 uflinux-release=$pkgver-r$pkgrel"
+	install -Dm644 "$srcdir/uflinux_setup.py" "$subpkgdir/usr/lib/uflinux/uflinux_setup.py"
 }
 
 sha512sums="
-a1c655929b346073701c8df0885bb9a372d26eeee12f09f5d7b2a795674d6f6f29b5adf5664adfc2ef4e5c39f65e2425ac428c1a51c0d251ce4d53bfeab4a440  uflinux-boot-menu
+4e555016f48e5cc3269403c4ef7176e493c8aa03e19f1f856ca5363ceaabd97e9d410dec56a80b56c821f797611c6f6d6aa92a48728f2eded2fa85b016df7ecd  uflinux-templates.py
+20d33506741954a53082bc4ab547d6f15a44657b9d5d6aaf99ea23e70d5a2bfcfe17a2b4e6dbb41080c76f55a76dfccc0457dcff08f2524bcb24cb0a9db30cb1  uflinux-amberol
+5d5d9505ee0e745a88cebf32055aa9f17002501a96f7c70b05913723a900151060e208457a4eac8f5c121959c9437b0197f05494e382642b71e8e9865282d102  Road.webp
+47c49783e4aa8e0b767c7bd6b056631ba3aaa30371a98cf078765cca964578afba80c9c746f3404e7e6ab7ea28623dea137ae859028b42f55a0efb4b81ed012a  ColdWarm.webp
+d194522eb245c1683757d14558f9e16b9428b65611814014cbaedb129c1bede61e690814815ca378a99dd8621c86777efcf51afb70fac478176c388bbb39eb00  Carefree.opus
+61a7dcdcba7393e5c80c75aed3e4a2a8d3e3ca775adc1535588556558a4370cfe4173e7dedc641d8e956dca7bbd0d63c0e61fd6bd7d8d6f022069fcf6d54a9d8  DreamCulture.opus
+506d94047b53ca8245e85ddbd2db6f84d6c01aa8ad1936169ffcf8efa60ad57f09184b3191210467928643c47f2c81175ba9c14e7753f2fb38b405fbb311c6d3  BellevueCanyon.mp4
+709571fa08f119bd6d8fffab12302e7cfa9cf1a3756215d8cc55f39f2a4ac9635c632fc36436effa408830ea7b8ba21537c77c9918235eb0bbae0cd787d047cf  samples-NOTICE
+520e5d53a5aed9c95e8d69ab1d9ef5e91492b141d07f0699dd77d91c292fa12b3fdd05aa01d7567a18e5f6bca28a888f78b117405454b2f24a3bb5ff77384768  CC-BY-4.0.txt
+1eb4436f8d58766cbe99db97e5e8c0db8a706376afd291c337de1ba7a6b066d3791dc85ad034bdd54ea336bed6e6e8e7a037d8b04b2773c9c7517b9d9921d1fa  CC0-1.0.txt
+77670881041bbaf73bf7f29c0ab57c6ac727d31eabb62f1fc88a673c4ff3b8acdab5b0a8e824a2854e5061c16a0927e3cea6964cf3f0f9e7655038ed0e343fc0  uflinux-live-intel.modules
+f6653ef6b699b0390f84596bf40896a7a89d3c1d04ed350280f8bb9fe85f3dc02420864f9638e87496f2b9a389f996e02f6c06349227011b6dcd80b3cda9bbec  uflinux-boot-menu
 94ab8415bd7806eba5212afa6ca0df9faaa863ff435a0e44ecbae1d6a192ce54e8404b9e7a57a9dc0fcde10c9bfa4d2858d5242cd4da40782f5f18fe20ecfa80  Ubuntu.pf2
 3ce0f7942ed389fa01615fe77177f8649d3c717b45ab65e855953acb7cdcb37c19415d2de6e1e2b1275ae4a2ecf0803490cfca382f63ac78221f36c03b34932c  theme.txt
 b296599b1332ec42ce6b94d2365d60a2b7d0ed34ad5733793e3817fd9cd9fefa1d1f3ef63797452d129aef93454768e7c69412ca8b2b948d96c19101b26be748  splash.png
@@ -397,21 +385,21 @@ e609def5a7fde0e7a128b5eb705e0d96cbddf8530614b9663d4f47a7e7b872fa8555170c093e4571
 e66926af51b334f3471b9e214cce4f95b9f1f9365e38580f4ee495c980bdc1534b342bc9feb333701cc46b55b34bdd136d4273b2e414a4d0e9e6d06da1e0bbbb  uflinux-boot-assets.py
 720a0666802e417ddf82281dd1cbbe9031c7635c4b72af744467662d6eebbb4b47972a9212dd5b58c025ad5262be255f08142ce9eadaeb99ee8dff2c363323ae  uflinux-splash-original.png
 156fc7f3a9b4ae06ff7f47028ff54ded93781ca9f9061443e534bfc67ffc2c24a4b4801e8482df266a4b4067498b37647826efdb50f00a14080a973f0ecb5c43  plymouthd.conf
-880e0b94018af58fdde598896f276fc91c7521c8fffeaa93121880818a76494d370260e03f0084ba139b2e15b35ec5148edbc8b319365003618f37101565f6b2  uflinux-bootsplash
+5551d0783db9f34d4568d6cc4901d43a5bd5577bdb57fda25980da8c48a0a9f0392bd2da256d25db8fd424f9249b2e70a0374c910d0d01392c92834091725894  uflinux-bootsplash
 2d7d482fd4f665850821873987e905ef238027332149d5593d58deb10aef1d928a1c18217a0070ca62722af95afe4a9ece7e3e9549f5a709652ca10e671f262f  uflinux-initramfs-init
-22e7812178209f7fa15eab30ae8dfe469af5501a8727609775b8bd7c8407a51b0d5818a9ededd92489b8f7a6c26a4fc67cd09ca133417e7b2401f51c164c0e25  uflinux-initramfs-splash
+1a3548a6685d41464056a82e5b9062bd25de017e12e93821221a703edee11b34dc5434c4bee9b0517cc8e1098e7299a02f6d150d8f164c3c9c8a5215bac40636  uflinux-initramfs-splash
 ae4c50b6f991aa86ad177661044d6a0ed0cc7c82809a3f9b79ab9f3a3b8aceb2af7305d39922e4b4fd506bf294a748e8467699446588b8b0d64b31720086346a  uflinux-initramfs-resize
 4bbefaa0a9b58aa89a6c869b5b55392a8d140007cb68c99cbb0ad89eb6da992f9484b5b421f7281674cab230be173b915edc10b0efd94daa4cd5e4916c2472d2  uflinux-plymouth.files
 b23b999001ec892a13620fb97884dd79231666a07c21583b99504a194592759550a1afe43ecfefdb75eb6c3067246102617c1cb23d9a8b747a1f60bdec96f273  uflinux-f2fs-resize.files
-cf3e39fbd10152d271ba702b2ced57e46c0906e3163bb61398974645f813f93eded654859a6a4e774edcd7cb8e58d556e26b746ae3341da02957229502bffcf7  kms.modules
+0202ac64e52c3f7d8fa4123ef37fc0a2e0d8baaa1a600ffa485a9af90d286831489bf08238a3559553e5e39e8471eee07978bd1150f1accb39cfd850dc93a6f3  kms.modules
 b5af280d82e376cfd2ac743f89ace033c68f1c8e18c2769faf85c0ba313e0504577947b42be7e6333b8f1a96bf30196fa1889981deefe83de7a96b3649eab519  scsi.modules
-e92feea7df43f10d1191032283fd882e81a63046158d362fcfb018d89dd31ba2664b6f58aa1546acc749928b31b72d67c45c985ef7595a2c651be0cf7be4b124  uflinux-splash.initd
+01eba81eb3f11eb87fda6069c6005b1124b00449cd6e4008bf8e44bb493ee1de83bca84e86759879b78a822e4a7a5ddab208c24db926297d2ea64abdc4e56947  uflinux-splash.initd
 7059ae90b1368d64aecd3fe9692f8a0f43328da44806d2572e67a1845ecb9d6ab6dbd02cab526393263115a7c61deaf72b749ff20a8e404abc1a48476d50fd03  uflinux-splash-stop.initd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
-4b66d05e618b7ec12238b755c7c9268cf028792cfa496567fe2ed2541d7a6ba887c432df81be56da08de028de6387a9bb6640983607a37a01435aee0d45909fd  uflinux-session
+73f761c845766faf12f924935a15fae74580c9f25f25297d8b271065fa6281c676609f01180cc964f08cf09a8244f7639da5ed5cc0cbfe2f545e33355241560a  uflinux-session
 d9f7ad16159e21ed59756f5ec801defbceb47c5912cda6119cc87fc8ec005afdbe105956fd75e5dbed4371e13f1e62481fafd1e82ae90f3354705b04acb5a9bd  uflinux-compositor
 8aa543ab3aa7627ee538935137fcdef8bd7d4aff809df567c0e14b4fccd7353665f027712c4ba66574c978e576da0f81639b469bd9efb870013cd00aac138038  uflinux-prompt.sh
-53b4dcb22c3a9543c40c61c7e14ccbacb7c47274bd201fed41e6e92b24b1101ea0033b411896c359dd43958df37fe15e08706132fc9e537e340a91157ac5565d  uflinux-autostart
+d7be38742d0e5479cf2618f6b5d45b07e96d103c1b55c917209715193d1623ae8164b267ddea372a29d0c502992ce7ed558cd3ae355fe5a8145cf40984cea603  uflinux-autostart
 95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
 2ca84b7e0f23648f6c9e0238f2f1a69f742396faf929d387b89e0a09f0203421cdc7c0d832c83bb7dd4707e3a11010470a0c21a07fc3a77d07d876c5a0651220  uflinux-lock
 b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e52b35e5fb616f43535fb7522d92d0131fafc6e92022df0f7  uflinux-bluetooth.initd
@@ -419,164 +407,10 @@ b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
 e9966eda42308b496bd4fe533284ea91c22a975addf602ce4071e19dba9be0def37357360f75e9453ea72a192507988a804583f18aca4749811e3cb6913f1f0a  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-4afa5d5f056f2f75459f9fc42594481e2e86422e01112f1f3ce648facc26bea5a3574f23a609172310e0af7426825279e02899604483c9ac364854d86197b0b1  uflinux-install
-c21855bbfe7f5df94c7b77002b58a62d7e15280f087b589ea23a7e8111326f742280c8461b56e8ab507131658dc2adbdc2cf316465a0a38e1fed9f8d8b994b19  uflinux-install-cs.po
-b6a1306c23c49d20b54b41b50537f9f1e1d08198815fb258d36a4151955b83c5d4adde95d279969df6d2aea6bc635b5401d2347de4d6288b5017ad90ad0184c6  uflinux-install-ab.po
-840729d2ec9361c11f0dbfac09429dc2841086b080c1a7b0d817d912e16d80371cf699e93ddce8dc77b53908c92393e7af606aee9b926a0dddb9325da066579c  uflinux-install-af.po
-bd4fb889ac3c7b0cb3176371fdfe26155004cc9f6af85c71904ce2edd877f87b79a0c8e483ffa600767785486d94a9f36921a89471948db9a16ed13330db653d  uflinux-install-ak.po
-e63f2064813269cb457508b547e45ad6355b2630e3b18ba21401d8937f1356dd20850ad44e378e4b5ade7e7a099f1bfbce202f48f0fbaff03ac7c37074252810  uflinux-install-am.po
-9bf48150ca888b679d5ce218e19837b5bcecf251c1d17e6c9b52f9cae35eb8bdfb477a54a87c540f6e8b7eb429aed11c336ef484dd951ebb0fc124d6b7d86041  uflinux-install-an.po
-d1dc9acad057f9cce79ed9cccabe42bb2bb1014cd7ac3049c9b565d789c06b0dbdd2fa523b9d682a1130a21616a6ce5c0a135f74fe057d8d4b8e54066e5a9b65  uflinux-install-ang.po
-d15a33b0128297888e28d5f8ceb03e73bed3bcb1150691afdde06a7f3ffa849e0c5e648289cbb6a52e8b1cf019c04de8af992cc684ea00f7bd0d88a5f8696448  uflinux-install-ar.po
-e0cbadfd90d88fffa9054021689ac797ba3a9372c26edad65e619259c10a86067fa28db8e9c88ccdfd1e790746d60ca11c36836a501293d150acec2351faf479  uflinux-install-as.po
-17e8f38a5cf9e238b402da902c272c5f72595a5e7800e6582e834c77f750786df3ddb1ec5f1cf270a0ff83b5e9b21cfbc4b08b131c14d95bdc9996473ad582e3  uflinux-install-ast.po
-a0bdd4788668f294a07b2e04fcc2696e12a2c19c94b7ed0ee5a9dd8ba75358196f52b251510487a396d810f65abe663f0942c9d7be1000610240d6b40d6a5a2a  uflinux-install-az.po
-2cdcaa18777d1bd0be760dc4d975379f19ad5e6b9b06406687bbcfc99a21ed5f98f950a5c474b377f5cc1720157f729cb49ed00a08b08f4483d54f87bfb8eb0d  uflinux-install-az_IR.po
-5b25e99b0a0bc8d8fc48b8dbcb219d2e34dbd79c2697c7529afa0878cae17512525b2c7f7705f0d26ec5f156100cbb4e0e3daa0fa66fcf1dc4b16826668fafc6  uflinux-install-bal.po
-981f627d2d2ea3bfa44b2a25eed5019570bc3cd30aa7e6f76540ab82f2395724735183c90cc9e5486d20d70d5e5d786ae6b65f5be66f55b08953a2d1673cdbf0  uflinux-install-be.po
-4ec99038e220368ad2b47afcef471c45caf4d0b005ef8c3873a6df613bfbfc439238581088be288b98c7386a30166354cec129ef580f666f257399a724887bdb  uflinux-install-be@latin.po
-bc31422faebf57d9b83953f7584832c73e4022aca692bbb1fe3c7d2c021e69695d0c839a4c0be3d378cba302b276414feba9cbcf7d017b7c59a39e4afc8bc9a3  uflinux-install-bem.po
-1c374c4b480e439120c8a889a75b20a6c87dd23281dab61cf746fb8bf62e4ffdabd3a8d2c65f607b34badd3645de2d43b019a9a81424af42bd2daffc2574ef9e  uflinux-install-bg.po
-d647deb9fb10ef1c4012d4075fbb4a3cb6dfd84a6a7de2f61842b2cad205e8a7c984c5dd7b63482d1a09ee622e51e8327e2ffd1a8746d0a7a5adb745d21b141e  uflinux-install-bn.po
-3b6242fcfbc77e3821831cb170cdb882a6cfc8be156e02312c3adbceae2c9d3f35299cdf1f7ec0e5207c8b0937f5eb4ea3527bcec9c62ae32e798b17c6dc1b89  uflinux-install-bn_IN.po
-2013dfc290a0deee9bca4882796d0f1fcfd36b0d2ae68f03aeb2640d8316a4e970419d1ba37b86de7b380f0a8e45b861275bca8d7cb76a21e8242f704a71f764  uflinux-install-bo.po
-28478d67586e55104bc181c35c985b2b8eda7412950b5292617f1c20d4d01b3f1d18864aaf568a57eeeaf12e0e0e7d01e02cca81e02cd528eda59dc5507610cc  uflinux-install-br.po
-84568c5941b6988ac71dc0b182fd3d2bf4a7e0778a6f22554ba920def4fcec5108ab284eb29630ddce3065c84e00f2f2e3d370d39df328b975fa3053514b393c  uflinux-install-brx.po
-e1e05b56b620fafede7f018d8fa71c80bfffad93155df4849de474720d03f2ca38b7ced3b810d78b95d871185b3b263046a1149e885d204f95abd84659771cb7  uflinux-install-bs.po
-2e2fdb6eb605371d193ce98ed52a34645e45b95cd644b43ba8bd89c3ec6daf94bfad5dcac83c98c02318499524a31fa709ffb036d498037b8c38e07513769015  uflinux-install-ca.po
-0d76ec3ba009e1e3451e8f3a988849f59b355f3f3998c3ecbbe5ec871144873411fdcb405a0eb7e05399ad272f767791ff618826c418bca63abef85fab1fbe35  uflinux-install-ca@valencia.po
-b5e2c32cab6f6518fc005a446a4b0bca4eb227952cefcf7f27d56841e935ea2c12522232de2de73adba43450ff51fd1f4724b4af228455fa39514771a8587436  uflinux-install-ckb.po
-6397e9a494419e40ae1e6c66c6b9de02a0f7bcc172f4e62669ba51678f1c60d67d52e654e1a8a1ef2c7d867e6b15555be193e8ca3635a8fc8971aebf6dce0c46  uflinux-install-crh.po
-dc8d9c116270a0012b1fb46286c1792b810bc22d0eb22fee1c8440cd2a8aed85b92a73b220425393b5d17b5f6736b305fd394418cac2f814c8742fbf579dcc32  uflinux-install-cy.po
-afe260a92b592fa2ea59efc8d72870c140da4442e63fc02dcbaff6062daf9f912c117a794ede79f5f6e78bec7551a656b05c7756be3a977332a24d4f2e7e900a  uflinux-install-da.po
-c6a59531b6b2121aee5682111737166e7e708db23ce453a959f7e826762daad9da0643fe35ef12c09e615ae07eb43fece4faccc57c3b494f30ebcb4bd4aafee8  uflinux-install-de.po
-0d1624109188dcf23d78c2e7b99c553451d894d277d8d04701b4be0cdb328f3b02eb5f64f3ba6594e8f48dc57808d5cfd2c20e71fd13e11f383fcf7d73f62580  uflinux-install-de_CH.po
-8e9e9679ad9a830a943201977a2bb83c1c8c7962c369c504dd026d4891645f397a9c68edba5db25dcdb3592b61c3d2764e56742a2581b9746c568069898e97ae  uflinux-install-dv.po
-24115f212b9b7ef9a189bcf5b5958ec76d9b037164365ef31d4d9508f7fd7407081c876c71cb93fd47d1d6a9e57434c7179b3be5699821d55f5edc99e2d9a2a7  uflinux-install-dz.po
-29efc43601dff9dbbf044949f5f0ee488cbc640ee98ffc906a4965f092dee02e6092e785f9bbcbc2746d22ff79e4cbc554693159868081e7725440f309934d0b  uflinux-install-el.po
-0cf5e3209e2992b5f709bec13591d840f944d60cdb66a4ea1352e75a57b47f595b20f1498db05ebea62b0351d47c070c4f07a022dddb6be04dc8ac45dabb4c82  uflinux-install-en@shaw.po
-898acded97bc4e95edc47d5646cc0ad3a84d05321463fe6f2346bdbd4a5db09aa7a60231848e77b354d3f86858b9c893085f684d35cd713efecd4b80e73dbb38  uflinux-install-en_AU.po
-1578577fd29773f69fef2f1e5fe10dba52854289f4a8f900d260cc017b83babd19ebda1973cdec7662838fd5daf3c7d13f3d74606038262c092061a035d0540b  uflinux-install-en_CA.po
-5cc834dbc4117e8e27cd91f75dd3ac8483a4facd32d29adf2eb587c0d9860402c79b10b8c07d93eb3765816cb6da02fc301dded1362d2f8cef419b67f1936c59  uflinux-install-en_GB.po
-4950815e5192f45cee2e263f4a1268ef6e4210a8623bbea8e7123d201251aeddf7df95b99343c155c4d9eccfb59b67bd9e6f3f6d29e191401401d71d2cc4ff79  uflinux-install-eo.po
-ad7944db4f71d0c9162032cf0d8e04cd6e20470b4230b462526e74ead94d25bed3db231bded90e75cf7d3ad3083fcd44543e7c410bbbb0070ca6db853ab395b5  uflinux-install-es.po
-d3a875dcfc272d98da20817b08c9af6fd1ea80b9e5eae0833a07c76a800443634be3f41b414b27a0b368757ef4ced4a0ed3b61377e894c002a5812df7cd2249b  uflinux-install-es_MX.po
-8d07217472127032e83d5f36ecf13a1a5c618362a1dc912b601624f2f5b01ee2dd9efbfc2b94ddb5ad6519d4008f7cfde074593f9d8cc7a966525c7935e026c4  uflinux-install-et.po
-f92b7279006cea41381cf999a4c5fa642ed94ab8337bd55f0bec76812cd32e5a65a5d4d5a9dbca0d44336f2c7da6b66fb28ac1ee88f9dfbe4ac68f057c99e297  uflinux-install-eu.po
-1547f76694111dfd262ffd9919b677c1e60d70d7c05e855177a8b3c3fc73d28e6ab659138a84b25fd9fd2397589f0f783a2326b4e403aff7a65e67eaef4945d9  uflinux-install-fa.po
-6bb0830bc601b5dba24a7513e2fa6d737983d96973c5846bd33ebb7b3c434ea850e99a082a0302a2bcc093b705d2d0f3d6e2f725f1740edc1281264333e9aad2  uflinux-install-ff.po
-a95622f43fa7d0174e11df0dce8e32f24e3c48c56dd04d402d564fe12da271227fc74bd423239bb53e1c70579597a1474b0dfda3412aceb5bd03585ec1f5aca0  uflinux-install-fi.po
-9e643ab547032bba1dace2a7b50ce19f78e451eb2988d0ff9f0c30213f8e08d822159d394ab099d160f9d92a725f613b9766ff30abea98cce84dc5bef93bc0d1  uflinux-install-fil.po
-8ac79bcf26c32c05996b6efff1bf64f0b62d392f7c5ee7fc7e452e54eaa4335ab9ff1bdd279fb5907071189965767f380539dc01fcdd7e068b19982d730af610  uflinux-install-fo.po
-2dc9c87dc27515e4ed307644739b60c2466d8ed55dd1de4bd706b8aca7a4feffa2f3f0428368831d69cf72cb37cd0dc61483c6845fd600071b216c5cc1672f79  uflinux-install-fr.po
-e71a22510752c02a389dd1b3963eceff8c3805477a89cd78fee4ceb36add995be84890ec51bf6221d37793b043d9a88b3bba5e9685c971447a0142ebf5730117  uflinux-install-fur.po
-f574ec1ecdfcbc526115a45e304527ee42c89a380813ddf1e896bc2ec59e89fc0314bcfd468d1fe3f357f7240011da9b9c5d62c99941d3cb7607f1b7f554b6ed  uflinux-install-fy.po
-fd2226836213974f31280b4b3bdb0bc99eaac5417c7e55d1361c2e6bdce2f95659ae323884cf2ac02645aa1e5144082e52009a40b6716cf1891d419476348377  uflinux-install-ga.po
-6513a6a4d7495dc40496573827f9da013e474d636f86de637fd0fc09b595ad099db951d5b23b9ba57ab38958582f58a11b0351ce3b9e51e8f646539bd74f3b18  uflinux-install-gd.po
-5c26238924a9d56385d019d9ece7f521fdfe201d110c2ca4c675e10341cd1701ff737d6fbab1054e2400f2e4e33fd1afa6862726a2556e6a7f304462ed96ea0a  uflinux-install-gl.po
-9f504ba06e994b2862cc32fb428d802ba70383ea0932252967b09e97df9133f1929e46bdc35e46348b9009ec02b254d35660cff1d2ab234211222badf17a9eb1  uflinux-install-gn.po
-9caec20b28375e95917e76796b58151f59d98d28fa2d0677164b55e10bd9530dbf5130d7ea4b99b9b6d48071339c8751ebaca07e6c3875a61b8e143ff9cfe960  uflinux-install-gu.po
-3d87f138bdeaac315358b480925f15ad0de1459ebd289dd827fb231ea5efcdb0efdf9d1236aff56925b0deb33f1dd07d975d97597411d874ce3e2c25bc1c5b97  uflinux-install-guc.po
-02682335a9c6624dc3936ff85dcbb1ab3c96d0ce600015026d22202e635c6d024f6adb82d0b97a51edeef50417e230e76ca6c0736f78577cdcf392c73c145ce5  uflinux-install-gv.po
-bdd17cc87e7221236e2ad283154c27d67974a2af36fe644453ebde21f07f92a652c723466c17044f7e8ef506264a88b14cb13f958a473de9c96e86a314696636  uflinux-install-ha.po
-efcd0ca4eafbd75a8445e1f7abdd9343d5708cde7d4918f598b74baacf03fd437e91281e88f351275169a22e0a62b9850aa5a71d871f9e61f41a3e0f3eb56110  uflinux-install-he.po
-a3264cd74fcd9d92d956a7fb123817546ba9f87602c8a7d73688aae32a624da83d13a0653f5be25a57661e550ad41a877d4aedec842f3fa7114fe59ae10229d0  uflinux-install-hi.po
-c2c446f7493d3b41ddb321e382dae647c046803e07379b29335a880f94692521e9868ef015e3aafc59e95bfed0e82ebdfe577bd3cbfddaa0ef31902ea097868b  uflinux-install-hr.po
-10e6c8981115e9ba5c7c46f2047d6f1c30fb206db56e85b606c3bb98407391815791bb08fdde5ce44769c42a86bcf53dfd99ce735e08bfc96072c936e3f64d6a  uflinux-install-ht.po
-7d034f5c5c987a71530c0dbbf1678b226f3a942349893d2e42ad243d11ebbd0687411907a40032d3f0474134d506bf3b8bff2e4371bd8f4b09dbcb0d98c14304  uflinux-install-hu.po
-0cc284b2b4f07594b8c4fdf7e398c82ff455c793b6c949f714c1d54833ffe192a28a201474f11a7dab22e3baab2a5b81c04f57fe07c4e421275770388ef297ae  uflinux-install-hy.po
-3bc2fdd403849cc47f08f97a39a6eb2436aedf299a92d0253387be832e79179112825b261de13592239fd26a777d1e13162d07b4a96fcaf94f64ce9dc72142b3  uflinux-install-ia.po
-d9fa20b20bc8f7cba60a68cfe19f008cf398cb45ee89b0168b5ebdab840d17d4e254b9864c4655f683e18a17c0f5dc6370073ef743dfb11c785fc82fc3d992a8  uflinux-install-id.po
-bc2a76702860d1e57b5d5be74bd3b5c14c7f608153c5e0439c4a9dc92fcca4f3ecf7bb202fd85522b4ba78e15fcdb2954bf39d0925f5b0e019e1016519b6e223  uflinux-install-ie.po
-764510bfad63cee8a5dcaa1fbb3df94bdbbd6cb5892a90a2a4ad5b0689a2c1e8ff428431b644c6202704cbc6f4ef81b3f1a6075d9699cf781002670bc40ad983  uflinux-install-io.po
-0a650cb326c53e9d412cf891d5c8e5539b5e5a668bb1728a861b5d80823d68d5a7c6b5816369024497beece0377db70e4e0e0c39c5327a25a7f88456dc413f23  uflinux-install-is.po
-fdac6592596664192238847deea9cf6694e9ce6d0d96318baf04b28c59cc41e4b79fed21ed21d9960f8c745c007ba9938209235fcdeba75bfb0e615eb14ccc0e  uflinux-install-it.po
-1aa8164fa5aee91bde50fb8172db3dc7a6f6237aaea54fe487cfd7b417f6883ce57c711886b5580b554c8db9334f003ddd364ea4ff417289f1c1e699f7f88c59  uflinux-install-ja.po
-250f337009f68fc2ff3cac435548f562ef43e9c7f7c15c772360a40ad7306e928bb6c0787b905a83bb2a1e8c0025807bb42d7081c0c583d8ce95d1c016c717fa  uflinux-install-ka.po
-1e40e021d206e33c28defc2977a9a1bc422784c6d4a60037e8ff70e8b69dbb8239e41394750943d19c1d9128ffc9706b3534f4e456e20476b1095976bf17699a  uflinux-install-kab.po
-25d171fba9ecf679ef04597e0e458bc86a6c9d8ba1591f49df0b721337354607dbafe4a6a12a379f8f7abdc59f8a9138bb7f21bee3ae95d97d73235c2c7eeb43  uflinux-install-kg.po
-568b59ffa0bad8c03459e20966f7e9d646859b91a6079316d6fb0cbd5334a51a5b55022ae58c188f45d93377cca94940593e9e148bae73bfc8dbcfd4e35cd9fd  uflinux-install-kk.po
-19b2c312c6e14f8c5b8af936f71ea67b02600bd4788fc54f10e9a21b1ae97d6f78788d42dea43dc8e862b3bb4aa4429914a396286db04998afde28b1e6f5d42d  uflinux-install-kk@latin.po
-73f1444c2c4553d3b86fef7ac7da601c1033ff9b6ba13743a0866e1ae4c06e59b3842b97bc0c1ff487baf3faed0b2c3fa399b9da88edab8477134ab47ed4565b  uflinux-install-km.po
-b26a9b4ed4b2edac294f5f9cd2da6bce33a2361f6c4320ddd9445929c93340b0a88952585103ce87c6176c2f2c2ef7e31cf5c1cb7454e23116595a2462bd3d23  uflinux-install-kn.po
-4dbfc4fd38613699c68e4007621b608dfb83fcfe45fd75ecb117379635ae98f8c78c21ba41d1cdb48e713a0db79d9fbbf3d14f4c285ec4698892195dba602984  uflinux-install-ko.po
-ffd32e85a425b3ad655b52337a53fc9b7d5f82cbc548e675d953e27064f79217a637e945bf00cc68e5bd44bc4a6dfbf6d11bc89ae0071f33c487dc2ea0af29c2  uflinux-install-ks.po
-51af33357d07f90632aff6156527df94b0a928b533e6093b6cd468f53a3cad22ed0cd6c6af8b7791ab7d34507a89a24dab44a42d4099eb8067e067f8a5080a1f  uflinux-install-ku.po
-499a63974e042781af6a3a08a9d1fb73fb4b17cc89dc0df9688ee7c6d8f98c947f8fa527dbef0a39149a02315f3f84257901e3c2b34c812a02046694d41a3b81  uflinux-install-kw.po
-046d41c0dace3764ef5fe8adb26f30b5e8f03b35535e7a108e9634d882b620025e938cac1b946b35ddb8e45f0960bf704c313b7b22f344ca81c67c3389e8b62d  uflinux-install-ky.po
-3f4ee05a423bcec8b599ffff9fdf7486a09e9e0f174e60074ae637b23783670970a924a373085d6b73632db058032d426f1fa9890b32d6c157b7b3eb095ef824  uflinux-install-la.po
-e87fa45b4f333f378880886780fde8b9effbc699721db1df49a76fe91387751d220d04bec41c658e7e50d63b13e847f0ec08efd92a12d9c2ab4768fe6751a42e  uflinux-install-lg.po
-5a10b32038c13cb104ff09aa2f3a38959d9becb5c2d7c70795bf1cc66a3dc810fafc36993851a60b89718f4a387837b7a42532e64eae97cbd584afc3fcfe1529  uflinux-install-li.po
-cf2a1e679c3a577c8ce5a426d5fadae2c4446fed7cdb0cd4e52ac37e9c21e7aef9609e6a115003d12b693b25bb678dff8a4967bcb2eb777cd08ec108a562ad41  uflinux-install-ln.po
-15f3ea823985ce3865a653a673cb2a85ce05220680d3abcc17c74ccf57e2fd339639fdca3964567486a6eb384415a26e9f20f76b7e36c17b294206426b2676db  uflinux-install-lo.po
-b732861a9577e3bc7ea5088ed39c0add17813e13de309c989ce4f5514849f0921fd3c23090d0602669c67679f7d97644053248ac8e0e0fd0e378c0009de7a972  uflinux-install-lt.po
-cacce6622e87c058ec9c7fe923f34a8c54d3af4f804f76979df88eba25f087294d96f27a0d9f54492abd4d8ff14a22bb686b4f5eabad634c7ca716acc24ecd69  uflinux-install-lv.po
-38100222049d5705d5be709db3d5e3850c9c1282064549753c438cee058aa0631be491e64b02754b7ba629fdba7dfb667e070c831606f783721ba40e7cea6abf  uflinux-install-mai.po
-2baee5a9de6a72a6148a4ea998ce490cdb56023f1385db4807690e899dc7e9c10a34213a87db78701bcdb1008f004a8d2377b2853fc7a6cfbd7542b143794658  uflinux-install-mg.po
-121e6f21cd70b62958e2ccce39072b7907bdbfde383f80da7038ab4e6a42642517d6980f61f6e219745907e52de2843f6470de1a232df0a4bcc81cbae41ada16  uflinux-install-mi.po
-ecd449b4cd34472c9817f68825a5a41d070e859b2369525f4f5dd059551a4b2c1b020d56f647a375bd91e479427cc1b00580a860499664e37f3d88afd8511329  uflinux-install-mjw.po
-f21f4ebf2299625d5a2e8c0f86370bb09584b8fbb4b864deb1ebe3e825a2b4e3904ee5e94ccbb78e420847cd968364bc0c7221089316ae4305997b72e61eb759  uflinux-install-mk.po
-294156cebf4dc4d245dc6264bd2d6e5d6be7307ab4ea5ae6ba51f2e5c0f1e533454b33dfbac0c920b5ee23e17ecf8721992c5090a7b7ceeee7704636e3d7aea5  uflinux-install-ml.po
-5bd48b847df325ebf2be36c0aef83bd5c958dfa36d5ea9ede045e9d3f4318dacb09d7a666251611bcd8af45ca1eeb5441f2a6f95ed39defd9e323cf22dc1679e  uflinux-install-mn.po
-e46d8385152cc51d3861b2c0e329be2b2504a1f4b00ce95df41cd11f56c700e06367cfc7db0b6af5a1f1f4a2f4fa4b3fc45afb7b8ff8eff26abb02d7161e8009  uflinux-install-mr.po
-7cae7f571d7e102901d69db748c3615d23c61b102645077b2a49858175fdca2334b82135c97ae97a0618927cc782bf764dc91f8d251ff94117401ce8eb4f9803  uflinux-install-ms.po
-f8a52bb1d2745f64dc94d76a507f87336040edafd29879bb21bd35b4a89bdfa1aa5ce685725c2e63ff9dd36f9b61e25cbadb40f2f084c7afb23305aa2006a36c  uflinux-install-my.po
-f1a97cd812fda2cac094a924f5992d8b23d0e1aeec2db7be57c9f665ebffeaa5c4fef287959716916b6efa2a643a0ab2bd016ad0619bb15f58e3c42e66093587  uflinux-install-nb.po
-fb39d78e3cd3d3822a810246587f7ef081d16bd8a578509a9a5ab34d8004c6c78db1400ce67d11c2999ca88326c3f741dbba65f98efc9c1f398d54e90370bd25  uflinux-install-nds.po
-db05f3b609183dc98c0314d92066d81fccfd447a5faf99a4f853f8accc8f9bdfedde42f6ae7d44a1c0e5f17c63035743ff384810c88acbe064ae923bece37e99  uflinux-install-ne.po
-f09ef28b68d0e3c6725b3f51f1f05794afa0a45d031aea28cc29a42f35f5039063aa8a23c5e91dd9b6bef443b2f9675d8afd1bf78739dc16a02596e681667123  uflinux-install-nhn.po
-162711d0559bfbfdfec34f59ea72faf32f6829149d62599a496ffd6cdad8a4dd9224baa297b48a1bf3ae145b358679fb621a9a0c116978952fb5305e5fb23638  uflinux-install-nl.po
-07513caa65e5e501053549df240fd815d5a74dce0ed48c201a13b062b1cb85bff41d16017108c75721a477eab4f829ef2aaf8cd710efbea054c055d8ae8d37b6  uflinux-install-nn.po
-f31459e7a3fc57a78f1e5ed6395b57a2a9fe7a0bca3b85c4e3eb57e6402a5e40e5ec477faeaf4c7c3a9a97a292fb34a0bfdd5d1aa45ec255c2dfa8a614b48470  uflinux-install-nso.po
-c1b0c868485760bc20c41b5751551d75d97352c4bb1c6305dd257cdebbaca495c5de41d9062cfc2bff1ff6cbaea673408beed35675f20701d414e347067eeab5  uflinux-install-oc.po
-7e3ba0d259c5533cb7ad820bbc3e1807ab1083a182f1997be89aa06c0f08043a5c1e55fc646718445795ceb033a4bd5ea530e8389746a7ad2337f0ed76ca0e6c  uflinux-install-or.po
-442e98d81a575825fc91033e51acbc0c8f79e8f8cec7f3a1fa85986205a8ec0c3ed77144eb704bbee817e17751a9dbe578a8f8ca23b298e50bce6f245eec4bb3  uflinux-install-os.po
-2e83b95aedd5921853410e98939072328409046bc7231ef9fef0a2aa90fab8be2d36f4711c2a89da6060704fb830b521f65a1f529dd5120b2241b25ea85f3574  uflinux-install-pa.po
-38e2a123d089c32fc0974dfeafb3726b9303b3247d713856262a02740b4c9f5ead47f220821349fb9843564c5f59e91d75e3d59db3c7e32c9f341d8a0e3a0a42  uflinux-install-pl.po
-004ba304c13947edc26e480fc537a2634a443c88a173a2f98b677b4115319e8941e13103b4f64ce69398993ff262d6861b827b4643e6a93ffd88df8a18ed2e07  uflinux-install-ps.po
-bed5996a7b66538defdcfa8bc1f3b766ad44488a8fa6c47284d2b1e5ab88cb1426ea91ce9fb5a7fe7d59a54a2e06f9b7c672d4cf5e4133703f24527649ef4e28  uflinux-install-pt.po
-57e3e19402496c9bb3e981924f50cb3481930df7527edd07db5c0e9056043248b91477a034525a396c785e474cf274f8777a78ac0fb445bc31e9393f9976cccb  uflinux-install-pt_BR.po
-36254843cb16718805809b242daffd999b9f65ca0db3a529ca7f9e225842902acc8ec1375115c071a7568367a21df678fecf0942da81596defdbc83dfce91dfd  uflinux-install-quz.po
-b62230bd3326555c57685166fe84aa259368015553c276c25289b52e1fb3710cf0a0e38129244fd357a2a73f6bb257bb5be6c4768d6f06cbcf8419bdf08425d2  uflinux-install-ro.po
-6099622dd4e119c84d2a68f95e98a2f302dcfef17c11a271ca7719c85bf6329901c7b2a642989e01557d09782662d5befa71e0c7b2df6135c383300b621dca65  uflinux-install-ru.po
-2dd6a3e48108a7ed0ee461a500adf3fea7e50fa1fd29c79b9718d9084f50251346a3301cae473f9a7d4a5ea6a869a4b9b3228e8e84f37382076c7f04a5f41844  uflinux-install-rw.po
-183c82de5acc1865078b5d3f2709083403658eaa6a870a6e6315ea7f844b729ec4c62478e196c1243636a215f808ff5721715f986a6a2c58133a895142befaab  uflinux-install-sat.po
-7791d87b7a548457cc3b15bf368156db804eeee5a9d0239ae7f9cd85d631c1e696898a4e6c6333f6e5257b79e5d9db2ce50097758c10c05350f27667a0b1516c  uflinux-install-si.po
-e89473d71bfc93802cfe0bf9288d3be84244eb4cd0553c2e723bc681ee54095d3d0e9aa7cd71053147f273f37744cccea5e784ec9a42df83daa45c1d85e75c2a  uflinux-install-sk.po
-d8cc8f62155a2259de3bca2d0c250e464d6f007fdd1ef90a5faa23a6b7a02afaa1941ebd72c9b7e1cfe6910cdd949244aa48424327820ab92cc6215f5b86585b  uflinux-install-sl.po
-7f258ec613a4b5912a3502b687b8145627b59af4b763c12524ef80c65e6bbe8a92eed7ab71ae1d032b8b650c8b90f50e8329874df8af2fc27b1259c7d9e89348  uflinux-install-so.po
-be32f92a6f2c42ab9f2185cda16eaf43ebb9c9606542932113c4aaeeb424e2c2f0ffd42ea946e282cef1561eed0dc3fb071d5d9c4b1aa572e56c3d82df106ed7  uflinux-install-sq.po
-6815b6734a1ad44d8c0204b2f6e6588bc602babe4cea88bb9b27f7aa0206f02b42625a7012fbb2f2bde90809295a4e7ac9214660e5ac85a5ccba0fecbf2f856e  uflinux-install-sr.po
-4fc0b48ab1ddfe15ca6c5bb0a10acadd318f5f97e38e02500c73093864bd4768359a801cf3f61d887b9e16cb80cc1821951f88adcae7b82712411d33f6f517da  uflinux-install-sr@ije.po
-ddf0b6587acc801c9517e875cc2aea1fd5a531e48782073ce6d4f0455d514b4c4780e618883ecf371f81a357fd0868f5dda93c40465d3a5bb07b482e385d451c  uflinux-install-sr@latin.po
-c5b236d5ff7c134f3fde44694b22f75ad9ed240fe8113663e4af3c70eb3d5cecdd09f37d2b74c3b6ecb34dbaffe5703f1e75462d30b7954d81405f38c60e453d  uflinux-install-sv.po
-b76301ea59f5a010fa85c823ceaa003a5de7e6f43dff64c20c3d9c2e4affe1ed671b721936bc367f8c5ab84c609749e84baf91b28cc66b2727e2e5ca8fa3d07f  uflinux-install-sw.po
-0069374798a6cb8c6f3082b7167928892a29a0ffb5be817ee6c7a36f5ba3a67c0d3e55bc946e0eabb512d61a59a0a7686afb83b54750ee7619f4485d01f28c5c  uflinux-install-szl.po
-448aa1d27395a4c3a845df8be9b5f302f93d557c14918c129c12babe0bd1a53f29bdac61c66610efc26818f5ec2832253a59f70ca3c72fd435f003a5bc5bd8ec  uflinux-install-ta.po
-9408943f5d572277a27f4f20b90d371c3a1908b12dce32105e376b754dd008a2e687da2b97e9a2c43dce9290b35ecc755246ee24ca2f8b2ec2a8d998605f0f70  uflinux-install-te.po
-4da7e2724619cdb9ea52300f89c1ddfd10d27f95b8e76a74974a1cc3ce448dcfb3ee46f5179d7ab80d8d8e0f0e577b328ee010445fda4f110d1ab84766f8d0ed  uflinux-install-tg.po
-f3d89f4f6d697c18eebb6feff5d3e97755e077c6361fed2a19ac9146834909b7cf5562567b256c610a13a8da2ce10ed915c7fb31f0828bed8b4ee6faacc9a27b  uflinux-install-th.po
-be05934bf2a001ad7e4c6a86194a60c1770dcd79f2ad968a3ffcf66a2ac1abaff7f298e7db017c5ee1783e00811c00d118c9d21e39b7b2669bfedba3f9cf5425  uflinux-install-tk.po
-5983d265acc86286f4bb7715fe584344e3de7360930247ba4a3fb11edf2f229d65b56e8ded235a4192b1bccbf639d63db92cb72a16ac0a5e8a86a2d16f87f909  uflinux-install-tl.po
-7ff4a9afab03be4a25a3d6455beab7a9d806d95dba27a6d6d4c8514a54bba451807a7f2fed9ae4c8fdcb257d699a8395f38a4d86d30016e1323ad95f32bfd5d3  uflinux-install-tr.po
-136b7eaf83789102281ed89a24b16d48234b89860ba37e32a9c10ae6bf0c5722f6690fdd8022c3c28c289883548dd45474443cacb9f4c63a813bfd80837c08a9  uflinux-install-ts.po
-add4da2bf0e689f8d3b6d802df11a9fb569cb719e9768651a7572920af5bbf761d02e8b72d713a6b31c8ba006855c120d92c771f881aa525350647ffacba6a89  uflinux-install-tt.po
-bd8e9dc441fc83a51215290ace11bbf6a36cc02dff89dd650e10c504af18c00adf5aee1013cc894bf4dca9baacb975df735c5c836ce8f1f4c9e5a8ed32412756  uflinux-install-ug.po
-614098e200573ea07c27b721ea069b9fec1e435be3fbb13561df1f966193d2e8d639b7ba08416ff0241d1db2fff5069a1053fdabde2db28dacebb4f4bbf82a8b  uflinux-install-uk.po
-f2427b4bb65e50a02ad12be24f2047bd9af1f7ac3a1853f3f85a6edc0e87c483d1ce613f0c055a3110840b292d3335f4481b5df6c5299ad246c7ec31aed9b0c1  uflinux-install-ur.po
-3ee49e1194b786ea67bcc94c403f002394ab17d828635eb1b30eaf1c75472799d5c99dd4ffcb054dae36867a94d562c2eac55faf71ef34add875691c5546df3c  uflinux-install-uz.po
-0e73a0dd9a69359b96c5e296cdbf0207cf52e2f987290bf719124cfea241cb8b411d200fbba46ea3572efca32d0f529f9b5cf75bc27fcc99d57a02c1632af88a  uflinux-install-uz@cyrillic.po
-fb85dbbbfc560c4ac809233d5d8c03fa4143359a16be519c2adafd49a010b279d125283ef4d07d25e4c11fb8493be4dd76793f4d5fa2f740d9bd74168c4ae60a  uflinux-install-vi.po
-ac9f2d82c5c689e6e49b3ec2f165aac0b0d54d8f06c2e9aee3ee5a197f3635f79eae5513ee0e94a8a40a58ec17010cebcfdfdd65523693fefb965f5865f0ba9b  uflinux-install-wa.po
-34bca5610411a7df356031633dc45fc4e43aebc660d466c5eda6ff4bc339123e2b026a164a58e1b0fad8b6d746ccc1bb9ebe1c131c89e304918d361c46ee054e  uflinux-install-xh.po
-d6a2844db4b04c7ea90c7913e94ceb2e293ba4bd9a28e9b3e0a60f8b674e6e910fdffdda2d71611c451c28e1f65f60043d8057ff7196e39bda96863a6cbf5ae2  uflinux-install-yi.po
-b242ed7c84d6001e2394fd4b275a65c506e588730237b3d54f8a53a4b549f0ba593f6579ba9fd6844ac4752a2d1718e83a35d61c5a0b182b4d6b8cf576bec06d  uflinux-install-yo.po
-0fa4a023c080dc99657e84fde5a5c5888bcebc396b133805c41c1f733e7b03a276fbc1a30dba1f95062aba0a776dd4d6f7c479a94b8ab42d4b12b1913fb39035  uflinux-install-zh_CN.po
-d70b424a4cecba6769a1599d5f71179ea649ac679d482947377d3c30af75586f747f38c482ec69b47eb819edc6730079cafa78ff0562fde753a8dde00271bfc6  uflinux-install-zh_HK.po
-c385b9c57af0b553a86fffa98efaafa8bb882d7b7c7e9893ebeedbe1d6c34f45d088332b554bfb3561fd045db951ee378f28e825186afef8acaf8de3fee9083f  uflinux-install-zh_TW.po
-3abc594ba7f24b2ee01f43a7f51af7f2a4d1ccc1311b53b6a9dd7583b2bf755244621a258ffe3504ebb5bfefcf51f06f061321fb0dced1b65f92c2fcdb4e9097  uflinux-install-zu.po
 c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
+49bb90460b050cfdbeb1fbb67a5af3108afdf3956f310fb168d893d8a221bcd0a31d4d3804dff22d39b7ea961ba87cb8a7ecb94cf9baf2b7533067f5d7af6894  uflinux-live-session
+16d55b2afbaf670d6716a8706eac330a66628100e3cfaf798be2a6731e76b99d9a18e22a7af0050d5226c5550a2b1b72bd9cb3c14f7ac4f847b8150747b9b875  uflinux_setup.py
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
 4083532641830396a5df5564e7835fe8cf36ce4e6fca17dd9aa9054dcaccb2f1170f91d4c9a07c3bb36123cf1170283b4d0b8ca17e081139d5ac2b7608771ce6  uflinux-zram.initd
 d0d3d4b9dcb50db0bd02b5bb428e490ae465e31194b381a89b9da79b934a3b629cc4280a30c8b78ebdb76e753b34f8fe94fc316b7f4d9996968675d10edbf772  uflinux-zram.confd
@@ -595,8 +429,8 @@ e66c6e8e3c9381090221eb26517651c62dae180f1df7afac010d9e900da1e552fa22aa7b759724ad
 4f16c16b8e30e768b98fc4af98f634f2911486718557bda5e37e45fb1cde32f2217b6b070cd24d32636b17e1f699cf2ab57a8dc35301deef6fd2ea3b8886609e  pila-portals.conf
 69dacc844d96be67a357d0d314674f62fc4733ce039a84dfaa9adda0d040460585ae7c94a2e2caba7419460cd2dc9271d6809c20696a1c06fd2900ddb4804b6e  regreet.toml
 f74547b20fab4d4851c4759e34a27fb24ffb075c7f8d1dd8fbbb646ef02302ce6b98023e7e530ad922813bcbfcb8a5602f625841d3474e2920a20b8a7000015e  regreet.css
-f8035b9aba7cd9a4691cb4417b29796a96fec693a22cbc87731090d5cf59b88e79122607877fce9d2b4ef0bed0782a06c229815a38b937865de85cb0c28ddc38  greetd-installed.toml
-89eda399321a8a434712ba3c41528a028f0b34dd932889563a8e0b370932cd126ffbbba115a8cc131ea88db3688bd5ef938c82e199fb9795bd9c930093388d79  greetd-live.toml
+d1ab48db597bbe7f586ada0aeea677ebaea90754dff6bbbd45c36f830a1fc54990d412415dec909ba3f3cdff09c6fde5eb80a6768bda0e6f961b5bc1c87fc1f9  greetd-installed.toml
+335b7a6b1868e5907bafdc3bb10c6537a573664fb3fdbdd619f0659f1c06ff6cda91cfce8f445579115f03de91cf2f9abdfdc58fd4eae9c1c5ec5b6bca14235b  greetd-live.toml
 94f09ef68e96f39dcf70b5e27c8fc959198b2ec8d9fbb35e7311d4cb50a2728316eaa8e8d3e2df7cf2f9f37b9c53ee9fa6550e0b37117d20382a95a393c3e2b1  greetd.pam
 00ecf66fa1124624f626d96f9f4f048da2b27c48fde5ad5342947550b7f85e7b9b868aa206cf558807176036bee1a151663e56ccc0377bef27b443150cce8132  connman.conf
 809b1b6cf29b8ccc451c5c2cdd52602d656b5ce7318ee88b1792a433513be0296730ad082d13e74b4884c7f62be820c5f3f3903c6e75fe59ff3d883f70da540d  connman.confd

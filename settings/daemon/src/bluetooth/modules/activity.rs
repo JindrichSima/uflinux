@@ -27,13 +27,14 @@ impl Client {
             let a = active
                 .get_mut(path)
                 .filter(|a| {
-                    a.child.is_none()
+                    (a.child.is_none() || a.polling)
                         && a.helper == "devices"
                         && a.controls
                             .iter()
                             .any(|c| matches!(c.id.as_str(), "activity" | "sensors"))
                 })
                 .ok_or("Watch unavailable")?;
+            a.cancel_poll();
             let request = serde_json::json!({"v":1,"op":"activity","device":path,"profile":a.profile,"address":d.address});
             (a.token, launch(a)?, request)
         };

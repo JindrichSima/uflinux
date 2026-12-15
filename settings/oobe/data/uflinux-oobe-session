@@ -1,0 +1,19 @@
+#!/bin/sh
+# Cage reads the XKB defaults at startup. A layout change relaunches only the
+# greeter compositor, carrying the regional choices in the private runtime dir.
+set -eu
+export UFLINUX_SETUP_LAYOUT
+UFLINUX_SETUP_LAYOUT=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/uflinux-layout.XXXXXX")
+trap 'rm -f "$UFLINUX_SETUP_LAYOUT"' EXIT
+while [ -f /var/lib/uflinux/oobe/pending ]; do
+	: > "$UFLINUX_SETUP_LAYOUT"
+	cage -s -mlast -d -- /usr/bin/uflinux-oobe
+	[ -s "$UFLINUX_SETUP_LAYOUT" ] || break
+	{
+		IFS= read -r XKB_DEFAULT_LAYOUT
+		IFS= read -r XKB_DEFAULT_VARIANT
+		IFS= read -r UFLINUX_SETUP_LANGUAGE
+		IFS= read -r UFLINUX_SETUP_REGION
+	} < "$UFLINUX_SETUP_LAYOUT"
+	export XKB_DEFAULT_LAYOUT XKB_DEFAULT_VARIANT UFLINUX_SETUP_LANGUAGE UFLINUX_SETUP_REGION
+done

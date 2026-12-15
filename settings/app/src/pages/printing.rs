@@ -6,7 +6,13 @@ use std::{cell::RefCell, rc::Rc};
 /// redrawn from the published `Printing` block, so the daemon stays the single
 /// writer and the page never has to guess whether cupsd actually came up.
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let headline = summary(parent, "printer-symbolic", "Printing and scanning");
+    let (_, headline) = summary(
+        app,
+        parent,
+        "Printing and scanning",
+        "printer-symbolic",
+        |s| s.printing.running,
+    );
     let (status_group, body) = status(app, &headline);
     let printers = printer_section(app);
     let discovery = discovery_section(app);
@@ -200,7 +206,8 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
         .title(headline)
         .subtitle(detail)
         .build();
-    box_row.add_prefix(&icon("printer-symbolic", 24));
+    box_row.add_css_class("device-row");
+    box_row.add_prefix(&device_icon("printer-symbolic", queue.is_default));
     let usable = queue.state != PrinterState::Stopped && queue.accepting;
     let actions = actions();
     actions.set_margin_top(10);
@@ -296,6 +303,7 @@ fn discovery_section(app: &Rc<App>) -> Group {
     let target = state.downgrade();
     app.bind_for(Surface::Full, &group, move |state| {
         if let Some(label) = target.upgrade() {
+            highlight_icon(&label, state.printing.discovery);
             label.set_subtitle(if state.printing.discovery {
                 "Running"
             } else {

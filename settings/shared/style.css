@@ -11,7 +11,6 @@
 .uflinux-settings.status-shell.software-renderer .uflinux-popup-card { box-shadow: none; }
 .uflinux-settings .quick .settings-row { padding: 5px 0; }
 .uflinux-settings .quick .section-title { margin-top: 6px; }
-.uflinux-settings .audio-devices { min-width: 200px; padding: 6px; }
 .uflinux-settings .suggested-action { background: #1c71d8; color: white; }
 .uflinux-settings .network-name { font-weight: bold; }
 .appearance-sample { min-width: 108px; padding: 8px; border-radius: 8px; }
@@ -22,13 +21,17 @@
 .appearance-sample-content { min-height: 42px; border-radius: 4px; background: alpha(currentColor, 0.06); }
 .appearance-style-option:checked { box-shadow: inset 0 0 0 2px var(--accent-bg-color); }
 
+.device-icon {
+    background: alpha(currentColor, 0.065);
+    border-radius: 50%;
+    padding: 8px;
+}
+
 /* Bluetooth uses the same component tiles in both Settings and the shell. */
 .bt-list { border-radius: 14px; background: alpha(currentColor, 0.045); }
 .bt-device { padding: 3px 6px; border-radius: 12px; }
 .bt-device + .bt-device { border-top: 1px solid alpha(currentColor, 0.075); }
 .bt-device button.flat { padding: 6px 8px; border-radius: 10px; }
-.bt-icon { background: alpha(currentColor, 0.07); padding: 8px; border-radius: 999px; }
-.bt-connected { color: @accent_color; background: alpha(@accent_color, 0.14); }
 .bt-component { border-radius: 13px; padding: 12px 10px; background: alpha(currentColor, 0.06); }
 .bt-component progressbar { min-height: 5px; }
 .bt-component progressbar trough, .bt-component progressbar progress { min-height: 5px; min-width: 0; border-radius: 4px; }
@@ -67,19 +70,13 @@
 .uflinux-settings .quick .quick-row + .quick-row,
 .uflinux-settings .quick .settings-row + .settings-row,
 .uflinux-settings .quick listview.quick-group > row + row,
-.uflinux-settings .quick .bt-device + .bt-device {
+.uflinux-settings .quick list.quick-group > row + row {
     border-top: 1px solid alpha(currentColor, 0.075);
 }
+.uflinux-settings .quick list.quick-group > row,
 .uflinux-settings .quick listview.quick-group > row { padding: 0; background: transparent; }
 .uflinux-settings .quick listview.quick-group > row .settings-row { padding: 9px 10px; }
-.uflinux-settings .quick .quick-symbol,
-.uflinux-settings .quick .bt-icon {
-    background: alpha(currentColor, 0.065);
-    border-radius: 50%;
-    padding: 8px;
-}
-.uflinux-settings .quick .quick-connected,
-.uflinux-settings .quick .bt-connected {
+.uflinux-settings .quick .device-icon.icon-active {
     color: @accent_color;
     background: alpha(@theme_selected_bg_color, 0.14);
 }
@@ -95,7 +92,16 @@
     min-height: 32px;
     padding: 0;
 }
-.uflinux-settings .quick .quick-selector > button {
+/* Adwaita no longer ships process-working-symbolic on every installation. */
+.uflinux-settings .quick .wifi-refresh:disabled { opacity: 1; }
+.uflinux-settings .quick .wifi-refresh spinner:checked {
+    -gtk-icon-source: none;
+    border: 2px solid @theme_fg_color;
+    border-right-color: transparent;
+    border-radius: 50%;
+    opacity: 1;
+}
+.uflinux-settings .quick button.quick-selector {
     background: transparent;
     border: none;
     box-shadow: none;
@@ -103,7 +109,7 @@
     padding: 6px 12px;
     min-height: 32px;
 }
-.uflinux-settings .quick .quick-selector > button:hover,
+.uflinux-settings .quick button.quick-selector:hover,
 .uflinux-settings .quick .quick-icon:hover,
 .uflinux-settings .quick .quick-menu > button:hover { background: alpha(currentColor, 0.10); }
 .uflinux-settings .quick .quick-icon:checked,
@@ -171,3 +177,11 @@
     background: @theme_selected_bg_color;
 }
 .uflinux-settings .power-step:checked:hover image { background: shade(@theme_selected_bg_color, 1.1); }
+
+.uflinux-settings .quick listview.audio-devices > row { border-radius: 0; }
+.uflinux-settings .quick listview.audio-devices > row:hover { background: alpha(currentColor, 0.075); }
+.uflinux-settings .quick listview.audio-devices > row:focus-visible {
+    outline: 2px solid @theme_selected_bg_color;
+    outline-offset: -2px;
+}
+.uflinux-settings .quick listview.audio-devices image { color: @accent_color; }

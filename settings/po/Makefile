@@ -1,3 +1,4 @@
+DOMAINS ?= settings installer oobe portal screencapture
 .PHONY: pot update check install
 pot update check install:
-	@set -e; for d in settings installer portal screencapture; do $(MAKE) -C "$$d" $@; done
+	@set -e; for d in $(DOMAINS); do $(MAKE) -C "$$d" $@; done

@@ -183,7 +183,7 @@ def device_packages(device, arch):
     # The modules are a separate package that the kernel pins by version; asking
     # for it too keeps the requirement in the image manifest rather than only in
     # the solver.
-    packages = ["uflinux-desktop-meta", "uflinux-device", f"{kernel}={version}",
+    packages = ["uflinux-desktop-meta", "uflinux-device", "uflinux-oobe", f"{kernel}={version}",
                 f"{kernel}-modules={version}"] + list(device["packages"])
     # The same desktop the live ISO installs, minus the live-only pieces.
     packages += ["musl-locales", "musl-locales-lang", "glib-lang", "gtk4.0-lang",
@@ -516,9 +516,11 @@ PACKAGE_NAMES = {
     "gpu-screen-recorder": {"gpu-screen-recorder", "gpu-screen-recorder-dbg",
                             "gpu-screen-recorder-dev", "gpu-screen-recorder-doc"},
     "uflinux-settings": {"uflinux-settings", "uflinux-settings-daemon", "uflinux-settings-dbg",
-                         "uflinux-settings-doc", "uflinux-settings-system", "uflinux-settings-system-openrc", "uflinux-installer-ui", "uflinux-installer-tui", "uflinux-installer-backend", "uflinux-desktop", "uflinux-screencapture"},
-    "uflinux": {"uflinux", "uflinux-defaults", "uflinux-desktop-meta", "uflinux-installer",
-                "uflinux-live", "uflinux-live-openrc", "uflinux-release", "uflinux-bootsplash-openrc",
+                         "uflinux-settings-doc", "uflinux-settings-system", "uflinux-settings-system-openrc", "uflinux-desktop", "uflinux-screencapture"},
+    "uflinux-install": {"uflinux-install"},
+    "uflinux-oobe": {"uflinux-oobe"},
+    "uflinux": {"uflinux", "uflinux-defaults", "uflinux-desktop-meta",
+                "uflinux-live", "uflinux-live-openrc", "uflinux-setup-common", "uflinux-release", "uflinux-bootsplash-openrc",
                 "uflinux-initramfs", "uflinux-device", "uflinux-zram"},
     "simp1e-cursors": {"simp1e-cursors", "simp1e-cursors-adw-dark"},
     # Userspace for the open kernel modules the kernel repository publishes. The
@@ -526,7 +528,9 @@ PACKAGE_NAMES = {
     "uflinux-nvidia": {"uflinux-nvidia", "uflinux-nvidia-libs", "uflinux-nvidia-utils",
                        "uflinux-nvidia-firmware", "uflinux-nvidia-opencl"},
 }
-CARGO_ORIGINS = {"uflinux-regreet", "uflinux-settings"}
+WORKSPACE_ORIGINS = {"uflinux-settings", "uflinux-install", "uflinux-oobe"}
+CARGO_ORIGINS = WORKSPACE_ORIGINS | {"uflinux-regreet"}
+DISTRIBUTION_ORIGINS = ("uflinux", "uflinux-install", "uflinux-oobe")
 # Origins that exist on some architectures only. The NVIDIA driver is published for
 # x86_64 alone because the open kernel modules the kernel repository builds for the
 # "nvidia" flavour are x86_64-only, so no other architecture may compile, merge,
@@ -548,7 +552,7 @@ def allowed_packages(arch):
 
 
 def package_version(origin, distribution_version):
-    if origin == "uflinux":
+    if origin in DISTRIBUTION_ORIGINS:
         return distribution_version
     if origin == "uflinux-settings":
         return LOCK["settings"]["version"]
@@ -1156,8 +1160,9 @@ class Builder:
         self.chroot("chown", "-R", "builder:builder", "/cache/cargo", "/cache/target")
         self.chroot("install", "-d", "-o", "builder", "-g", "builder", "/home/builder/packages", "/home/builder/.abuild")
         self.put("home/builder/.abuild/abuild.conf", 'PACKAGER="UFLinux contributors <noreply@example.invalid>"\nPACKAGER_PRIVKEY="' + SIGNING_PRIVATE + '"\nPACKAGER_PUBKEY="' + SIGNING_PUBLIC + '"\n')
-        apkbuild = source / "uflinux/APKBUILD"
-        apkbuild.write_text(re.sub(r"^pkgver=.*$", "pkgver=" + self.args.version, apkbuild.read_text(), flags=re.M))
+        for name in DISTRIBUTION_ORIGINS:
+            apkbuild = source / name / "APKBUILD"
+            apkbuild.write_text(re.sub(r"^pkgver=.*$", "pkgver=" + self.args.version, apkbuild.read_text(), flags=re.M))
         # Only fetch the selected origin's sources in a package shard.
         for origin in ("connman", "uflinux-regreet", "gpu-screen-recorder"):
             if origin in selected:
@@ -1189,7 +1194,8 @@ class Builder:
                                    ("cursor-generator", "cursor-generator-dd4a730c4a45c73c580220658bd1f21f141f8a55.tar.gz")):
                 archive = download(LOCK["sources"][origin], self.cache / "downloads")
                 shutil.copy2(archive, self.root / "var/cache/distfiles" / target)
-        if "uflinux-settings" in selected:
+        workspace = WORKSPACE_ORIGINS.intersection(selected)
+        if workspace:
             import importlib.util
             spec = importlib.util.spec_from_file_location("settings_source", PROJECT / "scripts/settings-source.py")
             source_builder = importlib.util.module_from_spec(spec)
@@ -1198,20 +1204,21 @@ class Builder:
             if settings_version != LOCK["settings"]["version"]:
                 raise RuntimeError("Settings version differs from the package version")
             settings_digest = hashlib.sha512(settings_source).hexdigest()
-            recipe = source / "uflinux-settings/APKBUILD"
-            checksums = f"{settings_digest}  uflinux-settings-{settings_version}.tar\n"
-            if getattr(self.args, "settings_pgo", False):
-                llvm_spec = LOCK["sources"]["llvm-bolt"]
-                llvm_name, llvm_digest = Path(llvm_spec["url"]).name, llvm_spec["sha512"]
-                llvm_archive = download_pinned(llvm_spec["url"], llvm_digest, "sha512",
-                                               self.cache / "downloads" / llvm_name)
-                shutil.copy2(llvm_archive, self.root / "var/cache/distfiles" / llvm_name)
-                shutil.copy2(llvm_archive, recipe.parent / llvm_name)
-                checksums += f"{llvm_digest}  {llvm_name}\n"
-            recipe.write_text(re.sub(r'^sha512sums="[^"]*"', f'sha512sums="\n{checksums}"',
-                                     recipe.read_text(), flags=re.M))
+            for origin in sorted(workspace):
+                recipe = source / origin / "APKBUILD"
+                checksums = f"{settings_digest}  uflinux-settings-{settings_version}.tar\n"
+                if origin == "uflinux-settings" and getattr(self.args, "settings_pgo", False):
+                    llvm_spec = LOCK["sources"]["llvm-bolt"]
+                    llvm_name, llvm_digest = Path(llvm_spec["url"]).name, llvm_spec["sha512"]
+                    llvm_archive = download_pinned(llvm_spec["url"], llvm_digest, "sha512",
+                                                   self.cache / "downloads" / llvm_name)
+                    shutil.copy2(llvm_archive, self.root / "var/cache/distfiles" / llvm_name)
+                    shutil.copy2(llvm_archive, recipe.parent / llvm_name)
+                    checksums += f"{llvm_digest}  {llvm_name}\n"
+                # Preserve the installer recipe's checked-in CLI and catalog digests.
+                recipe.write_text(recipe.read_text().replace('sha512sums="', f'sha512sums="\n{checksums}', 1))
+                (recipe.parent / f"uflinux-settings-{settings_version}.tar").write_bytes(settings_source)
             (self.root / "var/cache/distfiles" / f"uflinux-settings-{settings_version}.tar").write_bytes(settings_source)
-            (source / "uflinux-settings" / f"uflinux-settings-{settings_version}.tar").write_bytes(settings_source)
             (self.cache / "downloads" / (settings_digest + ".tar")).write_bytes(settings_source)
         env = {"CARGO_HOME": "/cache/cargo", "CARGO_TARGET_DIR": "/cache/target",
                "REPODEST": "/home/builder/packages",
@@ -1807,7 +1814,27 @@ class Builder:
             self.chroot("apk", "update")
         self.chroot("apk", "upgrade", "--repository", "/repo")
         self.verify_musl_installed()
-        self.chroot("apk", "add", "--repository", "/repo", "uflinux", "uflinux-live", "uflinux-installer", "uflinux-installer-ui", "uflinux-installer-tui")
+        # Check the setup dependency closure before adding live media packages.
+        self.chroot("apk", "add", "--repository", "/repo", "uflinux-oobe")
+        for helper in ("apply", "console", "prepare", "session"):
+            self.chroot("test", "-x", f"/usr/libexec/uflinux-oobe-{helper}")
+        for path in ("/usr/libexec/uflinux-live-session", "/var/lib/uflinux/oobe/pending", "/etc/doas.d/uflinux-oobe.conf",
+                     "/usr/sbin/uflinux-install", "/usr/bin/uflinux-installer", "/usr/bin/uflinux-installer-tui",
+                     "/usr/libexec/uflinux-installer-backend", "/usr/share/applications/org.uflinux.Installer.desktop"):
+            self.chroot("test", "!", "-e", path)
+        # Only the live session should pull in the installation tools.
+        self.chroot("apk", "add", "--repository", "/repo", "uflinux")
+        self.chroot("sh", "-ec", "! apk info -e uflinux-install")
+        self.chroot("apk", "add", "--repository", "/repo", "uflinux-live")
+        self.chroot("apk", "info", "-e", "uflinux-install")
+        self.chroot("sh", "-ec", """
+            for file in /usr/sbin/uflinux-install /usr/bin/uflinux-installer /usr/bin/uflinux-installer-tui \
+                        /usr/libexec/uflinux-installer-backend /usr/share/applications/org.uflinux.Installer.desktop \
+                        /usr/share/locale/cs/LC_MESSAGES/uflinux-install.mo /usr/share/locale/cs/LC_MESSAGES/uflinux-installer.mo; do
+                apk info --who-owns "$file" | grep -q 'uflinux-install-[0-9]'
+            done
+        """)
+        self.chroot("test", "-x", "/usr/libexec/uflinux-live-session")
         # Check the bundled entry points and split packages in the installed root.
         self.chroot("apk", "info", "--installed",
                     "gpu-screen-recorder", "uflinux-screencapture",
@@ -1907,7 +1934,8 @@ class Builder:
         if machine != expected or elf_type != 3:
             raise RuntimeError("Desktop must be a position-independent executable for the target architecture")
         settings_binaries = {}
-        for relative in ("usr/bin/uflinux-installer", "usr/bin/uflinux-installer-tui",
+        for relative in ("usr/bin/uflinux-oobe", "usr/bin/uflinux-oobe-tui", "usr/libexec/uflinux-oobe-backend",
+                         "usr/bin/uflinux-installer", "usr/bin/uflinux-installer-tui",
                          "usr/libexec/uflinux-installer-backend", "usr/bin/uflinux-settings", "usr/bin/uflinux-settingsctl",
                          "usr/libexec/uflinux-settings-system", "usr/sbin/connmand",
                          "usr/sbin/connman-vpnd"):
@@ -1919,7 +1947,7 @@ class Builder:
             libraries = self.chroot("ldd", "/" + relative, stdout=subprocess.PIPE).stdout.decode()
             if (relative.startswith("usr/libexec/") or relative.endswith("-tui")) and any(name in libraries for name in ("libgtk-4", "libadwaita")):
                 raise RuntimeError("A background settings service links GTK")
-            if relative in ("usr/bin/uflinux-settings", "usr/bin/uflinux-installer") and "libadwaita" not in libraries:
+            if relative in ("usr/bin/uflinux-settings", "usr/bin/uflinux-installer", "usr/bin/uflinux-oobe") and "libadwaita" not in libraries:
                 raise RuntimeError("The desktop application does not link libadwaita")
             (report / (path.name + "-libraries.txt")).write_text(libraries)
             settings_binaries[path.name] = {"sha256": sha(path), "bytes": path.stat().st_size}

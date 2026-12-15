@@ -28,6 +28,15 @@ cover the passphrase and filesystem-check dialogs. `rsvg-convert` is build-only.
 The theme lives in `/usr/share/plymouth/themes/uflinux`; its packaged
 configuration is `/etc/plymouth/plymouthd.conf`.
 
+## Boot menu
+
+New UEFI live images use the firmware text console for the 30-second menu.
+Legacy BIOS uses the themed menu when supported. Standard keeps the framebuffer
+for Plymouth or selects a 32-bit VBE mode when BIOS GRUB has no graphics terminal.
+Debug and text installation leave Plymouth disabled. GRUB probes COM1 only when
+early platform configuration sets `uflinux_serial=1`. Kernel serial logging
+and serial logins remain available independently.
+
 ## Boot lifecycle and fallback
 
 `uflinux-initramfs-init` runs Alpine's own init with boot hooks. First it
@@ -41,7 +50,7 @@ wrapper boots it unmodified and the OpenRC services take over.
 
 `uflinux-splash` starts in OpenRC's sysinit runlevel after udev/hardware
 discovery and `uflinux-splash-stop` releases the display before greetd starts.
-Plymouth deactivates before greetd starts. The greeter or live panel signals
+Plymouth deactivates before greetd starts. The greeter or live installer signals
 its first paint through a private writable marker. The helper then requests
 a retained frame on quit. After 15 seconds without a signal it quits normally.
 Live, installed and device images enable these services, which also cover the
@@ -51,10 +60,15 @@ artifacts are retained.
 Alpine's early userspace uses mdev. Before the udev database exists,
 the helper passes `plymouth.ignore-udev` and `plymouth.use-legacy-input`
 directly to the daemon so it can open the available graphics device.
+On x86_64 the live image includes i915 for early Intel graphics. The installed
+system includes the detected GPU modules. If a native driver replaces simpledrm
+and leaves only card1, the helper temporarily links card0 to the available
+device during direct startup. After udev settles it checks the actual renderer
+held by the daemon and restarts Plymouth if that device disappeared.
 The renderer uses the local VT and DRM/framebuffer device. Serial output remains
 available. Machines without a local VT or graphics device skip the splash. Add
 `splash=no`, `nosplash`, or `plymouth.enable=0` to the kernel command line to disable
-it and retain normal boot output. No artificial delay is added to normal boot.
+it and retain normal boot output. Renderer detection waits at most half a second after the splash request.
 
 Daemon startup and client calls are bounded. Renderer failure continues boot and
 records a short message; details are in `/run/uflinux-splash/daemon.log`. Runtime
@@ -68,7 +82,7 @@ Fast tests run the production lifecycle with isolated fake devices/commands,
 covering opt-out flags, serial-only boot, renderer failure, private runtime state,
 idempotent start/stop and cleanup. They never open host DRM devices.
 
-The x86_64 VM test checks automatic boot handoff, temporarily stops greetd inside
+The x86_64 VM test requires a moving spinner during the original live and installed boots, temporarily stops greetd inside
 the disposable live guest, starts the splash, and captures two QMP screenshots.
 It requires moving frames, blue spinner pixels and the original white logo, then
 checks daemon exit and restarts greetd. The installed 512 MiB acceptance test also
@@ -78,6 +92,14 @@ separate validation; architecture support does not guarantee a usable local GPU.
 QMP samples during actual boots record resolution, black frames and colour
 counts in `*-frames.json`. Inspect the screenshots and verify transitions on
 physical displays with a camera. Sampling can miss brief black frames.
+
+### Isolated early boot checks, 15 December 2026
+
+QEMU with SeaBIOS and OVMF, standard VGA and VirtIO graphics showed a moving
+spinner with Alpine linux-virt 7.3.9. A separate minimal ext4 root exercised
+the installed GRUB configuration, switch_root, renderer check and simulated
+first-paint handoff. These tests do not cover the full installer, physical
+firmware or the ThinkPad T430.
 
 ### Isolated early boot checks, 12 December 2026
 

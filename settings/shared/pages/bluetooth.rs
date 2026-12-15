@@ -27,46 +27,43 @@ fn connection(d: &BluetoothDevice) -> Action {
 pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     let quick = matches!(surface, Surface::Quick);
     let list = column();
-    let nav = quick.then(|| Navigation::new(root, &list));
+    let nav = quick.then(|| Navigation::new(app, root, &list));
     if !quick {
         root.append(&list);
     }
     let parent = &list;
     let toolbar = flyout::line();
-    let (status, power): (_, gtk::Widget) = if quick {
+    let power = flyout::switch(
+        app,
+        surface,
+        &tr("Bluetooth"),
+        |s| s.bluetooth.enabled,
+        |enabled| Action::BluetoothPower { enabled },
+    );
+    let status = if quick {
         let slot = flyout::header(app, parent, "bluetooth");
-        let power = flyout::switch(
-            app,
-            &tr("Bluetooth"),
-            |s| s.bluetooth.enabled,
-            |enabled| Action::BluetoothPower { enabled },
-        );
         slot.append(&power);
-        let status = description("");
-        status.set_hexpand(true);
+        let status = flyout::label("");
+        status.add_css_class("description");
         toolbar.append(&status);
         parent.append(&toolbar);
-        (status, power.upcast())
+        status
     } else {
         #[cfg(uflinux_adwaita)]
-        let status = summary(parent, "bluetooth-active-symbolic", "Bluetooth");
+        let (header, status) =
+            summary(app, parent, "Bluetooth", "bluetooth-active-symbolic", |s| {
+                s.bluetooth.powered
+            });
         #[cfg(not(uflinux_adwaita))]
-        let status = {
+        let (header, status) = {
+            let header = flyout::line();
             let status = description("");
-            parent.append(&status);
-            status
+            header.append(&status);
+            parent.append(&header);
+            (header, status)
         };
-        let power = group_box("");
-        toggle(
-            app,
-            surface,
-            &power,
-            "Bluetooth",
-            |s| s.bluetooth.enabled,
-            |enabled| Action::BluetoothPower { enabled },
-        );
-        parent.append(&power);
-        (status, power.upcast())
+        header.append(&power);
+        status
     };
     let controls = column();
     parent.append(&controls);
@@ -97,7 +94,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     let more = if quick {
         let menu = flyout::more(app, &[&receive]);
         toolbar.append(&menu);
-        let scroll = flyout::bounded_scroll(&contents, 320, 220);
+        let scroll = flyout::scroll(&contents);
         controls.append(&scroll);
         list_scroll = Some(scroll.downgrade());
         Some(menu)
@@ -114,7 +111,11 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     let transfers = column();
     let rows = column();
     rows.set_spacing(0);
-    rows.add_css_class("bt-list");
+    let native = quick.then(|| flyout::compound_list(&rows));
+    if !quick {
+        rows.add_css_class("bt-list");
+        rows.add_css_class("card");
+    }
     contents.append(&prompts);
     contents.append(&transfers);
     contents.append(&rows);
@@ -142,26 +143,43 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                     .iter()
                     .any(|d| &d.path == p && (unnamed || d.display_name().is_some()));
                 if !keep {
-                    rows.remove(&w.root);
+                    if let Some(list) = &native {
+                        list.remove(&w.root);
+                    } else {
+                        rows.remove(&w.root);
+                    }
                 }
                 keep
             });
             let mut prev = None;
-            for d in b
+            for (index, d) in b
                 .devices
                 .iter()
                 .filter(|d| unnamed || d.display_name().is_some())
+                .enumerate()
             {
                 let r = cache.entry(d.path.clone()).or_insert_with(|| {
                     let r = DeviceRow::new(&app, &d.path, nav.as_ref());
-                    rows.append(&r.root);
+                    if native.is_none() {
+                        rows.append(&r.root);
+                    }
                     r
                 });
                 r.update(d);
-                if r.root.prev_sibling() != prev {
-                    rows.reorder_child_after(&r.root, prev.as_ref());
+                if let Some(list) = &native {
+                    let row = r.root.downcast_ref::<gtk::ListBoxRow>().unwrap();
+                    if row.index() != index as i32 {
+                        if row.parent().is_some() {
+                            list.remove(row);
+                        }
+                        list.insert(row, index as i32);
+                    }
+                } else {
+                    if r.root.prev_sibling() != prev {
+                        rows.reorder_child_after(&r.root, prev.as_ref());
+                    }
+                    prev = Some(r.root.clone());
                 }
-                prev = Some(r.root.clone().upcast::<gtk::Widget>());
             }
             rows.set_visible(!cache.is_empty());
             if let Some(empty) = &empty {
@@ -366,7 +384,39 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     });
 }
 
-fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box {
+// Values change much more often than control definitions. Keep interactive
+// widgets (and their focus, popovers and slider debounce) across those reads.
+type ControlUpdates = HashMap<String, Box<dyn Fn(&str)>>;
+
+fn same_controls(old: &BluetoothDevice, new: &BluetoothDevice) -> bool {
+    old.module == new.module
+        && old.alerts == new.alerts
+        && old.preferences.quick == new.preferences.quick
+        && old.paired == new.paired
+        && old.connected == new.connected
+        && old.controls.len() == new.controls.len()
+        && old.controls.iter().zip(&new.controls).all(|(a, b)| {
+            if a == b {
+                return true;
+            }
+            a.id == b.id
+                && a.label == b.label
+                && a.quick == b.quick
+                && a.choices == b.choices
+                && a.style == b.style
+                && a.battery_part().is_some() == b.battery_part().is_some()
+                && a.choices.contains(&a.value) == b.choices.contains(&b.value)
+                && (!a.style.as_ref().is_some_and(|s| s.kind == "meter")
+                    || a.value.parse::<i32>().is_ok() == b.value.parse::<i32>().is_ok())
+        })
+}
+
+fn module_controls(
+    app: &Rc<App>,
+    d: &BluetoothDevice,
+    quick: bool,
+    updates: &mut ControlUpdates,
+) -> gtk::Box {
     let card = column();
     let mut group = group_box("");
     let mut current_group = "";
@@ -467,10 +517,21 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
                 .build();
             meter.set_fraction(((n as f64 - min as f64) / (max as f64 - min as f64)).clamp(0., 1.));
             group.append_row(&row(&c.label, &meter));
+            updates.insert(
+                c.id.clone(),
+                Box::new(move |value| {
+                    if let Ok(n) = value.parse::<i32>() {
+                        meter.set_text(Some(value));
+                        meter.set_fraction(
+                            ((n as f64 - min as f64) / (max as f64 - min as f64)).clamp(0., 1.),
+                        );
+                    }
+                }),
+            );
         } else if c.choices == ["Off", "On"] && c.choices.contains(&c.value) {
             let toggle = gtk::Switch::builder().active(c.value == "On").build();
             let weak = Rc::downgrade(app);
-            toggle.connect_active_notify(move |w| {
+            let handler = toggle.connect_active_notify(move |w| {
                 if let Some(app) = weak.upgrade() {
                     app.execute(
                         Action::BluetoothControl {
@@ -483,6 +544,14 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
                 }
             });
             group.append_row(&row(&c.label, &toggle));
+            updates.insert(
+                c.id.clone(),
+                Box::new(move |value| {
+                    toggle.block_signal(&handler);
+                    toggle.set_active(value == "On");
+                    toggle.unblock_signal(&handler);
+                }),
+            );
         } else if c.style.as_ref().is_some_and(|s| s.kind == "slider")
             && c.choices.len() > 1
             && let Some(i) = c.choices.iter().position(|v| v == &c.value)
@@ -505,7 +574,8 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
             let choices = c.choices.clone();
             let weak = Rc::downgrade(app);
             let pending = Rc::new(RefCell::new(None::<glib::SourceId>));
-            scale.connect_value_changed(move |w| {
+            let editing = pending.clone();
+            let handler = scale.connect_value_changed(move |w| {
                 if let Some(old) = pending.take() {
                     old.remove();
                 }
@@ -537,8 +607,26 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
                 )));
             });
             group.append_row(&row(&c.label, &scale));
+            let labels = c.choices.clone();
+            updates.insert(
+                c.id.clone(),
+                Box::new(move |value| {
+                    if editing.borrow().is_none()
+                        && let Some(i) = labels.iter().position(|v| v == value)
+                    {
+                        scale.block_signal(&handler);
+                        scale.set_value(i as f64);
+                        scale.unblock_signal(&handler);
+                    }
+                }),
+            );
         } else if c.choices.is_empty() {
-            group.append_row(&row(&c.label, &description(&c.value)));
+            let label = description(&c.value);
+            group.append_row(&row(&c.label, &label));
+            updates.insert(
+                c.id.clone(),
+                Box::new(move |value| label.set_text(&tr(value))),
+            );
         } else if let [value] = c.choices.as_slice() {
             let value = value.clone();
             let action = button(app, &c.choices[0], move || Action::BluetoothControl {
@@ -577,6 +665,7 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
             let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 0);
             buttons.add_css_class("linked");
             let mut first = None;
+            let mut options = Vec::new();
             for choice in &c.choices {
                 let b = gtk::ToggleButton::with_label(choice);
                 b.set_group(first.as_ref());
@@ -599,7 +688,16 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
                     }
                 });
                 buttons.append(&b);
+                options.push((choice.clone(), b));
             }
+            updates.insert(
+                c.id.clone(),
+                Box::new(move |value| {
+                    for (choice, button) in &options {
+                        button.set_active(choice == value);
+                    }
+                }),
+            );
             group.append_row(&row(&c.label, &buttons));
         } else {
             let choices = c.choices.clone();
@@ -614,7 +712,7 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
                     .unwrap_or(gtk::INVALID_LIST_POSITION),
             );
             let weak = Rc::downgrade(app);
-            drop.connect_selected_notify(move |w| {
+            let handler = drop.connect_selected_notify(move |w| {
                 if let Some(value) = choices.get(w.selected() as usize)
                     && let Some(app) = weak.upgrade()
                 {
@@ -629,6 +727,19 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
                 }
             });
             group.append_row(&row(&c.label, &drop));
+            let choices = c.choices.clone();
+            updates.insert(
+                c.id.clone(),
+                Box::new(move |value| {
+                    let index = choices
+                        .iter()
+                        .position(|v| v == value)
+                        .map_or(gtk::INVALID_LIST_POSITION, |i| i as u32);
+                    drop.block_signal(&handler);
+                    drop.set_selected(index);
+                    drop.unblock_signal(&handler);
+                }),
+            );
         }
     }
     card.append(&group);

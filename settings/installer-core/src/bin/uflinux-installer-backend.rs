@@ -1,167 +1,19 @@
 use serde::Deserialize;
 use serde_json::json;
-use std::fs::{self, File, OpenOptions};
-use std::io::{self, BufRead, BufReader, Read, Write};
+use std::fs::{self, File};
+use std::io;
 use std::os::fd::AsRawFd;
-use std::os::unix::fs::{FileTypeExt, MetadataExt, OpenOptionsExt};
+use std::os::unix::fs::{FileTypeExt, MetadataExt};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+
 use std::thread;
 use std::time::{Duration, Instant};
 use uflinux_installer_core::*;
 use uflinux_locale::Language;
 
-type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+use uflinux_installer_core::backend::*;
 const LIVE: &str = "/run/uflinux-live";
 const FIELDS: &str = "PATH,TYPE,SIZE,RO,ROTA,MODEL,SERIAL,WWN,TRAN,MAJ:MIN,FSTYPE,UUID,PARTTYPE,PARTUUID,MOUNTPOINTS,PKNAME";
-
-fn event(kind: &str, message: &str) {
-    // Cleanup must continue even if the frontend has disconnected.
-    let mut out = io::stdout().lock();
-    let _ = serde_json::to_writer(
-        &mut out,
-        &Event {
-            version: VERSION,
-            event: kind.into(),
-            message: message.into(),
-            progress: None,
-        },
-    );
-    let _ = out.write_all(b"\n");
-    let _ = out.flush();
-}
-
-fn text(program: &str, args: &[&str]) -> Result<String> {
-    let output = Command::new(program).args(args).output()?;
-    if !output.status.success() {
-        return Err(format!(
-            "{program} failed: {}",
-            String::from_utf8_lossy(&output.stderr).trim()
-        )
-        .into());
-    }
-    Ok(String::from_utf8(output.stdout)?.trim().into())
-}
-
-fn clean_log_line(line: &[u8], secret: &str) -> String {
-    let decoded = String::from_utf8_lossy(line);
-    let message = if secret.is_empty() {
-        decoded.into_owned()
-    } else {
-        decoded.replace(secret, "[redacted]")
-    };
-    message
-        .trim()
-        .chars()
-        .filter(|ch| !ch.is_control())
-        .take(1024)
-        .collect()
-}
-
-fn run(
-    program: &str,
-    args: &[&str],
-    input: Option<&[u8]>,
-    secret: &str,
-    language: Option<Language>,
-) -> Result<()> {
-    let mut command = Command::new("/bin/sh");
-    command
-        .arg("-c")
-        .arg("exec 2>&1; exec \"$@\"")
-        .arg("uflinux-installer")
-        .arg(program)
-        .args(args);
-    if let Some(language) = language {
-        command.env("UFLINUX_INSTALL_LANGUAGES", language.catalog_codes().join(":"));
-    }
-    let mut child = command
-        .stdin(if input.is_some() {
-            Stdio::piped()
-        } else {
-            Stdio::null()
-        })
-        .stdout(Stdio::piped())
-        .stderr(Stdio::null())
-        .spawn()?;
-    let interactive = program == "/usr/sbin/uflinux-install";
-    let mut pipe = child.stdin.take();
-    if let Some(bytes) = input {
-        let stdin = pipe.as_mut().expect("piped stdin");
-        stdin.write_all(bytes)?;
-        if interactive {
-            stdin.write_all(b"\n")?;
-        }
-    }
-    if !interactive {
-        pipe = None;
-    }
-    let mut log = BufReader::new(child.stdout.take().expect("piped stdout"));
-    let mut line = Vec::new();
-    loop {
-        line.clear();
-        // Drain one physical line with bounded memory. Oversized lines are discarded whole.
-        let mut oversized = false;
-        let mut read = false;
-        loop {
-            let buffer = log.fill_buf()?;
-            if buffer.is_empty() {
-                break;
-            }
-            read = true;
-            let end = buffer.iter().position(|&b| b == b'\n');
-            let count = end.map_or(buffer.len(), |i| i + 1);
-            oversized |= line.len() + count > 8192;
-            if !oversized {
-                line.extend_from_slice(&buffer[..count]);
-            }
-            log.consume(count);
-            if end.is_some() {
-                break;
-            }
-        }
-        if !read {
-            break;
-        }
-        if oversized {
-            continue;
-        }
-        if interactive
-            && let Some(data) = line.strip_prefix(b"UFLINUX-EVENT ")
-            && let Ok(mut item) = serde_json::from_slice::<Event>(data)
-            && (matches!(item.event.as_str(), "retry" | "skipped")
-                || (item.event == "progress"
-                    && item
-                        .progress
-                        .as_ref()
-                        .is_some_and(|p| p.percent < 100 && p.stage < STAGES.len())))
-        {
-            item.version = VERSION;
-            let _ = writeln!(io::stdout().lock(), "{}", serde_json::to_string(&item)?);
-            if item.event == "retry" {
-                let mut answer = String::new();
-                io::stdin().lock().take(16).read_line(&mut answer)?;
-                let action = if answer.trim() == "retry" {
-                    "retry"
-                } else {
-                    "skip"
-                };
-                writeln!(pipe.as_mut().expect("interactive input"), "{action}")?;
-            }
-            continue;
-        }
-        let message = clean_log_line(&line, secret);
-        if !message.is_empty() {
-            event("log", &message);
-        }
-    }
-    let status = child.wait()?;
-
-    if !status.success() {
-        return Err(format!("{program} failed ({status})").into());
-    }
-    Ok(())
-}
 
 #[derive(Deserialize)]
 struct BlockDevices {
@@ -274,7 +126,7 @@ fn discover() -> Result<Discovery> {
     let mut disks = Vec::new();
     for mut device in block_devices(None)?
         .into_iter()
-        .filter(|d| d.kind == "disk")
+        .filter(|d| d.kind == "disk" && d.size != 0)
     {
         device.diskseq = sequence(&device);
         let reason = unavailable(&device, &swaps)
@@ -302,7 +154,17 @@ fn validate_request(request: &Request) -> Result<()> {
     {
         return Err(mark("Invalid installer request").into());
     }
-    validate_account(&request.account)?;
+    if request.oem {
+        if !request.suites.is_empty()
+            || !request.account.user.is_empty()
+            || !request.account.password.is_empty()
+            || !request.account.name.is_empty()
+        {
+            return Err(mark("Invalid installer request").into());
+        }
+    } else {
+        validate_account(&request.account)?;
+    }
     Ok(())
 }
 
@@ -435,7 +297,13 @@ fn erase(state: &Discovery, disk: &Device, fs: Filesystem) -> Result<(String, St
         if !partition_identity(disk, part) {
             return Err(mark("The target partition changed").into());
         }
-        run("wipefs", &["--all", "--lock=yes", &part.path], None, "", None)?;
+        run(
+            "wipefs",
+            &["--all", "--lock=yes", &part.path],
+            None,
+            "",
+            None,
+        )?;
     }
     check_disk(disk)?;
     let table = format!("label: gpt\n{}\n", layout.join("\n"));
@@ -468,20 +336,6 @@ fn erase(state: &Discovery, disk: &Device, fs: Filesystem) -> Result<(String, St
         })?;
     }
     Ok((boot, root))
-}
-
-fn lock() -> Result<File> {
-    let file = OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(false)
-        .mode(0o600)
-        .custom_flags(libc::O_NOFOLLOW)
-        .open("/run/uflinux-install.lock")?;
-    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
-        return Err(mark("Another UFlinux installation is already running").into());
-    }
-    Ok(file)
 }
 
 fn sync_mount(path: &Path) -> Result<()> {
@@ -589,11 +443,17 @@ fn execute(request: Request) -> Result<()> {
             Err(e) if e.kind() == io::ErrorKind::NotFound => fs::create_dir(&boot_dir)?,
             Err(e) => return Err(e.into()),
         }
-        run("mount", &["-t", state.boot_fs(), &boot, boot_str], None, "", None)?;
+        run(
+            "mount",
+            &["-t", state.boot_fs(), &boot, boot_str],
+            None,
+            "",
+            None,
+        )?;
         mounted_boot = true;
         event("phase", mark("Installing system packages and bootloader"));
         let payload = serde_json::to_vec(&json!({
-            "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
+            "oem": request.oem, "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
             "boot_mode": state.mode, "filesystem": request.storage.filesystem, "account": request.account,
             "locale": request.locale, "region":request.region, "keyboard_variant":request.keyboard_variant, "keyboard": request.keyboard, "timezone": request.timezone,
             "suites":request.suites, "nvidia":request.nvidia,
@@ -633,18 +493,7 @@ fn main() -> std::process::ExitCode {
             serde_json::to_writer(io::stdout().lock(), &discover()?)?;
             Ok(())
         }
-        [arg] if arg == "--install" => {
-            let mut raw = Vec::new();
-            io::stdin()
-                .lock()
-                .take(65_537)
-                .read_until(b'\n', &mut raw)?;
-            if raw.len() > 65_536 {
-                return Err(mark("Installer request too large").into());
-            }
-            let request = serde_json::from_slice(&raw)?;
-            execute(request)
-        }
+        [arg] if arg == "--install" => execute(serde_json::from_slice(&request()?)?),
         _ => Err(mark("Invalid backend operation").into()),
     })();
     match result {

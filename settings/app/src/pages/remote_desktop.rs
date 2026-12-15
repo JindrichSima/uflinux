@@ -11,10 +11,12 @@ use std::{
 /// codec controls share one draft because `SetRdpCodecs` always writes the whole
 /// policy at once.
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let headline = summary(
+    let (_, headline) = summary(
+        app,
         parent,
-        "preferences-desktop-remote-desktop-symbolic",
         "Desktop sharing",
+        "preferences-desktop-remote-desktop-symbolic",
+        |s| s.rdp.enabled,
     );
     let (status_group, body) = status(app, &headline);
     parent.append(&status_group);
@@ -841,6 +843,8 @@ fn session_row(app: &Rc<App>, session: &RdpSession) -> adw::ActionRow {
         line = format!("{line} · {detail}");
     }
     let row = info(&session.username, &line, "computer-symbolic");
+    row.add_css_class("device-row");
+    highlight_icon(&row, true);
 
     let drop = gtk::Button::with_label(&tr("Disconnect"));
     drop.set_valign(gtk::Align::Center);

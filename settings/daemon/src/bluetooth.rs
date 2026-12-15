@@ -1,5 +1,5 @@
-//! Settings owns one BlueZ cache for the entire desktop. No polling, including
-//! when an adapter is missing or bluetoothd isn't running.
+//! One signal-driven BlueZ cache for the entire desktop. Only an open quick
+//! panel requests periodic reads, and only while a radio is powered.
 mod agent;
 mod modules;
 mod obex;
@@ -68,6 +68,8 @@ pub struct Client {
     objects: RefCell<Objects>,
     owner: RefCell<String>,
     epoch: Cell<u64>,
+    polling: Cell<bool>,
+    revision: Cell<u64>,
     view: RefCell<Bluetooth>,
     scheduled: Cell<bool>,
     scans: RefCell<HashSet<String>>,
@@ -92,6 +94,8 @@ impl Client {
             subscriptions: Default::default(),
             owner: Default::default(),
             epoch: Default::default(),
+            polling: Default::default(),
+            revision: Default::default(),
             view: Default::default(),
             scheduled: Default::default(),
             scans: Default::default(),
@@ -212,8 +216,43 @@ impl Client {
             }
             self.register_agent(&owner);
         }
-        let result = bus::call(&self.bus, &owner, "/", OM, "GetManagedObjects", None).await;
-        if self.epoch.get() != epoch {
+        self.read_objects(&owner, epoch, false).await
+    }
+
+    /// Reuse the current owner and subscriptions. Discovery, adapter setup
+    /// and watch activity readings are independent of this read.
+    pub async fn poll(self: &Rc<Self>, device: Option<&str>) -> Result<()> {
+        if let Some(path) = device {
+            validate::bluetooth_device(path)?;
+        }
+        let owner = self.owner.borrow().clone();
+        if owner.is_empty()
+            || !self.view.borrow().powered
+            || obex::locked()
+            || self.polling.replace(true)
+        {
+            return Ok(());
+        }
+        if let Some(path) = device
+            && let Some(d) = self
+                .view
+                .borrow()
+                .devices
+                .iter()
+                .find(|d| d.path == path && d.connected)
+        {
+            self.modules.poll(self, d);
+        }
+        let result = self.read_objects(&owner, self.epoch.get(), true).await;
+        self.polling.set(false);
+        result
+    }
+
+    async fn read_objects(self: &Rc<Self>, owner: &str, epoch: u64, poll: bool) -> Result<()> {
+        let revision = self.revision.get();
+        let result = bus::call(&self.bus, owner, "/", OM, "GetManagedObjects", None).await;
+        // A signal or more recent reload already supplied fresher state.
+        if self.epoch.get() != epoch || (poll && self.revision.get() != revision) {
             return Ok(());
         }
         let Some((mut objects,)) = result?.get::<(Objects,)>() else {
@@ -223,8 +262,11 @@ impl Client {
             i.retain(|k, _| matches!(k.as_str(), DEVICE | ADAPTER | BATTERY));
             !i.is_empty()
         });
-        self.objects.replace(objects);
-        self.render();
+        if !poll || *self.objects.borrow() != objects {
+            self.objects.replace(objects);
+            self.revision.set(revision.wrapping_add(1));
+            self.render();
+        }
         Ok(())
     }
     fn change(self: &Rc<Self>, signal: gio::DBusSignalRef<'_>) {
@@ -285,6 +327,7 @@ impl Client {
             _ => return,
         }
         drop(objects);
+        self.revision.set(self.revision.get().wrapping_add(1));
         if urgent {
             self.render()
         } else if !self.scheduled.replace(true) {

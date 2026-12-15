@@ -171,9 +171,18 @@ class DevicePcProfileTests(unittest.TestCase):
         self.assertIn("'Memtest86+' --id memtest", result)
         self.assertNotIn("Memtest86+ ", result)
 
-    def test_the_serial_console_stays_available_with_a_hidden_menu(self):
-        # Headless machines are exactly the ones where the menu is worthless, so
-        # the serial console is configured before the menu is decided.
-        result = self.menu("root=UUID=abc", policy="boot_menu=hidden\n")
-        guard = result.index('if [ "$uflinux_menu" = 1 ]; then')
-        self.assertLess(result.index("if serial --unit=0"), guard)
+    def test_no_implicit_uart_probe(self):
+        menu = self.menu("root=UUID=abc", policy="boot_menu=hidden\n")
+        self.assertIn('if [ "$uflinux_serial" = 1 ]; then\n    serial --unit=0', menu)
+        self.assertNotIn("if serial --unit=0", menu)
+
+    def test_graphics_are_handed_to_standard_only(self):
+        for variant in ("live", "installed"):
+            menu = self.menu(variant=variant)
+            header, standard, *recovery = menu.split("menuentry ")
+            self.assertIn('set gfxpayload=keep', standard)
+            self.assertIn('1024x768x32,800x600x32,640x480x32,auto,text', standard)
+            self.assertNotIn("gfxpayload", "".join(recovery))
+            if variant == "live":
+                self.assertIn('if [ "$grub_platform" = efi -a "live" = live ]; then', header)
+                self.assertIn('terminal_output --append console\n    else', header)

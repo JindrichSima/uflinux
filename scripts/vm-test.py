@@ -16,9 +16,10 @@ import time
 
 import pexpect
 from builder import LOCK, sha
-from boot_frames import trace
-from vm_control import (qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen, DESKTOP_PACKAGES,
-                        greeter_button, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
+from boot_frames import describe, trace
+from vm_control import (NEXT_KEY, complete_first_boot, wait_for_screen, press_for_screen, wizard_next,
+                        qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen, DESKTOP_PACKAGES,
+                        greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
                         root_filesystem)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,6 +119,71 @@ def transfer(child, source, destination):
     guest(child, "base64 -d " + shlex.quote(temporary) + " > " + shlex.quote(destination) + "; rm " + shlex.quote(temporary))
 
 
+def click(request, position):
+    x, y, width, height = position
+    request("input-send-event", {"events": [
+        {"type": "abs", "data": {"axis": "x", "value": x * 32767 // (width - 1)}},
+        {"type": "abs", "data": {"axis": "y", "value": y * 32767 // (height - 1)}}]})
+    time.sleep(0.2)
+    request("input-send-event", {"events": [{"type": "btn", "data": {"button": "left", "down": True}}]})
+    time.sleep(0.1)
+    request("input-send-event", {"events": [{"type": "btn", "data": {"button": "left", "down": False}}]})
+
+
+def live_sample(child):
+    output = guest(child, "python3 /run/live-session-sample.py")
+    match = re.search(r"UFLINUX_LIVE_SAMPLE:(\{[^\r\n]*\})", output)
+    if not match:
+        raise RuntimeError("Missing live session measurements")
+    return json.loads(match.group(1))
+
+
+def try_live_desktop(child, state, out, began):
+    guest(child, """
+        for i in $(seq 1 60); do
+            test -f /run/user/$(id -u live)/uflinux-live.*/painted && exit 0
+            sleep 1
+        done
+        echo 'The live installer never painted its welcome screen'
+        exit 1
+    """)
+    ready = time.monotonic()
+    transfer(child, ROOT / "tests/live-session-sample.py", "/run/live-session-sample.py")
+    installer = live_sample(child)
+    names = set(installer["processes"])
+    if not {"cage", "uflinux-installer"} <= names or names & {
+            "pila", "uflinux-desktop", "uflinux-settingsd", "wireplumber", "pipewire", "pipewire-pulse"}:
+        raise RuntimeError(f"Unexpected installer session: {installer}")
+    with qmp(state) as request:
+        frame = out / "live-installer.ppm"
+        request("screendump", {"filename": str(frame.resolve())})
+        cards = live_choices(frame.read_bytes())
+        if not cards:
+            raise RuntimeError("Installer welcome choices are missing")
+        start = time.monotonic()
+        click(request, cards[0])
+    guest(child, """
+        for i in $(seq 1 60); do
+            test -f /run/user/$(id -u live)/uflinux-panel-painted && exit 0
+            sleep 1
+        done
+        echo 'Try UFlinux did not open the desktop'
+        exit 1
+    """)
+    delay = time.monotonic() - start
+    desktop = live_sample(child)
+    names = set(desktop["processes"])
+    if not {"pila", "uflinux-desktop"} <= names or names & {"cage", "uflinux-installer"}:
+        raise RuntimeError(f"Unexpected desktop after Try UFlinux: {desktop}")
+    if installer["pss_kib"] >= desktop["pss_kib"]:
+        raise RuntimeError(f"Installer used as much memory as the desktop: {installer}, {desktop}")
+    report = {"installer": installer, "desktop": desktop,
+              "boot_to_installer_seconds": round(ready - began, 2),
+              "try_to_panel_seconds": round(delay, 2)}
+    (out / "live-session.json").write_text(json.dumps(report, indent=2) + "\n")
+    return report
+
+
 def collect_idle(child, destination):
     transfer(child, ROOT / "tests/session-idle-baseline.py", "/run/uflinux-session-idle.py")
     guest(child, "python3 /run/uflinux-session-idle.py --settle-seconds 30")
@@ -151,24 +217,14 @@ def graphical_login(child, state):
                 time.sleep(0.5)
             raise RuntimeError("ReGreet did not display its login/password controls")
 
-        def click(position):
-            x, y, width, height = position
-            request("input-send-event", {"events": [
-                {"type": "abs", "data": {"axis": "x", "value": x * 32767 // (width - 1)}},
-                {"type": "abs", "data": {"axis": "y", "value": y * 32767 // (height - 1)}}]})
-            time.sleep(0.2)
-            request("input-send-event", {"events": [{"type": "btn", "data": {"button": "left", "down": True}}]})
-            time.sleep(0.1)
-            request("input-send-event", {"events": [{"type": "btn", "data": {"button": "left", "down": False}}]})
-
         initial = wait_for_login_button()
-        click(initial)
+        click(request, initial)
         guest(child, "first=$(($(cat /run/uflinux-greeter-log-line) + 1)); for i in $(seq 1 90); do tail -n +\"$first\" /var/log/regreet/log | grep -Fq 'greetd asks for a secret auth input' && exit 0; sleep 1; done; echo 'ReGreet did not request a password'; exit 1")
         password = wait_for_login_button(initial[1] + 10)
         for character in "uflinux-test-password":
             press_key(request, "minus" if character == "-" else character)
         login_start = time.monotonic()
-        click(password)
+        click(request, password)
     # Do not flood the serial console with the harness transfer while the new
     # graphical session is still authenticating or starting its compositor.
     guest(child, "for i in $(seq 1 90); do pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon' >/dev/null && exit 0; sleep 1; done; echo 'Installed graphical session did not start'; exit 1")
@@ -181,6 +237,7 @@ def start(args, state, log, installed=False, usb=False):
     log.write(shlex.join(cmd) + "\n")
     child = pexpect.spawn(cmd[0], cmd[1:], encoding="utf-8", codec_errors="replace", timeout=args.timeout)
     child.logfile = log
+    child.themed_menu_state = state if installed or args.mode == "bios" else None
     return child
 
 
@@ -196,11 +253,32 @@ def console_tail(log, limit=2000):
     return "\n".join(line.strip() for line in text.strip().splitlines())[-limit:]
 
 
+def choose_grub(child, key):
+    state = getattr(child, "themed_menu_state", None)
+    if state is None:
+        child.expect_exact("UFLinux (Standard)")
+        child.send(key)
+        return
+    # Only the UEFI live menu uses the mirrored firmware console. Select
+    # themed entries using the emulated keyboard once GRUB paints them.
+    path = (state / "grub-screen.ppm").resolve()
+    for _ in range(300):
+        time.sleep(.1)
+        if not (state / "qmp.sock").exists():
+            continue
+        with qmp(state) as request:
+            request("screendump", {"filename": str(path)})
+            frame = describe(path.read_bytes())
+            if frame["width"] == 1024 and frame["white"] > 300:
+                press_key(request, key)
+                return
+    raise RuntimeError("The graphical GRUB menu did not appear")
+
+
 def grub_mode_smoke(args, state, log, installed, key, expected):
     child = start(args, state, log, installed=installed, usb=not installed)
     try:
-        child.expect_exact("UFLinux (Standard)")
-        child.send(key)
+        choose_grub(child, key)
         login(child, "alice" if installed else "live",
               "uflinux-test-password" if installed else "live")
         if installed:
@@ -228,27 +306,8 @@ def serial_installer_session(child, serial, log, *, shut_down=True):
                            + console_tail(log)) from None
 
 
-def wait_for_screen(child, screen, *needles, timeout=None):
-    """Read the console until the screen holds every word asked for.
-
-    A program that repaints cells is only understood together with the screen it
-    left behind, so a test's words are looked for in the grid, not in the bytes
-    the program happened to write."""
-    deadline = time.monotonic() + (child.timeout if timeout is None else timeout)
-    while not screen.shows(*needles):
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise RuntimeError("The console screen never showed "
-                               + " and ".join(repr(needle) for needle in needles)
-                               + ". It said:\n" + screen.text())
-        if child.expect([pexpect.TIMEOUT, pexpect.EOF], timeout=min(2.0, remaining)) == 1:
-            raise pexpect.EOF(None)
-        screen.feed(child.before or "")
-
-
 def _serial_installer_session(child, serial, *, shut_down):
-    child.expect_exact("UFLinux (Standard)")
-    child.send("t")
+    choose_grub(child, "t")
     # A program that repaints cells sends no whole screen, so the waits judge the
     # screen itself: the welcome screen's action is what proves the wizard started
     # rather than a login prompt, and the keyboard step what proves a key arrived.
@@ -301,40 +360,6 @@ def live_installer_console_smoke(args, state, log):
         child.expect(pexpect.EOF)
 
 
-NEXT_KEY = "\x0e"  # Ctrl-N, the wizard's own Next control
-
-
-def press_for_screen(child, screen, key, marker, waits):
-    """Press one control until the screen shows what it is meant to produce.
-
-    The wizard repaints cells rather than whole screens, so the waits judge the
-    grid, and the last run showed why: it counted five arrow keys to reach the
-    last control of a page, four arrived, and the Enter that followed pressed Back
-    instead, leaving the job an hour on a page it had been told to leave. Asking
-    for the page instead of for a number of keys also keeps this independent of how
-    many controls a page happens to carry. A key that changes nothing is pressed
-    again, which is what a person does when nothing appears to happen, and the
-    screen the wizard left behind is what the failure reports.
-    """
-    stalled = None
-    for wait in waits:
-        child.send(key)
-        try:
-            wait_for_screen(child, screen, marker, timeout=wait)
-            return
-        except RuntimeError as stuck:
-            stalled = stuck
-    raise RuntimeError(f"The installer showed no {marker!r} for {key!r}") from stalled
-
-
-def wizard_next(child, screen, marker):
-    """Move the wizard on, and name the page that proves it happened.
-
-    Ctrl-N is Next wherever the focus is, so nothing here depends on a page's
-    layout, and being one byte, it cannot arrive as half an escape sequence."""
-    press_for_screen(child, screen, NEXT_KEY, marker, (120, 600, 600))
-
-
 def text_install_reboot_smoke(args, state, log):
     state = state / "text-installer"
     state.mkdir()
@@ -342,8 +367,7 @@ def text_install_reboot_smoke(args, state, log):
         disk.truncate(12 * 1024**3)
     screen = ConsoleScreen()
     with start(args, state, log, usb=True) as child:
-        child.expect_exact("UFLinux (Standard)")
-        child.send("t")
+        choose_grub(child, "t")
         # The welcome screen's own action is what proves the wizard started rather
         # than a login prompt; from there every wait is for the page a key opens.
         wait_for_screen(child, screen, "Open Live Shell")
@@ -376,6 +400,42 @@ def text_install_reboot_smoke(args, state, log):
         guest(child, root_filesystem("xfs") + '; test "$(hostname)" = uflinux-text', admin=False)
 
 
+def oem_install_smoke(args, state, log):
+    """Cover both halves of an OEM handoff and a subsequent ordinary boot."""
+    state = state / "oem"
+    state.mkdir()
+    with (state / "target.raw").open("wb") as disk:
+        disk.truncate(12 * 1024**3)
+    screen = ConsoleScreen()
+    with start(args, state, log, usb=True) as child:
+        choose_grub(child, "t")
+        wait_for_screen(child, screen, "OEM installation")
+        press_for_screen(child, screen, "\t\t\t\r", "/dev/vda", (120,))
+        press_for_screen(child, screen, "\r", "[x]", (60, 60, 60))
+        wizard_next(child, screen, "Review disk changes")
+        press_for_screen(child, screen, "\t", "I understand the listed disk changes", (30, 30))
+        child.send(" ")
+        wizard_next(child, screen, "Scroll log")
+        wait_for_screen(child, screen, "Installation complete", "Shut Down", timeout=1800)
+        child.send("\r")
+        child.expect(pexpect.EOF)
+    with start(args, state, log, installed=True) as child:
+        complete_first_boot(child)
+        guest(child, 'test "$(id -un)" = alice; test "$(hostname)" = uflinux-oem; '
+                     'if id user || id live || apk info -e uflinux-install; then exit 1; fi; '
+                     'test ! -f /var/lib/uflinux/oobe/pending; '
+                     'test ! -f /etc/doas.d/uflinux-oobe.conf; '
+                     'test -x /usr/bin/uflinux-oobe; test ! -e /usr/bin/uflinux-installer; '
+                     'test ! -e /usr/libexec/uflinux-installer-backend; test ! -e /usr/sbin/uflinux-install; '
+                     'grep -q "tty2::respawn:/sbin/getty " /etc/inittab', admin=False)
+        guest(child, "true")
+        child.sendline("doas poweroff")
+        child.expect(pexpect.EOF)
+    with start(args, state, log, installed=True) as child:
+        login(child, "alice", "uflinux-test-password")
+        guest(child, 'test "$(hostname)" = uflinux-oem', admin=False)
+
+
 def guided_install_smoke(args, state, log, filesystem, method):
     state = state / f"installer-{filesystem}-{method}"
     state.mkdir()
@@ -383,14 +443,32 @@ def guided_install_smoke(args, state, log, filesystem, method):
         disk.truncate(12 * 1024**3)
     with start(args, state, log) as child:
         login(child, "live", "live")
-        transfer(child, ROOT / "tests/gui-install-smoke.py", "/run/gui-install-smoke.py")
-        guest(child, f"python3 /run/gui-install-smoke.py {args.mode} {filesystem} {method}")
+        if method == "cage":
+            transfer(child, ROOT / "tests/cage-install-smoke.py", "/run/cage-install-smoke.py")
+            guest(child, "chmod 644 /run/cage-install-smoke.py")
+            wizard = "python3 /run/cage-install-smoke.py"
+            guest(child, wizard, admin=False)
+            with qmp(state) as request:
+                for _ in range(48):
+                    status = guest(child, wizard + " focus", admin=False)
+                    if "DISK_ACKNOWLEDGED" in status:
+                        break
+                    press_key(request, "spc" if "DISK_CONFIRM_FOCUSED" in status else "tab")
+                else:
+                    raise RuntimeError("Could not confirm the reviewed test disk")
+            guest(child, wizard + " finish", admin=False)
+            guest(child, "pgrep -u live -x cage && ! pgrep -u live -x pila")
+        else:
+            transfer(child, ROOT / "tests/gui-install-smoke.py", "/run/gui-install-smoke.py")
+            guest(child, f"python3 /run/gui-install-smoke.py {args.mode} {filesystem} {method}")
         child.sendline("doas poweroff")
         child.expect(pexpect.EOF)
     with start(args, state, log, installed=True) as child:
         login(child, "alice", "uflinux-test-password")
         guest(child, root_filesystem(filesystem) + '; test "$(hostname)" = uflinux-gui',
               admin=False)
+    # Release the disposable disk before starting the next installation.
+    shutil.rmtree(state)
 
 
 SPLASH_HANDOFF = """
@@ -528,10 +606,11 @@ def main():
                 disk.truncate(12 * 1024**3)
             began = time.monotonic()
             child = start(args, state, log)
-            with trace(state, out, "live"):
+            with trace(state, out, "live", require_animation=True):
                 login(child, "live", "live")
                 boot_seconds = time.monotonic() - began
                 wait_handoff(child)
+            live_report = try_live_desktop(child, state, out, began)
             log.flush()
             check_boot_errors(Path(log.name).read_text())
             guest(child, "df -h /; df -i /")
@@ -540,7 +619,7 @@ def main():
                 guest(child, "rc-service hwclock status; hwclock --show")
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             guest(child, f"apk info -e musl={musl} musl-utils={musl}")
-            guest(child, "apk info -e " + shlex.join(DESKTOP_PACKAGES))
+            guest(child, "apk info -e uflinux-install " + shlex.join(DESKTOP_PACKAGES))
             guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES; apk info -e linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k')
             guest(child, "test -x /usr/bin/uflinux-desktop")
             guest(child, "connmanctl state; connmanctl services")
@@ -575,11 +654,9 @@ def main():
                                  "clock": json.loads(re.search(r"UFLINUX_CLOCK_VM:(\{[^\r\n]*\})", clock).group(1))}
                 (out / "network-clock.json").write_text(json.dumps(network_clock, indent=2) + "\n")
             # The boot splash test takes the console away from whatever session is
-            # logged in on tty1, and on live media that session *is* the desktop:
-            # greetd runs it as its initial session, and an initial session runs
-            # once, so restarting the service afterwards brings the greeter back
-            # rather than the desktop. Every check that needs a live Settings
-            # session therefore belongs before this one.
+            # logged in on tty1. The installer-to-Pila handoff is one greetd
+            # initial session. Restarting greetd returns to the greeter, so all
+            # checks that require the desktop session must run before this.
             splash_report = splash_smoke(child, state, out)
             if args.mode == "uefi":
                 layout = ["size=512M,type=U", "size=1G,type=L", "size=8G,type=L", "size=64M,type=L"]
@@ -633,7 +710,7 @@ def main():
             child.close()
             installed_start = time.monotonic()
             child = start(args, state, log, installed=True)
-            with trace(state, out, "installed"):
+            with trace(state, out, "installed", require_animation=True):
                 login(child, "alice", "uflinux-test-password")
                 guest(child, 'case "$(uname -r)" in *-uflinux-x86_64) ;; *) exit 1 ;; esac', admin=False)
                 # No key was sent on the way in, so this shell being on the default
@@ -645,6 +722,7 @@ def main():
                 guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e "
                       + shlex.join(DESKTOP_PACKAGES) + " linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k",
                       admin=False)
+                guest(child, "! apk info -e uflinux-install", admin=False)
                 # Authenticate doas normally before invoking the root-only test harness.
                 guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES', admin=False)
                 child.sendline("doas true")
@@ -744,9 +822,11 @@ def main():
             grub_mode_smoke(args, state, log, installed=True, key="d",
                             expected="grep -qw debug_init /proc/cmdline; rc-service greetd status")
             if args.mode == "uefi":
+                guided_install_smoke(args, state, log, "xfs", "cage")
                 guided_install_smoke(args, state, log, "xfs", "prepared")
                 guided_install_smoke(args, state, log, "f2fs", "erase")
                 text_install_reboot_smoke(args, state, log)
+                oem_install_smoke(args, state, log)
             else:
                 guided_install_smoke(args, state, log, "xfs", "erase")
             if sha(snapshot)!=iso_digest:
@@ -757,11 +837,13 @@ def main():
             "boot_seconds": round(boot_seconds, 2), "iso_bytes": iso_bytes,
             "installed_root_used_mib": installed_root_mib,
             "iso_sha256": iso_digest,
-            "live_memory_mib": memory_mib(),
+            "live_memory_mib": memory_mib(), "live_session": live_report,
             "installed_memory_mib": memory_mib(installed=True),
             "musl": musl,
             "iso_boot": True, "grub_usb_tty": True, "grub_installed_debug": True, "gui_install_reboot": True, "xfs_install_reboot": True, "unrelated_partition_preserved": True,
             "text_installer_reboot": args.mode == "uefi",
+            "oem_first_boot": args.mode == "uefi",
+            "cage_install_reboot": args.mode == "uefi",
             "boot_menu_hidden_on_install": True, "boot_menu_restored_by_cli": True,
             "bootsplash": splash_report,
             "settings_512m": settings_metrics, "network_clock": network_clock, "power": power_report,

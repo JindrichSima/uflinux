@@ -215,6 +215,12 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
                 tz.replace(s.datetime.timezone.clone());
                 update(&s.datetime.timezone);
             }
+            highlight_icon(
+                &row,
+                s.datetime.time_sync_enabled
+                    && s.datetime.sntp_running
+                    && s.datetime.synchronized == Some(true),
+            );
             row.set_subtitle(if !s.datetime.time_sync_enabled {
                 "Automatic time is off"
             } else if !s.datetime.sntp_running {

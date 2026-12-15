@@ -1,0 +1,12 @@
+#!/bin/sh
+# A normal launch may initialize the queue once. Opening specific media wins.
+pending="$HOME/.uflinux-amberol-first"
+if [ -f "$pending" ] && rm "$pending"; then
+    if [ "$#" -eq 0 ] && [ ! -e "${XDG_CACHE_HOME:-$HOME/.cache}/amberol/playlists/current.pls" ]; then
+        music=$(xdg-user-dir MUSIC) || music=
+        if [ -n "$music" ] && [ "$music" != "$HOME" ] && [ -d "$music" ]; then
+            set -- "$music"
+        fi
+    fi
+fi
+exec /usr/bin/amberol "$@"

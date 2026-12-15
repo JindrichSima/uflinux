@@ -72,6 +72,8 @@ pub(super) fn bind_detail(
     for child in [&batteries, &activity, &controls, &audio, &options] {
         body.append(child);
     }
+    let updates = RefCell::new(ControlUpdates::new());
+    let return_focus = RefCell::new(None);
     let previous = RefCell::new(None::<BluetoothDevice>);
     let endpoints = RefCell::new(Vec::new());
     audio.set_visible(false);
@@ -105,10 +107,9 @@ pub(super) fn bind_detail(
             connect.set_label(&tr(action));
             refresh.set_visible(d.connected && !d.module.is_empty());
             refresh.set_sensitive(!d.busy);
-            status.set_visible(d.module_error || d.busy);
-            status.set_text(&tr(if d.busy {
-                flyout::mark("Updating controls…")
-            } else if d.module_error_reason.is_empty() {
+            controls.update_state(&[gtk::accessible::State::Busy(d.busy)]);
+            status.set_visible(d.module_error);
+            status.set_text(&tr(if d.module_error_reason.is_empty() {
                 flyout::mark("Device controls unavailable")
             } else {
                 &d.module_error_reason
@@ -139,20 +140,43 @@ pub(super) fn bind_detail(
                     activity.append(&readings(&path, !quick));
                 }
             }
-            if last.as_ref().is_none_or(|old| {
-                (old.busy && !d.busy)
-                    || old.controls != d.controls
-                    || old.alerts != d.alerts
-                    || old.preferences.quick != d.preferences.quick
-                    || old.paired != d.paired
-                    || old.connected != d.connected
-            }) {
+            if let Some(old) = last.as_ref().filter(|old| same_controls(old, d)) {
+                let updates = updates.borrow();
+                for (prev, control) in old.controls.iter().zip(&d.controls) {
+                    if (prev.value != control.value
+                        || (old.busy && !d.busy)
+                        || old.module_error != d.module_error)
+                        && let Some(update) = updates.get(&control.id)
+                    {
+                        update(&control.value);
+                    }
+                }
+            } else {
                 clear(&controls);
-                let card = module_controls(&app, d, quick);
+                let mut updates = updates.borrow_mut();
+                updates.clear();
+                let card = module_controls(&app, d, quick, &mut updates);
                 controls.set_visible(d.connected && card.first_child().is_some());
                 controls.append(&card);
             }
-            controls.set_sensitive(!d.busy);
+            // GTK may move keyboard focus when a write disables the group.
+            // Restore it only if the user hasn't moved to a different control.
+            let focus = || controls.root().and_then(|root| root.focus());
+            if d.busy && controls.is_sensitive() {
+                let previous = focus().filter(|w| w.is_ancestor(&controls));
+                controls.set_sensitive(false);
+                return_focus
+                    .replace(previous.map(|w| (w.downgrade(), focus().map(|w| w.downgrade()))));
+            } else if !d.busy && !controls.is_sensitive() {
+                controls.set_sensitive(true);
+                if let Some((previous, fallback)) = return_focus.take()
+                    && focus() == fallback.and_then(|w| w.upgrade())
+                    && let Some(w) = previous.upgrade()
+                    && w.is_mapped()
+                {
+                    w.grab_focus();
+                }
+            }
             if last.as_ref().is_none_or(|old| {
                 old.object_push != d.object_push
                     || old.rssi != d.rssi
@@ -179,7 +203,7 @@ pub(super) fn bind_detail(
                     item.name.clone(),
                     input,
                     !quick && item.muted,
-                    item.name == *default,
+                    !quick && item.name == *default,
                 ));
             }
         }
@@ -250,18 +274,40 @@ pub(super) fn bind_detail(
                     line.append(&mute);
                     flyout::percent(&slider);
                     line.append(&slider);
-                    if !active {
-                        let source = flyout::line();
-                        source.add_css_class("quick-row");
-                        let label = flyout::label(&if input { tr("Input") } else { tr("Output") });
-                        label.add_css_class("heading");
-                        source.append(&label);
-                        source.append(&button(&app, "Set Default", move || Action::SetDefault {
-                            input,
-                            device: device.clone(),
-                        }));
-                        group.append(&source);
-                    }
+                    let source = flyout::line();
+                    source.add_css_class("quick-row");
+                    let label = flyout::label(&if input { tr("Input") } else { tr("Output") });
+                    label.add_css_class("heading");
+                    source.append(&label);
+                    let status = gtk::Stack::new();
+                    let key = device.clone();
+                    let set = button(&app, "Set Default", move || Action::SetDefault {
+                        input,
+                        device: key.clone(),
+                    });
+                    status.add_named(&set, Some("set"));
+                    let check = gtk::Image::from_icon_name("object-select-symbolic");
+                    check.add_css_class("accent");
+                    check.set_halign(gtk::Align::End);
+                    flyout::named(&check, &tr("(selected)"));
+                    status.add_named(&check, Some("default"));
+                    let target = status.downgrade();
+                    app.bind_for(surface, &status, move |s| {
+                        if let Some(status) = target.upgrade() {
+                            let default = if input {
+                                &s.audio.default_input
+                            } else {
+                                &s.audio.default_output
+                            };
+                            status.set_visible_child_name(if default == &device {
+                                "default"
+                            } else {
+                                "set"
+                            });
+                        }
+                    });
+                    source.append(&status);
+                    group.append(&source);
                     group.append(&line);
                     audio.append(&group);
                     continue;

@@ -1,7 +1,7 @@
 use super::*;
 use std::collections::{BTreeMap, BTreeSet};
 
-pub const NETWORK_NOTE: &str = mark(
+pub const NETWORK_NOTE: &str = install_msg(
     "UFlinux installs from this media. Software suites and NVIDIA drivers require internet access.",
 );
 pub const OFFLINE: &str =
@@ -83,8 +83,24 @@ pub struct Software {
 
 // The Python installer owns the package names and the hardware policy. A failed
 // probe must never prevent an offline installation.
+fn software_helper() -> Command {
+    Command::new(if setup_process() {
+        "/usr/libexec/uflinux-oobe-apply"
+    } else {
+        "/usr/sbin/uflinux-install"
+    })
+}
+
+pub fn stage_title(stage: usize) -> &'static str {
+    if setup_process() && stage == 5 {
+        setup_msg("Finishing setup")
+    } else {
+        STAGES[stage]
+    }
+}
+
 pub fn software_status() -> Software {
-    Command::new("/usr/sbin/uflinux-install")
+    software_helper()
         .arg("--software-status")
         .output()
         .ok()
@@ -95,7 +111,7 @@ pub fn software_status() -> Software {
 
 pub type Sizes = BTreeMap<String, [u64; 2]>;
 pub fn suite_sizes() -> Sizes {
-    Command::new("/usr/sbin/uflinux-install")
+    software_helper()
         .arg("--suite-sizes")
         .output()
         .ok()
@@ -136,12 +152,12 @@ impl Wizard {
 }
 
 pub const STAGES: [&str; 6] = [
-    mark("Preparing storage"),
-    mark("Installing base system"),
-    mark("Installing NVIDIA drivers"),
+    install_msg("Preparing storage"),
+    install_msg("Installing base system"),
+    install_msg("Installing NVIDIA drivers"),
     mark("Installing software suites"),
     mark("Configuring the system"),
-    mark("Finishing installation"),
+    install_msg("Finishing installation"),
 ];
 pub fn software_name(id: &str, language: Language) -> String {
     SUITES

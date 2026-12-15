@@ -66,7 +66,7 @@ close_window() {
     wait_app
 }
 case "$name" in
-    uflinux-settings|uflinux-desktop|uflinux-installer|uflinux-screencapture)
+    uflinux-settings|uflinux-desktop|uflinux-screencapture)
         # shellcheck disable=SC1091
         . /usr/libexec/pila-headless.sh
         pila_headless_start "" "$scratch/pila.log"
@@ -90,14 +90,6 @@ case "$name" in
         "$binary" --hide
         "$binary" --quit
         wait_app
-        ;;
-    uflinux-installer)
-        run
-        wait_for has_name org.uflinux.Installer
-        # Exercise the first wizard pages without requiring a storage backend.
-        sleep 1
-        wtype -k Tab -k Tab -k space
-        close_window
         ;;
     uflinux-screencapture)
         run

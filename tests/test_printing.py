@@ -123,14 +123,14 @@ class PackagingTests(unittest.TestCase):
 
     def test_the_installer_starts_no_printing_service(self):
         # The runlevel table is the "disabled by default" guarantee.
-        installer = read(UFLINUX / 'uflinux-install')
+        installer = read(ROOT / 'aports/uflinux-install/uflinux-install')
         table = installer.split('[("devfs", "sysinit")')[1].split(']:')[0]
         for service in ('cupsd', 'avahi-daemon', 'cups-browsed'):
             with self.subTest(service=service):
                 self.assertNotIn(service, table)
 
     def test_the_installer_grants_device_groups_conditionally(self):
-        installer = read(UFLINUX / 'uflinux-install')
+        installer = read(ROOT / 'aports/uflinux-install/uflinux-install')
         self.assertIn('for group in ("lp", "scanner"):', installer)
         # A missing group must not fail the install, so the probe cannot use the
         # checking helper.

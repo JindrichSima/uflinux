@@ -207,6 +207,33 @@ def press_key(request, key):
         time.sleep(0.05)
 
 
+def live_choices(frame):
+    """Find the paired Try and Install cards, ignoring the blue sidebar row."""
+    magic, dimensions, maximum, pixels = frame.split(b"\n", 3)
+    width, height = map(int, dimensions.split())
+    if magic != b"P6" or maximum != b"255" or len(pixels) != width * height * 3:
+        raise RuntimeError("Unexpected installer screenshot format")
+    # The sidebar occupies the left side. Count the blue fill on the right,
+    # leaving room for the card icon and label in the middle.
+    rows = []
+    for y in range(height // 4, height * 9 // 10, 3):
+        xs = []
+        for x in range(width // 2, width, 3):
+            offset = (y * width + x) * 3
+            r, g, b = pixels[offset:offset + 3]
+            if r < 110 and g > 80 and b > 150 and b > g + 30:
+                xs.append(x)
+        if len(xs) >= 48:
+            rows.append((y, xs[0], xs[-1]))
+    if len(rows) < 20:
+        return None
+    y = rows[len(rows) // 2][0]
+    left = min(row[1] for row in rows)
+    right = max(row[2] for row in rows)
+    return ((left - (right - left) // 2, y, width, height),
+            ((left + right) // 2, y, width, height))
+
+
 def greeter_button(frame):
     """Locate ReGreet's blue Login control in a QEMU PPM frame."""
     magic, dimensions, maximum, pixels = frame.split(b"\n", 3)
@@ -276,3 +303,71 @@ def check_boot_errors(console):
             errors.append(line[min(positions):].strip())
     if errors:
         raise RuntimeError("Guest boot failed before validation: " + "\n".join(errors))
+
+
+def wait_for_screen(child, screen, *needles, timeout=None):
+    """Read the console until the screen holds every word asked for.
+
+    A program that repaints cells is only understood together with the screen it
+    left behind, so a test's words are looked for in the grid, not in the bytes
+    the program happened to write."""
+    import pexpect
+    deadline = time.monotonic() + (child.timeout if timeout is None else timeout)
+    while not screen.shows(*needles):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError("The console screen never showed "
+                               + " and ".join(repr(needle) for needle in needles)
+                               + ". It said:\n" + screen.text())
+        if child.expect([pexpect.TIMEOUT, pexpect.EOF], timeout=min(2.0, remaining)) == 1:
+            raise pexpect.EOF(None)
+        screen.feed(child.before or "")
+
+
+NEXT_KEY = "\x0e"  # Ctrl-N, the wizard's own Next control
+
+
+def press_for_screen(child, screen, key, marker, waits):
+    """Press one control until the screen shows what it is meant to produce.
+
+    The wizard repaints cells rather than whole screens, so the waits judge the
+    grid, and the last run showed why: it counted five arrow keys to reach the
+    last control of a page, four arrived, and the Enter that followed pressed Back
+    instead, leaving the job an hour on a page it had been told to leave. Asking
+    for the page instead of for a number of keys also keeps this independent of how
+    many controls a page happens to carry. A key that changes nothing is pressed
+    again, which is what a person does when nothing appears to happen, and the
+    screen the wizard left behind is what the failure reports.
+    """
+    stalled = None
+    for wait in waits:
+        child.send(key)
+        try:
+            wait_for_screen(child, screen, marker, timeout=wait)
+            return
+        except RuntimeError as stuck:
+            stalled = stuck
+    raise RuntimeError(f"The installer showed no {marker!r} for {key!r}") from stalled
+
+
+def wizard_next(child, screen, marker):
+    """Move the wizard on, and name the page that proves it happened.
+
+    Ctrl-N is Next wherever the focus is, so nothing here depends on a page's
+    layout, and being one byte, it cannot arrive as half an escape sequence."""
+    press_for_screen(child, screen, NEXT_KEY, marker, (120, 600, 600))
+
+
+def complete_first_boot(child):
+    """Create the owner through the serial setup console and enter their shell."""
+    screen = ConsoleScreen()
+    wait_for_screen(child, screen, "Welcome to UFlinux", "Continue")
+    for marker in ("Keyboard layout", "Find a city or time zone", "Scan for networks", "Your name"):
+        wizard_next(child, screen, marker)
+    for value in ("Alice", "alice", "uflinux-oem", "uflinux-test-password", "uflinux-test-password"):
+        child.send("\r\x15" + value + "\t")
+    wizard_next(child, screen, "Selected suites")
+    wizard_next(child, screen, "Finish setup")
+    press_for_screen(child, screen, NEXT_KEY, "Setup complete", (10, 30, 120))
+    child.send("\r")
+    child.expect(SHELL_PROMPT)

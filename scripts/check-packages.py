@@ -20,6 +20,8 @@ from builder import browser_packages, device_packages, firmware_packages, kernel
 root = Path(__file__).resolve().parents[1]
 lock = json.loads((root / "config/sources.lock.json").read_text())
 text = (root / "aports/uflinux/APKBUILD").read_text()
+text += (root / "aports/uflinux-install/APKBUILD").read_text()
+text += (root / "aports/uflinux-oobe/APKBUILD").read_text()
 required = set()
 for block in re.findall(r'\bdepends="([^"]*)"', text):
     for item in shlex.split(block):
@@ -36,7 +38,7 @@ required.update({"tlp", "tlp-openrc", "tlp-udev"})
 required.update({"py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils", "wlr-randr"})
 required.update({"autoconf", "automake", "dbus-dev", "glib-dev", "libmnl-dev", "libnftnl-dev", "libtool", "readline-dev", "linux-headers"})
 # The profiling toolchain and the display stack the Settings, ConnMan and GPU Screen
-# Recorder recipes ask for. Only aports/uflinux/APKBUILD is scanned above, so the names
+# Recorder recipes ask for. The recipes scanned above exclude those packages, so the names
 # those recipes depend on are listed here instead; Remote Desktop's own build
 # requirements left with the package, and what remains is what the recipes still in
 # this repository actually install.

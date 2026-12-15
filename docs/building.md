@@ -76,11 +76,11 @@ After each compile the Cargo and compiler caches are made world-readable: abuild
 leaves them owned by uid 1000 with mode 640, and the host user that archives or
 restores a cache directory cannot read those files otherwise.
 
-GitHub compiles eight independent origins per architecture: `connman`,
+GitHub compiles ten independent origins per architecture. These include `connman`,
 `gpu-screen-recorder`, `musl`, `pila`, `simp1e-cursors`, `uflinux`,
-`uflinux-regreet` and `uflinux-settings`, plus
+`uflinux-install`, `uflinux-oobe`, `uflinux-regreet` and `uflinux-settings`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
-architecture alone. PR/main builds schedule nine compile jobs (x86_64 only).
+architecture alone. PR/main builds schedule eleven compile jobs (x86_64 only).
 A release tag or a full-matrix manual run schedules one job per architecture and
 origin, with at most eight compile jobs running together.
 Each origin has its own VM, development signing key, timeout and cache. Heavy Rust
@@ -98,7 +98,7 @@ sudo --preserve-env=APK_REPOSITORY_URL python3 scripts/reproducibility.py \
   --arch x86_64 --version 0.1.0 --package uflinux-settings
 ```
 
-Repeat independently for the other origins. There are nine in total on x86_64 and eight elsewhere.
+Repeat independently for the other origins. There are eleven in total on x86_64 and ten elsewhere.
 `--package` automatically uses
 `.state/ORIGIN` and `.cache/build/ORIGIN`, writing below
 `out/package-shards/ARCH/ORIGIN`. Explicit work/cache directory overrides must
@@ -181,14 +181,10 @@ compiling, and skips the compiler cache, the musl profiling tools, the compile a
 the clean-rebuild steps when the fetch produced a complete shard. Every job still
 uploads a shard, so image assembly is unaffected.
 
-Forty-four custom APKs are built on the non-x86_64 architectures, and forty-nine
-on x86_64: patched ConnMan (runtime/OpenRC/dev/docs/debug, seven),
-Pila (compositor, debug symbols and documentation), musl (five),
-ReGreet (one), the simp1e cursor theme (two: the
-Simp1e scheme and the Adwaita-dark variant), patched gpu-screen-recorder (runtime/dev/docs/debug, four), the Settings
-origin (eleven: GUI, desktop shell, capture tool, graphical installer, text installer,
-installer backend, daemon/CLI, system helper, OpenRC, documentation and debug symbols)
-and the distribution packages (eleven).
+The build produces 43 custom APKs per architecture and 48 on x86_64.
+These include ConnMan (7), Pila (3), musl (5), ReGreet (1), the Simp1e
+cursors (2), gpu-screen-recorder (4), Settings (8), the distribution packages
+(11), `uflinux-install` (1) and `uflinux-oobe` (1).
 The x86_64 extra is the NVIDIA driver origin (five: meta, libraries, utilities,
 firmware and OpenCL), which is published but not on the ISO, so it reaches an
 installed system through the Settings app rather than the image.
@@ -299,14 +295,13 @@ help reproducibility; byte-for-byte reproducibility is not claimed until two
 clean builds with identical resolved packages have been compared.
 
 The ordinary Rust package builds use `opt-level=s`, eight codegen units, abort-on-panic, and
-dynamically linked Alpine libraries. The Settings origin additionally forces fat LTO in
-its APKBUILD, overriding the workspace's `lto = "thin"`; ReGreet only sets the
-optimization level. Release builds use
+dynamically linked Alpine libraries. Settings, the installer and first-boot setup enable fat LTO in
+their APKBUILDs. ReGreet only sets the optimization level. Release builds use
 Cargo's default Rust debug-info level; Alpine still splits any available debug
 symbols into the debug APKs. There is no `target-cpu=native` or host instruction-set tuning.
 
 For pushed release tags on native x86_64 and aarch64, the Settings origin builds
-all seven executables with `opt-level=3`, fat LTO, PGO and BOLT. It trains the
+the five trained executables with `opt-level=3`, fat LTO, PGO and BOLT. It trains the
 instrumented binaries on private D-Bus and headless Pila and uses the same
 workloads to check the final executables. To run that package shard locally on
 the matching architecture, add `--settings-pgo` to the package-stage command.
@@ -323,8 +318,17 @@ native shard. The images still install `uflinux-rds` by default; the `apps` sect
 
 Settings, the desktop shell and the screencapture tool share `settings/Cargo.lock`. Their UIs link GTK4;
 the session service and privileged helper do not. `cargo auditable` records dependency data.
-The nine Settings APKs split GUI, desktop shell, screencapture tool, installer UI,
-daemon/CLI, system helper, OpenRC, documentation and debug symbols.
+The eight Settings APKs cover the GUI, desktop shell, screencapture tool,
+daemon compatibility package, system helper, OpenRC, documentation and debug symbols.
+
+Use `--stage packages --package uflinux-install` to build just the installer.
+Its APKBUILD uses the same workspace archive as Settings and first-boot setup.
+The installer builds its graphical, terminal and backend binaries with
+`opt-level=s` and fat LTO on every architecture, including release builds.
+The recipe also packages the Python CLI, icons, desktop entry and both gettext
+domains. Run `python3 scripts/update-checksums.py` after changing the CLI or its
+catalogs. The builder adds the workspace checksum when staging the recipe.
+
 The Start menu is not a separate crate in the workspace: its sources
 live in `settings/start-menu/src` and are compiled into `uflinux-desktop` with `#[path]`
 module declarations, so the taskbar, its panels and the Start menu are one process.

@@ -1,0 +1,306 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Usage:"
+msgstr "استفاده:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: مرحله ناموفق هیچ اثری باقی نگذاشت"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: مرحله ناموفق پس از موارد زیر متوقف شد:"
+
+msgid "Unsupported root filesystem"
+msgstr "سیستم فایل ریشه پشتیبانی‌نشده"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"هسته در حال اجرا نمی‌تواند {requested} را مانت کند؛ این دستگاه به عنوان "
+"{supported} نصب می‌شود"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"هسته در حال اجرا نمی‌تواند {requested} را مانت کند و هیچ سیستم فایل ریشه‌ای "
+"که این نصب‌کننده می‌نویسد در دسترس نیست"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"هسته در حال اجرا هیچ‌کدام از این سیستم‌های فایل را پشتیبانی نمی‌کند: "
+"{filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: هدف هیچ var/log/apk.log ندارد"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log خطا یا هشدار ندارد"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: آخرین رکوردهای لاگ apk:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} باید یک نقطه مانت صریح باشد"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "دقیقاً یک مانت در {path} انتظار می‌رفت"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} باید به عنوان {filesystem} مانت شود"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} باید قابل نوشتن باشد و دارای سیستم فایل UUID باشد"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} باید توسط یک دستگاه بلوکی پشتیبانی شود"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr "BIOS روی GPT به یک پارتیشن بوت اختصاصی BIOS با حداقل 1 MiB نیاز دارد"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS روی MBR به حداقل 1 MiB قبل از اولین پارتیشن نیاز دارد"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr "/boot باید یک پارتیشن سیستم EFI مستقیماً متصل با نوع پارتیشن EFI باشد"
+
+msgid "Run this installer with doas from the live session"
+msgstr "این نصب‌کننده را با doas از جلسه زنده اجرا کنید"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "یک نام کاربری عادی به جز root، live یا greetd انتخاب کنید"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "نام میزبان نامعتبر"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr ""
+"از استفاده از یک دایرکتوری سیستم زنده به عنوان ریشه نصب خودداری می‌شود"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot باید یک سیستم فایل جداگانه باشد"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"سامانهٔ پروندهٔ ریشهٔ مقصد باید خالی باشد، به‌جز شاخه‌های boot و lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "معماری پشتیبانی‌نشده: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "حالت BIOS فقط برای x86_64 در دسترس است"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI برای {arch} پشتیبانی نمی‌شود"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "پارتیشن سیستم EFI باید FAT32 باشد"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk برای نصب‌های BIOS و PowerPC الزامی است"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"ISO {arch} را از طریق UEFI بوت کنید؛ نصب U-Boot خاص برد خارج از محدوده این "
+"نصب‌کننده است"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk باید یک دستگاه بلوکی کامل را شناسایی کند"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk باید یک دیسک کامل را شناسایی کند، نه یک پارتیشن"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"از نوشتن بوت‌لودر روی دیسکی که شامل رسانه زنده مانت‌شده است خودداری می‌شود"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "سیستم فایل بوت روی --boot-disk نیست"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC به یک پارتیشن بوت موجود PReP نیاز دارد"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "امکان بازرسی جدول پارتیشن دیسک بوت BIOS وجود ندارد"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot باید FAT32 باشد"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "سخت‌افزار NVIDIA از زمان بازبینی تغییر کرده است"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "متغیرهای UEFI در دسترس نیستند؛ نصب‌کننده را در حالت UEFI بوت کنید"
+
+msgid "Unsupported software suite"
+msgstr "بسته نرم‌افزاری پشتیبانی‌نشده"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "مخزن رسانه نصب امضاشده در دسترس نیست"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "مخزن هسته از رسانه نصب گم شده است"
+
+msgid "Preparing storage"
+msgstr "آماده‌سازی حافظه"
+
+msgid "Installing base system"
+msgstr "نصب سیستم پایه"
+
+msgid "Installing NVIDIA drivers"
+msgstr "نصب درایورهای NVIDIA"
+
+msgid "Installing software suites"
+msgstr "نصب بسته‌های نرم‌افزاری"
+
+msgid "Configuring the system"
+msgstr "پیکربندی سیستم"
+
+msgid "Finishing installation"
+msgstr "پایان نصب"
+
+msgid "Could not install optional software"
+msgstr "نمی‌توان نرم‌افزارهای اختیاری را نصب کرد"
+
+msgid "Retry? [y/N] "
+msgstr "تلاش مجدد؟ [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "هسته NVIDIA گم شده است"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "NVIDIA initramfs گم شده است"
+
+msgid "Unexpected boot menu layout"
+msgstr "چیدمان غیرمنتظره منوی بوت"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "آلودگی حساب زنده (Live) شناسایی شد؛ این نصب را بوت نکنید"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "ماژول‌های هسته نصب‌شده گم شده‌اند؛ نمی‌توان initramfs را ساخت"
+
+msgid "Skipped software"
+msgstr "نرم‌افزارهای ردشده"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "پشتیبان نصب‌کننده به نشست زنده (Live) UFLinux نیاز دارد"
+
+msgid "Invalid installer target"
+msgstr "هدف نصب‌کننده نامعتبر است"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr "نصب در پارتیشن‌های پیش‌فرمت‌شده و مانت‌شده بدون فرمت کردن آن‌ها."
+
+msgid "Options"
+msgstr "گزینه‌ها"
+
+msgid "Show this help message and exit."
+msgstr "نمایش این پیام راهنما و خروج."
+
+msgid "Mount point of the installation root."
+msgstr "نقطه مانت ریشه نصب."
+
+msgid "User name for the new account."
+msgstr "نام کاربری برای حساب جدید."
+
+msgid "Host name for the installed system."
+msgstr "نام میزبان برای سیستم نصب‌شده."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "کل دیسک مورد استفاده برای بوت‌لودر."
+
+msgid "Select the boot mode."
+msgstr "انتخاب حالت بوت."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"سیستم فایل ریشه؛ همانی که هسته این دستگاه می‌تواند آن را مانت کند، ترجیحاً "
+"XFS، اگر داده نشود"
+
+msgid "Print the installation plan and exit."
+msgstr "چاپ برنامه نصب و خروج."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "دانلود یک بسته نرم‌افزاری پس از نصب از رسانه. قابل تکرار است."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "آفلاین. درایور NVIDIA را بعداً در تنظیمات نصب کنید."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"فایل‌های موجود در سیستم فایل بوت هدف ممکن است جایگزین شوند.\n"
+"برای نصب {confirmation} را تایپ کنید: "
+
+msgid "Installation cancelled"
+msgstr "نصب لغو شد"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "گذرواژه برای {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "حداقل هشت کاراکتر استفاده کنید، بدون دابل‌کون یا خط جدید"
+
+msgid "Repeat password: "
+msgstr "تکرار گذرواژه: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "گذرواژه‌ها مطابق نیستند"
+
+msgid "Another UFLinux installation is already running"
+msgstr "یک نصب UFLinux دیگر در حال اجراست"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"نصب کامل شد. قبل از راه‌اندازی مجدد، سیستم فایل‌های هدف را دمونت کنید."
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "نصب OEM تنظیمات شخصی را به اولین بوت موکول می‌کند"
+
+msgid "Setup is not pending"
+msgstr "پیکربندی در انتظار نیست"
+
+msgid "Resume setup with the original user name"
+msgstr "ادامه پیکربندی با نام کاربری اصلی"
+
+msgid "Choose a user name that is not already in use"
+msgstr "نام کاربری‌ای را انتخاب کنید که قبلاً استفاده نشده باشد"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "اجازه دهید مالک پیکربندی را در اولین بوت تکمیل کند."

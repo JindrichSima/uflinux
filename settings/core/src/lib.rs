@@ -4,6 +4,7 @@ pub use bluetooth::*;
 pub mod boot;
 pub mod bus;
 pub mod clock;
+pub mod connman;
 pub mod files;
 pub mod image;
 pub mod layout;

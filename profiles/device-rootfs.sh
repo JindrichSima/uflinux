@@ -66,7 +66,7 @@ write_mkinitfs_conf
 apk add --no-progress $UFLINUX_PACKAGES
 # shellcheck source=aports/uflinux/uflinux-boot-menu
 . /usr/libexec/uflinux-boot-menu
-/usr/libexec/uflinux-image-user
+
 if [ "$boot" = efi ] || [ "$boot" = pc ]; then
 	sed -i 's/^boot_menu=.*/boot_menu=hidden/' /etc/uflinux/boot.conf
 fi
@@ -184,6 +184,8 @@ $serial::respawn:/sbin/getty -L 115200 $serial vt100
 ::ctrlaltdel:/sbin/reboot
 ::shutdown:/sbin/openrc shutdown
 EOF
+
+/usr/libexec/uflinux-oobe-prepare
 
 # OpenRC does not enable services on install, so the boot order is written
 # out here. It matches the ISO profile minus the live-session plumbing

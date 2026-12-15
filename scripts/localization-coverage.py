@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DOMAINS = {
     "docs/po": "uflinux-docs",
     "store/po": "uflinux-software",
-    "uflinux/aports/uflinux": "uflinux-install",
+    "uflinux/aports/uflinux-install": "uflinux-install",
+    "uflinux/settings/po/oobe": "uflinux-oobe",
     "uflinux/settings/po/installer": "uflinux-installer",
     "uflinux/settings/po/portal": "uflinux-portal",
     "uflinux/settings/po/screencapture": "uflinux-screencapture",
@@ -59,7 +60,7 @@ def template_messages(path):
 def inherited_from(code):
     # Mirrors Language::catalog_codes in settings/locale. A script variant must
     # never take translations from a catalog for a different script.
-    if code in {"az_IR", "be@latin", "en@shaw", "kk@latin", "sr@latin", "uz@cyrillic", "zh_CN", "zh_TW"}:
+    if code in {"be@latin", "sr@latin", "uz@cyrillic", "zh_CN", "zh_TW"}:
         return None
     if code == "zh_HK":
         return "zh_TW"

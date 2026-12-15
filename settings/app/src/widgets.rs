@@ -12,6 +12,9 @@
 // binary compiles differ: an item only the other side's pages call is still part
 // of the contract.
 #![allow(dead_code)]
+#[path = "../../shared/icons.rs"]
+mod icons;
+pub use icons::{device_icon, highlight_icon};
 use crate::app::{App, Surface};
 pub use crate::append::Append;
 use adw::prelude::*;
@@ -328,16 +331,23 @@ pub fn toggle<W: Append + ?Sized>(
         "Mute output" => "audio-volume-muted-symbolic",
         "Mute microphone" => "microphone-sensitivity-muted-symbolic",
         "Wi-Fi" => "network-wireless-symbolic",
-        "Bluetooth" => "bluetooth-active-symbolic",
         _ => "",
     };
     if !symbol.is_empty() {
-        switch.add_prefix(&icon(symbol, 18));
+        let icon = device_icon(symbol, false);
+        if matches!(name, "Mute output" | "Mute microphone") {
+            icon.add_css_class("mute-icon");
+        }
+        switch.add_prefix(&icon);
     }
     let guard = Rc::new(Cell::new(false));
     let weak = Rc::downgrade(app);
     let flag = guard.clone();
+    let radio = name == "Wi-Fi";
     switch.connect_active_notify(move |switch| {
+        if radio {
+            highlight_icon(switch, switch.is_active());
+        }
         if !flag.get() {
             if let Some(app) = weak.upgrade() {
                 app.execute(action(switch.is_active()), None);
@@ -359,6 +369,7 @@ pub fn slider<W: Append + ?Sized>(
     surface: Surface,
     parent: &W,
     name: &str,
+    symbol: &str,
     get: impl Fn(&Snapshot) -> f64 + 'static,
     action: impl Fn(f64) -> Action + 'static,
 ) {
@@ -367,14 +378,7 @@ pub fn slider<W: Append + ?Sized>(
         .use_markup(false)
         .title(tr(name))
         .build();
-    let symbol = match name {
-        "Input volume" => "audio-input-microphone-symbolic",
-        "Output volume" | "Volume" => "audio-volume-high-symbolic",
-        "Balance (left → right)" => "audio-speakers-symbolic",
-        _ if name.ends_with("(DDC/CI)") => "display-brightness-symbolic",
-        _ => "audio-x-generic-symbolic",
-    };
-    row.add_prefix(&icon(symbol, 18));
+    row.add_prefix(&device_icon(symbol, false));
     row.add_suffix(&scale);
     parent.append_row(&row);
 }
@@ -531,7 +535,7 @@ pub fn error_banner() -> (Banner, gtk::Widget) {
 /// the widget the stack page holds. A clamp keeps a group's lines to a readable
 /// width on a wide window, which a plain box lets run to the horizon.
 pub fn page_body() -> (gtk::Box, gtk::Widget) {
-    let content = gtk::Box::new(gtk::Orientation::Vertical, 24);
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 16);
     content.set_widget_name("page-content");
     content.set_margin_start(20);
     content.set_margin_end(20);
@@ -814,9 +818,7 @@ pub fn info(name: &str, subtitle: &str, symbol: &str) -> adw::ActionRow {
         .subtitle(tr(subtitle))
         .build();
     if !symbol.is_empty() {
-        let image = icon(symbol, 22);
-        image.add_css_class("accent");
-        row.add_prefix(&image);
+        row.add_prefix(&device_icon(symbol, false));
     }
     row
 }
@@ -866,22 +868,38 @@ pub fn subpage(
     row
 }
 
-pub fn summary(parent: &gtk::Box, symbol: &str, title: &str) -> gtk::Label {
-    let area = gtk::Box::new(gtk::Orientation::Vertical, 8);
-    area.set_margin_top(12);
-    let image = icon(symbol, 38);
-    image.set_halign(gtk::Align::Center);
-    image.add_css_class("status-icon");
+pub fn summary(
+    app: &Rc<App>,
+    parent: &gtk::Box,
+    title: &str,
+    symbol: &str,
+    active: fn(&Snapshot) -> bool,
+) -> (gtk::Box, gtk::Label) {
+    let area = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    area.set_widget_name(title);
+    let image = device_icon(symbol, false);
+    image.set_pixel_size(22);
+    let target = image.downgrade();
+    app.bind_for(Surface::Full, &image, move |s| {
+        if let Some(icon) = target.upgrade() {
+            highlight_icon(&icon, active(s));
+        }
+    });
     area.append(&image);
-    let heading = gtk::Label::new(Some(&tr(title)));
-    heading.add_css_class("title-2");
-    heading.set_wrap(true);
-    area.append(&heading);
+    let labels = gtk::Box::new(gtk::Orientation::Vertical, 2);
+    labels.set_hexpand(true);
+    let heading = gtk::Label::builder()
+        .label(tr(title))
+        .css_classes(["summary-title"])
+        .xalign(0.)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .accessible_role(gtk::AccessibleRole::Heading)
+        .build();
+    labels.append(&heading);
     let text = description("");
-    text.set_justify(gtk::Justification::Center);
-    text.set_xalign(0.5);
-    text.set_max_width_chars(52);
-    area.append(&text);
+    labels.append(&text);
+    area.append(&labels);
     parent.append(&area);
-    text
+    (area, text)
 }

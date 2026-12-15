@@ -2,6 +2,7 @@ mod audio;
 pub mod bluetooth;
 mod displays;
 mod flyout;
+pub(crate) use flyout::{panel_height, scroll as quick_scroll};
 mod network;
 mod power;
 // The pages below only ever appear in the full Settings window, so they are
@@ -61,10 +62,7 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box, panel: &str) {
     parent.set_spacing(8);
     match panel {
         "bluetooth" => bluetooth::build(app, parent, Surface::Quick),
-        "sound" => {
-            flyout::header(app, parent, "sound");
-            audio::quick(app, parent);
-        }
+        "sound" => audio::quick(app, parent),
         "power" => power::quick(app, parent),
         _ => {
             network::tabs(app, parent, Surface::Quick, true);

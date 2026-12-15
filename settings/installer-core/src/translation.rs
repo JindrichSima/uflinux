@@ -1,6 +1,27 @@
 use std::{cell::RefCell, fs::File};
 use uflinux_locale::Language;
 
+// The entry point fixes the catalog before starting the UI or any worker.
+static SETUP: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+
+pub fn use_setup_catalog() {
+    SETUP
+        .set(true)
+        .expect("setup must initialize before locale lookup");
+}
+
+pub fn setup_process() -> bool {
+    *SETUP.get_or_init(|| false)
+}
+
+pub fn catalog_domain() -> &'static str {
+    if setup_process() {
+        "uflinux-oobe"
+    } else {
+        "uflinux-installer"
+    }
+}
+
 // Both frontends can change languages while workers are running. Never mutate
 // the process locale here. Retain only the current catalog on the UI thread.
 thread_local! {
@@ -11,14 +32,20 @@ pub fn translate(text: &str, language: Language) -> String {
     CURRENT.with_borrow_mut(|slot| {
         if slot.as_ref().map(|(l, _)| *l) != Some(language) {
             let catalog = language
-                .catalogs("uflinux-installer")
+                .catalogs(catalog_domain())
                 .filter_map(|path| File::open(path).ok())
                 .filter_map(|file| gettext::Catalog::parse(file).ok())
                 .collect();
             *slot = Some((language, catalog));
         }
-        slot.as_ref().unwrap().1.iter().map(|catalog| catalog.gettext(text))
-            .find(|translation| *translation != text).unwrap_or(text).to_owned()
+        slot.as_ref()
+            .unwrap()
+            .1
+            .iter()
+            .map(|catalog| catalog.gettext(text))
+            .find(|translation| *translation != text)
+            .unwrap_or(text)
+            .to_owned()
     })
 }
 

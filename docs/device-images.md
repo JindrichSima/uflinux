@@ -316,27 +316,24 @@ Device images also enable `uflinux-zram`, which sizes compressed swap from the
 memory the board actually has and picks the compressor from its CPU. MMC, USB and removable roots skip disk swap by default. See
 [memory compression](memory-compression.md).
 
-Every device image ships a regular account: **user / user**. Select the UFLinux
-session at the graphical greeter, or use this account on the text/serial console.
-The account belongs to `wheel`, `audio`, `video`, `input`, `netdev` and, when
-available, `render`, `lp` and `scanner`. The last two give the account access to
-USB printers and scanners once printing is enabled in Settings; the `scanner`
-group itself only exists after that switch has been turned on at least once.
-Both `sudo` and `doas` allow administrative commands with
-the account's password. To change it after login:
+### Create your account
 
-```sh
-passwd
-```
+On first boot, [UFlinux Setup](first-boot.md) opens before sign-in. Choose the language,
+regional formats, keyboard and time zone. You can connect to Wi-Fi or Ethernet
+or continue offline. Create your administrator account and choose optional
+software. Select **Finish setup**, then **Get Started** to open your desktop.
+Use your new password for subsequent sign-ins, `sudo` and `doas`.
 
-`greetd` with the UFLinux greeter is enabled by default, so the account can log
-in graphically. Serial gettys are configured per board from the board description
-(`ttyMSM0`, `ttyAMA0` or `ttyS0` at 115200 8n1) in addition to `tty1`/`tty2`.
+Without a display, use the board's serial console (`ttyMSM0`, `ttyAMA0` or
+`ttyS0` at 115200 8n1) or switch to `tty2` for text setup. Press F2 or Ctrl-N
+to advance and F3 to go back. Only one console can proceed beyond Welcome at
+a time. Completing setup here opens your console session once. Later boots use
+the normal login prompt. The live ISO credentials apply only to live media.
 
 The shared desktop package installs `util-linux-login`, whose PAM-enabled
 `/bin/login` replaces the BusyBox login applet. Alpine's PAM `base-session`
 opens an elogind session and provides `XDG_RUNTIME_DIR` for a fresh local TTY
-login. With D-Bus and elogind running, log in as `user`, stop greetd if needed,
+login. With D-Bus and elogind running, log in with your new account, stop greetd if needed,
 and run `uflinux-session` without sudo. Installing the login package while
 already logged in requires logging out and back in; it does not retrofit the
 current shell's session. Do not replace this with a shared runtime directory

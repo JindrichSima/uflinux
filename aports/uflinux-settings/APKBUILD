@@ -1,22 +1,19 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=51
+pkgrel=56
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="GPL-3.0-only"
-# The Settings and installer windows use libadwaita. The shell, services,
-# terminal installer and installer backend do not link libadwaita.
+# Only the Settings window links libadwaita.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita"
 makedepends="icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev pkgconf"
 checkdepends="icu-data-full xkeyboard-config"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
-	$pkgname-system-openrc:system_openrc uflinux-installer-ui:installer_ui
-	uflinux-installer-backend:installer_backend uflinux-installer-tui:installer_tui uflinux-desktop:desktop
-	uflinux-screencapture:screencapture"
+	$pkgname-system-openrc:system_openrc uflinux-desktop:desktop uflinux-screencapture:screencapture"
 options="net"
 # Generated from the repository by scripts/settings-source.py, independently verified.
 source="$pkgname-$pkgver.tar"
@@ -42,8 +39,8 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean --release -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
 	cc $CFLAGS -fPIC -shared -Wl,-soname,libuflinux-format.so.1 $LDFLAGS \
@@ -57,20 +54,16 @@ build() {
 		return
 	fi
 	RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-settings" \
-		cargo auditable build --workspace --release --frozen
+		cargo auditable build --workspace --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --release --frozen
 }
 check() {
-	cargo test --workspace --frozen
+	cargo test --workspace --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --frozen
 }
 package() {
 	# The wallpaper files are a runtime dependency built in another package shard.
 	depends="$depends uflinux-defaults"
 	install -Dm755 libuflinux-format.so.1 "$pkgdir/usr/lib/libuflinux-format.so.1"
 	local target="${CARGO_TARGET_DIR:-target}/release"
-	install -Dm755 "$target/uflinux-installer" "$pkgdir/usr/bin/uflinux-installer"
-	install -Dm755 "$target/uflinux-installer-tui" "$pkgdir/usr/bin/uflinux-installer-tui"
-	install -Dm755 "$target/uflinux-installer-backend" "$pkgdir/usr/libexec/uflinux-installer-backend"
-	install -Dm644 data/org.uflinux.Installer.desktop "$pkgdir/usr/share/applications/org.uflinux.Installer.desktop"
 	install -Dm755 "$target/uflinux-desktop" "$pkgdir/usr/bin/uflinux-desktop"
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
@@ -108,7 +101,7 @@ package() {
 	install -Dm644 data/uflinux-logind-power.conf "$pkgdir/etc/elogind/logind.conf.d/90-uflinux-power.conf"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
-	make -C po DESTDIR="$pkgdir" install
+	make -C po DOMAINS="settings portal screencapture" DESTDIR="$pkgdir" install
 }
 desktop() {
 	pkgdesc="UFlinux panel, session settings, desktop portals and notifications"
@@ -143,27 +136,6 @@ screencapture() {
 	depends="gpu-screen-recorder>=6.1.7-r6"
 	amove usr/bin/uflinux-screencapture usr/share/applications/org.uflinux.ScreenCapture.desktop
 	amove usr/share/locale/*/LC_MESSAGES/uflinux-screencapture.mo
-}
-installer_ui() {
-	pkgdesc="Live UFlinux desktop installer"
-	depends="uflinux-installer-backend=$pkgver-r$pkgrel gtk4.0>=4.24 libadwaita>=1.10"
-	amove usr/bin/uflinux-installer usr/share/applications/org.uflinux.Installer.desktop
-	for icon in "$builddir"/installer/icons/*.svg; do
-		install -Dm644 "$icon" "$subpkgdir/usr/share/uflinux/installer-icons/${icon##*/}"
-	done
-	install -Dm644 "$builddir/NOTICE" "$subpkgdir/usr/share/licenses/$subpkgname/NOTICE"
-	install -Dm644 "$builddir/LICENSE" "$subpkgdir/usr/share/licenses/$subpkgname/LICENSE"
-}
-installer_tui() {
-	pkgdesc="Live UFlinux terminal installer"
-	depends="uflinux-installer-backend=$pkgver-r$pkgrel"
-	amove usr/bin/uflinux-installer-tui
-}
-installer_backend() {
-	pkgdesc="Shared live UFlinux installer backend"
-	depends="uflinux-installer icu-data-full f2fs-tools lsblk wipefs eudev tzdata xkeyboard-config xkeyboard-config-lang"
-	amove usr/libexec/uflinux-installer-backend
-	amove usr/share/locale/*/LC_MESSAGES/uflinux-installer.mo
 }
 daemon() {
 	pkgdesc="Compatibility package for session settings now hosted by UFlinux Desktop"

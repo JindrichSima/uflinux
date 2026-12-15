@@ -1,0 +1,21 @@
+#!/bin/sh
+# Called only by the image builder and OEM installer in the new root.
+set -eu
+[ ! -e /run/uflinux-live ]
+[ -x /usr/bin/uflinux-oobe ]
+[ -x /usr/bin/uflinux-oobe-tui ]
+[ -x /usr/libexec/uflinux-oobe-backend ]
+[ -x /usr/libexec/uflinux-oobe-apply ]
+# Reject stale roots from older image builds, including the shared user/user account.
+if awk -F: '$3 >= 1000 && $3 < 60000 { found=1 } END { exit !found }' /etc/passwd; then
+	echo "OEM setup requires a fresh system without personal accounts" >&2
+	exit 1
+fi
+passwd -l root >/dev/null
+addgroup greetd netdev
+install -d -m755 /var/lib/uflinux/oobe /etc/doas.d
+printf '%s\n' 'permit nopass greetd as root cmd /usr/libexec/uflinux-oobe-backend args --apply' > /etc/doas.d/uflinux-oobe.conf
+chmod 600 /etc/doas.d/uflinux-oobe.conf
+sed -i 's|::respawn:/sbin/getty |::respawn:/usr/libexec/uflinux-oobe-console |' /etc/inittab
+touch /var/lib/uflinux/oobe/pending
+chmod 644 /var/lib/uflinux/oobe/pending

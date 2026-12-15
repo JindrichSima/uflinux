@@ -41,6 +41,20 @@ case "$1" in
 				modprobe -q "$driver" || :
 			done < /etc/uflinux/early-gpu
 		fi
+		# The live ISO has no machine-specific early-gpu list. Resolve
+		# display controllers by PCI alias, loading only matching modules
+		# present in the small early KMS set. Skip unrelated PCI functions.
+		if [ ! -e /run/uflinux-splash/probed ]; then
+			touch /run/uflinux-splash/probed
+			for alias in /sys/bus/pci/devices/*/modalias; do
+				[ -r "$alias" ] || continue
+				IFS= read -r id < "$alias" || continue
+				case "$id" in
+					pci:v00001AF4*bc03*) modprobe -q virtio_pci || :; modprobe -q virtio_gpu || : ;;
+					*bc03*) modprobe -q "$id" 2>/dev/null || : ;;
+				esac
+			done
+		fi
 		/usr/libexec/uflinux-bootsplash start
 		;;
 	handoff)

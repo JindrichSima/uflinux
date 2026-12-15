@@ -1,0 +1,314 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+
+msgid "Usage:"
+msgstr "Korištenje:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: neuspjeli korak nije ostavio trag"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: neuspjeli korak zaustavio se nakon:"
+
+msgid "Unsupported root filesystem"
+msgstr "Nepodržani korijenski datotečni sustav"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"Pokrenuto jezgro ne može montirati {requested}; ovo se računalo instalira "
+"kao {supported}"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"Pokrenuto jezgro ne može montirati {requested}, a nijedan korijenski "
+"datotečni sustav koji ovaj instalater zapisuje nije dostupan"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"Pokrenuto jezgro ne podržava nijedan od ovih datotečnih sustava: "
+"{filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: cilj ne sadrži var/log/apk.log"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr "uflinux-install: var/log/apk.log ne sadrži greške ni upozorenja"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: zadnji zapisi apk dnevnika:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path} mora biti eksplicitna točka montaže"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Očekivana je točno jedna montaža na {path}"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path} mora biti montiran kao {filesystem}"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr "{path} mora biti upisiv i imati datotečni sustav UUID"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} mora biti podržan blokovskim uređajem"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS na GPT-u zahtijeva jednu posvećenu BIOS particiju za pokretanje od "
+"najmanje 1 MiB"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS na MBR-u zahtijeva najmanje 1 MiB prije prve particije"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot mora biti izravno priključena EFI sustavna particija s vrstom "
+"particije EFI"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Pokrenite ovaj instalater s doas iz uživo sesije"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Odaberite obično korisničko ime koje nije root, live ili greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Neispravan naziv računala"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr "Odbijam koristiti direktorij uživo sustava kao korijen instalacije"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot mora biti zaseban datotečni sustav"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr "Ciljni korijen mora biti prazan osim za boot i lost+found"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Nepodržana arhitektura: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "Način BIOS dostupan je samo za x86_64"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI nije podržano za {arch}"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "Sustavna particija EFI mora biti FAT32"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk je obavezan za instalacije BIOS i PowerPC"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Pokrenite ISO {arch} putem UEFI; instalacija U-Boota specifičnog za ploču "
+"izvan je ovog instalatera"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk mora identificirati cijeli blokovski uređaj"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk mora identificirati cijeli disk, a ne particiju"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Odbijam zapisati program za pokretanje na disk koji sadrži montirane uživo "
+"medije"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "Datotečni sustav za pokretanje nije na --boot-disk"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC zahtijeva postojeću PReP particiju za pokretanje"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "Nemoguće ispitati tablicu particija diska za pokretanje BIOS"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot mora biti FAT32"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA hardverska oprema promijenjena je od pregleda"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "UEFI varijable nisu dostupne; pokrenite instalater u načinu UEFI"
+
+msgid "Unsupported software suite"
+msgstr "Nepodržana skupina softvera"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Pohranište potpisanih instalacijskih medija nije dostupno"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "Instalacijski medij nema pohranište jezgre"
+
+msgid "Preparing storage"
+msgstr "Priprema pohrane"
+
+msgid "Installing base system"
+msgstr "Instaliranje osnovnog sustava"
+
+msgid "Installing NVIDIA drivers"
+msgstr "Instaliranje NVIDIA upravljača"
+
+msgid "Installing software suites"
+msgstr "Instaliranje skupina softvera"
+
+msgid "Configuring the system"
+msgstr "Postavljanje sustava"
+
+msgid "Finishing installation"
+msgstr "Završavanje instalacije"
+
+msgid "Could not install optional software"
+msgstr "Nije moguće instalirati opcioni softver"
+
+msgid "Retry? [y/N] "
+msgstr "Pokušati ponovno? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Jezgra NVIDIA nedostaje"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "NVIDIA initramfs nedostaje"
+
+msgid "Unexpected boot menu layout"
+msgstr "Neočekivano raspored izbornika za pokretanje"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "Otkriveno onečišćenje uživo računa; nemojte pokretati ovu instalaciju"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Nedostaju instalirani moduli jezgre; nije moguće izgraditi initramfs"
+
+msgid "Skipped software"
+msgstr "Preskočeni softver"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "Instalacijski pozadinski program zahtijeva UFLinux uživo sesiju"
+
+msgid "Invalid installer target"
+msgstr "Neispravan cilj instalacije"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Instaliraj na montirane, unaprijed formatirane particije bez njihovog "
+"formatiranja."
+
+msgid "Options"
+msgstr "Mogućnosti"
+
+msgid "Show this help message and exit."
+msgstr "Prikaži ovu poruku pomoći i izađi."
+
+msgid "Mount point of the installation root."
+msgstr "Točka montiranja korijena instalacije."
+
+msgid "User name for the new account."
+msgstr "Korisničko ime za novi račun."
+
+msgid "Host name for the installed system."
+msgstr "Naziv računala za instalirani sustav."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Cijeli disk za korištenje za program za pokretanje."
+
+msgid "Select the boot mode."
+msgstr "Odaberi način pokretanja."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Korijski datotečni sustav; onaj koji jezgra ovog računala može montirati, s "
+"prednošću za XFS, ako nije naveden"
+
+msgid "Print the installation plan and exit."
+msgstr "Ispiši plan instalacije i izađi."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Preuzmi skupinu softvera nakon instalacije s medija. Može se ponoviti."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Bez interneta. Instaliraj NVIDIA upravljača kasnije u Postavkama."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Postojeće datoteke u ciljanom datotečnom sustavu za pokretanje mogu biti zamijenjene.\n"
+"Upiši {confirmation} za instalaciju: "
+
+msgid "Installation cancelled"
+msgstr "Instalacija otkazana"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "Lozinka za {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "Koristi najmanje osam znakova, bez dvotočaka ili novih redaka"
+
+msgid "Repeat password: "
+msgstr "Ponovi lozinku: "
+
+msgid "Passwords do not match"
+msgstr "Lozinke se ne podudaraju"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Već se izvršava druga UFLinux instalacija"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Instalacija završena. Odmontiraj ciljne datotečne sustave prije ponovnog "
+"pokretanja."
+
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM instalacija odgađa osobne postavke do prvog pokretanja"
+
+msgid "Setup is not pending"
+msgstr "Nema podešavanja na čekanju"
+
+msgid "Resume setup with the original user name"
+msgstr "Nastavi podešavanje s izvornim korisničkim imenom"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Odaberi korisničko ime koje se još ne koristi"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Prepusti vlasniku da dovrši podešavanje pri prvom pokretanju."

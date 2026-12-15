@@ -49,8 +49,8 @@ release builds by supplying a private key. Protect the default branch and releas
 tags according to the maintainer access you intend to grant.
 
 Compilation uses one independent job per package-origin published for the
-architecture, so eight per architecture plus a ninth for `uflinux-nvidia` on
-x86_64. The full matrix has 33 jobs, up to eight concurrently, with separate
+architecture, so ten per architecture plus an eleventh for `uflinux-nvidia` on
+x86_64. The full matrix has 41 jobs, up to eight concurrently, with separate
 caches and development keys. Each job first tries to reuse the origin's published
 packages and compiles when the
 repository has nothing matching to offer, so an unchanged origin costs a download

@@ -900,6 +900,11 @@ impl App {
         self.view.borrow_mut().nvidia = state;
     }
     async fn perform(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
+        // These reads also run automatically. Report failures to their caller
+        // without clearing or replacing a different panel's error banner.
+        if matches!(action, Action::BluetoothPoll { .. } | Action::Scan {}) {
+            return self.execute(action, caller).await;
+        }
         self.view.borrow_mut().error = None;
         self.publish();
         let result = self.execute(action, caller).await;
@@ -1059,6 +1064,12 @@ impl App {
                 }
                 let found=found.ok_or("Hidden network not found. Verify its name, signal and radio state, then scan again.")?;
                 network.execute(&Action::Connect { service: found }).await?;
+            }
+            Action::BluetoothPoll { device } => {
+                let client = self.bluetooth.borrow().clone();
+                if let Some(client) = client {
+                    client.poll(device.as_deref()).await?;
+                }
             }
             Action::BluetoothActivity { device } => {
                 let bluetooth = self.bluetooth.borrow().clone().ok_or("Bluetooth is unavailable")?;

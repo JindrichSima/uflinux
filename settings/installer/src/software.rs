@@ -18,7 +18,7 @@ pub(super) fn notice(ui: &Ui, page: &gtk::Box) {
     let state = ui.borrow();
     let w = &state.wizard;
     let tr = |s| translate(s, w.language);
-    if w.step == 0 {
+    if w.step == 0 && state.connection_page.is_none() {
         page.append(&label(&tr(NETWORK_NOTE)));
     }
     if w.software.connected && !state.network_busy {
@@ -67,8 +67,10 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         let content = gtk::Box::new(gtk::Orientation::Vertical, 7);
         let header = gtk::Box::new(gtk::Orientation::Horizontal, 5);
         for id in suite.icons {
-            let icon =
-                gtk::Image::from_file(format!("/usr/share/uflinux/installer-icons/{id}.svg"));
+            let icon = gtk::Image::from_file(format!(
+                "/usr/share/uflinux/{}-icons/{id}.svg",
+                if setup_process() { "oobe" } else { "installer" }
+            ));
             icon.set_pixel_size(28);
             icon.add_css_class("suite-icon");
             header.append(&icon);
@@ -154,8 +156,9 @@ pub(super) fn progress(state: &Installer, p: &Progress) {
     state.bar.set_fraction(f64::from(p.percent) / 100.0);
     state.detail.set_text(&p.detail(w.language));
     let mut lines = Vec::new();
-    for (i, key) in STAGES.iter().enumerate() {
-        if (i == 2 && !(w.software.nvidia && w.software.connected))
+    for i in 0..STAGES.len() {
+        if (w.mode == Mode::FirstBoot && i < 3)
+            || (i == 2 && !(w.software.nvidia && w.software.connected))
             || (i == 3 && w.suites.is_empty())
         {
             continue;
@@ -167,7 +170,10 @@ pub(super) fn progress(state: &Installer, p: &Progress) {
         } else {
             "○"
         };
-        lines.push(format!("{glyph}   {}", translate(key, w.language)));
+        lines.push(format!(
+            "{glyph}   {}",
+            translate(stage_title(i), w.language)
+        ));
     }
     state.stages.set_text(&lines.join("\n"));
 }

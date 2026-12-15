@@ -38,7 +38,69 @@ async fn execute_system(operation: &SystemAction) -> Result<String> {
         .ok_or_else(|| "Invalid system reply".into())
 }
 
+/// Run once in a newly-created account, after locale and XDG initialization.
+/// Skip disabled XDG folders, and never replace an existing file or symlink.
+fn seed_home() -> Result<()> {
+    use glib::UserDirectory::{Music, Pictures, Templates, Videos};
+    use std::{fs, path::Path};
+    let home = glib::home_dir();
+    let marker = home.join(".uflinux-seed");
+    if !marker.is_file() {
+        return Ok(());
+    }
+    let source = Path::new("/usr/share/uflinux/samples");
+    let mut failed = false;
+    for (kind, file, label) in [
+        (Pictures, "Road.webp", "Road.webp".into()),
+        (Pictures, "ColdWarm.webp", "ColdWarm.webp".into()),
+        (Music, "Carefree.opus", "Carefree.opus".into()),
+        (Music, "DreamCulture.opus", "Dream Culture.opus".into()),
+        (Videos, "BellevueCanyon.mp4", "Bellevue Canyon.mp4".into()),
+        (Templates, "blank.txt", tr("Text Document")),
+        (Templates, "blank.md", tr("Markdown Document")),
+        (Templates, "blank.html", tr("Web Page")),
+        (Templates, "blank.csv", tr("CSV Table")),
+        (Templates, "blank.json", tr("JSON Document")),
+        (Templates, "blank.sh", tr("Shell Script")),
+        (Templates, "blank.odt", tr("OpenDocument Text")),
+        (Templates, "blank.ods", tr("OpenDocument Spreadsheet")),
+        (Templates, "blank.odp", tr("OpenDocument Presentation")),
+    ] {
+        let Some(dir) = glib::user_special_dir(kind) else { continue };
+        if !dir.is_absolute() || dir == home || label.contains('/') {
+            continue;
+        }
+        let name = if kind == Templates {
+            format!("{}.{}", label, &file[6..])
+        } else {
+            label
+        };
+        let result = (|| -> std::io::Result<()> {
+            let mut input = fs::File::open(source.join(file))?;
+            fs::create_dir_all(&dir)?;
+            let target = dir.join(name);
+            let mut output = fs::File::create_new(&target)?;
+            if let Err(e) = std::io::copy(&mut input, &mut output) {
+                let _ = fs::remove_file(target);
+                return Err(e);
+            }
+            Ok(())
+        })();
+        if let Err(e) = result && e.kind() != std::io::ErrorKind::AlreadyExists {
+            eprintln!("{file}: {e}");
+            failed = true;
+        }
+    }
+    if !failed {
+        fs::remove_file(marker).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 fn run() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("seed-home") {
+        return seed_home();
+    }
     let args: Vec<String> = std::env::args().skip(1).collect();
     // Called before D-Bus starts. Emit only known fields from validated preferences.
     if args.first().map(String::as_str) == Some("session-locale") {

@@ -1,9 +1,11 @@
 # Installation
 
-Boot a matching ISO using firmware supported for that architecture. The desktop
-logs in as `live`; serial consoles use **live / live**. The account can run `doas`
-without a password. Use the taskbar Network menu or Settings → Network to
-configure ConnMan+iwd networking. `connmanctl` is available on the console.
+Boot a matching ISO using firmware supported for that architecture. Choose **Standard**
+to launch the graphical installer as `live`. Serial consoles use **live / live**.
+The account can run `doas` without a password. Use the network button in the
+installer toolbar to configure ConnMan and iwd. On the desktop, use the taskbar
+or Settings → Network. `connmanctl` is available on the console.
+
 Board images for Raspberry Pi, QCOM, SpacemiT K1 and virtual machines skip this
 page entirely: they are written to the whole disk and already installed, see
 [device images](device-images.md).
@@ -12,9 +14,12 @@ The live image and installed system include Alpine’s `linux-firmware` collecti
 except the Snapdragon-only `linux-firmware-qcom`, which only ships in the Arrow
 Dragon Q6A device image; see [the firmware list](../config/firmware-packages.txt).
 The installer always uses the signed repository on the installation media for
-the base system. If the media repository is missing, installation stops. The
-welcome page checks for internet access and lets you check again after
-connecting in Settings or with `connmanctl`. You can continue offline.
+the base system. If the media repository is missing, installation stops.
+
+The Network step follows the time zone in the graphical boot session.
+Use **Continue offline** to skip networking. The toolbar also lets you
+reconnect before confirming installation. Use **Check again** to refresh
+software availability.
 
 An installation needs room for the packages twice: once as the `.apk` copies that
 apk keeps in its cache, and once as the installed files. The installer pins that
@@ -23,16 +28,60 @@ also carries a signed package repository. Its live test runs with 8 GiB because
 the 64 KiB page size increases memory use when unpacking small files into the
 live filesystem. PowerPC uses the Adwaita icon theme by default.
 
+## Installer package
+
+The live image includes `uflinux-install`. This single APK provides the
+graphical installer (`uflinux-installer`), text installer (`uflinux-installer-tui`),
+privileged backend and mounted-target CLI (`uflinux-install`). The commands and
+arguments are unchanged. The former `uflinux-installer`, `uflinux-installer-ui`,
+`uflinux-installer-tui` and `uflinux-installer-backend` package names resolve
+to this APK. Use `uflinux-install` in new package lists.
+
+The installed system omits the live installer. OEM installations and device
+images use the separate [first-boot package](first-boot.md).
+
+## Desktop defaults
+
+Live sessions skip unattended update checks and notifications. Use Refresh in
+Software to check manually. New accounts and live sessions receive sample
+photos, music, a video and nine file templates in their configured XDG folders.
+Existing accounts are left alone. See `/usr/share/licenses/uflinux-defaults/samples-NOTICE`
+for credits and redistribution terms. The first launch of Amberol from the
+menu loads Music unless a playlist already exists or a file was opened first.
+
+## Graphical live session
+
+The welcome screen offers **Install UFlinux**, **Try UFlinux** and
+**OEM installation**. Select a language and keyboard before continuing.
+Changing the layout restarts Cage to load the keymap. Test it on the regional
+settings page. If you change it after entering a password, enter that password again.
+
+The live greetd initial session runs `uflinux-live-session` from the
+`uflinux-live` package. It starts `uflinux-installer --live-session` under Cage
+on a private D-Bus session. The installer signals [Plymouth](bootsplash.md)
+after its first frame. The desktop, panel and audio services start only when
+requested. If graphics initialization fails, the launcher tries software
+rendering before falling back to the desktop.
+
+**Try UFlinux** and **Continue live session** close Cage and open Pila in
+the same login. Language, region and keyboard choices apply to the temporary
+live account. Reopen **Install UFlinux** from the application menu to install
+in a window. The desktop stays running. The BIOS and UEFI VM checks record
+startup times, live process lists, proportional memory use and idle CPU usage
+in `live-session.json`. These measurements cover the live user's processes.
+The boot time includes waiting for the serial login and splash handoff.
+The UEFI test also drives the graphical installer through its accessibility
+interface, boots the newly installed disk and signs in as the new user.
+
+## Text installer
+
 From the ISO boot menu, choose **Text-based Installer** (`T`) to open the
 installer on the attached monitor and the configured serial console. On the
 installer's welcome screen, choose **Open Live Shell** to use an interactive shell
 as `live` on that console.
 Exiting the shell or installer returns that console to its live login prompt.
 
-The graphical installer opens automatically on the live desktop. Choose
-**Try UFLinux** to explore the desktop or **Install UFLinux** to start the wizard.
-You can also open **Install UFLinux** from the application menu or run
-`uflinux-installer-tui` from a local or serial console.
+You can also run `uflinux-installer-tui` from a local or serial console.
 
 In the terminal, use Up and Down to move between controls, Left and Right to
 change a choice or browse drives, and Enter or Space to activate the focused
@@ -94,9 +143,30 @@ installer checks this before it writes anything and names the filesystem it
 will use if the one it was handed is not available.
 
 The installers exclude mounted, in-use, read-only, and live-media drives. DASD
-and board-specific U-Boot layouts are outside the ISO installer. During an
-installation, closing the graphical window hides it. Reopen **Install UFLinux**
+and board-specific U-Boot layouts are outside the ISO installer. During installation the
+dedicated session keeps progress visible and disables its power menu. On the
+desktop, closing the installer temporarily hides it. Reopen **Install UFlinux**
 to see its progress.
+
+## OEM installation and first boot
+
+Choose **OEM installation** on the graphical or text welcome screen to prepare a
+computer for another person. Select the storage layout, review the disk changes
+and confirm installation. Choose **Shut Down** and remove the installation
+media before handing over the computer. The mounted-target CLI accepts `--oem`
+in place of `--user`. Leave out `--hostname` and `--suite`.
+
+On the next boot, **UFlinux Setup** asks the owner to choose language, region,
+keyboard, time zone and networking, create an administrator account and select
+optional software. The system is already installed. No disk selection is needed.
+You can finish offline or retry or skip a failed download. **Get Started** opens
+the desktop once. Later logins require the new password.
+
+The same [first-boot setup](first-boot.md) runs on new [device images](device-images.md). Text setup is
+available on tty2 and the serial console. Return to Welcome to switch consoles.
+An interrupted setup runs again on the next boot. Re-enter your choices and
+use the same username if account creation started. Completed software suites
+are retained. Updates and ordinary installations keep their existing login flow.
 
 ## Command-line installation
 
@@ -236,8 +306,7 @@ still exist — Standard (Plymouth and desktop), Debug (verbose startup and
 desktop), and TTY only (local and serial login), plus Firmware Settings on
 compatible UEFI systems — and `Show the boot menu` in Settings → Performance,
 or `doas uflinux-settingsctl boot-menu show`, lists them for five seconds on the
-next restart. Hiding them again is what makes the boot flickerless, since GRUB
-then loads no font, video driver or theme on the way.
+next restart. Hiding the menu skips the theme. Legacy BIOS can still need a graphics mode change to display Plymouth.
 
 Memtest86+ is a feature of the installation media rather than of an installed
 machine: the media always shows its menu, because a machine that has not been

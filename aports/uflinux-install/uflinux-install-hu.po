@@ -1,0 +1,323 @@
+# Translations for uflinux-install.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-install\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Usage:"
+msgstr "Használat:"
+
+msgid "uflinux-install: the failed step left no trace"
+msgstr "uflinux-install: a sikertelen lépés nem hagyott nyomot"
+
+msgid "uflinux-install: the failed step stopped after:"
+msgstr "uflinux-install: a sikertelen lépés itt állt meg:"
+
+msgid "Unsupported root filesystem"
+msgstr "Nem támogatott gyökér fájlrendszer"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}; this machine installs as "
+"{supported}"
+msgstr ""
+"A futó kernel nem képes beolvasni a {requested} fájlrendszert; ez a gép "
+"{supported}ként települ"
+
+#, python-brace-format
+msgid ""
+"The running kernel cannot mount {requested}, and no root filesystem this "
+"installer writes is available"
+msgstr ""
+"A futó kernel nem képes beolvasni a {requested} fájlrendszert, és a telepítő"
+" által írható gyökér fájlrendszer egyike sem érhető el"
+
+#, python-brace-format
+msgid "The running kernel supports none of these filesystems: {filesystems}"
+msgstr ""
+"A futó kernel egyik fájlrendszert sem támogatja a következők közül: "
+"{filesystems}"
+
+msgid "uflinux-install: the target holds no var/log/apk.log"
+msgstr "uflinux-install: a cél nem tartalmaz var/log/apk.log-t"
+
+msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
+msgstr ""
+"uflinux-install: var/log/apk.log nem tartalmaz hibákat vagy "
+"figyelmeztetéseket"
+
+msgid "uflinux-install: last apk log records:"
+msgstr "uflinux-install: az utolsó apk naplóbejegyzések:"
+
+#, python-brace-format
+msgid "{path} must be an explicit mount point"
+msgstr "{path}-nak explicit beolvasási pontnak kell lennie"
+
+#, python-brace-format
+msgid "Expected exactly one mount at {path}"
+msgstr "Pontosan egy beolvasás volt várható a {path} helyen"
+
+#, python-brace-format
+msgid "{path} must be mounted as {filesystem}"
+msgstr "{path}-t {filesystem}-ként kell beolvasni"
+
+#, python-brace-format
+msgid "{path} must be writable and have a filesystem UUID"
+msgstr ""
+"{path}-nak írhatónak kell lennie, és UUID fájlrendszerrel kell rendelkeznie"
+
+#, python-brace-format
+msgid "{path} must be backed by a block device"
+msgstr "{path} mögött blokk-eszköznek kell állnia"
+
+msgid ""
+"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr ""
+"BIOS GPT esetén egy dedikált BIOS bootpartíciót igényel legalább 1 MiB "
+"méretben"
+
+msgid "BIOS on MBR requires at least 1 MiB before the first partition"
+msgstr "BIOS MBR esetén legalább 1 MiB-t igényel az első partíció előtt"
+
+msgid ""
+"/boot must be a directly attached EFI system partition with the EFI "
+"partition type"
+msgstr ""
+"/boot-nak közvetlenül csatolt EFI rendszerpartíciónak kell lennie EFI "
+"partíciótípussal"
+
+msgid "Run this installer with doas from the live session"
+msgstr "Futtassa ezt a telepítőt a doas kapcsolóval az élő munkakörnyezetből"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Válasszon egy normál felhasználónevet, ami nem root, live vagy greetd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Invalid hostname"
+msgstr "Érvénytelen gépnév"
+
+msgid "Refusing to use a live system directory as the installation root"
+msgstr ""
+"Kijóvástól eltekintve nem használható élő rendszer könyvtár telepítési "
+"gyökérként"
+
+msgid "/boot must be a separate filesystem"
+msgstr "/boot-nek különálló fájlrendszernek kell lennie"
+
+msgid "Target root must be empty apart from boot and lost+found"
+msgstr ""
+"A cél gyökér-fájlrendszerének üresnek kell lennie, a boot és a lost+found "
+"könyvtár kivételével"
+
+#, python-brace-format
+msgid "Unsupported architecture: {arch}"
+msgstr "Nem támogatott architektúra: {arch}"
+
+msgid "BIOS mode is only available for x86_64"
+msgstr "BIOS mód csak x86_64 esetén érhető el"
+
+#, python-brace-format
+msgid "UEFI is not supported for {arch}"
+msgstr "UEFI nem támogatott {arch} esetén"
+
+msgid "The EFI system partition must be FAT32"
+msgstr "A EFI rendszerpartíciónak FAT32-nek kell lennie"
+
+msgid "--boot-disk is required for BIOS and PowerPC installations"
+msgstr "--boot-disk szükséges BIOS és PowerPC telepítésekhez"
+
+#, python-brace-format
+msgid ""
+"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
+"outside this installer"
+msgstr ""
+"Indítsa el a {arch} ISO-t a UEFI-on keresztül; a lapkára specifikus U-Boot "
+"telepítés ezen a telepítőn kívül esik"
+
+msgid "--boot-disk must identify a whole block device"
+msgstr "--boot-disk-nak teljes blokk-eszközt kell azonosítania"
+
+msgid "--boot-disk must identify a whole disk, not a partition"
+msgstr "--boot-disk-nak teljes lemezt kell azonosítania, nem partíciót"
+
+msgid "Refusing to write a bootloader to a disk containing mounted live media"
+msgstr ""
+"Kijóvástól eltekintve nem írható bootloader olyan lemezre, amelyen "
+"beolvasott élő média található"
+
+msgid "The boot filesystem is not on --boot-disk"
+msgstr "A boot fájlrendszer nem a --boot-disk-n van"
+
+msgid "PowerPC requires an existing PReP boot partition"
+msgstr "PowerPC meglévő PReP bootpartíciót igényel"
+
+msgid "Cannot inspect the BIOS boot disk partition table"
+msgstr "Nem vizsgálható a BIOS bootlemez partíciótáblázata"
+
+msgid "BIOS /boot must be FAT32"
+msgstr "BIOS /boot-nek FAT32-nek kell lennie"
+
+msgid "NVIDIA hardware changed since review"
+msgstr "NVIDIA hardver megváltozott az ellenőrzés óta"
+
+msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
+msgstr "UEFI változók nem érhetők el; indítsa el a telepítőt UEFI módban"
+
+msgid "Unsupported software suite"
+msgstr "Nem támogatott szoftvercsomag"
+
+msgid "Signed installation media repository is unavailable"
+msgstr "Az aláírt telepítési adathordozó tárolója nem érhető el"
+
+msgid "Installation media is missing its kernel repository"
+msgstr "A telepítési adathordozón hiányzik a magtároló"
+
+msgid "Preparing storage"
+msgstr "Tárhely előkészítése"
+
+msgid "Installing base system"
+msgstr "Alaprendszer telepítése"
+
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA illesztőprogramok telepítése"
+
+msgid "Installing software suites"
+msgstr "Szoftvercsomagok telepítése"
+
+msgid "Configuring the system"
+msgstr "Rendszer konfigurálása"
+
+msgid "Finishing installation"
+msgstr "Telepítés befejezése"
+
+msgid "Could not install optional software"
+msgstr "A nem kötelező szoftverek nem telepíthetők"
+
+msgid "Retry? [y/N] "
+msgstr "Újrapróbálkozás? [y/N] "
+
+msgid "NVIDIA kernel is missing"
+msgstr "Hiányzik a NVIDIA mag"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Hiányzik a(z) NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "Váratlan indítóménü-elrendezés"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "Élő fiók szennyeződése észlelve; ne indítsa el ezt a telepítést"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Hiányoznak a telepített magmodulok; nem építhető a(z) initramfs"
+
+msgid "Skipped software"
+msgstr "Kihagyott szoftverek"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "A telepítő háttérfolyamát a UFLinux élő munkamenet igényli"
+
+msgid "Invalid installer target"
+msgstr "Érvénytelen telepítési cél"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Telepítés formázatlan, előre formázott, bekötött partíciókra formázás "
+"nélkül."
+
+msgid "Options"
+msgstr "Beállítások"
+
+msgid "Show this help message and exit."
+msgstr "Ez a súgóüzenet megjelenítése és kilépés."
+
+msgid "Mount point of the installation root."
+msgstr "A telepítési gyökér bekötési pontja."
+
+msgid "User name for the new account."
+msgstr "A új fiók felhasználóneve."
+
+msgid "Host name for the installed system."
+msgstr "A telepített rendszer gépnéve."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Az indítóbetöltőhöz használt teljes lemez."
+
+msgid "Select the boot mode."
+msgstr "Az indítási mód kiválasztása."
+
+msgid ""
+"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
+"not given"
+msgstr ""
+"Gyökér fájlrendszer; az, amelyet ez a gép magja beköthet, előnyben "
+"részesítve a(z) XFS-t, ha nincs megadva"
+
+msgid "Print the installation plan and exit."
+msgstr "A telepítési terv kiírása és kilépés."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Szoftvercsomag letöltése a telepítés után az adathordozóról. Ismételhető."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr ""
+"Offline. A(z) NVIDIA illesztőprogram később telepíthető a Beállításokban."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"A célindító fájlrendszerben lévő meglévő fájlok felülírhatók.\n"
+"Írja be a(z) {confirmation}-t a telepítéshez: "
+
+msgid "Installation cancelled"
+msgstr "Telepítés megszakítva"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "{user} jelszava: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr ""
+"Használjon legalább nyolc karaktert, kettőspontok vagy új sorok nélkül"
+
+msgid "Repeat password: "
+msgstr "Jelszó ismétlése: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "A jelszavak nem egyeznek"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Egy másik UFLinux telepítés már fut"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"A telepítés kész. A cél fájlrendszereket a újraindítás előtt kösse ki."
+
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"OEM-telepítéskor a személyes beállításokra az első indításkor kerül sor"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Hagyd, hogy a tulajdonos az első indításkor fejezze be a beállítást."
+
+msgid "Setup is not pending"
+msgstr "A beállítás nem függőben van"
+
+msgid "Resume setup with the original user name"
+msgstr "A beállítás folytatása az eredeti felhasználónévvel"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Válasszon egy felhasználónevet, amely még nem használatban van"

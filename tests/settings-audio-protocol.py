@@ -3,7 +3,7 @@
 import json
 import platform
 from pathlib import Path
-from pila_control import pointer_click
+from pila_control import headless_key, pointer_click
 import subprocess
 import tempfile
 import time
@@ -89,9 +89,8 @@ try:
         while queue:
             item=queue.pop(0)
             try:
-                if (item.name==name and item.getRoleName() in ('button','push button','toggle button')
-                        and item.getState().contains(pyatspi.STATE_SHOWING)
-                        and item.queryAction().nActions): return item
+                if (item.name==name and item.getRoleName() in ('button','push button','toggle button','list item')
+                        and item.getState().contains(pyatspi.STATE_SHOWING)): return item
             except (RuntimeError,LookupError,AttributeError): pass
             queue.extend(accessible_children(item))
         return None
@@ -104,41 +103,20 @@ try:
             time.sleep(.05)
         raise AssertionError('Missing accessible sound control: '+' or '.join(names))
     def click(item):
-        queue=[item]
-        while queue:
-            item=queue.pop(0)
-            try:
-                action=item.queryAction()
-                if action.nActions:
-                    assert action.doAction(0)
-                    return
-            except (NotImplementedError,RuntimeError,AttributeError): pass
-            queue.extend(accessible_children(item))
-        raise AssertionError('Control has no accessible action')
-    def click_selector():
-        # Pila needs a real input serial for the menu's Wayland popup grab.
-        # The quick panel covers the entire output, including its backdrop.
-        button=wait_control('Choose output device')
-        rect=button.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+        rect=item.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
         pointer_click(rect.x+rect.width//2, rect.y+rect.height//2)
-    click_selector()
+    click(wait_control('Choose output device'))
     # WirePlumber may already have made the new sink the default.
     click(wait_control('UFLinux-Alternate-Output', 'UFLinux-Alternate-Output (selected)'))
     wait(lambda s:s['default_output']=='uflinux_alternate')
-    # GTK may finish dismissing the popover asynchronously, especially under
-    # emulation. Check both labels because the selected marker can update first.
-    for _ in range(600):
-        while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
-        if not (find_control('UFLinux-Alternate-Output') or
-                find_control('UFLinux-Alternate-Output (selected)')):
-            break
-        time.sleep(.05)
-    else:
-        raise AssertionError('Output selector did not close after selection')
-    click_selector()
+    # Selection returns to the volume page. Reopen to check the live marker.
+    click(wait_control('Choose output device'))
     wait_control('UFLinux-Alternate-Output (selected)')
-    # Close the popover and panel before continuing the backend checks.
-    click_selector()
+    headless_key('Escape')
+    wait_control('Choose output device')
+    click(wait_control('Choose output device'))
+    assert wait_control('Back').queryAction().doAction(0)
+    wait_control('Choose output device')
     subprocess.run(['uflinux-desktop','--hide'],check=True)
     execute({'action':'set-volume','input':False,'device':'','percent':34})
     execute({'action':'set-mute','input':False,'device':'','muted':True})
