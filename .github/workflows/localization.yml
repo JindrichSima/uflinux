@@ -16,7 +16,7 @@ jobs:
           make pot
           make check
           make install DESTDIR="$RUNNER_TEMP/stage"
-          git diff --exit-code -- '*.pot'
+          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot'
           cd ../../aports/uflinux
           msgfmt --check -o /dev/null uflinux-install-cs.po
           xgettext --from-code=UTF-8 --no-location -L Python -ktr -kInstallError -o "$RUNNER_TEMP/cli.pot" uflinux-install
