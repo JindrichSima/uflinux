@@ -45,6 +45,23 @@ def boot_modes(arch):
     return BOOT_MODES.get(arch, ())
 
 
+# 0.3.0 shipped the installer in four packages. Keep those exact signed
+# archives while that release is retained. Current builds use uflinux-install.
+RETIRED_INSTALLER = {
+    "uflinux-installer": "0.3.0-r49",
+    "uflinux-installer-backend": "0.1.0-r35",
+    "uflinux-installer-tui": "0.1.0-r35",
+    "uflinux-installer-ui": "0.1.0-r35",
+}
+
+
+def allowed_archive(info, filename, retained_version):
+    name, version = info["pkgname"], info["pkgver"]
+    if filename != f"{name}-{version}.apk":
+        return False
+    return name in ALLOWED or (retained_version == "0.3.0" and RETIRED_INSTALLER.get(name) == version)
+
+
 def required_in_iso(pkgname):
     """Whether the live ISO must carry a published custom package.
 
@@ -167,7 +184,8 @@ def main():
                             continue
                         names.add(name)
                         source = (out / "repository" / arch if release is current else previous / arch) / name
-                        if apk_metadata(source)["pkgname"] not in ALLOWED:
+                        retained_version = None if release is current else release["version"]
+                        if not allowed_archive(apk_metadata(source), name, retained_version):
                             raise ValueError("Unexpected custom package namespace: " + name)
                         shutil.copy2(source, staging / name)
                         builder.chroot("apk", "verify", f"/repo/{arch}/{name}")
