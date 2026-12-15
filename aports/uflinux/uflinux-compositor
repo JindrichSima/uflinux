@@ -17,6 +17,9 @@ if [ -r /etc/uflinux-keyboard ]; then
         esac
     done </etc/uflinux-keyboard
 fi
+if [ -n "${UFLINUX_USER_LAYOUT:-}" ]; then
+    export XKB_DEFAULT_LAYOUT="$UFLINUX_USER_LAYOUT" XKB_DEFAULT_VARIANT="${UFLINUX_USER_VARIANT:-}"
+fi
 if ! mkdir -p "$dir" || ! uflinux-settingsctl migrate-pila ||
    ! pila --check-config --config "$config"; then
     echo "Using distribution Pila defaults for this session" >&2
@@ -34,24 +37,40 @@ case "${UFLINUX_RDS_SESSION:-0}" in
         fi ;;
     *)
         set -- "$@" --backend udev
-        # Probe only local sessions and respect user-selected Mesa drivers.
-        if [ "${UFLINUX_PILA_RENDERER:-auto}" = auto ] &&
-           [ -z "${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ] &&
-           [ -r /usr/lib/dri/zink_dri.so ] &&
-           [ -x /usr/libexec/pila-vulkan-probe ] &&
-           timeout 4 /usr/libexec/pila-vulkan-probe; then
+        # Explicit driver choices belong to the user, including in child apps.
+        if [ -z "${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ]; then
+            case "${UFLINUX_PILA_RENDERER:-auto}" in
+                gles) attempts=gles ;;
+                zink) attempts="zink gles" ;;
+                *) attempts="gles zink" ;;
+            esac
             ready="$XDG_RUNTIME_DIR/uflinux-compositor-ready"
             rm -f "$ready"
-            # Limit the override to Pila. The supervisor needs its actual PID.
-            if MESA_LOADER_DRIVER_OVERRIDE=zink UFLINUX_PILA_ZINK=1 \
-                sh -c 'export UFLINUX_COMPOSITOR_PID=$$; exec pila "$@"' pila "$@"; then
-                exit 0
-            else
-                status=$?
-            fi
-            # Never restart an established desktop or undo an explicit logout.
-            [ ! -e "$ready" ] || exit "$status"
-            echo "Pila could not start with Vulkan via Zink, retrying direct GLES" >&2
+            for driver in $attempts; do
+                if [ "$driver" = zink ]; then
+                    if [ ! -r /usr/lib/dri/zink_dri.so ] ||
+                       [ ! -x /usr/libexec/pila-vulkan-probe ] ||
+                       ! timeout 4 /usr/libexec/pila-vulkan-probe; then
+                        continue
+                    fi
+                fi
+                # A child shell sets the actual compositor PID even on ash.
+                if UFLINUX_PILA_ATTEMPT="$driver" sh -c '
+                    export UFLINUX_COMPOSITOR_PID=$$
+                    if [ "$UFLINUX_PILA_ATTEMPT" = zink ]; then
+                        export MESA_LOADER_DRIVER_OVERRIDE=zink UFLINUX_PILA_ZINK=1
+                    fi
+                    exec pila "$@"
+                ' pila "$@"; then
+                    exit 0
+                else
+                    status=$?
+                fi
+                # Only renderer initialization can request another attempt.
+                [ "$status" = 75 ] && [ ! -e "$ready" ] || exit "$status"
+            done
+            export UFLINUX_PILA_ATTEMPT=software MESA_LOADER_DRIVER_OVERRIDE=kms_swrast
+            export GSK_RENDERER="${GSK_RENDERER:-cairo}"
         fi ;;
 esac
 # exec keeps UFLINUX_COMPOSITOR_PID valid until logout, including after a shell restart.

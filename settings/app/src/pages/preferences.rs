@@ -100,7 +100,7 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
 fn other_types(app: &Rc<App>, parent: &gtk::Box) {
     let mime = entry(parent, "Another MIME type", "");
     parent.append(&description("Enter a MIME type such as text/markdown."));
-    let choose = gtk::Button::with_label("Choose application…");
+    let choose = gtk::Button::with_label(&crate::widgets::tr("Choose application…"));
     let weak = Rc::downgrade(app);
     choose.connect_clicked(move |_| {
         let Some(app) = weak.upgrade() else {
@@ -124,7 +124,7 @@ fn other_types(app: &Rc<App>, parent: &gtk::Box) {
         let refs = names.iter().map(String::as_str).collect::<Vec<_>>();
         let select = combo_row(&parent, "Application", &refs, 0);
         combo_enable_search(&select, true);
-        let save = gtk::Button::with_label("Use this application");
+        let save = gtk::Button::with_label(&crate::widgets::tr("Use this application"));
         let weak = Rc::downgrade(&app);
         let mime = content.to_string();
         save.connect_clicked(move |_| {
@@ -161,10 +161,25 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
                 glib::TimeZone::from_identifier(Some(zone)).unwrap_or_else(glib::TimeZone::local);
             if let Ok(local) = now.to_timezone(&tz) {
                 if let Ok(t) = local.format("%H:%M") {
-                    time.set_label(&t);
+                    time.set_label(
+                        &uflinux_locale::format::wall_time(
+                            local.to_unix(),
+                            local.utc_offset().as_microseconds(),
+                            0,
+                        )
+                        .unwrap_or_else(|| t.into()),
+                    );
                 }
                 if let Ok(d) = local.format("%A, %e %B %Y · %Z") {
-                    date.set_label(&d);
+                    date.set_label(
+                        &uflinux_locale::format::wall_time(
+                            local.to_unix(),
+                            local.utc_offset().as_microseconds(),
+                            2,
+                        )
+                        .map(|s| format!("{s} · {}", local.timezone_abbreviation()))
+                        .unwrap_or_else(|| d.into()),
+                    );
                 }
             }
         }
@@ -279,7 +294,7 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
             timezone: combo_text(&timezone),
         },
     });
-    apply.update_property(&[gtk::accessible::Property::Label("Apply time zone")]);
+    apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Apply time zone"))]);
     let target = apply.downgrade();
     let changed_zone = zone.clone();
     let weak = Rc::downgrade(app);
@@ -330,7 +345,7 @@ fn manual_time(app: &Rc<App>, parent: &gtk::Box) {
     for (name, control) in [("Hour", &hour), ("Minute", &minute), ("Second", &second)] {
         time.add(&row(name, control));
     }
-    let save = gtk::Button::with_label("Set date and time");
+    let save = gtk::Button::with_label(&crate::widgets::tr("Set date and time"));
     let weak = Rc::downgrade(app);
     save.connect_clicked(move |button| {
         let Some(app) = weak.upgrade() else {
@@ -506,7 +521,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
             Action::SetAppearance { appearance }
         },
     );
-    preview_group.set_description(Some("Show thumbnails on the taskbar and in Alt+Tab."));
+    preview_group.set_description(Some(&crate::widgets::tr("Show thumbnails on the taskbar and in Alt+Tab.")));
     let background = group(parent, "Background");
     let displays = Rc::new(RefCell::new(vec!["*".to_string()]));
     let names = gtk::StringList::new(&[&tr("All displays")]);
@@ -979,7 +994,7 @@ pub fn about(app: &Rc<App>, parent: &gtk::Box) {
                     .next()
                     .and_then(|v| v.parse::<f64>().ok())
             {
-                value = format!("{:.1} GiB", n / 1048576.);
+                value = format!("{} GiB", uflinux_locale::format::number(n / 1048576., 1));
             }
             if value.is_empty() {
                 value = "Unavailable".into();
@@ -1002,7 +1017,7 @@ pub fn about(app: &Rc<App>, parent: &gtk::Box) {
     });
     let controls = actions();
     controls.set_halign(gtk::Align::Center);
-    let copy = gtk::Button::with_label("Copy system information");
+    let copy = gtk::Button::with_label(&crate::widgets::tr("Copy system information"));
     let weak = Rc::downgrade(app);
     copy.connect_clicked(move |b| {
         b.clipboard().set_text(&clipboard.borrow());

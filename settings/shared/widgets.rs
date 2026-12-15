@@ -64,6 +64,7 @@ pub fn column() -> gtk::Box {
     gtk::Box::new(gtk::Orientation::Vertical, 8)
 }
 pub fn tr(text: &str) -> glib::GString {
+    if text.is_empty() { return glib::GString::default(); }
     glib::dgettext(Some("uflinux-settings"), text)
 }
 pub fn description(text: &str) -> gtk::Label {
@@ -431,7 +432,7 @@ pub fn page_body() -> (gtk::Box, gtk::Widget) {
 pub fn full_window(app: &Rc<App>) -> Shell {
     let window = gtk::ApplicationWindow::builder()
         .application(&app.application)
-        .title("Settings")
+        .title(crate::widgets::tr("Settings"))
         .default_width(880)
         .default_height(640)
         .icon_name("preferences-system")
@@ -441,10 +442,10 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     root.set_spacing(0);
     let header = gtk::HeaderBar::new();
     let search = gtk::SearchEntry::new();
-    search.set_placeholder_text(Some("Search settings"));
+    search.set_placeholder_text(Some(&crate::widgets::tr("Search settings")));
     search.set_width_request(200);
     search.set_hexpand(true);
-    search.update_property(&[gtk::accessible::Property::Label("Search settings")]);
+    search.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Search settings"))]);
     header.pack_start(&search);
     // The navigation sidebar is permanent, so the header's start slot holds the
     // search field. Pin the whole control set here instead of trusting the

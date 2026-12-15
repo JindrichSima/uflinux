@@ -563,7 +563,7 @@ impl Tray {
             while let Some(child) = content.first_child() {
                 content.remove(&child);
             }
-            content.append(&gtk::Label::new(Some("Loading…")));
+            content.append(&gtk::Label::new(Some(&crate::tr("Loading…"))));
             popover.popup();
         }
         if !self.menu_pending.borrow_mut().insert(item.key.clone()) {

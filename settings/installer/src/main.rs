@@ -1,3 +1,5 @@
+#[path = "../../shared/locale_ui.rs"]
+mod locale_ui;
 use adw::prelude::*;
 use gtk::glib;
 use std::{cell::RefCell, collections::VecDeque, rc::Rc};
@@ -92,13 +94,13 @@ fn action(page: &gtk::Box, title: &str, callback: impl Fn() + 'static) -> gtk::B
 fn edit(ui: &Ui, step: usize, apply: impl FnOnce(&mut Wizard)) {
     let repaint_navigation = {
         let mut state = ui.borrow_mut();
-        let before = (state.wizard.reached, state.wizard.czech);
+        let before = (state.wizard.reached, state.wizard.language);
         apply(&mut state.wizard);
         state.wizard.edit(step);
         if !state.error.text().is_empty() {
             state.error.set_text("");
         }
-        before != (state.wizard.reached, state.wizard.czech)
+        before != (state.wizard.reached, state.wizard.language)
     };
     if repaint_navigation {
         navigation(ui);
@@ -108,7 +110,7 @@ fn edit(ui: &Ui, step: usize, apply: impl FnOnce(&mut Wizard)) {
 fn navigation(ui: &Ui) {
     let state = ui.borrow();
     let w = &state.wizard;
-    let tr = |key: &str| translate(key, w.czech);
+    let tr = |key: &str| translate(key, w.language);
     while let Some(child) = state.sidebar.first_child() {
         state.sidebar.remove(&child);
     }
@@ -145,12 +147,15 @@ fn navigation(ui: &Ui) {
         });
         state.sidebar.append(&button);
     }
+    state.window.set_title(Some(&tr("Install UFlinux")));
     state.title.set_text(&tr(STEPS[w.step]));
     state.back.set_label(&tr("Back"));
     state.back.set_visible(w.step > 0 && w.step < 7);
-    state
-        .next
-        .set_label(&tr(if w.step == 6 { "Install" } else { "Next" }));
+    state.next.set_label(&tr(if w.step == 6 {
+        mark("Install")
+    } else {
+        mark("Next")
+    }));
     state.next.set_visible((1..7).contains(&w.step));
     state.footer.set_visible(w.step != 0);
 }
@@ -176,8 +181,8 @@ fn zone_time(sender: async_channel::Sender<Update>, zone: String) {
     });
 }
 
-fn timezone(ui: &Ui, page: &gtk::Box, czech: bool) {
-    let tr = |s: &str| translate(s, czech);
+fn timezone(ui: &Ui, page: &gtk::Box, language: Language) {
+    let tr = |s: &str| translate(s, language);
     let map = gtk::DrawingArea::builder()
         .height_request(245)
         .hexpand(true)
@@ -342,16 +347,17 @@ fn timezone(ui: &Ui, page: &gtk::Box, czech: bool) {
     map.add_controller(gesture);
 }
 
-fn storage(ui: &Ui, page: &gtk::Box, czech: bool) {
-    let tr = |key: &str| translate(key, czech);
+fn storage(ui: &Ui, page: &gtk::Box, language: Language) {
+    let tr = |key: &str| translate(key, language);
+    let regional = ui.borrow().wizard.preferences();
     let options = group(page);
     let load = ui.borrow().loading;
     action(
         page,
         &tr(if load {
-            "Looking for disks…"
+            mark("Looking for disks…")
         } else {
-            "Refresh drives"
+            mark("Refresh drives")
         }),
         {
             let link = Rc::downgrade(ui);
@@ -391,8 +397,8 @@ fn storage(ui: &Ui, page: &gtk::Box, czech: bool) {
         title.add_css_class("heading");
         card.append(&title);
         let info = format!(
-            "{:.1} GiB · {}{}",
-            disk.device.size as f64 / 1024_f64.powi(3),
+            "{} GiB · {}{}",
+            gib(disk.device.size, regional.formats()),
             disk.device.path,
             disk.device
                 .tran
@@ -478,8 +484,8 @@ fn storage(ui: &Ui, page: &gtk::Box, czech: bool) {
     );
     if w.prepared {
         for (root, title, value) in [
-            (true, "Root partition", &w.root),
-            (false, "Boot partition", &w.boot),
+            (true, mark("Root partition"), &w.root),
+            (false, mark("Boot partition"), &w.boot),
         ] {
             let partitions = w
                 .selected_disk()
@@ -495,10 +501,10 @@ fn storage(ui: &Ui, page: &gtk::Box, czech: bool) {
                         (
                             p.path.clone(),
                             format!(
-                                "{} · {} · {:.1} GiB",
+                                "{} · {} · {} GiB",
                                 p.path,
                                 p.fstype.as_deref().unwrap_or(""),
-                                p.size as f64 / 1024_f64.powi(3)
+                                gib(p.size, regional.formats())
                             ),
                         )
                     })
@@ -537,8 +543,28 @@ fn storage(ui: &Ui, page: &gtk::Box, czech: bool) {
     }
 }
 
+fn locale_choice(ui: &Ui, page: &gtk::Box, kind: Kind, language: Language) {
+    let weak = Rc::downgrade(ui);
+    let p = ui.borrow().wizard.preferences();
+    locale_ui::row(
+        page,
+        kind,
+        &p,
+        language.locale,
+        Rc::new(move |s| translate(s, language)),
+        move |id| {
+            if let Some(ui) = weak.upgrade() {
+                edit(&ui, if kind == Kind::Display { 0 } else { 1 }, |w| {
+                    w.select(kind, &id)
+                });
+                glib::idle_add_local_once(move || render(&ui));
+            }
+        },
+    );
+}
+
 fn render(ui: &Ui) {
-    let (page, step, czech) = {
+    let (page, step, language) = {
         let mut state = ui.borrow_mut();
         while let Some(child) = state.page.first_child() {
             state.page.remove(&child);
@@ -546,12 +572,12 @@ fn render(ui: &Ui) {
         state.scroll.vadjustment().set_value(0.0);
         state.error.set_text("");
         state.zone_time = None;
-        (state.page.clone(), state.wizard.step, state.wizard.czech)
+        (state.page.clone(), state.wizard.step, state.wizard.language)
     };
     navigation(ui);
-    let tr = |key: &str| translate(key, czech);
+    let tr = |key: &str| translate(key, language);
     let headline = label(&tr(if step == 0 {
-        "Welcome to UFlinux"
+        mark("Welcome to UFlinux")
     } else {
         STEPS[step]
     }));
@@ -559,22 +585,12 @@ fn render(ui: &Ui) {
     page.append(&headline);
     match step {
         0 => {
-            let link = Rc::downgrade(ui);
-            choice(
-                &group(&page),
-                "Language / Jazyk",
-                vec![
-                    ("en".into(), "English".into()),
-                    ("cs".into(), "Čeština".into()),
-                ],
-                if czech { "cs" } else { "en" },
-                move |value| {
-                    if let Some(ui) = link.upgrade() {
-                        edit(&ui, 0, |w| w.czech = value == "cs");
-                        glib::idle_add_local_once(move || render(&ui));
-                    }
-                },
-            );
+            locale_choice(ui, &page, Kind::Display, language);
+            if language.fallback("uflinux-installer") {
+                page.append(&label(&tr(
+                    "The installer will use English. Your selected language will be installed.",
+                )));
+            }
             let choices = gtk::FlowBox::builder()
                 .selection_mode(gtk::SelectionMode::None)
                 .homogeneous(true)
@@ -585,14 +601,14 @@ fn render(ui: &Ui) {
             for (install, title, description, icon) in [
                 (
                     false,
-                    "Try UFlinux",
-                    "Explore the live desktop without installing UFlinux.",
+                    mark("Try UFlinux"),
+                    mark("Explore the live desktop without installing UFlinux."),
                     "video-display-symbolic",
                 ),
                 (
                     true,
-                    "Install UFlinux",
-                    "Choose how to install UFlinux on this computer.",
+                    mark("Install UFlinux"),
+                    mark("Choose how to install UFlinux on this computer."),
                     "drive-harddisk-symbolic",
                 ),
             ] {
@@ -634,18 +650,11 @@ fn render(ui: &Ui) {
             page.append(&choices);
         }
         1 => {
-            let link = Rc::downgrade(ui);
-            choice(
-                &group(&page),
-                &tr("Keyboard layout"),
-                keyboard_choices(),
-                &ui.borrow().wizard.keyboard,
-                move |value| {
-                    if let Some(ui) = link.upgrade() {
-                        edit(&ui, 1, |w| w.keyboard = value);
-                    }
-                },
-            );
+            locale_choice(ui, &page, Kind::Region, language);
+            let p = ui.borrow().wizard.preferences();
+            let translate: locale_ui::Translate = Rc::new(move |s| translate(s, language));
+            locale_ui::preview(&page, p.formats(), &translate);
+            locale_choice(ui, &page, Kind::Keyboard, language);
         }
         2 => {
             page.append(&label(&tr("The signed installation media is used by default. Online packages require an existing connection.")));
@@ -669,18 +678,18 @@ fn render(ui: &Ui) {
                 },
             );
         }
-        3 => timezone(ui, &page, czech),
-        4 => storage(ui, &page, czech),
+        3 => timezone(ui, &page, language),
+        4 => storage(ui, &page, language),
         5 => {
             let form = group(&page);
             let state = ui.borrow();
             let account = &state.wizard.account;
             for (i, (title, value)) in [
-                ("Your name", &account.name),
-                ("Username", &account.user),
-                ("Computer name", &account.hostname),
-                ("Password", &account.password),
-                ("Repeat password", &state.wizard.repeat),
+                (mark("Your name"), &account.name),
+                (mark("Username"), &account.user),
+                (mark("Computer name"), &account.hostname),
+                (mark("Password"), &account.password),
+                (mark("Repeat password"), &state.wizard.repeat),
             ]
             .into_iter()
             .enumerate()
@@ -723,9 +732,9 @@ fn render(ui: &Ui) {
                 }
             }
             let warning = label(&tr(if state.wizard.prepared {
-                "Boot files and bootloader sectors may be replaced."
+                mark("Boot files and bootloader sectors may be replaced.")
             } else {
-                "All data on the selected disk will be erased."
+                mark("All data on the selected disk will be erased.")
             }));
             warning.add_css_class("warning");
             page.append(&warning);
@@ -777,7 +786,7 @@ fn advance(ui: &Ui) {
                     drop(state);
                     render(ui);
                 }
-                Err(e) => state.error.set_text(&translate(&e, state.wizard.czech)),
+                Err(e) => state.error.set_text(&translate(&e, state.wizard.language)),
             }
             return;
         }
@@ -792,11 +801,11 @@ fn advance(ui: &Ui) {
                 state.runs = true;
                 state
                     .phase
-                    .set_text(&translate("Preparing storage", state.wizard.czech));
+                    .set_text(&translate(mark("Preparing storage"), state.wizard.language));
                 request
             }
             Err(e) => {
-                state.error.set_text(&translate(&e, state.wizard.czech));
+                state.error.set_text(&translate(&e, state.wizard.language));
                 return;
             }
         }
@@ -855,7 +864,7 @@ fn build(app: &adw::Application) {
         .build();
     let window = adw::ApplicationWindow::builder()
         .application(app)
-        .title("Install UFlinux")
+        .title(mark("Install UFlinux"))
         .default_width(960)
         .default_height(680)
         .content(&split)
@@ -867,11 +876,13 @@ fn build(app: &adw::Application) {
     breakpoint.add_setter(&split, "show-sidebar", Some(&false.to_value()));
     window.add_breakpoint(breakpoint);
     let title = label("");
+    title.set_wrap(false);
+    title.set_ellipsize(gtk::pango::EllipsizeMode::End);
     title.add_css_class("heading");
     let header = adw::HeaderBar::builder().title_widget(&title).build();
     let menu = gtk::ToggleButton::builder()
         .icon_name("sidebar-show-symbolic")
-        .tooltip_text("Steps")
+        .tooltip_text(mark("Steps"))
         .build();
     split
         .bind_property("show-sidebar", &menu, "active")
@@ -902,8 +913,8 @@ fn build(app: &adw::Application) {
     content.append(&scroll);
     let footer = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     footer.add_css_class("installer-footer");
-    let back = gtk::Button::with_label("Back");
-    let next = gtk::Button::with_label("Next");
+    let back = gtk::Button::with_label(mark("Back"));
+    let next = gtk::Button::with_label(mark("Next"));
     next.add_css_class("suggested-action");
     let error = label("");
     error.set_hexpand(true);
@@ -990,12 +1001,14 @@ fn build(app: &adw::Application) {
                         }
                         if let Some(e) = error {
                             let state = ui.borrow();
-                            state.error.set_text(&translate(&e, state.wizard.czech));
+                            state.error.set_text(&translate(&e, state.wizard.language));
                         }
                     }
                     Update::Phase(phase) => {
                         let state = ui.borrow();
-                        state.phase.set_text(&translate(&phase, state.wizard.czech));
+                        state
+                            .phase
+                            .set_text(&translate(&phase, state.wizard.language));
                     }
                     Update::Logs => {
                         let weak = Rc::downgrade(&ui);
@@ -1025,26 +1038,26 @@ fn build(app: &adw::Application) {
                         );
                     }
                     Update::Finished(result) => {
-                        let czech = ui.borrow().wizard.czech;
+                        let language = ui.borrow().wizard.language;
                         {
                             let mut state = ui.borrow_mut();
                             state.runs = false;
                             state.phase.set_text(&translate(
                                 if result.is_ok() {
-                                    "Installation complete"
+                                    mark("Installation complete")
                                 } else {
-                                    "Installation failed. The target may be incomplete."
+                                    mark("Installation failed. The target may be incomplete.")
                                 },
-                                czech,
+                                language,
                             ));
                         }
                         render(&ui);
                         let state = ui.borrow();
                         match result {
-                            Err(e) => state.error.set_text(&translate(&e, czech)),
+                            Err(e) => state.error.set_text(&translate(&e, language)),
                             Ok(()) => {
                                 let window = state.window.downgrade();
-                                action(&state.page, &translate("Restart now", czech), {
+                                action(&state.page, &translate(mark("Restart now"), language), {
                                     let weak = Rc::downgrade(&ui);
                                     move || {
                                         if let Err(e) = reboot() {
@@ -1057,7 +1070,7 @@ fn build(app: &adw::Application) {
                                 .add_css_class("suggested-action");
                                 action(
                                     &state.page,
-                                    &translate("Continue live session", czech),
+                                    &translate(mark("Continue live session"), language),
                                     move || {
                                         if let Some(window) = window.upgrade() {
                                             window.close();
@@ -1112,4 +1125,8 @@ fn main() -> glib::ExitCode {
         }
     });
     app.run()
+}
+
+const fn mark(s: &str) -> &str {
+    s
 }

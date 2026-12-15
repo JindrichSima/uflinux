@@ -11,7 +11,9 @@ mod alloc_probe;
 #[global_allocator]
 static COUNTING_ALLOC: alloc_probe::CountingAlloc = alloc_probe::CountingAlloc;
 
-rust_i18n::i18n!();
+fn tr(text: &str) -> String {
+    gtk4::glib::dgettext(Some("uflinux-portal"), text).into()
+}
 
 pub const BUS_NAME: &str = core::NAME;
 
@@ -27,11 +29,6 @@ impl Service {
     }
 
     pub fn start() -> std::io::Result<Self> {
-        if let Ok(locale) = current_locale::current_locale() {
-            if let Ok(tag) = language_tags::LanguageTag::parse(&locale) {
-                rust_i18n::set_locale(tag.primary_language());
-            }
-        }
         let proxy = gui::UiProxy::for_main_context(gtk4::glib::MainContext::default());
         let (shutdown, shutdown_rx) = tokio::sync::oneshot::channel();
         std::thread::Builder::new()

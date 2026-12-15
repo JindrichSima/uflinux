@@ -65,7 +65,7 @@ impl Navigation {
         clear(&self.detail);
         let back = gtk::Button::from_icon_name("go-previous-symbolic");
         back.add_css_class("flat");
-        back.set_tooltip_text(Some("Back"));
+        back.set_tooltip_text(Some(&crate::widgets::tr("Back")));
         let n = Rc::downgrade(self);
         back.connect_clicked(move |_| {
             if let Some(n) = n.upgrade() {
@@ -85,7 +85,7 @@ impl Navigation {
             .child(&body)
             .build();
         self.detail.append(&scroll);
-        let more = gtk::Button::with_label("More Settings…");
+        let more = gtk::Button::with_label(&crate::widgets::tr("More Settings…"));
         let p = path.to_string();
         let weak = Rc::downgrade(app);
         more.connect_clicked(move |_| {

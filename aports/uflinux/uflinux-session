@@ -5,7 +5,44 @@ export LIBSEAT_BACKEND=logind
 if [ -r /etc/uflinux-locale ]; then
 	IFS= read -r LANG < /etc/uflinux-locale || :
 fi
+region=auto
+if [ -r /etc/uflinux-region ]; then
+    IFS= read -r region < /etc/uflinux-region || :
+fi
+unset UFLINUX_USER_LAYOUT UFLINUX_USER_VARIANT
+if [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/uflinux/localization.json" ]; then
+    while IFS='=' read -r key value; do
+        case "$key" in
+            LANG) LANG=$value ;;
+            REGION) region=$value ;;
+            LAYOUT) export UFLINUX_USER_LAYOUT="$value" XKB_DEFAULT_LAYOUT="$value" ;;
+            VARIANT) export UFLINUX_USER_VARIANT="$value" XKB_DEFAULT_VARIANT="$value" ;;
+        esac
+    done <<EOF
+$(uflinux-settingsctl session-locale || :)
+EOF
+fi
 export LANG=${LANG:-C.UTF-8}
+case "$region" in ''|auto) region=$LANG ;; esac
+unset LC_ALL LANGUAGE UFLINUX_DISPLAY_LOCALE
+export LC_MESSAGES="$LANG" LC_NUMERIC="$region" LC_MONETARY="$region" LC_TIME="$region"
+languages=$(uflinux-settingsctl message-language "$LANG" || :)
+if [ -n "$languages" ]; then
+    export LANGUAGE="$languages" UFLINUX_DISPLAY_LOCALE="$LANG"
+    if command -v locale >/dev/null 2>&1; then
+        normalize_locale() { tr '[:upper:]' '[:lower:]' | sed 's/\.utf-*8//'; }
+        installed=$(LC_ALL=C locale -a | normalize_locale)
+        locale_available() {
+            printf '%s\n' "$installed" | grep -Fxq "$(printf '%s' "$1" | normalize_locale)"
+        }
+        if ! locale_available "$LANG"; then
+            export LANG=C.UTF-8 LC_MESSAGES=C.UTF-8
+        fi
+        if ! locale_available "$region"; then
+            export LC_NUMERIC=C.UTF-8 LC_MONETARY=C.UTF-8 LC_TIME=C.UTF-8
+        fi
+    fi
+fi
 # BusyBox ash reads $ENV for interactive non-login shells.
 export ENV=/etc/profile.d/30-uflinux-prompt.sh
 # Respect existing XDG paths and initialize standard places before any UI caches them.

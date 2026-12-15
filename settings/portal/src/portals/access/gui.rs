@@ -5,7 +5,6 @@ use {
         glib::{self, MainContext},
         prelude::{BoxExt, ButtonExt, CheckButtonExt, GtkWindowExt, WidgetExt},
     },
-    rust_i18n::t,
     tokio::sync::oneshot::Receiver,
 };
 
@@ -115,10 +114,10 @@ impl AccessUi {
 
         let deny_label = self
             .deny_label
-            .unwrap_or_else(|| t!("deny_access_action").into());
+            .unwrap_or_else(|| crate::tr("Deny Access").into());
         let grant_label = self
             .grant_label
-            .unwrap_or_else(|| t!("grant_access_action").into());
+            .unwrap_or_else(|| crate::tr("Grant Access").into());
 
         let deny_btn = Button::with_label(&deny_label);
         let grant_btn = Button::with_label(&grant_label);

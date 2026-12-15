@@ -1,3 +1,4 @@
+mod picker;
 use ratatui::crossterm::event::{
     self, Event as Input, KeyCode, KeyEvent, KeyEventKind, KeyModifiers,
 };
@@ -26,6 +27,7 @@ enum Update {
     Restarted(Result<(), String>),
 }
 enum Field {
+    Picker(Kind, String),
     Choice(String, Vec<(String, String)>, String),
     Input(String, String, bool),
     Action(String),
@@ -36,6 +38,7 @@ enum Field {
 struct App {
     wizard: Wizard,
     focus: usize,
+    picker: Option<picker::Picker>,
     drive_cursor: usize,
     drive_columns: usize,
     open_shell: bool,
@@ -61,6 +64,7 @@ impl App {
         Self {
             wizard: Wizard::default(),
             focus: 0,
+            picker: None,
             drive_cursor: 0,
             drive_columns: 1,
             open_shell: false,
@@ -83,7 +87,7 @@ impl App {
     }
 
     fn tr(&self, key: &str) -> String {
-        translate(key, self.wizard.czech)
+        translate(key, self.wizard.language)
     }
 
     fn fields(&self) -> Vec<Field> {
@@ -102,31 +106,44 @@ impl App {
             |name, value: &String, secret| Field::Input(self.tr(name), value.clone(), secret);
         let mut fields = match w.step {
             0 => vec![
-                choices(
-                    "Language / Jazyk",
-                    &[("en", "English"), ("cs", "Čeština")],
-                    if w.czech { "cs" } else { "en" },
-                ),
-                Field::Action(self.tr("Open Live Shell")),
-                Field::Action(self.tr("Install UFlinux")),
+                Field::Picker(Kind::Display, w.language.native()),
+                Field::Action(self.tr(mark("Open Live Shell"))),
+                Field::Action(self.tr(mark("Install UFlinux"))),
             ],
-            1 => vec![Field::Choice(
-                self.tr("Keyboard layout"),
-                keyboard_choices(),
-                w.keyboard.clone(),
-            )],
+            1 => {
+                let p = w.preferences();
+                let region = if p.region == "auto" {
+                    self.tr(mark("Follow display language"))
+                } else {
+                    uflinux_locale::name(&p.region, w.language.locale)
+                };
+                vec![
+                    Field::Picker(
+                        Kind::Region,
+                        format!("{}  ‹ {region} ›", self.tr(mark("Regional formats"))),
+                    ),
+                    Field::Picker(
+                        Kind::Keyboard,
+                        format!(
+                            "{}  ‹ {} ›",
+                            self.tr(mark("Keyboard layout")),
+                            uflinux_locale::keyboard_name(&p.keyboard_id(), w.language.locale)
+                        ),
+                    ),
+                ]
+            }
             2 => vec![choices(
-                "Installation source",
+                mark("Installation source"),
                 &[
-                    ("media", "Signed installation media"),
-                    ("online", "Media and Alpine mirrors"),
+                    ("media", mark("Signed installation media")),
+                    ("online", mark("Media and Alpine mirrors")),
                 ],
                 if w.online { "online" } else { "media" },
             )],
             3 => vec![
-                input("Find a city or time zone", &self.query, false),
+                input(mark("Find a city or time zone"), &self.query, false),
                 Field::Choice(
-                    self.tr("Time zone"),
+                    self.tr(mark("Time zone")),
                     zones::search(&self.query)
                         .map(|zone| (zone.id.clone(), zone.id.replace('_', " ")))
                         .collect(),
@@ -137,7 +154,7 @@ impl App {
                 let mut fields = vec![
                     Field::Drives,
                     choices(
-                        "Installation method",
+                        mark("Installation method"),
                         &[
                             ("erase", "Erase disk and install UFlinux"),
                             ("prepared", "Use prepared partitions"),
@@ -147,8 +164,8 @@ impl App {
                 ];
                 if w.prepared {
                     for (root, title, value) in [
-                        (true, "Root partition", &w.root),
-                        (false, "Boot partition", &w.boot),
+                        (true, mark("Root partition"), &w.root),
+                        (false, mark("Boot partition"), &w.boot),
                     ] {
                         let partitions = w
                             .selected_disk()
@@ -162,10 +179,10 @@ impl App {
                                     (
                                         p.path.clone(),
                                         format!(
-                                            "{} · {} · {:.1} GiB",
+                                            "{} · {} · {} GiB",
                                             p.path,
                                             p.fstype.as_deref().unwrap_or(""),
-                                            p.size as f64 / 1024_f64.powi(3)
+                                            gib(p.size, w.preferences().formats())
                                         ),
                                     )
                                 })
@@ -175,46 +192,46 @@ impl App {
                     }
                 } else {
                     fields.push(choices(
-                        "Root filesystem",
+                        mark("Root filesystem"),
                         &[("xfs", "XFS"), ("f2fs", "F2FS")],
                         w.filesystem.name(),
                     ));
                 }
                 fields.push(Field::Action(self.tr(if self.loading {
-                    "Looking for disks…"
+                    mark("Looking for disks…")
                 } else {
-                    "Refresh drives"
+                    mark("Refresh drives")
                 })));
                 fields
             }
             5 => vec![
-                input("Your name", &w.account.name, false),
-                input("Username", &w.account.user, false),
-                input("Computer name", &w.account.hostname, false),
-                input("Password", &w.account.password, true),
-                input("Repeat password", &w.repeat, true),
+                input(mark("Your name"), &w.account.name, false),
+                input(mark("Username"), &w.account.user, false),
+                input(mark("Computer name"), &w.account.hostname, false),
+                input(mark("Password"), &w.account.password, true),
+                input(mark("Repeat password"), &w.repeat, true),
             ],
             6 => vec![
                 Field::Review,
                 choices(
-                    "I understand the listed disk changes",
-                    &[("no", "No"), ("yes", "Yes")],
+                    mark("I understand the listed disk changes"),
+                    &[("no", mark("No")), ("yes", mark("Yes"))],
                     if w.acknowledgement { "yes" } else { "no" },
                 ),
             ],
             7 if self.done => vec![
-                Field::Action(self.tr("Restart now")),
-                Field::Action(self.tr("Continue live session")),
+                Field::Action(self.tr(mark("Restart now"))),
+                Field::Action(self.tr(mark("Continue live session"))),
             ],
             7 => Vec::new(),
             _ => Vec::new(),
         };
         if (1..=6).contains(&w.step) {
-            fields.push(Field::Action(self.tr("Back")));
+            fields.push(Field::Action(self.tr(mark("Back"))));
             fields.push(Field::Action(self.tr(if w.step == 6 {
-                "Install"
+                mark("Install")
             } else {
-                "Next"
+                mark("Next")
             })));
         }
         fields
@@ -277,7 +294,7 @@ impl App {
                     self.wizard.step = 7;
                     self.page_changed();
                     self.running = true;
-                    self.phase = self.tr("Preparing storage");
+                    self.phase = self.tr(mark("Preparing storage"));
                     let sender = self.sender.clone();
                     let logs = self.logs.clone();
                     let new_logs = self.new_logs.clone();
@@ -305,8 +322,6 @@ impl App {
     fn choose(&mut self, value: &str) {
         let w = &mut self.wizard;
         match (w.step, self.focus) {
-            (0, 0) => w.czech = value == "cs",
-            (1, 0) => w.keyboard = value.into(),
             (2, 0) => w.online = value == "online",
             (3, 1) => {
                 w.timezone = value.into();
@@ -357,9 +372,25 @@ impl App {
         if key.kind == KeyEventKind::Release {
             return false;
         }
+        if let Some(picker) = self.picker.as_mut() {
+            match key.code {
+                KeyCode::Esc => self.picker = None,
+                KeyCode::Enter => {
+                    if let Some(id) = picker.selected() {
+                        self.wizard.select(picker.kind, id);
+                        self.wizard.edit(self.wizard.step);
+                        self.picker = None;
+                    }
+                }
+                code => picker.key(code),
+            }
+            return false;
+        }
         if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('c') {
             if self.running || self.restarting {
-                self.error = self.tr("Keep your computer powered on until installation finishes.");
+                self.error = self.tr(mark(
+                    "Keep your computer powered on until installation finishes.",
+                ));
             }
             return !(self.running || self.restarting);
         }
@@ -519,6 +550,9 @@ impl App {
                         );
                         self.choose(&choices[next].0);
                     }
+                    Some(Field::Picker(kind, _)) => {
+                        self.picker = Some(picker::Picker::new(*kind, self))
+                    }
                     Some(Field::Drives) => self.drive_key(key.code),
                     Some(Field::Input(..)) if activate => self.editing = true,
                     Some(Field::Action(_)) if activate => match (self.wizard.step, self.focus) {
@@ -609,11 +643,12 @@ impl App {
                 match result {
                     Ok(()) => {
                         self.done = true;
-                        self.phase = self.tr("Installation complete");
+                        self.phase = self.tr(mark("Installation complete"));
                     }
                     Err(e) => {
                         self.error = self.tr(&e);
-                        self.phase = self.tr("Installation failed. The target may be incomplete.");
+                        self.phase =
+                            self.tr(mark("Installation failed. The target may be incomplete."));
                     }
                 }
             }
@@ -623,13 +658,18 @@ impl App {
                 self.restarting = false;
                 match result {
                     Ok(()) => self.restart_accepted = true,
-                    Err(error) => self.error = format!("{} {error}", self.tr("Restart failed.")),
+                    Err(error) => {
+                        self.error = format!("{} {error}", self.tr(mark("Restart failed.")))
+                    }
                 }
             }
         }
     }
 
     fn draw(&mut self, frame: &mut Frame) {
+        if let Some(picker) = &self.picker {
+            return picker.draw(self, frame);
+        }
         let area = frame.area();
         let rows = Layout::vertical([
             Constraint::Length(2),
@@ -685,7 +725,7 @@ impl App {
         .split(content);
         frame.render_widget(
             Paragraph::new(self.tr(if self.wizard.step == 0 {
-                "Welcome to UFlinux"
+                mark("Welcome to UFlinux")
             } else {
                 STEPS[self.wizard.step]
             }))
@@ -710,11 +750,11 @@ impl App {
         let mut lines = Vec::new();
         if self.wizard.step == 6 {
             lines.push(Line::from(if self.focus == 0 {
-                self.tr("› Review disk changes · ←→ Scroll")
+                self.tr(mark("› Review disk changes · ←→ Scroll"))
                     .fg(accent)
                     .bold()
             } else {
-                self.tr("  Review disk changes").into()
+                self.tr(mark("  Review disk changes")).into()
             }));
             if let Ok(rows) = self.wizard.review() {
                 lines.extend(
@@ -724,9 +764,9 @@ impl App {
             }
             lines.push(
                 self.tr(if self.wizard.prepared {
-                    "Boot files and bootloader sectors may be replaced."
+                    mark("Boot files and bootloader sectors may be replaced.")
                 } else {
-                    "All data on the selected disk will be erased."
+                    mark("All data on the selected disk will be erased.")
                 })
                 .fg(Color::Yellow)
                 .into(),
@@ -739,6 +779,13 @@ impl App {
         }
         if self.wizard.step == 3 && !self.time.is_empty() {
             lines.push(self.time.clone().into());
+        }
+        if self.wizard.step == 1 {
+            let [number, date, long, time] =
+                uflinux_locale::preview(self.wizard.preferences().formats());
+            lines.push(Line::from(format!("{number} · {date} · {time}")));
+            lines.push(Line::from(long));
+            lines.push(Line::from(""));
         }
         let mut focus_row = lines.len();
         for (i, field) in self.fields().into_iter().enumerate() {
@@ -762,7 +809,10 @@ impl App {
                         inline
                     };
                     if self.wizard.step == 3 && values.is_empty() {
-                        line.push_str(&format!("\n    {}", self.tr("No matching time zones")));
+                        line.push_str(&format!(
+                            "\n    {}",
+                            self.tr(mark("No matching time zones"))
+                        ));
                     }
                     if i == self.focus && values.len() > 2 {
                         let start = current.map_or(0, |p| p.saturating_sub(1));
@@ -788,6 +838,7 @@ impl App {
                         ""
                     }
                 ),
+                Field::Picker(_, value) => value,
                 Field::Action(title) => format!("[ {title} ]"),
                 Field::Drives | Field::Review => continue,
             };
@@ -817,11 +868,7 @@ impl App {
     }
 
     fn draw_welcome(&self, frame: &mut Frame, area: Rect) {
-        let language = if self.wizard.czech {
-            "Čeština"
-        } else {
-            "English"
-        };
+        let language = self.wizard.language.native();
         let choices = Layout::vertical([
             Constraint::Length(if area.height >= 11 { 3 } else { 1 }),
             Constraint::Min(0),
@@ -833,8 +880,11 @@ impl App {
             Style::default()
         };
         frame.render_widget(
-            Paragraph::new(format!("{}  < {language} >", self.tr("Language / Jazyk")))
-                .style(language_style),
+            Paragraph::new(format!(
+                "{}  < {language} >",
+                self.tr(mark("Display language"))
+            ))
+            .style(language_style),
             choices[0],
         );
         let mut action_area = choices[1];
@@ -844,13 +894,13 @@ impl App {
             .split(action_area);
         for (i, (title, description, glyph)) in [
             (
-                "Open Live Shell",
-                "Use the live system from the command line.",
+                mark("Open Live Shell"),
+                mark("Use the live system from the command line."),
                 "[>_]",
             ),
             (
-                "Install UFlinux",
-                "Choose how to install UFlinux on this computer.",
+                mark("Install UFlinux"),
+                mark("Choose how to install UFlinux on this computer."),
                 "[==]",
             ),
         ]
@@ -885,9 +935,9 @@ impl App {
         if disks.is_empty() {
             frame.render_widget(
                 Paragraph::new(self.tr(if self.loading {
-                    "Looking for disks…"
+                    mark("Looking for disks…")
                 } else {
-                    "No available disks found."
+                    mark("No available disks found.")
                 }))
                 .wrap(Wrap { trim: true }),
                 area,
@@ -953,8 +1003,8 @@ impl App {
                 let mut lines = vec![ratatui::text::Line::styled(heading, style)];
                 if card.height >= 2 {
                     let info = format!(
-                        "{:.1} GiB  {}{}",
-                        device.size as f64 / 1024_f64.powi(3),
+                        "{} GiB  {}{}",
+                        gib(device.size, self.wizard.preferences().formats()),
                         device.path,
                         device
                             .tran
@@ -1000,7 +1050,7 @@ impl App {
         ])
         .split(area);
         let phase = if self.restarting {
-            self.tr("Restarting…")
+            self.tr(mark("Restarting…"))
         } else {
             self.phase.clone()
         };
@@ -1039,15 +1089,23 @@ impl App {
 
     fn draw_footer(&self, frame: &mut Frame, area: Rect) {
         let hint = if self.wizard.step == 7 && !self.done {
-            self.tr("↑↓ Scroll log")
+            self.tr(mark("↑↓ Scroll log"))
         } else if self.wizard.step == 7 {
-            self.tr("↑↓ Move · Enter/Space Activate · PgUp/PgDn Log")
+            self.tr(mark("↑↓ Move · Enter/Space Activate · PgUp/PgDn Log"))
         } else if self.editing {
-            self.tr("Enter Finish editing · ↑↓ Move")
+            self.tr(mark("Enter Finish editing · ↑↓ Move"))
         } else {
-            self.tr("↑↓ Move · ←→ Change · Enter/Space Activate")
+            self.tr(mark("↑↓ Move · ←→ Change · Enter/Space Activate"))
         };
         let mut lines = vec![Line::from(hint)];
+        if self.wizard.step == 0 && self.wizard.language.fallback("uflinux-installer") {
+            lines.insert(
+                0,
+                Line::from(self.tr(mark(
+                    "English installer · selected language will be installed",
+                ))),
+            );
+        }
         if !self.error.is_empty() {
             lines.insert(0, Line::from(self.error.clone().fg(Color::Yellow)));
         }
@@ -1194,7 +1252,10 @@ mod tests {
 
     fn app() -> App {
         let (sender, _) = mpsc::channel();
-        App::new(sender)
+        // English snapshots exercise layout independently of the test host.
+        let mut app = App::new(sender);
+        app.wizard.language = Language::from_code("en");
+        app
     }
 
     fn key(app: &mut App, code: KeyCode) -> bool {
@@ -1215,10 +1276,39 @@ mod tests {
     }
 
     #[test]
+    fn picker_filters_and_preserves_choices() {
+        let mut a = app();
+        key(&mut a, KeyCode::Enter);
+        for c in "zzz-unknown".chars() {
+            key(&mut a, KeyCode::Char(c));
+        }
+        key(&mut a, KeyCode::Enter);
+        assert!(a.picker.as_ref().unwrap().selected().is_none());
+        assert!(!key(&mut a, KeyCode::Esc));
+        assert_eq!(a.wizard.language.code, "en");
+        a.wizard.step = 1;
+        for (focus, query) in [(0, "de_de"), (1, "cz:qwerty")] {
+            a.focus = focus;
+            key(&mut a, KeyCode::Enter);
+            for c in query.chars() {
+                key(&mut a, KeyCode::Char(c));
+            }
+            key(&mut a, KeyCode::Enter);
+        }
+        a.wizard.select(Kind::Display, "fr_FR.UTF-8");
+        assert_eq!(a.wizard.region, "de_DE.UTF-8");
+        assert_eq!(a.wizard.keyboard_variant, "qwerty");
+        assert_eq!(a.wizard.keyboard, "cz");
+    }
+    #[test]
     fn welcome_choices_have_distinct_outcomes() {
         let mut install = app();
-        key(&mut install, KeyCode::Right);
-        assert!(install.wizard.czech);
+        key(&mut install, KeyCode::Enter);
+        for c in "cs_cz".chars() {
+            key(&mut install, KeyCode::Char(c));
+        }
+        key(&mut install, KeyCode::Enter);
+        assert_eq!(install.wizard.language.code, "cs");
         key(&mut install, KeyCode::Down);
         key(&mut install, KeyCode::Down);
         assert!(!key(&mut install, KeyCode::Enter));
@@ -1466,4 +1556,8 @@ mod tests {
             assert!(text.contains("[-] [=] /dev/vdc"));
         }
     }
+}
+
+const fn mark(s: &str) -> &str {
+    s
 }

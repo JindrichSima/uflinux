@@ -112,7 +112,7 @@ impl AppChooser {
             app_id,
             parent_window,
             activation_token: options.activation_token.clone(),
-            title: rust_i18n::t!("choose_an_application").into(),
+            title: crate::tr("Choose an application").into(),
             choices,
             filename: options.filename,
             content_type: options.content_type,

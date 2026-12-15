@@ -1,0 +1,35 @@
+DOMAIN = uflinux-settings
+LOCALEDIR ?= /usr/share/locale
+POS := $(sort $(wildcard *.po))
+.PHONY: pot update check install $(DOMAIN).pot
+pot: $(DOMAIN).pot
+$(DOMAIN).pot:
+	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kcapture_label -kui_label -ksummary:3 -kchoose:2 -kmark -ktranslate -ktrn:1,2 -ktrc:1c,2 -krow -kdescription -ktitle -kbutton:2 -kgroup_box -kgroup:2 -kcombo_row:2 -kslider:2 -kdialog:2 -kempty -o $@ $$(find ../../core/src/model.rs ../../app/src ../../shared ../../start-menu/src ../../desktop/src ../../daemon/src/ctl.rs -name "*.rs" | LC_ALL=C sort)
+	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../../data/org.uflinux.Settings.desktop
+	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../../data/org.uflinux.settings.policy
+	sed -i '/^"POT-Creation-Date:/d' $@
+update: pot
+	@set -e; for po in $(POS); do msgmerge -U --backup=none "$$po" $(DOMAIN).pot; done
+check:
+	@set -e; while read -r locale; do \
+	  case "$$locale" in \#*|"") continue;; esac; test -f "$$locale.po"; \
+	done < GNOME-LINGUAS
+	@set -e; for po in $(POS); do msgfmt --check -o /dev/null "$$po"; done
+	@msgcmp cs.po $(DOMAIN).pot
+install: check
+	@set -e; for po in $(POS); do \
+	  dir="$(DESTDIR)$(LOCALEDIR)/$${po%.po}/LC_MESSAGES"; \
+	  mkdir -p "$$dir"; msgfmt "$$po" -o "$$dir/$(DOMAIN).mo"; \
+	done
+
+	@set -e; temp=$$(mktemp -d); trap 'rm -rf "$$temp"' EXIT; \
+	for po in $(POS); do cp "$$po" "$$temp"; echo "$${po%.po}" >> "$$temp/LINGUAS"; done; \
+	sed '/^[A-Za-z][A-Za-z]*\[/d' ../../data/org.uflinux.Settings.desktop > "$$temp/org.uflinux.Settings.desktop"; \
+	mkdir -p "$(DESTDIR)/usr/share/applications"; \
+	msgfmt --desktop -d "$$temp" --template="$$temp/org.uflinux.Settings.desktop" -o "$(DESTDIR)/usr/share/applications/org.uflinux.Settings.desktop"
+
+	@set -e; temp=$$(mktemp -d); trap 'rm -rf "$$temp"' EXIT; \
+	for po in $(POS); do cp "$$po" "$$temp"; echo "$${po%.po}" >> "$$temp/LINGUAS"; done; \
+	sed '/^[[:space:]]*<[^>]* xml:lang=/d' ../../data/org.uflinux.settings.policy > "$$temp/org.uflinux.settings.policy"; \
+	mkdir -p "$(DESTDIR)/usr/share/polkit-1/actions"; \
+	GETTEXTDATADIRS="$(CURDIR)" msgfmt --xml -d "$$temp" --template="$$temp/org.uflinux.settings.policy" -o "$(DESTDIR)/usr/share/polkit-1/actions/org.uflinux.settings.policy"

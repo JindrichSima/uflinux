@@ -186,7 +186,7 @@ fn handle_event(weak: &Weak<App>, event: Event) {
     app.authorization_active.set(true);
     let window = gtk::ApplicationWindow::builder()
         .application(&app.application)
-        .title("Authentication Required")
+        .title(crate::tr("Authentication Required"))
         .default_width(380)
         .resizable(false)
         .modal(true)
@@ -213,8 +213,8 @@ fn handle_event(weak: &Weak<App>, event: Event) {
     });
     column.append(&entry);
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    let cancel = gtk::Button::with_label("Cancel");
-    let authenticate = gtk::Button::with_label("Authenticate");
+    let cancel = gtk::Button::with_label(&crate::tr("Cancel"));
+    let authenticate = gtk::Button::with_label(&crate::tr("Authenticate"));
     authenticate.add_css_class("suggested-action");
     buttons.append(&cancel);
     buttons.append(&authenticate);

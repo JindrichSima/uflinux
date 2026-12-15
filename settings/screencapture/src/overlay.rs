@@ -63,8 +63,11 @@ impl Controls {
         self.area_hint.set_visible(area);
         self.window_list.set_visible(self.window.is_active());
         self.dim.set_visible(!area);
-        self.capture
-            .set_label(if record { "Start Recording" } else { "Capture" });
+        self.capture.set_label(&if record {
+            crate::tr("Start Recording")
+        } else {
+            crate::tr("Capture")
+        });
         self.capture.set_sensitive(self.target().is_some());
     }
 }
@@ -94,8 +97,8 @@ pub fn show(
         .css_classes(["uflinux-capture-card"])
         .build();
 
-    let screenshot = gtk::ToggleButton::with_label("Screenshot");
-    let record = gtk::ToggleButton::with_label("Record");
+    let screenshot = gtk::ToggleButton::with_label(&crate::tr("Screenshot"));
+    let record = gtk::ToggleButton::with_label(&crate::tr("Record"));
     record.set_group(Some(&screenshot));
     record.set_sensitive(recording_allowed && direct_recording.is_none());
     if direct_recording == Some(true) {
@@ -104,9 +107,9 @@ pub fn show(
         screenshot.set_active(true);
     }
 
-    let screen = gtk::ToggleButton::with_label("Screen");
-    let window = gtk::ToggleButton::with_label(CaptureTarget::Window.label());
-    let area = gtk::ToggleButton::with_label("Area");
+    let screen = gtk::ToggleButton::with_label(&crate::tr("Screen"));
+    let window = gtk::ToggleButton::with_label(&crate::tr(CaptureTarget::Window.label()));
+    let area = gtk::ToggleButton::with_label(&crate::tr("Area"));
     window.set_group(Some(&screen));
     area.set_group(Some(&screen));
     match initial_target {
@@ -133,11 +136,11 @@ pub fn show(
         card.append(&targets);
     }
 
-    let area_hint = gtk::Label::new(Some("Drag to select an area"));
+    let area_hint = gtk::Label::new(Some(&crate::tr("Drag to select an area")));
     card.append(&area_hint);
 
     let window_list = gtk::Box::new(gtk::Orientation::Vertical, 4);
-    let window_hint = gtk::Label::new(Some("Finding windows…"));
+    let window_hint = gtk::Label::new(Some(&crate::tr("Finding windows…")));
     let windows = gtk::ListBox::new();
     windows.set_selection_mode(gtk::SelectionMode::Single);
     windows.add_css_class("boxed-list");
@@ -155,8 +158,8 @@ pub fn show(
 
     let actions = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     actions.set_halign(gtk::Align::Center);
-    let cancel = gtk::Button::with_label("Cancel");
-    let capture = gtk::Button::with_label("Capture");
+    let cancel = gtk::Button::with_label(&crate::tr("Cancel"));
+    let capture = gtk::Button::with_label(&crate::tr("Capture"));
     capture.add_css_class("suggested-action");
     actions.append(&cancel);
     actions.append(&capture);
@@ -276,7 +279,7 @@ pub fn show(
                 };
                 match result {
                     Ok(windows) if windows.is_empty() => {
-                        window_hint.set_text("No windows available")
+                        window_hint.set_text(&crate::tr("No windows available"))
                     }
                     Ok(windows) => {
                         for window in windows {

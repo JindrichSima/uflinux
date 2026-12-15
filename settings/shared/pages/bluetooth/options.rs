@@ -39,7 +39,7 @@ pub(super) fn populate(app: &Rc<App>, body: &gtk::Box, d: &BluetoothDevice, quic
         return;
     }
     if d.object_push {
-        let send = gtk::Button::with_label("Send Files…");
+        let send = gtk::Button::with_label(&crate::widgets::tr("Send Files…"));
         let weak = Rc::downgrade(app);
         let path = d.path.clone();
         send.connect_clicked(move |_| {
@@ -47,7 +47,7 @@ pub(super) fn populate(app: &Rc<App>, body: &gtk::Box, d: &BluetoothDevice, quic
             glib::MainContext::default().spawn_local(async move {
                 let Some(app) = weak.upgrade() else { return };
                 let chooser = gtk::FileDialog::builder()
-                    .title("Send via Bluetooth")
+                    .title(crate::widgets::tr("Send via Bluetooth"))
                     .accept_label("Send")
                     .build();
                 let Ok(list) = chooser.open_multiple_future(app.parent().as_ref()).await else {
@@ -145,7 +145,7 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
             glib::MainContext::default().spawn_local(async move {
                 let Some(app) = weak.upgrade() else { return };
                 let chooser = gtk::FileDialog::builder()
-                    .title("Sync latest readings to a folder")
+                    .title(crate::widgets::tr("Sync latest readings to a folder"))
                     .build();
                 if let Ok(folder) = chooser.select_folder_future(app.parent().as_ref()).await
                     && let Some(path) = folder
@@ -153,7 +153,7 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
                         .and_then(|p| p.into_os_string().into_string().ok())
                     && let Some(b) = button.upgrade()
                 {
-                    b.set_label("Change folder…");
+                    b.set_label(&crate::widgets::tr("Change folder…"));
                     b.set_tooltip_text(Some(&path));
                     target.replace(Some(path));
                     check.set_sensitive(true);
@@ -278,7 +278,7 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
         .map(|c| (c.id.clone(), c.value.clone()))
         .collect::<std::collections::BTreeMap<_, _>>();
     let preset = gtk::Entry::builder()
-        .placeholder_text("New preset name")
+        .placeholder_text(crate::widgets::tr("New preset name"))
         .max_length(48)
         .build();
     let mut remove = vec![];
@@ -301,7 +301,7 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
             );
             group.append_row(&row("Apply on connection", &auto));
             for name in &names {
-                let delete = gtk::CheckButton::with_label("Remove");
+                let delete = gtk::CheckButton::with_label(&crate::widgets::tr("Remove"));
                 group.append_row(&row(name, &delete));
                 remove.push((name.clone(), delete));
             }
@@ -417,7 +417,7 @@ fn application_rules(
     for (id, label) in apps {
         let controls = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         let route = gtk::CheckButton::builder()
-            .label("Route here")
+            .label(crate::widgets::tr("Route here"))
             .active(p.route_apps.contains(&id))
             .build();
         if audio {

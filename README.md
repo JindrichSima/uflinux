@@ -86,6 +86,7 @@ for additional boot partitions. Board images overwrite the whole target device.
 - [Boot-image compression](docs/compression.md)
 - [Memory compression (zram and zswap)](docs/memory-compression.md)
 - [Optimization audit](docs/optimization-audit.md)
+- [Desktop frame pacing and resource usage plan](docs/desktop-smoothness-plan.md)
 - [Installation and updates](docs/installing.md)
 - [Device disk images for boards and virtual machines](docs/device-images.md)
 - [Architecture coverage and validation](docs/architectures.md)

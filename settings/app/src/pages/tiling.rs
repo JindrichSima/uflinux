@@ -21,7 +21,7 @@ struct Page {
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let options = group(parent, "Window snapping");
-    options.set_description(Some("Drag a window toward the top center of the screen and release it over a tile. The very top edge still maximizes."));
+    options.set_description(Some(&crate::widgets::tr("Drag a window toward the top center of the screen and release it over a tile. The very top edge still maximizes.")));
     let switches = [
         "Tiling flyout",
         "Show drag indicator",
@@ -49,7 +49,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     options.add(&gap_row);
 
     let layouts = group(parent, "Layouts");
-    let add = gtk::Button::with_label("New Layout");
+    let add = gtk::Button::with_label(&crate::widgets::tr("New Layout"));
     add.add_css_class("pill");
     layouts.set_header_suffix(Some(&add));
     let gallery = gtk::FlowBox::builder()
@@ -61,7 +61,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         .row_spacing(6)
         .build();
     layouts.add(&gallery);
-    let reset = gtk::Button::with_label("Restore Defaults");
+    let reset = gtk::Button::with_label(&crate::widgets::tr("Restore Defaults"));
     reset.set_halign(gtk::Align::Center);
     parent.append(&reset);
     let page = Rc::new(Page {
@@ -213,7 +213,7 @@ impl Page {
             .heading(title)
             .body(body)
             .build();
-        alert.add_response("cancel", "Cancel");
+        alert.add_response("cancel", &crate::widgets::tr("Cancel"));
         alert.add_response("confirm", label);
         alert.set_response_appearance("confirm", adw::ResponseAppearance::Destructive);
         alert.set_close_response("cancel");
@@ -648,12 +648,12 @@ impl Page {
         let name = gtk::Entry::builder()
             .text(&layout.name)
             .max_length(48)
-            .placeholder_text("Layout name")
+            .placeholder_text(crate::widgets::tr("Layout name"))
             .build();
-        name.update_property(&[gtk::accessible::Property::Label("Layout name")]);
+        name.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Layout name"))]);
         content.append(&name);
         let instructions = gtk::Label::builder()
-            .label("Select a tile to split it. Drag a divider or adjust its position below.")
+            .label(crate::widgets::tr("Select a tile to split it. Drag a divider or adjust its position below."))
             .wrap(true)
             .xalign(0.)
             .build();
@@ -668,13 +668,13 @@ impl Page {
         preview.append(&canvas);
         content.append(&preview);
         let pick = gtk::DropDown::from_strings(&[]);
-        pick.update_property(&[gtk::accessible::Property::Label("Tile or divider")]);
+        pick.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Tile or divider"))]);
         let ratio = gtk::SpinButton::with_range(10., 90., 1.);
         ratio.update_property(&[gtk::accessible::Property::Label(
-            "Divider position in percent",
+            &crate::widgets::tr("Divider position in percent"),
         )]);
-        let undo = gtk::Button::with_label("Undo");
-        let merge = gtk::Button::with_label("Merge");
+        let undo = gtk::Button::with_label(&crate::widgets::tr("Undo"));
+        let merge = gtk::Button::with_label(&crate::widgets::tr("Merge"));
         let message = gtk::Label::new(None);
         message.set_wrap(true);
         message.add_css_class("error");
@@ -704,7 +704,7 @@ impl Page {
             .build();
         tools.set_halign(gtk::Align::Center);
         tools.append(&ed.pick);
-        tools.append(&gtk::Label::new(Some("Position (%)")));
+        tools.append(&gtk::Label::new(Some(&crate::widgets::tr("Position (%)"))));
         tools.append(&ed.ratio);
         content.append(&tools);
         let weak = Rc::downgrade(&ed);
@@ -772,7 +772,7 @@ impl Page {
             }
         });
         actions.append(&ed.undo);
-        let reset = gtk::Button::with_label("Reset");
+        let reset = gtk::Button::with_label(&crate::widgets::tr("Reset"));
         let weak = Rc::downgrade(&ed);
         reset.connect_clicked(move |_| {
             if let Some(ed) = weak.upgrade() {
@@ -789,7 +789,7 @@ impl Page {
         content.append(&ed.message);
         let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 10);
         buttons.append(&reset);
-        let cancel = gtk::Button::with_label("Cancel");
+        let cancel = gtk::Button::with_label(&crate::widgets::tr("Cancel"));
         let dialog = sheet.downgrade();
         cancel.connect_clicked(move |_| {
             if let Some(d) = dialog.upgrade() {
@@ -797,7 +797,7 @@ impl Page {
             }
         });
         buttons.append(&cancel);
-        let save = gtk::Button::with_label("Save");
+        let save = gtk::Button::with_label(&crate::widgets::tr("Save"));
         primary(&save);
         let weak = Rc::downgrade(self);
         let dialog = sheet.downgrade();
@@ -811,7 +811,7 @@ impl Page {
             let layouts = &mut settings.tiling.layouts;
             if let Some(i) = index {
                 if layouts.get(i) != source.as_ref() {
-                    ed.message.set_text("Layouts changed. Reopen this editor.");
+                    ed.message.set_text(&crate::widgets::tr("Layouts changed. Reopen this editor."));
                     return;
                 }
                 layouts[i] = candidate;

@@ -5,7 +5,6 @@ use {
         glib::{self, MainContext},
         prelude::{BoxExt, ButtonExt, EditableExt, GtkWindowExt, WidgetExt},
     },
-    rust_i18n::t,
     std::path::Path,
     tokio::sync::oneshot::Receiver,
 };
@@ -42,21 +41,21 @@ impl AccountUi {
         context: MainContext,
         close_on_close: Receiver<()>,
     ) {
-        let title = t!("share_information");
+        let title = crate::tr("Share Information");
         let subtitle = if let Some(reason) = &self.reason {
             format!(
                 "{} ({})",
-                t!("application_wants_to_access_information"),
+                crate::tr("An application wants to access your information"),
                 reason
             )
         } else {
-            t!("application_wants_to_access_information").into()
+            crate::tr("An application wants to access your information").into()
         };
 
         let dialog = crate::gui::dialog::CustomDialog::new(&title, true);
 
-        let cancel_button = Button::with_label(&t!("deny_action"));
-        let ok_button = Button::with_label(&t!("share_action"));
+        let cancel_button = Button::with_label(&crate::tr("Deny"));
+        let ok_button = Button::with_label(&crate::tr("_Share"));
         ok_button.add_css_class("suggested-action");
 
         dialog.action_area.append(&cancel_button);

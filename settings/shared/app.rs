@@ -57,22 +57,25 @@ pub struct App {
     pub background_request: RefCell<Option<Rc<dyn Fn()>>>,
     pub local_action: RefCell<Option<LocalAction>>,
 }
+const fn mark(s: &str) -> &str { s }
+
 pub const PAGES: &[(&str, &str)] = &[
-    ("network", "Network"),
-    ("bluetooth", "Bluetooth"),
-    ("displays", "Displays"),
-    ("audio", "Sound"),
-    ("power", "Power"),
-    ("performance", "Performance"),
-    ("default-apps", "Default Applications"),
-    ("datetime", "Date & Time"),
-    ("appearance", "Appearance"),
-    ("tiling", "Window Tiling"),
-    ("screen-capture", "Screen Capture"),
-    ("remote-desktop", "Remote Desktop"),
-    ("printing", "Printing"),
-    ("nvidia", "NVIDIA Graphics"),
-    ("about", "About"),
+    ("network", mark("Network")),
+    ("bluetooth", mark("Bluetooth")),
+    ("displays", mark("Displays")),
+    ("audio", mark("Sound")),
+    ("power", mark("Power")),
+    ("performance", mark("Performance")),
+    ("default-apps", mark("Default Applications")),
+    ("datetime", mark("Date & Time")),
+    ("language", mark("Language & Region")),
+    ("appearance", mark("Appearance")),
+    ("tiling", mark("Window Tiling")),
+    ("screen-capture", mark("Screen Capture")),
+    ("remote-desktop", mark("Remote Desktop")),
+    ("printing", mark("Printing")),
+    ("nvidia", mark("NVIDIA Graphics")),
+    ("about", mark("About")),
 ];
 pub fn run() {
     let began = Instant::now();
@@ -545,7 +548,7 @@ impl App {
                 if let Some(execute) = local {
                     return execute(action.clone()).await;
                 }
-                if !desktop_mode {
+                if !desktop_mode && !matches!(action, Action::SetLocalization { .. }) {
                     let connection = gio::bus_get_future(gio::BusType::Session)
                         .await
                         .map_err(|error| error.to_string())?;
@@ -667,6 +670,7 @@ impl App {
                 "power" => "battery energy power saver suspend sleep button shutdown tlp",
                 "performance" => "cpu vulnerabilities mitigations speculative speed slowdown boot restart spectre meltdown",
                 "default-apps" => "browser mail email files documents music video associations",
+                "language" => "locale region language keyboard layout formats",
                 "datetime" => "clock timezone calendar sntp synchronization",
                 "appearance" => "wallpaper background picture color",
                 "about" => "system information memory processor cpu kernel version storage graphics",
@@ -720,6 +724,9 @@ impl App {
     }
     pub fn open_quick(self: &Rc<Self>, output: String, panel: &str) {
         if self.desktop_mode {
+            // The resident shell does not run Settings' command-line handler.
+            self.activation.set(Instant::now());
+            self.first_frame.set(false);
             self.open_desktop_quick(output, panel);
             return;
         }
@@ -735,12 +742,12 @@ impl App {
         self.quick_panel.replace(panel.to_string());
         let window = gtk::ApplicationWindow::builder()
             .application(&self.application)
-            .title(match panel {
+            .title(widgets::tr(match panel {
                 "bluetooth" => "Bluetooth",
                 "sound" => "Sound",
                 "power" => "Power",
                 _ => "Network",
-            })
+            }))
             .default_width(400)
             .resizable(false)
             .decorated(false)
@@ -928,6 +935,11 @@ impl App {
         }
     }
     fn report_first_frame<W: IsA<gtk::Widget>>(self: &Rc<Self>, window: &W) {
+        // An unavailable settings backend may never send the first snapshot.
+        // Do not keep a frame clock ticking just for benchmark instrumentation.
+        if std::env::var_os("UFLINUX_SETTINGS_BENCH").is_none() {
+            return;
+        }
         let began = self.frame_start();
         let panel = self.quick_panel.borrow().clone();
         let app = Rc::downgrade(self);
@@ -940,14 +952,12 @@ impl App {
                 let target = token.clone();
                 let panel = panel.clone();
                 let id = clock.connect_after_paint(move |clock| {
-                    if std::env::var_os("UFLINUX_SETTINGS_BENCH").is_some() {
-                        eprintln!("UFLINUX_FIRST_FRAME_MS={}", began.elapsed().as_millis());
-                        eprintln!(
-                            "UFLINUX_QUICK_PAINT_US={} panel={}",
-                            glib::monotonic_time(),
-                            panel
-                        );
-                    }
+                    eprintln!("UFLINUX_FIRST_FRAME_MS={}", began.elapsed().as_millis());
+                    eprintln!(
+                        "UFLINUX_QUICK_PAINT_US={} panel={}",
+                        glib::monotonic_time(),
+                        panel
+                    );
                     if let Some(id) = target.borrow_mut().take() {
                         clock.disconnect(id);
                     }

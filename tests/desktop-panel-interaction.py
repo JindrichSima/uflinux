@@ -15,6 +15,7 @@ import sys
 import time
 
 import pyatspi
+from pila_control import primary_size
 
 
 def pump():
@@ -56,6 +57,7 @@ def click(node):
     node.queryAction().doAction(0)
 
 
+width, height = primary_size()
 pointer_process = None
 
 def motion(x, y, settle=.2):
@@ -64,15 +66,15 @@ def motion(x, y, settle=.2):
         pointer_process.terminate()
         pointer_process.wait()
     pointer_process = subprocess.Popen([os.environ['UFLINUX_POINTER_DRIVER'], str(x), str(y),
-                                       str(x), str(y), '1280', '720', 'hover'])
+                                       str(x), str(y), str(width), str(height), 'hover'])
     time.sleep(settle)
 
 
 def hover(node, settle=.2):
     rect = node.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
     # GTK Wayland accessibility coordinates are relative to the layer
-    # surface; this fixture anchors its panel to the bottom of a 720px output.
-    motion(rect.x + rect.width // 2, 720 - rect.height // 2, settle=settle)
+    # surface; this fixture anchors its panel to the bottom of the test output.
+    motion(rect.x + rect.width // 2, height - rect.height // 2, settle=settle)
 
 
 def leave():
@@ -159,8 +161,8 @@ def check_preview_switches(failures):
                     # An accessible can disappear between enumeration and getState.
                     continue
                 if title in showing:
-                    if ('Preview of ' + title in showing) != (title != 'Duplicate'):
-                        failures.append('incorrect snapshot or fallback for ' + title)
+                    if title == 'Duplicate' and 'Preview of ' + title in showing:
+                        failures.append('ambiguous window was captured')
                     break
                 if showing:
                     missing_since = None
@@ -177,6 +179,16 @@ def check_preview_switches(failures):
             print(f'--- {title} appeared after {elapsed:.3f}s', flush=True)
             if elapsed > (.45 if index == 0 else .35):
                 failures.append('slow preview of ' + title)
+            if title != 'Duplicate':
+                deadline = time.monotonic() + 2
+                while time.monotonic() < deadline:
+                    pump()
+                    if any(n.name == 'Preview of ' + title and n.getState().contains(pyatspi.STATE_SHOWING)
+                           for n in nodes()):
+                        break
+                    time.sleep(.025)
+                else:
+                    failures.append('missing asynchronous snapshot for ' + title)
             if index == 0:
                 # The worker must exit while the card is still open.
                 time.sleep(.7)
@@ -191,8 +203,8 @@ def check_preview_switches(failures):
                 # of the task button, then cross the card's child widgets.
                 rect = tasks[app_id].queryComponent().getExtents(pyatspi.WINDOW_COORDS)
                 x = rect.x + rect.width // 2
-                for target, px, py in [('panel edge', x, 681), ('image', x, 600),
-                                       ('title', x - 30, 498), ('close button', x + 114, 498)]:
+                for target, px, py in [('panel edge', x, height - 39), ('image', x, height - 120),
+                                       ('title', x - 30, height - 222), ('close button', x + 114, height - 222)]:
                     motion(px, py, settle=.4)
                     if status()['popup'] != 'windows' or find(lambda n: n.name == title) is None:
                         failures.append('preview closed over the ' + target)
@@ -220,6 +232,9 @@ def check_preview_switches(failures):
             pump()
             return {n.name for n in nodes() if n.name.startswith('Preview of Grouped ')
                     and n.getState().contains(pyatspi.STATE_SHOWING)}
+        deadline = time.monotonic() + 2
+        while len(snapshots()) < 4 and time.monotonic() < deadline:
+            time.sleep(.025)
         if len(snapshots()) != 4:
             failures.append('expected four initial window snapshots')
         click(forward)
@@ -325,7 +340,7 @@ def main():
         for expected_title in ('UFLinux preview fixture', 'UFLinux preview updated'):
             hover(ptyxis, settle=0)
             # The card is built and captured offscreen, so nothing may be
-            # visible while the hover dwell and the capture are still running.
+            # visible before the hover dwell has elapsed.
             time.sleep(.1)
             if preview_state(expected_title)[0]:
                 failures.append('preview card appeared before the hover dwell expired')
@@ -333,12 +348,7 @@ def main():
             deadline = time.monotonic() + 4
             while time.monotonic() < deadline:
                 card, image = preview_state(expected_title)
-                if card:
-                    # Revealing a card whose thumbnail is still missing is the
-                    # pop-in this feature removes: the two must appear together.
-                    if not image:
-                        dump_tree()
-                        failures.append('preview card appeared before its thumbnail was painted')
+                if card and image:
                     preview = find(lambda n: n.name == expected_title)
                     break
                 time.sleep(.02)

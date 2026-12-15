@@ -295,7 +295,14 @@ impl Center {
             active: true,
             banner,
             time: glib::DateTime::now_local()
-                .and_then(|time| time.format("%H:%M"))
+                .map(|time| {
+                    uflinux_locale::format::wall_time(
+                        time.to_unix(),
+                        time.utc_offset().as_microseconds(),
+                        0,
+                    )
+                    .unwrap_or_else(|| time.format("%H:%M").unwrap_or_default().to_string())
+                })
                 .unwrap_or_default()
                 .into(),
         });
@@ -397,7 +404,7 @@ impl Center {
         let preferences = self.preferences.borrow();
         let header = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         let title = gtk::Label::builder()
-            .label("Notifications")
+            .label(crate::tr("Notifications"))
             .hexpand(true)
             .xalign(0.0)
             .build();
@@ -405,7 +412,7 @@ impl Center {
         header.append(&title);
         let dnd = gtk::ToggleButton::builder()
             .icon_name("notifications-disabled-symbolic")
-            .tooltip_text("Do Not Disturb")
+            .tooltip_text(crate::tr("Do Not Disturb"))
             .active(preferences.do_not_disturb)
             .build();
         drop(preferences);
@@ -418,7 +425,7 @@ impl Center {
             }
         });
         header.append(&dnd);
-        let clear = gtk::Button::with_label("Clear All");
+        let clear = gtk::Button::with_label(&crate::tr("Clear All"));
         clear.add_css_class("flat");
         let weak = Rc::downgrade(self);
         clear.connect_clicked(move |_| {
@@ -484,7 +491,7 @@ impl Center {
             .max_content_height(300)
             .propagate_natural_height(true)
             .build();
-        let empty = gtk::Label::new(Some("No notifications"));
+        let empty = gtk::Label::new(Some(&crate::tr("No notifications")));
         empty.add_css_class("dim-label");
         container.append(&empty);
         container.append(&scroll);
@@ -623,7 +630,7 @@ impl Center {
         let window = window.unwrap_or_else(|| {
             let window = gtk::ApplicationWindow::builder()
                 .application(&self.application)
-                .title("Notifications")
+                .title(crate::tr("Notifications"))
                 .decorated(false)
                 .resizable(false)
                 .build();
@@ -694,7 +701,7 @@ impl Center {
         let id = entry.id;
         let close = gtk::Button::from_icon_name("window-close-symbolic");
         close.add_css_class("flat");
-        close.set_tooltip_text(Some("Dismiss notification"));
+        close.set_tooltip_text(Some(&crate::tr("Dismiss notification")));
         let weak = Rc::downgrade(self);
         close.connect_clicked(move |_| {
             if let Some(center) = weak.upgrade() {
@@ -735,7 +742,7 @@ impl Center {
                 .selectable(in_history)
                 .build();
             if in_history && entry.body.chars().count() > 140 {
-                let expand = gtk::ToggleButton::with_label("Expand");
+                let expand = gtk::ToggleButton::with_label(&crate::tr("Expand"));
                 expand.add_css_class("flat");
                 let label = body.downgrade();
                 expand.connect_toggled(move |button| {
@@ -783,7 +790,7 @@ impl Center {
             let key = entry.app_key.clone();
             let button = gtk::ToggleButton::builder()
                 .icon_name("notifications-disabled-symbolic")
-                .tooltip_text("Mute banners from this app")
+                .tooltip_text(crate::tr("Mute banners from this app"))
                 .active(self.preferences.borrow().muted_banners.contains(&key))
                 .build();
             let weak = Rc::downgrade(self);

@@ -22,7 +22,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     });
     security.add(&active);
     let status = description("");
-    security.set_description(Some("Disabling mitigations can expose sensitive information to untrusted code, including websites. Performance impact varies by processor and workload."));
+    security.set_description(Some(&crate::widgets::tr("Disabling mitigations can expose sensitive information to untrusted code, including websites. Performance impact varies by processor and workload.")));
     let target = status.downgrade();
     app.bind_for(Surface::Full, &status, move |state| {
         if let Some(label) = target.upgrade() {
@@ -50,7 +50,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     });
     let startup = group(parent, "Startup");
     startup.set_description(Some(
-        "The boot menu provides access to recovery, verbose startup and firmware settings.",
+        &crate::widgets::tr("The boot menu provides access to recovery, verbose startup and firmware settings."),
     ));
     toggle(
         app,

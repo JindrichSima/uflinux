@@ -31,15 +31,27 @@ class SessionTests(unittest.TestCase):
 
     def test_vulkan_selection_and_fallback(self):
         cases = [
-            ({}, ['probe', 'zink'], 0),
-            ({'PROBE_FAIL': '1'}, ['probe', 'gles'], 0),
-            ({'INIT_FAIL': '1'}, ['probe', 'zink', 'gles'], 0),
-            ({'SESSION_FAIL': '1'}, ['probe', 'zink'], 7),
-            ({'UFLINUX_PILA_RENDERER': 'gles'}, ['gles'], 0),
-            ({'LIBGL_ALWAYS_SOFTWARE': '1'}, ['gles'], 0),
-            ({'MESA_LOADER_DRIVER_OVERRIDE': 'iris'}, ['iris'], 0),
-            ({'UFLINUX_RDS_SESSION': '1'}, ['gles'], 0),
-            ({'UFLINUX_RDS_SESSION': '1', 'WAYLAND_SOCKET': '3'}, ['gles'], 0),
+            ({}, ['gles'], 0),
+            ({'NATIVE_FAIL': '75'}, ['gles', 'probe', 'zink'], 0),
+            ({'NATIVE_FAIL': '75', 'PROBE_FAIL': '1'}, ['gles', 'probe', 'software'], 0),
+            ({'NATIVE_FAIL': '75', 'ZINK_FAIL': '75'}, ['gles', 'probe', 'zink', 'software'], 0),
+            ({'NATIVE_FAIL': '75', 'ZINK_FAIL': '1'}, ['gles', 'probe', 'zink'], 1),
+            ({'NATIVE_FAIL': '1'}, ['gles'], 1),
+            ({'NATIVE_FAIL': '75', 'PROBE_FAIL': '1', 'SOFTWARE_FAIL': '75'},
+             ['gles', 'probe', 'software'], 75),
+            ({'NATIVE_FAIL': '75', 'UFLINUX_PILA_RENDERER': 'gles', 'GSK_RENDERER': 'gl',
+              'EXPECTED_GSK': 'gl'}, ['gles', 'software'], 0),
+            ({'SESSION_FAIL': '75'}, ['gles'], 75),
+            ({'SESSION_FAIL': '7'}, ['gles'], 7),
+            ({'UFLINUX_PILA_RENDERER': 'gles', 'NATIVE_FAIL': '75'}, ['gles', 'software'], 0),
+            ({'UFLINUX_PILA_RENDERER': 'zink'}, ['probe', 'zink'], 0),
+            ({'UFLINUX_PILA_RENDERER': 'zink', 'ZINK_FAIL': '75'}, ['probe', 'zink', 'gles'], 0),
+            ({'UFLINUX_PILA_RENDERER': 'zink', 'PROBE_FAIL': '1'}, ['probe', 'gles'], 0),
+            ({'LIBGL_ALWAYS_SOFTWARE': '1'}, ['override'], 0),
+            ({'GALLIUM_DRIVER': 'iris'}, ['override'], 0),
+            ({'MESA_LOADER_DRIVER_OVERRIDE': 'iris'}, ['override'], 0),
+            ({'UFLINUX_RDS_SESSION': '1'}, ['override'], 0),
+            ({'UFLINUX_RDS_SESSION': '1', 'WAYLAND_SOCKET': '3'}, ['override'], 0),
         ]
         for extra, calls, status in cases:
             with self.subTest(extra=extra), tempfile.TemporaryDirectory() as directory:
@@ -50,12 +62,20 @@ class SessionTests(unittest.TestCase):
                     'pila': """
 if [ "$1" = --check-config ]; then exit 0; fi
 test "$$" = "$UFLINUX_COMPOSITOR_PID" || exit 99
-echo "${MESA_LOADER_DRIVER_OVERRIDE:-gles}"
-if [ -n "$UFLINUX_PILA_ZINK" ]; then
-    if [ -n "$INIT_FAIL" ]; then exit 2; fi
+echo "${UFLINUX_PILA_ATTEMPT:-override}"
+if [ -n "$SESSION_FAIL" ]; then
     touch "$XDG_RUNTIME_DIR/uflinux-compositor-ready"
-    if [ -n "$SESSION_FAIL" ]; then exit 7; fi
+    exit "$SESSION_FAIL"
 fi
+case "$UFLINUX_PILA_ATTEMPT" in
+    gles) test -z "$MESA_LOADER_DRIVER_OVERRIDE$LIBGL_ALWAYS_SOFTWARE" || exit 98
+          exit "${NATIVE_FAIL:-0}" ;;
+    zink) test "$MESA_LOADER_DRIVER_OVERRIDE" = zink && test "$UFLINUX_PILA_ZINK" = 1 || exit 98
+          exit "${ZINK_FAIL:-0}" ;;
+    software) test "$MESA_LOADER_DRIVER_OVERRIDE" = kms_swrast && test -z "$UFLINUX_PILA_ZINK" || exit 98
+              test "$GSK_RENDERER" = "${EXPECTED_GSK:-cairo}" || exit 98
+              exit "${SOFTWARE_FAIL:-0}" ;;
+esac
 """,
                 }.items():
                     script = root / name

@@ -36,7 +36,7 @@ class PortalTests(unittest.TestCase):
 
     def test_desktop_meta_pulls_in_the_capture_stack(self):
         desktop = self.apkbuild.split('desktop() {')[1]
-        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'pila>=0.15.0-r2'):
+        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'pila>=0.15.0-r6'):
             with self.subTest(package=package):
                 self.assertIn(package, desktop.split())
 
@@ -75,7 +75,7 @@ class PageTests(unittest.TestCase):
     """The Screen Capture page has to be reachable and covered by the tests."""
 
     def test_page_is_registered(self):
-        self.assertIn('("screen-capture", "Screen Capture")', read(ROOT / 'settings/shared/app.rs'))
+        self.assertIn('("screen-capture", mark("Screen Capture"))', read(ROOT / 'settings/shared/app.rs'))
         self.assertIn('"screen-capture" => screen_capture::page(app, parent)',
                       read(ROOT / 'settings/app/src/pages/mod.rs'))
 

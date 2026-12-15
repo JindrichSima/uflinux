@@ -41,13 +41,13 @@ def main(mode, filesystem, prepared):
     discovery = json.loads(subprocess.check_output(["su", "-s", "/bin/sh", "live", "-c", BACKEND + " --discover"]))
     entry = next(item for item in discovery["disks"] if item["device"]["path"] == DISK)
     request = {
-        "version": 2,
+        "version": 3,
         "storage": {"mode": "prepared" if prepared else "erase", "disk": DISK,
                     "fingerprint": entry["fingerprint"], "filesystem": filesystem, "boot": DISK + "1" if prepared else "",
                     "root": DISK + "2" if prepared else ""},
         "account": {"name": "Alice", "user": "alice", "hostname": "uflinux-gui",
                     "password": "uflinux-test-password"},
-        "locale": "en_US.UTF-8", "keyboard": "us", "timezone": "Etc/UTC", "online": False,
+        "locale": "en_US.UTF-8", "region": "cs_CZ.UTF-8", "keyboard_variant": "intl", "keyboard": "us", "timezone": "Etc/UTC", "online": False,
     }
     started = time.monotonic()
     phases = {}

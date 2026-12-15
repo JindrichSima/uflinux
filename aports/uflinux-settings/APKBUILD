@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=46
+pkgrel=50
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -10,8 +10,9 @@ license="GPL-3.0-only"
 # terminal installer and installer backend do not link libadwaita.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita"
-makedepends="cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
+makedepends="icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev pkgconf"
+checkdepends="icu-data-full xkeyboard-config"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
 	$pkgname-system-openrc:system_openrc uflinux-installer-ui:installer_ui
 	uflinux-installer-backend:installer_backend uflinux-installer-tui:installer_tui uflinux-desktop:desktop
@@ -45,6 +46,8 @@ prepare() {
 	cargo clean --release -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
+	cc $CFLAGS -fPIC -shared -Wl,-soname,libuflinux-format.so.1 $LDFLAGS \
+		-o libuflinux-format.so.1 locale/src/session-format.c $(pkg-config --cflags --libs glib-2.0 icu-i18n)
 	# abuild enables Rust debug info when a -dbg subpackage exists.
 	unset CARGO_PROFILE_RELEASE_DEBUG
 	if [ "${UFLINUX_SETTINGS_PGO:-}" = 1 ]; then
@@ -60,6 +63,7 @@ check() {
 	cargo test --workspace --frozen
 }
 package() {
+	install -Dm755 libuflinux-format.so.1 "$pkgdir/usr/lib/libuflinux-format.so.1"
 	local target="${CARGO_TARGET_DIR:-target}/release"
 	install -Dm755 "$target/uflinux-installer" "$pkgdir/usr/bin/uflinux-installer"
 	install -Dm755 "$target/uflinux-installer-tui" "$pkgdir/usr/bin/uflinux-installer-tui"
@@ -102,17 +106,19 @@ package() {
 	install -Dm644 data/uflinux-logind-power.conf "$pkgdir/etc/elogind/logind.conf.d/90-uflinux-power.conf"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+	make -C po DESTDIR="$pkgdir" install
 }
 desktop() {
 	pkgdesc="UFlinux panel, session settings, desktop portals and notifications"
 	license="GPL-3.0-only AND LGPL-2.1-only"
-	depends="$pkgname-system=$pkgver-r$pkgrel dbus dconf libsecret gsettings-desktop-schemas elogind mesa-vulkan-ati gtk4.0>=4.24 xdg-desktop-portal uflinux-files-picker=1"
+	depends="$pkgname-system=$pkgver-r$pkgrel icu-data-full xkeyboard-config xkeyboard-config-lang font-noto-emoji dbus dconf libsecret gsettings-desktop-schemas elogind mesa-vulkan-ati gtk4.0>=4.24 xdg-desktop-portal uflinux-files-picker=1"
 	case "$CARCH" in
 		x86_64) depends="$depends mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-virtio" ;;
 		aarch64) depends="$depends mesa-vulkan-asahi mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-imagination mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-panfrost mesa-vulkan-virtio" ;;
 	esac
 	replaces="uflinux-settings-daemon xdg-desktop-portal-gtk4"
 	provides="xdg-desktop-portal-gtk4=1.6.6-r3"
+	amove usr/lib/libuflinux-format.so.1
 	amove usr/bin/uflinux-desktop usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
 	amove usr/libexec/uflinux-bluetooth
 	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
@@ -127,11 +133,14 @@ desktop() {
 	# from the recipe's directory, not from the unpacked source.
 	install -Dm644 "$builddir/portal/LICENSE" \
 		"$subpkgdir/usr/share/licenses/uflinux-desktop/portal-LICENSE"
+	amove usr/share/locale/*/LC_MESSAGES/uflinux-settings.mo
+	amove usr/share/locale/*/LC_MESSAGES/uflinux-portal.mo
 }
 screencapture() {
 	pkgdesc="UFlinux screenshot and screen recording tool"
 	depends="gpu-screen-recorder>=6.1.7-r6"
 	amove usr/bin/uflinux-screencapture usr/share/applications/org.uflinux.ScreenCapture.desktop
+	amove usr/share/locale/*/LC_MESSAGES/uflinux-screencapture.mo
 }
 installer_ui() {
 	pkgdesc="Live UFlinux desktop installer"
@@ -145,8 +154,9 @@ installer_tui() {
 }
 installer_backend() {
 	pkgdesc="Shared live UFlinux installer backend"
-	depends="uflinux-installer f2fs-tools lsblk wipefs eudev tzdata xkeyboard-config"
+	depends="uflinux-installer icu-data-full f2fs-tools lsblk wipefs eudev tzdata xkeyboard-config xkeyboard-config-lang"
 	amove usr/libexec/uflinux-installer-backend
+	amove usr/share/locale/*/LC_MESSAGES/uflinux-installer.mo
 }
 daemon() {
 	pkgdesc="Compatibility package for session settings now hosted by UFlinux Desktop"

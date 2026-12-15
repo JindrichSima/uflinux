@@ -6,7 +6,6 @@ use {
         glib::{self, MainContext},
         prelude::*,
     },
-    rust_i18n::t,
     std::{collections::HashMap, rc::Rc},
     tokio::sync::oneshot::Receiver,
     zbus::zvariant::OwnedValue,
@@ -48,17 +47,17 @@ impl UsbUi {
         context: MainContext,
         close_on_close: Receiver<()>,
     ) {
-        let dialog = crate::gui::dialog::CustomDialog::new(&t!("allow_usb_access"), true);
+        let dialog = crate::gui::dialog::CustomDialog::new(&crate::tr("Allow USB Access"), true);
 
-        let cancel_button = Button::with_label(&t!("cancel_action"));
-        let ok_button = Button::with_label(&t!("allow_action"));
+        let cancel_button = Button::with_label(&crate::tr("Cancel"));
+        let ok_button = Button::with_label(&crate::tr("_Allow"));
         ok_button.set_sensitive(false);
         ok_button.add_css_class("suggested-action");
 
         dialog.action_area.append(&cancel_button);
         dialog.action_area.append(&ok_button);
 
-        let label_text = t!("wants_to_access_usb_devices", app_id = self.app_id);
+        let label_text = crate::tr("%{app_id} wants to access the following USB devices").replace("%{app_id}", &self.app_id);
         let label = Label::builder().label(&*label_text).wrap(true).build();
         dialog.content_area.append(&label);
 

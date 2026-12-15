@@ -88,10 +88,10 @@ fn moonlight(app: &Rc<App>) -> Group {
     let pairing = column();
     controls.append(&pairing);
     let pin = description("");
-    let show_pin = gtk::Button::with_label("Show PIN");
+    let show_pin = gtk::Button::with_label(&crate::widgets::tr("Show PIN"));
     pairing.append(&show_pin);
     pairing.append(&pin);
-    let refresh = gtk::Button::with_label("Refresh pairing requests");
+    let refresh = gtk::Button::with_label(&crate::widgets::tr("Refresh pairing requests"));
     pairing.append(&refresh);
     let pending = column();
     pairing.append(&pending);
@@ -158,10 +158,10 @@ fn moonlight(app: &Rc<App>) -> Group {
                 request.client_ip
             )));
             let entry = gtk::Entry::builder()
-                .placeholder_text("PIN shown in Moonlight")
+                .placeholder_text(crate::widgets::tr("PIN shown in Moonlight"))
                 .max_length(4)
                 .build();
-            let button = gtk::Button::with_label("Enter client PIN");
+            let button = gtk::Button::with_label(&crate::widgets::tr("Enter client PIN"));
             let input = entry.downgrade();
             let request = request.pair_secret.clone();
             let weak = weak.clone();
@@ -295,7 +295,7 @@ fn connectivity(app: &Rc<App>) -> Group {
         });
     }
     let apply = gtk::Button::with_label(&tr("Apply"));
-    apply.update_property(&[gtk::accessible::Property::Label("Apply port settings")]);
+    apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Apply port settings"))]);
     let target = apply.downgrade();
     let ports = (rdp_port.downgrade(), web_port.downgrade());
     let owner = Rc::downgrade(app);
@@ -714,7 +714,7 @@ fn codec_section(app: &Rc<App>) -> Group {
 fn session_section(app: &Rc<App>) -> Group {
     let group = group_box("Sessions");
     group.set_description(Some(
-        "Each session runs a separate desktop and uses additional memory.",
+        &crate::widgets::tr("Each session runs a separate desktop and uses additional memory."),
     ));
     let limit = gtk::SpinButton::with_range(1., f64::from(MAX_RDP_SESSIONS), 1.);
     limit.set_increments(1., 1.);
@@ -804,7 +804,7 @@ fn session_section(app: &Rc<App>) -> Group {
                 _ => "Waiting for login",
             };
             let name = session.username.as_deref().unwrap_or("Moonlight");
-            let button = gtk::Button::with_label("End session");
+            let button = gtk::Button::with_label(&crate::widgets::tr("End session"));
             let weak = Rc::downgrade(&app);
             let session_id = session.id.clone();
             button.connect_clicked(move |_| {

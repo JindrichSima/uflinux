@@ -75,6 +75,9 @@ struct TaskButton {
     button: gtk::Button,
     image: gtk::Image,
     icon: String,
+    label: Option<String>,
+    open: bool,
+    focused: bool,
     menu: gtk::Popover,
 }
 impl Drop for TaskButton {
@@ -91,6 +94,7 @@ struct TrayButton {
     popover: gtk::Popover,
     content: gtk::Box,
     revision: u64,
+    title: Option<String>,
     /// Grid cell the icon currently occupies, so a render only re-attaches a
     /// button whose position actually moved.
     cell: (i32, i32),
@@ -249,15 +253,10 @@ impl Panel {
     }
     fn update_clock(&self) {
         if let Ok(now) = glib::DateTime::now_local() {
-            let panel = now.format("%H:%M\n%d/%m/%Y").ok();
-            let header = now.format("%H:%M").ok();
+            let (panel, header) = clock_text(&now);
             for surface in self.surfaces.borrow().iter() {
-                if let Some(text) = &panel {
-                    surface.clock_label.set_text(text);
-                }
-                if let Some(text) = &header {
-                    surface.clock_time.set_text(text);
-                }
+                surface.clock_label.set_text(&panel);
+                surface.clock_time.set_text(&header);
             }
         }
     }
@@ -479,6 +478,7 @@ impl Panel {
                             popover,
                             content,
                             revision: item.menu_revision,
+                            title: None,
                             cell,
                         }
                     });
@@ -490,13 +490,20 @@ impl Panel {
                         }
                     }
                 }
-                button.button.set_tooltip_text(Some(&item.tooltip));
-                button
-                    .button
-                    .update_property(&[gtk::accessible::Property::Label(&item.title)]);
+                if button.button.tooltip_text().as_deref() != Some(item.tooltip.as_str()) {
+                    button.button.set_tooltip_text(Some(&item.tooltip));
+                }
+                if button.title.as_ref() != Some(&item.title) {
+                    button
+                        .button
+                        .update_property(&[gtk::accessible::Property::Label(&item.title)]);
+                    button.title = Some(item.title.clone());
+                }
                 if let Some(texture) = &item.pixmap {
-                    button.image.set_paintable(Some(texture));
-                } else {
+                    if button.image.paintable().as_ref() != Some(texture.upcast_ref()) {
+                        button.image.set_paintable(Some(texture));
+                    }
+                } else if button.image.icon_name().as_deref() != Some(item.icon.as_str()) {
                     button.image.set_icon_name(Some(&item.icon));
                 }
                 // Attaching a button that is already in the grid moves it, so a
@@ -514,6 +521,9 @@ impl Panel {
     fn update_windows(self: &Rc<Self>) {
         let snapshot = self.tracker.borrow().as_ref().map(Client::snapshot);
         let Some(snapshot) = snapshot else { return };
+        if self.taskbar.borrow().matches_windows(&snapshot.windows) {
+            return;
+        }
         let ids: HashSet<_> = snapshot.windows.iter().map(|w| w.id).collect();
         {
             let mut model = self.taskbar.borrow_mut();
@@ -697,6 +707,9 @@ impl Panel {
                         button,
                         image,
                         icon: String::new(),
+                        label: None,
+                        open: false,
+                        focused: false,
                         menu,
                     }
                 });
@@ -708,24 +721,37 @@ impl Panel {
                     }
                     item.icon.clone_from(&group.icon);
                 }
-                item.button
-                    .update_property(&[gtk::accessible::Property::Label(&group.name)]);
-                // A running task's hover card already identifies its windows.
-                item.button
-                    .set_tooltip_text(group.windows.is_empty().then_some(group.name.as_str()));
-                if group.windows.is_empty() {
-                    item.button.remove_css_class("open");
-                } else {
-                    item.button.add_css_class("open");
+                let open = !group.windows.is_empty();
+                let renamed = item.label.as_ref() != Some(&group.name);
+                if renamed {
+                    item.button
+                        .update_property(&[gtk::accessible::Property::Label(&group.name)]);
+                    item.label = Some(group.name.clone());
                 }
-                if group.windows.iter().any(|w| w.focused) {
-                    item.button.add_css_class("focused");
-                } else {
-                    item.button.remove_css_class("focused");
+                if renamed || open != item.open {
+                    item.button
+                        .set_tooltip_text((!open).then_some(group.name.as_str()));
                 }
-                surface
-                    .tasks
-                    .reorder_child_after(&item.button, previous.as_ref());
+                let focused = group.windows.iter().any(|w| w.focused);
+                for (class, enabled, current) in [
+                    ("open", open, &mut item.open),
+                    ("focused", focused, &mut item.focused),
+                ] {
+                    if enabled != *current {
+                        *current = enabled;
+                        if enabled {
+                            item.button.add_css_class(class);
+                        } else {
+                            item.button.remove_css_class(class);
+                        }
+                    }
+                }
+                if item.button.prev_sibling().as_ref() != previous.as_ref().map(|b| b.upcast_ref())
+                {
+                    surface
+                        .tasks
+                        .reorder_child_after(&item.button, previous.as_ref());
+                }
                 previous = Some(item.button.clone());
             }
             surface.preview.update(&groups);
@@ -810,7 +836,7 @@ impl Panel {
             });
             row.append(&activate);
             let close = gtk::Button::from_icon_name("window-close-symbolic");
-            close.set_tooltip_text(Some("Close window"));
+            close.set_tooltip_text(Some(&crate::tr("Close window")));
             close.add_css_class("flat");
             let weak = Rc::downgrade(self);
             let popup = menu.clone();
@@ -880,7 +906,7 @@ impl Panel {
             column.append(&pin);
         }
         if windows.len() > 1 {
-            let close_all = gtk::Button::with_label("Close all windows");
+            let close_all = gtk::Button::with_label(&crate::tr("Close all windows"));
             close_all.set_halign(gtk::Align::Fill);
             close_all.add_css_class("flat");
             close_all.add_css_class("uflinux-task-row");
@@ -942,7 +968,7 @@ impl Panel {
         let app = self.app.upgrade()?;
         let window = gtk::ApplicationWindow::builder()
             .application(&app.application)
-            .title("UFlinux panel")
+            .title(crate::tr("UFlinux panel"))
             .decorated(false)
             .build();
         if gtk4_layer_shell::is_supported() {
@@ -987,9 +1013,9 @@ impl Panel {
             Err(error) => eprintln!("Could not load the panel logo: {error}"),
         }
         start_content.append(&logo);
-        start_content.append(&gtk::Label::new(Some("Menu")));
+        start_content.append(&gtk::Label::new(Some(&crate::tr("Menu"))));
         start.set_child(Some(&start_content));
-        start.set_tooltip_text(Some("Start"));
+        start.set_tooltip_text(Some(&crate::tr("Start")));
         let weak = self.app.clone();
         let output = monitor
             .connector()
@@ -1039,7 +1065,7 @@ impl Panel {
         // chevron unreachable to assistive tech and to the a11y test harness.
         let overflow = gtk::Button::from_icon_name("pan-up-symbolic");
         overflow.add_css_class("uflinux-tray-chevron");
-        overflow.set_tooltip_text(Some("Hidden icons"));
+        overflow.set_tooltip_text(Some(&crate::tr("Hidden icons")));
         overflow_popover.set_parent(&overflow);
         overflow.set_visible(false);
         let weak = self.app.clone();
@@ -1076,41 +1102,14 @@ impl Panel {
         root.append(recording.widget());
         let overflow_columns = Self::flyout_columns(monitor);
         scroll.set_max_content_width(overflow_columns * TRAY_CELL);
-        for (index, name, fallback) in [
-            (0, "network", "network-offline-symbolic"),
-            (3, "bluetooth", "bluetooth-disabled-symbolic"),
-            (1, "sound", "audio-volume-muted-symbolic"),
-            (2, "power", "thunderbolt-symbolic"),
-        ] {
+        let buttons = [
+            ("network", "network-offline-symbolic"),
+            ("bluetooth", "bluetooth-disabled-symbolic"),
+            ("sound", "audio-volume-muted-symbolic"),
+            ("power", "thunderbolt-symbolic"),
+        ]
+        .map(|(name, fallback)| {
             let button = gtk::Button::from_icon_name(fallback);
-            button.set_tooltip_text(Some(name));
-            let target = button.downgrade();
-            app.quick
-                .bind_for(settings_ui::app::Surface::Full, &button, move |snapshot| {
-                    if let Some(button) = target.upgrade() {
-                        if name == "bluetooth" {
-                            let bt = &snapshot.bluetooth;
-                            button.set_visible(bt.available);
-                            let count = bt.devices.iter().filter(|d| d.connected).count();
-                            let (icon, label) = if !bt.powered {
-                                ("bluetooth-disabled-symbolic", "Bluetooth off".to_owned())
-                            } else if count == 0 {
-                                ("bluetooth-active-symbolic", "Bluetooth on".to_owned())
-                            } else {
-                                ("bluetooth-active-symbolic", format!("Bluetooth · {count} connected"))
-                            };
-                            button.set_icon_name(icon);
-                            button.set_tooltip_text(Some(&label));
-                            button.update_property(&[gtk::accessible::Property::Label(&label)]);
-                            return;
-                        }
-                        let values = settings_core::panel::status(snapshot);
-                        button.set_icon_name(&values[index].0);
-                        button.set_tooltip_text(Some(&values[index].1));
-                        button
-                            .update_property(&[gtk::accessible::Property::Label(&values[index].1)]);
-                    }
-                });
             let weak = self.app.clone();
             let output = monitor
                 .connector()
@@ -1122,17 +1121,59 @@ impl Panel {
                 }
             });
             root.append(&button);
-        }
+            button.downgrade()
+        });
+        // Derive all labels once per snapshot and output. A volume update
+        // should not invalidate the other three buttons or their AT-SPI labels.
+        app.quick
+            .bind_for(settings_ui::app::Surface::Full, &root, move |snapshot| {
+                let [network, sound, power] = settings_core::panel::status(snapshot);
+                let bt = &snapshot.bluetooth;
+                let bluetooth = if bt.available {
+                    let count = bt.devices.iter().filter(|d| d.connected).count();
+                    Some(if !bt.powered {
+                        ("bluetooth-disabled-symbolic".into(), "Bluetooth off".into())
+                    } else if count == 0 {
+                        ("bluetooth-active-symbolic".into(), "Bluetooth on".into())
+                    } else {
+                        (
+                            "bluetooth-active-symbolic".into(),
+                            format!("Bluetooth · {count} connected"),
+                        )
+                    })
+                } else {
+                    None
+                };
+                for (target, status) in
+                    buttons
+                        .iter()
+                        .zip([Some(network), bluetooth, Some(sound), Some(power)])
+                {
+                    let Some(button) = target.upgrade() else {
+                        continue;
+                    };
+                    if button.get_visible() != status.is_some() {
+                        button.set_visible(status.is_some());
+                    }
+                    let Some((icon, label)) = status else {
+                        continue;
+                    };
+                    if button.icon_name().as_deref() != Some(icon.as_str()) {
+                        button.set_icon_name(&icon);
+                    }
+                    if button.tooltip_text().as_deref() != Some(label.as_str()) {
+                        button.set_tooltip_text(Some(&label));
+                        button.update_property(&[gtk::accessible::Property::Label(&label)]);
+                    }
+                }
+            });
         let clock_label = gtk::Label::new(None);
         clock_label.add_css_class("desktop-clock");
         let clock_time = gtk::Label::new(None);
         if let Ok(now) = glib::DateTime::now_local() {
-            if let Ok(text) = now.format("%H:%M\n%d/%m/%Y") {
-                clock_label.set_text(&text);
-            }
-            if let Ok(text) = now.format("%H:%M") {
-                clock_time.set_text(&text);
-            }
+            let (panel, header) = clock_text(&now);
+            clock_label.set_text(&panel);
+            clock_time.set_text(&header);
         }
         let weak_panel = Rc::downgrade(self);
         let last_zone = RefCell::new(String::new());
@@ -1153,7 +1194,7 @@ impl Panel {
         clock_contents.append(&clock_label);
         app.notifications.add_indicator(&clock_contents);
         button.set_child(Some(&clock_contents));
-        button.set_tooltip_text(Some("Date and time"));
+        button.set_tooltip_text(Some(&crate::tr("Date and time")));
         let clock = gtk::Popover::builder()
             .has_arrow(false)
             .position(gtk::PositionType::Top)
@@ -1164,10 +1205,17 @@ impl Panel {
         clock_card.set_size_request(360, -1);
         let today = glib::DateTime::now_local().ok();
         let format_date = |date: &glib::DateTime| {
-            date.format("%A, %d %B %Y")
-                .ok()
-                .map(|text| text.to_string())
-                .unwrap_or_else(|| "Calendar".to_string())
+            uflinux_locale::format::wall_time(
+                date.to_unix(),
+                date.utc_offset().as_microseconds(),
+                2,
+            )
+            .or_else(|| {
+                date.format("%A, %d %B %Y")
+                    .ok()
+                    .map(|text| text.to_string())
+            })
+            .unwrap_or_else(|| "Calendar".to_string())
         };
         let clock_header = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         let heading = gtk::Label::new(Some(
@@ -1186,7 +1234,7 @@ impl Panel {
         if let Some(today) = today.as_ref() {
             show_day(&calendar, today);
         }
-        let today_button = gtk::Button::with_label("Today");
+        let today_button = gtk::Button::with_label(&crate::tr("Today"));
         today_button.add_css_class("flat");
         today_button.connect_clicked({
             let calendar = calendar.clone();
@@ -1265,4 +1313,13 @@ impl Panel {
             clock_time,
         })
     }
+}
+
+fn clock_text(now: &glib::DateTime) -> (String, String) {
+    let local = |style, fallback: &str| {
+        uflinux_locale::format::wall_time(now.to_unix(), now.utc_offset().as_microseconds(), style)
+            .unwrap_or_else(|| now.format(fallback).unwrap_or_default().into())
+    };
+    let time = local(0, "%H:%M");
+    (format!("{time}\n{}", local(1, "%d/%m/%Y")), time)
 }

@@ -6,6 +6,8 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+uflinux-locale = { path = "../locale" }
+gettext-rs = { version = "0.7", features = ["gettext-system"] }
 settings-core.workspace = true
 uflinux-settings-daemon = { path = "../daemon" }
 uflinux-portal = { path = "../portal" }

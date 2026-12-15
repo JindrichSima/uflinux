@@ -135,10 +135,10 @@ fn printer_section(app: &Rc<App>) -> Group {
                 format!(
                     "{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}",
                     queue.name,
-                    queue.state.label(),
+                    tr(queue.state.label()),
                     queue.uri,
                     queue.driver,
-                    queue.kind.label(),
+                    tr(queue.kind.label()),
                     queue.is_default,
                     queue.accepting
                 )
@@ -180,15 +180,15 @@ fn printer_section(app: &Rc<App>) -> Group {
 /// a queue. Pause and Resume are one button because a queue is either usable
 /// or it is not.
 fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
-    let mut headline = format!("{} — {}", queue.name, queue.state.label());
+    let mut headline = format!("{} — {}", queue.name, tr(queue.state.label()));
     if queue.is_default {
-        headline.push_str(" · default");
+        headline.push_str(&tr(" · default"));
     }
     if !queue.accepting {
-        headline.push_str(" · not accepting jobs");
+        headline.push_str(&tr(" · not accepting jobs"));
     }
 
-    let mut detail = queue.kind.label().to_string();
+    let mut detail = tr(queue.kind.label()).to_string();
     for part in [&queue.driver, &queue.uri, &queue.detail] {
         if !part.is_empty() {
             detail.push_str(" · ");
@@ -228,7 +228,7 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
     actions.append(&test);
 
     let weak = Rc::downgrade(app);
-    let pause_label = tr(if usable { "Pause" } else { "Resume" });
+    let pause_label = if usable { tr("Pause") } else { tr("Resume") };
     let pause = gtk::Button::with_label(&pause_label);
     let target = name.clone();
     pause.connect_clicked(move |button| {
@@ -289,7 +289,7 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
 fn discovery_section(app: &Rc<App>) -> Group {
     let group = group_box("Sharing and discovery");
     group.set_description(Some(
-        "Find nearby printers and share yours on this network.",
+        &crate::widgets::tr("Find nearby printers and share yours on this network."),
     ));
     let state = info("Network discovery", "", "printer-network-symbolic");
     group.add(&state);
@@ -368,7 +368,7 @@ fn discovered_row(app: &Rc<App>, device: &DiscoveredDevice) -> adw::ActionRow {
 /// SANE found and points at the application that uses it.
 fn scanner_section(app: &Rc<App>) -> Group {
     let group = group_box("Scanners");
-    group.set_description(Some("Connect USB scanners before starting the service."));
+    group.set_description(Some(&crate::widgets::tr("Connect USB scanners before starting the service.")));
     let list = column();
     group.append(&list);
     let last = RefCell::new(None);
@@ -396,7 +396,7 @@ fn scanner_section(app: &Rc<App>) -> Group {
         for scanner in &state.printing.scanners {
             list.append_row(&info(
                 &scanner.title(),
-                &format!("{} · {}", scanner.kind.label(), scanner.name),
+                &format!("{} · {}", tr(scanner.kind.label()), scanner.name),
                 "scanner-symbolic",
             ));
         }

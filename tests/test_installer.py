@@ -54,6 +54,20 @@ class InstallerTests(unittest.TestCase):
         return SimpleNamespace(**dict(dict(target=str(target), user="alice", hostname="uflinux", arch="x86_64",
                                           boot_mode="bios", boot_disk=None, dry_run=True), **overrides))
 
+    def test_guided_locale_defaults(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            installer.write_localization(target, {
+                "locale": "en_US.UTF-8", "region": "cs_CZ.UTF-8",
+                "keyboard": "cz", "keyboard_variant": "qwerty", "timezone": "Europe/Prague",
+            })
+            etc = target / "etc"
+            self.assertEqual((etc / "uflinux-locale").read_text(), "en_US.UTF-8\n")
+            self.assertEqual((etc / "uflinux-region").read_text(), "cs_CZ.UTF-8\n")
+            self.assertEqual((etc / "uflinux-keyboard").read_text(),
+                             "XKB_DEFAULT_LAYOUT=cz\nXKB_DEFAULT_VARIANT=qwerty\n")
+            self.assertEqual((etc / "localtime").readlink(), Path("/usr/share/zoneinfo/Europe/Prague"))
+
     def test_a_kernel_without_xfs_installs_f2fs(self):
         # Alpine's riscv64 linux-lts configuration has no XFS at all, and an XFS
         # root there is a machine that cannot mount its own root.

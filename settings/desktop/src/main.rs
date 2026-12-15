@@ -27,6 +27,17 @@ mod wayland_capture;
 #[path = "../../start-menu/src/widgets.rs"]
 mod widgets;
 fn main() {
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    let _ = gettextrs::bindtextdomain(
+        "uflinux-settings",
+        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+    );
+    let _ = gettextrs::bind_textdomain_codeset("uflinux-settings", "UTF-8");
+    let _ = gettextrs::bindtextdomain(
+        "uflinux-portal",
+        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+    );
+
     // Supervision has no use for a display connection, so it leaves before GTK
     // or the taskbar integration can pull either into the process.
     let mut args = std::env::args();
@@ -163,4 +174,9 @@ fn forward() -> bool {
         )
     });
     result.is_ok() || (action != "start-menu" && action != "panel")
+}
+
+fn tr(message: &str) -> String {
+    if message.is_empty() { return String::new(); }
+    gettextrs::dgettext("uflinux-settings", message)
 }

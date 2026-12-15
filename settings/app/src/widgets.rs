@@ -120,6 +120,7 @@ pub fn column() -> gtk::Box {
     gtk::Box::new(gtk::Orientation::Vertical, 12)
 }
 pub fn tr(text: &str) -> glib::GString {
+    if text.is_empty() { return glib::GString::default(); }
     glib::dgettext(Some("uflinux-settings"), text)
 }
 pub fn description(text: &str) -> gtk::Label {
@@ -434,11 +435,11 @@ pub fn choose<W: Append + ?Sized>(
     values: &[(&str, &str)],
     selected: &str,
 ) -> Combo {
-    let texts = values.iter().map(|(_, label)| *label).collect::<Vec<_>>();
+    let texts = values.iter().map(|(_, label)| tr(label)).collect::<Vec<_>>();
     let combo = Combo::builder()
         .title(tr(label))
         .model(&gtk::StringList::new(
-            &texts.iter().map(|t| *t).collect::<Vec<_>>(),
+            &texts.iter().map(|t| t.as_str()).collect::<Vec<_>>(),
         ))
         .build();
     combo.set_selected(
@@ -555,7 +556,7 @@ pub fn page_body() -> (gtk::Box, gtk::Widget) {
 pub fn full_window(app: &Rc<App>) -> Shell {
     let window = adw::ApplicationWindow::builder()
         .application(&app.application)
-        .title("Settings")
+        .title(crate::widgets::tr("Settings"))
         .default_width(960)
         .default_height(680)
         .icon_name("preferences-system")
@@ -575,7 +576,7 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     search.set_margin_bottom(10);
     search.set_margin_start(10);
     search.set_margin_end(10);
-    search.update_property(&[gtk::accessible::Property::Label("Search settings")]);
+    search.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Search settings"))]);
     let stack = page_stack();
     let navigation = adw::Sidebar::new();
     navigation.set_vexpand(true);
@@ -768,6 +769,7 @@ pub fn page_icon(id: &str) -> &'static str {
         "performance" => "power-profile-performance-symbolic",
         "default-apps" => "application-x-executable-symbolic",
         "datetime" => "preferences-system-time-symbolic",
+        "language" => "preferences-desktop-locale-symbolic",
         "appearance" => "preferences-desktop-wallpaper-symbolic",
         "tiling" => "view-grid-symbolic",
         "screen-capture" => "camera-photo-symbolic",

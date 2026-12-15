@@ -42,6 +42,7 @@ pub enum Activation {
 #[derive(Default)]
 pub struct Taskbar {
     apps: Vec<Application>,
+    by_name: HashMap<String, usize>,
     pinned: Vec<String>,
     windows: HashMap<WindowId, Window>,
     order: Vec<WindowId>,
@@ -104,6 +105,16 @@ impl Taskbar {
 
     /// Replace the catalog after a desktop-file change, regrouping existing windows.
     pub fn set_applications(&mut self, apps: Vec<Application>) {
+        // Resolve desktop IDs before aliases, retaining catalog order on ties.
+        self.by_name.clear();
+        for (index, app) in apps.iter().enumerate() {
+            self.by_name.entry(key(&app.desktop_id)).or_insert(index);
+        }
+        for (index, app) in apps.iter().enumerate() {
+            if let Some(class) = &app.startup_wm_class {
+                self.by_name.entry(key(class)).or_insert(index);
+            }
+        }
         self.apps = apps;
     }
 
@@ -126,17 +137,14 @@ impl Taskbar {
         if wanted.is_empty() {
             return None;
         }
-        // Exact desktop IDs take precedence over StartupWMClass aliases.
-        self.apps
-            .iter()
-            .find(|app| key(&app.desktop_id) == wanted)
-            .or_else(|| {
-                self.apps.iter().find(|app| {
-                    app.startup_wm_class
-                        .as_deref()
-                        .is_some_and(|class| key(class) == wanted)
-                })
-            })
+        self.by_name.get(&wanted).map(|&index| &self.apps[index])
+    }
+
+    /// The tracker uses stable unique IDs. Notification bursts can yield
+    /// the same snapshot twice before GTK has processed the second wake.
+    pub fn matches_windows(&self, windows: &[Window]) -> bool {
+        windows.len() == self.windows.len()
+            && windows.iter().all(|w| self.windows.get(&w.id) == Some(w))
     }
 
     fn group(&self, app_id: &str, pinned: bool) -> Group {
@@ -228,6 +236,23 @@ mod tests {
             icon: "folder".into(),
             startup_wm_class: Some("NemoWindow".into()),
         }]
+    }
+
+    #[test]
+    fn catalog_refresh_and_snapshot_changes() {
+        let mut model = Taskbar::default();
+        let mut catalog = apps();
+        let mut exact = catalog[0].clone();
+        exact.desktop_id = "nemowindow.desktop".into();
+        catalog.push(exact);
+        model.set_applications(catalog);
+        model.upsert_window(window(1, "NemoWindow", true));
+        assert_eq!(model.groups()[0].id, "nemowindow.desktop");
+        model.set_applications(apps());
+        assert_eq!(model.groups()[0].id, "nemo.desktop");
+        assert!(model.matches_windows(&[window(1, "NemoWindow", true)]));
+        assert!(!model.matches_windows(&[window(1, "NemoWindow", false)]));
+        assert!(!model.matches_windows(&[]));
     }
 
     #[test]

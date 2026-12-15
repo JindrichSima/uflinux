@@ -34,6 +34,8 @@ pub struct Snapshot {
     #[serde(default)]
     pub idle: crate::power::IdlePolicy,
     #[serde(default)]
+    pub localization: uflinux_locale::Preferences,
+    #[serde(default)]
     pub boot: Boot,
     #[serde(default)]
     pub window_tiling: WindowTiling,
@@ -564,9 +566,9 @@ impl CaptureFormat {
     }
     pub fn label(self) -> &'static str {
         match self {
-            Self::Png => "PNG",
-            Self::Jpeg => "JPEG",
-            Self::Webp => "WebP",
+            Self::Png => ui_label("PNG"),
+            Self::Jpeg => ui_label("JPEG"),
+            Self::Webp => ui_label("WebP"),
         }
     }
 }
@@ -582,9 +584,9 @@ pub enum CaptureTarget {
 impl CaptureTarget {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Screen => "Screen",
-            Self::Window => "Window (screenshots only)",
-            Self::Area => "Area",
+            Self::Screen => capture_label("Screen"),
+            Self::Window => capture_label("Window (screenshots only)"),
+            Self::Area => capture_label("Area"),
         }
     }
 }
@@ -612,17 +614,17 @@ impl CaptureQuality {
     }
     pub fn label(self) -> &'static str {
         match self {
-            Self::Medium => "Medium",
-            Self::High => "High",
-            Self::VeryHigh => "Very high",
-            Self::Ultra => "Ultra",
-            Self::ConstantBitrate => "Constant bitrate",
+            Self::Medium => ui_label("Medium"),
+            Self::High => ui_label("High"),
+            Self::VeryHigh => ui_label("Very high"),
+            Self::Ultra => ui_label("Ultra"),
+            Self::ConstantBitrate => ui_label("Constant bitrate"),
         }
     }
     pub fn hint(self) -> &'static str {
         match self {
-            Self::VeryHigh => "Recommended for recording",
-            Self::ConstantBitrate => "Recommended for live streaming",
+            Self::VeryHigh => ui_label("Recommended for recording"),
+            Self::ConstantBitrate => ui_label("Recommended for live streaming"),
             _ => "",
         }
     }
@@ -640,10 +642,10 @@ pub enum AudioSource {
 impl AudioSource {
     pub fn label(self) -> &'static str {
         match self {
-            Self::None => "No audio",
-            Self::Output => "System output",
-            Self::Input => "Microphone",
-            Self::OutputAndInput => "System output and microphone",
+            Self::None => ui_label("No audio"),
+            Self::Output => ui_label("System output"),
+            Self::Input => ui_label("Microphone"),
+            Self::OutputAndInput => ui_label("System output and microphone"),
         }
     }
     /// The value for the backend's -a option, or None when nothing is captured.
@@ -669,10 +671,10 @@ pub enum FramerateMode {
 impl FramerateMode {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Auto => "Automatic",
-            Self::Constant => "Constant",
-            Self::Variable => "Variable",
-            Self::Content => "Sync to content",
+            Self::Auto => ui_label("Automatic"),
+            Self::Constant => ui_label("Constant"),
+            Self::Variable => ui_label("Variable"),
+            Self::Content => ui_label("Sync to content"),
         }
     }
     /// The value for the backend's -fm option; Auto leaves the flag out entirely.
@@ -696,8 +698,8 @@ pub enum ColorRange {
 impl ColorRange {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Limited => "Limited",
-            Self::Full => "Full",
+            Self::Limited => ui_label("Limited"),
+            Self::Full => ui_label("Full"),
         }
     }
     /// Limited is the backend default, so only Full produces a flag.
@@ -873,8 +875,8 @@ pub enum CertificateMode {
 impl CertificateMode {
     pub fn label(self) -> &'static str {
         match self {
-            Self::SelfSigned => "Self-signed",
-            Self::Custom => "Custom certificate",
+            Self::SelfSigned => ui_label("Self-signed"),
+            Self::Custom => ui_label("Custom certificate"),
         }
     }
 }
@@ -915,9 +917,9 @@ pub enum HardwareAccel {
 impl HardwareAccel {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Auto => "Automatic",
-            Self::Always => "Always use hardware",
-            Self::Off => "Software only",
+            Self::Auto => ui_label("Automatic"),
+            Self::Always => ui_label("Always use hardware"),
+            Self::Off => ui_label("Software only"),
         }
     }
 }
@@ -954,11 +956,11 @@ pub enum CodecTier {
 impl CodecTier {
     pub fn label(self) -> &'static str {
         match self {
-            Self::H264Vaapi => "H.264 (hardware)",
-            Self::H264Software => "H.264 (software)",
-            Self::RemoteFx => "RemoteFX",
-            Self::Qoi => "QOI",
-            Self::QoiZ => "QOI+zstd",
+            Self::H264Vaapi => ui_label("H.264 (hardware)"),
+            Self::H264Software => ui_label("H.264 (software)"),
+            Self::RemoteFx => ui_label("RemoteFX"),
+            Self::Qoi => ui_label("QOI"),
+            Self::QoiZ => ui_label("QOI+zstd"),
         }
     }
     pub fn is_h264(self) -> bool {
@@ -1043,10 +1045,10 @@ pub enum PrinterState {
 impl PrinterState {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Idle => "Idle",
-            Self::Processing => "Printing",
-            Self::Stopped => "Stopped",
-            Self::Unknown => "Unknown",
+            Self::Idle => ui_label("Idle"),
+            Self::Processing => ui_label("Printing"),
+            Self::Stopped => ui_label("Stopped"),
+            Self::Unknown => ui_label("Unknown"),
         }
     }
 }
@@ -1074,10 +1076,10 @@ pub enum DeviceKind {
 impl DeviceKind {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Usb => "USB",
-            Self::Network => "Network",
-            Self::Direct => "Local",
-            Self::Other => "Other",
+            Self::Usb => ui_label("USB"),
+            Self::Network => ui_label("Network"),
+            Self::Direct => ui_label("Local"),
+            Self::Other => ui_label("Other"),
         }
     }
 
@@ -1140,9 +1142,9 @@ pub enum ScannerKind {
 impl ScannerKind {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Usb => "USB",
-            Self::Network => "Network",
-            Self::Other => "Other",
+            Self::Usb => ui_label("USB"),
+            Self::Network => ui_label("Network"),
+            Self::Other => ui_label("Other"),
         }
     }
 
@@ -1260,6 +1262,9 @@ pub struct NvidiaGpu {
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "action", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum Action {
+    SetLocalization {
+        preferences: uflinux_locale::Preferences,
+    },
     Refresh {},
     SetIdle {
         policy: crate::power::IdlePolicy,
@@ -2281,4 +2286,13 @@ mod nvidia_tests {
         assert!(json.contains(r#""open_compatible":false"#));
         assert_eq!(serde_json::from_str::<Nvidia>(&json).unwrap(), nvidia);
     }
+}
+
+// Shared labels stay in English over D-Bus. Translate in each frontend.
+const fn ui_label(text: &str) -> &str {
+    text
+}
+
+const fn capture_label(text: &str) -> &str {
+    text
 }

@@ -55,7 +55,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         .hexpand(true)
         .build();
     let preview = gtk::Frame::builder().child(&canvas).build();
-    preview.update_property(&[gtk::accessible::Property::Label("Display layout")]);
+    preview.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Display layout"))]);
     preview.set_widget_name("Display layout");
     preview.add_css_class("preview");
     arrangement.append(&preview);
@@ -333,7 +333,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             scale.set_digits(2);
             scale.set_value(output.scale);
             form.append(&row("Scale", &scale));
-            scale.set_tooltip_text(Some("1.25 is 125%"));
+            scale.set_tooltip_text(Some(&crate::widgets::tr("1.25 is 125%")));
             let rotation = choose(
                 &form,
                 "Orientation",
@@ -486,7 +486,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     });
     apply.add_css_class("suggested-action");
     dirty.pack_end(&apply);
-    let cancel = gtk::Button::with_label("Cancel");
+    let cancel = gtk::Button::with_label(&crate::widgets::tr("Cancel"));
     let weak = Rc::downgrade(app);
     cancel.connect_clicked(move |_| {
         if let Some(app) = weak.upgrade() {

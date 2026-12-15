@@ -141,7 +141,7 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
     #[cfg(not(uflinux_adwaita))]
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     buttons.append(&button(app, "Scan", || Action::Scan {}));
-    let hidden = gtk::Button::with_label("Join hidden network…");
+    let hidden = gtk::Button::with_label(&crate::widgets::tr("Join hidden network…"));
     let weak = Rc::downgrade(app);
     hidden.connect_clicked(move |_| {
         if let Some(app) = weak.upgrade() {
@@ -149,7 +149,7 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
         }
     });
     buttons.append(&hidden);
-    let enterprise = gtk::Button::with_label("Enterprise Wi-Fi…");
+    let enterprise = gtk::Button::with_label(&crate::widgets::tr("Enterprise Wi-Fi…"));
     let weak = Rc::downgrade(app);
     enterprise.connect_clicked(move |_| {
         if let Some(app) = weak.upgrade() {
@@ -184,7 +184,7 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
             }
         }
     });
-    let import = gtk::Button::with_label("Import WireGuard configuration…");
+    let import = gtk::Button::with_label(&crate::widgets::tr("Import WireGuard configuration…"));
     let weak = Rc::downgrade(app);
     import.connect_clicked(move |_| {
         if let Some(app) = weak.upgrade() {
@@ -391,7 +391,7 @@ fn vpn_import(app: &Rc<App>) {
             return;
         };
         let chooser = gtk::FileDialog::builder()
-            .title("Import WireGuard configuration")
+            .title(crate::widgets::tr("Import WireGuard configuration"))
             .build();
         let Ok(file) = chooser.open_future(app.parent().as_ref()).await else {
             return;
@@ -582,7 +582,7 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         if !compact {
             let details = gtk::Button::from_icon_name("emblem-system-symbolic");
             details.add_css_class("flat");
-            details.set_tooltip_text(Some("Connection settings"));
+            details.set_tooltip_text(Some(&crate::widgets::tr("Connection settings")));
             let weak = Rc::downgrade(&app);
             details.connect_clicked(move |_| {
                 if let Some(app) = weak.upgrade() {
@@ -691,7 +691,7 @@ pub fn authentication(app: &Rc<App>, request: AuthRequest) {
     let fields = Rc::new(fields);
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let submitted = Rc::new(Cell::new(false));
-    let submit = gtk::Button::with_label("Connect");
+    let submit = gtk::Button::with_label(&crate::widgets::tr("Connect"));
     submit.add_css_class("suggested-action");
     let weak = Rc::downgrade(app);
     let values = fields.clone();
@@ -783,7 +783,7 @@ fn connection(app: &Rc<App>, service: Service) {
             .unwrap_or("Unavailable"),
         service.dns.join(", ")
     )));
-    let autoconnect = gtk::CheckButton::with_label("Connect automatically");
+    let autoconnect = gtk::CheckButton::with_label(&crate::widgets::tr("Connect automatically"));
     autoconnect.set_active(service.autoconnect);
     parent.append(&autoconnect);
     let p = service.path.clone();
@@ -810,7 +810,7 @@ fn connection(app: &Rc<App>, service: Service) {
     #[cfg(not(uflinux_adwaita))]
     let form = {
         let advanced = gtk::Expander::builder()
-            .label("Addresses, DNS and proxy")
+            .label(crate::widgets::tr("Addresses, DNS and proxy"))
             .build();
         let form = column();
         advanced.set_child(Some(&form));
@@ -977,7 +977,7 @@ fn connection(app: &Rc<App>, service: Service) {
             },
         }
     }));
-    let routes = gtk::Button::with_label("Additional routes…");
+    let routes = gtk::Button::with_label(&crate::widgets::tr("Additional routes…"));
     let weak = Rc::downgrade(app);
     let s = service.clone();
     routes.connect_clicked(move |_| {
@@ -1010,7 +1010,7 @@ fn route_dialog(app: &Rc<App>, service: &Service) {
     let rows = Rc::new(RefCell::new(Vec::<(Field, Field, Field)>::new()));
     let group = column();
     parent.append(&group);
-    let add = gtk::Button::with_label("Add route");
+    let add = gtk::Button::with_label(&crate::widgets::tr("Add route"));
     let list = rows.clone();
     let target = group.clone();
     add.connect_clicked(move |_| add_route(&target, &list, None));
@@ -1089,7 +1089,7 @@ fn add_route(
     );
     rows.borrow_mut()
         .push((destination.clone(), gateway, metric));
-    let remove = gtk::Button::with_label("Remove route");
+    let remove = gtk::Button::with_label(&crate::widgets::tr("Remove route"));
     let list = rows.clone();
     let container = parent.downgrade();
     let target = group.downgrade();
@@ -1162,7 +1162,7 @@ fn route_summary(interface: &str) -> String {
 }
 fn certificate(app: &Rc<App>, parent: &gtk::Box, label: &str) -> Rc<RefCell<String>> {
     let value = Rc::new(RefCell::new(String::new()));
-    let button = gtk::Button::with_label("Choose file…");
+    let button = gtk::Button::with_label(&crate::widgets::tr("Choose file…"));
     parent.append_row(&row(label, &button));
     let weak = Rc::downgrade(app);
     let data = value.clone();
@@ -1175,7 +1175,7 @@ fn certificate(app: &Rc<App>, parent: &gtk::Box, label: &str) -> Rc<RefCell<Stri
                 return;
             };
             let chooser = gtk::FileDialog::builder()
-                .title("Import certificate or private key")
+                .title(crate::widgets::tr("Import certificate or private key"))
                 .build();
             if let Ok(file) = chooser.open_future(app.parent().as_ref()).await {
                 if let Some(path) = file.path() {

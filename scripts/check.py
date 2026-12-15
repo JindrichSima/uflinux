@@ -230,7 +230,9 @@ assert (ROOT / "settings/core/src/tiling.rs").read_bytes() == (ROOT / "aports/pi
 for key in ("pila", "pila-vendor"):
     assert lock["sources"][key]["sha512"] in recipe
 pila_sources = shlex.split(re.search(r'^source="([^"]+)"', recipe, re.M).group(1))
-for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-adaptive-vblank.patch",
+for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-adaptive-vblank.patch", "uflinux-pacing.patch",
+             "uflinux-native-gles.patch", "uflinux-redraw.patch", "uflinux-motion.patch",
+             "uflinux-uploads.patch", "uflinux-window-events.patch",
              "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
              "uflinux-vulkan.patch", "vulkan-probe.c"):
     assert pila_sources.count(name) == 1, f"List {name} once in Pila's source array"

@@ -80,7 +80,7 @@ impl Menu {
     pub fn new(app: &Rc<App>, output: String) -> Rc<Self> {
         let window = gtk::ApplicationWindow::builder()
             .application(&app.application)
-            .title("Start menu")
+            .title(crate::tr("Start menu"))
             .decorated(false)
             .resizable(false)
             .default_width(536)
@@ -250,7 +250,7 @@ impl Menu {
         let search_status = widgets::description("");
         search_status.set_visible(false);
         left.append(&search_status);
-        let browse = shortcut("All Applications", "go-next-symbolic");
+        let browse = shortcut(mark("All Applications"), "go-next-symbolic");
         left.append(&browse);
         let search = gtk::SearchEntry::builder()
             .placeholder_text(tr("Search applications and files…"))
@@ -295,11 +295,11 @@ impl Menu {
         let power_row = gtk::Box::new(gtk::Orientation::Horizontal, 2);
         power_row.set_halign(gtk::Align::End);
         let actions = [
-            ("Lock", "system-lock-screen-symbolic", "Lock"),
-            ("Log out", "system-log-out-symbolic", "Logout"),
-            ("Suspend", "media-playback-pause-symbolic", "Suspend"),
-            ("Restart", "system-reboot-symbolic", "Reboot"),
-            ("Shut down", "system-shutdown-symbolic", "PowerOff"),
+            (mark("Lock"), "system-lock-screen-symbolic", "Lock"),
+            (mark("Log out"), "system-log-out-symbolic", "Logout"),
+            (mark("Suspend"), "media-playback-pause-symbolic", "Suspend"),
+            (mark("Restart"), "system-reboot-symbolic", "Reboot"),
+            (mark("Shut down"), "system-shutdown-symbolic", "PowerOff"),
         ];
         let power_buttons = actions
             .iter()
@@ -781,7 +781,7 @@ impl Menu {
                                 app.report_status();
                             }
                         }
-                        Err(_) => menu.failure("Applications could not be loaded"),
+                        Err(_) => menu.failure(&tr("Applications could not be loaded")),
                     }
                 }
             }
@@ -803,9 +803,9 @@ impl Menu {
             self.indexed.results(|files| {
                 rows.extend(files.hits.iter().cloned().map(Row::File));
                 status = if files.unavailable {
-                    "File search unavailable"
+                    mark("File search unavailable")
                 } else if files.pending {
-                    "Searching for files…"
+                    mark("Searching for files…")
                 } else {
                     ""
                 };
@@ -821,33 +821,33 @@ impl Menu {
         self.search_status.set_visible(!status.is_empty());
         self.search_status.set_text(&tr(status));
         self.heading.set_text(&tr(if !self.loaded.get() {
-            "Loading applications…"
+            mark("Loading applications…")
         } else if !query.trim().is_empty() {
-            "Search results"
+            mark("Search results")
         } else if self.all.get() {
-            "All Applications"
+            mark("All Applications")
         } else {
             "Favorites"
         }));
         self.browse.set_tooltip_text(Some(&tr(if self.all.get() {
-            "Back to favorites"
+            mark("Back to favorites")
         } else {
-            "All Applications"
+            mark("All Applications")
         })));
         if let Some(row) = self.browse.child().and_downcast::<gtk::Box>() {
             if let Some(label) = row.last_child().and_downcast::<gtk::Label>() {
                 label.set_text(&tr(if self.all.get() {
-                    "Back to favorites"
+                    mark("Back to favorites")
                 } else {
-                    "All Applications"
+                    mark("All Applications")
                 }));
             }
         }
         self.browse
             .update_property(&[gtk::accessible::Property::Label(&tr(if self.all.get() {
-                "Back to favorites"
+                mark("Back to favorites")
             } else {
-                "All Applications"
+                mark("All Applications")
             }))]);
         // Preserve bound rows and their icons when returning to the same screen.
         let unchanged = self.store.n_items() as usize == rows.len()
@@ -973,26 +973,26 @@ impl Menu {
     }
     fn places(self: &Rc<Self>, parent: &gtk::Box) {
         let home = glib::home_dir();
-        self.place(parent, "Home", "user-home-symbolic", Some(home.clone()));
+        self.place(parent, mark("Home"), "user-home-symbolic", Some(home.clone()));
         for (name, icon, kind) in [
             (
-                "Documents",
+                mark("Documents"),
                 "folder-documents-symbolic",
                 glib::UserDirectory::Documents,
             ),
             (
-                "Downloads",
+                mark("Downloads"),
                 "folder-download-symbolic",
                 glib::UserDirectory::Downloads,
             ),
-            ("Music", "folder-music-symbolic", glib::UserDirectory::Music),
+            (mark("Music"), "folder-music-symbolic", glib::UserDirectory::Music),
             (
-                "Pictures",
+                mark("Pictures"),
                 "folder-pictures-symbolic",
                 glib::UserDirectory::Pictures,
             ),
             (
-                "Videos",
+                mark("Videos"),
                 "folder-videos-symbolic",
                 glib::UserDirectory::Videos,
             ),
@@ -1227,3 +1227,5 @@ impl Menu {
         });
     }
 }
+
+const fn mark(text: &str) -> &str { text }

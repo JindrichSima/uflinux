@@ -41,9 +41,14 @@ These tests need Pila,
 GTK accessibility, GIO Python bindings, and a Wayland-capable environment.
 For a short painted-frame and accessibility diagnostic, also set
 `UFLINUX_TEST_FRAME_PROBE=1` with `UFLINUX_TEST_SETTINGS=1`; optionally set
-`UFLINUX_FRAME_ROUNDS` and `UFLINUX_FRAME_OUTPUT`. This probe includes command
-startup and accessibility observation overhead, so its times are upper bounds
-and do not replace the panel-input latency gate.
+`UFLINUX_FRAME_ROUNDS` and `UFLINUX_FRAME_OUTPUT`. Use `UFLINUX_FRAME_INPUT=pointer`
+for a press and release via the private Pila control socket, `panel` for an
+AT-SPI action or the default `cli` for command activation. Match the method
+across sessions. The probe separates initial samples from warm p95, reports
+after-paint and accessibility observation separately, and checks retained
+PSS, threads and descriptors at 100 or more cycles. The fixture needs a
+working settings backend and accessible Network, Sound and Power controls.
+The results are diagnostic upper bounds on this system.
 
 The quick-settings tabs and the notification surfaces are covered by
 `tests/settings-ui-protocol.py`, which asserts the Wi-Fi, Ethernet

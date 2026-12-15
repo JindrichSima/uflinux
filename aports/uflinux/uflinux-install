@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import fcntl
 import getpass
+import gettext
 import json
 import os
 from pathlib import Path
@@ -16,8 +17,18 @@ import tarfile
 import tempfile
 
 
+tr = gettext.translation("uflinux-install", "/usr/share/locale", fallback=True).gettext
+
+
 class InstallError(RuntimeError):
-    pass
+    def __init__(self, message, **values):
+        self.message = message
+        self.values = values
+        super().__init__(message.format(**values) if values else message)
+
+    def localized(self, tr):
+        message = tr(self.message)
+        return message.format(**self.values) if self.values else message
 
 
 def run(*args, **kwargs):
@@ -63,9 +74,9 @@ def describe_trace(trace, limit=40):
     try:
         lines = Path(trace).read_text(errors="replace").splitlines()
     except OSError:
-        print("uflinux-install: the failed step left no trace", file=sys.stderr)
+        print(tr("uflinux-install: the failed step left no trace"), file=sys.stderr)
         return
-    print("uflinux-install: the failed step stopped after:", file=sys.stderr)
+    print(tr("uflinux-install: the failed step stopped after:"), file=sys.stderr)
     for line in lines[-limit:]:
         print("  " + line, file=sys.stderr)
 
@@ -96,12 +107,15 @@ def choose_root_filesystem(requested=None):
     supported = [name for name in ROOT_FILESYSTEMS if kernel_mounts(name)]
     if requested:
         if requested not in supported:
-            raise InstallError(f"The running kernel cannot mount {requested}"
-                               + (f"; this machine installs as {' or '.join(supported)}" if supported else
-                                  ", and no root filesystem this installer writes is available"))
+            if supported:
+                raise InstallError("The running kernel cannot mount {requested}; this machine installs as {supported}",
+                                   requested=requested, supported=", ".join(supported))
+            raise InstallError("The running kernel cannot mount {requested}, and no root filesystem this installer writes is available",
+                               requested=requested)
         return requested
     if not supported:
-        raise InstallError("The running kernel supports neither " + " nor ".join(ROOT_FILESYSTEMS))
+        raise InstallError("The running kernel supports none of these filesystems: {filesystems}",
+                           filesystems=", ".join(ROOT_FILESYSTEMS))
     return supported[0]
 
 
@@ -152,13 +166,13 @@ def describe_apk_log(target):
     try:
         lines = (target / "var/log/apk.log").read_text(errors="replace").splitlines()
     except OSError:
-        print("uflinux-install: the target holds no var/log/apk.log", file=sys.stderr)
+        print(tr("uflinux-install: the target holds no var/log/apk.log"), file=sys.stderr)
         return
     recorded = [line for line in lines if "ERROR" in line or "WARNING" in line]
     if not recorded:
-        print("uflinux-install: var/log/apk.log holds no errors or warnings", file=sys.stderr)
+        print(tr("uflinux-install: var/log/apk.log holds no errors or warnings"), file=sys.stderr)
         return
-    print("uflinux-install: last apk log records:", file=sys.stderr)
+    print(tr("uflinux-install: last apk log records:"), file=sys.stderr)
     for line in recorded[-20:]:
         print("  " + line, file=sys.stderr)
 
@@ -194,18 +208,18 @@ def mounted(path, filesystem):
         result = json.loads(output("findmnt", "--json", "--mountpoint", str(path),
                                    "--output", "TARGET,SOURCE,FSTYPE,OPTIONS,UUID"))
     except (subprocess.CalledProcessError, json.JSONDecodeError) as exc:
-        raise InstallError(f"{path} must be an explicit mount point") from exc
+        raise InstallError("{path} must be an explicit mount point", path=path) from exc
     mounts = result.get("filesystems", [])
     if len(mounts) != 1:
-        raise InstallError(f"Expected exactly one mount at {path}")
+        raise InstallError("Expected exactly one mount at {path}", path=path)
     mount = mounts[0]
     if mount["target"] != str(path) or mount["fstype"] != filesystem:
-        raise InstallError(f"{path} must be mounted as {filesystem}")
+        raise InstallError("{path} must be mounted as {filesystem}", path=path, filesystem=filesystem)
     if "rw" not in mount["options"].split(",") or not mount.get("uuid"):
-        raise InstallError(f"{path} must be writable and have a filesystem UUID")
+        raise InstallError("{path} must be writable and have a filesystem UUID", path=path)
     source = Path(mount["source"])
     if not source.exists() or not stat.S_ISBLK(source.stat().st_mode):
-        raise InstallError(f"{path} must be backed by a block device")
+        raise InstallError("{path} must be backed by a block device", path=path)
     return mount
 
 
@@ -277,7 +291,7 @@ def preflight(args):
     if unexpected:
         raise InstallError("Target root must be empty apart from boot and lost+found")
     if arch not in SUPPORTED_ARCHES:
-        raise InstallError(f"Unsupported architecture: {arch}")
+        raise InstallError("Unsupported architecture: {arch}", arch=arch)
     if mode == "bios" and arch != "x86_64":
         raise InstallError("BIOS mode is only available for x86_64")
     esp = None
@@ -285,7 +299,7 @@ def preflight(args):
     prep = ""
     if mode == "uefi":
         if arch == "ppc64le":
-            raise InstallError(f"UEFI is not supported for {arch}")
+            raise InstallError("UEFI is not supported for {arch}", arch=arch)
         esp = boot
         if output("blkid", "--probe", "-s", "VERSION", "-o", "value", esp["source"]) != "FAT32":
             raise InstallError("The EFI system partition must be FAT32")
@@ -296,7 +310,7 @@ def preflight(args):
         if not args.boot_disk:
             raise InstallError("--boot-disk is required for BIOS and PowerPC installations")
     else:
-        raise InstallError(f"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is outside this installer")
+        raise InstallError("Boot the {arch} ISO through UEFI; board-specific U-Boot installation is outside this installer", arch=arch)
     if args.boot_disk:
         disk = Path(args.boot_disk).resolve()
         if not disk.exists() or not stat.S_ISBLK(disk.stat().st_mode):
@@ -724,8 +738,15 @@ def apply_mounted():
                               display_name=account["name"], backend=True)
     plan = preflight(args)
     install(args, plan, account["password"])
+    write_localization(target, request)
+
+
+def write_localization(target, request):
+    """Persist the locale, input and time zone validated by the Rust backend."""
     write(target, "etc/uflinux-locale", request["locale"] + "\n")
-    write(target, "etc/uflinux-keyboard", "XKB_DEFAULT_LAYOUT=" + request["keyboard"] + "\n")
+    write(target, "etc/uflinux-region", request["region"] + "\n")
+    write(target, "etc/uflinux-keyboard", "XKB_DEFAULT_LAYOUT=" + request["keyboard"] +
+          "\nXKB_DEFAULT_VARIANT=" + request["keyboard_variant"] + "\n")
     write(target, "etc/timezone", request["timezone"] + "\n")
     localtime = target / "etc/localtime"
     localtime.unlink(missing_ok=True)
@@ -750,16 +771,16 @@ def main(argv=None):
         except (InstallError, subprocess.CalledProcessError, OSError, ValueError, KeyError) as exc:
             print(f"uflinux-install: {exc}", file=sys.stderr)
             return 1
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=tr("Install to mounted, preformatted partitions without formatting them."))
     parser.add_argument("--target", required=True)
     parser.add_argument("--user", required=True)
     parser.add_argument("--hostname", default="uflinux")
     parser.add_argument("--boot-disk")
     parser.add_argument("--boot-mode", choices=["auto", "uefi", "bios", "native"], default="auto")
     parser.add_argument("--filesystem", choices=ROOT_FILESYSTEMS,
-                        help="Root filesystem; the one this machine's kernel can mount, preferring XFS, if not given")
+                        help=tr("Root filesystem; the one this machine's kernel can mount, preferring XFS, if not given"))
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--online", action="store_true", help="Allow official Alpine mirrors for packages absent from the media")
+    parser.add_argument("--online", action="store_true", help=tr("Allow official Alpine mirrors for packages absent from the media"))
     args = parser.parse_args(argv)
     try:
         plan = preflight(args)
@@ -767,12 +788,12 @@ def main(argv=None):
         if args.dry_run:
             return 0
         confirmation = f"INSTALL {plan['root']['uuid']}"
-        if input(f"Existing files in the target boot filesystem may be replaced.\nType {confirmation} to install: ") != confirmation:
+        if input(tr("Existing files in the target boot filesystem may be replaced.\nType {confirmation} to install: ").format(confirmation=confirmation)) != confirmation:
             raise InstallError("Installation cancelled")
-        password = getpass.getpass(f"Password for {args.user}: ")
+        password = getpass.getpass(tr("Password for {user}: ").format(user=args.user))
         if len(password) < 8 or "\n" in password or ":" in password:
             raise InstallError("Use at least eight characters, without colons or newlines")
-        if password != getpass.getpass("Repeat password: "):
+        if password != getpass.getpass(tr("Repeat password: ")):
             raise InstallError("Passwords do not match")
         with open("/run/uflinux-install.lock", "w") as lock:
             try:
@@ -780,10 +801,10 @@ def main(argv=None):
             except BlockingIOError as exc:
                 raise InstallError("Another UFLinux installation is already running") from exc
             install(args, plan, password)
-        print("Installation complete. Unmount the target filesystems before rebooting.")
+        print(tr("Installation complete. Unmount the target filesystems before rebooting."))
         return 0
     except (InstallError, subprocess.CalledProcessError, OSError, ValueError) as exc:
-        print(f"uflinux-install: {exc}", file=sys.stderr)
+        print(f"uflinux-install: {exc.localized(tr) if isinstance(exc, InstallError) else exc}", file=sys.stderr)
         return 1
 
 

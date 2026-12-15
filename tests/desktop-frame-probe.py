@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bound input-to-accessible, painted popup latency in a prepared desktop session.
 
-The result includes CLI startup or an AT-SPI action, plus observation overhead.
+The result includes CLI, AT-SPI or headless pointer dispatch and observation overhead.
 It is a diagnostic upper bound, not a substitute for measuring physical panel
 input or for the release latency gate. The resident must be started with
 UFLINUX_SETTINGS_BENCH=1 and its stderr written to --log.
@@ -68,12 +68,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--log', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--desktop-pid', type=int)
     parser.add_argument('--rounds', type=int, default=100)
-    parser.add_argument('--input', choices=('cli', 'panel'), default='cli')
+    parser.add_argument('--input', choices=('cli', 'panel', 'pointer'), default='cli')
     args = parser.parse_args()
     if args.rounds < 1:
         parser.error('rounds must be positive')
     binary = os.environ['UFLINUX_DESKTOP_BIN']
+
+    if args.input == 'pointer':
+        from pila_control import _request, primary_size
+        _, height = primary_size()
 
     def command(*arguments):
         return subprocess.run([binary, *arguments], capture_output=True, text=True, check=True, timeout=5).stdout
@@ -81,9 +86,15 @@ def main():
     def measure(menu):
         offset = args.log.stat().st_size
         arguments = ['--start-menu'] if menu == 'start' else ['--panel', menu]
-        button, _ = panel_button(menu) if args.input == 'panel' else (None, None)
+        button, _ = panel_button(menu) if args.input != 'cli' else (None, None)
+        if args.input == 'pointer':
+            bounds = button.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+            _request(dict(cmd='move', x=bounds.x + bounds.width // 2, y=height - bounds.height // 2))
         began_us = time.monotonic_ns() // 1000
-        if button is not None:
+        if args.input == 'pointer':
+            _request(dict(cmd='button', button='left', state='press'))
+            _request(dict(cmd='button', button='left', state='release'))
+        elif button is not None:
             assert button.queryAction().doAction(0), f'Panel action failed for {menu}'
         else:
             command(*arguments, '--output', 'HEADLESS-1')
@@ -115,19 +126,50 @@ def main():
         return {'paint_ms': (painted - began_us) / 1000,
                 'accessible_upper_bound_ms': (observed_us - began_us) / 1000}
 
+    def resources():
+        proc = Path('/proc') / str(args.desktop_pid)
+        if (proc / 'comm').read_text().strip() != 'uflinux-desktop':
+            raise ValueError('Expected the desktop process')
+        pss = next(int(line.split()[1]) for line in (proc / 'smaps_rollup').read_text().splitlines()
+                   if line.startswith('Pss:'))
+        return dict(pss_kib=pss, threads=len(list((proc / 'task').iterdir())),
+                    descriptors=len(list((proc / 'fd').iterdir())))
+
     results = {}
+    memory = {}
     try:
+        # Exercise all four controls before measuring retained resources.
         for menu in MENUS:
-            samples = [measure(menu) for _ in range(args.rounds)]
-            values = sorted(sample['accessible_upper_bound_ms'] for sample in samples)
-            results[menu] = {'samples': samples, 'upper_bound_p95_ms': values[math.ceil(.95 * len(values)) - 1]}
+            results[menu] = {'initial': measure(menu), 'samples': []}
+        if args.desktop_pid:
+            time.sleep(1)
+            memory['warm'] = resources()
+        for _ in range(args.rounds):
+            for menu in MENUS:
+                results[menu]['samples'].append(measure(menu))
+        for result in results.values():
+            for field, summary in [('paint_ms', 'paint_p95_ms'),
+                                   ('accessible_upper_bound_ms', 'upper_bound_p95_ms')]:
+                values = sorted(sample[field] for sample in result['samples'])
+                result[summary] = values[math.ceil(.95 * len(values)) - 1]
+        if args.desktop_pid:
+            time.sleep(1)
+            memory['cycled'] = resources()
+            memory['delta'] = {key: value - memory['warm'][key]
+                               for key, value in memory['cycled'].items()}
     finally:
         command('--hide')
+    source = {'cli': 'CLI startup', 'panel': 'AT-SPI action', 'pointer': 'Pila headless pointer dispatch'}
     output = {'measurement': args.input + '-to-accessibility-after-paint-upper-bound', 'menus': results,
-              'limitations': [('Includes CLI startup and accessibility observation overhead' if args.input == 'cli'
-                               else 'Uses an accessibility action and includes observation overhead'),
-                              'Not physical pointer input and not a complete latency release gate']}
+              'limitations': [f'Includes {source[args.input]} and accessibility observation overhead',
+                              'Physical input latency and release readiness require separate tests']}
+    if memory:
+        output['resources'] = memory
     args.output.write_text(json.dumps(output, indent=2) + '\n')
+    if memory and args.rounds >= 100:
+        delta = memory['delta']
+        if delta['pss_kib'] > 5 * 1024 or delta['threads'] > 0 or delta['descriptors'] > 0:
+            raise AssertionError(f'Desktop retained resources after {args.rounds} cycles: {delta}')
     print('Painted and accessible menu probe passed')
 
 

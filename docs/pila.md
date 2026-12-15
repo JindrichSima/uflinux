@@ -44,6 +44,25 @@ VBlank timestamps retain Pila's early drawing safeguards. VRR and tearing
 bypass fixed-refresh scheduling. Headless and nested sessions are unchanged.
 Set `render-late = false` in your personal configuration for immediate drawing.
 
+### Optional fixed-refresh experiments
+
+The r5 and r6 packages keep r4 timing by default. Set `UFLINUX_PILA_TIMING` in the
+login environment before starting the compositor. Unset it to restore the
+control. Changes take effect on the next login.
+
+| Value | Change on local fixed-refresh outputs |
+|---|---|
+| `recovery` | After a held miss, draw early for 4, then 16, then 60 completed frames as misses recur. Each recovery lasts at most two seconds. Reset escalation after 120 consecutive successes. |
+| `margin` | Reserve 10% of the period clamped to 0.8–1.65 ms, plus twice the running mean absolute deviation of composited cost. Draw immediately if the lead cannot fit. |
+| `outputs` | Exclude another output from the time reservation only when its scheduled wake is at or beyond this output's next flip. |
+| `all` | Exercise all three after testing each separately. |
+
+These modes share the existing timer. Fixed-size state belongs to the output
+and resets on a mode change. The normal direct scanout, lock, VRR and missing
+fence safeguards remain. Separately, moving or resizing to an unchanged
+integer location or size skips redundant work after the initial motion.
+Pointer dispatch, snapping and the final resize configure still run.
+
 ### Defaults worth testing
 
 These are candidates for specific hardware profiles. The shipped settings
@@ -63,18 +82,58 @@ are unchanged.
 
 ## Local GPU selection
 
-Pila 0.15 renders with OpenGL ES. On local DRM sessions UFlinux first checks
-for a hardware Vulkan device with graphics queues, DMA-BUF sharing and DRM
-modifiers. Mesa Zink translates Pila's GLES calls to Vulkan. Check the renderer
-in Displays for `zink Vulkan` and the GPU name. Applications keep their own
-driver selection.
+Pila 0.15 renders with OpenGL ES. UFlinux starts **native hardware GLES**
+on every local DRM session by default. A successful native startup skips the
+Vulkan probe. The renderer is checked on Pila's selected GPU before it starts
+the shell. Check the actual renderer with `echo "$UFLINUX_RENDERER"` in a
+desktop terminal.
 
-If the probe fails, UFlinux uses direct GLES. If the Zink context is software
-rendered or DRM setup fails, the launcher retries once with direct GLES before
-starting the desktop. An established session is never restarted by this logic.
-Set `UFLINUX_PILA_RENDERER=gles` in the login environment to skip the probe.
-Explicit Mesa driver choices take priority. RDP and Moonlight keep their
-headless and nested renderer selection.
+When native hardware initialization fails or selects software, the launcher
+checks for hardware Vulkan with graphics queues, DMA-BUF sharing and DRM
+modifiers. If available, Mesa Zink translates Pila's GLES calls to Vulkan.
+If neither hardware path works, the launcher selects Mesa's `kms_swrast`
+driver for Pila and defaults GTK to Cairo. No extra notification or
+background monitor runs.
+
+| Login environment | Local startup order |
+|---|---|
+| `UFLINUX_PILA_RENDERER=auto` or unset | Native GLES, hardware Zink, software |
+| `UFLINUX_PILA_RENDERER=gles` | Native GLES, software |
+| `UFLINUX_PILA_RENDERER=zink` | Hardware Zink, native GLES, software |
+
+An explicit Mesa loader, Gallium driver or software override bypasses this
+selection. RDP and Moonlight keep their headless and nested backends.
+Launcher overrides are private to the compositor. Applications retain their
+own driver selection.
+
+Only a recoverable hardware initialization failure before client startup
+returns status 75. A successful exit, unrelated startup error or established
+session ends the launcher. Each driver gets at most one attempt. Deploy the
+launcher and Pila r6 together. Roll both packages back together if needed.
+
+## Measuring desktop CPU use
+
+Run the following from the repository in a terminal on the affected machine.
+Follow the prompts and keep the same document, window sizes and video across
+runs. Omit `full` for just idle, pointer movement and dragging.
+
+```sh
+sh scripts/pila-cpu.sh 15 full
+```
+
+The diagnostic reports CPU as a percentage of one logical CPU. Worker time
+is estimated by subtracting main-thread time from process CPU. Main-thread
+context switches include blocking and preemption. PSS readings, when
+available, are endpoint samples. Use 60 seconds or longer for idle decisions.
+
+Pila r6 combines redundant redraw wake-ups, uses a single-output pointer
+path, relocates already raised and focused windows during drags, and shares
+post-commit visibility between redraws and texture uploads. It compares
+window, workspace and output state before serializing subscription events.
+For a separate diagnostic pass, `RUST_LOG=pila::frames=debug` includes CPU
+activity counts alongside existing loop reports. These count redraw requests,
+merged wake-ups, cursor changes, taskbar updates and early uploads. They
+are not presentation counts.
 
 ## Upgrade and configuration
 
@@ -146,6 +205,9 @@ confirmed layouts and rollback. The RDS session excludes Pila's test socket.
 
 ## Measuring frame delivery
 
+The [desktop smoothness plan](desktop-smoothness-plan.md) describes the
+proposed hardware comparisons, resource budgets and rollout order.
+
 Install `build-base`, `wayland-dev`, `wayland-protocols`, `pkgconf` and
 `python3`. Use the same computer, driver, scale, fixed refresh, power profile
 and background workload for all runs. Disable VRR during this test. Keep the
@@ -181,7 +243,127 @@ to presentation. For a composited workload confirm `gpu_frames` is nonzero.
 For fullscreen scanout confirm `direct` is nonzero. A run with zero held
 frames cannot establish a benefit from adaptive timing.
 
+### Matched Pila runs
+
+Run the following command once per fresh login, alternating `baseline` and
+`candidate` for pairs 1, 2 and 3. Use a constant setup description including
+hardware, driver, scale, TLP mode and power source. The recorder reads the
+actual renderer exported by Pila and the timing mode from the compositor.
+To test the scheduler, keep the same executable and set the trial mode only
+on the candidate. Verify held frames and GPU timing separately as described
+above. Keep the probe on a single output throughout a recording.
+
+```sh
+python3 scripts/compositor-performance.py record baseline --pair 1 \
+  --hz 60 --setup "GPU and driver, DP-1 1920x1080 1x, AC balanced" \
+  --scene overlap --desktop-pid "$desktop_pid" > baseline-1.json
+
+python3 scripts/compositor-performance.py paired --change timing \
+  --primary missed_percent baseline-[123].json candidate-[123].json
+```
+
+Set `desktop_pid` to the process running the panel, or omit `--desktop-pid`
+for compositor-only runs. The other changes are `renderer`, `compositor`,
+`shell` and `combined`. The two sides must differ only in the declared
+identities. The comparison needs three independent pairs, ≥ 60 idle seconds,
+≥ 3,600 presentations and a named output. Pass `--frames 10000` or more to
+evaluate p99.9. Choose a lower-is-better primary metric before recording.
+A tie, a gain within the baseline spread, fewer than two wins in three pairs
+or a budget violation fails the comparison. Review raw results and the
+[whole-session criteria](desktop-smoothness-plan.md#acceptance-criteria)
+before changing defaults.
+
+When recording the shell, the comparator applies one 5 MiB growth budget
+to the combined idle and settled PSS readings at each checkpoint. It also
+limits combined active CPU time growth to 5%. Each total is calculated
+within a run before taking the median.
+
+The default scene animates a 640 × 360 client. `--scene scroll` draws a
+synthetic scrolling pattern. `--scene overlap` requests a second, smaller
+window above a 960 × 540 client. Placement depends on the compositor.
+Append `--workload tests/pacing-workload.py cpu` or use `io` for a bounded
+scratch-file writer. Its directory follows `TMPDIR`. The `pointer`, `drag`, `resize`
+and `menus` workloads require a private headless Pila session. Motion uses
+Foot. The command following `--workload` runs in its own process group until
+the probe finishes and must be the last argument.
+
+The active counters include the 60 warm-up presentations. The reports
+include process CPU milliseconds, endpoint PSS, idle context switches of
+surviving threads, system pressure and swap deltas where available. DRM
+engine time sums counters for stable client IDs and can overlap across
+engines. `--energy-uj PATH` reads a cumulative microjoule counter for the
+same domain on both sides. Use a window short enough to avoid wraparound.
+Absent counters provide no evidence of zero cost. Endpoint memory samples
+cannot establish peak allocation.
+
+For a separate GPU diagnostic, run the following from the repository root
+with Pila and the desktop installed and access to a hardware render node.
+
+```sh
+sh tests/pacing-renderers.sh new-results
+python3 scripts/compositor-performance.py paired --change renderer \
+  --primary active_cpu_ms new-results/*.json
+```
+
+This creates six fresh private 1080p60 sessions with native GLES as baseline
+and Zink as candidate. It uses Cairo for the GTK shell and leaves the active
+login untouched. It measures the headless renderer. It cannot validate DRM
+scheduling, scanout, physical refresh, VRR or input-to-photon latency.
+
+To compare two Pila builds on the same native renderer, set both executable
+paths. Each binary must be named `pila`. This uses the same shell in each run.
+
+```sh
+UFLINUX_PILA_BASELINE=/path/to/r5/pila UFLINUX_PILA_CANDIDATE=/path/to/r6/pila \
+  sh tests/pacing-renderers.sh new-drag-results --workload tests/pacing-workload.py drag
+python3 scripts/compositor-performance.py paired --change compositor \
+  --primary active_cpu_ms new-drag-results/*.json
+```
+
 ## Local validation
+
+### r6 headless diagnostics
+
+Three pairs compared optimized x86_64 bootstrap builds of r5 and r6 on a
+Radeon RX 7900 XTX with native GLES and the same GTK Cairo shell. Each run
+dragged a Foot window over the overlapping clients at 1080p60 for 600
+measured presentations after warm-up. Neither build missed an interval or
+discarded a frame. Median settled PSS changed by 13 KiB.
+
+| Pila active CPU time | Pair 1 | Pair 2 | Pair 3 | Median |
+|---|---:|---:|---:|---:|
+| r5 | 370 ms | 430 ms | 420 ms | 420 ms |
+| r6 | 370 ms | 420 ms | 400 ms | 400 ms |
+
+An earlier debug comparison during other builds and tests showed higher
+CPU time on r6. This did not repeat in the optimized runs. The difference
+between optimized medians falls within the control's range. These short
+runs do not establish a speedup or predict performance on the ThinkPad T430.
+
+### r5 headless diagnostics
+
+Three alternating pairs ran on an AMD Radeon RX 7900 XTX using debug builds,
+GTK Cairo and a headless 1920 × 1080 output at 60 Hz. The overlap scene
+recorded 600 presentations per run after warm-up, with four idle seconds.
+The compositor and shell executable hashes matched across all six runs.
+
+| Median per run | Native GLES | Zink on RADV |
+|---|---:|---:|
+| p99 interval in refresh periods | 1.0309 | 1.0307 |
+| Missed intervals and discards | 0 | 0 |
+| Compositor CPU time | 760 ms | 840 ms |
+| Compositor DRM engine time | 204.9 ms | 173.6 ms |
+
+These short runs overlapped other testing and fall below the comparison
+minimums. They exercise the recorder and leave renderer selection open.
+Physical KMS timing, peak memory and energy still require separate runs.
+
+In a separate software-rendered Pila session with Cairo and disconnected
+services, 100 simulated pointer opens per menu gave warm p95 bounds of
+8.75 ms for Start, 7.31 ms for Network, 7.52 ms for Sound and 7.00 ms for
+Power. The bounds include observing accessibility after paint. The first
+preview card appeared after 265 ms and switches took 127–130 ms. These
+measurements exclude physical display latency.
 
 ### Adaptive scheduling on virtual KMS
 

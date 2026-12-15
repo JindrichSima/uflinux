@@ -5,7 +5,6 @@ use {
         glib::{self, MainContext},
         prelude::{BoxExt, ButtonExt, EditableExt, GtkWindowExt, WidgetExt},
     },
-    rust_i18n::t,
     tokio::sync::oneshot::Receiver,
 };
 
@@ -47,20 +46,20 @@ impl DynamicLauncherUi {
         // application launcher.
         let is_webapp = self.launcher_type == 2;
         let title = if is_webapp {
-            t!("create_web_application")
+            crate::tr("Create Web Application")
         } else {
-            t!("create_application")
+            crate::tr("Create Application")
         };
         let subtitle = if is_webapp {
-            format!("{} wants to create a web application.", self.app_id)
+            crate::tr("%{app_id} wants to create a web application.").replace("%{app_id}", &self.app_id)
         } else {
-            format!("{} wants to create an application.", self.app_id)
+            crate::tr("%{app_id} wants to create an application.").replace("%{app_id}", &self.app_id)
         };
 
         let dialog = crate::gui::dialog::CustomDialog::new(&title, self.modal);
 
-        let cancel_button = Button::with_label(&t!("cancel_action"));
-        let ok_button = Button::with_label(&t!("create_action"));
+        let cancel_button = Button::with_label(&crate::tr("Cancel"));
+        let ok_button = Button::with_label(&crate::tr("Create"));
         ok_button.add_css_class("suggested-action");
 
         dialog.action_area.append(&cancel_button);
@@ -96,7 +95,7 @@ impl DynamicLauncherUi {
         let vbox = Box::new(gtk4::Orientation::Vertical, crate::gui::SMALL_MARGIN);
         hbox.append(&vbox);
 
-        let name_label = Label::new(Some(&t!("name")));
+        let name_label = Label::new(Some(&crate::tr("Name")));
         name_label.set_halign(Align::Start);
         vbox.append(&name_label);
 

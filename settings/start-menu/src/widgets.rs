@@ -1,6 +1,7 @@
 use gtk::prelude::*;
 
 pub fn tr(text: &str) -> glib::GString {
+    if text.is_empty() { return glib::GString::default(); }
     glib::dgettext(Some("uflinux-settings"), text)
 }
 pub fn column() -> gtk::Box {

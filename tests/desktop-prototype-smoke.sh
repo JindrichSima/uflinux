@@ -142,7 +142,7 @@ if [ "${UFLINUX_TEST_CATALOG:-0}" = 1 ]; then
         python3 "$(dirname "$0")/desktop-catalog-protocol.py"
 fi
 if [ "${UFLINUX_TEST_FRAME_PROBE:-0}" = 1 ]; then
-    python3 "$(dirname "$0")/desktop-frame-probe.py" --log "$XDG_RUNTIME_DIR/desktop.log" \
+    python3 "$(dirname "$0")/desktop-frame-probe.py" --desktop-pid "$desktop" --log "$XDG_RUNTIME_DIR/desktop.log" \
         --output "${UFLINUX_FRAME_OUTPUT:-$XDG_RUNTIME_DIR/frames.json}" --rounds "${UFLINUX_FRAME_ROUNDS:-2}" \
         --input "${UFLINUX_FRAME_INPUT:-cli}"
 fi

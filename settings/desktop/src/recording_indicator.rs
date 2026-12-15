@@ -17,11 +17,11 @@ impl Indicator {
     pub fn new() -> Self {
         let button = gtk::Button::builder()
             .visible(false)
-            .tooltip_text("Stop recording")
+            .tooltip_text(crate::tr("Stop recording"))
             .action_name("recording.stop")
             .css_classes(["uflinux-recording"])
             .build();
-        button.update_property(&[gtk::accessible::Property::Label("Stop recording")]);
+        button.update_property(&[gtk::accessible::Property::Label(&crate::tr("Stop recording"))]);
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 5);
         row.append(&gtk::Image::from_icon_name("media-playback-stop-symbolic"));
         let elapsed = gtk::Label::new(Some("0:00"));
@@ -29,8 +29,8 @@ impl Indicator {
         button.set_child(Some(&row));
 
         let actions = gio::Menu::new();
-        actions.append(Some("Pause recording"), Some("recording.pause"));
-        actions.append(Some("Stop recording"), Some("recording.stop"));
+        actions.append(Some(&crate::tr("Pause recording")), Some("recording.pause"));
+        actions.append(Some(&crate::tr("Stop recording")), Some("recording.stop"));
         let menu = gtk::PopoverMenu::from_model(Some(&actions));
         menu.set_parent(&button);
         let click = gtk::GestureClick::new();

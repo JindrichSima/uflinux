@@ -191,7 +191,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     }
     let target = ac.downgrade();
     let second = battery.downgrade();
-    let button = gtk::Button::with_label("Apply power button settings");
+    let button = gtk::Button::with_label(&crate::widgets::tr("Apply power button settings"));
     let weak = Rc::downgrade(app);
     button.connect_clicked(move |button| {
         if let (Some(app), Some(ac), Some(battery)) =
@@ -236,7 +236,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     {
         button.set_label(&tr("Apply"));
         button.update_property(&[gtk::accessible::Property::Label(
-            "Apply power button settings",
+            &crate::widgets::tr("Apply power button settings"),
         )]);
         controls.set_header_suffix(Some(&button));
         let target = button.downgrade();
@@ -306,17 +306,17 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
             controls.append(&row(label, &input));
             if label == "Suspend" && !app.state.borrow().power.can_suspend {
                 input.set_sensitive(false);
-                input.set_tooltip_text(Some("Suspend is unavailable on this system."));
+                input.set_tooltip_text(Some(&crate::widgets::tr("Suspend is unavailable on this system.")));
             }
             fields.push(input);
         }
     }
-    let apply = gtk::Button::with_label("Apply inactivity settings");
+    let apply = gtk::Button::with_label(&crate::widgets::tr("Apply inactivity settings"));
     #[cfg(uflinux_adwaita)]
     {
         apply.set_label(&tr("Apply"));
         apply.update_property(&[gtk::accessible::Property::Label(
-            "Apply inactivity settings",
+            &crate::widgets::tr("Apply inactivity settings"),
         )]);
         let rows = fields.iter().map(|r| r.downgrade()).collect::<Vec<_>>();
         let target = apply.downgrade();

@@ -147,8 +147,8 @@ impl UsbPortal {
 
             parsed_devices.push(UsbDevice {
                 id,
-                title: model.unwrap_or_else(|| rust_i18n::t!("unknown_device").into()),
-                subtitle: vendor.unwrap_or_else(|| rust_i18n::t!("unknown_vendor").into()),
+                title: model.unwrap_or_else(|| crate::tr("Unknown device").into()),
+                subtitle: vendor.unwrap_or_else(|| crate::tr("Unknown vendor").into()),
                 serial,
                 access_options,
             });

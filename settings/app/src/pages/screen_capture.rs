@@ -83,7 +83,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 
     let reset = group(parent, "");
     reset.set_description(Some(
-        "Restore all capture and recording options to their original values.",
+        &crate::widgets::tr("Restore all capture and recording options to their original values."),
     ));
     let restore = gtk::Button::with_label(&tr("Restore defaults"));
     let weak = Rc::downgrade(app);
@@ -246,7 +246,7 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
     let target_group = group(parent, "Capture");
     let parent = &group(parent, "Screen recording");
     target_group.set_description(Some(
-        "Window is for screenshots only. Recording asks you to select an area instead.",
+        &crate::widgets::tr("Window is for screenshots only. Recording asks you to select an area instead."),
     ));
     let targets = [
         CaptureTarget::Screen,

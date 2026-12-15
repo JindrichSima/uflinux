@@ -12,10 +12,19 @@ mod auth;
 mod pages;
 #[path = "../../shared/popup.rs"]
 mod popup;
+#[path="../../shared/locale_ui.rs"]
+mod locale_ui;
 mod search;
 mod widgets;
 
 fn main() {
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    let _ = gettextrs::bindtextdomain(
+        "uflinux-settings",
+        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+    );
+    let _ = gettextrs::bind_textdomain_codeset("uflinux-settings", "UTF-8");
+
     // Compatibility for existing user key bindings; the launcher owns its process.
     if std::env::args().any(|arg| arg == "--start-menu") {
         use std::os::unix::process::CommandExt;

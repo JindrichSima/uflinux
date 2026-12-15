@@ -21,7 +21,7 @@ class PageTests(unittest.TestCase):
     """The Printing page has to be reachable and covered by the tests."""
 
     def test_page_is_registered(self):
-        self.assertIn('("printing", "Printing")', read(ROOT / 'settings/shared/app.rs'))
+        self.assertIn('("printing", mark("Printing"))', read(ROOT / 'settings/shared/app.rs'))
         self.assertIn('"printing" => printing::page(app, parent)',
                       read(ROOT / 'settings/app/src/pages/mod.rs'))
 

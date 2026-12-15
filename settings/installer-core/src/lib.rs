@@ -5,21 +5,22 @@ use std::process::{Command, Stdio};
 
 mod translation;
 pub use translation::translate;
+pub use uflinux_locale::{Kind, Language, Preferences};
 pub mod zones;
 
 pub const BACKEND: &str = "/usr/libexec/uflinux-installer-backend";
-pub const VERSION: u8 = 2;
+pub const VERSION: u8 = 3;
 pub const MIN_ROOT: u64 = 8 * 1024 * 1024 * 1024;
 pub const MIN_DISK: u64 = MIN_ROOT + 1024 * 1024 * 1024 + 32 * 1024 * 1024;
 pub const STEPS: [&str; 8] = [
-    "Welcome",
-    "Keyboard",
-    "Installation source",
-    "Time zone",
-    "Storage",
-    "Create your account",
-    "Review your choices",
-    "Install",
+    mark("Welcome"),
+    mark("Region & Keyboard"),
+    mark("Installation source"),
+    mark("Time zone"),
+    mark("Storage"),
+    mark("Create your account"),
+    mark("Review your choices"),
+    mark("Install"),
 ];
 
 #[derive(Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -66,8 +67,13 @@ pub struct Device {
     pub diskseq: Option<u64>,
 }
 
+pub fn gib(bytes: u64, region: &str) -> String {
+    let n = bytes as f64 / 1024_f64.powi(3);
+    uflinux_locale::format::render(region, 4, n).unwrap_or_else(|| format!("{n:.1}"))
+}
+
 impl Device {
-    pub fn label(&self) -> String {
+    pub fn label(&self, region: &str) -> String {
         let model = self
             .model
             .as_deref()
@@ -75,8 +81,8 @@ impl Device {
             .filter(|s| !s.is_empty())
             .unwrap_or("Drive");
         format!(
-            "{model} · {:.1} GiB · {}{}",
-            self.size as f64 / (1024_f64.powi(3)),
+            "{model} · {} GiB · {}{}",
+            gib(self.size, region),
             self.path,
             self.tran
                 .as_ref()
@@ -122,6 +128,8 @@ pub struct Request {
     pub account: Account,
     pub locale: String,
     pub keyboard: String,
+    pub keyboard_variant: String,
+    pub region: String,
     pub timezone: String,
     pub online: bool,
 }
@@ -172,7 +180,7 @@ impl Discovery {
                 2,
                 3,
             ),
-            _ => return Err("Unsupported architecture or firmware mode".into()),
+            _ => return Err(mark("Unsupported architecture or firmware mode").into()),
         };
         Ok(layout)
     }
@@ -213,7 +221,7 @@ impl Discovery {
             .disks
             .iter()
             .find(|d| d.device.path == storage.disk && d.fingerprint == storage.fingerprint)
-            .ok_or("Disk changed since review; review storage again")?;
+            .ok_or(mark("Disk changed since review; review storage again"))?;
         if let Some(reason) = &disk.unavailable {
             return Err(reason.clone());
         }
@@ -223,9 +231,10 @@ impl Discovery {
                     && storage.root.is_empty()
                     && storage.boot.is_empty() => {}
             "erase" => {
-                return Err(
-                    "Select a drive with room for an 8 GiB root and the boot partitions".into(),
-                );
+                return Err(mark(
+                    "Select a drive with room for an 8 GiB root and the boot partitions",
+                )
+                .into());
             }
             "prepared"
                 if storage.root != storage.boot
@@ -238,10 +247,10 @@ impl Discovery {
                         .iter()
                         .any(|p| p.path == storage.boot) => {}
             _ => {
-                return Err(
-                    "Select separate compatible root and boot partitions on the selected disk"
-                        .into(),
-                );
+                return Err(mark(
+                    "Select separate compatible root and boot partitions on the selected disk",
+                )
+                .into());
             }
         }
         Ok(disk)
@@ -251,8 +260,11 @@ impl Discovery {
 pub struct Wizard {
     pub step: usize,
     pub reached: usize,
-    pub czech: bool,
+    pub language: Language,
+    pub keyboard_chosen: bool,
     pub keyboard: String,
+    pub keyboard_variant: String,
+    pub region: String,
     pub timezone: String,
     pub online: bool,
     pub discovery: Discovery,
@@ -271,8 +283,11 @@ impl Default for Wizard {
         Self {
             step: 0,
             reached: 0,
-            czech: false,
-            keyboard: "us".into(),
+            language: Language::session(),
+            keyboard_chosen: false,
+            keyboard: uflinux_locale::suggest_keyboard(Language::session().locale),
+            keyboard_variant: String::new(),
+            region: "auto".into(),
             timezone: std::fs::read_to_string("/etc/timezone")
                 .unwrap_or_else(|_| "UTC".into())
                 .trim()
@@ -338,7 +353,7 @@ impl Wizard {
     }
 
     pub fn storage(&self) -> Result<Storage, String> {
-        let (disk, fingerprint) = self.disk.clone().ok_or("Select an available drive")?;
+        let (disk, fingerprint) = self.disk.clone().ok_or(mark("Select an available drive"))?;
         let filesystem = if self.prepared {
             match self
                 .selected_disk()
@@ -347,7 +362,7 @@ impl Wizard {
             {
                 Some("xfs") => Filesystem::Xfs,
                 Some("f2fs") => Filesystem::F2fs,
-                _ => return Err("Select a prepared root partition".into()),
+                _ => return Err(mark("Select a prepared root partition").into()),
             }
         } else {
             self.filesystem
@@ -372,9 +387,36 @@ impl Wizard {
         Ok(storage)
     }
 
+    pub fn preferences(&self) -> Preferences {
+        Preferences {
+            locale: self.language.locale.into(),
+            region: self.region.clone(),
+            keyboard: self.keyboard.clone(),
+            variant: self.keyboard_variant.clone(),
+        }
+    }
+
+    pub fn select(&mut self, kind: Kind, id: &str) {
+        let mut p = self.preferences();
+        p.select(kind, id);
+        if kind == Kind::Keyboard {
+            self.keyboard_chosen = true
+        }
+        if kind == Kind::Display && !self.keyboard_chosen {
+            p.keyboard = uflinux_locale::suggest_keyboard(id);
+        }
+        self.language = Language::from_code(&p.locale);
+        self.region = p.region;
+        self.keyboard = p.keyboard;
+        self.keyboard_variant = p.variant;
+    }
+
     pub fn validate(&self, step: usize) -> Result<(), String> {
         match step {
-            3 if !zones::valid(&self.timezone) => Err("Choose a valid time zone".into()),
+            1 if !self.preferences().validate() => {
+                Err(mark("Choose a valid region and keyboard layout").into())
+            }
+            3 if !zones::valid(&self.timezone) => Err(mark("Choose a valid time zone").into()),
             4 => self.storage().map(|_| ()),
             5 => {
                 validate_account(&self.account)?;
@@ -397,23 +439,20 @@ impl Wizard {
     }
 
     pub fn request(&self) -> Result<Request, String> {
-        for step in [3, 4, 5] {
+        for step in [1, 3, 4, 5] {
             self.validate(step)?;
         }
         if !self.acknowledgement {
-            return Err("I understand the listed disk changes".into());
+            return Err(mark("I understand the listed disk changes").into());
         }
         Ok(Request {
             version: VERSION,
             storage: self.storage()?,
             account: self.account.clone(),
-            locale: if self.czech {
-                "cs_CZ.UTF-8"
-            } else {
-                "en_US.UTF-8"
-            }
-            .into(),
+            locale: self.language.locale.into(),
             keyboard: self.keyboard.clone(),
+            keyboard_variant: self.keyboard_variant.clone(),
+            region: self.region.clone(),
             timezone: self.timezone.clone(),
             online: self.online,
         })
@@ -465,14 +504,14 @@ impl Wizard {
 
     pub fn review(&self) -> Result<Vec<(String, String)>, String> {
         let storage = self.storage()?;
-        let tr = |s: &str| translate(s, self.czech);
+        let tr = |s: &str| translate(s, self.language);
         let mut rows = vec![
             (
                 tr("Disk"),
                 self.selected_disk()
                     .expect("storage validated")
                     .device
-                    .label(),
+                    .label(self.preferences().formats()),
             ),
             (
                 tr("Installation method"),
@@ -516,28 +555,34 @@ impl Wizard {
             ));
         }
         if let Some((free, swap)) = self.estimate(&storage) {
-            rows.push((
-                if self.czech {
-                    "Odhad volného místa po instalaci a swapu"
-                } else {
-                    "Estimated free space after installation and swap"
-                }
-                .into(),
-                format!("≈ {free:.1} GiB (swap ≈ {swap:.1} GiB)"),
-            ));
+            rows.push((tr("Estimated free space after installation and swap"), {
+                let p = self.preferences();
+                let decimal = |n| {
+                    uflinux_locale::format::render(p.formats(), 4, n)
+                        .unwrap_or_else(|| format!("{n:.1}"))
+                };
+                format!("≈ {} GiB (swap ≈ {} GiB)", decimal(free), decimal(swap))
+            }));
         }
         rows.extend([
+            (tr("Language"), self.language.native()),
             (
-                tr("Language"),
-                if self.czech { "Čeština" } else { "English" }.into(),
+                tr("Regional formats"),
+                uflinux_locale::name(self.preferences().formats(), self.language.locale),
             ),
-            (tr("Keyboard layout"), self.keyboard.clone()),
+            (
+                tr("Keyboard layout"),
+                uflinux_locale::keyboard_name(
+                    &self.preferences().keyboard_id(),
+                    self.language.locale,
+                ),
+            ),
             (
                 tr("Installation source"),
                 tr(if self.online {
-                    "Media and Alpine mirrors"
+                    mark("Media and Alpine mirrors")
                 } else {
-                    "Signed installation media"
+                    mark("Signed installation media")
                 }),
             ),
             (tr("Time zone"), self.timezone.clone()),
@@ -586,36 +631,6 @@ pub fn validate_account(account: &Account) -> Result<(), String> {
     Ok(())
 }
 
-pub fn keyboard_choices() -> Vec<(String, String)> {
-    static KEYBOARDS: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
-    KEYBOARDS.get_or_init(load_keyboards).clone()
-}
-
-fn load_keyboards() -> Vec<(String, String)> {
-    let rules = std::fs::read_to_string("/usr/share/X11/xkb/rules/base.lst").unwrap_or_default();
-    let mut result = Vec::new();
-    let mut layout = false;
-    for line in rules.lines() {
-        if line.starts_with('!') {
-            layout = line.trim() == "! layout";
-            continue;
-        }
-        if layout {
-            let line = line.trim();
-            if let Some((code, name)) = line.split_once(char::is_whitespace) {
-                result.push((code.into(), format!("{} ({code})", name.trim())));
-            }
-        }
-    }
-    if result.is_empty() {
-        result = vec![
-            ("us".into(), "English (us)".into()),
-            ("cz".into(), "Čeština (cz)".into()),
-        ];
-    }
-    result
-}
-
 pub fn discover() -> Result<Discovery, String> {
     let output = Command::new(BACKEND)
         .arg("--discover")
@@ -624,7 +639,7 @@ pub fn discover() -> Result<Discovery, String> {
     if !output.status.success() {
         return Err(serde_json::from_slice::<Event>(&output.stdout)
             .map(|ev| ev.message)
-            .unwrap_or_else(|_| "Could not inspect disks.".into()));
+            .unwrap_or_else(|_| mark("Could not inspect disks.").into()));
     }
     let discovery: Discovery = serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())?;
     if discovery.version != VERSION {
@@ -667,7 +682,8 @@ pub fn install(request: Request, mut update: impl FnMut(Event)) -> Result<(), St
     if status.success() && complete {
         Ok(())
     } else {
-        Err(error.unwrap_or_else(|| "Installation failed. The target may be incomplete.".into()))
+        Err(error
+            .unwrap_or_else(|| mark("Installation failed. The target may be incomplete.").into()))
     }
 }
 
@@ -796,8 +812,27 @@ mod tests {
         wizard.discovery.disks[0].device.size = MIN_DISK - 1;
         assert!(wizard.storage().is_err());
         wizard.discovery.disks[0].device.size = MIN_DISK;
-        wizard.discovery.disks[0].unavailable = Some("Drive is in use".into());
+        wizard.discovery.disks[0].unavailable = Some(mark("Drive is in use").into());
         assert!(wizard.storage().is_err());
+    }
+
+    #[test]
+    fn localization_survives_review_and_serialization() {
+        let mut wizard = wizard();
+        wizard.select(Kind::Display, "en_GB.UTF-8");
+        wizard.select(Kind::Region, "cs_CZ.UTF-8");
+        wizard.select(Kind::Keyboard, "cz:qwerty");
+        wizard.acknowledgement = true;
+        let request = wizard.request().unwrap();
+        let data = serde_json::to_string(&request).unwrap();
+        let restored: Request = serde_json::from_str(&data).unwrap();
+        assert_eq!(restored.locale, "en_GB.UTF-8");
+        assert_eq!(restored.region, "cs_CZ.UTF-8");
+        assert_eq!(restored.keyboard_variant, "qwerty");
+        assert_eq!(restored.keyboard, "cz");
+        assert_eq!(gib(1 << 30, &restored.region), "1,0");
+        wizard.keyboard_variant = "invalid".into();
+        assert!(wizard.request().is_err());
     }
 
     #[test]
@@ -832,4 +867,8 @@ mod tests {
         assert!(!zones::valid("zone.tab"));
         assert!(!zones::land().is_empty());
     }
+}
+
+const fn mark(s: &str) -> &str {
+    s
 }

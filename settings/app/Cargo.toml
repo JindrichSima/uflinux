@@ -10,6 +10,8 @@ build = "build.rs"
 # workspace: the same page sources are compiled a second time, without it, for
 # the resident desktop shell (../ui), which links no Adwaita at all.
 [dependencies]
+uflinux-locale = { path = "../locale" }
+gettext-rs = { version = "0.7", features = ["gettext-system"] }
 settings-core.workspace = true
 glib.workspace = true
 gio.workspace = true

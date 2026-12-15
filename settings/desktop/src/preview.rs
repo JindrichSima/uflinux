@@ -16,14 +16,13 @@ use uflinux_desktop::{
 const INTENT: Duration = Duration::from_millis(80);
 const DWELL: Duration = Duration::from_millis(250);
 const SWITCH: Duration = Duration::from_millis(100);
-const DEADLINE: Duration = Duration::from_millis(500);
 const GRACE: Duration = Duration::from_millis(250);
 // Six pixels of padding on either side of the 256 × 144 image.
 const WIDTH: i32 = 268;
 const GAP: i32 = 6;
 const NAV_WIDTH: i32 = 28;
 const MAX_VISIBLE: i32 = 4;
-const MAX_IMAGES: usize = 64;
+const MAX_IMAGES: usize = 8;
 
 #[derive(Default)]
 struct Timer(Rc<Cell<Option<glib::SourceId>>>);
@@ -246,11 +245,9 @@ impl Preview {
             return;
         }
         let elapsed = card.started.elapsed();
-        let wait = if card.request.borrow().is_some() {
-            DEADLINE
-        } else {
-            card.dwell
-        };
+        // A slow capture must never delay activate/close. Tiles reserve the
+        // final geometry and show the application icon until pixels arrive.
+        let wait = card.dwell;
         if elapsed < wait {
             self.reveal.arm(self, wait - elapsed, |owner| {
                 let pending = owner.pending.borrow().clone();
@@ -316,7 +313,7 @@ impl Drop for Preview {
 }
 
 struct Card {
-    owner: Weak<Preview>,
+    refresh_mhz: i32,
     anchor: glib::WeakRef<gtk::Widget>,
     id: String,
     started: Instant,
@@ -452,7 +449,7 @@ impl Card {
             .map(|window| Tile::new(owner, group, window, &row, enabled))
             .collect();
         let card = Rc::new(Self {
-            owner: Rc::downgrade(owner),
+            refresh_mhz: owner.monitor.refresh_rate(),
             anchor: anchor.downgrade(),
             id: group.id.clone(),
             started,
@@ -529,7 +526,7 @@ impl Card {
         if targets.is_empty() {
             return;
         }
-        let (request, rx) = thumbnails::start(targets);
+        let (request, rx) = thumbnails::start(targets, self.refresh_mhz);
         let request = Rc::new(request);
         let batch = Rc::downgrade(&request);
         self.request.replace(Some(request));
@@ -549,9 +546,6 @@ impl Card {
             {
                 card.request.take();
                 card.capture_visible();
-                if let Some(owner) = card.owner.upgrade() {
-                    owner.try_reveal(&card);
-                }
             }
         });
     }
@@ -572,7 +566,7 @@ impl Card {
         if self.tiles.len() > MAX_IMAGES
             && self.tiles.iter().filter(|t| painted(t)).count() >= MAX_IMAGES
         {
-            // Keep less than 15 MiB even for unusually large window groups.
+            // Keep less than 2 MiB of pixels even for unusually large window groups.
             if let Some((_, old)) = self
                 .tiles
                 .iter()
@@ -653,7 +647,7 @@ impl Tile {
         close.set_valign(gtk::Align::Start);
         close.set_margin_top(6);
         close.set_margin_end(6);
-        close.set_tooltip_text(Some("Close window"));
+        close.set_tooltip_text(Some(&crate::tr("Close window")));
         tile.add_overlay(&close);
         let id = window.id;
         for (button, command) in [

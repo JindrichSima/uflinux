@@ -23,7 +23,7 @@ query. When adding a setting, update `app/src/search.rs` with its page id,
 label, target and synonyms. Targets are native preference row/group titles,
 named widgets or tab ids. Only rows explicitly marked as subpages are activated.
 
-Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|appearance|tiling|screen-capture|remote-desktop|printing|nvidia|about`,
+Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|language|appearance|tiling|screen-capture|remote-desktop|printing|nvidia|about`,
 or `--panel network|bluetooth|sound|power --output DP-1` for the taskbar menus.
 `--quick-settings` remains an alias for the Network panel. The separate resident
 launcher runs as `uflinux-desktop start-menu [--output DP-1]`, toggling the
@@ -92,3 +92,27 @@ The application icon is the themed `preferences-system` gear, so it follows the
 user's icon theme (Papirus-Dark by default) instead of branded artwork; the UFLinux
 leaf logo remains on the taskbar Start button and the boot splash, with its source
 attribution in `config/artwork.lock.json` and aports/uflinux/artwork-NOTICE.
+
+## Language & Region
+
+Open `uflinux-settings --page language`. Search for a native name, a translated
+name or a code such as `cs_CZ` or `cz:qwerty`. The two installers use the same
+locale and keyboard choices. Selecting a locale without an installer catalog
+leaves the wizard in English and retains the chosen installation locale.
+
+The guided installer writes machine defaults to `/etc/uflinux-locale`,
+`/etc/uflinux-region` and `/etc/uflinux-keyboard`. A missing region or
+`auto` follows the display language. The settings service saves user overrides
+in `$XDG_CONFIG_HOME/uflinux/localization.json` (normally under `~/.config`).
+Empty overrides inherit the machine defaults. Logging in again applies the
+saved choices to the desktop and new D-Bus clients. Personal Pila configuration
+takes priority over the managed keyboard preferences.
+
+Build the locale crate with ICU and libxkbcommon development headers. Alpine
+tests require `icu-data-full` and `xkeyboard-config`. Install
+`xkeyboard-config-lang` for translated layout descriptions. The desktop
+package also builds `libuflinux-format.so.1` from the ICU adapter. Files and
+Store load it on first use and keep their original formatting on standalone
+systems. The formatter uses Unix seconds for times and dates, and accepts a
+decimal precision from zero to three for numbers. Each thread reuses its
+formatters until exit. See [the translation guide](po/README.md) for catalogs.

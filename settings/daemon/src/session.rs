@@ -117,6 +117,7 @@ impl Session {
                 appearance,
                 window_tiling: tiling::load(),
                 screen_capture,
+                localization: files::read_json(&files::config_dir().join("localization.json")),
                 idle: files::read_json(&files::config_dir().join("idle.json")),
                 ..Snapshot::default()
             }),
@@ -911,6 +912,18 @@ impl App {
 
     async fn execute(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
         match &action {
+            Action::SetLocalization { preferences } => {
+                if !preferences.validate() {
+                    return Err("Invalid language, region or keyboard layout".into());
+                }
+                files::save_json(
+                    &files::config_dir().join("localization.json"),
+                    preferences,
+                    0o600,
+                )?;
+                self.view.borrow_mut().localization = preferences.clone();
+                self.publish();
+            }
             Action::SetIdle { policy } => {
                 files::save_json(&files::config_dir().join("idle.json"), policy, 0o600)?;
                 self.view.borrow_mut().idle = policy.clone();
@@ -1656,7 +1669,7 @@ impl App {
 }
 fn write_window_previews(enabled: bool) -> Result<()> {
     let path = files::config_dir().with_file_name("pila/uflinux-preferences.toml");
-    let value = format!("switcher-previews = {enabled}\n");
+    let value = files::pila_preferences(&format!("switcher-previews = {enabled}"));
     if fs::read_to_string(&path).ok().as_deref() != Some(&value) {
         files::atomic(&path, value.as_bytes(), 0o600)?;
     }

@@ -91,7 +91,7 @@ unsafe extern "C" fn event(
     app.authorization_active.set(true);
     let window = gtk::ApplicationWindow::builder()
         .application(&app.application)
-        .title("Administrator authorization")
+        .title(crate::widgets::tr("Administrator authorization"))
         .default_width(380)
         .resizable(false)
         .modal(true)
@@ -118,8 +118,8 @@ unsafe extern "C" fn event(
     });
     column.append(&entry);
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    let cancel = gtk::Button::with_label("Cancel");
-    let authenticate = gtk::Button::with_label("Authenticate");
+    let cancel = gtk::Button::with_label(&crate::widgets::tr("Cancel"));
+    let authenticate = gtk::Button::with_label(&crate::widgets::tr("Authenticate"));
     authenticate.add_css_class("suggested-action");
     buttons.append(&cancel);
     buttons.append(&authenticate);

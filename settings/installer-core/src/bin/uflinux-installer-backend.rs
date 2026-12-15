@@ -181,11 +181,11 @@ fn unavailable(disk: &Device, swaps: &[PathBuf]) -> Result<Option<&'static str>>
         .any(|prefix| disk.path.starts_with(prefix))
         || disk.diskseq.filter(|&n| n != 0).is_none()
     {
-        return Ok(Some("Unsupported drive"));
+        return Ok(Some(mark("Unsupported drive")));
     }
     for device in disk.tree() {
         if device.ro {
-            return Ok(Some("Drive is read-only"));
+            return Ok(Some(mark("Drive is read-only")));
         }
         if device
             .mountpoints
@@ -194,7 +194,9 @@ fn unavailable(disk: &Device, swaps: &[PathBuf]) -> Result<Option<&'static str>>
             .flatten()
             .any(|m| !m.is_empty())
         {
-            return Ok(Some("Drive contains mounted filesystems or live media"));
+            return Ok(Some(mark(
+                "Drive contains mounted filesystems or live media",
+            )));
         }
         if !matches!(device.kind.as_str(), "disk" | "part")
             || !path_matches(device)
@@ -203,7 +205,7 @@ fn unavailable(disk: &Device, swaps: &[PathBuf]) -> Result<Option<&'static str>>
                 .is_some()
             || fs::canonicalize(&device.path).is_ok_and(|path| swaps.contains(&path))
         {
-            return Ok(Some("Drive is in use"));
+            return Ok(Some(mark("Drive is in use")));
         }
     }
     Ok(None)
@@ -229,8 +231,8 @@ fn discover() -> Result<Discovery> {
         .filter(|d| d.kind == "disk")
     {
         device.diskseq = sequence(&device);
-        let reason =
-            unavailable(&device, &swaps).unwrap_or(Some("Could not verify drive availability"));
+        let reason = unavailable(&device, &swaps)
+            .unwrap_or(Some(mark("Could not verify drive availability")));
         disks.push(Disk {
             fingerprint: fingerprint(&device)?,
             device,
@@ -247,13 +249,10 @@ fn discover() -> Result<Discovery> {
 
 fn validate_request(request: &Request) -> Result<()> {
     if request.version != VERSION
-        || !matches!(request.locale.as_str(), "en_US.UTF-8" | "cs_CZ.UTF-8")
+        || !uflinux_locale::valid(&request.locale)
+        || !(request.region == "auto" || uflinux_locale::valid(&request.region))
+        || !uflinux_locale::valid_keyboard(&request.keyboard, &request.keyboard_variant)
         || !zones::valid(&request.timezone)
-        || !(1..=32).contains(&request.keyboard.len())
-        || !request
-            .keyboard
-            .bytes()
-            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
     {
         return Err("Invalid installer request".into());
     }
@@ -274,7 +273,7 @@ fn prepared_preflight(state: &Discovery, disk: &Device, boot: &str) -> Result<()
             })
         })
     {
-        return Err("PowerPC requires a PReP boot partition".into());
+        return Err(mark("PowerPC requires a PReP boot partition").into());
     }
     if state.mode == "bios" {
         let data: serde_json::Value =
@@ -321,7 +320,7 @@ fn partition_identity(disk: &Device, part: &Device) -> bool {
 
 fn check_disk(disk: &Device) -> Result<()> {
     if !path_matches(disk) || sequence(disk) != disk.diskseq {
-        return Err("Disk changed since review; review storage again".into());
+        return Err(mark("Disk changed since review; review storage again").into());
     }
     Ok(())
 }
@@ -433,7 +432,7 @@ fn lock() -> Result<File> {
         .custom_flags(libc::O_NOFOLLOW)
         .open("/run/uflinux-install.lock")?;
     if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
-        return Err("Another UFlinux installation is already running".into());
+        return Err(mark("Another UFlinux installation is already running").into());
     }
     Ok(file)
 }
@@ -461,7 +460,7 @@ fn execute(request: Request) -> Result<()> {
         .filter(|line| line.starts_with('/') && Path::new(line).join(".boot_repository").is_file())
         .collect();
     if media.is_empty() {
-        return Err("Signed installation media repository is unavailable".into());
+        return Err(mark("Signed installation media repository is unavailable").into());
     }
     if matches!(state.arch.as_str(), "x86_64" | "aarch64")
         && !media.iter().any(|directory| {
@@ -475,9 +474,9 @@ fn execute(request: Request) -> Result<()> {
         return Err("Installation media is missing its kernel repository".into());
     }
     if state.mode == "uefi" && !Path::new("/sys/firmware/efi/efivars").is_dir() {
-        return Err("UEFI variables are unavailable".into());
+        return Err(mark("UEFI variables are unavailable").into());
     }
-    event("phase", "Preparing storage");
+    event("phase", mark("Preparing storage"));
     let (boot, root) = if request.storage.mode == "erase" {
         erase(&state, disk, request.storage.filesystem)?
     } else {
@@ -522,12 +521,14 @@ fn execute(request: Request) -> Result<()> {
     let result = (|| -> Result<()> {
         for entry in fs::read_dir(target)? {
             if !matches!(entry?.file_name().to_str(), Some("boot" | "lost+found")) {
-                return Err("Target root must be empty apart from boot and lost+found".into());
+                return Err(
+                    mark("Target root must be empty apart from boot and lost+found").into(),
+                );
             }
         }
         match fs::symlink_metadata(&boot_dir) {
             Ok(meta) if !meta.file_type().is_dir() => {
-                return Err("Target boot must be a normal directory".into());
+                return Err(mark("Target boot must be a normal directory").into());
             }
             Ok(_) => {}
             Err(e) if e.kind() == io::ErrorKind::NotFound => fs::create_dir(&boot_dir)?,
@@ -535,11 +536,11 @@ fn execute(request: Request) -> Result<()> {
         }
         run("mount", &["-t", state.boot_fs(), &boot, boot_str], None, "")?;
         mounted_boot = true;
-        event("phase", "Installing system packages and bootloader");
+        event("phase", mark("Installing system packages and bootloader"));
         let payload = serde_json::to_vec(&json!({
             "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
             "boot_mode": state.mode, "filesystem": request.storage.filesystem, "account": request.account,
-            "locale": request.locale, "keyboard": request.keyboard, "timezone": request.timezone,
+            "locale": request.locale, "region":request.region, "keyboard_variant":request.keyboard_variant, "keyboard": request.keyboard, "timezone": request.timezone,
             "online": request.online,
         }))?;
         run(
@@ -548,7 +549,7 @@ fn execute(request: Request) -> Result<()> {
             Some(&payload),
             &request.account.password,
         )?;
-        event("phase", "Finishing installation");
+        event("phase", mark("Finishing installation"));
         sync_mount(&boot_dir)?;
         sync_mount(target)?;
         Ok(())
@@ -566,7 +567,7 @@ fn execute(request: Request) -> Result<()> {
         .and(root_cleanup)
         .and_then(|_| Ok(fs::remove_dir(target)?));
     result.and(cleanup)?;
-    event("complete", "Installation complete");
+    event("complete", mark("Installation complete"));
     Ok(())
 }
 
@@ -644,4 +645,8 @@ mod tests {
         assert!(!cleaned.contains(char::is_control));
         assert_eq!(clean_log_line(&vec![b'a'; 2048], secret).len(), 1024);
     }
+}
+
+const fn mark(s: &str) -> &str {
+    s
 }

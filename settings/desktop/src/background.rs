@@ -236,7 +236,7 @@ impl Background {
     fn create(self: &Rc<Self>, monitor: &gtk::gdk::Monitor) -> Option<Rc<Surface>> {
         let window = gtk::ApplicationWindow::builder()
             .application(&self.application)
-            .title("UFlinux wallpaper")
+            .title(crate::tr("UFlinux wallpaper"))
             .decorated(false)
             .build();
         if gtk4_layer_shell::is_supported() {

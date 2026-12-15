@@ -112,6 +112,9 @@ impl State {
             .collect();
         windows.sort_by_key(|w| w.id);
         if let Ok(mut view) = self.shared.lock() {
+            if view.error.is_none() && view.windows == windows {
+                return;
+            }
             view.windows = windows;
             view.error = None;
         }

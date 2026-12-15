@@ -58,7 +58,7 @@ pub(super) fn bind_detail(
         device: p.clone(),
     });
     refresh.set_icon_name("view-refresh-symbolic");
-    refresh.set_tooltip_text(Some("Refresh device controls"));
+    refresh.set_tooltip_text(Some(&crate::widgets::tr("Refresh device controls")));
     refresh.add_css_class("flat");
     summary.append(&refresh);
     body.append(&summary);
@@ -263,7 +263,7 @@ fn values(v: &serde_json::Value) -> Vec<(&'static str, String)> {
 fn readings(path: &str, show_history: bool) -> gtk::Box {
     let panel = column();
     let refresh = gtk::Button::from_icon_name("view-refresh-symbolic");
-    refresh.set_tooltip_text(Some("Refresh live readings"));
+    refresh.set_tooltip_text(Some(&crate::widgets::tr("Refresh live readings")));
     refresh.add_css_class("flat");
     let header = gtk::Box::new(gtk::Orientation::Horizontal, 6);
     let status = list::line_label();
@@ -280,7 +280,7 @@ fn readings(path: &str, show_history: bool) -> gtk::Box {
             return;
         }
         b.set_sensitive(false);
-        status.set_text("Reading activity…");
+        status.set_text(&crate::widgets::tr("Reading activity…"));
         let (button, target, device, status) =
             (b.downgrade(), target.clone(), path.clone(), status.clone());
         glib::MainContext::default().spawn_local(async move {
@@ -291,10 +291,10 @@ fn readings(path: &str, show_history: bool) -> gtk::Box {
             b.set_sensitive(true);
             clear(&content);
             let Ok(value) = reading else {
-                status.set_text("No reading available");
+                status.set_text(&crate::widgets::tr("No reading available"));
                 return;
             };
-            status.set_text("Activity");
+            status.set_text(&crate::widgets::tr("Activity"));
             let group = group_box("");
             for (name, v) in values(&value) {
                 let label = gtk::Label::new(Some(&v));

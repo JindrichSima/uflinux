@@ -180,6 +180,13 @@ fn capture(
     let (width, height) = state.size;
     let len =
         buffer_len(width, height, limit.is_some()).ok_or("Source exceeds capture size limit")?;
+    // Restrict only thumbnail sources, before allocating the shared buffer.
+    if limit.is_some()
+        && len > 16 * 1024 * 1024
+        && std::env::var("UFLINUX_PREVIEW_LOW_MEMORY").as_deref() == Ok("1")
+    {
+        return Err("Source exceeds low-memory preview limit".into());
+    }
     let format = state.format.ok_or("Unsupported capture format")?;
     if state.failed {
         return Err("Capture stopped".into());

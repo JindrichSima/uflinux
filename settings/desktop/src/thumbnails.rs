@@ -34,23 +34,35 @@ impl Drop for Request {
         }
     }
 }
-pub fn start(windows: Vec<Window>) -> (Request, async_channel::Receiver<Image>) {
+pub fn start(windows: Vec<Window>, refresh_mhz: i32) -> (Request, async_channel::Receiver<Image>) {
     let cancel = Arc::new(AtomicBool::new(false));
     let (tx, rx) = async_channel::bounded(4);
     let flag = cancel.clone();
     let worker = std::thread::Builder::new()
         .name("window-previews".into())
         .spawn(move || {
-            let _ = run(windows, flag, tx);
+            let _ = run(windows, flag, tx, frame_spacing(refresh_mhz));
         })
         .ok()
         .map(|handle| handle.thread().clone());
     (Request { cancel, worker }, rx)
 }
+// GDK gives millihertz, or zero when unknown. No timers run outside
+// an active batch. park_timeout lets cancellation interrupt the wait.
+fn frame_spacing(refresh_mhz: i32) -> Duration {
+    let mhz = if refresh_mhz <= 0 {
+        60_000
+    } else {
+        refresh_mhz.clamp(30_000, 360_000)
+    };
+    Duration::from_nanos(1_000_000_000_000 / mhz as u64)
+}
+
 fn run(
     windows: Vec<Window>,
     cancel: Arc<AtomicBool>,
     tx: async_channel::Sender<Image>,
+    spacing: Duration,
 ) -> Result<(), String> {
     if windows.is_empty() {
         return Ok(());
@@ -84,7 +96,7 @@ fn run(
         {
             continue;
         }
-        while let Some(delay) = budget.delay(Instant::now()) {
+        while let Some(delay) = budget.delay(Instant::now(), spacing) {
             if cancel.load(Ordering::Relaxed) {
                 return Ok(());
             }
@@ -134,7 +146,7 @@ impl Budget {
         Self(std::collections::VecDeque::new())
     }
 
-    fn delay(&mut self, now: Instant) -> Option<Duration> {
+    fn delay(&mut self, now: Instant, spacing: Duration) -> Option<Duration> {
         while self
             .0
             .front()
@@ -142,7 +154,13 @@ impl Budget {
         {
             self.0.pop_front();
         }
-        (self.0.len() >= 4).then(|| Duration::from_secs(1) - now.duration_since(self.0[0]))
+        let last = *self.0.back()?;
+        let next = if self.0.len() >= 4 {
+            (last + spacing).max(self.0[0] + Duration::from_secs(1))
+        } else {
+            last + spacing
+        };
+        (next > now).then(|| next - now)
     }
 
     fn record(&mut self, now: Instant) {
@@ -159,19 +177,23 @@ mod tests {
     fn capture_budget_survives_batch_changes() {
         let start = Instant::now();
         let mut budget = Budget::new();
+        let spacing = frame_spacing(0);
+        assert_eq!(spacing, frame_spacing(60_000));
+        assert!(frame_spacing(144_000) < spacing);
         for offset in [0, 20, 40, 60] {
             let now = start + Duration::from_millis(offset);
-            assert_eq!(budget.delay(now), None);
+            assert_eq!(budget.delay(now, spacing), None);
             budget.record(now);
+            assert_eq!(budget.delay(now, spacing).unwrap().min(spacing), spacing);
         }
         assert_eq!(
-            budget.delay(start + Duration::from_millis(100)),
+            budget.delay(start + Duration::from_millis(100), spacing),
             Some(Duration::from_millis(900))
         );
-        assert_eq!(budget.delay(start + Duration::from_secs(1)), None);
+        assert_eq!(budget.delay(start + Duration::from_secs(1), spacing), None);
         budget.record(start + Duration::from_secs(1));
         assert_eq!(
-            budget.delay(start + Duration::from_secs(1)),
+            budget.delay(start + Duration::from_secs(1), spacing),
             Some(Duration::from_millis(20))
         );
     }
@@ -315,7 +337,7 @@ mod tests {
             assert!(Instant::now() < deadline, "fixture not tracked");
             std::thread::sleep(Duration::from_millis(20));
         };
-        let (request, rx) = start(vec![window.clone()]);
+        let (request, rx) = start(vec![window.clone()], 60_000);
         let deadline = Instant::now() + Duration::from_secs(5);
         let image = loop {
             if let Ok(image) = rx.try_recv() {
@@ -343,7 +365,7 @@ mod tests {
         }
         assert!(rx.try_recv().is_err(), "captured a second frame");
         drop(request);
-        let (request, rx) = start(vec![window.clone()]);
+        let (request, rx) = start(vec![window.clone()], 60_000);
         drop(request);
         let deadline = Instant::now() + Duration::from_secs(1);
         while !rx.is_closed() {
@@ -353,13 +375,16 @@ mod tests {
             );
             std::thread::sleep(Duration::from_millis(10));
         }
-        let (duplicates, rx) = start(vec![
-            window.clone(),
-            Window {
-                id: window.id + 100,
-                ..window
-            },
-        ]);
+        let (duplicates, rx) = start(
+            vec![
+                window.clone(),
+                Window {
+                    id: window.id + 100,
+                    ..window
+                },
+            ],
+            60_000,
+        );
         std::thread::sleep(Duration::from_millis(1100));
         assert!(rx.try_recv().is_err(), "ambiguous window was captured");
         drop(duplicates);

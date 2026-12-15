@@ -59,7 +59,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     let controls = column();
     parent.append(&controls);
     let toolbar = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    let add = gtk::Button::with_label("Add Device…");
+    let add = gtk::Button::with_label(&crate::widgets::tr("Add Device…"));
     add.add_css_class("suggested-action");
     let weak = Rc::downgrade(app);
     add.connect_clicked(move |_| {
@@ -84,7 +84,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     controls.append(&toolbar);
     let contents = column();
     let mut list_scroll = None;
-    let show = gtk::CheckButton::with_label("Show unnamed devices");
+    let show = gtk::CheckButton::with_label(&crate::widgets::tr("Show unnamed devices"));
     if quick {
         let scroll = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
@@ -105,7 +105,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         });
         controls.append(&scroll);
         list_scroll = Some(scroll.downgrade());
-        let settings = gtk::Button::with_label("Bluetooth Settings…");
+        let settings = gtk::Button::with_label(&crate::widgets::tr("Bluetooth Settings…"));
         let weak = Rc::downgrade(app);
         settings.connect_clicked(move |_| {
             if let Some(app) = weak.upgrade() {
@@ -360,14 +360,14 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
         if c.id == "auth" && d.module == "huami" {
             if d.paired {
                 let weak = Rc::downgrade(app);
-                let b = gtk::Button::with_label("Unlock…");
+                let b = gtk::Button::with_label(&crate::widgets::tr("Unlock…"));
                 b.connect_clicked(move |_| {
                     let Some(app) = weak.upgrade() else { return };
                     let (dialog, body) = dialog(&app, "Unlock Watch");
                     body.append(&description("Enter the existing 32-digit watch key, or leave blank to use a key saved in Secret Service."));
                     let field = gtk::PasswordEntry::new();
                     body.append(&field);
-                    let save = gtk::CheckButton::with_label("Save in Secret Service");
+                    let save = gtk::CheckButton::with_label(&crate::widgets::tr("Save in Secret Service"));
                     body.append(&save);
                     let target = dialog.downgrade();
                     let device = dev.clone();
@@ -498,7 +498,7 @@ fn module_controls(app: &Rc<App>, d: &BluetoothDevice, quick: bool) -> gtk::Box 
             });
             group.append_row(&row(&c.label, &action));
         } else if c.style.as_ref().is_some_and(|s| s.kind == "action") {
-            let menu = gtk::MenuButton::builder().label("Choose…").build();
+            let menu = gtk::MenuButton::builder().label(crate::widgets::tr("Choose…")).build();
             let popover = gtk::Popover::new();
             let items = column();
             items.set_spacing(2);
@@ -657,7 +657,7 @@ fn manage(app: &Rc<App>, d: &BluetoothDevice) {
     ));
     let path = d.path.clone();
     let target = dialog.downgrade();
-    let forget = gtk::Button::with_label("Forget Device…");
+    let forget = gtk::Button::with_label(&crate::widgets::tr("Forget Device…"));
     let weak = Rc::downgrade(app);
     forget.connect_clicked(move |_| {
         let Some(app) = weak.upgrade() else { return };

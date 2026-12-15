@@ -99,3 +99,16 @@ mod preview_tests {
         assert!(appearance.window_previews);
     }
 }
+
+/// Repeat the login-time selection on each managed preferences rewrite.
+/// The next login picks up changes made in Language & Region.
+pub fn pila_preferences(previews: &str) -> String {
+    let mut text = format!("{previews}\n");
+    if let Ok(layout) = std::env::var("UFLINUX_USER_LAYOUT") {
+        let variant = std::env::var("UFLINUX_USER_VARIANT").unwrap_or_default();
+        if uflinux_locale::valid_keyboard(&layout, &variant) {
+            text.push_str(&format!("[keyboard]\nlayout = \"{layout}\"\nvariant = \"{variant}\"\n"));
+        }
+    }
+    text
+}

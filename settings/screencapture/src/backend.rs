@@ -353,7 +353,7 @@ fn read_reply(stream: &mut UnixStream) -> Result<String, String> {
         }
     }
     if buffer.trim().is_empty() {
-        return Err("Recorder exited before the request finished".to_string());
+        return Err(crate::tr("Recorder exited before the request finished"));
     }
     Ok(buffer)
 }

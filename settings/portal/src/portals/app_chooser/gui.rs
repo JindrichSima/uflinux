@@ -7,7 +7,6 @@ use {
         glib::{self, GString, MainContext},
         prelude::*,
     },
-    rust_i18n::t,
     std::collections::HashSet,
     tokio::sync::{mpsc::Receiver as MpscReceiver, oneshot::Receiver as OneshotReceiver},
 };
@@ -52,8 +51,8 @@ impl AppChooserUi {
     ) {
         let dialog = crate::gui::dialog::CustomDialog::new(&self.title, true);
 
-        let cancel_button = Button::with_label(&t!("cancel_action"));
-        let ok_button = Button::with_label(&t!("open_action"));
+        let cancel_button = Button::with_label(&crate::tr("Cancel"));
+        let ok_button = Button::with_label(&crate::tr("Open"));
         ok_button.set_sensitive(false);
         ok_button.add_css_class("suggested-action");
 
@@ -61,9 +60,9 @@ impl AppChooserUi {
         dialog.action_area.append(&ok_button);
 
         let label_text = if let Some(ref filename) = self.filename {
-            t!("select_application_to_open_file", filename = filename)
+            crate::tr("Select an application to open the file \"%{filename}\"").replace("%{filename}", &filename)
         } else {
-            t!("select_application_to_open")
+            crate::tr("Select an application to open")
         };
         let label = Label::new(Some(&*label_text));
         dialog.content_area.append(&label);

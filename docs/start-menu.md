@@ -95,23 +95,24 @@ itself is styled as dark rounded cards grouped by summary, anchored bottom-right
 above the panel.
 
 The taskbar starts preparing a preview after 80 ms of hover. The first card
-appears after 250 ms when its images are ready. Moving to another running app
-reuses the same popup on that monitor and aims for a 100 ms handoff. After
-500 ms the card opens with icons for any missing images. The image area stays
-the same size if a late snapshot arrives. The pointer has 250 ms to cross
-between a button and its card.
+opens at the 250 ms dwell even if snapshots are pending. Moving to a different
+running app reuses the same popup on that monitor with a 100 ms handoff.
+Activation and close buttons work immediately. A fixed-size icon placeholder
+keeps buttons in place when the image arrives. The pointer has 250 ms to
+cross between a button and its card.
 
-Each new hover requests a fresh snapshot of each visible window. Scrolling
-requests snapshots for newly exposed tiles. The worker exits after each batch.
-Titles follow window changes without recapturing, and closing the card releases
-its images. There is no background refresh or cache between hovers.
+Each new hover requests fresh snapshots of visible windows. The worker
+serializes source buffers across monitors, spaces requests by at least one
+nominal refresh period and allows four captures per rolling second. It exits
+after each batch. Closing a card cancels pending work and releases images.
+There is no background refresh or cache between hovers.
 
-The shell allows four captures per rolling second across all monitors. It
-uses one source buffer at a time, limited to 16 megapixels / 64 MiB. A card
-holds up to 64 filtered images of at most 320 × 180 pixels each (under 15 MiB
-of pixel data). In larger groups, scrolling back to an evicted image can
-request it again. Unsupported capture, oversized sources, minimized windows
-and ambiguous app-ID/title pairs fall back to icons and titles.
+A card retains up to eight 320 × 180 RGBA images, at most 1.76 MiB of raw
+pixels. Offscreen images are evicted first and recaptured when scrolled back
+into view. A single full-resolution source can still use up to 64 MiB.
+Set `UFLINUX_PREVIEW_LOW_MEMORY=1` before starting the desktop to cap that
+source at 16 MiB. This leaves regular screenshots unchanged. Unsupported,
+oversized, minimized and ambiguous windows fall back to icons and titles.
 Alt+Tab rendering is handled directly by Pila.
 
 StatusNotifier icons sit behind a single chevron at the right end of the taskbar,

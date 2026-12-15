@@ -31,7 +31,7 @@ fn unavailable(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
     app.bind_for(surface, &label, move |state| {
         if let Some(label) = target.upgrade() {
             label.set_visible(!state.audio.available);
-            label.set_text("Audio is unavailable or still starting.");
+            label.set_text(&crate::widgets::tr("Audio is unavailable or still starting."));
         }
     });
 }

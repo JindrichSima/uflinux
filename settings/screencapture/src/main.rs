@@ -29,7 +29,7 @@ use settings_core::{CONTAINERS, CaptureFormat, CaptureTarget, MAX_DELAY_SECONDS,
 
 const APP_ID: &str = "org.uflinux.ScreenCapture";
 
-const USAGE: &str = "\
+const USAGE: &str = mark("\
 uflinux-screencapture - screenshot and screen recording
 
 Usage:
@@ -45,7 +45,7 @@ Options:
   -h, --help                    Show this help
 
 Screenshots and recordings use the folder configured in Settings. With Window
-selected there, recording asks for an area. Control recording from the taskbar.";
+selected there, recording asks for an area. Control recording from the taskbar.");
 
 /// What the process was asked to do.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -71,13 +71,20 @@ thread_local! {
 }
 
 fn main() -> ExitCode {
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    let _ = gettextrs::bindtextdomain(
+        "uflinux-screencapture",
+        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+    );
+    let _ = gettextrs::bind_textdomain_codeset("uflinux-screencapture", "UTF-8");
+
     let options = match parse_args(std::env::args().skip(1)) {
         Ok(options) => options,
         Err(message) => {
             if !message.is_empty() {
                 eprintln!("uflinux-screencapture: {message}");
                 eprintln!();
-                eprintln!("{USAGE}");
+                eprintln!("{}", tr(USAGE));
             }
             return ExitCode::from(2);
         }
@@ -362,7 +369,7 @@ fn parse_args(args: impl Iterator<Item = String>) -> Result<Options, String> {
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "-h" | "--help" => {
-                println!("{USAGE}");
+                println!("{}", tr(USAGE));
                 return Err(String::new());
             }
             "--screenshot" | "--screenshot-now" => options.mode = Some(Mode::Screenshot),
@@ -370,7 +377,7 @@ fn parse_args(args: impl Iterator<Item = String>) -> Result<Options, String> {
             "--stop" => options.mode = Some(Mode::Stop),
             "--silent" => options.silent = true,
             "--delay" => {
-                let value = args.next().ok_or("--delay needs a value")?;
+                let value = args.next().ok_or(crate::tr("--delay needs a value"))?;
                 let seconds: u8 = value
                     .parse()
                     .map_err(|_| format!("invalid delay: {value}"))?;
@@ -380,14 +387,14 @@ fn parse_args(args: impl Iterator<Item = String>) -> Result<Options, String> {
                 options.delay = seconds;
             }
             "--target" => {
-                let value = args.next().ok_or("--target needs a value")?;
+                let value = args.next().ok_or(crate::tr("--target needs a value"))?;
                 options.target = Some(parse_target(&value)?);
             }
             other => return Err(format!("unknown option: {other}")),
         }
     }
     if options.target.is_some() && !matches!(options.mode, Some(Mode::Screenshot | Mode::Record)) {
-        return Err("--target needs --screenshot or --record".into());
+        return Err(crate::tr("--target needs --screenshot or --record"));
     }
     Ok(options)
 }
@@ -410,3 +417,10 @@ fn container_extension(container: &str) -> &str {
         "mp4"
     }
 }
+
+fn tr(message: &str) -> String {
+    if message.is_empty() { return String::new(); }
+    gettextrs::dgettext("uflinux-screencapture", message)
+}
+
+const fn mark(s: &str) -> &str { s }

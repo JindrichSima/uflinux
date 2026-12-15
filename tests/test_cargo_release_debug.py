@@ -14,6 +14,8 @@ class ReleaseDebugTests(unittest.TestCase):
             with self.subTest(origin=origin), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 for name, script in {
+                    'cc': '#!/bin/sh\nexit 0\n',
+                    'pkg-config': '#!/bin/sh\nexit 0\n',
                     'apk': '#!/bin/sh\nexit 0\n',
                     'cargo': '#!/bin/sh\nprintf "%s" "${CARGO_PROFILE_RELEASE_DEBUG-unset}" > "$CAPTURE"\n',
                 }.items():

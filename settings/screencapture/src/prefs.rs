@@ -37,5 +37,5 @@ fn state() -> settings_core::Result<String> {
     reply
         .get::<(String,)>()
         .map(|(json,)| json)
-        .ok_or_else(|| "Bad GetState reply".to_string())
+        .ok_or_else(|| crate::tr("Bad GetState reply"))
 }
