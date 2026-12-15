@@ -59,12 +59,12 @@ jobs:
           FULL: ${{ inputs.full_matrix }}
           DEVICES: ${{ inputs.device_images }}
         run: python3 scripts/ci-matrix.py
-      - name: Check Alpine and published apps package availability
+      - name: Check Alpine, kernel and device dependencies
         env:
           IMAGE_MATRIX: ${{ steps.matrix.outputs.matrix }}
           UFLINUX_KERNEL_TAG: ${{ steps.kernel.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/check-packages.py
+        run: python3 scripts/check-packages.py --stage build
       - name: Validate shell and Actions workflows
         run: |
           sudo python3 scripts/apt-install.py shellcheck
@@ -166,10 +166,24 @@ jobs:
           compression-level: 0
           overwrite: true
 
-  images:
+  # Application builds can run alongside OS compilation. Both image jobs
+  # must see the required versions and pinned keys before assembling media.
+  published-apps:
     needs: [checks, compile]
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check published applications and signing keys
+        env:
+          IMAGE_MATRIX: ${{ needs.checks.outputs.matrix }}
+        run: python3 scripts/check-packages.py --stage apps
+
+  images:
+    needs: [checks, compile, published-apps]
     if: >-
-      !cancelled() && needs.checks.result == 'success' && needs.compile.result == 'success'
+      !cancelled() && needs.checks.result == 'success' && needs.compile.result == 'success' && needs.published-apps.result == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -297,11 +311,11 @@ jobs:
           overwrite: true
 
   device-images:
-    needs: [checks, compile]
+    needs: [checks, compile, published-apps]
     # Outside releases and explicit manual requests the devices matrix is empty,
     # and Actions refuses to evaluate a strategy with no vectors at all.
     if: >-
-      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.compile.result == 'success'
+      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.compile.result == 'success' && needs.published-apps.result == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4

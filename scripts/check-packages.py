@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check declared desktop/installer dependencies against every target repository."""
+import argparse
 import concurrent.futures
 import hashlib
 import io
@@ -231,11 +232,6 @@ def check(arch):
     return f"{arch}: {len(wanted)} required Alpine packages available"
 
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-    for result in pool.map(check, lock["rootfs"]):
-        print(result)
-
-
 # uflinux-desktop-meta depends on the desktop's own software, which only the apps
 # repository carries, so its index has to stay reachable and keep providing every
 # one of those names. The index is deliberately not pinned by hash: the repository
@@ -243,7 +239,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 # input and the packages are checked against the live index (same policy as the
 # Nura suite).
 #
-# Every image uses the published apps. Fail before compilation if a target
+# Every image uses the published apps. Fail before image assembly if a target
 # architecture cannot resolve them, and report problems on other arches.
 apps = lock["apps"]
 image_matrix = os.environ.get("IMAGE_MATRIX")
@@ -251,10 +247,7 @@ required_apps_arches = ({job["arch"] for job in json.loads(image_matrix)["includ
                         if image_matrix is not None else set(apps["arches"]))
 
 
-catalog = json.loads(fetch(apps["url"] + "/manifest.json"))["catalog"]
-
-
-def check_apps(arch):
+def check_apps(arch, catalog):
     packages = [item for item in catalog[arch].values() if item["project"] == "apps"]
     found = {item["name"] for item in packages}
     missing = APPS_PACKAGES - found
@@ -293,19 +286,6 @@ def check_keys():
     return "apps repository signing keys match the pinned ones"
 
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-    keys = pool.submit(check_keys)
-    futures = {arch: pool.submit(check_apps, arch) for arch in apps["arches"]}
-    print(keys.result())
-    for arch, future in futures.items():
-        try:
-            print(future.result())
-        except Exception as error:
-            if arch in required_apps_arches:
-                raise
-            print(f"warning: {error}")
-
-
 # The kernel is deliberately not pinned: a build takes the newest kernel release, and
 # the driver recipe pins the driver version those kernel modules were built for, so
 # the two only agree while somebody notices. When they stop agreeing the driver shard
@@ -324,9 +304,6 @@ def check_kernel_driver():
             f"uflinux-nvidia pins driver {pinned} and the kernel release {release['tag']} "
             f"built its open modules for {shipped}; bump the recipe to match the kernel")
     return f"kernel release {release['tag']} carries the driver {pinned} the recipe pins"
-
-
-print(check_kernel_driver())
 
 
 devices = json.loads((root / "config/devices.json").read_text())
@@ -361,7 +338,33 @@ def check_device(device_id):
     return messages
 
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-    for result in pool.map(check_device, sorted(devices)):
-        for line in result:
-            print(line)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", choices=("build", "apps", "all"), default="all")
+    stage = parser.parse_args().stage
+    if stage in ("all", "build"):
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            for result in pool.map(check, lock["rootfs"]):
+                print(result)
+        print(check_kernel_driver())
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            for result in pool.map(check_device, sorted(devices)):
+                for line in result:
+                    print(line)
+    if stage in ("all", "apps"):
+        catalog = json.loads(fetch(apps["url"] + "/manifest.json"))["catalog"]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            keys = pool.submit(check_keys)
+            futures = {arch: pool.submit(check_apps, arch, catalog) for arch in apps["arches"]}
+            print(keys.result())
+            for arch, future in futures.items():
+                try:
+                    print(future.result())
+                except Exception as error:
+                    if arch in required_apps_arches:
+                        raise
+                    print(f"warning: {error}")
+
+
+if __name__ == "__main__":
+    main()
