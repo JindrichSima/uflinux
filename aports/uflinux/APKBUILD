@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=72
+pkgrel=73
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -98,25 +98,12 @@ package() {
 	EOF
 	# The builder validates this URL and supplies it without shell evaluation.
 	: "${UFLINUX_REPOSITORY_URL:?Set the HTTPS URL of the custom APK repository}"
-	printf '%s\n' "$UFLINUX_REPOSITORY_URL" \
+	printf '%s\n' "v3 $UFLINUX_REPOSITORY_URL" \
 		'https://cdn.alpinelinux.org/v3.25/main' \
 		'https://cdn.alpinelinux.org/v3.25/community' \
 		> "$pkgdir/usr/share/uflinux/repositories"
-	# APK resolves the apps repository's signing key by filename.
-	printf '%s\n' 'https://apps-repo.uflinux.org/apk/v3.25/uflinux-apps' \
-		>> "$pkgdir/usr/share/uflinux/repositories"
 	case "$CARCH" in
 		x86_64|aarch64|riscv64)
-			# The kernel repository serves its own packages, so an upgrade installs what
-			# that release holds rather than a copy this release carried, and this site
-			# stays the size of the software it builds itself. The keyword asks for the
-			# index format that site publishes; without it apk looks for the older one.
-			# The line is kept twice: the installer reads it from its own file, because
-			# an installation from media takes its kernel from the media and has to know
-			# which line to leave out of that.
-			kernel_repository='v3 https://kernel.uflinux.org/v3.25'
-			printf '%s\n' "$kernel_repository" > "$pkgdir/usr/share/uflinux/kernel-repository"
-			printf '%s\n' "$kernel_repository" >> "$pkgdir/usr/share/uflinux/repositories"
 			install -Dm644 "$srcdir/uflinux-kernel.ec.pem.pub" "$pkgdir/etc/apk/keys/uflinux-kernel.ec.pem.pub"
 			;;
 	esac
@@ -205,17 +192,13 @@ release() {
 	pkgdesc="UFlinux identity and repository configuration"
 	depends="alpine-release"
 	replaces="alpine-release"
-	# amove fails on a missing path, so the apps keys are claimed only on the
-	# architectures where package() installs them. The kernel's two files are the
-	# release's key and the line that serves it, and both exist only where the
-	# kernel repository builds a kernel for this architecture.
 	case "$CARCH" in
 		x86_64|aarch64|ppc64le|riscv64)
 			apps_key="etc/apk/keys/uflinux3.ec384.pub etc/apk/keys/uflinux-webbrowser.ec384.pub" ;;
 	esac
 	case "$CARCH" in
 		x86_64|aarch64|riscv64)
-			kernel_files="etc/apk/keys/uflinux-kernel.ec.pem.pub usr/share/uflinux/kernel-repository" ;;
+			kernel_files="etc/apk/keys/uflinux-kernel.ec.pem.pub" ;;
 	esac
 	amove etc/os-release usr/share/uflinux/version usr/share/uflinux/os-release usr/share/uflinux/repositories $apps_key ${kernel_files:-}
 }

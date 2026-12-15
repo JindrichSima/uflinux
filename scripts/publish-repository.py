@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble and sign a complete Pages repository; retain two previous releases."""
+"""Assemble and sign a staged OS repository; retain two previous releases."""
 import argparse
 import json
 from pathlib import Path
@@ -55,32 +55,6 @@ def required_in_iso(pkgname):
     return not pkgname.endswith(("-dbg", "-doc", "-dev", "-libintl")) and pkgname not in ISO_EXCLUDED_PACKAGES
 
 
-# GitHub Pages asks for a gigabyte per published site, and this is the point
-# where the repository has to spend that knowingly rather than by accident. The
-# deployment step gives up after the timeout its workflow sets, measured at about
-# 1.6 MiB/s of syncing on a 600 MiB site. Kernel packages are not part of this
-# budget: they are about as large as everything here and they belong to the kernel
-# repository, which serves them from its own site (see config/kernels.json). What
-# is here is this project's own packages, twice over once a release is retained
-# beside its successor, so the next release needs a retention decision before it
-# spends this budget.
-PAGES_BUDGET = 900 * 1024**2
-
-
-def pages_report(pages, sizes):
-    """The site's bytes, grouped by the architecture that carries them."""
-    groups = {}
-    for path, size in sizes.items():
-        parts = path.relative_to(pages).parts
-        group = "/".join(parts[:5]) if len(parts) >= 5 else "site"
-        groups[group] = groups.get(group, 0) + size
-    lines = [f"  {size / 2 ** 20:6.0f} MiB  {group}"
-             for group, size in sorted(groups.items(), key=lambda item: -item[1])]
-    largest = ", ".join(f"{path.name} {size / 2 ** 20:.0f} MiB"
-                        for path, size in sorted(sizes.items(), key=lambda item: -item[1])[:5])
-    return "\n".join(lines) + "\n  largest files: " + largest
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outdir", default="out")
@@ -99,10 +73,9 @@ def main():
         with builder.mounted(), tempfile.TemporaryDirectory(prefix="uflinux-history-") as temporary:
             builder.tools("zstd")
             public = builder.signing_key(release=True)
-            pages = out / "pages"
-            if pages.exists():
-                shutil.rmtree(pages)
-            branch = pages / "apk" / LOCK["alpine"]["branch"] / "uflinux"
+            branch = out / "staged"
+            if branch.exists():
+                shutil.rmtree(branch)
             branch.mkdir(parents=True)
             history = []
             previous = Path(temporary)
@@ -200,22 +173,10 @@ def main():
                         builder.chroot("apk", "verify", f"/repo/{arch}/{name}")
                 builder.index(staging)
                 shutil.copytree(staging, branch / arch)
-            # The kernel packages live on the kernel repository's site now, but this
-            # site still names the release they came from and publishes its key, so a
-            # client that trusts this repository can check that the kernel line a
-            # shipped system reads describes the same release this one was built with.
             shutil.copy2(KEY_FILE, branch / KEY)
             (branch / "kernels.json").write_text(json.dumps(kernels(), indent=2) + "\n")
             shutil.copy2(public, branch / (SIGNING_KEY + ".pub"))
             (branch / "releases.json").write_text(json.dumps(releases, indent=2) + "\n")
-            (pages / ".nojekyll").touch()
-            (pages / "index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>UFLinux APK repository</title><h1>UFLinux</h1><p>Signed Alpine packages. Download installation images from this project’s GitHub Releases.</p></html>\n')
-            sizes = {path: path.stat().st_size for path in pages.rglob("*") if path.is_file()}
-            size = sum(sizes.values())
-            print(f"Pages repository: {size / 2 ** 20:.0f} MiB of the "
-                  f"{PAGES_BUDGET // 2 ** 20} MiB budget\n" + pages_report(pages, sizes))
-            if size > PAGES_BUDGET:
-                raise ValueError("Pages repository exceeds its budget")
         return 0
     finally:
         (builder.root / "var/lib/uflinux/keys" / SIGNING_KEY).unlink(missing_ok=True)

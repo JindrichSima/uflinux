@@ -9,7 +9,7 @@ import subprocess
 import urllib.error
 import urllib.request
 
-from kernel_packages import KEY, KEY_FILE, SITE, SITE_ROOT, kernel_index, resolve
+from kernel_packages import KEY, KEY_FILE, SITE, resolve
 
 from builder import ARCHES, Builder, PROJECT, SIGNING_KEY, TRUSTED_KEY, repository_url, sha, temporary_tree
 
@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--version', required=True)
     parser.add_argument('--arch', choices=ARCHES, default='x86_64')
     parser.add_argument('--staging', type=Path, help='Local repository root containing architecture directories')
-    parser.add_argument('--repository-url', help='Published HTTPS repository root; inferred from GITHUB_REPOSITORY by default')
+    parser.add_argument('--repository-url', help='Published HTTPS repository root (defaults to the unified feed)')
     args = parser.parse_args()
     out = Path(args.outdir).resolve()
     expected_key = out / 'repository' / (SIGNING_KEY + '.pub')
@@ -74,7 +74,7 @@ def main():
                 shutil.copytree(staging / args.arch, root / 'published' / args.arch)
                 source = '/published'
             else:
-                source = repository
+                source = 'v3 ' + repository
             repositories = root / 'etc/apk/repositories'
             # Keep Alpine main and community available for dependencies of the
             # packages in the repository under test.
@@ -89,6 +89,7 @@ def main():
             if untrusted_install.returncode == 0 or not re.search(r'untrusted|signature', rejected.stdout + rejected.stderr, re.I):
                 raise RuntimeError('The repository index was not rejected without its signing key: ' + rejected.stdout + rejected.stderr)
             builder.put(TRUSTED_KEY, public_key.decode())
+            builder.put_apps_keys()
             def apk(*command):
                 return builder.chroot('apk', '--no-cache', *command)
             apk('update')
@@ -102,18 +103,9 @@ def main():
             tag = published.get("tag")
             if not isinstance(tag, str) or published != resolve(tag):
                 raise ValueError('Kernel repository generation differs from the kernel release it names')
-            # An installed system upgrades its kernel from the kernel repository's own site,
-            # so that site rather than a copy staged beside this release is what a client has
-            # to be able to read, and the way to check a repository line is to follow it. Its
-            # key is compared with the one this release bundles. The site always serves the
-            # newest kernel release, which a build that pinned an earlier one need not agree
-            # with: an installed machine takes whichever kernel is newest wherever it looks,
-            # so the site's own release is what is verified here, and both tags go in the
-            # report, where a site that stopped following the kernel repository is visible
-            # without costing a release whose own kernel was verified from the release itself.
             def site_file(name, limit=16384):
                 try:
-                    return bounded_download(SITE_ROOT + '/' + name, limit)
+                    return bounded_download(SITE + '/' + name, limit)
                 except urllib.error.HTTPError as error:
                     raise RuntimeError(f'The kernel repository site does not serve {name}: HTTP {error.code}') from error
             kernel_public = site_file(KEY)
@@ -123,7 +115,7 @@ def main():
             site = resolve(site_tag)
             builder.put('etc/apk/keys/' + KEY, kernel_public.decode())
             for arch, targets in site['packages'].items():
-                index = kernel_index(SITE, arch)
+                index = 'v3 ' + SITE
                 for target, item in targets.items():
                     package = 'linux-uflinux-' + target
                     version = item['name'].removeprefix(package + '-').removesuffix('.apk')
@@ -139,7 +131,7 @@ def main():
                         driver = item['nvidia']['name'].removesuffix('.apk').rsplit('-', 2)
                         assets.append((item['nvidia'], driver[0]))
                     for asset, name in assets:
-                        apk('--arch', arch, '--repository', index, 'fetch', '--output', '/tmp', name)
+                        apk('--arch', arch, '--repository-config', index, 'fetch', '--output', '/tmp', name)
                         apk('verify', '/tmp/' + asset['name'])
                         (root / 'tmp' / asset['name']).unlink()
                     if arch == args.arch:
@@ -147,7 +139,7 @@ def main():
                         # what proves the repository carries both halves. A driver is
                         # not a dependency of the kernel, so fetching it above is what
                         # proves the index holds it too.
-                        apk('--repository', index, 'add', '--simulate', package + '=' + version)
+                        apk('--repository-config', index, 'add', '--simulate', package + '=' + version)
 
             # The oldest retained generation exercises a real version upgrade after
             # the first release. Initial publication has no previous version to test.

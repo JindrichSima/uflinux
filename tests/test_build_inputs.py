@@ -101,11 +101,7 @@ class ApkTests(unittest.TestCase):
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "UFlinux-project/uflinux"}):
             self.assertEqual(builder.repository_url(""), expected)
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "someone-else/uflinux3"}):
-            self.assertEqual(builder.repository_url(""),
-                             "https://someone-else.github.io/uflinux3/apk/" + builder.LOCK["alpine"]["branch"] + "/uflinux")
-        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "someone-else/someone-else.github.io"}):
-            self.assertEqual(builder.repository_url(""),
-                             "https://someone-else.github.io/apk/" + builder.LOCK["alpine"]["branch"] + "/uflinux")
+            self.assertEqual(builder.repository_url(""), expected)
 
     def test_repository_input_does_not_accept_shell_or_http(self):
         for value in ["http://example.org/apk", "https://example.org/apk\nother", "https://user@example.org/apk", "https://:token@example.org/apk", "https://example.org/$(id)"]:
