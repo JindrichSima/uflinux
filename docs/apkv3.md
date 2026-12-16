@@ -10,12 +10,13 @@ Back up the system before upgrading. Wait for the new feed to be activated. A fr
 
 1. Obtain a trusted copy of `repository/toolchain/bootstrap.sh` from the UFLinux source release. Review it before running it as root.
 2. Verify the SHA-256 digest of the PEM file `uflinux-2026.ec384.pub` through an independent channel. The expected digest is `c0889f8c7cf1fcc23effb93bf58eba4673334ffa8bf238fb42f8f647d42718c5`.
-3. Ensure curl and OpenSSL are installed. Run `doas sh repository/toolchain/bootstrap.sh` from the source checkout. Reboot after the upgrade.
+3. Remove retired UFLinux repository entries from `/etc/apk/repositories` and `/etc/apk/repositories.d/*.list`. Preserve the two Alpine entries and the unified line shown above. The bootstrap adds the unified line if missing.
+4. Ensure curl and OpenSSL are installed. Run `doas sh repository/toolchain/bootstrap.sh` from the source checkout. Reboot after the upgrade.
 
 The script checks the new key, the detached SHA-384 signature of the bootstrap manifest, and the architecture-specific static client checksum before executing it. It verifies the new index, simulates installation, installs the Zstandard-enabled package manager and retires known UFLinux keys. It stops if the new repository is unavailable. Never bypass signature verification.
 
 ## Maintenance
 
-The protected GitHub environment `apk-signing` in each of uflinux, apps, kernel and uflinux-webbrowser holds the same P-384 key pair. Keep the private key out of build artifacts and the origin. Run the apk-tools workflow for a new immutable toolchain version before changing the version pin in the consumers. Update the main aport, kernel tool builder and bootstrap manifest together, including the Alpine source checksums.
+The protected GitHub environment `apk-signing` in each of uflinux, apps, kernel and uflinux-webbrowser holds the same P-384 key pair. Keep the private key out of build artifacts and the origin. Create the new toolchain tag first, then run the apk-tools workflow for that immutable version before changing the version pin in the consumers. Update the main aport, kernel tool builder and bootstrap manifest together, including the Alpine source checksums.
 
 All build targets use Clang 23, LLD, -O3 and full LTO. The UFLinux release package requires the virtual capability `uflinux-apk-zstd` so a stock package manager cannot silently replace the decoder.

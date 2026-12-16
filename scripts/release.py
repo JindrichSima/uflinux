@@ -21,6 +21,12 @@ else:
     notes = Path("out/release-notes.md")
     notes.write_text(
         f"UFLinux {args.version}, based on Alpine {LOCK['alpine']['version']}, with Pila and UFLinux Desktop.\n\n"
+        "**Package upgrade required for existing installations.** UFLinux packages and indexes "
+        "use APKv3 with Zstandard level 9 and a new shared P-384 key. Follow the "
+        f"[verified bootstrap guide](https://github.com/{repository}/blob/{tag}/docs/apkv3.md) "
+        "before updating an older system, or install a fresh image.\n\n"
+        "The SHA-256 digest of `uflinux-2026.ec384.pub` is "
+        "`c0889f8c7cf1fcc23effb93bf58eba4673334ffa8bf238fb42f8f647d42718c5`.\n\n"
         "The graphical and text installers can erase a disk or use prepared partitions. "
         "The mounted-target installer uses prepared partitions. Select XFS or F2FS where "
         "supported and use F2FS on the generic riscv64 ISO. The base system installs from "
