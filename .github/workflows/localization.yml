@@ -13,7 +13,7 @@ permissions:
 jobs:
   catalogs:
     runs-on: ubuntu-latest
-    container: fedora:latest
+    container: registry.fedoraproject.org/fedora:latest
     steps:
       # diffutils: the step below compares the regenerated CLI template with the
       # committed one through `diff`, and the container's git does not provide it.

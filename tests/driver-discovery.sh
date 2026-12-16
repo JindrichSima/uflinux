@@ -17,7 +17,11 @@ snapshot() {
     read -r elapsed _ </proc/uptime
     echo "PROBE $1 $elapsed"
     echo "MODULES $(cut -d' ' -f1 /proc/modules | sort | xargs)"
-    echo "DEVICES $(ls -d /dev/vd* /dev/dri/* /dev/input/event* /sys/class/net/* 2>/dev/null | xargs)"
+    printf 'DEVICES'
+    for device in /dev/vd* /dev/dri/* /dev/input/event* /sys/class/net/*; do
+        [ ! -e "$device" ] || printf ' %s' "$device"
+    done
+    printf '\n'
 }
 udevd --daemon
 snapshot before

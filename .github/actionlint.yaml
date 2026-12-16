@@ -3,3 +3,9 @@ self-hosted-runner:
   labels:
     - ubuntu-26.04
     - ubuntu-26.04-arm
+# The reusable publisher reads this secret from the protected job environment.
+# Only the deployment key is passed by the caller through workflow_call.
+paths:
+  ".github/workflows/publish-apk.yml":
+    ignore:
+      - 'property "apk_signing_private_key" is not defined'
