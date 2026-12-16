@@ -365,7 +365,9 @@ fn execute(request: Request) -> Result<()> {
     let media: Vec<_> = repositories
         .lines()
         .map(str::trim)
-        .filter(|line| line.starts_with('/') && Path::new(line).join(".boot_repository").is_file())
+        .filter_map(|line| line.strip_prefix("v3 "))
+        .filter(|line| line.starts_with('/') && Path::new(line).join(".boot_repository").is_file()
+            && Path::new(line).join(&state.arch).join("Packages.adb").is_file())
         .collect();
     if media.is_empty() {
         return Err(mark("Signed installation media repository is unavailable").into());

@@ -109,12 +109,12 @@ def device_repositories(source, arch):
     """Keep local, pinned kernel and system packages authoritative during builds."""
     alpine = LOCK["alpine"]
     remote = "://" in source
-    lines = ["v3 " + source if remote else source, f"{alpine['mirror']}/{alpine['branch']}/main",
+    lines = ["v3 " + source if remote else f"{source}/{arch}/Packages.adb", f"{alpine['mirror']}/{alpine['branch']}/main",
              f"{alpine['mirror']}/{alpine['branch']}/community"]
     if not remote:
         lines.append("/image-apps.adb")
         if arch in kernels()["packages"]:
-            lines.append(kernel_index(source, arch))
+            lines.append(kernel_index("/device-kernels", arch))
     return "\n".join(lines) + "\n"
 
 
@@ -457,39 +457,25 @@ def device_verify_image(image, device, arch, uuids, layout):
                            "root": {"start": layout["root_start"], "size": layout["root_size"],
                                     "uuid": uuids["root"]}},
             **boot}
-# apk v2 has no ECDSA signature: apk-tools 3.0.9 knows only the stream names
-# RSA512, RSA256, RSA and DSA, and resolves a trusted key by its filename from a
-# plain public-key PEM (an X.509 certificate is not accepted). UFLinux therefore
-# signs with an EC P-256 or P-384 key carried in the SHA-256 stream, whose name
-# is fixed by that format limitation rather than by the algorithm actually used.
+# abuild uses a disposable key for its internal archives. Only native ADB leaves the build.
+import apk3
 SIGN_STREAM = "RSA256"
-SIGNING_KEY = "uflinux.ec"
+SIGNING_KEY = apk3.KEY.removesuffix(".pub")
 SIGNING_PRIVATE = "/var/lib/uflinux/keys/" + SIGNING_KEY
 SIGNING_PUBLIC = SIGNING_PRIVATE + ".pub"
 TRUSTED_KEY = "etc/apk/keys/" + SIGNING_KEY + ".pub"
 BUILD_KEY = "build.ec.pub"
-# The apps repository is signed by a separate key of the same role, published
-# under this file name; apk trusts a key by filename, so it must be installed
-# under exactly this name. That repository republishes the web browser instead of
-# rebuilding it, so those APKs carry the signature of the repository they were
-# built in rather than the one the apps repository signs its own packages with.
-# apk verifies every package of a repository against the keyring it is given, so
-# both keys have to be trusted wherever the apps repository provides packages, or
-# the desktop meta package cannot be resolved. The apps repository publishes both
-# keys at its root and the lock pins both.
-APPS_KEY = "uflinux3.ec384.pub"
-BROWSER_KEY = "uflinux-webbrowser.ec384.pub"
+APPS_KEY = apk3.KEY
 APPS_TRUSTED_KEY = "etc/apk/keys/" + APPS_KEY
 APPS_BUNDLED_KEY = PROJECT / ("aports/uflinux/" + APPS_KEY)
-APPS_TRUSTED_KEYS = ((APPS_TRUSTED_KEY, APPS_BUNDLED_KEY),
-                     ("etc/apk/keys/" + BROWSER_KEY,
-                      PROJECT / ("aports/uflinux/" + BROWSER_KEY)))
+APPS_TRUSTED_KEYS = ((APPS_TRUSTED_KEY, APPS_BUNDLED_KEY),)
 MUSL_BOLT_ARCHES = {"x86_64", "aarch64", "riscv64"}
 CLANG_APORT_BOLT_ARCHES = {"x86_64", "aarch64"}
 # Pila's rustc profiles share the LLVM toolchain and replay archive with the C ports.
 CLANG_APORTS = {"connman", "gpu-screen-recorder", "pila"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
 PACKAGE_NAMES = {
+    "apk-tools": {"apk-tools", "libapk", "apk-tools-static"},
     "pila": {"pila", "pila-dbg", "pila-doc"},
     "musl": {"musl", "musl-dev", "musl-dbg", "musl-utils", "musl-libintl"},
     "connman": {"connman", "connman-dbg", "connman-dev", "connman-doc", "connman-openrc",
@@ -859,6 +845,10 @@ def split_apk(path):
 
 
 def unsigned_digest(path):
+    with Path(path).open("rb") as stream:
+        if stream.read(3) == b"ADB":
+            # ADB identity covers metadata and payload digests, independently of ECDSA randomness.
+            return apk3.metadata(path)["hashes"]
     control, data = split_apk(path)
     return hashlib.sha256(gzip.decompress(control) + gzip.decompress(data)).hexdigest()
 
@@ -915,13 +905,15 @@ class Builder:
     def put_apps_keys(self):
         """Trust every key a package from the apps repository can be signed by."""
         for name, bundled in APPS_TRUSTED_KEYS:
+            if (self.root / name).exists() and (self.root / name).read_bytes() != bundled.read_bytes():
+                name = "etc/apk/keys/uflinux-production.pub"
             self.put(name, bundled.read_text())
 
     def stage_apps_index(self):
         """Filter signed metadata so live OS packages cannot supersede the image inputs."""
         self.put_apps_keys()
         arch = self.args.arch
-        source = LOCK["apps"]["url"]
+        source = repository_url(os.environ.get("UFLINUX_BUILD_FEED"))
         index = self.root / "unified.adb"
         with urllib.request.urlopen(f"{source}/{arch}/Packages.adb", timeout=60) as response:
             index.write_bytes(response.read(8 * 1024**2))
@@ -943,7 +935,7 @@ class Builder:
             run(["openssl", "ecparam", "-name", "secp384r1", "-genkey", "-noout", "-out", private])
             run(["openssl", "pkey", "-in", private, "-pubout", "-out",
                  self.root / "etc/apk/keys/image-apps.pub"])
-            self.chroot("apk", "mkndx", "--index", "/unified.adb", "--filter-spec",
+            self.chroot("apk", "mkndx", "--compression", "zstd:9", "--index", "/unified.adb", "--filter-spec",
                         "${name}-${version}.apk", "--pkgname-spec",
                         source + "/" + arch + "/${hash}/${name}-${version}.apk",
                         "--sign-key", "/" + str(private.relative_to(self.root)),
@@ -976,6 +968,7 @@ class Builder:
         resolv.unlink(missing_ok=True)
         resolv.write_bytes(Path("/etc/resolv.conf").read_bytes())
         self.put("etc/apk/repositories", "\n".join(f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/{repo}" for repo in ("main", "community")) + "\n")
+        shutil.copy2(apk3.binary(self.args.arch), self.root / "sbin/apk")
         # Executing apk is also a check of the kernel's binfmt registration.
         self.chroot("apk", "--print-arch")
         for name in PROJECT_DIRS:
@@ -1041,17 +1034,16 @@ class Builder:
             actual = self.chroot("openssl", "pkey", "-in", SIGNING_PRIVATE, "-pubout", stdout=subprocess.PIPE).stdout.decode().strip()
             if actual != expected:
                 raise RuntimeError("Release public and private signing keys do not match")
-            # apk resolves a trusted key by filename alone, so a key published as
-            # uflinux.ec.pub has to be the algorithm that name advertises. Both
-            # NIST prime curves are carried unchanged in the SHA-256 stream.
+            if os.environ.get("GITHUB_REF", "").startswith("refs/tags/") and actual != APPS_BUNDLED_KEY.read_text().strip():
+                raise RuntimeError("Unexpected release key")
             described = self.chroot("openssl", "pkey", "-in", SIGNING_PRIVATE,
                                     "-text_pub", "-noout", stdout=subprocess.PIPE).stdout.decode()
-            if "ASN1 OID: prime256v1" not in described and "ASN1 OID: secp384r1" not in described:
-                raise RuntimeError("The release signing key is not an EC P-256 or P-384 key")
+            if "ASN1 OID: secp384r1" not in described:
+                raise RuntimeError("The release signing key is not an EC P-384 key")
             public.write_text(expected + "\n")
         elif not private.exists():
             self.chroot("openssl", "genpkey", "-algorithm", "EC",
-                        "-pkeyopt", "ec_paramgen_curve:P-256", "-out", SIGNING_PRIVATE)
+                        "-pkeyopt", "ec_paramgen_curve:P-384", "-out", SIGNING_PRIVATE)
             result = self.chroot("openssl", "pkey", "-in", SIGNING_PRIVATE, "-pubout", stdout=subprocess.PIPE)
             public.write_bytes(result.stdout)
         for path in (directory, private, public):
@@ -1283,7 +1275,8 @@ class Builder:
         for package in (self.root / "home/builder/packages").rglob("*.apk"):
             info = apk_metadata(package)
             if versions.get(info.get("origin")) == info["pkgver"]:
-                shutil.copy2(package, self.packages_dir / package.name)
+                self.chroot("apk", "verify", "/" + str(package.relative_to(self.root)))
+                apk3.pack(package, self.packages_dir / package.name, self.root / SIGNING_PRIVATE.lstrip("/"))
         (self.out / "metadata" / self.args.arch / "reproducibility.json").unlink(missing_ok=True)
         shutil.copy2(self.root / TRUSTED_KEY, self.packages_dir / BUILD_KEY)
         self.manifest("compile")
@@ -1317,9 +1310,9 @@ class Builder:
         keys = json.loads(key_manifest.read_text()) if key_manifest.exists() else None
         if keys is not None and set(keys) != {p.name for p in self.packages_dir.glob("*.apk")}:
             raise ValueError("Build keys do not cover the complete package set")
-        shutil.copy2(self.packages_dir / BUILD_KEY, incoming / BUILD_KEY)
-        # The original signature names the key by its published filename.
-        (incoming / (SIGNING_KEY + ".pub")).write_bytes((incoming / BUILD_KEY).read_bytes())
+        # Only the key belonging to this shard may validate its package.
+        (incoming / BUILD_KEY).unlink(missing_ok=True)
+        shutil.copy2(self.packages_dir / BUILD_KEY, incoming / (SIGNING_KEY + ".pub"))
         public = self.signing_key(release=self.args.release)
         repo = self.root / "repo" / self.args.arch
         if repo.exists():
@@ -1341,19 +1334,19 @@ class Builder:
         copied = self.root / "incoming/package.apk"
         shutil.copy2(package, copied)
         self.chroot("apk", "--keys-dir", key_dir, "verify", "/incoming/package.apk")
-        control, data = split_apk(copied)
-        control_path = self.root / "incoming/control.tar.gz"
-        control_path.write_bytes(control)
-        self.chroot("abuild-sign", "-t", SIGN_STREAM, "/incoming/control.tar.gz")
-        (repo / package.name).write_bytes(control_path.read_bytes() + data)
-        self.chroot("apk", "verify", "/repo/" + self.args.arch + "/" + package.name)
+        apk3.require(copied)
+        target = "/repo/" + self.args.arch + "/" + package.name
+        copied.replace(repo / package.name)
+        self.chroot("apk", "adbsign", "--allow-untrusted", "--reset-signatures",
+                    "--compression", "zstd:9", "--sign-key", SIGNING_PRIVATE, target)
+        self.chroot("apk", "verify", target)
 
     def index(self, repo):
         relative = "/" + str(repo.relative_to(self.root))
-        self.chroot("apk", "index", "--description", "UFLinux " + self.args.version,
-                    "--rewrite-arch", repo.name, "--no-warnings", "--output", relative + "/APKINDEX.tar.gz",
+        self.chroot("apk", "mkndx", "--compression", "zstd:9", "--sign-key", SIGNING_PRIVATE,
+                    "--output", relative + "/Packages.adb",
                     *[relative + "/" + p.name for p in sorted(repo.glob("*.apk"))])
-        self.chroot("abuild-sign", "-t", SIGN_STREAM, relative + "/APKINDEX.tar.gz")
+        self.chroot("apk", "verify", relative + "/Packages.adb")
 
     def build_q6a_grub(self):
         archive = download(LOCK["sources"]["grub-q6a"], self.cache / "downloads")
@@ -1400,7 +1393,7 @@ class Builder:
     def image(self):
         arch = self.args.arch
         platforms = {"x86_64": ("grub-bios", "grub-efi"), "ppc64le": ("grub-ieee1275",)}
-        self.tools("xorriso", "mtools", "squashfs-tools", "zstd", "util-linux", "grub",
+        self.tools("xorriso", "cpio", "mtools", "squashfs-tools", "zstd", "util-linux", "grub",
                    *platforms.get(arch, ("grub-efi",)))
         self.stage_memtest()
         for name, digest in LOCK["image"]["patches"].items():
@@ -1409,6 +1402,7 @@ class Builder:
         # Keep Alpine's installed helper intact; use a patched image-only copy.
         image_tools = self.root / "opt/uflinux/bin"
         image_tools.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(apk3.binary(self.args.arch), image_tools.parent / "apk.static")
         shutil.copy2(self.root / "usr/sbin/update-kernel", image_tools / "update-kernel")
         self.chroot("patch", "--batch", "--fuzz=0", "-d", "/opt/uflinux/bin", "-p1",
                     "-i", "/project/patches/update-kernel-zstd.patch")
@@ -1466,7 +1460,7 @@ class Builder:
         command = ["sh", "/opt/aports/scripts/mkimage.sh", "--arch", self.args.arch,
                    "--profile", "uflinux", "--tag", self.args.version,
                    "--outdir", "/image-out", "--workdir", "/image-work", "--checksum",
-                   "--repository", "/repo", "--repository", f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/main",
+                   "--repository", f"/repo/{self.args.arch}/Packages.adb", "--repository", f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/main",
                    "--repository", f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/community"]
         if self.args.arch in LOCK["apps"]["arches"]:
             self.stage_apps_index()
@@ -1598,6 +1592,7 @@ class Builder:
         resolv = root / "etc/resolv.conf"
         resolv.unlink(missing_ok=True)
         resolv.write_bytes(Path("/etc/resolv.conf").read_bytes())
+        shutil.copy2(apk3.binary(self.args.arch), self.root / "sbin/apk")
         # Executing apk is also a check of the kernel's binfmt registration.
         self.chroot("apk", "--print-arch")
         nura = DEVICE_LOCK["nura"] if device["nura"] else None
@@ -1632,10 +1627,8 @@ class Builder:
         if repo.exists():
             shutil.rmtree(repo)
         shutil.copytree(final, repo)
-        for package in kernel_repo.iterdir():
-            shutil.copy2(package, repo)
-        self.put("etc/apk/keys/" + KERNEL_KEY,
-                 (PROJECT / "aports/uflinux" / KERNEL_KEY).read_text())
+        shutil.copytree(kernel_repo, root / "device-kernels" / arch, dirs_exist_ok=True)
+        self.put_apps_keys()
         self.put("etc/apk/repositories", device_repositories("/repo", arch))
         for name in DEVICE_PROJECT_DIRS:
             destination = root / "project" / name
@@ -1797,10 +1790,10 @@ class Builder:
             if "/image-apps.adb" not in text:
                 repositories.write_text(text + "/image-apps.adb\n")
             self.chroot("apk", "update")
-        self.chroot("apk", "upgrade", "--repository", "/repo")
+        self.chroot("apk", "upgrade", "--repository", f"/repo/{self.args.arch}/Packages.adb")
         self.verify_musl_installed()
         # Check the setup dependency closure before adding live media packages.
-        self.chroot("apk", "add", "--repository", "/repo", "uflinux-oobe")
+        self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-oobe")
         for helper in ("apply", "console", "prepare", "session"):
             self.chroot("test", "-x", f"/usr/libexec/uflinux-oobe-{helper}")
         for path in ("/usr/libexec/uflinux-live-session", "/var/lib/uflinux/oobe/pending", "/etc/doas.d/uflinux-oobe.conf",
@@ -1808,9 +1801,9 @@ class Builder:
                      "/usr/libexec/uflinux-installer-backend", "/usr/share/applications/org.uflinux.Installer.desktop"):
             self.chroot("test", "!", "-e", path)
         # Only the live session should pull in the installation tools.
-        self.chroot("apk", "add", "--repository", "/repo", "uflinux")
+        self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux")
         self.chroot("sh", "-ec", "! apk info -e uflinux-install")
-        self.chroot("apk", "add", "--repository", "/repo", "uflinux-live")
+        self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-live")
         self.chroot("apk", "info", "-e", "uflinux-install")
         self.chroot("sh", "-ec", """
             for file in /usr/sbin/uflinux-install /usr/bin/uflinux-installer /usr/bin/uflinux-installer-tui \
@@ -1875,7 +1868,7 @@ class Builder:
         try:
             for name, marker in defaults.items():
                 (self.root / name).write_text(original_defaults[name] + marker)
-            self.chroot("apk", "fix", "--reinstall", "--repository", "/repo", "uflinux-defaults")
+            self.chroot("apk", "fix", "--reinstall", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-defaults")
             for name, marker in defaults.items():
                 if not (self.root / name).read_text().endswith(marker):
                     raise RuntimeError("apk replaced modified system defaults: " + name)

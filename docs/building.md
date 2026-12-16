@@ -118,7 +118,7 @@ python3 scripts/merge-packages.py --arch x86_64 --version 0.1.0
 Collection rejects missing APKs, stale hashes, mixed source commits, different
 build settings and incomplete native reproducibility proofs. It retains a public
 key per APK; the signing stage verifies each original signature against that key
-before replacing its signature stream. Development private keys are not uploaded.
+before replacing its development signature. Development private keys are not uploaded.
 Each native origin must have its clean-rebuild report before collection succeeds.
 See [local parallel-build validation](parallel-build-validation.md) for completed
 checks and their scope.
@@ -185,8 +185,7 @@ upstream source and Alpine compatibility patches are retained with build inputs.
   Root removes temporary dependencies afterward, including after build failures.
   This avoids target setuid helpers, which cannot elevate under QEMU user
   emulation. Dependency records and input archives are retained.
-- `sign`: verifies the incoming development signatures, replaces only the APK v2
-  signature stream, signs indexes, and verifies the resulting packages.
+- `sign`: verifies the incoming development signatures, signs the APKv3 packages with the release key, signs indexes, and verifies the resulting packages.
 - `image`: uses Alpine mkimage, a custom profile, an APK cache, and a reproducible
   configuration overlay. Initramfs and the signed modloop use Zstandard level 19;
   SquashFS uses 128 KiB blocks without XZ-specific BCJ filters. An image-only copy
@@ -232,7 +231,7 @@ Outputs:
 | `out/devices/ARCH` | Device disk images (`img.zst`) and their SHA-256 sidecars |
 | `out/package-shards/ARCH/ORIGIN` | Isolated compile outputs before collection |
 | `out/packages/ARCH` | Build-signed APKs and their public key |
-| `out/repository/ARCH` | Final signed APKs and APKINDEX |
+| `out/repository/ARCH` | Final signed APKs and `Packages.adb` |
 | `out/metadata/ARCH` | Source/build records, hashes, package lists, SPDX inventory |
 | `out/checks/ARCH` | Headless desktop logs, screenshot, memory, validation result |
 | `out/vm/ARCH/MODE` | Actual ISO/install/reboot console logs and result |
@@ -274,7 +273,7 @@ contain non-SPDX strings or omit boolean operators, and this inventory does not
 guess how to reinterpret them.
 
 The native CI jobs also rebuild each origin with a fresh compiler target directory and compare
-every custom APK's control and data streams, excluding signature streams. Publication
+the APKv3 identities of all custom packages. Publication
 requires that report to match the exact native package set being published.
 
 The build sets `SOURCE_DATE_EPOCH`, UTC, stable paths, normalized tar metadata,

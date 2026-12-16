@@ -12,6 +12,10 @@ from builder import gzip_file_members, sha
 
 
 def apk_metadata(path):
+    with Path(path).open("rb") as f:
+        if f.read(3) == b"ADB":
+            import apk3
+            return apk3.metadata(path)
     for _, raw in gzip_file_members(path):
         with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
             try:

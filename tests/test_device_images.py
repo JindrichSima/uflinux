@@ -136,9 +136,9 @@ class DeviceRootfsTests(unittest.TestCase):
 
     def test_build_uses_the_copied_signed_repository(self):
         lines = device_repositories("/repo", "aarch64").splitlines()
-        self.assertEqual(lines[0], "/repo")
+        self.assertEqual(lines[0], "/repo/aarch64/Packages.adb")
         self.assertEqual(len(lines), 5, lines)
-        self.assertTrue(all(line in ("/repo", "/repo/aarch64/Packages.adb", "/image-apps.adb") or line.startswith("https://") for line in lines),
+        self.assertTrue(all(line in ("/device-kernels/aarch64/Packages.adb", "/repo/aarch64/Packages.adb", "/image-apps.adb") or line.startswith("https://") for line in lines),
                         lines)
 
     def test_shipped_image_points_at_the_published_repository(self):

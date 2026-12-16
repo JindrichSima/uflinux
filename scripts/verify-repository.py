@@ -72,7 +72,7 @@ def main():
             root = builder.root
             if args.staging:
                 shutil.copytree(staging / args.arch, root / 'published' / args.arch)
-                source = '/published'
+                source = f'/published/{args.arch}/Packages.adb'
             else:
                 source = 'v3 ' + repository
             repositories = root / 'etc/apk/repositories'
@@ -103,43 +103,64 @@ def main():
             tag = published.get("tag")
             if not isinstance(tag, str) or published != resolve(tag):
                 raise ValueError('Kernel repository generation differs from the kernel release it names')
-            def site_file(name, limit=16384):
-                try:
-                    return bounded_download(SITE + '/' + name, limit)
-                except urllib.error.HTTPError as error:
-                    raise RuntimeError(f'The kernel repository site does not serve {name}: HTTP {error.code}') from error
-            kernel_public = site_file(KEY)
-            if kernel_public != KEY_FILE.read_bytes():
-                raise ValueError('Kernel repository key differs from the bundled release key')
-            site_tag = site_file('release.txt', 4096).decode().strip()
-            site = resolve(site_tag)
-            builder.put('etc/apk/keys/' + KEY, kernel_public.decode())
-            for arch, targets in site['packages'].items():
-                index = 'v3 ' + SITE
-                for target, item in targets.items():
-                    package = 'linux-uflinux-' + target
-                    version = item['name'].removeprefix(package + '-').removesuffix('.apk')
-                    # apk can fetch packages for another architecture without executing its
-                    # scripts. apk fetch is given a package name rather than a versioned
-                    # specification, so the version is asserted by the filename the fetch has
-                    # to have left behind: an index serving another release would produce
-                    # another name, and the verification below would have no file to read.
-                    assets = [(item, package), (item['modules'], package + '-modules')]
-                    if 'nvidia' in item:
-                        # A driver is versioned by what it drives, not by the kernel, so its
-                        # name is the one part of it that cannot be built from the kernel's.
-                        driver = item['nvidia']['name'].removesuffix('.apk').rsplit('-', 2)
-                        assets.append((item['nvidia'], driver[0]))
-                    for asset, name in assets:
-                        apk('--arch', arch, '--repository-config', index, 'fetch', '--output', '/tmp', name)
-                        apk('verify', '/tmp/' + asset['name'])
-                        (root / 'tmp' / asset['name']).unlink()
-                    if arch == args.arch:
-                        # Installing the kernel drags in its modules package, which is
-                        # what proves the repository carries both halves. A driver is
-                        # not a dependency of the kernel, so fetching it above is what
-                        # proves the index holds it too.
-                        apk('--repository-config', index, 'add', '--simulate', package + '=' + version)
+            if args.staging:
+                # The public feed still uses the previous key during migration.
+                # Check the immutable release assets with only the pinned key.
+                site_tag = tag
+                trust = root / 'kernel-trust'
+                trust.mkdir()
+                shutil.copyfile(KEY_FILE, trust / KEY)
+                import apk3
+                from builder import download_pinned
+                for targets in published['packages'].values():
+                    for item in targets.values():
+                        for asset in (item, item['modules'], item.get('nvidia')):
+                            if asset is None:
+                                continue
+                            dest = root / 'tmp' / asset['name']
+                            download_pinned(published['base'] + '/' + asset['name'],
+                                            asset['sha256'], 'sha256', dest)
+                            apk3.require(dest)
+                            apk('--keys-dir', '/kernel-trust', 'verify', '/tmp/' + asset['name'])
+                            dest.unlink()
+            else:
+                def site_file(name, limit=16384):
+                    try:
+                        return bounded_download(SITE + '/' + name, limit)
+                    except urllib.error.HTTPError as error:
+                        raise RuntimeError(f'The kernel repository site does not serve {name}: HTTP {error.code}') from error
+                kernel_public = site_file(KEY)
+                if kernel_public != KEY_FILE.read_bytes():
+                    raise ValueError('Kernel repository key differs from the bundled release key')
+                site_tag = site_file('release.txt', 4096).decode().strip()
+                site = resolve(site_tag)
+                builder.put('etc/apk/keys/' + KEY, kernel_public.decode())
+                for arch, targets in site['packages'].items():
+                    index = 'v3 ' + SITE
+                    for target, item in targets.items():
+                        package = 'linux-uflinux-' + target
+                        version = item['name'].removeprefix(package + '-').removesuffix('.apk')
+                        # apk can fetch packages for another architecture without executing its
+                        # scripts. apk fetch is given a package name rather than a versioned
+                        # specification, so the version is asserted by the filename the fetch has
+                        # to have left behind: an index serving another release would produce
+                        # another name, and the verification below would have no file to read.
+                        assets = [(item, package), (item['modules'], package + '-modules')]
+                        if 'nvidia' in item:
+                            # A driver is versioned by what it drives, not by the kernel, so its
+                            # name is the one part of it that cannot be built from the kernel's.
+                            driver = item['nvidia']['name'].removesuffix('.apk').rsplit('-', 2)
+                            assets.append((item['nvidia'], driver[0]))
+                        for asset, name in assets:
+                            apk('--arch', arch, '--repository-config', index, 'fetch', '--output', '/tmp', name)
+                            apk('verify', '/tmp/' + asset['name'])
+                            (root / 'tmp' / asset['name']).unlink()
+                        if arch == args.arch:
+                            # Installing the kernel drags in its modules package, which is
+                            # what proves the repository carries both halves. A driver is
+                            # not a dependency of the kernel, so fetching it above is what
+                            # proves the index holds it too.
+                            apk('--repository-config', index, 'add', '--simulate', package + '=' + version)
 
             # The oldest retained generation exercises a real version upgrade after
             # the first release. Initial publication has no previous version to test.

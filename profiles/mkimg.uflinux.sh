@@ -30,7 +30,7 @@ profile_uflinux() {
 	# Keep kernel output quiet after GRUB boots the standard entry.
 	kernel_cmdline="$kernel_cmdline quiet"
 	modloop_addons="$modloop_addons uflinux-initramfs"
-	apks="$apks musl musl-utils uflinux uflinux-live uflinux-install uflinux-oobe musl-locales musl-locales-lang glib-lang gtk4.0-lang $(grep -v '^#' /project/config/firmware-packages.txt)
+	apks="$apks apk-tools libapk apk-tools-static musl musl-utils uflinux uflinux-live uflinux-install uflinux-oobe musl-locales musl-locales-lang glib-lang gtk4.0-lang $(grep -v '^#' /project/config/firmware-packages.txt)
 		grub mkinitfs kmod xfsprogs e2fsprogs dosfstools util-linux vulkan-loader mesa-vulkan-ati"
 	# create_image_iso unwraps the kernel as it builds media, and the release
 	# kernel is a Zstandard container on every architecture but x86_64. Alpine's
@@ -93,12 +93,32 @@ unwrap_kernel_container() {
 	mv "$container" "$kernel"
 }
 
+# mkimg.base's default build_apks creates a tar index. All UFLinux media
+# carry the Alpine dependencies and our native packages in a single ADB.
+build_apks() {
+    local media="$DESTDIR/apks" dir="$DESTDIR/apks/$ARCH"
+    mkdir -p "$dir"
+    apk fetch --root "$APKROOT" --link --recursive --output "$dir" $apks || return 1
+    apk --keys-dir "$APKROOT/etc/apk/keys" mkndx --compression zstd:9 \
+        --sign-key "$PACKAGER_PRIVKEY" --output "$dir/Packages.adb" "$dir"/*.apk || return 1
+    apk --keys-dir "$APKROOT/etc/apk/keys" verify "$dir/Packages.adb" || return 1
+    touch "$media/.boot_repository"
+}
+
 create_image_iso() {
 	local flavor="$kernel_flavors" kernel="$DESTDIR/boot/vmlinuz-$kernel_flavors"
 	if [ "$flavor" != lts ]; then
 		mkdir -p "$DESTDIR/apks/kernels/$ARCH" || return 1
 		cp /image-kernels/"$ARCH"/* "$DESTDIR/apks/kernels/$ARCH/" || return 1
 	fi
+	# Overlay the verified static client before Alpine runs the offline transaction.
+	local overlay
+	overlay=$(mktemp -d) || return 1
+	mkdir -p "$overlay/sbin"
+	cp /opt/uflinux/apk.static "$overlay/sbin/apk" || return 1
+	(cd "$overlay" && echo sbin/apk | cpio -o -H newc > "$overlay/client.cpio") || return 1
+	zstd -q -c "$overlay/client.cpio" >> "$DESTDIR/boot/initramfs-$flavor" || return 1
+	rm -rf "$overlay"
 	unwrap_kernel_container "$kernel" || return 1
 	case "$ARCH" in
 	x86_64 | aarch64)

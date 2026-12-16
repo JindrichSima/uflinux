@@ -16,6 +16,8 @@ sudo env APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.25/uflinux \
   bash scripts/build.sh --arch x86_64 --version 0.1.0 --outdir out
 ```
 
+Existing installations need the new P-384 key and Zstandard-enabled apk-tools. Follow the [verified installation and upgrade guide](https://github.com/UFlinux-project/uflinux/blob/main/docs/apkv3.md) before using this feed, or install a fresh image.
+
 UFLinux publishes applications, system packages, GPU drivers and kernels together.
 Keep the Alpine 3.25 main and community entries. On an existing 3.25 system,
 replace all previous UFLinux entries in `/etc/apk/repositories` and

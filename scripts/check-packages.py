@@ -241,7 +241,10 @@ def check(arch):
 #
 # Every image uses the published apps. Fail before image assembly if a target
 # architecture cannot resolve them, and report problems on other arches.
-apps = lock["apps"]
+apps = lock["apps"].copy()
+if os.environ.get("UFLINUX_BUILD_FEED"):
+    apps["url"] = os.environ["UFLINUX_BUILD_FEED"].rstrip("/")
+    apps["repository_key"] = apps["url"] + "/uflinux-2026.ec384.pub"
 image_matrix = os.environ.get("IMAGE_MATRIX")
 required_apps_arches = ({job["arch"] for job in json.loads(image_matrix)["include"]}
                         if image_matrix is not None else set(apps["arches"]))
@@ -273,16 +276,10 @@ def check_apps(arch, catalog):
     return f"{arch}: apps index provides {len(found)} packages"
 
 
-# Both keys the image trusts have to still be published. The apps repository
-# republishes the web browser rather than rebuilding it, so those APKs keep the
-# signature of the browser's own repository: a repository that stopped publishing
-# that key would install everything on the desktop except the browser.
 def check_keys():
-    for what, url, sha256 in (("apps", apps["repository_key"], apps["repository_key_sha256"]),
-                              ("web browser", apps["browser_key"], apps["browser_key_sha256"])):
-        published = urllib.request.urlopen(url, timeout=90).read()
-        if hashlib.sha256(published).hexdigest() != sha256:
-            raise RuntimeError(f"apps repository {what} key at {url} no longer matches the pinned one")
+    published = urllib.request.urlopen(apps["repository_key"], timeout=90).read()
+    if hashlib.sha256(published).hexdigest() != apps["repository_key_sha256"]:
+        raise RuntimeError("Unexpected UFLinux signing key")
     return "apps repository signing keys match the pinned ones"
 
 

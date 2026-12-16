@@ -12,7 +12,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import kernel_packages
-from kernel_packages import CONFIG, deflate_package, describe
+from kernel_packages import CONFIG, describe
 
 
 DRIVER_DIGEST = "sha256:" + "2" * 64
@@ -107,6 +107,9 @@ class KernelStagingTests(unittest.TestCase):
             self.commands = []
             (self.root / "repo").mkdir(parents=True)
 
+        def put_apps_keys(self):
+            self.put("etc/apk/keys/" + kernel_packages.KEY, kernel_packages.KEY_FILE.read_text())
+
         def put(self, name, content, mode=0o644):
             path = self.root / name.lstrip("/")
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -156,62 +159,21 @@ class KernelStagingTests(unittest.TestCase):
         self.assertEqual(len(staged), 7)
         self.assertEqual(sorted(self.downloaded), staged)
         index = ["/repo/" + name for name in self.downloaded]
-        self.assertIn(("apk", "mkndx", "--sign-key", "/var/lib/uflinux/keys/uflinux.ec",
+        self.assertIn(("apk", "mkndx", "--compression", "zstd:9", "--sign-key", "/var/lib/uflinux/keys/uflinux-2026.ec384",
                        "--output", "/repo/Packages.adb", *index), self.builder.commands)
         self.assertIn(("apk", "verify", *index), self.builder.commands)
 
 
-@unittest.skipUnless(shutil.which("zstd"), "zstd is required")
-class KernelCompressionTests(unittest.TestCase):
-    """The conversion keeps the signed stream and repairs the package owner."""
+    def test_release_bytes_are_not_rewritten(self):
+        for name in self.stage():
+            cached, = self.builder.cache.rglob(name)
+            self.assertEqual((self.builder.root / "repo" / name).read_bytes(), cached.read_bytes())
 
-    @staticmethod
-    def package(payload):
-        """A minimal zstd wrapped APK whose descriptor block holds *payload*."""
-        descriptor = struct.pack("<II", len(payload) + 8, 0) + payload
-        contents = b"ADB.pckg" + descriptor + bytes(range(256)) * 1024
-        compressed = subprocess.run(["zstd", "-q", "-c"], input=contents,
-                                    capture_output=True, check=True).stdout
-        return b"ADBc\x02\x09" + compressed, contents
-
-    def convert(self, apk):
-        with tempfile.TemporaryDirectory() as directory:
-            original = Path(directory) / "original.apk"
-            converted = Path(directory) / "converted.apk"
-            original.write_bytes(apk)
-            deflate_package(original, converted)
-            return converted.read_bytes()
-
-    def test_the_signed_adb_stream_is_rewrapped_as_deflate(self):
-        apk, contents = self.package(b"\x00" * 32 + b"\x06nobody\x00" + b"\x00" * 32)
-        result = self.convert(apk)
-        self.assertEqual(result[:4], b"ADBd")
-        self.assertEqual(zlib.decompress(result[4:], wbits=-15),
-                         contents.replace(b"\x06nobody\x00", b"\x04root\x00\x00\x00"))
-
-    def test_the_package_owner_becomes_root_without_changing_the_length(self):
-        apk, contents = self.package(b"\x00" * 32 + b"\x06nobody\x00" + b"\x00" * 32)
-        result = self.convert(apk)
-        payload = zlib.decompress(result[4:], wbits=-15)
-        self.assertEqual(len(payload), len(contents))
-        self.assertNotIn(b"\x06nobody\x00", payload)
-        self.assertIn(b"\x04root\x00\x00\x00", payload)
-        # Only the owner name differs, so the rest of the signed stream stands.
-        offset = contents.index(b"\x06nobody\x00")
-        self.assertEqual(payload[:offset], contents[:offset])
-        self.assertEqual(payload[offset + 8:], contents[offset + 8:])
-
-    def test_a_descriptor_without_the_release_owner_is_refused(self):
-        apk, _ = self.package(b"\x00" * 64)
-        with self.assertRaisesRegex(ValueError, "Unexpected kernel APK ownership"):
-            self.convert(apk)
-
-    def test_a_package_without_an_adb_descriptor_is_refused(self):
-        apk, _ = self.package(b"\x00" * 64)
-        broken = b"ADBc\x02\x09" + subprocess.run(
-            ["zstd", "-q", "-c"], input=b"not-an-apk" + b"\x00" * 64,
-            capture_output=True, check=True).stdout
-        with self.assertRaisesRegex(ValueError, "Unexpected kernel APK descriptor"):
-            self.convert(broken)
-        self.assertEqual(apk[:6], b"ADBc\x02\x09")
-
+    def test_deflate_and_wrong_level_are_refused(self):
+        import apk3
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "kernel.apk"
+            for prefix in (b"ADBd", b"ADBc\\x02\\x06", b"\\x1f\\x8b"):
+                path.write_bytes(prefix + apk3.MAGIC[6:])
+                with self.assertRaises(ValueError):
+                    apk3.require(path)

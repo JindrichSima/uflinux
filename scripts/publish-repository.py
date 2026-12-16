@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Assemble and sign a staged OS repository; retain two previous releases."""
 import argparse
+import apk3
 import json
 from pathlib import Path
 import shutil
@@ -45,21 +46,11 @@ def boot_modes(arch):
     return BOOT_MODES.get(arch, ())
 
 
-# 0.3.0 shipped the installer in four packages. Keep those exact signed
-# archives while that release is retained. Current builds use uflinux-install.
-RETIRED_INSTALLER = {
-    "uflinux-installer": "0.3.0-r49",
-    "uflinux-installer-backend": "0.1.0-r35",
-    "uflinux-installer-tui": "0.1.0-r35",
-    "uflinux-installer-ui": "0.1.0-r35",
-}
-
-
-def allowed_archive(info, filename, retained_version):
+def allowed_archive(info, filename):
     name, version = info["pkgname"], info["pkgver"]
     if filename != f"{name}-{version}.apk":
         return False
-    return name in ALLOWED or (retained_version == "0.3.0" and RETIRED_INSTALLER.get(name) == version)
+    return name in ALLOWED
 
 
 def required_in_iso(pkgname):
@@ -184,8 +175,8 @@ def main():
                             continue
                         names.add(name)
                         source = (out / "repository" / arch if release is current else previous / arch) / name
-                        retained_version = None if release is current else release["version"]
-                        if not allowed_archive(apk_metadata(source), name, retained_version):
+                        apk3.require(source)
+                        if not allowed_archive(apk_metadata(source), name):
                             raise ValueError("Unexpected custom package namespace: " + name)
                         shutil.copy2(source, staging / name)
                         builder.chroot("apk", "verify", f"/repo/{arch}/{name}")

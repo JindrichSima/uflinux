@@ -4,7 +4,9 @@ set -eu
 apk add --no-cache coreutils nginx openssl python3 ca-certificates curl acme.sh
 base=/srv/uflinux
 conf=/etc/uflinux-repo
-mkdir -p "$base"/incoming "$base"/seed "$conf"/keys
+mkdir -p "$base"/incoming "$base"/seed-v3/apps "$base"/seed-v3/kernel "$conf"/keys
+test -x "$conf/bin/apk"
+test -s "$conf/keys/uflinux-2026.ec384.pub"
 id repo-publish >/dev/null 2>&1 || adduser -S -D -H -s /sbin/nologin repo-publish
 grep -q "^repo-read:" /etc/group || addgroup -S repo-read
 addgroup repo-publish repo-read
@@ -66,7 +68,7 @@ nginx -t
 rc-update add nginx default
 if rc-service nginx status >/dev/null; then rc-service nginx reload; else rc-service nginx start; fi
 if [ -e ../feed.py ]; then
-    cp ../feed.py activate.py index.html "$conf/"
+    cp ../feed.py activate.py stage.py index.html "$conf/"
 fi
 cp uflinux-repo /etc/init.d/uflinux-repo
 chmod 755 /etc/init.d/uflinux-repo

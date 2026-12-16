@@ -63,42 +63,18 @@ Never commit it or upload `.state`; that directory contains development keys and
 temporarily contains the release key during signing. Published metadata includes
 only public keys and key paths, not private PEM contents.
 
-UFLinux signs with an **EC P-256 or P-384** key. apk v2 has no ECDSA signature: apk-tools
-3.0.9 recognises only the stream names `RSA512`, `RSA256`, `RSA` and `DSA`, and
-selects a trusted key by its **filename** from a plain public-key PEM, so an
-X.509 certificate is not accepted as a key. The EC signature is therefore carried
-in the SHA-256 stream, and the stream name `RSA256` describes that digest, not the
-algorithm. `abuild-sign` supports this directly: it accepts any OpenSSL-capable
-private key under `-t RSA256`.
-
-The signing key uses the stable filename `uflinux.ec.pub`; apk v2 signatures refer
-to that filename. Keep the same key across routine releases.
-UFLinux publishes the same EC public key under three names so existing APK
-signatures resolve by filename. Preserve `uflinux.ec.pub`, `uflinux3.ec384.pub`
-and `uflinux-kernel.ec.pem.pub`. The browser retains its own key,
-`uflinux-webbrowser.ec384.pub`. Verify keys through an independent trusted channel.
-
-For a planned rotation, distribute the replacement public key to installed systems
-through an independently authenticated channel before switching the signing
-secret. Replacing an already trusted key is an administrator operation; this
-version does not implement unattended key rollover or dual-signature migration.
-
-Retained old-generation APKs must also be verified with the old key and re-signed
-with the replacement key before combining them into the new repository. The
-publisher deliberately fails if those signatures no longer match; it does not
-silently trust an old snapshot's bundled key. Keep the prior key and snapshot
-available during that controlled migration. For an unexpected compromise, revoke
-the old key through your authenticated release channel and rebuild affected
-packages rather than merely re-signing unknown binaries.
+The OS, kernel, applications and browser use one P-384 release identity,
+`uflinux-2026.ec384.pub`. Only the protected signing jobs have the private key.
+Verify the fingerprint independently and follow the [manual bootstrap](apkv3.md)
+for existing installations. A rotation requires rebuilding packages from source
+with fresh revisions and starting a new signed history. Keep older snapshots offline.
 
 ## Reproducibility and regression review
 
 Use the same source commit, source epoch, rootfs, source archives, Cargo lockfile,
 toolchain APKs, runtime APKs, build paths, and release flags for comparison.
-Development signature streams differ because development keys are ephemeral.
-`builder.unsigned_digest()` compares APK control and payload archives with the
-signature streams excluded. It still includes control metadata and timestamps;
-matching only the executable is a weaker check.
+Development keys are ephemeral. Compare the authenticated APKv3 package
+identity, which covers metadata and payload hashes and excludes signatures.
 
 Compare repeat-build hashes before declaring reproducible releases. Record the
 baseline ISO size, desktop binary size, boot time, and desktop RSS from attached

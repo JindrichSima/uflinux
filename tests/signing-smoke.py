@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from builder import ARCHES, BUILD_KEY, LOCK, PROJECT, SIGNING_KEY, SIGN_STREAM, signature_names, unsigned_digest, temporary_tree
+from builder import ARCHES, BUILD_KEY, LOCK, PROJECT, SIGNING_KEY, unsigned_digest, temporary_tree
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--arch", choices=ARCHES, required=True)
@@ -29,7 +29,7 @@ with temporary_tree(prefix="signing-smoke-", dir=PROJECT / ".cache") as temporar
     temporary = Path(temporary)
     private = temporary / "test.ec"
     subprocess.run(["openssl", "genpkey", "-algorithm", "EC",
-                    "-pkeyopt", "ec_paramgen_curve:P-256", "-out", str(private)], check=True)
+                    "-pkeyopt", "ec_paramgen_curve:P-384", "-out", str(private)], check=True)
     private.chmod(0o600)
     public = subprocess.check_output(["openssl", "pkey", "-in", str(private), "-pubout"], text=True)
     private_text = private.read_text()
@@ -52,20 +52,16 @@ with temporary_tree(prefix="signing-smoke-", dir=PROJECT / ".cache") as temporar
     after = {p.name: unsigned_digest(p) for p in (scratch / "repository" / args.arch).glob("*.apk")}
     if before != after:
         raise RuntimeError("Resigning changed APK control/data streams")
-    # The published key must really be EC, while apk v2 keeps naming the
-    # signature stream after its digest rather than its algorithm.
-    published = scratch / "repository" / (SIGNING_KEY + ".pub")
-    described = subprocess.run(["openssl", "pkey", "-pubin", "-in", str(published),
-                                "-text_pub", "-noout"], text=True, capture_output=True)
-    if described.returncode or not any(oid in described.stdout and curve in described.stdout for oid, curve in
-                                       (("ASN1 OID: prime256v1", "NIST CURVE: P-256"),
-                                        ("ASN1 OID: secp384r1", "NIST CURVE: P-384"))):
-        raise RuntimeError("The published signing key is not an EC P-256 or P-384 public key: " + described.stdout)
-    stream = ".SIGN." + SIGN_STREAM + "." + SIGNING_KEY + ".pub"
-    for package in sorted((scratch / "repository" / args.arch).glob("*.apk")):
-        if signature_names(package) != [stream]:
-            raise RuntimeError(f"{package.name} does not carry the expected signature stream: "
-                               + str(signature_names(package)))
+    import apk3
+    published = scratch / "repository" / apk3.KEY
+    if published.read_text() != public:
+        raise RuntimeError("Unexpected published key")
+    trusted = temporary / "verify-only"
+    trusted.mkdir()
+    shutil.copyfile(published, trusted / apk3.KEY)
+    for package in (scratch / "repository" / args.arch).iterdir():
+        apk3.require(package)
+        subprocess.run([apk3.binary(), "--keys-dir", trusted, "verify", package], check=True)
     staged_key = temporary / "roots" / args.arch / "root/var/lib/uflinux/keys" / SIGNING_KEY
     if staged_key.exists():
         raise RuntimeError("The successful signing command retained its private key")

@@ -587,14 +587,17 @@ def supported_nvidia(arch, pci=Path("/sys/bus/pci/devices"),
 
 
 def media_repositories(arch, source=Path("/etc/apk/repositories")):
-    media = [s for line in source.read_text().splitlines() if (s := line.strip()).startswith("/")
+    media = [s for line in source.read_text().splitlines() if (s := line.strip().removeprefix("v3 ")).startswith("/")
              and (Path(s) / ".boot_repository").is_file()]
     if not media:
         raise InstallError("Signed installation media repository is unavailable")
     indexes = [str(p) for d in media if (p := Path(d) / "kernels" / arch / "Packages.adb").is_file()]
     if kernel_flavor(arch) != "lts" and not indexes:
         raise InstallError("Installation media is missing its kernel repository")
-    return "\n".join(media + indexes) + "\n"
+    packages = [str(Path(d) / arch / "Packages.adb") for d in media]
+    if not all(Path(p).is_file() for p in packages):
+        raise InstallError("Signed installation media index is missing")
+    return "\n".join(packages + indexes) + "\n"
 
 
 @contextlib.contextmanager

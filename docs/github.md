@@ -9,14 +9,14 @@
 
    ```sh
    install -d -m 700 "$HOME/.config/uflinux3-signing"
-   openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 \
-     -out "$HOME/.config/uflinux3-signing/uflinux.ec"
-   chmod 600 "$HOME/.config/uflinux3-signing/uflinux.ec"
-   openssl pkey -in "$HOME/.config/uflinux3-signing/uflinux.ec" -pubout \
-     -out "$HOME/.config/uflinux3-signing/uflinux.ec.pub"
+   openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 \
+     -out "$HOME/.config/uflinux3-signing/uflinux-2026.ec384"
+   chmod 600 "$HOME/.config/uflinux3-signing/uflinux-2026.ec384"
+   openssl pkey -in "$HOME/.config/uflinux3-signing/uflinux-2026.ec384" -pubout \
+     -out "$HOME/.config/uflinux3-signing/uflinux-2026.ec384.pub"
    ```
 
-4. Add two Actions secrets containing the **PEM file contents**, not paths or
+4. In the protected `apk-signing` environment, add two secrets containing the **PEM file contents**, not paths or
    base64: `APK_SIGNING_PRIVATE_KEY` and `APK_SIGNING_PUBLIC_KEY`.
 5. Set `APK_REPOSITORY_URL` to `https://repo.uflinux.org/apk/v3.25/uflinux`.
 6. Run the workflow manually to inspect development artifacts. Then tag a release:
@@ -90,8 +90,7 @@ the workflow resolves it once and hands the tag to every later job through
 `UFLINUX_KERNEL_TAG`, so a kernel published mid-run cannot give the ISO and the
 repository different packages. Set that variable to build against one release
 explicitly.
-The kernel workflow converts packages to Deflate, fixes file ownership and
-re-signs each package. The shared workflow keeps the latest kernel and apps
+The kernel workflow verifies the signed native Zstandard APKs and preserves their bytes. The shared workflow keeps the latest kernel and apps
 alongside three OS releases. The origin retains three complete snapshots.
 Individual release assets must stay below 2 GiB.
 
@@ -113,6 +112,8 @@ sidecar next to it.
 Download the ISOs named in SHA256SUMS before checking it.
 
 UFLinux publishes applications, system packages, GPU drivers and kernels together.
+Existing installations need the new P-384 key and Zstandard-enabled apk-tools. Follow the [verified installation and upgrade guide](https://github.com/UFlinux-project/uflinux/blob/main/docs/apkv3.md) before using this feed, or install a fresh image.
+
 Keep the Alpine 3.25 main and community entries. On an existing 3.25 system,
 replace all previous UFLinux entries in `/etc/apk/repositories` and
 `/etc/apk/repositories.d/*.list` with this single line.

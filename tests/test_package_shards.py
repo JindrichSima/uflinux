@@ -187,7 +187,7 @@ class ReuseTests(ShardTests):
         env = {'GITHUB_SHA': 'same-commit', 'SOURCE_DATE_EPOCH': '123'}
         if outputs is not None:
             env['GITHUB_OUTPUT'] = str(outputs)
-        with self.reuse_context(open_url), patch('sys.argv', argv), patch.dict(os.environ, env):
+        with self.reuse_context(open_url), patch.object(reuse, 'verify_published'), patch('sys.argv', argv), patch.dict(os.environ, env):
             reuse.main()
         return None if outputs is None else outputs.read_text()
 
@@ -279,6 +279,13 @@ class ReuseTests(ShardTests):
             self.run_reuse(out, origin, open_url)
             self.assertFalse((out / 'package-shards/x86_64' / origin).exists())
 
+    def test_reuse_refuses_old_package_format(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'old.apk'
+            path.write_bytes(stream('.PKGINFO', b'pkgname = old'))
+            with self.assertRaisesRegex(ValueError, 'APKv3'):
+                reuse.verify_published(path)
+
     def test_reuse_rejects_a_published_apk_that_is_not_the_expected_build(self):
         origin = 'uflinux-regreet'
         filenames = sorted(reuse.expected_files(origin, self.VERSION))
@@ -331,8 +338,8 @@ class InputArchiveTests(unittest.TestCase):
             command=[sys.executable,str(builder.PROJECT/'scripts/release-inputs.py'),'--arch','x86_64','--version','0.1.0']
             subprocess.run(command,cwd=root,check=True,capture_output=True)
             entries=(root/'out/SHA256SUMS-x86_64-inputs').read_text().splitlines()
-            self.assertEqual(len(entries),31)
-            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),31)
+            self.assertEqual(len(entries),33)
+            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),33)
             self.assertTrue(any("uflinux-install-cargo-sources.tar.gz" in line for line in entries))
             (directory/'uflinux-install/cargo-sources.tar.gz').unlink()
             rejected=subprocess.run(command,cwd=root,capture_output=True)

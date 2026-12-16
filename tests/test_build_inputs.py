@@ -215,15 +215,9 @@ class PublicationTests(unittest.TestCase):
             self.assertNotIn(name, builder.ISO_EXCLUDED_PACKAGES)
             self.assertIn(name, reachable, f"The VM expects {name} but the live profile does not install it")
 
-    def test_retired_installer_packages_only_allowed_in_retained_release(self):
-        for name, version in publisher.RETIRED_INSTALLER.items():
-            info = {"pkgname": name, "pkgver": version}
-            filename = f"{name}-{version}.apk"
-            self.assertTrue(publisher.allowed_archive(info, filename, "0.3.0"))
-            for release in (None, "0.3.2"):
-                self.assertFalse(publisher.allowed_archive(info, filename, release))
-            self.assertFalse(publisher.allowed_archive(info, "other-1-r0.apk", "0.3.0"))
-            self.assertFalse(publisher.allowed_archive(dict(info, pkgver="1-r0"), f"{name}-1-r0.apk", "0.3.0"))
+    def test_retired_installer_packages_never_enter_a_new_snapshot(self):
+        info = {"pkgname": "uflinux-installer", "pkgver": "0.3.0-r49"}
+        self.assertFalse(publisher.allowed_archive(info, "uflinux-installer-0.3.0-r49.apk"))
 
     def test_retention_keeps_current_and_two_previous_generations(self):
         packages = {arch: ["uflinux-0.1.0-r0.apk"] for arch in publisher.ARCHES}

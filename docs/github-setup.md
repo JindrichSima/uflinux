@@ -18,12 +18,10 @@ packages and preserves their signatures. ISO and device images stay on GitHub Re
 Use a separate Ed25519 key pair for each publishing repository. Store each
 complete OpenSSH private key as its own repository secret
 `REPO_SFTP_PRIVATE_KEY`. Install only its public half for the matching SFTP user.
-Keep the existing production signing keys. The OS and apps workflows use
-`APK_SIGNING_PRIVATE_KEY` and `APK_SIGNING_PUBLIC_KEY`. The kernel workflow
-passes `UFLINUX_APK_SIGNING_KEY` to the publisher. The deployed OS, apps and
-kernel public keys currently represent the same signing identity. The browser
-has a separate identity. Changing this requires coordinated trust updates on
-the origin and clients.
+Use the protected environment `apk-signing` on all four repositories, including
+the browser. Limit it to main and release tags. Store the shared P-384 PEM pair
+as `APK_SIGNING_PRIVATE_KEY` and `APK_SIGNING_PUBLIC_KEY`. Never give the
+production key to a compile job. See [APK bootstrap](apkv3.md).
 
 Set the following repository variables on each project.
 
@@ -40,9 +38,18 @@ It installs WARP from Cloudflare's signed Ubuntu repository only when the direct
 probe fails. SFTP always uses the IPv6 origin and checks its host key.
 
 Publish `.github/workflows/publish-apk.yml` and `repository/` from uflinux
-first. Run **Publish unified APK repository** once on main with the verified
-seed available on the VM. This creates the first signed snapshot. The origin
-rejects initialization after that snapshot exists. With the three repositories
+first. Before the first release, keep `APK_V3_ACTIVE` unset. Stage the signed
+apps and kernel artifacts as `/srv/uflinux/seed-v3/{apps,kernel}`. Run
+`PATH=/etc/uflinux-repo/bin:$PATH python3 /etc/uflinux-repo/stage.py`.
+Use the temporary nginx staging include and set `UFLINUX_BUILD_FEED` in
+uflinux to `https://repo.uflinux.org/bootstrap/2026`. For migration, archive
+the previous snapshots offline and pin the current snapshot ID in the root-owned
+file `/etc/uflinux-repo/migration-base`. Only the OS release can initialize the
+new history. After verifying the release over HTTPS, remove the staging include,
+build variable and migration pin. Set `APK_V3_ACTIVE=true` on uflinux, apps
+and kernel to enable incremental publication.
+
+With the three repositories
 checked out side by side, run `python3 uflinux/repository/pin.py` at the
 published uflinux commit. Commit both caller updates. Repeat the pinning step
 when adopting a new publisher. Keep publisher code, host policy and client
@@ -60,11 +67,10 @@ The workflow checks the receipt and verifies the public HTTPS response.
 
 On the dedicated Alpine VM, keep `feed.py` and the contents of
 `repository/server/` under `/etc/uflinux-repo`. Install the three deploy
-public keys as `uflinux.pub`, `apps.pub` and `kernel.pub` there and the four
-client signing keys under `keys/`. The OS key `uflinux.ec.pub` is a copy of
-`uflinux3.ec384.pub`. Run `sh provision.sh` from that directory as root.
-Keep the verified seed and its project/architecture/file to SHA-256 map
-`/srv/uflinux/seed/seed.json` backed up until initialization succeeds.
+public keys as `uflinux.pub`, `apps.pub` and `kernel.pub` there and the single
+`uflinux-2026.ec384.pub` under `keys/`. Install the verified x86_64 static
+client from the bootstrap release as `/etc/uflinux-repo/bin/apk` (mode 0755).
+Run `sh provision.sh` from that directory as root.
 Back up active snapshots, objects and root-only ACME state separately.
 
 Point a proxied AAAA record for `repo` at the origin, use Full (strict) and
@@ -92,7 +98,7 @@ set -eu
 cd /srv/uflinux/live
 previous=REPLACE_WITH_PREVIOUS_SNAPSHOT_ID
 test -d "$previous"
-openssl dgst -sha256 -verify /etc/uflinux-repo/keys/uflinux.ec.pub \
+openssl dgst -sha256 -verify /etc/uflinux-repo/keys/uflinux-2026.ec384.pub \
   -signature "$previous/manifest.sig" "$previous/manifest.json"
 rc-service uflinux-repo stop
 trap 'rc-service uflinux-repo start' EXIT

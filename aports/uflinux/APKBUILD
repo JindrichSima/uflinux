@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=73
+pkgrel=75
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -24,7 +24,7 @@ source="uflinux-templates.py uflinux-amberol Road.webp ColdWarm.webp Carefree.op
 	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE pila.toml
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	pila-portals.conf regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
-	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux3.ec384.pub uflinux-webbrowser.ec384.pub uflinux-kernel.ec.pem.pub
+	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux-2026.ec384.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules
 	https://download.gnome.org/sources/gnome-backgrounds/3.38/gnome-backgrounds-3.38.0.tar.xz"
 
@@ -54,7 +54,7 @@ package() {
 	install -d "$pkgdir/etc/skel" "$pkgdir/usr/share/licenses/uflinux-defaults"
 	install -m644 "$srcdir"/samples-NOTICE "$srcdir"/CC-BY-4.0.txt "$srcdir"/CC0-1.0.txt \
 		"$pkgdir/usr/share/licenses/uflinux-defaults/"
-	touch "$pkgdir/etc/skel/.uflinux-seed" "$pkgdir/etc/skel/.uflinux-amberol-first"
+	touch "$pkgdir/etc/skel/.uflinux-desktop-seed" "$pkgdir/etc/skel/.uflinux-seed" "$pkgdir/etc/skel/.uflinux-amberol-first"
 	install -Dm755 "$srcdir/uflinux-amberol" "$pkgdir/usr/libexec/uflinux-amberol"
 	# XDG_DATA_DIRS places this directory before Alpine's applications.
 	install -d "$pkgdir/usr/share/uflinux/desktop-session/applications"
@@ -102,16 +102,7 @@ package() {
 		'https://cdn.alpinelinux.org/v3.25/main' \
 		'https://cdn.alpinelinux.org/v3.25/community' \
 		> "$pkgdir/usr/share/uflinux/repositories"
-	case "$CARCH" in
-		x86_64|aarch64|riscv64)
-			install -Dm644 "$srcdir/uflinux-kernel.ec.pem.pub" "$pkgdir/etc/apk/keys/uflinux-kernel.ec.pem.pub"
-			;;
-	esac
-	install -Dm644 "$srcdir/uflinux3.ec384.pub" "$pkgdir/etc/apk/keys/uflinux3.ec384.pub"
-	# The apps repository republishes the web browser, which keeps the signature
-	# of the repository it was built in; apk needs that key too, or the desktop's
-	# own software cannot be installed or upgraded.
-	install -Dm644 "$srcdir/uflinux-webbrowser.ec384.pub" "$pkgdir/etc/apk/keys/uflinux-webbrowser.ec384.pub"
+	install -Dm644 "$srcdir/uflinux-2026.ec384.pub" "$pkgdir/etc/apk/keys/uflinux-2026.ec384.pub"
 	install -Dm644 "$pkgdir/usr/share/uflinux/os-release" "$pkgdir/etc/os-release"
 	install -Dm755 "$srcdir/uflinux-session" "$pkgdir/usr/bin/uflinux-session"
 	install -Dm755 "$srcdir/uflinux-autostart" "$pkgdir/usr/libexec/uflinux-autostart"
@@ -190,17 +181,9 @@ package() {
 
 release() {
 	pkgdesc="UFlinux identity and repository configuration"
-	depends="alpine-release"
+	depends="alpine-release uflinux-apk-zstd"
 	replaces="alpine-release"
-	case "$CARCH" in
-		x86_64|aarch64|ppc64le|riscv64)
-			apps_key="etc/apk/keys/uflinux3.ec384.pub etc/apk/keys/uflinux-webbrowser.ec384.pub" ;;
-	esac
-	case "$CARCH" in
-		x86_64|aarch64|riscv64)
-			kernel_files="etc/apk/keys/uflinux-kernel.ec.pem.pub" ;;
-	esac
-	amove etc/os-release usr/share/uflinux/version usr/share/uflinux/os-release usr/share/uflinux/repositories $apps_key ${kernel_files:-}
+	amove etc/os-release usr/share/uflinux/version usr/share/uflinux/os-release usr/share/uflinux/repositories etc/apk/keys/uflinux-2026.ec384.pub
 }
 
 defaults() {
@@ -247,8 +230,8 @@ desktop() {
 		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
 		xfsprogs f2fs-tools btrfs-progs cryptsetup smartmontools
 		eudev eudev-openrc elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
-		greetd greetd-openrc uflinux-regreet=0.2.0-r2 cage polkit-elogind
-		connman=2.0-r6 connman-openrc=2.0-r6 connman-vpn=2.0-r6 connman-vpn-openrc=2.0-r6
+		greetd greetd-openrc uflinux-regreet=0.2.0-r3 cage polkit-elogind
+		connman=2.0-r7 connman-openrc=2.0-r7 connman-vpn=2.0-r7 connman-vpn-openrc=2.0-r7
 		bluez bluez-openrc bluez-deprecated bluez-obexd pipewire-spa-bluez iwd iwd-openrc busybox-openrc tzdata wireguard-tools
 		pipewire pipewire-tools pipewire-pulse wireplumber wireplumber-logind upower font-ubuntu-nerd font-ubuntu-mono-nerd font-noto font-noto-cjk simp1e-cursors-adw-dark
 		mesa-dri-gallium mesa-va-gallium libva-utils doas sudo"
@@ -369,7 +352,7 @@ e66926af51b334f3471b9e214cce4f95b9f1f9365e38580f4ee495c980bdc1534b342bc9feb33370
 720a0666802e417ddf82281dd1cbbe9031c7635c4b72af744467662d6eebbb4b47972a9212dd5b58c025ad5262be255f08142ce9eadaeb99ee8dff2c363323ae  uflinux-splash-original.png
 156fc7f3a9b4ae06ff7f47028ff54ded93781ca9f9061443e534bfc67ffc2c24a4b4801e8482df266a4b4067498b37647826efdb50f00a14080a973f0ecb5c43  plymouthd.conf
 5551d0783db9f34d4568d6cc4901d43a5bd5577bdb57fda25980da8c48a0a9f0392bd2da256d25db8fd424f9249b2e70a0374c910d0d01392c92834091725894  uflinux-bootsplash
-2d7d482fd4f665850821873987e905ef238027332149d5593d58deb10aef1d928a1c18217a0070ca62722af95afe4a9ece7e3e9549f5a709652ca10e671f262f  uflinux-initramfs-init
+732d8613f2fd9c5dc261a71b5a50eaaf5b8191112390372eb6851cb7c682b2912d34b6d7c54ca70038612cb0ce04e7a15e99319d8d44973a81e36a862e9e615f  uflinux-initramfs-init
 1a3548a6685d41464056a82e5b9062bd25de017e12e93821221a703edee11b34dc5434c4bee9b0517cc8e1098e7299a02f6d150d8f164c3c9c8a5215bac40636  uflinux-initramfs-splash
 ae4c50b6f991aa86ad177661044d6a0ed0cc7c82809a3f9b79ab9f3a3b8aceb2af7305d39922e4b4fd506bf294a748e8467699446588b8b0d64b31720086346a  uflinux-initramfs-resize
 4bbefaa0a9b58aa89a6c869b5b55392a8d140007cb68c99cbb0ad89eb6da992f9484b5b421f7281674cab230be173b915edc10b0efd94daa4cd5e4916c2472d2  uflinux-plymouth.files
@@ -390,7 +373,7 @@ b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
 e9966eda42308b496bd4fe533284ea91c22a975addf602ce4071e19dba9be0def37357360f75e9453ea72a192507988a804583f18aca4749811e3cb6913f1f0a  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
+8a8137b92aca40f6309ac9cb5cb4c352846a7e0bcb142c22a5dcfab78dc3a5cc8f56e2ebcf5e0c7ab2b8e478f8d6fc350aa6200b74ee2d310f1a02801a5a8516  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
 49bb90460b050cfdbeb1fbb67a5af3108afdf3956f310fb168d893d8a221bcd0a31d4d3804dff22d39b7ea961ba87cb8a7ecb94cf9baf2b7533067f5d7af6894  uflinux-live-session
 16d55b2afbaf670d6716a8706eac330a66628100e3cfaf798be2a6731e76b99d9a18e22a7af0050d5226c5550a2b1b72bd9cb3c14f7ac4f847b8150747b9b875  uflinux_setup.py
@@ -420,9 +403,7 @@ d1ab48db597bbe7f586ada0aeea677ebaea90754dff6bbbd45c36f830a1fc54990d412415dec909b
 985899525dba39fd733e3750aff1dbf5037d7e3558926d6030697fdb764356f247b2255b6f1548b3ff88a7974d18c56e93b91069e1d9d3e241d325432e1f590c  iwd.conf
 ac30e59bef50b6d70dfb268299ad4024284bae46c01ec35040014f53612eeb15bf17d4b50f4c497f5861d72d68769caccde407c32be3cd1bfb5d019e6c9556f1  uflinux-network-init
 34effd0b86702a3a63e6747554149c2ce4c265cf85c262627c50a6a6f9daa14794b76d119967f930ea04f445da1e573062f1f11eb2bc401412fcd697328903f3  uflinux-connman.conf
-b9b60fcb6cc9dea3bf6f20addcfa7215e036a4031730b16785d2a30b1dcea2db7605da9ff2e189ec7bae9912457badd788f74522b4ed517f7bf1e1dd49dcb980  uflinux3.ec384.pub
-0049decdc053fe4a65840f506e83ccc1ae06c563dac0920407b1d9285632b42791e29377dff60394696e6a0eb4991a3210896219d2c488c0798b14592efe1787  uflinux-webbrowser.ec384.pub
-b9b60fcb6cc9dea3bf6f20addcfa7215e036a4031730b16785d2a30b1dcea2db7605da9ff2e189ec7bae9912457badd788f74522b4ed517f7bf1e1dd49dcb980  uflinux-kernel.ec.pem.pub
+5bf648e46ed48dbed9fd73ec05dd008d26ffc70aaa28a916e88a02a359496b1f02ce16775b75a5d2a6552bc5abacf0a9786edafb264830da180013a4939f1f6f  uflinux-2026.ec384.pub
 49f1ab8ea013fb25c92a5263f665ed557162c4abeb09c0fcd4b379213ba6653579df2640328e76dc4c23f4dca64bcf4e86317e45c05b5bbb94fd1f7ee3b2ebf9  uflinux-sysctl.conf
 71d9f9f0e725edbb1a4feff2c17db405ed394e74ad5ed4c9107e15e5092b6750ad16af7d37d5dbef71dd24815585eaebcb2d52d5334cdae44369c87a828cdf99  uflinux-fq-codel.conf
 5ba1d9b7ffca906edd39cd84776028fdc36c8a9eb6455f08a21d6a4b82ad122f8222127a892f9b2c1b62d9d597d9a6530393910647f5080304f603efd985c177  uflinux-bfq.rules

@@ -22,7 +22,7 @@ start() {
 	# setup-disk passes these signed media repositories to the installed-root apk.
 	for marker in /media/*/apks/.boot_repository; do
 		[ -f "$marker" ] || continue
-		repo=${marker%/.boot_repository}
+		repo="v3 ${marker%/.boot_repository}"
 		grep -qxF "$repo" /etc/apk/repositories || printf '%s\n' "$repo" >> /etc/apk/repositories
 	done
 	touch /run/uflinux-live

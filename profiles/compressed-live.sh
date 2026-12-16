@@ -10,7 +10,7 @@ tar -xOzf "$media"/*.apkovl.tar.gz etc/apk/world > "$work/world"
 # Leave live-only changes and accounts to the normal Alpine boot transaction.
 grep -v '^uflinux-live$' "$work/world" > "$work/base"
 xargs apk --root "$work/root" --keys-dir /etc/apk/keys --initdb --no-network \
-    --repositories-file /dev/null --repository "$media/apks" add < "$work/base"
+    --repositories-file /dev/null --repository "$media/apks/$(apk --print-arch)/Packages.adb" add < "$work/base"
 rm -f "$work/root/etc/machine-id" "$work/root/var/lib/dbus/machine-id"
 mksquashfs "$work/root" "$media/desktop.squashfs" -noappend -comp zstd -no-progress
 sha256sum "$media/desktop.squashfs" | cut -d' ' -f1 > "$work/desktop.sha256"

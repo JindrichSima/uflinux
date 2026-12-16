@@ -445,7 +445,13 @@ class SoftwareTests(unittest.TestCase):
             kernel = root / "kernels/x86_64/Packages.adb"
             kernel.parent.mkdir(parents=True)
             kernel.touch()
-            self.assertEqual(installer.media_repositories("x86_64", repos), f"{root}\n{kernel}\n")
+            with self.assertRaisesRegex(installer.InstallError, "index is missing"):
+                installer.media_repositories("x86_64", repos)
+            main = root / "x86_64/Packages.adb"
+            main.parent.mkdir()
+            main.touch()
+            repos.write_text(f"v3 {root}\n")
+            self.assertEqual(installer.media_repositories("x86_64", repos), f"{main}\n{kernel}\n")
 
     def test_only_allowlisted_suites_and_native_emulators(self):
         for arch, emulator in [("x86_64", "x86_64"), ("aarch64", "aarch64"),

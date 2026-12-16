@@ -1,0 +1,51 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=apk-tools
+pkgver=3.0.12
+pkgrel=100
+pkgdesc="Alpine Package Keeper with UFLinux Zstandard support"
+arch="x86_64 aarch64 riscv64 ppc64le"
+url="https://gitlab.alpinelinux.org/alpine/apk-tools"
+license="GPL-2.0-only"
+depends="musl>=1.2.3_git20230424 libcrypto3>=3.5 libapk=$pkgver-r$pkgrel ca-certificates-bundle"
+provides="apk-tools3=$pkgver-r$pkgrel uflinux-apk-zstd=$pkgver-r$pkgrel"
+replaces="apk-tools3"
+makedepends="meson linux-headers openssl-dev openssl-libs-static zlib-dev zlib-static
+ zstd-dev zstd-static clang23 llvm23 lld23 compiler-rt cmocka-dev lua5.5 lua5.5-lzlib"
+subpackages="libapk $pkgname-static:static"
+source="https://distfiles.alpinelinux.org/distfiles/v3.25/apk-tools-v$pkgver.tar.gz
+ repo-hash-sha1.patch build.sh"
+builddir="$srcdir/apk-tools-v$pkgver"
+
+build() {
+    sh "$srcdir/build.sh"
+}
+
+check() {
+    standalone/src/apk --version
+    meson test -C shared --print-errorlogs
+}
+
+package() {
+    install -Dm755 shared/src/apk "$pkgdir/sbin/apk"
+    install -Dm755 shared/src/libapk.so.3.0.0 "$pkgdir/usr/lib/libapk.so.3.0.0"
+    mkdir -p "$pkgdir/lib/apk/db" "$pkgdir/lib/apk/exec" "$pkgdir/etc/apk/keys" \
+        "$pkgdir/etc/apk/protected_paths.d" "$pkgdir/var/cache/apk"
+}
+
+libapk() {
+    depends=""
+    provides="libapk2=$pkgver-r$pkgrel"
+    amove usr/lib/libapk.so.*
+}
+
+static() {
+    depends=""
+    provides=""
+    install -Dm755 "$builddir/standalone/src/apk" "$subpkgdir/sbin/apk.static"
+}
+
+sha512sums="
+76b385d2cc5a87bfb9f8774e963b707936a8866bc056f9e4df4c933c388bee63fef0cf4bdf67eeeb57dfe0328dfd11e547054e2e9866ff8f4b3c8b176a50454c  apk-tools-v3.0.12.tar.gz
+6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd  repo-hash-sha1.patch
+21268530ab0ec5f9b2fb91969b30279590e5d581a667a86e7f6e21aeef2f83963749916199aecc356300c9337d1f0db13bbccb0c7e27b3f2f735ff97c9e905cb  build.sh
+"

@@ -3,7 +3,11 @@
 original=/usr/share/mkinitfs/initramfs-init
 patched=/tmp/uflinux-init
 /bin/busybox mkdir -p /tmp
-# If Alpine changes its init, retain a working boot and let OpenRC show the splash.
+# The boot repository marker names a directory, while the offline ADB
+# index has to be passed to apk as a single --repository argument.
+media=/tmp/uflinux-media-init
+/bin/busybox sed 's|^find_boot_repositories > "$repofile"$|find_boot_repositories \| while read -r dir; do if [ -f "$dir/.boot_repository" ]; then echo "$dir/$(apk --print-arch)/Packages.adb"; else echo "$dir"; fi; done > "$repofile"|' "$original" > "$media" || exit 1
+original=$media
 if [ "$(/bin/busybox grep -c '^# shared memory area (later system will need it)' "$original")" = 1 ] &&
    [ "$(/bin/busybox grep -c '^# workaround for vmware' "$original")" = 1 ] &&
    [ "$(/bin/busybox grep -c '^[[:space:]]*if \[ "\$SINGLEMODE" = "yes" \]; then' "$original")" = 2 ] &&

@@ -38,6 +38,8 @@ from builder import (APPS_BUNDLED_KEY, ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_A
                      origins_for, package_output, package_revision, package_version,
                      repository_url, sha, unsigned_digest)
 import sbom
+import apk3
+import subprocess
 
 # Origins whose published packages can stand in for a compile: every origin,
 # including the ones that publish optimisation or profile inputs (musl,
@@ -133,8 +135,16 @@ def download(repository, arch, name, destination):
     return destination
 
 
+def verify_published(path):
+    apk3.require(path)
+    with tempfile.TemporaryDirectory() as trust:
+        shutil.copy2(APPS_BUNDLED_KEY, trust)
+        subprocess.run([apk3.binary(), "--keys-dir", trust, "verify", path], check=True)
+
+
 def inspect(path, arch, origin, expected):
     """Verify a downloaded APK is the package this build would have produced."""
+    verify_published(path)
     info = sbom.apk_metadata(path)
     if info.get("origin") != origin:
         raise Unavailable(f"{path.name} comes from origin {info.get('origin')}, expected {origin}")
@@ -147,7 +157,7 @@ def inspect(path, arch, origin, expected):
     try:
         unsigned_digest(path)
     except ValueError as error:
-        raise Unavailable(f"{path.name} is not a signed APKv2 package: {error}") from error
+        raise Unavailable(f"{path.name} is not a valid APKv3 package: {error}") from error
 
 
 def retained_archive(destination, epoch):
@@ -285,7 +295,7 @@ def main():
         builder.packages_dir = builder.out / "packages" / args.arch
         try:
             record = reuse(builder, origin, names, repository)
-        except (Unavailable, urllib.error.URLError, OSError, ValueError) as error:
+        except (Unavailable, urllib.error.URLError, OSError, ValueError, subprocess.CalledProcessError) as error:
             shutil.rmtree(builder.out, ignore_errors=True)
             print(f"Reusing nothing for {origin} on {args.arch}: {error}", flush=True)
             continue
