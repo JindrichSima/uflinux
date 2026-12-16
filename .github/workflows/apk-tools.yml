@@ -23,7 +23,7 @@ jobs:
           mkdir out
           docker run --rm --platform linux/${{ matrix.platform }} -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
             -v "$PWD/repository/toolchain:/src:ro" -v "$PWD/out:/out" \
-            alpine:3.25@sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d sh /src/package.sh
+            alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e sh /src/package.sh
           test -s out/apk.static-${{ matrix.arch }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
