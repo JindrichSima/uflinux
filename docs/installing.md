@@ -23,10 +23,15 @@ software availability.
 
 An installation needs room for the packages twice: once as the `.apk` copies that
 apk keeps in its cache, and once as the installed files. The installer pins that
-cache to the target and clears the copies when it finishes. The PowerPC ISO
-also carries a signed package repository. Its live test runs with 8 GiB because
-the 64 KiB page size increases memory use when unpacking small files into the
-live filesystem. PowerPC uses the Adwaita icon theme by default.
+cache to the target and clears the copies when it finishes. The live session needs
+memory for that same set: its root is a tmpfs of three quarters of the machine's
+RAM, it carries the desktop and every package the media installs at boot, the web
+browser among them, and it is the only place the installer has to unpack that set
+on its way to the target. Every architecture's live test therefore boots with
+8 GiB of memory. The PowerPC ISO also carries a signed package repository, and its
+64 KiB page size increases memory use when unpacking small files into the live
+filesystem, so it would want that much on its own. PowerPC uses the Adwaita icon
+theme by default.
 
 ## Installer package
 

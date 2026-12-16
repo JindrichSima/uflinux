@@ -11,7 +11,7 @@ import tempfile
 import pexpect
 
 from builder import LOCK, sha
-from vm_control import check_boot_errors, root_filesystem
+from vm_control import check_boot_errors, memory_mib, root_filesystem
 
 spec = importlib.util.spec_from_file_location("iso_vm", Path(__file__).with_name("vm-test.py"))
 vm = importlib.util.module_from_spec(spec)
@@ -19,8 +19,9 @@ spec.loader.exec_module(vm)
 
 
 def boot(command, disk, iso, log, arch, command_state):
-    # The PowerPC live root unpacks small files in 64 KiB pages.
-    memory = "8192" if arch == "ppc64le" else "4096"
+    # Every live root is the same tmpfs carrying the same desktop and the same
+    # browser, whatever emulator it is read on, so one budget covers them all.
+    memory = str(memory_mib())
     args = command + ["-m", memory, "-smp", "2", "-display", "none", "-serial", "stdio",
                       "-no-reboot"]
     if disk is not None:

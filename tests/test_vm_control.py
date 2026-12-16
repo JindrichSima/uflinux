@@ -141,7 +141,10 @@ class BootTests(unittest.TestCase):
         expect_login_prompt(Console(0))
 
     def test_live_budget_does_not_change_installed_acceptance_budget(self):
-        self.assertEqual(memory_mib(), 4096)
+        # Three quarters of this is the live root's tmpfs, and the desktop plus the
+        # browser the media installs at boot have to fit in it with room left for
+        # the installer to unpack the same browser into the target.
+        self.assertEqual(memory_mib(), 8192)
         self.assertEqual(memory_mib(installed=True), 512)
 
     def test_shell_prompt_matches_the_shipped_prompt_and_plain_shells(self):

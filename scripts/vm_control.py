@@ -287,8 +287,21 @@ def expect_login_prompt(child):
 
 
 def memory_mib(installed=False):
-    """Diskless live roots need RAM for unpacked APKs as well as the desktop."""
-    return 512 if installed else 4096
+    """Diskless live roots need RAM for unpacked APKs as well as the desktop.
+
+    The live root is a tmpfs of three quarters of the machine's memory, which is
+    what profiles/mkimg.uflinux.sh asks the bootloader for, and it holds the whole
+    desktop plus every package the media installs at boot - the web browser among
+    them, since the browser joined the live world. The installer unpacks that same
+    set again with the live root as its only scratch space, so the largest package
+    on the media decides the floor. At 4 GiB the desktop and the browser left the
+    tmpfs 96% full and the browser failed to extract, `No space left on device',
+    against a target that still held 7 GiB of free XFS. PowerPC reaches the same
+    figure for its own reason, the 64 KiB pages it unpacks small files in. A live
+    session that no longer fits is a real failure of the media rather than a
+    fixture detail, and docs/installing.md states this as its memory requirement.
+    """
+    return 512 if installed else 8192
 
 
 def check_boot_errors(console):
