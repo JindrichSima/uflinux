@@ -12,7 +12,7 @@ import uuid
 from pathlib import Path
 
 from feed import (ARCHES, PROJECTS, EXTRA, NAME, KEY, URL, DIGEST, catalog, filename,
-                  index, metadata, owner, require, sha, verify_manifest)
+                  index, metadata, owner, require, sha, validate_horizon, verify_manifest)
 
 
 def sftp(commands, optional=False):
@@ -60,6 +60,7 @@ def merge(root, keys, project, fresh, old):
         # Base files are hard links into the cache shared across retries.
         (root / name).unlink()
         shutil.copyfile(fresh / name, root / name)
+    incoming = {}
     for arch in ARCHES:
         folder = fresh / arch
         new = list(folder.glob('*.apk'))
@@ -69,6 +70,7 @@ def merge(root, keys, project, fresh, old):
                     'missing architecture ' + arch)
             continue
         records = index(folder, keys, root / 'incoming.adb')['packages']
+        incoming[arch] = records
         origins = set()
         for item in records:
             require(owner(item) == project, 'unexpected owner for ' + filename(item))
@@ -82,6 +84,8 @@ def merge(root, keys, project, fresh, old):
             dest = root / arch / package.name
             require(not dest.exists(), 'package collision')
             shutil.copyfile(package, dest)
+    if project == 'apps':
+        validate_horizon(incoming)
 
 
 def sign(root, keys, private, project, old, revision, epoch):

@@ -10,6 +10,8 @@ PROJECTS = ('uflinux', 'apps', 'kernel')
 EXTRA = {'uflinux': ('releases.json', 'kernels.json'), 'kernel': ('release.txt',), 'apps': ()}
 APPS = {'hylki', 'mission-center', 'uflinux-files', 'uflinux-hardinfo2', 'uflinux-rds',
         'uflinux-rds-moonlight', 'uflinux-software', 'uflinux-webbrowser'}
+HORIZON_ORIGIN = 'horizonmc'
+HORIZON_PACKAGES = {'horizonmc', 'horizonmc-client'}
 KEY = 'uflinux.ec.pub'
 URL = 'https://repo.uflinux.org/apk/v3.25/uflinux'
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_+.~-]*\.apk')
@@ -60,7 +62,26 @@ def dump(path):
 def owner(item):
     if item['name'].startswith('linux-uflinux-'):
         return 'kernel'
-    return 'apps' if item.get('origin', item['name']) in APPS else 'uflinux'
+    origin = item.get('origin', item['name'])
+    return 'apps' if origin in APPS or origin == HORIZON_ORIGIN else 'uflinux'
+
+
+def validate_horizon(architectures):
+    """If supplied, both native APKs must have one version across all targets."""
+    packages = {
+        arch: [item for item in entries if item.get('origin', item['name']) == HORIZON_ORIGIN]
+        for arch, entries in architectures.items()
+    }
+    if not any(packages.values()):
+        return
+    versions = set()
+    for arch in ARCHES:
+        entries = packages.get(arch, [])
+        require(len(entries) == len(HORIZON_PACKAGES) and
+                {item['name'] for item in entries} == HORIZON_PACKAGES and
+                all(item['arch'] == arch for item in entries), f'{arch} missing the Horizon APK pair')
+        versions.update(item['version'] for item in entries)
+    require(len(versions) == 1, 'Horizon launcher and client versions must match across architectures')
 
 
 def filename(item):
@@ -113,6 +134,7 @@ def catalog(root, keys, private=None):
             expected.add('linux-uflinux-nvidia-nvidia-open')
         require({p['name'] for p in items if p['project'] == 'kernel'} == expected,
                 f'incorrect kernel set {arch}')
+    validate_horizon({arch: entries.values() for arch, entries in result.items()})
     return result
 
 

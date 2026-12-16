@@ -341,17 +341,29 @@ class DesktopDependencyTests(unittest.TestCase):
         # repository indexes for every target architecture, so the live image
         # names one package and lets the browser's own dependencies bring the ad
         # blocker, the codec filter and the language packs. The live image and the
-        # device images share scripts/builder.py's browser set, so the profile
-        # lists exactly that, and lists it for every architecture at once.
+        # device images share scripts/builder.py's browser set. The ISO profile
+        # bundles it and the boot overlay asks apk to install it.
         profile = (Path(builder.PROJECT) / "profiles/mkimg.uflinux.sh").read_text()
+        overlay = (Path(builder.PROJECT) / "profiles/genapkovl-uflinux.sh").read_text()
+        overlay = overlay.replace("/project/config/firmware-packages.txt",
+                                  shlex.quote(str(builder.PROJECT / "config/firmware-packages.txt")))
         browsers = {name
                     for line in re.findall(r'apks="\$apks ([^"]+)"', profile)
                     for name in line.split()
                     if name.startswith(("firefox", "uflinux-webbrowser"))
                     or name == "ublock-origin"}
-        for arch in builder.ARCHES:
-            self.assertEqual(browsers, set(builder.browser_packages(arch)),
-                             f"{arch} ships the wrong browser set")
+        with tempfile.TemporaryDirectory() as temp:
+            for arch in builder.ARCHES:
+                with self.subTest(arch=arch):
+                    expected = set(builder.browser_packages(arch))
+                    self.assertEqual(browsers, expected)
+                    subprocess.run(["sh", "-c", overlay, "genapkovl-uflinux.sh", "uflinux"],
+                                   cwd=temp, check=True, env={**os.environ, "ARCH": arch,
+                                       "UFLINUX_REPOSITORY_URL": builder.LOCK["apps"]["url"],
+                                       "SOURCE_DATE_EPOCH": "0"})
+                    with tarfile.open(Path(temp) / "uflinux.apkovl.tar.gz") as archive:
+                        world = archive.extractfile("etc/apk/world").read().decode().splitlines()
+                    self.assertGreaterEqual(set(world), expected)
 
 
 if __name__ == "__main__":
