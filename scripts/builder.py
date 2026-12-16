@@ -1276,7 +1276,8 @@ class Builder:
             info = apk_metadata(package)
             if versions.get(info.get("origin")) == info["pkgver"]:
                 self.chroot("apk", "verify", "/" + str(package.relative_to(self.root)))
-                apk3.pack(package, self.packages_dir / package.name, self.root / SIGNING_PRIVATE.lstrip("/"))
+                apk3.pack(package, self.packages_dir / package.name,
+                          self.root / SIGNING_PRIVATE.lstrip("/"), root=self.root)
         (self.out / "metadata" / self.args.arch / "reproducibility.json").unlink(missing_ok=True)
         shutil.copy2(self.root / TRUSTED_KEY, self.packages_dir / BUILD_KEY)
         self.manifest("compile")
