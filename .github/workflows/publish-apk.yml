@@ -1,6 +1,5 @@
 name: Publish unified APK repository
 on:
-  workflow_dispatch:
   workflow_call:
     inputs:
       publisher_sha:
@@ -13,8 +12,6 @@ on:
         required: true
         type: string
     secrets:
-      APK_SIGNING_PRIVATE_KEY:
-        required: true
       REPO_SFTP_PRIVATE_KEY:
         required: true
 
@@ -23,6 +20,7 @@ permissions:
 
 jobs:
   publish:
+    environment: apk-signing
     if: >-
       github.repository_owner == 'UFlinux-project' &&
       github.event_name != 'pull_request' &&
@@ -38,7 +36,7 @@ jobs:
       REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
       REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
       REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
-      BOOTSTRAP: ${{ !inputs.publisher_sha }}
+      BOOTSTRAP: ${{ github.repository == 'UFlinux-project/uflinux' && vars.APK_V3_ACTIVE != 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -54,6 +52,7 @@ jobs:
         run: |
           set -eu
           mkdir -p input
+          install -m755 "$(PYTHONPATH=scripts python3 -c 'import apk3;print(apk3.binary())')" repository/apk
           docker build -t uf-publisher repository
           bash repository/ipv6.sh
       - name: Verify, sign and deliver

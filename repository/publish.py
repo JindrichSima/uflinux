@@ -28,9 +28,9 @@ def sftp(commands, optional=False):
 
 def read_base(root, keys, bootstrap, cache):
     if bootstrap:
-        sftp([f'get /seed/seed.json {root}/seed.json'])
+        sftp([f'get /seed-v3/seed.json {root}/seed.json'])
         files = json.loads((root / 'seed.json').read_bytes())
-        sources = [(p.split('/', 1)[1], h, '/seed/' + p) for p, h in files.items()]
+        sources = [(p.split('/', 1)[1], h, '/seed-v3/' + p) for p, h in files.items()]
         old = None
     else:
         sftp([f'get /live/current/manifest.{ext} {root}/manifest.{ext}' for ext in ('json', 'sig')])
@@ -108,7 +108,7 @@ def upload(root, manifest, old):
     known = {h for _, h in old['files'].values()} if old else set()
     commands = []
     for path, (project, digest) in manifest['files'].items():
-        if digest in known or (not old and project != 'index'):
+        if digest in known or (not old and project in ('apps', 'kernel')):
             continue
         commands.append(f'put {root / path} {job}.{digest}')
         known.add(digest)
@@ -158,9 +158,9 @@ def main():
         path.write_text(os.environ.pop(env).strip() + '\n')
     keys = Path('/tmp/trusted')
     keys.mkdir()
-    for name in ('uflinux3.ec384.pub', 'uflinux-webbrowser.ec384.pub', 'uflinux-kernel.ec.pem.pub'):
-        shutil.copyfile(Path('/src/aports/uflinux') / name, keys / name)
-    shutil.copyfile(keys / 'uflinux3.ec384.pub', keys / KEY)
+    shutil.copyfile(Path('/src/aports/uflinux') / KEY, keys / KEY)
+    derived = sp.check_output(['openssl', 'pkey', '-in', private, '-pubout'])
+    require(derived == (keys / KEY).read_bytes(), 'wrong signing key')
     cache = Path('/work/cache')
     cache.mkdir(parents=True)
     for attempt in range(4):
@@ -171,8 +171,17 @@ def main():
             old = read_base(root, keys, bootstrap, cache)
             if old:
                 merge(root, keys, project, Path('/input'), old)
+            else:
+                fresh = Path('/input')
+                for name in EXTRA['uflinux']:
+                    shutil.copyfile(fresh / name, root / name)
+                for arch in ARCHES:
+                    for package in (fresh / arch).glob('*.apk'):
+                        target = root / arch / package.name
+                        require(not target.exists(), 'seed collision')
+                        shutil.copyfile(package, target)
             manifest = sign(root, keys, private, project, old, os.environ['REVISION'],
-                            0 if bootstrap else int(os.environ['EPOCH']))
+                            int(os.environ['EPOCH']))
             if upload(root, manifest, old):
                 print('Activated', manifest['id'], flush=True)
                 check_https(root, keys, manifest)

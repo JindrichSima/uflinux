@@ -2,6 +2,7 @@
 description="Publish verified UFLinux APK snapshots"
 supervisor=supervise-daemon
 command=/usr/bin/python3
+export PATH=/etc/uflinux-repo/bin:$PATH
 command_args="-B -u /etc/uflinux-repo/activate.py"
 command_user=repo-publish
 output_log=/var/log/uflinux-repo.log

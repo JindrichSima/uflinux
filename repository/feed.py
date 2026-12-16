@@ -12,7 +12,7 @@ APPS = {'hylki', 'mission-center', 'uflinux-files', 'uflinux-hardinfo2', 'uflinu
         'uflinux-rds-moonlight', 'uflinux-software', 'uflinux-webbrowser'}
 HORIZON_ORIGIN = 'horizonmc'
 HORIZON_PACKAGES = {'horizonmc', 'horizonmc-client'}
-KEY = 'uflinux.ec.pub'
+KEY = 'uflinux-2026.ec384.pub'
 URL = 'https://repo.uflinux.org/apk/v3.25/uflinux'
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_+.~-]*\.apk')
 DIGEST = re.compile('[0-9a-f]{64}')
@@ -35,6 +35,10 @@ def verify_manifest(root, keys):
 
 
 def verify(keys, *files):
+    for path in files:
+        with path.open('rb') as stream:
+            require(stream.read(10) == b'ADBc\x02\x09\x28\xb5\x2f\xfd',
+                    f'{path.name}: expected APKv3 Zstandard level 9')
     sp.run(['apk', '--keys-dir', keys, 'verify', *files], check=True, stdout=sp.DEVNULL)
 
 
@@ -42,7 +46,7 @@ def index(directory, keys, destination, private=None):
     files = sorted(directory.glob('*.apk'))
     require(files, 'empty ' + directory.name)
     verify(keys, *files)
-    args = ['apk', '--keys-dir', keys, 'mkndx', '--compression', 'deflate:6',
+    args = ['apk', '--keys-dir', keys, 'mkndx', '--compression', 'zstd:9',
             '--pkgname-spec', directory.name + '/${hash}/${name}-${version}.apk',
             '-o', destination]
     if private:
@@ -117,7 +121,7 @@ def catalog(root, keys, private=None):
         origins = {p.get('origin', p['name']) for p in items}
         require(APPS <= origins, f'{arch} missing {APPS - origins}')
         names = {p['name'] for p in items}
-        require({'uflinux-release', 'uflinux-defaults', 'musl'} <= names, 'missing OS packages')
+        require({'uflinux-release', 'uflinux-defaults', 'musl', 'apk-tools', 'libapk', 'apk-tools-static'} <= names, 'missing OS packages')
         require(('uflinux-nvidia' in names) == (arch == 'x86_64'), 'wrong NVIDIA userland')
         targets = {'x86_64': ['x86_64', 'virt-x86_64', 'nvidia'],
                    'aarch64': ['aarch64', 'virt-aarch64', 'dragon-q6a', 'rpi'],

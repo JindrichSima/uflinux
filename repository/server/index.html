@@ -4,14 +4,10 @@
 <style>body{font:18px/1.6 system-ui;max-width:48rem;margin:10vh auto;padding:1rem;color:#173537}pre{padding:1rem;background:#eef5f4;overflow:auto}a{color:#006d68}</style>
 <h1>UFLinux packages</h1>
 <p>Signed packages for Alpine Linux 3.25 on x86_64, aarch64, ppc64le and riscv64.</p>
-<p>UFLinux includes the trusted keys. For a manual installation, verify the keys against the
-<a href="https://github.com/UFlinux-project/uflinux/tree/main/aports/uflinux">distribution source</a>
-and place them in <code>/etc/apk/keys/</code> under their original names.</p>
+<p>Native APKv3 packages and indexes use Zstandard level 9. Existing systems need
+the <a href="https://github.com/UFlinux-project/uflinux/releases/tag/apk-tools-3.0.12-r100">verified apk-tools bootstrap</a> before upgrading.</p>
 <ul>
-<li><a href="/apk/v3.25/uflinux/uflinux.ec.pub">uflinux.ec.pub</a></li>
-<li><a href="/apk/v3.25/uflinux/uflinux3.ec384.pub">uflinux3.ec384.pub</a></li>
-<li><a href="/apk/v3.25/uflinux/uflinux-kernel.ec.pem.pub">uflinux-kernel.ec.pem.pub</a></li>
-<li><a href="/apk/v3.25/uflinux/uflinux-webbrowser.ec384.pub">uflinux-webbrowser.ec384.pub</a></li>
+<li><a href="/apk/v3.25/uflinux/uflinux-2026.ec384.pub">UFLinux P-384 signing key</a></li>
 </ul>
 <p>Use this line in <code>/etc/apk/repositories</code> and run <code>apk update</code>.</p>
 <pre>v3 https://repo.uflinux.org/apk/v3.25/uflinux</pre>

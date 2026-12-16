@@ -20,12 +20,11 @@ with tempfile.TemporaryDirectory(dir='/test') as work:
     activate.LIVE = base / 'live'
     activate.KEYS = keys = base / 'keys'
     feed.KEY = 'fixture.pub'
-    (base / 'seed').symlink_to(seed)
+    (base / 'seed-v3').symlink_to(seed)
     for folder in ('live', 'incoming/uflinux', 'objects', 'staging', 'keys'):
         (base / folder).mkdir(parents=True)
     for key in Path('/src/aports/uflinux').glob('*.pub'):
         shutil.copyfile(key, keys / key.name)
-    shutil.copyfile(keys / 'uflinux3.ec384.pub', keys / 'uflinux.ec.pub')
     private = base / 'fixture'
     sp.run(['openssl', 'ecparam', '-name', 'secp384r1', '-genkey', '-noout', '-out', private], check=True)
     sp.run(['openssl', 'pkey', '-in', private, '-pubout', '-out', keys / feed.KEY], check=True)
@@ -40,7 +39,7 @@ with tempfile.TemporaryDirectory(dir='/test') as work:
     job = manifest['id']
     prefix = base / 'incoming/uflinux' / job
     for name, (project, digest) in manifest['files'].items():
-        if project == 'index':
+        if project in ('index', 'uflinux'):
             shutil.copyfile(root / name, prefix.with_suffix('.' + digest))
     shutil.copyfile(root / 'manifest.json', prefix.with_suffix('.ready'))
     prefix.with_suffix('.sig').write_bytes(b'invalid')
@@ -75,13 +74,13 @@ with tempfile.TemporaryDirectory(dir='/test') as work:
     Thread(target=server.serve_forever, daemon=True).start()
     url_base = f'http://127.0.0.1:{server.server_port}'
     subset = base / 'image-apps.adb'
-    sp.run(['apk', '--keys-dir', keys, 'mkndx', '--index', source,
+    sp.run(['apk', '--keys-dir', keys, 'mkndx', '--compression', 'zstd:9', '--index', source,
             '--filter-spec', '${name}-${version}.apk', '--pkgname-spec',
             url_base + '/x86_64/${hash}/${name}-${version}.apk', '--sign-key', private,
             '-o', subset, *[name for name, info in manifest['catalog']['x86_64'].items()
                            if info['project'] == 'apps']], check=True)
     feed.verify(keys, subset)
-    assert len(feed.dump(subset)['packages']) == 31
+    assert len(feed.dump(subset)['packages']) == sum(p['project'] == 'apps' for p in manifest['catalog']['x86_64'].values())
     listing.write_text(str(subset) + '\n')
     url = sp.check_output(['apk', '--arch', 'x86_64', '--no-cache', '--keys-dir', keys,
                            '--repositories-file', listing, 'fetch', '--url', 'uflinux-files'],

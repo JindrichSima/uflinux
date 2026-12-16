@@ -53,7 +53,11 @@ def activate(project, job, staging):
     manifest = verify_manifest(staging, KEYS)
     require(manifest['id'] == job and manifest['project'] == project, 'wrong uploader')
     current = LIVE / 'current'
-    old = verify_manifest(current, KEYS) if current.exists() else None
+    # A root-owned, one-shot pin authorizes replacing exactly one old snapshot.
+    pin = KEYS.parent / 'migration-base'
+    migrating = (pin.is_file() and current.is_symlink() and
+                 pin.read_text().strip() == current.resolve().name)
+    old = verify_manifest(current, KEYS) if current.exists() and not migrating else None
     if manifest['base'] != (old['id'] if old else None):
         return 'conflict'
     files = manifest['files']
@@ -67,16 +71,16 @@ def activate(project, job, staging):
         require(after[project]['epoch'] >= before[project]['epoch'], 'older revision')
     else:
         require(project == 'uflinux', 'only uflinux can initialize')
-        seed = json.loads((BASE / 'seed/seed.json').read_text())
-        expected = {p.split('/', 1)[1]: [p.split('/')[0], h] for p, h in seed.items()}
-        require({p: v for p, v in files.items() if v[0] != 'index'} == expected, 'seed mismatch')
+        seed = json.loads((BASE / 'seed-v3/seed.json').read_text())
+        expected = {p.split('/', 1)[1]: [p.split('/')[0], h] for p, h in seed.items() if not p.startswith('uflinux/')}
+        require({p: v for p, v in files.items() if v[0] in ('apps', 'kernel')} == expected, 'seed mismatch')
     for arch in ARCHES:
         (staging / arch).mkdir()
     for path, (owner, digest) in files.items():
         require(allowed(path) and DIGEST.fullmatch(digest), 'invalid path or hash')
         obj = BASE / 'objects' / digest
         if not obj.exists():
-            source = (BASE / 'seed' / owner / path if not old and owner in PROJECTS
+            source = (BASE / 'seed-v3' / owner / path if not old and owner in ('apps', 'kernel')
                       else prefix.with_suffix('.' + digest))
             tmp = staging / 'blob'
             copy_regular(source, tmp, 2 << 30)
@@ -88,6 +92,8 @@ def activate(project, job, staging):
     require(records == manifest['catalog'] and metadata(staging, records) == files,
             'catalog, ownership or content mismatch')
     history = json.loads((staging / 'releases.json').read_bytes())
+    if not old:
+        require(len(history) == 1, 'migration must start a fresh history')
     for arch, entries in records.items():
         require({name for row in history for name in row['packages'][arch]} ==
                 {n for n, p in entries.items() if p['project'] == 'uflinux'}, 'OS history mismatch')
