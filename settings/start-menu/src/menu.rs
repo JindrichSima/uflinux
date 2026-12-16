@@ -475,7 +475,26 @@ impl Menu {
             });
         }
     }
+    pub fn defer_hide(self: &Rc<Self>) {
+        if !self.window.is_visible() {
+            return;
+        }
+        let generation = self.presentation.get();
+        let weak = Rc::downgrade(self);
+        glib::idle_add_local_once(move || {
+            if let Some(menu) = weak
+                .upgrade()
+                .filter(|m| m.presentation.get() == generation)
+            {
+                menu.hide();
+            }
+        });
+    }
+
     pub fn hide(&self) {
+        if !self.window.is_visible() {
+            return;
+        }
         self.presentation
             .set(self.presentation.get().wrapping_add(1));
         self.window.set_visible(false);
@@ -483,14 +502,23 @@ impl Menu {
             self.window.set_keyboard_mode(KeyboardMode::None);
         }
         self.dismiss_confirmation();
-        self.all.set(false);
-        self.search.set_text("");
-        self.failure("");
-        self.rebuild();
+        let all = self.all.replace(false);
+        let searched = !self.search.text().is_empty();
+        if searched {
+            // The changed handler resets the index, clears errors and rebuilds.
+            self.search.set_text("");
+        } else {
+            self.failure("");
+            if all {
+                self.rebuild();
+            }
+        }
         if self.store.n_items() > 0 {
             self.selection.set_selected(0);
         }
-        self.prepare();
+        if searched || all {
+            self.prepare();
+        }
         if let Some(app) = self.app.upgrade() {
             app.report_status();
         }
@@ -973,7 +1001,12 @@ impl Menu {
     }
     fn places(self: &Rc<Self>, parent: &gtk::Box) {
         let home = glib::home_dir();
-        self.place(parent, mark("Home"), "user-home-symbolic", Some(home.clone()));
+        self.place(
+            parent,
+            mark("Home"),
+            "user-home-symbolic",
+            Some(home.clone()),
+        );
         for (name, icon, kind) in [
             (
                 mark("Documents"),
@@ -985,7 +1018,11 @@ impl Menu {
                 "folder-download-symbolic",
                 glib::UserDirectory::Downloads,
             ),
-            (mark("Music"), "folder-music-symbolic", glib::UserDirectory::Music),
+            (
+                mark("Music"),
+                "folder-music-symbolic",
+                glib::UserDirectory::Music,
+            ),
             (
                 mark("Pictures"),
                 "folder-pictures-symbolic",
@@ -1228,4 +1265,6 @@ impl Menu {
     }
 }
 
-const fn mark(text: &str) -> &str { text }
+const fn mark(text: &str) -> &str {
+    text
+}

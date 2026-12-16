@@ -41,5 +41,5 @@ def refresh(path):
         path.write_text(updated)
 
 
-for origin in ("uflinux", "uflinux-install"):
+for origin in ("uflinux", "uflinux-install", "uflinux-setup-cage"):
     refresh(root / "aports" / origin / "APKBUILD")

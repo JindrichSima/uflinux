@@ -2,7 +2,7 @@
 pkgname=uflinux-oobe
 # Keep the distribution version and supersede the former noarch subpackage.
 pkgver=0.1.0
-pkgrel=73
+pkgrel=74
 pkgdesc="UFlinux graphical and console first-boot setup"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -39,7 +39,7 @@ check() {
 package() {
 	# These distribution packages are produced by independent build jobs.
 	depends="uflinux-defaults uflinux-setup-common doas sudo shadow util-linux-login
-		greetd cage dbus-x11 elogind icu-data-full xkeyboard-config xkeyboard-config-lang
+		greetd uflinux-setup-cage>=0.3.1-r0 dbus-x11 elogind icu-data-full xkeyboard-config xkeyboard-config-lang
 		tzdata font-noto-emoji gtk4.0>=4.24 libadwaita>=1.10"
 	local target="${CARGO_TARGET_DIR:-target}/release" program icon
 	for program in uflinux-oobe uflinux-oobe-tui; do

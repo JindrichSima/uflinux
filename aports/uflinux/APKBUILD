@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=75
+pkgrel=78
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -11,13 +11,13 @@ subpackages="uflinux-release:release uflinux-defaults:defaults uflinux-desktop-m
 	uflinux-live:live uflinux-live-openrc:live_openrc
 	uflinux-bootsplash-openrc:bootsplash_openrc uflinux-initramfs:initramfs
 	uflinux-device:device uflinux-zram:zram uflinux-setup-common:setup_common"
-install="uflinux-release.post-upgrade uflinux-defaults.pre-upgrade uflinux-defaults.post-upgrade"
-triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/applications"
+install="uflinux-release.post-upgrade uflinux-defaults.pre-upgrade uflinux-defaults.post-upgrade uflinux-desktop-meta.pre-deinstall"
+triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/applications:/usr/share/uflinux/launcher-names"
 # Configuration and installer checks are run by scripts/check.py and verify.
 options="!check"
 makedepends="rsvg-convert python3"
 builddir="$srcdir"
-source="uflinux-templates.py uflinux-amberol Road.webp ColdWarm.webp Carefree.opus DreamCulture.opus BellevueCanyon.mp4
+source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names.json Road.webp ColdWarm.webp Carefree.opus DreamCulture.opus BellevueCanyon.mp4
 	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
 	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync
@@ -56,10 +56,6 @@ package() {
 		"$pkgdir/usr/share/licenses/uflinux-defaults/"
 	touch "$pkgdir/etc/skel/.uflinux-desktop-seed" "$pkgdir/etc/skel/.uflinux-seed" "$pkgdir/etc/skel/.uflinux-amberol-first"
 	install -Dm755 "$srcdir/uflinux-amberol" "$pkgdir/usr/libexec/uflinux-amberol"
-	# XDG_DATA_DIRS places this directory before Alpine's applications.
-	install -d "$pkgdir/usr/share/uflinux/desktop-session/applications"
-	printf '%s\n' '[Desktop Entry]' Type=Application Name=htop Exec=htop Terminal=true NoDisplay=true Hidden=true \
-		> "$pkgdir/usr/share/uflinux/desktop-session/applications/htop.desktop"
 	install -Dm755 "$srcdir/uflinux-boot-menu" "$pkgdir/usr/libexec/uflinux-boot-menu"
 	install -d "$pkgdir/usr/share/uflinux/grub-theme"
 	install -m644 "$srcdir"/Ubuntu.pf2 "$srcdir"/theme.txt "$srcdir"/splash.png "$srcdir"/NOTICE "$pkgdir/usr/share/uflinux/grub-theme/"
@@ -197,7 +193,7 @@ defaults() {
 	fi
 	replaces="plymouth greetd greetd-agreety-config connman connman-openrc iwd busybox-openrc"
 	replaces_priority=100
-	amove etc/skel usr/share/uflinux/samples usr/share/uflinux/desktop-session/applications usr/libexec/uflinux-amberol
+	amove etc/skel usr/share/uflinux/samples usr/libexec/uflinux-amberol
 	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/libexec/uflinux-theme-sync usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
 	# Split functions run in $subpackages order and amove claims whole
 	# directories, so etc/conf.d is named per-file: amoving the directory
@@ -223,8 +219,8 @@ initramfs() {
 desktop() {
 	pkgdesc="UFlinux minimal desktop dependencies"
 	depends="uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
-		uflinux-zram=$pkgver-r$pkgrel
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r6 libnotify uflinux-desktop>=0.1.0-r56 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		uflinux-zram=$pkgver-r$pkgrel python3
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r6 libnotify uflinux-desktop>=0.1.0-r60 uflinux-settings uflinux-screencapture gpu-screen-recorder
 		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
 		transmission-gtk celluloid gnome-disk-utility file-roller
 		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
@@ -249,7 +245,7 @@ desktop() {
 	esac
 	depends="$depends $vaapi_drivers"
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
-	depends="$depends uflinux-files>=0.1.0-r33 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r21
+	depends="$depends uflinux-files>=0.1.0-r38 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r21
 		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -269,12 +265,15 @@ desktop() {
 	# packages (hplip, gutenprint) are deliberately not shipped; they install on
 	# demand, and "everywhere" IPP Everywhere covers most network printers.
 	depends="$depends cups cups-client cups-filters avahi avahi-libs sane-backends sane-utils sane-airscan sane-udev simple-scan"
-	install -d "$subpkgdir"
+	install -Dm755 "$srcdir/uflinux-launchers.py" "$subpkgdir/usr/libexec/uflinux-launchers.py"
+	install -Dm644 "$srcdir/launcher-names.json" "$subpkgdir/usr/share/uflinux/launcher-names/launcher-names.json"
 }
 
 live() {
 	pkgdesc="Ephemeral UFlinux live session setup; never install on disk"
-	depends="uflinux-desktop-meta=$pkgver-r$pkgrel uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install cage dbus-x11"
+	depends="uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
+		greetd greetd-openrc uflinux-regreet=0.2.0-r3 elogind elogind-openrc dbus dbus-openrc connman connman-openrc iwd iwd-openrc
+		mesa-dri-gallium font-noto font-noto-cjk uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r75 cage uflinux-setup-cage>=0.3.1-r0 dbus-x11"
 	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console usr/libexec/uflinux-live-session
 }
 
@@ -327,6 +326,8 @@ setup_common() {
 sha512sums="
 4e555016f48e5cc3269403c4ef7176e493c8aa03e19f1f856ca5363ceaabd97e9d410dec56a80b56c821f797611c6f6d6aa92a48728f2eded2fa85b016df7ecd  uflinux-templates.py
 20d33506741954a53082bc4ab547d6f15a44657b9d5d6aaf99ea23e70d5a2bfcfe17a2b4e6dbb41080c76f55a76dfccc0457dcff08f2524bcb24cb0a9db30cb1  uflinux-amberol
+230d95cccf318bb8c0b2b9b5cb19464a3ecfaf9b069d5af343f2b8de91ab764bc673162bbde01ff835b2147e1db1ef6d4b772c4b5c87c15f940fe48c937da7e4  uflinux-launchers.py
+f6374bbf2a24b9b1f2d5e446eab88471103588f4c945dc9d25073652ef7b560ded122e98026a07f95d3afbce6828e61e477a05121ee9616698ab5af53fb05c9c  launcher-names.json
 5d5d9505ee0e745a88cebf32055aa9f17002501a96f7c70b05913723a900151060e208457a4eac8f5c121959c9437b0197f05494e382642b71e8e9865282d102  Road.webp
 47c49783e4aa8e0b767c7bd6b056631ba3aaa30371a98cf078765cca964578afba80c9c746f3404e7e6ab7ea28623dea137ae859028b42f55a0efb4b81ed012a  ColdWarm.webp
 d194522eb245c1683757d14558f9e16b9428b65611814014cbaedb129c1bede61e690814815ca378a99dd8621c86777efcf51afb70fac478176c388bbb39eb00  Carefree.opus
@@ -362,7 +363,7 @@ b5af280d82e376cfd2ac743f89ace033c68f1c8e18c2769faf85c0ba313e0504577947b42be7e633
 01eba81eb3f11eb87fda6069c6005b1124b00449cd6e4008bf8e44bb493ee1de83bca84e86759879b78a822e4a7a5ddab208c24db926297d2ea64abdc4e56947  uflinux-splash.initd
 7059ae90b1368d64aecd3fe9692f8a0f43328da44806d2572e67a1845ecb9d6ab6dbd02cab526393263115a7c61deaf72b749ff20a8e404abc1a48476d50fd03  uflinux-splash-stop.initd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
-73f761c845766faf12f924935a15fae74580c9f25f25297d8b271065fa6281c676609f01180cc964f08cf09a8244f7639da5ed5cc0cbfe2f545e33355241560a  uflinux-session
+5e3b4121676be5a5022aaa4a33329d7753e36eb19ca837ec9cd3376f6cf90f58224eba289cd397d36fba910be4269ae69739b5e2d279bea0c096804b0d1d4900  uflinux-session
 d9f7ad16159e21ed59756f5ec801defbceb47c5912cda6119cc87fc8ec005afdbe105956fd75e5dbed4371e13f1e62481fafd1e82ae90f3354705b04acb5a9bd  uflinux-compositor
 8aa543ab3aa7627ee538935137fcdef8bd7d4aff809df567c0e14b4fccd7353665f027712c4ba66574c978e576da0f81639b469bd9efb870013cd00aac138038  uflinux-prompt.sh
 d7be38742d0e5479cf2618f6b5d45b07e96d103c1b55c917209715193d1623ae8164b267ddea372a29d0c502992ce7ed558cd3ae355fe5a8145cf40984cea603  uflinux-autostart
@@ -372,10 +373,10 @@ b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e
 187da2f6d89a877a90fcb5e67082d25645b976464553a1baaef2467148d2260f5556b97a17f6d56978e72e40f8499063b2c0bc806d9684807c3f552112dbc426  uflinux-bluetooth-hotplug
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
 e9966eda42308b496bd4fe533284ea91c22a975addf602ce4071e19dba9be0def37357360f75e9453ea72a192507988a804583f18aca4749811e3cb6913f1f0a  uflinux-theme-sync
-f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
+52a0a1b275a9a831ad7b7ad4f756f78fbc6a8348171fed777731921d4822ea84bdd229210f19a489a033aa43ae55bc3277b07aea53d9360db1fc9f3f781d5953  uflinux-printing-sync
 8a8137b92aca40f6309ac9cb5cb4c352846a7e0bcb142c22a5dcfab78dc3a5cc8f56e2ebcf5e0c7ab2b8e478f8d6fc350aa6200b74ee2d310f1a02801a5a8516  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
-49bb90460b050cfdbeb1fbb67a5af3108afdf3956f310fb168d893d8a221bcd0a31d4d3804dff22d39b7ea961ba87cb8a7ecb94cf9baf2b7533067f5d7af6894  uflinux-live-session
+664396fa002d748de27ddbcf3a31ec106bacaebb451f5d2ead169b5f6bbb0a8de5bd1d3863518246e5cb1219857d153bcc45b8a21b93a04179ad6d8d2833be0a  uflinux-live-session
 16d55b2afbaf670d6716a8706eac330a66628100e3cfaf798be2a6731e76b99d9a18e22a7af0050d5226c5550a2b1b72bd9cb3c14f7ac4f847b8150747b9b875  uflinux_setup.py
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
 4083532641830396a5df5564e7835fe8cf36ce4e6fca17dd9aa9054dcaccb2f1170f91d4c9a07c3bb36123cf1170283b4d0b8ca17e081139d5ac2b7608771ce6  uflinux-zram.initd

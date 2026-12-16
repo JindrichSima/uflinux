@@ -41,6 +41,8 @@ const TEST_PAGE: &str = "/usr/share/cups/data/default-testpage.pdf";
 const SKEL: &str = "/etc/skel";
 const DESKTOP_ID: &str = "org.gnome.SimpleScan.desktop";
 const SYSTEM_DESKTOP: &str = "/usr/share/applications/org.gnome.SimpleScan.desktop";
+const SESSION_DESKTOP: &str =
+    "/usr/share/uflinux/desktop-session/applications/org.gnome.SimpleScan.desktop";
 const CUPS_SERVICE: &str = "cupsd";
 const AVAHI_SERVICE: &str = "avahi-daemon";
 /// OpenRC drops one empty file per running service here. The daemon reads the
@@ -311,7 +313,12 @@ fn disable() -> Result<()> {
 /// into /etc/skel for accounts created later. A full copy of the entry is
 /// written rather than a stub, because the entry that wins is used verbatim.
 fn sync_document_scanner(enabled: bool) {
-    let template = Path::new(SYSTEM_DESKTOP);
+    let template = Path::new(SESSION_DESKTOP);
+    let template = if template.is_file() {
+        template
+    } else {
+        Path::new(SYSTEM_DESKTOP)
+    };
     sync_desktop(Path::new(SKEL), template, enabled, None);
     for account in accounts() {
         if account.home.as_os_str().is_empty() || account.home == Path::new("/") {
@@ -336,11 +343,21 @@ fn sync_desktop(home: &Path, template: &Path, enabled: bool, owner: Option<(u32,
     let Ok(body) = fs::read(template) else {
         return;
     };
-    let mut text = String::from_utf8_lossy(&body).into_owned();
-    if !text.ends_with('\n') {
-        text.push('\n');
+    let mut text = String::new();
+    let mut desktop = false;
+    for line in String::from_utf8_lossy(&body).lines() {
+        if line.starts_with('[') {
+            desktop = line == "[Desktop Entry]";
+            if desktop {
+                text.push_str("[Desktop Entry]\nNoDisplay=true\n");
+                continue;
+            }
+        }
+        if !desktop || !line.starts_with("NoDisplay=") {
+            text.push_str(line);
+            text.push('\n');
+        }
     }
-    text.push_str("NoDisplay=true\n");
     if fs::create_dir_all(&directory).is_err() {
         return;
     }

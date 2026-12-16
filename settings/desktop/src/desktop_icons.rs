@@ -86,6 +86,8 @@ struct Item {
     #[serde(default)]
     icon: String,
     #[serde(default)]
+    link: bool,
+    #[serde(default)]
     kind: Kind,
     tooltip: Option<String>,
     at: Option<Slot>,
@@ -511,7 +513,18 @@ impl DesktopIcons {
             };
             image.set_from_gicon(&icon);
         }
-        widget.append(&image);
+        if item.link {
+            let overlay = gtk::Overlay::new();
+            overlay.set_child(Some(&image));
+            let emblem = gtk::Image::from_icon_name("emblem-symbolic-link");
+            emblem.set_halign(gtk::Align::Start);
+            emblem.set_valign(gtk::Align::End);
+            emblem.set_pixel_size(16);
+            overlay.add_overlay(&emblem);
+            widget.append(&overlay);
+        } else {
+            widget.append(&image);
+        }
         let label = gtk::Label::new(Some(name));
         label.set_wrap(true);
         label.set_lines(2);
@@ -600,7 +613,7 @@ impl DesktopIcons {
             });
             widget.add_controller(drag);
         }
-        if let Some((desktop, size)) = thumbnail.filter(|_| item.kind == Kind::File) {
+        if let Some((desktop, size)) = thumbnail.filter(|_| item.kind == Kind::File && !item.link) {
             let path = Path::new(desktop).join(&item.id);
             if path.is_absolute() {
                 self.thumbnails.borrow_mut().push_back(Thumbnail {

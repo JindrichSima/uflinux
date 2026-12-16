@@ -7,16 +7,76 @@ pub(super) fn power(state: &Installer) {
     let tr = |key| translate(key, state.wizard.language);
     s.power.set_sensitive(!state.runs);
     s.power.set_tooltip_text(Some(&tr(mark("Power"))));
-    let menu = gtk::Box::new(gtk::Orientation::Vertical, 4);
-    for (title, verb) in [(mark("Restart"), "reboot"), (SHUTDOWN, "poweroff")] {
-        let button = action(&menu, &tr(title), move || {
-            let _ = std::process::Command::new("loginctl").arg(verb).spawn();
-        });
-        button.add_css_class("flat");
-        button.set_halign(gtk::Align::Fill);
-    }
+    let menu = power_actions(state, false);
     s.power
         .set_popover(Some(&gtk::Popover::builder().child(&menu).build()));
+}
+
+pub(super) fn power_actions(state: &Installer, complete: bool) -> gtk::Box {
+    let language = state.wizard.language;
+    let group = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    group.set_halign(if complete {
+        gtk::Align::Center
+    } else {
+        gtk::Align::Fill
+    });
+    for (title, icon, verb) in [
+        (
+            if complete {
+                install_msg("Restart now")
+            } else {
+                mark("Restart")
+            },
+            "system-reboot-symbolic",
+            "reboot",
+        ),
+        (mark("Power Off"), "system-shutdown-symbolic", "poweroff"),
+    ] {
+        let text = translate(title, language);
+        let window = state.window.downgrade();
+        let button = gtk::Button::builder()
+            .child(
+                &adw::ButtonContent::builder()
+                    .icon_name(icon)
+                    .label(&text)
+                    .build(),
+            )
+            .build();
+        button.update_property(&[gtk::accessible::Property::Label(&text)]);
+        button.add_css_class(if complete { "suggested-action" } else { "flat" });
+        if complete {
+            button.add_css_class("pill");
+        }
+        button.connect_clicked(move |button| {
+            button.set_sensitive(false);
+            let window = window.clone();
+            let weak = button.downgrade();
+            glib::MainContext::default().spawn_local(async move {
+                let result = gtk::gio::Subprocess::newv(
+                    &["loginctl".as_ref(), verb.as_ref()],
+                    gtk::gio::SubprocessFlags::NONE,
+                );
+                let result = match result {
+                    Ok(process) => process.wait_check_future().await,
+                    Err(e) => Err(e),
+                };
+                if let Some(button) = weak.upgrade() {
+                    button.set_sensitive(true);
+                }
+                if let (Err(e), Some(window)) = (result, window.upgrade()) {
+                    let dialog = adw::AlertDialog::builder()
+                        .heading(translate(title, language))
+                        .body(e.message())
+                        .body_use_markup(false)
+                        .build();
+                    dialog.add_response("ok", &translate(CONTINUE, language));
+                    dialog.present(Some(&window));
+                }
+            });
+        });
+        group.append(&button);
+    }
+    group
 }
 
 pub(super) fn network(ui: &Ui, page: &gtk::Box) {
@@ -138,45 +198,6 @@ pub(super) fn network(ui: &Ui, page: &gtk::Box) {
     }
     drop(state);
     software::notice(ui, page);
-}
-
-pub(super) fn keyboard(ui: &Ui) -> bool {
-    let Some(path) = std::env::var_os("UFLINUX_SETUP_LAYOUT") else {
-        return false;
-    };
-    let state = ui.borrow();
-    let w = &state.wizard;
-    let editing = if state.live.is_some() {
-        w.step <= 1
-    } else {
-        w.mode == Mode::FirstBoot && w.step == 1 && state.setup.keyboard
-    };
-    if !editing
-        || !w.preferences().validate()
-        || (std::env::var("XKB_DEFAULT_LAYOUT").unwrap_or_else(|_| "us".into()) == w.keyboard
-            && std::env::var("XKB_DEFAULT_VARIANT").unwrap_or_default() == w.keyboard_variant)
-    {
-        return false;
-    }
-    if let Some(dir) = &state.live
-        && let Err(e) = live::checkpoint(w, dir)
-    {
-        state.error.set_text(&e);
-        return true;
-    }
-    let data = format!(
-        "{}\n{}\n{}\n{}\n",
-        w.keyboard, w.keyboard_variant, w.language.locale, w.region
-    );
-    match std::fs::write(path, data) {
-        Ok(()) => {
-            let window = state.window.clone();
-            drop(state);
-            window.destroy();
-        }
-        Err(e) => state.error.set_text(&e.to_string()),
-    }
-    true
 }
 
 // The network page is a graphical live-session detour. Keep disk step 3

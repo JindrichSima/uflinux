@@ -2025,6 +2025,37 @@ mod tests {
     }
 
     #[test]
+    fn czech_storage_and_disk_warning_fit_terminal_layouts() {
+        let language = Language::from_code("cs");
+        if language.catalog("uflinux-installer").is_none() {
+            return;
+        }
+        let mut app = app();
+        app.wizard.language = language;
+        for width in [64, 80] {
+            let mut terminal = Terminal::new(TestBackend::new(width, 24)).unwrap();
+            for (step, text) in [
+                (3, "Smazat disk a instalovat"),
+                (6, "Všechna data na vybraném disku budou smazána."),
+            ] {
+                app.wizard.step = step;
+                terminal.draw(|frame| app.draw(frame)).unwrap();
+                let screen: String = terminal
+                    .backend()
+                    .buffer()
+                    .content
+                    .iter()
+                    .map(|cell| cell.symbol())
+                    .collect();
+                assert!(screen.contains(text), "{text:?} missing at width {width}");
+                if step == 6 {
+                    assert!(screen.contains("Kontrola voleb"));
+                }
+            }
+        }
+    }
+
+    #[test]
     fn cards_adapt_and_keep_the_focused_drive_visible() {
         let mut app = app();
         app.wizard.step = 3;

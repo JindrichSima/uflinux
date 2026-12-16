@@ -394,7 +394,7 @@ impl App {
                         } else {
                             let weak = Rc::downgrade(&app);
                             glib::MainContext::default().spawn_local(async move {
-                                if let (Some(app), Ok(raw)) = (weak.upgrade(), bus::session("GetState", None).await) {
+                                if let (Some(app), Ok(raw)) = (weak.upgrade(), bus::session("GetCachedState", None).await) {
                                     app.update(&raw);
                                 }
                             });
@@ -407,7 +407,7 @@ impl App {
                 // signal arrived, so retry briefly before showing the banner.
                 let mut loaded=None;
                 for attempt in 0..5u64{
-                    match bus::session("GetState",None).await{
+                    match bus::session("GetCachedState",None).await{
                         Ok(raw)=>{loaded=Some(raw);break;}
                         Err(_)=>{let _=glib::timeout_future(std::time::Duration::from_millis(200*(attempt+1))).await;}
                     }
@@ -429,7 +429,9 @@ impl App {
         let previous = self.state.replace(state.clone());
         #[cfg(uflinux_adwaita)]
         crate::search::refresh_availability(self, &previous.displays, &state.displays);
-        widgets::apply_color_scheme(&state.appearance.color_scheme);
+        if !self.loaded.get() || previous.appearance.color_scheme != state.appearance.color_scheme {
+            widgets::apply_color_scheme(&state.appearance.color_scheme);
+        }
         if self.desktop_mode && previous.appearance != state.appearance {
             if let Some(request) = self.background_request.borrow().as_ref() {
                 request();
@@ -438,7 +440,9 @@ impl App {
         #[cfg(uflinux_adwaita)]
         if let Some(item) = self.bluetooth_item.upgrade() {
             use adw::prelude::SidebarItemExt;
-            item.set_visible(state.bluetooth.available);
+            if !self.loaded.get() || previous.bluetooth.available != state.bluetooth.available {
+                item.set_visible(state.bluetooth.available);
+            }
         }
         let first = !self.loaded.replace(true);
         if first {
@@ -511,8 +515,11 @@ impl App {
         callback(&self.state.borrow());
         let target = widget.as_ref().downgrade();
         let callback: Binding = Box::new(move |s| {
-            if target.upgrade().is_none() {
-                return false;
+            let Some(widget) = target.upgrade() else { return false };
+            if matches!(surface, Surface::Quick)
+                && widget.root().and_downcast::<gtk::Window>().is_some_and(|w| !w.is_visible())
+            {
+                return true;
             }
             callback(s);
             true
@@ -756,7 +763,7 @@ impl App {
         pages::build(self, page, &content);
         #[cfg(uflinux_adwaita)]
         crate::search::reveal(self);
-        if matches!(page, "about" | "network" | "power" | "displays" | "performance" | "printing" | "nvidia") {
+        if matches!(page, "about" | "network" | "power" | "displays" | "performance" | "printing" | "nvidia" | "screen-capture" | "remote-desktop" | "datetime") {
             self.execute(Action::RefreshPage { page: page.into() }, None);
         }
     }

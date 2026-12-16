@@ -25,7 +25,7 @@ fn state() -> settings_core::Result<String> {
             Some(settings_core::SESSION_NAME),
             settings_core::SESSION_PATH,
             settings_core::SESSION_NAME,
-            "GetState",
+            "GetCachedState",
             Option::<&glib::Variant>::None,
             // D-Bus wraps even a single return value in a tuple (s).
             None,

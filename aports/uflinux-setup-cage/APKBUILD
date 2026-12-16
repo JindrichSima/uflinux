@@ -1,0 +1,37 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=uflinux-setup-cage
+pkgver=0.3.1
+pkgrel=0
+pkgdesc="Private Cage compositor with live keyboard switching for UFlinux setup"
+url="https://github.com/cage-kiosk/cage"
+arch="x86_64 aarch64 riscv64 ppc64le"
+license="MIT"
+makedepends="meson wlroots0.20-dev wayland-protocols"
+checkdepends="python3 xkeyboard-config"
+source="uflinux-setup-cage-0.3.1.tar.gz::https://codeload.github.com/cage-kiosk/cage/tar.gz/refs/tags/v0.3.1
+	keymap.patch
+	check-keymap.py
+"
+builddir="$srcdir/cage-$pkgver"
+
+build() {
+	abuild-meson -Dman-pages=disabled -Db_lto=true build
+	meson compile -C build
+}
+
+check() {
+	mkdir -m 700 -p "$builddir/runtime"
+	XDG_RUNTIME_DIR="$builddir/runtime" WLR_BACKENDS=headless WLR_RENDERER=pixman \
+		WLR_LIBINPUT_NO_DEVICES=1 timeout 20 build/cage -s -mlast -d -- python3 "$srcdir/check-keymap.py"
+}
+
+package() {
+	install -Dm755 build/cage "$pkgdir/usr/libexec/uflinux-setup/cage"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+
+sha512sums="
+b220767df979e4315233643d8285c9a26925684f95ef1d0c3ad87e05042598c33e630ba960a5569e3ee971a2e86ff0f44ac7361f03dcc5dee78995faa8fa1189  uflinux-setup-cage-0.3.1.tar.gz
+6215cfa0138346dd710b3d14cf39a44cf29b0856e0b21ed490de9235f9e75e8ae47dc28770563e1c37daad5c26cc8b8fa18db26c07b4529afc096f364e45b398  keymap.patch
+ab14a675736292bd9de1672c7fa279a903a76cb4c3f58a7f6fe3530407b241c5fec65fb975aaaff7c627b210968ac5973f58cc82605a17772913b0479a6c621d  check-keymap.py
+"

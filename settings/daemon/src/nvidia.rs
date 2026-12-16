@@ -81,13 +81,31 @@ const PUBLISHED: bool = cfg!(target_arch = "x86_64");
 /// Builds the panel state. The privileged round trip only happens on a machine
 /// that actually has an NVIDIA card, so an Intel-only laptop never pays for it.
 pub async fn query(system: &gio::DBusConnection) -> Nvidia {
+    let Ok(state) = gio::spawn_blocking(local_state).await else {
+        return Nvidia::default();
+    };
+    if state.gpus.is_empty() {
+        return state;
+    }
+    match observe(system).await {
+        Ok(observed) => apply(state, observed),
+        Err(error) => Nvidia {
+            error: Some(error),
+            ..state
+        },
+    }
+}
+
+fn local_state() -> Nvidia {
     let gpus = settings_core::nvidia::scan_pci(Path::new(SYSFS));
     if gpus.is_empty() {
         // No card means nothing to install a driver for: report the default
         // "not installed, nothing detected" state without touching the bus.
         return Nvidia::default();
     }
-    let version = installed_version(&read(APK_DB), PACKAGE);
+    let version = std::fs::File::open(APK_DB)
+        .ok()
+        .and_then(|file| version_from(std::io::BufReader::new(file), PACKAGE));
     let open_compatible = all_compatible(&gpus);
     let mut state = Nvidia {
         available: PUBLISHED,
@@ -100,13 +118,7 @@ pub async fn query(system: &gio::DBusConnection) -> Nvidia {
         ..Default::default()
     };
     state.reboot_required = reboot_required(&state);
-    match observe(system).await {
-        Ok(observed) => apply(state, observed),
-        Err(error) => Nvidia {
-            error: Some(error),
-            ..state
-        },
-    }
+    state
 }
 
 /// Merges what the helper saw into the flags the daemon gathered itself, then
@@ -197,26 +209,34 @@ fn read(path: &str) -> String {
 /// matching stanza with no version, all read as "not installed" rather than as
 /// an error: the worst case is that the page offers an install that apk then
 /// reports as already satisfied.
+#[cfg(test)]
 fn installed_version(database: &str, package: &str) -> Option<String> {
-    database
-        .split("\n\n")
-        .find_map(|stanza| {
-            let mut name: Option<&str> = None;
-            let mut version: Option<&str> = None;
-            for line in stanza.lines() {
-                if let Some(value) = line.strip_prefix("P:") {
-                    name = Some(value.trim());
-                } else if let Some(value) = line.strip_prefix("V:") {
-                    version = Some(value.trim());
-                }
+    version_from(database.as_bytes(), package)
+}
+
+fn version_from(mut reader: impl std::io::BufRead, package: &str) -> Option<String> {
+    let mut line = String::new();
+    let mut matched = false;
+    let mut version = String::new();
+    loop {
+        line.clear();
+        let end = reader.read_line(&mut line).ok()? == 0;
+        if end || line.trim().is_empty() {
+            if matched && !version.is_empty() {
+                return Some(driver_version(&version)).filter(|value| !value.is_empty());
             }
-            (name == Some(package))
-                .then_some(version)
-                .flatten()
-                .filter(|value| !value.is_empty())
-                .map(driver_version)
-        })
-        .filter(|version| !version.is_empty())
+            if end {
+                return None;
+            }
+            matched = false;
+            version.clear();
+        } else if let Some(value) = line.strip_prefix("P:") {
+            matched = value.trim() == package;
+        } else if let Some(value) = line.strip_prefix("V:") {
+            version.clear();
+            version.push_str(value.trim());
+        }
+    }
 }
 
 /// Turns an apk version such as `580.105.08-r0` into the driver version the

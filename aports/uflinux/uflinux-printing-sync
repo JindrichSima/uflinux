@@ -14,7 +14,8 @@
 set -eu
 
 id=org.gnome.SimpleScan.desktop
-system=/usr/share/applications/$id
+system=/usr/share/uflinux/desktop-session/applications/$id
+[ -f "$system" ] || system=/usr/share/applications/$id
 [ -f "$system" ] || exit 0
 home=${HOME:-}
 [ -n "$home" ] || exit 0
@@ -38,8 +39,11 @@ fi
 
 wanted=$(mktemp "${TMPDIR:-/tmp}/uflinux-printing-sync.XXXXXX") || exit 0
 trap 'rm -f "$wanted"' EXIT
-cp "$system" "$wanted"
-printf 'NoDisplay=true\n' >>"$wanted"
+awk '
+	/^\[/ { desktop = ($0 == "[Desktop Entry]"); print; if (desktop) print "NoDisplay=true"; next }
+	desktop && /^NoDisplay=/ { next }
+	{ print }
+' "$system" >"$wanted"
 if [ -f "$override" ] && cmp -s "$wanted" "$override"; then
 	exit 0
 fi

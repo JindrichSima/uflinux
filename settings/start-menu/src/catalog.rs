@@ -77,16 +77,9 @@ pub fn load() -> Catalog {
         gio_unix::DesktopAppInfo::new("org.uflinux.Settings.desktop").map(|a| a.upcast());
     let browser = gio::AppInfo::default_for_type("x-scheme-handler/http", false);
     for info in [files, terminal, settings, browser].into_iter().flatten() {
-        if let Some(mut item) = entry(&info) {
+        if let Some(item) = entry(&info) {
             if favorites.iter().any(|a: &Entry| a.id == item.id) {
                 continue;
-            }
-            // Familiar fixed role names; application metadata remains searchable.
-            if item.id == TERMINAL {
-                item.name = crate::widgets::tr("Terminal").to_string();
-            }
-            if item.id == "org.uflinux.Files.desktop" {
-                item.name = crate::widgets::tr("Files").to_string();
             }
             favorites.push(item);
         }

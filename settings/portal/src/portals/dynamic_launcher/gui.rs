@@ -59,7 +59,7 @@ impl DynamicLauncherUi {
         let dialog = crate::gui::dialog::CustomDialog::new(&title, self.modal);
 
         let cancel_button = Button::with_label(&crate::tr("Cancel"));
-        let ok_button = Button::with_label(&crate::tr("Create"));
+        let ok_button = Button::with_mnemonic(&crate::tr("Create"));
         ok_button.add_css_class("suggested-action");
 
         dialog.action_area.append(&cancel_button);

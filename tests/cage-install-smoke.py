@@ -105,7 +105,7 @@ def probe(page):
     if page == "complete":
         if any(name.startswith("Installation failed") for _, name, *_ in items):
             raise RuntimeError("Graphical installation failed")
-        return any(role == "button" and name == "Restart now" for role, name, *_ in items)
+        return {"Restart now", "Power Off"} <= {name for role, name, *_ in items if role == "button"}
     # The page title is the first label, ahead of the sidebar's repeated titles.
     heading = next((name for role, name, *_ in items if role == "label"), None)
     return heading == page and click("Next", "Continue offline")

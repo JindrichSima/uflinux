@@ -19,11 +19,11 @@ class LiveSessionTests(unittest.TestCase):
         (self.root / "live").touch()
         self.script = (SOURCE / "uflinux-live-session").read_text()
         for original, replacement in (
-            ("/run/uflinux-live", "live"), ("/usr/bin/uflinux-session", "desktop"),
+            ("/run/uflinux-live", "live"), ("/usr/libexec/uflinux-setup/cage", "cage"), ("/usr/bin/uflinux-session", "desktop"),
             ("/dev/dri/renderD128", "live"), ("/sys/class/drm", "drm"),
         ):
             self.script = self.script.replace(original, str(self.root / replacement))
-        self.fake("desktop", '''test -z "${UFLINUX_SETUP_LAYOUT:-}${UFLINUX_LIVE_SESSION:-}${WLR_RENDERER:-}${GSK_RENDERER:-}"
+        self.fake("desktop", '''test -z "${UFLINUX_SETUP_KEYMAP_FD:-}${UFLINUX_LIVE_SESSION:-}${WLR_RENDERER:-}${GSK_RENDERER:-}"
 test ! -e "$XDG_RUNTIME_DIR/bus"
 echo desktop''')
         self.fake("dbus-run-session", '''test "$1" = --
@@ -62,13 +62,24 @@ echo "${WLR_RENDERER:-auto} ${GSK_RENDERER:-default} ${XKB_DEFAULT_LAYOUT:-us}:$
         self.assertEqual(self.launch('touch "$UFLINUX_LIVE_SESSION/desktop"'),
                          ["auto default us:", "desktop"])
 
-    def test_layout_restarts_only_cage(self):
+    def test_setup_has_no_keyboard_restart_file(self):
         self.assertEqual(self.launch('''
-if [ -z "${XKB_DEFAULT_LAYOUT:-}" ]; then
-    printf 'cz\\nqwerty\\n' > "$UFLINUX_SETUP_LAYOUT"
-else
-    touch "$UFLINUX_LIVE_SESSION/desktop"
-fi'''), ["auto default us:", "auto default cz:qwerty", "desktop"])
+test -z "${UFLINUX_SETUP_LAYOUT:-}"
+touch "$UFLINUX_LIVE_SESSION/painted"
+test ! -e "$UFLINUX_LIVE_SESSION/resume"
+touch "$UFLINUX_LIVE_SESSION/desktop"'''), ["auto default us:", "desktop"])
+
+    def test_first_boot_only_runs_private_cage_while_pending(self):
+        launcher = SOURCE.parents[1] / "settings/oobe/data/uflinux-oobe-session"
+        pending = self.root / "pending"
+        script = launcher.read_text().replace("/var/lib/uflinux/oobe/pending", str(pending))
+        script = script.replace("/usr/libexec/uflinux-setup/cage", str(self.root / "cage"))
+        self.fake("cage", '''test -z "${UFLINUX_SETUP_LAYOUT:-}"
+test "$*" = "-s -mlast -d -- /usr/bin/uflinux-oobe"
+echo setup''')
+        self.assertEqual(subprocess.check_output(["sh", "-c", script]), b"")
+        pending.touch()
+        self.assertEqual(subprocess.check_output(["sh", "-c", script]), b"setup\n")
 
     def test_renderer_retry_is_bounded_and_does_not_leak_into_pila(self):
         self.assertEqual(self.launch("exit 1"),

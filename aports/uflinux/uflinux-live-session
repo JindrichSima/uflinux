@@ -6,7 +6,7 @@ set -eu
 : "${XDG_RUNTIME_DIR:?A PAM/elogind login session is required}"
 state=$(mktemp -d "$XDG_RUNTIME_DIR/uflinux-live.XXXXXX")
 cleanup() {
-	rm -f "$state/desktop" "$state/layout" "$state/resume" "$state/painted"
+	rm -f "$state/desktop" "$state/painted"
 	rmdir "$state"
 }
 trap cleanup EXIT
@@ -25,7 +25,7 @@ if [ -z "${WLR_RENDERER:-}${GSK_RENDERER:-}" ]; then
 fi
 
 run_installer() (
-	export UFLINUX_LIVE_SESSION="$state" UFLINUX_SETUP_LAYOUT="$state/layout"
+	export UFLINUX_LIVE_SESSION="$state"
 	export WLR_LIBINPUT_NO_DEVICES=1 LIBSEAT_BACKEND=logind XDG_SESSION_TYPE=wayland
 	export XCURSOR_THEME="${XCURSOR_THEME:-simp1e-cursors-adw-dark}"
 	if [ -d /sys/module/nvidia ] && [ -d /usr/lib/uflinux-nvidia ]; then
@@ -34,23 +34,14 @@ run_installer() (
 	if [ "$renderer" = software ]; then
 		export WLR_RENDERER=pixman GSK_RENDERER=cairo
 	fi
-	export XKB_DEFAULT_LAYOUT XKB_DEFAULT_VARIANT
-	exec dbus-run-session -- cage -s -mlast -d -- /usr/bin/uflinux-installer --live-session
+	exec dbus-run-session -- /usr/libexec/uflinux-setup/cage -s -mlast -d -- /usr/bin/uflinux-installer --live-session
 )
 
 while :; do
-	rm -f "$state/painted" "$state/layout"
+	rm -f "$state/painted"
 	run_installer || :
 	if [ -f "$state/desktop" ]; then
 		break
-	fi
-	# A validated layout change explicitly requests a fresh Cage keymap.
-	if [ -s "$state/layout" ]; then
-		{
-			IFS= read -r XKB_DEFAULT_LAYOUT
-			IFS= read -r XKB_DEFAULT_VARIANT
-		} < "$state/layout"
-		continue
 	fi
 	# Retry only initialization failures. Never replay a running installation.
 	if [ "$renderer" = software ] || [ -f "$state/painted" ]; then

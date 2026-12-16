@@ -205,6 +205,10 @@ impl App {
         }
         self.quick.replace(Some(window.clone()));
         window.present();
+        // Apply the newest snapshot before the first frame after a hidden interval.
+        let mut bindings = self.quick_bindings.take();
+        bindings.retain(|callback| callback(&self.state.borrow()));
+        self.quick_bindings.borrow_mut().extend(bindings);
         self.report_first_frame(&window);
         if panel == "network" && self.state.borrow().network.authentication.is_some() {
             self.show_auth();

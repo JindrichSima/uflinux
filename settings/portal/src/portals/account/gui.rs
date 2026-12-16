@@ -55,7 +55,7 @@ impl AccountUi {
         let dialog = crate::gui::dialog::CustomDialog::new(&title, true);
 
         let cancel_button = Button::with_label(&crate::tr("Deny"));
-        let ok_button = Button::with_label(&crate::tr("_Share"));
+        let ok_button = Button::with_mnemonic(&crate::tr("_Share"));
         ok_button.add_css_class("suggested-action");
 
         dialog.action_area.append(&cancel_button);

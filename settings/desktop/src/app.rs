@@ -361,7 +361,7 @@ impl App {
             if let Some(menu) = self.menu.borrow().as_ref() {
                 menu.hide();
             }
-            self.defer_close(None, None, None, false, false);
+            self.defer_close(None, None, None, false, true);
             return;
         }
         *self.activation.borrow_mut() = Instant::now();
@@ -483,12 +483,8 @@ impl App {
             });
         }
         if !keep_menu {
-            if let Some(menu) = self.menu.borrow().as_ref().map(Rc::downgrade) {
-                glib::idle_add_local_once(move || {
-                    if let Some(menu) = menu.upgrade() {
-                        menu.hide();
-                    }
-                });
+            if let Some(menu) = self.menu.borrow().as_ref() {
+                menu.defer_hide();
             }
         }
     }

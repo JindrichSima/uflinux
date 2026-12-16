@@ -61,7 +61,7 @@ marker = entry.parent.parent / 'launched-terminal'
 assert entry.parent.parent == Path(os.environ['XDG_RUNTIME_DIR']) / 'data'
 assert not any(p.exists() for p in (terminal, foot, marker))
 try:
-    terminal.write_text('[Desktop Entry]\nType=Application\nName=Fixture Ptyxis\n'
+    terminal.write_text('[Desktop Entry]\nType=Application\nName=Terminal\n'
                         'Exec=/bin/false\nActions=new-window;\n'
                         '[Desktop Action new-window]\nName=New Window\n'
                         f'Exec=/bin/touch {marker}\n')

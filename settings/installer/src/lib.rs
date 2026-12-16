@@ -1,3 +1,4 @@
+mod keymap;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
 mod oobe;
@@ -23,6 +24,7 @@ enum Update {
 }
 
 struct Installer {
+    keymap: keymap::Keymap,
     live: Option<std::path::PathBuf>,
     connection_page: Option<ConnectionPage>,
     connect: gtk::Button,
@@ -144,8 +146,8 @@ fn navigation(ui: &Ui) {
         state
             .connect
             .set_sensitive(!state.runs && !connecting && w.step != 7);
-        session::power(&state);
     }
+    session::power(&state);
     // Network is inserted before storage in the graphical live session only.
     let steps = w.steps().iter().flat_map(|&step| {
         let network = step == 3 && cage && w.mode == Mode::Standard;
@@ -645,11 +647,7 @@ fn locale_choice(ui: &Ui, page: &gtk::Box, kind: Kind, language: Language) {
                 edit(&ui, if kind == Kind::Display { 0 } else { 1 }, |w| {
                     w.select(kind, &id)
                 });
-                glib::idle_add_local_once(move || {
-                    if !session::keyboard(&ui) {
-                        render(&ui);
-                    }
-                });
+                glib::idle_add_local_once(move || keymap::sync(&ui));
             }
         },
     );
@@ -1003,9 +1001,7 @@ fn advance(ui: &Ui) {
             if state.wizard.step == 1 && !state.setup.keyboard {
                 state.setup.keyboard = true;
                 drop(state);
-                if !session::keyboard(ui) {
-                    render(ui);
-                }
+                keymap::sync(ui);
                 return;
             }
             if state.wizard.step == 3 {
@@ -1091,7 +1087,12 @@ fn advance(ui: &Ui) {
     });
 }
 
-fn build(app: &adw::Application, first: bool, live: Option<std::path::PathBuf>) {
+fn build(
+    app: &adw::Application,
+    first: bool,
+    live: Option<std::path::PathBuf>,
+    keymap: keymap::Keymap,
+) {
     let cage = live.is_some();
     let setup = oobe::Setup::default();
     let view = adw::ToolbarView::new();
@@ -1131,14 +1132,24 @@ fn build(app: &adw::Application, first: bool, live: Option<std::path::PathBuf>) 
         .title(install_msg("Install UFlinux"))
         .default_width(960)
         .default_height(680)
-        .content(&split)
         .build();
     let breakpoint = adw::Breakpoint::new(
         adw::BreakpointCondition::parse("max-width: 700px").expect("valid breakpoint"),
     );
     breakpoint.add_setter(&split, "collapsed", Some(&true.to_value()));
     breakpoint.add_setter(&split, "show-sidebar", Some(&false.to_value()));
-    window.add_breakpoint(breakpoint);
+    if cage {
+        let panel = adw::BreakpointBin::builder()
+            .width_request(320)
+            .height_request(300)
+            .child(&split)
+            .build();
+        panel.add_breakpoint(breakpoint);
+        oobe::frame(&window, &panel, 960);
+    } else if !first {
+        window.set_content(Some(&split));
+        window.add_breakpoint(breakpoint);
+    }
     let header = adw::HeaderBar::new();
     let menu = gtk::ToggleButton::builder()
         .icon_name("sidebar-show-symbolic")
@@ -1162,13 +1173,13 @@ fn build(app: &adw::Application, first: bool, live: Option<std::path::PathBuf>) 
     header.pack_start(&compact_logo);
     header.pack_start(&menu);
     let connect = gtk::Button::from_icon_name("network-wireless-symbolic");
-    if let Some(dir) = &live {
-        window.set_default_size(640, 480);
-        window.maximize();
-        header.set_show_start_title_buttons(false);
-        header.set_show_end_title_buttons(false);
+    if !first {
         setup.power.set_icon_name("system-shutdown-symbolic");
         header.pack_end(&setup.power);
+    }
+    if let Some(dir) = &live {
+        header.set_show_start_title_buttons(false);
+        header.set_show_end_title_buttons(false);
         header.pack_end(&connect);
         session::first_frame(&window, Some(dir.clone()));
     } else if first {
@@ -1207,6 +1218,7 @@ fn build(app: &adw::Application, first: bool, live: Option<std::path::PathBuf>) 
     content.append(&footer);
     let (sender, receiver) = async_channel::unbounded();
     let ui = Rc::new(RefCell::new(Installer {
+        keymap,
         live,
         connection_page: None,
         connect: connect.clone(),
@@ -1591,34 +1603,9 @@ fn build(app: &adw::Application, first: bool, live: Option<std::path::PathBuf>) 
                                 }
                             }
                             Ok(()) => {
-                                let oem = state.wizard.mode == Mode::Oem;
-                                if oem {
-                                    action(&state.page, &translate(SHUTDOWN, language), || {
-                                        let _ = std::process::Command::new("loginctl")
-                                            .arg("poweroff")
-                                            .spawn();
-                                    })
-                                    .add_css_class("suggested-action");
-                                }
-                                action(
-                                    &state.page,
-                                    &translate(install_msg("Restart now"), language),
-                                    {
-                                        let weak = Rc::downgrade(&ui);
-                                        move || {
-                                            if let Err(e) = reboot() {
-                                                if let Some(ui) = weak.upgrade() {
-                                                    ui.borrow().error.set_text(&e.to_string());
-                                                }
-                                            }
-                                        }
-                                    },
-                                )
-                                .add_css_class(if oem {
-                                    "flat"
-                                } else {
-                                    "suggested-action"
-                                });
+                                // Keep both power choices above the expandable log on small displays.
+                                let actions = session::power_actions(&state, true);
+                                state.page.insert_child_after(&actions, Some(&state.bar));
                             }
                         }
                         if cage || result.is_ok() {
@@ -1648,7 +1635,6 @@ fn build(app: &adw::Application, first: bool, live: Option<std::path::PathBuf>) 
         }
     });
     if first {
-        oobe::resume(&mut ui.borrow_mut());
         let weak = Rc::downgrade(&ui);
         glib::timeout_add_seconds_local(1, move || {
             let Some(ui) = weak.upgrade() else {
@@ -1661,23 +1647,14 @@ fn build(app: &adw::Application, first: bool, live: Option<std::path::PathBuf>) 
             }
             glib::ControlFlow::Continue
         });
-    } else if cage {
-        let mut state = ui.borrow_mut();
-        let dir = state.live.clone().unwrap();
-        live::resume(&mut state.wizard, &dir);
-        let resume = state.wizard.step == 1;
-        drop(state);
-        if resume {
-            refresh(&ui);
-        }
-    } else {
+    } else if !cage {
         if std::path::Path::new("/run/uflinux-live").exists() {
             live::desktop_preferences(&mut ui.borrow_mut().wizard);
         }
         software::probe(&ui);
         refresh(&ui);
     }
-    render(&ui);
+    keymap::sync(&ui);
     window.present();
     if !cage {
         std::thread::spawn(|| {
@@ -1706,6 +1683,7 @@ pub fn run(first: bool) -> glib::ExitCode {
     } else {
         None
     };
+    let keymap = RefCell::new(Some(keymap::Keymap::new(first || cage)));
     let app = adw::Application::builder()
         .application_id(if first {
             "org.uflinux.Setup"
@@ -1748,8 +1726,8 @@ pub fn run(first: bool) -> glib::ExitCode {
     app.connect_activate(move |app| {
         if let Some(window) = app.windows().first() {
             window.present();
-        } else {
-            build(app, first, live.clone());
+        } else if let Some(keymap) = keymap.take() {
+            build(app, first, live.clone(), keymap);
         }
     });
     if first {

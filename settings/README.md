@@ -35,8 +35,12 @@ Either Super key toggles Start; Super+I opens Settings. CLI hotkeys use
 `request` reads one typed JSON request from standard input; passwords must never
 be put in command arguments. Types and validation live in `core/src/model.rs`.
 
-Session D-Bus: `org.uflinux.Settings1`, object `/org/uflinux/Settings`, `GetState`
-and `Execute`, with a `Changed` signal. JSON payloads are constrained by the shared
+The session D-Bus service `org.uflinux.Settings1` exports `GetState`,
+`GetCachedState` and `Execute` on `/org/uflinux/Settings` and emits `Changed`.
+Both reads return the same JSON snapshot. Use `uflinux-settingsctl status --cached`
+for monitoring and narrow clients. Cached reads never initiate discovery.
+Settings requests a fresh reading for the active page through `RefreshPage`.
+The original `status` command still initiates full discovery on first use. JSON payloads are constrained by the shared
 Rust enums; unknown operations and oversized requests are rejected. System D-Bus
 uses `org.uflinux.Settings.System1`, object `/org/uflinux/Settings/System` and an
 independently authorized `Execute` method. These are version-1 project interfaces.

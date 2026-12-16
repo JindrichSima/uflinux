@@ -44,7 +44,10 @@ network access to the greeter, configures the console launchers and writes
 run only `/usr/libexec/uflinux-oobe-backend --apply`. Installing or updating the
 APK alone leaves setup inactive.
 
-On boot, greetd starts the GTK wizard through Cage. The text wizard is
+On boot, greetd starts the GTK wizard through the setup build of Cage.
+Language suggestions and manual keyboard changes update the keymap in place.
+Test the layout on the keyboard page before entering credentials. Changing
+layouts clears both account password fields. The text wizard is
 available on tty2 and the board’s serial console. The first wizard to leave
 Welcome holds an exclusive lock on the marker. Return to Welcome to switch
 consoles. A process exit releases the lock.

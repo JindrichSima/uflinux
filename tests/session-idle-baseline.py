@@ -195,7 +195,7 @@ def display_configuration():
             owner = path.stat()
         except (OSError, UnicodeError):
             continue
-        raw = subprocess.check_output(['/usr/bin/uflinux-settingsctl', 'status'], env=env,
+        raw = subprocess.check_output(['/usr/bin/uflinux-settingsctl', 'status', '--cached'], env=env,
                                       user=owner.st_uid, group=owner.st_gid, extra_groups=[],
                                       text=True, timeout=30)
         state = json.loads(raw)['displays']

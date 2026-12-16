@@ -50,7 +50,7 @@ impl UsbUi {
         let dialog = crate::gui::dialog::CustomDialog::new(&crate::tr("Allow USB Access"), true);
 
         let cancel_button = Button::with_label(&crate::tr("Cancel"));
-        let ok_button = Button::with_label(&crate::tr("_Allow"));
+        let ok_button = Button::with_mnemonic(&crate::tr("_Allow"));
         ok_button.set_sensitive(false);
         ok_button.add_css_class("suggested-action");
 

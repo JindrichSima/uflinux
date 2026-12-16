@@ -14,12 +14,7 @@ pub(super) struct Setup {
 }
 
 pub(super) fn shell(window: &adw::ApplicationWindow, content: &gtk::Box, setup: &Setup) {
-    window.set_decorated(false);
-    window.fullscreen();
-    let background = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    background.add_css_class("setup-background");
     let panel = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    panel.add_css_class("setup-panel");
     let top = gtk::CenterBox::new();
     top.add_css_class("setup-header");
     let brand = gtk::Box::new(gtk::Orientation::Horizontal, 8);
@@ -41,10 +36,20 @@ pub(super) fn shell(window: &adw::ApplicationWindow, content: &gtk::Box, setup: 
     top.set_end_widget(Some(&setup.power));
     panel.append(&top);
     panel.append(content);
+    frame(window, &panel, 740);
+}
+
+pub(super) fn frame(window: &adw::ApplicationWindow, panel: &impl IsA<gtk::Widget>, width: i32) {
+    window.set_decorated(false);
+    window.fullscreen();
+    let background = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    background.add_css_class("setup-background");
+    panel.add_css_class("setup-panel");
+    panel.set_overflow(gtk::Overflow::Hidden);
     let horizontal = adw::Clamp::builder()
-        .maximum_size(740)
+        .maximum_size(width)
         .tightening_threshold(640)
-        .child(&panel)
+        .child(panel)
         .build();
     let vertical = adw::Clamp::builder()
         .orientation(gtk::Orientation::Vertical)
@@ -259,37 +264,4 @@ pub(super) fn sign_in(ui: &Ui) {
     std::thread::spawn(move || {
         let _ = sender.send_blocking(Update::SignedIn(open_desktop(&user, &password).is_ok()));
     });
-}
-
-// Relaunch the private Cage session when the keymap changes, before the
-// owner types Wi-Fi or account credentials. Never carry input fields across.
-pub(super) fn resume(state: &mut Installer) {
-    let (Ok(language), Ok(region), Ok(layout), Ok(variant)) = (
-        std::env::var("UFLINUX_SETUP_LANGUAGE"),
-        std::env::var("UFLINUX_SETUP_REGION"),
-        std::env::var("XKB_DEFAULT_LAYOUT"),
-        std::env::var("XKB_DEFAULT_VARIANT"),
-    ) else {
-        return;
-    };
-    let p = Preferences {
-        locale: language,
-        region,
-        keyboard: layout,
-        variant,
-    };
-    if !p.validate() {
-        return;
-    }
-    let Ok(lock) = claim() else {
-        return;
-    };
-    state.setup.lock = Some(lock);
-    state.setup.keyboard = true;
-    let w = &mut state.wizard;
-    w.select(Kind::Display, &p.locale);
-    w.select(Kind::Region, &p.region);
-    w.select(Kind::Keyboard, &p.keyboard_id());
-    w.reached = 1;
-    w.step = 1;
 }

@@ -50,6 +50,11 @@ Each gettext domain tracks the UFLinux languages with translation teams in
 variants through `settings/locale/display-locales.tsv`. Leave entries that need
 translation empty and review draft wording in context before replacing it.
 
+Preinstalled launcher names are in `aports/uflinux/launcher-names.json`.
+Use the first column of `settings/locale/display-locales.tsv` as the locale
+keys for each launcher. The desktop package uses these names in the session's
+desktop entries so Start and app pickers share the same labels.
+
 Run `python3 scripts/localization-coverage.py` from the UFLinux checkout when all
 ten repositories share a parent directory. Use `--csv` for one row per locale and
 domain, including the translated and source message counts. Use repeated

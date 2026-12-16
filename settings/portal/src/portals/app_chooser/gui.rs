@@ -52,7 +52,7 @@ impl AppChooserUi {
         let dialog = crate::gui::dialog::CustomDialog::new(&self.title, true);
 
         let cancel_button = Button::with_label(&crate::tr("Cancel"));
-        let ok_button = Button::with_label(&crate::tr("Open"));
+        let ok_button = Button::with_mnemonic(&crate::tr("Open"));
         ok_button.set_sensitive(false);
         ok_button.add_css_class("suggested-action");
 

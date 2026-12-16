@@ -31,7 +31,7 @@ for block in re.findall(r'\bdepends="([^"]*)"', text):
             required.add(name)
 required.update({"linux-lts", "xfsprogs", "alpine-conf", "rust", "cargo", "cargo-auditable",
                  "gtk4.0-dev", "gtk4-layer-shell-dev", "pulseaudio-dev", "openssl-dev", "abuild"})
-required.update({"libseat-dev", "libinput-dev", "pipewire-dev", "clang23-dev", "foot", "grim", "mesa-egl", "xwayland"})
+required.update({"wlroots0.20-dev", "wayland-protocols", "libseat-dev", "libinput-dev", "pipewire-dev", "clang23-dev", "foot", "grim", "mesa-egl", "xwayland"})
 required.update({"polkit-dev", "eudev-dev", "vulkan-loader-dev", "mesa-dev", "pkgconf",
                  "ddcutil", "tzdata", "vulkan-loader", "mesa-vulkan-ati"})
 required.update({"rsvg-convert", "libx11-dev", "make"})

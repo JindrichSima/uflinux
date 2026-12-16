@@ -21,7 +21,8 @@ $serial::respawn:/usr/libexec/uflinux-live-console serial $serial 115200 vt100
 EOF
 # The firmware list replaces Alpine's metapackage, which pins the Snapdragon-only
 # linux-firmware-qcom; see config/firmware-packages.txt.
-# Install the browser from the ISO's offline repository at live boot.
+# Select the full desktop and browser explicitly. uflinux-live owns the
+# installer environment independently of the desktop selection.
 {
 	printf '%s\n' alpine-base musl musl-utils uflinux uflinux-live uflinux-install musl-locales musl-locales-lang glib-lang gtk4.0-lang
 	printf '%s\n' uflinux-webbrowser

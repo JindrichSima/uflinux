@@ -163,9 +163,11 @@ impl Session {
                 let Some(app) = weak.upgrade() else {
                     return;
                 };
-                if method == "GetState" {
-                    app.start_details();
-                    app.poll_clock();
+                if matches!(method, "GetState" | "GetCachedState") {
+                    if method == "GetState" {
+                        app.start_details();
+                        app.poll_clock();
+                    }
                     invocation.return_value(Some(
                         &(serde_json::to_string(&*app.view.borrow()).unwrap_or_default(),)
                             .to_variant(),
@@ -528,34 +530,34 @@ impl App {
         if self.details_started.replace(true) {
             return;
         }
-        let app = self;
-        let probed = app.clone();
-        glib::MainContext::default().spawn_local(async move {
-            let caps = capture::probe().await;
-            probed.view.borrow_mut().capture_capabilities = caps;
-            probed.publish();
-        });
-        let probed = app.clone();
-        glib::MainContext::default().spawn_local(async move {
-            let state = rdp::query(&probed.system).await;
-            probed.view.borrow_mut().rdp = state;
-            probed.publish();
-        });
-        for page in ["printing", "nvidia"] {
-            if !app.refreshing.borrow_mut().insert(page.into()) {
-                continue;
-            }
-            let probed = app.clone();
+        for page in ["screen-capture", "remote-desktop", "printing", "nvidia"] {
+            let app = self.clone();
             glib::MainContext::default().spawn_local(async move {
-                match page {
-                    "printing" => probed.refresh_printing().await,
-                    _ => probed.refresh_nvidia().await,
-                }
-                probed.refreshing.borrow_mut().remove(page);
-                probed.publish();
+                app.refresh_detail(page).await;
             });
         }
-        app.refresh_boot();
+        self.refresh_boot();
+    }
+
+    async fn refresh_detail(self: &Rc<Self>, page: &str) {
+        if !self.refreshing.borrow_mut().insert(page.to_owned()) {
+            return;
+        }
+        match page {
+            "screen-capture" => {
+                let caps = capture::probe().await;
+                self.view.borrow_mut().capture_capabilities = caps;
+            }
+            "remote-desktop" => {
+                let state = rdp::query(&self.system).await;
+                self.view.borrow_mut().rdp = state;
+            }
+            "printing" => self.refresh_printing().await,
+            "nvidia" => self.refresh_nvidia().await,
+            _ => unreachable!(),
+        }
+        self.refreshing.borrow_mut().remove(page);
+        self.publish();
     }
 
     fn poll_clock(self: &Rc<Self>) {
@@ -802,14 +804,15 @@ impl App {
         let this = self.clone();
         glib::timeout_add_local_once(Duration::from_millis(40), move || {
             this.publishing.set(false);
-            let view = this.view.borrow().clone();
-            let raw = serde_json::to_string(&view).unwrap_or_default();
+            let raw = serde_json::to_string(&*this.view.borrow()).unwrap_or_default();
             if *this.last_signal.borrow() == raw {
                 return;
             }
             this.last_signal.replace(raw.clone());
             if let Some(change) = &this.local_change {
-                change(&view);
+                // Drop the borrow before delivering reentrant UI callbacks.
+                let snapshot = this.view.borrow().clone();
+                change(&snapshot);
             }
             let _ = this.bus.emit_signal(
                 None,
@@ -935,6 +938,10 @@ impl App {
                 self.publish();
             }
             Action::RefreshPage { page } => {
+                if matches!(page.as_str(), "screen-capture" | "remote-desktop" | "printing" | "nvidia") {
+                    self.refresh_detail(page).await;
+                    return Ok(serde_json::Value::Null);
+                }
                 if !self.refreshing.borrow_mut().insert(page.clone()) {
                     return Ok(serde_json::Value::Null);
                 }
@@ -955,8 +962,6 @@ impl App {
                             let _ = client.reload().await;
                         }
                     }
-                    "printing" => self.refresh_printing().await,
-                    "nvidia" => self.refresh_nvidia().await,
                     "displays" => self.queue_brightness(true),
                     "performance" => self.refresh_boot(),
                     "power" => self.refresh_power(),
@@ -966,7 +971,7 @@ impl App {
                 self.publish();
             }
             Action::Refresh {} => {
-                self.start_details();
+                self.details_started.set(true);
                 self.view.borrow_mut().error = None;
                 // About reads /proc and several sysfs trees; keep it off the main context.
                 let about = match gio::spawn_blocking(information).await {
@@ -986,8 +991,9 @@ impl App {
                 self.refresh_clock().await;
                 self.refresh_power();
                 self.refresh_boot();
-                self.refresh_printing().await;
-                self.refresh_nvidia().await;
+                for page in ["screen-capture", "remote-desktop", "printing", "nvidia"] {
+                    self.refresh_detail(page).await;
+                }
                 self.queue_brightness(true);
                 self.publish();
             }

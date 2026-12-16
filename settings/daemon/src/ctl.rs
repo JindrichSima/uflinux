@@ -38,12 +38,92 @@ async fn execute_system(operation: &SystemAction) -> Result<String> {
         .ok_or_else(|| "Invalid system reply".into())
 }
 
+fn seed_desktop(dir: &std::path::Path, installer: Option<&std::path::Path>) -> std::io::Result<()> {
+    use std::{
+        fs,
+        io::{ErrorKind, Write},
+    };
+    fs::create_dir_all(dir)?;
+    for (file, title, icon, url) in [
+        (
+            "uflinux-computer.desktop",
+            tr("This Computer"),
+            "computer",
+            "computer://",
+        ),
+        (
+            "uflinux-trash.desktop",
+            tr("Recycle Bin"),
+            "user-trash",
+            "trash://",
+        ),
+    ] {
+        let key = glib::KeyFile::new();
+        for (field, value) in [
+            ("Type", "Link"),
+            ("Name", &title),
+            ("Icon", icon),
+            ("URL", url),
+        ] {
+            key.set_string("Desktop Entry", field, value);
+        }
+        let path = dir.join(file);
+        match fs::File::create_new(&path) {
+            Ok(mut output) => {
+                if let Err(e) = output.write_all(key.to_data().as_bytes()) {
+                    let _ = fs::remove_file(path);
+                    return Err(e);
+                }
+            }
+            Err(e) if e.kind() == ErrorKind::AlreadyExists => (),
+            Err(e) => return Err(e),
+        }
+    }
+    if let Some(source) = installer
+        && let Err(e) = std::os::unix::fs::symlink(source, dir.join("uflinux-installer.desktop"))
+        && e.kind() != ErrorKind::AlreadyExists
+    {
+        return Err(e);
+    }
+    Ok(())
+}
+
 /// Run once in a newly-created account, after locale and XDG initialization.
 /// Skip disabled XDG folders, and never replace an existing file or symlink.
+fn seed_contents(input: &mut std::fs::File, output: &mut std::fs::File) -> std::io::Result<()> {
+    use std::os::fd::AsRawFd;
+    // Both descriptors are live, and output was created exclusively for this seed.
+    if unsafe { libc::ioctl(output.as_raw_fd(), libc::FICLONE, input.as_raw_fd()) } == 0 {
+        return Ok(());
+    }
+    let error = std::io::Error::last_os_error();
+    match error.raw_os_error() {
+        Some(libc::EXDEV | libc::ENOTTY | libc::EOPNOTSUPP | libc::EINVAL | libc::ENOSYS) => {
+            std::io::copy(input, output).map(|_| ())
+        }
+        _ => Err(error),
+    }
+}
+
 fn seed_home() -> Result<()> {
     use glib::UserDirectory::{Music, Pictures, Templates, Videos};
     use std::{fs, path::Path};
     let home = glib::home_dir();
+    let desktop_marker = home.join(".uflinux-desktop-seed");
+    if desktop_marker.is_file() {
+        // Consume separately so retrying sample media never restores removed icons.
+        fs::remove_file(desktop_marker).map_err(|e| e.to_string())?;
+        if let Some(dir) = glib::user_special_dir(glib::UserDirectory::Desktop)
+            && dir.is_absolute()
+            && dir != home
+        {
+            let installer = Path::new("/usr/share/applications/org.uflinux.Installer.desktop");
+            let live = Path::new("/run/uflinux-live").is_file() && installer.is_file();
+            if let Err(e) = seed_desktop(&dir, live.then_some(installer)) {
+                eprintln!("{}: {e}", dir.display());
+            }
+        }
+    }
     let marker = home.join(".uflinux-seed");
     if !marker.is_file() {
         return Ok(());
@@ -80,7 +160,7 @@ fn seed_home() -> Result<()> {
             fs::create_dir_all(&dir)?;
             let target = dir.join(name);
             let mut output = fs::File::create_new(&target)?;
-            if let Err(e) = std::io::copy(&mut input, &mut output) {
+            if let Err(e) = seed_contents(&mut input, &mut output) {
                 let _ = fs::remove_file(target);
                 return Err(e);
             }
@@ -167,7 +247,15 @@ fn run() -> Result<()> {
         let number=|| args.get(1).ok_or(crate::tr("Missing value"))?.parse::<f64>().map_err(|_|"Invalid value".to_string());
         let enabled=||match args.get(1).map(String::as_str){Some("on")=>Ok(true),Some("off")=>Ok(false),_=>Err(crate::tr("Choose on or off"))};
         let action=match args.first().map(String::as_str) {
-            Some("status")=> { println!("{}",bus::session("GetState",None).await?); return Ok(()); }
+            Some("status") => {
+                let method = if args.get(1).is_some_and(|s| s == "--cached") {
+                    "GetCachedState"
+                } else {
+                    "GetState"
+                };
+                println!("{}", bus::session(method, None).await?);
+                return Ok(());
+            }
             Some("brightness")=>Action::AdjustBrightness{delta:number()?},
             Some("volume")=>Action::AdjustVolume{delta:number()?},
             Some("mute")=>Action::ToggleMute { input: false },
@@ -176,7 +264,7 @@ fn run() -> Result<()> {
             Some("bluetooth") => {
                 let device=|| args.get(2).cloned().ok_or(crate::tr("Specify a Bluetooth device path"));
                 match args.get(1).map(String::as_str) {
-                    Some("status")|None=>{let state: Snapshot=serde_json::from_str(&bus::session("GetState",None).await?).map_err(|_|"Invalid state")?;
+                    Some("status")|None=>{let state: Snapshot=serde_json::from_str(&bus::session("GetCachedState",None).await?).map_err(|_|"Invalid state")?;
                         println!("{}",serde_json::to_string_pretty(&state.bluetooth).unwrap());return Ok(())},
                     Some("on"|"off")=>Action::BluetoothPower{enabled:enabled()?},
                     Some("scan")=>Action::BluetoothScan{},
@@ -228,4 +316,54 @@ fn run() -> Result<()> {
 fn tr(message: &str) -> String {
     if message.is_empty() { return String::new(); }
     gettextrs::dgettext("uflinux-settings", message)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn seed_files_are_independent_after_writing() {
+        let dir = glib::tmp_dir().join(glib::uuid_string_random().as_str());
+        std::fs::create_dir(&dir).unwrap();
+        let original = dir.join("original");
+        let copy = dir.join("copy");
+        std::fs::write(&original, b"sample").unwrap();
+        let mut src = std::fs::File::open(&original).unwrap();
+        let mut dst = std::fs::File::create_new(&copy).unwrap();
+        seed_contents(&mut src, &mut dst).unwrap();
+        assert_eq!(std::fs::read(&copy).unwrap(), b"sample");
+        std::fs::write(&copy, b"changed").unwrap();
+        assert_eq!(std::fs::read(&original).unwrap(), b"sample");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn desktop_shortcuts_are_removable_files_and_preserve_collisions() {
+        let dir = glib::tmp_dir().join(glib::uuid_string_random().as_str());
+        std::fs::create_dir(&dir).unwrap();
+        let desktop = dir.join("Plocha");
+        seed_desktop(&desktop, None).unwrap();
+        let computer = desktop.join("uflinux-computer.desktop");
+        let trash = desktop.join("uflinux-trash.desktop");
+        let installer = desktop.join("uflinux-installer.desktop");
+        assert!(
+            std::fs::read_to_string(&computer)
+                .unwrap()
+                .contains("URL=computer://")
+        );
+        assert!(
+            std::fs::read_to_string(&trash)
+                .unwrap()
+                .contains("URL=trash://")
+        );
+        assert!(!installer.is_symlink());
+        std::fs::remove_file(&computer).unwrap();
+        std::os::unix::fs::symlink("missing", &computer).unwrap();
+        let app = dir.join("installer.desktop");
+        seed_desktop(&desktop, Some(&app)).unwrap();
+        assert_eq!(installer.read_link().unwrap(), app);
+        assert!(computer.is_symlink());
+        assert!(!desktop.join("missing").exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }

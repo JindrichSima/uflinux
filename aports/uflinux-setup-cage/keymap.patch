@@ -1,0 +1,212 @@
+--- a/cage.c
++++ b/cage.c
+@@ -15,6 +15,7 @@
+ #include <signal.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <sys/socket.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
+ #include <wayland-server-core.h>
+@@ -99,7 +100,20 @@
+ {
+ 	struct cg_server *server = data;
+ 
+-	/* Close Cage's read pipe. */
++	/* Setup uses the child lifetime socket for one request at a time.
++	 * A packet contains layout:variant, with an empty default variant. */
++	if ((mask & WL_EVENT_READABLE) && !(mask & (WL_EVENT_HANGUP | WL_EVENT_ERROR))) {
++		char request[130];
++		ssize_t n = recv(fd, request, sizeof(request), MSG_DONTWAIT);
++		if (n > 0) {
++			bool ok = n < (ssize_t)sizeof(request) && seat_set_layout(server->seat, request, n);
++			char reply = ok ? '1' : '0';
++			if (send(fd, &reply, 1, MSG_DONTWAIT | MSG_NOSIGNAL) != 1)
++				wlr_log(WLR_ERROR, "Cannot acknowledge setup keymap");
++		}
++		return 0;
++	}
++
+ 	close(fd);
+ 
+ 	if (mask & WL_EVENT_HANGUP) {
+@@ -136,8 +150,8 @@
+ spawn_primary_client(struct cg_server *server, char *argv[], pid_t *pid_out, struct wl_event_source **sigchld_source)
+ {
+ 	int fd[2];
+-	if (pipe(fd) != 0) {
+-		wlr_log(WLR_ERROR, "Unable to create pipe");
++	if (socketpair(AF_UNIX, SOCK_SEQPACKET, 0, fd) != 0) {
++		wlr_log(WLR_ERROR, "Unable to create setup socket");
+ 		return false;
+ 	}
+ 
+@@ -146,8 +160,11 @@
+ 		sigset_t set;
+ 		sigemptyset(&set);
+ 		sigprocmask(SIG_SETMASK, &set, NULL);
+-		/* Close read, we only need write in the primary client process. */
+ 		close(fd[0]);
++		char number[16];
++		snprintf(number, sizeof(number), "%d", fd[1]);
++		if (setenv("UFLINUX_SETUP_KEYMAP_FD", number, 1) != 0)
++			_exit(1);
+ 		execvp(argv[0], argv);
+ 		/* execvp() returns only on failure */
+ 		wlr_log_errno(WLR_ERROR, "Failed to spawn client");
+@@ -164,13 +181,15 @@
+ 		return false;
+ 	}
+ 
+-	/* Close write, we only need read in Cage. */
++	/* Only the primary child owns the other endpoint. */
+ 	close(fd[1]);
+ 
+ 	struct wl_event_loop *event_loop = wl_display_get_event_loop(server->wl_display);
+-	uint32_t mask = WL_EVENT_HANGUP | WL_EVENT_ERROR;
++	uint32_t mask = WL_EVENT_READABLE | WL_EVENT_HANGUP | WL_EVENT_ERROR;
+ 	*sigchld_source = wl_event_loop_add_fd(event_loop, fd[0], mask, sigchld_handler, server);
+ 
++	if (!*sigchld_source)
++		return false;
+ 	wlr_log(WLR_DEBUG, "Child process created with pid %d", pid);
+ 	return true;
+ }
+--- a/seat.c
++++ b/seat.c
+@@ -390,26 +390,91 @@
+ 	free(keyboard_group);
+ }
+ 
++struct setup_keyboard {
++	struct wl_list link;
++	struct wl_listener destroy;
++	struct wlr_keyboard *keyboard;
++};
++
+ static void
+-handle_new_keyboard(struct cg_seat *seat, struct wlr_keyboard *keyboard, bool virtual)
++forget_keyboard(struct wl_listener *listener, void *data)
++{
++	struct setup_keyboard *device = wl_container_of(listener, device, destroy);
++	wl_list_remove(&device->destroy.link);
++	wl_list_remove(&device->link);
++	free(device);
++}
++
++static struct xkb_keymap *
++compile_keymap(const struct xkb_rule_names *names)
+ {
+ 	struct xkb_context *context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
+-	if (!context) {
+-		wlr_log(WLR_ERROR, "Unable to create XKB context");
+-		return;
+-	}
++	if (!context)
++		return NULL;
++	struct xkb_keymap *keymap = xkb_keymap_new_from_names(context, names, XKB_KEYMAP_COMPILE_NO_FLAGS);
++	xkb_context_unref(context);
++	return keymap;
++}
+ 
+-	struct xkb_keymap *keymap = xkb_keymap_new_from_names(context, NULL, XKB_KEYMAP_COMPILE_NO_FLAGS);
+-	if (!keymap) {
+-		wlr_log(WLR_ERROR, "Unable to configure keyboard: keymap does not exist");
+-		xkb_context_unref(context);
+-		return;
+-	}
++static bool
++apply_keymap(struct cg_seat *seat, struct xkb_keymap *map)
++{
++	/* A physical keyboard's keymap event updates the rest of its wlroots
++	 * group, including the logical keyboard forwarding keys to clients. */
++	struct setup_keyboard *device;
++	wl_list_for_each (device, &seat->keyboards, link) {
++		struct wlr_keyboard *kb = device->keyboard;
++		if (kb->keymap != map && !wlr_keyboard_set_keymap(kb, map))
++			return false;
++		if (kb->group && kb->group->keyboard.keymap != map)
++			return false;
++	}
++	return true;
++}
++
++bool
++seat_set_layout(struct cg_seat *seat, char *request, size_t len)
++{
++	request[len] = 0;
++	char *variant = strchr(request, ':');
++	if (!variant || variant == request || variant - request > 64 || len - (variant - request) - 1 > 64)
++		return false;
++	*variant++ = 0;
++	const char *allowed = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
++	if (strspn(request, allowed) + 1 + strspn(variant, allowed) != len)
++		return false;
++
++	struct xkb_rule_names names = {.layout = request, .variant = variant};
++	struct xkb_keymap *map = compile_keymap(&names);
++	if (!map)
++		return false;
++	if (!apply_keymap(seat, map)) {
++		apply_keymap(seat, seat->keymap);
++		xkb_keymap_unref(map);
++		return false;
++	}
++	xkb_keymap_unref(seat->keymap);
++	seat->keymap = map;
++	return true;
++}
+ 
+-	wlr_keyboard_set_keymap(keyboard, keymap);
++static void
++handle_new_keyboard(struct cg_seat *seat, struct wlr_keyboard *keyboard, bool virtual)
++{
++	if (!seat->keymap)
++		seat->keymap = compile_keymap(NULL);
++	if (!seat->keymap || !wlr_keyboard_set_keymap(keyboard, seat->keymap))
++		return;
+ 
+-	xkb_keymap_unref(keymap);
+-	xkb_context_unref(context);
++	if (!virtual) {
++		struct setup_keyboard *device = calloc(1, sizeof(*device));
++		if (!device)
++			return;
++		device->keyboard = keyboard;
++		device->destroy.notify = forget_keyboard;
++		wl_signal_add(&keyboard->base.events.destroy, &device->destroy);
++		wl_list_insert(&seat->keyboards, &device->link);
++	}
+ 	wlr_keyboard_set_repeat_info(keyboard, 25, 600);
+ 
+ 	cg_keyboard_group_add(keyboard, seat, virtual);
+@@ -785,6 +850,11 @@
+ 	wl_list_remove(&seat->request_set_selection.link);
+ 	wl_list_remove(&seat->request_set_primary_selection.link);
+ 
++	struct setup_keyboard *kb, *tmp;
++	wl_list_for_each_safe (kb, tmp, &seat->keyboards, link)
++		forget_keyboard(&kb->destroy, NULL);
++	xkb_keymap_unref(seat->keymap);
++
+ 	struct cg_keyboard_group *group, *group_tmp;
+ 	wl_list_for_each_safe (group, group_tmp, &seat->keyboard_groups, link) {
+ 		wlr_keyboard_group_destroy(group->wlr_group);
+--- a/seat.h
++++ b/seat.h
+@@ -19,6 +19,7 @@
+ 	struct cg_server *server;
+ 	struct wl_listener destroy;
+ 
++	struct xkb_keymap *keymap;
+ 	struct wl_list keyboards;
+ 	struct wl_list keyboard_groups;
+ 	struct wl_list pointers;
+@@ -89,6 +90,7 @@
+ 
+ struct cg_seat *seat_create(struct cg_server *server, struct wlr_backend *backend);
+ void seat_destroy(struct cg_seat *seat);
++bool seat_set_layout(struct cg_seat *seat, char *request, size_t len);
+ struct cg_view *seat_get_focus(struct cg_seat *seat);
+ void seat_set_focus(struct cg_seat *seat, struct cg_view *view);
+ void seat_center_cursor(struct cg_seat *seat);

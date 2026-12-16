@@ -203,12 +203,18 @@ mod tests {
             let _ = proxy.close().await;
         });
 
-        let response: Response<u32> =
-            run_request(server, sm, "test_app", "test_sender", handle, async {
+        let response: Response<u32> = run_request(
+            server,
+            sm,
+            "test_app",
+            conn.unique_name().unwrap().as_str(),
+            handle,
+            async {
                 tokio::time::sleep(std::time::Duration::from_secs(10)).await;
                 Response::success(42)
-            })
-            .await;
+            },
+        )
+        .await;
 
         assert_eq!(response.0, 2); // 2 is "other": the request was closed, not user-cancelled
         assert_eq!(response.1, 0); // Default u32

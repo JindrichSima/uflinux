@@ -481,6 +481,7 @@ PACKAGE_NAMES = {
     "connman": {"connman", "connman-dbg", "connman-dev", "connman-doc", "connman-openrc",
                 "connman-vpn", "connman-vpn-openrc"},
     "uflinux-regreet": {"uflinux-regreet"},
+    "uflinux-setup-cage": {"uflinux-setup-cage"},
     "gpu-screen-recorder": {"gpu-screen-recorder", "gpu-screen-recorder-dbg",
                             "gpu-screen-recorder-dev", "gpu-screen-recorder-doc"},
     "uflinux-settings": {"uflinux-settings", "uflinux-settings-daemon", "uflinux-settings-dbg",
@@ -1159,7 +1160,7 @@ class Builder:
             apkbuild = source / name / "APKBUILD"
             apkbuild.write_text(re.sub(r"^pkgver=.*$", "pkgver=" + self.args.version, apkbuild.read_text(), flags=re.M))
         # Only fetch the selected origin's sources in a package shard.
-        for origin in ("connman", "uflinux-regreet", "gpu-screen-recorder"):
+        for origin in ("connman", "uflinux-regreet", "uflinux-setup-cage", "gpu-screen-recorder"):
             if origin in selected:
                 archive = download(LOCK["sources"][origin], self.cache / "downloads")
                 suffix = "tar.xz" if origin == "connman" else "tar.gz"
@@ -1680,6 +1681,7 @@ class Builder:
                 features_dir="/project/aports/uflinux /etc/mkinitfs/features.d",
                 complevel_zstd="-" + str(LOCK["image"]["initramfs_level"])))
             root.verify_musl_installed()
+            root.chroot("/usr/libexec/uflinux-launchers.py", "--verify")
             root.device_info = {"device": name, "device_label": device["label"],
                                 "device_status": device["status"]}
             root.manifest("device")
@@ -1795,6 +1797,7 @@ class Builder:
         self.verify_musl_installed()
         # Check the setup dependency closure before adding live media packages.
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-oobe")
+        self.chroot("test", "-x", "/usr/libexec/uflinux-setup/cage")
         for helper in ("apply", "console", "prepare", "session"):
             self.chroot("test", "-x", f"/usr/libexec/uflinux-oobe-{helper}")
         for path in ("/usr/libexec/uflinux-live-session", "/var/lib/uflinux/oobe/pending", "/etc/doas.d/uflinux-oobe.conf",
@@ -1802,9 +1805,12 @@ class Builder:
                      "/usr/libexec/uflinux-installer-backend", "/usr/share/applications/org.uflinux.Installer.desktop"):
             self.chroot("test", "!", "-e", path)
         # Only the live session should pull in the installation tools.
-        self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux")
+        self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb",
+                    "uflinux", *browser_packages(self.args.arch))
         self.chroot("sh", "-ec", "! apk info -e uflinux-install")
+        self.chroot("/usr/libexec/uflinux-launchers.py", "--verify")
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-live")
+        self.chroot("test", "-x", "/usr/libexec/uflinux-setup/cage")
         self.chroot("apk", "info", "-e", "uflinux-install")
         self.chroot("sh", "-ec", """
             for file in /usr/sbin/uflinux-install /usr/bin/uflinux-installer /usr/bin/uflinux-installer-tui \
@@ -1814,6 +1820,7 @@ class Builder:
             done
         """)
         self.chroot("test", "-x", "/usr/libexec/uflinux-live-session")
+        self.chroot("/usr/libexec/uflinux-launchers.py", "--verify")
         # Check the bundled entry points and split packages in the installed root.
         self.chroot("apk", "info", "--installed",
                     "gpu-screen-recorder", "uflinux-screencapture",
@@ -1837,7 +1844,8 @@ class Builder:
             ("message/rfc822", "co.hyprlab.Hylki.desktop"),
         ):
             result = self.chroot("gio", "mime", mime, stdout=subprocess.PIPE, text=True,
-                                 extra_env={"LC_ALL": "C", "XDG_CURRENT_DESKTOP": "pila"}).stdout
+                                 extra_env={"LC_ALL": "C", "XDG_CURRENT_DESKTOP": "pila",
+                                            "XDG_DATA_DIRS": "/usr/share/uflinux/desktop-session:/usr/share"}).stdout
             default = result.partition("\n")[0].partition(": ")[2]
             if default != desktop:
                 raise RuntimeError(f"{mime}: expected {desktop}, got {default or 'no default'}")

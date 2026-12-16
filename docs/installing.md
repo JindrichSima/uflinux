@@ -58,8 +58,9 @@ menu loads Music unless a playlist already exists or a file was opened first.
 
 The welcome screen offers **Install UFlinux**, **Try UFlinux** and
 **OEM installation**. Select a language and keyboard before continuing.
-Changing the layout restarts Cage to load the keymap. Test it on the regional
-settings page. If you change it after entering a password, enter that password again.
+The keyboard layout takes effect immediately in the live installer. Test it on
+the regional settings page. Changing layouts clears the account password and
+its confirmation. Your other choices stay in the wizard.
 
 The live greetd initial session runs `uflinux-live-session` from the
 `uflinux-live` package. It starts `uflinux-installer --live-session` under Cage
