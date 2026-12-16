@@ -3,45 +3,21 @@ on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {arch: x86_64, platform: amd64, runner: ubuntu-24.04}
-          - {arch: aarch64, platform: arm64, runner: ubuntu-24.04-arm}
-          - {arch: ppc64le, platform: ppc64le, runner: ubuntu-24.04}
-          - {arch: riscv64, platform: riscv64, runner: ubuntu-24.04}
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - if: matrix.arch == 'ppc64le' || matrix.arch == 'riscv64'
-        run: sudo python3 scripts/apt-install.py qemu-user-static binfmt-support
-      - run: |
-          mkdir out
-          docker run --rm --platform linux/${{ matrix.platform }} -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
-            -v "$PWD/repository/toolchain:/src:ro" -v "$PWD/out:/out" \
-            alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e sh /src/package.sh
-          test -s out/apk.static-${{ matrix.arch }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: tools-${{ matrix.arch }}
-          path: out/
   sign:
-    needs: build
     if: github.ref == 'refs/heads/main'
     environment: apk-signing
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
+          run-id: 49807382845
+          github-token: ${{ github.token }}
           path: out
           pattern: tools-*
           merge-multiple: true
@@ -61,5 +37,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create apk-tools-3.0.12-r100 --prerelease --target "$GITHUB_SHA" --title 'UFLinux apk-tools 3.0.12-r100' \
+          gh release create apk-tools-3.0.12-r100 --prerelease --verify-tag --title 'UFLinux apk-tools 3.0.12-r100' \
             --notes 'UFLinux Zstandard bootstrap. Verify the SHA-256 fingerprint of the public key independently before checking SHA256SUMS.sig.' out/*
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: signed-bootstrap
+          path: out/
