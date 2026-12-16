@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - if: matrix.arch == 'ppc64le' || matrix.arch == 'riscv64'
-        run: sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support
+        run: sudo python3 scripts/apt-install.py qemu-user-static binfmt-support
       - run: |
           mkdir out
           docker run --rm --platform linux/${{ matrix.platform }} -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
