@@ -129,15 +129,18 @@ def upload(root, manifest, old):
 def check_https(root, keys, expected):
     for attempt in range(4):
         try:
+            # A CDN can still hold the previous manifest, signature or index.
+            # Retry a stale read with a distinct cache key for this publication.
+            query = f"?snapshot={expected['id']}&attempt={attempt}" if attempt else ""
             for n in ('manifest.json', 'manifest.sig'):
-                with urllib.request.urlopen(URL + '/' + n, timeout=30) as r:
+                with urllib.request.urlopen(URL + '/' + n + query, timeout=30) as r:
                     (root / n).write_bytes(r.read(8 << 20))
             actual = verify_manifest(root, keys)
             project = expected['project']
             require(actual['versions'][project] == expected['versions'][project], 'wrong revision')
             for arch in ARCHES:
                 path = arch + '/Packages.adb'
-                with urllib.request.urlopen(URL + '/' + path, timeout=30) as r:
+                with urllib.request.urlopen(URL + '/' + path + query, timeout=30) as r:
                     (root / path).write_bytes(r.read(8 << 20))
                 require(sha(root / path) == actual['files'][path][1], 'index mismatch')
             return
