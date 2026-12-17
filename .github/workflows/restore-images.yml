@@ -1,0 +1,29 @@
+name: Restore split PC images
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release with split PC images
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency: restore-images
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main' && inputs.tag == 'v0.3.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/restore-images.py
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+          REPO_SFTP_HOST: ${{ vars.REPO_SFTP_HOST }}
+          REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
+          REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
+          REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
