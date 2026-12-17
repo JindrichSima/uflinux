@@ -152,7 +152,11 @@ def main():
                             driver = item['nvidia']['name'].removesuffix('.apk').rsplit('-', 2)
                             assets.append((item['nvidia'], driver[0]))
                         for asset, name in assets:
-                            apk('--arch', arch, '--repository-config', index, 'fetch', '--output', '/tmp', name)
+                            # Foreign Alpine repositories use architecture-specific
+                            # keys absent from this client. Only the kernel feed is
+                            # needed for a single-file fetch without dependencies.
+                            apk('--arch', arch, '--repositories-file', '/dev/null',
+                                '--repository-config', index, 'fetch', '--output', '/tmp', name)
                             apk('verify', '/tmp/' + asset['name'])
                             (root / 'tmp' / asset['name']).unlink()
                         if arch == args.arch:
