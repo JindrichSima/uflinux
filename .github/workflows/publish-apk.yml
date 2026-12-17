@@ -12,6 +12,10 @@ on:
         required: true
         type: string
     secrets:
+      # Declare the name for explicit secret mapping. The value comes
+      # exclusively from the caller's protected apk-signing environment.
+      APK_SIGNING_PRIVATE_KEY:
+        required: false
       REPO_SFTP_PRIVATE_KEY:
         required: true
 
@@ -62,6 +66,7 @@ jobs:
           EPOCH: ${{ inputs.epoch || '0' }}
           REVISION: ${{ inputs.revision || github.sha }}
         run: |
+          test -n "$SIGNING_KEY" || { echo "Missing protected signing credential" >&2; exit 1; }
           docker run --rm --network host --tmpfs /tmp:mode=1777 \
             -v "$PWD:/src:ro" -v "$PWD/input:/input:ro" \
             -e PROJECT -e BOOTSTRAP -e SIGNING_KEY -e DEPLOY_KEY -e REVISION -e EPOCH \

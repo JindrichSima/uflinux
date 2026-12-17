@@ -1,0 +1,123 @@
+name: Finish verified v0.3.2 release
+on: workflow_dispatch
+env:
+  UFLINUX_BUILD_FEED: ${{ vars.UFLINUX_BUILD_FEED }}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restore:
+    permissions:
+      actions: read
+      contents: write
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49996130737" | jq -e '.head_sha == "de7aaf2749958d8e1296b51b2c4d76f1307e9737"'
+          gh api "repos/$GITHUB_REPOSITORY/commits/v0.3.2" | jq -e '.sha == "de7aaf2749958d8e1296b51b2c4d76f1307e9737"'
+          gh api "repos/$GITHUB_REPOSITORY/releases/483907814" | jq -e '.draft and .tag_name == "v0.3.2"'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          run-id: 49996130737
+          github-token: ${{ github.token }}
+          name: repository-input
+          path: input
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: repository-input
+          path: input
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+  deliver:
+    needs: restore
+    uses: ./.github/workflows/publish-apk.yml
+    with:
+      publisher_sha: de7aaf2749958d8e1296b51b2c4d76f1307e9737
+      epoch: "1797453676"
+      revision: de7aaf2749958d8e1296b51b2c4d76f1307e9737
+    secrets:
+      REPO_SFTP_PRIVATE_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+
+  publish:
+    needs: deliver
+    if: needs.deliver.result == 'success'
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: "0.3.2"
+      SOURCE_DATE_EPOCH: "1797453676"
+      APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
+      UFLINUX_KERNEL_TAG: kernels-b2d67755afdddd698ee913f5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: de7aaf2749958d8e1296b51b2c4d76f1307e9737
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          run-id: 49996130737
+          github-token: ${{ github.token }}
+          pattern: image-*
+          merge-multiple: true
+          path: out
+      - name: Check the deployed signed repository before publishing the release
+        run: |
+          for attempt in 1 2 3; do
+            if sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/verify-repository.py --version "$VERSION"; then exit 0; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep 10
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: published-repository-check
+          path: out/checks/x86_64/repository-published.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - run: python3 scripts/release.py publish --version "$VERSION"
+
+  device-assets:
+    needs: publish
+    if: always() && needs.publish.result == 'success'
+    # Device images are supplementary: they attach to the published release, but a
+    # missing or failed image never stops the ISOs and repository from being published.
+    continue-on-error: true
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: "0.3.2"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: de7aaf2749958d8e1296b51b2c4d76f1307e9737
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          run-id: 49996130737
+          github-token: ${{ github.token }}
+          pattern: device-images-*
+          merge-multiple: true
+          path: out
+      - name: Upload device images to the release
+        run: |
+          shopt -s nullglob
+          assets=(out/devices/*/*.img.zst out/devices/*/*.img.zst.sha256)
+          if [ ${#assets[@]} -eq 0 ]; then echo "No device images were built" >&2; exit 1; fi
+          gh release upload "v$VERSION" --clobber "${assets[@]}"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: out/devices/*/*.img.zst
+
