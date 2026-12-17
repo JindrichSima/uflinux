@@ -9,7 +9,24 @@
  REPOSITORIES_FILE=/etc/apk/repositories
  KEYS_DIR=/etc/apk/keys
  CACHE_DIR=/etc/apk/cache
-@@ -358,13 +358,19 @@
+@@ -298,6 +298,16 @@
+ 	   -name \*.ko.gz -exec gunzip {} + \
+ 	-o -name \*.ko.xz -exec unxz {} + \
+ 	-o -name \*.ko.zst -exec unzstd --rm {} +
++# depmod -b scans the staged modules but follows absolute links outside the staging root.
++kernel_link=$ROOTFS/lib/modules/$KVER/vmlinuz
++if kernel_target=$(readlink "$kernel_link"); then
++	case "$kernel_target" in
++	/boot/*)
++		if [ -f "$ROOTFS$kernel_target" ]; then
++			ln -sfn "../../..$kernel_target" "$kernel_link"
++		fi ;;
++	esac
++fi
+ $MOCK depmod -b $ROOTFS "$KVER"
+ 
+ 
+@@ -358,13 +368,19 @@
  	cp -RP "$ROOTFS"/lib/firmware/intel/sof* "$MODLOOP"/modules/firmware/intel/
  fi
  
@@ -36,7 +53,7 @@
  
  if [ -n "$MODLOOPSIGN" ]; then
  	sign_modloop "$STAGING/$MODIMG"
-@@ -374,7 +380,9 @@
+@@ -374,7 +390,9 @@
  $MOCK mkinitfs $MKINITFS_ARGS -q -b $ROOTFS -F "$features base squashfs" \
  	-o "$STAGING/initramfs-$FLAVOR" "$KVER"
  

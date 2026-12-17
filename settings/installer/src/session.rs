@@ -1,6 +1,5 @@
 //! Shared controls for the live installer and the first-boot Cage session.
 use super::*;
-use std::collections::BTreeMap;
 
 pub(super) fn power(state: &Installer) {
     let s = &state.setup;
@@ -20,18 +19,13 @@ pub(super) fn power_actions(state: &Installer, complete: bool) -> gtk::Box {
     } else {
         gtk::Align::Fill
     });
-    for (title, icon, verb) in [
-        (
-            if complete {
-                install_msg("Restart now")
-            } else {
-                mark("Restart")
-            },
-            "system-reboot-symbolic",
-            "reboot",
-        ),
-        (mark("Power Off"), "system-shutdown-symbolic", "poweroff"),
-    ] {
+    let restart = settings_core::power::SESSION_RESTART;
+    let restart = if complete {
+        (install_msg("Restart now"), restart.1, restart.2)
+    } else {
+        restart
+    };
+    for (title, icon, verb) in [restart, settings_core::power::SESSION_SHUTDOWN] {
         let text = translate(title, language);
         let window = state.window.downgrade();
         let button = gtk::Button::builder()
@@ -52,21 +46,14 @@ pub(super) fn power_actions(state: &Installer, complete: bool) -> gtk::Box {
             let window = window.clone();
             let weak = button.downgrade();
             glib::MainContext::default().spawn_local(async move {
-                let result = gtk::gio::Subprocess::newv(
-                    &["loginctl".as_ref(), verb.as_ref()],
-                    gtk::gio::SubprocessFlags::NONE,
-                );
-                let result = match result {
-                    Ok(process) => process.wait_check_future().await,
-                    Err(e) => Err(e),
-                };
+                let result = settings_core::power::session_action(verb).await;
                 if let Some(button) = weak.upgrade() {
                     button.set_sensitive(true);
                 }
                 if let (Err(e), Some(window)) = (result, window.upgrade()) {
                     let dialog = adw::AlertDialog::builder()
                         .heading(translate(title, language))
-                        .body(e.message())
+                        .body(&e)
                         .body_use_markup(false)
                         .build();
                     dialog.add_response("ok", &translate(CONTINUE, language));
@@ -80,124 +67,40 @@ pub(super) fn power_actions(state: &Installer, complete: bool) -> gtk::Box {
 }
 
 pub(super) fn network(ui: &Ui, page: &gtk::Box) {
-    let mut state = ui.borrow_mut();
-    let language = state.wizard.language;
-    let tr = |key| translate(key, language);
-    if state.setup.client.is_none() {
-        let sender = state.sender.clone();
-        state.setup.client = Some(network_client(false, move |n| {
-            let _ = sender.try_send(Update::Connections(n));
-        }));
-    }
-    let tx = state.setup.client.clone().unwrap();
-    let network = &state.setup.network;
-    if let Some(auth) = &network.authentication {
-        let fields = group(page);
-        fields.set_title(&auth.name);
-        let mut entries = vec![];
-        for field in &auth.fields {
-            if field.name == "WPS" && !field.required {
-                continue;
-            }
-            let entry = gtk::Entry::builder()
-                .visibility(!field.secret)
-                .activates_default(false)
-                .placeholder_text(if field.secret {
-                    tr("Password")
-                } else {
-                    field.name.clone()
-                })
-                .build();
-            let row = adw::ActionRow::builder()
-                .title(if field.secret {
-                    tr("Password")
-                } else {
-                    field.name.clone()
-                })
-                .build();
-            entry.set_valign(gtk::Align::Center);
-            row.add_suffix(&entry);
-            fields.add(&row);
-            entries.push((field.name.clone(), entry));
-        }
-        let id = auth.id;
-        let cancel = tx.clone();
-        let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        action(&buttons, &tr(mark("Cancel")), move || {
-            let _ = cancel.try_send(NetAction::AuthCancel { id });
-        });
-        action(&buttons, &tr(mark("Connect")), move || {
-            let values = entries
-                .iter()
-                .map(|(key, entry)| (key.clone(), entry.text().to_string()))
-                .collect::<BTreeMap<_, _>>();
-            let _ = tx.try_send(NetAction::AuthReply { id, values });
-        })
-        .add_css_class("suggested-action");
-        page.append(&buttons);
+    if let Some(view) = ui.borrow().setup.network_view.clone() {
+        page.append(&view);
         return;
     }
-    let connections = group(page);
-    let wired = network
-        .services
-        .iter()
-        .any(|s| s.kind == "ethernet" && matches!(s.state.as_str(), "online" | "ready"));
-    text_row(
-        &connections,
-        &tr(mark("Ethernet")),
-        &tr(if wired {
-            mark("Connected")
-        } else {
-            mark("Disconnected")
-        }),
-    );
-    if let Some(wifi) = network.technologies.iter().find(|t| t.kind == "wifi") {
-        let toggle = adw::SwitchRow::builder()
-            .title(tr(mark("Wi-Fi")))
-            .active(wifi.powered)
-            .build();
-        let power = tx.clone();
-        toggle.connect_active_notify(move |s| {
-            let _ = power.try_send(NetAction::Wifi {
-                enabled: s.is_active(),
-            });
-        });
-        connections.add(&toggle);
-        if wifi.powered {
-            for service in network.services.iter().filter(|s| s.kind == "wifi") {
-                let active = matches!(service.state.as_str(), "ready" | "online");
-                let row = adw::ActionRow::builder()
-                    .title(&service.name)
-                    .use_markup(false)
-                    .subtitle(if active {
-                        tr(mark("Connected"))
-                    } else {
-                        format!("{}%  ·  {}", service.strength, service.security.join(", "))
-                    })
-                    .activatable(!active)
-                    .build();
-                row.add_prefix(&gtk::Image::from_icon_name("network-wireless-symbolic"));
-                row.add_suffix(&gtk::Image::from_icon_name(if active {
-                    "object-select-symbolic"
-                } else {
-                    "go-next-symbolic"
-                }));
-                let connect = tx.clone();
-                let path = service.path.clone();
-                row.connect_activated(move |_| {
-                    let _ = connect.try_send(NetAction::Connect {
-                        service: path.clone(),
-                    });
-                });
-                connections.add(&row);
-            }
-            action(page, &tr(mark("Scan for networks")), move || {
-                let _ = tx.try_send(NetAction::Scan {});
-            });
-        }
+    let app = ui.borrow().setup.network.clone().unwrap_or_else(|| app::App::new(ui));
+    let view = widgets::column();
+    view.add_css_class("setup-network");
+    app.build(&view);
+    let notice = widgets::column();
+    view.append(&notice);
+    page.append(&view);
+    {
+        let mut state = ui.borrow_mut();
+        state.setup.network = Some(app);
+        state.setup.network_view = Some(view);
+        state.setup.network_notice = Some(notice);
     }
-    drop(state);
-    software::notice(ui, page);
+    refresh_network_notice(ui);
+}
+
+pub(super) fn refresh_network_notice(ui: &Ui) {
+    if let Some(notice) = ui.borrow().setup.network_notice.clone() {
+        widgets::clear(&notice);
+        software::notice(ui, &notice);
+    }
+}
+
+pub(super) fn desktop_network(ui: &Ui) {
+    if let Err(error) = gtk::gio::Subprocess::newv(
+        &["/usr/bin/uflinux-settings", "--page", "network"].map(std::ffi::OsStr::new),
+        gtk::gio::SubprocessFlags::NONE,
+    ) {
+        ui.borrow().error.set_text(error.message());
+    }
 }
 
 // The network page is a graphical live-session detour. Keep disk step 3
@@ -223,12 +126,12 @@ pub(super) fn connect(ui: &Ui, page: ConnectionPage) {
     render(ui);
 }
 
-pub(super) fn cancel_auth(state: &Installer) {
-    if let Some(auth) = &state.setup.network.authentication
-        && let Some(client) = &state.setup.client
-    {
-        let _ = client.try_send(NetAction::AuthCancel { id: auth.id });
+pub(super) fn leave_network(state: &mut Installer) {
+    if let Some(app) = &state.setup.network {
+        app.leave();
     }
+    state.setup.network_view.take();
+    state.setup.network_notice.take();
 }
 
 pub(super) fn return_from_network(ui: &Ui, back: bool) -> bool {
@@ -236,7 +139,7 @@ pub(super) fn return_from_network(ui: &Ui, back: bool) -> bool {
     let Some(page) = state.connection_page.take() else {
         return false;
     };
-    cancel_auth(&state);
+    leave_network(&mut state);
     if page == ConnectionPage::BeforeStorage && back {
         state.wizard.previous();
     }

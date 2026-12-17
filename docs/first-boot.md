@@ -12,6 +12,10 @@ creates an administrator account and selects optional software. Offline setup
 works without any suites. **Get Started** opens the desktop or completing
 console once. Later logins use the ordinary password prompt.
 
+Graphical first boot uses the Settings Network page, including hidden and
+enterprise Wi-Fi, advanced Ethernet and Wi-Fi settings, additional routes and
+WireGuard. Settings shows the owner's saved connections after sign-in.
+
 ## Package boundaries
 
 | Package | Responsibility |
@@ -43,6 +47,9 @@ network access to the greeter, configures the console launchers and writes
 `/var/lib/uflinux/oobe/pending`. A temporary doas rule permits the greeter to
 run only `/usr/libexec/uflinux-oobe-backend --apply`. Installing or updating the
 APK alone leaves setup inactive.
+While setup is pending, the Settings system helper allows the greeter to save
+protected Wi-Fi profiles and additional routes. The authorization expires when
+the pending marker is removed.
 
 On boot, greetd starts the GTK wizard through the setup build of Cage.
 Language suggestions and manual keyboard changes update the keymap in place.

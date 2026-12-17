@@ -105,6 +105,13 @@ impl Taskbar {
         self.pinned.insert(to, item);
     }
 
+    /// Insert before a gap measured in the original button order.
+    pub fn insert_pin(&mut self, id: &str, gap: usize) {
+        let removing_before = self.pinned_index(id).is_some_and(|from| from < gap);
+        self.pin(id);
+        self.move_pinned(id, gap - usize::from(removing_before));
+    }
+
     /// Replace the catalog after a desktop-file change, regrouping existing windows.
     pub fn set_applications(&mut self, apps: Vec<Application>) {
         // Resolve desktop IDs before aliases, retaining catalog order on ties.
@@ -292,6 +299,19 @@ mod tests {
         assert_eq!(taskbar.groups().len(), 1);
     }
 
+    #[test]
+    fn inserting_pins_adjusts_for_the_dragged_button() {
+        let mut bar = Taskbar::default();
+        for id in ["a", "b", "c"] {
+            bar.insert_pin(id, 99);
+        }
+        bar.insert_pin("a", 2);
+        assert_eq!(bar.pinned(), ["b", "a", "c"]);
+        bar.insert_pin("C.desktop", 0);
+        assert_eq!(bar.pinned(), ["c", "b", "a"]);
+        bar.insert_pin("x", 1);
+        assert_eq!(bar.pinned(), ["c", "x", "b", "a"]);
+    }
     #[test]
     fn favorites_can_be_pinned_unpinned_and_reordered() {
         let mut taskbar = Taskbar::new(vec!["foot.desktop".into(), "nemo".into()]);

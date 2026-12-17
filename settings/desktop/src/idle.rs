@@ -5,7 +5,7 @@ use std::path::Path;
 
 #[derive(Default)]
 pub struct Idle {
-    running: RefCell<Option<([u16; 4], gio::Subprocess)>>,
+    running: RefCell<Option<([u16; 3], gio::Subprocess)>>,
 }
 
 impl Idle {
@@ -17,33 +17,33 @@ impl Idle {
             return;
         }
         let live = Path::new("/run/uflinux-live").exists();
-        let mut times = if battery { policy.battery } else { policy.ac };
+        let mut times = policy.timers(battery);
         if live {
-            times[1] = 0;
-            times[3] = 0;
+            times[2] = 0;
         }
         let mut running = self.running.borrow_mut();
         if running.as_ref().is_some_and(|(active, _)| *active == times) {
             return;
         }
-        if live && times == [0; 4] {
+        if live && times == [0; 3] {
             if let Some((_, child)) = running.take() {
                 child.send_signal(libc::SIGTERM);
             }
             return;
         }
         let mut args = vec!["/usr/bin/swayidle".to_owned(), "-w".into()];
-        let lock = "/usr/libexec/uflinux-lock";
         if !live {
-            args.extend(["before-sleep", lock, "lock", lock].map(String::from));
+            args.extend(["lock", "/usr/libexec/uflinux-lock"].map(String::from));
         }
         for (minutes, (action, resume)) in times.into_iter().zip([
             (
                 "brightnessctl -c backlight -s set 10%-",
                 "brightnessctl -c backlight -r",
             ),
-            (lock, ""),
-            ("pila msg action power-off-monitors", "pila msg action power-on-monitors"),
+            (
+                "pila msg action power-off-monitors",
+                "pila msg action power-on-monitors",
+            ),
             ("loginctl suspend", ""),
         ]) {
             if minutes == 0 {

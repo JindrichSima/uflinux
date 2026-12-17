@@ -46,6 +46,7 @@ struct Surface {
     window: gtk::ApplicationWindow,
     canvas: gtk::DrawingArea,
     grid: gtk::Fixed,
+    input: Rc<crate::desktop_grid::Grid>,
     color: RefCell<String>,
     /// The wallpaper entry currently painted on this output, if any.
     entry: RefCell<Option<(String, String)>>,
@@ -72,12 +73,15 @@ pub struct Background {
 }
 
 impl Background {
-    pub fn new(application: &gtk::Application) -> Rc<Self> {
+    pub fn new(
+        application: &gtk::Application,
+        notifications: &Rc<crate::notifications::Center>,
+    ) -> Rc<Self> {
         let background = Rc::new(Self {
             application: application.clone(),
             surfaces: RefCell::new(Vec::new()),
             appearance: RefCell::new(Appearance::default()),
-            icons: Rc::new(DesktopIcons::default()),
+            icons: DesktopIcons::new(notifications),
             images: Rc::new(Images::new()),
             on_change: RefCell::new(None),
         });
@@ -227,6 +231,7 @@ impl Background {
                         connector: connector.clone(),
                         window: surface.window.clone(),
                         grid: surface.grid.clone(),
+                        input: surface.input.clone(),
                     })
                 })
                 .collect(),
@@ -251,7 +256,7 @@ impl Background {
             // The wallpaper covers the whole output, so it reserves nothing and
             // lets the panel keep its exclusive zone.
             window.set_exclusive_zone(0);
-            window.set_keyboard_mode(KeyboardMode::None);
+            window.set_keyboard_mode(KeyboardMode::OnDemand);
         }
         let canvas = gtk::DrawingArea::new();
         let overlay = gtk::Overlay::new();
@@ -260,6 +265,12 @@ impl Background {
         grid.set_direction(gtk::TextDirection::Ltr);
         overlay.add_overlay(&grid);
         window.set_child(Some(&overlay));
+        let weak = Rc::downgrade(&self.icons);
+        let input = crate::desktop_grid::Grid::install(&overlay, move |method, request| {
+            if let Some(icons) = weak.upgrade() {
+                icons.action(method, request)
+            }
+        });
         let icons = Rc::downgrade(&self.icons);
         window.connect_realize(move |window| {
             if let Some(surface) = window.surface() {
@@ -282,6 +293,7 @@ impl Background {
             window,
             canvas,
             grid,
+            input,
             color: RefCell::new(String::new()),
             entry: RefCell::new(None),
             image: RefCell::new(None),

@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 #[serde(default)]
 pub struct Desktop {
     pub search: u32,
+    pub start_menu_search: bool,
     pub files: bool,
     pub hidden: bool,
     pub content: bool,
@@ -26,6 +27,7 @@ impl Default for Desktop {
     fn default() -> Self {
         Self {
             search: 0,
+            start_menu_search: false,
             files: true,
             hidden: false,
             content: false,
@@ -121,6 +123,20 @@ layer = {}
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn start_menu_search_is_opt_in() {
+        let legacy: Desktop = serde_json::from_str(r#"{"search":1}"#).unwrap();
+        assert!(!Desktop::default().start_menu_search);
+        assert!(!legacy.start_menu_search);
+        assert_eq!(legacy.search, 1);
+        let enabled = Desktop {
+            start_menu_search: true,
+            ..legacy
+        };
+        let saved = serde_json::to_string(&enabled).unwrap();
+        assert_eq!(serde_json::from_str::<Desktop>(&saved).unwrap(), enabled);
+    }
+
     #[test]
     fn dynamic_desktops_are_opt_in() {
         let defaults: Desktop = serde_json::from_str("{}").unwrap();

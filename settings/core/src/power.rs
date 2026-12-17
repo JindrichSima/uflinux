@@ -3,6 +3,37 @@ use crate::*;
 use std::{fs, path::Path};
 pub const POLICY: &str = "/etc/uflinux/power.json";
 pub const TLP_CONFIG: &str = "/etc/tlp.d/90-uflinux-profile.conf";
+pub const SESSION_RESTART: (&str, &str, &str) =
+    (mark("Restart"), "system-reboot-symbolic", "Reboot");
+pub const SESSION_SHUTDOWN: (&str, &str, &str) =
+    (mark("Shut down"), "system-shutdown-symbolic", "PowerOff");
+
+const fn mark(text: &str) -> &str {
+    text
+}
+
+pub async fn session_action(method: &str) -> Result<()> {
+    use glib::variant::ToVariant;
+
+    let connection = gio::bus_get_future(gio::BusType::System)
+        .await
+        .map_err(|error| error.to_string())?;
+    connection
+        .call_future(
+            Some("org.freedesktop.login1"),
+            "/org/freedesktop/login1",
+            "org.freedesktop.login1.Manager",
+            method,
+            Some(&(true,).to_variant()),
+            None,
+            gio::DBusCallFlags::ALLOW_INTERACTIVE_AUTHORIZATION,
+            120_000,
+        )
+        .await
+        .map(|_| ())
+        .map_err(|error| error.to_string())
+}
+
 pub fn parse_profile(state: &str) -> Option<PowerProfile> {
     match state.split_whitespace().next()? {
         "0" => Some(PowerProfile::Performance),
@@ -169,14 +200,21 @@ mod battery_tests {
     }
 }
 
-/// Minutes to dim, lock, switch displays off and suspend. Zero disables a timer.
+/// Minutes to dim, switch displays off and suspend. Zero disables a timer.
+/// The second array slot is reserved for compatibility with saved policies.
 #[derive(Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct IdlePolicy {
     pub ac: [u16; 4],
     pub battery: [u16; 4],
 }
+impl IdlePolicy {
+    pub fn timers(&self, battery: bool) -> [u16; 3] {
+        let [dim, _, display_off, suspend] = if battery { self.battery } else { self.ac };
+        [dim, display_off, suspend]
+    }
+}
 impl Default for IdlePolicy {
     fn default() -> Self {
-        Self { ac: [0, 10, 15, 0], battery: [3, 5, 6, 0] }
+        Self { ac: [0, 0, 15, 0], battery: [3, 0, 6, 0] }
     }
 }

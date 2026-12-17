@@ -9,7 +9,7 @@ import time
 import sys
 import select
 import pyatspi
-from gi.repository import GLib
+from gi.repository import Gio, GLib
 
 results = Path('/tmp/uflinux-settings-smoke-results')
 results.mkdir(exist_ok=True)
@@ -36,8 +36,9 @@ def command(*args):
         return
     with log.open('a') as stream:
         subprocess.run(args, check=True, stdout=stream, stderr=stream, timeout=20)
-def wait(predicate, description):
-    for _ in range(100):
+def wait(predicate, description, timeout=5):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
         while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
         try:
             result = predicate()
@@ -105,15 +106,33 @@ def diagnostics(kind, error, traceback):
         except OSError: pass
     sys.__excepthook__(kind, error, traceback)
 sys.excepthook = diagnostics
-def open_menu():
+def open_menu(search_enabled=True):
     assert not menu(), 'An earlier Start menu remained open'
     command('uflinux-desktop', '--start-menu', '--output', 'HEADLESS-1')
     wait(menu, 'Start menu did not appear')
-    wait(lambda: find('Search applications and files'), 'Search field is missing')
     wait(lambda: not find('Loading applications…'), 'Application catalog did not load')
-    assert find('Search applications and files').queryText().getText(0, -1) == '', 'Search was retained after hiding'
+    if search_enabled:
+        field = wait(lambda: find('Search applications and files'), 'Search field is missing')
+        assert field.queryText().getText(0, -1) == '', 'Search was retained after hiding'
+    else:
+        assert not find('Search applications and files'), 'Start search was on by default'
+        command('grim', str(results / 'start-menu-default.png'))
     assert not find('Back to favorites'), 'Application browser was retained after hiding'
-    command('grim', str(results / 'start-menu-default.png'))
+
+bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+def search_running():
+    return bus.call_sync('org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus',
+                         'NameHasOwner', GLib.Variant('(s)', ('org.uflinux.Search1',)),
+                         None, Gio.DBusCallFlags.NO_AUTO_START, 2000, None).unpack()[0]
+
+def set_start_search(enabled):
+    appearance = json.loads(subprocess.check_output(
+        ['uflinux-settingsctl', 'status'], text=True, timeout=10))['appearance']
+    appearance['desktop']['start_menu_search'] = enabled
+    subprocess.run(['uflinux-settingsctl', 'request'], input=json.dumps({
+        'action': 'set-appearance', 'appearance': appearance,
+    }), text=True, check=True, timeout=15)
+
 def search(text):
     field = wait(lambda: find('Search applications and files'), 'Search field is missing')
     assert field.queryEditableText().setTextContents(text)
@@ -174,6 +193,7 @@ def fixture(key, name, extra='', executable=None):
     path.write_text('[Desktop Entry]\nType=Application\nName=' + name + '\nComment=Launch catalog fixture\nKeywords=Unicode;Documents;LaunchProbe;\nIcon=utilities-terminal\nExec=' + (executable or '"' + str(helper) + '" "argument with spaces" %U') + '\n' + extra)
     created.append(path)
 fixture('visible', 'UFLinux Fixture Straße')
+fixture('keyboard', '000 UFLinux Keyboard Launch')
 fixture('hidden', 'UFLinux Fixture Hidden', 'Hidden=true\n')
 fixture('nodisplay', 'UFLinux Fixture NoDisplay', 'NoDisplay=true\n')
 fixture('only', 'UFLinux Fixture GNOME', 'OnlyShowIn=GNOME;\n')
@@ -182,6 +202,9 @@ fixture('try', 'UFLinux Fixture MissingTryExec', 'TryExec=/uflinux-test-does-not
 broken = apps / 'org.uflinux.NonexistentFixture.desktop'
 broken.write_text('[Desktop Entry]\nType=Application\nName=UFLinux Fixture Broken\nDBusActivatable=true\n')
 created.append(broken)
+search_file = Path.home() / f'UFLinuxStartSearchFile{os.getpid()}.txt'
+search_file.touch()
+created.append(search_file)
 command('update-desktop-database', str(apps))
 try:
     for _ in range(100):
@@ -189,6 +212,53 @@ try:
         if json.loads(status)['ready']: break
         time.sleep(.05)
     else: raise AssertionError('Resident Start menu was not prepared')
+    assert not search_running(), 'Search service already started before any search'
+    open_menu(search_enabled=False)
+    browse = wait(lambda: find('All Applications', 'button') or find('All Applications', 'push button'),
+                  'All Applications was missing with search off')
+    wait(lambda: browse.getState().contains(pyatspi.STATE_FOCUSED),
+         'Start did not focus All Applications with search off')
+    command('wtype', '-k', 'Return')
+    wait(lambda: find('Back to favorites'), 'Keyboard did not open All Applications')
+    command('wtype', '-k', 'Home')
+    wait(lambda: find('000 UFLinux Keyboard Launch'), 'Catalog did not show the keyboard fixture')
+    command('wtype', '-k', 'Return')
+    wait(lambda: marker.exists() and marker.read_text() == 'argument with spaces\n',
+         'Keyboard did not launch the selected application while search was off')
+    wait(lambda: not menu(), 'Launching from All Applications did not close Start')
+    marker.unlink()
+    (apps / 'uflinux-launcher-test-keyboard.desktop').unlink()
+    assert not search_running(), 'Opening Start without search activated its provider'
+
+    search_button = wait(lambda: find('Search', 'button') or find('Search', 'push button'),
+                         'Taskbar search button did not appear')
+    click(search_button)
+    wait(lambda: find('Search', 'frame'), 'Taskbar search did not open')
+    wait(search_running, 'Taskbar search did not start its provider on demand')
+    command('uflinux-desktop', '--hide')
+    wait(lambda: not find('Search', 'frame'), 'Taskbar search did not close')
+    command('wtype', '-M', 'logo', '-k', 's', '-m', 'logo')
+    wait(lambda: find('Search', 'frame'), 'Super+S did not open dedicated search')
+    command('uflinux-desktop', '--hide')
+    wait(lambda: not find('Search', 'frame'), 'Dedicated search did not close')
+
+    open_menu(search_enabled=False)
+    def column_width():
+        browse = find('All Applications', 'button') or find('All Applications', 'push button')
+        return max(0, surface_bounds(browse)[2]) if browse else None
+    expected_width = wait(column_width, 'Start menu column was not allocated')
+    set_start_search(True)
+    wait(lambda: find('Search applications and files'), 'Enabling search did not update open Start')
+    wait(lambda: column_width() == expected_width, 'Enabling search resized the Start menu column')
+    search(search_file.stem)
+    wait(lambda: find(search_file.name), 'Start search did not show the indexed file', timeout=30)
+    set_start_search(False)
+    wait(lambda: not find('Search applications and files') and not find(search_file.name),
+         'Disabling search left the entry or its results in Start')
+    wait(lambda: column_width() == expected_width, 'Disabling search resized the Start menu column')
+    assert menu(), 'Toggling search dismissed Start'
+    close_menu()
+    set_start_search(True)
     open_menu()
     assert find('Home', 'push button') or find('Home', 'button')
     assert not find('Power mode') and not find('Power settings…')
@@ -393,7 +463,7 @@ try:
     (results / 'start-menu.json').write_text(json.dumps({'gio_launch': True, 'unicode_search': True, 'visibility': True,
         'catalog_refresh': True, 'inline_errors': True, 'confirmation_cancel': True, 'super_keys': True,
         'outside_click': True, 'panel_toggle': True, 'small_display': True, 'fractional_scaling': True, 'output_removal': True, 'application_browser': True,
-        'unified_search': True}, indent=2) + '\n')
+        'unified_search': True, 'start_menu_search_opt_in': True}, indent=2) + '\n')
 except BaseException:
     diagnostics(*sys.exc_info())
     sys.excepthook = sys.__excepthook__
@@ -403,6 +473,7 @@ finally:
         for path in created: path.unlink(missing_ok=True)
         marker.unlink(missing_ok=True)
         if menu(): close_menu()
+        set_start_search(False)
         command('uflinux-settings', '--page', 'network')
     finally:
         keyboard.stdin.close()

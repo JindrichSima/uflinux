@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=85
+pkgrel=88
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -17,7 +17,7 @@ triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/a
 options="!check"
 makedepends="rsvg-convert python3 libjpeg-turbo-utils"
 builddir="$srcdir"
-source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names.json Road.webp ColdWarm.webp Carefree.opus DreamCulture.opus BellevueCanyon.mp4
+source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names.json Road.webp ColdWarm.webp Carefree.ogg DreamCulture.ogg BellevueCanyon.mp4
 	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
 	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync
@@ -49,8 +49,8 @@ build() {
 package() {
 	local samples="$pkgdir/usr/share/uflinux/samples"
 	python3 "$srcdir/uflinux-templates.py" "$samples"
-	install -m644 "$srcdir"/Road.webp "$srcdir"/ColdWarm.webp "$srcdir"/Carefree.opus \
-		"$srcdir"/DreamCulture.opus "$srcdir"/BellevueCanyon.mp4 "$samples/"
+	install -m644 "$srcdir"/Road.webp "$srcdir"/ColdWarm.webp "$srcdir"/Carefree.ogg \
+		"$srcdir"/DreamCulture.ogg "$srcdir"/BellevueCanyon.mp4 "$samples/"
 	install -d "$pkgdir/etc/skel" "$pkgdir/usr/share/licenses/uflinux-defaults"
 	install -m644 "$srcdir"/samples-NOTICE "$srcdir"/CC-BY-4.0.txt "$srcdir"/CC0-1.0.txt \
 		"$pkgdir/usr/share/licenses/uflinux-defaults/"
@@ -223,9 +223,9 @@ initramfs() {
 
 desktop() {
 	pkgdesc="UFlinux minimal desktop dependencies"
-	depends="uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
+	depends="desktop-file-utils uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel python3
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r9 libnotify uflinux-desktop>=0.1.0-r61 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r9 libnotify uflinux-desktop>=0.1.0-r66 uflinux-settings uflinux-screencapture gpu-screen-recorder
 		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
 		snapshot gnome-calculator gnome-characters gnome-font-viewer
 		fragments celluloid gnome-disk-utility file-roller
@@ -251,7 +251,7 @@ desktop() {
 	esac
 	depends="$depends $vaapi_drivers"
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
-	depends="$depends uflinux-files>=0.1.0-r41 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r21
+	depends="$depends uflinux-files>=0.1.0-r45 uflinux-files-desktop>=0.1.0-r45 uflinux-files-searchd uflinux-software>=0.1.0-r21
 		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -279,7 +279,7 @@ live() {
 	pkgdesc="Ephemeral UFlinux live session setup; never install on disk"
 	depends="uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		greetd greetd-openrc uflinux-regreet=0.2.0-r3 elogind elogind-openrc dbus dbus-openrc connman connman-openrc iwd iwd-openrc
-		mesa-dri-gallium font-noto font-noto-cjk uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r75 cage uflinux-setup-cage>=0.3.1-r0 dbus-x11"
+		mesa-dri-gallium font-noto font-noto-cjk uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r76 cage uflinux-setup-cage>=0.3.1-r0 dbus-x11"
 	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console usr/libexec/uflinux-live-session
 }
 
@@ -332,14 +332,14 @@ setup_common() {
 sha512sums="
 4e555016f48e5cc3269403c4ef7176e493c8aa03e19f1f856ca5363ceaabd97e9d410dec56a80b56c821f797611c6f6d6aa92a48728f2eded2fa85b016df7ecd  uflinux-templates.py
 20d33506741954a53082bc4ab547d6f15a44657b9d5d6aaf99ea23e70d5a2bfcfe17a2b4e6dbb41080c76f55a76dfccc0457dcff08f2524bcb24cb0a9db30cb1  uflinux-amberol
-230d95cccf318bb8c0b2b9b5cb19464a3ecfaf9b069d5af343f2b8de91ab764bc673162bbde01ff835b2147e1db1ef6d4b772c4b5c87c15f940fe48c937da7e4  uflinux-launchers.py
+b618daec7afb115a692671cdd3eccf49d8b65e5792df666bfd8b0e6c4a452cc54861af3007bbfa49f55423bb44d4279776dde3c96fd87759620c615961d9b94e  uflinux-launchers.py
 f0c7f20bb42e6bb6e6e3cad35d5331785a57563e92357081a306c253d853233ba1697ea743ecdb9d501fe1a96a43a43fd6db35f3b2dedc3be0547079d82b0f0a  launcher-names.json
 5d5d9505ee0e745a88cebf32055aa9f17002501a96f7c70b05913723a900151060e208457a4eac8f5c121959c9437b0197f05494e382642b71e8e9865282d102  Road.webp
 47c49783e4aa8e0b767c7bd6b056631ba3aaa30371a98cf078765cca964578afba80c9c746f3404e7e6ab7ea28623dea137ae859028b42f55a0efb4b81ed012a  ColdWarm.webp
-d194522eb245c1683757d14558f9e16b9428b65611814014cbaedb129c1bede61e690814815ca378a99dd8621c86777efcf51afb70fac478176c388bbb39eb00  Carefree.opus
-61a7dcdcba7393e5c80c75aed3e4a2a8d3e3ca775adc1535588556558a4370cfe4173e7dedc641d8e956dca7bbd0d63c0e61fd6bd7d8d6f022069fcf6d54a9d8  DreamCulture.opus
+a1f49858d48e44bd824c580ce86c9b692e8f0f4e74d435f44c3cb4d32eeb3373b441542becabbfdacf8ff8776ff266615403b471d85611af86e54a2f3129918e  Carefree.ogg
+941835f95e489881b7c1ed4b91334d161b22c42900495dc5f2c33b84446417b9e2d2d5f6f291b9b6f1657f70047e7ff429d84548b96e6ee49eebb12da50fba7d  DreamCulture.ogg
 506d94047b53ca8245e85ddbd2db6f84d6c01aa8ad1936169ffcf8efa60ad57f09184b3191210467928643c47f2c81175ba9c14e7753f2fb38b405fbb311c6d3  BellevueCanyon.mp4
-709571fa08f119bd6d8fffab12302e7cfa9cf1a3756215d8cc55f39f2a4ac9635c632fc36436effa408830ea7b8ba21537c77c9918235eb0bbae0cd787d047cf  samples-NOTICE
+5b86e42a5b01021c2e0d88e3dbffc8b66ae5908ecbce80c05f68ef64ddbde6b4ddf1f1274637033a0c331a302c8b2009f8096842ad3136aa4567ca0d52417ad6  samples-NOTICE
 520e5d53a5aed9c95e8d69ab1d9ef5e91492b141d07f0699dd77d91c292fa12b3fdd05aa01d7567a18e5f6bca28a888f78b117405454b2f24a3bb5ff77384768  CC-BY-4.0.txt
 1eb4436f8d58766cbe99db97e5e8c0db8a706376afd291c337de1ba7a6b066d3791dc85ad034bdd54ea336bed6e6e8e7a037d8b04b2773c9c7517b9d9921d1fa  CC0-1.0.txt
 77670881041bbaf73bf7f29c0ab57c6ac727d31eabb62f1fc88a673c4ff3b8acdab5b0a8e824a2854e5061c16a0927e3cea6964cf3f0f9e7655038ed0e343fc0  uflinux-live-intel.modules
@@ -394,7 +394,7 @@ a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc4
 dc7c3404477bb9a9b859bc515eaedb86daf90f88546cdf15f5db0ae13e36cfc9b2ce20f0878d5863e6bdd8094b70c02c9e93c87cfbf17eb42cc9a5004fd2a0f2  gtk-settings.ini
 752cdb2f0f4774ac6966033edc989456764cf8fe9a2a97918c75ecfd47b2dacb567e98ede00168f780a8fc97ae6e413bb550ebd2323cb4aefb578469d9338a4d  flathub.flatpakrepo
 a3a818c30f8b64e87ceaf6782c410cc0a64cab43bfd284614309c171729c87fbb2e8f3bea7efe8675819400c14a3e0ff7d6518519acb7ed330283ca6cc02a3a3  flatpark.flatpakrepo
-d2d0aa7fe7e4612c100a7fa8508bab0a4ed9039f78bdc0ea8969290413726b3a7a04432635dc78dafae0415d96ef3180340c0d6e92c6d8ab6f47f8e38e0a68f8  uflinux-mimeapps.list
+c695c493550386d622db35d800616b5c7c748a2ec0907ac0dc3606d00aa682844115f757094ec3466a197097e97e1041550e3515b538eda18eed4117a3508270  uflinux-mimeapps.list
 4df98903c55a8587047a267a2fed42ac0ab19eb30e265572417f9a7cca8428ebd34733dca756d0c14bcf6e770a97d33da6a25f9074663ea230f30363fb473a9b  uflinux-alpine-package.xml
 793d708817025d97524142ee2c0f06f9ce02fe66a95e7fe251b366ebcadc6ffd5561ca04065b8e64718b88d555684bc7a2b150a1e3a4e57eb8ef1a0b098f1fc7  90-uflinux.gschema.override
 1209352f7b7d7d06bb842aafd88dfb4bfe0fabee3c734bc58308c482683767644d1c941da8d8a5e4c9dfc6f84415821c223d44b372e18da35459499e22567308  45-uflinux-fonts.conf

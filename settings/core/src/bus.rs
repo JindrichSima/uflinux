@@ -280,6 +280,35 @@ pub async fn execute(action: &crate::Action) -> Result<serde_json::Value> {
     let result = session_with_timeout("Execute", Some(&raw), timeout_for(action)).await?;
     serde_json::from_str(&result).map_err(|e| e.to_string())
 }
+pub async fn execute_system(
+    connection: &gio::DBusConnection,
+    operation: &crate::SystemAction,
+) -> Result<serde_json::Value> {
+    let request = serde_json::to_string(operation).map_err(|_| "Cannot encode system operation")?;
+    let reply = call_with_timeout(
+        connection,
+        crate::SYSTEM_NAME,
+        crate::SYSTEM_PATH,
+        crate::SYSTEM_NAME,
+        "Execute",
+        Some(&(request,).to_variant()),
+        timeout_for_system(operation),
+    )
+    .await?;
+    let raw = reply.get::<(String,)>().ok_or("Invalid system response")?.0;
+    serde_json::from_str(&raw).map_err(|_| "Invalid system response".into())
+}
+
+pub fn error_message(mut message: &str) -> &str {
+    while message.starts_with("GDBus.Error:") {
+        let Some((_, text)) = message.split_once(": ") else {
+            break;
+        };
+        message = text;
+    }
+    message
+}
+
 pub type Properties = HashMap<String, glib::Variant>;
 pub fn properties(v: &glib::Variant) -> Properties {
     v.get().unwrap_or_default()

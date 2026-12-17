@@ -13,11 +13,12 @@ Files, or move it to Trash. Escape dismisses the menu. Read-only desktops
 disable Move to Trash.
 
 The left column contains Files, Terminal, Settings and the default web browser
-when installed. All Applications opens the alphabetical catalog. Typing in
-Search shows indexed applications first, then matching file and folder names
-from the file manager's configured search roots. Local application matches
-supplement the index when localized names or keywords differ, and remain
-available if the search service is absent. Applications launch through GIO
+when installed. All Applications opens the alphabetical catalog. The Start menu
+search box is off by default. Turn it on in Settings → Desktop → Show search in
+Start menu. Opening Start with search off skips the search service. The taskbar
+search button and Super+S open a separate Search view on demand. Search shows
+indexed applications first, then matching file and folder names from the file
+manager's configured search roots. Applications launch through GIO
 desktop-entry handling. Files and folders open in their default applications.
 Every result row shows its icon with the program or file name vertically centered
 against it, so the text stays level with the icon instead of sitting at the top of
@@ -32,7 +33,8 @@ Log out, Restart and Shut down require confirmation with Cancel selected by defa
 Suspend is immediate. Unavailable elogind actions are disabled. Authorization
 errors appear inside the menu. Power-button policy remains in Settings.
 
-Search receives focus on opening. Arrow keys navigate results and Enter
+Start focuses All Applications when its search box is off. When search is
+available, it receives focus on opening. Arrow keys navigate results and Enter
 opens the selection. Escape first cancels confirmation, then clears search,
 returns from All Applications and finally closes the menu. Outside clicks close
 it immediately. Start and the Network, Sound and Power menus replace each other while a full Settings
@@ -53,8 +55,9 @@ for measurements and remaining release checks.
 
 `uflinux-desktop --daemon` starts or ensures the hidden resident process.
 `--hide` dismisses it, `--status` reports readiness and visibility, and `--quit`
-ends it explicitly. Closing the menu resets search, selection and confirmations;
-it does not destroy the catalog or widgets. Desktop-file changes refresh the
+ends it explicitly. Closing the menu releases its search controls and resets
+selection and confirmations. The application catalog and launcher widgets stay
+ready for the next opening. Desktop-file changes refresh the
 catalog while hidden, and monitor removal dismisses the menu. Resident memory
 is part of the desktop's background cost; the old nonresident measurements in
 the validation record do not establish this version's memory or latency.
@@ -86,9 +89,20 @@ window at a time. Narrow displays keep the horizontal scroller instead.
 Settings → Appearance → Window previews controls both these
 images and Pila's Alt+Tab previews. With previews disabled, hover cards
 retain window titles and the switcher omits thumbnail images.
-Pinned buttons can be rearranged by dragging one onto another. The new
-order is written back to the same file, and an unreadable file falls back
-to the defaults rather than blocking the panel. The clock opens a popover with a
+Drag an app from Start or the Applications page in Files to the desktop to
+create a symbolic link. Drop it between taskbar launchers to pin it there.
+Dragging a pin changes its position on the taskbar. Pins stay on the taskbar.
+
+Ctrl-click or drag a rectangle to select several desktop icons. Drag the
+selection to move the group. The outlines show the nearest free space that
+preserves the layout. A group stays put if it cannot fit. Only a single
+installed app shortcut can move from the desktop to the taskbar at a time.
+
+Dragging a desktop shortcut for an installed app to the taskbar moves any
+existing pin to the drop position. Once the order is saved, the desktop
+shortcut goes to Trash. Standalone launchers stay on the desktop.
+
+The clock opens a popover with a
 month-navigable calendar and a notification centre that reads Mako's list while
 the popover is open and dismisses notifications individually or together. Mako
 itself is styled as dark rounded cards grouped by summary, anchored bottom-right

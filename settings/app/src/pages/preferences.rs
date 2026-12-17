@@ -5,27 +5,57 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
     let internet = group(parent, "Internet");
     let documents = group(parent, "Files and Documents");
     let media = group(parent, "Media");
+    let mut refreshers = Vec::new();
     for (name, types) in [
         (
             "Web browser",
-            vec!["x-scheme-handler/http", "x-scheme-handler/https"],
+            &[
+                "x-scheme-handler/http",
+                "x-scheme-handler/https",
+                "text/html",
+                "application/xhtml+xml",
+            ][..],
         ),
-        ("Email", vec!["x-scheme-handler/mailto"]),
-        ("File manager", vec!["inode/directory"]),
-        ("Text", vec!["text/plain"]),
-        ("PDF", vec!["application/pdf"]),
-        ("Images", vec!["image/png", "image/jpeg", "image/webp"]),
-        ("Music", vec!["audio/mpeg", "audio/ogg", "audio/flac"]),
-        ("Video", vec!["video/mp4", "video/x-matroska"]),
+        ("Email", &["x-scheme-handler/mailto", "message/rfc822"]),
+        ("File manager", &["inode/directory"]),
+        ("Text", &["text/plain"]),
+        ("PDF", &["application/pdf"]),
+        (
+            "Images",
+            &[
+                "image/png",
+                "image/jpeg",
+                "image/webp",
+                "image/gif",
+                "image/avif",
+                "image/tiff",
+                "image/svg+xml",
+            ],
+        ),
+        (
+            "Music",
+            &[
+                "audio/mpeg",
+                "audio/ogg",
+                "audio/x-opus+ogg",
+                "audio/x-vorbis+ogg",
+                "audio/flac",
+                "audio/vnd.wave",
+                "audio/mp4",
+            ],
+        ),
+        (
+            "Video",
+            &[
+                "video/mp4",
+                "video/x-matroska",
+                "video/webm",
+                "video/quicktime",
+                "video/mpeg",
+                "video/x-msvideo",
+            ],
+        ),
     ] {
-        let mut choices = Vec::<gio::AppInfo>::new();
-        for mime in &types {
-            for candidate in gio::AppInfo::all_for_type(mime) {
-                if !choices.iter().any(|a| a.equal(&candidate)) {
-                    choices.push(candidate);
-                }
-            }
-        }
         let group = match name {
             "Web browser" | "Email" => &internet,
             "Images" | "Music" | "Video" => &media,
@@ -41,53 +71,96 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
             "Video" => "video-x-generic-symbolic",
             _ => "x-office-document-symbolic",
         };
-        if choices.is_empty() {
-            let row = info(name, "No application installed", symbol);
-            row.set_sensitive(false);
-            group.add(&row);
-            continue;
-        }
-        let names = choices
-            .iter()
-            .map(|a| a.display_name().to_string())
-            .collect::<Vec<_>>();
-        let refs = names.iter().map(String::as_str).collect::<Vec<_>>();
-        let current = gio::AppInfo::default_for_type(types[0], false);
-        let drop = combo_row(
-            group,
-            name,
-            &refs,
-            current
-                .as_ref()
-                .and_then(|c| choices.iter().position(|a| a.equal(c)))
-                .map(|p| p as u32)
-                .unwrap_or(gtk::INVALID_LIST_POSITION),
-        );
+        let drop = combo_row(group, name, &[], gtk::INVALID_LIST_POSITION);
         let app_icon = icon(symbol, 24);
-        if let Some(icon) = current.and_then(|app| app.icon()) {
-            app_icon.set_from_gicon(&icon);
-        }
         drop.add_prefix(&app_icon);
         combo_enable_search(&drop, true);
+        let choices = Rc::new(RefCell::new(Vec::<gio::AppInfo>::new()));
         let weak = Rc::downgrade(app);
+        let model = choices.clone();
         drop.connect_selected_notify(move |drop| {
-            if let Some(info) = choices.get(drop.selected() as usize) {
-                if let Some(icon) = info.icon() {
-                    app_icon.set_from_gicon(&icon);
-                } else {
-                    app_icon.set_icon_name(Some(symbol));
+            let Some(info) = model.borrow().get(drop.selected() as usize).cloned() else {
+                return;
+            };
+            for &mime in types {
+                // Include aliases, inherited types (Ogg Opus inherits
+                // audio/ogg), and distribution-added associations.
+                if !gio::AppInfo::all_for_type(mime)
+                    .iter()
+                    .any(|a| a.equal(&info))
+                {
+                    continue;
                 }
-                for mime in &types {
-                    if let Err(error) = info.set_as_default_for_type(mime) {
-                        if let Some(app) = weak.upgrade() {
-                            app.error(error.message());
-                        }
-                        break;
+                if let Err(error) = info.set_as_default_for_type(mime) {
+                    if let Some(app) = weak.upgrade() {
+                        app.error(error.message());
                     }
+                    break;
                 }
             }
         });
+        let drop = drop.downgrade();
+        let refresh = move || {
+            let Some(drop) = drop.upgrade() else { return };
+            let mut list = Vec::<gio::AppInfo>::new();
+            let current = gio::AppInfo::default_for_type(types[0], false);
+            // The configured handler can be valid even when mimeinfo.cache is
+            // unavailable during a package update.
+            // Offer handlers for the category's primary type. For example,
+            // support for TIFF alone does not make a PDF reader an image viewer.
+            for candidate in current
+                .iter()
+                .cloned()
+                .chain(gio::AppInfo::all_for_type(types[0]))
+            {
+                if !list.iter().any(|a| a.equal(&candidate)) {
+                    list.push(candidate);
+                }
+            }
+            list.sort_by_cached_key(|a| a.display_name().to_lowercase());
+            let selected = current
+                .as_ref()
+                .and_then(|c| list.iter().position(|a| a.equal(c)))
+                .map_or(gtk::INVALID_LIST_POSITION, |i| i as u32);
+            let names = list.iter().map(|a| a.display_name()).collect::<Vec<_>>();
+            let refs = names.iter().map(|s| s.as_str()).collect::<Vec<_>>();
+            // Setting a model can synchronously select the first item.
+            choices.borrow_mut().clear();
+            drop.set_sensitive(!list.is_empty());
+            drop.set_subtitle(&if list.is_empty() {
+                crate::widgets::tr("No application installed")
+            } else {
+                glib::GString::default()
+            });
+            drop.set_model(Some(&gtk::StringList::new(&refs)));
+            drop.set_selected(selected);
+            if let Some(icon) = current.and_then(|app| app.icon()) {
+                app_icon.set_from_gicon(&icon);
+            } else {
+                app_icon.set_icon_name(Some(symbol));
+            }
+            choices.replace(list);
+        };
+        refresh();
+        refreshers.push(refresh);
     }
+    let monitor = gio::AppInfoMonitor::get();
+    let refreshers = Rc::new(refreshers);
+    let pending = Rc::new(std::cell::Cell::new(false));
+    let handler = monitor.connect_changed(move |_| {
+        if pending.replace(true) {
+            return;
+        }
+        let pending = pending.clone();
+        let refreshers = refreshers.clone();
+        glib::timeout_add_local_once(std::time::Duration::from_millis(180), move || {
+            pending.set(false);
+            for refresh in refreshers.iter() {
+                refresh();
+            }
+        });
+    });
+    parent.add_weak_ref_notify_local(move || monitor.disconnect(handler));
     subpage(
         app,
         &group(parent, ""),
@@ -270,55 +343,51 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
     settings.add(&sync);
     settings.add(&servers);
     let timezone_group = group(parent, "Time zone");
-    let mut zones = vec!["UTC".to_string()];
-    for line in fs::read_to_string("/usr/share/zoneinfo/zone1970.tab")
-        .unwrap_or_default()
-        .lines()
-        .filter(|l| !l.starts_with('#'))
-    {
-        if let Some(zone) = line.split('\t').nth(2) {
-            zones.push(zone.to_string());
-        }
-    }
-    zones.sort();
-    zones.dedup();
-    let names = zones.iter().map(String::as_str).collect::<Vec<_>>();
-    let timezone = combo_row(
-        &timezone_group,
-        "Region / city",
-        &names,
-        zones
-            .iter()
-            .position(|z| z == &app.state.borrow().datetime.timezone)
-            .unwrap_or_else(|| zones.iter().position(|z| z == "UTC").unwrap_or(0)) as u32,
-    );
-    // Several hundred zones: the list has to be searched, not scrolled.
-    combo_enable_search(&timezone, true);
-    let zone = timezone.downgrade();
+    let current_zone = info("Region / city", "", "preferences-system-time-symbolic");
+    timezone_group.add(&current_zone);
+    let selected = Rc::new(RefCell::new(None::<String>));
+    let choice = selected.clone();
     let apply = button(app, "Apply", move || Action::System {
         operation: SystemAction::SetTimezone {
-            timezone: combo_text(&timezone),
+            timezone: choice.borrow().clone().unwrap_or_default(),
         },
     });
     apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Apply time zone"))]);
-    let target = apply.downgrade();
-    let changed_zone = zone.clone();
-    let weak = Rc::downgrade(app);
-    let update = move || {
-        if let (Some(row), Some(button), Some(app)) =
-            (zone.upgrade(), target.upgrade(), weak.upgrade())
-        {
-            let value = combo_text(&row);
-            button
-                .set_sensitive(!value.is_empty() && value != app.state.borrow().datetime.timezone);
-        }
-    };
-    let changed = update.clone();
-    if let Some(row) = changed_zone.upgrade() {
-        row.connect_selected_notify(move |_| changed());
-    }
-    app.bind_for(Surface::Full, &apply, move |_| update());
     timezone_group.set_header_suffix(Some(&apply));
+    let choose = selected.clone();
+    let weak = Rc::downgrade(app);
+    let target = apply.downgrade();
+    let row = current_zone.downgrade();
+    let picker = crate::timezone_ui::Picker::new(
+        parent,
+        &app.state.borrow().datetime.timezone,
+        &|message| tr(message).to_string(),
+        move |zone| {
+            if let (Some(app), Some(apply), Some(row)) =
+                (weak.upgrade(), target.upgrade(), row.upgrade())
+            {
+                apply.set_sensitive(zone != app.state.borrow().datetime.timezone);
+                row.set_subtitle(&zone);
+                choose.replace(Some(zone));
+            }
+        },
+    );
+    let target = apply.downgrade();
+    let row = current_zone.downgrade();
+    app.bind_for(Surface::Full, &apply, move |state| {
+        if let (Some(apply), Some(row)) = (target.upgrade(), row.upgrade()) {
+            let zone = &state.datetime.timezone;
+            let mut selected = selected.borrow_mut();
+            if selected.as_ref() == Some(zone) {
+                *selected = None;
+            }
+            apply.set_sensitive(selected.is_some());
+            if selected.is_none() {
+                picker.select(zone);
+                row.set_subtitle(zone);
+            }
+        }
+    });
     let manual = group(parent, "");
     subpage(
         app,

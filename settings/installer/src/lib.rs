@@ -1,3 +1,10 @@
+#[path = "../../shared/append.rs"]
+mod append;
+mod app;
+#[path = "../../shared/pages/network.rs"]
+mod network_page;
+#[path = "../../app/src/widgets.rs"]
+mod widgets;
 mod keymap;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
@@ -5,6 +12,8 @@ mod oobe;
 mod session;
 use session::ConnectionPage;
 mod software;
+#[path = "../../shared/timezone_ui.rs"]
+mod timezone_ui;
 use adw::prelude::*;
 use gtk::glib;
 use std::{cell::RefCell, collections::VecDeque, rc::Rc};
@@ -12,7 +21,7 @@ use uflinux_installer_core::*;
 
 type Ui = Rc<RefCell<Installer>>;
 enum Update {
-    Connections(Result<Network, String>),
+    ConnectivityChanged,
     SignedIn(bool),
     Disks(Result<Discovery, String>),
     Phase(Event),
@@ -28,6 +37,7 @@ struct Installer {
     live: Option<std::path::PathBuf>,
     connection_page: Option<ConnectionPage>,
     connect: gtk::Button,
+    live_desktop: bool,
     setup: oobe::Setup,
     wizard: Wizard,
     window: adw::ApplicationWindow,
@@ -45,6 +55,7 @@ struct Installer {
     detail: gtk::Label,
     stages: gtk::Label,
     skipped: Vec<String>,
+    network_transfer_failed: bool,
     reply: Option<std::sync::mpsc::Sender<bool>>,
     log: gtk::TextBuffer,
     loading: bool,
@@ -146,6 +157,10 @@ fn navigation(ui: &Ui) {
         state
             .connect
             .set_sensitive(!state.runs && !connecting && w.step != 7);
+    }
+    if state.live_desktop {
+        state.connect.set_tooltip_text(Some(&tr(install_msg("Connect to a network"))));
+        state.connect.set_sensitive(!state.runs && w.step != 7);
     }
     session::power(&state);
     // Network is inserted before storage in the graphical live session only.
@@ -323,62 +338,6 @@ fn timezone(ui: &Ui, page: &gtk::Box, language: Language) {
         ui.borrow().wizard.timezone.clone(),
     );
 
-    let search = gtk::SearchEntry::builder()
-        .placeholder_text(tr("Find a city or time zone"))
-        .build();
-    page.append(&search);
-    let model = gtk::StringList::new(&[]);
-    let selection = gtk::SingleSelection::new(Some(model.clone()));
-    selection.set_autoselect(false);
-    selection.set_can_unselect(true);
-    let factory = gtk::SignalListItemFactory::new();
-    factory.connect_setup(|_, object| {
-        let Some(item) = object.downcast_ref::<gtk::ListItem>() else {
-            return;
-        };
-        let row = label("");
-        row.set_margin_top(7);
-        row.set_margin_bottom(7);
-        row.set_margin_start(10);
-        item.set_child(Some(&row));
-    });
-    factory.connect_bind(|_, object| {
-        let Some(item) = object.downcast_ref::<gtk::ListItem>() else {
-            return;
-        };
-        if let (Some(row), Some(value)) = (
-            item.child().and_downcast::<gtk::Label>(),
-            item.item().and_downcast::<gtk::StringObject>(),
-        ) {
-            row.set_label(&value.string().replace('_', " "));
-        }
-    });
-    let list = gtk::ListView::new(Some(selection.clone()), Some(factory));
-    list.add_css_class("boxed-list");
-    let zone_scroll = gtk::ScrolledWindow::builder()
-        .min_content_height(100)
-        .max_content_height(175)
-        .propagate_natural_height(true)
-        .child(&list)
-        .build();
-    page.append(&zone_scroll);
-    let populate = |model: &gtk::StringList, query: &str| {
-        let names = zones::search(query)
-            .map(|zone| zone.id.as_str())
-            .collect::<Vec<_>>();
-        model.splice(0, model.n_items(), &names);
-    };
-    populate(&model, "");
-    if let Some(i) = zones::all()
-        .iter()
-        .position(|z| z.id == ui.borrow().wizard.timezone)
-    {
-        selection.set_selected(i as u32);
-    }
-    search.connect_search_changed({
-        let model = model.clone();
-        move |entry| populate(&model, &entry.text())
-    });
     let select = {
         let link = Rc::downgrade(ui);
         let map = map.clone();
@@ -395,16 +354,12 @@ fn timezone(ui: &Ui, page: &gtk::Box, language: Language) {
             zone_time(ui.borrow().sender.clone(), zone);
         }
     };
-    list.connect_activate({
-        let select = select.clone();
-        let model = model.clone();
-        move |_, index| {
-            if let Some(zone) = model.string(index) {
-                select(zone.into());
-            }
-        }
-    });
-    list.set_single_click_activate(true);
+    let picker = timezone_ui::Picker::new(
+        page,
+        &ui.borrow().wizard.timezone,
+        &tr,
+        select.clone(),
+    );
     let gesture = gtk::GestureClick::new();
     gesture.connect_released(move |gesture, _, x, y| {
         let Some(widget) = gesture.widget() else {
@@ -415,11 +370,7 @@ fn timezone(ui: &Ui, page: &gtk::Box, language: Language) {
             90.0 - y / f64::from(widget.height()) * 180.0,
         ) {
             select(zone.id.clone());
-            if let Some(i) = (0..model.n_items())
-                .find(|&i| model.string(i).is_some_and(|s| s == zone.id.as_str()))
-            {
-                selection.set_selected(i);
-            }
+            picker.select(&zone.id);
         }
     });
     map.add_controller(gesture);
@@ -668,6 +619,7 @@ fn render(ui: &Ui) {
         (state.page.clone(), state.wizard.step, state.wizard.language)
     };
     navigation(ui);
+    app::set_language(language);
     let tr = |key: &str| translate(key, language);
     let setup = ui.borrow().wizard.mode == Mode::FirstBoot;
     let cage = ui.borrow().live.is_some();
@@ -803,10 +755,7 @@ fn render(ui: &Ui) {
         }
         1 if setup && ui.borrow().setup.keyboard => {
             locale_choice(ui, &page, Kind::Keyboard, language);
-            let entry = gtk::Entry::builder()
-                .placeholder_text(tr(mark("Type here to test your keyboard")))
-                .build();
-            page.append(&entry);
+            page.append(&locale_ui::keyboard_test_entry(&tr));
         }
         1 => {
             locale_choice(ui, &page, Kind::Region, language);
@@ -816,11 +765,7 @@ fn render(ui: &Ui) {
             if !setup {
                 locale_choice(ui, &page, Kind::Keyboard, language);
                 if cage {
-                    page.append(
-                        &gtk::Entry::builder()
-                            .placeholder_text(tr(install_msg("Type here to test your keyboard")))
-                            .build(),
-                    );
+                    page.append(&locale_ui::keyboard_test_entry(&tr));
                 }
             }
         }
@@ -906,6 +851,9 @@ fn render(ui: &Ui) {
             if setup {
                 return;
             }
+            if state.wizard.mode == Mode::Standard {
+                page.append(&label(&tr(NETWORK_TRANSFER)));
+            }
             let warning = label(&tr(if state.wizard.prepared {
                 install_msg("Boot files and bootloader sectors may be replaced.")
             } else {
@@ -950,6 +898,11 @@ fn render(ui: &Ui) {
             page.append(&state.bar);
             page.append(&state.detail);
             page.append(&state.stages);
+            if state.network_transfer_failed {
+                let warning = label(&tr(NETWORK_TRANSFER_FAILED));
+                warning.add_css_class("warning");
+                page.append(&warning);
+            }
             if !state.skipped.is_empty() {
                 let warning = label(&format!("{} · {}", tr(SKIPPED), state.skipped.join(", ")));
                 warning.add_css_class("warning");
@@ -1005,7 +958,7 @@ fn advance(ui: &Ui) {
                 return;
             }
             if state.wizard.step == 3 {
-                session::cancel_auth(&state);
+                session::leave_network(&mut state);
             }
         }
         if state.wizard.step < 6 {
@@ -1041,6 +994,7 @@ fn advance(ui: &Ui) {
                 }
                 state.wizard.repeat.clear();
                 state.runs = true;
+                state.network_transfer_failed = false;
                 software::progress(&state, &Progress::default());
                 state.phase.set_text(&translate(
                     if state.wizard.mode == Mode::FirstBoot {
@@ -1094,6 +1048,7 @@ fn build(
     keymap: keymap::Keymap,
 ) {
     let cage = live.is_some();
+    let live_desktop = !cage && !first && std::path::Path::new("/run/uflinux-live").is_file();
     let setup = oobe::Setup::default();
     let view = adw::ToolbarView::new();
     let content = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -1184,6 +1139,8 @@ fn build(
         session::first_frame(&window, Some(dir.clone()));
     } else if first {
         session::first_frame(&window, None);
+    } else if live_desktop {
+        header.pack_end(&connect);
     }
     view.add_top_bar(&header);
     let page = gtk::Box::new(gtk::Orientation::Vertical, 16);
@@ -1222,6 +1179,7 @@ fn build(
         live,
         connection_page: None,
         connect: connect.clone(),
+        live_desktop,
         wizard: if first {
             Wizard::first_boot()
         } else {
@@ -1243,6 +1201,7 @@ fn build(
         detail: label(""),
         stages: label(""),
         skipped: Vec::new(),
+        network_transfer_failed: false,
         reply: None,
         log: gtk::TextBuffer::new(None),
         loading: false,
@@ -1259,6 +1218,23 @@ fn build(
             }
         });
     }
+    if live_desktop {
+        let link = Rc::downgrade(&ui);
+        connect.connect_clicked(move |_| {
+            if let Some(ui) = link.upgrade() {
+                session::desktop_network(&ui);
+            }
+        });
+        let link = Rc::downgrade(&ui);
+        window.connect_is_active_notify(move |window| {
+            if window.is_active()
+                && let Some(ui) = link.upgrade()
+                && !ui.borrow().runs
+            {
+                software::probe(&ui);
+            }
+        });
+    }
     back.connect_clicked({
         let link = Rc::downgrade(&ui);
         move |_| {
@@ -1271,6 +1247,9 @@ fn build(
                     return session::connect(&ui, ConnectionPage::BeforeStorage);
                 }
                 if step > 0 && step < 7 {
+                    if first && step == 3 {
+                        session::leave_network(&mut ui.borrow_mut());
+                    }
                     {
                         let mut state = ui.borrow_mut();
                         if first && step == 1 && state.setup.keyboard {
@@ -1355,37 +1334,15 @@ fn build(
                             dialog.present(Some(&state.window));
                         }
                     }
-                    Update::Connections(result) => {
-                        let mut state = ui.borrow_mut();
-                        let current =
-                            (first && state.wizard.step == 3) || state.connection_page.is_some();
-                        match result {
-                            Ok(n) => {
-                                let typing = n.authentication.is_some()
-                                    && n.authentication.as_ref().map(|a| a.id)
-                                        == state
-                                            .setup
-                                            .network
-                                            .authentication
-                                            .as_ref()
-                                            .map(|a| a.id);
-                                let check = n.state != state.setup.network.state;
-                                state.setup.network = n;
-                                drop(state);
-                                if check
-                                    && (current
-                                        || (cage && matches!(ui.borrow().wizard.step, 5 | 6)))
-                                {
-                                    software::probe(&ui);
-                                }
-                                if current && !typing {
-                                    render(&ui);
-                                }
-                            }
-                            Err(e) if current => {
-                                state.error.set_text(&translate(&e, state.wizard.language))
-                            }
-                            _ => {}
+                    Update::ConnectivityChanged => {
+                        let state = ui.borrow();
+                        let on_network = state.connection_page.is_some()
+                            || (first && state.wizard.step == 3);
+                        let refresh = on_network
+                            || ((first || cage) && matches!(state.wizard.step, 5 | 6));
+                        drop(state);
+                        if refresh {
+                            software::probe(&ui);
                         }
                     }
                     Update::Disks(result) => {
@@ -1423,16 +1380,15 @@ fn build(
                                 let _ = sender.send_blocking(Update::Sizes(suite_sizes()));
                             });
                         }
-                        let refresh = if state.connection_page.is_some()
-                            || (first && state.wizard.step == 3)
-                        {
-                            state.setup.network.authentication.is_none()
-                        } else {
-                            matches!(state.wizard.step, 5 | 6)
-                                || (!first && !cage && state.wizard.step == 0)
-                        };
+                        let on_network = state.connection_page.is_some()
+                            || (first && state.wizard.step == 3);
+                        let refresh = matches!(state.wizard.step, 5 | 6)
+                            || (!first && !cage && state.wizard.step == 0);
                         drop(state);
-                        if refresh {
+                        if on_network {
+                            navigation(&ui);
+                            session::refresh_network_notice(&ui);
+                        } else if refresh {
                             render(&ui);
                         }
                     }
@@ -1470,6 +1426,7 @@ fn build(
                                 dialog.present(Some(&state.window));
                             }
                             "skipped" => state.skipped.push(name),
+                            "network-transfer-failed" => state.network_transfer_failed = true,
                             "progress" => {
                                 if let Some(progress) = event.progress {
                                     software::progress(&state, &progress);

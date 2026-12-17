@@ -137,7 +137,7 @@ pub fn run(
         if interactive
             && let Some(data) = line.strip_prefix(b"UFLINUX-EVENT ")
             && let Ok(mut item) = serde_json::from_slice::<Event>(data)
-            && (matches!(item.event.as_str(), "retry" | "skipped")
+            && (matches!(item.event.as_str(), "retry" | "skipped" | "network-transfer-failed")
                 || (item.event == "progress"
                     && item
                         .progress

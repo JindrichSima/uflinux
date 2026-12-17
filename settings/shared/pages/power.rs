@@ -281,7 +281,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             app,
             &more,
             "Inactivity",
-            "Dim, lock, turn off displays or suspend",
+            "Dim, turn off displays or suspend",
             "preferences-system-time-symbolic",
             inactivity,
         );
@@ -291,20 +291,15 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 }
 
 fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
-    parent.append(&description("Minutes until each action. Set zero to disable. The live session skips automatic locking and suspend."));
+    parent.append(&description("Minutes until each action. Set zero to disable. The live session skips automatic suspend."));
     let policy = app.state.borrow().idle.clone();
     let mut fields = Vec::new();
-    for (name, times) in [("Plugged in", policy.ac), ("Battery", policy.battery)] {
+    for (name, battery) in [("Plugged in", false), ("Battery", true)] {
         let controls = group_box(name);
         parent.append(&controls);
-        for (label, minutes) in [
-            "Dim backlight",
-            "Lock screen",
-            "Turn off displays",
-            "Suspend",
-        ]
-        .into_iter()
-        .zip(times)
+        for (label, minutes) in ["Dim backlight", "Turn off displays", "Suspend"]
+            .into_iter()
+            .zip(policy.timers(battery))
         {
             #[cfg(uflinux_adwaita)]
             let input = adw::SpinRow::with_range(0., 1440., 1.);
@@ -341,7 +336,9 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
                 let state = app.state.borrow();
                 button.set_sensitive(
                     rows.iter()
-                        .zip(state.idle.ac.into_iter().chain(state.idle.battery))
+                        .zip(
+                            state.idle.timers(false).into_iter().chain(state.idle.timers(true)),
+                        )
                         .any(|(row, n)| {
                             row.upgrade().is_some_and(|r| r.value().round() as u16 != n)
                         }),
@@ -357,11 +354,13 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
     let weak = Rc::downgrade(app);
     apply.connect_clicked(move |button| {
         if let Some(app) = weak.upgrade() {
-            let times =
-                |offset: usize| std::array::from_fn(|i| fields[offset + i].value().round() as u16);
+            let times = |offset: usize| {
+                let minutes = |i: usize| fields[offset + i].value().round() as u16;
+                [minutes(0), 0, minutes(1), minutes(2)]
+            };
             let policy = settings_core::power::IdlePolicy {
                 ac: times(0),
-                battery: times(4),
+                battery: times(3),
             };
             app.execute(Action::SetIdle { policy }, Some(button.clone().upcast()));
         }

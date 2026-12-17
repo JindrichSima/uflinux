@@ -37,19 +37,19 @@ def wait(predicate, message):
     raise AssertionError(message)
 
 
-name = 'UFLinux Live Catalog Fixture'
+name = '000 UFLinux Live Catalog Fixture'
 entry = Path(os.environ['XDG_DATA_HOME']) / 'applications/uflinux-catalog-fixture.desktop'
 try:
     subprocess.run([os.environ['UFLINUX_DESKTOP_BIN'], '--start-menu', '--output', 'HEADLESS-1'],
                    check=True, timeout=5)
-    search = wait(lambda: find('Search applications and files'), 'Start search was not available')
-    assert search.queryEditableText().setTextContents(name)
+    browse = wait(lambda: find('All Applications'), 'All Applications was not available')
+    assert browse.queryAction().doAction(0)
     entry.write_text('[Desktop Entry]\nType=Application\nName=' + name +
                      '\nExec=/bin/true\nIcon=utilities-terminal\nStartupWMClass=UF-Catalog-Fixture\n')
-    wait(lambda: find(name), 'New desktop entry did not appear in Start search')
+    wait(lambda: find(name), 'New desktop entry did not appear in All Applications')
     entry.unlink()
-    wait(lambda: not find(name), 'Removed desktop entry remained in Start search')
-    print('Live desktop-entry addition, search and removal passed')
+    wait(lambda: not find(name), 'Removed desktop entry remained in All Applications')
+    print('Live desktop-entry addition and removal passed')
 finally:
     entry.unlink(missing_ok=True)
     subprocess.run([os.environ['UFLINUX_DESKTOP_BIN'], '--hide'], check=True, timeout=5)
@@ -92,7 +92,7 @@ try:
         assert button.queryAction().doAction(0)
         wait(marker.exists, 'Terminal shortcut did not launch the Ptyxis new-window action')
         marker.unlink()
-        wait(lambda: not find('Search applications and files'), 'Start did not close')
+        wait(lambda: not find('Start menu'), 'Start did not close')
         subprocess.run([os.environ['UFLINUX_DESKTOP_BIN'], '--start-menu'], check=True, timeout=5)
         _, favorite = wait(terminal_controls, 'Favorite disappeared after launching Terminal')
         bounds = favorite.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
@@ -102,7 +102,7 @@ try:
                        check=True, timeout=5)
         wait(marker.exists, 'Favorite did not launch the Ptyxis new-window action')
         marker.unlink()
-        wait(lambda: not find('Search applications and files'), 'Start did not close')
+        wait(lambda: not find('Start menu'), 'Start did not close')
     print('Both Terminal entries launched Ptyxis with and without Foot')
 finally:
     terminal.unlink(missing_ok=True)

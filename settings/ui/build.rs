@@ -5,5 +5,6 @@ fn main() {
     // one that does not have them. Declaring the cfg keeps `cargo check` quiet
     // about it in both interfaces.
     println!("cargo::rustc-check-cfg=cfg(uflinux_adwaita)");
+    println!("cargo::rustc-check-cfg=cfg(uflinux_setup)");
     polkit_agent();
 }

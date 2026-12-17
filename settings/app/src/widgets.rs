@@ -18,6 +18,7 @@ pub use icons::{device_icon, highlight_icon};
 use crate::app::{App, Surface};
 pub use crate::append::Append;
 use adw::prelude::*;
+use gtk::glib;
 use settings_core::*;
 use std::{cell::Cell, rc::Rc, time::Duration};
 
@@ -122,10 +123,14 @@ impl Banner {
 pub fn column() -> gtk::Box {
     gtk::Box::new(gtk::Orientation::Vertical, 12)
 }
+#[cfg(not(uflinux_setup))]
 pub fn tr(text: &str) -> glib::GString {
     if text.is_empty() { return glib::GString::default(); }
     glib::dgettext(Some("uflinux-settings"), text)
 }
+#[cfg(uflinux_setup)]
+pub use crate::app::tr;
+
 pub fn description(text: &str) -> gtk::Label {
     let label = gtk::Label::new(Some(&tr(text)));
     label.set_wrap(true);
@@ -557,6 +562,7 @@ pub fn page_body() -> (gtk::Box, gtk::Widget) {
 
 /// The window frame, the error strip and the page stack. Every page starts empty
 /// and is filled by `App::build_page` when it becomes visible.
+#[cfg(not(uflinux_setup))]
 pub fn full_window(app: &Rc<App>) -> Shell {
     let window = adw::ApplicationWindow::builder()
         .application(&app.application)
@@ -694,6 +700,7 @@ pub fn full_window(app: &Rc<App>) -> Shell {
 }
 
 /// One empty page per entry in `App::PAGES`, shared by both backends.
+#[cfg(not(uflinux_setup))]
 fn page_stack() -> gtk::Stack {
     let stack = gtk::Stack::new();
     stack.set_hexpand(true);
@@ -710,6 +717,7 @@ fn page_stack() -> gtk::Stack {
 /// Pages are built on entry and destroyed on leave; see `App::build_page`. The
 /// sidebar selection and the header title follow the stack, so `--page`, a
 /// search and a quick panel's "Settings…" button all land highlighted.
+#[cfg(not(uflinux_setup))]
 fn stack_connect(
     app: &Rc<App>,
     stack: &gtk::Stack,
@@ -743,6 +751,7 @@ fn stack_connect(
 }
 
 /// Reveal the selected page even when a deep link points to the current stack child.
+#[cfg(not(uflinux_setup))]
 pub fn show_full_page(window: &gtk::Window) {
     if let Some(split) = window
         .downcast_ref::<adw::ApplicationWindow>()
@@ -836,6 +845,7 @@ pub fn primary(button: &gtk::Button) {
     button.set_halign(gtk::Align::End);
 }
 
+#[cfg(not(uflinux_setup))]
 pub fn subpage(
     app: &Rc<App>,
     group: &Group,

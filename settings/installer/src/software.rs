@@ -41,7 +41,12 @@ pub(super) fn notice(ui: &Ui, page: &gtk::Box) {
         action(&row, &tr(CHECK), move || {
             if let Some(ui) = link.upgrade() {
                 probe(&ui);
-                render(&ui);
+                if ui.borrow().setup.network_notice.is_some() {
+                    navigation(&ui);
+                    session::refresh_network_notice(&ui);
+                } else {
+                    render(&ui);
+                }
             }
         });
     }

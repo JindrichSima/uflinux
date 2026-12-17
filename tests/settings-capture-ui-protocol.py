@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Drive the Screen Capture page over AT-SPI and confirm the daemon records it."""
 import json
-from pila_control import window as pila_window
 import os
 from pathlib import Path
-import tempfile
 import subprocess
+import tempfile
 import time
+
 import pyatspi
 from gi.repository import GLib
+from pila_control import _request, window as pila_window
 
 SWITCH_ROLES = ('switch', 'toggle button', 'check box')
 CHECKED = (pyatspi.STATE_CHECKED, pyatspi.STATE_PRESSED)
@@ -58,15 +59,12 @@ def click(a):
     if action.nActions:
         assert action.doAction(0)
     else:
-        # GTK exposes the switch state on the row, without an AT-SPI
-        # action. Use the same maximized headless surface as the display test.
-        output = next(o for o in state()['displays']['outputs'] if o['enabled'])
+        # GTK exposes the switch state on the row without an AT-SPI action.
+        # Send both button events through the headless compositor's own seat.
         rect = a.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-        x, y = str(rect.x + rect.width // 2), str(rect.y + rect.height // 2)
-        subprocess.run(['/tmp/uflinux-ui-driver/pointer-driver', x, y, x, y,
-                        str(int(output['current']['width'] / output['scale'])),
-                        str(int(output['current']['height'] / output['scale']))],
-                       check=True, timeout=5)
+        assert rect.width > 0 and rect.height > 0, f'Unallocated control: {a.name}'
+        _request({'cmd': 'move', 'x': rect.x + rect.width // 2, 'y': rect.y + rect.height // 2})
+        _request({'cmd': 'button', 'button': 'left', 'state': 'click'})
 
 
 # A tool that has not drawn yet is the slowest thing this test waits for: it has
@@ -99,6 +97,37 @@ def active(a):
     return any(states.contains(state) for state in CHECKED)
 
 
+def set_switch(name, field, enabled):
+    def control():
+        switch = find(name, SWITCH_ROLES)
+        if switch is not None:
+            flags = switch.getState()
+            if flags.contains(pyatspi.STATE_SHOWING) and flags.contains(pyatspi.STATE_SENSITIVE):
+                return switch
+
+    def changed():
+        capture = state()['screen_capture']
+        if capture[field] == enabled:
+            return capture
+
+    # Under emulation a click can miss while GTK is still updating the page.
+    # Only retry while both the daemon and the switch still have the old value.
+    for attempt in range(3):
+        pila_window('focus', app_id='org.uflinux.Settings')
+        if not changed():
+            switch = wait(control, f'Missing interactive switch: {name}')
+            if active(switch) != enabled:
+                click(switch)
+        try:
+            capture = wait(changed, f'{name} did not reach the daemon')
+            break
+        except AssertionError:
+            if attempt == 2:
+                raise
+    wait(lambda: active(control()) == enabled, f'{name} differs from published state')
+    return capture
+
+
 # The page is already showing, and the whole section is written back on each change.
 pila_window('maximize', app_id='org.uflinux.Settings')
 time.sleep(.3)
@@ -109,15 +138,9 @@ before = state()['screen_capture']
 wait(lambda: find('Image format'), 'Screenshot controls are missing')
 wait(lambda: find('Video quality'), 'Recording controls are missing')
 wait(lambda: find('GPU screen recorder'), 'Backend status is missing')
-wait(lambda: find('Copy to clipboard', SWITCH_ROLES), 'Clipboard switch is missing')
-click(find('Copy to clipboard', SWITCH_ROLES))
-wait(lambda: state()['screen_capture']['copy_to_clipboard'] != before['copy_to_clipboard'],
-     'Toggling the clipboard switch did not reach the daemon')
-# The control follows the published state, so it has to read back as the new value.
-wait(lambda: active(find('Copy to clipboard', SWITCH_ROLES))
-     == state()['screen_capture']['copy_to_clipboard'], 'Switch and published state differ')
-click(find('Copy to clipboard', SWITCH_ROLES))
-wait(lambda: state()['screen_capture'] == before, 'Restoring the switch did not converge')
+set_switch('Copy to clipboard', 'copy_to_clipboard', not before['copy_to_clipboard'])
+restored = set_switch('Copy to clipboard', 'copy_to_clipboard', before['copy_to_clipboard'])
+assert restored == before, f'Restoring the clipboard switch changed other capture options: {restored}'
 print('Screen Capture page controls, switch round-trip and state echo passed')
 
 # A reset must replace the draft as well as the visible switch values.
@@ -132,15 +155,20 @@ try:
     wait(lambda: not active(find('Flash screen when capturing', SWITCH_ROLES)), 'External update missed')
     reset = wait(lambda: find('Restore defaults', ('push button', 'button')), 'Missing reset')
     click(reset)
-    wait(lambda: active(find('Flash screen when capturing', SWITCH_ROLES)), 'Reset missed')
-    click(find('Flash screen when capturing', SWITCH_ROLES))
-    def reset_kept():
+
+    def reset_applied():
         current = state()['screen_capture']
-        return (not current['flash'] and current['delay_seconds'] == 0
-                and current['fps'] == 60 and not current['screenshot_dir'])
-    wait(reset_kept, 'An edit after reset restored the old draft')
+        if (current['flash'] and current['delay_seconds'] == 0
+                and current['fps'] == 60 and not current['screenshot_dir']):
+            return current
+
+    defaults = wait(reset_applied, 'Restore defaults did not reach the daemon')
+    wait(lambda: active(find('Flash screen when capturing', SWITCH_ROLES)), 'Reset did not reach the flash switch')
+    current = set_switch('Flash screen when capturing', 'flash', False)
+    assert current == dict(defaults, flash=False), f'An edit after reset changed other capture options: {current}'
 finally:
     write_capture(before)
+print('Screen Capture defaults survived a subsequent edit')
 
 
 def capture_control(process, name):

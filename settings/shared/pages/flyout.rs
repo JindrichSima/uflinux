@@ -1,5 +1,8 @@
 //! Compact GTK controls shared by the shell and the standalone --panel path.
+#![cfg_attr(uflinux_setup, allow(dead_code, unused_imports))]
 use super::*;
+use gtk::glib;
+#[cfg(not(uflinux_setup))]
 use std::cell::Cell;
 
 // Flag translatable labels passed to helpers that look them up at display time.
@@ -71,6 +74,7 @@ pub(super) fn icon_button(icon: &str, name: &str) -> gtk::Button {
 }
 
 /// The returned slot shares the title row with the gear.
+#[cfg(not(uflinux_setup))]
 pub(super) fn header(app: &Rc<App>, parent: &gtk::Box, panel: &str) -> gtk::Box {
     let (title, icon, settings, page) = match panel {
         "bluetooth" => (
@@ -121,6 +125,7 @@ pub(super) fn header(app: &Rc<App>, parent: &gtk::Box, panel: &str) -> gtk::Box 
     slot
 }
 
+#[cfg(not(uflinux_setup))]
 pub(super) fn switch(
     app: &Rc<App>,
     surface: Surface,
@@ -222,6 +227,7 @@ pub(crate) fn scroll(child: &impl IsA<gtk::Widget>) -> gtk::ScrolledWindow {
     scroll
 }
 
+#[cfg(not(uflinux_setup))]
 pub(crate) fn panel_height(height: i32, full: bool) -> i32 {
     // Preserve the taskbar, the gap above it, top clearance and card padding.
     let available = (height - crate::popup::PANEL_HEIGHT - 8 - 16).max(160);
@@ -233,6 +239,7 @@ pub(crate) fn panel_height(height: i32, full: bool) -> i32 {
     card - 24
 }
 
+#[cfg(not(uflinux_setup))]
 pub(super) fn more(app: &Rc<App>, items: &[&gtk::Button]) -> gtk::MenuButton {
     let popover = popover(app);
     let list = gtk::Box::new(gtk::Orientation::Vertical, 2);
@@ -257,6 +264,7 @@ pub(super) fn more(app: &Rc<App>, items: &[&gtk::Button]) -> gtk::MenuButton {
     menu
 }
 
+#[cfg(not(uflinux_setup))]
 fn popover(app: &Rc<App>) -> gtk::Popover {
     let popover = gtk::Popover::builder().has_arrow(false).build();
     let weak = Rc::downgrade(app);

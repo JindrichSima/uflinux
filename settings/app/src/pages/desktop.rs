@@ -84,6 +84,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 
     let files = group(parent, "Search in Start and the taskbar");
     files.set_description(Some(&tr("Search requires UFlinux Files. Content matches are limited to folders with content indexing enabled.")));
+    switch!(files, "Show search in Start menu", start_menu_search);
     switch!(files, "Include files", files);
     switch!(files, "Include hidden files", hidden);
     switch!(files, "Search file contents", content);

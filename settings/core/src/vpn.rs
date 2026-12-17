@@ -9,7 +9,7 @@
 //! removal goes through Manager.Remove, which also deletes vpnd's own storage
 //! file, so no root helper is involved.
 use glib::variant::{ObjectPath, ToVariant};
-use settings_core::{
+use crate::{
     bus::{self, Properties},
     *,
 };

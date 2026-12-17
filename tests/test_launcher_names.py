@@ -115,6 +115,52 @@ class LauncherNames(unittest.TestCase):
         self.launchers.refresh(self.root, catalog)
         self.launchers.refresh(self.root, catalog, verify=True)
 
+    def test_index_tracks_launcher_additions_changes_and_removals(self):
+        catalog = {HYLKI: self.catalog[HYLKI]}
+        source = self.source / HYLKI
+        source.write_text(DESKTOP_ENTRY)
+        cache = self.overrides / "mimeinfo.cache"
+        self.launchers.refresh(self.root, catalog)
+        self.assertIn(f"x-scheme-handler/mailto={HYLKI};", cache.read_text())
+        cache.write_text("[MIME Cache]\n")
+        with self.assertRaisesRegex(SystemExit, "stale MIME index"):
+            self.launchers.refresh(self.root, catalog, verify=True)
+        source.write_text(DESKTOP_ENTRY.replace("x-scheme-handler/mailto", "message/rfc822"))
+        self.launchers.refresh(self.root, catalog)
+        self.assertIn(f"message/rfc822={HYLKI};", cache.read_text())
+        self.assertNotIn("mailto", cache.read_text())
+        self.launchers.refresh(self.root, {})
+        self.assertFalse(cache.exists())
+
+    def test_system_defaults_are_available_to_gio(self):
+        if importlib.util.find_spec("gi") is None:
+            self.skipTest("PyGObject is needed to exercise GIO associations")
+        config = self.root / "etc/xdg"
+        config.mkdir(parents=True)
+        defaults = (PACKAGE / "uflinux-mimeapps.list").read_text()
+        (config / "mimeapps.list").write_text(defaults)
+        expected = {}
+        for line in defaults.split("[Added Associations]")[0].splitlines():
+            mime, _, app_id = line.partition("=")
+            if app_id:
+                expected[mime] = app_id.rstrip(";")
+        for app_id in set(expected.values()):
+            types = ";".join(k for k, v in expected.items() if v == app_id)
+            (self.source / app_id).write_text(DESKTOP_ENTRY.replace("x-scheme-handler/mailto", types))
+        self.launchers.refresh(self.root, self.catalog)
+        env = dict(os.environ, HOME=str(self.root), XDG_CONFIG_HOME=str(self.root / ".config"),
+                   XDG_DATA_HOME=str(self.root / ".local/share"), XDG_CONFIG_DIRS=str(config),
+                   XDG_DATA_DIRS=f"{self.overrides.parent}:{self.source.parent}:/usr/share")
+        probe = """
+from gi.repository import Gio
+import json, sys
+for mime, app_id in json.loads(sys.argv[1]).items():
+    handler = Gio.AppInfo.get_default_for_type(mime, False)
+    assert handler and handler.get_id() == app_id, (mime, handler)
+    assert app_id in {a.get_id() for a in Gio.AppInfo.get_all_for_type(mime)}, mime
+"""
+        subprocess.run([sys.executable, "-c", probe, json.dumps(expected)], env=env, check=True)
+
     def test_scanner_keeps_localized_name_when_hidden(self):
         scanner = "org.gnome.SimpleScan.desktop"
         (self.source / scanner).write_text(DESKTOP_ENTRY.replace("Type=Application",
@@ -158,6 +204,8 @@ from gi.repository import Gio, GioUnix
 email = Gio.AppInfo.get_default_for_type("x-scheme-handler/mailto", False)
 video = GioUnix.DesktopAppInfo.new(sys.argv[2])
 assert email is not None and email.get_id() == sys.argv[1]
+handlers = {a.get_id() for a in Gio.AppInfo.get_all_for_type("x-scheme-handler/mailto")}
+assert sys.argv[2] in handlers, handlers
 assert email.get_executable() == "/bin/true"
 for app in (email, video):
     assert app.get_display_name() == app.get_name()

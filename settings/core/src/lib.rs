@@ -10,12 +10,15 @@ pub mod files;
 pub mod image;
 pub mod layout;
 pub mod model;
+pub mod network;
 pub mod nvidia;
 pub mod panel;
 pub mod power;
 pub mod theme;
 pub mod tiling;
 pub mod validate;
+pub mod vpn;
+pub mod zones;
 
 pub use model::*;
 pub type Result<T> = std::result::Result<T, String>;

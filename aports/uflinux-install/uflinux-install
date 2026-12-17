@@ -1,9 +1,11 @@
 #!/usr/bin/python3
 """Install to explicitly mounted, preformatted partitions; never run a mkfs."""
 import argparse
+import configparser
 import contextlib
 import fcntl
 import getpass
+import io
 import json
 import os
 from pathlib import Path
@@ -702,6 +704,200 @@ def nvidia_menu(config):
     return config[:start] + "# uflinux-nvidia begin\n" + block + "\n# uflinux-nvidia end\n" + config[start:]
 
 
+NETWORK_STORAGE = Path("var/lib")
+
+
+@contextlib.contextmanager
+def network_directory(root, relative, created=None):
+    """Walk both filesystem trees without following directory symlinks."""
+    fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        path = Path()
+        for part in relative.parts:
+            path /= part
+            try:
+                child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            except FileNotFoundError:
+                if created is None:
+                    raise
+                os.mkdir(part, 0o700, dir_fd=fd)
+                created.append(path)
+                child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def read_network_file(directory, name):
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    with os.fdopen(os.open(name, flags, dir_fd=directory), "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid():
+            raise ValueError("Invalid network profile file")
+        data = stream.read(1024 * 1024 + 1)
+        if len(data) > 1024 * 1024:
+            raise ValueError("Network profile file is too large")
+        return data
+
+
+def network_keyfile(data):
+    parser = configparser.RawConfigParser(delimiters=("=",), strict=False)
+    parser.optionxform = str
+    parser.read_string(data.decode("utf-8"))
+    return parser
+
+
+def saved_network(root):
+    """Capture Settings-managed profiles from the live root, with their native IDs."""
+    profiles = {}
+
+    def read(path):
+        try:
+            with network_directory(root, path.parent) as directory:
+                return read_network_file(directory, path.name)
+        except FileNotFoundError:
+            return None
+
+    def children(path):
+        try:
+            with network_directory(root, path) as directory:
+                return os.listdir(directory)
+        except FileNotFoundError:
+            return []
+
+    connman = NETWORK_STORAGE / "connman"
+    for service in children(connman):
+        if not re.fullmatch(r"(?:wifi|ethernet|provider)_[A-Za-z0-9_]+", service):
+            continue
+        path = connman / service / "settings"
+        if (data := read(path)) is None:
+            continue
+        if service.startswith("provider_"):
+            provider = network_keyfile(data)
+            if not any(provider.get(section, "Type", fallback="") == "wireguard"
+                       for section in provider.sections()):
+                continue
+        else:
+            # ConnMan puts DHCP history alongside durable IP settings.
+            data = b"".join(line for line in data.splitlines(keepends=True)
+                            if not re.match(rb"IPv[46]\.DHCP\.Last(?:Address|Prefixes)=", line))
+        profiles[path] = data
+
+    path = connman / "settings"
+    if (data := read(path)):
+        live = network_keyfile(data)
+        flags = {"global": {"TimeUpdates": "auto", "TimezoneUpdates": "manual"}}
+        for section, key in (("global", "OfflineMode"), ("WiFi", "Enable"), ("Wired", "Enable")):
+            if live.has_option(section, key):
+                value = live.getboolean(section, key)
+                flags.setdefault(section, {})[key] = str(value).lower()
+        flags["global"].setdefault("OfflineMode", "false")
+        if live.has_option("global", "OfflineMode") or len(flags) > 1:
+            installed = network_keyfile(b"")
+            installed.read_dict(flags)
+            output = io.StringIO()
+            installed.write(output, space_around_delimiters=False)
+            profiles[path] = output.getvalue().encode()
+
+    iwd = NETWORK_STORAGE / "iwd"
+    for name in children(iwd):
+        path = iwd / name
+        if path.suffix in (".psk", ".open", ".8021x") and (data := read(path)) is not None:
+            profiles[path] = data
+
+    settings = NETWORK_STORAGE / "uflinux-settings"
+    path = settings / "routes.json"
+    if (data := read(path)) is not None:
+        json.loads(data)
+        profiles[path] = data
+    path = settings / "credentials.json"
+    if (data := read(path)) is not None:
+        credentials = {}
+        for ssid, identifier in json.loads(data).items():
+            if not re.fullmatch(r"[a-f0-9]{64}", identifier):
+                raise ValueError("Invalid certificate identifier")
+            filename = ssid if re.fullmatch(r"[A-Za-z0-9_ -]+", ssid) else "=" + ssid.encode().hex()
+            if iwd / f"{filename}.8021x" not in profiles:
+                continue
+            certificate = settings / "certificates" / identifier
+            profile = profiles[iwd / f"{filename}.8021x"]
+            for name in ("ca.pem", "client.pem", "key.pem"):
+                file = certificate / name
+                if (pem := read(file)) is not None:
+                    profiles[file] = pem
+                elif name == "ca.pem" or f"/{name}".encode() in profile:
+                    raise ValueError("Incomplete enterprise profile")
+            credentials[ssid] = identifier
+        profiles[path] = json.dumps(credentials).encode()
+    return profiles
+
+
+def install_network(target, profiles):
+    """Publish a complete staged set and restore any replaced files on error."""
+    if not profiles:
+        return
+    created = []
+    installed = []
+    try:
+        with network_directory(target, NETWORK_STORAGE) as parent:
+            with tempfile.TemporaryDirectory(prefix=".uflinux-network-", dir=f"/proc/self/fd/{parent}") as stage:
+                with network_directory(stage, Path()) as staging:
+                    for index, data in enumerate(profiles.values()):
+                        fd = os.open(f"{index}.new", os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+                                     0o600, dir_fd=staging)
+                        with os.fdopen(fd, "wb") as stream:
+                            stream.write(data)
+                    try:
+                        for index, path in enumerate(profiles):
+                            with network_directory(target, path.parent, created) as directory:
+                                backup = f"{index}.old"
+                                try:
+                                    info = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
+                                except FileNotFoundError:
+                                    backup = None
+                                else:
+                                    if not stat.S_ISREG(info.st_mode):
+                                        raise ValueError("Invalid installed network profile")
+                                    os.link(path.name, backup, src_dir_fd=directory,
+                                            dst_dir_fd=staging, follow_symlinks=False)
+                                os.replace(f"{index}.new", path.name, src_dir_fd=staging, dst_dir_fd=directory)
+                                installed.append((path, backup))
+                    except (OSError, ValueError):
+                        for path, backup in reversed(installed):
+                            with network_directory(target, path.parent) as directory:
+                                if backup is None:
+                                    os.unlink(path.name, dir_fd=directory)
+                                else:
+                                    os.replace(backup, path.name, src_dir_fd=staging, dst_dir_fd=directory)
+                        raise
+    except (OSError, ValueError):
+        for path in reversed(created):
+            with network_directory(target, path.parent) as directory:
+                with contextlib.suppress(OSError):
+                    os.rmdir(path.name, dir_fd=directory)
+        raise
+
+
+def live_network(args, progress):
+    if getattr(args, "oem", False) or not Path("/run/uflinux-live").is_file():
+        return {}
+    try:
+        return saved_network(Path("/"))
+    except (OSError, ValueError, UnicodeError, configparser.Error, TypeError, AttributeError):
+        report_network_transfer_failure(progress)
+        return {}
+
+
+def report_network_transfer_failure(progress):
+    if progress.backend:
+        progress.send("network-transfer-failed", "")
+    else:
+        print(tr("Could not transfer saved network settings. Set up your connection in Settings."),
+              file=sys.stderr)
+
+
 def install(args, plan, password):
     target = Path(plan["target"])
     args.arch = plan["arch"]
@@ -710,6 +906,7 @@ def install(args, plan, password):
     source_repositories = Path("/etc/apk/repositories")
     install_repositories = media_repositories(args.arch, source_repositories)
     progress = Progress(plan, getattr(args, "backend", False), tr)
+    profiles = live_network(args, progress)
     if not progress.backend:
         progress.report(0)
     # What the machine being installed already decided about its own boot, read
@@ -817,6 +1014,10 @@ def install(args, plan, password):
     if plan.get("driver_ready"):
         boot_records.setdefault("boot_menu", "menu")
     install_grub(target, plan, boot_records)
+    try:
+        install_network(target, profiles)
+    except (OSError, ValueError):
+        report_network_transfer_failure(progress)
     progress.report(5)
     if not getattr(args, "backend", False):
         run("sync")
@@ -909,6 +1110,8 @@ def main(argv=None):
             print(tr("Offline. Install the NVIDIA driver later in Settings."), file=sys.stderr)
         if args.dry_run:
             return 0
+        if not args.oem and Path("/run/uflinux-live").is_file():
+            print(tr("Saved network settings and credentials will be copied to this computer."))
         confirmation = f"INSTALL {plan['root']['uuid']}"
         if input(tr("Existing files in the target boot filesystem may be replaced.\nType {confirmation} to install: ").format(confirmation=confirmation)) != confirmation:
             raise InstallError("Installation cancelled")

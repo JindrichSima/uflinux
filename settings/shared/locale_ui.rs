@@ -99,10 +99,14 @@ pub fn preview(parent: &gtk::Box, id: &str, tr: &Translate) {
     parent.append(&group);
 }
 
-fn test_field(tr: &Translate, keyboard: Rc<RefCell<Option<locale::Keyboard>>>) -> gtk::Entry {
-    let entry = gtk::Entry::builder()
+pub fn keyboard_test_entry(tr: &dyn Fn(&str) -> String) -> gtk::Entry {
+    gtk::Entry::builder()
         .placeholder_text(tr("Test the selected keyboard layout"))
-        .build();
+        .build()
+}
+
+fn test_field(tr: &Translate, keyboard: Rc<RefCell<Option<locale::Keyboard>>>) -> gtk::Entry {
+    let entry = keyboard_test_entry(tr.as_ref());
     let keys = gtk::EventControllerKey::new();
     keys.set_propagation_phase(gtk::PropagationPhase::Capture);
     let weak = entry.downgrade();

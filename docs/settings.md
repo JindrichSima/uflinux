@@ -475,8 +475,7 @@ and measurements.
 ## Idle actions
 
 Use **Power → Inactivity** to set separate timers for AC and battery power. Each timer counts
-minutes since the last input. Zero disables it. On AC the desktop locks after
-10 minutes and turns displays off after 15. On battery it dims after 3 minutes,
-locks after 5 and turns displays off after 6. Automatic suspend starts disabled.
-Local installed sessions also request a lock before sleep. The live desktop
-skips automatic lock and suspend. Use **Start → Lock** or **Super+L** to lock manually.
+minutes since the last input. Zero disables it. On AC the desktop turns displays off
+after 15 minutes. On battery it dims after 3 minutes and turns displays off after 6.
+Input wakes the displays and returns to the desktop. Automatic suspend starts disabled
+and is skipped in the live session. Use **Start → Lock** or **Super+L** to lock manually.

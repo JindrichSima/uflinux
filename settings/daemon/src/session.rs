@@ -875,19 +875,7 @@ impl App {
         }
     }
     async fn system(&self, operation: &SystemAction) -> Result<serde_json::Value> {
-        let request =
-            serde_json::to_string(operation).map_err(|_| "Cannot encode system operation")?;
-        let reply = bus::call(
-            &self.system,
-            SYSTEM_NAME,
-            SYSTEM_PATH,
-            SYSTEM_NAME,
-            "Execute",
-            Some(&(request,).to_variant()),
-        )
-        .await?;
-        let raw = reply.get::<(String,)>().ok_or("Invalid system response")?.0;
-        serde_json::from_str(&raw).map_err(|_| "Invalid system response".into())
+        bus::execute_system(&self.system, operation).await
     }
     /// Sends one RDP mutation to the broker, then re-reads the published state
     /// so the panel refreshes without the UI asking for it.
@@ -1018,62 +1006,16 @@ impl App {
             | Action::AutoConnect { .. }
             | Action::ConfigureConnection { .. }
             | Action::AuthReply { .. }
-            | Action::AuthCancel { .. } => {
-                let network = self.network.borrow().clone().ok_or("ConnMan unavailable")?;
-                let forgotten = if let Action::Forget { service } = &action {
-                    network
-                        .view
-                        .borrow()
-                        .services
-                        .iter()
-                        .find(|s| s.path == *service && s.kind == "wifi")
-                        .map(|s| s.name.clone())
-                } else {
-                    None
-                };
-                network.execute(&action).await?;
-                if let Some(ssid) = forgotten {
-                    self.system(&SystemAction::ForgetCredentials { ssid })
-                        .await?;
-                }
-            }
-            Action::ConnectHidden { ssid, passphrase } => {
-                self.system(&SystemAction::HiddenProfile {
-                    ssid: ssid.clone(),
-                    passphrase: passphrase.clone(),
-                })
-                .await?;
-                let network = self.network.borrow().clone().ok_or("ConnMan unavailable")?;
-                // iwd's protected Hidden profile adds the SSID to directed scans.
-                // The first scan can be passive; it must find the hidden BSS
-                // before iwd includes provisioned SSIDs in a directed scan.
-                let mut found = None;
-                for attempt in 0..80 {
-                    if attempt % 12 == 0 {
-                        if let Err(error) = network.execute(&Action::Scan {}).await {
-                            if !["Busy", "InProgress", "in progress"]
-                                .iter()
-                                .any(|word| error.contains(word))
-                            {
-                                return Err(error);
-                            }
-                        }
-                    }
-                    network.reload().await?;
-                    found = network
-                        .view
-                        .borrow()
-                        .services
-                        .iter()
-                        .find(|s| s.name == *ssid && s.kind == "wifi")
-                        .map(|s| s.path.clone());
-                    if found.is_some() {
-                        break;
-                    }
-                    glib::timeout_future(Duration::from_millis(250)).await;
-                }
-                let found=found.ok_or("Hidden network not found. Verify its name, signal and radio state, then scan again.")?;
-                network.execute(&Action::Connect { service: found }).await?;
+            | Action::AuthCancel { .. }
+            | Action::ConnectHidden { .. }
+            | Action::VpnActivate {}
+            | Action::VpnConnect { .. }
+            | Action::VpnDisconnect { .. }
+            | Action::VpnImport { .. }
+            | Action::VpnRemove { .. } => {
+                let network = self.network.borrow().clone();
+                let vpn = self.vpn.borrow().clone();
+                return settings_core::network::execute(&self.system, network.as_deref(), vpn.as_deref(), &action).await;
             }
             Action::BluetoothPoll { device } => {
                 let client = self.bluetooth.borrow().clone();
@@ -1121,14 +1063,6 @@ impl App {
                 } else {
                     bluetooth.execute(&action).await?;
                 }
-            }
-            Action::VpnActivate {}
-            | Action::VpnConnect { .. }
-            | Action::VpnDisconnect { .. }
-            | Action::VpnImport { .. }
-            | Action::VpnRemove { .. } => {
-                let vpn = self.vpn.borrow().clone().ok_or("VPN is unavailable")?;
-                vpn.execute(&action).await?;
             }
             Action::SetVolume { .. }
             | Action::SetMute { .. }

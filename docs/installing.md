@@ -16,10 +16,12 @@ Dragon Q6A device image; see [the firmware list](../config/firmware-packages.txt
 The installer always uses the signed repository on the installation media for
 the base system. If the media repository is missing, installation stops.
 
-The Network step follows the time zone in the graphical boot session.
-Use **Continue offline** to skip networking. The toolbar also lets you
-reconnect before confirming installation. Use **Check again** to refresh
-software availability.
+The Network step follows the time zone in the graphical boot session. It uses
+the Settings Network page, including hidden and enterprise Wi-Fi, manual
+addressing, additional routes and WireGuard. Use **Continue offline** to skip
+networking. The toolbar also lets you reconnect before confirming installation.
+When the installer runs on the live desktop, its toolbar opens Settings →
+Network. Use **Check again** to refresh software availability.
 
 An installation needs room for the packages twice: once as the `.apk` copies that
 apk keeps in its cache, and once as the installed files. The installer pins that
@@ -254,8 +256,11 @@ framebuffer during early boot; reinstalling or updating
 restores early loading for the new graphics driver.
 
 Unmount target filesystems and remove the live media before booting the installed
-system. Reconnect through Settings if Wi-Fi credentials are needed; live network secrets are
-not copied by the installer.
+system. Personal installs from live media copy saved network profiles and
+credentials to the new system's root-owned network storage. This includes saved
+Wi-Fi passwords, enterprise certificates and keys, WireGuard profiles and
+additional routes. For an OEM installation, the owner sets up their network
+during first boot.
 
 ## Updates and configuration
 

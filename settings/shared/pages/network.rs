@@ -1,5 +1,19 @@
-use super::*;
-use settings_core::bus;
+use crate::{app::{App, Surface}, widgets::*};
+use gtk::{gio, glib};
+use settings_core::*;
+use std::rc::Rc;
+#[cfg(uflinux_adwaita)]
+use adw::prelude::*;
+#[cfg(not(uflinux_adwaita))]
+use gtk::prelude::*;
+
+#[path = "flyout.rs"]
+#[cfg(uflinux_setup)]
+mod setup_flyout;
+#[cfg(uflinux_setup)]
+use setup_flyout as flyout;
+#[cfg(not(uflinux_setup))]
+use super::flyout;
 use std::{
     cell::{Cell, RefCell},
     collections::BTreeMap,
@@ -33,7 +47,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     app.bind_for(Surface::Full, &status, move |s| {
         if let Some(label) = target.upgrade() {
             let text = settings_core::panel::network_status(s).1;
-            label.set_text(&text);
+            label.set_text(&tr(&text));
         }
     });
     // No master Networking switch: each tab carries its own Wi-Fi/Ethernet
@@ -46,7 +60,11 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 /// subsystem first appears in a snapshot and is hidden again if it vanishes;
 /// absent subsystems cost no widgets and no bindings beyond this one.
 pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
-    const TABS: [(&str, &str); 3] = [("wifi", "Wi-Fi"), ("ethernet", "Ethernet"), ("vpn", "VPN")];
+    const TABS: [(&str, &str); 3] = [
+        ("wifi", flyout::mark("Wi-Fi")),
+        ("ethernet", flyout::mark("Ethernet")),
+        ("vpn", flyout::mark("VPN")),
+    ];
     let stack = gtk::Stack::builder()
         .hhomogeneous(true)
         .vhomogeneous(true)
@@ -71,6 +89,7 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
         switcher.set_halign(gtk::Align::Center);
         switcher.add_css_class("connection-tabs");
     }
+    #[cfg(not(uflinux_setup))]
     let empty_state = compact.then(|| {
         let slot = flyout::header(app, parent, "network");
         slot.append(&gtk::Label::new(Some(&tr("Wi-Fi"))));
@@ -92,6 +111,12 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
         parent.append(&empty);
         empty
     });
+    #[cfg(uflinux_setup)]
+    let empty_state = {
+        let empty = description("");
+        parent.append(&empty);
+        Some(empty)
+    };
     let frame = column();
     frame.append(&switcher);
     frame.append(&stack);
@@ -166,6 +191,7 @@ fn wifi_enabled(s: &Snapshot) -> bool {
 
 // GTK maps this button only when the panel, Wi-Fi tab and ready toolbar
 // are all visible. A pending scan survives a quick tab switch or reopen.
+#[cfg(not(uflinux_setup))]
 fn quick_scan(app: &Rc<App>) -> gtk::Button {
     let refresh = flyout::icon_button("view-refresh-symbolic", &tr("Refresh"));
     refresh.add_css_class("wifi-refresh");
@@ -210,6 +236,7 @@ fn quick_scan(app: &Rc<App>) -> gtk::Button {
     refresh
 }
 
+#[cfg(not(uflinux_setup))]
 fn wifi_ready(s: &Snapshot) -> bool {
     s.network.available
         && !s.network.offline
@@ -253,6 +280,7 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
             enterprise_network(&app);
         }
     });
+    #[cfg(not(uflinux_setup))]
     if compact {
         let toolbar = flyout::line();
         let heading = flyout::label(&tr("Available networks"));
@@ -272,7 +300,9 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
                 toolbar.set_visible(ready);
             }
         });
-    } else {
+        return tab;
+    }
+    {
         toggle(app, surface, &tab, "Wi-Fi", wifi_enabled, |enabled| {
             Action::Wifi { enabled }
         });
@@ -313,8 +343,8 @@ fn connection_button(button: &gtk::Button, active: bool) {
     labels.add_child(&disconnect);
     let current = if active { &disconnect } else { &connect };
     labels.set_visible_child(current);
-    button.update_property(&[gtk::accessible::Property::Label(&current.text())]);
     button.set_child(Some(&labels));
+    button.update_property(&[gtk::accessible::Property::Label(&current.text())]);
     button.set_valign(gtk::Align::Center);
 }
 
@@ -484,6 +514,7 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
             let remove = button(&app, "Remove", move || Action::VpnRemove {
                 tunnel: p.clone(),
             });
+            #[cfg(not(uflinux_setup))]
             if matches!(surface, Surface::Quick) {
                 let menu = flyout::more(&app, &[&remove]);
                 menu.set_valign(gtk::Align::Center);
@@ -491,6 +522,8 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
             } else {
                 controls.append(&remove);
             }
+            #[cfg(uflinux_setup)]
+            controls.append(&remove);
             if let Some(list) = &native {
                 let row = flyout::compound_row(&line);
                 list.insert(&row, index as i32);
@@ -592,16 +625,49 @@ fn parse_wireguard(text: &str) -> std::result::Result<(String, BTreeMap<String, 
     Ok((host, keys))
 }
 
+async fn open_network_file(app: &App, title: &str) -> Option<gio::File> {
+    let parent = app.parent()?;
+    #[cfg(not(uflinux_setup))]
+    {
+        gtk::FileDialog::builder()
+            .title(tr(title))
+            .build()
+            .open_future(Some(&parent))
+            .await
+            .ok()
+    }
+    // The setup session can open a local chooser before a portal backend is running.
+    #[cfg(uflinux_setup)]
+    #[allow(deprecated)]
+    {
+        let chooser = gtk::FileChooserDialog::builder()
+            .title(tr(title))
+            .transient_for(&parent)
+            .modal(true)
+            .action(gtk::FileChooserAction::Open)
+            .build();
+        chooser.add_buttons(&[
+            (&tr("Cancel"), gtk::ResponseType::Cancel),
+            (&tr("Open"), gtk::ResponseType::Accept),
+        ]);
+        chooser.set_default_response(gtk::ResponseType::Accept);
+        let response = chooser.run_future().await;
+        let file = (response == gtk::ResponseType::Accept)
+            .then(|| chooser.file())
+            .flatten();
+        chooser.destroy();
+        file
+    }
+}
+
 fn vpn_import(app: &Rc<App>) {
     let weak = Rc::downgrade(app);
     glib::MainContext::default().spawn_local(async move {
         let Some(app) = weak.upgrade() else {
             return;
         };
-        let chooser = gtk::FileDialog::builder()
-            .title(crate::widgets::tr("Import WireGuard configuration"))
-            .build();
-        let Ok(file) = chooser.open_future(app.parent().as_ref()).await else {
+        let Some(file) = open_network_file(&app, flyout::mark("Import WireGuard configuration")).await
+        else {
             return;
         };
         let Some(path) = file.path() else {
@@ -1236,7 +1302,7 @@ fn route_dialog(app: &Rc<App>, service: &Service) {
     parent.append(&add);
     let path = service.path.clone();
     let values = rows.clone();
-    parent.append(&button(app, "Save additional routes", move || {
+    let save = button(app, "Save additional routes", move || {
         Action::System {
             operation: SystemAction::SetRoutes {
                 service: path.clone(),
@@ -1255,29 +1321,31 @@ fn route_dialog(app: &Rc<App>, service: &Service) {
                     .collect(),
             },
         }
-    }));
+    });
+    save.set_sensitive(false);
+    parent.append(&save);
     let path = service.path.clone();
     let target = group.clone();
     let list = rows.clone();
     let weak = Rc::downgrade(app);
+    let save = save.downgrade();
     glib::MainContext::default().spawn_local(async move {
-        match bus::execute(&Action::System {
+        let Some(app) = weak.upgrade() else { return };
+        let routes = app.network_request(Action::System {
             operation: SystemAction::GetRoutes { service: path },
         })
         .await
-        {
-            Ok(value) => {
-                if let Ok(routes) = serde_json::from_value::<Vec<Route>>(value) {
-                    for route in routes {
-                        add_route(&target, &list, Some(route));
-                    }
+        .and_then(|value| serde_json::from_value::<Vec<Route>>(value).map_err(|e| e.to_string()));
+        match routes {
+            Ok(routes) => {
+                for route in routes {
+                    add_route(&target, &list, Some(route));
+                }
+                if let Some(save) = save.upgrade() {
+                    save.set_sensitive(true);
                 }
             }
-            Err(e) => {
-                if let Some(app) = weak.upgrade() {
-                    app.error(&e);
-                }
-            }
+            Err(e) => app.error(&e),
         }
     });
     window.present();
@@ -1402,10 +1470,9 @@ fn certificate(app: &Rc<App>, parent: &gtk::Box, label: &str) -> Rc<RefCell<Stri
             let Some(app) = weak.upgrade() else {
                 return;
             };
-            let chooser = gtk::FileDialog::builder()
-                .title(crate::widgets::tr("Import certificate or private key"))
-                .build();
-            if let Ok(file) = chooser.open_future(app.parent().as_ref()).await {
+            if let Some(file) =
+                open_network_file(&app, flyout::mark("Import certificate or private key")).await
+            {
                 if let Some(path) = file.path() {
                     let display = path
                         .file_name()

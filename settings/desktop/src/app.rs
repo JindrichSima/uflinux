@@ -139,7 +139,7 @@ pub fn run() {
         // The wallpaper is drawn here rather than by a separate client, so the
         // appearance the service publishes has to reach these surfaces and the
         // surfaces have to exist before the first frame is asked for.
-        let background = Background::new(application);
+        let background = Background::new(application, &app.notifications);
         // Monitor churn rebuilds the surfaces without a new appearance ever
         // arriving, so every change to them is a reason to report the state
         // again; otherwise what `--status` describes stays the one taken while
@@ -154,10 +154,10 @@ pub fn run() {
         let weak = Rc::downgrade(&app);
         app.quick.background_request.replace(Some(Rc::new(move || {
             if let Some(app) = weak.upgrade() {
-                app.apply_appearance();
+                app.apply_appearance(app.quick.appearance());
             }
         })));
-        app.apply_appearance();
+        app.apply_appearance(appearance);
         let connection = application.dbus_connection();
         if let Some(connection) = &connection {
             if let Err(error) = auth::export(connection, Rc::downgrade(&app)) {
@@ -521,21 +521,21 @@ impl App {
     }
     /// Repaints the wallpaper with the appearance the service published and
     /// reports what ended up on screen.
-    fn apply_appearance(&self) {
-        let prefs = self.quick.appearance().desktop;
+    fn apply_appearance(&self, appearance: settings_core::Appearance) {
+        let prefs = &appearance.desktop;
         if let Some(settings) = gtk::Settings::default() {
             settings.set_gtk_enable_animations(prefs.motion());
         }
         if let Some(menu) = self.menu.borrow().as_ref() {
-            menu.preferences(&prefs);
+            menu.preferences(prefs);
         }
 
         if let Some(panel) = self.panel.borrow().as_ref() {
-            panel.preferences(&prefs);
-            panel.set_previews_enabled(self.quick.appearance().window_previews);
+            panel.preferences(prefs);
+            panel.set_previews_enabled(appearance.window_previews);
         }
         if let Some(background) = self.background.borrow().as_ref() {
-            background.set(self.quick.appearance());
+            background.set(appearance);
         }
         self.report_status();
     }

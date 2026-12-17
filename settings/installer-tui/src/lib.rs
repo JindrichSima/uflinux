@@ -61,6 +61,7 @@ struct App {
     sizing: bool,
     retry: Option<String>,
     skipped: Vec<String>,
+    network_transfer_failed: bool,
     reply: Option<mpsc::Sender<bool>>,
     progress: Progress,
     logs: Arc<Mutex<VecDeque<String>>>,
@@ -97,6 +98,7 @@ impl App {
             sizing: false,
             retry: None,
             skipped: Vec::new(),
+            network_transfer_failed: false,
             reply: None,
             progress: Progress::default(),
             logs: Default::default(),
@@ -437,6 +439,7 @@ impl App {
                     self.wizard.step = 7;
                     self.page_changed();
                     self.running = true;
+                    self.network_transfer_failed = false;
                     self.phase = self.tr(if self.wizard.mode == Mode::FirstBoot {
                         setup_msg("Getting ready")
                     } else {
@@ -920,6 +923,7 @@ impl App {
                 "skipped" => self
                     .skipped
                     .push(software_name(&event.message, self.wizard.language)),
+                "network-transfer-failed" => self.network_transfer_failed = true,
                 "progress" => {
                     if let Some(progress) = event.progress {
                         self.phase = self.tr(stage_title(progress.stage));
@@ -1074,6 +1078,10 @@ impl App {
             );
         }
         if self.wizard.step == 6 {
+            if self.wizard.mode == Mode::Standard {
+                lines.extend(wrap_words(&self.tr(NETWORK_TRANSFER), form.width, "")
+                    .into_iter().map(Line::from));
+            }
             lines.push(Line::from(if self.wizard.mode == Mode::FirstBoot {
                 self.tr(mark("Review your choices")).into()
             } else if self.focus == 0 {
@@ -1415,7 +1423,7 @@ impl App {
     }
 
     fn draw_progress(&mut self, frame: &mut Frame, area: Rect) {
-        let status = if let Some(name) = &self.retry {
+        let mut status = if let Some(name) = &self.retry {
             format!(
                 "{} · {name}  [R] {}  [S] {}",
                 self.tr(FAILED),
@@ -1427,10 +1435,19 @@ impl App {
         } else {
             self.progress.detail(self.wizard.language)
         };
+        let status_height = if self.network_transfer_failed {
+            let warning = self.tr(NETWORK_TRANSFER_FAILED);
+            status = format!("{warning}\n{status}");
+            4
+        } else if status.is_empty() {
+            0
+        } else {
+            2
+        };
         let rows = Layout::vertical([
             Constraint::Length(1),
             Constraint::Length(1),
-            Constraint::Length(if status.is_empty() { 0 } else { 2 }),
+            Constraint::Length(status_height),
             Constraint::Min(1),
         ])
         .split(area);

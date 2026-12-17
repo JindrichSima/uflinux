@@ -133,8 +133,8 @@ fn seed_home() -> Result<()> {
     for (kind, file, label) in [
         (Pictures, "Road.webp", "Road.webp".into()),
         (Pictures, "ColdWarm.webp", "ColdWarm.webp".into()),
-        (Music, "Carefree.opus", "Carefree.opus".into()),
-        (Music, "DreamCulture.opus", "Dream Culture.opus".into()),
+        (Music, "Carefree.ogg", "Carefree.ogg".into()),
+        (Music, "DreamCulture.ogg", "Dream Culture.ogg".into()),
         (Videos, "BellevueCanyon.mp4", "Bellevue Canyon.mp4".into()),
         (Templates, "blank.txt", tr("Text Document")),
         (Templates, "blank.md", tr("Markdown Document")),

@@ -55,11 +55,69 @@ pub(crate) fn command(executable: &str, args: &[&str], timeout: u64) -> Result<S
         std::thread::sleep(Duration::from_millis(20));
     }
 }
+async fn setup_network_authorized(
+    bus: &gio::DBusConnection,
+    sender: &str,
+    operation: &SystemAction,
+) -> bool {
+    use std::os::unix::fs::MetadataExt;
+
+    if !matches!(
+        operation,
+        SystemAction::Enterprise { .. }
+            | SystemAction::SetRoutes { .. }
+            | SystemAction::HiddenProfile { .. }
+            | SystemAction::ForgetCredentials { .. }
+    ) {
+        return false;
+    }
+
+    let active_account = || {
+        let marker = |path| {
+            fs::symlink_metadata(path).is_ok_and(|m| {
+                m.is_file() && m.uid() == 0 && m.mode() & 0o022 == 0
+            })
+        };
+        if marker("/run/uflinux-live") {
+            Some("live")
+        } else if marker("/var/lib/uflinux/oobe/pending") {
+            Some("greetd")
+        } else {
+            None
+        }
+    };
+    let Some(account) = active_account() else {
+        return false;
+    };
+    let uid = bus::call_with_timeout(
+        bus,
+        "org.freedesktop.DBus",
+        "/org/freedesktop/DBus",
+        "org.freedesktop.DBus",
+        "GetConnectionUnixUser",
+        Some(&(sender,).to_variant()),
+        5000,
+    )
+    .await
+    .ok()
+    .and_then(|value| value.get::<(u32,)>().map(|(uid,)| uid));
+    let local_uid = fs::read_to_string("/etc/passwd").ok().and_then(|passwd| {
+        passwd.lines().find_map(|line| {
+            let mut fields = line.split(':');
+            (fields.next()? == account).then(|| fields.nth(1)?.parse::<u32>().ok())?
+        })
+    });
+    uid.is_some_and(|uid| uid != 0 && Some(uid) == local_uid) && active_account() == Some(account)
+}
+
 async fn authorized(
     bus: &gio::DBusConnection,
     sender: &str,
     operation: &SystemAction,
 ) -> Result<()> {
+    if setup_network_authorized(bus, sender, operation).await {
+        return Ok(());
+    }
     let action = match operation {
         SystemAction::Status {}
         | SystemAction::PowerStatus {}

@@ -1,6 +1,8 @@
 //! Taskbar, tray and clock for each desktop output.
+use crate::app_drag::{self, AppId, ShellMove};
+use crate::desktop_grid::Movement;
 use crate::{app::App, catalog, tray::Tray};
-use gtk::prelude::*;
+use gtk::{gdk, prelude::*};
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use std::{
     cell::RefCell,
@@ -112,6 +114,19 @@ struct TrayButton {
     /// button whose position actually moved.
     cell: (i32, i32),
 }
+#[derive(Default)]
+struct Insertion {
+    midpoints: Vec<(f64, gtk::Button)>,
+    marker: Option<(gtk::Button, &'static str)>,
+    allocation: Option<(i32, i32, f64)>,
+}
+impl Insertion {
+    fn clear(&mut self) {
+        if let Some((button, class)) = self.marker.take() {
+            button.remove_css_class(class)
+        }
+    }
+}
 struct Surface {
     search: gtk::Button,
     search_label: gtk::Label,
@@ -127,6 +142,7 @@ struct Surface {
     monitor: gtk::gdk::Monitor,
     window: gtk::ApplicationWindow,
     tasks: gtk::Box,
+    insertion: RefCell<Insertion>,
     preview: Rc<Preview>,
     buttons: HashMap<String, TaskButton>,
     clock: gtk::Popover,
@@ -145,9 +161,6 @@ pub struct Panel {
     clock_timer: RefCell<Option<glib::SourceId>>,
     clock_watch: RefCell<Option<crate::clock_watch::ClockWatch>>,
     resume_subscription: RefCell<Option<gio::SignalSubscription>>,
-    /// Favorite currently under a drag, so a drop is only accepted from
-    /// another taskbar button and not from an arbitrary text drag.
-    task_drag: RefCell<Option<String>>,
 }
 impl Surface {
     fn controls(&self, p: &settings_core::desktop::Desktop) {
@@ -195,13 +208,13 @@ impl Panel {
         self.taskbar.borrow().is_pinned(id)
     }
     pub fn toggle_pin(self: &Rc<Self>, id: &str) {
+        let old = self.taskbar.borrow().pinned().to_vec();
         if self.pinned(id) {
             self.taskbar.borrow_mut().unpin(id)
         } else {
             self.taskbar.borrow_mut().pin(id)
         }
-        self.save_pinned();
-        self.render();
+        self.commit_pins(old);
     }
 
     pub fn set_previews_enabled(&self, enabled: bool) {
@@ -231,7 +244,6 @@ impl Panel {
             clock_timer: RefCell::new(None),
             clock_watch: RefCell::new(None),
             resume_subscription: RefCell::new(None),
-            task_drag: RefCell::new(None),
         });
         if let Some(display) = gtk::gdk::Display::default() {
             let monitors = display.monitors();
@@ -613,10 +625,159 @@ impl Panel {
         self.window_ids.replace(ids);
         self.render();
     }
+    fn drop_target(self: &Rc<Self>, scroll: &gtk::ScrolledWindow) {
+        let target = gtk::DropTarget::new(
+            app_drag::app_type(),
+            gdk::DragAction::COPY | gdk::DragAction::MOVE,
+        );
+        target.set_types(&[
+            AppId::static_type(),
+            ShellMove::static_type(),
+            Movement::static_type(),
+        ]);
+        // Reject groups and standalone launchers before painting an insertion marker.
+        target.connect_accept(|_, drop| {
+            let formats = drop.formats();
+            if formats.contains_type(Movement::static_type()) {
+                return drop
+                    .drag()
+                    .and_then(|drag| drag.content().value(Movement::static_type()).ok())
+                    .and_then(|v| v.get::<Movement>().ok())
+                    .is_some_and(|batch| batch.0.app.is_some());
+            }
+            formats.contains_type(AppId::static_type())
+                || formats.contains_type(ShellMove::static_type())
+                || formats.contain_mime_type(app_drag::MIME)
+        });
+        let weak = Rc::downgrade(self);
+        target.connect_motion(move |target, x, _| {
+            if let Some(panel) = weak.upgrade() {
+                panel.pin_gap(target, x, true);
+            }
+            if target
+                .current_drop()
+                .is_some_and(|d| d.actions().contains(gdk::DragAction::COPY))
+            {
+                gdk::DragAction::COPY
+            } else {
+                gdk::DragAction::MOVE
+            }
+        });
+        let weak = Rc::downgrade(self);
+        target.connect_leave(move |target| {
+            if let Some(panel) = weak.upgrade() {
+                panel.pin_gap(target, 0., false);
+            }
+        });
+        let weak = Rc::downgrade(self);
+        target.connect_drop(move |target, value, x, _| {
+            let Some(panel) = weak.upgrade() else {
+                return false;
+            };
+            let gap = panel.pin_gap(target, x, false);
+            let (id, desktop) = if let Ok(AppId(id)) = value.get::<AppId>() {
+                (id, None)
+            } else if let Ok(ShellMove::Pin(id)) = value.get::<ShellMove>() {
+                return panel.pinned(&id) && panel.insert_pin(&id, gap);
+            } else if let Ok(Movement(batch)) = value.get::<Movement>() {
+                let Some(app) = batch.app.clone() else {
+                    return false;
+                };
+                (app, Some(batch.id.clone()))
+            } else {
+                return false;
+            };
+            if !app_drag::valid(&id)
+                || !gio_unix::DesktopAppInfo::new(&id).is_some_and(|a| a.should_show())
+                || !panel.insert_pin(&id, gap)
+            {
+                return false;
+            }
+            if let Some(item) = desktop {
+                crate::desktop_icons::trash_pinned(item, id, panel.app.clone());
+            }
+            true
+        });
+        scroll.add_controller(target);
+    }
+
+    fn pin_gap(&self, target: &gtk::DropTarget, x: f64, show: bool) -> usize {
+        let Some(widget) = target.widget() else {
+            return 0;
+        };
+        let surfaces = self.surfaces.borrow();
+        let Some(surface) = surfaces.iter().find(|s| s.tasks.is_ancestor(&widget)) else {
+            return 0;
+        };
+        let mut state = surface.insertion.borrow_mut();
+        let scroll = widget
+            .downcast_ref::<gtk::ScrolledWindow>()
+            .map_or(0., |w| w.hadjustment().value());
+        let size = (widget.width(), surface.tasks.width(), scroll);
+        if state.allocation != Some(size) {
+            state.midpoints.clear();
+            state
+                .midpoints
+                .extend(self.taskbar.borrow().pinned().iter().filter_map(|id| {
+                    let button = &surface.buttons.get(id)?.button;
+                    let rect = button.compute_bounds(&widget)?;
+                    Some((f64::from(rect.x() + rect.width() / 2.), button.clone()))
+                }));
+            state.allocation = Some(size);
+            surface.preview.close();
+        }
+        let gap = state.midpoints.iter().filter(|(at, _)| x >= *at).count();
+        let next = if !show {
+            None
+        } else if let Some((_, b)) = state.midpoints.get(gap) {
+            Some((b.clone(), "insert-before"))
+        } else {
+            state
+                .midpoints
+                .last()
+                .map(|(_, b)| (b.clone(), "insert-after"))
+        };
+        if state.marker != next {
+            state.clear();
+            if let Some((b, class)) = &next {
+                b.add_css_class(class)
+            }
+            state.marker = next;
+        }
+        if !show {
+            state.midpoints.clear();
+            state.allocation = None
+        }
+        gap
+    }
+
+    fn insert_pin(self: &Rc<Self>, id: &str, gap: usize) -> bool {
+        let old = self.taskbar.borrow().pinned().to_vec();
+        self.taskbar.borrow_mut().insert_pin(id, gap);
+        self.commit_pins(old)
+    }
+
+    fn commit_pins(self: &Rc<Self>, old: Vec<String>) -> bool {
+        if let Err(error) = self.save_pinned() {
+            self.taskbar.borrow_mut().set_pinned(old);
+            if let Some(app) = self.app.upgrade() {
+                app.notifications
+                    .report(&crate::tr("Could not save taskbar launchers"), &error);
+            }
+            return false;
+        }
+        self.render();
+        true
+    }
+
     fn render(self: &Rc<Self>) {
         let groups = self.taskbar.borrow().groups();
         let wanted: HashSet<_> = groups.iter().map(|group| group.id.as_str()).collect();
         for surface in self.surfaces.borrow_mut().iter_mut() {
+            let insertion = surface.insertion.get_mut();
+            insertion.clear();
+            insertion.midpoints.clear();
+            insertion.allocation = None;
             surface.buttons.retain(|id, item| {
                 if wanted.contains(id.as_str()) {
                     true
@@ -679,70 +840,30 @@ impl Panel {
                         context_menu.popup();
                     });
                     button.add_controller(click);
-                    // Favorites can be rearranged by dragging one onto another.
-                    if group.pinned {
-                        let drag = gtk::DragSource::new();
-                        drag.set_actions(gtk::gdk::DragAction::MOVE);
-                        let dragged = group.id.clone();
-                        let weak = Rc::downgrade(self);
-                        let preview = Rc::downgrade(&surface.preview);
-                        drag.connect_prepare(move |_, _, _| {
-                            let panel = weak.upgrade()?;
-                            if let Some(preview) = preview.upgrade() {
-                                preview.close();
-                            }
-                            *panel.task_drag.borrow_mut() = Some(dragged.clone());
-                            Some(gtk::gdk::ContentProvider::for_value(&glib::Value::from(
-                                dragged.as_str(),
-                            )))
-                        });
-                        let weak = Rc::downgrade(self);
-                        drag.connect_drag_end(move |_, _, _| {
-                            if let Some(panel) = weak.upgrade() {
-                                *panel.task_drag.borrow_mut() = None;
-                            }
-                        });
-                        button.add_controller(drag);
-                        let drop_target =
-                            gtk::DropTarget::new(String::static_type(), gtk::gdk::DragAction::MOVE);
-                        let target_id = group.id.clone();
-                        let accept_id = target_id.clone();
-                        let weak = Rc::downgrade(self);
-                        drop_target.connect_accept(move |_, _| {
-                            weak.upgrade().is_some_and(|panel| {
-                                panel.task_drag.borrow().as_deref() != Some(accept_id.as_str())
-                            })
-                        });
-                        let weak = Rc::downgrade(self);
-                        drop_target.connect_drop(move |_, value, _, _| {
-                            let Some(panel) = weak.upgrade() else {
-                                return false;
-                            };
-                            let Ok(dragged) = value.get::<String>() else {
-                                return false;
-                            };
-                            let moved = {
-                                let mut taskbar = panel.taskbar.borrow_mut();
-                                let (Some(from), Some(target)) = (
-                                    taskbar.pinned_index(&dragged),
-                                    taskbar.pinned_index(&target_id),
-                                ) else {
-                                    return false;
-                                };
-                                if from == target {
-                                    return true;
-                                }
-                                taskbar.move_pinned(&dragged, target);
-                                true
-                            };
-                            if moved {
-                                panel.save_pinned();
-                                panel.render();
-                            }
-                            true
-                        });
-                        button.add_controller(drop_target);
-                    }
+                    // A running app can be pinned after this button was made.
+                    let drag = gtk::DragSource::new();
+                    drag.set_actions(gdk::DragAction::MOVE);
+                    let weak = Rc::downgrade(self);
+                    let id = group.id.clone();
+                    let preview = Rc::downgrade(&surface.preview);
+                    drag.connect_prepare(move |source, _, _| {
+                        let panel = weak.upgrade()?;
+                        if !panel.pinned(&id) {
+                            return None;
+                        }
+                        if let Some(preview) = preview.upgrade() {
+                            preview.close();
+                        }
+                        let group = panel
+                            .taskbar
+                            .borrow()
+                            .groups()
+                            .into_iter()
+                            .find(|g| g.id == id)?;
+                        app_drag::icon(source, &source.widget()?, &group.icon);
+                        Some(ShellMove::Pin(id.clone()).content())
+                    });
+                    button.add_controller(drag);
                     let image = gtk::Image::new();
                     image.set_pixel_size(24);
                     button.set_child(Some(&image));
@@ -861,13 +982,9 @@ impl Panel {
     }
 
     /// Persist the favorites order so the taskbar survives a restart.
-    fn save_pinned(&self) {
+    fn save_pinned(&self) -> Result<(), String> {
         let pinned = self.taskbar.borrow().pinned().to_vec();
-        let _ = settings_core::files::save_json(
-            &taskbar_config_path(),
-            &TaskbarConfig { pinned },
-            0o644,
-        );
+        settings_core::files::save_json(&taskbar_config_path(), &TaskbarConfig { pinned }, 0o644)
     }
 
     /// Contents for a task button's right-click menu, with
@@ -1143,6 +1260,7 @@ impl Panel {
             glib::Propagation::Stop
         });
         task_scroll.add_controller(wheel);
+        self.drop_target(&task_scroll);
         root.append(&task_scroll);
         let preview = Preview::new(self, &tasks, monitor);
 
@@ -1427,6 +1545,7 @@ impl Panel {
             monitor: monitor.clone(),
             window,
             tasks,
+            insertion: Default::default(),
             preview,
             buttons: HashMap::new(),
             clock,

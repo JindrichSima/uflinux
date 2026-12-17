@@ -8,6 +8,6 @@ mod nvidia;
 mod printing;
 mod rdp;
 mod session;
-mod vpn;
+use settings_core::vpn;
 
 pub use session::{Session, run_headless};

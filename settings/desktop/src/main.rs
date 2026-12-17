@@ -1,10 +1,14 @@
 mod app;
+mod app_drag;
 mod auth;
 mod background;
 #[path = "../../start-menu/src/catalog.rs"]
 mod catalog;
 mod clock_watch;
+mod desktop_grid;
 mod desktop_icons;
+mod desktop_menu;
+mod file_drag;
 mod idle;
 mod login_refresh;
 #[path = "../../start-menu/src/menu.rs"]

@@ -5,5 +5,6 @@ fn main() {
     // the taskbar popups never reach. See shared/pages/mod.rs.
     println!("cargo::rustc-check-cfg=cfg(uflinux_adwaita)");
     println!("cargo::rustc-cfg=uflinux_adwaita");
+    println!("cargo::rustc-check-cfg=cfg(uflinux_setup)");
     polkit_agent();
 }

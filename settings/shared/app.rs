@@ -433,7 +433,7 @@ impl App {
         if !self.loaded.get() || previous.appearance.color_scheme != state.appearance.color_scheme {
             widgets::apply_color_scheme(&state.appearance.color_scheme);
         }
-        if self.desktop_mode && previous.appearance != state.appearance {
+        if self.desktop_mode && (!self.loaded.get() || previous.appearance != state.appearance) {
             if let Some(request) = self.background_request.borrow().as_ref() {
                 request();
             }
@@ -531,14 +531,7 @@ impl App {
         };
     }
     pub fn error(&self, message: &str) {
-        let mut message = message;
-        while message.starts_with("GDBus.Error:") {
-            if let Some((_, text)) = message.split_once(": ") {
-                message = text;
-            } else {
-                break;
-            }
-        }
+        let message = bus::error_message(message);
         self.banner.borrow_mut().retain(|banner| {
             banner.set_message(message);
             banner.is_alive()
@@ -553,6 +546,10 @@ impl App {
             widgets::toast(window, message);
         }
     }
+    pub(crate) async fn network_request(&self, action: Action) -> Result<serde_json::Value> {
+        bus::execute(&action).await
+    }
+
     pub fn execute(self: &Rc<Self>, action: Action, button: Option<gtk::Widget>) {
         self.execute_with_completion(action, button, |_, _| {});
     }

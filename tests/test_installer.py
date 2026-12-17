@@ -76,6 +76,66 @@ class MountTests(unittest.TestCase):
                 installer.mounted(Path("/mnt"), "xfs")
 
 
+class NetworkTransferTests(unittest.TestCase):
+    def test_profiles_keep_native_names_and_private_permissions(self):
+        identifier = "a" * 64
+        cert = f"var/lib/uflinux-settings/certificates/{identifier}"
+        files = {
+            "var/lib/connman/settings": "[global]\nTimeUpdates=manual\n[WiFi]\nEnable=true\n",
+            "var/lib/connman/wifi_device_network_managed_psk/settings":
+                "[wifi_device_network_managed_psk]\nAutoConnect=true\nIPv4.DHCP.LastAddress=192.0.2.1\n",
+            "var/lib/connman/wifi_device_network_managed_psk/data": "statistics",
+            "var/lib/connman/ethernet_device_cable/settings": "[ethernet_device_cable]\nIPv4.method=manual\n",
+            "var/lib/connman/provider_host_domain/settings": "[host_domain]\nType=wireguard\nWireGuard.PrivateKey=test\n",
+            "var/lib/iwd/Home.psk": "[Security]\nPassphrase=testing-123\n",
+            "var/lib/iwd/Work.8021x": f"[Security]\nEAP-TLS-CACert=/{cert}/ca.pem\n"
+                f"EAP-TLS-ClientCert=/{cert}/client.pem\nEAP-TLS-ClientKey=/{cert}/key.pem\n",
+            "var/lib/uflinux-settings/credentials.json": json.dumps({"Work": identifier}),
+            "var/lib/uflinux-settings/routes.json": json.dumps({"/net/connman/service/ethernet_device_cable": []}),
+            f"{cert}/ca.pem": "certificate",
+            f"{cert}/client.pem": "client certificate",
+            f"{cert}/key.pem": "private key",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            live, target = (Path(directory) / name for name in ("live", "target"))
+            (target / "var/lib").mkdir(parents=True)
+            for name, value in files.items():
+                installer.write(live, name, value)
+            profiles = installer.saved_network(live)
+            installer.install_network(target, profiles)
+            self.assertEqual(len(profiles), len(files) - 1)
+            self.assertFalse((target / "var/lib/connman/wifi_device_network_managed_psk/data").exists())
+            for path, data in profiles.items():
+                self.assertEqual((target / path).read_bytes(), data)
+                self.assertEqual(stat.S_IMODE((target / path).stat().st_mode), 0o600)
+            self.assertIn("TimeUpdates=auto", (target / "var/lib/connman/settings").read_text())
+            self.assertNotIn(b"DHCP.LastAddress", profiles[Path("var/lib/connman/wifi_device_network_managed_psk/settings")])
+
+    def test_transfer_refuses_symlinks_and_rolls_back(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            path = Path("var/lib/iwd/Home.psk")
+            installer.write(target, path, "original")
+            linked = Path("var/lib/iwd/Linked.psk")
+            (target / linked).symlink_to("Home.psk")
+            with self.assertRaises(OSError):
+                installer.saved_network(target)
+            with self.assertRaises(ValueError):
+                installer.install_network(target, {path: b"replacement", linked: b"other"})
+            self.assertEqual((target / path).read_text(), "original")
+            self.assertTrue((target / linked).is_symlink())
+            self.assertEqual(sorted(p.name for p in (target / "var/lib").iterdir()), ["iwd"])
+
+    def test_only_personal_live_installs_capture_profiles(self):
+        with patch.object(installer, "saved_network", return_value={"profile": b"data"}) as saved:
+            with patch.object(Path, "is_file", return_value=False):
+                self.assertEqual(installer.live_network(SimpleNamespace(oem=False), None), {})
+            with patch.object(Path, "is_file", return_value=True):
+                self.assertEqual(installer.live_network(SimpleNamespace(oem=True), None), {})
+                self.assertEqual(installer.live_network(SimpleNamespace(oem=False), None), {"profile": b"data"})
+            saved.assert_called_once_with(Path("/"))
+
+
 class InstallerTests(unittest.TestCase):
     def setUp(self):
         # Whether a kernel can mount a filesystem is a fact about the machine being

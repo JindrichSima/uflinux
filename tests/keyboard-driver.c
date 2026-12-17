@@ -41,7 +41,7 @@ int main(void) {
     const char definition[] =
         "xkb_keymap { xkb_keycodes { minimum=8; maximum=255; "
         "<ESC>=9; <RET>=36; <SPCE>=65; <DOWN>=116; <UP>=111; <I>=31; <F>=41; "
-        "<LWIN>=133; <RWIN>=134; <MENU>=135; <F10>=76; <F11>=95; }; "
+        "<LWIN>=133; <RWIN>=134; <MENU>=135; <F10>=76; <F11>=95; <HOME>=110; <S>=39; }; "
         "xkb_types { include \"complete\" }; "
         "xkb_compatibility { include \"complete\" }; "
         "xkb_symbols { key <ESC> {[ Escape ]}; key <RET> {[ Return ]}; "
@@ -50,7 +50,7 @@ int main(void) {
         // Pila checks the modifier state at key-down for a Super tap.
         "modifier_map Mod4 { <LWIN>, <RWIN> }; "
         "key <MENU> {[ Menu ]}; key <F10> {[ F10 ]}; "
-        "key <F11> {[ F11 ]}; }; };";
+        "key <F11> {[ F11 ]}; key <HOME> {[ Home ]}; key <S> {[ s ]}; }; };";
     struct xkb_keymap *map = xkb_keymap_new_from_string(context, definition,
         XKB_KEYMAP_FORMAT_TEXT_V1, XKB_KEYMAP_COMPILE_NO_FLAGS);
     if (!map) return 1;

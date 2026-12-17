@@ -29,10 +29,14 @@ thread_local! {
 }
 
 pub fn translate(text: &str, language: Language) -> String {
+    if text.is_empty() {
+        return String::new();
+    }
     CURRENT.with_borrow_mut(|slot| {
         if slot.as_ref().map(|(l, _)| *l) != Some(language) {
             let catalog = language
                 .catalogs(catalog_domain())
+                .chain(language.catalogs("uflinux-settings"))
                 .filter_map(|path| File::open(path).ok())
                 .filter_map(|file| gettext::Catalog::parse(file).ok())
                 .collect();

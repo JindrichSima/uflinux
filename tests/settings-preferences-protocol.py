@@ -69,7 +69,8 @@ wait(lambda: call('GetState')['appearance'] == previous)
 # matching as soon as the appearance record grows a field, which libadwaita's
 # colour scheme did: the wallpaper was drawn and stored, and only the equality
 # failed.
-wallpaper=dict(previous, wallpapers=[{'output':'*','file':'/usr/share/backgrounds/uflinux/Dark_Ivy.jpg','fit':'fit'}], color='#153658')
+wallpaper=dict(previous, wallpapers=[{'output':'*','file':'/usr/share/backgrounds/uflinux/Dark_Ivy.jpg','fit':'fit'}],
+               color='#153658', desktop=dict(previous['desktop'], start_menu_search=True))
 call('Execute',{'action':'set-appearance','appearance':wallpaper})
 wait(lambda:call('GetState')['appearance']==wallpaper)
 stored=Path(os.environ['XDG_CONFIG_HOME'])/'uflinux/appearance.json'

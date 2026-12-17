@@ -80,7 +80,10 @@ def stop(process):
 
 
 def search(text):
-    field = wait(lambda: find('Search applications and files'), 'Start search did not appear')
+    def enabled_field():
+        field = find('Search applications and files')
+        return field if field and field.getState().contains(pyatspi.STATE_SENSITIVE) else None
+    field = wait(enabled_field, 'Dedicated search did not become available')
     assert field.queryEditableText().setTextContents(text)
 
 
@@ -221,28 +224,32 @@ try:
         hotplug_output(False)
         wait(lambda: slot()['monitor'] == moved['monitor'], 'Icon was not repacked after removal')
 
-    shell('--start-menu', '--output', 'HEADLESS-1')
-    search('SecondFileOnly')
-    wait(lambda: find('File search unavailable') or find('Indexed search unavailable'),
-         'Start did not report that the search service was absent')
+    shell('--search', '--output', 'HEADLESS-1')
+    retry = wait(lambda: find('Try again'), 'Search did not report that its service was absent')
     processes.append(service('UFLINUX_SEARCHD_BIN'))
+    wait(lambda: bus.call_sync(
+        'org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus',
+        'NameHasOwner', GLib.Variant('(s)', ('org.uflinux.Search1',)),
+        None, Gio.DBusCallFlags.NO_AUTO_START, 2000, None,
+    ).unpack()[0], 'Indexer did not acquire its bus name')
+    assert retry.queryAction().doAction(0)
     search('RemoteSearchNeedle unmatchedword')
     wait(lambda: find('Indexed Fixture App'), 'Indexed application result was missing')
     wait(lambda: find(file.name) and find(folder.name), 'Indexed files and folders were missing')
     wait(lambda: find('Files and folders'), 'File results did not have a group')
     keys(keyboard, 'key Return')
     wait(app_marker.exists, 'The indexed application did not launch first')
-    wait(lambda: json.loads(shell('--status'))['popup'] is None, 'Launch did not close Start')
+    wait(lambda: json.loads(shell('--status'))['popup'] is None, 'Launch did not close Search')
     for path, query in ((file, 'DeskFileUnique'), (folder, 'DeskFolderUnique')):
-        shell('--start-menu', '--output', 'HEADLESS-1')
+        shell('--search', '--output', 'HEADLESS-1')
         search(query)
         wait(lambda: find(path.name), 'Indexed path was missing')
         keys(keyboard, 'key Return')
         wait(file_marker.exists, f'Indexed path did not open: {path.name}')
         assert file_marker.read_text() in (str(path), path.as_uri())
         file_marker.unlink()
-        wait(lambda: json.loads(shell('--status'))['popup'] is None, 'File activation did not close Start')
-    shell('--start-menu', '--output', 'HEADLESS-1')
+        wait(lambda: json.loads(shell('--status'))['popup'] is None, 'File activation did not close Search')
+    shell('--search', '--output', 'HEADLESS-1')
     search('RemoteSearchNeedle')
     search('SecondFileOnly')
     wait(lambda: find(stopword.name), 'Latest query did not show its file')
@@ -255,7 +262,7 @@ try:
     shell('--hide')
     if os.environ.get('UFLINUX_TEST_ICON_MEMORY') == '1':
         icon_memory()
-    print('Desktop icon launch, drag, refresh and recovery, and indexed Start search passed')
+    print('Desktop icon launch, drag, refresh and recovery, and indexed search passed')
 finally:
     for process in processes:
         stop(process)

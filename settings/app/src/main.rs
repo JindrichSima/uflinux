@@ -14,6 +14,8 @@ mod pages;
 mod popup;
 #[path="../../shared/locale_ui.rs"]
 mod locale_ui;
+#[path = "../../shared/timezone_ui.rs"]
+mod timezone_ui;
 mod search;
 mod widgets;
 

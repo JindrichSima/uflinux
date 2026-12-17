@@ -1,7 +1,8 @@
 //! Desktop1 client. The file manager owns the files and their placements.
+use crate::desktop_grid as input;
 use crate::textures;
 use glib::variant::ToVariant;
-use gtk::{cairo, gdk, prelude::*};
+use gtk::prelude::*;
 use gtk4_layer_shell::{KeyboardMode, LayerShell};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -28,6 +29,7 @@ pub struct Output {
     pub connector: String,
     pub window: gtk::ApplicationWindow,
     pub grid: gtk::Fixed,
+    pub input: Rc<input::Grid>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
@@ -55,21 +57,6 @@ impl Geometry {
     fn contains(self, cell: Slot) -> bool {
         cell.monitor == self.monitor && cell.col < self.columns && cell.row < self.rows
     }
-
-    fn slot(self, x: f64, y: f64) -> Option<Slot> {
-        let col = ((x - f64::from(INSET)) / f64::from(CELL)).floor();
-        let row = ((y - f64::from(INSET)) / f64::from(CELL)).floor();
-        if !(0.0..f64::from(self.columns)).contains(&col)
-            || !(0.0..f64::from(self.rows)).contains(&row)
-        {
-            return None;
-        }
-        Some(Slot {
-            monitor: self.monitor,
-            col: col as u16,
-            row: row as u16,
-        })
-    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -87,6 +74,8 @@ struct Item {
     icon: String,
     #[serde(default)]
     link: bool,
+    #[serde(default)]
+    app_id: Option<String>,
     #[serde(default)]
     kind: Kind,
     tooltip: Option<String>,
@@ -157,6 +146,8 @@ struct Thumbnail {
 
 #[derive(Default)]
 pub struct DesktopIcons {
+    notifications: std::rc::Weak<crate::notifications::Center>,
+    writable: Cell<bool>,
     bus: RefCell<Option<gio::DBusConnection>>,
     subscriptions: RefCell<Vec<gio::SignalSubscription>>,
     outputs: RefCell<Vec<Output>>,
@@ -174,6 +165,11 @@ pub struct DesktopIcons {
 }
 
 impl DesktopIcons {
+    pub fn new(notifications: &Rc<crate::notifications::Center>) -> Rc<Self> {
+        let mut icons = Self::default();
+        icons.notifications = Rc::downgrade(notifications);
+        Rc::new(icons)
+    }
     pub fn connect(self: &Rc<Self>) {
         if !gtk4_layer_shell::is_supported() {
             return;
@@ -259,6 +255,16 @@ impl DesktopIcons {
                     icons.generation.set(None);
                     icons.sent.borrow_mut().clear();
                     icons.tiles.borrow_mut().clear();
+                    icons.writable.set(false);
+                    for output in icons.outputs.borrow().iter() {
+                        output.input.update(
+                            0,
+                            "",
+                            false,
+                            input::Shape::default(),
+                            std::iter::empty(),
+                        )
+                    }
                     icons.update_input_regions();
                     icons.thumbnails.borrow_mut().clear();
                 }
@@ -400,6 +406,7 @@ impl DesktopIcons {
             return;
         }
         self.generation.set(Some(generation));
+        self.writable.set(writable);
         let grids = self.grids.borrow();
         let ids = self.monitor_ids.borrow();
         let outputs = self.outputs.borrow();
@@ -425,7 +432,22 @@ impl DesktopIcons {
             {
                 continue;
             }
-            let old = previous.remove(&item.id);
+            let mut old = previous.remove(&item.id);
+            // A Place changes geometry only. Keep the decoded image and focus.
+            if let Some(tile) = old.as_mut()
+                && tile.item.at != item.at
+            {
+                let x = f64::from(INSET + i32::from(slot.col) * CELL);
+                let y = f64::from(INSET + i32::from(slot.row) * CELL);
+                if tile.grid == output.grid {
+                    tile.grid.move_(&tile.widget, x, y)
+                } else {
+                    tile.grid.remove(&tile.widget);
+                    output.grid.put(&tile.widget, x, y);
+                    tile.grid = output.grid.clone()
+                }
+                tile.item.at = item.at;
+            }
             let tile = match old {
                 Some(tile)
                     if tile.item == item
@@ -445,6 +467,42 @@ impl DesktopIcons {
             };
             next.insert(tile.item.id.clone(), tile);
         }
+        for output in outputs.iter() {
+            let Some(grid) = grids
+                .iter()
+                .find(|g| Some(&g.monitor) == ids.get(&output.connector))
+            else {
+                continue;
+            };
+            let shape = input::Shape {
+                monitor: grid.monitor,
+                columns: grid.columns,
+                rows: grid.rows,
+                width: CELL,
+                height: CELL,
+                inset: INSET,
+            };
+            output.input.update(
+                generation,
+                &desktop,
+                writable,
+                shape,
+                next.values().filter_map(|t| {
+                    let p = t.item.at?;
+                    (p.monitor == grid.monitor).then(|| input::Tile {
+                        id: t.item.id.clone(),
+                        app: t.item.app_id.clone(),
+                        folder: t.item.kind == Kind::Directory,
+                        pos: input::Pos {
+                            monitor: p.monitor,
+                            col: p.col,
+                            row: p.row,
+                        },
+                        widget: t.widget.clone().upcast(),
+                    })
+                }),
+            );
+        }
         self.tiles.replace(next);
         drop(previous);
         self.update_input_regions();
@@ -452,31 +510,11 @@ impl DesktopIcons {
     }
 
     fn update_input_regions(&self) {
-        let tiles = self.tiles.borrow();
         for output in self.outputs.borrow().iter() {
-            let Some(surface) = output.window.surface() else {
-                continue;
-            };
-            let rectangles: Vec<_> = tiles
-                .values()
-                .filter(|tile| tile.grid == output.grid)
-                .filter_map(|tile| tile.item.at)
-                .map(|slot| {
-                    cairo::RectangleInt::new(
-                        INSET + i32::from(slot.col) * CELL,
-                        INSET + i32::from(slot.row) * CELL,
-                        CELL,
-                        CELL,
-                    )
-                })
-                .collect();
-            let keyboard = if rectangles.is_empty() {
-                KeyboardMode::None
-            } else {
-                KeyboardMode::OnDemand
-            };
-            output.window.set_keyboard_mode(keyboard);
-            surface.set_input_region(Some(&cairo::Region::create_rectangles(&rectangles)));
+            if let Some(surface) = output.window.surface() {
+                output.window.set_keyboard_mode(KeyboardMode::OnDemand);
+                surface.set_input_region(None);
+            }
         }
     }
 
@@ -506,25 +544,17 @@ impl DesktopIcons {
             let icon = gio::FileIcon::new(&gio::File::for_path(&item.icon));
             image.set_from_gicon(&icon);
         } else {
-            let icon = if item.icon.is_empty() {
-                gio::ThemedIcon::new(item.kind.fallback())
+            // GTK tries every candidate in the current theme before moving
+            // to hicolor, where many apps install their only icon.
+            let theme = gtk::IconTheme::for_display(&image.display());
+            let name = if !item.icon.is_empty() && theme.has_icon(&item.icon) {
+                &item.icon
             } else {
-                gio::ThemedIcon::from_names(&[item.icon.as_str(), item.kind.fallback()])
+                item.kind.fallback()
             };
-            image.set_from_gicon(&icon);
+            image.set_icon_name(Some(name));
         }
-        if item.link {
-            let overlay = gtk::Overlay::new();
-            overlay.set_child(Some(&image));
-            let emblem = gtk::Image::from_icon_name("emblem-symbolic-link");
-            emblem.set_halign(gtk::Align::Start);
-            emblem.set_valign(gtk::Align::End);
-            emblem.set_pixel_size(16);
-            overlay.add_overlay(&emblem);
-            widget.append(&overlay);
-        } else {
-            widget.append(&image);
-        }
+        widget.append(&image);
         let label = gtk::Label::new(Some(name));
         label.set_wrap(true);
         label.set_lines(2);
@@ -535,84 +565,6 @@ impl DesktopIcons {
         let y = f64::from(INSET + i32::from(slot.row) * CELL);
         output.grid.put(&widget, x, y);
 
-        let click = gtk::GestureClick::new();
-        click.set_button(1);
-        let id = item.id.clone();
-        let weak = Rc::downgrade(self);
-        click.connect_pressed(move |gesture, _, _, _| {
-            if let Some(widget) = gesture.widget() {
-                widget.grab_focus();
-            }
-        });
-        click.connect_released(move |_, count, _, _| {
-            if count == 2 {
-                if let Some(icons) = weak.upgrade() {
-                    icons.action("Launch", json!({"method":"launch","id":id}));
-                }
-            }
-        });
-        widget.add_controller(click);
-        let keys = gtk::EventControllerKey::new();
-        let id = item.id.clone();
-        let weak = Rc::downgrade(self);
-        keys.connect_key_pressed(move |_, key, _, _| {
-            if matches!(key, gdk::Key::Return | gdk::Key::KP_Enter) {
-                if let Some(icons) = weak.upgrade() {
-                    icons.action("Launch", json!({"method":"launch","id":id}));
-                }
-                return glib::Propagation::Stop;
-            }
-            glib::Propagation::Proceed
-        });
-        widget.add_controller(keys);
-        let id = item.id.clone();
-        let weak = Rc::downgrade(self);
-        icon_menu(widget.upcast_ref(), writable, move |index| {
-            if let Some(icons) = weak.upgrade() {
-                let (method, name) = [
-                    ("Launch", "launch"),
-                    ("Reveal", "reveal"),
-                    ("Trash", "trash"),
-                ][index];
-                icons.action(method, json!({"method":name,"id":id}));
-            }
-        });
-        if writable {
-            let drag = gtk::GestureDrag::new();
-            drag.set_button(1);
-            drag.connect_drag_update(|gesture, dx, dy| {
-                if dx.abs().max(dy.abs()) >= 8.0 {
-                    gesture.set_state(gtk::EventSequenceState::Claimed);
-                }
-            });
-            let id = item.id.clone();
-            let weak = Rc::downgrade(self);
-            drag.connect_drag_end(move |gesture, dx, dy| {
-                if dx.abs().max(dy.abs()) < 8.0 {
-                    return;
-                }
-                let Some((sx, sy)) = gesture.start_point() else {
-                    return;
-                };
-                let Some(icons) = weak.upgrade() else { return };
-                let target = icons
-                    .grids
-                    .borrow()
-                    .iter()
-                    .find(|g| g.monitor == slot.monitor)
-                    .and_then(|grid| grid.slot(x + sx + dx, y + sy + dy));
-                if let Some(target) = target.filter(|target| *target != slot) {
-                    icons.action(
-                        "Place",
-                        json!({
-                            "method":"place", "id":id, "monitor":target.monitor,
-                            "col":target.col, "row":target.row,
-                        }),
-                    );
-                }
-            });
-            widget.add_controller(drag);
-        }
         if let Some((desktop, size)) = thumbnail.filter(|_| item.kind == Kind::File && !item.link) {
             let path = Path::new(desktop).join(&item.id);
             if path.is_absolute() {
@@ -633,12 +585,18 @@ impl DesktopIcons {
         }
     }
 
-    fn action(&self, method: &'static str, request: serde_json::Value) {
+    pub fn action(&self, method: &'static str, request: serde_json::Value) {
         let Some(bus) = self.bus.borrow().clone() else {
             return;
         };
+        let notifications = self.notifications.clone();
         glib::MainContext::default().spawn_local(async move {
             if let Err(error) = call(&bus, method, request).await {
+                if method == "CreateAppShortcut"
+                    && let Some(n) = notifications.upgrade()
+                {
+                    n.report(&crate::tr("Could not create desktop shortcut"), &error);
+                }
                 eprintln!("Desktop icons {method}: {error}");
             }
         });
@@ -696,6 +654,30 @@ impl Drop for DesktopIcons {
             );
         }
     }
+}
+
+pub fn trash_pinned(id: String, app_id: String, app: std::rc::Weak<crate::app::App>) {
+    glib::spawn_future_local(async move {
+        let result = match gio::bus_get_future(gio::BusType::Session).await {
+            Ok(bus) => {
+                call(
+                    &bus,
+                    "TrashAppShortcut",
+                    json!({"method":"trash-app-shortcut","id":id,"app_id":app_id}),
+                )
+                .await
+            }
+            Err(e) => Err(e.to_string()),
+        };
+        if let Err(e) = result
+            && let Some(app) = app.upgrade()
+        {
+            app.notifications.report(
+                &crate::tr("App pinned, but the desktop shortcut could not be moved to Trash"),
+                &e,
+            );
+        }
+    });
 }
 
 async fn call(
@@ -762,81 +744,4 @@ async fn thumbnail(bus: &gio::DBusConnection, job: &Thumbnail) -> Option<gdk_pix
     )
     .await
     .ok()
-}
-
-// Render on demand. Only the open menu owns a popup, regardless of icon count.
-fn icon_menu(anchor: &gtk::Widget, writable: bool, activate: impl Fn(usize) + 'static) {
-    thread_local! {
-        static OPEN: std::cell::RefCell<glib::WeakRef<gtk::Popover>> = Default::default();
-    }
-    let activate = Rc::new(activate);
-    let weak = anchor.downgrade();
-    let show = move || {
-        let Some(anchor) = weak.upgrade() else { return };
-        if let Some(old) = OPEN.with(|slot| slot.borrow().upgrade()) {
-            old.popdown();
-        }
-        anchor.grab_focus();
-        let menu = gtk::Popover::new();
-        OPEN.with(|slot| slot.replace(menu.downgrade()));
-        let rows = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        for (index, label) in ["Open", "Show in Files", "Move to Trash"]
-            .iter()
-            .enumerate()
-        {
-            let button = gtk::Button::with_label(label);
-            button.add_css_class("flat");
-            button.set_sensitive(index != 2 || writable);
-            let popup = menu.downgrade();
-            let action = activate.clone();
-            button.connect_clicked(move |_| {
-                if let Some(menu) = popup.upgrade() {
-                    menu.popdown();
-                    action(index);
-                }
-            });
-            rows.append(&button);
-        }
-        menu.set_child(Some(&rows));
-        menu.set_parent(&anchor);
-        menu.connect_closed(|menu| {
-            let popup = menu.clone();
-            glib::idle_add_local_once(move || {
-                if popup.parent().is_some() {
-                    popup.unparent();
-                }
-            });
-        });
-        menu.popup();
-    };
-    let click = gtk::GestureClick::new();
-    click.set_button(3);
-    let pointer = show.clone();
-    click.connect_pressed(move |_, n, _, _| {
-        if n == 1 {
-            pointer();
-        }
-    });
-    anchor.add_controller(click);
-    let keys = gtk::EventControllerKey::new();
-    keys.connect_key_pressed(move |_, key, _, mods| {
-        if key == gtk::gdk::Key::Menu
-            || (key == gtk::gdk::Key::F10 && mods.contains(gtk::gdk::ModifierType::SHIFT_MASK))
-        {
-            show();
-            return glib::Propagation::Stop;
-        }
-        glib::Propagation::Proceed
-    });
-    anchor.add_controller(keys);
-    anchor.connect_unmap(|widget| {
-        if let Some(menu) = OPEN.with(|slot| slot.borrow().upgrade())
-            && menu.parent().as_ref() == Some(widget)
-        {
-            menu.popdown();
-            if menu.parent().is_some() {
-                menu.unparent();
-            }
-        }
-    });
 }

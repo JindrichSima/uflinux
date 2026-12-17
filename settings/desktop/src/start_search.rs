@@ -1,8 +1,13 @@
 //! Session-bus client for the file manager's search index.
+use futures_util::future::{Either, select};
 use gio::prelude::*;
 use glib::variant::ToVariant;
 use serde::Deserialize;
-use std::{cell::RefCell, rc::Rc, time::Duration};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+    time::Duration,
+};
 
 const NAME: &str = "org.uflinux.Search1";
 const PATH: &str = "/org/uflinux/Search";
@@ -84,6 +89,7 @@ type Changed = Box<dyn Fn()>;
 
 #[derive(Default)]
 pub struct Search {
+    stopped: Cell<bool>,
     query: RefCell<Query>,
     bus: RefCell<Option<gio::DBusConnection>>,
     changed: RefCell<Option<Changed>>,
@@ -93,6 +99,13 @@ pub struct Search {
 impl Search {
     pub fn on_changed(&self, callback: impl Fn() + 'static) {
         self.changed.replace(Some(Box::new(callback)));
+    }
+
+    pub fn stop(self: &Rc<Self>) {
+        self.stopped.set(true);
+        self.set_text("", Options::default());
+        self.signals.take();
+        self.bus.take();
     }
 
     /// Validate the provider before enabling search. No file crawl until
@@ -211,21 +224,21 @@ impl Search {
         let weak = Rc::downgrade(self);
         glib::MainContext::default().spawn_local(async move {
             let Some(search) = weak.upgrade() else { return };
-            let bus = search.connection().await;
             if call.is_cancelled() {
                 return;
             }
-            let Ok(bus) = bus else {
-                search.finish(index, &call, None);
-                return;
-            };
             let opts = search.query.borrow().options;
             let apps = matches!(index, Index::Apps);
-            let state = Self::prepare(&bus, apps, !apps).await;
-            if call.is_cancelled() {
+            let prepare = async {
+                let bus = search.connection().await.ok()?;
+                let state = Self::prepare(&bus, apps, !apps).await?;
+                Some((bus, state))
+            };
+            let Either::Right((prepared, _)) = select(call.future(), Box::pin(prepare)).await
+            else {
                 return;
-            }
-            let Some(state) = state else {
+            };
+            let Some((bus, state)) = prepared else {
                 search.finish(index, &call, None);
                 return;
             };
@@ -234,8 +247,7 @@ impl Search {
                 // Changed replaces this call. Cancellation releases the timer
                 // immediately. A vanished owner cannot leave a permanent wait.
                 let timeout = glib::timeout_future(Duration::from_secs(30));
-                let wait = futures_util::future::select(call.future(), timeout).await;
-                if matches!(wait, futures_util::future::Either::Right(_)) {
+                if matches!(select(call.future(), timeout).await, Either::Right(_)) {
                     search.finish(index, &call, None);
                 }
                 return;
@@ -274,6 +286,12 @@ impl Search {
             return Ok(bus);
         }
         let bus = gio::bus_get_future(gio::BusType::Session).await?;
+        if self.stopped.get() {
+            return Err(glib::Error::new(
+                gio::IOErrorEnum::Cancelled,
+                "Search closed",
+            ));
+        }
         if self.bus.borrow().as_ref() != Some(&bus) {
             let weak = Rc::downgrade(self);
             drop(self.signals.borrow_mut().take());

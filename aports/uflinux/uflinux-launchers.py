@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 
 
@@ -120,6 +121,25 @@ def refresh(root, catalog, *, verify=False):
             if not path.is_file() or path.read_text(encoding="utf-8") != text:
                 errors.append(f"{app_id}: generated launcher is missing or out of date")
         errors.extend(f"{path.name}: generated launcher has no installed source" for path in stale)
+        cache = target / "mimeinfo.cache"
+        if not cache.is_file():
+            errors.append(f"{cache}: missing MIME index")
+        else:
+            indexed = {}
+            for line in cache.read_text(encoding="utf-8").splitlines():
+                mime, _, ids = line.partition("=")
+                for app_id in filter(None, ids.split(";")):
+                    indexed.setdefault(app_id, set()).add(mime)
+            for app_id, text in expected.items():
+                keys = desktop_keys(desktop_group(text)[1])
+                declared = set(filter(None, keys.get("MimeType", "").split(";")))
+                if keys.get("Hidden") == "true":
+                    declared.clear()
+                if indexed.get(app_id, set()) != declared:
+                    errors.append(f"{app_id}: stale MIME index")
+            for app_id in indexed.keys() - expected.keys():
+                if app_id in catalog:
+                    errors.append(f"{app_id}: stale MIME index")
         if errors:
             raise SystemExit("\n".join(errors))
         return
@@ -128,6 +148,13 @@ def refresh(root, catalog, *, verify=False):
         write_atomic(target / app_id, text)
     for path in stale:
         path.unlink(missing_ok=True)
+    # This XDG directory shadows /usr/share/applications, outside the
+    # desktop-file-utils package trigger. GIO looks for its own index here.
+    if target.is_dir():
+        if any(target.glob("*.desktop")):
+            subprocess.run(["update-desktop-database", str(target)], check=True)
+        else:
+            (target / "mimeinfo.cache").unlink(missing_ok=True)
 
 
 def main():
