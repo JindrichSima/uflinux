@@ -44,6 +44,10 @@ else:
         "and riscv64 UEFI with installation and reboot. The riscv64 check uses F2FS. "
         "Device images have separate checks, and experimental boards require hardware "
         "validation. See the release workflow's logs and artifacts for results.\n\n"
+        "For split images, download every numbered part and the matching checksum. "
+        "Set `image` to the filename ending in `.img.zst`, then run "
+        "`cat \"$image\".part?? > \"$image\" && sha256sum -c \"$image.sha256\"` "
+        "before decompressing.\n\n"
         "Verify the image with the matching checksum and GitHub artifact attestation.\n"
     )
     result = subprocess.run(["gh", "release", "view", tag, "--repo", repository, "--json", "isDraft"], capture_output=True, text=True)

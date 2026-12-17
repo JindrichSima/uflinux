@@ -554,9 +554,20 @@ jobs:
       - name: Upload device images to the release
         run: |
           shopt -s nullglob
-          assets=(out/devices/*/*.img.zst out/devices/*/*.img.zst.sha256)
-          if [ ${#assets[@]} -eq 0 ]; then echo "No device images were built" >&2; exit 1; fi
-          gh release upload "v$VERSION" --clobber "${assets[@]}"
+          images=(out/devices/*/*.img.zst)
+          if [ ${#images[@]} -eq 0 ]; then echo "No device images were built" >&2; exit 1; fi
+          for image in "${images[@]}"; do
+            (cd "$(dirname "$image")" && sha256sum -c "$(basename "$image").sha256")
+            if (( $(stat -c %s "$image") >= 2147483648 )); then
+              split -b 1900M -d -a 2 "$image" "$image.part"
+              parts=("$image".part??)
+              cat "${parts[@]}" | cmp - "$image"
+              gh release upload "v$VERSION" --clobber "${parts[@]}" "$image.sha256"
+              rm -- "${parts[@]}"
+            else
+              gh release upload "v$VERSION" --clobber "$image" "$image.sha256"
+            fi
+          done
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: out/devices/*/*.img.zst
