@@ -488,8 +488,8 @@ jobs:
       publisher_sha: ${{ github.sha }}
       epoch: ${{ needs.checks.outputs.epoch }}
       revision: ${{ github.sha }}
-    secrets:
-      REPO_SFTP_PRIVATE_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+    # Explicit SFTP-only mapping hides the protected signing key in the called workflow.
+    secrets: inherit
 
   publish:
     needs: [checks, deliver]
