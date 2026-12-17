@@ -20,31 +20,9 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/49996130737" | jq -e '.head_sha == "de7aaf2749958d8e1296b51b2c4d76f1307e9737"'
           gh api "repos/$GITHUB_REPOSITORY/commits/v0.3.2" | jq -e '.sha == "de7aaf2749958d8e1296b51b2c4d76f1307e9737"'
           gh api "repos/$GITHUB_REPOSITORY/releases/483907814" | jq -e '.draft and .tag_name == "v0.3.2"'
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          run-id: 49996130737
-          github-token: ${{ github.token }}
-          name: repository-input
-          path: input
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: repository-input
-          path: input
-          compression-level: 0
-          retention-days: 2
-          if-no-files-found: error
-  deliver:
-    needs: restore
-    uses: ./.github/workflows/publish-apk.yml
-    with:
-      publisher_sha: de7aaf2749958d8e1296b51b2c4d76f1307e9737
-      epoch: "1797453676"
-      revision: de7aaf2749958d8e1296b51b2c4d76f1307e9737
-    secrets: inherit
-
+          curl -fsS https://repo.uflinux.org/apk/v3.25/uflinux/manifest.json | jq -e '.versions.uflinux.revision == "de7aaf2749958d8e1296b51b2c4d76f1307e9737"'
   publish:
-    needs: deliver
-    if: needs.deliver.result == 'success'
+    needs: restore
     runs-on: ubuntu-26.04
     permissions:
       actions: read
