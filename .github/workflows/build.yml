@@ -109,7 +109,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: bash scripts/ci-preflight.sh '${{ matrix.arch }}'
+      - run: sh scripts/ci-preflight.sh '${{ matrix.arch }}'
       - name: Reuse published packages
         id: reuse
         run: python3 scripts/reuse-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
@@ -210,7 +210,7 @@ jobs:
           path: out/app-snapshot
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
-      - run: bash scripts/ci-preflight.sh '${{ matrix.arch }}'
+      - run: sh scripts/ci-preflight.sh '${{ matrix.arch }}'
       - name: Sign packages and assemble ISO
         env:
           APK_SIGNING_PRIVATE_KEY: ${{ needs.checks.outputs.release == 'true' && secrets.APK_SIGNING_PRIVATE_KEY || '' }}
@@ -353,7 +353,7 @@ jobs:
         with:
           name: signed-${{ matrix.arch }}
           path: out
-      - run: bash scripts/ci-preflight.sh '${{ matrix.arch }}' device
+      - run: sh scripts/ci-preflight.sh '${{ matrix.arch }}' device
       - name: Assemble device from the same signed package set as the ISO
         run: |
           release_args=()

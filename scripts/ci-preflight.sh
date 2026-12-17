@@ -1,10 +1,11 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 arch=${1:?architecture required}
-packages=(qemu-user-binfmt binfmt-support)
-if [[ ${2:-} == device ]]; then
-    packages+=(dosfstools mtools e2fsprogs f2fs-tools xfsprogs zstd)
-    if [[ $arch == x86_64 ]]; then packages+=(grub-pc-bin); fi
+stage=${2:-}
+set -- qemu-user-binfmt binfmt-support
+if [ "$stage" = device ]; then
+    set -- "$@" dosfstools mtools e2fsprogs f2fs-tools xfsprogs zstd
+    if [ "$arch" = x86_64 ]; then set -- "$@" grub-pc-bin; fi
 fi
-sudo python3 scripts/apt-install.py "${packages[@]}"
+sudo python3 scripts/apt-install.py "$@"
 python3 scripts/preflight.py --arch "$arch"
