@@ -47,8 +47,9 @@ successful run: use the workflow results and attached build records to determine
 which architectures have actually passed.
 
 The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre,
-Hardinfo2, Mission Center, Loupe, htop, Transmission, Celluloid, GNOME Disks,
-File Roller, GNOME Text Editor, Amberol, GNOME Papers, Hylki, ConnMan with iwd,
+Hardinfo2, Mission Center, Loupe, htop, Fragments, Celluloid, GNOME Disks,
+File Roller, GNOME Text Editor, GNOME Snapshot, GNOME Calculator, GNOME Characters,
+GNOME Fonts, Amberol, GNOME Papers, Hylki, ConnMan with iwd,
 PipeWire with pipewire-pulse, WirePlumber, and UFLinux Settings in Rust and plain GTK4. ConnMan's
 SNTP client handles time synchronization. The taskbar has dedicated Network, Sound and Power menus.
 [Bluetooth](docs/bluetooth.md) appears on systems with a radio and starts off

@@ -23,6 +23,29 @@ enum Reply {
     Search { hits: Vec<Hit> },
 }
 
+#[derive(Clone, Copy)]
+enum Index {
+    Apps,
+    Files,
+}
+
+impl Index {
+    const ALL: [Self; 2] = [Self::Apps, Self::Files];
+
+    fn method(self) -> (&'static str, &'static str) {
+        match self {
+            Self::Apps => ("SearchApps", "search-apps"),
+            Self::Files => ("SearchFiles", "search-files"),
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct Ready {
+    apps: bool,
+    files: bool,
+}
+
 #[derive(Default)]
 pub struct Results {
     pub hits: Vec<Hit>,
@@ -31,11 +54,30 @@ pub struct Results {
     call: Option<gio::Cancellable>,
 }
 
+#[derive(Clone, Copy, PartialEq, Default)]
+pub struct Options {
+    pub apps: bool,
+    pub files: bool,
+    pub hidden: bool,
+    pub content: bool,
+}
+
 #[derive(Default)]
 struct Query {
     text: String,
+    options: Options,
     timer: Option<glib::SourceId>,
+    apps: Results,
     files: Results,
+}
+
+impl Query {
+    fn results(&mut self, index: Index) -> &mut Results {
+        match index {
+            Index::Apps => &mut self.apps,
+            Index::Files => &mut self.files,
+        }
+    }
 }
 
 type Changed = Box<dyn Fn()>;
@@ -53,28 +95,56 @@ impl Search {
         self.changed.replace(Some(Box::new(callback)));
     }
 
+    /// Validate the provider before enabling search. No file crawl until
+    /// the first query. Opening Search can warm the small app index.
+    pub async fn available(self: &Rc<Self>, warm: bool) -> bool {
+        let Ok(bus) = self.connection().await else {
+            return false;
+        };
+        Self::prepare(&bus, warm, false).await.is_some()
+    }
+
+    async fn prepare(bus: &gio::DBusConnection, apps: bool, files: bool) -> Option<Ready> {
+        let body = serde_json::json!({"apps":apps,"files":files}).to_string();
+        bus.call_future(
+            Some(NAME),
+            PATH,
+            NAME,
+            "PrepareSearch",
+            Some(&(body,).to_variant()),
+            Some(glib::VariantTy::new("(s)").unwrap()),
+            gio::DBusCallFlags::NONE,
+            3000,
+        )
+        .await
+        .ok()
+        .and_then(|v| v.get::<(String,)>())
+        .and_then(|(body,)| serde_json::from_str(&body).ok())
+    }
+
     fn notify(&self) {
         if let Some(changed) = self.changed.borrow().as_ref() {
             changed();
         }
     }
 
-    pub fn results(&self, read: impl FnOnce(&Results)) {
+    pub fn results(&self, read: impl FnOnce(&Results, &Results)) {
         let query = self.query.borrow();
-        read(&query.files);
+        read(&query.apps, &query.files);
     }
 
-    pub fn set_text(self: &Rc<Self>, text: &str) {
+    pub fn set_text(self: &Rc<Self>, text: &str, options: Options) {
         let text = text.trim();
         let previous = {
             let mut state = self.query.borrow_mut();
-            if state.text == text {
+            if state.text == text && state.options == options {
                 return;
             }
             std::mem::replace(
                 &mut *state,
                 Query {
                     text: text.to_owned(),
+                    options,
                     ..Query::default()
                 },
             )
@@ -82,34 +152,57 @@ impl Search {
         if let Some(timer) = previous.timer {
             timer.remove();
         }
-        if let Some(call) = previous.files.call {
+        for call in [previous.apps.call, previous.files.call]
+            .into_iter()
+            .flatten()
+        {
             call.cancel();
         }
         if text.is_empty() {
             return;
         }
         let mut state = self.query.borrow_mut();
-        state.files.pending = true;
+        state.apps.pending = options.apps;
+        state.files.pending = options.files;
         let weak = Rc::downgrade(self);
         state.timer = Some(glib::timeout_add_local_once(
             Duration::from_millis(120),
             move || {
                 if let Some(search) = weak.upgrade() {
                     search.query.borrow_mut().timer.take();
-                    search.request();
+                    for index in Index::ALL {
+                        search.request(index);
+                    }
                 }
             },
         ));
     }
 
-    fn request(self: &Rc<Self>) {
+    /// File results are optional alongside apps. In Files-only mode they
+    /// are the sole indication that the provider is working.
+    pub fn failed(&self) -> bool {
+        let q = self.query.borrow();
+        q.apps.unavailable || (!q.options.apps && q.files.unavailable)
+    }
+
+    pub fn apps_pending(&self) -> bool {
+        self.query.borrow().apps.pending
+    }
+    fn request(self: &Rc<Self>, index: Index) {
         let call = gio::Cancellable::new();
         let text = {
             let mut query = self.query.borrow_mut();
             if query.text.is_empty() || query.timer.is_some() {
                 return;
             }
-            let results = &mut query.files;
+            if !match index {
+                Index::Apps => query.options.apps,
+                Index::Files => query.options.files,
+            } {
+                return;
+            }
+            let results = query.results(index);
+            results.pending = true;
             if let Some(previous) = results.call.replace(call.clone()) {
                 previous.cancel();
             }
@@ -123,20 +216,44 @@ impl Search {
                 return;
             }
             let Ok(bus) = bus else {
-                search.finish(&call, None);
+                search.finish(index, &call, None);
                 return;
             };
-            let body = serde_json::json!({
-                "method": "search-files", "text": text, "page_size": PAGE_SIZE,
-            })
-            .to_string();
+            let opts = search.query.borrow().options;
+            let apps = matches!(index, Index::Apps);
+            let state = Self::prepare(&bus, apps, !apps).await;
+            if call.is_cancelled() {
+                return;
+            }
+            let Some(state) = state else {
+                search.finish(index, &call, None);
+                return;
+            };
+            let ready = if apps { state.apps } else { state.files };
+            if !ready {
+                // Changed replaces this call. Cancellation releases the timer
+                // immediately. A vanished owner cannot leave a permanent wait.
+                let timeout = glib::timeout_future(Duration::from_secs(30));
+                let wait = futures_util::future::select(call.future(), timeout).await;
+                if matches!(wait, futures_util::future::Either::Right(_)) {
+                    search.finish(index, &call, None);
+                }
+                return;
+            }
+            let (method, tag) = index.method();
+            let mut body = serde_json::json!({"method":tag,"text":text,"page_size":PAGE_SIZE});
+            if matches!(index, Index::Files) {
+                body["include_hidden"] = opts.hidden.into();
+                body["content"] = opts.content.into();
+            }
+            let body = body.to_string();
             let weak = Rc::downgrade(&search);
             let token = call.clone();
             bus.call(
                 Some(NAME),
                 PATH,
                 NAME,
-                "SearchFiles",
+                method,
                 Some(&(body,).to_variant()),
                 Some(glib::VariantTy::new("(s)").unwrap()),
                 gio::DBusCallFlags::NONE,
@@ -144,7 +261,7 @@ impl Search {
                 Some(&call),
                 move |reply| {
                     if let Some(search) = weak.upgrade() {
-                        search.finish(&token, reply.ok().and_then(decode));
+                        search.finish(index, &token, reply.ok().and_then(decode));
                     }
                 },
             );
@@ -163,11 +280,15 @@ impl Search {
             self.signals.replace(Some(bus.subscribe_to_signal(
                 Some(NAME),
                 Some(NAME),
-                Some("Changed"),
+                None,
                 Some(PATH),
                 None,
                 gio::DBusSignalFlags::NONE,
-                move |gio::DBusSignalRef { parameters, .. }| {
+                move |gio::DBusSignalRef {
+                          parameters,
+                          signal_name,
+                          ..
+                      }| {
                     #[derive(Deserialize)]
                     struct Changed {
                         kind: String,
@@ -175,12 +296,31 @@ impl Search {
                     let Some((body,)) = parameters.get::<(String,)>() else {
                         return;
                     };
+                    if signal_name == "IndexFailed" {
+                        if let Some(search) = weak.upgrade() {
+                            let index = match serde_json::from_str::<String>(&body).as_deref() {
+                                Ok("apps") => Index::Apps,
+                                Ok("files") => Index::Files,
+                                _ => return,
+                            };
+                            let call = search.query.borrow_mut().results(index).call.clone();
+                            if let Some(call) = call {
+                                search.finish(index, &call, None)
+                            }
+                        }
+                        return;
+                    }
+                    if signal_name != "Changed" {
+                        return;
+                    }
                     let Ok(changed) = serde_json::from_str::<Changed>(&body) else {
                         return;
                     };
                     if let Some(search) = weak.upgrade() {
-                        if changed.kind == "files" {
-                            search.request();
+                        match changed.kind.as_str() {
+                            "apps" => search.request(Index::Apps),
+                            "files" => search.request(Index::Files),
+                            _ => {}
                         }
                     }
                 },
@@ -190,14 +330,16 @@ impl Search {
         Ok(bus)
     }
 
-    fn finish(&self, token: &gio::Cancellable, hits: Option<Vec<Hit>>) {
+    fn finish(&self, index: Index, token: &gio::Cancellable, hits: Option<Vec<Hit>>) {
         {
             let mut query = self.query.borrow_mut();
-            let results = &mut query.files;
+            let results = query.results(index);
             if results.call.as_ref() != Some(token) {
                 return;
             }
-            results.call.take();
+            if let Some(call) = results.call.take() {
+                call.cancel();
+            }
             results.pending = false;
             results.unavailable = hits.is_none();
             results.hits = hits.unwrap_or_default();
@@ -225,22 +367,33 @@ mod tests {
     use super::*;
 
     #[test]
+    fn only_a_failed_primary_index_disables_the_query() {
+        let search = Search::default();
+        search.query.borrow_mut().files.unavailable = true;
+        assert!(search.failed());
+        search.query.borrow_mut().options.apps = true;
+        assert!(!search.failed());
+        search.query.borrow_mut().apps.unavailable = true;
+        assert!(search.failed());
+    }
+
+    #[test]
     fn an_old_call_cannot_replace_the_current_group() {
         let search = Search::default();
         let old = gio::Cancellable::new();
         let current = gio::Cancellable::new();
         search.query.borrow_mut().files.call = Some(current.clone());
         search.query.borrow_mut().files.pending = true;
-        search.finish(&old, None);
-        search.results(|files| {
+        search.finish(Index::Files, &old, None);
+        search.results(|_, files| {
             assert!(files.pending);
             assert!(!files.unavailable);
         });
 
         let reply = (r#"{"reply":"search","hits":[{"path":"/home/test/report.txt","name":"report.txt","kind":"file"}]}"#,).to_variant();
-        search.finish(&current, decode(reply));
-        search.finish(&old, None);
-        search.results(|files| {
+        search.finish(Index::Files, &current, decode(reply));
+        search.finish(Index::Files, &old, None);
+        search.results(|_, files| {
             assert!(!files.pending);
             assert!(!files.unavailable);
             assert_eq!(files.hits[0].name, "report.txt");

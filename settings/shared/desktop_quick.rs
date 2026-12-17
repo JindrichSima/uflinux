@@ -92,7 +92,7 @@ impl App {
             window.connect_realize(|window| {
                 if let Some(surface) = window.surface() {
                     surface.connect_layout(|surface, width, height| {
-                        crate::popup::set_input_region(surface, width, height, 0)
+                        crate::popup::set_input_region(surface, width, height, None)
                     });
                 }
             });
@@ -204,6 +204,9 @@ impl App {
             self.desktop_monitor.replace(Some((monitor, id)));
         }
         self.quick.replace(Some(window.clone()));
+        if let Some(quick)=self.desktop_quicks.borrow().get(panel){
+            crate::popup::animate_card(&quick.card,self.state.borrow().appearance.desktop.popups);
+        }
         window.present();
         // Apply the newest snapshot before the first frame after a hidden interval.
         let mut bindings = self.quick_bindings.take();

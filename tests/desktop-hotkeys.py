@@ -2,7 +2,7 @@
 """Send real key events to Pila and observe the desktop and audio effects."""
 from contextlib import ExitStack
 import json
-from pila_control import headless_key, output as hotplug_output, window as pila_window
+from pila_control import _request, headless_key, output as hotplug_output, window as pila_window
 import os
 from pathlib import Path
 import select
@@ -233,23 +233,58 @@ def desktop_hotkeys():
         wait(lambda: not primary.is_maximized() and primary.get_width() == width,
              'Super+Down did not restore the maximized window')
         move_between_outputs(primary)
-        key('Right', 'logo', 'ctrl', 'shift')
-        key('Left', 'logo', 'ctrl')
-        wait(secondary.is_active, 'Switching left did not return to the first workspace')
-        # Target the window on the other workspace by its stable Pila ID.
-        pila_window('focus', title=primary.get_title())
-        wait(primary.is_active, 'Activation did not follow the window to workspace two')
-        key('Left', 'logo', 'ctrl', 'shift')
+        def desktops():
+            return json.loads(command('pila', 'msg', '--json', 'workspaces'))['workspaces']
+
+        def overview():
+            return _request({'cmd': 'state'})['overview']['open']
+
+        wait(lambda: len(desktops()) == 1, 'Expected one desktop by default')
+        key('Tab', 'logo')
+        wait(overview, 'Super+Tab did not open Overview')
+        key('Escape')
+        wait(lambda: not overview(), 'Overview did not close')
+        key('d', 'logo')
+        wait(lambda: not primary.is_active() and not secondary.is_active(),
+             'Show desktop did not minimize both windows')
+        key('d', 'logo')
+        wait(primary.is_active, 'Show desktop did not restore focus')
+        appearance = json.loads(command('uflinux-settingsctl', 'status', '--cached'))['appearance']
+        assert not appearance['desktop']['dynamic']
+
+        def set_dynamic(enabled):
+            appearance['desktop']['dynamic'] = enabled
+            subprocess.run(['uflinux-settingsctl', 'request'], text=True, timeout=10,
+                           input=json.dumps({'action': 'set-appearance', 'appearance': appearance}),
+                           check=True)
+
+        try:
+            set_dynamic(True)
+            wait(lambda: len(desktops()) == 2 and not desktops()[-1]['windows'],
+                 'Dynamic mode did not create an empty desktop')
+            key('Right', 'logo', 'ctrl', 'shift')
+            wait(lambda: len(desktops()) == 3 and not desktops()[-1]['windows'],
+                 'Moving a window did not append an empty desktop')
+            key('Left', 'logo', 'ctrl')
+            wait(secondary.is_active, 'Switching left did not return to the first workspace')
+            # Target the window on the other workspace by its stable Pila ID.
+            pila_window('focus', title=primary.get_title())
+            wait(primary.is_active, 'Activation did not follow the window to workspace two')
+            key('Left', 'logo', 'ctrl', 'shift')
+            wait(lambda: len(desktops()) == 2, 'The vacated desktop was not retired')
+        finally:
+            set_dynamic(False)
+        wait(lambda: len(desktops()) == 1, 'Single desktop mode did not return')
         key('m', 'logo')
         wait(secondary.is_active, 'Moving the window back and minimizing it did not restore focus')
         for symbol, modifiers in (('s', ('logo',)), ('XF86Search', ())):
             key(symbol, *modifiers)
-            wait(lambda: desktop_popup() == 'start', f'{symbol} did not open Start')
+            wait(lambda: desktop_popup() == 'search', f'{symbol} did not open Search')
             wait(lambda: search_text(''), f'{symbol} did not focus the empty search field')
             command('wtype', 'hotkey-focus-test')
             wait(lambda: search_text('hotkey-focus-test'), f'{symbol} did not focus the search field')
             command('uflinux-desktop', '--hide')
-            wait(lambda: desktop_popup() is None, 'Start did not close')
+            wait(lambda: desktop_popup() is None, 'Search did not close')
     finally:
         primary.destroy()
         secondary.destroy()

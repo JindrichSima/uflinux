@@ -23,17 +23,41 @@ query. When adding a setting, update `app/src/search.rs` with its page id,
 label, target and synonyms. Targets are native preference row/group titles,
 named widgets or tab ids. Only rows explicitly marked as subpages are activated.
 
-Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|language|appearance|tiling|screen-capture|remote-desktop|printing|nvidia|about`,
+Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|language|appearance|desktop|tiling|screen-capture|remote-desktop|printing|nvidia|about`,
 or `--panel network|bluetooth|sound|power --output DP-1` for the taskbar menus.
-`--quick-settings` remains an alias for the Network panel. The separate resident
-launcher runs as `uflinux-desktop start-menu [--output DP-1]`, toggling the
-ArcMenu-inspired launcher. It prepares its fixed
-favorites and application search while hidden at login. The old Settings
-`--start-menu` option forwards to that launcher for compatibility.
-Either Super key toggles Start; Super+I opens Settings. CLI hotkeys use
+`--quick-settings` remains an alias for the Network panel. CLI hotkeys use
 `uflinux-settingsctl volume 5`, `brightness -5`, and `mute`. `status` prints JSON.
 `request` reads one typed JSON request from standard input; passwords must never
 be put in command arguments. Types and validation live in `core/src/model.rs`.
+
+### Desktop and taskbar
+
+| Shortcut | Action |
+| --- | --- |
+| Super | Toggle Start |
+| Super+S or the Search key | Open taskbar search |
+| Super+Tab | Toggle Pila Overview |
+| Super+Ctrl+Left or Right | Switch desktops |
+| Super+Ctrl+Shift+Left or Right | Move the focused window and follow it |
+| Super+D | Minimize or restore windows on the current desktop |
+| Super+I | Open Settings |
+
+`uflinux-desktop --start-menu` and `uflinux-desktop --search` both accept
+`--output DP-1`. The Settings `--start-menu` option still forwards to Start.
+Start keeps a launcher catalog for browsing, favorites, icons and activation.
+All typed queries go to the UFlinux Files service `org.uflinux.Search1`.
+If the service is unavailable, browsing still works. Use **Try again** after
+restoring the service. In Search, use Up and Down to preview matches and
+Enter to open one. Narrow displays collapse the search box to an icon and
+omit the preview pane when there is too little space.
+
+Open **Settings → Desktop** to choose taskbar controls, file search options,
+desktops, a hot corner and animation preferences. The hot corner starts off.
+Single desktop is the default. Dynamic mode keeps an empty desktop at the end up to Pila's 32-desktop limit.
+Minimized windows keep their desktop alive. Single desktop mode brings all
+windows together. Pinned apps remain visible with either running-app filter.
+Automatic reduced motion disables effects on software and unknown renderers.
+The session writes the compositor preferences to `uflinux-desktop.toml`.
 
 The session D-Bus service `org.uflinux.Settings1` exports `GetState`,
 `GetCachedState` and `Execute` on `/org/uflinux/Settings` and emits `Changed`.

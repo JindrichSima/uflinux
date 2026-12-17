@@ -30,7 +30,7 @@ pub struct App {
     pub agent: RefCell<Option<auth::Agent>>,
     pub authorization_active: std::cell::Cell<bool>,
     menu: RefCell<Option<Rc<Menu>>>,
-    panel: RefCell<Option<Rc<Panel>>>,
+    pub(crate) panel: RefCell<Option<Rc<Panel>>>,
     background: RefCell<Option<Rc<Background>>>,
     pub quick: Rc<settings_ui::app::App>,
     pub refresh: Rc<crate::login_refresh::Refresh>,
@@ -70,6 +70,8 @@ pub fn run() {
     // GDK queries the Settings portal during startup. This process hosts that
     // service, so read the host settings directly and avoid self-activation.
     gtk::disable_portals();
+    // GtkApplication adds its resource base /icons to the theme fallback paths.
+    gio::resources_register_include!("icons.gresource").expect("Invalid desktop icon resource");
     let application = gtk::Application::builder()
         .application_id("org.uflinux.Desktop")
         .flags(gio::ApplicationFlags::HANDLES_COMMAND_LINE)
@@ -222,6 +224,14 @@ pub fn run() {
             }
         });
         application.add_action(&action);
+        let action = gio::SimpleAction::new("search", Some(glib::VariantTy::STRING));
+        let weak = Rc::downgrade(&app);
+        action.connect_activate(move |_, value| {
+            if let Some(app) = weak.upgrade() {
+                app.open_menu(value.and_then(|v| v.str()).unwrap_or_default(), true)
+            }
+        });
+        application.add_action(&action);
         let action = gio::SimpleAction::new("start-menu", Some(glib::VariantTy::STRING));
         let weak = Rc::downgrade(&app);
         action.connect_activate(move |_, value| {
@@ -303,7 +313,7 @@ pub fn run() {
                 .and_then(|index| args.get(index + 1))
                 .cloned()
                 .unwrap_or_default();
-            app.toggle(&output);
+            app.open_menu(&output, args.iter().any(|s| s == "--search"));
         }
         glib::ExitCode::SUCCESS
     });
@@ -347,6 +357,9 @@ impl App {
         }
     }
     pub fn toggle(&self, output: &str) {
+        self.open_menu(output, false)
+    }
+    pub fn open_menu(&self, output: &str, search: bool) {
         self.notifications.set_output(output);
         // Only the other surfaces are closed, and only once this dispatch is
         // over; see `defer_close`. The start menu is either already hidden (the
@@ -355,7 +368,11 @@ impl App {
             .menu
             .borrow()
             .as_ref()
-            .map(|menu| menu.window.is_visible() && menu.matches_output(output))
+            .map(|menu| {
+                menu.window.is_visible()
+                    && menu.matches_output(output)
+                    && menu.is_search() == search
+            })
             .unwrap_or(false);
         if visible {
             if let Some(menu) = self.menu.borrow().as_ref() {
@@ -374,6 +391,7 @@ impl App {
         let Some(menu) = self.menu.borrow().as_ref().cloned() else {
             return;
         };
+        menu.set_mode(search);
         menu.set_output(output);
         menu.present();
         self.defer_close(None, None, None, false, true);
@@ -504,7 +522,16 @@ impl App {
     /// Repaints the wallpaper with the appearance the service published and
     /// reports what ended up on screen.
     fn apply_appearance(&self) {
+        let prefs = self.quick.appearance().desktop;
+        if let Some(settings) = gtk::Settings::default() {
+            settings.set_gtk_enable_animations(prefs.motion());
+        }
+        if let Some(menu) = self.menu.borrow().as_ref() {
+            menu.preferences(&prefs);
+        }
+
         if let Some(panel) = self.panel.borrow().as_ref() {
+            panel.preferences(&prefs);
             panel.set_previews_enabled(self.quick.appearance().window_previews);
         }
         if let Some(background) = self.background.borrow().as_ref() {
@@ -525,7 +552,7 @@ impl App {
             let tray = self.tray_output.borrow().clone();
             let task = self.task_output.borrow().clone();
             let popup = if visible {
-                Some("start".to_string())
+                Some(if menu.is_search() { "search" } else { "start" }.to_string())
             } else if let Some(quick) = quick.as_ref() {
                 Some(quick.0.clone())
             } else {

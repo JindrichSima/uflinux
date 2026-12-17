@@ -362,10 +362,14 @@ try:
     wait(lambda: not menu(), 'Clicking outside the card did not dismiss it')
     # Click the real Start button, then the same point again. The second
     # click is captured by the dismissal layer, without reopening on release.
-    panel_click('Menu')
+    panel_click('Start')
     wait(menu, 'Desktop Start button did not open the launcher')
-    panel_click('Menu')
+    panel_click('Start')
     time.sleep(.5); assert not menu(), 'Repeated Start click reopened instead of toggling closed'
+    # A rounded button must still accept a click at the physical screen edge.
+    pointer_click(0, primary_size()[1] - 1)
+    wait(menu, 'The bottom-left pixel missed the Start button')
+    close_menu()
     # The selected monitor disappearing must close its layer immediately.
     hotplug_output(True)
     wait(lambda: 'UF-TEST' in subprocess.check_output(['wlr-randr'], text=True), 'Virtual monitor was not added')

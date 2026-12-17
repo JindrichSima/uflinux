@@ -462,7 +462,11 @@ impl Session {
                     initial.publish();
                 }
             }
-            let _ = initial.set_appearance(appearance, false).await;
+            // Desktop preferences must load even if a removable wallpaper is missing.
+            if let Err(error) = write_desktop(&appearance.desktop) {
+                initial.view.borrow_mut().error = Some(error);
+                initial.publish();
+            }
         });
         if let Some(theme) = &theme {
             let weak = Rc::downgrade(&app);
@@ -1180,7 +1184,7 @@ impl App {
                 self.revert().await?;
             }
             Action::SetAppearance { appearance } => {
-                self.set_appearance(appearance.clone(), true).await?;
+                self.set_appearance(appearance.clone()).await?;
             }
             Action::SetTiling { .. } | Action::ResetTiling {} => {
                 let settings = match action {
@@ -1602,7 +1606,12 @@ impl App {
         Ok(())
     }
 
-    async fn set_appearance(self: &Rc<Self>, appearance: Appearance, persist: bool) -> Result<()> {
+    async fn set_appearance(self: &Rc<Self>, appearance: Appearance) -> Result<()> {
+        let previous_desktop = self.view.borrow().appearance.desktop.clone();
+        let desktop_changed = previous_desktop != appearance.desktop;
+        if desktop_changed {
+            appearance.desktop.layer()?;
+        }
         // The desktop draws the wallpaper, so this only has to decide whether
         // the request is safe to hand over. Nothing is spawned: a renderer that
         // is a child of the service dies with it, and the shell outlives it.
@@ -1613,7 +1622,7 @@ impl App {
                 || view.appearance.solid_backgrounds != appearance.solid_backgrounds
         };
         let copy = appearance.clone();
-        if !persist || background_changed {
+        if background_changed {
             gio::spawn_blocking(move || {
                 let valid_color = |color: &str| {
                     color.strip_prefix('#').is_some_and(|digits| {
@@ -1661,12 +1670,23 @@ impl App {
             .await
             .map_err(|_| "Wallpaper worker failed")??;
         }
-        if persist {
+        if desktop_changed {
+            write_desktop(&appearance.desktop)?;
+        }
+        {
             let previous = self.view.borrow().appearance.window_previews;
             if previous != appearance.window_previews {
-                write_window_previews(appearance.window_previews)?;
+                if let Err(error) = write_window_previews(appearance.window_previews) {
+                    if desktop_changed {
+                        let _ = write_desktop(&previous_desktop);
+                    }
+                    return Err(error);
+                }
             }
             if let Err(error) = settings_core::theme::save_appearance(&appearance) {
+                if desktop_changed {
+                    let _ = write_desktop(&previous_desktop);
+                }
                 if previous != appearance.window_previews {
                     let _ = write_window_previews(previous);
                 }
@@ -1683,6 +1703,22 @@ impl App {
         self.publish();
         Ok(())
     }
+}
+fn write_desktop(desktop: &settings_core::desktop::Desktop) -> Result<()> {
+    let path = files::config_dir().with_file_name("pila/uflinux-desktop.toml");
+    let text = desktop.layer()?;
+    if fs::read_to_string(&path).ok().as_ref() != Some(&text) {
+        files::atomic(&path, text.as_bytes(), 0o600)?;
+    }
+    if let Some(settings) = settings_core::theme::settings()
+        && settings
+            .settings_schema()
+            .is_some_and(|s| s.has_key("enable-animations"))
+        && settings.boolean("enable-animations") != desktop.motion()
+    {
+        let _ = settings.set_boolean("enable-animations", desktop.motion());
+    }
+    Ok(())
 }
 fn write_window_previews(enabled: bool) -> Result<()> {
     let path = files::config_dir().with_file_name("pila/uflinux-preferences.toml");

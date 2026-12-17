@@ -21,7 +21,7 @@ from gi.repository import GLib
 
 MENUS = ('start', 'network', 'sound', 'power')
 TITLES = {'start': 'Start menu', 'network': 'Network', 'sound': 'Sound', 'power': 'Power', 'bluetooth': 'Bluetooth'}
-BUTTONS = {'start': 'Menu', 'network': 'Network unavailable', 'sound': 'Audio unavailable', 'power': 'External power'}
+BUTTONS = {'start': 'Start', 'network': 'Network unavailable', 'sound': 'Audio unavailable', 'power': 'External power'}
 
 
 def panel_button(menu):

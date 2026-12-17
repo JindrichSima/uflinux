@@ -10,16 +10,12 @@ pub struct Entry {
     pub icon: String,
     pub startup_wm_class: Option<String>,
     pub description: String,
-    pub name_key: String,
-    pub search_key: String,
+    pub new_window: bool,
 }
 #[derive(Default)]
 pub struct Catalog {
     pub entries: Vec<Entry>,
     pub favorites: Vec<Entry>,
-}
-pub fn fold(text: &str) -> String {
-    glib::casefold(glib::normalize(text, glib::NormalizeMode::AllCompose)).to_string()
 }
 fn entry(info: &gio::AppInfo) -> Option<Entry> {
     if !info.should_show() {
@@ -28,21 +24,14 @@ fn entry(info: &gio::AppInfo) -> Option<Entry> {
     let id = info.id()?.to_string();
     let name = info.display_name().to_string();
     let description = info.description().unwrap_or_default().to_string();
-    let mut search = format!("{name} {description}");
-    if let Some(desktop) = info.downcast_ref::<gio_unix::DesktopAppInfo>() {
-        search.push_str(&format!(
-            " {} {}",
-            desktop.generic_name().unwrap_or_default(),
-            desktop.keywords().join(" ")
-        ));
-    }
     Some(Entry {
         id,
         path: info
             .downcast_ref::<gio_unix::DesktopAppInfo>()
             .and_then(|app| app.filename()),
-        name_key: fold(&name),
-        search_key: fold(&search),
+        new_window: info
+            .downcast_ref::<gio_unix::DesktopAppInfo>()
+            .is_some_and(|app| app.list_actions().iter().any(|a| a == "new-window")),
         name,
         description,
         icon: info
@@ -85,79 +74,4 @@ pub fn load() -> Catalog {
         }
     }
     Catalog { entries, favorites }
-}
-pub fn matches(entry: &Entry, query: &str) -> Option<u8> {
-    let query = fold(query);
-    let query = query.trim();
-    if query.is_empty() {
-        return Some(2);
-    }
-    if !query
-        .split_whitespace()
-        .all(|word| entry.search_key.contains(word))
-    {
-        return None;
-    }
-    Some(if entry.name_key == query {
-        0
-    } else if entry.name_key.starts_with(query) {
-        1
-    } else {
-        2
-    })
-}
-pub fn search(entries: &[Entry], query: &str) -> Vec<Entry> {
-    let mut result = entries
-        .iter()
-        .filter_map(|entry| matches(entry, query).map(|rank| (rank, entry)))
-        .collect::<Vec<_>>();
-    result.sort_by(|(ar, a), (br, b)| {
-        ar.cmp(br)
-            .then_with(|| glib::GString::from(&a.name).as_gstr().collate(&b.name))
-            .then_with(|| a.id.cmp(&b.id))
-    });
-    result.into_iter().map(|(_, e)| e.clone()).collect()
-}
-#[cfg(test)]
-mod tests {
-    use super::*;
-    fn item(name: &str, keywords: &str) -> Entry {
-        Entry {
-            id: format!("{name}.desktop"),
-            path: None,
-            name: name.into(),
-            icon: String::new(),
-            startup_wm_class: None,
-            description: keywords.into(),
-            name_key: fold(name),
-            search_key: fold(&format!("{name} {keywords}")),
-        }
-    }
-    #[test]
-    fn exact_prefix_then_keywords() {
-        let data = vec![
-            item("Other", "terminal"),
-            item("Terminal tools", ""),
-            item("Terminal", ""),
-        ];
-        assert_eq!(
-            search(&data, "terminal")
-                .iter()
-                .map(|e| e.name.as_str())
-                .collect::<Vec<_>>(),
-            ["Terminal", "Terminal tools", "Other"]
-        );
-    }
-    #[test]
-    fn unicode_and_multiple_tokens() {
-        let data = vec![item("Éditeur Straße", "text documents")];
-        assert_eq!(search(&data, "E\u{301}DITEUR STRASSE").len(), 1);
-        assert_eq!(search(&data, "documents text").len(), 1);
-        assert!(search(&data, "documents missing").is_empty());
-    }
-    #[test]
-    fn empty_and_literal_shell_text() {
-        assert_eq!(search(&[item("Files", "")], "  ").len(), 1);
-        assert!(search(&[item("Files", "")], "$(touch /tmp/unsafe)").is_empty());
-    }
 }

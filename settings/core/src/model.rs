@@ -372,6 +372,8 @@ pub struct Brightness {
 
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 pub struct Appearance {
+    #[serde(default)]
+    pub desktop:crate::desktop::Desktop,
     #[serde(default = "previews_enabled")]
     pub window_previews: bool,
     pub wallpapers: Vec<Wallpaper>,
@@ -400,6 +402,7 @@ impl Appearance {
 impl Default for Appearance {
     fn default() -> Self {
         Self {
+            desktop:Default::default(),
             window_previews: true,
             wallpapers: vec![Wallpaper {
                 output: "*".into(),

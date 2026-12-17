@@ -1,5 +1,5 @@
 //! Taskbar, tray and clock for each desktop output.
-use crate::{app::App, catalog, textures, tray::Tray};
+use crate::{app::App, catalog, tray::Tray};
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use std::{
@@ -59,8 +59,21 @@ fn show_day(calendar: &gtk::Calendar, date: &glib::DateTime) {
     calendar.set_day(date.day_of_month());
 }
 
-/// Panel logo size in device-independent pixels.
-const LOGO_PIXELS: i32 = 28;
+pub(crate) const PANEL_BUTTON_WIDTH: i32 = crate::popup::PANEL_HEIGHT;
+pub(crate) const SEARCH_WIDTH: i32 = 240;
+
+fn panel_icon_button(name: &str, size: i32) -> gtk::Button {
+    let image = gtk::Image::from_icon_name(name);
+    image.set_pixel_size(size);
+    image.set_halign(gtk::Align::Center);
+    image.set_valign(gtk::Align::Center);
+    let button = gtk::Button::new();
+    button.add_css_class("panel-icon");
+    button.set_width_request(PANEL_BUTTON_WIDTH);
+    button.set_child(Some(&image));
+    button
+}
+
 /// Layout cell one tray icon occupies in the overflow flyout, so the grid can be
 /// sized from the output width instead of overflowing a small monitor.
 const TRAY_CELL: i32 = 44;
@@ -100,6 +113,10 @@ struct TrayButton {
     cell: (i32, i32),
 }
 struct Surface {
+    search: gtk::Button,
+    search_label: gtk::Label,
+    overview: gtk::Button,
+    desktop: gtk::Button,
     _recording: crate::recording_indicator::Indicator,
     overflow: gtk::Button,
     overflow_popover: gtk::Popover,
@@ -117,6 +134,7 @@ struct Surface {
     clock_time: gtk::Label,
 }
 pub struct Panel {
+    prefs: RefCell<settings_core::desktop::Desktop>,
     previews_enabled: std::cell::Cell<bool>,
     app: Weak<App>,
     surfaces: RefCell<Vec<Surface>>,
@@ -131,7 +149,61 @@ pub struct Panel {
     /// another taskbar button and not from an arbitrary text drag.
     task_drag: RefCell<Option<String>>,
 }
+impl Surface {
+    fn controls(&self, p: &settings_core::desktop::Desktop) {
+        let wide = p.search == 0 && self.monitor.geometry().width() >= 920;
+        self.search.set_visible(p.search != 2);
+        self.search_label.set_visible(wide);
+        self.search_label.set_text(&if p.files {
+            crate::tr("Search apps and files")
+        } else {
+            crate::tr("Search apps")
+        });
+        self.search
+            .set_width_request(if wide { SEARCH_WIDTH } else { 36 });
+        if wide {
+            self.search.add_css_class("search-box")
+        } else {
+            self.search.remove_css_class("search-box")
+        }
+        self.overview.set_visible(p.overview);
+        self.desktop.set_visible(p.show_desktop);
+    }
+}
 impl Panel {
+    pub fn preferences(self: &Rc<Self>, p: &settings_core::desktop::Desktop) {
+        self.prefs.replace(p.clone());
+        for s in self.surfaces.borrow().iter() {
+            s.controls(p)
+        }
+        self.update_windows();
+    }
+    pub fn search_offset(&self, output: &str) -> Option<i32> {
+        let surfaces = self.surfaces.try_borrow().ok()?;
+        let s = surfaces
+            .iter()
+            .find(|s| output.is_empty() || s.monitor.connector().as_deref() == Some(output))?;
+        if !s.search.is_visible() {
+            return Some(8);
+        }
+        s.search
+            .compute_bounds(&s.window)
+            .map(|r| r.x().round() as i32)
+            .filter(|x| *x > 0)
+    }
+    pub fn pinned(&self, id: &str) -> bool {
+        self.taskbar.borrow().is_pinned(id)
+    }
+    pub fn toggle_pin(self: &Rc<Self>, id: &str) {
+        if self.pinned(id) {
+            self.taskbar.borrow_mut().unpin(id)
+        } else {
+            self.taskbar.borrow_mut().pin(id)
+        }
+        self.save_pinned();
+        self.render();
+    }
+
     pub fn set_previews_enabled(&self, enabled: bool) {
         if self.previews_enabled.replace(enabled) != enabled {
             self.hide_task_menus(None);
@@ -139,6 +211,7 @@ impl Panel {
     }
     pub fn new(app: &Rc<App>) -> Rc<Self> {
         let panel = Rc::new(Self {
+            prefs: RefCell::new(app.quick.appearance().desktop),
             previews_enabled: std::cell::Cell::new(true),
             app: Rc::downgrade(app),
             surfaces: RefCell::new(Vec::new()),
@@ -520,7 +593,10 @@ impl Panel {
     }
     fn update_windows(self: &Rc<Self>) {
         let snapshot = self.tracker.borrow().as_ref().map(Client::snapshot);
-        let Some(snapshot) = snapshot else { return };
+        let Some(mut snapshot) = snapshot else { return };
+        if !self.prefs.borrow().all_desktops {
+            snapshot.windows.retain(|w| w.current);
+        }
         if self.taskbar.borrow().matches_windows(&snapshot.windows) {
             return;
         }
@@ -895,13 +971,7 @@ impl Panel {
             pin.connect_clicked(move |_| {
                 popup.popdown();
                 let Some(panel) = weak.upgrade() else { return };
-                if panel.taskbar.borrow().is_pinned(&id) {
-                    panel.taskbar.borrow_mut().unpin(&id);
-                } else {
-                    panel.taskbar.borrow_mut().pin(&id);
-                }
-                panel.save_pinned();
-                panel.render();
+                panel.toggle_pin(&id);
             });
             column.append(&pin);
         }
@@ -993,29 +1063,10 @@ impl Panel {
         });
         window.set_height_request(crate::popup::PANEL_HEIGHT);
         let root = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        let start = gtk::Button::new();
-        let start_content = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        let logo = gtk::Image::new();
-        logo.set_pixel_size(LOGO_PIXELS);
-        // The installed logo is a scalable document whose intrinsic size is far
-        // larger than the panel. Decoding it at the pixel size actually shown
-        // keeps the texture tiny; a file paintable would ignore pixel size.
-        let scale = window.scale_factor().max(1);
-        match gdk_pixbuf::Pixbuf::from_file_at_scale(
-            "/usr/share/icons/hicolor/scalable/apps/uflinux.svg",
-            LOGO_PIXELS * scale,
-            LOGO_PIXELS * scale,
-            true,
-        )
-        .and_then(|pixbuf| textures::for_pixbuf(&pixbuf))
-        {
-            Ok(texture) => logo.set_paintable(Some(&texture)),
-            Err(error) => eprintln!("Could not load the panel logo: {error}"),
-        }
-        start_content.append(&logo);
-        start_content.append(&gtk::Label::new(Some(&crate::tr("Menu"))));
-        start.set_child(Some(&start_content));
-        start.set_tooltip_text(Some(&crate::tr("Start")));
+        let start = panel_icon_button("uflinux-start-symbolic", 24);
+        let label = crate::tr("Start");
+        start.set_tooltip_text(Some(&label));
+        start.update_property(&[gtk::accessible::Property::Label(&label)]);
         let weak = self.app.clone();
         let output = monitor
             .connector()
@@ -1027,12 +1078,74 @@ impl Panel {
             }
         });
         root.append(&start);
+        let search = gtk::Button::new();
+        let content = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        content.set_valign(gtk::Align::Center);
+        content.append(&gtk::Image::from_icon_name("system-search-symbolic"));
+        let search_label = gtk::Label::new(None);
+        search_label.set_xalign(0.);
+        search_label.set_hexpand(true);
+        search.set_hexpand(false);
+        search_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        content.append(&search_label);
+        search.set_child(Some(&content));
+        search.set_tooltip_text(Some(&crate::tr("Search (Super+S)")));
+        search.update_property(&[gtk::accessible::Property::Label(&crate::tr("Search"))]);
+        let weak = self.app.clone();
+        let output = monitor.connector().unwrap_or_default();
+        search.connect_clicked(move |_| {
+            if let Some(app) = weak.upgrade() {
+                app.open_menu(&output, true)
+            }
+        });
+        root.append(&search);
+        let overview = panel_icon_button("workspace-switcher-symbolic", 20);
+        let desktop = gtk::Button::new();
+        desktop.add_css_class("show-desktop");
+        for (button, label, command) in [
+            (
+                &overview,
+                crate::tr("Overview (Super+Tab)"),
+                Command::Overview,
+            ),
+            (
+                &desktop,
+                crate::tr("Show desktop (Super+D)"),
+                Command::ShowDesktop,
+            ),
+        ] {
+            button.set_tooltip_text(Some(&label));
+            button.update_property(&[gtk::accessible::Property::Label(&label)]);
+            let weak = Rc::downgrade(self);
+            button.connect_clicked(move |_| {
+                if let Some(panel) = weak.upgrade() {
+                    if let Some(app) = panel.app.upgrade() {
+                        app.hide()
+                    }
+                    if let Some(tracker) = panel.tracker.borrow_mut().as_mut() {
+                        let _ = tracker.send(command);
+                    }
+                }
+            });
+        }
+        root.append(&overview);
         let tasks = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        root.append(&tasks);
+        let task_scroll = gtk::ScrolledWindow::builder()
+            .child(&tasks)
+            .hexpand(true)
+            .hscrollbar_policy(gtk::PolicyType::External)
+            .vscrollbar_policy(gtk::PolicyType::Never)
+            .build();
+        let wheel = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
+        let adjustment = task_scroll.hadjustment();
+        wheel.connect_scroll(move |_, _, dy| {
+            adjustment.set_value(adjustment.value() + dy * 44.);
+            glib::Propagation::Stop
+        });
+        task_scroll.add_controller(wheel);
+        root.append(&task_scroll);
         let preview = Preview::new(self, &tasks, monitor);
-        let spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        spacer.set_hexpand(true);
-        root.append(&spacer);
+
         // StatusNotifier icons live behind a single chevron, as on Windows, so a
         // dozen background apps do not push the clock off a small panel. The
         // chevron stays hidden until an item registers.
@@ -1277,6 +1390,7 @@ impl Panel {
             }
         });
         root.append(&button);
+        root.append(&desktop);
         window.set_child(Some(&root));
         let weak = self.app.clone();
         window.add_tick_callback(move |_, clock| {
@@ -1298,8 +1412,11 @@ impl Panel {
             paint.replace(Some(id));
             glib::ControlFlow::Break
         });
-        window.present();
-        Some(Surface {
+        let surface = Surface {
+            search,
+            search_label,
+            overview,
+            desktop,
             _recording: recording,
             overflow,
             overflow_popover,
@@ -1315,7 +1432,20 @@ impl Panel {
             clock,
             clock_label,
             clock_time,
-        })
+        };
+        let weak = Rc::downgrade(self);
+        monitor.connect_notify_local(Some("geometry"), move |monitor, _| {
+            if let Some(panel) = weak.upgrade()
+                && let Ok(surfaces) = panel.surfaces.try_borrow()
+            {
+                for s in surfaces.iter().filter(|s| &s.monitor == monitor) {
+                    s.controls(&panel.prefs.borrow());
+                }
+            }
+        });
+        surface.controls(&self.prefs.borrow());
+        surface.window.present();
+        Some(surface)
     }
 }
 

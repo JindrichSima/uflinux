@@ -146,3 +146,18 @@ popover.uflinux-preview-popup > contents {
     font-size: 0.85em;
     padding: 0 5px;
 }
+
+/* The pointer can reach the screen edge while hover fills stay inset. */
+.uflinux-panel button.panel-icon {
+    margin: 0;
+    padding: 3px 1px;
+    min-height: 0;
+    background-clip: content-box;
+}
+.uflinux-panel button.panel-icon:first-child { border-bottom-left-radius: 0; }
+.uflinux-panel button.search-box { padding: 0; margin: 0; background: transparent; }
+.uflinux-panel button.search-box > box { min-height: 30px; border-radius: 8px; background: alpha(@theme_fg_color, 0.075); box-shadow: inset 0 0 0 1px alpha(@theme_fg_color, 0.11); padding: 0 10px; }
+.uflinux-panel button.search-box:hover > box { background: alpha(@theme_fg_color, 0.12); }
+.uflinux-panel button.search-box label { opacity: 0.76; font-weight: normal; }
+.uflinux-panel button.show-desktop { min-width: 9px; min-height: 0; padding: 0; margin: 0 0 0 3px; border-radius: 0; border-left: 1px solid alpha(@theme_fg_color, 0.27); }
+.uflinux-panel button.show-desktop:hover { background: alpha(@theme_fg_color, 0.19); }

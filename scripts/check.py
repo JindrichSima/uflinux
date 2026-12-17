@@ -214,6 +214,11 @@ pila = tomllib.loads((ROOT / "aports/uflinux/pila.toml").read_text())
 assert pila["button-layout"] == ":minimize,maximize,close"
 assert pila["direct-scanout"] and pila["render-late"] and not pila["tearing"]
 assert not pila["shadow"]["enabled"] and not pila["animations"]["enabled"]
+assert pila["dynamic-workspaces"] is False and pila["workspaces"] == 1
+assert not pila["overview"]["hot-corner"]
+assert pila["bindings"]["Super+Tab"] == "overview"
+for key in ("Super+s", "XF86Search"):
+    assert pila["bindings"][key]["action"] == "spawn uflinux-desktop --search"
 assert pila["tiling"]["enabled"] and pila["bindings"]["Super+z"] == "show-snap-layouts"
 recipe = (ROOT / "aports/pila/APKBUILD").read_text()
 assert (ROOT / "settings/core/src/tiling.rs").read_bytes() == (ROOT / "aports/pila/tiling.rs").read_bytes(), \
@@ -223,7 +228,7 @@ for key in ("pila", "pila-vendor"):
 pila_sources = shlex.split(re.search(r'^source="([^"]+)"', recipe, re.M).group(1))
 for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-adaptive-vblank.patch", "uflinux-pacing.patch",
              "uflinux-native-gles.patch", "uflinux-redraw.patch", "uflinux-motion.patch",
-             "uflinux-uploads.patch", "uflinux-window-events.patch",
+             "uflinux-uploads.patch", "uflinux-window-events.patch", "uflinux-workspaces.patch",
              "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
              "uflinux-vulkan.patch", "vulkan-probe.c"):
     assert pila_sources.count(name) == 1, f"List {name} once in Pila's source array"

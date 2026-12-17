@@ -269,10 +269,10 @@ in Displays.
 
 Test fullscreen-only VRR separately on compatible panels, including flicker,
 windowed transitions, recording and resume. Follow [physical validation](hardware-validation.md).
-Keep animations off by default. Trial optional 80–150 ms opacity or translation
-effects driven by frame callbacks. Respect reduced motion, allow interruption
-and stop callbacks when complete. Recheck CPU, power and frame delivery during
-animations because Pila currently draws them early.
+Automatic reduced motion disables animations on software and unknown renderers.
+Validate the 90–150 ms effects on hardware GLES and Zink. Check interruption,
+changing reduced motion mid-transition and idle callbacks after completion.
+Measure CPU, power and frame delivery during animations and at rest.
 
 ### Packaging, verification and rollback
 

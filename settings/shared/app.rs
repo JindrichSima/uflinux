@@ -76,6 +76,7 @@ pub const PAGES: &[(&str, &str)] = &[
     ("datetime", mark("Date & Time")),
     ("language", mark("Language & Region")),
     ("appearance", mark("Appearance")),
+    ("desktop", mark("Desktop")),
     ("tiling", mark("Window Tiling")),
     ("screen-capture", mark("Screen Capture")),
     ("remote-desktop", mark("Remote Desktop")),
@@ -875,7 +876,7 @@ impl App {
             window.connect_realize(|window| {
                 if let Some(surface) = window.surface() {
                     surface.connect_layout(|surface, width, height| {
-                        crate::popup::set_input_region(surface, width, height, 0);
+                        crate::popup::set_input_region(surface, width, height, None);
                     });
                 }
             });

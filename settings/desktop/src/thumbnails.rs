@@ -90,7 +90,11 @@ fn run(
         if window.minimized
             || windows
                 .iter()
-                .filter(|w| w.app_id == window.app_id && w.title == window.title)
+                .filter(|w| match &window.identifier {
+                    Some(id) => w.identifier.as_ref() == Some(id),
+                    None => w.app_id == window.app_id && w.title == window.title,
+                })
+                .take(2)
                 .count()
                 != 1
         {
@@ -106,10 +110,12 @@ fn run(
         // Both before and after the frame, require a unique match across
         // the compositor's entire list, including any offscreen siblings.
         let resolve = |client: &Client| {
-            let mut candidates = client
-                .windows()
-                .ok()?
-                .filter(|w| w.app == window.app_id && w.title == window.title);
+            let mut candidates = client.windows().ok()?.filter(|w| {
+                window.identifier.as_ref().map_or_else(
+                    || w.app == window.app_id && w.title == window.title,
+                    |id| w.identifier == *id,
+                )
+            });
             let first = candidates.next()?;
             candidates.next().is_none().then(|| first.clone())
         };
@@ -223,6 +229,8 @@ mod tests {
             pixels: vec![0; 4],
         };
         let mut window = Window {
+            identifier: None,
+            current: true,
             id: 1,
             title: image.title.clone(),
             app_id: image.app_id.clone(),

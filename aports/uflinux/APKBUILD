@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=78
+pkgrel=79
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -220,9 +220,10 @@ desktop() {
 	pkgdesc="UFlinux minimal desktop dependencies"
 	depends="uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel python3
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r6 libnotify uflinux-desktop>=0.1.0-r60 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r9 libnotify uflinux-desktop>=0.1.0-r61 uflinux-settings uflinux-screencapture gpu-screen-recorder
 		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
-		transmission-gtk celluloid gnome-disk-utility file-roller
+		snapshot gnome-calculator gnome-characters gnome-font-viewer
+		fragments celluloid gnome-disk-utility file-roller
 		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
 		xfsprogs f2fs-tools btrfs-progs cryptsetup smartmontools
 		eudev eudev-openrc elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
@@ -245,7 +246,7 @@ desktop() {
 	esac
 	depends="$depends $vaapi_drivers"
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
-	depends="$depends uflinux-files>=0.1.0-r38 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r21
+	depends="$depends uflinux-files>=0.1.0-r41 uflinux-files-desktop uflinux-files-searchd uflinux-software>=0.1.0-r21
 		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -327,7 +328,7 @@ sha512sums="
 4e555016f48e5cc3269403c4ef7176e493c8aa03e19f1f856ca5363ceaabd97e9d410dec56a80b56c821f797611c6f6d6aa92a48728f2eded2fa85b016df7ecd  uflinux-templates.py
 20d33506741954a53082bc4ab547d6f15a44657b9d5d6aaf99ea23e70d5a2bfcfe17a2b4e6dbb41080c76f55a76dfccc0457dcff08f2524bcb24cb0a9db30cb1  uflinux-amberol
 230d95cccf318bb8c0b2b9b5cb19464a3ecfaf9b069d5af343f2b8de91ab764bc673162bbde01ff835b2147e1db1ef6d4b772c4b5c87c15f940fe48c937da7e4  uflinux-launchers.py
-f6374bbf2a24b9b1f2d5e446eab88471103588f4c945dc9d25073652ef7b560ded122e98026a07f95d3afbce6828e61e477a05121ee9616698ab5af53fb05c9c  launcher-names.json
+f0c7f20bb42e6bb6e6e3cad35d5331785a57563e92357081a306c253d853233ba1697ea743ecdb9d501fe1a96a43a43fd6db35f3b2dedc3be0547079d82b0f0a  launcher-names.json
 5d5d9505ee0e745a88cebf32055aa9f17002501a96f7c70b05913723a900151060e208457a4eac8f5c121959c9437b0197f05494e382642b71e8e9865282d102  Road.webp
 47c49783e4aa8e0b767c7bd6b056631ba3aaa30371a98cf078765cca964578afba80c9c746f3404e7e6ab7ea28623dea137ae859028b42f55a0efb4b81ed012a  ColdWarm.webp
 d194522eb245c1683757d14558f9e16b9428b65611814014cbaedb129c1bede61e690814815ca378a99dd8621c86777efcf51afb70fac478176c388bbb39eb00  Carefree.opus
@@ -366,7 +367,7 @@ d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8
 5e3b4121676be5a5022aaa4a33329d7753e36eb19ca837ec9cd3376f6cf90f58224eba289cd397d36fba910be4269ae69739b5e2d279bea0c096804b0d1d4900  uflinux-session
 d9f7ad16159e21ed59756f5ec801defbceb47c5912cda6119cc87fc8ec005afdbe105956fd75e5dbed4371e13f1e62481fafd1e82ae90f3354705b04acb5a9bd  uflinux-compositor
 8aa543ab3aa7627ee538935137fcdef8bd7d4aff809df567c0e14b4fccd7353665f027712c4ba66574c978e576da0f81639b469bd9efb870013cd00aac138038  uflinux-prompt.sh
-d7be38742d0e5479cf2618f6b5d45b07e96d103c1b55c917209715193d1623ae8164b267ddea372a29d0c502992ce7ed558cd3ae355fe5a8145cf40984cea603  uflinux-autostart
+6da04a4a702c87812c0fe5134df73432a493ff45274ddb469352f51ae87d6c9be2884fd7bc4a9aeedcc46ce3287b162c212f078566b4b4a0b5e35f8973422cc1  uflinux-autostart
 95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
 2ca84b7e0f23648f6c9e0238f2f1a69f742396faf929d387b89e0a09f0203421cdc7c0d832c83bb7dd4707e3a11010470a0c21a07fc3a77d07d876c5a0651220  uflinux-lock
 b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e52b35e5fb616f43535fb7522d92d0131fafc6e92022df0f7  uflinux-bluetooth.initd
@@ -384,7 +385,7 @@ d0d3d4b9dcb50db0bd02b5bb428e490ae465e31194b381a89b9da79b934a3b629cc4280a30c8b78e
 7130b65199092e044d6a95bd10804a4978c07008eeee600961184b9d410c07d5f44c6b4722703c6145a3905c8428aec51849b2b978c1e5ddcd0ec163fefb3ce0  uflinux.desktop
 2c4bc926abc85b818305af2c8fcba0aff27d8c307d59fea20415c60c0c47874b63efc3cceccc95ba569587d748d607f54b94c768b66b9642f4e8c6089e180d13  uflinux-logo.svg
 8d64cb980c28dd5ccdea4b24a98ba8cd08cb3915f291705da260b75a2ac09b0105a2c632a383d3fefe8cbd3a83d5da5e456acb659c17068c4f8af34f825deb39  artwork-NOTICE
-070695ea2f69b774ab6f6a13f9d4580f04d37f7092b5caee4f8916ada29705749479d8ea758577ced184486f3bde77cb1bca905c02f2a44d1c685209210d6a3a  pila.toml
+56d759a9d08e91c16d67d51dbe6edaf8f4fb72f1fab5577c2e941f65e37ea79fac5234be4225e72c5826f0c83c3a05c46481719360715812b0e675b5a9133b43  pila.toml
 dc7c3404477bb9a9b859bc515eaedb86daf90f88546cdf15f5db0ae13e36cfc9b2ce20f0878d5863e6bdd8094b70c02c9e93c87cfbf17eb42cc9a5004fd2a0f2  gtk-settings.ini
 752cdb2f0f4774ac6966033edc989456764cf8fe9a2a97918c75ecfd47b2dacb567e98ede00168f780a8fc97ae6e413bb550ebd2323cb4aefb578469d9338a4d  flathub.flatpakrepo
 a3a818c30f8b64e87ceaf6782c410cc0a64cab43bfd284614309c171729c87fbb2e8f3bea7efe8675819400c14a3e0ff7d6518519acb7ed330283ca6cc02a3a3  flatpark.flatpakrepo

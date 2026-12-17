@@ -14,6 +14,8 @@ pub struct Application {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Window {
+    pub identifier: Option<String>,
+    pub current: bool,
     pub id: WindowId,
     pub app_id: String,
     pub title: String,
@@ -222,6 +224,8 @@ mod tests {
 
     fn window(id: WindowId, app_id: &str, focused: bool) -> Window {
         Window {
+            identifier: None,
+            current: true,
             id,
             app_id: app_id.into(),
             title: format!("Window {id}"),

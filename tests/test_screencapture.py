@@ -36,7 +36,7 @@ class PortalTests(unittest.TestCase):
 
     def test_desktop_meta_pulls_in_the_capture_stack(self):
         desktop = self.apkbuild.split('desktop() {')[1]
-        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'pila>=0.15.0-r6'):
+        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'pila>=0.15.0-r9'):
             with self.subTest(package=package):
                 self.assertIn(package, desktop.split())
 

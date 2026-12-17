@@ -4,7 +4,8 @@ terminal = "ptyxis --new-window"
 launcher = "uflinux-desktop --start-menu"
 autostart = []
 tool-configs = false
-workspaces = 4
+dynamic-workspaces = false
+workspaces = 1
 button-layout = ":minimize,maximize,close"
 gaps = 0
 corner-radius = 0
@@ -42,8 +43,8 @@ enabled = true
 "Alt+space" = "window-menu"
 "Super+r" = { action = "spawn uflinux-desktop --start-menu", on-release = true }
 "Super+space" = { action = "spawn uflinux-desktop --start-menu", on-release = true }
-"Super+s" = { action = "spawn uflinux-desktop --start-menu", on-release = true }
-"XF86Search" = { action = "spawn uflinux-desktop --start-menu", on-release = true }
+"Super+s" = { action = "spawn uflinux-desktop --search", on-release = true }
+"XF86Search" = { action = "spawn uflinux-desktop --search", on-release = true }
 "Super+Return" = "spawn ptyxis --new-window"
 "Super+e" = "spawn uflinux-files"
 "Super+l" = { action = "spawn /usr/libexec/uflinux-lock", on-release = true }
@@ -53,6 +54,7 @@ enabled = true
 "Super+p" = { action = "spawn uflinux-settings --page displays", on-release = true }
 "XF86Display" = { action = "spawn uflinux-settings --page displays", on-release = true }
 "XF86WLAN" = { action = "spawn uflinux-settings --page network", on-release = true }
+"Super+Tab" = "overview"
 "Super+d" = "show-desktop"
 "Alt+Tab" = "cycle-focus"
 "Alt+F4" = "close"

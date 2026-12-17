@@ -26,6 +26,8 @@ pub enum Command {
     Activate(WindowId),
     Minimize(WindowId),
     Close(WindowId),
+    Overview,
+    ShowDesktop,
     Stop,
 }
 
@@ -127,6 +129,11 @@ fn worker(
     notify: async_channel::Sender<()>,
     shared: Arc<Mutex<Snapshot>>,
 ) -> Result<(), String> {
+    if let Some(path) = std::env::var_os("PILA_SOCKET")
+        && let Ok(socket) = UnixStream::connect(path)
+    {
+        return pila::track(socket, wake, commands, notify, shared).map_err(|e| e.to_string());
+    }
     let connection = Connection::connect_to_env().map_err(|e| e.to_string())?;
     let mut queue = connection.new_event_queue::<State>();
     let qh = queue.handle();
@@ -159,6 +166,7 @@ fn worker(
                 Ok(command) => {
                     let id = match command {
                         Command::Activate(id) | Command::Minimize(id) | Command::Close(id) => id,
+                        Command::Overview | Command::ShowDesktop => continue,
                         Command::Stop => unreachable!(),
                     };
                     if let Some(item) = state.items.values().find(|item| item.window.id == id) {
@@ -173,6 +181,7 @@ fn worker(
                             }
                             Command::Minimize(_) => item.proxy.set_minimized(),
                             Command::Close(_) => item.proxy.close(),
+                            Command::Overview | Command::ShowDesktop => continue,
                             Command::Stop => unreachable!(),
                         }
                     }
@@ -291,6 +300,8 @@ impl Dispatch<ZwlrForeignToplevelManagerV1, ()> for State {
                     Item {
                         proxy: toplevel,
                         window: Window {
+                            identifier: None,
+                            current: true,
                             id,
                             app_id: String::new(),
                             title: String::new(),
@@ -345,3 +356,6 @@ impl Dispatch<ZwlrForeignToplevelHandleV1, ()> for State {
         }
     }
 }
+
+#[path = "pila.rs"]
+mod pila;

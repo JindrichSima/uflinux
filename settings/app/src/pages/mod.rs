@@ -8,6 +8,7 @@ mod performance;
 mod preferences;
 mod printing;
 mod remote_desktop;
+mod desktop;
 mod tiling;
 mod language;
 mod screen_capture;
@@ -20,6 +21,7 @@ pub fn page(app: &Rc<App>, page: &str, parent: &gtk::Box) -> bool {
         "language" => language::page(app,parent),
         "datetime" => preferences::datetime(app, parent),
         "appearance" => preferences::appearance(app, parent),
+        "desktop" => desktop::page(app, parent),
         "tiling" => tiling::page(app, parent),
         "screen-capture" => screen_capture::page(app, parent),
         "remote-desktop" => remote_desktop::page(app, parent),

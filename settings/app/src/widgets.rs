@@ -775,6 +775,7 @@ pub fn page_icon(id: &str) -> &'static str {
         "datetime" => "preferences-system-time-symbolic",
         "language" => "preferences-desktop-locale-symbolic",
         "appearance" => "preferences-desktop-wallpaper-symbolic",
+        "desktop" => "video-display-symbolic",
         "tiling" => "view-grid-symbolic",
         "screen-capture" => "camera-photo-symbolic",
         "remote-desktop" => "preferences-desktop-remote-desktop-symbolic",

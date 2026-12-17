@@ -291,7 +291,7 @@ impl SettingsAggregator {
         );
 
         let mut reduced_motion_val = 0u32;
-        if let Some(ea) = state.get(NS_GNOME_DESKTOP_INTERFACE, "gtk-enable-animations")
+        if let Some(ea) = state.get(NS_GNOME_DESKTOP_INTERFACE, "enable-animations")
             && let Value::Bool(b) = &*ea
         {
             reduced_motion_val = if *b { 0 } else { 1 };
@@ -342,18 +342,18 @@ mod tests {
         let mut state = SettingsState::default();
         state.insert(
             NS_GNOME_DESKTOP_INTERFACE,
-            "gtk-enable-animations",
+            "enable-animations",
             bool_value(true),
         );
         state.insert(
             NS_GNOME_DESKTOP_INTERFACE,
-            "gtk-enable-animations",
+            "enable-animations",
             bool_value(false),
         );
 
         assert_eq!(state.namespaces.len(), 1);
         assert_eq!(
-            state.get(NS_GNOME_DESKTOP_INTERFACE, "gtk-enable-animations"),
+            state.get(NS_GNOME_DESKTOP_INTERFACE, "enable-animations"),
             Some(bool_value(false))
         );
     }

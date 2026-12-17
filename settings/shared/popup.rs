@@ -130,20 +130,45 @@ pub fn select_monitor(window: &gtk::ApplicationWindow, output: &str) -> Option<g
 }
 
 /// Leave the bar interactive while capturing clicks outside a popup card.
-pub fn set_input_region(surface: &gtk::gdk::Surface, width: i32, height: i32, start_width: i32) {
+pub fn set_input_region(
+    surface: &gtk::gdk::Surface,
+    width: i32,
+    height: i32,
+    panel_span: Option<(i32, i32)>,
+) {
     let region = gtk::cairo::Region::create_rectangle(&gtk::cairo::RectangleInt::new(
         0,
         0,
         width,
         (height - PANEL_HEIGHT).max(0),
     ));
-    if start_width > 0 {
+    if let Some((x, span)) = panel_span {
         let _ = region.union_rectangle(&gtk::cairo::RectangleInt::new(
-            0,
+            x,
             (height - PANEL_HEIGHT).max(0),
-            start_width.min(width),
+            span.min((width - x).max(0)),
             PANEL_HEIGHT.min(height),
         ));
     }
     surface.set_input_region(Some(&region));
+}
+
+/// Fade only the card. The transparent full-output input surface must never
+/// need an offscreen snapshot. An unmapped card always starts afresh.
+pub fn animate_card(card: &gtk::Box, enabled: bool) {
+    if !enabled || !card.settings().is_gtk_enable_animations() {
+        card.set_opacity(1.);
+        return;
+    }
+    let start = std::time::Instant::now();
+    card.set_opacity(0.65);
+    card.add_tick_callback(move |card, _| {
+        let t = (start.elapsed().as_secs_f64() * 10.).min(1.);
+        if t >= 1. || !card.is_mapped() || !card.settings().is_gtk_enable_animations() {
+            card.set_opacity(1.);
+            return glib::ControlFlow::Break;
+        }
+        card.set_opacity(1. - 0.35 * (1. - t).powi(3));
+        glib::ControlFlow::Continue
+    });
 }

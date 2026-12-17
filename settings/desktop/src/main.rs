@@ -127,7 +127,11 @@ fn forward() -> bool {
     } else if args.iter().any(|arg| arg == "--panel") {
         "panel"
     } else {
-        "start-menu"
+        if args.iter().any(|a| a == "--search") {
+            "search"
+        } else {
+            "start-menu"
+        }
     };
     let output = args
         .iter()
@@ -135,7 +139,7 @@ fn forward() -> bool {
         .and_then(|index| args.get(index + 1))
         .cloned()
         .unwrap_or_default();
-    let arguments = if action == "start-menu" {
+    let arguments = if matches!(action, "start-menu" | "search") {
         vec![output.to_variant()]
     } else if action == "panel" {
         let Some(panel) = args
@@ -173,10 +177,12 @@ fn forward() -> bool {
             gio::Cancellable::NONE,
         )
     });
-    result.is_ok() || (action != "start-menu" && action != "panel")
+    result.is_ok() || !matches!(action, "start-menu" | "search" | "panel")
 }
 
 fn tr(message: &str) -> String {
-    if message.is_empty() { return String::new(); }
+    if message.is_empty() {
+        return String::new();
+    }
     gettextrs::dgettext("uflinux-settings", message)
 }
