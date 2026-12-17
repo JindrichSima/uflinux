@@ -40,8 +40,7 @@ jobs:
       publisher_sha: de7aaf2749958d8e1296b51b2c4d76f1307e9737
       epoch: "1797453676"
       revision: de7aaf2749958d8e1296b51b2c4d76f1307e9737
-    secrets:
-      REPO_SFTP_PRIVATE_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+    secrets: inherit
 
   publish:
     needs: deliver
