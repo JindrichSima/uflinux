@@ -10,7 +10,7 @@ import tempfile
 
 sys.path.insert(0, "/usr/lib/uflinux")
 from uflinux_setup import (InstallError, Progress, connected, message_catalog, output, run,
-                           stream_command, suite_command, suite_packages, suite_sizes,
+                           stream_command, suite_command, suite_packages, suite_sizes, supported_nvidia,
                            write, write_localization)
 
 
@@ -26,6 +26,31 @@ def checkpoint(path, state):
         os.fsync(directory)
     finally:
         os.close(directory)
+
+
+def pc_driver(arch, marker=Path("/etc/uflinux/device")):
+    try:
+        return marker.read_text().strip() in {"pc-xfs", "pc-f2fs"} and supported_nvidia(arch)
+    except OSError:
+        return False
+
+
+def setup_driver(state, journal, progress):
+    while True:
+        progress.report(2)
+        try:
+            subprocess.run(["/usr/libexec/uflinux-settings-system", "--setup-nvidia"],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, check=True)
+        except (OSError, subprocess.CalledProcessError) as error:
+            print(error, file=sys.stderr, flush=True)
+            if progress.retry("NVIDIA"):
+                continue
+            progress.send("skipped", "NVIDIA")
+            return
+        state["nvidia"] = True
+        checkpoint(journal, state)
+        progress.report(2, 1)
+        return
 
 
 def setup_suites(request, arch, state, journal, progress):
@@ -111,8 +136,12 @@ def apply_setup():
         if not shadow.startswith(("!", "*")):
             finish_setup(pending, journal)
             return
-    progress = Progress(dict(nvidia=False, suites=request["suites"]), True)
-    progress.weights = [0, 0, 0, 70 if request["suites"] else 0, 25, 5]
+    # No driver command or hardware verdict is accepted from the UI.
+    driver = not state.get("nvidia") and pc_driver(arch) and connected(arch)
+    progress = Progress(dict(nvidia=driver, suites=request["suites"]), True)
+    progress.weights = [0, 0, 35 if driver else 0, 70 if request["suites"] else 0, 25, 5]
+    if driver:
+        setup_driver(state, journal, progress)
     setup_suites(request, arch, state, journal, progress)
     progress.report(4)
     write_localization(Path("/"), request)
@@ -146,7 +175,8 @@ def apply_setup():
 
 def main(args):
     if args == ["--software-status"]:
-        print(json.dumps(dict(connected=connected(output("apk", "--print-arch")), nvidia=False)))
+        arch = output("apk", "--print-arch")
+        print(json.dumps(dict(connected=connected(arch), nvidia=pc_driver(arch))))
     elif args == ["--suite-sizes"]:
         print(json.dumps(suite_sizes(output("apk", "--print-arch"))))
     elif not args:

@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 import shlex
 import sys
+import subprocess
+import tempfile
 import tarfile
 import time
 import urllib.error
@@ -232,19 +234,10 @@ def check(arch):
     return f"{arch}: {len(wanted)} required Alpine packages available"
 
 
-# uflinux-desktop-meta depends on the desktop's own software, which only the apps
-# repository carries, so its index has to stay reachable and keep providing every
-# one of those names. The index is deliberately not pinned by hash: the repository
-# is republished whenever its packages are rebuilt, so the URL itself is the stable
-# input and the packages are checked against the live index (same policy as the
-# Nura suite).
-#
+# Resolve one signed application snapshot for all image consumers.
 # Every image uses the published apps. Fail before image assembly if a target
 # architecture cannot resolve them, and report problems on other arches.
 apps = lock["apps"].copy()
-if os.environ.get("UFLINUX_BUILD_FEED"):
-    apps["url"] = os.environ["UFLINUX_BUILD_FEED"].rstrip("/")
-    apps["repository_key"] = apps["url"] + "/uflinux-2026.ec384.pub"
 image_matrix = os.environ.get("IMAGE_MATRIX")
 required_apps_arches = ({job["arch"] for job in json.loads(image_matrix)["include"]}
                         if image_matrix is not None else set(apps["arches"]))
@@ -335,10 +328,52 @@ def check_device(device_id):
     return messages
 
 
+def snapshot(destination):
+    from builder import APPS_BUNDLED_KEY, sha
+    url = apps["url"]
+    with tempfile.TemporaryDirectory() as work:
+        root = Path(work)
+        for suffix in ("json", "sig"):
+            name = "manifest." + suffix
+            (root / name).write_bytes(fetch(url + "/" + name))
+        subprocess.run(["openssl", "dgst", "-sha256", "-verify", APPS_BUNDLED_KEY,
+                        "-signature", root / "manifest.sig", root / "manifest.json"], check=True)
+        manifest = json.loads((root / "manifest.json").read_bytes())
+
+    def stage(arch):
+        directory = destination / arch
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, (owner, digest) in manifest["files"].items():
+            if not name.startswith(arch + "/") or (owner != "apps" and name != arch + "/Packages.adb"):
+                continue
+            filename = name.split("/", 1)[1]
+            if not re.fullmatch(r"[a-zA-Z0-9_+.~-]+\.apk|Packages\.adb", filename):
+                raise ValueError("Invalid snapshot path")
+            if owner == "apps":
+                identity = manifest["catalog"][arch][filename]["hashes"]
+                if not re.fullmatch("[a-f0-9]{64}", identity):
+                    raise ValueError("Invalid package identity")
+                path = f"{arch}/{identity}/{filename}"
+            else:
+                path = name
+            target = directory / filename
+            target.write_bytes(fetch(f"{url}/{path}"))
+            if sha(target) != digest:
+                raise ValueError("Application snapshot changed, retry the preflight")
+        if not (directory / "Packages.adb").is_file():
+            raise ValueError("Missing application index")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(stage, required_apps_arches))
+    print("Pinned apps from " + manifest["id"])
+    return manifest["catalog"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("build", "apps", "all"), default="all")
-    stage = parser.parse_args().stage
+    parser.add_argument("--snapshot", type=Path)
+    args = parser.parse_args()
+    stage = args.stage
     if stage in ("all", "build"):
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             for result in pool.map(check, lock["rootfs"]):
@@ -349,7 +384,7 @@ def main():
                 for line in result:
                     print(line)
     if stage in ("all", "apps"):
-        catalog = json.loads(fetch(apps["url"] + "/manifest.json"))["catalog"]
+        catalog = snapshot(args.snapshot) if args.snapshot else json.loads(fetch(apps["url"] + "/manifest.json"))["catalog"]
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             keys = pool.submit(check_keys)
             futures = {arch: pool.submit(check_apps, arch, catalog) for arch in apps["arches"]}

@@ -1,8 +1,13 @@
 #!/bin/sh
 set -eu
-cert=/etc/uflinux-repo/origin.pem
+domain=${1:-repo.uflinux.org}
+case "$domain" in
+    repo.uflinux.org) cert=/etc/uflinux-repo/origin.pem ;;
+    download.uflinux.org) cert=/etc/uflinux-repo/download.pem ;;
+    *) exit 2 ;;
+esac
 openssl x509 -in "$cert" -checkend 86400 -noout
 openssl x509 -in "$cert" -text -noout | grep -q 'ASN1 OID: secp384r1'
-openssl verify -verify_hostname repo.uflinux.org -untrusted "$cert" "$cert"
+openssl verify -verify_hostname "$domain" -untrusted "$cert" "$cert"
 /usr/sbin/nginx -t
 /sbin/rc-service nginx reload

@@ -367,7 +367,7 @@ class InputArchiveTests(unittest.TestCase):
                         self.assertIn(asset.name, str(raised.exception))
                         self.assertIn(str(size), str(raised.exception))
 
-    def test_release_records_rejects_an_oversized_iso(self):
+    def test_release_records_hashes_an_oversized_iso(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             iso = root / 'out/images/x86_64/uflinux-0.1.0-x86_64.iso'
@@ -379,9 +379,9 @@ class InputArchiveTests(unittest.TestCase):
             os.truncate(iso, builder.RELEASE_ASSET_LIMIT)
             result = subprocess.run([sys.executable, str(builder.PROJECT / 'scripts/release-records.py'),
                                      '--version', '0.1.0'], cwd=root, capture_output=True, text=True)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn('uflinux-0.1.0-x86_64.iso', result.stderr)
-            self.assertFalse((root / 'out/SHA256SUMS').exists())
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('download.uflinux.org', result.stdout)
+            self.assertIn(iso.name, (root / 'out/SHA256SUMS').read_text())
 
 
 class EmulatedDependencyTests(unittest.TestCase):

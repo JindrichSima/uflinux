@@ -7,6 +7,14 @@ on:
     tags: ['v*']
   workflow_dispatch:
     inputs:
+      pc_images:
+        description: Test both physical PC disk images alongside the x86_64 smoke build
+        type: boolean
+        default: false
+      retain_rebuild_inputs:
+        description: Retain complete offline rebuild inputs for seven days
+        type: boolean
+        default: false
       full_matrix:
         description: 'Build and test all architectures instead of the x86_64 smoke set'
         type: boolean
@@ -16,19 +24,18 @@ on:
         type: boolean
         default: false
 
-env:
-  UFLINUX_BUILD_FEED: ${{ vars.UFLINUX_BUILD_FEED }}
 permissions:
   contents: read
 
 concurrency:
-  group: build-${{ github.workflow }}-${{ github.ref }}
+  group: build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.pc_images && 'pc' || 'normal' }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   checks:
     runs-on: ubuntu-26.04
     outputs:
+      retain: ${{ steps.matrix.outputs.release == 'true' || inputs.retain_rebuild_inputs == true }}
       matrix: ${{ steps.matrix.outputs.matrix }}
       vm: ${{ steps.matrix.outputs.vm }}
       packages: ${{ steps.matrix.outputs.packages }}
@@ -60,6 +67,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           REF: ${{ github.ref }}
           FULL: ${{ inputs.full_matrix }}
+          PC_ONLY: ${{ inputs.pc_images }}
           DEVICES: ${{ inputs.device_images }}
         run: python3 scripts/ci-matrix.py
       - name: Check Alpine, kernel and device dependencies
@@ -76,7 +84,7 @@ jobs:
           # sourced libraries define (boot_modes, grub_menu, ...) are known.
           shellcheck -x -S warning scripts/*.sh profiles/*.sh tests/*.sh settings/scripts/*.sh aports/uflinux/uflinux-session aports/uflinux/uflinux-autostart aports/uflinux/uflinux-compositor aports/uflinux/uflinux-network-init aports/connman/connman-vpn.initd settings/data/uflinux-acpid.initd settings/data/uflinux-power-button
           go install github.com/rhysd/actionlint/cmd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca
-          "$(go env GOPATH)/bin/actionlint" -config-file .github/actionlint.yaml .github/workflows/build.yml
+          "$(go env GOPATH)/bin/actionlint" -config-file .github/actionlint.yaml .github/workflows/*.yml
 
   compile:
     needs: checks
@@ -88,6 +96,7 @@ jobs:
     # GitHub's own ceiling for one job: the emulated builds need every minute of it.
     timeout-minutes: 360
     env:
+      RETAIN_REBUILD_INPUTS: ${{ needs.checks.outputs.retain }}
       SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
       APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
       CARGO_BUILD_JOBS: '${{ matrix.cargo_jobs }}'
@@ -100,15 +109,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Prepare architecture emulation
-        run: |
-          # A mirror that answers with nothing, or a third-party source that
-          # refuses for a moment, used to cost a leg of a release outright; see
-          # scripts/apt-install.py.
-          sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support
-          python3 scripts/preflight.py --arch '${{ matrix.arch }}'
+      - run: bash scripts/ci-preflight.sh '${{ matrix.arch }}'
       - name: Reuse published packages
-        if: vars.APK_V3_ACTIVE == 'true'
         id: reuse
         run: python3 scripts/reuse-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
       - name: Install musl profiling tools
@@ -119,52 +121,35 @@ jobs:
             sudo python3 scripts/apt-install.py qemu-system-riscv opensbi cpio
             qemu-system-riscv64 --version
           fi
-      # The primary key pins the dependency hash, so a shard only ever saves a cache
-      # it could have produced from those exact sources. The first restore tier is that
-      # same key and hits whenever nothing around the recipe moved. The second names
-      # only the recipe: a pinned source bump changes the hash and used to leave the
-      # shard with no cache at all, rebuilding every crate under qemu-user for want of
-      # a tree that is merely a little stale. Cargo's fingerprints and abuild's clean
-      # step rebuild whatever the new toolchain invalidates, and the clean native
-      # rebuild below still fails the job if a warm tree changes the published bytes.
-      # Nothing goes between the two keys: inside a block scalar a `#` is text.
+      # Only reuse a cache for the same toolchain, dependencies and build profile.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: steps.reuse.outputs.reused != 'true'
         id: cache
         with:
           path: .cache/build/${{ matrix.package }}
-          key: compile-v3-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}${{ needs.checks.outputs.cache }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            compile-v3-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}${{ needs.checks.outputs.cache }}-
-            compile-v3-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}
+          key: compile-v4-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}${{ needs.checks.outputs.cache }}
       - name: Compile without release secrets
         if: steps.reuse.outputs.reused != 'true'
         run: |
           args=()
           if [ "${{ matrix.settings_pgo }}" = true ]; then args+=(--settings-pgo); fi
-          # A cold emulated build is the longest thing in a release: the slowest
-          # architecture was measured at 294 minutes for uflinux-rds on one release
-          # and over 300 with no cache hit on the next, on runners of the same speed
-          # class, and a shard still starts that cold once its cache is evicted or the
-          # Alpine branch underneath it changes. The allowance covers the slow end of
-          # that spread; the profiled builds are given a smaller one because they
-          # compile a second time over a warm tree. Remote Desktop has since moved to
-          # the apps repository, so nothing here is that large any more, and the
-          # allowance stays because it is the release's slack, not its budget.
-          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '210m' || '345m' }} sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage packages --package '${{ matrix.package }}' "${args[@]}"
+          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '210m' || '345m' }} sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage packages --package '${{ matrix.package }}' "${args[@]}"
       - name: Compare a clean native rebuild
         if: matrix.arch == 'x86_64' && steps.reuse.outputs.reused != 'true'
         run: |
-          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '120m' || '40m' }} sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/reproducibility.py --arch x86_64 --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
+          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '120m' || '40m' }} sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/reproducibility.py --arch x86_64 --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: always() && steps.reuse.outputs.reused != 'true'
+        if: success() && steps.reuse.outputs.reused != 'true' && steps.cache.outputs.cache-hit != 'true'
         with:
           path: .cache/build/${{ matrix.package }}
           key: ${{ steps.cache.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Discard temporary profile archives after reproducibility checks
+        if: needs.checks.outputs.retain != 'true'
+        run: sudo rm -rf -- 'out/package-shards/${{ matrix.arch }}/${{ matrix.package }}/inputs'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: package-shard-${{ matrix.arch }}-${{ matrix.package }}
-          retention-days: 7
+          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
           path: out/package-shards/${{ matrix.arch }}
           if-no-files-found: error
           compression-level: 0
@@ -173,7 +158,7 @@ jobs:
   # Application builds can run alongside OS compilation. Both image jobs
   # must see the required versions and pinned keys before assembling media.
   published-apps:
-    needs: [checks, compile]
+    needs: checks
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -182,7 +167,15 @@ jobs:
       - name: Check published applications and signing keys
         env:
           IMAGE_MATRIX: ${{ needs.checks.outputs.matrix }}
-        run: python3 scripts/check-packages.py --stage apps
+        run: python3 scripts/check-packages.py --stage apps --snapshot out/app-snapshot
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinned-apps
+          path: out/app-snapshot
+          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
 
   images:
     environment: ${{ needs.checks.outputs.release == 'true' && 'apk-signing' || 'unsigned-build' }}
@@ -196,6 +189,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 350
     env:
+      RETAIN_REBUILD_INPUTS: ${{ needs.checks.outputs.retain }}
       SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
       APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
       RELEASE: ${{ needs.checks.outputs.release }}
@@ -210,11 +204,13 @@ jobs:
           pattern: package-shard-${{ matrix.arch }}-*
           merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: pinned-apps
+          path: out/app-snapshot
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
-      - run: |
-          sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support
-          python3 scripts/preflight.py --arch '${{ matrix.arch }}'
+      - run: bash scripts/ci-preflight.sh '${{ matrix.arch }}'
       - name: Sign packages and assemble ISO
         env:
           APK_SIGNING_PRIVATE_KEY: ${{ needs.checks.outputs.release == 'true' && secrets.APK_SIGNING_PRIVATE_KEY || '' }}
@@ -223,16 +219,27 @@ jobs:
           release_args=()
           if [ "$RELEASE" = true ]; then release_args+=(--release); fi
           for stage in sign image; do
-            sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_REF,APK_SIGNING_PRIVATE_KEY,APK_SIGNING_PUBLIC_KEY,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage "$stage" "${release_args[@]}"
+            sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_REF,APK_SIGNING_PRIVATE_KEY,APK_SIGNING_PUBLIC_KEY,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage "$stage" "${release_args[@]}"
           done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: needs.checks.outputs.devices_enabled == 'true'
+        with:
+          name: signed-${{ matrix.arch }}
+          path: |
+            out/repository
+            out/app-snapshot/${{ matrix.arch }}
+          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
       - name: Verify signatures, desktop and installer checks
         run: |
           release_args=()
           if [ "$RELEASE" = true ]; then release_args+=(--release); fi
-          sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage verify "${release_args[@]}"
+          sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage verify "${release_args[@]}"
       - name: Exercise release signing and key cleanup with a disposable key
         if: matrix.arch == 'x86_64'
-        run: sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN python3 tests/signing-smoke.py --arch x86_64 --version '${{ needs.checks.outputs.version }}'
+        run: sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN python3 tests/signing-smoke.py --arch x86_64 --version '${{ needs.checks.outputs.version }}'
       - name: Upload verification diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -244,7 +251,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: image-${{ matrix.arch }}
-          retention-days: 7
+          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
           path: |
             out/images
             out/repository
@@ -254,6 +261,7 @@ jobs:
           compression-level: 0
           overwrite: true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: needs.checks.outputs.retain == 'true'
         with:
           name: inputs-${{ matrix.arch }}
           retention-days: 7
@@ -316,12 +324,11 @@ jobs:
           overwrite: true
 
   device-images:
-    environment: ${{ needs.checks.outputs.release == 'true' && 'apk-signing' || 'unsigned-build' }}
-    needs: [checks, compile, published-apps]
+    needs: [checks, images]
     # Outside releases and explicit manual requests the devices matrix is empty,
     # and Actions refuses to evaluate a strategy with no vectors at all.
     if: >-
-      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.compile.result == 'success' && needs.published-apps.result == 'success'
+      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.images.result == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -332,6 +339,7 @@ jobs:
     continue-on-error: ${{ matrix.experimental == 'true' }}
     timeout-minutes: 350
     env:
+      RETAIN_REBUILD_INPUTS: ${{ needs.checks.outputs.retain }}
       SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
       APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
       RELEASE: ${{ needs.checks.outputs.release }}
@@ -343,27 +351,15 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: package-shard-${{ matrix.arch }}-*
-          merge-multiple: true
-          path: out/package-shards/${{ matrix.arch }}
-      - name: Validate complete package set and combine build records
-        run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
-      - run: |
-          sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support dosfstools mtools e2fsprogs f2fs-tools xfsprogs zstd
-          if [ "${{ matrix.arch }}" = x86_64 ]; then
-            sudo python3 scripts/apt-install.py grub-pc-bin
-          fi
-          python3 scripts/preflight.py --arch '${{ matrix.arch }}'
-      - name: Sign packages and assemble the device disk image
-        env:
-          APK_SIGNING_PRIVATE_KEY: ${{ needs.checks.outputs.release == 'true' && secrets.APK_SIGNING_PRIVATE_KEY || '' }}
-          APK_SIGNING_PUBLIC_KEY: ${{ needs.checks.outputs.release == 'true' && secrets.APK_SIGNING_PUBLIC_KEY || '' }}
+          name: signed-${{ matrix.arch }}
+          path: out
+      - run: bash scripts/ci-preflight.sh '${{ matrix.arch }}' device
+      - name: Assemble device from the same signed package set as the ISO
         run: |
           release_args=()
           if [ "$RELEASE" = true ]; then release_args+=(--release); fi
           build_args=(--arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}')
-          sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_REF,APK_SIGNING_PRIVATE_KEY,APK_SIGNING_PUBLIC_KEY,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh "${build_args[@]}" --stage sign "${release_args[@]}"
-          sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_REF,APK_SIGNING_PRIVATE_KEY,APK_SIGNING_PUBLIC_KEY,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh "${build_args[@]}" --device '${{ matrix.device }}' --stage device "${release_args[@]}"
+          sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_REF,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh "${build_args[@]}" --device '${{ matrix.device }}' --stage device "${release_args[@]}"
       - name: Boot and verify GRUB device images
         if: matrix.device == 'vm' || startsWith(matrix.device, 'pc-')
         run: |
@@ -397,7 +393,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: device-images-${{ matrix.device }}-${{ matrix.arch }}
-          retention-days: 7
+          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
           path: |
             out/devices
             out/metadata
@@ -406,25 +402,10 @@ jobs:
           compression-level: 0
           overwrite: true
 
-  draft:
-    if: needs.checks.outputs.release == 'true'
-    needs: [checks, images, vm]
-    runs-on: ubuntu-26.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: python3 scripts/release.py create --version "$VERSION"
-        env:
-          VERSION: ${{ needs.checks.outputs.version }}
-          GH_TOKEN: ${{ github.token }}
-
   prepare-repo:
     environment: ${{ needs.checks.outputs.release == 'true' && 'apk-signing' || 'unsigned-build' }}
     if: needs.checks.outputs.release == 'true'
-    needs: [checks, images, vm, draft]
+    needs: [checks, images, vm]
     runs-on: ubuntu-26.04
     concurrency:
       group: release-publication
@@ -436,6 +417,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ needs.checks.outputs.version }}
+      RETAIN_REBUILD_INPUTS: ${{ needs.checks.outputs.retain }}
       SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
       APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
       UFLINUX_KERNEL_TAG: ${{ needs.checks.outputs.kernel_tag }}
@@ -453,26 +435,31 @@ jobs:
           pattern: vm-*
           merge-multiple: true
           path: out/vm
-      - if: vars.APK_V3_ACTIVE == 'true'
-        run: python3 scripts/fetch-previous.py
+      - run: python3 scripts/fetch-previous.py
       - name: Build complete signed APK repository
         env:
           APK_SIGNING_PRIVATE_KEY: ${{ secrets.APK_SIGNING_PRIVATE_KEY }}
           APK_SIGNING_PUBLIC_KEY: ${{ secrets.APK_SIGNING_PUBLIC_KEY }}
         run: |
-          previous=()
-          if [ -d out/previous/repository ]; then previous+=(--previous out/previous/repository); fi
-          sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_REF,APK_SIGNING_PRIVATE_KEY,APK_SIGNING_PUBLIC_KEY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/publish-repository.py --version "$VERSION" "${previous[@]}"
+          sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_REF,APK_SIGNING_PRIVATE_KEY,APK_SIGNING_PUBLIC_KEY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/publish-repository.py --version "$VERSION" --previous out/previous/repository
       - name: Check fresh clients and retained-version upgrades in the staged repository
         run: |
-          sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/verify-repository.py --version "$VERSION" --staging out/staged
-          sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH python3 scripts/release-records.py --version "$VERSION"
+          sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/verify-repository.py --version "$VERSION" --staging out/staged
+          sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH python3 scripts/release-records.py --version "$VERSION"
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
             out/images/*/*.iso
             out/SHA256SUMS
-      - run: python3 scripts/release.py prepare --version "$VERSION"
+      - run: python3 scripts/release.py create --version "$VERSION"
+      - name: Publish verified ISOs to the draft
+        env:
+          REPO_SFTP_HOST: ${{ vars.REPO_SFTP_HOST }}
+          REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
+          REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
+          REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+        run: python3 scripts/release.py prepare --version "$VERSION"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: repository-input
@@ -501,6 +488,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ needs.checks.outputs.version }}
+      RETAIN_REBUILD_INPUTS: ${{ needs.checks.outputs.retain }}
       SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
       APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
       UFLINUX_KERNEL_TAG: ${{ needs.checks.outputs.kernel_tag }}
@@ -508,15 +496,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: image-*
-          merge-multiple: true
-          path: out
+      - name: Trust the same release key pinned in the installer
+        run: install -D -m644 aports/uflinux/uflinux-2026.ec384.pub out/repository/uflinux-2026.ec384.pub
       - name: Check the deployed signed repository before publishing the release
         run: |
           for attempt in 1 2 3; do
-            if sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/verify-repository.py --version "$VERSION"; then exit 0; fi
+            if sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/verify-repository.py --version "$VERSION"; then exit 0; fi
             if [ "$attempt" -eq 3 ]; then exit 1; fi
             sleep 10
           done
@@ -534,7 +519,6 @@ jobs:
     if: always() && needs.publish.result == 'success'
     # Device images are supplementary: they attach to the published release, but a
     # missing or failed image never stops the ISOs and repository from being published.
-    continue-on-error: true
     runs-on: ubuntu-26.04
     permissions:
       contents: write
@@ -552,24 +536,14 @@ jobs:
           pattern: device-images-*
           merge-multiple: true
           path: out
-      - name: Upload device images to the release
-        run: |
-          shopt -s nullglob
-          images=(out/devices/*/*.img.zst)
-          if [ ${#images[@]} -eq 0 ]; then echo "No device images were built" >&2; exit 1; fi
-          for image in "${images[@]}"; do
-            (cd "$(dirname "$image")" && sha256sum -c "$(basename "$image").sha256")
-            if (( $(stat -c %s "$image") >= 2147483648 )); then
-              split -b 1900M -d -a 2 "$image" "$image.part"
-              parts=("$image".part??)
-              cat "${parts[@]}" | cmp - "$image"
-              gh release upload "v$VERSION" --clobber "${parts[@]}" "$image.sha256"
-              rm -- "${parts[@]}"
-            else
-              gh release upload "v$VERSION" --clobber "$image" "$image.sha256"
-            fi
-          done
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: out/devices/*/*.img.zst
-
+      - name: Publish verified disk images
+        env:
+          REPO_SFTP_HOST: ${{ vars.REPO_SFTP_HOST }}
+          REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
+          REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
+          REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+        run: python3 scripts/release.py devices --version "$VERSION"

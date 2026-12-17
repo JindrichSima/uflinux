@@ -116,13 +116,12 @@ fi
 write_mkinitfs_conf
 
 # One kernel boots each device image, and the package set is what selects it.
-# The only other module tree an image may carry is a flavour that exists to
-# carry an out-of-tree driver: the NVIDIA driver package depends on the driver
-# the "nvidia" flavour ships, so a PC image that installs it gets that kernel as
-# well. It is not the image's own kernel and nothing here boots it; the Settings
-# Graphics page adds a menu entry for it, which is what makes the driver
-# reachable, and the stock kernel staying installed is what keeps the machine
-# bootable in both directions of that transaction.
+# Each image boots a single kernel. A compatible PC may acquire a second
+# kernel during setup, once its actual GPU is known.
+if [ "$boot" = pc ] && apk info | grep -Eq '^(linux-uflinux-nvidia|uflinux-nvidia)(-|$)'; then
+    echo "device-rootfs: unexpected NVIDIA driver in base image" >&2
+    exit 1
+fi
 kflavor=${UFLINUX_KERNEL_FLAVOR:?}
 kversion=""
 foreign=""
@@ -135,7 +134,6 @@ for tree in /lib/modules/*; do
 		else
 			kversion=${tree##*/}
 		fi ;;
-	*-uflinux-nvidia) ;;
 	*) foreign="$foreign ${tree##*/}" ;;
 	esac
 done

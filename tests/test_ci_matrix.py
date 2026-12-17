@@ -8,6 +8,12 @@ sys.path.insert(0, str(path.parent))
 spec=importlib.util.spec_from_file_location('ci_matrix',path)
 ci=importlib.util.module_from_spec(spec);spec.loader.exec_module(ci)
 class MatrixTests(unittest.TestCase):
+    def test_manual_pc_media_is_unsigned_and_x86_only(self):
+        result = ci.configuration("workflow_dispatch", "refs/heads/main", pc_only=True)
+        self.assertEqual(result["release"], "false")
+        self.assertEqual({(d["device"], d["arch"]) for d in result["devices"]["include"]},
+                         {("pc-xfs", "x86_64"), ("pc-f2fs", "x86_64")})
+
     def test_release_predicate_matches_only_pushed_version_tags(self):
         for event, ref, expected in (
             ('push', 'refs/tags/v0.1.0', True),

@@ -132,13 +132,84 @@ fn acquired() -> Result<Guard> {
 }
 
 /// Runs one NVIDIA verb. The caller already authorised it through polkit.
+fn pc_image() -> bool {
+    cfg!(target_arch = "x86_64")
+        && fs::read_to_string("/etc/uflinux/device")
+            .is_ok_and(|s| matches!(s.trim(), "pc-xfs" | "pc-f2fs"))
+}
+
+/// Only the root first-boot worker invokes this fixed operation. Interactive
+/// installs continue to go through the authorized Settings service.
+pub fn setup() -> Result<()> {
+    if unsafe { libc::geteuid() } != 0
+        || !pc_image()
+        || !Path::new("/var/lib/uflinux/oobe/pending").is_file()
+        || Path::new("/run/uflinux-live").exists()
+    {
+        return Err("PC setup is not pending".into());
+    }
+    execute(&NvidiaSystemAction::Install {}).map(|_| ())
+}
+
+fn driver_version(modules: &Path) -> Result<String> {
+    let mut versions = fs::read_dir(modules)
+        .map_err(|e| e.to_string())?
+        .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
+        .filter(|s| s.ends_with("-uflinux-nvidia") && s.starts_with(|c: char| c.is_ascii_digit()));
+    let version = versions.next().ok_or("Missing NVIDIA kernel modules")?;
+    if versions.next().is_some() {
+        return Err("Ambiguous NVIDIA kernel version".into());
+    }
+    Ok(version)
+}
+
+fn prepare_pc_kernel() -> Result<()> {
+    // Device profiles disable the mkinitfs trigger. Generate the installed
+    // system's initramfs explicitly, with its XFS or F2FS boot features.
+    let version = driver_version(Path::new("/lib/modules"))?;
+    command("depmod", &["-a", &version], INSTALL_TIMEOUT)?;
+    let temp = "/boot/initramfs-uflinux-nvidia.new";
+    let _ = fs::remove_file(temp);
+    command(
+        "mkinitfs",
+        &[
+            "-q",
+            "-C",
+            "zstd",
+            "-i",
+            "/usr/libexec/uflinux-initramfs-init",
+            "-o",
+            temp,
+            &version,
+        ],
+        INSTALL_TIMEOUT,
+    )?;
+    if !fs::metadata(temp).is_ok_and(|m| m.len() > 0) {
+        return Err("Missing NVIDIA initramfs".into());
+    }
+    fs::rename(temp, Path::new(STAGING).join(INITRAMFS)).map_err(|e| e.to_string())
+}
+
 pub fn execute(action: &NvidiaSystemAction) -> Result<Value> {
     match action {
         NvidiaSystemAction::Status {} => Ok(status()),
         NvidiaSystemAction::Install {} => {
             let _guard = acquired()?;
-            command(APK, &["add", "--no-cache", PACKAGE], INSTALL_TIMEOUT)?;
-            install_boot()?;
+            let existing = status()["installed"] == true;
+            let install = || -> Result<()> {
+                command(APK, &["add", "--no-cache", PACKAGE], INSTALL_TIMEOUT)?;
+                if pc_image() {
+                    prepare_pc_kernel()?;
+                }
+                install_boot()
+            };
+            if let Err(error) = install() {
+                if !existing && status()["installed"] == true {
+                    let _ = boot_cleanup();
+                    command(APK, &["del", "--no-network", PACKAGE], REMOVE_TIMEOUT)?;
+                }
+                return Err(error);
+            }
             Ok(status())
         }
         NvidiaSystemAction::Remove {} => {

@@ -697,8 +697,12 @@ impl Wizard {
                 },
             ));
         }
-        if self.mode != Mode::FirstBoot && self.software.nvidia {
-            let note = if self.software.connected {
+        if self.software.nvidia {
+            let note = if self.software.connected && self.mode == Mode::FirstBoot {
+                install_msg(
+                    "UFLinux will download the NVIDIA driver. Restart after setup to use it. The stock kernel stays available in the boot menu.",
+                )
+            } else if self.software.connected {
                 install_msg(
                     "UFlinux will download the NVIDIA driver and boot its kernel by default. The stock kernel stays available in the boot menu.",
                 )
@@ -910,11 +914,12 @@ mod tests {
         w.disk = None;
         w.software.nvidia = true;
         assert!(w.request().is_err());
+        assert!(w.review().unwrap().iter().all(|(k, _)| k != "Disk"));
         assert!(
             w.review()
                 .unwrap()
                 .iter()
-                .all(|(k, _)| !matches!(k.as_str(), "Disk" | "NVIDIA graphics detected"))
+                .any(|(k, _)| k == "NVIDIA graphics detected")
         );
         let mut data = serde_json::to_value(w.submission().unwrap()).unwrap();
         assert!(data.get("storage").is_none() && data.get("nvidia").is_none());

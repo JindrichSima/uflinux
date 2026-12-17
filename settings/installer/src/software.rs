@@ -162,7 +162,7 @@ pub(super) fn progress(state: &Installer, p: &Progress) {
     state.detail.set_text(&p.detail(w.language));
     let mut lines = Vec::new();
     for i in 0..STAGES.len() {
-        if (w.mode == Mode::FirstBoot && i < 3)
+        if (w.mode == Mode::FirstBoot && i < 2)
             || (i == 2 && !(w.software.nvidia && w.software.connected))
             || (i == 3 && w.suites.is_empty())
         {

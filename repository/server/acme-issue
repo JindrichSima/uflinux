@@ -3,6 +3,12 @@
 set -eu
 umask 077
 export HOME=/root
+domain=${1:-repo.uflinux.org}
+case "$domain" in
+    repo.uflinux.org) prefix=origin ;;
+    download.uflinux.org) prefix=download ;;
+    *) exit 2 ;;
+esac
 CF_Token=$(cat)
 case "$CF_Token" in
     ''|*[!A-Za-z0-9_-]*) echo 'Missing or invalid Cloudflare token' >&2; exit 1 ;;
@@ -16,17 +22,17 @@ acme() {
 result=0
 # When replacing a token, run a new DNS challenge so the hook persists it.
 set --
-if [ -s /etc/acme/repo.uflinux.org_ecc/fullchain.cer ] &&
-   ! printf "%s\n" "CF_Token='$CF_Token'" | grep -Fxq -f - /etc/acme/repo.uflinux.org_ecc/repo.uflinux.org.conf; then
+if [ -s "/etc/acme/${domain}_ecc/fullchain.cer" ] &&
+   ! printf "%s\n" "CF_Token='$CF_Token'" | grep -Fxq -f - "/etc/acme/${domain}_ecc/$domain.conf"; then
     set -- --force
 fi
-acme --issue "$@" --dns dns_cf -d repo.uflinux.org --keylength ec-384 --dnssleep 60 || result=$?
+acme --issue "$@" --dns dns_cf -d "$domain" --keylength ec-384 --dnssleep 60 || result=$?
 case $result in
     0|2) ;;
     *) exit "$result" ;;
 esac
 unset CF_Token
-acme --install-cert -d repo.uflinux.org --ecc \
-    --key-file /etc/uflinux-repo/origin.key \
-    --fullchain-file /etc/uflinux-repo/origin.pem \
-    --reloadcmd /etc/uflinux-repo/acme-reload
+acme --install-cert -d "$domain" --ecc \
+    --key-file "/etc/uflinux-repo/$prefix.key" \
+    --fullchain-file "/etc/uflinux-repo/$prefix.pem" \
+    --reloadcmd "/etc/uflinux-repo/acme-reload $domain"

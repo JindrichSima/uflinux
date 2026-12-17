@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate and collect independently built package origins before signing."""
 import argparse
+import os
 import json
 from pathlib import Path
 import shutil
@@ -12,6 +13,7 @@ from sbom import apk_metadata
 
 def collect(out, arch, version):
     out = Path(out).resolve()
+    retain = os.environ.get("RETAIN_REBUILD_INPUTS", "true") == "true"
     shards = out / 'package-shards' / arch
     # An arch-limited origin (see builder.PACKAGE_ARCHES) has no shard at all here.
     if {p.name for p in shards.iterdir()} != set(origins_for(arch)):
@@ -59,7 +61,7 @@ def collect(out, arch, version):
             if origin != 'uflinux-settings' or arch not in {'x86_64', 'aarch64'}:
                 raise ValueError('Unexpected Settings optimization shard')
             required.add('settings-pgo-profiles.tar.gz')
-        if not required.issubset({p.name for p in inputs.glob('*.tar.gz')}):
+        if retain and not required.issubset({p.name for p in inputs.glob('*.tar.gz')}):
             raise ValueError('Missing rebuild inputs for ' + origin)
         if arch == 'x86_64':
             if record.get('reused'):
@@ -90,6 +92,8 @@ def collect(out, arch, version):
     for origin in origins_for(arch):
         shard = shards / origin
         shutil.copytree(shard / 'metadata' / arch, metadata / 'package-shards' / origin, dirs_exist_ok=True)
+        if not retain:
+            continue
         target = out / 'inputs' / arch / origin
         if target.exists():
             shutil.rmtree(target)

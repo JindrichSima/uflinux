@@ -107,6 +107,21 @@ def suite_packages(suite, arch):
     return SUITES[suite] + (EMULATORS[arch] if suite == "virtualization" else ())
 
 
+def supported_nvidia(arch, pci=Path("/sys/bus/pci/devices"),
+                     denylist=Path("/usr/share/uflinux/nvidia-noopen-pciids.txt")):
+    if arch != "x86_64":
+        return False
+    try:
+        blocked = {int(s, 16) for line in denylist.read_text().splitlines()
+                   if re.fullmatch("[0-9a-fA-F]{4}", s := line.split("#")[0].strip())}
+        cards = [int((p / "device").read_text(), 16) for p in pci.iterdir()
+                 if (p / "vendor").read_text().strip() == "0x10de"
+                 and int((p / "class").read_text(), 16) >> 16 == 3]
+        return bool(blocked and cards) and all(0x1e00 <= device < 0xffff and device not in blocked for device in cards)
+    except (OSError, ValueError):
+        return False
+
+
 def connected(arch):
     # ConnMan has OnlineCheckMode=none. Bound DNS as well as TLS latency.
     import http.client

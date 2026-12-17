@@ -194,13 +194,7 @@ def device_packages(device, arch):
         packages.append("f2fs-tools")
     if arch in ("x86_64", "aarch64") and "efibootmgr" not in packages:
         packages.append("efibootmgr")
-    # The NVIDIA driver is published for every PC but ships on no ISO, so a device
-    # image has to install it from the repository. Only the physical x86_64 machines
-    # get it: the open kernel modules exist for x86_64 alone (the "nvidia" kernel
-    # flavour is the one that carries them), and the VM image keeps its
-    # virtio-gpu/ATI framebuffer rather than a driver it can never use.
-    if target in ("x86_64", "nvidia"):
-        packages += sorted(PACKAGE_NAMES["uflinux-nvidia"])
+    # Physical PCs install the matching driver and kernel on demand at setup.
     return sorted(set(packages))
 
 
@@ -914,10 +908,22 @@ class Builder:
         """Filter signed metadata so live OS packages cannot supersede the image inputs."""
         self.put_apps_keys()
         arch = self.args.arch
-        source = repository_url(os.environ.get("UFLINUX_BUILD_FEED"))
+        source = repository_url(None)
         index = self.root / "unified.adb"
-        with urllib.request.urlopen(f"{source}/{arch}/Packages.adb", timeout=60) as response:
-            index.write_bytes(response.read(8 * 1024**2))
+        snapshot = self.out / "app-snapshot" / arch
+        if snapshot.is_dir():
+            shutil.copyfile(snapshot / "Packages.adb", index)
+            target = self.root / "image-apps"
+            target.mkdir(exist_ok=True)
+            for package in snapshot.glob("*.apk"):
+                link_or_copy(package, target / package.name)
+            spec = "image-apps/${name}-${version}.apk"
+        else:
+            if os.environ.get("GITHUB_ACTIONS") == "true" or "RETAIN_REBUILD_INPUTS" in os.environ:
+                raise RuntimeError("Missing pinned application snapshot")
+            with urllib.request.urlopen(f"{source}/{arch}/Packages.adb", timeout=60) as response:
+                index.write_bytes(response.read(8 * 1024**2))
+            spec = source + "/" + arch + "/${hash}/${name}-${version}.apk"
         trusted = self.root / "index-trust"
         trusted.mkdir(exist_ok=True)
         shutil.copyfile(APPS_BUNDLED_KEY, trusted / APPS_KEY)
@@ -938,7 +944,7 @@ class Builder:
                  self.root / "etc/apk/keys/image-apps.pub"])
             self.chroot("apk", "mkndx", "--compression", "zstd:9", "--index", "/unified.adb", "--filter-spec",
                         "${name}-${version}.apk", "--pkgname-spec",
-                        source + "/" + arch + "/${hash}/${name}-${version}.apk",
+                        spec,
                         "--sign-key", "/" + str(private.relative_to(self.root)),
                         "-o", "/image-apps.adb", *files)
         self.chroot("apk", "verify", "/image-apps.adb")
@@ -1285,10 +1291,13 @@ class Builder:
         dependency_record = self.cache / self.args.arch / "target/uflinux-build-packages.txt"
         if dependency_record.exists():
             shutil.copy2(dependency_record, self.out / "metadata" / self.args.arch / "cargo-build-packages.txt")
+        # Profiling inputs are still needed locally for the clean rebuild.
+        retain = os.environ.get("RETAIN_REBUILD_INPUTS", "true") == "true"
         inputs = self.out / "inputs" / self.args.arch
         inputs.mkdir(parents=True, exist_ok=True)
-        archive_tree(self.cache / self.args.arch / "apk", inputs / "build-apks.tar.gz", self.epoch)
-        archive_tree(self.cache / "downloads", inputs / "sources.tar.gz", self.epoch)
+        if retain:
+            archive_tree(self.cache / self.args.arch / "apk", inputs / "build-apks.tar.gz", self.epoch)
+            archive_tree(self.cache / "downloads", inputs / "sources.tar.gz", self.epoch)
         training_archive = inputs / "settings-pgo-profiles.tar.gz"
         training_archive.unlink(missing_ok=True)
         if getattr(self.args, "settings_pgo", False):
@@ -1299,7 +1308,7 @@ class Builder:
             archive_tree(clang_profile_dir, inputs / CLANG_APORT_PROFILES, self.epoch)
         cargo = self.cache / self.args.arch / "cargo"
         names = [str(p.relative_to(cargo)) for p in (cargo / "registry/cache", cargo / "registry/index", cargo / "git/db") if p.exists()]
-        if names:
+        if retain and names:
             archive_tree(cargo, inputs / "cargo-sources.tar.gz", self.epoch, names)
 
     def sign(self):
@@ -1499,7 +1508,8 @@ class Builder:
         self.manifest("image")
         for path in caches.glob("*.apk"):
             promote_apk(path, self.cache / self.args.arch / "image-apk")
-        archive_tree(caches, self.out / "inputs" / self.args.arch / "image-apks.tar.gz", self.epoch)
+        if os.environ.get("RETAIN_REBUILD_INPUTS", "true") == "true":
+            archive_tree(caches, self.out / "inputs" / self.args.arch / "image-apks.tar.gz", self.epoch)
         self.verify_image_compression()
         self.verify_iso_grub()
         extracted = self.root / "iso-apks"
@@ -1658,16 +1668,13 @@ class Builder:
         # keeping them out of the shared cache keeps the ISO inputs unchanged.
         args.cache = str(Path(self.args.cache).resolve() / "device" / name)
         root = Builder(args)
-        self.signing_key(release=self.args.release)
+        public = self.out / "repository" / (SIGNING_KEY + ".pub")
+        if self.args.release and public.read_bytes() != APPS_BUNDLED_KEY.read_bytes():
+            raise RuntimeError("Wrong signing key for device repository")
         kernel_repo = self.root / "device-kernels" / arch
         if kernel_repo.exists():
             shutil.rmtree(kernel_repo)
         kernel_targets = {device["kernel"].format(arch=arch)}
-        # device_packages() installs the NVIDIA driver set on the PC images, and
-        # the driver package is carried by the "nvidia" kernel flavour, so that
-        # flavour has to be in the staged repository or the rootfs install fails.
-        if kernel_targets & {"x86_64", "nvidia"} and "nvidia" in kernels()["packages"].get(arch, {}):
-            kernel_targets.add("nvidia")
         stage_kernels(self, arch, kernel_repo, kernel_targets)
         root.device_bootstrap(device, kernel_repo)
         root.stage_memtest()
@@ -1691,6 +1698,7 @@ class Builder:
             root.put("etc/apk/repositories", device_repositories(self.url, arch))
             for scratch in ("image-apps.adb", "unified.adb", "etc/apk/keys/image-apps.pub"):
                 (root.root / scratch).unlink(missing_ok=True)
+            remove_tree(root.root / "image-apps")
             remove_tree(root.root / "index-trust")
             snapshot = self.root / "device-image" / name
             remove_tree(snapshot)

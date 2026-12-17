@@ -1,0 +1,17 @@
+#!/bin/sh
+# Run in the directory containing the server files after certificate issuance.
+set -eu
+conf=/etc/uflinux-repo
+for dir in downloads retired image-state; do
+    install -d -o repo-publish -m755 "/srv/uflinux/$dir"
+done
+test -s "$conf/download.pem"
+install -m644 downloads.py "$conf/downloads.py"
+install -m755 uflinux-downloads /etc/init.d/uflinux-downloads
+touch /var/log/uflinux-downloads.log
+chown repo-publish /var/log/uflinux-downloads.log
+install -m644 download.conf /etc/nginx/http.d/uflinux-download.conf
+nginx -t
+rc-service nginx reload
+rc-update add uflinux-downloads default
+rc-service uflinux-downloads restart

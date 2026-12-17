@@ -225,7 +225,8 @@ def reuse(builder, origin, names, repository):
         download(repository, builder.args.arch, name, packages / name)
         inspect(packages / name, builder.args.arch, origin, expected)
     shutil.copy2(APPS_BUNDLED_KEY, packages / BUILD_KEY)
-    retained_inputs(origin, builder.args.arch, inputs, builder.epoch)
+    if os.environ.get("RETAIN_REBUILD_INPUTS", "true") == "true":
+        retained_inputs(origin, builder.args.arch, inputs, builder.epoch)
     record = reuse_record(builder, origin, repository)
     metadata.mkdir(parents=True, exist_ok=True)
     (metadata / "compile.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")

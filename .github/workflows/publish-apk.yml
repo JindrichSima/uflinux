@@ -36,7 +36,6 @@ jobs:
       REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
       REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
       REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
-      BOOTSTRAP: ${{ github.repository == 'UFlinux-project/uflinux' && vars.APK_V3_ACTIVE != 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -65,5 +64,5 @@ jobs:
           test -n "$SIGNING_KEY" || { echo "Missing protected signing credential" >&2; exit 1; }
           docker run --rm --network host --tmpfs /tmp:mode=1777 \
             -v "$PWD:/src:ro" -v "$PWD/input:/input:ro" \
-            -e PROJECT -e BOOTSTRAP -e SIGNING_KEY -e DEPLOY_KEY -e REVISION -e EPOCH \
+            -e PROJECT -e SIGNING_KEY -e DEPLOY_KEY -e REVISION -e EPOCH \
             -e REPO_SFTP_HOST -e REPO_SFTP_PORT -e REPO_SFTP_USER -e REPO_SFTP_KNOWN_HOSTS uf-publisher

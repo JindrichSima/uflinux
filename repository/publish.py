@@ -26,17 +26,11 @@ def sftp(commands, optional=False):
                   stdout=sp.DEVNULL, stderr=sp.DEVNULL if optional else None).returncode == 0
 
 
-def read_base(root, keys, bootstrap, cache):
-    if bootstrap:
-        sftp([f'get /seed-v3/seed.json {root}/seed.json'])
-        files = json.loads((root / 'seed.json').read_bytes())
-        sources = [(p.split('/', 1)[1], h, '/seed-v3/' + p) for p, h in files.items()]
-        old = None
-    else:
-        sftp([f'get /live/current/manifest.{ext} {root}/manifest.{ext}' for ext in ('json', 'sig')])
-        old = verify_manifest(root, keys)
-        sources = [(p, h, '/objects/' + h) for p, (project, h) in old['files'].items()
-                   if project != 'index']
+def read_base(root, keys, cache):
+    sftp([f'get /live/current/manifest.{ext} {root}/manifest.{ext}' for ext in ('json', 'sig')])
+    old = verify_manifest(root, keys)
+    sources = [(p, h, '/objects/' + h) for p, (project, h) in old['files'].items()
+               if project != 'index']
     pending = {}
     for path, digest, remote in sources:
         require(DIGEST.fullmatch(digest) and re.fullmatch('[a-zA-Z0-9_+.~/-]+', remote)
@@ -152,8 +146,7 @@ def check_https(root, keys, expected):
 
 def main():
     project = os.environ['PROJECT']
-    bootstrap = os.environ['BOOTSTRAP'] == 'true'
-    require(project in PROJECTS and (not bootstrap or project == 'uflinux'), 'invalid project')
+    require(project in PROJECTS, 'invalid project')
     private = Path('/tmp/signing')
     for env, path in [('SIGNING_KEY', private), ('DEPLOY_KEY', Path('/tmp/deploy')),
                       ('REPO_SFTP_KNOWN_HOSTS', Path('/tmp/known_hosts'))]:
@@ -171,25 +164,14 @@ def main():
             root = Path(tmp)
             for arch in ARCHES:
                 (root / arch).mkdir()
-            old = read_base(root, keys, bootstrap, cache)
-            if old:
-                merge(root, keys, project, Path('/input'), old)
-            else:
-                fresh = Path('/input')
-                for name in EXTRA['uflinux']:
-                    shutil.copyfile(fresh / name, root / name)
-                for arch in ARCHES:
-                    for package in (fresh / arch).glob('*.apk'):
-                        target = root / arch / package.name
-                        require(not target.exists(), 'seed collision')
-                        shutil.copyfile(package, target)
+            old = read_base(root, keys, cache)
+            merge(root, keys, project, Path('/input'), old)
             manifest = sign(root, keys, private, project, old, os.environ['REVISION'],
                             int(os.environ['EPOCH']))
             if upload(root, manifest, old):
                 print('Activated', manifest['id'], flush=True)
                 check_https(root, keys, manifest)
                 return
-            require(not bootstrap, 'origin already initialized')
             print('Concurrent deployment, refreshing base', flush=True)
     raise RuntimeError('concurrent publication retry limit exceeded')
 

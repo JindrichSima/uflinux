@@ -6,15 +6,53 @@ import os
 from pathlib import Path
 import subprocess
 
+from release_images import Release, checksum
 from builder import ARCHES, DEVICES, LOCK, device_image_name
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("operation", choices=["create", "prepare", "publish"])
+parser.add_argument("operation", choices=["create", "prepare", "publish", "devices"])
 parser.add_argument("--version", required=True)
 args = parser.parse_args()
 tag = "v" + args.version
 repository = os.environ["GITHUB_REPOSITORY"]
-if args.operation == "publish":
+if args.operation in ("prepare", "devices"):
+    ids = subprocess.check_output([
+        "gh", "api", "--paginate", f"repos/{repository}/releases?per_page=100",
+        "--jq", '.[] | select(.tag_name == ' + json.dumps(tag) + ') | .id'
+    ], text=True).split()
+    if len(ids) != 1 or not ids[0].isdigit():
+        raise ValueError("Expected exactly one matching release")
+    release = Release(tag, ids[0], args.operation == "prepare")
+if args.operation == "devices":
+    allowed = {device_image_name(args.version, device, arch) for device, config in DEVICES.items()
+               for arch in config["arches"]}
+    paths = sorted(Path("out/devices").glob("*/*.img.zst"))
+    if not paths:
+        raise ValueError("No device images")
+    failures = []
+    for path in paths:
+        if path.name not in allowed:
+            raise ValueError("Unexpected device image")
+        try:
+            sidecar = Path(str(path) + ".sha256")
+            digest, name = sidecar.read_text().split()
+            if name != path.name or digest != checksum(path):
+                raise ValueError("Invalid checksum")
+            release.send(sidecar, checksum(sidecar))
+            release.image(path, digest)
+        except Exception as error:
+            print(f"::error::{path.name}: {error}")
+            failures.append(path.name)
+    if failures:
+        raise RuntimeError("Device delivery failed for " + ", ".join(failures))
+elif args.operation == "prepare":
+    sums = Path("out/SHA256SUMS")
+    expected = {name: digest for digest, name in (line.split() for line in sums.read_text().splitlines())}
+    release.send(sums, checksum(sums))
+    for arch in sorted(ARCHES):
+        image = Path("out/images") / arch / f"uflinux-{args.version}-{arch}.iso"
+        release.image(image, expected[image.name])
+elif args.operation == "publish":
     subprocess.run(["gh", "release", "edit", tag, "--repo", repository, "--draft=false"], check=True)
 else:
     Path("out").mkdir(exist_ok=True)
@@ -30,7 +68,7 @@ else:
         "The graphical and text installers can erase a disk or use prepared partitions. "
         "The mounted-target installer uses prepared partitions. Select XFS or F2FS where "
         "supported and use F2FS on the generic riscv64 ISO. The base system installs from "
-        "signed media. Optional software and automatic NVIDIA driver installation on "
+        "signed media. Optional software and automatic NVIDIA driver installation during installation or PC image setup on "
         "compatible x86_64 hardware require internet access. See the "
         f"[installation guide](https://github.com/{repository}/blob/{tag}/docs/installing.md).\n\n"
         "Sign in on a live console as `live` with password `live`. The live account has "
@@ -44,10 +82,6 @@ else:
         "and riscv64 UEFI with installation and reboot. The riscv64 check uses F2FS. "
         "Device images have separate checks, and experimental boards require hardware "
         "validation. See the release workflow's logs and artifacts for results.\n\n"
-        "For split images, download every numbered part and the matching checksum. "
-        "Set `image` to the filename ending in `.img.zst`, then run "
-        "`cat \"$image\".part?? > \"$image\" && sha256sum -c \"$image.sha256\"` "
-        "before decompressing.\n\n"
         "Verify the image with the matching checksum and GitHub artifact attestation.\n"
     )
     result = subprocess.run(["gh", "release", "view", tag, "--repo", repository, "--json", "isDraft"], capture_output=True, text=True)
@@ -58,20 +92,3 @@ else:
                         "--title", "UFLinux " + args.version, "--notes-file", str(notes)], check=True)
     elif not json.loads(result.stdout)["isDraft"]:
         raise RuntimeError("Refusing to modify an already published release")
-    if args.operation == "prepare":
-        subprocess.run(["gh", "release", "edit", tag, "--repo", repository, "--notes-file", str(notes)], check=True)
-        assets = [Path("out/images") / arch / f"uflinux-{args.version}-{arch}.iso"
-                  for arch in sorted(ARCHES)]
-        assets.append(Path("out/SHA256SUMS"))
-        allowed = {asset.name for asset in assets}
-        for device, config in DEVICES.items():
-            for arch in config["arches"]:
-                name = device_image_name(args.version, device, arch)
-                allowed.update((name, name + ".sha256"))
-        existing = subprocess.run(["gh", "release", "view", tag, "--repo", repository, "--json", "assets"],
-                                  capture_output=True, text=True, check=True)
-        for asset in json.loads(existing.stdout)["assets"]:
-            name = asset["name"]
-            if name not in allowed:
-                subprocess.run(["gh", "release", "delete-asset", tag, name, "--repo", repository, "--yes"], check=True)
-        subprocess.run(["gh", "release", "upload", tag, "--repo", repository, "--clobber", *map(str, assets)], check=True)

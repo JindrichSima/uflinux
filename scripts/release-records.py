@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import os
 
-from builder import ARCHES, LOCK, check_asset_size, sha
+from builder import ARCHES, LOCK, RELEASE_ASSET_LIMIT, sha
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--version", required=True)
@@ -26,6 +26,9 @@ if not assets:
 if len({p.name for p in assets}) != len(assets):
     raise ValueError("Release asset basenames must be unique")
 for asset in assets:
-    check_asset_size(asset, "Release ISO")
+    if not asset.stat().st_size:
+        raise ValueError(f"Empty release ISO: {asset.name}")
+    if asset.stat().st_size >= RELEASE_ASSET_LIMIT:
+        print(f"::notice::{asset.name} will use download.uflinux.org")
 checksums = "".join(sha(p) + "  " + p.name + "\n" for p in sorted(assets))
 (out / "SHA256SUMS").write_text(checksums)
