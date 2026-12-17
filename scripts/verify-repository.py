@@ -18,7 +18,7 @@ def bounded_download(url, limit=1024 * 1024):
     with urllib.request.urlopen(url, timeout=30) as response:
         contents = response.read(limit + 1)
     if len(contents) > limit:
-        raise ValueError('Repository metadata exceeds its size limit')
+        raise ValueError('Repository download exceeds its size limit')
     return contents
 
 
@@ -192,7 +192,7 @@ def main():
             # Verify corruption rejection against the archive downloaded through this
             # repository layout, rather than an unrelated compiler output.
             name = 'uflinux-defaults-' + versions[0] + '.apk'
-            data = (staging / args.arch / name).read_bytes() if args.staging else bounded_download(repository + '/' + args.arch + '/' + name, 16 * 1024 * 1024)
+            data = (staging / args.arch / name).read_bytes() if args.staging else bounded_download(repository + '/' + args.arch + '/' + name, 64 * 1024 * 1024)
             damaged = bytearray(data)
             damaged[-12] ^= 1
             (root / 'tmp/tampered.apk').write_bytes(damaged)
