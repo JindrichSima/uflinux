@@ -42,6 +42,13 @@ Both ship `amd-ucode` and `intel-ucode` and pass both microcode images to both
 bootloaders, so the CPU microcode is loaded before the kernel starts on either
 firmware.
 
+Starting with builds after v0.3.2, both PC images ship the stock kernel.
+On first boot, Setup checks for supported NVIDIA display adapters using the
+ISO installer’s compatibility list. When online it downloads the driver and
+adds its kernel to GRUB. Restart to use the driver. The stock kernel remains
+available. Offline users and anyone who skips a failed download can install
+the driver later under **Settings → NVIDIA Graphics**.
+
 The SpacemiT K1 image uses the Orange Pi RV2 kernel. Its extlinux menu defaults
 to the RV2 device tree and includes a separate Orange Pi R2S entry. The Banana
 Pi F3 entry relies on a firmware-provided device tree. Boot on the F3 is
@@ -354,15 +361,15 @@ gh attestation verify uflinux-0.1.0-rpi-aarch64.img.zst --repo OWNER/REPO
 ## Continuous integration
 
 `device-images` is a matrix job that runs only on version tags (and on manual runs
-where the **Build device images** option is checked). It reuses the compile
-artifacts, signs the packages, and assembles one image per board/architecture pair,
+with full matrix and **Build device images**, or the two-PC test). It reuses
+the signed packages and application snapshot from the ISO job and assembles
+one image per board/architecture pair,
 with at most four at a time. Experimental entries use `continue-on-error`, so their
 logs and artifacts are published without failing the release.
 
 `device-assets` runs after `publish` and uploads the images, their checksums and
-their build attestations to the already-published release. Because it runs last and
-is marked `continue-on-error`, a device problem can never leave a release half
-published.
+their build attestations to the already-published release. Failures are visible in Actions and leave the ISO release available.
+For rejected images, follow the complete download links in the release notes.
 
 ## Status of the evidence
 

@@ -11,7 +11,7 @@ v3 https://repo.uflinux.org/apk/v3.25/uflinux
 All four architectures use signed `Packages.adb` indexes. The signed
 `manifest.json` inventories packages, project ownership and revision history.
 The browser project still publishes releases. The apps workflow checks those
-packages and preserves their signatures. ISO and device images stay on GitHub Releases.
+packages and preserves their signatures. GitHub hosts the release notes, checksums and all images it accepts.
 
 ## GitHub Actions
 
@@ -38,19 +38,10 @@ It installs WARP from Cloudflare's signed Ubuntu repository only when the direct
 probe fails. SFTP always uses the IPv6 origin and checks its host key.
 
 Publish `.github/workflows/publish-apk.yml` and `repository/` from uflinux
-first. Before the first release, leave `APK_V3_ACTIVE` unset on uflinux and kernel. Stage the signed
-apps and kernel artifacts as `/srv/uflinux/seed-v3/{apps,kernel}`. Run
-`PATH=/etc/uflinux-repo/bin:$PATH python3 /etc/uflinux-repo/stage.py`.
-Use the temporary nginx staging include and set `UFLINUX_BUILD_FEED` in
-uflinux to `https://repo.uflinux.org/bootstrap/2026`. For migration, archive
-the previous snapshots offline and pin the current snapshot ID in the root-owned
-file `/etc/uflinux-repo/migration-base`. Only the OS release can initialize the
-new history. After verifying the release over HTTPS, remove the staging include,
-build variable and migration pin. Set `APK_V3_ACTIVE=true` on uflinux and
-kernel to enable incremental publication.
+first. The publisher requires a verified live manifest. If the origin is lost,
+restore a verified snapshot and its objects from backup before resuming uploads.
 
-The apps workflow needs no activation variable. After the OS initializes the
-feed, every signed collection from a release tag, scheduled build or manual
+Every signed apps collection from a release tag, scheduled build or manual
 run with Publish enabled goes directly to the pinned SFTP publisher. A failed
 build shard leaves its previous packages in place. Pull requests, branch
 smoke tests and manual validation runs do not sign or publish packages.
@@ -68,6 +59,28 @@ changed blobs. A final SFTP rename signals completion. The VM rechecks every
 signature and package set, compares independently rebuilt indexes and switches
 `live/current` atomically. Concurrent writers refresh their base and retry.
 The workflow checks the receipt and verifies the public HTTPS response.
+
+## Release downloads
+
+Use the OS repository's existing SFTP credentials. A proxied AAAA for
+`download.uflinux.org` points to the same origin as `repo.uflinux.org`.
+After provisioning the origin, pipe the DNS token to
+`/etc/uflinux-repo/acme-issue download.uflinux.org` and run
+`sh install-downloads` in that directory. The weekly ACME job checks both
+certificates. Directory listings cache for one minute and versioned images
+cache for a year. Keep Cloudflare byte-range support enabled.
+
+The `uflinux-downloads` service accepts requests only from the OS inbox.
+It verifies the file size and SHA-256 in private storage, preserves a 5 GiB
+reserve, and links a complete file into `/srv/uflinux/downloads/vVERSION/`.
+Allow space for two copies during transfer. An existing image is immutable.
+Check `/var/log/uflinux-downloads.log` for receipts.
+
+The daily **Check image backups and retire older downloads** workflow verifies
+the published release dates, GitHub part digests, total size, checksums and links
+before requesting retirement. The origin also checks the live website catalog.
+Missing or incomplete backups keep their originals. Retired URLs redirect to
+the corresponding GitHub release. The workflow can also be run manually.
 
 ## Origin maintenance
 

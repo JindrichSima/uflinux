@@ -115,7 +115,6 @@ fi
 
 write_mkinitfs_conf
 
-# One kernel boots each device image, and the package set is what selects it.
 # Each image boots a single kernel. A compatible PC may acquire a second
 # kernel during setup, once its actual GPU is known.
 if [ "$boot" = pc ] && apk info | grep -Eq '^(linux-uflinux-nvidia|uflinux-nvidia)(-|$)'; then

@@ -1584,7 +1584,7 @@ class Builder:
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps(compression, indent=2) + "\n")
 
-    def device_bootstrap(self, device, kernel_repo):
+    def device_bootstrap(self, device, kernel_repo, kernel_key):
         """Prepare an installed rootfs for *device*: repos, keys and /project."""
         arch = self.args.arch
         root = self.root
@@ -1618,6 +1618,7 @@ class Builder:
         if not public.is_file():
             raise RuntimeError("Missing signed repository; run the sign stage first")
         self.put(TRUSTED_KEY, public.read_text())
+        self.put("etc/apk/keys/device-kernels.pub", kernel_key.read_text())
         if arch in LOCK["apps"]["arches"]:
             self.stage_apps_index()
         if nura:
@@ -1675,8 +1676,11 @@ class Builder:
         if kernel_repo.exists():
             shutil.rmtree(kernel_repo)
         kernel_targets = {device["kernel"].format(arch=arch)}
+        # stage_kernels verifies upstream APKs, then signs a local-only index.
+        # Its disposable key never signs packages or ships in the installed root.
+        kernel_key = self.signing_key(release=False)
         stage_kernels(self, arch, kernel_repo, kernel_targets)
-        root.device_bootstrap(device, kernel_repo)
+        root.device_bootstrap(device, kernel_repo, kernel_key)
         root.stage_memtest()
         with root.mounted():
             if name == "qcs6490":
@@ -1696,7 +1700,8 @@ class Builder:
             # not part of the image; the shipped system points at the published
             # release repository instead, as uflinux-release advertises.
             root.put("etc/apk/repositories", device_repositories(self.url, arch))
-            for scratch in ("image-apps.adb", "unified.adb", "etc/apk/keys/image-apps.pub"):
+            for scratch in ("image-apps.adb", "unified.adb", "etc/apk/keys/image-apps.pub",
+                            "etc/apk/keys/device-kernels.pub"):
                 (root.root / scratch).unlink(missing_ok=True)
             remove_tree(root.root / "image-apps")
             remove_tree(root.root / "index-trust")

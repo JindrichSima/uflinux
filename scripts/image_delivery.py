@@ -1,4 +1,5 @@
 """Whole-image SFTP delivery. A public URL is returned only after verification."""
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -37,9 +38,8 @@ def sftp_request(directory, request, image):
     raise TimeoutError('No image publication receipt')
 
 
-def deliver(tag, path, digest):
-    size = path.stat().st_size
-    data = dict(tag=tag, name=path.name, size=size, sha256=digest)
+@contextmanager
+def connection():
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         sp.run(['bash', 'repository/ipv6.sh'], check=True,
                env={k: v for k, v in os.environ.items() if k not in ('GH_TOKEN', 'DEPLOY_KEY')})
@@ -49,6 +49,13 @@ def deliver(tag, path, digest):
             target = directory / file
             target.touch(mode=0o600)
             target.write_text(os.environ[key].strip() + '\n')
+        yield directory
+
+
+def deliver(tag, path, digest):
+    size = path.stat().st_size
+    data = dict(tag=tag, name=path.name, size=size, sha256=digest)
+    with connection() as directory:
         for attempt in range(3):
             try:
                 status = sftp_request(directory, dict(data, operation='check'), None)

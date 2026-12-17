@@ -1,0 +1,25 @@
+name: Check image backups and retire older downloads
+on:
+  schedule:
+    - cron: '43 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: archive-images
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/archive-images.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_SFTP_HOST: ${{ vars.REPO_SFTP_HOST }}
+          REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
+          REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
+          REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}

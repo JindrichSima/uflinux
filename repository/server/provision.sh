@@ -76,3 +76,6 @@ touch /var/log/uflinux-repo.log
 chown repo-publish /var/log/uflinux-repo.log
 rc-update add uflinux-repo default
 rc-service uflinux-repo restart
+if [ -s "$conf/download.pem" ]; then
+    sh ./install-downloads
+fi

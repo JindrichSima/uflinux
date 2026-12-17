@@ -131,7 +131,6 @@ fn acquired() -> Result<Guard> {
         .map_err(|_| "A driver operation is already running".to_string())
 }
 
-/// Runs one NVIDIA verb. The caller already authorised it through polkit.
 fn pc_image() -> bool {
     cfg!(target_arch = "x86_64")
         && fs::read_to_string("/etc/uflinux/device")
@@ -605,6 +604,20 @@ fn modules_loaded(text: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pc_initramfs_requires_one_unambiguous_driver_tree() {
+        let root = std::env::temp_dir().join(format!("uflinux-driver-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        fs::create_dir(root.join("7.3.6-uflinux-pc")).unwrap();
+        assert!(driver_version(&root).is_err());
+        let driver = "7.3.6-uflinux-nvidia";
+        fs::create_dir(root.join(driver)).unwrap();
+        assert_eq!(driver_version(&root).unwrap(), driver);
+        fs::create_dir(root.join("7.3.7-uflinux-nvidia")).unwrap();
+        assert!(driver_version(&root).is_err());
+        fs::remove_dir_all(&root).unwrap();
+    }
 
     /// A trimmed slice of a real installed database: three stanzas, the last one
     /// without a trailing blank line, as apk writes it.

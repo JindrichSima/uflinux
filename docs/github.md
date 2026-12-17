@@ -29,7 +29,8 @@
 Pull requests, main pushes, and default manual runs build x86_64. Version tags
 and manual runs with **Build and test all architectures** use all four architectures.
 Device disk images are built for version tags and for full-matrix manual runs where
-**Build device images** is also enabled. An experimental board target may fail
+**Build device images** is also enabled. The separate `pc_images` option builds
+both PC disks with the x86_64 smoke set. An experimental board target may fail
 without failing the release. The images are uploaded to
 the release only after it has been published, so a device problem cannot leave a
 release half published. See [device images](device-images.md).
@@ -38,8 +39,8 @@ release builds by supplying a private key. Protect the default branch and releas
 tags according to the maintainer access you intend to grant.
 
 Compilation uses one independent job per package-origin published for the
-architecture, so ten per architecture plus an eleventh for `uflinux-nvidia` on
-x86_64. The full matrix has 41 jobs, up to eight concurrently, with separate
+architecture, with an additional `uflinux-nvidia` job on
+x86_64. The full matrix runs up to eight concurrently, with separate
 caches and development keys. Each job first tries to reuse the origin's published
 packages and compiles when the
 repository has nothing matching to offer, so an unchanged origin costs a download
@@ -73,9 +74,19 @@ is pinned to the verified image key, rather than trusted from the network alone.
 The APK server and GitHub Releases are
 separate services; this is not a cross-service atomic transaction.
 
-GitHub Releases contains ISOs, compressed device images and their checksums.
-Rebuild inputs remain available as workflow artifacts under the configured retention
-period; package inventories and test records remain in the image and VM artifacts.
+Each architecture signs its OS packages once. ISO and device jobs use the
+same verified application snapshot. Device jobs have no release signing key.
+Rebuild inputs are retained for seven days on tags and on manual runs with
+`retain_rebuild_inputs` enabled. Other runs discard temporary profiling inputs
+after the reproducibility checks.
+
+GitHub hosts accepted images and all checksums. Files at least 2 GiB and files
+GitHub permanently rejects use `https://download.uflinux.org/vVERSION/`.
+Temporary errors retry first. Authentication and naming errors fail the job.
+The publisher checks HTTPS range reads before adding the whole-image links
+to the release notes. The scheduled website refresh reads this metadata.
+GitHub backups are numbered parts. If an upload fails the whole image remains
+available. See [download server maintenance](github-setup.md#release-downloads).
 
 The kernel packages come from the [UFlinux kernel releases](https://github.com/UFlinux-project/kernel/releases).
 No release tag is pinned: a build uses the newest release at the moment it resolves
