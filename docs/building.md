@@ -237,12 +237,12 @@ Outputs:
 | `out/vm/ARCH/MODE` | Actual ISO/install/reboot console logs and result |
 | `out/inputs/ARCH` | Compressed package, source, and Cargo inputs for rebuilding |
 
-Release input archives retain build APK caches, Cargo registry sources/indexes,
-verified upstream source archives, and image APK caches. Compiler targets are
-cached in Actions rather than distributed. Parallel builds retain build APKs,
-Cargo inputs and sources separately under `out/inputs/ARCH/ORIGIN`; release asset
-names include that origin (for example `uflinux-0.1.0-x86_64-uflinux-settings-sources.tar.gz`).
-Restore each archive into that origin's cache namespace; image APK inputs remain
+Release runs and manual runs with `retain_rebuild_inputs` enabled keep the
+`inputs-ARCH` workflow artifacts for seven days. They include build APK caches,
+Cargo registry sources and indexes, verified upstream source archives, and
+image APK caches. Compiler targets remain in the Actions cache. Parallel jobs
+keep each package’s build inputs under `out/inputs/ARCH/ORIGIN`. Restore each
+archive into its origin's cache directory. Image APK inputs remain
 shared at architecture level. This keeps exact input sets from independent jobs
 without overwriting indexes or Cargo metadata. Sequential builds retain the
 original four-archive format. To reconstruct an older build, use

@@ -82,11 +82,13 @@ def process(request):
         blob.unlink(missing_ok=True)
         free = shutil.disk_usage(BASE).free
         atomic(STATUS / ('image-' + job), json.dumps(dict(result=result, free=free)))
-        print(job, result, free, flush=True)
+        print(job, 'inventory' if isinstance(result, list) else result, free, flush=True)
 
 
 def fetch(url):
-    with urllib.request.urlopen(url, timeout=30) as response:
+    request = urllib.request.Request(url, headers={
+        'User-Agent': 'UFlinux-Downloads/1.0 (+https://download.uflinux.org/)'})
+    with urllib.request.urlopen(request, timeout=30) as response:
         return json.loads(response.read(4 << 20))
 
 
