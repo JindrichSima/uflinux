@@ -56,6 +56,10 @@ with tempfile.TemporaryDirectory(dir='/test') as work:
     with tempfile.TemporaryDirectory(dir=activate.LIVE) as temp:
         assert activate.activate('uflinux', job, Path(temp)) == 'conflict'
     live = activate.LIVE / 'current'
+    for arch, entries in manifest['catalog'].items():
+        for name, item in entries.items():
+            digest = item['hashes']
+            assert (live / arch / digest[:40] / name).samefile(live / arch / digest / name)
     listing = base / 'repositories'
     listing.write_text(f'v3 {live}\n')
     for arch in feed.ARCHES:

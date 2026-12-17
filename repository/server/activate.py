@@ -98,9 +98,13 @@ def activate(project, job, staging):
         require({name for row in history for name in row['packages'][arch]} ==
                 {n for n, p in entries.items() if p['project'] == 'uflinux'}, 'OS history mismatch')
         for name, item in entries.items():
-            dest = staging / arch / item['hashes']
-            dest.mkdir(exist_ok=True)
-            os.link(staging / arch / name, dest / name)
+            # apk fix reconstructs URLs from the installed database, which
+            # retains only the first 20 bytes of an APKv3 identity.
+            digest = item['hashes']
+            for identity in {digest, digest[:40]}:
+                dest = staging / arch / identity
+                dest.mkdir(exist_ok=True)
+                os.link(staging / arch / name, dest / name)
     for key in KEYS.glob('*.pub'):
         shutil.copyfile(key, staging / key.name)
     shutil.copyfile(Path(__file__).with_name('index.html'), staging / 'index.html')
