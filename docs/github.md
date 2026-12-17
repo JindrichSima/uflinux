@@ -34,9 +34,13 @@ both PC disks with the x86_64 smoke set. An experimental board target may fail
 without failing the release. The images are uploaded to
 the release only after it has been published, so a device problem cannot leave a
 release half published. See [device images](device-images.md).
-Only push events for valid version tags can publish. Manual runs never become
-release builds by supplying a private key. Protect the default branch and release
-tags according to the maintainer access you intend to grant.
+Only a valid version tag can publish, reached either by pushing the tag or by
+running the workflow manually against it. A manual run on a branch never becomes
+a release build, whatever inputs or keys it is given. Protect the default branch
+and release tags according to the maintainer access you intend to grant. Some
+access tokens create no workflow run of their own when they push a tag; dispatch
+the workflow against the tag in that case, which is the same release with the
+same ref.
 
 Compilation uses one independent job per package-origin published for the
 architecture, with an additional `uflinux-nvidia` job on

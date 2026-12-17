@@ -15,8 +15,16 @@ lock = json.loads((root / "config/sources.lock.json").read_text())
 
 
 def is_release(event, ref):
-    """Only a pushed version tag produces a release; everything else is a check build."""
-    return event == "push" and ref.startswith("refs/tags/v")
+    """Only a version tag produces a release; everything else is a check build.
+
+    A tag reaches Actions as a push, or as a manual run dispatched against that
+    tag. A push made by some access tokens creates no run of its own, so a
+    dispatch on the tag is the other way to release, and it names the tag just as
+    explicitly. What stays impossible is publishing from a branch: a manual run
+    on `main` is a check build however it is parameterised, because the ref it
+    ran on is not a version.
+    """
+    return event in ("push", "workflow_dispatch") and ref.startswith("refs/tags/v")
 
 
 def configuration(event, ref, full=False, device_builds=False, pc_only=False):

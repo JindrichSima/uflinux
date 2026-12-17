@@ -14,13 +14,16 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual({(d["device"], d["arch"]) for d in result["devices"]["include"]},
                          {("pc-xfs", "x86_64"), ("pc-f2fs", "x86_64")})
 
-    def test_release_predicate_matches_only_pushed_version_tags(self):
+    def test_release_predicate_matches_version_tags_only(self):
         for event, ref, expected in (
             ('push', 'refs/tags/v0.1.0', True),
             ('push', 'refs/tags/v0.2.0_alpha1', True),
             ('push', 'refs/heads/main', False),
             ('pull_request', 'refs/tags/v0.1.0', False),
-            ('workflow_dispatch', 'refs/tags/v0.1.0', False),
+            # A manual run has to be dispatched against the tag to release; a
+            # manual run on a branch never does, whatever its inputs say.
+            ('workflow_dispatch', 'refs/tags/v0.1.0', True),
+            ('workflow_dispatch', 'refs/heads/main', False),
         ):
             self.assertEqual(ci.is_release(event, ref), expected)
             self.assertEqual(ci.configuration(event, ref)['release'],
@@ -58,7 +61,8 @@ class MatrixTests(unittest.TestCase):
         for event, ref, full, expected in (
             ('push', 'refs/tags/v0.1.0', False, {'x86_64', 'aarch64'}),
             ('push', 'refs/heads/main', False, set()),
-            ('workflow_dispatch', 'refs/tags/v0.1.0', True, set()),
+            ('workflow_dispatch', 'refs/tags/v0.1.0', True, {'x86_64', 'aarch64'}),
+            ('workflow_dispatch', 'refs/heads/main', True, set()),
         ):
             optimized = ci.configuration(event, ref, full)['packages']['include']
             self.assertEqual(
