@@ -4,6 +4,7 @@ import json
 from pila_control import output as hotplug_output, pointer_click, primary_size
 import os
 from pathlib import Path
+import signal
 import subprocess
 import time
 import sys
@@ -125,6 +126,25 @@ def search_running():
                          'NameHasOwner', GLib.Variant('(s)', ('org.uflinux.Search1',)),
                          None, Gio.DBusCallFlags.NO_AUTO_START, 2000, None).unpack()[0]
 
+def stop_search_provider():
+    """End the provider an earlier test in this session may have activated.
+
+    The search provider is a bus-activated daemon and it stays up after the last
+    search closes, so its absence says nothing about this test until it is taken
+    down. The desktop hotkey test opens Search before this one runs, and that
+    leaves the provider running.
+    """
+    if not search_running():
+        return
+    owner = bus.call_sync('org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus',
+                          'GetConnectionUnixProcessID',
+                          GLib.Variant('(s)', ('org.uflinux.Search1',)),
+                          None, Gio.DBusCallFlags.NONE, 2000, None).unpack()[0]
+    if not owner:
+        return
+    os.kill(owner, signal.SIGTERM)
+    wait(lambda: not search_running(), 'Search provider did not stop when asked to')
+
 def set_start_search(enabled):
     appearance = json.loads(subprocess.check_output(
         ['uflinux-settingsctl', 'status'], text=True, timeout=10))['appearance']
@@ -212,7 +232,9 @@ try:
         if json.loads(status)['ready']: break
         time.sleep(.05)
     else: raise AssertionError('Resident Start menu was not prepared')
-    assert not search_running(), 'Search service already started before any search'
+    # Take down a provider an earlier test activated. Whether the desktop starts
+    # it on its own is what the check after opening Start says.
+    stop_search_provider()
     open_menu(search_enabled=False)
     browse = wait(lambda: find('All Applications', 'button') or find('All Applications', 'push button'),
                   'All Applications was missing with search off')
