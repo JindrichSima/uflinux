@@ -38,7 +38,7 @@ It installs WARP from Cloudflare's signed Ubuntu repository only when the direct
 probe fails. SFTP always uses the IPv6 origin and checks its host key.
 
 Publish `.github/workflows/publish-apk.yml` and `repository/` from uflinux
-first. Before the first release, keep `APK_V3_ACTIVE` unset. Stage the signed
+first. Before the first release, leave `APK_V3_ACTIVE` unset on uflinux and kernel. Stage the signed
 apps and kernel artifacts as `/srv/uflinux/seed-v3/{apps,kernel}`. Run
 `PATH=/etc/uflinux-repo/bin:$PATH python3 /etc/uflinux-repo/stage.py`.
 Use the temporary nginx staging include and set `UFLINUX_BUILD_FEED` in
@@ -46,8 +46,14 @@ uflinux to `https://repo.uflinux.org/bootstrap/2026`. For migration, archive
 the previous snapshots offline and pin the current snapshot ID in the root-owned
 file `/etc/uflinux-repo/migration-base`. Only the OS release can initialize the
 new history. After verifying the release over HTTPS, remove the staging include,
-build variable and migration pin. Set `APK_V3_ACTIVE=true` on uflinux, apps
-and kernel to enable incremental publication.
+build variable and migration pin. Set `APK_V3_ACTIVE=true` on uflinux and
+kernel to enable incremental publication.
+
+The apps workflow needs no activation variable. After the OS initializes the
+feed, every signed collection from a release tag, scheduled build or manual
+run with Publish enabled goes directly to the pinned SFTP publisher. A failed
+build shard leaves its previous packages in place. Pull requests, branch
+smoke tests and manual validation runs do not sign or publish packages.
 
 With the three repositories
 checked out side by side, run `python3 uflinux/repository/pin.py` at the
