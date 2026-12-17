@@ -82,6 +82,19 @@ class ShardTests(FixtureMixin, unittest.TestCase):
             self.assertEqual(proof['baseline'], proof['rebuilt'])
             self.assertTrue((out / 'inputs/x86_64/uflinux-settings/cargo-sources.tar.gz').exists())
 
+    @patch.dict(os.environ, RETAIN_REBUILD_INPUTS='false')
+    def test_smoke_build_verifies_shards_without_rebuild_archives(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary)
+            self.fixture(out)
+            for inputs in out.glob('package-shards/x86_64/*/inputs'):
+                shutil.rmtree(inputs)
+            merge.collect(out, 'x86_64', '0.1.0')
+            self.assertFalse((out / 'inputs').exists())
+            proof = json.loads((out / 'metadata/x86_64/reproducibility.json').read_text())
+            self.assertTrue(proof['matched'])
+            self.assertEqual(len(proof['baseline']), sum(map(len, builder.PACKAGE_NAMES.values())))
+
     def test_invalid_inputs_never_replace_existing_signing_inputs(self):
         for mode in ('missing-shard', 'missing-apk', 'tampered-apk', 'mixed-commit', 'wrong-proof', 'missing-cache'):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
