@@ -104,6 +104,10 @@ def select_files(*names):
     Atspi.init()
     frame = find(Atspi.get_desktop(0), 'UFLinux Files Test', Atspi.Role.FRAME)
     assert frame
+    # Files hides known extensions for unambiguous labels by default.
+    # The portal must still return the exact full URIs checked below.
+    labels = {label: name for name in names for label in (name, Path(name).stem)}
+    assert len(labels) == 2 * len(names), 'Use distinct stems for the picker fixtures'
     remaining = set(names)
     queue = [(frame, [])]
     while queue and remaining:
@@ -113,7 +117,7 @@ def select_files(*names):
             if not child:
                 continue
             trail = ancestors + [(node, index)]
-            name = child.get_name()
+            name = labels.get(child.get_name())
             if name in remaining:
                 for parent, position in reversed(trail):
                     selection = Atspi.Accessible.get_selection_iface(parent)
