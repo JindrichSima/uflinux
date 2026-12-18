@@ -171,9 +171,14 @@ def provider_status():
     """What the search provider reports about itself, or None when it is not running."""
     if not search_running():
         return None
-    reply = bus.call_sync('org.uflinux.Search1', SEARCH_PATH, 'org.uflinux.Search1',
-                          'Status', GLib.Variant('(s)', ('{"method":"status"}',)),
-                          None, Gio.DBusCallFlags.NONE, 2000, None)
+    try:
+        reply = bus.call_sync('org.uflinux.Search1', SEARCH_PATH, 'org.uflinux.Search1',
+                              'Status', GLib.Variant('(s)', ('{"method":"status"}',)),
+                              None, Gio.DBusCallFlags.NONE, 30000, None)
+    except GLib.GError as error:
+        # A provider that cannot answer in time is a provider that is still working,
+        # which is the one answer this wait must not treat as a finished crawl.
+        return {'busy': True, 'note': str(error), 'roots': [], 'indexes': []}
     return json.loads(reply.unpack()[0])
 
 def provider_search(text):
@@ -183,12 +188,12 @@ def provider_search(text):
                               'SearchFiles',
                               GLib.Variant('(s)', (json.dumps(
                                   {'method': 'search-files', 'text': text}),)),
-                              None, Gio.DBusCallFlags.NONE, 2000, None)
+                              None, Gio.DBusCallFlags.NONE, 30000, None)
         return json.loads(reply.unpack()[0])
     except GLib.GError as error:
         return str(error)
 
-def wait_for_quiet_index(timeout=300):
+def wait_for_quiet_index(timeout=1800):
     """Wait out the crawl the provider is running, and return its report.
 
     A query during a crawl is answered from the index as it stood before the crawl,
@@ -196,6 +201,8 @@ def wait_for_quiet_index(timeout=300):
     patience with the entry alone can end this wait. The provider says whether it is
     crawling, which is how long it takes, rather than a guessed number of seconds.
     A provider that has exited reports no crawl, and the next query starts it again.
+    The budget is generous because the same crawl also runs on architectures the suite
+    reaches through an emulator, where indexing the same files takes many times longer.
     """
     deadline = time.monotonic() + timeout
     quiet = False
@@ -214,23 +221,25 @@ def wait_for_quiet_index(timeout=300):
 
 def reindex():
     """Ask the provider for another crawl, as the file watcher does for a new file."""
-    deadline = time.monotonic() + 60
+    deadline = time.monotonic() + 600
     while True:
         try:
             bus.call_sync('org.uflinux.Search1', SEARCH_PATH, 'org.uflinux.Search1',
                           'Reindex', GLib.Variant('(s)', ('{"method":"reindex"}',)),
-                          None, Gio.DBusCallFlags.NONE, 5000, None)
+                          None, Gio.DBusCallFlags.NONE, 30000, None)
             return
         except GLib.GError:
             # Refused while a crawl holds the writer, so ask again once it lets go.
             assert time.monotonic() < deadline, 'The search provider never took a re-index'
             time.sleep(1)
 
-def search_until(text, name, timeout=60):
+def search_until(text, name, timeout=300):
     """Type a query, and type it again, until the result appears or None.
 
     Typing the query again is what a user does while a search fills in, and it is how
-    a refreshed index reaches the entry.
+    a refreshed index reaches the entry. The budget covers an emulated architecture,
+    where reading the accessible tree, and answering the query behind it, both take
+    many times longer than on the architecture the suite was written against.
     """
     deadline = time.monotonic() + timeout
     while True:
