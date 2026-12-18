@@ -1,6 +1,10 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
+# The package manager of the distribution has to be the newest apk on the machine: an
+# image installs Alpine's apk first and then upgrades, and an apk taken from Alpine reads
+# this feed's index without the Zstandard decoder, which loses every UFLinux package from
+# the transaction. Alpine's own version therefore has to be matched here, revision first.
 pkgname=apk-tools
-pkgver=3.0.12
+pkgver=3.0.13
 pkgrel=100
 pkgdesc="Alpine Package Keeper with UFLinux Zstandard support"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -12,7 +16,11 @@ replaces="apk-tools3"
 makedepends="meson linux-headers openssl-dev openssl-libs-static zlib-dev zlib-static
  zstd-dev zstd-static clang23 llvm23 lld23 compiler-rt cmocka-dev lua5.5 lua5.5-lzlib"
 subpackages="libapk $pkgname-static:static"
-source="https://distfiles.alpinelinux.org/distfiles/v3.25/apk-tools-v$pkgver.tar.gz
+# The upstream tag archive, mirrored as a release asset of this repository. GitLab answers
+# the build runners with 418 for an archive download, and Alpine's own distfiles mirror
+# carries a version only once its build bot has fetched it, which lags a release by days.
+# The asset holds the unchanged archive: the checksum below is Alpine's own for this tag.
+source="https://github.com/UFlinux-project/uflinux/releases/download/apk-tools-$pkgver-r100/apk-tools-v$pkgver.tar.gz
  repo-hash-sha1.patch build.sh"
 builddir="$srcdir/apk-tools-v$pkgver"
 
@@ -45,7 +53,7 @@ static() {
 }
 
 sha512sums="
-76b385d2cc5a87bfb9f8774e963b707936a8866bc056f9e4df4c933c388bee63fef0cf4bdf67eeeb57dfe0328dfd11e547054e2e9866ff8f4b3c8b176a50454c  apk-tools-v3.0.12.tar.gz
+f8eaf545ab3a336273fc10cc69707f2957acbc6c2ee9d5f76e962dce7ec5c526c9c5e0990683b1261d564590a5279b3e251fb77ff2b5f7a8d0f996d1a12db754  apk-tools-v3.0.13.tar.gz
 6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd  repo-hash-sha1.patch
-21268530ab0ec5f9b2fb91969b30279590e5d581a667a86e7f6e21aeef2f83963749916199aecc356300c9337d1f0db13bbccb0c7e27b3f2f735ff97c9e905cb  build.sh
+1327f30fe056ffd131d715ca4f4e3a5e75bafb28adc3740946f0d23633478abb9c7fc8465508231e0b4735eb8724c3f2e740538234a15650e4e87534a8faa921  build.sh
 "
