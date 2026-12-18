@@ -396,15 +396,17 @@ extlinux)
 		for board in uflinux orangepi-r2s bananapi-f3; do
 			case "$board" in
 			uflinux) label="Orange Pi RV2"; dtb="$UFLINUX_DTB" ;;
-			orangepi-r2s) label="Orange Pi R2S"; dtb="ky/x1_orangepi-r2s.dtb" ;;
-			bananapi-f3) label="Banana Pi F3 (firmware DTB, unverified)"; dtb="" ;;
+			orangepi-r2s) label="Orange Pi R2S"; dtb="spacemit/k1-orangepi-r2s.dtb" ;;
+			bananapi-f3) label="Banana Pi F3 (unverified)"; dtb="spacemit/k1-bananapi-f3.dtb" ;;
 			esac
 			for mode in $boot_modes; do
 				mode_label=$(boot_label "$mode")
 				if [ "$board" = uflinux ]; then
 					# Use the SD partition directly to avoid probing the SPI flash for the root UUID.
+					# clk_ignore_unused because U-Boot leaves the K1 clocks enabled and the CCU has no
+					# boot-state knowledge, so a clock no driver has claimed yet would be gated.
 					args="console=ttyS0,115200n8 console=tty0 root=/dev/mmcblk0p2 rootwait rootfstype=$rootfs rootflags=ro"
-					args="$args mitigations=$(mitigations_policy) initcall_blacklist=ky_snd_sspa_init,ky_rproc_driver_init clk_ignore_unused plymouth.enable=0"
+					args="$args mitigations=$(mitigations_policy) clk_ignore_unused plymouth.enable=0"
 					case "$mode" in
 					standard) mode_label="Graphical setup" ;;
 					debug) args="$args loglevel=8 initcall_debug" ;;
@@ -412,6 +414,7 @@ extlinux)
 					esac
 				else
 					args=$(boot_arguments "$mode" "$cmdline$consoleargs $rootargs")
+					args="$args clk_ignore_unused"
 				fi
 				printf 'LABEL %s-%s\n' "$board" "$mode"
 				printf '\tMENU LABEL UFLinux %s (%s, %s)\n' "$version" "$label" "$mode_label"

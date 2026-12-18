@@ -436,7 +436,9 @@ def device_verify_image(image, device, arch, uuids, layout):
                 raise ValueError(f"{image}: the Raspberry Pi boot partition lacks {name}")
     elif device["boot"] == "extlinux":
         bootloader = "extlinux/extlinux.conf"
-        for dtb in (device["dtb"], "ky/x1_orangepi-r2s.dtb"):
+        # The K1 menu offers three boards, so the image is only bootable if the kernel
+        # package shipped a device tree for each of them.
+        for dtb in (device["dtb"], "spacemit/k1-orangepi-r2s.dtb", "spacemit/k1-bananapi-f3.dtb"):
             if not (stage / "dtbs" / dtb).is_file():
                 raise ValueError(f"{image}: missing extlinux device tree {dtb}")
     else:
