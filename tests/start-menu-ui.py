@@ -163,6 +163,83 @@ def search(text):
     field = wait(lambda: find('Search applications and files'), 'Search field is missing')
     assert field.queryEditableText().setTextContents(text)
     time.sleep(.3)
+
+# The provider's bus name carries its interface version and its object path does not.
+SEARCH_PATH = '/org/uflinux/Search'
+
+def provider_status():
+    """What the search provider reports about itself, or None when it is not running."""
+    if not search_running():
+        return None
+    reply = bus.call_sync('org.uflinux.Search1', SEARCH_PATH, 'org.uflinux.Search1',
+                          'Status', GLib.Variant('(s)', ('{"method":"status"}',)),
+                          None, Gio.DBusCallFlags.NONE, 2000, None)
+    return json.loads(reply.unpack()[0])
+
+def provider_search(text):
+    """What the provider itself answers for a query, for a failure message."""
+    try:
+        reply = bus.call_sync('org.uflinux.Search1', SEARCH_PATH, 'org.uflinux.Search1',
+                              'SearchFiles',
+                              GLib.Variant('(s)', (json.dumps(
+                                  {'method': 'search-files', 'text': text}),)),
+                              None, Gio.DBusCallFlags.NONE, 2000, None)
+        return json.loads(reply.unpack()[0])
+    except GLib.GError as error:
+        return str(error)
+
+def wait_for_quiet_index(timeout=300):
+    """Wait out the crawl the provider is running, and return its report.
+
+    A query during a crawl is answered from the index as it stood before the crawl,
+    which for the first crawl of a session is no index at all, so no amount of
+    patience with the entry alone can end this wait. The provider says whether it is
+    crawling, which is how long it takes, rather than a guessed number of seconds.
+    A provider that has exited reports no crawl, and the next query starts it again.
+    """
+    deadline = time.monotonic() + timeout
+    quiet = False
+    while time.monotonic() < deadline:
+        status = provider_status()
+        # A crawl the worker has not picked up yet is not in `busy`, so one quiet
+        # reading after handing over a crawl says nothing: the report has to be
+        # quiet twice, a poll apart, before the wait can end.
+        if status is None or not status['busy']:
+            if quiet: return status
+            quiet = True
+        else:
+            quiet = False
+        time.sleep(.5)
+    raise AssertionError('The search provider never finished its crawl')
+
+def reindex():
+    """Ask the provider for another crawl, as the file watcher does for a new file."""
+    deadline = time.monotonic() + 60
+    while True:
+        try:
+            bus.call_sync('org.uflinux.Search1', SEARCH_PATH, 'org.uflinux.Search1',
+                          'Reindex', GLib.Variant('(s)', ('{"method":"reindex"}',)),
+                          None, Gio.DBusCallFlags.NONE, 5000, None)
+            return
+        except GLib.GError:
+            # Refused while a crawl holds the writer, so ask again once it lets go.
+            assert time.monotonic() < deadline, 'The search provider never took a re-index'
+            time.sleep(1)
+
+def search_until(text, name, timeout=60):
+    """Type a query, and type it again, until the result appears or None.
+
+    Typing the query again is what a user does while a search fills in, and it is how
+    a refreshed index reaches the entry.
+    """
+    deadline = time.monotonic() + timeout
+    while True:
+        search('')
+        search(text)
+        hit = find(name)
+        if hit: return hit
+        if time.monotonic() >= deadline: return None
+        time.sleep(2)
 def close_menu():
     command('uflinux-desktop', '--start-menu')
     wait(lambda: not menu(), 'Super-style toggle failed to close Start')
@@ -303,8 +380,22 @@ try:
     set_start_search(True)
     wait(lambda: find('Search applications and files'), 'Enabling search did not update open Start')
     wait(lambda: column_width() == expected_width, 'Enabling search resized the Start menu column')
+    # The provider was activated by the taskbar search above and queued a crawl of the
+    # home directory then, so the query typed here can arrive while that crawl is still
+    # running, and a crawl that walked the home directory before this test created its
+    # file can have missed the file. Ask the provider, not the clock, when it is done,
+    # and ask for a second crawl before blaming the entry for a miss.
     search(search_file.stem)
-    wait(lambda: find(search_file.name), 'Start search did not show the indexed file', timeout=30)
+    status = wait_for_quiet_index()
+    hit = search_until(search_file.stem, search_file.name)
+    if not hit:
+        reindex()
+        status = wait_for_quiet_index()
+        hit = search_until(search_file.stem, search_file.name)
+    assert hit, ('Start search did not show the indexed file: %s' % json.dumps(
+        # The provider's own answer separates an index that never held the file from
+        # an entry that was not told to ask again.
+        {'status': status, 'provider': provider_search(search_file.stem)}, default=str))
     set_start_search(False)
     wait(lambda: not find('Search applications and files') and not find(search_file.name),
          'Disabling search left the entry or its results in Start')
