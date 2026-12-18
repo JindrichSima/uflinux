@@ -26,7 +26,7 @@ pub const fn install_msg(s: &str) -> &str {
 }
 
 pub const BACKEND: &str = "/usr/libexec/uflinux-installer-backend";
-pub const VERSION: u8 = 4;
+pub const VERSION: u8 = 5;
 pub const MIN_ROOT: u64 = 8 * 1024 * 1024 * 1024;
 pub const MIN_DISK: u64 = MIN_ROOT + 1024 * 1024 * 1024 + 32 * 1024 * 1024;
 pub const STEPS: [&str; 8] = [
@@ -39,23 +39,6 @@ pub const STEPS: [&str; 8] = [
     mark("Review your choices"),
     install_msg("Install"),
 ];
-
-#[derive(Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Filesystem {
-    #[default]
-    Xfs,
-    F2fs,
-}
-
-impl Filesystem {
-    pub fn name(self) -> &'static str {
-        match self {
-            Self::Xfs => "xfs",
-            Self::F2fs => "f2fs",
-        }
-    }
-}
 
 #[derive(Clone, Default, Deserialize, Serialize)]
 pub struct Device {
@@ -161,9 +144,6 @@ pub struct Storage {
     pub mode: String,
     pub disk: String,
     pub fingerprint: String,
-    pub root: String,
-    pub boot: String,
-    pub filesystem: Filesystem,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -204,14 +184,19 @@ pub const EFI_GUID: &str = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b";
 impl Discovery {
     pub fn layout(&self) -> Result<(Vec<String>, u8, u8), String> {
         let layout = match (self.arch.as_str(), self.mode.as_str()) {
-            ("x86_64" | "aarch64" | "riscv64", "uefi") => {
-                (vec!["size=1G,type=U".into(), "type=L".into()], 1, 2)
-            }
+            ("x86_64" | "aarch64" | "riscv64", "uefi") => (
+                vec![
+                    "size=1G,type=U".into(),
+                    "type=E6D6D379-F507-44C2-A23C-238F2A3DF928".into(),
+                ],
+                1,
+                2,
+            ),
             ("x86_64", "bios") => (
                 vec![
                     format!("size=1M,type={BIOS_GUID}"),
                     "size=1G,type=L".into(),
-                    "type=L".into(),
+                    "type=E6D6D379-F507-44C2-A23C-238F2A3DF928".into(),
                 ],
                 2,
                 3,
@@ -220,7 +205,7 @@ impl Discovery {
                 vec![
                     format!("size=8M,type={PREP_GUID}"),
                     "size=1G,type=L".into(),
-                    "type=L".into(),
+                    "type=E6D6D379-F507-44C2-A23C-238F2A3DF928".into(),
                 ],
                 2,
                 3,
@@ -238,28 +223,6 @@ impl Discovery {
         }
     }
 
-    pub fn partitions<'a>(&self, disk: &'a Disk, root: bool) -> Vec<&'a Device> {
-        disk.device
-            .children
-            .iter()
-            .filter(|part| {
-                if part.kind != "part" {
-                    return false;
-                }
-                if root {
-                    matches!(part.fstype.as_deref(), Some("xfs" | "f2fs")) && part.size >= MIN_ROOT
-                } else {
-                    part.fstype.as_deref() == Some(self.boot_fs())
-                        && (self.mode != "uefi"
-                            || part.parttype.as_ref().is_some_and(|t| {
-                                t.eq_ignore_ascii_case(EFI_GUID)
-                                    || matches!(t.as_str(), "0xef" | "ef")
-                            }))
-                }
-            })
-            .collect()
-    }
-
     pub fn validate_storage(&self, storage: &Storage) -> Result<&Disk, String> {
         self.layout()?;
         let disk = self
@@ -273,31 +236,15 @@ impl Discovery {
             return Err(reason.clone());
         }
         match storage.mode.as_str() {
-            "erase"
-                if disk.device.size >= MIN_DISK
-                    && storage.root.is_empty()
-                    && storage.boot.is_empty() => {}
+            "erase" if disk.device.size >= MIN_DISK => {}
             "erase" => {
                 return Err(install_msg(
                     "Select a drive with room for an 8 GiB root and the boot partitions",
                 )
                 .into());
             }
-            "prepared"
-                if storage.root != storage.boot
-                    && self.partitions(disk, true).iter().any(|p| {
-                        p.path == storage.root
-                            && p.fstype.as_deref() == Some(storage.filesystem.name())
-                    })
-                    && self
-                        .partitions(disk, false)
-                        .iter()
-                        .any(|p| p.path == storage.boot) => {}
             _ => {
-                return Err(install_msg(
-                    "Select separate compatible root and boot partitions on the selected disk",
-                )
-                .into());
+                return Err(install_msg("Unsupported storage mode").into());
             }
         }
         Ok(disk)
@@ -319,10 +266,6 @@ pub struct Wizard {
     pub sizes: Sizes,
     pub discovery: Discovery,
     pub disk: Option<(String, String)>,
-    pub prepared: bool,
-    pub filesystem: Filesystem,
-    pub root: String,
-    pub boot: String,
     pub account: Account,
     pub repeat: String,
     pub acknowledgement: bool,
@@ -348,10 +291,6 @@ impl Default for Wizard {
             sizes: Sizes::default(),
             discovery: Discovery::default(),
             disk: None,
-            prepared: false,
-            filesystem: Filesystem::Xfs,
-            root: String::new(),
-            boot: String::new(),
             account: Account {
                 hostname: "uflinux".into(),
                 ..Default::default()
@@ -376,8 +315,6 @@ impl Wizard {
                 .is_none_or(|disk| disk.unavailable.is_some())
         {
             self.disk = None;
-            self.root.clear();
-            self.boot.clear();
             self.edit(3);
             self.step = self.step.min(3);
         }
@@ -400,8 +337,6 @@ impl Wizard {
             return;
         }
         self.disk = Some((path, fingerprint));
-        self.root.clear();
-        self.boot.clear();
         self.edit(3);
     }
 
@@ -410,34 +345,10 @@ impl Wizard {
             .disk
             .clone()
             .ok_or(install_msg("Select an available drive"))?;
-        let filesystem = if self.prepared {
-            match self
-                .selected_disk()
-                .and_then(|d| d.device.children.iter().find(|p| p.path == self.root))
-                .and_then(|p| p.fstype.as_deref())
-            {
-                Some("xfs") => Filesystem::Xfs,
-                Some("f2fs") => Filesystem::F2fs,
-                _ => return Err(install_msg("Select a prepared root partition").into()),
-            }
-        } else {
-            self.filesystem
-        };
         let storage = Storage {
-            mode: if self.prepared { "prepared" } else { "erase" }.into(),
+            mode: "erase".into(),
             disk,
             fingerprint,
-            filesystem,
-            root: if self.prepared {
-                self.root.clone()
-            } else {
-                String::new()
-            },
-            boot: if self.prepared {
-                self.boot.clone()
-            } else {
-                String::new()
-            },
         };
         self.discovery.validate_storage(&storage)?;
         Ok(storage)
@@ -534,14 +445,11 @@ impl Wizard {
 
     // Approximation from the full live package database. Kernel, filesystem
     // metadata and optional software downloads can alter the result.
-    fn estimate(&self, storage: &Storage) -> Option<(f64, f64)> {
+    fn estimate(&self, _storage: &Storage) -> Option<(f64, f64)> {
         const MIB: u64 = 1 << 20;
         let disk = &self.selected_disk()?.device;
-        let capacity = if self.prepared {
-            disk.children.iter().find(|p| p.path == storage.root)?.size
-        } else {
-            disk.size.saturating_sub(MIN_DISK - MIN_ROOT)
-        };
+        let raw = disk.size.saturating_sub(MIN_DISK - MIN_ROOT);
+        let capacity = raw.saturating_sub((raw / 50).min(2048 * MIB) + 144 * MIB + raw / 256);
         let installed = std::fs::read_to_string("/lib/apk/db/installed")
             .ok()?
             .lines()
@@ -597,15 +505,11 @@ impl Wizard {
             ),
             (
                 install_tr("Installation method"),
-                install_tr(if self.prepared {
-                    "Use prepared partitions"
-                } else {
-                    "Erase disk and install UFlinux"
-                }),
+                install_tr("Erase disk and install UFlinux"),
             ),
             (
-                install_tr("Root filesystem"),
-                storage.filesystem.name().to_uppercase(),
+                install_tr("Storage"),
+                install_tr("System and home share available space on separate XFS thin volumes."),
             ),
             (
                 install_tr("Boot layout"),
@@ -616,12 +520,7 @@ impl Wizard {
                 ),
             ),
         ];
-        if self.prepared {
-            rows.push((
-                install_tr("Root and boot"),
-                format!("{} · {}", storage.root, storage.boot),
-            ));
-        } else {
+        {
             let boot = match self.discovery.mode.as_str() {
                 "uefi" => install_tr("EFI system partition (1 GiB)"),
                 "bios" => install_tr("BIOS boot partition (1 MiB) and boot filesystem (1 GiB)"),
@@ -631,7 +530,7 @@ impl Wizard {
                 install_tr("New partitions"),
                 format!(
                     "{boot} · {} ({})",
-                    storage.filesystem.name().to_uppercase(),
+                    "LVM thin pool",
                     install_tr("remaining space")
                 ),
             ));
@@ -852,7 +751,7 @@ mod tests {
                 kind: "disk".into(),
                 children: vec![
                     partition("/dev/nvme0n1p1", "vfat", 1 << 30, EFI_GUID),
-                    partition("/dev/nvme0n1p2", "f2fs", MIN_ROOT, ""),
+                    partition("/dev/nvme0n1p2", "LVM2_member", MIN_ROOT, ""),
                 ],
                 ..Default::default()
             },
@@ -997,39 +896,15 @@ mod tests {
     }
 
     #[test]
-    fn guided_defaults_to_xfs_and_can_select_f2fs() {
-        let mut wizard = wizard();
-        assert_eq!(wizard.storage().unwrap().filesystem.name(), "xfs");
-        wizard.filesystem = Filesystem::F2fs;
-        assert_eq!(wizard.storage().unwrap().filesystem.name(), "f2fs");
-        assert!(wizard.storage().unwrap().root.is_empty());
-    }
-
-    #[test]
-    fn prepared_infers_filesystem_and_requires_esp() {
-        let mut wizard = wizard();
-        wizard.prepared = true;
-        wizard.root = "/dev/nvme0n1p2".into();
-        wizard.boot = "/dev/nvme0n1p1".into();
-        assert_eq!(wizard.storage().unwrap().filesystem.name(), "f2fs");
-        wizard.discovery.disks[0].device.children[0].parttype = Some("wrong".into());
-        assert!(wizard.storage().is_err());
-        wizard.boot = wizard.root.clone();
-        assert!(wizard.storage().is_err());
-    }
-
-    #[test]
     fn changed_disk_clears_review_and_partition_selection() {
         let mut wizard = wizard();
         wizard.acknowledgement = true;
         wizard.step = 6;
         wizard.reached = 6;
-        wizard.root = "old".into();
         let mut changed = wizard.discovery.clone();
         changed.disks[0].fingerprint = "changed".into();
         wizard.update_disks(changed);
         assert!(wizard.disk.is_none());
-        assert!(wizard.root.is_empty());
         assert!(!wizard.acknowledgement);
         assert_eq!((wizard.step, wizard.reached), (3, 3));
     }

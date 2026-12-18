@@ -20,8 +20,7 @@
 
 # Swapfile used as zswap's backing device on larger systems, its size, and the
 # zswap pool limits. The default size is half of RAM clamped to
-# 2048 MiB..8192 MiB. The file is created once, on first boot, with fallocate
-# (or a full write on F2FS, which refuses a swapfile containing a hole).
+# 2048 MiB..8192 MiB. The file is created once, on first boot, with a full write on thin LVM.
 # auto skips MMC, USB and removable root devices. Set yes to opt in on flash,
 # or no for zram alone. The RAM threshold and free-space reserve still apply.
 #DISK_SWAP=auto

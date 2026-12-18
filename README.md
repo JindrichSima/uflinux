@@ -6,7 +6,7 @@ plain GTK4. The initial source baseline is Alpine **3.25.0**.
 The repository builds Alpine packages and ISO images for `x86_64`, `aarch64`,
 `ppc64le`, and `riscv64`.
 On release tags it also builds installed disk images for six targets. They cover
-x86_64 PCs with XFS or F2FS, Dragon Q6A-class boards, Raspberry Pi 3–5,
+x86_64 PCs with XFS on thin LVM, Dragon Q6A-class boards, Raspberry Pi 3–5,
 SpacemiT K1 boards, and virtual machines.
 The [startup animation](docs/bootsplash.md) uses the simplified leaf logo from [uflinux.org](https://uflinux.org/).
 
@@ -86,9 +86,8 @@ Choose **OEM installation** on the ISO to prepare a computer for someone else
 with the same first-boot experience. Ordinary installations create the account
 during installation.
 
-The graphical and text wizards can **erase and repartition a whole disk** or use
-prepared partitions. The mounted-target CLI requires existing filesystems.
-Use XFS or F2FS for root and a separate FAT32 boot partition for UEFI or
+The graphical and text installers erase the selected disk. The CLI accepts prepared volumes.
+Use XFS on thin LVM for root and home, with a separate FAT32 boot partition for UEFI or
 x86 BIOS. Native POWER uses ext4 for boot. See the [installation guide](docs/installing.md)
 for additional boot partitions. Board images overwrite the whole target device.
 

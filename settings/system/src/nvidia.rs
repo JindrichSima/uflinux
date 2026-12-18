@@ -137,7 +137,7 @@ fn acquired() -> Result<Guard> {
 fn pc_image() -> bool {
     cfg!(target_arch = "x86_64")
         && fs::read_to_string("/etc/uflinux/device")
-            .is_ok_and(|s| matches!(s.trim(), "pc-xfs" | "pc-f2fs"))
+            .is_ok_and(|s| matches!(s.trim(), "pc-xfs"))
 }
 
 /// Only the root first-boot worker invokes this fixed operation. Interactive

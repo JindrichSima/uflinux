@@ -204,52 +204,7 @@ impl App {
                 rows
             }
             3 => {
-                let mut fields = vec![
-                    Field::Drives,
-                    choices(
-                        install_msg("Installation method"),
-                        &[
-                            ("erase", "Erase disk and install UFlinux"),
-                            ("prepared", "Use prepared partitions"),
-                        ],
-                        if w.prepared { "prepared" } else { "erase" },
-                    ),
-                ];
-                if w.prepared {
-                    for (root, title, value) in [
-                        (true, install_msg("Root partition"), &w.root),
-                        (false, install_msg("Boot partition"), &w.boot),
-                    ] {
-                        let partitions = w
-                            .selected_disk()
-                            .map(|d| w.discovery.partitions(d, root))
-                            .unwrap_or_default();
-                        fields.push(Field::Choice(
-                            self.tr(title),
-                            partitions
-                                .into_iter()
-                                .map(|p| {
-                                    (
-                                        p.path.clone(),
-                                        format!(
-                                            "{} · {} · {} GiB",
-                                            p.path,
-                                            p.fstype.as_deref().unwrap_or(""),
-                                            gib(p.size, w.preferences().formats())
-                                        ),
-                                    )
-                                })
-                                .collect(),
-                            value.clone(),
-                        ));
-                    }
-                } else {
-                    fields.push(choices(
-                        install_msg("Root filesystem"),
-                        &[("xfs", "XFS"), ("f2fs", "F2FS")],
-                        w.filesystem.name(),
-                    ));
-                }
+                let mut fields = vec![Field::Drives];
                 fields.push(Field::Action(self.tr(if self.loading {
                     install_msg("Looking for disks…")
                 } else {
@@ -482,16 +437,6 @@ impl App {
                 w.timezone = value.into();
                 self.time.clear();
                 self.refresh_time();
-            }
-            (3, 1) => w.prepared = value == "prepared",
-            (3, 2) if w.prepared => w.root = value.into(),
-            (3, 3) if w.prepared => w.boot = value.into(),
-            (3, 2) => {
-                w.filesystem = if value == "f2fs" {
-                    Filesystem::F2fs
-                } else {
-                    Filesystem::Xfs
-                }
             }
             (6, 1) => {
                 w.acknowledgement = value == "yes";
@@ -1054,7 +999,7 @@ impl App {
             return;
         }
         if self.wizard.step == 3 && self.wizard.mode != Mode::FirstBoot {
-            let controls = if self.wizard.prepared { 7 } else { 5 };
+            let controls = 3;
             let controls = controls.min(form.height / 2);
             let section =
                 Layout::vertical([Constraint::Min(1), Constraint::Length(controls)]).split(form);
@@ -1079,8 +1024,11 @@ impl App {
         }
         if self.wizard.step == 6 {
             if self.wizard.mode == Mode::Standard {
-                lines.extend(wrap_words(&self.tr(NETWORK_TRANSFER), form.width, "")
-                    .into_iter().map(Line::from));
+                lines.extend(
+                    wrap_words(&self.tr(NETWORK_TRANSFER), form.width, "")
+                        .into_iter()
+                        .map(Line::from),
+                );
             }
             lines.push(Line::from(if self.wizard.mode == Mode::FirstBoot {
                 self.tr(mark("Review your choices")).into()
@@ -1103,13 +1051,9 @@ impl App {
             }
             if self.wizard.mode != Mode::FirstBoot {
                 lines.push(
-                    self.tr(if self.wizard.prepared {
-                        install_msg("Boot files and bootloader sectors may be replaced.")
-                    } else {
-                        install_msg("All data on the selected disk will be erased.")
-                    })
-                    .fg(Color::Yellow)
-                    .into(),
+                    self.tr(install_msg("All data on the selected disk will be erased."))
+                        .fg(Color::Yellow)
+                        .into(),
                 );
             }
         }

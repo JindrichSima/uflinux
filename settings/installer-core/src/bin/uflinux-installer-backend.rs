@@ -168,55 +168,6 @@ fn validate_request(request: &Request) -> Result<()> {
     Ok(())
 }
 
-fn prepared_preflight(state: &Discovery, disk: &Device, boot: &str) -> Result<()> {
-    if state.mode != "native"
-        && text("blkid", &["--probe", "-s", "VERSION", "-o", "value", boot])? != "FAT32"
-    {
-        return Err(mark("The boot partition must be FAT32").into());
-    }
-    if state.mode == "native"
-        && !disk.children.iter().any(|p| {
-            p.parttype.as_ref().is_some_and(|t| {
-                t.eq_ignore_ascii_case(PREP_GUID) || matches!(t.as_str(), "41" | "0x41")
-            })
-        })
-    {
-        return Err(mark("PowerPC requires a PReP boot partition").into());
-    }
-    if state.mode == "bios" {
-        let data: serde_json::Value =
-            serde_json::from_str(&text("sfdisk", &["--json", &disk.path])?)?;
-        let table = &data["partitiontable"];
-        let parts = table["partitions"]
-            .as_array()
-            .ok_or(mark("Cannot inspect BIOS partitions"))?;
-        let sector = table["sectorsize"].as_u64().unwrap_or(512);
-        let good = match table["label"].as_str() {
-            Some("gpt") => {
-                let mut bios = parts.iter().filter(|p| {
-                    p["type"]
-                        .as_str()
-                        .is_some_and(|t| t.eq_ignore_ascii_case(BIOS_GUID))
-                });
-                bios.next().is_some_and(|p| {
-                    p["size"].as_u64().unwrap_or(0).saturating_mul(sector) >= 1_048_576
-                }) && bios.next().is_none()
-            }
-            Some("dos") => {
-                !parts.is_empty()
-                    && parts.iter().all(|p| {
-                        p["start"].as_u64().unwrap_or(0).saturating_mul(sector) >= 1_048_576
-                    })
-            }
-            _ => false,
-        };
-        if !good {
-            return Err(mark("The drive has no compatible BIOS boot layout").into());
-        }
-    }
-    Ok(())
-}
-
 fn partition_identity(disk: &Device, part: &Device) -> bool {
     path_matches(part)
         && sys_device(&part)
@@ -273,8 +224,6 @@ fn format_partition(disk: &Device, path: &str, fs: &str) -> Result<()> {
         return Err(mark("The target partition changed").into());
     }
     let (tool, options) = match fs {
-        "xfs" => ("mkfs.xfs", &["-f", "-K"][..]),
-        "f2fs" => ("mkfs.f2fs", &["-f", "-t", "0"][..]),
         "ext4" => ("mkfs.ext4", &["-F", "-E", "nodiscard"][..]),
         "vfat" => ("mkfs.vfat", &["-F", "32"][..]),
         _ => return Err(mark("Unsupported filesystem").into()),
@@ -283,7 +232,7 @@ fn format_partition(disk: &Device, path: &str, fs: &str) -> Result<()> {
     run(tool, &args, None, "", None)
 }
 
-fn erase(state: &Discovery, disk: &Device, fs: Filesystem) -> Result<(String, String)> {
+fn erase(state: &Discovery, disk: &Device) -> Result<(String, String)> {
     let (layout, boot_no, root_no) = state.layout()?;
     let separator = if disk.path.ends_with(|ch: char| ch.is_ascii_digit()) {
         "p"
@@ -322,19 +271,7 @@ fn erase(state: &Discovery, disk: &Device, fs: Filesystem) -> Result<(String, St
         None,
     )?;
     wait_partitions(disk, [&boot, &root])?;
-    if disk.rota {
-        format_partition(disk, &root, fs.name())?;
-        format_partition(disk, &boot, state.boot_fs())?;
-    } else {
-        thread::scope(|scope| {
-            let worker = scope.spawn(|| format_partition(disk, &boot, state.boot_fs()));
-            let root_result = format_partition(disk, &root, fs.name());
-            let boot_result = worker
-                .join()
-                .map_err(|_| "Boot formatter stopped unexpectedly")?;
-            root_result.and(boot_result)
-        })?;
-    }
+    format_partition(disk, &boot, state.boot_fs())?;
     Ok((boot, root))
 }
 
@@ -366,13 +303,19 @@ fn execute(request: Request) -> Result<()> {
         .lines()
         .map(str::trim)
         .filter_map(|line| line.strip_prefix("v3 "))
-        .filter(|line| line.starts_with('/') && Path::new(line).join(".boot_repository").is_file()
-            && Path::new(line).join(&state.arch).join("Packages.adb").is_file())
+        .filter(|line| {
+            line.starts_with('/')
+                && Path::new(line).join(".boot_repository").is_file()
+                && Path::new(line)
+                    .join(&state.arch)
+                    .join("Packages.adb")
+                    .is_file()
+        })
         .collect();
     if media.is_empty() {
         return Err(mark("Signed installation media repository is unavailable").into());
     }
-    if matches!(state.arch.as_str(), "x86_64" | "aarch64")
+    if matches!(state.arch.as_str(), "x86_64" | "aarch64" | "riscv64")
         && !media.iter().any(|directory| {
             Path::new(directory)
                 .join("kernels")
@@ -387,13 +330,10 @@ fn execute(request: Request) -> Result<()> {
         return Err(mark("UEFI variables are unavailable").into());
     }
     event("phase", mark("Preparing storage"));
-    let (boot, root) = if request.storage.mode == "erase" {
-        erase(&state, disk, request.storage.filesystem)?
-    } else {
-        prepared_preflight(&state, disk, &request.storage.boot)?;
-        (request.storage.boot.clone(), request.storage.root.clone())
-    };
-    wait_partitions(disk, [&boot, &root])?;
+    const STORAGE: &str = "/usr/libexec/uflinux-storage";
+    text(STORAGE, &["check", &disk.path])?;
+    let (boot, pv) = erase(&state, disk)?;
+    wait_partitions(disk, [&boot, &pv])?;
     // Give the backend and its tools a private mount view.
     if unsafe { libc::unshare(libc::CLONE_NEWNS) } != 0 {
         return Err(io::Error::last_os_error().into());
@@ -414,13 +354,26 @@ fn execute(request: Request) -> Result<()> {
         .prefix("uflinux-target-")
         .tempdir_in("/run")?
         .keep();
+    check_disk(disk)?;
+    let vg = text(STORAGE, &["create", &pv])?;
+    struct Active(String);
+    impl Drop for Active {
+        fn drop(&mut self) {
+            let _ = text("vgchange", &["-an", &self.0]);
+        }
+    }
+    let _active = Active(vg.clone());
+    let root = format!("/dev/{vg}/root");
+    let home = format!("/dev/{vg}/home");
     let target = temp.as_path();
+    let home_dir = target.join("home");
+    let home_str = home_dir.to_str().ok_or("Invalid home path")?;
     let target_str = target.to_str().ok_or(mark("Invalid target path"))?;
     let boot_dir = target.join("boot");
     let boot_str = boot_dir.to_str().ok_or(mark("Invalid boot path"))?;
     if let Err(error) = run(
         "mount",
-        &["-t", request.storage.filesystem.name(), &root, target_str],
+        &["-t", "xfs", "-o", "discard", &root, target_str],
         None,
         "",
         None,
@@ -428,6 +381,7 @@ fn execute(request: Request) -> Result<()> {
         let _ = fs::remove_dir(target);
         return Err(error);
     }
+    let mut mounted_home = false;
     let mut mounted_boot = false;
     let result = (|| -> Result<()> {
         for entry in fs::read_dir(target)? {
@@ -445,6 +399,15 @@ fn execute(request: Request) -> Result<()> {
             Err(e) if e.kind() == io::ErrorKind::NotFound => fs::create_dir(&boot_dir)?,
             Err(e) => return Err(e.into()),
         }
+        fs::create_dir(&home_dir)?;
+        run(
+            "mount",
+            &["-t", "xfs", "-o", "discard", &home, home_str],
+            None,
+            "",
+            None,
+        )?;
+        mounted_home = true;
         run(
             "mount",
             &["-t", state.boot_fs(), &boot, boot_str],
@@ -456,7 +419,7 @@ fn execute(request: Request) -> Result<()> {
         event("phase", mark("Installing system packages and bootloader"));
         let payload = serde_json::to_vec(&json!({
             "oem": request.oem, "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
-            "boot_mode": state.mode, "filesystem": request.storage.filesystem, "account": request.account,
+            "boot_mode": state.mode, "account": request.account,
             "locale": request.locale, "region":request.region, "keyboard_variant":request.keyboard_variant, "keyboard": request.keyboard, "timezone": request.timezone,
             "suites":request.suites, "nvidia":request.nvidia,
         }))?;
@@ -468,6 +431,7 @@ fn execute(request: Request) -> Result<()> {
             Some(Language::from_code(&request.locale)),
         )?;
         event("phase", mark("Finishing installation"));
+        sync_mount(&home_dir)?;
         sync_mount(&boot_dir)?;
         sync_mount(target)?;
         Ok(())
@@ -477,11 +441,17 @@ fn execute(request: Request) -> Result<()> {
     } else {
         Ok(())
     };
+    let home_cleanup = if mounted_home {
+        run("umount", &[home_str], None, "", None)
+    } else {
+        Ok(())
+    };
     let root_cleanup = run("umount", &[target_str], None, "", None);
-    if boot_cleanup.is_err() || root_cleanup.is_err() {
+    if boot_cleanup.is_err() || home_cleanup.is_err() || root_cleanup.is_err() {
         event("log", "Could not unmount an installation filesystem");
     }
     let cleanup = boot_cleanup
+        .and(home_cleanup)
         .and(root_cleanup)
         .and_then(|_| Ok(fs::remove_dir(target)?));
     result.and(cleanup)?;

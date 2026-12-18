@@ -35,7 +35,7 @@ ESP_START = 2048
 ESP_SECTORS = 1048576
 SECTOR = 512
 GPT_ESP_TYPE = "C12A7328-F81F-11D2-BA4B-00A0C93EC9B0"
-GPT_LINUX_TYPE = "0FC63DAF-8483-477B-8E3F-43138715FD6D"
+GPT_LVM_TYPE = "E6D6D379-F507-44C2-A23C-238F2A3DF928"
 # The device rootfs is assembled from a throwaway chroot whose transient mounts
 # and build inputs must not become part of the installed filesystem.
 DEVICE_ROOT_EXCLUDES = ("proc", "sys", "dev", "run", "cache", "repo", "nura", "project",
@@ -80,7 +80,7 @@ def device_uuids(seed):
 
 
 def device_partitions(size_mib, bios=False):
-    """ESP and root partition geometry in 512 byte sectors."""
+    """ESP and LVM partition geometry in 512 byte sectors."""
     total = size_mib * (1024 * 1024 // SECTOR)
     if size_mib * 1024 * 1024 % SECTOR or total < ESP_SECTORS + 4096:
         raise ValueError(f"invalid image size {size_mib} MiB")
@@ -91,7 +91,7 @@ def device_partitions(size_mib, bios=False):
 
 
 def device_partition_script(layout, uuids, bios=False):
-    """Serialize the ESP, optional BIOS boot partition, and final root partition."""
+    """Serialize the ESP, optional BIOS boot partition, and final LVM partition."""
     bios_entry = (f"start={layout['bios_start']}, size=2048, type={GPT_BIOS_TYPE}, name=BIOS\n"
                   if bios else "")
     return (
@@ -100,8 +100,8 @@ def device_partition_script(layout, uuids, bios=False):
         f"start={layout['esp_start']}, size={layout['esp_size']}, type={GPT_ESP_TYPE}, "
         f"uuid={uuids['esp']}, name=ESP\n"
         + bios_entry +
-        f"start={layout['root_start']}, size={layout['root_size']}, type={GPT_LINUX_TYPE}, "
-        f"uuid={uuids['root']}, name=ROOT\n"
+        f"start={layout['root_start']}, size={layout['root_size']}, type={GPT_LVM_TYPE}, "
+        f"uuid={uuids['root']}, name=LVM\n"
     )
 
 
@@ -174,7 +174,7 @@ def device_packages(device, arch):
     # Alpine ships xfs_growfs in xfsprogs-extra rather than in the xfsprogs that
     # carries mkfs.xfs. Without it the service reports the growth as failed and
     # the machine keeps the few gigabytes of the image it was written to.
-    if device.get("rootfs", "ext4") == "xfs":
+    if device["rootfs"] == "xfs":
         packages.append("xfsprogs-extra")
     packages += browser_packages(arch)
     # The rootfs starts from Alpine's minirootfs, which already carries Alpine's
@@ -187,11 +187,6 @@ def device_packages(device, arch):
     packages += ["alpine-base", "musl=" + musl, "musl-utils=" + musl, "apk-tools", "zstd", "util-linux",
                  "dosfstools", "mtools", "e2fsprogs", "e2fsprogs-extra", "cloud-utils-growpart"]
     packages += firmware_packages()
-    # f2fs-tools provides resize.f2fs, which the initramfs runs offline to
-    # expand an F2FS root before mounting it (see the uflinux-f2fs-resize
-    # feature), and keeps fsck.f2fs available for diagnosis.
-    if device.get("rootfs", "ext4") == "f2fs":
-        packages.append("f2fs-tools")
     if arch in ("x86_64", "aarch64") and "efibootmgr" not in packages:
         packages.append("efibootmgr")
     # Physical PCs install the matching driver and kernel on demand at setup.
@@ -205,7 +200,7 @@ def device_environment(name, device, arch, version, root_partuuid, esp):
            "UFLINUX_BOOT": device["boot"], "UFLINUX_SERIAL": device["serial"],
            "UFLINUX_INITRAMFS_COMPRESSION": device.get("initramfs_compression", "zstd"),
            "UFLINUX_CMDLINE": device["cmdline"], "UFLINUX_VERSION": version,
-           "UFLINUX_ROOTFS": device.get("rootfs", "ext4"),
+           "UFLINUX_ROOTFS": device["rootfs"],
            "UFLINUX_ROOT_PARTUUID": root_partuuid, "UFLINUX_ESP": esp,
            "UFLINUX_PACKAGES": " ".join(device_packages(device, arch))}
     if name == "vm" and arch == "aarch64":
@@ -234,10 +229,6 @@ def device_environment(name, device, arch, version, root_partuuid, esp):
         env["UFLINUX_DTB_MENU"] = " ".join(device.get("dtb_menu", []))
     elif device.get("dtb"):
         env["UFLINUX_DEVICETREE"] = device["dtb"]
-    # F2FS compression has to be requested by the kernel at mount time, so the
-    # algorithm reaches the rootfs profile, which puts it in the kernel cmdline.
-    if device.get("f2fs_compress"):
-        env["UFLINUX_F2FS_COMPRESS"] = device["f2fs_compress"]
     return env
 
 
@@ -290,95 +281,43 @@ def device_layout(image):
     if len(partitions) not in {2, 3}:
         raise ValueError(f"{image} must have an ESP and a root partition")
     esp, root = partitions[0], partitions[-1]
-    if esp.get("type", "").upper() != GPT_ESP_TYPE or root.get("type", "").upper() != GPT_LINUX_TYPE:
+    if esp.get("type", "").upper() != GPT_ESP_TYPE or root.get("type", "").upper() != GPT_LVM_TYPE:
         raise ValueError(f"{image} has the wrong partition types")
     return {"disk": table.get("id", "").upper(), "esp": esp, "root": root, "bios": partitions[1] if len(partitions) == 3 else None}
 
 
-# Filesystem superblock signatures, as (offset, magic, description) triples
-# measured from the start of the root partition.
-ROOTFS_SIGNATURES = {
-    "ext4": (1080, b"\x53\xef", "the ext4 superblock signature"),
-    "f2fs": (1024, b"\x10\x20\xf5\xf2", "the F2FS superblock magic"),
-    "xfs": (0, b"XFSB", "the XFS superblock magic"),
-}
-
-# F2FS incompat feature bitmap inside the superblock, and the two bits the
-# kernel needs before it accepts compress_algorithm= on the mount line.
-F2FS_FEATURES_OFFSET = 0xc84
-F2FS_FEATURE_EXTRA_ATTR = 1 << 3
-F2FS_FEATURE_COMPRESSION = 1 << 13
-
-
-def device_verify_rootfs(image, root_start, rootfs):
-    """Raise unless the root partition holds a *rootfs* superblock."""
-    signature = ROOTFS_SIGNATURES[rootfs]
-    with image.open("rb") as handle:
-        handle.seek(root_start * SECTOR + signature[0])
-        magic = handle.read(len(signature[1]))
-    if magic != signature[1]:
-        raise ValueError(f"{image}: the root partition is not {rootfs}: missing "
-                         + signature[2])
-
-
-def device_verify_f2fs_compression(image, root_start):
-    """Raise unless the F2FS volume advertises the compression feature.
-
-    dump.f2fs prints nothing about features, so the superblock is read directly.
-    """
-    with image.open("rb") as handle:
-        handle.seek(root_start * SECTOR + F2FS_FEATURES_OFFSET)
-        features = int.from_bytes(handle.read(4), "little")
-    wanted = F2FS_FEATURE_EXTRA_ATTR | F2FS_FEATURE_COMPRESSION
-    if features & wanted != wanted:
-        raise ValueError(f"{image}: the F2FS root has no compression features "
-                         f"(found {features:#x}, expected {wanted:#x} to be set)")
-
-
-def device_write_rootfs(rootfs, disk, snapshot, staging, layout, uuids, epoch,
-                        f2fs_compress=None):
-    """Format an f2fs or XFS root volume, fill it from *staging* and dd it onto *disk*.
-
-    Unlike ext4, neither mkfs can write the tree into the disk image at a
-    partition offset, so the volume is built as a standalone file first. The
-    file is exactly one partition long and the ESP offset is MiB-aligned, so a
-    single aligned dd places it at its final sector.
-    """
-    volume = snapshot / ("root." + rootfs)
-    run(["truncate", "-s", str(layout["root_size"] * SECTOR), volume])
-    if rootfs == "f2fs":
-        mkfs = ["mkfs.f2fs", "-q", "-f", "-l", "UFLINUX_ROOT", "-U", uuids["root"].lower(),
-                "-R", "0:0", "-t", "0", "-T", epoch]
-        if f2fs_compress:
-            # Alpine's sload.f2fs is built without compression support, so the
-            # seeded tree is written uncompressed and the kernel compresses what
-            # it writes from then on. Enabling the on-disk feature here is what
-            # lets the mount option in the kernel cmdline take effect; the
-            # kernel refuses it on a volume formatted without these bits.
-            mkfs += ["-O", "compression,extra_attr"]
-        mkfs += [str(volume), str(layout["root_size"])]
-        run(mkfs)
-        # sload prints one line per directory; the log only needs its failures.
-        run(["sload.f2fs", "-f", staging, "-t", "/", "-T", epoch, "-P", str(volume)],
-            stdout=subprocess.DEVNULL)
-    elif rootfs == "xfs":
-        # -p populates the root inode straight from the staging tree, keeping
-        # content, modes, ownership, timestamps and xattrs for every file type.
-        run(["mkfs.xfs", "-q", "-f", "-m", "uuid=" + uuids["root"].lower(),
-             "-L", "UFLINUX_ROOT", "-p", str(staging), str(volume)])
-    else:
-        raise ValueError(f"unsupported root filesystem {rootfs}")
-    run(["dd", f"if={volume}", f"of={disk}", "bs=1M",
-         f"seek={layout['root_start'] * SECTOR // (1024 * 1024)}",
-         "conv=notrunc", "status=none"])
-    volume.unlink()
+def device_write_rootfs(disk, staging, uuids, bios):
+    """Populate both filesystems inside the image, never the host VG."""
+    tool = PROJECT / "aports/uflinux/uflinux-storage"
+    run([sys.executable, tool, "check"])
+    with contextlib.ExitStack() as cleanup:
+        loop = run(["losetup", "--find", "--show", "--partscan", disk],
+                   stdout=subprocess.PIPE, text=True).stdout.strip()
+        cleanup.callback(run, ["losetup", "--detach", loop])
+        pv = loop + ("p3" if bios else "p2")
+        vg = run([sys.executable, tool, "create", pv, uuids["root"].lower()],
+                 stdout=subprocess.PIPE, text=True).stdout.strip()
+        cleanup.callback(run, ["vgchange", "--devices", pv, "-an", vg])
+        target = disk.parent / "mounted"
+        target.mkdir()
+        for name, path in (("root", target), ("home", target / "home")):
+            path.mkdir(exist_ok=True)
+            run(["mount", f"/dev/{vg}/{name}", path])
+            cleanup.callback(run, ["umount", path])
+        run(["cp", "-a", str(staging) + "/.", target])
+        run([sys.executable, tool, "validate", target, target / "home"])
+        with (target / "etc/fstab").open("w") as fstab:
+            for name, mount in (("root", "/"), ("home", "/home")):
+                fsid = run(["blkid", "-s", "UUID", "-o", "value", f"/dev/{vg}/{name}"],
+                           stdout=subprocess.PIPE, text=True).stdout.strip()
+                fstab.write(f"UUID={fsid} {mount} xfs defaults,discard 0 0\n")
 
 
 def device_verify_image(image, device, arch, uuids, layout):
     """Check the assembled disk, including the board's initramfs compression."""
-    rootfs = device.get("rootfs", "ext4")
-    if rootfs not in ROOTFS_SIGNATURES:
-        raise ValueError(f"{image}: unknown root filesystem {rootfs}")
+    rootfs = device.get("rootfs", "xfs")
+    if rootfs != "xfs":
+        raise ValueError("Expected XFS")
     compression = device.get("initramfs_compression", "zstd")
     signatures = {"gzip": (b"\x1f\x8b\x08", "gzip stream"),
                   "zstd": (b"\x28\xb5\x2f\xfd", "Zstandard frame")}
@@ -394,9 +333,10 @@ def device_verify_image(image, device, arch, uuids, layout):
             raise ValueError(f"{image}: {role} partition UUID changed")
     if actual["disk"] != uuids["disk"]:
         raise ValueError(f"{image}: disk GUID changed")
-    device_verify_rootfs(image, layout["root_start"], rootfs)
-    if device.get("f2fs_compress"):
-        device_verify_f2fs_compression(image, layout["root_start"])
+    with image.open("rb") as stream:
+        stream.seek(layout["root_start"] * SECTOR + 512)
+        if stream.read(8) != b"LABELONE":
+            raise ValueError("Missing LVM physical volume")
     stage = image.parent / (image.name + "-esp")
     device_extract(image, stage)
     boot = {}
@@ -470,7 +410,7 @@ def device_verify_image(image, device, arch, uuids, layout):
         if not referenced:
             raise ValueError(f"{image}: the extlinux menu names no device tree")
     remove_tree(stage)
-    return {"device_image_format": "gpt-" + rootfs, "initramfs_compression": compression,
+    return {"device_image_format": "gpt-lvm-thin-xfs", "initramfs_compression": compression,
             "arch": arch, "boot": device["boot"], "disk_guid": actual["disk"],
             "partitions": {"esp": {"start": layout["esp_start"], "size": layout["esp_size"],
                                    "uuid": uuids["esp"]},
@@ -583,7 +523,7 @@ def stage_musl_aport(archive, destination):
 # matters on machines with an NVIDIA GPU, and the ISO boots those machines with
 # the in-kernel nouveau driver instead; shipping the vendor blob on the ISO would
 # put it on every image to serve a minority of them.
-ISO_EXCLUDED_PACKAGES = {"uflinux-device", "uflinux-settings-daemon"} | PACKAGE_NAMES["uflinux-nvidia"]
+ISO_EXCLUDED_PACKAGES = {"uflinux-settings-daemon"} | PACKAGE_NAMES["uflinux-nvidia"]
 
 
 def omit_modloop_firmware(update_kernel):
@@ -1687,7 +1627,7 @@ class Builder:
         device = device_target(DEVICES, name, self.args.arch)
         arch = self.args.arch
         tools = ["dosfstools", "mtools", "zstd", "util-linux", "e2fsprogs",
-                 "f2fs-tools", "xfsprogs"]
+                 "lvm2", "thin-provisioning-tools", "xfsprogs"]
         self.tools(*tools)
         uuids = device_uuids(f"{self.args.version}:{name}:{arch}")
         layout = device_partitions(device["img_size_mib"], bios=device["boot"] == "pc")
@@ -1715,7 +1655,7 @@ class Builder:
                 root.build_q6a_grub()
             root.chroot("mkdir", "-p", DEVICE_ESP)
             root.chroot("sh", "/project/profiles/device-rootfs.sh", extra_env=dict(
-                device_environment(name, device, arch, self.args.version, uuids["root"],
+                device_environment(name, device, arch, self.args.version, uuids["root"].lower(),
                                    DEVICE_ESP),
                 features_dir="/project/aports/uflinux /etc/mkinitfs/features.d",
                 complevel_zstd="-" + str(LOCK["image"]["initramfs_level"])))
@@ -1768,15 +1708,7 @@ class Builder:
                 run(["grub-bios-setup", "--skip-fs-probe", "-d", snapshot, loop])
             finally:
                 run(["losetup", "--detach", loop])
-        rootfs = device.get("rootfs", "ext4")
-        if rootfs == "ext4":
-            run(["mke2fs", "-q", "-Fn", "-t", "ext4", "-d", staging, "-L", "UFLINUX_ROOT",
-                 "-U", uuids["root"], "-E",
-                 f"offset={layout['root_start'] * SECTOR},root_owner=0:0,lazy_itable_init=0",
-                 str(disk), str(layout["root_size"] // 2)])
-        else:
-            device_write_rootfs(rootfs, disk, snapshot, staging, layout, uuids, self.epoch,
-                                device.get("f2fs_compress"))
+        device_write_rootfs(disk, staging, uuids, is_pc)
         report = device_verify_image(disk, device, arch, uuids, layout)
         target = self.out / "devices" / arch
         target.mkdir(parents=True, exist_ok=True)

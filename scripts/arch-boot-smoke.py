@@ -46,11 +46,7 @@ def run_install(child, mode, result, log):
     log.flush()
     check_boot_errors(Path(log.name).read_text())
     result["media_repository"] = vm.guest(child, "wc -c < /tmp/media-repo").strip().splitlines()[-1].strip() != "0"
-    # The installer decides which filesystem it can write as the root from the
-    # kernel that will have to mount it, and this function has to format the same
-    # one, so it asks the installer rather than repeating the rule here.
-    filesystem = vm.guest(child, "uflinux-install --print-root-filesystem").strip().splitlines()[-1].strip()
-    result["root_filesystem"] = filesystem
+    result["root_filesystem"] = "xfs"
     if mode == "uefi":
         layout = ["size=1G,type=U", "type=L"]
         boot_part, root_part = 1, 2
@@ -61,8 +57,7 @@ def run_install(child, mode, result, log):
         mkboot = "mkfs.ext4 -F /dev/vda2"
     table = " ".join(map(shlex.quote, ["label: gpt", *layout]))
     vm.guest(child, f"printf '%s\\n' {table} | sfdisk /dev/vda; "
-             f"{mkboot}; mkfs.{filesystem} -f /dev/vda{root_part}; "
-             f"mount /dev/vda{root_part} /mnt; mkdir /mnt/boot; mount /dev/vda{boot_part} /mnt/boot")
+             f"{mkboot}; " + vm.prepare_thin(root_part, boot_part))
     vm.install_to_mounted_target(child, mode)
     # What the installation actually occupies, measured while the target is still
     # mounted and read back from a file rather than from the command's own echo,
@@ -70,7 +65,7 @@ def run_install(child, mode, result, log):
     # the size of the installed desktop is what decides whether a machine has room
     # for it, and a failure that says only `No space left on device' does not say
     # by how much the target was too small.
-    vm.guest(child, "df -m /mnt | awk 'NR == 2 { print $3 }' > /tmp/used-mib")
+    vm.guest(child, "df -Pm /mnt | awk 'NR == 2 { print $3 }' > /tmp/used-mib")
     used = vm.guest(child, "cat /tmp/used-mib")
     vm.guest(child, "test -s /mnt/boot/grub/grub.cfg; sync; umount -R /mnt")
     child.sendline("doas poweroff")
@@ -135,8 +130,8 @@ def main():
                 vm.wait_handoff(child)
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             vm.guest(child, f"apk info -e musl={musl} musl-utils={musl}; "
-                     + root_filesystem(result["root_filesystem"]), admin=False)
-        result.update({result["root_filesystem"] + "_install_reboot": True}, musl=musl)
+                     + root_filesystem(result["root_filesystem"]) + " && test -s /run/uflinux-pool", admin=False)
+        result.update({"xfs_thin_install_reboot": True}, musl=musl)
     if sha(args.iso) != digest:
         raise RuntimeError("ISO changed during boot verification")
     record.write_text(json.dumps(result, indent=2) + "\n")

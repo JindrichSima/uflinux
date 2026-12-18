@@ -30,7 +30,7 @@ def checkpoint(path, state):
 
 def pc_driver(arch, marker=Path("/etc/uflinux/device")):
     try:
-        return marker.read_text().strip() in {"pc-xfs", "pc-f2fs"} and supported_nvidia(arch)
+        return marker.read_text().strip() in {"pc-xfs"} and supported_nvidia(arch)
     except OSError:
         return False
 

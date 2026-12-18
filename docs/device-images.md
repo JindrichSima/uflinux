@@ -3,9 +3,7 @@
 Besides the generic live ISOs, UFLinux builds **installed** GPT disk images for
 specific machines and boards. A device image writes straight to the disk, SD
 card or eMMC, boots to the login screen, and uses an installed root filesystem.
-Every image expands to fill the storage medium on first boot: XFS images online, F2FS
-images offline in the initramfs. There is no squashfs modloop, no `live` user
-and no live session.
+Both XFS volumes share a thin pool that grows with the disk.
 
 Device images are **supplementary**: they are built on tags and attached to the
 same release as the ISOs, but a failing or missing image never blocks publication
@@ -15,11 +13,10 @@ of the ISOs and the signed APK repository.
 
 | Id | Boards | Alpine arch | Kernel | Boot | Root fs | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| `pc-f2fs` | PCs booted from a flash drive or SD card | x86_64 | `linux-uflinux-x86_64` | BIOS and UEFI GRUB | f2fs (lz4) | supported |
 | `pc-xfs` | PCs with a hard drive or SSD | x86_64 | `linux-uflinux-x86_64` | BIOS and UEFI GRUB | XFS | supported |
-| `qcs6490` | Arrow Dragon Q6A and similar QCS6490 boards | aarch64 | `linux-uflinux-dragon-q6a` | board UEFI + GRUB | f2fs | experimental |
-| `rpi` | Raspberry Pi 3, 4 and 5 | aarch64 | `linux-uflinux-rpi` | VideoCore firmware | f2fs | supported |
-| `spacemit-k1` | SpacemiT K1 boards (Orange Pi RV2, Orange Pi R2S, BananaPi-F3) | riscv64 | `linux-uflinux-orangepi-rv2` | U-Boot distro boot (`extlinux`) | f2fs | experimental |
+| `qcs6490` | Arrow Dragon Q6A and similar QCS6490 boards | aarch64 | `linux-uflinux-dragon-q6a` | board UEFI + GRUB | XFS | experimental |
+| `rpi` | Raspberry Pi 3, 4 and 5 | aarch64 | `linux-uflinux-rpi` | VideoCore firmware | XFS | supported |
+| `spacemit-k1` | SpacemiT K1 boards (Orange Pi RV2, Orange Pi R2S, BananaPi-F3) | riscv64 | `linux-uflinux-orangepi-rv2` | U-Boot distro boot (`extlinux`) | XFS | experimental |
 | `vm` | QEMU, KVM and other hypervisors | x86_64, aarch64 | `linux-uflinux-virt-<arch>` | UEFI + GRUB | XFS | supported |
 
 Every kernel in the table is installed as two packages, since each flavour
@@ -32,17 +29,9 @@ repository is pinned in `config/devices.lock.json`. Both files are validated by
 `python3 scripts/check.py`, and every package name is checked against the live
 Alpine index by `python3 scripts/check-packages.py`.
 
-The two `pc-*` targets are not boards but machines: they write to an internal
-disk or to a USB stick and boot via BIOS or x86_64 UEFI, so they are the only images
-that carry a BIOS and a UEFI boot chain on the same disk. `pc-xfs` is meant for
-a hard drive or SSD and uses XFS; `pc-f2fs` is meant for the flash drive or SD
-card that has to survive thousands of small writes, and asks the kernel for
-F2FS's lz4 cluster compression. Both images target x86_64.
-Both ship `amd-ucode` and `intel-ucode` and pass both microcode images to both
-bootloaders, so the CPU microcode is loaded before the kernel starts on either
-firmware.
+The `pc-xfs` image supports BIOS and UEFI on x86_64. Both bootloaders load AMD and Intel microcode before the kernel.
 
-Starting with builds after v0.3.2, both PC images ship the stock kernel.
+Starting with builds after v0.3.2, the PC image ships the stock kernel.
 On first boot, Setup checks for supported NVIDIA display adapters using the
 ISO installer’s compatibility list. When online it downloads the driver and
 adds its kernel to GRUB. Restart to use the driver. The stock kernel remains
@@ -98,27 +87,16 @@ Outputs:
 
 ## Disk layout and boot
 
-Every image has a GPT with a FAT32 boot partition and a root partition.
-The two PC profiles include a BIOS boot partition between them.
+Every image has a GPT with a FAT32 boot partition and an LVM partition.
+The PC image includes a BIOS boot partition between them.
 
 | Partition | Start (512 B sectors) | Size | Filesystem |
 | --- | --- | --- | --- |
 | ESP | 2048 | 1 048 576 (512 MiB) | FAT32, label `UFLINUX` |
 | BIOS (PC only) | 1 050 624 | 2048 (1 MiB) | GRUB BIOS boot partition |
-| ROOT | 1 050 624, or 1 052 672 on PC | rest of the disk minus one alignment gap | f2fs on boards and `pc-f2fs`, XFS on `vm` and `pc-xfs`, label `UFLINUX_ROOT` |
+| LVM | 1 050 624, or 1 052 672 on PC | remaining space minus alignment | shared XFS root and home |
 
-f2fs is the root filesystem on the SBC targets because it is built for the
-wear-levelling and small-write behaviour of SD cards and eMMC, and `pc-f2fs`
-uses it for the same reason on USB flash drives and SD cards in a PC. The `vm`
-and `pc-xfs` images use XFS, the default ISO installer filesystem where the
-kernel supports it.
-`mkfs.f2fs` and `mkfs.xfs` cannot write a tree at a partition offset inside a
-disk image the way `mke2fs -d` does, so those two roots
-are built as a standalone volume file (`mkfs.f2fs` plus `sload.f2fs`, or
-`mkfs.xfs -p DIRECTORY`) and placed with a single MiB-aligned `dd`. Those formatters
-run on the build host rather than in the build chroot, so a local device build needs
-`f2fs-tools` and `xfsprogs` installed there in addition to the tools an ISO build
-uses; the `device-images` CI job installs them.
+The builder needs loop devices, device mapper, LVM2, thin-provisioning-tools and xfsprogs.
 
 The disk, partition and FAT volume identifiers are derived from the version, board
 id and architecture, so a rebuild produces the same GUIDs. The kernel command line
@@ -129,15 +107,7 @@ choice). GRUB images default to a hidden menu. Settings can restore it.
 Raspberry Pi and extlinux images retain firmware-specific recovery entries.
 The formatters set the filesystem UUID to the root partition GUID too. Alpine's
 initramfs passes root to BusyBox `mount`, which resolves filesystem `UUID=` and
-`LABEL=` but not `PARTUUID=`. The explicit type means the initramfs carries only
-the one filesystem module it needs. A target that wants F2FS cluster compression
-adds `compress_algorithm=<algo>,compress_mode=fs` to those flags, and
-`mkfs.f2fs` is given `-O compression,extra_attr` to match; the kernel refuses the
-mount option unless both the feature bits and `extra_attr` are present in the
-superblock, which `scripts/builder.py` checks by reading the bitmap at offset
-`0xc84` of the root partition. Alpine's `sload.f2fs -c -a lz4` cannot be used
-instead: it prints "The selected compression algorithm is not supported" and
-still exits 0, because `f2fs-tools` is not linked against liblz4. The ESP carries
+`LABEL=`. The initramfs includes LVM, thin_check and XFS. The ESP carries
 the kernel as `boot/vmlinuz` and the initramfs as `boot/initramfs`, plus whatever
 the boot scheme needs:
 
@@ -161,8 +131,7 @@ kernel, since the same reason applies to the kernel files apk leaves in the
 unmounted `/boot` of the root filesystem.
 
 The initramfs is generated by `profiles/device-rootfs.sh` with an explicit feature
-set (`base <rootfs> phy mmc usb scsi nvme ata virtio kms uflinux-plymouth`, where `<rootfs>` is
-`f2fs` or `xfs`) and an explicit kernel version, rather than through
+set including XFS and LVM and an explicit kernel version, rather than through
 `update-kernel`, because that helper always passes `--media` and would build the
 live ISO's squashfs modloop. The image builder uses the installed kernel's
 `/lib/modules/<version>` tree to generate the initramfs. Its compression is
@@ -283,41 +252,19 @@ Alpine moves its runtime mounts there before `switch_root`, and cannot create
 missing directories on a read-only filesystem. Without them, OpenRC loses its
 device nodes and kernel interfaces, and udev, gettys and the greeter fail.
 
-The `uflinux-device` OpenRC service (from the `uflinux-device` package, which is
-published in the release repository but not bundled in the live ISO) runs early in the
-`boot` runlevel, after filesystem checks and before the root remount and
-`localmount`. It must not depend on `localmount` while ordering itself before
-`modules`: that creates a circular dependency and boot timeouts. It is inert
-unless `/etc/uflinux/device` exists, so it does nothing
-on an ordinary installed system; a device image writes that file with the board id.
-For XFS/ext4 it runs `growpart` on the root partition once, then
-`xfs_growfs /` or `resize2fs`, and records `/var/lib/uflinux/device-resized`, so
-a later partition change is not undone and a reboot does not repeat the work.
-`growpart` comes from `cloud-utils-growpart`, which every device rootfs
-installs, and `xfs_growfs` from `xfsprogs-extra`, which the profiles add to an
-XFS root: the `xfsprogs` package that carries `mkfs.xfs` does not carry it.
-Failures are warnings, not boot failures.
+After mounting both filesystems, the OpenRC service `uflinux-device` checks for
+additional space on every boot. On images and whole-disk installations it expands
+the final partition, physical volume, shared thin pool, both logical volumes and
+both XFS filesystems. It retries incomplete expansion on reboot. Prepared layouts
+stay under administrator control.
 
-**F2FS roots are expanded offline in the initramfs.** `resize.f2fs` rewrites
-on-disk metadata directly; running it on a mounted root, even read-only, then
-remounting writable can leave the kernel using stale metadata. See the
-[upstream resize implementation](https://kernel.googlesource.com/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools/+/refs/heads/master/fsck/resize.c).
-The initramfs is the only point in the boot where the root is guaranteed to be
-unmounted, so the initramfs runs `/usr/libexec/uflinux-initramfs-resize` after
-the storage devices have been located and before the root is mounted: it calls
-`growpart` on the root partition and then `resize.f2fs -F`. The work is done by
-the `uflinux-f2fs-resize` mkinitfs feature, which the device profile enables for
-F2FS roots and which carries `growpart`, `sfdisk`, `partx` and `resize.f2fs`
-into the initramfs. The hook is best-effort and never aborts the boot; a board
-written to a card of the image's own size, or a second boot after a successful
-growth, is a no-op. The first-boot service then only records
-`/var/lib/uflinux/device-resized` for an F2FS root so the check is not repeated.
-
-A reported reboot failure (`SIT is corrupted`, `Failed to initialize F2FS
-segment manager`, `Data consistency error`) indicates existing filesystem
-damage. The offline resize prevents the unsafe online operation; it does not
-repair an already damaged card. Preserve data before running offline `fsck.f2fs`
-or reflashing.
+Check physical usage with `doas lvs -o vg_name,lv_name,lv_size,data_percent,metadata_percent`.
+The two free-space figures from `df` overlap. Settings shows the shared capacity.
+At 80% and 90% usage, check the system log and free space. At 95%, managed pools
+can use an emergency reserve of 2% (up to 2 GiB). A full pool can interrupt writes
+to both filesystems. Delete unnecessary files and run `doas fstrim /` and
+`doas fstrim /home` to return unused blocks. If expansion fails, check the disk
+layout and run `doas rc-service uflinux-device restart` after correcting the cause.
 
 Device images also enable `uflinux-zram`, which sizes compressed swap from the
 memory the board actually has and picks the compressor from its CPU. MMC, USB and removable roots skip disk swap by default. See
@@ -354,9 +301,7 @@ sync
 ```
 
 The uncompressed image is 6144 MiB (5120 MiB for `vm`), so any larger card, eMMC
-or disk works. Every root filesystem expands on
-first boot: XFS online through the
-first-boot service, F2FS offline in the initramfs. Verify the checksum sidecar and the
+or disk works. Verify the checksum sidecar and the
 GitHub attestation first:
 
 ```sh

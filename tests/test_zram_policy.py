@@ -17,6 +17,8 @@ set -eu
 . "$1"
 root="$2"
 runtime="$root/run"
+storage="$root/bin/uflinux-storage"
+devices="$root/sys/dev/block"
 meminfo="$root/meminfo"
 cpuinfo="$root/cpuinfo"
 mounts="$root/mounts"
@@ -43,7 +45,7 @@ class ZramPolicyTests(unittest.TestCase):
 
     def stage(self, root, *, memory_kib, processors, machine, fstype='ext4',
               confd=None, zswap=True, zram_control=True, zram_device=True,
-              zram0_state='0'):
+              zram0_state='0', pool=None):
         """Build a fake /proc, sysfs and mount table for one scenario."""
         root = Path(root)
         (root / "meminfo").write_text("MemTotal:       %d kB\n" % memory_kib)
@@ -78,6 +80,10 @@ class ZramPolicyTests(unittest.TestCase):
                 (parameters / name).write_text("N\n")
         commands = root / "bin"
         commands.mkdir()
+        if pool:
+            (root / "sys/dev/block/253:0/dm").mkdir(parents=True)
+            self.record(root, commands, "findmnt", "echo 253:0")
+            self.record(root, commands, "uflinux-storage", pool)
         for name in ("swapon", "swapoff", "mkswap", "modprobe"):
             self.record(root, commands, name)
         # A real fallocate and a real dd both leave the sized file behind, and
@@ -136,10 +142,18 @@ class ZramPolicyTests(unittest.TestCase):
     def test_reserve_and_write_failure_leave_zram_working(self):
         for config in (dict(low=True), dict(fail_dd=True), dict(confd="DISK_SWAP=no")):
             result = self.run_service(memory_kib=8192 * 1024, processors=4,
-                                      machine="aarch64", fstype="f2fs", **config)
+                                      machine="aarch64", fstype="unknown", **config)
             self.assertIsNone(result["swapfile"])
             self.assertIn("swapon -p 100 /dev/zram0", result["log"])
             self.assertFalse(any(row.startswith("swapon -p 10 ") for row in result["log"]))
+
+    def test_thin_swap_requires_real_space_and_writes_blocks(self):
+        for pool, fits in (("exit 1", False), ("echo 20000 9000", False), ("echo 20000 18000", True)):
+            result = self.run_service(memory_kib=16_777_216, processors=8, machine="x86_64",
+                                      fstype="xfs", pool=pool)
+            self.assertEqual(result["swapfile"] is not None, fits)
+            self.assertEqual(any(row.startswith("dd ") for row in result["log"]), fits)
+            self.assertIn("swapon -p 100 /dev/zram0", result["log"])
 
     def test_stop_leaves_preexisting_device_alone(self):
         result = self.run_service(memory_kib=2048 * 1024, processors=4,
@@ -197,9 +211,9 @@ class ZramPolicyTests(unittest.TestCase):
         self.assertEqual(result["attributes"]["disksize"], "512M")
         self.assertIsNone(result["swapfile"])
 
-    def test_f2fs_root_writes_the_swapfile_instead_of_allocating_it(self):
+    def test_unknown_root_writes_the_swapfile_instead_of_allocating_it(self):
         result = self.run_service(memory_kib=16_777_216, processors=8, machine="x86_64",
-                                  fstype="f2fs")
+                                  fstype="unknown")
         self.assertIsNotNone(result["swapfile"])
         self.assertEqual([line for line in result["log"] if line.startswith("fallocate")], [])
         self.assertTrue(any(line.startswith("dd if=/dev/zero") for line in result["log"]))

@@ -12,7 +12,7 @@ lock = json.loads((root / "config/devices.lock.json").read_text())
 class DevicesConfigTests(unittest.TestCase):
     def test_expected_targets_are_present(self):
         self.assertEqual(sorted(devices),
-                         ["pc-f2fs", "pc-xfs", "qcs6490", "rpi", "spacemit-k1", "vm"])
+                         ["pc-xfs", "qcs6490", "rpi", "spacemit-k1", "vm"])
 
     def test_every_target_uses_a_supported_architecture(self):
         for device_id, device in devices.items():
@@ -101,26 +101,6 @@ class DevicesConfigTests(unittest.TestCase):
             floor = 6144 if device["boot"] == "pc" else 4096
             self.assertGreaterEqual(device["img_size_mib"], floor, device_id)
 
-    def test_boards_use_f2fs_and_virtual_machines_use_xfs(self):
-        # f2fs suits the wear-levelling of SD cards and eMMC; a virtual disk has
-        # no such constraint and matches the XFS of the installed ISO target.
-        # The PC targets cover both media classes, so each states its own.
-        for device_id, device in devices.items():
-            if device_id in ("vm", "pc-xfs"):
-                self.assertEqual(device["rootfs"], "xfs", device_id)
-            else:
-                self.assertEqual(device["rootfs"], "f2fs", device_id)
-
-    def test_only_f2fs_targets_ask_for_compression(self):
-        # The kernel refuses compress_algorithm= on a volume formatted without
-        # the feature, so the option may only appear with an F2FS root.
-        for device_id, device in devices.items():
-            compression = device.get("f2fs_compress")
-            if compression is None:
-                continue
-            self.assertEqual(device["rootfs"], "f2fs", device_id)
-            self.assertIn(compression, ("lz4", "lzo"), device_id)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_all_devices_use_xfs(self):
+        for device in devices.values():
+            self.assertEqual(device["rootfs"], "xfs")

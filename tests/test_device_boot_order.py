@@ -42,13 +42,13 @@ depend
                 graph.setdefault(service, set()).add("uflinux-device")
         order = list(TopologicalSorter(graph).static_order())
         self.assertLess(order.index("fsck"), order.index("uflinux-device"))
-        self.assertLess(order.index("uflinux-device"), order.index("root"))
-        self.assertLess(order.index("uflinux-device"), order.index("localmount"))
+        self.assertLess(order.index("localmount"), order.index("uflinux-device"))
+        self.assertLess(order.index("uflinux-device"), order.index("uflinux-zram"))
 
     def test_initramfs_hands_over_a_read_only_root_for_checks(self):
         profile = (ROOT / "profiles/device-rootfs.sh").read_text()
         assignment = next(line for line in profile.splitlines() if line.startswith('rootargs='))
-        for rootfs in ("f2fs", "xfs"):
+        for rootfs in ("xfs",):
             with self.subTest(rootfs=rootfs):
                 args = subprocess.check_output(
                     ["sh", "-c", 'root_partuuid=test; rootfs="$1"; ' + assignment
@@ -68,86 +68,8 @@ root_partuuid=test; rootfs="$1"; %s
 boot_arguments standard "console=ttyS0,115200n8 $rootargs"
 ''' % assignment
         line = subprocess.check_output(
-            ["sh", "-c", script, "sh", "f2fs", str(ROOT / "aports/uflinux/uflinux-boot-menu")],
+            ["sh", "-c", script, "sh", "xfs", str(ROOT / "aports/uflinux/uflinux-boot-menu")],
             text=True).split()
         self.assertIn("root=UUID=test", line)
         self.assertIn("rootflags=ro", line)
         self.assertIn("mitigations=off", line)
-
-    def test_f2fs_root_is_not_resized_but_marked_complete(self):
-        # Run the real start function, with destructive commands replaced by
-        # traps. The initramfs already grew an F2FS root offline, so the
-        # service must only record the state file and never touch the
-        # partition table, resize the filesystem, or remount anything.
-        with tempfile.TemporaryDirectory() as temporary:
-            stage = Path(temporary)
-            (stage / "device").write_text("qcs6490\n")
-            commands = stage / "bin"
-            commands.mkdir()
-            for name in ("growpart", "resize.f2fs", "mount", "xfs_growfs", "resize2fs"):
-                trap = commands / name
-                trap.write_text('#!/bin/sh\necho called >> "$TEST_FORBIDDEN"\nexit 1\n')
-                trap.chmod(0o755)
-            script = '''
-set -eu
-. "$1"
-device_marker="$2/device"
-state_dir="$2/state"
-state_file="$state_dir/device-resized"
-ebegin() { :; }
-eend() { :; }
-einfo() { :; }
-ewarn() { :; }
-findmnt() {
-    case "$*" in
-        *FSTYPE*) printf 'f2fs\\n' ;;
-        *) printf '/dev/mmcblk1p2\\n' ;;
-    esac
-}
-start
-'''
-            subprocess.run(["sh", "-c", script, "sh",
-                            str(ROOT / "aports/uflinux/uflinux-device.initd"), str(stage)],
-                           env=dict(os.environ, PATH=str(commands) + os.pathsep + os.environ['PATH'],
-                                    TEST_FORBIDDEN=str(stage / "forbidden")),
-                           check=True)
-            self.assertFalse((stage / "forbidden").exists())
-            state = (stage / "state/device-resized").read_text()
-            self.assertIn("disk=/dev/mmcblk1", state)
-            self.assertIn("partition=2", state)
-            self.assertIn("filesystem=f2fs", state)
-
-    def test_resize_hook_stays_quiet_outside_f2fs(self):
-        # The hook runs on every device boot. It must exit without touching
-        # anything for other filesystems, unresolvable roots, and roots that
-        # are not partitions, even though the traps below would happily
-        # "succeed".
-        hook = ROOT / "aports/uflinux/uflinux-initramfs-resize"
-        with tempfile.TemporaryDirectory() as temporary:
-            stage = Path(temporary)
-            commands = stage / "bin"
-            commands.mkdir()
-            for name in ("growpart", "resize.f2fs"):
-                trap = commands / name
-                trap.write_text('#!/bin/sh\necho called >> "$TEST_FORBIDDEN"\nexit 0\n')
-                trap.chmod(0o755)
-            # An unresolvable volume name, like a root= that points at a
-            # volume the image writer never formatted.
-            findfs = commands / "findfs"
-            findfs.write_text('#!/bin/sh\nexit 1\n')
-            findfs.chmod(0o755)
-            for number, args in enumerate([["ext4", "UUID=abcd"],
-                                           ["f2fs", "UUID=no-such-volume"],
-                                           ["f2fs", "/dev/not-a-partition"],
-                                           ["f2fs", "/dev/mmcblk1p2"]]):
-                with self.subTest(args=args):
-                    forbidden = stage / ("forbidden-%d" % number)
-                    subprocess.run(["sh", str(hook)] + args, check=True,
-                                   env=dict(os.environ,
-                                            PATH=str(commands) + os.pathsep + os.environ['PATH'],
-                                            TEST_FORBIDDEN=str(forbidden)))
-                    self.assertFalse(forbidden.exists())
-
-
-if __name__ == "__main__":
-    unittest.main()

@@ -78,13 +78,13 @@ class DeviceLayoutTests(unittest.TestCase):
         self.assertIn("label: gpt", script)
         self.assertIn("label-id: " + uuids["disk"], script)
         self.assertIn("type=" + builder.GPT_ESP_TYPE, script)
-        self.assertIn("type=" + builder.GPT_LINUX_TYPE, script)
+        self.assertIn("type=" + builder.GPT_LVM_TYPE, script)
         self.assertIn("uuid=" + uuids["esp"], script)
         self.assertIn("uuid=" + uuids["root"], script)
         self.assertIn("name=ESP", script)
         pc = device_partition_script(device_partitions(6144, bios=True), uuids, bios=True)
         self.assertIn("type=" + builder.GPT_BIOS_TYPE, pc)
-        self.assertIn("name=ROOT", pc)
+        self.assertIn("name=LVM", pc)
 
     def test_image_names_match_the_release_assets(self):
         self.assertEqual(device_image_name("0.1.0", "rpi", "aarch64"),
@@ -215,16 +215,13 @@ class DeviceRootfsTests(unittest.TestCase):
         self.assertNotIn("linux-lts", qcom_packages)
         self.assertNotIn("efibootmgr", device_packages(DEVICES["spacemit-k1"], "riscv64"))
 
-    def test_only_f2fs_devices_pull_in_the_f2fs_tools(self):
-        # F2FS boards carry tools for offline maintenance; the XFS vm image
-        # already carries xfsprogs for the shared desktop set.
-        for name in ("qcs6490", "rpi", "spacemit-k1", "pc-f2fs"):
-            arch = DEVICES[name]["arches"][0]
-            self.assertIn("f2fs-tools", device_packages(DEVICES[name], arch), name)
-        for name, arch in (("vm", "x86_64"), ("pc-xfs", "x86_64")):
+    def test_device_storage_tools(self):
+        for name, device in DEVICES.items():
+            arch = device["arches"][0]
             packages = device_packages(DEVICES[name], arch)
             self.assertNotIn("f2fs-tools", packages, name)
             self.assertIn("xfsprogs", packages, name)
+            self.assertIn("uflinux-device", packages)
 
     def test_environment_covers_the_profile_contract(self):
         env = device_environment("rpi", DEVICES["rpi"], "aarch64", "0.1.0",
@@ -235,7 +232,7 @@ class DeviceRootfsTests(unittest.TestCase):
         self.assertEqual(env["UFLINUX_ROOT_PARTUUID"],
                          "01234567-89AB-4CDE-8F01-23456789ABCD")
         self.assertEqual(env["UFLINUX_ESP"], "/device-esp")
-        self.assertEqual(env["UFLINUX_ROOTFS"], "f2fs")
+        self.assertEqual(env["UFLINUX_ROOTFS"], "xfs")
         self.assertEqual(env["UFLINUX_INITRAMFS_COMPRESSION"], "zstd")
         self.assertNotIn("UFLINUX_DTB", env)
         self.assertNotIn("UFLINUX_NURA_PACKAGES", env)
@@ -269,12 +266,6 @@ class DeviceRootfsTests(unittest.TestCase):
                                 "01234567-89AB-4CDE-8F01-23456789ABCD", "/device-esp")
         self.assertEqual(vm["UFLINUX_ROOTFS"], "xfs")
         self.assertNotIn("UFLINUX_F2FS_COMPRESS", vm)
-        # The compressed PC variant has to tell the profile which algorithm the
-        # kernel is being told to mount with.
-        flash = device_environment("pc-f2fs", DEVICES["pc-f2fs"], "x86_64", "0.1.0",
-                                   "01234567-89AB-4CDE-8F01-23456789ABCD", "/device-esp")
-        self.assertEqual(flash["UFLINUX_F2FS_COMPRESS"], DEVICES["pc-f2fs"]["f2fs_compress"])
-        self.assertEqual(flash["UFLINUX_BOOT"], "pc")
 
 
 class DevicePcBootTests(unittest.TestCase):
@@ -304,39 +295,16 @@ class DevicePcBootTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "grub.cfg"):
             self.check(esp=esp)
 
-    def test_f2fs_compression_needs_the_on_disk_features(self):
-        # mkfs.f2fs only accepts -O compression together with extra_attr, and
-        # the kernel refuses compress_algorithm= without both bits.
-        both = builder.F2FS_FEATURE_COMPRESSION | builder.F2FS_FEATURE_EXTRA_ATTR
-        report = self.check(rootfs="f2fs", device=DEVICES["pc-f2fs"], f2fs_features=both)
-        self.assertEqual(report["device_image_format"], "gpt-f2fs")
-        for missing in (0, builder.F2FS_FEATURE_COMPRESSION, builder.F2FS_FEATURE_EXTRA_ATTR):
-            with self.subTest(features=missing):
-                with self.assertRaisesRegex(ValueError, "compression features"):
-                    self.check(rootfs="f2fs", device=DEVICES["pc-f2fs"], f2fs_features=missing)
-
-    def test_an_uncompressed_f2fs_device_is_not_checked_for_the_features(self):
-        report = DeviceImageCheckTests.report(
-            self, "efi", {"boot/vmlinuz": b"MZkern",
-                          "boot/initramfs": b"\x28\xb5\x2f\xfd" + b"x",
-                          "EFI/BOOT/BOOTAA64.EFI": b"MZ", "boot/grub/grub.cfg": b"config"}, rootfs="f2fs")
-        self.assertEqual(report["device_image_format"], "gpt-f2fs")
-
 class DeviceImageCheckTests(unittest.TestCase):
     def report(self, boot, esp_files, initramfs=b"\x28\xb5\x2f\xfd" + b"initramfs",
-               rootfs="f2fs", arch="aarch64", device=None, bios=True,
-               disk_mbr=b"bootstrap", f2fs_features=None):
+               rootfs="xfs", arch="aarch64", device=None, bios=True,
+               disk_mbr=b"bootstrap"):
         """Run the checker against a synthetic disk whose ESP is faked."""
         uuids = device_uuids("0.1.0:check:" + boot)
         layout = device_partitions(1024, bios=boot == "pc")
         with tempfile.TemporaryDirectory() as temporary:
             image = Path(temporary) / "disk"
-            offset, magic, _ = builder.ROOTFS_SIGNATURES[rootfs]
-            body = b"\0" * offset + magic
-            if f2fs_features is not None:
-                # The feature bitmap sits past the magic, so pad up to it.
-                pad = builder.F2FS_FEATURES_OFFSET - len(body)
-                body += b"\0" * pad + int(f2fs_features).to_bytes(4, "little")
+            body = b"\0" * 512 + b"LABELONE"
             image.write_bytes(b"\0" * (layout["root_start"] * builder.SECTOR) + body)
             if disk_mbr is not None:
                 with image.open("r+b") as handle:
@@ -375,7 +343,7 @@ class DeviceImageCheckTests(unittest.TestCase):
     def test_report_records_geometry_and_boot_payload(self):
         report = self.report("efi", {"boot/vmlinuz": b"MZkern", "boot/initramfs": b"\x28\xb5\x2f\xfd" + b"x",
                                      "EFI/BOOT/BOOTAA64.EFI": b"MZ", "boot/grub/grub.cfg": b"config"})
-        self.assertEqual(report["device_image_format"], "gpt-f2fs")
+        self.assertEqual(report["device_image_format"], "gpt-lvm-thin-xfs")
         self.assertEqual(report["initramfs_compression"], "zstd")
         self.assertEqual(report["boot"], "efi")
         self.assertEqual(report["partitions"]["root"]["uuid"],
@@ -452,12 +420,12 @@ class DeviceImageCheckTests(unittest.TestCase):
             result = subprocess.run(
                 ["sh", "-ec", '. "$1"\n' + block, "test",
                  str(builder.PROJECT / "aports/uflinux/uflinux-boot-menu")],
-                env=dict(os.environ, esp=path, version="0.1.0", rootfs="f2fs",
+                env=dict(os.environ, esp=path, version="0.1.0", rootfs="xfs",
                          UFLINUX_DTB=spacemit["dtb"],
                          UFLINUX_DTB_MENU=" ".join(spacemit["dtb_menu"]),
                          UFLINUX_MITIGATIONS="off", cmdline="console=ttyS0,115200n8",
                          consoleargs="",
-                         rootargs="root=UUID=fixture rootwait rootfstype=f2fs rootflags=ro"),
+                         rootargs="root=UUID=fixture rootwait rootfstype=xfs rootflags=ro"),
                 capture_output=True, text=True)
             config = (esp / MENU_PATH).read_text() if result.returncode == 0 else ""
         return result, config
@@ -539,23 +507,7 @@ class DeviceImageCheckTests(unittest.TestCase):
     def test_report_accepts_the_root_filesystem_of_the_device(self):
         esp = {"boot/vmlinuz": b"MZkern", "boot/initramfs": b"\x28\xb5\x2f\xfd" + b"x",
                "EFI/BOOT/BOOTAA64.EFI": b"MZ", "boot/grub/grub.cfg": b"config"}
-        for rootfs in ("ext4", "f2fs", "xfs"):
-            with self.subTest(rootfs=rootfs):
-                report = self.report("efi", esp, rootfs=rootfs)
-                self.assertEqual(report["device_image_format"], "gpt-" + rootfs)
-
-    def test_a_root_partition_of_the_wrong_type_is_rejected(self):
-        layout = device_partitions(1024)
-        with tempfile.TemporaryDirectory() as temporary:
-            image = Path(temporary) / "disk"
-            image.write_bytes(b"\0" * (layout["root_start"] * builder.SECTOR + 4096))
-            with image.open("r+b") as handle:
-                handle.seek(layout["root_start"] * builder.SECTOR)
-                handle.write(b"XFSB")
-            # The image holds an XFS superblock, so an f2fs device must not pass.
-            with self.assertRaisesRegex(ValueError, "not f2fs"):
-                builder.device_verify_rootfs(image, layout["root_start"], "f2fs")
-            builder.device_verify_rootfs(image, layout["root_start"], "xfs")
+        self.assertEqual(self.report("efi", esp)["device_image_format"], "gpt-lvm-thin-xfs")
 
     def test_missing_boot_files_are_reported(self):
         with self.assertRaisesRegex(ValueError, "initramfs"):

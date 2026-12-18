@@ -31,21 +31,14 @@ gzip|zstd) ;;
 esac
 
 # Use the same graphical boot payload on every installed image.
-features="base $rootfs phy mmc usb scsi nvme ata virtio kms uflinux-plymouth"
-# An F2FS root can only be grown while it is unmounted, so the resize happens
-# here in the initramfs instead of in the first-boot service. The stock f2fs
-# feature only carries the kernel module; this one adds the userspace the
-# resize hook runs (growpart, sfdisk, partx, resize.f2fs).
-if [ "$rootfs" = f2fs ]; then
-	features="$features uflinux-f2fs-resize"
-fi
+features="base $rootfs lvm uflinux-thin phy mmc usb scsi nvme ata virtio kms uflinux-plymouth"
 
 # The mkinitfs trigger fires on every /lib/modules change and would build an
 # initramfs from the ISO feature set (and abort the transaction if that
 # failed), so the trigger is disabled and the initramfs is generated below.
 #
 # Explicit dependencies also checked before mkinitfs.
-initramfs_boot_files="usr/share/mkinitfs/initramfs-init usr/libexec/uflinux-initramfs-splash usr/libexec/uflinux-bootsplash usr/libexec/uflinux-initramfs-resize"
+initramfs_boot_files="usr/share/mkinitfs/initramfs-init usr/libexec/uflinux-initramfs-splash usr/libexec/uflinux-bootsplash usr/sbin/pdata_tools usr/sbin/thin_check sbin/lvm"
 # Files this profile generates itself and mkinitfs has to copy in, as opposed to
 # the installed ones above. Set once the package set is in place.
 initramfs_generated_files=""
@@ -161,8 +154,7 @@ if [ -n "${UFLINUX_INITRAMFS_MODULES:-}" ]; then
 	write_mkinitfs_conf
 fi
 
-# The marker is what arms the first-boot partition growth; the packaged
-# default says "generic" so the service stays inert on installed systems.
+# Identify the device for hardware-specific setup. The VG tag controls expansion.
 mkdir -p /etc/uflinux
 printf '%s\n' "$device" > /etc/uflinux/device
 
@@ -200,7 +192,7 @@ enable_service() {
 }
 
 enable_service sysinit uflinux-splash devfs dmesg udev udev-trigger udev-settle hwdrivers
-enable_service boot hwclock modules sysctl hostname bootmisc syslog uflinux-device uflinux-zram gsr-kms-capability
+enable_service boot lvm localmount hwclock modules sysctl hostname bootmisc syslog uflinux-device uflinux-zram gsr-kms-capability
 enable_service default uflinux-splash-stop dbus elogind iwd connman uflinux-bluetooth tlp uflinux-acpid uflinux-routes greetd
 mkdir -p /etc/runlevels/tty
 for service in /etc/runlevels/default/*; do
@@ -228,7 +220,7 @@ rm -f "/boot/initramfs-$kflavor"
 	-i /project/aports/uflinux/uflinux-initramfs-init \
 	-o "/boot/initramfs-$kflavor" "$kversion"
 
-sh /project/profiles/check-splash.sh "$initramfs_compression" "/boot/initramfs-$kflavor"
+sh /project/profiles/check-splash.sh "$initramfs_compression" "/boot/initramfs-$kflavor" thin
 if [ "$device" = spacemit-k1 ]; then
 	loader=ld-musl-riscv64.so.1
 	if ! "$initramfs_compression" -dc "/boot/initramfs-$kflavor" |
@@ -277,14 +269,6 @@ fi
 # Alpine passes root= to BusyBox mount, which resolves UUID= and LABEL= but
 # not PARTUUID=. Kernel PARTUUID support cannot resolve a userspace mount.
 rootargs="root=UUID=$root_partuuid rootwait rootfstype=$rootfs rootflags=ro"
-# An F2FS volume mounted without compress_algorithm= never compresses, however
-# it was formatted, so the option has to be on the kernel command line: the
-# initramfs hands rootflags= to mount verbatim and there is no fstab involved.
-# The builder formats the volume with the matching on-disk features, and the
-# kernel rejects this option on a volume that lacks them.
-if [ -n "${UFLINUX_F2FS_COMPRESS:-}" ]; then
-	rootargs="$rootargs,compress_algorithm=$UFLINUX_F2FS_COMPRESS,compress_mode=fs"
-fi
 case "$cmdline" in
 *console=*) consoleargs="" ;;
 *) consoleargs=" console=$serial,115200n8 console=tty0" ;;
@@ -331,7 +315,6 @@ efi|pc)
 		"insmod fat" \
 		"insmod ext2" \
 		"insmod xfs" \
-		"insmod f2fs" \
 		"insmod search_fs_uuid" \
 		"insmod search_fs_file" \
 		"search --file --set=root /boot/grub/$root_partuuid" \

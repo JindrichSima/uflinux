@@ -32,7 +32,7 @@ class Driver(unittest.TestCase):
         check = worker['pc_driver']
         with patch.dict(check.__globals__, supported_nvidia=lambda arch: True):
             self.assertFalse(check('x86_64', marker))
-            for device in ('vm', 'rpi', 'pc-xfs', 'pc-f2fs'):
+            for device in ('vm', 'rpi', 'pc-xfs'):
                 marker.write_text(device + '\n')
                 self.assertEqual(check('x86_64', marker), device.startswith('pc-'))
 

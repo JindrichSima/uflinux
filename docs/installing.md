@@ -137,18 +137,13 @@ or mounted while the review is on screen does not invalidate it, and installing
 stops only if the drive is replaced or resized. Which partitions and filesystems
 to write to is verified again at the moment of writing.
 
-**Erase disk** clears existing filesystem signatures and repartitions the
-selected drive. It creates an XFS root by default, with F2FS available, and a
-1 GiB boot filesystem. PowerPC also gets a PReP partition. **Use prepared
-partitions** accepts an existing empty XFS or F2FS root and a compatible
-unmounted boot partition on the same drive. It preserves the partition table
-and existing filesystems. Boot files and bootloader sectors may be replaced.
-
-The root has to be a filesystem the machine's own kernel can mount, which is
-XFS on every architecture but the generic riscv64 ISO: Alpine's riscv64
-`linux-lts` configuration has no XFS at all, so choose **F2FS** there. The
-installer checks this before it writes anything and names the filesystem it
-will use if the one it was handed is not available.
+Guided installation erases the entire selected disk. The installer creates a 1 GiB boot
+filesystem and two XFS logical volumes for `/` and `/home` in one LVM thin pool.
+Both draw from the same physical capacity as files are written. There is no fixed split.
+Guided installation supports disks up to 32 TiB. The pool keeps about 2% of
+the volume group (up to 2 GiB) in reserve for emergencies. Each filesystem
+reports its own virtual capacity. Check Settings for shared free space.
+Back up your home directory before reinstalling. The installer erases both volumes.
 
 The installers exclude mounted, in-use, read-only, and live-media drives. DASD
 and board-specific U-Boot layouts are outside the ISO installer. During installation the
@@ -159,7 +154,7 @@ to see its progress.
 ## OEM installation and first boot
 
 Choose **OEM installation** on the graphical or text welcome screen to prepare a
-computer for another person. Select the storage layout, review the disk changes
+computer for another person. Select the target disk, review the disk changes
 and confirm installation. Choose **Shut Down** and remove the installation
 media before handing over the computer. The mounted-target CLI accepts `--oem`
 in place of `--user`. Leave out `--hostname` and `--suite`.
@@ -183,12 +178,9 @@ commands destroy data; the CLI installer intentionally does not run them.
 
 Required layout:
 
-- `/mnt`: a writable, empty filesystem the machine's kernel mounts as root,
-  normally at least 8 GiB for use. That is XFS on x86_64, aarch64 and ppc64le,
-  and F2FS on the generic riscv64 ISO; `uflinux-install --print-root-filesystem`
-  reports the one this machine will be installed with, so a prepared partition
-  can be formatted without guessing. The VM smokes record how much an installed
-  root actually occupies, per architecture, in `installed_root_used_mib`.
+Mount two distinct, writable, empty XFS thin volumes from the same pool at
+`/mnt` and `/mnt/home`. Mount the boot filesystem at `/mnt/boot`. Allow room for
+the installed files and package cache. The CLI preserves the partition table.
 - UEFI: a FAT32 EFI system partition mounted at `/mnt/boot`; 1 GiB is a practical default.
 - BIOS: FAT32 at `/mnt/boot` and a separate 1 MiB BIOS boot partition on GPT. MBR disks need 1 MiB before the first partition.
 - PowerPC: a separate ext4 filesystem at `/mnt/boot` and a PReP partition.
@@ -197,7 +189,7 @@ Required layout:
   It must be the only partition with that flag.
 - PowerPC: an existing PReP boot partition in addition to root and `/boot`.
 
-The installer accepts only an empty root, apart from `boot` and `lost+found`.
+The installer accepts only an empty root, apart from `home`, `boot` and `lost+found`.
 Existing boot files may be replaced, and BIOS/PReP boot sectors are written on the
 explicitly selected boot disk. This does not promise preservation of another
 distribution's bootloader. Other mounted filesystems and unrelated partitions
@@ -212,16 +204,14 @@ doas uflinux-install --target /mnt --user alice --boot-disk /dev/sda --dry-run
 After checking the displayed devices, run the corresponding command without
 `--dry-run`. Type the confirmation containing the root filesystem UUID, then
 choose and repeat a password of at least eight characters. Optional flags:
-`--hostname NAME`, `--boot-mode uefi|bios|native|auto`, and `--filesystem xfs|f2fs`;
-without the last one the installer uses the filesystem this machine's kernel can
-mount, preferring XFS. Use `bios` for x86_64 legacy BIOS and `native` for PowerPC
+`--hostname NAME` and `--boot-mode uefi|bios|native|auto`. Use `bios` for legacy BIOS and `native` for PowerPC
 firmware. Repeat `--suite` to request downloads, for example
 `--suite office --suite graphics`. The available names are `office`,
 `graphics`, `development`, `htpc`, `virtualization` and, on x86_64, `gaming`.
 The dry run lists the suites and any automatic NVIDIA installation.
 
 The live ISO and fresh installation use the matching UFlinux project kernel
-on x86_64 and aarch64. The generic riscv64 and ppc64le ISOs and installers use
+on x86_64, aarch64 and riscv64. PowerPC uses
 Alpine's `linux-lts`. The SpacemiT K1 device image uses the Orange Pi RV2
 kernel. Each ISO includes its kernel package, with the modules package the
 kernel depends on, for offline installations.

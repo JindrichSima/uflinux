@@ -1,15 +1,15 @@
+mod app;
 #[path = "../../shared/append.rs"]
 mod append;
-mod app;
-#[path = "../../shared/pages/network.rs"]
-mod network_page;
-#[path = "../../app/src/widgets.rs"]
-mod widgets;
 mod keymap;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
+#[path = "../../shared/pages/network.rs"]
+mod network_page;
 mod oobe;
 mod session;
+#[path = "../../app/src/widgets.rs"]
+mod widgets;
 use session::ConnectionPage;
 mod software;
 #[path = "../../shared/timezone_ui.rs"]
@@ -90,30 +90,6 @@ fn text_row(group: &adw::PreferencesGroup, title: &str, subtitle: &str) {
     );
 }
 
-fn choice(
-    group: &adw::PreferencesGroup,
-    title: &str,
-    options: Vec<(String, String)>,
-    selected: &str,
-    cb: impl Fn(String) + 'static,
-) {
-    let labels: Vec<_> = options.iter().map(|(_, label)| label.as_str()).collect();
-    let model = gtk::StringList::new(&labels);
-    let row = adw::ComboRow::builder().title(title).model(&model).build();
-    row.set_selected(
-        options
-            .iter()
-            .position(|(id, _)| id == selected)
-            .map_or(gtk::INVALID_LIST_POSITION, |i| i as u32),
-    );
-    row.connect_selected_notify(move |row| {
-        if let Some((id, _)) = options.get(row.selected() as usize) {
-            cb(id.clone());
-        }
-    });
-    group.add(&row);
-}
-
 fn action(page: &gtk::Box, title: &str, callback: impl Fn() + 'static) -> gtk::Button {
     let button = gtk::Button::with_label(title);
     button.set_halign(gtk::Align::Start);
@@ -159,7 +135,9 @@ fn navigation(ui: &Ui) {
             .set_sensitive(!state.runs && !connecting && w.step != 7);
     }
     if state.live_desktop {
-        state.connect.set_tooltip_text(Some(&tr(install_msg("Connect to a network"))));
+        state
+            .connect
+            .set_tooltip_text(Some(&tr(install_msg("Connect to a network"))));
         state.connect.set_sensitive(!state.runs && w.step != 7);
     }
     session::power(&state);
@@ -354,12 +332,7 @@ fn timezone(ui: &Ui, page: &gtk::Box, language: Language) {
             zone_time(ui.borrow().sender.clone(), zone);
         }
     };
-    let picker = timezone_ui::Picker::new(
-        page,
-        &ui.borrow().wizard.timezone,
-        &tr,
-        select.clone(),
-    );
+    let picker = timezone_ui::Picker::new(page, &ui.borrow().wizard.timezone, &tr, select.clone());
     let gesture = gtk::GestureClick::new();
     gesture.connect_released(move |gesture, _, x, y| {
         let Some(widget) = gesture.widget() else {
@@ -488,9 +461,6 @@ fn storage(ui: &Ui, page: &gtk::Box, language: Language) {
                     return;
                 }
                 edit(&ui, 3, |w| w.select_disk(path.clone(), fingerprint.clone()));
-                if ui.borrow().wizard.prepared {
-                    glib::idle_add_local_once(move || render(&ui));
-                }
             });
         }
         flow.append(&button);
@@ -500,87 +470,7 @@ fn storage(ui: &Ui, page: &gtk::Box, language: Language) {
     if w.discovery.disks.is_empty() && !state.loading {
         page.append(&label(&tr(install_msg("No available disks found."))));
     }
-    let link = Rc::downgrade(ui);
-    choice(
-        &options,
-        &tr(install_msg("Installation method")),
-        vec![
-            (
-                "erase".into(),
-                tr(install_msg("Erase disk and install UFlinux")),
-            ),
-            (
-                "prepared".into(),
-                tr(install_msg("Use prepared partitions")),
-            ),
-        ],
-        if w.prepared { "prepared" } else { "erase" },
-        move |value| {
-            if let Some(ui) = link.upgrade() {
-                edit(&ui, 3, |w| w.prepared = value == "prepared");
-                glib::idle_add_local_once(move || render(&ui));
-            }
-        },
-    );
-    if w.prepared {
-        for (root, title, value) in [
-            (true, install_msg("Root partition"), &w.root),
-            (false, install_msg("Boot partition"), &w.boot),
-        ] {
-            let partitions = w
-                .selected_disk()
-                .map(|disk| w.discovery.partitions(disk, root))
-                .unwrap_or_default();
-            let link = Rc::downgrade(ui);
-            choice(
-                &options,
-                &tr(title),
-                partitions
-                    .into_iter()
-                    .map(|p| {
-                        (
-                            p.path.clone(),
-                            format!(
-                                "{} · {} · {} GiB",
-                                p.path,
-                                p.fstype.as_deref().unwrap_or(""),
-                                gib(p.size, regional.formats())
-                            ),
-                        )
-                    })
-                    .collect(),
-                value,
-                move |value| {
-                    if let Some(ui) = link.upgrade() {
-                        edit(
-                            &ui,
-                            3,
-                            |w| if root { w.root = value } else { w.boot = value },
-                        );
-                    }
-                },
-            );
-        }
-    } else {
-        let link = Rc::downgrade(ui);
-        choice(
-            &options,
-            &tr(install_msg("Root filesystem")),
-            vec![("xfs".into(), "XFS".into()), ("f2fs".into(), "F2FS".into())],
-            w.filesystem.name(),
-            move |value| {
-                if let Some(ui) = link.upgrade() {
-                    edit(&ui, 3, |w| {
-                        w.filesystem = if value == "f2fs" {
-                            Filesystem::F2fs
-                        } else {
-                            Filesystem::Xfs
-                        }
-                    });
-                }
-            },
-        );
-    }
+    options.add(&label(&tr(install_msg("Erase disk and install UFlinux"))));
 }
 
 fn locale_choice(ui: &Ui, page: &gtk::Box, kind: Kind, language: Language) {
@@ -854,11 +744,9 @@ fn render(ui: &Ui) {
             if state.wizard.mode == Mode::Standard {
                 page.append(&label(&tr(NETWORK_TRANSFER)));
             }
-            let warning = label(&tr(if state.wizard.prepared {
-                install_msg("Boot files and bootloader sectors may be replaced.")
-            } else {
-                install_msg("All data on the selected disk will be erased.")
-            }));
+            let warning = label(&tr(install_msg(
+                "All data on the selected disk will be erased.",
+            )));
             warning.add_css_class("warning");
             page.append(&warning);
             let acknowledge = gtk::CheckButton::with_label(&tr(install_msg(
@@ -1336,10 +1224,10 @@ fn build(
                     }
                     Update::ConnectivityChanged => {
                         let state = ui.borrow();
-                        let on_network = state.connection_page.is_some()
-                            || (first && state.wizard.step == 3);
-                        let refresh = on_network
-                            || ((first || cage) && matches!(state.wizard.step, 5 | 6));
+                        let on_network =
+                            state.connection_page.is_some() || (first && state.wizard.step == 3);
+                        let refresh =
+                            on_network || ((first || cage) && matches!(state.wizard.step, 5 | 6));
                         drop(state);
                         if refresh {
                             software::probe(&ui);
@@ -1380,8 +1268,8 @@ fn build(
                                 let _ = sender.send_blocking(Update::Sizes(suite_sizes()));
                             });
                         }
-                        let on_network = state.connection_page.is_some()
-                            || (first && state.wizard.step == 3);
+                        let on_network =
+                            state.connection_page.is_some() || (first && state.wizard.step == 3);
                         let refresh = matches!(state.wizard.step, 5 | 6)
                             || (!first && !cage && state.wizard.step == 0);
                         drop(state);

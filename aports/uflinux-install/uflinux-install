@@ -50,44 +50,6 @@ def describe_trace(trace, limit=40):
         print("  " + line, file=sys.stderr)
 
 
-ROOT_FILESYSTEMS = ("xfs", "f2fs")
-
-
-def kernel_mounts(filesystem):
-    """Whether this machine's running kernel can mount `filesystem` at all."""
-    subprocess.run(["modprobe", "--quiet", "--", filesystem], check=False,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return filesystem in Path("/proc/filesystems").read_text().split()
-
-
-def choose_root_filesystem(requested=None):
-    """The filesystem to write as this machine's root, preferring XFS.
-
-    The installer is told which filesystem to use by the guided installers, and the
-    text installer has always written XFS. Neither can be right on every machine:
-    Alpine's riscv64 `linux-lts` configuration has no CONFIG_XFS_FS line at all, so
-    an XFS root written there is a system that cannot mount its own root and stops
-    in the initramfs. Asking the kernel that will do the mounting is what turns
-    that into a message rather than an unbootable machine, and it stays correct
-    when a configuration changes or another filesystem is added here.
-    """
-    if requested is not None and requested not in ROOT_FILESYSTEMS:
-        raise InstallError("Unsupported root filesystem")
-    supported = [name for name in ROOT_FILESYSTEMS if kernel_mounts(name)]
-    if requested:
-        if requested not in supported:
-            if supported:
-                raise InstallError("The running kernel cannot mount {requested}; this machine installs as {supported}",
-                                   requested=requested, supported=", ".join(supported))
-            raise InstallError("The running kernel cannot mount {requested}, and no root filesystem this installer writes is available",
-                               requested=requested)
-        return requested
-    if not supported:
-        raise InstallError("The running kernel supports none of these filesystems: {filesystems}",
-                           filesystems=", ".join(ROOT_FILESYSTEMS))
-    return supported[0]
-
-
 def relax_installed_fstab(target):
     """Leave the installed machine's boot runlevel able to finish.
 
@@ -248,8 +210,7 @@ def preflight(args):
     target = Path(args.target).resolve()
     if str(target) in {"/", "/boot", "/home", "/etc", "/usr", "/var"}:
         raise InstallError("Refusing to use a live system directory as the installation root")
-    args.filesystem = choose_root_filesystem(getattr(args, "filesystem", None))
-    root = mounted(target, args.filesystem)
+    root = mounted(target, "xfs")
     mode = args.boot_mode
     if mode == "auto":
         mode = "uefi" if Path("/sys/firmware/efi").exists() else "native"
@@ -259,9 +220,9 @@ def preflight(args):
     boot = mounted(target / "boot", "vfat" if mode in {"uefi", "bios"} else "ext4")
     if root["source"] == boot["source"]:
         raise InstallError("/boot must be a separate filesystem")
-    unexpected = {p.name for p in target.iterdir()} - {"boot", "lost+found"}
+    unexpected = {p.name for p in target.iterdir()} - {"boot", "home", "lost+found"}
     if unexpected:
-        raise InstallError("Target root must be empty apart from boot and lost+found")
+        raise InstallError("Target root must be empty apart from home, boot and lost+found")
     if arch not in SUPPORTED_ARCHES:
         raise InstallError("Unsupported architecture: {arch}", arch=arch)
     if mode == "bios" and arch != "x86_64":
@@ -310,6 +271,10 @@ def preflight(args):
             validate_bios_disk(table)
             if output("blkid", "--probe", "-s", "VERSION", "-o", "value", boot["source"]) != "FAT32":
                 raise InstallError("BIOS /boot must be FAT32")
+    home = mounted(target / "home", "xfs")
+    if any((target / "home").iterdir()):
+        raise InstallError("Target home must be empty")
+    run("/usr/libexec/uflinux-storage", "validate", str(target), str(target / "home"))
     media_repositories(arch)
     suites = list(dict.fromkeys(getattr(args, "suite", [])))
     for suite in suites:
@@ -322,7 +287,7 @@ def preflight(args):
     else:
         nvidia = supported and connected(arch)
     return {"suites": suites, "nvidia": nvidia, "nvidia_supported": supported,
-            "target": str(target), "root": root, "boot": boot, "esp": esp, "prep": prep,
+            "target": str(target), "root": root, "home": home, "boot": boot, "esp": esp, "prep": prep,
             "arch": arch, "mode": mode, "loader": loader, "boot_disk": args.boot_disk,
             "efi_target": efi_target}
 
@@ -357,8 +322,7 @@ def firmware_world():
 
 def make_overlay(directory, args, repositories, uefi=False):
     write(directory, "etc/hostname", args.hostname + "\n")
-    filesystem_tools = {"xfs": "xfsprogs", "f2fs": "f2fs-tools"}[getattr(args, "filesystem", "xfs")]
-    world = f"alpine-base\nmusl\nmusl-utils\nuflinux\n{filesystem_tools}\n" + firmware_world()
+    world = "alpine-base\nmusl\nmusl-utils\nuflinux\nuflinux-device\nxfsprogs\n" + firmware_world()
     world += browser_world(args.arch)
     if uefi:
         world += "grub-efi\n"
@@ -395,6 +359,7 @@ def make_overlay(directory, args, repositories, uefi=False):
                            ("hwdrivers", "sysinit"), ("uflinux-splash", "sysinit"),
                            ("uflinux-splash-stop", "default"), ("hwclock", "boot"), ("modules", "boot"),
                            ("sysctl", "boot"), ("hostname", "boot"), ("bootmisc", "boot"),
+                           ("localmount", "boot"), ("lvm", "boot"), ("uflinux-device", "boot"),
                            ("uflinux-zram", "boot"),
                            ("syslog", "boot"), ("dbus", "default"), ("elogind", "default"),
                            ("iwd", "default"), ("connman", "default"), ("uflinux-bluetooth", "default"),
@@ -425,7 +390,7 @@ SUPPORTED_ARCHES = {*EFI_ARCH, "ppc64le"}
 
 
 def kernel_flavor(arch):
-    return {"x86_64": "uflinux-x86_64", "aarch64": "uflinux-aarch64"}.get(arch, "lts")
+    return {"x86_64": "uflinux-x86_64", "aarch64": "uflinux-aarch64", "riscv64": "uflinux-riscv64"}.get(arch, "lts")
 
 
 def install_arm64_efi_hook(target, flavor):
@@ -920,7 +885,7 @@ def install(args, plan, password):
         trace = temporary / "setup-disk.trace"
         command = ["sh", "-x", "/usr/sbin/setup-disk", "-v", "-m", "sys", "-k", flavor,
                    "-B", "none", "-o", str(archive), str(target)]
-        env = dict(os.environ, ROOTFS=getattr(args, "filesystem", "xfs"), BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
+        env = dict(os.environ, ROOTFS="xfs", BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
         if plan["mode"] == "uefi":
             env["USE_EFI"] = "1"
         # apk keeps a copy of every package it installs in its cache directory, and
@@ -959,6 +924,11 @@ def install(args, plan, password):
     # Free the installation copies before downloading any optional software.
     clear_package_cache(target_cache)
     relax_installed_fstab(target)
+    fstab = target / "etc/fstab"
+    keep = [line for line in fstab.read_text().splitlines() if line.split()[1:2] not in (["/"], ["/home"])]
+    for key, mountpoint in (("root", "/"), ("home", "/home")):
+        keep.append(f"UUID={plan[key]['uuid']} {mountpoint} xfs defaults,discard 0 0")
+    fstab.write_text("\n".join(keep) + "\n")
     write(target, "etc/apk/repositories", full_repositories)
     if getattr(args, "oem", False):
         run("chroot", str(target), "/usr/libexec/uflinux-oobe-prepare")
@@ -991,7 +961,7 @@ def install(args, plan, password):
         raise InstallError("Installed kernel modules are missing; cannot build initramfs")
     configure_early_graphics(target, kernels[-1].name)
     with initfs_conf.open("a") as config:
-        config.write('\nfeatures="$features kms uflinux-graphics uflinux-plymouth"\ninit=/usr/libexec/uflinux-initramfs-init\n')
+        config.write('\nfeatures="$features xfs lvm uflinux-thin kms uflinux-graphics uflinux-plymouth"\ninit=/usr/libexec/uflinux-initramfs-init\n')
     optional_software(target, plan, args.user, progress)
     progress.report(4)
     run("chroot", str(target), "mkinitfs", "-o", f"/boot/initramfs-{flavor}", kernels[-1].name)
@@ -1021,14 +991,11 @@ def apply_mounted():
     target = Path(request["target"])
     if target.parent != Path("/run") or not target.name.startswith("uflinux-target-"):
         raise InstallError("Invalid installer target")
-    filesystem = request["filesystem"]
-    if filesystem not in ROOT_FILESYSTEMS:
-        raise InstallError("Unsupported root filesystem")
     oem = request.get("oem", False)
     account = request["account"]
     args = argparse.Namespace(target=str(target), oem=oem, user=account["user"], hostname="uflinux" if oem else account["hostname"],
                               boot_disk=request["boot_disk"], boot_mode=request["boot_mode"],
-                              suite=request["suites"], nvidia=request["nvidia"], filesystem=filesystem, gui_locale=True,
+                              suite=request["suites"], nvidia=request["nvidia"], gui_locale=True,
                               display_name=account["name"], backend=True)
     plan = preflight(args)
     install(args, plan, account["password"])
@@ -1047,15 +1014,6 @@ def main(argv=None):
         else:
             print(json.dumps(dict(connected=connected(arch), nvidia=supported_nvidia(arch))))
         return 0
-    if invocation == ["--print-root-filesystem"]:
-        # The manual installation path formats the partitions itself, so it has to
-        # be able to ask which filesystem this machine's kernel will mount as root.
-        try:
-            print(choose_root_filesystem())
-            return 0
-        except (InstallError, OSError) as exc:
-            print(f"uflinux-install: {exc.localized(tr) if isinstance(exc, InstallError) else exc}", file=sys.stderr)
-            return 1
     if invocation == ["--apply-mounted"]:
         try:
             apply_mounted()
@@ -1077,8 +1035,6 @@ def main(argv=None):
     options.add_argument("--boot-disk", help=tr("Whole disk to use for the bootloader."))
     options.add_argument("--boot-mode", choices=["auto", "uefi", "bios", "native"], default="auto",
                          help=tr("Select the boot mode."))
-    options.add_argument("--filesystem", choices=ROOT_FILESYSTEMS,
-                         help=tr("Root filesystem; the one this machine's kernel can mount, preferring XFS, if not given"))
     options.add_argument("--dry-run", action="store_true", help=tr("Print the installation plan and exit."))
     choices = [name for name in SUITES if name != "gaming" or os.uname().machine == "x86_64"]
     options.add_argument("--suite", action="append", default=[], choices=choices,

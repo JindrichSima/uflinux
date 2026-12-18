@@ -7,6 +7,8 @@ description="Compressed swap sized from the installed RAM, with a CPU-matched co
 # The paths are variables so that the policy can be exercised against a fake
 # /proc and a fake sysfs without a device.
 runtime=/run/uflinux-zram
+storage=/usr/libexec/uflinux-storage
+devices=/sys/dev/block
 conf_file="/etc/conf.d/uflinux-zram"
 meminfo="/proc/meminfo"
 cpuinfo="/proc/cpuinfo"
@@ -109,11 +111,7 @@ set_zram_attribute() {
 	fi
 }
 
-# A swapfile with a hole cannot be used at all, and F2FS additionally refuses
-# the compressed and inline-file modes fallocate can produce, so on F2FS, and
-# on any filesystem that cannot be identified, the file is written rather than
-# allocated. fallocate is used elsewhere because it is instant, and a write is
-# the fallback where it is unsupported.
+# A thin LV only commits physical blocks when they are written.
 create_swapfile() {
 	[ ! -L "$SWAPFILE" ] || return 1
 	if [ -f "$SWAPFILE" ]; then return 0; fi
@@ -129,6 +127,17 @@ create_swapfile() {
 	fi
 	fstype="$(fs_type_of "$(dirname "$SWAPFILE")")"
 	allocated=1
+	if [ -x "$storage" ]; then
+		local dev space
+		dev=$(findmnt -no MAJ:MIN -M /) || return 1
+		if [ -d "$devices/$dev/dm" ]; then
+			space=$("$storage" space) || return 1
+			echo "$space" | awk -v size="$SWAPFILE_MIB" '
+				NR == 1 { r=$1*.15; if(r<2048)r=2048; fits=($2-size>=r) }
+				END { exit !fits }' || return 1
+			fstype=thin
+		fi
+	fi
 	ebegin "Creating $SWAPFILE"
 	if [ "$fstype" = ext4 ] || [ "$fstype" = xfs ] || [ "$fstype" = btrfs ]; then
 		fallocate -l "${SWAPFILE_MIB}M" "$SWAPFILE" 2>/dev/null && allocated=0
@@ -260,7 +269,7 @@ start() {
 			local rootdev
 			rootdev=$(awk '$2 == "/" {print $1; exit}' "$mounts")
 			case "$rootdev" in /dev/mmcblk*) return 0 ;; esac
-			if lsblk -snro RM,TRAN "$rootdev" 2>/dev/null | grep -Eq '^1|usb'; then
+			if lsblk -snro RM,TRAN,NAME "$rootdev" 2>/dev/null | grep -Eq '^1|usb|mmcblk'; then
 				return 0
 			fi
 			;;

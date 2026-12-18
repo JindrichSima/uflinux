@@ -1,0 +1,192 @@
+#!/usr/bin/python3
+"""Create and maintain UFlinux single-PV thin pools. Sizes are in MiB."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+
+STATE = Path('/run/uflinux-pool')
+os.environ['LC_ALL'] = 'C'
+
+
+def call(*args):
+    # The OpenRC worker handles pool thresholds, including the reserved extents.
+    if args[0] in ('lvcreate', 'lvextend', 'vgchange'):
+        args = (*args, '--config', 'activation { monitoring=0 }')
+    return subprocess.check_output(args, text=True).strip()
+
+
+def report(cmd, fields, *args):
+    data = call(cmd, '--reportformat', 'json', '--units', 'm', '--nosuffix', '-o', fields, *args)
+    return json.loads(data)['report'][0][cmd[:-1]]
+
+
+def sizes(total):
+    # 128 KiB chunks, 2x the metadata estimate plus a matching repair spare.
+    meta = max(64, (total + 2047) // 2048 * 4)
+    meta = min(meta, 15872)
+    if total > 32 * 1024**2 or total < 1024:
+        raise ValueError('Unsupported thin pool size')
+    reserve = min(2048, total // 200 * 4)
+    return total - 2 * meta - reserve, meta
+
+
+def check(disk=None):
+    if disk:
+        sizes(int(call('blockdev', '--getsize64', disk)) // 1048576)
+    for tool in ('lvm', 'thin_check', 'mkfs.xfs', 'dmsetup', 'lvcreate', 'vgcreate', 'pvcreate'):
+        if not shutil.which(tool):
+            raise RuntimeError('Missing ' + tool)
+    for module in ('xfs', 'dm_thin_pool'):
+        subprocess.run(['modprobe', module], check=False)
+    if 'xfs' not in Path('/proc/filesystems').read_text().split() or 'thin-pool' not in call('dmsetup', 'targets'):
+        raise RuntimeError('Kernel requires XFS and dm-thin-pool')
+
+
+def create(pv, root_id=None):
+    vg = 'uf' + uuid.uuid4().hex[:16]
+    opts = ['--devices', pv]
+    call('pvcreate', *opts, pv)
+    call('vgcreate', *opts, '--addtag', 'uflinux_managed', vg, pv)
+    try:
+        data, meta = sizes(int(float(call('vgs', *opts, '--noheadings', '--units', 'm',
+                                          '--nosuffix', '-o', 'vg_size', vg))))
+        call('lvcreate', *opts, '-y', '--type', 'thin-pool', '-L', f'{data}M',
+             '--poolmetadatasize', f'{meta}M', '--chunksize', '128K',
+             '--discards', 'nopassdown', '-n', 'pool', vg)
+        for name in ('root', 'home'):
+            call('lvcreate', *opts, '-V', f'{data}M', '-T', vg + '/pool', '-n', name)
+            path = f'/dev/{vg}/{name}'
+            fsid = root_id if root_id and name == 'root' else str(uuid.uuid4())
+            call('mkfs.xfs', '-K', '-m', 'uuid=' + fsid, path)
+            if call('blkid', '-p', '-s', 'UUID', '-o', 'value', path).lower() != fsid.lower():
+                raise RuntimeError('Incorrect XFS UUID')
+    except BaseException:
+        call('vgchange', *opts, '-an', vg)
+        raise
+    print(vg)
+
+
+def pair(root, home):
+    rows = []
+    volumes = report("lvs", "vg_name,lv_name,pool_lv,segtype,lv_uuid,lv_kernel_major,lv_kernel_minor")
+    for path in (root, home):
+        if call('findmnt', '-n', '-o', 'FSTYPE', '-M', path) != 'xfs':
+            raise ValueError('Expected XFS on ' + path)
+        # Early mounts can appear as /dev/dm-N instead of an LVM path.
+        dev = call("findmnt", "-n", "-o", "MAJ:MIN", "-M", path)
+        row, = [v for v in volumes if v["lv_kernel_major"] + ":" + v["lv_kernel_minor"] == dev]
+        rows.append(row)
+    a, b = rows
+    if (a['lv_uuid'] == b['lv_uuid'] or any(r['segtype'] != 'thin' for r in rows)
+            or any(a[k] != b[k] for k in ('vg_name', 'pool_lv'))):
+        raise ValueError('Expected distinct thin volumes in one pool')
+    return a['vg_name'], a['pool_lv'], [r['lv_name'] for r in rows]
+
+
+def number(row, field):
+    return int(float(row[field]))
+
+
+def pool_info(pool):
+    row, = report('lvs', 'lv_size,lv_metadata_size,data_percent,metadata_percent', pool)
+    return row
+
+
+def grow(vg, pool, names, emergency=False):
+    group, = report('vgs', 'vg_tags,pv_count,vg_size,vg_free', vg)
+    if 'uflinux_managed' not in group['vg_tags'].split(','):
+        return
+    if group['pv_count'] != '1' or names != ['root', 'home'] or pool != vg + '/pool':
+        raise ValueError('Unexpected managed volume group')
+    pv, = [r['pv_name'] for r in report('pvs', 'pv_name,vg_name') if r['vg_name'] == vg]
+    if not emergency:
+        part = call('lsblk', '-ndo', 'PARTN', pv)
+        disk = '/dev/' + call('lsblk', '-ndo', 'PKNAME', pv)
+        parts = json.loads(call('sfdisk', '--json', disk))['partitiontable']['partitions']
+        if not part.isdigit() or not os.path.samefile(max(parts, key=lambda p: p['start'])['node'], pv):
+            raise ValueError('PV must be the final partition')
+        sizes(int(call('blockdev', '--getsize64', disk)) // 1048576)
+        result = subprocess.run(['growpart', disk, part])
+        if result.returncode not in (0, 1):
+            result.check_returncode()
+        call('pvresize', pv)
+        group, = report('vgs', 'vg_size,vg_free', vg)
+    data, meta = sizes(number(group, 'vg_size'))
+    info = pool_info(pool)
+    if meta > number(info, 'lv_metadata_size'):
+        call('lvextend', '--poolmetadatasize', f'{meta}M', pool)
+    if emergency:
+        free = int(float(call('vgs', '--noheadings', '--units', 'm', '--nosuffix', '-o', 'vg_free', vg)))
+        if float(info['metadata_percent']) >= 95 and free >= 8:
+            extra = min(free // 8 * 4, 15872 - number(info, 'lv_metadata_size'))
+            if extra > 0:
+                call('lvextend', '--poolmetadatasize', f'+{extra}M', pool)
+            return
+        if not free:
+            return
+        data = number(info, 'lv_size') + free
+    if data > number(info, 'lv_size'):
+        call('lvextend', '-L', f'{data}M', pool)
+    size = number(pool_info(pool), 'lv_size')
+    for name, mount in zip(names, ('/', '/home')):
+        lv = vg + '/' + name
+        row, = report('lvs', 'lv_size', lv)
+        if number(row, 'lv_size') < size:
+            call('lvextend', '-L', f'{size}M', lv)
+        call('xfs_growfs', mount)
+
+
+def monitor(vg, pool, names):
+    last = -1
+    tick = 0
+    while True:
+        try:
+            row = pool_info(pool)
+            used = float(row['data_percent'])
+            pressure = max(used, float(row['metadata_percent']))
+            total = number(row, 'lv_size')
+            tmp = STATE.with_suffix('.tmp')
+            tmp.write_text(f'{total} {max(0, int(total * (1-used/100)) - 1)}\n')
+            tmp.replace(STATE)
+            level = max(x for x in (0, 80, 90, 95) if pressure >= x)
+            if level and level != last:
+                msg = f'UFlinux storage warning: pool data {used}%, metadata {row["metadata_percent"]}%'
+                call('logger', '-p', 'daemon.crit' if level >= 90 else 'daemon.warning', msg)
+                if shutil.which('wall'):
+                    subprocess.run(['wall', msg], check=False)
+            last = level
+            if pressure >= 95:
+                grow(vg, pool, names, True)
+            if tick % 8640 == 0:
+                for mount in ('/', '/home'):
+                    subprocess.run(['fstrim', mount], check=False)
+        except Exception as exc:
+            print(exc, file=sys.stderr, flush=True)
+        tick += 1
+        time.sleep(10)
+
+
+if __name__ == '__main__':
+    op, *args = sys.argv[1:]
+    if op == 'check':
+        check(*args)
+    elif op == 'create':
+        create(*args)
+    elif op == 'validate':
+        pair(*args)
+    else:
+        vg, name, names = pair('/', '/home')
+        pool = vg + '/' + name
+        if op == 'grow':
+            grow(vg, pool, names)
+        elif op == 'monitor':
+            monitor(vg, pool, names)
+        elif op == 'space':
+            row = pool_info(pool)
+            size = number(row, 'lv_size')
+            print(size, int(size * (1 - float(row['data_percent']) / 100)))

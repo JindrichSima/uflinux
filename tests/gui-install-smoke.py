@@ -16,23 +16,11 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
 
 
-def main(mode, filesystem, prepared):
-    if prepared:
-        run("sfdisk", DISK, input="label: gpt\nsize=1G,type=U\ntype=L\n", text=True)
-        run("udevadm", "settle")
-        run("mkfs.vfat", "-F32", DISK + "1")
-        run("mkfs." + filesystem, "-f", DISK + "2")
-        run("mount", DISK + "1", "/mnt")
-        try:
-            FALLBACK.parent.mkdir(parents=True)
-            FALLBACK.write_bytes(MARKER)
-        finally:
-            run("umount", "/mnt")
-    else:
-        # Seed old filesystem signatures to exercise the guided clearing path.
-        run("sfdisk", DISK, input="label: gpt\nsize=256M,type=L\ntype=L\n", text=True)
-        run("udevadm", "settle")
-        run("mkfs.ext4", "-F", DISK + "1")
+def main(mode):
+    # Seed old filesystem signatures to exercise the guided clearing path.
+    run("sfdisk", DISK, input="label: gpt\nsize=256M,type=L\ntype=L\n", text=True)
+    run("udevadm", "settle")
+    run("mkfs.ext4", "-F", DISK + "1")
     # The review below has to describe the disk as the backend will find it, and
     # udev is still writing the records of the partitions and filesystems that
     # were just created. Settling here is what the live session's own installer
@@ -41,10 +29,9 @@ def main(mode, filesystem, prepared):
     discovery = json.loads(subprocess.check_output(["su", "-s", "/bin/sh", "live", "-c", BACKEND + " --discover"]))
     entry = next(item for item in discovery["disks"] if item["device"]["path"] == DISK)
     request = {
-        "version": 4,
-        "storage": {"mode": "prepared" if prepared else "erase", "disk": DISK,
-                    "fingerprint": entry["fingerprint"], "filesystem": filesystem, "boot": DISK + "1" if prepared else "",
-                    "root": DISK + "2" if prepared else ""},
+        "version": 5,
+        "storage": {"mode": "erase", "disk": DISK,
+                    "fingerprint": entry["fingerprint"]},
         "account": {"name": "Alice", "user": "alice", "hostname": "uflinux-gui",
                     "password": "uflinux-test-password"},
         "locale": "en_US.UTF-8", "region": "cs_CZ.UTF-8", "keyboard_variant": "intl", "keyboard": "us", "timezone": "Etc/UTC", "suites": [], "nvidia": False,
@@ -69,8 +56,8 @@ def main(mode, filesystem, prepared):
     percentages = [p["percent"] for p in progress]
     assert percentages == sorted(percentages) and percentages[-1] < 100, percentages
     print("UFLINUX_INSTALL_TIMING:" + json.dumps({
-        "method": "prepared" if prepared else "erase",
-        "filesystem": filesystem,
+        "method": "erase",
+        "filesystem": "xfs",
         "firmware": mode,
         "storage_seconds": phases["Installing system packages and bootloader"] - phases["Preparing storage"],
         "total_seconds": time.monotonic() - started,
@@ -78,11 +65,9 @@ def main(mode, filesystem, prepared):
     run("mount", DISK + ("1" if mode == "uefi" else "2"), "/mnt")
     try:
         assert (Path("/mnt/grub/grub.cfg")).is_file()
-        if prepared and FALLBACK.read_bytes() != MARKER:
-            raise RuntimeError("GRUB replaced the existing UEFI fallback file")
     finally:
         run("umount", "/mnt")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3] == "prepared")
+    main(sys.argv[1])

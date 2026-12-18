@@ -137,14 +137,6 @@ class NetworkTransferTests(unittest.TestCase):
 
 
 class InstallerTests(unittest.TestCase):
-    def setUp(self):
-        # Whether a kernel can mount a filesystem is a fact about the machine being
-        # installed on, and a unit test is not that machine: pretend everything
-        # this installer can write is available unless a test says otherwise.
-        patcher = patch.object(installer, "kernel_mounts", return_value=True)
-        patcher.start()
-        self.addCleanup(patcher.stop)
-
     def args(self, target, **overrides):
         return SimpleNamespace(**dict(dict(target=str(target), user="alice", hostname="uflinux", arch="x86_64",
                                           boot_mode="bios", boot_disk=None, dry_run=True), **overrides))
@@ -256,24 +248,6 @@ class InstallerTests(unittest.TestCase):
             translate.assert_called_once_with("Expected exactly one mount at {path}")
             self.assertEqual(stderr.getvalue(), "uflinux-install: V /run/target musí být právě jeden přípojný bod\n")
 
-    def test_a_kernel_without_xfs_installs_f2fs(self):
-        # Alpine's riscv64 linux-lts configuration has no XFS at all, and an XFS
-        # root there is a machine that cannot mount its own root.
-        with patch.object(installer, "kernel_mounts", side_effect=lambda name: name == "f2fs"):
-            self.assertEqual(installer.choose_root_filesystem(), "f2fs")
-            with self.assertRaisesRegex(installer.InstallError, "f2fs"):
-                installer.choose_root_filesystem("xfs")
-
-    def test_a_kernel_with_xfs_still_installs_xfs(self):
-        with patch.object(installer, "kernel_mounts", side_effect=lambda name: name in ("xfs", "f2fs")):
-            self.assertEqual(installer.choose_root_filesystem(), "xfs")
-            self.assertEqual(installer.choose_root_filesystem("f2fs"), "f2fs")
-
-    def test_a_kernel_with_neither_says_so(self):
-        with patch.object(installer, "kernel_mounts", return_value=False):
-            with self.assertRaisesRegex(installer.InstallError, "xfs"):
-                installer.choose_root_filesystem()
-
     def test_installed_fstab_leaves_only_the_root_to_fsck(self):
         # setup-disk gives every entry it wrote a pass number, and a filesystem
         # fsck cannot check aborts the boot runlevel, which is what left a PowerPC
@@ -344,21 +318,21 @@ class InstallerTests(unittest.TestCase):
     def test_nonempty_root_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "important.txt").write_text("must survive")
-            with patch.object(installer.os, "geteuid", return_value=0), patch.object(installer, "mounted", side_effect=[{"source": "/dev/vda3"}, {"source": "/dev/vda2"}]), patch.object(installer, "output", return_value="x86_64"):
+            with patch.object(installer.os, "geteuid", return_value=0), patch.object(installer, "mounted", side_effect=[{"source": "/dev/vda3"}, {"source": "/dev/vg/home"}, {"source": "/dev/vda2"}]), patch.object(installer, "output", return_value="x86_64"):
                 with self.assertRaisesRegex(installer.InstallError, "empty"):
                     installer.preflight(self.args(tmp))
             self.assertEqual((Path(tmp) / "important.txt").read_text(), "must survive")
 
     def test_bios_requires_explicit_disk(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(installer.os, "geteuid", return_value=0), \
-             patch.object(installer, "mounted", side_effect=[{"source": "/dev/vda3"}, {"source": "/dev/vda2"}]), \
+             patch.object(installer, "mounted", side_effect=[{"source": "/dev/vda3"}, {"source": "/dev/vg/home"}, {"source": "/dev/vda2"}]), \
              patch.object(installer, "output", return_value="x86_64"):
             with self.assertRaisesRegex(installer.InstallError, "--boot-disk"):
                 installer.preflight(self.args(tmp))
 
     def test_arm_native_rejected(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(installer.os, "geteuid", return_value=0), \
-             patch.object(installer, "mounted", side_effect=[{"source": "/dev/vda3"}, {"source": "/dev/vda2"}]), \
+             patch.object(installer, "mounted", side_effect=[{"source": "/dev/vda3"}, {"source": "/dev/vg/home"}, {"source": "/dev/vda2"}]), \
              patch.object(installer, "output", return_value="aarch64"):
             with self.assertRaisesRegex(installer.InstallError, "UEFI"):
                 installer.preflight(self.args(tmp, boot_mode="native"))

@@ -78,12 +78,8 @@ creates a swap partition. The service creates it once, marks it `0600`, runs
 `mkswap -L uflinux-swap`, and enables it at the lower priority so zram is
 always filled first.
 
-`fallocate` is used on ext4, XFS and btrfs. On **F2FS** — the default
-filesystem for the Qualcomm device images — and on any filesystem that cannot
-be identified from `/proc/mounts`, the service writes the file with `dd`
-instead. A swap file must not contain holes, and F2FS reports a hole as a hard
-`-EINVAL` when the kernel tries to use it, so the slower preallocation is the
-correct choice there.
+On thin LVM, the service checks physical pool capacity and writes the entire
+swapfile before activating it. It keeps at least 15% or 2 GiB free, whichever is larger.
 
 ## Overriding
 
@@ -110,7 +106,7 @@ zram device, so a restart does not leak a device.
 `tests/test_zram_policy.py` runs the real `start()` against a fake `/proc` and
 a fake sysfs and asserts the outcome per scenario: a small board with a weak
 CPU gets LZ4 zram only, a large board gets Zstandard zram plus a swapfile plus
-zswap, an F2FS root gets a `dd`-written swapfile, conf.d values win, a missing
+zswap, an unknown filesystem gets a `dd`-written swapfile, conf.d values win, a missing
 zswap costs only the second layer, and a machine without zram fails.
 `test_service_fits_alpines_boot_order` checks the service's `depend()` edges
 against Alpine's own sysinit and boot dependency graph.

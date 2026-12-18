@@ -19,3 +19,8 @@ for i in $(seq 1 24); do
     frame=$(printf 'usr/share/plymouth/themes/uflinux/throbber-%04d.png' "$i")
     grep -Fxq "$frame" "$listing" || { echo "$2 missing $frame" >&2; exit 1; }
 done
+if [ "${3:-}" = thin ]; then
+    for file in lvm pdata_tools thin_check; do
+        grep -Eq "^(usr/)?sbin/$file$" "$listing" || { echo "$2 missing $file" >&2; exit 1; }
+    done
+fi

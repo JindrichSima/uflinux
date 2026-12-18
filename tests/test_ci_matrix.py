@@ -12,7 +12,7 @@ class MatrixTests(unittest.TestCase):
         result = ci.configuration("workflow_dispatch", "refs/heads/main", pc_only=True)
         self.assertEqual(result["release"], "false")
         self.assertEqual({(d["device"], d["arch"]) for d in result["devices"]["include"]},
-                         {("pc-xfs", "x86_64"), ("pc-f2fs", "x86_64")})
+                         {("pc-xfs", "x86_64")})
 
     def test_release_predicate_matches_version_tags_only(self):
         for event, ref, expected in (
@@ -94,13 +94,13 @@ class MatrixTests(unittest.TestCase):
         result=ci.configuration('workflow_dispatch','refs/heads/main',True,True)
         self.assertEqual(result['release'],'false')
         self.assertEqual(result['devices_enabled'],'true')
-        self.assertEqual(len(result['devices']['include']),7)
+        self.assertEqual(len(result['devices']['include']),6)
     def test_release_tags_build_every_device_and_label_experimental_targets(self):
         result=ci.configuration('push','refs/tags/v0.1.0')
         self.assertEqual(result['devices_enabled'],'true')
         jobs=result['devices']['include']
         self.assertEqual(sorted((job['device'],job['arch']) for job in jobs),
-                         [('pc-f2fs','x86_64'),('pc-xfs','x86_64'),
+                         [('pc-xfs','x86_64'),
                           ('qcs6490','aarch64'),('rpi','aarch64'),('spacemit-k1','riscv64'),
                           ('vm','aarch64'),('vm','x86_64')])
         self.assertEqual({job['device'] for job in jobs if job['experimental']=='true'},

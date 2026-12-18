@@ -42,18 +42,6 @@ msgstr "Dostupnost disku nelze ověřit"
 msgid "Invalid installer request"
 msgstr "Neplatný požadavek instalátoru"
 
-msgid "The boot partition must be FAT32"
-msgstr "Spouštěcí oddíl musí používat FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC vyžaduje zaváděcí oddíl PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Oddíly systému BIOS nelze zkontrolovat"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Disk nemá rozložení oddílů vhodné pro zavedení v režimu BIOS"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Disk se od poslední kontroly změnil. Znovu zkontrolujte úložiště."
 
@@ -138,17 +126,11 @@ msgstr "Nepodporovaná architektura nebo režim firmwaru"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Vyberte disk s místem pro 8GiB kořenový oddíl a spouštěcí oddíly"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Na vybraném disku zvolte samostatné kompatibilní oddíly pro systém a "
-"spouštění"
+msgid "Unsupported storage mode"
+msgstr "Nepodporovaný režim úložiště"
 
 msgid "Select an available drive"
 msgstr "Vyberte dostupný disk"
-
-msgid "Select a prepared root partition"
-msgstr "Vyberte připravený kořenový oddíl"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Vyberte platnou oblast a rozložení klávesnice"
@@ -168,14 +150,16 @@ msgstr "Disk"
 msgid "Installation method"
 msgstr "Způsob instalace"
 
-msgid "Root filesystem"
-msgstr "Kořenový souborový systém"
+msgid "Erase disk and install UFlinux"
+msgstr "Smazat disk a instalovat"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Systém a domovské adresáře sdílejí volné místo na samostatných tenkých "
+"svazcích XFS."
 
 msgid "Boot layout"
 msgstr "Rozložení spouštění"
-
-msgid "Root and boot"
-msgstr "Kořenový a spouštěcí oddíl"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Systémový oddíl EFI (1 GiB)"
@@ -209,6 +193,13 @@ msgstr "Účet"
 
 msgid "None"
 msgstr "Žádné"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux stáhne ovladač NVIDIA. Po nastavení restartujte počítač. Původní "
+"jádro zůstane v nabídce při spuštění."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -377,12 +368,6 @@ msgstr "Podle jazyka rozhraní"
 msgid "Find a city or time zone"
 msgstr "Vyhledat město nebo časové pásmo"
 
-msgid "Root partition"
-msgstr "Kořenový oddíl"
-
-msgid "Boot partition"
-msgstr "Spouštěcí oddíl"
-
 msgid "Looking for disks…"
 msgstr "Vyhledávají se disky…"
 
@@ -436,9 +421,6 @@ msgstr "› Kontrola změn disku · ←→ Posun"
 
 msgid "  Review disk changes"
 msgstr "  Kontrola změn disku"
-
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Spouštěcí soubory a sektory zavaděče mohou být nahrazeny."
 
 msgid "All data on the selected disk will be erased."
 msgstr "Všechna data na vybraném disku budou smazána."
@@ -501,12 +483,6 @@ msgstr "Síť"
 
 msgid "Continue offline"
 msgstr "Pokračovat offline"
-
-msgid "Erase disk and install UFlinux"
-msgstr "Smazat disk a instalovat"
-
-msgid "Use prepared partitions"
-msgstr "Použít připravené oddíly"
 
 msgid "Try UFlinux"
 msgstr "Vyzkoušet UFlinux"
@@ -788,12 +764,3 @@ msgstr ""
 
 msgid "Install UFlinux on this computer"
 msgstr "Nainstalovat UFlinux do tohoto počítače"
-
-#~ msgid "Type here to test your keyboard"
-#~ msgstr "Zde si vyzkoušejte klávesnici"
-
-#~ msgid "Scan for networks"
-#~ msgstr "Vyhledat sítě"
-
-#~ msgid "Power Off"
-#~ msgstr "Vypnout"

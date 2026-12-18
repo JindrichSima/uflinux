@@ -129,7 +129,7 @@ def catalog(root, keys, private=None):
         require(('uflinux-nvidia' in names) == (arch == 'x86_64'), 'wrong NVIDIA userland')
         targets = {'x86_64': ['x86_64', 'virt-x86_64', 'nvidia'],
                    'aarch64': ['aarch64', 'virt-aarch64', 'dragon-q6a', 'rpi'],
-                   'riscv64': ['orangepi-rv2'], 'ppc64le': []}[arch]
+                   'riscv64': ['riscv64', 'orangepi-rv2'], 'ppc64le': []}[arch]
         expected = set()
         for target in targets:
             kernel = 'linux-uflinux-' + target

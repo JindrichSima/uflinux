@@ -15,13 +15,13 @@ from vm_control import complete_first_boot
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--arch", choices=("x86_64", "aarch64"), required=True)
 parser.add_argument("--mode", choices=("bios", "uefi"), default="uefi")
-parser.add_argument("--device", choices=("vm", "pc-xfs", "pc-f2fs"), default="vm")
+parser.add_argument("--device", choices=("vm", "pc-xfs"), default="vm")
 parser.add_argument("--image", type=Path, required=True)
 parser.add_argument("--log", type=Path, required=True)
 args = parser.parse_args()
 
 target = f"virt-{args.arch}" if args.device == "vm" else args.arch
-filesystem = "f2fs" if args.device == "pc-f2fs" else "xfs"
+filesystem = "xfs"
 if args.mode == "bios" and args.arch != "x86_64":
     parser.error("BIOS testing requires x86_64")
 version = kernels()["packages"][args.arch][target]["name"].removeprefix(
@@ -43,6 +43,8 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
                     "-drive", f"if=pflash,format=raw,unit=1,file={variables}"]
     with disk.open("wb") as output:
         subprocess.run(["zstd", "-dc", args.image], stdout=output, check=True)
+        original_mib = output.tell() // 1048576
+        output.truncate((original_mib + 2048) * 1048576)
     command = ["qemu-system-" + args.arch, *platform, "-m", "2048", "-smp", "2",
                "-display", "none", "-serial", "stdio", "-vga", "none",
                "-device", "virtio-gpu-pci", "-qmp", f"unix:{disk.parent / 'qmp.sock'},server=on,wait=off", "-no-reboot", "-snapshot",
@@ -66,7 +68,8 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
                            'printf "UFLINUX_%s\\n" SETUP_OK')
             guest.expect("UFLINUX_SETUP_OK")
             guest.sendline(f'test "$(uname -r)" = "{abi}" && test -b /dev/vda && '
-                           f'test "$(findmnt -no FSTYPE /)" = {filesystem} && printf "UFLINUX_%s\\n" BOOT_OK')
+                           f'test "$(findmnt -no FSTYPE /)" = {filesystem} && test "$(findmnt -no FSTYPE -M /home)" = xfs && '
+                           f'read total free < /run/uflinux-pool && test "$total" -gt {original_mib} && printf "UFLINUX_%s\\n" BOOT_OK')
             guest.expect("UFLINUX_BOOT_OK")
         finally:
             guest.close(force=True)

@@ -38,7 +38,7 @@ class DevicePcProfileTests(unittest.TestCase):
     def test_all_modes_keep_root_and_microcode(self):
         initrds = "/boot/amd-ucode.img /boot/intel-ucode.img /boot/initramfs"
         command = ["sh", str(MENU), "/boot/vmlinuz", initrds, "",
-                   "root=UUID=abc rootfstype=f2fs quiet console=ttyS0,115200", "/boot/grub"]
+                   "root=UUID=abc rootfstype=xfs quiet console=ttyS0,115200", "/boot/grub"]
         result = subprocess.check_output(command, text=True)
         self.assertEqual(result.count(f"initrd {initrds}"), 3)
         self.assertEqual(result.count("root=UUID=abc"), 3)
@@ -67,7 +67,7 @@ class DevicePcProfileTests(unittest.TestCase):
     def test_every_entry_boots_with_mitigations_off(self):
         # The default has to reach all three entries, or the entry the user
         # picks silently keeps the slower kernel default.
-        result = self.menu("root=UUID=abc rootfstype=f2fs console=ttyS0,115200")
+        result = self.menu("root=UUID=abc rootfstype=xfs console=ttyS0,115200")
         lines = self.command_lines(result)
         self.assertEqual(len(lines), 3)
         for line in lines:

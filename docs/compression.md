@@ -100,5 +100,5 @@ Keep the APK boot default until the candidate fits the release asset limit and
 passes BIOS and UEFI on x86, Arm and RISC-V UEFI and native POWER. Check
 `findmnt -no FSTYPE /` for `overlay` so fallback cannot count as success.
 Measure peak RAM, free inodes and boot times at 2 and 4 GiB on x86. Verify
-serial recovery, offline XFS and F2FS installs, reboot and package updates.
+serial recovery, offline XFS installs, reboot and package updates.
 Compare the same desktop workload and display configuration on both builds.

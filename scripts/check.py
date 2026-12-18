@@ -76,14 +76,7 @@ for device_id, device in devices.items():
         assert re.fullmatch(r"[a-z0-9][a-z0-9._/-]*\.dtb", device["dtb"]), \
             f"{device_id} needs a device tree path relative to the boot partition's dtbs directory"
     assert device["status"] in {"supported", "experimental"}, f"{device_id} must declare a release status"
-    assert device["rootfs"] in {"f2fs", "xfs"}, f"{device_id} must use a root filesystem the device stage can build"
-    # The algorithm reaches the kernel as a mount option, and the kernel only
-    # implements these two for on-disk cluster compression; zstd and lz4hc are
-    # write-only algorithms there, so a target must not name them.
-    assert device.get("f2fs_compress") in (None, "lz4", "lzo"), \
-        f"{device_id} must compress its f2fs root with an algorithm the kernel can read back"
-    if device.get("f2fs_compress"):
-        assert device["rootfs"] == "f2fs", f"{device_id} asks for f2fs compression without an f2fs root"
+    assert device["rootfs"] == "xfs", f"{device_id} must use XFS on thin LVM"
     assert device.get("initramfs_compression", "zstd") in {"gzip", "zstd"}, \
         f"{device_id} must use a supported initramfs compression"
     assert device["packages"] and all(re.fullmatch(r"[a-z0-9][a-z0-9+.-]*", p) for p in device["packages"]), \
@@ -124,7 +117,7 @@ assert hashlib.sha256((ROOT / "aports/uflinux/uflinux-2026.ec384.pub").read_byte
 for device_id, device in devices.items():
     if device["nura"]:
         assert set(device["arches"]) <= set(nura["arches"]), f"{device_id} uses Nura on an unpinned architecture"
-for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
+for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-storage", ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
     ast.parse(path.read_text(), filename=str(path))
 for path in [*ROOT.glob("scripts/*.sh"), *ROOT.glob("tests/*.sh"), *ROOT.glob("profiles/*.sh"), *ROOT.glob("aports/*/APKBUILD"),
              *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-live-session", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh")], *[ROOT / "settings/oobe/data" / ("uflinux-oobe-" + suffix) for suffix in ("console", "prepare", "session")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:

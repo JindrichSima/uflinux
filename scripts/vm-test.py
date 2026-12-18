@@ -397,7 +397,7 @@ def text_install_reboot_smoke(args, state, log):
             raise RuntimeError("The terminal installer failed to reboot the live system")
     with start(args, state, log, installed=True) as child:
         login(child, "alice", "uflinux-test-password")
-        guest(child, root_filesystem("xfs") + '; test "$(hostname)" = uflinux-text', admin=False)
+        guest(child, root_filesystem("xfs") + " && test -s /run/uflinux-pool" + '; test "$(hostname)" = uflinux-text', admin=False)
 
 
 def oem_install_smoke(args, state, log):
@@ -436,6 +436,11 @@ def oem_install_smoke(args, state, log):
         guest(child, 'test "$(hostname)" = uflinux-oem', admin=False)
 
 
+def prepare_thin(root, boot):
+    return (f"vg=$(/usr/libexec/uflinux-storage create /dev/vda{root}); "
+            "vgchange --deltag uflinux_managed $vg; mount /dev/$vg/root /mnt; "
+            f"mkdir /mnt/home /mnt/boot; mount /dev/$vg/home /mnt/home; mount /dev/vda{boot} /mnt/boot")
+
 def guided_install_smoke(args, state, log, filesystem, method):
     state = state / f"installer-{filesystem}-{method}"
     state.mkdir()
@@ -465,7 +470,7 @@ def guided_install_smoke(args, state, log, filesystem, method):
         child.expect(pexpect.EOF)
     with start(args, state, log, installed=True) as child:
         login(child, "alice", "uflinux-test-password")
-        guest(child, root_filesystem(filesystem) + '; test "$(hostname)" = uflinux-gui',
+        guest(child, root_filesystem(filesystem) + " && test -s /run/uflinux-pool" + '; test "$(hostname)" = uflinux-gui',
               admin=False)
     # Release the disposable disk before starting the next installation.
     shutil.rmtree(state)
@@ -666,10 +671,8 @@ def main():
                           "size=8G,type=L", "size=64M,type=L"]
                 root_part, boot_part, keep_part = 3, 2, 4
             guest(child, "test -b /dev/vda; printf '%s\\n' " + " ".join(shlex.quote(x) for x in ["label: gpt", *layout]) + " | sfdisk /dev/vda")
-            if args.mode == "uefi":
-                guest(child, f"mkfs.xfs -f /dev/vda{root_part}; mkfs.vfat -F32 /dev/vda1; mount /dev/vda{root_part} /mnt; mkdir /mnt/boot; mount /dev/vda1 /mnt/boot")
-            else:
-                guest(child, f"mkfs.xfs -f /dev/vda{root_part}; mkfs.vfat -F32 /dev/vda{boot_part}; mount /dev/vda{root_part} /mnt; mkdir /mnt/boot; mount /dev/vda{boot_part} /mnt/boot")
+            boot_part = 1 if args.mode == "uefi" else boot_part
+            guest(child, f"mkfs.vfat -F32 /dev/vda{boot_part}; " + prepare_thin(root_part, boot_part))
             guest(child, f"printf UFLINUX_PRESERVE_PARTITION | dd of=/dev/vda{keep_part} conv=notrunc status=none")
             hash_output = guest(child, f"sha256sum /dev/vda{keep_part} | tee /tmp/preserved.sha256; sfdisk --dump /dev/vda > /tmp/table.before")
             preserved_hash = re.search(r"([0-9a-f]{64})\s+/dev/vda" + str(keep_part), hash_output).group(1)
@@ -680,7 +683,7 @@ def main():
             # architectures, so the two can be compared against the size the
             # installer documents. Read back from a file: the console is 80
             # columns wide and wraps a long line wherever it happens to fall.
-            guest(child, "df -m /mnt | awk 'NR == 2 { print $3 }' > /tmp/used-mib")
+            guest(child, "df -Pm /mnt | awk 'NR == 2 { print $3 }' > /tmp/used-mib")
             installed_root_mib = int(guest(child, "cat /tmp/used-mib").strip().splitlines()[-1])
             if args.mode == "uefi":
                 guest(child, "test -s /mnt/boot/EFI/BOOT/BOOT*.EFI; test -s /mnt/boot/grub/grub.cfg; ls -lh /mnt/boot/initramfs-uflinux-x86_64; efibootmgr -v")
@@ -719,7 +722,7 @@ def main():
                 guest(child, "grep -qw splash /proc/cmdline; ! grep -qw loglevel=7 /proc/cmdline",
                       admin=False)
                 guest(child, f"apk info -e musl={musl} musl-utils={musl}", admin=False)
-                guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e "
+                guest(child, root_filesystem("xfs") + " && test -s /run/uflinux-pool" + "; test ! -e /run/uflinux-live; ! id live; apk info -e "
                       + shlex.join(DESKTOP_PACKAGES) + " linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k",
                       admin=False)
                 guest(child, "! apk info -e uflinux-install", admin=False)
@@ -823,8 +826,7 @@ def main():
                             expected="grep -qw debug_init /proc/cmdline; rc-service greetd status")
             if args.mode == "uefi":
                 guided_install_smoke(args, state, log, "xfs", "cage")
-                guided_install_smoke(args, state, log, "xfs", "prepared")
-                guided_install_smoke(args, state, log, "f2fs", "erase")
+                guided_install_smoke(args, state, log, "xfs", "erase")
                 text_install_reboot_smoke(args, state, log)
                 oem_install_smoke(args, state, log)
             else:
@@ -840,7 +842,7 @@ def main():
             "live_memory_mib": memory_mib(), "live_session": live_report,
             "installed_memory_mib": memory_mib(installed=True),
             "musl": musl,
-            "iso_boot": True, "grub_usb_tty": True, "grub_installed_debug": True, "gui_install_reboot": True, "xfs_install_reboot": True, "unrelated_partition_preserved": True,
+            "iso_boot": True, "grub_usb_tty": True, "grub_installed_debug": True, "gui_install_reboot": True, "xfs_thin_install_reboot": True, "unrelated_partition_preserved": True,
             "text_installer_reboot": args.mode == "uefi",
             "oem_first_boot": args.mode == "uefi",
             "cage_install_reboot": args.mode == "uefi",

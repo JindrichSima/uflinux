@@ -1820,12 +1820,25 @@ fn information() -> BTreeMap<String, String> {
     }
     let mut storage: libc::statvfs = unsafe { std::mem::zeroed() };
     if unsafe { libc::statvfs(c"/".as_ptr(), &mut storage) } == 0 {
+        let pool = std::fs::read_to_string("/run/uflinux-pool")
+            .ok()
+            .and_then(|line| {
+                let (total, free) = line.trim().split_once(' ')?;
+                Some((
+                    total.parse::<f64>().ok()? / 1024.,
+                    free.parse::<f64>().ok()? / 1024.,
+                ))
+            });
         data.insert(
             "Root storage".into(),
             format!(
                 "{:.1} GiB available / {:.1} GiB total",
-                storage.f_bavail as f64 * storage.f_frsize as f64 / 1073741824.,
-                storage.f_blocks as f64 * storage.f_frsize as f64 / 1073741824.
+                (storage.f_bavail as f64 * storage.f_frsize as f64 / 1073741824.)
+                    .min(pool.map_or(f64::INFINITY, |p| p.1)),
+                pool.map_or(
+                    storage.f_blocks as f64 * storage.f_frsize as f64 / 1073741824.,
+                    |p| p.0
+                )
             ),
         );
     }
