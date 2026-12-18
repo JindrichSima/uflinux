@@ -21,7 +21,9 @@ impl Indicator {
             .action_name("recording.stop")
             .css_classes(["uflinux-recording"])
             .build();
-        button.update_property(&[gtk::accessible::Property::Label(&crate::tr("Stop recording"))]);
+        button.update_property(&[gtk::accessible::Property::Label(&crate::tr(
+            "Stop recording",
+        ))]);
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 5);
         row.append(&gtk::Image::from_icon_name("media-playback-stop-symbolic"));
         let elapsed = gtk::Label::new(Some("0:00"));
@@ -64,20 +66,42 @@ impl Indicator {
                         move |actions, _| {
                             let Some(button) = weak.upgrade() else { return };
                             button.set_visible(true);
-                            let started = actions
-                                .action_state("started")
-                                .and_then(|state| state.get::<i64>())
-                                .unwrap_or_else(glib::monotonic_time);
                             stop_timer(&timer);
                             let elapsed = elapsed.clone();
+                            let button = button.downgrade();
+                            let actions = actions.clone();
                             let update = move || {
-                                let Some(elapsed) = elapsed.upgrade() else {
+                                let (Some(elapsed), Some(button)) =
+                                    (elapsed.upgrade(), button.upgrade())
+                                else {
                                     return;
                                 };
+                                let started = actions
+                                    .action_state("started")
+                                    .and_then(|state| state.get::<i64>())
+                                    .unwrap_or_default();
+                                if started == 0 {
+                                    elapsed.set_text(&crate::tr("Starting…"));
+                                    return;
+                                }
                                 let seconds = (glib::monotonic_time().saturating_sub(started)
                                     / 1_000_000)
                                     .max(0);
-                                elapsed.set_text(&format!("{}:{:02}", seconds / 60, seconds % 60));
+                                let time = format!("{}:{:02}", seconds / 60, seconds % 60);
+                                let software = actions
+                                    .action_state("encoder")
+                                    .and_then(|state| state.get::<String>())
+                                    .as_deref()
+                                    == Some("software");
+                                if software {
+                                    elapsed.set_text(&format!("{}  {time}", crate::tr("Software")));
+                                    button.set_tooltip_text(Some(&crate::tr(
+                                        "Stop recording (software H.264)",
+                                    )));
+                                } else {
+                                    elapsed.set_text(&time);
+                                    button.set_tooltip_text(Some(&crate::tr("Stop recording")));
+                                }
                             };
                             update();
                             timer.replace(Some(glib::timeout_add_local(

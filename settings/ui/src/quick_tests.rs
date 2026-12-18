@@ -513,6 +513,9 @@ fn quick_panels() {
                         .count(),
                     5
                 );
+                assert!(find(&card, &|widget| widget.downcast_ref::<gtk::Label>().is_some_and(|label|
+                    label.text() == "Studio monitor"
+                        && label.tooltip_text().as_deref() == Some("Studio monitor (card0-DP-2)"))).is_some());
                 let scale = find(&card, &|w| w.is::<gtk::Scale>())
                     .unwrap()
                     .downcast::<gtk::Scale>()

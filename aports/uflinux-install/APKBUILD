@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-install
 pkgver=0.1.0
-pkgrel=78
+pkgrel=79
 pkgdesc="UFlinux graphical, text and mounted-target installer"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -65,7 +65,7 @@ check() {
 }
 package() {
 	# The release and setup helpers are built by a separate package job.
-	depends="uflinux-release uflinux-setup-common uflinux-settings-system>=0.1.0-r67 connman-vpn
+	depends="uflinux-release uflinux-setup-common uflinux-settings-system>=0.1.0-r70 connman-vpn
 		python3 doas alpine-conf util-linux util-linux-misc
 		sfdisk xfsprogs f2fs-tools e2fsprogs dosfstools shadow lsblk wipefs eudev
 		icu-data-full tzdata xkeyboard-config xkeyboard-config-lang gtk4.0>=4.24 libadwaita>=1.10"
@@ -95,7 +95,7 @@ package() {
 
 # The builder prepends the digest of the deterministic workspace archive.
 sha512sums="
-0b08e2d4d34730ea047aa312d85847340f5532916ef19615e71671cfbf04fe853b58c3513035a8a67040edbd11774caa3b1365a9008f183bbc7a9b87d533b88a  uflinux-install
+4b5817e1ea0dd3b1481c4aa7938c12c2d66ac46a323674dc4d9b9b9cdfe73ac35af4ff4b9e6eebf30741a08dc7e918b2d2709d79ea1a575eadbb186d1760102b  uflinux-install
 e31e8545b2819034f5b276a0cb46f67512c54e891111623c5e1dc6fb96326de87783ba6f7b20659a7688bfc9eb1b298602a4a1c90b8e738b07f4804e40c478b5  uflinux-install-cs.po
 23dab1f9b384436afaf37eadbf6a2d982a90ab32c11302430b979283b0b17750586924b6e379a0679e978fe1a3da9997f2bd5227cbf652b5903c6daeb2025666  uflinux-install-af.po
 2d11d0f0c5a77f982c89c7b0b6cc414ce78105a5a0791b5a17232a792fbd37493de1b13ec54b7110df617adde605bbd220ddbb57d497a4b180640a2cc3fdfef3  uflinux-install-am.po

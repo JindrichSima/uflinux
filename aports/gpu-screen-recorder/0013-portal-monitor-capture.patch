@@ -1,0 +1,894 @@
+diff --git a/include/args_parser.h b/include/args_parser.h
+index c60314b..ae184ca 100644
+--- a/include/args_parser.h
++++ b/include/args_parser.h
+@@ -9,7 +9,7 @@
+ 
+ typedef struct gsr_egl gsr_egl;
+ 
+-#define NUM_ARGS 41
++#define NUM_ARGS 43
+ 
+ typedef enum {
+     GSR_CAPTURE_SOURCE_TYPE_WINDOW,
+@@ -60,7 +60,7 @@ typedef struct {
+ /* These return the exit code that gpu-screen-recorder should exit with */
+ typedef struct {
+     int (*version)(void *userdata);
+-    int (*info)(void *userdata);
++    int (*info)(bool portal, void *userdata);
+     int (*list_audio_devices)(void *userdata);
+     int (*list_application_audio)(void *userdata);
+     int (*list_v4l2_devices)(void *userdata);
+diff --git a/include/capture/portal.h b/include/capture/portal.h
+index 74cdba9..5bbc833 100644
+--- a/include/capture/portal.h
++++ b/include/capture/portal.h
+@@ -1,12 +1,16 @@
+ #ifndef GSR_CAPTURE_PORTAL_H
+ #define GSR_CAPTURE_PORTAL_H
+ 
++#include <stdatomic.h>
+ #include "capture.h"
+ 
+ typedef struct {
+     gsr_egl *egl;
+     bool record_cursor;
+     bool restore_portal_session;
++    bool portal_monitor;
++    const char *portal_crop;
++    const atomic_int *portal_running;
+     /* If this is set to NULL then this defaults to $XDG_CONFIG_HOME/gpu-screen-recorder/restore_token ($XDG_CONFIG_HOME defaults to $HOME/.config) */
+     const char *portal_session_token_filepath;
+     vec2i output_resolution;
+diff --git a/include/cli/commands.h b/include/cli/commands.h
+index 9ab00f0..b995502 100644
+--- a/include/cli/commands.h
++++ b/include/cli/commands.h
+@@ -3,7 +3,9 @@
+ 
+ /* These are the |args_handlers| of the argument parser. They return the exit code that gpu-screen-recorder should exit with */
+ int version_command(void *userdata);
+-int info_command(void *userdata);
++#include <stdbool.h>
++
++int info_command(bool portal, void *userdata);
+ int list_audio_devices_command(void *userdata);
+ int list_application_audio_command(void *userdata);
+ int list_v4l2_devices(void *userdata);
+diff --git a/include/cuda.h b/include/cuda.h
+index 6e2958e..edb730d 100644
+--- a/include/cuda.h
++++ b/include/cuda.h
+@@ -102,13 +102,14 @@ typedef struct gsr_cuda gsr_cuda;
+ struct gsr_cuda {
+     void *library;
+     CUcontext cu_ctx;
++    CUdevice device;
+ 
+     CUresult (*cuInit)(unsigned int Flags);
+     CUresult (*cuDeviceGetCount)(int *count);
+     CUresult (*cuDeviceGet)(CUdevice *device, int ordinal);
+     CUresult (*cuDeviceGetByPCIBusId)(CUdevice *dev, const char *pciBusId);
+-    CUresult (*cuCtxCreate_v2)(CUcontext *pctx, unsigned int flags, CUdevice dev);
+-    CUresult (*cuCtxDestroy_v2)(CUcontext ctx);
++    CUresult (*cuDevicePrimaryCtxRetain)(CUcontext *ctx, CUdevice dev);
++    CUresult (*cuDevicePrimaryCtxRelease_v2)(CUdevice dev);
+     CUresult (*cuCtxPushCurrent_v2)(CUcontext ctx);
+     CUresult (*cuCtxPopCurrent_v2)(CUcontext *pctx);
+     CUresult (*cuGetErrorString)(CUresult error, const char **pStr);
+diff --git a/include/dbus.h b/include/dbus.h
+index 0b779bf..b184bf5 100644
+--- a/include/dbus.h
++++ b/include/dbus.h
+@@ -1,6 +1,7 @@
+ #ifndef GSR_DBUS_H
+ #define GSR_DBUS_H
+ 
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+ #include <dbus/dbus.h>
+@@ -22,6 +23,7 @@ typedef enum {
+ 
+ typedef struct {
+     DBusConnection *con;
++    const atomic_int *portal_running;
+     DBusError err;
+     char random_str[DBUS_RANDOM_STR_SIZE + 1];
+     unsigned int handle_counter;
+@@ -30,6 +32,11 @@ typedef struct {
+     char *screencast_restore_token;
+ } gsr_dbus;
+ 
++typedef struct {
++    int32_t x, y, width, height;
++    bool has_position, has_size;
++} gsr_portal_stream_geometry;
++
+ /* Blocking. TODO: Make non-blocking */
+ bool gsr_dbus_init(gsr_dbus *self, const char *screencast_restore_token);
+ void gsr_dbus_deinit(gsr_dbus *self);
+@@ -41,9 +48,10 @@ int gsr_dbus_screencast_create_session(gsr_dbus *self, char **session_handle);
+     |capture_type| is a bitmask of gsr_portal_capture_type values. gsr_portal_capture_type values that are not supported by the desktop portal will be ignored.
+     |gsr_portal_cursor_mode| is a bitmask of gsr_portal_cursor_mode values. gsr_portal_cursor_mode values that are not supported will be ignored.
+ */
+-int gsr_dbus_screencast_select_sources(gsr_dbus *self, const char *session_handle, uint32_t capture_type, uint32_t cursor_mode);
+-int gsr_dbus_screencast_start(gsr_dbus *self, const char *session_handle, uint32_t *pipewire_node);
++int gsr_dbus_screencast_select_sources(gsr_dbus *self, const char *session_handle, uint32_t capture_type, uint32_t cursor_mode, bool persist);
++int gsr_dbus_screencast_start(gsr_dbus *self, const char *session_handle, uint32_t *pipewire_node, gsr_portal_stream_geometry *geometry);
+ bool gsr_dbus_screencast_open_pipewire_remote(gsr_dbus *self, const char *session_handle, int *pipewire_fd);
++void gsr_dbus_screencast_close(gsr_dbus *self, const char *session_handle);
+ const char* gsr_dbus_screencast_get_restore_token(gsr_dbus *self);
+ 
+ #endif /* GSR_DBUS_H */
+diff --git a/include/recorder/settings.h b/include/recorder/settings.h
+index 1cd35d4..b262263 100644
+--- a/include/recorder/settings.h
++++ b/include/recorder/settings.h
+@@ -1,6 +1,7 @@
+ #ifndef GSR_RECORDER_SETTINGS_H
+ #define GSR_RECORDER_SETTINGS_H
+ 
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+ #include "../defs.h"
+@@ -38,6 +39,9 @@ typedef struct {
+     bool record_cursor;
+     bool date_folders;
+     bool restore_portal_session;
++    bool portal_monitor;
++    const char *portal_crop;
++    const atomic_int *portal_running;
+     bool restart_replay_on_save;
+     bool write_first_frame_ts;
+     bool is_replaying;
+diff --git a/src/args_parser.c b/src/args_parser.c
+index f2e3798..2140c0d 100644
+--- a/src/args_parser.c
++++ b/src/args_parser.c
+@@ -298,6 +298,8 @@ static bool args_parser_set_values(args_parser *self) {
+     self->settings.record_cursor = args_get_boolean_by_key(self->args, NUM_ARGS, "-cursor", true);
+     self->settings.date_folders = args_get_boolean_by_key(self->args, NUM_ARGS, "-df", false);
+     self->settings.restore_portal_session = args_get_boolean_by_key(self->args, NUM_ARGS, "-restore-portal-session", false);
++    self->settings.portal_monitor = args_get_boolean_by_key(self->args, NUM_ARGS, "-portal-monitor", false);
++    self->settings.portal_crop = args_get_value_by_key(self->args, NUM_ARGS, "-portal-crop");
+     self->settings.restart_replay_on_save = args_get_boolean_by_key(self->args, NUM_ARGS, "-restart-replay-on-save", false);
+     const bool overclock = args_get_boolean_by_key(self->args, NUM_ARGS, "-oc", false);
+     self->settings.fallback_cpu_encoding = args_get_boolean_by_key(self->args, NUM_ARGS, "-fallback-cpu-encoding", false);
+@@ -527,8 +529,8 @@ args_parse_result args_parser_parse(args_parser *self, int argc, char **argv, co
+         return ARGS_PARSE_RESULT_ERROR;
+     }
+ 
+-    if(argc == 2 && strcmp(argv[1], "--info") == 0) {
+-        *command_exit_code = arg_handlers->info(userdata);
++    if(argc == 2 && (strcmp(argv[1], "--info") == 0 || strcmp(argv[1], "--info=portal") == 0)) {
++        *command_exit_code = arg_handlers->info(strcmp(argv[1], "--info=portal") == 0, userdata);
+         return ARGS_PARSE_RESULT_COMMAND_HANDLED;
+     }
+ 
+@@ -599,6 +601,8 @@ args_parse_result args_parser_parse(args_parser *self, int argc, char **argv, co
+     self->args[arg_index++] = (Arg){ .key = "-cursor",                        .optional = true,  .list = false, .type = ARG_TYPE_BOOLEAN };
+     self->args[arg_index++] = (Arg){ .key = "-keyint",                        .optional = true,  .list = false, .type = ARG_TYPE_DOUBLE, .integer_value_min = 0, .integer_value_max = 500 };
+     self->args[arg_index++] = (Arg){ .key = "-restore-portal-session",        .optional = true,  .list = false, .type = ARG_TYPE_BOOLEAN };
++    self->args[arg_index++] = (Arg){ .key = "-portal-monitor", .optional = true, .list = false, .type = ARG_TYPE_BOOLEAN };
++    self->args[arg_index++] = (Arg){ .key = "-portal-crop",    .optional = true, .list = false, .type = ARG_TYPE_STRING };
+     self->args[arg_index++] = (Arg){ .key = "-portal-session-token-filepath", .optional = true,  .list = false, .type = ARG_TYPE_STRING  };
+     self->args[arg_index++] = (Arg){ .key = "-encoder",                       .optional = true,  .list = false, .type = ARG_TYPE_ENUM, .enum_values = video_encoder_enums, .num_enum_values = sizeof(video_encoder_enums)/sizeof(ArgEnum) };
+     self->args[arg_index++] = (Arg){ .key = "-v4l2-device",                   .optional = true,  .list = false, .type = ARG_TYPE_STRING  };
+diff --git a/src/capture/portal.c b/src/capture/portal.c
+index 5ef3f18..505fcc5 100644
+--- a/src/capture/portal.c
++++ b/src/capture/portal.c
+@@ -31,6 +31,8 @@ typedef struct {
+ 
+     gsr_pipewire_video pipewire;
+     vec2i capture_size;
++    gsr_portal_stream_geometry geometry;
++    int crop[8];
+ 
+     gsr_map_texture_output pipewire_data;
+ 
+@@ -67,6 +69,9 @@ static void gsr_capture_portal_stop(gsr_capture_portal *self) {
+ 
+     gsr_capture_portal_cleanup_plane_fds(self);
+     gsr_pipewire_video_deinit(&self->pipewire);
++    gsr_dbus_screencast_close(&self->dbus, self->session_handle);
++    free(self->session_handle);
++    self->session_handle = NULL;
+     gsr_dbus_deinit(&self->dbus);
+ }
+ 
+@@ -193,6 +198,7 @@ static int gsr_capture_portal_setup_dbus(gsr_capture_portal *self, int *pipewire
+ 
+     if(!gsr_dbus_init(&self->dbus, restore_token))
+         return -1;
++    self->dbus.portal_running = self->params.portal_running;
+ 
+     gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_setup_dbus: CreateSession");
+     response_status = gsr_dbus_screencast_create_session(&self->dbus, &self->session_handle);
+@@ -202,23 +208,36 @@ static int gsr_capture_portal_setup_dbus(gsr_capture_portal *self, int *pipewire
+     }
+ 
+     gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_setup_dbus: SelectSources");
+-    response_status = gsr_dbus_screencast_select_sources(&self->dbus, self->session_handle, GSR_PORTAL_CAPTURE_TYPE_ALL, self->params.record_cursor ? GSR_PORTAL_CURSOR_MODE_METADATA : GSR_PORTAL_CURSOR_MODE_HIDDEN);
++    const bool expect_monitor = self->params.portal_monitor || self->params.portal_crop;
++    const uint32_t type = expect_monitor ? GSR_PORTAL_CAPTURE_TYPE_MONITOR : GSR_PORTAL_CAPTURE_TYPE_ALL;
++    const uint32_t cursor = self->params.record_cursor ? GSR_PORTAL_CURSOR_MODE_METADATA : GSR_PORTAL_CURSOR_MODE_HIDDEN;
++    response_status = gsr_dbus_screencast_select_sources(&self->dbus, self->session_handle, type, cursor, self->params.restore_portal_session);
+     if(response_status != 0) {
+         gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_capture_portal_setup_dbus: SelectSources failed");
+         return response_status;
+     }
+ 
+     gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_setup_dbus: Start");
+-    response_status = gsr_dbus_screencast_start(&self->dbus, self->session_handle, pipewire_node);
++    self->geometry = (gsr_portal_stream_geometry){0};
++    response_status = gsr_dbus_screencast_start(
++        &self->dbus, self->session_handle, pipewire_node, expect_monitor ? &self->geometry : NULL);
+     if(response_status != 0) {
+         gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_capture_portal_setup_dbus: Start failed");
+         return response_status;
+     }
+ 
+     const char *screencast_restore_token = gsr_dbus_screencast_get_restore_token(&self->dbus);
+-    if(screencast_restore_token)
++    if(self->params.restore_portal_session && screencast_restore_token)
+         gsr_capture_portal_save_restore_token(screencast_restore_token, self->params.portal_session_token_filepath);
+ 
++    if(self->params.portal_crop &&
++       (!self->geometry.has_position || !self->geometry.has_size ||
++        self->geometry.x != self->crop[4] || self->geometry.y != self->crop[5] ||
++        self->geometry.width != self->crop[6] || self->geometry.height != self->crop[7])) {
++        gsr_log(GSR_LOG_LEVEL_ERROR, "Share the display where you selected the recording area");
++        return -1;
++    }
++
+     gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_setup_dbus: OpenPipeWireRemote");
+     if(!gsr_dbus_screencast_open_pipewire_remote(&self->dbus, self->session_handle, pipewire_fd)) {
+         gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_capture_portal_setup_dbus: OpenPipeWireRemote failed");
+@@ -229,14 +248,35 @@ static int gsr_capture_portal_setup_dbus(gsr_capture_portal *self, int *pipewire
+     return 0;
+ }
+ 
++static void gsr_capture_portal_source_rect(const gsr_capture_portal *self, vec2i *pos, vec2i *size) {
++    const int width = self->pipewire_data.region.width;
++    const int height = self->pipewire_data.region.height;
++    *pos = (vec2i){self->pipewire_data.region.x, self->pipewire_data.region.y};
++    *size = (vec2i){width, height};
++    if(!self->params.portal_crop)
++        return;
++
++    const int left = (int)((int64_t)self->crop[0] * width / self->crop[6]);
++    const int top = (int)((int64_t)self->crop[1] * height / self->crop[7]);
++    const int right = (int)((int64_t)(self->crop[0] + self->crop[2]) * width / self->crop[6]);
++    const int bottom = (int)((int64_t)(self->crop[1] + self->crop[3]) * height / self->crop[7]);
++    pos->x += left;
++    pos->y += top;
++    *size = (vec2i){(right - left) & ~1, (bottom - top) & ~1};
++}
++
+ static bool gsr_capture_portal_get_frame_dimensions(gsr_capture_portal *self) {
+     gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_start: waiting for pipewire negotiation");
+ 
+     const double start_time = clock_get_monotonic_seconds();
+     while(clock_get_monotonic_seconds() - start_time < 5.0) {
+         if(gsr_pipewire_video_map_texture(&self->pipewire, self->texture_map, &self->pipewire_data)) {
+-            self->capture_size.x = self->pipewire_data.region.width;
+-            self->capture_size.y = self->pipewire_data.region.height;
++            vec2i source_pos;
++            gsr_capture_portal_source_rect(self, &source_pos, &self->capture_size);
++            if(self->capture_size.x <= 0 || self->capture_size.y <= 0) {
++                gsr_log(GSR_LOG_LEVEL_ERROR, "The selected area has no usable video pixels");
++                return false;
++            }
+             gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_start: pipewire negotiation finished");
+             return true;
+         }
+@@ -252,7 +292,9 @@ static int gsr_capture_portal_setup(gsr_capture_portal *self, int fps) {
+ 
+     int pipewire_fd = 0;
+     uint32_t pipewire_node = 0;
+-    const int response_status = gsr_capture_portal_setup_dbus(self, &pipewire_fd, &pipewire_node);
++    int response_status = gsr_capture_portal_setup_dbus(self, &pipewire_fd, &pipewire_node);
++    if(response_status != 0 && self->params.portal_running && !atomic_load(self->params.portal_running))
++        response_status = 1;
+     if(response_status != 0) {
+         // Response status values:
+         // 0: Success, the request is carried out
+@@ -263,6 +305,8 @@ static int gsr_capture_portal_setup(gsr_capture_portal *self, int fps) {
+             gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_capture_portal_setup: desktop portal capture failed. Either you Wayland compositor doesn't support desktop portal capture or it's incorrectly setup on your system");
+             return 50;
+         } else if(response_status == 1) {
++            if(self->params.portal_monitor)
++                fprintf(stderr, "uflinux-recording-cancelled\n");
+             gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_capture_portal_setup: desktop portal capture failed. It seems like desktop portal capture was canceled by the user.");
+             return PORTAL_CAPTURE_CANCELED_BY_USER_EXIT_CODE;
+         } else {
+@@ -287,6 +331,17 @@ static int gsr_capture_portal_setup(gsr_capture_portal *self, int fps) {
+ 
+ static int gsr_capture_portal_start(gsr_capture *cap, gsr_capture_metadata *capture_metadata) {
+     gsr_capture_portal *self = cap->priv;
++    if(self->params.portal_crop) {
++        int *r = self->crop;
++        char tail;
++        if(sscanf(self->params.portal_crop, "%d,%d,%d,%d,%d,%d,%d,%d%c",
++                  &r[0], &r[1], &r[2], &r[3], &r[4], &r[5], &r[6], &r[7], &tail) != 8 ||
++           r[0] < 0 || r[1] < 0 || r[2] <= 0 || r[3] <= 0 ||
++           r[6] <= 0 || r[7] <= 0 || (int64_t)r[0] + r[2] > r[6] || (int64_t)r[1] + r[3] > r[7]) {
++            gsr_log(GSR_LOG_LEVEL_ERROR, "The selected capture area is invalid");
++            return -1;
++        }
++    }
+ 
+     const int result = gsr_capture_portal_setup(self, capture_metadata->fps);
+     if(result != 0) {
+@@ -330,6 +385,10 @@ static void gsr_capture_portal_pre_capture(gsr_capture *cap, gsr_capture_metadat
+         return;
+ 
+     if(gsr_pipewire_video_should_restart(&self->pipewire)) {
++        if(self->params.portal_monitor) {
++            self->should_stop = true;
++            return;
++        }
+         gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_pre_capture: pipewire capture was paused, trying to start capture again");
+         gsr_capture_portal_stop(self);
+         const int result = gsr_capture_portal_setup(self, capture_metadata->fps);
+@@ -343,9 +402,15 @@ static void gsr_capture_portal_pre_capture(gsr_capture *cap, gsr_capture_metadat
+     /* TODO: Handle formats other than RGB(A) */
+     if(self->pipewire_data.num_dmabuf_data == 0) {
+         if(gsr_pipewire_video_map_texture(&self->pipewire, self->texture_map, &self->pipewire_data)) {
+-            if(self->pipewire_data.region.width != self->capture_size.x || self->pipewire_data.region.height != self->capture_size.y) {
+-                self->capture_size.x = self->pipewire_data.region.width;
+-                self->capture_size.y = self->pipewire_data.region.height;
++            vec2i source_pos, source_size;
++            gsr_capture_portal_source_rect(self, &source_pos, &source_size);
++            if(source_size.x <= 0 || source_size.y <= 0) {
++                self->stop_is_error = true;
++                self->should_stop = true;
++                return;
++            }
++            if(source_size.x != self->capture_size.x || source_size.y != self->capture_size.y) {
++                self->capture_size = source_size;
+                 color_conversion->schedule_clear = true;
+             }
+         } else if(self->pipewire_data.texture_width == 0) {
+@@ -379,11 +444,12 @@ static int gsr_capture_portal_capture(gsr_capture *cap, gsr_capture_metadata *ca
+     //self->params.egl->glFlush();
+     //self->params.egl->glFinish();
+ 
+-    // TODO: Handle region crop
++    vec2i source_pos, source_size;
++    gsr_capture_portal_source_rect(self, &source_pos, &source_size);
+ 
+     gsr_color_conversion_draw(color_conversion, self->pipewire_data.using_external_image ? self->texture_map.external_texture_id : self->texture_map.texture_id,
+        target_pos, output_size,
+-       (vec2i){self->pipewire_data.region.x, self->pipewire_data.region.y}, (vec2i){self->pipewire_data.region.width, self->pipewire_data.region.height}, actual_texture_size,
++       source_pos, source_size, actual_texture_size,
+        gsr_monitor_rotation_to_rotation(self->pipewire_data.rotation), capture_metadata->flip, GSR_SOURCE_COLOR_RGB, self->pipewire_data.using_external_image);
+ 
+     if(self->params.record_cursor && self->texture_map.cursor_texture_id > 0 && self->pipewire_data.cursor_region.width > 0) {
+@@ -394,8 +460,8 @@ static int gsr_capture_portal_capture(gsr_capture *cap, gsr_capture_metadata *ca
+ 
+         /* The cursor position is relative to the video buffer, remove the crop offset to make it relative to the visible video content */
+         const vec2i cursor_pos = {
+-            target_pos.x + ((self->pipewire_data.cursor_region.x - self->pipewire_data.region.x) * scale.x),
+-            target_pos.y + ((self->pipewire_data.cursor_region.y - self->pipewire_data.region.y) * scale.y)
++            target_pos.x + ((self->pipewire_data.cursor_region.x - source_pos.x) * scale.x),
++            target_pos.y + ((self->pipewire_data.cursor_region.y - source_pos.y) * scale.y)
+         };
+ 
+         self->params.egl->glEnable(GL_SCISSOR_TEST);
+diff --git a/src/cli/commands.c b/src/cli/commands.c
+index a243d1b..e71d2ac 100644
+--- a/src/cli/commands.c
++++ b/src/cli/commands.c
+@@ -265,10 +265,10 @@ int version_command(void *userdata) {
+     return 0;
+ }
+ 
+-int info_command(void *userdata) {
++int info_command(bool portal, void *userdata) {
+     (void)userdata;
+     gsr_windowing windowing;
+-    const gsr_windowing_params windowing_params = { .monitor_capture = true };
++    const gsr_windowing_params windowing_params = { .monitor_capture = !portal };
+     if(gsr_windowing_init(&windowing, &windowing_params) != GSR_ERROR_OK)
+         return 1;
+ 
+diff --git a/src/cli/main.c b/src/cli/main.c
+index 82af85b..d14a50b 100644
+--- a/src/cli/main.c
++++ b/src/cli/main.c
+@@ -526,6 +526,9 @@ static int run(args_parser *arg_parser) {
+     const Arg *ipc_arg = args_parser_get_arg(arg_parser, "-ipc");
+     assert(ipc_arg);
+ 
++    if(arg_parser->settings.portal_monitor)
++        arg_parser->settings.portal_running = &running;
++
+     const bool record_video = arg_parser->settings.capture_source != NULL;
+     if(record_video) {
+         const int parse_capture_sources_result = gsr_capture_sources_parse(&capture_sources, arg_parser->settings.capture_source, arg_parser->settings.region_position, arg_parser->settings.region_size);
+diff --git a/src/cuda.c b/src/cuda.c
+index da914c6..5e9d8f7 100644
+--- a/src/cuda.c
++++ b/src/cuda.c
+@@ -44,8 +44,8 @@ bool gsr_cuda_load(gsr_cuda *self, const char *card_path) {
+         { (void**)&self->cuDeviceGetCount, "cuDeviceGetCount" },
+         { (void**)&self->cuDeviceGet, "cuDeviceGet" },
+         { (void**)&self->cuDeviceGetByPCIBusId, "cuDeviceGetByPCIBusId" },
+-        { (void**)&self->cuCtxCreate_v2, "cuCtxCreate_v2" },
+-        { (void**)&self->cuCtxDestroy_v2, "cuCtxDestroy_v2" },
++        { (void**)&self->cuDevicePrimaryCtxRetain, "cuDevicePrimaryCtxRetain" },
++        { (void**)&self->cuDevicePrimaryCtxRelease_v2, "cuDevicePrimaryCtxRelease_v2" },
+         { (void**)&self->cuCtxPushCurrent_v2, "cuCtxPushCurrent_v2" },
+         { (void**)&self->cuCtxPopCurrent_v2, "cuCtxPopCurrent_v2" },
+         { (void**)&self->cuGetErrorString, "cuGetErrorString" },
+@@ -97,14 +97,24 @@ bool gsr_cuda_load(gsr_cuda *self, const char *card_path) {
+         }
+     }
+ 
+-    res = self->cuCtxCreate_v2(&self->cu_ctx, CU_CTX_SCHED_AUTO, cu_dev);
++    res = self->cuDevicePrimaryCtxRetain(&self->cu_ctx, cu_dev);
+     if(res != CUDA_SUCCESS) {
+         const char *err_str = "unknown";
+         self->cuGetErrorString(res, &err_str);
+-        gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_cuda_load failed: unable to create CUDA context, error: %s (result: %d)", err_str, res);
++        gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_cuda_load failed: unable to retain the primary CUDA context, error: %s (result: %d)", err_str, res);
+         goto fail;
+     }
+ 
++    res = self->cuCtxPushCurrent_v2(self->cu_ctx);
++    if(res != CUDA_SUCCESS) {
++        const char *err_str = "unknown";
++        self->cuGetErrorString(res, &err_str);
++        gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_cuda_load failed: unable to bind the CUDA context, error: %s (result: %d)", err_str, res);
++        self->cuDevicePrimaryCtxRelease_v2(cu_dev);
++        goto fail;
++    }
++
++    self->device = cu_dev;
+     self->library = lib;
+     return true;
+ 
+@@ -117,8 +127,9 @@ bool gsr_cuda_load(gsr_cuda *self, const char *card_path) {
+ void gsr_cuda_unload(gsr_cuda *self) {
+     if(self->library) {
+         if(self->cu_ctx) {
+-            self->cuCtxDestroy_v2(self->cu_ctx);
+-            self->cu_ctx = 0;
++            CUcontext previous = NULL;
++            self->cuCtxPopCurrent_v2(&previous);
++            self->cuDevicePrimaryCtxRelease_v2(self->device);
+         }
+         dlclose(self->library);
+     }
+diff --git a/src/dbus.c b/src/dbus.c
+index bde9950..569829b 100644
+--- a/src/dbus.c
++++ b/src/dbus.c
+@@ -10,9 +10,8 @@
+ #include <assert.h>
+ 
+ /* TODO: Make non-blocking when GPU Screen Recorder is turned into a library */
+-/* TODO: Make sure responses matches the requests */
+ 
+-#define DESKTOP_PORTAL_SIGNAL_RULE "type='signal',interface='org.freedesktop.Portal.Request'"
++#define DESKTOP_PORTAL_SIGNAL_RULE "type='signal',sender='org.freedesktop.portal.Desktop',interface='org.freedesktop.portal.Request',member='Response'"
+ 
+ typedef enum {
+     DICT_TYPE_STRING,
+@@ -278,6 +277,20 @@ static bool dbus_add_dict(DBusMessageIter *it, const dict_entry *entries, int nu
+ }
+ 
+ /* If |response_msg| is NULL then we dont wait for a response signal */
++static void close_portal_object(gsr_dbus *self, const char *path, const char *interface) {
++    if(!self->con || !path)
++        return;
++
++    DBusMessage *message = dbus_message_new_method_call(
++        "org.freedesktop.portal.Desktop", path, interface, "Close");
++    if(message) {
++        dbus_message_set_no_reply(message, TRUE);
++        if(dbus_connection_send(self->con, message, NULL))
++            dbus_connection_flush(self->con);
++        dbus_message_unref(message);
++    }
++}
++
+ static bool gsr_dbus_call_screencast_method(gsr_dbus *self, const char *method_name, const char *session_handle, const char *parent_window, const dict_entry *entries, int num_entries, int *resp_fd, DBusMessage **response_msg) {
+     if(resp_fd)
+         *resp_fd = -1;
+@@ -349,14 +362,14 @@ static bool gsr_dbus_call_screencast_method(gsr_dbus *self, const char *method_n
+     dbus_pending_call_unref(pending);
+     pending = NULL;
+ 
++    const char *request_path = NULL;
+     DBusMessageIter resp_args;
+     if(!dbus_message_iter_init(msg, &resp_args)) {
+         gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_dbus_call_screencast_method: response message is missing arguments");
+         dbus_message_unref(msg);
+         return false;
+     } else if (DBUS_TYPE_OBJECT_PATH == dbus_message_iter_get_arg_type(&resp_args)) {
+-        const char *res = NULL;
+-        dbus_message_iter_get_basic(&resp_args, &res);
++        dbus_message_iter_get_basic(&resp_args, &request_path);
+     } else if(DBUS_TYPE_UNIX_FD == dbus_message_iter_get_arg_type(&resp_args)) {
+         int fd = -1;
+         dbus_message_iter_get_basic(&resp_args, &fd);
+@@ -378,29 +391,30 @@ static bool gsr_dbus_call_screencast_method(gsr_dbus *self, const char *method_n
+         // TODO: Check dbus_error_is_set?
+     }
+ 
+-    dbus_message_unref(msg);
+-    if(!response_msg)
+-        return true;
++    if(!response_msg || !request_path) {
++        dbus_message_unref(msg);
++        return !response_msg;
++    }
+ 
+-    /* TODO: Add timeout, but take into consideration user interactive signals (such as selecting a monitor to capture for ScreenCast) */
+-    for (;;) {
+-        const int timeout_milliseconds = 10;
+-        dbus_connection_read_write(self->con, timeout_milliseconds);
++    while(dbus_connection_read_write(self->con, 100)) {
++        if(self->portal_running && !atomic_load(self->portal_running)) {
++            close_portal_object(self, request_path, "org.freedesktop.portal.Request");
++            break;
++        }
+         *response_msg = dbus_connection_pop_message(self->con);
+-
+         if(!*response_msg)
+             continue;
+ 
+-        if(!dbus_message_is_signal(*response_msg, "org.freedesktop.portal.Request", "Response")) {
+-            dbus_message_unref(*response_msg);
+-            *response_msg = NULL;
+-            continue;
+-        }
++        if(dbus_message_is_signal(*response_msg, "org.freedesktop.portal.Request", "Response") &&
++           dbus_message_has_path(*response_msg, request_path))
++            break;
+ 
+-        break;
++        dbus_message_unref(*response_msg);
++        *response_msg = NULL;
+     }
+ 
+-    return true;
++    dbus_message_unref(msg);
++    return *response_msg != NULL;
+ }
+ 
+ static int gsr_dbus_get_response_status(DBusMessageIter *resp_args) {
+@@ -639,7 +653,7 @@ static uint32_t unset_unsupported_cursor_modes(uint32_t requested_cursor_modes,
+     return requested_cursor_modes;
+ }
+ 
+-int gsr_dbus_screencast_select_sources(gsr_dbus *self, const char *session_handle, uint32_t capture_type, uint32_t cursor_mode) {
++int gsr_dbus_screencast_select_sources(gsr_dbus *self, const char *session_handle, uint32_t capture_type, uint32_t cursor_mode, bool persist) {
+     assert(session_handle);
+ 
+     uint32_t available_source_types = 0;
+@@ -687,9 +701,9 @@ int gsr_dbus_screencast_select_sources(gsr_dbus *self, const char *session_handl
+         num_arg_dict = 5;
+         args[4].key = "persist_mode";
+         args[4].value_type = DICT_TYPE_UINT32;
+-        args[4].u32 = 2; /* persist until explicitly revoked */
++        args[4].u32 = persist ? 2 : 0;
+ 
+-        if(self->screencast_restore_token && self->screencast_restore_token[0]) {
++        if(persist && self->screencast_restore_token && self->screencast_restore_token[0]) {
+             num_arg_dict = 6;
+ 
+             args[5].key = "restore_token";
+@@ -733,7 +747,45 @@ int gsr_dbus_screencast_select_sources(gsr_dbus *self, const char *session_handl
+     return 0;
+ }
+ 
+-static dbus_uint32_t screencast_stream_get_pipewire_node(DBusMessageIter *iter) {
++static bool get_stream_pair(DBusMessageIter *value, int32_t *first, int32_t *second) {
++    if(dbus_message_iter_get_arg_type(value) != DBUS_TYPE_VARIANT)
++        return false;
++    DBusMessageIter variant, pair;
++    dbus_message_iter_recurse(value, &variant);
++    if(dbus_message_iter_get_arg_type(&variant) != DBUS_TYPE_STRUCT)
++        return false;
++    dbus_message_iter_recurse(&variant, &pair);
++    if(dbus_message_iter_get_arg_type(&pair) != DBUS_TYPE_INT32)
++        return false;
++    dbus_message_iter_get_basic(&pair, first);
++    if(!dbus_message_iter_next(&pair) || dbus_message_iter_get_arg_type(&pair) != DBUS_TYPE_INT32)
++        return false;
++    dbus_message_iter_get_basic(&pair, second);
++    return true;
++}
++
++static void screencast_stream_get_geometry(DBusMessageIter *iter, gsr_portal_stream_geometry *geometry) {
++    if(!dbus_message_iter_next(iter) || dbus_message_iter_get_arg_type(iter) != DBUS_TYPE_ARRAY)
++        return;
++    DBusMessageIter properties;
++    dbus_message_iter_recurse(iter, &properties);
++    while(dbus_message_iter_get_arg_type(&properties) == DBUS_TYPE_DICT_ENTRY) {
++        DBusMessageIter entry;
++        dbus_message_iter_recurse(&properties, &entry);
++        const char *key = NULL;
++        if(dbus_message_iter_get_arg_type(&entry) == DBUS_TYPE_STRING)
++            dbus_message_iter_get_basic(&entry, &key);
++        if(key && dbus_message_iter_next(&entry)) {
++            if(strcmp(key, "position") == 0)
++                geometry->has_position = get_stream_pair(&entry, &geometry->x, &geometry->y);
++            else if(strcmp(key, "size") == 0)
++                geometry->has_size = get_stream_pair(&entry, &geometry->width, &geometry->height);
++        }
++        dbus_message_iter_next(&properties);
++    }
++}
++
++static dbus_uint32_t screencast_stream_get_pipewire_node(DBusMessageIter *iter, gsr_portal_stream_geometry *geometry) {
+     DBusMessageIter subiter;
+     dbus_message_iter_recurse(iter, &subiter);
+ 
+@@ -744,6 +796,8 @@ static dbus_uint32_t screencast_stream_get_pipewire_node(DBusMessageIter *iter)
+         if(dbus_message_iter_get_arg_type(&structiter) == DBUS_TYPE_UINT32) {
+             dbus_uint32_t data = 0;
+             dbus_message_iter_get_basic(&structiter, &data);
++            if(geometry)
++                screencast_stream_get_geometry(&structiter, geometry);
+             return data;
+         }
+     }
+@@ -751,7 +805,7 @@ static dbus_uint32_t screencast_stream_get_pipewire_node(DBusMessageIter *iter)
+     return 0;
+ }
+ 
+-int gsr_dbus_screencast_start(gsr_dbus *self, const char *session_handle, uint32_t *pipewire_node) {
++int gsr_dbus_screencast_start(gsr_dbus *self, const char *session_handle, uint32_t *pipewire_node, gsr_portal_stream_geometry *geometry) {
+     assert(session_handle);
+     *pipewire_node = 0;
+ 
+@@ -866,14 +920,17 @@ int gsr_dbus_screencast_start(gsr_dbus *self, const char *session_handle, uint32
+             }
+ 
+             int num_streams = dbus_message_iter_get_element_count(&variant_iter);
+-            //fprintf(stderr, "num streams: %d\n", num_streams);
++            if(geometry && num_streams != 1) {
++                gsr_log(GSR_LOG_LEVEL_ERROR, "Select exactly one display in the screen-sharing dialog");
++                goto error;
++            }
+             /* Skip over all streams except the last one, since kde can return multiple streams even if only 1 is requested. The last one is the valid one */
+             for(int i = 0; i < num_streams - 1; ++i) {
+-                screencast_stream_get_pipewire_node(&variant_iter);
++                dbus_message_iter_next(&variant_iter);
+             }
+ 
+             if(num_streams > 0) {
+-                *pipewire_node = screencast_stream_get_pipewire_node(&variant_iter);
++                *pipewire_node = screencast_stream_get_pipewire_node(&variant_iter, geometry);
+                 //fprintf(stderr, "pipewire node: %u\n", *pipewire_node);
+             }
+         }
+@@ -900,6 +957,10 @@ bool gsr_dbus_screencast_open_pipewire_remote(gsr_dbus *self, const char *sessio
+     return gsr_dbus_call_screencast_method(self, "OpenPipeWireRemote", session_handle, NULL, NULL, 0, pipewire_fd, NULL);
+ }
+ 
++void gsr_dbus_screencast_close(gsr_dbus *self, const char *session_handle) {
++    close_portal_object(self, session_handle, "org.freedesktop.portal.Session");
++}
++
+ const char* gsr_dbus_screencast_get_restore_token(gsr_dbus *self) {
+     return self->screencast_restore_token;
+ }
+diff --git a/src/encoder/video/video.c b/src/encoder/video/video.c
+index cf05b3b..257a6cc 100644
+--- a/src/encoder/video/video.c
++++ b/src/encoder/video/video.c
+@@ -2,6 +2,7 @@
+ #include "../../../include/egl.h"
+ 
+ #include <assert.h>
++#include <stdlib.h>
+ 
+ bool gsr_video_encoder_start(gsr_video_encoder *encoder, AVCodecContext *video_codec_context, AVFrame *frame) {
+     assert(!encoder->started);
+@@ -12,9 +13,14 @@ bool gsr_video_encoder_start(gsr_video_encoder *encoder, AVCodecContext *video_c
+ }
+ 
+ void gsr_video_encoder_destroy(gsr_video_encoder *encoder, AVCodecContext *video_codec_context) {
+-    assert(encoder->started);
+-    encoder->started = false;
+-    encoder->destroy(encoder, video_codec_context);
++    if(encoder->started) {
++        encoder->started = false;
++        encoder->destroy(encoder, video_codec_context);
++    } else {
++        /* Failed start callbacks have already released their resources. */
++        free(encoder->priv);
++        free(encoder);
++    }
+ }
+ 
+ void gsr_video_encoder_prepare_frame(gsr_video_encoder *encoder, AVFrame *frame, gsr_color_conversion *color_conversion) {
+diff --git a/src/recorder/capture_setup.c b/src/recorder/capture_setup.c
+index 828fb29..0c9c749 100644
+--- a/src/recorder/capture_setup.c
++++ b/src/recorder/capture_setup.c
+@@ -381,7 +381,10 @@ static gsr_capture* create_capture_impl(const gsr_recorder_settings *settings, g
+         memset(&portal_params, 0, sizeof(portal_params));
+         portal_params.egl = egl;
+         portal_params.record_cursor = settings->record_cursor;
+-        portal_params.restore_portal_session = settings->restore_portal_session;
++        portal_params.portal_monitor = settings->portal_monitor;
++        portal_params.portal_crop = settings->portal_crop;
++        portal_params.portal_running = settings->portal_running;
++        portal_params.restore_portal_session = settings->restore_portal_session && !settings->portal_monitor && !settings->portal_crop;
+         portal_params.portal_session_token_filepath = settings->portal_session_token_filepath;
+         portal_params.output_resolution = settings->output_resolution;
+         capture = gsr_capture_portal_create(&portal_params);
+diff --git a/src/recorder/codec_select.c b/src/recorder/codec_select.c
+index 2792a3f..7e359cb 100644
+--- a/src/recorder/codec_select.c
++++ b/src/recorder/codec_select.c
+@@ -640,6 +640,9 @@ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *se
+     get_supported_video_codecs(egl, settings->video_codec, settings->video_encoder == GSR_VIDEO_ENCODER_HW_CPU, true, &supported_video_codecs_non_vulkan);
+ 
+     gsr_supported_video_codecs supported_video_codecs_vulkan = supported_video_codecs_non_vulkan;
++    if(settings->video_codec == GSR_VIDEO_CODEC_AUTO && settings->video_encoder == GSR_VIDEO_ENCODER_HW_GPU) {
++        get_supported_video_codecs(egl, GSR_VIDEO_CODEC_H264_VULKAN, false, true, &supported_video_codecs_vulkan);
++    }
+ #ifdef GSR_V4L2_ENCODER
+     if(use_v4l2_encoder)
+         set_supported_video_codecs_ffmpeg(NULL, NULL, &supported_video_codecs_non_vulkan, egl->gpu_info.vendor);
+@@ -678,6 +681,16 @@ int select_video_codec_with_fallback(vec2i video_size, gsr_recorder_settings *se
+             }
+ 
+             if(settings->video_codec == (gsr_video_codec)-1) {
++                switch(select_appropriate_video_codec_automatically(video_size, false, &supported_video_codecs_vulkan)) {
++                    case GSR_VIDEO_CODEC_H264: settings->video_codec = GSR_VIDEO_CODEC_H264_VULKAN; break;
++                    case GSR_VIDEO_CODEC_HEVC: settings->video_codec = GSR_VIDEO_CODEC_HEVC_VULKAN; break;
++                    case GSR_VIDEO_CODEC_AV1: settings->video_codec = GSR_VIDEO_CODEC_AV1_VULKAN; break;
++                    default: break;
++                }
++                if(settings->video_codec != (gsr_video_codec)-1)
++                    supported_video_codecs = &supported_video_codecs_vulkan;
++            }
++            if(settings->video_codec == (gsr_video_codec)-1) {
+ #ifdef GSR_V4L2_ENCODER
+                 // No GPU encoder available. If a v4l2 mem2mem encoder exists (raspberry pi, radxa, rockchip, ...) then use it.
+                 gsr_supported_video_codecs v4l2_video_codecs;
+diff --git a/src/recorder/recorder.c b/src/recorder/recorder.c
+index e16ed23..46dc671 100644
+--- a/src/recorder/recorder.c
++++ b/src/recorder/recorder.c
+@@ -217,10 +217,7 @@ static int recorder_setup_encoder(gsr_recorder *self) {
+     return GSR_ERROR_OK;
+ }
+ 
+-static int recorder_setup_video_encoder(gsr_recorder *self) {
+-    if(self->audio_only)
+-        return GSR_ERROR_OK;
+-
++static int recorder_open_video_encoder(gsr_recorder *self) {
+     if(self->settings.video_encoder == GSR_VIDEO_ENCODER_HW_CPU && self->settings.video_codec != (gsr_video_codec)GSR_VIDEO_CODEC_AUTO && self->settings.video_codec != GSR_VIDEO_CODEC_H264) {
+         gsr_log(GSR_LOG_LEVEL_ERROR, "-encoder cpu was specified but a codec other than h264 was specified. -encoder cpu supports only h264 at the moment");
+         return GSR_ERROR_GENERIC;
+@@ -244,8 +241,6 @@ static int recorder_setup_video_encoder(gsr_recorder *self) {
+ 
+     const enum AVPixelFormat video_pix_fmt = get_pixel_format(self->settings.video_codec, self->egl->gpu_info.vendor, self->settings.pixel_format, self->settings.video_encoder == GSR_VIDEO_ENCODER_HW_CPU, self->settings.video_encoder == GSR_VIDEO_ENCODER_HW_V4L2);
+     self->video_codec_context = create_video_codec_context(video_pix_fmt, video_codec_f, self->egl, &self->settings, self->video_size.x, self->video_size.y);
+-    if(!self->settings.is_replaying)
+-        self->video_stream = create_stream(self->av_format_context, self->video_codec_context);
+ 
+     self->video_frame = av_frame_alloc();
+     if(!self->video_frame) {
+@@ -272,6 +267,60 @@ static int recorder_setup_video_encoder(gsr_recorder *self) {
+         return GSR_ERROR_GENERIC;
+     }
+ 
++    if(self->settings.video_encoder == GSR_VIDEO_ENCODER_HW_CPU) {
++        if(!open_video_software(self->video_codec_context, &self->settings)) {
++            return GSR_ERROR_GENERIC;
++        }
++    } else {
++        if(!open_video_hardware(self->video_codec_context, self->low_power, self->egl, &self->settings)) {
++            return GSR_ERROR_GENERIC;
++        }
++    }
++
++    return GSR_ERROR_OK;
++}
++
++static void recorder_clear_video_encoder(gsr_recorder *self) {
++    av_frame_free(&self->video_frame);
++    avcodec_free_context(&self->video_codec_context);
++    if(self->video_encoder) {
++        gsr_video_encoder_destroy(self->video_encoder, NULL);
++        self->video_encoder = NULL;
++    }
++}
++
++static int recorder_setup_video_encoder(gsr_recorder *self) {
++    if(self->audio_only)
++        return GSR_ERROR_OK;
++
++    const gsr_recorder_settings requested = self->settings;
++    const bool automatic_fallback = requested.portal_monitor &&
++        requested.video_codec == GSR_VIDEO_CODEC_AUTO &&
++        requested.fallback_cpu_encoding && strcmp(self->file_extension, "webm") != 0;
++
++    int result = recorder_open_video_encoder(self);
++    if(result != GSR_ERROR_OK && automatic_fallback && self->settings.video_encoder != GSR_VIDEO_ENCODER_HW_CPU) {
++        if(!video_codec_is_vulkan(self->settings.video_codec)) {
++            recorder_clear_video_encoder(self);
++            self->settings = requested;
++            self->settings.video_codec = GSR_VIDEO_CODEC_H264_VULKAN;
++            gsr_log(GSR_LOG_LEVEL_WARNING, "hardware encoder could not start, trying Vulkan H.264");
++            result = recorder_open_video_encoder(self);
++        }
++        if(result != GSR_ERROR_OK && self->settings.video_encoder != GSR_VIDEO_ENCODER_HW_CPU) {
++            recorder_clear_video_encoder(self);
++            self->settings = requested;
++            force_cpu_encoding(&self->settings);
++            gsr_log(GSR_LOG_LEVEL_WARNING, "hardware encoding failed, using software H.264");
++            result = recorder_open_video_encoder(self);
++        }
++    }
++    if(result != GSR_ERROR_OK)
++        return result;
++
++    if(!self->settings.is_replaying)
++        self->video_stream = create_stream(self->av_format_context, self->video_codec_context);
++
+     self->video_size.x = self->video_codec_context->width;
+     self->video_size.y = self->video_codec_context->height;
+     gsr_video_sources_update_with_real_video_size(self->video_sources, self->video_size);
+@@ -301,16 +350,6 @@ static int recorder_setup_video_encoder(gsr_recorder *self) {
+ 
+     self->output_color_conversion = self->plugins.num_plugins > 0 ? &self->plugins.color_conversion : &self->color_conversion;
+ 
+-    if(self->settings.video_encoder == GSR_VIDEO_ENCODER_HW_CPU) {
+-        if(!open_video_software(self->video_codec_context, &self->settings)) {
+-            return GSR_ERROR_GENERIC;
+-        }
+-    } else {
+-        if(!open_video_hardware(self->video_codec_context, self->low_power, self->egl, &self->settings)) {
+-            return GSR_ERROR_GENERIC;
+-        }
+-    }
+-
+     if(self->video_stream) {
+         avcodec_parameters_from_context(self->video_stream->codecpar, self->video_codec_context);
+         const size_t video_destination_id = gsr_encoder_add_recording_destination(&self->encoder, self->video_codec_context, self->av_format_context, self->video_stream, GSR_RECORDING_FIRST_PTS_CAPTURE_START);
+@@ -708,7 +747,12 @@ static void recorder_capture_and_encode_frame(gsr_recorder *self, bool damaged)
+             int ret = avcodec_send_frame(self->video_codec_context, self->video_frame);
+             if(ret == 0) {
+                 // TODO: Move to separate thread because this could write to network (for example when livestreaming)
+-                self->wrote_video_packet |= gsr_encoder_receive_packets(&self->encoder, self->video_codec_context, self->video_frame->pts, GSR_VIDEO_STREAM_INDEX);
++                const bool wrote_packet = gsr_encoder_receive_packets(&self->encoder, self->video_codec_context, self->video_frame->pts, GSR_VIDEO_STREAM_INDEX);
++                if(wrote_packet && !self->wrote_video_packet && self->settings.portal_monitor) {
++                    fprintf(stderr, "uflinux-recording-ready|%s\n",
++                            self->settings.video_encoder == GSR_VIDEO_ENCODER_HW_CPU ? "software" : "hardware");
++                }
++                self->wrote_video_packet |= wrote_packet;
+             } else {
+                 gsr_log(GSR_LOG_LEVEL_ERROR, "avcodec_send_frame failed, error: %s", gsr_av_error_to_string(ret));
+             }
+@@ -1034,14 +1078,7 @@ void gsr_recorder_destroy(gsr_recorder *self, bool exiting) {
+     if(self->color_conversion_initialized)
+         gsr_color_conversion_deinit(&self->color_conversion);
+ 
+-    if(self->video_frame)
+-        av_frame_free(&self->video_frame);
+-
+-    if(self->video_codec_context)
+-        avcodec_free_context(&self->video_codec_context);
+-
+-    if(self->video_encoder)
+-        gsr_video_encoder_destroy(self->video_encoder, NULL);
++    recorder_clear_video_encoder(self);
+ 
+     if(self->encoder_initialized)
+         gsr_encoder_deinit(&self->encoder, exiting);

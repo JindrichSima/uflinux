@@ -94,11 +94,20 @@ overlay or the keyboard. If Settings cannot be reached, capture also asks
 for an area. An explicit `--record --target window` returns an error.
 Both screenshots and recordings use Save location.
 Choose a folder or apply an absolute path. Clear and apply to restore the
-Screenshots folder under Pictures. Shift or Ctrl plus Print Screen starts a screen recording directly when Screen
-is selected in Settings. Click the red timer in the taskbar to stop the recording, or
+Screenshots folder under Pictures. Shift or Ctrl plus Print Screen starts a
+recording when Screen is selected in Settings. Share the display where you
+started the recording in the Wayland screen-sharing dialog. Select **Remember**
+in that dialog to skip it on future recordings of that display. The approval
+also applies when you record an area on that display.
+
+To revoke an approval, run `pila msg screen-shares` to find its ID, then run
+`pila msg forget-screen-share <id>`. The portal asks again when the approval
+can no longer be restored. Click the taskbar indicator to stop recording, or
 right-click it to pause and resume.
-Hardware encoding needs a VA-API driver; the desktop meta ships the Mesa gallium driver
-plus both Intel VA-API drivers (x86_64) so recording works out of the box on AMD and Intel GPUs.
+
+The codec list shows hardware encoders available to the recorder. Automatic
+tries hardware encoding and falls back to software H.264. The taskbar
+indicator shows **Software** when the recorder uses that fallback.
 On boards whose encoder is the Qualcomm Iris/Venus V4L2 device (for example the Arrow
 Dragon Q6A), the capture buffer is aligned to 128 by 32 before it reaches the encoder,
 which is what that device requires and what removes the padding artefact seen at other
@@ -183,19 +192,22 @@ working machine. The page lists each detected card with its PCI id and says
 whether the open module supports it. The open kernel module only drives Turing
 and newer GPUs, so a Maxwell, Pascal or Volta card is matched against a
 vendored denylist of PCI device ids, the page recommends staying on nouveau,
-and the switch is disabled. The kernel-side package it pulls in also carries
-the gpu-unlock module, which restores the full tensor core rate on RTX 20, 30
-and 40 cards. It stays inert until the machine opts in twice, by adding the
-`gpu-unlock` mkinitfs feature and `gpu_unlock.targets=` on the kernel command
-line, and the page edits neither the feature list nor the arguments of the
-entries it writes, so it neither offers nor needs that. The driver is built for
-64-bit x86 alone, so on the other architectures the page reports that no driver
-is published instead of offering an install that cannot resolve. Reading state
-costs the daemon one sysfs listing and one read-only round trip; installing and
-removing go through `org.uflinux.settings.nvidia`, and the kernel-side modeset
-requirement is satisfied by a modprobe drop-in rather than a boot argument,
-which is what keeps the new entry a copy of the stock one. Suspend works the
-same way: the driver ships an elogind `sleep.conf.d` drop-in that turns on
+and the switch is disabled. The NVIDIA kernel package also carries the
+`gpu-unlock` module for supported GeForce GPUs. UFLinux includes the module and
+firmware in the NVIDIA initramfs and requests `gpu_unlock.targets=all` in the
+NVIDIA Standard entry. NVIDIA Debug and NVIDIA TTY only bypass the unlock.
+On upgrade, UFLinux preserves an explicit target list or opt-out from the
+existing NVIDIA entries.
+
+The **GPU unlock** switch in Settings saves the policy for the next Standard
+boot. The current boot's result appears beside each card. A green checkmark
+means the module reported a successful unlock, a warning means the card was
+outside this boot's unlock targets, and an error means the unlock failed or
+could not be verified. Cards with the same model are identified by their full
+PCI addresses. Changing the switch uses the same `org.uflinux.settings.nvidia`
+authorization as installing or removing the driver. The driver is published
+for 64-bit x86. Its modeset setting comes from a modprobe drop-in. The driver
+also ships an elogind `sleep.conf.d` drop-in that turns on
 elogind's own `HandleNvidiaSleep`, so the GPU is quiesced before sleep without
 a vendor sleep hook, and `apk del` takes the drop-in away again. An option left
 enabled with the driver unloaded makes elogind abort the suspend, which is why
@@ -427,12 +439,18 @@ The **Variable refresh rate** switch appears only on displays that advertise
 adaptive sync. Searching for VRR takes you to a compatible monitor when one is
 available. See the [Pila integration notes](pila.md) for hardware limitations.
 
-DDC uses bounded asynchronous ddcutil VCP 0x10
-operations against a connected DRM/EDID identity; unsupported monitors show an
-unavailable state. Backlight values and device hotplug refresh through filtered
-eudev events; display changes and resume coalesce DDC rescans. DDC hardware-button
-changes need a rescan because the protocol supplies no push event. No hardware
-response is fabricated.
+UFLinux discovers external I²C and USB DDC/CI monitors with libddcutil. In
+**Displays → Monitor controls**, each monitor shows its hardware information and
+available picture, input, and power controls. Advanced VCP controls provide
+feature codes, reported values, and metadata. The page also exports diagnostics
+and saves or restores picture profiles. Quick settings shows brightness with the
+monitor model as its label and the connection in its tooltip.
+
+The helper rechecks monitor identity before writes. Some monitors report a
+partial capabilities list or disable controls in certain picture modes. Settings
+can still probe common controls and reports invalid values or failed writes.
+Display changes, device hotplug, and resume refresh the list. Changes made using
+the monitor's buttons are read on refresh.
 
 Audio controls use the PulseAudio client protocol against **pipewire-pulse**;
 PipeWire and WirePlumber remain the audio stack, without a PulseAudio server.

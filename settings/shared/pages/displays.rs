@@ -577,6 +577,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         parent.append(&dirty);
     }
     brightness(app, parent, Surface::Full);
+    #[cfg(uflinux_adwaita)]
+    super::full::monitors::section(app, parent);
     app.execute(
         Action::System {
             operation: SystemAction::DdcDiscover {},
@@ -615,9 +617,8 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
             .displays
             .brightness
             .iter()
-            .map(|b| b.id.as_str())
-            .collect::<Vec<_>>()
-            .join("|");
+            .map(|b| (b.id.clone(), b.name.clone(), b.model.clone()))
+            .collect::<Vec<_>>();
         let next = (next, s.displays.brightness_status.clone());
         if signature.borrow().as_ref() == Some(&next) {
             return;
@@ -637,11 +638,7 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
         for device in &s.displays.brightness {
             let id = device.id.clone();
             let source = id.clone();
-            let name = format!(
-                "{}{}",
-                device.name,
-                if device.ddc { " (DDC/CI)" } else { "" }
-            );
+            let name = device.label();
             let read = move |s: &Snapshot| {
                 s.displays
                     .brightness
@@ -658,7 +655,7 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
                 let row = flyout::line();
                 row.add_css_class("quick-row");
                 row.append(&gtk::Image::from_icon_name("display-brightness-symbolic"));
-                let label = flyout::slider_label(&device.name);
+                let label = flyout::slider_label(device.short_label());
                 label.set_tooltip_text(Some(&name));
                 row.append(&label);
                 let scale = slider_control(&app, surface, &name, read, write);

@@ -9,15 +9,14 @@ use glib::variant::ToVariant;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use settings_core::{
-    CertificateMode, CodecTier, MAX_RDP_SESSIONS, Rdp, RdpCodecs, RdpSession, RdpSystemAction,
-    Result, bus,
+    CertificateMode, CodecTier, MAX_RDP_SESSIONS, Moonlight, Rdp, RdpCodecs, RdpSession,
+    RdpSystemAction, Result, bus,
 };
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 #[cfg(test)]
 use std::{
     io::{BufRead, BufReader, Write},
     os::unix::net::UnixStream,
-    path::Path,
     time::Duration,
 };
 
@@ -46,20 +45,40 @@ fn broker_installed() -> bool {
 
 /// Reads the broker through the distro's system-bus helper.
 pub async fn query(system: &gio::DBusConnection) -> Rdp {
+    let (mut state, moonlight) = futures_util::future::join(broker(system), moonlight(system)).await;
+    state.moonlight = moonlight;
+    state
+}
+
+async fn broker(system: &gio::DBusConnection) -> Rdp {
     if !broker_installed() {
         return Rdp::default();
     }
-    let mut state = match helper(system, &json!({"operation": "broker-state"})).await {
+    match helper(system, &json!({"operation": "broker-state"})).await {
         Ok(reply) => match serde_json::from_value::<BrokerState>(reply["state"].clone()) {
             Ok(state) => state_to_rdp(state),
             Err(_) => unavailable("The broker reported an unreadable state".into()),
         },
         Err(error) => unavailable(error),
-    };
-    if let Ok(value) = helper(system, &json!({"operation": "moonlight-status"})).await {
-        state.moonlight = serde_json::from_value(value).unwrap_or_default();
     }
-    state
+}
+
+pub async fn moonlight(system: &gio::DBusConnection) -> Moonlight {
+    let installed = Path::new("/usr/libexec/uflinux-rds-wolf").is_file();
+    if !installed {
+        return Moonlight::default();
+    }
+    match helper(system, &json!({"operation": "moonlight-status"}))
+        .await
+        .and_then(|value| serde_json::from_value(value).map_err(|error| error.to_string()))
+    {
+        Ok(state) => state,
+        Err(error) => Moonlight {
+            installed,
+            error: Some(error),
+            ..Moonlight::default()
+        },
+    }
 }
 
 fn unavailable(error: String) -> Rdp {
@@ -131,16 +150,31 @@ pub async fn system(
 }
 
 async fn helper(system: &gio::DBusConnection, request: &Value) -> Result<Value> {
+    let status = request["operation"] == "moonlight-status";
     let request = serde_json::to_string(request).map_err(|_| "Cannot encode the rds operation")?;
-    let reply = bus::call(
-        system,
-        RDS_SYSTEM_NAME,
-        RDS_SYSTEM_PATH,
-        RDS_SYSTEM_NAME,
-        "Execute",
-        Some(&(request,).to_variant()),
-    )
-    .await?;
+    let parameters = (request,).to_variant();
+    let reply = if status {
+        bus::call_with_timeout(
+            system,
+            RDS_SYSTEM_NAME,
+            RDS_SYSTEM_PATH,
+            RDS_SYSTEM_NAME,
+            "Execute",
+            Some(&parameters),
+            3_000,
+        )
+        .await?
+    } else {
+        bus::call(
+            system,
+            RDS_SYSTEM_NAME,
+            RDS_SYSTEM_PATH,
+            RDS_SYSTEM_NAME,
+            "Execute",
+            Some(&parameters),
+        )
+        .await?
+    };
     let raw = reply
         .get::<(String,)>()
         .ok_or("Invalid rds system response")?

@@ -23,7 +23,7 @@ const TIMEOUT: i32 = 120_000;
 pub const LONG_TIMEOUT: i32 = 660_000;
 
 /// The bus budget one action needs. Only the NVIDIA verbs run a package
-/// transaction; every other action must keep the short timeout, which is what
+/// transaction or build an initramfs. Other actions keep the short timeout, which is what
 /// turns a stuck helper into a visible error.
 pub fn timeout_for(action: &crate::Action) -> i32 {
     match action {
@@ -41,7 +41,10 @@ pub fn timeout_for(action: &crate::Action) -> i32 {
 pub fn timeout_for_system(operation: &crate::SystemAction) -> i32 {
     match operation {
         crate::SystemAction::Nvidia {
-            nvidia: crate::NvidiaSystemAction::Install {} | crate::NvidiaSystemAction::Remove {},
+            nvidia:
+                crate::NvidiaSystemAction::Install {}
+                | crate::NvidiaSystemAction::Remove {}
+                | crate::NvidiaSystemAction::SetGpuUnlock { .. },
         } => LONG_TIMEOUT,
         _ => TIMEOUT,
     }
@@ -361,10 +364,11 @@ mod tests {
     use crate::{Action, NvidiaSystemAction, SystemAction};
 
     #[test]
-    fn only_a_package_transaction_gets_the_long_timeout() {
+    fn nvidia_boot_and_package_changes_get_the_long_timeout() {
         for operation in [
             NvidiaSystemAction::Install {},
             NvidiaSystemAction::Remove {},
+            NvidiaSystemAction::SetGpuUnlock { enabled: true },
         ] {
             assert_eq!(
                 timeout_for(&Action::NvidiaSystem {

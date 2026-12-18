@@ -29,7 +29,8 @@ use settings_core::{CONTAINERS, CaptureFormat, CaptureTarget, MAX_DELAY_SECONDS,
 
 const APP_ID: &str = "org.uflinux.ScreenCapture";
 
-const USAGE: &str = mark("\
+const USAGE: &str = mark(
+    "\
 uflinux-screencapture - screenshot and screen recording
 
 Usage:
@@ -45,7 +46,8 @@ Options:
   -h, --help                    Show this help
 
 Screenshots and recordings use the folder configured in Settings. With Window
-selected there, recording asks for an area. Control recording from the taskbar.");
+selected there, recording asks for an area. Control recording from the taskbar.",
+);
 
 /// What the process was asked to do.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -148,7 +150,10 @@ fn main() -> ExitCode {
                 silent,
             ),
             overlay::Choice::Video(source) => {
-                run_recording(&loop_ref, &prefs, &directory, source, silent)
+                let loop_ref = loop_ref.clone();
+                glib::spawn_future_local(async move {
+                    run_recording(&loop_ref, prefs, &directory, source, silent).await;
+                });
             }
             overlay::Choice::Cancel => {}
         }
@@ -165,7 +170,10 @@ fn main() -> ExitCode {
     if target == CaptureTarget::Screen
         && let Some(recording) = direct_recording
     {
-        let source = Target::Screen(monitor.connector().map(String::from).unwrap_or_default());
+        let source = Target::Screen(
+            monitor.connector().map(String::from).unwrap_or_default(),
+            monitor.geometry(),
+        );
         // Start inside the loop so an immediate startup error can quit it.
         glib::idle_add_local_once(move || {
             on_choice(if recording {
@@ -250,9 +258,9 @@ fn run_still(
 }
 
 /// Start the backend and publish its controls to the taskbar.
-fn run_recording(
+async fn run_recording(
     main_loop: &glib::MainLoop,
-    prefs: &ScreenCapture,
+    mut prefs: ScreenCapture,
     directory: &Path,
     target: Target,
     silent: bool,
@@ -264,24 +272,73 @@ fn run_recording(
             return;
         }
     };
+    let codecs = if prefs.video_codec.is_some() || prefs.container.as_deref() == Some("webm") {
+        prefs::recording_capabilities().await.video_codec_list()
+    } else {
+        Vec::new()
+    };
+    if prefs
+        .video_codec
+        .as_ref()
+        .is_some_and(|codec| !codecs.contains(codec))
+    {
+        prefs.video_codec = None;
+    }
+    // H.264 fallback needs a container that accepts it.
+    if prefs.container.as_deref() == Some("webm") {
+        let webm_codecs = ["vp8", "vp9", "av1", "av1_vulkan"];
+        if !prefs
+            .video_codec
+            .as_deref()
+            .is_some_and(|codec| webm_codecs.contains(&codec))
+        {
+            if let Some(codec) = webm_codecs
+                .iter()
+                .find(|codec| codecs.iter().any(|id| id == **codec))
+            {
+                prefs.video_codec = Some((*codec).into());
+            } else {
+                prefs.container = None;
+            }
+        }
+        if prefs.container.is_none() && !silent {
+            notify(
+                &tr("Screen recording"),
+                &tr("Saving as MP4 because no WebM hardware encoder is available."),
+            );
+        }
+    } else if prefs.container.as_deref() == Some("mp3") {
+        prefs.container = None;
+    }
     let extension = container_extension(prefs.container.as_deref().unwrap_or("mp4"));
     let path = output::unique_path(directory, &output::filename(extension));
     let job = Job {
         target,
         path,
-        prefs: prefs.clone(),
+        prefs,
     };
     let socket = output::socket_path();
     let loop_ref = main_loop.clone();
-    let started = Recorder::start(&job, Some(&socket), move |exit| {
-        let recorder = RECORDER.with(|slot| slot.borrow_mut().take());
-        CONTROLS.with(|slot| slot.borrow_mut().take());
-        let outcome = match recorder {
-            Some(recorder) => recorder.outcome(exit),
-            None => Outcome::Failed("Recording was interrupted".into()),
-        };
-        finish(&loop_ref, outcome, None, silent);
-    });
+    let started = Recorder::start(
+        &job,
+        Some(&socket),
+        |software| {
+            CONTROLS.with(|slot| {
+                if let Some(controls) = slot.borrow().as_ref() {
+                    controls.mark_started(software);
+                }
+            });
+        },
+        move |exit| {
+            let recorder = RECORDER.with(|slot| slot.borrow_mut().take());
+            CONTROLS.with(|slot| slot.borrow_mut().take());
+            let outcome = match recorder {
+                Some(recorder) => recorder.outcome(exit),
+                None => Outcome::Failed("Recording was interrupted".into()),
+            };
+            finish(&loop_ref, outcome, None, silent);
+        },
+    );
     match started {
         Ok(recorder) => {
             controls.attach(&recorder);
@@ -307,6 +364,7 @@ fn finish(
                 }
             }
         }
+        Outcome::Cancelled => {}
         Outcome::Failed(message) => {
             RESULT.with(|status| status.set(ExitCode::from(1)));
             eprintln!("uflinux-screencapture: {message}");
@@ -419,8 +477,12 @@ fn container_extension(container: &str) -> &str {
 }
 
 fn tr(message: &str) -> String {
-    if message.is_empty() { return String::new(); }
+    if message.is_empty() {
+        return String::new();
+    }
     gettextrs::dgettext("uflinux-screencapture", message)
 }
 
-const fn mark(s: &str) -> &str { s }
+const fn mark(s: &str) -> &str {
+    s
+}

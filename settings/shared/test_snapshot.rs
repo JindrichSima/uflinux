@@ -105,11 +105,12 @@ pub fn fixture() -> Snapshot {
     });
     for (name, percent, ddc) in [
         ("Built-in display", 75., false),
-        ("Studio monitor", 55., true),
+        ("card0-DP-2", 55., true),
     ] {
         s.displays.brightness.push(Brightness {
             id: name.into(),
             name: name.into(),
+            model: ddc.then(|| "Studio monitor".into()),
             percent,
             ddc,
         });

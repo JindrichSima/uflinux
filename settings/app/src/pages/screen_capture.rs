@@ -11,16 +11,21 @@ struct Editor {
     syncing: Cell<bool>,
     refresh: RefCell<Vec<Box<dyn Fn(&Snapshot)>>>,
     draft: RefCell<ScreenCapture>,
+    capabilities: RefCell<CaptureCapabilities>,
 }
 impl Editor {
     fn sync(&self, state: &Snapshot) {
         if self.busy.get()
-            || (self.initialized.replace(true) && *self.draft.borrow() == state.screen_capture)
+            || (self.initialized.replace(true)
+                && *self.draft.borrow() == state.screen_capture
+                && *self.capabilities.borrow() == state.capture_capabilities)
         {
             return;
         }
         self.syncing.set(true);
         self.draft.replace(state.screen_capture.clone());
+        self.capabilities
+            .replace(state.capture_capabilities.clone());
         for update in self.refresh.borrow().iter() {
             update(state);
         }
@@ -82,9 +87,9 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     shortcuts(parent);
 
     let reset = group(parent, "");
-    reset.set_description(Some(
-        &crate::widgets::tr("Restore all capture and recording options to their original values."),
-    ));
+    reset.set_description(Some(&crate::widgets::tr(
+        "Restore all capture and recording options to their original values.",
+    )));
     let restore = gtk::Button::with_label(&tr("Restore defaults"));
     let weak = Rc::downgrade(app);
     let editor = draft.clone();
@@ -245,9 +250,9 @@ fn screenshots(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<d
 fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn Fn()>) {
     let target_group = group(parent, "Capture");
     let parent = &group(parent, "Screen recording");
-    target_group.set_description(Some(
-        &crate::widgets::tr("Window is for screenshots only. Recording asks you to select an area instead."),
-    ));
+    target_group.set_description(Some(&crate::widgets::tr(
+        "Window is for screenshots only. Recording asks you to select an area instead.",
+    )));
     let targets = [
         CaptureTarget::Screen,
         CaptureTarget::Window,
@@ -415,7 +420,8 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
         &draft,
         &send,
         "Video codec",
-        &VIDEO_CODECS,
+        CaptureCapabilities::video_codec_list,
+        video_codec_label,
         |p| p.video_codec.clone(),
         |p, value| p.video_codec = value,
     );
@@ -425,7 +431,8 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
         &draft,
         &send,
         "Container",
-        &CONTAINERS,
+        CaptureCapabilities::container_list,
+        |_, container| container.to_owned(),
         |p| p.container.clone(),
         |p, value| p.container = value,
     );
@@ -518,8 +525,8 @@ fn backend(app: &Rc<App>, parent: &gtk::Box) {
                     "{} — {} image formats, {} codecs, {} containers",
                     tr("Available"),
                     caps.image_formats.len(),
-                    caps.video_codecs.len(),
-                    caps.containers.len()
+                    caps.video_codec_list().len(),
+                    caps.container_list().len()
                 ));
             } else {
                 status.set_subtitle(&tr(match caps.backend_installed {
@@ -567,33 +574,87 @@ fn shortcuts(parent: &gtk::Box) {
 
 /// A "Backend default" plus fixed string list option (video codec, container). Index 0
 /// is the default (None); the remaining entries map to the given backend values.
+fn video_codec_label(caps: &CaptureCapabilities, codec: &str) -> String {
+    let (codec, encoder) = if let Some(codec) = codec.strip_suffix("_vulkan") {
+        (codec, Some("Vulkan"))
+    } else if let Some(codec) = codec.strip_suffix("_v4l2") {
+        (codec, Some("V4L2"))
+    } else if caps.gpu_vendor.as_deref() == Some("nvidia") {
+        (codec, Some("NVENC"))
+    } else {
+        (codec, None)
+    };
+    let codec = match codec {
+        "h264" => "H.264",
+        "hevc" => "HEVC",
+        "hevc_10bit" => "HEVC 10-bit",
+        "av1" => "AV1",
+        "av1_10bit" => "AV1 10-bit",
+        "vp8" => "VP8",
+        "vp9" => "VP9",
+        codec => codec,
+    };
+    encoder.map_or_else(
+        || codec.to_owned(),
+        |encoder| format!("{codec} ({encoder})"),
+    )
+}
+
 fn option(
     _app: &Rc<App>,
     parent: &adw::ExpanderRow,
     draft: &Rc<Editor>,
     send: &Rc<dyn Fn()>,
     label: &str,
-    values: &'static [&'static str],
+    list: fn(&CaptureCapabilities) -> Vec<String>,
+    format: fn(&CaptureCapabilities, &str) -> String,
     current: fn(&ScreenCapture) -> Option<String>,
     write: fn(&mut ScreenCapture, Option<String>),
 ) {
-    let labels = std::iter::once(tr("Backend default").to_string())
-        .chain(values.iter().map(|value| (*value).to_string()))
-        .collect::<Vec<_>>();
-    let drop = dropdown(parent, label, &labels);
-    bind_dropdown(draft, &drop, move |state| {
-        current(&state.screen_capture)
-            .and_then(|value| values.iter().position(|candidate| *candidate == value))
-            .map(|index| index as u32 + 1)
-            .unwrap_or(0)
-    });
+    let drop = dropdown(parent, label, &[tr("Automatic").to_string()]);
+    let values = Rc::new(RefCell::new(Vec::<(String, String)>::new()));
+    let target = drop.downgrade();
+    let displayed = values.clone();
+    draft.refresh.borrow_mut().push(Box::new(move |state| {
+        let Some(drop) = target.upgrade() else { return };
+        let caps = &state.capture_capabilities;
+        let choices: Vec<_> = list(caps)
+            .into_iter()
+            .map(|value| {
+                let label = format(caps, &value);
+                (value, label)
+            })
+            .collect();
+        if *displayed.borrow() != choices {
+            let automatic = tr("Automatic");
+            let labels: Vec<_> = std::iter::once(automatic.as_str())
+                .chain(choices.iter().map(|(_, label)| label.as_str()))
+                .collect();
+            drop.set_model(Some(&gtk::StringList::new(&labels)));
+            displayed.replace(choices);
+        }
+        let index = current(&state.screen_capture)
+            .and_then(|value| {
+                displayed
+                    .borrow()
+                    .iter()
+                    .position(|(candidate, _)| *candidate == value)
+            })
+            .map_or(0, |index| index as u32 + 1);
+        drop.set_selected(index);
+    }));
     let send = send.clone();
     let draft = draft.clone();
     drop.connect_selected_notify(move |drop| {
-        let value = drop
-            .selected()
-            .checked_sub(1)
-            .and_then(|index| values.get(index as usize).map(|value| (*value).to_string()));
+        if draft.syncing.get() {
+            return;
+        }
+        let value = drop.selected().checked_sub(1).and_then(|index| {
+            values
+                .borrow()
+                .get(index as usize)
+                .map(|(value, _)| value.clone())
+        });
         write(&mut draft.draft.borrow_mut(), value);
         send();
     });

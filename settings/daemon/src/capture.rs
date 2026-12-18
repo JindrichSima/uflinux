@@ -56,7 +56,7 @@ fn read() -> CaptureCapabilities {
 fn probe_program(program: Option<&std::path::Path>) -> CaptureCapabilities {
     let output = program.and_then(|program| {
         Command::new(program)
-            .arg("--info")
+            .arg("--info=portal")
             .stdin(Stdio::null())
             .stderr(Stdio::null())
             .output()
@@ -86,6 +86,12 @@ pub fn parse(info: &str) -> CaptureCapabilities {
         }
         if let Some(name) = line.strip_prefix("section=") {
             section = name;
+            continue;
+        }
+        if section == "gpu_info" {
+            if let Some(vendor) = line.strip_prefix("vendor|") {
+                caps.gpu_vendor = Some(vendor.to_owned());
+            }
             continue;
         }
         if !line
@@ -166,6 +172,7 @@ mod tests {
                     section=video_yuv444\nh264\nsection=image_formats\njpeg\npng\nwebp\n\
                     section=containers\nmp4\nmkv\nwebm\nsection=capture_options\nscreen\n";
         let caps = parse(info);
+        assert_eq!(caps.gpu_vendor.as_deref(), Some("amd"));
         assert_eq!(caps.image_formats, ["jpeg", "png", "webp"]);
         assert_eq!(caps.video_codecs, ["h264", "hevc", "av1", "h264_v4l2"]);
         assert_eq!(caps.containers, ["mp4", "mkv", "webm"]);
@@ -181,7 +188,7 @@ mod tests {
         let failed = probe_program(Some(std::path::Path::new("/bin/false")));
         assert_eq!(failed.backend_installed, Some(true));
         assert!(!failed.backend_available);
-        assert!(!failed.video_codec_list().is_empty());
+        assert!(failed.video_codec_list().is_empty());
     }
 
     #[test]

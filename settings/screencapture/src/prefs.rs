@@ -2,19 +2,33 @@
 //!
 //! The chooser reads once at startup and again when the user confirms.
 //! If the service is unreachable, ask for a region before capturing anything.
-use settings_core::{CaptureTarget, ScreenCapture, Snapshot};
+use settings_core::{CaptureCapabilities, CaptureTarget, ScreenCapture, Snapshot};
 
 const CALL_TIMEOUT_MS: i32 = 2000;
 
 pub fn load() -> ScreenCapture {
-    state()
-        .ok()
-        .and_then(|json| serde_json::from_str::<Snapshot>(&json).ok())
+    snapshot()
         .map(|snapshot| snapshot.screen_capture)
         .unwrap_or_else(|| ScreenCapture {
             target: CaptureTarget::Area,
             ..ScreenCapture::default()
         })
+}
+
+pub async fn recording_capabilities() -> CaptureCapabilities {
+    let request = serde_json::to_string(&settings_core::Action::ScreenCaptureCapabilities {})
+        .expect("capture capability request");
+    settings_core::bus::session_with_timeout("Execute", Some(&request), CALL_TIMEOUT_MS)
+        .await
+        .ok()
+        .and_then(|json| serde_json::from_str(&json).ok())
+        .unwrap_or_default()
+}
+
+fn snapshot() -> Option<Snapshot> {
+    state()
+        .ok()
+        .and_then(|json| serde_json::from_str(&json).ok())
 }
 
 fn state() -> settings_core::Result<String> {

@@ -54,15 +54,32 @@ pub fn unique_path(directory: &Path, name: &str) -> PathBuf {
 /// Creates the folder (and missing parents) with 0700, like the rest of the
 /// project's user directories.
 pub fn ensure_dir(path: &Path) -> settings_core::Result<()> {
-    std::fs::create_dir_all(path).map_err(|error| error.to_string())?;
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        // Only tighten directories this tool just created; a user-chosen folder
-        // keeps whatever permissions the user gave it.
-        let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700));
-    }
-    Ok(())
+    use std::os::unix::fs::DirBuilderExt;
+
+    std::fs::DirBuilder::new()
+        .recursive(true)
+        .mode(0o700)
+        .create(path)
+        .map_err(|error| error.to_string())
+}
+
+/// Keep each display's portal token in the per-user state directory.
+pub fn recording_token(connector: &str) -> Option<PathBuf> {
+    let directory = glib::user_state_dir()
+        .join("uflinux")
+        .join("recording-displays");
+    let file = recording_token_name(connector)?;
+    ensure_dir(&directory).ok()?;
+    Some(directory.join(file))
+}
+
+fn recording_token_name(connector: &str) -> Option<&str> {
+    (!connector.is_empty()
+        && connector.len() <= 128
+        && connector
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_')))
+    .then_some(connector)
 }
 
 /// Per-run IPC socket. The backend unlinks a stale unused socket itself, so the
@@ -122,6 +139,15 @@ mod tests {
         std::fs::write(root.join("shot (1).webp"), b"x").unwrap();
         assert_eq!(unique_path(&root, "shot.webp"), root.join("shot (2).webp"));
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn display_token_name_stays_within_the_state_directory() {
+        assert_eq!(recording_token_name("DP-1"), Some("DP-1"));
+        assert_eq!(recording_token_name("HDMI-A-1"), Some("HDMI-A-1"));
+        for connector in ["", ".", "..", "../DP-1", "/tmp/file"] {
+            assert_eq!(recording_token_name(connector), None);
+        }
     }
 
     #[test]

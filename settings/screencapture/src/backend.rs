@@ -40,23 +40,9 @@ pub struct Region {
 
 #[derive(Clone, Debug)]
 pub enum Target {
-    Screen(String),
+    Screen(String, gtk::gdk::Rectangle),
     Area(String, Region),
     Window(String),
-}
-
-impl Target {
-    fn recording_source(&self) -> Option<String> {
-        match self {
-            Self::Screen(connector) => Some(connector.clone()),
-            Self::Area(_, region) => {
-                // GSR takes the region in global Wayland logical coordinates.
-                let (x, y) = (region.output.x() + region.x, region.output.y() + region.y);
-                Some(format!("{}x{}+{x}+{y}", region.width, region.height))
-            }
-            Self::Window(_) => None,
-        }
-    }
 }
 
 #[derive(Clone, Debug)]
@@ -70,24 +56,64 @@ pub struct Job {
 pub enum Outcome {
     Saved(PathBuf),
     Failed(String),
+    Cancelled,
 }
 
-fn no_yes(flag: bool) -> &'static str {
-    if flag { "no" } else { "yes" }
+fn yes_no(flag: bool) -> &'static str {
+    if flag { "yes" } else { "no" }
 }
 
-fn capture_flags(job: &Job, source: String) -> Vec<String> {
-    vec![
-        "-w".to_string(),
-        source,
-        "-o".to_string(),
+fn capture_flags(job: &Job, token: Option<&Path>) -> Vec<String> {
+    let token = token.and_then(Path::to_str);
+    let mut args = vec![
+        "-w".into(),
+        "portal".into(),
+        "-portal-monitor".into(),
+        "yes".into(),
+        "-restore-portal-session".into(),
+        yes_no(token.is_some()).into(),
+        "-fallback-cpu-encoding".into(),
+        "yes".into(),
+        "-o".into(),
         job.path.to_string_lossy().into_owned(),
-        "-cursor".to_string(),
-        no_yes(!job.prefs.include_cursor).to_string(),
-        // "-v" is the FPS/damage readout, not verbosity; it would spam stderr.
-        "-v".to_string(),
-        "no".to_string(),
-    ]
+        "-cursor".into(),
+        yes_no(job.prefs.include_cursor).into(),
+        "-v".into(),
+        "no".into(),
+    ];
+    if let Some(token) = token {
+        args.extend(["-portal-session-token-filepath".into(), token.into()]);
+    }
+    let region = match &job.target {
+        Target::Area(_, region) => Some(region.clone()),
+        // Match the portal's approved display to the cache entry before saving
+        // a grant. For screen recordings, the capture region is the whole display.
+        Target::Screen(_, output) if token.is_some() => Some(Region {
+            output: *output,
+            x: 0,
+            y: 0,
+            width: output.width(),
+            height: output.height(),
+        }),
+        _ => None,
+    };
+    if let Some(region) = region {
+        args.extend([
+            "-portal-crop".into(),
+            format!(
+                "{},{},{},{},{},{},{},{}",
+                region.x,
+                region.y,
+                region.width,
+                region.height,
+                region.output.x(),
+                region.output.y(),
+                region.output.width(),
+                region.output.height(),
+            ),
+        ]);
+    }
+    args
 }
 
 /// Quality layer, mirroring `add_quality_command_line_args` in the official GTK
@@ -148,8 +174,8 @@ fn audio_flags(prefs: &ScreenCapture) -> Vec<String> {
 
 /// Flags for a video recording. `socket` enables the IPC control channel; when
 /// it is `None` the recorder can only be stopped with a signal.
-fn recording_args(job: &Job, source: String, socket: Option<&Path>) -> Vec<String> {
-    let mut argv = capture_flags(job, source);
+fn recording_args(job: &Job, socket: Option<&Path>, token: Option<&Path>) -> Vec<String> {
+    let mut argv = capture_flags(job, token);
     argv.extend(["-f".to_string(), job.prefs.fps.to_string()]);
     // Keep keyframes close together, including on drivers with buffered output.
     argv.extend(["-keyint".to_string(), "1".to_string()]);
@@ -187,6 +213,7 @@ pub struct Recorder {
 pub struct RecorderExit {
     code: Option<i32>,
     detail: Option<String>,
+    cancelled: bool,
 }
 
 impl Recorder {
@@ -194,17 +221,21 @@ impl Recorder {
     pub fn start(
         job: &Job,
         socket: Option<&Path>,
+        on_ready: impl FnOnce(bool) + Send + 'static,
         on_exit: impl FnOnce(RecorderExit) + Send + 'static,
     ) -> Result<Self, String> {
         let Some(program) = program() else {
             return Err(format!("{BACKEND} is not installed"));
         };
-        let source = job
-            .target
-            .recording_source()
-            .ok_or("Window recording is unavailable with this recorder")?;
+        let connector = match &job.target {
+            Target::Screen(connector, _) | Target::Area(connector, _) => connector,
+            Target::Window(_) => {
+                return Err("Window recording is unavailable with this recorder".into());
+            }
+        };
+        let token = crate::output::recording_token(connector);
         let mut child = Command::new(program)
-            .args(recording_args(job, source, socket))
+            .args(recording_args(job, socket, token.as_deref()))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
@@ -217,14 +248,34 @@ impl Recorder {
         let context = glib::MainContext::default();
         std::thread::spawn(move || {
             let mut detail = None;
+            let mut on_ready = Some(on_ready);
+            let mut cancelled = false;
             for line in BufReader::new(stderr).lines().map_while(Result::ok) {
-                if let Some(error) = line.strip_prefix("gsr error: ") {
-                    detail = Some(error.to_owned());
+                if let Some(encoder) = line.strip_prefix("uflinux-recording-ready|") {
+                    let software = encoder == "software";
+                    if let Some(ready) = on_ready.take() {
+                        context.spawn(async move { ready(software) });
+                    }
+                } else if line == "uflinux-recording-cancelled" {
+                    cancelled = true;
+                } else if let Some(error) = line.strip_prefix("gsr error: ") {
+                    if !matches!(
+                        error,
+                        "gsr_capture_start failed" | "failed to create video sources"
+                    ) {
+                        detail = Some(error.to_owned());
+                    }
                 }
             }
             let code = child.wait().ok().and_then(|status| status.code());
             worker_exited.store(true, Ordering::Release);
-            context.spawn(async move { on_exit(RecorderExit { code, detail }) });
+            context.spawn(async move {
+                on_exit(RecorderExit {
+                    code,
+                    detail,
+                    cancelled,
+                })
+            });
         });
         Ok(Self {
             pid,
@@ -291,6 +342,12 @@ impl Recorder {
         }
         let metadata = self.path.metadata().ok();
         let empty_file = metadata.is_some_and(|metadata| metadata.len() == 0);
+        if exit.cancelled {
+            if empty_file {
+                let _ = std::fs::remove_file(&self.path);
+            }
+            return Outcome::Cancelled;
+        }
         if exit.code == Some(EXIT_NO_VIDEO) || empty_file {
             let _ = std::fs::remove_file(&self.path);
             return Outcome::Failed(
@@ -377,7 +434,7 @@ mod tests {
 
     fn job(extension: &str) -> Job {
         Job {
-            target: Target::Screen("DP-1".into()),
+            target: Target::Screen("DP-1".into(), gtk::gdk::Rectangle::new(-500, 100, 500, 500)),
             path: PathBuf::from(format!("/tmp/shot.{extension}")),
             prefs: ScreenCapture::default(),
         }
@@ -391,11 +448,11 @@ mod tests {
     }
 
     fn args(job: &Job, socket: Option<&Path>) -> Vec<String> {
-        recording_args(job, job.target.recording_source().unwrap(), socket)
+        recording_args(job, socket, None)
     }
 
     #[test]
-    fn area_uses_global_logical_coordinates() {
+    fn area_uses_portal_with_output_geometry() {
         let mut j = job("mp4");
         j.target = Target::Area(
             "DP-1".into(),
@@ -407,7 +464,31 @@ mod tests {
                 height: 400,
             },
         );
-        assert_eq!(flag(&args(&j, None), "-w"), Some("300x400+-490+120"));
+        let argv = args(&j, None);
+        assert_eq!(flag(&argv, "-w"), Some("portal"));
+        assert_eq!(flag(&argv, "-portal-monitor"), Some("yes"));
+        assert_eq!(
+            flag(&argv, "-portal-crop"),
+            Some("10,20,300,400,-500,100,500,500")
+        );
+        assert_eq!(flag(&argv, "-restore-portal-session"), Some("no"));
+        assert_eq!(flag(&argv, "-fallback-cpu-encoding"), Some("yes"));
+    }
+
+    #[test]
+    fn remembered_screen_requests_approval_for_its_display() {
+        let job = job("mp4");
+        let token = Path::new("/tmp/approved-DP-1");
+        let argv = recording_args(&job, None, Some(token));
+        assert_eq!(flag(&argv, "-restore-portal-session"), Some("yes"));
+        assert_eq!(
+            flag(&argv, "-portal-session-token-filepath"),
+            token.to_str()
+        );
+        assert_eq!(
+            flag(&argv, "-portal-crop"),
+            Some("0,0,500,500,-500,100,500,500")
+        );
     }
 
     #[test]
@@ -528,7 +609,8 @@ mod tests {
         assert_eq!(
             recorder.outcome(RecorderExit {
                 code: Some(EXIT_NO_VIDEO),
-                detail: None
+                detail: None,
+                cancelled: false,
             }),
             Outcome::Failed("Recorder did not write any video".into())
         );

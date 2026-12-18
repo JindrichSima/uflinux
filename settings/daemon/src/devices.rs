@@ -74,7 +74,7 @@ impl Monitor {
         if inner.monitor.is_null() {
             return Err("Cannot subscribe to device events".into());
         }
-        for subsystem in [c"backlight", c"drm", c"power_supply", c"bluetooth", c"rfkill"] {
+        for subsystem in [c"backlight", c"drm", c"i2c-dev", c"usbmisc", c"power_supply", c"bluetooth", c"rfkill"] {
             if unsafe {
                 udev_monitor_filter_add_match_subsystem_devtype(
                     inner.monitor,
@@ -115,7 +115,7 @@ impl Monitor {
                             match CStr::from_ptr(subsystem).to_bytes() {
                                 b"backlight" => change.backlight = true,
                                 b"bluetooth" | b"rfkill" => change.bluetooth = true,
-                                b"drm" => change.drm = true,
+                                b"drm" | b"i2c-dev" | b"usbmisc" => change.drm = true,
                                 b"power_supply" => change.power = true,
                                 _ => {}
                             }
@@ -165,6 +165,7 @@ pub fn backlights(root: &std::path::Path) -> Vec<settings_core::Brightness> {
                 name,
                 percent: (value / maximum * 100.).clamp(0., 100.),
                 ddc: false,
+                model: None,
             })
         })
         .collect::<Vec<_>>();

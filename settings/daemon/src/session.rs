@@ -57,6 +57,8 @@ struct App {
     clock_pending: Cell<bool>,
     last_clock_read: Cell<Option<Instant>>,
     details_started: Cell<bool>,
+    moonlight_change: Cell<bool>,
+    moonlight_generation: Cell<u64>,
     /// A power read is in flight; events during it are retried once.
     power_pending: Cell<bool>,
     /// A power event arrived while a read was in flight.
@@ -144,6 +146,8 @@ impl Session {
             clock_pending: Cell::new(false),
             last_clock_read: Cell::new(None),
             details_started: Cell::new(false),
+            moonlight_change: Cell::new(false),
+            moonlight_generation: Cell::new(0),
             power_pending: Cell::new(false),
             power_dirty: Cell::new(false),
             boot_pending: Cell::new(false),
@@ -319,12 +323,15 @@ impl Session {
                 {
                     let mut view = app.view.borrow_mut();
                     view.about = about.unwrap_or_else(|_| information());
-                    view.displays.brightness = brightness.unwrap_or_else(|_| backlights());
+                    let mut built_in = brightness.unwrap_or_else(|_| backlights());
+                    built_in.extend(view.displays.brightness.iter().filter(|value| value.ddc).cloned());
+                    view.displays.brightness = built_in;
                     view.datetime = datetime;
                 }
                 app.publish();
             });
         }
+        app.queue_ddc();
         let (send, receive) = async_channel::bounded(16);
         match display::Client::start(send) {
             Ok(client) => {
@@ -553,8 +560,9 @@ impl App {
                 self.view.borrow_mut().capture_capabilities = caps;
             }
             "remote-desktop" => {
+                let generation = self.moonlight_generation.get();
                 let state = rdp::query(&self.system).await;
-                self.view.borrow_mut().rdp = state;
+                self.update_rdp(state, generation);
             }
             "printing" => self.refresh_printing().await,
             "nvidia" => self.refresh_nvidia().await,
@@ -562,6 +570,90 @@ impl App {
         }
         self.refreshing.borrow_mut().remove(page);
         self.publish();
+    }
+
+    fn update_rdp(&self, mut state: Rdp, generation: u64) {
+        let mut view = self.view.borrow_mut();
+        if self.moonlight_generation.get() != generation || view.rdp.moonlight.starting {
+            state.moonlight = view.rdp.moonlight.clone();
+        }
+        view.rdp = state;
+    }
+
+    async fn set_moonlight(
+        self: &Rc<Self>,
+        operation: &RdpSystemAction,
+        enabled: bool,
+        current: &Rdp,
+    ) -> Result<serde_json::Value> {
+        if self.moonlight_change.replace(true) {
+            return Err("A Moonlight service change is already in progress".into());
+        }
+        let changing = Applying(&self.moonlight_change);
+        let generation = self.moonlight_generation.get().wrapping_add(1);
+        self.moonlight_generation.set(generation);
+        if enabled {
+            let mut view = self.view.borrow_mut();
+            view.rdp.moonlight.enabled = true;
+            view.rdp.moonlight.starting = true;
+            view.rdp.moonlight.error = None;
+            drop(view);
+            self.publish();
+        }
+
+        let result = rdp::system(&self.system, operation, current).await;
+        if enabled && result.is_ok() {
+            let app = self.clone();
+            glib::MainContext::default().spawn_local(async move {
+                app.poll_moonlight_startup(generation).await;
+            });
+        } else {
+            let mut status = rdp::moonlight(&self.system).await;
+            if let Err(error) = &result {
+                status.error = Some(error.clone());
+            }
+            self.view.borrow_mut().rdp.moonlight = status;
+            self.publish();
+        }
+        drop(changing);
+        result
+    }
+
+    async fn poll_moonlight_startup(self: &Rc<Self>, generation: u64) {
+        let probe = async {
+            while self.moonlight_generation.get() == generation {
+                let mut status = rdp::moonlight(&self.system).await;
+                if self.moonlight_generation.get() != generation {
+                    return;
+                }
+                let retry = status.installed
+                    && !status.listening
+                    && (status.enabled || status.error.is_some());
+                if retry {
+                    status.enabled = true;
+                    status.starting = true;
+                }
+                self.view.borrow_mut().rdp.moonlight = status;
+                if !retry {
+                    return;
+                }
+                glib::timeout_future(Duration::from_secs(1)).await;
+            }
+        };
+        let timeout = glib::timeout_future(Duration::from_secs(15));
+        futures_util::pin_mut!(probe, timeout);
+        let _ = futures_util::future::select(probe, timeout).await;
+        if self.moonlight_generation.get() == generation {
+            self.moonlight_generation.set(generation.wrapping_add(1));
+            let mut view = self.view.borrow_mut();
+            let status = &mut view.rdp.moonlight;
+            status.starting = false;
+            if status.enabled && !status.listening && status.error.is_none() {
+                status.error = Some("Wolf did not become ready in time".into());
+            }
+            drop(view);
+            self.publish();
+        }
     }
 
     fn poll_clock(self: &Rc<Self>) {
@@ -624,33 +716,23 @@ impl App {
                 return;
             };
             app.ddc_pending.set(false);
-            let connected = fs::read_dir("/sys/class/drm")
-                .into_iter()
-                .flatten()
-                .flatten()
-                .any(|entry| {
-                    entry.path().join("ddc").exists()
-                        && fs::read_to_string(entry.path().join("status"))
-                            .is_ok_and(|s| s.trim() == "connected")
-                });
-            if !connected {
-                let mut view = app.view.borrow_mut();
-                view.displays.brightness.retain(|b| !b.ddc);
-                view.displays.brightness_status.clear();
-                drop(view);
-                app.publish();
-                return;
-            }
             app.ddc_busy.set(true);
             glib::MainContext::default().spawn_local(async move {
-                let result=app.system(&SystemAction::DdcDiscover {}).await.and_then(|value|
-                    serde_json::from_value::<Vec<Brightness>>(value).map_err(|_|"Invalid brightness reply".into()));
+                let result = app.system(&SystemAction::Monitor { monitor: MonitorRequest::Inventory {} }).await.and_then(|value|
+                    serde_json::from_value::<MonitorInventory>(value).map_err(|_| "Invalid monitor inventory".into()));
                 {
                     let mut view=app.view.borrow_mut();
                     view.displays.brightness.retain(|b|!b.ddc);
                     match result {
-                        Ok(devices)=>{view.displays.brightness.extend(devices);view.displays.brightness_status.clear();},
-                        Err(_)=>view.displays.brightness_status="External-display brightness is unavailable. An active local session and DDC/CI support are required.".into(),
+                        Ok(inventory) => {
+                            view.displays.brightness.extend(inventory.brightness);
+                            view.displays.monitors = inventory.monitors;
+                            view.displays.brightness_status = inventory.status;
+                        }
+                        Err(error) => {
+                            view.displays.monitors.clear();
+                            view.displays.brightness_status = error;
+                        }
                     }
                 }
                 app.ddc_busy.set(false); app.publish();
@@ -880,9 +962,10 @@ impl App {
     /// Sends one RDP mutation to the broker, then re-reads the published state
     /// so the panel refreshes without the UI asking for it.
     async fn rdp_apply(self: &Rc<Self>, request: serde_json::Value) -> Result<()> {
+        let generation = self.moonlight_generation.get();
         rdp::execute(&self.system, request).await?;
         let state = rdp::query(&self.system).await;
-        self.view.borrow_mut().rdp = state;
+        self.update_rdp(state, generation);
         self.publish();
         Ok(())
     }
@@ -1157,9 +1240,11 @@ impl App {
                 return Ok(value);
             }
             Action::RdpStatus {} => {
+                let generation = self.moonlight_generation.get();
                 let rdp = rdp::query(&self.system).await;
-                let value = serde_json::to_value(&rdp).map_err(|_| "Invalid RDP state")?;
-                self.view.borrow_mut().rdp = rdp;
+                self.update_rdp(rdp, generation);
+                let value = serde_json::to_value(&self.view.borrow().rdp)
+                    .map_err(|_| "Invalid RDP state")?;
                 self.publish();
                 return Ok(value);
             }
@@ -1217,6 +1302,22 @@ impl App {
             }
             Action::RdpSystem { operation } => {
                 let current = self.view.borrow().rdp.clone();
+                if let RdpSystemAction::MoonlightEnable { enabled } = operation {
+                    return self.set_moonlight(operation, *enabled, &current).await;
+                }
+                let generation = self.moonlight_generation.get();
+                if matches!(operation, RdpSystemAction::MoonlightRefresh {}) {
+                    let status = rdp::moonlight(&self.system).await;
+                    let value = serde_json::to_value(&status)
+                        .map_err(|_| "Invalid Moonlight state")?;
+                    if self.moonlight_generation.get() == generation
+                        && !self.view.borrow().rdp.moonlight.starting
+                    {
+                        self.view.borrow_mut().rdp.moonlight = status;
+                        self.publish();
+                    }
+                    return Ok(value);
+                }
                 let expected = match operation {
                     RdpSystemAction::Enable {} => Some(true),
                     RdpSystemAction::Disable {} => Some(false),
@@ -1231,7 +1332,7 @@ impl App {
                     let _ = glib::timeout_future(Duration::from_millis(600)).await;
                     state = rdp::query(&self.system).await;
                 }
-                self.view.borrow_mut().rdp = state;
+                self.update_rdp(state, generation);
                 self.publish();
                 return Ok(value);
             }
@@ -1292,6 +1393,9 @@ impl App {
                     }
                     Err(error) => return Err(error),
                 };
+                if matches!(operation, SystemAction::Monitor { monitor: MonitorRequest::Set { .. } | MonitorRequest::Restore { .. } }) {
+                    self.queue_ddc();
+                }
                 if matches!(
                     operation,
                     SystemAction::PowerStatus {}
@@ -1332,7 +1436,7 @@ impl App {
     }
     async fn brightness(self: &Rc<Self>, id: &str, percent: f64) -> Result<()> {
         validate::percent(percent)?;
-        if self
+        let actual = if self
             .view
             .borrow()
             .displays
@@ -1340,11 +1444,12 @@ impl App {
             .iter()
             .any(|b| b.id == id && b.ddc)
         {
-            self.system(&SystemAction::DdcBrightness {
+            let response = self.system(&SystemAction::DdcBrightness {
                 id: id.into(),
                 percent,
             })
             .await?;
+            response["percent"].as_f64().unwrap_or(percent)
         } else {
             let device = id
                 .strip_prefix("backlight:")
@@ -1371,7 +1476,8 @@ impl App {
                 Some(&("backlight", device, value).to_variant()),
             )
             .await?;
-        }
+            percent
+        };
         if let Some(b) = self
             .view
             .borrow_mut()
@@ -1380,7 +1486,7 @@ impl App {
             .iter_mut()
             .find(|b| b.id == id)
         {
-            b.percent = percent;
+            b.percent = actual;
         }
         self.publish();
         Ok(())

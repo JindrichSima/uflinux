@@ -59,7 +59,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     app.bind_for(Surface::Full, parent, move |state| {
         body.set_visible(state.rdp.installed);
         advanced.set_visible(state.rdp.installed);
-        sessions.set_visible(state.rdp.installed);
+        sessions.set_visible(state.rdp.installed || state.rdp.moonlight.installed);
         moon.set_subtitle(if state.rdp.moonlight.listening {
             "Ready for pairing"
         } else if state.rdp.moonlight.installed {
@@ -95,6 +95,10 @@ fn moonlight(app: &Rc<App>) -> Group {
     pairing.append(&pin);
     let refresh = gtk::Button::with_label(&crate::widgets::tr("Refresh pairing requests"));
     pairing.append(&refresh);
+    let refresh_status = gtk::Button::with_label(&crate::widgets::tr("Refresh status"));
+    controls.append(&refresh_status);
+    let detail = description("");
+    controls.append(&detail);
     let pending = column();
     pairing.append(&pending);
     let clients = column();
@@ -125,6 +129,10 @@ fn moonlight(app: &Rc<App>) -> Group {
     });
     let weak = Rc::downgrade(app);
     refresh.connect_clicked(move |_| moonlight_action(&weak, RdpSystemAction::MoonlightRefresh {}));
+    let weak = Rc::downgrade(app);
+    refresh_status.connect_clicked(move |_| {
+        moonlight_action(&weak, RdpSystemAction::MoonlightRefresh {})
+    });
 
     let weak = Rc::downgrade(app);
     let old_pairing = RefCell::new(None);
@@ -132,8 +140,10 @@ fn moonlight(app: &Rc<App>) -> Group {
         let live = &state.rdp.moonlight;
         status.set_text(if live.listening {
             "Ready for Moonlight connections"
-        } else if live.enabled {
-            "Moonlight is enabled. Waiting for Wolf."
+        } else if live.starting {
+            "Starting Wolf"
+        } else if live.enabled || live.error.is_some() {
+            "Wolf unavailable"
         } else if live.installed {
             "Moonlight is off"
         } else {
@@ -141,6 +151,9 @@ fn moonlight(app: &Rc<App>) -> Group {
         });
         controls.set_visible(live.installed);
         pairing.set_visible(live.listening);
+        refresh_status.set_visible(!live.listening && !live.starting);
+        detail.set_visible(!live.starting && live.error.is_some());
+        detail.set_text(live.error.as_deref().unwrap_or_default());
         if !live.listening {
             pin.set_text("");
         }

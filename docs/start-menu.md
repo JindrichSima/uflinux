@@ -15,8 +15,10 @@ disable Move to Trash.
 The left column contains Files, Terminal, Settings and the default web browser
 when installed. All Applications opens the alphabetical catalog. The Start menu
 search box is off by default. Turn it on in Settings → Desktop → Show search in
-Start menu. Opening Start with search off skips the search service. The taskbar
-search button and Super+S open a separate Search view on demand. Search shows
+Start menu. With search off, typing in Start opens taskbar Search with the text
+you typed. This also opens Search when its taskbar control is hidden. Opening
+Start alone skips the search service. The taskbar search button and Super+S
+also open Search on demand. Search shows
 indexed applications first, then matching file and folder names from the file
 manager's configured search roots. Applications launch through GIO
 desktop-entry handling. Files and folders open in their default applications.

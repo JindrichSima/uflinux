@@ -145,13 +145,19 @@ def stop_search_provider():
     os.kill(owner, signal.SIGTERM)
     wait(lambda: not search_running(), 'Search provider did not stop when asked to')
 
-def set_start_search(enabled):
+def set_start_search(enabled, taskbar_search=None):
     appearance = json.loads(subprocess.check_output(
         ['uflinux-settingsctl', 'status'], text=True, timeout=10))['appearance']
     appearance['desktop']['start_menu_search'] = enabled
+    if taskbar_search is not None:
+        appearance['desktop']['search'] = taskbar_search
     subprocess.run(['uflinux-settingsctl', 'request'], input=json.dumps({
         'action': 'set-appearance', 'appearance': appearance,
     }), text=True, check=True, timeout=15)
+
+def search_text():
+    field = find('Search applications and files')
+    return field.queryText().getText(0, -1) if field else None
 
 def search(text):
     field = wait(lambda: find('Search applications and files'), 'Search field is missing')
@@ -213,6 +219,7 @@ def fixture(key, name, extra='', executable=None):
     path.write_text('[Desktop Entry]\nType=Application\nName=' + name + '\nComment=Launch catalog fixture\nKeywords=Unicode;Documents;LaunchProbe;\nIcon=utilities-terminal\nExec=' + (executable or '"' + str(helper) + '" "argument with spaces" %U') + '\n' + extra)
     created.append(path)
 fixture('visible', 'UFLinux Fixture Straße')
+fixture('typeahead', 'Fifi UFLinux Typeahead Fixture')
 fixture('keyboard', '000 UFLinux Keyboard Launch')
 fixture('hidden', 'UFLinux Fixture Hidden', 'Hidden=true\n')
 fixture('nodisplay', 'UFLinux Fixture NoDisplay', 'NoDisplay=true\n')
@@ -240,6 +247,8 @@ try:
                   'All Applications was missing with search off')
     wait(lambda: browse.getState().contains(pyatspi.STATE_FOCUSED),
          'Start did not focus All Applications with search off')
+    command('wtype', '-M', 'ctrl', '-k', 'f', '-m', 'ctrl')
+    assert menu() and not search_running(), 'A Ctrl shortcut started Search'
     command('wtype', '-k', 'Return')
     wait(lambda: find('Back to favorites'), 'Keyboard did not open All Applications')
     command('wtype', '-k', 'Home')
@@ -252,6 +261,27 @@ try:
     (apps / 'uflinux-launcher-test-keyboard.desktop').unlink()
     assert not search_running(), 'Opening Start without search activated its provider'
 
+    command('wtype', '-k', 'Super_L')
+    wait(menu, 'Super did not open Start for typing')
+    command('wtype', '-k', 'f', '-k', 'i', '-k', 'f', '-k', 'i')
+    wait(lambda: find('Search', 'frame') and search_text() == 'fifi',
+         'Typing in Start did not put the entire query in taskbar Search')
+    wait(lambda: find('Fifi UFLinux Typeahead Fixture'), 'Taskbar Search did not return the typed result')
+    command('wtype', '-k', 'Escape')
+    wait(lambda: not find('Search', 'frame'), 'Escape did not dismiss Search after the handoff')
+
+    for mode in (1, 2):
+        set_start_search(False, taskbar_search=mode)
+        open_menu(search_enabled=False)
+        command('wtype', '-k', 'Return')
+        wait(lambda: find('Back to favorites'), 'All Applications did not open before typing')
+        command('wtype', '-k', 'dead_acute', '-k', 'e')
+        wait(lambda: find('Search', 'frame') and search_text() == 'é',
+             f'Typing a composed character did not open Search in taskbar mode {mode}')
+        command('wtype', '-k', 'Escape')
+        wait(lambda: not find('Search', 'frame'), 'Escape did not close Search')
+    set_start_search(False, taskbar_search=0)
+
     search_button = wait(lambda: find('Search', 'button') or find('Search', 'push button'),
                          'Taskbar search button did not appear')
     click(search_button)
@@ -261,6 +291,7 @@ try:
     wait(lambda: not find('Search', 'frame'), 'Taskbar search did not close')
     command('wtype', '-M', 'logo', '-k', 's', '-m', 'logo')
     wait(lambda: find('Search', 'frame'), 'Super+S did not open dedicated search')
+    wait(lambda: search_text() == '', 'Search kept the previous typed query')
     command('uflinux-desktop', '--hide')
     wait(lambda: not find('Search', 'frame'), 'Dedicated search did not close')
 
@@ -282,6 +313,10 @@ try:
     close_menu()
     set_start_search(True)
     open_menu()
+    command('wtype', '-k', 'f')
+    wait(lambda: menu() and search_text() == 'f', 'Enabled inline search did not keep typing in Start')
+    command('wtype', '-k', 'Escape')
+    wait(lambda: search_text() == '', 'Escape did not clear the inline query')
     assert find('Home', 'push button') or find('Home', 'button')
     assert not find('Power mode') and not find('Power settings…')
     click(find('All Applications', 'button') or find('All Applications', 'push button'))
@@ -462,11 +497,25 @@ try:
     pointer_click(0, primary_size()[1] - 1)
     wait(menu, 'The bottom-left pixel missed the Start button')
     close_menu()
+    set_start_search(False)
+    panel_click('Start')
+    wait(menu, 'Start did not open from the taskbar before typing')
+    command('wtype', '-k', 'f')
+    wait(lambda: find('Search', 'frame') and search_text() == 'f', 'Typing after clicking Start did not open Search')
+    command('wtype', '-k', 'Escape')
+    wait(lambda: not find('Search', 'frame'), 'Escape did not dismiss Search')
     # The selected monitor disappearing must close its layer immediately.
     hotplug_output(True)
     wait(lambda: 'UF-TEST' in subprocess.check_output(['wlr-randr'], text=True), 'Virtual monitor was not added')
     command('uflinux-desktop', '--start-menu', '--output', 'UF-TEST')
     wait(menu, 'Start did not open on the second output')
+    command('wtype', '-k', 'f')
+    wait(lambda: find('Search', 'frame') and search_text() == 'f', 'Typing on the second output did not open Search')
+    assert json.loads(subprocess.check_output(
+        ['uflinux-desktop', '--status'], text=True, timeout=10))['output'] == 'UF-TEST'
+    set_start_search(True)
+    command('uflinux-desktop', '--start-menu', '--output', 'UF-TEST')
+    wait(menu, 'Start did not reopen on the second output')
     hotplug_output(False)
     wait(lambda: not menu(), 'Start survived removal of its monitor')
     command('wlr-randr', '--output', 'HEADLESS-1', '--scale', '1.25')
@@ -485,7 +534,7 @@ try:
     (results / 'start-menu.json').write_text(json.dumps({'gio_launch': True, 'unicode_search': True, 'visibility': True,
         'catalog_refresh': True, 'inline_errors': True, 'confirmation_cancel': True, 'super_keys': True,
         'outside_click': True, 'panel_toggle': True, 'small_display': True, 'fractional_scaling': True, 'output_removal': True, 'application_browser': True,
-        'unified_search': True, 'start_menu_search_opt_in': True}, indent=2) + '\n')
+        'unified_search': True, 'start_menu_search_opt_in': True, 'type_to_search': True}, indent=2) + '\n')
 except BaseException:
     diagnostics(*sys.exc_info())
     sys.excepthook = sys.__excepthook__
@@ -495,7 +544,7 @@ finally:
         for path in created: path.unlink(missing_ok=True)
         marker.unlink(missing_ok=True)
         if menu(): close_menu()
-        set_start_search(False)
+        set_start_search(False, taskbar_search=0)
         command('uflinux-settings', '--page', 'network')
     finally:
         keyboard.stdin.close()

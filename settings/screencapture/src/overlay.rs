@@ -29,6 +29,7 @@ struct Controls {
     region: RefCell<Option<Region>>,
     capture: gtk::Button,
     monitor: String,
+    geometry: gdk::Rectangle,
 }
 
 impl Controls {
@@ -49,7 +50,7 @@ impl Controls {
                 .cloned()
                 .map(Target::Window);
         }
-        Some(Target::Screen(self.monitor.clone()))
+        Some(Target::Screen(self.monitor.clone(), self.geometry))
     }
 
     fn update(&self) {
@@ -188,6 +189,7 @@ pub fn show(
             region: RefCell::new(None),
             capture,
             monitor: monitor.connector().map(String::from).unwrap_or_default(),
+            geometry: monitor.geometry(),
         }
     });
     overlay.add_overlay(&controls.selection);

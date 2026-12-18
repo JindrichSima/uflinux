@@ -1,0 +1,200 @@
+diff --git a/src/capture/portal.c b/src/capture/portal.c
+index 505fcc5..63393f9 100644
+--- a/src/capture/portal.c
++++ b/src/capture/portal.c
+@@ -11,6 +11,8 @@
+ #include <unistd.h>
+ #include <limits.h>
+ #include <assert.h>
++#include <fcntl.h>
++#include <sys/stat.h>
+ 
+ #define PORTAL_CAPTURE_CANCELED_BY_USER_EXIT_CODE 60
+ 
+@@ -123,67 +125,73 @@ static bool create_directory_to_file(const char *filepath) {
+     return true;
+ }
+ 
+-static void gsr_capture_portal_save_restore_token(const char *restore_token, const char *portal_session_token_filepath) {
+-    char restore_token_path[PATH_MAX];
+-    restore_token_path[0] = '\0';
+-    if(portal_session_token_filepath)
+-        snprintf(restore_token_path, sizeof(restore_token_path), "%s", portal_session_token_filepath);
+-    else
+-        get_default_gpu_screen_recorder_restore_token_path(restore_token_path, sizeof(restore_token_path));
++static bool restore_token_path(char *path, size_t size, const char *configured_path) {
++    if(configured_path)
++        return snprintf(path, size, "%s", configured_path) < (int)size;
+ 
+-    if(!create_directory_to_file(restore_token_path))
++    get_default_gpu_screen_recorder_restore_token_path(path, size);
++    return true;
++}
++
++static void gsr_capture_portal_update_restore_token(const char *token, const char *configured_path) {
++    char path[PATH_MAX];
++    if(!restore_token_path(path, sizeof(path), configured_path))
+         return;
+ 
+-    FILE *f = fopen(restore_token_path, "wb");
+-    if(!f) {
+-        gsr_log(GSR_LOG_LEVEL_WARNING, "gsr_capture_portal_save_restore_token: failed to create restore token file (%s)", restore_token_path);
++    if(!token || !token[0]) {
++        unlink(path);
+         return;
+     }
+ 
+-    const int restore_token_len = strlen(restore_token);
+-    if((long)fwrite(restore_token, 1, restore_token_len, f) != restore_token_len) {
+-        gsr_log(GSR_LOG_LEVEL_WARNING, "gsr_capture_portal_save_restore_token: failed to write restore token to file (%s)", restore_token_path);
+-        fclose(f);
++    char temporary[PATH_MAX];
++    if(snprintf(temporary, sizeof(temporary), "%s.XXXXXX", path) >= (int)sizeof(temporary) ||
++       !create_directory_to_file(path))
++        return;
++
++    const int fd = mkstemp(temporary);
++    if(fd < 0) {
++        gsr_log(GSR_LOG_LEVEL_WARNING, "Could not create the screen-sharing token file");
+         return;
+     }
+ 
+-    gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_save_restore_token: saved restore token to cache (%s)", restore_token);
+-    fclose(f);
++    FILE *file = fdopen(fd, "wb");
++    if(!file) {
++        close(fd);
++        unlink(temporary);
++        return;
++    }
++
++    const size_t size = strlen(token);
++    const bool written = fwrite(token, 1, size, file) == size;
++    const bool closed = fclose(file) == 0;
++    if(!written || !closed || rename(temporary, path) != 0) {
++        unlink(temporary);
++        gsr_log(GSR_LOG_LEVEL_WARNING, "Could not save the screen-sharing token");
++    }
+ }
+ 
+-static void gsr_capture_portal_get_restore_token_from_cache(char *buffer, size_t buffer_size, const char *portal_session_token_filepath) {
+-    assert(buffer_size > 0);
++static void gsr_capture_portal_get_restore_token_from_cache(char *buffer, size_t buffer_size, const char *configured_path) {
+     buffer[0] = '\0';
+ 
+-    char restore_token_path[PATH_MAX];
+-    restore_token_path[0] = '\0';
+-    if(portal_session_token_filepath)
+-        snprintf(restore_token_path, sizeof(restore_token_path), "%s", portal_session_token_filepath);
+-    else
+-        get_default_gpu_screen_recorder_restore_token_path(restore_token_path, sizeof(restore_token_path));
+-
+-    FILE *f = fopen(restore_token_path, "rb");
+-    if(!f) {
+-        gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_get_restore_token_from_cache: no restore token found in cache or failed to load (%s)", restore_token_path);
++    char path[PATH_MAX];
++    if(!restore_token_path(path, sizeof(path), configured_path))
+         return;
+-    }
+-
+-    fseek(f, 0, SEEK_END);
+-    long file_size = ftell(f);
+-    fseek(f, 0, SEEK_SET);
+ 
+-    if(file_size > 0 && file_size < 1024 && file_size < (long)buffer_size && (long)fread(buffer, 1, file_size, f) != file_size) {
+-        buffer[0] = '\0';
+-        gsr_log(GSR_LOG_LEVEL_WARNING, "gsr_capture_portal_get_restore_token_from_cache: failed to read restore token (%s)", restore_token_path);
+-        fclose(f);
++    const int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
++    if(fd < 0)
+         return;
+-    }
+-
+-    if(file_size > 0 && file_size < (long)buffer_size)
+-        buffer[file_size] = '\0';
+ 
+-    gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_get_restore_token_from_cache: read cached restore token (%s)", buffer);
+-    fclose(f);
++    struct stat status;
++    const bool valid = fstat(fd, &status) == 0 && S_ISREG(status.st_mode) &&
++        status.st_uid == geteuid() && status.st_size > 0 && status.st_size < (off_t)buffer_size;
++    if(valid) {
++        const ssize_t length = read(fd, buffer, buffer_size - 1);
++        if(length == status.st_size)
++            buffer[length] = '\0';
++        else
++            buffer[0] = '\0';
++    }
++    close(fd);
+ }
+ 
+ static int gsr_capture_portal_setup_dbus(gsr_capture_portal *self, int *pipewire_fd, uint32_t *pipewire_node) {
+@@ -226,18 +234,19 @@ static int gsr_capture_portal_setup_dbus(gsr_capture_portal *self, int *pipewire
+         return response_status;
+     }
+ 
+-    const char *screencast_restore_token = gsr_dbus_screencast_get_restore_token(&self->dbus);
+-    if(self->params.restore_portal_session && screencast_restore_token)
+-        gsr_capture_portal_save_restore_token(screencast_restore_token, self->params.portal_session_token_filepath);
+-
+     if(self->params.portal_crop &&
+        (!self->geometry.has_position || !self->geometry.has_size ||
+         self->geometry.x != self->crop[4] || self->geometry.y != self->crop[5] ||
+         self->geometry.width != self->crop[6] || self->geometry.height != self->crop[7])) {
+-        gsr_log(GSR_LOG_LEVEL_ERROR, "Share the display where you selected the recording area");
++        gsr_log(GSR_LOG_LEVEL_ERROR, "Share the display selected in the UFLinux capture tool");
+         return -1;
+     }
+ 
++    if(self->params.restore_portal_session) {
++        const char *token = gsr_dbus_screencast_get_restore_token(&self->dbus);
++        gsr_capture_portal_update_restore_token(token, self->params.portal_session_token_filepath);
++    }
++
+     gsr_log(GSR_LOG_LEVEL_INFO, "gsr_capture_portal_setup_dbus: OpenPipeWireRemote");
+     if(!gsr_dbus_screencast_open_pipewire_remote(&self->dbus, self->session_handle, pipewire_fd)) {
+         gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_capture_portal_setup_dbus: OpenPipeWireRemote failed");
+diff --git a/src/dbus.c b/src/dbus.c
+index 569829b..00d7688 100644
+--- a/src/dbus.c
++++ b/src/dbus.c
+@@ -809,6 +809,10 @@ int gsr_dbus_screencast_start(gsr_dbus *self, const char *session_handle, uint32
+     assert(session_handle);
+     *pipewire_node = 0;
+ 
++    /* A restored token is single-use. Only the Start response can renew it. */
++    free(self->screencast_restore_token);
++    self->screencast_restore_token = NULL;
++
+     char handle_token[64];
+     gsr_dbus_portal_get_unique_handle_token(self, handle_token, sizeof(handle_token));
+ 
+@@ -892,14 +896,8 @@ int gsr_dbus_screencast_start(gsr_dbus *self, const char *session_handle, uint32
+             char *restore_token_str = NULL;
+             dbus_message_iter_get_basic(&variant_iter, &restore_token_str);
+ 
+-            if(restore_token_str) {
+-                if(self->screencast_restore_token) {
+-                    free(self->screencast_restore_token);
+-                    self->screencast_restore_token = NULL;
+-                }
++            if(restore_token_str && !self->screencast_restore_token)
+                 self->screencast_restore_token = strdup(restore_token_str);
+-                //fprintf(stderr, "got restore token: %s\n", self->screencast_restore_token);
+-            }
+         } else if(strcmp(key, "streams") == 0) {
+             if(!dbus_message_iter_next(&dictiter)) {
+                 gsr_log(GSR_LOG_LEVEL_ERROR, "gsr_dbus_screencast_start: missing streams value");
+diff --git a/src/recorder/capture_setup.c b/src/recorder/capture_setup.c
+index 0c9c749..8587e71 100644
+--- a/src/recorder/capture_setup.c
++++ b/src/recorder/capture_setup.c
+@@ -384,7 +384,7 @@ static gsr_capture* create_capture_impl(const gsr_recorder_settings *settings, g
+         portal_params.portal_monitor = settings->portal_monitor;
+         portal_params.portal_crop = settings->portal_crop;
+         portal_params.portal_running = settings->portal_running;
+-        portal_params.restore_portal_session = settings->restore_portal_session && !settings->portal_monitor && !settings->portal_crop;
++        portal_params.restore_portal_session = settings->restore_portal_session;
+         portal_params.portal_session_token_filepath = settings->portal_session_token_filepath;
+         portal_params.output_resolution = settings->output_resolution;
+         capture = gsr_capture_portal_create(&portal_params);

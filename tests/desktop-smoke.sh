@@ -9,6 +9,8 @@ XDG_RUNTIME_DIR=$(mktemp -d)
 chmod 700 "$XDG_RUNTIME_DIR"
 export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences" XDG_DATA_HOME="$XDG_RUNTIME_DIR/data" XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"
 export GSK_RENDERER=cairo
+# The private session has no input method daemon for the keyboard compose test.
+export GTK_IM_MODULE=gtk-im-context-simple
 export UFLINUX_PILA_DEFAULTS=/etc/xdg/pila/uflinux.toml
 results=/tmp/uflinux-smoke-results
 mkdir -p "$results" "$XDG_CONFIG_HOME/pila"

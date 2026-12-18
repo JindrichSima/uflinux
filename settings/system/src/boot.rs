@@ -6,7 +6,7 @@
 //! device image ships without its boot partition mounted, so the helper
 //! mounts it for the duration of one operation and unmounts it afterwards.
 //! The NVIDIA page reuses the partition handling here to add and remove its
-//! own boot entries, and both share `LOCK` so the two rewriters cannot
+//! own boot entries, and both share a lock so the two rewriters cannot
 //! interleave.
 use crate::operations::command;
 use settings_core::{
@@ -18,11 +18,25 @@ use settings_core::{
 };
 use std::{
     fs,
+    os::{fd::AsRawFd, unix::fs::OpenOptionsExt},
     path::{Path, PathBuf},
-    sync::Mutex,
 };
 
-pub(crate) static LOCK: Mutex<()> = Mutex::new(());
+/// Also serializes the APK migration, which runs outside the D-Bus service.
+pub(crate) fn lock() -> Result<fs::File> {
+    let file = fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW)
+        .open("/run/uflinux-settings-boot.lock")
+        .map_err(|error| error.to_string())?;
+    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+        return Err("Boot configuration is busy".into());
+    }
+    Ok(file)
+}
 /// Scratch mount point for a boot partition that is not mounted at boot.
 const MOUNT_POINT: &str = "/run/uflinux-settings/esp";
 const FAT: &[&str] = &["vfat", "fat32", "msdos"];
@@ -386,8 +400,11 @@ fn record(root: Option<&Path>, policy: BootPolicy, failure: Option<String>) -> B
 
 pub fn status() -> Boot {
     let policy = read_policy(Path::new(POLICY));
-    match locate(false) {
-        Ok(directory) => record(Some(&directory.root), policy, None),
+    match lock() {
+        Ok(_lock) => match locate(false) {
+            Ok(directory) => record(Some(&directory.root), policy, None),
+            Err(error) => record(None, policy, Some(error)),
+        },
         Err(error) => record(None, policy, Some(error)),
     }
 }
@@ -433,7 +450,7 @@ fn revert(changed: &[(PathBuf, Vec<u8>)], previous: BootPolicy) {
 }
 
 pub fn set(enabled: bool) -> Result<Boot> {
-    let _lock = LOCK.lock().map_err(|_| "Boot configuration is busy")?;
+    let _lock = lock()?;
     let wanted = if enabled {
         Mitigations::Auto
     } else {
@@ -472,7 +489,7 @@ pub fn set(enabled: bool) -> Result<Boot> {
 /// on would be reported as applied forever, while a refusal says what to do,
 /// which on a device image is nothing at all.
 pub fn set_menu(visible: bool) -> Result<Boot> {
-    let _lock = LOCK.lock().map_err(|_| "Boot configuration is busy")?;
+    let _lock = lock()?;
     let wanted = BootMenu::from_visible(visible);
     let previous = read_policy(Path::new(POLICY));
     let policy = BootPolicy {

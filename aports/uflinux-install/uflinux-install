@@ -538,7 +538,9 @@ def install_grub(target, plan, records):
                     env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(records),
                              UFLINUX_BOOT_MENU=boot_menu(records)))
     if plan.get("driver_ready"):
-        config = nvidia_menu(config)
+        default = target / "usr/share/uflinux/nvidia/gpu-unlock.targets"
+        targets = default.read_text().strip() if default.is_file() else "all"
+        config = nvidia_menu(config, targets)
     write(boot, "grub/grub.cfg", config + "\n")
     write(target, "etc/uflinux/boot.conf", boot_policy(records))
     write(target, "etc/update-grub.conf", "disable_trigger=1\n")
@@ -666,17 +668,12 @@ def optional_software(target, plan, user, progress):
 
 
 def prepare_nvidia(target):
-    modules = sorted((target / "lib/modules").glob("*-uflinux-nvidia"))
-    if not modules or not (target / "boot/vmlinuz-uflinux-nvidia").is_file():
-        raise InstallError("NVIDIA kernel is missing")
-    version = modules[-1].name
-    run("chroot", str(target), "depmod", "-a", version)
-    run("chroot", str(target), "mkinitfs", "-o", "/boot/initramfs-uflinux-nvidia", version)
+    run("chroot", str(target), "/usr/libexec/uflinux-settings-system", "--prepare-nvidia-initramfs")
     if not (target / "boot/initramfs-uflinux-nvidia").stat().st_size:
         raise InstallError("NVIDIA initramfs is missing")
 
 
-def nvidia_menu(config):
+def nvidia_menu(config, targets="all"):
     # Use the same fences and IDs as Settings so removal restores the stock default.
     start = config.index("menuentry ")
     entries = re.findall(r"^menuentry 'UFLinux \(.*?^}", config, flags=re.M | re.S)
@@ -686,6 +683,11 @@ def nvidia_menu(config):
     block = block.replace("--id uflinux-", "--id uflinux-nvidia-")
     block = re.sub(r" --hotkey=\S+", "", block)
     block = block.replace("-uflinux-x86_64", "-uflinux-nvidia")
+    if targets != "all":
+        raise InstallError("Unexpected NVIDIA GPU unlock default")
+    # Standard comes first. Debug and TTY keep a boot path without the unlock.
+    block = re.sub(r"^(\s*linux /vmlinuz-uflinux-nvidia .*)$",
+                   rf"\1 modules=gpu_unlock gpu_unlock.targets={targets}", block, count=1, flags=re.M)
     return config[:start] + "# uflinux-nvidia begin\n" + block + "\n# uflinux-nvidia end\n" + config[start:]
 
 

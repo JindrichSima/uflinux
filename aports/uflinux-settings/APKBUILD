@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=68
+pkgrel=75
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -10,8 +10,9 @@ license="GPL-3.0-only"
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita"
 makedepends="glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
-	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev pkgconf"
+	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
 checkdepends="icu-data-full xkeyboard-config"
+install="$pkgname-system.post-upgrade"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
 	$pkgname-system-openrc:system_openrc uflinux-desktop:desktop uflinux-screencapture:screencapture"
 options="net"
@@ -133,7 +134,7 @@ desktop() {
 }
 screencapture() {
 	pkgdesc="UFlinux screenshot and screen recording tool"
-	depends="gpu-screen-recorder>=6.1.7-r6"
+	depends="gpu-screen-recorder>=6.1.7-r9"
 	amove usr/bin/uflinux-screencapture usr/share/applications/org.uflinux.ScreenCapture.desktop
 	amove usr/share/locale/*/LC_MESSAGES/uflinux-screencapture.mo
 }

@@ -4,6 +4,7 @@
 //! the prelude is the one every page already sees.
 use super::*;
 mod nvidia;
+pub(super) mod monitors;
 mod performance;
 mod preferences;
 mod printing;

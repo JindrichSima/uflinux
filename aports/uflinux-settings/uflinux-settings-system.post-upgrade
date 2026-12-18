@@ -1,0 +1,7 @@
+#!/bin/sh
+# Migrate once when crossing the release that adds the GPU unlock setting.
+[ "$(apk version -t "$2" 0.1.0-r70)" = '<' ] || exit 0
+# A firmware or boot-partition error must not interrupt the package upgrade.
+if ! /usr/libexec/uflinux-settings-system --migrate-nvidia-unlock; then
+    echo "GPU unlock boot configuration could not be updated. Retry from UFLinux Settings." >&2
+fi

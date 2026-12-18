@@ -55,7 +55,7 @@ fn capture_image(target: &Target, cursor: bool) -> Result<gdk_pixbuf::Pixbuf, St
                 .ok_or("The selected window was closed")?;
             client.window_frame(&window, cursor, None, &cancel)?
         }
-        Target::Screen(monitor) | Target::Area(monitor, _) => {
+        Target::Screen(monitor, _) | Target::Area(monitor, _) => {
             client.output_frame(monitor, cursor, &cancel)?
         }
     };

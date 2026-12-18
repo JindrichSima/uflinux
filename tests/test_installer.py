@@ -561,6 +561,10 @@ class SoftwareTests(unittest.TestCase):
         self.assertEqual(nvidia.count("linux /vmlinuz-uflinux-nvidia root=UUID=abc"), 3)
         self.assertEqual(nvidia.count("initrd /intel-ucode.img /initramfs-uflinux-nvidia"), 3)
         self.assertIn("--id uflinux-nvidia-standard", nvidia)
+        self.assertEqual(nvidia.count("modules=gpu_unlock gpu_unlock.targets=all"), 1)
+        standard, bypass = nvidia.split("--id uflinux-nvidia-debug", 1)
+        self.assertIn("modules=gpu_unlock gpu_unlock.targets=all", standard)
+        self.assertNotIn("gpu_unlock", bypass)
         self.assertNotIn("--hotkey", nvidia)
 
     def test_offline_base_does_not_mount_or_download_extras(self):

@@ -484,7 +484,7 @@ PACKAGE_NAMES = {
     "uflinux-oobe": {"uflinux-oobe"},
     "uflinux": {"uflinux", "uflinux-defaults", "uflinux-desktop-meta",
                 "uflinux-live", "uflinux-live-openrc", "uflinux-setup-common", "uflinux-release", "uflinux-bootsplash-openrc",
-                "uflinux-initramfs", "uflinux-device", "uflinux-zram"},
+                "uflinux-initramfs", "uflinux-device", "uflinux-zram", "uflinux-hwdb"},
     "simp1e-cursors": {"simp1e-cursors", "simp1e-cursors-adw-dark"},
     # Userspace for the open kernel modules the kernel repository publishes. The
     # vendor ships pre-stripped binaries, so there are no -dbg/-doc splits here.

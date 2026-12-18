@@ -65,6 +65,8 @@ pub fn scan(sysfs: &Path, denylist: &BTreeSet<u16>) -> Vec<NvidiaGpu> {
             }
             let device = read("device")?;
             Some(NvidiaGpu {
+                pci_address: entry.file_name().to_string_lossy().into_owned(),
+                unlock: None,
                 device_id: format!("{device:04x}"),
                 // sysfs carries no human-readable name; the daemon fills this
                 // in from the package database or lspci when it has one.
@@ -74,7 +76,7 @@ pub fn scan(sysfs: &Path, denylist: &BTreeSet<u16>) -> Vec<NvidiaGpu> {
             })
         })
         .collect::<Vec<_>>();
-    gpus.sort_by(|a, b| a.device_id.cmp(&b.device_id));
+    gpus.sort_by(|a, b| (&a.device_id, &a.pci_address).cmp(&(&b.device_id, &b.pci_address)));
     gpus
 }
 
@@ -165,6 +167,8 @@ mod tests {
         assert_eq!(
             gpus,
             vec![NvidiaGpu {
+                pci_address: "0000:01:00.0".into(),
+                unlock: None,
                 device_id: UNKNOWN.into(),
                 name: None,
                 open_compatible: true,

@@ -42,10 +42,13 @@
 
 use crate::boot::{self, Kind, command_line};
 use crate::operations::command;
+mod unlock;
+
 use serde_json::{Value, json};
-use settings_core::{NvidiaSystemAction, Result, files};
+use settings_core::{NvidiaSystemAction, NvidiaUnlock, Result, files, nvidia::scan_pci};
 use std::{
     fs,
+    io::{Read, Seek, SeekFrom},
     path::{Path, PathBuf},
     sync::atomic::AtomicBool,
     sync::atomic::Ordering,
@@ -150,60 +153,192 @@ pub fn setup() -> Result<()> {
     execute(&NvidiaSystemAction::Install {}).map(|_| ())
 }
 
-fn driver_version(modules: &Path) -> Result<String> {
-    let mut versions = fs::read_dir(modules)
-        .map_err(|e| e.to_string())?
-        .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
-        .filter(|s| s.ends_with("-uflinux-nvidia") && s.starts_with(|c: char| c.is_ascii_digit()));
-    let version = versions.next().ok_or("Missing NVIDIA kernel modules")?;
-    if versions.next().is_some() {
-        return Err("Ambiguous NVIDIA kernel version".into());
+/// Read the release from the x86 bzImage setup header. The kernel on the boot
+/// partition can be older than the one just unpacked by apk at /boot.
+fn driver_abi(kernel: &Path) -> Result<String> {
+    let invalid = "Could not read the NVIDIA boot kernel version";
+    let mut image = fs::File::open(kernel).map_err(|error| error.to_string())?;
+    let mut header = [0; 14];
+    image.seek(SeekFrom::Start(0x202)).map_err(|_| invalid)?;
+    image.read_exact(&mut header).map_err(|_| invalid)?;
+    let offset = u16::from_le_bytes([header[12], header[13]]);
+    if &header[..4] != b"HdrS" || offset == 0 {
+        return Err(invalid.into());
     }
-    Ok(version)
+    image
+        .seek(SeekFrom::Start(0x200 + u64::from(offset)))
+        .map_err(|_| invalid)?;
+    let mut text = Vec::new();
+    image
+        .take(256)
+        .read_to_end(&mut text)
+        .map_err(|_| invalid)?;
+    let version = text
+        .split(|byte| *byte == 0 || byte.is_ascii_whitespace())
+        .next()
+        .and_then(|bytes| std::str::from_utf8(bytes).ok())
+        .filter(|value| {
+            value.starts_with(|first: char| first.is_ascii_digit())
+                && value.ends_with("-uflinux-nvidia")
+                && value
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || b"._+-".contains(&byte))
+        })
+        .ok_or(invalid)?;
+    Ok(version.to_owned())
 }
 
-fn prepare_pc_kernel() -> Result<()> {
-    // Device profiles disable the mkinitfs trigger. Generate the installed
-    // system's initramfs explicitly, with its XFS or F2FS boot features.
-    let version = driver_version(Path::new("/lib/modules"))?;
-    command("depmod", &["-a", &version], INSTALL_TIMEOUT)?;
-    let temp = "/boot/initramfs-uflinux-nvidia.new";
-    let _ = fs::remove_file(temp);
-    command(
-        "mkinitfs",
-        &[
-            "-q",
-            "-C",
-            "zstd",
-            "-i",
-            "/usr/libexec/uflinux-initramfs-init",
-            "-o",
-            temp,
-            &version,
-        ],
-        INSTALL_TIMEOUT,
-    )?;
-    if !fs::metadata(temp).is_ok_and(|m| m.len() > 0) {
-        return Err("Missing NVIDIA initramfs".into());
+/// Shared with the mounted-target installer, which has not written GRUB yet.
+pub fn prepare_installer_initramfs() -> Result<()> {
+    if unsafe { libc::geteuid() } != 0 || !cfg!(target_arch = "x86_64") {
+        return Err("Preparing the NVIDIA initramfs requires root on x86_64".into());
     }
-    fs::rename(temp, Path::new(STAGING).join(INITRAMFS)).map_err(|e| e.to_string())
+    if !Path::new(STAGING).join(KERNEL).is_file() {
+        return Err("The NVIDIA kernel is missing".into());
+    }
+    prepare_initramfs(&Path::new(STAGING).join(INITRAMFS))
+}
+
+fn prepare_initramfs(destination: &Path) -> Result<()> {
+    let version = driver_abi(&destination.with_file_name(KERNEL))?;
+    let modules = Path::new("/lib/modules").join(&version);
+    if !modules.is_dir() {
+        return Err(format!(
+            "The NVIDIA boot kernel {version} has no matching installed modules"
+        ));
+    }
+    command("depmod", &["-a", &version], INSTALL_TIMEOUT)?;
+    let config = PathBuf::from(format!(
+        "/run/uflinux-nvidia-mkinitfs-{}-{}",
+        std::process::id(),
+        files::unique()
+    ));
+    let temp =
+        destination.with_extension(format!("new-{}-{}", std::process::id(), files::unique()));
+    let result = (|| {
+        let feature_available = ["modules", "files"].iter().all(|extension| {
+            Path::new(&format!("/etc/mkinitfs/features.d/gpu-unlock.{extension}")).is_file()
+        }) && Path::new("/lib/firmware/gpu-unlock").is_dir()
+            && modules
+                .join("kernel/drivers/video/gpu_unlock.ko.zst")
+                .is_file();
+        let mut contents = String::from(". /etc/mkinitfs/mkinitfs.conf\n");
+        if feature_available {
+            contents.push_str(
+                r#"case " $features " in
+    *" gpu-unlock "*) ;;
+    *) features="$features gpu-unlock" ;;
+esac
+"#,
+            );
+        }
+        files::atomic(&config, contents.as_bytes(), 0o600)?;
+        command(
+            "mkinitfs",
+            &[
+                "-q",
+                "-c",
+                config
+                    .to_str()
+                    .ok_or("Invalid mkinitfs configuration path")?,
+                "-C",
+                "zstd",
+                "-i",
+                "/usr/libexec/uflinux-initramfs-init",
+                "-o",
+                temp.to_str().ok_or("Invalid initramfs path")?,
+                &version,
+            ],
+            INSTALL_TIMEOUT,
+        )?;
+        let image = fs::File::open(&temp).map_err(|_| "Missing NVIDIA initramfs")?;
+        if image.metadata().map_err(|error| error.to_string())?.len() == 0 {
+            return Err("Missing NVIDIA initramfs".into());
+        }
+        image.sync_all().map_err(|error| error.to_string())?;
+        fs::rename(&temp, destination).map_err(|error| error.to_string())
+    })();
+    let _ = fs::remove_file(config);
+    let _ = fs::remove_file(temp);
+    result
+}
+
+/// Also called by the APK upgrade hook, outside the session bus.
+pub fn migrate_gpu_unlock() -> Result<()> {
+    if unsafe { libc::geteuid() } != 0 {
+        return Err("Migrating NVIDIA boot entries requires root".into());
+    }
+    if !cfg!(target_arch = "x86_64") || !package_installed() {
+        return Ok(());
+    }
+    update_gpu_unlock(None)
+}
+
+fn update_gpu_unlock(requested: Option<&str>) -> Result<()> {
+    let _guard = acquired()?;
+    let _lock = boot::lock()?;
+    let boot = boot::locate(true)?;
+    let root = boot.root();
+    let directory = layout(root).ok_or("No GRUB configuration was found")?;
+    let config = boot_config(root, directory);
+    let original = fs::read_to_string(&config).map_err(|e| e.to_string())?;
+    if requested.is_none() && !contains_block(&original) {
+        return Ok(());
+    }
+    let updated = unlock::update(&original, requested)?;
+    validate_grub(&updated)?;
+    if unlock::configured(&updated).is_some_and(|targets| !targets.is_empty()) {
+        // The new image can also boot the old entries if writing GRUB fails.
+        prepare_initramfs(&root.join(directory).join(INITRAMFS))?;
+    }
+    if updated != original {
+        write(&config, &updated)?;
+    }
+    Ok(())
+}
+
+fn validate_grub(text: &str) -> Result<()> {
+    let path = format!(
+        "/run/uflinux-grub-{}-{}",
+        std::process::id(),
+        files::unique()
+    );
+    files::atomic(Path::new(&path), text.as_bytes(), 0o600)?;
+    let result = command("grub-script-check", &[&path], MENU_TIMEOUT);
+    let _ = fs::remove_file(path);
+    result.map(|_| ())
+}
+
+fn package_installed() -> bool {
+    fs::read_to_string(APK_DB)
+        .ok()
+        .is_some_and(|database| apk_version(&database, PACKAGE).is_some())
 }
 
 pub fn execute(action: &NvidiaSystemAction) -> Result<Value> {
     match action {
         NvidiaSystemAction::Status {} => Ok(status()),
+        NvidiaSystemAction::SetGpuUnlock { enabled } => {
+            if !package_installed() {
+                return Err("Install the NVIDIA driver before changing GPU unlock".into());
+            }
+            let targets = if *enabled {
+                unlock::default_targets()
+            } else {
+                String::new()
+            };
+            update_gpu_unlock(Some(&targets))?;
+            Ok(status())
+        }
         NvidiaSystemAction::Install {} => {
             let _guard = acquired()?;
-            let existing = status()["installed"] == true;
+            let existing = package_installed();
             let install = || -> Result<()> {
                 command(APK, &["add", "--no-cache", PACKAGE], INSTALL_TIMEOUT)?;
-                if pc_image() {
-                    prepare_pc_kernel()?;
-                }
                 install_boot()
             };
             if let Err(error) = install() {
-                if !existing && status()["installed"] == true {
+                if !existing && package_installed() {
                     let _ = boot_cleanup();
                     command(APK, &["del", "--no-network", PACKAGE], REMOVE_TIMEOUT)?;
                 }
@@ -234,26 +369,18 @@ pub fn execute(action: &NvidiaSystemAction) -> Result<Value> {
     }
 }
 
-/// The boot partition is rewritten by the Performance page too, and the two
-/// writers must not interleave, so they share one lock rather than each keeping
-/// its own.
-fn boot_lock() -> Result<std::sync::MutexGuard<'static, ()>> {
-    boot::LOCK
-        .lock()
-        .map_err(|_| "Boot configuration is busy".to_string())
-}
-
 /// Takes the partition down to the state a machine without the driver should be
 /// in, and reports the first thing that went wrong, if any.
 fn boot_cleanup() -> Result<()> {
-    let _lock = boot_lock()?;
+    let _lock = boot::lock()?;
     let directory = boot::locate(true)?;
     clean(directory.root())
 }
 
 /// Mounts the boot partition and adds the driver's entry to it.
 fn install_boot() -> Result<()> {
-    let _lock = boot_lock()?;
+    let _lock = boot::lock()?;
+    prepare_installer_initramfs()?;
     let directory = boot::locate(true)?;
     install_at(directory.root())
 }
@@ -270,11 +397,7 @@ fn install_at(root: &Path) -> Result<()> {
     };
     let config = boot_config(root, directory);
     let text = fs::read_to_string(&config).map_err(|e| e.to_string())?;
-    let base = if contains_block(&text) {
-        strip_block(&text)
-    } else {
-        text
-    };
+    let base = strip_block(&text);
     let (ucode, arguments) = stock_entry(&base, Kind::Grub)
         .ok_or("The boot entries do not look like a UFlinux configuration")?;
     let kernel = format!("/{KERNEL}");
@@ -296,17 +419,15 @@ fn install_at(root: &Path) -> Result<()> {
     if block.is_empty() {
         return Err("The boot menu generator produced no entries".to_string());
     }
+    let updated = unlock::update(
+        &insert_block(&base, &block),
+        unlock::existing_targets(&text),
+    )?;
+    validate_grub(&updated)?;
     for name in [KERNEL, INITRAMFS] {
         copy_onto(name, root, directory)?;
     }
-    let updated = insert_block(&base, &block);
-    write(&config, &updated)?;
-    if fs::read_to_string(&config).ok().as_deref() != Some(updated.as_str()) {
-        let _ = write(&config, &base);
-        discard(root, directory);
-        return Err("The boot loader did not accept the new entry".to_string());
-    }
-    Ok(())
+    write(&config, &updated)
 }
 
 /// Removes the driver's boot entry and the two files it points at. A partition
@@ -336,15 +457,15 @@ fn boot_config(root: &Path, directory: &str) -> PathBuf {
     root.join(directory).join("grub/grub.cfg")
 }
 
-/// Copies one boot file onto the boot partition. The source is the unmounted
-/// mount point, which is where `apk` put the file, and the destination is the
-/// root of the entries' own paths, so the entry reaches the copy by the same
-/// name. A partition already mounted at that mount point copies onto itself,
-/// which is a harmless rewrite of identical bytes.
+/// Copies an APK boot file from the staging directory onto the boot partition.
 fn copy_onto(name: &str, root: &Path, directory: &str) -> Result<()> {
     let source = Path::new(STAGING).join(name);
+    let destination = root.join(directory).join(name);
+    if source == destination {
+        return Ok(());
+    }
     let bytes = fs::read(&source).map_err(|_| format!("The boot directory has no {name}"))?;
-    files::atomic(&root.join(directory).join(name), &bytes, 0o644)
+    files::atomic(&destination, &bytes, 0o644)
         .map_err(|e| format!("The boot partition rejected {name}: {e}"))
 }
 fn discard(root: &Path, directory: &str) {
@@ -520,9 +641,8 @@ fn stock_entry(text: &str, kind: Kind) -> Option<(Vec<String>, String)> {
     (!kernel.is_empty() && !arguments.is_empty()).then(|| (ucode.unwrap_or_default(), arguments))
 }
 
-/// The read-only state, built from three world-readable files and no
-/// subprocess. The daemon owns the GPU list and the compatibility verdict; this
-/// is only what root has to say about the package and the running kernel.
+/// Package and boot state plus the kernel's unlock result for each PCI address.
+/// The session daemon combines this with its GPU inventory.
 fn status() -> Value {
     let database = fs::read_to_string(APK_DB).ok();
     let recorded = database
@@ -548,7 +668,49 @@ fn status() -> Value {
     if database.is_none() {
         state["error"] = json!("The package database is unreadable");
     }
+    if installed {
+        let cmdline = fs::read_to_string("/proc/cmdline").unwrap_or_default();
+        let boot_targets = unlock::targets(&cmdline).unwrap_or_default();
+        let module_targets = fs::read_to_string("/sys/module/gpu_unlock/parameters/targets").ok();
+        let active = module_targets
+            .as_deref()
+            .map(str::trim)
+            .filter(|value| !value.is_empty() && *value != "(null)");
+        let log = (!boot_targets.is_empty() || active.is_some())
+            .then(unlock::kernel_log)
+            .flatten();
+        let addresses = scan_pci(Path::new("/sys"))
+            .into_iter()
+            .map(|gpu| gpu.pci_address);
+        state["gpu_unlock_cards"] = json!(unlock::card_statuses(
+            boot_targets,
+            active,
+            addresses,
+            log.as_deref(),
+        ));
+        match configured_unlock() {
+            Ok(Some(targets)) => {
+                state["gpu_unlock"] = json!(NvidiaUnlock {
+                    enabled: !targets.is_empty(),
+                    reboot_required: targets != boot_targets,
+                });
+            }
+            Ok(None) => {}
+            Err(error) => state["error"] = json!(error),
+        }
+    }
     state
+}
+
+fn configured_unlock() -> Result<Option<String>> {
+    let _lock = boot::lock()?;
+    let boot = boot::locate(false)?;
+    let Some(directory) = layout(boot.root()) else {
+        return Ok(None);
+    };
+    let config =
+        fs::read_to_string(boot_config(boot.root(), directory)).map_err(|e| e.to_string())?;
+    Ok(unlock::configured(&config).map(str::to_owned))
 }
 
 /// The `V:` line of one package's stanza, or None when the package is not
@@ -606,17 +768,18 @@ mod tests {
     use super::*;
 
     #[test]
-    fn pc_initramfs_requires_one_unambiguous_driver_tree() {
-        let root = std::env::temp_dir().join(format!("uflinux-driver-{}", std::process::id()));
-        fs::create_dir(&root).unwrap();
-        fs::create_dir(root.join("7.3.6-uflinux-pc")).unwrap();
-        assert!(driver_version(&root).is_err());
-        let driver = "7.3.6-uflinux-nvidia";
-        fs::create_dir(root.join(driver)).unwrap();
-        assert_eq!(driver_version(&root).unwrap(), driver);
-        fs::create_dir(root.join("7.3.7-uflinux-nvidia")).unwrap();
-        assert!(driver_version(&root).is_err());
-        fs::remove_dir_all(&root).unwrap();
+    fn initramfs_uses_the_abi_from_the_booted_image() {
+        let path = std::env::temp_dir().join(format!("uflinux-driver-{}", std::process::id()));
+        let mut image = vec![0; 1024];
+        image[0x202..0x206].copy_from_slice(b"HdrS");
+        image[0x20e..0x210].copy_from_slice(&0x100u16.to_le_bytes());
+        let release = b"7.3.6-uflinux-nvidia (builder@uflinux)";
+        image[0x300..0x300 + release.len()].copy_from_slice(release);
+        fs::write(&path, &image).unwrap();
+        assert_eq!(driver_abi(&path).unwrap(), "7.3.6-uflinux-nvidia");
+        fs::write(&path, b"not a kernel").unwrap();
+        assert!(driver_abi(&path).is_err());
+        fs::remove_file(path).unwrap();
     }
 
     /// A trimmed slice of a real installed database: three stanzas, the last one
@@ -709,6 +872,43 @@ mod tests {
         \tinitrd /amd-ucode.img /intel-ucode.img /initramfs-uflinux-nvidia\n\
         }\n\
         menuentry 'Memtest86+' --id memtest --hotkey=m { linux16 /grub/memtest86plus; }\n";
+
+    #[test]
+    fn only_standard_gets_the_default_and_disabling_keeps_other_modules() {
+        let generated = GENERATED.replace(
+            "mitigations=off quiet splash",
+            "mitigations=off modules=nvme,ahci quiet splash",
+        );
+        let text = insert_block(GRUB, &entry_block(&generated));
+        let enabled = unlock::update(&text, None).unwrap();
+        assert_eq!(enabled.matches("gpu_unlock.targets=all").count(), 1);
+        assert!(enabled.contains("modules=nvme,ahci,gpu_unlock gpu_unlock.targets=all"));
+        assert_eq!(strip_block(&enabled), GRUB);
+
+        let disabled = unlock::update(&enabled, Some("")).unwrap();
+        assert!(disabled.contains("modules=nvme,ahci gpu_unlock.targets=\n"));
+        assert_eq!(unlock::configured(&disabled), Some(""));
+        assert_eq!(unlock::update(&disabled, None).unwrap(), disabled);
+        assert_eq!(unlock::update(&enabled, None).unwrap(), enabled);
+    }
+
+    #[test]
+    fn migration_promotes_a_legacy_target_and_clears_the_bypass_entry() {
+        let text = insert_block(GRUB, &entry_block(GENERATED)).replace(
+            "rc_runlevel=tty",
+            "rc_runlevel=tty modules=gpu_unlock,xfs gpu_unlock.targets=0000:01:00.0",
+        );
+        let updated = unlock::update(&text, None).unwrap();
+        assert_eq!(unlock::configured(&updated), Some("0000:01:00.0"));
+        assert!(updated.contains("rc_runlevel=tty modules=xfs\n"));
+        assert_eq!(updated.matches("gpu_unlock.targets=").count(), 1);
+
+        let disabled_standard =
+            text.replacen("quiet splash", "quiet splash gpu_unlock.targets=\"\"", 1);
+        let updated = unlock::update(&disabled_standard, None).unwrap();
+        assert_eq!(unlock::configured(&updated), Some(""));
+        assert!(!updated.contains("modules=gpu_unlock"));
+    }
 
     #[test]
     fn the_stock_entry_supplies_the_arguments_and_microcode() {

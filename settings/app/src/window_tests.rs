@@ -1,5 +1,6 @@
 //! Run in an isolated graphical session with no daemon or hardware.
 use super::*;
+use adw::prelude::PreferencesRowExt;
 use std::time::Duration;
 
 #[path = "../../shared/test_snapshot.rs"]
@@ -56,11 +57,28 @@ fn settings_window() {
         state: PrinterState::Idle,
     });
     snapshot.nvidia.available = true;
-    snapshot.nvidia.gpus.push(NvidiaGpu {
-        device_id: "2204".into(),
-        name: Some("Studio GPU".into()),
-        open_compatible: true,
+    snapshot.nvidia.installed = true;
+    snapshot.nvidia.modules_loaded = true;
+    snapshot.nvidia.gpu_unlock = Some(NvidiaUnlock {
+        enabled: true,
+        reboot_required: true,
     });
+    let results = [
+        NvidiaUnlockStatus::Working,
+        NvidiaUnlockStatus::Disabled,
+        NvidiaUnlockStatus::Error {
+            reason: "Firmware load failed".into(),
+        },
+    ];
+    for (index, result) in results.into_iter().enumerate() {
+        snapshot.nvidia.gpus.push(NvidiaGpu {
+            pci_address: format!("0000:0{}:00.0", index + 1),
+            unlock: Some(result),
+            device_id: "2204".into(),
+            name: Some("Studio GPU".into()),
+            open_compatible: true,
+        });
+    }
     let buds = &mut snapshot.bluetooth.devices[0];
     buds.name = "Zařízení Buds4 uživatele Studio".into();
     buds.icon = "audio-headset".into();
@@ -99,6 +117,29 @@ fn settings_window() {
             let root = stack.visible_child().unwrap();
             if page == "network" {
                 check_name(&root, &snapshot.network.services[1].name);
+            }
+            if page == "nvidia" {
+                assert!(
+                    find(&root, &|widget| widget
+                        .downcast_ref::<adw::SwitchRow>()
+                        .is_some_and(
+                            |row| row.title() == "GPU unlock" && row.is_active()
+                        ))
+                    .is_some()
+                );
+                let badges = ["success", "warning", "error"].map(|status| {
+                    find(&root, &|widget| {
+                        widget.has_css_class("gpu-unlock-status") && widget.has_css_class(status)
+                    })
+                    .unwrap()
+                    .color()
+                });
+                assert_ne!(badges[0], badges[1]);
+                assert_ne!(badges[1], badges[2]);
+            }
+            if page == "displays" {
+                assert!(find(&root, &|w| w.downcast_ref::<gtk::Label>().is_some_and(|label|
+                    label.text() == "Studio monitor (card0-DP-2)")).is_some());
             }
             if page == "power" {
                 let profile = find(&root, &|w| {

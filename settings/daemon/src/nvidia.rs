@@ -18,8 +18,11 @@
 use glib::variant::ToVariant;
 use serde::Deserialize;
 use serde_json::Value;
-use settings_core::{Nvidia, NvidiaSystemAction, Result, bus, nvidia::all_compatible};
-use std::{fs, path::Path};
+use settings_core::{
+    Nvidia, NvidiaSystemAction, NvidiaUnlock, NvidiaUnlockStatus, Result, bus,
+    nvidia::all_compatible,
+};
+use std::{collections::BTreeMap, fs, path::Path};
 
 /// apk's installed database. World readable, plain text, one stanza per
 /// package. Reading the whole file is cheaper than forking `apk info`.
@@ -56,6 +59,8 @@ struct Observed {
     driver_version: Option<String>,
     kernel_flavour: Option<String>,
     modules_loaded: Option<bool>,
+    gpu_unlock: Option<NvidiaUnlock>,
+    gpu_unlock_cards: BTreeMap<String, NvidiaUnlockStatus>,
     /// Optional human-readable card names keyed by the same four-digit device
     /// id sysfs reported; sysfs has no names and the helper may have lspci.
     gpus: Vec<ObservedGpu>,
@@ -123,7 +128,7 @@ fn local_state() -> Nvidia {
 
 /// Merges what the helper saw into the flags the daemon gathered itself, then
 /// recomputes the one derived flag from the merged pair of facts.
-fn apply(mut state: Nvidia, observed: Observed) -> Nvidia {
+fn apply(mut state: Nvidia, mut observed: Observed) -> Nvidia {
     let installed = observed.installed.unwrap_or(state.installed);
     state.installed = installed;
     // A helper that reports the package absent has by definition no version to
@@ -135,7 +140,9 @@ fn apply(mut state: Nvidia, observed: Observed) -> Nvidia {
         .or_else(|| installed.then_some(state.driver_version).flatten());
     state.kernel_flavour = observed.kernel_flavour.or(state.kernel_flavour);
     state.modules_loaded = observed.modules_loaded.unwrap_or(state.modules_loaded);
+    state.gpu_unlock = observed.gpu_unlock;
     for gpu in state.gpus.iter_mut() {
+        gpu.unlock = observed.gpu_unlock_cards.remove(&gpu.pci_address);
         if gpu.name.is_none() {
             gpu.name = observed
                 .gpus
@@ -361,6 +368,8 @@ C:Q3ghi\nP:uflinux-nvidia-libs\nV:580.105.08-r0\nA:x86_64\n\n";
             installed: true,
             driver_version: Some("580.105.08".into()),
             gpus: vec![NvidiaGpu {
+                pci_address: String::new(),
+                unlock: None,
                 device_id: "2204".into(),
                 name: None,
                 open_compatible: true,
@@ -385,6 +394,8 @@ C:Q3ghi\nP:uflinux-nvidia-libs\nV:580.105.08-r0\nA:x86_64\n\n";
             installed: true,
             driver_version: Some("580.105.08".into()),
             gpus: vec![NvidiaGpu {
+                pci_address: String::new(),
+                unlock: None,
                 device_id: "2204".into(),
                 name: None,
                 open_compatible: true,
@@ -411,6 +422,42 @@ C:Q3ghi\nP:uflinux-nvidia-libs\nV:580.105.08-r0\nA:x86_64\n\n";
             Some("NVIDIA GeForce RTX 3060"),
             "sysfs has no card names, so the helper's name is used"
         );
+    }
+
+    #[test]
+    fn identical_cards_get_separate_unlock_results() {
+        let first = NvidiaGpu {
+            pci_address: "0000:01:00.0".into(),
+            unlock: None,
+            device_id: "2204".into(),
+            name: None,
+            open_compatible: true,
+        };
+        let second = NvidiaGpu {
+            pci_address: "0000:02:00.0".into(),
+            ..first.clone()
+        };
+        let observed = serde_json::from_value(serde_json::json!({
+            "gpu_unlock": {"enabled": true, "reboot_required": false},
+            "gpu_unlock_cards": {
+                "0000:01:00.0": {"status": "working"},
+                "0000:02:00.0": {"status": "error", "reason": "Firmware load failed"}
+            }
+        }))
+        .unwrap();
+        let state = apply(
+            Nvidia {
+                gpus: vec![first, second],
+                ..Nvidia::default()
+            },
+            observed,
+        );
+        assert!(state.gpu_unlock.unwrap().enabled);
+        assert_eq!(state.gpus[0].unlock, Some(NvidiaUnlockStatus::Working));
+        assert!(matches!(
+            state.gpus[1].unlock,
+            Some(NvidiaUnlockStatus::Error { .. })
+        ));
     }
 
     #[test]

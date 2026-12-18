@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=89
+pkgrel=90
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -10,12 +10,13 @@ depends="uflinux-desktop-meta=$pkgver-r$pkgrel"
 subpackages="uflinux-release:release uflinux-defaults:defaults uflinux-desktop-meta:desktop
 	uflinux-live:live uflinux-live-openrc:live_openrc
 	uflinux-bootsplash-openrc:bootsplash_openrc uflinux-initramfs:initramfs
-	uflinux-device:device uflinux-zram:zram uflinux-setup-common:setup_common"
+	uflinux-device:device uflinux-zram:zram uflinux-setup-common:setup_common uflinux-hwdb:hwdb"
 install="uflinux-release.post-upgrade uflinux-defaults.pre-upgrade uflinux-defaults.post-upgrade uflinux-desktop-meta.pre-deinstall"
-triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/applications:/usr/share/uflinux/launcher-names"
+triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/applications:/usr/share/uflinux/launcher-names
+	uflinux-hwdb.trigger=/usr/lib/udev/hwdb.d:/etc/udev/hwdb.d"
 # Configuration and installer checks are run by scripts/check.py and verify.
 options="!check"
-makedepends="rsvg-convert python3 libjpeg-turbo-utils"
+makedepends="rsvg-convert python3 libjpeg-turbo-utils hwdata-pci hwdata-usb"
 builddir="$srcdir"
 source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names.json Road.webp ColdWarm.webp Carefree.ogg DreamCulture.ogg BellevueCanyon.mp4
 	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
@@ -25,7 +26,7 @@ source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	pila-portals.conf regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux-2026.ec384.pub
-	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules
+	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules uflinux-device-names.awk
 	https://download.gnome.org/sources/gnome-backgrounds/3.38/gnome-backgrounds-3.38.0.tar.xz"
 
 build() {
@@ -231,7 +232,7 @@ desktop() {
 		fragments celluloid gnome-disk-utility file-roller
 		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
 		xfsprogs f2fs-tools btrfs-progs cryptsetup smartmontools
-		eudev eudev-openrc elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
+		eudev eudev-openrc uflinux-hwdb=$pkgver-r$pkgrel elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
 		greetd greetd-openrc uflinux-regreet=0.2.0-r3 cage polkit-elogind
 		connman=2.0-r7 connman-openrc=2.0-r7 connman-vpn=2.0-r7 connman-vpn-openrc=2.0-r7
 		bluez bluez-openrc bluez-deprecated bluez-obexd pipewire-spa-bluez iwd iwd-openrc busybox-openrc tzdata wireguard-tools
@@ -278,9 +279,20 @@ desktop() {
 live() {
 	pkgdesc="Ephemeral UFlinux live session setup; never install on disk"
 	depends="uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
-		greetd greetd-openrc uflinux-regreet=0.2.0-r3 elogind elogind-openrc dbus dbus-openrc connman connman-openrc iwd iwd-openrc
+		greetd greetd-openrc uflinux-regreet=0.2.0-r3 eudev eudev-openrc uflinux-hwdb=$pkgver-r$pkgrel elogind elogind-openrc dbus dbus-openrc connman connman-openrc iwd iwd-openrc
 		mesa-dri-gallium font-noto font-noto-cjk uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r76 cage uflinux-setup-cage>=0.3.1-r0 dbus-x11"
 	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console usr/libexec/uflinux-live-session
+}
+
+hwdb() {
+	pkgdesc="PCI and USB vendor and model names for eudev"
+	license="GPL-2.0-or-later"
+	depends="eudev"
+	install -d "$subpkgdir/usr/lib/udev/hwdb.d"
+	awk -v bus=pci -f "$srcdir/uflinux-device-names.awk" /usr/share/hwdata/pci.ids \
+		> "$subpkgdir/usr/lib/udev/hwdb.d/19-uflinux-pci-names.hwdb" || return 1
+	awk -v bus=usb -f "$srcdir/uflinux-device-names.awk" /usr/share/hwdata/usb.ids \
+		> "$subpkgdir/usr/lib/udev/hwdb.d/19-uflinux-usb-names.hwdb"
 }
 
 live_openrc() {
@@ -414,5 +426,6 @@ ac30e59bef50b6d70dfb268299ad4024284bae46c01ec35040014f53612eeb15bf17d4b50f4c497f
 49f1ab8ea013fb25c92a5263f665ed557162c4abeb09c0fcd4b379213ba6653579df2640328e76dc4c23f4dca64bcf4e86317e45c05b5bbb94fd1f7ee3b2ebf9  uflinux-sysctl.conf
 71d9f9f0e725edbb1a4feff2c17db405ed394e74ad5ed4c9107e15e5092b6750ad16af7d37d5dbef71dd24815585eaebcb2d52d5334cdae44369c87a828cdf99  uflinux-fq-codel.conf
 5ba1d9b7ffca906edd39cd84776028fdc36c8a9eb6455f08a21d6a4b82ad122f8222127a892f9b2c1b62d9d597d9a6530393910647f5080304f603efd985c177  uflinux-bfq.rules
+caeb10cf12a6277d8546e1c8265dc9514d28d41d0544cacf449f25a9175187def2a34b306bcaa179e2c65116c0d30bea2a0a3d491eee5f6873766b9fe9cea31a  uflinux-device-names.awk
 01000409d6d54af81e520b8b292c24bb64e763a493c69cf71cabb9f885c7feee5a1805db40e2d0544834c40b7866f889c106e9816fd8e8b8f5273b0a099f1488  gnome-backgrounds-3.38.0.tar.xz
 "

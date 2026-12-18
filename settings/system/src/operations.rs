@@ -12,7 +12,6 @@ use std::{
     path::{Path, PathBuf},
     process::{Command, Stdio},
     rc::Rc,
-    sync::Mutex,
     time::{Duration, Instant},
 };
 
@@ -129,7 +128,7 @@ async fn authorized(
         SystemAction::Bluetooth { .. } => "org.uflinux.settings.bluetooth",
         SystemAction::SetPowerProfile { .. } => "org.uflinux.settings.power-profile",
         SystemAction::SetPowerButtons { .. } => "org.uflinux.settings.power-admin",
-        SystemAction::DdcDiscover {} | SystemAction::DdcBrightness { .. } => {
+        SystemAction::DdcDiscover {} | SystemAction::DdcBrightness { .. } | SystemAction::Monitor { .. } => {
             "org.uflinux.settings.brightness"
         }
         SystemAction::ForgetCredentials { ssid } if !credentials().contains_key(ssid) => {
@@ -343,8 +342,9 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
             settings_core::clock::set_time_sync(enabled)?;
             Ok(serde_json::json!({"ok":true}))
         }
-        SystemAction::DdcDiscover {}=>serde_json::to_value(ddc_discover()?).map_err(|e|e.to_string()),
-        SystemAction::DdcBrightness{id,percent}=>{ddc_set(&id,percent)?;Ok(serde_json::json!({"ok":true}))}
+        SystemAction::Monitor{monitor}=>crate::monitor::request(&monitor),
+        SystemAction::DdcDiscover {}=>serde_json::to_value(crate::monitor::inventory()?.brightness).map_err(|e|e.to_string()),
+        SystemAction::DdcBrightness{id,percent}=>crate::monitor::adjust(&id,percent),
         SystemAction::Enterprise{profile}=>{enterprise(&profile)?;Ok(serde_json::json!({"ok":true}))}
         SystemAction::ForgetCredentials{ssid}=>{
             let mut known=credentials();if let Some(directory)=known.remove(&ssid){
@@ -563,112 +563,6 @@ fn remove_certificate(identifier: &str) -> Result<()> {
     }
     Ok(())
 }
-struct Monitor {
-    id: String,
-    name: String,
-    bus: String,
-}
-fn monitors() -> Result<Vec<Monitor>> {
-    let mut found = Vec::new();
-    for entry in fs::read_dir("/sys/class/drm")
-        .map_err(|_| "No DRM display connectors are available")?
-        .flatten()
-    {
-        let path = entry.path();
-        if fs::read_to_string(path.join("status"))
-            .unwrap_or_default()
-            .trim()
-            != "connected"
-        {
-            continue;
-        }
-        let Ok(edid) = fs::read(path.join("edid")) else {
-            continue;
-        };
-        if edid.is_empty() {
-            continue;
-        }
-        let Ok(ddc) = path.join("ddc").canonicalize() else {
-            continue;
-        };
-        let Some(bus) = ddc
-            .file_name()
-            .and_then(|s| s.to_str())
-            .and_then(|s| s.strip_prefix("i2c-"))
-            .filter(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()))
-        else {
-            continue;
-        };
-        let name = entry.file_name().to_string_lossy().to_string();
-        let hash = format!("{:x}", Sha256::digest(edid));
-        found.push(Monitor {
-            id: format!("{name}:{}", &hash[..16]),
-            name,
-            bus: bus.to_string(),
-        });
-    }
-    Ok(found)
-}
-fn vcp(m: &Monitor) -> Result<(u32, u32)> {
-    let output = command(
-        "/usr/bin/ddcutil",
-        &["--bus", &m.bus, "--terse", "getvcp", "10"],
-        4,
-    )?;
-    let values = output.split_whitespace().collect::<Vec<_>>();
-    let at = values
-        .iter()
-        .position(|s| *s == "C")
-        .ok_or("Monitor did not report brightness")?;
-    let current = values
-        .get(at + 1)
-        .and_then(|s| s.parse::<u32>().ok())
-        .ok_or("Invalid monitor brightness")?;
-    let maximum = values
-        .get(at + 2)
-        .and_then(|s| s.parse::<u32>().ok())
-        .filter(|n| *n > 0 && *n <= 65535)
-        .ok_or("Invalid monitor brightness range")?;
-    if current > maximum {
-        return Err("Invalid monitor brightness".into());
-    }
-    Ok((current, maximum))
-}
-static DDC: Mutex<()> = Mutex::new(());
-fn ddc_discover() -> Result<Vec<Brightness>> {
-    let _guard = DDC.lock().map_err(|_| "DDC worker failed")?;
-    let mut result = Vec::new();
-    for monitor in monitors()?.into_iter().take(16) {
-        if let Ok((value, max)) = vcp(&monitor) {
-            result.push(Brightness {
-                id: monitor.id,
-                name: monitor.name,
-                percent: value as f64 / max as f64 * 100.,
-                ddc: true,
-            });
-        }
-    }
-    Ok(result)
-}
-fn ddc_set(id: &str, percent: f64) -> Result<()> {
-    validate::percent(percent)?;
-    let _guard = DDC.lock().map_err(|_| "DDC worker failed")?;
-    let monitor = monitors()?
-        .into_iter()
-        .find(|m| m.id == id)
-        .ok_or("Display disconnected or its identity changed")?;
-    let (_, maximum) = vcp(&monitor)?;
-    let value = ((percent * maximum as f64 / 100.).round() as u32)
-        .clamp(1, maximum)
-        .to_string();
-    command(
-        "/usr/bin/ddcutil",
-        &["--bus", &monitor.bus, "setvcp", "10", &value],
-        4,
-    )?;
-    Ok(())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

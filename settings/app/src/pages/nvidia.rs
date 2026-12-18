@@ -1,8 +1,8 @@
 use super::*;
+use settings_core::NvidiaUnlockStatus;
 use std::{cell::RefCell, rc::Rc};
 
-/// The NVIDIA Graphics page owns one decision: whether this machine runs the
-/// NVIDIA open kernel module. UFLinux ships the driver as an opt-in package
+/// UFLinux ships the NVIDIA open kernel module as an opt-in package
 /// that also pulls in the kernel flavour carrying it, so the page has to say
 /// three separate things — whether the card exists, whether the open module can
 /// drive it at all, and whether the installed package matches the running
@@ -101,6 +101,8 @@ fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
         }
     });
 
+    body.append(&gpu_unlock_control(app));
+
     let reason = note(INSTALL_BLOCKED_NOTE);
     reason.set_visible(false);
     body.append(&reason);
@@ -125,33 +127,85 @@ fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
     (group, body)
 }
 
+fn gpu_unlock_control(app: &Rc<App>) -> gtk::Box {
+    let body = column();
+    body.set_visible(false);
+    let switch = adw::SwitchRow::builder().title(tr("GPU unlock")).build();
+    body.append_row(&switch);
+    let restart = note("Restart into NVIDIA Standard to apply the GPU unlock setting.");
+    body.append(&restart);
+
+    let weak_app = Rc::downgrade(app);
+    switch.connect_active_notify(move |switch| {
+        let Some(app) = weak_app.upgrade() else {
+            return;
+        };
+        let enabled = switch.is_active();
+        let changed = app
+            .state
+            .borrow()
+            .nvidia
+            .gpu_unlock
+            .as_ref()
+            .is_some_and(|policy| policy.enabled != enabled);
+        if !changed {
+            return;
+        }
+        let target = switch.downgrade();
+        app.execute_with_completion(
+            Action::NvidiaSystem {
+                operation: NvidiaSystemAction::SetGpuUnlock { enabled },
+            },
+            Some(switch.clone().upcast()),
+            move |app, success| {
+                if !success {
+                    if let Some(switch) = target.upgrade() {
+                        let saved = app
+                            .state
+                            .borrow()
+                            .nvidia
+                            .gpu_unlock
+                            .as_ref()
+                            .is_some_and(|policy| policy.enabled);
+                        switch.set_active(saved);
+                    }
+                }
+            },
+        );
+    });
+
+    let target = body.downgrade();
+    let switch_target = switch.downgrade();
+    let restart_target = restart.downgrade();
+    app.bind_for(Surface::Full, &body, move |state| {
+        let policy = state.nvidia.gpu_unlock.as_ref();
+        if let Some(body) = target.upgrade() {
+            body.set_visible(policy.is_some());
+        }
+        if let Some(switch) = switch_target.upgrade() {
+            switch.set_active(policy.is_some_and(|policy| policy.enabled));
+        }
+        if let Some(restart) = restart_target.upgrade() {
+            restart.set_visible(policy.is_some_and(|policy| policy.reboot_required));
+        }
+    });
+    body
+}
+
 /// The detected cards, read-only. A card is listed even when the open module
 /// cannot drive it, because the reason it cannot is the page's main answer.
 fn card_section(app: &Rc<App>) -> Group {
     let group = group_box("NVIDIA graphics cards");
     let list = column();
     group.append(&list);
-    let last = Rc::new(RefCell::new(String::new()));
+    let last = Rc::new(RefCell::new(None));
     let target = list.downgrade();
     app.bind_for(Surface::Full, &list, move |state| {
-        let signature = state
-            .nvidia
-            .gpus
-            .iter()
-            .map(|gpu| {
-                format!(
-                    "{}\u{1}{}\u{1}{}",
-                    gpu.device_id,
-                    gpu.name.clone().unwrap_or_default(),
-                    gpu.open_compatible
-                )
-            })
-            .collect::<Vec<_>>()
-            .join("\u{2}");
-        if *last.borrow() == signature {
+        let gpus = &state.nvidia.gpus;
+        if last.borrow().as_ref() == Some(gpus) {
             return;
         }
-        last.replace(signature);
+        last.replace(Some(gpus.clone()));
         let Some(list) = target.upgrade() else {
             return;
         };
@@ -185,6 +239,31 @@ fn gpu_row(gpu: &NvidiaGpu) -> adw::ExpanderRow {
         .build();
     row.add_css_class("device-row");
     row.add_prefix(&device_icon("video-display-symbolic", false));
+    if let Some(status) = &gpu.unlock {
+        let (icon, class, title, detail) = match status {
+            NvidiaUnlockStatus::Working => {
+                ("emblem-ok-symbolic", "success", "GPU unlock working", None)
+            }
+            NvidiaUnlockStatus::Disabled => (
+                "dialog-warning-symbolic",
+                "warning",
+                "GPU unlock disabled for this boot",
+                None,
+            ),
+            NvidiaUnlockStatus::Error { reason } => (
+                "dialog-error-symbolic",
+                "error",
+                "GPU unlock failed or could not be verified",
+                Some(reason.as_str()),
+            ),
+        };
+        let badge = gtk::Image::from_icon_name(icon);
+        badge.add_css_class("gpu-unlock-status");
+        badge.add_css_class(class);
+        badge.set_tooltip_text(Some(&tr(title)));
+        row.add_suffix(&badge);
+        row.add_row(&info(title, detail.unwrap_or_default(), ""));
+    }
     row.add_row(&info("Technical details", &gpu_detail(gpu), ""));
     row
 }
@@ -297,9 +376,13 @@ fn pre_turing(nvidia: &Nvidia) -> String {
 
 /// Secondary text inside a card row: the machine's own data, so not translated.
 fn gpu_detail(gpu: &NvidiaGpu) -> String {
+    let pci = if gpu.pci_address.is_empty() {
+        format!("PCI id {}", gpu.device_id)
+    } else {
+        format!("PCI {} · device ID {}", gpu.pci_address, gpu.device_id)
+    };
     format!(
-        "PCI id {} · {}",
-        gpu.device_id,
+        "{pci} · {}",
         if gpu.open_compatible {
             "open driver supported"
         } else {
@@ -337,6 +420,8 @@ mod tests {
 
     fn gpu(device_id: &str, open_compatible: bool) -> NvidiaGpu {
         NvidiaGpu {
+            pci_address: String::new(),
+            unlock: None,
             device_id: device_id.into(),
             name: None,
             open_compatible,

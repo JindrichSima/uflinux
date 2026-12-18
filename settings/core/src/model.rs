@@ -305,6 +305,8 @@ pub struct Displays {
     pub renderer: String,
     pub hdr_status: String,
     pub brightness_status: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub monitors: Vec<MonitorInfo>,
 }
 #[derive(Clone, Default, Serialize, Deserialize)]
 pub struct Output {
@@ -362,12 +364,113 @@ pub struct OutputConfig {
     pub transform: u32,
     pub adaptive_sync: bool,
 }
-#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Brightness {
     pub id: String,
     pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
     pub percent: f64,
     pub ddc: bool,
+}
+
+impl Brightness {
+    pub fn short_label(&self) -> &str {
+        self.model.as_deref().filter(|model| !model.is_empty()).unwrap_or(&self.name)
+    }
+
+    pub fn label(&self) -> String {
+        if self.short_label() == self.name { self.name.clone() }
+        else { format!("{} ({})", self.short_label(), self.name) }
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MonitorInfo {
+    pub id: String,
+    pub fingerprint: String,
+    pub manufacturer: String,
+    pub model: String,
+    pub serial: String,
+    pub device: String,
+    pub connector: Option<String>,
+    pub product: u16,
+    pub mccs: String,
+}
+
+impl MonitorInfo {
+    pub fn label(&self) -> String {
+        let device = self.connector.as_deref().unwrap_or(&self.device);
+        if self.model.is_empty() { device.into() } else { format!("{} ({device})", self.model) }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct MonitorInventory {
+    pub monitors: Vec<MonitorInfo>,
+    pub brightness: Vec<Brightness>,
+    pub status: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct MonitorDetails {
+    pub monitor: MonitorInfo,
+    pub features: Vec<MonitorFeature>,
+    pub capabilities: String,
+    pub warning: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct MonitorFeature {
+    pub code: u8,
+    pub name: String,
+    pub description: String,
+    pub readable: bool,
+    pub writable: bool,
+    pub advertised: bool,
+    pub kind: MonitorFeatureKind,
+    pub value: Option<u16>,
+    pub maximum: Option<u16>,
+    pub text: Option<String>,
+    pub choices: Vec<(u16, String)>,
+    pub available: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum MonitorFeatureKind { Range, Choice, Action, Raw, Table }
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MonitorProfile {
+    pub version: u8,
+    pub fingerprint: String,
+    pub values: Vec<MonitorProfileValue>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MonitorProfileValue {
+    pub code: u8,
+    pub value: u16,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct MonitorProfileResult {
+    pub applied: Vec<u8>,
+    pub failure: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(tag = "request", rename_all = "kebab-case", deny_unknown_fields)]
+pub enum MonitorRequest {
+    Inventory {},
+    Brightness { id: String, percent: f64 },
+    Details { id: String },
+    Read { id: String, code: u8 },
+    Set { id: String, code: u8, value: u16 },
+    Export { id: String },
+    Restore { id: String, profile: MonitorProfile },
 }
 
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
@@ -465,6 +568,8 @@ pub struct CaptureCapabilities {
     pub backend_installed: Option<bool>,
     /// The installed recorder successfully reported its capabilities.
     pub backend_available: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_vendor: Option<String>,
     pub image_formats: Vec<String>,
     pub video_codecs: Vec<String>,
     pub containers: Vec<String>,
@@ -477,11 +582,20 @@ impl CaptureCapabilities {
     }
     /// Known codecs the backend reports it can encode, in the fixed display order.
     pub fn video_codec_list(&self) -> Vec<String> {
+        if !self.backend_available {
+            return Vec::new();
+        }
         self.filter(&VIDEO_CODECS, &self.video_codecs)
+            .into_iter()
+            .filter(|codec| codec != "auto" && codec != "h264_software" && !codec.contains("_hdr"))
+            .collect()
     }
     /// Known containers the backend reports it can write, in the fixed display order.
     pub fn container_list(&self) -> Vec<String> {
         self.filter(&CONTAINERS, &self.containers)
+            .into_iter()
+            .filter(|container| container != "mp3")
+            .collect()
     }
     fn filter(&self, known: &[&str], reported: &[String]) -> Vec<String> {
         if !self.backend_available {
@@ -837,6 +951,8 @@ pub struct Moonlight {
     pub installed: bool,
     pub enabled: bool,
     pub listening: bool,
+    pub starting: bool,
+    pub error: Option<String>,
     pub pending: Vec<MoonlightPairRequest>,
     pub clients: Vec<MoonlightClient>,
     pub sessions: Vec<MoonlightSession>,
@@ -1229,6 +1345,9 @@ pub struct Nvidia {
     pub modules_loaded: bool,
     /// The installed package and the running kernel disagree.
     pub reboot_required: bool,
+    /// Saved boot policy and whether a restart is needed to apply it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gpu_unlock: Option<NvidiaUnlock>,
     /// Last helper or backend failure, shown verbatim on the page.
     pub error: Option<String>,
 }
@@ -1245,6 +1364,7 @@ impl Default for Nvidia {
             open_compatible: true,
             modules_loaded: false,
             reboot_required: false,
+            gpu_unlock: None,
             error: None,
         }
     }
@@ -1253,12 +1373,31 @@ impl Default for Nvidia {
 /// One NVIDIA PCI function, as sysfs reports it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NvidiaGpu {
+    /// The full PCI address, distinct even for cards with the same device ID.
+    #[serde(default)]
+    pub pci_address: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unlock: Option<NvidiaUnlockStatus>,
     /// The four-digit PCI device id, lowercase, e.g. `2204`.
     pub device_id: String,
     /// Human-readable card name when something could supply one.
     pub name: Option<String>,
     /// False for a pre-Turing card, which has to stay on nouveau.
     pub open_compatible: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NvidiaUnlock {
+    pub enabled: bool,
+    pub reboot_required: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "status", rename_all = "kebab-case")]
+pub enum NvidiaUnlockStatus {
+    Working,
+    Disabled,
+    Error { reason: String },
 }
 
 /// Exhaustive actions, not an arbitrary D-Bus proxy or command runner.
@@ -1558,6 +1697,9 @@ pub enum RdpSystemAction {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "operation", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum NvidiaSystemAction {
+    SetGpuUnlock {
+        enabled: bool,
+    },
     /// Re-reads the package database, sysfs and the loaded modules; read-only,
     /// so it needs no polkit action.
     Status {},
@@ -1598,6 +1740,7 @@ pub enum SystemAction {
     SetTimeSync {
         enabled: bool,
     },
+    Monitor { monitor: MonitorRequest },
     DdcDiscover {},
     DdcBrightness {
         id: String,
@@ -2224,6 +2367,10 @@ mod nvidia_tests {
                 NvidiaSystemAction::Remove {},
                 r#"{"operation":"nvidia","nvidia":{"operation":"remove"}}"#,
             ),
+            (
+                NvidiaSystemAction::SetGpuUnlock { enabled: true },
+                r#"{"operation":"nvidia","nvidia":{"operation":"set-gpu-unlock","enabled":true}}"#,
+            ),
         ] {
             assert_eq!(
                 serde_json::to_string(&SystemAction::Nvidia {
@@ -2271,11 +2418,15 @@ mod nvidia_tests {
             kernel_flavour: Some("nvidia".into()),
             gpus: vec![
                 NvidiaGpu {
+                    pci_address: String::new(),
+                    unlock: None,
                     device_id: "1b00".into(),
                     name: None,
                     open_compatible: false,
                 },
                 NvidiaGpu {
+                    pci_address: String::new(),
+                    unlock: None,
                     device_id: "2204".into(),
                     name: Some("NVIDIA GeForce RTX 3080".into()),
                     open_compatible: true,
@@ -2284,6 +2435,7 @@ mod nvidia_tests {
             open_compatible: false,
             modules_loaded: false,
             reboot_required: true,
+            gpu_unlock: None,
             error: None,
         };
         let json = serde_json::to_string(&nvidia).unwrap();

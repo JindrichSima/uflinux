@@ -13,7 +13,7 @@ pkgname=uflinux-nvidia
 # failed install rather than a broken system.
 _driverver=620.85.02
 pkgver=$_driverver
-pkgrel=2
+pkgrel=4
 _mesaver=26.3.1
 pkgdesc="NVIDIA open kernel module userspace driver"
 url="https://www.nvidia.com/Download/index.aspx"
@@ -243,12 +243,11 @@ package() {
 		install -Dm644 "$run/$f.1.gz" "$pkgdir/usr/share/man/man1/$f.1.gz"
 	done
 
-	# The GSP firmware path is compiled into the modules as
-	# "nvidia/<driver version>/<name>.bin", so the version directory is required.
-	# Alpine's linux-firmware-nvidia ships per-chip directories only, so the two
-	# never collide.
-	install -d -m755 "$pkgdir/usr/lib/firmware/nvidia"
-	cp -a "$run/firmware" "$pkgdir/usr/lib/firmware/nvidia/$_driverver"
+	# The kernel and mkinitfs look under /lib/firmware on Alpine. The module
+	# requests nvidia/<driver version>/<name>.bin, which keeps this firmware
+	# separate from the per-chip directories in linux-firmware-nvidia.
+	install -d -m755 "$pkgdir/lib/firmware/nvidia"
+	cp -a "$run/firmware" "$pkgdir/lib/firmware/nvidia/$_driverver"
 
 	# udev rules and modprobe fragments live under /usr/lib, the vendor path, so
 	# that a local file in /etc always wins.
@@ -256,6 +255,9 @@ package() {
 	install -Dm644 "$srcdir/70-nvidia.rules" "$pkgdir/usr/lib/udev/rules.d/70-nvidia.rules"
 	install -Dm644 "$srcdir/50-nvidia-sleep.conf" \
 		"$pkgdir/usr/lib/elogind/sleep.conf.d/50-nvidia.conf"
+
+	install -d -m755 "$pkgdir/usr/share/uflinux/nvidia"
+	printf '%s\n' all > "$pkgdir/usr/share/uflinux/nvidia/gpu-unlock.targets"
 
 	# The main package keeps the licence, which also keeps it non-empty once every
 	# split has moved its files out.
@@ -332,7 +334,7 @@ firmware() {
 	pkgdesc="NVIDIA GPU firmware"
 	provides="nvidia-firmware"
 	mkdir -p "$subpkgdir"
-	amove usr/lib/firmware/nvidia
+	amove lib/firmware/nvidia
 }
 
 opencl() {

@@ -905,6 +905,65 @@ impl Menu {
             self.hide();
         }
     }
+
+    fn type_to_search(
+        &self,
+        controller: &gtk::EventControllerKey,
+        key: gtk::gdk::Key,
+        modifiers: gtk::gdk::ModifierType,
+    ) -> bool {
+        use gtk::gdk::ModifierType as Modifiers;
+
+        if self.is_search()
+            || self.prefs.borrow().start_menu_search
+            || !self.window.is_visible()
+            || self.dragging.get()
+            || self.busy.get()
+            || self.confirm.borrow().is_some()
+            || modifiers
+                .intersects(Modifiers::SUPER_MASK | Modifiers::META_MASK | Modifiers::HYPER_MASK)
+        {
+            return false;
+        }
+        let consumed = controller
+            .current_event()
+            .and_then(|event| event.downcast::<gtk::gdk::KeyEvent>().ok())
+            .map_or_else(Modifiers::empty, |event| event.consumed_modifiers());
+        if (modifiers - consumed).intersects(Modifiers::CONTROL_MASK | Modifiers::ALT_MASK) {
+            return false;
+        }
+        let character = key
+            .to_unicode()
+            .filter(|ch| !ch.is_whitespace() && !ch.is_control());
+        let composing = key == gtk::gdk::Key::Multi_key
+            || (character.is_none() && key.name().is_some_and(|name| name.starts_with("dead_")));
+        if character.is_none() && !composing {
+            return false;
+        }
+        let Some(app) = self.app.upgrade() else {
+            return false;
+        };
+        let output = self.output.borrow().clone();
+        app.open_menu(&output, true);
+        let Some(search) = self.search() else {
+            return false;
+        };
+        // The editable only exists after the handoff, so its interceptor cannot
+        // catch this event. Forward it to GtkText to preserve compose state.
+        #[allow(deprecated)]
+        let handled = search
+            .entry
+            .delegate()
+            .and_downcast::<gtk::Text>()
+            .is_some_and(|editable| controller.forward(&editable));
+        if !handled && let Some(ch) = character {
+            let mut utf8 = [0; 4];
+            search.entry.set_text(ch.encode_utf8(&mut utf8));
+            search.entry.set_position(-1);
+        }
+        true
+    }
+
     fn dismiss_confirmation(&self) {
         let previous = self.confirm.borrow_mut().take();
         self.confirmation_host.set_visible(false);
@@ -1166,7 +1225,7 @@ impl Menu {
         let keys = gtk::EventControllerKey::new();
         keys.set_propagation_phase(gtk::PropagationPhase::Capture);
         let weak = Rc::downgrade(self);
-        keys.connect_key_pressed(move |_, key, _, _| {
+        keys.connect_key_pressed(move |controller, key, _, modifiers| {
             let Some(menu) = weak.upgrade() else {
                 return glib::Propagation::Proceed;
             };
@@ -1174,7 +1233,7 @@ impl Menu {
                 menu.escape();
                 return glib::Propagation::Stop;
             }
-            glib::Propagation::Proceed
+            menu.type_to_search(controller, key, modifiers).into()
         });
         self.window.add_controller(keys);
         let seen = Rc::new(Cell::new(false));
@@ -1258,13 +1317,24 @@ impl Menu {
         }
     }
     fn search_offset(&self) -> i32 {
+        let output = self.output.borrow();
+        let active_monitor = self
+            .monitor
+            .borrow()
+            .as_ref()
+            .and_then(|(monitor, _)| monitor.connector());
+        let output = if output.is_empty() {
+            active_monitor.as_deref().unwrap_or_default()
+        } else {
+            output.as_str()
+        };
         self.app
             .upgrade()
             .and_then(|a| {
                 a.panel
                     .borrow()
                     .as_ref()
-                    .and_then(|p| p.search_offset(&self.output.borrow()))
+                    .and_then(|p| p.search_offset(output))
             })
             .unwrap_or(PANEL_BUTTON_WIDTH)
     }

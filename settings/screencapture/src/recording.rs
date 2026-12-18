@@ -47,9 +47,11 @@ impl Controls {
         let group = &self.group;
         let stop = gio::SimpleAction::new("stop", None);
         let pause = gio::SimpleAction::new_stateful("pause", None, &false.to_variant());
-        let started =
-            gio::SimpleAction::new_stateful("started", None, &glib::monotonic_time().to_variant());
+        let started = gio::SimpleAction::new_stateful("started", None, &0i64.to_variant());
         started.set_enabled(false);
+        let encoder = gio::SimpleAction::new_stateful("encoder", None, &"".to_variant());
+        encoder.set_enabled(false);
+        pause.set_enabled(false);
         stop.connect_activate({
             let recorder = recorder.clone();
             let pause = pause.clone();
@@ -71,8 +73,34 @@ impl Controls {
             }
         });
         group.add_action(&started);
+        group.add_action(&encoder);
         group.add_action(&pause);
         group.add_action(&stop);
+    }
+
+    pub fn mark_started(&self, software: bool) {
+        let encoder = if software { "software" } else { "hardware" };
+        for (name, value) in [
+            ("encoder", encoder.to_variant()),
+            ("started", glib::monotonic_time().to_variant()),
+        ] {
+            if let Some(action) = self
+                .group
+                .lookup_action(name)
+                .and_downcast::<gio::SimpleAction>()
+            {
+                action.set_state(&value);
+            }
+        }
+        if self.group.is_action_enabled("stop") {
+            if let Some(pause) = self
+                .group
+                .lookup_action("pause")
+                .and_downcast::<gio::SimpleAction>()
+            {
+                pause.set_enabled(true);
+            }
+        }
     }
 }
 
