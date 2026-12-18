@@ -18,6 +18,10 @@ subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:sy
 options="net"
 # Generated from the repository by scripts/settings-source.py, independently verified.
 source="$pkgname-$pkgver.tar"
+case "$CARCH" in
+	x86_64|aarch64) ;;
+	*) unset UFLINUX_SETTINGS_PGO ;;
+esac
 if [ "${UFLINUX_SETTINGS_PGO:-}" = 1 ]; then
 	makedepends="$makedepends llvm23 llvm23-dev llvm23-static llvm23-gtest clang23
 		cmake samurai zlib-dev zstd-dev libxml2-dev pila font-dejavu wtype dbus coreutils"

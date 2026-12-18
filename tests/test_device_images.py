@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import os
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -382,6 +383,58 @@ class DeviceImageCheckTests(unittest.TestCase):
                              arch="riscv64", device=DEVICES["spacemit-k1"])
         self.assertEqual(report["boot"], "extlinux")
         self.assertEqual(report["arch"], "riscv64")
+
+    def test_extlinux_rejects_an_append_that_overflows_vendor_uboot(self):
+        files = {"boot/vmlinuz": b"kernel", "boot/initramfs": b"\x28\xb5\x2f\xfd",
+                 "dtbs/ky/x1_orangepi-rv2.dtb": b"dtb", "dtbs/ky/x1_orangepi-r2s.dtb": b"dtb"}
+        for size in (255, 256):
+            with self.subTest(size=size):
+                files["extlinux/extlinux.conf"] = b"LABEL linux\n\tAPPEND " + b"a" * size + b"\n"
+                if size == 255:
+                    self.report("extlinux", files, arch="riscv64", device=DEVICES["spacemit-k1"])
+                else:
+                    with self.assertRaisesRegex(ValueError, "256-byte U-Boot buffer"):
+                        self.report("extlinux", files, arch="riscv64", device=DEVICES["spacemit-k1"])
+
+    def test_rv2_extlinux_keeps_graphical_and_recovery_entries_bootable(self):
+        profile = (builder.PROJECT / "profiles/device-rootfs.sh").read_text()
+        extlinux = profile.split("\nextlinux)\n", 1)[1].split("\n\t;;\n*)", 1)[0]
+        with tempfile.TemporaryDirectory() as path:
+            esp = Path(path)
+            for name in ("x1_orangepi-rv2.dtb", "x1_orangepi-r2s.dtb"):
+                dtb = esp / "dtbs/ky" / name
+                dtb.parent.mkdir(parents=True, exist_ok=True)
+                dtb.touch()
+            subprocess.run(
+                ["sh", "-ec", '. "$1"\n' + extlinux, "test",
+                 str(builder.PROJECT / "aports/uflinux/uflinux-boot-menu")],
+                env=dict(os.environ, esp=path, version="0.1.0", rootfs="f2fs",
+                         UFLINUX_DTB="ky/x1_orangepi-rv2.dtb", UFLINUX_MITIGATIONS="off",
+                         cmdline="console=ttyS0,115200n8", consoleargs="",
+                         rootargs="root=UUID=fixture rootwait rootfstype=f2fs rootflags=ro"),
+                check=True)
+            config = (esp / "extlinux/extlinux.conf").read_text()
+        self.assertIn("DEFAULT uflinux-standard\n", config)
+        entries = {}
+        for block in config.split("\nLABEL ")[1:]:
+            label, *lines = block.splitlines()
+            arguments = next(line.lstrip().removeprefix("APPEND ") for line in lines
+                             if line.lstrip().startswith("APPEND "))
+            self.assertLessEqual(len(arguments.encode()) + 1, 256)
+            entries[label] = arguments.split()
+        for mode in ("standard", "debug", "tty"):
+            self.assertTrue({
+                "console=ttyS0,115200n8", "console=tty0", "root=/dev/mmcblk0p2",
+                "rootflags=ro", "initcall_blacklist=ky_snd_sspa_init,ky_rproc_driver_init",
+                "clk_ignore_unused", "plymouth.enable=0",
+            }.issubset(entries["uflinux-" + mode]))
+        self.assertIn("Graphical setup", config)
+        self.assertNotIn("rc_runlevel=tty", entries["uflinux-standard"])
+        self.assertIn("initcall_debug", entries["uflinux-debug"])
+        self.assertIn("rc_runlevel=tty", entries["uflinux-tty"])
+        for board in ("orangepi-r2s", "bananapi-f3"):
+            self.assertIn("root=UUID=fixture", entries[board + "-standard"])
+            self.assertNotIn("clk_ignore_unused", entries[board + "-standard"])
 
     def test_a_gzip_initramfs_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Zstandard"):

@@ -2,7 +2,7 @@
 # Upstream 6.1.7 plus the UFLinux patch series (V4L2 mem2mem encoder, WebP screenshots).
 pkgname=gpu-screen-recorder
 pkgver=6.1.7
-pkgrel=9
+pkgrel=10
 pkgdesc="GPU screen capture backend for uflinux-screencapture"
 url="https://git.dec05eba.com/gpu-screen-recorder/about/"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -74,30 +74,40 @@ _train() {
 }
 
 build() {
-	local work="$srcdir/optimization" profiles flags
+	local work="$srcdir/optimization" profiles flags="" profiled=no
 	profiles=${UFLINUX_APORT_PROFILES:-"$work/profiles"}
 	export CC=clang-23 CC_LD=lld
 	export CFLAGS="$CFLAGS -O3 -flto=full"
 	export LDFLAGS="$LDFLAGS -O3 -flto=full"
 	case "$CARCH" in
-		x86_64|aarch64) LDFLAGS="$LDFLAGS -Wl,--emit-relocs,-z,nopack-relative-relocs" ;;
+		x86_64|aarch64)
+			profiled=yes
+			LDFLAGS="$LDFLAGS -Wl,--emit-relocs,-z,nopack-relative-relocs"
+			;;
 	esac
 	# AArch64 musl runs the fini array. Omit DT_FINI so BOLT hooks that array.
 	if [ "$CARCH" = aarch64 ]; then
 		LDFLAGS="$LDFLAGS -Wl,-fini,0"
 	fi
 
-	mkdir -p "$work/raw" "$profiles"
-	flags="-fprofile-use=$profiles/pgo.profdata"
-	if [ "${UFLINUX_APORT_PROFILE_REPLAY:-0}" != 1 ]; then
-		flags=-fprofile-generate
-		"$CC" -shared -fPIC -o "$work/pgo-flush.so" "$srcdir/pgo-flush.c"
+	if [ "$profiled" = yes ]; then
+		mkdir -p "$work/raw" "$profiles"
+		flags="-fprofile-use=$profiles/pgo.profdata"
+		if [ "${UFLINUX_APORT_PROFILE_REPLAY:-0}" != 1 ]; then
+			flags=-fprofile-generate
+			"$CC" -shared -fPIC -o "$work/pgo-flush.so" "$srcdir/pgo-flush.c"
+		fi
 	fi
 	abuild-meson build \
-		-Dc_args="$CFLAGS $flags" -Dc_link_args="$LDFLAGS $flags" \
+		-Dc_args="$CFLAGS${flags:+ $flags}" -Dc_link_args="$LDFLAGS${flags:+ $flags}" \
 		-Dsystemd=false -Dcapabilities=false -Dnvidia_suspend_fix=false \
 		-Dapp_audio=false -Dportal=true -Dplugin_examples=false \
 		-Dffmpeg_static=false -Dv4l2_encoder=true -Dwebp_screenshots=true
+
+	if [ "$profiled" = no ]; then
+		meson compile -C build
+		return
+	fi
 
 	if [ "${UFLINUX_APORT_PROFILE_REPLAY:-0}" != 1 ]; then
 		rm -f "$work/raw/"*.profraw
@@ -112,14 +122,11 @@ build() {
 	test -s "$profiles/pgo.profdata"
 	meson compile -C build
 
-	case "$CARCH" in
-		x86_64|aarch64)
-			_bolt_optimize "$builddir/build" "$work" "$profiles" gpu-screen-recorder gsr-cli gsr-kms-server
-			;;
-	esac
+	_bolt_optimize "$builddir/build" "$work" "$profiles" gpu-screen-recorder gsr-cli gsr-kms-server
 }
 
 check() {
+	mkdir -p "$srcdir/optimization"
 	_train "$builddir/build" "$srcdir/optimization"
 }
 

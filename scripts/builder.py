@@ -443,6 +443,11 @@ def device_verify_image(image, device, arch, uuids, layout):
         raise ValueError(f"{image}: unsupported boot mode {device['boot']}")
     if not (stage / bootloader).is_file():
         raise ValueError(f"{image}: the ESP has no {bootloader}")
+    if device["boot"] == "extlinux":
+        for line in (stage / bootloader).read_bytes().splitlines():
+            fields = line.split(None, 1)
+            if len(fields) == 2 and fields[0].upper() == b"APPEND" and len(fields[1]) + 1 > 256:
+                raise ValueError(f"{image}: extlinux APPEND exceeds the 256-byte U-Boot buffer")
     remove_tree(stage)
     return {"device_image_format": "gpt-" + rootfs, "initramfs_compression": compression,
             "arch": arch, "boot": device["boot"], "disk_guid": actual["disk"],
@@ -463,8 +468,7 @@ APPS_KEY = apk3.KEY
 APPS_TRUSTED_KEY = "etc/apk/keys/" + APPS_KEY
 APPS_BUNDLED_KEY = PROJECT / ("aports/uflinux/" + APPS_KEY)
 APPS_TRUSTED_KEYS = ((APPS_TRUSTED_KEY, APPS_BUNDLED_KEY),)
-MUSL_BOLT_ARCHES = {"x86_64", "aarch64", "riscv64"}
-CLANG_APORT_BOLT_ARCHES = {"x86_64", "aarch64"}
+PROFILE_ARCHES = {"x86_64", "aarch64"}
 # Pila's rustc profiles share the LLVM toolchain and replay archive with the C ports.
 CLANG_APORTS = {"connman", "gpu-screen-recorder", "pila"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
@@ -1068,12 +1072,12 @@ class Builder:
         directory = f"cd /project/aports/{origin} && "
         if origin == "musl":
             env = dict(env, SOURCE_DATE_EPOCH=str(LOCK["musl"]["source_date_epoch"]))
-        if origin in CLANG_APORTS:
+        if origin in CLANG_APORTS and self.args.arch in PROFILE_ARCHES:
             env = dict(env, UFLINUX_APORT_PROFILES=f"/home/builder/aport-profiles/{origin}")
         dependency_env = dict(env, SUDO_APK="apk", REPODEST="/home/builder/packages")
         self.chroot("sh", "-ec", directory + "abuild -F deps", extra_env=dependency_env)
         try:
-            if origin == "musl" and self.args.arch in MUSL_BOLT_ARCHES:
+            if origin == "musl" and self.args.arch in PROFILE_ARCHES:
                 self.chroot("su", "-s", "/bin/sh", "builder", "-c",
                             directory + "abuild validate clean unpack prepare build", extra_env=env)
                 build = self.root / "project/aports/musl/src" / ("musl-" + LOCK["musl"]["upstream_version"])
@@ -1089,7 +1093,7 @@ class Builder:
                     with tarfile.open(replay, "r:gz") as archive:
                         archive.extractall(profile, filter="data")
                 run([sys.executable, PROJECT / "scripts/musl-bolt.py", self.args.arch,
-                     self.root, build, profile, *(["--replay"] if replay else [])])
+                     build, profile, *(["--replay"] if replay else [])])
                 relative = "/" + build.relative_to(self.root).as_posix()
                 self.chroot("su", "-s", "/bin/sh", "builder", "-c",
                             directory + f"{relative}/lib/libc.bolt.so {relative}/allocator-test && abuild rootpkg",
@@ -1245,7 +1249,7 @@ class Builder:
                 env["UFLINUX_SETTINGS_PGO_REPLAY"] = "1"
         if "uflinux-nvidia" in selected:
             self.stage_compile_kernels()
-        clang_origins = CLANG_APORTS.intersection(selected)
+        clang_origins = CLANG_APORTS.intersection(selected) if self.args.arch in PROFILE_ARCHES else set()
         if clang_origins:
             clang_profile_dir = self.root / "home/builder/aport-profiles"
             remove_tree(clang_profile_dir)
@@ -1258,7 +1262,7 @@ class Builder:
                     raise ValueError("Clang profiles do not match the selected aports")
                 env["UFLINUX_APORT_PROFILE_REPLAY"] = "1"
             self.chroot("chown", "-R", "builder:builder", "/home/builder/aport-profiles")
-        if self.args.arch in CLANG_APORT_BOLT_ARCHES and clang_origins:
+        if clang_origins:
             self.chroot("apk", "add", "--no-progress", "--virtual", ".uflinux-aport-bolt",
                         "clang23", "cmake", "samurai", "llvm23-dev", "llvm23-static",
                         "llvm23-gtest", "zlib-dev", "zstd-dev", "libxml2-dev")
@@ -1299,13 +1303,16 @@ class Builder:
             archive_tree(self.cache / self.args.arch / "apk", inputs / "build-apks.tar.gz", self.epoch)
             archive_tree(self.cache / "downloads", inputs / "sources.tar.gz", self.epoch)
         training_archive = inputs / "settings-pgo-profiles.tar.gz"
-        training_archive.unlink(missing_ok=True)
+        musl_archive = inputs / "musl-bolt-profiles.tar.gz"
+        clang_archive = inputs / CLANG_APORT_PROFILES
+        for archive in (training_archive, musl_archive, clang_archive):
+            archive.unlink(missing_ok=True)
         if getattr(self.args, "settings_pgo", False):
             archive_tree(profile_dir, training_archive, self.epoch)
-        if "musl" in selected and self.args.arch in MUSL_BOLT_ARCHES:
-            archive_tree(self.root / "tmp/musl-bolt-profile", inputs / "musl-bolt-profiles.tar.gz", self.epoch)
+        if "musl" in selected and self.args.arch in PROFILE_ARCHES:
+            archive_tree(self.root / "tmp/musl-bolt-profile", musl_archive, self.epoch)
         if clang_origins:
-            archive_tree(clang_profile_dir, inputs / CLANG_APORT_PROFILES, self.epoch)
+            archive_tree(clang_profile_dir, clang_archive, self.epoch)
         cargo = self.cache / self.args.arch / "cargo"
         names = [str(p.relative_to(cargo)) for p in (cargo / "registry/cache", cargo / "registry/index", cargo / "git/db") if p.exists()]
         if retain and names:
@@ -2048,14 +2055,15 @@ def main(argv=None):
     musl_profiles.add_argument("--refresh-musl-bolt-profile", action="store_true", help="Record a fresh musl BOLT profile")
     args = parser.parse_args(argv)
     if args.clang_aport_profiles and (
-            args.stage not in {"packages", "all"} or args.package not in CLANG_APORTS | {None}):
-        parser.error("--clang-aport-profiles requires a Pila, ConnMan or GPU Screen Recorder package build")
+            args.stage not in {"packages", "all"} or args.package not in CLANG_APORTS | {None}
+            or args.arch not in PROFILE_ARCHES):
+        parser.error("--clang-aport-profiles requires a Pila, ConnMan or GPU Screen Recorder package build on x86_64 or aarch64")
     if (args.musl_bolt_profiles or args.refresh_musl_bolt_profile) and (
             args.stage not in {"packages", "all"} or args.package not in {None, "musl"}
-            or args.arch not in MUSL_BOLT_ARCHES):
-        parser.error("musl profiling requires a musl package build on x86_64, aarch64, or riscv64")
+            or args.arch not in PROFILE_ARCHES):
+        parser.error("musl profiling requires a musl package build on x86_64 or aarch64")
     if args.settings_pgo and (args.stage != "packages" or args.package != "uflinux-settings"
-                              or args.arch not in {"x86_64", "aarch64"} or platform.machine() != args.arch):
+                              or args.arch not in PROFILE_ARCHES or platform.machine() != args.arch):
         parser.error("--settings-pgo requires the Settings package stage on native x86_64 or aarch64")
     if args.settings_pgo_profiles and not args.settings_pgo:
         parser.error("--settings-pgo-profiles requires --settings-pgo")

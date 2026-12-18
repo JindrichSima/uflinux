@@ -229,6 +229,15 @@ rm -f "/boot/initramfs-$kflavor"
 	-o "/boot/initramfs-$kflavor" "$kversion"
 
 sh /project/profiles/check-splash.sh "$initramfs_compression" "/boot/initramfs-$kflavor"
+if [ "$device" = spacemit-k1 ]; then
+	loader=ld-musl-riscv64.so.1
+	if ! "$initramfs_compression" -dc "/boot/initramfs-$kflavor" |
+		cpio -i --to-stdout "usr/lib/$loader" "./usr/lib/$loader" "lib/$loader" "./lib/$loader" 2>/dev/null |
+		cmp - "/lib/$loader"; then
+		echo "device-rootfs: the SpacemiT initramfs must use the installed musl loader" >&2
+		exit 1
+	fi
+fi
 
 # GRUB needs the bare EFI stub, and an ARM64 kernel ships wrapped in a
 # compression container: gzip in older kernel releases, a zstd frame in newer
@@ -385,21 +394,34 @@ extlinux)
 		printf 'TIMEOUT 30\n'
 		printf 'DEFAULT uflinux-standard\n'
 		for board in uflinux orangepi-r2s bananapi-f3; do
-		for mode in $boot_modes; do
-			printf 'LABEL %s-%s\n' "$board" "$mode"
 			case "$board" in
-				uflinux) label="Orange Pi RV2"; dtb="$UFLINUX_DTB" ;;
-				orangepi-r2s) label="Orange Pi R2S"; dtb="ky/x1_orangepi-r2s.dtb" ;;
-				bananapi-f3) label="Banana Pi F3 (firmware DTB, unverified)"; dtb="" ;;
+			uflinux) label="Orange Pi RV2"; dtb="$UFLINUX_DTB" ;;
+			orangepi-r2s) label="Orange Pi R2S"; dtb="ky/x1_orangepi-r2s.dtb" ;;
+			bananapi-f3) label="Banana Pi F3 (firmware DTB, unverified)"; dtb="" ;;
 			esac
-			printf '\tMENU LABEL UFLinux %s (%s, %s)\n' "$version" "$label" "$(boot_label "$mode")"
-			printf '\tLINUX /boot/vmlinuz\n\tINITRD /boot/initramfs\n'
-			if [ -n "$dtb" ]; then
-				[ -f "$esp/dtbs/$dtb" ] || exit 1
-				printf '\tFDT /dtbs/%s\n' "$dtb"
-			fi
-			printf '\tAPPEND %s\n' "$(boot_arguments "$mode" "$cmdline$consoleargs $rootargs")"
-		done
+			for mode in $boot_modes; do
+				mode_label=$(boot_label "$mode")
+				if [ "$board" = uflinux ]; then
+					# Use the SD partition directly to avoid probing the SPI flash for the root UUID.
+					args="console=ttyS0,115200n8 console=tty0 root=/dev/mmcblk0p2 rootwait rootfstype=$rootfs rootflags=ro"
+					args="$args mitigations=$(mitigations_policy) initcall_blacklist=ky_snd_sspa_init,ky_rproc_driver_init clk_ignore_unused plymouth.enable=0"
+					case "$mode" in
+					standard) mode_label="Graphical setup" ;;
+					debug) args="$args loglevel=8 initcall_debug" ;;
+					tty) args="$args rc_runlevel=tty" ;;
+					esac
+				else
+					args=$(boot_arguments "$mode" "$cmdline$consoleargs $rootargs")
+				fi
+				printf 'LABEL %s-%s\n' "$board" "$mode"
+				printf '\tMENU LABEL UFLinux %s (%s, %s)\n' "$version" "$label" "$mode_label"
+				printf '\tLINUX /boot/vmlinuz\n\tINITRD /boot/initramfs\n'
+				if [ -n "$dtb" ]; then
+					[ -f "$esp/dtbs/$dtb" ] || exit 1
+					printf '\tFDT /dtbs/%s\n' "$dtb"
+				fi
+				printf '\tAPPEND %s\n' "$args"
+			done
 		done
 	} > "$esp/extlinux/extlinux.conf"
 	;;

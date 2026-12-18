@@ -50,9 +50,15 @@ available. Offline users and anyone who skips a failed download can install
 the driver later under **Settings → NVIDIA Graphics**.
 
 The SpacemiT K1 image uses the Orange Pi RV2 kernel. Its extlinux menu defaults
-to the RV2 device tree and includes a separate Orange Pi R2S entry. The Banana
-Pi F3 entry relies on a firmware-provided device tree. Boot on the F3 is
-unverified and the kernel APK does not include an F3 device tree.
+to graphical first-run setup on the RV2. This entry uses `/dev/mmcblk0p2` as
+the SD root filesystem and shows the boot console over HDMI and the debug UART.
+The Debug and TTY-only entries use the same SD boot settings. The RV2 entries
+keep unused clocks enabled and skip two vendor driver initializers that blocked
+boot. This can affect onboard audio and auxiliary processor features.
+
+The menu includes a separate Orange Pi R2S entry. The Banana Pi F3 entry relies
+on a firmware-provided device tree. Boot on the F3 is unverified and the kernel
+APK does not include an F3 device tree.
 
 Dragon Q6A boots the EFI stub and Q6A device tree from its kernel APK.
 The image carries Nura's `dtbloader` EFI driver at `EFI/uflinux/dtbloader.efi`
@@ -379,6 +385,7 @@ is checked against the live Alpine and Nura indexes. The `qcs6490` image has
 been booted on an Arrow Dragon Q6A from a USB stick: the board's firmware reaches
 `systemd-boot` and the entry loads, but with Alpine's `linux-lts` the HDMI output
 stayed black, which is what prompted the switch to the Nura mainline kernel. The
-other images have not been booted on physical hardware yet, and none of them are
-covered by the QEMU ISO boot tests. That is why the QCS6490 and SpacemiT targets are
-labelled experimental and why the release notes describe device images as a preview.
+Orange Pi RV2 has reached the text and graphical first-run wizards on physical
+hardware with the SD boot workarounds and a non-BOLT musl loader. The board remains
+experimental while those settings are verified on fresh release images. The
+device images are separate from the QEMU ISO boot tests.

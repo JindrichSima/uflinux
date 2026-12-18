@@ -395,8 +395,9 @@ version prefix so APK selects it during normal installs and upgrades. The loader
 reports the original musl version. The shared and static libraries use mimalloc
 3.7.0 with `MI_SECURE=0` on all four targets. The builder fetches the pinned
 mimalloc Git commit in `config/sources.lock.json`, verifies the generated archive's
-checksum, and includes it in the offline rebuild inputs. The shared library also uses BOLT on
-x86_64, aarch64, and riscv64.
+checksum, and includes it in the offline rebuild inputs. UFLinux package PGO
+and BOLT runs are limited to x86_64 and aarch64. The riscv64 and ppc64le builds
+retain their normal compiler optimization flags.
 
 The recipe compiles musl with `-O3 -fno-plt` on all four targets. On x86_64 and
 aarch64, BellSoft's glibc-string 2.43.1 supplies CPU-dispatched memory and string
@@ -408,15 +409,14 @@ checksum at the same position, so both lists must keep the same order. That bloc
 is maintained by hand, since `abuild checksum` rewrites the checksums as one
 unconditional block and would break the ppc64le and riscv64 builds.
 
-On an Ubuntu 26.04 build host, install `bolt-22` and `linux-perf`. The
-RISC-V job additionally needs `qemu-system-riscv`, `opensbi`, and `cpio`. Build
-the shard and collect a new profile with:
+On an Ubuntu 26.04 build host, install `bolt-22` and `linux-perf` to build
+and collect a musl profile on a supported architecture.
 
 ```sh
 sudo bash scripts/build.sh --arch x86_64 --stage packages --package musl --refresh-musl-bolt-profile
 ```
 
-Use the native runner for aarch64 and the x86_64 runner for riscv64. The profiling
+Use a native runner for each profiled architecture. The profiling
 command needs permission to use Linux perf events. The profile is saved in
 `out/package-shards/ARCH/musl/inputs/ARCH/musl-bolt-profiles.tar.gz`. Pass that
 archive as `--musl-bolt-profiles PATH` to reproduce the rewrite on an identical

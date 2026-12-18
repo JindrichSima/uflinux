@@ -70,6 +70,11 @@ class MatrixTests(unittest.TestCase):
                 {(arch, 'uflinux-settings') for arch in expected},
             )
 
+    def test_musl_bolt_tools_are_limited_to_supported_package_shards(self):
+        jobs = ci.configuration("push", "refs/tags/v0.1.0")["packages"]["include"]
+        self.assertEqual({(job["arch"], job["package"]) for job in jobs if job["musl_bolt"]},
+                         {("x86_64", "musl"), ("aarch64", "musl")})
+
     def test_full_matrix_covers_each_boot_platform(self):
         expected = {("x86_64", "bios"), ("x86_64", "uefi"), ("aarch64", "uefi"),
                     ("ppc64le", "native"), ("riscv64", "uefi")}

@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from builder import ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, LOCK, MUSL_BOLT_ARCHES, PACKAGE_NAMES, link_or_copy, origins_for, package_revision, package_version, sha, unsigned_digest
+from builder import ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, LOCK, PROFILE_ARCHES, PACKAGE_NAMES, link_or_copy, origins_for, package_revision, package_version, sha, unsigned_digest
 from sbom import apk_metadata
 
 
@@ -51,17 +51,21 @@ def collect(out, arch, version):
             raise ValueError('Incomplete or unexpected package set for ' + origin)
         inputs = shard / 'inputs' / arch
         required = {'build-apks.tar.gz', 'sources.tar.gz'}
-        if origin == 'musl' and arch in MUSL_BOLT_ARCHES:
+        if origin == 'musl' and arch in PROFILE_ARCHES:
             required.add('musl-bolt-profiles.tar.gz')
         if origin in CARGO_ORIGINS:
             required.add('cargo-sources.tar.gz')
-        if origin in CLANG_APORTS:
+        if origin in CLANG_APORTS and arch in PROFILE_ARCHES:
             required.add(CLANG_APORT_PROFILES)
         if record.get('settings_pgo'):
-            if origin != 'uflinux-settings' or arch not in {'x86_64', 'aarch64'}:
+            if origin != 'uflinux-settings' or arch not in PROFILE_ARCHES:
                 raise ValueError('Unexpected Settings optimization shard')
             required.add('settings-pgo-profiles.tar.gz')
-        if retain and not required.issubset({p.name for p in inputs.glob('*.tar.gz')}):
+        archives = {p.name for p in inputs.glob('*.tar.gz')}
+        if arch not in PROFILE_ARCHES and archives & {
+                CLANG_APORT_PROFILES, 'musl-bolt-profiles.tar.gz', 'settings-pgo-profiles.tar.gz'}:
+            raise ValueError('Unexpected optimization profiles for ' + arch)
+        if retain and not required.issubset(archives):
             raise ValueError('Missing rebuild inputs for ' + origin)
         if arch == 'x86_64':
             if record.get('reused'):

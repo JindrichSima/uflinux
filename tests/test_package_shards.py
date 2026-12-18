@@ -10,6 +10,7 @@ import shutil
 import sys
 import tarfile
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 import urllib.error
@@ -53,15 +54,36 @@ class FixtureMixin:
             inputs = root / ('inputs/' + arch)
             inputs.mkdir(parents=True)
             archives = ['build-apks.tar.gz', 'sources.tar.gz', 'cargo-sources.tar.gz']
-            if origin == 'musl':
+            if origin == 'musl' and arch in builder.PROFILE_ARCHES:
                 archives.append('musl-bolt-profiles.tar.gz')
-            if origin in builder.CLANG_APORTS:
+            if origin in builder.CLANG_APORTS and arch in builder.PROFILE_ARCHES:
                 archives.append(builder.CLANG_APORT_PROFILES)
             for name in archives:
                 (inputs / name).write_bytes(b'fixture retained archive')
 
 
 class ShardTests(FixtureMixin, unittest.TestCase):
+    def test_plain_architectures_do_not_retain_or_accept_profile_archives(self):
+        for arch in ('riscv64', 'ppc64le'):
+            with self.subTest(arch=arch), tempfile.TemporaryDirectory() as temporary:
+                out = Path(temporary) / 'out'
+                self.fixture(out, arch)
+                merge.collect(out, arch, '0.1.0')
+                for origin, profile in (('musl', 'musl-bolt-profiles.tar.gz'),
+                                        ('connman', builder.CLANG_APORT_PROFILES)):
+                    destination = out / 'inputs' / arch / origin
+                    reuse.retained_inputs(origin, arch, destination, 123)
+                    self.assertFalse((destination / profile).exists())
+                    stale = out / 'package-shards' / arch / origin / 'inputs' / arch / profile
+                    stale.write_bytes(b'old profile')
+                    with self.assertRaisesRegex(ValueError, 'Unexpected optimization profiles'):
+                        merge.collect(out, arch, '0.1.0')
+                    stale.unlink()
+                (out / 'inputs' / arch / 'image-apks.tar.gz').write_bytes(b'image')
+                subprocess.run([sys.executable, str(builder.PROJECT / 'scripts/release-inputs.py'),
+                                '--arch', arch, '--version', '0.1.0'], cwd=out.parent,
+                               check=True, capture_output=True)
+
     def test_uflinux_recipe_packages_match_shard_allowlist(self):
         recipe = (builder.PROJECT / 'aports/uflinux/APKBUILD').read_text()
         subpackages = re.search(r'^subpackages="([^"]+)"', recipe, re.M).group(1)
@@ -400,6 +422,7 @@ class InputArchiveTests(unittest.TestCase):
 class EmulatedDependencyTests(unittest.TestCase):
     def test_dependencies_use_root_and_compilation_remains_unprivileged(self):
         instance = object.__new__(builder.Builder)
+        instance.args = SimpleNamespace(arch='riscv64')
         instance.chroot = Mock()
         instance.build_origin('connman', {'CARGO_BUILD_JOBS': '1'})
         calls = instance.chroot.call_args_list
@@ -407,6 +430,7 @@ class EmulatedDependencyTests(unittest.TestCase):
         self.assertEqual(calls[0].kwargs['extra_env']['SUDO_APK'], 'apk')
         self.assertEqual(calls[1].args, ('su', '-s', '/bin/sh', 'builder', '-c', 'cd /project/aports/connman && abuild'))
         self.assertNotIn('SUDO_APK', calls[1].kwargs['extra_env'])
+        self.assertNotIn('UFLINUX_APORT_PROFILES', calls[1].kwargs['extra_env'])
         self.assertTrue(calls[2].args[-1].endswith('abuild -F undeps'))
 
     def test_failed_compilation_still_cleans_dependencies_and_fails(self):

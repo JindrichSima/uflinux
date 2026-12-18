@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from builder import origins_for
+from builder import PROFILE_ARCHES, origins_for
 
 root = Path(__file__).resolve().parents[1]
 arches = json.loads((root / "config/architectures.json").read_text())
@@ -39,7 +39,8 @@ def configuration(event, ref, full=False, device_builds=False, pc_only=False):
                            "cargo_jobs": arches[arch]["jobs"]} for arch in selected]}
     packages = {"include": [{"arch": arch, "runner": arches[arch]["runner"], "package": package,
                              "cargo_jobs": arches[arch]["jobs"],
-                             "settings_pgo": release and package == "uflinux-settings" and arch in {"x86_64", "aarch64"}}
+                             "musl_bolt": package == "musl" and arch in PROFILE_ARCHES,
+                             "settings_pgo": release and package == "uflinux-settings" and arch in PROFILE_ARCHES}
                              for arch in selected for package in origins_for(arch)]}
     boot_modes = {"x86_64": ("bios", "uefi"), "aarch64": ("uefi",),
                   "ppc64le": ("native",), "riscv64": ("uefi",)}

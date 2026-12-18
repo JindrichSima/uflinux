@@ -3,7 +3,7 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=musl
 pkgver=99.1.2.6
-pkgrel=9
+pkgrel=10
 _upstreamver=1.2.6
 _mimallocver=3.7.0
 _glibc_stringver=2.43.1
@@ -104,7 +104,7 @@ build() {
 	fi
 
 	case "$CARCH" in
-	x86_64|aarch64|riscv64)
+	x86_64|aarch64)
 		CFLAGS="$CFLAGS -fno-reorder-blocks-and-partition"
 		# BOLT needs explicit relative relocations for the self-relocating loader.
 		LDFLAGS="$LDFLAGS -Wl,--emit-relocs,--build-id,-z,nopack-relative-relocs"
@@ -191,7 +191,7 @@ package() {
 		make ARCH="$ARCH" prefix=/usr DESTDIR="$pkgdir" install-headers
 	else
 		case "$CARCH" in
-		x86_64|aarch64|riscv64)
+		x86_64|aarch64)
 			test -s lib/libc.bolt.so
 			cp lib/libc.bolt.so lib/libc.so
 			;;

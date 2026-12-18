@@ -21,6 +21,10 @@ source="pila-$pkgver.tar.gz::https://codeload.github.com/igalmarino/pila/tar.gz/
 	uflinux-workspaces.patch uflinux-blur-budget.patch
 	vulkan-probe.c tiling.rs pgo-train.py optimize.sh headless.sh"
 builddir="$srcdir/pila-$_commit"
+case "$CARCH" in
+	x86_64|aarch64) ;;
+	*) unset UFLINUX_APORT_BOLT_DIR UFLINUX_APORT_PROFILES ;;
+esac
 if [ -n "${UFLINUX_APORT_BOLT_DIR:-}" ]; then
 	makedepends="$makedepends llvm23 python3 coreutils font-dejavu dbus foot grim"
 fi

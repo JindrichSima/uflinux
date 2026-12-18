@@ -114,13 +114,8 @@ jobs:
         id: reuse
         run: python3 scripts/reuse-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
       - name: Install musl profiling tools
-        if: matrix.package == 'musl' && steps.reuse.outputs.reused != 'true' && (matrix.arch == 'x86_64' || matrix.arch == 'aarch64' || matrix.arch == 'riscv64')
-        run: |
-          sudo python3 scripts/apt-install.py bolt-22 linux-perf
-          if [ '${{ matrix.arch }}' = riscv64 ]; then
-            sudo python3 scripts/apt-install.py qemu-system-riscv opensbi cpio
-            qemu-system-riscv64 --version
-          fi
+        if: matrix.musl_bolt && steps.reuse.outputs.reused != 'true'
+        run: sudo python3 scripts/apt-install.py bolt-22 linux-perf
       # Only reuse a cache for the same toolchain, dependencies and build profile.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: steps.reuse.outputs.reused != 'true'

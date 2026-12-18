@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-from builder import ARCHES, CLANG_APORT_PROFILES, CLANG_APORTS, PROJECT, unsigned_digest, remove_tree, PACKAGE_NAMES, package_output
+from builder import ARCHES, CLANG_APORT_PROFILES, CLANG_APORTS, PROFILE_ARCHES, PROJECT, unsigned_digest, remove_tree, PACKAGE_NAMES, package_output
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--arch", choices=ARCHES, required=True)
@@ -30,9 +30,9 @@ if compile_record.get("settings_pgo"):
         raise RuntimeError("Settings optimization profiles are missing")
     optimization_args += ["--settings-pgo", "--settings-pgo-profiles", str(training)]
 musl_training = out / "inputs" / args.arch / "musl-bolt-profiles.tar.gz"
-if musl_training.is_file():
+if args.arch in PROFILE_ARCHES and musl_training.is_file():
     optimization_args += ["--musl-bolt-profiles", str(musl_training)]
-if args.package is None or args.package in CLANG_APORTS:
+if args.arch in PROFILE_ARCHES and (args.package is None or args.package in CLANG_APORTS):
     clang_training = out / "inputs" / args.arch / CLANG_APORT_PROFILES
     if not clang_training.is_file():
         raise RuntimeError("Clang aport optimization profiles are missing")

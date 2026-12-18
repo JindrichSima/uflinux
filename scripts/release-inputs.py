@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from builder import ARCHES, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, MUSL_BOLT_ARCHES, check_asset_size, link_or_copy, origins_for, sha
+from builder import ARCHES, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, PROFILE_ARCHES, check_asset_size, link_or_copy, origins_for, sha
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--arch", choices=ARCHES, required=True)
@@ -14,23 +14,27 @@ out = Path("out")
 directory = out / "inputs" / args.arch
 inputs = sorted(directory.rglob("*.tar.gz"))
 if (directory / "build-apks.tar.gz").exists():
-    expected = {"build-apks.tar.gz", "image-apks.tar.gz", "cargo-sources.tar.gz", "sources.tar.gz", CLANG_APORT_PROFILES}
+    expected = {"build-apks.tar.gz", "image-apks.tar.gz", "cargo-sources.tar.gz", "sources.tar.gz"}
+    if args.arch in PROFILE_ARCHES:
+        expected.add(CLANG_APORT_PROFILES)
 else:
     expected = {"image-apks.tar.gz"}
     for origin in origins_for(args.arch):
         expected.update({origin + "/build-apks.tar.gz", origin + "/sources.tar.gz"})
         if origin in CARGO_ORIGINS:
             expected.add(origin + "/cargo-sources.tar.gz")
-        if origin in CLANG_APORTS:
+        if origin in CLANG_APORTS and args.arch in PROFILE_ARCHES:
             expected.add(origin + "/" + CLANG_APORT_PROFILES)
     # Non-Rust jobs may retain an existing Cargo cache during local builds.
     expected.update(str(p.relative_to(directory)) for p in inputs
                     if p.name == "cargo-sources.tar.gz" and p.parent.name in origins_for(args.arch))
-if args.arch in MUSL_BOLT_ARCHES:
+if args.arch in PROFILE_ARCHES:
     expected.add("musl-bolt-profiles.tar.gz" if (directory / "build-apks.tar.gz").exists()
                  else "musl/musl-bolt-profiles.tar.gz")
 record = out / "metadata" / args.arch / "package-shards" / "uflinux-settings" / "compile.json"
 if record.is_file() and json.loads(record.read_text()).get("settings_pgo"):
+    if args.arch not in PROFILE_ARCHES:
+        raise ValueError(f"Unexpected Settings optimization profiles for {args.arch}")
     expected.add("uflinux-settings/settings-pgo-profiles.tar.gz")
 if {str(p.relative_to(directory)) for p in inputs} != expected:
     raise RuntimeError("The complete rebuild input set is required")

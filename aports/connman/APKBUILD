@@ -2,7 +2,7 @@
 # Based on Alpine's pinned ConnMan 2.0 recipe; retain its musl and D-Bus fixes.
 pkgname=connman
 pkgver=2.0
-pkgrel=7
+pkgrel=8
 pkgdesc="ConnMan with iwd enterprise credentials for UFLinux"
 url="https://git.kernel.org/pub/scm/network/connman/connman.git"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -72,7 +72,6 @@ build() {
 		LDFLAGS="$LDFLAGS -Wl,-fini,0"
 	fi
 
-	mkdir -p "$work/raw" "$profiles"
 	./configure --build="$CBUILD" --host="$CHOST" --prefix=/usr --sysconfdir=/etc \
 		--mandir=/usr/share/man --infodir=/usr/share/info --localstatedir=/var \
 		--enable-pie --enable-iwd --disable-wifi --disable-bluetooth --disable-ofono \
@@ -80,6 +79,12 @@ build() {
 		--disable-openvpn --disable-vpnc --enable-wireguard --disable-l2tp \
 		--with-firewall=nftables --with-systemdunitdir=
 	_train_binaries "$work/bin"
+	case "$CARCH" in
+		x86_64|aarch64) ;;
+		*) make; return ;;
+	esac
+
+	mkdir -p "$work/raw" "$profiles"
 	if [ "${UFLINUX_APORT_PROFILE_REPLAY:-0}" != 1 ]; then
 		rm -f "$work/raw/"*.profraw
 		make CFLAGS="$CFLAGS -fprofile-generate" LDFLAGS="$LDFLAGS -fprofile-generate"
@@ -93,11 +98,7 @@ build() {
 	make CFLAGS="$CFLAGS -fprofile-use=$profiles/pgo.profdata" \
 		LDFLAGS="$LDFLAGS -fprofile-use=$profiles/pgo.profdata"
 
-	case "$CARCH" in
-		x86_64|aarch64)
-			_bolt_optimize "$work/bin" "$work" "$profiles" connmand connmand-wait-online connman-vpnd connmanctl
-			;;
-	esac
+	_bolt_optimize "$work/bin" "$work" "$profiles" connmand connmand-wait-online connman-vpnd connmanctl
 }
 check() {
 	make check

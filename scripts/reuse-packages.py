@@ -34,7 +34,7 @@ import urllib.error
 import urllib.request
 
 from builder import (APPS_BUNDLED_KEY, ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_APORTS,
-                     CLANG_APORT_PROFILES, LOCK, MUSL_BOLT_ARCHES, PACKAGE_NAMES, archive_tree,
+                     CLANG_APORT_PROFILES, LOCK, PROFILE_ARCHES, PACKAGE_NAMES, archive_tree,
                      origins_for, package_output, package_revision, package_version,
                      repository_url, sha, unsigned_digest)
 import sbom
@@ -176,9 +176,9 @@ def retained_inputs(origin, arch, destination, epoch):
     names = ["build-apks", "sources"]
     if origin in CARGO_ORIGINS:
         names.append("cargo-sources")
-    if origin == "musl" and arch in MUSL_BOLT_ARCHES:
+    if origin == "musl" and arch in PROFILE_ARCHES:
         names.append("musl-bolt-profiles")
-    if origin in CLANG_APORTS:
+    if origin in CLANG_APORTS and arch in PROFILE_ARCHES:
         names.append(CLANG_APORT_PROFILES[:-len(".tar.gz")])
     for name in names:
         retained_archive(destination / (name + ".tar.gz"), epoch)
