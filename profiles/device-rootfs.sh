@@ -382,23 +382,36 @@ extlinux)
 	# U-Boot distro boot reads this file, so the board's existing bootloader
 	# is reused instead of shipping a second stage.
 	[ -n "${UFLINUX_DTB:-}" ] || {
-		echo "device-rootfs: $device needs a device tree path for extlinux" >&2
+		echo "device-rootfs: $device needs a device tree name for extlinux" >&2
 		exit 1
 	}
-	[ -f "$esp/dtbs/$UFLINUX_DTB" ] || {
-		echo "device-rootfs: $esp/dtbs/$UFLINUX_DTB is missing" >&2
-		exit 1
-	}
+	# The device config names a board's device tree by file name only. Which
+	# directory the kernel package installed it in is the kernel's business, so the
+	# name is resolved against the trees unpacked above: a kernel that moves a tree
+	# changes nothing here, and one that stops shipping it fails this build rather
+	# than the board on its first boot.
 	mkdir -p "$esp/extlinux"
 	{
 		printf 'TIMEOUT 30\n'
 		printf 'DEFAULT uflinux-standard\n'
-		for board in uflinux orangepi-r2s bananapi-f3; do
-			case "$board" in
-			uflinux) label="Orange Pi RV2"; dtb="$UFLINUX_DTB" ;;
-			orangepi-r2s) label="Orange Pi R2S"; dtb="spacemit/k1-orangepi-r2s.dtb" ;;
-			bananapi-f3) label="Banana Pi F3 (unverified)"; dtb="spacemit/k1-bananapi-f3.dtb" ;;
+		for tree in "$UFLINUX_DTB" ${UFLINUX_DTB_MENU:-}; do
+			case "$tree" in
+			k1-orangepi-rv2.dtb) board=uflinux; label="Orange Pi RV2" ;;
+			k1-orangepi-r2s.dtb) board=orangepi-r2s; label="Orange Pi R2S" ;;
+			k1-bananapi-f3.dtb) board=bananapi-f3; label="Banana Pi F3 (unverified)" ;;
+			*) echo "device-rootfs: no boot menu entry for $tree" >&2; exit 1 ;;
 			esac
+			dtb=""
+			for found in "$esp/dtbs/$tree" "$esp"/dtbs/*/"$tree" "$esp"/dtbs/*/*/"$tree"; do
+				if [ -f "$found" ]; then
+					dtb="${found#"$esp"/}"
+					break
+				fi
+			done
+			if [ -z "$dtb" ]; then
+				echo "device-rootfs: the kernel package ships no $tree" >&2
+				exit 1
+			fi
 			for mode in $boot_modes; do
 				mode_label=$(boot_label "$mode")
 				if [ "$board" = uflinux ]; then
@@ -419,10 +432,7 @@ extlinux)
 				printf 'LABEL %s-%s\n' "$board" "$mode"
 				printf '\tMENU LABEL UFLinux %s (%s, %s)\n' "$version" "$label" "$mode_label"
 				printf '\tLINUX /boot/vmlinuz\n\tINITRD /boot/initramfs\n'
-				if [ -n "$dtb" ]; then
-					[ -f "$esp/dtbs/$dtb" ] || exit 1
-					printf '\tFDT /dtbs/%s\n' "$dtb"
-				fi
+				printf '\tFDT /%s\n' "$dtb"
 				printf '\tAPPEND %s\n' "$args"
 			done
 		done

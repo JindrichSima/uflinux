@@ -56,8 +56,16 @@ for device_id, device in devices.items():
             f"{device_id} needs a kernel target for {arch}"
     assert device["boot"] in {"efi", "rpi", "extlinux", "pc"}, f"{device_id} must use a known boot mode"
     if device["boot"] == "extlinux":
-        assert re.fullmatch(r"[a-z0-9][a-z0-9._/-]*\.dtb", device.get("dtb", "")), \
-            f"{device_id} boots with extlinux and needs the dtb path it loads"
+        # A generated extlinux menu names each board's device tree by file name alone.
+        # The directory it sits in is whatever the installed kernel package used, so the
+        # menu generator resolves the name against that package instead of hardcoding a
+        # path that a kernel release is free to move.
+        for name in [device.get("dtb", ""), *device.get("dtb_menu", [])]:
+            assert re.fullmatch(r"[a-z0-9][a-z0-9._-]*\.dtb", name), \
+                f"{device_id} boots with extlinux and needs each board's device tree file name"
+    else:
+        assert not device.get("dtb_menu"), \
+            f"{device_id} has no generated boot menu, so it cannot list extra device trees"
     if device["boot"] == "pc":
         assert set(device["arches"]) == {"x86_64"}, \
             f"{device_id} requires x86_64 for PC firmware"

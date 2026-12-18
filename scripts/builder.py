@@ -227,7 +227,11 @@ def device_environment(name, device, arch, version, root_partuuid, esp):
     if device.get("initramfs_modules"):
         env["UFLINUX_INITRAMFS_MODULES"] = " ".join(device["initramfs_modules"])
     if device["boot"] == "extlinux":
+        # Names, not paths: the boot-menu generator resolves each one against the
+        # device trees the installed kernel package ships, so a kernel that moves a
+        # tree into another directory changes nothing here and fails loudly there.
         env["UFLINUX_DTB"] = device["dtb"]
+        env["UFLINUX_DTB_MENU"] = " ".join(device.get("dtb_menu", []))
     elif device.get("dtb"):
         env["UFLINUX_DEVICETREE"] = device["dtb"]
     # F2FS compression has to be requested by the kernel at mount time, so the
@@ -436,20 +440,35 @@ def device_verify_image(image, device, arch, uuids, layout):
                 raise ValueError(f"{image}: the Raspberry Pi boot partition lacks {name}")
     elif device["boot"] == "extlinux":
         bootloader = "extlinux/extlinux.conf"
-        # The K1 menu offers three boards, so the image is only bootable if the kernel
-        # package shipped a device tree for each of them.
-        for dtb in (device["dtb"], "spacemit/k1-orangepi-r2s.dtb", "spacemit/k1-bananapi-f3.dtb"):
-            if not (stage / "dtbs" / dtb).is_file():
-                raise ValueError(f"{image}: missing extlinux device tree {dtb}")
+        # Every board the device claims to support has to have a device tree on the
+        # boot partition. The names come from the device config and the search from
+        # the image, so a kernel that moves a tree into another directory still passes
+        # and one that stops shipping it fails the image build instead of the board's
+        # first boot.
+        for name in [device["dtb"], *device.get("dtb_menu", [])]:
+            if not list((stage / "dtbs").rglob(name)):
+                raise ValueError(f"{image}: no device tree {name} for a board the menu offers")
     else:
         raise ValueError(f"{image}: unsupported boot mode {device['boot']}")
     if not (stage / bootloader).is_file():
         raise ValueError(f"{image}: the ESP has no {bootloader}")
     if device["boot"] == "extlinux":
+        # And what the menu actually points at has to be there, which is the check
+        # that catches a menu generator and a kernel package disagreeing.
+        referenced = 0
         for line in (stage / bootloader).read_bytes().splitlines():
             fields = line.split(None, 1)
-            if len(fields) == 2 and fields[0].upper() == b"APPEND" and len(fields[1]) + 1 > 256:
+            if len(fields) != 2:
+                continue
+            if fields[0].upper() == b"APPEND" and len(fields[1]) + 1 > 256:
                 raise ValueError(f"{image}: extlinux APPEND exceeds the 256-byte U-Boot buffer")
+            if fields[0].upper() == b"FDT":
+                referenced += 1
+                tree = fields[1].decode().lstrip("/")
+                if not (stage / tree).is_file():
+                    raise ValueError(f"{image}: the extlinux menu loads /{tree}, which the image lacks")
+        if not referenced:
+            raise ValueError(f"{image}: the extlinux menu names no device tree")
     remove_tree(stage)
     return {"device_image_format": "gpt-" + rootfs, "initramfs_compression": compression,
             "arch": arch, "boot": device["boot"], "disk_guid": actual["disk"],
