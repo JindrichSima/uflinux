@@ -296,7 +296,14 @@ impl Search {
             let weak = Rc::downgrade(self);
             drop(self.signals.borrow_mut().take());
             self.signals.replace(Some(bus.subscribe_to_signal(
-                Some(NAME),
+                // Not Some(NAME): GLib resolves a well-known sender to whichever
+                // connection owns it when the subscription is made, so naming it
+                // here would bind this subscription to one provider process. The
+                // provider is bus-activated and a second one takes over whenever
+                // it is upgraded or dies, and an open search has to see the index
+                // that one publishes. The interface and path already say who is
+                // speaking: nothing else answers on them.
+                None,
                 Some(NAME),
                 None,
                 Some(PATH),
