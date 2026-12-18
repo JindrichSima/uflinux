@@ -1,0 +1,48 @@
+# OpenRC sources this before starting TLP. TLP applies one governor to all CPUs.
+uflinux_governors() {
+	local policy driver available balanced saver
+	local active=yes passive=yes performance=yes powersave=yes schedutil=yes ondemand=yes
+	for policy in "$1"/policy[0-9]*; do
+		[ -r "$policy/scaling_driver" ] && [ -r "$policy/scaling_available_governors" ] || return 0
+		read -r driver < "$policy/scaling_driver" || return 0
+		read -r available < "$policy/scaling_available_governors" || return 0
+		case "$driver" in
+			intel_pstate|amd-pstate-epp) passive=no ;;
+			intel_cpufreq|acpi-cpufreq|amd-pstate) active=no ;;
+			*) return 0 ;;
+		esac
+		case " $available " in *" performance "*) ;; *) performance=no ;; esac
+		case " $available " in *" powersave "*) ;; *) powersave=no ;; esac
+		case " $available " in *" schedutil "*) ;; *) schedutil=no ;; esac
+		case " $available " in *" ondemand "*) ;; *) ondemand=no ;; esac
+	done
+
+	# Never force performance unless switching away can restore dynamic scaling.
+	if [ "$active" = yes ] && [ "$powersave" = yes ]; then
+		balanced=powersave
+		saver=powersave
+	elif [ "$passive" = yes ] && [ "$schedutil" = yes ]; then
+		balanced=schedutil
+		saver=schedutil
+		if [ "$ondemand" = yes ]; then balanced=ondemand; fi
+	elif [ "$passive" = yes ] && [ "$ondemand" = yes ]; then
+		balanced=ondemand
+		saver=ondemand
+	else
+		return 0
+	fi
+	printf 'CPU_SCALING_GOVERNOR_ON_BAL=%s\nCPU_SCALING_GOVERNOR_ON_SAV=%s\n' "$balanced" "$saver"
+	if [ "$performance" = yes ]; then
+		echo CPU_SCALING_GOVERNOR_ON_PRF=performance
+	fi
+}
+
+start_pre() {
+	local target=/run/uflinux-tlp-governors.conf
+	if ! (umask 022; uflinux_governors /sys/devices/system/cpu/cpufreq > "$target.tmp" &&
+		mv -f "$target.tmp" "$target"); then
+		rm -f "$target.tmp" "$target"
+		ewarn "Could not generate CPU governor defaults for TLP"
+	fi
+	return 0
+}

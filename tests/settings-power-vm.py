@@ -38,11 +38,16 @@ def demote():
     os.initgroups(user.pw_name,user.pw_gid);os.setgid(user.pw_gid);os.setuid(user.pw_uid)
 def shared_profile():
     return json.loads(subprocess.check_output(['uflinux-settingsctl','status'],env=environment,preexec_fn=demote,text=True,timeout=10))['power']['profile']
+governors=Path('/etc/tlp.d/11-uflinux-governors.conf')
+assert governors.resolve(strict=True)==Path('/run/uflinux-tlp-governors.conf')
+defaults=governors.read_text()
 seen=[]
 for profile,code,label in [('power-saver','SAV','Power saver'),('balanced','BAL','Balanced'),('performance','PRF','Performance')]:
     observed=operation({'operation':'set-power-profile','profile':profile})
     assert observed['profile']==profile, observed
+    assert governors.read_text()==defaults
     assert 'TLP_PROFILE_DEFAULT='+code in Path('/etc/tlp.d/90-uflinux-profile.conf').read_text()
+    assert 'CPU_ENERGY_PERF_POLICY_ON_BAL=balance_performance' in Path('/etc/tlp.d/10-uflinux-balanced.conf').read_text().splitlines()
     assert json.loads(Path('/etc/uflinux/power.json').read_text())['profile']==profile
     for _ in range(50):
         if shared_profile()==profile:break
@@ -50,6 +55,8 @@ for profile,code,label in [('power-saver','SAV','Power saver'),('balanced','BAL'
     else:raise AssertionError('Settings did not receive the power-profile update')
     seen.append(profile)
 operation({'operation':'set-power-profile','profile':'balanced'})
+effective=subprocess.check_output(['tlp-stat','-c'],text=True,timeout=10)
+assert 'CPU_ENERGY_PERF_POLICY_ON_BAL="balance_performance"' in effective, effective
 for action in ('suspend','nothing','poweroff'):
     observed=operation({'operation':'set-power-buttons','on_ac':action,'on_battery':action})
     assert observed['policy']['on_ac']==action and observed['policy']['on_battery']==action

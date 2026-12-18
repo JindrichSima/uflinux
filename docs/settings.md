@@ -303,6 +303,23 @@ DNS lookup or a running daemon.
 The three modes are **Power saver**, **Balanced** and **Performance**, using TLP's
 profile commands introduced in 1.9. Alpine 3.25 supplies TLP 1.11.0; this integration
 tracks that series and its observed runtime state. Balanced is the default.
+Energy preferences in `/etc/tlp.d/10-uflinux-balanced.conf` are `performance`,
+`balance_performance` and `power` for Performance, Balanced and Power saver respectively.
+
+At TLP startup, the OpenRC hook in `/etc/conf.d/tlp` checks all CPUFreq policies.
+It writes `/run/uflinux-tlp-governors.conf`, linked from
+`/etc/tlp.d/11-uflinux-governors.conf`. Profile switches reuse these choices.
+
+| Scaling driver | Performance | Balanced | Power saver |
+|---|---|---|---|
+| `intel_cpufreq`, `amd-pstate`, `acpi-cpufreq` | performance | ondemand, then schedutil | schedutil, then ondemand |
+| `intel_pstate`, `amd-pstate-epp` | performance | powersave | powersave |
+
+Only governors available on every policy are selected. Unknown drivers, missing
+policies or no common dynamic governor leave governor selection to the kernel.
+Later TLP configuration files can override the defaults. Restart TLP after
+changing CPU driver modes so the hook can detect the new driver.
+
 The selection persists across reboot and charger changes using
 `/etc/tlp.d/90-uflinux-profile.conf`; unsupported hardware tunables are left to TLP.
 An active profile is reported only when TLP's runtime record confirms it. The
