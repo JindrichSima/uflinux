@@ -12,6 +12,10 @@ APPS = {'hylki', 'mission-center', 'uflinux-files', 'uflinux-hardinfo2', 'uflinu
         'uflinux-rds-moonlight', 'uflinux-software', 'uflinux-webbrowser'}
 HORIZON_ORIGIN = 'horizonmc'
 HORIZON_PACKAGES = {'horizonmc', 'horizonmc-client'}
+# FFmpeg shards also publish their bundled dependencies. Older snapshots can
+# omit these origins, and rockchip-mpp is built only for aarch64.
+FFMPEG_ORIGINS = {'ffmpeg', 'libvmaf', 'openapv', 'zvbi', 'rockchip-mpp'}
+APP_ORIGINS = APPS | {HORIZON_ORIGIN} | FFMPEG_ORIGINS
 KEY = 'uflinux-2026.ec384.pub'
 URL = 'https://repo.uflinux.org/apk/v3.25/uflinux'
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_+.~-]*\.apk')
@@ -67,7 +71,7 @@ def owner(item):
     if item['name'].startswith('linux-uflinux-'):
         return 'kernel'
     origin = item.get('origin', item['name'])
-    return 'apps' if origin in APPS or origin == HORIZON_ORIGIN else 'uflinux'
+    return 'apps' if origin in APP_ORIGINS else 'uflinux'
 
 
 def validate_horizon(architectures):
