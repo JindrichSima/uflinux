@@ -354,12 +354,24 @@ else:
 width=max(o['x']+o['current']['width']/o['scale'] for o in outputs if o['enabled'])
 height=max(o['y']+o['current']['height']/o['scale'] for o in outputs if o['enabled'])
 driver=str(Path('/tmp/uflinux-ui-driver/pointer-driver'))
+def pointer_click(node,shown,description,tries=5):
+    """Press a row with the virtual pointer until the press has an effect.
+
+    An AdwActionRow offers no AT-SPI action, so the only way to open one is a click at
+    its measured centre, and a compositor running under emulation can drop that click.
+    One dropped click is one dead end, so measure the row again and press it again: an
+    attempt either reveals what it was for or leaves the row as it was.
+    """
+    for attempt in range(tries):
+        rect=node.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+        x,y=str(rect.x+rect.width//2),str(rect.y+rect.height//2)
+        command(driver,x,y,x,y,str(int(width)),str(int(height)))
+        try: return wait(shown,description)
+        except AssertionError:
+            if attempt==tries-1: raise
 # The expander's header is an AdwActionRow without an AT-SPI click action.
-rect=position.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-x,y=str(rect.x+rect.width//2),str(rect.y+rect.height//2)
-command(driver,x,y,x,y,str(int(width)),str(int(height)))
-field=wait(lambda:find('Horizontal position · '+first['name'],'spin button'),
-           lambda:'Horizontal position is unavailable: '+diagnostics())
+field=pointer_click(position,lambda:find('Horizontal position · '+first['name'],'spin button'),
+                    lambda:'Horizontal position is unavailable: '+diagnostics())
 assert find('Vertical position · '+first['name'],'spin button')
 before=field.queryValue().currentValue
 # The frame contains the fitted layout; choose a point within its first monitor.
@@ -396,9 +408,7 @@ if picker is None:
     # libadwaita one is a list box row: nothing button-shaped inside it, and no
     # AT-SPI action on it either, so the probe presses it with the virtual
     # pointer, the way a user does.
-    rect=combo.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-    x=str(rect.x+rect.width//2);y=str(rect.y+rect.height//2)
-    command(driver,x,y,x,y,str(int(width)),str(int(height)))
+    pointer_click(combo,lambda:find('UFLinux Test B','label'),'The browser dropdown did not open')
 else:
     click(picker)
 wait(lambda:find('UFLinux Test B','label'),'The browser dropdown did not open')
@@ -420,8 +430,10 @@ wait(lambda:not any(node.name=='UFLinux Test A' and node.getRoleName()=='label'
      'The picker did not filter the browser list')
 command('wtype','-s','300','-k','Down','-s','150','-k','Down','-s','150','-k','Return')
 wait(lambda:(Gio.AppInfo.get_default_for_type('x-scheme-handler/http',False).get_id()=='uflinux-test-B.desktop'),'The browser selection was not saved through GIO')
-assert Gio.AppInfo.get_default_for_type('x-scheme-handler/https',False).get_id()=='uflinux-test-B.desktop'
-assert Gio.AppInfo.get_default_for_type('application/x-uflinux-unrelated',False).get_id()=='uflinux-test-A.desktop'
+# One write covers both schemes, but this process reads them through its own cache of
+# application information, which is refreshed by a signal rather than by the write.
+wait(lambda:(Gio.AppInfo.get_default_for_type('x-scheme-handler/https',False).get_id()=='uflinux-test-B.desktop'),'The browser selection did not cover the https handler')
+wait(lambda:(Gio.AppInfo.get_default_for_type('application/x-uflinux-unrelated',False).get_id()=='uflinux-test-A.desktop'),'An unrelated association was not preserved')
 print('GTK display drag/numeric synchronization, apply/revert and default-app association preservation passed')
 
 # The Performance page is the eleventh page. Its switch is deliberately not
