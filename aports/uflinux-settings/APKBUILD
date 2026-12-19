@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=77
+pkgrel=79
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -11,7 +11,7 @@ depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita"
 makedepends="glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
-checkdepends="icu-data-full xkeyboard-config"
+checkdepends="icu-data-full xkeyboard-config pax-utils"
 install="$pkgname-system.post-upgrade"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
 	$pkgname-system-openrc:system_openrc uflinux-desktop:desktop uflinux-screencapture:screencapture"
@@ -44,8 +44,8 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean -p uflinux-supervisor -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean --release -p uflinux-supervisor -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
 	cc $CFLAGS -fPIC -shared -Wl,-soname,libuflinux-format.so.1 $LDFLAGS \
@@ -62,6 +62,13 @@ build() {
 		cargo auditable build --workspace --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --release --frozen
 }
 check() {
+	local helper deps
+	for helper in uflinux-supervisor uflinux-settingsd; do
+		deps=$(scanelf -nB "${CARGO_TARGET_DIR:-target}/release/$helper") || return 1
+		case "$deps" in
+			""|*libgtk*|*libadwaita*) echo "Unexpected dependencies for $helper $deps" >&2; return 1 ;;
+		esac
+	done
 	cargo test --workspace --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --frozen
 }
 package() {
@@ -69,13 +76,15 @@ package() {
 	depends="$depends uflinux-defaults"
 	install -Dm755 libuflinux-format.so.1 "$pkgdir/usr/lib/libuflinux-format.so.1"
 	local target="${CARGO_TARGET_DIR:-target}/release"
+	install -Dm755 "$target/uflinux-supervisor" "$pkgdir/usr/bin/uflinux-supervisor"
 	install -Dm755 "$target/uflinux-desktop" "$pkgdir/usr/bin/uflinux-desktop"
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
 	install -Dm755 "$target/uflinux-settingsctl" "$pkgdir/usr/bin/uflinux-settingsctl"
 	install -Dm755 "$target/devices" "$pkgdir/usr/libexec/uflinux-bluetooth/devices"
 	install -Dm644 data/bluetooth/devices.json "$pkgdir/usr/share/uflinux/bluetooth/devices.json"
-	ln -s ../bin/uflinux-desktop "$pkgdir/usr/libexec/uflinux-settingsd"
+	install -Dm755 "$target/uflinux-settingsd" "$pkgdir/usr/bin/uflinux-settingsd"
+	ln -s ../bin/uflinux-settingsd "$pkgdir/usr/libexec/uflinux-settingsd"
 	install -Dm644 desktop/data/org.freedesktop.impl.portal.desktop.uflinux.service \
 		"$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service"
 	install -Dm644 desktop/data/org.freedesktop.Notifications.service \
@@ -123,7 +132,7 @@ desktop() {
 	replaces="uflinux-settings-daemon xdg-desktop-portal-gtk4"
 	provides="xdg-desktop-portal-gtk4=1.6.6-r3"
 	amove usr/lib/libuflinux-format.so.1
-	amove usr/bin/uflinux-desktop usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
+	amove usr/bin/uflinux-desktop usr/bin/uflinux-supervisor usr/bin/uflinux-settingsd usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
 	amove usr/libexec/uflinux-bluetooth
 	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
 	amove usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service

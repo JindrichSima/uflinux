@@ -13,12 +13,7 @@ pkgname=uflinux-nvidia
 # failed install rather than a broken system.
 _driverver=620.85.02
 pkgver=$_driverver
-pkgrel=5
-# The two Mesa vendors built below link Alpine's own Gallium library by soname, so
-# this is the version the build chroot has to carry, not a free choice: when Alpine
-# rolls mesa the old soname disappears from the feed and the link fails. The source
-# hash below and the dependency on mesa~$_mesaver move with it.
-_mesaver=26.3.2
+pkgrel=7
 pkgdesc="NVIDIA open kernel module userspace driver"
 url="https://www.nvidia.com/Download/index.aspx"
 arch="x86_64"
@@ -45,7 +40,7 @@ depends="
 # script uses whatever zstd is in PATH and only falls back to the glibc binary it
 # embeds when there is none, which cannot run under musl, so zstd has to be
 # present while the tree is unpacked.
-makedepends="zstd meson samurai mesa mesa-dev libx11-dev libxext-dev libxfixes-dev libxrandr-dev libxxf86vm-dev libxshmfence-dev libxdamage-dev libdrm-dev libxml2-dev wayland-dev wayland-protocols xorgproto zlib-dev zstd-dev py3-mako py3-yaml py3-packaging py3-cparser python3 bison flex expat-dev eudev-dev gcompat patchelf"
+makedepends="gcompat libx11-dev libxext-dev meson patchelf python3 samurai zstd"
 # The vendor ships pre-linked, already stripped binaries: stripping them again
 # would only disturb the notes the loader reads, and a -dbg split of third-party
 # blobs has nothing to debug. Neither -dbg nor -doc is in the published package
@@ -62,8 +57,7 @@ source="https://us.download.nvidia.com/XFree86/Linux-x86_64/${_driverver}/$_runn
 	70-nvidia.rules
 	50-nvidia-sleep.conf
 	libnvcompat.c libnvcompat.map COPYING.chimera build-gl
-	libglvnd-1.7.0.tar.gz::https://codeload.github.com/NVIDIA/libglvnd/tar.gz/refs/tags/v1.7.0
-	https://archive.mesa3d.org/mesa-$_mesaver.tar.xz"
+	libglvnd-1.7.0.tar.gz::https://codeload.github.com/NVIDIA/libglvnd/tar.gz/refs/tags/v1.7.0"
 builddir="$srcdir/NVIDIA-Linux-x86_64-${_driverver}"
 
 # The installer is a shell archive rather than a tarball, so abuild only links it
@@ -94,11 +88,9 @@ build() {
 #
 #   * The vendor's bundled libglvnd (libGL.so.1.7.0, libEGL.so*, libGLESv*.so*,
 #     libGLdispatch.so.0, libGLX.so.0, libOpenGL.so.0) and its OpenCL loader
-#     (libOpenCL.so.1.0.0), plus libglvnd_install_checker/. Alpine has no libglvnd
-#     package: mesa-gl, mesa-egl and mesa-gles own those library names, so
-#     shipping the vendor copies would be a file conflict, and no shipped file has
-#     a load-time dependency on them. The *_nvidia libraries are GLVND *vendors*:
-#     libglvnd loads them, they do not link against it.
+#     (libOpenCL.so.1.0.0), plus libglvnd_install_checker/. The musl build of
+#     GLVND lives in the NVIDIA session directory, since Alpine Mesa owns the
+#     system GL, EGL and GLES filenames.
 #   * The 32-bit compatibility tree (32/), the kernel module sources (kernel/,
 #     kernel-open/), the HTML docs, supported-gpus/, pkg-history.txt and the
 #     release notes.
@@ -165,12 +157,7 @@ package() {
 		case "$f" in *.sh) continue ;; esac
 		adapt_elf "$f"
 	done
-	local dispatch="$pkgdir/usr/lib/uflinux-nvidia"
-	install -d "$dispatch"
-	cp -a glvnd-root/usr/lib/*.so* "$dispatch/"
-	install -m755 mesa-build/src/egl/libEGL_mesa.so.0.0.0 "$dispatch/libEGL_mesa.so.0"
-	install -m755 mesa-build/src/glx/libGLX_mesa.so.0.0.0 "$dispatch/libGLX_mesa.so.0"
-	install -Dm644 mesa-build/src/egl/50_mesa.json "$pkgdir/usr/share/glvnd/egl_vendor.d/50_mesa.json"
+	package_dispatch
 	install -m755 libnvcompat.so.0 "$pkgdir/usr/lib/"
 	install -Dm644 "$srcdir/COPYING.chimera" "$pkgdir/usr/share/licenses/$pkgname/COPYING.chimera"
 
@@ -277,7 +264,6 @@ package() {
 libs() {
 	pkgdesc="NVIDIA driver userspace libraries"
 	depends="
-		mesa~$_mesaver
 		musl>=99.1.2.6-r8
 		gcompat
 		libdrm
@@ -359,7 +345,6 @@ ee4c0eadc2d6ad188ba4276006a661c6443174d286897b60dc1556040061a04f9d1dfb43382b3398
 3b3acbf719ccde671af16997270a90cc94d660e87948e5e33082a6be04be36bb954804c1b07e5d1ac81eda9c7145dbfb2c33705facf9c208dc768476f1d0db24  libnvcompat.c
 a9b4a3772ee14d2bbcee5d13cfbbc7ab75172c19dbc5c14ca03d8472f234eacdd972cf30a3f811bdcc2b6b52494dff50d05225e17f6a5dc629b0e17a3c216bd8  libnvcompat.map
 cc92a19c37cadf9b1349053a2ca2b4cba1a4b89d4a5be521d6d764c58acd9b60fb4bf6935473c7f7431ed0d5c6bd5dde99150f5c68b9a4ad9dd3625481aec89c  COPYING.chimera
-c0758346351a79bb0c1469309886d9121835ab9844804e04bbc3a1945e352c99b3a553e786615638c9258c5e62596691aa0207b62d9ce88e430f7dba50da467f  build-gl
+9ff81e84259ee69fc53b4e3f65de1ef247211f5a49f94e0c6934c734bdec9b330330d4bccce440c44e2e13442726073c80ffa3f2062b99b3380207478482cd11  build-gl
 793dc1fbbcd6161a9f82aa1640eb633de17c8c9fcbdbe4b1e68907a07024e45ae952dda32fc3c4ca9c445e4751aa67246414bc48c9fac9a8570146b21e86159c  libglvnd-1.7.0.tar.gz
-5310730e3f3e4b8c258667dc0d38cb363da9ba29898ab20f47616e229817ca023ba6b2e660abf4392f72911e3211320d36ead699d09a615b3316060cbfd3b31a  mesa-26.3.2.tar.xz
 "

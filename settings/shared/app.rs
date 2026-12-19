@@ -33,6 +33,8 @@ pub struct App {
     searched: Rc<std::cell::LazyCell<Vec<search_index::Entry>>>,
     pub agent: RefCell<Option<auth::Agent>>,
     pub authorization_active: Cell<bool>,
+    eviction_pending: Cell<bool>,
+    quick_operations: Cell<usize>,
     pub submenu_open: Cell<bool>,
     pub submenu_epoch: Cell<u64>,
     #[cfg(uflinux_adwaita)]
@@ -191,6 +193,8 @@ pub fn run() {
             state: RefCell::new(Snapshot::default()),
             agent: RefCell::new(None),
             authorization_active: Cell::new(false),
+            eviction_pending: Cell::new(false),
+            quick_operations: Cell::new(0),
             submenu_open: Cell::new(false),
             submenu_epoch: Cell::new(0),
             #[cfg(uflinux_adwaita)]
@@ -354,6 +358,8 @@ impl App {
             state: RefCell::new(Snapshot::default()),
             agent: RefCell::new(None),
             authorization_active: Cell::new(false),
+            eviction_pending: Cell::new(false),
+            quick_operations: Cell::new(0),
             submenu_open: Cell::new(false),
             submenu_epoch: Cell::new(0),
             #[cfg(uflinux_adwaita)]
@@ -415,6 +421,7 @@ impl App {
         if let Some(window) = window {
             if self.desktop_mode {
                 window.set_visible(false);
+                self.park_quick();
                 if *self.quick_panel.borrow() == "network" {
                     let request = self
                         .state
@@ -806,6 +813,7 @@ impl App {
         let desktop_mode = self.desktop_mode;
         let local = self.local_action.borrow().clone();
         if desktop_mode {
+            self.quick_operations.set(self.quick_operations.get() + 1);
             self.request_agent();
         }
         glib::MainContext::default().spawn_local(async move {
@@ -847,6 +855,9 @@ impl App {
             }
             if let Some(app) = weak.upgrade() {
                 app.write_finished();
+                if desktop_mode {
+                    app.quick_operations.set(app.quick_operations.get() - 1);
+                }
                 let success = result.is_ok();
                 match result {
                     Err(error) => app.error(&error),

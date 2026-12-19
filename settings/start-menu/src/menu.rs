@@ -12,7 +12,7 @@ use std::{
     cell::{Cell, RefCell},
     path::{Path, PathBuf},
     rc::{Rc, Weak},
-    time::{Duration, Instant},
+    time::Instant,
 };
 
 const BAR_HEIGHT: i32 = crate::popup::PANEL_HEIGHT;
@@ -62,20 +62,39 @@ pub struct Menu {
     heading: gtk::Label,
     browse: gtk::Button,
     error: gtk::Label,
-    catalog: RefCell<Catalog>,
+    catalog: RefCell<Rc<Catalog>>,
     all: Cell<bool>,
     loaded: Cell<bool>,
     closed: Cell<bool>,
-    epoch: Cell<u64>,
     presentation: Cell<u64>,
     busy: Cell<bool>,
     confirm: RefCell<Option<gtk::Box>>,
     confirmation_host: gtk::Box,
     monitor: RefCell<Option<(gtk::gdk::Monitor, glib::SignalHandlerId)>>,
-    app_monitor: gio::AppInfoMonitor,
-    changed: RefCell<Option<glib::SignalHandlerId>>,
-    reload_timer: RefCell<Option<glib::SourceId>>,
 }
+// The list factory also binds offscreen rows for layout. Resolve icons
+// only while mapped, including when a mapped row is recycled.
+fn row_icon(image: &gtk::Image, entry: &Row) {
+    match entry {
+        Row::App(app) => {
+            if let Ok(icon) = gio::Icon::for_string(&app.icon) {
+                image.set_from_gicon(&icon);
+            } else {
+                image.set_icon_name(Some("application-x-executable"));
+            }
+        }
+        Row::File(hit) => {
+            if hit.kind == "dir" {
+                image.set_icon_name(Some("folder"));
+            } else if let Some(mime) = &hit.mime {
+                image.set_from_gicon(&gio::content_type_get_icon(mime));
+            } else {
+                image.set_icon_name(Some("text-x-generic"));
+            }
+        }
+    }
+}
+
 fn icon_button(name: &str, icon: &str) -> gtk::Button {
     let button = gtk::Button::builder()
         .icon_name(icon)
@@ -155,6 +174,16 @@ impl Menu {
             row.add_css_class("start-app-row");
             let image = gtk::Image::new();
             image.set_pixel_size(28);
+            image.set_size_request(28, 28);
+            let weak = item.downgrade();
+            image.connect_map(move |image| {
+                if let Some(item) = weak.upgrade()
+                    && let Some(data) = item.item().and_downcast::<glib::BoxedAnyObject>()
+                {
+                    row_icon(image, &data.borrow::<Row>());
+                }
+            });
+            image.connect_unmap(|image| image.clear());
             row.append(&image);
             let label = gtk::Label::new(None);
             label.set_xalign(0.0);
@@ -189,23 +218,12 @@ impl Menu {
             let image = row.first_child().and_downcast::<gtk::Image>().unwrap();
             let labels = row.last_child().and_downcast::<gtk::Box>().unwrap();
             let label = labels.first_child().and_downcast::<gtk::Label>().unwrap();
+            if image.is_mapped() {
+                row_icon(&image, &entry);
+            }
             let (name, description) = match &*entry {
-                Row::App(app) => {
-                    if let Ok(icon) = gio::Icon::for_string(&app.icon) {
-                        image.set_from_gicon(&icon);
-                    } else {
-                        image.set_icon_name(Some("application-x-executable"));
-                    }
-                    (app.name.as_str(), app.description.clone())
-                }
+                Row::App(app) => (app.name.as_str(), app.description.clone()),
                 Row::File(hit) => {
-                    if hit.kind == "dir" {
-                        image.set_icon_name(Some("folder"));
-                    } else if let Some(mime) = &hit.mime {
-                        image.set_from_gicon(&gio::content_type_get_icon(mime));
-                    } else {
-                        image.set_icon_name(Some("text-x-generic"));
-                    }
                     let parent = Path::new(&hit.path)
                         .parent()
                         .map(|path| {
@@ -340,19 +358,15 @@ impl Menu {
             heading,
             browse,
             error,
-            catalog: RefCell::new(Catalog::default()),
+            catalog: RefCell::default(),
             all: Cell::new(false),
             loaded: Cell::new(false),
             closed: Cell::new(false),
-            epoch: Cell::new(0),
             presentation: Cell::new(0),
             busy: Cell::new(false),
             confirm: RefCell::new(None),
             confirmation_host,
             monitor: RefCell::new(None),
-            app_monitor: gio::AppInfoMonitor::get(),
-            changed: RefCell::new(None),
-            reload_timer: RefCell::new(None),
         });
         menu.places(&places);
         owner.replace(Rc::downgrade(&menu));
@@ -398,7 +412,7 @@ impl Menu {
             }
         }
         menu.wire();
-        menu.reload();
+
         menu
     }
     pub fn is_search(&self) -> bool {
@@ -863,9 +877,6 @@ impl Menu {
                 .as_ref()
                 .is_some_and(|(monitor, _)| monitor.connector().as_deref() == Some(output))
     }
-    pub fn ready(&self) -> bool {
-        self.loaded.get()
-    }
     pub fn set_output(self: &Rc<Self>, output: &str) {
         if *self.output.borrow() != output {
             self.hide();
@@ -1021,28 +1032,6 @@ impl Menu {
         if let Some(app) = self.app.upgrade() {
             app.report_status();
         }
-    }
-    // Build and allocate the default screen without mapping a Wayland surface.
-    // GTK/compositor buffers are created on presentation, not by flashing a window.
-    fn prepare(&self) {
-        if self.window.is_visible() || self.window.is_realized() || self.closed.get() {
-            return;
-        }
-        let display = gtk::prelude::WidgetExt::display(&self.window);
-        let monitor = display
-            .monitors()
-            .item(0)
-            .and_downcast::<gtk::gdk::Monitor>();
-        let (width, height) = monitor
-            .map(|m| {
-                let geometry = m.geometry();
-                (geometry.width(), geometry.height())
-            })
-            .unwrap_or((1280, 720));
-        self.layout(width, height);
-        self.root.measure(gtk::Orientation::Horizontal, height);
-        self.root.measure(gtk::Orientation::Vertical, width);
-        self.root.allocate(width, height, -1, None);
     }
     pub fn shutdown(&self) {
         self.cleanup();
@@ -1269,23 +1258,6 @@ impl Menu {
             }
             glib::Propagation::Stop
         });
-        let weak = Rc::downgrade(self);
-        let id = self.app_monitor.connect_changed(move |_| {
-            if let Some(menu) = weak.upgrade() {
-                if let Some(timer) = menu.reload_timer.borrow_mut().take() {
-                    timer.remove();
-                }
-                let weak = Rc::downgrade(&menu);
-                let timer = glib::timeout_add_local_once(Duration::from_millis(100), move || {
-                    if let Some(menu) = weak.upgrade() {
-                        menu.reload_timer.borrow_mut().take();
-                        menu.reload();
-                    }
-                });
-                menu.reload_timer.replace(Some(timer));
-            }
-        });
-        self.changed.replace(Some(id));
     }
     fn place_entry(&self, entry: &gtk::SearchEntry, overlay: bool, offset: i32) {
         let moved = entry.parent().as_ref() == Some(self.root.upcast_ref()) && !overlay
@@ -1401,50 +1373,24 @@ impl Menu {
         if self.closed.replace(true) {
             return;
         }
-        self.epoch.set(self.epoch.get() + 1);
         self.unmount_search();
-        if let Some(id) = self.changed.borrow_mut().take() {
-            self.app_monitor.disconnect(id);
-        }
-        if let Some(id) = self.reload_timer.borrow_mut().take() {
-            id.remove();
-        }
         if let Some((monitor, id)) = self.monitor.borrow_mut().take() {
             monitor.disconnect(id);
         }
         self.dismiss_confirmation();
         self.store.remove_all();
-        self.catalog.replace(Catalog::default());
+        self.catalog.take();
     }
-    fn reload(self: &Rc<Self>) {
-        if self.closed.get() {
-            return;
-        }
-        let epoch = self.epoch.get() + 1;
-        self.epoch.set(epoch);
-        let weak = Rc::downgrade(self);
-        glib::MainContext::default().spawn_local(async move {
-            let result = gio::spawn_blocking(catalog::load).await;
-            if let Some(menu) = weak.upgrade() {
-                if !menu.closed.get() && menu.epoch.get() == epoch {
-                    match result {
-                        Ok(data) => {
-                            if let Some(app) = menu.app.upgrade() {
-                                app.catalog_changed(&data);
-                            }
-                            menu.catalog.replace(data);
-                            menu.loaded.set(true);
-                            menu.rebuild();
-                            menu.prepare();
-                            if let Some(app) = menu.app.upgrade() {
-                                app.report_status();
-                            }
-                        }
-                        Err(_) => menu.failure(&tr("Applications could not be loaded")),
-                    }
-                }
-            }
-        });
+    pub fn set_catalog(&self, data: Rc<Catalog>) {
+        self.catalog.replace(data);
+        self.loaded.set(true);
+        self.rebuild();
+    }
+    pub fn can_release(&self) -> bool {
+        !self.window.is_visible()
+            && !self.busy.get()
+            && !self.dragging.get()
+            && self.confirm.borrow().is_none()
     }
     fn rebuild(&self) {
         let search = self.search();
@@ -1601,7 +1547,9 @@ impl Menu {
                     gio_unix::DesktopAppInfo::new(&entry.id).filter(|app| app.should_show())
                 else {
                     self.failure(&tr("This application is no longer available"));
-                    self.reload();
+                    if let Some(app) = self.app.upgrade() {
+                        app.reload_catalog();
+                    }
                     return;
                 };
                 if entry.id == catalog::TERMINAL

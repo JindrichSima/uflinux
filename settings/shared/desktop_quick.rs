@@ -1,11 +1,85 @@
 // Included in app.rs so the reusable quick controls can share its state model.
 struct DesktopQuick {
+    bindings: Vec<Binding>,
+    hidden: Option<Instant>,
     window: gtk::ApplicationWindow,
     card: gtk::Box,
     scroll: gtk::ScrolledWindow,
 }
 
 impl App {
+    pub fn has_desktop_quick(&self, panel: &str) -> bool {
+        self.desktop_quicks.borrow().contains_key(panel)
+    }
+
+    fn park_quick(self: &Rc<Self>) {
+        let since = Instant::now();
+        let name = self.quick_panel.borrow().clone();
+        if let Some(panel) = self.desktop_quicks.borrow_mut().get_mut(&name) {
+            panel.hidden = Some(since);
+            panel.bindings = self.quick_bindings.take();
+        }
+        let weak = Rc::downgrade(self);
+        glib::idle_add_local_once(move || {
+            let Some(app) = weak.upgrade() else { return };
+            app.evict_quicks();
+            app.schedule_eviction();
+        });
+    }
+
+    fn schedule_eviction(self: &Rc<Self>) {
+        if self.eviction_pending.get() {
+            return;
+        }
+        let Some(age) = self
+            .desktop_quicks
+            .borrow()
+            .values()
+            .filter_map(|q| q.hidden)
+            .min()
+            .map(|t| t.elapsed().as_secs())
+        else {
+            return;
+        };
+        self.eviction_pending.set(true);
+        let weak = Rc::downgrade(self);
+        let delay = if age >= 60 { 10 } else { 60 - age as u32 };
+        glib::timeout_add_seconds_local_once(delay, move || {
+            let Some(app) = weak.upgrade() else { return };
+            app.eviction_pending.set(false);
+            app.evict_quicks();
+            app.schedule_eviction();
+        });
+    }
+
+    fn evict_quicks(&self) {
+        if self.authorization_active.get()
+            || self.submenu_open.get()
+            || self.quick_operations.get() != 0
+            || self.state.borrow().network.authentication.is_some()
+        {
+            return;
+        }
+        let mut panels = self.desktop_quicks.borrow_mut();
+        let newest = panels.values().filter_map(|q| q.hidden).max();
+        let expired: Vec<_> = panels
+            .iter()
+            .filter(|(_, q)| {
+                q.hidden
+                    .is_some_and(|t| Some(t) != newest || t.elapsed().as_secs() >= 60)
+            })
+            .map(|(k, _)| k.clone())
+            .collect();
+        let old: Vec<_> = expired.iter().filter_map(|k| panels.remove(k)).collect();
+        drop(panels);
+        if expired.iter().any(|k| k == "network") {
+            self.quick_auth.take();
+        }
+        for q in old {
+            q.window.destroy();
+        }
+    }
+
     /// Re-discover external brightness controls only when outputs change.
     pub fn desktop_outputs_changed(self: &Rc<Self>) {
         if !self.desktop_mode {
@@ -75,7 +149,9 @@ impl App {
         let (banner, strip) = widgets::error_banner();
         content.append(&strip);
         self.banner.borrow_mut().push(banner);
+        let start = self.quick_bindings.borrow().len();
         pages::quick(self, &content, panel);
+        let bindings = self.quick_bindings.borrow_mut().split_off(start);
         let scroll = pages::quick_scroll(&content);
         scroll.set_max_content_height(536);
         let card = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -164,6 +240,8 @@ impl App {
         self.desktop_quicks.borrow_mut().insert(
             panel.to_string(),
             DesktopQuick {
+                hidden: None,
+                bindings,
                 window: window.clone(),
                 card,
                 scroll,
@@ -183,6 +261,10 @@ impl App {
         let Some(window) = self.prepare_desktop_quick(panel) else {
             return;
         };
+        if let Some(q) = self.desktop_quicks.borrow_mut().get_mut(panel) {
+            q.hidden = None;
+            self.quick_bindings.replace(std::mem::take(&mut q.bindings));
+        }
         self.quick_output.replace(output.clone());
         self.quick_panel.replace(panel.to_string());
         if let Some(monitor) = crate::popup::select_monitor(&window, &output) {
@@ -191,9 +273,10 @@ impl App {
                 quick
                     .card
                     .set_size_request((geometry.width() - 16).max(200).min(400), -1);
-                quick
-                    .scroll
-                    .set_max_content_height(pages::panel_height(geometry.height(), panel == "power"));
+                quick.scroll.set_max_content_height(pages::panel_height(
+                    geometry.height(),
+                    panel == "power",
+                ));
             }
             let weak = Rc::downgrade(self);
             let id = monitor.connect_invalidate(move |_| {
@@ -204,8 +287,8 @@ impl App {
             self.desktop_monitor.replace(Some((monitor, id)));
         }
         self.quick.replace(Some(window.clone()));
-        if let Some(quick)=self.desktop_quicks.borrow().get(panel){
-            crate::popup::animate_card(&quick.card,self.state.borrow().appearance.desktop.popups);
+        if let Some(quick) = self.desktop_quicks.borrow().get(panel) {
+            crate::popup::animate_card(&quick.card, self.state.borrow().appearance.desktop.popups);
         }
         window.present();
         // Apply the newest snapshot before the first frame after a hidden interval.

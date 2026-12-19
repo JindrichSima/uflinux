@@ -1,15 +1,11 @@
-#!/usr/bin/python3
+#!/usr/bin/python3 -S
 """Create and maintain UFlinux single-PV thin pools. Sizes are in MiB."""
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
-import time
-import uuid
 
-STATE = Path('/run/uflinux-pool')
 os.environ['LC_ALL'] = 'C'
 
 
@@ -36,6 +32,8 @@ def sizes(total):
 
 
 def check(disk=None):
+    import shutil
+
     if disk:
         sizes(int(call('blockdev', '--getsize64', disk)) // 1048576)
     for tool in ('lvm', 'thin_check', 'mkfs.xfs', 'dmsetup', 'lvcreate', 'vgcreate', 'pvcreate'):
@@ -48,6 +46,8 @@ def check(disk=None):
 
 
 def create(pv, root_id=None):
+    import uuid
+
     vg = 'uf' + uuid.uuid4().hex[:16]
     opts = ['--devices', pv]
     call('pvcreate', *opts, pv)
@@ -141,36 +141,6 @@ def grow(vg, pool, names, emergency=False):
         call('xfs_growfs', mount)
 
 
-def monitor(vg, pool, names):
-    last = -1
-    tick = 0
-    while True:
-        try:
-            row = pool_info(pool)
-            used = float(row['data_percent'])
-            pressure = max(used, float(row['metadata_percent']))
-            total = number(row, 'lv_size')
-            tmp = STATE.with_suffix('.tmp')
-            tmp.write_text(f'{total} {max(0, int(total * (1-used/100)) - 1)}\n')
-            tmp.replace(STATE)
-            level = max(x for x in (0, 80, 90, 95) if pressure >= x)
-            if level and level != last:
-                msg = f'UFlinux storage warning: pool data {used}%, metadata {row["metadata_percent"]}%'
-                call('logger', '-p', 'daemon.crit' if level >= 90 else 'daemon.warning', msg)
-                if shutil.which('wall'):
-                    subprocess.run(['wall', msg], check=False)
-            last = level
-            if pressure >= 95:
-                grow(vg, pool, names, True)
-            if tick % 8640 == 0:
-                for mount in ('/', '/home'):
-                    subprocess.run(['fstrim', mount], check=False)
-        except Exception as exc:
-            print(exc, file=sys.stderr, flush=True)
-        tick += 1
-        time.sleep(10)
-
-
 if __name__ == '__main__':
     op, *args = sys.argv[1:]
     if op == 'check':
@@ -184,8 +154,12 @@ if __name__ == '__main__':
         pool = vg + '/' + name
         if op == 'grow':
             grow(vg, pool, names)
+        elif op == 'pool':
+            print(pool)
         elif op == 'monitor':
-            monitor(vg, pool, names)
+            os.execl('/usr/libexec/uflinux-storage-monitor', 'uflinux-storage-monitor', pool)
+        elif op == 'emergency':
+            grow(vg, pool, names, True)
         elif op == 'space':
             row = pool_info(pool)
             size = number(row, 'lv_size')

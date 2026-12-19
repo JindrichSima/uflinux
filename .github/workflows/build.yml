@@ -306,7 +306,7 @@ jobs:
         run: |
           packages=()
           case '${{ matrix.arch }}' in
-            x86_64) packages=(qemu-system-x86 ovmf) ;;
+            x86_64) packages=(qemu-system-x86 ovmf xorriso) ;;
             aarch64) packages=(qemu-system-arm qemu-efi-aarch64) ;;
             ppc64le) packages=(qemu-system-ppc) ;;
             riscv64) packages=(qemu-system-riscv opensbi qemu-efi-riscv64) ;;
@@ -327,6 +327,9 @@ jobs:
             network=()
             if [ "$mode" = bios ]; then network+=(--network-tests); fi
             python3 scripts/vm-test.py --arch "$arch" --mode "$mode" --iso "$iso" "${network[@]}"
+            if [ "$mode" = bios ] && [ "${{ github.event_name }}" = workflow_dispatch ]; then
+              python3 scripts/live-memory.py "$iso"
+            fi
           else
             python3 scripts/arch-boot-smoke.py --arch "$arch" --iso "$iso"
           fi
@@ -478,6 +481,13 @@ jobs:
         run: python3 scripts/release.py prepare --version "$VERSION"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          name: iso-checksums
+          path: out/SHA256SUMS
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
           name: repository-input
           path: out/staged
           if-no-files-found: error
@@ -485,8 +495,48 @@ jobs:
           compression-level: 0
           retention-days: 2
 
-  deliver:
+  upload-isos:
     needs: [checks, prepare-repo]
+    if: needs.checks.outputs.release == 'true' && needs.prepare-repo.result == 'success'
+    runs-on: ubuntu-24.04
+    environment: release-storage
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.checks.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: image-*
+          merge-multiple: true
+          path: out
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: iso-checksums
+          path: out
+      - name: Install isolated S3 client
+        run: |
+          python3 -m venv "$RUNNER_TEMP/storage"
+          "$RUNNER_TEMP/storage/bin/pip" install --retries 3 --disable-pip-version-check boto3==1.44.4 || echo "::warning::R2 unavailable, using normal delivery"
+      - name: Publish verified ISOs to the draft
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          REPO_SFTP_HOST: ${{ vars.REPO_SFTP_HOST }}
+          REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
+          REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
+          REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
+          DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+        run: |
+          "$RUNNER_TEMP/storage/bin/python" scripts/release.py prepare --version "$VERSION"
+
+  deliver:
+    needs: [checks, prepare-repo, upload-isos]
     uses: ./.github/workflows/publish-apk.yml
     with:
       publisher_sha: ${{ github.sha }}

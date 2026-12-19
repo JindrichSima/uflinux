@@ -11,6 +11,8 @@ storage=/usr/libexec/uflinux-storage
 devices=/sys/dev/block
 conf_file="/etc/conf.d/uflinux-zram"
 meminfo="/proc/meminfo"
+cmdline=/proc/cmdline
+thp_enabled=/sys/kernel/mm/transparent_hugepage/enabled
 cpuinfo="/proc/cpuinfo"
 mounts="/proc/mounts"
 zram_control="/sys/class/zram-control/hot_add"
@@ -186,8 +188,23 @@ start_zswap() {
 		> "$zswap_module/accept_threshold_percent" 2>/dev/null
 }
 
+# Apply before the graphical session. Respect explicit boot policy and
+# kernels where huge pages are already disabled or unavailable.
+configure_thp() {
+	[ -w "$thp_enabled" ] && [ -r "$cmdline" ] || return 0
+	case " $(cat "$cmdline") " in
+	*" transparent_hugepage="*|*" thp_anon="*) return 0 ;;
+	esac
+	case "$(cat "$thp_enabled")" in
+	*"[always]"*"madvise"*)
+		printf '%s\n' madvise > "$thp_enabled" || ewarn "Cannot set transparent huge pages to madvise"
+		;;
+	esac
+}
+
 start() {
 	load_conf
+	configure_thp
 	local total device ZRAM_SLOT=""
 	umask 077
 	mkdir -p "$runtime" || return 1

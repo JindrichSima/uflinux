@@ -1,6 +1,7 @@
 #!/bin/sh
 # Runs inside the target Alpine userspace, including under qemu-user.
 set -eu
+unset UFLINUX_WALLPAPER_RENDERER
 if [ "${UFLINUX_TEST_BUS:-}" != 1 ]; then
 	exec dbus-run-session -- env UFLINUX_TEST_BUS=1 sh -x "$0"
 fi
@@ -9,6 +10,8 @@ XDG_RUNTIME_DIR=$(mktemp -d)
 chmod 700 "$XDG_RUNTIME_DIR"
 export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences" XDG_DATA_HOME="$XDG_RUNTIME_DIR/data" XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"
 export GSK_RENDERER=cairo
+# Exercise the default on software rendering, even in the low-memory profile.
+export UFLINUX_PREVIEW_LOW_MEMORY=1
 # The private session has no input method daemon for the keyboard compose test.
 export GTK_IM_MODULE=gtk-im-context-simple
 export UFLINUX_PILA_DEFAULTS=/etc/xdg/pila/uflinux.toml
@@ -83,7 +86,7 @@ pids="$pids $compositor"
 # shell's. Without this a desktop that has to activate itself, because the
 # resident one is gone or not registered yet, opens with no display and the
 # client ends up running a whole second shell in the foreground.
-dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_SESSION_TYPE UFLINUX_COMPOSITOR_PID PILA_SOCKET GSK_RENDERER XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_SESSION_TYPE UFLINUX_COMPOSITOR_PID PILA_SOCKET GSK_RENDERER UFLINUX_PREVIEW_LOW_MEMORY XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
 wayland-info > "$results/wayland.txt"
 grep -q zwlr_foreign_toplevel_manager_v1 "$results/wayland.txt"
 # Start PipeWire before anything can D-Bus-activate the portals.
@@ -264,7 +267,7 @@ kill -0 "$terminal"
 background_ready=0
 for _attempt in $(seq 1 60); do
 	alive "$panel" 'Resident desktop' "$results/desktop.log"
-	if uflinux-desktop --status | python3 -c 'import json,sys; b=json.load(sys.stdin).get("background") or {}; entry=next((e for e in b.get("outputs",[]) if e["output"]=="HEADLESS-1"),{}); sys.exit(0 if entry.get("file")=="/usr/share/backgrounds/uflinux/Dark_Ivy.jpg" and entry.get("fit")=="fill" and not b.get("failed") else 1)'; then
+	if uflinux-desktop --status | python3 -c 'import json,sys; b=json.load(sys.stdin).get("background") or {}; entry=next((e for e in b.get("outputs",[]) if e["output"]=="HEADLESS-1"),{}); sys.exit(0 if entry.get("file")=="/usr/share/backgrounds/uflinux/Dark_Ivy.jpg" and entry.get("fit")=="fill" and entry.get("renderer")=="pila" and not b.get("failed") else 1)'; then
 		background_ready=1
 		break
 	fi

@@ -276,7 +276,7 @@ for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux
              "uflinux-native-gles.patch", "uflinux-redraw.patch", "uflinux-motion.patch",
              "uflinux-uploads.patch", "uflinux-window-events.patch", "uflinux-workspaces.patch",
              "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
-             "uflinux-vulkan.patch", "vulkan-probe.c"):
+             "uflinux-vulkan.patch", "uflinux-blur-budget.patch", "uflinux-wallpaper.patch", "vulkan-probe.c"):
     check(pila_sources.count(name) == 1, f"List {name} once in Pila's source array")
     digest = hashlib.sha512((ROOT / "aports/pila" / name).read_bytes()).hexdigest()
     check(f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}")

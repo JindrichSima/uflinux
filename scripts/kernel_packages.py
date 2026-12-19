@@ -149,7 +149,7 @@ def kernel_index(source, arch):
     return f"{source}/{arch}/Packages.adb"
 
 
-def stage_kernels(builder, arch, directory, targets=None):
+def stage_kernels(builder, arch, directory, targets=None, *, signing_key=None):
     from builder import SIGNING_PRIVATE, download_pinned
 
     index = kernels()
@@ -180,6 +180,6 @@ def stage_kernels(builder, arch, directory, targets=None):
             shutil.copyfile(source, directory / name)
             packages.append(f"{relative}/{name}")
     builder.chroot("apk", "verify", *packages)
-    builder.chroot("apk", "mkndx", "--compression", "zstd:9", "--sign-key", SIGNING_PRIVATE,
+    builder.chroot("apk", "mkndx", "--compression", "zstd:9", "--sign-key", signing_key or SIGNING_PRIVATE,
                    "--output", relative + "/Packages.adb", *packages)
     builder.chroot("apk", "verify", relative + "/Packages.adb")

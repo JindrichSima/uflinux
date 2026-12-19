@@ -73,7 +73,7 @@ def processes(name, argument=None):
             pass
 
 def desktop_pid():
-    # The supervisor and the shell share an executable. Only the shell owns
+    # The fallback supervisor shares the shell executable. Only the shell owns
     # Settings, paints popups and must survive the entire exercise.
     return next(processes("uflinux-desktop", b"--daemon"), None)
 

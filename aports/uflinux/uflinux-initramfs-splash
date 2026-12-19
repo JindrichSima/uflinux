@@ -13,10 +13,12 @@ case "$1" in
 			modprobe squashfs || :
 			modprobe overlay || :
 			mkdir -p /run/desktop /run/changes
-			mount -t squashfs -o ro,loop "$image" /run/desktop
+			mount -t squashfs -o ro,loop "$image" /run/desktop || continue
+			trap 'umount /run/changes 2>/dev/null || :; umount /run/desktop 2>/dev/null || :' EXIT
 			mount -t tmpfs -o "$3" tmpfs /run/changes
 			mkdir /run/changes/upper /run/changes/work
 			mount -t overlay -o lowerdir=/run/desktop,upperdir=/run/changes/upper,workdir=/run/changes/work overlay "$2"
+			trap - EXIT
 			exit 0
 		done
 		exit 1

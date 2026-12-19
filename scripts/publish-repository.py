@@ -148,6 +148,10 @@ def main():
                 if not current["packages"][arch]:
                     raise ValueError("Empty release architecture: " + arch)
                 if arch == "x86_64":
+                    nvidia = check.get("nvidia", {})
+                    if (nvidia.get("kernel_release") != kernels()["tag"] or
+                            nvidia.get("nvidia_egl") is not True or nvidia.get("software_egl") is not True):
+                        raise ValueError("Missing NVIDIA package compatibility check for the release kernel")
                     proof = json.loads((out / "metadata" / arch / "reproducibility.json").read_text())
                     payloads = {p.name: unsigned_digest(p) for p in (out / "repository" / arch).glob("*.apk")}
                     if not proof.get("matched") or proof.get("baseline") != payloads or proof.get("rebuilt") != payloads:

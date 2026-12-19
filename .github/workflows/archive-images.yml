@@ -23,3 +23,26 @@ jobs:
           REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
           REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
           DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
+
+  retire-r2:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: release-storage
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install isolated S3 client
+        run: |
+          python3 -m venv "$RUNNER_TEMP/storage"
+          "$RUNNER_TEMP/storage/bin/pip" install --disable-pip-version-check boto3==1.44.4
+      - name: Verify GitHub recovery links and retire superseded ISOs
+        run: |
+          "$RUNNER_TEMP/storage/bin/python" scripts/retire-r2.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}

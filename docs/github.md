@@ -84,7 +84,17 @@ Rebuild inputs are retained for seven days on tags and on manual runs with
 `retain_rebuild_inputs` enabled. Other runs discard temporary profiling inputs
 after the reproducibility checks.
 
-GitHub hosts accepted images and all checksums. Files at least 2 GiB and files
+GitHub hosts all checksums. The x86_64 live ISO uses
+`https://download2.uflinux.org/vVERSION/uflinux-VERSION-x86_64.iso` first.
+The `release-storage` environment supplies `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`
+and `R2_SECRET_ACCESS_KEY` for the `uflinux-iso` bucket. Uploads check the
+public file digest and range requests before publishing the link. GitHub keeps
+a whole backup or numbered parts. Daily cleanup requires a new live website
+catalog, verified GitHub assets and updated release notes before deleting old
+R2 objects. Old direct R2 URLs expire.
+
+Other images and R2 failures follow the regular route. GitHub hosts accepted
+files. Files at least 2 GiB and files
 GitHub permanently rejects use `https://download.uflinux.org/vVERSION/`.
 Temporary errors retry first. Authentication and naming errors fail the job.
 The publisher checks HTTPS range reads before adding the whole-image links

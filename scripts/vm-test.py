@@ -43,7 +43,7 @@ def command(args, state, installed=False, usb=False):
     emulator = "qemu-system-x86_64"
     if not shutil.which(emulator):
         raise RuntimeError("Missing " + emulator)
-    memory = str(memory_mib(installed))
+    memory = str(getattr(args, "live_mib", memory_mib(installed)) if not installed else memory_mib(True))
     machine = ARCHES["x86_64"]["machine"]
     if args.mode == "uefi":
         # With OVMF and Q35 the emulated HPET can intercept IRQ 8 on live
@@ -508,22 +508,21 @@ fi
 """
 
 
-def wait_handoff(child):
+def wait_handoff(child, live=False):
     guest(child, """
         for i in $(seq 1 60); do
             test ! -f /run/uflinux-splash/completed || break
             sleep 1
         done
-    """ + SPLASH_HANDOFF + """
-        for image in /media/*/desktop.squashfs; do
-            [ -f "$image" ] || continue
-            root_type=$(awk '$2 == "/" {print $3}' /proc/mounts)
-            [ "$root_type" = overlay ] || {
-                echo "Expected overlay root for $image, found $root_type"
-                exit 1
-            }
-        done
-    """)
+    """ + SPLASH_HANDOFF)
+    if live:
+        guest(child, """
+            grep -q ' / overlay ' /proc/mounts &&
+            grep -q ' /run/desktop squashfs ro,' /proc/mounts &&
+            grep -q ' /run/changes tmpfs ' /proc/mounts &&
+            touch /etc/.overlay-test && test -f /run/changes/upper/etc/.overlay-test &&
+            rm /etc/.overlay-test && df -ki / && df -k /
+        """)
 
 
 def splash_smoke(child, state, out):
@@ -626,7 +625,7 @@ def main():
             with trace(state, out, "live", require_animation=True):
                 login(child, "live", "live")
                 boot_seconds = time.monotonic() - began
-                wait_handoff(child)
+                wait_handoff(child, live=True)
             live_report = try_live_desktop(child, state, out, began)
             log.flush()
             check_boot_errors(Path(log.name).read_text())

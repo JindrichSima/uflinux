@@ -42,7 +42,7 @@ def sftp_request(directory, request, image):
 def connection():
     if os.environ.get('GITHUB_ACTIONS') == 'true':
         sp.run(['bash', 'repository/ipv6.sh'], check=True,
-               env={k: v for k, v in os.environ.items() if k not in ('GH_TOKEN', 'DEPLOY_KEY')})
+               env={k: v for k, v in os.environ.items() if k not in ('GH_TOKEN', 'DEPLOY_KEY') and not k.startswith('R2_')})
     with tempfile.TemporaryDirectory() as work:
         directory = Path(work)
         for file, key in [('key', 'DEPLOY_KEY'), ('hosts', 'REPO_SFTP_KNOWN_HOSTS')]:

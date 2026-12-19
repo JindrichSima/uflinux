@@ -48,6 +48,7 @@ struct App {
     refreshing: RefCell<std::collections::HashSet<String>>,
     restored: Cell<bool>,
     brightness_pending: Cell<bool>,
+    ddc_requested: Cell<bool>,
     ddc_pending: Cell<bool>,
     ddc_busy: Cell<bool>,
     ddc_dirty: Cell<bool>,
@@ -139,6 +140,7 @@ impl Session {
             refreshing: RefCell::default(),
             restored: Cell::new(false),
             brightness_pending: Cell::new(false),
+            ddc_requested: Cell::new(false),
             ddc_pending: Cell::new(false),
             ddc_busy: Cell::new(false),
             ddc_dirty: Cell::new(false),
@@ -186,8 +188,10 @@ impl Session {
                     return;
                 }
                 let Some((request,)) = parameters.get::<(String,)>() else {
-                    invocation
-                        .return_dbus_error("org.uflinux.Settings.Error.Invalid", "Invalid request");
+                    invocation.return_dbus_error(
+                        "org.uflinux.Settings.Error.Invalid",
+                        crate::mark("Invalid request"),
+                    );
                     return;
                 };
                 if request.len() > MAX_REQUEST {
@@ -200,7 +204,7 @@ impl Session {
                 let Ok(action) = serde_json::from_str::<Action>(&request) else {
                     invocation.return_dbus_error(
                         "org.uflinux.Settings.Error.Invalid",
-                        "Unknown typed operation",
+                        crate::mark("Unknown typed operation"),
                     );
                     return;
                 };
@@ -308,24 +312,18 @@ impl Session {
                 }
             });
         }
-        // The About page, the backlight list and the clock are not needed to answer
-        // the first request; reading them inline would hold the bus name and the
-        // first Get for as long as udev, /proc, timedatectl and ConnMan take.
+        // Built-in brightness and the clock feed the panel. Defer About
+        // and DDC probes until a client requests those details.
         {
             let app = app.clone();
             glib::MainContext::default().spawn_local(async move {
-                // The boot entries are read through the system helper, which may
-                // mount the boot partition, so this joins the same fan-out rather
-                // than delaying the bus name.
-                let (about, brightness, datetime) = join3(
-                    gio::spawn_blocking(information),
+                let (brightness, datetime) = futures_util::future::join(
                     gio::spawn_blocking(backlights),
                     clock::status_async(&app.system),
                 )
                 .await;
                 {
                     let mut view = app.view.borrow_mut();
-                    view.about = about.unwrap_or_else(|_| information());
                     let mut built_in = brightness.unwrap_or_else(|_| backlights());
                     built_in.extend(
                         view.displays
@@ -340,7 +338,6 @@ impl Session {
                 app.publish();
             });
         }
-        app.queue_ddc();
         let (send, receive) = async_channel::bounded(16);
         match display::Client::start(send) {
             Ok(client) => {
@@ -559,12 +556,19 @@ impl App {
         if self.details_started.replace(true) {
             return;
         }
-        for page in ["screen-capture", "remote-desktop", "printing", "nvidia"] {
+        for page in [
+            "about",
+            "screen-capture",
+            "remote-desktop",
+            "printing",
+            "nvidia",
+        ] {
             let app = self.clone();
             glib::MainContext::default().spawn_local(async move {
                 app.refresh_detail(page).await;
             });
         }
+        self.queue_ddc();
         self.refresh_boot();
     }
 
@@ -573,6 +577,11 @@ impl App {
             return;
         }
         match page {
+            "about" => {
+                if let Ok(about) = gio::spawn_blocking(information).await {
+                    self.view.borrow_mut().about = about;
+                }
+            }
             "screen-capture" => {
                 let caps = capture::probe().await;
                 self.view.borrow_mut().capture_capabilities = caps;
@@ -673,7 +682,7 @@ impl App {
             let status = &mut view.rdp.moonlight;
             status.starting = false;
             if status.enabled && !status.listening && status.error.is_none() {
-                status.error = Some("Wolf did not become ready in time".into());
+                status.error = Some(crate::mark("Wolf did not become ready in time").into());
             }
             drop(view);
             self.publish();
@@ -698,7 +707,7 @@ impl App {
     }
 
     fn queue_brightness(self: &Rc<Self>, ddc: bool) {
-        if ddc {
+        if ddc && self.ddc_requested.get() {
             self.queue_ddc();
         }
         if self.brightness_pending.replace(true) {
@@ -727,6 +736,7 @@ impl App {
         });
     }
     fn queue_ddc(self: &Rc<Self>) {
+        self.ddc_requested.set(true);
         if self.ddc_busy.get() {
             self.ddc_dirty.set(true);
             return;
@@ -1049,7 +1059,7 @@ impl App {
             Action::RefreshPage { page } => {
                 if matches!(
                     page.as_str(),
-                    "screen-capture" | "remote-desktop" | "printing" | "nvidia"
+                    "about" | "screen-capture" | "remote-desktop" | "printing" | "nvidia"
                 ) {
                     self.refresh_detail(page).await;
                     return Ok(serde_json::Value::Null);
@@ -1063,18 +1073,16 @@ impl App {
                         self.last_clock_read.set(Some(Instant::now()));
                         self.clock_pending.set(false);
                     }
-                    "about" => {
-                        if let Ok(about) = gio::spawn_blocking(information).await {
-                            self.view.borrow_mut().about = about;
-                        }
-                    }
                     "network" => {
                         let client = self.network.borrow().clone();
                         if let Some(client) = client {
                             let _ = client.reload().await;
                         }
                     }
-                    "displays" => self.queue_brightness(true),
+                    "displays" => {
+                        self.ddc_requested.set(true);
+                        self.queue_brightness(true);
+                    }
                     "performance" => self.refresh_boot(),
                     "power" => self.refresh_power(),
                     _ => {}
@@ -1084,6 +1092,7 @@ impl App {
             }
             Action::Refresh {} => {
                 self.details_started.set(true);
+                self.ddc_requested.set(true);
                 self.view.borrow_mut().error = None;
                 // About reads /proc and several sysfs trees; keep it off the main context.
                 let about = match gio::spawn_blocking(information).await {
@@ -1434,13 +1443,14 @@ impl App {
             }
             Action::System { operation } => {
                 if matches!(operation, SystemAction::DdcDiscover {}) {
+                    self.ddc_requested.set(true);
                     self.queue_brightness(true);
                     return Ok(serde_json::json!([]));
                 }
                 let value = match self.system(operation).await {
                     Ok(value) => value,
                     Err(_) if matches!(operation, SystemAction::DdcDiscover {}) => {
-                        self.view.borrow_mut().displays.brightness_status="External-display brightness is unavailable. An active local session and DDC/CI support are required.".into();
+                        self.view.borrow_mut().displays.brightness_status=crate::mark("External-display brightness is unavailable. An active local session and DDC/CI support are required.").into();
                         self.publish();
                         return Ok(serde_json::json!([]));
                     }
@@ -1611,9 +1621,10 @@ impl App {
         .await?;
         if owner.get::<(bool,)>() != Some((true,)) {
             self.revert().await?;
-            return Err(
-                "The requesting application closed; the display change was reverted".into(),
-            );
+            return Err(crate::mark(
+                "The requesting application closed; the display change was reverted",
+            )
+            .into());
         }
         let weak = Rc::downgrade(self);
         glib::timeout_add_local_once(Duration::from_secs(15), move || {
