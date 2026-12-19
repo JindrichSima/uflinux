@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "Ales tanekra"
+
+msgid "Shut down"
+msgstr "Għalaq"
+
+msgid "Installer request too large"
+msgstr "Demanda tal-installatur twila wisq"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Yenħadha UFlinux installazzjoni diġà qed tmur"
+
 msgid "Unsupported drive"
 msgstr "Driv sans sipò"
 
@@ -30,18 +42,6 @@ msgstr "Ma setax jiġi vverifikat jekk id-drive huwiex disponibbli"
 msgid "Invalid installer request"
 msgstr "Demanda tal-installatur mhux valida"
 
-msgid "The boot partition must be FAT32"
-msgstr "Il-partizzjoni tal-boot irid tkun FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC jeħtieġ partizzjoni tal-boot PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Ma jistax jiġu spezzjonati l-partizzjonijiet BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Id-drive m'għandux tqassim tal-boot BIOS kompatibbli"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Id-diska nbidlet minn meta sar ir-reviżjoni; erġa' irrevedi l-ħażna"
 
@@ -53,9 +53,6 @@ msgstr "Il-partizzjoni fil-mira nbidlet"
 
 msgid "Unsupported filesystem"
 msgstr "Sistèm fichiers ki pa sipòte"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Yenħadha UFlinux installazzjoni diġà qed tmur"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Backend tal-installatur bezwen UFlinux sesyon live"
@@ -97,9 +94,6 @@ msgstr "Qed ntemmu l-installazzjoni"
 msgid "Installation complete"
 msgstr "Enstalasyon fini"
 
-msgid "Installer request too large"
-msgstr "Demanda tal-installatur twila wisq"
-
 msgid "Invalid backend operation"
 msgstr "Operasyon backend ki pa valab"
 
@@ -135,17 +129,11 @@ msgstr "Arkitèkti oswa mòd firmware ki pa sipòte"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Chwazi yon kondwi ki gen espas pou yon root 8 GiB ak patisyon boot yo"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Chwazi patisyon root ak patisyon boot separe ki konpatib sou disk ki chwazi "
-"a"
+msgid "Unsupported storage mode"
+msgstr "Askar n uḥraz ur yettwasefrak ara"
 
 msgid "Select an available drive"
 msgstr "Chwazi draiv disponibl"
-
-msgid "Select a prepared root partition"
-msgstr "Chwazi partiçioun root preparée"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Agħżel reġjun u tqassim tal-klaviatura validi"
@@ -165,14 +153,16 @@ msgstr "Disk"
 msgid "Installation method"
 msgstr "Metòd instalasyon"
 
-msgid "Root filesystem"
-msgstr "Sistèm fichiers rasin"
+msgid "Erase disk and install UFlinux"
+msgstr "Msaḥ ዲስክ እና ጫን UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Anagraw d ukaram agejdan sseqdacen yiwen n umkan yellan deg sin n yiḥricen "
+"XFS s uḥraz arusrid."
 
 msgid "Boot layout"
 msgstr "Layout boot"
-
-msgid "Root and boot"
-msgstr "Root ak boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Partiçioun sistèm EFI (1 GiB)"
@@ -209,11 +199,18 @@ msgid "None"
 msgstr "Ula d yiwen"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux ad isider ameẓlu NVIDIA. Ales asenker ticki ad ifak usebded i wakken "
+"ad t-tesseqdceḍ. Iɣes amezwer ad yeqqim deg wumuɣ n usenker."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux va télécharger le pilote NVIDIA et démarrer son noyau par défaut. Le"
-" noyau d'usine reste disponible dans le menu de démarrage."
+"UFlinux va télécharger le pilote NVIDIA et démarrer son noyau par défaut. Le "
+"noyau d'usine reste disponible dans le menu de démarrage."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Offline. Sis-tal NVIDIA driver aqebli f'Settings."
@@ -221,11 +218,54 @@ msgstr "Offline. Sis-tal NVIDIA driver aqebli f'Settings."
 msgid "NVIDIA graphics detected"
 msgstr "Graphismes NVIDIA détectés"
 
+msgid "Invalid user name"
+msgstr "Isem tal-utent mhux validu"
+
+msgid "Invalid hostname"
+msgstr "Isem asenneftaɣ d arameɣtu"
+
+msgid "Invalid display name"
+msgstr "Isem tal-wiri mhux valid"
+
+msgid "Invalid password"
+msgstr "Hashtag mhux valid"
+
 msgid "Could not inspect disks."
 msgstr "Impossiblе d'inspecter les disques."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "L'installation a échoué. La cible peut être incomplète."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Iɣewwaṛen n uẓeṭṭa d yisefka n usesteb yettwaḥerzen ad ttwaneɣlen ɣer "
+"uselkim-a."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Ur izmir ara ad yesmutti iɣewwaṛen n uẓeṭṭa yettwaḥerzen. Swel tuqqna-inek "
+"deg Iɣewwaṛen."
+
+msgid "OEM installation"
+msgstr "Installazzjoni OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Installe UFlinux maintenant. Le propriétaire va configurer son compte, sa "
+"langue et ses applications lors du premier démarrage."
+
+msgid "Shut Down"
+msgstr "Għalaq"
+
+msgid "Network unavailable"
+msgstr "In-netwerk mhux disponibbli"
+
+msgid "Connection failed. Try again."
+msgstr "Il-konnessjoni falliet. Ipprova mill-ġdid."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -319,6 +359,9 @@ msgstr "Tqabbil sets software"
 msgid "Configuring the system"
 msgstr "Konfigurazzjoni tas-sistema"
 
+msgid "Display language"
+msgstr "Langaj afichaj"
+
 msgid "Open Live Shell"
 msgstr "Fekk Live Shell"
 
@@ -330,12 +373,6 @@ msgstr "Segwi l-lingwa tal-wiri"
 
 msgid "Find a city or time zone"
 msgstr "Ibda bil-belt jew iż-żona tal-ħin"
-
-msgid "Root partition"
-msgstr "Partition racine"
-
-msgid "Boot partition"
-msgstr "Partition de démarrage"
 
 msgid "Looking for disks…"
 msgstr "Recherche des disques…"
@@ -394,17 +431,11 @@ msgstr "› Ikkunsidra l-bidliet fid-diska · ←→ Skrollja"
 msgid "  Review disk changes"
 msgstr "  Ikkunsidra l-bidliet fid-diska"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Il-fajls tal-boot u s-sektors tal-bootloader jistgħu jiġu sostitwiti."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Id-data kollha fid-diska magħżula se tiġi mħassra."
 
 msgid "No matching time zones"
 msgstr "M'hemmx zoni orari li jaqblu"
-
-msgid "Display language"
-msgstr "Langaj afichaj"
 
 msgid "Use the live system from the command line."
 msgstr "Uża s-sistema live mill-linja tal-kmand."
@@ -451,11 +482,17 @@ msgstr "Traduzzjoni disponibbli"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Ċaqlaq · Daħħal Chwazi · Esc Iltif"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Msaḥ ዲስክ እና ጫን UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "L-arranġament tal-klawiaturi mhuwiex disponibbli"
 
-msgid "Use prepared partitions"
-msgstr "Isticmaal partiሽኖች የተዘጋጁት"
+msgid "Connect to a network"
+msgstr "Nekk nettwerk"
+
+msgid "Network"
+msgstr "Aẓeṭṭa"
+
+msgid "Continue offline"
+msgstr "Kemmel war tuqqna"
 
 msgid "Try UFlinux"
 msgstr "Ipprova UFlinux"
@@ -468,6 +505,12 @@ msgstr "Detayi installasyon"
 
 msgid "Steps"
 msgstr "Etap"
+
+msgid "Return to installer"
+msgstr "Irji lura le installer"
+
+msgid "Power"
+msgstr "Tanezmert"
 
 msgid "Regional preview"
 msgstr "Previsualizazzjoni reġjonali"
@@ -501,94 +544,20 @@ msgstr "Fittex skont l-isem jew il-kodiċi"
 msgid "Clear search"
 msgstr "Ħassar it-tiftix"
 
-msgid "Keyboard layout unavailable"
-msgstr "L-arranġament tal-klawiaturi mhuwiex disponibbli"
-
 msgid "Partially translated · English fallback"
 msgstr "Mitradott parzjalment · Alternattiva bl-Ingliż"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux se juża l-Ingliż fejn it-traduzzjonijiet mhumiex disponibbli"
 
-msgid "Install UFlinux on this computer"
-msgstr "Čaf UFlinux fuq kompjuter hawn"
-
-msgid "Invalid user name"
-msgstr "Isem tal-utent mhux validu"
-
-msgid "Invalid hostname"
-msgstr "Isem asenneftaɣ d arameɣtu"
-
-msgid "Invalid display name"
-msgstr "Isem tal-wiri mhux valid"
-
-msgid "Invalid password"
-msgstr "Hashtag mhux valid"
-
-msgid "OEM installation"
-msgstr "Installazzjoni OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Installe UFlinux maintenant. Le propriétaire va configurer son compte, sa "
-"langue et ses applications lors du premier démarrage."
-
-msgid "Shut Down"
-msgstr "Għalaq"
-
-msgid "Network unavailable"
-msgstr "In-netwerk mhux disponibbli"
-
-msgid "Connection failed. Try again."
-msgstr "Il-konnessjoni falliet. Ipprova mill-ġdid."
-
-msgid "Connect to a network"
-msgstr "Nekk nettwerk"
-
-msgid "Network"
-msgstr "Aẓeṭṭa"
-
-msgid "Continue offline"
-msgstr "Kemmel war tuqqna"
-
-msgid "Type here to test your keyboard"
-msgstr "Daħħal hawn biex tittestja l-klawiatura tiegħek"
-
-msgid "Return to installer"
-msgstr "Irji lura le installer"
-
-msgid "Power"
-msgstr "Tanezmert"
-
-msgid "Restart"
-msgstr "Ales tanekra"
-
-msgid "Connect"
-msgstr "Qqen"
-
-msgid "Ethernet"
-msgstr "Ethernet ⟦1⟧"
-
-msgid "Connected"
-msgstr "Iqqen"
-
-msgid "Disconnected"
-msgstr "Mqayyad"
+msgid "Connections"
+msgstr "Konnessjonijiet"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Skennja għan-netwerks"
-
-msgid "Power Off"
-msgstr "Għalaq"
-
-msgid "Shut down"
-msgstr "Għalaq"
-
-msgid "Connections"
-msgstr "Konnessjonijiet"
+msgid "Ethernet"
+msgstr "Ethernet ⟦1⟧"
 
 msgid "VPN"
 msgstr "VPN"
@@ -599,8 +568,8 @@ msgstr "Inetwark m'hemmex"
 msgid "No network adapters found"
 msgstr "M'hemmx adaptateurs inetwark"
 
-msgid "Refresh"
-msgstr "Smiren"
+msgid "Scan"
+msgstr "Skennja"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Ixterwel l'interrupteur hardware pou iktif Wi-Fi."
@@ -620,11 +589,11 @@ msgstr "Enterprise Wi-Fi…"
 msgid "Available networks"
 msgstr "Inetwark disponibl"
 
-msgid "Scan"
-msgstr "Skennja"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan ikonfigure l-konneksjonijiet wired awtomatikman."
+
+msgid "Connect"
+msgstr "Qqen"
 
 msgid "Disconnect"
 msgstr "Senser tuqqna"
@@ -644,20 +613,55 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Konnessjoni VPN"
 
+msgid "Connected"
+msgstr "Iqqen"
+
 msgid "Connecting…"
 msgstr "Nekkonektek…"
 
 msgid "Connection failed"
 msgstr "Tuqna ur teddi yara"
 
+msgid "Disconnected"
+msgstr "Mqayyad"
+
 msgid "Remove"
 msgstr "Kkes"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} ad yettwakkes seg sswayes. Afaylu i d-tewidteḍ ad yeqqim amkan-is, "
+"ihi tzemreḍ ad t-d-ternuḍ."
+
+msgid "Remove this VPN connection?"
+msgstr "Kkes tuqqna-agi VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Iɣewwaren ulac-nsen azal [Interface]"
 
 msgid "Open"
 msgstr "Ldi"
 
 msgid "Import WireGuard configuration"
 msgstr "Importa konfigurazzjoni WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Ur nezmir ara ad nɣre iɣewwaren"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Iɣewwaren yesran aḍris UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Afaylu n iɣewwaren meqqar aṭṭas"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; aṛuḥuɣ i tawla n client WireGuard s [Interface] d [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Konfirma l-konnessjoni VPN"
@@ -667,6 +671,36 @@ msgid ""
 msgstr ""
 "Reviżja t-tunnel qabel ma tissejvja. ConnMan jaħżinha u jikkonnettja skont "
 "il-ħtieġa."
+
+msgid "Name"
+msgstr "Isem"
+
+msgid "Endpoint host"
+msgstr "Ammag n temmadt"
+
+msgid "Private key"
+msgstr "Tasara tusligt"
+
+msgid "Server public key"
+msgstr "Miftuḥ public n uqeddac"
+
+msgid "Tunnel address"
+msgstr "Tansa n uhandak"
+
+msgid "Allowed IPs"
+msgstr "IP yettusirgen"
+
+msgid "Preshared key (optional)"
+msgstr "Tasara yettwabḍan uqbel (araɣdan)"
+
+msgid "Local port (optional)"
+msgstr "Tawwurt tadigant (araɣdan)"
+
+msgid "Endpoint port (optional)"
+msgstr "Tawwurt n taggara (araɣdan)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Tasinin n umḍiq n tuqqna (araɣdan)"
 
 msgid "Save VPN connection"
 msgstr "Isssejvja l-konnessjoni VPN"
@@ -686,6 +720,12 @@ msgstr "L-ebda Wi-Fi xarabank ma nstab"
 msgid "No wired connections"
 msgstr "L-ebda konnessjonijiet bil-wajer"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} anetwark-nniḍen ur yelli deg sswayes"
+msgstr[1] "{count} yinetwark-nniḍen ur llin deg sswayes"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi awtentikazzjoni"
 
@@ -699,12 +739,31 @@ msgstr "Phrase tal-pass"
 msgid "Join hidden Wi-Fi"
 msgstr "Gab Wi-Fi moxxen"
 
+msgid "Network name (SSID)"
+msgstr "Isem n uẓeṭṭa (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Hallef il-password voide għal netwerk miftuħ. Isem eżatt tan-netwerk huwa "
 "meħtieġ."
+
+msgid "Connection"
+msgstr "Tuqqna"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 n tura: {v4}\n"
+"IPv6 n tura: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ulac"
 
 msgid "Connect automatically"
 msgstr "Konnettja awtomatikament"
@@ -715,8 +774,32 @@ msgstr "Indirizzi, DNS u proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Tinegni n IPv4"
+
+msgid "Netmask"
+msgstr "Takerkast n uẓeṭṭa"
+
+msgid "IPv4 gateway"
+msgstr "Tawwurt n IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Tinegni n IPv6"
+
+msgid "Prefix length"
+msgstr "Tizi n uzwiraf"
+
+msgid "IPv6 gateway"
+msgstr "Tawwurt n IPv6"
+
+msgid "DNS servers"
+msgstr "Iɛebwa n DNS"
+
+msgid "Search domains"
+msgstr "Tiɣulwin n unadi"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -728,6 +811,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Apṛuksi"
 
+msgid "PAC URL"
+msgstr "URL n PAC"
+
+msgid "Proxy servers"
+msgstr "Iɛebwa n proxy"
+
+msgid "Proxy exceptions"
+msgstr "Isyafagen n proxy"
+
 msgid "Apply connection settings"
 msgstr "Applika s-settings tal-konnessjoni"
 
@@ -736,6 +828,38 @@ msgstr "Rotot addizzjonali…"
 
 msgid "Forget this connection"
 msgstr "Nsah dan il-konnessjoni"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} ad yettwattu akked wawal n uɛeddi i d-yeḍman i t. Ad t-id-talseḍ i "
+"tikkelt-nniḍen i usekcem."
+
+msgid "Automatic (DHCP)"
+msgstr "Awurman (DHCP)"
+
+msgid "Manual"
+msgstr "S ufus"
+
+msgid "Disabled"
+msgstr "Yensa"
+
+msgid "Automatic"
+msgstr "Awurman"
+
+msgid "Automatic (PAC)"
+msgstr "Awurman (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / tikni"
 
 msgid "Additional routes"
 msgstr "Rotot addizzjonali"
@@ -747,11 +871,35 @@ msgstr ""
 "Irut ntessewren għal din il-konnessjoni u jinżammu lura meta tikkonnettja. "
 "Biss ir-rotot maħluqa minn UFlinux Settings jitneħħew."
 
+msgid "Reading the routes on this connection…"
+msgstr "Taɣuri n yirutin n konnessjoni-ya…"
+
 msgid "Add route"
 msgstr "Żid rotta"
 
 msgid "Save additional routes"
 msgstr "Tessewwi rotot addizzjonali"
+
+msgid "Every route needs a destination address."
+msgstr "I yal abrid ilaq tansa n yiswi."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Ameskan n webrid d amḍan ummid, am 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Ur nezmir ara ad nɛebber irutin i d-yeḍman yakan i konnessjoni-ya."
+
+msgid "Read the saved routes again"
+msgstr "Ɛawed taɣuri n yirutin i d-yeḍman"
+
+msgid "Destination (CIDR)"
+msgstr "Amnaḍ (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Tawwurt (isefrek)"
+
+msgid "Metric"
+msgstr "Ametri"
 
 msgid "Remove route"
 msgstr "Neħħi rotta"
@@ -777,6 +925,9 @@ msgstr "Chwazi fayl…"
 msgid "Import certificate or private key"
 msgstr "Importa sertifikat jew miftuħ privat"
 
+msgid "Cannot read certificate"
+msgstr "Ur nezmir ad neqra asertifikat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi għall-intrapriżi"
 
@@ -787,42 +938,555 @@ msgstr ""
 "Verifikazzjoni tas-server hija meħtieġa. Ikseb is-sertifikat CA u d-dominju "
 "tas-server mingħand l-amministratur tan-netwerk tiegħek."
 
+msgid "Network name"
+msgstr "Isem n uẓeṭṭa"
+
 msgid "Authentication"
 msgstr "Asesteb"
+
+msgid "Identity"
+msgstr "Tamsertayt"
+
+msgid "Anonymous identity (optional)"
+msgstr "Tamsertayt tudrisant (isefrek)"
+
+msgid "Server domain"
+msgstr "Taɣult n uɛebwa"
+
+msgid "CA certificate"
+msgstr "Asertifikat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Asertifikat n client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Tasara n client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Awal n uffiɣ n tsarut (isefrek)"
 
 msgid "Save enterprise profile"
 msgstr "Ħalli profil tal-enterprise"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Wara li tħalli, skennja u konnettja bl-użu tal-lista tal-konnessjonijiet. "
 "ConnMan se jġib ruħu mal-konnessjoni; iwd jaqra l-profil protett."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Iɣewwaṛen n uẓeṭṭa d yisefka n usesteb yettwaḥerzen ad ttwaneɣlen ɣer "
-"uselkim-a."
+msgid "Cannot encode system operation"
+msgstr "Ur nezmir ara ad neɣreḍ aseɣwer"
+
+msgid "Invalid system response"
+msgstr "Annay n wakud aragdan"
+
+msgid "Settings service is already running"
+msgstr "Taddadut n yigmaḍen teddu yakan"
+
+msgid "The connection is no longer available"
+msgstr "Tuqqna ur tezgi ara d tilellit"
+
+msgid "Invalid ConnMan properties"
+msgstr "Tuqqna mačči d ahwyan"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Uccuḍen n tuqqnawin VPN mačči d ahwyan"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Uccuḍen n tuqqnawin VPN mačči d ahwyan"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Rmu Wi-Fi uqbel anadi"
+
+msgid "Connection disappeared"
+msgstr "Tuqna ur teddi yara"
+
+msgid "Not a networking operation"
+msgstr "Mačči d amahil n uẓeṭṭa"
+
+msgid "Invalid authentication response"
+msgstr "Tarast n usesteb mačči d ahwyan"
+
+msgid "Authentication request expired"
+msgstr "Jeħtieġ awtentikazzjoni"
+
+msgid "Invalid desktop preferences"
+msgstr "Iɣewwaren n tfelwit mačči d ihwayen"
+
+msgid "Missing parent directory"
+msgstr "Akatar amaggar ulac-it"
+
+msgid "Unsupported wallpaper image"
+msgstr "Tugna n uɛebbiɛel ur ttwahegl ara"
+
+msgid "No connected display has a usable mode"
+msgstr "Ula d yiwen n wekkid yeqqnen ur yesɛi ara askar yettwasxdamen"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Iɣbel gar yiswafen ilaq ad yili ger 0 ar 128 n yikilaten"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Fren aḥraz n tezmert, ameskan neɣ tarira"
+
+msgid "Choose mitigations off or auto"
+msgstr "Fren off neɣ auto i mitigations"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Fren seknud neɣ ffer menu n usebdadu"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Fren menu neɣ hidden i boot_menu"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf ulac"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Ur izmir ara ad yesmutti iɣewwaṛen n uẓeṭṭa yettwaḥerzen. Swel tuqqna-inek "
-"deg Iɣewwaṛen."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Xarab umuffar ulac-it. Senkey isem-is, asignal d waddad n urradyu, seld ɛawed anadi."
 
-msgid "Unsupported storage mode"
-msgstr "Askar n uḥraz ur yettwasefrak ara"
+msgid "VPN is unavailable"
+msgstr "Ulac imeslawen"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"Anagraw d ukaram agejdan sseqdacen yiwen n umkan yellan deg sin n yiḥricen "
-"XFS s uḥraz arusrid."
+msgid "Incomplete split"
+msgstr "Abḍi ur ikemmla ara"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Tettwaḥsab yiwet n tselfast ma ulac 10% si teɣzi akked tiddi"
+
+msgid "Invalid split ratio"
+msgstr "Afzi n beṭṭu mačči d ahwyan"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Agzum ur yezmir ara ad yesɛu ugar n 12 n tsfiftin"
+
+msgid "Unexpected extra tiles"
+msgstr "Tsfiftin-nniḍen yettwarnan ur d-tettwalin ara"
+
+msgid "Invalid activation sensitivity"
+msgstr "Tifattist n usemdu mačči d ahwyan"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Ar 24 n yigzumen i ttwaheglen"
+
+msgid "Keep at least one layout visible"
+msgstr "Eǧǧ yiwet n ugzum yettwalin"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Seqdec isem n ugzum n 1–48 n yisekkilen"
+
+msgid "Choose a different layout name"
+msgstr "Fren isem n ugzum wud"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Smenkey aselken n zik i useɣbel"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Bḍu agzum ɣef sin n tsfiftin neɣ ugar"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Fren asmiles ger 0 ar 100"
+
+msgid "Invalid connection"
+msgstr "Tuqqna mačči d ahwyan"
+
+msgid "Invalid Bluetooth device"
+msgstr "Benk n Bluetooth mačči d ahwyan"
+
+msgid "Invalid VPN connection"
+msgstr "Tuqqna VPN mačči d ahwyan"
+
+msgid "Unsupported address property"
+msgstr "Tixila n udris ur yettwahegl ara"
+
+msgid "Unsupported address method"
+msgstr "Abrid n udris ur yettwahegl ara"
+
+msgid "Address family does not match"
+msgstr "Awacul n udris ur yermud ara"
+
+msgid "A manual address is required"
+msgstr "Ilza adras n ufus"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Fren azday n uzwel IPv6 ger 0 ar 128"
+
+msgid "A netmask is required"
+msgstr "Ilza udras"
+
+msgid "Invalid netmask"
+msgstr "Anisfel d arameɣtu"
+
+msgid "Netmask must be contiguous"
+msgstr "Agdil n netmask ilaq ad yili d amḍiq"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Iselkaden DNS ilaq ad dsnin adrasen IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Tagult n unadi mačči d ahwyan; seqdec ismawen ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Abrid n usejhed mačči d ahwyan"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Iɣewwaren n usejhed ilaq aseqdec URL HTTP neɣ HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Aɣawas n usejhed mačči d ahwyan; yinasen id-yusan ur ttwaheglen ara"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Sxdem amnaḍ s tira n CIDR"
+
+msgid "Invalid route destination"
+msgstr "Azday n ubrid mačči d ahwyan"
+
+msgid "Invalid route prefix"
+msgstr "Azday n ubrid mačči d ahwyan"
+
+msgid "Invalid route gateway"
+msgstr "Azday n ubrid mačči d ahwyan"
+
+msgid "Route and gateway address families differ"
+msgstr "Imaculen n yadrasen n ubrid akked uɛebbiɛel msaslalen"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Uccuḍen n yiskaren ibeddel; wessey ɛawed ɛreḍ"
+
+msgid "At least one display must remain enabled"
+msgstr "Ilaq ad teqqimew-d yiwet n wekran yurmed"
+
+msgid "Duplicate display"
+msgstr "Asekren yettwaɛawed"
+
+msgid "Unknown display"
+msgstr "Aport n uṭiṭ d arusmaf"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Ammag n wekran mačči d ahwyan, ameskan neɣ adig"
+
+msgid "Choose an advertised display mode"
+msgstr "Fren askar n wekran yettwasmektin"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Aɛeggen VRR ur yelli ara ɣef usebdad-a"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID ilaq ad yesɛu 1–32 n yibiten"
+
+msgid "Unsupported enterprise method"
+msgstr "Abrid n useqqim ur yettwahegl ara"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Ilza aselken CA akked tagult n usesteb"
+
+msgid "Invalid enterprise credential field"
+msgstr "Aḥric n yinasen n useqqim mačči d ahwyan"
+
+msgid "An identity is required"
+msgstr "Ilza uselken n uzwel"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS yesra aselken n uɛezzi akked tseḥlit tabawmant"
+
+msgid "A password is required"
+msgstr "Ilza wawal n uffir"
+
+msgid "Certificate/key is too large"
+msgstr "Aselken/tasiḥlit meqqar aṭas"
+
+msgid "The VPN connection is no longer available"
+msgstr "Tuqqna VPN ur tezgi ara d tilellit"
+
+msgid "Invalid VPN connection list"
+msgstr "Uccuḍen n tuqqnawin VPN mačči d ahwyan"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Fren isem n tuqqna VPN ur yecudden 64 n yisekkilen"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Ammag n VPN mačči d isem n asebter neɣ adras ahwyan"
+
+msgid "Not a VPN action"
+msgstr "Mačči d ighawas VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Iɣewwaren n usebdadu n uɛebbiɛel"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Ulac yizmagen n usebdadu ɣef uḥric n usebdadu"
+
+msgid "This boot loader has no menu to show"
+msgstr "Umunef n usebdadu-a ur yesɛi menu i yellan"
+
+msgid "Monitor worker is unavailable"
+msgstr "Imahel n wmonitur yeccew"
+
+msgid "Missing monitor worker output"
+msgstr "Imahel n wmonitur yeccew"
+
+msgid "Monitor worker output failed"
+msgstr "Imahel n wmonitur yeccew"
+
+msgid "Monitor worker failed"
+msgstr "Imahel n wmonitur yeccew"
+
+msgid "Invalid monitor worker response"
+msgstr "Tarast n usesteb mačči d ahwyan"
+
+msgid "Monitor hardware access requires root"
+msgstr "Menuṭ n monitur yesra root"
+
+msgid "Invalid monitor request"
+msgstr "Aswir d arameɣtu"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Umonitur yuɣal-d afaz n tafat arhwant"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Umonitur ur d-ifek ara aɛeggen i tzemren ad ttwarin i tfella-a"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Azal i yeffren ɣef wafaz n uɛeggen n wmonitur yettwaheglen"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Amonitur yegzem neɣ tinili-s tbeddel"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Umonitur ur yesseɣtan ara tafat i d-nellan"
+
+msgid "This profile does not match the selected display"
+msgstr "Adfeqqar-a ur yermud ara akran yettwafren"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Adfeqqar sɛa tfella n wmonitur yettwaɛawden"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Adfeqqar sɛa tfella ur nezmir ara ad tt-id-nelmed"
+
+msgid "A driver operation is already running"
+msgstr "Taddadut n yigmaḍen teddu yakan"
+
+msgid "PC setup is not pending"
+msgstr "Iselaken n useqdec n UMSUL ulac-iten"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Awehhi n NVIDIA initramfs yesra root ɣef x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Yettiwaakfa anawan NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Addad neɣ abrid n uferdis d arameɣbut"
+
+msgid "Invalid initramfs path"
+msgstr "Addad neɣ abrid n uferdis d arameɣbut"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Yella wugur n NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Asnadi n yizmagen n usebdadu NVIDIA yesra root"
+
+msgid "No GRUB configuration was found"
+msgstr "Iɣewwaren n usebdadu n uɛebbiɛel"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Sebdad anehhac NVIDIA send beddel n usewḥel n GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Inekcam n usekker mačči d aɣewwaren n UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Aselkaid n umenu n usebdadu ur d-yefki ayen"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Ur d-naf ara azamul n usebdadu NVIDIA Standard"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "Izmagen n usebdadu NVIDIA sɛan tameṭṭut n usewḥel n GPU tarhwant"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Ula d yiwen n ungal n usireg ur yettwamlen i tmahilt-a"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Asuref n unehhar yugi neɣ yefay"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Taddadut n unagraw ilaq ad d-ttwaked s D-Bus am root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Sens aḥric awurman n wakud send amesway n tensa"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Azemz ilaq ad yili ger 1970 d 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Anawan yugi asbeddel n tensa"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux ad isider ameẓlu NVIDIA. Ales asenker ticki ad ifak usebded i wakken "
-"ad t-tesseqdceḍ. Iɣes amezwer ad yeqqim deg wumuɣ n usenker."
+"Seqdec SSID n 1–32 n ibiten akked wawal n uffir n 8–63 n yisekkilen, neɣ "
+"ulac wawal n uffir i uẓeṭṭa yeldin"
+
+msgid "Unknown operation"
+msgstr "Amahil ur netussin ara"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Fren tama n wakud IANA id-yusan"
+
+msgid "Timezone data is unavailable"
+msgstr "Ulac imeslawen"
+
+msgid "Unknown timezone"
+msgstr "Amahil ur netussin ara"
+
+msgid "Invalid timezone data"
+msgstr "Yinasen n tama n wakud mačči d ihwayen"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Akaram n waddad yettwaḥerzen ur ilaq ara ad yili d aseɣwen azamul"
+
+msgid "Invalid certificate path"
+msgstr "Addad neɣ abrid n uferdis d arameɣbut"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Amaḥay n uselken yettwaḥerzen mačči d ahwyan"
+
+msgid "Power management is busy"
+msgstr "Unegmu n tezmert yewted"
+
+msgid "TLP is not installed"
+msgstr "TLP ur yettusebdad ara"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP ur d-yemeyyiz iselaken n tezmert yettwasutren"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "Asemdes ur yelli ara ɣef unagraw-a; fren Sens neɣ Wugac ayen"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Asemdes ur yelli ara ɣef unagraw-a"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Ur nezmir ara ad niniḍen yinhibituri n tezmert n unagraw"
+
+msgid "A running application is blocking this power action"
+msgstr "Asnas iteddu yeccew-d ighawas-a n tezmert"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Aglam n uzwel CUPS yettwakfa seg tugna-a"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Seqdec isem n tsaybast n 1 ar 127 n yisekkilen"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Isem n tsaybast ilaq ad yebdu s usekkil neɣ ummid"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Seqdec kan isekkilen, imidaten, tanpoint, addad akked uḍris deg isem n "
+"tsaybast"
+
+msgid "The device address is not usable"
+msgstr "Adras n yibenk ur yettwaseqdec ara"
+
+msgid "Choose a supported device address from the list"
+msgstr "Fren-d adras n yibenk yettwaheglan si uccuḍen"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS tera tsaybast. Senkey adras ɛawed ɛreḍ"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Ur nezmir ara ad dwehleɣ iselaken n yinagaz"
+
+msgid "Invalid ConnMan service list"
+msgstr "Uccuḍen n tuqqnawin VPN mačči d ahwyan"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Ar 32 n ibriden-nniḍen i ttwahlen i yiwet n tuqqna"
+
+msgid "Route worker unavailable"
+msgstr "In-netwerk mhux disponibbli"
+
+msgid "Route worker failed"
+msgstr "Imahel n wmonitur yeccew"
+
+msgid "Simulated authorization loss"
+msgstr "Aray n useḥmet n uɛebbiɛel"
+
+msgid "Invalid network interface"
+msgstr "Anisfel d arameɣtu"
+
+msgid "Network interface disappeared"
+msgstr "Yemlal uddir n uẓeṭṭa"
+
+msgid "Invalid route"
+msgstr "Aswir d arameɣtu"
+
+msgid "Invalid prefix"
+msgstr "Azday n ubrid mačči d ahwyan"
+
+msgid "Invalid gateway"
+msgstr "Tawwurt n IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Ur d-tewwiḍ ara asentem n ubrid"
+
+msgid "An equivalent route already exists"
+msgstr "Abrid amaynut yettwasnen alqam"
+
+msgid "Install UFlinux on this computer"
+msgstr "Čaf UFlinux fuq kompjuter hawn"
+
+#~ msgid "Refresh"
+#~ msgstr "Smiren"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Il-partizzjoni tal-boot irid tkun FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC jeħtieġ partizzjoni tal-boot PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Id-drive m'għandux tqassim tal-boot BIOS kompatibbli"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Chwazi patisyon root ak patisyon boot separe ki konpatib sou disk ki "
+#~ "chwazi a"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Chwazi partiçioun root preparée"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Sistèm fichiers rasin"
+
+#~ msgid "Root and boot"
+#~ msgstr "Root ak boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Partition racine"
+
+#~ msgid "Boot partition"
+#~ msgstr "Partition de démarrage"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "Il-fajls tal-boot u s-sektors tal-bootloader jistgħu jiġu sostitwiti."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Isticmaal partiሽኖች የተዘጋጁት"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Daħħal hawn biex tittestja l-klawiatura tiegħek"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Skennja għan-netwerks"
+
+#~ msgid "Power Off"
+#~ msgstr "Għalaq"

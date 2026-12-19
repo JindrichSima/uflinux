@@ -93,7 +93,7 @@ pub(super) fn existing_targets(text: &str) -> Option<&str> {
 pub(super) fn update(text: &str, requested: Option<&str>) -> Result<String> {
     let entries = entry_lines(text);
     let Some(standard) = entries[0] else {
-        return Err("The NVIDIA Standard boot entry could not be found".into());
+        return Err(crate::mark("The NVIDIA Standard boot entry could not be found").into());
     };
     let mut lines: Vec<_> = text.split('\n').map(str::to_owned).collect();
     let default = default_targets();
@@ -101,7 +101,9 @@ pub(super) fn update(text: &str, requested: Option<&str>) -> Result<String> {
         .or_else(|| existing_targets(text))
         .unwrap_or(&default);
     if !chosen.is_empty() && chosen != "all" && !chosen.split(',').all(pci_address) {
-        return Err("The NVIDIA boot entries contain an invalid GPU unlock target".into());
+        return Err(
+            crate::mark("The NVIDIA boot entries contain an invalid GPU unlock target").into(),
+        );
     }
     let chosen = chosen.to_owned();
     for index in entries.into_iter().flatten() {

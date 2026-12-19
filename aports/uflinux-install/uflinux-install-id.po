@@ -21,30 +21,6 @@ msgstr "uflinux-install: langkah yang gagal tidak meninggalkan jejak"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: langkah yang gagal berhenti setelah:"
 
-msgid "Unsupported root filesystem"
-msgstr "Sistem berkas root tidak didukung"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Kernel yang berjalan tidak dapat memuat {requested}; mesin ini diinstal "
-"sebagai {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Kernel yang berjalan tidak dapat memuat {requested}, dan tidak ada sistem "
-"berkas root yang ditulis oleh program instalasi ini yang tersedia"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Kernel yang berjalan tidak mendukung sistem berkas berikut: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: target tidak memiliki var/log/apk.log"
 
@@ -94,6 +70,11 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Jalankan program instalasi ini dengan doas dari sesi live"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Instalasi OEM menunda pengaturan pribadi hingga komputer dinyalakan untuk "
+"pertama kali"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Pilih nama pengguna normal selain root, live, atau greetd"
 
@@ -107,8 +88,8 @@ msgstr "Menolak menggunakan direktori sistem live sebagai root instalasi"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot harus menjadi sistem berkas terpisah"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Root target harus kosong kecuali boot dan lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Root target harus kosong kecuali home, boot, dan lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -157,14 +138,14 @@ msgstr "Tidak dapat memeriksa tabel partisi disk boot BIOS"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot harus FAT32"
 
+msgid "Target home must be empty"
+msgstr "Home target harus kosong"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "Perangkat keras NVIDIA berubah sejak peninjauan"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "Variabel UEFI tidak tersedia; boot program instalasi dalam mode UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Paket perangkat lunak tidak didukung"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Repositori media instalasi yang ditandatangani tidak tersedia"
@@ -172,38 +153,24 @@ msgstr "Repositori media instalasi yang ditandatangani tidak tersedia"
 msgid "Installation media is missing its kernel repository"
 msgstr "Media instalasi tidak memiliki reposisi kernel"
 
-msgid "Preparing storage"
-msgstr "Menyiapkan penyimpanan"
-
-msgid "Installing base system"
-msgstr "Menginstal sistem dasar"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Menginstal driver NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Menginstal paket perangkat lunak"
-
-msgid "Configuring the system"
-msgstr "Mengonfigurasi sistem"
-
-msgid "Finishing installation"
-msgstr "Menyelesaikan instalasi"
-
-msgid "Could not install optional software"
-msgstr "Tidak dapat menginstal perangkat lunak opsional"
-
-msgid "Retry? [y/N] "
-msgstr "Coba lagi? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Kernel NVIDIA tidak ada"
+msgid "Signed installation media index is missing"
+msgstr "Indeks bertanda tangan pada media instalasi tidak ditemukan"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs tidak ada"
 
 msgid "Unexpected boot menu layout"
 msgstr "Tata letak menu boot tidak terduga"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Default buka kunci GPU NVIDIA yang tidak diharapkan"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Tidak dapat mentransfer pengaturan jaringan yang disimpan. Atur koneksi Anda "
+"di Pengaturan."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Kontaminasi akun Live terdeteksi; jangan boot instalasi ini"
@@ -234,6 +201,11 @@ msgstr "Tampilkan pesan bantuan ini dan keluar."
 msgid "Mount point of the installation root."
 msgstr "Titik mount dari root instalasi."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Biarkan pemilik menyelesaikan penyiapan saat komputer pertama kali "
+"dinyalakan."
+
 msgid "User name for the new account."
 msgstr "Nama pengguna untuk akun baru."
 
@@ -246,13 +218,6 @@ msgstr "Seluruh disk yang akan digunakan untuk bootloader."
 msgid "Select the boot mode."
 msgstr "Pilih mode boot."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Sistem berkas root; yang dapat dimount oleh kernel mesin ini, lebih memilih "
-"XFS, jika tidak diberikan"
-
 msgid "Print the installation plan and exit."
 msgstr "Cetak rencana instalasi dan keluar."
 
@@ -262,6 +227,11 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Offline. Instal driver NVIDIA nanti di Pengaturan."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Pengaturan jaringan dan kredensial yang disimpan akan disalin ke komputer "
+"ini."
 
 #, python-brace-format
 msgid ""
@@ -294,37 +264,66 @@ msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Instalasi selesai. Lepaskan sistem berkas target sebelum memulai ulang."
 
+msgid "Unsupported software suite"
+msgstr "Paket perangkat lunak tidak didukung"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Instalasi OEM menunda pengaturan pribadi hingga komputer dinyalakan untuk "
-"pertama kali"
+msgid "Preparing storage"
+msgstr "Menyiapkan penyimpanan"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Biarkan pemilik menyelesaikan penyiapan saat komputer pertama kali "
-"dinyalakan."
+msgid "Installing base system"
+msgstr "Menginstal sistem dasar"
 
-msgid "Signed installation media index is missing"
-msgstr "Indeks bertanda tangan pada media instalasi tidak ditemukan"
+msgid "Installing NVIDIA drivers"
+msgstr "Menginstal driver NVIDIA"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Tidak dapat mentransfer pengaturan jaringan yang disimpan. Atur koneksi Anda "
-"di Pengaturan."
+msgid "Installing software suites"
+msgstr "Menginstal paket perangkat lunak"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Pengaturan jaringan dan kredensial yang disimpan akan disalin ke komputer "
-"ini."
+msgid "Configuring the system"
+msgstr "Mengonfigurasi sistem"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Root target harus kosong kecuali home, boot, dan lost+found"
+msgid "Finishing installation"
+msgstr "Menyelesaikan instalasi"
 
-msgid "Target home must be empty"
-msgstr "Home target harus kosong"
+msgid "Could not install optional software"
+msgstr "Tidak dapat menginstal perangkat lunak opsional"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Default buka kunci GPU NVIDIA yang tidak diharapkan"
+msgid "Retry? [y/N] "
+msgstr "Coba lagi? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Sistem berkas root tidak didukung"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Kernel yang berjalan tidak dapat memuat {requested}; mesin ini diinstal "
+#~ "sebagai {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Kernel yang berjalan tidak dapat memuat {requested}, dan tidak ada sistem "
+#~ "berkas root yang ditulis oleh program instalasi ini yang tersedia"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Kernel yang berjalan tidak mendukung sistem berkas berikut: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Root target harus kosong kecuali boot dan lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Kernel NVIDIA tidak ada"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Sistem berkas root; yang dapat dimount oleh kernel mesin ini, lebih "
+#~ "memilih XFS, jika tidak diberikan"

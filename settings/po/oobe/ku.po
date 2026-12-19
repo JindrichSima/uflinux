@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Dîsdestpêkirin"
+
+msgid "Shut down"
+msgstr "Bigire"
+
 msgid "Installer request too large"
 msgstr "Daxwaza sazkirinê pir mezin e"
 
@@ -281,21 +288,14 @@ msgstr "Werger berdest e"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Bicihve · Enter Hilbijêre · Esc Betal bike"
 
-msgid "Type here to test your keyboard"
-msgstr "Li vir binivîse da ku klavyeya xwe biceribînî"
+msgid "Keyboard layout unavailable"
+msgstr "Rêzkirina klavyeyê berdest nîne"
 
 msgid "Sign in with your new account to continue."
 msgstr "Bi hesabê xwe yê nû têkeve da ku berdewam bikî."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Sazkirin"
-
-msgid "Power"
-msgstr "Hêz"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Dîsdestpêkirin"
 
 msgid "Choose your language to get started."
 msgstr "Zimanê xwe hilbijêre da ku dest pê bikî."
@@ -326,14 +326,8 @@ msgstr "Tu amade yî."
 msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux Maseya xwe ya xebatê amade ye."
 
-msgid "Connected"
-msgstr "Girêdayî"
-
-msgid "Disconnected"
-msgstr "Jêgirêdayî"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Hêz"
 
 msgid "Regional preview"
 msgstr "Pêşdîtina herêmî"
@@ -363,29 +357,17 @@ msgstr "Bi nav an koda lêgerînê bike"
 msgid "Clear search"
 msgstr "Lêgerînê paqij bike"
 
-msgid "Keyboard layout unavailable"
-msgstr "Rêzkirina klavyeyê berdest nîne"
-
 msgid "Partially translated · English fallback"
 msgstr "Bi qismî wergerandî · Vebijarka paşve ya Îngilîzî"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux dê li cihên ku werger neberdest in Îngilîzî bikar bîne"
 
-msgid "Resume setup with the original user name"
-msgstr "Sazkirinê bi navê bikarhêner ê orîjînal berdewam bike"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Navê bikarhênerê ku hîn ne tê bikaranîn hilbijêre"
-
-msgid "Power Off"
-msgstr "Bigire"
-
-msgid "Shut down"
-msgstr "Bigire"
-
 msgid "Connections"
 msgstr "Girêdan"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -396,8 +378,8 @@ msgstr "Tor neçalak e"
 msgid "No network adapters found"
 msgstr "Ti adapterên torê nehatin dîtin"
 
-msgid "Refresh"
-msgstr "Nûvekirin"
+msgid "Scan"
+msgstr "Skan bike"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Ji bo çalakkirina Wi-Fi guhêrka hardware bikar bîne."
@@ -418,9 +400,6 @@ msgstr "Wi-Fi ya Karsaziyê…"
 msgid "Available networks"
 msgstr "Torên berdest"
 
-msgid "Scan"
-msgstr "Skan bike"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan girêdanên têlkirî bi xweber saz dike."
 
@@ -436,11 +415,14 @@ msgstr "Mîhengên WireGuard împort bike…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Hîn tu girêdanên VPN tune ne. Mîhengên klîyenteke WireGuard împort bike da ku"
-" yek lê zêde bikî."
+"Hîn tu girêdanên VPN tune ne. Mîhengên klîyenteke WireGuard împort bike da "
+"ku yek lê zêde bikî."
 
 msgid "VPN connection"
 msgstr "Girêdana VPN"
+
+msgid "Connected"
+msgstr "Girêdayî"
 
 msgid "Connecting…"
 msgstr "Girêdan…"
@@ -448,14 +430,48 @@ msgstr "Girêdan…"
 msgid "Connection failed"
 msgstr "Girêdan têk çû"
 
+msgid "Disconnected"
+msgstr "Jêgirêdayî"
+
 msgid "Remove"
 msgstr "Rake"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} ji lîsteyê tê rakirin. Dosyeya ku te anî hundir li cihê xwe "
+"dimîne, ji ber vê yekê tu dikî wê dîsa zêde bikî."
+
+msgid "Remove this VPN connection?"
+msgstr "Vî girêdana VPN rake?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Di veavakirinê de nirxekî [Interface] kêm e"
 
 msgid "Open"
 msgstr "Vekir"
 
 msgid "Import WireGuard configuration"
 msgstr "Veavakirina WireGuard împort bike"
+
+msgid "Cannot read the configuration"
+msgstr "Veavakirin nayê xwendin"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Veavakirin divê nivîsa UTF-8 be"
+
+msgid "The configuration file is too large"
+msgstr "Pelê veavakirinê pir mezin e"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; veavakirina kiryar a WireGuard bi [Interface] û [Peer] hate "
+"çaverêkirin"
 
 msgid "Confirm VPN connection"
 msgstr "Girêdana VPN piştrast bike"
@@ -465,6 +481,36 @@ msgid ""
 msgstr ""
 "Berî tomarkirinê tunela binirxîne. ConnMan wê diparêze û li gorî daxwazê "
 "girêdide."
+
+msgid "Name"
+msgstr "ناو"
+
+msgid "Endpoint host"
+msgstr "هۆستی کۆتایی"
+
+msgid "Private key"
+msgstr "Mifteya taybet"
+
+msgid "Server public key"
+msgstr "Kilîda vekirî ya pêşkêşkerê"
+
+msgid "Tunnel address"
+msgstr "Navnîşana tunelê"
+
+msgid "Allowed IPs"
+msgstr "IPyên destûrdar"
+
+msgid "Preshared key (optional)"
+msgstr "Mifteya pêşparvekirî (vebijarkî)"
+
+msgid "Local port (optional)"
+msgstr "Dergeha herêmî (vebijarkî)"
+
+msgid "Endpoint port (optional)"
+msgstr "Dergeha xala dawî (vebijarkî)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Çirkeyên hiştina girêdanê (vebijarkî)"
 
 msgid "Save VPN connection"
 msgstr "Girêdana VPN tomar bike"
@@ -484,6 +530,12 @@ msgstr "Ti torên Wi-Fi nehatin dîtin"
 msgid "No wired connections"
 msgstr "Ti girêdanên têlî tune"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} tora din nehatiye lîstekirin"
+msgstr[1] "{count} torên din nehatiye lîstekirin"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi piştrastkirina nasnameyê"
 
@@ -497,10 +549,29 @@ msgstr "Gotina derbasbûnê"
 msgid "Join hidden Wi-Fi"
 msgstr "Wi-Fi ya veşartî bihev bike"
 
+msgid "Network name (SSID)"
+msgstr "ناوی تۆڕ (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Ji bo tora vekirî şîfre vala bihêle. Navê rastîn ê torê pêwîst e."
+
+msgid "Connection"
+msgstr "پەیوەندی"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4ی ئێستا: {v4}\n"
+"IPv6ی ئێستا: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "بەردەست نییە"
 
 msgid "Connect automatically"
 msgstr "Bi otomatîk ve girêde"
@@ -511,8 +582,32 @@ msgstr "Navnîşan, DNS û proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "ناونیشانی IPv4"
+
+msgid "Netmask"
+msgstr "ماسکی تۆڕ"
+
+msgid "IPv4 gateway"
+msgstr "گەیتوەی IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "ناونیشانی IPv6"
+
+msgid "Prefix length"
+msgstr "درێژی پێشگر"
+
+msgid "IPv6 gateway"
+msgstr "گەیتوەی IPv6"
+
+msgid "DNS servers"
+msgstr "ڕاژەکارانی DNS"
+
+msgid "Search domains"
+msgstr "ناوەکانی گەڕان"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -524,6 +619,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksî"
 
+msgid "PAC URL"
+msgstr "ناونیشانی URL ی PAC"
+
+msgid "Proxy servers"
+msgstr "ڕاژەکارانی پرۆکسی"
+
+msgid "Proxy exceptions"
+msgstr "لادانەکانی پرۆکسی"
+
 msgid "Apply connection settings"
 msgstr "Mîhengên girêdanê bicîh bîne"
 
@@ -532,6 +636,38 @@ msgstr "Rêyên zêde…"
 
 msgid "Forget this connection"
 msgstr "Vê girêdanê ji bîr bike"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} bi şîfreya ku ji bo wê hatiye tomarkirin re ji bîr tê kirin. Ji bo "
+"girêdana dîsa divê tu wê dîsa binivîsî."
+
+msgid "Automatic (DHCP)"
+msgstr "خۆکار (DHCP)"
+
+msgid "Manual"
+msgstr "دەستی"
+
+msgid "Disabled"
+msgstr "ناچالاک"
+
+msgid "Automatic"
+msgstr "خۆکار"
+
+msgid "Automatic (PAC)"
+msgstr "خۆکار (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / بڕوانامە"
 
 msgid "Additional routes"
 msgstr "Rêyên zêde"
@@ -543,11 +679,35 @@ msgstr ""
 "Rê ji bo vê girêdanê têne tomarkirin û dema ku ew girêdide têne vegerandin. "
 "Tenê rêyên ku bi UFlinux Settings hatine afirandin têne rakirin."
 
+msgid "Reading the routes on this connection…"
+msgstr "Xwendina rêyên vê girêdanê…"
+
 msgid "Add route"
 msgstr "Rê zêde bike"
 
 msgid "Save additional routes"
 msgstr "Rêyên zêde tomarkirin"
+
+msgid "Every route needs a destination address."
+msgstr "Her rêyek navnîşana armancê hewce dike."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika rêyekê jimareke tam e, mînak 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rêyên ku berê ji bo vê girêdanê hatine tomarkirin nekarin bên xwendin."
+
+msgid "Read the saved routes again"
+msgstr "Rêyên tomarkirî dîsa bixwîne"
+
+msgid "Destination (CIDR)"
+msgstr "ئامانج (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "گەیتوەی (ئارەزوومەندانە)"
+
+msgid "Metric"
+msgstr "مێتریک"
 
 msgid "Remove route"
 msgstr "Rê rake"
@@ -573,6 +733,9 @@ msgstr "Pel hilbijêre…"
 msgid "Import certificate or private key"
 msgstr "Sertîfîkayê an kilîda taybet împorte bike"
 
+msgid "Cannot read certificate"
+msgstr "Bawername nayê xwendin"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi ya Karsaziyê"
 
@@ -583,15 +746,54 @@ msgstr ""
 "Verastkirina serverê pêwîst e. Sertîfîkaya CA û domaina serverê ji rêvebirê "
 "tora xwe bistîne."
 
+msgid "Network name"
+msgstr "ناوی تۆڕ"
+
 msgid "Authentication"
 msgstr "Erêkirin"
+
+msgid "Identity"
+msgstr "ناسنامە"
+
+msgid "Anonymous identity (optional)"
+msgstr "ناسنامەی نەناسراو (ئارەزوومەندانە)"
+
+msgid "Server domain"
+msgstr "ناوەی ڕاژەکار"
+
+msgid "CA certificate"
+msgstr "Bawernameya CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Bawernameya klientê (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Mifteya klientê (TLS)"
+
+msgid "Key password (optional)"
+msgstr "وشەی نهێنی کلیل (ئارەزوومەندانە)"
 
 msgid "Save enterprise profile"
 msgstr "Profîla enterprise hilîne"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Piştî hilanînê, bi lîsteya girêdanê skan bike û girêde. ConnMan dê girêdanê "
 "birêve bibe; iwd profîla parastî dixwîne."
+
+msgid "Resume setup with the original user name"
+msgstr "Sazkirinê bi navê bikarhêner ê orîjînal berdewam bike"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Navê bikarhênerê ku hîn ne tê bikaranîn hilbijêre"
+
+#~ msgid "Refresh"
+#~ msgstr "Nûvekirin"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Li vir binivîse da ku klavyeya xwe biceribînî"
+
+#~ msgid "Power Off"
+#~ msgstr "Bigire"

@@ -21,30 +21,6 @@ msgstr "uflinux-install: ناکام مرحلے نے کوئی نشان نہیں �
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: ناکام مرحلہ اس کے بعد رک گیا:"
 
-msgid "Unsupported root filesystem"
-msgstr "غیر معاون روٹ فائل سسٹم"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"چل رہا کورنل {requested} ماؤنٹ نہیں کر سکتا؛ یہ مشین {supported} کے طور پر "
-"انسٹال ہوتی ہے"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"چل رہا کورنل {requested} ماؤنٹ نہیں کر سکتا، اور اس انسٹالر کے لکھے ہوئے "
-"کوئی روٹ فائل سسٹم دستیاب نہیں ہے"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"چل رہا کورنل ان فائل سسٹمز میں سے کسی کو سپورٹ نہیں کرتا: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: ہدف میں var/log/apk.log موجود نہیں ہے"
 
@@ -92,6 +68,10 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "اس انسٹالر کو لائیو سیشن سے doas کے ساتھ چلائیں"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"OEM انسٹالیشن میں ذاتی ترتیبات پہلی بار سسٹم شروع ہونے تک مؤخر رہتی ہیں"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root، live، یا greetd کے علاوہ کوئی عام صارف نام منتخب کریں"
 
@@ -104,8 +84,8 @@ msgstr "انسٹالیشن روٹ کے طور پر لائیو سسٹم ڈائر�
 msgid "/boot must be a separate filesystem"
 msgstr "/boot ایک الگ فائل سسٹم ہونا چاہیے"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "ہدف کی روٹ ڈائریکٹری boot اور lost+found کے سوا خالی ہونی چاہیے"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "ٹارگٹ روٹ خالی ہونا چاہیے، سوائے home، boot اور lost+found کے"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -129,8 +109,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"{arch} ISO کو UEFI کے ذریعے بوٹ کریں؛ بورڈ مخصوص U-Boot انسٹالیشن اس انسٹالر"
-" کے دائرہ کار سے باہر ہے"
+"{arch} ISO کو UEFI کے ذریعے بوٹ کریں؛ بورڈ مخصوص U-Boot انسٹالیشن اس انسٹالر "
+"کے دائرہ کار سے باہر ہے"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk کو ایک مکمل بلاک ڈیوائس کی شناخت کرنی چاہیے"
@@ -153,14 +133,14 @@ msgstr "BIOS بوٹ ڈسک کی پارٹیشن ٹیبل کا معائنہ نہی
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS کے لیے /boot کا FAT32 ہونا ضروری ہے"
 
+msgid "Target home must be empty"
+msgstr "ٹارگٹ home خالی ہونا چاہیے"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "جائزے کے بعد NVIDIA ہارڈ ویئر تبدیل ہو گیا ہے"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI متغیرات دستیاب نہیں ہیں؛ انسٹالر کو UEFI موڈ میں بوٹ کریں"
-
-msgid "Unsupported software suite"
-msgstr "یہ سافٹ ویئر مجموعہ معاونت یافتہ نہیں ہے"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "سائن شدہ انسٹالیشن میڈیا ریپوزٹری دستیاب نہیں ہے"
@@ -168,32 +148,8 @@ msgstr "سائن شدہ انسٹالیشن میڈیا ریپوزٹری دستی�
 msgid "Installation media is missing its kernel repository"
 msgstr "انسٹالیشن میڈیا سے اس کا کورنل ریپوزٹری غائب ہے"
 
-msgid "Preparing storage"
-msgstr "اسٹوریج کی تیاری"
-
-msgid "Installing base system"
-msgstr "بیس سسٹم انسٹال کر رہے ہیں"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA ڈرائیور انسٹال ہو رہے ہیں"
-
-msgid "Installing software suites"
-msgstr "سافٹ ویئر کے مجموعے انسٹال ہو رہے ہیں"
-
-msgid "Configuring the system"
-msgstr "سسٹم کی ترتیب"
-
-msgid "Finishing installation"
-msgstr "انسٹالیشن مکمل کر رہے ہیں"
-
-msgid "Could not install optional software"
-msgstr "اختیاری سافٹ ویئر انسٹال نہیں کیا جا سکا"
-
-msgid "Retry? [y/N] "
-msgstr "دوبارہ کوشش کریں؟ [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA کرنل موجود نہیں ہے"
+msgid "Signed installation media index is missing"
+msgstr "تنصیب کے ذریعے کا دستخط شدہ اشاریہ موجود نہیں ہے"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA کے لیے initramfs موجود نہیں ہے"
@@ -201,9 +157,18 @@ msgstr "NVIDIA کے لیے initramfs موجود نہیں ہے"
 msgid "Unexpected boot menu layout"
 msgstr "غیر متوقع بوٹ مینو لے آؤٹ"
 
-msgid "Live account contamination detected; do not boot this installation"
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "غیر متوقع NVIDIA GPU انلاک ڈیفالٹ"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
 msgstr ""
-"انسٹال شدہ سسٹم میں لائیو اکاؤنٹ پایا گیا؛ اس انسٹالیشن کو بوٹ نہ کریں"
+"محفوظ شدہ نیٹ ورک ترتیبات منتقل نہیں کی جا سکیں۔ ترتیبات میں اپنا کنکشن سیٹ "
+"اپ کریں۔"
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "انسٹال شدہ سسٹم میں لائیو اکاؤنٹ پایا گیا؛ اس انسٹالیشن کو بوٹ نہ کریں"
 
 msgid "Installed kernel modules are missing; cannot build initramfs"
 msgstr "انسٹال شدہ کورنل ماڈیولز غائب ہیں؛ initramfs بنایا نہیں جا سکتا"
@@ -230,6 +195,9 @@ msgstr "یہ مدد پیغام دکھائیں اور نکل جائیں۔"
 msgid "Mount point of the installation root."
 msgstr "انسٹالیشن روٹ کا ماؤنٹ پوائنٹ۔"
 
+msgid "Let the owner complete setup on first boot."
+msgstr "پہلی بار سسٹم شروع ہونے پر مالک کو سیٹ اپ مکمل کرنے دیں۔"
+
 msgid "User name for the new account."
 msgstr "نئے اکاؤنٹ کے لیے صارف نام۔"
 
@@ -242,13 +210,6 @@ msgstr "بوٹ لوڈر کے لیے استعمال کرنے کے لیے پورا
 msgid "Select the boot mode."
 msgstr "بوٹ موڈ منتخب کریں۔"
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"روٹ فائل سسٹم؛ وہ جسے اس مشین کا کورنل ماؤنٹ کر سکتا ہے، اگر نہیں دیا گیا تو"
-" XFS کو ترجیح دیتے ہوئے"
-
 msgid "Print the installation plan and exit."
 msgstr "انسٹالیشن پلان پرنٹ کریں اور نکل جائیں۔"
 
@@ -259,6 +220,10 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "آف لائن۔ بعد میں سیٹنگز میں NVIDIA ڈرائیور انسٹال کریں۔"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"محفوظ شدہ نیٹ ورک ترجیبات اور کریڈینشلز اس کمپیوٹر پر کاپی کیے جائیں گے۔"
 
 #, python-brace-format
 msgid ""
@@ -288,45 +253,77 @@ msgid "Another UFLinux installation is already running"
 msgstr "ایک اور UFLinux انسٹالیشن پہلے سے چل رہی ہے"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr ""
-"انسٹالیشن مکمل۔ ری بوٹ کرنے سے پہلے ٹارگٹ فائل سسٹمز کو ان ماؤنٹ کریں۔"
+msgstr "انسٹالیشن مکمل۔ ری بوٹ کرنے سے پہلے ٹارگٹ فائل سسٹمز کو ان ماؤنٹ کریں۔"
 
+msgid "Unsupported software suite"
+msgstr "یہ سافٹ ویئر مجموعہ معاونت یافتہ نہیں ہے"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"OEM انسٹالیشن میں ذاتی ترتیبات پہلی بار سسٹم شروع ہونے تک مؤخر رہتی ہیں"
+msgid "Preparing storage"
+msgstr "اسٹوریج کی تیاری"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "پہلی بار سسٹم شروع ہونے پر مالک کو سیٹ اپ مکمل کرنے دیں۔"
+msgid "Installing base system"
+msgstr "بیس سسٹم انسٹال کر رہے ہیں"
 
-msgid "Setup is not pending"
-msgstr "سیٹ اپ زیر التوا نہیں ہے"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA ڈرائیور انسٹال ہو رہے ہیں"
 
-msgid "Resume setup with the original user name"
-msgstr "اصلی صارف کے نام کے ساتھ سیٹ اپ جاری رکھیں"
+msgid "Installing software suites"
+msgstr "سافٹ ویئر کے مجموعے انسٹال ہو رہے ہیں"
 
-msgid "Choose a user name that is not already in use"
-msgstr "ایسا صارف کا نام منتخب کریں جو پہلے سے استعمال میں نہ ہو"
+msgid "Configuring the system"
+msgstr "سسٹم کی ترتیب"
 
-msgid "Signed installation media index is missing"
-msgstr "تنصیب کے ذریعے کا دستخط شدہ اشاریہ موجود نہیں ہے"
+msgid "Finishing installation"
+msgstr "انسٹالیشن مکمل کر رہے ہیں"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"محفوظ شدہ نیٹ ورک ترتیبات منتقل نہیں کی جا سکیں۔ ترتیبات میں اپنا کنکشن سیٹ "
-"اپ کریں۔"
+msgid "Could not install optional software"
+msgstr "اختیاری سافٹ ویئر انسٹال نہیں کیا جا سکا"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"محفوظ شدہ نیٹ ورک ترجیبات اور کریڈینشلز اس کمپیوٹر پر کاپی کیے جائیں گے۔"
+msgid "Retry? [y/N] "
+msgstr "دوبارہ کوشش کریں؟ [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "ٹارگٹ روٹ خالی ہونا چاہیے، سوائے home، boot اور lost+found کے"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "غیر معاون روٹ فائل سسٹم"
 
-msgid "Target home must be empty"
-msgstr "ٹارگٹ home خالی ہونا چاہیے"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "چل رہا کورنل {requested} ماؤنٹ نہیں کر سکتا؛ یہ مشین {supported} کے طور "
+#~ "پر انسٹال ہوتی ہے"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "غیر متوقع NVIDIA GPU انلاک ڈیفالٹ"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "چل رہا کورنل {requested} ماؤنٹ نہیں کر سکتا، اور اس انسٹالر کے لکھے ہوئے "
+#~ "کوئی روٹ فائل سسٹم دستیاب نہیں ہے"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "چل رہا کورنل ان فائل سسٹمز میں سے کسی کو سپورٹ نہیں کرتا: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "ہدف کی روٹ ڈائریکٹری boot اور lost+found کے سوا خالی ہونی چاہیے"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA کرنل موجود نہیں ہے"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "روٹ فائل سسٹم؛ وہ جسے اس مشین کا کورنل ماؤنٹ کر سکتا ہے، اگر نہیں دیا گیا "
+#~ "تو XFS کو ترجیح دیتے ہوئے"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "سیٹ اپ زیر التوا نہیں ہے"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "اصلی صارف کے نام کے ساتھ سیٹ اپ جاری رکھیں"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "ایسا صارف کا نام منتخب کریں جو پہلے سے استعمال میں نہ ہو"

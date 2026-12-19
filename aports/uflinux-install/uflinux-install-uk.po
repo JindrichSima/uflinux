@@ -22,29 +22,6 @@ msgstr "uflinux-install: невдала дія не залишила сліді�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: невдала дія зупинилася після:"
 
-msgid "Unsupported root filesystem"
-msgstr "Непідтримувана коренева файловая система"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Поточне ядро не може монтувати {requested}; на цьому комп’ютері "
-"встановлюється як {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Поточне ядро не може монтувати {requested}, і немає доступної кореневої "
-"файлової системи, яку може записати цей інсталятор"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "Поточне ядро не підтримує жодної з цих файлових систем: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: на цільовому носії відсутній файл var/log/apk.log"
 
@@ -93,6 +70,11 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Запустіть цей інсталятор через doas із сесії live"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Встановлення OEM відкладає налаштування особистих параметрів до першого "
+"завантаження"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Оберіть звичайне ім’я користувача, відмінне від root, live або greetd"
 
@@ -106,8 +88,10 @@ msgstr "Відмова використовувати каталог live-сис
 msgid "/boot must be a separate filesystem"
 msgstr "/boot має бути окремою файловою системою"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Корінь цільової системи має бути порожнім, крім boot та lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr ""
+"Коренева цільова директорія має бути порожньою, за винятком home, boot та "
+"lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -131,8 +115,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"Завантажте ISO {arch} через UEFI; встановлення U-Boot, специфічне для плати,"
-" виходить за межі цього інсталятора"
+"Завантажте ISO {arch} через UEFI; встановлення U-Boot, специфічне для плати, "
+"виходить за межі цього інсталятора"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk має ідентифікувати цілий блочний пристрій"
@@ -156,14 +140,14 @@ msgstr "Не вдалося перевірити таблицю розділів
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot має бути FAT32"
 
+msgid "Target home must be empty"
+msgstr "Домашня цільова директорія має бути порожньою"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "Апаратне забезпечення NVIDIA змінилося з моменту перевірки"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "Змінні UEFI недоступні; запустіть інсталятор у режимі UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Непідтримуваний набір програмного забезпечення"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Репозиторій підписаних носіїв встановлення недоступний"
@@ -171,32 +155,8 @@ msgstr "Репозиторій підписаних носіїв встанов�
 msgid "Installation media is missing its kernel repository"
 msgstr "У носії встановлення відсутній репозиторій ядра"
 
-msgid "Preparing storage"
-msgstr "Підготовка сховища"
-
-msgid "Installing base system"
-msgstr "Встановлення базової системи"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Встановлення драйверів NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Встановлення наборів програмного забезпечення"
-
-msgid "Configuring the system"
-msgstr "Налаштування системи"
-
-msgid "Finishing installation"
-msgstr "Завершення встановлення"
-
-msgid "Could not install optional software"
-msgstr "Не вдалося встановити додаткове програмне забезпечення"
-
-msgid "Retry? [y/N] "
-msgstr "Повторити? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Відсутнє ядро NVIDIA"
+msgid "Signed installation media index is missing"
+msgstr "Відсутній підписаний індекс інсталяційного носія"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "Відсутній initramfs NVIDIA"
@@ -204,10 +164,20 @@ msgstr "Відсутній initramfs NVIDIA"
 msgid "Unexpected boot menu layout"
 msgstr "Неочікувана структура меню завантаження"
 
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Неочікуване значення за замовчуванням для розблокування GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Не вдалося передати збережені налаштування мережі. Налаштуйте своє з’єднання "
+"в Параметрах."
+
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
-"У встановленій системі виявлено обліковий запис сеансу Live. Не завантажуйте"
-" цю систему."
+"У встановленій системі виявлено обліковий запис сеансу Live. Не завантажуйте "
+"цю систему."
 
 msgid "Installed kernel modules are missing; cannot build initramfs"
 msgstr "Відсутні встановлені модулі ядра; неможливо створити initramfs"
@@ -235,6 +205,10 @@ msgstr "Показати це повідомлення довідки та ви�
 msgid "Mount point of the installation root."
 msgstr "Точка монтування кореневої файлової системи встановлення."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Дозволити власнику завершити налаштування під час першого завантаження."
+
 msgid "User name for the new account."
 msgstr "Ім'я користувача для нового облікового запису."
 
@@ -247,30 +221,29 @@ msgstr "Цілий диск для використання завантажув
 msgid "Select the boot mode."
 msgstr "Виберіть режим завантаження."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Коренева файлова система; та, яку може монтувати ядро цього комп'ютера, за "
-"замовчуванням XFS, якщо не вказано"
-
 msgid "Print the installation plan and exit."
 msgstr "Вивести план встановлення та вийти."
 
 msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
-"Завантажити набір програмного забезпечення після встановлення з носія. Можна"
-" вказати кілька разів."
+"Завантажити набір програмного забезпечення після встановлення з носія. Можна "
+"вказати кілька разів."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Офлайн. Встановіть драйвер NVIDIA пізніше в Налаштуваннях."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Збережені налаштування мережі та облікові дані будуть скопійовані на цей "
+"комп’ютер."
 
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Існуючі файли в цільовій файловій системі завантаження можуть бути замінені.\n"
+"Існуючі файли в цільовій файловій системі завантаження можуть бути "
+"замінені.\n"
 "Введіть {confirmation}, щоб встановити: "
 
 msgid "Installation cancelled"
@@ -298,46 +271,75 @@ msgstr ""
 "Встановлення завершено. Відмонтуйте цільові файлові системи перед "
 "перезавантаженням."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Встановлення OEM відкладає налаштування особистих параметрів до першого "
-"завантаження"
+msgid "Unsupported software suite"
+msgstr "Непідтримуваний набір програмного забезпечення"
 
-msgid "Setup is not pending"
-msgstr "Налаштування не очікує"
+msgid "Preparing storage"
+msgstr "Підготовка сховища"
 
-msgid "Resume setup with the original user name"
-msgstr "Продовжити налаштування з початковим іменем користувача"
+msgid "Installing base system"
+msgstr "Встановлення базової системи"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Виберіть ім'я користувача, яке ще не використовується"
+msgid "Installing NVIDIA drivers"
+msgstr "Встановлення драйверів NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Дозволити власнику завершити налаштування під час першого завантаження."
+msgid "Installing software suites"
+msgstr "Встановлення наборів програмного забезпечення"
 
-msgid "Signed installation media index is missing"
-msgstr "Відсутній підписаний індекс інсталяційного носія"
+msgid "Configuring the system"
+msgstr "Налаштування системи"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Не вдалося передати збережені налаштування мережі. Налаштуйте своє з’єднання "
-"в Параметрах."
+msgid "Finishing installation"
+msgstr "Завершення встановлення"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Збережені налаштування мережі та облікові дані будуть скопійовані на цей "
-"комп’ютер."
+msgid "Could not install optional software"
+msgstr "Не вдалося встановити додаткове програмне забезпечення"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Коренева цільова директорія має бути порожньою, за винятком home, boot та "
-"lost+found"
+msgid "Retry? [y/N] "
+msgstr "Повторити? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Домашня цільова директорія має бути порожньою"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Непідтримувана коренева файловая система"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Неочікуване значення за замовчуванням для розблокування GPU NVIDIA"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Поточне ядро не може монтувати {requested}; на цьому комп’ютері "
+#~ "встановлюється як {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Поточне ядро не може монтувати {requested}, і немає доступної кореневої "
+#~ "файлової системи, яку може записати цей інсталятор"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Поточне ядро не підтримує жодної з цих файлових систем: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Корінь цільової системи має бути порожнім, крім boot та lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Відсутнє ядро NVIDIA"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Коренева файлова система; та, яку може монтувати ядро цього комп'ютера, "
+#~ "за замовчуванням XFS, якщо не вказано"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Налаштування не очікує"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Продовжити налаштування з початковим іменем користувача"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Виберіть ім'я користувача, яке ще не використовується"

@@ -59,7 +59,7 @@ impl Preferences {
                     })
             })
         {
-            return Err("Invalid device preferences".into());
+            return Err(crate::mark("Invalid device preferences").into());
         }
         self.with(|map| {
             let mut next = map.clone();

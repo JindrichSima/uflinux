@@ -10,7 +10,20 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+
+msgid "Restart"
+msgstr "Ponovo pokreni"
+
+msgid "Shut down"
+msgstr "Isključi"
+
+msgid "Installer request too large"
+msgstr "Zahtev instalatera je prelijepo"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Druga UFlinux instalacija je već u toku"
 
 msgid "Unsupported drive"
 msgstr "Nepodržani disk"
@@ -30,18 +43,6 @@ msgstr "Nije moguće proveriti dostupnost diska"
 msgid "Invalid installer request"
 msgstr "Nevalidan zahtev instalatera"
 
-msgid "The boot partition must be FAT32"
-msgstr "Pokretačka particija mora biti FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC zahteva PReP pokretačku particiju"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Nije moguće pregledati particije na BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Disk nema kompatibilan BIOS pokretački raspored"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Disk je promenjen od pregleda; ponovo pregledajte skladište"
 
@@ -53,9 +54,6 @@ msgstr "Ciljna particija je promenjena"
 
 msgid "Unsupported filesystem"
 msgstr "Nepodržani sistem datoteka"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Druga UFlinux instalacija je već u toku"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Pozadinski deo instalatera zahteva UFlinux sesiju za rad"
@@ -96,9 +94,6 @@ msgstr "Završetak instalacije"
 msgid "Installation complete"
 msgstr "Instalacija je završena"
 
-msgid "Installer request too large"
-msgstr "Zahtev instalatera je prelijepo"
-
 msgid "Invalid backend operation"
 msgstr "Nevalidna operacija pozadinskog dela"
 
@@ -134,17 +129,11 @@ msgstr "Nepodržana arhitektura ili režim firmvera"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Izaberite disk sa prostorom za 8 GiB koren i pokretačke particije"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Izaberi odvojene kompatibilne particije za koren i podizanje na izabranom "
-"disku"
+msgid "Unsupported storage mode"
+msgstr "Nepodržani režim skladištenja"
 
 msgid "Select an available drive"
 msgstr "Izaberi dostupni disk"
-
-msgid "Select a prepared root partition"
-msgstr "Izaberi pripremljenu korensku particiju"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Izaberi važeću regiju i raspored tastature"
@@ -164,14 +153,15 @@ msgstr "Disk"
 msgid "Installation method"
 msgstr "Metoda instalacije"
 
-msgid "Root filesystem"
-msgstr "Korenski sistem datoteka"
+msgid "Erase disk and install UFlinux"
+msgstr "Obriši disk i instaliraj UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistem i home dele dostupni prostor na odvojenim XFS tankim volumenima."
 
 msgid "Boot layout"
 msgstr "Raspored podizanja"
-
-msgid "Root and boot"
-msgstr "Koren i podizanje"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Sistemska particija EFI (1 GiB)"
@@ -209,6 +199,11 @@ msgid "None"
 msgstr "Ništa"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr "UFLinux će preuzeti NVIDIA drajver. Restartujte nakon podešavanja da biste ga koristili. Standardno jezgro ostaje dostupno u meniju za podizanje."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -221,15 +216,57 @@ msgstr "Bez mreže. Instaliraj NVIDIA drajver kasnije u Podešavanjima."
 msgid "NVIDIA graphics detected"
 msgstr "Otkrivena NVIDIA grafika"
 
+msgid "Invalid user name"
+msgstr "Nevalidno korisničko ime"
+
+msgid "Invalid hostname"
+msgstr "Neispravno ime domaćina"
+
+msgid "Invalid display name"
+msgstr "Nevalidno prikazano ime"
+
+msgid "Invalid password"
+msgstr "Nevalidna lozinka"
+
 msgid "Could not inspect disks."
 msgstr "Nije moguće pregledati diskove."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalacija nije uspela. Cilj može biti nepotpun."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Sačuvana mrežna podešavanja i akreditacije biće kopirane na ovaj računar."
+
 msgid ""
-"UFlinux installs from this media. Software suites and NVIDIA drivers require"
-" internet access."
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Nije moguće preneti sačuvane mrežne podešavanja. Podesite svoju konekciju u "
+"Podešavanjima."
+
+msgid "OEM installation"
+msgstr "OEM instalacija"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Instaliraj UFlinux sada. Vlasnik će podesiti svoj nalog, jezik i aplikacije "
+"pri prvom pokretanju."
+
+msgid "Shut Down"
+msgstr "Isključi"
+
+msgid "Network unavailable"
+msgstr "Mreža nije dostupna"
+
+msgid "Connection failed. Try again."
+msgstr "Povezivanje nije uspelo. Pokušaj ponovo."
+
+msgid ""
+"UFlinux installs from this media. Software suites and NVIDIA drivers require "
+"internet access."
 msgstr ""
 "UFlinux se instalira sa ovog medija. Softverski paketi i NVIDIA drajveri "
 "zahtevaju pristup internetu."
@@ -319,6 +356,9 @@ msgstr "Instaliranje paketa softvera"
 msgid "Configuring the system"
 msgstr "Konfiguracija sistema"
 
+msgid "Display language"
+msgstr "Jezik prikaza"
+
 msgid "Open Live Shell"
 msgstr "Otvori živu školjku"
 
@@ -330,12 +370,6 @@ msgstr "Prati jezik prikaza"
 
 msgid "Find a city or time zone"
 msgstr "Pronađi grad ili vremensku zonu"
-
-msgid "Root partition"
-msgstr "Korenski particion"
-
-msgid "Boot partition"
-msgstr "Particion za podizanje"
 
 msgid "Looking for disks…"
 msgstr "Pretraga diskova…"
@@ -395,17 +429,11 @@ msgstr "› Pregled promena na disku · ←→ Kretanje"
 msgid "  Review disk changes"
 msgstr "  Pregled promena na disku"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Datoteke za podizanje i sektori podizača mogu biti zamenjeni."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Svi podaci na izabranom disku biće obrisani."
 
 msgid "No matching time zones"
 msgstr "Nema poklopnih vremenskih zona"
-
-msgid "Display language"
-msgstr "Jezik prikaza"
 
 msgid "Use the live system from the command line."
 msgstr "Koristite živ sistem iz komandne linije."
@@ -443,8 +471,7 @@ msgstr "Nema poklopnosti"
 
 msgid ""
 "The installer will use English. Your selected language will be installed."
-msgstr ""
-"Instaler će koristiti engleski. Vaš izabrani jezik će biti instaliran."
+msgstr "Instaler će koristiti engleski. Vaš izabrani jezik će biti instaliran."
 
 msgid "Translation available"
 msgstr "Prevod dostupan"
@@ -452,11 +479,17 @@ msgstr "Prevod dostupan"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Pomeraj · Enter Izaberi · Esc Ot_kaži"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Obriši disk i instaliraj UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Raspored tastature nije dostupan"
 
-msgid "Use prepared partitions"
-msgstr "Koristi pripremljene particije"
+msgid "Connect to a network"
+msgstr "Povezi se na mrežu"
+
+msgid "Network"
+msgstr "Mreža"
+
+msgid "Continue offline"
+msgstr "Nastavi bez mreže"
 
 msgid "Try UFlinux"
 msgstr "Probaj UFlinux"
@@ -469,6 +502,12 @@ msgstr "Detalji instalacije"
 
 msgid "Steps"
 msgstr "Koraci"
+
+msgid "Return to installer"
+msgstr "Nazad na program za instalaciju"
+
+msgid "Power"
+msgstr "Napajanje"
 
 msgid "Regional preview"
 msgstr "Pregled regiona"
@@ -503,96 +542,20 @@ msgstr "Pretraži po imenu ili kodu"
 msgid "Clear search"
 msgstr "Očisti pretragu"
 
-msgid "Keyboard layout unavailable"
-msgstr "Raspored tastature nije dostupan"
-
 msgid "Partially translated · English fallback"
 msgstr "Delomično prevedeno · engleski kao rezerva"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux će koristiti engleski tamo gde prevodi nisu dostupni"
 
-msgid "Install UFlinux on this computer"
-msgstr "Instaliraj UFlinux na ovom računaru"
-
-msgid "Invalid user name"
-msgstr "Nevalidno korisničko ime"
-
-msgid "Invalid hostname"
-msgstr "Neispravno ime domaćina"
-
-msgid "Invalid display name"
-msgstr "Nevalidno prikazano ime"
-
-msgid "Invalid password"
-msgstr "Nevalidna lozinka"
-
-msgid "OEM installation"
-msgstr "OEM instalacija"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Instaliraj UFlinux sada. Vlasnik će podesiti svoj nalog, jezik i aplikacije "
-"pri prvom pokretanju."
-
-msgid "Shut Down"
-msgstr "Isključi"
-
-msgid "Network unavailable"
-msgstr "Mreža nije dostupna"
-
-msgid "Connection failed. Try again."
-msgstr "Povezivanje nije uspelo. Pokušaj ponovo."
-
-msgid "Connect to a network"
-msgstr "Povezi se na mrežu"
-
-msgid "Network"
-msgstr "Mreža"
-
-msgid "Continue offline"
-msgstr "Nastavi bez mreže"
-
-msgid "Type here to test your keyboard"
-msgstr "Kucaj ovde da testiraš tastaturu"
-
-msgid "Return to installer"
-msgstr "Nazad na program za instalaciju"
-
-msgid "Power"
-msgstr "Napajanje"
-
-msgid "Restart"
-msgstr "Ponovo pokreni"
-
-msgid "Connect"
-msgstr "Poveži se"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Povezani ste"
-
-msgid "Disconnected"
-msgstr "Isključeno"
+msgid "Connections"
+msgstr "Povezivanja"
 
 msgid "Wi-Fi"
 msgstr "Bežična"
 
-msgid "Scan for networks"
-msgstr "Skeniraj mreže"
-
-msgid "Power Off"
-msgstr "Isključi"
-
-msgid "Shut down"
-msgstr "Isključi"
-
-msgid "Connections"
-msgstr "Povezivanja"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -603,8 +566,8 @@ msgstr "Mreža je onemogućena"
 msgid "No network adapters found"
 msgstr "Nije pronađen nijedan mrežni adapter"
 
-msgid "Refresh"
-msgstr "Osveži"
+msgid "Scan"
+msgstr "Skeniraj"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Koristite hardverski prekidač da biste omogućili Wi-Fi."
@@ -624,11 +587,11 @@ msgstr "Privredna Wi-Fi…"
 msgid "Available networks"
 msgstr "Dostupne mreže"
 
-msgid "Scan"
-msgstr "Skeniraj"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automatski podešava kablovska povezivanja."
+
+msgid "Connect"
+msgstr "Poveži se"
 
 msgid "Disconnect"
 msgstr "Prekini vezu"
@@ -642,11 +605,14 @@ msgstr "Uvezi WireGuard konfiguraciju…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Još nema VPN povezivanja. Uvezite WireGuard klijentsku konfiguraciju da biste"
-" dodali jedno."
+"Još nema VPN povezivanja. Uvezite WireGuard klijentsku konfiguraciju da "
+"biste dodali jedno."
 
 msgid "VPN connection"
 msgstr "VPN povezivanje"
+
+msgid "Connected"
+msgstr "Povezani ste"
 
 msgid "Connecting…"
 msgstr "Povezivanje…"
@@ -654,8 +620,25 @@ msgstr "Povezivanje…"
 msgid "Connection failed"
 msgstr "Povezivanje nije uspelo"
 
+msgid "Disconnected"
+msgstr "Isključeno"
+
 msgid "Remove"
 msgstr "Ukloni"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} će biti uklonjen sa liste. Uvezena datoteka ostaje na svom mestu, "
+"pa možete ponovo da je dodate."
+
+msgid "Remove this VPN connection?"
+msgstr "Ukloniti ovu VPN vezu?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "U konfiguraciji nedostaje vrednost [Interface]"
 
 msgid "Open"
 msgstr "Otvori"
@@ -663,12 +646,59 @@ msgstr "Otvori"
 msgid "Import WireGuard configuration"
 msgstr "Uvoz WireGuard konfiguracije"
 
+msgid "Cannot read the configuration"
+msgstr "Konfiguraciju nije moguće pročitati"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfiguracija mora biti UTF-8 tekst"
+
+msgid "The configuration file is too large"
+msgstr "Datoteka konfiguracije je prevelika"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; očekivana je WireGuard klijentska konfiguracija sa [Interface] i "
+"[Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Potvrda VPN povezivanja"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "Pregledaj tunel pre čuvanja. ConnMan ga čuva i povezuje po zahtevu."
+
+msgid "Name"
+msgstr "Naziv"
+
+msgid "Endpoint host"
+msgstr "Domaćin krajnje tačke"
+
+msgid "Private key"
+msgstr "Privatni ključ"
+
+msgid "Server public key"
+msgstr "Javni ključ servera"
+
+msgid "Tunnel address"
+msgstr "Adresa tunela"
+
+msgid "Allowed IPs"
+msgstr "Dozvoljene IP adrese"
+
+msgid "Preshared key (optional)"
+msgstr "Prethodno podeljeni ključ (opciono)"
+
+msgid "Local port (optional)"
+msgstr "Lokalni port (opciono)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port krajnje tačke (opciono)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekune održavanja veze (opciono)"
 
 msgid "Save VPN connection"
 msgstr "Sačuvaj VPN povezivanje"
@@ -688,6 +718,13 @@ msgstr "Nije pronađen nijedan Wi-Fi mreža"
 msgid "No wired connections"
 msgstr "Nema kablovskih povezivanja"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Još {count} mreža nije na listi"
+msgstr[1] "Još {count} mreža nije na listi"
+msgstr[2] "Još {count} mreža nije na listi"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikacija"
 
@@ -701,11 +738,30 @@ msgstr "Lozinka"
 msgid "Join hidden Wi-Fi"
 msgstr "Pridruži se skrivenoj Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Naziv mreže (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Ostavite lozinku praznu za otvorenu mrežu. Potrebno je tačno ime mreže."
+
+msgid "Connection"
+msgstr "Veza"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Trenutni IPv4: {v4}\n"
+"Trenutni IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nedostupno"
 
 msgid "Connect automatically"
 msgstr "Povezuj se automatski"
@@ -716,8 +772,32 @@ msgstr "Adrese, DNS i proksi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 adresa"
+
+msgid "Netmask"
+msgstr "Mrežna maska"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 prorez"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 adresa"
+
+msgid "Prefix length"
+msgstr "Dužina prefiksa"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 prorez"
+
+msgid "DNS servers"
+msgstr "DNS serveri"
+
+msgid "Search domains"
+msgstr "Domeni pretrage"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -729,6 +809,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Posrednik"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proksi serveri"
+
+msgid "Proxy exceptions"
+msgstr "Proksi izuzeci"
+
 msgid "Apply connection settings"
 msgstr "Primeni podešavanja veze"
 
@@ -737,6 +826,38 @@ msgstr "Dodatne rute…"
 
 msgid "Forget this connection"
 msgstr "Zaboravi ovu vezu"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} će biti zaboravljen, zajedno s lozinkom sačuvanom za njega. "
+"Moraćete ponovo da je unesete da biste se povezali."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatski (DHCP)"
+
+msgid "Manual"
+msgstr "Ručno"
+
+msgid "Disabled"
+msgstr "Isključeno"
+
+msgid "Automatic"
+msgstr "Automatski"
+
+msgid "Automatic (PAC)"
+msgstr "Automatski (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikat"
 
 msgid "Additional routes"
 msgstr "Dodatne rute"
@@ -748,11 +869,35 @@ msgstr ""
 "Rute se čuvaju za ovu vezu i vraćaju kada se poveze. Uklanjaju se samo rute "
 "koje je napravio UFlinux Podešavanja."
 
+msgid "Reading the routes on this connection…"
+msgstr "Čitanje ruti ove veze…"
+
 msgid "Add route"
 msgstr "Dodaj rutu"
 
 msgid "Save additional routes"
 msgstr "Sačuvaj dodatne rute"
+
+msgid "Every route needs a destination address."
+msgstr "Svaka ruta zahteva odredišnu adresu."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika rute je ceo broj, kao što je 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Nije moguće pročitati rute već sačuvane za ovu vezu."
+
+msgid "Read the saved routes again"
+msgstr "Ponovo pročitaj sačuvane rute"
+
+msgid "Destination (CIDR)"
+msgstr "Odredište (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Prorez (neobavezno)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Ukloni rutu"
@@ -778,6 +923,9 @@ msgstr "Izaberi datoteku…"
 msgid "Import certificate or private key"
 msgstr "Uvezi sertifikat ili privatni ključ"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikat se ne može pročitati"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Privredni Wi-Fi"
 
@@ -788,40 +936,556 @@ msgstr ""
 "Potrebna je verifikacija servera. Dobijte CA sertifikat i domen servera od "
 "administratora mreže."
 
+msgid "Network name"
+msgstr "Naziv mreže"
+
 msgid "Authentication"
 msgstr "Autentifikacija"
+
+msgid "Identity"
+msgstr "Identitet"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonimni identitet (neobavezno)"
+
+msgid "Server domain"
+msgstr "Domen servera"
+
+msgid "CA certificate"
+msgstr "CA sertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Klijentski sertifikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klijentski ključ (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Lozinka ključa (neobavezno)"
 
 msgid "Save enterprise profile"
 msgstr "Sačuvaj privredni profil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Posle čuvanja, skenirajte i povezujte se koristeći listu veza. ConnMan će "
 "upravljati vezom; iwd čita zaštićeni profil."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Sačuvana mrežna podešavanja i akreditacije biće kopirane na ovaj računar."
+msgid "Cannot encode system operation"
+msgstr "Konfiguracija ne može da se pročita"
+
+msgid "Invalid system response"
+msgstr "Nevažeća vremenska zona"
+
+msgid "Settings service is already running"
+msgstr "Služba podešavanja je već pokrenuta"
+
+msgid "The connection is no longer available"
+msgstr "Veza više nije dostupna"
+
+msgid "Invalid ConnMan properties"
+msgstr "Nevažeća veza"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Nevažeći spisak VPN veza"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Nevažeći spisak VPN veza"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Uključite Wi-Fi pre skeniranja"
+
+msgid "Connection disappeared"
+msgstr "Povezivanje nije uspelo"
+
+msgid "Not a networking operation"
+msgstr "Ovo nije mrežna operacija"
+
+msgid "Invalid authentication response"
+msgstr "Nevažeći odgovor provere identiteta"
+
+msgid "Authentication request expired"
+msgstr "Potrebno je potvrđivanje identiteta"
+
+msgid "Invalid desktop preferences"
+msgstr "Nevažeće postavke radne površine"
+
+msgid "Missing parent directory"
+msgstr "Nedostaje nadređeni direktorijum"
+
+msgid "Unsupported wallpaper image"
+msgstr "Nepodržana pozadinska slika"
+
+msgid "No connected display has a usable mode"
+msgstr "Nijedan povezani ekran nema upotrebljiv režim"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Razmaci između prozora moraju biti od 0 do 128 piksela"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Izaberite power-saver, balanced ili performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Izaberite mitigations off ili auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Izaberite prikazivanje ili skrivanje menija za podizanje"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Izaberite boot_menu menu ili hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf je nedostupan"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Nije moguće preneti sačuvane mrežne podešavanja. Podesite svoju konekciju u "
-"Podešavanjima."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Skrivena mreža nije pronađena. Proverite njeno ime, signal i stanje radija, pa ponovo skenirajte."
 
-msgid "Unsupported storage mode"
-msgstr "Nepodržani režim skladištenja"
+msgid "VPN is unavailable"
+msgstr "Zvuk nije dostupan"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Nepotpuna podela"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Svaka pločica zahteva najmanje 10% širine i visine"
+
+msgid "Invalid split ratio"
+msgstr "Nevažeći odnos podele"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Raspored može imati najviše 12 pločica"
+
+msgid "Unexpected extra tiles"
+msgstr "Neočekivane dodatne pločice"
+
+msgid "Invalid activation sensitivity"
+msgstr "Nevažeća osetljivost aktiviranja"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Podržano je najviše 24 rasporeda"
+
+msgid "Keep at least one layout visible"
+msgstr "Zadržite najmanje jedan vidljiv raspored"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Koristite naziv rasporeda od 1–48 znakova"
+
+msgid "Choose a different layout name"
+msgstr "Izaberite drugi naziv rasporeda"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Umnožite postavku da biste je uredili"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Podelite raspored na najmanje dve pločice"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Izaberite procenat od 0 do 100"
+
+msgid "Invalid connection"
+msgstr "Nevažeća veza"
+
+msgid "Invalid Bluetooth device"
+msgstr "Nevažeći Bluetooth uređaj"
+
+msgid "Invalid VPN connection"
+msgstr "Nevažeća VPN veza"
+
+msgid "Unsupported address property"
+msgstr "Nepodržano svojstvo adresiranja"
+
+msgid "Unsupported address method"
+msgstr "Nepodržan način adresiranja"
+
+msgid "Address family does not match"
+msgstr "Porodica adresa se ne podudara"
+
+msgid "A manual address is required"
+msgstr "Potrebna je ručna adresa"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Izaberite IPv6 prefiks od 0 do 128"
+
+msgid "A netmask is required"
+msgstr "Potrebna je adresa"
+
+msgid "Invalid netmask"
+msgstr "Nevažeći prenos"
+
+msgid "Netmask must be contiguous"
+msgstr "Mrežna maska mora biti neprekidna"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS serveri moraju biti IP adrese"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Nevažeći pretraživi domen; koristite ASCII/punycode nazive"
+
+msgid "Invalid proxy method"
+msgstr "Nevažeći metod proksija"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Podešavanje proksija mora koristiti HTTP ili HTTPS URL"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Nevažeći proksi server; ugrađene akreditive nisu podržane"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Koristite odredište u CIDR notaciji"
+
+msgid "Invalid route destination"
+msgstr "Nevažeći prefiks rute"
+
+msgid "Invalid route prefix"
+msgstr "Nevažeći prefiks rute"
+
+msgid "Invalid route gateway"
+msgstr "Nevažeći prefiks rute"
+
+msgid "Route and gateway address families differ"
+msgstr "Porodice adresa rute i prelaza se razlikuju"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Spisak ekrana se promenio; osvežite i pokušajte ponovo"
+
+msgid "At least one display must remain enabled"
+msgstr "Najmanje jedan ekran mora ostati uključen"
+
+msgid "Duplicate display"
+msgstr "Umnožen ekran"
+
+msgid "Unknown display"
+msgstr "Nepoznat audio port"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Nevažeća razmera, orijentacija ili položaj ekrana"
+
+msgid "Choose an advertised display mode"
+msgstr "Izaberite oglašavani režim ekrana"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR kontrola nije dostupna na ovom sastavljaču"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID mora sadržati 1–32 bajta"
+
+msgid "Unsupported enterprise method"
+msgstr "Nepodržan metod za preduzeća"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Potreban je CA sertifikat i domen servera za proveru identiteta"
+
+msgid "Invalid enterprise credential field"
+msgstr "Nevažeće polje akreditiva za preduzeća"
+
+msgid "An identity is required"
+msgstr "Potreban je identitet"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS zahteva korisnički sertifikat i privatni ključ"
+
+msgid "A password is required"
+msgstr "Potrebna je lozinka"
+
+msgid "Certificate/key is too large"
+msgstr "Sertifikat/ključ je previ velik"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN veza više nije dostupna"
+
+msgid "Invalid VPN connection list"
+msgstr "Nevažeći spisak VPN veza"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Dajte VPN vezi naziv od najviše 64 znaka"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN odredište nije važeći naziv domaćina ili adresa"
+
+msgid "Not a VPN action"
+msgstr "Ovo nije radnja VPN-a"
+
+msgid "Boot configuration is busy"
+msgstr "Podešavanje podizanja je zauzeto"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Nisu pronađene stavke za podizanje na particiji za podizanje"
+
+msgid "This boot loader has no menu to show"
+msgstr "Ovaj podiznik nema meni za prikaz"
+
+msgid "Monitor worker is unavailable"
+msgstr "Radni proces monitora nije uspeo"
+
+msgid "Missing monitor worker output"
+msgstr "Radni proces monitora nije uspeo"
+
+msgid "Monitor worker output failed"
+msgstr "Radni proces monitora nije uspeo"
+
+msgid "Monitor worker failed"
+msgstr "Radni proces monitora nije uspeo"
+
+msgid "Invalid monitor worker response"
+msgstr "Nevažeći odgovor provere identiteta"
+
+msgid "Monitor hardware access requires root"
+msgstr "Pristup hardveru monitora zahteva root"
+
+msgid "Invalid monitor request"
+msgstr "Nevažeći režim"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitor je vratio nevažeći opseg osvetljenja"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitor ne otkriva upisivu kontrolu za ovu mogućnost"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Vrednost je van podržanog opsega kontrole monitora"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Veza sa monitorom je prekinuta ili je njegov identitet promenjen"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitor nije primenio traženo osvetljenje"
+
+msgid "This profile does not match the selected display"
+msgstr "Ovaj profil ne odgovara izabranom ekranu"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profil sadrži umnoženu mogućnost monitora"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profil sadrži mogućnost koja se ne može vratiti"
+
+msgid "A driver operation is already running"
+msgstr "Služba podešavanja je već pokrenuta"
+
+msgid "PC setup is not pending"
+msgstr "Podešavanje računara nije na čekanju"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Priprema NVIDIA initramfs zahteva root na x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Nedostaje NVIDIA kernel"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Nevažeća usluga ili putanja stavke"
+
+msgid "Invalid initramfs path"
+msgstr "Nevažeća usluga ili putanja stavke"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Nedostaje NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Preseljenje stavki za podizanje NVIDIA zahteva root"
+
+msgid "No GRUB configuration was found"
+msgstr "Podešavanje podizanja je zauzeto"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
 msgstr ""
-"Sistem i home dele dostupni prostor na odvojenim XFS tankim volumenima."
+"Instalirajte NVIDIA upravljački program pre promene otključavanja GPU-a"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Unosi za pokretanje ne izgledaju kao konfiguracija UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Generator menija za podizanje nije napravio nijednu stavku"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Stavka za podizanje NVIDIA Standard nije pronađena"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "Stavke za podizanje NVIDIA sadrže nevažeći cilj otključavanja GPU-a"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Nije definisano pravilo ovlašćenja za ovu operaciju"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Ovlašćenje administratora je odbijeno ili otkazano"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Sistemska služba mora biti aktivirana preko D-Bus-a kao root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Isključite automatsko vreme pre postavljanja sata"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Datum mora biti između 1970 i 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kernel je odbio promenu sata"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux će preuzeti NVIDIA drajver. Restartujte nakon podešavanja da biste ga"
-" koristili. Standardno jezgro ostaje dostupno u meniju za pokretanje."
+"Koristite SSID od 1–32 bajta i lozinku od 8–63 znakova, ili bez lozinke za "
+"otvorenu mrežu"
+
+msgid "Unknown operation"
+msgstr "Nepoznata operacija"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Izaberite instaliranu IANA vremensku zonu"
+
+msgid "Timezone data is unavailable"
+msgstr "Zvuk nije dostupan"
+
+msgid "Unknown timezone"
+msgstr "Nepoznata operacija"
+
+msgid "Invalid timezone data"
+msgstr "Nevažeći podaci o vremenskoj zoni"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Zaštićeni direktorijum stanja ne sme biti simbolička veza"
+
+msgid "Invalid certificate path"
+msgstr "Nevažeća usluga ili putanja stavke"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Nevažeći identifikator zaštićenog sertifikata"
+
+msgid "Power management is busy"
+msgstr "Upravljanje napajanjem je zauzeto"
+
+msgid "TLP is not installed"
+msgstr "TLP nije instaliran"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP nije prijavio traženi profil napajanja"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Suspenzija nije dostupna na ovom sistemu; izaberite Isključi ili Ništa ne "
+"radi"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Suspenzija nije dostupna na ovom sistemu"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Nije moguće pregledati inhibitore napajanja sistema"
+
+msgid "A running application is blocking this power action"
+msgstr "Pokrenut program blokira ovu radnju napajanja"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Probna stranica CUPS-a nedostaje u ovoj slici"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Koristite naziv štampača od 1 do 127 znakova"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Naziv štampača mora početi slovom ili cifrom"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"U nazivu štampača koristite samo slova, cifre, tačku, donju crtu ili crticu"
+
+msgid "The device address is not usable"
+msgstr "Adresa uređaja se ne može koristiti"
+
+msgid "Choose a supported device address from the list"
+msgstr "Izaberite podržanu adresu uređaja sa spiska"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS je odbio štampač. Proverite adresu i pokušajte ponovo."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Nije moguće pripremiti podešavanje skenera"
+
+msgid "Invalid ConnMan service list"
+msgstr "Nevažeći spisak VPN veza"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Po vezi je podržano najviše 32 dodatne rute"
+
+msgid "Route worker unavailable"
+msgstr "Mreža nije dostupna"
+
+msgid "Route worker failed"
+msgstr "Radni proces monitora nije uspeo"
+
+msgid "Simulated authorization loss"
+msgstr "Simuliran gubitak ovlašćenja"
+
+msgid "Invalid network interface"
+msgstr "Nevažeći prenos"
+
+msgid "Network interface disappeared"
+msgstr "Mrežni interfejs je nestao"
+
+msgid "Invalid route"
+msgstr "Nevažeći režim"
+
+msgid "Invalid prefix"
+msgstr "Nevažeći prefiks rute"
+
+msgid "Invalid gateway"
+msgstr "IPv4 prorez"
+
+msgid "No route acknowledgement received"
+msgstr "Potvrda rute nije primljena"
+
+msgid "An equivalent route already exists"
+msgstr "Ekvivalentna ruta već postoji"
+
+msgid "Install UFlinux on this computer"
+msgstr "Instaliraj UFlinux na ovom računaru"
+
+#~ msgid "Refresh"
+#~ msgstr "Osveži"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Pokretačka particija mora biti FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC zahteva PReP pokretačku particiju"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Disk nema kompatibilan BIOS pokretački raspored"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Izaberi odvojene kompatibilne particije za koren i podizanje na izabranom "
+#~ "disku"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Izaberi pripremljenu korensku particiju"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Korenski sistem datoteka"
+
+#~ msgid "Root and boot"
+#~ msgstr "Koren i podizanje"
+
+#~ msgid "Root partition"
+#~ msgstr "Korenski particion"
+
+#~ msgid "Boot partition"
+#~ msgstr "Particion za podizanje"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Datoteke za podizanje i sektori podizača mogu biti zamenjeni."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Koristi pripremljene particije"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Kucaj ovde da testiraš tastaturu"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Skeniraj mreže"
+
+#~ msgid "Power Off"
+#~ msgstr "Isključi"

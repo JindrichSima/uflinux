@@ -3,7 +3,7 @@ use super::*;
 pub fn show_detail(app: &Rc<App>, path: &str) {
     let state = app.state.borrow();
     let Some(d) = state.bluetooth.devices.iter().find(|d| d.path == path) else {
-        app.error("Device no longer available");
+        app.error(flyout::mark("Device no longer available"));
         return;
     };
     let (dialog, body) = dialog(app, name(d));
@@ -62,7 +62,7 @@ pub(super) fn bind_detail(
     refresh.add_css_class("flat");
     summary.append(&refresh);
     body.append(&summary);
-    let status = description("");
+    let status = description(NO_TEXT);
     body.append(&status);
     let batteries = column();
     let controls = column();
@@ -312,16 +312,22 @@ pub(super) fn bind_detail(
                     audio.append(&group);
                     continue;
                 }
-                let group = group_box("");
+                let group = group_box(NO_TEXT);
                 group.append_row(&row(name, &slider));
                 let id = device.clone();
-                let mute = button(&app, if muted { "Unmute" } else { "Mute" }, move || {
-                    Action::SetMute {
+                let mute = button(
+                    &app,
+                    if muted {
+                        flyout::mark("Unmute")
+                    } else {
+                        flyout::mark("Mute")
+                    },
+                    move || Action::SetMute {
                         input,
                         device: id.clone(),
                         muted: !muted,
-                    }
-                });
+                    },
+                );
                 let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
                 buttons.append(&mute);
                 if !active {
@@ -401,7 +407,7 @@ fn readings(path: &str, show_history: bool) -> gtk::Box {
                 return;
             };
             status.set_text(&crate::widgets::tr("Activity"));
-            let group = group_box("");
+            let group = group_box(NO_TEXT);
             for (name, v) in values(&value) {
                 let label = gtk::Label::new(Some(&v));
                 label.add_css_class("heading");
@@ -410,15 +416,15 @@ fn readings(path: &str, show_history: bool) -> gtk::Box {
             content.append(&group);
             if let Some(ok) = value["synced"].as_bool() {
                 content.append(&description(if ok {
-                    "Synced to folder"
+                    flyout::mark("Synced to folder")
                 } else {
-                    "Could not sync to folder"
+                    flyout::mark("Could not sync to folder")
                 }));
             }
             if show_history {
                 for (id, title) in [
-                    ("history", "Step history"),
-                    ("samples", "Recent sensor readings"),
+                    ("history", flyout::mark("Step history")),
+                    ("samples", flyout::mark("Recent sensor readings")),
                 ] {
                     if let Some(past) = value[id].as_object().filter(|v| !v.is_empty()) {
                         let lines = past
@@ -438,7 +444,7 @@ fn readings(path: &str, show_history: bool) -> gtk::Box {
                             })
                             .collect::<Vec<_>>()
                             .join("\n");
-                        let expander = gtk::Expander::new(Some(title));
+                        let expander = gtk::Expander::new(Some(&tr(title)));
                         expander.set_child(Some(&description(&lines)));
                         content.append(&expander);
                     }

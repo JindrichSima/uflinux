@@ -1,122 +1,167 @@
 #!/usr/bin/env python3
 """Fast checks that run without root or an Alpine build environment."""
+import argparse
 import ast
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shlex
 import subprocess
 import sys
 import tomllib
+import unittest
 import xml.etree.ElementTree as ET
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--list-skipped", action="store_true",
+                    help="run every check, then print the checks that were skipped and exit successfully")
+args = parser.parse_args()
+
+
+def check(condition, message=""):
+    """Report a failed gate even under `python3 -O`, where a bare assert vanishes."""
+    check.count += 1
+    if not condition:
+        raise AssertionError(message)
+
+
+check.count = 0
+
+
+skipped = []
+
+
+def skip(reason):
+    """Record a check this run could not make, and say so at the end."""
+    skipped.append(reason)
+
+
 ROOT = Path(__file__).resolve().parents[1]
+# The one feed URL the tree quotes. A series bump that misses a file leaves that file
+# pointing at a repository that no longer publishes, and only a check over every file
+# fails loudly for the one copy that was missed.
+FEED = (ROOT / "config/feed.url").read_text().strip()
+check(FEED.startswith("https://") and not FEED.endswith("/"), "config/feed.url must be an https feed URL")
 arches = json.loads((ROOT / "config/architectures.json").read_text())
 lock = json.loads((ROOT / "config/sources.lock.json").read_text())
-assert set(arches) == set(lock["rootfs"])
-assert set(arches) == {"x86_64", "aarch64", "ppc64le", "riscv64"}
+check(set(arches) == set(lock["rootfs"]))
+check(set(arches) == {"x86_64", "aarch64", "ppc64le", "riscv64"})
 for architecture, config in arches.items():
     jobs = config["jobs"]
-    assert isinstance(jobs, int) and not isinstance(jobs, bool) and jobs > 0, \
-        f"{architecture} needs a positive integer jobs count"
+    check(isinstance(jobs, int) and not isinstance(jobs, bool) and jobs > 0, \
+        f"{architecture} needs a positive integer jobs count")
 kernels = json.loads((ROOT / "config/kernels.json").read_text())
 # The kernel release itself is not pinned: the newest one is fetched at build
 # time and checked against the digest GitHub publishes with each asset. What the
 # configuration does pin is the repository, the signing key and the target list
 # every release has to carry.
-assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", kernels["repository"]), \
-    "kernels.json must name the kernel repository as owner/repo"
-assert re.fullmatch(r"[0-9a-f]{64}", kernels["key"]["sha256"]), \
-    "The kernel signing key needs its SHA-256"
-assert kernels["site"] == lock["apps"]["url"] == "https://repo.uflinux.org/apk/v3.25/uflinux"
+check(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", kernels["repository"]), \
+    "kernels.json must name the kernel repository as owner/repo")
+check(re.fullmatch(r"[0-9a-f]{64}", kernels["key"]["sha256"]), \
+    "The kernel signing key needs its SHA-256")
+check(kernels["site"] == lock["apps"]["url"] == FEED, "the feed URL differs from config/feed.url")
+# Every file that quotes the feed has to quote the canonical URL. A match that only
+# reaches part of it is a concatenation with the Alpine series, not a stale copy.
+for directory, subdirectories, files in os.walk(ROOT):
+    subdirectories[:] = [name for name in sorted(subdirectories)
+                         if name not in {".git", "__pycache__", "target"}]
+    for name in sorted(files):
+        try:
+            contents = (Path(directory) / name).read_text()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for quoted in re.findall(r"https://repo\.uflinux\.org/apk/[A-Za-z0-9._~/-]*", contents):
+            check(quoted == FEED or quoted.startswith(FEED + "/") or FEED.startswith(quoted),
+                  f"{(Path(directory) / name).relative_to(ROOT)} quotes {quoted}, not config/feed.url")
 for file in ("aports/uflinux/APKBUILD", "profiles/genapkovl-uflinux.sh"):
-    assert 'v3 $' in (ROOT / file).read_text(), file
-assert set(kernels["targets"]) <= set(arches), "Kernel targets list an unknown architecture"
+    check('v3 $' in (ROOT / file).read_text(), file)
+check(set(kernels["targets"]) <= set(arches), "Kernel targets list an unknown architecture")
 for arch, targets in kernels["targets"].items():
-    assert targets and len(set(targets)) == len(targets), f"{arch} lists kernel targets twice"
+    check(targets and len(set(targets)) == len(targets), f"{arch} lists kernel targets twice")
     for target in targets:
-        assert re.fullmatch(r"[a-z0-9][a-z0-9_-]*", target), f"Kernel target must be a lowercase slug: {target}"
+        check(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", target), f"Kernel target must be a lowercase slug: {target}")
 # A flavour can carry an out-of-tree driver whose package is named after the driver rather than the kernel, so its asset prefix has to be spelled out here.
 drivers = kernels.get("driver", {})
-assert isinstance(drivers, dict), "kernels.json driver must be an object"
-assert set(drivers) <= {target for targets in kernels["targets"].values() for target in targets}, "kernels.json driver names an undeclared kernel target"
+check(isinstance(drivers, dict), "kernels.json driver must be an object")
+check(set(drivers) <= {target for targets in kernels["targets"].values() for target in targets}, "kernels.json driver names an undeclared kernel target")
 for target, prefix in drivers.items():
-    assert isinstance(prefix, str) and re.fullmatch(r"linux-uflinux-.+", prefix), f"Driver {target} must name a linux-uflinux- asset prefix: {prefix!r}"
+    check(isinstance(prefix, str) and re.fullmatch(r"linux-uflinux-.+", prefix), f"Driver {target} must name a linux-uflinux- asset prefix: {prefix!r}")
 devices = json.loads((ROOT / "config/devices.json").read_text())
 device_lock = json.loads((ROOT / "config/devices.lock.json").read_text())
-assert device_lock["schema"] == 1
+check(device_lock["schema"] == 1)
 for device_id, device in devices.items():
-    assert re.fullmatch(r"[a-z0-9][a-z0-9-]*", device_id), f"Device id must be a lowercase slug: {device_id}"
-    assert device["label"], f"{device_id} needs a label"
-    assert device["arches"] and set(device["arches"]) <= set(arches), f"{device_id} lists an unknown architecture"
+    check(re.fullmatch(r"[a-z0-9][a-z0-9-]*", device_id), f"Device id must be a lowercase slug: {device_id}")
+    check(device["label"], f"{device_id} needs a label")
+    check(device["arches"] and set(device["arches"]) <= set(arches), f"{device_id} lists an unknown architecture")
     for arch in device["arches"]:
-        assert arch in kernels["targets"], f"{device_id} builds {arch}, which has no kernel targets"
-        assert device["kernel"].format(arch=arch) in kernels["targets"][arch], \
-            f"{device_id} needs a kernel target for {arch}"
-    assert device["boot"] in {"efi", "rpi", "extlinux", "pc"}, f"{device_id} must use a known boot mode"
+        check(arch in kernels["targets"], f"{device_id} builds {arch}, which has no kernel targets")
+        check(device["kernel"].format(arch=arch) in kernels["targets"][arch], \
+            f"{device_id} needs a kernel target for {arch}")
+    check(device["boot"] in {"efi", "rpi", "extlinux", "pc"}, f"{device_id} must use a known boot mode")
     if device["boot"] == "extlinux":
         # A generated extlinux menu names each board's device tree by file name alone.
         # The directory it sits in is whatever the installed kernel package used, so the
         # menu generator resolves the name against that package instead of hardcoding a
         # path that a kernel release is free to move.
         for name in [device.get("dtb", ""), *device.get("dtb_menu", [])]:
-            assert re.fullmatch(r"[a-z0-9][a-z0-9._-]*\.dtb", name), \
-                f"{device_id} boots with extlinux and needs each board's device tree file name"
+            check(re.fullmatch(r"[a-z0-9][a-z0-9._-]*\.dtb", name), \
+                f"{device_id} boots with extlinux and needs each board's device tree file name")
     else:
-        assert not device.get("dtb_menu"), \
-            f"{device_id} has no generated boot menu, so it cannot list extra device trees"
+        check(not device.get("dtb_menu"), \
+            f"{device_id} has no generated boot menu, so it cannot list extra device trees")
     if device["boot"] == "pc":
-        assert set(device["arches"]) == {"x86_64"}, \
-            f"{device_id} requires x86_64 for PC firmware"
-        assert device["kernel"] == "x86_64", \
-            f"{device_id} boots a PC kernel and needs the generic x86_64 flavour"
-        assert not device.get("dtb"), f"{device_id} boots PC firmware and cannot use a device tree"
+        check(set(device["arches"]) == {"x86_64"}, \
+            f"{device_id} requires x86_64 for PC firmware")
+        check(device["kernel"] == "x86_64", \
+            f"{device_id} boots a PC kernel and needs the generic x86_64 flavour")
+        check(not device.get("dtb"), f"{device_id} boots PC firmware and cannot use a device tree")
     if device.get("dtb"):
-        assert re.fullmatch(r"[a-z0-9][a-z0-9._/-]*\.dtb", device["dtb"]), \
-            f"{device_id} needs a device tree path relative to the boot partition's dtbs directory"
-    assert device["status"] in {"supported", "experimental"}, f"{device_id} must declare a release status"
-    assert device["rootfs"] == "xfs", f"{device_id} must use XFS on thin LVM"
-    assert device.get("initramfs_compression", "zstd") in {"gzip", "zstd"}, \
-        f"{device_id} must use a supported initramfs compression"
-    assert device["packages"] and all(re.fullmatch(r"[a-z0-9][a-z0-9+.-]*", p) for p in device["packages"]), \
-        f"{device_id} needs a list of Alpine package names"
-    assert isinstance(device["img_size_mib"], int) and device["img_size_mib"] > 512, f"{device_id} needs a usable image size"
-    assert re.fullmatch(r"tty[A-Z]*[0-9]+", device["serial"]), f"{device_id} needs a serial console device"
-    assert isinstance(device["nura"], bool), f"{device_id} must state whether the Nura repository is used"
+        check(re.fullmatch(r"[a-z0-9][a-z0-9._/-]*\.dtb", device["dtb"]), \
+            f"{device_id} needs a device tree path relative to the boot partition's dtbs directory")
+    check(device["status"] in {"supported", "experimental"}, f"{device_id} must declare a release status")
+    check(device["rootfs"] == "xfs", f"{device_id} must use XFS on thin LVM")
+    check(device.get("initramfs_compression", "zstd") in {"gzip", "zstd"}, \
+        f"{device_id} must use a supported initramfs compression")
+    check(device["packages"] and all(re.fullmatch(r"[a-z0-9][a-z0-9+.-]*", p) for p in device["packages"]), \
+        f"{device_id} needs a list of Alpine package names")
+    check(isinstance(device["img_size_mib"], int) and device["img_size_mib"] > 512, f"{device_id} needs a usable image size")
+    check(re.fullmatch(r"tty[A-Z]*[0-9]+", device["serial"]), f"{device_id} needs a serial console device")
+    check(isinstance(device["nura"], bool), f"{device_id} must state whether the Nura repository is used")
     # mkinitfs copies custom_files verbatim from the rootfs root, so the paths are
     # root-relative and must not be able to escape it.
-    assert all(re.fullmatch(r"(usr/)?(lib|share)/[a-z0-9][a-z0-9._/-]*", path)
+    check(all(re.fullmatch(r"(usr/)?(lib|share)/[a-z0-9][a-z0-9._/-]*", path)
                for path in device.get("initramfs_files", [])), \
-        f"{device_id} lists an initramfs file that is not a root-relative library path"
-    assert device["nura_packages"] == [] or device["nura"], f"{device_id} lists Nura packages without enabling the repository"
+        f"{device_id} lists an initramfs file that is not a root-relative library path")
+    check(device["nura_packages"] == [] or device["nura"], f"{device_id} lists Nura packages without enabling the repository")
 nura = device_lock["nura"]
-assert re.fullmatch(r"v[0-9]{2}\.[0-9]{2}|main", nura["branch"]), "Nura must be pinned to a release branch"
-assert nura["mirror"].startswith("https://") and not nura["mirror"].endswith("/")
-assert re.fullmatch(r"[0-9a-f]{64}", nura["repository_key_sha256"])
-assert set(nura["arches"]) <= set(arches)
+check(re.fullmatch(r"v[0-9]{2}\.[0-9]{2}|main", nura["branch"]), "Nura must be pinned to a release branch")
+check(nura["mirror"].startswith("https://") and not nura["mirror"].endswith("/"))
+check(re.fullmatch(r"[0-9a-f]{64}", nura["repository_key_sha256"]))
+check(set(nura["arches"]) <= set(arches))
 # The Nura index is deliberately not pinned by hash: postmarketOS rebuilds a
 # release branch's index regularly, so device packages are checked against the
 # live index of the pinned branch instead (see scripts/check-packages.py).
-assert "index_sha256" not in nura, "The Nura repository index must not be pinned by sha256"
+check("index_sha256" not in nura, "The Nura repository index must not be pinned by sha256")
 # Every image uses the apps repository for the desktop's own software.
 apps = lock["apps"]
-assert apps["url"].startswith("https://") and not apps["url"].endswith("/")
-assert apps["repository_key"] == apps["url"] + "/uflinux-2026.ec384.pub"
-assert re.fullmatch(r"[0-9a-f]{64}", apps["repository_key_sha256"])
-assert set(apps["arches"]) == set(arches)
+check(apps["url"].startswith("https://") and not apps["url"].endswith("/"))
+check(apps["repository_key"] == apps["url"] + "/uflinux-2026.ec384.pub")
+check(re.fullmatch(r"[0-9a-f]{64}", apps["repository_key_sha256"]))
+check(set(apps["arches"]) == set(arches))
 # Like the Nura suite, the apps index is deliberately not pinned by hash: the
 # repository is republished whenever its packages are rebuilt, so the URL is the
 # stable input and the desktop's own software is checked against the live index
 # instead (see scripts/check-packages.py).
-assert "index_sha256" not in apps, "The apps repository index must not be pinned by sha256"
+check("index_sha256" not in apps, "The apps repository index must not be pinned by sha256")
 # uflinux-release ships the copy of the key that apk trusts on disk, so it has to
 # be byte-identical to the key published next to the repository index.
-assert hashlib.sha256((ROOT / "aports/uflinux/uflinux-2026.ec384.pub").read_bytes()).hexdigest() \
-    == apps["repository_key_sha256"], "The bundled apps key differs from the published one"
+check(hashlib.sha256((ROOT / "aports/uflinux/uflinux-2026.ec384.pub").read_bytes()).hexdigest() \
+    == apps["repository_key_sha256"], "The bundled apps key differs from the published one")
 for device_id, device in devices.items():
     if device["nura"]:
-        assert set(device["arches"]) <= set(nura["arches"]), f"{device_id} uses Nura on an unpinned architecture"
+        check(set(device["arches"]) <= set(nura["arches"]), f"{device_id} uses Nura on an unpinned architecture")
 for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-storage", ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
     ast.parse(path.read_text(), filename=str(path))
 for path in [*ROOT.glob("scripts/*.sh"), *ROOT.glob("tests/*.sh"), *ROOT.glob("profiles/*.sh"), *ROOT.glob("aports/*/APKBUILD"),
@@ -131,32 +176,32 @@ for path in (ROOT / "settings/data").iterdir():
         ET.parse(path)
 artwork = json.loads((ROOT / "config/artwork.lock.json").read_text())
 for name in artwork["logo"]["copies"]:
-    assert hashlib.sha512((ROOT / name).read_bytes()).hexdigest() == artwork["logo"]["sha512"], "Imported logo differs from its pinned original"
+    check(hashlib.sha512((ROOT / name).read_bytes()).hexdigest() == artwork["logo"]["sha512"], "Imported logo differs from its pinned original")
 for name in artwork["logotype"]["copies"]:
-    assert hashlib.sha512((ROOT / name).read_bytes()).hexdigest() == artwork["logotype"]["sha512"], "Imported boot logotype differs from its pinned original"
-assert (ROOT / "LICENSE").read_bytes() == (ROOT / "aports/uflinux/LICENSE").read_bytes()
+    check(hashlib.sha512((ROOT / name).read_bytes()).hexdigest() == artwork["logotype"]["sha512"], "Imported boot logotype differs from its pinned original")
+check((ROOT / "LICENSE").read_bytes() == (ROOT / "aports/uflinux/LICENSE").read_bytes())
 for name in ("greetd-installed.toml", "greetd-live.toml", "regreet.toml"):
     tomllib.loads((ROOT / "aports/uflinux" / name).read_text())
 subprocess.run([sys.executable, str(ROOT / "scripts/update-checksums.py"), "--check"], check=True)
 subprocess.run([sys.executable, str(ROOT / "scripts/settings-source.py"), "--check"], check=True)
 connman=(ROOT / "aports/connman/APKBUILD").read_text()
-assert lock["sources"]["connman"]["sha512"] in connman
+check(lock["sources"]["connman"]["sha512"] in connman)
 for name,digest in lock["connman"]["patches"].items():
-    assert hashlib.sha512((ROOT / "aports/connman" / name).read_bytes()).hexdigest()==digest
+    check(hashlib.sha512((ROOT / "aports/connman" / name).read_bytes()).hexdigest()==digest)
 regreet = (ROOT / "aports/uflinux-regreet/APKBUILD").read_text()
-assert lock["sources"]["uflinux-regreet"]["sha512"] in regreet
+check(lock["sources"]["uflinux-regreet"]["sha512"] in regreet)
 for name, digest in lock["uflinux-regreet"]["patches"].items():
-    assert hashlib.sha512((ROOT / "aports/uflinux-regreet" / name).read_bytes()).hexdigest() == digest
+    check(hashlib.sha512((ROOT / "aports/uflinux-regreet" / name).read_bytes()).hexdigest() == digest)
 recorder = (ROOT / "aports/gpu-screen-recorder/APKBUILD").read_text()
-assert lock["sources"]["gpu-screen-recorder"]["sha512"] in recorder
+check(lock["sources"]["gpu-screen-recorder"]["sha512"] in recorder)
 for name, digest in lock["gpu-screen-recorder"]["patches"].items():
-    assert hashlib.sha512((ROOT / "aports/gpu-screen-recorder" / name).read_bytes()).hexdigest() == digest
+    check(hashlib.sha512((ROOT / "aports/gpu-screen-recorder" / name).read_bytes()).hexdigest() == digest)
 # The Qualcomm Venus capture alignment has to stay in the patch that carries it,
 # and that patch has to be applied: without it the Iris encoder on qcs6490 shows
 # the padding artefact.
 venus = (ROOT / "aports/gpu-screen-recorder/0010-Encoder-align-v4l2-m2m-capture-for-Qualcomm-venus.patch").read_text()
-assert "VENUS_WIDTH_ALIGNMENT 128" in venus and "VENUS_HEIGHT_ALIGNMENT 32" in venus
-assert "0010-Encoder-align-v4l2-m2m-capture-for-Qualcomm-venus.patch" in recorder
+check("VENUS_WIDTH_ALIGNMENT 128" in venus and "VENUS_HEIGHT_ALIGNMENT 32" in venus)
+check("0010-Encoder-align-v4l2-m2m-capture-for-Qualcomm-venus.patch" in recorder)
 # Every app has to get all three window buttons. GTK reads gtk-decoration-layout
 # from the XDG system config dirs and from the sysconfdir, so the settings file
 # must be installed under both /etc/xdg and /etc for each toolkit; if either
@@ -164,19 +209,19 @@ assert "0010-Encoder-align-v4l2-m2m-capture-for-Qualcomm-venus.patch" in recorde
 uflinux_apkbuild = (ROOT / "aports/uflinux/APKBUILD").read_text()
 for path in ("/etc/xdg/gtk-3.0/settings.ini", "/etc/xdg/gtk-4.0/settings.ini",
              "/etc/gtk-3.0/settings.ini", "/etc/gtk-4.0/settings.ini"):
-    assert f'install -Dm644 "$srcdir/gtk-settings.ini" "$pkgdir{path}"' in uflinux_apkbuild, \
-        f"gtk-settings.ini must be installed to {path}"
-assert 'install -Dm644 "$srcdir/90-uflinux.gschema.override"' in uflinux_apkbuild
+    check(f'install -Dm644 "$srcdir/gtk-settings.ini" "$pkgdir{path}"' in uflinux_apkbuild, \
+        f"gtk-settings.ini must be installed to {path}")
+check('install -Dm644 "$srcdir/90-uflinux.gschema.override"' in uflinux_apkbuild)
 # The prompt ships as a profile.d drop-in that /etc/profile sources last, and
 # the desktop exports ENV so a non-login ash gets it too. If the drop-in is
 # renamed in only one of the three places, terminals silently keep the
 # upstream "host:dir # " prompt.
-assert 'install -Dm644 "$srcdir/uflinux-prompt.sh" "$pkgdir/etc/profile.d/30-uflinux-prompt.sh"' in uflinux_apkbuild
-assert "etc/profile.d/30-uflinux-prompt.sh" in uflinux_apkbuild, \
-    "uflinux-defaults must claim the profile.d prompt drop-in"
+check('install -Dm644 "$srcdir/uflinux-prompt.sh" "$pkgdir/etc/profile.d/30-uflinux-prompt.sh"' in uflinux_apkbuild)
+check("etc/profile.d/30-uflinux-prompt.sh" in uflinux_apkbuild, \
+    "uflinux-defaults must claim the profile.d prompt drop-in")
 for env_file in ("uflinux-session",):
-    assert "ENV=/etc/profile.d/30-uflinux-prompt.sh" in (ROOT / "aports/uflinux" / env_file).read_text(), \
-        f"{env_file} must export ENV so interactive ash loads the prompt"
+    check("ENV=/etc/profile.d/30-uflinux-prompt.sh" in (ROOT / "aports/uflinux" / env_file).read_text(), \
+        f"{env_file} must export ENV so interactive ash loads the prompt")
 # The tuning is only live if the split package that every image installs owns
 # the drop-ins: OpenRC applies /etc/sysctl.d and /usr/lib/modules-load.d,
 # and udev applies /usr/lib/udev/rules.d. Dropping
@@ -184,27 +229,27 @@ for env_file in ("uflinux-session",):
 # where no profile installs it, and the tuning silently stops applying.
 for path in ("/etc/sysctl.d/60-uflinux.conf", "/usr/lib/modules-load.d/uflinux-fq-codel.conf",
              "/usr/lib/udev/rules.d/60-uflinux-bfq.rules"):
-    assert f'"$pkgdir{path}"' in uflinux_apkbuild, \
-        f"the tuning drop-in must be installed to {path}"
+    check(f'"$pkgdir{path}"' in uflinux_apkbuild, \
+        f"the tuning drop-in must be installed to {path}")
 for claimed in ("etc/sysctl.d/60-uflinux.conf", "usr/lib/modules-load.d", "usr/lib/udev/rules.d"):
-    assert claimed in uflinux_apkbuild.split("defaults() {", 1)[1].split("\n}", 1)[0], \
-        f"uflinux-defaults must claim {claimed}"
+    check(claimed in uflinux_apkbuild.split("defaults() {", 1)[1].split("\n}", 1)[0], \
+        f"uflinux-defaults must claim {claimed}")
 # fq_codel is a module in the UFLinux kernel, so the qdisc default is inert
 # without the load list; and the congestion control must stay unset so the
 # kernel's BBRv3 default survives.
 sysctl = (ROOT / "aports/uflinux/uflinux-sysctl.conf").read_text()
-assert "vm.swappiness = 130" in sysctl.splitlines()
-assert "net.core.default_qdisc = fq_codel" in sysctl
-assert "net.ipv4.tcp_congestion_control =" not in sysctl, \
-    "Setting the congestion control here would override the kernel's BBRv3 default"
-assert (ROOT / "aports/uflinux/uflinux-fq-codel.conf").read_text().split() == ["sch_fq_codel"]
+check("vm.swappiness = 130" in sysctl.splitlines())
+check("net.core.default_qdisc = fq_codel" in sysctl)
+check("net.ipv4.tcp_congestion_control =" not in sysctl, \
+    "Setting the congestion control here would override the kernel's BBRv3 default")
+check((ROOT / "aports/uflinux/uflinux-fq-codel.conf").read_text().split() == ["sch_fq_codel"])
 # The drop-ins are inert unless the services that read them start, so both the
 # live overlay and the installed/device rootfs have to enable them at boot.
-assert "'modules boot'" in (ROOT / "profiles/genapkovl-uflinux.sh").read_text()
-assert "'sysctl boot'" in (ROOT / "profiles/genapkovl-uflinux.sh").read_text()
+check("'modules boot'" in (ROOT / "profiles/genapkovl-uflinux.sh").read_text())
+check("'sysctl boot'" in (ROOT / "profiles/genapkovl-uflinux.sh").read_text())
 device_rootfs = (ROOT / "profiles/device-rootfs.sh").read_text()
-assert "modules sysctl" in device_rootfs, \
-    "device rootfs must enable modules and sysctl at boot for the tuning to apply"
+check("modules sysctl" in device_rootfs, \
+    "device rootfs must enable modules and sysctl at boot for the tuning to apply")
 # Settings owns the search field in its header bar, so it cannot rely on the
 # environment for its buttons either: a theme or window manager that ships the
 # built-in "menu:close" layout would hide minimize and maximize. The plain GTK
@@ -212,174 +257,238 @@ assert "modules sysctl" in device_rootfs, \
 # asks the toolkit for the layout, which is why the image has to set it.
 settings_shell = (ROOT / "settings/shared/widgets.rs").read_text()
 pila = tomllib.loads((ROOT / "aports/uflinux/pila.toml").read_text())
-assert pila["button-layout"] == ":minimize,maximize,close"
-assert pila["direct-scanout"] and pila["render-late"] and not pila["tearing"]
-assert not pila["shadow"]["enabled"] and not pila["animations"]["enabled"]
-assert pila["dynamic-workspaces"] is False and pila["workspaces"] == 1
-assert not pila["overview"]["hot-corner"]
-assert pila["bindings"]["Super+Tab"] == "overview"
+check(pila["button-layout"] == ":minimize,maximize,close")
+check(pila["direct-scanout"] and pila["render-late"] and not pila["tearing"])
+check(not pila["shadow"]["enabled"] and not pila["animations"]["enabled"])
+check(pila["dynamic-workspaces"] is False and pila["workspaces"] == 1)
+check(not pila["overview"]["hot-corner"])
+check(pila["bindings"]["Super+Tab"] == "overview")
 for key in ("Super+s", "XF86Search"):
-    assert pila["bindings"][key]["action"] == "spawn uflinux-desktop --search"
-assert pila["tiling"]["enabled"] and pila["bindings"]["Super+z"] == "show-snap-layouts"
+    check(pila["bindings"][key]["action"] == "spawn uflinux-desktop --search")
+check(pila["tiling"]["enabled"] and pila["bindings"]["Super+z"] == "show-snap-layouts")
 recipe = (ROOT / "aports/pila/APKBUILD").read_text()
-assert (ROOT / "settings/core/src/tiling.rs").read_bytes() == (ROOT / "aports/pila/tiling.rs").read_bytes(), \
-    "Keep the Pila and Settings layout models in sync"
+check((ROOT / "settings/core/src/tiling.rs").read_bytes() == (ROOT / "aports/pila/tiling.rs").read_bytes(), \
+    "Keep the Pila and Settings layout models in sync")
 for key in ("pila", "pila-vendor"):
-    assert lock["sources"][key]["sha512"] in recipe
+    check(lock["sources"][key]["sha512"] in recipe)
 pila_sources = shlex.split(re.search(r'^source="([^"]+)"', recipe, re.M).group(1))
 for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-adaptive-vblank.patch", "uflinux-pacing.patch",
              "uflinux-native-gles.patch", "uflinux-redraw.patch", "uflinux-motion.patch",
              "uflinux-uploads.patch", "uflinux-window-events.patch", "uflinux-workspaces.patch",
              "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
              "uflinux-vulkan.patch", "vulkan-probe.c"):
-    assert pila_sources.count(name) == 1, f"List {name} once in Pila's source array"
+    check(pila_sources.count(name) == 1, f"List {name} once in Pila's source array")
     digest = hashlib.sha512((ROOT / "aports/pila" / name).read_bytes()).hexdigest()
-    assert f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}"
+    check(f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}")
 gtk_layout = ":minimize,maximize,close"
 gtk_settings = (ROOT / "aports/uflinux/gtk-settings.ini").read_text().splitlines()
-assert f"gtk-decoration-layout={gtk_layout}" in gtk_settings
-assert f'header.set_decoration_layout(Some("{gtk_layout}"))' in settings_shell, \
-    "The Settings header bar must omit the icon and retain all three window buttons"
-assert "set_show_title_buttons(true)" in settings_shell, \
-    "The Settings header bar must show its window buttons"
+check(f"gtk-decoration-layout={gtk_layout}" in gtk_settings)
+check(f'header.set_decoration_layout(Some("{gtk_layout}"))' in settings_shell, \
+    "The Settings header bar must omit the icon and retain all three window buttons")
+check("set_show_title_buttons(true)" in settings_shell, \
+    "The Settings header bar must show its window buttons")
 override = (ROOT / "aports/uflinux/90-uflinux.gschema.override").read_text()
-assert f"button-layout='{gtk_layout}'" in override, \
-    "the image must set the window-button layout the libadwaita header follows"
-assert "color-scheme='prefer-dark'" in override, \
-    "the image must set the colour scheme AdwStyleManager and GTK both read"
+check(f"button-layout='{gtk_layout}'" in override, \
+    "the image must set the window-button layout the libadwaita header follows")
+check("color-scheme='prefer-dark'" in override, \
+    "the image must set the colour scheme AdwStyleManager and GTK both read")
 portal = (ROOT / "settings/desktop/data/uflinux.portal").read_text()
-assert "DBusName=org.freedesktop.impl.portal.desktop.uflinux" in portal
-assert len(re.findall(r"org.freedesktop.impl.portal.\w+;", portal)) == 13
+check("DBusName=org.freedesktop.impl.portal.desktop.uflinux" in portal)
+check(len(re.findall(r"org.freedesktop.impl.portal.\w+;", portal)) == 13)
 cursors = (ROOT / "aports/simp1e-cursors/APKBUILD").read_text()
 for source in ("simp1e-cursors", "cursor-generator"):
-    assert lock["sources"][source]["sha512"] in cursors, f"simp1e-cursors recipe must pin {source}"
-assert f'pkgver={lock["simp1e-cursors"]["version"]}\n' in cursors
+    check(lock["sources"][source]["sha512"] in cursors, f"simp1e-cursors recipe must pin {source}")
+check(f'pkgver={lock["simp1e-cursors"]["version"]}\n' in cursors)
 # The vendored recipe only builds the desktop default and its base theme.
-assert "--include=Simp1e.txt,Simp1e-Adw-Dark.txt,cursors.svg" in cursors
-assert 'subpackages="$pkgname-adw-dark:adw_dark"' in cursors
+check("--include=Simp1e.txt,Simp1e-Adw-Dark.txt,cursors.svg" in cursors)
+check('subpackages="$pkgname-adw-dark:adw_dark"' in cursors)
 # abuild only adds an automatic dependency on the main package for the suffixes
 # it knows about, so the variant has to ask for the base scheme itself. Without
 # it the base package is published but never reaches an image, and the publish
 # gate refuses the release.
-assert 'depends="$pkgname=$pkgver-r$pkgrel"' in cursors.split("adw_dark() {", 1)[1]
+check('depends="$pkgname=$pkgver-r$pkgrel"' in cursors.split("adw_dark() {", 1)[1])
 # The generator sanitizes scheme names, so the built directory is hyphenated.
-assert 'mv "$pkgdir"/usr/share/icons/Simp1e-Adw-Dark ' in cursors
+check('mv "$pkgdir"/usr/share/icons/Simp1e-Adw-Dark ' in cursors)
+# A software centre shows this catalogue instead of the window, so it has to name the
+# version the workspace builds, the launcher the recipe installs, and the domain the
+# catalogues are installed under; none of the three is checked anywhere else.
+metainfo = (ROOT / "settings/data/metainfo/org.uflinux.Settings.metainfo.xml").read_text()
+check(f'<release version="{lock["settings"]["version"]}"' in metainfo, \
+    "the AppStream catalogue describes another Settings than the source lock pins")
+check('launchable type="desktop-id">org.uflinux.Settings.desktop<' in metainfo, \
+    "the AppStream catalogue must point at the launcher the recipe installs")
+check('<translation type="gettext">uflinux-settings</translation>' in metainfo, \
+    "the AppStream catalogue must name the gettext domain the catalogues are installed under")
 # The Settings window requires libadwaita at the same API floor as the file
 # manager, the library the resident desktop shell links stays free of it, and so
 # do the daemon and the privileged helper.
 settings_lock = (ROOT / "settings/Cargo.lock").read_text()
-assert "libadwaita" in settings_lock, "the Settings window must depend on libadwaita"
-assert 'features = ["v1_9", "gtk_v4_20"]' in (ROOT / "settings/app/Cargo.toml").read_text(), \
-    "the Settings window must keep the file manager's libadwaita API floor"
+check("libadwaita" in settings_lock, "the Settings window must depend on libadwaita")
+check('features = ["v1_9", "gtk_v4_20"]' in (ROOT / "settings/app/Cargo.toml").read_text(), \
+    "the Settings window must keep the file manager's libadwaita API floor")
 for manifest in ("settings/ui/Cargo.toml", "settings/desktop/Cargo.toml", "settings/daemon/Cargo.toml",
                  "settings/system/Cargo.toml"):
     dependencies = tomllib.loads((ROOT / manifest).read_text()).get("dependencies", {})
     linked = {name for name, spec in dependencies.items()
               if "adwaita" in name or "adwaita" in str(spec)}
-    assert not linked, f"{manifest} must not depend on libadwaita, links {linked}"
+    check(not linked, f"{manifest} must not depend on libadwaita, links {linked}")
+# Every image upgrades its package manager to this recipe, and the bootstrap that makes
+# an old system able to read this feed installs the asset the toolchain builds, so the
+# recipe, the toolchain, the bootstrap script and the shared fetcher have to name one
+# version. The source lock is the one place that version is written down.
+apk_tools = (ROOT / "aports/apk-tools/APKBUILD").read_text()
+for variable, key in (("pkgver", "version"), ("pkgrel", "revision")):
+    check(f'{variable}={lock["apk-tools"][key]}\n' in apk_tools, \
+        f"apk-tools {variable} differs from the source lock")
+check(f'/apk-tools-$pkgver-r$pkgrel/' in apk_tools, \
+    "the recipe must name its release asset with its own revision, not a literal one")
+toolchain = (ROOT / "repository/toolchain/package.sh").read_text()
+check('lock_value apk-tools version' in toolchain and 'apk-tools-v$pkgver.tar.gz' in toolchain, \
+    "the bootstrap toolchain must take its version from the source lock")
+check(f'apk-tools-v{lock["apk-tools"]["version"]}.tar.gz' \
+    in (ROOT / "repository/toolchain/SHA512SUMS").read_text(), \
+    "the bootstrap toolchain checksums must cover the locked apk-tools archive")
+check(f'version={lock["apk-tools"]["version"]}-r{lock["apk-tools"]["revision"]}\n' \
+    in (ROOT / "repository/toolchain/bootstrap.sh").read_text(), \
+    "the bootstrap script installs another apk-tools than the recipe builds")
+import apk3
+check(apk3.VERSION == f'{lock["apk-tools"]["version"]}-r{lock["apk-tools"]["revision"]}', \
+    "the shared fetcher downloads another apk-tools than the recipe builds")
+check(apk3.FINGERPRINT == lock["apps"]["repository_key_sha256"], \
+    "the shared fetcher pins another key than the source lock does")
+# The apps repository ships this same file to sign its own packages; it is a copy, not a
+# submodule, so it drifts silently the moment the original grows a fix.
+apps_apk3 = ROOT.parent / "apps/scripts/apk3.py"
+if apps_apk3.is_file():
+    check(apps_apk3.read_bytes() == (ROOT / "scripts/apk3.py").read_bytes(), \
+        "apps/scripts/apk3.py must stay identical to scripts/apk3.py")
+else:
+    skip("apps/scripts/apk3.py: the apps repository is not checked out beside this one")
+# The workflow publishes the asset this recipe downloads. package.sh takes the version, the
+# revision and the Alpine series from this lock, so the workflow has to read the lock too: a
+# bump that edits the lock and leaves the workflow alone publishes the new binary under the
+# old tag, and --verify-tag then verifies the wrong one.
+workflow = (ROOT / ".github/workflows/apk-tools.yml").read_text()
+check("config/sources.lock.json" in workflow,
+      "apk-tools.yml must name its release from the source lock, not from a copy of the version")
+check(not re.search(r"apk-tools-3\.[0-9]", workflow),
+      "apk-tools.yml hardcodes an apk-tools version the lock already states")
+check('"$PWD/config:/config:ro"' in workflow,
+      "apk-tools.yml must mount config: package.sh reads the source lock inside the container")
 musl = (ROOT / "aports/musl/APKBUILD").read_text()
 for variable, key in (("pkgver", "version"), ("pkgrel", "revision"), ("_upstreamver", "upstream_version"),
                       ("_mimallocver", "mimalloc_version"),
                       ("_glibc_stringver", "glibc_string_version")):
-    assert f'{variable}={lock["musl"][key]}\n' in musl, f"musl {variable} differs from the source lock"
+    check(f'{variable}={lock["musl"][key]}\n' in musl, f"musl {variable} differs from the source lock")
 mimalloc = lock["sources"]["mimalloc"]
-assert re.fullmatch(r"[0-9a-f]{40}", mimalloc["commit"]), "mimalloc must pin a full Git commit"
-assert mimalloc["sha512"] in musl, "musl must verify the locked mimalloc archive"
+check(re.fullmatch(r"[0-9a-f]{40}", mimalloc["commit"]), "mimalloc must pin a full Git commit")
+check(mimalloc["sha512"] in musl, "musl must verify the locked mimalloc archive")
 glibc_string = lock["sources"]["glibc-string"]
-assert glibc_string["sha512"] in musl, "musl must verify the locked glibc-string archive"
-assert glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
+check(glibc_string["sha512"] in musl, "musl must verify the locked glibc-string archive")
+check(glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
-)
+))
 for origin in ("pila", "musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-setup-cage", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
-    assert recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix"
+    check(recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix")
 for name, digest in lock["image"]["patches"].items():
-    assert hashlib.sha512((ROOT / "patches" / name).read_bytes()).hexdigest() == digest
+    check(hashlib.sha512((ROOT / "patches" / name).read_bytes()).hexdigest() == digest)
 profile=tomllib.loads((ROOT / "settings/Cargo.toml").read_text())["profile"]["release"]
 recipe=(ROOT / "aports/uflinux-settings/APKBUILD").read_text()
 for setting in ("codegen-units", "panic"):
     variable="CARGO_PROFILE_RELEASE_"+setting.upper().replace("-","_")
-    assert f"export {variable}={profile[setting]}" in recipe, f"abuild must enforce {variable}"
-assert "export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in recipe, "Settings must build with -Os"
-assert re.search(r"^export CARGO_PROFILE_RELEASE_LTO=\S+", recipe, re.M), "abuild must set LTO"
+    check(f"export {variable}={profile[setting]}" in recipe, f"abuild must enforce {variable}")
+check("export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in recipe, "Settings must build with -Os")
+check(re.search(r"^export CARGO_PROFILE_RELEASE_LTO=\S+", recipe, re.M), "abuild must set LTO")
 for origin in ("uflinux-regreet",):
-    assert "export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in (ROOT / "aports" / origin / "APKBUILD").read_text(), \
-        f"{origin} must build with -Os"
+    check("export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in (ROOT / "aports" / origin / "APKBUILD").read_text(), \
+        f"{origin} must build with -Os")
 for origin in ("connman", "gpu-screen-recorder"):
     recipe = (ROOT / "aports" / origin / "APKBUILD").read_text()
     for flag in ("clang-23", "-O3", "-flto=full", "-fprofile-generate", "-fprofile-use=", "llvm-bolt"):
-        assert flag in recipe, f"{origin} recipe is missing {flag}"
-assert "debug" not in profile, "Settings release profile must use Cargo's default debug level"
+        check(flag in recipe, f"{origin} recipe is missing {flag}")
+check("debug" not in profile, "Settings release profile must use Cargo's default debug level")
 for origin in ("uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe = (ROOT / "aports" / origin / "APKBUILD").read_text()
-    assert "unset CARGO_PROFILE_RELEASE_DEBUG" in recipe, f"{origin} must clear abuild's debug override"
+    check("unset CARGO_PROFILE_RELEASE_DEBUG" in recipe, f"{origin} must clear abuild's debug override")
 # Every boot entry is rendered by the one generator, and it has to append the
 # mitigation policy unconditionally: an entry that omits the token silently
 # boots with the kernel default, which is the slow choice the product decided
 # against. The shipped policy is the default, and the Settings recipe has to
 # install it, since the generator and the privileged helper both read it.
 menu = (ROOT / "aports/uflinux/uflinux-boot-menu").read_text()
-assert "printf 'mitigations=%s ' \"$(mitigations_policy)\"" in menu, \
-    "boot_arguments must append the mitigation policy for every boot mode"
-assert "mitigations=*)" in menu, "boot_arguments must strip an inherited mitigations word"
+check("printf 'mitigations=%s ' \"$(mitigations_policy)\"" in menu, \
+    "boot_arguments must append the mitigation policy for every boot mode")
+check("mitigations=*)" in menu, "boot_arguments must strip an inherited mitigations word")
 # Whether the entries are drawn at all is one rewriteable line, so the privileged
 # helper can change it without touching an entry, and everything that repaints
 # the screen has to sit behind it rather than beside it.
-assert "set uflinux_menu=$visible" in menu, \
-    "the generator must record the menu decision on the line the helper rewrites"
-assert '$uflinux_menu" = 1' in menu, "the menu decision must guard a conditional block"
+check("set uflinux_menu=$visible" in menu, \
+    "the generator must record the menu decision on the line the helper rewrites")
+check('$uflinux_menu" = 1' in menu, "the menu decision must guard a conditional block")
 for repaint in ("set timeout=$timeout", "set timeout_style=menu", "set gfxmode=",
                 "loadfont", "gfxterm", "set theme="):
-    assert menu.index('$uflinux_menu" = 1') < menu.index(repaint), \
-        f"{repaint} must sit behind the menu guard, or a hidden menu still repaints"
+    check(menu.index('$uflinux_menu" = 1') < menu.index(repaint), \
+        f"{repaint} must sit behind the menu guard, or a hidden menu still repaints")
 shipped_policy = (ROOT / "settings/data/uflinux-boot.conf").read_text()
-assert "mitigations=off" in shipped_policy, \
-    "The shipped boot policy must disable the mitigations"
+check("mitigations=off" in shipped_policy, \
+    "The shipped boot policy must disable the mitigations")
 # The file explains both tokens in comments, so the checks that run inside the VM
 # have to count assignments rather than occurrences of the literal.
 records = {key: value for key, _, value in
            (line.partition("=") for line in shipped_policy.splitlines()) if key.strip()}
-assert records.get("mitigations") == "off", \
-    "The shipped boot policy must carry exactly one mitigations assignment"
-assert records.get("boot_menu") == "menu", \
-    "The packaged boot policy must default to a visible menu"
+check(records.get("mitigations") == "off", \
+    "The shipped boot policy must carry exactly one mitigations assignment")
+check(records.get("boot_menu") == "menu", \
+    "The packaged boot policy must default to a visible menu")
 installer = (ROOT / "aports/uflinux-install/uflinux-install").read_text()
-assert "UFLINUX_BOOT_MENU=boot_menu(records)" in installer, \
-    "The installer must decide the menu of the machine it installs"
-assert 'write(target, "etc/uflinux/boot.conf", boot_policy(records))' in installer, \
-    "The installer must record the whole policy of the machine it installs"
+check("UFLINUX_BOOT_MENU=boot_menu(records)" in installer, \
+    "The installer must decide the menu of the machine it installs")
+check('write(target, "etc/uflinux/boot.conf", boot_policy(records))' in installer, \
+    "The installer must record the whole policy of the machine it installs")
 # The media's own package ships the policy file with the media's own choice in
 # it, so the installer may only read the target's record before the packages
 # land; reading it afterwards makes every installed machine show the menu.
-assert 'boot_records = policy_file(target / "etc/uflinux/boot.conf")' in installer, \
-    "The installer must read the target's own boot policy before its packages land"
-assert "install_grub(target, plan, boot_records)" in installer, \
-    "The boot loader must be generated from what was read, not from what arrived"
+check('boot_records = policy_file(target / "etc/uflinux/boot.conf")' in installer, \
+    "The installer must read the target's own boot policy before its packages land")
+check("install_grub(target, plan, boot_records)" in installer, \
+    "The boot loader must be generated from what was read, not from what arrived")
 # apk keeps a copy of every package it installs in its cache directory, so an
 # installation needs room for its whole download set as well as for the files
 # themselves, and where that room is depends on how the installer was reached: a
 # PowerPC machine ran out of space against a target with 19 GiB free. The cache
 # therefore belongs to the target while setup-disk runs, and the copies go with it.
-assert 'run("mount", "--bind", str(target_cache), str(live_cache))' in installer, \
-    "The installer must keep apk's package copies on the machine it installs"
-assert 'subprocess.run(["umount", str(live_cache)], check=False)' in installer, \
-    "The installer must put the live system's own cache back whatever setup-disk did"
+check('run("mount", "--bind", str(target_cache), str(live_cache))' in installer, \
+    "The installer must keep apk's package copies on the machine it installs")
+check('subprocess.run(["umount", str(live_cache)], check=False)' in installer, \
+    "The installer must put the live system's own cache back whatever setup-disk did")
 # The installer writes the record without the help of the Settings helper, so the
 # two explanations of it are two copies of one sentence; a change to either has to
 # change the other, or an installed machine explains itself differently forever.
 explains = "boots straight through GRUB; boot_menu=menu shows the entries."
-assert explains in installer, "the installer must explain the token it records"
-assert explains in (ROOT / "settings/core/src/boot.rs").read_text(), \
-    "the Settings helper must explain the token the way the installer does"
+check(explains in installer, "the installer must explain the token it records")
+check(explains in (ROOT / "settings/core/src/boot.rs").read_text(), \
+    "the Settings helper must explain the token the way the installer does")
 settings_recipe = (ROOT / "aports/uflinux-settings/APKBUILD").read_text()
-assert 'install -Dm644 data/uflinux-boot.conf "$pkgdir/etc/uflinux/boot.conf"' in settings_recipe, \
-    "uflinux-settings must install the default boot policy"
-assert "org.uflinux.settings.boot-options" in \
+check('install -Dm644 data/uflinux-boot.conf "$pkgdir/etc/uflinux/boot.conf"' in settings_recipe, \
+    "uflinux-settings must install the default boot policy")
+check("org.uflinux.settings.boot-options" in \
     (ROOT / "settings/data/org.uflinux.settings.policy").read_text(), \
-    "The boot options action needs its own polkit identity"
+    "The boot options action needs its own polkit identity")
 for path in (ROOT / ".github/workflows").glob("*.yml"):
     for action in re.findall(r"uses:\s*([^\s#]+)", path.read_text()):
         if not action.startswith("./"):
-            assert re.fullmatch(r"[\w/-]+@[0-9a-f]{40}", action), f"Unpinned action: {action}"
-subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], cwd=ROOT, check=True)
-print("Static checks passed")
+            check(re.fullmatch(r"[\w/-]+@[0-9a-f]{40}", action), f"Unpinned action: {action}")
+if not args.list_skipped:
+    print(f"Static checks passed: {check.count}")
+# The suites are loaded in this process so that a skipped check can be reported with
+# its reason: `python3 -m unittest` only counts them.
+os.chdir(ROOT)
+result = unittest.TextTestRunner().run(
+    unittest.TestLoader().discover("tests", pattern="test_*.py", top_level_dir=str(ROOT / "tests")))
+skipped.extend(f"{test.id()}: {reason}" for test, reason in result.skipped)
+print("Skipped:" if skipped else "Skipped: none")
+for reason in sorted(skipped):
+    print(f"  {reason}")
+if not result.wasSuccessful():
+    raise SystemExit(1)

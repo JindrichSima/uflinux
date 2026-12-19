@@ -12,7 +12,7 @@ pub struct WindowTiling {
 impl WindowTiling {
     pub fn validate(&self) -> Result<(), String> {
         if self.gaps > 128 {
-            return Err("Window gaps must be between 0 and 128 pixels".into());
+            return Err(crate::mark("Window gaps must be between 0 and 128 pixels").into());
         }
         self.tiling.validate()
     }
@@ -123,6 +123,12 @@ pub struct BluetoothPrompt {
     pub input: bool,
     pub display: bool,
 }
+/// The `status` a transfer carries while the remote side has offered a file and
+/// the user has not answered yet. The UI keys its accept button off this value,
+/// so it is a contract between two processes rather than display text, and it is
+/// spelled once: rewording it on either side would silently remove the button.
+pub const TRANSFER_INCOMING: &str = "Incoming";
+
 #[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct BluetoothTransfer {
     pub id: String,
@@ -376,12 +382,18 @@ pub struct Brightness {
 
 impl Brightness {
     pub fn short_label(&self) -> &str {
-        self.model.as_deref().filter(|model| !model.is_empty()).unwrap_or(&self.name)
+        self.model
+            .as_deref()
+            .filter(|model| !model.is_empty())
+            .unwrap_or(&self.name)
     }
 
     pub fn label(&self) -> String {
-        if self.short_label() == self.name { self.name.clone() }
-        else { format!("{} ({})", self.short_label(), self.name) }
+        if self.short_label() == self.name {
+            self.name.clone()
+        } else {
+            format!("{} ({})", self.short_label(), self.name)
+        }
     }
 }
 
@@ -401,7 +413,11 @@ pub struct MonitorInfo {
 impl MonitorInfo {
     pub fn label(&self) -> String {
         let device = self.connector.as_deref().unwrap_or(&self.device);
-        if self.model.is_empty() { device.into() } else { format!("{} ({device})", self.model) }
+        if self.model.is_empty() {
+            device.into()
+        } else {
+            format!("{} ({device})", self.model)
+        }
     }
 }
 
@@ -438,7 +454,13 @@ pub struct MonitorFeature {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
-pub enum MonitorFeatureKind { Range, Choice, Action, Raw, Table }
+pub enum MonitorFeatureKind {
+    Range,
+    Choice,
+    Action,
+    Raw,
+    Table,
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -476,7 +498,7 @@ pub enum MonitorRequest {
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 pub struct Appearance {
     #[serde(default)]
-    pub desktop:crate::desktop::Desktop,
+    pub desktop: crate::desktop::Desktop,
     #[serde(default = "previews_enabled")]
     pub window_previews: bool,
     pub wallpapers: Vec<Wallpaper>,
@@ -505,7 +527,7 @@ impl Appearance {
 impl Default for Appearance {
     fn default() -> Self {
         Self {
-            desktop:Default::default(),
+            desktop: Default::default(),
             window_previews: true,
             wallpapers: vec![Wallpaper {
                 output: "*".into(),
@@ -1458,20 +1480,57 @@ pub enum Action {
     BluetoothScan {},
     BluetoothStopScan {},
     BluetoothCancelPair {},
-    BluetoothReply { id: u64, answer: Option<String> },
-    BluetoothRename { device: String, alias: String },
-    BluetoothRefresh { device: String },
+    BluetoothReply {
+        id: u64,
+        answer: Option<String>,
+    },
+    BluetoothRename {
+        device: String,
+        alias: String,
+    },
+    BluetoothRefresh {
+        device: String,
+    },
     /// A visible quick panel requests one read. Only details supply a path.
-    BluetoothPoll { device: Option<String> },
-    BluetoothActivity { device: String },
-    BluetoothUnlock { device: String, key: String, remember: bool },
-    BluetoothPreferences { device: String, preferences: crate::DevicePreferences },
-    BluetoothPreset { device: String, name: String },
-    BluetoothAlerts { device: String, alerts: WatchAlerts },
-    BluetoothControl { device: String, id: String, value: String },
-    BluetoothReceive { enabled: bool },
-    BluetoothSend { device: String, files: Vec<String> },
-    BluetoothTransfer { id: String, accept: bool },
+    BluetoothPoll {
+        device: Option<String>,
+    },
+    BluetoothActivity {
+        device: String,
+    },
+    BluetoothUnlock {
+        device: String,
+        key: String,
+        remember: bool,
+    },
+    BluetoothPreferences {
+        device: String,
+        preferences: crate::DevicePreferences,
+    },
+    BluetoothPreset {
+        device: String,
+        name: String,
+    },
+    BluetoothAlerts {
+        device: String,
+        alerts: WatchAlerts,
+    },
+    BluetoothControl {
+        device: String,
+        id: String,
+        value: String,
+    },
+    BluetoothReceive {
+        enabled: bool,
+    },
+    BluetoothSend {
+        device: String,
+        files: Vec<String>,
+    },
+    BluetoothTransfer {
+        id: String,
+        accept: bool,
+    },
     BluetoothPair {
         device: String,
     },
@@ -1564,7 +1623,9 @@ pub enum Action {
     SetAppearance {
         appearance: Appearance,
     },
-    SetTiling { settings: WindowTiling },
+    SetTiling {
+        settings: WindowTiling,
+    },
     ResetTiling {},
     SetScreenCapture {
         screen_capture: ScreenCapture,
@@ -1712,7 +1773,9 @@ pub enum NvidiaSystemAction {
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "operation", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum SystemAction {
-    Bluetooth { enabled: bool },
+    Bluetooth {
+        enabled: bool,
+    },
     Status {},
     PowerStatus {},
     SetPowerProfile {
@@ -1740,7 +1803,9 @@ pub enum SystemAction {
     SetTimeSync {
         enabled: bool,
     },
-    Monitor { monitor: MonitorRequest },
+    Monitor {
+        monitor: MonitorRequest,
+    },
     DdcDiscover {},
     DdcBrightness {
         id: String,
@@ -1812,7 +1877,7 @@ impl PowerProfile {
             "performance" => Ok(Self::Performance),
             "balanced" => Ok(Self::Balanced),
             "power-saver" => Ok(Self::PowerSaver),
-            _ => Err("Choose power-saver, balanced or performance".into()),
+            _ => Err(crate::mark("Choose power-saver, balanced or performance").into()),
         }
     }
 }
@@ -1877,7 +1942,7 @@ impl Mitigations {
         match s.trim() {
             "off" => Ok(Self::Off),
             "auto" => Ok(Self::Auto),
-            _ => Err("Choose mitigations off or auto".into()),
+            _ => Err(crate::mark("Choose mitigations off or auto").into()),
         }
     }
 }
@@ -1921,7 +1986,7 @@ impl BootMenu {
         match digit.trim() {
             "1" => Ok(Self::Menu),
             "0" => Ok(Self::Hidden),
-            _ => Err("Choose boot-menu show or hide".into()),
+            _ => Err(crate::mark("Choose boot-menu show or hide").into()),
         }
     }
     pub fn from_visible(visible: bool) -> Self {
@@ -1931,7 +1996,7 @@ impl BootMenu {
         match s.trim() {
             "menu" => Ok(Self::Menu),
             "hidden" => Ok(Self::Hidden),
-            _ => Err("Choose boot_menu menu or hidden".into()),
+            _ => Err(crate::mark("Choose boot_menu menu or hidden").into()),
         }
     }
 }

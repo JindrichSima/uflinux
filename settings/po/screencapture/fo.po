@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Faroese\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Gluggagap skal vera millum 0 og 128 pixelar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "Vindugoymt (skjótmyndir bert)"
 
 msgid "Area"
 msgstr "Øki"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Vel orkusparnað, javnvág ella framgongd"
+
+msgid "Choose mitigations off or auto"
+msgstr "Vel mitigations off ella auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Vel víst ella fjalist fyri uppstartarvalmyndini"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Vel boot_menu menu ella hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "Upptøkan varð av, áðrenn biðingin varð liðug"
@@ -33,14 +49,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - skjótmynd og skíggsupptøka\n"
 "\n"
@@ -50,17 +69,33 @@ msgstr ""
 "  uflinux-screencapture --record [options]       Byrja eina upptøku\n"
 "\n"
 "Valmøguleikar:\n"
-"  --target screen|window|area   Vindugoymt er bert til skjótmyndir (sjálvgefið: úr stillingum)\n"
+"  --target screen|window|area   Vindugoymt er bert til skjótmyndir "
+"(sjálvgefið: úr stillingum)\n"
 "  --delay SECONDS               Afturkall áðrenn fangandi (hægst 30)\n"
 "  --stop                        Støðga virku upptøkuna\n"
 "  --silent                      Ikki vísa boð á misriki\n"
 "  -h, --help                    Vís hesa hjálp\n"
 "\n"
-"Skjótmyndir og upptøkur nýta teigin, sum er stilltur í Stillingum. Um Vindugoymt\n"
+"Skjótmyndir og upptøkur nýta teigin, sum er stilltur í Stillingum. Um "
+"Vindugoymt\n"
 "er valt har, biður upptøka um eitt øki. Stýr upptøkuni frá uppgávustrikuni."
+
+msgid "Screen recording"
+msgstr "Skíggjarupptøka"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Goymir sum MP4 tí ongin WebM hardverukodari er til taks."
 
 msgid "--delay needs a value"
 msgstr "--delay krevur eitt gildi"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "ógild bíðitíð: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "bíðitíðin kann í mesta lagi vera {max} sekund"
 
 msgid "--target needs a value"
 msgstr "--target krevur eitt gildi"
@@ -100,9 +135,3 @@ msgstr "Skjótmynd av skíggi"
 
 msgid "Take a screenshot or record the screen"
 msgstr "Tek ein skjótmynd ella taka upptøku av skígginum"
-
-msgid "Screen recording"
-msgstr "Skíggjarupptøka"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Goymir sum MP4 tí ongin WebM hardverukodari er til taks."

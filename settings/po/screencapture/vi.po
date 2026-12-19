@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Vietnamese\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Kênh giữa các cửa sổ phải từ 0 đến 128 pixel"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "Cửa sổ (chỉ dành cho chụp màn hình)"
 
 msgid "Area"
 msgstr "Vùng"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Hãy chọn power-saver, balanced hoặc performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Hãy chọn mitigations là off hoặc auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Hãy chọn hiện hoặc ẩn menu khởi động"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Hãy chọn boot_menu là menu hoặc hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "Trình ghi đã thoát trước khi yêu cầu hoàn tất"
@@ -33,14 +49,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - chụp màn hình và ghi hình màn hình\n"
 "\n"
@@ -50,18 +69,36 @@ msgstr ""
 "  uflinux-screencapture --record [options]       Bắt đầu ghi\n"
 "\n"
 "Tùy chọn:\n"
-"  --target screen|window|area   Cửa sổ chỉ dành cho chụp màn hình (mặc định: từ cài đặt)\n"
-"  --delay SECONDS               Thời gian chờ thêm trước khi chụp (tối đa 30)\n"
+"  --target screen|window|area   Cửa sổ chỉ dành cho chụp màn hình (mặc định: "
+"từ cài đặt)\n"
+"  --delay SECONDS               Thời gian chờ thêm trước khi chụp (tối đa "
+"30)\n"
 "  --stop                        Dừng bản ghi đang hoạt động\n"
 "  --silent                      Không hiển thị thông báo khi thất bại\n"
 "  -h, --help                    Hiển thị trợ giúp này\n"
 "\n"
-"Chụp màn hình và bản ghi sử dụng thư mục được cấu hình trong Cài đặt. Khi chọn Cửa\n"
-"sổ ở đó, việc ghi hình sẽ yêu cầu chọn một vùng. Điều khiển bản ghi từ thanh tác\n"
+"Chụp màn hình và bản ghi sử dụng thư mục được cấu hình trong Cài đặt. Khi "
+"chọn Cửa\n"
+"sổ ở đó, việc ghi hình sẽ yêu cầu chọn một vùng. Điều khiển bản ghi từ thanh "
+"tác\n"
 "vụ."
+
+msgid "Screen recording"
+msgstr "Ghi hình màn hình"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Đang lưu dưới dạng MP4 vì không có bộ mã hóa phần cứng WebM."
 
 msgid "--delay needs a value"
 msgstr "--delay cần một giá trị"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "độ trễ không hợp lệ: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "độ trễ phải tối đa {max} giây"
 
 msgid "--target needs a value"
 msgstr "--target cần một giá trị"
@@ -102,9 +139,3 @@ msgstr "Chụp màn hình"
 
 msgid "Take a screenshot or record the screen"
 msgstr "Chụp màn hình hoặc ghi màn hình"
-
-msgid "Screen recording"
-msgstr "Ghi hình màn hình"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Đang lưu dưới dạng MP4 vì không có bộ mã hóa phần cứng WebM."

@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Rikomencez"
+
+msgid "Shut down"
+msgstr "Extinguez"
+
 msgid "Installer request too large"
 msgstr "Instalero-petado tro granda"
 
@@ -264,8 +270,7 @@ msgstr "↑↓ Movar · ←→ Chanjar · Enter/Spaco Aktivizar"
 
 msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"La instalado dauro en Angla. Via skribotabulo uzos la choizita linguo."
+msgstr "La instalado dauro en Angla. Via skribotabulo uzos la choizita linguo."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
@@ -280,20 +285,14 @@ msgstr "Tradukuro disponebla"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Movar · Enter Selektar · Esc Abrogez"
 
-msgid "Type here to test your keyboard"
-msgstr "Skribez hike por probar via klavaro"
+msgid "Keyboard layout unavailable"
+msgstr "La klaviatur-dispozo ne disponeblas"
 
 msgid "Sign in with your new account to continue."
 msgstr "Enskribez per via nova konto por dauro."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Instalado"
-
-msgid "Power"
-msgstr "Potentajo"
-
-msgid "Restart"
-msgstr "Rikomencez"
 
 msgid "Choose your language to get started."
 msgstr "Choizez via linguo por komencar."
@@ -322,14 +321,8 @@ msgstr "Vi esas prepa"
 msgid "Your UFlinux desktop is ready."
 msgstr "Via UFlinux skribotabulo esas prepa."
 
-msgid "Connected"
-msgstr "Konektita"
-
-msgid "Disconnected"
-msgstr "Dekonektita"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Potentajo"
 
 msgid "Regional preview"
 msgstr "Regionala antocopo"
@@ -358,29 +351,17 @@ msgstr "Serchez segun nomo o kodo"
 msgid "Clear search"
 msgstr "Nulesar la sercho"
 
-msgid "Keyboard layout unavailable"
-msgstr "La klaviatur-dispozo ne disponeblas"
-
 msgid "Partially translated · English fallback"
 msgstr "Partiale traduktita · Angla rezervo"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux uzos Angla linguo qua ne havas tradukto"
 
-msgid "Resume setup with the original user name"
-msgstr "Daurez la instalado per la originala uzant-nomo"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Elektez uzant-nomo ne ja uzata"
-
-msgid "Power Off"
-msgstr "Extingez"
-
-msgid "Shut down"
-msgstr "Extinguez"
-
 msgid "Connections"
 msgstr "Konekti"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -391,8 +372,8 @@ msgstr "Reto desaktivigita"
 msgid "No network adapters found"
 msgstr "Nula retala adaptatori trovita"
 
-msgid "Refresh"
-msgstr "Rifreskar"
+msgid "Scan"
+msgstr "Skanar"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Uzetez la aparata switcho por aktivar Wi-Fi."
@@ -411,9 +392,6 @@ msgstr "Entrepreno Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Disponibla reti"
-
-msgid "Scan"
-msgstr "Skanar"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automatale konfiguras kabla konekti."
@@ -435,14 +413,34 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-konekto"
 
+msgid "Connected"
+msgstr "Konektita"
+
 msgid "Connecting…"
 msgstr "Konektante…"
 
 msgid "Connection failed"
 msgstr "Konekto mizeskabis"
 
+msgid "Disconnected"
+msgstr "Dekonektita"
+
 msgid "Remove"
 msgstr "Forigez"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} esos forigita de la listo. La dosiero quan vu importis restas ibe, "
+"do vu povas risarjar lo."
+
+msgid "Remove this VPN connection?"
+msgstr "Forigar ca VPN-konekto?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "La konfiguraco havas nula valoro [Interface]"
 
 msgid "Open"
 msgstr "Ferar"
@@ -450,12 +448,59 @@ msgstr "Ferar"
 msgid "Import WireGuard configuration"
 msgstr "Importar WireGuard-konfiguro"
 
+msgid "Cannot read the configuration"
+msgstr "Ne povas lektar la konfiguraco"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "La konfiguraco mustas esar teksto UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "La dosiero di konfiguraco esas tro granda"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; on expectis konfiguraco di kliento WireGuard kun [Interface] e "
+"[Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Konfirmar VPN-konekto"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "Revizez la tunelo ante salvar. ConnMan stocas ol e konektas sur peto."
+
+msgid "Name"
+msgstr "Nomo"
+
+msgid "Endpoint host"
+msgstr "Hosto dil finopunto"
+
+msgid "Private key"
+msgstr "Privata klozo"
+
+msgid "Server public key"
+msgstr "Publika klefo dil servilo"
+
+msgid "Tunnel address"
+msgstr "Tunelo-adreso"
+
+msgid "Allowed IPs"
+msgstr "Permisita IP-adresi"
+
+msgid "Preshared key (optional)"
+msgstr "Ante-partagita klozo (ne obligatory)"
+
+msgid "Local port (optional)"
+msgstr "Loka porto (ne obligatory)"
+
+msgid "Endpoint port (optional)"
+msgstr "Finopunto-porto (ne obligatory)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekundi por mantenar la konekto (ne obligatory)"
 
 msgid "Save VPN connection"
 msgstr "Salvar VPN-konekto"
@@ -475,6 +520,12 @@ msgstr "Nula Wi-Fi-reti trovita"
 msgid "No wired connections"
 msgstr "Nula kabla konekti"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} plua reto ne esas listigita"
+msgstr[1] "{count} plua reti ne esas listigita"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentikado"
 
@@ -488,11 +539,30 @@ msgstr "Pasfrazo"
 msgid "Join hidden Wi-Fi"
 msgstr "Konektar a skulta Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Nomo dil reto (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lasez la pasvorto vana por libera reto. La exakta reto-nomo esas necesa."
+
+msgid "Connection"
+msgstr "Konekto"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Aktuala IPv4: {v4}\n"
+"Aktuala IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ne-disponebla"
 
 msgid "Connect automatically"
 msgstr "Automate konektar"
@@ -503,8 +573,33 @@ msgstr "Adresi, DNS e proxo"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adreso"
+
+msgid "Netmask"
+msgstr "Reto-masko"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-kluzo"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adreso"
+
+msgid "Prefix length"
+msgstr "Longeso dil prefixo"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-kluzo"
+
+msgid "DNS servers"
+msgstr "DNS-servili"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Sercho-domini"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -515,6 +610,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxo"
 
+msgid "PAC URL"
+msgstr "URL di PAC"
+
+msgid "Proxy servers"
+msgstr "Proxy-servili"
+
+msgid "Proxy exceptions"
+msgstr "Ecepti di proxy"
+
 msgid "Apply connection settings"
 msgstr "Aplicar konekta parametri"
 
@@ -524,6 +628,38 @@ msgstr "Adiciona ruti…"
 msgid "Forget this connection"
 msgstr "Forgetar ca konekto"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} esos forgetata, kun la pasvorto konservita por lo. Vu devos "
+"riskribar lo por rikonektar."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatike (DHCP)"
+
+msgid "Manual"
+msgstr "Manuale"
+
+msgid "Disabled"
+msgstr "Desaktivigita"
+
+msgid "Automatic"
+msgstr "Automatike"
+
+msgid "Automatic (PAC)"
+msgstr "Automatike (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certifikilo"
+
 msgid "Additional routes"
 msgstr "Adiciona routi"
 
@@ -531,14 +667,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Routi esas konservata por ca konekto e restabligata quan la konekto esas. Nur"
-" routi kreita da UFlinux Parametri esas forjita."
+"Routi esas konservata por ca konekto e restabligata quan la konekto esas. "
+"Nur routi kreita da UFlinux Parametri esas forjita."
+
+msgid "Reading the routes on this connection…"
+msgstr "Legante la routi di ca konekto…"
 
 msgid "Add route"
 msgstr "Adicionar ruto"
 
 msgid "Save additional routes"
 msgstr "Konservar adiciona routi"
+
+msgid "Every route needs a destination address."
+msgstr "Omna voyo postulas adreso di destino."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Voyo-metriko esas integra nombro, exemple 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "La routi jam konservita por ca konekto ne esis lexebla."
+
+msgid "Read the saved routes again"
+msgstr "Rilegar la konservita routi"
+
+msgid "Destination (CIDR)"
+msgstr "Destino (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Kluzo (ne-obligatora)"
+
+msgid "Metric"
+msgstr "Metriko"
 
 msgid "Remove route"
 msgstr "Forigar ruto"
@@ -564,6 +724,9 @@ msgstr "Choizar dokumento…"
 msgid "Import certificate or private key"
 msgstr "Importar atestilo o privata kleo"
 
+msgid "Cannot read certificate"
+msgstr "Ne povas lektar la atestilo"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Entrepriza Wi-Fi"
 
@@ -574,15 +737,54 @@ msgstr ""
 "Servero-verifikado esas necesa. Acirchez la CA-atestilo e la servero-domeno "
 "de via reto-administradoro."
 
+msgid "Network name"
+msgstr "Nomo dil reto"
+
 msgid "Authentication"
 msgstr "Autentikado"
+
+msgid "Identity"
+msgstr "Identeso"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonima identeso (ne-obligatora)"
+
+msgid "Server domain"
+msgstr "Dominio dil servilo"
+
+msgid "CA certificate"
+msgstr "CA-atestilo"
+
+msgid "Client certificate (TLS)"
+msgstr "Kliento-atestilo (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kliento-klozo (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Pasvorto dil klozo (ne-obligatora)"
 
 msgid "Save enterprise profile"
 msgstr "Konservar entrapreza profilo"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pos la konservado, skanez e konektez uzante la konekto-listo. ConnMan "
 "administras la konekto; iwd legas la protektita profilo."
+
+msgid "Resume setup with the original user name"
+msgstr "Daurez la instalado per la originala uzant-nomo"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Elektez uzant-nomo ne ja uzata"
+
+#~ msgid "Refresh"
+#~ msgstr "Rifreskar"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Skribez hike por probar via klavaro"
+
+#~ msgid "Power Off"
+#~ msgstr "Extingez"

@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=5; plural=(n == 1 ? 0 : n == 2 ? 1 : n >= 3 && n <= "
 "6 ? 2 : n >= 7 && n <= 10 ? 3 : 4);\n"
 
+msgid "Restart"
+msgstr "Atosaigh"
+
+msgid "Shut down"
+msgstr "Dún síos"
+
 msgid "Installer request too large"
 msgstr "Iarratas suiteála ró-mhór"
 
@@ -287,20 +293,14 @@ msgstr "Aistriúchán ar fáil"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Bog · Enter Roghnaigh · Esc Cealaigh"
 
-msgid "Type here to test your keyboard"
-msgstr "Clóscríobh anseo chun do mhéarchlár a thástáil"
+msgid "Keyboard layout unavailable"
+msgstr "Níl an leagan eochairchláir ar fáil"
 
 msgid "Sign in with your new account to continue."
 msgstr "Sínigh isteach le do chuntas nua chun leanúint ar aghaidh."
 
 msgid "UFlinux Setup"
 msgstr "Cumraíocht UFlinux"
-
-msgid "Power"
-msgstr "Cumhacht"
-
-msgid "Restart"
-msgstr "Atosaigh"
 
 msgid "Choose your language to get started."
 msgstr "Roghnaigh do theanga chun tosú."
@@ -332,14 +332,8 @@ msgstr "Tá gach rud réidh"
 msgid "Your UFlinux desktop is ready."
 msgstr "Tá do dheasc UFlinux réidh."
 
-msgid "Connected"
-msgstr "Ceangailte"
-
-msgid "Disconnected"
-msgstr "Dícheangailte"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Cumhacht"
 
 msgid "Regional preview"
 msgstr "Réamhamharc réigiúin"
@@ -370,29 +364,17 @@ msgstr "Cuardaigh de réir ainm nó cód"
 msgid "Clear search"
 msgstr "Glan an cuardach"
 
-msgid "Keyboard layout unavailable"
-msgstr "Níl an leagan eochairchláir ar fáil"
-
 msgid "Partially translated · English fallback"
 msgstr "Aistrithe go páirteach · Fallback Béarla"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "Úsáidfear Béarla UFlinux nuair nach bhfuil aistriúcháin ar fáil"
 
-msgid "Resume setup with the original user name"
-msgstr "Lean leis an gcumraíocht leis an ainm úsáideora bunaidh"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Roghnaigh ainm úsáideora nach bhfuil in úsáid cheana"
-
-msgid "Power Off"
-msgstr "Múch"
-
-msgid "Shut down"
-msgstr "Dún síos"
-
 msgid "Connections"
 msgstr "Nascanna"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -403,8 +385,8 @@ msgstr "Tá an nascleanúint faoi ghéarú"
 msgid "No network adapters found"
 msgstr "Níor aimsíodh aon oiriúnóirí idirlín"
 
-msgid "Refresh"
-msgstr "Nuashonraigh"
+msgid "Scan"
+msgstr "Imscan"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Úsáid an suíomh cruach chun Wi-Fi a chumasú."
@@ -423,9 +405,6 @@ msgstr "Fiontar Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Líonraí ar fáil"
-
-msgid "Scan"
-msgstr "Imscan"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "Cumasaíonn ConnMan nascanna sreangaithe go huathoibríoch."
@@ -448,20 +427,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Nasc VPN"
 
+msgid "Connected"
+msgstr "Ceangailte"
+
 msgid "Connecting…"
 msgstr "Ag nascadh…"
 
 msgid "Connection failed"
 msgstr "Theip an ceangal"
 
+msgid "Disconnected"
+msgstr "Dícheangailte"
+
 msgid "Remove"
 msgstr "Bain"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Bainfear {profile} ón liosta. Fanfaidh an comhad a d'importáil tú san áit a "
+"bhfuil sé, mar sin is féidir leat é a chur leis arís."
+
+msgid "Remove this VPN connection?"
+msgstr "Bain an nasc VPN seo?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Tá luach [Interface] ar iarraidh ón gcumraíocht"
 
 msgid "Open"
 msgstr "Oscail"
 
 msgid "Import WireGuard configuration"
 msgstr "Iompórtáil cumraíocht WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Ní féidir an chumraíocht a léamh"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Ní mór téacs UTF-8 a bheith sa chumraíocht"
+
+msgid "The configuration file is too large"
+msgstr "Tá comhad na cumraíochta rómhór"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; bhíothas ag súil le cumraíocht cliaint WireGuard le [Interface] "
+"agus [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Deimhnigh nasc VPN"
@@ -471,6 +487,36 @@ msgid ""
 msgstr ""
 "Seiceáil an túinnel sula sábhálann tú é. Stóráilíonn ConnMan é agus nascann "
 "sé ar iarratas."
+
+msgid "Name"
+msgstr "Ainm"
+
+msgid "Endpoint host"
+msgstr "Óstach an chríochphointe"
+
+msgid "Private key"
+msgstr "Eochair phríobháideach"
+
+msgid "Server public key"
+msgstr "Eochair phoiblí an fhreastalaí"
+
+msgid "Tunnel address"
+msgstr "Seoladh an tolláin"
+
+msgid "Allowed IPs"
+msgstr "IP ceadaithe"
+
+msgid "Preshared key (optional)"
+msgstr "Eochair réamhroinnte (roghnach)"
+
+msgid "Local port (optional)"
+msgstr "Port áitiúil (roghnach)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port an chríochphointe (roghnach)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Soicind keepalive (roghnach)"
 
 msgid "Save VPN connection"
 msgstr "Sábháil nasc VPN"
@@ -490,6 +536,15 @@ msgstr "Níor aimsíodh aon líonraí Wi-Fi"
 msgid "No wired connections"
 msgstr "Níl aon nascanna sreangaithe ann"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Níl {count} líonra eile liostaithe"
+msgstr[1] "Níl {count} líonra eile liostaithe"
+msgstr[2] "Níl {count} líonra eile liostaithe"
+msgstr[3] "Níl {count} líonra eile liostaithe"
+msgstr[4] "Níl {count} líonra eile liostaithe"
+
 msgid "Wi-Fi authentication"
 msgstr "fíricheachtú Wi-Fi"
 
@@ -503,12 +558,31 @@ msgstr "Frásfhocal"
 msgid "Join hidden Wi-Fi"
 msgstr "Bain isteach i Wi-Fi folaithe"
 
+msgid "Network name (SSID)"
+msgstr "Ainm an líonra (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Fág an focal faire folamh do líonra oscailte. Teastaíonn ainm cruinn an "
 "líonra."
+
+msgid "Connection"
+msgstr "Ceangal"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 reatha: {v4}\n"
+"IPv6 reatha: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Neamhfháraithe"
 
 msgid "Connect automatically"
 msgstr "Ceangal go huathoibríoch"
@@ -519,8 +593,32 @@ msgstr "Seoltaí, DNS agus idirlíon"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Seoladh IPv4"
+
+msgid "Netmask"
+msgstr "Masc líonra"
+
+msgid "IPv4 gateway"
+msgstr "Geata IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Seoladh IPv6"
+
+msgid "Prefix length"
+msgstr "Fad na réimíre"
+
+msgid "IPv6 gateway"
+msgstr "Geata IPv6"
+
+msgid "DNS servers"
+msgstr "Freastalaithe DNS"
+
+msgid "Search domains"
+msgstr "Fearain chuardaigh"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -532,6 +630,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Seachfhreastalaí"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Seachfhreastalaithe"
+
+msgid "Proxy exceptions"
+msgstr "Eisceachtaí seachfhreastalaí"
+
 msgid "Apply connection settings"
 msgstr "Cuir socruithe ceangail i bhfeidhm"
 
@@ -540,6 +647,38 @@ msgstr "Bealaí breise…"
 
 msgid "Forget this connection"
 msgstr "Déan dearmad ar an gceangal seo"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Déanfar dearmad ar {network}, in éineacht leis an bhfocal faire a "
+"sábháilíodh dó. Caithfidh tú é a chur isteach arís chun athcheangal."
+
+msgid "Automatic (DHCP)"
+msgstr "Uathoibríoch (DHCP)"
+
+msgid "Manual"
+msgstr "Láimhe"
+
+msgid "Disabled"
+msgstr "Díchumasaithe"
+
+msgid "Automatic"
+msgstr "Uathoibríoch"
+
+msgid "Automatic (PAC)"
+msgstr "Uathoibríoch (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / teastas"
 
 msgid "Additional routes"
 msgstr "Bealaí breise"
@@ -551,11 +690,36 @@ msgstr ""
 "Sábháiltear bealaí don gceangal seo agus athchóirítear iad nuair a "
 "cheanglaíonn sé. Ní bhaintear ach bealaí a cruthaíodh le UFlinux Settings."
 
+msgid "Reading the routes on this connection…"
+msgstr "Bealaí an cheangail seo á léamh…"
+
 msgid "Add route"
 msgstr "Cuir bealach leis"
 
 msgid "Save additional routes"
 msgstr "Sábháil bealaí breise"
+
+msgid "Every route needs a destination address."
+msgstr "Teastaíonn seoladh ceinnigh ó gach bealach."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Is slánuimhir í méadracht bealaigh, mar shampla 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Níorbh fhéidir na bealaí atá sábháilte cheana don gceangal seo a léamh."
+
+msgid "Read the saved routes again"
+msgstr "Léigh na bealaí sábháilte arís"
+
+msgid "Destination (CIDR)"
+msgstr "Ceannscríbe (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Geata (roghnach)"
+
+msgid "Metric"
+msgstr "Méadrach"
 
 msgid "Remove route"
 msgstr "Bain bealach"
@@ -581,6 +745,9 @@ msgstr "Roghnaigh comhad…"
 msgid "Import certificate or private key"
 msgstr "Iompórtáil deimhniú nó eochair phríobháideach"
 
+msgid "Cannot read certificate"
+msgstr "Ní féidir an deimhniú a léamh"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Fiontar Wi-Fi"
 
@@ -591,15 +758,54 @@ msgstr ""
 "Tá seiceáil freastalaí riachtanach. Faigh deimhniú CA agus críoch an "
 "fhreastalaí ó do bhainisteoir líonra."
 
+msgid "Network name"
+msgstr "Ainm an líonra"
+
 msgid "Authentication"
 msgstr "Fíordheimhniú"
+
+msgid "Identity"
+msgstr "Aitheantóir"
+
+msgid "Anonymous identity (optional)"
+msgstr "Aitheantóir anaithnid (roghnach)"
+
+msgid "Server domain"
+msgstr "Fearán an fhreastalaí"
+
+msgid "CA certificate"
+msgstr "Deimhniú CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Deimhniú an chliant (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Eochair an chliant (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Focal faire an eochrach (roghnach)"
 
 msgid "Save enterprise profile"
 msgstr "Sábháil próifíl fiontar"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Tar éis sábháilte, scan agus ceangail ag baint úsáide as an liosta ceangal. "
 "Bainfidh ConnMan úsáid as an gceangal; léann iwd an phróifíl chosanta."
+
+msgid "Resume setup with the original user name"
+msgstr "Lean leis an gcumraíocht leis an ainm úsáideora bunaidh"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Roghnaigh ainm úsáideora nach bhfuil in úsáid cheana"
+
+#~ msgid "Refresh"
+#~ msgstr "Nuashonraigh"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Clóscríobh anseo chun do mhéarchlár a thástáil"
+
+#~ msgid "Power Off"
+#~ msgstr "Múch"

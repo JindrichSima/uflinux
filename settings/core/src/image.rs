@@ -68,7 +68,7 @@ pub fn probe_file(path: &Path) -> Result<ImageDimensions> {
             return Ok(dimensions);
         }
     }
-    Err("Unsupported wallpaper image".into())
+    Err(crate::mark("Unsupported wallpaper image").into())
 }
 
 fn read_up_to(file: &mut File, buffer: &mut [u8]) -> std::io::Result<usize> {

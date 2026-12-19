@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+msgid "Restart"
+msgstr "Перезагрузка"
+
+msgid "Shut down"
+msgstr "Завершение работы"
+
+msgid "Installer request too large"
+msgstr "Запрос установщика слишком большой"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Другая установка UFlinux уже выполняется"
+
 msgid "Unsupported drive"
 msgstr "Неподдерживаемое устройство"
 
@@ -32,18 +44,6 @@ msgstr "Не удалось проверить доступность устро
 msgid "Invalid installer request"
 msgstr "Неверный запрос установщика"
 
-msgid "The boot partition must be FAT32"
-msgstr "Раздел загрузки должен быть в формате FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC требует раздел загрузки PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Не удалось проверить разделы BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Устройство не имеет совместимой схемы загрузки BIOS"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Диск изменился с момента проверки; проверьте хранилище снова"
 
@@ -55,9 +55,6 @@ msgstr "Целевой раздел изменился"
 
 msgid "Unsupported filesystem"
 msgstr "Неподдерживаемая файловая система"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Другая установка UFlinux уже выполняется"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Бэкенд установщика требует сеанс UFlinux live"
@@ -98,9 +95,6 @@ msgstr "Завершение установки"
 msgid "Installation complete"
 msgstr "Установка завершена"
 
-msgid "Installer request too large"
-msgstr "Запрос установщика слишком большой"
-
 msgid "Invalid backend operation"
 msgstr "Неверная операция бэкенда"
 
@@ -136,17 +130,11 @@ msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr ""
 "Выберите диск с местом для корневого раздела 8 ГиБ и загрузочных разделов"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Выберите отдельные совместимые корневой и загрузочный разделы на выбранном "
-"диске"
+msgid "Unsupported storage mode"
+msgstr "Неподдерживаемый режим хранения"
 
 msgid "Select an available drive"
 msgstr "Выберите доступный диск"
-
-msgid "Select a prepared root partition"
-msgstr "Выберите подготовленный корневой раздел"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Выберите допустимый регион и раскладку клавиатуры"
@@ -166,21 +154,22 @@ msgstr "Диск"
 msgid "Installation method"
 msgstr "Метод установки"
 
-msgid "Root filesystem"
-msgstr "Файловая система корня"
+msgid "Erase disk and install UFlinux"
+msgstr "Стереть диск и установить UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Система и домашний каталог разделяют доступное пространство на отдельных "
+"тонких томах XFS."
 
 msgid "Boot layout"
 msgstr "Схема загрузки"
-
-msgid "Root and boot"
-msgstr "Корень и загрузка"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI-системный раздел (1 ГиБ)"
 
 msgid "BIOS boot partition (1 MiB) and boot filesystem (1 GiB)"
-msgstr ""
-"BIOS-загрузочный раздел (1 МиБ) и загрузочная файловая система (1 ГиБ)"
+msgstr "BIOS-загрузочный раздел (1 МиБ) и загрузочная файловая система (1 ГиБ)"
 
 msgid "PReP partition (8 MiB) and boot filesystem (1 GiB)"
 msgstr "PReP-раздел (8 МиБ) и загрузочная файловая система (1 ГиБ)"
@@ -210,6 +199,13 @@ msgid "None"
 msgstr "Нет"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux загрузит драйвер NVIDIA. Перезагрузите систему после настройки для "
+"его использования. Стандартное ядро останется доступным в меню загрузки."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -222,11 +218,54 @@ msgstr "Офлайн. Установите драйвер NVIDIA позже в �
 msgid "NVIDIA graphics detected"
 msgstr "Обнаружена графика NVIDIA"
 
+msgid "Invalid user name"
+msgstr "Недопустимое имя пользователя"
+
+msgid "Invalid hostname"
+msgstr "Недействительное имя хоста"
+
+msgid "Invalid display name"
+msgstr "Недопустимое отображаемое имя"
+
+msgid "Invalid password"
+msgstr "Недопустимый пароль"
+
 msgid "Could not inspect disks."
 msgstr "Не удалось проверить диски."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Установка не удалась. Целевая система может быть неполной."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Сохранённые настройки сети и учётные данные будут скопированы на этот "
+"компьютер."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Не удалось передать сохранённые настройки сети. Настройте подключение в "
+"«Настройки»."
+
+msgid "OEM installation"
+msgstr "Установка OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Установить UFlinux сейчас. Владелец настроит свою учетную запись, язык и "
+"приложения при первом запуске."
+
+msgid "Shut Down"
+msgstr "Завершить работу"
+
+msgid "Network unavailable"
+msgstr "Сеть недоступна"
+
+msgid "Connection failed. Try again."
+msgstr "Ошибка подключения. Повторите попытку."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -320,6 +359,9 @@ msgstr "Установка наборов ПО"
 msgid "Configuring the system"
 msgstr "Настройка системы"
 
+msgid "Display language"
+msgstr "Язык интерфейса"
+
 msgid "Open Live Shell"
 msgstr "Открыть оболочку Live"
 
@@ -331,12 +373,6 @@ msgstr "Использовать язык интерфейса"
 
 msgid "Find a city or time zone"
 msgstr "Найти город или часовой пояс"
-
-msgid "Root partition"
-msgstr "Раздел корневой (/)"
-
-msgid "Boot partition"
-msgstr "Раздел загрузки"
 
 msgid "Looking for disks…"
 msgstr "Поиск дисков…"
@@ -395,17 +431,11 @@ msgstr "› Проверить изменения на диске · ←→ Пр
 msgid "  Review disk changes"
 msgstr "  Проверить изменения на диске"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Файлы загрузки и сектора загрузчика могут быть заменены."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Все данные на выбранном диске будут удалены."
 
 msgid "No matching time zones"
 msgstr "Часовые пояса не найдены"
-
-msgid "Display language"
-msgstr "Язык интерфейса"
 
 msgid "Use the live system from the command line."
 msgstr "Используйте систему Live из командной строки."
@@ -452,11 +482,17 @@ msgstr "Перевод доступен"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Перемещение · Enter Выбор · Esc Отмена"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Стереть диск и установить UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Раскладка клавиатуры недоступна"
 
-msgid "Use prepared partitions"
-msgstr "Использовать подготовленные разделы"
+msgid "Connect to a network"
+msgstr "Подключиться к сети"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "Continue offline"
+msgstr "Продолжить в автономном режиме"
 
 msgid "Try UFlinux"
 msgstr "Попробовать UFlinux"
@@ -469,6 +505,12 @@ msgstr "Детали установки"
 
 msgid "Steps"
 msgstr "Шаги"
+
+msgid "Return to installer"
+msgstr "Вернуться к установщику"
+
+msgid "Power"
+msgstr "Питание"
 
 msgid "Regional preview"
 msgstr "Региональный предпросмотр"
@@ -502,168 +544,20 @@ msgstr "Поиск по имени или коду"
 msgid "Clear search"
 msgstr "Очистить поиск"
 
-msgid "Keyboard layout unavailable"
-msgstr "Раскладка клавиатуры недоступна"
-
 msgid "Partially translated · English fallback"
 msgstr "Частичный перевод · используется английский"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux будет использовать английский язык, если перевод недоступен"
 
-msgid "Install UFlinux on this computer"
-msgstr "Установить UFlinux на этот компьютер"
-
-msgid "Setup is not pending"
-msgstr "Настройка не ожидает"
-
-msgid "Setup complete"
-msgstr "Настройка завершена"
-
-msgid "OEM installation"
-msgstr "Установка OEM"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Установить UFlinux сейчас. Владелец настроит свою учетную запись, язык и "
-"приложения при первом запуске."
-
-msgid "Get Started"
-msgstr "Начать"
-
-msgid "Shut Down"
-msgstr "Завершить работу"
-
-msgid "Finish setup"
-msgstr "Завершить настройку"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr ""
-"Настройка активна на другом консоли. Завершите её там или вернитесь к экрану"
-" приветствия."
-
-msgid "Continue"
-msgstr "Продолжить"
-
-msgid "Connect to a network"
-msgstr "Подключиться к сети"
-
-msgid "Getting ready"
-msgstr "Подготовка"
-
-msgid "Network unavailable"
-msgstr "Сеть недоступна"
-
-msgid "Connection failed. Try again."
-msgstr "Ошибка подключения. Повторите попытку."
-
-msgid "Connect"
-msgstr "Подключить"
-
-msgid "Turn on Wi-Fi"
-msgstr "Включить Wi-Fi"
-
-msgid "Scan for networks"
-msgstr "Поиск сетей"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "Продолжить в автономном режиме"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"Настройка будет продолжена на английском языке. Рабочий стол будет "
-"использовать выбранный язык."
-
-msgid "Type here to test your keyboard"
-msgstr "Введите текст здесь, чтобы проверить клавиатуру"
-
-msgid "Sign in with your new account to continue."
-msgstr "Войдите в новую учетную запись, чтобы продолжить."
-
-msgid "UFlinux Setup"
-msgstr "Настройка UFlinux"
-
-msgid "Power"
-msgstr "Питание"
-
-msgid "Restart"
-msgstr "Перезагрузка"
-
-msgid "Choose your language to get started."
-msgstr "Выберите язык, чтобы начать."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "Выберите формат отображения дат, времени и чисел."
-
-msgid "Try your keyboard before entering a password."
-msgstr "Проверьте клавиатуру перед вводом пароля."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr ""
-"Подключитесь сейчас, чтобы загрузить приложения, или продолжите в автономном"
-" режиме."
-
-msgid "Use at least eight characters for your password."
-msgstr "Используйте пароль не менее восьми символов."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "Выберите нужные приложения. Вы всегда можете добавить больше позже."
-
-msgid "Select a setting to change it."
-msgstr "Выберите параметр, чтобы изменить его."
-
-msgid "You're all set"
-msgstr "Всё готово"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "Рабочий стол UFlinux готов."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "Держите компьютер включённым до завершения настройки."
-
-msgid "Connected"
-msgstr "Подключено"
-
-msgid "Disconnected"
-msgstr "Отключено"
+msgid "Connections"
+msgstr "Соединения"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "Недопустимое имя пользователя"
-
-msgid "Invalid display name"
-msgstr "Недопустимое отображаемое имя"
-
-msgid "Invalid password"
-msgstr "Недопустимый пароль"
-
-msgid "Invalid hostname"
-msgstr "Недействительное имя хоста"
-
-msgid "Network"
-msgstr "Сеть"
-
-msgid "Return to installer"
-msgstr "Вернуться к установщику"
-
-msgid "Power Off"
-msgstr "Завершить работу"
-
-msgid "Shut down"
-msgstr "Завершение работы"
-
-msgid "Connections"
-msgstr "Соединения"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -674,8 +568,8 @@ msgstr "Сетевое подключение отключено"
 msgid "No network adapters found"
 msgstr "Сетевые адаптеры не найдены"
 
-msgid "Refresh"
-msgstr "Обновление"
+msgid "Scan"
+msgstr "Сканировать"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Используйте аппаратный переключатель, чтобы включить Wi-Fi."
@@ -695,11 +589,11 @@ msgstr "Корпоративная Wi-Fi…"
 msgid "Available networks"
 msgstr "Доступные сети"
 
-msgid "Scan"
-msgstr "Сканировать"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan автоматически настраивает проводные подключения."
+
+msgid "Connect"
+msgstr "Подключить"
 
 msgid "Disconnect"
 msgstr "Отключиться"
@@ -719,20 +613,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Подключение VPN"
 
+msgid "Connected"
+msgstr "Подключено"
+
 msgid "Connecting…"
 msgstr "Подключение…"
 
 msgid "Connection failed"
 msgstr "Сбой подключения"
 
+msgid "Disconnected"
+msgstr "Отключено"
+
 msgid "Remove"
 msgstr "Удалить"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} будет удалён из списка. Импортированный файл останется на месте, "
+"поэтому вы сможете добавить его снова."
+
+msgid "Remove this VPN connection?"
+msgstr "Удалить это VPN-подключение?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "В конфигурации отсутствует значение [Interface]"
 
 msgid "Open"
 msgstr "Открыть"
 
 msgid "Import WireGuard configuration"
 msgstr "Импорт конфигурации WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Не удалось прочитать конфигурацию"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфигурация должна быть текстом в кодировке UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Файл конфигурации слишком велик"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; ожидалась клиентская конфигурация WireGuard с [Interface] и [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Подтверждение подключения VPN"
@@ -742,6 +672,36 @@ msgid ""
 msgstr ""
 "Проверьте туннель перед сохранением. ConnMan сохранит его и подключится по "
 "запросу."
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Endpoint host"
+msgstr "Хост сервера"
+
+msgid "Private key"
+msgstr "Закрытый ключ"
+
+msgid "Server public key"
+msgstr "Открытый ключ сервера"
+
+msgid "Tunnel address"
+msgstr "Адрес туннеля"
+
+msgid "Allowed IPs"
+msgstr "Разрешённые IP"
+
+msgid "Preshared key (optional)"
+msgstr "Предварительно общий ключ (необязательно)"
+
+msgid "Local port (optional)"
+msgstr "Локальный порт (необязательно)"
+
+msgid "Endpoint port (optional)"
+msgstr "Порт конечной точки (необязательно)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Секунды поддержания соединения (необязательно)"
 
 msgid "Save VPN connection"
 msgstr "Сохранить подключение VPN"
@@ -761,6 +721,13 @@ msgstr "Сети Wi-Fi не найдены"
 msgid "No wired connections"
 msgstr "Нет проводных подключений"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Ещё {count} сеть не отображается в списке"
+msgstr[1] "Ещё {count} сети не отображаются в списке"
+msgstr[2] "Ещё {count} сетей не отображаются в списке"
+
 msgid "Wi-Fi authentication"
 msgstr "Аутентификация Wi-Fi"
 
@@ -774,11 +741,30 @@ msgstr "Парольная фраза"
 msgid "Join hidden Wi-Fi"
 msgstr "Подключиться к скрытой Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Имя сети (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Оставьте поле пароля пустым для открытой сети. Требуется точное имя сети."
+
+msgid "Connection"
+msgstr "Подключение"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Текущий IPv4: {v4}\n"
+"Текущий IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Недоступно"
 
 msgid "Connect automatically"
 msgstr "Подключаться автоматически"
@@ -789,18 +775,51 @@ msgstr "Адреса, DNS и прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Адрес IPv4"
+
+msgid "Netmask"
+msgstr "Маска подсети"
+
+msgid "IPv4 gateway"
+msgstr "Шлюз IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Адрес IPv6"
+
+msgid "Prefix length"
+msgstr "Длина префикса"
+
+msgid "IPv6 gateway"
+msgstr "Шлюз IPv6"
+
+msgid "DNS servers"
+msgstr "Серверы DNS"
+
+msgid "Search domains"
+msgstr "Домены поиска"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
 msgstr ""
-"Оставьте поля DNS и доменов поиска пустыми, чтобы использовать автоматическую"
-" конфигурацию сети."
+"Оставьте поля DNS и доменов поиска пустыми, чтобы использовать "
+"автоматическую конфигурацию сети."
 
 msgid "Proxy"
 msgstr "Прокси"
+
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Прокси-серверы"
+
+msgid "Proxy exceptions"
+msgstr "Исключения прокси"
 
 msgid "Apply connection settings"
 msgstr "Применить параметры подключения"
@@ -810,6 +829,38 @@ msgstr "Дополнительные маршруты…"
 
 msgid "Forget this connection"
 msgstr "Забыть это подключение"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} будет удалён вместе с сохранённым для него паролем. Для повторного "
+"подключения вам нужно будет ввести его заново."
+
+msgid "Automatic (DHCP)"
+msgstr "Автоматически (DHCP)"
+
+msgid "Manual"
+msgstr "Вручную"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "Automatic (PAC)"
+msgstr "Автоматически (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертификат"
 
 msgid "Additional routes"
 msgstr "Дополнительные маршруты"
@@ -821,11 +872,35 @@ msgstr ""
 "Маршруты сохраняются для этого подключения и восстанавливаются при его "
 "подключении. Удаляются только маршруты, созданные UFlinux Настройками."
 
+msgid "Reading the routes on this connection…"
+msgstr "Чтение маршрутов этого подключения…"
+
 msgid "Add route"
 msgstr "Добавить маршрут"
 
 msgid "Save additional routes"
 msgstr "Сохранить дополнительные маршруты"
+
+msgid "Every route needs a destination address."
+msgstr "Для каждого маршрута нужен адрес назначения."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Метрика маршрута — целое число, например 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Не удалось прочитать маршруты, уже сохранённые для этого подключения."
+
+msgid "Read the saved routes again"
+msgstr "Прочитать сохранённые маршруты заново"
+
+msgid "Destination (CIDR)"
+msgstr "Назначение (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Шлюз (необязательно)"
+
+msgid "Metric"
+msgstr "Метрика"
 
 msgid "Remove route"
 msgstr "Удалить маршрут"
@@ -851,6 +926,9 @@ msgstr "Выбрать файл…"
 msgid "Import certificate or private key"
 msgstr "Импорт сертификата или закрытого ключа"
 
+msgid "Cannot read certificate"
+msgstr "Не удалось прочитать сертификат"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоративный Wi-Fi"
 
@@ -861,42 +939,625 @@ msgstr ""
 "Требуется проверка сервера. Получите сертификат CA и домен сервера у "
 "администратора сети."
 
+msgid "Network name"
+msgstr "Имя сети"
+
 msgid "Authentication"
 msgstr "Аутентификация"
+
+msgid "Identity"
+msgstr "Идентификация"
+
+msgid "Anonymous identity (optional)"
+msgstr "Анонимная идентификация (необязательно)"
+
+msgid "Server domain"
+msgstr "Домен сервера"
+
+msgid "CA certificate"
+msgstr "Сертификат CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Сертификат клиента (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Ключ клиента (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Пароль ключа (необязательно)"
 
 msgid "Save enterprise profile"
 msgstr "Сохранить корпоративный профиль"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "После сохранения отсканируйте и подключитесь, используя список подключений. "
 "ConnMan будет управлять подключением; iwd читает защищённый профиль."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Сохранённые настройки сети и учётные данные будут скопированы на этот "
-"компьютер."
+msgid "Cannot encode system operation"
+msgstr "Не удаётся прочитать конфигурацию"
+
+msgid "Invalid system response"
+msgstr "Недопустимый часовой пояс"
+
+msgid "Settings service is already running"
+msgstr "Служба параметров уже запущена"
+
+msgid "The connection is no longer available"
+msgstr "Соединение больше недоступно"
+
+msgid "Invalid ConnMan properties"
+msgstr "Неверное соединение"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Неверный список соединений VPN"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Неверный список соединений VPN"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Включите Wi-Fi перед сканированием"
+
+msgid "Connection disappeared"
+msgstr "Сбой подключения"
+
+msgid "Not a networking operation"
+msgstr "Это не сетевая операция"
+
+msgid "Invalid authentication response"
+msgstr "Неверный ответ аутентификации"
+
+msgid "Authentication request expired"
+msgstr "Требуется аутентификация"
+
+msgid "Invalid desktop preferences"
+msgstr "Неверные параметры рабочего стола"
+
+msgid "Missing parent directory"
+msgstr "Отсутствует родительский каталог"
+
+msgid "Unsupported wallpaper image"
+msgstr "Неподдерживаемое изображение обоев"
+
+msgid "No connected display has a usable mode"
+msgstr "Ни один подключённый дисплей не имеет пригодного режима"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Промежутки между окнами должны быть от 0 до 128 пикселей"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Выберите power-saver, balanced или performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Выберите mitigations off или auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Выберите показ или скрытие меню загрузки"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Выберите boot_menu menu или hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf недоступен"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Не удалось передать сохранённые настройки сети. Настройте подключение в "
-"«Настройки»."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Скрытая сеть не найдена. Проверьте её имя, сигнал и состояние радиопередачи, затем повторите сканирование."
 
-msgid "Unsupported storage mode"
-msgstr "Неподдерживаемый режим хранения"
+msgid "VPN is unavailable"
+msgstr "Звук недоступен"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"Система и домашний каталог разделяют доступное пространство на отдельных "
-"тонких томах XFS."
+msgid "Incomplete split"
+msgstr "Неполное разделение"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Каждая плитка должна занимать не менее 10% ширины и высоты"
+
+msgid "Invalid split ratio"
+msgstr "Неверное соотношение разделения"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "В макете может быть не более 12 плиток"
+
+msgid "Unexpected extra tiles"
+msgstr "Лишние плитки"
+
+msgid "Invalid activation sensitivity"
+msgstr "Неверная чувствительность активации"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Поддерживается не более 24 макетов"
+
+msgid "Keep at least one layout visible"
+msgstr "Оставьте видимым хотя бы один макет"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Используйте имя макета от 1 до 48 символов"
+
+msgid "Choose a different layout name"
+msgstr "Выберите другое имя макета"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Скопируйте пресет, чтобы изменить его"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Разделите макет как минимум на две плитки"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Укажите значение от 0 до 100 процентов"
+
+msgid "Invalid connection"
+msgstr "Неверное соединение"
+
+msgid "Invalid Bluetooth device"
+msgstr "Неверное устройство Bluetooth"
+
+msgid "Invalid VPN connection"
+msgstr "Неверное соединение VPN"
+
+msgid "Unsupported address property"
+msgstr "Неподдерживаемое свойство адресации"
+
+msgid "Unsupported address method"
+msgstr "Неподдерживаемый способ адресации"
+
+msgid "Address family does not match"
+msgstr "Семейство адресов не совпадает"
+
+msgid "A manual address is required"
+msgstr "Требуется ручной адрес"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Укажите префикс IPv6 от 0 до 128"
+
+msgid "A netmask is required"
+msgstr "Требуется адрес"
+
+msgid "Invalid netmask"
+msgstr "Недопустимая передача"
+
+msgid "Netmask must be contiguous"
+msgstr "Маска подсети должна быть непрерывной"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Серверы DNS должны быть IP-адресами"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Неверный домен поиска; используйте имена ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Неверный метод прокси-сервера"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Конфигурация прокси должна использовать URL HTTP или HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Неверный прокси-сервер; встроенные учётные данные не поддерживаются"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Используйте назначение в нотации CIDR"
+
+msgid "Invalid route destination"
+msgstr "Неверный префикс маршрута"
+
+msgid "Invalid route prefix"
+msgstr "Неверный префикс маршрута"
+
+msgid "Invalid route gateway"
+msgstr "Неверный префикс маршрута"
+
+msgid "Route and gateway address families differ"
+msgstr "Семейства адресов маршрута и шлюза различаются"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Список экранов изменился; обновите и повторите попытку"
+
+msgid "At least one display must remain enabled"
+msgstr "Хотя бы один экран должен оставаться включённым"
+
+msgid "Duplicate display"
+msgstr "Повторяющийся экран"
+
+msgid "Unknown display"
+msgstr "Неизвестный аудиопорт"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Неверный масштаб, ориентация или положение экрана"
+
+msgid "Choose an advertised display mode"
+msgstr "Выберите заявленный экраном режим дисплея"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Управление VRR недоступно в этом композиторе"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID должен содержать от 1 до 32 байт"
+
+msgid "Unsupported enterprise method"
+msgstr "Неподдерживаемый корпоративный метод"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Требуется сертификат УЦ и домен сервера аутентификации"
+
+msgid "Invalid enterprise credential field"
+msgstr "Неверное поле корпоративных учётных данных"
+
+msgid "An identity is required"
+msgstr "Требуется идентификатор"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS требует клиентский сертификат и закрытый ключ"
+
+msgid "A password is required"
+msgstr "Требуется пароль"
+
+msgid "Certificate/key is too large"
+msgstr "Сертификат/ключ слишком большой"
+
+msgid "The VPN connection is no longer available"
+msgstr "Соединение VPN больше недоступно"
+
+msgid "Invalid VPN connection list"
+msgstr "Неверный список соединений VPN"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Дайте соединению VPN имя длиной не более 64 символов"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Конечная точка VPN — неверное имя узла или адрес"
+
+msgid "Not a VPN action"
+msgstr "Это не действие VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Конфигурация загрузки занята"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "На разделе загрузки не найдено записей загрузки"
+
+msgid "This boot loader has no menu to show"
+msgstr "У этого загрузчика нет меню для показа"
+
+msgid "Monitor worker is unavailable"
+msgstr "Сбой службы мониторинга"
+
+msgid "Missing monitor worker output"
+msgstr "Сбой службы мониторинга"
+
+msgid "Monitor worker output failed"
+msgstr "Сбой службы мониторинга"
+
+msgid "Monitor worker failed"
+msgstr "Сбой службы мониторинга"
+
+msgid "Invalid monitor worker response"
+msgstr "Неверный ответ аутентификации"
+
+msgid "Monitor hardware access requires root"
+msgstr "Для доступа к оборудованию монитора требуются права root"
+
+msgid "Invalid monitor request"
+msgstr "Недопустимый режим"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Монитор вернул неверный диапазон яркости"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Монитор не предоставляет доступную для записи настройку этой функции"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Значение вне поддерживаемого диапазона настроек монитора"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Монитор отключён или его идентификатор изменился"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Монитор не применил запрошенную яркость"
+
+msgid "This profile does not match the selected display"
+msgstr "Этот профиль не соответствует выбранному экрану"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Профиль содержит повторяющуюся функцию монитора"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Профиль содержит функцию, которую невозможно восстановить"
+
+msgid "A driver operation is already running"
+msgstr "Служба параметров уже запущена"
+
+msgid "PC setup is not pending"
+msgstr "Настройка ПК не ожидается"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Для подготовки initramfs NVIDIA на x86_64 требуются права root"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Ядро NVIDIA отсутствует"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Недопустимая служба или путь элемента"
+
+msgid "Invalid initramfs path"
+msgstr "Недопустимая служба или путь элемента"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Отсутствует initramfs NVIDIA"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Для переноса записей загрузки NVIDIA требуются права root"
+
+msgid "No GRUB configuration was found"
+msgstr "Конфигурация загрузки занята"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Установите драйвер NVIDIA перед изменением разблокировки GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Записи загрузки не похожи на конфигурацию UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Генератор меню загрузки не создал записей"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Не удалось найти запись загрузки NVIDIA Standard"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "Записи загрузки NVIDIA содержат неверную цель разблокировки GPU"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Для этой операции не задано правило авторизации"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Авторизация администратора отклонена или отменена"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Системная служба должна активироваться через D-Bus от имени root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Отключите автоматическое время перед установкой часов"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Дата должна быть между 1970 и 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Ядро отклонило изменение часов"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux загрузит драйвер NVIDIA. Перезагрузите систему после настройки для "
-"его использования. Стандартное ядро останется доступным в меню загрузки."
+"Используйте SSID от 1 до 32 байт и ключ доступа от 8 до 63 символов либо без "
+"ключа для открытой сети"
+
+msgid "Unknown operation"
+msgstr "Неизвестная операция"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Выберите установленный часовой пояс IANA"
+
+msgid "Timezone data is unavailable"
+msgstr "Звук недоступен"
+
+msgid "Unknown timezone"
+msgstr "Неизвестная операция"
+
+msgid "Invalid timezone data"
+msgstr "Неверные данные часового пояса"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Защищённый каталог состояния не должен быть символьной ссылкой"
+
+msgid "Invalid certificate path"
+msgstr "Недопустимая служба или путь элемента"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Неверный идентификатор защищённого сертификата"
+
+msgid "Power management is busy"
+msgstr "Управление питанием занято"
+
+msgid "TLP is not installed"
+msgstr "TLP не установлен"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP не сообщил запрошенный профиль питания"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Сон недоступен в этой системе; выберите «Завершение работы» или «Ничего не "
+"делать»"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Сон недоступен в этой системе"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Не удалось проверить блокировщики питания системы"
+
+msgid "A running application is blocking this power action"
+msgstr "Запущенное приложение блокирует это действие питания"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Тестовая страница CUPS отсутствует в этом образе"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Используйте имя принтера от 1 до 127 символов"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Имя принтера должно начинаться с буквы или цифры"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"В имени принтера используйте только буквы, цифры, точку, подчёркивание или "
+"дефис"
+
+msgid "The device address is not usable"
+msgstr "Адрес устройства непригоден для использования"
+
+msgid "Choose a supported device address from the list"
+msgstr "Выберите поддерживаемый адрес устройства из списка"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS отклонил принтер. Проверьте адрес и повторите попытку."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Не удалось подготовить конфигурацию сканера"
+
+msgid "Invalid ConnMan service list"
+msgstr "Неверный список соединений VPN"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Поддерживается не более 32 дополнительных маршрутов на соединение"
+
+msgid "Route worker unavailable"
+msgstr "Сеть недоступна"
+
+msgid "Route worker failed"
+msgstr "Сбой службы мониторинга"
+
+msgid "Simulated authorization loss"
+msgstr "Симулированная потеря авторизации"
+
+msgid "Invalid network interface"
+msgstr "Недопустимая передача"
+
+msgid "Network interface disappeared"
+msgstr "Сетевой интерфейс исчез"
+
+msgid "Invalid route"
+msgstr "Недопустимый режим"
+
+msgid "Invalid prefix"
+msgstr "Неверный префикс маршрута"
+
+msgid "Invalid gateway"
+msgstr "Шлюз IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Подтверждение маршрута не получено"
+
+msgid "An equivalent route already exists"
+msgstr "Равнозначный маршрут уже существует"
+
+msgid "Install UFlinux on this computer"
+msgstr "Установить UFlinux на этот компьютер"
+
+#~ msgid "Refresh"
+#~ msgstr "Обновление"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Раздел загрузки должен быть в формате FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC требует раздел загрузки PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Устройство не имеет совместимой схемы загрузки BIOS"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Выберите отдельные совместимые корневой и загрузочный разделы на "
+#~ "выбранном диске"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Выберите подготовленный корневой раздел"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Файловая система корня"
+
+#~ msgid "Root and boot"
+#~ msgstr "Корень и загрузка"
+
+#~ msgid "Root partition"
+#~ msgstr "Раздел корневой (/)"
+
+#~ msgid "Boot partition"
+#~ msgstr "Раздел загрузки"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Файлы загрузки и сектора загрузчика могут быть заменены."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Использовать подготовленные разделы"
+
+#~ msgid "Setup complete"
+#~ msgstr "Настройка завершена"
+
+#~ msgid "Get Started"
+#~ msgstr "Начать"
+
+#~ msgid "Finish setup"
+#~ msgstr "Завершить настройку"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr ""
+#~ "Настройка активна на другом консоли. Завершите её там или вернитесь к "
+#~ "экрану приветствия."
+
+#~ msgid "Continue"
+#~ msgstr "Продолжить"
+
+#~ msgid "Getting ready"
+#~ msgstr "Подготовка"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "Включить Wi-Fi"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Поиск сетей"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "Настройка будет продолжена на английском языке. Рабочий стол будет "
+#~ "использовать выбранный язык."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Введите текст здесь, чтобы проверить клавиатуру"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "Войдите в новую учетную запись, чтобы продолжить."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "Настройка UFlinux"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "Выберите язык, чтобы начать."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "Выберите формат отображения дат, времени и чисел."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "Проверьте клавиатуру перед вводом пароля."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr ""
+#~ "Подключитесь сейчас, чтобы загрузить приложения, или продолжите в "
+#~ "автономном режиме."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "Используйте пароль не менее восьми символов."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr "Выберите нужные приложения. Вы всегда можете добавить больше позже."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "Выберите параметр, чтобы изменить его."
+
+#~ msgid "You're all set"
+#~ msgstr "Всё готово"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "Рабочий стол UFlinux готов."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "Держите компьютер включённым до завершения настройки."
+
+#~ msgid "Power Off"
+#~ msgstr "Завершить работу"

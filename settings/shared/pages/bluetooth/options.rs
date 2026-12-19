@@ -23,7 +23,9 @@ pub(super) fn populate(app: &Rc<App>, body: &gtk::Box, d: &BluetoothDevice, quic
         && let Ok(time) = glib::DateTime::from_unix_local(d.preferences.last_seen as i64)
         && let Ok(text) = time.format("%x %R")
     {
-        body.append(&description(&format!("Last connected · {text}")));
+        body.append(&description(
+            &tr("Last connected · {time}").replace("{time}", &text),
+        ));
     }
     let mut info = d.address.clone();
     if let Some(rssi) = d.rssi {
@@ -64,7 +66,7 @@ pub(super) fn populate(app: &Rc<App>, body: &gtk::Box, d: &BluetoothDevice, quic
                     })
                     .collect::<Vec<_>>();
                 if files.len() != list.n_items() as usize || files.len() > 64 {
-                    app.error("Select up to 64 local files");
+                    app.error(flyout::mark("Select up to 64 local files"));
                     return;
                 }
                 app.execute(Action::BluetoothSend { device, files }, None);
@@ -74,10 +76,10 @@ pub(super) fn populate(app: &Rc<App>, body: &gtk::Box, d: &BluetoothDevice, quic
     }
     for (label, open) in [
         (
-            "Preferences…",
+            mark("Preferences…"),
             preferences as fn(&Rc<App>, &BluetoothDevice),
         ),
-        ("Manage Device…", manage),
+        (mark("Manage Device…"), manage),
     ] {
         let b = gtk::Button::with_label(label);
         let path = d.path.clone();
@@ -103,21 +105,30 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
     let (dialog, body) = dialog(app, "Device Preferences");
     dialog.set_height(590);
     let p = &d.preferences;
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     let switch = |title: &str, value: bool| {
         let s = gtk::Switch::builder().active(value).build();
         group.append_row(&row(title, &s));
         s
     };
-    let favorite = switch("Favorite", p.favorite);
-    let connect = switch("Connect when Bluetooth starts", p.auto_connect);
+    let favorite = switch(flyout::mark("Favorite"), p.favorite);
+    let connect = switch(
+        flyout::mark("Connect when Bluetooth starts"),
+        p.auto_connect,
+    );
     let keep_steps = if p.step_history || d.controls.iter().any(|c| c.id == "activity") {
-        Some(switch("Keep 30 days of steps locally", p.step_history))
+        Some(switch(
+            flyout::mark("Keep 30 days of steps locally"),
+            p.step_history,
+        ))
     } else {
         None
     };
     let keep_sensors = if p.sensor_history || d.controls.iter().any(|c| c.id == "sensors") {
-        Some(switch("Keep the last 96 sensor samples", p.sensor_history))
+        Some(switch(
+            flyout::mark("Keep the last 96 sensor samples"),
+            p.sensor_history,
+        ))
     } else {
         None
     };
@@ -127,11 +138,11 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
         .build();
     if keep_steps.is_some() || keep_sensors.is_some() || p.sync_folder.is_some() {
         let edit = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        let choose = gtk::Button::with_label(if p.sync_folder.is_some() {
-            "Change folder…"
+        let choose = gtk::Button::with_label(&tr(if p.sync_folder.is_some() {
+            flyout::mark("Change folder…")
         } else {
-            "Choose folder…"
-        });
+            flyout::mark("Choose folder…")
+        }));
         choose.set_tooltip_text(p.sync_folder.as_deref());
         edit.append(&choose);
         edit.append(&sync);
@@ -244,8 +255,8 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
             edit.append(&check);
             if multiple {
                 for (up, icon, title) in [
-                    (true, "go-up-symbolic", "Move up"),
-                    (false, "go-down-symbolic", "Move down"),
+                    (true, "go-up-symbolic", mark("Move up")),
+                    (false, "go-down-symbolic", mark("Move down")),
                 ] {
                     let move_button = gtk::Button::from_icon_name(icon);
                     move_button.add_css_class("flat");
@@ -423,7 +434,7 @@ fn application_rules(
         if audio {
             controls.append(&route);
         }
-        let items = std::iter::once("No preset")
+        let items = std::iter::once(mark("No preset"))
             .chain(names.iter().map(String::as_str))
             .collect::<Vec<_>>();
         let choice = gtk::DropDown::from_strings(&items);

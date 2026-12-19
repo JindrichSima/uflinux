@@ -19,9 +19,13 @@ pub fn valid(zone: &str) -> bool {
     {
         return false;
     }
-    let base = Path::new("/usr/share/zoneinfo");
+    // The root is canonicalised too: a zoneinfo directory reached through a
+    // symlink must still contain the resolved zone file.
+    let Ok(base) = Path::new("/usr/share/zoneinfo").canonicalize() else {
+        return false;
+    };
     base.join(zone).canonicalize().is_ok_and(|path| {
-        path.starts_with(base)
+        path.starts_with(&base)
             && path.is_file()
             && std::fs::File::open(path).is_ok_and(|file| {
                 use std::io::Read;

@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "avereno indray"
+
+msgid "Shut down"
+msgstr "Atsaharo ny fiasana"
+
+msgid "Installer request too large"
+msgstr "Lehibe loatra ny fangatahana installer"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Efa mandeha ny UFlinux fametrahana hafa"
+
 msgid "Unsupported drive"
 msgstr "Drive tsy tohanana"
 
@@ -30,18 +42,6 @@ msgstr "Tsy azo hamarinina ny fisian'ny drive"
 msgid "Invalid installer request"
 msgstr "Tsy manan-kery ny fangatahana installer"
 
-msgid "The boot partition must be FAT32"
-msgstr "Ny partition boot dia tsy maintsy FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC dia mitaky partition boot PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Tsy azo dinihina ny partition BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Ny drive dia tsy manana fandaminana boot BIOS mifanaraka"
-
 msgid "Disk changed since review; review storage again"
 msgstr ""
 "Niova ny kapila hatramin'ny fanaraha-maso; jereo indray ny fitahirizana"
@@ -54,9 +54,6 @@ msgstr "Niova ny partition kendrena"
 
 msgid "Unsupported filesystem"
 msgstr "Rafitra rakitra tsy tohanana"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Efa mandeha ny UFlinux fametrahana hafa"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Ny backend installer dia mila ny UFlinux session live"
@@ -97,9 +94,6 @@ msgstr "Manamarina ny fametrahana"
 msgid "Installation complete"
 msgstr "Vita ny fametrahana"
 
-msgid "Installer request too large"
-msgstr "Lehibe loatra ny fangatahana installer"
-
 msgid "Invalid backend operation"
 msgstr "Asa backend tsy marina"
 
@@ -134,17 +128,11 @@ msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr ""
 "Safidio ny kapila misy toerana ho an'ny root 8 GiB sy ny partitions boot"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Safidio ny partitions root sy boot mitokana ary mifanaraka eo amin'ny kapila"
-" voafidy"
+msgid "Unsupported storage mode"
+msgstr "Fomba fitehirizana tsy azo antoka"
 
 msgid "Select an available drive"
 msgstr "Safidio ny kapila misy toerana malalaka"
-
-msgid "Select a prepared root partition"
-msgstr "Safidio ny partition root efa voaomana"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Safidio faritra sy fandaminana klavier manan-kery"
@@ -164,14 +152,16 @@ msgstr "Kapila"
 msgid "Installation method"
 msgstr "Fomba fametrahana"
 
-msgid "Root filesystem"
-msgstr "Rafitra rakitra root"
+msgid "Erase disk and install UFlinux"
+msgstr "Fafoyo ny kapila ary apetraho UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Ny system sy ny home dia mizara ny toerana azo ampiasaina amin'ny volume XFS "
+"tsotra manokana."
 
 msgid "Boot layout"
 msgstr "Fandaminana boot"
-
-msgid "Root and boot"
-msgstr "Root sy boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Partition rafitra EFI (1 GiB)"
@@ -208,11 +198,19 @@ msgid "None"
 msgstr "Tsy misy"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"Ny UFLinux dia hamakafaka ny driver NVIDIA. Avereno ny fampidirana aorian'ny "
+"fametrahana mba hampiasana azy. Ny kernel stock dia mbola azo ampiasaina "
+"amin'ny menio fambolena."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux hampidina ny NVIDIA driver ary hanomboka ny kernel-ny ho azy amin'ny"
-" default. Ny kernel tany am-boalohany dia mijanona ho azo ampiasaina ao "
+"UFlinux hampidina ny NVIDIA driver ary hanomboka ny kernel-ny ho azy amin'ny "
+"default. Ny kernel tany am-boalohany dia mijanona ho azo ampiasaina ao "
 "amin'ny menio fanombohana."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
@@ -221,11 +219,54 @@ msgstr "Offline. Ampidiro ny NVIDIA driver any aoriana ao amin'ny Settings."
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA hita ny grafika"
 
+msgid "Invalid user name"
+msgstr "Anarana mpampiasa tsy mety"
+
+msgid "Invalid hostname"
+msgstr "Anaram-pampiantrano diso"
+
+msgid "Invalid display name"
+msgstr "Anarana aseho tsy mety"
+
+msgid "Invalid password"
+msgstr "Tenimiafina tsy mety"
+
 msgid "Could not inspect disks."
 msgstr "Tsy afaka nandinika ny kapila."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Tsy nahomby ny fametrahana. Mety tsy feno ny tanjona."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Ny fandrindrana network sy ny credentials voatahiry dia hanohy amin'ity "
+"ordinatera ity."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Tsy afaka namoaka ny fandrindrana network voatahiry. Ajanony ny "
+"fifandraisan'ao amin'ny Fandrindrana."
+
+msgid "OEM installation"
+msgstr "Fametrahana OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Apetraho ankehitriny ny UFlinux. Hampetraka ny kaontiny, ny fiteny ary ny "
+"rindranasa ny tompony amin'ny fanombohana voalohany."
+
+msgid "Shut Down"
+msgstr "Mihidy"
+
+msgid "Network unavailable"
+msgstr "Tsy misy ny tambajotra"
+
+msgid "Connection failed. Try again."
+msgstr "Tsy nahomby ny fifandraisana. Andramo indray."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -319,6 +360,9 @@ msgstr "Fametrahana suite rindranasa"
 msgid "Configuring the system"
 msgstr "Fandrindrana ny rafitra"
 
+msgid "Display language"
+msgstr "Fiteny aseho"
+
 msgid "Open Live Shell"
 msgstr "Sokafy Live Shell"
 
@@ -330,12 +374,6 @@ msgstr "Araho ny fiteny aseho"
 
 msgid "Find a city or time zone"
 msgstr "Tadiavo tanàna na faritry ny fotoana"
-
-msgid "Root partition"
-msgstr "Partition Root"
-
-msgid "Boot partition"
-msgstr "Partition Boot"
 
 msgid "Looking for disks…"
 msgstr "Mitady kapila…"
@@ -391,17 +429,11 @@ msgstr "› Jereo ny fanovana amin'ny kapila · ←→ Mikorisa"
 msgid "  Review disk changes"
 msgstr "  Jereo ny fanovana amin'ny kapila"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Mety hosoloina ny rakitra boot sy ny sektora bootloader."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Hofoanana ny angona rehetra ao amin'ny kapila voafidy."
 
 msgid "No matching time zones"
 msgstr "Tsy misy faritra ara-potoana mifanaraka"
-
-msgid "Display language"
-msgstr "Fiteny aseho"
 
 msgid "Use the live system from the command line."
 msgstr "Ampiasao ny rafitra live avy amin'ny andalana baiko."
@@ -447,11 +479,17 @@ msgstr "Misy fandikana"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Mihetsika · Enter Misafidy · Esc Manafoana"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Fafoyo ny kapila ary apetraho UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Tsy misy ny fandaminana klavier"
 
-msgid "Use prepared partitions"
-msgstr "Ampiasao ny partitions efa voaomana"
+msgid "Connect to a network"
+msgstr "Ampifandraiso amin'ny tambajotra"
+
+msgid "Network"
+msgstr "Tambajotra"
+
+msgid "Continue offline"
+msgstr "Tohizo ivelan'ny aterineto"
 
 msgid "Try UFlinux"
 msgstr "Andramo UFlinux"
@@ -464,6 +502,12 @@ msgstr "Detaly ny fametrahana"
 
 msgid "Steps"
 msgstr "Dingana"
+
+msgid "Return to installer"
+msgstr "Miverena amin'ny installer"
+
+msgid "Power"
+msgstr "Herinaratra"
 
 msgid "Regional preview"
 msgstr "Fijery mialoha isam-paritra"
@@ -496,94 +540,20 @@ msgstr "Tadiavo amin'ny anarana na kaody"
 msgid "Clear search"
 msgstr "Fafao ny fikarohana"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tsy misy ny fandaminana klavier"
-
 msgid "Partially translated · English fallback"
 msgstr "Nadika ampahany · Anglisy ho safidy hafa"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux hampiasa anglisy rehefa tsy misy dikan-teny"
 
-msgid "Install UFlinux on this computer"
-msgstr "Apetraho UFlinux amin'ity solosaina ity"
-
-msgid "Invalid user name"
-msgstr "Anarana mpampiasa tsy mety"
-
-msgid "Invalid hostname"
-msgstr "Anaram-pampiantrano diso"
-
-msgid "Invalid display name"
-msgstr "Anarana aseho tsy mety"
-
-msgid "Invalid password"
-msgstr "Tenimiafina tsy mety"
-
-msgid "OEM installation"
-msgstr "Fametrahana OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Apetraho ankehitriny ny UFlinux. Hampetraka ny kaontiny, ny fiteny ary ny "
-"rindranasa ny tompony amin'ny fanombohana voalohany."
-
-msgid "Shut Down"
-msgstr "Mihidy"
-
-msgid "Network unavailable"
-msgstr "Tsy misy ny tambajotra"
-
-msgid "Connection failed. Try again."
-msgstr "Tsy nahomby ny fifandraisana. Andramo indray."
-
-msgid "Connect to a network"
-msgstr "Ampifandraiso amin'ny tambajotra"
-
-msgid "Network"
-msgstr "Tambajotra"
-
-msgid "Continue offline"
-msgstr "Tohizo ivelan'ny aterineto"
-
-msgid "Type here to test your keyboard"
-msgstr "Soraty eto mba hitsapana ny klavier-nao"
-
-msgid "Return to installer"
-msgstr "Miverena amin'ny installer"
-
-msgid "Power"
-msgstr "Herinaratra"
-
-msgid "Restart"
-msgstr "avereno indray"
-
-msgid "Connect"
-msgstr "Ampifandraiso"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Mifandray"
-
-msgid "Disconnected"
-msgstr "Tsy mifandray"
+msgid "Connections"
+msgstr "Fifandraisana"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Diniho ny tambajotra"
-
-msgid "Power Off"
-msgstr "Mihidy"
-
-msgid "Shut down"
-msgstr "Atsaharo ny fiasana"
-
-msgid "Connections"
-msgstr "Fifandraisana"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -594,8 +564,8 @@ msgstr "Tsy miasa ny tambajotra"
 msgid "No network adapters found"
 msgstr "Tsy hita ny adaptatera tambajotra"
 
-msgid "Refresh"
-msgstr "Havaozina"
+msgid "Scan"
+msgstr "Skanera"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Ampiasao ny switch hardware hamelomana Wi-Fi."
@@ -615,11 +585,11 @@ msgstr "Enterprise Wi-Fi…"
 msgid "Available networks"
 msgstr "Tambajotra misy"
 
-msgid "Scan"
-msgstr "Skanera"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "Mametraka ho azy ny fifandraisana tariby i ConnMan."
+
+msgid "Connect"
+msgstr "Ampifandraiso"
 
 msgid "Disconnect"
 msgstr "Fisarahana amin'ny fifandraisana"
@@ -633,11 +603,14 @@ msgstr "Ampidiro ny fandrindrana WireGuard…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Tsy misy fifandraisana VPN mbola. Ampidiro ny fandrindrana mpanjifa WireGuard"
-" mba hampiana iray."
+"Tsy misy fifandraisana VPN mbola. Ampidiro ny fandrindrana mpanjifa "
+"WireGuard mba hampiana iray."
 
 msgid "VPN connection"
 msgstr "Fifandraisana VPN"
+
+msgid "Connected"
+msgstr "Mifandray"
 
 msgid "Connecting…"
 msgstr "Mifandray…"
@@ -645,14 +618,47 @@ msgstr "Mifandray…"
 msgid "Connection failed"
 msgstr "Tsy nahomby ny fifandraisana"
 
+msgid "Disconnected"
+msgstr "Tsy mifandray"
+
 msgid "Remove"
 msgstr "Esory"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Ho voaesotra amin'ny lisitra ny {profile}. Mito ny rakitra natao fidirana, "
+"ka afaka averinao izy."
+
+msgid "Remove this VPN connection?"
+msgstr "Esory ny fifandraisana VPN ity?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Tsy manana sandry [Interface] ny firafetana"
 
 msgid "Open"
 msgstr "Sokafy"
 
 msgid "Import WireGuard configuration"
 msgstr "Ampidiro ny fandrindrana WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Tsy azo vakina ny firafetana"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Tokony ho lahatsoratra UTF-8 ny firafetana"
+
+msgid "The configuration file is too large"
+msgstr "Lehibe loatra ny rakitry ny firafetana"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; nihevitra firafetran'ny klianta WireGuard misy [Interface] sy [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Hamarino ny fifandraisana VPN"
@@ -662,6 +668,36 @@ msgid ""
 msgstr ""
 "Jereo ny tunnel alohan'ny hitehirizana azy. Tehirizin'i ConnMan izy ary "
 "mifandray rehefa ilaina."
+
+msgid "Name"
+msgstr "Anarana"
+
+msgid "Endpoint host"
+msgstr "Mpampiantrano endpoint"
+
+msgid "Private key"
+msgstr "Fanalahy manokana"
+
+msgid "Server public key"
+msgstr "Fanalahidy ho an'ny besinimaro ny serveo"
+
+msgid "Tunnel address"
+msgstr "Adiresin'ny lavaka"
+
+msgid "Allowed IPs"
+msgstr "IP navela"
+
+msgid "Preshared key (optional)"
+msgstr "Fanalahy voababe mialoha (tsy voatery)"
+
+msgid "Local port (optional)"
+msgstr "Seranana ao an-toerana (tsy voatery)"
+
+msgid "Endpoint port (optional)"
+msgstr "Seranan'ny farany (tsy voatery)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Segondra itehirizana ny fifandraisana (tsy voatery)"
 
 msgid "Save VPN connection"
 msgstr "Tehirizo ny fifandraisana VPN"
@@ -681,6 +717,12 @@ msgstr "Tsy misy tambajotra Wi-Fi hita"
 msgid "No wired connections"
 msgstr "Tsy misy fifandraisana tariby"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} tambajotra hafa tsy voalaza"
+msgstr[1] "{count} tambajotra hafa tsy voalaza"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi fanamarinana"
 
@@ -694,12 +736,31 @@ msgstr "Teny fanalahidy"
 msgid "Join hidden Wi-Fi"
 msgstr "Midira amin'ny Wi-Fi miafina"
 
+msgid "Network name (SSID)"
+msgstr "Anaran'ny tambajotra (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Avelao banga ny tenimiafina ho an'ny tambajotra misokatra. Ilaina ny "
 "anaran'ny tambajotra marina."
+
+msgid "Connection"
+msgstr "Fifandraisana"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 ankehitriny: {v4}\n"
+"IPv6 ankehitriny: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Tsy misy"
 
 msgid "Connect automatically"
 msgstr "Mifandray ho azy"
@@ -710,8 +771,33 @@ msgstr "Adiresy, DNS ary proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adiresy IPv4"
+
+msgid "Netmask"
+msgstr "Saron-tambajotra"
+
+msgid "IPv4 gateway"
+msgstr "Vavahady IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adiresy IPv6"
+
+msgid "Prefix length"
+msgstr "Halavan'ny prefix"
+
+msgid "IPv6 gateway"
+msgstr "Vavahady IPv6"
+
+msgid "DNS servers"
+msgstr "Mpizara DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Sehatra fikarohana"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -723,6 +809,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Mpizara proxy"
+
+msgid "Proxy exceptions"
+msgstr "Maningana proxy"
+
 msgid "Apply connection settings"
 msgstr "Ampiharo ny fandrindrana fifandraisana"
 
@@ -732,6 +827,38 @@ msgstr "Lalana fanampiny…"
 msgid "Forget this connection"
 msgstr "Hadino ity fifandraisana ity"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Hadino ny {network}, ary ny tenimiafina voatahiry ho azy. Mila mamendrika "
+"azy indray ianao mba hivaverana mifandray."
+
+msgid "Automatic (DHCP)"
+msgstr "Ho azy (DHCP)"
+
+msgid "Manual"
+msgstr "Tanana"
+
+msgid "Disabled"
+msgstr "Nesorina"
+
+msgid "Automatic"
+msgstr "Ho azy"
+
+msgid "Automatic (PAC)"
+msgstr "Ho azy (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / taratasy fanamarinana"
+
 msgid "Additional routes"
 msgstr "Lalana fanampiny"
 
@@ -739,14 +866,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Tehirizina ho an'ity fifandraisana ity ny lalana ary averina rehefa mifandray"
-" izy. Ny lalana noforonin'ny UFlinux Settings ihany no esorina."
+"Tehirizina ho an'ity fifandraisana ity ny lalana ary averina rehefa "
+"mifandray izy. Ny lalana noforonin'ny UFlinux Settings ihany no esorina."
+
+msgid "Reading the routes on this connection…"
+msgstr "Mamaky ny lalana amin'ity fifandraisana ity…"
 
 msgid "Add route"
 msgstr "Ampio lalana"
 
 msgid "Save additional routes"
 msgstr "Tehirizo ny lalana fanampiny"
+
+msgid "Every route needs a destination address."
+msgstr "Mila adiresy tanjona ny làlana tsirairay."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Isa feno ny metric'ny làlana, ohatra 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Tsy azo vakiana ny lalana efa voatahiry ho an'ity fifandraisana ity."
+
+msgid "Read the saved routes again"
+msgstr "Vakio indray ny lalana voatahiry"
+
+msgid "Destination (CIDR)"
+msgstr "Toerana haleha (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Vavahady (tsy voatery)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Esory lalana"
@@ -772,6 +923,9 @@ msgstr "Safidio ny rakitra…"
 msgid "Import certificate or private key"
 msgstr "Ampidiro ny certificat na ny fanalahidy manokana"
 
+msgid "Cannot read certificate"
+msgstr "Tsy azo vakina ny certificat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi orinasa"
 
@@ -782,44 +936,559 @@ msgstr ""
 "Ilaina ny fanamarinana ny serveur. Alao amin'ny mpitantana tambajotrao ny "
 "certificat CA sy ny domainin'ny serveur."
 
+msgid "Network name"
+msgstr "Anaran'ny tambajotra"
+
 msgid "Authentication"
 msgstr "Fanamarinana"
+
+msgid "Identity"
+msgstr "Mombamomba"
+
+msgid "Anonymous identity (optional)"
+msgstr "Mombamomba tsy mitonona anarana (tsy voatery)"
+
+msgid "Server domain"
+msgstr "Sehatra mpizara"
+
+msgid "CA certificate"
+msgstr "Certificat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificat ny klianta (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Fanalahin'ny klianta (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Tenimiafin'ny fanalahidy (tsy voatery)"
 
 msgid "Save enterprise profile"
 msgstr "Tehirizo ny profilin'ny enterprise"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Rehefa voatahiry, skanio ary ampifandraiso amin'ny alalan'ny lisitry ny "
 "fifandraisana. Ny ConnMan no hitantana ny fifandraisana; ny iwd no mamaky ny "
 "profil voaaro."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Ny fandrindrana network sy ny credentials voatahiry dia hanohy amin'ity "
-"ordinatera ity."
+msgid "Cannot encode system operation"
+msgstr "Tsy azo vakina ny fandrindrana"
+
+msgid "Invalid system response"
+msgstr "Faritana ora tsy mety"
+
+msgid "Settings service is already running"
+msgstr "Mandeha ny serivisy fanamboarana"
+
+msgid "The connection is no longer available"
+msgstr "Tsy azo intsony ny fifandraisana"
+
+msgid "Invalid ConnMan properties"
+msgstr "Tsy mety ny fifandraisana"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Tsy mety ny lisitry ny fifandraisana VPN"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Tsy mety ny lisitry ny fifandraisana VPN"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Arehoy aloha ny Wi-Fi vao hamaky"
+
+msgid "Connection disappeared"
+msgstr "Tsy nahomby ny fifandraisana"
+
+msgid "Not a networking operation"
+msgstr "Tsy asa tambajotra"
+
+msgid "Invalid authentication response"
+msgstr "Tsy mety ny valin'ny fanamafiana"
+
+msgid "Authentication request expired"
+msgstr "Mila fanamarinana"
+
+msgid "Invalid desktop preferences"
+msgstr "Tsy mety ny safidy ambony latabatra"
+
+msgid "Missing parent directory"
+msgstr "Tsy misy ny rakitra rayeny"
+
+msgid "Unsupported wallpaper image"
+msgstr "Sary afosa tsy raisina"
+
+msgid "No connected display has a usable mode"
+msgstr "Tsy misy fampisehoana mifandray manana fomba azo ampiasaina"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Tokony ho anelanelan'ny 0 sy 128 pikosela ny elanelan'ny varavarankely"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Safidio fampihenana herina, mifandanjara na fahombiazana"
+
+msgid "Choose mitigations off or auto"
+msgstr "Safidio off na auto ho an'ny mitigations"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Safidio raha asehoy na afeno ny menu fombohana"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Safidio menu na hidden ho an'ny boot_menu"
+
+msgid "ConnMan unavailable"
+msgstr "Tsy azo Wolf"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Tsy afaka namoaka ny fandrindrana network voatahiry. Ajanony ny "
-"fifandraisan'ao amin'ny Fandrindrana."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Tsy hita ny tambajotra miafina. Jereo ny anarany, ny taratra ary ny toetran'ny radio, dia hamaky indray."
 
-msgid "Unsupported storage mode"
-msgstr "Fomba fitehirizana tsy azo antoka"
+msgid "VPN is unavailable"
+msgstr "Tsy azo ampiasaina ny feo"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Tsy feno ny fizarana"
+
+msgid "Each tile needs at least 10% of the width and height"
 msgstr ""
-"Ny system sy ny home dia mizara ny toerana azo ampiasaina amin'ny volume XFS "
-"tsotra manokana."
+"Mila 10% farafahakeliny amin'ny sakany sy ny havaka ny takelaka tsirairay"
+
+msgid "Invalid split ratio"
+msgstr "Tsy mety ny fizarana"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Azo atao takelaka 12 farafahakeliny ny firindrana"
+
+msgid "Unexpected extra tiles"
+msgstr "Takelaka fanampiny tsy natao ho eo"
+
+msgid "Invalid activation sensitivity"
+msgstr "Tsy mety ny fahatsapan'ny fanandrindrana"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Raisina ny firindrana 24 farafahakeliny"
+
+msgid "Keep at least one layout visible"
+msgstr "Avela ho hita ny firindrana iray farafahakeliny"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Ampiasao anaran'ny firindrana 1–48 litera"
+
+msgid "Choose a different layout name"
+msgstr "Safidio anarana firindrana hafa"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Alao kopia ny fanamboarana mialoha mba hanovana azy"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Zarao ho takelaka roa farafahakeliny ny firindrana"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Safidio ny isan-jato anelanelan'ny 0 sy 100"
+
+msgid "Invalid connection"
+msgstr "Tsy mety ny fifandraisana"
+
+msgid "Invalid Bluetooth device"
+msgstr "Tsy mety ny fitaovana Bluetooth"
+
+msgid "Invalid VPN connection"
+msgstr "Tsy mety ny fifandraisana VPN"
+
+msgid "Unsupported address property"
+msgstr "Toetra adiresy tsy raisina"
+
+msgid "Unsupported address method"
+msgstr "Fomba adiresy tsy raisina"
+
+msgid "Address family does not match"
+msgstr "Tsy mifanaraka ny fianakavian'ny adiresy"
+
+msgid "A manual address is required"
+msgstr "Ilaina ny adiresy soratana an-tanana"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Safidio prefix IPv6 0 ka hatramin'ny 128"
+
+msgid "A netmask is required"
+msgstr "Ilaina ny adiresy"
+
+msgid "Invalid netmask"
+msgstr "Tsy mety ny fitaterana"
+
+msgid "Netmask must be contiguous"
+msgstr "Tsy maintsy tohizana ny netmask"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Tsy maintsy adiresy IP ny serveo DNS"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Tsy mety ny faritra fikarohana; ampiasao ny anarana ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Tsy mety ny fomba fampiasana ny proxy"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Tsy maintsy mampiasa URL HTTP na HTTPS ny fanamboarana proxy"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Tsy mety ny serveo proxy; tsy raisina ny fampahalalana voafatotra"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Ampiasao ny toerana haleha amin'ny fomba fanoratana CIDR"
+
+msgid "Invalid route destination"
+msgstr "Tsy mety ny prefix ny lalana"
+
+msgid "Invalid route prefix"
+msgstr "Tsy mety ny prefix ny lalana"
+
+msgid "Invalid route gateway"
+msgstr "Tsy mety ny prefix ny lalana"
+
+msgid "Route and gateway address families differ"
+msgstr "Mifandika ny fianakavian'ny adiresin'ny lalana sy ny vavahady"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Niova ny lisitry ny efetra; avereno sokafana ary andramo indray"
+
+msgid "At least one display must remain enabled"
+msgstr "Tokony havela ho mandeha ny efetray iray farafahakeliny"
+
+msgid "Duplicate display"
+msgstr "Miverimberina ny efetra"
+
+msgid "Unknown display"
+msgstr "Toa feo tsy fantatra"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Tsy mety ny habe, ny fahodinana na ny toerana ny efetra"
+
+msgid "Choose an advertised display mode"
+msgstr "Safidio ny fomba efetra voalaza"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Tsy azo ny fanaraha-maso VRR amin'ity compositor ity"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "Tokony ho 1–32 okite ny SSID"
+
+msgid "Unsupported enterprise method"
+msgstr "Fomba orinasa tsy raisina"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Ilaina ny porofo CA sy ny faritry ny serveo fanamafiana"
+
+msgid "Invalid enterprise credential field"
+msgstr "Tsy mety ny sehatry ny fampahalalana orinasa"
+
+msgid "An identity is required"
+msgstr "Ilaina ny maha-izy"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "Mila takelaka mpanjaka sy kaey miafina ny EAP-TLS"
+
+msgid "A password is required"
+msgstr "Ilaina ny teny miafina"
+
+msgid "Certificate/key is too large"
+msgstr "Lehibe loatra ny porofo/kaey"
+
+msgid "The VPN connection is no longer available"
+msgstr "Tsy azo intsony ny fifandraisana VPN"
+
+msgid "Invalid VPN connection list"
+msgstr "Tsy mety ny lisitry ny fifandraisana VPN"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Omeo anarana 64 litera farafahakeliny ny fifandraisana VPN"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Tsy anarana orinasa na adiresy mety ny faritan'ny VPN"
+
+msgid "Not a VPN action"
+msgstr "Tsy hetsika VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Bebola ny fanamboarana ny fombohana"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Tsy nisy rakitra fombohana hita teo amin'ny tapany fombohana"
+
+msgid "This boot loader has no menu to show"
+msgstr "Tsy misy menu haseho ity mpamily fombohana ity"
+
+msgid "Monitor worker is unavailable"
+msgstr "Tsy nahomby ny mpiasan'ny monito"
+
+msgid "Missing monitor worker output"
+msgstr "Tsy nahomby ny mpiasan'ny monito"
+
+msgid "Monitor worker output failed"
+msgstr "Tsy nahomby ny mpiasan'ny monito"
+
+msgid "Monitor worker failed"
+msgstr "Tsy nahomby ny mpiasan'ny monito"
+
+msgid "Invalid monitor worker response"
+msgstr "Tsy mety ny valin'ny fanamafiana"
+
+msgid "Monitor hardware access requires root"
+msgstr "Mila root ny fahazoana ny fitaovan'ny monito"
+
+msgid "Invalid monitor request"
+msgstr "Tsy mety ny fomba fiasa"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Namerina sisin'ny fahazavana tsy mety ny monito"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr ""
+"Tsy mampiseho fanaraha-maso azo soratana ho an'ity fahaiza-manao ity ny "
+"monito"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Iilan'ny sisin'ny fanaraha-mason'ny monito raisina ny sanda"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Nisaraka ny monito na iova ny maha-azy"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Tsy nampihatra ny fahazavana voatondro ny monito"
+
+msgid "This profile does not match the selected display"
+msgstr "Tsy mifanaraka amin'ny efetra voafidy ity profily ity"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Misy fahaiza-manaon'ny monito vera ny profily"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Misy fahaiza-manao tsy azo averina ny profily"
+
+msgid "A driver operation is already running"
+msgstr "Mandeha ny serivisy fanamboarana"
+
+msgid "PC setup is not pending"
+msgstr "Tsy miandry ny fanomanana ny PC"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Mila root amin'ny x86_64 ny fanomanana ny NVIDIA initramfs"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Tsy misy ny kernel NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Serivisy na lalan'ny singa tsy mety"
+
+msgid "Invalid initramfs path"
+msgstr "Serivisy na lalan'ny singa tsy mety"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Tsy misy ny NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Mila root ny famindran'ny rakitry ny fombohana NVIDIA"
+
+msgid "No GRUB configuration was found"
+msgstr "Bebola ny fanamboarana ny fombohana"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Apetraho ny mpamily NVIDIA alohan'ny fanovana ny fanafahana GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Tsy mitovy amin'ny fanamboarana UFlinux ny safidy fidirana"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Tsy niteraka rakitra ny mpamorona ny menu fombohana"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Tsy hita ny rakitra fombohana NVIDIA Standard"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "Misy tanjona fanafahana GPU tsy mety ny rakitry ny fombohana NVIDIA"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Tsy misy fitsipika fanoloran-tena voafaritra ho an'ity asa ity"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Nolavina na voafana ny fanoloran-tenan'ny mpandrindra"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Tokony hampiasaina amin'ny D-Bus ho root ny serivisy rafitra"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Azaveno ny ora automatique alohan'ny fanapetraka ny famantaranandro"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Tokony ho anelanelan'ny 1970 sy 9999 ny daty"
+
+msgid "The kernel rejected the clock change"
+msgstr "Nolavin'ny kernel ny fanovana ny famantaranandro"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"Ny UFLinux dia hamakafaka ny driver NVIDIA. Avereno ny fampidirana aorian'ny "
-"fametrahana mba hampiasana azy. Ny kernel stock dia mbola azo ampiasaina "
-"amin'ny menio fambolena."
+"Ampiasao SSID 1–32 okite sy teny miafina 8–63 litera, na aza ampiasao ny "
+"teny miafina ho an'ny tambajotra misokatra"
+
+msgid "Unknown operation"
+msgstr "Tsy fantatra ny asa"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Safidio ny faritra ora IANA voapetraka"
+
+msgid "Timezone data is unavailable"
+msgstr "Tsy azo ampiasaina ny feo"
+
+msgid "Unknown timezone"
+msgstr "Tsy fantatra ny asa"
+
+msgid "Invalid timezone data"
+msgstr "Tsy mety ny angona ny faritra ora"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Tsy tokony ho rohy mazina ny kaverina voaaro ny toetra"
+
+msgid "Invalid certificate path"
+msgstr "Serivisy na lalan'ny singa tsy mety"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Tsy mety ny famantarana ny takelaka voaaro"
+
+msgid "Power management is busy"
+msgstr "Bebola ny fitantanana ny herinaratra"
+
+msgid "TLP is not installed"
+msgstr "Tsy voapetraka ny TLP"
+
+msgid "TLP did not report the requested power profile"
+msgstr "Tsy namory ny profily herina voatondro ny TLP"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Tsy azo ny fatoriana amin'ity rafitra ity; safidio Famoahana na Aza ataona"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Tsy azo ny fatoriana amin'ity rafitra ity"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Tsy afaka nandinika ny sakana herinan'ny rafitra"
+
+msgid "A running application is blocking this power action"
+msgstr "Mangaro ity hetsika herina ity ny rindrambaiko mandeha"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Tsy misy ny pejy fitsapanan'i CUPS ao amin'ity sary ity"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Ampiasao anaran'ny mpamprinty 1 ka hatramin'ny 127 litera"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Tokony ho manomboka amin'ny litera na isa ny anaran'ny mpamprinty"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Ampiasao litera, isa, tebika, tsipika ambany na tsipika fohy ihany ny "
+"anaran'ny mpamprinty"
+
+msgid "The device address is not usable"
+msgstr "Tsy azo ampiasaina ny adiresin'ny fitaovana"
+
+msgid "Choose a supported device address from the list"
+msgstr "Safidio ao amin'ny lisitra ny adiresin'ny fitaovana raisina"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "Nolavin'i CUPS ny mpamprinty. Jereo ny adiresy ary andramo indray"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Tsy azo vononona ny fanamboarana ny mpangaka"
+
+msgid "Invalid ConnMan service list"
+msgstr "Tsy mety ny lisitry ny fifandraisana VPN"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Lalana fanampiny 32 farafahakeliny no raisina isaky ny fifandraisana"
+
+msgid "Route worker unavailable"
+msgstr "Tsy misy ny tambajotra"
+
+msgid "Route worker failed"
+msgstr "Tsy nahomby ny mpiasan'ny monito"
+
+msgid "Simulated authorization loss"
+msgstr "Natao ohatra ny fahaverenan'ny fanekena"
+
+msgid "Invalid network interface"
+msgstr "Tsy mety ny fitaterana"
+
+msgid "Network interface disappeared"
+msgstr "Very ny interfasy tambajotra"
+
+msgid "Invalid route"
+msgstr "Tsy mety ny fomba fiasa"
+
+msgid "Invalid prefix"
+msgstr "Tsy mety ny prefix ny lalana"
+
+msgid "Invalid gateway"
+msgstr "Vavahady IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Tsy nahazo ny fanekena ny lalana"
+
+msgid "An equivalent route already exists"
+msgstr "Efa misy ny lalana mitovy"
+
+msgid "Install UFlinux on this computer"
+msgstr "Apetraho UFlinux amin'ity solosaina ity"
+
+#~ msgid "Refresh"
+#~ msgstr "Havaozina"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Ny partition boot dia tsy maintsy FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC dia mitaky partition boot PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Ny drive dia tsy manana fandaminana boot BIOS mifanaraka"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Safidio ny partitions root sy boot mitokana ary mifanaraka eo amin'ny "
+#~ "kapila voafidy"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Safidio ny partition root efa voaomana"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Rafitra rakitra root"
+
+#~ msgid "Root and boot"
+#~ msgstr "Root sy boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Partition Root"
+
+#~ msgid "Boot partition"
+#~ msgstr "Partition Boot"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Mety hosoloina ny rakitra boot sy ny sektora bootloader."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Ampiasao ny partitions efa voaomana"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Soraty eto mba hitsapana ny klavier-nao"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Diniho ny tambajotra"
+
+#~ msgid "Power Off"
+#~ msgstr "Mihidy"

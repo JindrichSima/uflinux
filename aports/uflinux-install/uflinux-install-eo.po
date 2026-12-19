@@ -21,31 +21,6 @@ msgstr "uflinux-install: la malsukcesinta paŝo ne lasis spuron"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: la malsukcesinta paŝo haltis post:"
 
-msgid "Unsupported root filesystem"
-msgstr "Ne subtenata radika dosiersistemo"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"La rulanta kernalo ne povas monti {requested}; ĉi tiu maŝino instalas kiel "
-"{supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"La rulanta kernalo ne povas monti {requested}, kaj neniu radika "
-"dosiersistemo, kiun ĉi tiu instalilo skribas, estas disponebla"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"La rulanta kernalo ne subtenas iun ajn el ĉi tiuj dosiersistemoj: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: la celloko ne enhavas var/log/apk.log"
 
@@ -93,6 +68,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Rulu ĉi tiun instalilon per doas el la viva sesio"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM-instalado prokrastas personajn agordojn al la unua starto"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Elektu normalan uzantnomon krom root, live aŭ greetd"
 
@@ -106,8 +84,8 @@ msgstr "Refuzi uzi vivan sisteman dosierujon kiel la instaladan radikon"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot devas esti aparta dosiersistemo"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "La celpunkta radiko devas esti malplena krom boot kaj lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Cela radiko devas esti malplena krom hejmo, startigo kaj lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -155,6 +133,9 @@ msgstr "Ne eblas inspekti la BIOS tablon de particioj de la ŝarĝa disko"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot devas esti FAT32"
 
+msgid "Target home must be empty"
+msgstr "Cela hejmo devas esti malplena"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA aparataro ŝanĝiĝis ekde la revizio"
 
@@ -162,47 +143,30 @@ msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
 "UEFI variabloj ne estas disponeblaj; ekigu la instalilon en UEFI reĝimo"
 
-msgid "Unsupported software suite"
-msgstr "Ne subtenata programara pakaro"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "La repozitorio de subskribitaj instalaj medioj ne estas disponebla"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Al la instala medio mankas ĝia kerna repozitorio"
 
-msgid "Preparing storage"
-msgstr "Pretigado de stokado"
-
-msgid "Installing base system"
-msgstr "Instalado de baza sistemo"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Instalado de NVIDIA stiriloj"
-
-msgid "Installing software suites"
-msgstr "Instali programarajn arojn"
-
-msgid "Configuring the system"
-msgstr "Agordi la sistemon"
-
-msgid "Finishing installation"
-msgstr "Finado de instalado"
-
-msgid "Could not install optional software"
-msgstr "Ne eblis instali laŭvolan programaron"
-
-msgid "Retry? [y/N] "
-msgstr "Ripeti? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA kerno mankas"
+msgid "Signed installation media index is missing"
+msgstr "Mankas la subskribita indekso de la instala datumportilo"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs mankas"
 
 msgid "Unexpected boot menu layout"
 msgstr "Neatendita aranĝo de la ekiga menuo"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Neatendita defaŭlto de malŝlosado de NVIDIA GPU"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Ne eblis transdoni konservitajn retajn agordojn. Agordu vian konekton en "
+"Agordoj."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Detektita kontaminado de la viva konto; ne ekigu ĉi tiun instaladon"
@@ -231,6 +195,9 @@ msgstr "Montru ĉi tiun helppaĝon kaj eliru."
 msgid "Mount point of the installation root."
 msgstr "Munta punkto de la instala radiko."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Lasu la posedanton kompletigi la agordon ĉe la unua ekfunkciigo."
+
 msgid "User name for the new account."
 msgstr "Uzantnomo por la nova konto."
 
@@ -243,13 +210,6 @@ msgstr "La tuta disko por uzi kiel la ŝarĝilon."
 msgid "Select the boot mode."
 msgstr "Elektu la ŝarĝreĝimon."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Radika dosiersistemo; tiu, kiun la kernulo de ĉi tiu maŝino povas munti, "
-"preferante XFS, se ne estas donita"
-
 msgid "Print the installation plan and exit."
 msgstr "Elprintu la instalan planon kaj eliru."
 
@@ -260,12 +220,17 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Fora de interreto. Instalu la NVIDIA stirilon poste en Agordoj."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Konservitaj retaj agordoj kaj atestiloj estos kopiitaj al ĉi tiu komputilo."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Ekzistantaj dosieroj en la celpartaŭga dosiersistemo povas esti anstataŭigitaj.\n"
+"Ekzistantaj dosieroj en la celpartaŭga dosiersistemo povas esti "
+"anstataŭigitaj.\n"
 "Tajpu {confirmation} por instali: "
 
 msgid "Installation cancelled"
@@ -290,32 +255,67 @@ msgstr "Alia UFLinux instalado jam kuras"
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr "Instalado finita. Malmuntu la celajn dosiersistemojn antaŭ rekomenco."
 
+msgid "Unsupported software suite"
+msgstr "Ne subtenata programara pakaro"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Lasu la posedanton kompletigi la agordon ĉe la unua ekfunkciigo."
+msgid "Preparing storage"
+msgstr "Pretigado de stokado"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM-instalado prokrastas personajn agordojn al la unua starto"
+msgid "Installing base system"
+msgstr "Instalado de baza sistemo"
 
-msgid "Signed installation media index is missing"
-msgstr "Mankas la subskribita indekso de la instala datumportilo"
+msgid "Installing NVIDIA drivers"
+msgstr "Instalado de NVIDIA stiriloj"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Ne eblis transdoni konservitajn retajn agordojn. Agordu vian konekton en "
-"Agordoj."
+msgid "Installing software suites"
+msgstr "Instali programarajn arojn"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Konservitaj retaj agordoj kaj atestiloj estos kopiitaj al ĉi tiu komputilo."
+msgid "Configuring the system"
+msgstr "Agordi la sistemon"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Cela radiko devas esti malplena krom hejmo, startigo kaj lost+found"
+msgid "Finishing installation"
+msgstr "Finado de instalado"
 
-msgid "Target home must be empty"
-msgstr "Cela hejmo devas esti malplena"
+msgid "Could not install optional software"
+msgstr "Ne eblis instali laŭvolan programaron"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Neatendita defaŭlto de malŝlosado de NVIDIA GPU"
+msgid "Retry? [y/N] "
+msgstr "Ripeti? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Ne subtenata radika dosiersistemo"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "La rulanta kernalo ne povas monti {requested}; ĉi tiu maŝino instalas "
+#~ "kiel {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "La rulanta kernalo ne povas monti {requested}, kaj neniu radika "
+#~ "dosiersistemo, kiun ĉi tiu instalilo skribas, estas disponebla"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "La rulanta kernalo ne subtenas iun ajn el ĉi tiuj dosiersistemoj: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "La celpunkta radiko devas esti malplena krom boot kaj lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA kerno mankas"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Radika dosiersistemo; tiu, kiun la kernulo de ĉi tiu maŝino povas munti, "
+#~ "preferante XFS, se ne estas donita"

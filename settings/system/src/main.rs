@@ -5,6 +5,13 @@ mod operations;
 mod power;
 mod printing;
 mod routes;
+
+/// Flags a message this service returns over D-Bus, which the Settings window translates when
+/// it shows it; the service itself only ships the English text. Extraction only.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 fn main() {
     let arguments: Vec<_> = std::env::args().skip(1).collect();
     let result = match arguments.as_slice() {

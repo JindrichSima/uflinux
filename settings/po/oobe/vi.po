@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "Shut down"
+msgstr "Tắt máy"
+
 msgid "Installer request too large"
 msgstr "Yêu cầu cài đặt quá lớn"
 
@@ -86,8 +93,7 @@ msgstr "Tắt máy"
 msgid "Finish setup"
 msgstr "Hoàn tất thiết lập"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Quá trình thiết lập đang chạy trên một bảng điều khiển khác. Hãy hoàn tất ở "
 "đó hoặc quay lại màn hình Chào mừng."
@@ -285,22 +291,14 @@ msgstr "Có bản dịch"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Di chuyển · Enter Chọn · Esc Thôi"
 
-msgid "Type here to test your keyboard"
-msgstr "Nhập ở đây để thử bàn phím"
+msgid "Keyboard layout unavailable"
+msgstr "Bố cục bàn phím không khả dụng"
 
 msgid "Sign in with your new account to continue."
 msgstr "Đăng nhập bằng tài khoản mới để tiếp tục."
 
 msgid "UFlinux Setup"
 msgstr "Thiết lập UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Nguồn điện"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Khởi động lại"
 
 msgid "Choose your language to get started."
 msgstr "Chọn ngôn ngữ để bắt đầu."
@@ -330,14 +328,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Môi trường làm việc UFlinux của bạn đã sẵn sàng."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Đã kết nối"
-
-msgid "Disconnected"
-msgstr "Đã ngắt kết nối"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Nguồn điện"
 
 msgid "Regional preview"
 msgstr "Xem trước khu vực"
@@ -368,29 +360,17 @@ msgstr "Tìm kiếm theo tên hoặc mã"
 msgid "Clear search"
 msgstr "Xóa tìm kiếm"
 
-msgid "Keyboard layout unavailable"
-msgstr "Bố cục bàn phím không khả dụng"
-
 msgid "Partially translated · English fallback"
 msgstr "Dịch một phần · Fallback tiếng Anh"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux sẽ sử dụng tiếng Anh khi không có bản dịch"
 
-msgid "Resume setup with the original user name"
-msgstr "Tiếp tục thiết lập với tên người dùng ban đầu"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Chọn tên người dùng chưa được sử dụng"
-
-msgid "Power Off"
-msgstr "Tắt máy"
-
-msgid "Shut down"
-msgstr "Tắt máy"
-
 msgid "Connections"
 msgstr "Kết nối"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -401,8 +381,8 @@ msgstr "Mạng đã bị tắt"
 msgid "No network adapters found"
 msgstr "Không tìm thấy bộ điều hợp mạng nào"
 
-msgid "Refresh"
-msgstr "Làm mới lại"
+msgid "Scan"
+msgstr "Quét"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Sử dụng công tắc phần cứng để bật Wi-Fi."
@@ -421,9 +401,6 @@ msgstr "Wi-Fi doanh nghiệp…"
 
 msgid "Available networks"
 msgstr "Mạng khả dụng"
-
-msgid "Scan"
-msgstr "Quét"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan cấu hình các kết nối có dây tự động."
@@ -446,14 +423,35 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Kết nối VPN"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Đã kết nối"
+
 msgid "Connecting…"
 msgstr "Đang kết nối…"
 
 msgid "Connection failed"
 msgstr "Kết nối gặp lỗi"
 
+msgid "Disconnected"
+msgstr "Đã ngắt kết nối"
+
 msgid "Remove"
 msgstr "Xóa"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} sẽ bị xóa khỏi danh sách. Tệp bạn đã nhập vẫn ở nguyên đó, nên bạn "
+"có thể thêm lại."
+
+msgid "Remove this VPN connection?"
+msgstr "Gỡ kết nối VPN này?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Cấu hình thiếu giá trị [Interface]"
 
 msgid "Open"
 msgstr "Mở"
@@ -461,12 +459,57 @@ msgstr "Mở"
 msgid "Import WireGuard configuration"
 msgstr "Nhập cấu hình WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "Không thể đọc cấu hình"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Cấu hình phải là văn bản UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Tệp cấu hình quá lớn"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; cần cấu hình máy khách WireGuard có [Interface] và [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Xác nhận kết nối VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "Xem xét đường hầm trước khi lưu. ConnMan sẽ lưu nó và kết nối khi cần."
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Endpoint host"
+msgstr "Máy chủ endpoint"
+
+msgid "Private key"
+msgstr "Khóa riêng tư"
+
+msgid "Server public key"
+msgstr "Khóa công khai của máy chủ"
+
+msgid "Tunnel address"
+msgstr "Địa chỉ đường hầm"
+
+msgid "Allowed IPs"
+msgstr "Các IP được phép"
+
+msgid "Preshared key (optional)"
+msgstr "Khóa chia sẻ trước (tùy chọn)"
+
+msgid "Local port (optional)"
+msgstr "Cổng cục bộ (tùy chọn)"
+
+msgid "Endpoint port (optional)"
+msgstr "Cổng điểm cuối (tùy chọn)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Giây giữ kết nối (tùy chọn)"
 
 msgid "Save VPN connection"
 msgstr "Lưu kết nối VPN"
@@ -486,6 +529,11 @@ msgstr "Không tìm thấy mạng Wi-Fi nào"
 msgid "No wired connections"
 msgstr "Không có kết nối có dây"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Còn {count} mạng khác không được liệt kê"
+
 msgid "Wi-Fi authentication"
 msgstr "Xác thực Wi-Fi"
 
@@ -499,10 +547,29 @@ msgstr "Cụm từ mật khẩu"
 msgid "Join hidden Wi-Fi"
 msgstr "Tham gia Wi-Fi ẩn"
 
+msgid "Network name (SSID)"
+msgstr "Tên mạng (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Để trống mật khẩu cho mạng mở. Tên mạng chính xác là bắt buộc."
+
+msgid "Connection"
+msgstr "Kết nối"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 hiện tại: {v4}\n"
+"IPv6 hiện tại: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Không khả dụng"
 
 msgid "Connect automatically"
 msgstr "Tự động kết nối"
@@ -513,8 +580,32 @@ msgstr "Địa chỉ, DNS và proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Địa chỉ IPv4"
+
+msgid "Netmask"
+msgstr "Mặt nạ mạng"
+
+msgid "IPv4 gateway"
+msgstr "Cổng IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Địa chỉ IPv6"
+
+msgid "Prefix length"
+msgstr "Độ dài tiền tố"
+
+msgid "IPv6 gateway"
+msgstr "Cổng IPv6"
+
+msgid "DNS servers"
+msgstr "Máy chủ DNS"
+
+msgid "Search domains"
+msgstr "Miền tìm kiếm"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -525,6 +616,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Ủy nhiệm"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Máy chủ proxy"
+
+msgid "Proxy exceptions"
+msgstr "Ngoại lệ proxy"
+
 msgid "Apply connection settings"
 msgstr "Áp dụng cài đặt kết nối"
 
@@ -533,6 +633,38 @@ msgstr "Tuyến đường bổ sung…"
 
 msgid "Forget this connection"
 msgstr "Quên kết nối này"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} sẽ bị quên, cùng với mật khẩu đã lưu cho nó. Bạn sẽ phải nhập lại "
+"mật khẩu để kết nối lại."
+
+msgid "Automatic (DHCP)"
+msgstr "Tự động (DHCP)"
+
+msgid "Manual"
+msgstr "Thủ công"
+
+msgid "Disabled"
+msgstr "Tắt"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Automatic (PAC)"
+msgstr "Tự động (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / chứng chỉ"
 
 msgid "Additional routes"
 msgstr "Tuyến đường bổ sung"
@@ -544,11 +676,35 @@ msgstr ""
 "Các tuyến đường được lưu cho kết nối này và được khôi phục khi kết nối. Chỉ "
 "các tuyến đường được tạo bởi UFlinux Cài đặt mới bị xóa."
 
+msgid "Reading the routes on this connection…"
+msgstr "Đang đọc các tuyến trên kết nối này…"
+
 msgid "Add route"
 msgstr "Thêm tuyến đường"
 
 msgid "Save additional routes"
 msgstr "Lưu tuyến đường bổ sung"
+
+msgid "Every route needs a destination address."
+msgstr "Mỗi tuyến đường cần một địa chỉ đích."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Chỉ số tuyến đường là số nguyên, ví dụ 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Không đọc được các tuyến đã lưu cho kết nối này."
+
+msgid "Read the saved routes again"
+msgstr "Đọc lại các tuyến đã lưu"
+
+msgid "Destination (CIDR)"
+msgstr "Đích (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Cổng (tùy chọn)"
+
+msgid "Metric"
+msgstr "Metric"
 
 msgid "Remove route"
 msgstr "Xóa tuyến đường"
@@ -574,6 +730,9 @@ msgstr "Chọn tệp…"
 msgid "Import certificate or private key"
 msgstr "Nhập chứng chỉ hoặc khóa riêng tư"
 
+msgid "Cannot read certificate"
+msgstr "Không đọc được chứng nhận"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi doanh nghiệp"
 
@@ -584,15 +743,54 @@ msgstr ""
 "Yêu cầu xác minh máy chủ. Hãy lấy chứng chỉ CA và tên miền máy chủ từ quản "
 "trị viên mạng của bạn."
 
+msgid "Network name"
+msgstr "Tên mạng"
+
 msgid "Authentication"
 msgstr "Xác thực"
+
+msgid "Identity"
+msgstr "Định danh"
+
+msgid "Anonymous identity (optional)"
+msgstr "Định danh ẩn danh (tùy chọn)"
+
+msgid "Server domain"
+msgstr "Miền máy chủ"
+
+msgid "CA certificate"
+msgstr "Chứng nhận CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Chứng nhận máy khách (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Khóa máy khách (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Mật khẩu khóa (tùy chọn)"
 
 msgid "Save enterprise profile"
 msgstr "Lưu hồ sơ doanh nghiệp"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Sau khi lưu, hãy quét và kết nối bằng danh sách kết nối. ConnMan sẽ quản lý "
 "kết nối; iwd đọc hồ sơ được bảo vệ."
+
+msgid "Resume setup with the original user name"
+msgstr "Tiếp tục thiết lập với tên người dùng ban đầu"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Chọn tên người dùng chưa được sử dụng"
+
+#~ msgid "Refresh"
+#~ msgstr "Làm mới lại"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Nhập ở đây để thử bàn phím"
+
+#~ msgid "Power Off"
+#~ msgstr "Tắt máy"

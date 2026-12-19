@@ -76,7 +76,7 @@ fn hidpp_data(f: &mut File, feature: u8, fun: u8, args: &[u8]) -> Result<Vec<u8>
             return Ok(reply[4..n].to_vec());
         }
     }
-    Err("HID++ request timed out".into())
+    Err(crate::mark("HID++ request timed out").into())
 }
 fn logitech(r: &Request) -> Result<Vec<Control>> {
     for node in fs::read_dir("/sys/class/hidraw")?.flatten() {
@@ -119,7 +119,7 @@ fn logitech(r: &Request) -> Result<Vec<Control>> {
             return Ok(controls);
         }
     }
-    Err("No accessible HID++ pointer".into())
+    Err(crate::mark("No accessible HID++ pointer").into())
 }
 fn smartshift(file: &mut File, r: &Request) -> Result<Option<Control>> {
     for (version, read) in [(0x11, 1), (0x10, 0)] {
@@ -130,7 +130,7 @@ fn smartshift(file: &mut File, r: &Request) -> Result<Option<Control>> {
                 let wanted = match r.value.as_str() {
                     "On" => 2,
                     "Off" => 1,
-                    _ => return Err("Invalid mode".into()),
+                    _ => return Err(crate::mark("Invalid mode").into()),
                 };
                 hidpp(file, feature, read + 1, [wanted, 0, 0])?;
                 mode = hidpp(file, feature, read, [0; 3])?[0];
@@ -160,7 +160,7 @@ fn dpi(file: &mut File, idx: u8, r: &Request) -> Result<Control> {
     let [_, hi, lo] = hidpp(file, idx, 2, [0; 3])?;
     let dpi = u16::from_be_bytes([hi, lo]);
     if requested.is_some_and(|n| n != dpi) {
-        return Err("DPI rejected".into());
+        return Err(crate::mark("DPI rejected").into());
     }
     let mut dpi = control(
         "dpi",
@@ -190,9 +190,9 @@ fn remap(file: &mut File, feature: u8, r: &Request) -> Result<Vec<Control>> {
             continue;
         }
         let (id, label) = match d[1] {
-            82 => ("button_middle", "Middle"),
+            82 => ("button_middle", crate::mark("Middle")),
             83 => ("button_back", "Back"),
-            86 => ("button_forward", "Forward"),
+            86 => ("button_forward", crate::mark("Forward")),
             _ => continue,
         };
         keys.push((d[1], id, label, d[4], d[6], d[7]));
@@ -214,7 +214,7 @@ fn remap(file: &mut File, feature: u8, r: &Request) -> Result<Vec<Control>> {
         let read = |f: &mut File| -> Result<u8> {
             let v = hidpp_data(f, feature, 2, &[0, key])?;
             if v.len() < 5 || v[..2] != [0, key] || v[3] != 0 || v[2] & 5 != 0 {
-                return Err("Unavailable mapping".into());
+                return Err(crate::mark("Unavailable mapping").into());
             }
             Ok(if v[4] == 0 { key } else { v[4] })
         };
@@ -223,7 +223,7 @@ fn remap(file: &mut File, feature: u8, r: &Request) -> Result<Vec<Control>> {
             let target = choices
                 .iter()
                 .find(|t| t.2 == r.value)
-                .ok_or("Unsupported mapping")?
+                .ok_or(crate::mark("Unsupported mapping"))?
                 .0;
             hidpp_data(file, feature, 3, &[0, key, 0, 0, target])?;
             mapped = read(file)?;
@@ -242,7 +242,7 @@ fn remap(file: &mut File, feature: u8, r: &Request) -> Result<Vec<Control>> {
         );
         c.quick = false;
         c.style = Some(settings_core::ControlStyle {
-            group: "Mouse buttons".into(),
+            group: crate::mark("Mouse buttons").into(),
             order: 3,
             ..Default::default()
         });
@@ -308,17 +308,17 @@ fn inspect(r: &Request) -> Result<Vec<Control>> {
         let abs = text(&dev, "capabilities/abs");
         let key = text(&dev, "capabilities/key");
         for (mask, code, label) in [
-            (&rel, 11, "High-resolution scrolling"),
-            (&rel, 6, "Horizontal scrolling"),
-            (&abs, 53, "Multi-touch"),
-            (&abs, 58, "Pressure"),
-            (&key, 115, "Volume keys"),
-            (&key, 164, "Playback keys"),
-            (&key, 275, "Side buttons"),
-            (&key, 316, "Guide button"),
-            (&key, 317, "Stick clicks"),
-            (&abs, 16, "D-pad"),
-            (&abs, 5, "Analog triggers"),
+            (&rel, 11, crate::mark("High-resolution scrolling")),
+            (&rel, 6, crate::mark("Horizontal scrolling")),
+            (&abs, 53, crate::mark("Multi-touch")),
+            (&abs, 58, crate::mark("Pressure")),
+            (&key, 115, crate::mark("Volume keys")),
+            (&key, 164, crate::mark("Playback keys")),
+            (&key, 275, crate::mark("Side buttons")),
+            (&key, 316, crate::mark("Guide button")),
+            (&key, 317, crate::mark("Stick clicks")),
+            (&abs, 16, crate::mark("D-pad")),
+            (&abs, 5, crate::mark("Analog triggers")),
         ] {
             if bit(mask, code) {
                 capabilities.insert(label);
@@ -336,7 +336,7 @@ fn inspect(r: &Request) -> Result<Vec<Control>> {
             if r.op == "set" && r.id == "vibrate" {
                 rumble(&f)?
             }
-            out.push(control("vibrate", "Vibration", "", &["Test"]));
+            out.push(control("vibrate", "Vibration", "", &[crate::mark("Test")]));
         }
         if axes.is_empty()
             && let Ok(f) = File::open(&path)
@@ -376,7 +376,7 @@ fn inspect(r: &Request) -> Result<Vec<Control>> {
                     let mut sample = info(&format!("axis_{name}"), name, value);
                     sample.style = Some(settings_core::ControlStyle {
                         kind: "meter".into(),
-                        group: "Axis sample".into(),
+                        group: crate::mark("Axis sample").into(),
                         range: Some([min, max, 1]),
                         order: 10 + axis as i16,
                         ..Default::default()

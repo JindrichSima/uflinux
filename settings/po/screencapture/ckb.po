@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Central Kurdish\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "بۆشایی پەنجەرەکان دەبێت لە نێوان 0 و 128 پیکسڵ بێت"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "پەنجەرە (تەنها وێنەی شاشە)"
 
 msgid "Area"
 msgstr "ناوچە"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "پاشەکەوتکردنی وزە، هاوسەنگ یان کارایی هەڵبژێرە"
+
+msgid "Choose mitigations off or auto"
+msgstr "بۆ mitigations، off یان auto هەڵبژێرە"
+
+msgid "Choose boot-menu show or hide"
+msgstr "پیشاندان یان شاردنەوەی پێڕستی بووت هەڵبژێرە"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "بۆ boot_menu، menu یان hidden هەڵبژێرە"
 
 msgid "Recorder exited before the request finished"
 msgstr "تۆمارکەر پێش ئەوەی داواکارییەکە تەواو ببێت، دەرچوو"
@@ -33,34 +49,54 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - وێنەی شاشە و تۆمارکردنی شاشە\n"
 "\n"
 "بەکارهێنان:\n"
-"  uflinux-screencapture [هەڵبژاردنەکان]                هەڵبژێرەری وەرگرتن پیشان بدە\n"
+"  uflinux-screencapture [هەڵبژاردنەکان]                هەڵبژێرەری وەرگرتن "
+"پیشان بدە\n"
 "  uflinux-screencapture --screenshot [هەڵبژاردنەکان]   وێنەی شاشە وەربگرە\n"
 "  uflinux-screencapture --record [هەڵبژاردنەکان]       تۆمارکردن دەست پێبکە\n"
 "\n"
 "هەڵبژاردنەکان:\n"
-"  --target شاشە|پەنجەرە|ناوچە   پەنجەرە تەنها بۆ وێنەی شاشەیە (بە شێوەی کارکردن: لە ڕێکخستنەکان)\n"
+"  --target شاشە|پەنجەرە|ناوچە   پەنجەرە تەنها بۆ وێنەی شاشەیە (بە شێوەی "
+"کارکردن: لە ڕێکخستنەکان)\n"
 "  --delay چرکە               دواکەوتنی زیادە پێش وەرگرتن (زۆرترین 30)\n"
 "  --stop                        تۆمارکردنی چالاک بوەستێنە\n"
 "  --silent                      لە کاتی شکستدا ئاگادارکردنەوە پیشان مەدە\n"
 "  -h, --help                    ئەم یارمەتیدا پیشان بدە\n"
 "\n"
-"وێنەی شاشە و تۆمارەکان ئەو فۆلدەرە بەکاردەهێنن کە لە ڕێکخستنەکاندا ڕێکخراوە. کاتێک \n"
+"وێنەی شاشە و تۆمارەکان ئەو فۆلدەرە بەکاردەهێنن کە لە ڕێکخستنەکاندا ڕێکخراوە. "
+"کاتێک \n"
 "پەنجەرە لەوێ هەڵبژێردراوە، تۆمارکردن داو"
+
+msgid "Screen recording"
+msgstr "تۆمارکردنی شاشە"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "پاشەکەوتکردن وەک MP4 چونکە هیچ کۆدەرێکی هاردوێری WebM بەردەست نییە."
 
 msgid "--delay needs a value"
 msgstr "--delay پێویستی بە بەهایەک هەیە"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "دواکەوتنێکی نادروستە: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "دواکەوتن دەبێت زۆرترین {max} چرکە بێت"
 
 msgid "--target needs a value"
 msgstr "--target پێویستی بە بەهایەک هەیە"
@@ -100,9 +136,3 @@ msgstr "گرتنی شاشە"
 
 msgid "Take a screenshot or record the screen"
 msgstr "وێنەیەکی شاشە وەربگرە یان شاشەکە تۆمار بکە"
-
-msgid "Screen recording"
-msgstr "تۆمارکردنی شاشە"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "پاشەکەوتکردن وەک MP4 چونکە هیچ کۆدەرێکی هاردوێری WebM بەردەست نییە."

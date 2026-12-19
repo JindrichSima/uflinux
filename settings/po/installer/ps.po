@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "بیا پیل"
+
+msgid "Shut down"
+msgstr "بند کړه"
+
+msgid "Installer request too large"
+msgstr "د انسټالر غوښتنه ډېره لویه ده"
+
+msgid "Another UFlinux installation is already running"
+msgstr "بله UFlinux نصبول یوازې اوس روانه ده"
+
 msgid "Unsupported drive"
 msgstr "نه ملاتړ شوی ډرایو"
 
@@ -30,18 +42,6 @@ msgstr "د ډرایو د شتون تصدیق نشو کولی"
 msgid "Invalid installer request"
 msgstr "نامعتبره د انسټالر غوښتنه"
 
-msgid "The boot partition must be FAT32"
-msgstr "د بوټ پارټیشن باید FAT32 وي"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC د PReP بوټ پارټیشن ته اړتیا لري"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "نشم کولی BIOS پارټیشنونه وڅېړم"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "ډرایو کې د BIOS سره مطابق بوټ جوړښت نشته"
-
 msgid "Disk changed since review; review storage again"
 msgstr "ډسک له بیاکتنې راهیسې بدل شوی؛ ذخیره بیا وڅېړئ"
 
@@ -53,9 +53,6 @@ msgstr "هدف پارټیشن بدل شوی"
 
 msgid "Unsupported filesystem"
 msgstr "نه ملاتړ شوی فایل سیستم"
-
-msgid "Another UFlinux installation is already running"
-msgstr "بله UFlinux نصبول یوازې اوس روانه ده"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "د انسټالر بیک اینډ ته UFlinux لایو سیشن ته اړتیا ده"
@@ -96,9 +93,6 @@ msgstr "نصب پای ته رسول"
 msgid "Installation complete"
 msgstr "نصب بشپړ شو"
 
-msgid "Installer request too large"
-msgstr "د انسټالر غوښتنه ډېره لویه ده"
-
 msgid "Invalid backend operation"
 msgstr "ناسمه د بیک اینډ عملیه"
 
@@ -132,15 +126,11 @@ msgstr "نه ملاتړ شوې معماري یا فرمور حالت"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "داسې ډرایو غوره کړئ چې د 8 GiB روټ او د بوټ پارټیشنونو لپاره ځای ولري"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "په غوره شوي ډیسک کې جلا، مطابقت لرونکي روټ او بوټ پارټیشنونه غوره کړئ"
+msgid "Unsupported storage mode"
+msgstr "د ملاتړ نه شوی ذخیره کولو حالت"
 
 msgid "Select an available drive"
 msgstr "دسترس وړ ډرایو غوره کړئ"
-
-msgid "Select a prepared root partition"
-msgstr "چمتو شوی روټ پارټیشن غوره کړئ"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "یوه معتبره سیمه او د کیبورډ ترتیب غوره کړئ"
@@ -160,14 +150,14 @@ msgstr "ډیسک"
 msgid "Installation method"
 msgstr "د نصبولو طریقه"
 
-msgid "Root filesystem"
-msgstr "روټ فایل سیستم"
+msgid "Erase disk and install UFlinux"
+msgstr "ډیسک محو کړئ او UFlinux نصب کړئ"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "سیسټم او کور د جلا XFS نازک حجمونو باندې شتون لرونکی ځای شریکوي."
 
 msgid "Boot layout"
 msgstr "د بوټ ترتیب"
-
-msgid "Root and boot"
-msgstr "روټ او بوټ"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "د EFI سیسټم پارټیشن (1 GiB)"
@@ -203,11 +193,18 @@ msgid "None"
 msgstr "هېڅ"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux به د NVIDIA درایور ډاونلوډ کړي. د کارولو لپاره د ترتیب وروسته بیا "
+"پیل کړئ. اصلي کرنل د پیل منو کې شتون لري."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux به NVIDIA ډرایور ډاونلوډ کړي او په ډیفالټ سره به د هغې کرنل بوټ کړي."
-" سټاک کرنل په بوټ مینو کې شتون لري."
+"UFlinux به NVIDIA ډرایور ډاونلوډ کړي او په ډیفالټ سره به د هغې کرنل بوټ کړي. "
+"سټاک کرنل په بوټ مینو کې شتون لري."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "آفلاین. NVIDIA ډرایور وروسته په تنظیماتو کې نصب کړئ."
@@ -215,11 +212,52 @@ msgstr "آفلاین. NVIDIA ډرایور وروسته په تنظیماتو ک�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA ګرافیکس وپیژندل شول"
 
+msgid "Invalid user name"
+msgstr "ناوړه کاروونکي نوم"
+
+msgid "Invalid hostname"
+msgstr "ناسم کوربه نوم"
+
+msgid "Invalid display name"
+msgstr "ناوړه ښودنې نوم"
+
+msgid "Invalid password"
+msgstr "ناوړه پاسورډ"
+
 msgid "Could not inspect disks."
 msgstr "نشو کولای ډیسکونه وڅیړو."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "نصب ناکام شو. ممکن هدف نیمګړی وي."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"خوندي شوي نیټ ورک تنظیمات او اعتباري معلومات به د دې کمپیوټر ته کاپي شي."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"خوندي شوي نیټورک تنظیمات نشو لیږدول. خپل اتصال په تنظیماتو کې ترتیب کړئ."
+
+msgid "OEM installation"
+msgstr "د OEM نصب"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"اوس UFlinux نصب کړئ. خاوند به په لومړي بوټ کې خپل حساب، ژبه او اپلیکیشنونه "
+"تنظیم کړي."
+
+msgid "Shut Down"
+msgstr "بند کړئ"
+
+msgid "Network unavailable"
+msgstr "شبکه نه شته"
+
+msgid "Connection failed. Try again."
+msgstr "اړیکه ناکامه شوه. بیا هڅه وکړه."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -313,6 +351,9 @@ msgstr "د سافټویر سویټونو نصبول"
 msgid "Configuring the system"
 msgstr "د سیستم تنظیمول"
 
+msgid "Display language"
+msgstr "د ښودنې ژبه"
+
 msgid "Open Live Shell"
 msgstr "Live Shell خلاص کړئ"
 
@@ -324,12 +365,6 @@ msgstr "د ښودنې ژبې تعقیبول"
 
 msgid "Find a city or time zone"
 msgstr "یو ښار یا وخت زون ومومئ"
-
-msgid "Root partition"
-msgstr "د روټ پارټیشن"
-
-msgid "Boot partition"
-msgstr "د بوټ پارټیشن"
 
 msgid "Looking for disks…"
 msgstr "ډیسکونه لټوي…"
@@ -385,17 +420,11 @@ msgstr "› د ډیسک بدلونونه وګورئ · ←→ سکرول کړئ"
 msgid "  Review disk changes"
 msgstr "  د ډیسک بدلونونه وګورئ"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "د بوټ فایلونه او د بوټلوډر سیکټرونه کېدای شي بدل شي."
-
 msgid "All data on the selected disk will be erased."
 msgstr "په ټاکل شوي ډیسک کې ټول معلومات به محو شي."
 
 msgid "No matching time zones"
 msgstr "هیڅ سمون خوري وخت زونونه نشته"
-
-msgid "Display language"
-msgstr "د ښودنې ژبه"
 
 msgid "Use the live system from the command line."
 msgstr "د کمانډ لاین څخه لایو سیستم وکاروئ."
@@ -440,11 +469,17 @@ msgstr "ژباړه شته"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ حرکت · Enter غوره کړئ · Esc لغوه کړئ"
 
-msgid "Erase disk and install UFlinux"
-msgstr "ډیسک محو کړئ او UFlinux نصب کړئ"
+msgid "Keyboard layout unavailable"
+msgstr "کیبورډ ترتیب شتون نلري"
 
-msgid "Use prepared partitions"
-msgstr "چمتو شوې پارټیشنونه وکاروئ"
+msgid "Connect to a network"
+msgstr "له شبکې سره ونښلوه"
+
+msgid "Network"
+msgstr "ځال"
+
+msgid "Continue offline"
+msgstr "آفلاین ته دوام ورکړئ"
 
 msgid "Try UFlinux"
 msgstr "UFlinux وآزموئ"
@@ -457,6 +492,12 @@ msgstr "د نصب تفصیلات"
 
 msgid "Steps"
 msgstr "مرحلې"
+
+msgid "Return to installer"
+msgstr "بیرته انسټالر ته"
+
+msgid "Power"
+msgstr "بریښنا"
 
 msgid "Regional preview"
 msgstr "سیمه‌ایز مخکتن"
@@ -489,94 +530,20 @@ msgstr "د نوم یا کوډ له مخې لټون"
 msgid "Clear search"
 msgstr "لټون پاک کړه"
 
-msgid "Keyboard layout unavailable"
-msgstr "کیبورډ ترتیب شتون نلري"
-
 msgid "Partially translated · English fallback"
 msgstr "جزوي ژباړل شوی · د انګلیسي بدیل"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux به انګلیسي وکاروي چېرې چې ژباړې نه وي شته"
 
-msgid "Install UFlinux on this computer"
-msgstr "UFlinux په دې کمپیوټر کې نصب کړئ"
-
-msgid "Invalid user name"
-msgstr "ناوړه کاروونکي نوم"
-
-msgid "Invalid hostname"
-msgstr "ناسم کوربه نوم"
-
-msgid "Invalid display name"
-msgstr "ناوړه ښودنې نوم"
-
-msgid "Invalid password"
-msgstr "ناوړه پاسورډ"
-
-msgid "OEM installation"
-msgstr "د OEM نصب"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"اوس UFlinux نصب کړئ. خاوند به په لومړي بوټ کې خپل حساب، ژبه او اپلیکیشنونه "
-"تنظیم کړي."
-
-msgid "Shut Down"
-msgstr "بند کړئ"
-
-msgid "Network unavailable"
-msgstr "شبکه نه شته"
-
-msgid "Connection failed. Try again."
-msgstr "اړیکه ناکامه شوه. بیا هڅه وکړه."
-
-msgid "Connect to a network"
-msgstr "له شبکې سره ونښلوه"
-
-msgid "Network"
-msgstr "ځال"
-
-msgid "Continue offline"
-msgstr "آفلاین ته دوام ورکړئ"
-
-msgid "Type here to test your keyboard"
-msgstr "دلته لیکنه وکړئ ترڅو خپل کیبورډ وازموئئ"
-
-msgid "Return to installer"
-msgstr "بیرته انسټالر ته"
-
-msgid "Power"
-msgstr "بریښنا"
-
-msgid "Restart"
-msgstr "بیا پیل"
-
-msgid "Connect"
-msgstr "نښلول"
-
-msgid "Ethernet"
-msgstr "ایترنېټ"
-
-msgid "Connected"
-msgstr "نښلول شوی"
-
-msgid "Disconnected"
-msgstr "جلا شوی"
+msgid "Connections"
+msgstr "نښلونې"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "د شبکو لپاره سکن کول"
-
-msgid "Power Off"
-msgstr "بند کړئ"
-
-msgid "Shut down"
-msgstr "بند کړه"
-
-msgid "Connections"
-msgstr "نښلونې"
+msgid "Ethernet"
+msgstr "ایترنېټ"
 
 msgid "VPN"
 msgstr "VPN"
@@ -587,8 +554,8 @@ msgstr "شبکه غیر فعاله ده"
 msgid "No network adapters found"
 msgstr "هیڅ د شبکې اډاپټرونه ونه موندل شول"
 
-msgid "Refresh"
-msgstr "تازه کړئ"
+msgid "Scan"
+msgstr "سکن"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "د هارډویر سویچ وکاروئ ترڅو Wi-Fi فعال کړئ."
@@ -608,11 +575,11 @@ msgstr "انټرپرایز Wi-Fi…"
 msgid "Available networks"
 msgstr "شته شبکې"
 
-msgid "Scan"
-msgstr "سکن"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan په اتوماتیک ډول د تار لرونکي نښلونو تنظیمات کوي."
+
+msgid "Connect"
+msgstr "نښلول"
 
 msgid "Disconnect"
 msgstr "قطع کړه"
@@ -632,20 +599,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "د VPN نښلون"
 
+msgid "Connected"
+msgstr "نښلول شوی"
+
 msgid "Connecting…"
 msgstr "نښلول…"
 
 msgid "Connection failed"
 msgstr "نښلون ناکام شو"
 
+msgid "Disconnected"
+msgstr "جلا شوی"
+
 msgid "Remove"
 msgstr "ړنګول"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} له لیست څخه به لرې شي. ستاسو راوړل شوی فایل خپل ځای پاتې کیږي، نو "
+"تاسو یې بیا اضافه کولی شئ."
+
+msgid "Remove this VPN connection?"
+msgstr "دا VPN اړیکه ړنګ کړئ?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "په سازونه کې د [Interface] ارزښت نشته"
 
 msgid "Open"
 msgstr "پرانیستل"
 
 msgid "Import WireGuard configuration"
 msgstr "د WireGuard تنظیمات وارد کړئ"
+
+msgid "Cannot read the configuration"
+msgstr "سازونه لوستل کېدای نه شي"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "سازونه باید د UTF-8 متن وي"
+
+msgid "The configuration file is too large"
+msgstr "د سازونې فایل ډېر لوی دی"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}؛ د [Interface] او [Peer] سره د WireGuard پېرودونکي سازونه تمه کېده"
 
 msgid "Confirm VPN connection"
 msgstr "د VPN نښلون تایید کړئ"
@@ -654,6 +657,36 @@ msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
 "د خوندي کولو دمخه ټنل وګورئ. ConnMan یې ذخیره کوي او د اړتیا پر مهال نښلوي."
+
+msgid "Name"
+msgstr "نوم"
+
+msgid "Endpoint host"
+msgstr "د پای کوربه"
+
+msgid "Private key"
+msgstr "خصوصي کیلي"
+
+msgid "Server public key"
+msgstr "د سرور عمومي کیلي"
+
+msgid "Tunnel address"
+msgstr "د سرنگ پته"
+
+msgid "Allowed IPs"
+msgstr "اجازه لرونکي IP"
+
+msgid "Preshared key (optional)"
+msgstr "له‌پخوا شریکه شوې کیلي (اختیاري)"
+
+msgid "Local port (optional)"
+msgstr "محلي پورټ (اختیاري)"
+
+msgid "Endpoint port (optional)"
+msgstr "د پای ټکي پورټ (اختیاري)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "د ژوندي ساتلو ثانیې (اختیاري)"
 
 msgid "Save VPN connection"
 msgstr "د VPN نښلون خوندي کړئ"
@@ -673,6 +706,12 @@ msgstr "هیڅ Wi-Fi شبکې ونه موندل شوې"
 msgid "No wired connections"
 msgstr "هیڅ تار لرونکي اړیکې نشته"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} بله شبکه په لیست کې نشته"
+msgstr[1] "{count} نورې شبکې په لیست کې نشته"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi تصدیق"
 
@@ -686,10 +725,29 @@ msgstr "پاسفریز"
 msgid "Join hidden Wi-Fi"
 msgstr "پټې Wi-Fi ته یوځای شه"
 
+msgid "Network name (SSID)"
+msgstr "د جال نوم (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "د خلاصې شبکې لپاره پاسورډ خالي پرېږده. د شبکې دقیق نوم اړین دی."
+
+msgid "Connection"
+msgstr "اړیکه"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"اوسنی IPv4: {v4}\n"
+"اوسنی IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "لاسر وړ نه دی"
 
 msgid "Connect automatically"
 msgstr "په اتوماتیک ډول ونښلوه"
@@ -700,8 +758,32 @@ msgstr "پتې، DNS او پروکسي"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "د IPv4 پته"
+
+msgid "Netmask"
+msgstr "د جال ماسک"
+
+msgid "IPv4 gateway"
+msgstr "د IPv4 ګیټ‌وی"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "د IPv6 پته"
+
+msgid "Prefix length"
+msgstr "د پیشوند اوږدوالی"
+
+msgid "IPv6 gateway"
+msgstr "د IPv6 ګیټ‌وی"
+
+msgid "DNS servers"
+msgstr "د DNS سرورونه"
+
+msgid "Search domains"
+msgstr "د لټون ډومینونه"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -712,6 +794,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "پروکسي"
 
+msgid "PAC URL"
+msgstr "د PAC URL"
+
+msgid "Proxy servers"
+msgstr "د پراکسي سرورونه"
+
+msgid "Proxy exceptions"
+msgstr "د پراکسي استثناګانې"
+
 msgid "Apply connection settings"
 msgstr "د نښلونې تنظیمات تطبیق کړئ"
 
@@ -721,6 +812,38 @@ msgstr "اضافي لارې…"
 msgid "Forget this connection"
 msgstr "دا نښلونه هېر کړئ"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} به هېر شي، د هغه لپاره خوندي شوي پټنویي سره. د بیا نښلیدو لپاره به "
+"تاسو ته اړتیا وي چې بیا یې ولیکئ."
+
+msgid "Automatic (DHCP)"
+msgstr "اتوماتیک (DHCP)"
+
+msgid "Manual"
+msgstr "لاسي"
+
+msgid "Disabled"
+msgstr "نافعال"
+
+msgid "Automatic"
+msgstr "اتوماتیک"
+
+msgid "Automatic (PAC)"
+msgstr "اتوماتیک (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / سند"
+
 msgid "Additional routes"
 msgstr "اضافي لارې"
 
@@ -728,14 +851,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"لارې د دې نښلون لپاره خوندي کېږي او کله چې نښلون وشي بیا رغول کېږي. یوازې هغه"
-" لارې لرې کېږي چې د UFlinux تنظیماتو لخوا جوړې شوې وي."
+"لارې د دې نښلون لپاره خوندي کېږي او کله چې نښلون وشي بیا رغول کېږي. یوازې "
+"هغه لارې لرې کېږي چې د UFlinux تنظیماتو لخوا جوړې شوې وي."
+
+msgid "Reading the routes on this connection…"
+msgstr "د دې نښلونې لارې لوستل کیږي…"
 
 msgid "Add route"
 msgstr "لاره اضافه کړئ"
 
 msgid "Save additional routes"
 msgstr "اضافي لارې خوندي کړئ"
+
+msgid "Every route needs a destination address."
+msgstr "هرې لارې ته د مقصد پته پکار ده."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "د لارې میټریک یو ټول عدد دی، لکه 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "د دې نښلونې لپاره دمخه خوندي شوې لارې ونه لوستل شوې."
+
+msgid "Read the saved routes again"
+msgstr "خوندي شوې لارې بیا ولولئ"
+
+msgid "Destination (CIDR)"
+msgstr "موخه (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "ګیټ‌وی (اختیاري)"
+
+msgid "Metric"
+msgstr "میټریک"
 
 msgid "Remove route"
 msgstr "لاره لرې کړئ"
@@ -761,6 +908,9 @@ msgstr "فایل غوره کړئ…"
 msgid "Import certificate or private key"
 msgstr "سند یا خصوصي کیلي وارد کړئ"
 
+msgid "Cannot read certificate"
+msgstr "سند نه شي لوستل کېدای"
+
 msgid "Enterprise Wi-Fi"
 msgstr "انټرپرایز Wi-Fi"
 
@@ -771,38 +921,551 @@ msgstr ""
 "د سرور تصدیق اړین دی. د CA سند او د سرور ډومین له خپل شبکې مدیر څخه ترلاسه "
 "کړئ."
 
+msgid "Network name"
+msgstr "د جال نوم"
+
 msgid "Authentication"
 msgstr "تصدیق"
+
+msgid "Identity"
+msgstr "پېژندنه"
+
+msgid "Anonymous identity (optional)"
+msgstr "نامعلومه پېژندنه (اختیاري)"
+
+msgid "Server domain"
+msgstr "د سرور ډومین"
+
+msgid "CA certificate"
+msgstr "د CA سند"
+
+msgid "Client certificate (TLS)"
+msgstr "د پیرودونکي سند (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "د پیرودونکي کیلي (TLS)"
+
+msgid "Key password (optional)"
+msgstr "د کیلي پټ‌نوم (اختیاري)"
 
 msgid "Save enterprise profile"
 msgstr "د انټرپرایز پروفایل خوندي کړئ"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"له خوندي کولو وروسته، سکن کړئ او د نښلونو له لیست څخه کار اخیستلو سره ونښلوئ."
-" ConnMan به نښلونه مدیریت کړي؛ iwd به خوندي شوی پروفایل ولولي."
+"له خوندي کولو وروسته، سکن کړئ او د نښلونو له لیست څخه کار اخیستلو سره "
+"ونښلوئ. ConnMan به نښلونه مدیریت کړي؛ iwd به خوندي شوی پروفایل ولولي."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"خوندي شوي نیټ ورک تنظیمات او اعتباري معلومات به د دې کمپیوټر ته کاپي شي."
+msgid "Cannot encode system operation"
+msgstr "تنظیمات لوستل کېدای نه شي"
+
+msgid "Invalid system response"
+msgstr "د وخت ناسم زون"
+
+msgid "Settings service is already running"
+msgstr "د تنظیماتو خدمت لا دمخه روان دی"
+
+msgid "The connection is no longer available"
+msgstr "اړیکه نور شتون نلري"
+
+msgid "Invalid ConnMan properties"
+msgstr "ناسمه اړیکه"
+
+msgid "Invalid ConnMan technology list"
+msgstr "د VPN اړیکو ناسم لیست"
+
+msgid "Invalid ConnMan connection list"
+msgstr "د VPN اړیکو ناسم لیست"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "له سکین مخکې Wi-Fi چالان کړئ"
+
+msgid "Connection disappeared"
+msgstr "نښلون ناکام شو"
+
+msgid "Not a networking operation"
+msgstr "دا د شبکې عملیات نه دی"
+
+msgid "Invalid authentication response"
+msgstr "د تصدیق ناسم ځواب"
+
+msgid "Authentication request expired"
+msgstr "تصدیق ته اړتیا ده"
+
+msgid "Invalid desktop preferences"
+msgstr "د ډیسکټاپ ناسمې غوره‌توبونه"
+
+msgid "Missing parent directory"
+msgstr "اصلي فولډر نشته"
+
+msgid "Unsupported wallpaper image"
+msgstr "ملاتړ نه شوی د وال‌پېپر انځور"
+
+msgid "No connected display has a usable mode"
+msgstr "هیڅ نښلېدلی ښودونکی کارېدونکی حالت نلري"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "د کړکۍ واټنونه باید د 0 او 128 پکسلونو ترمنځ وي"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver، balanced یا performance وټاکئ"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations off یا auto وټاکئ"
+
+msgid "Choose boot-menu show or hide"
+msgstr "د بوټ‌مینو ښودل یا پټول وټاکئ"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu menu یا hidden وټاکئ"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf شتون نه لري"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"خوندي شوي نیټورک تنظیمات نشو لیږدول. خپل اتصال په تنظیماتو کې ترتیب کړئ."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "پټه شبکه ونه موندل شوه. د هغې نوم، سګنال او د راډیو حالت وګوره، بیا بیا سکین کړئ."
 
-msgid "Unsupported storage mode"
-msgstr "د ملاتړ نه شوی ذخیره کولو حالت"
+msgid "VPN is unavailable"
+msgstr "غږ شتون نه لري"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "سیسټم او کور د جلا XFS نازک حجمونو باندې شتون لرونکی ځای شریکوي."
+msgid "Incomplete split"
+msgstr "نیمګړی وېش"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "هر ټایل د پلنډوالي او لوړوالي لږ تر لږه 10٪ ته اړتیا لري"
+
+msgid "Invalid split ratio"
+msgstr "د وېش ناسم نسبت"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "یوه ترتیبه کولی شي تر 12 ټایلونه ولري"
+
+msgid "Unexpected extra tiles"
+msgstr "ناڅاپي اضافي ټایلونه"
+
+msgid "Invalid activation sensitivity"
+msgstr "د فعالېدو ناسم حساسیت"
+
+msgid "Up to 24 layouts are supported"
+msgstr "تر 24 ترتیبو ملاتړ کېږي"
+
+msgid "Keep at least one layout visible"
+msgstr "لږ تر لږه یوه ترتیبه لیدو وړ وساتئ"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "د 1–48 تورو د ترتیبې نوم وکاروئ"
+
+msgid "Choose a different layout name"
+msgstr "د ترتیبې بل نوم وټاکئ"
+
+msgid "Duplicate a preset to edit it"
+msgstr "د سمولو لپاره د چمتو‌جوړښت کاپي جوړه کړئ"
+
+msgid "Split the layout into at least two tiles"
+msgstr "ترتیبه لږ تر لږه دوو ټایلونو ووېشئ"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "له 0 تر 100 پورې سلنه وټاکئ"
+
+msgid "Invalid connection"
+msgstr "ناسمه اړیکه"
+
+msgid "Invalid Bluetooth device"
+msgstr "ناسمه Bluetooth وسیله"
+
+msgid "Invalid VPN connection"
+msgstr "ناسمه VPN اړیکه"
+
+msgid "Unsupported address property"
+msgstr "ملاتړ نه شوې د پتې ځانګړتیا"
+
+msgid "Unsupported address method"
+msgstr "ملاتړ نه شوې د پتې طریقه"
+
+msgid "Address family does not match"
+msgstr "د پتې کورنۍ سمون نه خوري"
+
+msgid "A manual address is required"
+msgstr "لاسي پته اړینه ده"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "د IPv6 پیش‌وند له 0 تر 128 وټاکئ"
+
+msgid "A netmask is required"
+msgstr "پته اړینه ده"
+
+msgid "Invalid netmask"
+msgstr "لېږد ناسم دی"
+
+msgid "Netmask must be contiguous"
+msgstr "د شبکې ماسک باید پرله‌پسې وي"
+
+msgid "DNS servers must be IP addresses"
+msgstr "د DNS سرورونه باید IP پتې وي"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "د لټون ناسم ډومین; ASCII/punycode نومونه وکاروئ"
+
+msgid "Invalid proxy method"
+msgstr "د پراکسي ناسمه طریقه"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "د پراکسي جوړښت باید HTTP یا HTTPS URL وکاروي"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "ناسم پراکسي سرور; ګډلې پېژندنومې ملاتړ نه کېږي"
+
+msgid "Use a destination in CIDR notation"
+msgstr "موخه د CIDR په بڼه وکاروئ"
+
+msgid "Invalid route destination"
+msgstr "د لارې ناسم پیش‌وند"
+
+msgid "Invalid route prefix"
+msgstr "د لارې ناسم پیش‌وند"
+
+msgid "Invalid route gateway"
+msgstr "د لارې ناسم پیش‌وند"
+
+msgid "Route and gateway address families differ"
+msgstr "د لارې او دروازې د پتو کورنۍ توپیر لري"
+
+msgid "Display list changed; refresh and try again"
+msgstr "د ښودونکو لیست بدل شوی; تازه کړئ او بیا هڅه وکړئ"
+
+msgid "At least one display must remain enabled"
+msgstr "لږ تر لږه یو ښودونکی باید فعال پاتې شي"
+
+msgid "Duplicate display"
+msgstr "تکراري ښودونکی"
+
+msgid "Unknown display"
+msgstr "غږیز پورټ نامعلوم دی"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "د ښودونکي ناسمه کچه، لوری یا ځای"
+
+msgid "Choose an advertised display mode"
+msgstr "اعلان شوی د ښودونکي حالت وټاکئ"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "په دې کمپوزیټر کې VRR کنټرول شتون نلري"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID باید 1–32 بایټه ولري"
+
+msgid "Unsupported enterprise method"
+msgstr "ملاتړ نه شوې اداري طریقه"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "د CA تصدیق‌لیکنه او د تصدیق‌سرور ډومین اړین دی"
+
+msgid "Invalid enterprise credential field"
+msgstr "د اداري پېژندنومې ناسمه ساحه"
+
+msgid "An identity is required"
+msgstr "پیژندنه اړینه ده"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS د پیرودونکې تصدیق‌لیکنه او شخصي کیله غواړي"
+
+msgid "A password is required"
+msgstr "پاسورډ اړین دی"
+
+msgid "Certificate/key is too large"
+msgstr "تصدیق‌لیکنه/کیلي ډېره لویه ده"
+
+msgid "The VPN connection is no longer available"
+msgstr "د VPN اړیکه نور شتون نلري"
+
+msgid "Invalid VPN connection list"
+msgstr "د VPN اړیکو ناسم لیست"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "د VPN اړیکې ته تر 64 تورو نوم ورکړئ"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "د VPN پای ځای سم میشته نوم یا پته نه دی"
+
+msgid "Not a VPN action"
+msgstr "دا د VPN کړنه نه ده"
+
+msgid "Boot configuration is busy"
+msgstr "د بوټ جوړښت بوخت دی"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "د بوټ پارټیشن کې هیڅ بوټ‌ننوتنه ونه موندل شوه"
+
+msgid "This boot loader has no menu to show"
+msgstr "دې بوټ‌لوډر ته د ښودلو مینو نلري"
+
+msgid "Monitor worker is unavailable"
+msgstr "د څارونکي کاري‌رونده ناکامه شوه"
+
+msgid "Missing monitor worker output"
+msgstr "د څارونکي کاري‌رونده ناکامه شوه"
+
+msgid "Monitor worker output failed"
+msgstr "د څارونکي کاري‌رونده ناکامه شوه"
+
+msgid "Monitor worker failed"
+msgstr "د څارونکي کاري‌رونده ناکامه شوه"
+
+msgid "Invalid monitor worker response"
+msgstr "د تصدیق ناسم ځواب"
+
+msgid "Monitor hardware access requires root"
+msgstr "د څارونکي سخت‌افزايي لاسرسي ته root پکار دی"
+
+msgid "Invalid monitor request"
+msgstr "حالت ناسم دی"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "څارونکي د روڼوالي ناسمه لړه ورکړه"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "څارونکی د دې ځانګړنې لپاره د لیکلو وړ کنټرول نه ورکوي"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "ارزښت د ملاتړ شوي څارونکي کنټرول له لړې بهر دی"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "څارونکی جلا شو یا پېژندنه یې بدله شوه"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "څارونکي غوښتل شوی روڼوالی پلي نه کړ"
+
+msgid "This profile does not match the selected display"
+msgstr "دا پروفایل د ټاکلي ښودونکي سره سمون نه خوري"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "پروفایل تکراري د څارونکي ځانګړنه لري"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "پروفایل داسې ځانګړنه لري چې بېرته نه شي راوستلی"
+
+msgid "A driver operation is already running"
+msgstr "د تنظیماتو خدمت لا دمخه روان دی"
+
+msgid "PC setup is not pending"
+msgstr "د PC برابرول ځنډول شوي نه دي"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "په x86_64 کې د NVIDIA initramfs برابرولو ته root پکار دی"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "د NVIDIA کرنل نشته"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "د توکي ناسم خدمت یا لار"
+
+msgid "Invalid initramfs path"
+msgstr "د توکي ناسم خدمت یا لار"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "د NVIDIA initramfs نشته"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "د NVIDIA بوټ‌ننوتنو لېږدولو ته root پکار دی"
+
+msgid "No GRUB configuration was found"
+msgstr "د بوټ جوړښت بوخت دی"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "د GPU خلاصولو له بدلولو مخکې د NVIDIA چلوونکی نصب کړئ"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "د بوټ ننوتنې د UFlinux د جوړښت په څېر نه ښکاري"
+
+msgid "The boot menu generator produced no entries"
+msgstr "د بوټ‌مینو جوړونکي هیڅ ننوتنه نه ده جوړه کړې"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "د NVIDIA Standard بوټ‌ننوتنه ونه موندل شوه"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "د NVIDIA بوټ‌ننوتنو کې د GPU خلاصولو ناسمه موخه ده"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "د دې عملیاتو لپاره د واکمنولو قانون نه دی ټاکل شوی"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "د مدیریت واکمنول رد شول یا لغوه شول"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "د سیسټم خدمت باید د root په توګه د D-Bus له لارې فعال شي"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "د ساعت له ټاکلو مخکې اتوماتیک وخت غیرفعال کړئ"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "نېټه باید د 1970 او 9999 ترمنځ وي"
+
+msgid "The kernel rejected the clock change"
+msgstr "کرنل د ساعت بدلون رد کړ"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux به د NVIDIA درایور ډاونلوډ کړي. د کارولو لپاره د ترتیب وروسته بیا پیل"
-" کړئ. اصلي کرنل د پیل منو کې شتون لري."
+"د 1–32 بایټه SSID او د 8–63 تورو پاس‌فرېز وکاروئ، یا پرانيستې شبکې لپاره "
+"پاس‌فرېز نه"
+
+msgid "Unknown operation"
+msgstr "نامعلوم عملیات"
+
+msgid "Choose an installed IANA timezone"
+msgstr "نصب شوې د IANA وخت‌سیمه وټاکئ"
+
+msgid "Timezone data is unavailable"
+msgstr "غږ شتون نه لري"
+
+msgid "Unknown timezone"
+msgstr "نامعلوم عملیات"
+
+msgid "Invalid timezone data"
+msgstr "د وخت‌سیمې ناسم ډاټا"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "خوندي د حالت ډایرکټري باید سمبولیک‌نښلون نه وي"
+
+msgid "Invalid certificate path"
+msgstr "د توکي ناسم خدمت یا لار"
+
+msgid "Invalid protected certificate identifier"
+msgstr "د خوندي تصدیق‌لیکنې ناسم پېژندنه"
+
+msgid "Power management is busy"
+msgstr "د بریښنا مدیریت بوخت دی"
+
+msgid "TLP is not installed"
+msgstr "TLP نصب شوی نه دی"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP غوښتل شوی د بریښنا پروفایل نه دی راپور کړی"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "په دې سیسټم کې سسپینډ شتون نلري; بندول یا هیڅ‌کېډنه وټاکئ"
+
+msgid "Suspend is unavailable on this system"
+msgstr "په دې سیسټم کې سسپینډ شتون نلري"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "نشو کولای د سیسټم د بریښنا مخنیوونکي وڅیړو"
+
+msgid "A running application is blocking this power action"
+msgstr "روان پلي‌کړن د دې بریښنا کړنه بندوي"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "د CUPS ازموینې پاڼه په دې انځور کې نشته"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "د 1 تر 127 تورو چاپګر نوم وکاروئ"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "د چاپګر نوم باید په توري یا عدد پیل شي"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "په چاپګر نوم کې یوازې توري، عددونه، ټکی، کرښه‌لاندې یا هائفن وکاروئ"
+
+msgid "The device address is not usable"
+msgstr "د وسیلې پته د کارولو وړ نه دی"
+
+msgid "Choose a supported device address from the list"
+msgstr "له لیست څخه ملاتړ شوې د وسیلې پته وټاکئ"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS چاپګر رد کړ. پته وګورئ او بیا هڅه وکړئ."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "د سکنر جوړښت نه شي برابرېدلی"
+
+msgid "Invalid ConnMan service list"
+msgstr "د VPN اړیکو ناسم لیست"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "په هر اړیکه کې تر 32 اضافي لارو ملاتړ کېږي"
+
+msgid "Route worker unavailable"
+msgstr "شبکه نه شته"
+
+msgid "Route worker failed"
+msgstr "د څارونکي کاري‌رونده ناکامه شوه"
+
+msgid "Simulated authorization loss"
+msgstr "فرضي د واکمنۍ له لاسه ورکول"
+
+msgid "Invalid network interface"
+msgstr "لېږد ناسم دی"
+
+msgid "Network interface disappeared"
+msgstr "د شبکې مخه ګم شوه"
+
+msgid "Invalid route"
+msgstr "حالت ناسم دی"
+
+msgid "Invalid prefix"
+msgstr "د لارې ناسم پیش‌وند"
+
+msgid "Invalid gateway"
+msgstr "د IPv4 ګیټ‌وی"
+
+msgid "No route acknowledgement received"
+msgstr "د لارې تائید ترلاسه نه شو"
+
+msgid "An equivalent route already exists"
+msgstr "ورته لار لا دمخه شته"
+
+msgid "Install UFlinux on this computer"
+msgstr "UFlinux په دې کمپیوټر کې نصب کړئ"
+
+#~ msgid "Refresh"
+#~ msgstr "تازه کړئ"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "د بوټ پارټیشن باید FAT32 وي"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC د PReP بوټ پارټیشن ته اړتیا لري"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "ډرایو کې د BIOS سره مطابق بوټ جوړښت نشته"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "په غوره شوي ډیسک کې جلا، مطابقت لرونکي روټ او بوټ پارټیشنونه غوره کړئ"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "چمتو شوی روټ پارټیشن غوره کړئ"
+
+#~ msgid "Root filesystem"
+#~ msgstr "روټ فایل سیستم"
+
+#~ msgid "Root and boot"
+#~ msgstr "روټ او بوټ"
+
+#~ msgid "Root partition"
+#~ msgstr "د روټ پارټیشن"
+
+#~ msgid "Boot partition"
+#~ msgstr "د بوټ پارټیشن"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "د بوټ فایلونه او د بوټلوډر سیکټرونه کېدای شي بدل شي."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "چمتو شوې پارټیشنونه وکاروئ"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "دلته لیکنه وکړئ ترڅو خپل کیبورډ وازموئئ"
+
+#~ msgid "Scan for networks"
+#~ msgstr "د شبکو لپاره سکن کول"
+
+#~ msgid "Power Off"
+#~ msgstr "بند کړئ"

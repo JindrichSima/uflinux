@@ -21,30 +21,6 @@ msgstr "uflinux-install: বিফল পদক্ষেপে কোনো চ�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: বিফল পদক্ষেপে তলত থকা অৱস্থাত ৰৈ গ'ল:"
 
-msgid "Unsupported root filesystem"
-msgstr "ৰুট ফাইলছিষ্টেম সমৰ্থিত নহয়"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"চলি থকা কাৰ্নেলে {requested} মাউন্ট কৰিব নোৱাৰে; এই মেচিনটো {supported} "
-"হিচাপে ইনষ্টল হয়"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"চলি থকা কাৰ্নেলে {requested} মাউন্ট কৰিব নোৱাৰে, আৰু এই ইনষ্টলাৰে লিখা ৰুট "
-"ফাইলছিষ্টেম কোনোটোও উপলব্ধ নহয়"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"চলি থকা কাৰ্নেলে এই ফাইলছিষ্টেমসমূহৰ কোনোটোও সমৰ্থন নকৰে: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: লক্ষ্যত var/log/apk.log নাই"
 
@@ -69,8 +45,7 @@ msgstr "{path} ক অৱশ্যে {filesystem} ৰূপত মাউণ্�
 #, python-brace-format
 msgid "{path} must be writable and have a filesystem UUID"
 msgstr ""
-"{path} ক অৱশ্যে লিখনযোগ্য হ'ব লাগিব আৰু ইয়াৰ এটা ফাইলছিষ্টেম UUID থাকিব "
-"লাগিব"
+"{path} ক অৱশ্যে লিখনযোগ্য হ'ব লাগিব আৰু ইয়াৰ এটা ফাইলছিষ্টেম UUID থাকিব লাগিব"
 
 #, python-brace-format
 msgid "{path} must be backed by a block device"
@@ -79,8 +54,7 @@ msgstr "{path} ক অৱশ্যে এটা ব্লক ডিভাইচ�
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"GPT ৰ ওপৰত BIOS অৱশ্যে অন্ততঃ 1 MiB আকাৰৰ এটা নিৰ্দিষ্ট BIOS বুট পাৰ্টিছন "
-"প্ৰয়োজন"
+"GPT ৰ ওপৰত BIOS অৱশ্যে অন্ততঃ 1 MiB আকাৰৰ এটা নিৰ্দিষ্ট BIOS বুট পাৰ্টিছন প্ৰয়োজন"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "MBR ৰ ওপৰত BIOS অৱশ্যে প্ৰথম পাৰ্টিছনৰ আগতে অন্ততঃ 1 MiB প্ৰয়োজন"
@@ -89,11 +63,13 @@ msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
 msgstr ""
-"/boot অৱশ্যে EFI পাৰ্টিছন প্ৰকাৰসহ প্ৰত্যক্ষভাৱে সংযুক্ত EFI চিষ্টেম "
-"পাৰ্টিছন হ'ব লাগিব"
+"/boot অৱশ্যে EFI পাৰ্টিছন প্ৰকাৰসহ প্ৰত্যক্ষভাৱে সংযুক্ত EFI চিষ্টেম পাৰ্টিছন হ'ব লাগিব"
 
 msgid "Run this installer with doas from the live session"
 msgstr "লাইভ ছেছনৰ পৰা doas ৰে এই ইনষ্টলাৰ চলোৱা"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM ইনষ্টলেচনে ব্যক্তিগত ছেটিংসসমূহ প্ৰথম বুটলৈ স্থগিত ৰাখে"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live, বা greetd ৰ বাহিৰে এটা সাধাৰণ ব্যৱহাৰকাৰী নাম বাছনি কৰা"
@@ -108,8 +84,8 @@ msgstr "ইনষ্টলেচন"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot এটা পৃথক ফাইলছিষ্টেম হ’ব লাগিব"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "বুট আৰু lost+found বাদে টাৰ্গেট ৰুট খালী হ’ব লাগিব"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "লক্ষ্য ৰুট home, boot আৰু lost+found ৰ বাহিৰে খালী হ’ব লাগিব"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -133,8 +109,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"UEFI ৰ জৰিয়তে {arch} ISO বুট কৰক; ব’ৰ্ড-নিৰ্দিষ্ট U-Boot ইনষ্টলেচন এই "
-"ইনষ্টলাৰৰ বাহিৰত"
+"UEFI ৰ জৰিয়তে {arch} ISO বুট কৰক; ব’ৰ্ড-নিৰ্দিষ্ট U-Boot ইনষ্টলেচন এই ইনষ্টলাৰৰ "
+"বাহিৰত"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk-এ এটা সম্পূৰ্ণ ব্লক ডিভাইচ চিনাক্ত কৰিব লাগিব"
@@ -157,14 +133,14 @@ msgstr "BIOS বুট ডিস্ক পাৰ্টিছন টেবুল 
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot অবশ্যই FAT32 হ'ব"
 
+msgid "Target home must be empty"
+msgstr "লক্ষ্য home খালী হ’ব লাগিব"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA পৰ্যালোচনাৰ পিছত হাৰ্ডৱেৰ সলনি হৈছে"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI ভেৰিয়েবলসমূহ উপলব্ধ নাই; UEFI ম'ডত ইনষ্টলাৰ বুট কৰক"
-
-msgid "Unsupported software suite"
-msgstr "অসমৰ্থিত ছফ্টৱেৰ ছুইট"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "স্বাক্ষৰিত ইনষ্টলেচন মিডিয়া ৰিপ'জিটৰী উপলব্ধ নাই"
@@ -172,38 +148,23 @@ msgstr "স্বাক্ষৰিত ইনষ্টলেচন মিডি�
 msgid "Installation media is missing its kernel repository"
 msgstr "ইনষ্টলেচন মিডিয়াত ইয়াৰ কাৰ্নেল ৰিপ'জিটৰী নাই"
 
-msgid "Preparing storage"
-msgstr "ষ্টোৰেজ প্ৰস্তুত কৰা হৈছে"
-
-msgid "Installing base system"
-msgstr "বেছ চিষ্টেম ইনষ্টল কৰা হৈছে"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA ড্ৰাইভাৰ ইনষ্টল কৰা হৈছে"
-
-msgid "Installing software suites"
-msgstr "ছফ্টৱেৰ ছুইটস ইনষ্টল কৰা"
-
-msgid "Configuring the system"
-msgstr "চিষ্টেম কনফিগাৰ কৰা"
-
-msgid "Finishing installation"
-msgstr "ইনষ্টলেচন সমাপ্ত কৰা হৈছে"
-
-msgid "Could not install optional software"
-msgstr "ঐচ্ছিক ছফ্টৱেৰ ইনষ্টল কৰিব নোৱাৰিলোঁ"
-
-msgid "Retry? [y/N] "
-msgstr "পুনৰ চেষ্টা কৰিব? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA কাৰ্নেল নাই"
+msgid "Signed installation media index is missing"
+msgstr "ইনষ্টলেচন মাধ্যমৰ স্বাক্ষৰিত সূচী পোৱা নগ’ল"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs নাই"
 
 msgid "Unexpected boot menu layout"
 msgstr "অপ্ৰত্যাশিত বুট মেনু বিন্যাস"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "অপ্ৰত্যাশিত NVIDIA GPU আনলক ডিফল্ট"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"সংৰক্ষিত নেটৱৰ্ক সংহতি স্থানান্তৰ কৰিব নোৱাৰিলে। সংহতিত আপোনাৰ সংযোগ ছেট আপ কৰক।"
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "লাইভ একাউণ্ট দূষণ ধৰা পৰিছে; এই ইনষ্টলেচন বুট নকৰক"
@@ -221,8 +182,7 @@ msgid "Invalid installer target"
 msgstr "অবৈধ ইনষ্টলা"
 
 msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"মাউণ্ট কৰা, পূৰ্ব-ফৰ্মেট কৰা পাৰ্টিছনত সেইবোৰ ফৰ্মেট নকৰাকৈ ইনষ্টল কৰক।"
+msgstr "মাউণ্ট কৰা, পূৰ্ব-ফৰ্মেট কৰা পাৰ্টিছনত সেইবোৰ ফৰ্মেট নকৰাকৈ ইনষ্টল কৰক।"
 
 msgid "Options"
 msgstr "বিকল্পসমূহ"
@@ -232,6 +192,9 @@ msgstr "এই সহায় বাৰ্তাটো দেখুৱাওক
 
 msgid "Mount point of the installation root."
 msgstr "ইনষ্টলেচন ৰুটৰ মাউণ্ট পইণ্ট।"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "প্ৰথম বুটত মালিকক ছেটআপ সম্পূৰ্ণ কৰিবলৈ দিওক।"
 
 msgid "User name for the new account."
 msgstr "নতুন একাউণ্টৰ ব্যৱহাৰকাৰী নাম।"
@@ -245,13 +208,6 @@ msgstr "বুটলোডাৰৰ বাবে ব্যৱহাৰ কৰি
 msgid "Select the boot mode."
 msgstr "বুট ম’ড নিৰ্বাচন কৰক।"
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"ৰুট ফাইলছিষ্টেম; এই মেচিনৰ কাৰ্নেলে মাউণ্ট কৰিব পৰা সেইটো, যদি নিদিয়া হয় "
-"তেন্তে XFS প্ৰাধান্য দিওক।"
-
 msgid "Print the installation plan and exit."
 msgstr "ইনষ্টলেচন পৰিকল্পনাটো মুদ্ৰণ কৰ"
 
@@ -260,6 +216,9 @@ msgstr "মিডিয়াৰ পৰা ইনষ্টল কৰাৰ প�
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "অফলাইন। NVIDIA ড্ৰাইভাৰ পিছত ছেটিংছত ইনষ্টল কৰক।"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "সংৰক্ষিত নেটৰ্ক সংহতি আৰু ক্ৰেডেনচিয়েল এই কম্পিউটাৰলৈ কপি কৰা হ'ব।"
 
 #, python-brace-format
 msgid ""
@@ -289,34 +248,67 @@ msgid "Another UFLinux installation is already running"
 msgstr "আন এটা UFLinux ইনষ্টলেচন ইতিমধ্যে চলি আছে"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr ""
-"ইনষ্টলেচন সম্পূৰ্ণ হ'ল। ৰিবুট কৰাৰ আগতে লক্ষ্য ফাইলছিষ্টেমসমূহ আনমাউণ্ট কৰক।"
+msgstr "ইনষ্টলেচন সম্পূৰ্ণ হ'ল। ৰিবুট কৰাৰ আগতে লক্ষ্য ফাইলছিষ্টেমসমূহ আনমাউণ্ট কৰক।"
 
+msgid "Unsupported software suite"
+msgstr "অসমৰ্থিত ছফ্টৱেৰ ছুইট"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "প্ৰথম বুটত মালিকক ছেটআপ সম্পূৰ্ণ কৰিবলৈ দিওক।"
+msgid "Preparing storage"
+msgstr "ষ্টোৰেজ প্ৰস্তুত কৰা হৈছে"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM ইনষ্টলেচনে ব্যক্তিগত ছেটিংসসমূহ প্ৰথম বুটলৈ স্থগিত ৰাখে"
+msgid "Installing base system"
+msgstr "বেছ চিষ্টেম ইনষ্টল কৰা হৈছে"
 
-msgid "Signed installation media index is missing"
-msgstr "ইনষ্টলেচন মাধ্যমৰ স্বাক্ষৰিত সূচী পোৱা নগ’ল"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA ড্ৰাইভাৰ ইনষ্টল কৰা হৈছে"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"সংৰক্ষিত নেটৱৰ্ক সংহতি স্থানান্তৰ কৰিব নোৱাৰিলে। সংহতিত আপোনাৰ সংযোগ ছেট আপ "
-"কৰক।"
+msgid "Installing software suites"
+msgstr "ছফ্টৱেৰ ছুইটস ইনষ্টল কৰা"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "সংৰক্ষিত নেটৰ্ক সংহতি আৰু ক্ৰেডেনচিয়েল এই কম্পিউটাৰলৈ কপি কৰা হ'ব।"
+msgid "Configuring the system"
+msgstr "চিষ্টেম কনফিগাৰ কৰা"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "লক্ষ্য ৰুট home, boot আৰু lost+found ৰ বাহিৰে খালী হ’ব লাগিব"
+msgid "Finishing installation"
+msgstr "ইনষ্টলেচন সমাপ্ত কৰা হৈছে"
 
-msgid "Target home must be empty"
-msgstr "লক্ষ্য home খালী হ’ব লাগিব"
+msgid "Could not install optional software"
+msgstr "ঐচ্ছিক ছফ্টৱেৰ ইনষ্টল কৰিব নোৱাৰিলোঁ"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "অপ্ৰত্যাশিত NVIDIA GPU আনলক ডিফল্ট"
+msgid "Retry? [y/N] "
+msgstr "পুনৰ চেষ্টা কৰিব? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "ৰুট ফাইলছিষ্টেম সমৰ্থিত নহয়"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "চলি থকা কাৰ্নেলে {requested} মাউন্ট কৰিব নোৱাৰে; এই মেচিনটো {supported} "
+#~ "হিচাপে ইনষ্টল হয়"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "চলি থকা কাৰ্নেলে {requested} মাউন্ট কৰিব নোৱাৰে, আৰু এই ইনষ্টলাৰে লিখা ৰুট "
+#~ "ফাইলছিষ্টেম কোনোটোও উপলব্ধ নহয়"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "চলি থকা কাৰ্নেলে এই ফাইলছিষ্টেমসমূহৰ কোনোটোও সমৰ্থন নকৰে: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "বুট আৰু lost+found বাদে টাৰ্গেট ৰুট খালী হ’ব লাগিব"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA কাৰ্নেল নাই"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "ৰুট ফাইলছিষ্টেম; এই মেচিনৰ কাৰ্নেলে মাউণ্ট কৰিব পৰা সেইটো, যদি নিদিয়া হয় "
+#~ "তেন্তে XFS প্ৰাধান্য দিওক।"

@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
 
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+msgid "Shut down"
+msgstr "כיבוי"
+
 msgid "Installer request too large"
 msgstr "בקשת התקנה גדולה מדי"
 
@@ -278,20 +284,14 @@ msgstr "תרגום זמין"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ העברה · Enter בחירה · Esc ביטול"
 
-msgid "Type here to test your keyboard"
-msgstr "הקלד כאן כדי לבדוק את המקלדת שלך"
+msgid "Keyboard layout unavailable"
+msgstr "פריסת המקלדת אינה זמינה"
 
 msgid "Sign in with your new account to continue."
 msgstr "התחבר עם החשבון החדש שלך כדי להמשיך."
 
 msgid "UFlinux Setup"
 msgstr "הגדרות UFlinux"
-
-msgid "Power"
-msgstr "הזנה"
-
-msgid "Restart"
-msgstr "הפעלה מחדש"
 
 msgid "Choose your language to get started."
 msgstr "בחר את השפה שלך כדי להתחיל."
@@ -320,14 +320,8 @@ msgstr "הכול מוכן"
 msgid "Your UFlinux desktop is ready."
 msgstr "שולחן העבודה שלך של UFlinux מוכן."
 
-msgid "Connected"
-msgstr "מחובר"
-
-msgid "Disconnected"
-msgstr "מנותק"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "הזנה"
 
 msgid "Regional preview"
 msgstr "תצוגה מקדימה אזורית"
@@ -358,29 +352,17 @@ msgstr "חיפוש לפי שם או קוד"
 msgid "Clear search"
 msgstr "ניקוי חיפוש"
 
-msgid "Keyboard layout unavailable"
-msgstr "פריסת המקלדת אינה זמינה"
-
 msgid "Partially translated · English fallback"
 msgstr "תורגם חלקית · חזרה לאנגלית"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ישתמש באנגלית במקומות שאין בהם תרגום"
 
-msgid "Resume setup with the original user name"
-msgstr "יש לחדש את ההגדרה עם שם המשתמש המקורי"
-
-msgid "Choose a user name that is not already in use"
-msgstr "יש לבחור שם משתמש שאינו בשימוש"
-
-msgid "Power Off"
-msgstr "כיבוי"
-
-msgid "Shut down"
-msgstr "כיבוי"
-
 msgid "Connections"
 msgstr "חיבורים"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -391,8 +373,8 @@ msgstr "רשתות כבויות"
 msgid "No network adapters found"
 msgstr "לא נמצאו מתאמי רשת"
 
-msgid "Refresh"
-msgstr "רענון"
+msgid "Scan"
+msgstr "סריקה"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "השתמש במתג החומרה כדי להפעיל את Wi-Fi."
@@ -411,9 +393,6 @@ msgstr "Wi-Fi תאגידי…"
 
 msgid "Available networks"
 msgstr "רשתות זמינות"
-
-msgid "Scan"
-msgstr "סריקה"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan מציב חיבורים כבולים באופן אוטומטי."
@@ -434,14 +413,33 @@ msgstr "אין חיבורי VPN עדיין. ייבאו תצורת לקוח WireG
 msgid "VPN connection"
 msgstr "חיבור VPN"
 
+msgid "Connected"
+msgstr "מחובר"
+
 msgid "Connecting…"
 msgstr "מתחבר…"
 
 msgid "Connection failed"
 msgstr "החיבור נכשל"
 
+msgid "Disconnected"
+msgstr "מנותק"
+
 msgid "Remove"
 msgstr "הסרה"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} יוסר מהרשימה. הקובץ שיובא נשאר במקומו, ולכן ניתן להוסיף אותו מחדש."
+
+msgid "Remove this VPN connection?"
+msgstr "להסיר את חיבור ה־VPN הזה?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "חסר ערך [Interface] בהגדרות"
 
 msgid "Open"
 msgstr "פתיחה"
@@ -449,12 +447,57 @@ msgstr "פתיחה"
 msgid "Import WireGuard configuration"
 msgstr "ייבוא תצורת WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "לא ניתן לקרוא את ההגדרות"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "ההגדרות חייבות להיות טקסט UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "קובץ ההגדרות גדול מדי"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; נדרשה הגדרת לקוח WireGuard עם [Interface] ו־[Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "אישור חיבור VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "בדקו את המנהרה לפני שמירה. ConnMan שומר אותה ומתחבר לפי דרישה."
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Endpoint host"
+msgstr "מארח קצה"
+
+msgid "Private key"
+msgstr "מפתח פרטי"
+
+msgid "Server public key"
+msgstr "המפתח הציבורי של השרת"
+
+msgid "Tunnel address"
+msgstr "כתובת המנהרה"
+
+msgid "Allowed IPs"
+msgstr "כתובות IP מותרות"
+
+msgid "Preshared key (optional)"
+msgstr "מפתח משותף מראש (רשות)"
+
+msgid "Local port (optional)"
+msgstr "פתחת מקומית (רשות)"
+
+msgid "Endpoint port (optional)"
+msgstr "פתחת קצה (רשות)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "שניות keepalive (רשות)"
 
 msgid "Save VPN connection"
 msgstr "שמירת חיבור VPN"
@@ -474,6 +517,13 @@ msgstr "לא נמצאו רשתות Wi-Fi"
 msgid "No wired connections"
 msgstr "אין חיבורים כבולים"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "עוד {count} רשת אינה מופיעה ברשימה"
+msgstr[1] "עוד {count} רשתות אינן מופיעות ברשימה"
+msgstr[2] "עוד {count} רשתות אינן מופיעות ברשימה"
+
 msgid "Wi-Fi authentication"
 msgstr "אימות Wi-Fi"
 
@@ -487,10 +537,29 @@ msgstr "משפט סיסמה"
 msgid "Join hidden Wi-Fi"
 msgstr "הצטרפות לWi-Fi נסתרת"
 
+msgid "Network name (SSID)"
+msgstr "שם רשת (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "השאירו את הסיסמה ריקה עבור רשת פתוחה. נדרש שם הרשת המדויק."
+
+msgid "Connection"
+msgstr "חיבור"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 נוכחי: {v4}\n"
+"IPv6 נוכחי: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "לא זמין"
 
 msgid "Connect automatically"
 msgstr "חיבור אוטומטי"
@@ -501,8 +570,33 @@ msgstr "כתובות, DNS ופרוקסי"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "כתובת IPv4"
+
+msgid "Netmask"
+msgstr "מסכת רשת"
+
+msgid "IPv4 gateway"
+msgstr "שער IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "כתובת IPv6"
+
+msgid "Prefix length"
+msgstr "אורך קידומת"
+
+msgid "IPv6 gateway"
+msgstr "שער IPv6"
+
+msgid "DNS servers"
+msgstr "שרתי DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "דומייני חיפוש"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -513,6 +607,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "מתווך"
 
+msgid "PAC URL"
+msgstr "כתובת URL של PAC"
+
+msgid "Proxy servers"
+msgstr "שרתי מתווך"
+
+msgid "Proxy exceptions"
+msgstr "חריגות מתווך"
+
 msgid "Apply connection settings"
 msgstr "החלת הגדרות החיבור"
 
@@ -521,6 +624,38 @@ msgstr "מסלולים נוספים…"
 
 msgid "Forget this connection"
 msgstr "שכחה של חיבור זה"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"הרשת {network} תישכח, יחד עם הסיסמה השמורה עבורה. יהיה עליך להזין אותה מחדש "
+"כדי להתחבר שוב."
+
+msgid "Automatic (DHCP)"
+msgstr "אוטומטי (DHCP)"
+
+msgid "Manual"
+msgstr "ידני"
+
+msgid "Disabled"
+msgstr "מושבת"
+
+msgid "Automatic"
+msgstr "אוטומטי"
+
+msgid "Automatic (PAC)"
+msgstr "אוטומטי (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / אישור"
 
 msgid "Additional routes"
 msgstr "מסלולים נוספים"
@@ -532,11 +667,35 @@ msgstr ""
 "המסלולים נשמרים עבור חיבור זה ומשוחזרים בעת החיבור. רק מסלולים שנוצרו על ידי "
 "הגדרות UFlinux מוסרים."
 
+msgid "Reading the routes on this connection…"
+msgstr "קורא את מסלולי חיבור זה…"
+
 msgid "Add route"
 msgstr "הוספת מסלול"
 
 msgid "Save additional routes"
 msgstr "שמירת מסלולים נוספים"
+
+msgid "Every route needs a destination address."
+msgstr "כל מסלול חייב כתובת יעד."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "המטריקה של מסלול היא מספר שלם, למשל 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "לא ניתן לקרוא את המסלולים השמורים כבר עבור חיבור זה."
+
+msgid "Read the saved routes again"
+msgstr "לקרוא שוב את המסלולים השמורים"
+
+msgid "Destination (CIDR)"
+msgstr "יעד (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "שער (רשות)"
+
+msgid "Metric"
+msgstr "מטרי"
 
 msgid "Remove route"
 msgstr "הסרת מסלול"
@@ -562,6 +721,9 @@ msgstr "בחירת קובץ…"
 msgid "Import certificate or private key"
 msgstr "ייבוא תעודה או מפתח פרטי"
 
+msgid "Cannot read certificate"
+msgstr "לא ניתן לקרוא את האישור"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi תאגידי"
 
@@ -570,15 +732,54 @@ msgid ""
 "from your network administrator."
 msgstr "נדרשת אימות שרת. רכשו את תעודת ה-CA ותחום השרת ממנהל הרשת שלכם."
 
+msgid "Network name"
+msgstr "שם רשת"
+
 msgid "Authentication"
 msgstr "אימות"
+
+msgid "Identity"
+msgstr "זהות"
+
+msgid "Anonymous identity (optional)"
+msgstr "זהות אלמונית (רשות)"
+
+msgid "Server domain"
+msgstr "תחום השרת"
+
+msgid "CA certificate"
+msgstr "אישור CA"
+
+msgid "Client certificate (TLS)"
+msgstr "אישור לקוח (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "מפתח לקוח (TLS)"
+
+msgid "Key password (optional)"
+msgstr "סיסמת המפתח (רשות)"
 
 msgid "Save enterprise profile"
 msgstr "שמירת פרופיל תאגידי"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "לאחר שמירה, סרוק והתחבר באמצעות רשימת ההתחברויות. ConnMan ינהל את ההתחברות; "
 "iwd קורא את הפרופיל המוגן."
+
+msgid "Resume setup with the original user name"
+msgstr "יש לחדש את ההגדרה עם שם המשתמש המקורי"
+
+msgid "Choose a user name that is not already in use"
+msgstr "יש לבחור שם משתמש שאינו בשימוש"
+
+#~ msgid "Refresh"
+#~ msgstr "רענון"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "הקלד כאן כדי לבדוק את המקלדת שלך"
+
+#~ msgid "Power Off"
+#~ msgstr "כיבוי"

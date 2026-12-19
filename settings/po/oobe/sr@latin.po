@@ -10,7 +10,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Ponovo pokreni"
+
+msgid "Shut down"
+msgstr "Isključi"
 
 msgid "Installer request too large"
 msgstr "Zahtev instalatera je prelijepo"
@@ -86,11 +94,10 @@ msgstr "Isključi"
 msgid "Finish setup"
 msgstr "Dovrši podešavanje"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
-"Podešavanje je aktivno na drugoj konzoli. Dovršite ga tamo ili se vratite na"
-" ekran dobrodošlice."
+"Podešavanje je aktivno na drugoj konzoli. Dovršite ga tamo ili se vratite na "
+"ekran dobrodošlice."
 
 msgid "Continue"
 msgstr "Nastavi"
@@ -286,22 +293,14 @@ msgstr "Prevod dostupan"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Pomeraj · Enter Izaberi · Esc Ot_kaži"
 
-msgid "Type here to test your keyboard"
-msgstr "Kucaj ovde da testiraš tastaturu"
+msgid "Keyboard layout unavailable"
+msgstr "Raspored tastature nije dostupan"
 
 msgid "Sign in with your new account to continue."
 msgstr "Prijavite se na novi nalog da biste nastavili."
 
 msgid "UFlinux Setup"
 msgstr "Podešavanje UFlinux-a"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Napajanje"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Ponovo pokreni"
 
 msgid "Choose your language to get started."
 msgstr "Izaberite jezik da biste započeli."
@@ -331,15 +330,9 @@ msgstr "Sve je spremno"
 msgid "Your UFlinux desktop is ready."
 msgstr "Vaše UFlinux radno okruženje je spremno."
 
-msgid "Connected"
-msgstr "Povezani ste"
-
-msgid "Disconnected"
-msgstr "Isključeno"
-
 # Matched against installed GNOME translation catalogs.
-msgid "Wi-Fi"
-msgstr "Bežična"
+msgid "Power"
+msgstr "Napajanje"
 
 msgid "Regional preview"
 msgstr "Pregled regiona"
@@ -370,29 +363,18 @@ msgstr "Pretraži po imenu ili kodu"
 msgid "Clear search"
 msgstr "Očisti pretragu"
 
-msgid "Keyboard layout unavailable"
-msgstr "Raspored tastature nije dostupan"
-
 msgid "Partially translated · English fallback"
 msgstr "Delomično prevedeno · engleski kao rezerva"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux će koristiti engleski tamo gde prevodi nisu dostupni"
 
-msgid "Resume setup with the original user name"
-msgstr "Nastavite podešavanje sa prvobitnim korisničkim imenom"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Izaberite korisničko ime koje se već ne koristi"
-
-msgid "Power Off"
-msgstr "Isključi"
-
-msgid "Shut down"
-msgstr "Isključi"
-
 msgid "Connections"
 msgstr "Povezivanja"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Wi-Fi"
+msgstr "Bežična"
 
 msgid "VPN"
 msgstr "VPN"
@@ -403,8 +385,8 @@ msgstr "Mreža je onemogućena"
 msgid "No network adapters found"
 msgstr "Nije pronađen nijedan mrežni adapter"
 
-msgid "Refresh"
-msgstr "Osveži"
+msgid "Scan"
+msgstr "Skeniraj"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Koristite hardverski prekidač da biste omogućili Wi-Fi."
@@ -424,9 +406,6 @@ msgstr "Privredna Wi-Fi…"
 msgid "Available networks"
 msgstr "Dostupne mreže"
 
-msgid "Scan"
-msgstr "Skeniraj"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automatski podešava kablovska povezivanja."
 
@@ -442,11 +421,14 @@ msgstr "Uvezi WireGuard konfiguraciju…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Još nema VPN povezivanja. Uvezite WireGuard klijentsku konfiguraciju da biste"
-" dodali jedno."
+"Još nema VPN povezivanja. Uvezite WireGuard klijentsku konfiguraciju da "
+"biste dodali jedno."
 
 msgid "VPN connection"
 msgstr "VPN povezivanje"
+
+msgid "Connected"
+msgstr "Povezani ste"
 
 msgid "Connecting…"
 msgstr "Povezivanje…"
@@ -454,8 +436,23 @@ msgstr "Povezivanje…"
 msgid "Connection failed"
 msgstr "Povezivanje nije uspelo"
 
+msgid "Disconnected"
+msgstr "Isključeno"
+
 msgid "Remove"
 msgstr "Ukloni"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr "{profile} će biti uklonjen sa liste. Uvezena datoteka ostaje na svom mestu, pa možete ponovo da je dodate."
+
+msgid "Remove this VPN connection?"
+msgstr "Ukloniti ovu VPN vezu?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "U konfiguraciji nedostaje vrednost [Interface]"
 
 msgid "Open"
 msgstr "Otvori"
@@ -463,12 +460,57 @@ msgstr "Otvori"
 msgid "Import WireGuard configuration"
 msgstr "Uvoz WireGuard konfiguracije"
 
+msgid "Cannot read the configuration"
+msgstr "Konfiguraciju nije moguće pročitati"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfiguracija mora biti UTF-8 tekst"
+
+msgid "The configuration file is too large"
+msgstr "Datoteka konfiguracije je prevelika"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; očekivana je WireGuard klijentska konfiguracija sa [Interface] i [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Potvrda VPN povezivanja"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "Pregledaj tunel pre čuvanja. ConnMan ga čuva i povezuje po zahtevu."
+
+msgid "Name"
+msgstr "Naziv"
+
+msgid "Endpoint host"
+msgstr "Domaćin krajnje tačke"
+
+msgid "Private key"
+msgstr "Privatni ključ"
+
+msgid "Server public key"
+msgstr "Javni ključ servera"
+
+msgid "Tunnel address"
+msgstr "Adresa tunela"
+
+msgid "Allowed IPs"
+msgstr "Dozvoljene IP adrese"
+
+msgid "Preshared key (optional)"
+msgstr "Prethodno podeljeni ključ (opciono)"
+
+msgid "Local port (optional)"
+msgstr "Lokalni port (opciono)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port krajnje tačke (opciono)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekune održavanja veze (opciono)"
 
 msgid "Save VPN connection"
 msgstr "Sačuvaj VPN povezivanje"
@@ -488,6 +530,13 @@ msgstr "Nije pronađen nijedan Wi-Fi mreža"
 msgid "No wired connections"
 msgstr "Nema kablovskih povezivanja"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Još {count} mreža nije na listi"
+msgstr[1] "Još {count} mreža nije na listi"
+msgstr[2] "Još {count} mreža nije na listi"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikacija"
 
@@ -501,11 +550,27 @@ msgstr "Lozinka"
 msgid "Join hidden Wi-Fi"
 msgstr "Pridruži se skrivenoj Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Naziv mreže (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Ostavite lozinku praznu za otvorenu mrežu. Potrebno je tačno ime mreže."
+
+msgid "Connection"
+msgstr "Veza"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr "Trenutni IPv4: {v4}\nTrenutni IPv6: {v6}\nDNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nedostupno"
 
 msgid "Connect automatically"
 msgstr "Povezuj se automatski"
@@ -516,8 +581,32 @@ msgstr "Adrese, DNS i proksi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 adresa"
+
+msgid "Netmask"
+msgstr "Mrežna maska"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 prorez"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 adresa"
+
+msgid "Prefix length"
+msgstr "Dužina prefiksa"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 prorez"
+
+msgid "DNS servers"
+msgstr "DNS serveri"
+
+msgid "Search domains"
+msgstr "Domeni pretrage"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -529,6 +618,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Posrednik"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proksi serveri"
+
+msgid "Proxy exceptions"
+msgstr "Proksi izuzeci"
+
 msgid "Apply connection settings"
 msgstr "Primeni podešavanja veze"
 
@@ -537,6 +635,36 @@ msgstr "Dodatne rute…"
 
 msgid "Forget this connection"
 msgstr "Zaboravi ovu vezu"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr "{network} će biti zaboravljen, zajedno s lozinkom sačuvanom za njega. Moraćete ponovo da je unesete da biste se povezali."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatski (DHCP)"
+
+msgid "Manual"
+msgstr "Ručno"
+
+msgid "Disabled"
+msgstr "Isključeno"
+
+msgid "Automatic"
+msgstr "Automatski"
+
+msgid "Automatic (PAC)"
+msgstr "Automatski (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikat"
 
 msgid "Additional routes"
 msgstr "Dodatne rute"
@@ -548,11 +676,35 @@ msgstr ""
 "Rute se čuvaju za ovu vezu i vraćaju kada se poveze. Uklanjaju se samo rute "
 "koje je napravio UFlinux Podešavanja."
 
+msgid "Reading the routes on this connection…"
+msgstr "Čitanje ruti ove veze…"
+
 msgid "Add route"
 msgstr "Dodaj rutu"
 
 msgid "Save additional routes"
 msgstr "Sačuvaj dodatne rute"
+
+msgid "Every route needs a destination address."
+msgstr "Svaka ruta zahteva odredišnu adresu."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika rute je ceo broj, kao što je 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Nije moguće pročitati rute već sačuvane za ovu vezu."
+
+msgid "Read the saved routes again"
+msgstr "Ponovo pročitaj sačuvane rute"
+
+msgid "Destination (CIDR)"
+msgstr "Odredište (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Prorez (neobavezno)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Ukloni rutu"
@@ -578,6 +730,9 @@ msgstr "Izaberi datoteku…"
 msgid "Import certificate or private key"
 msgstr "Uvezi sertifikat ili privatni ključ"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikat se ne može pročitati"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Privredni Wi-Fi"
 
@@ -588,15 +743,54 @@ msgstr ""
 "Potrebna je verifikacija servera. Dobijte CA sertifikat i domen servera od "
 "administratora mreže."
 
+msgid "Network name"
+msgstr "Naziv mreže"
+
 msgid "Authentication"
 msgstr "Autentifikacija"
+
+msgid "Identity"
+msgstr "Identitet"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonimni identitet (neobavezno)"
+
+msgid "Server domain"
+msgstr "Domen servera"
+
+msgid "CA certificate"
+msgstr "CA sertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Klijentski sertifikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klijentski ključ (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Lozinka ključa (neobavezno)"
 
 msgid "Save enterprise profile"
 msgstr "Sačuvaj privredni profil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Posle čuvanja, skenirajte i povezujte se koristeći listu veza. ConnMan će "
 "upravljati vezom; iwd čita zaštićeni profil."
+
+msgid "Resume setup with the original user name"
+msgstr "Nastavite podešavanje sa prvobitnim korisničkim imenom"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Izaberite korisničko ime koje se već ne koristi"
+
+#~ msgid "Refresh"
+#~ msgstr "Osveži"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Kucaj ovde da testiraš tastaturu"
+
+#~ msgid "Power Off"
+#~ msgstr "Isključi"

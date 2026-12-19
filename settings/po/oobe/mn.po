@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Дахин эхлүүл"
+
+msgid "Shut down"
+msgstr "Унтраах"
+
 msgid "Installer request too large"
 msgstr "Инсталляторын хүсэлт хэт том"
 
@@ -267,8 +273,7 @@ msgstr "↑↓ Шилжүүл · ←→ Өөрчлөх · Enter/Space Идэвх
 msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr ""
-"Тохиргоо англи хэлээр үргэлжлэнэ. Таны ажлын самбар сонгосон хэлийг "
-"ашиглана."
+"Тохиргоо англи хэлээр үргэлжлэнэ. Таны ажлын самбар сонгосон хэлийг ашиглана."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
@@ -283,20 +288,14 @@ msgstr "Орчуулга боломжтой"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Шилжүүл · Enter Сонгох · Esc Цуцлах"
 
-msgid "Type here to test your keyboard"
-msgstr "Гарын товчны зөөврийн компьютерээ туршихын тулд энд бичнэ үү"
+msgid "Keyboard layout unavailable"
+msgstr "Гарын товчны зохион байгуулалт байхгүй"
 
 msgid "Sign in with your new account to continue."
 msgstr "Үргэлжлүүлэхийн тулд шинэ дансаараа нэвтэрнэ үү."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Суурилуулалт"
-
-msgid "Power"
-msgstr "Хүч"
-
-msgid "Restart"
-msgstr "Дахин эхлүүл"
 
 msgid "Choose your language to get started."
 msgstr "Эхлэхийн тулд хэлээ сонгоно уу."
@@ -327,14 +326,8 @@ msgstr "Бүгд бэлэн боллоо."
 msgid "Your UFlinux desktop is ready."
 msgstr "Таны UFlinux ажлын хавтан бэлэн боллоо."
 
-msgid "Connected"
-msgstr "Холбогдсон"
-
-msgid "Disconnected"
-msgstr "Салсан"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Хүч"
 
 msgid "Regional preview"
 msgstr "Бүс нутгийн урьдчилсан харау"
@@ -363,29 +356,17 @@ msgstr "Нэр эсвэл кодоор хайх"
 msgid "Clear search"
 msgstr "Хайлтыг цэвэрлэх"
 
-msgid "Keyboard layout unavailable"
-msgstr "Гарын товчны зохион байгуулалт байхгүй"
-
 msgid "Partially translated · English fallback"
 msgstr "Хэсэгчлэн орчуулагдсан · Англи хэлний нөөц хувилбар"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux Орчуулга байхгүй үед англи хэлийг ашиглана"
 
-msgid "Resume setup with the original user name"
-msgstr "Анхны хэрэглэгчийн нэрээр тохиргоог үргэлжлүүлэх"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Аль хэдийн ашиглагдаж байхгүй хэрэглэгчийн нэрийг сонгох"
-
-msgid "Power Off"
-msgstr "Унтраах"
-
-msgid "Shut down"
-msgstr "Унтраах"
-
 msgid "Connections"
 msgstr "Холболтууд"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -396,8 +377,8 @@ msgstr "Сүлжээжилт идэвхгүй"
 msgid "No network adapters found"
 msgstr "Сүлжээний адаптер олдоогүй"
 
-msgid "Refresh"
-msgstr "Шинэчлэх"
+msgid "Scan"
+msgstr "Сканлах"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi-ийг идэвхжүүлэхийн тулд техник хангамжийн унтраалгыг ашигла."
@@ -417,9 +398,6 @@ msgstr "Энтерпрайз Wi-Fi…"
 msgid "Available networks"
 msgstr "Боломжтой сүлжээнүүд"
 
-msgid "Scan"
-msgstr "Сканлах"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan утасны холболтыг автоматаар тохируулна."
 
@@ -435,11 +413,14 @@ msgstr "WireGuard тохиргоог импортлох…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Одоогоор VPN холболт байхгүй. Нэг нэмэхийн тулд WireGuard клиентийн тохиргоог"
-" импортло."
+"Одоогоор VPN холболт байхгүй. Нэг нэмэхийн тулд WireGuard клиентийн "
+"тохиргоог импортло."
 
 msgid "VPN connection"
 msgstr "VPN холболт"
+
+msgid "Connected"
+msgstr "Холбогдсон"
 
 msgid "Connecting…"
 msgstr "Холбож байна…"
@@ -447,14 +428,48 @@ msgstr "Холбож байна…"
 msgid "Connection failed"
 msgstr "Холболт бүтэлгүйтсэн"
 
+msgid "Disconnected"
+msgstr "Салсан"
+
 msgid "Remove"
 msgstr "Устга"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} нь жагсаалтаас устгагдана. Таны импортолсон файл байрлахдаа тул "
+"дахин нэмэх боломжтой."
+
+msgid "Remove this VPN connection?"
+msgstr "Энэ VPN холболтыг устгах уу?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "[Interface] утга тохиргоонд байхгүй"
 
 msgid "Open"
 msgstr "Нээх"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard тохиргоог импортлох"
+
+msgid "Cannot read the configuration"
+msgstr "Тохиргоог уншиж чадсангүй"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Тохиргоо UTF-8 текст байх ёстой"
+
+msgid "The configuration file is too large"
+msgstr "Тохиргооны файл хэтэрхий том"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] болон [Peer]-тэй WireGuard клиентийн тохиргоо хүлээгдэж "
+"байна"
 
 msgid "Confirm VPN connection"
 msgstr "VPN холболтыг баталгаажуулах"
@@ -464,6 +479,36 @@ msgid ""
 msgstr ""
 "Хадгалахын өмнө туннелийг шалгана уу. ConnMan үүнийг хадгалж, шаардлагатай "
 "үед холбогдоно."
+
+msgid "Name"
+msgstr "Нэр"
+
+msgid "Endpoint host"
+msgstr "Төгсгөлийн хост"
+
+msgid "Private key"
+msgstr "Хувийн түлхүүр"
+
+msgid "Server public key"
+msgstr "Серверийн нийтийн түлхүүр"
+
+msgid "Tunnel address"
+msgstr "Туннелийн хаяг"
+
+msgid "Allowed IPs"
+msgstr "Зөвшөөрөгдсөн IP"
+
+msgid "Preshared key (optional)"
+msgstr "Урьдчилан хуваалцсан түлхүүр (заавал биш)"
+
+msgid "Local port (optional)"
+msgstr "Орон нутгийн порт (заавал биш)"
+
+msgid "Endpoint port (optional)"
+msgstr "Төгсгөлийн цэгийн порт (заавал биш)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Холболт хадгалах секунд (заавал биш)"
 
 msgid "Save VPN connection"
 msgstr "VPN холболтыг хадгалах"
@@ -483,6 +528,12 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
+msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
@@ -496,12 +547,31 @@ msgstr "Нэвтрэх өгүүлбэр"
 msgid "Join hidden Wi-Fi"
 msgstr "Нуугдсан Wi-Fi-тэй нэгтгэх"
 
+msgid "Network name (SSID)"
+msgstr "Сүлжээний нэр (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Нээлттэй сүлжээний хувьд нууц үгийг хоосон үлдээнэ үү. Сүлжээний яг нэрийг "
 "заавал оруулах шаардлагатай."
+
+msgid "Connection"
+msgstr "Холболт"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Одоогийн IPv4: {v4}\n"
+"Одоогийн IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Боломжгүй"
 
 msgid "Connect automatically"
 msgstr "Автоматаар холбогдох"
@@ -512,8 +582,33 @@ msgstr "Хаяг, DNS ба прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 хаяг"
+
+msgid "Netmask"
+msgstr "Сүлжээний маск"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 гарц"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 хаяг"
+
+msgid "Prefix length"
+msgstr "Прфиксийн урт"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 гарц"
+
+msgid "DNS servers"
+msgstr "DNS серверүүд"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Хайлтын домэйнүүд"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -525,6 +620,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Прокси"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Прокси серверүүд"
+
+msgid "Proxy exceptions"
+msgstr "Проксигийн онцгойлол"
+
 msgid "Apply connection settings"
 msgstr "Холболтын тохиргоог хэрэгжүүлэх"
 
@@ -533,6 +637,38 @@ msgstr "Нэмэлт замууд…"
 
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} нь түүнд хадгалсан нууц үгтэй хамт мартагдах болно. Дахин "
+"холбогдохын тулд түүнийг дахин оруулах шаардлагатай."
+
+msgid "Automatic (DHCP)"
+msgstr "Автомат (DHCP)"
+
+msgid "Manual"
+msgstr "Гараар"
+
+msgid "Disabled"
+msgstr "Идэвхгүй"
+
+msgid "Automatic"
+msgstr "Автомат"
+
+msgid "Automatic (PAC)"
+msgstr "Автомат (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / гэрчилгээ"
 
 msgid "Additional routes"
 msgstr "Нэмэлт замууд"
@@ -544,11 +680,35 @@ msgstr ""
 "Замуудыг энэ холболтын төлөө хадгалж, холбогдох үед сэргээнэ. Зөвхөн UFlinux "
 "Тохиргоогоор бүтээсэн замуудыг устгана."
 
+msgid "Reading the routes on this connection…"
+msgstr "Энэ холболтын замыг унших…"
+
 msgid "Add route"
 msgstr "Зам нэмэх"
 
 msgid "Save additional routes"
 msgstr "Нэмэлт замуудыг хадгалах"
+
+msgid "Every route needs a destination address."
+msgstr "Бүх замд очих хаяг хэрэгтэй."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Замын метрик нь 100 гэх мэт бүхэл тоо."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Энэ холболтын өмнө хадгалсан замуудыг унших боломжгүй."
+
+msgid "Read the saved routes again"
+msgstr "Хадгалсан замыг дахин унших"
+
+msgid "Destination (CIDR)"
+msgstr "Онох байрлал (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Гарц (заавал биш)"
+
+msgid "Metric"
+msgstr "Метрик"
 
 msgid "Remove route"
 msgstr "Замыг устгах"
@@ -574,6 +734,9 @@ msgstr "Файл сонго…"
 msgid "Import certificate or private key"
 msgstr "Гэрчилгээ эсвэл хувийн түлхүүр импортлох"
 
+msgid "Cannot read certificate"
+msgstr "Гэрчилгээг унших боломжгүй"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Аж ахуйн нэгж Wi-Fi"
 
@@ -584,15 +747,54 @@ msgstr ""
 "Серверийг баталгаажуулах шаардлагатай. CA гэрчилгээ болон серверийн домэйныг "
 "таны сүлжээний администратороос авна уу."
 
+msgid "Network name"
+msgstr "Сүлжээний нэр"
+
 msgid "Authentication"
 msgstr "Баталгаажуулалт"
+
+msgid "Identity"
+msgstr "Таниулбар"
+
+msgid "Anonymous identity (optional)"
+msgstr "Нэргүй таниулбар (заавал биш)"
+
+msgid "Server domain"
+msgstr "Серверийн домэйн"
+
+msgid "CA certificate"
+msgstr "CA гэрчилгээ"
+
+msgid "Client certificate (TLS)"
+msgstr "Клиентийн гэрчилгээ (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Клиентийн түлхүүр (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Түлхүүрийн нууц үг (заавал биш)"
 
 msgid "Save enterprise profile"
 msgstr "Аж ахуйн нэгжийн профайл хадгалах"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Хадгалсны дараа скан хийж, холболтын жагсаалтаар дамжуулан холбогдоно уу. "
 "ConnMan холболтыг удирдана; iwd хамгаалагдсан профайлыг уншина."
+
+msgid "Resume setup with the original user name"
+msgstr "Анхны хэрэглэгчийн нэрээр тохиргоог үргэлжлүүлэх"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Аль хэдийн ашиглагдаж байхгүй хэрэглэгчийн нэрийг сонгох"
+
+#~ msgid "Refresh"
+#~ msgstr "Шинэчлэх"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Гарын товчны зөөврийн компьютерээ туршихын тулд энд бичнэ үү"
+
+#~ msgid "Power Off"
+#~ msgstr "Унтраах"

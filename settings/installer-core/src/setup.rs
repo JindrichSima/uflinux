@@ -4,9 +4,8 @@ use std::fs::File;
 
 pub const NETWORK_TRANSFER: &str =
     install_msg("Saved network settings and credentials will be copied to this computer.");
-pub const NETWORK_TRANSFER_FAILED: &str = install_msg(
-    "Could not transfer saved network settings. Set up your connection in Settings.",
-);
+pub const NETWORK_TRANSFER_FAILED: &str =
+    install_msg("Could not transfer saved network settings. Set up your connection in Settings.");
 pub const OEM: &str = install_msg("OEM installation");
 pub const OEM_NOTE: &str = install_msg(
     "Install UFlinux now. The owner will set up their account, language and apps on first boot.",

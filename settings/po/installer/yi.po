@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "איבערהייבן"
+
+msgid "Shut down"
+msgstr "אויסשאַלטן"
+
+msgid "Installer request too large"
+msgstr "דער אינסטאַלאַטאָר־בקשה איז צו גרויס"
+
+msgid "Another UFlinux installation is already running"
+msgstr "נאָך אַ UFlinux אינסטאַלאַציע לויפט שוין"
+
 msgid "Unsupported drive"
 msgstr "אומגעשטיצטער דרייוו"
 
@@ -30,18 +42,6 @@ msgstr "האָב נישט געקענט באַשטעטיקן די פֿאַראַ�
 msgid "Invalid installer request"
 msgstr "אומגילטיקע אינ"
 
-msgid "The boot partition must be FAT32"
-msgstr "די בוט־פּאַרטיציע מוז זיין FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC פֿאָדערט אַ PReP בוט־פּאַרטיציע"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "קען נישט אינספּעקטירן BIOS פּאַרטיציעס"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "דער דרייוו האָט נישט קיין קאָמפּאַטיבלן BIOS בוט־לייאווט"
-
 msgid "Disk changed since review; review storage again"
 msgstr "דער דיסק איז געביטן געוואָרן זינט דער איבערקוק; איבערקוק די"
 
@@ -53,9 +53,6 @@ msgstr "די ציל־פּאַרטיציע האָט זיך געביטן"
 
 msgid "Unsupported filesystem"
 msgstr "אומגעשטיצטער פֿיילסיסטעם"
-
-msgid "Another UFlinux installation is already running"
-msgstr "נאָך אַ UFlinux אינסטאַלאַציע לויפט שוין"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "דער אינסטאַלאַטאָר־באַקענד פֿאָדערט די UFlinux ליוו־סעסיע"
@@ -96,9 +93,6 @@ msgstr "פֿאַרענדיקן די אינסטאַלאַציע"
 msgid "Installation complete"
 msgstr "אינסטאַלאַציע פֿאַרענדיקט"
 
-msgid "Installer request too large"
-msgstr "דער אינסטאַלאַטאָר־בקשה איז צו גרויס"
-
 msgid "Invalid backend operation"
 msgstr "אומגילטיקע באַקענד־אָפּעראַציע"
 
@@ -130,20 +124,13 @@ msgid "Unsupported architecture or firmware mode"
 msgstr "אומגעשטיצטע אַרכיטעקטור אָדער פֿירמווער־מאָדוס"
 
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
-msgstr ""
-"קלייב אויס אַ דרייוו מיט פּלאַץ פֿאַר אַ 8 GiB רוט און די בוט־פּאַרטיציעס"
+msgstr "קלייב אויס אַ דרייוו מיט פּלאַץ פֿאַר אַ 8 GiB רוט און די בוט־פּאַרטיציעס"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"קלייב אויס באַזונדערע קאָמפּאַטיבלע רוט־ און בוט־פּאַרטיציעס אויף דעם "
-"אויסגעקליבענעם דיסק"
+msgid "Unsupported storage mode"
+msgstr "ניט־אונטערשטיצטע ספּיײַכער־מאָדע"
 
 msgid "Select an available drive"
 msgstr "קלייב אויס אַ פֿאַראַנענעם דרייוו"
-
-msgid "Select a prepared root partition"
-msgstr "קלייב אויס אַ צוגעגרייטער רוט־פּאַרטיציע"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "קלייַב אויס אַ גילטיקן ראַיאָן און קלאַוויאַטור־אויסלייג"
@@ -163,14 +150,14 @@ msgstr "דיסק"
 msgid "Installation method"
 msgstr "אינסטאַלאַציע־מעטאָד"
 
-msgid "Root filesystem"
-msgstr "רוט־פֿיילסיסטעם"
+msgid "Erase disk and install UFlinux"
+msgstr "אויסמעקן דיסק און אינסטאַלירן UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "סיסטעם און הײם טײַלן פֿרייַן פּלאַץ אויף אַפּאַרטע XFS־דינע וואָלומען."
 
 msgid "Boot layout"
 msgstr "בוט־אויסלייג"
-
-msgid "Root and boot"
-msgstr "רוט"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI־סיסטעם־פּאַרטיציע (1 GiB)"
@@ -206,11 +193,18 @@ msgid "None"
 msgstr "נישטאָ"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux וועט אַראָפּלאָדן דעם NVIDIA־טרייַווער. נײַאַנפֿאַנגט נאָך דער אינסטאַלירונג צו "
+"ניצן אים. דער סטאָק־קערן בלייבט פֿאַראַן אין דעם אַנפֿאַנג־מעניו."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux וועט אַראָפּלאָדן דעם NVIDIA דרייווער און בוטן זײַן קערנעל "
-"דורכשניטלעך. דער שטאַנדאַרט־קערנעל בלײַבט פֿאַראַן אין דעם בוט־מעניו."
+"UFlinux וועט אַראָפּלאָדן דעם NVIDIA דרייווער און בוטן זײַן קערנעל דורכשניטלעך. "
+"דער שטאַנדאַרט־קערנעל בלײַבט פֿאַראַן אין דעם בוט־מעניו."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "אָפֿליין. אינסטאַליר דעם NVIDIA דרייווער שפּעטער אין סעטטינגס."
@@ -218,11 +212,54 @@ msgstr "אָפֿליין. אינסטאַליר דעם NVIDIA דרייווער ש
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA גראַפֿיקס דעטעקטירט"
 
+msgid "Invalid user name"
+msgstr "אומגילטיקער באַניצער־נאָמען"
+
+msgid "Invalid hostname"
+msgstr "אומלעקסיקער מאַשין־נאָמען"
+
+msgid "Invalid display name"
+msgstr "אומגילטיקער אַנצייג־נאָמען"
+
+msgid "Invalid password"
+msgstr "אומגילטיקער פּאַראָל"
+
 msgid "Could not inspect disks."
 msgstr "האָט נישט געקענט אינספּעקטירן די דיסקן."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "די אינסטאַלאַציע איז דורכגעפֿאַלן. דאָס ציל מעג זײַן או"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"שפּײַכלערטע נעצוועק סעטטינגס און קרעדענציאַלז וועלן ווערן קאָפּירט צו דעם "
+"קאָמפּיוטער."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"קען נישט איבערשטעלן שפּײַכלערטע נעצוועק סעטטינגס. שטעלן אײַן אײַער קאָנעקציע אין "
+"סעטטינגז."
+
+msgid "OEM installation"
+msgstr "OEM אינסטאַלאַציע"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"אינסטאַליר UFlinux איצט. דער באַזיצער וועט אויפשטעלן זיין חשבון, שפּראַך און אַפּס "
+"ביים ערשטן אויפֿהייבן."
+
+msgid "Shut Down"
+msgstr "אויסשאַלטן"
+
+msgid "Network unavailable"
+msgstr "נעצווערק איז נישט פֿאַראַן"
+
+msgid "Connection failed. Try again."
+msgstr "די פֿאַרבינדונג איז דורכגעפֿאַלן. פּרוּוו נאָך אַ מאָל."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -235,8 +272,8 @@ msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
 msgstr ""
-"קיין אינטערנעט־פֿאַרבינדונג. פֿאַרבינד זיך צו אַראָפּלאָדן אָפּציאָנעלע "
-"ווייכוואַרג אָדער פֿאָרזעץ אָפֿליין."
+"קיין אינטערנעט־פֿאַרבינדונג. פֿאַרבינד זיך צו אַראָפּלאָדן אָפּציאָנעלע ווייכוואַרג אָדער "
+"פֿאָרזעץ אָפֿליין."
 
 msgid "Check again"
 msgstr "קאָנטראָליר נאָך אַ מאָל"
@@ -316,6 +353,9 @@ msgstr "אינסטאַלירן סאָפֿטווער־סוויטן"
 msgid "Configuring the system"
 msgstr "קאָנפֿיגורירן דאָס סיסטעם"
 
+msgid "Display language"
+msgstr "אַנצייג־שפּראַך"
+
 msgid "Open Live Shell"
 msgstr "עפֿען Live Shell"
 
@@ -327,12 +367,6 @@ msgstr "נאָכפֿאָלגן אַנצייג־שפּראַך"
 
 msgid "Find a city or time zone"
 msgstr "געפֿינען אַ שטאָט אָדער צײַטזאָנע"
-
-msgid "Root partition"
-msgstr "רוט־פּאַרטיציע"
-
-msgid "Boot partition"
-msgstr "בוט־פּאַרטיציע"
 
 msgid "Looking for disks…"
 msgstr "זוכט דיסקעס…"
@@ -374,9 +408,7 @@ msgid "Next"
 msgstr "ווייטער"
 
 msgid "Keep your computer powered on until installation finishes."
-msgstr ""
-"לאָז דיין קאָמפּיוטער אָנגעשאַלט זיין ביז די אינסטאַלאַציע ווערט "
-"פֿאַרענדיקט."
+msgstr "לאָז דיין קאָמפּיוטער אָנגעשאַלט זיין ביז די אינסטאַלאַציע ווערט פֿאַרענדיקט."
 
 msgid "Restart failed."
 msgstr "דאָס איבערהייבן איז דורכגעפֿאַלן."
@@ -390,17 +422,11 @@ msgstr "› איבערקוקן דיסק־ענדערונגען · ←→ סקרא
 msgid "  Review disk changes"
 msgstr "  איבערקוקן דיסק־ענדערונגען"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "בוט־טעקעס און בוטלאָאַדער־סעקטאָרן קענען ווערן פֿאַרבייט."
-
 msgid "All data on the selected disk will be erased."
 msgstr "אַלע דאַטן אויף דעם אויסגעקליבענעם דיסק וועלן ווערן אויסגעמעקט."
 
 msgid "No matching time zones"
 msgstr "קיין פּאַסנדיקע צײַטזאָנען"
-
-msgid "Display language"
-msgstr "אַנצייג־שפּראַך"
 
 msgid "Use the live system from the command line."
 msgstr "ניצ דאָס ליוו־סיסטעם פֿון דער קאָמאַנד־ליניע."
@@ -427,8 +453,7 @@ msgid "↑↓ Move · ←→ Change · Enter/Space Activate"
 msgstr "↑↓ באַוועגן · ←→ ענדערן · Enter/Space אַקטיווירן"
 
 msgid "English installer · selected language will be installed"
-msgstr ""
-"ענגלישער אינסטאַלאַטאָר · די אויסגעקליבענע שפּראַך וועט ווערן אינסטאַלירט"
+msgstr "ענגלישער אינסטאַלאַטאָר · די אויסגעקליבענע שפּראַך וועט ווערן אינסטאַלירט"
 
 msgid "Search"
 msgstr "זוכן"
@@ -448,11 +473,17 @@ msgstr "איבערזעצונג פֿאַראַן"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ באַוועגן · Enter אויסקלייבן · Esc אָפּמאַכן"
 
-msgid "Erase disk and install UFlinux"
-msgstr "אויסמעקן דיסק און אינסטאַלירן UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "קייבאָרד־לייאווט איז נישט פֿאַראַן"
 
-msgid "Use prepared partitions"
-msgstr "נוצן די צוגעגרייטע פּאַרטיציעס"
+msgid "Connect to a network"
+msgstr "פֿאַרבינדן זיך מיט אַ נעצווערק"
+
+msgid "Network"
+msgstr "נעצווערק"
+
+msgid "Continue offline"
+msgstr "פֿאָרזעצן אָפֿליין"
 
 msgid "Try UFlinux"
 msgstr "פּרוּוון UFlinux"
@@ -465,6 +496,12 @@ msgstr "אינסטאַלאַציע־דעטאַלן"
 
 msgid "Steps"
 msgstr "טריט"
+
+msgid "Return to installer"
+msgstr "צו"
+
+msgid "Power"
+msgstr "שטראָם"
 
 msgid "Regional preview"
 msgstr "רעגיאָנאַלער פֿאָרויסבליק"
@@ -497,94 +534,20 @@ msgstr "זוכן לויט נאָמען אָדער קאָד"
 msgid "Clear search"
 msgstr "אויסמעקן זוך"
 
-msgid "Keyboard layout unavailable"
-msgstr "קייבאָרד־לייאווט איז נישט פֿאַראַן"
-
 msgid "Partially translated · English fallback"
 msgstr "טיילווייז איבערגעזעצט · ענגליש ווי רעזערוו"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux וועט נוצן ענגליש וואו איבערזעצונגען זענען נישט פֿאַראַן"
 
-msgid "Install UFlinux on this computer"
-msgstr "אינסטאַלירן UFlinux אויף דעם קאָמפּיוטער"
-
-msgid "Invalid user name"
-msgstr "אומגילטיקער באַניצער־נאָמען"
-
-msgid "Invalid hostname"
-msgstr "אומלעקסיקער מאַשין־נאָמען"
-
-msgid "Invalid display name"
-msgstr "אומגילטיקער אַנצייג־נאָמען"
-
-msgid "Invalid password"
-msgstr "אומגילטיקער פּאַראָל"
-
-msgid "OEM installation"
-msgstr "OEM אינסטאַלאַציע"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"אינסטאַליר UFlinux איצט. דער באַזיצער וועט אויפשטעלן זיין חשבון, שפּראַך און"
-" אַפּס ביים ערשטן אויפֿהייבן."
-
-msgid "Shut Down"
-msgstr "אויסשאַלטן"
-
-msgid "Network unavailable"
-msgstr "נעצווערק איז נישט פֿאַראַן"
-
-msgid "Connection failed. Try again."
-msgstr "די פֿאַרבינדונג איז דורכגעפֿאַלן. פּרוּוו נאָך אַ מאָל."
-
-msgid "Connect to a network"
-msgstr "פֿאַרבינדן זיך מיט אַ נעצווערק"
-
-msgid "Network"
-msgstr "נעצווערק"
-
-msgid "Continue offline"
-msgstr "פֿאָרזעצן אָפֿליין"
-
-msgid "Type here to test your keyboard"
-msgstr "טיפּ דאָ צו פּרובירן דיין קלאַוו"
-
-msgid "Return to installer"
-msgstr "צו"
-
-msgid "Power"
-msgstr "שטראָם"
-
-msgid "Restart"
-msgstr "איבערהייבן"
-
-msgid "Connect"
-msgstr "פֿאַרבינדן"
-
-msgid "Ethernet"
-msgstr "עטהערנעט"
-
-msgid "Connected"
-msgstr "פֿאַרבונדן"
-
-msgid "Disconnected"
-msgstr "אָפּגעשטעלט"
+msgid "Connections"
+msgstr "פֿאַרבינדונגען"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "סקאַנען נאָך נעצווערקן"
-
-msgid "Power Off"
-msgstr "אויסשאַלטן"
-
-msgid "Shut down"
-msgstr "אויסשאַלטן"
-
-msgid "Connections"
-msgstr "פֿאַרבינדונגען"
+msgid "Ethernet"
+msgstr "עטהערנעט"
 
 msgid "VPN"
 msgstr "VPN"
@@ -595,8 +558,8 @@ msgstr "נעצווערקינג אויסגעשאַלט"
 msgid "No network adapters found"
 msgstr "קיין נעצווערק־אַדאַפּטערס נישט געפֿונען"
 
-msgid "Refresh"
-msgstr "רעפֿרעש"
+msgid "Scan"
+msgstr "סקאַן"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "ניצ דעם האַרדווער־שוואַלטער צו אַקטיווירן Wi-Fi."
@@ -616,11 +579,11 @@ msgstr "אַנטערפּרייז Wi-Fi…"
 msgid "Available networks"
 msgstr "פֿאַראַנענע נעצווערקן"
 
-msgid "Scan"
-msgstr "סקאַן"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan קאָנפֿיגורירט דראָטיקע פֿאַרבינדונגען אויטאָמאַטיש."
+
+msgid "Connect"
+msgstr "פֿאַרבינדן"
 
 msgid "Disconnect"
 msgstr "אָפּשטעלן פֿאַרבינדונג"
@@ -634,11 +597,14 @@ msgstr "אימפּאָרטירן WireGuard קאָנפֿיגוראַציע…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"נאָך נישט קיין VPN פֿאַרבינדונגען. אימפּאָרטירן אַ WireGuard קליענט "
-"קאָנפֿיגוראַציע צו לייגן איינע."
+"נאָך נישט קיין VPN פֿאַרבינדונגען. אימפּאָרטירן אַ WireGuard קליענט קאָנפֿיגוראַציע "
+"צו לייגן איינע."
 
 msgid "VPN connection"
 msgstr "VPN פֿאַרבינדונג"
+
+msgid "Connected"
+msgstr "פֿאַרבונדן"
 
 msgid "Connecting…"
 msgstr "פֿאַרבינדן…"
@@ -646,8 +612,25 @@ msgstr "פֿאַרבינדן…"
 msgid "Connection failed"
 msgstr "פֿאַרבינדונג איז דורכגעפֿאַלן"
 
+msgid "Disconnected"
+msgstr "אָפּגעשטעלט"
+
 msgid "Remove"
 msgstr "אַוועקנעמען"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} וועט אַרויסגענומען ווערן פֿון דער רשימה. די טעקע וואָס איר האָט "
+"אימפּאָרטירט בלייט אײנגעטראָטן, אַזוי קענט איר זי צוריקגעבן."
+
+msgid "Remove this VPN connection?"
+msgstr "אַראָפּנעמען דעם VPN־פֿאַבינדונג?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "אין דער קאָנפֿיגוראַציע פֿעלט אַ [Interface] ווערט"
 
 msgid "Open"
 msgstr "אָפּענען"
@@ -655,14 +638,61 @@ msgstr "אָפּענען"
 msgid "Import WireGuard configuration"
 msgstr "אימפּאָרטירן WireGuard קאָנפֿיגוראַציע"
 
+msgid "Cannot read the configuration"
+msgstr "מע קען נישט לייענען די קאָנפֿיגוראַציע"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "די קאָנפֿיגוראַציע מוז זײַן UTF-8 טעקסט"
+
+msgid "The configuration file is too large"
+msgstr "די קאָנפֿיגוראַציע־טעקע איז צו גרויס"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; מען האָט דערוואַרט אַ WireGuard קליענט־קאָנפֿיגוראַציע מיט [Interface] "
+"און [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "באַשטע"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"איבערקוק דעם טונעל איידער מען שפּאַרט. ConnMan שפּאַרט עס און פֿאַרבינדט זיך "
-"לויט פֿאָדערונג."
+"איבערקוק דעם טונעל איידער מען שפּאַרט. ConnMan שפּאַרט עס און פֿאַרבינדט זיך לויט "
+"פֿאָדערונג."
+
+msgid "Name"
+msgstr "נאָמען"
+
+msgid "Endpoint host"
+msgstr "סערווער פֿון דעם ענדיקפּונקט"
+
+msgid "Private key"
+msgstr "פריוואַטער שליסל"
+
+msgid "Server public key"
+msgstr "דער עפנטלעכער שליסל פֿונעם סערווער"
+
+msgid "Tunnel address"
+msgstr "טונעל אַדרעס"
+
+msgid "Allowed IPs"
+msgstr "ערלויבטע IP־ען"
+
+msgid "Preshared key (optional)"
+msgstr "פֿאָרויס געטיילטער שליסל (אָפּציאָנעל)"
+
+msgid "Local port (optional)"
+msgstr "לאָקאַלער פּאָרט (אָפּציאָנעל)"
+
+msgid "Endpoint port (optional)"
+msgstr "ענדיק־פּונקט פּאָרט (אָפּציאָנעל)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "האַלט־סעקונדעס (אָפּציאָנעל)"
 
 msgid "Save VPN connection"
 msgstr "שפּאַרן VPN־פֿאַרבינדונג"
@@ -682,6 +712,12 @@ msgstr "קיין Wi-Fi נעצווערק נישט געפֿונען"
 msgid "No wired connections"
 msgstr "קיין דראָטיקע פֿאַרבינדונגען נישט"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} נעצווערק מער איז נישטאָ אין דער רשימה"
+msgstr[1] "{count} נעצווערן מער זענען נישטאָ אין דער רשימה"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi אויטענטיפֿיקאַציע"
 
@@ -695,10 +731,29 @@ msgstr "פּאַסװואָרד־פֿראַזע"
 msgid "Join hidden Wi-Fi"
 msgstr "שטימען זיך איין צו באַהאַלטענעם Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "נאָמען פֿון נעצוואַרק (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "לאָז דעם פּאַראָל ליידיק פֿאַר אַ"
+
+msgid "Connection"
+msgstr "פֿאַרבינדונג"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"אַקטועלע IPv4: {v4}\n"
+"אַקטועלע IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "נישט פֿאַראַן"
 
 msgid "Connect automatically"
 msgstr "זיך אויטאָמאַטיש פֿאַרבינדן"
@@ -709,18 +764,51 @@ msgstr "אַדרעסן, DNS און פּראָקסי"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4־אַדרעסע"
+
+msgid "Netmask"
+msgstr "נעצ־מאַסקע"
+
+msgid "IPv4 gateway"
+msgstr "IPv4־טאָר"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6־אַדרעסע"
+
+msgid "Prefix length"
+msgstr "לענג פֿון פּרעפֿיקס"
+
+msgid "IPv6 gateway"
+msgstr "IPv6־טאָר"
+
+msgid "DNS servers"
+msgstr "DNS־סערווערן"
+
+msgid "Search domains"
+msgstr "זוך־דאָמענען"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
 msgstr ""
-"לאָז DNS און זוך־דאָמענען ליידיק, כּדי צו נוצן די אויטאָמאַטישע "
-"קאָנפיגוראַציע פֿון דער נעצווערק."
+"לאָז DNS און זוך־דאָמענען ליידיק, כּדי צו נוצן די אויטאָמאַטישע קאָנפיגוראַציע פֿון "
+"דער נעצווערק."
 
 msgid "Proxy"
 msgstr "פּראָקסי"
+
+msgid "PAC URL"
+msgstr "PAC־URL"
+
+msgid "Proxy servers"
+msgstr "פּראָקסי־סערווערן"
+
+msgid "Proxy exceptions"
+msgstr "פּראָקסי־אויסנאַמען"
 
 msgid "Apply connection settings"
 msgstr "אָנווענדן פֿאַרבינדונג־סעטינגס"
@@ -730,6 +818,39 @@ msgstr "צוגעלייגטע רוטעס…"
 
 msgid "Forget this connection"
 msgstr "פֿאַרגעסן די דאָזיקע פֿאַרבינדונג"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} וועט פֿאַרגעסן ווערן, צוזאַמען מיט דער פּאַסוואָרט וואָס מען האָט "
+"געראטעוועט פֿאַר אים. איר וועט דאַרפֿן זי ווידער איינגעבן צו זיך ווידער צו "
+"פֿאַרבינדן."
+
+msgid "Automatic (DHCP)"
+msgstr "אויטאָמאַטיש (DHCP)"
+
+msgid "Manual"
+msgstr "מאַנועל"
+
+msgid "Disabled"
+msgstr "אָפּגעשטעלט"
+
+msgid "Automatic"
+msgstr "אויטאָמאַטיש"
+
+msgid "Automatic (PAC)"
+msgstr "אויטאָמאַטיש (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / צעטיפֿיקאַט"
 
 msgid "Additional routes"
 msgstr "צוגעלייגטע רוטעס"
@@ -741,11 +862,35 @@ msgstr ""
 "רוטעס ווערן געהיט פֿאַר דער דאָזיקער פֿאַרבינדונג און צוריקגעשטעלט ווען זי "
 "פֿאַרבינדט זיך. נאָר רוטעס וואָס זענען באַשאַפֿן געוואָרן דורך UFlinux"
 
+msgid "Reading the routes on this connection…"
+msgstr "לייענען די רוטעס אויף דער פֿאַרבינדונג…"
+
 msgid "Add route"
 msgstr "לייגן צו אַ רוטע"
 
 msgid "Save additional routes"
 msgstr "שפּאַרן נאָך רוטעס"
+
+msgid "Every route needs a destination address."
+msgstr "יעדער ראָוט ברויכט אַ ציל־אַדרעס."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "אַ ראָוט־מעטריק איז אַ גאַנצע נומער, ווי 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "די רוטעס שוין געראטעוועט פֿאַר דער פֿאַרבינדונג קאָן מען נישט לייענען."
+
+msgid "Read the saved routes again"
+msgstr "לייענט די געראטעוועטע רוטעס נאָך אַ מאָל"
+
+msgid "Destination (CIDR)"
+msgstr "ציל (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "טאָר (אָפּציאָנעל)"
+
+msgid "Metric"
+msgstr "מעטריק"
 
 msgid "Remove route"
 msgstr "אַוועקנעמען רוטע"
@@ -771,6 +916,9 @@ msgstr "קלייב אויס טעקע…"
 msgid "Import certificate or private key"
 msgstr "אימפארטיר צערטיפיקאט אדער פריוואטן שליסל"
 
+msgid "Cannot read certificate"
+msgstr "קען נישט לייענען דעם צערטפֿיקאַט"
+
 msgid "Enterprise Wi-Fi"
 msgstr "אנטערפרייז Wi-Fi"
 
@@ -778,44 +926,557 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"סערווער־וועריפיקאציע איז נייטיק. באקום דאס CA־צערטיפיקאט און דעם "
-"סערווער־דאמען פון דיין נעצווערק־אדמיניסטראטאר."
+"סערווער־וועריפיקאציע איז נייטיק. באקום דאס CA־צערטיפיקאט און דעם סערווער־"
+"דאמען פון דיין נעצווערק־אדמיניסטראטאר."
+
+msgid "Network name"
+msgstr "נעצוואַרק־נאָמען"
 
 msgid "Authentication"
 msgstr "אויטענטיפיקאציע"
+
+msgid "Identity"
+msgstr "אידענטיטעט"
+
+msgid "Anonymous identity (optional)"
+msgstr "אַנאָנים אידענטיטעט (אָפּציאָנעל)"
+
+msgid "Server domain"
+msgstr "סערווער־דאָמען"
+
+msgid "CA certificate"
+msgstr "CA צערטפֿיקאַט"
+
+msgid "Client certificate (TLS)"
+msgstr "קליענט־צערטפֿיקאַט (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "קליענט־שליסל (TLS)"
+
+msgid "Key password (optional)"
+msgstr "שליסל־פּאַסוואָרט (אָפּציאָנעל)"
 
 msgid "Save enterprise profile"
 msgstr "שפאר אנטערפרייז־פראפיל"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "נאך דעם שפארן, סקאניר און פארבינד זיך מיט דער פארבינדונג־ליסטע. ConnMan וועט "
 "פירן די פארבינדונג; iwd לייענט דעם באשיצטן פראפיל."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"שפּײַכלערטע נעצוועק סעטטינגס און קרעדענציאַלז וועלן ווערן קאָפּירט צו דעם "
-"קאָמפּיוטער."
+msgid "Cannot encode system operation"
+msgstr "קען נישט לייענען די קאָנפֿיגוראַציע"
+
+msgid "Invalid system response"
+msgstr "אומגילטיקע צייט־זאָנע"
+
+msgid "Settings service is already running"
+msgstr "דער סעטעינגס־דינסט לויפֿט שוין"
+
+msgid "The connection is no longer available"
+msgstr "די פֿאַרבינדונג איז נישט מער פֿאַראַנען"
+
+msgid "Invalid ConnMan properties"
+msgstr "אומגילטיקע פֿאַרבינדונג"
+
+msgid "Invalid ConnMan technology list"
+msgstr "אומגילטיקע VPN־פֿאַרבינדונגען־רשימה"
+
+msgid "Invalid ConnMan connection list"
+msgstr "אומגילטיקע VPN־פֿאַרבינדונגען־רשימה"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "שאַלט אָן Wi-Fi איידער איר זוכט"
+
+msgid "Connection disappeared"
+msgstr "פֿאַרבינדונג איז דורכגעפֿאַלן"
+
+msgid "Not a networking operation"
+msgstr "נישט קיין נעצװערק־אָפּעראַציע"
+
+msgid "Invalid authentication response"
+msgstr "אומגילטיקע אמתן־ענטפֿער"
+
+msgid "Authentication request expired"
+msgstr "אויטענטיפֿיקאַציע פֿאָדערלעך"
+
+msgid "Invalid desktop preferences"
+msgstr "אומגילטיקע שריב־אָפּשטעלונגען"
+
+msgid "Missing parent directory"
+msgstr "פֿעלט דער איבערשטער טעקע־קאַטלאָג"
+
+msgid "Unsupported wallpaper image"
+msgstr "נישט געשטיצטע הינטערבילד"
+
+msgid "No connected display has a usable mode"
+msgstr "קיי פֿאַרבינדענער סקרין האָט קיין ניצבאַרן מאָדוס נישט"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "פֿענצטער־צעטן מוזן זײַן צווישן 0 און 128 פּיקסעלן"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "קלײַבט power-saver, balanced אָדער performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "קלײַבט mitigations off אָדער auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "קלײַבט װײַזן אָדער באַהאַלטן דעם boot־מעניו"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "קלײַבט boot_menu menu אָדער hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf איז נישט פֿאַראַן"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"קען נישט איבערשטעלן שפּײַכלערטע נעצוועק סעטטינגס. שטעלן אײַן אײַער קאָנעקציע "
-"אין סעטטינגז."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "אָפּגעהאַלטענער נעצווערק נישט געפֿונען. באַשטעטיקט זײַן נאָמען, סיגנאַל און ראַדיאָ־צושטאַנד, און זוכט נאָך אַ מאָל."
 
-msgid "Unsupported storage mode"
-msgstr "ניט־אונטערשטיצטע ספּיײַכער־מאָדע"
+msgid "VPN is unavailable"
+msgstr "אָדיאָ איז נישט פֿאַראַן"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "סיסטעם און הײם טײַלן פֿרייַן פּלאַץ אויף אַפּאַרטע XFS־דינע וואָלומען."
+msgid "Incomplete split"
+msgstr "אומפֿאַרטיקע צעטיילונג"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "יעדער פֿליכט דאַרף בינדעסטנס 10% פֿון דער ברייט און הייך"
+
+msgid "Invalid split ratio"
+msgstr "אומגילטיקער צעטיילונג־פֿאַרהעלטעניש"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "אַ לייַאװט קען האָבן ביז 12 פֿליכטער"
+
+msgid "Unexpected extra tiles"
+msgstr "אומערװאַרטע צוגעגעבענע פֿליכטער"
+
+msgid "Invalid activation sensitivity"
+msgstr "אומגילטיקע אָקטיווירונג־עמפֿינדלעכקייט"
+
+msgid "Up to 24 layouts are supported"
+msgstr "מען שטיצט ביז 24 לייַאװטן"
+
+msgid "Keep at least one layout visible"
+msgstr "האַלטט בינדעסטנס איין לייַאװט זעװאַרטיק"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "ניצט אַ לייַאװט־נאָמען פֿון 1–48 צײכנס"
+
+msgid "Choose a different layout name"
+msgstr "קלײַבט אַן אַנדערן לייַאװט־נאָמען"
+
+msgid "Duplicate a preset to edit it"
+msgstr "טאָפּלט אַ פֿאָרויסגעשטעלטן פּראָפֿיל צו רעדאַקטירן אים"
+
+msgid "Split the layout into at least two tiles"
+msgstr "צעטיילט דעם לייַאװט אין בינדעסטנס צװײ פֿליכטער"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "קלײַבט אַ פּראָצענט פֿון 0 ביז 100"
+
+msgid "Invalid connection"
+msgstr "אומגילטיקע פֿאַרבינדונג"
+
+msgid "Invalid Bluetooth device"
+msgstr "אומגילטיק Bluetooth געריט"
+
+msgid "Invalid VPN connection"
+msgstr "אומגילטיקע VPN־פֿאַרבינדונג"
+
+msgid "Unsupported address property"
+msgstr "נישט געשטיצטע אַדרעס־אייגנשאַפֿט"
+
+msgid "Unsupported address method"
+msgstr "נישט געשטיצטע אַדרעס־מעטאָד"
+
+msgid "Address family does not match"
+msgstr "די אַדרעס־פֿאַמיליע שטימט נישט איבער"
+
+msgid "A manual address is required"
+msgstr "מען דאַרף אַ מענוועלן אַדרעס"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "קלײַבט אַ IPv6־פּרעפֿיקס צווישן 0 און 128"
+
+msgid "A netmask is required"
+msgstr "אַן אַדרעסע איז נייטיק"
+
+msgid "Invalid netmask"
+msgstr "אומגילטיקע איבערפֿירונג"
+
+msgid "Netmask must be contiguous"
+msgstr "די נעטמאַסק מוז זײַן דורכגענדזיק"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS־סערווערס מוזן זײַן IP־אַדרעסן"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "אומגילטיקער זוכן־דאָמען; ניצט ASCII/punycode נעמען"
+
+msgid "Invalid proxy method"
+msgstr "אומגילטיקער פּראָקסי־מעטאָד"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "די פּראָקסי־קאָנפֿיגוראַציע מוז ניצן אַ HTTP אָדער HTTPS URL"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "אומגילטיקער פּראָקסי־סערווער; איינגעבאַטע קעניגן װערן נישט געשטיצט"
+
+msgid "Use a destination in CIDR notation"
+msgstr "ניצט אַ ציל אין CIDR־נאָטאַציע"
+
+msgid "Invalid route destination"
+msgstr "אומגילטיקער ראָוט־פּרעפֿיקס"
+
+msgid "Invalid route prefix"
+msgstr "אומגילטיקער ראָוט־פּרעפֿיקס"
+
+msgid "Invalid route gateway"
+msgstr "אומגילטיקער ראָוט־פּרעפֿיקס"
+
+msgid "Route and gateway address families differ"
+msgstr "די ראָוט און גײַטװועי אַדרעס־פֿאַמיליעס זײַן אַנדערש"
+
+msgid "Display list changed; refresh and try again"
+msgstr "די שירמע־רשימה האָט זיך געענדערט; פֿרישט אויף און פּרובֿט נאָך אַ מאָל"
+
+msgid "At least one display must remain enabled"
+msgstr "בינדעסטנס איין שירמע מוז בלייבן אָנגעשאַלטן"
+
+msgid "Duplicate display"
+msgstr "דופּל־שירמע"
+
+msgid "Unknown display"
+msgstr "אומבאַקאַנטער אָדיאָ־פּאָרט"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "אומגילטיקער שירמע־סקאַלע, אָריענטירונג אָדער אָרט"
+
+msgid "Choose an advertised display mode"
+msgstr "קלײַבט אַ באַקענטן שירמע־מאָדוס"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR קאָנטראָל איז נישט פֿאַראַנען אויף דעם קאָמפּאָזיטאָר"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID מוז אַנטהאַלטן 1–32 בײַטן"
+
+msgid "Unsupported enterprise method"
+msgstr "נישט געשטיצטע פֿירמע־מעטאָד"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "מען דאַרף אַ CA־צערטטיפֿיקאַט און אַן אמתן־סערווערס דאָמען"
+
+msgid "Invalid enterprise credential field"
+msgstr "אומגילטיקער פֿירמע קעניג־פֿעלד"
+
+msgid "An identity is required"
+msgstr "מען דאַרף אַן אידענטיפֿיקאַציע"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP־TLS דאַרף אַ קליענט־צערטטיפֿיקאַט און אַ פּריוואַטן שליסל"
+
+msgid "A password is required"
+msgstr "מען דאַרף אַ פּאַסװאָרט"
+
+msgid "Certificate/key is too large"
+msgstr "צערטטיפֿיקאַט/שליסל איז צו גרויס"
+
+msgid "The VPN connection is no longer available"
+msgstr "די VPN־פֿאַרבינדונג איז נישט מער פֿאַראַנען"
+
+msgid "Invalid VPN connection list"
+msgstr "אומגילטיקע VPN־פֿאַרבינדונגען־רשימה"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "געט אַן VPN־פֿאַרבינדונג אַ נאָמען פֿון ביז 64 צײכנס"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "דער VPN־ענטיפּונקט איז נישט אַ גילטיקער האָסט־נאָמען אָדער אַדרעס"
+
+msgid "Not a VPN action"
+msgstr "נישט קיין VPN־אַקציע"
+
+msgid "Boot configuration is busy"
+msgstr "די boot־קאָנפֿיגוראַציע איז באַשעפֿטיקט"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "קיין boot־איינטריגער נישט געפֿונען אויף דער boot־פּאַרטיציע"
+
+msgid "This boot loader has no menu to show"
+msgstr "דער boot־לאָדער האָט נישט קײן מעניו צו װײַזן"
+
+msgid "Monitor worker is unavailable"
+msgstr "דער שירמע־אַרבעטער איז געפֿאַלט"
+
+msgid "Missing monitor worker output"
+msgstr "דער שירמע־אַרבעטער איז געפֿאַלט"
+
+msgid "Monitor worker output failed"
+msgstr "דער שירמע־אַרבעטער איז געפֿאַלט"
+
+msgid "Monitor worker failed"
+msgstr "דער שירמע־אַרבעטער איז געפֿאַלט"
+
+msgid "Invalid monitor worker response"
+msgstr "אומגילטיקע אמתן־ענטפֿער"
+
+msgid "Monitor hardware access requires root"
+msgstr "צוטריט צום שירמע־האַרדװער דאַרף root"
+
+msgid "Invalid monitor request"
+msgstr "אומגילטיקער מאָדוס"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "דער מאָניטאָר האָט געגעבן אַן אומגילטיקן העלקייט־ספּאַן"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "דער מאָניטאָר שטעלט נישט אַ באַװײַזבאַרן קאָנטראָל פֿאַר דער פֿונקציע"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "דער װערט איז אויסער דעם געשטיצטן שירמע־קאָנטראָל־ספּאַן"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "דער מאָניטאָר איז אָפּגעטאָן אָדער זײַן אידענטיפֿיקאַציע האָט זיך געענדערט"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "דער מאָניטאָר האָט נישט אנגעווענט די געבעטענע העלקייט"
+
+msgid "This profile does not match the selected display"
+msgstr "דער פּראָפֿיל שטימט נישט איבער מיטן געקליבענעם שירמע"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "דער פּראָפֿיל אַנטהאַלט אַ דופּלטע שירמע־פֿונקציע"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "דער פּראָפֿיל אַנטהאַלט אַ פֿונקציע װאָס מען קען נישט צוריקשטעלן"
+
+msgid "A driver operation is already running"
+msgstr "דער סעטעינגס־דינסט לויפֿט שוין"
+
+msgid "PC setup is not pending"
+msgstr "די PC אויסשטעלונג איז נישט װאַרטנדיק"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "צוגרייטן דעם NVIDIA initramfs אויף x86_64 דאַרף root"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "דער NVIDIA קערנל פֿעלט"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "אומגילטיקער דינסט אָדער פּאַד פֿון דעם אָביעקט"
+
+msgid "Invalid initramfs path"
+msgstr "אומגילטיקער דינסט אָדער פּאַד פֿון דעם אָביעקט"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "פֿעלט דער NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "איבערפֿירן NVIDIA boot־איינטריגער דאַרף root"
+
+msgid "No GRUB configuration was found"
+msgstr "די boot־קאָנפֿיגוראַציע איז באַשעפֿטיקט"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "אינגרייכט דעם NVIDIA טרײַבער איידער איר ענדערט דעם GPU אָפּשלאָס"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "די באָט־איינטרעגן זען נישט אויס ווי אַ UFlinux־קאָנפֿיגוראַציע"
+
+msgid "The boot menu generator produced no entries"
+msgstr "דער boot־מעניו גענעראַטאָר האָט נישט געשאַפֿן קײן איינטריגער"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "מען קען נישט פֿינען דעם NVIDIA Standard boot־איינטריג"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "די NVIDIA boot־איינטריגער אַנטהאַלטן אַן אומגילטיקן GPU אָפּשלאָס־צייל"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "קיינע באַװיליגונג־רעגל איז נישט באַשטימט פֿאַר דער אָפּעראַציע"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "די אַדמיניסטראַטאָר־באַװיליגונג איז פֿאַרוואָרפֿן אָדער אַנולירט געװאָרן"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "דער סיסטעם־דינסט מוז אָנגעהויבן װערן דורך D־Bus אַלס root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "שאלט אויס דעם אויטאָמאַטישן צײַט איידער איר שטעלט די זייגער"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "די דאַטע מוז צווישן 1970 און 9999 זײַן"
+
+msgid "The kernel rejected the clock change"
+msgstr "דער קערנל האָט פֿאַרוואָרפֿן די צײַט־ענדערונג"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux וועט אַראָפּלאָדן דעם NVIDIA־טרייַווער. נײַאַנפֿאַנגט נאָך דער "
-"אינסטאַלירונג צו ניצן אים. דער סטאָק־קערן בלייבט פֿאַראַן אין דעם "
-"אַנפֿאַנג־מעניו."
+"ניצט אַ 1–32 בײַטיקן SSID און אַ 8–63 צײכיקן דורכװאָרט, אָדער קײן דורכװאָרט פֿאַר "
+"אָפֿענעם נעצװערק"
+
+msgid "Unknown operation"
+msgstr "אומבאַקאַנטע אָפּעראַציע"
+
+msgid "Choose an installed IANA timezone"
+msgstr "קלײַבט אַן אינגעריכטן IANA צײַטזאָנע"
+
+msgid "Timezone data is unavailable"
+msgstr "אָדיאָ איז נישט פֿאַראַן"
+
+msgid "Unknown timezone"
+msgstr "אומבאַקאַנטע אָפּעראַציע"
+
+msgid "Invalid timezone data"
+msgstr "אומגילטיקע צײַטזאָנע־דאַטן"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "דער באַשיצטער סטאַטוס־טעפּל מוז נישט זײַן אַ סימבאָלישע פֿאַרבינדונג"
+
+msgid "Invalid certificate path"
+msgstr "אומגילטיקער דינסט אָדער פּאַד פֿון דעם אָביעקט"
+
+msgid "Invalid protected certificate identifier"
+msgstr "אומגילטיקער באַשיצטער צערטטיפֿיקאַט־אידענטיפֿיקאַטאָר"
+
+msgid "Power management is busy"
+msgstr "קראַפֿט־פֿאַרוואַלטונג איז באַשעפֿטיקט"
+
+msgid "TLP is not installed"
+msgstr "TLP איז נישט אינגעריכט"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP האָט נישט געמעלדט דעם געבעטענעם פּױער־פּראָפֿיל"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"סוספּענד איז נישט פֿאַראַנען אויף דעם סיסטעם; קלײַבט אַװשטעלן אָדער טאָן גאָרנישט"
+
+msgid "Suspend is unavailable on this system"
+msgstr "סוספּענד איז נישט פֿאַראַנען אויף דעם סיסטעם"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "האָט נישט געקענט אינספּעקטירן די סיסטעם־פּױער־אינהיביטאָרן"
+
+msgid "A running application is blocking this power action"
+msgstr "אַ לויפֿנדיקע אַפּליקאַציע בלאָקירט דעם פּױער־אַקציע"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "דער CUPS טעסט־בלאַט פֿעלט אין דעם בילד"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "ניצט אַ פּרינטער־נאָמען פֿון 1 ביז 127 צײכנס"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "דער פּרינטערס נאָמען מוז אָנהייבן מיט אַ אות אָדער אַ ציפֿער"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"ניצט נאָר אותיות, ציפֿערן, פּונקט, אונטערשטריך אָדער בייַשטריך אין אַ פּרינטער־נאָמען"
+
+msgid "The device address is not usable"
+msgstr "דער געריטס אַדרעס איז נישט ניצבאַר"
+
+msgid "Choose a supported device address from the list"
+msgstr "קלײַבט פֿון דער רשימה אַ שטיצטן געריטן אַדרעס"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS האָט פֿאַרוואָרפֿן דעם פּרינטער. פּרופֿט דעם אַדרעס און פּרובֿט נאָך אַ מאָל"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "קען נישט צוגרייטן די סקאַנערס קאָנפֿיגוראַציע"
+
+msgid "Invalid ConnMan service list"
+msgstr "אומגילטיקע VPN־פֿאַרבינדונגען־רשימה"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "מען שטיצט ביז 32 צוגעגעבענע ראָוטן פּער פֿאַרבינדונג"
+
+msgid "Route worker unavailable"
+msgstr "נעצווערק איז נישט פֿאַראַן"
+
+msgid "Route worker failed"
+msgstr "דער שירמע־אַרבעטער איז געפֿאַלט"
+
+msgid "Simulated authorization loss"
+msgstr "סימולירטער פֿאַרלוסט פֿון באַװיליגונג"
+
+msgid "Invalid network interface"
+msgstr "אומגילטיקע איבערפֿירונג"
+
+msgid "Network interface disappeared"
+msgstr "דער נעצװערק־אינטערפֿײַס איז פֿאַרשוואונדן"
+
+msgid "Invalid route"
+msgstr "אומגילטיקער מאָדוס"
+
+msgid "Invalid prefix"
+msgstr "אומגילטיקער ראָוט־פּרעפֿיקס"
+
+msgid "Invalid gateway"
+msgstr "IPv4־טאָר"
+
+msgid "No route acknowledgement received"
+msgstr "קיין ראָוט־אַקנאָװלעדזש נישט באַקומען"
+
+msgid "An equivalent route already exists"
+msgstr "אַ גלײַכװערטיקער ראָוט עקזיסטירט שוין"
+
+msgid "Install UFlinux on this computer"
+msgstr "אינסטאַלירן UFlinux אויף דעם קאָמפּיוטער"
+
+#~ msgid "Refresh"
+#~ msgstr "רעפֿרעש"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "די בוט־פּאַרטיציע מוז זיין FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC פֿאָדערט אַ PReP בוט־פּאַרטיציע"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "דער דרייוו האָט נישט קיין קאָמפּאַטיבלן BIOS בוט־לייאווט"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "קלייב אויס באַזונדערע קאָמפּאַטיבלע רוט־ און בוט־פּאַרטיציעס אויף דעם "
+#~ "אויסגעקליבענעם דיסק"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "קלייב אויס אַ צוגעגרייטער רוט־פּאַרטיציע"
+
+#~ msgid "Root filesystem"
+#~ msgstr "רוט־פֿיילסיסטעם"
+
+#~ msgid "Root and boot"
+#~ msgstr "רוט"
+
+#~ msgid "Root partition"
+#~ msgstr "רוט־פּאַרטיציע"
+
+#~ msgid "Boot partition"
+#~ msgstr "בוט־פּאַרטיציע"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "בוט־טעקעס און בוטלאָאַדער־סעקטאָרן קענען ווערן פֿאַרבייט."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "נוצן די צוגעגרייטע פּאַרטיציעס"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "טיפּ דאָ צו פּרובירן דיין קלאַוו"
+
+#~ msgid "Scan for networks"
+#~ msgstr "סקאַנען נאָך נעצווערקן"
+
+#~ msgid "Power Off"
+#~ msgstr "אויסשאַלטן"

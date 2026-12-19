@@ -192,7 +192,7 @@ impl Client {
                         this.view.borrow_mut().transfers.push(BluetoothTransfer {
                             id: id.clone(),
                             name: format!("{device} · {name}"),
-                            status: "Incoming".into(),
+                            status: TRANSFER_INCOMING.into(),
                             percent: None,
                         });
                         this.obex
@@ -306,7 +306,7 @@ impl Client {
         let path = p
             .get("Session")
             .and_then(|v| v.str())
-            .ok_or("Unknown sender")?;
+            .ok_or(crate::mark("Unknown sender"))?;
         let session = self
             .obex_call(
                 path,
@@ -322,9 +322,9 @@ impl Client {
             .devices
             .iter()
             .find(|d| d.paired && !addr.is_empty() && d.address.eq_ignore_ascii_case(&addr))
-            .ok_or("Pair first")?;
+            .ok_or(crate::mark("Pair first"))?;
         if !v.receiving || locked() || !safe_name(&name) || !self.obex.pending.borrow().is_empty() {
-            return Err("Incoming transfer declined".into());
+            return Err(crate::mark("Incoming transfer declined").into());
         }
         if let Some(size) = p.get("Size").and_then(|v| v.get::<u64>()) {
             self.obex.sizes.borrow_mut().insert(id.into(), size);
@@ -333,7 +333,7 @@ impl Client {
     }
     pub(super) async fn transfer(self: &Rc<Self>, action: &Action) -> Result<()> {
         if !self.view.borrow().powered || locked() {
-            return Err("Bluetooth is unavailable".into());
+            return Err(crate::mark("Bluetooth is unavailable").into());
         }
         self.watch()?;
         match action {
@@ -366,11 +366,11 @@ impl Client {
             }
             Action::BluetoothTransfer { id, accept } => {
                 if !self.view.borrow().transfers.iter().any(|t| t.id == *id) {
-                    return Err("Transfer expired".into());
+                    return Err(crate::mark("Transfer expired").into());
                 }
                 if *accept {
                     if !self.view.borrow().receiving {
-                        return Err("Receive window closed".into());
+                        return Err(crate::mark("Receive window closed").into());
                     }
                     let dir = glib::user_special_dir(glib::UserDirectory::Downloads)
                         .unwrap_or_else(|| glib::home_dir().join("Downloads"));
@@ -378,14 +378,14 @@ impl Client {
                     let stage = dir.join(format!(".uflinux-{}.part", glib::uuid_string_random()));
                     let path = stage
                         .to_str()
-                        .ok_or("Invalid Downloads directory")?
+                        .ok_or(crate::mark("Invalid Downloads directory"))?
                         .to_owned();
                     let (inv, name) = self
                         .obex
                         .pending
                         .borrow_mut()
                         .remove(id)
-                        .ok_or("Request expired")?;
+                        .ok_or(crate::mark("Request expired"))?;
                     self.obex
                         .staging
                         .borrow_mut()
@@ -415,11 +415,11 @@ impl Client {
                     .devices
                     .iter()
                     .find(|d| d.paired && &d.path == device)
-                    .ok_or("Pair this device first")?
+                    .ok_or(crate::mark("Pair this device first"))?
                     .address
                     .clone();
                 if files.is_empty() || files.len() > 64 {
-                    return Err("Select 1–64 files".into());
+                    return Err(crate::mark("Select 1–64 files").into());
                 }
                 let selected = files.clone();
                 if !gio::spawn_blocking(move || {
@@ -432,7 +432,7 @@ impl Client {
                 .await
                 .unwrap_or(false)
                 {
-                    return Err("Select regular files only".into());
+                    return Err(crate::mark("Select regular files only").into());
                 }
                 let args = HashMap::from([("Target", "opp".to_variant())]);
                 let session = self
@@ -448,7 +448,7 @@ impl Client {
                 let result = async {
                     for file in files {
                         if !self.view.borrow().powered || locked() {
-                            return Err("Bluetooth unavailable".to_string());
+                            return Err(crate::mark("Bluetooth unavailable").to_string());
                         }
                         let reply = self
                             .obex_call(
@@ -459,10 +459,10 @@ impl Client {
                             )
                             .await;
                         let Ok(reply) = reply else {
-                            return Err("Device did not accept the transfer".into());
+                            return Err(crate::mark("Device did not accept the transfer").into());
                         };
                         if !self.view.borrow().powered {
-                            return Err("Bluetooth turned off".into());
+                            return Err(crate::mark("Bluetooth turned off").into());
                         }
                         let id = reply.child_get::<ObjectPath>(0).to_string();
                         self.obex
@@ -491,7 +491,7 @@ impl Client {
                 }
                 result?;
             }
-            _ => return Err("Invalid transfer".into()),
+            _ => return Err(crate::mark("Invalid transfer").into()),
         }
         self.render();
         Ok(())

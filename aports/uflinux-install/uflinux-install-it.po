@@ -22,31 +22,6 @@ msgstr "uflinux-install: il passaggio fallito non ha lasciato tracce"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: il passaggio fallito si è interrotto dopo:"
 
-msgid "Unsupported root filesystem"
-msgstr "File system root non supportato"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Il kernel in esecuzione non può montare {requested}; questa macchina viene "
-"installata come {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Il kernel in esecuzione non può montare {requested} e non è disponibile "
-"alcun file system root scrivibile da questo installer"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Il kernel in esecuzione non supporta nessuno di questi file system: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: la destinazione non contiene var/log/apk.log"
 
@@ -94,6 +69,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Esegui questo installer con doas dalla sessione live"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "L'installazione OEM rimanda le impostazioni personali al primo avvio"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Scegli un nome utente normale diverso da root, live o greetd"
 
@@ -109,9 +87,10 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot deve essere un file system separato"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"La root di destinazione deve essere vuota, ad eccezione di boot e lost+found"
+"La radice di destinazione deve essere vuota, ad eccezione di home, boot e "
+"lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -161,16 +140,15 @@ msgstr ""
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot deve essere FAT32"
 
+msgid "Target home must be empty"
+msgstr "La home di destinazione deve essere vuota"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "Hardware NVIDIA modificato dall'ultima revisione"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
-"Le variabili UEFI non sono disponibili; avvia l'installatore in modalità "
-"UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Suite software non supportata"
+"Le variabili UEFI non sono disponibili; avvia l'installatore in modalità UEFI"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Il repository dei supporti di installazione firmati non è disponibile"
@@ -178,38 +156,24 @@ msgstr "Il repository dei supporti di installazione firmati non è disponibile"
 msgid "Installation media is missing its kernel repository"
 msgstr "I supporti di installazione mancano del repository del kernel"
 
-msgid "Preparing storage"
-msgstr "Preparazione dell'archiviazione"
-
-msgid "Installing base system"
-msgstr "Installazione del sistema base"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Installazione dei driver NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Installazione delle suite software"
-
-msgid "Configuring the system"
-msgstr "Configurazione del sistema"
-
-msgid "Finishing installation"
-msgstr "Completamento dell'installazione"
-
-msgid "Could not install optional software"
-msgstr "Impossibile installare il software opzionale"
-
-msgid "Retry? [y/N] "
-msgstr "Riprova? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Il kernel NVIDIA è mancante"
+msgid "Signed installation media index is missing"
+msgstr "Manca l’indice firmato del supporto di installazione"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "L'initramfs NVIDIA è mancante"
 
 msgid "Unexpected boot menu layout"
 msgstr "Layout del menu di avvio imprevisto"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Valore predefinito imprevisto per lo sblocco della GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Impossibile trasferire le impostazioni di rete salvate. Configura la "
+"connessione nelle Impostazioni."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -241,6 +205,10 @@ msgstr "Mostra questo messaggio di aiuto ed esce."
 msgid "Mount point of the installation root."
 msgstr "Punto di montaggio della radice dell'installazione."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Consenti al proprietario di completare la configurazione al primo avvio."
+
 msgid "User name for the new account."
 msgstr "Nome utente per il nuovo account."
 
@@ -253,13 +221,6 @@ msgstr "Disco intero da usare per il bootloader."
 msgid "Select the boot mode."
 msgstr "Seleziona la modalità di avvio."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Filesystem di root; quello che il kernel di questa macchina può montare, "
-"preferendo XFS, se non specificato"
-
 msgid "Print the installation plan and exit."
 msgstr "Stampa il piano di installazione ed esce."
 
@@ -269,15 +230,20 @@ msgstr ""
 "ripetuto."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Offline. Installa il driver NVIDIA successivamente nelle Impostazioni."
+
+msgid "Saved network settings and credentials will be copied to this computer."
 msgstr ""
-"Offline. Installa il driver NVIDIA successivamente nelle Impostazioni."
+"Le impostazioni di rete e le credenziali salvate verranno copiate su questo "
+"computer."
 
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"I file esistenti nel filesystem di avvio di destinazione potrebbero essere sostituiti.\n"
+"I file esistenti nel filesystem di avvio di destinazione potrebbero essere "
+"sostituiti.\n"
 "Digita {confirmation} per installare: "
 
 msgid "Installation cancelled"
@@ -305,44 +271,78 @@ msgstr ""
 "Installazione completata. Smonta i filesystem di destinazione prima di "
 "riavviare."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "L'installazione OEM rimanda le impostazioni personali al primo avvio"
+msgid "Unsupported software suite"
+msgstr "Suite software non supportata"
 
-msgid "Setup is not pending"
-msgstr "La configurazione non è in sospeso"
+msgid "Preparing storage"
+msgstr "Preparazione dell'archiviazione"
 
-msgid "Resume setup with the original user name"
-msgstr "Riprendi la configurazione con il nome utente originale"
+msgid "Installing base system"
+msgstr "Installazione del sistema base"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Scegli un nome utente che non sia già in uso"
+msgid "Installing NVIDIA drivers"
+msgstr "Installazione dei driver NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Consenti al proprietario di completare la configurazione al primo avvio."
+msgid "Installing software suites"
+msgstr "Installazione delle suite software"
 
-msgid "Signed installation media index is missing"
-msgstr "Manca l’indice firmato del supporto di installazione"
+msgid "Configuring the system"
+msgstr "Configurazione del sistema"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Impossibile trasferire le impostazioni di rete salvate. Configura la "
-"connessione nelle Impostazioni."
+msgid "Finishing installation"
+msgstr "Completamento dell'installazione"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Le impostazioni di rete e le credenziali salvate verranno copiate su questo "
-"computer."
+msgid "Could not install optional software"
+msgstr "Impossibile installare il software opzionale"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"La radice di destinazione deve essere vuota, ad eccezione di home, boot e "
-"lost+found"
+msgid "Retry? [y/N] "
+msgstr "Riprova? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "La home di destinazione deve essere vuota"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "File system root non supportato"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Valore predefinito imprevisto per lo sblocco della GPU NVIDIA"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Il kernel in esecuzione non può montare {requested}; questa macchina "
+#~ "viene installata come {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Il kernel in esecuzione non può montare {requested} e non è disponibile "
+#~ "alcun file system root scrivibile da questo installer"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Il kernel in esecuzione non supporta nessuno di questi file system: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "La root di destinazione deve essere vuota, ad eccezione di boot e "
+#~ "lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Il kernel NVIDIA è mancante"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Filesystem di root; quello che il kernel di questa macchina può montare, "
+#~ "preferendo XFS, se non specificato"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "La configurazione non è in sospeso"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Riprendi la configurazione con il nome utente originale"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Scegli un nome utente che non sia già in uso"

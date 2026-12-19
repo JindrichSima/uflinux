@@ -21,31 +21,6 @@ msgstr "uflinux-install: o paso que fallou non deixou rastro"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: o paso que fallou detívose despois de:"
 
-msgid "Unsupported root filesystem"
-msgstr "Sistema de ficheiros raíz non admitido"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"O núcleo en execución non pode montar o sistema de ficheiros {requested}. "
-"Neste equipo pódese instalar con: {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"O núcleo en execución non pode montar {requested} e non hai ningún sistema "
-"de ficheiros raíz dispoñible no que poida escribir o instalador"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"O núcleo en execución non admite ningún destes sistemas de ficheiros: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: falta var/log/apk.log no destino da instalación"
 
@@ -70,8 +45,8 @@ msgstr "{path} debe montarse como {filesystem}"
 #, python-brace-format
 msgid "{path} must be writable and have a filesystem UUID"
 msgstr ""
-"Debe ser posible escribir en {path} e o seu sistema de ficheiros debe ter un"
-" UUID"
+"Debe ser posible escribir en {path} e o seu sistema de ficheiros debe ter un "
+"UUID"
 
 #, python-brace-format
 msgid "{path} must be backed by a block device"
@@ -80,8 +55,8 @@ msgstr "{path} debe estar nun dispositivo de bloques"
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"O arranque por BIOS desde un disco GPT require unha partición de arranque de"
-" BIOS dedicada de polo menos 1 MiB"
+"O arranque por BIOS desde un disco GPT require unha partición de arranque de "
+"BIOS dedicada de polo menos 1 MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr ""
@@ -98,6 +73,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Execute este instalador con doas desde a sesión en vivo"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "A instalación OEM adía a configuración persoal ata o primeiro arranque"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Elixa un nome de usuario normal distinto de root, live ou greetd"
 
@@ -107,16 +85,14 @@ msgstr "O nome do host non é válido"
 
 msgid "Refusing to use a live system directory as the installation root"
 msgstr ""
-"Non se permite usar un directorio do sistema en vivo como directorio raíz da"
-" instalación"
+"Non se permite usar un directorio do sistema en vivo como directorio raíz da "
+"instalación"
 
 msgid "/boot must be a separate filesystem"
 msgstr "/boot debe ser un sistema de ficheiros separado"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"O directorio raíz de destino debe estar baleiro, agás os directorios boot e "
-"lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "A raíz de destino debe estar baleira agás home, boot e lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -156,8 +132,7 @@ msgstr ""
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr ""
-"O sistema de ficheiros de arranque non está no disco indicado con --boot-"
-"disk"
+"O sistema de ficheiros de arranque non está no disco indicado con --boot-disk"
 
 msgid "PowerPC requires an existing PReP boot partition"
 msgstr "PowerPC require unha partición de arranque PReP existente"
@@ -169,6 +144,9 @@ msgstr ""
 msgid "BIOS /boot must be FAT32"
 msgstr "No modo BIOS, o sistema de ficheiros de /boot debe ser FAT32"
 
+msgid "Target home must be empty"
+msgstr "O home de destino debe estar baleiro"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "O hardware NVIDIA cambiou desde a revisión"
 
@@ -176,14 +154,131 @@ msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
 "As variables UEFI non están dispoñibles; inicie o instalador en modo UEFI"
 
-msgid "Unsupported software suite"
-msgstr "Conxunto de software non admitido"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "O repositorio asinado do medio de instalación non está dispoñible"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Falta o repositorio do núcleo no medio de instalación"
+
+msgid "Signed installation media index is missing"
+msgstr "Falta o índice asinado do medio de instalación"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "Falta NVIDIA initramfs"
+
+msgid "Unexpected boot menu layout"
+msgstr "Disposición inesperada do menú de arranque"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Valor predeterminado inesperado para o desbloqueo da GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Non se puideron transferir as configuracións de rede gardadas. Configure a "
+"súa conexión nas Preferencias."
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr ""
+"Atopáronse datos da conta da sesión en vivo no sistema instalado. Non "
+"arranque este sistema"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "Faltan os módulos do núcleo instalado. Non se pode xerar initramfs"
+
+msgid "Skipped software"
+msgstr "Software omitido"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "O backend do instalador require a sesión en vivo UFLinux"
+
+msgid "Invalid installer target"
+msgstr "Destino de instalación non válido"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"Instale nas particións xa montadas e formatadas sen volver formatar ningunha "
+"delas."
+
+msgid "Options"
+msgstr "Opcións"
+
+msgid "Show this help message and exit."
+msgstr "Amosar esta mensaxe de axuda e saír."
+
+msgid "Mount point of the installation root."
+msgstr "Punto de montaxe da raíz da instalación."
+
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Deixe que a persoa propietaria remate a configuración no primeiro arranque."
+
+msgid "User name for the new account."
+msgstr "Nome de usuario para a nova conta."
+
+msgid "Host name for the installed system."
+msgstr "Nome do equipo para o sistema instalado."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "Disco enteiro no que se escribirá o cargador de arranque."
+
+msgid "Select the boot mode."
+msgstr "Seleccionar o modo de arranque."
+
+msgid "Print the installation plan and exit."
+msgstr "Imprimir o plan de instalación e saír."
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr ""
+"Descargue un conxunto de software tras a instalación desde o medio. Pode "
+"repetir esta opción."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr ""
+"Sen conexión. Instale o controlador de NVIDIA máis tarde na Configuración."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"As configuracións de rede e as credenciais gardadas copiaranse a este "
+"ordenador."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"Os ficheiros existentes no sistema de ficheiros de arranque de destino poden "
+"ser substituídos.\n"
+"Escriba {confirmation} para instalar: "
+
+msgid "Installation cancelled"
+msgstr "Instalación cancelada"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "Contrasinal para {user}: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "Usar polo menos oito caracteres, sen dous puntos nin saltos de liña"
+
+msgid "Repeat password: "
+msgstr "Repetir contrasinal: "
+
+# Matched against installed GNOME translation catalogs.
+msgid "Passwords do not match"
+msgstr "Os contrasinais non coinciden"
+
+msgid "Another UFLinux installation is already running"
+msgstr "Xa hai outra instalación de UFLinux en curso"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"Instalación completada. Desmonte os sistemas de ficheiros do destino antes "
+"de reiniciar."
+
+msgid "Unsupported software suite"
+msgstr "Conxunto de software non admitido"
 
 msgid "Preparing storage"
 msgstr "Preparando o almacenamento"
@@ -209,141 +304,42 @@ msgstr "Non se puido instalar o software opcional"
 msgid "Retry? [y/N] "
 msgstr "Reintentar? [y/N] "
 
-msgid "NVIDIA kernel is missing"
-msgstr "Falta o núcleo NVIDIA"
-
-msgid "NVIDIA initramfs is missing"
-msgstr "Falta NVIDIA initramfs"
-
-msgid "Unexpected boot menu layout"
-msgstr "Disposición inesperada do menú de arranque"
-
-msgid "Live account contamination detected; do not boot this installation"
-msgstr ""
-"Atopáronse datos da conta da sesión en vivo no sistema instalado. Non "
-"arranque este sistema"
-
-msgid "Installed kernel modules are missing; cannot build initramfs"
-msgstr "Faltan os módulos do núcleo instalado. Non se pode xerar initramfs"
-
-msgid "Skipped software"
-msgstr "Software omitido"
-
-msgid "The installer backend requires the UFLinux live session"
-msgstr "O backend do instalador require a sesión en vivo UFLinux"
-
-msgid "Invalid installer target"
-msgstr "Destino de instalación non válido"
-
-msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"Instale nas particións xa montadas e formatadas sen volver formatar ningunha"
-" delas."
-
-msgid "Options"
-msgstr "Opcións"
-
-msgid "Show this help message and exit."
-msgstr "Amosar esta mensaxe de axuda e saír."
-
-msgid "Mount point of the installation root."
-msgstr "Punto de montaxe da raíz da instalación."
-
-msgid "User name for the new account."
-msgstr "Nome de usuario para a nova conta."
-
-msgid "Host name for the installed system."
-msgstr "Nome do equipo para o sistema instalado."
-
-msgid "Whole disk to use for the bootloader."
-msgstr "Disco enteiro no que se escribirá o cargador de arranque."
-
-msgid "Select the boot mode."
-msgstr "Seleccionar o modo de arranque."
-
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr ""
-"Sistema de ficheiros raíz. Se non se indica, escóllese un sistema de "
-"ficheiros que o núcleo deste equipo poida montar e dáse preferencia a XFS"
-
-msgid "Print the installation plan and exit."
-msgstr "Imprimir o plan de instalación e saír."
-
-msgid ""
-"Download a software suite after installing from media. May be repeated."
-msgstr ""
-"Descargue un conxunto de software tras a instalación desde o medio. Pode "
-"repetir esta opción."
-
-msgid "Offline. Install the NVIDIA driver later in Settings."
-msgstr ""
-"Sen conexión. Instale o controlador de NVIDIA máis tarde na Configuración."
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Sistema de ficheiros raíz non admitido"
 
 #, python-brace-format
-msgid ""
-"Existing files in the target boot filesystem may be replaced.\n"
-"Type {confirmation} to install: "
-msgstr ""
-"Os ficheiros existentes no sistema de ficheiros de arranque de destino poden ser substituídos.\n"
-"Escriba {confirmation} para instalar: "
-
-msgid "Installation cancelled"
-msgstr "Instalación cancelada"
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "O núcleo en execución non pode montar o sistema de ficheiros {requested}. "
+#~ "Neste equipo pódese instalar con: {supported}"
 
 #, python-brace-format
-msgid "Password for {user}: "
-msgstr "Contrasinal para {user}: "
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "O núcleo en execución non pode montar {requested} e non hai ningún "
+#~ "sistema de ficheiros raíz dispoñible no que poida escribir o instalador"
 
-msgid "Use at least eight characters, without colons or newlines"
-msgstr "Usar polo menos oito caracteres, sen dous puntos nin saltos de liña"
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "O núcleo en execución non admite ningún destes sistemas de ficheiros: "
+#~ "{filesystems}"
 
-msgid "Repeat password: "
-msgstr "Repetir contrasinal: "
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "O directorio raíz de destino debe estar baleiro, agás os directorios boot "
+#~ "e lost+found"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Passwords do not match"
-msgstr "Os contrasinais non coinciden"
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Falta o núcleo NVIDIA"
 
-msgid "Another UFLinux installation is already running"
-msgstr "Xa hai outra instalación de UFLinux en curso"
-
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
-msgstr ""
-"Instalación completada. Desmonte os sistemas de ficheiros do destino antes "
-"de reiniciar."
-
-
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"A instalación OEM adía a configuración persoal ata o primeiro arranque"
-
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Deixe que a persoa propietaria remate a configuración no primeiro arranque."
-
-msgid "Signed installation media index is missing"
-msgstr "Falta o índice asinado do medio de instalación"
-
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Non se puideron transferir as configuracións de rede gardadas. Configure a "
-"súa conexión nas Preferencias."
-
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"As configuracións de rede e as credenciais gardadas copiaranse a este "
-"ordenador."
-
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "A raíz de destino debe estar baleira agás home, boot e lost+found"
-
-msgid "Target home must be empty"
-msgstr "O home de destino debe estar baleiro"
-
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Valor predeterminado inesperado para o desbloqueo da GPU NVIDIA"
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Sistema de ficheiros raíz. Se non se indica, escóllese un sistema de "
+#~ "ficheiros que o núcleo deste equipo poida montar e dáse preferencia a XFS"

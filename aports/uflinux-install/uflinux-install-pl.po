@@ -22,31 +22,6 @@ msgstr "uflinux-install: nieudany krok nie pozostawił żadnych śladów"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: nieudany krok zatrzymał się po:"
 
-msgid "Unsupported root filesystem"
-msgstr "Niewspierany system plików root"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Uruchomione jądro nie może zamontować {requested}; ten komputer instaluje "
-"się jako {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Uruchomione jądro nie może zamontować {requested}, a żaden system plików "
-"root zapisywany przez ten instalator nie jest dostępny"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Uruchomione jądro nie obsługuje żadnego z tych systemów plików: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: cel nie zawiera var/log/apk.log"
 
@@ -79,8 +54,8 @@ msgstr "{path} musi być obsługiwany przez urządzenie blokowe"
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"BIOS na GPT wymaga jednej dedykowanej partycji startowej BIOS o rozmiarze co"
-" najmniej 1 MiB"
+"BIOS na GPT wymaga jednej dedykowanej partycji startowej BIOS o rozmiarze co "
+"najmniej 1 MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "BIOS na MBR wymaga co najmniej 1 MiB przed pierwszą partycją"
@@ -89,11 +64,14 @@ msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
 msgstr ""
-"/boot musi być bezpośrednio podłączoną partycją systemu EFI z typem partycji"
-" EFI"
+"/boot musi być bezpośrednio podłączoną partycją systemu EFI z typem partycji "
+"EFI"
 
 msgid "Run this installer with doas from the live session"
 msgstr "Uruchom ten instalator za pomocą doas z sesji live"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "Instalacja OEM przekłada ustawienia osobiste na pierwsze uruchomienie"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Wybierz zwykłą nazwę użytkownika inną niż root, live lub greetd"
@@ -108,8 +86,10 @@ msgstr "Odmowa użycia katalogu systemu live jako katalogu głównego instalacji
 msgid "/boot must be a separate filesystem"
 msgstr "/boot musi być osobnym systemem plików"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Katalog główny celu musi być pusty, z wyjątkiem boot i lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr ""
+"Katalog docelowy root musi być pusty, z wyjątkiem katalogów home, boot oraz "
+"lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -159,14 +139,14 @@ msgstr "Nie można sprawdzić tabeli partycji dysku rozruchowego BIOS"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot musi być w formacie FAT32"
 
+msgid "Target home must be empty"
+msgstr "Katalog docelowy home musi być pusty"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "Sprzęt NVIDIA zmienił się od czasu przeglądu"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "Zmienne UEFI są niedostępne; uruchom instalator w trybie UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Nieobsługiwany pakiet oprogramowania"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Repozytorium podpisanego nośnika instalacyjnego jest niedostępne"
@@ -174,38 +154,24 @@ msgstr "Repozytorium podpisanego nośnika instalacyjnego jest niedostępne"
 msgid "Installation media is missing its kernel repository"
 msgstr "Nośnik instalacyjny nie zawiera repozytorium jądra"
 
-msgid "Preparing storage"
-msgstr "Przygotowywanie pamięci masowej"
-
-msgid "Installing base system"
-msgstr "Instalowanie systemu bazowego"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Instalowanie sterowników NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Instalowanie pakietów oprogramowania"
-
-msgid "Configuring the system"
-msgstr "Konfigurowanie systemu"
-
-msgid "Finishing installation"
-msgstr "Kończenie instalacji"
-
-msgid "Could not install optional software"
-msgstr "Nie udało się zainstalować opcjonalnego oprogramowania"
-
-msgid "Retry? [y/N] "
-msgstr "Spróbować ponownie? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Brak jądra NVIDIA"
+msgid "Signed installation media index is missing"
+msgstr "Brak podpisanego indeksu nośnika instalacyjnego"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "Brak initramfs NVIDIA"
 
 msgid "Unexpected boot menu layout"
 msgstr "Nieoczekiwany układ menu rozruchowego"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Nieoczekiwane domyślne odblokowanie GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Nie udało się przenieść zapisanych ustawień sieciowych. Skonfiguruj "
+"połączenie w Ustawieniach."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -238,6 +204,10 @@ msgstr "Wyświetl tę wiadomość pomocy i zakończ."
 msgid "Mount point of the installation root."
 msgstr "Punkt montowania katalogu głównego instalacji."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Pozwól właścicielowi ukończyć konfigurację przy pierwszym uruchomieniu."
+
 msgid "User name for the new account."
 msgstr "Nazwa użytkownika dla nowego konta."
 
@@ -250,13 +220,6 @@ msgstr "Cały dysk do użycia przez program rozruchowy."
 msgid "Select the boot mode."
 msgstr "Wybierz tryb rozruchu."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"System plików root; ten, który jądro tego komputera może zamontować, "
-"preferując XFS, jeśli nie podano"
-
 msgid "Print the installation plan and exit."
 msgstr "Wyświetl plan instalacji i zakończ."
 
@@ -268,12 +231,18 @@ msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr ""
 "Połączenie offline. Zainstaluj sterownik NVIDIA później w ustawieniach."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Zapisane ustawienia sieciowe i dane logowania zostaną skopiowane na ten "
+"komputer."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Istniejące pliki w systemie plików rozruchowym docelowym mogą zostać zastąpione.\n"
+"Istniejące pliki w systemie plików rozruchowym docelowym mogą zostać "
+"zastąpione.\n"
 "Wpisz {confirmation}, aby zainstalować: "
 
 msgid "Installation cancelled"
@@ -301,44 +270,76 @@ msgstr ""
 "Instalacja zakończona. Odłącz docelowe systemy plików przed ponownym "
 "uruchomieniem."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "Instalacja OEM przekłada ustawienia osobiste na pierwsze uruchomienie"
+msgid "Unsupported software suite"
+msgstr "Nieobsługiwany pakiet oprogramowania"
 
-msgid "Setup is not pending"
-msgstr "Konfiguracja nie jest oczekująca"
+msgid "Preparing storage"
+msgstr "Przygotowywanie pamięci masowej"
 
-msgid "Resume setup with the original user name"
-msgstr "Wznów konfigurację z oryginalną nazwą użytkownika"
+msgid "Installing base system"
+msgstr "Instalowanie systemu bazowego"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Wybierz nazwę użytkownika, która nie jest jeszcze używana"
+msgid "Installing NVIDIA drivers"
+msgstr "Instalowanie sterowników NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Pozwól właścicielowi ukończyć konfigurację przy pierwszym uruchomieniu."
+msgid "Installing software suites"
+msgstr "Instalowanie pakietów oprogramowania"
 
-msgid "Signed installation media index is missing"
-msgstr "Brak podpisanego indeksu nośnika instalacyjnego"
+msgid "Configuring the system"
+msgstr "Konfigurowanie systemu"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Nie udało się przenieść zapisanych ustawień sieciowych. Skonfiguruj "
-"połączenie w Ustawieniach."
+msgid "Finishing installation"
+msgstr "Kończenie instalacji"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Zapisane ustawienia sieciowe i dane logowania zostaną skopiowane na ten "
-"komputer."
+msgid "Could not install optional software"
+msgstr "Nie udało się zainstalować opcjonalnego oprogramowania"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Katalog docelowy root musi być pusty, z wyjątkiem katalogów home, boot oraz "
-"lost+found"
+msgid "Retry? [y/N] "
+msgstr "Spróbować ponownie? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Katalog docelowy home musi być pusty"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Niewspierany system plików root"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Nieoczekiwane domyślne odblokowanie GPU NVIDIA"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Uruchomione jądro nie może zamontować {requested}; ten komputer instaluje "
+#~ "się jako {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Uruchomione jądro nie może zamontować {requested}, a żaden system plików "
+#~ "root zapisywany przez ten instalator nie jest dostępny"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Uruchomione jądro nie obsługuje żadnego z tych systemów plików: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Katalog główny celu musi być pusty, z wyjątkiem boot i lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Brak jądra NVIDIA"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "System plików root; ten, który jądro tego komputera może zamontować, "
+#~ "preferując XFS, jeśli nie podano"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Konfiguracja nie jest oczekująca"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Wznów konfigurację z oryginalną nazwą użytkownika"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Wybierz nazwę użytkownika, która nie jest jeszcze używana"

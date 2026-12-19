@@ -21,38 +21,13 @@ msgstr "uflinux-install: tsy nisy soritra ny dingana tsy nahomby"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: nijanona taorian'ny: ny dingana tsy nahomby"
 
-msgid "Unsupported root filesystem"
-msgstr "Rafitra rakitra fototra tsy tohanana"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Tsy afaka man-mount {requested} ny kernel miasa; apetraka ho {supported} ity"
-" milina ity"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Tsy afaka man-mount {requested} ny kernel miasa, ary tsy misy rafitra "
-"rakitra fototra azo ampiasaina avy amin'ity installer ity"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Tsy manohana na iray amin'ireo rafitra rakitra ireo ny kernel miasa: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: tsy misy var/log/apk.log ao amin'ny tanjona"
 
 msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
 msgstr ""
-"uflinux-install: tsy misy fahadisoana na fampitandremana ao amin'ny "
-"var/log/apk.log"
+"uflinux-install: tsy misy fahadisoana na fampitandremana ao amin'ny var/log/"
+"apk.log"
 
 msgid "uflinux-install: last apk log records:"
 msgstr "uflinux-install: firaketana farany amin'ny apk log:"
@@ -80,8 +55,8 @@ msgstr "{path} dia tsy maintsy tohanan'ny fitaovana block"
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"BIOS amin'ny GPT dia mitaky partition boot manokana BIOS iray farafahakeliny"
-" 1 MiB"
+"BIOS amin'ny GPT dia mitaky partition boot manokana BIOS iray farafahakeliny "
+"1 MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr ""
@@ -98,6 +73,11 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Ampandehano ity installer ity amin'ny doas avy amin'ny session live"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Ny fametrahana OEM dia manemotra ny fandrindrana manokana ho amin'ny boot "
+"voalohany"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr ""
 "Safidio anarana mpampiasa mahazatra hafa ankoatra root, live, na greetd"
@@ -112,8 +92,10 @@ msgstr "Fandavana ny hampiasa lahatahiry rafitra live ho root fametrahana"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot dia tsy maintsy rafitra rakitra misaraka"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Ny root kendrena dia tsy maintsy foana afa-tsy boot sy lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr ""
+"Toerana fototra dia tsy maintsy tsy misy na inona na inona fa ny home, boot "
+"ary lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -145,13 +127,11 @@ msgstr "Tsy maintsy mamantatra fitaovana block iray manontolo ny --boot-disk"
 
 msgid "--boot-disk must identify a whole disk, not a partition"
 msgstr ""
-"Tsy maintsy mamantatra kapila iray manontolo ny --boot-disk, fa tsy "
-"partition"
+"Tsy maintsy mamantatra kapila iray manontolo ny --boot-disk, fa tsy partition"
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
 msgstr ""
-"Fandavana ny fanoratana bootloader amin'ny kapila misy media live "
-"mifamatotra"
+"Fandavana ny fanoratana bootloader amin'ny kapila misy media live mifamatotra"
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr "Tsy ao amin'ny --boot-disk ny rafitra rakitra boot"
@@ -165,14 +145,14 @@ msgstr "Tsy azo dinihina ny tabilao partition kapila boot BIOS"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot dia tsy maintsy ho FAT32"
 
+msgid "Target home must be empty"
+msgstr "Toerana home dia tsy maintsy tsy misy na inona na inona"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA Niova ny fitaovana ara-materialy hatramin'ny fanaraha-maso"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI Tsy misy ireo miovaova; ampidiro ny installer amin'ny fomba UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Andian-tsarimihetsika rindranasa tsy tohanana"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Tsy misy ny tahiry media fametrahana efa nanaovana sonia"
@@ -180,38 +160,24 @@ msgstr "Tsy misy ny tahiry media fametrahana efa nanaovana sonia"
 msgid "Installation media is missing its kernel repository"
 msgstr "Tsy ao amin'ny media fametrahana ny tahiry kernel-ny"
 
-msgid "Preparing storage"
-msgstr "Manomana ny fitahirizana"
-
-msgid "Installing base system"
-msgstr "Mametraka ny rafitra fototra"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Mametraka ny driver NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Fametrahana suite rindranasa"
-
-msgid "Configuring the system"
-msgstr "Fandrindrana ny rafitra"
-
-msgid "Finishing installation"
-msgstr "Manamarina ny fametrahana"
-
-msgid "Could not install optional software"
-msgstr "Tsy afaka nametraka rindranasa safidy"
-
-msgid "Retry? [y/N] "
-msgstr "Hanandrana indray? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA Tsy ao ny kernel"
+msgid "Signed installation media index is missing"
+msgstr "Tsy hita ny fanondroana voasonia ao amin’ny fitaovana fametrahana"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA Tsy ao ny initramfs"
 
 msgid "Unexpected boot menu layout"
 msgstr "Endrika tsy nampoizina amin'ny menio boot"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Famokarana GPU NVIDIA tsy voalohany"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Tsy afaka namoaka ny fandrindrana network voatahiry. Ajanony ny "
+"fifandraisan'ao amin'ny Fandrindrana."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Hita ny fandotoana ny kaonty Live; aza ampidiro ity fametrahana ity"
@@ -243,6 +209,9 @@ msgstr "Aseho ity hafatra fanampiana ity ary mivoaka."
 msgid "Mount point of the installation root."
 msgstr "Teboka fametrahana ny root amin'ny fametrahana."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Avelao ny tompony hamita ny fandrindrana amin'ny boot voalohany."
+
 msgid "User name for the new account."
 msgstr "Anaran'ny mpampiasa ho an'ny kaonty vaovao."
 
@@ -255,13 +224,6 @@ msgstr "Ny kapila manontolo hampiasaina ho an'ny bootloader."
 msgid "Select the boot mode."
 msgstr "Safidio ny fomba boot."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Rafitra rakitra root; ilay azon'ny kernel an'ity milina ity apetraka, manome"
-" laharam-pahamehana XFS raha tsy nomena."
-
 msgid "Print the installation plan and exit."
 msgstr "Ataovy pirinty ny drafitry ny fametrahana ary mivoaka."
 
@@ -273,12 +235,18 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Offline. Ampidiro ny NVIDIA driver any aoriana ao amin'ny Settings."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Ny fandrindrana network sy ny credentials voatahiry dia hanohy amin'ity "
+"ordinatera ity."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Mety hosoloina ny rakitra efa misy ao amin'ny rafitra rakitra boot kendrena.\n"
+"Mety hosoloina ny rakitra efa misy ao amin'ny rafitra rakitra boot "
+"kendrena.\n"
 "Tsindrio {confirmation} hametraka: "
 
 msgid "Installation cancelled"
@@ -307,37 +275,67 @@ msgstr ""
 "Vita ny fametrahana. Esory amin'ny mount ny rafitra rakitra kendrena "
 "alohan'ny hamerenana indray ny solosaina."
 
+msgid "Unsupported software suite"
+msgstr "Andian-tsarimihetsika rindranasa tsy tohanana"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Avelao ny tompony hamita ny fandrindrana amin'ny boot voalohany."
+msgid "Preparing storage"
+msgstr "Manomana ny fitahirizana"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Ny fametrahana OEM dia manemotra ny fandrindrana manokana ho amin'ny boot "
-"voalohany"
+msgid "Installing base system"
+msgstr "Mametraka ny rafitra fototra"
 
-msgid "Signed installation media index is missing"
-msgstr "Tsy hita ny fanondroana voasonia ao amin’ny fitaovana fametrahana"
+msgid "Installing NVIDIA drivers"
+msgstr "Mametraka ny driver NVIDIA"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Tsy afaka namoaka ny fandrindrana network voatahiry. Ajanony ny "
-"fifandraisan'ao amin'ny Fandrindrana."
+msgid "Installing software suites"
+msgstr "Fametrahana suite rindranasa"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Ny fandrindrana network sy ny credentials voatahiry dia hanohy amin'ity "
-"ordinatera ity."
+msgid "Configuring the system"
+msgstr "Fandrindrana ny rafitra"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Toerana fototra dia tsy maintsy tsy misy na inona na inona fa ny home, boot "
-"ary lost+found"
+msgid "Finishing installation"
+msgstr "Manamarina ny fametrahana"
 
-msgid "Target home must be empty"
-msgstr "Toerana home dia tsy maintsy tsy misy na inona na inona"
+msgid "Could not install optional software"
+msgstr "Tsy afaka nametraka rindranasa safidy"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Famokarana GPU NVIDIA tsy voalohany"
+msgid "Retry? [y/N] "
+msgstr "Hanandrana indray? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Rafitra rakitra fototra tsy tohanana"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Tsy afaka man-mount {requested} ny kernel miasa; apetraka ho {supported} "
+#~ "ity milina ity"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Tsy afaka man-mount {requested} ny kernel miasa, ary tsy misy rafitra "
+#~ "rakitra fototra azo ampiasaina avy amin'ity installer ity"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Tsy manohana na iray amin'ireo rafitra rakitra ireo ny kernel miasa: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Ny root kendrena dia tsy maintsy foana afa-tsy boot sy lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA Tsy ao ny kernel"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Rafitra rakitra root; ilay azon'ny kernel an'ity milina ity apetraka, "
+#~ "manome laharam-pahamehana XFS raha tsy nomena."

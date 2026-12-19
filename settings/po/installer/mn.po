@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Дахин эхлүүл"
+
+msgid "Shut down"
+msgstr "Унтраах"
+
+msgid "Installer request too large"
+msgstr "Инсталляторын хүсэлт хэт том"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Өөр UFlinux суулгалт аль хэдийн явагдаж байна"
+
 msgid "Unsupported drive"
 msgstr "Дэмжлэггүй диск"
 
@@ -30,18 +42,6 @@ msgstr "Дискийн боломжит байдлыг баталгаажуул�
 msgid "Invalid installer request"
 msgstr "Хүчингүй инсталляторын хүсэлт"
 
-msgid "The boot partition must be FAT32"
-msgstr "Ачаалах хуваарилалт нь FAT32 байх ёстой"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC нь PReP ачаалах хуваарилалтыг шаардана"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS хуваарилалтуудыг шалгах боломжгүй"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Дискэнд нийцтэй BIOS ачаалах зохион байгуулалт байхгүй"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Шалгалтаас хойш диск өөрчлөгдсөн; хадгалах орон зайг дахин шалга"
 
@@ -53,9 +53,6 @@ msgstr "Зорилтот хуваарилалт өөрчлөгдсөн"
 
 msgid "Unsupported filesystem"
 msgstr "Дэмжигдэхгүй файл систем"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Өөр UFlinux суулгалт аль хэдийн явагдаж байна"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Инсталляторын бэкенд нь UFlinux амьд сесс шаарддаг"
@@ -98,9 +95,6 @@ msgstr "Суулгалтыг дуусгаж байна"
 msgid "Installation complete"
 msgstr "Суулгалт дууссан"
 
-msgid "Installer request too large"
-msgstr "Инсталляторын хүсэлт хэт том"
-
 msgid "Invalid backend operation"
 msgstr "Хүчингүй бэкенд үйлдэл"
 
@@ -134,16 +128,11 @@ msgstr "Дэмжигдэхгүй архитектур эсвэл фирмвер�
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 GiB root болон ачаалах хуваарилалтуудад зайтай драйв сонго"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Сонгосон диск дээр тусдаа нийцтэй үндсэн болон ачаалах хуваарилалтыг сонго"
+msgid "Unsupported storage mode"
+msgstr "Дэмжигдээгүй хадгалалтын горим"
 
 msgid "Select an available drive"
 msgstr "Боломжтой драйвыг сонго"
-
-msgid "Select a prepared root partition"
-msgstr "Бэлтгэгдсэн үндсэн хуваарилалтыг сонго"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr ""
@@ -164,14 +153,16 @@ msgstr "Диск"
 msgid "Installation method"
 msgstr "Суурилуулах арга"
 
-msgid "Root filesystem"
-msgstr "Root файл систем"
+msgid "Erase disk and install UFlinux"
+msgstr "Дискийг устгаж, UFlinux суулга"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Систем болон home нь тусдаа XFS нимгэн логик эзлэхүүн дээрх чөлөөтэй зайг "
+"хуваалцдаг."
 
 msgid "Boot layout"
 msgstr "Ачаалах зохион байгуулалт"
-
-msgid "Root and boot"
-msgstr "Үндсэн болон ачаалах"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI системийн хуваарилалт (1 GiB)"
@@ -208,6 +199,13 @@ msgid "None"
 msgstr "Алга (none)"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux нь NVIDIA драйверыг татаж авна. Ашиглахын тулд тохируулгын дараа "
+"дахин эхлүүлнэ. Анхны kernel нь эхлэлтийн цэсэнд байх боломжтой хэвээр байна."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -220,11 +218,54 @@ msgstr "Офлайн. NVIDIA драйверыг хожим Тохиргоонд 
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA график илрүүлэгдсэн"
 
+msgid "Invalid user name"
+msgstr "Хүчингүй хэрэглэгчийн нэр"
+
+msgid "Invalid hostname"
+msgstr "Хүчингүй хостын нэр"
+
+msgid "Invalid display name"
+msgstr "Хүчингүй дэлгэцийн нэр"
+
+msgid "Invalid password"
+msgstr "Хүчингүй нууц үг"
+
 msgid "Could not inspect disks."
 msgstr "Дискүүдийг шалгаж чадсангүй."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Суулгалт бүтэлгүйтсэн. Зорилтот орчин дутуу байж болно."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Хадгалагдсан сүүлийн сүлжээний тохиргоо болон нэвтрэх мэдээлэл энэ "
+"компьютерт хуулагдана."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Хадгалагдсан сүлжээний тохиргоог шилжүүлэхэд алдаа гарлаа. Тохиргоонд "
+"холболтоо тохируулна уу."
+
+msgid "OEM installation"
+msgstr "OEM суулгалт"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"UFlinux-ийг одоо суулга. Эзэмшигч анхны ажиллагааны үед өөрийн данс, хэл "
+"болон аппыг тохируулна."
+
+msgid "Shut Down"
+msgstr "Унтраах"
+
+msgid "Network unavailable"
+msgstr "Сүлжээ ашиглах боломжгүй"
+
+msgid "Connection failed. Try again."
+msgstr "Холболт бүтэлгүйтсэн. Дахин оролдоно уу."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -318,6 +359,9 @@ msgstr "Програм хангамжийн багцуудыг суулгах"
 msgid "Configuring the system"
 msgstr "Системийг тохируулах"
 
+msgid "Display language"
+msgstr "Харуулах хэл"
+
 msgid "Open Live Shell"
 msgstr "Live Shell-ийг нээ"
 
@@ -329,12 +373,6 @@ msgstr "Дэлгэцийн хэлийг дагах"
 
 msgid "Find a city or time zone"
 msgstr "Хот эсвэл цагийн бүс олох"
-
-msgid "Root partition"
-msgstr "Root хуваалт"
-
-msgid "Boot partition"
-msgstr "Бут хуваалт"
 
 msgid "Looking for disks…"
 msgstr "Дискүүдийг хайж байна…"
@@ -390,17 +428,11 @@ msgstr "› Дискний өөрчлөлтийг хянах · ←→ Гүйл�
 msgid "  Review disk changes"
 msgstr "  Дискний өөрчлөлтийг хянах"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Бут файлууд болон бутлагч секторууд солигдож болно."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Сонгосон диск дээрх бүх өгөгдөл устгагдах болно."
 
 msgid "No matching time zones"
 msgstr "Таарах цагийн бүс байхгүй"
-
-msgid "Display language"
-msgstr "Харуулах хэл"
 
 msgid "Use the live system from the command line."
 msgstr "Командын мөрийн ашиглалтаар амьд системийг ашигла."
@@ -446,11 +478,17 @@ msgstr "Орчуулга боломжтой"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Шилжүүл · Enter Сонгох · Esc Цуцлах"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Дискийг устгаж, UFlinux суулга"
+msgid "Keyboard layout unavailable"
+msgstr "Гарын товчны зохион байгуулалт байхгүй"
 
-msgid "Use prepared partitions"
-msgstr "Бэлтгэсэн партиционуудыг ашигла"
+msgid "Connect to a network"
+msgstr "Сүлжээнд холбогдох"
+
+msgid "Network"
+msgstr "Сүлжээ"
+
+msgid "Continue offline"
+msgstr "Офлайн горимд үргэлжлүүлэх"
 
 msgid "Try UFlinux"
 msgstr "UFlinux-ийг туршиж үз"
@@ -463,6 +501,12 @@ msgstr "Суулгалтын дэлгэрэнгүй мэдээлэл"
 
 msgid "Steps"
 msgstr "Алхамууд"
+
+msgid "Return to installer"
+msgstr "Инсталлятор руу буцах"
+
+msgid "Power"
+msgstr "Хүч"
 
 msgid "Regional preview"
 msgstr "Бүс нутгийн урьдчилсан харау"
@@ -495,94 +539,20 @@ msgstr "Нэр эсвэл кодоор хайх"
 msgid "Clear search"
 msgstr "Хайлтыг цэвэрлэх"
 
-msgid "Keyboard layout unavailable"
-msgstr "Гарын товчны зохион байгуулалт байхгүй"
-
 msgid "Partially translated · English fallback"
 msgstr "Хэсэгчлэн орчуулагдсан · Англи хэлний нөөц хувилбар"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux Орчуулга байхгүй үед англи хэлийг ашиглана"
 
-msgid "Install UFlinux on this computer"
-msgstr "Энэ компьютерт UFlinux суулга"
-
-msgid "Invalid user name"
-msgstr "Хүчингүй хэрэглэгчийн нэр"
-
-msgid "Invalid hostname"
-msgstr "Хүчингүй хостын нэр"
-
-msgid "Invalid display name"
-msgstr "Хүчингүй дэлгэцийн нэр"
-
-msgid "Invalid password"
-msgstr "Хүчингүй нууц үг"
-
-msgid "OEM installation"
-msgstr "OEM суулгалт"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"UFlinux-ийг одоо суулга. Эзэмшигч анхны ажиллагааны үед өөрийн данс, хэл "
-"болон аппыг тохируулна."
-
-msgid "Shut Down"
-msgstr "Унтраах"
-
-msgid "Network unavailable"
-msgstr "Сүлжээ ашиглах боломжгүй"
-
-msgid "Connection failed. Try again."
-msgstr "Холболт бүтэлгүйтсэн. Дахин оролдоно уу."
-
-msgid "Connect to a network"
-msgstr "Сүлжээнд холбогдох"
-
-msgid "Network"
-msgstr "Сүлжээ"
-
-msgid "Continue offline"
-msgstr "Офлайн горимд үргэлжлүүлэх"
-
-msgid "Type here to test your keyboard"
-msgstr "Гарын товчны зөөврийн компьютерээ туршихын тулд энд бичнэ үү"
-
-msgid "Return to installer"
-msgstr "Инсталлятор руу буцах"
-
-msgid "Power"
-msgstr "Хүч"
-
-msgid "Restart"
-msgstr "Дахин эхлүүл"
-
-msgid "Connect"
-msgstr "Холбогдох"
-
-msgid "Ethernet"
-msgstr "Этернет"
-
-msgid "Connected"
-msgstr "Холбогдсон"
-
-msgid "Disconnected"
-msgstr "Салсан"
+msgid "Connections"
+msgstr "Холболтууд"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Сүлжээнүүдийг сканлах"
-
-msgid "Power Off"
-msgstr "Унтраах"
-
-msgid "Shut down"
-msgstr "Унтраах"
-
-msgid "Connections"
-msgstr "Холболтууд"
+msgid "Ethernet"
+msgstr "Этернет"
 
 msgid "VPN"
 msgstr "VPN"
@@ -593,8 +563,8 @@ msgstr "Сүлжээжилт идэвхгүй"
 msgid "No network adapters found"
 msgstr "Сүлжээний адаптер олдоогүй"
 
-msgid "Refresh"
-msgstr "Шинэчлэх"
+msgid "Scan"
+msgstr "Сканлах"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi-ийг идэвхжүүлэхийн тулд техник хангамжийн унтраалгыг ашигла."
@@ -614,11 +584,11 @@ msgstr "Энтерпрайз Wi-Fi…"
 msgid "Available networks"
 msgstr "Боломжтой сүлжээнүүд"
 
-msgid "Scan"
-msgstr "Сканлах"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan утасны холболтыг автоматаар тохируулна."
+
+msgid "Connect"
+msgstr "Холбогдох"
 
 msgid "Disconnect"
 msgstr "Салгах"
@@ -632,11 +602,14 @@ msgstr "WireGuard тохиргоог импортлох…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Одоогоор VPN холболт байхгүй. Нэг нэмэхийн тулд WireGuard клиентийн тохиргоог"
-" импортло."
+"Одоогоор VPN холболт байхгүй. Нэг нэмэхийн тулд WireGuard клиентийн "
+"тохиргоог импортло."
 
 msgid "VPN connection"
 msgstr "VPN холболт"
+
+msgid "Connected"
+msgstr "Холбогдсон"
 
 msgid "Connecting…"
 msgstr "Холбож байна…"
@@ -644,14 +617,48 @@ msgstr "Холбож байна…"
 msgid "Connection failed"
 msgstr "Холболт бүтэлгүйтсэн"
 
+msgid "Disconnected"
+msgstr "Салсан"
+
 msgid "Remove"
 msgstr "Устга"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} нь жагсаалтаас устгагдана. Таны импортолсон файл байрлахдаа тул "
+"дахин нэмэх боломжтой."
+
+msgid "Remove this VPN connection?"
+msgstr "Энэ VPN холболтыг устгах уу?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "[Interface] утга тохиргоонд байхгүй"
 
 msgid "Open"
 msgstr "Нээх"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard тохиргоог импортлох"
+
+msgid "Cannot read the configuration"
+msgstr "Тохиргоог уншиж чадсангүй"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Тохиргоо UTF-8 текст байх ёстой"
+
+msgid "The configuration file is too large"
+msgstr "Тохиргооны файл хэтэрхий том"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] болон [Peer]-тэй WireGuard клиентийн тохиргоо хүлээгдэж "
+"байна"
 
 msgid "Confirm VPN connection"
 msgstr "VPN холболтыг баталгаажуулах"
@@ -661,6 +668,36 @@ msgid ""
 msgstr ""
 "Хадгалахын өмнө туннелийг шалгана уу. ConnMan үүнийг хадгалж, шаардлагатай "
 "үед холбогдоно."
+
+msgid "Name"
+msgstr "Нэр"
+
+msgid "Endpoint host"
+msgstr "Төгсгөлийн хост"
+
+msgid "Private key"
+msgstr "Хувийн түлхүүр"
+
+msgid "Server public key"
+msgstr "Серверийн нийтийн түлхүүр"
+
+msgid "Tunnel address"
+msgstr "Туннелийн хаяг"
+
+msgid "Allowed IPs"
+msgstr "Зөвшөөрөгдсөн IP"
+
+msgid "Preshared key (optional)"
+msgstr "Урьдчилан хуваалцсан түлхүүр (заавал биш)"
+
+msgid "Local port (optional)"
+msgstr "Орон нутгийн порт (заавал биш)"
+
+msgid "Endpoint port (optional)"
+msgstr "Төгсгөлийн цэгийн порт (заавал биш)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Холболт хадгалах секунд (заавал биш)"
 
 msgid "Save VPN connection"
 msgstr "VPN холболтыг хадгалах"
@@ -680,6 +717,12 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
+msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
@@ -693,12 +736,31 @@ msgstr "Нэвтрэх өгүүлбэр"
 msgid "Join hidden Wi-Fi"
 msgstr "Нуугдсан Wi-Fi-тэй нэгтгэх"
 
+msgid "Network name (SSID)"
+msgstr "Сүлжээний нэр (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Нээлттэй сүлжээний хувьд нууц үгийг хоосон үлдээнэ үү. Сүлжээний яг нэрийг "
 "заавал оруулах шаардлагатай."
+
+msgid "Connection"
+msgstr "Холболт"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Одоогийн IPv4: {v4}\n"
+"Одоогийн IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Боломжгүй"
 
 msgid "Connect automatically"
 msgstr "Автоматаар холбогдох"
@@ -709,8 +771,33 @@ msgstr "Хаяг, DNS ба прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 хаяг"
+
+msgid "Netmask"
+msgstr "Сүлжээний маск"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 гарц"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 хаяг"
+
+msgid "Prefix length"
+msgstr "Прфиксийн урт"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 гарц"
+
+msgid "DNS servers"
+msgstr "DNS серверүүд"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Хайлтын домэйнүүд"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -722,6 +809,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Прокси"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Прокси серверүүд"
+
+msgid "Proxy exceptions"
+msgstr "Проксигийн онцгойлол"
+
 msgid "Apply connection settings"
 msgstr "Холболтын тохиргоог хэрэгжүүлэх"
 
@@ -730,6 +826,38 @@ msgstr "Нэмэлт замууд…"
 
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} нь түүнд хадгалсан нууц үгтэй хамт мартагдах болно. Дахин "
+"холбогдохын тулд түүнийг дахин оруулах шаардлагатай."
+
+msgid "Automatic (DHCP)"
+msgstr "Автомат (DHCP)"
+
+msgid "Manual"
+msgstr "Гараар"
+
+msgid "Disabled"
+msgstr "Идэвхгүй"
+
+msgid "Automatic"
+msgstr "Автомат"
+
+msgid "Automatic (PAC)"
+msgstr "Автомат (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / гэрчилгээ"
 
 msgid "Additional routes"
 msgstr "Нэмэлт замууд"
@@ -741,11 +869,35 @@ msgstr ""
 "Замуудыг энэ холболтын төлөө хадгалж, холбогдох үед сэргээнэ. Зөвхөн UFlinux "
 "Тохиргоогоор бүтээсэн замуудыг устгана."
 
+msgid "Reading the routes on this connection…"
+msgstr "Энэ холболтын замыг унших…"
+
 msgid "Add route"
 msgstr "Зам нэмэх"
 
 msgid "Save additional routes"
 msgstr "Нэмэлт замуудыг хадгалах"
+
+msgid "Every route needs a destination address."
+msgstr "Бүх замд очих хаяг хэрэгтэй."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Замын метрик нь 100 гэх мэт бүхэл тоо."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Энэ холболтын өмнө хадгалсан замуудыг унших боломжгүй."
+
+msgid "Read the saved routes again"
+msgstr "Хадгалсан замыг дахин унших"
+
+msgid "Destination (CIDR)"
+msgstr "Онох байрлал (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Гарц (заавал биш)"
+
+msgid "Metric"
+msgstr "Метрик"
 
 msgid "Remove route"
 msgstr "Замыг устгах"
@@ -771,6 +923,9 @@ msgstr "Файл сонго…"
 msgid "Import certificate or private key"
 msgstr "Гэрчилгээ эсвэл хувийн түлхүүр импортлох"
 
+msgid "Cannot read certificate"
+msgstr "Гэрчилгээг унших боломжгүй"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Аж ахуйн нэгж Wi-Fi"
 
@@ -781,42 +936,553 @@ msgstr ""
 "Серверийг баталгаажуулах шаардлагатай. CA гэрчилгээ болон серверийн домэйныг "
 "таны сүлжээний администратороос авна уу."
 
+msgid "Network name"
+msgstr "Сүлжээний нэр"
+
 msgid "Authentication"
 msgstr "Баталгаажуулалт"
+
+msgid "Identity"
+msgstr "Таниулбар"
+
+msgid "Anonymous identity (optional)"
+msgstr "Нэргүй таниулбар (заавал биш)"
+
+msgid "Server domain"
+msgstr "Серверийн домэйн"
+
+msgid "CA certificate"
+msgstr "CA гэрчилгээ"
+
+msgid "Client certificate (TLS)"
+msgstr "Клиентийн гэрчилгээ (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Клиентийн түлхүүр (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Түлхүүрийн нууц үг (заавал биш)"
 
 msgid "Save enterprise profile"
 msgstr "Аж ахуйн нэгжийн профайл хадгалах"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Хадгалсны дараа скан хийж, холболтын жагсаалтаар дамжуулан холбогдоно уу. "
 "ConnMan холболтыг удирдана; iwd хамгаалагдсан профайлыг уншина."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Хадгалагдсан сүүлийн сүлжээний тохиргоо болон нэвтрэх мэдээлэл энэ компьютерт"
-" хуулагдана."
+msgid "Cannot encode system operation"
+msgstr "Тохиргоог унших боломжгүй"
+
+msgid "Invalid system response"
+msgstr "Буруу цагийн бүс"
+
+msgid "Settings service is already running"
+msgstr "Тохиргооны үйлчилгээ аль хэдийн ажиллаж байна"
+
+msgid "The connection is no longer available"
+msgstr "Холболт одоо байхгүй"
+
+msgid "Invalid ConnMan properties"
+msgstr "Буруу холболт"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Буруу VPN холболтын жагсаалт"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Буруу VPN холболтын жагсаалт"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Скан хийхээс өмнө Wi-Fi-г асаана уу"
+
+msgid "Connection disappeared"
+msgstr "Холболт бүтэлгүйтсэн"
+
+msgid "Not a networking operation"
+msgstr "Сүлжээний үйлдэл биш"
+
+msgid "Invalid authentication response"
+msgstr "Баталгаажуулалтын хариу буруу"
+
+msgid "Authentication request expired"
+msgstr "Баталгаажуулалт шаардлагатай"
+
+msgid "Invalid desktop preferences"
+msgstr "Ажлын ширээний тохиргоо буруу"
+
+msgid "Missing parent directory"
+msgstr "Эцэг хавтас алга"
+
+msgid "Unsupported wallpaper image"
+msgstr "Дэмжигдээгүй ханын зургийн файл"
+
+msgid "No connected display has a usable mode"
+msgstr "Холбогдсон аль дэлгэцэд ч ашиглаж болох горим байхгүй"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Цонхны завсар 0-ээс 128 пикселийн хооронд байх ёстой"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Тэжээл хэмнэх, тэнцвэртэй, гүйцэтгэл сонгоно уу"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations off эсвэл auto сонгоно уу"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Ачаалалтын цэс харуулах эсвэл нуухыг сонгоно уу"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu menu эсвэл hidden сонгоно уу"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf боломжгүй"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Хадгалагдсан сүлжээний тохиргоог шилжүүлэхэд алдаа гарлаа. Тохиргоонд "
-"холболтоо тохируулна уу."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Нууц сүлжээ олдсонгүй. Нэр, дохио, радионы төлөвийг шалгаад дахин скан хийнэ үү."
 
-msgid "Unsupported storage mode"
-msgstr "Дэмжигдээгүй хадгалалтын горим"
+msgid "VPN is unavailable"
+msgstr "Аудио боломжгүй"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"Систем болон home нь тусдаа XFS нимгэн логик эзлэхүүн дээрх чөлөөтэй зайг "
-"хуваалцдаг."
+msgid "Incomplete split"
+msgstr "Хуваалт бүрэн биш"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Хавтан бүр өргөн, өндрийн дор хаяж 10% шаардана"
+
+msgid "Invalid split ratio"
+msgstr "Хуваалтын харьцаа буруу"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Хээнд хамгийн ихдээ 12 хавтан байж болно"
+
+msgid "Unexpected extra tiles"
+msgstr "Илүү дутуу хавтангууд байна"
+
+msgid "Invalid activation sensitivity"
+msgstr "Идэвхжүүлэлтийн мэдрэмж буруу"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Хамгийн ихдээ 24 хээ дэмжигдэнэ"
+
+msgid "Keep at least one layout visible"
+msgstr "Дор хаяж нэг хээ харагдах байдалтай байлга"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "1–48 тэмдэгтийн хээний нэр ашиглана уу"
+
+msgid "Choose a different layout name"
+msgstr "Өөр хээний нэр сонгоно уу"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Засахын тулд урьдчилсан тохиргоог хуулбарлана уу"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Хээг дор хаяж хоёр хавтангад хуваана уу"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0-ээс 100 хоорондын хувь сонгоно уу"
+
+msgid "Invalid connection"
+msgstr "Буруу холболт"
+
+msgid "Invalid Bluetooth device"
+msgstr "Буруу Bluetooth төхөөрөмж"
+
+msgid "Invalid VPN connection"
+msgstr "Буруу VPN холболт"
+
+msgid "Unsupported address property"
+msgstr "Дэмжигдээгүй хаягийн шинж чанар"
+
+msgid "Unsupported address method"
+msgstr "Дэмжигдээгүй хаягийн арга"
+
+msgid "Address family does not match"
+msgstr "Хаягийн бүлэг тохирохгүй байна"
+
+msgid "A manual address is required"
+msgstr "Гараар оруулсан хаяг шаардлагатай"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0-ээс 128 хоорондын IPv6 префикс сонгоно уу"
+
+msgid "A netmask is required"
+msgstr "Хаяг шаардлагатай"
+
+msgid "Invalid netmask"
+msgstr "Шилжүүлгэ буруу"
+
+msgid "Netmask must be contiguous"
+msgstr "Сүлжээний маск тасралтгүй байх ёстой"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS серверүүд IP хаяг байх ёстой"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Хайлтын домэйн буруу; ASCII/punycode нэр ашиглана уу"
+
+msgid "Invalid proxy method"
+msgstr "Прокси арга буруу"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Прокси тохиргоо HTTP эсвэл HTTPS URL ашиглах ёстой"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Прокси сервер буруу; багтаасан итгэмжлэл дэмжигдэхгүй"
+
+msgid "Use a destination in CIDR notation"
+msgstr "CIDR тэмдэглэгээтэй очиг ашиглана уу"
+
+msgid "Invalid route destination"
+msgstr "Замын префикс буруу"
+
+msgid "Invalid route prefix"
+msgstr "Замын префикс буруу"
+
+msgid "Invalid route gateway"
+msgstr "Замын префикс буруу"
+
+msgid "Route and gateway address families differ"
+msgstr "Зам болон gateway хаягийн бүлэг өөр"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Дэлгэцийн жагсаалт өөрчлөгдсөн; шинэчлээд дахин оролдоно уу"
+
+msgid "At least one display must remain enabled"
+msgstr "Дор хаяж нэг дэлгэцийг идэвхтэй байлгах ёстой"
+
+msgid "Duplicate display"
+msgstr "Давхардсан дэлгэц"
+
+msgid "Unknown display"
+msgstr "Үл мэдэгдэх аудио порт"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Дэлгэцийн хэмжээ, чиглэл эсвэл байрлал буруу"
+
+msgid "Choose an advertised display mode"
+msgstr "Санал болгож буй дэлгэцийн горим сонгоно уу"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Энэ нэгтгэгчид VRR хяналт байхгүй"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID 1–32 байт агуулах ёстой"
+
+msgid "Unsupported enterprise method"
+msgstr "Дэмжигдээгүй байгууллагын арга"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA гэрчилгээ болон баталгаажуулалтын серверийн домэйн шаардлагатай"
+
+msgid "Invalid enterprise credential field"
+msgstr "Байгууллагын итгэмжлэлийн талбар буруу"
+
+msgid "An identity is required"
+msgstr "Танигч шаардлагатай"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS нь үйлчлүүлэгчийн гэрчилгээ болон хувийн түлхүүр шаарддаг"
+
+msgid "A password is required"
+msgstr "Нууц үг шаардлагатай"
+
+msgid "Certificate/key is too large"
+msgstr "Гэрчилгээ/түлхүүр хэт том байна"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN холболт одоо байхгүй"
+
+msgid "Invalid VPN connection list"
+msgstr "Буруу VPN холболтын жагсаалт"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN холболтод 64 тэмдэгтийн нэр өгнө үү"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN сүүлийн цэг зөв хостын нэр эсвэл хаяг биш"
+
+msgid "Not a VPN action"
+msgstr "VPN үйлдэл биш"
+
+msgid "Boot configuration is busy"
+msgstr "Ачаалах тохиргоо завгүй байна"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Ачаалах хэсгээс ачаалалтын бичлэг олдсонгүй"
+
+msgid "This boot loader has no menu to show"
+msgstr "Энэ ачаалагцад харуулах цэс байхгүй"
+
+msgid "Monitor worker is unavailable"
+msgstr "Мониторын процесс амжилтгүй боллоо"
+
+msgid "Missing monitor worker output"
+msgstr "Мониторын процесс амжилтгүй боллоо"
+
+msgid "Monitor worker output failed"
+msgstr "Мониторын процесс амжилтгүй боллоо"
+
+msgid "Monitor worker failed"
+msgstr "Мониторын процесс амжилтгүй боллоо"
+
+msgid "Invalid monitor worker response"
+msgstr "Баталгаажуулалтын хариу буруу"
+
+msgid "Monitor hardware access requires root"
+msgstr "Мониторын аппарат руу нэвтрэхэд root хэрэгтэй"
+
+msgid "Invalid monitor request"
+msgstr "Горим буруу"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Монитор буруу гэрэлтүүлгийн муж илгээв"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Монитор энэ боломжийн бичих хяналт өгдөггүй"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Утга дэмжигдсэн мониторын хяналтын мужид орохгүй"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Монитор салсан эсвэл танигч өөрчлөгдсөн"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Монитор хүссэн гэрэлтүүлгийг хэрэгжүүлээгүй"
+
+msgid "This profile does not match the selected display"
+msgstr "Энэ профайл сонгосон дэлгэцтэй тохирохгүй"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Профайлд давхардсан мониторын боломж байна"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Профайлд сэргээх боломжгүй боломж байна"
+
+msgid "A driver operation is already running"
+msgstr "Тохиргооны үйлчилгээ аль хэдийн ажиллаж байна"
+
+msgid "PC setup is not pending"
+msgstr "Компьютерийн тохиргоо хүлээгдэж буйгүй"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "x86_64 дээр NVIDIA initramfs бэлтгэхэд root хэрэгтэй"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA цөм алга"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Буруу элементийн үйлчилгээ эсвэл зам"
+
+msgid "Invalid initramfs path"
+msgstr "Буруу элементийн үйлчилгээ эсвэл зам"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs алга"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA ачаалалтын бичлэгийг шилжүүлэхэд root хэрэгтэй"
+
+msgid "No GRUB configuration was found"
+msgstr "Ачаалах тохиргоо завгүй байна"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU тайлахыг өөрчлөхөөс өмнө NVIDIA жолоочийг суулгана уу"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Ачаалах бичлэгүүд UFlinux тохиргоо шиг харагдахгүй байна"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Ачаалалтын цэс үүсгэгч бичлэг үүсгээгүй"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard ачаалалтын бичлэг олдсонгүй"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA ачаалалтын бичлэгт буруу GPU тайлах байрлал байна"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Энэ үйлдэлд зөвшөөрлийн дүрэм тодорхойлоогүй байна"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Администраторын зөвшөөрлийг татгалзсан эсвэл цуцалсан"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Системийн үйлчилгээг root болгож D-Bus-аар идэвхжүүлэх ёстой"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Цагийг тохируулахаас өмнө автоматай цагийг унтраана уу"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Огноо 1970 болон 9999 хооронд байх ёстой"
+
+msgid "The kernel rejected the clock change"
+msgstr "Цагийн өөрчлөлтийг цөм татгалзав"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux нь NVIDIA драйверыг татаж авна. Ашиглахын тулд тохируулгын дараа "
-"дахин эхлүүлнэ. Анхны kernel нь эхлэлтийн цэсэнд байх боломжтой хэвээр байна."
+"1–32 байтын SSID, 8–63 тэмдэгтийн нууц үг ашиглана уу, эсвэл нээлттэй "
+"сүлжээнд нууц үг хэрэггүй"
+
+msgid "Unknown operation"
+msgstr "Үйлдлийг танихгүй"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Суулгасан IANA цагийн бүс сонгоно уу"
+
+msgid "Timezone data is unavailable"
+msgstr "Аудио боломжгүй"
+
+msgid "Unknown timezone"
+msgstr "Үйлдлийг танихгүй"
+
+msgid "Invalid timezone data"
+msgstr "Цагийн бүсийн өгөгдөл буруу"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Хамгаалагдсан төлөвийн лавлах тэмдэглэгээний холбоос байж болохгүй"
+
+msgid "Invalid certificate path"
+msgstr "Буруу элементийн үйлчилгээ эсвэл зам"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Хамгаалагдсан гэрчилгээний танигч буруу"
+
+msgid "Power management is busy"
+msgstr "Тэжээлийн удирдлага завгүй байна"
+
+msgid "TLP is not installed"
+msgstr "TLP суулгаагүй"
+
+msgid "TLP did not report the requested power profile"
+msgstr "Тэжээлийн профайлыг TLP мэдээлээгүй"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "Энэ системд унтах горим байхгүй; Унтраах эсвэл Юм хийхгүй сонгоно уу"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Энэ системд унтах горим байхгүй"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Системийн тэжээлийн хориглолуудыг шалгаж чадсангүй"
+
+msgid "A running application is blocking this power action"
+msgstr "Ажиллаж буй програм энэ тэжээлийн үйлдлийг хааж байна"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Энэ дүрслэлээс CUPS тестийн хуудас алга"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "1-ээс 127 тэмдэгтийн принтерийн нэр ашиглана уу"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Принтерийн нэр үсэг эсвэл цифрээр эхлэх ёстой"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Принтерийн нэрэнд зөвхөн үсэг, цифр, цэг, доогуур зураас, заах тэмдэгт "
+"ашиглана уу"
+
+msgid "The device address is not usable"
+msgstr "Төхөөрөмжийн хаяг ашиглахад тохиромжгүй"
+
+msgid "Choose a supported device address from the list"
+msgstr "Жагсаалтаас дэмжигдсэн төхөөрөмжийн хаяг сонгоно уу"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS принтерийг татгалзав. Хаягийг шалгаад дахин оролдоно уу."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Сканерын тохиргоог бэлтгэж чадсангүй"
+
+msgid "Invalid ConnMan service list"
+msgstr "Буруу VPN холболтын жагсаалт"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Нэг холболтод хамгийн ихдээ 32 нэмэлт зам дэмжигдэнэ"
+
+msgid "Route worker unavailable"
+msgstr "Сүлжээ ашиглах боломжгүй"
+
+msgid "Route worker failed"
+msgstr "Мониторын процесс амжилтгүй боллоо"
+
+msgid "Simulated authorization loss"
+msgstr "Зөвшөөрөл алдагдсаныг дуурайлгав"
+
+msgid "Invalid network interface"
+msgstr "Шилжүүлгэ буруу"
+
+msgid "Network interface disappeared"
+msgstr "Сүлжээний интерфэйс алга боллоо"
+
+msgid "Invalid route"
+msgstr "Горим буруу"
+
+msgid "Invalid prefix"
+msgstr "Замын префикс буруу"
+
+msgid "Invalid gateway"
+msgstr "IPv4 гарц"
+
+msgid "No route acknowledgement received"
+msgstr "Замын зөвшөөрлийн баталгаа аваагүй"
+
+msgid "An equivalent route already exists"
+msgstr "Ижил чиглэлын зам аль хэдийн байна"
+
+msgid "Install UFlinux on this computer"
+msgstr "Энэ компьютерт UFlinux суулга"
+
+#~ msgid "Refresh"
+#~ msgstr "Шинэчлэх"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Ачаалах хуваарилалт нь FAT32 байх ёстой"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC нь PReP ачаалах хуваарилалтыг шаардана"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Дискэнд нийцтэй BIOS ачаалах зохион байгуулалт байхгүй"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Сонгосон диск дээр тусдаа нийцтэй үндсэн болон ачаалах хуваарилалтыг сонго"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Бэлтгэгдсэн үндсэн хуваарилалтыг сонго"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Root файл систем"
+
+#~ msgid "Root and boot"
+#~ msgstr "Үндсэн болон ачаалах"
+
+#~ msgid "Root partition"
+#~ msgstr "Root хуваалт"
+
+#~ msgid "Boot partition"
+#~ msgstr "Бут хуваалт"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Бут файлууд болон бутлагч секторууд солигдож болно."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Бэлтгэсэн партиционуудыг ашигла"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Гарын товчны зөөврийн компьютерээ туршихын тулд энд бичнэ үү"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Сүлжээнүүдийг сканлах"
+
+#~ msgid "Power Off"
+#~ msgstr "Унтраах"

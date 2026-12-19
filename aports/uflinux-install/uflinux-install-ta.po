@@ -21,30 +21,6 @@ msgstr "uflinux-install: தோல்வியடைந்த படி எந�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: தோல்வியடைந்த படி இதன் பிறகு நின்றது:"
 
-msgid "Unsupported root filesystem"
-msgstr "ஆதரிக்கப்படாத ரூட் ஃபைல்சிஸ்டம்"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"இயங்கும் கெர்னலால் {requested}-ஐ மவுண்ட் செய்ய முடியாது; இந்த இயந்திரம் "
-"{supported} எனப் பொருத்தப்படுகிறது"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"இயங்கும் கெர்னலால் {requested}-ஐ மவுண்ட் செய்ய முடியாது, மேலும் இந்த "
-"இன்ஸ்டாலர் எழுதும் எந்த ரூட் ஃபைல்சிஸ்டமும் கிடைக்கவில்லை"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"இயங்கும் கெர்னல் இந்த ஃபைல்சிஸ்டங்களில் எதையும் ஆதரிக்கவில்லை: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: இலக்கில் var/log/apk.log எதுவும் இல்லை"
 
@@ -69,8 +45,7 @@ msgstr "{path} என்பது {filesystem} ஆக நிறுவப்ப�
 #, python-brace-format
 msgid "{path} must be writable and have a filesystem UUID"
 msgstr ""
-"{path} எழுதக்கூடியதாக இருக்க வேண்டும் மற்றும் ஒரு ஃபைல்சிஸ்டம் UUID "
-"கொண்டிருக்க வேண்டும்"
+"{path} எழுதக்கூடியதாக இருக்க வேண்டும் மற்றும் ஒரு ஃபைல்சிஸ்டம் UUID கொண்டிருக்க வேண்டும்"
 
 #, python-brace-format
 msgid "{path} must be backed by a block device"
@@ -79,8 +54,7 @@ msgstr "{path} ஒரு பிளாக் சாதனத்தால் ஆ�
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"GPT-இல் BIOS-க்கு குறைந்தது 1 MiB அளவுள்ள ஒரு பிரத்யேக BIOS பூட் பார்டிஷன் "
-"தேவை"
+"GPT-இல் BIOS-க்கு குறைந்தது 1 MiB அளவுள்ள ஒரு பிரத்யேக BIOS பூட் பார்டிஷன் தேவை"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "MBR-இல் BIOS-க்கு முதல் பார்டிஷனுக்கு முன் குறைந்தது 1 MiB தேவை"
@@ -89,11 +63,13 @@ msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
 msgstr ""
-"/boot EFI பார்டிஷன் வகையுடன் நேரடியாக இணைக்கப்பட்ட EFI சிஸ்டம் பார்டிஷனாக "
-"இருக்க வேண்டும்"
+"/boot EFI பார்டிஷன் வகையுடன் நேரடியாக இணைக்கப்பட்ட EFI சிஸ்டம் பார்டிஷனாக இருக்க வேண்டும்"
 
 msgid "Run this installer with doas from the live session"
 msgstr "இந்த நிறுவுநரை லைவ் செஷனிலிருந்து doas-உடன் இயக்கவும்"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM நிறுவல் தனிப்பட்ட அமைப்புகளை முதல் பூட்டுக்கு ஒத்திவைக்கிறது"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live அல்லது greetd ஆகியவற்றைத்"
@@ -108,9 +84,8 @@ msgstr "நிறுவல் ரூட்டாக லைவ் சிஸ்ட
 msgid "/boot must be a separate filesystem"
 msgstr "/boot தனி ஃபைல்சிஸ்டமாக இருக்க வேண்டும்"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"பூட் மற்றும் லாஸ்ட்+ஃபவுண்ட் தவிர, இலக்கு ரூட் காலியாக இருக்க வேண்டும்"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "இலக்கு மூலம் home, boot மற்றும் lost+found தவிர காலியாக இருக்க வேண்டும்"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -158,20 +133,127 @@ msgstr "BIOS பூட் டிஸ்க் பார்டிஷன் அட�
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot ஆக FAT32 இருக்க வேண்டும்"
 
+msgid "Target home must be empty"
+msgstr "இலக்கு home காலியாக இருக்க வேண்டும்"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA மதிப்பாய்வுக்குப் பிறகு ஹார்ட்வேர் மாற்றப்பட்டுள்ளது"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI மாறிகள் கிடைக்கவில்லை; UEFI பயன்முறையில் நிறுவுநரை இயக்கவும்"
 
-msgid "Unsupported software suite"
-msgstr "ஆதரவற்ற மென்பொருள் தொகுப்பு"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "கையொப்பமிடப்பட்ட நிறுவல் ஊடகக் களஞ்சியம் கிடைக்கவில்லை"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "நிறுவல் ஊடகத்தில் அதன் கெர்னல் களஞ்சியம் இல்லை"
+
+msgid "Signed installation media index is missing"
+msgstr "நிறுவல் ஊடகத்தின் கையொப்பமிட்ட சுட்டி காணப்படவில்லை"
+
+msgid "NVIDIA initramfs is missing"
+msgstr "NVIDIA initramfs இல்லை"
+
+msgid "Unexpected boot menu layout"
+msgstr "எதிர்பாராத பூட் மெனு அமைப்பு"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "தெரிவிக்கப்படாத NVIDIA GPU திறப்பு இயல்புநிலை"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"சேமிக்கப்பட்ட நெட்வொர்க் அமைவுகளை மாற்ற முடியவில்லை. உங்கள் இணைப்பை அமைவுகளில் அமைக்கவும்."
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "லைவ் கணக்கு மாசுபாடு கண்டறியப்பட்டது; இந்த நிறுவலை இயக்க வேண்டாம்"
+
+msgid "Installed kernel modules are missing; cannot build initramfs"
+msgstr "நிறுவப்பட்ட கெர்னல் தொகுதிகள் இல்லை; initramfs-ஐ"
+
+msgid "Skipped software"
+msgstr "தவிர்க்கப்பட்ட மென்பொருள்"
+
+msgid "The installer backend requires the UFLinux live session"
+msgstr "இன்ஸ்டாலர் பேக்எண்டுக்கு UFLinux லைவ் செஷன் தேவை"
+
+msgid "Invalid installer target"
+msgstr "செல்லாத நிறுவுநர் இலக்கு"
+
+msgid "Install to mounted, preformatted partitions without formatting them."
+msgstr ""
+"மவுண்ட் செய்யப்பட்ட, முன்கூட்டியே வடிவமைக்கப்பட்ட பார்டிஷன்களில் அவற்றை வடிவமைக்காமல் நிறுவு."
+
+msgid "Options"
+msgstr "தேர்வுகள்"
+
+msgid "Show this help message and exit."
+msgstr "இந்த உதவி செய்தியைக் காட்டி வெளியேறு."
+
+msgid "Mount point of the installation root."
+msgstr "நிறுவல் ரூட்டின் மவுண்ட் புள்ளி."
+
+msgid "Let the owner complete setup on first boot."
+msgstr "முதல் பூட்டில் உரிமையாளர் அமைப்பை முடிக்க அனுமதி."
+
+msgid "User name for the new account."
+msgstr "புதிய கணக்கிற்கான பயனர் பெயர்."
+
+msgid "Host name for the installed system."
+msgstr "நிறுவப்பட்ட அமைப்பிற்கான ஹோஸ்ட் பெயர்."
+
+msgid "Whole disk to use for the bootloader."
+msgstr "பூட்லோடருக்குப் பயன்படுத்த முழு டிஸ்க்."
+
+msgid "Select the boot mode."
+msgstr "பூட் முறையைத் தேர்ந்தெடு."
+
+msgid "Print the installation plan and exit."
+msgstr "நிறுவல் திட்டத்த"
+
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "ஊடகத்திலிருந்து நிறுவிய பிறகு ஒரு மென்பொருள் தொகுப்பைப் பதிவி"
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "ஆஃப்லைன். NVIDIA டிரைவரை பின்னர் அமைப்புகளில் நிறுவவும்."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "சேமிக்கப்பட்ட நெட்‌வொர்க் அமைவுகள் மற்றும் அடையாளங்கள் இந்த கணினிக்கு நகலெடுக்கப்படும்."
+
+#, python-brace-format
+msgid ""
+"Existing files in the target boot filesystem may be replaced.\n"
+"Type {confirmation} to install: "
+msgstr ""
+"இலக்கு பூட் ஃபைல்சிஸ்டத்தில் உள்ள தற்போதுள்ள கோப்புகள் மாற்றப்படலாம்.\n"
+" நிறுவ �{confirmation} என தட்டச்சு செய்யவும்: "
+
+msgid "Installation cancelled"
+msgstr "நிறுவல் ரத்து செய்யப்பட்டது"
+
+#, python-brace-format
+msgid "Password for {user}: "
+msgstr "{user}-க்கான கடவுச்சொல்: "
+
+msgid "Use at least eight characters, without colons or newlines"
+msgstr "குறைந்தது எட்டு எழுத்துக்களைப் பயன்படுத்தவும், காலன்கள் அல்லது புதிய வரிகள் இல்லாமல்"
+
+msgid "Repeat password: "
+msgstr "கடவுச்சொல்லை மீண்டும் உள்ளிடவும்: "
+
+msgid "Passwords do not match"
+msgstr "கடவுச்சொற்கள் பொருந்தவில்லை"
+
+msgid "Another UFLinux installation is already running"
+msgstr "மற்றொரு UFLinux நிறுவல் ஏற்கனவே இயங்கிக் கொண்டிருக்கிறது"
+
+msgid "Installation complete. Unmount the target filesystems before rebooting."
+msgstr ""
+"நிறுவல் முடிந்தது. மறுதொடக்கம் செய்வதற்கு முன் இலக்கு ஃபைல்சிஸ்டங்களை அன்மவுண்ட் செய்யவும்."
+
+msgid "Unsupported software suite"
+msgstr "ஆதரவற்ற மென்பொருள் தொகுப்பு"
 
 msgid "Preparing storage"
 msgstr "சேமிப்பகத"
@@ -197,132 +279,36 @@ msgstr "விருப்பத்தேர்வு மென்பொரு�
 msgid "Retry? [y/N] "
 msgstr "மீண்டும் முயற்சி? [y/N] "
 
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA கெர்னல் இல்லை"
-
-msgid "NVIDIA initramfs is missing"
-msgstr "NVIDIA initramfs இல்லை"
-
-msgid "Unexpected boot menu layout"
-msgstr "எதிர்பாராத பூட் மெனு அமைப்பு"
-
-msgid "Live account contamination detected; do not boot this installation"
-msgstr "லைவ் கணக்கு மாசுபாடு கண்டறியப்பட்டது; இந்த நிறுவலை இயக்க வேண்டாம்"
-
-msgid "Installed kernel modules are missing; cannot build initramfs"
-msgstr "நிறுவப்பட்ட கெர்னல் தொகுதிகள் இல்லை; initramfs-ஐ"
-
-msgid "Skipped software"
-msgstr "தவிர்க்கப்பட்ட மென்பொருள்"
-
-msgid "The installer backend requires the UFLinux live session"
-msgstr "இன்ஸ்டாலர் பேக்எண்டுக்கு UFLinux லைவ் செஷன் தேவை"
-
-msgid "Invalid installer target"
-msgstr "செல்லாத நிறுவுநர் இலக்கு"
-
-msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"மவுண்ட் செய்யப்பட்ட, முன்கூட்டியே வடிவமைக்கப்பட்ட பார்டிஷன்களில் அவற்றை "
-"வடிவமைக்காமல் நிறுவு."
-
-msgid "Options"
-msgstr "தேர்வுகள்"
-
-msgid "Show this help message and exit."
-msgstr "இந்த உதவி செய்தியைக் காட்டி வெளியேறு."
-
-msgid "Mount point of the installation root."
-msgstr "நிறுவல் ரூட்டின் மவுண்ட் புள்ளி."
-
-msgid "User name for the new account."
-msgstr "புதிய கணக்கிற்கான பயனர் பெயர்."
-
-msgid "Host name for the installed system."
-msgstr "நிறுவப்பட்ட அமைப்பிற்கான ஹோஸ்ட் பெயர்."
-
-msgid "Whole disk to use for the bootloader."
-msgstr "பூட்லோடருக்குப் பயன்படுத்த முழு டிஸ்க்."
-
-msgid "Select the boot mode."
-msgstr "பூட் முறையைத் தேர்ந்தெடு."
-
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr "ரூட் ஃபைல்சிஸ்டம்; இந்த இயந்திரத்தின் கெர்னலால் மவுண்ட் செய்யக்க"
-
-msgid "Print the installation plan and exit."
-msgstr "நிறுவல் திட்டத்த"
-
-msgid "Download a software suite after installing from media. May be repeated."
-msgstr "ஊடகத்திலிருந்து நிறுவிய பிறகு ஒரு மென்பொருள் தொகுப்பைப் பதிவி"
-
-msgid "Offline. Install the NVIDIA driver later in Settings."
-msgstr "ஆஃப்லைன். NVIDIA டிரைவரை பின்னர் அமைப்புகளில் நிறுவவும்."
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "ஆதரிக்கப்படாத ரூட் ஃபைல்சிஸ்டம்"
 
 #, python-brace-format
-msgid ""
-"Existing files in the target boot filesystem may be replaced.\n"
-"Type {confirmation} to install: "
-msgstr ""
-"இலக்கு பூட் ஃபைல்சிஸ்டத்தில் உள்ள தற்போதுள்ள கோப்புகள் மாற்றப்படலாம்.\n"
-" நிறுவ �{confirmation} என தட்டச்சு செய்யவும்: "
-
-msgid "Installation cancelled"
-msgstr "நிறுவல் ரத்து செய்யப்பட்டது"
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "இயங்கும் கெர்னலால் {requested}-ஐ மவுண்ட் செய்ய முடியாது; இந்த இயந்திரம் {supported} "
+#~ "எனப் பொருத்தப்படுகிறது"
 
 #, python-brace-format
-msgid "Password for {user}: "
-msgstr "{user}-க்கான கடவுச்சொல்: "
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "இயங்கும் கெர்னலால் {requested}-ஐ மவுண்ட் செய்ய முடியாது, மேலும் இந்த இன்ஸ்டாலர் "
+#~ "எழுதும் எந்த ரூட் ஃபைல்சிஸ்டமும் கிடைக்கவில்லை"
 
-msgid "Use at least eight characters, without colons or newlines"
-msgstr ""
-"குறைந்தது எட்டு எழுத்துக்களைப் பயன்படுத்தவும், காலன்கள் அல்லது புதிய வரிகள் "
-"இல்லாமல்"
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "இயங்கும் கெர்னல் இந்த ஃபைல்சிஸ்டங்களில் எதையும் ஆதரிக்கவில்லை: {filesystems}"
 
-msgid "Repeat password: "
-msgstr "கடவுச்சொல்லை மீண்டும் உள்ளிடவும்: "
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "பூட் மற்றும் லாஸ்ட்+ஃபவுண்ட் தவிர, இலக்கு ரூட் காலியாக இருக்க வேண்டும்"
 
-msgid "Passwords do not match"
-msgstr "கடவுச்சொற்கள் பொருந்தவில்லை"
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA கெர்னல் இல்லை"
 
-msgid "Another UFLinux installation is already running"
-msgstr "மற்றொரு UFLinux நிறுவல் ஏற்கனவே இயங்கிக் கொண்டிருக்கிறது"
-
-msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr ""
-"நிறுவல் முடிந்தது. மறுதொடக்கம் செய்வதற்கு முன் இலக்கு ஃபைல்சிஸ்டங்களை "
-"அன்மவுண்ட் செய்யவும்."
-
-
-msgid "Let the owner complete setup on first boot."
-msgstr "முதல் பூட்டில் உரிமையாளர் அமைப்பை முடிக்க அனுமதி."
-
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM நிறுவல் தனிப்பட்ட அமைப்புகளை முதல் பூட்டுக்கு ஒத்திவைக்கிறது"
-
-msgid "Signed installation media index is missing"
-msgstr "நிறுவல் ஊடகத்தின் கையொப்பமிட்ட சுட்டி காணப்படவில்லை"
-
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"சேமிக்கப்பட்ட நெட்வொர்க் அமைவுகளை மாற்ற முடியவில்லை. உங்கள் இணைப்பை "
-"அமைவுகளில் அமைக்கவும்."
-
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"சேமிக்கப்பட்ட நெட்‌வொர்க் அமைவுகள் மற்றும் அடையாளங்கள் இந்த கணினிக்கு "
-"நகலெடுக்கப்படும்."
-
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"இலக்கு மூலம் home, boot மற்றும் lost+found தவிர காலியாக இருக்க வேண்டும்"
-
-msgid "Target home must be empty"
-msgstr "இலக்கு home காலியாக இருக்க வேண்டும்"
-
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "தெரிவிக்கப்படாத NVIDIA GPU திறப்பு இயல்புநிலை"
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr "ரூட் ஃபைல்சிஸ்டம்; இந்த இயந்திரத்தின் கெர்னலால் மவுண்ட் செய்யக்க"

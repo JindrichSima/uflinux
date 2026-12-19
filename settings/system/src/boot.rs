@@ -33,7 +33,7 @@ pub(crate) fn lock() -> Result<fs::File> {
         .open("/run/uflinux-settings-boot.lock")
         .map_err(|error| error.to_string())?;
     if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
-        return Err("Boot configuration is busy".into());
+        return Err(crate::mark("Boot configuration is busy").into());
     }
     Ok(file)
 }
@@ -465,7 +465,7 @@ pub fn set(enabled: bool) -> Result<Boot> {
     };
     let directory = locate(true)?;
     if entries(&directory.root).is_empty() {
-        return Err("No boot entries were found on the boot partition".into());
+        return Err(crate::mark("No boot entries were found on the boot partition").into());
     }
     files::atomic(Path::new(POLICY), render_policy(policy).as_bytes(), 0o644)?;
     let (changed, mut failure) = rewrite_all(&directory.root, |text, kind| {
@@ -498,11 +498,11 @@ pub fn set_menu(visible: bool) -> Result<Boot> {
     };
     let directory = locate(true)?;
     if entries(&directory.root).is_empty() {
-        return Err("No boot entries were found on the boot partition".into());
+        return Err(crate::mark("No boot entries were found on the boot partition").into());
     }
     let (grub, recorded) = observed_menu(&directory.root)?;
     if !grub {
-        return Err("This boot loader has no menu to show".into());
+        return Err(crate::mark("This boot loader has no menu to show").into());
     }
     if recorded.iter().all(|value| value.is_none()) {
         return Err(if recorded.is_empty() {

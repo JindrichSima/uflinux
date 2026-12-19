@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Qayta ishga tushirish"
+
+msgid "Shut down"
+msgstr "O‘chirish"
+
 msgid "Installer request too large"
 msgstr "Oʻrnatuvchi soʻrovi xoʻra katta"
 
@@ -84,8 +91,7 @@ msgstr "Oʻchirish"
 msgid "Finish setup"
 msgstr "Sozlashni yakunlash"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Sozlash boshqa konsolda davom etmoqda. Sozlashni oʻsha yerda yakunlang yoki "
 "«Xush kelibsiz» ekraniga qayting."
@@ -284,22 +290,14 @@ msgstr "Tarjima mavjud"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Surish · Enter Tanlash · Esc Bekor qilish"
 
-msgid "Type here to test your keyboard"
-msgstr "Klaviaturani sinash uchun shu yerga yozing"
+msgid "Keyboard layout unavailable"
+msgstr "Klaviatura rasadmidi mavjud emas"
 
 msgid "Sign in with your new account to continue."
 msgstr "Davom etish uchun yangi hisobingiz bilan kiring."
 
 msgid "UFlinux Setup"
 msgstr "UFlinuxʼni sozlash"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Quvvat"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Qayta ishga tushirish"
 
 msgid "Choose your language to get started."
 msgstr "Boshlash uchun tilni tanlang."
@@ -330,15 +328,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux ish stoli foydalanishga tayyor."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Ulandi"
-
-msgid "Disconnected"
-msgstr "Ulanish uzilgan"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Wi-Fi"
-msgstr "Wi-fi"
+msgid "Power"
+msgstr "Quvvat"
 
 msgid "Regional preview"
 msgstr "Hududiy formatlarni oldindan koʻrish"
@@ -369,29 +360,18 @@ msgstr "Nom yoki kod boʻyicha qidirish"
 msgid "Clear search"
 msgstr "Qidirishni tozalash"
 
-msgid "Keyboard layout unavailable"
-msgstr "Klaviatura rasadmidi mavjud emas"
-
 msgid "Partially translated · English fallback"
 msgstr "Qisman tarjima qilingan · qolgan matn ingliz tilida"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux tarjima mavjud boʻlmagan joylarda inglis tilidan foydalanadi"
 
-msgid "Resume setup with the original user name"
-msgstr "Sozlashni dastlabki foydalanuvchi nomi bilan davom ettiring"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Hali band boʻlmagan foydalanuvchi nomini tanlang"
-
-msgid "Power Off"
-msgstr "Oʻchirish"
-
-msgid "Shut down"
-msgstr "O‘chirish"
-
 msgid "Connections"
 msgstr "Ulanishlar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Wi-Fi"
+msgstr "Wi-fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -402,8 +382,8 @@ msgstr "Tarmoqlashtirish oʻchirilgan"
 msgid "No network adapters found"
 msgstr "Tarmoq adapterlari topilmadi"
 
-msgid "Refresh"
-msgstr "Yangilash"
+msgid "Scan"
+msgstr "Skanerlash"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi ni qoʻshish uchun apparat kalitini ishlating."
@@ -422,9 +402,6 @@ msgstr "Korporativ Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Mavjud tarmoqlar"
-
-msgid "Scan"
-msgstr "Skanerlash"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan simli uloshuvlarni avtomatik ravishda sozlaydi."
@@ -447,20 +424,58 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN uloshuvi"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Ulandi"
+
 msgid "Connecting…"
 msgstr "Ulanish…"
 
 msgid "Connection failed"
 msgstr "Ulanish amalga oshmadi"
 
+msgid "Disconnected"
+msgstr "Ulanish uzilgan"
+
 msgid "Remove"
 msgstr "Oʻchirish"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} ro'yxatdan olib tashlanadi. Import qilgan faylingiz joyida qoladi, "
+"shuning uchun uni qayta qo'shishingiz mumkin."
+
+msgid "Remove this VPN connection?"
+msgstr "Ushbu VPN ulanishi olib tashlansinmi?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfiguratsiyada [Interface] qiymati yo‘q"
 
 msgid "Open"
 msgstr "Oching"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard sozlamasini import qilish"
+
+msgid "Cannot read the configuration"
+msgstr "Konfiguratsiyani o‘qib bo‘lmadi"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfiguratsiya UTF-8 matn bo‘lishi kerak"
+
+msgid "The configuration file is too large"
+msgstr "Konfiguratsiya fayli juda katta"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] va [Peer] bo‘limlari bor WireGuard mijoz "
+"konfiguratsiyasi kutilgan edi"
 
 msgid "Confirm VPN connection"
 msgstr "VPN uloshuvini tasdiqlash"
@@ -470,6 +485,36 @@ msgid ""
 msgstr ""
 "Saqlashdan oldin tunnelni koʻrib chiqing. ConnMan uni saqlaydi va talab "
 "boʻlganda ulanadi."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Endpoint host"
+msgstr "Oxirgi host"
+
+msgid "Private key"
+msgstr "Shaxsiy kalit"
+
+msgid "Server public key"
+msgstr "Serverning ochiq kaliti"
+
+msgid "Tunnel address"
+msgstr "Tunnel manzili"
+
+msgid "Allowed IPs"
+msgstr "Ruxsat etilgan IP"
+
+msgid "Preshared key (optional)"
+msgstr "Oldindan ulashilgan kalit (ixtiyoriy)"
+
+msgid "Local port (optional)"
+msgstr "Mahalliy port (ixtiyoriy)"
+
+msgid "Endpoint port (optional)"
+msgstr "Oxirgi nuqta porti (ixtiyoriy)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Ulanishni saqlash soniyalari (ixtiyoriy)"
 
 msgid "Save VPN connection"
 msgstr "VPN uloshuvini saqlash"
@@ -489,6 +534,12 @@ msgstr "Wi-Fi tarmoqlari topilmadi"
 msgid "No wired connections"
 msgstr "Simli ulanishlar yoʻq"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Yana {count} ta tarmoq ro'yxatda ko'rsatilmagan"
+msgstr[1] "Yana {count} ta tarmoq ro'yxatda ko'rsatilmagan"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikatsiyasi"
 
@@ -502,12 +553,31 @@ msgstr "Parol iborasi"
 msgid "Join hidden Wi-Fi"
 msgstr "Yashirin Wi-Fi ga qoʻshilish"
 
+msgid "Network name (SSID)"
+msgstr "Tarmoq nomi (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Ochiq tarmoq uchun parolni boʻsh qoldiring. Tarmoqning aniq nomi talab "
 "qilinadi."
+
+msgid "Connection"
+msgstr "Ulanish"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Joriy IPv4: {v4}\n"
+"Joriy IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Mavjud emas"
 
 msgid "Connect automatically"
 msgstr "Avtomatik ravishda ulanish"
@@ -518,8 +588,32 @@ msgstr "Manzillar, DNS va proksi"
 msgid "IPv4"
 msgstr "IPv4 tarmoq ulanishi"
 
+msgid "IPv4 address"
+msgstr "IPv4 manzili"
+
+msgid "Netmask"
+msgstr "Tarmoq niqobi"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 shlyuzi"
+
 msgid "IPv6"
 msgstr "IPv6 tarmoq ulanishi"
+
+msgid "IPv6 address"
+msgstr "IPv6 manzili"
+
+msgid "Prefix length"
+msgstr "Prefiks uzunligi"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 shlyuzi"
+
+msgid "DNS servers"
+msgstr "DNS serverlari"
+
+msgid "Search domains"
+msgstr "Qidiruv domenlari"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -531,6 +625,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proxy serverlar"
+
+msgid "Proxy exceptions"
+msgstr "Proxy istisnolari"
+
 msgid "Apply connection settings"
 msgstr "Ulanish sozlamalarini qoʻllash"
 
@@ -539,6 +642,38 @@ msgstr "Qoʻshimcha yoʻllar…"
 
 msgid "Forget this connection"
 msgstr "Ushbu ulanishni unutmoq"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} unga saqlangan parol bilan birga unutib qo'yiladi. Qayta ulanish "
+"uchun uni yana kiritishingiz kerak bo'ladi."
+
+msgid "Automatic (DHCP)"
+msgstr "Avomatik (DHCP)"
+
+msgid "Manual"
+msgstr "Qoʻlda"
+
+msgid "Disabled"
+msgstr "Oʻchirilgan"
+
+msgid "Automatic"
+msgstr "Avomatik"
+
+msgid "Automatic (PAC)"
+msgstr "Avomatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikat"
 
 msgid "Additional routes"
 msgstr "Qoʻshimcha yoʻllar"
@@ -550,11 +685,36 @@ msgstr ""
 "Marshrutlar shunga saqlanadi va ulanishda tiklanadi. Faqat UFlinux "
 "Sozlamalari tomonidan yaratilgan marshrutlar oʻchiriladi."
 
+msgid "Reading the routes on this connection…"
+msgstr "Ushbu ulanish yo'nalishlarini o'qish…"
+
 msgid "Add route"
 msgstr "Yoʻl qoʻshish"
 
 msgid "Save additional routes"
 msgstr "Qoʻshimcha yoʻllarni saqlash"
+
+msgid "Every route needs a destination address."
+msgstr "Har bir marshrutga manzil manzili kerak."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Marshrut metrikasi butun son, masalan 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Ushbu ulanish uchun allaqachon saqlangan yo'nalishlarni o'qib bo'lmadi."
+
+msgid "Read the saved routes again"
+msgstr "Saqlangan yo'nalishlarni qayta o'qish"
+
+msgid "Destination (CIDR)"
+msgstr "Manzil (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Shlyuz (ixtiyoriy)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Yoʻlni olib tashlash"
@@ -580,6 +740,9 @@ msgstr "Fayl tanlash…"
 msgid "Import certificate or private key"
 msgstr "Sertifikat yoki maxfiy kalidni import qilish"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikatni o'qib bo'lmadi"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Korporativ Wi-Fi"
 
@@ -590,15 +753,54 @@ msgstr ""
 "Serverni tasdiqlash talab qilinadi. CA sertifikati va server domenini tarmoq "
 "administratoridan oling."
 
+msgid "Network name"
+msgstr "Tarmoq nomi"
+
 msgid "Authentication"
 msgstr "Avtentifikatsiya"
+
+msgid "Identity"
+msgstr "Identifikator"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonim identifikator (ixtiyoriy)"
+
+msgid "Server domain"
+msgstr "Server domeni"
+
+msgid "CA certificate"
+msgstr "CA sertifikati"
+
+msgid "Client certificate (TLS)"
+msgstr "Mijoz sertifikati (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Mijoz kaliti (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Kalit paroli (ixtiyoriy)"
 
 msgid "Save enterprise profile"
 msgstr "Korporativ profilni saqlash"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Saqlagandan soʻng, ulanish roʻyxati orqali skanerlab, ulanish. ConnMan "
 "ulanishni boshqaradi; iwd himoyalangan profilni oʻqiydi."
+
+msgid "Resume setup with the original user name"
+msgstr "Sozlashni dastlabki foydalanuvchi nomi bilan davom ettiring"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Hali band boʻlmagan foydalanuvchi nomini tanlang"
+
+#~ msgid "Refresh"
+#~ msgstr "Yangilash"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Klaviaturani sinash uchun shu yerga yozing"
+
+#~ msgid "Power Off"
+#~ msgstr "Oʻchirish"

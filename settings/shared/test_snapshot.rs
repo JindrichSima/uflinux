@@ -103,10 +103,7 @@ pub fn fixture() -> Snapshot {
         status: "Charging".into(),
         ..Default::default()
     });
-    for (name, percent, ddc) in [
-        ("Built-in display", 75., false),
-        ("card0-DP-2", 55., true),
-    ] {
+    for (name, percent, ddc) in [("Built-in display", 75., false), ("card0-DP-2", 55., true)] {
         s.displays.brightness.push(Brightness {
             id: name.into(),
             name: name.into(),

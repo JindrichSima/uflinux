@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Bosnian\n"
@@ -9,7 +10,11 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Razmaci između prozora moraju biti između 0 i 128 piksela"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +25,18 @@ msgstr "Prozor (samo za snimke ekrana)"
 
 msgid "Area"
 msgstr "Područje"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Odaberite štednju energije, uravnotežen ili izvedba"
+
+msgid "Choose mitigations off or auto"
+msgstr "Odaberite za mitigations vrijednost off ili auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Odaberite prikazivanje ili skrivanje menija za podizanje"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Odaberite za boot_menu vrijednost menu ili hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "Snimač je izašao prije nego što je zahtjev završen"
@@ -33,14 +50,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - snimanje ekrana i snimka ekrana\n"
 "\n"
@@ -50,17 +70,34 @@ msgstr ""
 "  uflinux-screencapture --record [opcije]       Pokreni snimanje\n"
 "\n"
 "Opcije:\n"
-"  --target ekran|prozor|područje   Prozor je samo za snimke ekrana (podrazumijevano: iz postavki)\n"
+"  --target ekran|prozor|područje   Prozor je samo za snimke ekrana "
+"(podrazumijevano: iz postavki)\n"
 "  --delay SEKUNDE               Dodatno kašnjenje prije snimanja (maks. 30)\n"
 "  --stop                        Zaustavi aktivno snimanje\n"
 "  --silent                      Ne prikazuj obavještenje o neuspjehu\n"
 "  -h, --help                    Prikaži ovu pomoć\n"
 "\n"
-"Snimci ekrana i snimanja koriste mapu konfigurisanu u Postavkama. Kada je tamo\n"
-"odabran Prozor, snimanje traži područje. Upravljajte snimanjem iz trake zadataka."
+"Snimci ekrana i snimanja koriste mapu konfigurisanu u Postavkama. Kada je "
+"tamo\n"
+"odabran Prozor, snimanje traži područje. Upravljajte snimanjem iz trake "
+"zadataka."
+
+msgid "Screen recording"
+msgstr "Snimanje ekrana"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Čuvanje kao MP4 jer nema dostupan hardverski enkoder za WebM."
 
 msgid "--delay needs a value"
 msgstr "--delay zahtijeva vrijednost"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "nevažeće kašnjenje: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "kašnjenje smije biti najviše {max} sekundi"
 
 msgid "--target needs a value"
 msgstr "--target zahtijeva vrijednost"
@@ -101,9 +138,3 @@ msgstr "Snimanje ekrana"
 
 msgid "Take a screenshot or record the screen"
 msgstr "Napravite snimak ekrana ili snimite ekran"
-
-msgid "Screen recording"
-msgstr "Snimanje ekrana"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Čuvanje kao MP4 jer nema dostupan hardverski enkoder za WebM."

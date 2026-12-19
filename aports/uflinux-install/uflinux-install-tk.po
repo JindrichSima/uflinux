@@ -21,30 +21,6 @@ msgstr "uflinux-install: ýitilen ädim iz galdyrmady"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: ýitilen ädim şundan soň duruzdy:"
 
-msgid "Unsupported root filesystem"
-msgstr "Goldaw berilmeýän kök ýazgy ulgamy"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Işleýän ýadro {requested}-i baglamaly; bu maşyn {supported} hökmünde "
-"gurnalýar"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Işleýän ýadro {requested}-i baglamaly, we bu gurujynyň ýazýan kök ýazgy "
-"ulgamlarynyň hiç biri elýeterli däl"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Işleýän ýadro şu ýazgy ulgamlarynyň hiç birini goldamaýar: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: maksatda var/log/apk.log ýok"
 
@@ -77,8 +53,8 @@ msgstr "{path} blok enjamynyň arkasynda bolmaly"
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"BIOS GPT-de azyndan 1 MiB ölçegli, diňe BIOS ýükleniş bölümi üçin niýetlenen"
-" bir bölüm talap edýär"
+"BIOS GPT-de azyndan 1 MiB ölçegli, diňe BIOS ýükleniş bölümi üçin niýetlenen "
+"bir bölüm talap edýär"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "BIOS MBR-de ilkinji bölümden öň azyndan 1 MiB talap edýär"
@@ -93,6 +69,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Bu gurujyny janly sessiýadan doas bilen işe başlaň"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM gurmagy şahsy sazlamalary ilkinji işe düşende goýýar"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live ýa-da greetd däl, başga bir adaty ulanyjy adyny saýlaň"
 
@@ -105,9 +84,8 @@ msgstr "Janly ulgam katalogyny gurnama köki hökmünde ulanmakdan ýüz öwrül
 msgid "/boot must be a separate filesystem"
 msgstr "/boot aýratyn ýazgy ulgamy bolmaly"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"Maksat kök faýl ulgamy boot we lost+found bukjalaryndan başga boş bolmaly"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Hədəf kök diňe home, boot we lost+found bolmaly"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -131,8 +109,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"{arch} ISO-ni UEFI arkaly ýükleň; plitaga mahsus U-Boot gurmagy bu gurujynyň"
-" çäginde däl"
+"{arch} ISO-ni UEFI arkaly ýükleň; plitaga mahsus U-Boot gurmagy bu gurujynyň "
+"çäginde däl"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk doly blok enjamyny kesgitlemeli"
@@ -156,14 +134,14 @@ msgstr "BIOS ýükleniş disk bölüm tablisasyny barlap bolmaýar"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot FAT32 bolmaly"
 
+msgid "Target home must be empty"
+msgstr "Hədəf home boş bolmaly"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA enjamynyň görnüşi gözden geçirmäniň soňy üýtgedi"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI üýtgeýänler elýeterli däl; gurujyny UEFI ýagdaýynda başlaň"
-
-msgid "Unsupported software suite"
-msgstr "Goldanmaýan programma topary"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Imzalanan gurulma mediýasynyň depolary elýeterli däl"
@@ -171,38 +149,24 @@ msgstr "Imzalanan gurulma mediýasynyň depolary elýeterli däl"
 msgid "Installation media is missing its kernel repository"
 msgstr "Gurulma mediýasynda ýadro depolary ýok"
 
-msgid "Preparing storage"
-msgstr "Ýat saklaýjysyny taýýarlamak"
-
-msgid "Installing base system"
-msgstr "Esasy ulgamy gurmak"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA sürüjilerini gurmak"
-
-msgid "Installing software suites"
-msgstr "Programma toparyny gurmak"
-
-msgid "Configuring the system"
-msgstr "Ulgamy sazlamak"
-
-msgid "Finishing installation"
-msgstr "Gurmagy tamamlamak"
-
-msgid "Could not install optional software"
-msgstr "Sazlaýyş programmalar guryp bolmady"
-
-msgid "Retry? [y/N] "
-msgstr "Täzeden synanyşmaly? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA ýadrosy ýok"
+msgid "Signed installation media index is missing"
+msgstr "Gurnama serişdesiniň gol çekilen indeksi ýok"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs ýok"
 
 msgid "Unexpected boot menu layout"
 msgstr "Köplenç başlangyç menýu düzümi"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Kowlan NVIDIA GPU açmak ýalňyşlygy"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Saklanan tor sazlamalaryny geçirmek mümkin däl. Sazlamalarda baglanyşygyňyzy "
+"düzüň."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Live hasap çyzyklylygy anyklandy; bu gurmagy başlatmaň"
@@ -231,6 +195,9 @@ msgstr "Bu kömek habaryny görkeziň we çykyň."
 msgid "Mount point of the installation root."
 msgstr "Gurmagyň kök nokady."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Eýäniň ilkinji işe düşende sazlamany tamamlamagyna rugsat beriň."
+
 msgid "User name for the new account."
 msgstr "Täze hasap üçin ulanyjy ady."
 
@@ -243,13 +210,6 @@ msgstr "Bootloader üçin ulanyljak doly disk."
 msgid "Select the boot mode."
 msgstr "Başlangyç ýagdaýyny saýlaň."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Kök faýl ulgamy; bu maşynynyň ýadrosy goşup bilýän, berilmedik bolsa XFS öňe"
-" tutulýan"
-
 msgid "Print the installation plan and exit."
 msgstr "Gurmak meýilnamasyny çap ediň we çykyň."
 
@@ -258,6 +218,9 @@ msgstr "Mediýadan gurandan soň programma toparyny ýükläň. Gaýtalanyp biln
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Offline. NVIDIA sürüjisini soňra Sazlamalarda gurnaň."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Saklanan tor sazlamalary we maglumatlar bu kompýutere göçüriler."
 
 #, python-brace-format
 msgid ""
@@ -291,39 +254,76 @@ msgstr ""
 "Gurluş tamamlandy. Gaýtadan başdan öň niýetlenen ýazylyş ulgamlaryny "
 "aýyrmaly."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM gurmagy şahsy sazlamalary ilkinji işe düşende goýýar"
+msgid "Unsupported software suite"
+msgstr "Goldanmaýan programma topary"
 
-msgid "Setup is not pending"
-msgstr "Sazlamak garaşly däl"
+msgid "Preparing storage"
+msgstr "Ýat saklaýjysyny taýýarlamak"
 
-msgid "Resume setup with the original user name"
-msgstr "Durnukly sazlamany ilkinji ulanyjy ady bilen dowam etdiriň"
+msgid "Installing base system"
+msgstr "Esasy ulgamy gurmak"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Eýýäm ulanylýan däl bolan ulanyjy adyny saýlaň"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA sürüjilerini gurmak"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Eýäniň ilkinji işe düşende sazlamany tamamlamagyna rugsat beriň."
+msgid "Installing software suites"
+msgstr "Programma toparyny gurmak"
 
-msgid "Signed installation media index is missing"
-msgstr "Gurnama serişdesiniň gol çekilen indeksi ýok"
+msgid "Configuring the system"
+msgstr "Ulgamy sazlamak"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Saklanan tor sazlamalaryny geçirmek mümkin däl. Sazlamalarda baglanyşygyňyzy "
-"düzüň."
+msgid "Finishing installation"
+msgstr "Gurmagy tamamlamak"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Saklanan tor sazlamalary we maglumatlar bu kompýutere göçüriler."
+msgid "Could not install optional software"
+msgstr "Sazlaýyş programmalar guryp bolmady"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Hədəf kök diňe home, boot we lost+found bolmaly"
+msgid "Retry? [y/N] "
+msgstr "Täzeden synanyşmaly? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Hədəf home boş bolmaly"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Goldaw berilmeýän kök ýazgy ulgamy"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Kowlan NVIDIA GPU açmak ýalňyşlygy"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Işleýän ýadro {requested}-i baglamaly; bu maşyn {supported} hökmünde "
+#~ "gurnalýar"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Işleýän ýadro {requested}-i baglamaly, we bu gurujynyň ýazýan kök ýazgy "
+#~ "ulgamlarynyň hiç biri elýeterli däl"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Işleýän ýadro şu ýazgy ulgamlarynyň hiç birini goldamaýar: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Maksat kök faýl ulgamy boot we lost+found bukjalaryndan başga boş bolmaly"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA ýadrosy ýok"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Kök faýl ulgamy; bu maşynynyň ýadrosy goşup bilýän, berilmedik bolsa XFS "
+#~ "öňe tutulýan"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Sazlamak garaşly däl"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Durnukly sazlamany ilkinji ulanyjy ady bilen dowam etdiriň"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Eýýäm ulanylýan däl bolan ulanyjy adyny saýlaň"

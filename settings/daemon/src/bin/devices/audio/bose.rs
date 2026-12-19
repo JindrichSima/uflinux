@@ -30,7 +30,7 @@ pub(super) fn controls(mut f: File, r: &Request) -> Result<Vec<Control>> {
             .first()
             .copied()
             .ok_or(Failure::InvalidStatus)?;
-        let choices = ["Quiet", "Aware"];
+        let choices = [crate::mark("Quiet"), crate::mark("Aware")];
         if !handled && r.id == "listening" {
             let n = idx(&choices, &r.value)?;
             request(&mut f, 31, 3, 5, &[n, 0])?;
@@ -50,8 +50,24 @@ pub(super) fn controls(mut f: File, r: &Request) -> Result<Vec<Control>> {
             &choices,
         ));
     }
-    let mut options: Vec<(u8, u8, &str, &str, &[&str], &[u8])> =
-        vec![(1, 3, "prompts", "Voice prompts", &["Off", "On"], &[0, 32])];
+    // A marked label is drawn by the Settings window, and a function call inside an array literal
+    // stops the compiler from promoting that literal to a constant, so the two choice lists that
+    // hold one are statics rather than inline arrays.
+    static STANDBY: [&str; 4] = [
+        crate::mark("Never"),
+        "5 min",
+        "20 min",
+        crate::mark("1 hour"),
+    ];
+    static SPATIAL: [&str; 3] = ["Off", crate::mark("Still"), "Motion"];
+    let mut options: Vec<(u8, u8, &str, &str, &[&str], &[u8])> = vec![(
+        1,
+        3,
+        "prompts",
+        crate::mark("Voice prompts"),
+        &["Off", "On"],
+        &[0, 32],
+    )];
     if r.profile == "soundlink" {
         options.insert(
             0,
@@ -59,19 +75,26 @@ pub(super) fn controls(mut f: File, r: &Request) -> Result<Vec<Control>> {
                 1,
                 4,
                 "standby",
-                "Standby timer",
-                &["Never", "5 min", "20 min", "1 hour"],
+                crate::mark("Standby timer"),
+                &STANDBY,
                 &[0, 5, 20, 60],
             ),
         );
     } else {
-        options.push((1, 10, "multipoint", "Multipoint", &["Off", "On"], &[0, 1]));
+        options.push((
+            1,
+            10,
+            "multipoint",
+            crate::mark("Multipoint"),
+            &["Off", "On"],
+            &[0, 1],
+        ));
         options.push((
             5,
             15,
             "spatial",
-            "Immersive audio",
-            &["Off", "Still", "Motion"],
+            crate::mark("Immersive audio"),
+            &SPATIAL,
             &[0, 1, 2],
         ));
     }

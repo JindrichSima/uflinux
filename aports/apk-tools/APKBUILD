@@ -20,7 +20,7 @@ subpackages="libapk $pkgname-static:static"
 # the build runners with 418 for an archive download, and Alpine's own distfiles mirror
 # carries a version only once its build bot has fetched it, which lags a release by days.
 # The asset holds the unchanged archive: the checksum below is Alpine's own for this tag.
-source="https://github.com/UFlinux-project/uflinux/releases/download/apk-tools-$pkgver-r100/apk-tools-v$pkgver.tar.gz
+source="https://github.com/UFlinux-project/uflinux/releases/download/apk-tools-$pkgver-r$pkgrel/apk-tools-v$pkgver.tar.gz
  repo-hash-sha1.patch build.sh"
 builddir="$srcdir/apk-tools-v$pkgver"
 

@@ -25,7 +25,7 @@ impl App {
 
     /// Build one hidden shell without waiting for the Settings service.
     pub fn prepare_desktop_quick(self: &Rc<Self>, panel: &str) -> Option<gtk::ApplicationWindow> {
-        if !self.desktop_mode || !["network", "bluetooth", "sound", "power"].contains(&panel) {
+        if !self.desktop_mode || quick_panel(panel).is_none() {
             return None;
         }
         if let Some(existing) = self.desktop_quicks.borrow().get(panel) {

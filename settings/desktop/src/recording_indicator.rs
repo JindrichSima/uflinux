@@ -94,7 +94,9 @@ impl Indicator {
                                     .as_deref()
                                     == Some("software");
                                 if software {
-                                    elapsed.set_text(&format!("{}  {time}", crate::tr("Software")));
+                                    elapsed.set_text(
+                                        &crate::tr("Software  {time}").replace("{time}", &time),
+                                    );
                                     button.set_tooltip_text(Some(&crate::tr(
                                         "Stop recording (software H.264)",
                                     )));

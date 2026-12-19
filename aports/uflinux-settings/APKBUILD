@@ -84,6 +84,7 @@ package() {
 	install -Dm644 desktop/data/uflinux.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/gtk4.portal"
 	install -Dm755 "$target/uflinux-settings-system" "$pkgdir/usr/libexec/uflinux-settings-system"
 	install -Dm644 data/org.uflinux.Settings.desktop "$pkgdir/usr/share/applications/org.uflinux.Settings.desktop"
+	install -Dm644 data/metainfo/org.uflinux.Settings.metainfo.xml "$pkgdir/usr/share/metainfo/org.uflinux.Settings.metainfo.xml"
 	install -Dm755 "$target/uflinux-screencapture" "$pkgdir/usr/bin/uflinux-screencapture"
 	install -Dm644 data/org.uflinux.ScreenCapture.desktop "$pkgdir/usr/share/applications/org.uflinux.ScreenCapture.desktop"
 	install -Dm644 data/org.uflinux.Settings.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Settings.service"

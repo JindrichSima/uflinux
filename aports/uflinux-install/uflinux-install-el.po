@@ -21,31 +21,6 @@ msgstr "uflinux-install: το βήμα που απέτυχε δεν άφησε �
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: το βήμα που απέτυχε σταμάτησε μετά από:"
 
-msgid "Unsupported root filesystem"
-msgstr "Μη υποστηριζόμενο σύστημα αρχείων ρίζας"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Ο τρέχων πυρήνας δεν μπορεί να συνδέσει το {requested}; αυτός ο υπολογιστής "
-"εγκαθίσταται ως {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Ο τρέχων πυρήνας δεν μπορεί να συνδέσει το {requested} και δεν υπάρχει "
-"διαθέσιμο κανένα σύστημα αρχείων ρίζας που γράφει αυτός ο εγκαταστάτης"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Ο τρέχων πυρήνας δεν υποστηρίζει κανένα από αυτά τα συστήματα αρχείων: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: ο στόχος δεν περιέχει var/log/apk.log"
 
@@ -84,8 +59,7 @@ msgstr ""
 "1 MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
-msgstr ""
-"Το BIOS σε MBR απαιτεί τουλάχιστον 1 MiB πριν από τον πρώτο διαμέρισμα"
+msgstr "Το BIOS σε MBR απαιτεί τουλάχιστον 1 MiB πριν από τον πρώτο διαμέρισμα"
 
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
@@ -97,9 +71,12 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Εκτελέστε αυτόν τον εγκαταστάτη με το doas από τη ζωντανή συνεδρία"
 
-msgid "Choose a normal user name other than root, live, or greetd"
+msgid "OEM installation defers personal settings to first boot"
 msgstr ""
-"Επιλέξτε ένα κανονικό όνομα χρήστη διαφορετικό από root, live ή greetd"
+"Η εγκατάσταση OEM αναβάλλει τις προσωπικές ρυθμίσεις για την πρώτη εκκίνηση"
+
+msgid "Choose a normal user name other than root, live, or greetd"
+msgstr "Επιλέξτε ένα κανονικό όνομα χρήστη διαφορετικό από root, live ή greetd"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Invalid hostname"
@@ -111,10 +88,9 @@ msgstr "Απόρριψη χρήσης καταλόγου ζωντανού συσ
 msgid "/boot must be a separate filesystem"
 msgstr "Το /boot πρέπει να είναι ένα ξεχωριστό σύστημα αρχείων"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"Το ριζικό σύστημα αρχείων προορισμού πρέπει να είναι κενό, με εξαίρεση τους "
-"καταλόγους boot και lost+found"
+"Ο στόχος root πρέπει να είναι κενός, εκτός από τα home, boot και lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -161,11 +137,13 @@ msgstr "Το PowerPC απαιτεί έναν υπάρχοντα διαμέρισ
 
 msgid "Cannot inspect the BIOS boot disk partition table"
 msgstr ""
-"Δεν είναι δυνατή η εξέταση του πίνακα διαμερισμάτων του δίσκου εκκίνησης "
-"BIOS"
+"Δεν είναι δυνατή η εξέταση του πίνακα διαμερισμάτων του δίσκου εκκίνησης BIOS"
 
 msgid "BIOS /boot must be FAT32"
 msgstr "Το BIOS /boot πρέπει να είναι FAT32"
+
+msgid "Target home must be empty"
+msgstr "Ο στόχος home πρέπει να είναι κενός"
 
 msgid "NVIDIA hardware changed since review"
 msgstr "Το υλικό NVIDIA άλλαξε από την αξιολόγηση"
@@ -175,47 +153,30 @@ msgstr ""
 "Οι μεταβλητές UEFI δεν είναι διαθέσιμες; εκκινήστε τον εγκαταστάτη σε "
 "λειτουργία UEFI"
 
-msgid "Unsupported software suite"
-msgstr "Μη υποστηριζόμενη σουίτα λογισμικού"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "Το υπογεγραμμένο αποθετήριο μέσων εγκατάστασης δεν είναι διαθέσιμο"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Τα μέσα εγκατάστασης δεν διαθέτουν αποθετήριο πυρήνα"
 
-msgid "Preparing storage"
-msgstr "Ετοιμασία αποθήκευσης"
-
-msgid "Installing base system"
-msgstr "Εγκατάσταση βασικού συστήματος"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Εγκατάσταση οδηγών NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Εγκατάσταση σουίτας λογισμικού"
-
-msgid "Configuring the system"
-msgstr "Ρύθμιση του συστήματος"
-
-msgid "Finishing installation"
-msgstr "Ολοκλήρωση εγκατάστασης"
-
-msgid "Could not install optional software"
-msgstr "Δεν ήταν δυνατή η εγκατάσταση προαιρετικού λογισμικού"
-
-msgid "Retry? [y/N] "
-msgstr "Νέα προσπάθεια; [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Λείπει ο πυρήνας NVIDIA"
+msgid "Signed installation media index is missing"
+msgstr "Λείπει το υπογεγραμμένο ευρετήριο του μέσου εγκατάστασης"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "Λείπει το NVIDIA initramfs"
 
 msgid "Unexpected boot menu layout"
 msgstr "Απροσδόκητη διάταξη μενού εκκίνησης"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Απρόσμενη προεπιλογή ξεκλειδώματος GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Αδυναμία μεταφοράς αποθηκευμένων ρυθμίσεων δικτύου. Ρυθμίστε τη σύνδεσή σας "
+"στις Ρυθμίσεις."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -249,6 +210,10 @@ msgstr "Εμφάνιση αυτού του μηνύματος βοήθειας �
 msgid "Mount point of the installation root."
 msgstr "Σημείο προσάρτησης της ρίζας εγκατάστασης."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Επιτρέψτε στον ιδιοκτήτη να ολοκληρώσει τη ρύθμιση κατά την πρώτη εκκίνηση."
+
 msgid "User name for the new account."
 msgstr "Όνομα χρήστη για τον νέο λογαριασμό."
 
@@ -261,31 +226,28 @@ msgstr "Ολόκληρος δίσκος για χρήση από τον φορτ
 msgid "Select the boot mode."
 msgstr "Επιλογή της λειτουργίας εκκίνησης."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Συστήματα αρχείων ρίζας; αυτό που ο πυρήνας αυτού του υπολογιστή μπορεί να "
-"προσαρτήσει, με προτίμηση στο XFS, αν δεν δοθεί"
-
 msgid "Print the installation plan and exit."
 msgstr "Εκτύπωση του σχεδίου εγκατάστασης και έξοδος."
 
 msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
-"Λήψη σουίτας λογισμικού μετά την εγκατάσταση από μέσα. Μπορεί να "
-"επαναληφθεί."
+"Λήψη σουίτας λογισμικού μετά την εγκατάσταση από μέσα. Μπορεί να επαναληφθεί."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Απογραμμισμένα. Εγκαταστήστε τον οδηγό NVIDIA αργότερα στις Ρυθμίσεις."
+
+msgid "Saved network settings and credentials will be copied to this computer."
 msgstr ""
-"Απογραμμισμένα. Εγκαταστήστε τον οδηγό NVIDIA αργότερα στις Ρυθμίσεις."
+"Οι αποθηκευμένες ρυθμίσεις δικτύου και τα διαπιστευτήρια θα αντιγραφούν σε "
+"αυτόν τον υπολογιστή."
 
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Υπάρχοντα αρχεία στο σύστημα αρχείων εκκίνησης του στόχου μπορεί να αντικατασταθούν.\n"
+"Υπάρχοντα αρχεία στο σύστημα αρχείων εκκίνησης του στόχου μπορεί να "
+"αντικατασταθούν.\n"
 "Πληκτρολογήστε {confirmation} για εγκατάσταση: "
 
 msgid "Installation cancelled"
@@ -310,47 +272,81 @@ msgstr "Μια άλλη εγκατάσταση UFLinux εκτελείται ήδ
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
-"Η εγκατάσταση ολοκληρώθηκε. Αποσυνδέστε τα συστήματα αρχείων προορισμού πριν"
-" από την επανεκκίνηση."
+"Η εγκατάσταση ολοκληρώθηκε. Αποσυνδέστε τα συστήματα αρχείων προορισμού πριν "
+"από την επανεκκίνηση."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Η εγκατάσταση OEM αναβάλλει τις προσωπικές ρυθμίσεις για την πρώτη εκκίνηση"
+msgid "Unsupported software suite"
+msgstr "Μη υποστηριζόμενη σουίτα λογισμικού"
 
-msgid "Setup is not pending"
-msgstr "Η ρύθμιση δεν εκκρεμεί"
+msgid "Preparing storage"
+msgstr "Ετοιμασία αποθήκευσης"
 
-msgid "Resume setup with the original user name"
-msgstr "Συνέχεια της ρύθμισης με το αρχικό όνομα χρήστη"
+msgid "Installing base system"
+msgstr "Εγκατάσταση βασικού συστήματος"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Επιλέξτε ένα όνομα χρήστη που δεν χρησιμοποιείται ήδη"
+msgid "Installing NVIDIA drivers"
+msgstr "Εγκατάσταση οδηγών NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Επιτρέψτε στον ιδιοκτήτη να ολοκληρώσει τη ρύθμιση κατά την πρώτη εκκίνηση."
+msgid "Installing software suites"
+msgstr "Εγκατάσταση σουίτας λογισμικού"
 
-msgid "Signed installation media index is missing"
-msgstr "Λείπει το υπογεγραμμένο ευρετήριο του μέσου εγκατάστασης"
+msgid "Configuring the system"
+msgstr "Ρύθμιση του συστήματος"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Αδυναμία μεταφοράς αποθηκευμένων ρυθμίσεων δικτύου. Ρυθμίστε τη σύνδεσή σας "
-"στις Ρυθμίσεις."
+msgid "Finishing installation"
+msgstr "Ολοκλήρωση εγκατάστασης"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Οι αποθηκευμένες ρυθμίσεις δικτύου και τα διαπιστευτήρια θα αντιγραφούν σε "
-"αυτόν τον υπολογιστή."
+msgid "Could not install optional software"
+msgstr "Δεν ήταν δυνατή η εγκατάσταση προαιρετικού λογισμικού"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Ο στόχος root πρέπει να είναι κενός, εκτός από τα home, boot και lost+found"
+msgid "Retry? [y/N] "
+msgstr "Νέα προσπάθεια; [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Ο στόχος home πρέπει να είναι κενός"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Μη υποστηριζόμενο σύστημα αρχείων ρίζας"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Απρόσμενη προεπιλογή ξεκλειδώματος GPU NVIDIA"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Ο τρέχων πυρήνας δεν μπορεί να συνδέσει το {requested}; αυτός ο "
+#~ "υπολογιστής εγκαθίσταται ως {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Ο τρέχων πυρήνας δεν μπορεί να συνδέσει το {requested} και δεν υπάρχει "
+#~ "διαθέσιμο κανένα σύστημα αρχείων ρίζας που γράφει αυτός ο εγκαταστάτης"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Ο τρέχων πυρήνας δεν υποστηρίζει κανένα από αυτά τα συστήματα αρχείων: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Το ριζικό σύστημα αρχείων προορισμού πρέπει να είναι κενό, με εξαίρεση "
+#~ "τους καταλόγους boot και lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Λείπει ο πυρήνας NVIDIA"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Συστήματα αρχείων ρίζας; αυτό που ο πυρήνας αυτού του υπολογιστή μπορεί "
+#~ "να προσαρτήσει, με προτίμηση στο XFS, αν δεν δοθεί"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Η ρύθμιση δεν εκκρεμεί"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Συνέχεια της ρύθμισης με το αρχικό όνομα χρήστη"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Επιλέξτε ένα όνομα χρήστη που δεν χρησιμοποιείται ήδη"

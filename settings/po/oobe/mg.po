@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "avereno indray"
+
+msgid "Shut down"
+msgstr "Atsaharo ny fiasana"
+
 msgid "Installer request too large"
 msgstr "Lehibe loatra ny fangatahana installer"
 
@@ -283,20 +289,14 @@ msgstr "Misy fandikana"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Mihetsika · Enter Misafidy · Esc Manafoana"
 
-msgid "Type here to test your keyboard"
-msgstr "Soraty eto mba hitsapana ny klavier-nao"
+msgid "Keyboard layout unavailable"
+msgstr "Tsy misy ny fandaminana klavier"
 
 msgid "Sign in with your new account to continue."
 msgstr "Midira amin'ny kaontinao vaovao mba hanohy."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Fandrindrana"
-
-msgid "Power"
-msgstr "Herinaratra"
-
-msgid "Restart"
-msgstr "avereno indray"
 
 msgid "Choose your language to get started."
 msgstr "Safidio ny fiteninao mba hanombohana."
@@ -309,8 +309,7 @@ msgstr "Andramo ny klaviero alohan'ny hidiranao amin'ny tenimiafina."
 
 msgid "Connect now to download apps, or continue offline."
 msgstr ""
-"Ampifandraiso izao mba hampidinana rindranasa, na tohizo ivelan'ny "
-"aterineto."
+"Ampifandraiso izao mba hampidinana rindranasa, na tohizo ivelan'ny aterineto."
 
 msgid "Use at least eight characters for your password."
 msgstr "Ampiasao farafahakeliny tarehintsoratra valo ho an'ny tenimiafinao."
@@ -329,14 +328,8 @@ msgstr "Vonona daholo ianao"
 msgid "Your UFlinux desktop is ready."
 msgstr "Vonona ny UFlinux sehatra fiasanao."
 
-msgid "Connected"
-msgstr "Mifandray"
-
-msgid "Disconnected"
-msgstr "Tsy mifandray"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Herinaratra"
 
 msgid "Regional preview"
 msgstr "Fijery mialoha isam-paritra"
@@ -365,29 +358,17 @@ msgstr "Tadiavo amin'ny anarana na kaody"
 msgid "Clear search"
 msgstr "Fafao ny fikarohana"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tsy misy ny fandaminana klavier"
-
 msgid "Partially translated · English fallback"
 msgstr "Nadika ampahany · Anglisy ho safidy hafa"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux hampiasa anglisy rehefa tsy misy dikan-teny"
 
-msgid "Resume setup with the original user name"
-msgstr "Manohy ny fametrahana amin'ny anaran'ny mpampiasa tany am-boalohany"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Safidio anarana mpampiasa izay tsy mbola ampiasaina"
-
-msgid "Power Off"
-msgstr "Mihidy"
-
-msgid "Shut down"
-msgstr "Atsaharo ny fiasana"
-
 msgid "Connections"
 msgstr "Fifandraisana"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -398,8 +379,8 @@ msgstr "Tsy miasa ny tambajotra"
 msgid "No network adapters found"
 msgstr "Tsy hita ny adaptatera tambajotra"
 
-msgid "Refresh"
-msgstr "Havaozina"
+msgid "Scan"
+msgstr "Skanera"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Ampiasao ny switch hardware hamelomana Wi-Fi."
@@ -419,9 +400,6 @@ msgstr "Enterprise Wi-Fi…"
 msgid "Available networks"
 msgstr "Tambajotra misy"
 
-msgid "Scan"
-msgstr "Skanera"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "Mametraka ho azy ny fifandraisana tariby i ConnMan."
 
@@ -437,11 +415,14 @@ msgstr "Ampidiro ny fandrindrana WireGuard…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Tsy misy fifandraisana VPN mbola. Ampidiro ny fandrindrana mpanjifa WireGuard"
-" mba hampiana iray."
+"Tsy misy fifandraisana VPN mbola. Ampidiro ny fandrindrana mpanjifa "
+"WireGuard mba hampiana iray."
 
 msgid "VPN connection"
 msgstr "Fifandraisana VPN"
+
+msgid "Connected"
+msgstr "Mifandray"
 
 msgid "Connecting…"
 msgstr "Mifandray…"
@@ -449,14 +430,47 @@ msgstr "Mifandray…"
 msgid "Connection failed"
 msgstr "Tsy nahomby ny fifandraisana"
 
+msgid "Disconnected"
+msgstr "Tsy mifandray"
+
 msgid "Remove"
 msgstr "Esory"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Ho voaesotra amin'ny lisitra ny {profile}. Mito ny rakitra natao fidirana, "
+"ka afaka averinao izy."
+
+msgid "Remove this VPN connection?"
+msgstr "Esory ny fifandraisana VPN ity?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Tsy manana sandry [Interface] ny firafetana"
 
 msgid "Open"
 msgstr "Sokafy"
 
 msgid "Import WireGuard configuration"
 msgstr "Ampidiro ny fandrindrana WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Tsy azo vakina ny firafetana"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Tokony ho lahatsoratra UTF-8 ny firafetana"
+
+msgid "The configuration file is too large"
+msgstr "Lehibe loatra ny rakitry ny firafetana"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; nihevitra firafetran'ny klianta WireGuard misy [Interface] sy [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Hamarino ny fifandraisana VPN"
@@ -466,6 +480,36 @@ msgid ""
 msgstr ""
 "Jereo ny tunnel alohan'ny hitehirizana azy. Tehirizin'i ConnMan izy ary "
 "mifandray rehefa ilaina."
+
+msgid "Name"
+msgstr "Anarana"
+
+msgid "Endpoint host"
+msgstr "Mpampiantrano endpoint"
+
+msgid "Private key"
+msgstr "Fanalahy manokana"
+
+msgid "Server public key"
+msgstr "Fanalahidy ho an'ny besinimaro ny serveo"
+
+msgid "Tunnel address"
+msgstr "Adiresin'ny lavaka"
+
+msgid "Allowed IPs"
+msgstr "IP navela"
+
+msgid "Preshared key (optional)"
+msgstr "Fanalahy voababe mialoha (tsy voatery)"
+
+msgid "Local port (optional)"
+msgstr "Seranana ao an-toerana (tsy voatery)"
+
+msgid "Endpoint port (optional)"
+msgstr "Seranan'ny farany (tsy voatery)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Segondra itehirizana ny fifandraisana (tsy voatery)"
 
 msgid "Save VPN connection"
 msgstr "Tehirizo ny fifandraisana VPN"
@@ -485,6 +529,12 @@ msgstr "Tsy misy tambajotra Wi-Fi hita"
 msgid "No wired connections"
 msgstr "Tsy misy fifandraisana tariby"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} tambajotra hafa tsy voalaza"
+msgstr[1] "{count} tambajotra hafa tsy voalaza"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi fanamarinana"
 
@@ -498,12 +548,31 @@ msgstr "Teny fanalahidy"
 msgid "Join hidden Wi-Fi"
 msgstr "Midira amin'ny Wi-Fi miafina"
 
+msgid "Network name (SSID)"
+msgstr "Anaran'ny tambajotra (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Avelao banga ny tenimiafina ho an'ny tambajotra misokatra. Ilaina ny "
 "anaran'ny tambajotra marina."
+
+msgid "Connection"
+msgstr "Fifandraisana"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 ankehitriny: {v4}\n"
+"IPv6 ankehitriny: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Tsy misy"
 
 msgid "Connect automatically"
 msgstr "Mifandray ho azy"
@@ -514,8 +583,33 @@ msgstr "Adiresy, DNS ary proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adiresy IPv4"
+
+msgid "Netmask"
+msgstr "Saron-tambajotra"
+
+msgid "IPv4 gateway"
+msgstr "Vavahady IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adiresy IPv6"
+
+msgid "Prefix length"
+msgstr "Halavan'ny prefix"
+
+msgid "IPv6 gateway"
+msgstr "Vavahady IPv6"
+
+msgid "DNS servers"
+msgstr "Mpizara DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Sehatra fikarohana"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -527,6 +621,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Mpizara proxy"
+
+msgid "Proxy exceptions"
+msgstr "Maningana proxy"
+
 msgid "Apply connection settings"
 msgstr "Ampiharo ny fandrindrana fifandraisana"
 
@@ -536,6 +639,38 @@ msgstr "Lalana fanampiny…"
 msgid "Forget this connection"
 msgstr "Hadino ity fifandraisana ity"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Hadino ny {network}, ary ny tenimiafina voatahiry ho azy. Mila mamendrika "
+"azy indray ianao mba hivaverana mifandray."
+
+msgid "Automatic (DHCP)"
+msgstr "Ho azy (DHCP)"
+
+msgid "Manual"
+msgstr "Tanana"
+
+msgid "Disabled"
+msgstr "Nesorina"
+
+msgid "Automatic"
+msgstr "Ho azy"
+
+msgid "Automatic (PAC)"
+msgstr "Ho azy (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / taratasy fanamarinana"
+
 msgid "Additional routes"
 msgstr "Lalana fanampiny"
 
@@ -543,14 +678,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Tehirizina ho an'ity fifandraisana ity ny lalana ary averina rehefa mifandray"
-" izy. Ny lalana noforonin'ny UFlinux Settings ihany no esorina."
+"Tehirizina ho an'ity fifandraisana ity ny lalana ary averina rehefa "
+"mifandray izy. Ny lalana noforonin'ny UFlinux Settings ihany no esorina."
+
+msgid "Reading the routes on this connection…"
+msgstr "Mamaky ny lalana amin'ity fifandraisana ity…"
 
 msgid "Add route"
 msgstr "Ampio lalana"
 
 msgid "Save additional routes"
 msgstr "Tehirizo ny lalana fanampiny"
+
+msgid "Every route needs a destination address."
+msgstr "Mila adiresy tanjona ny làlana tsirairay."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Isa feno ny metric'ny làlana, ohatra 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Tsy azo vakiana ny lalana efa voatahiry ho an'ity fifandraisana ity."
+
+msgid "Read the saved routes again"
+msgstr "Vakio indray ny lalana voatahiry"
+
+msgid "Destination (CIDR)"
+msgstr "Toerana haleha (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Vavahady (tsy voatery)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Esory lalana"
@@ -576,6 +735,9 @@ msgstr "Safidio ny rakitra…"
 msgid "Import certificate or private key"
 msgstr "Ampidiro ny certificat na ny fanalahidy manokana"
 
+msgid "Cannot read certificate"
+msgstr "Tsy azo vakina ny certificat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi orinasa"
 
@@ -586,16 +748,55 @@ msgstr ""
 "Ilaina ny fanamarinana ny serveur. Alao amin'ny mpitantana tambajotrao ny "
 "certificat CA sy ny domainin'ny serveur."
 
+msgid "Network name"
+msgstr "Anaran'ny tambajotra"
+
 msgid "Authentication"
 msgstr "Fanamarinana"
+
+msgid "Identity"
+msgstr "Mombamomba"
+
+msgid "Anonymous identity (optional)"
+msgstr "Mombamomba tsy mitonona anarana (tsy voatery)"
+
+msgid "Server domain"
+msgstr "Sehatra mpizara"
+
+msgid "CA certificate"
+msgstr "Certificat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificat ny klianta (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Fanalahin'ny klianta (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Tenimiafin'ny fanalahidy (tsy voatery)"
 
 msgid "Save enterprise profile"
 msgstr "Tehirizo ny profilin'ny enterprise"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Rehefa voatahiry, skanio ary ampifandraiso amin'ny alalan'ny lisitry ny "
 "fifandraisana. Ny ConnMan no hitantana ny fifandraisana; ny iwd no mamaky ny "
 "profil voaaro."
+
+msgid "Resume setup with the original user name"
+msgstr "Manohy ny fametrahana amin'ny anaran'ny mpampiasa tany am-boalohany"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Safidio anarana mpampiasa izay tsy mbola ampiasaina"
+
+#~ msgid "Refresh"
+#~ msgstr "Havaozina"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Soraty eto mba hitsapana ny klavier-nao"
+
+#~ msgid "Power Off"
+#~ msgstr "Mihidy"

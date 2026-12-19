@@ -13,12 +13,28 @@ permissions:
 jobs:
   catalogs:
     runs-on: ubuntu-latest
-    container: registry.fedoraproject.org/fedora:latest
+    # Pinned, not `latest`: a gettext or glibc change in a new Fedora release would
+    # otherwise change what `msgfmt --check` accepts and break an otherwise green tree.
+    # Bump together with the other repos' localization workflows.
+    container: registry.fedoraproject.org/fedora:45
     steps:
       # diffutils: the step below compares the regenerated CLI template with the
       # committed one through `diff`, and the container's git does not provide it.
       - run: dnf -qy install git make gettext python3 diffutils
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # gettext 0.24 is where xgettext learned Rust, and 0.26 is what flags a braced msgid
+      # `rust-format` and then insists every placeholder survive translation. An older msgfmt
+      # calls a catalogue like this one valid and lets a translation drop a placeholder that
+      # the running program then prints at the user, so the version is a gate, not a note.
+      - name: Require a gettext that can check these catalogs
+        run: |
+          set -eu
+          version=$(msgfmt --version | head -1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
+          echo "gettext $version"
+          if [ "$(printf '%s\n0.24\n' "$version" | sort -V | head -1)" != "0.24" ]; then
+            echo "gettext $version cannot extract Rust strings or check rust-format placeholders"
+            exit 1
+          fi
       - name: Extract and validate translations
         working-directory: settings/po
         run: |
@@ -41,6 +57,15 @@ jobs:
       - name: Report staged coverage
         run: |
           python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" \
+            --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe --domain uflinux-install
+      - name: Require every locale to track every domain
+        run: |
+          # The domains are translated to different depths, and a domain that quietly falls
+          # behind its peers is how a catalogue ends up half empty in the languages nobody
+          # tests. 90 % is a floor this tree clears today with its least-maintained locale at
+          # 93.8 %: a batch of new strings has to land with this number changed on purpose,
+          # not with a locale drifting under it unremarked.
+          python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" --min-coverage 90 \
             --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe --domain uflinux-install
       - name: Require complete staged catalogs
         if: inputs.require_complete

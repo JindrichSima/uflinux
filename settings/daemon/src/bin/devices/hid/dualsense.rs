@@ -3,13 +3,17 @@
 use super::*;
 const COLORS: [(&str, [u8; 3]); 6] = [
     ("Off", [0, 0, 0]),
-    ("Blue", [0, 24, 128]),
-    ("Mint", [0, 110, 60]),
-    ("Purple", [78, 0, 112]),
-    ("Amber", [120, 55, 0]),
-    ("Red", [128, 0, 0]),
+    (crate::mark("Blue"), [0, 24, 128]),
+    (crate::mark("Mint"), [0, 110, 60]),
+    (crate::mark("Purple"), [78, 0, 112]),
+    (crate::mark("Amber"), [120, 55, 0]),
+    (crate::mark("Red"), [128, 0, 0]),
 ];
-const FORCE: [&str; 3] = ["Release", "Light", "Firm"];
+const FORCE: [&str; 3] = [
+    crate::mark("Release"),
+    crate::mark("Light"),
+    crate::mark("Firm"),
+];
 fn frame(id: &str, value: &str) -> Result<[u8; 78]> {
     let mut packet = [0u8; 78];
     packet[0] = 0x31;
@@ -20,7 +24,7 @@ fn frame(id: &str, value: &str) -> Result<[u8; 78]> {
             let rgb = COLORS
                 .iter()
                 .find(|(name, _)| *name == value)
-                .ok_or("Unsupported color")?
+                .ok_or(crate::mark("Unsupported color"))?
                 .1;
             data[1] = 4;
             data[44..47].copy_from_slice(&rgb);
@@ -30,7 +34,7 @@ fn frame(id: &str, value: &str) -> Result<[u8; 78]> {
                 "Release" => 0,
                 "Light" => 2,
                 "Firm" => 4,
-                _ => return Err("Unsupported feedback".into()),
+                _ => return Err(crate::mark("Unsupported feedback").into()),
             };
             data[0] = 12;
             for index in [10, 21] {
@@ -47,7 +51,7 @@ fn frame(id: &str, value: &str) -> Result<[u8; 78]> {
                 data[index + 3..index + 7].copy_from_slice(&zones.to_le_bytes());
             }
         }
-        _ => return Err("Unsupported output".into()),
+        _ => return Err(crate::mark("Unsupported output").into()),
     }
     let mut crc = !0u32;
     for b in std::iter::once(&0xa2).chain(&packet[..74]) {
@@ -99,7 +103,7 @@ pub(super) fn controls(r: &Request) -> Result<Vec<Control>> {
             c.quick = false;
             c.style = Some(settings_core::ControlStyle {
                 kind: "action".into(),
-                group: "Controller".into(),
+                group: crate::mark("Controller").into(),
                 order: 4,
                 ..Default::default()
             });

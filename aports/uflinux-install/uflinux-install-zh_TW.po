@@ -21,25 +21,6 @@ msgstr "uflinux-install: 失敗的步驟未留下記錄"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: 失敗的步驟在執行以下操作後停止："
 
-msgid "Unsupported root filesystem"
-msgstr "不支援的根檔案系統"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr "目前執行的核心無法掛載 {requested}。這部電腦將改用 {supported} 安裝。"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr "目前執行的核心無法掛載 {requested}，也沒有此安裝程式可以寫入的根檔案系統"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "目前執行的核心不支援以下任何檔案系統：{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: 目標系統中沒有 var/log/apk.log"
 
@@ -84,6 +65,9 @@ msgstr "/boot 必須是直接連接的 EFI 系統分割區，且分割區類型�
 msgid "Run this installer with doas from the live session"
 msgstr "請在 Live 工作階段使用 doas 執行此安裝程式"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "進行 OEM 安裝時，個人設定會留到首次開機後完成"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "請選擇一般使用者的名稱，避免使用 root、live 或 greetd"
 
@@ -96,8 +80,8 @@ msgstr "安裝程式拒絕將 Live 系統的目錄用作安裝根目錄"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot 必須是單獨的檔案系統"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "目標根目錄只能含有 boot 和 lost+found，其餘內容必須清空"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "目標根目錄除了 home、boot 和 lost+found 之外必須為空"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -120,7 +104,8 @@ msgstr "BIOS 和 PowerPC 安裝需要 --boot-disk"
 msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
-msgstr "請使用 UEFI 從 {arch} ISO 開機。此安裝程式不會安裝特定主機板專用的 U-Boot。"
+msgstr ""
+"請使用 UEFI 從 {arch} ISO 開機。此安裝程式不會安裝特定主機板專用的 U-Boot。"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk 必須指定整個區塊裝置"
@@ -143,14 +128,14 @@ msgstr "無法檢查 BIOS 開機磁碟的分割表"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot 必須是 FAT32"
 
+msgid "Target home must be empty"
+msgstr "目標 home 目錄必須為空"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA 硬體自上次確認後已變更"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "無法存取 UEFI 變數。請使用 UEFI 模式開機再啟動安裝程式。"
-
-msgid "Unsupported software suite"
-msgstr "不支援的軟體組合"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "無法存取安裝媒體上經簽署的套件庫"
@@ -158,38 +143,22 @@ msgstr "無法存取安裝媒體上經簽署的套件庫"
 msgid "Installation media is missing its kernel repository"
 msgstr "安裝媒體缺少核心套件庫"
 
-msgid "Preparing storage"
-msgstr "正在準備儲存空間"
-
-msgid "Installing base system"
-msgstr "正在安裝基本系統"
-
-msgid "Installing NVIDIA drivers"
-msgstr "正在安裝 NVIDIA 驅動程式"
-
-msgid "Installing software suites"
-msgstr "正在安裝軟體組合"
-
-msgid "Configuring the system"
-msgstr "正在設定系統"
-
-msgid "Finishing installation"
-msgstr "正在完成安裝"
-
-msgid "Could not install optional software"
-msgstr "無法安裝選用軟體"
-
-msgid "Retry? [y/N] "
-msgstr "重試？[y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "缺少 NVIDIA 核心"
+msgid "Signed installation media index is missing"
+msgstr "缺少安裝媒體的已簽署索引"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "缺少 NVIDIA initramfs"
 
 msgid "Unexpected boot menu layout"
 msgstr "開機選單的配置與預期不符"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "NVIDIA GPU 解鎖的預設值不符合預期"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "無法移轉已儲存的網路設定。請在「設定」中設定連線。"
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "偵測到已安裝的系統殘留 Live 工作階段使用的帳號。請勿從此系統開機。"
@@ -218,6 +187,9 @@ msgstr "顯示此說明並結束。"
 msgid "Mount point of the installation root."
 msgstr "安裝根目錄的掛載點。"
 
+msgid "Let the owner complete setup on first boot."
+msgstr "讓電腦的擁有者在首次開機時完成設定。"
+
 msgid "User name for the new account."
 msgstr "新帳號的使用者名稱。"
 
@@ -230,20 +202,17 @@ msgstr "安裝開機載入程式所用的整顆磁碟。"
 msgid "Select the boot mode."
 msgstr "選擇開機模式。"
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr "根檔案系統。未指定時，會選用本機核心可掛載的檔案系統，並優先使用 XFS"
-
 msgid "Print the installation plan and exit."
 msgstr "輸出安裝計畫並結束。"
 
-msgid ""
-"Download a software suite after installing from media. May be repeated."
+msgid "Download a software suite after installing from media. May be repeated."
 msgstr "從媒體安裝後下載軟體組合。可重複指定此選項。"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "離線。稍後在設定中安裝 NVIDIA 驅動程式。"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "已儲存的網路設定與憑證將複製到這台電腦。"
 
 #, python-brace-format
 msgid ""
@@ -272,33 +241,65 @@ msgstr "密碼不相符"
 msgid "Another UFLinux installation is already running"
 msgstr "另一個 UFLinux 安裝程式已在執行"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr "安裝完成。重新開機前請卸載目標檔案系統。"
 
+msgid "Unsupported software suite"
+msgstr "不支援的軟體組合"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "進行 OEM 安裝時，個人設定會留到首次開機後完成"
+msgid "Preparing storage"
+msgstr "正在準備儲存空間"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "讓電腦的擁有者在首次開機時完成設定。"
+msgid "Installing base system"
+msgstr "正在安裝基本系統"
 
-msgid "Signed installation media index is missing"
-msgstr "缺少安裝媒體的已簽署索引"
+msgid "Installing NVIDIA drivers"
+msgstr "正在安裝 NVIDIA 驅動程式"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "無法移轉已儲存的網路設定。請在「設定」中設定連線。"
+msgid "Installing software suites"
+msgstr "正在安裝軟體組合"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "已儲存的網路設定與憑證將複製到這台電腦。"
+msgid "Configuring the system"
+msgstr "正在設定系統"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "目標根目錄除了 home、boot 和 lost+found 之外必須為空"
+msgid "Finishing installation"
+msgstr "正在完成安裝"
 
-msgid "Target home must be empty"
-msgstr "目標 home 目錄必須為空"
+msgid "Could not install optional software"
+msgstr "無法安裝選用軟體"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "NVIDIA GPU 解鎖的預設值不符合預期"
+msgid "Retry? [y/N] "
+msgstr "重試？[y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "不支援的根檔案系統"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "目前執行的核心無法掛載 {requested}。這部電腦將改用 {supported} 安裝。"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "目前執行的核心無法掛載 {requested}，也沒有此安裝程式可以寫入的根檔案系統"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "目前執行的核心不支援以下任何檔案系統：{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "目標根目錄只能含有 boot 和 lost+found，其餘內容必須清空"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "缺少 NVIDIA 核心"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "根檔案系統。未指定時，會選用本機核心可掛載的檔案系統，並優先使用 XFS"

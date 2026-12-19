@@ -163,9 +163,9 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
     parent.add_weak_ref_notify_local(move || monitor.disconnect(handler));
     subpage(
         app,
-        &group(parent, ""),
+        &group(parent, NO_TEXT),
         "Other file types",
-        "Choose an application by MIME type",
+        mark("Choose an application by MIME type"),
         "application-x-executable-symbolic",
         other_types,
     );
@@ -182,7 +182,7 @@ fn other_types(app: &Rc<App>, parent: &gtk::Box) {
         let content = field_text(&mime);
         if content.is_empty() || !content.contains('/') || content.chars().any(char::is_whitespace)
         {
-            app.error("Enter a MIME type such as text/markdown");
+            app.error(mark("Enter a MIME type such as text/markdown"));
             return;
         }
         let (window, parent) = dialog(&app, "Choose default application");
@@ -218,7 +218,7 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
     let clock = gtk::Box::new(gtk::Orientation::Vertical, 4);
     let time = gtk::Label::new(None);
     time.add_css_class("title-1");
-    let date = description("");
+    let date = description(NO_TEXT);
     date.set_xalign(0.5);
     clock.append(&time);
     clock.append(&date);
@@ -279,7 +279,7 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
             source.remove();
         }
     });
-    let settings = group(parent, "");
+    let settings = group(parent, NO_TEXT);
     let sync = info("Synchronization", "", "view-refresh-symbolic");
     let target = sync.downgrade();
     app.bind_for(Surface::Full, &sync, move |s| {
@@ -294,17 +294,20 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
                     && s.datetime.sntp_running
                     && s.datetime.synchronized == Some(true),
             );
-            row.set_subtitle(if !s.datetime.time_sync_enabled {
-                "Automatic time is off"
-            } else if !s.datetime.sntp_running {
-                "Time service stopped"
-            } else {
-                match s.datetime.synchronized {
-                    Some(true) => "Synchronized",
-                    Some(false) => "Not synchronized yet",
-                    None => "Status unknown",
-                }
-            });
+            row.set_subtitle(
+                tr(if !s.datetime.time_sync_enabled {
+                    mark("Automatic time is off")
+                } else if !s.datetime.sntp_running {
+                    mark("Time service stopped")
+                } else {
+                    match s.datetime.synchronized {
+                        Some(true) => mark("Synchronized"),
+                        Some(false) => mark("Not synchronized yet"),
+                        None => mark("Status unknown"),
+                    }
+                })
+                .as_str(),
+            );
         }
     });
     let servers = adw::ExpanderRow::builder()
@@ -320,14 +323,15 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
 
     app.bind_for(Surface::Full, &servers, move |s| {
         if let Some(label) = target.upgrade() {
-            label.set_subtitle(&format!(
-                "{}\nConnMan uses servers announced by the connected network first, then its configured fallback list.",
-                if s.datetime.timeservers.is_empty() {
-                    "No time server is currently configured.".to_string()
-                } else {
-                    s.datetime.timeservers.join(", ")
-                }
-            ));
+            let first = if s.datetime.timeservers.is_empty() {
+                tr("No time server is currently configured.").to_string()
+            } else {
+                s.datetime.timeservers.join(", ")
+            };
+            label.set_subtitle(
+                &tr("{servers}\nConnMan uses servers announced by the connected network first, then its configured fallback list.")
+                    .replace("{servers}", &first),
+            );
         }
     });
     toggle(
@@ -352,7 +356,9 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
             timezone: choice.borrow().clone().unwrap_or_default(),
         },
     });
-    apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Apply time zone"))]);
+    apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+        "Apply time zone",
+    ))]);
     timezone_group.set_header_suffix(Some(&apply));
     let choose = selected.clone();
     let weak = Rc::downgrade(app);
@@ -388,12 +394,12 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
             }
         }
     });
-    let manual = group(parent, "");
+    let manual = group(parent, NO_TEXT);
     subpage(
         app,
         &manual,
         "Manual date and time",
-        "Choose a date and enter the local time",
+        mark("Choose a date and enter the local time"),
         "x-office-calendar-symbolic",
         manual_time,
     );
@@ -428,7 +434,7 @@ fn manual_time(app: &Rc<App>, parent: &gtk::Box) {
         };
         let date = calendar.date();
         let zone = glib::TimeZone::from_identifier(Some(&app.state.borrow().datetime.timezone));
-        let result = zone.ok_or("Invalid timezone").and_then(|zone| {
+        let result = zone.ok_or(mark("Invalid timezone")).and_then(|zone| {
             glib::DateTime::new(
                 &zone,
                 date.year(),
@@ -438,7 +444,7 @@ fn manual_time(app: &Rc<App>, parent: &gtk::Box) {
                 minute.value_as_int(),
                 second.value(),
             )
-            .map_err(|_| "Invalid date or local time")
+            .map_err(|_| mark("Invalid date or local time"))
         });
         match result {
             Ok(date) => app.execute(
@@ -463,11 +469,11 @@ fn manual_time(app: &Rc<App>, parent: &gtk::Box) {
 }
 const BACKGROUNDS: &str = "/usr/share/backgrounds/uflinux";
 const WALLPAPER_FITS: [(&str, &str); 5] = [
-    ("fill", "Fill (crop)"),
-    ("fit", "Fit"),
-    ("stretch", "Stretch"),
-    ("center", "Center"),
-    ("tile", "Tile"),
+    ("fill", mark("Fill (crop)")),
+    ("fit", mark("Fit")),
+    ("stretch", mark("Stretch")),
+    ("center", mark("Center")),
+    ("tile", mark("Tile")),
 ];
 
 pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
@@ -579,7 +585,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
         update(None);
     }
 
-    let preview_group = group(parent, "");
+    let preview_group = group(parent, NO_TEXT);
     let weak = Rc::downgrade(app);
     toggle(
         app,
@@ -596,7 +602,9 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
             Action::SetAppearance { appearance }
         },
     );
-    preview_group.set_description(Some(&crate::widgets::tr("Show thumbnails on the taskbar and in Alt+Tab.")));
+    preview_group.set_description(Some(&crate::widgets::tr(
+        "Show thumbnails on the taskbar and in Alt+Tab.",
+    )));
     let background = group(parent, "Background");
     let displays = Rc::new(RefCell::new(vec!["*".to_string()]));
     let names = gtk::StringList::new(&[&tr("All displays")]);
@@ -639,7 +647,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
                 .unwrap_or_else(|| "*".into())
         }
     };
-    let fit = choose(&background, "Fit", &WALLPAPER_FITS, "fill");
+    let fit = choose(&background, mark("Fit"), &WALLPAPER_FITS, "fill");
     let gallery = gtk::FlowBox::builder()
         .selection_mode(gtk::SelectionMode::None)
         .column_spacing(8)
@@ -697,7 +705,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
     let (current_preview, current_image) = wallpaper_picture();
     let current = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     current.append(&current_preview);
-    let current_name = description("");
+    let current_name = description(NO_TEXT);
     current.append(&current_name);
     parent.append(&current);
     let controls = actions();
@@ -731,7 +739,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
                 .path()
                 .and_then(|path| path.into_os_string().into_string().ok())
             else {
-                app.error("Choose a local image with a readable file name");
+                app.error(mark("Choose a local image with a readable file name"));
                 return;
             };
             save_wallpaper(&app, target, path, fit, None);
@@ -1116,9 +1124,9 @@ pub fn about(app: &Rc<App>, parent: &gtk::Box) {
         for (key, mut value) in values {
             let (idx, title, symbol) = match key.as_str() {
                 "PRETTY_NAME" => (1, "Distribution", "computer-symbolic"),
-                "VERSION_ID" => (1, "Distribution version", "help-about-symbolic"),
-                "MemTotal" => (0, "Installed memory", "media-flash-symbolic"),
-                "MemAvailable" => (0, "Available memory", "media-flash-symbolic"),
+                "VERSION_ID" => (1, mark("Distribution version"), "help-about-symbolic"),
+                "MemTotal" => (0, mark("Installed memory"), "media-flash-symbolic"),
+                "MemAvailable" => (0, mark("Available memory"), "media-flash-symbolic"),
                 "Root storage" => (0, "Storage", "drive-harddisk-symbolic"),
                 "Architecture" | "Processor" => (0, key.as_str(), "computer-symbolic"),
                 "Renderer" | "Displays" => (2, key.as_str(), "video-display-symbolic"),
@@ -1158,7 +1166,7 @@ pub fn about(app: &Rc<App>, parent: &gtk::Box) {
     copy.connect_clicked(move |b| {
         b.clipboard().set_text(&clipboard.borrow());
         if let Some(app) = weak.upgrade() {
-            app.toast("System information copied");
+            app.toast(mark("System information copied"));
         }
     });
     controls.append(&copy);

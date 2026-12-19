@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % "
 "100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5);\n"
 
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgid "Shut down"
+msgstr "إيقاف التشغيل"
+
+msgid "Installer request too large"
+msgstr "طلب المثبّت كبير جداً"
+
+msgid "Another UFlinux installation is already running"
+msgstr "تعمل بالفعل عملية تثبيت أخرى لـ UFlinux"
+
 msgid "Unsupported drive"
 msgstr "وحدة تخزين غير مدعومة"
 
@@ -31,18 +43,6 @@ msgstr "تعذّر التحقق من توفّر وحدة التخزين"
 msgid "Invalid installer request"
 msgstr "طلب المثبّت غير صالح"
 
-msgid "The boot partition must be FAT32"
-msgstr "يجب أن تكون قسم الإقلاع FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "يتطلّب PowerPC قسم إقلاع PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "تعذّر فحص أقسام BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "لا تحتوي وحدة التخزين على تخطيط متوافق مع الإقلاع بنمط BIOS"
-
 msgid "Disk changed since review; review storage again"
 msgstr "تغيّر القرص منذ المراجعة؛ راجع التخزين مرة أخرى"
 
@@ -54,9 +54,6 @@ msgstr "تغيّر القسم المستهدف"
 
 msgid "Unsupported filesystem"
 msgstr "نظام ملفات غير مدعوم"
-
-msgid "Another UFlinux installation is already running"
-msgstr "تعمل بالفعل عملية تثبيت أخرى لـ UFlinux"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "يتطلّب الخلفي للمثبّت جلسة UFlinux الحية"
@@ -97,9 +94,6 @@ msgstr "جارٍ إنهاء التثبيت"
 msgid "Installation complete"
 msgstr "اكتمل التثبيت"
 
-msgid "Installer request too large"
-msgstr "طلب المثبّت كبير جداً"
-
 msgid "Invalid backend operation"
 msgstr "عملية الخلفي غير صالحة"
 
@@ -135,15 +129,11 @@ msgstr "بنية أو وضع firmware غير مدعوم"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "اختر محركاً يحتوي على مساحة كافية لجذر بحجم 8 GiB وقطاعات الإقلاع"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "اختر قطاعات جذر وإقلاع متوافقة منفصلة على القرص المحدد"
+msgid "Unsupported storage mode"
+msgstr "وضع تخزين غير مدعوم"
 
 msgid "Select an available drive"
 msgstr "اختر محركاً متاحاً"
-
-msgid "Select a prepared root partition"
-msgstr "اختر قطاع جذر مُعدّ"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "اختر منطقة وتخطيط لوحة مفاتيح صالحين"
@@ -164,14 +154,16 @@ msgstr "القرص"
 msgid "Installation method"
 msgstr "طريقة التثبيت"
 
-msgid "Root filesystem"
-msgstr "نظام ملفات الجذر"
+msgid "Erase disk and install UFlinux"
+msgstr "امسح القرص وثبّت UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"تشارك المساحة المتاحة بين النظام والمجلد الرئيسي على مجلدات منطقية LVM رفيعة "
+"منفصلة من نوع XFS."
 
 msgid "Boot layout"
 msgstr "تخطيط الإقلاع"
-
-msgid "Root and boot"
-msgstr "الجذر والإقلاع"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "قطاع نظام EFI (1 GiB)"
@@ -207,6 +199,13 @@ msgid "None"
 msgstr "لا شيء"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"سيقوم UFLinux بتنزيل برنامج تشغيل NVIDIA. أعد التشغيل بعد الإعداد لاستخدامه. "
+"تظل النواة الأصلية متاحة في قائمة الإقلاع."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -219,11 +218,52 @@ msgstr "غير متصل. ثبّت برنامج تشغيل NVIDIA لاحقاً ف
 msgid "NVIDIA graphics detected"
 msgstr "تم اكتشاف رسوميات NVIDIA"
 
+msgid "Invalid user name"
+msgstr "اسم المستخدم غير صالح"
+
+msgid "Invalid hostname"
+msgstr "اسم المستضيف غير سليم"
+
+msgid "Invalid display name"
+msgstr "اسم العرض غير صالح"
+
+msgid "Invalid password"
+msgstr "كلمة المرور غير صالحة"
+
 msgid "Could not inspect disks."
 msgstr "تعذر فحص الأقراص."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "فشل التثبيت. قد يكون الهدف غير مكتمل."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"سيتم نسخ إعدادات الشبكة المحفوظة وأسماء المستخدمين وكلمات المرور إلى هذا "
+"الحاسوب."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "تعذر نقل إعدادات الشبكة المحفوظة. قم بإعداد اتصالك في الإعدادات."
+
+msgid "OEM installation"
+msgstr "تثبيت OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"ثبّت UFlinux الآن. سيقوم المالك بإعداد حسابه ولغته وتطبيقاته عند الإقلاع "
+"الأول."
+
+msgid "Shut Down"
+msgstr "إيقاف التشغيل"
+
+msgid "Network unavailable"
+msgstr "الشبكة غير متاحة"
+
+msgid "Connection failed. Try again."
+msgstr "فشل الاتصال. حاول مرة أخرى."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -316,6 +356,9 @@ msgstr "يُثبّت مجموعات البرمجيات"
 msgid "Configuring the system"
 msgstr "يُهيئ النظام"
 
+msgid "Display language"
+msgstr "لغة العرض"
+
 msgid "Open Live Shell"
 msgstr "افتح قشرة مباشرة"
 
@@ -327,12 +370,6 @@ msgstr "اتبع لغة العرض"
 
 msgid "Find a city or time zone"
 msgstr "ابحث عن مدينة أو منطقة زمنية"
-
-msgid "Root partition"
-msgstr "قسم الجذر"
-
-msgid "Boot partition"
-msgstr "قسم الإقلاع"
 
 msgid "Looking for disks…"
 msgstr "يبحث عن الأقراص…"
@@ -392,17 +429,11 @@ msgstr "› مراجعة تغييرات القرص · ←→ التمرير"
 msgid "  Review disk changes"
 msgstr "  مراجعة تغييرات القرص"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "قد تُستبدل ملفات الإقلاع وقطاعات مُحمِّل الإقلاع."
-
 msgid "All data on the selected disk will be erased."
 msgstr "سيتم مسح جميع البيانات الموجودة على القرص المحدد."
 
 msgid "No matching time zones"
 msgstr "لا توجد مناطق زمنية متطابقة"
-
-msgid "Display language"
-msgstr "لغة العرض"
 
 msgid "Use the live system from the command line."
 msgstr "استخدم النظام الحي من سطر الأوامر."
@@ -448,11 +479,17 @@ msgstr "الترجمة متاحة"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ التحرك · Enter الاختيار · Esc الإلغاء"
 
-msgid "Erase disk and install UFlinux"
-msgstr "امسح القرص وثبّت UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "تخطيط لوحة المفاتيح غير متاح"
 
-msgid "Use prepared partitions"
-msgstr "استخدم الأقسام المُعدّة مسبقًا"
+msgid "Connect to a network"
+msgstr "الاتصال بشبكة"
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Continue offline"
+msgstr "المتابعة دون اتصال"
 
 msgid "Try UFlinux"
 msgstr "جرّب UFlinux"
@@ -465,6 +502,12 @@ msgstr "تفاصيل التثبيت"
 
 msgid "Steps"
 msgstr "الخطوات"
+
+msgid "Return to installer"
+msgstr "العودة إلى برنامج التثبيت"
+
+msgid "Power"
+msgstr "الطاقة"
 
 msgid "Regional preview"
 msgstr "معاينة إقليمية"
@@ -498,164 +541,20 @@ msgstr "البحث بالاسم أو الرمز"
 msgid "Clear search"
 msgstr "مسح البحث"
 
-msgid "Keyboard layout unavailable"
-msgstr "تخطيط لوحة المفاتيح غير متاح"
-
 msgid "Partially translated · English fallback"
 msgstr "مُترجم جزئيًا · الرجوع إلى الإنجليزية"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "سيستخدم UFlinux اللغة الإنجليزية حيث تكون الترجمات غير متاحة"
 
-msgid "Install UFlinux on this computer"
-msgstr "ثبت UFlinux على هذا الحاسوب"
-
-msgid "Setup is not pending"
-msgstr "الإعداد غير معلق"
-
-msgid "Setup complete"
-msgstr "اكتمل الإعداد"
-
-msgid "OEM installation"
-msgstr "تثبيت OEM"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"ثبّت UFlinux الآن. سيقوم المالك بإعداد حسابه ولغته وتطبيقاته عند الإقلاع "
-"الأول."
-
-msgid "Get Started"
-msgstr "ابدأ"
-
-msgid "Shut Down"
-msgstr "إيقاف التشغيل"
-
-msgid "Finish setup"
-msgstr "إنهاء الإعداد"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr "الإعداد نشط على وحدة تحكم أخرى. أنهِه هناك أو عد إلى شاشة الترحيب."
-
-msgid "Continue"
-msgstr "متابعة"
-
-msgid "Connect to a network"
-msgstr "الاتصال بشبكة"
-
-msgid "Getting ready"
-msgstr "جارٍ الاستعداد"
-
-msgid "Network unavailable"
-msgstr "الشبكة غير متاحة"
-
-msgid "Connection failed. Try again."
-msgstr "فشل الاتصال. حاول مرة أخرى."
-
-msgid "Connect"
-msgstr "اتصال"
-
-msgid "Turn on Wi-Fi"
-msgstr "شغّل Wi-Fi"
-
-msgid "Scan for networks"
-msgstr "امسح بحثاً عن الشبكات"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "المتابعة دون اتصال"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"ستستمر الإعدادات باللغة الإنجليزية. سيعمل سطح المكتب الخاص بك باللغة "
-"المختارة."
-
-msgid "Type here to test your keyboard"
-msgstr "اكتب هنا لاختبار لوحة المفاتيح الخاصة بك"
-
-msgid "Sign in with your new account to continue."
-msgstr "سجّل الدخول بحسابك الجديد للمتابعة."
-
-msgid "UFlinux Setup"
-msgstr "إعداد UFlinux"
-
-msgid "Power"
-msgstr "الطاقة"
-
-msgid "Restart"
-msgstr "إعادة التشغيل"
-
-msgid "Choose your language to get started."
-msgstr "اختر لغتك للبدء."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "اختر كيفية ظهور التواريخ والأوقات والأرقام."
-
-msgid "Try your keyboard before entering a password."
-msgstr "جرّب لوحة المفاتيح الخاصة بك قبل إدخال كلمة المرور."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr "اتصل الآن لتنزيل التطبيقات، أو تابع دون اتصال."
-
-msgid "Use at least eight characters for your password."
-msgstr "استخدم ما لا يقل عن ثمانية أحرف لكلمة المرور الخاصة بك."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "اختر التطبيقات التي تريدها. يمكنك دائماً إضافة المزيد لاحقاً."
-
-msgid "Select a setting to change it."
-msgstr "حدد إعداداً لتغييره."
-
-msgid "You're all set"
-msgstr "لقد أكملت الإعداد"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "سطح مكتب UFlinux الخاص بك جاهز."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "أبقِ حاسوبك قيد التشغيل حتى يكتمل الإعداد."
-
-msgid "Connected"
-msgstr "متصل"
-
-msgid "Disconnected"
-msgstr "غير متصل"
+msgid "Connections"
+msgstr "الاتصالات"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "اسم المستخدم غير صالح"
-
-msgid "Invalid display name"
-msgstr "اسم العرض غير صالح"
-
-msgid "Invalid password"
-msgstr "كلمة المرور غير صالحة"
-
-msgid "Invalid hostname"
-msgstr "اسم المستضيف غير سليم"
-
-msgid "Network"
-msgstr "الشبكة"
-
-msgid "Return to installer"
-msgstr "العودة إلى برنامج التثبيت"
-
-msgid "Power Off"
-msgstr "إيقاف التشغيل"
-
-msgid "Shut down"
-msgstr "إيقاف التشغيل"
-
-msgid "Connections"
-msgstr "الاتصالات"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "‏VPN"
@@ -666,8 +565,8 @@ msgstr "تم تعطيل الشبكة"
 msgid "No network adapters found"
 msgstr "لم يتم العثور على محولات شبكة"
 
-msgid "Refresh"
-msgstr "تحديث"
+msgid "Scan"
+msgstr "مسح"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "استخدم المفتاح المادي لتفعيل Wi-Fi."
@@ -687,11 +586,11 @@ msgstr "شبكة Wi-Fi للمؤسسات…"
 msgid "Available networks"
 msgstr "الشبكات المتاحة"
 
-msgid "Scan"
-msgstr "مسح"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "يقوم ConnMan بإعداد الاتصالات السلكية تلقائيًا."
+
+msgid "Connect"
+msgstr "اتصال"
 
 msgid "Disconnect"
 msgstr "اقطع الاتصال"
@@ -709,14 +608,34 @@ msgstr "لا توجد اتصالات VPN بعد. استورد إعداد عمي�
 msgid "VPN connection"
 msgstr "اتصال VPN"
 
+msgid "Connected"
+msgstr "متصل"
+
 msgid "Connecting…"
 msgstr "جارٍ الاتصال…"
 
 msgid "Connection failed"
 msgstr "فشل الاتصال"
 
+msgid "Disconnected"
+msgstr "غير متصل"
+
 msgid "Remove"
 msgstr "أزل"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"ستُزال {profile} من القائمة. الملف الذي استوردته يبقى في مكانه، لذا يمكنك "
+"إضافته مجددًا."
+
+msgid "Remove this VPN connection?"
+msgstr "أزل اتصال VPN هذا?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "ينقص الإعداد قيمة [Interface]"
 
 msgid "Open"
 msgstr "افتح"
@@ -724,12 +643,57 @@ msgstr "افتح"
 msgid "Import WireGuard configuration"
 msgstr "استيراد إعدادات WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "لا يمكن قراءة الإعداد"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "يجب أن يكون الإعداد نصًا بترميز UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "ملف الإعداد كبير جدًا"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}؛ كان متوقعًا إعداد عميل WireGuard يحتوي [Interface] و [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "تأكيد اتصال VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "راجع النفق قبل الحفظ. يخزنه ConnMan ويتصل عند الطلب."
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Endpoint host"
+msgstr "المضيف النهائي"
+
+msgid "Private key"
+msgstr "المفتاح الخاص"
+
+msgid "Server public key"
+msgstr "المفتاح العام للخادم"
+
+msgid "Tunnel address"
+msgstr "عنوان النفق"
+
+msgid "Allowed IPs"
+msgstr "عناوين IP المسموح بها"
+
+msgid "Preshared key (optional)"
+msgstr "المفتاح المشترك مسبقًا (اختياري)"
+
+msgid "Local port (optional)"
+msgstr "المنفذ المحلي (اختياري)"
+
+msgid "Endpoint port (optional)"
+msgstr "منفذ نقطة النهاية (اختياري)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "ثوانٍ الإبقاء على الاتصال (اختياري)"
 
 msgid "Save VPN connection"
 msgstr "حفظ اتصال VPN"
@@ -749,6 +713,16 @@ msgstr "لم يتم العثور على شبكات Wi-Fi"
 msgid "No wired connections"
 msgstr "لا توجد اتصالات سلكية"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} شبكة إضافية غير مُدرجة"
+msgstr[1] "{count} شبكة إضافية واحدة غير مُدرجة"
+msgstr[2] "{count} شبكتين إضافيتَين غير مُدرجتَين"
+msgstr[3] "{count} شبكات إضافية غير مُدرجة"
+msgstr[4] "{count} شبكة إضافية غير مُدرجة"
+msgstr[5] "{count} شبكة إضافية غير مُدرجة"
+
 msgid "Wi-Fi authentication"
 msgstr "مصادقة Wi-Fi"
 
@@ -762,10 +736,29 @@ msgstr "العبارة السرية"
 msgid "Join hidden Wi-Fi"
 msgstr "انضم إلى Wi-Fi المخفية"
 
+msgid "Network name (SSID)"
+msgstr "اسم الشبكة (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "اترك كلمة المرور فارغة للشبكة المفتوحة. مطلوب اسم الشبكة الدقيق."
+
+msgid "Connection"
+msgstr "الاتصال"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 الحالي: {v4}\n"
+"IPv6 الحالي: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "غير متوفر"
 
 msgid "Connect automatically"
 msgstr "الاتصال تلقائيًا"
@@ -776,8 +769,32 @@ msgstr "العناوين و DNS والوكيل"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "عنوان IPv4"
+
+msgid "Netmask"
+msgstr "قناع الشبكة"
+
+msgid "IPv4 gateway"
+msgstr "بوابة IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "عنوان IPv6"
+
+msgid "Prefix length"
+msgstr "طول البادئة"
+
+msgid "IPv6 gateway"
+msgstr "بوابة IPv6"
+
+msgid "DNS servers"
+msgstr "خوادم DNS"
+
+msgid "Search domains"
+msgstr "نطاقات البحث"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -786,6 +803,15 @@ msgstr "اترك DNS ومجالات البحث فارغة لاستخدام ال�
 
 msgid "Proxy"
 msgstr "الوكيل"
+
+msgid "PAC URL"
+msgstr "عنوان URL لـ PAC"
+
+msgid "Proxy servers"
+msgstr "خوادم الوكيل"
+
+msgid "Proxy exceptions"
+msgstr "استثناءات الوكيل"
 
 msgid "Apply connection settings"
 msgstr "تطبيق إعدادات الاتصال"
@@ -796,6 +822,38 @@ msgstr "مسارات إضافية…"
 msgid "Forget this connection"
 msgstr "نسيان هذا الاتصال"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"ستُنسى {network}، إلى جانب كلمة المرور المحفوظة لها. سيُطلب منك إعادة إدخالها "
+"للاتصال مجددًا."
+
+msgid "Automatic (DHCP)"
+msgstr "تلقائي (DHCP)"
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Disabled"
+msgstr "معطّل"
+
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "Automatic (PAC)"
+msgstr "تلقائي (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / شهادة"
+
 msgid "Additional routes"
 msgstr "مسارات إضافية"
 
@@ -803,14 +861,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"يتم حفظ المسارات لهذا الاتصال واستعادتها عند الاتصال. يتم إزالة المسارات التي"
-" أنشأها إعدادات UFlinux فقط."
+"يتم حفظ المسارات لهذا الاتصال واستعادتها عند الاتصال. يتم إزالة المسارات "
+"التي أنشأها إعدادات UFlinux فقط."
+
+msgid "Reading the routes on this connection…"
+msgstr "قراءة مسارات هذا الاتصال…"
 
 msgid "Add route"
 msgstr "إضافة مسار"
 
 msgid "Save additional routes"
 msgstr "حفظ المسارات الإضافية"
+
+msgid "Every route needs a destination address."
+msgstr "كل مسار يحتاج إلى عنوان وجهة."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "مقياس المسار عدد صحيح، مثل 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "تعذَّرت قراءة المسارات المحفوظة مسبقًا لهذا الاتصال."
+
+msgid "Read the saved routes again"
+msgstr "إعادة قراءة المسارات المحفوظة"
+
+msgid "Destination (CIDR)"
+msgstr "الوجهة (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "البوابة (اختياري)"
+
+msgid "Metric"
+msgstr "المقياس"
 
 msgid "Remove route"
 msgstr "إزالة المسار"
@@ -836,6 +918,9 @@ msgstr "اختيار ملف…"
 msgid "Import certificate or private key"
 msgstr "استيراد شهادة أو مفتاح خاص"
 
+msgid "Cannot read certificate"
+msgstr "تعذر قراءة الشهادة"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi للمؤسسات"
 
@@ -846,40 +931,616 @@ msgstr ""
 "تتطلب التحقق من الخادم. احصل على شهادة CA ونطاق الخادم من مسؤول الشبكة الخاص "
 "بك."
 
+msgid "Network name"
+msgstr "اسم الشبكة"
+
 msgid "Authentication"
 msgstr "الاستيثاق"
+
+msgid "Identity"
+msgstr "الهوية"
+
+msgid "Anonymous identity (optional)"
+msgstr "الهوية المجهولة (اختياري)"
+
+msgid "Server domain"
+msgstr "نطاق الخادم"
+
+msgid "CA certificate"
+msgstr "شهادة CA"
+
+msgid "Client certificate (TLS)"
+msgstr "شهادة العميل (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "مفتاح العميل (TLS)"
+
+msgid "Key password (optional)"
+msgstr "كلمة مرور المفتاح (اختياري)"
 
 msgid "Save enterprise profile"
 msgstr "حفظ ملف تعريف المؤسسة"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"بعد الحفظ، امسح واتصل باستخدام قائمة الاتصالات. سيقوم ConnMan بإدارة الاتصال؛"
-" يقرأ iwd الملف المحمي."
+"بعد الحفظ، امسح واتصل باستخدام قائمة الاتصالات. سيقوم ConnMan بإدارة "
+"الاتصال؛ يقرأ iwd الملف المحمي."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"سيتم نسخ إعدادات الشبكة المحفوظة وأسماء المستخدمين وكلمات المرور إلى هذا "
-"الحاسوب."
+msgid "Cannot encode system operation"
+msgstr "لا يمكن قراءة الإعداد"
+
+msgid "Invalid system response"
+msgstr "منطقة زمنية غير صالحة"
+
+msgid "Settings service is already running"
+msgstr "خدمة الإعدادات قيد التشغيل بالفعل"
+
+msgid "The connection is no longer available"
+msgstr "لم يعد الاتصال متاحًا"
+
+msgid "Invalid ConnMan properties"
+msgstr "اتصال غير صالح"
+
+msgid "Invalid ConnMan technology list"
+msgstr "قائمة اتصالات VPN غير صالحة"
+
+msgid "Invalid ConnMan connection list"
+msgstr "قائمة اتصالات VPN غير صالحة"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "شغّل Wi-Fi قبل البحث"
+
+msgid "Connection disappeared"
+msgstr "فشل الاتصال"
+
+msgid "Not a networking operation"
+msgstr "ليست عملية شبكات"
+
+msgid "Invalid authentication response"
+msgstr "استجابة المصادقة غير صالحة"
+
+msgid "Authentication request expired"
+msgstr "الاستيثاق مطلوب"
+
+msgid "Invalid desktop preferences"
+msgstr "تفضيلات سطح المكتب غير صالحة"
+
+msgid "Missing parent directory"
+msgstr "المجلد الأب مفقود"
+
+msgid "Unsupported wallpaper image"
+msgstr "صورة خلفية غير مدعومة"
+
+msgid "No connected display has a usable mode"
+msgstr "لا يوجد عرض متصل له وضع قابل للاستخدام"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "يجب أن تكون فجوات النوافذ بين 0 و128 بكسلًا"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "اختر power-saver أو balanced أو performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "اختر mitigations إلى off أو auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "اختر إظهار قائمة التمهيد أو إخفاءها"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "اختر boot_menu إلى menu أو hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf غير متاح"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "تعذر نقل إعدادات الشبكة المحفوظة. قم بإعداد اتصالك في الإعدادات."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "لم يُعثر على الشبكة المخفية. تحقق من اسمها وإشارتها وحالة اللاسلكي ثم أعد البحث."
 
-msgid "Unsupported storage mode"
-msgstr "وضع تخزين غير مدعوم"
+msgid "VPN is unavailable"
+msgstr "الصوت غير متاح"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"تشارك المساحة المتاحة بين النظام والمجلد الرئيسي على مجلدات منطقية LVM رفيعة "
-"منفصلة من نوع XFS."
+msgid "Incomplete split"
+msgstr "تقسيم غير مكتمل"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "تحتاج كل بلاطة إلى 10% على الأقل من العرض والارتفاع"
+
+msgid "Invalid split ratio"
+msgstr "نسبة التقسيم غير صالحة"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "يمكن أن يحتوي التخطيط على 12 بلاطة كحد أقصى"
+
+msgid "Unexpected extra tiles"
+msgstr "بلاطات إضافية غير متوقعة"
+
+msgid "Invalid activation sensitivity"
+msgstr "حساسية التنشيط غير صالحة"
+
+msgid "Up to 24 layouts are supported"
+msgstr "يدعم حتى 24 تخطيطًا"
+
+msgid "Keep at least one layout visible"
+msgstr "أبقِ تخطيطًا واحدًا على الأقل ظاهرًا"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "استخدم اسم تخطيط من 1–48 حرفًا"
+
+msgid "Choose a different layout name"
+msgstr "اختر اسم تخطيط مختلفًا"
+
+msgid "Duplicate a preset to edit it"
+msgstr "ضاعف الإعداد المسبق لتعديله"
+
+msgid "Split the layout into at least two tiles"
+msgstr "قسّم التخطيط إلى بلاطتين على الأقل"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "اختر نسبة من 0 إلى 100"
+
+msgid "Invalid connection"
+msgstr "اتصال غير صالح"
+
+msgid "Invalid Bluetooth device"
+msgstr "جهاز Bluetooth غير صالح"
+
+msgid "Invalid VPN connection"
+msgstr "اتصال VPN غير صالح"
+
+msgid "Unsupported address property"
+msgstr "خاصية العنوان غير مدعومة"
+
+msgid "Unsupported address method"
+msgstr "طريقة العنوان غير مدعومة"
+
+msgid "Address family does not match"
+msgstr "فئة العنوان غير متطابقة"
+
+msgid "A manual address is required"
+msgstr "مطلوب عنوان يدوي"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "اختر بادئة IPv6 بين 0 و128"
+
+msgid "A netmask is required"
+msgstr "يلزم إدخال عنوان"
+
+msgid "Invalid netmask"
+msgstr "النقل غير صالح"
+
+msgid "Netmask must be contiguous"
+msgstr "يجب أن يكون قناع الشبكة متصلاً"
+
+msgid "DNS servers must be IP addresses"
+msgstr "يجب أن تكون خوادم DNS عناوين IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "نطاق البحث غير صالح؛ استخدم أسماء ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "طريقة الوكيل غير صالحة"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "يجب أن يستخدم إعداد الوكيل عنوان HTTP أو HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "خادم الوكيل غير صالح؛ بيانات الاعتماد المضمّنة غير مدعومة"
+
+msgid "Use a destination in CIDR notation"
+msgstr "استخدم وجهة بصيغة CIDR"
+
+msgid "Invalid route destination"
+msgstr "بادئة المسار غير صالحة"
+
+msgid "Invalid route prefix"
+msgstr "بادئة المسار غير صالحة"
+
+msgid "Invalid route gateway"
+msgstr "بادئة المسار غير صالحة"
+
+msgid "Route and gateway address families differ"
+msgstr "فئتا عنوان المسار والبوابة مختلفتان"
+
+msgid "Display list changed; refresh and try again"
+msgstr "تغيّرت قائمة الشاشات؛ حدّث ثم أعد المحاولة"
+
+msgid "At least one display must remain enabled"
+msgstr "يجب أن تبقى شاشة واحدة على الأقل مفعّلة"
+
+msgid "Duplicate display"
+msgstr "شاشة مكررة"
+
+msgid "Unknown display"
+msgstr "منفذ صوت غير معروف"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "مقياس العرض أو الاتجاه أو الموضع غير صالح"
+
+msgid "Choose an advertised display mode"
+msgstr "اختر وضع عرض مُعلن"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "التحكم في VRR غير متاح على هذا المُركِّب"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "يجب أن يحتوي SSID على 1–32 بايتًا"
+
+msgid "Unsupported enterprise method"
+msgstr "طريقة المؤسسة غير مدعومة"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "مطلوب شهادة CA ونطاق لخادم المصادقة"
+
+msgid "Invalid enterprise credential field"
+msgstr "حقل بيانات اعتماد المؤسسة غير صالح"
+
+msgid "An identity is required"
+msgstr "مطلوب هوية"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "يتطلب EAP-TLS شهادة عميل ومفتاحًا خاصًا"
+
+msgid "A password is required"
+msgstr "مطلوب كلمة مرور"
+
+msgid "Certificate/key is too large"
+msgstr "الشهادة/المفتاح كبير جدًا"
+
+msgid "The VPN connection is no longer available"
+msgstr "لم يعد اتصال VPN متاحًا"
+
+msgid "Invalid VPN connection list"
+msgstr "قائمة اتصالات VPN غير صالحة"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "امنح اتصال VPN اسمًا حتى 64 حرفًا"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "نقطة نهاية VPN ليست اسم مضيف أو عنوانًا صالحًا"
+
+msgid "Not a VPN action"
+msgstr "ليس إجراء VPN"
+
+msgid "Boot configuration is busy"
+msgstr "إعداد التمهيد مشغول"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "لم تُعثر على مدخلات تمهيد في قسم التمهيد"
+
+msgid "This boot loader has no menu to show"
+msgstr "لا يملك برنامج التمهيد هذا قائمة لعرضها"
+
+msgid "Monitor worker is unavailable"
+msgstr "فشل عامل الشاشة"
+
+msgid "Missing monitor worker output"
+msgstr "فشل عامل الشاشة"
+
+msgid "Monitor worker output failed"
+msgstr "فشل عامل الشاشة"
+
+msgid "Monitor worker failed"
+msgstr "فشل عامل الشاشة"
+
+msgid "Invalid monitor worker response"
+msgstr "استجابة المصادقة غير صالحة"
+
+msgid "Monitor hardware access requires root"
+msgstr "الوصول إلى عتاد الشاشة يتطلب صلاحيات root"
+
+msgid "Invalid monitor request"
+msgstr "الوضع غير صالح"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "أعادت الشاشة نطاق سطوع غير صالح"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "لا توفّر الشاشة عنصر تحكم قابل للكتابة لهذه الميزة"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "القيمة خارج نطاق تحكم الشاشة المدعوم"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "انقطع اتصال الشاشة أو تغيّر تعريفها"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "لم تطبّق الشاشة السطوع المطلوب"
+
+msgid "This profile does not match the selected display"
+msgstr "لا يطابق الملف الشخصي الشاشة المحددة"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "يحتوي الملف الشخصي على ميزة شاشة مكررة"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "يحتوي الملف الشخصي على ميزة لا يمكن استعادتها"
+
+msgid "A driver operation is already running"
+msgstr "خدمة الإعدادات قيد التشغيل بالفعل"
+
+msgid "PC setup is not pending"
+msgstr "إعداد PC غير معلّق"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "يتطلب تجهيز initramfs لـ NVIDIA صلاحيات root على x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "نواة NVIDIA مفقودة"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "خدمة العنصر أو مساره غير صالحة"
+
+msgid "Invalid initramfs path"
+msgstr "خدمة العنصر أو مساره غير صالحة"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "initramfs لـ NVIDIA مفقود"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "يتطلب ترحيل مدخلات التمهيد في NVIDIA صلاحيات root"
+
+msgid "No GRUB configuration was found"
+msgstr "إعداد التمهيد مشغول"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "ثبّت برنامج تشغيل NVIDIA قبل تغيير فتح قفل GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "لا تبدو مدخلات الإقلاع كتكوين UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "لم يُنتج مولّد قائمة التمهيد أي مدخلات"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "تعذّر العثور على مدخل التمهيد NVIDIA Standard"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "تحتوي مدخلات التمهيد في NVIDIA على هدف غير صالح لفتح قفل GPU"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "لا توجد قاعدة تفويض محددة لهذه العملية"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "رُفض تفويض المدير أو أُلغي"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "يجب تنشيط خدمة النظام عبر D-Bus بصلاحيات root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "عطّل الوقت التلقائي قبل ضبط الساعة"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "يجب أن يكون التاريخ بين 1970 و9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "رفضت النواة تغيير الساعة"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"سيقوم UFLinux بتنزيل برنامج تشغيل NVIDIA. أعد التشغيل بعد الإعداد لاستخدامه. "
-"تظل النواة الأصلية متاحة في قائمة الإقلاع."
+"استخدم SSID بطول 1–32 بايتًا وعبارة مرور من 8–63 حرفًا، أو بلا عبارة مرور "
+"لشبكة مفتوحة"
+
+msgid "Unknown operation"
+msgstr "عملية غير معروفة"
+
+msgid "Choose an installed IANA timezone"
+msgstr "اختر منطقة زمنية IANA مثبتة"
+
+msgid "Timezone data is unavailable"
+msgstr "الصوت غير متاح"
+
+msgid "Unknown timezone"
+msgstr "عملية غير معروفة"
+
+msgid "Invalid timezone data"
+msgstr "بيانات المنطقة الزمنية غير صالحة"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "يجب ألا يكون دليل الحالة المحمي رابطًا رمزيًا"
+
+msgid "Invalid certificate path"
+msgstr "خدمة العنصر أو مساره غير صالحة"
+
+msgid "Invalid protected certificate identifier"
+msgstr "معرّف الشهادة المحمية غير صالح"
+
+msgid "Power management is busy"
+msgstr "إدارة الطاقة مشغولة"
+
+msgid "TLP is not installed"
+msgstr "TLP غير مثبت"
+
+msgid "TLP did not report the requested power profile"
+msgstr "لم يُبلّغ TLP عن ملف الطاقة المطلوب"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "السكون غير متاح على هذا النظام؛ اختر إيقاف التشغيل أو عدم فعل شيء"
+
+msgid "Suspend is unavailable on this system"
+msgstr "السكون غير متاح على هذا النظام"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "تعذر فحص مثبطات طاقة النظام"
+
+msgid "A running application is blocking this power action"
+msgstr "تطبيق قيد التشغيل يمنع إجراء الطاقة هذا"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "صفحة اختبار CUPS مفقودة من هذه الصورة"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "استخدم اسم طابعة من 1 إلى 127 حرفًا"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "يجب أن يبدأ اسم الطابعة بحرف أو رقم"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"استخدم الأحرف والأرقام والنقطة والشرطة السفلية والواصلة فقط في اسم الطابعة"
+
+msgid "The device address is not usable"
+msgstr "عنوان الجهاز غير قابل للاستخدام"
+
+msgid "Choose a supported device address from the list"
+msgstr "اختر عنوان جهاز مدعوم من القائمة"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "رفض CUPS الطابعة. تحقق من العنوان ثم أعد المحاولة."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "تعذّر تجهيز إعداد الماسح الضوئي"
+
+msgid "Invalid ConnMan service list"
+msgstr "قائمة اتصالات VPN غير صالحة"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "يدعم كحد أقصى 32 مسارًا إضافيًا لكل اتصال"
+
+msgid "Route worker unavailable"
+msgstr "الشبكة غير متاحة"
+
+msgid "Route worker failed"
+msgstr "فشل عامل الشاشة"
+
+msgid "Simulated authorization loss"
+msgstr "فقدان تفويض محاكى"
+
+msgid "Invalid network interface"
+msgstr "النقل غير صالح"
+
+msgid "Network interface disappeared"
+msgstr "اختفت واجهة الشبكة"
+
+msgid "Invalid route"
+msgstr "الوضع غير صالح"
+
+msgid "Invalid prefix"
+msgstr "بادئة المسار غير صالحة"
+
+msgid "Invalid gateway"
+msgstr "بوابة IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "لم يصل تأكيد المسار"
+
+msgid "An equivalent route already exists"
+msgstr "يوجد مسار مكافئ بالفعل"
+
+msgid "Install UFlinux on this computer"
+msgstr "ثبت UFlinux على هذا الحاسوب"
+
+#~ msgid "Refresh"
+#~ msgstr "تحديث"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "يجب أن تكون قسم الإقلاع FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "يتطلّب PowerPC قسم إقلاع PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "لا تحتوي وحدة التخزين على تخطيط متوافق مع الإقلاع بنمط BIOS"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "اختر قطاعات جذر وإقلاع متوافقة منفصلة على القرص المحدد"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "اختر قطاع جذر مُعدّ"
+
+#~ msgid "Root filesystem"
+#~ msgstr "نظام ملفات الجذر"
+
+#~ msgid "Root and boot"
+#~ msgstr "الجذر والإقلاع"
+
+#~ msgid "Root partition"
+#~ msgstr "قسم الجذر"
+
+#~ msgid "Boot partition"
+#~ msgstr "قسم الإقلاع"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "قد تُستبدل ملفات الإقلاع وقطاعات مُحمِّل الإقلاع."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "استخدم الأقسام المُعدّة مسبقًا"
+
+#~ msgid "Setup complete"
+#~ msgstr "اكتمل الإعداد"
+
+#~ msgid "Get Started"
+#~ msgstr "ابدأ"
+
+#~ msgid "Finish setup"
+#~ msgstr "إنهاء الإعداد"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr "الإعداد نشط على وحدة تحكم أخرى. أنهِه هناك أو عد إلى شاشة الترحيب."
+
+#~ msgid "Continue"
+#~ msgstr "متابعة"
+
+#~ msgid "Getting ready"
+#~ msgstr "جارٍ الاستعداد"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "شغّل Wi-Fi"
+
+#~ msgid "Scan for networks"
+#~ msgstr "امسح بحثاً عن الشبكات"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "ستستمر الإعدادات باللغة الإنجليزية. سيعمل سطح المكتب الخاص بك باللغة "
+#~ "المختارة."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "اكتب هنا لاختبار لوحة المفاتيح الخاصة بك"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "سجّل الدخول بحسابك الجديد للمتابعة."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "إعداد UFlinux"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "اختر لغتك للبدء."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "اختر كيفية ظهور التواريخ والأوقات والأرقام."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "جرّب لوحة المفاتيح الخاصة بك قبل إدخال كلمة المرور."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr "اتصل الآن لتنزيل التطبيقات، أو تابع دون اتصال."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "استخدم ما لا يقل عن ثمانية أحرف لكلمة المرور الخاصة بك."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr "اختر التطبيقات التي تريدها. يمكنك دائماً إضافة المزيد لاحقاً."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "حدد إعداداً لتغييره."
+
+#~ msgid "You're all set"
+#~ msgstr "لقد أكملت الإعداد"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "سطح مكتب UFlinux الخاص بك جاهز."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "أبقِ حاسوبك قيد التشغيل حتى يكتمل الإعداد."
+
+#~ msgid "Power Off"
+#~ msgstr "إيقاف التشغيل"

@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "పునఃప్రారంభించు"
+
+msgid "Shut down"
+msgstr "షట్ డౌన్ చేయి"
+
+msgid "Installer request too large"
+msgstr "ఇన్‌స్టాలర్ అభ్యర్థన చాలా పెద్దది"
+
+msgid "Another UFlinux installation is already running"
+msgstr "మరొక UFlinux ఇన్‌స్టాలేషన్ ఇప్పటికే నడుస్తోంది"
+
 msgid "Unsupported drive"
 msgstr "మద్దతు లేని డ్రైవ్"
 
@@ -30,18 +42,6 @@ msgstr "డ్రైవ్ అందుబాటును ధృవీకరి�
 msgid "Invalid installer request"
 msgstr "చెల్లని ఇన్‌స్టాలర్ అభ్యర్థన"
 
-msgid "The boot partition must be FAT32"
-msgstr "బూట్ పార్టిషన్ FAT32 అయి ఉండాలి"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC కు PReP బూట్ పార్టిషన్ అవసరం"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS పార్టిషన్‌లను తనిఖీ చ"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "డ్రైవ్‌కు అనుకూలమైన BIOS బూట్ లేఅవుట్ లేదు"
-
 msgid "Disk changed since review; review storage again"
 msgstr "సమీక్ష తర్వాత డిస్క్ మారింది; స్టోరేజ్‌ను మళ్లీ సమీక్"
 
@@ -53,9 +53,6 @@ msgstr "లక్ష్య పార్టిషన్ మారింది"
 
 msgid "Unsupported filesystem"
 msgstr "మద్దతు లేని ఫైల్‌సిస్టమ్"
-
-msgid "Another UFlinux installation is already running"
-msgstr "మరొక UFlinux ఇన్‌స్టాలేషన్ ఇప్పటికే నడుస్తోంది"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "ఇన్‌స్టాలర్ బ్యాకెండ్‌కు UFlinux లైవ్ సెషన్ అవసరం"
@@ -96,9 +93,6 @@ msgstr "ఇన్‌స్టాలేషన్ పూర్తి చేయడ�
 msgid "Installation complete"
 msgstr "ఇన్‌స్టాలేషన్ పూర్తయింది"
 
-msgid "Installer request too large"
-msgstr "ఇన్‌స్టాలర్ అభ్యర్థన చాలా పెద్దది"
-
 msgid "Invalid backend operation"
 msgstr "చెల్లని బ్యాకెండ్ ఆపరేషన్"
 
@@ -133,17 +127,11 @@ msgstr "మద్దతు లేని ఆర్కిటెక్చర్ ల
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 GiB రూట్ మరియు బూట్ పార్టిషన్‌లకు స్థలం ఉన్న డ్రైవ్‌ను ఎంచుకోండి"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"ఎంచుకున్న డిస్క్‌పై వేర్వేరు, అనుకూలమైన రూట్ మరియు బూట్ పార్టిషన్‌లను "
-"ఎంచుకోండి"
+msgid "Unsupported storage mode"
+msgstr "అండర్‌సపోర్టెడ్ స్టోరేజ్ మోడ్"
 
 msgid "Select an available drive"
 msgstr "అందుబాటులో ఉన్న డ్రైవ్‌ను ఎంచుకోండి"
-
-msgid "Select a prepared root partition"
-msgstr "సిద్ధం చేసి"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "చెల్లుబాటు అయ్యే ప్రాంతాన్ని మరియు కీబోర్డ్ లేఅవుట్‌ను ఎంచుకోండి"
@@ -164,14 +152,14 @@ msgstr "డిస్కు"
 msgid "Installation method"
 msgstr "ఇన్‌స్టాలేషన్ పద్ధతి"
 
-msgid "Root filesystem"
-msgstr "రూట్ ఫైల్‌సిస్టమ్"
+msgid "Erase disk and install UFlinux"
+msgstr "డిస్క్‌ను తుడిచి ఇన్‌స్టాల్ చేయండి UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "సిస్టమ్ మరియు హోమ్ వేర్పు XFS థిన్ వాల్యూమ్‌లపై అందుబాటులో ఉన్న స్థలాన్ని పంచుకుంటాయి."
 
 msgid "Boot layout"
 msgstr "బూట్ లేఅవుట్"
-
-msgid "Root and boot"
-msgstr "రూట్ మరియు బూట్"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI సిస్టమ్ పార్టిషన్ (1 GiB)"
@@ -208,11 +196,18 @@ msgid "None"
 msgstr "ఏదీకాదు"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA డ్రైవర్‌ను డౌన్‌లోడ్ చేస్తుంది. దానిని ఉపయోగించడానికి సెటప్ తర్వాత రీస్టార్ట్ చేయండి. బూట్ "
+"మెనూలో స్టాక్ కర్నెల్ అందుబాటులోనే ఉంటుంది."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux NVIDIA డ్రైవర్‌ను డౌన్‌లోడ్ చేసి, డిఫాల్ట్‌గా దాని కెర్నల్‌ను బూట్ "
-"చేస్తుంది. స్టాక్ కెర్నల్ బూట్ మెనూలో అందుబాటులోనే ఉంటుంది."
+"UFlinux NVIDIA డ్రైవర్‌ను డౌన్‌లోడ్ చేసి, డిఫాల్ట్‌గా దాని కెర్నల్‌ను బూట్ చేస్తుంది. స్టాక్ కెర్నల్ బూట్ మెనూలో "
+"అందుబాటులోనే ఉంటుంది."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "ఆఫ్‌లైన్. NVIDIA డ్రైవర్‌ను తర్వాత సెట్టింగ్స్‌లో"
@@ -220,25 +215,61 @@ msgstr "ఆఫ్‌లైన్. NVIDIA డ్రైవర్‌ను తర�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA గ్రాఫిక్స్ గుర్తించబడ్"
 
+msgid "Invalid user name"
+msgstr "చెల్లని యూజర్ పేరు"
+
+msgid "Invalid hostname"
+msgstr "నిస్సారమైన ఆతిథ్య నామము"
+
+msgid "Invalid display name"
+msgstr "చెల్లని డిస్‌ప్లే పేరు"
+
+msgid "Invalid password"
+msgstr "చెల్లని పాస్‌వర్డ్"
+
 msgid "Could not inspect disks."
 msgstr "డిస్క్‌లను పరిశీలించలేకపోయాము."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ఇన్‌స్టాలేషన్ విఫలమైంది. లక్ష్యం అసంపూర్ణంగా ఉండవచ్చు."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "సేవ్ చేసిన నెట్‌వర్క్ అమరికలు మరియు క్రెడెన్షియల్స్ ఈ కంప్యూటర్‌కు కాపీ చేయబడతాయి."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "సేవ్ చేసిన నెట్‌వర్క్ అమరికలను బదిలీ చేయలేకపోయింది. అమరికలలో మీ కనెక్షన్‌ను సెటప్ చేయండి."
+
+msgid "OEM installation"
+msgstr "ఓఈఎం"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr "ఇప్పుడు UFlinux"
+
+msgid "Shut Down"
+msgstr "షట్ డౌన్ చేయి"
+
+msgid "Network unavailable"
+msgstr "నెట్‌వర్క్ అందుబాటులో లేదు"
+
+msgid "Connection failed. Try again."
+msgstr "కనెక్షన్ విఫలమైంది. మ"
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
 msgstr ""
-"UFlinux ఈ మీడియా నుండి ఇన్‌స్టాల్ చేస్తుంది. సాఫ్ట్‌వేర్ సూట్‌లు మరియు "
-"NVIDIA డ్రైవర్‌లకు ఇంటర్నెట్ యాక్సెస్ అవసరం."
+"UFlinux ఈ మీడియా నుండి ఇన్‌స్టాల్ చేస్తుంది. సాఫ్ట్‌వేర్ సూట్‌లు మరియు NVIDIA డ్రైవర్‌లకు ఇంటర్నెట్ యాక్సెస్ "
+"అవసరం."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
 msgstr ""
-"ఇంటర్నెట్ కనెక్షన్ లేదు. ఐచ్ఛిక సాఫ్ట్‌వేర్‌ను డౌన్‌లోడ్ చేయడానికి కనెక్ట్ "
-"అవ్వండి లేదా ఆఫ్‌లైన్‌లో కొనసాగించండి."
+"ఇంటర్నెట్ కనెక్షన్ లేదు. ఐచ్ఛిక సాఫ్ట్‌వేర్‌ను డౌన్‌లోడ్ చేయడానికి కనెక్ట్ అవ్వండి లేదా ఆఫ్‌లైన్‌లో కొనసాగించండి."
 
 msgid "Check again"
 msgstr "మళ్లీ తనిఖీ చేయండి"
@@ -318,6 +349,9 @@ msgstr "సాఫ్ట్‌వేర్ సూట్‌లను ఇన్‌�
 msgid "Configuring the system"
 msgstr "సిస్టమ్‌ను కాన్ఫిగర్ చేయడం"
 
+msgid "Display language"
+msgstr "డిస్‌ప్లే భాష"
+
 msgid "Open Live Shell"
 msgstr "Live Shell తెరవండి"
 
@@ -329,12 +363,6 @@ msgstr "డిస్‌ప్లే భాషను అనుసరించు"
 
 msgid "Find a city or time zone"
 msgstr "ఒక నగరం లేదా టైమ్ జోన్‌ను కన"
-
-msgid "Root partition"
-msgstr "రూట్ పార్టిషన్"
-
-msgid "Boot partition"
-msgstr "బూట్ పార్టిషన్"
 
 msgid "Looking for disks…"
 msgstr "డిస్కుల కోసం వెతుకుతున్నాము…"
@@ -396,17 +424,11 @@ msgstr "› డిస్క్ మార్పులను సమీక్షి
 msgid "  Review disk changes"
 msgstr "  డిస్క్ మార్పులను సమీక్షించండి"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "బూట్ ఫైళ్లు మరియు బూట్‌లోడర్"
-
 msgid "All data on the selected disk will be erased."
 msgstr "ఎంచుకున్న డిస్క్‌"
 
 msgid "No matching time zones"
 msgstr "సరిపోలే టైమ్ జోన్‌లు లేవు"
-
-msgid "Display language"
-msgstr "డిస్‌ప్లే భాష"
 
 msgid "Use the live system from the command line."
 msgstr "కమాండ్ లైన్ నుండి లైవ్ సిస్టమ్‌ను ఉపయోగించండి."
@@ -444,9 +466,7 @@ msgstr "సరిపోలికలు లేవు"
 
 msgid ""
 "The installer will use English. Your selected language will be installed."
-msgstr ""
-"ఇన్‌స్టాలర్ ఇంగ్లీష్‌ను ఉపయోగిస్తుంది. మీరు ఎంచుకున్న భాష ఇన్‌స్టాల్ "
-"చేయబడుతుంది."
+msgstr "ఇన్‌స్టాలర్ ఇంగ్లీష్‌ను ఉపయోగిస్తుంది. మీరు ఎంచుకున్న భాష ఇన్‌స్టాల్ చేయబడుతుంది."
 
 msgid "Translation available"
 msgstr "అనువాదం అందుబాటులో ఉంది"
@@ -454,11 +474,17 @@ msgstr "అనువాదం అందుబాటులో ఉంది"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ కదల్చు · Enter ఎంచుకో · Esc రద్దు"
 
-msgid "Erase disk and install UFlinux"
-msgstr "డిస్క్‌ను తుడిచి ఇన్‌స్టాల్ చేయండి UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "కీబోర్డ్ లేఅవుట్ అందుబ"
 
-msgid "Use prepared partitions"
-msgstr "సిద్ధం చేసిన పార్ట"
+msgid "Connect to a network"
+msgstr "నెట్‌వర్క్‌కు కనెక్ట్ అవ్వండి"
+
+msgid "Network"
+msgstr "నెట్‌వర్క్"
+
+msgid "Continue offline"
+msgstr "ఆఫ్‌లైన్‌లో కొనసాగించు"
 
 msgid "Try UFlinux"
 msgstr "ప్రయత్నించు UFlinux"
@@ -471,6 +497,12 @@ msgstr "ఇన్‌స్టాలేషన్ వివరాలు"
 
 msgid "Steps"
 msgstr "దశలు"
+
+msgid "Return to installer"
+msgstr "ఇన్‌స్టాలర్‌కు తిరిగి వెళ్లండి"
+
+msgid "Power"
+msgstr "విద్యుత్"
 
 msgid "Regional preview"
 msgstr "ప్రాంతీయ ప్రివ్యూ"
@@ -505,92 +537,20 @@ msgstr "పేరు ల"
 msgid "Clear search"
 msgstr "శోధనను తొలగించండి"
 
-msgid "Keyboard layout unavailable"
-msgstr "కీబోర్డ్ లేఅవుట్ అందుబ"
-
 msgid "Partially translated · English fallback"
 msgstr "పాక్షికంగా అనువదించబడింది · ఇంగ్లీష్ ఫాల్‌బ్యాక్"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux అనువాదాలు అందుబాటులో లేని చోట ఇంగ్లీష్‌ను ఉపయోగిస్తుంది"
 
-msgid "Install UFlinux on this computer"
-msgstr "ఈ కంప్యూటర్‌లో UFlinux ఇన్‌స్టాల్ చేయి"
-
-msgid "Invalid user name"
-msgstr "చెల్లని యూజర్ పేరు"
-
-msgid "Invalid hostname"
-msgstr "నిస్సారమైన ఆతిథ్య నామము"
-
-msgid "Invalid display name"
-msgstr "చెల్లని డిస్‌ప్లే పేరు"
-
-msgid "Invalid password"
-msgstr "చెల్లని పాస్‌వర్డ్"
-
-msgid "OEM installation"
-msgstr "ఓఈఎం"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr "ఇప్పుడు UFlinux"
-
-msgid "Shut Down"
-msgstr "షట్ డౌన్ చేయి"
-
-msgid "Network unavailable"
-msgstr "నెట్‌వర్క్ అందుబాటులో లేదు"
-
-msgid "Connection failed. Try again."
-msgstr "కనెక్షన్ విఫలమైంది. మ"
-
-msgid "Connect to a network"
-msgstr "నెట్‌వర్క్‌కు కనెక్ట్ అవ్వండి"
-
-msgid "Network"
-msgstr "నెట్‌వర్క్"
-
-msgid "Continue offline"
-msgstr "ఆఫ్‌లైన్‌లో కొనసాగించు"
-
-msgid "Type here to test your keyboard"
-msgstr "మీ కీబోర్డ్‌ను పరీక్షించడానికి ఇక్కడ టైప్ చేయండి"
-
-msgid "Return to installer"
-msgstr "ఇన్‌స్టాలర్‌కు తిరిగి వెళ్లండి"
-
-msgid "Power"
-msgstr "విద్యుత్"
-
-msgid "Restart"
-msgstr "పునఃప్రారంభించు"
-
-msgid "Connect"
-msgstr "అనుసంధానించు"
-
-msgid "Ethernet"
-msgstr "ఈథర్‌నెట్"
-
-msgid "Connected"
-msgstr "అనుసంధానమైంది"
-
-msgid "Disconnected"
-msgstr "డిస్‌కనెక్ట్ అయింది"
+msgid "Connections"
+msgstr "కనెక్షన్లు"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "నెట్‌వర్క్‌ల కోసం స్కాన్ చేయండి"
-
-msgid "Power Off"
-msgstr "షట్ డౌన్ చేయి"
-
-msgid "Shut down"
-msgstr "షట్ డౌన్ చేయి"
-
-msgid "Connections"
-msgstr "కనెక్షన్లు"
+msgid "Ethernet"
+msgstr "ఈథర్‌నెట్"
 
 msgid "VPN"
 msgstr "VPN"
@@ -601,8 +561,8 @@ msgstr "నెట్‌వర్కింగ్ నిలిపివేయబ�
 msgid "No network adapters found"
 msgstr "ఏ నెట్‌వర్క్ అడాప్టర్లు కనుగొనబడలేదు"
 
-msgid "Refresh"
-msgstr "రిఫ్రెష్"
+msgid "Scan"
+msgstr "స్కాన్ చేయండి"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fiను ఎనేబుల్ చేయడానికి హార్డ్‌వేర్ స్విచ్‌ను ఉపయోగించండి."
@@ -622,11 +582,11 @@ msgstr "ఎంటర్‌ప్రైజ్ Wi-Fi…"
 msgid "Available networks"
 msgstr "అందుబాటులో ఉన్న నెట్‌వర్క్‌లు"
 
-msgid "Scan"
-msgstr "స్కాన్ చేయండి"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "కాన్‌మ్యాన్ వైర్డ్ కనెక్షన్లను స్వయంచాలకంగా కాన్ఫిగర్ చేస్తుంది."
+
+msgid "Connect"
+msgstr "అనుసంధానించు"
 
 msgid "Disconnect"
 msgstr "డిస్‌కనెక్ట్"
@@ -639,12 +599,13 @@ msgstr "వైర్‌గార్డ్ కాన్ఫిగరేషన్�
 
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
-msgstr ""
-"ఇంకా VPN కనెక్షన్లు లేవు. ఒకటి జోడించడానికి వైర్‌గార్డ్ క్లయింట్ "
-"కాన్ఫిగరేషన్‌ను ఇంపోర్ట్ చేయి."
+msgstr "ఇంకా VPN కనెక్షన్లు లేవు. ఒకటి జోడించడానికి వైర్‌గార్డ్ క్లయింట్ కాన్ఫిగరేషన్‌ను ఇంపోర్ట్ చేయి."
 
 msgid "VPN connection"
 msgstr "VPN కనెక్షన్"
+
+msgid "Connected"
+msgstr "అనుసంధానమైంది"
 
 msgid "Connecting…"
 msgstr "కనెక్ట్ అవుతోంది…"
@@ -652,8 +613,25 @@ msgstr "కనెక్ట్ అవుతోంది…"
 msgid "Connection failed"
 msgstr "అనుసంధానం విఫలమైంది"
 
+msgid "Disconnected"
+msgstr "డిస్‌కనెక్ట్ అయింది"
+
 msgid "Remove"
 msgstr "తీసివేయి"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} జాబితా నుండి తొలగించబడుతుంది. మీరు దిగుమతి చేసుకున్న ఫైల్ అక్కడే ఉంటుంది, కాబట్టి మీరు "
+"దాన్ని తిరిగి చేర్చవచ్చు."
+
+msgid "Remove this VPN connection?"
+msgstr "ఈ VPN కనెక్షన్‌ను తీసివేయాలా?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "కాన్ఫిగరేషన్‌లో [Interface] విలువ లేదు"
 
 msgid "Open"
 msgstr "తెరువు"
@@ -661,12 +639,57 @@ msgstr "తెరువు"
 msgid "Import WireGuard configuration"
 msgstr "వైర్‌గార్డ్ కాన్ఫిగరేషన"
 
+msgid "Cannot read the configuration"
+msgstr "కాన్ఫిగరేషన్‌ను చదవడం సాధ్యం కాదు"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "కాన్ఫిగరేషన్ UTF-8 పాఠ్యంగా ఉండాలి"
+
+msgid "The configuration file is too large"
+msgstr "కాన్ఫిగరేషన్ ఫైల్ చాలా పెద్దది"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; [Interface], [Peer] ఉన్న WireGuard క్లయింట్ కాన్ఫిగరేషన్ ఆశించబడింది"
+
 msgid "Confirm VPN connection"
 msgstr "VPN కనెక్షన్‌ను నిర్ధారించు"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "సేవ్ చేయడానికి ముందు టన్నెల్‌ను సమీ"
+
+msgid "Name"
+msgstr "పేరు"
+
+msgid "Endpoint host"
+msgstr "ఎండ్‌పాయింట్ హోస్ట్"
+
+msgid "Private key"
+msgstr "ప్రైవేట్ కీ"
+
+msgid "Server public key"
+msgstr "సర్వర్ పబ్లిక్ కీ"
+
+msgid "Tunnel address"
+msgstr "టనెల్ చిరునామా"
+
+msgid "Allowed IPs"
+msgstr "అనుమతించబడిన IP-లు"
+
+msgid "Preshared key (optional)"
+msgstr "ముందే పంచుకున్న కీ (ఐచ్ఛికం)"
+
+msgid "Local port (optional)"
+msgstr "స్థానిక పోర్ట్ (ఐచ్ఛికం)"
+
+msgid "Endpoint port (optional)"
+msgstr "చివర పోర్ట్ (ఐచ్ఛికం)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "కీపైవ్ సెకన్లు (ఐచ్ఛికం)"
 
 msgid "Save VPN connection"
 msgstr "VPN కనెక్షన్‌ను సేవ్ చేయి"
@@ -686,6 +709,12 @@ msgstr "ఏ Wi-Fi నెట్‌వర్క్‌లు కనుగొనబ�
 msgid "No wired connections"
 msgstr "వైర్డ్ కనెక్షన్లు లేవు"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "మరో {count} నెట్‌వర్క్ జాబితాలో లేదు"
+msgstr[1] "మరో {count} నెట్‌వర్క్‌లు జాబితాలో లేవు"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ప్రామాణీకరణ"
 
@@ -699,12 +728,29 @@ msgstr "పాస్‌ఫ్రేజ్"
 msgid "Join hidden Wi-Fi"
 msgstr "దాచిన Wi-Fiను జాయిన్ చేయి"
 
+msgid "Network name (SSID)"
+msgstr "నెట్‌వర్క్ పేరు (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
+msgstr "ఓపెన్ నెట్‌వర్క్ కోసం పాస్‌వర్డ్‌ను ఖాళీగా వదిలివేయండి. ఖచ్చితమైన నెట్‌వర్క్ పేరు అవసరం."
+
+msgid "Connection"
+msgstr "అనుసంధానం"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
 msgstr ""
-"ఓపెన్ నెట్‌వర్క్ కోసం పాస్‌వర్డ్‌ను ఖాళీగా వదిలివేయండి. ఖచ్చితమైన నెట్‌వర్క్ "
-"పేరు అవసరం."
+"ప్రస్తుత IPv4: {v4}\n"
+"ప్రస్తుత IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "అందుబాటులో లేదు"
 
 msgid "Connect automatically"
 msgstr "స్వయంచాలకంగా కనెక్ట్ అవ్వండి"
@@ -715,18 +761,49 @@ msgstr "చిరునా"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 చిరునామా"
+
+msgid "Netmask"
+msgstr "నెట్‌మాస్క్"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 గేట్‌వే"
+
 msgid "IPv6"
 msgstr "ఐపీవి6"
+
+msgid "IPv6 address"
+msgstr "IPv6 చిరునామా"
+
+msgid "Prefix length"
+msgstr "ఉపసర్గ పొడవు"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 గేట్‌వే"
+
+msgid "DNS servers"
+msgstr "DNS సర్వర్లు"
+
+msgid "Search domains"
+msgstr "శోధన డొమైన్లు"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
-msgstr ""
-"నెట్‌వర్క్ యొక్క ఆటోమేటిక్ కాన్ఫిగరేషన్‌ను ఉపయోగించడానికి DNS మరియు సెర్చ్ "
-"డొమైన్‌లను ఖాళీగా వదిలివేయండి."
+msgstr "నెట్‌వర్క్ యొక్క ఆటోమేటిక్ కాన్ఫిగరేషన్‌ను ఉపయోగించడానికి DNS మరియు సెర్చ్ డొమైన్‌లను ఖాళీగా వదిలివేయండి."
 
 msgid "Proxy"
 msgstr "ప్రోక్సీ"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "ప్రాక్సీ సర్వర్లు"
+
+msgid "Proxy exceptions"
+msgstr "ప్రాక్సీ మినహాయింపులు"
 
 msgid "Apply connection settings"
 msgstr "కనెక్షన్ సెట్టింగ్‌లను వర్తింపజేయండి"
@@ -737,6 +814,38 @@ msgstr "అదనపు మార్గాలు…"
 msgid "Forget this connection"
 msgstr "ఈ కనెక్షన్‌ను మరచిపోండి"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"దాని కోసం భద్రపరచిన పాస్‌వర్డ్‌తో కలిసి {network} మర్చిపోబడుతుంది. తిరిగి కలవడానికి మీరు దాన్ని తిరిగి నమోదు "
+"చేయాలి."
+
+msgid "Automatic (DHCP)"
+msgstr "స్వయంచాలకం (DHCP)"
+
+msgid "Manual"
+msgstr "మాన్యువల్"
+
+msgid "Disabled"
+msgstr "నిష్క్రియం"
+
+msgid "Automatic"
+msgstr "స్వయంచాలకం"
+
+msgid "Automatic (PAC)"
+msgstr "స్వయంచాలకం (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / ధృవపత్రం"
+
 msgid "Additional routes"
 msgstr "అదనపు మార్గాలు"
 
@@ -744,15 +853,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"ఈ కనెక్షన్ కోసం మార్గాలు సేవ్ చేయబడతాయి మరియు అది కనెక్ట్ అయినప్పుడు "
-"పునరుద్ధరించబడతాయి. UFlinux సెట్టింగ్‌ల ద్వారా సృష్టించబడిన మార్గాలు మాత్రమే "
-"తొలగ"
+"ఈ కనెక్షన్ కోసం మార్గాలు సేవ్ చేయబడతాయి మరియు అది కనెక్ట్ అయినప్పుడు పునరుద్ధరించబడతాయి. UFlinux "
+"సెట్టింగ్‌ల ద్వారా సృష్టించబడిన మార్గాలు మాత్రమే తొలగ"
+
+msgid "Reading the routes on this connection…"
+msgstr "ఈ కనెక్షన్‌లోని మార్గాలను చదువుతోంది…"
 
 msgid "Add route"
 msgstr "రూట్ జోడించు"
 
 msgid "Save additional routes"
 msgstr "అదనపు రూ"
+
+msgid "Every route needs a destination address."
+msgstr "ప్రతి రూట్‌కు గమ్య చిరునామా కావాలి."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "రూట్ మెట్రిక్ పూర్ణాంకం, ఉదాహరణకు 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "ఈ కనెక్షన్ కోసం ఇప్పటికే భద్రపరచిన మార్గాలను చదవలేకపోయింది."
+
+msgid "Read the saved routes again"
+msgstr "భద్రపరచిన మార్గాలను తిరిగి చదవండి"
+
+msgid "Destination (CIDR)"
+msgstr "గమ్యస్థానం (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "గేట్‌వే (ఐచ్ఛికం)"
+
+msgid "Metric"
+msgstr "మెట్రిక్"
 
 msgid "Remove route"
 msgstr "మార్గాన్ని తొలగించు"
@@ -778,6 +910,9 @@ msgstr "ఫైల్‌ను ఎంచుకోండి…"
 msgid "Import certificate or private key"
 msgstr "సర్టిఫికెట్ లేదా ప్రైవేట్ కీని ఇంపోర్ట్ చేయండి"
 
+msgid "Cannot read certificate"
+msgstr "ధృవపత్రం చదవలేకపోయాము"
+
 msgid "Enterprise Wi-Fi"
 msgstr "ఎంటర్‌ప్రైజ్ Wi-Fi"
 
@@ -785,45 +920,550 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"సర్వర్ ధృవీకరణ అవసరం. CA సర్టిఫికెట్ మరియు సర్వర్ డొమైన్‌ను మీ నెట్‌వర్క్ "
-"అడ్మినిస్ట్రేటర్ నుండి పొందండి."
+"సర్వర్ ధృవీకరణ అవసరం. CA సర్టిఫికెట్ మరియు సర్వర్ డొమైన్‌ను మీ నెట్‌వర్క్ అడ్మినిస్ట్రేటర్ నుండి పొందండి."
+
+msgid "Network name"
+msgstr "నెట్‌వర్క్ పేరు"
 
 msgid "Authentication"
 msgstr "ధృవీకరణ"
+
+msgid "Identity"
+msgstr "గుర్తింపు"
+
+msgid "Anonymous identity (optional)"
+msgstr "అనామ గుర్తింపు (ఐచ్ఛికం)"
+
+msgid "Server domain"
+msgstr "సర్వర్ డొమైన్"
+
+msgid "CA certificate"
+msgstr "CA ధృవపత్రం"
+
+msgid "Client certificate (TLS)"
+msgstr "క్లయింట్ ధృవపత్రం (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "క్లయింట్ కీ (TLS)"
+
+msgid "Key password (optional)"
+msgstr "కీ పాస్‌వర్డ్ (ఐచ్ఛికం)"
 
 msgid "Save enterprise profile"
 msgstr "ఎంటర్‌ప్రైజ్ ప్రొఫైల్‌ను సేవ్ చేయండి"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"సేవ్ చేసిన తర్వాత, కనెక్షన్ జాబితాను ఉపయోగించి స్కాన్ చేసి కనెక్ట్ అవ్వండి. "
-"ConnMan కనెక్షన్‌ను నిర్వహిస్తుంది; iwd రక్షిత ప్రొఫైల్‌ను చదువుతుంది."
+"సేవ్ చేసిన తర్వాత, కనెక్షన్ జాబితాను ఉపయోగించి స్కాన్ చేసి కనెక్ట్ అవ్వండి. ConnMan కనెక్షన్‌ను "
+"నిర్వహిస్తుంది; iwd రక్షిత ప్రొఫైల్‌ను చదువుతుంది."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"సేవ్ చేసిన నెట్‌వర్క్ అమరికలు మరియు క్రెడెన్షియల్స్ ఈ కంప్యూటర్‌కు కాపీ "
-"చేయబడతాయి."
+msgid "Cannot encode system operation"
+msgstr "కాన్ఫిగరేషన్‌ను చదవడం సాధ్యం కాదు"
+
+msgid "Invalid system response"
+msgstr "చెల్లని సమయ మండలం"
+
+msgid "Settings service is already running"
+msgstr "సెట్టింగ్‌ల సేవ ఇప్పటికే నడుస్తోంది"
+
+msgid "The connection is no longer available"
+msgstr "కనెక్షన్ ఇకపై అందుబాటులో లేదు"
+
+msgid "Invalid ConnMan properties"
+msgstr "చెల్లని కనెక్షన్"
+
+msgid "Invalid ConnMan technology list"
+msgstr "చెల్లని VPN కనెక్షన్ల జాబితా"
+
+msgid "Invalid ConnMan connection list"
+msgstr "చెల్లని VPN కనెక్షన్ల జాబితా"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "స్కాన్ చేయడానికి ముందు Wi-Fi ఆన్ చేయండి"
+
+msgid "Connection disappeared"
+msgstr "అనుసంధానం విఫలమైంది"
+
+msgid "Not a networking operation"
+msgstr "నెట్‌వర్క్ ఆపరేషన్ కాదు"
+
+msgid "Invalid authentication response"
+msgstr "చెల్లని ప్రమాణీకరణ స్పందన"
+
+msgid "Authentication request expired"
+msgstr "ప్రామాణీకరణ అవసరం"
+
+msgid "Invalid desktop preferences"
+msgstr "చెల్లని డెస్క్‌టాప్ ప్రాధాన్యతలు"
+
+msgid "Missing parent directory"
+msgstr "పేరెంట్ ఫోల్డర్ లేదు"
+
+msgid "Unsupported wallpaper image"
+msgstr "మద్దతు లేని వాల్‌పేపర్ చిత్రం"
+
+msgid "No connected display has a usable mode"
+msgstr "కనెక్ట్ అయిన ప్రదర్శనలలో దేనికీ ఉపయోగించదగ్గ మోడ్ లేదు"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "విండో గ్యాప్‌లు 0 నుండి 128 పిక్సెల్ల మధ్య ఉండాలి"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "పవర్ సేవర్, బ్యాలెన్స్డ్ లేదా పర్ఫార్మెన్స్ ఎంచుకోండి"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations కోసం off లేదా auto ఎంచుకోండి"
+
+msgid "Choose boot-menu show or hide"
+msgstr "బూట్ మెనూ చూపించు లేదా దాచు అని ఎంచుకోండి"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu కోసం menu లేదా hidden ఎంచుకోండి"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf అందుబాటులో లేదు"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"సేవ్ చేసిన నెట్‌వర్క్ అమరికలను బదిలీ చేయలేకపోయింది. అమరికలలో మీ కనెక్షన్‌ను "
-"సెటప్ చేయండి."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "దాచిన నెట్\\u200cవర్క్\\u200cను కనుగొనలేదు. దాని పేరు, సిగ్నల్, రేడియో స్థితిని సరిచూసి, మళ్ళీ స్కాన్ చేయండి."
 
-msgid "Unsupported storage mode"
-msgstr "అండర్‌సపోర్టెడ్ స్టోరేజ్ మోడ్"
+msgid "VPN is unavailable"
+msgstr "ఆడియో అందుబాటులో లేదు"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"సిస్టమ్ మరియు హోమ్ వేర్పు XFS థిన్ వాల్యూమ్‌లపై అందుబాటులో ఉన్న స్థలాన్ని "
-"పంచుకుంటాయి."
+msgid "Incomplete split"
+msgstr "అసంపూర్ణ విభజన"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "ప్రతి టైల్‌కు వెడల్పు, ఎత్తులలో కనీసం 10% అవసరం"
+
+msgid "Invalid split ratio"
+msgstr "చెల్లని స్ప్లిట్ నిష్పత్తి"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "ఒక లేఅవుట్‌లో గరిష్టంగా 12 టైల్స్ ఉండవచ్చు"
+
+msgid "Unexpected extra tiles"
+msgstr "ఆశించని అదనపు టైల్స్"
+
+msgid "Invalid activation sensitivity"
+msgstr "చెల్లని యాక్టివేషన్ సెన్సిటివిటీ"
+
+msgid "Up to 24 layouts are supported"
+msgstr "గరిష్టంగా 24 లేఅవుట్‌లు మద్దతు ఉంటాయి"
+
+msgid "Keep at least one layout visible"
+msgstr "కనీసం ఒక లేఅవుట్ కనిపిస్తూనే ఉండాలి"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "1–48 అక్షరాల లేఅవుట్ పేరు వాడండి"
+
+msgid "Choose a different layout name"
+msgstr "వేరే లేఅవుట్ పేరును ఎంచుకోండి"
+
+msgid "Duplicate a preset to edit it"
+msgstr "ప్రీసెట్‌ను నకలు చేసి దాన్ని సవరించండి"
+
+msgid "Split the layout into at least two tiles"
+msgstr "లేఅవుట్‌ను కనీసం రెండు టైల్స్‌గా విభజించండి"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 నుండి 100 వరకు శాతాన్ని ఎంచుకోండి"
+
+msgid "Invalid connection"
+msgstr "చెల్లని కనెక్షన్"
+
+msgid "Invalid Bluetooth device"
+msgstr "చెల్లని Bluetooth పరికరం"
+
+msgid "Invalid VPN connection"
+msgstr "చెల్లని VPN కనెక్షన్"
+
+msgid "Unsupported address property"
+msgstr "మద్దతు లేని చిరునామా ప్రాపర్టీ"
+
+msgid "Unsupported address method"
+msgstr "మద్దతు లేని చిరునామా పద్ధతి"
+
+msgid "Address family does not match"
+msgstr "చిరునామా కుటుంబం సరిపోలలేదు"
+
+msgid "A manual address is required"
+msgstr "మాన్యువల్ చిరునామా అవసరం"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 నుండి 128 మధ్య IPv6 ప్రీఫిక్స్‌ను ఎంచుకోండి"
+
+msgid "A netmask is required"
+msgstr "చిరునామా తప్పనిసరి"
+
+msgid "Invalid netmask"
+msgstr "చెల్లని బదిలీ"
+
+msgid "Netmask must be contiguous"
+msgstr "నెట్‌మాస్క్ అవిచ్ఛిన్నంగా ఉండాలి"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS సర్వర్లు IP చిరునామాలు అయి ఉండాలి"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "చెల్లని శోధన డొమైన్; ASCII/punycode పేర్లు వాడండి"
+
+msgid "Invalid proxy method"
+msgstr "చెల్లని ప్రాక్సీ పద్ధతి"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "ప్రాక్సీ కాన్ఫిగరేషన్ HTTP లేదా HTTPS URL వాడాలి"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "చెల్లని ప్రాక్సీ సర్వర్; చొప్పించిన ఆధారాలు మద్దతు లేవు"
+
+msgid "Use a destination in CIDR notation"
+msgstr "గమ్యస్థానాన్ని CIDR సంకేతమానంలో ఉపయోగించండి"
+
+msgid "Invalid route destination"
+msgstr "చెల్లని మార్గ ప్రీఫిక్స్"
+
+msgid "Invalid route prefix"
+msgstr "చెల్లని మార్గ ప్రీఫిక్స్"
+
+msgid "Invalid route gateway"
+msgstr "చెల్లని మార్గ ప్రీఫిక్స్"
+
+msgid "Route and gateway address families differ"
+msgstr "మార్గం, గేట్‌వే చిరునామా కుటుంబాలు వేరువేరు"
+
+msgid "Display list changed; refresh and try again"
+msgstr "స్క్రీన్ జాబితా మారింది; రిఫ్రెష్ చేసి మళ్లీ ప్రయత్నించండి"
+
+msgid "At least one display must remain enabled"
+msgstr "కనీసం ఒక స్క్రీన్ ఎనబుల్‌లోనే ఉండాలి"
+
+msgid "Duplicate display"
+msgstr "స్క్రీన్ నకలు"
+
+msgid "Unknown display"
+msgstr "తెలియని ఆడియో పోర్ట్"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "చెల్లని స్క్రీన్ స్కేల్, దిశ లేదా స్థానం"
+
+msgid "Choose an advertised display mode"
+msgstr "ప్రకటించబడిన స్క్రీన్ మోడ్‌ను ఎంచుకోండి"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "ఈ కంపోజిటర్‌లో VRR నియంత్రణ అందుబాటులో లేదు"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID లో 1–32 బైట్లు ఉండాలి"
+
+msgid "Unsupported enterprise method"
+msgstr "మద్దతు లేని ఎంటర్‌ప్రైజ్ పద్ధతి"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA ధృవపత్రం మరియు ప్రమాణీకరణ సర్వర్ డొమైన్ అవసరం"
+
+msgid "Invalid enterprise credential field"
+msgstr "చెల్లని ఎంటర్‌ప్రైజ్ ఆధారాల ఫీల్డ్"
+
+msgid "An identity is required"
+msgstr "గుర్తింపు అవసరం"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS కు క్లయింట్ ధృవపత్రం మరియు వ్యక్తిగత కీ అవసరం"
+
+msgid "A password is required"
+msgstr "పాస్‌వర్డ్ అవసరం"
+
+msgid "Certificate/key is too large"
+msgstr "ధృవపత్రం/కీ చాలా పెద్దది"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN కనెక్షన్ ఇకపై అందుబాటులో లేదు"
+
+msgid "Invalid VPN connection list"
+msgstr "చెల్లని VPN కనెక్షన్ల జాబితా"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN కనెక్షన్‌కు 64 అక్షరాల పేరు ఇవ్వండి"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN ఎండ్‌పాయింట్ చెల్లుబాటు అయ్యే హోస్ట్ పేరు లేదా చిరునామా కాదు"
+
+msgid "Not a VPN action"
+msgstr "VPN చర్య కాదు"
+
+msgid "Boot configuration is busy"
+msgstr "బూట్ కాన్ఫిగరేషన్ బిజీగా ఉంది"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "బూట్ పార్టిషన్‌లో బూట్ ఎంట్రీలు దొరకలేదు"
+
+msgid "This boot loader has no menu to show"
+msgstr "ఈ బూట్ లోడర్‌లో చూపించే మెనూ లేదు"
+
+msgid "Monitor worker is unavailable"
+msgstr "మానిటర్ వర్కర్ విఫలమైంది"
+
+msgid "Missing monitor worker output"
+msgstr "మానిటర్ వర్కర్ విఫలమైంది"
+
+msgid "Monitor worker output failed"
+msgstr "మానిటర్ వర్కర్ విఫలమైంది"
+
+msgid "Monitor worker failed"
+msgstr "మానిటర్ వర్కర్ విఫలమైంది"
+
+msgid "Invalid monitor worker response"
+msgstr "చెల్లని ప్రమాణీకరణ స్పందన"
+
+msgid "Monitor hardware access requires root"
+msgstr "మానిటర్ హార్డ్‌వేర్ ప్రాప్యతకు root అవసరం"
+
+msgid "Invalid monitor request"
+msgstr "చెల్లని మోడ్"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "మానిటర్ చెల్లని ప్రకాశ పరిధిని ఇచ్చింది"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "ఈ ఫీచర్‌కు మానిటర్ రాయదగిన నియంత్రణను ఇవ్వడం లేదు"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "విలువ మద్దతు ఉన్న మానిటర్ నియంత్రణ పరిధికి బయట ఉంది"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "మానిటర్ డిస్‌కనెక్ట్ అయింది లేదా దాని గుర్తింపు మారింది"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "అడిగిన ప్రకాశాన్ని మానిటర్ వర్తింపజేయలేదు"
+
+msgid "This profile does not match the selected display"
+msgstr "ప్రొఫైల్ ఎంచుకున్న స్క్రీన్‌తో సరిపోలడం లేదు"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "ప్రొఫైల్‌లో నకలు మానిటర్ ఫీచర్ ఉంది"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "ప్రొఫైల్‌లో పునరుద్ధరించలేని ఫీచర్ ఉంది"
+
+msgid "A driver operation is already running"
+msgstr "సెట్టింగ్‌ల సేవ ఇప్పటికే నడుస్తోంది"
+
+msgid "PC setup is not pending"
+msgstr "PC సెటప్ పెండింగ్‌లో లేదు"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "NVIDIA initramfs సిద్ధం చేయడానికి x86_64 పై root అవసరం"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA కర్నల్ లేదు"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "చెల్లని ఐటమ్ సేవ లేదా పాత్"
+
+msgid "Invalid initramfs path"
+msgstr "చెల్లని ఐటమ్ సేవ లేదా పాత్"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs లేదు"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA బూట్ ఎంట్రీల తరలింపుకు root అవసరం"
+
+msgid "No GRUB configuration was found"
+msgstr "బూట్ కాన్ఫిగరేషన్ బిజీగా ఉంది"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU అన్‌లాక్‌ను మార్చే ముందు NVIDIA డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "బూట్ ఎంట్రీలు UFlinux విన్యాసం లాగా కనిపించడం లేదు"
+
+msgid "The boot menu generator produced no entries"
+msgstr "బూట్ మెనూ జనరేటర్ ఎంట్రీలను ఇవ్వలేదు"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard బూట్ ఎంట్రీ దొరకలేదు"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA బూట్ ఎంట్రీలలో చెల్లని GPU అన్‌లాక్ లక్ష్యం ఉంది"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "ఈ ఆపరేషన్‌కు అనుమతి నియమం నిర్వచించబడలేదు"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "అడ్మినిస్ట్రేటర్ అనుమతి నిరాకరించబడింది లేదా రద్దు చేయబడింది"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "సిస్టమ్ సేవను root గా D-Bus ద్వారా ప్రారంభించాలి"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "గడియారాన్ని సెట్ చేయడానికి ముందు ఆటోమేటిక్ సమయాన్ని ఆఫ్ చేయండి"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "తేదీ 1970 మరియు 9999 మధ్య ఉండాలి"
+
+msgid "The kernel rejected the clock change"
+msgstr "గడియార మార్పును కర్నల్ తిరస్కరించింది"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA డ్రైవర్‌ను డౌన్‌లోడ్ చేస్తుంది. దానిని ఉపయోగించడానికి సెటప్ "
-"తర్వాత రీస్టార్ట్ చేయండి. బూట్ మెనూలో స్టాక్ కర్నెల్ అందుబాటులోనే ఉంటుంది."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
+msgstr "1–32 బైట్ల SSID, 8–63 అక్షరాల పాస్‌ఫ్రేజ్ వాడండి; ఓపెన్ నెట్‌వర్క్‌కు పాస్‌ఫ్రేజ్ అవసరం లేదు"
+
+msgid "Unknown operation"
+msgstr "తెలియని ఆపరేషన్"
+
+msgid "Choose an installed IANA timezone"
+msgstr "ఇన్‌స్టాల్ చేసిన IANA సమయ మండలాన్ని ఎంచుకోండి"
+
+msgid "Timezone data is unavailable"
+msgstr "ఆడియో అందుబాటులో లేదు"
+
+msgid "Unknown timezone"
+msgstr "తెలియని ఆపరేషన్"
+
+msgid "Invalid timezone data"
+msgstr "చెల్లని సమయ మండల డేటా"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "రక్షిత స్థితి డైరెక్టరీ సింబలిక్ లింక్ కాకూడదు"
+
+msgid "Invalid certificate path"
+msgstr "చెల్లని ఐటమ్ సేవ లేదా పాత్"
+
+msgid "Invalid protected certificate identifier"
+msgstr "చెల్లని రక్షిత ధృవపత్ర గుర్తింపుకర్త"
+
+msgid "Power management is busy"
+msgstr "పవర్ నిర్వహణ బిజీగా ఉంది"
+
+msgid "TLP is not installed"
+msgstr "TLP ఇన్‌స్టాల్ కాలేదు"
+
+msgid "TLP did not report the requested power profile"
+msgstr "అడిగిన పవర్ ప్రొఫైల్‌ను TLP నివేదించలేదు"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "ఈ వ్యవస్థలో నిలిపివేత అందుబాటులో లేదు; షట్‌డౌన్ లేదా ఏమీ చేయకండి ఎంచుకోండి"
+
+msgid "Suspend is unavailable on this system"
+msgstr "ఈ వ్యవస్థలో నిలిపివేత అందుబాటులో లేదు"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "సిస్టమ్ పవర్ ఇన్హిబిటర్లను పరిశీలించలేకపోయాము"
+
+msgid "A running application is blocking this power action"
+msgstr "నడుస్తున్న అప్లికేషన్ ఈ పవర్ చర్యను అడ్డుకుంటోంది"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "ఈ ఇమేజ్‌లో CUPS పరీక్ష పేజీ లేదు"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "1 నుండి 127 అక్షరాల ప్రింటర్ పేరు వాడండి"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "ప్రింటర్ పేరు అక్షరం లేదా అంకెతో ప్రారంభం కావాలి"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "ప్రింటర్ పేరులో అక్షరాలు, అంకెలు, డాట్, అండర్‌స్కోర్ లేదా హైఫెన్ మాత్రమే వాడండి"
+
+msgid "The device address is not usable"
+msgstr "పరికర చిరునామా వాడదగినది కాదు"
+
+msgid "Choose a supported device address from the list"
+msgstr "జాబితాలో మద్దతు ఉన్న పరికర చిరునామాను ఎంచుకోండి"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "ప్రింటర్‌ను CUPS తిరస్కరించింది. చిరునామాను పరిశీలించి మళ్లీ ప్రయత్నించండి."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "స్కానర్ కాన్ఫిగరేషన్‌ను సిద్ధం చేయలేకపోతోంది"
+
+msgid "Invalid ConnMan service list"
+msgstr "చెల్లని VPN కనెక్షన్ల జాబితా"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "ఒక కనెక్షన్‌కు గరిష్టంగా 32 అదనపు మార్గాలు మాత్రమే మద్దతు ఉంటాయి"
+
+msgid "Route worker unavailable"
+msgstr "నెట్‌వర్క్ అందుబాటులో లేదు"
+
+msgid "Route worker failed"
+msgstr "మానిటర్ వర్కర్ విఫలమైంది"
+
+msgid "Simulated authorization loss"
+msgstr "అనుకరణ అనుమతి నష్టం"
+
+msgid "Invalid network interface"
+msgstr "చెల్లని బదిలీ"
+
+msgid "Network interface disappeared"
+msgstr "నెట్‌వర్క్ ఇంటర్‌ఫేస్ కనిపించకుండా పోయింది"
+
+msgid "Invalid route"
+msgstr "చెల్లని మోడ్"
+
+msgid "Invalid prefix"
+msgstr "చెల్లని మార్గ ప్రీఫిక్స్"
+
+msgid "Invalid gateway"
+msgstr "IPv4 గేట్‌వే"
+
+msgid "No route acknowledgement received"
+msgstr "మార్గం నిశ్చితార్థం అందలేదు"
+
+msgid "An equivalent route already exists"
+msgstr "సమానమైన మార్గం ఇప్పటికే ఉంది"
+
+msgid "Install UFlinux on this computer"
+msgstr "ఈ కంప్యూటర్‌లో UFlinux ఇన్‌స్టాల్ చేయి"
+
+#~ msgid "Refresh"
+#~ msgstr "రిఫ్రెష్"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "బూట్ పార్టిషన్ FAT32 అయి ఉండాలి"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC కు PReP బూట్ పార్టిషన్ అవసరం"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "డ్రైవ్‌కు అనుకూలమైన BIOS బూట్ లేఅవుట్ లేదు"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "ఎంచుకున్న డిస్క్‌పై వేర్వేరు, అనుకూలమైన రూట్ మరియు బూట్ పార్టిషన్‌లను ఎంచుకోండి"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "సిద్ధం చేసి"
+
+#~ msgid "Root filesystem"
+#~ msgstr "రూట్ ఫైల్‌సిస్టమ్"
+
+#~ msgid "Root and boot"
+#~ msgstr "రూట్ మరియు బూట్"
+
+#~ msgid "Root partition"
+#~ msgstr "రూట్ పార్టిషన్"
+
+#~ msgid "Boot partition"
+#~ msgstr "బూట్ పార్టిషన్"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "బూట్ ఫైళ్లు మరియు బూట్‌లోడర్"
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "సిద్ధం చేసిన పార్ట"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "మీ కీబోర్డ్‌ను పరీక్షించడానికి ఇక్కడ టైప్ చేయండి"
+
+#~ msgid "Scan for networks"
+#~ msgstr "నెట్‌వర్క్‌ల కోసం స్కాన్ చేయండి"
+
+#~ msgid "Power Off"
+#~ msgstr "షట్ డౌన్ చేయి"

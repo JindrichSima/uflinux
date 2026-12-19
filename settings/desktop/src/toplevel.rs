@@ -1,4 +1,9 @@
 //! Event-driven foreign-toplevel tracking on a dedicated Wayland thread.
+/// Flags a label this file hands straight to a GTK setter, so the message
+/// extractor still picks it up; the label is translated at `tr` time.
+const fn mark(text: &str) -> &str {
+    text
+}
 use crate::taskbar::{Window, WindowId};
 use std::{
     collections::HashMap,
@@ -72,7 +77,7 @@ impl Client {
             .map(|v| v.clone())
             .unwrap_or_else(|_| Snapshot {
                 windows: vec![],
-                error: Some("Window tracker stopped".into()),
+                error: Some(mark("Window tracker stopped").into()),
             })
     }
     pub fn send(&mut self, command: Command) -> Result<(), String> {
@@ -150,7 +155,7 @@ fn worker(
     queue.roundtrip(&mut state).map_err(|e| e.to_string())?;
     queue.roundtrip(&mut state).map_err(|e| e.to_string())?;
     if state.manager.is_none() {
-        return Err("Foreign-toplevel management is unavailable".into());
+        return Err(mark("Foreign-toplevel management is unavailable").into());
     }
     state.publish();
     loop {
@@ -158,7 +163,7 @@ fn worker(
             .dispatch_pending(&mut state)
             .map_err(|e| e.to_string())?;
         if state.finished {
-            return Err("Foreign-toplevel management stopped".into());
+            return Err(mark("Foreign-toplevel management stopped").into());
         }
         loop {
             match commands.try_recv() {

@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Ales tanekra"
+
+msgid "Shut down"
+msgstr "Għalaq"
+
 msgid "Installer request too large"
 msgstr "Demanda tal-installatur twila wisq"
 
@@ -283,22 +290,14 @@ msgstr "Traduzzjoni disponibbli"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Ċaqlaq · Daħħal Chwazi · Esc Iltif"
 
-msgid "Type here to test your keyboard"
-msgstr "Daħħal hawn biex tittestja l-klawiatura tiegħek"
+msgid "Keyboard layout unavailable"
+msgstr "L-arranġament tal-klawiaturi mhuwiex disponibbli"
 
 msgid "Sign in with your new account to continue."
 msgstr "Idħol bil-kont il-ġdid tiegħek biex tkompli."
 
 msgid "UFlinux Setup"
 msgstr "Set-up UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Tanezmert"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Ales tanekra"
 
 msgid "Choose your language to get started."
 msgstr "Agħżel il-lingwa tiegħek biex tibda."
@@ -328,14 +327,9 @@ msgstr "Inti lest."
 msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux imazawenek wakken."
 
-msgid "Connected"
-msgstr "Iqqen"
-
-msgid "Disconnected"
-msgstr "Mqayyad"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+# Matched against installed GNOME translation catalogs.
+msgid "Power"
+msgstr "Tanezmert"
 
 msgid "Regional preview"
 msgstr "Previsualizazzjoni reġjonali"
@@ -366,29 +360,17 @@ msgstr "Fittex skont l-isem jew il-kodiċi"
 msgid "Clear search"
 msgstr "Ħassar it-tiftix"
 
-msgid "Keyboard layout unavailable"
-msgstr "L-arranġament tal-klawiaturi mhuwiex disponibbli"
-
 msgid "Partially translated · English fallback"
 msgstr "Mitradott parzjalment · Alternattiva bl-Ingliż"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux se juża l-Ingliż fejn it-traduzzjonijiet mhumiex disponibbli"
 
-msgid "Resume setup with the original user name"
-msgstr "Derrar tayebtir ma' ism l-utent oriġinali"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Agħżel ism utent li mhuwiex diġà qed jintuża"
-
-msgid "Power Off"
-msgstr "Għalaq"
-
-msgid "Shut down"
-msgstr "Għalaq"
-
 msgid "Connections"
 msgstr "Konnessjonijiet"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -399,8 +381,8 @@ msgstr "Inetwark m'hemmex"
 msgid "No network adapters found"
 msgstr "M'hemmx adaptateurs inetwark"
 
-msgid "Refresh"
-msgstr "Smiren"
+msgid "Scan"
+msgstr "Skennja"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Ixterwel l'interrupteur hardware pou iktif Wi-Fi."
@@ -419,9 +401,6 @@ msgstr "Enterprise Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Inetwark disponibl"
-
-msgid "Scan"
-msgstr "Skennja"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan ikonfigure l-konneksjonijiet wired awtomatikman."
@@ -444,20 +423,55 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Konnessjoni VPN"
 
+msgid "Connected"
+msgstr "Iqqen"
+
 msgid "Connecting…"
 msgstr "Nekkonektek…"
 
 msgid "Connection failed"
 msgstr "Tuqna ur teddi yara"
 
+msgid "Disconnected"
+msgstr "Mqayyad"
+
 msgid "Remove"
 msgstr "Kkes"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} ad yettwakkes seg sswayes. Afaylu i d-tewidteḍ ad yeqqim amkan-is, "
+"ihi tzemreḍ ad t-d-ternuḍ."
+
+msgid "Remove this VPN connection?"
+msgstr "Kkes tuqqna-agi VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Iɣewwaren ulac-nsen azal [Interface]"
 
 msgid "Open"
 msgstr "Ldi"
 
 msgid "Import WireGuard configuration"
 msgstr "Importa konfigurazzjoni WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Ur nezmir ara ad nɣre iɣewwaren"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Iɣewwaren yesran aḍris UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Afaylu n iɣewwaren meqqar aṭṭas"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; aṛuḥuɣ i tawla n client WireGuard s [Interface] d [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Konfirma l-konnessjoni VPN"
@@ -467,6 +481,36 @@ msgid ""
 msgstr ""
 "Reviżja t-tunnel qabel ma tissejvja. ConnMan jaħżinha u jikkonnettja skont "
 "il-ħtieġa."
+
+msgid "Name"
+msgstr "Isem"
+
+msgid "Endpoint host"
+msgstr "Ammag n temmadt"
+
+msgid "Private key"
+msgstr "Tasara tusligt"
+
+msgid "Server public key"
+msgstr "Miftuḥ public n uqeddac"
+
+msgid "Tunnel address"
+msgstr "Tansa n uhandak"
+
+msgid "Allowed IPs"
+msgstr "IP yettusirgen"
+
+msgid "Preshared key (optional)"
+msgstr "Tasara yettwabḍan uqbel (araɣdan)"
+
+msgid "Local port (optional)"
+msgstr "Tawwurt tadigant (araɣdan)"
+
+msgid "Endpoint port (optional)"
+msgstr "Tawwurt n taggara (araɣdan)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Tasinin n umḍiq n tuqqna (araɣdan)"
 
 msgid "Save VPN connection"
 msgstr "Isssejvja l-konnessjoni VPN"
@@ -486,6 +530,12 @@ msgstr "L-ebda Wi-Fi xarabank ma nstab"
 msgid "No wired connections"
 msgstr "L-ebda konnessjonijiet bil-wajer"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} anetwark-nniḍen ur yelli deg sswayes"
+msgstr[1] "{count} yinetwark-nniḍen ur llin deg sswayes"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi awtentikazzjoni"
 
@@ -499,12 +549,31 @@ msgstr "Phrase tal-pass"
 msgid "Join hidden Wi-Fi"
 msgstr "Gab Wi-Fi moxxen"
 
+msgid "Network name (SSID)"
+msgstr "Isem n uẓeṭṭa (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Hallef il-password voide għal netwerk miftuħ. Isem eżatt tan-netwerk huwa "
 "meħtieġ."
+
+msgid "Connection"
+msgstr "Tuqqna"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 n tura: {v4}\n"
+"IPv6 n tura: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ulac"
 
 msgid "Connect automatically"
 msgstr "Konnettja awtomatikament"
@@ -515,8 +584,32 @@ msgstr "Indirizzi, DNS u proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Tinegni n IPv4"
+
+msgid "Netmask"
+msgstr "Takerkast n uẓeṭṭa"
+
+msgid "IPv4 gateway"
+msgstr "Tawwurt n IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Tinegni n IPv6"
+
+msgid "Prefix length"
+msgstr "Tizi n uzwiraf"
+
+msgid "IPv6 gateway"
+msgstr "Tawwurt n IPv6"
+
+msgid "DNS servers"
+msgstr "Iɛebwa n DNS"
+
+msgid "Search domains"
+msgstr "Tiɣulwin n unadi"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -528,6 +621,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Apṛuksi"
 
+msgid "PAC URL"
+msgstr "URL n PAC"
+
+msgid "Proxy servers"
+msgstr "Iɛebwa n proxy"
+
+msgid "Proxy exceptions"
+msgstr "Isyafagen n proxy"
+
 msgid "Apply connection settings"
 msgstr "Applika s-settings tal-konnessjoni"
 
@@ -536,6 +638,38 @@ msgstr "Rotot addizzjonali…"
 
 msgid "Forget this connection"
 msgstr "Nsah dan il-konnessjoni"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} ad yettwattu akked wawal n uɛeddi i d-yeḍman i t. Ad t-id-talseḍ i "
+"tikkelt-nniḍen i usekcem."
+
+msgid "Automatic (DHCP)"
+msgstr "Awurman (DHCP)"
+
+msgid "Manual"
+msgstr "S ufus"
+
+msgid "Disabled"
+msgstr "Yensa"
+
+msgid "Automatic"
+msgstr "Awurman"
+
+msgid "Automatic (PAC)"
+msgstr "Awurman (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / tikni"
 
 msgid "Additional routes"
 msgstr "Rotot addizzjonali"
@@ -547,11 +681,35 @@ msgstr ""
 "Irut ntessewren għal din il-konnessjoni u jinżammu lura meta tikkonnettja. "
 "Biss ir-rotot maħluqa minn UFlinux Settings jitneħħew."
 
+msgid "Reading the routes on this connection…"
+msgstr "Taɣuri n yirutin n konnessjoni-ya…"
+
 msgid "Add route"
 msgstr "Żid rotta"
 
 msgid "Save additional routes"
 msgstr "Tessewwi rotot addizzjonali"
+
+msgid "Every route needs a destination address."
+msgstr "I yal abrid ilaq tansa n yiswi."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Ameskan n webrid d amḍan ummid, am 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Ur nezmir ara ad nɛebber irutin i d-yeḍman yakan i konnessjoni-ya."
+
+msgid "Read the saved routes again"
+msgstr "Ɛawed taɣuri n yirutin i d-yeḍman"
+
+msgid "Destination (CIDR)"
+msgstr "Amnaḍ (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Tawwurt (isefrek)"
+
+msgid "Metric"
+msgstr "Ametri"
 
 msgid "Remove route"
 msgstr "Neħħi rotta"
@@ -577,6 +735,9 @@ msgstr "Chwazi fayl…"
 msgid "Import certificate or private key"
 msgstr "Importa sertifikat jew miftuħ privat"
 
+msgid "Cannot read certificate"
+msgstr "Ur nezmir ad neqra asertifikat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi għall-intrapriżi"
 
@@ -587,15 +748,54 @@ msgstr ""
 "Verifikazzjoni tas-server hija meħtieġa. Ikseb is-sertifikat CA u d-dominju "
 "tas-server mingħand l-amministratur tan-netwerk tiegħek."
 
+msgid "Network name"
+msgstr "Isem n uẓeṭṭa"
+
 msgid "Authentication"
 msgstr "Asesteb"
+
+msgid "Identity"
+msgstr "Tamsertayt"
+
+msgid "Anonymous identity (optional)"
+msgstr "Tamsertayt tudrisant (isefrek)"
+
+msgid "Server domain"
+msgstr "Taɣult n uɛebwa"
+
+msgid "CA certificate"
+msgstr "Asertifikat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Asertifikat n client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Tasara n client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Awal n uffiɣ n tsarut (isefrek)"
 
 msgid "Save enterprise profile"
 msgstr "Ħalli profil tal-enterprise"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Wara li tħalli, skennja u konnettja bl-użu tal-lista tal-konnessjonijiet. "
 "ConnMan se jġib ruħu mal-konnessjoni; iwd jaqra l-profil protett."
+
+msgid "Resume setup with the original user name"
+msgstr "Derrar tayebtir ma' ism l-utent oriġinali"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Agħżel ism utent li mhuwiex diġà qed jintuża"
+
+#~ msgid "Refresh"
+#~ msgstr "Smiren"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Daħħal hawn biex tittestja l-klawiatura tiegħek"
+
+#~ msgid "Power Off"
+#~ msgstr "Għalaq"

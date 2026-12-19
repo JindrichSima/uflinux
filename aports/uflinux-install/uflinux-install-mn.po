@@ -21,31 +21,6 @@ msgstr "uflinux-install: бүтэлгүйтсэн алхам ямар ч ул м
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: бүтэлгүйтсэн алхам дараах үед зогссон:"
 
-msgid "Unsupported root filesystem"
-msgstr "Дэмжигдэхгүй үндсэн файл систем"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Ажиллаж буй кернел {requested}-ыг маунт хийж чадахгүй; энэ машин {supported}"
-" гэж суулгагдана"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Ажиллаж буй кернел {requested}-ыг маунт хийж чадахгүй, мөн энэ суулгагч "
-"бичих ямар ч үндсэн файл систем байхгүй"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Ажиллаж буй кернел эдгээр файл системийн аль нэгийг ч дэмждэггүй: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: зорилтот газарт var/log/apk.log байхгүй"
 
@@ -95,6 +70,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Энэхүү суурилуулагчийг live сессээс doas ашиглан ажиллуул"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM суурилуулалт нь хувийн тохиргоог эхний ачаалах үед хойшлуулна"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live эсвэл greetd-ээс өөр ердийн хэрэглэгчийн нэрийг сонго"
 
@@ -109,10 +87,9 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot нь тусдаа файл систем байх ёстой"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"Зорилтот үндсэн хавтас нь boot болон lost+found-оос бусад тохиолдолд хоосон "
-"байх ёстой"
+"Зорилтот root нь home, boot болон lost+found-ээс бусад хоосон байх ёстой"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -161,14 +138,14 @@ msgstr "BIOS ачаалах дискийн хуваалтын хүснэгтий
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot нь FAT32 байх ёстой"
 
+msgid "Target home must be empty"
+msgstr "Зорилтот home хоосон байх ёстой"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA техник хангамж нь хяналтын дараа өөрчлөгдсөн"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI хувьсагчид боломжгүй; инсталляторыг UEFI горимд ажиллуул"
-
-msgid "Unsupported software suite"
-msgstr "Дэмжлэггүй програм хангамжийн багц"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Гарын үсэг зурсан суулгах медиа сан боломжгүй"
@@ -176,38 +153,24 @@ msgstr "Гарын үсэг зурсан суулгах медиа сан бол
 msgid "Installation media is missing its kernel repository"
 msgstr "Суулгах медиад кернелийн сан нь дутуу"
 
-msgid "Preparing storage"
-msgstr "Санах ойг бэлтгэж байна"
-
-msgid "Installing base system"
-msgstr "Суурь системийг суулгаж байна"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA драйверуудыг суулгаж байна"
-
-msgid "Installing software suites"
-msgstr "Програм хангамжийн багцуудыг суулгах"
-
-msgid "Configuring the system"
-msgstr "Системийг тохируулах"
-
-msgid "Finishing installation"
-msgstr "Суулгалтыг дуусгаж байна"
-
-msgid "Could not install optional software"
-msgstr "Сонголтоор суулгах боломжтой програм хангамжийг суулгаж чадсангүй"
-
-msgid "Retry? [y/N] "
-msgstr "Дахин оролдох уу? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA кернел дутуу"
+msgid "Signed installation media index is missing"
+msgstr "Суулгах зөөвөрлөгчийн гарын үсэгтэй индекс алга"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs дутуу"
 
 msgid "Unexpected boot menu layout"
 msgstr "Ажиллагааны менюийн хүлээгдээгүй зохион байгуулалт"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Нарийн NVIDIA GPU-ийн түгжээ тайлах үндсэн утга"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Хадгалагдсан сүлжээний тохиргоог шилжүүлэхэд алдаа гарлаа. Тохиргоонд "
+"холболтоо тохируулна уу."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Live дансны бохирдол илэрсэн; энэ суулгалтыг ажиллуулахгүй бай"
@@ -238,6 +201,9 @@ msgstr "Энэ тусламжийн мессежийг харуулж гарна
 msgid "Mount point of the installation root."
 msgstr "Суулгалтын үндсэн хавтасны суурилуулах цэг."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Эзэмшигчид анхны ачаалах үед тохиргоог дуусгах боломж олгоно."
+
 msgid "User name for the new account."
 msgstr "Шинэ дансны хэрэглэгчийн нэр."
 
@@ -250,13 +216,6 @@ msgstr "Бутлох загвар ашиглахад бүх диск."
 msgid "Select the boot mode."
 msgstr "Ачаалах горимыг сонгоно."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Үндсэн файлын систем; энэ машины кернел суурилуулж чадах систем, хэрэв "
-"өгөөгүй бол XFS-ийг илүүд үзнэ."
-
 msgid "Print the installation plan and exit."
 msgstr "Суулгалтын төлөвлөгөөг хэвлэж гарна."
 
@@ -267,6 +226,11 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Офлайн. NVIDIA драйверыг хожим Тохиргоонд суулгана."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Хадгалагдсан сүүлийн сүлжээний тохиргоо болон нэвтрэх мэдээлэл энэ "
+"компьютерт хуулагдана."
 
 #, python-brace-format
 msgid ""
@@ -299,34 +263,69 @@ msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Суулгалт дууссан. Дахин ачаалахын өмнө зорилтот файл системүүдийг унмаунтла."
 
+msgid "Unsupported software suite"
+msgstr "Дэмжлэггүй програм хангамжийн багц"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Эзэмшигчид анхны ачаалах үед тохиргоог дуусгах боломж олгоно."
+msgid "Preparing storage"
+msgstr "Санах ойг бэлтгэж байна"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM суурилуулалт нь хувийн тохиргоог эхний ачаалах үед хойшлуулна"
+msgid "Installing base system"
+msgstr "Суурь системийг суулгаж байна"
 
-msgid "Signed installation media index is missing"
-msgstr "Суулгах зөөвөрлөгчийн гарын үсэгтэй индекс алга"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA драйверуудыг суулгаж байна"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Хадгалагдсан сүлжээний тохиргоог шилжүүлэхэд алдаа гарлаа. Тохиргоонд "
-"холболтоо тохируулна уу."
+msgid "Installing software suites"
+msgstr "Програм хангамжийн багцуудыг суулгах"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Хадгалагдсан сүүлийн сүлжээний тохиргоо болон нэвтрэх мэдээлэл энэ компьютерт"
-" хуулагдана."
+msgid "Configuring the system"
+msgstr "Системийг тохируулах"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Зорилтот root нь home, boot болон lost+found-ээс бусад хоосон байх ёстой"
+msgid "Finishing installation"
+msgstr "Суулгалтыг дуусгаж байна"
 
-msgid "Target home must be empty"
-msgstr "Зорилтот home хоосон байх ёстой"
+msgid "Could not install optional software"
+msgstr "Сонголтоор суулгах боломжтой програм хангамжийг суулгаж чадсангүй"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Нарийн NVIDIA GPU-ийн түгжээ тайлах үндсэн утга"
+msgid "Retry? [y/N] "
+msgstr "Дахин оролдох уу? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Дэмжигдэхгүй үндсэн файл систем"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Ажиллаж буй кернел {requested}-ыг маунт хийж чадахгүй; энэ машин "
+#~ "{supported} гэж суулгагдана"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Ажиллаж буй кернел {requested}-ыг маунт хийж чадахгүй, мөн энэ суулгагч "
+#~ "бичих ямар ч үндсэн файл систем байхгүй"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Ажиллаж буй кернел эдгээр файл системийн аль нэгийг ч дэмждэггүй: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Зорилтот үндсэн хавтас нь boot болон lost+found-оос бусад тохиолдолд "
+#~ "хоосон байх ёстой"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA кернел дутуу"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Үндсэн файлын систем; энэ машины кернел суурилуулж чадах систем, хэрэв "
+#~ "өгөөгүй бол XFS-ийг илүүд үзнэ."

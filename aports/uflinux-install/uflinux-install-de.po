@@ -24,30 +24,6 @@ msgstr ""
 "uflinux-install: Der fehlgeschlagene Schritt wurde nach folgendem Schritt "
 "angehalten:"
 
-msgid "Unsupported root filesystem"
-msgstr "Nicht unterstütztes Root-Dateisystem"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Der laufende Kernel kann {requested} nicht einbinden; dieses System wird als"
-" {supported} installiert"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Der laufende Kernel kann {requested} nicht einbinden, und es ist kein Root-"
-"Dateisystem verfügbar, das dieser Installer schreiben kann"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Der laufende Kernel unterstützt keines dieser Dateisysteme: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: Das Zielsystem enthält keine var/log/apk.log"
 
@@ -96,10 +72,14 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Starten Sie diesen Installer mit doas aus der Live-Sitzung"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Bei der OEM-Installation werden persönliche Einstellungen erst beim ersten "
+"Start vorgenommen"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr ""
-"Wählen Sie einen normalen Benutzernamen, der nicht root, live oder greetd "
-"ist"
+"Wählen Sie einen normalen Benutzernamen, der nicht root, live oder greetd ist"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Invalid hostname"
@@ -112,8 +92,9 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot muss ein separates Dateisystem sein"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Das Ziel-Root muss außer boot und lost+found leer sein"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr ""
+"Das Ziel-Root-Verzeichnis muss außer home, boot und lost+found leer sein."
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -164,6 +145,9 @@ msgstr "Die BIOS-Boot-Disk-Partitionstabelle kann nicht inspiziert werden"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS-/boot muss FAT32 sein"
 
+msgid "Target home must be empty"
+msgstr "Das Ziel-Home-Verzeichnis muss leer sein."
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA-Hardware hat sich seit der Überprüfung geändert"
 
@@ -171,41 +155,14 @@ msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
 "UEFI-Variablen sind nicht verfügbar; starten Sie den Installer im UEFI-Modus"
 
-msgid "Unsupported software suite"
-msgstr "Nicht unterstützte Software-Suite"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "Repository für signierte Installationsmedien ist nicht verfügbar"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Installationsmedium enthält kein Kernel-Repository"
 
-msgid "Preparing storage"
-msgstr "Speicher wird vorbereitet"
-
-msgid "Installing base system"
-msgstr "Basis-System wird installiert"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA-Treiber werden installiert"
-
-msgid "Installing software suites"
-msgstr "Software-Suiten werden installiert"
-
-msgid "Configuring the system"
-msgstr "System wird konfiguriert"
-
-msgid "Finishing installation"
-msgstr "Installation wird abgeschlossen"
-
-msgid "Could not install optional software"
-msgstr "Optionale Software konnte nicht installiert werden"
-
-msgid "Retry? [y/N] "
-msgstr "Erneut versuchen? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA-Kernel fehlt"
+msgid "Signed installation media index is missing"
+msgstr "Der signierte Index des Installationsmediums fehlt"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA-initramfs fehlt"
@@ -213,14 +170,23 @@ msgstr "NVIDIA-initramfs fehlt"
 msgid "Unexpected boot menu layout"
 msgstr "Unerwartetes Bootmenü-Layout"
 
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Unerwarteter Standardwert für NVIDIA-GPU-Entsperrung"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Die gespeicherten Netzwerkeinstellungen konnten nicht übertragen werden. "
+"Richten Sie Ihre Verbindung in den Einstellungen ein."
+
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
-"Das Konto des Live-Systems wurde in die Installation übernommen. Starten Sie"
-" dieses System nicht."
+"Das Konto des Live-Systems wurde in die Installation übernommen. Starten Sie "
+"dieses System nicht."
 
 msgid "Installed kernel modules are missing; cannot build initramfs"
-msgstr ""
-"Installierte Kernelmodule fehlen; initramfs kann nicht erstellt werden"
+msgstr "Installierte Kernelmodule fehlen; initramfs kann nicht erstellt werden"
 
 msgid "Skipped software"
 msgstr "Übersprungene Software"
@@ -244,6 +210,11 @@ msgstr "Diese Hilfemeldung anzeigen und beenden."
 msgid "Mount point of the installation root."
 msgstr "Einbindungspunkt des Installations-Root."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Die Person, die das Gerät übernimmt, schließt die Einrichtung beim ersten "
+"Start ab."
+
 msgid "User name for the new account."
 msgstr "Benutzername für das neue Konto."
 
@@ -256,13 +227,6 @@ msgstr "Ganze Festplatte für den Bootloader."
 msgid "Select the boot mode."
 msgstr "Bootmodus auswählen."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Root-Dateisystem; dasjenige, das der Kernel dieses Rechners mounten kann, "
-"bevorzugt XFS, wenn nicht angegeben"
-
 msgid "Print the installation plan and exit."
 msgstr "Installationsplan ausgeben und beenden."
 
@@ -274,6 +238,11 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr ""
 "Offline. Installieren Sie den NVIDIA-Treiber später in den Einstellungen."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Gespeicherte Netzwerkeinstellungen und Zugangsdaten werden auf diesen "
+"Computer kopiert."
 
 #, python-brace-format
 msgid ""
@@ -309,47 +278,76 @@ msgstr ""
 "Die Installation ist abgeschlossen. Hängen Sie die Zieldateisysteme vor dem "
 "Neustart aus."
 
+msgid "Unsupported software suite"
+msgstr "Nicht unterstützte Software-Suite"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Bei der OEM-Installation werden persönliche Einstellungen erst beim ersten "
-"Start vorgenommen"
+msgid "Preparing storage"
+msgstr "Speicher wird vorbereitet"
 
-msgid "Setup is not pending"
-msgstr "Es steht keine Einrichtung aus"
+msgid "Installing base system"
+msgstr "Basis-System wird installiert"
 
-msgid "Resume setup with the original user name"
-msgstr "Setzen Sie die Einrichtung mit dem ursprünglichen Benutzernamen fort"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA-Treiber werden installiert"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Wählen Sie einen Benutzernamen, der noch nicht verwendet wird"
+msgid "Installing software suites"
+msgstr "Software-Suiten werden installiert"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Die Person, die das Gerät übernimmt, schließt die Einrichtung beim ersten "
-"Start ab."
+msgid "Configuring the system"
+msgstr "System wird konfiguriert"
 
-msgid "Signed installation media index is missing"
-msgstr "Der signierte Index des Installationsmediums fehlt"
+msgid "Finishing installation"
+msgstr "Installation wird abgeschlossen"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Die gespeicherten Netzwerkeinstellungen konnten nicht übertragen werden. "
-"Richten Sie Ihre Verbindung in den Einstellungen ein."
+msgid "Could not install optional software"
+msgstr "Optionale Software konnte nicht installiert werden"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Gespeicherte Netzwerkeinstellungen und Zugangsdaten werden auf diesen "
-"Computer kopiert."
+msgid "Retry? [y/N] "
+msgstr "Erneut versuchen? [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Das Ziel-Root-Verzeichnis muss außer home, boot und lost+found leer sein."
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Nicht unterstütztes Root-Dateisystem"
 
-msgid "Target home must be empty"
-msgstr "Das Ziel-Home-Verzeichnis muss leer sein."
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Der laufende Kernel kann {requested} nicht einbinden; dieses System wird "
+#~ "als {supported} installiert"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Unerwarteter Standardwert für NVIDIA-GPU-Entsperrung"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Der laufende Kernel kann {requested} nicht einbinden, und es ist kein "
+#~ "Root-Dateisystem verfügbar, das dieser Installer schreiben kann"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Der laufende Kernel unterstützt keines dieser Dateisysteme: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Das Ziel-Root muss außer boot und lost+found leer sein"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA-Kernel fehlt"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Root-Dateisystem; dasjenige, das der Kernel dieses Rechners mounten kann, "
+#~ "bevorzugt XFS, wenn nicht angegeben"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Es steht keine Einrichtung aus"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr ""
+#~ "Setzen Sie die Einrichtung mit dem ursprünglichen Benutzernamen fort"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Wählen Sie einen Benutzernamen, der noch nicht verwendet wird"

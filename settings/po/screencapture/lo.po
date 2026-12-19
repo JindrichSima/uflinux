@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Lao\n"
@@ -11,6 +12,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "ຊ່ອງຫວ່າງລະຫວ່າງໜ້າຕ່າງຕ້ອງຢູ່ລະຫວ່າງ 0 ຫາ 128 ພິກເຊວ"
+
 msgid "Screen"
 msgstr "ໜ້າຈໍ"
 
@@ -19,6 +23,18 @@ msgstr "ໜ່ວຍ (ສຳລັບຮູບໜ້າຈໍເທົ່ານ�
 
 msgid "Area"
 msgstr "ພື້ນທີ່"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "ເລືອກ ປະຢັດພະລັງງານ ພົງດຸນ ຫຼື ປະສິດທິພາບ"
+
+msgid "Choose mitigations off or auto"
+msgstr "ເລືອກ mitigations ເປັນ off ຫຼື auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "ເລືອກສະແດງ ຫຼື ຊ່ອນເມນູເລີ່ມລະບົບ"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "ເລືອກ boot_menu ເປັນ menu ຫຼື hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "ໂປຣແກຣມຈັບພາບສິ້ນສຸດລົງກ່ອນທີ່ການຮ້ອງຂໍຈະສຳເລັດ"
@@ -32,14 +48,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - ຮູບໜ້າຈໍ ແລະ ການຈັບພາບໜ້າຈໍ\n"
 "\n"
@@ -58,8 +77,22 @@ msgstr ""
 "ຮູບໜ້າຈໍ ແລະ ການຈັບພາບ ຈະໃຊ້ໂຟລເດີທີ່ຕັ້ງຄ່າໄວ້ໃນການຕັ້ງຄ່າ.\n"
 "ເມື່ອເລືອກໜ່ວຍໄວ້ທີ່ນັ້ນ, ການຈັບພາບຈະຮ້ອງຂໍພື້ນທີ່. ກວດຄຸ້ມການຈັບພາບຈາກຖານໜ້າຈໍ."
 
+msgid "Screen recording"
+msgstr "ການບັນທຶກໜ້າຈໍ"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "ກຳລັງບັນທຶກເປັນ MP4 ເນື່ອງຈາກບໍ່ມີເຄື່ອງເອັກໂຄດ WebM ແບບຮາດແວ."
+
 msgid "--delay needs a value"
 msgstr "--delay ຕ້ອງການຄ່າ"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "ຊ່ວງເວລາຊ້າບໍ່ຖືກຕ້ອງ: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "ຄ່າຊ້າຕ້ອງບໍ່ເກີນ {max} ວິນາທີ"
 
 msgid "--target needs a value"
 msgstr "--target ຕ້ອງການຄ່າ"
@@ -103,9 +136,3 @@ msgstr "ການຈັບພາບໜ້າຈໍ"
 
 msgid "Take a screenshot or record the screen"
 msgstr "ຈັບຮູບໜ້າຈໍ ຫຼື ຈັບພາບໜ້າຈໍ"
-
-msgid "Screen recording"
-msgstr "ການບັນທຶກໜ້າຈໍ"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "ກຳລັງບັນທຶກເປັນ MP4 ເນື່ອງຈາກບໍ່ມີເຄື່ອງເອັກໂຄດ WebM ແບບຮາດແວ."

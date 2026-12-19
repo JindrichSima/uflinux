@@ -15,7 +15,7 @@ pub fn fallback(current: &[Output]) -> Result<Vec<OutputConfig>> {
         .iter()
         .position(|o| o.enabled && usable_mode(o).is_some())
         .or_else(|| current.iter().position(|o| usable_mode(o).is_some()))
-        .ok_or("No connected display has a usable mode")?;
+        .ok_or(crate::mark("No connected display has a usable mode"))?;
     let configs = current
         .iter()
         .enumerate()

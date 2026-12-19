@@ -40,7 +40,10 @@ printf '%s\n' "v3 ${UFLINUX_REPOSITORY_URL:?}" \
 	'https://cdn.alpinelinux.org/v3.25/community' > "$tmp/etc/apk/repositories"
 # The signed ISO boot repository is discovered by Alpine's initramfs.
 # Installed repository URLs are supplied by uflinux-release.
-for entry in \
+# Each entry is one service and the runlevel it is wanted in, split by expansion rather
+# than by word splitting: a service name never carries a space, and splitting on it
+# would let one leak into two arguments.
+for pair in \
 	'devfs sysinit' 'dmesg sysinit' 'udev sysinit' 'udev-trigger sysinit' \
 	'udev-settle sysinit' 'hwdrivers sysinit' 'modloop sysinit' \
 	'uflinux-splash sysinit' 'uflinux-splash-stop default' 'hwclock boot' 'modules boot' 'sysctl boot' 'hostname boot' \
@@ -48,14 +51,11 @@ for entry in \
 	'iwd default' 'connman default' 'uflinux-bluetooth default' 'tlp default' 'uflinux-acpid default' 'uflinux-routes default' \
 	'uflinux-live default' 'greetd default' \
 	'killprocs shutdown' 'mount-ro shutdown'; do
-	# Intentional service/runlevel pair splitting.
-	# shellcheck disable=SC2086
-	set -- $entry
-	mkdir -p "$tmp/etc/runlevels/$2"
-	ln -s "/etc/init.d/$1" "$tmp/etc/runlevels/$2/$1"
-	if [ "$2" = default ] && [ "$1" != greetd ]; then
+	mkdir -p "$tmp/etc/runlevels/${pair##* }"
+	ln -s "/etc/init.d/${pair%% *}" "$tmp/etc/runlevels/${pair##* }/${pair%% *}"
+	if [ "${pair##* }" = default ] && [ "${pair%% *}" != greetd ]; then
 		mkdir -p "$tmp/etc/runlevels/tty"
-		ln -s "/etc/init.d/$1" "$tmp/etc/runlevels/tty/$1"
+		ln -s "/etc/init.d/${pair%% *}" "$tmp/etc/runlevels/tty/${pair%% *}"
 	fi
 done
 tar --sort=name --mtime="@${SOURCE_DATE_EPOCH:?}" --owner=0 --group=0 --numeric-owner \

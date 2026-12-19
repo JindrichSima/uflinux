@@ -215,6 +215,9 @@ impl IdlePolicy {
 }
 impl Default for IdlePolicy {
     fn default() -> Self {
-        Self { ac: [0, 0, 15, 0], battery: [3, 0, 6, 0] }
+        Self {
+            ac: [0, 0, 15, 0],
+            battery: [3, 0, 6, 0],
+        }
     }
 }

@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "ری اسٹارٹ"
+
+msgid "Shut down"
+msgstr "بند کریں"
+
 msgid "Installer request too large"
 msgstr "انسٹالر درخواست بہت بڑی ہے"
 
@@ -278,20 +284,14 @@ msgstr "ترجمہ دستیاب"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ منتقل کریں · Enter منتخب کریں · Esc منسوخ کریں"
 
-msgid "Type here to test your keyboard"
-msgstr "اپنا کی بورڈ آزمانے کے لیے یہاں ٹائپ کریں"
+msgid "Keyboard layout unavailable"
+msgstr "کی بورڈ لی آؤٹ دستیاب نہیں"
 
 msgid "Sign in with your new account to continue."
 msgstr "جاری رکھنے کے لیے اپنے نئے اکاؤنٹ سے سائن ان کریں۔"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux سیٹ اپ"
-
-msgid "Power"
-msgstr "پاور"
-
-msgid "Restart"
-msgstr "ری اسٹارٹ"
 
 msgid "Choose your language to get started."
 msgstr "شروع کرنے کے لیے اپنی زبان منتخب کریں۔"
@@ -321,14 +321,8 @@ msgstr "آپ کی تیاریاں مکمل ہیں"
 msgid "Your UFlinux desktop is ready."
 msgstr "آپ کا UFlinux ڈیسک ٹاپ تیار ہے۔"
 
-msgid "Connected"
-msgstr "جڑا ہوا"
-
-msgid "Disconnected"
-msgstr "منقطع"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "پاور"
 
 msgid "Regional preview"
 msgstr "علاقائی پیش نظارہ"
@@ -357,29 +351,17 @@ msgstr "نام یا کوڈ سے تلاش کریں"
 msgid "Clear search"
 msgstr "تلاش صاف کریں"
 
-msgid "Keyboard layout unavailable"
-msgstr "کی بورڈ لی آؤٹ دستیاب نہیں"
-
 msgid "Partially translated · English fallback"
 msgstr "جزوی طور پر ترجمہ شدہ · انگریزی بیک فال"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux جہاں ترجمہ دستیاب نہیں ہوگا وہاں انگریزی استعمال کرے گا"
 
-msgid "Resume setup with the original user name"
-msgstr "اصل صارف کے نام کے ساتھ سیٹ اپ دوبارہ شروع کریں"
-
-msgid "Choose a user name that is not already in use"
-msgstr "ایک صارف نام منتخب کریں جو پہلے سے استعمال میں نہ ہو"
-
-msgid "Power Off"
-msgstr "بند کریں"
-
-msgid "Shut down"
-msgstr "بند کریں"
-
 msgid "Connections"
 msgstr "کنکشنز"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "وی پی این"
@@ -390,8 +372,8 @@ msgstr "نیٹ ورکنگ غیر فعال"
 msgid "No network adapters found"
 msgstr "کوئی نیٹ ورک ایڈاپٹر نہیں ملا"
 
-msgid "Refresh"
-msgstr "ریفریش"
+msgid "Scan"
+msgstr "اسکین"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi کو فعال کرنے کے لیے ہارڈ ویئر سوئچ استعمال کریں۔"
@@ -410,9 +392,6 @@ msgstr "انٹرپرائز Wi-Fi…"
 
 msgid "Available networks"
 msgstr "دستیاب نیٹ ورکس"
-
-msgid "Scan"
-msgstr "اسکین"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan وائرڈ کنکشنز کو خودکار طریقے سے ترتیب دیتا ہے۔"
@@ -435,14 +414,34 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN کنکشن"
 
+msgid "Connected"
+msgstr "جڑا ہوا"
+
 msgid "Connecting…"
 msgstr "جڑ رہا ہے…"
 
 msgid "Connection failed"
 msgstr "کنکشن ناکام"
 
+msgid "Disconnected"
+msgstr "منقطع"
+
 msgid "Remove"
 msgstr "ہٹائیں"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} فہرست سے ہٹا دیا جائے گا۔ آپ کی درآمد کردہ فائل اپنی جگہ رہے گی، "
+"لہذا آپ اسے دوبارہ شامل کر سکتے ہیں۔"
+
+msgid "Remove this VPN connection?"
+msgstr "یہ VPN کنکشن ہٹائیں?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "ترتیب میں [Interface] کی قدر موجود نہیں"
 
 msgid "Open"
 msgstr "کھولیں"
@@ -450,14 +449,59 @@ msgstr "کھولیں"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard ترتیب درآمد کریں"
 
+msgid "Cannot read the configuration"
+msgstr "ترتیب پڑھی نہیں جا سکتی"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "ترتیب UTF-8 متن ہونی چاہیے"
+
+msgid "The configuration file is too large"
+msgstr "ترتیب کی فائل بہت بڑی ہے"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}؛ [Interface] اور [Peer] والی WireGuard کلائنٹ ترتیب درکار تھی"
+
 msgid "Confirm VPN connection"
 msgstr "VPN کنکشن کی تصدیق کریں"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"محفوظ کرنے سے پہلے ٹنل کا جائزہ لیں۔ ConnMan اسے محفوظ کرتا ہے اور ضرورت پڑنے"
-" پر جڑتا ہے۔"
+"محفوظ کرنے سے پہلے ٹنل کا جائزہ لیں۔ ConnMan اسے محفوظ کرتا ہے اور ضرورت "
+"پڑنے پر جڑتا ہے۔"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Endpoint host"
+msgstr "اینڈ پوائنٹ ہوسٹ"
+
+msgid "Private key"
+msgstr "نجی کلید"
+
+msgid "Server public key"
+msgstr "سرور کی عوامی کلید"
+
+msgid "Tunnel address"
+msgstr "ٹنل پتہ"
+
+msgid "Allowed IPs"
+msgstr "اجازت یافتہ IP"
+
+msgid "Preshared key (optional)"
+msgstr "پہلے سے شیئر شدہ کلید (اختیاری)"
+
+msgid "Local port (optional)"
+msgstr "مقامی پورٹ (اختیاری)"
+
+msgid "Endpoint port (optional)"
+msgstr "اینڈ پوائنٹ پورٹ (اختیاری)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "کنکشن برقرار رکھنے کے سیکنڈ (اختیاری)"
 
 msgid "Save VPN connection"
 msgstr "VPN کنکشن محفوظ کریں"
@@ -477,6 +521,12 @@ msgstr "کوئی Wi-Fi نیٹ ورک نہیں ملا"
 msgid "No wired connections"
 msgstr "کوئی وائرڈ کنکشن نہیں"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "مزید {count} نیٹ ورک فہرست میں نہیں"
+msgstr[1] "مزید {count} نیٹ ورکس فہرست میں نہیں"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi تصدیق"
 
@@ -490,10 +540,29 @@ msgstr "پاس فریز"
 msgid "Join hidden Wi-Fi"
 msgstr "چھپے ہوئے Wi-Fi میں شامل ہوں"
 
+msgid "Network name (SSID)"
+msgstr "نیٹ ورک کا نام (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "کھلے نیٹ ورک کے لیے پاس ورڈ خالی چھوڑیں۔ درست نیٹ ورک نام درکار ہے۔"
+
+msgid "Connection"
+msgstr "کنکشن"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"موجودہ IPv4: {v4}\n"
+"موجودہ IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "دستیاب نہیں"
 
 msgid "Connect automatically"
 msgstr "خودکار طور پر منسلک کریں"
@@ -504,8 +573,32 @@ msgstr "پتے، ڈی این ایس اور پراکسی"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 پتہ"
+
+msgid "Netmask"
+msgstr "نیٹ ماسک"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 گیٹ وے"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 پتہ"
+
+msgid "Prefix length"
+msgstr "پریفکس کی لمبائی"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 گیٹ وے"
+
+msgid "DNS servers"
+msgstr "DNS سرورز"
+
+msgid "Search domains"
+msgstr "تلاش کے ڈومینز"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -517,6 +610,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "پراکسی"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "پراکسی سرورز"
+
+msgid "Proxy exceptions"
+msgstr "پراکسی استثنا"
+
 msgid "Apply connection settings"
 msgstr "کنکشن کی ترتیبات لاگو کریں"
 
@@ -525,6 +627,38 @@ msgstr "اضافی راستے…"
 
 msgid "Forget this connection"
 msgstr "اس کنکشن کو بھول جائیں"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} اس کے لیے محفوظ کردہ پاس ورڈ کے ساتھ بھلا دیا جائے گا۔ دوبارہ جڑنے "
+"کے لیے آپ کو اسے دوبارہ درج کرنا ہوگا۔"
+
+msgid "Automatic (DHCP)"
+msgstr "خودکار (DHCP)"
+
+msgid "Manual"
+msgstr "دستی"
+
+msgid "Disabled"
+msgstr "غیر فعال"
+
+msgid "Automatic"
+msgstr "خودکار"
+
+msgid "Automatic (PAC)"
+msgstr "خودکار (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / سرٹیفکیٹ"
 
 msgid "Additional routes"
 msgstr "اضافی راستے"
@@ -536,11 +670,35 @@ msgstr ""
 "راستے اس کنکشن کے لیے محفوظ کیے جاتے ہیں اور جب یہ منسلک ہوتا ہے تو بحال کیے "
 "جاتے ہیں۔ صرف وہ راستے ہٹائے جاتے ہیں جو UFlinux Settings نے بنائے ہیں۔"
 
+msgid "Reading the routes on this connection…"
+msgstr "اس کنکشن کے راستے پڑھے جا رہے ہیں…"
+
 msgid "Add route"
 msgstr "راستہ شامل کریں"
 
 msgid "Save additional routes"
 msgstr "اضافی راستے محفوظ کریں"
+
+msgid "Every route needs a destination address."
+msgstr "ہر راستے کو منزل کا پتہ چاہیے."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "راستے کا میٹرک پوری عدد ہے، جیسے 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "اس کنکشن کے لیے پہلے سے محفوظ کردہ راستے نہیں پڑھے جا سکے۔"
+
+msgid "Read the saved routes again"
+msgstr "محفوظ کردہ راستے دوبارہ پڑھیں"
+
+msgid "Destination (CIDR)"
+msgstr "منزل (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "گیٹ وے (اختیاری)"
+
+msgid "Metric"
+msgstr "میٹرک"
 
 msgid "Remove route"
 msgstr "راستہ ہٹائیں"
@@ -566,6 +724,9 @@ msgstr "فائل منتخب کریں…"
 msgid "Import certificate or private key"
 msgstr "سرٹیفکیٹ یا نجی کلید درآمد کریں"
 
+msgid "Cannot read certificate"
+msgstr "سرٹیفکیٹ پڑھا نہیں جا سکا"
+
 msgid "Enterprise Wi-Fi"
 msgstr "ادارے کا Wi-Fi"
 
@@ -576,15 +737,54 @@ msgstr ""
 "سرور کی تصدیق ضروری ہے۔ اپنے نیٹ ورک ایڈمنسٹریٹر سے CA سرٹیفکیٹ اور سرور "
 "ڈومین حاصل کریں۔"
 
+msgid "Network name"
+msgstr "نیٹ ورک کا نام"
+
 msgid "Authentication"
 msgstr "تصدیق"
+
+msgid "Identity"
+msgstr "شناخت"
+
+msgid "Anonymous identity (optional)"
+msgstr "گمنام شناخت (اختیاری)"
+
+msgid "Server domain"
+msgstr "سرور ڈومین"
+
+msgid "CA certificate"
+msgstr "CA سرٹیفکیٹ"
+
+msgid "Client certificate (TLS)"
+msgstr "کلائنٹ سرٹیفکیٹ (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "کلائنٹ کلید (TLS)"
+
+msgid "Key password (optional)"
+msgstr "کلید کا پاس ورڈ (اختیاری)"
 
 msgid "Save enterprise profile"
 msgstr "انٹرپرائز پروفائل محفوظ کریں"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "محفوظ کرنے کے بعد، کنکشن فہرست استعمال کرتے ہوئے اسکین اور منسلک کریں۔ "
 "ConnMan کنکشن کا انتظام کرے گا؛ iwd محفوظ پروفائل پڑھے گا۔"
+
+msgid "Resume setup with the original user name"
+msgstr "اصل صارف کے نام کے ساتھ سیٹ اپ دوبارہ شروع کریں"
+
+msgid "Choose a user name that is not already in use"
+msgstr "ایک صارف نام منتخب کریں جو پہلے سے استعمال میں نہ ہو"
+
+#~ msgid "Refresh"
+#~ msgstr "ریفریش"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "اپنا کی بورڈ آزمانے کے لیے یہاں ٹائپ کریں"
+
+#~ msgid "Power Off"
+#~ msgstr "بند کریں"

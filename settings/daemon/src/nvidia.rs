@@ -173,7 +173,7 @@ fn reboot_required(state: &Nvidia) -> bool {
 async fn observe(system: &gio::DBusConnection) -> Result<Observed> {
     let value = crate::nvidia::system(system, &NvidiaSystemAction::Status {}).await?;
     serde_json::from_value(value)
-        .map_err(|_| "The NVIDIA helper reported an unreadable state".into())
+        .map_err(|_| crate::mark("The NVIDIA helper reported an unreadable state").into())
 }
 
 /// Forwards one privileged verb and returns the helper's reply.
@@ -183,7 +183,7 @@ pub async fn system(system: &gio::DBusConnection, operation: &NvidiaSystemAction
     let request = serde_json::to_string(&settings_core::SystemAction::Nvidia {
         nvidia: operation.clone(),
     })
-    .map_err(|_| "Cannot encode the NVIDIA operation")?;
+    .map_err(|_| crate::mark("Cannot encode the NVIDIA operation"))?;
     let reply = bus::call_with_timeout(
         system,
         settings_core::SYSTEM_NAME,
@@ -198,9 +198,9 @@ pub async fn system(system: &gio::DBusConnection, operation: &NvidiaSystemAction
     .await?;
     let raw = reply
         .get::<(String,)>()
-        .ok_or("Invalid NVIDIA system response")?
+        .ok_or(crate::mark("Invalid NVIDIA system response"))?
         .0;
-    serde_json::from_str(&raw).map_err(|_| "Invalid NVIDIA system response".into())
+    serde_json::from_str(&raw).map_err(|_| crate::mark("Invalid NVIDIA system response").into())
 }
 
 fn read(path: &str) -> String {

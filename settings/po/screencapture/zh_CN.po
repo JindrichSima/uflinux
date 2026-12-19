@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Chinese (China)\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "窗口间距必须在 0 到 128 像素之间"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "窗口（仅限截图）"
 
 msgid "Area"
 msgstr "区域"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "请选择 power-saver、balanced 或 performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "请为 mitigations 选择 off 或 auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "请选择显示还是隐藏启动菜单"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "请为 boot_menu 选择 menu 或 hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "录制器在请求完成前已退出"
@@ -33,14 +49,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - 截图和屏幕录制\n"
 "\n"
@@ -59,8 +78,22 @@ msgstr ""
 "截图和录制文件保存在设置中指定的文件夹。若设置中选择了窗口模式，\n"
 "录制时将提示选择区域。可从任务栏控制录制。"
 
+msgid "Screen recording"
+msgstr "屏幕录制"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "由于没有可用的 WebM 硬件编码器，正在保存为 MP4。"
+
 msgid "--delay needs a value"
 msgstr "--delay 需要一个值"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "延迟无效：{value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "延迟不得超过 {max} 秒"
 
 msgid "--target needs a value"
 msgstr "--target 需要一个值"
@@ -104,9 +137,3 @@ msgstr "屏幕捕获"
 
 msgid "Take a screenshot or record the screen"
 msgstr "截取屏幕截图或录制屏幕"
-
-msgid "Screen recording"
-msgstr "屏幕录制"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "由于没有可用的 WebM 硬件编码器，正在保存为 MP4。"

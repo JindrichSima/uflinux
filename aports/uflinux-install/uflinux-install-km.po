@@ -21,31 +21,6 @@ msgstr "uflinux-install: ជំហានដែលបរាជ័យមិនប�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: ជំហានដែលបរាជ័យបានឈប់បន្ទាប់ពី:"
 
-msgid "Unsupported root filesystem"
-msgstr "ប្រព័ន្ធឯកសារ root មិនត្រូវបានគាំទ្រ"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"kernel ដែលកំពុងដំណើរការមិនអាច mount {requested}; ម៉ាស៊ីននេះត្រូវបានដំឡើងជា "
-"{supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"kernel ដែលកំពុងដំណើរការមិនអាច mount {requested}, ហើយគ្មានប្រព័ន្ធឯកសារ root "
-"ដែលកម្មវិធីដំឡើងនេះសរសេរទេដែលអាចប្រើបាន"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"kernel ដែលកំពុងដំណើរការមិនគាំទ្រប្រព័ន្ធឯកសារណាមួយក្នុងចំណោមនេះទេ: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: គោលដៅមិនមាន var/log/apk.log"
 
@@ -78,8 +53,8 @@ msgstr "{path} ត្រូវតែមានឧបករណ៍ប្លុក�
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"BIOS នៅលើ GPT ត្រូវការផាតធីសចាប់ផ្ដើម BIOS ដែលបានបែងចែកជាពិសេសមួយ "
-"ដែលមានទំហំយ៉ាងតិច 1 MiB"
+"BIOS នៅលើ GPT ត្រូវការផាតធីសចាប់ផ្ដើម BIOS ដែលបានបែងចែកជាពិសេសមួយ ដែលមានទំហំយ៉ាងតិច 1 "
+"MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "BIOS នៅលើ MBR ត្រូវការយ៉ាងតិច 1 MiB មុនផាតធីសទីមួយ"
@@ -87,11 +62,13 @@ msgstr "BIOS នៅលើ MBR ត្រូវការយ៉ាងតិច 1 Mi
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
-msgstr ""
-"/boot ត្រូវតែជាផាតធីសប្រព័ន្ធ EFI ដែលភ្ជាប់ដោយផ្ទាល់ ជាមួយប្រភេទផាតធីស EFI"
+msgstr "/boot ត្រូវតែជាផាតធីសប្រព័ន្ធ EFI ដែលភ្ជាប់ដោយផ្ទាល់ ជាមួយប្រភេទផាតធីស EFI"
 
 msgid "Run this installer with doas from the live session"
 msgstr "ដំណើរការកម្មវិធីដំឡើងនេះជាមួយ doas ពីសេសសិន live"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "ការដំឡើង OEM ពន្យារការកំណត់ផ្ទាល់ខ្លួនទៅការចាប់ផ្ដើមដំបូង"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "ជ្រើសរើសឈ្មោះអ្"
@@ -105,8 +82,8 @@ msgstr "បដិសេធមិនប្រើថតប្រព័ន្ធរ
 msgid "/boot must be a separate filesystem"
 msgstr "/boot ត្រូវតែជាប្រព័ន្ធឯកសារដាច់ដោយឡែក"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "ឫសគោលដៅត្រូវតែទទេ លើកលែងតែ boot និង lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "គោលដៅ root ត្រូវតែទទេ លើកលែងតែ home, boot និង lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -130,8 +107,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"បញ្ចូលដំណើរការ ISO {arch} តាមរយៈ UEFI; ការដំឡើង U-Boot "
-"ជាក់លាក់សម្រាប់បន្ទះម៉ាស៊ីន គឺនៅក្រៅឧបករណ៍ដំឡើងនេះ"
+"បញ្ចូលដំណើរការ ISO {arch} តាមរយៈ UEFI; ការដំឡើង U-Boot ជាក់លាក់សម្រាប់បន្ទះម៉ាស៊ីន "
+"គឺនៅក្រៅឧបករណ៍ដំឡើងនេះ"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk ត្រូវតែកំណត់ឧបករណ៍ block ទាំងមូល"
@@ -154,14 +131,14 @@ msgstr "មិនអាចពិនិត្យតារាងបំណែកឌ
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot ត្រូវតែ FAT32"
 
+msgid "Target home must be empty"
+msgstr "គោលដៅ home ត្រូវតែទទេ"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA ផ្នែករឹងបានផ្លាស់ប្តូរចាប់តាំងពីការពិនិត្យ"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI អថេរមិនអាចប្រើបាន; សូមប៊ូតកម្មវិធីដំឡើងក្នុងរបៀប UEFI"
-
-msgid "Unsupported software suite"
-msgstr "ឈុតសូហ្វវែរដែលមិនគាំទ្រ"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "ឃ្លាំងមេឌៀដំឡើងដែលបានចុះហត្ថលេខា មិនអាចប្រើបាន"
@@ -169,38 +146,22 @@ msgstr "ឃ្លាំងមេឌៀដំឡើងដែលបានចុះ
 msgid "Installation media is missing its kernel repository"
 msgstr "មេឌៀដំឡើងខ្វះឃ្លាំង kernel របស់វា"
 
-msgid "Preparing storage"
-msgstr "កំពុងរៀបចំការផ្ទុក"
-
-msgid "Installing base system"
-msgstr "កំពុងដំឡើងប្រព័ន្"
-
-msgid "Installing NVIDIA drivers"
-msgstr "កំពុងដំឡើង NVIDIA ឌ្រាយវ័រ"
-
-msgid "Installing software suites"
-msgstr "ការដំឡើងឈុតសូហ្វវែរ"
-
-msgid "Configuring the system"
-msgstr "ការកំណត់រចនាសម្ព័ន្ធប្រព័ន្ធ"
-
-msgid "Finishing installation"
-msgstr "កំពុងបញ្ចប់ការដំឡើង"
-
-msgid "Could not install optional software"
-msgstr "មិនអាចដំឡើងកម្មវិធីជម្រើសបានទេ"
-
-msgid "Retry? [y/N] "
-msgstr "ព្យាយាមម្តងទៀត? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA kernel ខ្វះ"
+msgid "Signed installation media index is missing"
+msgstr "រកមិនឃើញលិបិក្រមដែលបានចុះហត្ថលេខារបស់មេឌៀដំឡើងទេ"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs ខ្វះ"
 
 msgid "Unexpected boot menu layout"
 msgstr "ការរៀបចំម៉ឺនុយប៊ូតមិនដូចរំពឹង"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "ការបើកសោ GPU NVIDIA តាមលំនាំដើមមិនបានរំពឹងទុក"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "មិនអាចផ្ទេរការកំណត់បណ្តាញដែលបានរក្សាទុកបានទេ។ កំណត់ការតភ្ជាប់របស់អ្នកក្នុងការកំណត់។"
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "រកឃើញការប្រឡាក់គណនី Live; សូមកុំប៊ូតការដំឡើងនេះ"
@@ -218,8 +179,7 @@ msgid "Invalid installer target"
 msgstr "�ោលដៅឧបករណ៍ដំឡើងមិនត្រឹមត្រូវ"
 
 msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"ដំឡើងទៅផាកស្យុងដែលបានភ្ជាប់ និងបានរៀបចំទម្រង់ជាមុន ដោយមិនធ្វើទម្រង់ពួកវា។"
+msgstr "ដំឡើងទៅផាកស្យុងដែលបានភ្ជាប់ និងបានរៀបចំទម្រង់ជាមុន ដោយមិនធ្វើទម្រង់ពួកវា។"
 
 msgid "Options"
 msgstr "ជម្រើស"
@@ -229,6 +189,9 @@ msgstr "បង្ហាញសារជំនួយនេះ ហើយចាក�
 
 msgid "Mount point of the installation root."
 msgstr "ចំណុចភ្ជាប់នៃឫសដំឡើង។"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "អនុញ្ញាតឱ្យម្ចាស់បញ្ចប់ការកំណត់រចនាសម្ព័ន្ធនៅពេលចាប់ផ្ដើមដំបូង។"
 
 msgid "User name for the new account."
 msgstr "ឈ្មោះអ្នកប្រើសម្រាប់គណនីថ្មី។"
@@ -242,11 +205,6 @@ msgstr "ឌីសទាំងមូលសម្រាប់ប្រើជាក
 msgid "Select the boot mode."
 msgstr "ជ្រើសរើសរបៀបប៊ូត។"
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr "ហ្វាយឡូស៊ីស្តឹមឫស; ជាហ្វាយ"
-
 msgid "Print the installation plan and exit."
 msgstr "បោះពុម្ពផែនការដំឡើង ហើយចាកចេញ។"
 
@@ -255,6 +213,9 @@ msgstr "ទាញយកឈុតសូហ្វវែរមួយ បន្ទ�
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "អហ្វឡាញ។ សូមដំឡើង NVIDIA driver នៅពេលក្រោយក្នុង Settings។"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "ការកំណត់បណ្តាញដែលបានរក្សាទុក និងគន្លឹះនឹងត្រូវចម្លងទៅកុំព្យូទ័រនេះ។"
 
 #, python-brace-format
 msgid ""
@@ -285,34 +246,65 @@ msgid "Another UFLinux installation is already running"
 msgstr "ការដំឡើង UFLinux មួយផ្សេងទៀតកំពុងដំណើរការរួចហើយ"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr ""
-"ការដំឡើងបានបញ្ចប់។ សូមដោះការភ្ជាប់ប្រព័ន្ធឯកសារគោលដៅ មុនពេលចាប់ផ្តើមឡើងវិញ។"
+msgstr "ការដំឡើងបានបញ្ចប់។ សូមដោះការភ្ជាប់ប្រព័ន្ធឯកសារគោលដៅ មុនពេលចាប់ផ្តើមឡើងវិញ។"
 
+msgid "Unsupported software suite"
+msgstr "ឈុតសូហ្វវែរដែលមិនគាំទ្រ"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "អនុញ្ញាតឱ្យម្ចាស់បញ្ចប់ការកំណត់រចនាសម្ព័ន្ធនៅពេលចាប់ផ្ដើមដំបូង។"
+msgid "Preparing storage"
+msgstr "កំពុងរៀបចំការផ្ទុក"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "ការដំឡើង OEM ពន្យារការកំណត់ផ្ទាល់ខ្លួនទៅការចាប់ផ្ដើមដំបូង"
+msgid "Installing base system"
+msgstr "កំពុងដំឡើងប្រព័ន្"
 
-msgid "Signed installation media index is missing"
-msgstr "រកមិនឃើញលិបិក្រមដែលបានចុះហត្ថលេខារបស់មេឌៀដំឡើងទេ"
+msgid "Installing NVIDIA drivers"
+msgstr "កំពុងដំឡើង NVIDIA ឌ្រាយវ័រ"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"មិនអាចផ្ទេរការកំណត់បណ្តាញដែលបានរក្សាទុកបានទេ។ "
-"កំណត់ការតភ្ជាប់របស់អ្នកក្នុងការកំណត់។"
+msgid "Installing software suites"
+msgstr "ការដំឡើងឈុតសូហ្វវែរ"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "ការកំណត់បណ្តាញដែលបានរក្សាទុក និងគន្លឹះនឹងត្រូវចម្លងទៅកុំព្យូទ័រនេះ។"
+msgid "Configuring the system"
+msgstr "ការកំណត់រចនាសម្ព័ន្ធប្រព័ន្ធ"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "គោលដៅ root ត្រូវតែទទេ លើកលែងតែ home, boot និង lost+found"
+msgid "Finishing installation"
+msgstr "កំពុងបញ្ចប់ការដំឡើង"
 
-msgid "Target home must be empty"
-msgstr "គោលដៅ home ត្រូវតែទទេ"
+msgid "Could not install optional software"
+msgstr "មិនអាចដំឡើងកម្មវិធីជម្រើសបានទេ"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "ការបើកសោ GPU NVIDIA តាមលំនាំដើមមិនបានរំពឹងទុក"
+msgid "Retry? [y/N] "
+msgstr "ព្យាយាមម្តងទៀត? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "ប្រព័ន្ធឯកសារ root មិនត្រូវបានគាំទ្រ"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "kernel ដែលកំពុងដំណើរការមិនអាច mount {requested}; ម៉ាស៊ីននេះត្រូវបានដំឡើងជា "
+#~ "{supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "kernel ដែលកំពុងដំណើរការមិនអាច mount {requested}, ហើយគ្មានប្រព័ន្ធឯកសារ root "
+#~ "ដែលកម្មវិធីដំឡើងនេះសរសេរទេដែលអាចប្រើបាន"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "kernel ដែលកំពុងដំណើរការមិនគាំទ្រប្រព័ន្ធឯកសារណាមួយក្នុងចំណោមនេះទេ: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "ឫសគោលដៅត្រូវតែទទេ លើកលែងតែ boot និង lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA kernel ខ្វះ"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr "ហ្វាយឡូស៊ីស្តឹមឫស; ជាហ្វាយ"

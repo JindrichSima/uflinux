@@ -92,8 +92,8 @@ msgstr "Dokončit nastavení"
 
 msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
-"Průvodce běží na jiné konzoli. Dokončete ho tam nebo se vraťte na úvodní "
-"obrazovku."
+"Průvodce je aktivní na jiné konzoli. Dokončete ho tam, nebo se "
+"vraťte k Úvodu."
 
 msgid "Continue"
 msgstr "Pokračovat"
@@ -113,12 +113,10 @@ msgstr "Síť není k dispozici"
 msgid "Connection failed. Try again."
 msgstr "Připojení se nezdařilo. Zkuste to znovu."
 
-msgid ""
-"No internet connection. Connect to download optional software or continue "
-"offline."
+msgid "No internet connection. Connect to download optional software or continue offline."
 msgstr ""
-"Nejste připojeni k internetu. Připojte se a stáhněte volitelný software, "
-"nebo pokračujte bez připojení."
+"Žádné internetové připojení. Připojte se pro stažení volitelného "
+"softwaru, nebo pokračujte offline."
 
 msgid "Check again"
 msgstr "Zkontrolovat znovu"
@@ -267,11 +265,10 @@ msgstr "Enter Ukončit úpravy · ↑↓ Pohyb"
 msgid "↑↓ Move · ←→ Change · Enter/Space Activate"
 msgstr "↑↓ Pohyb · ←→ Změna · Enter/Mezerník Aktivovat"
 
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
+msgid "Setup will continue in English. Your desktop will use the selected language."
 msgstr ""
-"Průvodce bude pokračovat v angličtině. Prostředí systému bude ve vybraném "
-"jazyce."
+"Průvodce bude pokračovat v angličtině. Pracovní prostředí bude "
+"používat vybraný jazyk."
 
 msgid "Search"
 msgstr "Hledat"
@@ -372,8 +369,8 @@ msgstr "Síť je vypnutá"
 msgid "No network adapters found"
 msgstr "Nebyly nalezeny žádné síťové adaptéry"
 
-msgid "Refresh"
-msgstr "Obnovit"
+msgid "Scan"
+msgstr "Vyhledat"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi zapněte hardwarovým přepínačem."
@@ -393,9 +390,6 @@ msgstr "Podniková Wi-Fi…"
 msgid "Available networks"
 msgstr "Dostupné sítě"
 
-msgid "Scan"
-msgstr "Vyhledat"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan nastavuje kabelová připojení automaticky."
 
@@ -408,11 +402,10 @@ msgstr "Spustit službu VPN"
 msgid "Import WireGuard configuration…"
 msgstr "Importovat konfiguraci WireGuard…"
 
-msgid ""
-"No VPN connections yet. Import a WireGuard client configuration to add one."
+msgid "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Zatím nejsou žádná připojení VPN. Přidejte připojení importem konfigurace "
-"klienta WireGuard."
+"Zatím žádná připojení VPN. Pro přidání importujte klientskou "
+"konfiguraci WireGuard."
 
 msgid "VPN connection"
 msgstr "Připojení VPN"
@@ -432,19 +425,76 @@ msgstr "Odpojeno"
 msgid "Remove"
 msgstr "Odebrat"
 
+#, rust-format
+msgid "{profile} will be removed from the list. The file you imported is left where it is, so you can add it back."
+msgstr ""
+"{profile} bude ze seznamu odebrán. Importovaný soubor zůstává na "
+"místě, takže ho můžete přidat znovu."
+
+msgid "Remove this VPN connection?"
+msgstr "Odebrat toto připojení VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "V konfiguraci chybí hodnota [Interface]"
+
 msgid "Open"
 msgstr "Otevřít"
 
 msgid "Import WireGuard configuration"
 msgstr "Importovat konfiguraci WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "Konfiguraci nelze přečíst"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurace musí být text v kódování UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Konfigurační soubor je příliš velký"
+
+#, rust-format
+msgid "{error}; expected a WireGuard client configuration with [Interface] and [Peer]"
+msgstr ""
+"{error}; očekává se klientská konfigurace WireGuard s [Interface] "
+"a [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Potvrdit připojení VPN"
 
-msgid ""
-"Review the tunnel before saving. ConnMan stores it and connects on demand."
+msgid "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Před uložením zkontrolujte tunel. ConnMan jej uloží a připojí podle potřeby."
+"Před uložením tunel zkontrolujte. ConnMan si ho uloží a připojí se "
+"podle potřeby."
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Endpoint host"
+msgstr "Hostitel koncového bodu"
+
+msgid "Private key"
+msgstr "Soukromý klíč"
+
+msgid "Server public key"
+msgstr "Veřejný klíč serveru"
+
+msgid "Tunnel address"
+msgstr "Adresa tunelu"
+
+msgid "Allowed IPs"
+msgstr "Povolené adresy IP"
+
+msgid "Preshared key (optional)"
+msgstr "Předem sdílený klíč (volitelné)"
+
+msgid "Local port (optional)"
+msgstr "Místní port (volitelné)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port koncového bodu (volitelné)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekundy keepalive (volitelné)"
 
 msgid "Save VPN connection"
 msgstr "Uložit připojení VPN"
@@ -464,6 +514,13 @@ msgstr "Nebyly nalezeny žádné sítě Wi-Fi"
 msgid "No wired connections"
 msgstr "Žádná kabelová připojení"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Není uvedena {count} další síť"
+msgstr[1] "Nejsou uvedeny {count} další sítě"
+msgstr[2] "Není uvedeno {count} dalších sítí"
+
 msgid "Wi-Fi authentication"
 msgstr "Ověření Wi-Fi"
 
@@ -477,10 +534,29 @@ msgstr "Přístupová fráze"
 msgid "Join hidden Wi-Fi"
 msgstr "Připojit se ke skryté síti Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Název sítě (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "U otevřené sítě ponechte heslo prázdné. Zadejte přesný název sítě."
+
+msgid "Connection"
+msgstr "Připojení"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Současný IPv4: {v4}\n"
+"Současný IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nedostupné"
 
 msgid "Connect automatically"
 msgstr "Připojit automaticky"
@@ -491,17 +567,49 @@ msgstr "Adresy, DNS a proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adresa IPv4"
+
+msgid "Netmask"
+msgstr "Maska podsítě"
+
+msgid "IPv4 gateway"
+msgstr "Brána IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
 
-msgid ""
-"Leave DNS and search domains empty to use the network’s automatic "
-"configuration."
+msgid "IPv6 address"
+msgstr "Adresa IPv6"
+
+msgid "Prefix length"
+msgstr "Délka předpony"
+
+msgid "IPv6 gateway"
+msgstr "Brána IPv6"
+
+msgid "DNS servers"
+msgstr "Servery DNS"
+
+msgid "Search domains"
+msgstr "Prohledávací domény"
+
+msgid "Leave DNS and search domains empty to use the network’s automatic configuration."
 msgstr ""
-"Pro automatické nastavení ze sítě ponechte DNS a vyhledávací domény prázdné."
+"Chcete-li použít automatické nastavení ze sítě, nechte DNS a "
+"vyhledávací domény prázdné."
 
 msgid "Proxy"
 msgstr "Proxy"
+
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Servery proxy"
+
+msgid "Proxy exceptions"
+msgstr "Výjimky proxy"
 
 msgid "Apply connection settings"
 msgstr "Použít nastavení připojení"
@@ -512,21 +620,73 @@ msgstr "Další trasy…"
 msgid "Forget this connection"
 msgstr "Zapomenout toto připojení"
 
+#, rust-format
+msgid "{network} will be forgotten, along with the password saved for it. You will have to enter that again to reconnect."
+msgstr ""
+"{network} bude zapomenut spolu s uloženým heslem. Pro opětovné "
+"připojení ho budete muset zadat znovu."
+
+msgid "Automatic (DHCP)"
+msgstr "Automaticky (DHCP)"
+
+msgid "Manual"
+msgstr "Ruční"
+
+msgid "Disabled"
+msgstr "Zakázáno"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Automatic (PAC)"
+msgstr "Automaticky (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certifikát"
+
 msgid "Additional routes"
 msgstr "Další trasy"
 
-msgid ""
-"Routes are saved for this connection and restored when it connects. Only "
-"routes created by UFlinux Settings are removed."
+msgid "Routes are saved for this connection and restored when it connects. Only routes created by UFlinux Settings are removed."
 msgstr ""
-"Trasy se uloží pro toto připojení a obnoví se při jeho navázání. Odeberou se "
-"pouze trasy vytvořené v Nastavení UFlinuxu."
+"Trasy se uloží pro toto připojení a obnoví při něm. Odebírají se "
+"jen trasy vytvořené Nastavením UFLinux."
+
+msgid "Reading the routes on this connection…"
+msgstr "Načítají se trasy tohoto připojení…"
 
 msgid "Add route"
 msgstr "Přidat trasu"
 
 msgid "Save additional routes"
 msgstr "Uložit další trasy"
+
+msgid "Every route needs a destination address."
+msgstr "Každá trasa potřebuje cílovou adresu."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika trasy je celé číslo, například 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Uložené trasy tohoto připojení se nepodařilo načíst."
+
+msgid "Read the saved routes again"
+msgstr "Znovu načíst uložené trasy"
+
+msgid "Destination (CIDR)"
+msgstr "Cíl (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Brána (volitelné)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Odebrat trasu"
@@ -552,34 +712,60 @@ msgstr "Vybrat soubor…"
 msgid "Import certificate or private key"
 msgstr "Importovat certifikát nebo soukromý klíč"
 
+msgid "Cannot read certificate"
+msgstr "Certifikát nelze přečíst"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Podniková Wi-Fi"
 
-msgid ""
-"Server verification is required. Obtain the CA certificate and server domain "
-"from your network administrator."
+msgid "Server verification is required. Obtain the CA certificate and server domain from your network administrator."
 msgstr ""
-"Je nutné ověřit server. Certifikát certifikační autority a doménu serveru "
-"získáte od správce sítě."
+"Ověření serveru je povinné. Certifikát CA a doménu serveru získáte "
+"od správce sítě."
+
+msgid "Network name"
+msgstr "Název sítě"
 
 msgid "Authentication"
 msgstr "Ověřování"
 
+msgid "Identity"
+msgstr "Identita"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonymní identita (volitelné)"
+
+msgid "Server domain"
+msgstr "Doména serveru"
+
+msgid "CA certificate"
+msgstr "Certifikát CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Klientský certifikát (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klientský klíč (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Heslo klíče (volitelné)"
+
 msgid "Save enterprise profile"
 msgstr "Uložit podnikový profil"
 
-msgid ""
-"After saving, scan and connect using the connection list. ConnMan will "
-"manage the connection; iwd reads the protected profile."
+msgid "After saving, scan and connect using the connection list. ConnMan will manage the connection; iwd reads the protected profile."
 msgstr ""
-"Po uložení vyhledejte sítě a připojte se ze seznamu připojení. Připojení "
-"bude spravovat ConnMan a iwd načte chráněný profil."
+"Po uložení síť vyhledejte a připojte přes seznam připojení. "
+"Připojení bude spravovat ConnMan; iwd čte chráněný profil."
 
 msgid "Resume setup with the original user name"
 msgstr "Pokračujte v nastavení s původním uživatelským jménem"
 
 msgid "Choose a user name that is not already in use"
 msgstr "Zvolte uživatelské jméno, které ještě nikdo nepoužívá"
+
+#~ msgid "Refresh"
+#~ msgstr "Obnovit"
 
 #~ msgid "Type here to test your keyboard"
 #~ msgstr "Zde si vyzkoušejte klávesnici"

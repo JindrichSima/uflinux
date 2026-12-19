@@ -110,7 +110,9 @@ impl Picker {
         });
         page.add_controller(keys);
         let target = Rc::downgrade(&picker);
-        pages.connect_unmap(move |_| {
+        // Hidden is not gone: the picker survives the panel closing, and the
+        // list it opened from is discarded with the page.
+        pages.connect_destroy(move |_| {
             if let Some(picker) = target.upgrade() {
                 picker.back();
             }

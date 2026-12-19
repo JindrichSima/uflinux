@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Opnieuw opstarten"
+
+msgid "Shut down"
+msgstr "Uitschakelen"
+
 msgid "Installer request too large"
 msgstr "Installatieverzoek te groot"
 
@@ -284,20 +290,14 @@ msgstr "Vertaling beschikbaar"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Verplaatsen · Enter Selecteren · Esc Annuleren"
 
-msgid "Type here to test your keyboard"
-msgstr "Typ hier om uw toetsenbord te testen"
+msgid "Keyboard layout unavailable"
+msgstr "Toetsenbordindeling niet beschikbaar"
 
 msgid "Sign in with your new account to continue."
 msgstr "Meld u aan met uw nieuwe account om door te gaan."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux-configuratie"
-
-msgid "Power"
-msgstr "Energie"
-
-msgid "Restart"
-msgstr "Opnieuw opstarten"
 
 msgid "Choose your language to get started."
 msgstr "Kies uw taal om te beginnen."
@@ -326,14 +326,8 @@ msgstr "Alles is ingesteld"
 msgid "Your UFlinux desktop is ready."
 msgstr "Uw UFlinux-bureaublad is klaar voor gebruik."
 
-msgid "Connected"
-msgstr "Verbonden"
-
-msgid "Disconnected"
-msgstr "Verbinding verbroken"
-
-msgid "Wi-Fi"
-msgstr "Wifi"
+msgid "Power"
+msgstr "Energie"
 
 msgid "Regional preview"
 msgstr "Regionale voorvertoning"
@@ -364,29 +358,17 @@ msgstr "Zoeken op naam of code"
 msgid "Clear search"
 msgstr "Zoekopdracht wissen"
 
-msgid "Keyboard layout unavailable"
-msgstr "Toetsenbordindeling niet beschikbaar"
-
 msgid "Partially translated · English fallback"
 msgstr "Deels vertaald · Engels als terugval"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux gebruikt Engels wanneer vertalingen niet beschikbaar zijn"
 
-msgid "Resume setup with the original user name"
-msgstr "Hervat de configuratie met de oorspronkelijke gebruikersnaam"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Kies een gebruikersnaam die nog niet in gebruik is"
-
-msgid "Power Off"
-msgstr "Afsluiten"
-
-msgid "Shut down"
-msgstr "Uitschakelen"
-
 msgid "Connections"
 msgstr "Verbindingen"
+
+msgid "Wi-Fi"
+msgstr "Wifi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -397,8 +379,8 @@ msgstr "Netwerk uitgeschakeld"
 msgid "No network adapters found"
 msgstr "Geen netwerkadapters gevonden"
 
-msgid "Refresh"
-msgstr "Verversen"
+msgid "Scan"
+msgstr "Scannen"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Gebruik de hardware-schakelaar om Wi-Fi in te schakelen."
@@ -417,9 +399,6 @@ msgstr "Zakelijke wifi…"
 
 msgid "Available networks"
 msgstr "Beschikbare netwerken"
-
-msgid "Scan"
-msgstr "Scannen"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan configureert bekabelde verbindingen automatisch."
@@ -442,20 +421,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-verbinding"
 
+msgid "Connected"
+msgstr "Verbonden"
+
 msgid "Connecting…"
 msgstr "Verbinden…"
 
 msgid "Connection failed"
 msgstr "Verbinding mislukt"
 
+msgid "Disconnected"
+msgstr "Verbinding verbroken"
+
 msgid "Remove"
 msgstr "Verwijderen"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} wordt uit de lijst verwijderd. Het geïmporteerde bestand blijft op "
+"zijn plek, zodat u het opnieuw kunt toevoegen."
+
+msgid "Remove this VPN connection?"
+msgstr "Deze VPN-verbinding verwijderen?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "In de configuratie ontbreekt een waarde voor [Interface]"
 
 msgid "Open"
 msgstr "Openen"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard-configuratie importeren"
+
+msgid "Cannot read the configuration"
+msgstr "De configuratie kan niet worden gelezen"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "De configuratie moet UTF-8-tekst zijn"
+
+msgid "The configuration file is too large"
+msgstr "Het configuratiebestand is te groot"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; verwachtte een WireGuard-cliëntconfiguratie met [Interface] en "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "VPN-verbinding bevestigen"
@@ -465,6 +481,36 @@ msgid ""
 msgstr ""
 "Controleer de tunnel voordat u opslaat. ConnMan slaat deze op en verbindt op "
 "aanvraag."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Endpoint host"
+msgstr "Eindpunthost"
+
+msgid "Private key"
+msgstr "Privésleutel"
+
+msgid "Server public key"
+msgstr "Openbare sleutel van de server"
+
+msgid "Tunnel address"
+msgstr "Tunneladres"
+
+msgid "Allowed IPs"
+msgstr "Toegestane IP"
+
+msgid "Preshared key (optional)"
+msgstr "Vooraf gedeelde sleutel (optioneel)"
+
+msgid "Local port (optional)"
+msgstr "Lokale poort (optioneel)"
+
+msgid "Endpoint port (optional)"
+msgstr "Poort van eindpunt (optioneel)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Seconden om verbinding te houden (optioneel)"
 
 msgid "Save VPN connection"
 msgstr "VPN-verbinding opslaan"
@@ -484,6 +530,12 @@ msgstr "Geen Wi-Fi-netwerken gevonden"
 msgid "No wired connections"
 msgstr "Geen bekabelde verbindingen"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Nog {count} netwerk staat niet in de lijst"
+msgstr[1] "Nog {count} netwerken staan niet in de lijst"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-authenticatie"
 
@@ -497,12 +549,31 @@ msgstr "Wachtwoordzin"
 msgid "Join hidden Wi-Fi"
 msgstr "Verbinden met verborgen Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Netwerknaam (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Laat het wachtwoord leeg voor een open netwerk. De exacte netwerknaam is "
 "vereist."
+
+msgid "Connection"
+msgstr "Verbinding"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Huidige IPv4: {v4}\n"
+"Huidige IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
 
 msgid "Connect automatically"
 msgstr "Automatisch verbinden"
@@ -513,18 +584,51 @@ msgstr "Adressen, DNS en proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adres"
+
+msgid "Netmask"
+msgstr "Netmasker"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gateway"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adres"
+
+msgid "Prefix length"
+msgstr "Prefixlengte"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gateway"
+
+msgid "DNS servers"
+msgstr "DNS-servers"
+
+msgid "Search domains"
+msgstr "Zoekdomeinen"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
 msgstr ""
-"Laat DNS en zoekdomeinen leeg om de automatische configuratie van het netwerk"
-" te gebruiken."
+"Laat DNS en zoekdomeinen leeg om de automatische configuratie van het "
+"netwerk te gebruiken."
 
 msgid "Proxy"
 msgstr "Proxy"
+
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Proxyservers"
+
+msgid "Proxy exceptions"
+msgstr "Proxy-uitzonderingen"
 
 msgid "Apply connection settings"
 msgstr "Verbindingsinstellingen toepassen"
@@ -535,6 +639,38 @@ msgstr "Extra routes…"
 msgid "Forget this connection"
 msgstr "Deze verbinding vergeten"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} wordt vergeten, samen met het ervoor opgeslagen wachtwoord. U moet "
+"het opnieuw invoeren om opnieuw verbinding te maken."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatisch (DHCP)"
+
+msgid "Manual"
+msgstr "Handmatig"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Automatic (PAC)"
+msgstr "Automatisch (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certificaat"
+
 msgid "Additional routes"
 msgstr "Extra routes"
 
@@ -543,14 +679,39 @@ msgid ""
 "routes created by UFlinux Settings are removed."
 msgstr ""
 "Routes worden opgeslagen voor deze verbinding en hersteld wanneer deze wordt "
-"verbonden. Alleen routes die zijn aangemaakt door UFlinux Instellingen worden"
-" verwijderd."
+"verbonden. Alleen routes die zijn aangemaakt door UFlinux Instellingen "
+"worden verwijderd."
+
+msgid "Reading the routes on this connection…"
+msgstr "Routes van deze verbinding lezen…"
 
 msgid "Add route"
 msgstr "Route toevoegen"
 
 msgid "Save additional routes"
 msgstr "Extra routes opslaan"
+
+msgid "Every route needs a destination address."
+msgstr "Elke route heeft een bestemmingsadres nodig."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Een route-metriek is een geheel getal, zoals 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"De reeds opgeslagen routes voor deze verbinding konden niet worden gelezen."
+
+msgid "Read the saved routes again"
+msgstr "Opgeslagen routes opnieuw lezen"
+
+msgid "Destination (CIDR)"
+msgstr "Bestemming (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (optioneel)"
+
+msgid "Metric"
+msgstr "Metric"
 
 msgid "Remove route"
 msgstr "Route verwijderen"
@@ -576,6 +737,9 @@ msgstr "Bestand kiezen…"
 msgid "Import certificate or private key"
 msgstr "Certificaat of privésleutel importeren"
 
+msgid "Cannot read certificate"
+msgstr "Kan certificaat niet lezen"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Zakelijke wifi"
 
@@ -583,18 +747,57 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"Serververificatie is vereist. Verkrijg het CA-certificaat en het serverdomein"
-" bij uw netwerkbeheerder."
+"Serververificatie is vereist. Verkrijg het CA-certificaat en het "
+"serverdomein bij uw netwerkbeheerder."
+
+msgid "Network name"
+msgstr "Netwerknaam"
 
 msgid "Authentication"
 msgstr "Aanmeldingscontrole"
+
+msgid "Identity"
+msgstr "Identiteit"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonieme identiteit (optioneel)"
+
+msgid "Server domain"
+msgstr "Serverdomein"
+
+msgid "CA certificate"
+msgstr "CA-certificaat"
+
+msgid "Client certificate (TLS)"
+msgstr "Clientcertificaat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Clientsleutel (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Sleutelwachtwoord (optioneel)"
 
 msgid "Save enterprise profile"
 msgstr "Enterprise-profiel opslaan"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Na het opslaan, scannen en verbinden via de verbindingenlijst. ConnMan "
 "beheert de verbinding; iwd leest het beveiligde profiel."
+
+msgid "Resume setup with the original user name"
+msgstr "Hervat de configuratie met de oorspronkelijke gebruikersnaam"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Kies een gebruikersnaam die nog niet in gebruik is"
+
+#~ msgid "Refresh"
+#~ msgstr "Verversen"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Typ hier om uw toetsenbord te testen"
+
+#~ msgid "Power Off"
+#~ msgstr "Afsluiten"

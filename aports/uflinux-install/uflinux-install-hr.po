@@ -22,31 +22,6 @@ msgstr "uflinux-install: neuspjeli korak nije ostavio trag"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: neuspjeli korak zaustavio se nakon:"
 
-msgid "Unsupported root filesystem"
-msgstr "Nepodržani korijenski datotečni sustav"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Pokrenuto jezgro ne može montirati {requested}; ovo se računalo instalira "
-"kao {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Pokrenuto jezgro ne može montirati {requested}, a nijedan korijenski "
-"datotečni sustav koji ovaj instalater zapisuje nije dostupan"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Pokrenuto jezgro ne podržava nijedan od ovih datotečnih sustava: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: cilj ne sadrži var/log/apk.log"
 
@@ -95,6 +70,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Pokrenite ovaj instalater s doas iz uživo sesije"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM instalacija odgađa osobne postavke do prvog pokretanja"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Odaberite obično korisničko ime koje nije root, live ili greetd"
 
@@ -108,8 +86,8 @@ msgstr "Odbijam koristiti direktorij uživo sustava kao korijen instalacije"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot mora biti zaseban datotečni sustav"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Ciljni korijen mora biti prazan osim za boot i lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Ciljani root mora biti prazan osim za home, boot i lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -159,14 +137,14 @@ msgstr "Nemoguće ispitati tablicu particija diska za pokretanje BIOS"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot mora biti FAT32"
 
+msgid "Target home must be empty"
+msgstr "Ciljani home mora biti prazan"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA hardverska oprema promijenjena je od pregleda"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI varijable nisu dostupne; pokrenite instalater u načinu UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Nepodržana skupina softvera"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Pohranište potpisanih instalacijskih medija nije dostupno"
@@ -174,38 +152,24 @@ msgstr "Pohranište potpisanih instalacijskih medija nije dostupno"
 msgid "Installation media is missing its kernel repository"
 msgstr "Instalacijski medij nema pohranište jezgre"
 
-msgid "Preparing storage"
-msgstr "Priprema pohrane"
-
-msgid "Installing base system"
-msgstr "Instaliranje osnovnog sustava"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Instaliranje NVIDIA upravljača"
-
-msgid "Installing software suites"
-msgstr "Instaliranje skupina softvera"
-
-msgid "Configuring the system"
-msgstr "Postavljanje sustava"
-
-msgid "Finishing installation"
-msgstr "Završavanje instalacije"
-
-msgid "Could not install optional software"
-msgstr "Nije moguće instalirati opcioni softver"
-
-msgid "Retry? [y/N] "
-msgstr "Pokušati ponovno? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Jezgra NVIDIA nedostaje"
+msgid "Signed installation media index is missing"
+msgstr "Nedostaje potpisani indeks instalacijskog medija"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs nedostaje"
 
 msgid "Unexpected boot menu layout"
 msgstr "Neočekivano raspored izbornika za pokretanje"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Neočekivana zadana vrijednost za otključavanje NVIDIA GPU-a"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Nije moguće prenijeti spremljene mrežne postavke. Postavite svoju vezu u "
+"Postavkama."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Otkriveno onečišćenje uživo računa; nemojte pokretati ovu instalaciju"
@@ -236,6 +200,9 @@ msgstr "Prikaži ovu poruku pomoći i izađi."
 msgid "Mount point of the installation root."
 msgstr "Točka montiranja korijena instalacije."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Prepusti vlasniku da dovrši podešavanje pri prvom pokretanju."
+
 msgid "User name for the new account."
 msgstr "Korisničko ime za novi račun."
 
@@ -248,29 +215,26 @@ msgstr "Cijeli disk za korištenje za program za pokretanje."
 msgid "Select the boot mode."
 msgstr "Odaberi način pokretanja."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Korijski datotečni sustav; onaj koji jezgra ovog računala može montirati, s "
-"prednošću za XFS, ako nije naveden"
-
 msgid "Print the installation plan and exit."
 msgstr "Ispiši plan instalacije i izađi."
 
 msgid "Download a software suite after installing from media. May be repeated."
-msgstr ""
-"Preuzmi skupinu softvera nakon instalacije s medija. Može se ponoviti."
+msgstr "Preuzmi skupinu softvera nakon instalacije s medija. Može se ponoviti."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Bez interneta. Instaliraj NVIDIA upravljača kasnije u Postavkama."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Spremljene mrežne postavke i vjerodajnice bit će kopirane na ovaj računalo."
 
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Postojeće datoteke u ciljanom datotečnom sustavu za pokretanje mogu biti zamijenjene.\n"
+"Postojeće datoteke u ciljanom datotečnom sustavu za pokretanje mogu biti "
+"zamijenjene.\n"
 "Upiši {confirmation} za instalaciju: "
 
 msgid "Installation cancelled"
@@ -297,41 +261,76 @@ msgstr ""
 "Instalacija završena. Odmontiraj ciljne datotečne sustave prije ponovnog "
 "pokretanja."
 
+msgid "Unsupported software suite"
+msgstr "Nepodržana skupina softvera"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM instalacija odgađa osobne postavke do prvog pokretanja"
+msgid "Preparing storage"
+msgstr "Priprema pohrane"
 
-msgid "Setup is not pending"
-msgstr "Nema podešavanja na čekanju"
+msgid "Installing base system"
+msgstr "Instaliranje osnovnog sustava"
 
-msgid "Resume setup with the original user name"
-msgstr "Nastavi podešavanje s izvornim korisničkim imenom"
+msgid "Installing NVIDIA drivers"
+msgstr "Instaliranje NVIDIA upravljača"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Odaberi korisničko ime koje se još ne koristi"
+msgid "Installing software suites"
+msgstr "Instaliranje skupina softvera"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Prepusti vlasniku da dovrši podešavanje pri prvom pokretanju."
+msgid "Configuring the system"
+msgstr "Postavljanje sustava"
 
-msgid "Signed installation media index is missing"
-msgstr "Nedostaje potpisani indeks instalacijskog medija"
+msgid "Finishing installation"
+msgstr "Završavanje instalacije"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Nije moguće prenijeti spremljene mrežne postavke. Postavite svoju vezu u "
-"Postavkama."
+msgid "Could not install optional software"
+msgstr "Nije moguće instalirati opcioni softver"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Spremljene mrežne postavke i vjerodajnice bit će kopirane na ovaj računalo."
+msgid "Retry? [y/N] "
+msgstr "Pokušati ponovno? [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Ciljani root mora biti prazan osim za home, boot i lost+found"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Nepodržani korijenski datotečni sustav"
 
-msgid "Target home must be empty"
-msgstr "Ciljani home mora biti prazan"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Pokrenuto jezgro ne može montirati {requested}; ovo se računalo instalira "
+#~ "kao {supported}"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Neočekivana zadana vrijednost za otključavanje NVIDIA GPU-a"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Pokrenuto jezgro ne može montirati {requested}, a nijedan korijenski "
+#~ "datotečni sustav koji ovaj instalater zapisuje nije dostupan"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Pokrenuto jezgro ne podržava nijedan od ovih datotečnih sustava: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Ciljni korijen mora biti prazan osim za boot i lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Jezgra NVIDIA nedostaje"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Korijski datotečni sustav; onaj koji jezgra ovog računala može montirati, "
+#~ "s prednošću za XFS, ako nije naveden"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Nema podešavanja na čekanju"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Nastavi podešavanje s izvornim korisničkim imenom"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Odaberi korisničko ime koje se još ne koristi"

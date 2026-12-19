@@ -1,6 +1,13 @@
 //! Shared by Settings and the Pila package. No toolkit or compositor dependencies.
 use serde::{Deserialize, Serialize};
 
+/// Marks a message for the message extractor. Settings looks these sentences up in its
+/// catalogue before showing them; Pila has no catalogues, so the call is a no-op there.
+/// `po/settings/Makefile` extracts this file with `-kmark`.
+const fn mark(s: &str) -> &str {
+    s
+}
+
 pub const UNIT: i32 = 12000;
 pub const MAX_LAYOUTS: usize = 24;
 pub const MAX_TILES: usize = 12;
@@ -58,9 +65,9 @@ impl Layout {
             parent: Option<usize>,
         ) -> Result<(), String> {
             let i = out.len();
-            let &ratio = values.get(i).ok_or("Incomplete split")?;
+            let &ratio = values.get(i).ok_or(mark("Incomplete split"))?;
             if tile.right - tile.left < UNIT / 10 || tile.bottom - tile.top < UNIT / 10 {
-                return Err("Each tile needs at least 10% of the width and height".into());
+                return Err(mark("Each tile needs at least 10% of the width and height").into());
             }
             out.push(Node {
                 tile,
@@ -69,7 +76,7 @@ impl Layout {
             });
             if ratio != 0 {
                 if !(-UNIT..=UNIT).contains(&ratio) {
-                    return Err("Invalid split ratio".into());
+                    return Err(mark("Invalid split ratio").into());
                 }
                 let (a, b) = tile.split(ratio);
                 visit(values, out, a, Some(i))?;
@@ -79,12 +86,12 @@ impl Layout {
             Ok(())
         }
         if self.splits.len() > 2 * MAX_TILES - 1 {
-            return Err("A layout can have up to 12 tiles".into());
+            return Err(mark("A layout can have up to 12 tiles").into());
         }
         let mut nodes = Vec::with_capacity(self.splits.len());
         visit(&self.splits, &mut nodes, Tile::FULL, None)?;
         if nodes.len() != self.splits.len() {
-            return Err("Unexpected extra tiles".into());
+            return Err(mark("Unexpected extra tiles").into());
         }
         Ok(nodes)
     }
@@ -136,13 +143,13 @@ impl Default for Tiling {
 impl Tiling {
     pub fn validate(&self) -> Result<(), String> {
         if self.sensitivity > 2 {
-            return Err("Invalid activation sensitivity".into());
+            return Err(mark("Invalid activation sensitivity").into());
         }
         if self.layouts.len() > MAX_LAYOUTS {
-            return Err("Up to 24 layouts are supported".into());
+            return Err(mark("Up to 24 layouts are supported").into());
         }
         if !self.layouts.iter().any(|l| l.visible) {
-            return Err("Keep at least one layout visible".into());
+            return Err(mark("Keep at least one layout visible").into());
         }
         let presets = Self::default().layouts;
         for (i, l) in self.layouts.iter().enumerate() {
@@ -151,23 +158,23 @@ impl Tiling {
                 || l.name.chars().count() > 48
                 || l.name.chars().any(char::is_control)
             {
-                return Err("Use a layout name of 1–48 characters".into());
+                return Err(mark("Use a layout name of 1–48 characters").into());
             }
             if self.layouts[..i]
                 .iter()
                 .any(|p| p.name.eq_ignore_ascii_case(&l.name))
             {
-                return Err("Choose a different layout name".into());
+                return Err(mark("Choose a different layout name").into());
             }
             if l.preset
                 && !presets
                     .iter()
                     .any(|p| p.name == l.name && p.splits == l.splits)
             {
-                return Err("Duplicate a preset to edit it".into());
+                return Err(mark("Duplicate a preset to edit it").into());
             }
             if l.nodes()?.len() < 3 {
-                return Err("Split the layout into at least two tiles".into());
+                return Err(mark("Split the layout into at least two tiles").into());
             }
         }
         Ok(())

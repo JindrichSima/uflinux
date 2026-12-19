@@ -21,37 +21,11 @@ msgstr "uflinux-install: сәтсіз қадам ешқандай із қалд�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: сәтсіз қадам мынаның соңында тоқтады:"
 
-msgid "Unsupported root filesystem"
-msgstr "Қолдау көрсетілмейтін түбірлік файлдық жүйе"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Іске қосылған ядро {requested}-ді маунттай алмайды; бұл машина {supported} "
-"ретінде орнатылады"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Іске қосылған ядро {requested}-ді маунттай алмайды, және бұл орнатушы "
-"жазатын ешбір түбірлік файлдық жүйе қолжетімсіз"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Іске қосылған ядро осы файлдық жүйелердің ешқайсысын қолдамайды: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: нысана var/log/apk.log ұстамайды"
 
 msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
-msgstr ""
-"uflinux-install: var/log/apk.log қателер немесе ескертулерді ұстамайды"
+msgstr "uflinux-install: var/log/apk.log қателер немесе ескертулерді ұстамайды"
 
 msgid "uflinux-install: last apk log records:"
 msgstr "uflinux-install: соңғы apk журнал жазбалары:"
@@ -90,11 +64,13 @@ msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
 msgstr ""
-"/boot EFI бөлімше түрі бар тікелей қосылған EFI жүйелік бөлімшесі болуы "
-"керек"
+"/boot EFI бөлімше түрі бар тікелей қосылған EFI жүйелік бөлімшесі болуы керек"
 
 msgid "Run this installer with doas from the live session"
 msgstr "Осы орнатқышты лайв сеанстағы doas арқылы іске қосыңыз"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM орнату жеке параметрлерді бірінші жүктеуге кейінге қалдырады"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live немесе greetd емес қарапайым пайдаланушы атын таңдаңыз"
@@ -109,8 +85,9 @@ msgstr "Лайв жүйе каталогын орнату түбірі реті�
 msgid "/boot must be a separate filesystem"
 msgstr "/boot жеке файлдық жүйе болуы керек"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Мақсатты түбір boot және lost+found-тен басқа бос болуы керек"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr ""
+"Мақсатты түбір тек home, boot және lost+found қоспағанда, бос болуы керек"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -158,14 +135,14 @@ msgstr "BIOS жүктеу дискісінің бөлімдер кестесін
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot FAT32 болуы керек"
 
+msgid "Target home must be empty"
+msgstr "Мақсатты home бос болуы керек"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA аппараттық құрал шолудан бері өзгерді"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI айнымалылар қолжетімсіз; орнатушыны UEFI режимінде іске қосыңыз"
-
-msgid "Unsupported software suite"
-msgstr "Қолдау көрсетілмейтін бағдарламалық жинақ"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Қол қойылған орнату медиасының репозиторийі қолжетімсіз"
@@ -173,38 +150,24 @@ msgstr "Қол қойылған орнату медиасының репозит
 msgid "Installation media is missing its kernel repository"
 msgstr "Орнату медиасында ядро репозиторийі жоқ"
 
-msgid "Preparing storage"
-msgstr "Сақтау орнын дайындау"
-
-msgid "Installing base system"
-msgstr "Негізгі жүйені орнату"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA драйверлерін орнату"
-
-msgid "Installing software suites"
-msgstr "Бағдарламалық жинақтарды орнату"
-
-msgid "Configuring the system"
-msgstr "Жүйені конфигурациялау"
-
-msgid "Finishing installation"
-msgstr "Орнатуды аяқтау"
-
-msgid "Could not install optional software"
-msgstr "Қосымша бағдарламалық жасақтаманы орнату мүмкін болмады"
-
-msgid "Retry? [y/N] "
-msgstr "Қайталап көру? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA ядросы жоқ"
+msgid "Signed installation media index is missing"
+msgstr "Орнату тасымалдағышының қолтаңбасы бар индексі жоқ"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs жоқ"
 
 msgid "Unexpected boot menu layout"
 msgstr "Күтпеген іске қосу мәзірінің орналасуы"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Күтпеген NVIDIA GPU құлпын ашу әдепкі мәні"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Сақталған желілік баптауларды тасымалдау мүмкін болмады. Қосылымыңызды "
+"Баптауларда орнатыңыз."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Live аккаунтының ластануы анықталды; бұл орнатуды іске қоспаңыз"
@@ -235,6 +198,9 @@ msgstr "Осы анықтама хабарламасын көрсетіп, шы�
 msgid "Mount point of the installation root."
 msgstr "Орнату түбірінің монтировкалау нүктесі."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Иесіне бірінші жүктеуде баптауды аяқтауға рұқсат ету."
+
 msgid "User name for the new account."
 msgstr "Жаңа аккаунт үшін пайдаланушы аты."
 
@@ -247,13 +213,6 @@ msgstr "Бутлоадер үшін пайдаланылатын бүкіл ди
 msgid "Select the boot mode."
 msgstr "Жүктеу режимін таңдау."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Түбірлік файлдық жүйе; осы машинаның ядросы монтировкалай алатын жүйе, егер "
-"көрсетілмесе XFS артықшылық беріледі"
-
 msgid "Print the installation plan and exit."
 msgstr "Орнату жоспарын басып шығарып, шығу."
 
@@ -264,6 +223,9 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Офлайн. NVIDIA драйверін кейінірек Параметрлерде орнатыңыз."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Сақталған желілік баaptaулар мен куәліктер осы компьютерге көшіріледі."
 
 #, python-brace-format
 msgid ""
@@ -297,32 +259,67 @@ msgstr ""
 "Орнату аяқталды. Қайта іске қоспас бұрын мақсатты файлдық жүйелерді "
 "ажыратыңыз."
 
+msgid "Unsupported software suite"
+msgstr "Қолдау көрсетілмейтін бағдарламалық жинақ"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Иесіне бірінші жүктеуде баптауды аяқтауға рұқсат ету."
+msgid "Preparing storage"
+msgstr "Сақтау орнын дайындау"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM орнату жеке параметрлерді бірінші жүктеуге кейінге қалдырады"
+msgid "Installing base system"
+msgstr "Негізгі жүйені орнату"
 
-msgid "Signed installation media index is missing"
-msgstr "Орнату тасымалдағышының қолтаңбасы бар индексі жоқ"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA драйверлерін орнату"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Сақталған желілік баптауларды тасымалдау мүмкін болмады. Қосылымыңызды "
-"Баптауларда орнатыңыз."
+msgid "Installing software suites"
+msgstr "Бағдарламалық жинақтарды орнату"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Сақталған желілік баaptaулар мен куәліктер осы компьютерге көшіріледі."
+msgid "Configuring the system"
+msgstr "Жүйені конфигурациялау"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Мақсатты түбір тек home, boot және lost+found қоспағанда, бос болуы керек"
+msgid "Finishing installation"
+msgstr "Орнатуды аяқтау"
 
-msgid "Target home must be empty"
-msgstr "Мақсатты home бос болуы керек"
+msgid "Could not install optional software"
+msgstr "Қосымша бағдарламалық жасақтаманы орнату мүмкін болмады"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Күтпеген NVIDIA GPU құлпын ашу әдепкі мәні"
+msgid "Retry? [y/N] "
+msgstr "Қайталап көру? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Қолдау көрсетілмейтін түбірлік файлдық жүйе"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Іске қосылған ядро {requested}-ді маунттай алмайды; бұл машина "
+#~ "{supported} ретінде орнатылады"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Іске қосылған ядро {requested}-ді маунттай алмайды, және бұл орнатушы "
+#~ "жазатын ешбір түбірлік файлдық жүйе қолжетімсіз"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Іске қосылған ядро осы файлдық жүйелердің ешқайсысын қолдамайды: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Мақсатты түбір boot және lost+found-тен басқа бос болуы керек"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA ядросы жоқ"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Түбірлік файлдық жүйе; осы машинаның ядросы монтировкалай алатын жүйе, "
+#~ "егер көрсетілмесе XFS артықшылық беріледі"

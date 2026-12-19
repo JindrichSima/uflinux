@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+msgid "Shut down"
+msgstr "Sammuta"
+
 msgid "Installer request too large"
 msgstr "Asennusohjelman pyyntö liian suuri"
 
@@ -283,20 +289,14 @@ msgstr "Käännös saatavilla"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Siirrä · Enter Valitse · Esc Peru"
 
-msgid "Type here to test your keyboard"
-msgstr "Testaa näppäimistöä kirjoittamalla tähän"
+msgid "Keyboard layout unavailable"
+msgstr "Näppäimistön asettelu ei ole käytettävissä"
 
 msgid "Sign in with your new account to continue."
 msgstr "Jatka kirjautumalla uudella tililläsi."
 
 msgid "UFlinux Setup"
 msgstr "UFlinuxin käyttöönotto"
-
-msgid "Power"
-msgstr "Virta"
-
-msgid "Restart"
-msgstr "Käynnistä uudelleen"
 
 msgid "Choose your language to get started."
 msgstr "Aloita valitsemalla kieli."
@@ -326,14 +326,8 @@ msgstr "Kaikki on valmista"
 msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux-työpöytäsi on valmis käytettäväksi."
 
-msgid "Connected"
-msgstr "Yhdistetty"
-
-msgid "Disconnected"
-msgstr "Yhteys katkaistu"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Virta"
 
 msgid "Regional preview"
 msgstr "Alueellinen esikatselu"
@@ -364,29 +358,17 @@ msgstr "Hae nimen tai koodin mukaan"
 msgid "Clear search"
 msgstr "Tyhjennä haku"
 
-msgid "Keyboard layout unavailable"
-msgstr "Näppäimistön asettelu ei ole käytettävissä"
-
 msgid "Partially translated · English fallback"
 msgstr "Osittain käännetty · englannin varakielitoiminto"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux käyttää englantia, jos käännöksiä ei ole saatavilla"
 
-msgid "Resume setup with the original user name"
-msgstr "Jatka käyttöönottoa alkuperäisellä käyttäjätunnuksella"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Valitse käyttäjätunnus, joka ei ole vielä käytössä"
-
-msgid "Power Off"
-msgstr "Sammuta"
-
-msgid "Shut down"
-msgstr "Sammuta"
-
 msgid "Connections"
 msgstr "Yhteydet"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -397,8 +379,8 @@ msgstr "Verkkoyhteys poistettu käytöstä"
 msgid "No network adapters found"
 msgstr "Verkkokortteja ei löytynyt"
 
-msgid "Refresh"
-msgstr "Päivitä"
+msgid "Scan"
+msgstr "Hae"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Käytä laitteiston kytkintä Wi-Fi:n aktivoimiseen."
@@ -418,9 +400,6 @@ msgstr "Yritys-Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Käytettävissä olevat verkot"
-
-msgid "Scan"
-msgstr "Hae"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan määrittää langalliset yhteydet automaattisesti."
@@ -443,20 +422,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-yhteys"
 
+msgid "Connected"
+msgstr "Yhdistetty"
+
 msgid "Connecting…"
 msgstr "Yhteys muodostetaan…"
 
 msgid "Connection failed"
 msgstr "Yhteys epäonnistui"
 
+msgid "Disconnected"
+msgstr "Yhteys katkaistu"
+
 msgid "Remove"
 msgstr "Poista"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} poistetaan luettelosta. Tuomasi tiedosto jää paikoilleen, joten "
+"voit lisätä sen uudelleen."
+
+msgid "Remove this VPN connection?"
+msgstr "Poistetaanko tämä VPN-yhteys?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Kokoonpanosta puuttuu [Interface]-arvo"
 
 msgid "Open"
 msgstr "Avaa"
 
 msgid "Import WireGuard configuration"
 msgstr "Tuo WireGuard-määritys"
+
+msgid "Cannot read the configuration"
+msgstr "Kokoonpanoa ei voi lukea"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Kokoonpanon on oltava UTF-8-tekstiä"
+
+msgid "The configuration file is too large"
+msgstr "Kokoonpanotiedosto on liian suuri"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; odotettiin WireGuard-asiakaskokoonpanoa, jossa ovat [Interface] ja "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Vahvista VPN-yhteys"
@@ -466,6 +482,36 @@ msgid ""
 msgstr ""
 "Tarkista tunneli ennen tallentamista. ConnMan tallentaa sen ja muodostaa "
 "yhteyden tarvittaessa."
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Endpoint host"
+msgstr "Päätepisteen isäntä"
+
+msgid "Private key"
+msgstr "Yksityinen avain"
+
+msgid "Server public key"
+msgstr "Palvelimen julkinen avain"
+
+msgid "Tunnel address"
+msgstr "Tunnelin osoite"
+
+msgid "Allowed IPs"
+msgstr "Sallitut IP-osoitteet"
+
+msgid "Preshared key (optional)"
+msgstr "Esijakettu avain (valinnainen)"
+
+msgid "Local port (optional)"
+msgstr "Paikallinen portti (valinnainen)"
+
+msgid "Endpoint port (optional)"
+msgstr "Päätepisteen portti (valinnainen)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive-sekunnit (valinnainen)"
 
 msgid "Save VPN connection"
 msgstr "Tallenna VPN-yhteys"
@@ -485,6 +531,12 @@ msgstr "Wi-Fi-verkkoyhteyksiä ei löytynyt"
 msgid "No wired connections"
 msgstr "Ei kaapeliliittymiä"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} verkko lisää ei ole luettelossa"
+msgstr[1] "{count} verkkoa lisää ei ole luettelossa"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-todennus"
 
@@ -498,11 +550,30 @@ msgstr "Salasana"
 msgid "Join hidden Wi-Fi"
 msgstr "Liity piilotettuun Wi-Fi:een"
 
+msgid "Network name (SSID)"
+msgstr "Verkon nimi (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Jätä salasana tyhjäksi avoimeen verkkoon. Verkon tarkka nimi vaaditaan."
+
+msgid "Connection"
+msgstr "Yhteys"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Nykyinen IPv4: {v4}\n"
+"Nykyinen IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ei käytettävissä"
 
 msgid "Connect automatically"
 msgstr "Yhdistä automaattisesti"
@@ -513,8 +584,32 @@ msgstr "Osoitteet, DNS ja välityspalvelin"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-osoite"
+
+msgid "Netmask"
+msgstr "Verkkopeite"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-yhdyskäytävä"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-osoite"
+
+msgid "Prefix length"
+msgstr "Etuliitteen pituus"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-yhdyskäytävä"
+
+msgid "DNS servers"
+msgstr "DNS-palvelimet"
+
+msgid "Search domains"
+msgstr "Haetoimialueet"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -526,6 +621,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Välityspalvelin"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Välityspalvelimet"
+
+msgid "Proxy exceptions"
+msgstr "Välityspalvelimen poikkeukset"
+
 msgid "Apply connection settings"
 msgstr "Toteuta yhteyden asetukset"
 
@@ -534,6 +638,38 @@ msgstr "Lisäreitit…"
 
 msgid "Forget this connection"
 msgstr "Unohda tämä yhteys"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} unohdetaan siihen tallennetun salasanan mukana. Sinun on "
+"syötettävä se uudelleen muodostaaksesi yhteyden uudelleen."
+
+msgid "Automatic (DHCP)"
+msgstr "Automaattinen (DHCP)"
+
+msgid "Manual"
+msgstr "Manuaalinen"
+
+msgid "Disabled"
+msgstr "Pois käytöstä"
+
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "Automatic (PAC)"
+msgstr "Automaattinen (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / varmenne"
 
 msgid "Additional routes"
 msgstr "Lisäreitit"
@@ -545,11 +681,35 @@ msgstr ""
 "Reitit tallennetaan tätä yhteyttä varten ja palautetaan, kun yhteys "
 "muodostetaan. Poistetaan vain UFlinux-asetusten luomat reitit."
 
+msgid "Reading the routes on this connection…"
+msgstr "Luetaan tämän yhteyden reittejä…"
+
 msgid "Add route"
 msgstr "Lisää reitti"
 
 msgid "Save additional routes"
 msgstr "Tallenna lisäreitit"
+
+msgid "Every route needs a destination address."
+msgstr "Jokainen reitti tarvitsee meno-osoitteen."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Reitin metriikka on kokonaisluku, esimerkiksi 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Tälle yhteydelle jo tallennettuja reittejä ei voitu lukea."
+
+msgid "Read the saved routes again"
+msgstr "Lue tallennetut reitit uudelleen"
+
+msgid "Destination (CIDR)"
+msgstr "Määränpää (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Yhdyskäytävä (valinnainen)"
+
+msgid "Metric"
+msgstr "Mittari"
 
 msgid "Remove route"
 msgstr "Poista reitti"
@@ -575,6 +735,9 @@ msgstr "Valitse tiedosto…"
 msgid "Import certificate or private key"
 msgstr "Tuo varmenne tai yksityinen avain"
 
+msgid "Cannot read certificate"
+msgstr "Varnetta ei voi lukea"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Yritys Wi-Fi"
 
@@ -585,15 +748,54 @@ msgstr ""
 "Palvelimen varmentaminen on pakollista. Hae CA-varmenne ja palvelimen "
 "verkkotunnus verkkoylläpitäjältäsi."
 
+msgid "Network name"
+msgstr "Verkon nimi"
+
 msgid "Authentication"
 msgstr "Todennus"
+
+msgid "Identity"
+msgstr "Identiteetti"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonyymi identiteetti (valinnainen)"
+
+msgid "Server domain"
+msgstr "Palvelimen toimialue"
+
+msgid "CA certificate"
+msgstr "CA-varmenne"
+
+msgid "Client certificate (TLS)"
+msgstr "Asiakkaan varmenne (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Asiakkaan avain (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Avaimen salasana (valinnainen)"
 
 msgid "Save enterprise profile"
 msgstr "Tallenna yritysprofiili"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Tallennuksen jälkeen skannaa ja yhdistä käyttäen yhteyslistaa. ConnMan "
 "hallinnoi yhteyttä; iwd lukee suojatun profiilin."
+
+msgid "Resume setup with the original user name"
+msgstr "Jatka käyttöönottoa alkuperäisellä käyttäjätunnuksella"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Valitse käyttäjätunnus, joka ei ole vielä käytössä"
+
+#~ msgid "Refresh"
+#~ msgstr "Päivitä"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Testaa näppäimistöä kirjoittamalla tähän"
+
+#~ msgid "Power Off"
+#~ msgstr "Sammuta"

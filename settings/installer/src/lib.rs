@@ -4,6 +4,8 @@ mod append;
 mod keymap;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
+#[path = "../../shared/metrics.rs"]
+mod metrics;
 #[path = "../../shared/pages/network.rs"]
 mod network_page;
 mod oobe;

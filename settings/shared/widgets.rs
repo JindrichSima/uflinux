@@ -11,12 +11,15 @@
 // binary compiles differ: an item only the other side's pages call is still part
 // of the contract.
 #![allow(dead_code)]
+#[path = "confirm.rs"]
+mod confirm_sheet;
 #[path = "icons.rs"]
 mod icons;
-pub use icons::{device_icon, highlight_icon};
 use crate::app::{App, Surface};
 pub use crate::append::Append;
+pub use confirm_sheet::confirm;
 use gtk::prelude::*;
+pub use icons::{device_icon, highlight_icon};
 use settings_core::*;
 use std::{cell::Cell, rc::Rc, time::Duration};
 
@@ -49,17 +52,55 @@ pub struct Shell {
 
 /// The strip that shows a service or action failure.
 #[derive(Clone)]
-pub struct Banner(glib::WeakRef<gtk::Label>);
+pub struct Banner {
+    label: glib::WeakRef<gtk::Label>,
+    /// Bumped by every message shown, so a note's own hide timer cannot clear a
+    /// message that replaced it.
+    shown: Rc<std::cell::Cell<u64>>,
+}
 
 impl Banner {
+    fn new(label: &gtk::Label) -> Self {
+        Self {
+            label: label.downgrade(),
+            shown: Rc::new(std::cell::Cell::new(0)),
+        }
+    }
     pub fn set_message(&self, message: &str) {
-        if let Some(label) = self.0.upgrade() {
+        self.shown.set(self.shown.get() + 1);
+        if let Some(label) = self.label.upgrade() {
+            label.remove_css_class("notice");
             label.set_text(message);
             label.set_visible(!message.is_empty());
         }
     }
+    /// A confirmation rather than a failure: the same strip, a different colour, and
+    /// it withdraws itself, because a note left hanging reads as a problem the user
+    /// has not been told about.
+    pub fn set_note(&self, message: &str) {
+        self.set_message(message);
+        if message.is_empty() {
+            return;
+        }
+        if let Some(label) = self.label.upgrade() {
+            label.add_css_class("notice");
+        }
+        let shown = self.shown.clone();
+        let label = self.label.clone();
+        let epoch = self.shown.get();
+        glib::timeout_add_seconds_local(6, move || {
+            // A newer message owns the strip now; hiding it would hide an error.
+            if shown.get() != epoch {
+                return glib::ControlFlow::Break;
+            }
+            if let Some(label) = label.upgrade() {
+                label.set_visible(false);
+            }
+            glib::ControlFlow::Break
+        });
+    }
     pub fn is_alive(&self) -> bool {
-        self.0.upgrade().is_some()
+        self.label.upgrade().is_some()
     }
 }
 
@@ -67,9 +108,17 @@ pub fn column() -> gtk::Box {
     gtk::Box::new(gtk::Orientation::Vertical, 8)
 }
 pub fn tr(text: &str) -> glib::GString {
-    if text.is_empty() { return glib::GString::default(); }
+    if text.is_empty() {
+        return glib::GString::default();
+    }
     glib::dgettext(Some("uflinux-settings"), text)
 }
+/// A control with no text passes this instead of `""`. The extractor is told to read these
+/// builders' text arguments as messages, and gettext reserves an empty msgid for the
+/// catalogue's header and warns about one on every run; the builders already answer an empty
+/// argument with an empty label, so an empty argument is not a message and a constant keeps it
+/// out of the extraction.
+pub const NO_TEXT: &str = "";
 pub fn description(text: &str) -> gtk::Label {
     let label = gtk::Label::new(Some(&tr(text)));
     label.set_wrap(true);
@@ -90,12 +139,16 @@ pub fn section<W: Append + ?Sized>(parent: &W, text: &str) {
 }
 /// A label and the control that belongs to it.
 pub fn row(text: &str, control: &impl IsA<gtk::Widget>) -> Row {
+    // One catalogue lookup serves the accessible name and the drawn label, so the
+    // two can never disagree and the string is looked up once per row.
+    let label_text = tr(text);
+    let label_text = label_text.as_str();
     control
         .as_ref()
-        .update_property(&[gtk::accessible::Property::Label(&tr(text))]);
+        .update_property(&[gtk::accessible::Property::Label(label_text)]);
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
     row.add_css_class("settings-row");
-    let label = gtk::Label::new(Some(&tr(text)));
+    let label = gtk::Label::new(Some(label_text));
     label.set_xalign(0.);
     label.set_wrap(true);
     label.set_hexpand(true);
@@ -161,25 +214,22 @@ pub fn field_number(field: &Field, width: i32) {
     field.set_input_purpose(gtk::InputPurpose::Digits);
 }
 /// A pick-one list with its own label row, for a page that offers a fixed set of
-/// names. The list is the row's control; `combo_text` says which name it shows.
+/// names. The list is the row's control.
 pub fn combo_row<W: Append + ?Sized>(
     parent: &W,
     name: &str,
     items: &[&str],
     selected: u32,
 ) -> Combo {
-    let combo = gtk::DropDown::from_strings(items);
+    let labels = items.iter().map(|item| tr(item)).collect::<Vec<_>>();
+    let strings = labels
+        .iter()
+        .map(|label| label.as_str())
+        .collect::<Vec<_>>();
+    let combo = gtk::DropDown::from_strings(&strings);
     combo.set_selected(selected);
     parent.append_row(&row(name, &combo));
     combo
-}
-/// The text a pick-one list is showing.
-pub fn combo_text(combo: &Combo) -> String {
-    combo
-        .selected_item()
-        .and_downcast::<gtk::StringObject>()
-        .map(|item| item.string().into())
-        .unwrap_or_default()
 }
 /// Search inside a long list, when there is one.
 pub fn combo_enable_search(combo: &Combo, enabled: bool) {
@@ -203,11 +253,12 @@ pub fn empty(text: &str) -> gtk::Widget {
 }
 /// Confirmation of a write. The plain GTK popups have nothing to say it with and
 /// show the result by reflecting the service's own state instead, which every
-/// surface does anyway; only the libadwaita window can add a toast.
+/// surface does anyway; only the libadwaita window can add a toast. `false` is the
+/// answer that tells the caller to confirm some other way.
 pub fn show_full_page(_window: &gtk::Window) {}
 
-pub fn toast(window: &gtk::Window, message: &str) {
-    let _ = (window, message);
+pub fn toast(_window: Option<&gtk::Window>, _message: &str) -> bool {
+    false
 }
 /// The resident desktop applies the scheme to its GTK display before updating
 /// these shared popup widgets.
@@ -229,6 +280,21 @@ pub fn toggle<W: Append + ?Sized>(
     surface: Surface,
     parent: &W,
     name: &str,
+    get: impl Fn(&Snapshot) -> bool + 'static,
+    action: impl Fn(bool) -> Action + 'static,
+) {
+    toggle_with_icon(app, surface, parent, name, "", false, get, action);
+}
+/// The libadwaita backend prefixes this row with an icon. A plain row is just a
+/// label and a switch, so the icon name and the highlight flag are accepted and
+/// left to the interface that can draw them.
+pub fn toggle_with_icon<W: Append + ?Sized>(
+    app: &Rc<App>,
+    surface: Surface,
+    parent: &W,
+    name: &str,
+    _symbol: &str,
+    _highlight: bool,
     get: impl Fn(&Snapshot) -> bool + 'static,
     action: impl Fn(bool) -> Action + 'static,
 ) {
@@ -277,7 +343,7 @@ pub fn slider_control(
 ) -> Slider {
     let scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0., 100., 1.);
     scale.set_hexpand(true);
-    scale.set_width_request(150);
+    scale.add_css_class("settings-slider");
     scale.set_draw_value(true);
     scale.set_digits(0);
     scale.update_property(&[gtk::accessible::Property::Label(&tr(name))]);
@@ -316,14 +382,35 @@ pub fn slider_control(
     });
     scale
 }
+/// The list a `choose` row shows: the labels of `values`, translated the same way
+/// in both backends. A page that has to hand a row a different list later — a
+/// capability the service reports only after the page opened — builds it here, so
+/// the two lists cannot be drawn differently from each other.
+pub fn choice_model(values: &[(&str, &str)]) -> gtk::StringList {
+    let labels = values
+        .iter()
+        .map(|(_, label)| tr(label))
+        .collect::<Vec<_>>();
+    gtk::StringList::new(
+        &labels
+            .iter()
+            .map(|label| label.as_str())
+            .collect::<Vec<_>>(),
+    )
+}
+
 pub fn choose<W: Append + ?Sized>(
     parent: &W,
     label: &str,
     values: &[(&str, &str)],
     selected: &str,
 ) -> Combo {
-    let texts = values.iter().map(|(_, label)| *label).collect::<Vec<_>>();
-    let drop = gtk::DropDown::from_strings(&texts);
+    // The option labels are catalogue ids like any other text on the page: the
+    // libadwaita backend translates them, so this one has to as well.
+    let model = choice_model(values);
+    // No expression: a `GtkStringList` item shows its own `string`, which is what
+    // `from_strings` would have arranged.
+    let drop = gtk::DropDown::builder().model(&model).build();
     drop.set_selected(
         values
             .iter()
@@ -344,7 +431,9 @@ pub fn clear(parent: &gtk::Box) {
 #[derive(Clone)]
 pub struct Dialog(gtk::ApplicationWindow);
 
-/// A dialog that may already be gone.
+/// A dialog that may already be gone. Cloneable, because a confirmation hands
+/// one to its button and may be asked again after an answer that did nothing.
+#[derive(Clone)]
 pub struct WeakDialog(glib::WeakRef<gtk::ApplicationWindow>);
 
 impl WeakDialog {
@@ -369,6 +458,11 @@ impl Dialog {
     }
     pub fn set_height(&self, height: i32) {
         self.0.set_default_height(height);
+    }
+    /// The control Enter answers through. A sheet whose entire job is one
+    /// decision has to have one, or the fastest answer to it is missing.
+    pub fn set_default(&self, widget: &impl IsA<gtk::Widget>) {
+        self.0.set_default_widget(Some(widget));
     }
     /// The sheet went away, however the user dismissed it.
     pub fn on_close(&self, closed: impl Fn() + 'static) {
@@ -405,23 +499,46 @@ pub fn dialog(app: &Rc<App>, name: &str) -> (Dialog, gtk::Box) {
     (Dialog(window), content)
 }
 
+/// A sheet that asks one question: narrower than `dialog`, and as tall as its
+/// own text needs, because a sentence that has to fit four languages cannot be
+/// given a height chosen for English. The body of `confirm` goes in here.
+pub fn sheet(app: &Rc<App>, name: &str) -> (Dialog, gtk::Box) {
+    let window = gtk::ApplicationWindow::builder()
+        .application(&app.application)
+        .title(name)
+        .default_width(440)
+        .modal(true)
+        .build();
+    window.add_css_class("uflinux-settings");
+    if let Some(parent) = app.parent() {
+        window.set_transient_for(Some(&parent));
+    }
+    let content = column();
+    content.set_margin_start(20);
+    content.set_margin_end(20);
+    content.set_margin_top(20);
+    content.set_margin_bottom(20);
+    window.set_child(Some(&content));
+    (Dialog(window), content)
+}
+
 /// The error strip and the widget that carries it: each surface appends the
 /// widget where it wants the strip to sit.
 pub fn error_banner() -> (Banner, gtk::Widget) {
-    let label = description("");
+    let label = description(NO_TEXT);
     label.add_css_class("error");
     label.set_visible(false);
-    (Banner(label.downgrade()), label.upcast())
+    (Banner::new(&label), label.upcast())
 }
 
 /// The scrollable column a page is built in: the box the page appends to, and
 /// the widget the stack page holds.
 pub fn page_body() -> (gtk::Box, gtk::Widget) {
     let content = column();
-    content.set_margin_start(24);
-    content.set_margin_end(24);
-    content.set_margin_top(20);
-    content.set_margin_bottom(20);
+    content.set_margin_start(crate::metrics::PAGE_MARGIN_HORIZONTAL);
+    content.set_margin_end(crate::metrics::PAGE_MARGIN_HORIZONTAL);
+    content.set_margin_top(crate::metrics::PAGE_MARGIN_TOP);
+    content.set_margin_bottom(crate::metrics::PAGE_MARGIN_BOTTOM);
     let scroller = gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
         .vexpand(true)
@@ -431,8 +548,25 @@ pub fn page_body() -> (gtk::Box, gtk::Widget) {
     (content, scroller.upcast())
 }
 
+/// The in-flight indicator both backends pack at the top of the window: shown while the
+/// shell waits for the daemon to answer a write, so that a control the shell has marked
+/// insensitive and Busy says the same thing to a person looking at it as to an AT.
+/// Hidden until then, and never measured, so it does not move the page under it.
+pub fn busy_indicator(app: &Rc<App>) -> gtk::Spinner {
+    let spinner = gtk::Spinner::new();
+    spinner.set_halign(gtk::Align::End);
+    spinner.set_valign(gtk::Align::Center);
+    let waiting = tr("Applying…");
+    spinner.set_tooltip_text(Some(&waiting));
+    spinner.update_property(&[gtk::accessible::Property::Label(&waiting)]);
+    app.add_busy_indicator(&spinner);
+    spinner
+}
+
 /// The window frame, the error strip and the page stack. Every page starts empty
-/// and is filled by `App::build_page` when it becomes visible.
+/// and is filled by `App::build_page` when it becomes visible; a page the user
+/// leaves stays built until the cache of `PAGE_CACHE` of them fills up, so that
+/// coming back keeps the scroll position and the selected row.
 pub fn full_window(app: &Rc<App>) -> Shell {
     let window = gtk::ApplicationWindow::builder()
         .application(&app.application)
@@ -447,10 +581,13 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     let header = gtk::HeaderBar::new();
     let search = gtk::SearchEntry::new();
     search.set_placeholder_text(Some(&crate::widgets::tr("Search settings")));
-    search.set_width_request(200);
+    search.set_width_chars(18);
     search.set_hexpand(true);
-    search.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Search settings"))]);
+    search.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+        "Search settings",
+    ))]);
     header.pack_start(&search);
+    header.pack_end(&busy_indicator(app));
     // The navigation sidebar is permanent, so the header's start slot holds the
     // search field. Pin the whole control set here instead of trusting the
     // environment: a theme or window manager with a "menu:close" default would
@@ -511,7 +648,7 @@ fn page_stack() -> gtk::Stack {
     stack.set_hexpand(true);
     stack.set_vexpand(true);
     stack.set_transition_type(gtk::StackTransitionType::None);
-    for (id, name) in crate::app::PAGES {
+    for (id, name, _) in crate::app::PAGES {
         let placeholder = column();
         placeholder.set_visible(true);
         stack.add_titled(&placeholder, Some(id), name);

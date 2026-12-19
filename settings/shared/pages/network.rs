@@ -1,19 +1,22 @@
-use crate::{app::{App, Surface}, widgets::*};
-use gtk::{gio, glib};
-use settings_core::*;
-use std::rc::Rc;
+use crate::{
+    app::{App, Surface},
+    widgets::*,
+};
 #[cfg(uflinux_adwaita)]
 use adw::prelude::*;
 #[cfg(not(uflinux_adwaita))]
 use gtk::prelude::*;
+use gtk::{gio, glib};
+use settings_core::*;
+use std::rc::Rc;
 
 #[path = "flyout.rs"]
 #[cfg(uflinux_setup)]
 mod setup_flyout;
-#[cfg(uflinux_setup)]
-use setup_flyout as flyout;
 #[cfg(not(uflinux_setup))]
 use super::flyout;
+#[cfg(uflinux_setup)]
+use setup_flyout as flyout;
 use std::{
     cell::{Cell, RefCell},
     collections::BTreeMap,
@@ -39,7 +42,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     );
     #[cfg(not(uflinux_adwaita))]
     let status = {
-        let status = description("");
+        let status = description(NO_TEXT);
         parent.append(&status);
         status
     };
@@ -107,13 +110,13 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
                 radio.set_sensitive(!s.network.wifi_hardware_blocked);
             }
         });
-        let empty = description("");
+        let empty = description(NO_TEXT);
         parent.append(&empty);
         empty
     });
     #[cfg(uflinux_setup)]
     let empty_state = {
-        let empty = description("");
+        let empty = description(NO_TEXT);
         parent.append(&empty);
         Some(empty)
     };
@@ -193,7 +196,8 @@ fn wifi_enabled(s: &Snapshot) -> bool {
 // are all visible. A pending scan survives a quick tab switch or reopen.
 #[cfg(not(uflinux_setup))]
 fn quick_scan(app: &Rc<App>) -> gtk::Button {
-    let refresh = flyout::icon_button("view-refresh-symbolic", &tr("Refresh"));
+    // The same verb the page's own button uses for `Action::Scan`.
+    let refresh = flyout::icon_button("view-refresh-symbolic", &tr("Scan"));
     refresh.add_css_class("wifi-refresh");
     let spinner = gtk::Spinner::builder()
         .halign(gtk::Align::Center)
@@ -248,7 +252,7 @@ fn wifi_ready(s: &Snapshot) -> bool {
 
 fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
     let tab = column();
-    let warning = description("");
+    let warning = description(NO_TEXT);
     tab.append(&warning);
     let weak = warning.downgrade();
     app.bind_for(surface, &warning, move |s| {
@@ -260,7 +264,7 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
             } else if compact && !wifi_enabled(s) {
                 tr("Wi-Fi disabled")
             } else {
-                tr("")
+                tr(NO_TEXT)
             };
             label.set_text(&text);
             label.set_visible(!text.is_empty());
@@ -303,9 +307,16 @@ fn wifi_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
         return tab;
     }
     {
-        toggle(app, surface, &tab, "Wi-Fi", wifi_enabled, |enabled| {
-            Action::Wifi { enabled }
-        });
+        toggle_with_icon(
+            app,
+            surface,
+            &tab,
+            "Wi-Fi",
+            "network-wireless-symbolic",
+            true,
+            wifi_enabled,
+            |enabled| Action::Wifi { enabled },
+        );
         #[cfg(uflinux_adwaita)]
         let buttons = actions();
         #[cfg(not(uflinux_adwaita))]
@@ -511,8 +522,23 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
             );
             connection_button(&connect, active);
             controls.append(&connect);
-            let remove = button(&app, "Remove", move || Action::VpnRemove {
-                tunnel: p.clone(),
+            // A profile the user imported is theirs, so it goes the same way a
+            // printer or a saved network does: asked first.
+            let remove = gtk::Button::with_label(&tr("Remove"));
+            remove.add_css_class("destructive-action");
+            let weak_app = Rc::downgrade(&app);
+            let profile = tunnel.name.clone();
+            remove.connect_clicked(move |_| {
+                let Some(app) = weak_app.upgrade() else {
+                    return;
+                };
+                let body = tr("{profile} will be removed from the list. The file you imported is left where it is, so you can add it back.")
+                    .replace("{profile}", &profile);
+                let tunnel = p.clone();
+                confirm(&app, flyout::mark("Remove this VPN connection?"), &body, "Remove",
+        move |app| {
+                    app.execute(Action::VpnRemove { tunnel }, None);
+                });
             });
             #[cfg(not(uflinux_setup))]
             if matches!(surface, Surface::Quick) {
@@ -577,7 +603,7 @@ fn parse_wireguard(text: &str) -> std::result::Result<(String, BTreeMap<String, 
                 keys.insert(to.to_string(), value.clone());
             }
             None if required => {
-                return Err("The configuration is missing a [Interface] value".into());
+                return Err(tr("The configuration is missing a [Interface] value").to_string());
             }
             None => {}
         }
@@ -666,7 +692,8 @@ fn vpn_import(app: &Rc<App>) {
         let Some(app) = weak.upgrade() else {
             return;
         };
-        let Some(file) = open_network_file(&app, flyout::mark("Import WireGuard configuration")).await
+        let Some(file) =
+            open_network_file(&app, flyout::mark("Import WireGuard configuration")).await
         else {
             return;
         };
@@ -678,25 +705,26 @@ fn vpn_import(app: &Rc<App>) {
             .map(|s| s.to_string_lossy().to_string())
             .unwrap_or_default();
         let result = gio::spawn_blocking(move || {
-            let file =
-                fs::File::open(path).map_err(|_| "Cannot read the configuration".to_string())?;
+            let file = fs::File::open(path)
+                .map_err(|_| tr("Cannot read the configuration").to_string())?;
             let mut text = String::new();
             file.take(64 * 1024 + 1)
                 .read_to_string(&mut text)
-                .map_err(|_| "The configuration must be UTF-8 text".to_string())?;
+                .map_err(|_| tr("The configuration must be UTF-8 text").to_string())?;
             if text.len() > 64 * 1024 {
-                return Err("The configuration file is too large".to_string());
+                return Err(tr("The configuration file is too large").to_string());
             }
             Ok(text)
         })
         .await
-        .map_err(|_| "Cannot read the configuration".to_string());
+        .map_err(|_| tr("Cannot read the configuration").to_string());
         let (host, keys) = match result.flatten().and_then(|text| parse_wireguard(&text)) {
             Ok(parsed) => parsed,
             Err(error) => {
-                app.error(&format!(
-                    "{error}; expected a WireGuard client configuration with [Interface] and [Peer]"
-                ));
+                app.error(
+                    &tr("{error}; expected a WireGuard client configuration with [Interface] and [Peer]")
+                        .replace("{error}", &error),
+                );
                 return;
             }
         };
@@ -712,16 +740,16 @@ fn vpn_import(app: &Rc<App>) {
         let endpoint = entry(&parent, "Endpoint host", &host);
         let mut fields = Vec::new();
         for (key, label, hidden) in [
-            ("WireGuard.PrivateKey", "Private key", true),
-            ("WireGuard.PublicKey", "Server public key", false),
-            ("WireGuard.Address", "Tunnel address", false),
-            ("WireGuard.AllowedIPs", "Allowed IPs", false),
-            ("WireGuard.PresharedKey", "Preshared key (optional)", true),
-            ("WireGuard.ListenPort", "Local port (optional)", false),
-            ("WireGuard.EndpointPort", "Endpoint port (optional)", false),
+            ("WireGuard.PrivateKey", flyout::mark("Private key"), true),
+            ("WireGuard.PublicKey", flyout::mark("Server public key"), false),
+            ("WireGuard.Address", flyout::mark("Tunnel address"), false),
+            ("WireGuard.AllowedIPs", flyout::mark("Allowed IPs"), false),
+            ("WireGuard.PresharedKey", flyout::mark("Preshared key (optional)"), true),
+            ("WireGuard.ListenPort", flyout::mark("Local port (optional)"), false),
+            ("WireGuard.EndpointPort", flyout::mark("Endpoint port (optional)"), false),
             (
                 "WireGuard.PersistentKeepalive",
-                "Keepalive seconds (optional)",
+                flyout::mark("Keepalive seconds (optional)"),
                 false,
             ),
         ] {
@@ -751,27 +779,59 @@ fn vpn_import(app: &Rc<App>) {
     });
 }
 
+/// The services a row list can draw right now, by object path. The model holds
+/// only the paths; a row looks its service up here when it is bound.
+type Shown = Rc<RefCell<BTreeMap<String, Service>>>;
+
+/// Everything a row draws about one service, in one string. Two scans whose
+/// marks agree draw the same list, so a scan that moves a few signal strengths
+/// splices those rows and leaves the rest of a 128-row list alone. Serialising
+/// every service to JSON in order to compare it, and re-parsing each row's JSON
+/// in order to draw it, cost more than drawing the list did.
+fn row_mark(service: &Service) -> String {
+    format!(
+        "\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}",
+        service.path,
+        service.name,
+        service.state,
+        service.strength,
+        service.favorite,
+        service.security.join(","),
+        service.address
+    )
+}
+
 pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, kind: &str) {
     let model = gtk::StringList::new(&[]);
     let selection = gtk::NoSelection::new(Some(model.clone()));
+    let shown: Shown = Rc::new(RefCell::new(BTreeMap::new()));
     let factory = gtk::SignalListItemFactory::new();
     factory.connect_setup(|_, item| {
-        let item = item.downcast_ref::<gtk::ListItem>().unwrap();
+        // A factory runs on rows the list may never bind, so nothing here is a
+        // panic: a row that cannot be drawn is a row that is not drawn.
+        let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
+            return;
+        };
         item.set_child(Some(&gtk::Box::new(gtk::Orientation::Vertical, 0)));
     });
     let weak = Rc::downgrade(app);
+    let rows = shown.clone();
     factory.connect_bind(move |_, object| {
         let Some(app) = weak.upgrade() else {
             return;
         };
-        let item = object.downcast_ref::<gtk::ListItem>().unwrap();
-        let Some(value) = item.item().and_downcast::<gtk::StringObject>() else {
+        let Some(item) = object.downcast_ref::<gtk::ListItem>() else {
             return;
         };
-        let Ok(service) = serde_json::from_str::<Service>(&value.string()) else {
+        let Some(key) = item.item().and_downcast::<gtk::StringObject>() else {
             return;
         };
-        let container = item.child().and_downcast::<gtk::Box>().unwrap();
+        let Some(service) = rows.borrow().get(&key.string().to_string()).cloned() else {
+            return;
+        };
+        let Some(container) = item.child().and_downcast::<gtk::Box>() else {
+            return;
+        };
         clear(&container);
         let line = gtk::Box::new(gtk::Orientation::Horizontal, if compact { 8 } else { 12 });
         line.add_css_class("settings-row");
@@ -897,22 +957,42 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         }
     });
     parent.append(&scroll);
-    let signature = Rc::new(RefCell::new(Vec::<String>::new()));
+    // The list is capped, so the page says what it left out rather than showing
+    // a list that quietly stops: a conference centre sees more networks than fit.
+    let omitted = description(NO_TEXT);
+    omitted.set_visible(false);
+    parent.append(&omitted);
+    let marks = Rc::new(RefCell::new(Vec::<String>::new()));
     let weak_model = model.downgrade();
     let kind = kind.to_string();
+    let limit = if compact { 32 } else { 128 };
     app.bind_for(surface, &list, move |s| {
-        let services = s
-            .network
-            .services
+        let matching = || {
+            s.network
+                .services
+                .iter()
+                .filter(|service| service.kind == kind)
+        };
+        let next = matching().take(limit).cloned().collect::<Vec<_>>();
+        let hidden = matching().count().saturating_sub(next.len());
+        omitted.set_text(&if hidden == 0 {
+            String::new()
+        } else {
+            glib::dngettext(
+                Some("uflinux-settings"),
+                "{count} more network is not listed",
+                "{count} more networks are not listed",
+                libc::c_ulong::try_from(hidden).unwrap_or(libc::c_ulong::MAX),
+            )
+            .replace("{count}", &uflinux_locale::format::number(hidden as f64, 0))
+        });
+        omitted.set_visible(hidden > 0);
+        let values = next.iter().map(row_mark).collect::<Vec<_>>();
+        let keys = next
             .iter()
-            .filter(|service| service.kind == kind)
-            .take(if compact { 32 } else { 128 })
+            .map(|service| service.path.clone())
             .collect::<Vec<_>>();
-        let values = services
-            .iter()
-            .filter_map(|s| serde_json::to_string(s).ok())
-            .collect::<Vec<_>>();
-        let mut previous = signature.borrow_mut();
+        let mut previous = marks.borrow_mut();
         if *previous == values {
             return;
         }
@@ -928,7 +1008,15 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
                 .zip(values[prefix..].iter().rev())
                 .take_while(|(a, b)| a == b)
                 .count();
-            let refs = values[prefix..values.len() - suffix]
+            // The table before the splice: a row that is inserted binds at once,
+            // and reading a stale entry would draw the signal strength the scan
+            // has just replaced.
+            let mut table = shown.borrow_mut();
+            table.retain(|path, _| keys.iter().any(|key| key == path));
+            for service in &next {
+                table.insert(service.path.clone(), service.clone());
+            }
+            let refs = keys[prefix..keys.len() - suffix]
                 .iter()
                 .map(String::as_str)
                 .collect::<Vec<_>>();
@@ -1045,7 +1133,7 @@ fn connection(app: &Rc<App>, service: Service) {
     let (window, parent) = dialog(
         app,
         if service.name.is_empty() {
-            "Connection"
+            flyout::mark("Connection")
         } else {
             &service.name
         },
@@ -1054,36 +1142,35 @@ fn connection(app: &Rc<App>, service: Service) {
         "{} · {} · {}",
         service.interface, service.address, service.state
     )));
-    parent.append(&description(&format!(
-        "Current IPv4: {}\nCurrent IPv6: {}\nDNS: {}",
-        service
-            .ipv4
-            .get("Address")
-            .map(String::as_str)
-            .unwrap_or("Unavailable"),
-        service
-            .ipv6
-            .get("Address")
-            .map(String::as_str)
-            .unwrap_or("Unavailable"),
-        service.dns.join(", ")
-    )));
+    let addresses = crate::widgets::tr(flyout::mark(
+        "Current IPv4: {v4}\nCurrent IPv6: {v6}\nDNS: {dns}",
+    ));
+    let addresses = addresses
+        .replace(
+            "{v4}",
+            service
+                .ipv4
+                .get("Address")
+                .map(String::as_str)
+                .unwrap_or(flyout::mark("Unavailable")),
+        )
+        .replace(
+            "{v6}",
+            service
+                .ipv6
+                .get("Address")
+                .map(String::as_str)
+                .unwrap_or(flyout::mark("Unavailable")),
+        )
+        .replace("{dns}", &service.dns.join(", "));
+    parent.append(&description(&addresses));
     let autoconnect = gtk::CheckButton::with_label(&crate::widgets::tr("Connect automatically"));
     autoconnect.set_active(service.autoconnect);
     parent.append(&autoconnect);
-    let p = service.path.clone();
-    let weak = Rc::downgrade(app);
-    autoconnect.connect_toggled(move |b| {
-        if let Some(app) = weak.upgrade() {
-            app.execute(
-                Action::AutoConnect {
-                    service: p.clone(),
-                    enabled: b.is_active(),
-                },
-                None,
-            );
-        }
-    });
+    // A draft, like every other field on this sheet: the answer is written when
+    // the user applies the form, not on the click that moved the check. A write
+    // the service refuses would otherwise leave a box checked with nothing behind
+    // it, on a dialog whose other fields have not been sent either.
     #[cfg(uflinux_adwaita)]
     let form = {
         let form = adw::ExpanderRow::builder()
@@ -1105,11 +1192,7 @@ fn connection(app: &Rc<App>, service: Service) {
     let v4method = choose(
         &form,
         "IPv4",
-        &[
-            ("dhcp", "Automatic (DHCP)"),
-            ("manual", "Manual"),
-            ("off", "Disabled"),
-        ],
+        &IPV4_METHODS,
         service
             .config
             .ipv4
@@ -1150,11 +1233,7 @@ fn connection(app: &Rc<App>, service: Service) {
     let v6method = choose(
         &form,
         "IPv6",
-        &[
-            ("auto", "Automatic"),
-            ("manual", "Manual"),
-            ("off", "Disabled"),
-        ],
+        &IPV6_METHODS,
         service
             .config
             .ipv6
@@ -1197,16 +1276,7 @@ fn connection(app: &Rc<App>, service: Service) {
     parent.append(&description(
         "Leave DNS and search domains empty to use the network’s automatic configuration.",
     ));
-    let proxy = choose(
-        &form,
-        "Proxy",
-        &[
-            ("direct", "None"),
-            ("auto", "Automatic (PAC)"),
-            ("manual", "Manual"),
-        ],
-        &service.proxy.method,
-    );
+    let proxy = choose(&form, "Proxy", &PROXY_METHODS, &service.proxy.method);
     let proxyurl = entry(&form, "PAC URL", &service.proxy.url);
     let servers = entry(&form, "Proxy servers", &service.proxy.servers.join(", "));
     let excludes = entry(
@@ -1215,12 +1285,12 @@ fn connection(app: &Rc<App>, service: Service) {
         &service.proxy.excludes.join(", "),
     );
     let path = service.path.clone();
-    parent.append(&button(app, "Apply connection settings", move || {
+    let form = move || {
         let mut ipv4 = BTreeMap::from([(
             "Method".into(),
-            ["dhcp", "manual", "off"][v4method.selected().min(2) as usize].into(),
+            selected_value(&IPV4_METHODS, v4method.selected()),
         )]);
-        if v4method.selected() == 1 {
+        if selected_value(&IPV4_METHODS, v4method.selected()) == "manual" {
             for (key, value) in [
                 ("Address", field_text(&v4address)),
                 ("Netmask", field_text(&v4mask)),
@@ -1233,9 +1303,9 @@ fn connection(app: &Rc<App>, service: Service) {
         }
         let mut ipv6 = BTreeMap::from([(
             "Method".into(),
-            ["auto", "manual", "off"][v6method.selected().min(2) as usize].into(),
+            selected_value(&IPV6_METHODS, v6method.selected()),
         )]);
-        if v6method.selected() == 1 {
+        if selected_value(&IPV6_METHODS, v6method.selected()) == "manual" {
             for (key, value) in [
                 ("Address", field_text(&v6address)),
                 ("PrefixLength", field_text(&v6prefix)),
@@ -1254,14 +1324,38 @@ fn connection(app: &Rc<App>, service: Service) {
                 dns: split(&field_text(&dns)),
                 domains: split(&field_text(&domains)),
                 proxy: Proxy {
-                    method: ["direct", "auto", "manual"][proxy.selected().min(2) as usize].into(),
+                    method: selected_value(&PROXY_METHODS, proxy.selected()),
                     url: field_text(&proxyurl).to_string(),
                     servers: split(&field_text(&servers)),
                     excludes: split(&field_text(&excludes)),
                 },
             },
         }
-    }));
+    };
+    // Written out rather than through `button`, because the form has two answers
+    // to give: the settings themselves and, only if the user changed it, whether
+    // the connection is made without asking.
+    let apply = gtk::Button::with_label(&crate::widgets::tr("Apply connection settings"));
+    let weak = Rc::downgrade(app);
+    let saved = service.autoconnect;
+    let draft = autoconnect.clone();
+    let path = service.path.clone();
+    apply.connect_clicked(move |button| {
+        let Some(app) = weak.upgrade() else {
+            return;
+        };
+        app.execute(form(), Some(button.clone().upcast()));
+        if draft.is_active() != saved {
+            app.execute(
+                Action::AutoConnect {
+                    service: path.clone(),
+                    enabled: draft.is_active(),
+                },
+                None,
+            );
+        }
+    });
+    parent.append(&apply);
     let routes = gtk::Button::with_label(&crate::widgets::tr("Additional routes…"));
     let weak = Rc::downgrade(app);
     let s = service.clone();
@@ -1272,11 +1366,38 @@ fn connection(app: &Rc<App>, service: Service) {
     });
     parent.append(&routes);
     let path = service.path.clone();
-    parent.append(&button(app, "Forget this connection", move || {
-        Action::Forget {
-            service: path.clone(),
+    let forget = gtk::Button::with_label(&crate::widgets::tr("Forget this connection"));
+    forget.add_css_class("destructive-action");
+    forget.connect_clicked({
+        let app = app.clone();
+        let sheet = window.downgrade();
+        let name = if service.name.is_empty() {
+            service.interface.clone()
+        } else {
+            service.name.clone()
+        };
+        move |_| {
+            let body = crate::widgets::tr("{network} will be forgotten, along with the password saved for it. You will have to enter that again to reconnect.").replace("{network}", &name);
+            let path = path.clone();
+            let sheet = sheet.clone();
+            confirm(
+                &app,
+                "Forget this connection",
+                &body,
+                "Remove",
+                move |app| {
+                    // The form goes with the connection: left open it would show
+                    // the DNS and proxy values of a service that no longer exists,
+                    // and its Apply button would write to nothing.
+                    if let Some(sheet) = sheet.upgrade() {
+                        sheet.close();
+                    }
+                    app.execute(Action::Forget { service: path }, None);
+                },
+            );
         }
-    }));
+    });
+    parent.append(&forget);
     window.present();
 }
 fn split(value: &str) -> Vec<String> {
@@ -1287,11 +1408,54 @@ fn split(value: &str) -> Vec<String> {
         .map(str::to_string)
         .collect()
 }
+/// The choice lists the connection form builds its dropdowns from, spelled once
+/// with the value each row stands for. Reading a selection back through
+/// `selected_value` is what keeps the two in step: a fourth row can no longer
+/// land on the third value, and a dropdown with no selection reads as the list's
+/// first row — the page's default — instead of its last.
+const IPV4_METHODS: [(&str, &str); 3] = [
+    ("dhcp", flyout::mark("Automatic (DHCP)")),
+    ("manual", flyout::mark("Manual")),
+    ("off", flyout::mark("Disabled")),
+];
+const IPV6_METHODS: [(&str, &str); 3] = [
+    ("auto", flyout::mark("Automatic")),
+    ("manual", flyout::mark("Manual")),
+    ("off", flyout::mark("Disabled")),
+];
+const PROXY_METHODS: [(&str, &str); 3] = [
+    ("direct", flyout::mark("None")),
+    ("auto", flyout::mark("Automatic (PAC)")),
+    ("manual", flyout::mark("Manual")),
+];
+const EAP_METHODS: [(&str, &str); 3] = [
+    ("PEAP", flyout::mark("PEAP / MSCHAPv2")),
+    ("TTLS", flyout::mark("TTLS / PAP")),
+    ("TLS", flyout::mark("TLS / certificate")),
+];
+/// The value of a dropdown's selected row, from the list it was built with.
+fn selected_value(choices: &[(&str, &str)], selected: u32) -> String {
+    choices
+        .get(selected as usize)
+        .or_else(|| choices.first())
+        .map_or_else(String::new, |(value, _)| (*value).to_string())
+}
 fn route_dialog(app: &Rc<App>, service: &Service) {
     let (window, parent) = dialog(app, "Additional routes");
     parent.append(&description("Routes are saved for this connection and restored when it connects. Only routes created by UFlinux Settings are removed."));
-    let current = route_summary(&service.interface);
-    parent.append(&description(&current));
+    // The kernel's own table. `/proc` is small, but it is still a read, and a
+    // sheet that opens on a click should draw before it answers, so the sentence
+    // is filled in when the read comes back rather than holding up the sheet.
+    let current = description(&tr("Reading the routes on this connection…"));
+    parent.append(&current);
+    let interface = service.interface.clone();
+    let target = current.downgrade();
+    glib::MainContext::default().spawn_local(async move {
+        let text = gio::spawn_blocking(move || route_summary(&interface)).await;
+        if let (Ok(text), Some(current)) = (text, target.upgrade()) {
+            current.set_text(&text);
+        }
+    });
     let rows = Rc::new(RefCell::new(Vec::<(Field, Field, Field)>::new()));
     let group = column();
     parent.append(&group);
@@ -1302,52 +1466,104 @@ fn route_dialog(app: &Rc<App>, service: &Service) {
     parent.append(&add);
     let path = service.path.clone();
     let values = rows.clone();
-    let save = button(app, "Save additional routes", move || {
-        Action::System {
-            operation: SystemAction::SetRoutes {
-                service: path.clone(),
-                routes: values
-                    .borrow()
-                    .iter()
-                    .map(|(destination, gateway, metric)| Route {
-                        destination: field_text(&destination).to_string(),
-                        gateway: if field_text(&gateway).is_empty() {
-                            None
-                        } else {
-                            Some(field_text(&gateway).to_string())
-                        },
-                        metric: field_text(&metric).parse().unwrap_or(u32::MAX),
-                    })
-                    .collect(),
-            },
+    let save = gtk::Button::with_label(&crate::widgets::tr("Save additional routes"));
+    let weak = Rc::downgrade(app);
+    save.connect_clicked(move |button| {
+        let Some(app) = weak.upgrade() else {
+            return;
+        };
+        let mut routes = Vec::new();
+        for (destination, gateway, metric) in values.borrow().iter() {
+            let destination = field_text(destination);
+            if destination.trim().is_empty() {
+                app.error(flyout::mark("Every route needs a destination address."));
+                return;
+            }
+            // A metric that is not a number is a typo, and `u32::MAX` is not an
+            // answer to a typo: it is the lowest precedence there is, so the route
+            // the user just typed would quietly lose to every other one.
+            let Ok(metric) = field_text(metric).trim().parse::<u32>() else {
+                app.error(flyout::mark(
+                    "A route metric is a whole number, such as 100.",
+                ));
+                return;
+            };
+            let gateway = field_text(gateway);
+            routes.push(Route {
+                destination: destination.trim().to_string(),
+                gateway: (!gateway.trim().is_empty()).then(|| gateway.trim().to_string()),
+                metric,
+            });
         }
+        app.execute(
+            Action::System {
+                operation: SystemAction::SetRoutes {
+                    service: path.clone(),
+                    routes,
+                },
+            },
+            Some(button.clone().upcast()),
+        );
     });
     save.set_sensitive(false);
     parent.append(&save);
+    // The list starts empty because what is already saved has to be read first,
+    // and a sheet that cannot read it must not offer to write an empty one over
+    // it. So the button waits, the reason is said, and the answer is a retry.
+    let problem = description("The routes already saved for this connection could not be read.");
+    problem.set_visible(false);
+    parent.append(&problem);
+    let retry = gtk::Button::with_label(&crate::widgets::tr("Read the saved routes again"));
+    retry.add_css_class("flat");
+    retry.set_visible(false);
+    parent.append(&retry);
     let path = service.path.clone();
-    let target = group.clone();
+    let group = group.clone();
     let list = rows.clone();
     let weak = Rc::downgrade(app);
-    let save = save.downgrade();
-    glib::MainContext::default().spawn_local(async move {
-        let Some(app) = weak.upgrade() else { return };
-        let routes = app.network_request(Action::System {
-            operation: SystemAction::GetRoutes { service: path },
-        })
-        .await
-        .and_then(|value| serde_json::from_value::<Vec<Route>>(value).map_err(|e| e.to_string()));
-        match routes {
-            Ok(routes) => {
-                for route in routes {
-                    add_route(&target, &list, Some(route));
+    let shown = problem.downgrade();
+    let hidden = retry.downgrade();
+    let read: Rc<dyn Fn()> = Rc::new(move || {
+        let Some(app) = weak.upgrade() else {
+            return;
+        };
+        let (group, list, path) = (group.clone(), list.clone(), path.clone());
+        let (shown, hidden, save) = (shown.clone(), hidden.clone(), save.downgrade());
+        glib::MainContext::default().spawn_local(async move {
+            let routes = app
+                .network_request(Action::System {
+                    operation: SystemAction::GetRoutes { service: path },
+                })
+                .await
+                .and_then(|value| {
+                    serde_json::from_value::<Vec<Route>>(value).map_err(|e| e.to_string())
+                });
+            match routes {
+                Ok(routes) => {
+                    for route in routes {
+                        add_route(&group, &list, Some(route));
+                    }
+                    if let Some(save) = save.upgrade() {
+                        save.set_sensitive(true);
+                    }
+                    if let (Some(shown), Some(hidden)) = (shown.upgrade(), hidden.upgrade()) {
+                        shown.set_visible(false);
+                        hidden.set_visible(false);
+                    }
                 }
-                if let Some(save) = save.upgrade() {
-                    save.set_sensitive(true);
+                Err(error) => {
+                    app.error(&error);
+                    if let (Some(shown), Some(hidden)) = (shown.upgrade(), hidden.upgrade()) {
+                        shown.set_visible(true);
+                        hidden.set_visible(true);
+                    }
                 }
             }
-            Err(e) => app.error(&e),
-        }
+        });
     });
+    let again = read.clone();
+    retry.connect_clicked(move |_| again());
+    read();
     window.present();
 }
 fn add_route(
@@ -1355,7 +1571,7 @@ fn add_route(
     rows: &Rc<RefCell<Vec<(Field, Field, Field)>>>,
     route: Option<Route>,
 ) {
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     let destination = entry(
         &group,
         "Destination (CIDR)",
@@ -1374,6 +1590,9 @@ fn add_route(
         "Metric",
         &route.as_ref().map(|r| r.metric).unwrap_or(100).to_string(),
     );
+    // Digits on the on-screen keyboard, and no room for a stray word: the field
+    // is read as a number and a value that is not one is refused, not guessed.
+    metric.set_property("input-purpose", gtk::InputPurpose::Digits);
     rows.borrow_mut()
         .push((destination.clone(), gateway, metric));
     let remove = gtk::Button::with_label(&crate::widgets::tr("Remove route"));
@@ -1390,13 +1609,14 @@ fn add_route(
     parent.append(&group);
 }
 fn route_summary(interface: &str) -> String {
-    let route = |destination: std::net::IpAddr, prefix: u32, gateway: std::net::IpAddr, metric: &str| {
-        tr("{destination}/{prefix} via {gateway} · metric {metric}")
-            .replace("{destination}", &destination.to_string())
-            .replace("{prefix}", &prefix.to_string())
-            .replace("{gateway}", &gateway.to_string())
-            .replace("{metric}", metric)
-    };
+    let route =
+        |destination: std::net::IpAddr, prefix: u32, gateway: std::net::IpAddr, metric: &str| {
+            tr("{destination}/{prefix} via {gateway} · metric {metric}")
+                .replace("{destination}", &destination.to_string())
+                .replace("{prefix}", &prefix.to_string())
+                .replace("{gateway}", &gateway.to_string())
+                .replace("{metric}", metric)
+        };
     let mut lines = Vec::new();
     for line in fs::read_to_string("/proc/net/route")
         .unwrap_or_default()
@@ -1479,7 +1699,8 @@ fn certificate(app: &Rc<App>, parent: &gtk::Box, label: &str) -> Rc<RefCell<Stri
                         .map(|s| s.to_string_lossy().to_string())
                         .unwrap_or_default();
                     let result = gio::spawn_blocking(move || {
-                        let file = fs::File::open(path).map_err(|_| "Cannot read certificate")?;
+                        let file = fs::File::open(path)
+                            .map_err(|_| flyout::mark("Cannot read certificate"))?;
                         let mut text = String::new();
                         file.take(128 * 1024 + 1)
                             .read_to_string(&mut text)
@@ -1511,30 +1732,21 @@ fn enterprise_network(app: &Rc<App>) {
     let (window, parent) = dialog(app, "Enterprise Wi-Fi");
     parent.append(&description("Server verification is required. Obtain the CA certificate and server domain from your network administrator."));
     let ssid = entry(&parent, "Network name", "");
-    let method = choose(
-        &parent,
-        "Authentication",
-        &[
-            ("PEAP", "PEAP / MSCHAPv2"),
-            ("TTLS", "TTLS / PAP"),
-            ("TLS", "TLS / certificate"),
-        ],
-        "PEAP",
-    );
+    let method = choose(&parent, "Authentication", &EAP_METHODS, "PEAP");
     let identity = entry(&parent, "Identity", "");
     let anonymous = entry(&parent, "Anonymous identity (optional)", "");
     let password = secret(&parent, "Password", "");
     let domain = entry(&parent, "Server domain", "");
-    let ca = certificate(app, &parent, "CA certificate");
-    let cert = certificate(app, &parent, "Client certificate (TLS)");
-    let key = certificate(app, &parent, "Client key (TLS)");
+    let ca = certificate(app, &parent, flyout::mark("CA certificate"));
+    let cert = certificate(app, &parent, flyout::mark("Client certificate (TLS)"));
+    let key = certificate(app, &parent, flyout::mark("Client key (TLS)"));
     let key_password = secret(&parent, "Key password (optional)", "");
     parent.append(&button(app, "Save enterprise profile", move || {
         Action::System {
             operation: SystemAction::Enterprise {
                 profile: Enterprise {
                     ssid: field_text(&ssid).to_string(),
-                    method: ["PEAP", "TTLS", "TLS"][method.selected().min(2) as usize].into(),
+                    method: selected_value(&EAP_METHODS, method.selected()),
                     identity: field_text(&identity).to_string(),
                     anonymous_identity: field_text(&anonymous).to_string(),
                     password: field_text(&password).to_string(),

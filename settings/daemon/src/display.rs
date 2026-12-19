@@ -83,10 +83,10 @@ impl Client {
         let cancellation = canceled.clone();
         self.tx
             .send(Command::Apply(configs, send, canceled))
-            .map_err(|_| "Display management is unavailable")?;
+            .map_err(|_| crate::mark("Display management is unavailable"))?;
         self.wake
             .lock()
-            .map_err(|_| "Display worker stopped")?
+            .map_err(|_| crate::mark("Display worker stopped"))?
             .write_all(&[1])
             .map_err(|e| e.to_string())?;
         // A protocol reply or the single deadline wakes GLib. Cancelling the
@@ -107,9 +107,11 @@ impl Client {
         pin_mut!(reply, deadline);
         match select(reply, deadline).await {
             Either::Left((result, _)) => {
-                result.map_err(|_| "Display operation canceled".to_string())?
+                result.map_err(|_| crate::mark("Display operation canceled").to_string())?
             }
-            Either::Right(_) => Err("The compositor did not respond to the display change".into()),
+            Either::Right(_) => {
+                Err(crate::mark("The compositor did not respond to the display change").into())
+            }
         }
     }
 }
@@ -118,7 +120,8 @@ fn worker(
     rx: mpsc::Receiver<Command>,
     events: async_channel::Sender<Event>,
 ) -> Result<()> {
-    let connection = Connection::connect_to_env().map_err(|_| "No Wayland session is available")?;
+    let connection =
+        Connection::connect_to_env().map_err(|_| crate::mark("No Wayland session is available"))?;
     let mut queue = connection.new_event_queue::<State>();
     let qh = queue.handle();
     let _registry = connection.display().get_registry(&qh, ());
@@ -133,7 +136,7 @@ fn worker(
     queue.roundtrip(&mut state).map_err(|e| e.to_string())?;
     queue.roundtrip(&mut state).map_err(|e| e.to_string())?;
     if state.manager.is_none() {
-        return Err("This compositor does not expose output management".into());
+        return Err(crate::mark("This compositor does not expose output management").into());
     }
     loop {
         queue
@@ -148,8 +151,10 @@ fn worker(
                         continue;
                     }
                     if !state.pending.is_empty() {
-                        let _ =
-                            reply.send_blocking(Err("Another display change is pending".into()));
+                        let _ = reply
+                            .send_blocking(Err(
+                                crate::mark("Another display change is pending").into()
+                            ));
                         continue;
                     }
                     state.configure(
@@ -187,11 +192,17 @@ fn worker(
             if std::io::Error::last_os_error().kind() == std::io::ErrorKind::Interrupted {
                 continue;
             }
-            return Err("Display event polling failed".into());
+            return Err(crate::mark("Display event polling failed").into());
         }
         if fds[1].revents != 0 {
             let mut bytes = [0; 64];
-            while wake.read(&mut bytes).is_ok() {}
+            // Stop draining at end of file: once the client drops its half every
+            // read reports Ok(0), and a hung-up socket makes poll() return at
+            // once, so the thread would otherwise spin here at full CPU.
+            while let Ok(1..) = wake.read(&mut bytes) {}
+            if fds[1].revents & libc::POLLHUP != 0 {
+                fds[1].fd = -1;
+            }
         }
         if fds[0].revents & libc::POLLIN != 0 {
             // Readiness is advisory. A partial Wayland message can leave
@@ -209,7 +220,7 @@ fn worker(
             drop(guard);
         }
         if fds[0].revents & (libc::POLLHUP | libc::POLLERR) != 0 {
-            return Err("Wayland disconnected".into());
+            return Err(crate::mark("Wayland disconnected").into());
         }
     }
 }
@@ -238,20 +249,26 @@ impl State {
         let _ = self.events.send_blocking(Event::Outputs(self.outputs()));
     }
     fn configure(&mut self, pending: Pending, qh: &QueueHandle<Self>) -> Result<()> {
-        let manager = self.manager.as_ref().ok_or("Output manager disappeared")?;
+        let manager = self
+            .manager
+            .as_ref()
+            .ok_or(crate::mark("Output manager disappeared"))?;
         let config = manager.create_configuration(self.serial, qh, ());
         for c in &pending.configs {
             let h = self
                 .heads
                 .values()
                 .find(|h| h.view.name == c.name)
-                .ok_or("Display disappeared")?;
+                .ok_or(crate::mark("Display disappeared"))?;
             if !c.enabled {
                 config.disable_head(&h.proxy);
                 continue;
             }
             let head = config.enable_head(&h.proxy, qh, ());
-            let mode = c.mode.as_ref().ok_or("No display mode selected")?;
+            let mode = c
+                .mode
+                .as_ref()
+                .ok_or(crate::mark("No display mode selected"))?;
             let mode_id = h
                 .modes
                 .keys()
@@ -262,12 +279,12 @@ impl State {
                             && m.refresh == mode.refresh
                     })
                 })
-                .ok_or("Display mode disappeared")?;
+                .ok_or(crate::mark("Display mode disappeared"))?;
             head.set_mode(&h.modes[mode_id]);
             head.set_position(c.x, c.y);
             head.set_scale(c.scale);
             let transform = wl_output::Transform::try_from(c.transform)
-                .map_err(|_| "Invalid display orientation")?;
+                .map_err(|_| crate::mark("Invalid display orientation"))?;
             head.set_transform(transform);
             if head.version() >= 4 && h.view.adaptive_sync_control {
                 head.set_adaptive_sync(if c.adaptive_sync {

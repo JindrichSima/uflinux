@@ -13,6 +13,13 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Pārstartēt"
+
+msgid "Shut down"
+msgstr "Izslēgt"
+
 msgid "Installer request too large"
 msgstr "Instalētāja pieprasījums ir pārāk liels"
 
@@ -87,8 +94,7 @@ msgstr "Izslēgt"
 msgid "Finish setup"
 msgstr "Pabeigt iestatīšanu"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Iestatīšana notiek citā konsolē. Pabeidziet to tur vai atgriezieties "
 "sveiciena ekrānā."
@@ -289,22 +295,14 @@ msgstr "Tulkojums pieejams"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Pārvietot · Enter Izvēlēties · Esc Atcelt"
 
-msgid "Type here to test your keyboard"
-msgstr "Rakstiet šeit, lai pārbaudītu tastatūru"
+msgid "Keyboard layout unavailable"
+msgstr "Tastatūras izkārtojums nav pieejams"
 
 msgid "Sign in with your new account to continue."
 msgstr "Pierakstieties ar savu jauno kontu, lai turpinātu."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux iestatīšana"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Barošana"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Pārstartēt"
 
 msgid "Choose your language to get started."
 msgstr "Izvēlieties savu valodu, lai sāktu."
@@ -317,8 +315,7 @@ msgstr "Pirms paroles ievadīšanas izmēģiniet savu tastatūru."
 
 msgid "Connect now to download apps, or continue offline."
 msgstr ""
-"Pieslēdzieties tagad, lai lejupielādētu lietotnes, vai turpinājiet "
-"bezsaistē."
+"Pieslēdzieties tagad, lai lejupielādētu lietotnes, vai turpinājiet bezsaistē."
 
 msgid "Use at least eight characters for your password."
 msgstr "Savai parolei izmantojiet vismaz astoņus simbolus."
@@ -337,14 +334,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Jūsu UFlinux darbvirsma ir gatava."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Savienots"
-
-msgid "Disconnected"
-msgstr "Atvienots"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Barošana"
 
 msgid "Regional preview"
 msgstr "Reģionāls priekšskatījums"
@@ -375,29 +366,17 @@ msgstr "Meklēt pēc nosaukuma vai koda"
 msgid "Clear search"
 msgstr "Notīrīt meklēšanu"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tastatūras izkārtojums nav pieejams"
-
 msgid "Partially translated · English fallback"
 msgstr "Daļēji pārtulkots · pārējais angļu valodā"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux izmantos angļu valodu tur, kur tulkojumi nav pieejami"
 
-msgid "Resume setup with the original user name"
-msgstr "Turpiniet iestatīšanu ar sākotnējo lietotājvārdu"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Izvēlieties lietotājvārdu, kas vēl netiek izmantots"
-
-msgid "Power Off"
-msgstr "Izslēgt"
-
-msgid "Shut down"
-msgstr "Izslēgt"
-
 msgid "Connections"
 msgstr "Savienojumi"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -408,8 +387,8 @@ msgstr "Tīklošana ir atspējota"
 msgid "No network adapters found"
 msgstr "Nav atrasts neviens tīkla adapteris"
 
-msgid "Refresh"
-msgstr "Atsvaidzināt"
+msgid "Scan"
+msgstr "Skenēt"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Lai ieslēgtu Wi-Fi, izmantojiet aparatūras slēdzi."
@@ -428,9 +407,6 @@ msgstr "Uzņēmuma Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Pieejamie tīkli"
-
-msgid "Scan"
-msgstr "Skenēt"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automātiski konfigurē vadi savienojumus."
@@ -453,20 +429,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN savienojums"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Savienots"
+
 msgid "Connecting…"
 msgstr "Notiek savienojums…"
 
 msgid "Connection failed"
 msgstr "Savienojums neizdevās"
 
+msgid "Disconnected"
+msgstr "Atvienots"
+
 msgid "Remove"
 msgstr "Izņemt"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} tiks izņemts no saraksta. Importētā fails paliek savā vietā, tāpēc "
+"to varat pievienot atkārtoti."
+
+msgid "Remove this VPN connection?"
+msgstr "Izņemt šo VPN savienojumu?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurācijā trūkst [Interface] vērtības"
 
 msgid "Open"
 msgstr "Atvērt"
 
 msgid "Import WireGuard configuration"
 msgstr "Importēt WireGuard konfigurāciju"
+
+msgid "Cannot read the configuration"
+msgstr "Nevar nolasīt konfigurāciju"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurācijai jābūt UTF-8 tekstam"
+
+msgid "The configuration file is too large"
+msgstr "Konfigurācijas fails ir pārāk liels"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; gaidīta WireGuard klienta konfigurācija ar [Interface] un [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Apstiprināt VPN savienojumu"
@@ -476,6 +489,36 @@ msgid ""
 msgstr ""
 "Pirms saglabāšanas pārbaudiet tuneli. ConnMan to saglabā un savieno pēc "
 "pieprasījuma."
+
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "Endpoint host"
+msgstr "Gala resursdators"
+
+msgid "Private key"
+msgstr "Privātā atslēga"
+
+msgid "Server public key"
+msgstr "Servera publiskā atslēga"
+
+msgid "Tunnel address"
+msgstr "Tuneļa adrese"
+
+msgid "Allowed IPs"
+msgstr "Atļautie IP"
+
+msgid "Preshared key (optional)"
+msgstr "Iepriekš kopīgotā atslēga (pēc izvēles)"
+
+msgid "Local port (optional)"
+msgstr "Lokālais ports (pēc izvēles)"
+
+msgid "Endpoint port (optional)"
+msgstr "Beigu punkta ports (pēc izvēles)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Savienojuma uzturēšanas sekundes (pēc izvēles)"
 
 msgid "Save VPN connection"
 msgstr "Saglabāt VPN savienojumu"
@@ -495,6 +538,13 @@ msgstr "Nav atrasts neviens Wi-Fi tīkls"
 msgid "No wired connections"
 msgstr "Nav vadu savienojumu"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Vēl {count} tīklu nav sarakstā"
+msgstr[1] "Vēl {count} tīkls nav sarakstā"
+msgstr[2] "Vēl {count} tīkli nav sarakstā"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikācija"
 
@@ -508,12 +558,31 @@ msgstr "Parole"
 msgid "Join hidden Wi-Fi"
 msgstr "Pievienoties slēptajam Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Tīkla nosaukums (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Atvērtam tīklam atstājiet paroli tukšu. Ir nepieciešams precīzs tīkla "
 "nosaukums."
+
+msgid "Connection"
+msgstr "Savienojums"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Pašreizējais IPv4: {v4}\n"
+"Pašreizējais IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nav pieejams"
 
 msgid "Connect automatically"
 msgstr "Savienoties automātiski"
@@ -524,8 +593,33 @@ msgstr "Adrešu, DNS un starpnieka servera iestatījumi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 adrese"
+
+msgid "Netmask"
+msgstr "Tīkla maska"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 vārteja"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 adrese"
+
+msgid "Prefix length"
+msgstr "Prefiksa garums"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 vārteja"
+
+msgid "DNS servers"
+msgstr "DNS serveri"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Meklēšanas domēni"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -537,6 +631,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Starpniekserveris"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Starpserveri"
+
+msgid "Proxy exceptions"
+msgstr "Starpservera izņēmumi"
+
 msgid "Apply connection settings"
 msgstr "Pielietot savienojuma iestatījumus"
 
@@ -545,6 +648,38 @@ msgstr "Papildu maršruti…"
 
 msgid "Forget this connection"
 msgstr "Aizmirst šo savienojumu"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} tiks aizmirsts kopā ar tam saglabāto paroli. Atkārtoti veidojot "
+"savienojumu, tā būs jāievada no jauna."
+
+msgid "Automatic (DHCP)"
+msgstr "Automātiski (DHCP)"
+
+msgid "Manual"
+msgstr "Manuāli"
+
+msgid "Disabled"
+msgstr "Atspējots"
+
+msgid "Automatic"
+msgstr "Automātiski"
+
+msgid "Automatic (PAC)"
+msgstr "Automātiski (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikāts"
 
 msgid "Additional routes"
 msgstr "Papildu maršruti"
@@ -556,11 +691,35 @@ msgstr ""
 "Maršruti tiek saglabāti šim savienojumam un atjaunoti, kad tas tiek "
 "izveidots. Tikai maršruti, ko izveidojis UFlinux iestatījumi, tiek dzēsti."
 
+msgid "Reading the routes on this connection…"
+msgstr "Notiek šī savienojuma maršrutu lasīšana…"
+
 msgid "Add route"
 msgstr "Pievienot maršrutu"
 
 msgid "Save additional routes"
 msgstr "Saglabāt papildu maršrutus"
+
+msgid "Every route needs a destination address."
+msgstr "Katram maršrutam ir nepieciešama mērķa adrese."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Maršruta metrikai jābūt veselam skaitlim, piemēram, 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Neizdevās nolasīt šim savienojumam jau saglabātos maršrutus."
+
+msgid "Read the saved routes again"
+msgstr "Atkārtoti nolasīt saglabātos maršrutus"
+
+msgid "Destination (CIDR)"
+msgstr "Mērķis (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Vārteja (pēc izvēles)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Izņemt maršrutu"
@@ -586,6 +745,9 @@ msgstr "Izvēlēties failu…"
 msgid "Import certificate or private key"
 msgstr "Importēt sertifikātu vai privāto atslēgu"
 
+msgid "Cannot read certificate"
+msgstr "Nevar nolasīt sertifikātu"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Uzņēmuma Wi-Fi"
 
@@ -596,15 +758,54 @@ msgstr ""
 "Servera verifikācija ir obligāta. CA sertifikātu un servera domēnu iegūstiet "
 "no sava tīkla administratora."
 
+msgid "Network name"
+msgstr "Tīkla nosaukums"
+
 msgid "Authentication"
 msgstr "Autentifikācija"
+
+msgid "Identity"
+msgstr "Identitāte"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonīma identitāte (pēc izvēles)"
+
+msgid "Server domain"
+msgstr "Servera domēns"
+
+msgid "CA certificate"
+msgstr "CA sertifikāts"
+
+msgid "Client certificate (TLS)"
+msgstr "Klienta sertifikāts (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klienta atslēga (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Atslēgas parole (pēc izvēles)"
 
 msgid "Save enterprise profile"
 msgstr "Saglabāt uzņēmuma profilu"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pēc saglabāšanas noskenējiet un savienojieties, izmantojot savienojumu "
 "sarakstu. ConnMan pārvaldīs savienojumu; iwd lasa aizsargāto profilu."
+
+msgid "Resume setup with the original user name"
+msgstr "Turpiniet iestatīšanu ar sākotnējo lietotājvārdu"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Izvēlieties lietotājvārdu, kas vēl netiek izmantots"
+
+#~ msgid "Refresh"
+#~ msgstr "Atsvaidzināt"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Rakstiet šeit, lai pārbaudītu tastatūru"
+
+#~ msgid "Power Off"
+#~ msgstr "Izslēgt"

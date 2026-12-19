@@ -21,9 +21,11 @@ fn restore(config: &Option<Vec<u8>>) -> Result<()> {
     }
 }
 pub fn set_profile(profile: PowerProfile) -> Result<()> {
-    let _lock = LOCK.lock().map_err(|_| "Power management is busy")?;
+    let _lock = LOCK
+        .lock()
+        .map_err(|_| crate::mark("Power management is busy"))?;
     if !power::status().available {
-        return Err("TLP is not installed".into());
+        return Err(crate::mark("TLP is not installed").into());
     }
     let old = power::status();
     let original = fs::read(TLP_CONFIG).ok();
@@ -35,7 +37,7 @@ pub fn set_profile(profile: PowerProfile) -> Result<()> {
     let apply = || -> Result<()> {
         crate::operations::command("/usr/sbin/tlp", &[profile.name()], 30)?;
         if power::status().profile != Some(profile) {
-            return Err("TLP did not report the requested power profile".into());
+            return Err(crate::mark("TLP did not report the requested power profile").into());
         }
         let mut policy = old.policy.clone();
         policy.profile = profile;
@@ -51,9 +53,14 @@ pub fn set_profile(profile: PowerProfile) -> Result<()> {
     Ok(())
 }
 pub fn set_buttons(on_ac: PowerButtonAction, on_battery: PowerButtonAction) -> Result<()> {
-    let _lock = LOCK.lock().map_err(|_| "Power management is busy")?;
+    let _lock = LOCK
+        .lock()
+        .map_err(|_| crate::mark("Power management is busy"))?;
     if !power::status().can_suspend && [on_ac, on_battery].contains(&PowerButtonAction::Suspend) {
-        return Err("Suspend is unavailable on this system; choose Shut down or Do nothing".into());
+        return Err(crate::mark(
+            "Suspend is unavailable on this system; choose Shut down or Do nothing",
+        )
+        .into());
     }
     let mut policy = power::status().policy;
     policy.on_ac = on_ac;
@@ -102,7 +109,7 @@ pub async fn button_event() -> Result<()> {
         PowerButtonAction::Poweroff => "PowerOff",
         PowerButtonAction::Suspend => {
             if !power::status().can_suspend {
-                return Err("Suspend is unavailable on this system".into());
+                return Err(crate::mark("Suspend is unavailable on this system").into());
             }
             "Suspend"
         }
@@ -121,7 +128,7 @@ pub async fn button_event() -> Result<()> {
     .await?;
     let inhibitors = reply
         .get::<(Vec<(String, String, String, String, u32, u32)>,)>()
-        .ok_or("Cannot inspect system power inhibitors")?
+        .ok_or(crate::mark("Cannot inspect system power inhibitors"))?
         .0;
     let kind = if method == "Suspend" {
         "sleep"
@@ -134,7 +141,7 @@ pub async fn button_event() -> Result<()> {
                 .split(':')
                 .any(|v| v == kind || v == "handle-power-key")
     }) {
-        return Err("A running application is blocking this power action".into());
+        return Err(crate::mark("A running application is blocking this power action").into());
     }
     bus::call(
         &connection,

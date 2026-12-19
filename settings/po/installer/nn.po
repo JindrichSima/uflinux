@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Start på nytt"
+
+msgid "Shut down"
+msgstr "Slå av"
+
+msgid "Installer request too large"
+msgstr "Installeringsforespurnad for stor"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Ei annan UFlinux-installasjon køyrer allereie"
+
 msgid "Unsupported drive"
 msgstr "Ikkje støtta stasjon"
 
@@ -30,18 +42,6 @@ msgstr "Kunne ikkje verifisere tilgjengelegheit til stasjonen"
 msgid "Invalid installer request"
 msgstr "Ugyldig installeringsforespurnad"
 
-msgid "The boot partition must be FAT32"
-msgstr "Startpartisjonen må vere FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC krev ein PReP startpartisjon"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Kan ikkje undersøkje partisjonar på BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Stasjonen har ingen kompatibel BIOS startoppsett"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Disken endra sidan gjennomgang; gjennomgå lagringa på nytt"
 
@@ -53,9 +53,6 @@ msgstr "Målpartisjonen endra"
 
 msgid "Unsupported filesystem"
 msgstr "Ikkje støtta filsystem"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Ei annan UFlinux-installasjon køyrer allereie"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Installasjonsbakenden krev UFlinux-levandesesjonen"
@@ -96,9 +93,6 @@ msgstr "Avslutar installasjonen"
 msgid "Installation complete"
 msgstr "Installasjon fullført"
 
-msgid "Installer request too large"
-msgstr "Installeringsforespurnad for stor"
-
 msgid "Invalid backend operation"
 msgstr "Ugyldig bakendoperasjon"
 
@@ -134,16 +128,11 @@ msgstr "Ikkje støtta arkitektur eller fastvaremodus"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Vel ein stasjon med plass til ein 8 GiB-røt og startpartisjonane"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Vel separate kompatible rot- og oppstartspartisjonar på den valde disken"
+msgid "Unsupported storage mode"
+msgstr "Ikkje støtta lagringsmodus"
 
 msgid "Select an available drive"
 msgstr "Vel ein tilgjengeleg disk"
-
-msgid "Select a prepared root partition"
-msgstr "Vel ein forberedd rot-partisjon"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Vel ein gyldig region og tastaturlegge"
@@ -163,14 +152,14 @@ msgstr "Disk"
 msgid "Installation method"
 msgstr "Installasjonsmetode"
 
-msgid "Root filesystem"
-msgstr "Rot-filsystem"
+msgid "Erase disk and install UFlinux"
+msgstr "Slett disk og installer UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "System og heim deler tilgjengeleg plass på separate XFS tynne volum."
 
 msgid "Boot layout"
 msgstr "Oppstartsoppsett"
-
-msgid "Root and boot"
-msgstr "Rot og oppstart"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI systempartisjon (1 GiB)"
@@ -207,6 +196,13 @@ msgid "None"
 msgstr "Ingen"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux vil laste ned NVIDIA-drivaren. Start på nytt etter oppsett for å "
+"bruke han. Standardkjernen er framleis tilgjengeleg i startmenyen."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -219,11 +215,54 @@ msgstr "Fråkopla. Installer NVIDIA-drivaren seinare i Innstillingar."
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA-grafikk oppdaga"
 
+msgid "Invalid user name"
+msgstr "Ugyldig brukarnamn"
+
+msgid "Invalid hostname"
+msgstr "Ugyldig vertsnamn"
+
+msgid "Invalid display name"
+msgstr "Ugyldig visingsnamn"
+
+msgid "Invalid password"
+msgstr "Ugyldig passord"
+
 msgid "Could not inspect disks."
 msgstr "Kunne ikkje undersøkje diskane."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Installasjonen feila. Målet kan vere ufullstendig."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Lagra nettverksinnstillingar og påloggingsinformasjon vil bli kopiert til "
+"denne datamaskina."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Kunne ikkje overføre lagra nettverksinnstillingar. Set opp tilkoplinga di i "
+"Innstillingar."
+
+msgid "OEM installation"
+msgstr "OEM-installasjon"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Installer UFlinux no. Eigar vil setje opp kontoen, språket og appane ved "
+"fyrste oppstart."
+
+msgid "Shut Down"
+msgstr "Slå av"
+
+msgid "Network unavailable"
+msgstr "Nettverk utilgjengeleg"
+
+msgid "Connection failed. Try again."
+msgstr "Tilkopling feila. Prøv igjen."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -317,6 +356,9 @@ msgstr "Installerer programpakkar"
 msgid "Configuring the system"
 msgstr "Konfigurerer systemet"
 
+msgid "Display language"
+msgstr "Skjermspråk"
+
 msgid "Open Live Shell"
 msgstr "Opna live-skjell"
 
@@ -328,12 +370,6 @@ msgstr "Følg skjermets språk"
 
 msgid "Find a city or time zone"
 msgstr "Finn ein by eller tidssone"
-
-msgid "Root partition"
-msgstr "Rotpartisjon"
-
-msgid "Boot partition"
-msgstr "Oppstartspartisjon"
 
 msgid "Looking for disks…"
 msgstr "Søk etter diskar…"
@@ -393,17 +429,11 @@ msgstr "› Gå gjennom endringar på diskar · ←→ Rull"
 msgid "  Review disk changes"
 msgstr "  Gå gjennom endringar på diskar"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Oppstartsfil og oppstartlastar-sektorar kan bli erstatta."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Alle data på den valde disken vil bli sletta."
 
 msgid "No matching time zones"
 msgstr "Ingen samsvarande tidssonar"
-
-msgid "Display language"
-msgstr "Skjermspråk"
 
 msgid "Use the live system from the command line."
 msgstr "Bruk live-systemet frå kommandolinja."
@@ -451,11 +481,17 @@ msgstr "Oversetjing tilgjengeleg"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Flytt · Enter Vel · Esc Avbryt"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Slett disk og installer UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Tastaturlagring utilgjengeleg"
 
-msgid "Use prepared partitions"
-msgstr "Bruk forberedte partisjonar"
+msgid "Connect to a network"
+msgstr "Kople til eit nettverk"
+
+msgid "Network"
+msgstr "Nettverk"
+
+msgid "Continue offline"
+msgstr "Fortsetj utan nettverk"
 
 msgid "Try UFlinux"
 msgstr "Prøv UFlinux"
@@ -468,6 +504,12 @@ msgstr "Installasjonsdetaljar"
 
 msgid "Steps"
 msgstr "Steg"
+
+msgid "Return to installer"
+msgstr "Tilbake til installasjonsprogrammet"
+
+msgid "Power"
+msgstr "Straum"
 
 msgid "Regional preview"
 msgstr "Regionforhåndsvising"
@@ -502,94 +544,20 @@ msgstr "Søk etter namn eller kode"
 msgid "Clear search"
 msgstr "Tøm søket"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tastaturlagring utilgjengeleg"
-
 msgid "Partially translated · English fallback"
 msgstr "Delvis oversett · engelsk fallback"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux vil bruke engelsk der oversetjingar er utilgjengelege"
 
-msgid "Install UFlinux on this computer"
-msgstr "Installer UFlinux på denne datamaskinen"
-
-msgid "Invalid user name"
-msgstr "Ugyldig brukarnamn"
-
-msgid "Invalid hostname"
-msgstr "Ugyldig vertsnamn"
-
-msgid "Invalid display name"
-msgstr "Ugyldig visingsnamn"
-
-msgid "Invalid password"
-msgstr "Ugyldig passord"
-
-msgid "OEM installation"
-msgstr "OEM-installasjon"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Installer UFlinux no. Eigar vil setje opp kontoen, språket og appane ved "
-"fyrste oppstart."
-
-msgid "Shut Down"
-msgstr "Slå av"
-
-msgid "Network unavailable"
-msgstr "Nettverk utilgjengeleg"
-
-msgid "Connection failed. Try again."
-msgstr "Tilkopling feila. Prøv igjen."
-
-msgid "Connect to a network"
-msgstr "Kople til eit nettverk"
-
-msgid "Network"
-msgstr "Nettverk"
-
-msgid "Continue offline"
-msgstr "Fortsetj utan nettverk"
-
-msgid "Type here to test your keyboard"
-msgstr "Skriv her for å teste tastaturet"
-
-msgid "Return to installer"
-msgstr "Tilbake til installasjonsprogrammet"
-
-msgid "Power"
-msgstr "Straum"
-
-msgid "Restart"
-msgstr "Start på nytt"
-
-msgid "Connect"
-msgstr "Kople til"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Tilkopla"
-
-msgid "Disconnected"
-msgstr "Fråkopla"
+msgid "Connections"
+msgstr "Tilkoplingar"
 
 msgid "Wi-Fi"
 msgstr "Wi‑Fi"
 
-msgid "Scan for networks"
-msgstr "Søk etter nettverk"
-
-msgid "Power Off"
-msgstr "Slå av"
-
-msgid "Shut down"
-msgstr "Slå av"
-
-msgid "Connections"
-msgstr "Tilkoplingar"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -600,8 +568,8 @@ msgstr "Nettverk deaktivert"
 msgid "No network adapters found"
 msgstr "Fann ingen nettverksadapterar"
 
-msgid "Refresh"
-msgstr "Oppdater"
+msgid "Scan"
+msgstr "Søk"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Bruk maskinvarebrytaren for å aktivere Wi-Fi."
@@ -621,11 +589,11 @@ msgstr "Enterprise-Wi-Fi…"
 msgid "Available networks"
 msgstr "Tilgjengelege nettverk"
 
-msgid "Scan"
-msgstr "Søk"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan set opp trådlauste tilkoplingar automatisk."
+
+msgid "Connect"
+msgstr "Kople til"
 
 msgid "Disconnect"
 msgstr "Kople frå"
@@ -645,20 +613,55 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-tilkopling"
 
+msgid "Connected"
+msgstr "Tilkopla"
+
 msgid "Connecting…"
 msgstr "Koplar…"
 
 msgid "Connection failed"
 msgstr "Tilkopling feila"
 
+msgid "Disconnected"
+msgstr "Fråkopla"
+
 msgid "Remove"
 msgstr "Fjern"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} blir fjerna frå lista. Fila du importerte blir verande der ho er, "
+"så du kan leggje henne til på nytt."
+
+msgid "Remove this VPN connection?"
+msgstr "Fjerne denne VPN-tilkoplinga?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Oppsettet manglar ein [Interface]-verdi"
 
 msgid "Open"
 msgstr "Opne"
 
 msgid "Import WireGuard configuration"
 msgstr "Importer WireGuard-oppsett"
+
+msgid "Cannot read the configuration"
+msgstr "Kan ikkje lesa oppsettet"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Oppsettet må vera UTF-8-tekst"
+
+msgid "The configuration file is too large"
+msgstr "Oppsettsfila er for stor"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; venta eit WireGuard-klientoppsett med [Interface] og [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Stadfest VPN-tilkopling"
@@ -668,6 +671,36 @@ msgid ""
 msgstr ""
 "Gå gjennom tunnelen før du lagrar. ConnMan lagrar det og koplar på "
 "etterspurnad."
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Endpoint host"
+msgstr "Slutepunktets vert"
+
+msgid "Private key"
+msgstr "Privat nøkkel"
+
+msgid "Server public key"
+msgstr "Offentleg nøkkel for tenaren"
+
+msgid "Tunnel address"
+msgstr "Tunneladresse"
+
+msgid "Allowed IPs"
+msgstr "Tillete IP"
+
+msgid "Preshared key (optional)"
+msgstr "Allereie delt nøkkel (valfritt)"
+
+msgid "Local port (optional)"
+msgstr "Lokal port (valfritt)"
+
+msgid "Endpoint port (optional)"
+msgstr "Endepunktsport (valfritt)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekund for å halde tilkoplinga open (valfritt)"
 
 msgid "Save VPN connection"
 msgstr "Lagre VPN-tilkopling"
@@ -687,6 +720,12 @@ msgstr "Fann ingen Wi-Fi-nettverk"
 msgid "No wired connections"
 msgstr "Inga kabelkopling"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} nettverk til er ikkje lista"
+msgstr[1] "{count} nettverk til er ikkje lista"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentisering"
 
@@ -700,12 +739,31 @@ msgstr "Løysnord"
 msgid "Join hidden Wi-Fi"
 msgstr "Gå med i skjult Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Nettverksnamn (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "La passordet vere tomt for eit opne nettverk. Det nøyaktige nettverksnamnet "
 "er kravd."
+
+msgid "Connection"
+msgstr "Tilkopling"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Noverande IPv4: {v4}\n"
+"Noverande IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Utilgjengeleg"
 
 msgid "Connect automatically"
 msgstr "Kople til automatisk"
@@ -716,8 +774,33 @@ msgstr "Adressar, DNS og proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adresse"
+
+msgid "Netmask"
+msgstr "Nettmaske"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-portnar"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adresse"
+
+msgid "Prefix length"
+msgstr "Prefikslengd"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-portnar"
+
+msgid "DNS servers"
+msgstr "DNS-tenarar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Søkedomene"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -729,6 +812,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Mellomtenar"
 
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Proxytenarar"
+
+msgid "Proxy exceptions"
+msgstr "Proxy-unntak"
+
 msgid "Apply connection settings"
 msgstr "Bruk tilkoplingsinnstillingar"
 
@@ -737,6 +829,38 @@ msgstr "Ytterlegge rutar…"
 
 msgid "Forget this connection"
 msgstr "Gleim denne tilkoplinga"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} blir gløymd, saman med passordet som er lagra for henne. Du må "
+"skrive det inn att for å kople til på nytt."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatisk (DHCP)"
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Disabled"
+msgstr "Deaktivert"
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Automatic (PAC)"
+msgstr "Automatisk (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikat"
 
 msgid "Additional routes"
 msgstr "Ytterlegge rutar"
@@ -748,11 +872,35 @@ msgstr ""
 "Rutar er lagra for denne tilkoplinga og gjenopprettast når ho koplar til. "
 "Berre rutar oppretta av UFlinux Innstillingar blir fjerna."
 
+msgid "Reading the routes on this connection…"
+msgstr "Les ruter på denne tilkoplinga…"
+
 msgid "Add route"
 msgstr "Legg til rute"
 
 msgid "Save additional routes"
 msgstr "Lagre ytterlegge rutar"
+
+msgid "Every route needs a destination address."
+msgstr "Alle ruter treng ei måladresse."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Rutematrikken er eit heiltal, til dømes 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rutene som alt er lagra for denne tilkoplinga, kunne ikkje lesast."
+
+msgid "Read the saved routes again"
+msgstr "Les dei lagra rutene på nytt"
+
+msgid "Destination (CIDR)"
+msgstr "Mål (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Portnar (valfritt)"
+
+msgid "Metric"
+msgstr "Metrikk"
 
 msgid "Remove route"
 msgstr "Fjern rute"
@@ -778,6 +926,9 @@ msgstr "Vel fil…"
 msgid "Import certificate or private key"
 msgstr "Importer sertifikat eller privat nøkkel"
 
+msgid "Cannot read certificate"
+msgstr "Kan ikkje lese sertifikat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Enterprise-Wi-Fi"
 
@@ -788,40 +939,556 @@ msgstr ""
 "Tjenerverifisering er kravd. Få CA-sertifikatet og tjenerdomenet frå "
 "nettverksadministratoren din."
 
+msgid "Network name"
+msgstr "Nettverksnamn"
+
 msgid "Authentication"
 msgstr "Autentisering"
+
+msgid "Identity"
+msgstr "Identitet"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonym identitet (valfritt)"
+
+msgid "Server domain"
+msgstr "Tenardomene"
+
+msgid "CA certificate"
+msgstr "CA-sertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Klientsertifikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klientnøkkel (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Passord for nykel (valfritt)"
 
 msgid "Save enterprise profile"
 msgstr "Lagre enterprise-profil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Etter lagring, skan og kople til ved hjelp av tilkoplingslista. ConnMan vil "
 "handtere tilkoplinga; iwd les den beskytta profilen."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Lagra nettverksinnstillingar og påloggingsinformasjon vil bli kopiert til "
-"denne datamaskina."
+msgid "Cannot encode system operation"
+msgstr "Kan ikkje lese oppsettet"
+
+msgid "Invalid system response"
+msgstr "Ugyldig tidssone"
+
+msgid "Settings service is already running"
+msgstr "Innstillingstenaren køyrer allereie"
+
+msgid "The connection is no longer available"
+msgstr "Tilkoplinga er ikkje lenger tilgjengeleg"
+
+msgid "Invalid ConnMan properties"
+msgstr "Ugyldig tilkopling"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Ugyldig liste over VPN-tilkoplingar"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Ugyldig liste over VPN-tilkoplingar"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Slå på Wi-Fi før søk"
+
+msgid "Connection disappeared"
+msgstr "Tilkopling feila"
+
+msgid "Not a networking operation"
+msgstr "Ikkje ei nettverksoperasjon"
+
+msgid "Invalid authentication response"
+msgstr "Ugyldig svar på autentening"
+
+msgid "Authentication request expired"
+msgstr "Autentisering krevst"
+
+msgid "Invalid desktop preferences"
+msgstr "Ugyldige skrivebordsinnstillingar"
+
+msgid "Missing parent directory"
+msgstr "Manglande overmappe"
+
+msgid "Unsupported wallpaper image"
+msgstr "Ustøtt bilete for bakgrunnsbilete"
+
+msgid "No connected display has a usable mode"
+msgstr "Ingen tilkopla skjerm har ein brukbar modus"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Mellomrom i vindauge må vere mellom 0 og 128 pikslar"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Vel straumsparar, balansert eller yting"
+
+msgid "Choose mitigations off or auto"
+msgstr "Vel off eller auto for mitigations"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Vel vis eller gøym oppstartsmenyen"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Vel menu eller hidden for boot_menu"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf utilgjengeleg"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Skjult nettverk ikkje funne. Kontroller namnet, signalet og radiotilstanden, og søk på nytt."
+
+msgid "VPN is unavailable"
+msgstr "Lyd er utilgjengeleg"
+
+msgid "Incomplete split"
+msgstr "Ufullstendig deling"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Kvar flise må ha minst 10 % av breidda og høgda"
+
+msgid "Invalid split ratio"
+msgstr "Ugyldig delingsforhold"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Ei utforming kan ha maks 12 fliser"
+
+msgid "Unexpected extra tiles"
+msgstr "Uventa ekstra fliser"
+
+msgid "Invalid activation sensitivity"
+msgstr "Ugyldig aktiveringssensitivitet"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Maks 24 utformingar blir støtta"
+
+msgid "Keep at least one layout visible"
+msgstr "Hald minst éi utforming synleg"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Bruk eit namn på utforminga på 1–48 teikn"
+
+msgid "Choose a different layout name"
+msgstr "Vel eit anna namn på utforminga"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Dupliser ei førehandsinnstilling for å redigere ho"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Del utforminga i minst to fliser"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Vel ein prosentverdi mellom 0 og 100"
+
+msgid "Invalid connection"
+msgstr "Ugyldig tilkopling"
+
+msgid "Invalid Bluetooth device"
+msgstr "Ugyldig Bluetooth-eining"
+
+msgid "Invalid VPN connection"
+msgstr "Ugyldig VPN-tilkopling"
+
+msgid "Unsupported address property"
+msgstr "Ustødd adresseigenskap"
+
+msgid "Unsupported address method"
+msgstr "Ustødd adressemetode"
+
+msgid "Address family does not match"
+msgstr "Adressefamilien stemmer ikkje"
+
+msgid "A manual address is required"
+msgstr "Ei manuelt oppgjeven adresse må fyllast ut"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Vel eit IPv6-prefiks mellom 0 og 128"
+
+msgid "A netmask is required"
+msgstr "Du må oppgje ei adresse"
+
+msgid "Invalid netmask"
+msgstr "Ugyldig overføring"
+
+msgid "Netmask must be contiguous"
+msgstr "Netmaska må vere samanhengjande"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS-tenarar må vere IP-adresser"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Ugyldig søkedomene; bruk ASCII/punycode-namn"
+
+msgid "Invalid proxy method"
+msgstr "Ugyldig proxy-metode"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Proxy-oppsettet må bruke ei HTTP- eller HTTPS-nettadresse"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Ugyldig proxy-tenar; innebygd legitimasjon blir ikkje støtta"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Bruk eit mål i CIDR-notasjon"
+
+msgid "Invalid route destination"
+msgstr "Ugyldig ruteprefiks"
+
+msgid "Invalid route prefix"
+msgstr "Ugyldig ruteprefiks"
+
+msgid "Invalid route gateway"
+msgstr "Ugyldig ruteprefiks"
+
+msgid "Route and gateway address families differ"
+msgstr "Adressefamiliene til ruta og gatewayen er ulike"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Skjermlista er endra; last på nytt og freist igjen"
+
+msgid "At least one display must remain enabled"
+msgstr "Minst éin skjerm må vere aktiv"
+
+msgid "Duplicate display"
+msgstr "Duplisert skjerm"
+
+msgid "Unknown display"
+msgstr "Ukjend lydport"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Ugyldig skala, orientering eller posisjon for skjermen"
+
+msgid "Choose an advertised display mode"
+msgstr "Vel ein skjermmodus som blir kunngjord"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR-kontroll er ikkje tilgjengeleg i denne komposittoren"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID må innehalde 1–32 byte"
+
+msgid "Unsupported enterprise method"
+msgstr "Ustødd bedriftsmetode"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Eit CA-sertifikat og domenet til autenteningstenaren må fyllast ut"
+
+msgid "Invalid enterprise credential field"
+msgstr "Ugyldig felt for bedriftslegitimasjon"
+
+msgid "An identity is required"
+msgstr "Ein identitet må fyllast ut"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS krev eit klientsertifikat og ein privat nøkkel"
+
+msgid "A password is required"
+msgstr "Eit passord må fyllast ut"
+
+msgid "Certificate/key is too large"
+msgstr "Sertifikat/nøkkel er for stor"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN-tilkoplinga er ikkje lenger tilgjengeleg"
+
+msgid "Invalid VPN connection list"
+msgstr "Ugyldig liste over VPN-tilkoplingar"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Gje VPN-tilkoplinga eit namn på inntil 64 teikn"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN-endepunktet er ikkje eit gyldig vertsnamn eller ei adresse"
+
+msgid "Not a VPN action"
+msgstr "Ikkje ei VPN-handling"
+
+msgid "Boot configuration is busy"
+msgstr "Oppstartsoppsettet er oppteke"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Fann ingen oppstartsoppføringar på oppstartspartisjonen"
+
+msgid "This boot loader has no menu to show"
+msgstr "Denne oppstartslastaren har inga meny å vise"
+
+msgid "Monitor worker is unavailable"
+msgstr "Monitorarbeidaren feila"
+
+msgid "Missing monitor worker output"
+msgstr "Monitorarbeidaren feila"
+
+msgid "Monitor worker output failed"
+msgstr "Monitorarbeidaren feila"
+
+msgid "Monitor worker failed"
+msgstr "Monitorarbeidaren feila"
+
+msgid "Invalid monitor worker response"
+msgstr "Ugyldig svar på autentening"
+
+msgid "Monitor hardware access requires root"
+msgstr "Tilgang til skjermmaskinvare krev root"
+
+msgid "Invalid monitor request"
+msgstr "Ugyldig modus"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Skjermen returnerte eit ugyldig område for lysstyrke"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Skjermen har ikkje skrivbar kontroll for denne funksjonen"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Verdien er utanfor det støtta kontrollområdet for skjermen"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitoren ble fråkopla, eller identiteten endra seg"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Skjermen brukte ikkje den førespurde lysstyrken"
+
+msgid "This profile does not match the selected display"
+msgstr "Profilen samsvarar ikkje med den valde skjermen"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profilen inneheld ei duplisert skjermfunksjon"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profilen inneheld ein funksjon som ikkje kan gjenopprettast"
+
+msgid "A driver operation is already running"
+msgstr "Innstillingstenaren køyrer allereie"
+
+msgid "PC setup is not pending"
+msgstr "PC-oppsettet ventar ikkje"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Gjere NVIDIA initramfs klart krev root på x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA-kernelen manglar"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Ugyldig teneste eller sti for elementet"
+
+msgid "Invalid initramfs path"
+msgstr "Ugyldig teneste eller sti for elementet"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs manglar"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Overføring av NVIDIA-oppstartsoppføringar krev root"
+
+msgid "No GRUB configuration was found"
+msgstr "Oppstartsoppsettet er oppteke"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Installer NVIDIA-drivaren før du endrar GPU-opplåsing"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Oppstartsoppføringane liknar ikkje eit UFlinux-oppsett"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Generatoren av oppstartsmenyen laga ingen oppføringar"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard-oppstartsoppføringa vart ikkje funnen"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
-"Kunne ikkje overføre lagra nettverksinnstillingar. Set opp tilkoplinga di i "
-"Innstillingar."
+"NVIDIA-oppstartsoppføringane inneheld eit ugyldig mål for GPU-opplåsing"
 
-msgid "Unsupported storage mode"
-msgstr "Ikkje støtta lagringsmodus"
+msgid "No authorization rule is defined for this operation"
+msgstr "Ingen autorisasjonsregel er definert for denne handlinga"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "System og heim deler tilgjengeleg plass på separate XFS tynne volum."
+msgid "Administrator authorization was denied or canceled"
+msgstr "Autorisasjon som administrator vart avslått eller avbroten"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Systemtenaren må aktiverast via D-Bus som root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Slå av automatisk tid før klokka blir sett"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Datoen må vere mellom 1970 og 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kernelen avviste klokkeendringa"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux vil laste ned NVIDIA-drivaren. Start på nytt etter oppsett for å "
-"bruke han. Standardkjernen er framleis tilgjengeleg i startmenyen."
+"Bruk eit SSID på 1–32 byte og eit passord på 8–63 teikn, eller ikkje passord "
+"på eit ope nettverk"
+
+msgid "Unknown operation"
+msgstr "Ukjend operasjon"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Vel ei IANA-tidssone som er installert"
+
+msgid "Timezone data is unavailable"
+msgstr "Lyd er utilgjengeleg"
+
+msgid "Unknown timezone"
+msgstr "Ukjend operasjon"
+
+msgid "Invalid timezone data"
+msgstr "Ugyldige data for tidssone"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Den beskytta tilstandsmapa må ikkje vere ei symbolsk lenkje"
+
+msgid "Invalid certificate path"
+msgstr "Ugyldig teneste eller sti for elementet"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Ugyldig identifikator for beskytta sertifikat"
+
+msgid "Power management is busy"
+msgstr "Straumhandtering er oppteke"
+
+msgid "TLP is not installed"
+msgstr "TLP er ikkje installert"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP rapporterte ikkje den førespurde straumprofilen"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Kvilemodus er ikkje tilgjengeleg på dette systemet; vel Slå av eller Ikkje "
+"gjer noko"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Kvilemodus er ikkje tilgjengeleg på dette systemet"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Kunne ikkje undersøkje straumhemmingane på systemet"
+
+msgid "A running application is blocking this power action"
+msgstr "Eit program som køyrer, blokkerer denne straumhandlinga"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "CUPS-testsida manglar i dette biletet"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Bruk eit skrivarnamn på 1 til 127 teikn"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Eit skrivarnamn må byrje med ein bokstav eller eit tal"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Bruk berre bokstavar, tal, punktum, understrek eller bindestrek i eit "
+"skrivarnamn"
+
+msgid "The device address is not usable"
+msgstr "Einingsadressa kan ikkje brukast"
+
+msgid "Choose a supported device address from the list"
+msgstr "Vel ei støtta einingsadresse frå lista"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS avslo skrivaren. Kontroller adressa og freist på nytt."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Kan ikkje gjere skannaroppsettet klart"
+
+msgid "Invalid ConnMan service list"
+msgstr "Ugyldig liste over VPN-tilkoplingar"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Maks 32 ekstra ruter per tilkopling blir støtta"
+
+msgid "Route worker unavailable"
+msgstr "Nettverk utilgjengeleg"
+
+msgid "Route worker failed"
+msgstr "Monitorarbeidaren feila"
+
+msgid "Simulated authorization loss"
+msgstr "Simulert autorisasjonstap"
+
+msgid "Invalid network interface"
+msgstr "Ugyldig overføring"
+
+msgid "Network interface disappeared"
+msgstr "Nettverksgrensesnittet forsvann"
+
+msgid "Invalid route"
+msgstr "Ugyldig modus"
+
+msgid "Invalid prefix"
+msgstr "Ugyldig ruteprefiks"
+
+msgid "Invalid gateway"
+msgstr "IPv4-portnar"
+
+msgid "No route acknowledgement received"
+msgstr "Fekk ingen kvittering for ruta"
+
+msgid "An equivalent route already exists"
+msgstr "Ei tilsvarande rute finst frå før"
+
+msgid "Install UFlinux on this computer"
+msgstr "Installer UFlinux på denne datamaskinen"
+
+#~ msgid "Refresh"
+#~ msgstr "Oppdater"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Startpartisjonen må vere FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC krev ein PReP startpartisjon"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Stasjonen har ingen kompatibel BIOS startoppsett"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Vel separate kompatible rot- og oppstartspartisjonar på den valde disken"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Vel ein forberedd rot-partisjon"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Rot-filsystem"
+
+#~ msgid "Root and boot"
+#~ msgstr "Rot og oppstart"
+
+#~ msgid "Root partition"
+#~ msgstr "Rotpartisjon"
+
+#~ msgid "Boot partition"
+#~ msgstr "Oppstartspartisjon"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Oppstartsfil og oppstartlastar-sektorar kan bli erstatta."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Bruk forberedte partisjonar"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Skriv her for å teste tastaturet"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Søk etter nettverk"
+
+#~ msgid "Power Off"
+#~ msgstr "Slå av"

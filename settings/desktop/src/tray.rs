@@ -1,4 +1,9 @@
 //! Session StatusNotifier watcher and asynchronous item discovery.
+/// Flags a label this file hands straight to a GTK setter, so the message
+/// extractor still picks it up; the label is translated at `tr` time.
+const fn mark(text: &str) -> &str {
+    text
+}
 use gio::prelude::*;
 use glib::variant::ToVariant;
 use gtk::{gdk, prelude::*};
@@ -262,7 +267,7 @@ impl Tray {
     }
     fn insert_item(self: &Rc<Self>, sender: &str, service: &str, path: &str) -> Result<(), String> {
         if !gio::dbus_is_name(service) || !glib::Variant::is_object_path(path) {
-            return Err("Invalid item service or path".into());
+            return Err(mark("Invalid item service or path").into());
         }
         let key = format!("{service}{path}");
         if self.items.borrow().contains_key(&key) {
@@ -271,7 +276,7 @@ impl Tray {
         }
         // Bound pixmap storage to 16 MiB even if every item supplies the maximum.
         if self.items.borrow().len() >= 256 {
-            return Err("Too many tray items".into());
+            return Err(mark("Too many tray items").into());
         }
         self.items.borrow_mut().insert(
             key.clone(),

@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Қайта ишга тушириш"
+
+msgid "Shut down"
+msgstr "О‘чириш"
+
 msgid "Installer request too large"
 msgstr "Ўрнатувчи сўрови хўра катта"
 
@@ -281,20 +287,14 @@ msgstr "Таржима мавжуд"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Суриш · Enter Танлаш · Esc Бекор қилиш"
 
-msgid "Type here to test your keyboard"
-msgstr "Клавиатурани синаш учун шу ерга ёзинг"
+msgid "Keyboard layout unavailable"
+msgstr "Клавиатура расадмиди мавжуд эмас"
 
 msgid "Sign in with your new account to continue."
 msgstr "Давом этиш учун янги ҳисобингиз билан киринг."
 
 msgid "UFlinux Setup"
 msgstr "UFlinuxʼни созлаш"
-
-msgid "Power"
-msgstr "Қувват"
-
-msgid "Restart"
-msgstr "Қайта ишга тушириш"
 
 msgid "Choose your language to get started."
 msgstr "Бошлаш учун тилни танланг."
@@ -324,14 +324,8 @@ msgstr "Ҳаммаси тайёр"
 msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux иш столи фойдаланишга тайёр."
 
-msgid "Connected"
-msgstr "Уланган"
-
-msgid "Disconnected"
-msgstr "Уланиш узилган"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Қувват"
 
 msgid "Regional preview"
 msgstr "Ҳудудий форматларни олдиндан кўриш"
@@ -360,29 +354,17 @@ msgstr "Ном ёки код бўйича қидириш"
 msgid "Clear search"
 msgstr "Қидиришни тозалаш"
 
-msgid "Keyboard layout unavailable"
-msgstr "Клавиатура расадмиди мавжуд эмас"
-
 msgid "Partially translated · English fallback"
 msgstr "Қисман таржима қилинган · қолган матн инглиз тилида"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux таржима мавжуд бўлмаган жойларда инглис тилидан фойдаланади"
 
-msgid "Resume setup with the original user name"
-msgstr "Созлашни дастлабки фойдаланувчи номи билан давом эттиринг"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Ҳали банд бўлмаган фойдаланувчи номини танланг"
-
-msgid "Power Off"
-msgstr "Ўчириш"
-
-msgid "Shut down"
-msgstr "О‘чириш"
-
 msgid "Connections"
 msgstr "Уланишлар"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -393,8 +375,8 @@ msgstr "Тармоқлаштириш ўчирилган"
 msgid "No network adapters found"
 msgstr "Тармоқ адаптерлари топилмади"
 
-msgid "Refresh"
-msgstr "Янгилаш"
+msgid "Scan"
+msgstr "Сканерлаш"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi ни қўшиш учун аппарат калитини ишлатинг."
@@ -413,9 +395,6 @@ msgstr "Корпоратив Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Мавжуд тармоқлар"
-
-msgid "Scan"
-msgstr "Сканерлаш"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan симли улошувларни автоматик равишда созлайди."
@@ -438,14 +417,32 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN улошуви"
 
+msgid "Connected"
+msgstr "Уланган"
+
 msgid "Connecting…"
 msgstr "Уланиш…"
 
 msgid "Connection failed"
 msgstr "Алоқа қилиб бўлмади"
 
+msgid "Disconnected"
+msgstr "Уланиш узилган"
+
 msgid "Remove"
 msgstr "Олиб ташлаш"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr "{profile} рўйхатдан олиб ташланади. Импорт қилган файлингиз жойида қолади, шунинг учун уни қайта қўшишингиз мумкин."
+
+msgid "Remove this VPN connection?"
+msgstr "Ушбу VPN уланиши олиб ташлансинми?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Конфигуратсияда [Interface] қиймати йўқ"
 
 msgid "Open"
 msgstr "Очиш"
@@ -453,14 +450,59 @@ msgstr "Очиш"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard созламасини импорт қилиш"
 
+msgid "Cannot read the configuration"
+msgstr "Конфигуратсияни ўқиб бўлмади"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфигуратсия UTF-8 матн бўлиши керак"
+
+msgid "The configuration file is too large"
+msgstr "Конфигуратсия файли жуда катта"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; [Interface] ва [Peer] бўлимлари бор WireGuard мижоз конфигуратсияси кутилган эди"
+
 msgid "Confirm VPN connection"
 msgstr "VPN улошувини тасдиқлаш"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Сақлашдан олдин туннелни кўриб чиқинг. ConnMan уни сақлайди ва талаб бўлганда"
-" уланади."
+"Сақлашдан олдин туннелни кўриб чиқинг. ConnMan уни сақлайди ва талаб "
+"бўлганда уланади."
+
+msgid "Name"
+msgstr "Ном"
+
+msgid "Endpoint host"
+msgstr "Охирги хост"
+
+msgid "Private key"
+msgstr "Шахсий калит"
+
+msgid "Server public key"
+msgstr "Сервернинг очиқ калити"
+
+msgid "Tunnel address"
+msgstr "Тунел манзили"
+
+msgid "Allowed IPs"
+msgstr "Рухсат этилган IP"
+
+msgid "Preshared key (optional)"
+msgstr "Олдиндан улашилган калит (ихтиёрий)"
+
+msgid "Local port (optional)"
+msgstr "Маҳаллий порт (ихтиёрий)"
+
+msgid "Endpoint port (optional)"
+msgstr "Охирги нуқта порти (ихтиёрий)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Уланишни сақлаш сониялари (ихтиёрий)"
 
 msgid "Save VPN connection"
 msgstr "VPN улошувини сақлаш"
@@ -480,6 +522,12 @@ msgstr "Wi-Fi тarmoqlари топилмади"
 msgid "No wired connections"
 msgstr "Симли уланишлар йўқ"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Яна {count} та тармоқ рўйхатда кўрсатилмаган"
+msgstr[1] "Яна {count} та тармоқ рўйхатда кўрсатилмаган"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификацияси"
 
@@ -493,11 +541,27 @@ msgstr "Парол ибораси"
 msgid "Join hidden Wi-Fi"
 msgstr "Яширин Wi-Fi га қўшилиш"
 
+msgid "Network name (SSID)"
+msgstr "Тармоқ номи (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Очиқ тармоқ учун паролни бўш қолдиринг. Тармоқнинг аниқ номи талаб қилинади."
+
+msgid "Connection"
+msgstr "Уланиш"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr "Жорий IPv4: {v4}\nЖорий IPv6: {v6}\nDNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Мавжуд эмас"
 
 msgid "Connect automatically"
 msgstr "Автоматик равишда уланиш"
@@ -508,8 +572,33 @@ msgstr "Манзиллар, DNS ва прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 манзили"
+
+msgid "Netmask"
+msgstr "Тармоқ ниқоби"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 шлюзи"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 манзили"
+
+msgid "Prefix length"
+msgstr "Префикс узунлиги"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 шлюзи"
+
+msgid "DNS servers"
+msgstr "DNS серверлари"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Қидирув доменлари"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -521,6 +610,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Прокси"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Прокси серверлар"
+
+msgid "Proxy exceptions"
+msgstr "Прокси истиснолари"
+
 msgid "Apply connection settings"
 msgstr "Уланиш созламаларини қўллаш"
 
@@ -529,6 +627,36 @@ msgstr "Қўшимча йўллар…"
 
 msgid "Forget this connection"
 msgstr "Ушбу уланишни унутмоқ"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr "{network} унга сақланган парол билан бирга унутиб қўйилади. Қайта уланиш учун уни яна киритишингиз керак бўлади."
+
+msgid "Automatic (DHCP)"
+msgstr "Авоматик (DHCP)"
+
+msgid "Manual"
+msgstr "Қўлда"
+
+msgid "Disabled"
+msgstr "Ўчирилган"
+
+msgid "Automatic"
+msgstr "Авоматик"
+
+msgid "Automatic (PAC)"
+msgstr "Авоматик (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертификат"
 
 msgid "Additional routes"
 msgstr "Қўшимча йўллар"
@@ -540,11 +668,35 @@ msgstr ""
 "Маршрутлар шунга сақланади ва уланишда тикланади. Фақат UFlinux Sozlamalari "
 "томонидан yaratilgan маршрутлар ўчирилади."
 
+msgid "Reading the routes on this connection…"
+msgstr "Ушбу уланиш йўналишларини ўқиш…"
+
 msgid "Add route"
 msgstr "Йўл қўшиш"
 
 msgid "Save additional routes"
 msgstr "Қўшимча йўлларни сақлаш"
+
+msgid "Every route needs a destination address."
+msgstr "Ҳар бир маршрутга манзил манзили керак."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Маршрут метрикаси бутун сон, масалан 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Ушбу уланиш учун аллақачон сақланган йўналишларни ўқиб бўлмади."
+
+msgid "Read the saved routes again"
+msgstr "Сақланган йўналишларни қайта ўқиш"
+
+msgid "Destination (CIDR)"
+msgstr "Манзил (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Шлюз (ихтиёрий)"
+
+msgid "Metric"
+msgstr "Метрик"
 
 msgid "Remove route"
 msgstr "Йўлни олиб ташлаш"
@@ -570,6 +722,9 @@ msgstr "Файл танлаш…"
 msgid "Import certificate or private key"
 msgstr "Сертификат ёки махфий калидни импорт қилиш"
 
+msgid "Cannot read certificate"
+msgstr "Сертификатни ўқиб бўлмади"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоратив Wi-Fi"
 
@@ -580,15 +735,54 @@ msgstr ""
 "Серверни тасдиқлаш талаб қилинади. CA сертификати ва сервер доменини тармоқ "
 "администраторидан олинг."
 
+msgid "Network name"
+msgstr "Тармоқ номи"
+
 msgid "Authentication"
 msgstr "Автентификация"
+
+msgid "Identity"
+msgstr "Идентификатор"
+
+msgid "Anonymous identity (optional)"
+msgstr "Аноним идентификатор (ихтиёрий)"
+
+msgid "Server domain"
+msgstr "Сервер домени"
+
+msgid "CA certificate"
+msgstr "CA сертификати"
+
+msgid "Client certificate (TLS)"
+msgstr "Мижоз сертификати (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Мижоз калити (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Калит пароли (ихтиёрий)"
 
 msgid "Save enterprise profile"
 msgstr "Корпоратив профилни сақлаш"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Сақлагандан сўнг, уланиш рўйхати орқали сканерлаб, уланиш. ConnMan уланишни "
 "бошқаради; iwd ҳимояланган профилни ўқийди."
+
+msgid "Resume setup with the original user name"
+msgstr "Созлашни дастлабки фойдаланувчи номи билан давом эттиринг"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Ҳали банд бўлмаган фойдаланувчи номини танланг"
+
+#~ msgid "Refresh"
+#~ msgstr "Янгилаш"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Клавиатурани синаш учун шу ерга ёзинг"
+
+#~ msgid "Power Off"
+#~ msgstr "Ўчириш"

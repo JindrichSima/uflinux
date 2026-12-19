@@ -3,7 +3,7 @@ use std::net::IpAddr;
 
 pub fn percent(n: f64) -> Result<()> {
     if !n.is_finite() || !(0.0..=100.0).contains(&n) {
-        Err("Choose a percentage from 0 to 100".into())
+        Err(crate::mark("Choose a percentage from 0 to 100").into())
     } else {
         Ok(())
     }
@@ -11,12 +11,12 @@ pub fn percent(n: f64) -> Result<()> {
 pub fn service(path: &str) -> Result<()> {
     let id = path
         .strip_prefix("/net/connman/service/")
-        .ok_or("Invalid connection")?;
+        .ok_or(crate::mark("Invalid connection"))?;
     if id.is_empty()
         || id.len() > 512
         || !id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
     {
-        return Err("Invalid connection".into());
+        return Err(crate::mark("Invalid connection").into());
     }
     Ok(())
 }
@@ -26,18 +26,18 @@ pub fn service(path: &str) -> Result<()> {
 pub fn bluetooth_device(path: &str) -> Result<()> {
     let rest = path
         .strip_prefix("/org/bluez/hci")
-        .ok_or("Invalid Bluetooth device")?;
+        .ok_or(crate::mark("Invalid Bluetooth device"))?;
     let adapter = match rest.split_once('/') {
         Some((adapter, _)) => adapter,
         None => rest,
     };
     if adapter.is_empty() || !adapter.bytes().all(|c| c.is_ascii_digit()) {
-        return Err("Invalid Bluetooth device".into());
+        return Err(crate::mark("Invalid Bluetooth device").into());
     }
     if let Some((_, device)) = rest.split_once('/') {
         let mac = device
             .strip_prefix("dev_")
-            .ok_or("Invalid Bluetooth device")?;
+            .ok_or(crate::mark("Invalid Bluetooth device"))?;
         if mac.len() != 17
             || !mac.bytes().enumerate().all(|(i, c)| {
                 if i % 3 == 2 {
@@ -47,7 +47,7 @@ pub fn bluetooth_device(path: &str) -> Result<()> {
                 }
             })
         {
-            return Err("Invalid Bluetooth device".into());
+            return Err(crate::mark("Invalid Bluetooth device").into());
         }
     }
     Ok(())
@@ -57,12 +57,12 @@ pub fn bluetooth_device(path: &str) -> Result<()> {
 pub fn vpn_connection(path: &str) -> Result<()> {
     let id = path
         .strip_prefix("/net/connman/vpn/connection/")
-        .ok_or("Invalid VPN connection")?;
+        .ok_or(crate::mark("Invalid VPN connection"))?;
     if id.is_empty()
         || id.len() > 256
         || !id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')
     {
-        return Err("Invalid VPN connection".into());
+        return Err(crate::mark("Invalid VPN connection").into());
     }
     Ok(())
 }
@@ -95,7 +95,7 @@ pub fn connection(c: &ConnectionConfig) -> Result<()> {
             ]
             .contains(&key.as_str())
             {
-                return Err("Unsupported address property".into());
+                return Err(crate::mark("Unsupported address property").into());
             }
         }
         let method =
@@ -108,7 +108,7 @@ pub fn connection(c: &ConnectionConfig) -> Result<()> {
             &["dhcp", "manual", "off"]
         };
         if !methods.contains(&method) {
-            return Err("Unsupported address method".into());
+            return Err(crate::mark("Unsupported address method").into());
         }
         for key in ["Address", "Gateway"] {
             if let Some(value) = v.get(key).filter(|s| !s.is_empty()) {
@@ -116,13 +116,13 @@ pub fn connection(c: &ConnectionConfig) -> Result<()> {
                     .parse::<IpAddr>()
                     .map_err(|_| format!("Invalid {key}"))?;
                 if ip.is_ipv6() != ipv6 {
-                    return Err("Address family does not match".into());
+                    return Err(crate::mark("Address family does not match").into());
                 }
             }
         }
         if method == "manual" {
             if !v.contains_key("Address") {
-                return Err("A manual address is required".into());
+                return Err(crate::mark("A manual address is required").into());
             }
             if ipv6 {
                 if v.get("PrefixLength")
@@ -130,32 +130,32 @@ pub fn connection(c: &ConnectionConfig) -> Result<()> {
                     .filter(|n| *n <= 128)
                     .is_none()
                 {
-                    return Err("Choose an IPv6 prefix between 0 and 128".into());
+                    return Err(crate::mark("Choose an IPv6 prefix between 0 and 128").into());
                 }
             } else {
                 let mask = v
                     .get("Netmask")
-                    .ok_or("A netmask is required")?
+                    .ok_or(crate::mark("A netmask is required"))?
                     .parse::<std::net::Ipv4Addr>()
-                    .map_err(|_| "Invalid netmask")?;
+                    .map_err(|_| crate::mark("Invalid netmask"))?;
                 let bits = !u32::from(mask);
                 if bits & bits.wrapping_add(1) != 0 {
-                    return Err("Netmask must be contiguous".into());
+                    return Err(crate::mark("Netmask must be contiguous").into());
                 }
             }
         }
     }
     if c.dns.len() > 16 || c.dns.iter().any(|s| s.parse::<IpAddr>().is_err()) {
-        return Err("DNS servers must be IP addresses".into());
+        return Err(crate::mark("DNS servers must be IP addresses").into());
     }
     if c.domains.len() > 16 || c.domains.iter().any(|s| !hostname(s)) {
-        return Err("Invalid search domain; use ASCII/punycode names".into());
+        return Err(crate::mark("Invalid search domain; use ASCII/punycode names").into());
     }
     if !["", "direct", "auto", "manual"].contains(&c.proxy.method.as_str()) {
-        return Err("Invalid proxy method".into());
+        return Err(crate::mark("Invalid proxy method").into());
     }
     if c.proxy.method == "auto" && !http_url(&c.proxy.url) {
-        return Err("Proxy configuration must use an HTTP or HTTPS URL".into());
+        return Err(crate::mark("Proxy configuration must use an HTTP or HTTPS URL").into());
     }
     if c.proxy.servers.len() > 16
         || c.proxy.servers.iter().any(|s| {
@@ -164,7 +164,9 @@ pub fn connection(c: &ConnectionConfig) -> Result<()> {
                 || s.chars().any(char::is_whitespace)
         })
     {
-        return Err("Invalid proxy server; embedded credentials are not supported".into());
+        return Err(
+            crate::mark("Invalid proxy server; embedded credentials are not supported").into(),
+        );
     }
     Ok(())
 }
@@ -183,47 +185,49 @@ pub fn route(r: &Route) -> Result<()> {
     let (address, prefix) = r
         .destination
         .split_once('/')
-        .ok_or("Use a destination in CIDR notation")?;
+        .ok_or(crate::mark("Use a destination in CIDR notation"))?;
     let address = address
         .parse::<IpAddr>()
-        .map_err(|_| "Invalid route destination")?;
-    let prefix: u8 = prefix.parse().map_err(|_| "Invalid route prefix")?;
+        .map_err(|_| crate::mark("Invalid route destination"))?;
+    let prefix: u8 = prefix
+        .parse()
+        .map_err(|_| crate::mark("Invalid route prefix"))?;
     if prefix > if address.is_ipv4() { 32 } else { 128 } {
-        return Err("Invalid route prefix".into());
+        return Err(crate::mark("Invalid route prefix").into());
     }
     if let Some(gateway) = &r.gateway {
         let gateway = gateway
             .parse::<IpAddr>()
-            .map_err(|_| "Invalid route gateway")?;
+            .map_err(|_| crate::mark("Invalid route gateway"))?;
         if gateway.is_ipv4() != address.is_ipv4() {
-            return Err("Route and gateway address families differ".into());
+            return Err(crate::mark("Route and gateway address families differ").into());
         }
     }
     Ok(())
 }
 pub fn displays(configs: &[OutputConfig], current: &[Output]) -> Result<()> {
     if configs.len() != current.len() || configs.len() > 32 {
-        return Err("Display list changed; refresh and try again".into());
+        return Err(crate::mark("Display list changed; refresh and try again").into());
     }
     let mut names = std::collections::BTreeSet::new();
     if !configs.iter().any(|o| o.enabled) {
-        return Err("At least one display must remain enabled".into());
+        return Err(crate::mark("At least one display must remain enabled").into());
     }
     for c in configs {
         if !names.insert(&c.name) {
-            return Err("Duplicate display".into());
+            return Err(crate::mark("Duplicate display").into());
         }
         let o = current
             .iter()
             .find(|o| o.name == c.name)
-            .ok_or("Unknown display")?;
+            .ok_or(crate::mark("Unknown display"))?;
         if !c.scale.is_finite()
             || !(0.5..=4.0).contains(&c.scale)
             || c.transform > 7
             || c.x.unsigned_abs() > 32768
             || c.y.unsigned_abs() > 32768
         {
-            return Err("Invalid display scale, orientation or position".into());
+            return Err(crate::mark("Invalid display scale, orientation or position").into());
         }
         if c.enabled
             && !c.mode.as_ref().is_some_and(|m| {
@@ -232,26 +236,28 @@ pub fn displays(configs: &[OutputConfig], current: &[Output]) -> Result<()> {
                     .any(|x| x.width == m.width && x.height == m.height && x.refresh == m.refresh)
             })
         {
-            return Err("Choose an advertised display mode".into());
+            return Err(crate::mark("Choose an advertised display mode").into());
         }
         if c.adaptive_sync && !o.adaptive_sync_control {
-            return Err("VRR control is unavailable on this compositor".into());
+            return Err(crate::mark("VRR control is unavailable on this compositor").into());
         }
     }
     Ok(())
 }
 pub fn enterprise(p: &Enterprise) -> Result<()> {
     if p.ssid.is_empty() || p.ssid.len() > 32 || p.ssid.contains(['\0', '\n', '\r']) {
-        return Err("SSID must contain 1–32 bytes".into());
+        return Err(crate::mark("SSID must contain 1–32 bytes").into());
     }
     if !["TLS", "PEAP", "TTLS"].contains(&p.method.as_str()) {
-        return Err("Unsupported enterprise method".into());
+        return Err(crate::mark("Unsupported enterprise method").into());
     }
     if !hostname(&p.server_domain)
         || !p.ca_pem.contains("-----BEGIN CERTIFICATE-----")
         || p.ca_pem.len() > 128 * 1024
     {
-        return Err("A CA certificate and authentication-server domain are required".into());
+        return Err(
+            crate::mark("A CA certificate and authentication-server domain are required").into(),
+        );
     }
     for value in [
         &p.identity,
@@ -260,11 +266,11 @@ pub fn enterprise(p: &Enterprise) -> Result<()> {
         &p.key_password,
     ] {
         if value.len() > 1024 || value.contains(['\n', '\r', '\0']) {
-            return Err("Invalid enterprise credential field".into());
+            return Err(crate::mark("Invalid enterprise credential field").into());
         }
     }
     if p.identity.is_empty() {
-        return Err("An identity is required".into());
+        return Err(crate::mark("An identity is required").into());
     }
     if p.method == "TLS"
         && (!p
@@ -272,13 +278,13 @@ pub fn enterprise(p: &Enterprise) -> Result<()> {
             .contains("-----BEGIN CERTIFICATE-----")
             || !p.private_key_pem.contains("PRIVATE KEY-----"))
     {
-        return Err("EAP-TLS requires a client certificate and private key".into());
+        return Err(crate::mark("EAP-TLS requires a client certificate and private key").into());
     }
     if p.method != "TLS" && p.password.is_empty() {
-        return Err("A password is required".into());
+        return Err(crate::mark("A password is required").into());
     }
     if p.client_certificate_pem.len() > 128 * 1024 || p.private_key_pem.len() > 64 * 1024 {
-        return Err("Certificate/key is too large".into());
+        return Err(crate::mark("Certificate/key is too large").into());
     }
     Ok(())
 }

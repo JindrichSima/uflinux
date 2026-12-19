@@ -21,29 +21,6 @@ msgstr "uflinux-install: la falanta paso ne lasis traco"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: la falanta paso haltis pos:"
 
-msgid "Unsupported root filesystem"
-msgstr "Ne suportata radika dosiersistemo"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"La exekutanta kerno ne povas montar {requested}; ca maquinas instalas komo "
-"{supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"La exekutanta kerno ne povas montar {requested}, e nula radika dosiersistemo"
-" skribata da ca instalilo esas disponebla"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "La exekutanta kerno ne suportas ul de ca dosiersistemi: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: la celi ne havas var/log/apk.log"
 
@@ -89,6 +66,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Exekutez ca instalilo kun doas de la viva sesiono"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "La OEM-instalo ajornas la personala ajusti til la unesma starto"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Elektez normala uzonomo altra kam root, live, o greetd"
 
@@ -101,10 +81,9 @@ msgstr "Rifuzas uzar viva sistem-katalogo komo la instala radiko"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot devas esar separata dosiersistemo"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"La celtenca radika dosieraro devas esar vakua, ecepte la dosieruyi boot e "
-"lost+found"
+"La cileala radiko mustas esar vakua, execepte por home, boot e lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -152,14 +131,14 @@ msgstr "Ne povas inspektar la BIOS bota disketo-partionotabelo"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot devas esar FAT32"
 
+msgid "Target home must be empty"
+msgstr "La cileala home mustas esar vakua"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA hardware chanjesis pos revizio"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI variabli ne disponebla; lanchezar la instalilo en UEFI modo"
-
-msgid "Unsupported software suite"
-msgstr "Ne suportata programaro"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Signita instalilo-mediala repozitorio ne disponebla"
@@ -167,38 +146,24 @@ msgstr "Signita instalilo-mediala repozitorio ne disponebla"
 msgid "Installation media is missing its kernel repository"
 msgstr "La instalilo-medialo mankas sua nuklea repozitorio"
 
-msgid "Preparing storage"
-msgstr "Preparar la stokilo"
-
-msgid "Installing base system"
-msgstr "Instalar la bazala sistemo"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Instalar NVIDIA drivili"
-
-msgid "Installing software suites"
-msgstr "Instalar programari"
-
-msgid "Configuring the system"
-msgstr "Konfigurar la sistemo"
-
-msgid "Finishing installation"
-msgstr "Finar la instalado"
-
-msgid "Could not install optional software"
-msgstr "Ne povis instalar la elektebla programaro"
-
-msgid "Retry? [y/N] "
-msgstr "Reprovizar? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "La NVIDIA nukleo mankas"
+msgid "Signed installation media index is missing"
+msgstr "La signaturoz indexo di la instalilo-mediamo mankas"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs mankas"
 
 msgid "Unexpected boot menu layout"
 msgstr "Ne atendita lanchezala menuo-dispozico"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Neatendita defoiltala deshaktruro di GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Ne povis transferar savita retala konfiguri. Konfigurar vua konekto en "
+"Konfiguri."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Detektita kontaminado di la viva kontoo; ne lanchezar ca instalado"
@@ -227,6 +192,9 @@ msgstr "Monstrar ca helpo-mesajo e exitar."
 msgid "Mount point of the installation root."
 msgstr "Montopunkto di la instalada radiko."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Lasez la proprietanto kompletigar la konfiguro dum la unesma starto."
+
 msgid "User name for the new account."
 msgstr "Uzantonomo por la nova kontoo."
 
@@ -239,13 +207,6 @@ msgstr "Inta disko uzenda por la lanchezilo."
 msgid "Select the boot mode."
 msgstr "Elektar la lanchezala modo."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Radikala dosiersistemo; la unika qua la nukleo di ca makino povas montar, "
-"preferante XFS, se ne donata"
-
 msgid "Print the installation plan and exit."
 msgstr "Printar la instalado-plano e exitar."
 
@@ -254,6 +215,9 @@ msgstr "Descargar programaro pos instalar de medialo. Povas ripetar."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Senretala. Instalar la NVIDIA drivilo pos en la Agli."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Savita retala konfiguri e kredencali esos kopiata a ca komputero."
 
 #, python-brace-format
 msgid ""
@@ -285,41 +249,77 @@ msgstr "Altra UFLinux-instalo jam esas en exekuto"
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr "Instalo kompleta. Demontez la celi-filesystemi ante rebovar."
 
+msgid "Unsupported software suite"
+msgstr "Ne suportata programaro"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "La OEM-instalo ajornas la personala ajusti til la unesma starto"
+msgid "Preparing storage"
+msgstr "Preparar la stokilo"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Lasez la proprietanto kompletigar la konfiguro dum la unesma starto."
+msgid "Installing base system"
+msgstr "Instalar la bazala sistemo"
 
-msgid "Setup is not pending"
-msgstr "La instalado ne atendas"
+msgid "Installing NVIDIA drivers"
+msgstr "Instalar NVIDIA drivili"
 
-msgid "Resume setup with the original user name"
-msgstr "Rekomencar la instalado kun la originala uzant-nomo"
+msgid "Installing software suites"
+msgstr "Instalar programari"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Elektar uzant-nomo ne ja uzata"
+msgid "Configuring the system"
+msgstr "Konfigurar la sistemo"
 
-msgid "Signed installation media index is missing"
-msgstr "La signaturoz indexo di la instalilo-mediamo mankas"
+msgid "Finishing installation"
+msgstr "Finar la instalado"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Ne povis transferar savita retala konfiguri. Konfigurar vua konekto en "
-"Konfiguri."
+msgid "Could not install optional software"
+msgstr "Ne povis instalar la elektebla programaro"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Savita retala konfiguri e kredencali esos kopiata a ca komputero."
+msgid "Retry? [y/N] "
+msgstr "Reprovizar? [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"La cileala radiko mustas esar vakua, execepte por home, boot e lost+found"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Ne suportata radika dosiersistemo"
 
-msgid "Target home must be empty"
-msgstr "La cileala home mustas esar vakua"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "La exekutanta kerno ne povas montar {requested}; ca maquinas instalas "
+#~ "komo {supported}"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Neatendita defoiltala deshaktruro di GPU NVIDIA"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "La exekutanta kerno ne povas montar {requested}, e nula radika "
+#~ "dosiersistemo skribata da ca instalilo esas disponebla"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "La exekutanta kerno ne suportas ul de ca dosiersistemi: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "La celtenca radika dosieraro devas esar vakua, ecepte la dosieruyi boot e "
+#~ "lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "La NVIDIA nukleo mankas"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Radikala dosiersistemo; la unika qua la nukleo di ca makino povas montar, "
+#~ "preferante XFS, se ne donata"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "La instalado ne atendas"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Rekomencar la instalado kun la originala uzant-nomo"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Elektar uzant-nomo ne ja uzata"

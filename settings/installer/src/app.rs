@@ -9,6 +9,12 @@ use std::{
 };
 use uflinux_installer_core::{Language, translate};
 
+/// Flags a label this file hands to a surface that translates it later, so the
+/// message extractor still picks it up.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 thread_local! {
     static LANGUAGE: Cell<Language> = Cell::new(Language::from_code("en"));
 }
@@ -65,7 +71,7 @@ impl App {
         glib::spawn_future_local(async move {
             let Ok(bus) = gio::bus_get_future(gio::BusType::System).await else {
                 if let Some(app) = owner.upgrade() {
-                    app.error("Network unavailable");
+                    app.error(mark("Network unavailable"));
                 }
                 return;
             };

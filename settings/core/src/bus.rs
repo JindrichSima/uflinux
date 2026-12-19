@@ -150,7 +150,11 @@ fn bus_address_in(environ: &[u8]) -> Option<String> {
 /// and the kernel answers for it. An address is a comma separated list of
 /// settings, so only its first element names the socket.
 fn usable_bus_address(value: &str) -> bool {
-    match value.split(',').next().and_then(|key| key.strip_prefix("unix:path=")) {
+    match value
+        .split(',')
+        .next()
+        .and_then(|key| key.strip_prefix("unix:path="))
+    {
         Some(path) => std::path::Path::new(path).exists(),
         None => value.contains(':'),
     }
@@ -184,11 +188,22 @@ fn invoker_session_bus() -> Option<String> {
     let uid = invoker_uid()?;
     let mut chosen: Option<(u64, String)> = None;
     for pid in session_process_ids(uid) {
-        let Ok(stat) = std::fs::read(format!("/proc/{pid}/stat")) else { continue };
-        let Some(started) = start_time(&stat) else { continue };
-        let Ok(environ) = std::fs::read(format!("/proc/{pid}/environ")) else { continue };
-        let Some(address) = bus_address_in(&environ) else { continue };
-        if chosen.as_ref().is_none_or(|(earlier, _)| started < *earlier) {
+        let Ok(stat) = std::fs::read(format!("/proc/{pid}/stat")) else {
+            continue;
+        };
+        let Some(started) = start_time(&stat) else {
+            continue;
+        };
+        let Ok(environ) = std::fs::read(format!("/proc/{pid}/environ")) else {
+            continue;
+        };
+        let Some(address) = bus_address_in(&environ) else {
+            continue;
+        };
+        if chosen
+            .as_ref()
+            .is_none_or(|(earlier, _)| started < *earlier)
+        {
             chosen = Some((started, address));
         }
     }
@@ -198,14 +213,15 @@ fn invoker_session_bus() -> Option<String> {
 /// The processes an account owns, found by the owner of their `/proc` directory.
 fn session_process_ids(uid: u32) -> Vec<u32> {
     use std::os::unix::fs::MetadataExt;
-    let Ok(entries) = std::fs::read_dir("/proc") else { return Vec::new() };
+    let Ok(entries) = std::fs::read_dir("/proc") else {
+        return Vec::new();
+    };
     entries
         .filter_map(|entry| entry.ok())
         .map(|entry| entry.file_name())
         .filter_map(|name| name.to_string_lossy().parse::<u32>().ok())
         .filter(|pid| {
-            std::fs::metadata(format!("/proc/{pid}"))
-                .is_ok_and(|owner| owner.uid() == uid)
+            std::fs::metadata(format!("/proc/{pid}")).is_ok_and(|owner| owner.uid() == uid)
         })
         .collect()
 }
@@ -228,7 +244,9 @@ fn invoker_uid() -> Option<u32> {
         .iter()
         .filter_map(|key| std::env::var(key).ok())
         .find(|value| !value.is_empty())?;
-    let Ok(name) = std::ffi::CString::new(invoker) else { return None };
+    let Ok(name) = std::ffi::CString::new(invoker) else {
+        return None;
+    };
     // Safety: nothing else has started a thread at this point in the helper, so
     // the static passwd entry cannot be overwritten under the caller.
     let entry = unsafe { libc::getpwnam(name.as_ptr()) };
@@ -243,7 +261,9 @@ fn invoker_uid() -> Option<u32> {
 /// is where a seat manager that owns the login leaves it.
 fn invoke_user_bus() -> Option<String> {
     let uid = invoker_uid()?;
-    let socket = std::path::Path::new("/run/user").join(uid.to_string()).join("bus");
+    let socket = std::path::Path::new("/run/user")
+        .join(uid.to_string())
+        .join("bus");
     if socket.exists() {
         Some(format!("unix:path={}", socket.display()))
     } else {
@@ -287,7 +307,8 @@ pub async fn execute_system(
     connection: &gio::DBusConnection,
     operation: &crate::SystemAction,
 ) -> Result<serde_json::Value> {
-    let request = serde_json::to_string(operation).map_err(|_| "Cannot encode system operation")?;
+    let request = serde_json::to_string(operation)
+        .map_err(|_| crate::mark("Cannot encode system operation"))?;
     let reply = call_with_timeout(
         connection,
         crate::SYSTEM_NAME,
@@ -298,8 +319,11 @@ pub async fn execute_system(
         timeout_for_system(operation),
     )
     .await?;
-    let raw = reply.get::<(String,)>().ok_or("Invalid system response")?.0;
-    serde_json::from_str(&raw).map_err(|_| "Invalid system response".into())
+    let raw = reply
+        .get::<(String,)>()
+        .ok_or(crate::mark("Invalid system response"))?
+        .0;
+    serde_json::from_str(&raw).map_err(|_| crate::mark("Invalid system response").into())
 }
 
 pub fn error_message(mut message: &str) -> &str {
@@ -353,7 +377,7 @@ pub fn request_name(connection: &gio::DBusConnection, name: &str) -> Result<()> 
         )
         .map_err(|e| e.to_string())?;
     if v.get::<(u32,)>() != Some((1,)) {
-        return Err("Settings service is already running".into());
+        return Err(crate::mark("Settings service is already running").into());
     }
     Ok(())
 }

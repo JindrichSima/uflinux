@@ -21,32 +21,6 @@ msgstr "uflinux-install: de mislukte stap heeft geen spoor nagelaten"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: de mislukte stap stopte na:"
 
-msgid "Unsupported root filesystem"
-msgstr "Niet-ondersteund rootbestandssysteem"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"De actieve kernel kan het bestandssysteem {requested} niet aankoppelen. Op "
-"deze computer kunt u installeren met: {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"De actieve kernel kan het bestandssysteem {requested} niet aankoppelen. Er "
-"is geen geschikt rootbestandssysteem beschikbaar dat dit "
-"installatieprogramma kan schrijven"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"De draaiende kernel ondersteunt geen van deze bestandssystemen: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: var/log/apk.log ontbreekt op het installatiedoel"
 
@@ -98,6 +72,11 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Voer dit installatieprogramma vanuit de live-sessie uit met doas"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Bij een OEM-installatie worden persoonlijke instellingen pas bij de eerste "
+"opstart ingesteld"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Kies een gewone gebruikersnaam anders dan root, live of greetd"
 
@@ -113,10 +92,8 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot moet een apart bestandssysteem zijn"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"De hoofdmap van het installatiedoel moet leeg zijn, met uitzondering van "
-"boot en lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "De doel-root moet leeg zijn, behalve voor home, boot en lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -169,6 +146,9 @@ msgstr ""
 msgid "BIOS /boot must be FAT32"
 msgstr "In BIOS-modus moet /boot FAT32 zijn"
 
+msgid "Target home must be empty"
+msgstr "De doel-home moet leeg zijn"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA-hardware is gewijzigd sinds de controle"
 
@@ -177,9 +157,6 @@ msgstr ""
 "UEFI-variabelen zijn niet beschikbaar; start het installatieprogramma in "
 "UEFI-modus"
 
-msgid "Unsupported software suite"
-msgstr "Niet-ondersteunde softwarebundel"
-
 msgid "Signed installation media repository is unavailable"
 msgstr ""
 "De ondertekende pakketbron van het installatiemedium is niet beschikbaar"
@@ -187,38 +164,24 @@ msgstr ""
 msgid "Installation media is missing its kernel repository"
 msgstr "De pakketbron voor de kernel ontbreekt op het installatiemedium"
 
-msgid "Preparing storage"
-msgstr "Opslag voorbereiden"
-
-msgid "Installing base system"
-msgstr "Basissysteem wordt geïnstalleerd"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA-stuurprogramma's worden geïnstalleerd"
-
-msgid "Installing software suites"
-msgstr "Softwarepakketten worden geïnstalleerd"
-
-msgid "Configuring the system"
-msgstr "Systeem wordt geconfigureerd"
-
-msgid "Finishing installation"
-msgstr "Installatie wordt afgerond"
-
-msgid "Could not install optional software"
-msgstr "Optionele software kon niet worden geïnstalleerd"
-
-msgid "Retry? [y/N] "
-msgstr "Opnieuw proberen? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA-kernel ontbreekt"
+msgid "Signed installation media index is missing"
+msgstr "De ondertekende index van het installatiemedium ontbreekt"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs ontbreekt"
 
 msgid "Unexpected boot menu layout"
 msgstr "Onverwachte indeling van het opstartmenu"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Onverwachte standaardwaarde voor NVIDIA GPU-ontgrendeling"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Kon opgeslagen netwerkinstellingen niet overdragen. Stel uw verbinding in "
+"via Instellingen."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -252,6 +215,9 @@ msgstr "Toon dit helpbericht en sluit af."
 msgid "Mount point of the installation root."
 msgstr "Koppelpunt van het rootbestandssysteem van de installatie."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Laat de eigenaar de configuratie bij de eerste opstart voltooien."
+
 msgid "User name for the new account."
 msgstr "Gebruikersnaam voor het nieuwe account."
 
@@ -264,18 +230,10 @@ msgstr "Volledige schijf waarop de bootloader wordt geschreven."
 msgid "Select the boot mode."
 msgstr "Selecteer de opstartmodus."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr ""
-"Rootbestandssysteem. Als u er geen opgeeft, wordt een bestandssysteem "
-"gekozen dat de kernel kan aankoppelen, bij voorkeur XFS"
-
 msgid "Print the installation plan and exit."
 msgstr "Toon het installatieplan en sluit af."
 
-msgid ""
-"Download a software suite after installing from media. May be repeated."
+msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
 "Download na de installatie vanaf het medium een softwarebundel. Deze optie "
 "kan meerdere keren worden opgegeven."
@@ -283,12 +241,18 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Offline. Installeer het NVIDIA-stuurprogramma later via Instellingen."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Opgeslagen netwerkinstellingen en referenties worden naar deze computer "
+"gekopieerd."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Bestaande bestanden in het opstartbestandssysteem van het installatiedoel kunnen worden vervangen.\n"
+"Bestaande bestanden in het opstartbestandssysteem van het installatiedoel "
+"kunnen worden vervangen.\n"
 "Typ {confirmation} om te installeren: "
 
 msgid "Installation cancelled"
@@ -310,50 +274,84 @@ msgstr "Wachtwoorden komen niet overeen"
 msgid "Another UFLinux installation is already running"
 msgstr "Er is al een andere UFLinux-installatie bezig"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Installatie voltooid. Koppel de doelbestandssystemen los voordat u opnieuw "
 "opstart."
 
+msgid "Unsupported software suite"
+msgstr "Niet-ondersteunde softwarebundel"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Bij een OEM-installatie worden persoonlijke instellingen pas bij de eerste "
-"opstart ingesteld"
+msgid "Preparing storage"
+msgstr "Opslag voorbereiden"
 
-msgid "Setup is not pending"
-msgstr "Er staat geen configuratie open"
+msgid "Installing base system"
+msgstr "Basissysteem wordt geïnstalleerd"
 
-msgid "Resume setup with the original user name"
-msgstr "Hervat de configuratie met de oorspronkelijke gebruikersnaam"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA-stuurprogramma's worden geïnstalleerd"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Kies een gebruikersnaam die nog niet in gebruik is"
+msgid "Installing software suites"
+msgstr "Softwarepakketten worden geïnstalleerd"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Laat de eigenaar de configuratie bij de eerste opstart voltooien."
+msgid "Configuring the system"
+msgstr "Systeem wordt geconfigureerd"
 
-msgid "Signed installation media index is missing"
-msgstr "De ondertekende index van het installatiemedium ontbreekt"
+msgid "Finishing installation"
+msgstr "Installatie wordt afgerond"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Kon opgeslagen netwerkinstellingen niet overdragen. Stel uw verbinding in via"
-" Instellingen."
+msgid "Could not install optional software"
+msgstr "Optionele software kon niet worden geïnstalleerd"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Opgeslagen netwerkinstellingen en referenties worden naar deze computer "
-"gekopieerd."
+msgid "Retry? [y/N] "
+msgstr "Opnieuw proberen? [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "De doel-root moet leeg zijn, behalve voor home, boot en lost+found"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Niet-ondersteund rootbestandssysteem"
 
-msgid "Target home must be empty"
-msgstr "De doel-home moet leeg zijn"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "De actieve kernel kan het bestandssysteem {requested} niet aankoppelen. "
+#~ "Op deze computer kunt u installeren met: {supported}"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Onverwachte standaardwaarde voor NVIDIA GPU-ontgrendeling"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "De actieve kernel kan het bestandssysteem {requested} niet aankoppelen. "
+#~ "Er is geen geschikt rootbestandssysteem beschikbaar dat dit "
+#~ "installatieprogramma kan schrijven"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "De draaiende kernel ondersteunt geen van deze bestandssystemen: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "De hoofdmap van het installatiedoel moet leeg zijn, met uitzondering van "
+#~ "boot en lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA-kernel ontbreekt"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Rootbestandssysteem. Als u er geen opgeeft, wordt een bestandssysteem "
+#~ "gekozen dat de kernel kan aankoppelen, bij voorkeur XFS"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Er staat geen configuratie open"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Hervat de configuratie met de oorspronkelijke gebruikersnaam"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Kies een gebruikersnaam die nog niet in gebruik is"

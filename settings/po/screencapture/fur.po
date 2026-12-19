@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Friulian\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "I spazis tra barcons a scugnin jessi tra 0 e 128 pixel"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "Finestre (domandade di schermade)"
 
 msgid "Area"
 msgstr "Aree"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Sielç sparagni di energjie, bilanciat o prestazions"
+
+msgid "Choose mitigations off or auto"
+msgstr "Sielç mitigations off o auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Sielç mostrâ o plate il menu di aviament"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Sielç boot_menu menu o hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "Il registradôr al è finît prime che la domande e fos completade"
@@ -33,24 +49,29 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - schermade e registrazion dal schermi\n"
 "\n"
 "Us:\n"
-"  uflinux-screencapture [options]                Mostrâ il selezionadôr di acuisizion\n"
+"  uflinux-screencapture [options]                Mostrâ il selezionadôr di "
+"acuisizion\n"
 "  uflinux-screencapture --screenshot [options]   Fâ une schermade\n"
 "  uflinux-screencapture --record [options]       Inziâ une registrazion\n"
 "\n"
 "Opzions:\n"
-"  --target screen|window|area   Finestre (domandade di schermade) e je dome par lis schermade (predefinit: des impostazions)\n"
+"  --target screen|window|area   Finestre (domandade di schermade) e je dome "
+"par lis schermade (predefinit: des impostazions)\n"
 "  --delay SECONDS               Ritard in plui prime di acuisî (massim 30)\n"
 "  --stop                        Ferme la registrazion ative\n"
 "  --silent                      No mostrâ une notifiche in câs di erôr\n"
@@ -61,8 +82,23 @@ msgstr ""
 "registrazion e domande par une aree. Controle la registrazion de barie des\n"
 "ativitâts."
 
+msgid "Screen recording"
+msgstr "Regjistrazion dal scherm"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr ""
+"Salvant come MP4 parcè che nol è disponibil nissun codificadôr hardware WebM."
+
 msgid "--delay needs a value"
 msgstr "--delay al à bisugne di un valôr"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "ritart no valit: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "il ritart al à di jessi al massim di {max} seconts"
 
 msgid "--target needs a value"
 msgstr "--target al à bisugne di un valôr"
@@ -105,10 +141,3 @@ msgstr "Cature dal schermi"
 
 msgid "Take a screenshot or record the screen"
 msgstr "Fâ une schermade o regjistrâ il schermi"
-
-msgid "Screen recording"
-msgstr "Regjistrazion dal scherm"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr ""
-"Salvant come MP4 parcè che nol è disponibil nissun codificadôr hardware WebM."

@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Restart"
+msgstr "Яңадан йөртү"
+
+msgid "Shut down"
+msgstr "Сүндерү"
+
+msgid "Installer request too large"
+msgstr "Урнаштыру сорауы бик зур"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Башка UFlinux урнаштыруы инде эшли"
+
 msgid "Unsupported drive"
 msgstr "Бу диск белән эшләү хупланмый"
 
@@ -30,18 +42,6 @@ msgstr "Дискның мөмкинлеген тикшереп булмады"
 msgid "Invalid installer request"
 msgstr "Урнаштыру сорауы дөрес түгел"
 
-msgid "The boot partition must be FAT32"
-msgstr "Boot бүлекчәсе FAT32 булырга тиеш"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC PReP boot бүлекчәсен таләп итә"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS бүлекчәләрен тикшереп булмады"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Дискта туры килүче BIOS boot структурасы юк"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Тикшерүдән соң диск үзгәрде; саклауны яңадан тикшерегез"
 
@@ -53,9 +53,6 @@ msgstr "Максат бүлекчәсе үзгәрде"
 
 msgid "Unsupported filesystem"
 msgstr "Тәкъдим ителмәгән файллар системасы"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Башка UFlinux урнаштыруы инде эшли"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Урнаштыру backend'ы UFlinux live сессиясен таләп итә"
@@ -83,8 +80,8 @@ msgstr "Boot юлы дөрес түгел"
 
 msgid "Target root must be empty apart from boot and lost+found"
 msgstr ""
-"Максаттагы тамыр каталогында boot һәм lost+found каталогларыннан башка берни"
-" булмаска тиеш"
+"Максаттагы тамыр каталогында boot һәм lost+found каталогларыннан башка берни "
+"булмаска тиеш"
 
 msgid "Target boot must be a normal directory"
 msgstr "Максат boot гади каталог булырга тиеш"
@@ -97,9 +94,6 @@ msgstr "Урнаштыру тәмамлана"
 
 msgid "Installation complete"
 msgstr "Урнаштыру тәмамланды"
-
-msgid "Installer request too large"
-msgstr "Урнаштыру сорауы бик зур"
 
 msgid "Invalid backend operation"
 msgstr "Backend операциясе дөрес түгел"
@@ -134,15 +128,11 @@ msgstr "Тәэмин ителмәгән архитектура яки firmware �
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 GiB тамыр һәм boot бүлекләре өчен урын булган дискны сайлагыз"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "Сайланган дискта аерым туры килүче тамыр һәм boot бүлекләрен сайлагыз"
+msgid "Unsupported storage mode"
+msgstr "Тәэмин ителмәгән саклау режимы"
 
 msgid "Select an available drive"
 msgstr "Буш дискны сайлагыз"
-
-msgid "Select a prepared root partition"
-msgstr "Әзерләнгән тамыр бүлеген сайлагыз"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Дөрес төбәк һәм клавиатура расламасын сайлагыз"
@@ -162,14 +152,14 @@ msgstr "Диск"
 msgid "Installation method"
 msgstr "Урнаштыру ысулы"
 
-msgid "Root filesystem"
-msgstr "Тамыр файл системасы"
+msgid "Erase disk and install UFlinux"
+msgstr "Дискны бетерү һәм UFlinux урнаштыру"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "Система һәм өй аерым XFS нечкә томнарында буш урынны уртаклаша."
 
 msgid "Boot layout"
 msgstr "Boot расламасы"
-
-msgid "Root and boot"
-msgstr "Тамыр һәм boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI система бүлеге (1 GiB)"
@@ -205,6 +195,13 @@ msgid "None"
 msgstr "Юк"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA драйверын йөкләп алачак. Куллану өчен урнаштырудан соң яңадан "
+"йөкләгез. Стандарт kernel йөкләү менюсында кулланыла торган булып кала."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -217,11 +214,53 @@ msgstr "Офлайн. NVIDIA драйверын соңрак Күренешлә�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA графикасы ачыкланды"
 
+msgid "Invalid user name"
+msgstr "Кулланучы исеме дөрес түгел"
+
+msgid "Invalid hostname"
+msgstr "Санак исеме дөрес түгел"
+
+msgid "Invalid display name"
+msgstr "Күрсәтелә торган исем дөрес түгел"
+
+msgid "Invalid password"
+msgstr "Серсүз дөрес түгел"
+
 msgid "Could not inspect disks."
 msgstr "Дискларны тикшереп булмады."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Урнаштыру уңышсыз булды. Максат тулы булмаган булырга мөмкин."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Сакланган челтәр көйлеүләре һәм аккредитивлар бу компьютерга күчереләчәк."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Сакланган челтәр көйләүләрен күчереп булмады. Көйләүләрдә тоташуыгызны "
+"көйләгез."
+
+msgid "OEM installation"
+msgstr "OEM урнаштыруы"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"UFLinux системасын хәзер урнаштырыгыз. Система беренче тапкыр йөкләнгәндә, "
+"хуҗа үз хисап язмасын, телен һәм кушымталарын көйләячәк."
+
+msgid "Shut Down"
+msgstr "Сүндерү"
+
+msgid "Network unavailable"
+msgstr "Тармак мөмкин түгел"
+
+msgid "Connection failed. Try again."
+msgstr "Тоташу уңышсыз. Тагын бер тапкыр сынагыз."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -316,6 +355,9 @@ msgstr "Программалар җыелмалары урнаштырыла"
 msgid "Configuring the system"
 msgstr "Система конфигурацияләнә"
 
+msgid "Display language"
+msgstr "Күрсәтү теле"
+
 msgid "Open Live Shell"
 msgstr "Live Shell ачу"
 
@@ -327,12 +369,6 @@ msgstr "Экран теленә ияреп"
 
 msgid "Find a city or time zone"
 msgstr "Шәһәр яки вакыт зонасын табу"
-
-msgid "Root partition"
-msgstr "Төп бүлек"
-
-msgid "Boot partition"
-msgstr "Йөкләү бүлеге"
 
 msgid "Looking for disks…"
 msgstr "Дисклар эзләнә…"
@@ -388,17 +424,11 @@ msgstr "› Диск үзгәрешләрен тикшерү · ←→ Күче�
 msgid "  Review disk changes"
 msgstr "  Диск үзгәрешләрен тикшерү"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Йөкләү файллары һәм йөкләүче секторлары алыштырылырга мөмкин."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Сайланган дисктагы барлык мәгълүматлар бетереләчәк."
 
 msgid "No matching time zones"
 msgstr "Туры килүче вакыт зоналары юк"
-
-msgid "Display language"
-msgstr "Күрсәтү теле"
 
 msgid "Use the live system from the command line."
 msgstr "Тере системаны командалы юлдан кулланыгыз."
@@ -443,11 +473,17 @@ msgstr "Тәрҗемә бар"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Күчерү · Enter Сайлау · Esc Баш тарту"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Дискны бетерү һәм UFlinux урнаштыру"
+msgid "Keyboard layout unavailable"
+msgstr "Клавиатура төймәләре тезелеше кулланырлык түгел"
 
-msgid "Use prepared partitions"
-msgstr "Әзерләнгән бүлекләрне куллану"
+msgid "Connect to a network"
+msgstr "Тармакка тоташу"
+
+msgid "Network"
+msgstr "Торак"
+
+msgid "Continue offline"
+msgstr "Анлайн булмаганда дәвам итү"
 
 msgid "Try UFlinux"
 msgstr "UFlinux-ны сынап карау"
@@ -460,6 +496,12 @@ msgstr "Урнаштыру тәфсилләре"
 
 msgid "Steps"
 msgstr "Адымнар"
+
+msgid "Return to installer"
+msgstr "Урнаштыру програмына кайту"
+
+msgid "Power"
+msgstr "Энергия"
 
 msgid "Regional preview"
 msgstr "Региональ алдан карау"
@@ -491,168 +533,20 @@ msgstr "Исем яки код буенча эзләү"
 msgid "Clear search"
 msgstr "Эзләүне бетерү"
 
-msgid "Keyboard layout unavailable"
-msgstr "Клавиатура төймәләре тезелеше кулланырлык түгел"
-
 msgid "Partially translated · English fallback"
 msgstr "Өлешчә тәрҗемәләнгән · Калганы инглизчә"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "Тәрҗемә булмаган урыннарда UFlinux инглиз телен кулланачак"
 
-msgid "Install UFlinux on this computer"
-msgstr "Бу компьютерга UFlinux урнаштыру"
-
-msgid "Setup is not pending"
-msgstr "Куелдыру көтелми"
-
-msgid "Setup complete"
-msgstr "Куелдыру тәмамланды"
-
-msgid "OEM installation"
-msgstr "OEM урнаштыруы"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"UFLinux системасын хәзер урнаштырыгыз. Система беренче тапкыр йөкләнгәндә, "
-"хуҗа үз хисап язмасын, телен һәм кушымталарын көйләячәк."
-
-msgid "Get Started"
-msgstr "Башлау"
-
-msgid "Shut Down"
-msgstr "Сүндерү"
-
-msgid "Finish setup"
-msgstr "Куелдыруны тәмамлау"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr ""
-"Куелдыру башка консольдә актив. Аны анда тәмамлагыз яки «Исәнмесез» экранына"
-" кайтыгыз."
-
-msgid "Continue"
-msgstr "Дәвам итү"
-
-msgid "Connect to a network"
-msgstr "Тармакка тоташу"
-
-msgid "Getting ready"
-msgstr "Әзерләнә"
-
-msgid "Network unavailable"
-msgstr "Тармак мөмкин түгел"
-
-msgid "Connection failed. Try again."
-msgstr "Тоташу уңышсыз. Тагын бер тапкыр сынагыз."
-
-msgid "Connect"
-msgstr "Тоташу"
-
-msgid "Turn on Wi-Fi"
-msgstr "Wi-Fi ны ялгызыгыз"
-
-msgid "Scan for networks"
-msgstr "Тармакларны эзләү"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "Анлайн булмаганда дәвам итү"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"Урнаштыру инглиз телендә дәвам итәчәк. Сездәге өстәл сайланган телне "
-"кулланачак."
-
-msgid "Type here to test your keyboard"
-msgstr "Клавиатураны тикшерү өчен монда языгыз"
-
-msgid "Sign in with your new account to continue."
-msgstr "Дәвам итү өчен яңа хисап язмасыгыз белән керегез."
-
-msgid "UFlinux Setup"
-msgstr "UFlinux урнаштыру"
-
-msgid "Power"
-msgstr "Энергия"
-
-msgid "Restart"
-msgstr "Яңадан йөртү"
-
-msgid "Choose your language to get started."
-msgstr "Башлау өчен телегезне сайлагыз."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "Дата, вакыт һәм саннар ничек күренергә тиешлеген сайлагыз."
-
-msgid "Try your keyboard before entering a password."
-msgstr "Сүзләрне кертердән алда клавиатураны сынап карый аласыз."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr ""
-"Программаларны йөкләү өчен хәзер тоташыгыз яки анлайн булмаганда дәвам "
-"итегез."
-
-msgid "Use at least eight characters for your password."
-msgstr "Сүзләр өчен кимендә сигез тамга кулланыгыз."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "Сез теләгән программаларны сайлагыз. Соңрак тагын өстәп була."
-
-msgid "Select a setting to change it."
-msgstr "Үзгәртү өчен параметрны сайлагыз."
-
-msgid "You're all set"
-msgstr "Барысы да әзер"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "Сездәге UFlinux өстәле әзер."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "Урнаштыру тәмамланганчы компьютерыгызны сүндермәгез."
-
-msgid "Connected"
-msgstr "Бәйләнгән"
-
-msgid "Disconnected"
-msgstr "Аерылган"
+msgid "Connections"
+msgstr "Тоташулар"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "Кулланучы исеме дөрес түгел"
-
-msgid "Invalid hostname"
-msgstr "Санак исеме дөрес түгел"
-
-msgid "Invalid display name"
-msgstr "Күрсәтелә торган исем дөрес түгел"
-
-msgid "Invalid password"
-msgstr "Серсүз дөрес түгел"
-
-msgid "Network"
-msgstr "Торак"
-
-msgid "Return to installer"
-msgstr "Урнаштыру програмына кайту"
-
-msgid "Power Off"
-msgstr "Сүндерү"
-
-msgid "Shut down"
-msgstr "Сүндерү"
-
-msgid "Connections"
-msgstr "Тоташулар"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -663,8 +557,8 @@ msgstr "Рәсәйнең сүндерелгән"
 msgid "No network adapters found"
 msgstr "Рәсәй адаптерлары табылмады"
 
-msgid "Refresh"
-msgstr "Яңарту"
+msgid "Scan"
+msgstr "Сканирлау"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi-ны куллану өчен аппаратлы ачкычны кулланыгыз."
@@ -684,11 +578,11 @@ msgstr "Корпоратив Wi-Fi…"
 msgid "Available networks"
 msgstr "Кулланыла торган рәсәйләр"
 
-msgid "Scan"
-msgstr "Сканирлау"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan кабельле тоташуларны автоматик рәвештә конфигурацияли."
+
+msgid "Connect"
+msgstr "Тоташу"
 
 msgid "Disconnect"
 msgstr "Тоташуны өзү"
@@ -708,20 +602,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN тоташуы"
 
+msgid "Connected"
+msgstr "Бәйләнгән"
+
 msgid "Connecting…"
 msgstr "Тоташу…"
 
 msgid "Connection failed"
 msgstr "Тоташу уңышсыз булды"
 
+msgid "Disconnected"
+msgstr "Аерылган"
+
 msgid "Remove"
 msgstr "Бетерү"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} исемлектән бетерелә. Сез импортлаган файл урынында кала, шуңа күрә "
+"аны яңадан өсти аласыз."
+
+msgid "Remove this VPN connection?"
+msgstr "Бу VPN тоташуын бетерергәме?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Конфигурациядә [Interface] кыйммәте юк"
 
 msgid "Open"
 msgstr "Ачу"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard конфигурациясен импортлау"
+
+msgid "Cannot read the configuration"
+msgstr "Конфигурацияне укып булмый"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфигурация UTF-8 текст булырга тиеш"
+
+msgid "The configuration file is too large"
+msgstr "Конфигурация файлы бик зур"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] һәм [Peer] булган WireGuard клиент конфигурациясе "
+"көтелгән иде"
 
 msgid "Confirm VPN connection"
 msgstr "VPN тоташуын раслау"
@@ -731,6 +662,36 @@ msgid ""
 msgstr ""
 "Туннельне саклау алдыннан тикшерегез. ConnMan аны саклый һәм соравы буенча "
 "тоташа."
+
+msgid "Name"
+msgstr "Исем"
+
+msgid "Endpoint host"
+msgstr "Ахыргы хост"
+
+msgid "Private key"
+msgstr "Шәхси ачкыч"
+
+msgid "Server public key"
+msgstr "Серверның ачык ачкычы"
+
+msgid "Tunnel address"
+msgstr "Туннель адресы"
+
+msgid "Allowed IPs"
+msgstr "Рөхсәт ителгән IP-лар"
+
+msgid "Preshared key (optional)"
+msgstr "Алдан уртаклашылган ачкыч (мәҗбүри түгел)"
+
+msgid "Local port (optional)"
+msgstr "Җирле порт (мәҗбүри түгел)"
+
+msgid "Endpoint port (optional)"
+msgstr "Ахыргы нокта порты (мәҗбүри түгел)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Тоташуны саклау секундлары (мәҗбүри түгел)"
 
 msgid "Save VPN connection"
 msgstr "VPN тоташуын саклау"
@@ -750,6 +711,11 @@ msgstr "Wi-Fi рәсәйләре табылмады"
 msgid "No wired connections"
 msgstr "Кабельле тоташулар юк"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Тагын {count} челтәр исемлектә күрсәтелмәгән"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификациясе"
 
@@ -763,10 +729,29 @@ msgstr "Пароль сүзе"
 msgid "Join hidden Wi-Fi"
 msgstr "Яшерен Wi-Fi-га кушылу"
 
+msgid "Network name (SSID)"
+msgstr "Челтәр исеме (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Ачык рәсәй өчен парольне буш калдырыгыз. Төгәл рәсәй исеме кирәк."
+
+msgid "Connection"
+msgstr "Тоташу"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Хәзерге IPv4: {v4}\n"
+"Хәзерге IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Кулланып булмый"
 
 msgid "Connect automatically"
 msgstr "Автоматик рәвештә тоташу"
@@ -777,18 +762,51 @@ msgstr "Адреслар, DNS һәм прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 адресы"
+
+msgid "Netmask"
+msgstr "Челтәр маскасы"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 шлюзы"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 адресы"
+
+msgid "Prefix length"
+msgstr "Префикс озынлыгы"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 шлюзы"
+
+msgid "DNS servers"
+msgstr "DNS серверлары"
+
+msgid "Search domains"
+msgstr "Эзләү доменнары"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
 msgstr ""
-"Торагының автоматик конфигурациясен куллану өчен DNS һәм эзләү доменнарын буш"
-" калдырыгыз."
+"Торагының автоматик конфигурациясен куллану өчен DNS һәм эзләү доменнарын "
+"буш калдырыгыз."
 
 msgid "Proxy"
 msgstr "Прокси"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Прокси-серверлар"
+
+msgid "Proxy exceptions"
+msgstr "Прокси кагыйдәләреннән тыш"
 
 msgid "Apply connection settings"
 msgstr "Тоташу көйләвен куллану"
@@ -798,6 +816,38 @@ msgstr "Өстәмә юллар…"
 
 msgid "Forget this connection"
 msgstr "Бу тоташуны оныту"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} аңа сакланган серсүзе белән бергә онытылачак. Яңадан тоташу өчен "
+"аны яңадан кертергә кирәк."
+
+msgid "Automatic (DHCP)"
+msgstr "Автоматик (DHCP)"
+
+msgid "Manual"
+msgstr "Кул белән"
+
+msgid "Disabled"
+msgstr "Сүндерелгән"
+
+msgid "Automatic"
+msgstr "Автоматик"
+
+msgid "Automatic (PAC)"
+msgstr "Автоматик (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертификат"
 
 msgid "Additional routes"
 msgstr "Өстәмә юллар"
@@ -809,11 +859,35 @@ msgstr ""
 "Юллар бу тоташу өчен саклана һәм тоташканда торгызыла. UFlinux Settings "
 "тарафыннан барлыкка китерелгән юллар гына бетерелә."
 
+msgid "Reading the routes on this connection…"
+msgstr "Бу тоташуның маршрутларын уку…"
+
 msgid "Add route"
 msgstr "Юл өстәү"
 
 msgid "Save additional routes"
 msgstr "Өстәмә юлларны саклау"
+
+msgid "Every route needs a destination address."
+msgstr "Һәр маршрут өчен бару адресы кирәк."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Маршрут метрикасы — бөтен сан, мәсәлән 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Бу тоташу өчен инде сакланган маршрутларны уку мөмкин булмады."
+
+msgid "Read the saved routes again"
+msgstr "Сакланган маршрутларны яңадан уку"
+
+msgid "Destination (CIDR)"
+msgstr "Максат (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Шлюз (мәҗбүри түгел)"
+
+msgid "Metric"
+msgstr "Метрика"
 
 msgid "Remove route"
 msgstr "Юлны бетерү"
@@ -839,6 +913,9 @@ msgstr "Файл сайлагыз…"
 msgid "Import certificate or private key"
 msgstr "Сертификат яки шәхси ачкычны импортлау"
 
+msgid "Cannot read certificate"
+msgstr "Сертификатны укып булмады"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоратив Wi-Fi"
 
@@ -849,39 +926,625 @@ msgstr ""
 "Серверны тикшерү таләп ителә. CA сертификатын һәм сервер доменын үзегезнең "
 "челтәр администраторыннан алыгыз."
 
+msgid "Network name"
+msgstr "Челтәр исеме"
+
 msgid "Authentication"
 msgstr "Аутентификация"
+
+msgid "Identity"
+msgstr "Шәхес"
+
+msgid "Anonymous identity (optional)"
+msgstr "Аноним шәхес (мәҗбүри түгел)"
+
+msgid "Server domain"
+msgstr "Сервер домены"
+
+msgid "CA certificate"
+msgstr "CA сертификаты"
+
+msgid "Client certificate (TLS)"
+msgstr "Клиент сертификаты (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Клиент ачкычы (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Ачкыч серсүзе (мәҗбүри түгел)"
 
 msgid "Save enterprise profile"
 msgstr "Корпоратив профильне саклау"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Саклаганнан соң, тоташулар исемлеген кулланып сканерлагыз һәм тоташыгыз. "
 "ConnMan тоташуны идарә итәчәк; iwd якланган профильне укый."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Сакланган челтәр көйлеүләре һәм аккредитивлар бу компьютерга күчереләчәк."
+msgid "Cannot encode system operation"
+msgstr "Көйләнешне укып булмады"
+
+msgid "Invalid system response"
+msgstr "Дөрес булмаган вакыт зонасы"
+
+msgid "Settings service is already running"
+msgstr "Көйләүләр хезмәте инде эшли"
+
+msgid "The connection is no longer available"
+msgstr "Тоташу хәзер мөмкин түгел"
+
+msgid "Invalid ConnMan properties"
+msgstr "Дөрес булмаган тоташу"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Дөрес булмаган VPN тоташулары исемлеге"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Дөрес булмаган VPN тоташулары исемлеге"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Эзләү алдыннан Wi-Fi-ны кабызыгыз"
+
+msgid "Connection disappeared"
+msgstr "Тоташу уңышсыз булды"
+
+msgid "Not a networking operation"
+msgstr "Бу челтәр гамәле түгел"
+
+msgid "Invalid authentication response"
+msgstr "Дөрес булмаган аутентификация җавабы"
+
+msgid "Authentication request expired"
+msgstr "Аутентификация таләп ителә"
+
+msgid "Invalid desktop preferences"
+msgstr "Дөрес булмаган эш өстәле көйләүләре"
+
+msgid "Missing parent directory"
+msgstr "Ата папка җитми"
+
+msgid "Unsupported wallpaper image"
+msgstr "Хупланмаган фон рәсеме"
+
+msgid "No connected display has a usable mode"
+msgstr "Тоташтырылган экраннарның берсендә дә кулланып булган режим юк"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Тәрәзә арасы 0 белән 128 пиксель арасында булырга тиеш"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "энергияне саклау, тигез яки җитештерүчәнлек сайлагыз"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations өчен off яки auto сайлагыз"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Йөкләнеш исемлеген күрсәтү яки яшерүне сайлагыз"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu өчен menu яки hidden сайлагыз"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf кулланып булмый"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Яшерен рәсәй табылмады. Аның исемен, сигналын һәм радио халәтен тикшерегез, аннары яңадан эзләгез."
+
+msgid "VPN is unavailable"
+msgstr "Тавыш мөмкин түгел"
+
+msgid "Incomplete split"
+msgstr "Бүленеш тулы түгел"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Һәр табачык киңлек һәм биеклекнең кимендә 10% ын таләп итә"
+
+msgid "Invalid split ratio"
+msgstr "Дөрес булмаган бүлү нисбәте"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Бер урнашу тәртибендә иң күбе 12 табачык булырга мөмкин"
+
+msgid "Unexpected extra tiles"
+msgstr "Көтелмәгән өстәмә табачыклар"
+
+msgid "Invalid activation sensitivity"
+msgstr "Дөрес булмаган активлаштыру сизгерлеге"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Иң күбе 24 урнашу тәртибе хуплана"
+
+msgid "Keep at least one layout visible"
+msgstr "Кимендә бер урнашу тәртибе күренеп торсын"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "1–48 символле урнашу тәртибе исеме кулланыгыз"
+
+msgid "Choose a different layout name"
+msgstr "Башка урнашу тәртибе исеме сайлагыз"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Әзер көйләүне күчереп алып, аны үзгәртегез"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Урнашу тәртибен кимендә ике табачыкка бүлегез"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 дән 100 гә кадәр процент сайлагыз"
+
+msgid "Invalid connection"
+msgstr "Дөрес булмаган тоташу"
+
+msgid "Invalid Bluetooth device"
+msgstr "Дөрес булмаган Bluetooth җиһазы"
+
+msgid "Invalid VPN connection"
+msgstr "Дөрес булмаган VPN тоташуы"
+
+msgid "Unsupported address property"
+msgstr "Хупланмаган адрес үзлеге"
+
+msgid "Unsupported address method"
+msgstr "Хупланмаган адрес ысулы"
+
+msgid "Address family does not match"
+msgstr "Адрес гаиләсе туры килми"
+
+msgid "A manual address is required"
+msgstr "Кулдан куелган адрес кирәк"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 белән 128 арасында IPv6 префиксы сайлагыз"
+
+msgid "A netmask is required"
+msgstr "Адрес таләп ителә"
+
+msgid "Invalid netmask"
+msgstr "Тапшыру дөрес түгел"
+
+msgid "Netmask must be contiguous"
+msgstr "Челтәр маскасы өзлексез булырга тиеш"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS серверлары IP адреслары булырга тиеш"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Дөрес булмаган эзләү домены; ASCII/punycode исемнәрен кулланыгыз"
+
+msgid "Invalid proxy method"
+msgstr "Дөрес булмаган прокси ысулы"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Прокси көйләве HTTP яки HTTPS URL кулланырга тиеш"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
 msgstr ""
-"Сакланган челтәр көйләүләрен күчереп булмады. Көйләүләрдә тоташуыгызны "
-"көйләгез."
+"Дөрес булмаган прокси серверы; эчкә урнаштырылган таныклыклар хупланмый"
 
-msgid "Unsupported storage mode"
-msgstr "Тәэмин ителмәгән саклау режимы"
+msgid "Use a destination in CIDR notation"
+msgstr "Бару ноктасы өчен CIDR форматын кулланыгыз"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "Система һәм өй аерым XFS нечкә томнарында буш урынны уртаклаша."
+msgid "Invalid route destination"
+msgstr "Дөрес булмаган маршрут префиксы"
+
+msgid "Invalid route prefix"
+msgstr "Дөрес булмаган маршрут префиксы"
+
+msgid "Invalid route gateway"
+msgstr "Дөрес булмаган маршрут префиксы"
+
+msgid "Route and gateway address families differ"
+msgstr "Маршрут һәм шлюз адрес гаиләләре төрле"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Экраннар исемлеге үзгәрде; яңартып, яңадан сынагыз"
+
+msgid "At least one display must remain enabled"
+msgstr "Кимендә бер экран кабызылган килеш калырга тиеш"
+
+msgid "Duplicate display"
+msgstr "Экран кабатлана"
+
+msgid "Unknown display"
+msgstr "Билгесез тавыш порты"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Дөрес булмаган экран масштабы, юнәлеше яки урыны"
+
+msgid "Choose an advertised display mode"
+msgstr "Игълан ителгән экран режимын сайлагыз"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Бу композиторда VRR идарәсе мөмкин түгел"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID эчендә 1–32 байт булырга тиеш"
+
+msgid "Unsupported enterprise method"
+msgstr "Хупланмаган корпоратив ысул"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA сертификаты һәм аутентификация серверы домены кирәк"
+
+msgid "Invalid enterprise credential field"
+msgstr "Дөрес булмаган корпоратив таныклык кыры"
+
+msgid "An identity is required"
+msgstr "Танык кирәк"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS клиент сертификаты һәм шәхси ачкыч таләп итә"
+
+msgid "A password is required"
+msgstr "Серсүз кирәк"
+
+msgid "Certificate/key is too large"
+msgstr "Сертификат/ачкыч бик зур"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN тоташуы хәзер мөмкин түгел"
+
+msgid "Invalid VPN connection list"
+msgstr "Дөрес булмаган VPN тоташулары исемлеге"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN тоташуына 64 символга кадәр исем бирегез"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN очы дөрес хост исеме яки адрес түгел"
+
+msgid "Not a VPN action"
+msgstr "Бу VPN гамәле түгел"
+
+msgid "Boot configuration is busy"
+msgstr "Йөкләнеш көйләве мәшгуль"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Йөкләнеш бүлегендә бер дә йөкләнеш язмасы табылмады"
+
+msgid "This boot loader has no menu to show"
+msgstr "Бу йөкләүченең күрсәтер исемлеге юк"
+
+msgid "Monitor worker is unavailable"
+msgstr "Монитор эшчесе уңышсыз булды"
+
+msgid "Missing monitor worker output"
+msgstr "Монитор эшчесе уңышсыз булды"
+
+msgid "Monitor worker output failed"
+msgstr "Монитор эшчесе уңышсыз булды"
+
+msgid "Monitor worker failed"
+msgstr "Монитор эшчесе уңышсыз булды"
+
+msgid "Invalid monitor worker response"
+msgstr "Дөрес булмаган аутентификация җавабы"
+
+msgid "Monitor hardware access requires root"
+msgstr "Монитор җиһазларына керү root таләп итә"
+
+msgid "Invalid monitor request"
+msgstr "Режим дөрес түгел"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Монитор дөрес булмаган яктылык арасы кайтарды"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Монитор бу үзенчәлек өчен язарга мөмкин идарә тәкъдим итми"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Кыйммәт хупланган монитор идарәсе арасыннан тыш"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Монитор өзелде яки таныклыгы үзгәрде"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Монитор соралган яктылыкны кулланмады"
+
+msgid "This profile does not match the selected display"
+msgstr "Бу профиль сайланган экранга туры килми"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Профильдә монитор үзенчәлегенең кабатлануы бар"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Профильдә торгызып булмаган үзенчәлек бар"
+
+msgid "A driver operation is already running"
+msgstr "Көйләүләр хезмәте инде эшли"
+
+msgid "PC setup is not pending"
+msgstr "Компьютер көйләве көтүдә түгел"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "NVIDIA initramfs әзерләү x86_64 өстендә root таләп итә"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA төп модуле җитми"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Элемент хезмәте яки юлы дөрес түгел"
+
+msgid "Invalid initramfs path"
+msgstr "Элемент хезмәте яки юлы дөрес түгел"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs җитми"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA йөкләнеш язмаларын күчерү root таләп итә"
+
+msgid "No GRUB configuration was found"
+msgstr "Йөкләнеш көйләве мәшгуль"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU ирекгә чыгаруны үзгәртмас элек NVIDIA драйверын урнаштырыгыз"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Йөкләү язмалары UFlinux көйләвенә охшамый"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Йөкләнеш исемлеге генераторы бер дә язма бирмәде"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard йөкләнеш язмасы табылмады"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+"NVIDIA йөкләнеш язмаларында дөрес булмаган GPU ирекгә чыгару максаты бар"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Бу гамәл өчен рөхсәт кагыйдәсе билгеләнмәгән"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Администратор рөхсәте кире кагылды яки башкарылмады"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Система хезмәтен root буларак D-Bus аша активлаштырырга кирәк"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Сәгатьне куймас элек автоматик вакытны сүндерегез"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Дата 1970 белән 9999 арасында булырга тиеш"
+
+msgid "The kernel rejected the clock change"
+msgstr "Төп модуль сәгать үзгәртүен кире какты"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux NVIDIA драйверын йөкләп алачак. Куллану өчен урнаштырудан соң яңадан "
-"йөкләгез. Стандарт kernel йөкләү менюсында кулланыла торган булып кала."
+"1–32 байтлы SSID һәм 8–63 символлы яшерен сүз кулланыгыз, ә ачык челтәрдә "
+"яшерен сүзсез калдырыгыз"
+
+msgid "Unknown operation"
+msgstr "Билгесез гамәл"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Урнаштырылган IANA вакыт зонасын сайлагыз"
+
+msgid "Timezone data is unavailable"
+msgstr "Тавыш мөмкин түгел"
+
+msgid "Unknown timezone"
+msgstr "Билгесез гамәл"
+
+msgid "Invalid timezone data"
+msgstr "Дөрес булмаган вакыт зонасы мәгълүматлары"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Сакланган халәт каталогы символ сылтавы булырга тиеш түгел"
+
+msgid "Invalid certificate path"
+msgstr "Элемент хезмәте яки юлы дөрес түгел"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Дөрес булмаган сакланган сертификат идентификаторы"
+
+msgid "Power management is busy"
+msgstr "Туклану идарәсе мәшгуль"
+
+msgid "TLP is not installed"
+msgstr "TLP урнаштырылмаган"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP соралган куәт профилен хәбәр итмәде"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Бу системада йоклау мөмкин түгел; Сүндерү яки Берни дә эшләмәү сайлагыз"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Бу системада йоклау мөмкин түгел"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Система куәт ингибиторларын тикшереп булмады"
+
+msgid "A running application is blocking this power action"
+msgstr "Эшләп торган кушымта бу куәт гамәлен тоткарлый"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Бу образда CUPS сынау бите җитми"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "1 дән 127 гә кадәр символлы принтер исеме кулланыгыз"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Принтер исеме хәреф яки саннан башланырга тиеш"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Принтер исемендә хәрефләр, саннар, нокта, аскы сызык яки дефис кына "
+"кулланыгыз"
+
+msgid "The device address is not usable"
+msgstr "Җиһаз адресын кулланып булмый"
+
+msgid "Choose a supported device address from the list"
+msgstr "Исемлектән хупланган җиһаз адресын сайлагыз"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS принтерны кире какты. Аддресны тикшереп, яңадан сынагыз."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Сканер көйләвен әзерләп булмый"
+
+msgid "Invalid ConnMan service list"
+msgstr "Дөрес булмаган VPN тоташулары исемлеге"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Бер тоташуга иң күбе 32 өстәмә маршрут хуплана"
+
+msgid "Route worker unavailable"
+msgstr "Торак мөмкин түгел"
+
+msgid "Route worker failed"
+msgstr "Монитор эшчесе уңышсыз булды"
+
+msgid "Simulated authorization loss"
+msgstr "Рөхсәт югалуның модельләштерелгән очрагы"
+
+msgid "Invalid network interface"
+msgstr "Тапшыру дөрес түгел"
+
+msgid "Network interface disappeared"
+msgstr "Челтәр интерфейсы югалды"
+
+msgid "Invalid route"
+msgstr "Режим дөрес түгел"
+
+msgid "Invalid prefix"
+msgstr "Дөрес булмаган маршрут префиксы"
+
+msgid "Invalid gateway"
+msgstr "IPv4 шлюзы"
+
+msgid "No route acknowledgement received"
+msgstr "Маршрут раслауы алынмады"
+
+msgid "An equivalent route already exists"
+msgstr "Тиң маршрут инде бар"
+
+msgid "Install UFlinux on this computer"
+msgstr "Бу компьютерга UFlinux урнаштыру"
+
+#~ msgid "Refresh"
+#~ msgstr "Яңарту"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Boot бүлекчәсе FAT32 булырга тиеш"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC PReP boot бүлекчәсен таләп итә"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Дискта туры килүче BIOS boot структурасы юк"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Сайланган дискта аерым туры килүче тамыр һәм boot бүлекләрен сайлагыз"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Әзерләнгән тамыр бүлеген сайлагыз"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Тамыр файл системасы"
+
+#~ msgid "Root and boot"
+#~ msgstr "Тамыр һәм boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Төп бүлек"
+
+#~ msgid "Boot partition"
+#~ msgstr "Йөкләү бүлеге"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Йөкләү файллары һәм йөкләүче секторлары алыштырылырга мөмкин."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Әзерләнгән бүлекләрне куллану"
+
+#~ msgid "Setup complete"
+#~ msgstr "Куелдыру тәмамланды"
+
+#~ msgid "Get Started"
+#~ msgstr "Башлау"
+
+#~ msgid "Finish setup"
+#~ msgstr "Куелдыруны тәмамлау"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr ""
+#~ "Куелдыру башка консольдә актив. Аны анда тәмамлагыз яки «Исәнмесез» "
+#~ "экранына кайтыгыз."
+
+#~ msgid "Continue"
+#~ msgstr "Дәвам итү"
+
+#~ msgid "Getting ready"
+#~ msgstr "Әзерләнә"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "Wi-Fi ны ялгызыгыз"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Тармакларны эзләү"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "Урнаштыру инглиз телендә дәвам итәчәк. Сездәге өстәл сайланган телне "
+#~ "кулланачак."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Клавиатураны тикшерү өчен монда языгыз"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "Дәвам итү өчен яңа хисап язмасыгыз белән керегез."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "UFlinux урнаштыру"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "Башлау өчен телегезне сайлагыз."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "Дата, вакыт һәм саннар ничек күренергә тиешлеген сайлагыз."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "Сүзләрне кертердән алда клавиатураны сынап карый аласыз."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr ""
+#~ "Программаларны йөкләү өчен хәзер тоташыгыз яки анлайн булмаганда дәвам "
+#~ "итегез."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "Сүзләр өчен кимендә сигез тамга кулланыгыз."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr "Сез теләгән программаларны сайлагыз. Соңрак тагын өстәп була."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "Үзгәртү өчен параметрны сайлагыз."
+
+#~ msgid "You're all set"
+#~ msgstr "Барысы да әзер"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "Сездәге UFlinux өстәле әзер."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "Урнаштыру тәмамланганчы компьютерыгызны сүндермәгез."
+
+#~ msgid "Power Off"
+#~ msgstr "Сүндерү"

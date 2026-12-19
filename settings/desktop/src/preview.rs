@@ -3,6 +3,11 @@
 use super::Panel;
 use crate::thumbnails;
 use gtk::{gdk, prelude::*};
+
+/// Marks a literal as interface text for the message extractor; see `desktop/src/panel.rs`.
+const fn mark(text: &str) -> &str {
+    text
+}
 use std::{
     cell::{Cell, RefCell},
     rc::{Rc, Weak},
@@ -379,15 +384,15 @@ fn add_navigation(content: &gtk::Box, scroll: &gtk::ScrolledWindow) {
     content.add_controller(wheel);
 
     for (forward, icon, name) in [
-        (false, "go-previous-symbolic", "Previous window"),
-        (true, "go-next-symbolic", "Next window"),
+        (false, "go-previous-symbolic", mark("Previous window")),
+        (true, "go-next-symbolic", mark("Next window")),
     ] {
         let button = gtk::Button::from_icon_name(icon);
         button.add_css_class("uflinux-preview-nav");
         button.set_width_request(NAV_WIDTH);
         button.set_valign(gtk::Align::Center);
-        button.set_tooltip_text(Some(name));
-        button.update_property(&[gtk::accessible::Property::Label(name)]);
+        button.set_tooltip_text(Some(&crate::tr(name)));
+        button.update_property(&[gtk::accessible::Property::Label(&crate::tr(name))]);
         if forward {
             content.append(&button);
         } else {

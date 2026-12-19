@@ -22,39 +22,13 @@ msgstr "uflinux-install: cha do dh'fhàg an ceum a dh'fhàillig lorg sam bith"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: stad an ceum a dh'fhàillig às dèidh:"
 
-msgid "Unsupported root filesystem"
-msgstr "Siostam faidhle freumh nach eil air a chumail taice"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Chan urrainn don kernel a tha a' ruith {requested} a mhuinchill; bidh an "
-"t-inneal seo air a stàladh mar {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Chan urrainn don kernel a tha a' ruith {requested} a mhuinchill, agus chan "
-"eil siostam faidhle freumh sam bith a sgrìobhas an stàlaichear seo ri "
-"fhaighinn"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Chan eil am kernel a tha a' ruith a' cumail taic ri gin de na siostaman "
-"faidhle sin: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: chan eil var/log/apk.log sam bith anns an targaid"
 
 msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
 msgstr ""
-"uflinux-install: chan eil mearachdan no rabhaidhean sam bith ann an "
-"var/log/apk.log"
+"uflinux-install: chan eil mearachdan no rabhaidhean sam bith ann an var/log/"
+"apk.log"
 
 msgid "uflinux-install: last apk log records:"
 msgstr "uflinux-install: na clàran log apk mu dheireadh:"
@@ -73,8 +47,7 @@ msgstr "{path} feumar a chur suas mar {filesystem}"
 
 #, python-brace-format
 msgid "{path} must be writable and have a filesystem UUID"
-msgstr ""
-"{path} feumar a bhith sgrìobhaidh agus feumaidh e siostam faidhle UUID"
+msgstr "{path} feumar a bhith sgrìobhaidh agus feumaidh e siostam faidhle UUID"
 
 #, python-brace-format
 msgid "{path} must be backed by a block device"
@@ -87,18 +60,22 @@ msgstr ""
 "MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
-msgstr ""
-"BIOS air MBR feumaidh co-dhiù 1 MiB a bhith ann mus tig a' chiad roinn"
+msgstr "BIOS air MBR feumaidh co-dhiù 1 MiB a bhith ann mus tig a' chiad roinn"
 
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
 msgstr ""
-"/boot feumar a bhith na roinn siostaim EFI ceangailte gu dìreach leis an "
-"t-seòrsa roinne EFI"
+"/boot feumar a bhith na roinn siostaim EFI ceangailte gu dìreach leis an t-"
+"seòrsa roinne EFI"
 
 msgid "Run this installer with doas from the live session"
 msgstr "Ruith an stàlaichear seo le doas bhon t-seisean beò"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Bidh stàladh OEM a' cur suidheachaidhean pearsanta dheth gu a' chiad "
+"thòiseachadh"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Tagh ainm neach-cleachdaidh àbhaisteach seach root, live, no greetd"
@@ -109,15 +86,15 @@ msgstr "Ainm òstair mì-dhligheach"
 
 msgid "Refusing to use a live system directory as the installation root"
 msgstr ""
-"A' diùltadh clàr-stiùiridh siostaim beò a chleachdadh mar fhreumh an "
-"stàlaidh"
+"A' diùltadh clàr-stiùiridh siostaim beò a chleachdadh mar fhreumh an stàlaidh"
 
 msgid "/boot must be a separate filesystem"
 msgstr "/boot feumar a bhith na shiostam faidhle air leth"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"Feumaidh am freumh targaid a bhith falamh ach a-mhàin boot agus lost+found"
+"Feumaidh freumh targaid a bhith falamh ach a-mhàin dachaigh, tòiseachadh "
+"agus lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -167,6 +144,9 @@ msgstr "Chan urrainnear clàr roinnean diosg tòiseachaidh BIOS a sgrùdadh"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot feumaidh e a bhith FAT32"
 
+msgid "Target home must be empty"
+msgstr "Feumaidh dachaigh targaid a bhith falamh"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA chaidh bathar-cruaidh atharrachadh bho lèirmheas"
 
@@ -175,41 +155,14 @@ msgstr ""
 "UEFI chan eil caochladairean rim faighinn; tòisich an stàlaichear ann am "
 "modh UEFI"
 
-msgid "Unsupported software suite"
-msgstr "Seata bathar-bog nach eilear a' toirt taic dha"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "Chan eil stòr meadhan stàlaidh soidhnichte rim faighinn"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Tha stòr kernel a' mheadhain stàlaidh a dhìth"
 
-msgid "Preparing storage"
-msgstr "A' ullachadh stòraidh"
-
-msgid "Installing base system"
-msgstr "A' stàladh an t-siostaim bhunaiteach"
-
-msgid "Installing NVIDIA drivers"
-msgstr "A' stàladh draibhearan NVIDIA"
-
-msgid "Installing software suites"
-msgstr "A' stàladh sheataichean bathar-bog"
-
-msgid "Configuring the system"
-msgstr "A' rèiteachadh an t-siostaim"
-
-msgid "Finishing installation"
-msgstr "A' crìochnachadh an stàlaidh"
-
-msgid "Could not install optional software"
-msgstr "Cha deach bathar-bog roghnach a stàladh"
-
-msgid "Retry? [y/N] "
-msgstr "Feuch a-rithist? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA tha an kernel a dhìth"
+msgid "Signed installation media index is missing"
+msgstr "Tha clàr-amais soidhnichte a’ mheadhain stàlaidh a dhìth"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA tha initramfs a dhìth"
@@ -217,9 +170,18 @@ msgstr "NVIDIA tha initramfs a dhìth"
 msgid "Unexpected boot menu layout"
 msgstr "Cruth clàr-tòiseachaidh ris nach robh dùil"
 
-msgid "Live account contamination detected; do not boot this installation"
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Dì-ghnàthachadh GPU NVIDIA neo-èiginneach"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
 msgstr ""
-"Chaidh truailleadh cunntais Live a lorg; na tòisich air an stàladh seo"
+"Cha b' urrainn suidheachaidhean lìonra air an sàbhaladh a ghluasad. Suidhich "
+"do cheangal ann an Roghainnean."
+
+msgid "Live account contamination detected; do not boot this installation"
+msgstr "Chaidh truailleadh cunntais Live a lorg; na tòisich air an stàladh seo"
 
 msgid "Installed kernel modules are missing; cannot build initramfs"
 msgstr ""
@@ -249,6 +211,11 @@ msgstr "Taisbean am teachdaireachd cuideachaidh seo agus fàg."
 msgid "Mount point of the installation root."
 msgstr "Puing cheangail freumh an stàlaidh."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Leig leis an neach-seilbh an rèiteachadh a chrìochnachadh aig a' chiad "
+"thòiseachadh."
+
 msgid "User name for the new account."
 msgstr "Ainm neach-cleachdaidh airson a' chunntais ùir."
 
@@ -260,13 +227,6 @@ msgstr "An diosg gu lèir a chleachdar airson am bootloader."
 
 msgid "Select the boot mode."
 msgstr "Tagh am modh tòiseachaidh."
-
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Siostam faidhle freumh; am fear as urrainn do kernel an inneil seo a "
-"cheangal, le XFS mar roghainn, mura tèid a thoirt seachad"
 
 msgid "Print the installation plan and exit."
 msgstr "Clò-bhuail am plana stàlaidh agus fàg."
@@ -281,12 +241,18 @@ msgstr ""
 "Far-loidhne. Stàlaich an draibhear NVIDIA nas fhaide air adhart ann an "
 "Ruidhlichean."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Thèid suidheachaidhean lìomra air an sàbhaladh agus creideasan a chòipeadh "
+"chun an coimpiutair seo."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Faodar faidhlichean a th’ ann mar-thà ann an siostam faidhlichean boot na targaide a chur nan àite.\n"
+"Faodar faidhlichean a th’ ann mar-thà ann an siostam faidhlichean boot na "
+"targaide a chur nan àite.\n"
 "Cuir a-steach {confirmation} gus a stàladh: "
 
 msgid "Installation cancelled"
@@ -310,42 +276,72 @@ msgstr "Tha stàladh eile de UFLinux mar-thà a' ruith"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
-"Stàladh deiseil. Dì-cheangail na siostaman faidhle targaide mus ath-thòisich"
-" thu."
+"Stàladh deiseil. Dì-cheangail na siostaman faidhle targaide mus ath-thòisich "
+"thu."
 
+msgid "Unsupported software suite"
+msgstr "Seata bathar-bog nach eilear a' toirt taic dha"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Leig leis an neach-seilbh an rèiteachadh a chrìochnachadh aig a' chiad "
-"thòiseachadh."
+msgid "Preparing storage"
+msgstr "A' ullachadh stòraidh"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Bidh stàladh OEM a' cur suidheachaidhean pearsanta dheth gu a' chiad "
-"thòiseachadh"
+msgid "Installing base system"
+msgstr "A' stàladh an t-siostaim bhunaiteach"
 
-msgid "Signed installation media index is missing"
-msgstr "Tha clàr-amais soidhnichte a’ mheadhain stàlaidh a dhìth"
+msgid "Installing NVIDIA drivers"
+msgstr "A' stàladh draibhearan NVIDIA"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Cha b' urrainn suidheachaidhean lìonra air an sàbhaladh a ghluasad. Suidhich "
-"do cheangal ann an Roghainnean."
+msgid "Installing software suites"
+msgstr "A' stàladh sheataichean bathar-bog"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Thèid suidheachaidhean lìomra air an sàbhaladh agus creideasan a chòipeadh "
-"chun an coimpiutair seo."
+msgid "Configuring the system"
+msgstr "A' rèiteachadh an t-siostaim"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Feumaidh freumh targaid a bhith falamh ach a-mhàin dachaigh, tòiseachadh agus"
-" lost+found"
+msgid "Finishing installation"
+msgstr "A' crìochnachadh an stàlaidh"
 
-msgid "Target home must be empty"
-msgstr "Feumaidh dachaigh targaid a bhith falamh"
+msgid "Could not install optional software"
+msgstr "Cha deach bathar-bog roghnach a stàladh"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Dì-ghnàthachadh GPU NVIDIA neo-èiginneach"
+msgid "Retry? [y/N] "
+msgstr "Feuch a-rithist? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Siostam faidhle freumh nach eil air a chumail taice"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Chan urrainn don kernel a tha a' ruith {requested} a mhuinchill; bidh an "
+#~ "t-inneal seo air a stàladh mar {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Chan urrainn don kernel a tha a' ruith {requested} a mhuinchill, agus "
+#~ "chan eil siostam faidhle freumh sam bith a sgrìobhas an stàlaichear seo "
+#~ "ri fhaighinn"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Chan eil am kernel a tha a' ruith a' cumail taic ri gin de na siostaman "
+#~ "faidhle sin: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Feumaidh am freumh targaid a bhith falamh ach a-mhàin boot agus lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA tha an kernel a dhìth"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Siostam faidhle freumh; am fear as urrainn do kernel an inneil seo a "
+#~ "cheangal, le XFS mar roghainn, mura tèid a thoirt seachad"

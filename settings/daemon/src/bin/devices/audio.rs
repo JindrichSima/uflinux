@@ -9,13 +9,23 @@ use super::*;
 use std::os::unix::process::CommandExt;
 use std::{fs::File, io::Write, os::fd::FromRawFd, process::Command, time::Duration};
 const ANC: [&str; 3] = ["Off", "ANC", "Ambient"];
+/// The Motion's equalizer presets. A marked label is a call, and a call inside an array literal
+/// stops the compiler from promoting it, so the list the window draws is a const.
+const MOTION_EQ: [&str; 5] = [
+    crate::mark("Bass Up"),
+    crate::mark("Bass Off"),
+    crate::mark("Voice"),
+    crate::mark("Heavy"),
+    crate::mark("Classic"),
+];
 fn address(s: &str) -> Result<[u8; 6]> {
     let data: Vec<_> = s
         .split(':')
         .rev()
         .map(|n| u8::from_str_radix(n, 16))
         .collect::<std::result::Result<_, _>>()?;
-    data.try_into().map_err(|_| "Invalid address".into())
+    data.try_into()
+        .map_err(|_| crate::mark("Invalid address").into())
 }
 // Parse the class and protocol sections of the same SDP record. A
 // vendor UUID beginning with 0000 does not imply a Bluetooth short UUID.
@@ -36,7 +46,10 @@ fn channel(records: &str, uuid: &str) -> Option<u8> {
                 classes = false;
                 rfcomm = false;
             }
-            _ if line.starts_with("Service ") || line.ends_with("List:") || line.is_empty() => {
+            _ if line.starts_with(crate::mark("Service "))
+                || line.ends_with("List:")
+                || line.is_empty() =>
+            {
                 (classes, matched, protocols, rfcomm) = (false, false, false, false);
             }
             _ if classes => {
@@ -148,7 +161,7 @@ fn connect(r: &Request) -> Result<File> {
         let p = profiles
             .iter()
             .find(|p| p["profile"] == r.profile)
-            .ok_or("Unknown model")?;
+            .ok_or(crate::mark("Unknown model"))?;
         let uuids: Vec<_> = p["uuids"]
             .as_array()
             .unwrap()
@@ -295,7 +308,7 @@ fn samsung_read(reader: &mut impl Read, accept: impl Fn(&[u8]) -> bool) -> Resul
             pos = end + 1;
         }
     }
-    Err("No matching Samsung message".into())
+    Err(crate::mark("No matching Samsung message").into())
 }
 fn nothing(mut v: Vec<u8>) -> Vec<u8> {
     let mut crc = 0xffffu16;
@@ -353,7 +366,7 @@ fn recv(f: &mut File, sign: &[u8], min: usize) -> Result<Vec<u8>> {
             return Ok(data.split_off(pos));
         }
     }
-    Err("No recognized device response".into())
+    Err(crate::mark("No recognized device response").into())
 }
 fn idx(options: &[&str], v: &str) -> Result<u8> {
     options
@@ -372,9 +385,9 @@ fn samsung_parts(model: Option<u16>, p: &[u8]) -> Vec<Control> {
     };
     let mut parts = vec![];
     for (id, label, n, mask, present) in [
-        ("left", "Left", p[2], 16, p[6] >> 4 != 0),
-        ("right", "Right", p[3], 4, p[6] & 15 != 0),
-        ("case", "Case", p[7], 1, true),
+        ("left", crate::mark("Left"), p[2], 16, p[6] >> 4 != 0),
+        ("right", crate::mark("Right"), p[3], 4, p[6] & 15 != 0),
+        ("case", crate::mark("Case"), p[7], 1, true),
     ] {
         let charging = flags.map(|b| b & mask != 0);
         if n > 100 || !present && charging != Some(true) {
@@ -435,18 +448,18 @@ fn buds_settings(model: Option<u16>, p: &[u8]) -> Vec<BudsSetting> {
         134,
         &[
             "Balanced",
-            "Bass boost",
-            "Smooth",
+            crate::mark("Bass boost"),
+            crate::mark("Smooth"),
             "Dynamic",
-            "Clear",
-            "Treble boost",
-            "Custom",
+            crate::mark("Clear"),
+            crate::mark("Treble boost"),
+            crate::mark("Custom"),
         ],
         "Sound",
     );
     add(
         "one_bud",
-        "Noise control with one earbud",
+        crate::mark("Noise control with one earbud"),
         28,
         111,
         toggle,
@@ -455,47 +468,68 @@ fn buds_settings(model: Option<u16>, p: &[u8]) -> Vec<BudsSetting> {
     if matches!(model, Some(359..=361)) {
         add(
             "ambient_level",
-            "Ambient level",
+            crate::mark("Ambient level"),
             23,
             132,
             &["0", "1", "2", "3", "4"],
             "Sound",
         );
-        add("conversation", "Voice detect", 26, 122, toggle, "Sound");
+        add(
+            "conversation",
+            crate::mark("Voice detect"),
+            26,
+            122,
+            toggle,
+            "Sound",
+        );
         add(
             "conversation_delay",
-            "Resume after",
+            crate::mark("Resume after"),
             27,
             123,
             &["5 s", "10 s", "15 s"],
             "Sound",
         );
-        add("auto_pause", "Pause when removed", 46, 108, toggle, "Sound");
-        add("siren", "Siren detection", 52, 222, toggle, "Sound");
+        add(
+            "auto_pause",
+            crate::mark("Pause when removed"),
+            46,
+            108,
+            toggle,
+            "Sound",
+        );
+        add(
+            "siren",
+            crate::mark("Siren detection"),
+            52,
+            222,
+            toggle,
+            "Sound",
+        );
     }
     add(
         "sidetone",
-        "Ambient sound during calls",
+        crate::mark("Ambient sound during calls"),
         33,
         139,
         toggle,
-        "Calls",
+        crate::mark("Calls"),
     );
     add(
         "seamless",
-        "Seamless connection",
+        crate::mark("Seamless connection"),
         19,
         175,
         toggle,
-        "General",
+        crate::mark("General"),
     );
     add(
         "reminder",
-        "Neck stretch reminder",
+        crate::mark("Neck stretch reminder"),
         38,
         201,
         toggle,
-        "General",
+        crate::mark("General"),
     );
     list
 }
@@ -558,7 +592,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
                     }
                 }
             }
-            return Err("Missing watch response".into());
+            return Err(crate::mark("Missing watch response").into());
         }
         "samsung" => {
             let status =
@@ -580,14 +614,14 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
                     .iter_mut()
                     .find(|setting| setting.control.id == r.id)
                 else {
-                    return Err("Unsupported command".into());
+                    return Err(crate::mark("Unsupported command").into());
                 };
                 let n = setting
                     .control
                     .choices
                     .iter()
                     .position(|v| v == &r.value)
-                    .ok_or("Unsupported value")? as u8;
+                    .ok_or(crate::mark("Unsupported value"))? as u8;
                 let command = setting.command;
                 f.write_all(&samsung_frame(&[command, n]))?;
                 samsung_read(&mut f, |msg| {
@@ -612,7 +646,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             }))?;
             let p = recv(&mut f, &hex("09ff0000010101"), if motion { 36 } else { 48 })?;
             if motion {
-                choices = &["Bass Up", "Bass Off", "Voice", "Heavy", "Classic"];
+                choices = &MOTION_EQ;
                 id = "eq";
                 label = "Equalizer";
                 current = Some(p[35]);
@@ -670,7 +704,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
                 format!("{}.{}.{}", p[15], p[16], p[17]),
             ));
             id = "ambient";
-            label = "Sound through";
+            label = crate::mark("Sound through");
             choices = &["Off", "On"];
             if set {
                 write = hex("ff010001000a0798");
@@ -724,7 +758,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             f.write_all(&hex("aa0700000601010000"))?;
             let p = recv(&mut f, &hex("068101"), 11)?;
             if p[5] != 0 {
-                return Err("Battery read rejected".into());
+                return Err(crate::mark("Battery read rejected").into());
             }
             for (i, pair) in p[7..]
                 .chunks_exact(2)
@@ -747,11 +781,15 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             let pos = p
                 .windows(2)
                 .position(|w| w[0] == 2 && matches!(w[1], 2 | 3))
-                .ok_or("Missing levels")?;
+                .ok_or(crate::mark("Missing levels"))?;
             for (i, b) in p[pos + 2..].iter().take(p[pos + 1] as usize).enumerate() {
                 if *b <= 100 {
                     controls.push(level(
-                        ["Left", "Right", "Case"][i],
+                        [
+                            crate::mark("Left"),
+                            crate::mark("Right"),
+                            crate::mark("Case"),
+                        ][i],
                         ["left", "right", "case"][i],
                         *b,
                     ));
@@ -766,9 +804,9 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
                 "filter",
                 "Active noise filter",
                 match filter {
-                    0 => "Off",
-                    1..=4 => "ANC",
-                    _ => "Ambient",
+                    0 => crate::mark("Off"),
+                    1..=4 => crate::mark("ANC"),
+                    _ => crate::mark("Ambient"),
                 },
             )]);
         }
@@ -777,9 +815,9 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
             recv(&mut f, &hex("000a83000003"), 6)?;
             f.write_all(&hex("ff030001001d1a0101"))?;
             let p = recv(&mut f, &hex("001d1b0101"), 6)?;
-            return Ok(vec![level("earbud", "Earbud battery", p[5])]);
+            return Ok(vec![level("earbud", crate::mark("Earbud battery"), p[5])]);
         }
-        _ => return Err("Unknown codec".into()),
+        _ => return Err(crate::mark("Unknown codec").into()),
     }
     if current.is_some_and(|n| n as usize >= choices.len())
         || (current.is_none() && !matches!(profile, "apple" | "cambridge" | "samsung" | "pixel"))
@@ -788,7 +826,7 @@ fn protocol(r: &Request, mut f: File) -> Result<Vec<Control>> {
     }
     if set && !(profile == "samsung" && r.id != "noise") {
         if r.id != id || write.is_empty() || ack.is_empty() {
-            return Err("Unsupported command".into());
+            return Err(crate::mark("Unsupported command").into());
         }
         let n = idx(choices, &r.value)?;
         f.write_all(&write)?;

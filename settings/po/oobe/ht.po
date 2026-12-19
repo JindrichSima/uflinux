@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Restart"
+msgstr "Redemare"
+
+msgid "Shut down"
+msgstr "Fèmen"
+
 msgid "Installer request too large"
 msgstr "Demann enstale a twò gwo"
 
@@ -84,8 +90,7 @@ msgstr "Etenn òdinatè a"
 msgid "Finish setup"
 msgstr "Fini konfigirasyon an"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Konfigirasyon an ap fèt sou yon lòt konsòl. Fini l sou konsòl sa a oswa "
 "retounen sou ekran Byenveni an."
@@ -279,20 +284,14 @@ msgstr "Tradiksyon disponib"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Deplase · Enter Chwazi · Esc Anile"
 
-msgid "Type here to test your keyboard"
-msgstr "Tape isit la pou teste klavye ou"
+msgid "Keyboard layout unavailable"
+msgstr "Dispòz klavye a pa disponib"
 
 msgid "Sign in with your new account to continue."
 msgstr "Konekte ak nouvo kont ou a pou kontinye."
 
 msgid "UFlinux Setup"
 msgstr "Konfigirasyon UFlinux"
-
-msgid "Power"
-msgstr "Enèji"
-
-msgid "Restart"
-msgstr "Redemare"
 
 msgid "Choose your language to get started."
 msgstr "Chwazi lang ou pou kòmanse."
@@ -322,14 +321,8 @@ msgstr "Ou pare"
 msgid "Your UFlinux desktop is ready."
 msgstr "Biwo UFlinux ou pare."
 
-msgid "Connected"
-msgstr "Konekte"
-
-msgid "Disconnected"
-msgstr "Dez konekte"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Enèji"
 
 msgid "Regional preview"
 msgstr "Aperçu rejyonal"
@@ -358,29 +351,17 @@ msgstr "Chèche pa non oswa kod"
 msgid "Clear search"
 msgstr "Efase rechèch la"
 
-msgid "Keyboard layout unavailable"
-msgstr "Dispòz klavye a pa disponib"
-
 msgid "Partially translated · English fallback"
 msgstr "Tradwi an pati · Rezèv angle"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ap sèvi ak anglè kote tradiksyon yo poko disponib"
 
-msgid "Resume setup with the original user name"
-msgstr "Kontinye konfigirasyon an ak non itilizatè ou te chwazi okòmansman an"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Chwazi yon non itilizatè ki poko itilize"
-
-msgid "Power Off"
-msgstr "Etenn òdinatè a"
-
-msgid "Shut down"
-msgstr "Fèmen"
-
 msgid "Connections"
 msgstr "Koneksyon"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -391,8 +372,8 @@ msgstr "Rezo a dezaktive"
 msgid "No network adapters found"
 msgstr "Pa jwenn okenn adaptè rezo"
 
-msgid "Refresh"
-msgstr "Ranfrèch"
+msgid "Scan"
+msgstr "Skane"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Sèvi ak boutòn materyèl la pou aktive Wi-Fi."
@@ -411,9 +392,6 @@ msgstr "Antrepriz Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Rezo ki disponib"
-
-msgid "Scan"
-msgstr "Skane"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan konfigire koneksyon kab otomatikman."
@@ -436,20 +414,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Koneksyon VPN"
 
+msgid "Connected"
+msgstr "Konekte"
+
 msgid "Connecting…"
 msgstr "Ap konekte…"
 
 msgid "Connection failed"
 msgstr "Koneksyon an echwe"
 
+msgid "Disconnected"
+msgstr "Dez konekte"
+
 msgid "Remove"
 msgstr "Retire"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Yo pral retire {profile} nan lis la. Fichye ou enpòte a rete kote li ye a, "
+"konsa ou ka ajoute l ankò."
+
+msgid "Remove this VPN connection?"
+msgstr "Retire koneksyon VPN sa a?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigirasyon an manke yon valè [Interface]"
 
 msgid "Open"
 msgstr "Ouvri"
 
 msgid "Import WireGuard configuration"
 msgstr "Enpòte konfigirasyon WireGuard la"
+
+msgid "Cannot read the configuration"
+msgstr "Pa kapab li konfigirasyon an"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigirasyon an dwe tèks UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Fichye konfigirasyon an twò gwo"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; yo te atann yon konfigirasyon kliyan WireGuard avèk [Interface] ak "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Konfime koneksyon VPN an"
@@ -459,6 +474,36 @@ msgid ""
 msgstr ""
 "Revize tunèl la anvan ou anrejistre l. ConnMan kenbe l epi li konekte lè ou "
 "mande l."
+
+msgid "Name"
+msgstr "Non"
+
+msgid "Endpoint host"
+msgstr "Sèvè bout la"
+
+msgid "Private key"
+msgstr "Kle prive"
+
+msgid "Server public key"
+msgstr "Kle piblik sèvè a"
+
+msgid "Tunnel address"
+msgstr "Adrès tinèl la"
+
+msgid "Allowed IPs"
+msgstr "IP ki pèmèt"
+
+msgid "Preshared key (optional)"
+msgstr "Kle pataje davans (opsyonèl)"
+
+msgid "Local port (optional)"
+msgstr "Pò lokal (opsyonèl)"
+
+msgid "Endpoint port (optional)"
+msgstr "Pò pwen fen (opsyonèl)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Segond pou kenbe koneksyon an (opsyonèl)"
 
 msgid "Save VPN connection"
 msgstr "Anrejistre koneksyon VPN an"
@@ -478,6 +523,11 @@ msgstr "Pa jwenn okenn rezo Wi-Fi"
 msgid "No wired connections"
 msgstr "Pa gen koneksyon kab"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} lòt rezo pa nan lis la"
+
 msgid "Wi-Fi authentication"
 msgstr "Otorizasyon Wi-Fi"
 
@@ -491,12 +541,31 @@ msgstr "Fraz sekirite"
 msgid "Join hidden Wi-Fi"
 msgstr "Antre nan rezo kache Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Non rezo a (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Laise mot de pas la vid pou yon rezo ki louvri. Ou bezwen non rezo a "
 "egzakteman."
+
+msgid "Connection"
+msgstr "Koneksyon"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 aktyèl: {v4}\n"
+"IPv6 aktyèl: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Pa disponib"
 
 msgid "Connect automatically"
 msgstr "Konekte otomatikman"
@@ -507,8 +576,32 @@ msgstr "Adrès, DNS ak pwoksi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adrès IPv4"
+
+msgid "Netmask"
+msgstr "Mas rezo a"
+
+msgid "IPv4 gateway"
+msgstr "Pòt IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adrès IPv6"
+
+msgid "Prefix length"
+msgstr "Longè prefiks la"
+
+msgid "IPv6 gateway"
+msgstr "Pòt IPv6"
+
+msgid "DNS servers"
+msgstr "Sèvè DNS"
+
+msgid "Search domains"
+msgstr "Domèn rechèch"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -519,6 +612,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Pwoksi"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Sèvè pwoksi"
+
+msgid "Proxy exceptions"
+msgstr "Eksepsyon pwoksi"
+
 msgid "Apply connection settings"
 msgstr "Applike paramèt koneksyon an"
 
@@ -527,6 +629,38 @@ msgstr "Wout adisyonèl…"
 
 msgid "Forget this connection"
 msgstr "Oubliye koneksyon sa a"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Yo pral bliye {network}, ansanm ak modpas ki te sove pou li a. W ap bezwen "
+"antre l ankò pou rekonekte."
+
+msgid "Automatic (DHCP)"
+msgstr "Otomatik (DHCP)"
+
+msgid "Manual"
+msgstr "Manyèl"
+
+msgid "Disabled"
+msgstr "Dezaktive"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Automatic (PAC)"
+msgstr "Otomatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sètifika"
 
 msgid "Additional routes"
 msgstr "Wout adisyonèl"
@@ -538,11 +672,35 @@ msgstr ""
 "Wout yo sove pou koneksyon sa a epi yo retabli lè li konekte. Sèlman wout yo "
 "kreye ak Paramèt UFlinux yo se yo ki retire."
 
+msgid "Reading the routes on this connection…"
+msgstr "Ap li wout sou koneksyon sa a…"
+
 msgid "Add route"
 msgstr "Ajoute wout"
 
 msgid "Save additional routes"
 msgstr "Sove wout adisyonèl yo"
+
+msgid "Every route needs a destination address."
+msgstr "Chak wout bezwen yon adrès destinasyon."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrik yon wout se yon nonm antye, tankou 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Yo pa t ka li wout yo ki te deja sove pou koneksyon sa a."
+
+msgid "Read the saved routes again"
+msgstr "Li wout ki sove yo ankò"
+
+msgid "Destination (CIDR)"
+msgstr "Destinasyon (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Pòt (opsyonèl)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Retire wout"
@@ -568,6 +726,9 @@ msgstr "Chwazi fichye…"
 msgid "Import certificate or private key"
 msgstr "Enpòte sètifika oswa kle prive"
 
+msgid "Cannot read certificate"
+msgstr "Pa ka li sètifika a"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi antrepriz"
 
@@ -578,15 +739,54 @@ msgstr ""
 "Vèifikasyon sèvo a obligatwa. Obyen sètifika CA a ak domèn sèvo a nan men "
 "administratè rezo ou."
 
+msgid "Network name"
+msgstr "Non rezo a"
+
 msgid "Authentication"
 msgstr "Otorizasyon"
+
+msgid "Identity"
+msgstr "Idantite"
+
+msgid "Anonymous identity (optional)"
+msgstr "Idantite anonim (opsyonèl)"
+
+msgid "Server domain"
+msgstr "Domèn sèvè a"
+
+msgid "CA certificate"
+msgstr "Sètifika CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Sètifika kliyan (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kle kliyan (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Modpas kle a (opsyonèl)"
 
 msgid "Save enterprise profile"
 msgstr "Sove pwofil antrepriz la"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Apre ou fin sove, skane epi konekte lè l sèvi avèk lis koneksyon an. ConnMan "
 "ap jere koneksyon an; iwd li pwofil pwoteje a."
+
+msgid "Resume setup with the original user name"
+msgstr "Kontinye konfigirasyon an ak non itilizatè ou te chwazi okòmansman an"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Chwazi yon non itilizatè ki poko itilize"
+
+#~ msgid "Refresh"
+#~ msgstr "Ranfrèch"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Tape isit la pou teste klavye ou"
+
+#~ msgid "Power Off"
+#~ msgstr "Etenn òdinatè a"

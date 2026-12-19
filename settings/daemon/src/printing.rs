@@ -75,7 +75,7 @@ fn apply(mut state: Printing, observed: PrintingObservation) -> Printing {
 async fn observe(system: &gio::DBusConnection) -> settings_core::Result<PrintingObservation> {
     let value = crate::printing::system(system, &PrintingSystemAction::Status {}).await?;
     serde_json::from_value(value)
-        .map_err(|_| "The printing helper reported an unreadable state".into())
+        .map_err(|_| crate::mark("The printing helper reported an unreadable state").into())
 }
 
 /// Forwards one privileged verb and returns the helper's reply.
@@ -88,7 +88,7 @@ pub async fn system(
     let request = serde_json::to_string(&settings_core::SystemAction::Printing {
         printing: operation.clone(),
     })
-    .map_err(|_| "Cannot encode the printing operation")?;
+    .map_err(|_| crate::mark("Cannot encode the printing operation"))?;
     let reply = bus::call(
         system,
         settings_core::SYSTEM_NAME,
@@ -100,9 +100,9 @@ pub async fn system(
     .await?;
     let raw = reply
         .get::<(String,)>()
-        .ok_or("Invalid printing system response")?
+        .ok_or(crate::mark("Invalid printing system response"))?
         .0;
-    serde_json::from_str(&raw).map_err(|_| "Invalid printing system response".into())
+    serde_json::from_str(&raw).map_err(|_| crate::mark("Invalid printing system response").into())
 }
 
 #[cfg(test)]

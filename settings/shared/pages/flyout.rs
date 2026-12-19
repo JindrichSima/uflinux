@@ -158,12 +158,13 @@ pub(super) fn switch(
     switch
 }
 
-/// Reserve one label column so that all tracks have the same endpoints.
+/// Reserve one label column so that all tracks have the same endpoints. The
+/// floor is CSS (`label.settings-slider`), not a character count: a device name
+/// that needs more room takes it instead of losing its end to an ellipsis.
 pub(super) fn slider_label(text: &str) -> gtk::Label {
     let name = label(text);
     name.set_hexpand(false);
-    name.set_width_chars(12);
-    name.set_max_width_chars(12);
+    name.add_css_class("settings-slider");
     name
 }
 
@@ -171,7 +172,8 @@ pub(super) fn percent(scale: &gtk::Scale) {
     scale.set_width_request(64);
     scale.set_valign(gtk::Align::Center);
     scale.set_value_pos(gtk::PositionType::Right);
-    scale.set_format_value_func(|_, value| format!("{value:.0}%"));
+    scale
+        .set_format_value_func(|_, value| format!("{}%", uflinux_locale::format::number(value, 0)));
     scale.add_css_class("quick-percent");
 }
 

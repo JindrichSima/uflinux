@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Frisian\n"
@@ -11,6 +12,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Ofstannen tusken finsters moatte tusken 0 en 128 pixels wêze"
+
 msgid "Screen"
 msgstr "Skerm"
 
@@ -19,6 +23,18 @@ msgstr "Finster (allinnich skermôfbylden)"
 
 msgid "Area"
 msgstr "Gebiet"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Kies enerzjybesparring, balansearre of prestaasje"
+
+msgid "Choose mitigations off or auto"
+msgstr "Kies mitigations off of auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Kies toane of ferstopje foar it opstartmenu"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Kies boot_menu menu of hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "Opnimmer is ôfsluten foardat it fersyk foltôge wie"
@@ -32,14 +48,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - skermôfbyld en skermopname\n"
 "\n"
@@ -49,17 +68,35 @@ msgstr ""
 "  uflinux-screencapture --record [opsjes]       Begjin mei opnimme\n"
 "\n"
 "Opsjes:\n"
-"  --target screen|window|area   Finster is allinnich foar skermôfbylden (standert: út ynstellingen)\n"
-"  --delay SEKUNDEN               Ekstra fertraging foarôfgeand oan opname (maks. 30)\n"
+"  --target screen|window|area   Finster is allinnich foar skermôfbylden "
+"(standert: út ynstellingen)\n"
+"  --delay SEKUNDEN               Ekstra fertraging foarôfgeand oan opname "
+"(maks. 30)\n"
 "  --stop                        Stopje de aktive opname\n"
 "  --silent                      Toan gjin melding by mislearren\n"
 "  -h, --help                    Toan dizze hëlpe\n"
 "\n"
-"Skermôfbylden en opnames brûke de map dy't ynsteld is yn Ynstellingen. As der dêr Finster\n"
-"ûntwurpen is, freget opnimme om in gebiet. Stjoer de opname fan 'e taakbal út."
+"Skermôfbylden en opnames brûke de map dy't ynsteld is yn Ynstellingen. As "
+"der dêr Finster\n"
+"ûntwurpen is, freget opnimme om in gebiet. Stjoer de opname fan 'e taakbal "
+"út."
+
+msgid "Screen recording"
+msgstr "Skermopname"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Bewarje as MP4, om't der gjin WebM-hardwareencoder beskikber is."
 
 msgid "--delay needs a value"
 msgstr "--delay hat in wearde nedich"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "ûnjildige fertraging: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "de fertraging mei op syn heechst {max} sekonden wêze"
 
 msgid "--target needs a value"
 msgstr "--target hat in wearde nedich"
@@ -100,9 +137,3 @@ msgstr "Skermopname"
 
 msgid "Take a screenshot or record the screen"
 msgstr "Meitsje in skermôfbyld of nim it skerm op"
-
-msgid "Screen recording"
-msgstr "Skermopname"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Bewarje as MP4, om't der gjin WebM-hardwareencoder beskikber is."

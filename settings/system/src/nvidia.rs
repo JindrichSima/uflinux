@@ -131,13 +131,12 @@ impl Drop for Guard {
 fn acquired() -> Result<Guard> {
     BUSY.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
         .map(|_| Guard)
-        .map_err(|_| "A driver operation is already running".to_string())
+        .map_err(|_| crate::mark("A driver operation is already running").to_string())
 }
 
 fn pc_image() -> bool {
     cfg!(target_arch = "x86_64")
-        && fs::read_to_string("/etc/uflinux/device")
-            .is_ok_and(|s| matches!(s.trim(), "pc-xfs"))
+        && fs::read_to_string("/etc/uflinux/device").is_ok_and(|s| matches!(s.trim(), "pc-xfs"))
 }
 
 /// Only the root first-boot worker invokes this fixed operation. Interactive
@@ -148,7 +147,7 @@ pub fn setup() -> Result<()> {
         || !Path::new("/var/lib/uflinux/oobe/pending").is_file()
         || Path::new("/run/uflinux-live").exists()
     {
-        return Err("PC setup is not pending".into());
+        return Err(crate::mark("PC setup is not pending").into());
     }
     execute(&NvidiaSystemAction::Install {}).map(|_| ())
 }
@@ -191,10 +190,10 @@ fn driver_abi(kernel: &Path) -> Result<String> {
 /// Shared with the mounted-target installer, which has not written GRUB yet.
 pub fn prepare_installer_initramfs() -> Result<()> {
     if unsafe { libc::geteuid() } != 0 || !cfg!(target_arch = "x86_64") {
-        return Err("Preparing the NVIDIA initramfs requires root on x86_64".into());
+        return Err(crate::mark("Preparing the NVIDIA initramfs requires root on x86_64").into());
     }
     if !Path::new(STAGING).join(KERNEL).is_file() {
-        return Err("The NVIDIA kernel is missing".into());
+        return Err(crate::mark("The NVIDIA kernel is missing").into());
     }
     prepare_initramfs(&Path::new(STAGING).join(INITRAMFS))
 }
@@ -240,20 +239,20 @@ esac
                 "-c",
                 config
                     .to_str()
-                    .ok_or("Invalid mkinitfs configuration path")?,
+                    .ok_or(crate::mark("Invalid mkinitfs configuration path"))?,
                 "-C",
                 "zstd",
                 "-i",
                 "/usr/libexec/uflinux-initramfs-init",
                 "-o",
-                temp.to_str().ok_or("Invalid initramfs path")?,
+                temp.to_str().ok_or(crate::mark("Invalid initramfs path"))?,
                 &version,
             ],
             INSTALL_TIMEOUT,
         )?;
-        let image = fs::File::open(&temp).map_err(|_| "Missing NVIDIA initramfs")?;
+        let image = fs::File::open(&temp).map_err(|_| crate::mark("Missing NVIDIA initramfs"))?;
         if image.metadata().map_err(|error| error.to_string())?.len() == 0 {
-            return Err("Missing NVIDIA initramfs".into());
+            return Err(crate::mark("Missing NVIDIA initramfs").into());
         }
         image.sync_all().map_err(|error| error.to_string())?;
         fs::rename(&temp, destination).map_err(|error| error.to_string())
@@ -266,7 +265,7 @@ esac
 /// Also called by the APK upgrade hook, outside the session bus.
 pub fn migrate_gpu_unlock() -> Result<()> {
     if unsafe { libc::geteuid() } != 0 {
-        return Err("Migrating NVIDIA boot entries requires root".into());
+        return Err(crate::mark("Migrating NVIDIA boot entries requires root").into());
     }
     if !cfg!(target_arch = "x86_64") || !package_installed() {
         return Ok(());
@@ -279,7 +278,7 @@ fn update_gpu_unlock(requested: Option<&str>) -> Result<()> {
     let _lock = boot::lock()?;
     let boot = boot::locate(true)?;
     let root = boot.root();
-    let directory = layout(root).ok_or("No GRUB configuration was found")?;
+    let directory = layout(root).ok_or(crate::mark("No GRUB configuration was found"))?;
     let config = boot_config(root, directory);
     let original = fs::read_to_string(&config).map_err(|e| e.to_string())?;
     if requested.is_none() && !contains_block(&original) {
@@ -320,7 +319,9 @@ pub fn execute(action: &NvidiaSystemAction) -> Result<Value> {
         NvidiaSystemAction::Status {} => Ok(status()),
         NvidiaSystemAction::SetGpuUnlock { enabled } => {
             if !package_installed() {
-                return Err("Install the NVIDIA driver before changing GPU unlock".into());
+                return Err(
+                    crate::mark("Install the NVIDIA driver before changing GPU unlock").into(),
+                );
             }
             let targets = if *enabled {
                 unlock::default_targets()
@@ -393,13 +394,14 @@ fn install_boot() -> Result<()> {
 /// by the next one rather than offered twice.
 fn install_at(root: &Path) -> Result<()> {
     let Some(directory) = layout(root) else {
-        return Err("No boot entries were found on the boot partition".to_string());
+        return Err(crate::mark("No boot entries were found on the boot partition").to_string());
     };
     let config = boot_config(root, directory);
     let text = fs::read_to_string(&config).map_err(|e| e.to_string())?;
     let base = strip_block(&text);
-    let (ucode, arguments) = stock_entry(&base, Kind::Grub)
-        .ok_or("The boot entries do not look like a UFlinux configuration")?;
+    let (ucode, arguments) = stock_entry(&base, Kind::Grub).ok_or(crate::mark(
+        "The boot entries do not look like a UFlinux configuration",
+    ))?;
     let kernel = format!("/{KERNEL}");
     let mut initrds = ucode;
     initrds.push(format!("/{INITRAMFS}"));
@@ -417,7 +419,7 @@ fn install_at(root: &Path) -> Result<()> {
     )?;
     let block = entry_block(&generated);
     if block.is_empty() {
-        return Err("The boot menu generator produced no entries".to_string());
+        return Err(crate::mark("The boot menu generator produced no entries").to_string());
     }
     let updated = unlock::update(
         &insert_block(&base, &block),

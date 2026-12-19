@@ -1,4 +1,10 @@
 //! Taskbar, tray and clock for each desktop output.
+/// Flags a label this file hands straight to a GTK setter, so the message
+/// extractor still picks it up; the label is translated at `tr` time.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 use crate::app_drag::{self, AppId, ShellMove};
 use crate::desktop_grid::Movement;
 use crate::{app::App, catalog, tray::Tray};
@@ -446,8 +452,9 @@ impl Panel {
                 surface.overflow_popover.popdown();
             }
             let label = match items.len() {
-                1 => "Show 1 hidden icon".to_string(),
-                count => format!("Show {count} hidden icons"),
+                1 => crate::tr(mark("Show 1 hidden icon")),
+                count => crate::tr(mark("Show {count} hidden icons"))
+                    .replace("{count}", &count.to_string()),
             };
             surface.overflow.set_tooltip_text(Some(&label));
             surface
@@ -960,8 +967,9 @@ impl Panel {
         };
         let Some(info) = gio_unix::DesktopAppInfo::new(id) else {
             app.notifications.report(
-                "Application unavailable",
-                &format!("{id} could not be found. Right-click its icon to unpin it."),
+                &crate::tr("Application unavailable"),
+                &crate::tr("{id} could not be found. Right-click its icon to unpin it.")
+                    .replace("{id}", id),
             );
             return;
         };
@@ -1048,13 +1056,13 @@ impl Panel {
             let can_create = gio_unix::DesktopAppInfo::new(&group.id)
                 .is_some_and(|info| info.list_actions().iter().any(|a| a == "new-window"));
             let existing = group.windows.first().map(|w| w.id);
-            let launch = gtk::Button::with_label(if can_create {
-                "New Window"
+            let launch = gtk::Button::with_label(&crate::tr(if can_create {
+                mark("New Window")
             } else if existing.is_some() {
-                "Activate"
+                mark("Activate")
             } else {
-                "Open"
-            });
+                mark("Open")
+            }));
             launch.set_halign(gtk::Align::Fill);
             launch.add_css_class("flat");
             launch.add_css_class("uflinux-task-row");
@@ -1363,13 +1371,20 @@ impl Panel {
                 let bluetooth = if bt.available {
                     let count = bt.devices.iter().filter(|d| d.connected).count();
                     Some(if !bt.powered {
-                        ("bluetooth-disabled-symbolic".into(), "Bluetooth off".into())
+                        (
+                            "bluetooth-disabled-symbolic".into(),
+                            mark("Bluetooth off").into(),
+                        )
                     } else if count == 0 {
-                        ("bluetooth-active-symbolic".into(), "Bluetooth on".into())
+                        (
+                            "bluetooth-active-symbolic".into(),
+                            mark("Bluetooth on").into(),
+                        )
                     } else {
                         (
                             "bluetooth-active-symbolic".into(),
-                            format!("Bluetooth · {count} connected"),
+                            crate::tr(mark("Bluetooth · {count} connected"))
+                                .replace("{count}", &count.to_string()),
                         )
                     })
                 } else {

@@ -212,7 +212,9 @@ impl Modules {
 
     pub(super) fn probe(&self, client: &Rc<Client>, device: &BluetoothDevice) -> Result<()> {
         let mut active = self.active.borrow_mut();
-        let a = active.get_mut(&device.path).ok_or("Device disconnected")?;
+        let a = active
+            .get_mut(&device.path)
+            .ok_or(crate::mark("Device disconnected"))?;
         run(client, a, device, serde_json::json!({"op":"probe"}))
     }
     pub(super) fn forget(&self, d: &BluetoothDevice) {
@@ -230,16 +232,16 @@ impl Modules {
         remember: bool,
     ) -> Result<()> {
         if obex::locked() || !d.paired || !d.controls.iter().any(|c| c.id == "auth") {
-            return Err("Watch unavailable".into());
+            return Err(crate::mark("Watch unavailable").into());
         }
         if !key.is_empty() && (key.len() != 32 || !key.bytes().all(|b| b.is_ascii_hexdigit())) {
-            return Err("Use a 32-digit hexadecimal key".into());
+            return Err(crate::mark("Use a 32-digit hexadecimal key").into());
         }
         let mut active = self.active.borrow_mut();
         let a = active
             .get_mut(&d.path)
             .filter(|a| a.profile == "huami" && a.helper == "devices")
-            .ok_or("Watch unavailable")?;
+            .ok_or(crate::mark("Watch unavailable"))?;
         run(
             client,
             a,
@@ -258,10 +260,12 @@ impl Modules {
                 .iter()
                 .any(|s| s.is_empty() || s.len() > 256 || s.chars().any(char::is_control))
         {
-            return Err("Invalid watch preferences".into());
+            return Err(crate::mark("Invalid watch preferences").into());
         }
         let mut active = self.active.borrow_mut();
-        let a = active.get_mut(&d.path).ok_or("Device disconnected")?;
+        let a = active
+            .get_mut(&d.path)
+            .ok_or(crate::mark("Device disconnected"))?;
         files::save_json(&preferences(d), prefs, 0o600)?;
         a.alerts = prefs.clone();
         Ok(())
@@ -273,21 +277,27 @@ impl Modules {
         name: &str,
     ) -> Result<()> {
         if obex::locked() || !d.paired {
-            return Err("Device unavailable".into());
+            return Err(crate::mark("Device unavailable").into());
         }
         let mut active = self.active.borrow_mut();
-        let a = active.get_mut(&d.path).ok_or("Device disconnected")?;
+        let a = active
+            .get_mut(&d.path)
+            .ok_or(crate::mark("Device disconnected"))?;
         a.cancel_poll();
         if a.child.is_some() {
-            return Err("Device is busy".into());
+            return Err(crate::mark("Device is busy").into());
         }
-        let values = d.preferences.presets.get(name).ok_or("Unknown preset")?;
+        let values = d
+            .preferences
+            .presets
+            .get(name)
+            .ok_or(crate::mark("Unknown preset"))?;
         if values.iter().any(|(id, value)| {
             !a.controls
                 .iter()
                 .any(|c| c.id == *id && c.preset_value(value))
         }) {
-            return Err("Preset contains unavailable settings".into());
+            return Err(crate::mark("Preset contains unavailable settings").into());
         }
         a.queue = values
             .iter()
@@ -315,13 +325,15 @@ impl Modules {
         value: &str,
     ) -> Result<()> {
         let mut active = self.active.borrow_mut();
-        let a = active.get_mut(&device.path).ok_or("Device disconnected")?;
+        let a = active
+            .get_mut(&device.path)
+            .ok_or(crate::mark("Device disconnected"))?;
         if !a
             .controls
             .iter()
             .any(|c| c.id == id && c.choices.iter().any(|s| s == value))
         {
-            return Err("Unsupported Bluetooth control".into());
+            return Err(crate::mark("Unsupported Bluetooth control").into());
         }
         run(
             client,
@@ -418,12 +430,12 @@ pub(super) fn mac(s: &str) -> Result<&str> {
     {
         Ok(s)
     } else {
-        Err("Invalid Bluetooth address".into())
+        Err(crate::mark("Invalid Bluetooth address").into())
     }
 }
 fn decode(bytes: &[u8]) -> Result<Vec<BluetoothControl>> {
     let controls: Vec<BluetoothControl> =
-        serde_json::from_slice(bytes).map_err(|_| "Invalid Bluetooth module reply")?;
+        serde_json::from_slice(bytes).map_err(|_| crate::mark("Invalid Bluetooth module reply"))?;
     let mut ids = HashSet::new();
     if controls.len() > 32
         || controls.iter().any(|c| {
@@ -452,7 +464,7 @@ fn decode(bytes: &[u8]) -> Result<Vec<BluetoothControl>> {
                     .any(|s| s.len() > 256 || s.chars().any(char::is_control))
         })
     {
-        return Err("Invalid Bluetooth module controls".into());
+        return Err(crate::mark("Invalid Bluetooth module controls").into());
     }
     Ok(controls)
 }
@@ -462,7 +474,7 @@ fn launch(a: &mut Active) -> Result<gio::Subprocess> {
         &[exe.as_os_str()],
         gio::SubprocessFlags::STDIN_PIPE | gio::SubprocessFlags::STDOUT_PIPE,
     )
-    .map_err(|_| "Cannot start Bluetooth module")?;
+    .map_err(|_| crate::mark("Cannot start Bluetooth module"))?;
     a.child = Some(child.clone());
     Ok(child)
 }
@@ -476,7 +488,7 @@ fn run(
 ) -> Result<()> {
     a.cancel_poll();
     if a.child.is_some() {
-        return Err("Device is busy".into());
+        return Err(crate::mark("Device is busy").into());
     }
     if a.helper == "devices" {
         if a.profile == "samsung" {
@@ -529,16 +541,21 @@ fn run(
                 return;
             }
             a.error = match result {
-                Err(_) => "Device controls timed out".into(),
+                Err(_) => crate::mark("Device controls timed out").into(),
                 Ok(Err(reason)) => reason,
-                Ok(Ok(controls)) if controls.is_empty() => "No device controls found".into(),
+                Ok(Ok(controls)) if controls.is_empty() => {
+                    crate::mark("No device controls found").into()
+                }
                 Ok(Ok(controls)) => {
                     a.controls = controls;
                     String::new()
                 }
             };
             if !a.error.is_empty() && msg["op"] != "probe" {
-                client.notice("Bluetooth", "Device did not confirm the change.");
+                client.notice(
+                    "Bluetooth",
+                    crate::mark("Device did not confirm the change."),
+                );
             }
             let initial = std::mem::take(&mut a.initial);
             let d = client
@@ -575,7 +592,7 @@ fn run(
                         )
                         .is_err())
                 {
-                    a.error = "Preset partially applied".into();
+                    a.error = crate::mark("Preset partially applied").into();
                     a.queue.clear();
                 }
             }
@@ -590,27 +607,27 @@ async fn exchange(child: &gio::Subprocess, input: String) -> Result<Vec<Bluetoot
     let (_, _, err) = stdin
         .write_all_future(input.into_bytes(), glib::Priority::DEFAULT)
         .await
-        .map_err(|_| "Module input failed")?;
+        .map_err(|_| crate::mark("Module input failed"))?;
     if err.is_some() {
-        return Err("Incomplete module input".into());
+        return Err(crate::mark("Incomplete module input").into());
     }
     stdin
         .close_future(glib::Priority::DEFAULT)
         .await
-        .map_err(|_| "Module input failed")?;
+        .map_err(|_| crate::mark("Module input failed"))?;
     let output = child.stdout_pipe().unwrap();
     let mut buf = Vec::new();
     loop {
         let bytes = output
             .read_bytes_future(4096, glib::Priority::DEFAULT)
             .await
-            .map_err(|_| "Module output failed")?;
+            .map_err(|_| crate::mark("Module output failed"))?;
         if bytes.is_empty() {
             break;
         }
         buf.extend_from_slice(&bytes);
         if buf.len() > 32768 {
-            return Err("Module reply too large".into());
+            return Err(crate::mark("Module reply too large").into());
         }
     }
     if child.wait_check_future().await.is_err() {

@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Genstart"
+
+msgid "Shut down"
+msgstr "Sluk"
+
 msgid "Installer request too large"
 msgstr "Installeranmodning for stor"
 
@@ -269,8 +276,7 @@ msgstr "↑↓ Flyt · ←→ Skift · Enter/Mellemrum Aktivér"
 msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr ""
-"Opsætningen fortsætter på engelsk. Dit skrivebord vil bruge det valgte "
-"sprog."
+"Opsætningen fortsætter på engelsk. Dit skrivebord vil bruge det valgte sprog."
 
 msgid "Search"
 msgstr "Søg"
@@ -284,22 +290,14 @@ msgstr "Oversættelse tilgængelig"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Flyt · Enter Vælg · Esc Annuller"
 
-msgid "Type here to test your keyboard"
-msgstr "Skriv her for at teste dit tastatur"
+msgid "Keyboard layout unavailable"
+msgstr "Tastaturlayout utilgængeligt"
 
 msgid "Sign in with your new account to continue."
 msgstr "Log ind med din nye konto for at fortsætte."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Opsætning"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Strøm"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Genstart"
 
 msgid "Choose your language to get started."
 msgstr "Vælg dit sprog for at komme i gang."
@@ -328,15 +326,9 @@ msgstr "Alt er klar"
 msgid "Your UFlinux desktop is ready."
 msgstr "Dit UFlinux-skrivebord er klar."
 
-msgid "Connected"
-msgstr "Forbundet"
-
-msgid "Disconnected"
-msgstr "Afbrudt"
-
 # Matched against installed GNOME translation catalogs.
-msgid "Wi-Fi"
-msgstr "Wi-fi"
+msgid "Power"
+msgstr "Strøm"
 
 msgid "Regional preview"
 msgstr "Regionalforhåndsvisning"
@@ -367,29 +359,18 @@ msgstr "Søg efter navn eller kode"
 msgid "Clear search"
 msgstr "Ryd søgning"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tastaturlayout utilgængeligt"
-
 msgid "Partially translated · English fallback"
 msgstr "Delvist oversat · Engelsk fallback"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux vil bruge engelsk, hvor oversættelser er utilgængelige"
 
-msgid "Resume setup with the original user name"
-msgstr "Genoptag opsætningen med det oprindelige brugernavn"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Vælg et brugernavn, der ikke allerede er i brug"
-
-msgid "Power Off"
-msgstr "Sluk"
-
-msgid "Shut down"
-msgstr "Sluk"
-
 msgid "Connections"
 msgstr "Forbindelser"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Wi-Fi"
+msgstr "Wi-fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -400,8 +381,8 @@ msgstr "Netværk deaktiveret"
 msgid "No network adapters found"
 msgstr "Ingen netværkskort fundet"
 
-msgid "Refresh"
-msgstr "Opdater"
+msgid "Scan"
+msgstr "Skan"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Brug hardwareafbryderen til at aktivere Wi-Fi."
@@ -420,9 +401,6 @@ msgstr "Virksomheds-Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Tilgængelige netværk"
-
-msgid "Scan"
-msgstr "Skan"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan konfigurerer kablede forbindelser automatisk."
@@ -445,20 +423,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-forbindelse"
 
+msgid "Connected"
+msgstr "Forbundet"
+
 msgid "Connecting…"
 msgstr "Forbinder…"
 
 msgid "Connection failed"
 msgstr "Forbindelse mislykkedes"
 
+msgid "Disconnected"
+msgstr "Afbrudt"
+
 msgid "Remove"
 msgstr "Fjern"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} fjernes fra listen. Den fil, du importerede, bliver liggende, så "
+"du kan tilføje den igen."
+
+msgid "Remove this VPN connection?"
+msgstr "Fjern denne VPN-forbindelse?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurationen mangler en [Interface]-værdi"
 
 msgid "Open"
 msgstr "Åbn"
 
 msgid "Import WireGuard configuration"
 msgstr "Importér WireGuard-konfiguration"
+
+msgid "Cannot read the configuration"
+msgstr "Kan ikke læse konfigurationen"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurationen skal være UTF-8-tekst"
+
+msgid "The configuration file is too large"
+msgstr "Konfigurationsfilen er for stor"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; forventede en WireGuard-klientkonfiguration med [Interface] og "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Bekræft VPN-forbindelse"
@@ -468,6 +483,36 @@ msgid ""
 msgstr ""
 "Gennemgå tunnelen, før du gemmer. ConnMan gemmer den og forbinder efter "
 "behov."
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Endpoint host"
+msgstr "Endpunktens vært"
+
+msgid "Private key"
+msgstr "Privat nøgle"
+
+msgid "Server public key"
+msgstr "Serverens offentlige nøgle"
+
+msgid "Tunnel address"
+msgstr "Tunneladresse"
+
+msgid "Allowed IPs"
+msgstr "Tilladte IP'er"
+
+msgid "Preshared key (optional)"
+msgstr "Forhåndsdelt nøgle (valgfri)"
+
+msgid "Local port (optional)"
+msgstr "Lokal port (valgfri)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port for slutpunkt (valgfri)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive-sekunder (valgfri)"
 
 msgid "Save VPN connection"
 msgstr "Gem VPN-forbindelse"
@@ -487,6 +532,12 @@ msgstr "Ingen Wi-Fi-netværk fundet"
 msgid "No wired connections"
 msgstr "Ingen kablede forbindelser"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Yderligere {count} netværk vises ikke"
+msgstr[1] "Yderligere {count} netværk vises ikke"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentificering"
 
@@ -500,12 +551,31 @@ msgstr "Adgangskode"
 msgid "Join hidden Wi-Fi"
 msgstr "Forbind til skjult Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Netværksnavn (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lad adgangskoden være tom for et åbent netværk. Det præcise netværksnavn er "
 "påkrævet."
+
+msgid "Connection"
+msgstr "Forbindelse"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Nuværende IPv4: {v4}\n"
+"Nuværende IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ikke tilgængelig"
 
 msgid "Connect automatically"
 msgstr "Forbind automatisk"
@@ -516,8 +586,32 @@ msgstr "Adresser, DNS og proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adresse"
+
+msgid "Netmask"
+msgstr "Netmaske"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gateway"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adresse"
+
+msgid "Prefix length"
+msgstr "Præfikslængde"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gateway"
+
+msgid "DNS servers"
+msgstr "DNS-servere"
+
+msgid "Search domains"
+msgstr "Søgedomæner"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -529,6 +623,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Proxyservere"
+
+msgid "Proxy exceptions"
+msgstr "Proxy-undtagelser"
+
 msgid "Apply connection settings"
 msgstr "Anvend forbindelsesindstillinger"
 
@@ -538,6 +641,38 @@ msgstr "Yderligere ruter…"
 msgid "Forget this connection"
 msgstr "Glem denne forbindelse"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} glemmes sammen med den gemte adgangskode. Du skal indtaste den "
+"igen for at oprette forbindelsen igen."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatisk (DHCP)"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "Disabled"
+msgstr "Deaktiveret"
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Automatic (PAC)"
+msgstr "Automatisk (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certifikat"
+
 msgid "Additional routes"
 msgstr "Yderligere ruter"
 
@@ -545,14 +680,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Ruter gemmes til denne forbindelse og gendannes, når den forbinder. Kun ruter"
-" oprettet af UFlinux-indstillinger fjernes."
+"Ruter gemmes til denne forbindelse og gendannes, når den forbinder. Kun "
+"ruter oprettet af UFlinux-indstillinger fjernes."
+
+msgid "Reading the routes on this connection…"
+msgstr "Læser ruter for denne forbindelse…"
 
 msgid "Add route"
 msgstr "Tilføj rute"
 
 msgid "Save additional routes"
 msgstr "Gem yderligere ruter"
+
+msgid "Every route needs a destination address."
+msgstr "Alle ruter kræver en destinationsadresse."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "En rutemetrik er et heltal, f.eks. 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "De gemte ruter for denne forbindelse kunne ikke læses."
+
+msgid "Read the saved routes again"
+msgstr "Læs de gemte ruter igen"
+
+msgid "Destination (CIDR)"
+msgstr "Destination (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (valgfri)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Fjern rute"
@@ -578,6 +737,9 @@ msgstr "Vælg fil…"
 msgid "Import certificate or private key"
 msgstr "Importér certifikat eller privat nøgle"
 
+msgid "Cannot read certificate"
+msgstr "Certifikatet kan ikke læses"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Virksomheds-Wi-Fi"
 
@@ -588,15 +750,54 @@ msgstr ""
 "Serververificering er påkrævet. Få CA-certifikatet og serverdomænet fra din "
 "netværksadministrator."
 
+msgid "Network name"
+msgstr "Netværksnavn"
+
 msgid "Authentication"
 msgstr "Godkendelse"
+
+msgid "Identity"
+msgstr "Identitet"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonym identitet (valgfri)"
+
+msgid "Server domain"
+msgstr "Serverdomæne"
+
+msgid "CA certificate"
+msgstr "CA-certifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Klientcertifikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klientnøgle (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Nøgleadgangskode (valgfri)"
 
 msgid "Save enterprise profile"
 msgstr "Gem virksomhedsprofil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Efter gemning, scan og forbind ved hjælp af forbindelseslisten. ConnMan "
 "administrerer forbindelsen; iwd læser den beskyttede profil."
+
+msgid "Resume setup with the original user name"
+msgstr "Genoptag opsætningen med det oprindelige brugernavn"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Vælg et brugernavn, der ikke allerede er i brug"
+
+#~ msgid "Refresh"
+#~ msgstr "Opdater"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Skriv her for at teste dit tastatur"
+
+#~ msgid "Power Off"
+#~ msgstr "Sluk"

@@ -21,31 +21,6 @@ msgstr "uflinux-install: уңышсыз адым из калдырмый"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: уңышсыз адым түбәндәге гамәлдән соң туктады:"
 
-msgid "Unsupported root filesystem"
-msgstr "Төп файл системасы хупланмаган"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Эшләп торган система төше {requested} файл системасын тоташтыра алмый; бу "
-"санакка урнаштырганда {supported} кулланыла"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Эшләп торган система төше {requested} файл системасын тоташтыра алмый, ә бу "
-"урнаштыргыч яза ала торган тамыр файл системасы юк"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Эшләп торган система төше бу файл системаларының берсен дә хупламый: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: максат var/log/apk.log тота"
 
@@ -88,11 +63,15 @@ msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
 msgstr ""
-"/boot турыдан-туры тоташтырылган EFI система бүлеге булырга тиеш, EFI бүлеге"
-" төре белән"
+"/boot турыдан-туры тоташтырылган EFI система бүлеге булырга тиеш, EFI бүлеге "
+"төре белән"
 
 msgid "Run this installer with doas from the live session"
 msgstr "Бу урнаштыручыны live сессиясеннән doas белән башкарыгыз"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"OEM урнаштыруы шәхси көйләүләрне системаны беренче тапкыр йөкләүгә калдыра"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live яки greetd түгел, гадәти кулланучы исеме сайлагыз"
@@ -106,10 +85,8 @@ msgstr "Урнаштыру тамыры буларак live система ка�
 msgid "/boot must be a separate filesystem"
 msgstr "/boot аерым файл системасы булырга тиеш"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"Максаттагы тамыр каталогында boot һәм lost+found каталогларыннан башка берни"
-" булмаска тиеш"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Максат тамыры home, boot һәм lost+foundтан тыш буш булырга тиеш"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -157,14 +134,14 @@ msgstr "BIOS йөкләү дискы бүлек таблицасын тикше�
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot FAT32 булырга тиеш"
 
+msgid "Target home must be empty"
+msgstr "Максат home буш булырга тиеш"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA җайланмасы тикшерүдән соң үзгәрде"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI үзгәрешләр җитми; урнаштыручыны UEFI режимында йөкләгез"
-
-msgid "Unsupported software suite"
-msgstr "Күпчелек программалар җыелмасы"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Имзаланган урнаштыру медиа репозиторий җитми"
@@ -172,38 +149,24 @@ msgstr "Имзаланган урнаштыру медиа репозитори�
 msgid "Installation media is missing its kernel repository"
 msgstr "Урнаштыру чыганагының kernel репозиторийы юк"
 
-msgid "Preparing storage"
-msgstr "Саклау җайланмасын әзерләү"
-
-msgid "Installing base system"
-msgstr "Төп системаны урнаштыру"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA драйверларын урнаштыру"
-
-msgid "Installing software suites"
-msgstr "Программалар җыелмаларын урнаштыру"
-
-msgid "Configuring the system"
-msgstr "Системаны көйләү"
-
-msgid "Finishing installation"
-msgstr "Урнаштыруны тәмамлау"
-
-msgid "Could not install optional software"
-msgstr "Өстәмә программаларны урнаштырып булмады"
-
-msgid "Retry? [y/N] "
-msgstr "Кабатларга? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA өчен система төше юк"
+msgid "Signed installation media index is missing"
+msgstr "Урнаштыру чыганагының имзаланган индексы юк"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs юк"
 
 msgid "Unexpected boot menu layout"
 msgstr "Көтелмәгән йөкләү менюсы структурасы"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Көтелмәгән NVIDIA GPU ачу стандарты"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Сакланган челтәр көйләүләрен күчереп булмады. Көйләүләрдә тоташуыгызны "
+"көйләгез."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -235,6 +198,9 @@ msgstr "Бу ярдәм хәбәрен күрсәтеп чыгу."
 msgid "Mount point of the installation root."
 msgstr "Урнаштыру тамырының тоташтыру ноктасы."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Система беренче тапкыр йөкләнгәндә, көйләүне хуҗа үзе тәмамласын."
+
 msgid "User name for the new account."
 msgstr "Яңа исәп язмасы өчен кулланучы исеме."
 
@@ -247,23 +213,19 @@ msgstr "Йөкләүче өчен кулланылачак бөтен диск."
 msgid "Select the boot mode."
 msgstr "Йөкләү режимын сайлагыз."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Тамыр файл системасы; бу машинаның өзеге тоташтыра ала торган, әгәр "
-"бирелмәсә, XFS өстенлек бирелә"
-
 msgid "Print the installation plan and exit."
 msgstr "Урнаштыру планын чыгару һәм чыгу."
 
 msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
-"Медиядән урнаштыргач, программалар җыелмасын йөкләп алу. Кабатланырга "
-"мөмкин."
+"Медиядән урнаштыргач, программалар җыелмасын йөкләп алу. Кабатланырга мөмкин."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Тормоштан тыш. NVIDIA драйверын соңрак Күзәтүләрдә урнаштырыгыз."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Сакланган челтәр көйлеүләре һәм аккредитивлар бу компьютерга күчереләчәк."
 
 #, python-brace-format
 msgid ""
@@ -294,45 +256,80 @@ msgstr "Башка UFLinux урнаштыруы инде эшли"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
-"Урнаштыру тәмамланды. Кабат йөкләү алдыннан максат файл системаларын "
-"аерыгыз."
+"Урнаштыру тәмамланды. Кабат йөкләү алдыннан максат файл системаларын аерыгыз."
 
+msgid "Unsupported software suite"
+msgstr "Күпчелек программалар җыелмасы"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"OEM урнаштыруы шәхси көйләүләрне системаны беренче тапкыр йөкләүгә калдыра"
+msgid "Preparing storage"
+msgstr "Саклау җайланмасын әзерләү"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Система беренче тапкыр йөкләнгәндә, көйләүне хуҗа үзе тәмамласын."
+msgid "Installing base system"
+msgstr "Төп системаны урнаштыру"
 
-msgid "Setup is not pending"
-msgstr "Көйләү көтелмәгән"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA драйверларын урнаштыру"
 
-msgid "Resume setup with the original user name"
-msgstr "Баштагы кулланучы исеме белән көйләүне дәвам итәргә"
+msgid "Installing software suites"
+msgstr "Программалар җыелмаларын урнаштыру"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Уңайлы булмаган кулланучы исеме сайлагыз"
+msgid "Configuring the system"
+msgstr "Системаны көйләү"
 
-msgid "Signed installation media index is missing"
-msgstr "Урнаштыру чыганагының имзаланган индексы юк"
+msgid "Finishing installation"
+msgstr "Урнаштыруны тәмамлау"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Сакланган челтәр көйләүләрен күчереп булмады. Көйләүләрдә тоташуыгызны "
-"көйләгез."
+msgid "Could not install optional software"
+msgstr "Өстәмә программаларны урнаштырып булмады"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Сакланган челтәр көйлеүләре һәм аккредитивлар бу компьютерга күчереләчәк."
+msgid "Retry? [y/N] "
+msgstr "Кабатларга? [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Максат тамыры home, boot һәм lost+foundтан тыш буш булырга тиеш"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Төп файл системасы хупланмаган"
 
-msgid "Target home must be empty"
-msgstr "Максат home буш булырга тиеш"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Эшләп торган система төше {requested} файл системасын тоташтыра алмый; бу "
+#~ "санакка урнаштырганда {supported} кулланыла"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Көтелмәгән NVIDIA GPU ачу стандарты"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Эшләп торган система төше {requested} файл системасын тоташтыра алмый, ә "
+#~ "бу урнаштыргыч яза ала торган тамыр файл системасы юк"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Эшләп торган система төше бу файл системаларының берсен дә хупламый: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Максаттагы тамыр каталогында boot һәм lost+found каталогларыннан башка "
+#~ "берни булмаска тиеш"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA өчен система төше юк"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Тамыр файл системасы; бу машинаның өзеге тоташтыра ала торган, әгәр "
+#~ "бирелмәсә, XFS өстенлек бирелә"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Көйләү көтелмәгән"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Баштагы кулланучы исеме белән көйләүне дәвам итәргә"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Уңайлы булмаган кулланучы исеме сайлагыз"

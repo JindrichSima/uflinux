@@ -1,6 +1,6 @@
 //! Device and status symbols shared by the GTK shell and libadwaita window.
-use gtk::prelude::*;
 use gtk::gio;
+use gtk::prelude::*;
 
 pub fn device_icon(symbol: &str, active: bool) -> gtk::Image {
     let image = gtk::Image::builder()

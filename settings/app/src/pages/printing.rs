@@ -39,7 +39,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 
 /// Headline, the last helper error, the master switch and the service controls.
 fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     let problem = note("");
     problem.set_visible(false);
     group.append(&problem);
@@ -49,11 +49,11 @@ fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
         let printing = &state.printing;
         if let Some(label) = target.upgrade() {
             label.set_text(&if !printing.installed {
-                "Printing and scanning are not installed on this system.".into()
+                tr("Printing and scanning are not installed on this system.").into()
             } else if !printing.enabled {
-                "Printing is off. No print service is running and no port is open.".into()
+                tr("Printing is off. No print service is running and no port is open.").into()
             } else if !printing.running {
-                "Printing is enabled at boot but the service is not running right now.".into()
+                tr("Printing is enabled at boot but the service is not running right now.").into()
             } else {
                 let printers = match printing.queues.len() {
                     0 => "no printers are configured".to_string(),
@@ -275,17 +275,22 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
     let weak = Rc::downgrade(app);
     let remove = gtk::Button::with_label(&tr("Remove"));
     let target = name;
-    remove.connect_clicked(move |button| {
-        if let Some(app) = weak.upgrade() {
+    remove.connect_clicked(move |_| {
+        let Some(app) = weak.upgrade() else { return };
+        // A queue is something somebody set up: a driver chosen, a paper size,
+        // maybe a location for the room it stands in. Removing it is not something
+        // one click on the wrong row should be trusted with.
+        let body = tr("{printer} will be removed from this computer, along with the queue set up for it. The printer itself is untouched, and adding it again is the same steps as the first time.")
+            .replace("{printer}", &target);
+        let name = target.clone();
+        confirm(&app, mark("Remove this printer?"), &body, "Remove", move |app| {
             app.execute(
                 Action::PrintingSystem {
-                    operation: PrintingSystemAction::RemovePrinter {
-                        name: target.clone(),
-                    },
+                    operation: PrintingSystemAction::RemovePrinter { name },
                 },
-                Some(button.clone().upcast()),
+                None,
             );
-        }
+        });
     });
     remove.add_css_class("destructive-action");
     actions.append(&remove);
@@ -295,9 +300,9 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
 /// Sharing, and the devices that were found but have no queue yet.
 fn discovery_section(app: &Rc<App>) -> Group {
     let group = group_box("Sharing and discovery");
-    group.set_description(Some(
-        &crate::widgets::tr("Find nearby printers and share yours on this network."),
-    ));
+    group.set_description(Some(&crate::widgets::tr(
+        "Find nearby printers and share yours on this network.",
+    )));
     let state = info("Network discovery", "", "printer-network-symbolic");
     group.add(&state);
     let target = state.downgrade();
@@ -315,7 +320,7 @@ fn discovery_section(app: &Rc<App>) -> Group {
         app,
         Surface::Full,
         &group,
-        "Share printers on this network",
+        mark("Share printers on this network"),
         |s| s.printing.shared,
         |shared| Action::PrintingSystem {
             operation: PrintingSystemAction::SetShared { shared },
@@ -376,7 +381,9 @@ fn discovered_row(app: &Rc<App>, device: &DiscoveredDevice) -> adw::ActionRow {
 /// SANE found and points at the application that uses it.
 fn scanner_section(app: &Rc<App>) -> Group {
     let group = group_box("Scanners");
-    group.set_description(Some(&crate::widgets::tr("Connect USB scanners before starting the service.")));
+    group.set_description(Some(&crate::widgets::tr(
+        "Connect USB scanners before starting the service.",
+    )));
     let list = column();
     group.append(&list);
     let last = RefCell::new(None);
@@ -443,7 +450,7 @@ fn add_printer(app: &Rc<App>, device: Option<&DiscoveredDevice>) {
             .iter()
             .map(|device| format!("{} — {}", device.description, device.uri))
             .collect::<Vec<_>>();
-        let mut labels = vec!["Another discovered device…"];
+        let mut labels = vec![mark("Another discovered device…")];
         labels.extend(texts.iter().map(String::as_str));
         let pick = combo_row(&parent, "Another discovered device", &labels, 0);
         let address = uri.clone();
@@ -505,7 +512,7 @@ fn add_printer(app: &Rc<App>, device: Option<&DiscoveredDevice>) {
 /// refused.
 fn problem_with(name: &str, uri: &str) -> Option<String> {
     if name.is_empty() {
-        return Some("A printer name is required".into());
+        return Some(tr("A printer name is required").into());
     }
     if name.len() > 127
         || !name.starts_with(|first: char| first.is_ascii_alphanumeric())
@@ -514,14 +521,14 @@ fn problem_with(name: &str, uri: &str) -> Option<String> {
             .all(|byte| byte.is_ascii_alphanumeric() || b"._-".contains(&byte))
     {
         return Some(
-            "Use 1 to 127 letters, digits, dot, underscore or hyphen, starting with a letter or digit".into(),
+            tr("Use 1 to 127 letters, digits, dot, underscore or hyphen, starting with a letter or digit").into(),
         );
     }
     if uri.is_empty() {
-        return Some("An address is required".into());
+        return Some(tr("An address is required").into());
     }
     if uri.contains(char::is_whitespace) {
-        return Some("The address cannot contain spaces".into());
+        return Some(tr("The address cannot contain spaces").into());
     }
     let scheme = uri.split(':').next().unwrap_or("");
     if !matches!(
@@ -574,7 +581,7 @@ fn suggested_name(description: &str) -> String {
 /// Secondary text inside a row: same look as a description, but not translated,
 /// because it is always data the machine produced.
 fn muted(text: &str) -> gtk::Label {
-    let label = gtk::Label::new(Some(text));
+    let label = gtk::Label::new(Some(&tr(text)));
     label.set_wrap(true);
     label.set_xalign(0.);
     label.add_css_class("description");

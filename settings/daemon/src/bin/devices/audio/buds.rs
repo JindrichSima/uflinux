@@ -1,14 +1,14 @@
 //! Buds4 multi-field writes must preserve the other settings in the same frame.
 use super::*;
 const GESTURES: [(&str, &str, u8); 8] = [
-    ("gestures", "Touch controls", 7),
-    ("single", "Single pinch", 3),
-    ("double", "Double pinch", 2),
-    ("triple", "Triple pinch", 1),
-    ("hold", "Pinch and hold", 0),
-    ("answer", "Double pinch during calls", 4),
-    ("call_hold", "Hold during calls", 5),
-    ("swipe", "Volume swipe", 6),
+    ("gestures", crate::mark("Touch controls"), 7),
+    ("single", crate::mark("Single pinch"), 3),
+    ("double", crate::mark("Double pinch"), 2),
+    ("triple", crate::mark("Triple pinch"), 1),
+    ("hold", crate::mark("Pinch and hold"), 0),
+    ("answer", crate::mark("Double pinch during calls"), 4),
+    ("call_hold", crate::mark("Hold during calls"), 5),
+    ("swipe", crate::mark("Volume swipe"), 6),
 ];
 fn touch(flags: u8) -> Vec<u8> {
     let mut payload = vec![144];
@@ -55,7 +55,7 @@ pub(super) fn extend(f: &mut File, r: &Request, p: &[u8], out: &mut Vec<Control>
             id,
             title,
             flags & (1 << bit) != 0,
-            "Gestures",
+            crate::mark("Gestures"),
             40 + i as i16,
         ));
     }
@@ -63,14 +63,17 @@ pub(super) fn extend(f: &mut File, r: &Request, p: &[u8], out: &mut Vec<Control>
         (
             124,
             [35, 42],
-            [("spatial", "360 audio"), ("tracking", "Head tracking")],
+            [
+                ("spatial", crate::mark("360 audio")),
+                ("tracking", crate::mark("Head tracking")),
+            ],
         ),
         (
             106,
             [57, 58],
             [
-                ("boost", "Voice boost"),
-                ("normalize", "Volume normalization"),
+                ("boost", crate::mark("Voice boost")),
+                ("normalize", crate::mark("Volume normalization")),
             ],
         ),
     ] {
@@ -101,13 +104,17 @@ pub(super) fn extend(f: &mut File, r: &Request, p: &[u8], out: &mut Vec<Control>
             f.write_all(&samsung_frame(&[157, 0]))?;
             let m = result.map_err(|_| Failure::Unconfirmed)?;
             for (id, label, n) in [
-                ("fit_left", "Left fit", m[1]),
-                ("fit_right", "Right fit", m[2]),
+                ("fit_left", crate::mark("Left fit"), m[1]),
+                ("fit_right", crate::mark("Right fit"), m[2]),
             ] {
                 out.push(info(
                     id,
                     label,
-                    ["Adjust tip", "Good", "Test failed"][n as usize],
+                    [
+                        crate::mark("Adjust tip"),
+                        crate::mark("Good"),
+                        crate::mark("Test failed"),
+                    ][n as usize],
                 ));
             }
             handled = true;
@@ -116,15 +123,20 @@ pub(super) fn extend(f: &mut File, r: &Request, p: &[u8], out: &mut Vec<Control>
     // Never use the command that overrides the ear detection safeguard.
     // The device must report both buds out of the ear before ringing.
     if p[6] == 0x22 {
-        let mut ring = control("find", "Find earbuds", "", &["Ring briefly", "Stop"]);
+        let mut ring = control(
+            "find",
+            "Find earbuds",
+            "",
+            &[crate::mark("Ring briefly"), crate::mark("Stop")],
+        );
         ring.quick = false;
         out.push(ring);
-        if set("find") && r.value == "Stop" {
+        if set("find") && r.value == crate::mark("Stop") {
             f.write_all(&samsung_frame(&[161]))?;
             samsung_read(f, |m| m.starts_with(&[66, 161])).map_err(|_| Failure::Unconfirmed)?;
             handled = true;
         }
-        if set("find") && r.value == "Ring briefly" {
+        if set("find") && r.value == crate::mark("Ring briefly") {
             f.write_all(&samsung_frame(&[160]))?;
             let start = samsung_read(f, |m| m.starts_with(&[66, 160]));
             if start.is_ok() {

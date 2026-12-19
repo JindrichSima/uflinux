@@ -21,29 +21,6 @@ msgstr "uflinux-install: ebaõnnestunud samm ei jätnud mingeid jälgi"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: ebaõnnestunud samm peatus pärast:"
 
-msgid "Unsupported root filesystem"
-msgstr "Toetamata juurfailisüsteem"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Töötav tuum ei saa failisüsteemi {requested} haakida. Sellel arvutil saab "
-"paigaldamiseks kasutada järgmisi failisüsteeme: {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Töötav tuum ei saa failisüsteemi {requested} haakida ja ükski paigaldaja "
-"toetatud juurfailisüsteem pole saadaval"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "Töötav tuum ei toeta ühtegi neist failisüsteemidest: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: sihtsüsteemis puudub var/log/apk.log"
 
@@ -92,6 +69,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Käivitage paigaldaja prooviseansis käsuga doas"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM-paigaldus lükkab isiklike seadete määramise esimesele käivitusele"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Valige tavaline kasutajanimi, mis pole root, live ega greetd"
 
@@ -106,8 +86,9 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot peab olema eraldi failisüsteem"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Sihtjuurekataloog peab olema tühi, välja arvatud boot ja lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr ""
+"Sihtjuurekataloog peab olema tühi, välja arvatud home, boot ja lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -157,14 +138,14 @@ msgstr "Ei saa inspekteerida BIOS käivitusketta partitsioonitabelit"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot peab olema FAT32"
 
+msgid "Target home must be empty"
+msgstr "Sihtkataloog home peab olema tühi"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA riistvara on pärast ülevaatust muutunud"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI muutujad pole saadaval; käivitage paigaldaja UEFI režiimis"
-
-msgid "Unsupported software suite"
-msgstr "Toetamata tarkvarakomplekt"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Allkirjastatud paigaldusmeedia hoidla ei ole saadaval"
@@ -172,38 +153,24 @@ msgstr "Allkirjastatud paigaldusmeedia hoidla ei ole saadaval"
 msgid "Installation media is missing its kernel repository"
 msgstr "Paigaldusmeediast puudub tuumahoidla"
 
-msgid "Preparing storage"
-msgstr "Salvestusruumi ettevalmistamine"
-
-msgid "Installing base system"
-msgstr "Paigaldan baassüsteemi"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Paigaldan NVIDIA draivereid"
-
-msgid "Installing software suites"
-msgstr "Tarkvarakomplektide paigaldamine"
-
-msgid "Configuring the system"
-msgstr "Seadistan süsteemi"
-
-msgid "Finishing installation"
-msgstr "Lõpetan paigalduse"
-
-msgid "Could not install optional software"
-msgstr "Valikulist tarkvara ei õnnestunud paigaldada"
-
-msgid "Retry? [y/N] "
-msgstr "Proovida uuesti? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA tuum puudub"
+msgid "Signed installation media index is missing"
+msgstr "Paigaldusandmekandja allkirjastatud indeks puudub"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs puudub"
 
 msgid "Unexpected boot menu layout"
 msgstr "Ootamatu käivitumismenüü paigutus"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Ootamatu NVIDIA GPU lukustuse eemaldamise vaikimisi olek"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Salvestatud võrguseadete ülekandmine ei õnnestunud. Seadke oma ühendus üles "
+"Sätetes."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -235,6 +202,9 @@ msgstr "Kuva see abiteade ja välju."
 msgid "Mount point of the installation root."
 msgstr "Paigalduse juurfailisüsteemi haakepunkt."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Luba omanikul seadistamine esimesel käivitamisel lõpetada."
+
 msgid "User name for the new account."
 msgstr "Kasutajanimi uue konto jaoks."
 
@@ -247,23 +217,17 @@ msgstr "Terve ketas, kuhu kirjutatakse alglaadur."
 msgid "Select the boot mode."
 msgstr "Valige käivitamisrežiim."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr ""
-"Juurfailisüsteem. Kui seda ei määrata, valitakse failisüsteem, mida selle "
-"arvuti tuum saab haakida, eelistades XFS-i"
-
 msgid "Print the installation plan and exit."
 msgstr "Prindi paigaldusplaan ja välju."
 
-msgid ""
-"Download a software suite after installing from media. May be repeated."
-msgstr ""
-"Laadige alla tarkvarakogu paigaldamise järel meediumilt. Võib korrata."
+msgid "Download a software suite after installing from media. May be repeated."
+msgstr "Laadige alla tarkvarakogu paigaldamise järel meediumilt. Võib korrata."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Võrguühendus puudub. Paigaldage NVIDIA draiver hiljem seadetes."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Salvestatud võrguseaded ja volitused kopeeritakse sellele arvutile."
 
 #, python-brace-format
 msgid ""
@@ -292,46 +256,79 @@ msgstr "Paroolid ei klapi"
 msgid "Another UFLinux installation is already running"
 msgstr "Teine UFLinuxi paigaldus juba töötab"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Paigaldus on lõppenud. Haakige sihtsüsteemi failisüsteemid enne "
 "taaskäivitamist lahti."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM-paigaldus lükkab isiklike seadete määramise esimesele käivitusele"
+msgid "Unsupported software suite"
+msgstr "Toetamata tarkvarakomplekt"
 
-msgid "Setup is not pending"
-msgstr "Seadistamine ei ole pooleli"
+msgid "Preparing storage"
+msgstr "Salvestusruumi ettevalmistamine"
 
-msgid "Resume setup with the original user name"
-msgstr "Jätka seadistamist algse kasutajanimega"
+msgid "Installing base system"
+msgstr "Paigaldan baassüsteemi"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Valige kasutajanimi, mida pole veel kasutusel"
+msgid "Installing NVIDIA drivers"
+msgstr "Paigaldan NVIDIA draivereid"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Luba omanikul seadistamine esimesel käivitamisel lõpetada."
+msgid "Installing software suites"
+msgstr "Tarkvarakomplektide paigaldamine"
 
-msgid "Signed installation media index is missing"
-msgstr "Paigaldusandmekandja allkirjastatud indeks puudub"
+msgid "Configuring the system"
+msgstr "Seadistan süsteemi"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Salvestatud võrguseadete ülekandmine ei õnnestunud. Seadke oma ühendus üles "
-"Sätetes."
+msgid "Finishing installation"
+msgstr "Lõpetan paigalduse"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Salvestatud võrguseaded ja volitused kopeeritakse sellele arvutile."
+msgid "Could not install optional software"
+msgstr "Valikulist tarkvara ei õnnestunud paigaldada"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Sihtjuurekataloog peab olema tühi, välja arvatud home, boot ja lost+found"
+msgid "Retry? [y/N] "
+msgstr "Proovida uuesti? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Sihtkataloog home peab olema tühi"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Toetamata juurfailisüsteem"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Ootamatu NVIDIA GPU lukustuse eemaldamise vaikimisi olek"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Töötav tuum ei saa failisüsteemi {requested} haakida. Sellel arvutil saab "
+#~ "paigaldamiseks kasutada järgmisi failisüsteeme: {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Töötav tuum ei saa failisüsteemi {requested} haakida ja ükski paigaldaja "
+#~ "toetatud juurfailisüsteem pole saadaval"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "Töötav tuum ei toeta ühtegi neist failisüsteemidest: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Sihtjuurekataloog peab olema tühi, välja arvatud boot ja lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA tuum puudub"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Juurfailisüsteem. Kui seda ei määrata, valitakse failisüsteem, mida selle "
+#~ "arvuti tuum saab haakida, eelistades XFS-i"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Seadistamine ei ole pooleli"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Jätka seadistamist algse kasutajanimega"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Valige kasutajanimi, mida pole veel kasutusel"

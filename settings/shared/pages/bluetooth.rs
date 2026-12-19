@@ -9,6 +9,7 @@ mod options;
 use detail::bind_detail;
 pub use detail::show_detail;
 use list::{DeviceRow, Navigation};
+use settings_core::TRANSFER_INCOMING;
 
 fn name(d: &BluetoothDevice) -> &str {
     d.display_name().unwrap_or(&d.address)
@@ -57,7 +58,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         #[cfg(not(uflinux_adwaita))]
         let (header, status) = {
             let header = flyout::line();
-            let status = description("");
+            let status = description(NO_TEXT);
             header.append(&status);
             parent.append(&header);
             (header, status)
@@ -67,7 +68,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     };
     let controls = column();
     parent.append(&controls);
-    let add = gtk::Button::with_label(&crate::widgets::tr("Add Device…"));
+    let add = gtk::Button::with_label(&crate::widgets::tr("Search for Devices…"));
     add.add_css_class("suggested-action");
     let weak = Rc::downgrade(app);
     add.connect_clicked(move |_| {
@@ -255,10 +256,13 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
             .replace("{count}", &uflinux_locale::format::number(count as f64, 0))
         };
         status.set_text(&text);
+        // The button starts and stops a scan, which is all it can do: a device is
+        // added by picking it out of the list the scan fills, so a label promising
+        // a sheet left people waiting for one that never opened.
         add.set_label(&if b.discovering {
-            tr("Stop Scan")
+            tr("Stop Scanning")
         } else {
-            tr("Add Device…")
+            tr("Search for Devices…")
         });
         add.set_sensitive(b.pairing.is_none());
         receive.set_label(&if b.receiving {
@@ -267,11 +271,11 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
             tr("Receive Files")
         });
         let incoming = b.transfers.iter().any(|t| {
-            t.status == "Incoming"
+            t.status == TRANSFER_INCOMING
                 && !old
                     .transfers
                     .iter()
-                    .any(|o| o.id == t.id && o.status == "Incoming")
+                    .any(|o| o.id == t.id && o.status == TRANSFER_INCOMING)
         });
         if let Some(n) = &nav
             && (!b.powered || b.pairing.is_some() || incoming)
@@ -363,7 +367,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                 } else {
                     transfers.clone()
                 };
-                if t.status == "Incoming" {
+                if t.status == TRANSFER_INCOMING {
                     let id = t.id.clone();
                     actions.append(&button(&app, "Save to Downloads", move || {
                         Action::BluetoothTransfer {
@@ -418,7 +422,7 @@ fn module_controls(
     updates: &mut ControlUpdates,
 ) -> gtk::Box {
     let card = column();
-    let mut group = group_box("");
+    let mut group = group_box(NO_TEXT);
     let mut current_group = "";
     let visible = d.preferences.quick.as_ref();
     let mut controls = d
@@ -487,11 +491,11 @@ fn module_controls(
             if d.paired {
                 let weak = Rc::downgrade(app);
                 let d = d.clone();
-                let b = gtk::Button::with_label(if d.alerts.apps.is_empty() {
-                    "Set Up…"
+                let b = gtk::Button::with_label(&tr(if d.alerts.apps.is_empty() {
+                    flyout::mark("Set Up…")
                 } else {
-                    "Manage…"
-                });
+                    flyout::mark("Manage…")
+                }));
                 b.connect_clicked(move |_| {
                     if let Some(app) = weak.upgrade() {
                         alerts(&app, &d)
@@ -636,7 +640,9 @@ fn module_controls(
             });
             group.append_row(&row(&c.label, &action));
         } else if c.style.as_ref().is_some_and(|s| s.kind == "action") {
-            let menu = gtk::MenuButton::builder().label(crate::widgets::tr("Choose…")).build();
+            let menu = gtk::MenuButton::builder()
+                .label(crate::widgets::tr("Choose…"))
+                .build();
             let popover = gtk::Popover::new();
             let items = column();
             items.set_spacing(2);
@@ -748,9 +754,12 @@ fn module_controls(
 fn alerts(app: &Rc<App>, d: &BluetoothDevice) {
     let (dialog, body) = dialog(app, "Watch Notifications");
     body.append(&description("Enter the desktop IDs of apps to forward, separated by commas. Leave blank to turn forwarding off. Notifications are paused while locked or in Do Not Disturb."));
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     let apps = entry(&group, "Apps", &d.alerts.apps.join(", "));
-    let detail = gtk::DropDown::from_strings(&["App name", "App and title", "Title and preview"]);
+    let (app_name, app_title, preview) =
+        (tr("App name"), tr("App and title"), tr("Title and preview"));
+    let detail =
+        gtk::DropDown::from_strings(&[app_name.as_str(), app_title.as_str(), preview.as_str()]);
     detail.set_selected(d.alerts.detail);
     group.append_row(&row("Show", &detail));
     body.append(&group);
@@ -783,7 +792,7 @@ fn manage(app: &Rc<App>, d: &BluetoothDevice) {
         let module = tr("Device module · {module}").replace("{module}", &d.module);
         body.append(&description(&module));
     }
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     let field = entry(&group, "Name", name(d));
     body.append(&group);
     let target = dialog.downgrade();
@@ -803,9 +812,9 @@ fn manage(app: &Rc<App>, d: &BluetoothDevice) {
     body.append(&button(
         app,
         if trusted {
-            "Remove Trust"
+            flyout::mark("Remove Trust")
         } else {
-            "Trust Device"
+            flyout::mark("Trust Device")
         },
         move || {
             if let Some(d) = target.upgrade() {
@@ -850,10 +859,10 @@ fn manage(app: &Rc<App>, d: &BluetoothDevice) {
 }
 pub fn send(app: &Rc<App>, files: Vec<String>) {
     let (dialog, body) = dialog(app, "Send via Bluetooth");
-    body.append(&description(&format!(
-        "Choose a paired device for {} file(s)",
-        files.len()
-    )));
+    body.append(&description(
+        &tr("Choose a paired device for {count} file(s)")
+            .replace("{count}", &files.len().to_string()),
+    ));
     let list = column();
     body.append(&list);
     let target = list.downgrade();

@@ -7,14 +7,24 @@ pub fn section(app: &Rc<App>, parent: &gtk::Box) {
     group.append(&rows);
     parent.append(&group);
     let list = rows.downgrade();
-    let visibility = group.downgrade();
+    // The group stays on the page when there is nothing to show, because a section
+    // that vanishes answers nothing about why. Two sentences, since "this machine
+    // has no monitor information" and "the service has not answered" are different
+    // answers, and a hidden group left the user to guess which one had happened.
+    let none = description(NO_TEXT);
+    none.set_wrap(true);
+    none.set_visible(false);
+    group.append(&none);
     let weak = Rc::downgrade(app);
     let previous = RefCell::new(Vec::new());
     app.bind_for(Surface::Full, &rows, move |snapshot| {
         let monitors = &snapshot.displays.monitors;
-        if let Some(group) = visibility.upgrade() {
-            group.set_visible(!monitors.is_empty());
-        }
+        none.set_text(&if snapshot.displays.available {
+            tr("No monitor reports its capabilities to the display service.")
+        } else {
+            tr("The display service has not answered, so no monitor is listed.")
+        });
+        none.set_visible(monitors.is_empty());
         if *previous.borrow() == *monitors {
             return;
         }
@@ -159,7 +169,7 @@ impl Panel {
         if let Some(warning) = &details.warning {
             content.append(&description(warning));
         }
-        let status = description("");
+        let status = description(NO_TEXT);
         status.set_visible(false);
         content.append(&status);
         let picture = group_box("Picture and sound");
@@ -265,16 +275,16 @@ impl Panel {
             ("Serial number", monitor.serial.clone()),
             ("Connector", monitor.connector.clone().unwrap_or_default()),
             ("Device", monitor.device.clone()),
-            ("MCCS version", monitor.mccs.clone()),
-            ("Product code", format!("0x{:04X}", monitor.product)),
+            (mark("MCCS version"), monitor.mccs.clone()),
+            (mark("Product code"), format!("0x{:04X}", monitor.product)),
         ] {
             if !value.is_empty() {
                 info_group.add(&info(label, &value, ""));
             }
         }
         for (code, label) in [
-            (0xc9, "Firmware version"),
-            (0x60, "Current input"),
+            (0xc9, mark("Firmware version")),
+            (0x60, mark("Current input")),
             (0xd6, "Power mode"),
         ] {
             if let Some(feature) = details
@@ -336,7 +346,7 @@ impl Panel {
             .title(tr("Advanced VCP controls"))
             .build();
         advanced_expander.add_row(&advanced);
-        let advanced_group = group_box("");
+        let advanced_group = group_box(NO_TEXT);
         advanced_group.add(&advanced_expander);
         content.append(&advanced_group);
         self.files(content, &status, details);
@@ -529,8 +539,8 @@ impl Panel {
                 if confirm
                     && !confirm_change(
                         &app,
-                        "Change monitor setting?",
-                        "The monitor may switch inputs, turn off, or reset its settings.",
+                        mark("Change monitor setting?"),
+                        mark("The monitor may switch inputs, turn off, or reset its settings."),
                     )
                     .await
                 {
@@ -597,7 +607,7 @@ impl Panel {
                         monitor_request::<MonitorProfile>(&app, MonitorRequest::Export { id })
                             .await?;
                     if profile.values.is_empty() {
-                        return Err("The monitor has no readable profile controls".into());
+                        return Err(mark("The monitor has no readable profile controls").into());
                     }
                     save_json(&app, "monitor-profile.json", &profile).await
                 }
@@ -622,7 +632,7 @@ impl Panel {
                     let Ok(file) = dialog.open_future(parent.as_ref()).await else {
                         return Ok(());
                     };
-                    let path = file.path().ok_or("Choose a local profile file")?;
+                    let path = file.path().ok_or(mark("Choose a local profile file"))?;
                     let profile: MonitorProfile = gio::spawn_blocking(move || {
                         let mut data = Vec::new();
                         std::fs::File::open(path)
@@ -631,14 +641,14 @@ impl Panel {
                             .read_to_end(&mut data)
                             .map_err(|e| e.to_string())?;
                         if data.len() > 65536 {
-                            return Err("Monitor profile is too large".to_owned());
+                            return Err(mark("Monitor profile is too large").to_owned());
                         }
                         serde_json::from_slice(&data).map_err(|e| e.to_string())
                     })
                     .await
-                    .map_err(|_| "Could not read the monitor profile")??;
+                    .map_err(|_| mark("Could not read the monitor profile"))??;
                     if profile.fingerprint != panel.monitor.fingerprint {
-                        return Err("This profile is for a different monitor".into());
+                        return Err(mark("This profile is for a different monitor").into());
                     }
                     let summary = profile
                         .values
@@ -648,7 +658,7 @@ impl Panel {
                         .join("\n");
                     if !confirm_change(
                         &app,
-                        "Restore monitor profile?",
+                        mark("Restore monitor profile?"),
                         &format!("{}\n{summary}", panel.monitor.label()),
                     )
                     .await
@@ -664,10 +674,11 @@ impl Panel {
                     )
                     .await?;
                     if let Some(error) = result.failure {
-                        return Err(format!(
-                            "Applied {} controls before the restore stopped. {error}",
-                            result.applied.len()
-                        ));
+                        return Err(tr(
+                            "Applied {applied} controls before the restore stopped. {error}",
+                        )
+                        .replace("{applied}", &result.applied.len().to_string())
+                        .replace("{error}", &error));
                     }
                     panel.load();
                     Ok(())
@@ -718,9 +729,9 @@ fn feature_value(feature: &MonitorFeature) -> String {
     }
     let Some(value) = feature.value else {
         return tr(if feature.readable {
-            "Read the current value"
+            mark("Read the current value")
         } else {
-            "Write-only command"
+            mark("Write-only command")
         })
         .into();
     };
@@ -757,16 +768,16 @@ async fn save_json(app: &App, name: &str, data: &impl serde::Serialize) -> Resul
     let Ok(file) = dialog.save_future(parent.as_ref()).await else {
         return Ok(());
     };
-    let path = file.path().ok_or("Choose a local destination")?;
+    let path = file.path().ok_or(mark("Choose a local destination"))?;
     let bytes = serde_json::to_vec_pretty(data).map_err(|error| error.to_string())?;
     gio::spawn_blocking(move || std::fs::write(path, bytes).map_err(|error| error.to_string()))
         .await
-        .map_err(|_| "Could not save monitor data")?
+        .map_err(|_| mark("Could not save monitor data"))?
 }
 
 fn show_file_result(status: glib::WeakRef<gtk::Label>, result: Result<()>) {
     if let (Some(status), Err(error)) = (status.upgrade(), result) {
-        status.set_text(&error);
+        status.set_text(&tr(&error));
         status.set_visible(true);
     }
 }

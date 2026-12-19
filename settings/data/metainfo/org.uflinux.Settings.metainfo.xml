@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Settings window of UFlinux, installed as /usr/share/metainfo so a software
+     centre can show it. scripts/check.py compares the release block below against the
+     source lock, so this file cannot quietly describe an older Settings. -->
+<component type="desktop-application">
+  <id>org.uflinux.Settings</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>UFlinux Settings</name>
+  <summary>Manage UFlinux network, displays, sound and preferences</summary>
+  <description>
+    <p>One window for the machine: networks and VPNs, displays and their refresh
+    rates, audio devices and Bluetooth hardware, power profiles and the boot
+    entries, printing, remote desktop and the desktop itself.</p>
+    <p>Every change is applied by the UFlinux settings service as it is made, so
+    the screen shows what the machine now does rather than what it will do after a
+    restart. The same window runs during installation, where it asks only the
+    questions an installed machine does not need to ask.</p>
+  </description>
+  <keywords>
+    <keyword>Settings</keyword>
+    <keyword>Network</keyword>
+    <keyword>Bluetooth</keyword>
+    <keyword>Display</keyword>
+    <keyword>Audio</keyword>
+    <keyword>Power</keyword>
+  </keywords>
+  <url type="homepage">https://uflinux.org</url>
+  <url type="bugtracker">https://github.com/UFlinux-project/uflinux/issues</url>
+  <developer id="org.uflinux">
+    <name>UFlinux contributors</name>
+  </developer>
+  <launchable type="desktop-id">org.uflinux.Settings.desktop</launchable>
+  <translation type="gettext">uflinux-settings</translation>
+  <releases>
+    <!-- The version settings/Cargo.toml builds, dated at the source lock's own
+         source_date_epoch; scripts/check.py compares the two. -->
+    <release version="0.1.0" date="2026-11-07" urgency="medium">
+      <description>
+        <p>First release shipped with UFlinux.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

@@ -21,31 +21,6 @@ msgstr "uflinux-install: қадами нокомшуда асосе баргоҳ
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: қадами нокомшуда пас аз ин иваз шуд:"
 
-msgid "Unsupported root filesystem"
-msgstr "Файл-системаи решагӣ дастгирӣ намешавад"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Ядрои фаъол {requested}-ро пайваст карда наметавонад; ин компютер ҳамчун "
-"{supported} насб мешавад"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Ядрои фаъол {requested}-ро пайваст карда наметавонад ва ягон файл-системаи "
-"решагии ин насбкунанда навишташуда дастрас нест"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Ядрои фаъол ягон яке аз ин файл-системаҳоро дастгирӣ намекунанд: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: дар мақсад var/log/apk.log-ро нигоҳ надорад"
 
@@ -78,8 +53,8 @@ msgstr "{path} бояд бо дастгоҳи блокӣ дастгирӣ шав
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"BIOS дар GPT ба як қисми алоҳидаи бутунии BIOS бо ҳаҷми камтарини 1 MiB ниёз"
-" дорад"
+"BIOS дар GPT ба як қисми алоҳидаи бутунии BIOS бо ҳаҷми камтарини 1 MiB ниёз "
+"дорад"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "BIOS дар MBR ба камтарини 1 MiB пеш аз қисми аввал ниёз дорад"
@@ -94,6 +69,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Ин насбкунандаро бо doas аз сессияи зинда иҷро кунед"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "Насоби OEM танзимоти шахсиро ба оғози аввал мусхот мекунад"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr ""
 "Номи корбарии оддиро интихоб кунед, ки на root, на live ва на greetd бошад"
@@ -107,10 +85,8 @@ msgstr "Истифодаи феҳристи системаи зинда ҳамч
 msgid "/boot must be a separate filesystem"
 msgstr "/boot бояд файл-системаи алоҳида бошад"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"Низоми файлии решаи ҳадаф бояд ба ғайр аз ҷузвдонҳои boot ва lost+found холӣ"
-" бошад"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Решаи мақсад бояд холӣ бошад, ғайр аз home, boot ва lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -145,8 +121,7 @@ msgstr "--boot-disk бояд дискиро дар маҷмӯъ муайян к�
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
 msgstr ""
-"Аз навиштани бутунгар ба диски дорои медиаи зиндаи пайвастшуда худдорӣ "
-"кардан"
+"Аз навиштани бутунгар ба диски дорои медиаи зиндаи пайвастшуда худдорӣ кардан"
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr "Файл-системаи бутун дар --boot-disk нест"
@@ -160,6 +135,9 @@ msgstr "Намумкин аст ҷадвали қисмҳои диски бут�
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot бояд FAT32 бошад"
 
+msgid "Target home must be empty"
+msgstr "Home-и мақсад бояд холӣ бошад"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "Асбобҳои NVIDIA аз вақти баррасӣ тағйир ёфтаанд"
 
@@ -168,47 +146,30 @@ msgstr ""
 "UEFI тағйирёбандаҳо дастрас нестанд; насобкунандаро дар ҳолати UEFI оғоз "
 "кунед"
 
-msgid "Unsupported software suite"
-msgstr "Маҷмӯи нармафзори дастгирӣ нашуда"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "Мағозаи воситаҳои насоб бо имзо дастрас нест"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Мағозаи ядро дар воситаҳои насоб вуҷуд надорад"
 
-msgid "Preparing storage"
-msgstr "Омода кардани захира"
-
-msgid "Installing base system"
-msgstr "Насоб кардани системаи асосӣ"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Насоб кардани драйверҳои NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Насоб кардани маҷмӯи нармафзор"
-
-msgid "Configuring the system"
-msgstr "Танзими система"
-
-msgid "Finishing installation"
-msgstr "Пурра кардани насоб"
-
-msgid "Could not install optional software"
-msgstr "Намумкин буд насоб кардани нармафзори иختиёрӣ"
-
-msgid "Retry? [y/N] "
-msgstr "Такрор кунед? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Ядрои NVIDIA вуҷуд надорад"
+msgid "Signed installation media index is missing"
+msgstr "Индекси имзошудаи расонаи насб мавҷуд нест"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs вуҷуд надорад"
 
 msgid "Unexpected boot menu layout"
 msgstr "Чиниши ғайриинтизории мени оғоз"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Кушодани GPU-и NVIDIA пешфарз ногаҳонӣ"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Танзимоти шабакавии захирашударо интиқол додан мумкин нест. Пайвастшавии "
+"худро дар Танзимот танзим кунед."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Алоқаи ҳисоби Live муайян шуд; ин насобро оғоз накунед"
@@ -238,6 +199,9 @@ msgstr "Ин паёми кӯмакро нишон диҳед ва хориҷ ш�
 msgid "Mount point of the installation root."
 msgstr "Нуқтаи пайвастшавии решаи насоб."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Ба соҳиб имконият диҳед, ки танзимотро дар оғози аввал пурра кунад."
+
 msgid "User name for the new account."
 msgstr "Номи корбар барои ҳисоби нав."
 
@@ -250,13 +214,6 @@ msgstr "Диски пурра барои истифода барои bootloader.
 msgid "Select the boot mode."
 msgstr "Интихоби ҳолати оғоз."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Файл-системаи реша; оне, ки ядрои ин компютер метавонад пайваст кунад, агар "
-"XFS пешниҳод нашавад"
-
 msgid "Print the installation plan and exit."
 msgstr "Нақшаи насобро чоп кунед ва хориҷ шавед."
 
@@ -267,6 +224,11 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Бидуни интернет. Драйвери NVIDIA-ро баъдтар дар Танзимот насоб кунед."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Танзимоти шабакавӣ ва маълумоти эътимоднок захирашуда ба ин компютер "
+"нусхабардорӣ мешаванд."
 
 #, python-brace-format
 msgid ""
@@ -300,42 +262,79 @@ msgstr ""
 "Насб пурра шуд. Пеш аз оғози дубора, системаҳои файлҳои мақсаднокро ҷудо "
 "кунед."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "Насоби OEM танзимоти шахсиро ба оғози аввал мусхот мекунад"
+msgid "Unsupported software suite"
+msgstr "Маҷмӯи нармафзори дастгирӣ нашуда"
 
-msgid "Setup is not pending"
-msgstr "Танзимот дар интизорӣ нест"
+msgid "Preparing storage"
+msgstr "Омода кардани захира"
 
-msgid "Resume setup with the original user name"
-msgstr "Идома додани танзимот бо номи истифодабарандаи аслӣ"
+msgid "Installing base system"
+msgstr "Насоб кардани системаи асосӣ"
 
-msgid "Choose a user name that is not already in use"
-msgstr ""
-"Номи истифодабарандаеро интихоб кунед, ки аллакай истифода нашуда бошад"
+msgid "Installing NVIDIA drivers"
+msgstr "Насоб кардани драйверҳои NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Ба соҳиб имконият диҳед, ки танзимотро дар оғози аввал пурра кунад."
+msgid "Installing software suites"
+msgstr "Насоб кардани маҷмӯи нармафзор"
 
-msgid "Signed installation media index is missing"
-msgstr "Индекси имзошудаи расонаи насб мавҷуд нест"
+msgid "Configuring the system"
+msgstr "Танзими система"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Танзимоти шабакавии захирашударо интиқол додан мумкин нест. Пайвастшавии "
-"худро дар Танзимот танзим кунед."
+msgid "Finishing installation"
+msgstr "Пурра кардани насоб"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Танзимоти шабакавӣ ва маълумоти эътимоднок захирашуда ба ин компютер "
-"нусхабардорӣ мешаванд."
+msgid "Could not install optional software"
+msgstr "Намумкин буд насоб кардани нармафзори иختиёрӣ"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Решаи мақсад бояд холӣ бошад, ғайр аз home, boot ва lost+found"
+msgid "Retry? [y/N] "
+msgstr "Такрор кунед? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Home-и мақсад бояд холӣ бошад"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Файл-системаи решагӣ дастгирӣ намешавад"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Кушодани GPU-и NVIDIA пешфарз ногаҳонӣ"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Ядрои фаъол {requested}-ро пайваст карда наметавонад; ин компютер ҳамчун "
+#~ "{supported} насб мешавад"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Ядрои фаъол {requested}-ро пайваст карда наметавонад ва ягон файл-"
+#~ "системаи решагии ин насбкунанда навишташуда дастрас нест"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Ядрои фаъол ягон яке аз ин файл-системаҳоро дастгирӣ намекунанд: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Низоми файлии решаи ҳадаф бояд ба ғайр аз ҷузвдонҳои boot ва lost+found "
+#~ "холӣ бошад"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Ядрои NVIDIA вуҷуд надорад"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Файл-системаи реша; оне, ки ядрои ин компютер метавонад пайваст кунад, "
+#~ "агар XFS пешниҳод нашавад"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Танзимот дар интизорӣ нест"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Идома додани танзимот бо номи истифодабарандаи аслӣ"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr ""
+#~ "Номи истифодабарандаеро интихоб кунед, ки аллакай истифода нашуда бошад"

@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Újraindítás"
+
+msgid "Shut down"
+msgstr "Leállítás"
+
+msgid "Installer request too large"
+msgstr "A telepítő kérés túl nagy"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Egy másik UFlinux telepítés már fut"
+
 msgid "Unsupported drive"
 msgstr "Nem támogatott meghajtó"
 
@@ -30,18 +42,6 @@ msgstr "Nem sikerült ellenőrizni a meghajtó elérhetőségét"
 msgid "Invalid installer request"
 msgstr "Érvénytelen telepítő kérés"
 
-msgid "The boot partition must be FAT32"
-msgstr "A bootpartíciónak FAT32-nak kell lennie"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "A(z) PowerPC egy PReP bootpartíciót igényel"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Nem vizsgálható a(z) BIOS partíciói"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "A meghajtón nincs kompatibilis BIOS bootelrendezés"
-
 msgid "Disk changed since review; review storage again"
 msgstr ""
 "A lemez a felülvizsgálat óta megváltozott; vizsgáld meg újra a háttértárat"
@@ -54,9 +54,6 @@ msgstr "A célpartíció megváltozott"
 
 msgid "Unsupported filesystem"
 msgstr "Nem támogatott fájlrendszer"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Egy másik UFlinux telepítés már fut"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "A telepítő háttérrendszer a(z) UFlinux élő munkamenetet igényli"
@@ -98,9 +95,6 @@ msgstr "Telepítés befejezése"
 msgid "Installation complete"
 msgstr "A telepítés kész"
 
-msgid "Installer request too large"
-msgstr "A telepítő kérés túl nagy"
-
 msgid "Invalid backend operation"
 msgstr "Érvénytelen háttérrendszer-művelet"
 
@@ -137,16 +131,11 @@ msgstr ""
 "Válassz egy meghajtót, amelyen van hely egy 8 GiB gyökérnek és a "
 "bootpartícióknak"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Válasszon külön, kompatibilis gyökér- és bootpartíciót a kijelölt lemezen"
+msgid "Unsupported storage mode"
+msgstr "Nem támogatott tárolási mód"
 
 msgid "Select an available drive"
 msgstr "Válasszon egy elérhető meghajtót"
-
-msgid "Select a prepared root partition"
-msgstr "Válasszon egy előkészített gyökérpartíciót"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Válasszon érvényes régiót és billentyűzetelrendezést"
@@ -166,14 +155,16 @@ msgstr "Lemez"
 msgid "Installation method"
 msgstr "Telepítési módszer"
 
-msgid "Root filesystem"
-msgstr "Gyökér fájlrendszer"
+msgid "Erase disk and install UFlinux"
+msgstr "Lemez törlése és UFlinux telepítése"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"A rendszer és a home különálló XFS vékony köteteken osztozik a rendelkezésre "
+"álló helyen."
 
 msgid "Boot layout"
 msgstr "Boot elrendezés"
-
-msgid "Root and boot"
-msgstr "Gyökér és boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI rendszerpartíció (1 GiB)"
@@ -209,6 +200,14 @@ msgid "None"
 msgstr "Nincs"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"Az UFLinux letölti az NVIDIA illesztőprogramot. Indítsa újra a rendszert a "
+"telepítés után a használatához. Az alapértelmezett kernel továbbra is "
+"elérhető a boot menüben."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -223,11 +222,54 @@ msgstr ""
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA grafikus kártya észlelve"
 
+msgid "Invalid user name"
+msgstr "Érvénytelen felhasználónév"
+
+msgid "Invalid hostname"
+msgstr "Érvénytelen gépnév"
+
+msgid "Invalid display name"
+msgstr "Érvénytelen megjelenítési név"
+
+msgid "Invalid password"
+msgstr "Érvénytelen jelszó"
+
 msgid "Could not inspect disks."
 msgstr "Nem sikerült ellenőrizni a lemezeket."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "A telepítés sikertelen. A cél lehet hiányos."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"A mentett hálózati beállítések és hitelesítő adatok átmásolásra kerülnek "
+"erre a számítógépre."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Nem sikerült átvinni a mentett hálózati beállításokat. Állítsa be a "
+"kapcsolatot a Beállításokban."
+
+msgid "OEM installation"
+msgstr "OEM-telepítés"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Telepítsd az UFlinuxot most. A tulajdonos az első indításkor állítja be a "
+"fiókját, a nyelvet és az alkalmazásait."
+
+msgid "Shut Down"
+msgstr "Leállítás"
+
+msgid "Network unavailable"
+msgstr "A hálózat nem érhető el"
+
+msgid "Connection failed. Try again."
+msgstr "A csatlakozás sikertelen. Próbáld újra."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -321,6 +363,9 @@ msgstr "Szoftvercsomagok telepítése"
 msgid "Configuring the system"
 msgstr "Rendszer konfigurálása"
 
+msgid "Display language"
+msgstr "Kijelző nyelve"
+
 msgid "Open Live Shell"
 msgstr "Élő shell megnyitása"
 
@@ -332,12 +377,6 @@ msgstr "Kijelző nyelvének követése"
 
 msgid "Find a city or time zone"
 msgstr "Város vagy időzóna keresése"
-
-msgid "Root partition"
-msgstr "Gyökérpartíció"
-
-msgid "Boot partition"
-msgstr "Indítópartíció"
 
 msgid "Looking for disks…"
 msgstr "Lemezek keresése…"
@@ -396,17 +435,11 @@ msgstr "› Lemezváltozások áttekintése · ←→ Görgetés"
 msgid "  Review disk changes"
 msgstr "  Lemezváltozások áttekintése"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Az indítófájlok és az indítóterületek felülírhatók."
-
 msgid "All data on the selected disk will be erased."
 msgstr "A kijelölt lemezen lévő összes adat törlődik."
 
 msgid "No matching time zones"
 msgstr "Nincs egyező időzóna"
-
-msgid "Display language"
-msgstr "Kijelző nyelve"
 
 msgid "Use the live system from the command line."
 msgstr "Az élő rendszer használata parancssorból."
@@ -452,11 +485,17 @@ msgstr "Fordítás elérhető"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Mozgatás · Enter Kijelölés · Esc Mégse"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Lemez törlése és UFlinux telepítése"
+msgid "Keyboard layout unavailable"
+msgstr "A billentyűzetelrendezés nem érhető el"
 
-msgid "Use prepared partitions"
-msgstr "Előkészített partíciók használata"
+msgid "Connect to a network"
+msgstr "Csatlakozás hálózathoz"
+
+msgid "Network"
+msgstr "Hálózat"
+
+msgid "Continue offline"
+msgstr "Folytatás hálózat nélkül"
 
 msgid "Try UFlinux"
 msgstr "UFlinux kipróbálása"
@@ -469,6 +508,12 @@ msgstr "Telepítési részletek"
 
 msgid "Steps"
 msgstr "Lépések"
+
+msgid "Return to installer"
+msgstr "Vissza a telepítőhöz"
+
+msgid "Power"
+msgstr "Energiagazdálkodás"
 
 msgid "Regional preview"
 msgstr "Régió előnézet"
@@ -501,97 +546,20 @@ msgstr "Keresés név vagy kód alapján"
 msgid "Clear search"
 msgstr "Keresés törlése"
 
-msgid "Keyboard layout unavailable"
-msgstr "A billentyűzetelrendezés nem érhető el"
-
 msgid "Partially translated · English fallback"
 msgstr "Részben lefordítva · Angol visszaesés"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux angol nyelven fog futni, ahol a fordítások nem érhetők el"
 
-msgid "Install UFlinux on this computer"
-msgstr "UFlinux telepítése erre a számítógépre"
-
-
-msgid "Invalid user name"
-msgstr "Érvénytelen felhasználónév"
-
-msgid "Invalid hostname"
-msgstr "Érvénytelen gépnév"
-
-msgid "Invalid display name"
-msgstr "Érvénytelen megjelenítési név"
-
-msgid "Invalid password"
-msgstr "Érvénytelen jelszó"
-
-msgid "OEM installation"
-msgstr "OEM-telepítés"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Telepítsd az UFlinuxot most. A tulajdonos az első indításkor állítja be a "
-"fiókját, a nyelvet és az alkalmazásait."
-
-msgid "Shut Down"
-msgstr "Leállítás"
-
-msgid "Type here to test your keyboard"
-msgstr "A billentyűzet kipróbálásához írj ide"
-
-msgid "Network unavailable"
-msgstr "A hálózat nem érhető el"
-
-msgid "Connection failed. Try again."
-msgstr "A csatlakozás sikertelen. Próbáld újra."
-
-msgid "Connect to a network"
-msgstr "Csatlakozás hálózathoz"
-
-msgid "Network"
-msgstr "Hálózat"
-
-msgid "Continue offline"
-msgstr "Folytatás hálózat nélkül"
-
-msgid "Return to installer"
-msgstr "Vissza a telepítőhöz"
-
-msgid "Power"
-msgstr "Energiagazdálkodás"
-
-msgid "Restart"
-msgstr "Újraindítás"
-
-msgid "Connect"
-msgstr "Kapcsolódás"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Csatlakoztatva"
-
-msgid "Disconnected"
-msgstr "Kapcsolat bontva"
+msgid "Connections"
+msgstr "Kapcsolatok"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Hálózatok keresése"
-
-msgid "Power Off"
-msgstr "Leállítás"
-
-msgid "Shut down"
-msgstr "Leállítás"
-
-msgid "Connections"
-msgstr "Kapcsolatok"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -602,8 +570,8 @@ msgstr "A hálózati kapcsolat le van tiltva"
 msgid "No network adapters found"
 msgstr "Nem található hálózati adapter"
 
-msgid "Refresh"
-msgstr "Frissít"
+msgid "Scan"
+msgstr "Keresés"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Használja a hardver kapcsolót a(z) Wi-Fi engedélyezéséhez."
@@ -624,11 +592,11 @@ msgstr "Vállalati Wi-Fi…"
 msgid "Available networks"
 msgstr "Elérhető hálózatok"
 
-msgid "Scan"
-msgstr "Keresés"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "A ConnMan automatikusan konfigurálja a vezetékes kapcsolatokat."
+
+msgid "Connect"
+msgstr "Kapcsolódás"
 
 msgid "Disconnect"
 msgstr "Bontás"
@@ -642,11 +610,14 @@ msgstr "WireGuard-konfiguráció importálása…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Még nincsenek VPN-kapcsolatok. Importáljon egy WireGuard-kliens konfigurációt"
-" az egyik hozzáadásához."
+"Még nincsenek VPN-kapcsolatok. Importáljon egy WireGuard-kliens "
+"konfigurációt az egyik hozzáadásához."
 
 msgid "VPN connection"
 msgstr "VPN-kapcsolat"
+
+msgid "Connected"
+msgstr "Csatlakoztatva"
 
 msgid "Connecting…"
 msgstr "Csatlakozás…"
@@ -654,14 +625,48 @@ msgstr "Csatlakozás…"
 msgid "Connection failed"
 msgstr "Kapcsolódás meghiúsult"
 
+msgid "Disconnected"
+msgstr "Kapcsolat bontva"
+
 msgid "Remove"
 msgstr "Eltávolítás"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"A(z) {profile} eltávolításra kerül a listáról. Az Ön által importált fájl a "
+"helyén marad, így újra hozzáadhatja."
+
+msgid "Remove this VPN connection?"
+msgstr "Eltávolítja ezt a VPN-kapcsolatot?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "A konfigurációból hiányzik a [Interface] értéke"
 
 msgid "Open"
 msgstr "Megnyitás"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard-konfiguráció importálása"
+
+msgid "Cannot read the configuration"
+msgstr "A konfiguráció nem olvasható"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "A konfigurációnak UTF-8 kódolású szövegnek kell lennie"
+
+msgid "The configuration file is too large"
+msgstr "A konfigurációs fájl túl nagy"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] és [Peer] szakaszt tartalmazó WireGuard-"
+"klienskonfiguráció szükséges"
 
 msgid "Confirm VPN connection"
 msgstr "VPN-kapcsolat megerősítése"
@@ -671,6 +676,36 @@ msgid ""
 msgstr ""
 "Nézze át az alagutat a mentés előtt. A ConnMan elmenti, és igény szerint "
 "csatlakozik."
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Endpoint host"
+msgstr "Végpont kiszolgálója"
+
+msgid "Private key"
+msgstr "Privát kulcs"
+
+msgid "Server public key"
+msgstr "A kiszolgáló nyilvános kulcsa"
+
+msgid "Tunnel address"
+msgstr "Az alagút címe"
+
+msgid "Allowed IPs"
+msgstr "Engedélyezett IP-címek"
+
+msgid "Preshared key (optional)"
+msgstr "Előre megosztott kulcs (nem kötelező)"
+
+msgid "Local port (optional)"
+msgstr "Helyi port (nem kötelező)"
+
+msgid "Endpoint port (optional)"
+msgstr "A kilépési pont portja (nem kötelező)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Életben tartási idő másodpercben (nem kötelező)"
 
 msgid "Save VPN connection"
 msgstr "VPN-kapcsolat mentése"
@@ -690,6 +725,12 @@ msgstr "Nem található Wi-Fi hálózat"
 msgid "No wired connections"
 msgstr "Nincsenek vezetékes kapcsolatok"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} további hálózat nem szerepel a listán"
+msgstr[1] "{count} további hálózat nem szerepel a listán"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi hitelesítés"
 
@@ -703,12 +744,31 @@ msgstr "Jelszó"
 msgid "Join hidden Wi-Fi"
 msgstr "Rejtett Wi-Fi hálózathoz csatlakozás"
 
+msgid "Network name (SSID)"
+msgstr "Hálózatnév (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Hagyja üresen a jelszót egy nyitott hálózat esetén. A hálózat pontos neve "
 "szükséges."
+
+msgid "Connection"
+msgstr "Kapcsolat"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Jelenlegi IPv4: {v4}\n"
+"Jelenlegi IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nem érhető el"
 
 msgid "Connect automatically"
 msgstr "Automatikus csatlakozás"
@@ -719,8 +779,32 @@ msgstr "Címek, DNS és proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-cím"
+
+msgid "Netmask"
+msgstr "Hálózati maszk"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-átjáró"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-cím"
+
+msgid "Prefix length"
+msgstr "Előtag hossza"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-átjáró"
+
+msgid "DNS servers"
+msgstr "DNS-kiszolgálók"
+
+msgid "Search domains"
+msgstr "Keresési tartományok"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -732,6 +816,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proxykiszolgálók"
+
+msgid "Proxy exceptions"
+msgstr "Proxy-kivételek"
+
 msgid "Apply connection settings"
 msgstr "A kapcsolatbeállítások alkalmazása"
 
@@ -740,6 +833,38 @@ msgstr "További útvonalak…"
 
 msgid "Forget this connection"
 msgstr "Ez a kapcsolat elfelejtése"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"A(z) {network} elfelejtésre kerül a hozzá mentett jelszóval együtt. Az "
+"újracsatlakozáshoz újra meg kell adnia a jelszót."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatikus (DHCP)"
+
+msgid "Manual"
+msgstr "Kézi"
+
+msgid "Disabled"
+msgstr "Letiltva"
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "Automatic (PAC)"
+msgstr "Automatikus (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / tanúsítvány"
 
 msgid "Additional routes"
 msgstr "További útvonalak"
@@ -752,11 +877,35 @@ msgstr ""
 "csatlakozik. Csak azokat az útvonalakat távolítja el, amelyeket a UFlinux "
 "Beállítások hozott létre."
 
+msgid "Reading the routes on this connection…"
+msgstr "A kapcsolat útvonalainak olvasása…"
+
 msgid "Add route"
 msgstr "Útvonal hozzáadása"
 
 msgid "Save additional routes"
 msgstr "További útvonalak mentése"
+
+msgid "Every route needs a destination address."
+msgstr "Minden útvonalhoz szükség van egy célcímre."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Az útvonal metrikája egész szám, például 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Nem sikerült beolvasni a kapcsolathoz már mentett útvonalakat."
+
+msgid "Read the saved routes again"
+msgstr "Mentett útvonalak beolvasása újra"
+
+msgid "Destination (CIDR)"
+msgstr "Cél (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Átjáró (opcionális)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Útvonal eltávolítása"
@@ -782,6 +931,9 @@ msgstr "Fájl kiválasztása…"
 msgid "Import certificate or private key"
 msgstr "Tanúsítvány vagy privát kulcs importálása"
 
+msgid "Cannot read certificate"
+msgstr "A tanúsítvány nem olvasható"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Vállalati Wi-Fi"
 
@@ -792,43 +944,559 @@ msgstr ""
 "A szerver hitelesítése kötelező. A CA-tanúsítványt és a szerver domain nevét "
 "a hálózati rendszergazdától kell beszerezni."
 
+msgid "Network name"
+msgstr "Hálózatnév"
+
 msgid "Authentication"
 msgstr "Hitelesítés"
+
+msgid "Identity"
+msgstr "Személyiség"
+
+msgid "Anonymous identity (optional)"
+msgstr "Névtelen személyiség (opcionális)"
+
+msgid "Server domain"
+msgstr "Kiszolgáló tartománya"
+
+msgid "CA certificate"
+msgstr "CA-tanúsítvány"
+
+msgid "Client certificate (TLS)"
+msgstr "Kliens tanúsítvány (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kliens kulcs (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Kulcs jelszava (opcionális)"
 
 msgid "Save enterprise profile"
 msgstr "Vállalati profil mentése"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Mentés után válassza ki a kapcsolatot a listából, és csatlakozzon. A ConnMan "
 "kezeli a kapcsolatot; az iwd beolvassa a védett profilt."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"A mentett hálózati beállítések és hitelesítő adatok átmásolásra kerülnek erre"
-" a számítógépre."
+msgid "Cannot encode system operation"
+msgstr "A konfiguráció nem olvasható"
+
+msgid "Invalid system response"
+msgstr "Érvénytelen időzóna"
+
+msgid "Settings service is already running"
+msgstr "A Beállítások szolgáltatás már fut"
+
+msgid "The connection is no longer available"
+msgstr "A kapcsolat már nem érhető el"
+
+msgid "Invalid ConnMan properties"
+msgstr "Érvénytelen kapcsolat"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Érvénytelen VPN-kapcsolatlista"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Érvénytelen VPN-kapcsolatlista"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "A keresés előtt kapcsolja be a Wi-Fi-t"
+
+msgid "Connection disappeared"
+msgstr "Kapcsolódás meghiúsult"
+
+msgid "Not a networking operation"
+msgstr "Nem hálózati művelet"
+
+msgid "Invalid authentication response"
+msgstr "Érvénytelen hitelesítési válasz"
+
+msgid "Authentication request expired"
+msgstr "Hitelesítés szükséges"
+
+msgid "Invalid desktop preferences"
+msgstr "Érvénytelen asztali beállítások"
+
+msgid "Missing parent directory"
+msgstr "Hiányzik a szülőkönyvtár"
+
+msgid "Unsupported wallpaper image"
+msgstr "Nem támogatott háttérkép"
+
+msgid "No connected display has a usable mode"
+msgstr "Egyik csatlakozott megjelenítőnek sincs használható módja"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Az ablakhézagoknak 0 és 128 képpont között kell lenniük"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Válasszon power-saver, balanced vagy performance értéket"
+
+msgid "Choose mitigations off or auto"
+msgstr "Válasszon off vagy auto értéket a mitigations-höz"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Válassza a rendszerindító menü megjelenítését vagy elrejtését"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Válasszon menu vagy hidden értéket a boot_menu-hoz"
+
+msgid "ConnMan unavailable"
+msgstr "A Wolf nem érhető el"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Nem sikerült átvinni a mentett hálózati beállításokat. Állítsa be a "
-"kapcsolatot a Beállításokban."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "A rejtett hálózat nem található. Ellenőrizze a nevét, a jelet és a rádió állapotát, majd keresse újra."
 
-msgid "Unsupported storage mode"
-msgstr "Nem támogatott tárolási mód"
+msgid "VPN is unavailable"
+msgstr "A hang nem érhető el"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Hiányos felosztás"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Minden csempének legalább a szélesség és magasság 10%-ára van szüksége"
+
+msgid "Invalid split ratio"
+msgstr "Érvénytelen felosztási arány"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Egy elrendezés legfeljebb 12 csempét tartalmazhat"
+
+msgid "Unexpected extra tiles"
+msgstr "Váratlan további csempék"
+
+msgid "Invalid activation sensitivity"
+msgstr "Érvénytelen aktiválási érzékenység"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Legfeljebb 24 elrendezés támogatott"
+
+msgid "Keep at least one layout visible"
+msgstr "Tartson láthatóan legalább egy elrendezést"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Használjon 1–48 karakteres elrendezésnevet"
+
+msgid "Choose a different layout name"
+msgstr "Válasszon másik elrendezésnevet"
+
+msgid "Duplicate a preset to edit it"
+msgstr "A szerkesztéshez másolja ki az előbeállítást"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Ossza fel az elrendezést legalább két csempére"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Válasszon 0 és 100 közötti százalékos értéket"
+
+msgid "Invalid connection"
+msgstr "Érvénytelen kapcsolat"
+
+msgid "Invalid Bluetooth device"
+msgstr "Érvénytelen Bluetooth-eszköz"
+
+msgid "Invalid VPN connection"
+msgstr "Érvénytelen VPN-kapcsolat"
+
+msgid "Unsupported address property"
+msgstr "Nem támogatott címtulajdonság"
+
+msgid "Unsupported address method"
+msgstr "Nem támogatott címmódszer"
+
+msgid "Address family does not match"
+msgstr "A címcsalád nem egyezik"
+
+msgid "A manual address is required"
+msgstr "Kézi cím szükséges"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Válasszon 0 és 128 közötti IPv6-előtagot"
+
+msgid "A netmask is required"
+msgstr "Cím szükséges"
+
+msgid "Invalid netmask"
+msgstr "Érvénytelen átvitel"
+
+msgid "Netmask must be contiguous"
+msgstr "A hálózati maszknak összefüggőnek kell lennie"
+
+msgid "DNS servers must be IP addresses"
+msgstr "A DNS-kiszolgálóknak IP-címeknek kell lenniük"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Érvénytelen keresési tartomány; használjon ASCII/punycode neveket"
+
+msgid "Invalid proxy method"
+msgstr "Érvénytelen proxy-módszer"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "A proxy-konfigurációnak HTTP vagy HTTPS URL-t kell használnia"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
 msgstr ""
-"A rendszer és a home különálló XFS vékony köteteken osztozik a rendelkezésre "
-"álló helyen."
+"Érvénytelen proxykiszolgáló; a beágyazott hitelesítő adatok nem támogatottak"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Használjon CIDR-jelölésű célt"
+
+msgid "Invalid route destination"
+msgstr "Érvénytelen útvonalelőtag"
+
+msgid "Invalid route prefix"
+msgstr "Érvénytelen útvonalelőtag"
+
+msgid "Invalid route gateway"
+msgstr "Érvénytelen útvonalelőtag"
+
+msgid "Route and gateway address families differ"
+msgstr "Az útvonal és az átjáró címcsaládja eltérő"
+
+msgid "Display list changed; refresh and try again"
+msgstr "A kijelzőlista megváltozott; frissítse és próbálja újra"
+
+msgid "At least one display must remain enabled"
+msgstr "Legalább egy kijelzőnek engedélyezve kell maradnia"
+
+msgid "Duplicate display"
+msgstr "Dupla kijelző"
+
+msgid "Unknown display"
+msgstr "Ismeretlen hangport"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Érvénytelen kijelzőméretezés, tájolás vagy pozíció"
+
+msgid "Choose an advertised display mode"
+msgstr "Válasszon meghirdetett megjelenítési módot"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "A VRR-vezérlés nem érhető el ezen a kompozitoron"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "Az SSID-nek 1–32 bájtot kell tartalmaznia"
+
+msgid "Unsupported enterprise method"
+msgstr "Nem támogatott vállalasi módszer"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA-tanúsítvány és hitelesítőkiszolgáló-tartomány szükséges"
+
+msgid "Invalid enterprise credential field"
+msgstr "Érvénytelen vállalasi hitelesítő mező"
+
+msgid "An identity is required"
+msgstr "Identitás szükséges"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "Az EAP-TLS ügyféltanúsítványt és titkos kulcsot igényel"
+
+msgid "A password is required"
+msgstr "Jelszó szükséges"
+
+msgid "Certificate/key is too large"
+msgstr "A tanúsítvány/kulcs túl nagy"
+
+msgid "The VPN connection is no longer available"
+msgstr "A VPN-kapcsolat már nem érhető el"
+
+msgid "Invalid VPN connection list"
+msgstr "Érvénytelen VPN-kapcsolatlista"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Adjon a VPN-kapcsolatnak legfeljebb 64 karakteres nevet"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "A VPN-végpont nem érvényes gépnév vagy cím"
+
+msgid "Not a VPN action"
+msgstr "Nem VPN-művelet"
+
+msgid "Boot configuration is busy"
+msgstr "A rendszerindítási konfiguráció foglalt"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Nem található rendszerindító bejegyzés az indítópartíción"
+
+msgid "This boot loader has no menu to show"
+msgstr "Ebben a rendszerbetöltőben nincs menü a megjelenítéshez"
+
+msgid "Monitor worker is unavailable"
+msgstr "A monitor háttérfolyamata meghibásodott"
+
+msgid "Missing monitor worker output"
+msgstr "A monitor háttérfolyamata meghibásodott"
+
+msgid "Monitor worker output failed"
+msgstr "A monitor háttérfolyamata meghibásodott"
+
+msgid "Monitor worker failed"
+msgstr "A monitor háttérfolyamata meghibásodott"
+
+msgid "Invalid monitor worker response"
+msgstr "Érvénytelen hitelesítési válasz"
+
+msgid "Monitor hardware access requires root"
+msgstr "A monitorhardver-eléréshez root szükséges"
+
+msgid "Invalid monitor request"
+msgstr "Érvénytelen mód"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "A monitor érvénytelen fényerőtartományt adott vissza"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "A monitor nem biztosít írható vezérlőt ehhez a funkcióhoz"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Az érték a támogatott monitorvezérlési tartományon kívül van"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "A monitor leválasztásra került, vagy megváltozott az azonosítója"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "A monitor nem alkalmazta a kért fényerőt"
+
+msgid "This profile does not match the selected display"
+msgstr "A profil nem illik a kijelölt kijelzőhöz"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "A profil ismétlődő monitorfunkciót tartalmaz"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "A profil olyan funkciót tartalmaz, amely nem állítható vissza"
+
+msgid "A driver operation is already running"
+msgstr "A Beállítások szolgáltatás már fut"
+
+msgid "PC setup is not pending"
+msgstr "Nincs függőben lévő PC-beállítás"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Az NVIDIA initramfs előkészítéséhez root szükséges x86_64-en"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Hiányzik az NVIDIA kernel"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Érvénytelen elem-szolgáltatás vagy útvonal"
+
+msgid "Invalid initramfs path"
+msgstr "Érvénytelen elem-szolgáltatás vagy útvonal"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Hiányzik az NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Az NVIDIA rendszerindító bejegyzések áttelepítéséhez root szükséges"
+
+msgid "No GRUB configuration was found"
+msgstr "A rendszerindítási konfiguráció foglalt"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Telepítse az NVIDIA illesztőprogramot a GPU-feloldás módosítása előtt"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "A rendszerindítási bejegyzések nem UFlinux konfigurációnak tűnnek"
+
+msgid "The boot menu generator produced no entries"
+msgstr "A rendszerindító menü készítője nem hozott létre bejegyzést"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Az NVIDIA Standard rendszerindító bejegyzés nem található"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+"Az NVIDIA rendszerindító bejegyzések érvénytelen GPU-feloldási célt "
+"tartalmaznak"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Ehhez a művelethez nincs megadva jogosultsági szabály"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "A rendszergazdai engedélyt megtagadták vagy megszakították"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr ""
+"A rendszerszolgáltatásnak root jogosultsággal, D-Bus aktiválással kell "
+"indulnia"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Tiltsa le az automatikus időbeállítást az óra beállítása előtt"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "A dátumnak 1970 és 9999 között kell lennie"
+
+msgid "The kernel rejected the clock change"
+msgstr "A kernel elutasította az óra átállítását"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"Az UFLinux letölti az NVIDIA illesztőprogramot. Indítsa újra a rendszert a "
-"telepítés után a használatához. Az alapértelmezett kernel továbbra is "
-"elérhető a boot menüben."
+"Használjon 1–32 bájtos SSID-t és 8–63 karakteres jelmondatot, vagy ne "
+"használjon jelmondatot nyílt hálózatnál"
+
+msgid "Unknown operation"
+msgstr "Ismeretlen művelet"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Válasszon telepített IANA időzónát"
+
+msgid "Timezone data is unavailable"
+msgstr "A hang nem érhető el"
+
+msgid "Unknown timezone"
+msgstr "Ismeretlen művelet"
+
+msgid "Invalid timezone data"
+msgstr "Érvénytelen időzónaadatok"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "A védett állapotkönyvtár nem lehet szimbolikus link"
+
+msgid "Invalid certificate path"
+msgstr "Érvénytelen elem-szolgáltatás vagy útvonal"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Érvénytelen védett tanúsítvány-azonosító"
+
+msgid "Power management is busy"
+msgstr "Az energiakezelés foglalt"
+
+msgid "TLP is not installed"
+msgstr "A TLP nincs telepítve"
+
+msgid "TLP did not report the requested power profile"
+msgstr "A TLP nem jelentette a kért energiagazdálkodási profilt"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"A felfüggesztés nem érhető el ezen a rendszeren; válassza a Leállítást vagy "
+"a Semmit"
+
+msgid "Suspend is unavailable on this system"
+msgstr "A felfüggesztés nem érhető el ezen a rendszeren"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "A rendszer energia-gátlói nem ellenőrizhetők"
+
+msgid "A running application is blocking this power action"
+msgstr "Egy futó alkalmazás blokkolja ezt az energiagazdálkodási műveletet"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "A CUPS tesztlap hiányzik ebből a lemezképből"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Használjon 1 és 127 karakter közötti nyomtatónév"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "A nyomtatónévnek betűvel vagy számmal kell kezdődnie"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"A nyomtatónévben csak betűk, számok, pont, aláhúzás vagy kötőjel szerepelhet"
+
+msgid "The device address is not usable"
+msgstr "Az eszköz címe nem használható"
+
+msgid "Choose a supported device address from the list"
+msgstr "Válasszon támogatott eszközcímet a listából"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "A CUPS elutasította a nyomtatót. Ellenőrizze a címet, és próbálja újra"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "A szkennerek konfigurációja nem készíthető el"
+
+msgid "Invalid ConnMan service list"
+msgstr "Érvénytelen VPN-kapcsolatlista"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Kapcsolatonként legfeljebb 32 további útvonal támogatott"
+
+msgid "Route worker unavailable"
+msgstr "A hálózat nem érhető el"
+
+msgid "Route worker failed"
+msgstr "A monitor háttérfolyamata meghibásodott"
+
+msgid "Simulated authorization loss"
+msgstr "Szimulált engedélyelvesztés"
+
+msgid "Invalid network interface"
+msgstr "Érvénytelen átvitel"
+
+msgid "Network interface disappeared"
+msgstr "A hálózati interfész eltűnt"
+
+msgid "Invalid route"
+msgstr "Érvénytelen mód"
+
+msgid "Invalid prefix"
+msgstr "Érvénytelen útvonalelőtag"
+
+msgid "Invalid gateway"
+msgstr "IPv4-átjáró"
+
+msgid "No route acknowledgement received"
+msgstr "Nem érkezett útvonal-visszaigazolás"
+
+msgid "An equivalent route already exists"
+msgstr "Megfelelő útvonal már létezik"
+
+msgid "Install UFlinux on this computer"
+msgstr "UFlinux telepítése erre a számítógépre"
+
+#~ msgid "Refresh"
+#~ msgstr "Frissít"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "A bootpartíciónak FAT32-nak kell lennie"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "A(z) PowerPC egy PReP bootpartíciót igényel"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "A meghajtón nincs kompatibilis BIOS bootelrendezés"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Válasszon külön, kompatibilis gyökér- és bootpartíciót a kijelölt lemezen"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Válasszon egy előkészített gyökérpartíciót"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Gyökér fájlrendszer"
+
+#~ msgid "Root and boot"
+#~ msgstr "Gyökér és boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Gyökérpartíció"
+
+#~ msgid "Boot partition"
+#~ msgstr "Indítópartíció"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Az indítófájlok és az indítóterületek felülírhatók."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Előkészített partíciók használata"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "A billentyűzet kipróbálásához írj ide"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Hálózatok keresése"
+
+#~ msgid "Power Off"
+#~ msgstr "Leállítás"

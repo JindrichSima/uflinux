@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Restart"
+msgstr "再起動"
+
+msgid "Shut down"
+msgstr "シャットダウン"
+
 msgid "Installer request too large"
 msgstr "インストーラーリクエストが大きすぎます"
 
@@ -285,20 +291,14 @@ msgstr "翻訳あり"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ 移動 · Enter 選択 · Esc キャンセル"
 
-msgid "Type here to test your keyboard"
-msgstr "キーボードのテストはこちらに入力してください"
+msgid "Keyboard layout unavailable"
+msgstr "キーボードレイアウトが利用できません"
 
 msgid "Sign in with your new account to continue."
 msgstr "新しいアカウントでサインインして続行してください。"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux セットアップ"
-
-msgid "Power"
-msgstr "電源"
-
-msgid "Restart"
-msgstr "再起動"
 
 msgid "Choose your language to get started."
 msgstr "開始するには言語を選択してください。"
@@ -328,14 +328,8 @@ msgstr "準備が整いました"
 msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux デスクトップの準備が整いました。"
 
-msgid "Connected"
-msgstr "接続済み"
-
-msgid "Disconnected"
-msgstr "接続解除済み"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "電源"
 
 msgid "Regional preview"
 msgstr "地域プレビュー"
@@ -366,29 +360,17 @@ msgstr "名前またはコードで検索"
 msgid "Clear search"
 msgstr "検索をクリア"
 
-msgid "Keyboard layout unavailable"
-msgstr "キーボードレイアウトが利用できません"
-
 msgid "Partially translated · English fallback"
 msgstr "部分的に翻訳済み · 英語フォールバック"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "翻訳が利用できない場合は、UFlinux は英語を使用します"
 
-msgid "Resume setup with the original user name"
-msgstr "元のユーザー名でセットアップを再開します"
-
-msgid "Choose a user name that is not already in use"
-msgstr "既に使用されていないユーザー名を選択してください"
-
-msgid "Power Off"
-msgstr "シャットダウン"
-
-msgid "Shut down"
-msgstr "シャットダウン"
-
 msgid "Connections"
 msgstr "接続"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -399,8 +381,8 @@ msgstr "ネットワークが無効になっています"
 msgid "No network adapters found"
 msgstr "ネットワークアダプターが見つかりません"
 
-msgid "Refresh"
-msgstr "更新"
+msgid "Scan"
+msgstr "スキャン"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fiを有効にするには、ハードウェアスイッチを使用してください。"
@@ -420,9 +402,6 @@ msgstr "エンタープライズWi-Fi…"
 msgid "Available networks"
 msgstr "利用可能なネットワーク"
 
-msgid "Scan"
-msgstr "スキャン"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnManは有線接続を自動的に設定します。"
 
@@ -437,10 +416,15 @@ msgstr "WireGuard 設定をインポート…"
 
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
-msgstr "まだVPN接続がありません。WireGuardクライアント設定をインポートして追加してください。"
+msgstr ""
+"まだVPN接続がありません。WireGuardクライアント設定をインポートして追加してく"
+"ださい。"
 
 msgid "VPN connection"
 msgstr "VPN 接続"
+
+msgid "Connected"
+msgstr "接続済み"
 
 msgid "Connecting…"
 msgstr "接続中…"
@@ -448,8 +432,25 @@ msgstr "接続中…"
 msgid "Connection failed"
 msgstr "接続失敗"
 
+msgid "Disconnected"
+msgstr "接続解除済み"
+
 msgid "Remove"
 msgstr "削除"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} は一覧から削除されます。インポートしたファイルはそのまま残るので、"
+"再度追加できます。"
+
+msgid "Remove this VPN connection?"
+msgstr "この VPN 接続を削除しますか?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "設定に [Interface] の値がありません"
 
 msgid "Open"
 msgstr "開く(_O)"
@@ -457,12 +458,60 @@ msgstr "開く(_O)"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard 設定をインポート"
 
+msgid "Cannot read the configuration"
+msgstr "設定を読み込めません"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "設定は UTF-8 テキストである必要があります"
+
+msgid "The configuration file is too large"
+msgstr "設定ファイルが大きすぎます"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}。[Interface] と [Peer] を含む WireGuard クライアント設定が必要です"
+
 msgid "Confirm VPN connection"
 msgstr "VPN接続を確認"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr "保存前にトンネルを確認してください。ConnManはこれを保存し、必要に応じて接続します。"
+msgstr ""
+"保存前にトンネルを確認してください。ConnManはこれを保存し、必要に応じて接続し"
+"ます。"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Endpoint host"
+msgstr "エンドポイントホスト"
+
+msgid "Private key"
+msgstr "秘密鍵"
+
+msgid "Server public key"
+msgstr "サーバー公開鍵"
+
+msgid "Tunnel address"
+msgstr "トンネルアドレス"
+
+msgid "Allowed IPs"
+msgstr "許可された IP"
+
+msgid "Preshared key (optional)"
+msgstr "事前共有鍵 (省略可)"
+
+msgid "Local port (optional)"
+msgstr "ローカル ポート (省略可)"
+
+msgid "Endpoint port (optional)"
+msgstr "エンドポイント ポート (省略可)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "接続を維持する間隔 (秒) (省略可)"
 
 msgid "Save VPN connection"
 msgstr "VPN接続を保存"
@@ -482,6 +531,11 @@ msgstr "Wi-Fiネットワークが見つかりません"
 msgid "No wired connections"
 msgstr "有線接続がありません"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "ほか {count} 件のネットワークは一覧に表示されていません"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 認証"
 
@@ -495,10 +549,31 @@ msgstr "パスフレーズ"
 msgid "Join hidden Wi-Fi"
 msgstr "隠し Wi-Fi に参加"
 
+msgid "Network name (SSID)"
+msgstr "ネットワーク名（SSID）"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
-msgstr "オープンネットワークの場合はパスワードを空欄にしてください。正確なネットワーク名が必要です。"
+msgstr ""
+"オープンネットワークの場合はパスワードを空欄にしてください。正確なネットワー"
+"ク名が必要です。"
+
+msgid "Connection"
+msgstr "接続"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"現在の IPv4: {v4}\n"
+"現在の IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "使用できません"
 
 msgid "Connect automatically"
 msgstr "自動的に接続"
@@ -509,16 +584,51 @@ msgstr "アドレス、DNS およびプロキシ"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 アドレス"
+
+msgid "Netmask"
+msgstr "ネットマスク"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 ゲートウェイ"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 アドレス"
+
+msgid "Prefix length"
+msgstr "プレフィックス長"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 ゲートウェイ"
+
+msgid "DNS servers"
+msgstr "DNS サーバー"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "検索ドメイン"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
-msgstr "DNS および検索ドメインを空欄にすると、ネットワークの自動設定が使用されます。"
+msgstr ""
+"DNS および検索ドメインを空欄にすると、ネットワークの自動設定が使用されます。"
 
 msgid "Proxy"
 msgstr "プロキシ"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "プロキシサーバー"
+
+msgid "Proxy exceptions"
+msgstr "プロキシ例外"
 
 msgid "Apply connection settings"
 msgstr "接続設定を適用"
@@ -529,19 +639,77 @@ msgstr "追加ルート…"
 msgid "Forget this connection"
 msgstr "この接続を忘れる"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} は保存されたパスワードとともに忘れられます。再接続するにはパスワー"
+"ドを再入力する必要があります。"
+
+msgid "Automatic (DHCP)"
+msgstr "自動（DHCP）"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Automatic (PAC)"
+msgstr "自動（PAC）"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / 証明書"
+
 msgid "Additional routes"
 msgstr "追加ルート"
 
 msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
-msgstr "ルートはこの接続用に保存され、接続時に復元されます。UFlinux 設定によって作成されたルートのみが削除されます。"
+msgstr ""
+"ルートはこの接続用に保存され、接続時に復元されます。UFlinux 設定によって作成"
+"されたルートのみが削除されます。"
+
+msgid "Reading the routes on this connection…"
+msgstr "この接続のルートを読み込んでいます…"
 
 msgid "Add route"
 msgstr "ルートを追加"
 
 msgid "Save additional routes"
 msgstr "追加ルートを保存"
+
+msgid "Every route needs a destination address."
+msgstr "すべてのルートに宛先アドレスが必要です。"
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "ルートのメトリックは 100 のような整数です。"
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "この接続にすでに保存されているルートを読み込めませんでした。"
+
+msgid "Read the saved routes again"
+msgstr "保存済みのルートを再読み込み"
+
+msgid "Destination (CIDR)"
+msgstr "宛先（CIDR）"
+
+msgid "Gateway (optional)"
+msgstr "ゲートウェイ（任意）"
+
+msgid "Metric"
+msgstr "メトリック"
 
 msgid "Remove route"
 msgstr "ルートを削除"
@@ -567,21 +735,67 @@ msgstr "ファイルを選択…"
 msgid "Import certificate or private key"
 msgstr "証明書または秘密鍵をインポート"
 
+msgid "Cannot read certificate"
+msgstr "証明書を読み取れません"
+
 msgid "Enterprise Wi-Fi"
 msgstr "エンタープライズ Wi-Fi"
 
 msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
-msgstr "サーバーの検証が必要です。ネットワーク管理者から CA 証明書とサーバードメインを取得してください。"
+msgstr ""
+"サーバーの検証が必要です。ネットワーク管理者から CA 証明書とサーバードメイン"
+"を取得してください。"
+
+msgid "Network name"
+msgstr "ネットワーク名"
 
 msgid "Authentication"
 msgstr "認証"
+
+msgid "Identity"
+msgstr "ID"
+
+msgid "Anonymous identity (optional)"
+msgstr "匿名 ID（任意）"
+
+msgid "Server domain"
+msgstr "サーバー ドメイン"
+
+msgid "CA certificate"
+msgstr "CA 証明書"
+
+msgid "Client certificate (TLS)"
+msgstr "クライアント証明書 (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "クライアント鍵 (TLS)"
+
+msgid "Key password (optional)"
+msgstr "キーのパスワード（任意）"
 
 msgid "Save enterprise profile"
 msgstr "エンタープライズプロファイルを保存"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
-msgstr "保存後、接続リストからスキャンして接続してください。ConnMan が接続を管理し、iwd が保護プロファイルを読み取ります。"
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
+msgstr ""
+"保存後、接続リストからスキャンして接続してください。ConnMan が接続を管理し、"
+"iwd が保護プロファイルを読み取ります。"
+
+msgid "Resume setup with the original user name"
+msgstr "元のユーザー名でセットアップを再開します"
+
+msgid "Choose a user name that is not already in use"
+msgstr "既に使用されていないユーザー名を選択してください"
+
+#~ msgid "Refresh"
+#~ msgstr "更新"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "キーボードのテストはこちらに入力してください"
+
+#~ msgid "Power Off"
+#~ msgstr "シャットダウン"

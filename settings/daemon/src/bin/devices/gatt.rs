@@ -101,7 +101,7 @@ impl Gatt {
                 gio::Cancellable::NONE,
             )?
             .get::<(Objects,)>()
-            .ok_or("Malformed GATT tree")?;
+            .ok_or(crate::mark("Malformed GATT tree"))?;
         let chars = characteristics(&objects, device);
         if chars.is_empty() {
             return Err(Failure::MissingService.into());
@@ -323,7 +323,7 @@ impl Gatt {
     }
     fn activity(&self, profile: &str) -> Result<Vec<Control>> {
         if !supports_activity(profile) {
-            return Err("Unsupported sensor".into());
+            return Err(crate::mark("Unsupported sensor").into());
         }
         let mut out = vec![];
         let steps = match profile {
@@ -378,9 +378,9 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
             "pairing",
             "Watch pairing",
             if status == 1 {
-                "Confirmed"
+                crate::mark("Confirmed")
             } else {
-                "Incomplete"
+                crate::mark("Incomplete")
             },
         ));
     }
@@ -507,7 +507,11 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
         controls.push(info("speaker", "Speaker battery", format!("{level}%")));
     }
     if r.profile == "fairbuds" {
-        let choices = ["Main", "Bass Boost", "Flat"];
+        let choices = [
+            crate::mark("Main"),
+            crate::mark("Bass Boost"),
+            crate::mark("Flat"),
+        ];
         let values = [0, 2, 3];
         let mut cmds: Vec<&[u8]> = vec![];
         let write;
@@ -515,7 +519,7 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
             let i = choices
                 .iter()
                 .position(|v| *v == r.value)
-                .ok_or("Unknown preset")?;
+                .ok_or(crate::mark("Unknown preset"))?;
             write = [81, 88, 87, 16, 1, 1, values[i]];
             cmds.push(&write);
         }
@@ -525,15 +529,19 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
             .iter()
             .position(|i| *i == v)
             .map(|i| choices[i])
-            .unwrap_or("Custom");
+            .unwrap_or(crate::mark("Custom"));
         controls.push(control("eq", "Equalizer", value, &choices));
     }
     if r.profile == "qcy"
         && let Some(p) = g.read("0008")
     {
-        for ((key, label), b) in [("left", "Left"), ("right", "Right"), ("case", "Case")]
-            .into_iter()
-            .zip(p)
+        for ((key, label), b) in [
+            ("left", crate::mark("Left")),
+            ("right", crate::mark("Right")),
+            ("case", crate::mark("Case")),
+        ]
+        .into_iter()
+        .zip(p)
         {
             if (1..=100).contains(&(b & 127)) {
                 controls.push(info(key, label, format!("{}%", b & 127)));
@@ -556,13 +564,25 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
             | "withings"
     ) {
         if g.writable("2a46") {
-            controls.push(info("alerts", "Watch notifications", "Supported"))
+            controls.push(info(
+                "alerts",
+                "Watch notifications",
+                crate::mark("Supported"),
+            ))
         }
         if g.writable("2a06") {
             if r.op == "set" && r.id == "find" {
-                g.write("2a06", &[if r.value == "Ring" { 2 } else { 0 }])?;
+                g.write(
+                    "2a06",
+                    &[if r.value == crate::mark("Ring") { 2 } else { 0 }],
+                )?;
             }
-            controls.push(control("find", "Find device", "", &["Ring", "Stop"]));
+            controls.push(control(
+                "find",
+                "Find device",
+                "",
+                &[crate::mark("Ring"), crate::mark("Stop")],
+            ));
         }
     }
     if r.profile == "casio" && g.writable("2a2b") {
@@ -585,14 +605,14 @@ pub(super) fn execute(r: &Request) -> Result<Vec<Control>> {
                 ],
             )?;
         }
-        controls.push(control("clock", "Watch time", "", &["Sync"]));
+        controls.push(control("clock", "Watch time", "", &[crate::mark("Sync")]));
     }
     for (uuid, id, label) in [
         ("2a26", "firmware", "Firmware"),
         ("2a28", "software", "Software"),
         ("2a27", "hardware", "Hardware"),
-        ("2a24", "model", "Model"),
-        ("2a29", "manufacturer", "Manufacturer"),
+        ("2a24", "model", crate::mark("Model")),
+        ("2a29", "manufacturer", crate::mark("Manufacturer")),
     ] {
         if let Some(bytes) = g.read(uuid)
             && let Ok(s) = String::from_utf8(bytes)

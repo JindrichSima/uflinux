@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Armenian\n"
@@ -11,6 +12,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Պատուահանը միջածըերը պետqը եը 0ը եվը 128ը պիկսելը միջըածը լինըել"
+
 msgid "Screen"
 msgstr "Էկրան"
 
@@ -19,6 +23,18 @@ msgstr "Դուռ (միայն էկրանի նկարահանում)"
 
 msgid "Area"
 msgstr "Տարածք"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Յնտրավ power-saver, balanced կամ performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Յնտրավ mitigations-ի համար ոff կամ աուտո"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Յնտրավ բերտմանի ծանտսակի ծուգնումը կամ տակնումը"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Յնտրավ boot_menu-ի համար մենու կամ հիդդեն"
 
 msgid "Recorder exited before the request finished"
 msgstr "Նկարահանողը դուրս եկավ, քանի որ հարցումը դեռ չէր ավարտվել"
@@ -32,14 +48,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - էկրանի նկարահանում և էկրանի տեսանյութի գրանցում\n"
 "\n"
@@ -49,18 +68,35 @@ msgstr ""
 "  uflinux-screencapture --record [options]       Սկսել գրանցումը\n"
 "\n"
 "Ընտրանքներ՝\n"
-"  --target screen|window|area   Դուռը նախատեսված է միայն էկրանի նկարահանումների համար (լռելյայն՝ կարգավորումներից)\n"
-"  --delay SECONDS               Լրացուցիչ ուշացում գրավումից առաջ (առավելագույնը 30)\n"
+"  --target screen|window|area   Դուռը նախատեսված է միայն էկրանի "
+"նկարահանումների համար (լռելյայն՝ կարգավորումներից)\n"
+"  --delay SECONDS               Լրացուցիչ ուշացում գրավումից առաջ "
+"(առավելագույնը 30)\n"
 "  --stop                        Դադարեցնել ակտիվ գրանցումը\n"
 "  --silent                      Չցուցադրել ծանուցում ձախողման դեպքում\n"
 "  -h, --help                    Ցուցադրել այս օգնությունը\n"
 "\n"
-"Էկրանի նկարահանումներն ու գրանցումները օգտագործում են Կարգավորումներում նշված\n"
+"Էկրանի նկարահանումներն ու գրանցումները օգտագործում են Կարգավորումներում "
+"նշված\n"
 "օղակը։ Եթե այնտեղ ընտրված է Դուռը, գրանցումը պահանջում է տարածք։ Գրանցումը\n"
 "կառավարվում է աշխատանքային վահանակից։"
 
+msgid "Screen recording"
+msgstr "Էկրանի ձայնագրում"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Պահպանում MP4-ում, քանի որ WebM ապարատային կոդավորիչը հասանելի չէ։"
+
 msgid "--delay needs a value"
 msgstr "--delay-ը պահանջում է արժեք"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "անվավեր ուշացում՝ {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "ուշացումը պետք է լինի առավելագույնը {max} վայրկյան"
 
 msgid "--target needs a value"
 msgstr "--target-ը պահանջում է արժեք"
@@ -100,9 +136,3 @@ msgstr "Էկրանի գրավում"
 
 msgid "Take a screenshot or record the screen"
 msgstr "Կատարել էկրանի նկարահանում կամ նկարահանել էկրանը"
-
-msgid "Screen recording"
-msgstr "Էկրանի ձայնագրում"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Պահպանում MP4-ում, քանի որ WebM ապարատային կոդավորիչը հասանելի չէ։"

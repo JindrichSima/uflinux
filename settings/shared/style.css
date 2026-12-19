@@ -4,15 +4,29 @@
 .uflinux-settings .section-title { font-weight: bold; margin-top: 16px; margin-bottom: 6px; }
 .uflinux-settings .settings-row { padding: 10px 12px; border-bottom: 1px solid alpha(@theme_fg_color, 0.08); }
 .uflinux-settings .settings-group { border: 1px solid alpha(@theme_fg_color, 0.14); border-radius: 8px; }
-.uflinux-settings .description { opacity: 0.75; }
-.uflinux-settings .error { color: @theme_fg_color; background: alpha(#c01c28, 0.18); border-radius: 6px; padding: 8px; opacity: 1; }
+/* One secondary-text size and one error tint in both interfaces; the start menu
+   carries the same pair. */
+.uflinux-settings .description { opacity: 0.75; font-size: 0.94em; }
+.uflinux-settings .error { color: @theme_fg_color; background: alpha(@error_color, 0.18); border-radius: 6px; padding: 8px; opacity: 1; }
+/* A confirmation rather than a failure: the same strip in the accent tint, and it
+   withdraws itself, so it never reads as a problem left standing. Both backends
+   put this class on the strip that carries the note. */
+.uflinux-settings .notice { background: alpha(@theme_selected_bg_color, 0.18); }
 .uflinux-settings .quick { padding: 0; }
 .uflinux-settings.status-shell { background: transparent; }
 .uflinux-settings.status-shell.software-renderer .uflinux-popup-card { box-shadow: none; }
 .uflinux-settings .quick .settings-row { padding: 5px 0; }
 .uflinux-settings .quick .section-title { margin-top: 6px; }
-.uflinux-settings .suggested-action { background: #1c71d8; color: white; }
+.uflinux-settings .suggested-action { background: @theme_selected_bg_color; color: @theme_selected_fg_color; }
 .uflinux-settings .network-name { font-weight: bold; }
+/* One rail for every settings slider, in both interfaces: the pages set this
+   class instead of a pixel width of their own. The status menu's rail is
+   deliberately narrower and does not carry the class. */
+.settings-slider { min-width: 150px; }
+/* The label in front of a status-menu slider shares the class: it reserves the
+   column the rails start after, and it grows past the floor instead of cutting
+   a device name short. */
+label.settings-slider { min-width: 96px; }
 .appearance-sample { min-width: 108px; padding: 8px; border-radius: 8px; }
 .appearance-sample.appearance-dark { background: #222226; color: #ffffff; }
 .appearance-sample.appearance-light { background: #f4f4f6; color: #242428; }
@@ -27,8 +41,11 @@
     padding: 8px;
 }
 
-/* Bluetooth uses the same component tiles in both Settings and the shell. */
-.bt-list { border-radius: 14px; background: alpha(currentColor, 0.045); }
+/* Bluetooth uses the same component tiles in both Settings and the shell. The
+   battery tints are the one thing the two draw differently, so those stay inside
+   the shell's card here and the window owns its copy in app/src/settings.css:
+   one rule per surface. The card's own background, `.bt-list` included, comes
+   from the `.quick` group rule below. */
 .bt-device { padding: 3px 6px; border-radius: 12px; }
 .bt-device + .bt-device { border-top: 1px solid alpha(currentColor, 0.075); }
 .bt-device button.flat { padding: 6px 8px; border-radius: 10px; }
@@ -36,10 +53,10 @@
 .bt-component progressbar { min-height: 5px; }
 .bt-component progressbar trough, .bt-component progressbar progress { min-height: 5px; min-width: 0; border-radius: 4px; }
 .bt-component progressbar trough { background-color: alpha(currentColor, 0.12); }
-.bt-low label.numeric { color: #d78a18; }
-.bt-low progress { background-color: #d78a18; }
-.bt-critical label.numeric { color: #e34b50; }
-.bt-critical progress { background-color: #e34b50; }
+.uflinux-settings .quick .bt-low label.numeric { color: @warning_color; }
+.uflinux-settings .quick .bt-low progress { background-color: @warning_color; }
+.uflinux-settings .quick .bt-critical label.numeric { color: @error_color; }
+.uflinux-settings .quick .bt-critical progress { background-color: @error_color; }
 .bt-secondary { font-size: 0.92em; }
 .bt-device .numeric { font-feature-settings: "tnum"; }
 
@@ -52,7 +69,6 @@
 .uflinux-settings .quick .quick-header { min-height: 34px; padding-left: 4px; }
 .uflinux-settings .quick .quick-title { font-size: 1.18em; font-weight: 700; }
 .uflinux-settings .quick .quick-caption { font-weight: 600; opacity: 0.8; margin: 0 4px; }
-.uflinux-settings .quick .description { font-size: 0.94em; }
 .uflinux-settings .quick .quick-group,
 .uflinux-settings .quick .bt-list,
 .uflinux-settings .quick .settings-group {
@@ -117,10 +133,6 @@
     background: alpha(@theme_selected_bg_color, 0.16);
     color: @accent_color;
 }
-.uflinux-settings .quick .suggested-action {
-    background: @theme_selected_bg_color;
-    color: @theme_selected_fg_color;
-}
 .uflinux-settings .quick .suggested-action:hover { background: shade(@theme_selected_bg_color, 1.1); }
 .uflinux-settings .quick stackswitcher {
     background: alpha(currentColor, 0.06);
@@ -147,8 +159,21 @@
 .uflinux-settings .quick .quick-percent value { min-width: 2.8em; }
 .uflinux-settings .quick .quick-percent trough,
 .uflinux-settings .quick .quick-percent highlight { min-height: 5px; border-radius: 4px; }
+/* Keyboard focus has to be visible on every control the quick panel holds, not on
+   the two whose theme drawing happens to show it. A slider, check button, entry or
+   spin button that takes focus in silence reads as a panel that has stopped
+   answering, and jumping between visible and invisible focus is worse than none. */
 .uflinux-settings .quick button:focus-visible,
-.uflinux-settings .quick switch:focus-visible {
+.uflinux-settings .quick switch:focus-visible,
+.uflinux-settings .quick checkbutton:focus-visible,
+.uflinux-settings .quick check:focus-visible,
+.uflinux-settings .quick radiobutton:focus-visible,
+.uflinux-settings .quick slider:focus-visible,
+.uflinux-settings .quick entry:focus-visible,
+.uflinux-settings .quick spinbutton:focus-visible,
+.uflinux-settings .quick dropdown:focus-visible,
+.uflinux-settings .quick expander:focus-visible,
+.uflinux-settings .quick row:focus-visible {
     outline: 2px solid @theme_selected_bg_color;
     outline-offset: 1px;
 }

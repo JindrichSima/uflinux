@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Taaskäivita"
+
+msgid "Shut down"
+msgstr "Lülita välja"
+
+msgid "Installer request too large"
+msgstr "Paigaldaja taotlus on liiga suur"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Teine UFlinux paigaldus on juba käivitusel"
+
 msgid "Unsupported drive"
 msgstr "Toetamata ketas"
 
@@ -30,18 +42,6 @@ msgstr "Ketta kättesaadavust ei saanud kontrollida"
 msgid "Invalid installer request"
 msgstr "Vigane paigaldusprogrammipäring"
 
-msgid "The boot partition must be FAT32"
-msgstr "Käivituspartitsioon peab olema FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC nõuab PReP käivituspartitsiooni"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS partitsioone ei saa uurida"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Ketasel puudub ühilduv BIOS käivituse paigutus"
-
 msgid "Disk changed since review; review storage again"
 msgstr ""
 "Ketas on läbivaatamise järel muutunud; vaata salvestusruumi uuesti läbi"
@@ -54,9 +54,6 @@ msgstr "Sihtpartitsioon muutus"
 
 msgid "Unsupported filesystem"
 msgstr "Toetamata failisüsteem"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Teine UFlinux paigaldus on juba käivitusel"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Paigaldusprogrammi tagakülg nõuab UFlinux live-sessiooni"
@@ -98,9 +95,6 @@ msgstr "Paigalduse lõpetamine"
 msgid "Installation complete"
 msgstr "Paigaldus lõpetatud"
 
-msgid "Installer request too large"
-msgstr "Paigaldaja taotlus on liiga suur"
-
 msgid "Invalid backend operation"
 msgstr "Vale tagakülje operatsioon"
 
@@ -135,15 +129,11 @@ msgstr "Toetamata arhitektuur või püsivara režiim"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Vali ketas, millel on ruumi 8 GiB juure ja käivitamisosade jaoks"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "Vali eraldi ühilduvad juure- ja käivitamisosad valitud kettal"
+msgid "Unsupported storage mode"
+msgstr "Toetamata salvestusrežiim"
 
 msgid "Select an available drive"
 msgstr "Vali kättesaadav ketas"
-
-msgid "Select a prepared root partition"
-msgstr "Vali ettevalmistatud juurpartitsioon"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Vali kehtiv piirkond ja klaviatuuripaigutus"
@@ -164,14 +154,16 @@ msgstr "Ketas"
 msgid "Installation method"
 msgstr "Paigaldusviis"
 
-msgid "Root filesystem"
-msgstr "Juurfailisüsteem"
+msgid "Erase disk and install UFlinux"
+msgstr "Kustuta ketas ja paigalda UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Süsteem ja kodukaust jagavad saadaval olevat ruumi eraldi XFS õhukestel "
+"mahutitel."
 
 msgid "Boot layout"
 msgstr "Käivitamispaigutus"
-
-msgid "Root and boot"
-msgstr "Juur ja käivitamine"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI süsteemipartitsioon (1 GiB)"
@@ -208,11 +200,18 @@ msgid "None"
 msgstr "Puudub"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux laeb alla NVIDIA draiveri. Taaskäivita pärast seadistamist, et seda "
+"kasutada. Toodetud tuum jääb saadavaks käivitlusmenüüs."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux laadib vaikimisi alla NVIDIA draiveri ja käivitab selle tuuma. Toote"
-" tuum on endiselt saadaval käivitusmenüüs."
+"UFlinux laadib vaikimisi alla NVIDIA draiveri ja käivitab selle tuuma. Toote "
+"tuum on endiselt saadaval käivitusmenüüs."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Võrguühendus puudub. Paigaldage NVIDIA draiver hiljem seadetes."
@@ -220,11 +219,52 @@ msgstr "Võrguühendus puudub. Paigaldage NVIDIA draiver hiljem seadetes."
 msgid "NVIDIA graphics detected"
 msgstr "Tuvastati NVIDIA graafika"
 
+msgid "Invalid user name"
+msgstr "Vigane kasutajanimi"
+
+msgid "Invalid hostname"
+msgstr "Vigane hostinimi"
+
+msgid "Invalid display name"
+msgstr "Vigane kuvatav nimi"
+
+msgid "Invalid password"
+msgstr "Vigane parool"
+
 msgid "Could not inspect disks."
 msgstr "Kettasid ei saanud kontrollida."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Paigaldamine ebaõnnestus. Sihtketas võib olla puudulik."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Salvestatud võrguseaded ja volitused kopeeritakse sellele arvutile."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Salvestatud võrguseadete ülekandmine ei õnnestunud. Seadke oma ühendus üles "
+"Sätetes."
+
+msgid "OEM installation"
+msgstr "OEM-i paigaldus"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Paigalda UFlinux kohe. Omanik seadistab oma konto, keele ja rakendused "
+"esimesel käivitamisel."
+
+msgid "Shut Down"
+msgstr "Lülita välja"
+
+msgid "Network unavailable"
+msgstr "Võrk pole saadaval"
+
+msgid "Connection failed. Try again."
+msgstr "Ühendamine ebaõnnestus. Proovi uuesti."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -318,6 +358,9 @@ msgstr "Tarkvarakogude paigaldamine"
 msgid "Configuring the system"
 msgstr "Süsteemi seadistamine"
 
+msgid "Display language"
+msgstr "Kuva keel"
+
 msgid "Open Live Shell"
 msgstr "Ava Live Shell"
 
@@ -329,12 +372,6 @@ msgstr "Järgi ekraani keelt"
 
 msgid "Find a city or time zone"
 msgstr "Otsi linna või ajavööndit"
-
-msgid "Root partition"
-msgstr "Juurpartitsioon"
-
-msgid "Boot partition"
-msgstr "Käivituspartitsioon"
 
 msgid "Looking for disks…"
 msgstr "Ketaste otsimine…"
@@ -396,17 +433,11 @@ msgstr "› Vaata ketas muudatusi · ←→ Kerimine"
 msgid "  Review disk changes"
 msgstr "  Vaata ketas muudatusi"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Laadimissüsteemi failid ja laadimissektorid võivad asenduda."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Valitud kettal olevad andmed kustutatakse."
 
 msgid "No matching time zones"
 msgstr "Sobivaid ajavööndeid ei leitud"
-
-msgid "Display language"
-msgstr "Kuva keel"
 
 msgid "Use the live system from the command line."
 msgstr "Kasuta elavat süsteemi käsurea kaudu."
@@ -453,11 +484,17 @@ msgstr "Tõlge on saadaval"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Liiguta · Enter Vali · Esc Loobu"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Kustuta ketas ja paigalda UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Klaviatuurilahendus ei ole saadaval"
 
-msgid "Use prepared partitions"
-msgstr "Kasuta ettevalmistatud partitsioone"
+msgid "Connect to a network"
+msgstr "Ühendu võrguga"
+
+msgid "Network"
+msgstr "Võrk"
+
+msgid "Continue offline"
+msgstr "Jätka võrguta"
 
 msgid "Try UFlinux"
 msgstr "Proovi UFlinux"
@@ -470,6 +507,12 @@ msgstr "Paigalduse üksikasjad"
 
 msgid "Steps"
 msgstr "Sammud"
+
+msgid "Return to installer"
+msgstr "Tagasi paigaldusprogrammi"
+
+msgid "Power"
+msgstr "Toide"
 
 msgid "Regional preview"
 msgstr "Piirkonna eelvaade"
@@ -503,165 +546,20 @@ msgstr "Otsi nime või koodi järgi"
 msgid "Clear search"
 msgstr "Tühjenda otsing"
 
-msgid "Keyboard layout unavailable"
-msgstr "Klaviatuurilahendus ei ole saadaval"
-
 msgid "Partially translated · English fallback"
 msgstr "Osaliselt tõlgitud · inglise keele varuvõimalus"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux kasutab inglise keelt, kui tõlkeid pole saadaval"
 
-msgid "Install UFlinux on this computer"
-msgstr "Paigalda UFlinux sellele arvutile"
-
-msgid "Setup is not pending"
-msgstr "Seadistamine pole ootel"
-
-msgid "Setup complete"
-msgstr "Seadistamine lõpetatud"
-
-msgid "OEM installation"
-msgstr "OEM-i paigaldus"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Paigalda UFlinux kohe. Omanik seadistab oma konto, keele ja rakendused "
-"esimesel käivitamisel."
-
-msgid "Get Started"
-msgstr "Alusta"
-
-msgid "Shut Down"
-msgstr "Lülita välja"
-
-msgid "Finish setup"
-msgstr "Lõpeta seadistamine"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr ""
-"Seadistamine on teisel konsoolil aktiivne. Lõpeta seal või naase "
-"tervitusele."
-
-msgid "Continue"
-msgstr "Jätka"
-
-msgid "Connect to a network"
-msgstr "Ühendu võrguga"
-
-msgid "Getting ready"
-msgstr "Ettevalmistamine"
-
-msgid "Network unavailable"
-msgstr "Võrk pole saadaval"
-
-msgid "Connection failed. Try again."
-msgstr "Ühendamine ebaõnnestus. Proovi uuesti."
-
-msgid "Connect"
-msgstr "Ühendu"
-
-msgid "Turn on Wi-Fi"
-msgstr "Lülita Wi-Fi sisse"
-
-msgid "Scan for networks"
-msgstr "Skaneeri võrgud"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "Jätka võrguta"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"Seadistamine jätkub inglise keeles. Teie töölaua keeleks on valitud keel."
-
-msgid "Type here to test your keyboard"
-msgstr "Kirjuta siin, et testida klaviatuuri"
-
-msgid "Sign in with your new account to continue."
-msgstr "Jätkamiseks logi sisse uue kontoga."
-
-msgid "UFlinux Setup"
-msgstr "UFlinux seadistamine"
-
-msgid "Power"
-msgstr "Toide"
-
-msgid "Restart"
-msgstr "Taaskäivita"
-
-msgid "Choose your language to get started."
-msgstr "Vali keel, et alustada."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "Vali, kuidas kuupäevad, kellaaeg ja numbrid kuvatakse."
-
-msgid "Try your keyboard before entering a password."
-msgstr "Proovi klaviatuuri enne parooli sisestamist."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr "Ühendu kohe, et alla laadida rakendusi, või jätkake võrguta."
-
-msgid "Use at least eight characters for your password."
-msgstr "Kasuta paroolis vähemalt kaheksa tähemärki."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "Vali soovitud rakendused. Hiljem saad alati lisada rohkem."
-
-msgid "Select a setting to change it."
-msgstr "Vali seade, et seda muuta."
-
-msgid "You're all set"
-msgstr "Kõik on valmis"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "Teie UFlinux töölaud on valmis."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "Hoidke arvutit sisse lülitatuna, kuni seadistus on lõpetatud."
-
-msgid "Connected"
-msgstr "Ühendatud"
-
-msgid "Disconnected"
-msgstr "Ühendus katkestatud"
+msgid "Connections"
+msgstr "Ühendused"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "Vigane kasutajanimi"
-
-msgid "Invalid display name"
-msgstr "Vigane kuvatav nimi"
-
-msgid "Invalid password"
-msgstr "Vigane parool"
-
-msgid "Invalid hostname"
-msgstr "Vigane hostinimi"
-
-msgid "Network"
-msgstr "Võrk"
-
-msgid "Return to installer"
-msgstr "Tagasi paigaldusprogrammi"
-
-msgid "Power Off"
-msgstr "Lülita välja"
-
-msgid "Shut down"
-msgstr "Lülita välja"
-
-msgid "Connections"
-msgstr "Ühendused"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -672,8 +570,8 @@ msgstr "Võrguühendus on keelatud"
 msgid "No network adapters found"
 msgstr "Võrgukaarte ei leitud"
 
-msgid "Refresh"
-msgstr "Värskenda"
+msgid "Scan"
+msgstr "Skaneeri"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Kasutage riistvaralülitit, et lubada Wi-Fi."
@@ -693,11 +591,11 @@ msgstr "Ettevõtte Wi-Fi…"
 msgid "Available networks"
 msgstr "Saadaval olevad võrgud"
 
-msgid "Scan"
-msgstr "Skaneeri"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan seadistab juhtmega ühendused automaatselt."
+
+msgid "Connect"
+msgstr "Ühendu"
 
 msgid "Disconnect"
 msgstr "Katkesta ühendus"
@@ -716,20 +614,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-ühendus"
 
+msgid "Connected"
+msgstr "Ühendatud"
+
 msgid "Connecting…"
 msgstr "Ühendamine…"
 
 msgid "Connection failed"
 msgstr "Ühendumine nurjus"
 
+msgid "Disconnected"
+msgstr "Ühendus katkestatud"
+
 msgid "Remove"
 msgstr "Eemalda"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} eemaldatakse loendist. Imporditud fail jääb oma kohale, seega "
+"saate selle uuesti lisada."
+
+msgid "Remove this VPN connection?"
+msgstr "Eemalda see VPN-ühendus?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Seadistusest puudub [Interface] väärtus"
 
 msgid "Open"
 msgstr "Ava"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuardi seadistuse import"
+
+msgid "Cannot read the configuration"
+msgstr "Seadistust ei saa lugeda"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Seadistus peab olema UTF-8 tekst"
+
+msgid "The configuration file is too large"
+msgstr "Seadistusfail on liiga suur"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; oodati WireGuardi kliendi seadistust, milles on [Interface] ja "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Kinnita VPN-ühendus"
@@ -739,6 +674,36 @@ msgid ""
 msgstr ""
 "Vaata tunnel läbi enne salvestamist. ConnMan salvestab selle ja ühendab "
 "vajadusel."
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Endpoint host"
+msgstr "Lõppunkti host"
+
+msgid "Private key"
+msgstr "Privaatvõti"
+
+msgid "Server public key"
+msgstr "Serveri avalik võti"
+
+msgid "Tunnel address"
+msgstr "Tunneli aadress"
+
+msgid "Allowed IPs"
+msgstr "Lubatud IP-d"
+
+msgid "Preshared key (optional)"
+msgstr "Eeljagatud võti (valikuline)"
+
+msgid "Local port (optional)"
+msgstr "Kohalik port (valikuline)"
+
+msgid "Endpoint port (optional)"
+msgstr "Lõppunkti port (valikuline)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive’i sekundid (valikuline)"
 
 msgid "Save VPN connection"
 msgstr "Salvesta VPN-ühendus"
@@ -758,6 +723,12 @@ msgstr "Wi-Fi võrgu ei leitud"
 msgid "No wired connections"
 msgstr "Ühendusi pole"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Veel {count} võrk ei ole nimekirjas"
+msgstr[1] "Veel {count} võrku ei ole nimekirjas"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentimine"
 
@@ -771,10 +742,29 @@ msgstr "Parool"
 msgid "Join hidden Wi-Fi"
 msgstr "Liitu varjatud võrguga Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Võrgu nimi (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Ava võrgu jaoks jäta parool tühjaks. Täpne võrgu nimi on nõutav."
+
+msgid "Connection"
+msgstr "Ühendus"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Praegune IPv4: {v4}\n"
+"Praegune IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Pole saadaval"
 
 msgid "Connect automatically"
 msgstr "Ühendu automaatselt"
@@ -785,8 +775,32 @@ msgstr "Aadressid, DNS ja vaheserver"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-aadress"
+
+msgid "Netmask"
+msgstr "Võrgumask"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-võrluüs"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-aadress"
+
+msgid "Prefix length"
+msgstr "Eesliite pikkus"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-võrluüs"
+
+msgid "DNS servers"
+msgstr "DNS-serverid"
+
+msgid "Search domains"
+msgstr "Otsingu domeenid"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -798,6 +812,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proksiserverid"
+
+msgid "Proxy exceptions"
+msgstr "Proksi erandid"
+
 msgid "Apply connection settings"
 msgstr "Rakenda ühenduse seaded"
 
@@ -806,6 +829,38 @@ msgstr "Lisarooted…"
 
 msgid "Forget this connection"
 msgstr "Unusta see ühendus"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} unustatakse koos selle jaoks salvestatud parooliga. Uuesti "
+"ühendamiseks tuleb see uuesti sisestada."
+
+msgid "Automatic (DHCP)"
+msgstr "Automaatne (DHCP)"
+
+msgid "Manual"
+msgstr "Käsitsi"
+
+msgid "Disabled"
+msgstr "Keelatud"
+
+msgid "Automatic"
+msgstr "Automaatne"
+
+msgid "Automatic (PAC)"
+msgstr "Automaatne (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikaat"
 
 msgid "Additional routes"
 msgstr "Lisarooted"
@@ -817,11 +872,35 @@ msgstr ""
 "Rooted salvestatakse selle ühenduse jaoks ja taastatakse ühenduse loomisel. "
 "Eemaldatakse ainult UFlinux seadistuste loodud root."
 
+msgid "Reading the routes on this connection…"
+msgstr "Selle ühenduse marsruutide lugemine…"
+
 msgid "Add route"
 msgstr "Lisa marsruuti"
 
 msgid "Save additional routes"
 msgstr "Salvesta lisamarsruudid"
+
+msgid "Every route needs a destination address."
+msgstr "Iga marsruut vajab sihtaadressi."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Marsruudi meetrika on täisarv, näiteks 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Selle ühenduse jaoks juba salvestatud marsruute ei õnnestunud lugeda."
+
+msgid "Read the saved routes again"
+msgstr "Loe salvestatud marsruudid uuesti"
+
+msgid "Destination (CIDR)"
+msgstr "Sihtkoht (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Võrluüs (valikuline)"
+
+msgid "Metric"
+msgstr "Mõõdik"
 
 msgid "Remove route"
 msgstr "Eemalda marsruut"
@@ -847,6 +926,9 @@ msgstr "Vali fail…"
 msgid "Import certificate or private key"
 msgstr "Impordi sertifikaat või privaatne võti"
 
+msgid "Cannot read certificate"
+msgstr "Sertificaati ei saa lugeda"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Ettevõtte Wi-Fi"
 
@@ -854,43 +936,624 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"Serveri kontroll on kohustuslik. Hankige CA sertifikaat ja serveri domeen oma"
-" võrguadministraatorilt."
+"Serveri kontroll on kohustuslik. Hankige CA sertifikaat ja serveri domeen "
+"oma võrguadministraatorilt."
+
+msgid "Network name"
+msgstr "Võrgu nimi"
 
 msgid "Authentication"
 msgstr "Autentimine"
+
+msgid "Identity"
+msgstr "Identiteet"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonüümne identiteet (valikuline)"
+
+msgid "Server domain"
+msgstr "Serveri domeen"
+
+msgid "CA certificate"
+msgstr "CA-sertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Kliendi sertifikaat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kliendi võti (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Võtme parool (valikuline)"
 
 msgid "Save enterprise profile"
 msgstr "Salvesta ettevõtte profiil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pärast salvestamist skannige ja ühenduge ühenduste nimekirja kaudu. ConnMan "
 "haldab ühendust; iwd loeb kaitstud profiili."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Salvestatud võrguseaded ja volitused kopeeritakse sellele arvutile."
+msgid "Cannot encode system operation"
+msgstr "Konfiguratsiooni ei saa lugeda"
+
+msgid "Invalid system response"
+msgstr "Vigane ajavöönd"
+
+msgid "Settings service is already running"
+msgstr "Seadistuste teenus on juba käiv"
+
+msgid "The connection is no longer available"
+msgstr "Ühendus ei ole enam saadaval"
+
+msgid "Invalid ConnMan properties"
+msgstr "Vigane ühendus"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Vigane VPN-ühenduste loend"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Vigane VPN-ühenduste loend"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Enne otsimist lülita Wi-Fi sisse"
+
+msgid "Connection disappeared"
+msgstr "Ühendumine nurjus"
+
+msgid "Not a networking operation"
+msgstr "Ei ole võrgutehing"
+
+msgid "Invalid authentication response"
+msgstr "Vigane autentimisvastus"
+
+msgid "Authentication request expired"
+msgstr "Vajalik autentimine"
+
+msgid "Invalid desktop preferences"
+msgstr "Vigased töölaua eelistused"
+
+msgid "Missing parent directory"
+msgstr "Ülemkaust puudub"
+
+msgid "Unsupported wallpaper image"
+msgstr "Toetamata taustapilt"
+
+msgid "No connected display has a usable mode"
+msgstr "Ühelgi ühendatud kuval pole kasutatavat režiimi"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Akende vahekaugused peavad olema vahemikus 0 kuni 128 pikslit"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Vali voolusääst, tasakaalustatud või jõudlus"
+
+msgid "Choose mitigations off or auto"
+msgstr "Vali mitigations väärtuseks off või auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Vali alglaadimismeenüü kuvamine või peitmine"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Vali boot_menu väärtuseks menu või hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf pole saadaval"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Salvestatud võrguseadete ülekandmine ei õnnestunud. Seadke oma ühendus üles "
-"Sätetes."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Peidetud võrku ei leitud. Kontrolli selle nime, signaali ja raadio olekut, seejärel otsi uuesti."
 
-msgid "Unsupported storage mode"
-msgstr "Toetamata salvestusrežiim"
+msgid "VPN is unavailable"
+msgstr "Heli pole saadaval"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Ebatäielik jaotus"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Iga paan vajab vähemalt 10% laiusest ja kõrgusest"
+
+msgid "Invalid split ratio"
+msgstr "Vigane jaotussuhe"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Paigutusel võib olla kuni 12 paanet"
+
+msgid "Unexpected extra tiles"
+msgstr "Ootamatud lisapaanid"
+
+msgid "Invalid activation sensitivity"
+msgstr "Vigane aktiveerimise tundlikkus"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Toetatakse kuni 24 paigutust"
+
+msgid "Keep at least one layout visible"
+msgstr "Hoia vähemalt üks paigutus nähtavana"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Kasuta paigutuse nime pikkusega 1–48 tähemärki"
+
+msgid "Choose a different layout name"
+msgstr "Vali mõni muu paigutuse nimi"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Redigeerimiseks dubleeri eelseadistus"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Jaga paigutus vähemalt kaheks paaniks"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Vali protsent vahemikus 0 kuni 100"
+
+msgid "Invalid connection"
+msgstr "Vigane ühendus"
+
+msgid "Invalid Bluetooth device"
+msgstr "Vigane Bluetooth-seade"
+
+msgid "Invalid VPN connection"
+msgstr "Vigane VPN-ühendus"
+
+msgid "Unsupported address property"
+msgstr "Toetamata aadressiomadus"
+
+msgid "Unsupported address method"
+msgstr "Toetamata aadressimeetod"
+
+msgid "Address family does not match"
+msgstr "Aadressiperekond ei klapita"
+
+msgid "A manual address is required"
+msgstr "Nõutud on käsitsi sisestatud aadress"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Vali IPv6-prefiks vahemikus 0 kuni 128"
+
+msgid "A netmask is required"
+msgstr "Aadress on nõutav"
+
+msgid "Invalid netmask"
+msgstr "Ülekanne on vigane"
+
+msgid "Netmask must be contiguous"
+msgstr "Võrgumask peab olema pidev"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS-serverid peavad olema IP-aadressid"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Vigane otsingudomeen; kasuta ASCII/punycode nimesid"
+
+msgid "Invalid proxy method"
+msgstr "Vigane puhverserveri meetod"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Puhverserveri seadistus peab kasutama HTTP või HTTPS URL-i"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Vigane puhverserver; manustatud usaldusandmed pole toetatud"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Kasuta sihtkohta CIDR-tähistuses"
+
+msgid "Invalid route destination"
+msgstr "Vigane marsruudi prefiks"
+
+msgid "Invalid route prefix"
+msgstr "Vigane marsruudi prefiks"
+
+msgid "Invalid route gateway"
+msgstr "Vigane marsruudi prefiks"
+
+msgid "Route and gateway address families differ"
+msgstr "Marsruudi ja võrguvärava aadressiperekonnad erinevad"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Kuvade loend muutus; värskenda ja proovi uuesti"
+
+msgid "At least one display must remain enabled"
+msgstr "Vähemalt üks kuva peab jääma lubatuks"
+
+msgid "Duplicate display"
+msgstr "Topeltkuva"
+
+msgid "Unknown display"
+msgstr "Tundmatu heliport"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Vigane kuva skaala, asend või asukoht"
+
+msgid "Choose an advertised display mode"
+msgstr "Vali kuulutatud kuvaseadus"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR juhtelement ei ole selles komposiitoris saadaval"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID peab sisaldama 1–32 baiti"
+
+msgid "Unsupported enterprise method"
+msgstr "Toetamata ettevõtte meetod"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Nõutud on CA-sertifikaat ja autentimisserveri domeen"
+
+msgid "Invalid enterprise credential field"
+msgstr "Vigane ettevõtte usaldusandmete väli"
+
+msgid "An identity is required"
+msgstr "Nõutud on identiteet"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS nõuab kliendisertifikaati ja privaatvõtit"
+
+msgid "A password is required"
+msgstr "Nõutud on parool"
+
+msgid "Certificate/key is too large"
+msgstr "Sertifikaat/võti on liiga suur"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN-ühendus ei ole enam saadaval"
+
+msgid "Invalid VPN connection list"
+msgstr "Vigane VPN-ühenduste loend"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Anna VPN-ühendusele kuni 64-täheline nimi"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN-i otspunkt ei ole korrektne hosti nimi ega aadress"
+
+msgid "Not a VPN action"
+msgstr "Ei ole VPN-i toiming"
+
+msgid "Boot configuration is busy"
+msgstr "Alglaadimise seadistus on hõivatud"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Alglaadimispartitsioonilt ei leitud ühtki alglaadimiskirjet"
+
+msgid "This boot loader has no menu to show"
+msgstr "Sellel alglaaduril ei ole kuvatavat menüüd"
+
+msgid "Monitor worker is unavailable"
+msgstr "Monitori töötaja nurjus"
+
+msgid "Missing monitor worker output"
+msgstr "Monitori töötaja nurjus"
+
+msgid "Monitor worker output failed"
+msgstr "Monitori töötaja nurjus"
+
+msgid "Monitor worker failed"
+msgstr "Monitori töötaja nurjus"
+
+msgid "Invalid monitor worker response"
+msgstr "Vigane autentimisvastus"
+
+msgid "Monitor hardware access requires root"
+msgstr "Monitori riistvarale ligipääs nõuab õigust root"
+
+msgid "Invalid monitor request"
+msgstr "Režiim on vigane"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitor tagastas vigase heleduse vahemiku"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitor ei paku selle funktsiooni jaoks kirjutatavat juhtelementi"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Väärtus on väljaspool toetatud monitori juhtimise vahemikku"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitor lahutati või selle identiteet muutus"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitor ei rakendanud taotletud heledust"
+
+msgid "This profile does not match the selected display"
+msgstr "See profiil ei sobi valitud kuvaga"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profiil sisaldab dubleeritud monitori funktsiooni"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profiil sisaldab funktsiooni, mida ei saa taastada"
+
+msgid "A driver operation is already running"
+msgstr "Seadistuste teenus on juba käiv"
+
+msgid "PC setup is not pending"
+msgstr "Arvuti seadistus ei ole ootel"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr ""
-"Süsteem ja kodukaust jagavad saadaval olevat ruumi eraldi XFS õhukestel "
-"mahutitel."
+"NVIDIA initramfs ettevalmistamine nõuab õigust root arhitektuuril x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA kernel puudub"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Ühiku teenus või tee on vigane"
+
+msgid "Invalid initramfs path"
+msgstr "Ühiku teenus või tee on vigane"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs puudub"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA alglaadimiskirjete üleviimine nõuab õigust root"
+
+msgid "No GRUB configuration was found"
+msgstr "Alglaadimise seadistus on hõivatud"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Paigalda NVIDIA draiver enne GPU lukustuse avamise muutmist"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Käivituskirjed ei näi UFlinuxi seadistus"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Alglaadimismeenüü generaator ei tootnud ühtki kirjet"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard alglaadimiskirjet ei leitud"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA alglaadimiskirjed sisaldavad vigast GPU avamise sihtkohta"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Selle toiming jaoks pole volituse reeglit määratletud"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Administraatori volitus keelduti või tühistati"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Süsteemiteenus tuleb aktiveerida D-Bus kaudu õigusega root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Lülita automaatne aeg välja enne kella seadistamist"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Kuupäev peab jääma vahemikku 1970 kuni 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kernel keeldus kella muutmisest"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux laeb alla NVIDIA draiveri. Taaskäivita pärast seadistamist, et seda "
-"kasutada. Toodetud tuum jääb saadavaks käivitlusmenüüs."
+"Kasuta 1–32 baitist SSID-d ja 8–63-tähelist parooli või avatud võrgu puhul "
+"ilma paroolita"
+
+msgid "Unknown operation"
+msgstr "Tundmatu toiming"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Vali paigaldatud IANA ajavöönd"
+
+msgid "Timezone data is unavailable"
+msgstr "Heli pole saadaval"
+
+msgid "Unknown timezone"
+msgstr "Tundmatu toiming"
+
+msgid "Invalid timezone data"
+msgstr "Vigased ajavööndi andmed"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Kaitstud olekukataloog ei tohi olla sümbollink"
+
+msgid "Invalid certificate path"
+msgstr "Ühiku teenus või tee on vigane"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Vigane kaitstud sertifikaadi tunnus"
+
+msgid "Power management is busy"
+msgstr "Toitumise haldus on hõivatud"
+
+msgid "TLP is not installed"
+msgstr "TLP ei ole paigaldatud"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP ei teatanud taotletud toiteprofiilist"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Unerežiim ei ole selles süsteemis saadaval; vali Lülita välja või Ära tee "
+"midagi"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Unerežiim ei ole selles süsteemis saadaval"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Süsteemi toitepiiranguid ei saa kontrollida"
+
+msgid "A running application is blocking this power action"
+msgstr "Käivitatud rakendus blokeerib seda toiteoperatsiooni"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "CUPS-i testleht puudub sellest tõmmisest"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Kasuta printeri nime pikkusega 1 kuni 127 tähemärki"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Printeri nimi peab algama tähe või numbriga"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Printeri nimes kasuta ainult tähti, numbreid, punkti, alakriipsu või "
+"sidekriipsu"
+
+msgid "The device address is not usable"
+msgstr "Seadme aadress ei ole kasutatav"
+
+msgid "Choose a supported device address from the list"
+msgstr "Vali loendist toetatud seadme aadress"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS keeldus printeriga. Kontrolli aadressi ja proovi uuesti."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Skänneri seadistust ei saa ette valmistada"
+
+msgid "Invalid ConnMan service list"
+msgstr "Vigane VPN-ühenduste loend"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Toetatakse kuni 32 lisamarsruuti ühe ühenduse kohta"
+
+msgid "Route worker unavailable"
+msgstr "Võrk ei ole saadaval"
+
+msgid "Route worker failed"
+msgstr "Monitori töötaja nurjus"
+
+msgid "Simulated authorization loss"
+msgstr "Simuleeritud volituse kaotus"
+
+msgid "Invalid network interface"
+msgstr "Ülekanne on vigane"
+
+msgid "Network interface disappeared"
+msgstr "Võrguliides kadus"
+
+msgid "Invalid route"
+msgstr "Režiim on vigane"
+
+msgid "Invalid prefix"
+msgstr "Vigane marsruudi prefiks"
+
+msgid "Invalid gateway"
+msgstr "IPv4-võrluüs"
+
+msgid "No route acknowledgement received"
+msgstr "Marsruudi kinnitus jäi saamata"
+
+msgid "An equivalent route already exists"
+msgstr "Vastav marsruut on juba olemas"
+
+msgid "Install UFlinux on this computer"
+msgstr "Paigalda UFlinux sellele arvutile"
+
+#~ msgid "Refresh"
+#~ msgstr "Värskenda"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Käivituspartitsioon peab olema FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC nõuab PReP käivituspartitsiooni"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Ketasel puudub ühilduv BIOS käivituse paigutus"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "Vali eraldi ühilduvad juure- ja käivitamisosad valitud kettal"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Vali ettevalmistatud juurpartitsioon"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Juurfailisüsteem"
+
+#~ msgid "Root and boot"
+#~ msgstr "Juur ja käivitamine"
+
+#~ msgid "Root partition"
+#~ msgstr "Juurpartitsioon"
+
+#~ msgid "Boot partition"
+#~ msgstr "Käivituspartitsioon"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Laadimissüsteemi failid ja laadimissektorid võivad asenduda."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Kasuta ettevalmistatud partitsioone"
+
+#~ msgid "Setup complete"
+#~ msgstr "Seadistamine lõpetatud"
+
+#~ msgid "Get Started"
+#~ msgstr "Alusta"
+
+#~ msgid "Finish setup"
+#~ msgstr "Lõpeta seadistamine"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr ""
+#~ "Seadistamine on teisel konsoolil aktiivne. Lõpeta seal või naase "
+#~ "tervitusele."
+
+#~ msgid "Continue"
+#~ msgstr "Jätka"
+
+#~ msgid "Getting ready"
+#~ msgstr "Ettevalmistamine"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "Lülita Wi-Fi sisse"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Skaneeri võrgud"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "Seadistamine jätkub inglise keeles. Teie töölaua keeleks on valitud keel."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Kirjuta siin, et testida klaviatuuri"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "Jätkamiseks logi sisse uue kontoga."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "UFlinux seadistamine"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "Vali keel, et alustada."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "Vali, kuidas kuupäevad, kellaaeg ja numbrid kuvatakse."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "Proovi klaviatuuri enne parooli sisestamist."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr "Ühendu kohe, et alla laadida rakendusi, või jätkake võrguta."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "Kasuta paroolis vähemalt kaheksa tähemärki."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr "Vali soovitud rakendused. Hiljem saad alati lisada rohkem."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "Vali seade, et seda muuta."
+
+#~ msgid "You're all set"
+#~ msgstr "Kõik on valmis"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "Teie UFlinux töölaud on valmis."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "Hoidke arvutit sisse lülitatuna, kuni seadistus on lõpetatud."
+
+#~ msgid "Power Off"
+#~ msgstr "Lülita välja"

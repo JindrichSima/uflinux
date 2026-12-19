@@ -75,7 +75,10 @@ class PageTests(unittest.TestCase):
     """The Screen Capture page has to be reachable and covered by the tests."""
 
     def test_page_is_registered(self):
-        self.assertIn('("screen-capture", mark("Screen Capture"))', read(ROOT / 'settings/shared/app.rs'))
+        # Prefix, not the closed tuple: the table carries a third field for whether
+        # entering the page asks the service for it, and that flag is not what this
+        # test is pinning.
+        self.assertIn('("screen-capture", mark("Screen Capture")', read(ROOT / 'settings/shared/app.rs'))
         self.assertIn('"screen-capture" => screen_capture::page(app, parent)',
                       read(ROOT / 'settings/app/src/pages/mod.rs'))
 

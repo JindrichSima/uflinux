@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % "
 "100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5);\n"
 
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgid "Shut down"
+msgstr "إيقاف التشغيل"
+
 msgid "Installer request too large"
 msgstr "طلب المثبّت كبير جداً"
 
@@ -283,20 +289,14 @@ msgstr "الترجمة متاحة"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ التحرك · Enter الاختيار · Esc الإلغاء"
 
-msgid "Type here to test your keyboard"
-msgstr "اكتب هنا لاختبار لوحة المفاتيح الخاصة بك"
+msgid "Keyboard layout unavailable"
+msgstr "تخطيط لوحة المفاتيح غير متاح"
 
 msgid "Sign in with your new account to continue."
 msgstr "سجّل الدخول بحسابك الجديد للمتابعة."
 
 msgid "UFlinux Setup"
 msgstr "إعداد UFlinux"
-
-msgid "Power"
-msgstr "الطاقة"
-
-msgid "Restart"
-msgstr "إعادة التشغيل"
 
 msgid "Choose your language to get started."
 msgstr "اختر لغتك للبدء."
@@ -325,14 +325,8 @@ msgstr "لقد أكملت الإعداد"
 msgid "Your UFlinux desktop is ready."
 msgstr "سطح مكتب UFlinux الخاص بك جاهز."
 
-msgid "Connected"
-msgstr "متصل"
-
-msgid "Disconnected"
-msgstr "غير متصل"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "الطاقة"
 
 msgid "Regional preview"
 msgstr "معاينة إقليمية"
@@ -362,29 +356,17 @@ msgstr "البحث بالاسم أو الرمز"
 msgid "Clear search"
 msgstr "مسح البحث"
 
-msgid "Keyboard layout unavailable"
-msgstr "تخطيط لوحة المفاتيح غير متاح"
-
 msgid "Partially translated · English fallback"
 msgstr "مُترجم جزئيًا · الرجوع إلى الإنجليزية"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "سيستخدم UFlinux اللغة الإنجليزية حيث تكون الترجمات غير متاحة"
 
-msgid "Resume setup with the original user name"
-msgstr "استئناف الإعداد باسم المستخدم الأصلي"
-
-msgid "Choose a user name that is not already in use"
-msgstr "اختر اسم مستخدم غير مستخدم مسبقًا"
-
-msgid "Power Off"
-msgstr "إيقاف التشغيل"
-
-msgid "Shut down"
-msgstr "إيقاف التشغيل"
-
 msgid "Connections"
 msgstr "الاتصالات"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "‏VPN"
@@ -395,8 +377,8 @@ msgstr "تم تعطيل الشبكة"
 msgid "No network adapters found"
 msgstr "لم يتم العثور على محولات شبكة"
 
-msgid "Refresh"
-msgstr "تحديث"
+msgid "Scan"
+msgstr "مسح"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "استخدم المفتاح المادي لتفعيل Wi-Fi."
@@ -415,9 +397,6 @@ msgstr "شبكة Wi-Fi للمؤسسات…"
 
 msgid "Available networks"
 msgstr "الشبكات المتاحة"
-
-msgid "Scan"
-msgstr "مسح"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "يقوم ConnMan بإعداد الاتصالات السلكية تلقائيًا."
@@ -438,14 +417,34 @@ msgstr "لا توجد اتصالات VPN بعد. استورد إعداد عمي�
 msgid "VPN connection"
 msgstr "اتصال VPN"
 
+msgid "Connected"
+msgstr "متصل"
+
 msgid "Connecting…"
 msgstr "جارٍ الاتصال…"
 
 msgid "Connection failed"
 msgstr "فشل الاتصال"
 
+msgid "Disconnected"
+msgstr "غير متصل"
+
 msgid "Remove"
 msgstr "أزل"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"ستُزال {profile} من القائمة. الملف الذي استوردته يبقى في مكانه، لذا يمكنك "
+"إضافته مجددًا."
+
+msgid "Remove this VPN connection?"
+msgstr "أزل اتصال VPN هذا?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "ينقص الإعداد قيمة [Interface]"
 
 msgid "Open"
 msgstr "افتح"
@@ -453,12 +452,57 @@ msgstr "افتح"
 msgid "Import WireGuard configuration"
 msgstr "استيراد إعدادات WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "لا يمكن قراءة الإعداد"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "يجب أن يكون الإعداد نصًا بترميز UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "ملف الإعداد كبير جدًا"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}؛ كان متوقعًا إعداد عميل WireGuard يحتوي [Interface] و [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "تأكيد اتصال VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "راجع النفق قبل الحفظ. يخزنه ConnMan ويتصل عند الطلب."
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Endpoint host"
+msgstr "المضيف النهائي"
+
+msgid "Private key"
+msgstr "المفتاح الخاص"
+
+msgid "Server public key"
+msgstr "المفتاح العام للخادم"
+
+msgid "Tunnel address"
+msgstr "عنوان النفق"
+
+msgid "Allowed IPs"
+msgstr "عناوين IP المسموح بها"
+
+msgid "Preshared key (optional)"
+msgstr "المفتاح المشترك مسبقًا (اختياري)"
+
+msgid "Local port (optional)"
+msgstr "المنفذ المحلي (اختياري)"
+
+msgid "Endpoint port (optional)"
+msgstr "منفذ نقطة النهاية (اختياري)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "ثوانٍ الإبقاء على الاتصال (اختياري)"
 
 msgid "Save VPN connection"
 msgstr "حفظ اتصال VPN"
@@ -478,6 +522,16 @@ msgstr "لم يتم العثور على شبكات Wi-Fi"
 msgid "No wired connections"
 msgstr "لا توجد اتصالات سلكية"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} شبكة إضافية غير مُدرجة"
+msgstr[1] "{count} شبكة إضافية واحدة غير مُدرجة"
+msgstr[2] "{count} شبكتين إضافيتَين غير مُدرجتَين"
+msgstr[3] "{count} شبكات إضافية غير مُدرجة"
+msgstr[4] "{count} شبكة إضافية غير مُدرجة"
+msgstr[5] "{count} شبكة إضافية غير مُدرجة"
+
 msgid "Wi-Fi authentication"
 msgstr "مصادقة Wi-Fi"
 
@@ -491,10 +545,29 @@ msgstr "العبارة السرية"
 msgid "Join hidden Wi-Fi"
 msgstr "انضم إلى Wi-Fi المخفية"
 
+msgid "Network name (SSID)"
+msgstr "اسم الشبكة (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "اترك كلمة المرور فارغة للشبكة المفتوحة. مطلوب اسم الشبكة الدقيق."
+
+msgid "Connection"
+msgstr "الاتصال"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 الحالي: {v4}\n"
+"IPv6 الحالي: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "غير متوفر"
 
 msgid "Connect automatically"
 msgstr "الاتصال تلقائيًا"
@@ -505,8 +578,32 @@ msgstr "العناوين و DNS والوكيل"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "عنوان IPv4"
+
+msgid "Netmask"
+msgstr "قناع الشبكة"
+
+msgid "IPv4 gateway"
+msgstr "بوابة IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "عنوان IPv6"
+
+msgid "Prefix length"
+msgstr "طول البادئة"
+
+msgid "IPv6 gateway"
+msgstr "بوابة IPv6"
+
+msgid "DNS servers"
+msgstr "خوادم DNS"
+
+msgid "Search domains"
+msgstr "نطاقات البحث"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -515,6 +612,15 @@ msgstr "اترك DNS ومجالات البحث فارغة لاستخدام ال�
 
 msgid "Proxy"
 msgstr "الوكيل"
+
+msgid "PAC URL"
+msgstr "عنوان URL لـ PAC"
+
+msgid "Proxy servers"
+msgstr "خوادم الوكيل"
+
+msgid "Proxy exceptions"
+msgstr "استثناءات الوكيل"
 
 msgid "Apply connection settings"
 msgstr "تطبيق إعدادات الاتصال"
@@ -525,6 +631,38 @@ msgstr "مسارات إضافية…"
 msgid "Forget this connection"
 msgstr "نسيان هذا الاتصال"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"ستُنسى {network}، إلى جانب كلمة المرور المحفوظة لها. سيُطلب منك إعادة إدخالها "
+"للاتصال مجددًا."
+
+msgid "Automatic (DHCP)"
+msgstr "تلقائي (DHCP)"
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Disabled"
+msgstr "معطّل"
+
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "Automatic (PAC)"
+msgstr "تلقائي (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / شهادة"
+
 msgid "Additional routes"
 msgstr "مسارات إضافية"
 
@@ -532,14 +670,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"يتم حفظ المسارات لهذا الاتصال واستعادتها عند الاتصال. يتم إزالة المسارات التي"
-" أنشأها إعدادات UFlinux فقط."
+"يتم حفظ المسارات لهذا الاتصال واستعادتها عند الاتصال. يتم إزالة المسارات "
+"التي أنشأها إعدادات UFlinux فقط."
+
+msgid "Reading the routes on this connection…"
+msgstr "قراءة مسارات هذا الاتصال…"
 
 msgid "Add route"
 msgstr "إضافة مسار"
 
 msgid "Save additional routes"
 msgstr "حفظ المسارات الإضافية"
+
+msgid "Every route needs a destination address."
+msgstr "كل مسار يحتاج إلى عنوان وجهة."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "مقياس المسار عدد صحيح، مثل 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "تعذَّرت قراءة المسارات المحفوظة مسبقًا لهذا الاتصال."
+
+msgid "Read the saved routes again"
+msgstr "إعادة قراءة المسارات المحفوظة"
+
+msgid "Destination (CIDR)"
+msgstr "الوجهة (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "البوابة (اختياري)"
+
+msgid "Metric"
+msgstr "المقياس"
 
 msgid "Remove route"
 msgstr "إزالة المسار"
@@ -565,6 +727,9 @@ msgstr "اختيار ملف…"
 msgid "Import certificate or private key"
 msgstr "استيراد شهادة أو مفتاح خاص"
 
+msgid "Cannot read certificate"
+msgstr "تعذر قراءة الشهادة"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi للمؤسسات"
 
@@ -575,15 +740,54 @@ msgstr ""
 "تتطلب التحقق من الخادم. احصل على شهادة CA ونطاق الخادم من مسؤول الشبكة الخاص "
 "بك."
 
+msgid "Network name"
+msgstr "اسم الشبكة"
+
 msgid "Authentication"
 msgstr "الاستيثاق"
+
+msgid "Identity"
+msgstr "الهوية"
+
+msgid "Anonymous identity (optional)"
+msgstr "الهوية المجهولة (اختياري)"
+
+msgid "Server domain"
+msgstr "نطاق الخادم"
+
+msgid "CA certificate"
+msgstr "شهادة CA"
+
+msgid "Client certificate (TLS)"
+msgstr "شهادة العميل (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "مفتاح العميل (TLS)"
+
+msgid "Key password (optional)"
+msgstr "كلمة مرور المفتاح (اختياري)"
 
 msgid "Save enterprise profile"
 msgstr "حفظ ملف تعريف المؤسسة"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"بعد الحفظ، امسح واتصل باستخدام قائمة الاتصالات. سيقوم ConnMan بإدارة الاتصال؛"
-" يقرأ iwd الملف المحمي."
+"بعد الحفظ، امسح واتصل باستخدام قائمة الاتصالات. سيقوم ConnMan بإدارة "
+"الاتصال؛ يقرأ iwd الملف المحمي."
+
+msgid "Resume setup with the original user name"
+msgstr "استئناف الإعداد باسم المستخدم الأصلي"
+
+msgid "Choose a user name that is not already in use"
+msgstr "اختر اسم مستخدم غير مستخدم مسبقًا"
+
+#~ msgid "Refresh"
+#~ msgstr "تحديث"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "اكتب هنا لاختبار لوحة المفاتيح الخاصة بك"
+
+#~ msgid "Power Off"
+#~ msgstr "إيقاف التشغيل"

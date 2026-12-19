@@ -256,7 +256,7 @@ impl Client {
             return Ok(());
         }
         let Some((mut objects,)) = result?.get::<(Objects,)>() else {
-            return Err("Invalid BlueZ object list".into());
+            return Err(crate::mark("Invalid BlueZ object list").into());
         };
         objects.retain(|_, i| {
             i.retain(|k, _| matches!(k.as_str(), DEVICE | ADAPTER | BATTERY));
@@ -461,7 +461,7 @@ impl Client {
     ) -> Result<()> {
         let owner = self.owner.borrow().clone();
         if owner.is_empty() {
-            return Err("Bluetooth is off".into());
+            return Err(crate::mark("Bluetooth is off").into());
         }
         bus::call(&self.bus, &owner, path, iface, method, params)
             .await
@@ -489,7 +489,7 @@ impl Client {
             }
             Action::BluetoothScan {} => {
                 if !self.view.borrow().powered {
-                    return Err("Turn Bluetooth on before scanning".into());
+                    return Err(crate::mark("Turn Bluetooth on before scanning").into());
                 }
                 let generation = self.scan_epoch.get() + 1;
                 self.scan_epoch.set(generation);
@@ -532,7 +532,7 @@ impl Client {
                     .borrow()
                     .pairing
                     .clone()
-                    .ok_or("No pending pairing")?;
+                    .ok_or(crate::mark("No pending pairing"))?;
                 self.call(&path, DEVICE, "CancelPairing", None).await?;
             }
             Action::BluetoothReceive { .. }
@@ -558,11 +558,11 @@ impl Client {
                     .iter()
                     .find(|d| d.path == *device)
                     .cloned()
-                    .ok_or("Bluetooth device is no longer available")?;
+                    .ok_or(crate::mark("Bluetooth device is no longer available"))?;
                 match action {
                     Action::BluetoothPair { .. } => {
                         if self.view.borrow().pairing.is_some() {
-                            return Err("Another pairing is in progress".into());
+                            return Err(crate::mark("Another pairing is in progress").into());
                         }
                         self.view.borrow_mut().pairing = Some(device.clone());
                         self.stop_scan().await;
@@ -573,10 +573,11 @@ impl Client {
                         result?;
                     }
                     Action::BluetoothUnpair { .. } => {
-                        let (parent, _) =
-                            device.rsplit_once('/').ok_or("Invalid Bluetooth device")?;
-                        let p =
-                            ObjectPath::try_from(device.as_str()).map_err(|_| "Invalid device")?;
+                        let (parent, _) = device
+                            .rsplit_once('/')
+                            .ok_or(crate::mark("Invalid Bluetooth device"))?;
+                        let p = ObjectPath::try_from(device.as_str())
+                            .map_err(|_| crate::mark("Invalid device"))?;
                         self.call(parent, ADAPTER, "RemoveDevice", Some(&(p,).to_variant()))
                             .await?;
                         self.modules.forget(&dev);
@@ -594,7 +595,7 @@ impl Client {
                     }
                     Action::BluetoothRename { alias, .. } => {
                         if alias.len() > 128 || alias.chars().any(char::is_control) {
-                            return Err("Invalid device name".into());
+                            return Err(crate::mark("Invalid device name").into());
                         }
                         self.set(device, DEVICE, "Alias", alias.trim().to_variant())
                             .await?;
@@ -624,7 +625,7 @@ impl Client {
                 }
                 self.render();
             }
-            _ => return Err("Unknown Bluetooth operation".into()),
+            _ => return Err(crate::mark("Unknown Bluetooth operation").into()),
         }
         Ok(())
     }

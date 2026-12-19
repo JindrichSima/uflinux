@@ -135,7 +135,7 @@ pub fn execute(action: PrintingSystemAction) -> Result<Value> {
                 return Err(format!("{name} is not a configured printer"));
             }
             if !Path::new(TEST_PAGE).exists() {
-                return Err("The CUPS test page is missing from this image".into());
+                return Err(crate::mark("The CUPS test page is missing from this image").into());
             }
             command(
                 "/usr/bin/lp",
@@ -151,16 +151,19 @@ pub fn execute(action: PrintingSystemAction) -> Result<Value> {
 /// name also becomes a PPD filename, so keep it to a conservative subset.
 fn valid_printer(name: &str) -> Result<()> {
     if name.is_empty() || name.len() > 127 {
-        return Err("Use a printer name of 1 to 127 characters".into());
+        return Err(crate::mark("Use a printer name of 1 to 127 characters").into());
     }
     if !name.starts_with(|first: char| first.is_ascii_alphanumeric()) {
-        return Err("A printer name must start with a letter or a digit".into());
+        return Err(crate::mark("A printer name must start with a letter or a digit").into());
     }
     if !name
         .bytes()
         .all(|byte| byte.is_ascii_alphanumeric() || b"._-".contains(&byte))
     {
-        return Err("Use only letters, digits, dot, underscore or hyphen in a printer name".into());
+        return Err(crate::mark(
+            "Use only letters, digits, dot, underscore or hyphen in a printer name",
+        )
+        .into());
     }
     Ok(())
 }
@@ -172,7 +175,7 @@ fn valid_uri(uri: &str) -> Result<()> {
         return Ok(());
     }
     if uri.len() > 1024 || uri.chars().any(|c| c.is_control() || c.is_whitespace()) {
-        return Err("The device address is not usable".into());
+        return Err(crate::mark("The device address is not usable").into());
     }
     let scheme = uri.split_once(':').map(|(scheme, _)| scheme).unwrap_or("");
     if !matches!(
@@ -196,7 +199,7 @@ fn valid_uri(uri: &str) -> Result<()> {
             | "serial"
             | "parallel"
     ) {
-        return Err("Choose a supported device address from the list".into());
+        return Err(crate::mark("Choose a supported device address from the list").into());
     }
     Ok(())
 }
@@ -470,7 +473,7 @@ fn add_printer(name: &str, uri: &str, driver: &str) -> Result<()> {
         )?;
         return Ok(());
     }
-    Err("CUPS rejected the printer. Check the address and try again.".into())
+    Err(crate::mark("CUPS rejected the printer. Check the address and try again.").into())
 }
 
 fn parse_queues(text: &str, observed: &mut PrintingObservation) {
@@ -776,7 +779,7 @@ fn rebuild_sane_dir(
     let _ = fs::remove_dir_all(root);
     if fs::rename(staging, root).is_err() {
         let _ = fs::remove_dir_all(staging);
-        return Err("Cannot prepare the scanner configuration".into());
+        return Err(crate::mark("Cannot prepare the scanner configuration").into());
     }
     Ok(())
 }

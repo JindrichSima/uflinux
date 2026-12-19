@@ -15,6 +15,12 @@ msgstr ""
 "10) == 9))))) || ((!((0 == 0))) && (!(((0 % 10) == 4) || ((0 % 10) == 6) || "
 "((0 % 10) == 9))))) ? 0 : 1);\n"
 
+msgid "Restart"
+msgstr "I-restart"
+
+msgid "Shut down"
+msgstr "I-shut down"
+
 msgid "Installer request too large"
 msgstr "Masyadong malaki ang installer request"
 
@@ -88,11 +94,10 @@ msgstr "I-shut down"
 msgid "Finish setup"
 msgstr "Tapusin ang setup"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
-"Isinasagawa ang setup sa ibang console. Tapusin ito roon o bumalik sa screen"
-" na “Maligayang pagdating”."
+"Isinasagawa ang setup sa ibang console. Tapusin ito roon o bumalik sa screen "
+"na “Maligayang pagdating”."
 
 msgid "Continue"
 msgstr "Magpatuloy"
@@ -271,8 +276,8 @@ msgstr "↑↓ Igalaw · ←→ Palitan · Enter/Space I-activate"
 msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr ""
-"Magpapatuloy ang setup sa Ingles. Gagamitin ng iyong desktop ang napili mong"
-" wika."
+"Magpapatuloy ang setup sa Ingles. Gagamitin ng iyong desktop ang napili mong "
+"wika."
 
 msgid "Search"
 msgstr "Hanapin"
@@ -286,20 +291,14 @@ msgstr "Mayroong available na pagsasalin"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Igalaw · Enter Piliin · Esc Kanselahin"
 
-msgid "Type here to test your keyboard"
-msgstr "Mag-type dito upang subukan ang iyong keyboard"
+msgid "Keyboard layout unavailable"
+msgstr "Hindi available ang keyboard layout"
 
 msgid "Sign in with your new account to continue."
 msgstr "Mag-sign in gamit ang iyong bagong account upang magpatuloy."
 
 msgid "UFlinux Setup"
 msgstr "Pag-set up ng UFlinux"
-
-msgid "Power"
-msgstr "Mga opsyon sa kuryente"
-
-msgid "Restart"
-msgstr "I-restart"
 
 msgid "Choose your language to get started."
 msgstr "Pumili ng wika upang magsimula."
@@ -330,14 +329,8 @@ msgstr "Handa na ang lahat"
 msgid "Your UFlinux desktop is ready."
 msgstr "Handa na ang iyong UFlinux desktop."
 
-msgid "Connected"
-msgstr "Nakonekta"
-
-msgid "Disconnected"
-msgstr "Hindi nakonekta"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Mga opsyon sa kuryente"
 
 msgid "Regional preview"
 msgstr "Preview ng rehiyon"
@@ -366,29 +359,17 @@ msgstr "Maghanap ayon sa pangalan o code"
 msgid "Clear search"
 msgstr "Burahin ang hanap"
 
-msgid "Keyboard layout unavailable"
-msgstr "Hindi available ang keyboard layout"
-
 msgid "Partially translated · English fallback"
 msgstr "Bahagyang nasalin · English fallback"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "Gagamitin ng UFlinux ang English kung wala ang mga pagsasalin"
 
-msgid "Resume setup with the original user name"
-msgstr "Ituloy ang setup gamit ang orihinal na pangalan ng user"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Pumili ng pangalan ng user na hindi pa ginagamit"
-
-msgid "Power Off"
-msgstr "I-shut down"
-
-msgid "Shut down"
-msgstr "I-shut down"
-
 msgid "Connections"
 msgstr "Mga koneksyon"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -399,8 +380,8 @@ msgstr "Naka-disable ang networking"
 msgid "No network adapters found"
 msgstr "Walang natagpuang network adapters"
 
-msgid "Refresh"
-msgstr "I-refresh"
+msgid "Scan"
+msgstr "I-scan"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Gamitin ang hardware switch upang i-enable ang Wi-Fi."
@@ -420,9 +401,6 @@ msgstr "Enterprise Wi-Fi…"
 msgid "Available networks"
 msgstr "Mga available na network"
 
-msgid "Scan"
-msgstr "I-scan"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "Awtomatikong inuugnay ng ConnMan ang mga wired connection."
 
@@ -438,11 +416,14 @@ msgstr "I-import ang WireGuard configuration…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Wala pang koneksyon ng VPN. I-import ang WireGuard client configuration upang"
-" magdagdag."
+"Wala pang koneksyon ng VPN. I-import ang WireGuard client configuration "
+"upang magdagdag."
 
 msgid "VPN connection"
 msgstr "Koneksyon ng VPN"
+
+msgid "Connected"
+msgstr "Nakonekta"
 
 msgid "Connecting…"
 msgstr "Nagkokonekta…"
@@ -450,14 +431,48 @@ msgstr "Nagkokonekta…"
 msgid "Connection failed"
 msgstr "Hindi nakonekta"
 
+msgid "Disconnected"
+msgstr "Hindi nakonekta"
+
 msgid "Remove"
 msgstr "Alisin"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Aalisin ang {profile} sa listahan. Nanatili ang file na iyong na-import sa "
+"lugar nito, kaya maaari mo itong muling idagdag."
+
+msgid "Remove this VPN connection?"
+msgstr "Alisin ang koneksyong VPN na ito?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Walang value para sa [Interface] sa configuration"
 
 msgid "Open"
 msgstr "Buksan"
 
 msgid "Import WireGuard configuration"
 msgstr "I-import ang WireGuard configuration"
+
+msgid "Cannot read the configuration"
+msgstr "Hindi mabasa ang configuration"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Dapat UTF-8 text ang configuration"
+
+msgid "The configuration file is too large"
+msgstr "Masyadong malaki ang configuration file"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; inaasahan ang configuration ng WireGuard client na may [Interface] "
+"at [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Kumpirmahin ang koneksyon ng VPN"
@@ -467,6 +482,36 @@ msgid ""
 msgstr ""
 "Suriin ang tunnel bago i-save. Ii-save ito ng ConnMan at kikonekta kapag "
 "kinakailangan."
+
+msgid "Name"
+msgstr "Pangalan"
+
+msgid "Endpoint host"
+msgstr "Host ng endpoint"
+
+msgid "Private key"
+msgstr "Pribadong key"
+
+msgid "Server public key"
+msgstr "Pampublikong key ng server"
+
+msgid "Tunnel address"
+msgstr "Address ng tunnel"
+
+msgid "Allowed IPs"
+msgstr "Mga pinayagang IP"
+
+msgid "Preshared key (optional)"
+msgstr "Paunang ibinahaging key (opsyonal)"
+
+msgid "Local port (optional)"
+msgstr "Lokal na port (opsyonal)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port ng endpoint (opsyonal)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Segundo ng keepalive (opsyonal)"
 
 msgid "Save VPN connection"
 msgstr "I-save ang koneksyon ng VPN"
@@ -486,6 +531,12 @@ msgstr "Walang natagpuang Wi-Fi networks"
 msgid "No wired connections"
 msgstr "Walang wired connection"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} pang network ang hindi nakalista"
+msgstr[1] "{count} pang network ang hindi nakalista"
+
 msgid "Wi-Fi authentication"
 msgstr "Pagpapatunay sa Wi-Fi"
 
@@ -499,12 +550,31 @@ msgstr "Pariralang panseguridad"
 msgid "Join hidden Wi-Fi"
 msgstr "Sumali sa hidden Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Pangalan ng network (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Iwanang blangko ang password para sa bukas na network. Kailangan ang "
 "eksaktong pangalan ng network."
+
+msgid "Connection"
+msgstr "Koneksyon"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Kasalukuyang IPv4: {v4}\n"
+"Kasalukuyang IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Hindi magamit"
 
 msgid "Connect automatically"
 msgstr "Kumonekta nang awtomatiko"
@@ -515,8 +585,32 @@ msgstr "Mga address, DNS at proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 address"
+
+msgid "Netmask"
+msgstr "Netmask"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 gateway"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 address"
+
+msgid "Prefix length"
+msgstr "Haba ng prefix"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 gateway"
+
+msgid "DNS servers"
+msgstr "Mga server ng DNS"
+
+msgid "Search domains"
+msgstr "Mga domain sa paghahanap"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -528,6 +622,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL ng PAC"
+
+msgid "Proxy servers"
+msgstr "Mga server ng proxy"
+
+msgid "Proxy exceptions"
+msgstr "Mga pagbubukod sa proxy"
+
 msgid "Apply connection settings"
 msgstr "I-apply ang mga setting ng koneksyon"
 
@@ -537,6 +640,38 @@ msgstr "Mga karagdagang ruta…"
 msgid "Forget this connection"
 msgstr "Kalimutan ang koneksyong ito"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Kalimutan ang {network}, kasama ang nakatagong password na ini-save para "
+"rito. Kailangan mong isulat itong muli para kumonekta muli."
+
+msgid "Automatic (DHCP)"
+msgstr "Awtomatiko (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Naka-disable"
+
+msgid "Automatic"
+msgstr "Awtomatiko"
+
+msgid "Automatic (PAC)"
+msgstr "Awtomatiko (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertipiko"
+
 msgid "Additional routes"
 msgstr "Mga karagdagang ruta"
 
@@ -544,14 +679,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"I-save ang mga ruta para sa koneksyong ito at i-restore kapag nagkonekta ito."
-" Tanging ang mga ruta na gawa ng UFlinux Settings ang tatanggalin."
+"I-save ang mga ruta para sa koneksyong ito at i-restore kapag nagkonekta "
+"ito. Tanging ang mga ruta na gawa ng UFlinux Settings ang tatanggalin."
+
+msgid "Reading the routes on this connection…"
+msgstr "Binabasa ang mga ruta sa koneksyong ito…"
 
 msgid "Add route"
 msgstr "Magdagdag ng ruta"
 
 msgid "Save additional routes"
 msgstr "I-save ang mga karagdagang ruta"
+
+msgid "Every route needs a destination address."
+msgstr "Kailangan ng bawat ruta ng address ng patutunguhan."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Ang metric ng ruta ay isang buong numero, halimbawa 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Hindi mabasa ang mga rutang na-save na para sa koneksyong ito."
+
+msgid "Read the saved routes again"
+msgstr "Basahin muli ang mga rutang naka-save"
+
+msgid "Destination (CIDR)"
+msgstr "Patutunguan (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (opsyonal)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Alisin ang ruta"
@@ -577,6 +736,9 @@ msgstr "Pumili ng file…"
 msgid "Import certificate or private key"
 msgstr "I-import ang certificate o private key"
 
+msgid "Cannot read certificate"
+msgstr "Hindi mabasa ang sertipiko"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi para sa organisasyon"
 
@@ -587,15 +749,54 @@ msgstr ""
 "Kailangan ng server verification. Kumuha ng CA certificate at server domain "
 "mula sa iyong network administrator."
 
+msgid "Network name"
+msgstr "Pangalan ng network"
+
 msgid "Authentication"
 msgstr "Pagpapatunay"
+
+msgid "Identity"
+msgstr "Pagkakakilanlan"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonimong pagkakakilanlan (opsyonal)"
+
+msgid "Server domain"
+msgstr "Domain ng server"
+
+msgid "CA certificate"
+msgstr "Sertipiko ng CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Sertipiko ng client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Key ng client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Password ng key (opsyonal)"
 
 msgid "Save enterprise profile"
 msgstr "I-save ang enterprise profile"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pagkatapos i-save, i-scan at kumonekta gamit ang listahan ng koneksyon. Ang "
 "ConnMan ang pamamahala ng koneksyon; binabasa ng iwd ang protected profile."
+
+msgid "Resume setup with the original user name"
+msgstr "Ituloy ang setup gamit ang orihinal na pangalan ng user"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Pumili ng pangalan ng user na hindi pa ginagamit"
+
+#~ msgid "Refresh"
+#~ msgstr "I-refresh"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Mag-type dito upang subukan ang iyong keyboard"
+
+#~ msgid "Power Off"
+#~ msgstr "I-shut down"

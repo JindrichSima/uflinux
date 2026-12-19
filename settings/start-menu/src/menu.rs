@@ -4,7 +4,7 @@ use crate::{
     catalog::{self, Catalog, Entry},
     panel::{PANEL_BUTTON_WIDTH, SEARCH_WIDTH},
     start_search::{Hit, Search},
-    widgets::{self, tr},
+    widgets::{self, NO_TEXT, tr},
 };
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
@@ -252,7 +252,7 @@ impl Menu {
             .child(&view)
             .build();
         left.append(&scroll);
-        let error = widgets::description("");
+        let error = widgets::description(NO_TEXT);
         error.add_css_class("error");
         error.set_lines(3);
         error.set_ellipsize(gtk::pango::EllipsizeMode::End);
@@ -416,7 +416,7 @@ impl Menu {
         entry.update_property(&[gtk::accessible::Property::Label(&tr(
             "Search applications and files",
         ))]);
-        let status = widgets::description("");
+        let status = widgets::description(NO_TEXT);
         status.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         status.set_visible(false);
         let retry = gtk::Button::with_label(&tr("Try again"));
@@ -1556,16 +1556,19 @@ impl Menu {
         }
         if self.loaded.get() && self.store.n_items() == 0 && status.is_empty() {
             self.heading.set_text(&tr(if !searching {
-                "No applications available"
+                mark("No applications available")
             } else {
-                "No matching results"
+                mark("No matching results")
             }));
         }
     }
     pub fn failure(&self, message: &str) {
+        // The service answers in English and every caller hands on its own words,
+        // so the strip the user reads goes through the catalogue here.
+        let message = tr(message);
         self.error
-            .set_tooltip_text((!message.is_empty()).then_some(message));
-        self.error.set_text(message);
+            .set_tooltip_text((!message.is_empty()).then_some(message.as_str()));
+        self.error.set_text(&message);
         self.error.set_visible(!message.is_empty());
     }
     fn settings(self: &Rc<Self>, page: &str) {
@@ -1626,7 +1629,7 @@ impl Menu {
             }
             Row::File(hit) => (
                 Launch::File(gio::File::for_path(&hit.path).uri()),
-                "Could not open file",
+                mark("Could not open file"),
             ),
         };
         self.busy.set(true);

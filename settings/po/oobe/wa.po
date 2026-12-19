@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "Rmetre so pîs"
+
+msgid "Shut down"
+msgstr "Arèster"
+
 msgid "Installer request too large"
 msgstr "Demånde do staler trop grande"
 
@@ -281,20 +287,14 @@ msgstr "Traduccion dispoûxtrêye"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Mouwer · Enter Tchoezî · Esc Rinoncî"
 
-msgid "Type here to test your keyboard"
-msgstr "Scrijhoz cial po tester voste claviyî"
+msgid "Keyboard layout unavailable"
+msgstr "Dispôzicion do claviyî nén disponibe"
 
 msgid "Sign in with your new account to continue."
 msgstr "Siyeuz avou voste novea conte po continer."
 
 msgid "UFlinux Setup"
 msgstr "Alaedje UFlinux"
-
-msgid "Power"
-msgstr "Cwès"
-
-msgid "Restart"
-msgstr "Rmetre so pîs"
 
 msgid "Choose your language to get started."
 msgstr "Tchoezixhoz voste lingaedje po cmincî."
@@ -327,14 +327,8 @@ msgstr "Tot est presse"
 msgid "Your UFlinux desktop is ready."
 msgstr "Vosse sicribanne UFlinux est presse."
 
-msgid "Connected"
-msgstr "Conekté"
-
-msgid "Disconnected"
-msgstr "Disconecté"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Cwès"
 
 msgid "Regional preview"
 msgstr "Apreveyance regionåle"
@@ -363,30 +357,17 @@ msgstr "Trovêye pa no u côde"
 msgid "Clear search"
 msgstr "Netiyî l' trovêye"
 
-msgid "Keyboard layout unavailable"
-msgstr "Dispôzicion do claviyî nén disponibe"
-
 msgid "Partially translated · English fallback"
 msgstr "Tradui a meto · Revalaedje e l' inglès"
 
 msgid "UFlinux will use English where translations are unavailable"
-msgstr ""
-"UFlinux va user l' inglès la k' les traduccions n' sont nén disponibes"
-
-msgid "Resume setup with the original user name"
-msgstr "Riprindoz l’ alaedje avou l’ no d’ uzeu d’ oridjinne"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Tchoezixhoz on no d’ uzeu ki n’ est nén ddja eployî"
-
-msgid "Power Off"
-msgstr "Arèstî"
-
-msgid "Shut down"
-msgstr "Arèster"
+msgstr "UFlinux va user l' inglès la k' les traduccions n' sont nén disponibes"
 
 msgid "Connections"
 msgstr "Conections"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -397,8 +378,8 @@ msgstr "Rezo disactivé"
 msgid "No network adapters found"
 msgstr "Nén trové d' adåpteurs di rezo"
 
-msgid "Refresh"
-msgstr "Rfréxhî"
+msgid "Scan"
+msgstr "Sicnayî"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Uzer l' bouton d' årdjine po activer Wi-Fi."
@@ -417,9 +398,6 @@ msgstr "Eterprize Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Rwaes soxhåyès"
-
-msgid "Scan"
-msgstr "Sicnayî"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan met soxhåy les cnoxhons filés otomaticmint."
@@ -442,20 +420,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Cnoxhon VPN"
 
+msgid "Connected"
+msgstr "Conekté"
+
 msgid "Connecting…"
 msgstr "A cnoxhî…"
 
 msgid "Connection failed"
 msgstr "Li cnoxhon a ratxhî"
 
+msgid "Disconnected"
+msgstr "Disconecté"
+
 msgid "Remove"
 msgstr "Oister"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} va esse oisté do lwès. Li fitchî ki vs avoz importé dmoure la k' "
+"il est, adon vos l' polez radjouter."
+
+msgid "Remove this VPN connection?"
+msgstr "Oster ciste raloyaedje VPN ci?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "I manke ene valixhance [Interface] el apontiaedje"
 
 msgid "Open"
 msgstr "Louvir"
 
 msgid "Import WireGuard configuration"
 msgstr "Impôrtner ene cnoxhonaedje WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Nén possibe di léjhe l' apontiaedje"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "L' apontiaedje doet esse do tecse UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Li fitchî d' apontiaedje est trop gros"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error} ; on ratindéve on apontiaedje di cliyint WireGuard avou [Interface] "
+"eyet [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Confirmî l' cnoxhon VPN"
@@ -464,6 +479,36 @@ msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
 "Rivoyî l' tounel divant d' l' saver. ConnMan l' save et cnoxhe so dmande."
+
+msgid "Name"
+msgstr "No"
+
+msgid "Endpoint host"
+msgstr "Hôte do pouint final"
+
+msgid "Private key"
+msgstr "Prvéye klef"
+
+msgid "Server public key"
+msgstr "Clé publike do sierveu"
+
+msgid "Tunnel address"
+msgstr "Adrame do tunnel"
+
+msgid "Allowed IPs"
+msgstr "IP permetowes"
+
+msgid "Preshared key (optional)"
+msgstr "Klef pré-parzêye (opsyonel)"
+
+msgid "Local port (optional)"
+msgstr "Poirte locåle (opsyonel)"
+
+msgid "Endpoint port (optional)"
+msgstr "Poirte do coron (opsyonel)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Secondes di keepalive (opsyonel)"
 
 msgid "Save VPN connection"
 msgstr "Saver l' cnoxhon VPN"
@@ -483,6 +528,12 @@ msgstr "Nén Wi-Fi rwaes trovéyes"
 msgid "No wired connections"
 msgstr "Nén cnoxhons filés"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} raiwe di pus n' est metowe e lwès"
+msgstr[1] "{count} raiwes di pus ni sont metowes e lwès"
+
 msgid "Wi-Fi authentication"
 msgstr "Ototicaedje Wi-Fi"
 
@@ -496,12 +547,31 @@ msgstr "Moto di passe"
 msgid "Join hidden Wi-Fi"
 msgstr "Dmander l' rwaes cachî Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "No do rezo (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Laissez l' mot di passe vîde po ene rwaes louvreye. Li no ecfi do rwaes est "
 "disshindou."
+
+msgid "Connection"
+msgstr "Coneccion"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 actuwel: {v4}\n"
+"IPv6 actuwel: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nén disponibe"
 
 msgid "Connect automatically"
 msgstr "Cnoxhî otomaticmint"
@@ -512,8 +582,32 @@ msgstr "Adresses, DNS et proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adresse IPv4"
+
+msgid "Netmask"
+msgstr "Maske do rezo"
+
+msgid "IPv4 gateway"
+msgstr "Passerèle IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adresse IPv6"
+
+msgid "Prefix length"
+msgstr "Longuexh do preficse"
+
+msgid "IPv6 gateway"
+msgstr "Passerèle IPv6"
+
+msgid "DNS servers"
+msgstr "Servieurs DNS"
+
+msgid "Search domains"
+msgstr "Dominnes di rtchertche"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -525,6 +619,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Pôxi"
 
+msgid "PAC URL"
+msgstr "URL do PAC"
+
+msgid "Proxy servers"
+msgstr "Servieurs do pôxi"
+
+msgid "Proxy exceptions"
+msgstr "Eccepcions do pôxi"
+
 msgid "Apply connection settings"
 msgstr "Appliker les cnoxhonaedjes di cnoxhon"
 
@@ -534,6 +637,38 @@ msgstr "Otes voyes…"
 msgid "Forget this connection"
 msgstr "Oublyî ciste cnoxhon la"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} va esse rovyî, avou l' sicret wårdé po lu. Vos åroz dandjî di l' "
+"rintrer po vs riconecter."
+
+msgid "Automatic (DHCP)"
+msgstr "Otomatike (DHCP)"
+
+msgid "Manual"
+msgstr "Manuwel"
+
+msgid "Disabled"
+msgstr "Disactivê"
+
+msgid "Automatic"
+msgstr "Otomatike"
+
+msgid "Automatic (PAC)"
+msgstr "Otomatike (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certicat"
+
 msgid "Additional routes"
 msgstr "Otes voyes"
 
@@ -541,14 +676,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Les voyes sont savés po ciste cnoxhon la et restorés cwand ele cnoxhe. Se les"
-" voyes creyîs pa UFlinux Cnoxhonaedjes sont oistés."
+"Les voyes sont savés po ciste cnoxhon la et restorés cwand ele cnoxhe. Se "
+"les voyes creyîs pa UFlinux Cnoxhonaedjes sont oistés."
+
+msgid "Reading the routes on this connection…"
+msgstr "Lecture des voyes di ciste connexion…"
 
 msgid "Add route"
 msgstr "Dmander ene voye"
 
 msgid "Save additional routes"
 msgstr "Saver les otes voyes"
+
+msgid "Every route needs a destination address."
+msgstr "Tote rote a dandjî d' ene adrame di dstinaedje."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Li metrike d' ene rote est on nombe etir, come 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "On n' a poleu lire les voyes ddja wårdêyes po ciste connexion."
+
+msgid "Read the saved routes again"
+msgstr "Rireadmer les voyes wårdêyes"
+
+msgid "Destination (CIDR)"
+msgstr "Destinåcion (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Passerèle (opsyonel)"
+
+msgid "Metric"
+msgstr "Metrike"
 
 msgid "Remove route"
 msgstr "Oister ene voye"
@@ -574,6 +733,9 @@ msgstr "Tchoezi on fitchî…"
 msgid "Import certificate or private key"
 msgstr "Importe on certifîcaed u on tchåve privêye"
 
+msgid "Cannot read certificate"
+msgstr "On n' pout nén lire l' certificat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Eterprize Wi-Fi"
 
@@ -584,15 +746,54 @@ msgstr ""
 "L' verificaedje do servikeur est oblidjire. Dmandez li certifîcaed CA et l' "
 "domene do servikeur a vôre administrateu d' rwaedje."
 
+msgid "Network name"
+msgstr "No do rezo"
+
 msgid "Authentication"
 msgstr "Ototintaedje"
+
+msgid "Identity"
+msgstr "Idintité"
+
+msgid "Anonymous identity (optional)"
+msgstr "Idintité anonime (opsyonel)"
+
+msgid "Server domain"
+msgstr "Dominne do servieu"
+
+msgid "CA certificate"
+msgstr "Certificat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificat do client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klef do client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Mot di passe del clef (opsyonel)"
 
 msgid "Save enterprise profile"
 msgstr "Saver li profîl d' eterprize"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Årtour l' savêye, scannez et cnoxhoz avou l' liste di cnoxhances. ConnMan va "
 "dmander l' cnoxhance; iwd lére li profîl proteyî."
+
+msgid "Resume setup with the original user name"
+msgstr "Riprindoz l’ alaedje avou l’ no d’ uzeu d’ oridjinne"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Tchoezixhoz on no d’ uzeu ki n’ est nén ddja eployî"
+
+#~ msgid "Refresh"
+#~ msgstr "Rfréxhî"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Scrijhoz cial po tester voste claviyî"
+
+#~ msgid "Power Off"
+#~ msgstr "Arèstî"

@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == "
 "12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
 
+msgid "Restart"
+msgstr "Ath-thòisich"
+
+msgid "Shut down"
+msgstr "Dùin sìos"
+
+msgid "Installer request too large"
+msgstr "Tha iarrtas an stàlaichear ro mhòr"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Tha stàladh UFlinux eile mar-thà a' ruith"
+
 msgid "Unsupported drive"
 msgstr "Draibh gun taic"
 
@@ -31,22 +43,10 @@ msgstr "Cha deach comasachd na draibhe a dhearbhadh"
 msgid "Invalid installer request"
 msgstr "Iarrtas stàlaichear mì-dhligheach"
 
-msgid "The boot partition must be FAT32"
-msgstr "Feumaidh am pàirtidh boot a bhith FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "Feumaidh PowerPC pàirtidh boot PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Chan urrainnear sgrùdadh a dhèanamh air pàirtidhean BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Chan eil dealbhadh boot BIOS co-fhreagarrach air an draibh"
-
 msgid "Disk changed since review; review storage again"
 msgstr ""
-"Chaidh an diosg atharrachadh bhon lèirmheas; dèan lèirmheas air an stòradh "
-"a-rithist"
+"Chaidh an diosg atharrachadh bhon lèirmheas; dèan lèirmheas air an stòradh a-"
+"rithist"
 
 msgid "The target partitions did not appear"
 msgstr "Cha do nochd na pàirtidhean targaid"
@@ -56,9 +56,6 @@ msgstr "Dh'atharraich am pàirtidh targaid"
 
 msgid "Unsupported filesystem"
 msgstr "Siostam faidhlichean nach eil air a chumail taic"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Tha stàladh UFlinux eile mar-thà a' ruith"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Feumaidh cùl-loidhne an stàlaichear an UFlinux seisean beò"
@@ -100,9 +97,6 @@ msgstr "A' crìochnachadh an stàlaidh"
 msgid "Installation complete"
 msgstr "Stàladh deiseil"
 
-msgid "Installer request too large"
-msgstr "Tha iarrtas an stàlaichear ro mhòr"
-
 msgid "Invalid backend operation"
 msgstr "Gnìomh cùl-loidhne mì-dhligheach"
 
@@ -137,17 +131,11 @@ msgstr "Ailtireachd no modh firmware nach eil air a chumail taic"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Tagh draibh le àite airson freumh 8 GiB agus na roinnean boot"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Tagh roinnean freumh agus boot fa leth a tha co-fhreagarrach air an diosg "
-"taghte"
+msgid "Unsupported storage mode"
+msgstr "Modh stòraidh nach eil air a chumail thairis"
 
 msgid "Select an available drive"
 msgstr "Tagh draibh a tha ri fhaighinn"
-
-msgid "Select a prepared root partition"
-msgstr "Tagh roinn freumh a chaidh ullachadh"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Tagh roinn dligheach agus rèiteachadh meur-chlàir"
@@ -167,14 +155,16 @@ msgstr "Diosg"
 msgid "Installation method"
 msgstr "Modh stàlaidh"
 
-msgid "Root filesystem"
-msgstr "Siostam faidhle Root"
+msgid "Erase disk and install UFlinux"
+msgstr "Sguab às an diosg agus stàlaich UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Tha siostam agus dachaigh a’ roinn fàsa ri fhaighinn air tomhasan tana XFS "
+"fa leth."
 
 msgid "Boot layout"
 msgstr "Cruth-bhòtaidh"
-
-msgid "Root and boot"
-msgstr "Freumh agus boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Roinn siostaim EFI (1 GiB)"
@@ -210,6 +200,14 @@ msgid "None"
 msgstr "Chan eil gin"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"Thèid UFLinux an draibhear NVIDIA a luchdachadh a-nuas. Ath-thòisich às "
+"deidh rèiteachadh gus a chleachdadh. Tha an kernel stoc fhathast ri "
+"fhaighinn sa chlàr-taice tòiseachaidh."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -224,12 +222,54 @@ msgstr ""
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA grafaigean air an lorg"
 
+msgid "Invalid user name"
+msgstr "Ainm neach-cleachdaidh mì-dhligheach"
+
+msgid "Invalid hostname"
+msgstr "Ainm òstair mì-dhligheach"
+
+msgid "Invalid display name"
+msgstr "Ainm taisbeanaidh mì-dhligheach"
+
+msgid "Invalid password"
+msgstr "Facal-faire mì-dhligheach"
+
 msgid "Could not inspect disks."
 msgstr "Cha b' urrainnear sgrùdadh a dhèanamh air diosgan."
 
 msgid "Installation failed. The target may be incomplete."
+msgstr "Dh'fhàillig an stàladh. Dh'fhaodadh am targaid a bhith neo-choileanta."
+
+msgid "Saved network settings and credentials will be copied to this computer."
 msgstr ""
-"Dh'fhàillig an stàladh. Dh'fhaodadh am targaid a bhith neo-choileanta."
+"Thèid suidheachaidhean lìomra air an sàbhaladh agus creideasan a chòipeadh "
+"chun an coimpiutair seo."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Cha b' urrainn suidheachaidhean lìonra air an sàbhaladh a ghluasad. Suidhich "
+"do cheangal ann an Roghainnean."
+
+msgid "OEM installation"
+msgstr "Stàladh OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Stàlaich UFlinux a-nis. Stèidhichidh an neach-seilbh an cunntas, a' chànan "
+"agus na h-aplacaidean aca aig a' chiad bhòtadh."
+
+msgid "Shut Down"
+msgstr "Dùin Sìos"
+
+msgid "Network unavailable"
+msgstr "Chan eil lìonra ri fhaighinn"
+
+msgid "Connection failed. Try again."
+msgstr "Dh'fhàillig an ceangal. Feuch a-rithist."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -323,6 +363,9 @@ msgstr "A' stàladh sheataichean bathar-bog"
 msgid "Configuring the system"
 msgstr "A' rèiteachadh an t-siostaim"
 
+msgid "Display language"
+msgstr "Cànan taisbeanaidh"
+
 msgid "Open Live Shell"
 msgstr "Fosgail Live Shell"
 
@@ -334,12 +377,6 @@ msgstr "Lean cànan an taisbeanaidh"
 
 msgid "Find a city or time zone"
 msgstr "Lorg baile-mòr no sòn-ùine"
-
-msgid "Root partition"
-msgstr "Roinn root"
-
-msgid "Boot partition"
-msgstr "Roinn bòtaidh"
 
 msgid "Looking for disks…"
 msgstr "A' lorg diosgan…"
@@ -398,18 +435,11 @@ msgstr "› Thoir sùil air atharrachaidhean diosg · ←→ Sleamhnachadh"
 msgid "  Review disk changes"
 msgstr "  Thoir sùil air atharrachaidhean diosg"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr ""
-"Dh'fhaodar faidhlichean boot agus roinnean bootloader a chur nan àite."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Thèid gach dàta air an diosg a chaidh a thaghadh a sguabadh às."
 
 msgid "No matching time zones"
 msgstr "Chan eil sònaichean-ama a' freagairt"
-
-msgid "Display language"
-msgstr "Cànan taisbeanaidh"
 
 msgid "Use the live system from the command line."
 msgstr "Cleachd an siostam beò bhon loidhne-àithne."
@@ -457,11 +487,17 @@ msgstr "Eadar-theangachadh ri fhaighinn"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Gluasad · Enter Taghadh · Esc Cuir dheth"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Sguab às an diosg agus stàlaich UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Rèiteachadh meur-chlàir do-rìribh"
 
-msgid "Use prepared partitions"
-msgstr "Cleachd na roinnean a chaidh ullachadh"
+msgid "Connect to a network"
+msgstr "Ceangail ri lìonra"
+
+msgid "Network"
+msgstr "Lìonra"
+
+msgid "Continue offline"
+msgstr "Lean air far-loidhne"
 
 msgid "Try UFlinux"
 msgstr "Feuch UFlinux"
@@ -474,6 +510,12 @@ msgstr "Mion-fhiosrachadh stàlaidh"
 
 msgid "Steps"
 msgstr "Ceumannan"
+
+msgid "Return to installer"
+msgstr "Tilleadh chun an neach-stàlaidh"
+
+msgid "Power"
+msgstr "Cumhachd"
 
 msgid "Regional preview"
 msgstr "Ro-shealladh roinneil"
@@ -508,9 +550,6 @@ msgstr "Lorg a rèir ainm no còd"
 msgid "Clear search"
 msgstr "Lorg a ghlanadh"
 
-msgid "Keyboard layout unavailable"
-msgstr "Rèiteachadh meur-chlàir do-rìribh"
-
 msgid "Partially translated · English fallback"
 msgstr "Air eadar-theangachadh gu pàirt · Tilleadh gu Beurla"
 
@@ -518,85 +557,14 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux cleachdaidh Beurla far nach eil eadar-theangachaidhean rim faighinn"
 
-msgid "Install UFlinux on this computer"
-msgstr "Stàlaich UFlinux air a' choimpiutair seo"
-
-msgid "Invalid user name"
-msgstr "Ainm neach-cleachdaidh mì-dhligheach"
-
-msgid "Invalid hostname"
-msgstr "Ainm òstair mì-dhligheach"
-
-msgid "Invalid display name"
-msgstr "Ainm taisbeanaidh mì-dhligheach"
-
-msgid "Invalid password"
-msgstr "Facal-faire mì-dhligheach"
-
-msgid "OEM installation"
-msgstr "Stàladh OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Stàlaich UFlinux a-nis. Stèidhichidh an neach-seilbh an cunntas, a' chànan "
-"agus na h-aplacaidean aca aig a' chiad bhòtadh."
-
-msgid "Shut Down"
-msgstr "Dùin Sìos"
-
-msgid "Network unavailable"
-msgstr "Chan eil lìonra ri fhaighinn"
-
-msgid "Connection failed. Try again."
-msgstr "Dh'fhàillig an ceangal. Feuch a-rithist."
-
-msgid "Connect to a network"
-msgstr "Ceangail ri lìonra"
-
-msgid "Network"
-msgstr "Lìonra"
-
-msgid "Continue offline"
-msgstr "Lean air far-loidhne"
-
-msgid "Type here to test your keyboard"
-msgstr "Cuir a-steach an seo gus do mheur-chlàr a dhearbhadh"
-
-msgid "Return to installer"
-msgstr "Tilleadh chun an neach-stàlaidh"
-
-msgid "Power"
-msgstr "Cumhachd"
-
-msgid "Restart"
-msgstr "Ath-thòisich"
-
-msgid "Connect"
-msgstr "Ceangail"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Ceangailte"
-
-msgid "Disconnected"
-msgstr "Air a sgaradh"
+msgid "Connections"
+msgstr "Ceanglaichean"
 
 msgid "Wi-Fi"
 msgstr "WiFi"
 
-msgid "Scan for networks"
-msgstr "Sganadh airson lìonraidhean"
-
-msgid "Power Off"
-msgstr "Dùin Sìos"
-
-msgid "Shut down"
-msgstr "Dùin sìos"
-
-msgid "Connections"
-msgstr "Ceanglaichean"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -607,8 +575,8 @@ msgstr "Lìonradh air a chur à comas"
 msgid "No network adapters found"
 msgstr "Cha deach innealan-lìonra sam bith a lorg"
 
-msgid "Refresh"
-msgstr "Ùraich"
+msgid "Scan"
+msgstr "Sganadh"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Cleachd an suidse bathar-cruaidh gus Wi-Fi a chomasachadh."
@@ -628,12 +596,12 @@ msgstr "Wi-Fi na h-iomairt…"
 msgid "Available networks"
 msgstr "Lìonraidhean rim faighinn"
 
-msgid "Scan"
-msgstr "Sganadh"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr ""
 "Bidh ConnMan a' rèiteachadh cheanglaichean uèirichte gu fèin-ghluasadach."
+
+msgid "Connect"
+msgstr "Ceangail"
 
 msgid "Disconnect"
 msgstr "Dì-cheangail"
@@ -653,20 +621,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Ceangal VPN"
 
+msgid "Connected"
+msgstr "Ceangailte"
+
 msgid "Connecting…"
 msgstr "A' ceangal…"
 
 msgid "Connection failed"
 msgstr "Dh’fhàillig an ceangal"
 
+msgid "Disconnected"
+msgstr "Air a sgaradh"
+
 msgid "Remove"
 msgstr "Thoir air falbh"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Thèid {profile} a thoirt air falbh bhon liosta. Fanaidh am faidhle a "
+"dh'importaich thu far a bheil e, agus mar sin faodaidh tu a chur ris a-"
+"rithist."
+
+msgid "Remove this VPN connection?"
+msgstr "Thoir air falbh an ceangal VPN seo?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Tha luach [Interface] a dhìth san rèiteachadh"
 
 msgid "Open"
 msgstr "Fosgail"
 
 msgid "Import WireGuard configuration"
 msgstr "Importaich rèiteachadh WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Chan urrainn dhuinn an rèiteachadh a leughadh"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Feumaidh an rèiteachadh a bhith na theacsa UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Tha am faidhle rèiteachaidh ro mhòr"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; bha dùil ri rèiteachadh cliant WireGuard le [Interface] agus [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Dearbhaich ceangal VPN"
@@ -676,6 +681,36 @@ msgid ""
 msgstr ""
 "Thoir sùil air an tunail mus tèid a shàbhaladh. Bidh ConnMan ga stòradh agus "
 "a' ceangal nuair a thèid iarraidh."
+
+msgid "Name"
+msgstr "Ainm"
+
+msgid "Endpoint host"
+msgstr "Òstair a' phuing-chrìoche"
+
+msgid "Private key"
+msgstr "Iuchair prìobhaideach"
+
+msgid "Server public key"
+msgstr "Iuchair phoblach an fhrithealaiche"
+
+msgid "Tunnel address"
+msgstr "Seòladh an tunail"
+
+msgid "Allowed IPs"
+msgstr "IP ceadaithe"
+
+msgid "Preshared key (optional)"
+msgstr "Iuchair ro-roinnte (roghainneil)"
+
+msgid "Local port (optional)"
+msgstr "Port ionadail (roghainneil)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port a’ phuing-deiridh (roghainneil)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Diogan keepalive (roghainneil)"
 
 msgid "Save VPN connection"
 msgstr "Sàbhail ceangal VPN"
@@ -695,6 +730,14 @@ msgstr "Cha deach lìonraidhean Wi-Fi sam bith a lorg"
 msgid "No wired connections"
 msgstr "Chan eil ceanglaichean uèirichte ann"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Chan eil {count} lìonra eile air a liostadh"
+msgstr[1] "Chan eil {count} lìonra eile air a liostadh"
+msgstr[2] "Chan eil {count} lìonraidhean eile air an liostadh"
+msgstr[3] "Chan eil {count} lìonra eile air a liostadh"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi dearbhadh dearbh-aithne"
 
@@ -708,12 +751,31 @@ msgstr "Abairt-faire"
 msgid "Join hidden Wi-Fi"
 msgstr "Gabh pàirt anns an Wi-Fi falaichte"
 
+msgid "Network name (SSID)"
+msgstr "Ainm an lìonraidh (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Fàg am facal-faire falamh airson lìonra fosgailte. Tha feum air an t-ainm "
 "lìonra ceart."
+
+msgid "Connection"
+msgstr "Ceangal"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 làithreach: {v4}\n"
+"IPv6 làithreach: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Cha ghabh fhaighinn"
 
 msgid "Connect automatically"
 msgstr "Ceangail gu fèin-obrachail"
@@ -724,8 +786,33 @@ msgstr "Seòlaidhean, DNS agus proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Seòladh IPv4"
+
+msgid "Netmask"
+msgstr "Masg-lìonra"
+
+msgid "IPv4 gateway"
+msgstr "Geata IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Seòladh IPv6"
+
+msgid "Prefix length"
+msgstr "Fad an ro-leasacháin"
+
+msgid "IPv6 gateway"
+msgstr "Geata IPv6"
+
+msgid "DNS servers"
+msgstr "Frithealaichean DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Raointean luirg"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -737,6 +824,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Pròiseasar"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Frithealaichean progsaid"
+
+msgid "Proxy exceptions"
+msgstr "Eisgeirean progsaid"
+
 msgid "Apply connection settings"
 msgstr "Cuir suidheachaidhean ceangail an sàs"
 
@@ -745,6 +841,38 @@ msgstr "Slighean a bharrachd…"
 
 msgid "Forget this connection"
 msgstr "Dìochuimhnich an ceangal seo"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Dìochuimhnear {network}, còmhla ris an fhacal-faire a chaidh a shàbhaladh "
+"dha. Feumaidh tu a chur a-steach a-rithist gus ath-cheangal."
+
+msgid "Automatic (DHCP)"
+msgstr "Gu fèin-obrachail (DHCP)"
+
+msgid "Manual"
+msgstr "Làimhe"
+
+msgid "Disabled"
+msgstr "À comas"
+
+msgid "Automatic"
+msgstr "Gu fèin-obrachail"
+
+msgid "Automatic (PAC)"
+msgstr "Gu fèin-obrachail (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / teisteanas"
 
 msgid "Additional routes"
 msgstr "Slighean a bharrachd"
@@ -757,11 +885,37 @@ msgstr ""
 "shuidheachadh nuair a dh'cheanglas e. Chan eilear a' toirt air falbh ach na "
 "slighean a chaidh an cruthachadh le UFlinux Settings."
 
+msgid "Reading the routes on this connection…"
+msgstr "A' leughadh slighean a' cheangail seo…"
+
 msgid "Add route"
 msgstr "Cuir slighe ris"
 
 msgid "Save additional routes"
 msgstr "Sàbhail slighean a bharrachd"
+
+msgid "Every route needs a destination address."
+msgstr "Feumaidh gach slighe seòladh ceann-uidhe."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "’S e àireamh shlàn a th’ ann am meatrach na slighe, mar 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Cha deach na slighean a chaidh a shàbhaladh mar-thà airson a' cheangail seo "
+"a leughadh."
+
+msgid "Read the saved routes again"
+msgstr "Leugh na slighean sàbhalte a-rithist"
+
+msgid "Destination (CIDR)"
+msgstr "Ceann-uidhe (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Geata (roghainneil)"
+
+msgid "Metric"
+msgstr "Meatrach"
 
 msgid "Remove route"
 msgstr "Thoir slighe air falbh"
@@ -787,6 +941,9 @@ msgstr "Tagh faidhle…"
 msgid "Import certificate or private key"
 msgstr "Importaich teisteanas no iuchair phrìobhaideach"
 
+msgid "Cannot read certificate"
+msgstr "Cha ghabh an teisteanas a leughadh"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Iomairt Wi-Fi"
 
@@ -797,44 +954,566 @@ msgstr ""
 "Tha dearbhadh frithealaiche riatanach. Faigh an teisteanas CA agus raon-"
 "frithealaiche bho riaghladair lìonra agad."
 
+msgid "Network name"
+msgstr "Ainm an lìonraidh"
+
 msgid "Authentication"
 msgstr "Dearbhadh"
+
+msgid "Identity"
+msgstr "Dearbh-aithne"
+
+msgid "Anonymous identity (optional)"
+msgstr "Dearbh-aithne neo-aithnichte (roghainneil)"
+
+msgid "Server domain"
+msgstr "Raon an fhrithealaiche"
+
+msgid "CA certificate"
+msgstr "Teisteanas CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Teisteanas a’ cliant (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Iuchair a’ cliant (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Facal-faire iuchrach (roghainneil)"
 
 msgid "Save enterprise profile"
 msgstr "Sàbhail pròifil iomairt"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"An dèidh a shàbhaladh, sgan agus ceangail leis an liosta cheanglaichean. Bidh"
-" ConnMan a' stiùireadh a' cheangail; bidh iwd a' leughadh a' phròifil "
+"An dèidh a shàbhaladh, sgan agus ceangail leis an liosta cheanglaichean. "
+"Bidh ConnMan a' stiùireadh a' cheangail; bidh iwd a' leughadh a' phròifil "
 "dhìonta."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Thèid suidheachaidhean lìomra air an sàbhaladh agus creideasan a chòipeadh "
-"chun an coimpiutair seo."
+msgid "Cannot encode system operation"
+msgstr "Chan urrainn dhuinn an rèiteachadh a leughadh"
+
+msgid "Invalid system response"
+msgstr "Còmhlan-tìde mì-dhligheach"
+
+msgid "Settings service is already running"
+msgstr "Tha seirbheis nan roghainnean a' ruith mu thràth"
+
+msgid "The connection is no longer available"
+msgstr "Chan eil an ceangal ri fhaighinn tuilleadh"
+
+msgid "Invalid ConnMan properties"
+msgstr "Ceangal mì-dhligheach"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Liosta cheanglaichean VPN mì-dhligheach"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Liosta cheanglaichean VPN mì-dhligheach"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Cuir Wi-Fi air mus dèan thu sganadh"
+
+msgid "Connection disappeared"
+msgstr "Dh’fhàillig an ceangal"
+
+msgid "Not a networking operation"
+msgstr "Chan e gnìomh lìonra a th' ann"
+
+msgid "Invalid authentication response"
+msgstr "Freagairt fìorachaidh mhì-dhligheach"
+
+msgid "Authentication request expired"
+msgstr "Tha feum air dearbhadh"
+
+msgid "Invalid desktop preferences"
+msgstr "Sònraidhean deasg mì-dhligheach"
+
+msgid "Missing parent directory"
+msgstr "Tha am pasgan pàrant a dhìth"
+
+msgid "Unsupported wallpaper image"
+msgstr "Dealbh cùl-raoin gun taic"
+
+msgid "No connected display has a usable mode"
+msgstr "Chan eil modh so-chleachdte aig clàr-taisbeanaidh ceangailte sam bith"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Feumaidh beàrnan uinneig a bhith eadar 0 is 128 piogsail"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Tagh sàbhaladh cumhachd, cothromachadh no coileanadh"
+
+msgid "Choose mitigations off or auto"
+msgstr "Tagh mitigations off no auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Tagh seall no falaich airson clàr-taice na tòiseachaidh"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Tagh boot_menu menu no hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Chan eil Wolf ri fhaighinn"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Cha b' urrainn suidheachaidhean lìonra air an sàbhaladh a ghluasad. Suidhich "
-"do cheangal ann an Roghainnean."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Cha deach an lìonra falaichte a lorg. Thoir sùil air an ainm, an comharra agus staid an radio is dèan sganadh a-rithist."
 
-msgid "Unsupported storage mode"
-msgstr "Modh stòraidh nach eil air a chumail thairis"
+msgid "VPN is unavailable"
+msgstr "Chan eil fuaim ri fhaighinn"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Sgaradh neo-iomlan"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Feumaidh gach leac co-dhiù 10% den leud 's den àirde"
+
+msgid "Invalid split ratio"
+msgstr "Co-mheas sgoltadh mì-dhligheach"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Faodaidh suas ri 12 leacan a bhith ann an rèiteachadh"
+
+msgid "Unexpected extra tiles"
+msgstr "Leacan a bharrachd gun fhios"
+
+msgid "Invalid activation sensitivity"
+msgstr "Mothalachd gnìomhachaidh mhì-dhligheach"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Tha taic ri 24 rèiteachaidhean aig a' char as"
+
+msgid "Keep at least one layout visible"
+msgstr "Cùm co-dhiù aon rèiteachadh ri fhaicinn"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Cleachd ainm rèiteachaidh de 1–48 caractaran"
+
+msgid "Choose a different layout name"
+msgstr "Tagh ainm eile air an rèiteachadh"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Dùblaich ro-shuidhichte gus a dheasachadh"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Roinn an rèiteachadh ann an co-dhiù dà leac"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Tagh ceudad eadar 0 is 100"
+
+msgid "Invalid connection"
+msgstr "Ceangal mì-dhligheach"
+
+msgid "Invalid Bluetooth device"
+msgstr "Uidheam Bluetooth mì-dhligheach"
+
+msgid "Invalid VPN connection"
+msgstr "Ceangal VPN mì-dhligheach"
+
+msgid "Unsupported address property"
+msgstr "Feart seòlaidh gun taic"
+
+msgid "Unsupported address method"
+msgstr "Modh seòlaidh gun taic"
+
+msgid "Address family does not match"
+msgstr "Chan eil an teaghlach seòlaidh a' freagairt"
+
+msgid "A manual address is required"
+msgstr "Tha feum air seòladh làimhe"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Tagh ro-leasachan IPv6 eadar 0 is 128"
+
+msgid "A netmask is required"
+msgstr "Tha seòladh dhìth"
+
+msgid "Invalid netmask"
+msgstr "Gluasad mì-dhligheach"
+
+msgid "Netmask must be contiguous"
+msgstr "Feumaidh còmhdach-lìonra a bhith leantainneach"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Feumaidh frithealaichean DNS a bhith nan seòlaidhean IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Àrainn lorgaidh mhì-dhligheach; cleachd ainmean ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Modh proxy mì-dhligheach"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Feumaidh rèiteachadh proxy URL HTTP no HTTPS a chleachdadh"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
 msgstr ""
-"Tha siostam agus dachaigh a’ roinn fàsa ri fhaighinn air tomhasan tana XFS fa"
-" leth."
+"Frithealaiche proxy mì-dhligheach; cha tèid taic a chumail ri creideasan "
+"leabaichte"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Cleachd ceann-uidhe ann an nòtachadh CIDR"
+
+msgid "Invalid route destination"
+msgstr "Ro-leasachan slighe mì-dhligheach"
+
+msgid "Invalid route prefix"
+msgstr "Ro-leasachan slighe mì-dhligheach"
+
+msgid "Invalid route gateway"
+msgstr "Ro-leasachan slighe mì-dhligheach"
+
+msgid "Route and gateway address families differ"
+msgstr "Tha teaghlaichean seòlaidh na slighe is an geata eadar-dhealaichte"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Dh'atharraich liosta nan sgrìnean; ath-nuadhais is feuch ris a-rithist"
+
+msgid "At least one display must remain enabled"
+msgstr "Feumaidh co-dhiù aon sgrìn a bhith an comas"
+
+msgid "Duplicate display"
+msgstr "Sgrìn dhùbailte"
+
+msgid "Unknown display"
+msgstr "Port fuaime neo-aithnichte"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Sgèile, comhair no suidheachadh sgrìn mì-dhligheach"
+
+msgid "Choose an advertised display mode"
+msgstr "Tagh modh sgrìn sanasichte"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Chan eil smachd VRR ri fhaighinn air a' cho-churadair seo"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "Feumaidh 1–32 bytes a bhith san SSID"
+
+msgid "Unsupported enterprise method"
+msgstr "Modh iomairt gun taic"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Tha feum air teisteanas CA agus àrainn an fhrithealaiche fìorachaidh"
+
+msgid "Invalid enterprise credential field"
+msgstr "Raon chreideas na h-iomairt mì-dhligheach"
+
+msgid "An identity is required"
+msgstr "Tha feum air dearbh-aithne"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "Tha EAP-TLS ag iarraidh teisteanas cliant is iuchair phrìobhaideach"
+
+msgid "A password is required"
+msgstr "Tha feum air facal-faire"
+
+msgid "Certificate/key is too large"
+msgstr "Tha an teisteanas/iuchair ro mhòr"
+
+msgid "The VPN connection is no longer available"
+msgstr "Chan eil an ceangal VPN ri fhaighinn tuilleadh"
+
+msgid "Invalid VPN connection list"
+msgstr "Liosta cheanglaichean VPN mì-dhligheach"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Thoir ainm de 64 caractaran aig a' char as don cheangal VPN"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr ""
+"Chan e ainm-òstain no seòladh dligheach a th' ann an ceann-uidhe a' VPN"
+
+msgid "Not a VPN action"
+msgstr "Chan e gnìomh VPN a th' ann"
+
+msgid "Boot configuration is busy"
+msgstr "Tha rèiteachadh tòiseachaidh trang"
+
+msgid "No boot entries were found on the boot partition"
+msgstr ""
+"Cha deach innteart tòiseachaidh a lorg air a' phàirteachan tòiseachaidh"
+
+msgid "This boot loader has no menu to show"
+msgstr "Chan eil clàr-taice aig an luchdaiche-tòiseachaidh seo ri shealltainn"
+
+msgid "Monitor worker is unavailable"
+msgstr "Dh'fhàillig le pròiseas na sgrìn"
+
+msgid "Missing monitor worker output"
+msgstr "Dh'fhàillig le pròiseas na sgrìn"
+
+msgid "Monitor worker output failed"
+msgstr "Dh'fhàillig le pròiseas na sgrìn"
+
+msgid "Monitor worker failed"
+msgstr "Dh'fhàillig le pròiseas na sgrìn"
+
+msgid "Invalid monitor worker response"
+msgstr "Freagairt fìorachaidh mhì-dhligheach"
+
+msgid "Monitor hardware access requires root"
+msgstr "Tha feum air root airson inntrigeadh gu bathar-cruaidh na sgrìn"
+
+msgid "Invalid monitor request"
+msgstr "Modh mì-dhligheach"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Thill an sgrìn raon soilleireachd mì-dhligheach"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Chan eil smachd so-sgrìobhte aig an sgrìn don ghoireas seo"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Tha an luach taobh a-muigh raon smachd na sgrìn aig a bheil taic"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Chaidh an sgrìn a dhealachadh no dh'atharraich an dearbh-aithne aige"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Cha do chuir an sgrìn an soilleireachd iarraidh an sàs"
+
+msgid "This profile does not match the selected display"
+msgstr "Chan eil a' phròifil seo a' freagairt don sgrìn a thagh thu"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Tha goireas sgrìn dùbailte sa phròifil"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Tha goireas sa phròifil nach gabh ath-nuadhachadh"
+
+msgid "A driver operation is already running"
+msgstr "Tha seirbheis nan roghainnean a' ruith mu thràth"
+
+msgid "PC setup is not pending"
+msgstr "Chan eil rèiteachadh a' PC ri theillean"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Tha feum air root air x86_64 airson initramfs NVIDIA ullachadh"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Tha an kernel NVIDIA a dhìth"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Seirbheis no slighe nì mhì-dhligheach"
+
+msgid "Invalid initramfs path"
+msgstr "Seirbheis no slighe nì mhì-dhligheach"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Tha initramfs NVIDIA a dhìth"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Tha feum air root gus innteartan tòiseachaidh NVIDIA a imrich"
+
+msgid "No GRUB configuration was found"
+msgstr "Tha rèiteachadh tòiseachaidh trang"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Stàlaich draibhear NVIDIA mus atharraich thu glas-fhuasgladh a' GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Chan eil coltas rèiteachadh UFlinux air na h-inntrigidhean tòiseachaidh"
+
+msgid "The boot menu generator produced no entries"
+msgstr ""
+"Cha do chruthaich gineadair clàr-taice na tòiseachaidh innteart sam bith"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Cha deach innteart tòiseachaidh NVIDIA Standard a lorg"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+"Tha amas glas-fhuasgladh GPU mì-dhligheach ann an innteartan tòiseachaidh "
+"NVIDIA"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Cha deach riail ùghdarrachaidh a mhìneachadh airson an gnìomh seo"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Chaidh cead an rianaire a dhiùltadh no a chur dheth"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Feumar seirbheis an t-siostaim a ghlasadh gnìomhach tro D-Bus mar root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Cuir à comas an ùine fèin-obrachail mus suidhich thu a' chloc"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Feumaidh a' cheann-latha a bhith eadar 1970 is 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Dhiùlt an kernel atharrachadh a' chloc"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"Thèid UFLinux an draibhear NVIDIA a luchdachadh a-nuas. Ath-thòisich às deidh"
-" rèiteachadh gus a chleachdadh. Tha an kernel stoc fhathast ri fhaighinn sa "
-"chlàr-taice tòiseachaidh."
+"Cleachd SSID 1–32 bytes is frasa-faire 8–63 caractaran, no gun fhiosa-faire "
+"air lìonra fosgailte"
+
+msgid "Unknown operation"
+msgstr "Gnìomhachas anaithnid"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Tagh raon-ama IANA air a stàladh"
+
+msgid "Timezone data is unavailable"
+msgstr "Chan eil fuaim ri fhaighinn"
+
+msgid "Unknown timezone"
+msgstr "Gnìomhachas anaithnid"
+
+msgid "Invalid timezone data"
+msgstr "Dàta raon-ama mì-dhligheach"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Cha leigear le pasgan stàite dhìonta a bhith 'na cheangal samhlachail"
+
+msgid "Invalid certificate path"
+msgstr "Seirbheis no slighe nì mhì-dhligheach"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Aithnichear teisteanais dhìonta mì-dhligheach"
+
+msgid "Power management is busy"
+msgstr "Tha stiùireadh cumhachd trang"
+
+msgid "TLP is not installed"
+msgstr "Cha deach TLP a stàladh"
+
+msgid "TLP did not report the requested power profile"
+msgstr "Cha do chuir TLP fios air a' phròifil cumhachd iarraidh"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Chan eil Cuir gu cadal ri fhaighinn air an t-siostam seo; tagh Dheth no Na "
+"dèan dad"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Chan eil Cuir gu cadal ri fhaighinn air an t-siostam seo"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Cha ghabh bacaidhean cumhachta an t-siostaim a sgrùdadh"
+
+msgid "A running application is blocking this power action"
+msgstr "Tha aplacaid gnìomhach a' bacadh gnìomh cumhachta seo"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Tha duilleag deuchainn CUPS a dhìth bhon ìomhaigh seo"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Cleachd ainm printara de 1 gu 127 caractaran"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Feumaidh ainm a' phrintara tòiseachadh le litir no àireamh"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Cleachd litrichean, àireamhan, puing, fo-loidhne no tàrradh a-mhàin ann an "
+"ainm printara"
+
+msgid "The device address is not usable"
+msgstr "Chan urrainn dhuinn seòladh an uidheim a chleachdadh"
+
+msgid "Choose a supported device address from the list"
+msgstr "Tagh seòladh uidheam le taic on liosta"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr ""
+"Dhiùlt CUPS am printair. Thoir sùil air an t-seòladh is feuch ris a-rithist."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Cha ghabh rèiteachadh an sganaire ullachadh"
+
+msgid "Invalid ConnMan service list"
+msgstr "Liosta cheanglaichean VPN mì-dhligheach"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Tha taic ri 32 slighean a bharrachd gach ceangal aig a' char as"
+
+msgid "Route worker unavailable"
+msgstr "Chan eil lìonra ri fhaighinn"
+
+msgid "Route worker failed"
+msgstr "Dh'fhàillig le pròiseas na sgrìn"
+
+msgid "Simulated authorization loss"
+msgstr "Call cead samhlaichte"
+
+msgid "Invalid network interface"
+msgstr "Gluasad mì-dhligheach"
+
+msgid "Network interface disappeared"
+msgstr "Chaidh an eadar-aghaidh lìonra à sealladh"
+
+msgid "Invalid route"
+msgstr "Modh mì-dhligheach"
+
+msgid "Invalid prefix"
+msgstr "Ro-leasachan slighe mì-dhligheach"
+
+msgid "Invalid gateway"
+msgstr "Geata IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Cha deach freagairt airson na slighe fhaighinn"
+
+msgid "An equivalent route already exists"
+msgstr "Tha slighe co-ionann ann mu thràth"
+
+msgid "Install UFlinux on this computer"
+msgstr "Stàlaich UFlinux air a' choimpiutair seo"
+
+#~ msgid "Refresh"
+#~ msgstr "Ùraich"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Feumaidh am pàirtidh boot a bhith FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "Feumaidh PowerPC pàirtidh boot PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Chan eil dealbhadh boot BIOS co-fhreagarrach air an draibh"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Tagh roinnean freumh agus boot fa leth a tha co-fhreagarrach air an diosg "
+#~ "taghte"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Tagh roinn freumh a chaidh ullachadh"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Siostam faidhle Root"
+
+#~ msgid "Root and boot"
+#~ msgstr "Freumh agus boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Roinn root"
+
+#~ msgid "Boot partition"
+#~ msgstr "Roinn bòtaidh"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "Dh'fhaodar faidhlichean boot agus roinnean bootloader a chur nan àite."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Cleachd na roinnean a chaidh ullachadh"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Cuir a-steach an seo gus do mheur-chlàr a dhearbhadh"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Sganadh airson lìonraidhean"
+
+#~ msgid "Power Off"
+#~ msgstr "Dùin Sìos"

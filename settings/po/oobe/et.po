@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Taaskäivita"
+
+msgid "Shut down"
+msgstr "Lülita välja"
+
 msgid "Installer request too large"
 msgstr "Paigaldaja taotlus on liiga suur"
 
@@ -283,20 +289,14 @@ msgstr "Tõlge on saadaval"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Liiguta · Enter Vali · Esc Loobu"
 
-msgid "Type here to test your keyboard"
-msgstr "Kirjuta siin, et testida klaviatuuri"
+msgid "Keyboard layout unavailable"
+msgstr "Klaviatuurilahendus ei ole saadaval"
 
 msgid "Sign in with your new account to continue."
 msgstr "Jätkamiseks logi sisse uue kontoga."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux seadistamine"
-
-msgid "Power"
-msgstr "Toide"
-
-msgid "Restart"
-msgstr "Taaskäivita"
 
 msgid "Choose your language to get started."
 msgstr "Vali keel, et alustada."
@@ -325,14 +325,8 @@ msgstr "Kõik on valmis"
 msgid "Your UFlinux desktop is ready."
 msgstr "Teie UFlinux töölaud on valmis."
 
-msgid "Connected"
-msgstr "Ühendatud"
-
-msgid "Disconnected"
-msgstr "Ühendus katkestatud"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Toide"
 
 msgid "Regional preview"
 msgstr "Piirkonna eelvaade"
@@ -363,29 +357,17 @@ msgstr "Otsi nime või koodi järgi"
 msgid "Clear search"
 msgstr "Tühjenda otsing"
 
-msgid "Keyboard layout unavailable"
-msgstr "Klaviatuurilahendus ei ole saadaval"
-
 msgid "Partially translated · English fallback"
 msgstr "Osaliselt tõlgitud · inglise keele varuvõimalus"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux kasutab inglise keelt, kui tõlkeid pole saadaval"
 
-msgid "Resume setup with the original user name"
-msgstr "Jätka seadistamist algse kasutajanimega"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Valige kasutajanimi, mida pole veel kasutusel"
-
-msgid "Power Off"
-msgstr "Lülita välja"
-
-msgid "Shut down"
-msgstr "Lülita välja"
-
 msgid "Connections"
 msgstr "Ühendused"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -396,8 +378,8 @@ msgstr "Võrguühendus on keelatud"
 msgid "No network adapters found"
 msgstr "Võrgukaarte ei leitud"
 
-msgid "Refresh"
-msgstr "Värskenda"
+msgid "Scan"
+msgstr "Skaneeri"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Kasutage riistvaralülitit, et lubada Wi-Fi."
@@ -416,9 +398,6 @@ msgstr "Ettevõtte Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Saadaval olevad võrgud"
-
-msgid "Scan"
-msgstr "Skaneeri"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan seadistab juhtmega ühendused automaatselt."
@@ -440,20 +419,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-ühendus"
 
+msgid "Connected"
+msgstr "Ühendatud"
+
 msgid "Connecting…"
 msgstr "Ühendamine…"
 
 msgid "Connection failed"
 msgstr "Ühendumine nurjus"
 
+msgid "Disconnected"
+msgstr "Ühendus katkestatud"
+
 msgid "Remove"
 msgstr "Eemalda"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} eemaldatakse loendist. Imporditud fail jääb oma kohale, seega "
+"saate selle uuesti lisada."
+
+msgid "Remove this VPN connection?"
+msgstr "Eemalda see VPN-ühendus?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Seadistusest puudub [Interface] väärtus"
 
 msgid "Open"
 msgstr "Ava"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuardi seadistuse import"
+
+msgid "Cannot read the configuration"
+msgstr "Seadistust ei saa lugeda"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Seadistus peab olema UTF-8 tekst"
+
+msgid "The configuration file is too large"
+msgstr "Seadistusfail on liiga suur"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; oodati WireGuardi kliendi seadistust, milles on [Interface] ja "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Kinnita VPN-ühendus"
@@ -463,6 +479,36 @@ msgid ""
 msgstr ""
 "Vaata tunnel läbi enne salvestamist. ConnMan salvestab selle ja ühendab "
 "vajadusel."
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Endpoint host"
+msgstr "Lõppunkti host"
+
+msgid "Private key"
+msgstr "Privaatvõti"
+
+msgid "Server public key"
+msgstr "Serveri avalik võti"
+
+msgid "Tunnel address"
+msgstr "Tunneli aadress"
+
+msgid "Allowed IPs"
+msgstr "Lubatud IP-d"
+
+msgid "Preshared key (optional)"
+msgstr "Eeljagatud võti (valikuline)"
+
+msgid "Local port (optional)"
+msgstr "Kohalik port (valikuline)"
+
+msgid "Endpoint port (optional)"
+msgstr "Lõppunkti port (valikuline)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive’i sekundid (valikuline)"
 
 msgid "Save VPN connection"
 msgstr "Salvesta VPN-ühendus"
@@ -482,6 +528,12 @@ msgstr "Wi-Fi võrgu ei leitud"
 msgid "No wired connections"
 msgstr "Ühendusi pole"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Veel {count} võrk ei ole nimekirjas"
+msgstr[1] "Veel {count} võrku ei ole nimekirjas"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentimine"
 
@@ -495,10 +547,29 @@ msgstr "Parool"
 msgid "Join hidden Wi-Fi"
 msgstr "Liitu varjatud võrguga Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Võrgu nimi (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Ava võrgu jaoks jäta parool tühjaks. Täpne võrgu nimi on nõutav."
+
+msgid "Connection"
+msgstr "Ühendus"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Praegune IPv4: {v4}\n"
+"Praegune IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Pole saadaval"
 
 msgid "Connect automatically"
 msgstr "Ühendu automaatselt"
@@ -509,8 +580,32 @@ msgstr "Aadressid, DNS ja vaheserver"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-aadress"
+
+msgid "Netmask"
+msgstr "Võrgumask"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-võrluüs"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-aadress"
+
+msgid "Prefix length"
+msgstr "Eesliite pikkus"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-võrluüs"
+
+msgid "DNS servers"
+msgstr "DNS-serverid"
+
+msgid "Search domains"
+msgstr "Otsingu domeenid"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -522,6 +617,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proksiserverid"
+
+msgid "Proxy exceptions"
+msgstr "Proksi erandid"
+
 msgid "Apply connection settings"
 msgstr "Rakenda ühenduse seaded"
 
@@ -530,6 +634,38 @@ msgstr "Lisarooted…"
 
 msgid "Forget this connection"
 msgstr "Unusta see ühendus"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} unustatakse koos selle jaoks salvestatud parooliga. Uuesti "
+"ühendamiseks tuleb see uuesti sisestada."
+
+msgid "Automatic (DHCP)"
+msgstr "Automaatne (DHCP)"
+
+msgid "Manual"
+msgstr "Käsitsi"
+
+msgid "Disabled"
+msgstr "Keelatud"
+
+msgid "Automatic"
+msgstr "Automaatne"
+
+msgid "Automatic (PAC)"
+msgstr "Automaatne (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikaat"
 
 msgid "Additional routes"
 msgstr "Lisarooted"
@@ -541,11 +677,35 @@ msgstr ""
 "Rooted salvestatakse selle ühenduse jaoks ja taastatakse ühenduse loomisel. "
 "Eemaldatakse ainult UFlinux seadistuste loodud root."
 
+msgid "Reading the routes on this connection…"
+msgstr "Selle ühenduse marsruutide lugemine…"
+
 msgid "Add route"
 msgstr "Lisa marsruuti"
 
 msgid "Save additional routes"
 msgstr "Salvesta lisamarsruudid"
+
+msgid "Every route needs a destination address."
+msgstr "Iga marsruut vajab sihtaadressi."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Marsruudi meetrika on täisarv, näiteks 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Selle ühenduse jaoks juba salvestatud marsruute ei õnnestunud lugeda."
+
+msgid "Read the saved routes again"
+msgstr "Loe salvestatud marsruudid uuesti"
+
+msgid "Destination (CIDR)"
+msgstr "Sihtkoht (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Võrluüs (valikuline)"
+
+msgid "Metric"
+msgstr "Mõõdik"
 
 msgid "Remove route"
 msgstr "Eemalda marsruut"
@@ -571,6 +731,9 @@ msgstr "Vali fail…"
 msgid "Import certificate or private key"
 msgstr "Impordi sertifikaat või privaatne võti"
 
+msgid "Cannot read certificate"
+msgstr "Sertificaati ei saa lugeda"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Ettevõtte Wi-Fi"
 
@@ -578,18 +741,57 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"Serveri kontroll on kohustuslik. Hankige CA sertifikaat ja serveri domeen oma"
-" võrguadministraatorilt."
+"Serveri kontroll on kohustuslik. Hankige CA sertifikaat ja serveri domeen "
+"oma võrguadministraatorilt."
+
+msgid "Network name"
+msgstr "Võrgu nimi"
 
 msgid "Authentication"
 msgstr "Autentimine"
+
+msgid "Identity"
+msgstr "Identiteet"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonüümne identiteet (valikuline)"
+
+msgid "Server domain"
+msgstr "Serveri domeen"
+
+msgid "CA certificate"
+msgstr "CA-sertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Kliendi sertifikaat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kliendi võti (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Võtme parool (valikuline)"
 
 msgid "Save enterprise profile"
 msgstr "Salvesta ettevõtte profiil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pärast salvestamist skannige ja ühenduge ühenduste nimekirja kaudu. ConnMan "
 "haldab ühendust; iwd loeb kaitstud profiili."
+
+msgid "Resume setup with the original user name"
+msgstr "Jätka seadistamist algse kasutajanimega"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Valige kasutajanimi, mida pole veel kasutusel"
+
+#~ msgid "Refresh"
+#~ msgstr "Värskenda"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Kirjuta siin, et testida klaviatuuri"
+
+#~ msgid "Power Off"
+#~ msgstr "Lülita välja"

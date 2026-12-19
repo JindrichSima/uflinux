@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Anzisha upya"
+
+msgid "Shut down"
+msgstr "Zima"
+
 msgid "Installer request too large"
 msgstr "Ombi la usakinishaji ni kubwa mno"
 
@@ -285,20 +291,14 @@ msgstr "Tafsiri inapatikana"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Hamisha · Enter Chagua · Esc Futa"
 
-msgid "Type here to test your keyboard"
-msgstr "Andika hapa ili kujaribu kibodi yako"
+msgid "Keyboard layout unavailable"
+msgstr "Mpangilio wa kibodi hauapatikani"
 
 msgid "Sign in with your new account to continue."
 msgstr "Ingia kwa akaunti yako mpya ili kuendelea."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Usanidi"
-
-msgid "Power"
-msgstr "Nguvu"
-
-msgid "Restart"
-msgstr "Anzisha upya"
 
 msgid "Choose your language to get started."
 msgstr "Chagua lugha yako ili kuanza."
@@ -327,14 +327,8 @@ msgstr "Umeandaliwa kabisa"
 msgid "Your UFlinux desktop is ready."
 msgstr "Meza yako ya kazi UFlinux iko tayari."
 
-msgid "Connected"
-msgstr "Imeunganishwa"
-
-msgid "Disconnected"
-msgstr "Imetenganishwa"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Nguvu"
 
 msgid "Regional preview"
 msgstr "Onyesho la awali la kikanda"
@@ -363,29 +357,17 @@ msgstr "Tafuta kwa jina au msimbo"
 msgid "Clear search"
 msgstr "Futa utafutaji"
 
-msgid "Keyboard layout unavailable"
-msgstr "Mpangilio wa kibodi hauapatikani"
-
 msgid "Partially translated · English fallback"
 msgstr "Imetafsiriwa kwa sehemu · Kiingereza cha dharura"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux kitatumia Kiingereza pale tafsiri hazipatikani"
 
-msgid "Resume setup with the original user name"
-msgstr "Endelea na usanidi kwa jina la mtumiaji la awali"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Chagua jina la mtumiaji ambalo halijatumika bado"
-
-msgid "Power Off"
-msgstr "Zima"
-
-msgid "Shut down"
-msgstr "Zima"
-
 msgid "Connections"
 msgstr "Miunganisho"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -396,8 +378,8 @@ msgstr "Mtandao umezimwa"
 msgid "No network adapters found"
 msgstr "Hakuna adapta za mtandao zilizopatikana"
 
-msgid "Refresh"
-msgstr "Sasisha"
+msgid "Scan"
+msgstr "Piga picha"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Tumia swichi ya vifaa ili kuwezesha Wi-Fi."
@@ -416,9 +398,6 @@ msgstr "Enterprise Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Mitandao inayopatikana"
-
-msgid "Scan"
-msgstr "Piga picha"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan huweka mipangilio ya miunganisho ya waya kiotomatiki."
@@ -441,20 +420,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Miunganisho ya VPN"
 
+msgid "Connected"
+msgstr "Imeunganishwa"
+
 msgid "Connecting…"
 msgstr "Inaunganisha…"
 
 msgid "Connection failed"
 msgstr "Muunganisho umeshindwa"
 
+msgid "Disconnected"
+msgstr "Imetenganishwa"
+
 msgid "Remove"
 msgstr "Ondoa"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} itaondolewa kwenye orodha. Faili uliloloingiza linabakipo, kwa "
+"hivyo unaweza kuliongeza tena."
+
+msgid "Remove this VPN connection?"
+msgstr "Uondoe muunganisho huu wa VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Usanidi hauna thamani ya [Interface]"
 
 msgid "Open"
 msgstr "Fungua"
 
 msgid "Import WireGuard configuration"
 msgstr "Unganishe usanidi wa WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Haiwezi kusoma usanidi"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Usanidi lazima uwe maandishi ya UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Faili ya usanidi ni kubwa mno"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; ilitarajiwa usanidi wa mteja wa WireGuard wenye [Interface] na "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Thibitisha miunganisho ya VPN"
@@ -464,6 +480,36 @@ msgid ""
 msgstr ""
 "Angalia tunnel kabla ya kuhifadhi. ConnMan huhifadhi hiyo na kuunganisha kwa "
 "ombi."
+
+msgid "Name"
+msgstr "Jina"
+
+msgid "Endpoint host"
+msgstr "Mwenyeji wa endpoint"
+
+msgid "Private key"
+msgstr "Funguo ya faragha"
+
+msgid "Server public key"
+msgstr "Funguo ya umma ya seva"
+
+msgid "Tunnel address"
+msgstr "Anwani ya taneli"
+
+msgid "Allowed IPs"
+msgstr "IP zilizoruhusiwa"
+
+msgid "Preshared key (optional)"
+msgstr "Funguo iliyoshirikiwa awali (si lazima)"
+
+msgid "Local port (optional)"
+msgstr "Lango la eneo (si lazima)"
+
+msgid "Endpoint port (optional)"
+msgstr "Lango la ncha (si lazima)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekunde za kuweka hai (si lazima)"
 
 msgid "Save VPN connection"
 msgstr "Hifadhi miunganisho ya VPN"
@@ -483,6 +529,12 @@ msgstr "Hakuna mitandao Wi-Fi iliyopatikana"
 msgid "No wired connections"
 msgstr "Hakuna miunganisho ya waya"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Mitandao {count} zaidi haijaorodheshwa"
+msgstr[1] "Mitandao {count} zaidi haijaorodheshwa"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi uthibitishaji"
 
@@ -496,11 +548,30 @@ msgstr "Neno la siri"
 msgid "Join hidden Wi-Fi"
 msgstr "Jiunge na uliofichwa Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Jina la mtandao (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Acha nenosiri tupu kwa mtandao wazi. Jina sahihi la mtandao linahitajika."
+
+msgid "Connection"
+msgstr "Muunganiko"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 ya sasa: {v4}\n"
+"IPv6 ya sasa: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Haipatikani"
 
 msgid "Connect automatically"
 msgstr "Unganisha kiotomatiki"
@@ -511,8 +582,33 @@ msgstr "Anwani, DNS na proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Anwani ya IPv4"
+
+msgid "Netmask"
+msgstr "Barakuu ya mtandao"
+
+msgid "IPv4 gateway"
+msgstr "Lango la IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Anwani ya IPv6"
+
+msgid "Prefix length"
+msgstr "Urefu wa kiambishi"
+
+msgid "IPv6 gateway"
+msgstr "Lango la IPv6"
+
+msgid "DNS servers"
+msgstr "Seva za DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Vikoa vya utafutaji"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -524,6 +620,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Mwakilishi"
 
+msgid "PAC URL"
+msgstr "URL ya PAC"
+
+msgid "Proxy servers"
+msgstr "Seva za proksi"
+
+msgid "Proxy exceptions"
+msgstr "Nyumbuzi za proksi"
+
 msgid "Apply connection settings"
 msgstr "Tekeleza mipangilio ya muunganisho"
 
@@ -532,6 +637,38 @@ msgstr "Njia za ziada…"
 
 msgid "Forget this connection"
 msgstr "Sahau muunganisho huu"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} itasahauwa, pamoja na nenosiri lililohifadhiwa kwa ajili yake. "
+"Utalazimika kuliiweka upya ili kuunganisha tena."
+
+msgid "Automatic (DHCP)"
+msgstr "Kiotomatiki (DHCP)"
+
+msgid "Manual"
+msgstr "Ya mikono"
+
+msgid "Disabled"
+msgstr "Imezimwa"
+
+msgid "Automatic"
+msgstr "Kiotomatiki"
+
+msgid "Automatic (PAC)"
+msgstr "Kiotomatiki (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / cheti"
 
 msgid "Additional routes"
 msgstr "Njia za ziada"
@@ -543,11 +680,35 @@ msgstr ""
 "Njia huhifadhiwa kwa muunganisho huu na hurudishwa unapounganisha. Ni njia "
 "zilizoundwa na UFlinux Mipangilio pekee zinazoondolewa."
 
+msgid "Reading the routes on this connection…"
+msgstr "Inasoma njia za muunganisho huu…"
+
 msgid "Add route"
 msgstr "Ongeza njia"
 
 msgid "Save additional routes"
 msgstr "Hifadhi njia za ziada"
+
+msgid "Every route needs a destination address."
+msgstr "Kila njia inahitaji anwani ya marudio."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Kipimo cha njia ni namba kamili, kama vile 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Njia zilizohifadhiwa tayari kwa muunganisho huu hazikusomika."
+
+msgid "Read the saved routes again"
+msgstr "Soma njia zilizohifadhiwa tena"
+
+msgid "Destination (CIDR)"
+msgstr "Lengo (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Lango (si lazimi)"
+
+msgid "Metric"
+msgstr "Kipimo"
 
 msgid "Remove route"
 msgstr "Ondoa njia"
@@ -573,6 +734,9 @@ msgstr "Chagua faili…"
 msgid "Import certificate or private key"
 msgstr "Unganisha cheti au funguo ya faragha"
 
+msgid "Cannot read certificate"
+msgstr "Cheti hakisomeki"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi ya Biashara"
 
@@ -580,18 +744,57 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"Uthibitishaji wa seva unahitajika. Pata cheti cha CA na domain ya seva kutoka"
-" kwa meneja wako wa mtandao."
+"Uthibitishaji wa seva unahitajika. Pata cheti cha CA na domain ya seva "
+"kutoka kwa meneja wako wa mtandao."
+
+msgid "Network name"
+msgstr "Jina la mtandao"
 
 msgid "Authentication"
 msgstr "Uthibitishaji"
+
+msgid "Identity"
+msgstr "Utambulisho"
+
+msgid "Anonymous identity (optional)"
+msgstr "Utambulisho usiojulikana (si lazimi)"
+
+msgid "Server domain"
+msgstr "Kikoa cha seva"
+
+msgid "CA certificate"
+msgstr "Cheti cha CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Cheti cha mteja (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Funguo ya mteja (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Nenosiri ya ufunguo (si lazimi)"
 
 msgid "Save enterprise profile"
 msgstr "Hifadhi wasifu wa enterprise"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Baada ya kuhifadhi, skana na uunganishe kwa kutumia orodha ya miunganisho. "
 "ConnMan itasimamia muunganisho; iwd inasoma wasifu uliohifadhiwa."
+
+msgid "Resume setup with the original user name"
+msgstr "Endelea na usanidi kwa jina la mtumiaji la awali"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Chagua jina la mtumiaji ambalo halijatumika bado"
+
+#~ msgid "Refresh"
+#~ msgstr "Sasisha"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Andika hapa ili kujaribu kibodi yako"
+
+#~ msgid "Power Off"
+#~ msgstr "Zima"

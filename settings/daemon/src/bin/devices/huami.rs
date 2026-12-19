@@ -41,7 +41,7 @@ fn encrypt(key: &[u8; 16], block: &[u8; 16]) -> Result<[u8; 16]> {
     let ok = unsafe {
         let ctx = EVP_CIPHER_CTX_new();
         if ctx.is_null() {
-            return Err("Cipher allocation failed".into());
+            return Err(crate::mark("Cipher allocation failed").into());
         }
         let ok = EVP_EncryptInit_ex(
             ctx,
@@ -55,13 +55,13 @@ fn encrypt(key: &[u8; 16], block: &[u8; 16]) -> Result<[u8; 16]> {
         ok
     };
     if !ok || size != 16 {
-        return Err("Cipher error".into());
+        return Err(crate::mark("Cipher error").into());
     }
     Ok(out[..16].try_into()?)
 }
 fn parse(s: &str) -> Result<[u8; 16]> {
     if s.len() != 32 || !s.bytes().all(|b| b.is_ascii_hexdigit()) {
-        return Err("Expected a 16-byte watch key".into());
+        return Err(crate::mark("Expected a 16-byte watch key").into());
     }
     let mut bytes = [0; 16];
     for (i, b) in bytes.iter_mut().enumerate() {
@@ -90,7 +90,7 @@ fn authenticate(g: &Gatt, r: &Request) -> Result<()> {
     let key = if r.value.is_empty() {
         let reply = keyring("lookup", r).output()?;
         if !reply.status.success() {
-            return Err("No saved watch key".into());
+            return Err(crate::mark("No saved watch key").into());
         }
         parse(std::str::from_utf8(&reply.stdout)?.trim())?
     } else {
@@ -99,7 +99,7 @@ fn authenticate(g: &Gatt, r: &Request) -> Result<()> {
     let path = &g
         .chars
         .get(AUTH)
-        .ok_or("Missing authentication endpoint")?
+        .ok_or(crate::mark("Missing authentication endpoint"))?
         .0;
     let (sender, receiver) = async_channel::bounded(4);
     let _sub = g.bus.subscribe_to_signal(
@@ -143,13 +143,13 @@ fn authenticate(g: &Gatt, r: &Request) -> Result<()> {
     g.write(AUTH, &query)?;
     let challenge = wait()?;
     if !matches!(challenge.as_slice(), [16, 2 | 0x82, 1, ..]) || challenge.len() != 19 {
-        return Err("Invalid watch challenge".into());
+        return Err(crate::mark("Invalid watch challenge").into());
     }
     let mut response = vec![if modern { 0x83 } else { 3 }, flag];
     response.extend(encrypt(&key, challenge[3..].try_into()?)?);
     g.write(AUTH, &response)?;
     if !matches!(wait()?.as_slice(), [16, 3 | 0x83, 1, ..]) {
-        return Err("Watch rejected key".into());
+        return Err(crate::mark("Watch rejected key").into());
     }
     Ok(())
 }
@@ -165,7 +165,7 @@ pub(super) fn controls(g: &Gatt, r: &Request, out: &mut Vec<Control>) -> Result<
                 child
                     .stdin
                     .take()
-                    .ok_or("No input pipe")?
+                    .ok_or(crate::mark("No input pipe"))?
                     .write_all(r.value.as_bytes())?;
                 Ok(child.wait()?.success())
             })()
@@ -174,7 +174,7 @@ pub(super) fn controls(g: &Gatt, r: &Request, out: &mut Vec<Control>) -> Result<
                 out.push(info(
                     "storage",
                     "Watch key",
-                    "Keyring unavailable · connected session only",
+                    crate::mark("Keyring unavailable · connected session only"),
                 ))
             }
         }

@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
 "1 : 2);\n"
 
+msgid "Restart"
+msgstr "Reinicia"
+
+msgid "Shut down"
+msgstr "Apaga"
+
 msgid "Installer request too large"
 msgstr "La sol·licitud de l'instal·lador és massa gran"
 
@@ -286,20 +292,14 @@ msgstr "Traducció disponible"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "Mou amb ↑↓ · Selecciona amb Enter · Cancel·la amb Esc"
 
-msgid "Type here to test your keyboard"
-msgstr "Escriu aquí per provar el teclat"
+msgid "Keyboard layout unavailable"
+msgstr "Disposició del teclat no disponible"
 
 msgid "Sign in with your new account to continue."
 msgstr "Inicia la sessió amb el compte nou per continuar."
 
 msgid "UFlinux Setup"
 msgstr "Configuració d’UFlinux"
-
-msgid "Power"
-msgstr "Energia"
-
-msgid "Restart"
-msgstr "Reinicia"
 
 msgid "Choose your language to get started."
 msgstr "Tria la teva llengua per començar."
@@ -329,14 +329,8 @@ msgstr "Tot a punt"
 msgid "Your UFlinux desktop is ready."
 msgstr "L’escriptori d’UFlinux ja està a punt."
 
-msgid "Connected"
-msgstr "Connectat"
-
-msgid "Disconnected"
-msgstr "Desconnectat"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Energia"
 
 msgid "Regional preview"
 msgstr "Vista prèvia regional"
@@ -367,29 +361,17 @@ msgstr "Cerca per nom o codi"
 msgid "Clear search"
 msgstr "Neteja la cerca"
 
-msgid "Keyboard layout unavailable"
-msgstr "Disposició del teclat no disponible"
-
 msgid "Partially translated · English fallback"
 msgstr "Traducció parcial · Recurs a l'anglès"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux utilitzarà l'anglès quan no hi hagi traduccions disponibles"
 
-msgid "Resume setup with the original user name"
-msgstr "Reprèn la configuració amb el nom d’usuari original"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Tria un nom d’usuari que encara no es faci servir"
-
-msgid "Power Off"
-msgstr "Atura l’ordinador"
-
-msgid "Shut down"
-msgstr "Apaga"
-
 msgid "Connections"
 msgstr "Connexions"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -400,8 +382,8 @@ msgstr "Xarxa desactivada"
 msgid "No network adapters found"
 msgstr "No s'han trobat adaptadors de xarxa"
 
-msgid "Refresh"
-msgstr "Actualitza"
+msgid "Scan"
+msgstr "Escaneja"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Utilitzeu l'interruptor de maquinari per activar Wi-Fi."
@@ -420,9 +402,6 @@ msgstr "Empresarial Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Xarxes disponibles"
-
-msgid "Scan"
-msgstr "Escaneja"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan configura les connexions cablejades automàticament."
@@ -445,20 +424,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Connexió VPN"
 
+msgid "Connected"
+msgstr "Connectat"
+
 msgid "Connecting…"
 msgstr "Connectant…"
 
 msgid "Connection failed"
 msgstr "Ha fallat la connexió"
 
+msgid "Disconnected"
+msgstr "Desconnectat"
+
 msgid "Remove"
 msgstr "Suprimeix"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} se suprimirà de la llista. El fitxer que heu importat es queda on "
+"és, així que el podeu tornar a afegir."
+
+msgid "Remove this VPN connection?"
+msgstr "Suprimeix aquesta connexió VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "A la configuració li falta un valor [Interface]"
 
 msgid "Open"
 msgstr "Obre"
 
 msgid "Import WireGuard configuration"
 msgstr "Importa la configuració de WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "No es pot llegir la configuració"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "La configuració ha de ser text UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "El fitxer de configuració és massa gran"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; s'esperava una configuració de client WireGuard amb [Interface] i "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Confirma la connexió VPN"
@@ -468,6 +484,36 @@ msgid ""
 msgstr ""
 "Revisa el túnel abans de desar-lo. ConnMan l'emmagatzema i es connecta sota "
 "demanda."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Endpoint host"
+msgstr "Servidor del punt final"
+
+msgid "Private key"
+msgstr "Clau privada"
+
+msgid "Server public key"
+msgstr "Clau pública del servidor"
+
+msgid "Tunnel address"
+msgstr "Adreça del túnel"
+
+msgid "Allowed IPs"
+msgstr "IP permeses"
+
+msgid "Preshared key (optional)"
+msgstr "Clau precompartida (opcional)"
+
+msgid "Local port (optional)"
+msgstr "Port local (opcional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port del punt final (opcional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Segons de keepalive (opcional)"
 
 msgid "Save VPN connection"
 msgstr "Desa la connexió VPN"
@@ -487,6 +533,13 @@ msgstr "No s'han trobat xarxes Wi-Fi"
 msgid "No wired connections"
 msgstr "No hi ha connexions cablejades"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} xarxa més no es llista"
+msgstr[1] "{count} xarxes més no es listen"
+msgstr[2] "{count} xarxes més no es listen"
+
 msgid "Wi-Fi authentication"
 msgstr "Autenticació Wi-Fi"
 
@@ -500,12 +553,31 @@ msgstr "Parafrase"
 msgid "Join hidden Wi-Fi"
 msgstr "Uneix-te a la xarxa oculta Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Nom de la xarxa (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
-"Deixa la contrasenya buida per a una xarxa oberta. Es requereix el nom exacte"
-" de la xarxa."
+"Deixa la contrasenya buida per a una xarxa oberta. Es requereix el nom "
+"exacte de la xarxa."
+
+msgid "Connection"
+msgstr "Connexió"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 actual: {v4}\n"
+"IPv6 actual: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "No disponible"
 
 msgid "Connect automatically"
 msgstr "Connecta automàticament"
@@ -516,8 +588,33 @@ msgstr "Adreces, DNS i proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adreça IPv4"
+
+msgid "Netmask"
+msgstr "Màscara de xarxa"
+
+msgid "IPv4 gateway"
+msgstr "Porta d'enllaç IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adreça IPv6"
+
+msgid "Prefix length"
+msgstr "Longitud del prefix"
+
+msgid "IPv6 gateway"
+msgstr "Porta d'enllaç IPv6"
+
+msgid "DNS servers"
+msgstr "Servidors DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Dominis de cerca"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -529,6 +626,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Servidor intermediari"
 
+msgid "PAC URL"
+msgstr "URL del PAC"
+
+msgid "Proxy servers"
+msgstr "Servidors proxy"
+
+msgid "Proxy exceptions"
+msgstr "Excepcions del proxy"
+
 msgid "Apply connection settings"
 msgstr "Aplica la configuració de la connexió"
 
@@ -538,6 +644,38 @@ msgstr "Rutes addicionals…"
 msgid "Forget this connection"
 msgstr "Obvia aquesta connexió"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} s'oblidarà, juntament amb la contrasenya desada. Hauràs "
+"d'introduir-la de nou per tornar a connectar-te."
+
+msgid "Automatic (DHCP)"
+msgstr "Automàtic (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Inhabilitat"
+
+msgid "Automatic"
+msgstr "Automàtic"
+
+msgid "Automatic (PAC)"
+msgstr "Automàtic (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certificat"
+
 msgid "Additional routes"
 msgstr "Rutes addicionals"
 
@@ -545,14 +683,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Les rutes es desen per a aquesta connexió i es restableixen quan es connecta."
-" Només s'eliminen les rutes creades per la Configuració de UFlinux."
+"Les rutes es desen per a aquesta connexió i es restableixen quan es "
+"connecta. Només s'eliminen les rutes creades per la Configuració de UFlinux."
+
+msgid "Reading the routes on this connection…"
+msgstr "Legint les rutes d'aquesta connexió…"
 
 msgid "Add route"
 msgstr "Afegeix ruta"
 
 msgid "Save additional routes"
 msgstr "Desa les rutes addicionals"
+
+msgid "Every route needs a destination address."
+msgstr "Cal una adreça de destinació per a cada ruta."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "La mètrica d'una ruta és un nombre enter, com ara 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "No s'han pogut llegir les rutes ja desades per a aquesta connexió."
+
+msgid "Read the saved routes again"
+msgstr "Llegeix de nou les rutes desades"
+
+msgid "Destination (CIDR)"
+msgstr "Destinació (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Porta d'enllaç (opcional)"
+
+msgid "Metric"
+msgstr "Mètrica"
 
 msgid "Remove route"
 msgstr "Suprimeix la ruta"
@@ -578,6 +740,9 @@ msgstr "Tria el fitxer…"
 msgid "Import certificate or private key"
 msgstr "Importa el certificat o la clau privada"
 
+msgid "Cannot read certificate"
+msgstr "No es pot llegir el certificat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Empresarial Wi-Fi"
 
@@ -588,15 +753,54 @@ msgstr ""
 "Es requereix la verificació del servidor. Obtén el certificat CA i el domini "
 "del servidor del teu administrador de xarxa."
 
+msgid "Network name"
+msgstr "Nom de la xarxa"
+
 msgid "Authentication"
 msgstr "Autenticació"
+
+msgid "Identity"
+msgstr "Identitat"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identitat anònima (opcional)"
+
+msgid "Server domain"
+msgstr "Domini del servidor"
+
+msgid "CA certificate"
+msgstr "Certificat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificat del client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Clau del client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Contrasenya de la clau (opcional)"
 
 msgid "Save enterprise profile"
 msgstr "Desa el perfil empresarial"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"Un cop desat, escaneja i connecta mitjançant la llista de connexions. ConnMan"
-" gestionarà la connexió; iwd llegeix el perfil protegit."
+"Un cop desat, escaneja i connecta mitjançant la llista de connexions. "
+"ConnMan gestionarà la connexió; iwd llegeix el perfil protegit."
+
+msgid "Resume setup with the original user name"
+msgstr "Reprèn la configuració amb el nom d’usuari original"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Tria un nom d’usuari que encara no es faci servir"
+
+#~ msgid "Refresh"
+#~ msgstr "Actualitza"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Escriu aquí per provar el teclat"
+
+#~ msgid "Power Off"
+#~ msgstr "Atura l’ordinador"

@@ -3,11 +3,11 @@
 use super::*;
 use std::os::fd::AsRawFd;
 const SWITCHES: [(u8, &str, &str); 5] = [
-    (10, "wear", "Automatic ear detection"),
-    (27, "one_bud", "Noise control with one AirPod"),
-    (37, "swipe", "Swipe to change volume"),
-    (38, "personal_volume", "Personalized volume"),
-    (40, "conversation", "Conversation awareness"),
+    (10, "wear", crate::mark("Automatic ear detection")),
+    (27, "one_bud", crate::mark("Noise control with one AirPod")),
+    (37, "swipe", crate::mark("Swipe to change volume")),
+    (38, "personal_volume", crate::mark("Personalized volume")),
+    (40, "conversation", crate::mark("Conversation awareness")),
 ];
 fn batteries(packet: &[u8]) -> Option<Vec<Control>> {
     let [4, 0, 4, 0, 4, 0, count, records @ ..] = packet else {
@@ -23,9 +23,9 @@ fn batteries(packet: &[u8]) -> Option<Vec<Control>> {
         };
         let (id, label) = match kind {
             1 => ("earbud", "Battery"),
-            2 => ("right", "Right"),
-            4 => ("left", "Left"),
-            8 => ("case", "Case"),
+            2 => ("right", crate::mark("Right")),
+            4 => ("left", crate::mark("Left")),
+            8 => ("case", crate::mark("Case")),
             _ => return None,
         };
         if percent > 100 || !matches!(status, 1 | 2) {
@@ -100,14 +100,16 @@ pub(super) fn controls(mut file: File, r: &Request) -> Result<Vec<Control>> {
         || modes.get(&26).is_some_and(|mask| mask & 8 != 0)
         || modes.get(&46).is_some_and(|v| *v <= 100);
     let modes_list: &[&str] = if adaptive {
-        &["Off", "ANC", "Ambient", "Adaptive"]
+        &["Off", "ANC", "Ambient", crate::mark("Adaptive")]
     } else {
         &ANC
     };
     let mut controls = vec![control(
         "noise",
         "Noise control",
-        ANC.get(mode as usize - 1).copied().unwrap_or("Adaptive"),
+        ANC.get(mode as usize - 1)
+            .copied()
+            .unwrap_or(crate::mark("Adaptive")),
         modes_list,
     )];
     controls.extend(parts);
@@ -127,26 +129,38 @@ pub(super) fn controls(mut file: File, r: &Request) -> Result<Vec<Control>> {
         (
             23,
             "press",
-            "Press speed",
-            &["Default", "Slower", "Slowest"],
+            crate::mark("Press speed"),
+            &[
+                crate::mark("Default"),
+                crate::mark("Slower"),
+                crate::mark("Slowest"),
+            ],
         ),
         (
             24,
             "hold",
-            "Hold duration",
-            &["Default", "Shorter", "Shortest"],
+            crate::mark("Hold duration"),
+            &[
+                crate::mark("Default"),
+                crate::mark("Shorter"),
+                crate::mark("Shortest"),
+            ],
         ),
         (
             35,
             "swipe_length",
-            "Swipe length",
-            &["Default", "Longer", "Longest"],
+            crate::mark("Swipe length"),
+            &[
+                crate::mark("Default"),
+                crate::mark("Longer"),
+                crate::mark("Longest"),
+            ],
         ),
         (
             1,
             "microphone",
             "Microphone",
-            &["Automatic", "Right", "Left"],
+            &["Automatic", crate::mark("Right"), crate::mark("Left")],
         ),
     ];
     for (key, id, label, options) in gestures {
@@ -176,7 +190,7 @@ pub(super) fn controls(mut file: File, r: &Request) -> Result<Vec<Control>> {
         let c = controls
             .iter_mut()
             .find(|c| c.id == r.id && c.choices.contains(&r.value))
-            .ok_or("Unsupported setting")?;
+            .ok_or(crate::mark("Unsupported setting"))?;
         let (key, value) = if r.id == "noise" {
             (13, idx(modes_list, &r.value)? + 1)
         } else if r.id == "adaptive" {
@@ -188,7 +202,7 @@ pub(super) fn controls(mut file: File, r: &Request) -> Result<Vec<Control>> {
             let key = SWITCHES
                 .iter()
                 .find(|(_, id, _)| *id == r.id)
-                .ok_or("Unknown control")?
+                .ok_or(crate::mark("Unknown control"))?
                 .0;
             (key, if r.value == "On" { 1 } else { 2 })
         };

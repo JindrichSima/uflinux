@@ -9,6 +9,8 @@
     color: var(--accent-color);
     background: color-mix(in srgb, var(--accent-bg-color) 12%, transparent);
 }
+/* The window's own battery tints and device-list card: shared/style.css keeps
+   its copies inside `.quick`, so exactly one of the two reaches any widget. */
 #settings-window .bt-critical label.numeric { color: var(--error-color); }
 #settings-window .bt-critical progress { background-color: var(--error-bg-color); }
 #settings-window .bt-low label.numeric { color: var(--warning-color); }

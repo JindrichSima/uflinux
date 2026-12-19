@@ -137,12 +137,14 @@ pub fn run(
         if interactive
             && let Some(data) = line.strip_prefix(b"UFLINUX-EVENT ")
             && let Ok(mut item) = serde_json::from_slice::<Event>(data)
-            && (matches!(item.event.as_str(), "retry" | "skipped" | "network-transfer-failed")
-                || (item.event == "progress"
-                    && item
-                        .progress
-                        .as_ref()
-                        .is_some_and(|p| p.percent < 100 && p.stage < STAGES.len())))
+            && (matches!(
+                item.event.as_str(),
+                "retry" | "skipped" | "network-transfer-failed"
+            ) || (item.event == "progress"
+                && item
+                    .progress
+                    .as_ref()
+                    .is_some_and(|p| p.percent < 100 && p.stage < STAGES.len())))
         {
             item.version = VERSION;
             let _ = writeln!(io::stdout().lock(), "{}", serde_json::to_string(&item)?);

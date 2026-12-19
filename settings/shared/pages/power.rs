@@ -1,8 +1,8 @@
 use super::*;
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 #[cfg(uflinux_adwaita)]
 fn overview(app: &Rc<App>, parent: &gtk::Box) {
-    let source = group(parent, "");
+    let source = group(parent, NO_TEXT);
     source.set_widget_name("Battery");
     let last = std::cell::RefCell::new(None);
     let target = source.downgrade();
@@ -101,17 +101,17 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
     for (profile, subtitle, symbol) in [
         (
             PowerProfile::PowerSaver,
-            "Reduce energy use and extend battery life.",
+            flyout::mark("Reduce energy use and extend battery life."),
             "power-profile-power-saver-symbolic",
         ),
         (
             PowerProfile::Balanced,
-            "Balance energy use and responsiveness.",
+            flyout::mark("Balance energy use and responsiveness."),
             "power-profile-balanced-symbolic",
         ),
         (
             PowerProfile::Performance,
-            "Favor speed at the cost of higher power use.",
+            flyout::mark("Favor speed at the cost of higher power use."),
             "power-profile-performance-symbolic",
         ),
     ] {
@@ -166,53 +166,98 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     profile(app, parent, Surface::Full);
     let controls = group_box("Power button");
     parent.append(&controls);
-    let can_suspend = app.state.borrow().power.can_suspend;
-    let choices: &[(&str, &str)] = if can_suspend {
-        &[
-            ("poweroff", "Shut down"),
-            ("suspend", "Suspend"),
-            ("nothing", "Do nothing"),
-        ]
-    } else {
-        &[("poweroff", "Shut down"), ("nothing", "Do nothing")]
-    };
+    // Marked, not translated here: both backends translate an option's label when
+    // they build the list. A `const` array is how this page can name the strings
+    // for the catalogue, since they are never an argument of a keyword.
+    const SUSPEND_CHOICES: [(&str, &str); 3] = [
+        ("poweroff", super::flyout::mark("Shut down")),
+        ("suspend", super::flyout::mark("Suspend")),
+        ("nothing", super::flyout::mark("Do nothing")),
+    ];
+    const NO_SUSPEND_CHOICES: [(&str, &str); 2] = [
+        ("poweroff", super::flyout::mark("Shut down")),
+        ("nothing", super::flyout::mark("Do nothing")),
+    ];
     let key = |action| match action {
         PowerButtonAction::Poweroff => "poweroff",
         PowerButtonAction::Suspend => "suspend",
         PowerButtonAction::Nothing => "nothing",
     };
-    let ac = choose(
-        &controls,
-        "When plugged in",
-        choices,
-        key(app.state.borrow().power.policy.on_ac),
-    );
+    let policy = app.state.borrow().power.policy.clone();
+    // Both lists are built now and the binding below hands the rows whichever one
+    // the hardware can honour. Whether a machine can suspend is something the
+    // service can still be learning when the page opens, and a list chosen once
+    // here would keep a machine that gains suspend from offering it until the page
+    // was reopened. `current` is the list the rows show, so the button reads the
+    // answer back against the list the user was actually offered.
+    let lists = [
+        (choice_model(&SUSPEND_CHOICES), SUSPEND_CHOICES.as_slice()),
+        (
+            choice_model(&NO_SUSPEND_CHOICES),
+            NO_SUSPEND_CHOICES.as_slice(),
+        ),
+    ];
+    let choices: &'static [(&'static str, &'static str)] = if app.state.borrow().power.can_suspend {
+        lists[0].1
+    } else {
+        lists[1].1
+    };
+    let current: Rc<RefCell<&'static [(&'static str, &'static str)]>> =
+        Rc::new(RefCell::new(choices));
+    let ac = choose(&controls, "When plugged in", choices, key(policy.on_ac));
     let battery = choose(
         &controls,
         "When on battery",
         choices,
-        key(app.state.borrow().power.policy.on_battery),
+        key(policy.on_battery),
     );
-    if !can_suspend {
-        let state = app.state.borrow();
-        for (row, value) in [
-            (&ac, state.power.policy.on_ac),
-            (&battery, state.power.policy.on_battery),
-        ] {
-            if value == PowerButtonAction::Suspend {
-                row.set_selected(gtk::INVALID_LIST_POSITION);
+    {
+        let ac = ac.downgrade();
+        let battery = battery.downgrade();
+        let current = current.clone();
+        app.bind_for(Surface::Full, &controls, move |s| {
+            let (Some(ac), Some(battery)) = (ac.upgrade(), battery.upgrade()) else {
+                return;
+            };
+            let (model, offered) = if s.power.can_suspend {
+                (&lists[0].0, lists[0].1)
+            } else {
+                (&lists[1].0, lists[1].1)
+            };
+            if std::ptr::eq(*current.borrow(), offered) {
+                return;
             }
-        }
+            *current.borrow_mut() = offered;
+            for (row, saved) in [
+                (&ac, s.power.policy.on_ac),
+                (&battery, s.power.policy.on_battery),
+            ] {
+                row.set_model(Some(model));
+                // The saved answer is kept when the shorter list still offers it.
+                // When it does not, the row is left with no answer at all rather
+                // than the row that happens to be first: writing a choice the user
+                // never made would be a change behind their back.
+                row.set_selected(
+                    offered
+                        .iter()
+                        .position(|(id, _)| *id == key(saved))
+                        .map_or(gtk::INVALID_LIST_POSITION, |row| row as u32),
+                );
+            }
+        });
     }
     let target = ac.downgrade();
     let second = battery.downgrade();
+    // The same list, for the button's own check of whether the form has changed.
+    #[cfg(uflinux_adwaita)]
+    let offered = current.clone();
     let button = gtk::Button::with_label(&crate::widgets::tr("Apply power button settings"));
     let weak = Rc::downgrade(app);
     button.connect_clicked(move |button| {
         if let (Some(app), Some(ac), Some(battery)) =
             (weak.upgrade(), target.upgrade(), second.upgrade())
         {
-            let action = |n: u32| match choices.get(n as usize)?.0 {
+            let action = |n: u32| match current.borrow().get(n as usize)?.0 {
                 "poweroff" => Some(PowerButtonAction::Poweroff),
                 "suspend" => Some(PowerButtonAction::Suspend),
                 _ => Some(PowerButtonAction::Nothing),
@@ -220,6 +265,12 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             let (Some(on_ac), Some(on_battery)) =
                 (action(ac.selected()), action(battery.selected()))
             else {
+                // One of the two rows has no answer because the action saved for it
+                // is one this machine cannot do. Saying so is the whole point: a
+                // click that does nothing reads as a control that has stopped.
+                app.error(mark(
+                    "Choose what the power button does for each power source.",
+                ));
                 return;
             };
             app.execute(
@@ -232,7 +283,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     });
     #[cfg(not(uflinux_adwaita))]
     parent.append(&button);
-    let note = description("");
+    let note = description(NO_TEXT);
     parent.append(&note);
     let target = note.downgrade();
     app.bind_for(Surface::Full, &note, move |s| {
@@ -250,9 +301,9 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     #[cfg(uflinux_adwaita)]
     {
         button.set_label(&tr("Apply"));
-        button.update_property(&[gtk::accessible::Property::Label(
-            &crate::widgets::tr("Apply power button settings"),
-        )]);
+        button.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+            "Apply power button settings",
+        ))]);
         controls.set_header_suffix(Some(&button));
         let target = button.downgrade();
         let state = Rc::downgrade(app);
@@ -263,9 +314,12 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 (state.upgrade(), a.upgrade(), b.upgrade(), target.upgrade())
             {
                 let policy = app.state.borrow().power.policy.clone();
-                let selected = choices
+                // Read against the list the rows are showing now, which is not
+                // necessarily the one they were built with.
+                let list = *offered.borrow();
+                let selected = list
                     .get(ac.selected() as usize)
-                    .zip(choices.get(battery.selected() as usize));
+                    .zip(list.get(battery.selected() as usize));
                 button.set_sensitive(selected.is_some_and(|(a, b)| {
                     a.0 != key(policy.on_ac) || b.0 != key(policy.on_battery)
                 }));
@@ -276,12 +330,12 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         ac.connect_selected_notify(move |_| update_ac());
         battery.connect_selected_notify(move |_| update_battery());
         app.bind_for(Surface::Full, &button, move |_| update());
-        let more = group(parent, "");
+        let more = group(parent, NO_TEXT);
         subpage(
             app,
             &more,
             "Inactivity",
-            "Dim, turn off displays or suspend",
+            flyout::mark("Dim, turn off displays or suspend"),
             "preferences-system-time-symbolic",
             inactivity,
         );
@@ -291,15 +345,21 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 }
 
 fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
-    parent.append(&description("Minutes until each action. Set zero to disable. The live session skips automatic suspend."));
+    parent.append(&description(
+        "Minutes until each action. Set zero to disable. The live session skips automatic suspend.",
+    ));
     let policy = app.state.borrow().idle.clone();
     let mut fields = Vec::new();
     for (name, battery) in [("Plugged in", false), ("Battery", true)] {
         let controls = group_box(name);
         parent.append(&controls);
-        for (label, minutes) in ["Dim backlight", "Turn off displays", "Suspend"]
-            .into_iter()
-            .zip(policy.timers(battery))
+        for (label, minutes) in [
+            flyout::mark("Dim backlight"),
+            flyout::mark("Turn off displays"),
+            flyout::mark("Suspend"),
+        ]
+        .into_iter()
+        .zip(policy.timers(battery))
         {
             #[cfg(uflinux_adwaita)]
             let input = adw::SpinRow::with_range(0., 1440., 1.);
@@ -316,7 +376,9 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
             controls.append(&row(label, &input));
             if label == "Suspend" && !app.state.borrow().power.can_suspend {
                 input.set_sensitive(false);
-                input.set_tooltip_text(Some(&crate::widgets::tr("Suspend is unavailable on this system.")));
+                input.set_tooltip_text(Some(&crate::widgets::tr(
+                    "Suspend is unavailable on this system.",
+                )));
             }
             fields.push(input);
         }
@@ -325,9 +387,9 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
     #[cfg(uflinux_adwaita)]
     {
         apply.set_label(&tr("Apply"));
-        apply.update_property(&[gtk::accessible::Property::Label(
-            &crate::widgets::tr("Apply inactivity settings"),
-        )]);
+        apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+            "Apply inactivity settings",
+        ))]);
         let rows = fields.iter().map(|r| r.downgrade()).collect::<Vec<_>>();
         let target = apply.downgrade();
         let weak = Rc::downgrade(app);
@@ -337,7 +399,11 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
                 button.set_sensitive(
                     rows.iter()
                         .zip(
-                            state.idle.timers(false).into_iter().chain(state.idle.timers(true)),
+                            state
+                                .idle
+                                .timers(false)
+                                .into_iter()
+                                .chain(state.idle.timers(true)),
                         )
                         .any(|(row, n)| {
                             row.upgrade().is_some_and(|r| r.value().round() as u16 != n)

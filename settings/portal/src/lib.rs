@@ -54,8 +54,6 @@ impl Service {
                     }
                 });
             })?;
-        Ok(Self {
-            shutdown,
-        })
+        Ok(Self { shutdown })
     }
 }

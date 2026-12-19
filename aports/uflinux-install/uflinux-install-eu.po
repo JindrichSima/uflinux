@@ -21,31 +21,6 @@ msgstr "uflinux-install: huts egin duen urratzak ez du arrastorik utzi"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: huts egin duen urratza honen ondoren gelditu zen:"
 
-msgid "Unsupported root filesystem"
-msgstr "Euskarri gabeko root fitxategi-sistema"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Kernel abian dagoenak ezin du {requested} muntatu; makina honek {supported} "
-"gisa instalatzen du"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Kernel abian dagoenak ezin du {requested} muntatu, eta instalatzaile honek "
-"idazten duen root fitxategi-sistemarik ez dago erabilgarri"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Kernel abian dagoenak fitxategi-sistema hauek ez du bat ere euskarritzen: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: helburuak ez du var/log/apk.log"
 
@@ -96,6 +71,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Exekutatu instalatzaile hau doas-rekin saio bizitik"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM instalazioak pertsonal konfigurazioak lehen abioan atzeratzen ditu"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Aukeratu root, live edo greetd ez den erabiltzaile-izen arrunt bat"
 
@@ -111,10 +89,9 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot fitxategi-sistema bereizita bat izan behar du"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"Helburuko erroko fitxategi-sistemak hutsik egon behar du, boot eta "
-"lost+found direktorioak izan ezik"
+"Helburuaren erroa hutsik egon behar da home, boot eta lost+found izan ezik"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -149,8 +126,8 @@ msgstr "--boot-disk disko oso bat identifikatu behar du, ez partizio bat"
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
 msgstr ""
-"Ez da onartzen abiarazte-kargatzailea disko batean idaztea, muntatutako "
-"bizi-medioak dituen"
+"Ez da onartzen abiarazte-kargatzailea disko batean idaztea, muntatutako bizi-"
+"medioak dituen"
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr "Abiarazte-fitxategi-sistema ez dago --boot-disk-n"
@@ -164,6 +141,9 @@ msgstr "Ezin da BIOS abiarazte-diskoaren partizio-taula aztertu"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot FAT32 izan behar du"
 
+msgid "Target home must be empty"
+msgstr "Helburuaren home hutsik egon behar da"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA hardwarea aldatu da berrikusketaren ondoren"
 
@@ -171,47 +151,30 @@ msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
 "UEFI aldagaiak ez daude erabilgarri; abiarazi instalatzailea UEFI moduan"
 
-msgid "Unsupported software suite"
-msgstr "Software suite euskaratua ez"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "Sinatutako instalazio-baliabideen biltegia ez dago eskuragarri"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Instalazio-baliabideek ez dute kernel-biltegia"
 
-msgid "Preparing storage"
-msgstr "Biltegiratzea prestatzen"
-
-msgid "Installing base system"
-msgstr "Oinarrizko sistema instalatzen"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA gidatzaileak instalatzen"
-
-msgid "Installing software suites"
-msgstr "Software suiteak instalatzen"
-
-msgid "Configuring the system"
-msgstr "Sistema konfiguratzen"
-
-msgid "Finishing installation"
-msgstr "Instalazioa amaitzen"
-
-msgid "Could not install optional software"
-msgstr "Ezin izan da aukerako softwarea instalatu"
-
-msgid "Retry? [y/N] "
-msgstr "Berriro saiatu? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA kernela falta da"
+msgid "Signed installation media index is missing"
+msgstr "Instalazio-euskarriaren indize sinatua falta da"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs falta da"
 
 msgid "Unexpected boot menu layout"
 msgstr "Abio-menuaren diseinu aurreikusi gabea"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "NVIDIA GPU desblokeo lehenetsiaren itxaron gabeko balioa"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Ezin izan dira gorde diren sareko ezarpenak transferitu. Konfiguratu zure "
+"konexioa Ezarpenetan."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Live kontuaren kutsadura detektatu da; ez abiarazi instalazio hau"
@@ -240,6 +203,9 @@ msgstr "Erakutsi laguntza-mezu hau eta irten."
 msgid "Mount point of the installation root."
 msgstr "Instalazioaren erroaren muntatze-puntua."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Utzi jabeak konfigurazioa osatzen lehen abioan."
+
 msgid "User name for the new account."
 msgstr "Kontu berriaren erabiltzaile-izena."
 
@@ -252,13 +218,6 @@ msgstr "Abio-kargatzailearentzat erabiliko den disko osoa."
 msgid "Select the boot mode."
 msgstr "Aukeratu abio-modua."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Erro-sistema; makina honen kernelak munta dezakeena, XFS lehenetsiz, ez bada"
-" eman"
-
 msgid "Print the installation plan and exit."
 msgstr "Inprimatu instalazio- plana eta irten."
 
@@ -269,6 +228,11 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Lineaz kanpo. Instalatu NVIDIA gidatzailea geroago Ezarpenetan."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Gorde diren sareko ezarpen eta kredentzialak ordenagailu honetara kopiatuko "
+"dira."
 
 #, python-brace-format
 msgid ""
@@ -301,46 +265,81 @@ msgstr "Beste UFLinux instalazio bat dagoeneko martxan"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
-"Instalazioa osatuta. Desmuntatu helburuaren sistema-fitxategiak berrabiarazi"
-" aurretik."
+"Instalazioa osatuta. Desmuntatu helburuaren sistema-fitxategiak berrabiarazi "
+"aurretik."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"OEM instalazioak pertsonal konfigurazioak lehen abioan atzeratzen ditu"
+msgid "Unsupported software suite"
+msgstr "Software suite euskaratua ez"
 
-msgid "Setup is not pending"
-msgstr "Konfigurazioa ez dago zain"
+msgid "Preparing storage"
+msgstr "Biltegiratzea prestatzen"
 
-msgid "Resume setup with the original user name"
-msgstr "Jarraitu konfigurazioa jatorrizko erabiltzaile-izenarekin"
+msgid "Installing base system"
+msgstr "Oinarrizko sistema instalatzen"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Aukeratu erabiltzaile-izen bat, ez dena oraindik erabileran"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA gidatzaileak instalatzen"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Utzi jabeak konfigurazioa osatzen lehen abioan."
+msgid "Installing software suites"
+msgstr "Software suiteak instalatzen"
 
-msgid "Signed installation media index is missing"
-msgstr "Instalazio-euskarriaren indize sinatua falta da"
+msgid "Configuring the system"
+msgstr "Sistema konfiguratzen"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Ezin izan dira gorde diren sareko ezarpenak transferitu. Konfiguratu zure "
-"konexioa Ezarpenetan."
+msgid "Finishing installation"
+msgstr "Instalazioa amaitzen"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Gorde diren sareko ezarpen eta kredentzialak ordenagailu honetara kopiatuko "
-"dira."
+msgid "Could not install optional software"
+msgstr "Ezin izan da aukerako softwarea instalatu"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Helburuaren erroa hutsik egon behar da home, boot eta lost+found izan ezik"
+msgid "Retry? [y/N] "
+msgstr "Berriro saiatu? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Helburuaren home hutsik egon behar da"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Euskarri gabeko root fitxategi-sistema"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "NVIDIA GPU desblokeo lehenetsiaren itxaron gabeko balioa"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Kernel abian dagoenak ezin du {requested} muntatu; makina honek "
+#~ "{supported} gisa instalatzen du"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Kernel abian dagoenak ezin du {requested} muntatu, eta instalatzaile "
+#~ "honek idazten duen root fitxategi-sistemarik ez dago erabilgarri"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Kernel abian dagoenak fitxategi-sistema hauek ez du bat ere euskarritzen: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Helburuko erroko fitxategi-sistemak hutsik egon behar du, boot eta "
+#~ "lost+found direktorioak izan ezik"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA kernela falta da"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Erro-sistema; makina honen kernelak munta dezakeena, XFS lehenetsiz, ez "
+#~ "bada eman"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Konfigurazioa ez dago zain"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Jarraitu konfigurazioa jatorrizko erabiltzaile-izenarekin"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Aukeratu erabiltzaile-izen bat, ez dena oraindik erabileran"

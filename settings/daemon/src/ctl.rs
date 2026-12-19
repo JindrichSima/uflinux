@@ -18,7 +18,8 @@ fn main() {
     }
 }
 async fn execute_system(operation: &SystemAction) -> Result<String> {
-    let request = serde_json::to_string(operation).map_err(|_| "Cannot encode system operation")?;
+    let request = serde_json::to_string(operation)
+        .map_err(|_| crate::mark("Cannot encode system operation"))?;
     let connection = gio::bus_get_future(gio::BusType::System)
         .await
         .map_err(|e| e.to_string())?;
@@ -96,13 +97,11 @@ fn seed_contents(input: &mut std::fs::File, output: &mut std::fs::File) -> std::
     if unsafe { libc::ioctl(output.as_raw_fd(), libc::FICLONE, input.as_raw_fd()) } == 0 {
         return Ok(());
     }
-    let error = std::io::Error::last_os_error();
-    match error.raw_os_error() {
-        Some(libc::EXDEV | libc::ENOTTY | libc::EOPNOTSUPP | libc::EINVAL | libc::ENOSYS) => {
-            std::io::copy(input, output).map(|_| ())
-        }
-        _ => Err(error),
-    }
+    // A reflink is an optimisation and never a requirement, so any refusal copies instead:
+    // a filesystem without shareable extents answers EOPNOTSUPP or EINVAL, a seccomp filter
+    // or LSM that blocks the ioctl answers EPERM, and the seeded file has to appear either
+    // way. Only a failure of the copy itself is a failure to seed.
+    std::io::copy(input, output).map(|_| ())
 }
 
 fn seed_home() -> Result<()> {
@@ -146,7 +145,9 @@ fn seed_home() -> Result<()> {
         (Templates, "blank.ods", tr("OpenDocument Spreadsheet")),
         (Templates, "blank.odp", tr("OpenDocument Presentation")),
     ] {
-        let Some(dir) = glib::user_special_dir(kind) else { continue };
+        let Some(dir) = glib::user_special_dir(kind) else {
+            continue;
+        };
         if !dir.is_absolute() || dir == home || label.contains('/') {
             continue;
         }
@@ -166,7 +167,9 @@ fn seed_home() -> Result<()> {
             }
             Ok(())
         })();
-        if let Err(e) = result && e.kind() != std::io::ErrorKind::AlreadyExists {
+        if let Err(e) = result
+            && e.kind() != std::io::ErrorKind::AlreadyExists
+        {
             eprintln!("{file}: {e}");
             failed = true;
         }
@@ -207,7 +210,10 @@ fn run() -> Result<()> {
         return Ok(());
     }
     if args.first().map(String::as_str) == Some("renderer") {
-        println!("{}", std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_| "Pila / OpenGL ES".into()));
+        println!(
+            "{}",
+            std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_| "Pila / OpenGL ES".into())
+        );
         return Ok(());
     }
     if args.first().map(String::as_str) == Some("migrate-pila") {
@@ -314,8 +320,16 @@ fn run() -> Result<()> {
 }
 
 fn tr(message: &str) -> String {
-    if message.is_empty() { return String::new(); }
+    if message.is_empty() {
+        return String::new();
+    }
     gettextrs::dgettext("uflinux-settings", message)
+}
+
+/// Flags a message this process prints or returns untranslated, so that it reaches the
+/// catalogue of whoever shows it. Extraction only, it returns its argument.
+const fn mark(text: &str) -> &str {
+    text
 }
 
 #[cfg(test)]

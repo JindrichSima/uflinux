@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "යළි අරඹන්න"
+
+msgid "Shut down"
+msgstr "වසා දමන්න"
+
+msgid "Installer request too large"
+msgstr "ස්ථාපක ඉල්ලීම ඉතා විශාලය"
+
+msgid "Another UFlinux installation is already running"
+msgstr "තවත් UFlinux ස්ථාපනයක් දැනටමත් ක්‍රියාත්මක වෙමින් පවතී"
+
 msgid "Unsupported drive"
 msgstr "සහාය නොලබන ධාවකය"
 
@@ -30,18 +42,6 @@ msgstr "ධාවකයේ ලබාගත හැකියාව තහවුර
 msgid "Invalid installer request"
 msgstr "අවසර නොලත් ස්ථාපක ඉල්ලීමක්"
 
-msgid "The boot partition must be FAT32"
-msgstr "බූට් පැර්ටිෂනය FAT32 විය යුතුය"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC සඳහා PReP බූට් පැර්ටිෂනයක් අවශ්‍ය වේ"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS පැර්ටිෂන පරීක්"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "ඩ්‍රයිවයේ ගැළපෙන BIOS බූට් වින්‍යාසයක් නොමැත"
-
 msgid "Disk changed since review; review storage again"
 msgstr "සමාලෝචනයෙන් පසු ඩිස්කය වෙනස් වී ඇත; ගබඩාව නැවත සමාලෝචනය කරන්න"
 
@@ -53,9 +53,6 @@ msgstr "ඉලක්ක පාර්ටිෂනය වෙනස් විය"
 
 msgid "Unsupported filesystem"
 msgstr "සහාය නොදක්වන ෆයිල්ඩ්සිස්ටම්"
-
-msgid "Another UFlinux installation is already running"
-msgstr "තවත් UFlinux ස්ථාපනයක් දැනටමත් ක්‍රියාත්මක වෙමින් පවතී"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "ඉන්ස්ටෝලර් බැකෙන්ඩ් සඳහා UFlinux ලයිව් සෙෂනය අවශ්‍ය වේ"
@@ -96,9 +93,6 @@ msgstr "ස්ථාපනය අවසන්"
 msgid "Installation complete"
 msgstr "ස්ථාපනය අවසන්"
 
-msgid "Installer request too large"
-msgstr "ස්ථාපක ඉල්ලීම ඉතා විශාලය"
-
 msgid "Invalid backend operation"
 msgstr "අවලංගු පසුබිම් ක්‍රියාකාරකම"
 
@@ -133,15 +127,11 @@ msgstr "සහාය නොදක්වන ගෘහ නිර්මාණ ව�
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 GiB රූට් සහ බූට් ප්‍රදේශ සඳහා ඉඩ ඇති ධාවකයක් තෝරන්න"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "තෝරාගත් තැටියේ වෙන් වූ, අනුකූල රූට් සහ බූට් ප්‍රදේශ තෝරන්න"
+msgid "Unsupported storage mode"
+msgstr "අනුමත නොකළ ගබඩා මාදිලිය"
 
 msgid "Select an available drive"
 msgstr "ලබාගත හැකි ධාවකයක් තෝරන්න"
-
-msgid "Select a prepared root partition"
-msgstr "සකස් කර ඇති රූට් ප්‍රදේශයක් ත"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "වලංගු කලාපයක් සහ යතුරුපුවරු වින්‍යාස"
@@ -161,14 +151,14 @@ msgstr "ඩිස්ක්"
 msgid "Installation method"
 msgstr "ස්ථාපන ක්‍රමය"
 
-msgid "Root filesystem"
-msgstr "මූල ෆයර්සිස්ටම්"
+msgid "Erase disk and install UFlinux"
+msgstr "ඩිස්කය මකා දමා UFlinux ස්ථාපනය කරන්න"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "පද්ධතිය සහ නිවස වෙනම XFS තින පරිමා මත ලබා ගත හැකි අවකාශය බෙදා ගනී."
 
 msgid "Boot layout"
 msgstr "බූට් වින්‍යාසය"
-
-msgid "Root and boot"
-msgstr "මූලය සහ බූට්"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI පද්ධති ප්‍රිෂන් (1 GiB)"
@@ -204,11 +194,18 @@ msgid "None"
 msgstr "කිසිවක් නැත"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA ධාවකය බාගත කරයි. එය භාවිතා කිරීමට සැකසුමෙන් පසු නැවත ආරම්භ කරන්න. මුල් "
+"කාernel ආරම්භ මෙනුවේ ලබා ගත හැකිව පවතී."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux NVIDIA ඩ්‍රයිවරය බාගන්නා අතර පෙරනිමියෙන් එහි කර්නලය බූට් කරයි. "
-"ස්ටොක් කර්නලය බූට් මෙනුවේ ලබාගත හැකි ල"
+"UFlinux NVIDIA ඩ්‍රයිවරය බාගන්නා අතර පෙරනිමියෙන් එහි කර්නලය බූට් කරයි. ස්ටොක් කර්නලය බූට් "
+"මෙනුවේ ලබාගත හැකි ල"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "ඕෆ්ලයින්. NVIDIA ඩ්‍රයිවරය පසුව සැකසීම් වෙතින් ස්ථාපනය කරන්න."
@@ -216,25 +213,62 @@ msgstr "ඕෆ්ලයින්. NVIDIA ඩ්‍රයිවරය පසු�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA ග්‍රැෆික්ස් හඳුනාගෙන ඇත"
 
+msgid "Invalid user name"
+msgstr "අවසර නොලත් පරිශීලක නාමය"
+
+msgid "Invalid hostname"
+msgstr "සාවද්‍ය ධාරක නාමය"
+
+msgid "Invalid display name"
+msgstr "අවසර නොලත් ප්‍රදර්ශන නාමය"
+
+msgid "Invalid password"
+msgstr "අවසර නොලත් මුරපදය"
+
 msgid "Could not inspect disks."
 msgstr "ඩිස්කවල පරීක්ෂා කළ නොහැක."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ස්ථාපනය අසාර්ථක විය. ඉලක්කය අසම්පූර්ණ විය හැක."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "සුරැකි නාට්ටු සැකසුම් සහ සත්‍යාපන මෙම පරිගණකයට පිටපත් කරනු ලැබේ."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "සුරැකි නාට්ටු සැකසුම් මාරු කළ නොහැක. සැකසුම් වල ඔබේ සම්බන්ධතාවය සකසන්න."
+
+msgid "OEM installation"
+msgstr "OEM ස්ථාපනය"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"දැන් UFlinux ස්ථාපනය කරන්න. හිමිකරු පළමු ආරම්භයේදී තම ගිණුම, භාෂාව සහ යෙදුම් සකසනු ඇත."
+
+msgid "Shut Down"
+msgstr "වසා දමන්න"
+
+msgid "Network unavailable"
+msgstr "ජාලය ලබාගත නොහැක"
+
+msgid "Connection failed. Try again."
+msgstr "සම්බන්ධතාවය අසාර්ථක විය. නැවත උත්ස"
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
 msgstr ""
-"UFlinux මෙම මීඩියාවෙන් ස්ථාපනය වේ. මෘදුකාංග කට්ටල සහ NVIDIA ධාවක අන්තර්ජාල "
-"ප්‍රවේශය අවශ්‍ය වේ."
+"UFlinux මෙම මීඩියාවෙන් ස්ථාපනය වේ. මෘදුකාංග කට්ටල සහ NVIDIA ධාවක අන්තර්ජාල ප්‍රවේශය "
+"අවශ්‍ය වේ."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
 msgstr ""
-"අන්තර්ජාල සම්බන්ධතාවයක් නැත. විකල්ප මෘදුකාංග බාගත කිරීමට සම්බන්ධ වන්න හෝ "
-"ඕෆ්ලයින්ව දිගටම කරගෙ"
+"අන්තර්ජාල සම්බන්ධතාවයක් නැත. විකල්ප මෘදුකාංග බාගත කිරීමට සම්බන්ධ වන්න හෝ ඕෆ්ලයින්ව දිගටම කරගෙ"
 
 msgid "Check again"
 msgstr "නැවත පරීක්ෂා කරන්න"
@@ -314,6 +348,9 @@ msgstr "මෘදුකාංග කට්ටල ස්ථාපනය කිර
 msgid "Configuring the system"
 msgstr "පද්ධතිය වින්‍යාස කිරීම"
 
+msgid "Display language"
+msgstr "ප්‍රදර්ශන භාෂාව"
+
 msgid "Open Live Shell"
 msgstr "Live Shell විවෘත කරන්න"
 
@@ -325,12 +362,6 @@ msgstr "ප්‍රදර්ශන භාෂාව අනුගමනය කර
 
 msgid "Find a city or time zone"
 msgstr "නගරයක් හ"
-
-msgid "Root partition"
-msgstr "රූට් වෙන්කිරීම"
-
-msgid "Boot partition"
-msgstr "බූට් වෙන්කිරීම"
 
 msgid "Looking for disks…"
 msgstr "ඩිස්කවල සොයා යමින්…"
@@ -386,17 +417,11 @@ msgstr "› ඩිස්ක වෙනස්කම් සමාලෝචනය �
 msgid "  Review disk changes"
 msgstr "  ඩිස්ක වෙනස්කම"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "බූට් ගොනු"
-
 msgid "All data on the selected disk will be erased."
 msgstr "තෝරාගත් ඩිස්කයේ ඇති සියලුම දත්ත මකා දමනු ලැබේ."
 
 msgid "No matching time zones"
 msgstr "ගැළපෙන වේලා කලාප නොමැත"
-
-msgid "Display language"
-msgstr "ප්‍රදර්ශන භාෂාව"
 
 msgid "Use the live system from the command line."
 msgstr "කමාන්ඩ් ලයින් සිට ලයිව් සිස්ටමය භාවිත කරන්න."
@@ -433,8 +458,7 @@ msgstr "ගැළපීම් නොමැත"
 
 msgid ""
 "The installer will use English. Your selected language will be installed."
-msgstr ""
-"ඉන්ස්ටෝලරය ඉංග්‍රීසි භාවිත කරනු ඇත. ඔබ තෝරාගත් භාෂාව ස්ථාපනය කරනු ලැබේ."
+msgstr "ඉන්ස්ටෝලරය ඉංග්‍රීසි භාවිත කරනු ඇත. ඔබ තෝරාගත් භාෂාව ස්ථාපනය කරනු ලැබේ."
 
 msgid "Translation available"
 msgstr "පරිවර්තනය ලබාගත හැක"
@@ -442,11 +466,17 @@ msgstr "පරිවර්තනය ලබාගත හැක"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ චලනය කරන්න · Enter තෝරන්න · Esc අවලං"
 
-msgid "Erase disk and install UFlinux"
-msgstr "ඩිස්කය මකා දමා UFlinux ස්ථාපනය කරන්න"
+msgid "Keyboard layout unavailable"
+msgstr "කීපාඩ් සැකැස්ම ලබාගත නොහැක"
 
-msgid "Use prepared partitions"
-msgstr "සකස් කළ පැර්ටිෂන් භාවිත කරන්න"
+msgid "Connect to a network"
+msgstr "ජාලයකට සම්බන්ධ වන්න"
+
+msgid "Network"
+msgstr "ජාලය"
+
+msgid "Continue offline"
+msgstr "ඕෆ්ලයින්ව දිගටම කරගෙන යන්න"
 
 msgid "Try UFlinux"
 msgstr "UFlinux උත්සාහ කරන්න"
@@ -459,6 +489,12 @@ msgstr "ස්ථාපන විස්තර"
 
 msgid "Steps"
 msgstr "පියවර"
+
+msgid "Return to installer"
+msgstr "ස්ථාපකයට ආපසු යන්න"
+
+msgid "Power"
+msgstr "බලය"
 
 msgid "Regional preview"
 msgstr "කලාපීය පූර්ව දර්ශනය"
@@ -490,94 +526,20 @@ msgstr "නම හෝ කේතය අනුව සොයන්න"
 msgid "Clear search"
 msgstr "සෙවුම පිරිසිදු කරන්න"
 
-msgid "Keyboard layout unavailable"
-msgstr "කීපාඩ් සැකැස්ම ලබාගත නොහැක"
-
 msgid "Partially translated · English fallback"
 msgstr "අර්ධ වශයෙන් පරිවර්තනය කර ඇත · ඉංග්‍රීසි ප්‍රතිස්ථාපනය"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux පරිවර්තන ලබාගත නොහැකි විට ඉං"
 
-msgid "Install UFlinux on this computer"
-msgstr "මෙම පරිගණකයේ UFlinux ස්ථාපනය"
-
-msgid "Invalid user name"
-msgstr "අවසර නොලත් පරිශීලක නාමය"
-
-msgid "Invalid hostname"
-msgstr "සාවද්‍ය ධාරක නාමය"
-
-msgid "Invalid display name"
-msgstr "අවසර නොලත් ප්‍රදර්ශන නාමය"
-
-msgid "Invalid password"
-msgstr "අවසර නොලත් මුරපදය"
-
-msgid "OEM installation"
-msgstr "OEM ස්ථාපනය"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"දැන් UFlinux ස්ථාපනය කරන්න. හිමිකරු පළමු ආරම්භයේදී තම ගිණුම, භාෂාව සහ යෙදුම්"
-" සකසනු ඇත."
-
-msgid "Shut Down"
-msgstr "වසා දමන්න"
-
-msgid "Network unavailable"
-msgstr "ජාලය ලබාගත නොහැක"
-
-msgid "Connection failed. Try again."
-msgstr "සම්බන්ධතාවය අසාර්ථක විය. නැවත උත්ස"
-
-msgid "Connect to a network"
-msgstr "ජාලයකට සම්බන්ධ වන්න"
-
-msgid "Network"
-msgstr "ජාලය"
-
-msgid "Continue offline"
-msgstr "ඕෆ්ලයින්ව දිගටම කරගෙන යන්න"
-
-msgid "Type here to test your keyboard"
-msgstr "ඔබේ යතුරුපුවරුව පරීක්ෂා කිරීමට මෙහි ලියන්න"
-
-msgid "Return to installer"
-msgstr "ස්ථාපකයට ආපසු යන්න"
-
-msgid "Power"
-msgstr "බලය"
-
-msgid "Restart"
-msgstr "යළි අරඹන්න"
-
-msgid "Connect"
-msgstr "සම්බන්ධවන්න"
-
-msgid "Ethernet"
-msgstr "එතර්නෙට්"
-
-msgid "Connected"
-msgstr "සම්බන්ධිත"
-
-msgid "Disconnected"
-msgstr "විසන්ධිත"
+msgid "Connections"
+msgstr "සම්බන්ධතා"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "ජාල සොයන්න"
-
-msgid "Power Off"
-msgstr "වසා දමන්න"
-
-msgid "Shut down"
-msgstr "වසා දමන්න"
-
-msgid "Connections"
-msgstr "සම්බන්ධතා"
+msgid "Ethernet"
+msgstr "එතර්නෙට්"
 
 msgid "VPN"
 msgstr "VPN"
@@ -588,8 +550,8 @@ msgstr "ජාලකරණය අක්‍රීයයි"
 msgid "No network adapters found"
 msgstr "ජාල ඇඩැප්ටර සොයාගත නොහැක"
 
-msgid "Refresh"
-msgstr "නැවුම් කරන්න"
+msgid "Scan"
+msgstr "ස්කෑන් කරන්න"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi සක්‍රීය කිරීමට දෘඩාංග ස්විචය භාවිත කරන්න."
@@ -609,11 +571,11 @@ msgstr "ඊන්ටර්ප්‍රයිස් Wi-Fi…"
 msgid "Available networks"
 msgstr "ලබාගත හැකි ජාල"
 
-msgid "Scan"
-msgstr "ස්කෑන් කරන්න"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan වයර්ඩ් සම්බන්ධත"
+
+msgid "Connect"
+msgstr "සම්බන්ධවන්න"
 
 msgid "Disconnect"
 msgstr "විසන්ධි කරන්න"
@@ -627,11 +589,13 @@ msgstr "WireGuard වින්‍යාසය ආයෝජනය කරන්න
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"තවම VPN සම්බන්ධතා නැත. එකක් එක් කිරීමට WireGuard සේවාදායක වින්‍යාසයක් ආයෝජනය "
-"කරන්න."
+"තවම VPN සම්බන්ධතා නැත. එකක් එක් කිරීමට WireGuard සේවාදායක වින්‍යාසයක් ආයෝජනය කරන්න."
 
 msgid "VPN connection"
 msgstr "VPN සම්බන්ධතාව"
+
+msgid "Connected"
+msgstr "සම්බන්ධිත"
 
 msgid "Connecting…"
 msgstr "සම්බන්ධ වෙමින්…"
@@ -639,8 +603,25 @@ msgstr "සම්බන්ධ වෙමින්…"
 msgid "Connection failed"
 msgstr "සම්බන්ධතාව අසාර්ථක විය"
 
+msgid "Disconnected"
+msgstr "විසන්ධිත"
+
 msgid "Remove"
 msgstr "ඉවත් කරන්න"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"ලැයිස්තුවෙන් {profile} ඉවත් කෙරේ. ඔබ ආයාත කළ ගොනුව එතැනම පවතී, එබැවින් ඔබට එය නැවත එක් "
+"කළ හැක."
+
+msgid "Remove this VPN connection?"
+msgstr "මෙම VPN සම්බන්ධතාව ඉවත් කරන්නද?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "වින්‍යාසයේ [Interface] අගයක් නොමැත"
 
 msgid "Open"
 msgstr "විවෘත කරන්න"
@@ -648,13 +629,58 @@ msgstr "විවෘත කරන්න"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard වින්‍යාසය ආයෝජනය කරන්න"
 
+msgid "Cannot read the configuration"
+msgstr "වින්‍යාසය කියවිය නොහැක"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "වින්‍යාසය UTF-8 පෙළක් විය යුතුය"
+
+msgid "The configuration file is too large"
+msgstr "වින්‍යාස ගොනුව විශාල වැඩිය"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] සහ [Peer] සහිත WireGuard සේවාදායක වින්‍යාසයක් බලාපොරොත්තු විය"
+
 msgid "Confirm VPN connection"
 msgstr "VPN සම්බන්ධතාව තහවුරු කරන්න"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr ""
-"සුරැකීමට පෙර ටුනලය සමාලෝචනය කරන්න. ConnMan එය ගබඩා කර ඉල්ලීම අනුව සම්බන්ධ වේ."
+msgstr "සුරැකීමට පෙර ටුනලය සමාලෝචනය කරන්න. ConnMan එය ගබඩා කර ඉල්ලීම අනුව සම්බන්ධ වේ."
+
+msgid "Name"
+msgstr "නාමය"
+
+msgid "Endpoint host"
+msgstr "අන්ත සත්කාරකය"
+
+msgid "Private key"
+msgstr "පෞද්ගලික යතුර"
+
+msgid "Server public key"
+msgstr "සේවාදායක පොදු යතුර"
+
+msgid "Tunnel address"
+msgstr "උමං ලිපිනය"
+
+msgid "Allowed IPs"
+msgstr "ඉඩ දුන් IP ලිපින"
+
+msgid "Preshared key (optional)"
+msgstr "කලින් බෙදාගත් යතුර (වෛකල්ප)"
+
+msgid "Local port (optional)"
+msgstr "ස්ථානීය පෝර්ටුව (වෛකල්ප)"
+
+msgid "Endpoint port (optional)"
+msgstr "අග ලක්ෂ්‍ය පෝර්ටුව (වෛකල්ප)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "සජීවී තත්පර (වෛකල්ප)"
 
 msgid "Save VPN connection"
 msgstr "VPN ස"
@@ -674,6 +700,12 @@ msgstr "Wi-Fi ජාල සොයා නොගන්නා ලදී"
 msgid "No wired connections"
 msgstr "වයර් සම්බන්ධතා"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "තවත් ජාල {count}ක් ලැයිස්තුවේ නැත"
+msgstr[1] "තවත් ජාල {count}ක් ලැයිස්තුවේ නැත"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi සත්‍යාපනය"
 
@@ -687,11 +719,29 @@ msgstr "පාස්වර්ඩ්"
 msgid "Join hidden Wi-Fi"
 msgstr "සඟවා ඇති Wi-Fi වෙත එක්වන්න"
 
+msgid "Network name (SSID)"
+msgstr "ජාල නාමය (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
+msgstr "විවෘත ජාලයක් සඳහා මුරපදය තැබීමට ඉඩ නොදෙන්න. ජාලයේ නිශ්චිත නම අවශ්‍ය වේ."
+
+msgid "Connection"
+msgstr "සම්බන්ධතාව"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
 msgstr ""
-"විවෘත ජාලයක් සඳහා මුරපදය තැබීමට ඉඩ නොදෙන්න. ජාලයේ නිශ්චිත නම අවශ්‍ය වේ."
+"වර්තමාන IPv4: {v4}\n"
+"වර්තමාන IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "ලබා ගත නොහැක"
 
 msgid "Connect automatically"
 msgstr "ස්වයංක්‍රීයව සම්බන්ධ වන්න"
@@ -702,8 +752,32 @@ msgstr "ලිපින, DNS සහ ප්‍රොක්සි"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 ලිපිනය"
+
+msgid "Netmask"
+msgstr "නෙට් මාස්ක්"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 ගේට්ටුව"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 ලිපිනය"
+
+msgid "Prefix length"
+msgstr "උපසර්ග දිග"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 ගේට්ටුව"
+
+msgid "DNS servers"
+msgstr "DNS සේවාදායක"
+
+msgid "Search domains"
+msgstr "සෙවුම් පරාසයන්"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -712,6 +786,15 @@ msgstr "ජාලයේ ස්වයංක්‍රීය වින්‍යා�
 
 msgid "Proxy"
 msgstr "ප්‍රොක්සි"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "නියෝජ සේවාදායක"
+
+msgid "Proxy exceptions"
+msgstr "නියෝජ වියෝජන"
 
 msgid "Apply connection settings"
 msgstr "සම්බන්ධතා සැකසුම් යෙදීම"
@@ -722,6 +805,38 @@ msgstr "අමතර මාර්ග…"
 msgid "Forget this connection"
 msgstr "මෙම සම්බන්ධතාවය මතක නොතබන්න"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"ඒ සඳහා සුරැකි මුරපදය සමඟ {network} අමතක කෙරේ. නැවත සම්බන්ධ වීමට ඔබට එය නැවත ඇතුළත් "
+"කිරීමට සිදු වේ."
+
+msgid "Automatic (DHCP)"
+msgstr "ස්වයංක්‍රීය (DHCP)"
+
+msgid "Manual"
+msgstr "අත්ක්‍රමය"
+
+msgid "Disabled"
+msgstr "අක්‍රිය"
+
+msgid "Automatic"
+msgstr "ස්වයංක්‍රීය"
+
+msgid "Automatic (PAC)"
+msgstr "ස්වයංක්‍රීය (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / සහතිකය"
+
 msgid "Additional routes"
 msgstr "අමතර මාර්ග"
 
@@ -729,14 +844,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"මාර්ග මෙම සම්බන්ධතාවය සඳහා සුරැකේ සහ එය සම්බන්ධ වන විට ප්‍රතිසාධනය වේ. "
-"UFlinux Settings මගින් නිර්මාණය කරන ලද මාර්ග පමණක් ඉවත් කරනු ලැබේ."
+"මාර්ග මෙම සම්බන්ධතාවය සඳහා සුරැකේ සහ එය සම්බන්ධ වන විට ප්‍රතිසාධනය වේ. UFlinux "
+"Settings මගින් නිර්මාණය කරන ලද මාර්ග පමණක් ඉවත් කරනු ලැබේ."
+
+msgid "Reading the routes on this connection…"
+msgstr "මෙම සම්බන්ධතාවයේ මාර්ග කියවමින්…"
 
 msgid "Add route"
 msgstr "මාර්ගයක් එක් කරන්න"
 
 msgid "Save additional routes"
 msgstr "අමතර මාර්ග සුරැ"
+
+msgid "Every route needs a destination address."
+msgstr "සෑම මාර්ගයකටම ගමන් බිම ලිපිනයක් අවශ්‍යයි."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "මාර්ග මෙට්‍රික් එක පූර්ණ සංඛ්‍යාවකි, උදාහරණයක් ලෙස 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "මෙම සම්බන්ධතාවය සඳහා දැනට සුරැකි මාර්ග කියවිය නොහැකි විය."
+
+msgid "Read the saved routes again"
+msgstr "සුරැකි මාර්ග නැවත කියවන්න"
+
+msgid "Destination (CIDR)"
+msgstr "ගමනාන්තය (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "ගේට්ටුව (වෛකල්පිත)"
+
+msgid "Metric"
+msgstr "මෙට්‍රික්"
 
 msgid "Remove route"
 msgstr "මාර්ගය ඉවත් කිරීම"
@@ -762,6 +901,9 @@ msgstr "ගොනුව තෝරන්න…"
 msgid "Import certificate or private key"
 msgstr "සහතිකය හෝ පෞද්ගලික යතුර ආයෝජනය කරන්න"
 
+msgid "Cannot read certificate"
+msgstr "සහතිකය කියවිය නොහැක"
+
 msgid "Enterprise Wi-Fi"
 msgstr "ව්‍යාපාරය Wi-Fi"
 
@@ -769,40 +911,553 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"සර්වරය සත්‍යාපනය කිරීම අවශ්‍ය වේ. CA සහතිකය සහ සර්වර ඩොමේනය ඔබේ ජාල "
-"කළමනාකරුගෙන් ලබා ගන්න."
+"සර්වරය සත්‍යාපනය කිරීම අවශ්‍ය වේ. CA සහතිකය සහ සර්වර ඩොමේනය ඔබේ ජාල කළමනාකරුගෙන් ලබා "
+"ගන්න."
+
+msgid "Network name"
+msgstr "ජාල නාමය"
 
 msgid "Authentication"
 msgstr "සත්‍යාපනය"
+
+msgid "Identity"
+msgstr "අනන්‍යතාව"
+
+msgid "Anonymous identity (optional)"
+msgstr "නාමරහිත අනන්‍යතාව (වෛකල්පිත)"
+
+msgid "Server domain"
+msgstr "සේවාදායක පරාසය"
+
+msgid "CA certificate"
+msgstr "CA සහතිකය"
+
+msgid "Client certificate (TLS)"
+msgstr "පාරිභෝගික සහතිකය (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "පාරිභෝගික යතුර (TLS)"
+
+msgid "Key password (optional)"
+msgstr "යතුරු මුරපදය (වෛකල්පිත)"
 
 msgid "Save enterprise profile"
 msgstr "යටිතල පහසුකම් ප්‍රොෆයිලය සුරැකීම"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"සුරැකීමෙන් පසු, සම්බන්ධතා ලැයිස්තුව භාවිතයෙන් ස්කෑන් කර සම්බන්ධ වන්න. ConnMan"
-" සම්බන්ධතාව කළමනාකරණය කරනු ඇත; iwd ආරක්ෂිත ප්‍රොෆයිලය කියවයි."
+"සුරැකීමෙන් පසු, සම්බන්ධතා ලැයිස්තුව භාවිතයෙන් ස්කෑන් කර සම්බන්ධ වන්න. ConnMan සම්බන්ධතාව "
+"කළමනාකරණය කරනු ඇත; iwd ආරක්ෂිත ප්‍රොෆයිලය කියවයි."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "සුරැකි නාට්ටු සැකසුම් සහ සත්‍යාපන මෙම පරිගණකයට පිටපත් කරනු ලැබේ."
+msgid "Cannot encode system operation"
+msgstr "වින්‍යාසය කියවිය නොහැක"
+
+msgid "Invalid system response"
+msgstr "වලංගු නොවන වේලා කලාපය"
+
+msgid "Settings service is already running"
+msgstr "සැකසුම් සේවාව දැනටමත් ධාවනය වේ"
+
+msgid "The connection is no longer available"
+msgstr "සම්බන්ධතාව තවදුරටත් නොමැත"
+
+msgid "Invalid ConnMan properties"
+msgstr "වැරදි සම්බන්ධතාවක්"
+
+msgid "Invalid ConnMan technology list"
+msgstr "වැරදි VPN සම්බන්ධතා ලැයිස්තුවක්"
+
+msgid "Invalid ConnMan connection list"
+msgstr "වැරදි VPN සම්බන්ධතා ලැයිස්තුවක්"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "ස්කෑන් කිරීමට පෙර Wi-Fi ක්‍රියාත්මක කරන්න"
+
+msgid "Connection disappeared"
+msgstr "සම්බන්ධතාව අසාර්ථක විය"
+
+msgid "Not a networking operation"
+msgstr "මෙය ජාල මෙහෙයුමක් නොවේ"
+
+msgid "Invalid authentication response"
+msgstr "වැරදි සත්‍යාපන ප්‍රතිචාරයක්"
+
+msgid "Authentication request expired"
+msgstr "සත්‍යාපනය අවශ්‍යයි"
+
+msgid "Invalid desktop preferences"
+msgstr "වැරදි ඩෙස්ක්ටොප් මනාප"
+
+msgid "Missing parent directory"
+msgstr "මව් ෆෝල්ඩරය නොමැත"
+
+msgid "Unsupported wallpaper image"
+msgstr "සහාය නොදක්වන බිත්ති පසුබිම් රූපය"
+
+msgid "No connected display has a usable mode"
+msgstr "සම්බන්ධිත තිරවලින් එකකටවත් භාවිතා කළ හැකි ප්‍රකාරයක් නැත"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "කවුළු අවකාශ 0 සිට 128 පික්සල් දක්වා විය යුතුය"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver, balanced හෝ performance තෝරන්න"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations off හෝ auto තෝරන්න"
+
+msgid "Choose boot-menu show or hide"
+msgstr "බූට් මෙනුව පෙන්වීම හෝ සඟවීම තෝරන්න"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu menu හෝ hidden තෝරන්න"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf ලබා ගත නොහැක"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"සුරැකි නාට්ටු සැකසුම් මාරු කළ නොහැක. සැකසුම් වල ඔබේ සම්බන්ධතාවය සකසන්න."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "සඟවා ඇති ජාලය සොයා ගත නොහැකි විය. එහි නම, සංඥාව සහ රේඩියෝ තත්‍තවය පරීක්ෂා කර, නැවත ස්කෑන් කරන්න."
 
-msgid "Unsupported storage mode"
-msgstr "අනුමත නොකළ ගබඩා මාදිලිය"
+msgid "VPN is unavailable"
+msgstr "ශ්‍රව්‍ය ලබාගත නොහැක"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "පද්ධතිය සහ නිවස වෙනම XFS තින පරිමා මත ලබා ගත හැකි අවකාශය බෙදා ගනී."
+msgid "Incomplete split"
+msgstr "අසම්පූර්ණ බෙදීම"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "සෑම ටයිලයකටම පළලින් හා උසින් අවම වශයෙන් 10% ක් අවශ්‍යයි"
+
+msgid "Invalid split ratio"
+msgstr "වැරදි බෙදීමේ අනුපාතය"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "එක් පිරිසැලැස්මක උපරිමයෙන් 12 ටයිල් ඇති විය හැක"
+
+msgid "Unexpected extra tiles"
+msgstr "අනපේක්ෂිත අතිරේක ටයිල්"
+
+msgid "Invalid activation sensitivity"
+msgstr "වැරදි සක්‍රීයකරණ සංවේදීතාවක්"
+
+msgid "Up to 24 layouts are supported"
+msgstr "පිරිසැලැස්ම් 24ක් දක්වා සහාය දක්වයි"
+
+msgid "Keep at least one layout visible"
+msgstr "අවම වශයෙන් එක් පිරිසැලැස්මක් දෘශ්‍යව තබන්න"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "අක්ෂර 1–48 පිරිසැලැස්ම් නාමයක් භාවිත කරන්න"
+
+msgid "Choose a different layout name"
+msgstr "වෙනස් පිරිසැලැස්ම් නාමයක් තෝරන්න"
+
+msgid "Duplicate a preset to edit it"
+msgstr "සංස්කරණය සඳහා පූර්වසැකසුම පිටපත් කරන්න"
+
+msgid "Split the layout into at least two tiles"
+msgstr "පිරිසැලැස්ම ටයිල් දෙකකට හෝ වැඩි ගණනකට බෙදන්න"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 සිට 100 දක්වා ප්‍රතිශතයක් තෝරන්න"
+
+msgid "Invalid connection"
+msgstr "වැරදි සම්බන්ධතාවක්"
+
+msgid "Invalid Bluetooth device"
+msgstr "වැරදි Bluetooth උපාංගයක්"
+
+msgid "Invalid VPN connection"
+msgstr "වැරදි VPN සම්බන්ධතාවක්"
+
+msgid "Unsupported address property"
+msgstr "සහාය නොදක්වන ලිපින ගුණාංගය"
+
+msgid "Unsupported address method"
+msgstr "සහාය නොදක්වන ලිපින ක්‍රමය"
+
+msgid "Address family does not match"
+msgstr "ලිපින පවුල ගැලපෙන්නේ නැත"
+
+msgid "A manual address is required"
+msgstr "අත්කම් ලිපිනයක් අවශ්‍යයි"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 සිට 128 දක්වා IPv6 උපසර්ගයක් තෝරන්න"
+
+msgid "A netmask is required"
+msgstr "ලිපිනයක් අවශ්‍යයි"
+
+msgid "Invalid netmask"
+msgstr "මාරුව වලංගු නොවේ"
+
+msgid "Netmask must be contiguous"
+msgstr "ජාල ආවරණය අඛණ්ඩ විය යුතුය"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS සේවාදායක IP ලිපින විය යුතුය"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "වැරදි සෙවුම් පරාසය; ASCII/punycode නාම භාවිත කරන්න"
+
+msgid "Invalid proxy method"
+msgstr "වැරදි ප්‍රොක්සි ක්‍රමය"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "ප්‍රොක්සි වින්‍යාසය HTTP හෝ HTTPS URL භාවිත කළ යුතුය"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "වැරදි ප්‍රොක්සි සේවාදායකය; ඇතුළත් අක්තපත්‍ර සහාය නොදක්වයි"
+
+msgid "Use a destination in CIDR notation"
+msgstr "CIDR අංකනයෙන් ගමනාන්තය භාවිතා කරන්න"
+
+msgid "Invalid route destination"
+msgstr "වැරදි මාර්ග උපසර්ගය"
+
+msgid "Invalid route prefix"
+msgstr "වැරදි මාර්ග උපසර්ගය"
+
+msgid "Invalid route gateway"
+msgstr "වැරදි මාර්ග උපසර්ගය"
+
+msgid "Route and gateway address families differ"
+msgstr "මාර්ග සහ දොරටු ලිපින පවුල් වෙනස්ය"
+
+msgid "Display list changed; refresh and try again"
+msgstr "තිර ලැයිස්තුව වෙනස් විය; නැවත ප්‍රබෝධ කර උත්සාහ කරන්න"
+
+msgid "At least one display must remain enabled"
+msgstr "අවම වශයෙන් එක් තිරයක් සක්‍රීයව පැවතිය යුතුය"
+
+msgid "Duplicate display"
+msgstr "තිරය අනුපිටපතකි"
+
+msgid "Unknown display"
+msgstr "නොදන්නා ශ්‍රව්‍ය පෝර්ට් එකකි"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "වැරදි තිර පරිමාණය, දිශාව හෝ පිහිටීම"
+
+msgid "Choose an advertised display mode"
+msgstr "නිවේදනය කෙරෙන තිර ප්‍රකාරය තෝරන්න"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "මෙම සංයෝජකයේ VRR පාලනය නොමැත"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID හි බයිට් 1–32ක් තිබිය යුතුය"
+
+msgid "Unsupported enterprise method"
+msgstr "සහාය නොදක්වන සාමූහික ක්‍රමය"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA සහතිකයක් සහ සත්‍යාපන සේවාදායක පරාසයක් අවශ්‍යයි"
+
+msgid "Invalid enterprise credential field"
+msgstr "වැරදි සාමූහික අක්තපත්‍ර ක්ෂේත්‍රය"
+
+msgid "An identity is required"
+msgstr "හැඳුනුමක් අවශ්‍යයි"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS සඳහා සේවාලාභී සහතිකයක් හා පෞද්ගලික යතුරක් අවශ්‍යයි"
+
+msgid "A password is required"
+msgstr "මුරපදයක් අවශ්‍යයි"
+
+msgid "Certificate/key is too large"
+msgstr "සහතිකය/යතුර ඉතා විශාලයි"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN සම්බන්ධතාව තවදුරටත් නොමැත"
+
+msgid "Invalid VPN connection list"
+msgstr "වැරදි VPN සම්බන්ධතා ලැයිස්තුවක්"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN සම්බන්ධතාවට අක්ෂර 64ක් දක්වා නමක් දෙන්න"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN අග ලක්ෂ්‍යය වලංගු සත්කාරක නාමයක් හෝ ලිපිනයක් නොවේ"
+
+msgid "Not a VPN action"
+msgstr "මෙය VPN ක්‍රියාවක් නොවේ"
+
+msgid "Boot configuration is busy"
+msgstr "බූට් වින්‍යාසය ව්‍යස්තයි"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "බූට් කොටසේ බූට් ප්‍රවේශ හමු නොවීය"
+
+msgid "This boot loader has no menu to show"
+msgstr "මෙම බූට් පූරකයට පෙන්වීමට මෙනුවක් නැත"
+
+msgid "Monitor worker is unavailable"
+msgstr "නිරීක්ෂක සේවකය අසාර්ථක විය"
+
+msgid "Missing monitor worker output"
+msgstr "නිරීක්ෂක සේවකය අසාර්ථක විය"
+
+msgid "Monitor worker output failed"
+msgstr "නිරීක්ෂක සේවකය අසාර්ථක විය"
+
+msgid "Monitor worker failed"
+msgstr "නිරීක්ෂක සේවකය අසාර්ථක විය"
+
+msgid "Invalid monitor worker response"
+msgstr "වැරදි සත්‍යාපන ප්‍රතිචාරයක්"
+
+msgid "Monitor hardware access requires root"
+msgstr "නිරීක්ෂක දෘඩාංග ප්‍රවේශයට root අවශ්‍යයි"
+
+msgid "Invalid monitor request"
+msgstr "ප්‍රකාරය වලංගු නොවේ"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "නිරීක්ෂකය වැරදි දීප්ති පරාසයක් ලබා දුන්නේය"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "නිරීක්ෂකය මෙම අංගය සඳහා ලිවිය හැකි පාලකයක් හෙළි නොකරයි"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "අගය සහාය දෙන නිරීක්ෂක පාලන පරාසයෙන් පිටතය"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "නිරීක්ෂකය විසන්ධි විය හෝ එහි හැඳුනුම වෙනස් විය"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "නිරීක්ෂකය ඉල්ලූ දීප්තිය යොදා නැත"
+
+msgid "This profile does not match the selected display"
+msgstr "මෙම පැතිකඩ තෝරාගත් තිරයට ගැලපෙන්නේ නැත"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "පැතිකඩේ දහරිත නිරීක්ෂක අංගයක් ඇත"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "පැතිකඩේ ප්‍රතිස්ථාපනය කළ නොහැකි අංගයක් ඇත"
+
+msgid "A driver operation is already running"
+msgstr "සැකසුම් සේවාව දැනටමත් ධාවනය වේ"
+
+msgid "PC setup is not pending"
+msgstr "පරිගණක සකස් කිරීම පොරොත්තුවෙන් නැත"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "x86_64 හි NVIDIA initramfs සූදානම් කිරීමට root අවශ්‍යයි"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA න්‍යෂ්ටිය නැත"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "අයිතම සේවාව හෝ පථය වලංගු නොවේ"
+
+msgid "Invalid initramfs path"
+msgstr "අයිතම සේවාව හෝ පථය වලංගු නොවේ"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs නැත"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA බූට් ප්‍රවේශ ගෙනයාමට root අවශ්‍යයි"
+
+msgid "No GRUB configuration was found"
+msgstr "බූට් වින්‍යාසය ව්‍යස්තයි"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU අගුළුදීම වෙනස් කිරීමට පෙර NVIDIA රියදුරු ස්ථාපනය කරන්න"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "ආරම්භක ඇතුළත් කිරීම් UFlinux සැකසුමක් වැනි නොපෙනේ"
+
+msgid "The boot menu generator produced no entries"
+msgstr "බූට් මෙනු උත්පාදකය ප්‍රවේශ නිපදවා නැත"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard බූට් ප්‍රවේශය හමු නොවීය"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA බූට් ප්‍රවේශවල වැරදි GPU අගුළුදීම ඉලක්කයක් ඇත"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "මෙම මෙහෙයුම සඳහා බලය නියමයක් නිර්වචනය කර නැත"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "පරිපාලක බලය ලබාදීම ප්‍රතික්ෂේප විය හෝ අවලංගු විය"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "පද්ධති සේවාව root ලෙස D-Bus මගින් සක්‍රීය විය යුතුය"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "ඔරලෝසුව සකස් කිරීමට පෙර ස්වයංක්‍රීය කාලය අක්‍රීය කරන්න"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "දිනය 1970 සහ 9999 අතර විය යුතුය"
+
+msgid "The kernel rejected the clock change"
+msgstr "න්‍යෂ්ටිය ඔරලෝසු වෙනස ප්‍රතික්ෂේප කළේය"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux NVIDIA ධාවකය බාගත කරයි. එය භාවිතා කිරීමට සැකසුමෙන් පසු නැවත ආරම්භ "
-"කරන්න. මුල් කාernel ආරම්භ මෙනුවේ ලබා ගත හැකිව පවතී."
+"බයිට් 1–32 SSID එකක් හෝ අක්ෂර 8–63 රහස් පාඨයක් භාවිත කරන්න, නැතහොත් විවෘත ජාලයකට රහස් "
+"පාඨයක් නැත"
+
+msgid "Unknown operation"
+msgstr "නොදන්නා මෙහෙයුම"
+
+msgid "Choose an installed IANA timezone"
+msgstr "ස්ථාපිත IANA වේලා කලාපයක් තෝරන්න"
+
+msgid "Timezone data is unavailable"
+msgstr "ශ්‍රව්‍ය ලබාගත නොහැක"
+
+msgid "Unknown timezone"
+msgstr "නොදන්නා මෙහෙයුම"
+
+msgid "Invalid timezone data"
+msgstr "වැරදි වේලා කලාප දත්ත"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "ආරක්ෂිත තත්ත්ව නාමාවලිය සංකේත පාලමක් විය යුතු නැත"
+
+msgid "Invalid certificate path"
+msgstr "අයිතම සේවාව හෝ පථය වලංගු නොවේ"
+
+msgid "Invalid protected certificate identifier"
+msgstr "වැරදි ආරක්ෂිත සහතික හැඳුනුම්පත"
+
+msgid "Power management is busy"
+msgstr "බල කළමනාකරණය ව්‍යස්තයි"
+
+msgid "TLP is not installed"
+msgstr "TLP ස්ථාපනය කර නැත"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP ඉල්ලූ බල පැතිකඩ වාර්තා කළේ නැත"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "මෙම පද්ධතියේ නිල්වා තැබීම නොමැත; නිවන්න හෝ කිසිවක් නොකරන්න තෝරන්න"
+
+msgid "Suspend is unavailable on this system"
+msgstr "මෙම පද්ධතියේ නිල්වා තැබීම නොමැත"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "පද්ධති බල අවහිරකරුවන් පරීක්ෂා කළ නොහැක"
+
+msgid "A running application is blocking this power action"
+msgstr "ධාවනය වන යොදවම මෙම බල ක්‍රියාව අවහිර කරයි"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "මෙම රූපයේ CUPS පරීක්ෂණ පිටුව නැත"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "අක්ෂර 1 සිට 127 දක්වා මුද්‍රණ යන්ත්‍ර නාමයක් භාවිත කරන්න"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "මුද්‍රණ යන්ත්‍ර නාමය අකුරකින් හෝ ඉලක්කමකින් පටන් ගත යුතුය"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "මුද්‍රණ යන්ත්‍ර නාමයේ අකුරු, ඉලක්කම්, තිත්, යටි අවකාශ හෝ උප ඉරි පමණක් භාවිත කරන්න"
+
+msgid "The device address is not usable"
+msgstr "උපාංග ලිපිනය භාවිතයට යොගෙන නැත"
+
+msgid "Choose a supported device address from the list"
+msgstr "ලැයිස්තුවෙන් සහාය දෙන උපාංග ලිපිනයක් තෝරන්න"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS මුද්‍රණ යන්ත්‍රය ප්‍රතික්ෂේප කළේය. ලිපිනය පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "පරිලේඛක වින්‍යාසය සකස් කළ නොහැක"
+
+msgid "Invalid ConnMan service list"
+msgstr "වැරදි VPN සම්බන්ධතා ලැයිස්තුවක්"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "සම්බන්ධතාවකට අතිරේක මාර්ග 32ක් දක්වා සහාය දක්වයි"
+
+msgid "Route worker unavailable"
+msgstr "ජාලය ලබාගත නොහැක"
+
+msgid "Route worker failed"
+msgstr "නිරීක්ෂක සේවකය අසාර්ථක විය"
+
+msgid "Simulated authorization loss"
+msgstr "අනුකරණය කළ බලය අහිමි වීම"
+
+msgid "Invalid network interface"
+msgstr "මාරුව වලංගු නොවේ"
+
+msgid "Network interface disappeared"
+msgstr "ජාල අතුරුමුහුණත අතුරුදහන් විය"
+
+msgid "Invalid route"
+msgstr "ප්‍රකාරය වලංගු නොවේ"
+
+msgid "Invalid prefix"
+msgstr "වැරදි මාර්ග උපසර්ගය"
+
+msgid "Invalid gateway"
+msgstr "IPv4 ගේට්ටුව"
+
+msgid "No route acknowledgement received"
+msgstr "මාර්ග පිළිගැනීමක් ලැබුණේ නැත"
+
+msgid "An equivalent route already exists"
+msgstr "සමාන මාර්ගයක් දැනටමත් පවතී"
+
+msgid "Install UFlinux on this computer"
+msgstr "මෙම පරිගණකයේ UFlinux ස්ථාපනය"
+
+#~ msgid "Refresh"
+#~ msgstr "නැවුම් කරන්න"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "බූට් පැර්ටිෂනය FAT32 විය යුතුය"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC සඳහා PReP බූට් පැර්ටිෂනයක් අවශ්‍ය වේ"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "ඩ්‍රයිවයේ ගැළපෙන BIOS බූට් වින්‍යාසයක් නොමැත"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "තෝරාගත් තැටියේ වෙන් වූ, අනුකූල රූට් සහ බූට් ප්‍රදේශ තෝරන්න"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "සකස් කර ඇති රූට් ප්‍රදේශයක් ත"
+
+#~ msgid "Root filesystem"
+#~ msgstr "මූල ෆයර්සිස්ටම්"
+
+#~ msgid "Root and boot"
+#~ msgstr "මූලය සහ බූට්"
+
+#~ msgid "Root partition"
+#~ msgstr "රූට් වෙන්කිරීම"
+
+#~ msgid "Boot partition"
+#~ msgstr "බූට් වෙන්කිරීම"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "බූට් ගොනු"
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "සකස් කළ පැර්ටිෂන් භාවිත කරන්න"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "ඔබේ යතුරුපුවරුව පරීක්ෂා කිරීමට මෙහි ලියන්න"
+
+#~ msgid "Scan for networks"
+#~ msgstr "ජාල සොයන්න"
+
+#~ msgid "Power Off"
+#~ msgstr "වසා දමන්න"

@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Opnij starte"
+
+msgid "Shut down"
+msgstr "Útskeakelje"
+
 msgid "Installer request too large"
 msgstr "Ynstallaasjefersyk te grut"
 
@@ -281,20 +287,14 @@ msgstr "Oersetting beskikber"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Ferpleatse · Enter Selektearje · Esc Ôfbrekke"
 
-msgid "Type here to test your keyboard"
-msgstr "Typ hjir om jo tasterbied te testen"
+msgid "Keyboard layout unavailable"
+msgstr "Toetsenbordsûnderlinge net beskikber"
 
 msgid "Sign in with your new account to continue."
 msgstr "Melde jo oan mei jo nije account om troch te gean."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Ynstalling"
-
-msgid "Power"
-msgstr "Stroom"
-
-msgid "Restart"
-msgstr "Opnij starte"
 
 msgid "Choose your language to get started."
 msgstr "Kies jo taal om te begjinnen."
@@ -323,14 +323,8 @@ msgstr "Alles is klear"
 msgid "Your UFlinux desktop is ready."
 msgstr "Jo UFlinux-wurkblêd is klear."
 
-msgid "Connected"
-msgstr "Ferbûn"
-
-msgid "Disconnected"
-msgstr "Net ferbûn"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Stroom"
 
 msgid "Regional preview"
 msgstr "Regionale foarbyld"
@@ -359,29 +353,17 @@ msgstr "Sykje op namme of koade"
 msgid "Clear search"
 msgstr "Sykje wiskje"
 
-msgid "Keyboard layout unavailable"
-msgstr "Toetsenbordsûnderlinge net beskikber"
-
 msgid "Partially translated · English fallback"
 msgstr "Dielwiis oerset · Ingelske fallback"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux sil Ingelsk brûke wêr't oersettings net beskikber binne"
 
-msgid "Resume setup with the original user name"
-msgstr "Set de ynstelling wer troch mei de oarspronklike brûkersnamme"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Kies in brûkersnamme dy't noch net brûkt wurdt"
-
-msgid "Power Off"
-msgstr "Útskeakelje"
-
-msgid "Shut down"
-msgstr "Útskeakelje"
-
 msgid "Connections"
 msgstr "Ferbinings"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -392,8 +374,8 @@ msgstr "Netwurk útskeakele"
 msgid "No network adapters found"
 msgstr "Gjin netwurkadapteren fûn"
 
-msgid "Refresh"
-msgstr "Fernije"
+msgid "Scan"
+msgstr "Sykje"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Brûk de hardware-skeakel om Wi-Fi yn te skeakeljen."
@@ -413,9 +395,6 @@ msgstr "Bedriuws-Wi-Fi…"
 msgid "Available networks"
 msgstr "Beskikbere netwurken"
 
-msgid "Scan"
-msgstr "Sykje"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan konfigurearret ferbûne ferbinings automatysk."
 
@@ -431,11 +410,14 @@ msgstr "WireGuard-konfiguraasje ymportearje…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Gjin VPN-ferbinings noch. Ymportearje in WireGuard-klientkonfiguraasje om der"
-" ien by te fûgjen."
+"Gjin VPN-ferbinings noch. Ymportearje in WireGuard-klientkonfiguraasje om "
+"der ien by te fûgjen."
 
 msgid "VPN connection"
 msgstr "VPN-ferbining"
+
+msgid "Connected"
+msgstr "Ferbûn"
 
 msgid "Connecting…"
 msgstr "Ferbine…"
@@ -443,8 +425,25 @@ msgstr "Ferbine…"
 msgid "Connection failed"
 msgstr "Ferbining mislearre"
 
+msgid "Disconnected"
+msgstr "Net ferbûn"
+
 msgid "Remove"
 msgstr "Fuortsmite"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} wurdt fuortsmiten út de list. It ymportearre bestân bliuwt op syn "
+"plak, sadat jo it wer tafoegje kinne."
+
+msgid "Remove this VPN connection?"
+msgstr "Dizze VPN-ferbining fuortsmite?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Der ûntbrekt in [Interface]-wearde yn de konfiguraasje"
 
 msgid "Open"
 msgstr "Iepenje"
@@ -452,14 +451,61 @@ msgstr "Iepenje"
 msgid "Import WireGuard configuration"
 msgstr "WireGear-ynstelling ymportearje"
 
+msgid "Cannot read the configuration"
+msgstr "De konfiguraasje kin net lêzen wurde"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "De konfiguraasje moat UTF-8-tekst wêze"
+
+msgid "The configuration file is too large"
+msgstr "It konfiguraasjebestân is te grut"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; in WireGuard-kliïntkonfiguraasje mei [Interface] en [Peer] waard "
+"ferwachte"
+
 msgid "Confirm VPN connection"
 msgstr "VPN-ferbining befêstigje"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Besjoch de tunnel foardat der opbewarre wurdt. ConnMan bewarret it en ferbynt"
-" op fersyk."
+"Besjoch de tunnel foardat der opbewarre wurdt. ConnMan bewarret it en "
+"ferbynt op fersyk."
+
+msgid "Name"
+msgstr "Namme"
+
+msgid "Endpoint host"
+msgstr "Einpunt-host"
+
+msgid "Private key"
+msgstr "Priveesleutel"
+
+msgid "Server public key"
+msgstr "Publike sleutel fan de tsjinner"
+
+msgid "Tunnel address"
+msgstr "Tunneladres"
+
+msgid "Allowed IPs"
+msgstr "Tastiene IP’s"
+
+msgid "Preshared key (optional)"
+msgstr "Foarôf dield sleutel (opsjoneel)"
+
+msgid "Local port (optional)"
+msgstr "Lokale poarte (opsjoneel)"
+
+msgid "Endpoint port (optional)"
+msgstr "Poarte fan it einpunt (opsjoneel)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive-sekonden (opsjoneel)"
 
 msgid "Save VPN connection"
 msgstr "VPN-ferbining bewarje"
@@ -479,6 +525,12 @@ msgstr "Gjin Wi-Fi netwurken fûn"
 msgid "No wired connections"
 msgstr "Gjin bedraade ferbiningen"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Noch {count} netwurk is net werjûn"
+msgstr[1] "Noch {count} netwurken binne net werjûn"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ferifikaasje"
 
@@ -492,12 +544,31 @@ msgstr "Wachtwurd"
 msgid "Join hidden Wi-Fi"
 msgstr "Trek by ferburgen Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Netwurnamme (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lit it wachtwurd leech foar in iepen netwurk. De eksakte netwurknamme is "
 "nedich."
+
+msgid "Connection"
+msgstr "Ferbining"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Aktuele IPv4: {v4}\n"
+"Aktuele IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Net beskikber"
 
 msgid "Connect automatically"
 msgstr "Automatysk ferbine"
@@ -508,8 +579,33 @@ msgstr "Adressen, DNS en proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adres"
+
+msgid "Netmask"
+msgstr "Netmasker"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gateway"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adres"
+
+msgid "Prefix length"
+msgstr "Prefikslingte"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gateway"
+
+msgid "DNS servers"
+msgstr "DNS-tsjinners"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Sykdomeinen"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -521,6 +617,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Proxytsjinners"
+
+msgid "Proxy exceptions"
+msgstr "Proxy-útsonderingen"
+
 msgid "Apply connection settings"
 msgstr "Ferbiningsynstellingen tapasse"
 
@@ -529,6 +634,38 @@ msgstr "Bykomende routes…"
 
 msgid "Forget this connection"
 msgstr "Dizze ferbining fergette"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} wurdt fergetten, tegearre mei it bewarre wachtwurd. Jo moatte it "
+"op 'e nij ynfiere om wer ferbining te meitsjen."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatysk (DHCP)"
+
+msgid "Manual"
+msgstr "Hânmatich"
+
+msgid "Disabled"
+msgstr "Utskeakele"
+
+msgid "Automatic"
+msgstr "Automatysk"
+
+msgid "Automatic (PAC)"
+msgstr "Automatysk (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikaat"
 
 msgid "Additional routes"
 msgstr "Bykomende routes"
@@ -540,11 +677,35 @@ msgstr ""
 "Routes wurde bewarre foar dizze ferbining en weromsetten as er ferbûn is. "
 "Allinnich routes makke troch UFlinux Ynstellingen wurde fuortsmiten."
 
+msgid "Reading the routes on this connection…"
+msgstr "Routes fan dizze ferbining lêze…"
+
 msgid "Add route"
 msgstr "Route tafoegje"
 
 msgid "Save additional routes"
 msgstr "Bykomende routes bewarje"
+
+msgid "Every route needs a destination address."
+msgstr "Elke route hat in bestimmingadres nedich."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "In routemetriek is in hiel getal, lykas 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "De al bewarre routes foar dizze ferbining koene net lêzen wurde."
+
+msgid "Read the saved routes again"
+msgstr "Bewarre routes op 'e nij lêze"
+
+msgid "Destination (CIDR)"
+msgstr "Bestimming (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (opsjoneel)"
+
+msgid "Metric"
+msgstr "Metriek"
 
 msgid "Remove route"
 msgstr "Route fuortsmite"
@@ -570,6 +731,9 @@ msgstr "Bestân kieze…"
 msgid "Import certificate or private key"
 msgstr "Sertifikaat of privee sleutel ymportearje"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikaat kin net lêzen wurde"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Bedriuws-Wi-Fi"
 
@@ -580,15 +744,54 @@ msgstr ""
 "Serverferifikaasje is nedich. Freegje it CA-sertifikaat en it serverdomein "
 "oan by jo netwurkadministrear."
 
+msgid "Network name"
+msgstr "Netwurnamme"
+
 msgid "Authentication"
 msgstr "Ferifikaasje"
+
+msgid "Identity"
+msgstr "Identiteit"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonime identiteit (opsjoneel)"
+
+msgid "Server domain"
+msgstr "Tsjinnerdomein"
+
+msgid "CA certificate"
+msgstr "CA-sertifikaat"
+
+msgid "Client certificate (TLS)"
+msgstr "Client-sertifikaat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Client-sleutel (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Wachtwurd fan kaai (opsjoneel)"
 
 msgid "Save enterprise profile"
 msgstr "Bedriuwsprofiel bewarje"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Nei it bewarjen, sken en ferbin mei de ferbininglist. ConnMan behearket de "
 "ferbining; iwd lit it beskerme profiel lêze."
+
+msgid "Resume setup with the original user name"
+msgstr "Set de ynstelling wer troch mei de oarspronklike brûkersnamme"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Kies in brûkersnamme dy't noch net brûkt wurdt"
+
+#~ msgid "Refresh"
+#~ msgstr "Fernije"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Typ hjir om jo tasterbied te testen"
+
+#~ msgid "Power Off"
+#~ msgstr "Útskeakelje"

@@ -86,7 +86,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     backend(app, parent);
     shortcuts(parent);
 
-    let reset = group(parent, "");
+    let reset = group(parent, NO_TEXT);
     reset.set_description(Some(&crate::widgets::tr(
         "Restore all capture and recording options to their original values.",
     )));
@@ -110,8 +110,8 @@ fn screenshots(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<d
     let destination = group(parent, "Storage");
     let parent = &group(parent, "Screenshots");
     let formats = [
-        (CaptureFormat::Webp, "WebP (smaller files)"),
-        (CaptureFormat::Png, "PNG (lossless)"),
+        (CaptureFormat::Webp, mark("WebP (smaller files)")),
+        (CaptureFormat::Png, mark("PNG (lossless)")),
         (CaptureFormat::Jpeg, "JPEG"),
     ];
     let labels = formats
@@ -157,7 +157,7 @@ fn screenshots(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<d
         }
     }));
     let picker = gtk::Button::from_icon_name("folder-open-symbolic");
-    picker.set_tooltip_text(Some(&tr("Choose save location")));
+    crate::pages::flyout::named(&picker, &tr("Choose save location"));
     picker.set_valign(gtk::Align::Center);
     folder.add_suffix(&picker);
     let weak = Rc::downgrade(app);
@@ -188,7 +188,7 @@ fn screenshots(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<d
         let path = field_text(entry);
         if !path.is_empty() && (!std::path::Path::new(&path).is_absolute() || path.len() > 4096) {
             if let Some(app) = weak.upgrade() {
-                app.error("Enter an absolute folder path.");
+                app.error(mark("Enter an absolute folder path."));
             }
             return;
         }
@@ -227,7 +227,7 @@ fn screenshots(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<d
 
     let (delay, _) = spin(
         parent,
-        "Delay before capture (seconds)",
+        mark("Delay before capture (seconds)"),
         0.,
         MAX_DELAY_SECONDS as f64,
         draft.draft.borrow().delay_seconds as f64,
@@ -339,7 +339,7 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
 
     let (fps, _) = spin(
         parent,
-        "Frame rate (frames per second)",
+        mark("Frame rate (frames per second)"),
         1.,
         MAX_FPS as f64,
         draft.draft.borrow().fps as f64,
@@ -361,7 +361,7 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
     // backend frontend, so its row is revealed only when that preset is selected.
     let (bitrate, bitrate_row) = spin(
         parent,
-        "Bitrate (kilobits per second)",
+        mark("Bitrate (kilobits per second)"),
         1.,
         MAX_BITRATE_KBPS as f64,
         draft.draft.borrow().bitrate_kbps as f64,
@@ -419,7 +419,7 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
         &box_,
         &draft,
         &send,
-        "Video codec",
+        mark("Video codec"),
         CaptureCapabilities::video_codec_list,
         video_codec_label,
         |p| p.video_codec.clone(),
@@ -441,7 +441,7 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
     let labels = std::iter::once(tr("Backend default").to_string())
         .chain(codecs.iter().map(|c| tr(c.label()).to_string()))
         .collect::<Vec<_>>();
-    let codec = dropdown(&box_, "Audio codec", &labels);
+    let codec = dropdown(&box_, mark("Audio codec"), &labels);
     bind_dropdown(draft, &codec, move |state| {
         match state.screen_capture.audio_codec {
             None => 0,
@@ -472,7 +472,7 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
         .iter()
         .map(|m| tr(m.label()).to_string())
         .collect::<Vec<_>>();
-    let mode = dropdown(&box_, "Frame rate mode", &labels);
+    let mode = dropdown(&box_, mark("Frame rate mode"), &labels);
     bind_dropdown(draft, &mode, move |state| {
         modes
             .iter()
@@ -493,7 +493,7 @@ fn recording(app: &Rc<App>, parent: &gtk::Box, draft: &Rc<Editor>, send: &Rc<dyn
         .iter()
         .map(|r| tr(r.label()).to_string())
         .collect::<Vec<_>>();
-    let range = dropdown(&box_, "Colour range", &labels);
+    let range = dropdown(&box_, mark("Colour range"), &labels);
     bind_dropdown(draft, &range, move |state| {
         ranges
             .iter()
@@ -521,20 +521,25 @@ fn backend(app: &Rc<App>, parent: &gtk::Box) {
             let caps = &state.capture_capabilities;
             highlight_icon(&status, caps.backend_available);
             if caps.backend_available {
-                status.set_subtitle(&format!(
-                    "{} — {} image formats, {} codecs, {} containers",
-                    tr("Available"),
-                    caps.image_formats.len(),
-                    caps.video_codec_list().len(),
-                    caps.container_list().len()
-                ));
+                status.set_subtitle(
+                    &tr("{state} — {formats} image formats, {codecs} codecs, {containers} containers")
+                        .replace("{state}", &tr("Available"))
+                        .replace("{formats}", &caps.image_formats.len().to_string())
+                        .replace("{codecs}", &caps.video_codec_list().len().to_string())
+                        .replace(
+                            "{containers}",
+                            &caps.container_list().len().to_string(),
+                        ),
+                );
             } else {
                 status.set_subtitle(&tr(match caps.backend_installed {
                     Some(true) => {
-                        "Installed. Recording capabilities could not be detected for this session."
+                        mark("Installed. Recording capabilities could not be detected for this session.")
                     }
-                    Some(false) => "Not installed. Install gpu-screen-recorder to record video.",
-                    None => "Checking the recorder…",
+                    Some(false) => {
+                        mark("Not installed. Install gpu-screen-recorder to record video.")
+                    }
+                    None => mark("Checking the recorder…"),
                 }));
             }
         }
@@ -557,9 +562,9 @@ fn backend(app: &Rc<App>, parent: &gtk::Box) {
 fn shortcuts(parent: &gtk::Box) {
     let shortcuts = group(parent, "Keyboard shortcuts");
     for (keys, action) in [
-        ("Print Screen", "Open the capture tool"),
-        ("Shift + Print Screen", "Start a screen recording"),
-        ("Ctrl + Print Screen", "Start a screen recording"),
+        ("Print Screen", mark("Open the capture tool")),
+        ("Shift + Print Screen", mark("Start a screen recording")),
+        ("Ctrl + Print Screen", mark("Start a screen recording")),
     ] {
         let row = info(action, "", "");
         let shortcut = adw::ShortcutLabel::new(match keys {

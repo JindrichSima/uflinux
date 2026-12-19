@@ -21,32 +21,6 @@ msgstr "uflinux-install: epäonnistunut vaihe ei jättänyt jälkeäkään"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: epäonnistunut vaihe pysähtyi kohdassa:"
 
-msgid "Unsupported root filesystem"
-msgstr "Tukematon juuritiedostojärjestelmä"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Käytössä oleva ydin ei voi liittää tiedostojärjestelmää {requested}. Tässä "
-"tietokoneessa asennukseen voi käyttää seuraavia tiedostojärjestelmiä: "
-"{supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Käytössä oleva ydin ei voi liittää tiedostojärjestelmää {requested}, eikä "
-"yhtään asennusohjelman tukemaa juuritiedostojärjestelmää ole käytettävissä"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Käytössä oleva ydin ei tue yhtäkään näistä tiedostojärjestelmistä: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: asennuskohteesta puuttuu var/log/apk.log"
 
@@ -71,8 +45,8 @@ msgstr "Polkuun {path} on liitettävä tiedostojärjestelmä tyyppiä {filesyste
 #, python-brace-format
 msgid "{path} must be writable and have a filesystem UUID"
 msgstr ""
-"Polkuun {path} on voitava kirjoittaa ja sen tiedostojärjestelmällä on oltava"
-" UUID"
+"Polkuun {path} on voitava kirjoittaa ja sen tiedostojärjestelmällä on oltava "
+"UUID"
 
 #, python-brace-format
 msgid "{path} must be backed by a block device"
@@ -98,6 +72,11 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Suorita asennusohjelma live-istunnossa komennolla doas"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"OEM-asennuksessa henkilökohtaiset asetukset määritetään ensimmäisellä "
+"käynnistyskerralla"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Valitse tavallinen käyttäjätunnus, joka ei ole root, live tai greetd"
 
@@ -112,10 +91,9 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "Polussa /boot on oltava erillinen tiedostojärjestelmä"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"Asennuskohteen juurihakemiston on oltava tyhjä, lukuun ottamatta hakemistoja"
-" boot ja lost+found"
+"Kohdejuuren on oltava tyhjä paitsi home-, boot- ja lost+found-kansioita"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -149,8 +127,7 @@ msgid "--boot-disk must identify a whole disk, not a partition"
 msgstr "Valitsimen --boot-disk on osoitettava koko levyyn eikä osioon"
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
-msgstr ""
-"Käynnistyslatainta ei kirjoiteta levylle, jolla on liitetty live-media"
+msgstr "Käynnistyslatainta ei kirjoiteta levylle, jolla on liitetty live-media"
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr ""
@@ -166,16 +143,15 @@ msgstr "BIOS-käynnistyslevyn osiotaulua ei voi tarkistaa"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS-tilassa polun /boot tiedostojärjestelmän on oltava FAT32"
 
+msgid "Target home must be empty"
+msgstr "Kohdehome-kansion on oltava tyhjä"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA-laitteisto on muuttunut tarkistuksen jälkeen"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
-"UEFI-muuttujat eivät ole käytettävissä; käynnistä asennusohjelma UEFI-"
-"tilassa"
-
-msgid "Unsupported software suite"
-msgstr "Tukematon ohjelmistopaketti"
+"UEFI-muuttujat eivät ole käytettävissä; käynnistä asennusohjelma UEFI-tilassa"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Allekirjoitettu asennusmedian pakettivarasto ei ole käytettävissä"
@@ -183,38 +159,23 @@ msgstr "Allekirjoitettu asennusmedian pakettivarasto ei ole käytettävissä"
 msgid "Installation media is missing its kernel repository"
 msgstr "Asennusmediasta puuttuu ytimen pakettivarasto"
 
-msgid "Preparing storage"
-msgstr "Valmistellaan tallennustilaa"
-
-msgid "Installing base system"
-msgstr "Asennetaan perusjärjestelmä"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Asennetaan NVIDIA-ajurit"
-
-msgid "Installing software suites"
-msgstr "Asennetaan ohjelmistopaketteja"
-
-msgid "Configuring the system"
-msgstr "Määritetään järjestelmän asetuksia"
-
-msgid "Finishing installation"
-msgstr "Viimeistellään asennusta"
-
-msgid "Could not install optional software"
-msgstr "Valinnaisia ohjelmistoja ei voitu asentaa"
-
-msgid "Retry? [y/N] "
-msgstr "Yritetäänkö uudelleen? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA-ydin puuttuu"
+msgid "Signed installation media index is missing"
+msgstr "Asennusmedian allekirjoitettu hakemisto puuttuu"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA-initramfs puuttuu"
 
 msgid "Unexpected boot menu layout"
 msgstr "Odottamaton käynnistysvalikon rakenne"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Odottamaton NVIDIA GPU:n lukituksen poiston oletus"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Tallennettuja verkk asetuksia ei voitu siirtää. Määritä yhteys Asetuksissa."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -234,8 +195,7 @@ msgid "Invalid installer target"
 msgstr "Virheellinen asennuskohde"
 
 msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"Asenna liitetyille, valmiiksi alustetuille osioille alustamatta niitä."
+msgstr "Asenna liitetyille, valmiiksi alustetuille osioille alustamatta niitä."
 
 msgid "Options"
 msgstr "Valitsimet"
@@ -245,6 +205,11 @@ msgstr "Näytä tämä ohje ja lopeta."
 
 msgid "Mount point of the installation root."
 msgstr "Asennuksen juuritiedostojärjestelmän liitospiste."
+
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"Anna laitteen omistajan viimeistellä käyttöönotto ensimmäisellä "
+"käynnistyskerralla."
 
 msgid "User name for the new account."
 msgstr "Uuden tilin käyttäjätunnus."
@@ -258,24 +223,21 @@ msgstr "Koko levy, jolle käynnistyslatain kirjoitetaan."
 msgid "Select the boot mode."
 msgstr "Valitse käynnistystapa."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr ""
-"Juuritiedostojärjestelmä. Jos sitä ei määritetä, valitaan ytimen tukema "
-"tiedostojärjestelmä ja suositaan XFS:ää"
-
 msgid "Print the installation plan and exit."
 msgstr "Tulosta asennussuunnitelma ja poistu."
 
-msgid ""
-"Download a software suite after installing from media. May be repeated."
+msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
-"Lataa ohjelmistokokoelma asennusmedialta asentamisen jälkeen. Valitsimen voi"
-" antaa useita kertoja."
+"Lataa ohjelmistokokoelma asennusmedialta asentamisen jälkeen. Valitsimen voi "
+"antaa useita kertoja."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Ei verkkoyhteyttä. Asenna NVIDIA-ajuri myöhemmin asetuksista."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Tallennetut verkk asetukset ja tunnistetiedot kopioidaan tähän "
+"tietokoneeseen."
 
 #, python-brace-format
 msgid ""
@@ -307,52 +269,84 @@ msgstr "Salasanat eivät täsmää"
 msgid "Another UFLinux installation is already running"
 msgstr "Toinen UFLinux-asennus on jo käynnissä"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Asennus on valmis. Irrota kohteen tiedostojärjestelmät ennen "
 "uudelleenkäynnistystä."
 
+msgid "Unsupported software suite"
+msgstr "Tukematon ohjelmistopaketti"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"OEM-asennuksessa henkilökohtaiset asetukset määritetään ensimmäisellä "
-"käynnistyskerralla"
+msgid "Preparing storage"
+msgstr "Valmistellaan tallennustilaa"
 
-msgid "Setup is not pending"
-msgstr "Käyttöönottoa ei ole odottamassa"
+msgid "Installing base system"
+msgstr "Asennetaan perusjärjestelmä"
 
-msgid "Resume setup with the original user name"
-msgstr "Jatka käyttöönottoa alkuperäisellä käyttäjätunnuksella"
+msgid "Installing NVIDIA drivers"
+msgstr "Asennetaan NVIDIA-ajurit"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Valitse käyttäjätunnus, joka ei ole vielä käytössä"
+msgid "Installing software suites"
+msgstr "Asennetaan ohjelmistopaketteja"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Anna laitteen omistajan viimeistellä käyttöönotto ensimmäisellä "
-"käynnistyskerralla."
+msgid "Configuring the system"
+msgstr "Määritetään järjestelmän asetuksia"
 
-msgid "Signed installation media index is missing"
-msgstr "Asennusmedian allekirjoitettu hakemisto puuttuu"
+msgid "Finishing installation"
+msgstr "Viimeistellään asennusta"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Tallennettuja verkk asetuksia ei voitu siirtää. Määritä yhteys Asetuksissa."
+msgid "Could not install optional software"
+msgstr "Valinnaisia ohjelmistoja ei voitu asentaa"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Tallennetut verkk asetukset ja tunnistetiedot kopioidaan tähän "
-"tietokoneeseen."
+msgid "Retry? [y/N] "
+msgstr "Yritetäänkö uudelleen? [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Kohdejuuren on oltava tyhjä paitsi home-, boot- ja lost+found-kansioita"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Tukematon juuritiedostojärjestelmä"
 
-msgid "Target home must be empty"
-msgstr "Kohdehome-kansion on oltava tyhjä"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Käytössä oleva ydin ei voi liittää tiedostojärjestelmää {requested}. "
+#~ "Tässä tietokoneessa asennukseen voi käyttää seuraavia "
+#~ "tiedostojärjestelmiä: {supported}"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Odottamaton NVIDIA GPU:n lukituksen poiston oletus"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Käytössä oleva ydin ei voi liittää tiedostojärjestelmää {requested}, eikä "
+#~ "yhtään asennusohjelman tukemaa juuritiedostojärjestelmää ole käytettävissä"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Käytössä oleva ydin ei tue yhtäkään näistä tiedostojärjestelmistä: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Asennuskohteen juurihakemiston on oltava tyhjä, lukuun ottamatta "
+#~ "hakemistoja boot ja lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA-ydin puuttuu"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Juuritiedostojärjestelmä. Jos sitä ei määritetä, valitaan ytimen tukema "
+#~ "tiedostojärjestelmä ja suositaan XFS:ää"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Käyttöönottoa ei ole odottamassa"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Jatka käyttöönottoa alkuperäisellä käyttäjätunnuksella"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Valitse käyttäjätunnus, joka ei ole vielä käytössä"

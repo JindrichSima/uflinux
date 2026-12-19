@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Shut down"
+msgstr "Apagar"
+
+msgid "Installer request too large"
+msgstr "Solicitude do instalador demasiado grande"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Outra instalación de UFlinux xa está en curso"
+
 msgid "Unsupported drive"
 msgstr "Unidade non admitida"
 
@@ -30,18 +42,6 @@ msgstr "Non se puido verificar a dispoñibilidade da unidade"
 msgid "Invalid installer request"
 msgstr "Solicitude de instalador non válida"
 
-msgid "The boot partition must be FAT32"
-msgstr "A partición de arranque debe ser FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC require unha partición de arranque PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Non se poden inspeccionar as particións de BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "A unidade non ten un esquema de arranque BIOS compatible"
-
 msgid "Disk changed since review; review storage again"
 msgstr "O disco cambiou desde a revisión; revise o almacenamento de novo"
 
@@ -53,9 +53,6 @@ msgstr "A partición obxectivo cambiou"
 
 msgid "Unsupported filesystem"
 msgstr "Sistema de ficheiros non admitido"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Outra instalación de UFlinux xa está en curso"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "O backend do instalador require a sesión en vivo de UFlinux"
@@ -96,9 +93,6 @@ msgstr "Rematando a instalación"
 msgid "Installation complete"
 msgstr "Instalación completada"
 
-msgid "Installer request too large"
-msgstr "Solicitude do instalador demasiado grande"
-
 msgid "Invalid backend operation"
 msgstr "Operación de backend non válida"
 
@@ -136,17 +130,11 @@ msgstr ""
 "Selecciona un disco con espazo para unha raíz de 8 GiB e as particións de "
 "arranque"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Selecciona particións de raíz e de arranque compatibles e separadas no disco"
-" seleccionado"
+msgid "Unsupported storage mode"
+msgstr "Modo de almacenamento non soportado"
 
 msgid "Select an available drive"
 msgstr "Selecciona un disco dispoñible"
-
-msgid "Select a prepared root partition"
-msgstr "Seleccionar unha partición raíz preparada"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Elixir unha rexión e un dispoñimento de teclado válidos"
@@ -166,22 +154,23 @@ msgstr "Disco"
 msgid "Installation method"
 msgstr "Método de instalación"
 
-msgid "Root filesystem"
-msgstr "Sistema de ficheiros raíz"
+msgid "Erase disk and install UFlinux"
+msgstr "Borrar o disco e instalar UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"O sistema e o home comparten espazo dispoñible en volumes finos XFS "
+"separados."
 
 msgid "Boot layout"
 msgstr "Dispoñimento de arranque"
-
-msgid "Root and boot"
-msgstr "Raíz e arranque"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Partición do sistema EFI (1 GiB)"
 
 msgid "BIOS boot partition (1 MiB) and boot filesystem (1 GiB)"
 msgstr ""
-"Partición de arranque BIOS (1 MiB) e sistema de ficheiros de arranque (1 "
-"GiB)"
+"Partición de arranque BIOS (1 MiB) e sistema de ficheiros de arranque (1 GiB)"
 
 msgid "PReP partition (8 MiB) and boot filesystem (1 GiB)"
 msgstr "Partición PReP (8 MiB) e sistema de ficheiros de arranque (1 GiB)"
@@ -213,6 +202,13 @@ msgid "None"
 msgstr "Ningunha"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux descargará o controlador NVIDIA. Reinicia despois da configuración "
+"para usalo. O kernel estándar segue dispoñible no menú de arranque."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -225,11 +221,54 @@ msgstr "Sen conexión. Instale o controlador NVIDIA máis adiante nos Ajustes."
 msgid "NVIDIA graphics detected"
 msgstr "Detectáronse gráficos NVIDIA"
 
+msgid "Invalid user name"
+msgstr "Nome de usuario non válido"
+
+msgid "Invalid hostname"
+msgstr "O nome do host non é válido"
+
+msgid "Invalid display name"
+msgstr "Nome para amosar non válido"
+
+msgid "Invalid password"
+msgstr "Contrasinal non válido"
+
 msgid "Could not inspect disks."
 msgstr "Non foi posible inspeccionar os discos."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Fallou a instalación. O destino pode estar incompleto."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"As configuracións de rede e as credenciais gardadas copiaranse a este "
+"ordenador."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Non se puideron transferir as configuracións de rede gardadas. Configure a "
+"súa conexión nas Preferencias."
+
+msgid "OEM installation"
+msgstr "Instalación OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Instale UFlinux agora. O propietario configurará a súa conta, o idioma e as "
+"aplicacións no primeiro arranque."
+
+msgid "Shut Down"
+msgstr "Apagar"
+
+msgid "Network unavailable"
+msgstr "Rede non dispoñible"
+
+msgid "Connection failed. Try again."
+msgstr "Fallou a conexión. Tente de novo."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -323,6 +362,9 @@ msgstr "Instalando conxuntos de software"
 msgid "Configuring the system"
 msgstr "Configurando o sistema"
 
+msgid "Display language"
+msgstr "Idioma de pantalla"
+
 msgid "Open Live Shell"
 msgstr "Abrir a shell en vivo"
 
@@ -334,12 +376,6 @@ msgstr "Seguir o idioma da pantalla"
 
 msgid "Find a city or time zone"
 msgstr "Buscar unha cidade ou zona horaria"
-
-msgid "Root partition"
-msgstr "Partición raíz"
-
-msgid "Boot partition"
-msgstr "Partición de arranque"
 
 msgid "Looking for disks…"
 msgstr "Buscando discos…"
@@ -400,19 +436,11 @@ msgstr "› Revisar os cambios no disco · ←→ Desprazar"
 msgid "  Review disk changes"
 msgstr "  Revisar os cambios no disco"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr ""
-"É posible que se substitúan os ficheiros de arranque e os sectores do "
-"cargador de arranque."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Borrarase todos os datos do disco seleccionado."
 
 msgid "No matching time zones"
 msgstr "Non hai zonas horarias coincidentes"
-
-msgid "Display language"
-msgstr "Idioma de pantalla"
 
 msgid "Use the live system from the command line."
 msgstr "Usa o sistema en vivo desde a liña de comandos."
@@ -457,11 +485,17 @@ msgstr "Tradución dispoñible"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Mover · Enter Seleccionar · Esc Cancelar"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Borrar o disco e instalar UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Deseño de teclado non dispoñible"
 
-msgid "Use prepared partitions"
-msgstr "Usar particións preparadas"
+msgid "Connect to a network"
+msgstr "Conectar a unha rede"
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "Continue offline"
+msgstr "Continuar sen conexión"
 
 msgid "Try UFlinux"
 msgstr "Probar UFlinux"
@@ -474,6 +508,12 @@ msgstr "Detalles da instalación"
 
 msgid "Steps"
 msgstr "Pasos"
+
+msgid "Return to installer"
+msgstr "Volver ao instalador"
+
+msgid "Power"
+msgstr "Energía"
 
 msgid "Regional preview"
 msgstr "Vista previa rexional"
@@ -507,166 +547,20 @@ msgstr "Buscar por nome ou código"
 msgid "Clear search"
 msgstr "Limpar a busca"
 
-msgid "Keyboard layout unavailable"
-msgstr "Deseño de teclado non dispoñible"
-
 msgid "Partially translated · English fallback"
 msgstr "Tradución parcial · recurso en inglés"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux usará o inglés onde non haxa traducións dispoñibles"
 
-msgid "Install UFlinux on this computer"
-msgstr "Instalar UFlinux neste ordenador"
-
-msgid "Setup is not pending"
-msgstr "Non hai configuración pendente"
-
-msgid "Setup complete"
-msgstr "Configuración completada"
-
-msgid "OEM installation"
-msgstr "Instalación OEM"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Instale UFlinux agora. O propietario configurará a súa conta, o idioma e as "
-"aplicacións no primeiro arranque."
-
-msgid "Get Started"
-msgstr "Comezar"
-
-msgid "Shut Down"
-msgstr "Apagar"
-
-msgid "Finish setup"
-msgstr "Rematar a configuración"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr ""
-"A configuración está activa noutro consola. Remátela alí ou volva a Benvida."
-
-msgid "Continue"
-msgstr "Continuar"
-
-msgid "Connect to a network"
-msgstr "Conectar a unha rede"
-
-msgid "Getting ready"
-msgstr "Preparando"
-
-msgid "Network unavailable"
-msgstr "Rede non dispoñible"
-
-msgid "Connection failed. Try again."
-msgstr "Fallou a conexión. Tente de novo."
-
-msgid "Connect"
-msgstr "Conectar"
-
-msgid "Turn on Wi-Fi"
-msgstr "Activar Wi-Fi"
-
-msgid "Scan for networks"
-msgstr "Buscar redes"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "Continuar sen conexión"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"A configuración continuará en inglés. O seu escritorio usará o idioma "
-"seleccionado."
-
-msgid "Type here to test your keyboard"
-msgstr "Escriba aquí para probar o seu teclado"
-
-msgid "Sign in with your new account to continue."
-msgstr "Inicie sesión coa súa nova conta para continuar."
-
-msgid "UFlinux Setup"
-msgstr "Configuración de UFlinux"
-
-msgid "Power"
-msgstr "Energía"
-
-msgid "Restart"
-msgstr "Reiniciar"
-
-msgid "Choose your language to get started."
-msgstr "Escolle o seu idioma para comezar."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "Escolle como se amosan as datas, as horas e os números."
-
-msgid "Try your keyboard before entering a password."
-msgstr "Proba o teu teclado antes de introducir un contrasinal."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr "Conéctese agora para descargar aplicacións ou continúe sen conexión."
-
-msgid "Use at least eight characters for your password."
-msgstr "Use polo menos oito caracteres para o seu contrasinal."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "Escolle as aplicacións que desexa. Sempre pode engadir máis despois."
-
-msgid "Select a setting to change it."
-msgstr "Seleccione unha configuración para cambiala."
-
-msgid "You're all set"
-msgstr "Está todo listo"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "O seu escritorio UFlinux está listo."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr ""
-"Mantén o seu ordenador conectado á corrente ata que remate a configuración."
-
-msgid "Connected"
-msgstr "Conectado"
-
-msgid "Disconnected"
-msgstr "Desconectado"
+msgid "Connections"
+msgstr "Conexións"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "Nome de usuario non válido"
-
-msgid "Invalid display name"
-msgstr "Nome para amosar non válido"
-
-msgid "Invalid password"
-msgstr "Contrasinal non válido"
-
-msgid "Invalid hostname"
-msgstr "O nome do host non é válido"
-
-msgid "Network"
-msgstr "Rede"
-
-msgid "Return to installer"
-msgstr "Volver ao instalador"
-
-msgid "Power Off"
-msgstr "Apagar"
-
-msgid "Shut down"
-msgstr "Apagar"
-
-msgid "Connections"
-msgstr "Conexións"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -677,8 +571,8 @@ msgstr "Rede desactivada"
 msgid "No network adapters found"
 msgstr "Non se atoparon adaptadores de rede"
 
-msgid "Refresh"
-msgstr "Actualizar"
+msgid "Scan"
+msgstr "Escanear"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Use o interruptor de hardware para activar Wi-Fi."
@@ -698,11 +592,11 @@ msgstr "Empresarial Wi-Fi…"
 msgid "Available networks"
 msgstr "Redes dispoñibles"
 
-msgid "Scan"
-msgstr "Escanear"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan configura as conexións por cable automaticamente."
+
+msgid "Connect"
+msgstr "Conectar"
 
 msgid "Disconnect"
 msgstr "Desconectar"
@@ -722,20 +616,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Conexión VPN"
 
+msgid "Connected"
+msgstr "Conectado"
+
 msgid "Connecting…"
 msgstr "Conectando…"
 
 msgid "Connection failed"
 msgstr "A conexión fallou"
 
+msgid "Disconnected"
+msgstr "Desconectado"
+
 msgid "Remove"
 msgstr "Eliminar"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} eliminarase da lista. O ficheiro que importaches queda onde está, "
+"polo que podes volvelo a engadir."
+
+msgid "Remove this VPN connection?"
+msgstr "Retirar esta conexión VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Á configuración fáltalle un valor [Interface]"
 
 msgid "Open"
 msgstr "Abrir"
 
 msgid "Import WireGuard configuration"
 msgstr "Importar configuración de WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Non se pode ler a configuración"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "A configuración debe ser texto UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "O ficheiro de configuración é demasiado grande"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; agardábase unha configuración de cliente WireGuard con [Interface] "
+"e [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Confirmar conexión VPN"
@@ -744,6 +675,36 @@ msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
 "Revise o túnel antes de gardar. ConnMan gárdao e conéctase baixo demanda."
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Endpoint host"
+msgstr "Servidor do punto final"
+
+msgid "Private key"
+msgstr "Clave privada"
+
+msgid "Server public key"
+msgstr "Chave pública do servidor"
+
+msgid "Tunnel address"
+msgstr "Enderezo do túnel"
+
+msgid "Allowed IPs"
+msgstr "IP permitidas"
+
+msgid "Preshared key (optional)"
+msgstr "Clave precompartida (opcional)"
+
+msgid "Local port (optional)"
+msgstr "Porto local (opcional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Porto do punto final (opcional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Segundos de keepalive (opcional)"
 
 msgid "Save VPN connection"
 msgstr "Gardar conexión VPN"
@@ -763,6 +724,12 @@ msgstr "Non se atoparon redes Wi-Fi"
 msgid "No wired connections"
 msgstr "Non hai conexións por cable"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} rede máis non se lista"
+msgstr[1] "{count} redes máis non se listan"
+
 msgid "Wi-Fi authentication"
 msgstr "Autenticación Wi-Fi"
 
@@ -776,12 +743,31 @@ msgstr "Frase de contrasinal"
 msgid "Join hidden Wi-Fi"
 msgstr "Unirse a Wi-Fi oculta"
 
+msgid "Network name (SSID)"
+msgstr "Nome da rede (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
-"Deixe a contrasinal baleira para unha rede aberta. Requírese o nome exacto da"
-" rede."
+"Deixe a contrasinal baleira para unha rede aberta. Requírese o nome exacto "
+"da rede."
+
+msgid "Connection"
+msgstr "Conexión"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 actual: {v4}\n"
+"IPv6 actual: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Non dispoñíbel"
 
 msgid "Connect automatically"
 msgstr "Conectar automaticamente"
@@ -792,8 +778,32 @@ msgstr "Enderezos, DNS e proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Enderezo IPv4"
+
+msgid "Netmask"
+msgstr "Máscara de rede"
+
+msgid "IPv4 gateway"
+msgstr "Porta de enlace IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Enderezo IPv6"
+
+msgid "Prefix length"
+msgstr "Lonxitude do prefixo"
+
+msgid "IPv6 gateway"
+msgstr "Porta de enlace IPv6"
+
+msgid "DNS servers"
+msgstr "Servidores DNS"
+
+msgid "Search domains"
+msgstr "Dominios de busca"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -805,6 +815,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL de PAC"
+
+msgid "Proxy servers"
+msgstr "Servidores proxy"
+
+msgid "Proxy exceptions"
+msgstr "Excepcións do proxy"
+
 msgid "Apply connection settings"
 msgstr "Aplicar a configuración da conexión"
 
@@ -813,6 +832,38 @@ msgstr "Rutas adicionais…"
 
 msgid "Forget this connection"
 msgstr "Esquecer esta conexión"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} esquecerase, xunto co contrasinal gardado para ela. Terás que "
+"volvelo a escribir para reconectar."
+
+msgid "Automatic (DHCP)"
+msgstr "Automático (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Automatic (PAC)"
+msgstr "Automático (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certificado"
 
 msgid "Additional routes"
 msgstr "Rutas adicionais"
@@ -824,11 +875,35 @@ msgstr ""
 "As rutas guárdanse para esta conexión e restáuranse cando se conecta. Só se "
 "eliminan as rutas creadas por UFlinux Ajustes."
 
+msgid "Reading the routes on this connection…"
+msgstr "Lendo as rutas desta conexión…"
+
 msgid "Add route"
 msgstr "Engadir ruta"
 
 msgid "Save additional routes"
 msgstr "Gardar rutas adicionais"
+
+msgid "Every route needs a destination address."
+msgstr "Cada ruta precisa un enderezo de destino."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "A métrica dunha ruta é un número enteiro, como 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Non se puideron ler as rutas xa gardadas para esta conexión."
+
+msgid "Read the saved routes again"
+msgstr "Volver ler as rutas gardadas"
+
+msgid "Destination (CIDR)"
+msgstr "Destino (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Porta de enlace (opcional)"
+
+msgid "Metric"
+msgstr "Métrica"
 
 msgid "Remove route"
 msgstr "Eliminar ruta"
@@ -854,6 +929,9 @@ msgstr "Elixir ficheiro…"
 msgid "Import certificate or private key"
 msgstr "Importar certificado ou chave privada"
 
+msgid "Cannot read certificate"
+msgstr "Non se pode ler o certificado"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Empresa Wi-Fi"
 
@@ -864,42 +942,631 @@ msgstr ""
 "É necesaria a verificación do servidor. Obteña o certificado CA e o dominio "
 "do servidor do seu administrador de rede."
 
+msgid "Network name"
+msgstr "Nome da rede"
+
 msgid "Authentication"
 msgstr "Autenticación"
+
+msgid "Identity"
+msgstr "Identidade"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identidade anónima (opcional)"
+
+msgid "Server domain"
+msgstr "Dominio do servidor"
+
+msgid "CA certificate"
+msgstr "Certificado CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificado de cliente (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Clave de cliente (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Contrasinal da chave (opcional)"
 
 msgid "Save enterprise profile"
 msgstr "Gardar o perfil de empresa"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Despois de gardar, escanee e conéctese usando a lista de conexións. ConnMan "
 "xestionará a conexión; iwd le o perfil protexido."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"As configuracións de rede e as credenciais gardadas copiaranse a este "
-"ordenador."
+msgid "Cannot encode system operation"
+msgstr "Non se pode ler a configuración"
+
+msgid "Invalid system response"
+msgstr "Fuso horario non válido"
+
+msgid "Settings service is already running"
+msgstr "O servizo de axustes xa está en execución"
+
+msgid "The connection is no longer available"
+msgstr "A conexión xa non está dispoñible"
+
+msgid "Invalid ConnMan properties"
+msgstr "Conexión non válida"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Lista de conexións VPN non válida"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Lista de conexións VPN non válida"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Active Wi-Fi antes de buscar"
+
+msgid "Connection disappeared"
+msgstr "A conexión fallou"
+
+msgid "Not a networking operation"
+msgstr "Non é unha operación de rede"
+
+msgid "Invalid authentication response"
+msgstr "Resposta de autenticación non válida"
+
+msgid "Authentication request expired"
+msgstr "Requírese autenticación"
+
+msgid "Invalid desktop preferences"
+msgstr "Preferencias do escritorio non válidas"
+
+msgid "Missing parent directory"
+msgstr "Falta o cartafol pai"
+
+msgid "Unsupported wallpaper image"
+msgstr "Imaxe de fondo de pantalla non admitida"
+
+msgid "No connected display has a usable mode"
+msgstr "Ningunha pantalla conectada ten un modo utilizábel"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Os ocos entre xanelas deben estar entre 0 e 128 píxeles"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Escolla aforro de enerxía, equilibrado ou rendemento"
+
+msgid "Choose mitigations off or auto"
+msgstr "Escolla mitigations off ou auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Escolla amosar ou agochar o menú de arranque"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Escolla boot_menu menu ou hidden"
+
+msgid "ConnMan unavailable"
+msgstr "O Wolf non está dispoñible"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Non se puideron transferir as configuracións de rede gardadas. Configure a "
-"súa conexión nas Preferencias."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Non se atopou a rede oculta. Comprobe o seu nome, o sinal e o estado da radio, e busque de novo."
 
-msgid "Unsupported storage mode"
-msgstr "Modo de almacenamento non soportado"
+msgid "VPN is unavailable"
+msgstr "O audio non está dispoñible"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "División incompleta"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Cada mosaico precisa polo menos o 10% da largura e da altura"
+
+msgid "Invalid split ratio"
+msgstr "Proporción de división non válida"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Unha disposición pode ter até 12 mosaicos"
+
+msgid "Unexpected extra tiles"
+msgstr "Mosaicos adicionais inesperados"
+
+msgid "Invalid activation sensitivity"
+msgstr "Sensibilidade de activación non válida"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Admítense até 24 disposicións"
+
+msgid "Keep at least one layout visible"
+msgstr "Mantega polo menos unha disposición visible"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Use un nome de disposición de 1–48 caracteres"
+
+msgid "Choose a different layout name"
+msgstr "Escolla outro nome para a disposición"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Duplique un preestabelecemento para editalo"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Divida a disposición en polo menos dous mosaicos"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Escolla unha porcentaxe de 0 a 100"
+
+msgid "Invalid connection"
+msgstr "Conexión non válida"
+
+msgid "Invalid Bluetooth device"
+msgstr "Dispositivo Bluetooth non válido"
+
+msgid "Invalid VPN connection"
+msgstr "Conexión VPN non válida"
+
+msgid "Unsupported address property"
+msgstr "Propiedade de enderezo non admitida"
+
+msgid "Unsupported address method"
+msgstr "Método de enderezo non admitido"
+
+msgid "Address family does not match"
+msgstr "A familia de enderezos non coincide"
+
+msgid "A manual address is required"
+msgstr "Reqírese un enderezo manual"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Escolla un prefixo IPv6 entre 0 e 128"
+
+msgid "A netmask is required"
+msgstr "Precísase un enderezo"
+
+msgid "Invalid netmask"
+msgstr "Transferencia non válida"
+
+msgid "Netmask must be contiguous"
+msgstr "A máscara de rede debe ser continua"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Os servidores DNS deben ser enderezos IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Dominio de busca non válido; use nomes ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Método de proxy non válido"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "A configuración do proxy debe usar un URL HTTP ou HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Servidor proxy non válido; as credenciais integradas non se admiten"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Use un destino en notación CIDR"
+
+msgid "Invalid route destination"
+msgstr "Prefixo de ruta non válido"
+
+msgid "Invalid route prefix"
+msgstr "Prefixo de ruta non válido"
+
+msgid "Invalid route gateway"
+msgstr "Prefixo de ruta non válido"
+
+msgid "Route and gateway address families differ"
+msgstr "As familias de enderezos da ruta e da pasarela difiren"
+
+msgid "Display list changed; refresh and try again"
+msgstr "A lista de pantallas cambiou; actualice e téntoo de novo"
+
+msgid "At least one display must remain enabled"
+msgstr "Polo menos unha pantalla debe seguir activada"
+
+msgid "Duplicate display"
+msgstr "Pantalla duplicada"
+
+msgid "Unknown display"
+msgstr "Porto de audio descoñecido"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Escala, orientación ou posición da pantalla non válidas"
+
+msgid "Choose an advertised display mode"
+msgstr "Escolla un modo de pantalla anunciado"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "O control VRR non está dispoñible neste compositor"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "O SSID debe conter 1–32 bytes"
+
+msgid "Unsupported enterprise method"
+msgstr "Método de empresa non admitido"
+
+msgid "A CA certificate and authentication-server domain are required"
 msgstr ""
-"O sistema e o home comparten espazo dispoñible en volumes finos XFS "
-"separados."
+"Reqírese un certificado de AC e un dominio do servidor de autenticación"
+
+msgid "Invalid enterprise credential field"
+msgstr "Campo de credenciais de empresa non válido"
+
+msgid "An identity is required"
+msgstr "Reqírese unha identidade"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS require un certificado de cliente e unha clave privada"
+
+msgid "A password is required"
+msgstr "Reqírese un contrasinal"
+
+msgid "Certificate/key is too large"
+msgstr "O certificado/clave é demasiado grande"
+
+msgid "The VPN connection is no longer available"
+msgstr "A conexión VPN xa non está dispoñible"
+
+msgid "Invalid VPN connection list"
+msgstr "Lista de conexións VPN non válida"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Dea á conexión VPN un nome de até 64 caracteres"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "O extremo do VPN non é un nome de host ou un enderezo válido"
+
+msgid "Not a VPN action"
+msgstr "Non é unha acción de VPN"
+
+msgid "Boot configuration is busy"
+msgstr "A configuración de arranque está ocupada"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Non se atoparon entradas de arranque na partición de arranque"
+
+msgid "This boot loader has no menu to show"
+msgstr "Este cargador de arranque non ten menú que amosar"
+
+msgid "Monitor worker is unavailable"
+msgstr "Fallou o proceso do monitor"
+
+msgid "Missing monitor worker output"
+msgstr "Fallou o proceso do monitor"
+
+msgid "Monitor worker output failed"
+msgstr "Fallou o proceso do monitor"
+
+msgid "Monitor worker failed"
+msgstr "Fallou o proceso do monitor"
+
+msgid "Invalid monitor worker response"
+msgstr "Resposta de autenticación non válida"
+
+msgid "Monitor hardware access requires root"
+msgstr "O acceso ao hardware do monitor precisa root"
+
+msgid "Invalid monitor request"
+msgstr "Modo non válido"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "O monitor devolveu un rango de brillo non válido"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "O monitor non ofrece un control editable para esta función"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "O valor está fóra do rango de control do monitor admitido"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "O monitor desconectouse ou cambiou a súa identidade"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "O monitor non aplicou o brillo solicitado"
+
+msgid "This profile does not match the selected display"
+msgstr "Este perfil non coincide coa pantalla seleccionada"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "O perfil contén unha función do monitor duplicada"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "O perfil contén unha función que non se pode restaurar"
+
+msgid "A driver operation is already running"
+msgstr "O servizo de axustes xa está en execución"
+
+msgid "PC setup is not pending"
+msgstr "A configuración do PC non está pendente"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Preparar o initramfs de NVIDIA precisa root en x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Falta o kernel de NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Servizo ou ruta do elemento non válido"
+
+msgid "Invalid initramfs path"
+msgstr "Servizo ou ruta do elemento non válido"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Falta o initramfs de NVIDIA"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "A migración das entradas de arranque de NVIDIA precisa root"
+
+msgid "No GRUB configuration was found"
+msgstr "A configuración de arranque está ocupada"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Instale o controlador NVIDIA antes de cambiar o desbloqueo da GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "As entradas de arranque non semellan unha configuración de UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "O xerador do menú de arranque non xerou ningunha entrada"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Non se puido atopar a entrada de arranque NVIDIA Standard"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+"As entradas de arranque de NVIDIA conteñen un destino de desbloqueo da GPU "
+"non válido"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Non hai definida ningunha regra de autorización para esta operación"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "A autorización de administrador foi denegada ou cancelada"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "O servizo do sistema debe activarse por D-Bus como root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Desactive a hora automática antes de axustar o reloxo"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "A data debe estar entre 1970 e 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "O kernel rebotou o cambio de reloxo"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux descargará o controlador NVIDIA. Reinicia despois da configuración "
-"para usalo. O kernel estándar segue dispoñible no menú de arranque."
+"Use un SSID de 1–32 bytes e un contrasinal de 8–63 caracteres, ou ningún "
+"contrasinal nunha rede aberta"
+
+msgid "Unknown operation"
+msgstr "Operación descoñecida"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Escolla un fuso horario IANA instalado"
+
+msgid "Timezone data is unavailable"
+msgstr "O audio non está dispoñible"
+
+msgid "Unknown timezone"
+msgstr "Operación descoñecida"
+
+msgid "Invalid timezone data"
+msgstr "Datos do fuso horario non válidos"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "O directorio de estado protexido non debe ser unha ligazón simbólica"
+
+msgid "Invalid certificate path"
+msgstr "Servizo ou ruta do elemento non válido"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Identificador de certificado protexido non válido"
+
+msgid "Power management is busy"
+msgstr "A xestión de enerxía está ocupada"
+
+msgid "TLP is not installed"
+msgstr "TLP non está instalado"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP non informou do perfil de enerxía solicitado"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"A suspensión non está dispoñible neste sistema; escolla Apagar ou Non facer "
+"nada"
+
+msgid "Suspend is unavailable on this system"
+msgstr "A suspensión non está dispoñible neste sistema"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Non se poden inspeccionar os inhibidores de enerxía do sistema"
+
+msgid "A running application is blocking this power action"
+msgstr "Unha aplicación en execución bloquea esta acción de enerxía"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Falta a páxina de proba de CUPS nesta imaxe"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Use un nome de impresora de 1 a 127 caracteres"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "O nome da impresora debe comezar por unha letra ou un díxito"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Use só letras, díxitos, punto, subliñado ou guión nun nome de impresora"
+
+msgid "The device address is not usable"
+msgstr "O enderezo do dispositivo non é utilizable"
+
+msgid "Choose a supported device address from the list"
+msgstr "Escolla un enderezo de dispositivo admitido da lista"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS rebotou a impresora. Comprobe o enderezo e ténteo de novo."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Non se pode preparar a configuración do escáner"
+
+msgid "Invalid ConnMan service list"
+msgstr "Lista de conexións VPN non válida"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Admítense como máximo 32 rutas adicionais por conexión"
+
+msgid "Route worker unavailable"
+msgstr "Rede non dispoñible"
+
+msgid "Route worker failed"
+msgstr "Fallou o proceso do monitor"
+
+msgid "Simulated authorization loss"
+msgstr "Perda de autorización simulada"
+
+msgid "Invalid network interface"
+msgstr "Transferencia non válida"
+
+msgid "Network interface disappeared"
+msgstr "A interface de rede desapareceu"
+
+msgid "Invalid route"
+msgstr "Modo non válido"
+
+msgid "Invalid prefix"
+msgstr "Prefixo de ruta non válido"
+
+msgid "Invalid gateway"
+msgstr "Porta de enlace IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Non se recibiu a confirmación da ruta"
+
+msgid "An equivalent route already exists"
+msgstr "Xa existe unha ruta equivalente"
+
+msgid "Install UFlinux on this computer"
+msgstr "Instalar UFlinux neste ordenador"
+
+#~ msgid "Refresh"
+#~ msgstr "Actualizar"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "A partición de arranque debe ser FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC require unha partición de arranque PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "A unidade non ten un esquema de arranque BIOS compatible"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Selecciona particións de raíz e de arranque compatibles e separadas no "
+#~ "disco seleccionado"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Seleccionar unha partición raíz preparada"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Sistema de ficheiros raíz"
+
+#~ msgid "Root and boot"
+#~ msgstr "Raíz e arranque"
+
+#~ msgid "Root partition"
+#~ msgstr "Partición raíz"
+
+#~ msgid "Boot partition"
+#~ msgstr "Partición de arranque"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "É posible que se substitúan os ficheiros de arranque e os sectores do "
+#~ "cargador de arranque."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Usar particións preparadas"
+
+#~ msgid "Setup complete"
+#~ msgstr "Configuración completada"
+
+#~ msgid "Get Started"
+#~ msgstr "Comezar"
+
+#~ msgid "Finish setup"
+#~ msgstr "Rematar a configuración"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr ""
+#~ "A configuración está activa noutro consola. Remátela alí ou volva a "
+#~ "Benvida."
+
+#~ msgid "Continue"
+#~ msgstr "Continuar"
+
+#~ msgid "Getting ready"
+#~ msgstr "Preparando"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "Activar Wi-Fi"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Buscar redes"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "A configuración continuará en inglés. O seu escritorio usará o idioma "
+#~ "seleccionado."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Escriba aquí para probar o seu teclado"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "Inicie sesión coa súa nova conta para continuar."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "Configuración de UFlinux"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "Escolle o seu idioma para comezar."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "Escolle como se amosan as datas, as horas e os números."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "Proba o teu teclado antes de introducir un contrasinal."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr ""
+#~ "Conéctese agora para descargar aplicacións ou continúe sen conexión."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "Use polo menos oito caracteres para o seu contrasinal."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr ""
+#~ "Escolle as aplicacións que desexa. Sempre pode engadir máis despois."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "Seleccione unha configuración para cambiala."
+
+#~ msgid "You're all set"
+#~ msgstr "Está todo listo"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "O seu escritorio UFlinux está listo."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr ""
+#~ "Mantén o seu ordenador conectado á corrente ata que remate a "
+#~ "configuración."
+
+#~ msgid "Power Off"
+#~ msgstr "Apagar"

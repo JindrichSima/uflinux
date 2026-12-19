@@ -13,7 +13,7 @@ impl Client {
     pub(crate) async fn activity(self: &Rc<Self>, path: &str) -> Result<serde_json::Value> {
         validate::bluetooth_device(path)?;
         if obex::locked() {
-            return Err("Session locked".into());
+            return Err(crate::mark("Session locked").into());
         }
         let (token, child, request) = {
             let view = self.view.borrow();
@@ -21,7 +21,7 @@ impl Client {
                 .devices
                 .iter()
                 .find(|d| d.path == path && d.paired && d.connected)
-                .ok_or("Watch disconnected")?;
+                .ok_or(crate::mark("Watch disconnected"))?;
             mac(&d.address)?;
             let mut active = self.modules.active.borrow_mut();
             let a = active
@@ -33,7 +33,7 @@ impl Client {
                             .iter()
                             .any(|c| matches!(c.id.as_str(), "activity" | "sensors"))
                 })
-                .ok_or("Watch unavailable")?;
+                .ok_or(crate::mark("Watch unavailable"))?;
             a.cancel_poll();
             let request = serde_json::json!({"v":1,"op":"activity","device":path,"profile":a.profile,"address":d.address});
             (a.token, launch(a)?, request)
@@ -51,18 +51,18 @@ impl Client {
             let a = active
                 .get_mut(path)
                 .filter(|a| a.token == token)
-                .ok_or("Watch disconnected")?;
+                .ok_or(crate::mark("Watch disconnected"))?;
             a.child = None;
         }
         self.render();
-        let readings = result.map_err(|_| "Watch timed out")??;
+        let readings = result.map_err(|_| crate::mark("Watch timed out"))??;
         let metrics = readings
             .iter()
             .filter(|c| matches!(c.id.as_str(), "steps" | "pulse" | "speed" | "cadence"))
             .filter_map(|c| c.value.parse::<u32>().ok().map(|n| (c.id.clone(), n)))
             .collect::<BTreeMap<_, _>>();
         if metrics.is_empty() {
-            return Err("No sensor reading".into());
+            return Err(crate::mark("No sensor reading").into());
         }
         let d = self
             .view
@@ -71,8 +71,8 @@ impl Client {
             .iter()
             .find(|d| d.path == path && d.connected && d.paired && !obex::locked())
             .cloned()
-            .ok_or("Watch unavailable")?;
-        let now = glib::DateTime::now_local().map_err(|_| "Date unavailable")?;
+            .ok_or(crate::mark("Watch unavailable"))?;
+        let now = glib::DateTime::now_local().map_err(|_| crate::mark("Date unavailable"))?;
         let mut response = serde_json::json!(&metrics);
         let mut dates = BTreeMap::new();
         if d.preferences.step_history
@@ -80,7 +80,9 @@ impl Client {
         {
             let file = history(&d);
             dates = files::read_json(&file);
-            let today = now.format("%F").map_err(|_| "Date unavailable")?;
+            let today = now
+                .format("%F")
+                .map_err(|_| crate::mark("Date unavailable"))?;
             if dates.insert(today.to_string(), steps) != Some(steps) {
                 while dates.len() > 30 {
                     dates.pop_first();
@@ -94,7 +96,9 @@ impl Client {
         if d.preferences.sensor_history && !sensors.is_empty() {
             let file = sensor_history(&d);
             let mut past: BTreeMap<String, BTreeMap<String, u32>> = files::read_json(&file);
-            let timestamp = now.format("%F %T").map_err(|_| "Time unavailable")?;
+            let timestamp = now
+                .format("%F %T")
+                .map_err(|_| crate::mark("Time unavailable"))?;
             past.insert(timestamp.to_string(), sensors);
             while past.len() > 96 {
                 past.pop_first();

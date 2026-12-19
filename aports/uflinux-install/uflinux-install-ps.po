@@ -21,29 +21,6 @@ msgstr "uflinux-install: د ناکام شوي ګام هیڅ نښه نه ده پ�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: د ناکام شوي ګام کار ودرېد له:"
 
-msgid "Unsupported root filesystem"
-msgstr "نه ملاتړ شوی روټ فایل سیستم"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"روان کرنل نشي کولی {requested} ماونټ کړي؛ دا ماشین د {supported} په توګه "
-"نصبېږي"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"روان کرنل نشي کولی {requested} ماونټ کړي، او هغه روټ فایل سیستم چې دا "
-"انسټالر یې لیکي شتون نلري"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "روان کرنل له دغو فایل سیستمونو څخه هیڅ یو ملاتړ نه کوي: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: هدف کې var/log/apk.log نشته"
 
@@ -84,11 +61,13 @@ msgstr "BIOS په MBR کې د لومړي پارټیشن څخه مخکې لږ ت�
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
-msgstr ""
-"/boot باید د EFI پارټیشن ډول سره مستقیم نښلول شوی EFI سیسټم پارټیشن وي"
+msgstr "/boot باید د EFI پارټیشن ډول سره مستقیم نښلول شوی EFI سیسټم پارټیشن وي"
 
 msgid "Run this installer with doas from the live session"
 msgstr "دا انسټالر د لایو سیشن څخه د doas په کارولو سره وچلوئ"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "د OEM نصب شخصي تنظیمات تر لومړي بوټ پورې ځنډوي"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "د root، live، یا greetd پرته یو عادي کارن نوم غوره کړئ"
@@ -103,8 +82,8 @@ msgstr "د لایو سیسټم ډایرکټري د نصب روټ په توګه �
 msgid "/boot must be a separate filesystem"
 msgstr "/boot باید جلا فایل سیستم وي"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "هدف روټ باید د boot او lost+found پرته خالي وي"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "هدف روت باید پرته له home، boot او lost+found څخه خالي وي"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -128,8 +107,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"{arch} ISO د UEFI له لارې بوټ کړئ؛ د بورډ ځانګړی U-Boot نصب د دې انسټالر څخه"
-" بهر دی"
+"{arch} ISO د UEFI له لارې بوټ کړئ؛ د بورډ ځانګړی U-Boot نصب د دې انسټالر څخه "
+"بهر دی"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk باید یو بشپړ بلاک وسیله وپیژني"
@@ -152,14 +131,14 @@ msgstr "د BIOS د بوټ ډیسک پارټیشن جدول نشي کتل کید�
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot باید FAT32 وي"
 
+msgid "Target home must be empty"
+msgstr "هدف home باید خالي وي"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA هارډویر له بیاکتنې راهیسې بدل شوی"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI متغیرونه نه شته؛ انسټالر په UEFI حالت کې بوټ کړئ"
-
-msgid "Unsupported software suite"
-msgstr "نه ملاتړ شوې سافټویر ټولګه"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "د لاسلیک شوي انسټالیشن میډیا ریپوزیټوری نه شته"
@@ -167,38 +146,23 @@ msgstr "د لاسلیک شوي انسټالیشن میډیا ریپوزیټور�
 msgid "Installation media is missing its kernel repository"
 msgstr "د انسټالیشن میډیا خپل کرنل ریپوزیټوری نه لري"
 
-msgid "Preparing storage"
-msgstr "ذخیره چمتو کول"
-
-msgid "Installing base system"
-msgstr "بنسټیز سیستم نصبول"
-
-msgid "Installing NVIDIA drivers"
-msgstr "د NVIDIA ډرایورونه نصبول"
-
-msgid "Installing software suites"
-msgstr "د سافټویر سویټونو نصبول"
-
-msgid "Configuring the system"
-msgstr "د سیستم تنظیمول"
-
-msgid "Finishing installation"
-msgstr "نصب پای ته رسول"
-
-msgid "Could not install optional software"
-msgstr "اختیاري سافټویر نشو نصبولی"
-
-msgid "Retry? [y/N] "
-msgstr "بیا هڅه؟ [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA کرنل نه شته"
+msgid "Signed installation media index is missing"
+msgstr "د لګولو رسنۍ لاسلیک شوی لړلیک نشته"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs نه شته"
 
 msgid "Unexpected boot menu layout"
 msgstr "د بوټ مینو غیرمتوقع ترتیب"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "نامعلوم NVIDIA GPU بندش خلاصول"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"خوندي شوي نیټورک تنظیمات نشو لیږدول. خپل اتصال په تنظیماتو کې ترتیب کړئ."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "د Live حساب ککړتیا وموندل شوه؛ دا انسټالیشن مه بوټ کړئ"
@@ -228,6 +192,9 @@ msgstr "دا مرستندویه پیغام وښایاست او ووځئ."
 msgid "Mount point of the installation root."
 msgstr "د نصب روټ د ماونټ کولو نقطه."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "اجازه ورکړئ چې خاوند په لومړي بوټ کې تنظیمات بشپړ کړي."
+
 msgid "User name for the new account."
 msgstr "د نوي حساب لپاره د کاروونکي نوم."
 
@@ -240,13 +207,6 @@ msgstr "ټول ډیسک چې د بوټلوډر لپاره وکارول شي."
 msgid "Select the boot mode."
 msgstr "د بوټ حالت غوره کړئ."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"روټ فایل سیستم؛ هغه چې د دې ماشین کرنل یې ماونټ کولی شي، په ترجیح سره XFS، "
-"که نه وي ورکړل شوی"
-
 msgid "Print the installation plan and exit."
 msgstr "د نصب پلان چاپ کړئ او ووځئ."
 
@@ -256,6 +216,10 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "آفلاین. NVIDIA ډرایور وروسته په تنظیماتو کې نصب کړئ."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"خوندي شوي نیټ ورک تنظیمات او اعتباري معلومات به د دې کمپیوټر ته کاپي شي."
 
 #, python-brace-format
 msgid ""
@@ -287,31 +251,66 @@ msgstr "بل UFLinux نصب لا دمخه روان دی"
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr "نصب بشپړ شو. د بیا پیلولو دمخه موخې فایل سیستمونه انماؤنټ کړئ."
 
+msgid "Unsupported software suite"
+msgstr "نه ملاتړ شوې سافټویر ټولګه"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "اجازه ورکړئ چې خاوند په لومړي بوټ کې تنظیمات بشپړ کړي."
+msgid "Preparing storage"
+msgstr "ذخیره چمتو کول"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "د OEM نصب شخصي تنظیمات تر لومړي بوټ پورې ځنډوي"
+msgid "Installing base system"
+msgstr "بنسټیز سیستم نصبول"
 
-msgid "Signed installation media index is missing"
-msgstr "د لګولو رسنۍ لاسلیک شوی لړلیک نشته"
+msgid "Installing NVIDIA drivers"
+msgstr "د NVIDIA ډرایورونه نصبول"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"خوندي شوي نیټورک تنظیمات نشو لیږدول. خپل اتصال په تنظیماتو کې ترتیب کړئ."
+msgid "Installing software suites"
+msgstr "د سافټویر سویټونو نصبول"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"خوندي شوي نیټ ورک تنظیمات او اعتباري معلومات به د دې کمپیوټر ته کاپي شي."
+msgid "Configuring the system"
+msgstr "د سیستم تنظیمول"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "هدف روت باید پرته له home، boot او lost+found څخه خالي وي"
+msgid "Finishing installation"
+msgstr "نصب پای ته رسول"
 
-msgid "Target home must be empty"
-msgstr "هدف home باید خالي وي"
+msgid "Could not install optional software"
+msgstr "اختیاري سافټویر نشو نصبولی"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "نامعلوم NVIDIA GPU بندش خلاصول"
+msgid "Retry? [y/N] "
+msgstr "بیا هڅه؟ [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "نه ملاتړ شوی روټ فایل سیستم"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "روان کرنل نشي کولی {requested} ماونټ کړي؛ دا ماشین د {supported} په توګه "
+#~ "نصبېږي"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "روان کرنل نشي کولی {requested} ماونټ کړي، او هغه روټ فایل سیستم چې دا "
+#~ "انسټالر یې لیکي شتون نلري"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "روان کرنل له دغو فایل سیستمونو څخه هیڅ یو ملاتړ نه کوي: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "هدف روټ باید د boot او lost+found پرته خالي وي"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA کرنل نه شته"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "روټ فایل سیستم؛ هغه چې د دې ماشین کرنل یې ماونټ کولی شي، په ترجیح سره "
+#~ "XFS، که نه وي ورکړل شوی"

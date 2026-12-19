@@ -45,7 +45,8 @@ fn broker_installed() -> bool {
 
 /// Reads the broker through the distro's system-bus helper.
 pub async fn query(system: &gio::DBusConnection) -> Rdp {
-    let (mut state, moonlight) = futures_util::future::join(broker(system), moonlight(system)).await;
+    let (mut state, moonlight) =
+        futures_util::future::join(broker(system), moonlight(system)).await;
     state.moonlight = moonlight;
     state
 }
@@ -102,16 +103,16 @@ fn exchange_at(path: &Path, request: &Value) -> Result<Value> {
     encoded.push(b'\n');
     (&stream)
         .write_all(&encoded)
-        .map_err(|_| "The RDS broker is not reachable".to_owned())?;
+        .map_err(|_| crate::mark("The RDS broker is not reachable").to_owned())?;
     let mut line = String::new();
     BufReader::new(&stream)
         .read_line(&mut line)
-        .map_err(|_| "The RDS broker did not answer".to_owned())?;
+        .map_err(|_| crate::mark("The RDS broker did not answer").to_owned())?;
     if line.len() > MAX_REPLY {
-        return Err("The broker reply is too large".into());
+        return Err(crate::mark("The broker reply is too large").into());
     }
-    let reply: Value =
-        serde_json::from_str(&line).map_err(|_| "The broker sent an unreadable reply")?;
+    let reply: Value = serde_json::from_str(&line)
+        .map_err(|_| crate::mark("The broker sent an unreadable reply"))?;
     match reply.get("status").and_then(Value::as_str) {
         Some("ok") => Ok(reply),
         _ => Err(reply
@@ -131,7 +132,7 @@ pub async fn execute(system: &gio::DBusConnection, request: Value) -> Result<Val
         Some("disconnect") => {
             json!({"operation": "broker-disconnect", "session": request["session"]})
         }
-        _ => return Err("Unsupported broker operation".to_owned()),
+        _ => return Err(crate::mark("Unsupported broker operation").to_owned()),
     };
     helper(system, &operation).await
 }
@@ -151,7 +152,8 @@ pub async fn system(
 
 async fn helper(system: &gio::DBusConnection, request: &Value) -> Result<Value> {
     let status = request["operation"] == "moonlight-status";
-    let request = serde_json::to_string(request).map_err(|_| "Cannot encode the rds operation")?;
+    let request = serde_json::to_string(request)
+        .map_err(|_| crate::mark("Cannot encode the rds operation"))?;
     let parameters = (request,).to_variant();
     let reply = if status {
         bus::call_with_timeout(
@@ -177,9 +179,9 @@ async fn helper(system: &gio::DBusConnection, request: &Value) -> Result<Value> 
     };
     let raw = reply
         .get::<(String,)>()
-        .ok_or("Invalid rds system response")?
+        .ok_or(crate::mark("Invalid rds system response"))?
         .0;
-    serde_json::from_str(&raw).map_err(|_| "Invalid rds system response".into())
+    serde_json::from_str(&raw).map_err(|_| crate::mark("Invalid rds system response").into())
 }
 
 fn helper_request(operation: &RdpSystemAction, current: &Rdp) -> Value {
@@ -246,7 +248,7 @@ fn flag(config: &Value, section: &str, key: &str, fallback: bool) -> bool {
 
 fn check_port(port: u16) -> Result<()> {
     if port == 0 {
-        Err("A port between 1 and 65535 is required".into())
+        Err(crate::mark("A port between 1 and 65535 is required").into())
     } else {
         Ok(())
     }
@@ -259,7 +261,7 @@ fn check_port_pair(config: &Value, rdp_port: u16, web_port: u16) -> Result<()> {
         && flag(config, "web", "https", true)
         && rdp_port == web_port
     {
-        return Err("The RDP and web ports must differ while HTTPS is on".into());
+        return Err(crate::mark("The RDP and web ports must differ while HTTPS is on").into());
     }
     Ok(())
 }
@@ -306,11 +308,15 @@ pub fn certificate_request(
             let certificate = certificate_path
                 .map(str::trim)
                 .filter(|path| !path.is_empty())
-                .ok_or("A certificate file is required for a custom certificate")?;
+                .ok_or(crate::mark(
+                    "A certificate file is required for a custom certificate",
+                ))?;
             let key = key_path
                 .map(str::trim)
                 .filter(|path| !path.is_empty())
-                .ok_or("A private key file is required for a custom certificate")?;
+                .ok_or(crate::mark(
+                    "A private key file is required for a custom certificate",
+                ))?;
             json!({"source": "custom", "certificate": certificate, "private_key": key})
         }
     };
@@ -357,7 +363,7 @@ pub fn disconnect_request(session_id: &str) -> Result<Value> {
     let session: u32 = session_id
         .trim()
         .parse()
-        .map_err(|_| "Unknown session identifier".to_owned())?;
+        .map_err(|_| crate::mark("Unknown session identifier").to_owned())?;
     Ok(json!({"op": "disconnect", "session": session}))
 }
 

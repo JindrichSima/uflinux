@@ -37,7 +37,7 @@ async fn active_interfaces(bus: &gio::DBusConnection) -> Result<BTreeMap<String,
     .await?;
     let list = reply
         .get::<(Vec<(ObjectPath, Properties)>,)>()
-        .ok_or("Invalid ConnMan service list")?
+        .ok_or(crate::mark("Invalid ConnMan service list"))?
         .0;
     Ok(list
         .into_iter()
@@ -53,14 +53,18 @@ async fn active_interfaces(bus: &gio::DBusConnection) -> Result<BTreeMap<String,
 pub async fn set(bus: &gio::DBusConnection, service: String, routes: Vec<Route>) -> Result<()> {
     validate::service(&service)?;
     if routes.len() > 32 {
-        return Err("At most 32 additional routes per connection are supported".into());
+        return Err(
+            crate::mark("At most 32 additional routes per connection are supported").into(),
+        );
     }
     for r in &routes {
         validate::route(r)?;
     }
     let interfaces = active_interfaces(bus).await?;
     gio::spawn_blocking(move || {
-        let _lock = ROUTE_LOCK.lock().map_err(|_| "Route worker unavailable")?;
+        let _lock = ROUTE_LOCK
+            .lock()
+            .map_err(|_| crate::mark("Route worker unavailable"))?;
         let mut all = files::read_json::<Routes>(std::path::Path::new(DATABASE));
         let before = all.get(&service).cloned().unwrap_or_default();
         let interface = interfaces.get(&service);
@@ -83,12 +87,14 @@ pub async fn set(bus: &gio::DBusConnection, service: String, routes: Vec<Route>)
         Ok(())
     })
     .await
-    .map_err(|_| "Route worker failed")?
+    .map_err(|_| crate::mark("Route worker failed"))?
 }
 pub async fn restore(bus: gio::DBusConnection) -> Result<()> {
     let interfaces = active_interfaces(&bus).await?;
     gio::spawn_blocking(move || {
-        let _lock = ROUTE_LOCK.lock().map_err(|_| "Route worker unavailable")?;
+        let _lock = ROUTE_LOCK
+            .lock()
+            .map_err(|_| crate::mark("Route worker unavailable"))?;
         let all = files::read_json::<Routes>(std::path::Path::new(DATABASE));
         for (service, routes) in all {
             if let Some(interface) = interfaces.get(&service) {
@@ -104,7 +110,7 @@ pub async fn restore(bus: gio::DBusConnection) -> Result<()> {
         Ok::<_, String>(())
     })
     .await
-    .map_err(|_| "Route worker failed")?
+    .map_err(|_| crate::mark("Route worker failed"))?
 }
 fn replace(interface: &str, before: &[Route], after: &[Route]) -> Result<()> {
     transaction(before, after, |route, add| apply(interface, route, add))
@@ -173,7 +179,7 @@ mod tests {
         assert!(
             transaction(&old, &new, |route, add| {
                 if !add && *route == failure {
-                    return Err("Simulated authorization loss".into());
+                    return Err(crate::mark("Simulated authorization loss").into());
                 }
                 if add {
                     actual.push(route.clone());
@@ -200,13 +206,18 @@ fn attribute(packet: &mut Vec<u8>, kind: u16, value: &[u8]) {
 }
 fn apply(interface: &str, route: &Route, add: bool) -> Result<()> {
     validate::route(route)?;
-    let c = CString::new(interface).map_err(|_| "Invalid network interface")?;
+    let c = CString::new(interface).map_err(|_| crate::mark("Invalid network interface"))?;
     let index = unsafe { libc::if_nametoindex(c.as_ptr()) };
     if index == 0 {
-        return Err("Network interface disappeared".into());
+        return Err(crate::mark("Network interface disappeared").into());
     }
-    let (destination, prefix) = route.destination.split_once('/').ok_or("Invalid route")?;
-    let destination = destination.parse::<IpAddr>().map_err(|_| "Invalid route")?;
+    let (destination, prefix) = route
+        .destination
+        .split_once('/')
+        .ok_or(crate::mark("Invalid route"))?;
+    let destination = destination
+        .parse::<IpAddr>()
+        .map_err(|_| crate::mark("Invalid route"))?;
     let mut packet = vec![0u8; 16];
     // rtmsg: family, dst prefix, src prefix, tos, table, protocol, scope, type, flags.
     packet.extend_from_slice(&[
@@ -215,7 +226,7 @@ fn apply(interface: &str, route: &Route, add: bool) -> Result<()> {
         } else {
             libc::AF_INET6 as u8
         },
-        prefix.parse().map_err(|_| "Invalid prefix")?,
+        prefix.parse().map_err(|_| crate::mark("Invalid prefix"))?,
         0,
         0,
         254,
@@ -238,7 +249,11 @@ fn apply(interface: &str, route: &Route, add: bool) -> Result<()> {
         attribute(
             &mut packet,
             5,
-            &bytes(gateway.parse().map_err(|_| "Invalid gateway")?),
+            &bytes(
+                gateway
+                    .parse()
+                    .map_err(|_| crate::mark("Invalid gateway"))?,
+            ),
         );
     }
     let length = packet.len() as u32;
@@ -295,7 +310,7 @@ fn apply(interface: &str, route: &Route, add: bool) -> Result<()> {
         )
     };
     if count < 20 {
-        return Err("No route acknowledgement received".into());
+        return Err(crate::mark("No route acknowledgement received").into());
     }
     let error = i32::from_ne_bytes(response[16..20].try_into().unwrap());
     if error == 0 || (!add && [-libc::ESRCH, -libc::ENOENT].contains(&error)) {
@@ -303,7 +318,7 @@ fn apply(interface: &str, route: &Route, add: bool) -> Result<()> {
     }
     if add && error == -libc::EEXIST {
         // Never replace an existing route belonging to another owner.
-        return Err("An equivalent route already exists".into());
+        return Err(crate::mark("An equivalent route already exists").into());
     }
     Err(std::io::Error::from_raw_os_error(-error).to_string())
 }

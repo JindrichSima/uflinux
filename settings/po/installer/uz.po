@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Qayta ishga tushirish"
+
+msgid "Shut down"
+msgstr "O‘chirish"
+
+msgid "Installer request too large"
+msgstr "Oʻrnatuvchi soʻrovi xoʻra katta"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Biror UFlinux oʻrnatishi allaqachon ishlamoqda"
+
 msgid "Unsupported drive"
 msgstr "Qoʻllab-quvvatlanmaydigan disk"
 
@@ -32,18 +44,6 @@ msgstr "Disk mavjudligini tasdiqlab boʻlmadi"
 msgid "Invalid installer request"
 msgstr "Oʻrnatish soʻrovi notoʻgʻri"
 
-msgid "The boot partition must be FAT32"
-msgstr "Yuklash boʻlimi FAT32 formatda boʻlishi kerak"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC uchun PReP yuklash boʻlimi kerak"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS boʻlinishlarini tekshirib boʻlmadi"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Diskda BIOS orqali yuklashga mos boʻlimlar tuzilishi yoʻq"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Tekshiruvdan beri disk oʻzgardi; saqlash joyini qaytadan tekshiring"
 
@@ -55,9 +55,6 @@ msgstr "Maqsad boʻlinish oʻzgardi"
 
 msgid "Unsupported filesystem"
 msgstr "Qoʻllab-quvvatlanmaydigan fayl tizimi"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Biror UFlinux oʻrnatishi allaqachon ishlamoqda"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Oʻrnatish orqa qismi UFlinux jonli sessiyasini talab qiladi"
@@ -100,9 +97,6 @@ msgstr "Oʻrnatish tugallanmoqda"
 msgid "Installation complete"
 msgstr "Oʻrnatish tugallandi"
 
-msgid "Installer request too large"
-msgstr "Oʻrnatuvchi soʻrovi xoʻra katta"
-
 msgid "Invalid backend operation"
 msgstr "Notoʻgʻri orqa qism amali"
 
@@ -140,16 +134,11 @@ msgstr ""
 "8 GiB hajmli ildiz boʻlim va yuklash boʻlimlari uchun joyi yetarli diskni "
 "tanlang"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Tanlangan diskda alohida va mos ildiz hamda yuklash boʻlimlarini tanlang"
+msgid "Unsupported storage mode"
+msgstr "Qo‘llab-quvvatlanmaydigan saqlash rejimi"
 
 msgid "Select an available drive"
 msgstr "Mavjud diskni tanlang"
-
-msgid "Select a prepared root partition"
-msgstr "Tayyorlangan ildiz boʻlimni tanlang"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Mos hudud va klaviatura tartibini tanlang"
@@ -169,14 +158,15 @@ msgstr "Disk"
 msgid "Installation method"
 msgstr "Oʻrnatish usuli"
 
-msgid "Root filesystem"
-msgstr "Ildiz fayllari tizimi"
+msgid "Erase disk and install UFlinux"
+msgstr "Diskni tozalash va UFlinux oʻrnatish"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Tizim va uy alohida XFS nozik hajmlarida mavjud bo‘lgan joyni baham ko‘radi."
 
 msgid "Boot layout"
 msgstr "Yuklash boʻlimlari tuzilishi"
-
-msgid "Root and boot"
-msgstr "Ildiz va yuklash boʻlimlari"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI tizim boʻlimi (1 GiB)"
@@ -212,6 +202,14 @@ msgid "None"
 msgstr "Yoʻq"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA haydovchisini yuklab oladi. Undan foydalanish uchun "
+"sozlangandan keyin qayta ishga tushiring. Standart yadro yuklash menyusida "
+"mavjud bo‘lib qoladi."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -224,6 +222,18 @@ msgstr "Oflayn. NVIDIA drayverini keyinroq «Sozlamalar»da oʻrnatish mumkin."
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA grafik qurilmasi aniqlandi"
 
+msgid "Invalid user name"
+msgstr "Foydalanuvchi nomi notoʻgʻri"
+
+msgid "Invalid hostname"
+msgstr "Xost nomi notoʻgʻri"
+
+msgid "Invalid display name"
+msgstr "Koʻrsatiladigan nom notoʻgʻri"
+
+msgid "Invalid password"
+msgstr "Parol notoʻgʻri"
+
 msgid "Could not inspect disks."
 msgstr "Disklarni tekshirib boʻlmadi."
 
@@ -232,9 +242,38 @@ msgstr ""
 "Oʻrnatish amalga oshmadi. Manzildagi tizim toʻliq oʻrnatilmagan boʻlishi "
 "mumkin."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Saqlangan tarmoq sozlamlari va ma'lumotlar bu kompyuterga nusxalanadi."
+
 msgid ""
-"UFlinux installs from this media. Software suites and NVIDIA drivers require"
-" internet access."
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Saqlangan tarmoq sozlamalarini uzatib bo'lmadi. Sozlamalardan ulanishingizni "
+"sozlang."
+
+msgid "OEM installation"
+msgstr "OEM oʻrnatish"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"UFlinuxʼni hozir oʻrnating. Qurilma egasi birinchi yuklashda oʻz hisobi, "
+"tili va ilovalarini sozlaydi."
+
+msgid "Shut Down"
+msgstr "Oʻchirish"
+
+msgid "Network unavailable"
+msgstr "Tarmoq mavjud emas"
+
+msgid "Connection failed. Try again."
+msgstr "Ulanib boʻlmadi. Qayta urinib koʻring."
+
+msgid ""
+"UFlinux installs from this media. Software suites and NVIDIA drivers require "
+"internet access."
 msgstr ""
 "UFlinux shu ommaviy saqlov vositasidan oʻrnatiladi. Dasturiy toʻplamlar va "
 "NVIDIA drayverlar internetga kirishga muhtoj."
@@ -324,6 +363,9 @@ msgstr "Dasturlar toʻplamlari oʻrnatilmoqda"
 msgid "Configuring the system"
 msgstr "Tizimni sozlash"
 
+msgid "Display language"
+msgstr "Ekran tili"
+
 msgid "Open Live Shell"
 msgstr "Jonli tizim buyruq qobigʻini ochish"
 
@@ -335,12 +377,6 @@ msgstr "Ekran tiliga moslash"
 
 msgid "Find a city or time zone"
 msgstr "Shahar yoki vaqt mintaqasini toping"
-
-msgid "Root partition"
-msgstr "Ildiz boʻlimi"
-
-msgid "Boot partition"
-msgstr "Yuklash boʻlimi"
 
 msgid "Looking for disks…"
 msgstr "Disklar qidirilmoqda…"
@@ -401,17 +437,11 @@ msgstr "› Disk oʻzgarishlarini koʻrib chiqish · ←→ Sirpantirish"
 msgid "  Review disk changes"
 msgstr "  Disk oʻzgarishlarini koʻrib chiqish"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Joʻnatiluvchi fayllar va butloader sektorlari almashirilishi mumkin."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Tanlangan diskdagi barcha maʼlumotlar oʻchiriladi."
 
 msgid "No matching time zones"
 msgstr "Mos vaqt zonalari topilmadi"
-
-msgid "Display language"
-msgstr "Ekran tili"
 
 msgid "Use the live system from the command line."
 msgstr "Jonli tizimdan buyruq satri orqali foydalaning."
@@ -458,11 +488,17 @@ msgstr "Tarjima mavjud"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Surish · Enter Tanlash · Esc Bekor qilish"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Diskni tozalash va UFlinux oʻrnatish"
+msgid "Keyboard layout unavailable"
+msgstr "Klaviatura rasadmidi mavjud emas"
 
-msgid "Use prepared partitions"
-msgstr "Tayyorlangan boʻlishlardan foydalanish"
+msgid "Connect to a network"
+msgstr "Tarmoqqa ulanish"
+
+msgid "Network"
+msgstr "Tarmoq"
+
+msgid "Continue offline"
+msgstr "Oflayn davom etish"
 
 msgid "Try UFlinux"
 msgstr "UFlinux ni sinang"
@@ -475,6 +511,12 @@ msgstr "Oʻrnatish tafsilotlari"
 
 msgid "Steps"
 msgstr "Bosqichlar"
+
+msgid "Return to installer"
+msgstr "O‘rnatkichga qaytish"
+
+msgid "Power"
+msgstr "Quvvat"
 
 msgid "Regional preview"
 msgstr "Hududiy formatlarni oldindan koʻrish"
@@ -509,96 +551,20 @@ msgstr "Nom yoki kod boʻyicha qidirish"
 msgid "Clear search"
 msgstr "Qidirishni tozalash"
 
-msgid "Keyboard layout unavailable"
-msgstr "Klaviatura rasadmidi mavjud emas"
-
 msgid "Partially translated · English fallback"
 msgstr "Qisman tarjima qilingan · qolgan matn ingliz tilida"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux tarjima mavjud boʻlmagan joylarda inglis tilidan foydalanadi"
 
-msgid "Install UFlinux on this computer"
-msgstr "UFlinux ni shu kompyuterga oʻrnatish"
-
-msgid "Invalid user name"
-msgstr "Foydalanuvchi nomi notoʻgʻri"
-
-msgid "Invalid hostname"
-msgstr "Xost nomi notoʻgʻri"
-
-msgid "Invalid display name"
-msgstr "Koʻrsatiladigan nom notoʻgʻri"
-
-msgid "Invalid password"
-msgstr "Parol notoʻgʻri"
-
-msgid "OEM installation"
-msgstr "OEM oʻrnatish"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"UFlinuxʼni hozir oʻrnating. Qurilma egasi birinchi yuklashda oʻz hisobi, "
-"tili va ilovalarini sozlaydi."
-
-msgid "Shut Down"
-msgstr "Oʻchirish"
-
-msgid "Network unavailable"
-msgstr "Tarmoq mavjud emas"
-
-msgid "Connection failed. Try again."
-msgstr "Ulanib boʻlmadi. Qayta urinib koʻring."
-
-msgid "Connect to a network"
-msgstr "Tarmoqqa ulanish"
-
-msgid "Network"
-msgstr "Tarmoq"
-
-msgid "Continue offline"
-msgstr "Oflayn davom etish"
-
-msgid "Type here to test your keyboard"
-msgstr "Klaviaturani sinash uchun shu yerga yozing"
-
-msgid "Return to installer"
-msgstr "O‘rnatkichga qaytish"
-
-msgid "Power"
-msgstr "Quvvat"
-
-msgid "Restart"
-msgstr "Qayta ishga tushirish"
-
-msgid "Connect"
-msgstr "Ulanish"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Ulandi"
-
-msgid "Disconnected"
-msgstr "Ulanish uzilgan"
+msgid "Connections"
+msgstr "Ulanishlar"
 
 msgid "Wi-Fi"
 msgstr "Wi-fi"
 
-msgid "Scan for networks"
-msgstr "Tarmoqlarni qidirish"
-
-msgid "Power Off"
-msgstr "Oʻchirish"
-
-msgid "Shut down"
-msgstr "O‘chirish"
-
-msgid "Connections"
-msgstr "Ulanishlar"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -609,8 +575,8 @@ msgstr "Tarmoqlashtirish oʻchirilgan"
 msgid "No network adapters found"
 msgstr "Tarmoq adapterlari topilmadi"
 
-msgid "Refresh"
-msgstr "Yangilash"
+msgid "Scan"
+msgstr "Skanerlash"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi ni qoʻshish uchun apparat kalitini ishlating."
@@ -630,11 +596,11 @@ msgstr "Korporativ Wi-Fi…"
 msgid "Available networks"
 msgstr "Mavjud tarmoqlar"
 
-msgid "Scan"
-msgstr "Skanerlash"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan simli uloshuvlarni avtomatik ravishda sozlaydi."
+
+msgid "Connect"
+msgstr "Ulanish"
 
 msgid "Disconnect"
 msgstr "Uzing"
@@ -654,20 +620,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN uloshuvi"
 
+msgid "Connected"
+msgstr "Ulandi"
+
 msgid "Connecting…"
 msgstr "Ulanish…"
 
 msgid "Connection failed"
 msgstr "Ulanish amalga oshmadi"
 
+msgid "Disconnected"
+msgstr "Ulanish uzilgan"
+
 msgid "Remove"
 msgstr "Oʻchirish"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} ro'yxatdan olib tashlanadi. Import qilgan faylingiz joyida qoladi, "
+"shuning uchun uni qayta qo'shishingiz mumkin."
+
+msgid "Remove this VPN connection?"
+msgstr "Ushbu VPN ulanishi olib tashlansinmi?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfiguratsiyada [Interface] qiymati yo‘q"
 
 msgid "Open"
 msgstr "Oching"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard sozlamasini import qilish"
+
+msgid "Cannot read the configuration"
+msgstr "Konfiguratsiyani o‘qib bo‘lmadi"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfiguratsiya UTF-8 matn bo‘lishi kerak"
+
+msgid "The configuration file is too large"
+msgstr "Konfiguratsiya fayli juda katta"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] va [Peer] bo‘limlari bor WireGuard mijoz "
+"konfiguratsiyasi kutilgan edi"
 
 msgid "Confirm VPN connection"
 msgstr "VPN uloshuvini tasdiqlash"
@@ -677,6 +680,36 @@ msgid ""
 msgstr ""
 "Saqlashdan oldin tunnelni koʻrib chiqing. ConnMan uni saqlaydi va talab "
 "boʻlganda ulanadi."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Endpoint host"
+msgstr "Oxirgi host"
+
+msgid "Private key"
+msgstr "Shaxsiy kalit"
+
+msgid "Server public key"
+msgstr "Serverning ochiq kaliti"
+
+msgid "Tunnel address"
+msgstr "Tunnel manzili"
+
+msgid "Allowed IPs"
+msgstr "Ruxsat etilgan IP"
+
+msgid "Preshared key (optional)"
+msgstr "Oldindan ulashilgan kalit (ixtiyoriy)"
+
+msgid "Local port (optional)"
+msgstr "Mahalliy port (ixtiyoriy)"
+
+msgid "Endpoint port (optional)"
+msgstr "Oxirgi nuqta porti (ixtiyoriy)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Ulanishni saqlash soniyalari (ixtiyoriy)"
 
 msgid "Save VPN connection"
 msgstr "VPN uloshuvini saqlash"
@@ -696,6 +729,12 @@ msgstr "Wi-Fi tarmoqlari topilmadi"
 msgid "No wired connections"
 msgstr "Simli ulanishlar yoʻq"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Yana {count} ta tarmoq ro'yxatda ko'rsatilmagan"
+msgstr[1] "Yana {count} ta tarmoq ro'yxatda ko'rsatilmagan"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikatsiyasi"
 
@@ -709,12 +748,31 @@ msgstr "Parol iborasi"
 msgid "Join hidden Wi-Fi"
 msgstr "Yashirin Wi-Fi ga qoʻshilish"
 
+msgid "Network name (SSID)"
+msgstr "Tarmoq nomi (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Ochiq tarmoq uchun parolni boʻsh qoldiring. Tarmoqning aniq nomi talab "
 "qilinadi."
+
+msgid "Connection"
+msgstr "Ulanish"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Joriy IPv4: {v4}\n"
+"Joriy IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Mavjud emas"
 
 msgid "Connect automatically"
 msgstr "Avtomatik ravishda ulanish"
@@ -725,8 +783,32 @@ msgstr "Manzillar, DNS va proksi"
 msgid "IPv4"
 msgstr "IPv4 tarmoq ulanishi"
 
+msgid "IPv4 address"
+msgstr "IPv4 manzili"
+
+msgid "Netmask"
+msgstr "Tarmoq niqobi"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 shlyuzi"
+
 msgid "IPv6"
 msgstr "IPv6 tarmoq ulanishi"
+
+msgid "IPv6 address"
+msgstr "IPv6 manzili"
+
+msgid "Prefix length"
+msgstr "Prefiks uzunligi"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 shlyuzi"
+
+msgid "DNS servers"
+msgstr "DNS serverlari"
+
+msgid "Search domains"
+msgstr "Qidiruv domenlari"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -738,6 +820,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proxy serverlar"
+
+msgid "Proxy exceptions"
+msgstr "Proxy istisnolari"
+
 msgid "Apply connection settings"
 msgstr "Ulanish sozlamalarini qoʻllash"
 
@@ -746,6 +837,38 @@ msgstr "Qoʻshimcha yoʻllar…"
 
 msgid "Forget this connection"
 msgstr "Ushbu ulanishni unutmoq"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} unga saqlangan parol bilan birga unutib qo'yiladi. Qayta ulanish "
+"uchun uni yana kiritishingiz kerak bo'ladi."
+
+msgid "Automatic (DHCP)"
+msgstr "Avomatik (DHCP)"
+
+msgid "Manual"
+msgstr "Qoʻlda"
+
+msgid "Disabled"
+msgstr "Oʻchirilgan"
+
+msgid "Automatic"
+msgstr "Avomatik"
+
+msgid "Automatic (PAC)"
+msgstr "Avomatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikat"
 
 msgid "Additional routes"
 msgstr "Qoʻshimcha yoʻllar"
@@ -757,11 +880,36 @@ msgstr ""
 "Marshrutlar shunga saqlanadi va ulanishda tiklanadi. Faqat UFlinux "
 "Sozlamalari tomonidan yaratilgan marshrutlar oʻchiriladi."
 
+msgid "Reading the routes on this connection…"
+msgstr "Ushbu ulanish yo'nalishlarini o'qish…"
+
 msgid "Add route"
 msgstr "Yoʻl qoʻshish"
 
 msgid "Save additional routes"
 msgstr "Qoʻshimcha yoʻllarni saqlash"
+
+msgid "Every route needs a destination address."
+msgstr "Har bir marshrutga manzil manzili kerak."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Marshrut metrikasi butun son, masalan 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Ushbu ulanish uchun allaqachon saqlangan yo'nalishlarni o'qib bo'lmadi."
+
+msgid "Read the saved routes again"
+msgstr "Saqlangan yo'nalishlarni qayta o'qish"
+
+msgid "Destination (CIDR)"
+msgstr "Manzil (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Shlyuz (ixtiyoriy)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Yoʻlni olib tashlash"
@@ -787,6 +935,9 @@ msgstr "Fayl tanlash…"
 msgid "Import certificate or private key"
 msgstr "Sertifikat yoki maxfiy kalidni import qilish"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikatni o'qib bo'lmadi"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Korporativ Wi-Fi"
 
@@ -797,40 +948,562 @@ msgstr ""
 "Serverni tasdiqlash talab qilinadi. CA sertifikati va server domenini tarmoq "
 "administratoridan oling."
 
+msgid "Network name"
+msgstr "Tarmoq nomi"
+
 msgid "Authentication"
 msgstr "Avtentifikatsiya"
+
+msgid "Identity"
+msgstr "Identifikator"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonim identifikator (ixtiyoriy)"
+
+msgid "Server domain"
+msgstr "Server domeni"
+
+msgid "CA certificate"
+msgstr "CA sertifikati"
+
+msgid "Client certificate (TLS)"
+msgstr "Mijoz sertifikati (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Mijoz kaliti (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Kalit paroli (ixtiyoriy)"
 
 msgid "Save enterprise profile"
 msgstr "Korporativ profilni saqlash"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Saqlagandan soʻng, ulanish roʻyxati orqali skanerlab, ulanish. ConnMan "
 "ulanishni boshqaradi; iwd himoyalangan profilni oʻqiydi."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Saqlangan tarmoq sozlamlari va ma'lumotlar bu kompyuterga nusxalanadi."
+msgid "Cannot encode system operation"
+msgstr "Sozlamani o‘qib bo‘lmaydi"
+
+msgid "Invalid system response"
+msgstr "Yaroqsiz vaqt mintaqasi"
+
+msgid "Settings service is already running"
+msgstr "Sozlamalar xizmati allaqachon ishlayapti"
+
+msgid "The connection is no longer available"
+msgstr "Ulanish endi mavjud emas"
+
+msgid "Invalid ConnMan properties"
+msgstr "Ulanish notoʻgʻri"
+
+msgid "Invalid ConnMan technology list"
+msgstr "VPN ulanishlari roʻyxati notoʻgʻri"
+
+msgid "Invalid ConnMan connection list"
+msgstr "VPN ulanishlari roʻyxati notoʻgʻri"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Qidirishdan oldin Wi-Fi ni yoqing"
+
+msgid "Connection disappeared"
+msgstr "Ulanish amalga oshmadi"
+
+msgid "Not a networking operation"
+msgstr "Bu tarmoq amali emas"
+
+msgid "Invalid authentication response"
+msgstr "Autentifikatsiya javobi notoʻgʻri"
+
+msgid "Authentication request expired"
+msgstr "Autentifikatsiya talab qilinadi"
+
+msgid "Invalid desktop preferences"
+msgstr "Ish stoli parametrlari notoʻgʻri"
+
+msgid "Missing parent directory"
+msgstr "Asosiy papka tushib qolgan"
+
+msgid "Unsupported wallpaper image"
+msgstr "Qoʻllab-quvvatlanmaydigan devor rasmi"
+
+msgid "No connected display has a usable mode"
+msgstr "Ulangan ekranlarning hech birida ishlatish mumkin boʻlgan rejim yoʻq"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Deraza oraliqlari 0 dan 128 piksgacha boʻlishi kerak"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver, balanced yoki performance ni tanlang"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations uchun off yoki auto ni tanlang"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Yuklash menyusi uchun show yoki hide ni tanlang"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu uchun menu yoki hidden ni tanlang"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf mavjud emas"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Saqlangan tarmoq sozlamalarini uzatib bo'lmadi. Sozlamalardan ulanishingizni "
-"sozlang."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Yashirin tarmoq topilmadi. Uning nomini, signalini va radio holatini tekshiring, soʻng qayta qidiring."
 
-msgid "Unsupported storage mode"
-msgstr "Qo‘llab-quvvatlanmaydigan saqlash rejimi"
+msgid "VPN is unavailable"
+msgstr "Audio mavjud emas"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Boʻlinish toʻliq emas"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Har bir plitka kenglik va balandlikning kamida 10% ini talab qiladi"
+
+msgid "Invalid split ratio"
+msgstr "Boʻlish nisbati notoʻgʻri"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Bitta joylashuvda eng koʻpi bilan 12 plitka boʻlishi mumkin"
+
+msgid "Unexpected extra tiles"
+msgstr "Kutilmagan qoʻshimcha plitkalar"
+
+msgid "Invalid activation sensitivity"
+msgstr "Faollashtirish sezgirligi notoʻgʻri"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Eng koʻpi bilan 24 joylashuv qoʻllab-quvvatlanadi"
+
+msgid "Keep at least one layout visible"
+msgstr "Kamida bitta joylashuv koʻrinib tursin"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Joylashuv nomi 1–48 belgidan iborat boʻlsin"
+
+msgid "Choose a different layout name"
+msgstr "Joylashuvning boshqa nomini tanlang"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Tuzilmani tahrirlash uchun undan nusxa yarating"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Joylashuvni kamida ikki plitkaga boʻling"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 dan 100 gacha foizni tanlang"
+
+msgid "Invalid connection"
+msgstr "Ulanish notoʻgʻri"
+
+msgid "Invalid Bluetooth device"
+msgstr "Bluetooth qurilmasi notoʻgʻri"
+
+msgid "Invalid VPN connection"
+msgstr "VPN ulanishi notoʻgʻri"
+
+msgid "Unsupported address property"
+msgstr "Qoʻllab-quvvatlanmaydigan manzil atributi"
+
+msgid "Unsupported address method"
+msgstr "Qoʻllab-quvvatlanmaydigan manzil usuli"
+
+msgid "Address family does not match"
+msgstr "Manzil oilasi mos kelmadi"
+
+msgid "A manual address is required"
+msgstr "Qoʻlda kiritilgan manzil talab qilinadi"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 dan 128 gacha IPv6 prefiksini tanlang"
+
+msgid "A netmask is required"
+msgstr "Manzil talab qilinadi"
+
+msgid "Invalid netmask"
+msgstr "Uzatish noto‘g‘ri"
+
+msgid "Netmask must be contiguous"
+msgstr "Subtasma uzluksiz boʻlishi kerak"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS serverlari IP manzil boʻlishi kerak"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Qidiruv domeni notoʻgʻri; ASCII/punycode nomlaridan foydalaning"
+
+msgid "Invalid proxy method"
+msgstr "Proksi usuli notoʻgʻri"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Proksi konfiguratsiyasi HTTP yoki HTTPS URL dan foydalanishi kerak"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
 msgstr ""
-"Tizim va uy alohida XFS nozik hajmlarida mavjud bo‘lgan joyni baham ko‘radi."
+"Proksi server notoʻgʻri; ichiga kiritilgan hisob maʼlumotlari qoʻllab-"
+"quvvatlanmaydi"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Manzilni CIDR yozuvida ishlating"
+
+msgid "Invalid route destination"
+msgstr "Marshrut prefiksi notoʻgʻri"
+
+msgid "Invalid route prefix"
+msgstr "Marshrut prefiksi notoʻgʻri"
+
+msgid "Invalid route gateway"
+msgstr "Marshrut prefiksi notoʻgʻri"
+
+msgid "Route and gateway address families differ"
+msgstr "Marshrut va shlyuz manzil oilalari farq qiladi"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Ekranlar roʻyxati oʻzgardi; yangilab, qayta urinib koʻring"
+
+msgid "At least one display must remain enabled"
+msgstr "Kamida bitta ekran yoqilgan holda qolishi kerak"
+
+msgid "Duplicate display"
+msgstr "Ekran takrorlangan"
+
+msgid "Unknown display"
+msgstr "Noma’lum audio porti"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Ekran masshtabi, yoʻnalishi yoki joylashuvi notoʻgʻri"
+
+msgid "Choose an advertised display mode"
+msgstr "Eʼlon qilingan ekran rejimini tanlang"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Ushbu kompozitorda VRR boshqaruvi mavjud emas"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID tarkibida 1–32 bayt boʻlishi kerak"
+
+msgid "Unsupported enterprise method"
+msgstr "Qoʻllab-quvvatlanmaydigan korxona usuli"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA guvohnomasi va autentifikatsiya serveri domeni talab qilinadi"
+
+msgid "Invalid enterprise credential field"
+msgstr "Korxona hisob maʼlumotlari maydoni notoʻgʻri"
+
+msgid "An identity is required"
+msgstr "Identifikatsiya talab qilinadi"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS uchun mijoz guvohnomasi va yopiq kalit kerak"
+
+msgid "A password is required"
+msgstr "Parol talab qilinadi"
+
+msgid "Certificate/key is too large"
+msgstr "Guvohnoma/klatch juda katta"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN ulanishi endi mavjud emas"
+
+msgid "Invalid VPN connection list"
+msgstr "VPN ulanishlari roʻyxati notoʻgʻri"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN ulanishiga eng koʻpi bilan 64 belgili nom bering"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN nuqtasi toʻgʻri host nomi yoki manzil emas"
+
+msgid "Not a VPN action"
+msgstr "Bu VPN amali emas"
+
+msgid "Boot configuration is busy"
+msgstr "Yuklash konfiguratsiyasi band"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Yuklash boʻlimida birorta yuklash yozuvi topilmadi"
+
+msgid "This boot loader has no menu to show"
+msgstr "Ushbu yuklovchida koʻrsatiladigan menyusi yoʻq"
+
+msgid "Monitor worker is unavailable"
+msgstr "Ekran yordamchisi xato berdi"
+
+msgid "Missing monitor worker output"
+msgstr "Ekran yordamchisi xato berdi"
+
+msgid "Monitor worker output failed"
+msgstr "Ekran yordamchisi xato berdi"
+
+msgid "Monitor worker failed"
+msgstr "Ekran yordamchisi xato berdi"
+
+msgid "Invalid monitor worker response"
+msgstr "Autentifikatsiya javobi notoʻgʻri"
+
+msgid "Monitor hardware access requires root"
+msgstr "Ekran apparaturasiga kirish uchun root kerak"
+
+msgid "Invalid monitor request"
+msgstr "Rejim noto‘g‘ri"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Ekran yorqinlikning notoʻgʻri oraligʻini qaytardi"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr ""
+"Ekran bu funksiya uchun yozish mumkin boʻlgan boshqaruv elementini bermaydi"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Qiymat qoʻllab-quvvatlanadigan ekran boshqaruvi oraligʻidan tashqarida"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitor uzildi yoki identifikatori oʻzgardi"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Ekran soʻralgan yorqinlikni qoʻllamadi"
+
+msgid "This profile does not match the selected display"
+msgstr "Bu profil tanlangan ekranga mos emas"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profilda takrorlangan ekran funksiyasi bor"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profilda tiklab boʻlmaydigan funksiya bor"
+
+msgid "A driver operation is already running"
+msgstr "Sozlamalar xizmati allaqachon ishlayapti"
+
+msgid "PC setup is not pending"
+msgstr "PC sozlashi kutilayotgan holatda emas"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "x86_64 da NVIDIA initramfs tayyorlash uchun root kerak"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA yadrosi mavjud emas"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Element xizmati yoki yoʻli notoʻgʻri"
+
+msgid "Invalid initramfs path"
+msgstr "Element xizmati yoki yoʻli notoʻgʻri"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs mavjud emas"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA yuklash yozuvlarini koʻchirish uchun root kerak"
+
+msgid "No GRUB configuration was found"
+msgstr "Yuklash konfiguratsiyasi band"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr ""
+"GPU blokdan chiqarishni oʻzgartirishdan oldin NVIDIA drayerini oʻrnatib oling"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Yuklash yozuvlari UFlinux konfiguratsiyasiga oʻxshamaydi"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Yuklash menyusi generatori birorta yozuv hosil qilmadi"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard yuklash yozuvi topilmadi"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA yuklash yozuvlarida notoʻgʻri GPU blokdan chiqarish maqsadi bor"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Ushbu amal uchun ruxsat qoidasi belgilanmagan"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Administrator ruxsati rad etildi yoki bekor qilindi"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Tizim xizmati root sifatida D-Bus orqali faollashtirilishi kerak"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Soatni sozlashdan oldin avtomatik vaqtni oʻchiring"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Sana 1970 va 9999 oraligʻida boʻlishi kerak"
+
+msgid "The kernel rejected the clock change"
+msgstr "Yadro soat oʻzgartirishni rad etdi"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux NVIDIA haydovchisini yuklab oladi. Undan foydalanish uchun "
-"sozlangandan keyin qayta ishga tushiring. Standart yadro yuklash menyusida "
-"mavjud bo‘lib qoladi."
+"1–32 baytli SSID va 8–63 belgili paroldan foydalanib, ochiq tarmoqda parolni "
+"tashlab qoʻying"
+
+msgid "Unknown operation"
+msgstr "Nomaʼlum amal"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Oʻrnatilgan IANA vaqt mintaqasini tanlang"
+
+msgid "Timezone data is unavailable"
+msgstr "Audio mavjud emas"
+
+msgid "Unknown timezone"
+msgstr "Nomaʼlum amal"
+
+msgid "Invalid timezone data"
+msgstr "Vaqt mintaqasi maʼlumotlari notoʻgʻri"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Himoyalangan holat katalogi simvolik havola boʻlmasligi kerak"
+
+msgid "Invalid certificate path"
+msgstr "Element xizmati yoki yoʻli notoʻgʻri"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Himoyalangan guvohnoma identifikatori notoʻgʻri"
+
+msgid "Power management is busy"
+msgstr "Quvvat boshqaruvi band"
+
+msgid "TLP is not installed"
+msgstr "TLP oʻrnatilmagan"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP soʻralgan quvvat profilini xabar qilmadi"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Ushbu tizimda uyqu rejimi mavjud emas; Oʻchirish yoki Hech narsa qilmaslik "
+"ni tanlang"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Ushbu tizimda uyqu rejimi mavjud emas"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Tizim quvvat ingibitorlarini tekshirib boʻlmadi"
+
+msgid "A running application is blocking this power action"
+msgstr "Ishlayotgan ilova ushbu quvvat amali toʻsib qoʻymoqda"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Ushbu obrazda CUPS sinov sahifasi yoʻq"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Printer nomi 1 dan 127 gacha belgidan iborat boʻlsin"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Printer nomi harf yoki raqam bilan boshlanishi kerak"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Printer nomida faqat harf, raqam, nuqta, pastki chiziq yoki defiz ishlating"
+
+msgid "The device address is not usable"
+msgstr "Qurilma manzilidan foydalab boʻlmaydi"
+
+msgid "Choose a supported device address from the list"
+msgstr "Roʻyxatdan qoʻllab-quvvatlanadigan qurilma manzilini tanlang"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr ""
+"Printer CUPS tomonidan rad etildi. Manzilni tekshirib, qayta urinib koʻring"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Skaner konfiguratsiyasini tayyorlab boʻlmadi"
+
+msgid "Invalid ConnMan service list"
+msgstr "VPN ulanishlari roʻyxati notoʻgʻri"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr ""
+"Har bir ulanish uchun eng koʻpi bilan 32 qoʻshimcha marshrut qoʻllab-"
+"quvvatlanadi"
+
+msgid "Route worker unavailable"
+msgstr "Tarmoq mavjud emas"
+
+msgid "Route worker failed"
+msgstr "Ekran yordamchisi xato berdi"
+
+msgid "Simulated authorization loss"
+msgstr "Autentifikatsiyaning yoʻqolishi taqlid qilindi"
+
+msgid "Invalid network interface"
+msgstr "Uzatish noto‘g‘ri"
+
+msgid "Network interface disappeared"
+msgstr "Tarmoq interfeysi yoʻqolib qoldi"
+
+msgid "Invalid route"
+msgstr "Rejim noto‘g‘ri"
+
+msgid "Invalid prefix"
+msgstr "Marshrut prefiksi notoʻgʻri"
+
+msgid "Invalid gateway"
+msgstr "IPv4 shlyuzi"
+
+msgid "No route acknowledgement received"
+msgstr "Marshrut tasdigʻi olinmadi"
+
+msgid "An equivalent route already exists"
+msgstr "Teng maʼnodagi marshrut allaqachon mavjud"
+
+msgid "Install UFlinux on this computer"
+msgstr "UFlinux ni shu kompyuterga oʻrnatish"
+
+#~ msgid "Refresh"
+#~ msgstr "Yangilash"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Yuklash boʻlimi FAT32 formatda boʻlishi kerak"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC uchun PReP yuklash boʻlimi kerak"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Diskda BIOS orqali yuklashga mos boʻlimlar tuzilishi yoʻq"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Tanlangan diskda alohida va mos ildiz hamda yuklash boʻlimlarini tanlang"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Tayyorlangan ildiz boʻlimni tanlang"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Ildiz fayllari tizimi"
+
+#~ msgid "Root and boot"
+#~ msgstr "Ildiz va yuklash boʻlimlari"
+
+#~ msgid "Root partition"
+#~ msgstr "Ildiz boʻlimi"
+
+#~ msgid "Boot partition"
+#~ msgstr "Yuklash boʻlimi"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "Joʻnatiluvchi fayllar va butloader sektorlari almashirilishi mumkin."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Tayyorlangan boʻlishlardan foydalanish"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Klaviaturani sinash uchun shu yerga yozing"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Tarmoqlarni qidirish"
+
+#~ msgid "Power Off"
+#~ msgstr "Oʻchirish"

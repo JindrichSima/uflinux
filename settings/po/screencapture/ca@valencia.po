@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Catalan (Valencian)\n"
@@ -9,20 +10,36 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2);\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Els espais entre finestres han d'estar entre 0 i 128 píxels"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Pantalla"
 
 msgid "Window (screenshots only)"
-msgstr ""
+msgstr "Finestra (només captures de pantalla)"
 
 msgid "Area"
-msgstr ""
+msgstr "Àrea"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Trieu estalvi d'energia, equilibrat o rendiment"
+
+msgid "Choose mitigations off or auto"
+msgstr "Trieu off o auto a mitigations"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Trieu mostrar o amagar el menú d'arrencada"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Trieu menu o hidden a boot_menu"
 
 msgid "Recorder exited before the request finished"
-msgstr ""
+msgstr "El gravador s'ha tancat abans que la sol·licitud s'hagués completat"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -33,27 +50,47 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
+msgstr "uflinux-screencapture - captura de pantalla i gravació de pantalla\n\nUso:\n  uflinux-screencapture [options]                Mostra el selector de captura\n  uflinux-screencapture --screenshot [options]   Fes una captura de pantalla\n  uflinux-screencapture --record [options]       Inicia una gravació\n\nOpcions:\n  --target screen|window|area   Finestra (només captures de pantalla) (per defecte: des de la configuració)\n  --delay SECONDS               Retard addicional abans de la captura (màx. 30)\n  --stop                        Atura la gravació activa\n  --silent                      No mostri una notificació en cas d'error\n  -h, --help                    Mostra aquesta ajuda\n\nLes captures de pantalla i les gravacions utilitzen la carpeta configurada a la\nconfiguració. Amb Finestra seleccionada allà, la gravació demana una àrea.\nControla la gravació des de la barra de tasques."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen recording"
+msgstr "Gravació de pantalla"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
 msgstr ""
+"S'està desant com a MP4 perquè no hi ha codificador de maquinari WebM "
+"disponible."
 
 msgid "--delay needs a value"
-msgstr ""
+msgstr "--delay necessita un valor"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "retard no vàlid: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "el retard ha de ser com a màxim {max} segons"
 
 msgid "--target needs a value"
-msgstr ""
+msgstr "--target necessita un valor"
 
 msgid "--target needs --screenshot or --record"
-msgstr ""
+msgstr "--target necessita --screenshot o --record"
 
 msgid "Start Recording"
-msgstr ""
+msgstr "Inicia la gravació"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Capture"
@@ -64,32 +101,27 @@ msgid "Screenshot"
 msgstr "Captura de pantalla"
 
 msgid "Record"
-msgstr ""
+msgstr "Grava"
 
 msgid "Drag to select an area"
-msgstr ""
+msgstr "Arrossega per seleccionar una àrea"
 
 msgid "Finding windows…"
-msgstr ""
+msgstr "Buscant finestres…"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cancel"
 msgstr "Cancel·la"
 
 msgid "No windows available"
-msgstr ""
+msgstr "No hi ha finestres disponibles"
 
 msgid "Bad GetState reply"
-msgstr ""
+msgstr "Resposta GetState no vàlida"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen Capture"
 msgstr "Captura de pantalla"
 
 msgid "Take a screenshot or record the screen"
-msgstr ""
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr ""
-"S'està desant com a MP4 perquè no hi ha codificador de maquinari WebM "
-"disponible."
+msgstr "Fes una captura de pantalla o grava la pantalla"

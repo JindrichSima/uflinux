@@ -21,25 +21,6 @@ msgstr "uflinux-install: 失败的步骤未留下记录"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: 失败的步骤在执行以下操作后停止："
 
-msgid "Unsupported root filesystem"
-msgstr "不支持的根文件系统"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr "当前运行的内核无法挂载 {requested}；此机器将安装为 {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr "当前运行的内核无法挂载 {requested}，且此安装程序写入的任何根文件系统均不可用"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "当前运行的内核不支持以下任何文件系统：{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: 目标系统中没有 var/log/apk.log"
 
@@ -84,6 +65,9 @@ msgstr "/boot 必须是直接附加的 EFI 系统分区，并具有 EFI 分区�
 msgid "Run this installer with doas from the live session"
 msgstr "从实时会话中使用 doas 运行此安装程序"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM 安装将个人设置推迟到首次启动时完成"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "选择一个不同于 root、live 或 greetd 的普通用户名"
 
@@ -97,8 +81,8 @@ msgstr "拒绝使用实时系统目录作为安装根目录"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot 必须是单独的文件系统"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "目标根目录除 boot 和 lost+found 外必须为空"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "目标根目录除 home、boot 和 lost+found 外必须为空"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -121,7 +105,8 @@ msgstr "BIOS 和 PowerPC 安装需要 --boot-disk"
 msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
-msgstr "通过 UEFI 启动 {arch} ISO；特定于主板的 U-Boot 安装在此安装程序范围之外"
+msgstr ""
+"通过 UEFI 启动 {arch} ISO；特定于主板的 U-Boot 安装在此安装程序范围之外"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk 必须标识整个块设备"
@@ -144,14 +129,14 @@ msgstr "无法检查 BIOS 启动磁盘分区表"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot 必须是 FAT32"
 
+msgid "Target home must be empty"
+msgstr "目标 home 目录必须为空"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA 硬件自审核以来已更改"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI 变量不可用；请在 UEFI 模式下启动安装程序"
-
-msgid "Unsupported software suite"
-msgstr "不支持的软件套件"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "已签名的安装介质仓库不可用"
@@ -159,38 +144,22 @@ msgstr "已签名的安装介质仓库不可用"
 msgid "Installation media is missing its kernel repository"
 msgstr "安装介质缺少内核仓库"
 
-msgid "Preparing storage"
-msgstr "正在准备存储"
-
-msgid "Installing base system"
-msgstr "正在安装基础系统"
-
-msgid "Installing NVIDIA drivers"
-msgstr "正在安装 NVIDIA 驱动程序"
-
-msgid "Installing software suites"
-msgstr "正在安装软件套件"
-
-msgid "Configuring the system"
-msgstr "正在配置系统"
-
-msgid "Finishing installation"
-msgstr "正在完成安装"
-
-msgid "Could not install optional software"
-msgstr "无法安装可选软件"
-
-msgid "Retry? [y/N] "
-msgstr "重试？[y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "缺少 NVIDIA 内核"
+msgid "Signed installation media index is missing"
+msgstr "缺少安装介质的签名索引"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "缺少 NVIDIA initramfs"
 
 msgid "Unexpected boot menu layout"
 msgstr "意外的启动菜单布局"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "意外的 NVIDIA GPU 解锁默认值"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "无法传输已保存的网络设置。请在“设置”中配置网络连接。"
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "发现已安装的系统中残留有 Live 会话的账户。请勿启动此系统。"
@@ -219,6 +188,9 @@ msgstr "显示此帮助消息并退出。"
 msgid "Mount point of the installation root."
 msgstr "安装根目录的挂载点。"
 
+msgid "Let the owner complete setup on first boot."
+msgstr "让所有者在首次启动时完成设置。"
+
 msgid "User name for the new account."
 msgstr "新账户的用户名。"
 
@@ -231,11 +203,6 @@ msgstr "用于引导程序的整个磁盘。"
 msgid "Select the boot mode."
 msgstr "选择启动模式。"
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr "根文件系统；如果未指定，则使用本机内核可挂载的文件系统，优先选择 XFS"
-
 msgid "Print the installation plan and exit."
 msgstr "打印安装计划并退出。"
 
@@ -244,6 +211,9 @@ msgstr "从介质安装后下载软件套件。可重复指定。"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "离线。稍后在设置中安装 NVIDIA 驱动程序。"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "已保存的网络设置和凭据将复制到这台计算机。"
 
 #, python-brace-format
 msgid ""
@@ -276,37 +246,71 @@ msgstr "另一个 UFLinux 安装程序已在运行"
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr "安装完成。重启前请卸载目标文件系统。"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM 安装将个人设置推迟到首次启动时完成"
+msgid "Unsupported software suite"
+msgstr "不支持的软件套件"
 
-msgid "Setup is not pending"
-msgstr "设置尚未挂起"
+msgid "Preparing storage"
+msgstr "正在准备存储"
 
-msgid "Resume setup with the original user name"
-msgstr "使用原始用户名继续设置"
+msgid "Installing base system"
+msgstr "正在安装基础系统"
 
-msgid "Choose a user name that is not already in use"
-msgstr "选择一个尚未使用的用户名"
+msgid "Installing NVIDIA drivers"
+msgstr "正在安装 NVIDIA 驱动程序"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "让所有者在首次启动时完成设置。"
+msgid "Installing software suites"
+msgstr "正在安装软件套件"
 
-msgid "Signed installation media index is missing"
-msgstr "缺少安装介质的签名索引"
+msgid "Configuring the system"
+msgstr "正在配置系统"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "无法传输已保存的网络设置。请在“设置”中配置网络连接。"
+msgid "Finishing installation"
+msgstr "正在完成安装"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "已保存的网络设置和凭据将复制到这台计算机。"
+msgid "Could not install optional software"
+msgstr "无法安装可选软件"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "目标根目录除 home、boot 和 lost+found 外必须为空"
+msgid "Retry? [y/N] "
+msgstr "重试？[y/N] "
 
-msgid "Target home must be empty"
-msgstr "目标 home 目录必须为空"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "不支持的根文件系统"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "意外的 NVIDIA GPU 解锁默认值"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr "当前运行的内核无法挂载 {requested}；此机器将安装为 {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "当前运行的内核无法挂载 {requested}，且此安装程序写入的任何根文件系统均不可"
+#~ "用"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "当前运行的内核不支持以下任何文件系统：{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "目标根目录除 boot 和 lost+found 外必须为空"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "缺少 NVIDIA 内核"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "根文件系统；如果未指定，则使用本机内核可挂载的文件系统，优先选择 XFS"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "设置尚未挂起"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "使用原始用户名继续设置"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "选择一个尚未使用的用户名"

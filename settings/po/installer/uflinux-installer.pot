@@ -15,6 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 msgid "Restart"
 msgstr ""
@@ -545,7 +546,7 @@ msgstr ""
 msgid "No network adapters found"
 msgstr ""
 
-msgid "Refresh"
+msgid "Scan"
 msgstr ""
 
 msgid "Use the hardware switch to enable Wi-Fi."
@@ -564,9 +565,6 @@ msgid "Enterprise Wi-Fi…"
 msgstr ""
 
 msgid "Available networks"
-msgstr ""
-
-msgid "Scan"
 msgstr ""
 
 msgid "ConnMan configures wired connections automatically."
@@ -606,10 +604,37 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+
+msgid "Remove this VPN connection?"
+msgstr ""
+
+msgid "The configuration is missing a [Interface] value"
+msgstr ""
+
 msgid "Open"
 msgstr ""
 
 msgid "Import WireGuard configuration"
+msgstr ""
+
+msgid "Cannot read the configuration"
+msgstr ""
+
+msgid "The configuration must be UTF-8 text"
+msgstr ""
+
+msgid "The configuration file is too large"
+msgstr ""
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
 msgstr ""
 
 msgid "Confirm VPN connection"
@@ -617,6 +642,36 @@ msgstr ""
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Endpoint host"
+msgstr ""
+
+msgid "Private key"
+msgstr ""
+
+msgid "Server public key"
+msgstr ""
+
+msgid "Tunnel address"
+msgstr ""
+
+msgid "Allowed IPs"
+msgstr ""
+
+msgid "Preshared key (optional)"
+msgstr ""
+
+msgid "Local port (optional)"
+msgstr ""
+
+msgid "Endpoint port (optional)"
+msgstr ""
+
+msgid "Keepalive seconds (optional)"
 msgstr ""
 
 msgid "Save VPN connection"
@@ -637,6 +692,12 @@ msgstr ""
 msgid "No wired connections"
 msgstr ""
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Wi-Fi authentication"
 msgstr ""
 
@@ -650,9 +711,25 @@ msgstr ""
 msgid "Join hidden Wi-Fi"
 msgstr ""
 
+msgid "Network name (SSID)"
+msgstr ""
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+
+msgid "Unavailable"
 msgstr ""
 
 msgid "Connect automatically"
@@ -664,7 +741,31 @@ msgstr ""
 msgid "IPv4"
 msgstr ""
 
+msgid "IPv4 address"
+msgstr ""
+
+msgid "Netmask"
+msgstr ""
+
+msgid "IPv4 gateway"
+msgstr ""
+
 msgid "IPv6"
+msgstr ""
+
+msgid "IPv6 address"
+msgstr ""
+
+msgid "Prefix length"
+msgstr ""
+
+msgid "IPv6 gateway"
+msgstr ""
+
+msgid "DNS servers"
+msgstr ""
+
+msgid "Search domains"
 msgstr ""
 
 msgid ""
@@ -673,6 +774,15 @@ msgid ""
 msgstr ""
 
 msgid "Proxy"
+msgstr ""
+
+msgid "PAC URL"
+msgstr ""
+
+msgid "Proxy servers"
+msgstr ""
+
+msgid "Proxy exceptions"
 msgstr ""
 
 msgid "Apply connection settings"
@@ -684,6 +794,36 @@ msgstr ""
 msgid "Forget this connection"
 msgstr ""
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+
+msgid "Automatic (DHCP)"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic (PAC)"
+msgstr ""
+
+msgid "PEAP / MSCHAPv2"
+msgstr ""
+
+msgid "TTLS / PAP"
+msgstr ""
+
+msgid "TLS / certificate"
+msgstr ""
+
 msgid "Additional routes"
 msgstr ""
 
@@ -692,10 +832,34 @@ msgid ""
 "routes created by UFlinux Settings are removed."
 msgstr ""
 
+msgid "Reading the routes on this connection…"
+msgstr ""
+
 msgid "Add route"
 msgstr ""
 
 msgid "Save additional routes"
+msgstr ""
+
+msgid "Every route needs a destination address."
+msgstr ""
+
+msgid "A route metric is a whole number, such as 100."
+msgstr ""
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+
+msgid "Read the saved routes again"
+msgstr ""
+
+msgid "Destination (CIDR)"
+msgstr ""
+
+msgid "Gateway (optional)"
+msgstr ""
+
+msgid "Metric"
 msgstr ""
 
 msgid "Remove route"
@@ -720,6 +884,9 @@ msgstr ""
 msgid "Import certificate or private key"
 msgstr ""
 
+msgid "Cannot read certificate"
+msgstr ""
+
 msgid "Enterprise Wi-Fi"
 msgstr ""
 
@@ -728,7 +895,31 @@ msgid ""
 "from your network administrator."
 msgstr ""
 
+msgid "Network name"
+msgstr ""
+
 msgid "Authentication"
+msgstr ""
+
+msgid "Identity"
+msgstr ""
+
+msgid "Anonymous identity (optional)"
+msgstr ""
+
+msgid "Server domain"
+msgstr ""
+
+msgid "CA certificate"
+msgstr ""
+
+msgid "Client certificate (TLS)"
+msgstr ""
+
+msgid "Client key (TLS)"
+msgstr ""
+
+msgid "Key password (optional)"
 msgstr ""
 
 msgid "Save enterprise profile"
@@ -737,6 +928,466 @@ msgstr ""
 msgid ""
 "After saving, scan and connect using the connection list. ConnMan will "
 "manage the connection; iwd reads the protected profile."
+msgstr ""
+
+msgid "Cannot encode system operation"
+msgstr ""
+
+msgid "Invalid system response"
+msgstr ""
+
+msgid "Settings service is already running"
+msgstr ""
+
+msgid "The connection is no longer available"
+msgstr ""
+
+msgid "Invalid ConnMan properties"
+msgstr ""
+
+msgid "Invalid ConnMan technology list"
+msgstr ""
+
+msgid "Invalid ConnMan connection list"
+msgstr ""
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr ""
+
+msgid "Connection disappeared"
+msgstr ""
+
+msgid "Not a networking operation"
+msgstr ""
+
+msgid "Invalid authentication response"
+msgstr ""
+
+msgid "Authentication request expired"
+msgstr ""
+
+msgid "Invalid desktop preferences"
+msgstr ""
+
+msgid "Missing parent directory"
+msgstr ""
+
+msgid "Unsupported wallpaper image"
+msgstr ""
+
+msgid "No connected display has a usable mode"
+msgstr ""
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr ""
+
+msgid "Choose power-saver, balanced or performance"
+msgstr ""
+
+msgid "Choose mitigations off or auto"
+msgstr ""
+
+msgid "Choose boot-menu show or hide"
+msgstr ""
+
+msgid "Choose boot_menu menu or hidden"
+msgstr ""
+
+msgid "ConnMan unavailable"
+msgstr ""
+
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+
+msgid "VPN is unavailable"
+msgstr ""
+
+msgid "Incomplete split"
+msgstr ""
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr ""
+
+msgid "Invalid split ratio"
+msgstr ""
+
+msgid "A layout can have up to 12 tiles"
+msgstr ""
+
+msgid "Unexpected extra tiles"
+msgstr ""
+
+msgid "Invalid activation sensitivity"
+msgstr ""
+
+msgid "Up to 24 layouts are supported"
+msgstr ""
+
+msgid "Keep at least one layout visible"
+msgstr ""
+
+msgid "Use a layout name of 1–48 characters"
+msgstr ""
+
+msgid "Choose a different layout name"
+msgstr ""
+
+msgid "Duplicate a preset to edit it"
+msgstr ""
+
+msgid "Split the layout into at least two tiles"
+msgstr ""
+
+msgid "Choose a percentage from 0 to 100"
+msgstr ""
+
+msgid "Invalid connection"
+msgstr ""
+
+msgid "Invalid Bluetooth device"
+msgstr ""
+
+msgid "Invalid VPN connection"
+msgstr ""
+
+msgid "Unsupported address property"
+msgstr ""
+
+msgid "Unsupported address method"
+msgstr ""
+
+msgid "Address family does not match"
+msgstr ""
+
+msgid "A manual address is required"
+msgstr ""
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr ""
+
+msgid "A netmask is required"
+msgstr ""
+
+msgid "Invalid netmask"
+msgstr ""
+
+msgid "Netmask must be contiguous"
+msgstr ""
+
+msgid "DNS servers must be IP addresses"
+msgstr ""
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr ""
+
+msgid "Invalid proxy method"
+msgstr ""
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr ""
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr ""
+
+msgid "Use a destination in CIDR notation"
+msgstr ""
+
+msgid "Invalid route destination"
+msgstr ""
+
+msgid "Invalid route prefix"
+msgstr ""
+
+msgid "Invalid route gateway"
+msgstr ""
+
+msgid "Route and gateway address families differ"
+msgstr ""
+
+msgid "Display list changed; refresh and try again"
+msgstr ""
+
+msgid "At least one display must remain enabled"
+msgstr ""
+
+msgid "Duplicate display"
+msgstr ""
+
+msgid "Unknown display"
+msgstr ""
+
+msgid "Invalid display scale, orientation or position"
+msgstr ""
+
+msgid "Choose an advertised display mode"
+msgstr ""
+
+msgid "VRR control is unavailable on this compositor"
+msgstr ""
+
+msgid "SSID must contain 1–32 bytes"
+msgstr ""
+
+msgid "Unsupported enterprise method"
+msgstr ""
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr ""
+
+msgid "Invalid enterprise credential field"
+msgstr ""
+
+msgid "An identity is required"
+msgstr ""
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr ""
+
+msgid "A password is required"
+msgstr ""
+
+msgid "Certificate/key is too large"
+msgstr ""
+
+msgid "The VPN connection is no longer available"
+msgstr ""
+
+msgid "Invalid VPN connection list"
+msgstr ""
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr ""
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr ""
+
+msgid "Not a VPN action"
+msgstr ""
+
+msgid "Boot configuration is busy"
+msgstr ""
+
+msgid "No boot entries were found on the boot partition"
+msgstr ""
+
+msgid "This boot loader has no menu to show"
+msgstr ""
+
+msgid "Monitor worker is unavailable"
+msgstr ""
+
+msgid "Missing monitor worker output"
+msgstr ""
+
+msgid "Monitor worker output failed"
+msgstr ""
+
+msgid "Monitor worker failed"
+msgstr ""
+
+msgid "Invalid monitor worker response"
+msgstr ""
+
+msgid "Monitor hardware access requires root"
+msgstr ""
+
+msgid "Invalid monitor request"
+msgstr ""
+
+msgid "The monitor returned an invalid brightness range"
+msgstr ""
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr ""
+
+msgid "Value is outside the supported monitor control range"
+msgstr ""
+
+msgid "The monitor disconnected or its identity changed"
+msgstr ""
+
+msgid "The monitor did not apply the requested brightness"
+msgstr ""
+
+msgid "This profile does not match the selected display"
+msgstr ""
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr ""
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr ""
+
+msgid "A driver operation is already running"
+msgstr ""
+
+msgid "PC setup is not pending"
+msgstr ""
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr ""
+
+msgid "The NVIDIA kernel is missing"
+msgstr ""
+
+msgid "Invalid mkinitfs configuration path"
+msgstr ""
+
+msgid "Invalid initramfs path"
+msgstr ""
+
+msgid "Missing NVIDIA initramfs"
+msgstr ""
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr ""
+
+msgid "No GRUB configuration was found"
+msgstr ""
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr ""
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr ""
+
+msgid "The boot menu generator produced no entries"
+msgstr ""
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr ""
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+
+msgid "No authorization rule is defined for this operation"
+msgstr ""
+
+msgid "Administrator authorization was denied or canceled"
+msgstr ""
+
+msgid "The system service must be D-Bus activated as root"
+msgstr ""
+
+msgid "Disable automatic time before setting the clock"
+msgstr ""
+
+msgid "Date must be between 1970 and 9999"
+msgstr ""
+
+msgid "The kernel rejected the clock change"
+msgstr ""
+
+msgid ""
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
+msgstr ""
+
+msgid "Unknown operation"
+msgstr ""
+
+msgid "Choose an installed IANA timezone"
+msgstr ""
+
+msgid "Timezone data is unavailable"
+msgstr ""
+
+msgid "Unknown timezone"
+msgstr ""
+
+msgid "Invalid timezone data"
+msgstr ""
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr ""
+
+msgid "Invalid certificate path"
+msgstr ""
+
+msgid "Invalid protected certificate identifier"
+msgstr ""
+
+msgid "Power management is busy"
+msgstr ""
+
+msgid "TLP is not installed"
+msgstr ""
+
+msgid "TLP did not report the requested power profile"
+msgstr ""
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+
+msgid "Suspend is unavailable on this system"
+msgstr ""
+
+msgid "Cannot inspect system power inhibitors"
+msgstr ""
+
+msgid "A running application is blocking this power action"
+msgstr ""
+
+msgid "The CUPS test page is missing from this image"
+msgstr ""
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr ""
+
+msgid "A printer name must start with a letter or a digit"
+msgstr ""
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+
+msgid "The device address is not usable"
+msgstr ""
+
+msgid "Choose a supported device address from the list"
+msgstr ""
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr ""
+
+msgid "Cannot prepare the scanner configuration"
+msgstr ""
+
+msgid "Invalid ConnMan service list"
+msgstr ""
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr ""
+
+msgid "Route worker unavailable"
+msgstr ""
+
+msgid "Route worker failed"
+msgstr ""
+
+msgid "Simulated authorization loss"
+msgstr ""
+
+msgid "Invalid network interface"
+msgstr ""
+
+msgid "Network interface disappeared"
+msgstr ""
+
+msgid "Invalid route"
+msgstr ""
+
+msgid "Invalid prefix"
+msgstr ""
+
+msgid "Invalid gateway"
+msgstr ""
+
+msgid "No route acknowledgement received"
+msgstr ""
+
+msgid "An equivalent route already exists"
 msgstr ""
 
 msgid "Install UFlinux on this computer"

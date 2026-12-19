@@ -21,30 +21,6 @@ msgstr "uflinux-install: stigið, sum miseydnaðist, legði einki spor eftir seg
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: stigið, sum miseydnaðist, steðgaði eftir:"
 
-msgid "Unsupported root filesystem"
-msgstr "Rótarfíluskipanin verður ikki stuðlað"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Kjarnin, sum koyrir, kann ikki festa fíluskipanina {requested}. Á hesari "
-"telduni kanst tú seta upp við: {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Kjarnin, sum koyrir, kann ikki festa fíluskipanina {requested}, og eingin "
-"rótarfíluskipan, sum uppsetingarforritið kann skriva, er tøk"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Kjarnin, sum koyrir, stuðlar ongari av hesum fíluskipanum: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: var/log/apk.log vantar á uppsetingarmálinum"
 
@@ -95,6 +71,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Koyr uppsetingarforritið við doas úr live-setuni"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM-uppseting útsetur persónligar stillingar til fyrstu ræsing"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Vel eitt vanligt brúkaranavn, sum ikki er root, live ella greetd"
 
@@ -103,16 +82,13 @@ msgstr "Ógilt vertarnavn"
 
 msgid "Refusing to use a live system directory as the installation root"
 msgstr ""
-"Ein mappa úr live-skipanini kann ikki nýtast sum rótarmappa fyri "
-"uppsetingina"
+"Ein mappa úr live-skipanini kann ikki nýtast sum rótarmappa fyri uppsetingina"
 
 msgid "/boot must be a separate filesystem"
 msgstr "/boot skal vera ein sjálvstøðug fíluskipan"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"Rótarmappan á uppsetingarmálinum skal vera tóm, undantikið boot og "
-"lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Málrótin má vera tóm uttan fyri heim, boot og lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -136,8 +112,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"Ræs {arch}-ISO-myndina við UEFI. Hetta uppsetingarforritið setur ikki upp "
-"U-Boot, sum er serstakt fyri einstaka kortið"
+"Ræs {arch}-ISO-myndina við UEFI. Hetta uppsetingarforritið setur ikki upp U-"
+"Boot, sum er serstakt fyri einstaka kortið"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk skal vísa til eina heila blokkeind"
@@ -161,14 +137,14 @@ msgstr "Partatalvan á BIOS-ræsidiskinum kann ikki kannast"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot má vera FAT32"
 
+msgid "Target home must be empty"
+msgstr "Málheimin má vera tómur"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA-tólbúnaðurin er broyttur síðani eftirkanningina"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI-broyturnar eru ikki tøkar. Ræs uppsetingarforritið í UEFI-hami"
-
-msgid "Unsupported software suite"
-msgstr "Hugbúnaðarsavnið verður ikki stuðlað"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Undirskrivaða pakkagoymslan á uppsetingarmiðlinum er ikki tøk"
@@ -176,38 +152,23 @@ msgstr "Undirskrivaða pakkagoymslan á uppsetingarmiðlinum er ikki tøk"
 msgid "Installation media is missing its kernel repository"
 msgstr "Pakkagoymslan fyri kjarnan vantar á uppsetingarmiðlinum"
 
-msgid "Preparing storage"
-msgstr "Tilreiðir geymslu"
-
-msgid "Installing base system"
-msgstr "Setur grundskipanina upp"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Setur NVIDIA-drivarar upp"
-
-msgid "Installing software suites"
-msgstr "Setur hugbúnaðarsøvn upp"
-
-msgid "Configuring the system"
-msgstr "Setur skipanina upp"
-
-msgid "Finishing installation"
-msgstr "Ger uppsetingina lidna"
-
-msgid "Could not install optional software"
-msgstr "Valfríur hugbúnaður kundi ikki setast upp"
-
-msgid "Retry? [y/N] "
-msgstr "Royna aftur? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA kjarni vantar"
+msgid "Signed installation media index is missing"
+msgstr "Undirskrivaða vísitalið á uppsetilismiðlinum manglar"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs vantar"
 
 msgid "Unexpected boot menu layout"
 msgstr "Óvæntað uppseting av ræsivalmyndini"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Óvæntað NVIDIA GPU-lás loyst sjálvgildi"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Kundi ikki flyta goymdar netverksstillingar. Set upp sambandið í Stillingum."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -240,6 +201,9 @@ msgstr "Vís hesi hjálparboð og enda."
 msgid "Mount point of the installation root."
 msgstr "Festipunktið hjá rótarfíluskipanini fyri uppsetingina."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Lat eigaran gera uppsetingina lidna við fyrstu ræsing."
+
 msgid "User name for the new account."
 msgstr "Brúkaranavn fyri nýggja kontuna."
 
@@ -252,18 +216,10 @@ msgstr "Heili diskurin, sum ræsiforritið verður skrivað á."
 msgid "Select the boot mode."
 msgstr "Vel ræsingarhátt."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr ""
-"Rótarfíluskipan. Verður eingin ásett, verður vald ein skipan, sum kjarnin "
-"kann festa, helst XFS"
-
 msgid "Print the installation plan and exit."
 msgstr "Vís uppsetingarætlanina og enda."
 
-msgid ""
-"Download a software suite after installing from media. May be repeated."
+msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
 "Heinta eitt hugbúnaðarsavn, eftir at uppsetingin frá miðlinum er liðug. "
 "Møguleikin kann nýtast fleiri ferðir."
@@ -271,12 +227,18 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Einki netsamband. Set NVIDIA-drivaran upp seinni í Stillingum."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Goymdar netverksstillingar og innritarupplýsingar verða kopieraðar til hesan "
+"teldu."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Fílur, sum longu eru í ræsifíluskipanini á málinum, kunnu verða yvirskrivaðar.\n"
+"Fílur, sum longu eru í ræsifíluskipanini á málinum, kunnu verða "
+"yvirskrivaðar.\n"
 "Skriva {confirmation} fyri at seta upp: "
 
 msgid "Installation cancelled"
@@ -298,38 +260,73 @@ msgstr "Loyniorðini passa ikki"
 msgid "Another UFLinux installation is already running"
 msgstr "Ein onnur UFLinux-uppseting er longu í gongd"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Uppsetingin er liðug. Loys fíluskipanirnar á uppsetingarmálinum, áðrenn tú "
 "endurræsir."
 
+msgid "Unsupported software suite"
+msgstr "Hugbúnaðarsavnið verður ikki stuðlað"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM-uppseting útsetur persónligar stillingar til fyrstu ræsing"
+msgid "Preparing storage"
+msgstr "Tilreiðir geymslu"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Lat eigaran gera uppsetingina lidna við fyrstu ræsing."
+msgid "Installing base system"
+msgstr "Setur grundskipanina upp"
 
-msgid "Signed installation media index is missing"
-msgstr "Undirskrivaða vísitalið á uppsetilismiðlinum manglar"
+msgid "Installing NVIDIA drivers"
+msgstr "Setur NVIDIA-drivarar upp"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Kundi ikki flyta goymdar netverksstillingar. Set upp sambandið í Stillingum."
+msgid "Installing software suites"
+msgstr "Setur hugbúnaðarsøvn upp"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Goymdar netverksstillingar og innritarupplýsingar verða kopieraðar til hesan "
-"teldu."
+msgid "Configuring the system"
+msgstr "Setur skipanina upp"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Málrótin má vera tóm uttan fyri heim, boot og lost+found"
+msgid "Finishing installation"
+msgstr "Ger uppsetingina lidna"
 
-msgid "Target home must be empty"
-msgstr "Málheimin má vera tómur"
+msgid "Could not install optional software"
+msgstr "Valfríur hugbúnaður kundi ikki setast upp"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Óvæntað NVIDIA GPU-lás loyst sjálvgildi"
+msgid "Retry? [y/N] "
+msgstr "Royna aftur? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Rótarfíluskipanin verður ikki stuðlað"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Kjarnin, sum koyrir, kann ikki festa fíluskipanina {requested}. Á hesari "
+#~ "telduni kanst tú seta upp við: {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Kjarnin, sum koyrir, kann ikki festa fíluskipanina {requested}, og eingin "
+#~ "rótarfíluskipan, sum uppsetingarforritið kann skriva, er tøk"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Kjarnin, sum koyrir, stuðlar ongari av hesum fíluskipanum: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Rótarmappan á uppsetingarmálinum skal vera tóm, undantikið boot og "
+#~ "lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA kjarni vantar"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Rótarfíluskipan. Verður eingin ásett, verður vald ein skipan, sum kjarnin "
+#~ "kann festa, helst XFS"

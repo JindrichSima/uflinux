@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+msgid "Restart"
+msgstr "Перезавантажити"
+
+msgid "Shut down"
+msgstr "Вимкнути"
+
 msgid "Installer request too large"
 msgstr "Запит інсталятора занадто великий"
 
@@ -286,20 +292,14 @@ msgstr "Переклад доступний"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Перемістити · Enter Вибрати · Esc Скасувати"
 
-msgid "Type here to test your keyboard"
-msgstr "Введіть текст тут, щоб перевірити клавіатуру"
+msgid "Keyboard layout unavailable"
+msgstr "Розкладка клавіатури недоступна"
 
 msgid "Sign in with your new account to continue."
 msgstr "Увійдіть у свій новий обліковий запис, щоб продовжити."
 
 msgid "UFlinux Setup"
 msgstr "Налаштування UFlinux"
-
-msgid "Power"
-msgstr "Живлення"
-
-msgid "Restart"
-msgstr "Перезавантажити"
 
 msgid "Choose your language to get started."
 msgstr "Оберіть мову, щоб розпочати."
@@ -330,14 +330,8 @@ msgstr "Усе готово"
 msgid "Your UFlinux desktop is ready."
 msgstr "Ваш робочий стіл UFlinux готовий."
 
-msgid "Connected"
-msgstr "Підключено"
-
-msgid "Disconnected"
-msgstr "Відключено"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Живлення"
 
 msgid "Regional preview"
 msgstr "Регіональний попередній перегляд"
@@ -368,29 +362,17 @@ msgstr "Пошук за назвою або кодом"
 msgid "Clear search"
 msgstr "Очистити пошук"
 
-msgid "Keyboard layout unavailable"
-msgstr "Розкладка клавіатури недоступна"
-
 msgid "Partially translated · English fallback"
 msgstr "Частково перекладено · англійська як запасна"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux використовуватиме англійську мову там, де переклади недоступні"
 
-msgid "Resume setup with the original user name"
-msgstr "Продовжити налаштування з початковим іменем користувача"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Виберіть ім'я користувача, яке ще не використовується"
-
-msgid "Power Off"
-msgstr "Вимкнути"
-
-msgid "Shut down"
-msgstr "Вимкнути"
-
 msgid "Connections"
 msgstr "Зв'язки"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -401,8 +383,8 @@ msgstr "Мережу вимкнено"
 msgid "No network adapters found"
 msgstr "Не знайдено мережевих адаптерів"
 
-msgid "Refresh"
-msgstr "Оновити"
+msgid "Scan"
+msgstr "Сканувати"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Скористайтеся апаратним перемикачем, щоб увімкнути Wi-Fi."
@@ -421,9 +403,6 @@ msgstr "Корпоративна Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Доступні мережі"
-
-msgid "Scan"
-msgstr "Сканувати"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan автоматично налаштовує дротові з’єднання."
@@ -446,20 +425,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "З’єднання VPN"
 
+msgid "Connected"
+msgstr "Підключено"
+
 msgid "Connecting…"
 msgstr "Підключення…"
 
 msgid "Connection failed"
 msgstr "Не вдалось з'єднатись"
 
+msgid "Disconnected"
+msgstr "Відключено"
+
 msgid "Remove"
 msgstr "Вилучити"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} буде вилучено зі списку. Імпортований файл лишиться на місці, тому "
+"ви зможете додати його знову."
+
+msgid "Remove this VPN connection?"
+msgstr "Вилучити це VPN-з'єднання?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "У конфігурації немає значення [Interface]"
 
 msgid "Open"
 msgstr "Відкрити"
 
 msgid "Import WireGuard configuration"
 msgstr "Імпорт конфігурації WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Не вдалося прочитати конфігурацію"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфігурація має бути текстом UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Файл конфігурації завеликий"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; очікувалася конфігурація клієнта WireGuard із [Interface] і [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Підтвердження з’єднання VPN"
@@ -469,6 +484,36 @@ msgid ""
 msgstr ""
 "Перевірте тунель перед збереженням. ConnMan збереже його та підключатиме за "
 "потреби."
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Endpoint host"
+msgstr "Вузол сервера"
+
+msgid "Private key"
+msgstr "Особистий ключ"
+
+msgid "Server public key"
+msgstr "Відкритий ключ сервера"
+
+msgid "Tunnel address"
+msgstr "Адреса тунелю"
+
+msgid "Allowed IPs"
+msgstr "Дозволені IP"
+
+msgid "Preshared key (optional)"
+msgstr "Попередньо спільний ключ (необов'язково)"
+
+msgid "Local port (optional)"
+msgstr "Локальний порт (необов'язково)"
+
+msgid "Endpoint port (optional)"
+msgstr "Порт кінцевої точки (необов'язково)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Секунди підтримання з'єднання (необов'язково)"
 
 msgid "Save VPN connection"
 msgstr "Зберегти з’єднання VPN"
@@ -488,6 +533,13 @@ msgstr "Не знайдено мереж Wi-Fi"
 msgid "No wired connections"
 msgstr "Немає дротових з’єднань"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Ще {count} мережу не показано в списку"
+msgstr[1] "Ще {count} мережі не показано в списку"
+msgstr[2] "Ще {count} мереж не показано в списку"
+
 msgid "Wi-Fi authentication"
 msgstr "Автентифікація Wi-Fi"
 
@@ -501,12 +553,31 @@ msgstr "Фраза-пароль"
 msgid "Join hidden Wi-Fi"
 msgstr "Приєднатися до прихованої мережі Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Назва мережі (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Залиште пароль порожнім для відкритої мережі. Необхідно вказати точну назву "
 "мережі."
+
+msgid "Connection"
+msgstr "З'єднання"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Поточний IPv4: {v4}\n"
+"Поточний IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Недоступно"
 
 msgid "Connect automatically"
 msgstr "Підключатися автоматично"
@@ -517,8 +588,33 @@ msgstr "Адреси, DNS і проксі"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Адреса IPv4"
+
+msgid "Netmask"
+msgstr "Маска підмережі"
+
+msgid "IPv4 gateway"
+msgstr "Шлюз IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Адреса IPv6"
+
+msgid "Prefix length"
+msgstr "Довжина префікса"
+
+msgid "IPv6 gateway"
+msgstr "Шлюз IPv6"
+
+msgid "DNS servers"
+msgstr "Сервери DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Домени пошуку"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -530,6 +626,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Проксі"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Проксі-сервери"
+
+msgid "Proxy exceptions"
+msgstr "Винятки проксі"
+
 msgid "Apply connection settings"
 msgstr "Застосувати параметри з'єднання"
 
@@ -538,6 +643,38 @@ msgstr "Додаткові маршрути…"
 
 msgid "Forget this connection"
 msgstr "Забути це з'єднання"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} буде забуто разом із збереженим для нього паролем. Щоб "
+"підключитися знову, його потрібно буде ввести ще раз."
+
+msgid "Automatic (DHCP)"
+msgstr "Автоматично (DHCP)"
+
+msgid "Manual"
+msgstr "Вручну"
+
+msgid "Disabled"
+msgstr "Вимкнено"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "Automatic (PAC)"
+msgstr "Автоматично (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертифікат"
 
 msgid "Additional routes"
 msgstr "Додаткові маршрути"
@@ -549,11 +686,35 @@ msgstr ""
 "Маршрути зберігаються для цього з'єднання та відновлюються під час його "
 "встановлення. Видаляються лише маршрути, створені UFlinux Параметрами."
 
+msgid "Reading the routes on this connection…"
+msgstr "Читання маршрутів цього з'єднання…"
+
 msgid "Add route"
 msgstr "Додати маршрут"
 
 msgid "Save additional routes"
 msgstr "Зберегти додаткові маршрути"
+
+msgid "Every route needs a destination address."
+msgstr "Для кожного маршруту потрібна адреса призначення."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Метрика маршруту — ціле число, наприклад 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Маршрути, вже збережені для цього з'єднання, не вдалося прочитати."
+
+msgid "Read the saved routes again"
+msgstr "Прочитати збережені маршрути ще раз"
+
+msgid "Destination (CIDR)"
+msgstr "Призначення (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Шлюз (необов'язково)"
+
+msgid "Metric"
+msgstr "Метрика"
 
 msgid "Remove route"
 msgstr "Вилучити маршрут"
@@ -579,6 +740,9 @@ msgstr "Обрати файл…"
 msgid "Import certificate or private key"
 msgstr "Імпортувати сертифікат або приватний ключ"
 
+msgid "Cannot read certificate"
+msgstr "Не вдалося прочитати сертифікат"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоративний Wi-Fi"
 
@@ -586,18 +750,57 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"Потрібна перевірка сервера. Отримайте сертифікат CA та домен сервера у вашого"
-" адміністратора мережі."
+"Потрібна перевірка сервера. Отримайте сертифікат CA та домен сервера у "
+"вашого адміністратора мережі."
+
+msgid "Network name"
+msgstr "Назва мережі"
 
 msgid "Authentication"
 msgstr "Автентифікація"
+
+msgid "Identity"
+msgstr "Ідентифікація"
+
+msgid "Anonymous identity (optional)"
+msgstr "Анонімна ідентифікація (необов'язково)"
+
+msgid "Server domain"
+msgstr "Домен сервера"
+
+msgid "CA certificate"
+msgstr "Сертифікат CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Сертифікат клієнта (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Ключ клієнта (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Пароль ключа (необов'язково)"
 
 msgid "Save enterprise profile"
 msgstr "Зберегти корпоративний профіль"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Після збереження проскануйте та підключіться за допомогою списку з'єднань. "
 "ConnMan керуватиме з'єднанням; iwd читає захищений профіль."
+
+msgid "Resume setup with the original user name"
+msgstr "Продовжити налаштування з початковим іменем користувача"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Виберіть ім'я користувача, яке ще не використовується"
+
+#~ msgid "Refresh"
+#~ msgstr "Оновити"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Введіть текст тут, щоб перевірити клавіатуру"
+
+#~ msgid "Power Off"
+#~ msgstr "Вимкнути"

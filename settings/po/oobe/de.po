@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Neu starten"
+
+msgid "Shut down"
+msgstr "Herunterfahren"
+
 msgid "Installer request too large"
 msgstr "Installationsanforderung zu groß"
 
@@ -284,20 +290,14 @@ msgstr "Übersetzung verfügbar"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Bewegen · Enter Auswählen · Esc Abbrechen"
 
-msgid "Type here to test your keyboard"
-msgstr "Geben Sie hier etwas ein, um Ihre Tastatur zu testen"
+msgid "Keyboard layout unavailable"
+msgstr "Tastaturlayout nicht verfügbar"
 
 msgid "Sign in with your new account to continue."
 msgstr "Melden Sie sich mit Ihrem neuen Konto an, um fortzufahren."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux-Einrichtung"
-
-msgid "Power"
-msgstr "Energie"
-
-msgid "Restart"
-msgstr "Neu starten"
 
 msgid "Choose your language to get started."
 msgstr "Wählen Sie Ihre Sprache aus, um zu beginnen."
@@ -329,14 +329,8 @@ msgstr "Alles ist eingerichtet"
 msgid "Your UFlinux desktop is ready."
 msgstr "Ihr UFlinux-Desktop ist einsatzbereit."
 
-msgid "Connected"
-msgstr "Verbunden"
-
-msgid "Disconnected"
-msgstr "Nicht verbunden"
-
-msgid "Wi-Fi"
-msgstr "WLAN"
+msgid "Power"
+msgstr "Energie"
 
 msgid "Regional preview"
 msgstr "Regionalvorschau"
@@ -367,29 +361,17 @@ msgstr "Nach Name oder Code suchen"
 msgid "Clear search"
 msgstr "Suche löschen"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tastaturlayout nicht verfügbar"
-
 msgid "Partially translated · English fallback"
 msgstr "Teilweise übersetzt · Englisch als Fallback"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux verwendet Englisch, wo Übersetzungen nicht verfügbar sind"
 
-msgid "Resume setup with the original user name"
-msgstr "Setzen Sie die Einrichtung mit dem ursprünglichen Benutzernamen fort"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Wählen Sie einen Benutzernamen, der noch nicht verwendet wird"
-
-msgid "Power Off"
-msgstr "Herunterfahren"
-
-msgid "Shut down"
-msgstr "Herunterfahren"
-
 msgid "Connections"
 msgstr "Verbindungen"
+
+msgid "Wi-Fi"
+msgstr "WLAN"
 
 msgid "VPN"
 msgstr "VPN"
@@ -400,8 +382,8 @@ msgstr "Netzwerk deaktiviert"
 msgid "No network adapters found"
 msgstr "Keine Netzwerkadapter gefunden"
 
-msgid "Refresh"
-msgstr "Aktualisieren"
+msgid "Scan"
+msgstr "Suchen"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Schalten Sie WLAN mit dem Hardwareschalter ein."
@@ -422,9 +404,6 @@ msgstr "Unternehmens-WLAN…"
 
 msgid "Available networks"
 msgstr "Verfügbare Netzwerke"
-
-msgid "Scan"
-msgstr "Suchen"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan konfiguriert kabelgebundene Verbindungen automatisch."
@@ -447,14 +426,34 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-Verbindung"
 
+msgid "Connected"
+msgstr "Verbunden"
+
 msgid "Connecting…"
 msgstr "Verbinden…"
 
 msgid "Connection failed"
 msgstr "Verbindung fehlgeschlagen"
 
+msgid "Disconnected"
+msgstr "Nicht verbunden"
+
 msgid "Remove"
 msgstr "Entfernen"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} wird aus der Liste entfernt. Die importierte Datei bleibt an ihrem "
+"Ort, sodass Sie sie erneut hinzufügen können."
+
+msgid "Remove this VPN connection?"
+msgstr "Diese VPN-Verbindung entfernen?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Der Konfiguration fehlt ein [Interface]-Wert"
 
 msgid "Open"
 msgstr "Öffnen"
@@ -462,14 +461,61 @@ msgstr "Öffnen"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard-Konfiguration importieren"
 
+msgid "Cannot read the configuration"
+msgstr "Die Konfiguration kann nicht gelesen werden"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Die Konfiguration muss UTF-8-Text sein"
+
+msgid "The configuration file is too large"
+msgstr "Die Konfigurationsdatei ist zu groß"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; erwartet wurde eine WireGuard-Client-Konfiguration mit [Interface] "
+"und [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "VPN-Verbindung bestätigen"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Überprüfen Sie den Tunnel vor dem Speichern. ConnMan speichert ihn und stellt"
-" bei Bedarf eine Verbindung her."
+"Überprüfen Sie den Tunnel vor dem Speichern. ConnMan speichert ihn und "
+"stellt bei Bedarf eine Verbindung her."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Endpoint host"
+msgstr "Endpunkt-Host"
+
+msgid "Private key"
+msgstr "Privater Schlüssel"
+
+msgid "Server public key"
+msgstr "Öffentlicher Schlüssel des Servers"
+
+msgid "Tunnel address"
+msgstr "Tunnel-Adresse"
+
+msgid "Allowed IPs"
+msgstr "Erlaubte IPs"
+
+msgid "Preshared key (optional)"
+msgstr "Vorab geteilter Schlüssel (optional)"
+
+msgid "Local port (optional)"
+msgstr "Lokaler Port (optional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port des Endpunkts (optional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive-Sekunden (optional)"
 
 msgid "Save VPN connection"
 msgstr "VPN-Verbindung speichern"
@@ -489,6 +535,12 @@ msgstr "Keine WLAN-Netzwerke gefunden"
 msgid "No wired connections"
 msgstr "Keine kabelgebundenen Verbindungen"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} weiteres Netzwerk ist nicht aufgelistet"
+msgstr[1] "{count} weitere Netzwerke sind nicht aufgelistet"
+
 msgid "Wi-Fi authentication"
 msgstr "WLAN-Authentifizierung"
 
@@ -502,12 +554,31 @@ msgstr "Passphrase"
 msgid "Join hidden Wi-Fi"
 msgstr "Mit verborgenem WLAN verbinden"
 
+msgid "Network name (SSID)"
+msgstr "Netzwerkname (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lassen Sie das Passwort für ein offenes Netzwerk leer. Der genaue "
 "Netzwerkname ist erforderlich."
+
+msgid "Connection"
+msgstr "Verbindung"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Aktuelle IPv4: {v4}\n"
+"Aktuelle IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nicht verfügbar"
 
 msgid "Connect automatically"
 msgstr "Automatisch verbinden"
@@ -518,8 +589,32 @@ msgstr "Adressen, DNS und Proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-Adresse"
+
+msgid "Netmask"
+msgstr "Netzmaske"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-Gateway"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-Adresse"
+
+msgid "Prefix length"
+msgstr "Präfixlänge"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-Gateway"
+
+msgid "DNS servers"
+msgstr "DNS-Server"
+
+msgid "Search domains"
+msgstr "Suchdomänen"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -531,6 +626,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Proxy-Server"
+
+msgid "Proxy exceptions"
+msgstr "Proxy-Ausnahmen"
+
 msgid "Apply connection settings"
 msgstr "Verbindungseinstellungen anwenden"
 
@@ -540,6 +644,38 @@ msgstr "Zusätzliche Routen…"
 msgid "Forget this connection"
 msgstr "Diese Verbindung vergessen"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} wird zusammen mit dem dafür gespeicherten Passwort vergessen. Sie "
+"müssen es zum erneuten Verbinden erneut eingeben."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatisch (DHCP)"
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Automatic (PAC)"
+msgstr "Automatisch (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / Zertifikat"
+
 msgid "Additional routes"
 msgstr "Zusätzliche Routen"
 
@@ -548,14 +684,40 @@ msgid ""
 "routes created by UFlinux Settings are removed."
 msgstr ""
 "Routen werden für diese Verbindung gespeichert und bei der Verbindung "
-"wiederhergestellt. Nur Routen, die von UFlinux-Einstellungen erstellt wurden,"
-" werden entfernt."
+"wiederhergestellt. Nur Routen, die von UFlinux-Einstellungen erstellt "
+"wurden, werden entfernt."
+
+msgid "Reading the routes on this connection…"
+msgstr "Routen dieser Verbindung werden gelesen…"
 
 msgid "Add route"
 msgstr "Route hinzufügen"
 
 msgid "Save additional routes"
 msgstr "Zusätzliche Routen speichern"
+
+msgid "Every route needs a destination address."
+msgstr "Jede Route benötigt eine Zieladresse."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Die Metrik einer Route ist eine ganze Zahl, zum Beispiel 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Die für diese Verbindung bereits gespeicherten Routen konnten nicht gelesen "
+"werden."
+
+msgid "Read the saved routes again"
+msgstr "Gespeicherte Routen erneut lesen"
+
+msgid "Destination (CIDR)"
+msgstr "Ziel (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (optional)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Route entfernen"
@@ -581,6 +743,9 @@ msgstr "Datei auswählen…"
 msgid "Import certificate or private key"
 msgstr "Zertifikat oder privaten Schlüssel importieren"
 
+msgid "Cannot read certificate"
+msgstr "Zertifikat kann nicht gelesen werden"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Unternehmens-WLAN"
 
@@ -591,15 +756,54 @@ msgstr ""
 "Serververifizierung ist erforderlich. Holen Sie sich das CA-Zertifikat und "
 "den Server-Domainnamen von Ihrem Netzwerkadministrator."
 
+msgid "Network name"
+msgstr "Netzwerkname"
+
 msgid "Authentication"
 msgstr "Legitimation"
+
+msgid "Identity"
+msgstr "Identität"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonyme Identität (optional)"
+
+msgid "Server domain"
+msgstr "Serverdomäne"
+
+msgid "CA certificate"
+msgstr "CA-Zertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Client-Zertifikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Client-Schlüssel (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Schlüsselpasswort (optional)"
 
 msgid "Save enterprise profile"
 msgstr "Unternehmensprofil speichern"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Nach dem Speichern scannen und über die Verbindungsliste verbinden. ConnMan "
 "verwaltet die Verbindung; iwd liest das geschützte Profil."
+
+msgid "Resume setup with the original user name"
+msgstr "Setzen Sie die Einrichtung mit dem ursprünglichen Benutzernamen fort"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Wählen Sie einen Benutzernamen, der noch nicht verwendet wird"
+
+#~ msgid "Refresh"
+#~ msgstr "Aktualisieren"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Geben Sie hier etwas ein, um Ihre Tastatur zu testen"
+
+#~ msgid "Power Off"
+#~ msgstr "Herunterfahren"

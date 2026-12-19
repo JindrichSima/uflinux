@@ -14,7 +14,10 @@ impl Refresh {
     pub fn painted(self: &Rc<Self>) {
         if !self.painted.replace(true) {
             let _ = std::fs::write("/run/uflinux-first-frame", b"desktop");
-            let _ = std::fs::write(glib::user_runtime_dir().join("uflinux-panel-painted"), b"ready");
+            let _ = std::fs::write(
+                glib::user_runtime_dir().join("uflinux-panel-painted"),
+                b"ready",
+            );
         }
         self.schedule();
     }

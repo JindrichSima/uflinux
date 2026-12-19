@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "دووبارە پێکردنەوە"
+
+msgid "Shut down"
+msgstr "داخستن"
+
+msgid "Installer request too large"
+msgstr "داواکاری دامەزراندن زۆر گەورەیە"
+
+msgid "Another UFlinux installation is already running"
+msgstr "دامەزراندنی تر UFlinux پێشتر چالاکە"
+
 msgid "Unsupported drive"
 msgstr "درایڤی پشتگیری نەکراو"
 
@@ -30,18 +42,6 @@ msgstr "نەتوانرا بەردەستبوونی درایڤ پشتڕاست بک
 msgid "Invalid installer request"
 msgstr "داواکاری دامەزراندنی نادروست"
 
-msgid "The boot partition must be FAT32"
-msgstr "پارتیشنی بووت دەبێت FAT32 بێت"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC پێویستی بە پارتیشنی بووتی PReP هەیە"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "ناتوانرێت پارتیشنەکانی BIOS پشکنین بکرێن"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "درایڤەکە هیچ ڕێکخستنی بووتی گونجاوی BIOS نییە"
-
 msgid "Disk changed since review; review storage again"
 msgstr "دیسک لە کاتی پێداچوونەوەوە گۆڕاوە؛ جارێکی تر پاشەکەوتەکە پشکنین بکە"
 
@@ -53,9 +53,6 @@ msgstr "پارتیشنی ئامانج گۆڕا"
 
 msgid "Unsupported filesystem"
 msgstr "سیستەمی فایل پشتگیری نەکراو"
-
-msgid "Another UFlinux installation is already running"
-msgstr "دامەزراندنی تر UFlinux پێشتر چالاکە"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "بێکەندی دامەزرێنەر پێویستی بە UFlinux دانیشتنی لایڤ هەیە"
@@ -96,9 +93,6 @@ msgstr "تەواوکردنی دامەزراندن"
 msgid "Installation complete"
 msgstr "دامەزراندن تەواو بوو"
 
-msgid "Installer request too large"
-msgstr "داواکاری دامەزراندن زۆر گەورەیە"
-
 msgid "Invalid backend operation"
 msgstr "کرداری بێکەند نادروستە"
 
@@ -134,15 +128,11 @@ msgstr "ئارکیتێکچەر یان دۆخی فیرموێر پشتگیری ن�
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "درایڤێک هەڵبژێرە کە شوێنی بۆ ڕووتی 8 GiB و پارتیشنەکانی بووت هەبێت"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "لەسەر دیسکی هەڵبژێردراو پارتیشنی جیاوازی گونجاوی ڕووت و بووت هەڵبژێرە"
+msgid "Unsupported storage mode"
+msgstr "شێوازی هەڵگرتنی پشتگیری نەکراوە"
 
 msgid "Select an available drive"
 msgstr "درایڤێکی بەردەست هەڵبژێرە"
-
-msgid "Select a prepared root partition"
-msgstr "پارتیشنی ڕووتی ئامادەکراو هەڵبژێرە"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "هەرێم و ڕێکخستنی کیبۆردی دروست هەڵبژێرە"
@@ -162,14 +152,16 @@ msgstr "دیسک"
 msgid "Installation method"
 msgstr "شێوازی دامەزراندن"
 
-msgid "Root filesystem"
-msgstr "سیستەمی فایلی ڕوت"
+msgid "Erase disk and install UFlinux"
+msgstr "دیسکەکە سڕە و UFlinux دابمەزرێنە"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"سیستەم و ماڵ بەشێکی بۆشایی بەردەست لەسەر بەشەکانی تەنکی XFS جیاواز بەشدار "
+"دەبن."
 
 msgid "Boot layout"
 msgstr "ڕێکخستنی بووت"
-
-msgid "Root and boot"
-msgstr "ڕووت و بووت"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "پارتیشنی سیستەمی EFI (1 GiB)"
@@ -205,6 +197,13 @@ msgid "None"
 msgstr "هیچ"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux درایڤەری NVIDIA دابەزێنێت. دوای دامەزراندن دووبارە دەستپێبکەوە بۆ "
+"بەکارهێنانی. کێرنەڵی بنەڕەتی لە لیستەی دەستپێکردنەوەدا بەردەست دەمێنێتەوە."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -217,11 +216,52 @@ msgstr "ئۆفلاین. درایڤەری NVIDIA دواتر لە ڕێکخستنە
 msgid "NVIDIA graphics detected"
 msgstr "گرافیکی NVIDIA دۆزرایەوە"
 
+msgid "Invalid user name"
+msgstr "ناوی بەکارهێنەر نادروستە"
+
+msgid "Invalid hostname"
+msgstr "ناوی میزبانی نادروستە"
+
+msgid "Invalid display name"
+msgstr "ناوی پیشاندان نادروستە"
+
+msgid "Invalid password"
+msgstr "تێپەڕەوشە نادروستە"
+
 msgid "Could not inspect disks."
 msgstr "نەتوانرا دیسکەکان پشکنین بکرێن."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "دامەزراندن شکستی هێنا. لەوانەیە ئامانجەکە ناتەواو بێت."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "ڕێکخستنەکان و باڵیسی تۆڕی پاشەکەوتکراو کۆپی دەکرێن بۆ ئەم کۆمپیوتەرە."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"نەتوانرا ڕێکخستنەکانی تۆڕی پاشەکەوتکراو گوازرایەوە. پەیوەندییەکەت لە "
+"ڕێکخستنەكاندا ڕێکبخە."
+
+msgid "OEM installation"
+msgstr "دامەزراندنی OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"ئێستا UFlinux دابمەزرێنە. خاوەنەکە لە یەکەم بووتدا هەژمار، زمان و ئەپەکانی "
+"خۆی ڕێکدەخات."
+
+msgid "Shut Down"
+msgstr "خامۆشکردنەوە"
+
+msgid "Network unavailable"
+msgstr "تۆڕ بەردەست نییە"
+
+msgid "Connection failed. Try again."
+msgstr "پەیوەندی سەرکەوتوو نەبوو. دووبارە هەوڵ بدە."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -315,6 +355,9 @@ msgstr "دامەزراندنی کۆمەڵەی نەرمەکاڵا"
 msgid "Configuring the system"
 msgstr "ڕێکخستنی سیستەم"
 
+msgid "Display language"
+msgstr "زمانی پیشاندان"
+
 msgid "Open Live Shell"
 msgstr "Live Shell بکەرەوە"
 
@@ -326,12 +369,6 @@ msgstr "زمانی پیشاندان بکە"
 
 msgid "Find a city or time zone"
 msgstr "شار یان ناوچەی کات بدۆزەرەوە"
-
-msgid "Root partition"
-msgstr "پارتیشنی ڕووت"
-
-msgid "Boot partition"
-msgstr "پارتیشنی بووت"
 
 msgid "Looking for disks…"
 msgstr "لەگەڵ دیسکەکاندا دەگەڕێین…"
@@ -391,17 +428,11 @@ msgstr "› پێداچوونەوە بە گۆڕانکارییەکانی دیسک 
 msgid "  Review disk changes"
 msgstr "  پێداچوونەوە بە گۆڕانکارییەکانی دیسک"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "لەوانەیە فایلەکانی بووت و سێکتەرەکانی بووتلۆدەر جێگۆڕکێ بکرێن."
-
 msgid "All data on the selected disk will be erased."
 msgstr "هەموو داتاکانی سەر دیسکی هەڵبژێردراو سڕدرێنەوە."
 
 msgid "No matching time zones"
 msgstr "هیچ ناوچەی کاتێک نییە کە بگونجێت"
-
-msgid "Display language"
-msgstr "زمانی پیشاندان"
 
 msgid "Use the live system from the command line."
 msgstr "سیستەمی لایڤ لە هێڵی فەرمان بەکاربهێنە."
@@ -448,11 +479,17 @@ msgstr "وەرگێڕان بەردەستە"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ جوڵان · Enter دیاریکردن · Esc هه‌ڵوه‌شاندنه‌وه‌"
 
-msgid "Erase disk and install UFlinux"
-msgstr "دیسکەکە سڕە و UFlinux دابمەزرێنە"
+msgid "Keyboard layout unavailable"
+msgstr "ڕێکخستنی کیبۆرد بەردەست نییە"
 
-msgid "Use prepared partitions"
-msgstr "پارتیشنە ئامادەکراوەکان بەکاربهێنە"
+msgid "Connect to a network"
+msgstr "پەیوەندی بە تۆڕێکەوە بکە"
+
+msgid "Network"
+msgstr "ڕایەڵە"
+
+msgid "Continue offline"
+msgstr "بێ ئینتەرنێت بەردەوام بە"
 
 msgid "Try UFlinux"
 msgstr "UFlinux تاقی بکەرەوە"
@@ -465,6 +502,12 @@ msgstr "وردەکارییەکانی دامەزراندن"
 
 msgid "Steps"
 msgstr "هەنگاوەکان"
+
+msgid "Return to installer"
+msgstr "گەڕانەوە بۆ ئینستالەر"
+
+msgid "Power"
+msgstr "وزە"
 
 msgid "Regional preview"
 msgstr "پێشبینینی ناوچەیی"
@@ -496,94 +539,20 @@ msgstr "گەڕان بە ناو یان کۆد"
 msgid "Clear search"
 msgstr "سڕینەوەی گەڕان"
 
-msgid "Keyboard layout unavailable"
-msgstr "ڕێکخستنی کیبۆرد بەردەست نییە"
-
 msgid "Partially translated · English fallback"
 msgstr "بەشەکانی وەرگێڕاوە · وەستان بۆ ئینگلیزی"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ئینگلیزی بەکارهێنێت لەو شوێنانەی وەرگێڕان بەردەست نییە"
 
-msgid "Install UFlinux on this computer"
-msgstr "UFlinux لەسەر ئەم کۆمپیوتەرە دامەزرێنە"
-
-msgid "Invalid user name"
-msgstr "ناوی بەکارهێنەر نادروستە"
-
-msgid "Invalid hostname"
-msgstr "ناوی میزبانی نادروستە"
-
-msgid "Invalid display name"
-msgstr "ناوی پیشاندان نادروستە"
-
-msgid "Invalid password"
-msgstr "تێپەڕەوشە نادروستە"
-
-msgid "OEM installation"
-msgstr "دامەزراندنی OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"ئێستا UFlinux دابمەزرێنە. خاوەنەکە لە یەکەم بووتدا هەژمار، زمان و ئەپەکانی "
-"خۆی ڕێکدەخات."
-
-msgid "Shut Down"
-msgstr "خامۆشکردنەوە"
-
-msgid "Network unavailable"
-msgstr "تۆڕ بەردەست نییە"
-
-msgid "Connection failed. Try again."
-msgstr "پەیوەندی سەرکەوتوو نەبوو. دووبارە هەوڵ بدە."
-
-msgid "Connect to a network"
-msgstr "پەیوەندی بە تۆڕێکەوە بکە"
-
-msgid "Network"
-msgstr "ڕایەڵە"
-
-msgid "Continue offline"
-msgstr "بێ ئینتەرنێت بەردەوام بە"
-
-msgid "Type here to test your keyboard"
-msgstr "لێرە بنووسە بۆ تاقیکردنەوەی کیبۆردەکەت"
-
-msgid "Return to installer"
-msgstr "گەڕانەوە بۆ ئینستالەر"
-
-msgid "Power"
-msgstr "وزە"
-
-msgid "Restart"
-msgstr "دووبارە پێکردنەوە"
-
-msgid "Connect"
-msgstr "پەیوەندی ببەستە"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "پەیوەستە"
-
-msgid "Disconnected"
-msgstr "پەیوەندییەکە تەواو بوو"
+msgid "Connections"
+msgstr "پەیوەندییەکان"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "تۆڕەکان بگەڕێ"
-
-msgid "Power Off"
-msgstr "خامۆشکردنەوە"
-
-msgid "Shut down"
-msgstr "داخستن"
-
-msgid "Connections"
-msgstr "پەیوەندییەکان"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -594,8 +563,8 @@ msgstr "تۆڕسازی ناچالاک کراوە"
 msgid "No network adapters found"
 msgstr "هیچ ئاداپتەری تۆڕ نەدۆزرایەوە"
 
-msgid "Refresh"
-msgstr "نوێکردنەوە"
+msgid "Scan"
+msgstr "سکانکردن"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "سویچی هاردوێر بەکاربهێنە بۆ چالاککردنی Wi-Fi."
@@ -615,11 +584,11 @@ msgstr "ئینترپرایز Wi-Fi…"
 msgid "Available networks"
 msgstr "تۆڕە بەردەستەکان"
 
-msgid "Scan"
-msgstr "سکانکردن"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan پەیوەندییە وایەردارەکان بە شێوەی خۆکار ڕێکدەخات."
+
+msgid "Connect"
+msgstr "پەیوەندی ببەستە"
 
 msgid "Disconnect"
 msgstr "بێ پەیوەندیە"
@@ -639,20 +608,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "پەیوەندیی VPN"
 
+msgid "Connected"
+msgstr "پەیوەستە"
+
 msgid "Connecting…"
 msgstr "پەیوەندیدان…"
 
 msgid "Connection failed"
 msgstr "پەیوەندی سەرکەوتوونەبوو"
 
+msgid "Disconnected"
+msgstr "پەیوەندییەکە تەواو بوو"
+
 msgid "Remove"
 msgstr "سڕینەوە"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} لە لیستەکە دەسڕێتەوە. ئەو پەڕگەیەی هاوریت کردووە لە شوێنی خۆیدا "
+"دەمێنێتەوە، بۆیە دەتوانیت دووبارە زیادی بکەیت."
+
+msgid "Remove this VPN connection?"
+msgstr "ئەم پەیوەندییە VPN بسڕەوە?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "بەهایەکی [Interface] لە ڕێکخستندا ونە"
 
 msgid "Open"
 msgstr "کردنەوە"
 
 msgid "Import WireGuard configuration"
 msgstr "ڕێکخستنی WireGuard هاوردە بکە"
+
+msgid "Cannot read the configuration"
+msgstr "ڕێکخستن ناخوێندرێتەوە"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "ڕێکخستن دەبێت دەقی UTF-8 بێت"
+
+msgid "The configuration file is too large"
+msgstr "پەڕگەی ڕێکخستن زۆر گەورەیە"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; ڕێکخستنی کڕیاری WireGuard لەگەڵ [Interface] و [Peer] چاوەڕوانکرا بوو"
 
 msgid "Confirm VPN connection"
 msgstr "پەیوەندیی VPN پشتڕاست بکەرەوە"
@@ -662,6 +667,36 @@ msgid ""
 msgstr ""
 "تونێلەکە پێش هەڵگرتن پێداچوونەوەی بکە. ConnMan ئەوە هەڵدەگرێت و بەپێی "
 "داواکاری پەیوەندی دەکات."
+
+msgid "Name"
+msgstr "ناو"
+
+msgid "Endpoint host"
+msgstr "میوانگەی کۆتایی"
+
+msgid "Private key"
+msgstr "کلیلی تایبەت"
+
+msgid "Server public key"
+msgstr "کلیلی گشتی سێرڤەر"
+
+msgid "Tunnel address"
+msgstr "ناونیشانی تونێل"
+
+msgid "Allowed IPs"
+msgstr "IP ڕەواپێدراوەکان"
+
+msgid "Preshared key (optional)"
+msgstr "کلیلی پێشوەخت هاوبەشکراو (ئارەزوومەندانە)"
+
+msgid "Local port (optional)"
+msgstr "پۆرتی ناوخۆیی (ئارەزوومەندانە)"
+
+msgid "Endpoint port (optional)"
+msgstr "پۆرتی خاڵی کۆتایی (ئارەزوومەندانە)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "چرکەکانی keepalive (ئارەزوومەندانە)"
 
 msgid "Save VPN connection"
 msgstr "پەیوەندیی VPN هەڵبگرە"
@@ -681,6 +716,12 @@ msgstr "هیچ تۆڕێکی Wi-Fi نەدۆزرایەوە"
 msgid "No wired connections"
 msgstr "هیچ پەیوەندییەکی وایەردار نییە"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} تۆڕی دیکە لە لیستدا نییە"
+msgstr[1] "{count} تۆڕی دیکە لە لیستدا نین"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi پشتڕاستکردنەوەی ناسنامە"
 
@@ -694,10 +735,29 @@ msgstr "دەستەواژەی تێپەڕین"
 msgid "Join hidden Wi-Fi"
 msgstr "بەشداری لە شاراوە Wi-Fi بکە"
 
+msgid "Network name (SSID)"
+msgstr "ناوی تۆڕ (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "وشەی نهێنی بەتاڵ بهێڵە بۆ تۆڕێکی کراوە. ناوی وردی تۆڕ پێویستە."
+
+msgid "Connection"
+msgstr "پەیوەندی"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4ی ئێستا: {v4}\n"
+"IPv6ی ئێستا: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "بەردەست نییە"
 
 msgid "Connect automatically"
 msgstr "بە شێوەی خۆکار پەیوەندی بکە"
@@ -708,8 +768,33 @@ msgstr "ناونیشانەکان، DNS و پرۆکسی"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "ناونیشانی IPv4"
+
+msgid "Netmask"
+msgstr "ماسکی تۆڕ"
+
+msgid "IPv4 gateway"
+msgstr "دەرگای IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "ناونیشانی IPv6"
+
+msgid "Prefix length"
+msgstr "درێژی پێشکە"
+
+msgid "IPv6 gateway"
+msgstr "دەرگای IPv6"
+
+msgid "DNS servers"
+msgstr "ڕاژەکارانی DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "ناوەکانی گەڕان"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -720,6 +805,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "پرۆکسی"
 
+msgid "PAC URL"
+msgstr "URLی PAC"
+
+msgid "Proxy servers"
+msgstr "ڕاژەکارانی پرۆکسی"
+
+msgid "Proxy exceptions"
+msgstr "جیاوازییەکانی پرۆکسی"
+
 msgid "Apply connection settings"
 msgstr "ڕێکخستنەکانی پەیوەندی جێبەجێ بکە"
 
@@ -728,6 +822,38 @@ msgstr "ڕێگاکانی زیادە…"
 
 msgid "Forget this connection"
 msgstr "ئەم پەیوەندییە لەبیر بکە"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network}، لەگەڵ ئەو تێپەڕەوشەی بۆ پاشەکەوت کراوە، لەبیر دەکرێت. پێویستە "
+"دووبارە بنووسیتەوە بۆ پەیوەندیکردنەوە."
+
+msgid "Automatic (DHCP)"
+msgstr "خۆکارانە (DHCP)"
+
+msgid "Manual"
+msgstr "دەستی"
+
+msgid "Disabled"
+msgstr "ناچالاککراوە"
+
+msgid "Automatic"
+msgstr "خۆکارانە"
+
+msgid "Automatic (PAC)"
+msgstr "خۆکارانە (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / بڕوانامە"
 
 msgid "Additional routes"
 msgstr "ڕێگاکانی زیادە"
@@ -740,11 +866,35 @@ msgstr ""
 "دەگەڕێنرێنەوە. تەنها ئەو ڕێگایانە لادەبرێن کە لەلایەن UFlinux Settings "
 "دروستکراون."
 
+msgid "Reading the routes on this connection…"
+msgstr "خوێندنەوەی ڕێگاکانی ئەم پەیوەندییە…"
+
 msgid "Add route"
 msgstr "ڕێگا زیاد بکە"
 
 msgid "Save additional routes"
 msgstr "ڕێگاکانی زیادە پاشەکەوت بکە"
+
+msgid "Every route needs a destination address."
+msgstr "هەموو ڕێگایەک پێویستی بە ناونیشانی ئامانج هەیە."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "مێتریکسی ڕێگا ژمارەیەکی تەواوە، وەک 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "نەتوانرا ڕێگاکانی پێشتر پاشەکەوتکراوی ئەم پەیوەندییە بخوێنرێنەوە."
+
+msgid "Read the saved routes again"
+msgstr "دووبارە ڕێگاکانی پاشەکەوتکراو بخوێنەرەوە"
+
+msgid "Destination (CIDR)"
+msgstr "ئامانج (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "دەرگا (ئارەزوومەندانە)"
+
+msgid "Metric"
+msgstr "مێتریک"
 
 msgid "Remove route"
 msgstr "ڕێگا لابەرە"
@@ -770,6 +920,9 @@ msgstr "فایل هەڵبژێرە…"
 msgid "Import certificate or private key"
 msgstr "بڕوانامە یان کلیلی تایبەت هاوردە بکە"
 
+msgid "Cannot read certificate"
+msgstr "ناتوانرێت بڕوانامەکە بخوێندرێتەوە"
+
 msgid "Enterprise Wi-Fi"
 msgstr "ئێنتەرپرایز Wi-Fi"
 
@@ -780,41 +933,553 @@ msgstr ""
 "پشتڕاستکردنەوەی سێرڤەر پێویستە. بڕوانامەی CA و دۆمەینی سێرڤەر لە بەڕێوەبەری "
 "تۆڕەکەت وەربگرە."
 
+msgid "Network name"
+msgstr "ناوی تۆڕ"
+
 msgid "Authentication"
 msgstr "پشتڕاستکردنەوەی ناسنامە"
+
+msgid "Identity"
+msgstr "ناسنامە"
+
+msgid "Anonymous identity (optional)"
+msgstr "ناسنامەی نەناسراو (ئارەزوومەندانە)"
+
+msgid "Server domain"
+msgstr "ناوەی ڕاژەکار"
+
+msgid "CA certificate"
+msgstr "بڕوانامەی CA"
+
+msgid "Client certificate (TLS)"
+msgstr "بڕوانامەی کڵایەنت (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "کلیلی کڵایەنت (TLS)"
+
+msgid "Key password (optional)"
+msgstr "وشەی نهێنی کلیلی (ئارەزوومەندانە)"
 
 msgid "Save enterprise profile"
 msgstr "پرۆفایلی کۆمپانیا پاشەکەوت بکە"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "دوای پاشەکەوتکردن، سکان بکە و بە بەکارهێنانی لیستی پەیوەندییەکان پەیوەندی "
 "بکە. ConnMan بەڕێوەبردنی پەیوەندییەکە دەکات؛ iwd پرۆفایلی پارێزراو "
 "دەخوێنێتەوە."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "ڕێکخستنەکان و باڵیسی تۆڕی پاشەکەوتکراو کۆپی دەکرێن بۆ ئەم کۆمپیوتەرە."
+msgid "Cannot encode system operation"
+msgstr "نەیتوانی ڕێکخستنەکە بخوێنرێتەوە"
+
+msgid "Invalid system response"
+msgstr "ناوچەی کاتە هەڵە"
+
+msgid "Settings service is already running"
+msgstr "خزمەتگوزاری ڕێکخستنەکان پێشتر کاردەکات"
+
+msgid "The connection is no longer available"
+msgstr "پەیوەندی چیتر بەردەست نییە"
+
+msgid "Invalid ConnMan properties"
+msgstr "پەیوەندی نادروستە"
+
+msgid "Invalid ConnMan technology list"
+msgstr "لیستی پەیوەندییەکانی VPN نادروستە"
+
+msgid "Invalid ConnMan connection list"
+msgstr "لیستی پەیوەندییەکانی VPN نادروستە"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "پێش گەڕان Wi-Fi بکەرەوە"
+
+msgid "Connection disappeared"
+msgstr "پەیوەندی سەرکەوتوونەبوو"
+
+msgid "Not a networking operation"
+msgstr "کردارێکی تۆڕ نییە"
+
+msgid "Invalid authentication response"
+msgstr "وەڵامی پشتڕاستکردنەوە نادروستە"
+
+msgid "Authentication request expired"
+msgstr "ڕێگەپێدان داواکراوە"
+
+msgid "Invalid desktop preferences"
+msgstr "هەڵبژاردەکانی ڕوومێز نادروستن"
+
+msgid "Missing parent directory"
+msgstr "فۆڵدەری سەرەکی ونە"
+
+msgid "Unsupported wallpaper image"
+msgstr "وێنەی پەڕەسەر پشتگیری‌نەکراوە"
+
+msgid "No connected display has a usable mode"
+msgstr "هیچ نمایشێکی پەیوەستکراو دۆخێکی بەکاردەهێنی نییە"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "بۆشایی پەنجەرەکان دەبێت لە نێوان 0 و 128 پیکسڵ بێت"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "پاشەکەوتکردنی وزە، هاوسەنگ یان کارایی هەڵبژێرە"
+
+msgid "Choose mitigations off or auto"
+msgstr "بۆ mitigations، off یان auto هەڵبژێرە"
+
+msgid "Choose boot-menu show or hide"
+msgstr "پیشاندان یان شاردنەوەی پێڕستی بووت هەڵبژێرە"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "بۆ boot_menu، menu یان hidden هەڵبژێرە"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf بەردەست نییە"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"نەتوانرا ڕێکخستنەکانی تۆڕی پاشەکەوتکراو گوازرایەوە. پەیوەندییەکەت لە "
-"ڕێکخستنەكاندا ڕێکبخە."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "تۆری شاراوە نەدۆزرایەوە. ناو و سیگناڵ و دۆخی ڕادیۆ بپشکنە، پاشان دووبارە بگەڕێ."
 
-msgid "Unsupported storage mode"
-msgstr "شێوازی هەڵگرتنی پشتگیری نەکراوە"
+msgid "VPN is unavailable"
+msgstr "دەنگ بەردەست نییە"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"سیستەم و ماڵ بەشێکی بۆشایی بەردەست لەسەر بەشەکانی تەنکی XFS جیاواز بەشدار "
-"دەبن."
+msgid "Incomplete split"
+msgstr "دابەشکردنی ناتەواو"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "هەر تەختەیەک پێویستی بە لانیکەم 10%ی پانی و بەرزی هەیە"
+
+msgid "Invalid split ratio"
+msgstr "ڕێژەی دابەشکردن نادروستە"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "ڕێکخستنێک دەتوانێت تا 12 تەختە هەبێت"
+
+msgid "Unexpected extra tiles"
+msgstr "تەختەی زیادەی چاوەڕواننەکراو"
+
+msgid "Invalid activation sensitivity"
+msgstr "هەستیاری چالاککردن نادروستە"
+
+msgid "Up to 24 layouts are supported"
+msgstr "تا 24 ڕێکخستن پشتگیری دەکرێن"
+
+msgid "Keep at least one layout visible"
+msgstr "لانیکەم یەک ڕێکخستن بە دیار بمێنێتەوە"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "ناوی ڕێکخستنێکی 1–48 پیتی بەکاربهێنە"
+
+msgid "Choose a different layout name"
+msgstr "ناوێکی تری ڕێکخستن هەڵبژێرە"
+
+msgid "Duplicate a preset to edit it"
+msgstr "پێش‌ڕێکخستنێک لەبەرەوە بۆ دەستکاریکردنی"
+
+msgid "Split the layout into at least two tiles"
+msgstr "ڕێکخستنەکە بە لانیکەم دوو تەختە دابەش بکە"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "ڕێژەیەک لە 0 تا 100 هەڵبژێرە"
+
+msgid "Invalid connection"
+msgstr "پەیوەندی نادروستە"
+
+msgid "Invalid Bluetooth device"
+msgstr "ئامێری Bluetooth نادروستە"
+
+msgid "Invalid VPN connection"
+msgstr "پەیوەندی VPN نادروستە"
+
+msgid "Unsupported address property"
+msgstr "تایبەتمەندی ناونیشانی پشتگیری‌نەکراوە"
+
+msgid "Unsupported address method"
+msgstr "شێوازی ناونیشانی پشتگیری‌نەکراوە"
+
+msgid "Address family does not match"
+msgstr "خێزانی ناونیشان ناگونجێت"
+
+msgid "A manual address is required"
+msgstr "ناونیشانی دەستی پێویستە"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "پێشگری IPv6 لە نێوان 0 و 128 هەڵبژێرە"
+
+msgid "A netmask is required"
+msgstr "ناونیشان پێویستە"
+
+msgid "Invalid netmask"
+msgstr "گواستنەوە هەڵەیە"
+
+msgid "Netmask must be contiguous"
+msgstr "ماسکی تۆڕ دەبێت بەردەوام بێت"
+
+msgid "DNS servers must be IP addresses"
+msgstr "ڕاژەکارەکانی DNS دەبێت ناونیشانی IP بن"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "دۆمەینی گەڕان نادروستە؛ ناوی ASCII/punycode بەکاربهێنە"
+
+msgid "Invalid proxy method"
+msgstr "شێوازی پرۆکسی نادروستە"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "ڕێکخستنی پرۆکسی دەبێت URLی HTTP یان HTTPS بەکاربهێنێت"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "ڕاژەکاری پرۆکسی نادروستە؛ زانیارییە تێخراوەکان پشتگیری ناکرێن"
+
+msgid "Use a destination in CIDR notation"
+msgstr "ئامانجێک بە نووسینی CIDR بەکاربهێنە"
+
+msgid "Invalid route destination"
+msgstr "پێشگری ڕێڕەو نادروستە"
+
+msgid "Invalid route prefix"
+msgstr "پێشگری ڕێڕەو نادروستە"
+
+msgid "Invalid route gateway"
+msgstr "پێشگری ڕێڕەو نادروستە"
+
+msgid "Route and gateway address families differ"
+msgstr "خێزانی ناونیشانی ڕێڕەو و دەروازە جیاوازن"
+
+msgid "Display list changed; refresh and try again"
+msgstr "لیستی شاشەکان گۆڕاوە؛ نوێی بکەرەوە و دووبارە هەوڵ بدەرەوە"
+
+msgid "At least one display must remain enabled"
+msgstr "دەبێت لانیکەم یەک شاشە چالاک بمێنێتەوە"
+
+msgid "Duplicate display"
+msgstr "شاشەی دووبارە"
+
+msgid "Unknown display"
+msgstr "پۆرتی دەنگی نەناسراو"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "پێوانە، ئاراستە یان شوێنی شاشە نادروستە"
+
+msgid "Choose an advertised display mode"
+msgstr "دۆخی شاشەی ڕاگەیەنراو هەڵبژێرە"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "کۆنترۆڵی VRR لەم پێکهێنەرەدا بەردەست نییە"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID دەبێت 1–32 بایت بێت"
+
+msgid "Unsupported enterprise method"
+msgstr "شێوازی دامەزراوەیی پشتگیری‌نەکراوە"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "پێویستە بڕوانامەی CA و دۆمەینی ڕاژەکاری پشتڕاستکردنەوە دابنرێت"
+
+msgid "Invalid enterprise credential field"
+msgstr "خانەی زانیارییەکانی دامەزراوە نادروستە"
+
+msgid "An identity is required"
+msgstr "ناسنامە پێویستە"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS پێویستی بە بڕوانامەی کڕیار و کلیلی تایبەت هەیە"
+
+msgid "A password is required"
+msgstr "وشەی نهێنی پێویستە"
+
+msgid "Certificate/key is too large"
+msgstr "بڕوانامە/کلیل زۆر گەورەیە"
+
+msgid "The VPN connection is no longer available"
+msgstr "پەیوەندی VPN چیتر بەردەست نییە"
+
+msgid "Invalid VPN connection list"
+msgstr "لیستی پەیوەندییەکانی VPN نادروستە"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "ناوێکی تا 64 پیت بۆ پەیوەندی VPN دابنێ"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "خاڵی کۆتایی VPN ناوی خانەخوێ یان ناونیشانێکی دروست نییە"
+
+msgid "Not a VPN action"
+msgstr "کردارێکی VPN نییە"
+
+msgid "Boot configuration is busy"
+msgstr "ڕێکخستنی بووت سەرقاڵە"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "هیچ تۆمارێکی بووت لە پارچەی بووت نەدۆزرایەوە"
+
+msgid "This boot loader has no menu to show"
+msgstr "ئەم بارکەری بووتە هیچ پێڕستێکی بۆ پیشاندان نییە"
+
+msgid "Monitor worker is unavailable"
+msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
+
+msgid "Missing monitor worker output"
+msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
+
+msgid "Monitor worker output failed"
+msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
+
+msgid "Monitor worker failed"
+msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
+
+msgid "Invalid monitor worker response"
+msgstr "وەڵامی پشتڕاستکردنەوە نادروستە"
+
+msgid "Monitor hardware access requires root"
+msgstr "دەستگەیشتن بە ئامێری چاودێر پێویستی بە root هەیە"
+
+msgid "Invalid monitor request"
+msgstr "دۆخ هەڵەیە"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "چاودێر مەودای ڕووناکییەکی نادروستی گەڕاندەوە"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "چاودێر کۆنترۆڵێکی نووسین‌پێکراو بۆ ئەم تایبەتمەندییە پیشان نادات"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "بەهاکە لە دەرەوەی مەودای کۆنترۆڵی چاودێری پشتگیریکراوە"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "مۆنیتەر جیاکرایەوە یان ناسنامەی گۆڕا"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "چاودێر ڕووناکیی داواکراوی جێبەجێ نەکرد"
+
+msgid "This profile does not match the selected display"
+msgstr "ئەم پرۆفایلە لەگەڵ شاشەی هەڵبژێردراو ناگونجێت"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "پرۆفایلەکە تایبەتمەندییەکی دووبارەی چاودێری تێدایە"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "پرۆفایلەکە تایبەتمەندییەکی تێدایە کە ناتوانرێت بگەڕێندرێتەوە"
+
+msgid "A driver operation is already running"
+msgstr "خزمەتگوزاری ڕێکخستنەکان پێشتر کاردەکات"
+
+msgid "PC setup is not pending"
+msgstr "دامەزراندنی کۆمپیوتەر چاوەڕوان نییە"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "ئامادەکردنی initramfsی NVIDIA لەسەر x86_64 پێویستی بە root هەیە"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "کێرنێلی NVIDIA نییە"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "خزمەتگوزاری بابەت یان ڕێگاکەی نادروستە"
+
+msgid "Invalid initramfs path"
+msgstr "خزمەتگوزاری بابەت یان ڕێگاکەی نادروستە"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "initramfsی NVIDIA نییە"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "گواستنەوەی تۆمارەکانی بووتی NVIDIA پێویستی بە root هەیە"
+
+msgid "No GRUB configuration was found"
+msgstr "ڕێکخستنی بووت سەرقاڵە"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "پێش گۆڕینی کردنەوەی GPU، درایڤەری NVIDIA دابمەزرێنە"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "توومارەکانی بووت شێوەی ڕێکخستنی UFlinux-یان نییە"
+
+msgid "The boot menu generator produced no entries"
+msgstr "بەرهەمهێنەری پێڕستی بووت هیچ تۆمارێکی دروست نەکرد"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "تۆماری بووتی NVIDIA Standard نەدۆزرایەوە"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "تۆمارەکانی بووتی NVIDIA ئامانجێکی نادروستی کردنەوەی GPUیان تێدایە"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "بۆ ئەم کردارە هیچ ڕێساى دەسەڵاتدانێك دیاری نەكراوە"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "ڕێگەپێدانی بەڕێوەبەر ڕەتکرایەوە یان هەڵوەشێندرایەوە"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "خزمەتگوزاری سیستەم دەبێت بە D-Bus وەک root چالاک بکرێت"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "کاتی خۆکار ناچالاک بکە پێش ڕێکخستنی کاتژمێر"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "بەروار دەبێت لە نێوان 1970 و 9999 بێت"
+
+msgid "The kernel rejected the clock change"
+msgstr "کێرنێل گۆڕینی کاتژمێری ڕەتکردەوە"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux درایڤەری NVIDIA دابەزێنێت. دوای دامەزراندن دووبارە دەستپێبکەوە بۆ "
-"بەکارهێنانی. کێرنەڵی بنەڕەتی لە لیستەی دەستپێکردنەوەدا بەردەست دەمێنێتەوە."
+"SSIDی 1–32 بایت و وشەی نهێنیی 8–63 پیت بەکاربهێنە، یان بۆ تۆڕی کراوە هیچ "
+"وشەی نهێنییەک بەکارمەهێنە"
+
+msgid "Unknown operation"
+msgstr "کرداری نەناسراو"
+
+msgid "Choose an installed IANA timezone"
+msgstr "ناوچەی کاتی IANAی دامەزراو هەڵبژێرە"
+
+msgid "Timezone data is unavailable"
+msgstr "دەنگ بەردەست نییە"
+
+msgid "Unknown timezone"
+msgstr "کرداری نەناسراو"
+
+msgid "Invalid timezone data"
+msgstr "داتای ناوچەی کات نادروستە"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "بوخچەی دۆخی پارێزراو نابێت بەستەری هێمایی بێت"
+
+msgid "Invalid certificate path"
+msgstr "خزمەتگوزاری بابەت یان ڕێگاکەی نادروستە"
+
+msgid "Invalid protected certificate identifier"
+msgstr "ناسێنەری بڕوانامەی پارێزراو نادروستە"
+
+msgid "Power management is busy"
+msgstr "بەڕێوەبردنی توانا سەرقاڵە"
+
+msgid "TLP is not installed"
+msgstr "TLP دامەزراو نییە"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP پرۆفایلی وزەی داواکراوی ڕانەگەیاند"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"خەوتاندن لەم سیستەمەدا بەردەست نییە؛ کوژاندنەوە یان هیچ نەکردن هەڵبژێرە"
+
+msgid "Suspend is unavailable on this system"
+msgstr "خەوتاندن لەم سیستەمەدا بەردەست نییە"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "ناتوانرێت ڕێگرەکانی وزەی سیستەم پشکنین بکرێن"
+
+msgid "A running application is blocking this power action"
+msgstr "بەرنامەیەکی کارا ئەم کردارەی وزە ڕادەگرێت"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "پەڕەی تاقیکردنەوەی CUPS لەم وێنەیەدا نییە"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "ناوی چاپکەرێکی 1 تا 127 پیتی بەکاربهێنە"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "ناوی چاپکەر دەبێت بە پیت یان ژمارە دەست پێ بکات"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "لە ناوی چاپکەر تەنها پیت، ژمارە، خاڵ، ژێر هێڵ یان هێڵ بەکاربهێنە"
+
+msgid "The device address is not usable"
+msgstr "ناونیشانی ئامێر بەکارناهێنرێت"
+
+msgid "Choose a supported device address from the list"
+msgstr "ناونیشانی ئامێرێکی پشتگیریکراو لە لیستەکە هەڵبژێرە"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS چاپکەری ڕەتکردەوە. ناونیشانەکە بپشکنە و دووبارە هەوڵ بدەرەوە."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "ناتوانرێت ڕێکخستنی پشکنەر ئامادە بکرێت"
+
+msgid "Invalid ConnMan service list"
+msgstr "لیستی پەیوەندییەکانی VPN نادروستە"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "تا 32 ڕێڕەوی زیادە بۆ هەر پەیوەندییەک پشتگیری دەکرێت"
+
+msgid "Route worker unavailable"
+msgstr "تۆڕ بەردەست نییە"
+
+msgid "Route worker failed"
+msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
+
+msgid "Simulated authorization loss"
+msgstr "لەدەستدانی ڕێگەپێدان بە شێوەیەکی ساختە"
+
+msgid "Invalid network interface"
+msgstr "گواستنەوە هەڵەیە"
+
+msgid "Network interface disappeared"
+msgstr "ڕووکارەکەی تۆڕ ون بوو"
+
+msgid "Invalid route"
+msgstr "دۆخ هەڵەیە"
+
+msgid "Invalid prefix"
+msgstr "پێشگری ڕێڕەو نادروستە"
+
+msgid "Invalid gateway"
+msgstr "دەرگای IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "هیچ پشتڕاستکردنەوەیەکی ڕێڕەو وەرنەگیرا"
+
+msgid "An equivalent route already exists"
+msgstr "ڕێڕەوێکی هاوتا پێشتر هەیە"
+
+msgid "Install UFlinux on this computer"
+msgstr "UFlinux لەسەر ئەم کۆمپیوتەرە دامەزرێنە"
+
+#~ msgid "Refresh"
+#~ msgstr "نوێکردنەوە"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "پارتیشنی بووت دەبێت FAT32 بێت"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC پێویستی بە پارتیشنی بووتی PReP هەیە"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "درایڤەکە هیچ ڕێکخستنی بووتی گونجاوی BIOS نییە"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "لەسەر دیسکی هەڵبژێردراو پارتیشنی جیاوازی گونجاوی ڕووت و بووت هەڵبژێرە"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "پارتیشنی ڕووتی ئامادەکراو هەڵبژێرە"
+
+#~ msgid "Root filesystem"
+#~ msgstr "سیستەمی فایلی ڕوت"
+
+#~ msgid "Root and boot"
+#~ msgstr "ڕووت و بووت"
+
+#~ msgid "Root partition"
+#~ msgstr "پارتیشنی ڕووت"
+
+#~ msgid "Boot partition"
+#~ msgstr "پارتیشنی بووت"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "لەوانەیە فایلەکانی بووت و سێکتەرەکانی بووتلۆدەر جێگۆڕکێ بکرێن."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "پارتیشنە ئامادەکراوەکان بەکاربهێنە"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "لێرە بنووسە بۆ تاقیکردنەوەی کیبۆردەکەت"
+
+#~ msgid "Scan for networks"
+#~ msgstr "تۆڕەکان بگەڕێ"
+
+#~ msgid "Power Off"
+#~ msgstr "خامۆشکردنەوە"

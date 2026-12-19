@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Restart"
+msgstr "Яңадан башлау"
+
+msgid "Shut down"
+msgstr "Сүндерү"
+
 msgid "Installer request too large"
 msgstr "Урнаштыру сорауы бик зур"
 
@@ -280,20 +286,14 @@ msgstr "Тәрҗемә бар"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Күчерү · Enter Сайлау · Esc Баш тарту"
 
-msgid "Type here to test your keyboard"
-msgstr "Клавиатураны тикшерү өчен монда языгыз"
+msgid "Keyboard layout unavailable"
+msgstr "Клавиатура төймәләре тезелеше кулланырлык түгел"
 
 msgid "Sign in with your new account to continue."
 msgstr "Дәвам итү өчен яңа хисап язмасыгыз белән керегез."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux урнаштыру"
-
-msgid "Power"
-msgstr "Куәт"
-
-msgid "Restart"
-msgstr "Яңадан башлау"
 
 msgid "Choose your language to get started."
 msgstr "Башлау өчен телегезне сайлагыз."
@@ -323,14 +323,8 @@ msgstr "Барысы да әзер"
 msgid "Your UFlinux desktop is ready."
 msgstr "Сездәге UFlinux өстәле әзер."
 
-msgid "Connected"
-msgstr "Тоташтырылган"
-
-msgid "Disconnected"
-msgstr "Тоташу өзелгән"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Куәт"
 
 msgid "Regional preview"
 msgstr "Региональ алдан карау"
@@ -359,29 +353,17 @@ msgstr "Исем яки код буенча эзләү"
 msgid "Clear search"
 msgstr "Эзләүне бетерү"
 
-msgid "Keyboard layout unavailable"
-msgstr "Клавиатура төймәләре тезелеше кулланырлык түгел"
-
 msgid "Partially translated · English fallback"
 msgstr "Өлешчә тәрҗемәләнгән · Калганы инглизчә"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "Тәрҗемә булмаган урыннарда UFlinux инглиз телен кулланачак"
 
-msgid "Resume setup with the original user name"
-msgstr "Баштагы кулланучы исеме белән урнаштыруды дәвам итегез"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Кулланылмый торган кулланучы исеме сайлагыз"
-
-msgid "Power Off"
-msgstr "Сүндерү"
-
-msgid "Shut down"
-msgstr "Сүндерү"
-
 msgid "Connections"
 msgstr "Тоташулар"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -392,8 +374,8 @@ msgstr "Рәсәйнең сүндерелгән"
 msgid "No network adapters found"
 msgstr "Рәсәй адаптерлары табылмады"
 
-msgid "Refresh"
-msgstr "Яңарту"
+msgid "Scan"
+msgstr "Сканирлау"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi-ны куллану өчен аппаратлы ачкычны кулланыгыз."
@@ -412,9 +394,6 @@ msgstr "Корпоратив Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Кулланыла торган рәсәйләр"
-
-msgid "Scan"
-msgstr "Сканирлау"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan кабельле тоташуларны автоматик рәвештә конфигурацияли."
@@ -437,20 +416,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN тоташуы"
 
+msgid "Connected"
+msgstr "Тоташтырылган"
+
 msgid "Connecting…"
 msgstr "Тоташу…"
 
 msgid "Connection failed"
 msgstr "Тоташу уңышсыз булды"
 
+msgid "Disconnected"
+msgstr "Тоташу өзелгән"
+
 msgid "Remove"
 msgstr "Бетерү"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} исемлектән бетерелә. Сез импортлаган файл урынында кала, шуңа күрә "
+"аны яңадан өсти аласыз."
+
+msgid "Remove this VPN connection?"
+msgstr "Бу VPN тоташуын бетерергәме?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Конфигурациядә [Interface] кыйммәте юк"
 
 msgid "Open"
 msgstr "Ачу"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard конфигурациясен импортлау"
+
+msgid "Cannot read the configuration"
+msgstr "Конфигурацияне укып булмый"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфигурация UTF-8 текст булырга тиеш"
+
+msgid "The configuration file is too large"
+msgstr "Конфигурация файлы бик зур"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] һәм [Peer] булган WireGuard клиент конфигурациясе "
+"көтелгән иде"
 
 msgid "Confirm VPN connection"
 msgstr "VPN тоташуын раслау"
@@ -460,6 +476,36 @@ msgid ""
 msgstr ""
 "Туннельне саклау алдыннан тикшерегез. ConnMan аны саклый һәм соравы буенча "
 "тоташа."
+
+msgid "Name"
+msgstr "Исем"
+
+msgid "Endpoint host"
+msgstr "Ахыргы хост"
+
+msgid "Private key"
+msgstr "Шәхси ачкыч"
+
+msgid "Server public key"
+msgstr "Серверның ачык ачкычы"
+
+msgid "Tunnel address"
+msgstr "Туннель адресы"
+
+msgid "Allowed IPs"
+msgstr "Рөхсәт ителгән IP-лар"
+
+msgid "Preshared key (optional)"
+msgstr "Алдан уртаклашылган ачкыч (мәҗбүри түгел)"
+
+msgid "Local port (optional)"
+msgstr "Җирле порт (мәҗбүри түгел)"
+
+msgid "Endpoint port (optional)"
+msgstr "Ахыргы нокта порты (мәҗбүри түгел)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Тоташуны саклау секундлары (мәҗбүри түгел)"
 
 msgid "Save VPN connection"
 msgstr "VPN тоташуын саклау"
@@ -479,6 +525,11 @@ msgstr "Wi-Fi рәсәйләре табылмады"
 msgid "No wired connections"
 msgstr "Кабельле тоташулар юк"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Тагын {count} челтәр исемлектә күрсәтелмәгән"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификациясе"
 
@@ -492,10 +543,29 @@ msgstr "Пароль сүзе"
 msgid "Join hidden Wi-Fi"
 msgstr "Яшерен Wi-Fi-га кушылу"
 
+msgid "Network name (SSID)"
+msgstr "Челтәр исеме (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Ачык рәсәй өчен парольне буш калдырыгыз. Төгәл рәсәй исеме кирәк."
+
+msgid "Connection"
+msgstr "Тоташу"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Хәзерге IPv4: {v4}\n"
+"Хәзерге IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Кулланып булмый"
 
 msgid "Connect automatically"
 msgstr "Автоматик рәвештә тоташу"
@@ -506,18 +576,51 @@ msgstr "Адреслар, DNS һәм прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 адресы"
+
+msgid "Netmask"
+msgstr "Челтәр маскасы"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 шлюзы"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 адресы"
+
+msgid "Prefix length"
+msgstr "Префикс озынлыгы"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 шлюзы"
+
+msgid "DNS servers"
+msgstr "DNS серверлары"
+
+msgid "Search domains"
+msgstr "Эзләү доменнары"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
 msgstr ""
-"Торагының автоматик конфигурациясен куллану өчен DNS һәм эзләү доменнарын буш"
-" калдырыгыз."
+"Торагының автоматик конфигурациясен куллану өчен DNS һәм эзләү доменнарын "
+"буш калдырыгыз."
 
 msgid "Proxy"
 msgstr "Прокси"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Прокси-серверлар"
+
+msgid "Proxy exceptions"
+msgstr "Прокси кагыйдәләреннән тыш"
 
 msgid "Apply connection settings"
 msgstr "Тоташу көйләвен куллану"
@@ -527,6 +630,38 @@ msgstr "Өстәмә юллар…"
 
 msgid "Forget this connection"
 msgstr "Бу тоташуны оныту"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} аңа сакланган серсүзе белән бергә онытылачак. Яңадан тоташу өчен "
+"аны яңадан кертергә кирәк."
+
+msgid "Automatic (DHCP)"
+msgstr "Автоматик (DHCP)"
+
+msgid "Manual"
+msgstr "Кул белән"
+
+msgid "Disabled"
+msgstr "Сүндерелгән"
+
+msgid "Automatic"
+msgstr "Автоматик"
+
+msgid "Automatic (PAC)"
+msgstr "Автоматик (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертификат"
 
 msgid "Additional routes"
 msgstr "Өстәмә юллар"
@@ -538,11 +673,35 @@ msgstr ""
 "Юллар бу тоташу өчен саклана һәм тоташканда торгызыла. UFlinux Settings "
 "тарафыннан барлыкка китерелгән юллар гына бетерелә."
 
+msgid "Reading the routes on this connection…"
+msgstr "Бу тоташуның маршрутларын уку…"
+
 msgid "Add route"
 msgstr "Юл өстәү"
 
 msgid "Save additional routes"
 msgstr "Өстәмә юлларны саклау"
+
+msgid "Every route needs a destination address."
+msgstr "Һәр маршрут өчен бару адресы кирәк."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Маршрут метрикасы — бөтен сан, мәсәлән 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Бу тоташу өчен инде сакланган маршрутларны уку мөмкин булмады."
+
+msgid "Read the saved routes again"
+msgstr "Сакланган маршрутларны яңадан уку"
+
+msgid "Destination (CIDR)"
+msgstr "Максат (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Шлюз (мәҗбүри түгел)"
+
+msgid "Metric"
+msgstr "Метрика"
 
 msgid "Remove route"
 msgstr "Юлны бетерү"
@@ -568,6 +727,9 @@ msgstr "Файл сайлагыз…"
 msgid "Import certificate or private key"
 msgstr "Сертификат яки шәхси ачкычны импортлау"
 
+msgid "Cannot read certificate"
+msgstr "Сертификатны укып булмады"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоратив Wi-Fi"
 
@@ -578,15 +740,54 @@ msgstr ""
 "Серверны тикшерү таләп ителә. CA сертификатын һәм сервер доменын үзегезнең "
 "челтәр администраторыннан алыгыз."
 
+msgid "Network name"
+msgstr "Челтәр исеме"
+
 msgid "Authentication"
 msgstr "Аутентификация"
+
+msgid "Identity"
+msgstr "Шәхес"
+
+msgid "Anonymous identity (optional)"
+msgstr "Аноним шәхес (мәҗбүри түгел)"
+
+msgid "Server domain"
+msgstr "Сервер домены"
+
+msgid "CA certificate"
+msgstr "CA сертификаты"
+
+msgid "Client certificate (TLS)"
+msgstr "Клиент сертификаты (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Клиент ачкычы (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Ачкыч серсүзе (мәҗбүри түгел)"
 
 msgid "Save enterprise profile"
 msgstr "Корпоратив профильне саклау"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Саклаганнан соң, тоташулар исемлеген кулланып сканерлагыз һәм тоташыгыз. "
 "ConnMan тоташуны идарә итәчәк; iwd якланган профильне укый."
+
+msgid "Resume setup with the original user name"
+msgstr "Баштагы кулланучы исеме белән урнаштыруды дәвам итегез"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Кулланылмый торган кулланучы исеме сайлагыз"
+
+#~ msgid "Refresh"
+#~ msgstr "Яңарту"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Клавиатураны тикшерү өчен монда языгыз"
+
+#~ msgid "Power Off"
+#~ msgstr "Сүндерү"

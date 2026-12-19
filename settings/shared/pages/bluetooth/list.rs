@@ -68,10 +68,12 @@ impl Navigation {
         });
         stack.add_controller(keys);
         let n = nav.clone();
-        stack.connect_unmap(move |_| {
-            n.stop_poll();
-            n.back();
-        });
+        stack.connect_unmap(move |_| n.stop_poll());
+        // Closing the panel only hides this window, and the page is rebuilt from
+        // the snapshot when it opens again, so the opened device is dropped with
+        // the widgets rather than with the visibility.
+        let n = nav.clone();
+        stack.connect_destroy(move |_| n.back());
         nav
     }
 
@@ -184,6 +186,7 @@ pub(super) fn line_label() -> gtk::Label {
 pub(super) struct DeviceRow {
     pub root: gtk::Widget,
     icon: gtk::Image,
+    star: gtk::Image,
     label: gtk::Label,
     subtitle: gtk::Box,
     connect: gtk::Button,
@@ -207,9 +210,18 @@ impl DeviceRow {
         labels.set_spacing(3);
         let label = flyout::name_label("");
         label.add_css_class("heading");
+        // A star inside the label's text is read out as “black star”, so the mark
+        // is its own child and the row's name stays what the device is called.
+        let star = gtk::Image::from_icon_name("starred-symbolic");
+        star.update_property(&[gtk::accessible::Property::Label(&tr("Favorite"))]);
+        star.set_visible(false);
+        let heading = flyout::line();
+        heading.set_spacing(4);
+        heading.append(&star);
+        heading.append(&label);
         let subtitle = gtk::Box::new(gtk::Orientation::Horizontal, 5);
         subtitle.add_css_class("bt-secondary");
-        labels.append(&label);
+        labels.append(&heading);
         labels.append(&subtitle);
         h.append(&labels);
         h.append(&gtk::Image::from_icon_name("go-next-symbolic"));
@@ -255,6 +267,7 @@ impl DeviceRow {
                 root.upcast()
             },
             icon,
+            star,
             label,
             subtitle,
             connect,
@@ -274,11 +287,8 @@ impl DeviceRow {
         if self.last.as_ref() == Some(&key) {
             return;
         }
-        self.label.set_text(&if d.preferences.favorite {
-            format!("★  {}", name(d))
-        } else {
-            name(d).into()
-        });
+        self.label.set_text(name(d));
+        self.star.set_visible(d.preferences.favorite);
         let icon = format!("{}-symbolic", d.icon.trim_end_matches("-symbolic"));
         self.icon.set_icon_name(Some(
             if gtk::IconTheme::for_display(&self.icon.display()).has_icon(&icon) {

@@ -13,6 +13,13 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 "
 ">= 1 && n % 100 <= 19 ? 1 : 2);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Repornește"
+
+msgid "Shut down"
+msgstr "Oprește"
+
 msgid "Installer request too large"
 msgstr "Cererea instalatorului este prea mare"
 
@@ -86,8 +93,7 @@ msgstr "Opriți calculatorul"
 msgid "Finish setup"
 msgstr "Finalizați configurarea"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Configurarea este în curs pe altă consolă. Finalizați-o acolo sau reveniți "
 "la ecranul de bun venit."
@@ -114,8 +120,8 @@ msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
 msgstr ""
-"Fără conexiune la internet. Conectați-vă pentru a descărca software opțional"
-" sau continuați offline."
+"Fără conexiune la internet. Conectați-vă pentru a descărca software opțional "
+"sau continuați offline."
 
 msgid "Check again"
 msgstr "Verificați din nou"
@@ -286,22 +292,14 @@ msgstr "Traducere disponibilă"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Navigare · Enter Selectare · Esc Anulare"
 
-msgid "Type here to test your keyboard"
-msgstr "Tastați aici pentru a testa tastatura"
+msgid "Keyboard layout unavailable"
+msgstr "Configurația tastaturii nu este disponibilă"
 
 msgid "Sign in with your new account to continue."
 msgstr "Autentificați-vă cu contul nou pentru a continua."
 
 msgid "UFlinux Setup"
 msgstr "Configurare UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Energie"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Repornește"
 
 msgid "Choose your language to get started."
 msgstr "Alegeți limba pentru a începe."
@@ -331,14 +329,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Mediul de lucru UFlinux este gata."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Conectat"
-
-msgid "Disconnected"
-msgstr "Deconectat"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Energie"
 
 msgid "Regional preview"
 msgstr "Previzualizare regională"
@@ -369,29 +361,17 @@ msgstr "Căutați după nume sau cod"
 msgid "Clear search"
 msgstr "Goliți câmpul de căutare"
 
-msgid "Keyboard layout unavailable"
-msgstr "Configurația tastaturii nu este disponibilă"
-
 msgid "Partially translated · English fallback"
 msgstr "Traducere parțială · engleză pentru textele rămase"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux va folosi engleza acolo unde traducerile nu sunt disponibile"
 
-msgid "Resume setup with the original user name"
-msgstr "Reluați configurarea cu numele de utilizator inițial"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Alegeți un nume de utilizator care nu este deja folosit"
-
-msgid "Power Off"
-msgstr "Opriți calculatorul"
-
-msgid "Shut down"
-msgstr "Oprește"
-
 msgid "Connections"
 msgstr "Conexiuni"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -402,8 +382,8 @@ msgstr "Conexiunile de rețea sunt dezactivate"
 msgid "No network adapters found"
 msgstr "Nu s-au găsit adaptoare de rețea"
 
-msgid "Refresh"
-msgstr "Reîmprospătează"
+msgid "Scan"
+msgstr "Caută"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Folosește comutatorul fizic pentru a activa Wi-Fi."
@@ -422,9 +402,6 @@ msgstr "Wi-Fi pentru organizații…"
 
 msgid "Available networks"
 msgstr "Rețele disponibile"
-
-msgid "Scan"
-msgstr "Caută"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan configurează automat conexiunile prin cablu."
@@ -447,20 +424,58 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Conexiune VPN"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Conectat"
+
 msgid "Connecting…"
 msgstr "Se conectează…"
 
 msgid "Connection failed"
 msgstr "Conectare nereușită"
 
+msgid "Disconnected"
+msgstr "Deconectat"
+
 msgid "Remove"
 msgstr "Elimină"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} va fi eliminată din listă. Fișierul importat rămâne unde este, "
+"deci îl poți adăuga din nou."
+
+msgid "Remove this VPN connection?"
+msgstr "Elimini această conexiune VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Configurației îi lipsește o valoare [Interface]"
 
 msgid "Open"
 msgstr "Deschide"
 
 msgid "Import WireGuard configuration"
 msgstr "Importă configurația WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Configurația nu poate fi citită"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Configurația trebuie să fie text UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Fișierul de configurare este prea mare"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; era așteptată o configurație de client WireGuard cu [Interface] și "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Confirmă conexiunea VPN"
@@ -470,6 +485,36 @@ msgid ""
 msgstr ""
 "Verifică tunelul înainte de a salva. ConnMan îi salvează configurația și se "
 "conectează la cerere."
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Endpoint host"
+msgstr "Gazda punctului final"
+
+msgid "Private key"
+msgstr "Cheie privată"
+
+msgid "Server public key"
+msgstr "Cheie publică a serverului"
+
+msgid "Tunnel address"
+msgstr "Adresă de tunel"
+
+msgid "Allowed IPs"
+msgstr "IP-uri permise"
+
+msgid "Preshared key (optional)"
+msgstr "Cheie precompartajată (opțional)"
+
+msgid "Local port (optional)"
+msgstr "Port local (opțional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port punct final (opțional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Secunde keepalive (opțional)"
 
 msgid "Save VPN connection"
 msgstr "Salvează conexiunea VPN"
@@ -489,6 +534,13 @@ msgstr "Nu s-au găsit rețele Wi-Fi"
 msgid "No wired connections"
 msgstr "Nu există conexiuni cu fir"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Încă {count} rețea nu este listată"
+msgstr[1] "Încă {count} rețele nu sunt listate"
+msgstr[2] "Încă {count} de rețele nu sunt listate"
+
 msgid "Wi-Fi authentication"
 msgstr "Autentificare Wi-Fi"
 
@@ -502,12 +554,31 @@ msgstr "Frază de acces"
 msgid "Join hidden Wi-Fi"
 msgstr "Conectează-te la o rețea Wi-Fi ascunsă"
 
+msgid "Network name (SSID)"
+msgstr "Numele rețelei (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
-"Lasă parola necompletată pentru o rețea deschisă. Trebuie să introduci numele"
-" exact al rețelei."
+"Lasă parola necompletată pentru o rețea deschisă. Trebuie să introduci "
+"numele exact al rețelei."
+
+msgid "Connection"
+msgstr "Conexiune"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 curent: {v4}\n"
+"IPv6 curent: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Indisponibil"
 
 msgid "Connect automatically"
 msgstr "Conectează-te automat"
@@ -518,8 +589,32 @@ msgstr "Adrese, DNS și proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adresă IPv4"
+
+msgid "Netmask"
+msgstr "Mască de rețea"
+
+msgid "IPv4 gateway"
+msgstr "Gateway IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adresă IPv6"
+
+msgid "Prefix length"
+msgstr "Lungimea prefixului"
+
+msgid "IPv6 gateway"
+msgstr "Gateway IPv6"
+
+msgid "DNS servers"
+msgstr "Servere DNS"
+
+msgid "Search domains"
+msgstr "Domenii de căutare"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -531,6 +626,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Servere proxy"
+
+msgid "Proxy exceptions"
+msgstr "Excepții proxy"
+
 msgid "Apply connection settings"
 msgstr "Aplică setările conexiunii"
 
@@ -539,6 +643,38 @@ msgstr "Rute suplimentare…"
 
 msgid "Forget this connection"
 msgstr "Elimină această conexiune salvată"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} va fi eliminată, împreună cu parola salvată pentru ea. Va trebui s-"
+"o introduci din nou pentru a te reconecta."
+
+msgid "Automatic (DHCP)"
+msgstr "Automat (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Dezactivat"
+
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "Automatic (PAC)"
+msgstr "Automat (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certificat"
 
 msgid "Additional routes"
 msgstr "Rute suplimentare"
@@ -550,11 +686,35 @@ msgstr ""
 "Rutele sunt salvate pentru această conexiune și se restabilesc la conectare. "
 "Se elimină doar rutele create de aplicația Preferințe UFlinux."
 
+msgid "Reading the routes on this connection…"
+msgstr "Se citesc rutele acestei conexiuni…"
+
 msgid "Add route"
 msgstr "Adaugă rută"
 
 msgid "Save additional routes"
 msgstr "Salvează rutele suplimentare"
+
+msgid "Every route needs a destination address."
+msgstr "Fiecare rută are nevoie de o adresă de destinație."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrica unei rute este un număr întreg, de exemplu 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rutele deja salvate pentru această conexiune nu au putut fi citite."
+
+msgid "Read the saved routes again"
+msgstr "Citește din nou rutele salvate"
+
+msgid "Destination (CIDR)"
+msgstr "Destinație (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (opțional)"
+
+msgid "Metric"
+msgstr "Metrică"
 
 msgid "Remove route"
 msgstr "Elimină ruta"
@@ -580,6 +740,9 @@ msgstr "Alege fișierul…"
 msgid "Import certificate or private key"
 msgstr "Importă certificatul sau cheia privată"
 
+msgid "Cannot read certificate"
+msgstr "Certificatul nu poate fi citit"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi pentru organizații"
 
@@ -590,15 +753,54 @@ msgstr ""
 "Verificarea serverului este obligatorie. Cere administratorului de rețea "
 "certificatul CA și domeniul serverului."
 
+msgid "Network name"
+msgstr "Numele rețelei"
+
 msgid "Authentication"
 msgstr "Autentificare"
+
+msgid "Identity"
+msgstr "Identitate"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identitate anonimă (opțional)"
+
+msgid "Server domain"
+msgstr "Domeniul serverului"
+
+msgid "CA certificate"
+msgstr "Certificat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificat de client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Cheie de client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Parola cheii (opțional)"
 
 msgid "Save enterprise profile"
 msgstr "Salvează profilul Wi-Fi al organizației"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "După salvare, caută rețele și conectează-te din lista de conexiuni. ConnMan "
 "gestionează conexiunea, iar iwd citește profilul protejat."
+
+msgid "Resume setup with the original user name"
+msgstr "Reluați configurarea cu numele de utilizator inițial"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Alegeți un nume de utilizator care nu este deja folosit"
+
+#~ msgid "Refresh"
+#~ msgstr "Reîmprospătează"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Tastați aici pentru a testa tastatura"
+
+#~ msgid "Power Off"
+#~ msgstr "Opriți calculatorul"

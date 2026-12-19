@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "ફરીથી શરૂ કરો"
+
+msgid "Shut down"
+msgstr "શટ ડાઉન કરો"
+
+msgid "Installer request too large"
+msgstr "ઇન્સ્ટોલર વિનંતી ખૂબ મોટી છે"
+
+msgid "Another UFlinux installation is already running"
+msgstr "બીજું UFlinux ઇન્સ્ટોલેશન પહેલેથી ચાલી રહ્યું છે"
+
 msgid "Unsupported drive"
 msgstr "અસમર્થિત ડ્રાઇવ"
 
@@ -30,18 +42,6 @@ msgstr "ડ્રાઇવની ઉપલબ્ધતાની ચકાસણ�
 msgid "Invalid installer request"
 msgstr "અમાન્ય ઇન્સ્ટોલર વિનંતી"
 
-msgid "The boot partition must be FAT32"
-msgstr "બૂટ પાર્ટિશન FAT32 હોવું જોઈએ"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC માટે PReP બૂટ પાર્ટિશનની જરૂર છે"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS પાર્ટિશનોનું નિરીક્ષણ કરી શકાતું"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "ડ્રાઇવમાં કોઈ સુસંગત BIOS બૂટ લેઆઉટ નથી"
-
 msgid "Disk changed since review; review storage again"
 msgstr "સમીક્ષા પછી ડિસ્ક બદલાઈ ગઈ છે; સ્ટોરેજની ફરી સમીક્ષા કરો"
 
@@ -53,9 +53,6 @@ msgstr "ટાર્ગેટ પાર્ટિશન બદલાયું"
 
 msgid "Unsupported filesystem"
 msgstr "અસમર્થિત ફાઇલસિસ્ટમ"
-
-msgid "Another UFlinux installation is already running"
-msgstr "બીજું UFlinux ઇન્સ્ટોલેશન પહેલેથી ચાલી રહ્યું છે"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "ઇન્સ્ટોલર બેકએન્ડને UFlinux લાઇવ સેશનની જરૂર છે"
@@ -96,9 +93,6 @@ msgstr "ઇન્સ્ટોલેશન પૂર્ણ કરવું"
 msgid "Installation complete"
 msgstr "ઇન્"
 
-msgid "Installer request too large"
-msgstr "ઇન્સ્ટોલર વિનંતી ખૂબ મોટી છે"
-
 msgid "Invalid backend operation"
 msgstr "અમાન્ય બેકએન્ડ ઓપરેશન"
 
@@ -133,15 +127,11 @@ msgstr "અસમર્થિત આર્કિટેક્ચર અથવા 
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 GiB રૂટ અને બૂટ પાર્ટિશનો માટે જગ્યા ધરાવતું ડ્રાઇવ પસંદ કરો"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "પસંદ કરેલા ડિસ્ક પર અલગ સુસંગત રૂટ અને બૂટ પાર્ટિશનો પસંદ કરો"
+msgid "Unsupported storage mode"
+msgstr "અસપોર્ટેડ સ્ટોરેજ મોડ"
 
 msgid "Select an available drive"
 msgstr "ઉપલબ્ધ ડ્રાઇવ પસંદ કરો"
-
-msgid "Select a prepared root partition"
-msgstr "તૈયાર રૂટ પાર્ટિશન પસંદ કરો"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "માન્ય પ્રદેશ અને કીબોર્ડ લેઆઉટ પસંદ કરો"
@@ -162,14 +152,14 @@ msgstr "ડિસ્ક"
 msgid "Installation method"
 msgstr "ઇન્સ્ટોલેશન પદ્ધતિ"
 
-msgid "Root filesystem"
-msgstr "રૂટ ફાઇલસિસ્ટમ"
+msgid "Erase disk and install UFlinux"
+msgstr "ડિસ્ક ભૂંસો અને UFlinux ઇન્સ્ટોલ કરો"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "સિસ્ટમ અને હોમ અલગ XFS થિન વોલ્યુમ્સ પર ઉપલબ્ધ જગ્યા શેર કરે છે."
 
 msgid "Boot layout"
 msgstr "બૂટ લેઆઉટ"
-
-msgid "Root and boot"
-msgstr "રૂટ અને"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI સિસ્ટમ પાર્ટિશન (1 GiB)"
@@ -206,11 +196,18 @@ msgid "None"
 msgstr "કંઇ નહિં"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA ડ્રાઇવર ડાઉનલોડ કરશે. તેનો ઉપયોગ કરવા માટે સેટઅપ પછી રીસ્ટાર્ટ કરો. "
+"સ્ટોક કર્નલ બૂટ મેનૂમાં ઉપલબ્ધ રહેશે."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux NVIDIA ડ્રાઇવર ડાઉનલોડ કરશે અને ડિફોલ્ટ રીતે તેનું કર્નલ બૂટ કરશે. "
-"સ્ટોક કર્નલ બૂટ મેનુમાં ઉપલબ્ધ રહેશે."
+"UFlinux NVIDIA ડ્રાઇવર ડાઉનલોડ કરશે અને ડિફોલ્ટ રીતે તેનું કર્નલ બૂટ કરશે. સ્ટોક કર્નલ બૂટ "
+"મેનુમાં ઉપલબ્ધ રહેશે."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "ઓફલાઇન. NVIDIA ડ્રાઇવર પછીથી સેટિંગ્સમાં ઇન્સ્ટોલ"
@@ -218,18 +215,56 @@ msgstr "ઓફલાઇન. NVIDIA ડ્રાઇવર પછીથી સે�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA ગ્રાફિક્સ ડિટેક્ટ થયા"
 
+msgid "Invalid user name"
+msgstr "અમાન્ય વપરાશકર્તા નામ"
+
+msgid "Invalid hostname"
+msgstr "અયોગ્ય યજમાન નામ"
+
+msgid "Invalid display name"
+msgstr "અમાન્ય ડિસ્પ્લે નામ"
+
+msgid "Invalid password"
+msgstr "અમાન્ય પાસવર્ડ"
+
 msgid "Could not inspect disks."
 msgstr "ડિસ્કોનું નિરીક્ષણ કરી શકાયું નહીં."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ઇન્સ્ટોલેશન નિષ્ફળ ગયું. લક્ષ્ય અધૂરું હોઈ શકે છે."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "સેવ કરેલ નેટવર્ક સેટિંગ્સ અને ક્રેડન્શિયલ્સ આ કમ્પ્યુટર પર કોપી કરવામાં આવશે."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "સેવ કરેલ નેટવર્ક સેટિંગ્સ ટ્રાન્સફર કરી શકાયા નથી. સેટિંગ્સમાં તમારું કનેક્શન સેટ કરો."
+
+msgid "OEM installation"
+msgstr "OEM ઇન્સ્ટોલેશન"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"હવે UFlinux ઇન્સ્ટોલ કરો. માલિક પ્રથમ બૂટ પર તેમનું એકાઉન્ટ, ભાષા અને એપ્સ સેટ અપ કરશે."
+
+msgid "Shut Down"
+msgstr "શટ ડાઉન કરો"
+
+msgid "Network unavailable"
+msgstr "નેટવર્ક ઉપલબ્ધ નથી"
+
+msgid "Connection failed. Try again."
+msgstr "કનેક્શન નિષ્ફળ ગયું. ફરી પ્રયાસ કરો."
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
 msgstr ""
-"UFlinux આ મીડિયામાંથી ઇન્સ્ટોલ થાય છે. સોફ્ટવેર સૂટ્સ અને NVIDIA ડ્રાઇવરોને "
-"ઇન્ટરનેટ ઍક્સેસની જરૂર પડે છે."
+"UFlinux આ મીડિયામાંથી ઇન્સ્ટોલ થાય છે. સોફ્ટવેર સૂટ્સ અને NVIDIA ડ્રાઇવરોને ઇન્ટરનેટ "
+"ઍક્સેસની જરૂર પડે છે."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
@@ -314,6 +349,9 @@ msgstr "સોફ્ટવેર સૂટ ઇન્સ્ટોલ કરી �
 msgid "Configuring the system"
 msgstr "સિસ્ટમ કન્ફિગર કરવી"
 
+msgid "Display language"
+msgstr "ડિસ્પ્લે ભાષા"
+
 msgid "Open Live Shell"
 msgstr "Live Shell ખોલો"
 
@@ -325,12 +363,6 @@ msgstr "ડિસ્પ્લે ભાષાનું અનુસરણ કર
 
 msgid "Find a city or time zone"
 msgstr "શહેર અથવા ટાઇમ ઝોન શોધો"
-
-msgid "Root partition"
-msgstr "રૂટ પાર્ટિશન"
-
-msgid "Boot partition"
-msgstr "બૂટ પાર્ટિશન"
 
 msgid "Looking for disks…"
 msgstr "ડિસ્કો શોધી ર"
@@ -392,17 +424,11 @@ msgstr "› ડિસ્ક ફેરફારોની સમીક્ષા �
 msgid "  Review disk changes"
 msgstr "  ડિસ્ક ફેરફારોની સમીક્ષા કરો"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "બૂટ ફાઇલો અને બૂટલોડર સેક્ટરો બદલવામાં આવી શકે છે."
-
 msgid "All data on the selected disk will be erased."
 msgstr "પસંદ કરેલી ડિસ્ક પરનો બધો ડેટા ભૂંસી નાખવામાં આવશે."
 
 msgid "No matching time zones"
 msgstr "કોઈ મેળ ખાતા ટાઇમ ઝોન નથી"
-
-msgid "Display language"
-msgstr "ડિસ્પ્લે ભાષા"
 
 msgid "Use the live system from the command line."
 msgstr "કમાન્ડ લાઇનમાંથી લાઇવ સિસ્ટમનો ઉપયોગ કરો."
@@ -449,11 +475,17 @@ msgstr "અનુવાદ ઉપલબ્ધ છે"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ ખસેડો · Enter પસંદ કરો · Esc રદ કરો"
 
-msgid "Erase disk and install UFlinux"
-msgstr "ડિસ્ક ભૂંસો અને UFlinux ઇન્સ્ટોલ કરો"
+msgid "Keyboard layout unavailable"
+msgstr "કીબોર્ડ લેઆઉટ ઉપલબ્ધ નથી"
 
-msgid "Use prepared partitions"
-msgstr "તૈયાર કરેલા પાર્ટિશનોનો ઉપયોગ કરો"
+msgid "Connect to a network"
+msgstr "નેટવર્ક સાથે જોડાઓ"
+
+msgid "Network"
+msgstr "નેટવર્ક"
+
+msgid "Continue offline"
+msgstr "ઓફલાઇન ચાલુ રાખો"
 
 msgid "Try UFlinux"
 msgstr "UFlinux અજમાવો"
@@ -466,6 +498,12 @@ msgstr "ઇન્સ્ટોલેશન વિગતો"
 
 msgid "Steps"
 msgstr "પગલાં"
+
+msgid "Return to installer"
+msgstr "ઇન્સ્ટોલર પર પાછા જાઓ"
+
+msgid "Power"
+msgstr "પાવર"
 
 msgid "Regional preview"
 msgstr "પ્રાદેશિક પૂર્વાવલોકન"
@@ -500,94 +538,20 @@ msgstr "નામ અથવા કોડ દ્વારા શોધો"
 msgid "Clear search"
 msgstr "શોધ સાફ કરો"
 
-msgid "Keyboard layout unavailable"
-msgstr "કીબોર્ડ લેઆઉટ ઉપલબ્ધ નથી"
-
 msgid "Partially translated · English fallback"
 msgstr "આંશિક રીતે અનુવાદિત · અંગ્રેજી ફોલબ"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux એવી જગ્યા"
 
-msgid "Install UFlinux on this computer"
-msgstr "આ કમ્પ્યુટર પર UFlinux ઇન્સ્ટોલ કરો"
-
-msgid "Invalid user name"
-msgstr "અમાન્ય વપરાશકર્તા નામ"
-
-msgid "Invalid hostname"
-msgstr "અયોગ્ય યજમાન નામ"
-
-msgid "Invalid display name"
-msgstr "અમાન્ય ડિસ્પ્લે નામ"
-
-msgid "Invalid password"
-msgstr "અમાન્ય પાસવર્ડ"
-
-msgid "OEM installation"
-msgstr "OEM ઇન્સ્ટોલેશન"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"હવે UFlinux ઇન્સ્ટોલ કરો. માલિક પ્રથમ બૂટ પર તેમનું એકાઉન્ટ, ભાષા અને એપ્સ "
-"સેટ અપ કરશે."
-
-msgid "Shut Down"
-msgstr "શટ ડાઉન કરો"
-
-msgid "Network unavailable"
-msgstr "નેટવર્ક ઉપલબ્ધ નથી"
-
-msgid "Connection failed. Try again."
-msgstr "કનેક્શન નિષ્ફળ ગયું. ફરી પ્રયાસ કરો."
-
-msgid "Connect to a network"
-msgstr "નેટવર્ક સાથે જોડાઓ"
-
-msgid "Network"
-msgstr "નેટવર્ક"
-
-msgid "Continue offline"
-msgstr "ઓફલાઇન ચાલુ રાખો"
-
-msgid "Type here to test your keyboard"
-msgstr "તમારી કીબોર્ડ ચકાસવા માટે અહીં ટાઇપ કરો"
-
-msgid "Return to installer"
-msgstr "ઇન્સ્ટોલર પર પાછા જાઓ"
-
-msgid "Power"
-msgstr "પાવર"
-
-msgid "Restart"
-msgstr "ફરીથી શરૂ કરો"
-
-msgid "Connect"
-msgstr "જોડાવો"
-
-msgid "Ethernet"
-msgstr "ઈથરનેટ"
-
-msgid "Connected"
-msgstr "જોડાયેલ"
-
-msgid "Disconnected"
-msgstr "ડિસ્કનેક્ટેડ"
+msgid "Connections"
+msgstr "કનેક્શન્સ"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "નેટવ"
-
-msgid "Power Off"
-msgstr "શટ ડાઉન કરો"
-
-msgid "Shut down"
-msgstr "શટ ડાઉન કરો"
-
-msgid "Connections"
-msgstr "કનેક્શન્સ"
+msgid "Ethernet"
+msgstr "ઈથરનેટ"
 
 msgid "VPN"
 msgstr "VPN"
@@ -598,8 +562,8 @@ msgstr "નેટવર્કિંગ અક્ષમ"
 msgid "No network adapters found"
 msgstr "કોઈ નેટવર્ક એડેપ્ટર મળ્યા નથી"
 
-msgid "Refresh"
-msgstr "રિફ્રેશ"
+msgid "Scan"
+msgstr "સ્કેન"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi સક્ષમ કરવા માટે હાર્ડવેર સ્વિચનો ઉપયોગ કરો."
@@ -619,11 +583,11 @@ msgstr "એન્ટરપ્રાઇઝ Wi-Fi…"
 msgid "Available networks"
 msgstr "ઉપલબ્ધ નેટવર્ક્સ"
 
-msgid "Scan"
-msgstr "સ્કેન"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan વાયર્ડ કનેક્શન્સને આપમેળે કન્ફિગર કરે છે."
+
+msgid "Connect"
+msgstr "જોડાવો"
 
 msgid "Disconnect"
 msgstr "ડિસ્કનેક્ટ"
@@ -637,11 +601,13 @@ msgstr "WireGuard કન્ફિગરેશન આયાત કરો…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"હજી સુધી VPN કનેક્શન્સ નથી. એક ઉમેરવા માટે WireGuard ક્લાયન્ટ કન્ફિગરેશન આયાત"
-" કરો."
+"હજી સુધી VPN કનેક્શન્સ નથી. એક ઉમેરવા માટે WireGuard ક્લાયન્ટ કન્ફિગરેશન આયાત કરો."
 
 msgid "VPN connection"
 msgstr "VPN કનેક્શન"
+
+msgid "Connected"
+msgstr "જોડાયેલ"
 
 msgid "Connecting…"
 msgstr "જોડાઈ રહ્યું છે…"
@@ -649,8 +615,25 @@ msgstr "જોડાઈ રહ્યું છે…"
 msgid "Connection failed"
 msgstr "જોડાણ નિષ્ફળ"
 
+msgid "Disconnected"
+msgstr "ડિસ્કનેક્ટેડ"
+
 msgid "Remove"
 msgstr "દૂર કરો"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} યાદીમાંથી દૂર કરવામાં આવશે. તમે આયાત કરેલી ફાઇલ ત્યાં જ રહેશે, તેથી તમે તેને ફરી "
+"ઉમેરી શકશો."
+
+msgid "Remove this VPN connection?"
+msgstr "આ VPN કનેક્શન દૂર કરશો?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "કન્ફિગરેશનમાં [Interface] મૂલ્ય નથી"
 
 msgid "Open"
 msgstr "ખોલો"
@@ -658,12 +641,58 @@ msgstr "ખોલો"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard કન્ફિગરેશન આયાત કરો"
 
+msgid "Cannot read the configuration"
+msgstr "કન્ફિગરેશન વાંચી શકાતું નથી"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "કન્ફિગરેશન UTF-8 લખાણ હોવું જોઈએ"
+
+msgid "The configuration file is too large"
+msgstr "કન્ફિગરેશન ફાઇલ ખૂબ મોટી છે"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] અને [Peer] ધરાવતું WireGuard ક્લાયન્ટ કન્ફિગરેશન અપેક્ષિત હતું"
+
 msgid "Confirm VPN connection"
 msgstr "VPN કનેક્શન પુષ્ટિ કરો"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "સાચ"
+
+msgid "Name"
+msgstr "નામ"
+
+msgid "Endpoint host"
+msgstr "એન્ડપોઇન્ટ હોસ્ટ"
+
+msgid "Private key"
+msgstr "ખાનગી કી"
+
+msgid "Server public key"
+msgstr "સર્વરની પાબ્લિક કી"
+
+msgid "Tunnel address"
+msgstr "ટનલ સરનામું"
+
+msgid "Allowed IPs"
+msgstr "મંજૂર IP"
+
+msgid "Preshared key (optional)"
+msgstr "પૂર્વ-વહેંચાયેલી કી (વૈકલ્પિક)"
+
+msgid "Local port (optional)"
+msgstr "સ્થાનિક પોર્ટ (વૈકલ્પિક)"
+
+msgid "Endpoint port (optional)"
+msgstr "એન્ડપોઇન્ટ પોર્ટ (વૈકલ્પિક)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "keepalive સેકન્ડ (વૈકલ્પિક)"
 
 msgid "Save VPN connection"
 msgstr "VPN કનેક્શન સાચવો"
@@ -683,6 +712,12 @@ msgstr "Wi-Fi નેટવર્ક મળ્યાં નથી"
 msgid "No wired connections"
 msgstr "વાયર્ડ કનેક્શન નથી"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "વધુ {count} નેટવર્ક યાદીમાં નથી"
+msgstr[1] "વધુ {count} નેટવર્ક યાદીમાં નથી"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ઓથેન્ટિકેશન"
 
@@ -696,10 +731,29 @@ msgstr "પાસફ્રેઝ"
 msgid "Join hidden Wi-Fi"
 msgstr "છુપાયેલ Wi-Fi માં જોડાઓ"
 
+msgid "Network name (SSID)"
+msgstr "નેટવર્ક નામ (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "ખુલ્લા નેટવર્ક માટે પાસવર્ડ ખાલી છોડો. ચોક્કસ નેટવર્ક નામ જરૂરી છે."
+
+msgid "Connection"
+msgstr "જોડાણ"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"વર્તમાન IPv4: {v4}\n"
+"વર્તમાન IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "અનુપલબ્ધ"
 
 msgid "Connect automatically"
 msgstr "આપમેળે જોડાઓ"
@@ -710,17 +764,50 @@ msgstr "સરનામાં, DNS અને પ્રોક્સી"
 msgid "IPv4"
 msgstr "આઈપીવી4"
 
+msgid "IPv4 address"
+msgstr "IPv4 સરનામું"
+
+msgid "Netmask"
+msgstr "નેટમાસ્ક"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 ગેટવે"
+
 msgid "IPv6"
 msgstr "આઈપીવી6"
+
+msgid "IPv6 address"
+msgstr "IPv6 સરનામું"
+
+msgid "Prefix length"
+msgstr "ઉપસર્ગ લંબાઈ"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 ગેટવે"
+
+msgid "DNS servers"
+msgstr "DNS સર્વરો"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "શોધ ડોમેઇન"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
-msgstr ""
-"નેટવર્કનું આપમેળે કન્ફિગરેશન વાપરવા માટે DNS અને સર્ચ ડોમેન્સ ખાલી રાખો."
+msgstr "નેટવર્કનું આપમેળે કન્ફિગરેશન વાપરવા માટે DNS અને સર્ચ ડોમેન્સ ખાલી રાખો."
 
 msgid "Proxy"
 msgstr "પ્રોક્સી"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "પ્રોક્સી સર્વરો"
+
+msgid "Proxy exceptions"
+msgstr "પ્રોક્સી અપવાદો"
 
 msgid "Apply connection settings"
 msgstr "કનેક્શન સેટિંગ્સ લાગુ કરો"
@@ -731,6 +818,38 @@ msgstr "વધારાના રૂટ્સ…"
 msgid "Forget this connection"
 msgstr "આ કનેક્શન ભૂલી જાઓ"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} તેના માટે સાચવેલા પાસવર્ડ સાથે ભૂલી જવામાં આવશે. ફરી જોડાવા માટે તમારે તે ફરી "
+"દાખલ કરવો પડશે."
+
+msgid "Automatic (DHCP)"
+msgstr "સ્વયંચાલિત (DHCP)"
+
+msgid "Manual"
+msgstr "હસ્તચાલિત"
+
+msgid "Disabled"
+msgstr "નિષ્ક્રિય"
+
+msgid "Automatic"
+msgstr "સ્વયંચાલિત"
+
+msgid "Automatic (PAC)"
+msgstr "સ્વયંચાલિત (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / પ્રમાણપત્ર"
+
 msgid "Additional routes"
 msgstr "વધારાના રૂટ્સ"
 
@@ -738,14 +857,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"રૂટ્સ આ કનેક્શન માટે સાચવવામાં આવે છે અને તે જોડાય ત્યારે પુનઃસ્થાપિત થાય છે."
-" ફક્ત UFlinux Settings દ્વારા બનાવેલા રૂટ્સ દૂર કરવામાં આવે છે."
+"રૂટ્સ આ કનેક્શન માટે સાચવવામાં આવે છે અને તે જોડાય ત્યારે પુનઃસ્થાપિત થાય છે. ફક્ત UFlinux "
+"Settings દ્વારા બનાવેલા રૂટ્સ દૂર કરવામાં આવે છે."
+
+msgid "Reading the routes on this connection…"
+msgstr "આ કનેક્શન પરના રૂટ્સ વાંચી રહ્યા છીએ…"
 
 msgid "Add route"
 msgstr "રૂટ ઉમેરો"
 
 msgid "Save additional routes"
 msgstr "વધાર"
+
+msgid "Every route needs a destination address."
+msgstr "દરેક રૂટ માટે મંઝિલનું સરનામું જોઈએ."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "રૂટનું મેટ્રિક પૂર્ણ સંખ્યા છે, દા.ત. 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "આ કનેક્શન માટે પહેલેથી સાચવેલા રૂટ્સ વાંચી શકાયા નથી."
+
+msgid "Read the saved routes again"
+msgstr "સાચવેલા રૂટ્સ ફરી વાંચો"
+
+msgid "Destination (CIDR)"
+msgstr "મંઝિલ (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "ગેટવે (વૈકલ્પિક)"
+
+msgid "Metric"
+msgstr "મેટ્રિક"
 
 msgid "Remove route"
 msgstr "રૂટ દૂર કરો"
@@ -771,6 +914,9 @@ msgstr "ફાઇલ પસંદ કરો…"
 msgid "Import certificate or private key"
 msgstr "પ્રમાણપત્ર અથવા ખાનગી કી આયાત કરો"
 
+msgid "Cannot read certificate"
+msgstr "સર્ટિફિકેટ વાંચી શકાતું નથી"
+
 msgid "Enterprise Wi-Fi"
 msgstr "એન્ટરપ્રાઇઝ Wi-Fi"
 
@@ -778,42 +924,552 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"સર્વર ચકાસણી જરૂરી છે. તમારા નેટવર્ક એડમિનિસ્ટ્રેટર પાસેથી CA પ્રમાણપત્ર અને "
-"સર્વર ડોમેન મેળવો."
+"સર્વર ચકાસણી જરૂરી છે. તમારા નેટવર્ક એડમિનિસ્ટ્રેટર પાસેથી CA પ્રમાણપત્ર અને સર્વર ડોમેન "
+"મેળવો."
+
+msgid "Network name"
+msgstr "નેટવર્ક નામ"
 
 msgid "Authentication"
 msgstr "સત્તાધિકરણ"
+
+msgid "Identity"
+msgstr "ઓળખ"
+
+msgid "Anonymous identity (optional)"
+msgstr "અનામી ઓળખ (વૈકલ્પિક)"
+
+msgid "Server domain"
+msgstr "સર્વર ડોમેઇન"
+
+msgid "CA certificate"
+msgstr "CA સર્ટિફિકેટ"
+
+msgid "Client certificate (TLS)"
+msgstr "ક્લાયન્ટ સર્ટિફિકેટ (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "ક્લાયન્ટ કી (TLS)"
+
+msgid "Key password (optional)"
+msgstr "કી પાસવર્ડ (વૈકલ્પિક)"
 
 msgid "Save enterprise profile"
 msgstr "એન્ટરપ્રાઇઝ પ્રોફાઇલ સાચવો"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"સાચવ્યા પછી, કનેક્શન યાદીનો ઉપયોગ કરીને સ્કેન કરો અને જોડાઓ. ConnMan "
-"કનેક્શનનું સંચાલન કરશે; iwd સુરક્ષિત પ્રોફાઇલ વાંચશે."
+"સાચવ્યા પછી, કનેક્શન યાદીનો ઉપયોગ કરીને સ્કેન કરો અને જોડાઓ. ConnMan કનેક્શનનું સંચાલન "
+"કરશે; iwd સુરક્ષિત પ્રોફાઇલ વાંચશે."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"સેવ કરેલ નેટવર્ક સેટિંગ્સ અને ક્રેડન્શિયલ્સ આ કમ્પ્યુટર પર કોપી કરવામાં આવશે."
+msgid "Cannot encode system operation"
+msgstr "કન્ફિગરેશન વાંચી શકાતું નથી"
+
+msgid "Invalid system response"
+msgstr "અમાન્ય સમય ક્ષેત્ર"
+
+msgid "Settings service is already running"
+msgstr "સેટિંગ્સ સર્વિસ પહેલેથી ચાલુ છે"
+
+msgid "The connection is no longer available"
+msgstr "કનેક્શન હવે ઉપલબ્ધ નથી"
+
+msgid "Invalid ConnMan properties"
+msgstr "અમાન્ય કનેક્શન"
+
+msgid "Invalid ConnMan technology list"
+msgstr "અમાન્ય VPN કનેક્શન યાદી"
+
+msgid "Invalid ConnMan connection list"
+msgstr "અમાન્ય VPN કનેક્શન યાદી"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "સ્કૅન કરતાં પહેલાં Wi-Fi ચાલુ કરો"
+
+msgid "Connection disappeared"
+msgstr "જોડાણ નિષ્ફળ"
+
+msgid "Not a networking operation"
+msgstr "નેટવર્કિંગ કાર્ય નથી"
+
+msgid "Invalid authentication response"
+msgstr "અમાન્ય પ્રમાણીકરણ જવાબ"
+
+msgid "Authentication request expired"
+msgstr "સત્તાધિકરણ જરૂરી"
+
+msgid "Invalid desktop preferences"
+msgstr "અમાન્ય ડેસ્કટૉપ પસંદગીઓ"
+
+msgid "Missing parent directory"
+msgstr "મૂળ ફોલ્ડર ગુમ છે"
+
+msgid "Unsupported wallpaper image"
+msgstr "આધારિત ન હોય તેવી વૉલપેપર ઇમેજ"
+
+msgid "No connected display has a usable mode"
+msgstr "કનેક્ટેડ ડિસ્પ્લેમાંથી કોઈની પાસે વાપરવા યોગ્ય મોડ નથી"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "વિન્ડો ગેપ 0 અને 128 પિક્સેલ વચ્ચે હોવા જોઈએ"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "પાવર-સેવર, સંતુલિત કે કામગીરી પસંદ કરો"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations માટે off કે auto પસંદ કરો"
+
+msgid "Choose boot-menu show or hide"
+msgstr "બૂટ મેનુ માટે બતાવો કે છુપાવો પસંદ કરો"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu માટે menu કે hidden પસંદ કરો"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf ઉપલબ્ધ નથી"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"સેવ કરેલ નેટવર્ક સેટિંગ્સ ટ્રાન્સફર કરી શકાયા નથી. સેટિંગ્સમાં તમારું કનેક્શન"
-" સેટ કરો."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "છુપાયેલ નેટવર્ક મળ્યું નથી. તેનું નામ, સિગ્નલ અને રેડિયો સ્થિતિ તપાસીને ફરી સ્કૅન કરો."
 
-msgid "Unsupported storage mode"
-msgstr "અસપોર્ટેડ સ્ટોરેજ મોડ"
+msgid "VPN is unavailable"
+msgstr "ઑડિયો ઉપલબ્ધ નથી"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "સિસ્ટમ અને હોમ અલગ XFS થિન વોલ્યુમ્સ પર ઉપલબ્ધ જગ્યા શેર કરે છે."
+msgid "Incomplete split"
+msgstr "અધૂરું વિભાજન"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "દરેક ટાઇલને પહોળાઈ અને ઊંચાઈના ઓછામાં ઓછા 10% જોઈએ"
+
+msgid "Invalid split ratio"
+msgstr "અમાન્ય વિભાજન ગુણોત્તર"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "લેઆઉટમાં વધુમાં વધુ 12 ટાઇલ હોઈ શકે છે"
+
+msgid "Unexpected extra tiles"
+msgstr "અનપેક્ષિત વધારાની ટાઇલ"
+
+msgid "Invalid activation sensitivity"
+msgstr "અમાન્ય સક્રિયકરણ સંવેદનશીલતા"
+
+msgid "Up to 24 layouts are supported"
+msgstr "વધુમાં વધુ 24 લેઆઉટ આધારિત છે"
+
+msgid "Keep at least one layout visible"
+msgstr "ઓછામાં ઓકું એક લેઆઉટ દૃશ્યમાન રાખો"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "1–48 અક્ષરોનું લેઆઉટ નામ વાપરો"
+
+msgid "Choose a different layout name"
+msgstr "લેઆઉટનું બીજું નામ પસંદ કરો"
+
+msgid "Duplicate a preset to edit it"
+msgstr "પ્રીસેટની નકલ બનાવી તેને સંપાદિત કરો"
+
+msgid "Split the layout into at least two tiles"
+msgstr "લેઆઉટને ઓછામાં ઓછી બે ટાઇલમાં વહેંચો"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 થી 100 નું ટકા પસંદ કરો"
+
+msgid "Invalid connection"
+msgstr "અમાન્ય કનેક્શન"
+
+msgid "Invalid Bluetooth device"
+msgstr "અમાન્ય Bluetooth ઉપકરણ"
+
+msgid "Invalid VPN connection"
+msgstr "અમાન્ય VPN કનેક્શન"
+
+msgid "Unsupported address property"
+msgstr "આધારિત ન હોય તેવું સરનામાં પ્રૉપર્ટી"
+
+msgid "Unsupported address method"
+msgstr "આધારિત ન હોય તેવી સરનામાં પદ્ધતિ"
+
+msgid "Address family does not match"
+msgstr "સરનામાં પરિવાર મેળ ખાતો નથી"
+
+msgid "A manual address is required"
+msgstr "મેન્યુઅલ સરનામું જરૂરી છે"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 અને 128 વચ્ચે IPv6 પ્રીફિક્સ પસંદ કરો"
+
+msgid "A netmask is required"
+msgstr "સરનામાં જરૂરી છે"
+
+msgid "Invalid netmask"
+msgstr "અમાન્ય સ્થાનાંતરણ"
+
+msgid "Netmask must be contiguous"
+msgstr "નેટમાસ્ક સતત હોવો જોઈએ"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS સર્વર IP સરનામાં હોવા જોઈએ"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "અમાન્ય શોધ ડોમેઇન; ASCII/punycode નામ વાપરો"
+
+msgid "Invalid proxy method"
+msgstr "અમાન્ય પ્રૉક્સી પદ્ધતિ"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "પ્રૉક્સી કન્ફિગરેશન HTTP કે HTTPS URL વાપરવું જોઈએ"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "અમાન્ય પ્રૉક્સી સર્વર; એમ્બેડ કરેલા ક્રેડેન્શિયલ આધારિત નથી"
+
+msgid "Use a destination in CIDR notation"
+msgstr "CIDR નોટેશનમાં મંઝિલ વાપરો"
+
+msgid "Invalid route destination"
+msgstr "અમાન્ય રૂટ પ્રીફિક્સ"
+
+msgid "Invalid route prefix"
+msgstr "અમાન્ય રૂટ પ્રીફિક્સ"
+
+msgid "Invalid route gateway"
+msgstr "અમાન્ય રૂટ પ્રીફિક્સ"
+
+msgid "Route and gateway address families differ"
+msgstr "રૂટ અને ગેટવે સરનામાં પરિવાર અલગ છે"
+
+msgid "Display list changed; refresh and try again"
+msgstr "ડિસ્પ્લે યાદી બદલાઈ; તાજું કરી ફરી પ્રયાસ કરો"
+
+msgid "At least one display must remain enabled"
+msgstr "ઓછામાં ઓકું એક ડિસ્પ્લે સક્રિય રહેવું જોઈએ"
+
+msgid "Duplicate display"
+msgstr "ડિસ્પ્લેની નકલ"
+
+msgid "Unknown display"
+msgstr "અજાણ્યો ઑડિયો પોર્ટ"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "અમાન્ય ડિસ્પ્લે સ્કેલ, દિશા કે સ્થાન"
+
+msgid "Choose an advertised display mode"
+msgstr "ઑફર કરેલ ડિસ્પ્લે મોડ પસંદ કરો"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "આ કમ્પોઝિટર પર VRR નિયંત્રણ ઉપલબ્ધ નથી"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID માં 1–32 બાઇટ હોવા જોઈએ"
+
+msgid "Unsupported enterprise method"
+msgstr "આધારિત ન હોય તેવી એન્ટરપ્રાઇઝ પદ્ધતિ"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA સર્ટિફિકેટ અને પ્રમાણીકરણ સર્વરનું ડોમેઇન જરૂરી છે"
+
+msgid "Invalid enterprise credential field"
+msgstr "અમાન્ય એન્ટરપ્રાઇઝ ક્રેડેન્શિયલ ફીલ્ડ"
+
+msgid "An identity is required"
+msgstr "ઓળખ જરૂરી છે"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS ને ક્લાયન્ટ સર્ટિફિકેટ અને ખાનગી કી જોઈએ"
+
+msgid "A password is required"
+msgstr "પાસવર્ડ જરૂરી છે"
+
+msgid "Certificate/key is too large"
+msgstr "સર્ટિફિકેટ/કી ખૂબ મોટું છે"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN કનેક્શન હવે ઉપલબ્ધ નથી"
+
+msgid "Invalid VPN connection list"
+msgstr "અમાન્ય VPN કનેક્શન યાદી"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN કનેક્શનને વધુમાં વધુ 64 અક્ષરોનું નામ આપો"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN એન્ડપૉઇન્ટ માન્ય હોસ્ટ નામ કે સરનામું નથી"
+
+msgid "Not a VPN action"
+msgstr "VPN ક્રિયા નથી"
+
+msgid "Boot configuration is busy"
+msgstr "બૂટ કન્ફિગરેશન વ્યસ્ત છે"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "બૂટ પાર્ટીશન પર કોઈ બૂટ એન્ટ્રિ મળી નથી"
+
+msgid "This boot loader has no menu to show"
+msgstr "આ બૂટ લોડરમાં બતાવવા મેનુ નથી"
+
+msgid "Monitor worker is unavailable"
+msgstr "મોનિટર વર્કર નિષ્ફળ"
+
+msgid "Missing monitor worker output"
+msgstr "મોનિટર વર્કર નિષ્ફળ"
+
+msgid "Monitor worker output failed"
+msgstr "મોનિટર વર્કર નિષ્ફળ"
+
+msgid "Monitor worker failed"
+msgstr "મોનિટર વર્કર નિષ્ફળ"
+
+msgid "Invalid monitor worker response"
+msgstr "અમાન્ય પ્રમાણીકરણ જવાબ"
+
+msgid "Monitor hardware access requires root"
+msgstr "મોનિટર હાર્ડવેર ઍક્સેસ માટે root જોઈએ"
+
+msgid "Invalid monitor request"
+msgstr "અમાન્ય મોડ"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "મોનિટરે અમાન્ય તેજ શ્રેણી પરત કરી"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "મોનિટર આ ફીચર માટે લખી શકાય તેવું નિયંત્રણ આપતું નથી"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "મૂલ્ય આધારિત મોનિટર નિયંત્રણ શ્રેણી બહાર છે"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "મોનિટર અલગ થયું અથવા તેની ઓળખ બદલાઈ"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "મોનિટરે માંગેલ તેજ લાગુ કર્યું નથી"
+
+msgid "This profile does not match the selected display"
+msgstr "આ પ્રોફાઇલ પસંદ કરેલા ડિસ્પ્લે સાથે મેળ ખાતી નથી"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "પ્રોફાઇલમાં મોનિટર ફીચરની નકલ છે"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "પ્રોફાઇલમાં એવું ફીચર છે જે પુનઃસ્થાપિત થઈ શકતું નથી"
+
+msgid "A driver operation is already running"
+msgstr "સેટિંગ્સ સર્વિસ પહેલેથી ચાલુ છે"
+
+msgid "PC setup is not pending"
+msgstr "PC સેટઅપ બાકી નથી"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "x86_64 પર NVIDIA initramfs તૈયાર કરવા root જોઈએ"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA કર્નલ ખૂટે છે"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "આઇટમ સેવા અથવા પાથ અમાન્ય"
+
+msgid "Invalid initramfs path"
+msgstr "આઇટમ સેવા અથવા પાથ અમાન્ય"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs ખૂટે છે"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA બૂટ એન્ટ્રિ સ્થળાંતર કરવા root જોઈએ"
+
+msgid "No GRUB configuration was found"
+msgstr "બૂટ કન્ફિગરેશન વ્યસ્ત છે"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU અનલૉક બદલવાના પહેલાં NVIDIA ડ્રાઇવર ઇન્સ્ટોલ કરો"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "બૂટ એન્ટ્રીઓ UFlinux કન્ફિગરેશન જેવી દેખાતી નથી"
+
+msgid "The boot menu generator produced no entries"
+msgstr "બૂટ મેનુ જનરેટરે કોઈ એન્ટ્રિ બનાવી નથી"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard બૂટ એન્ટ્રિ મળી નથી"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA બૂટ એન્ટ્રિમાં અમાન્ય GPU અનલૉક લક્ષ્ય છે"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "આ ક્રિયા માટે કોઈ પરવાનગી નિયમ વ્યાખ્યાયિત નથી"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "પ્રશાસકની મંજૂરી નકારાઈ અથવા રદ થઈ"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "સિસ્ટમ સર્વિસ root તરીકે D-Bus દ્વારા સક્રિય થવી જોઈએ"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "ઘડિયાળ ગોઠવવા પહેલાં આપોઆપ સમય બંધ કરો"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "તારીખ 1970 અને 9999 ની વચ્ચે હોવી જોઈએ"
+
+msgid "The kernel rejected the clock change"
+msgstr "કર્નલે ઘડિયાળ ફેરફાર નકાર્યો"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux NVIDIA ડ્રાઇવર ડાઉનલોડ કરશે. તેનો ઉપયોગ કરવા માટે સેટઅપ પછી રીસ્ટાર્ટ"
-" કરો. સ્ટોક કર્નલ બૂટ મેનૂમાં ઉપલબ્ધ રહેશે."
+"1–32 બાઇટ SSID અને 8–63 અક્ષરનો પાસફ્રેઝ વાપરો, અથવા ખુલ્લા નેટવર્ક માટે પાસફ્રેઝ નહીં"
+
+msgid "Unknown operation"
+msgstr "અજ્ઞાત ક્રિયા"
+
+msgid "Choose an installed IANA timezone"
+msgstr "ઇન્સ્ટોલ કરેલ IANA ટાઇમઝોન પસંદ કરો"
+
+msgid "Timezone data is unavailable"
+msgstr "ઑડિયો ઉપલબ્ધ નથી"
+
+msgid "Unknown timezone"
+msgstr "અજ્ઞાત ક્રિયા"
+
+msgid "Invalid timezone data"
+msgstr "અમાન્ય ટાઇમઝોન ડેટા"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "સુરક્ષિત સ્થિતિ ડિરેક્ટરી સિમ્બોલિક લિંક ન હોવી જોઈએ"
+
+msgid "Invalid certificate path"
+msgstr "આઇટમ સેવા અથવા પાથ અમાન્ય"
+
+msgid "Invalid protected certificate identifier"
+msgstr "અમાન્ય સુરક્ષિત સર્ટિફિકેટ ઓળખકર્તા"
+
+msgid "Power management is busy"
+msgstr "પાવર વ્યવસ્થાપન વ્યસ્ત છે"
+
+msgid "TLP is not installed"
+msgstr "TLP ઇન્સ્ટોલ કરેલ નથી"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP એ માંગેલ પાવર પ્રોફાઇલ અહેવાલ કરી નથી"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "આ સિસ્ટમ પર સ્લિપ ઉપલબ્ધ નથી; શટ ડાઉન કે કંઈ કરશો નહીં પસંદ કરો"
+
+msgid "Suspend is unavailable on this system"
+msgstr "આ સિસ્ટમ પર સ્લિપ ઉપલબ્ધ નથી"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "સિસ્ટમ પાવર ઇન્હિબિટર્સનું નિરીક્ષણ કરી શકાતું નથી"
+
+msgid "A running application is blocking this power action"
+msgstr "ચાલુ એપ્લિકેશન આ પાવર ક્રિયાને અટકાવી રહ્યું છે"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "આ ઇમેજમાં CUPS કસોટી પાનું ખૂટે છે"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "1 થી 127 અક્ષરોનું પ્રિન્ટર નામ વાપરો"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "પ્રિન્ટરનું નામ અક્ષર કે અંકથી શરૂ થવું જોઈએ"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "પ્રિન્ટર નામમાં માત્ર અક્ષરો, અંકો, ડૉટ, અન્ડરસ્કોર કે હાઇફન વાપરો"
+
+msgid "The device address is not usable"
+msgstr "ઉપકરણ સરનામું વાપરવા યોગ્ય નથી"
+
+msgid "Choose a supported device address from the list"
+msgstr "યાદીમાંથી આધારિત ઉપકરણ સરનામું પસંદ કરો"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS એ પ્રિન્ટર નકાર્યું. સરનામું તપાસી ફરી પ્રયાસ કરો."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "સ્કેનર કન્ફિગરેશન તૈયાર કરી શકાતું નથી"
+
+msgid "Invalid ConnMan service list"
+msgstr "અમાન્ય VPN કનેક્શન યાદી"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "દરેક કનેક્શન માટે વધુમાં વધુ 32 વધારાના રૂટ આધારિત છે"
+
+msgid "Route worker unavailable"
+msgstr "નેટવર્ક ઉપલબ્ધ નથી"
+
+msgid "Route worker failed"
+msgstr "મોનિટર વર્કર નિષ્ફળ"
+
+msgid "Simulated authorization loss"
+msgstr "કાલ્પનિક મંજૂરીનો નાશ"
+
+msgid "Invalid network interface"
+msgstr "અમાન્ય સ્થાનાંતરણ"
+
+msgid "Network interface disappeared"
+msgstr "નેટવર્ક ઇન્ટરફેસ ખોવાયું"
+
+msgid "Invalid route"
+msgstr "અમાન્ય મોડ"
+
+msgid "Invalid prefix"
+msgstr "અમાન્ય રૂટ પ્રીફિક્સ"
+
+msgid "Invalid gateway"
+msgstr "IPv4 ગેટવે"
+
+msgid "No route acknowledgement received"
+msgstr "રૂટ સ્વીકાર મળ્યો નથી"
+
+msgid "An equivalent route already exists"
+msgstr "સમાન રૂટ પહેલેથી અસ્તિત્વમાં છે"
+
+msgid "Install UFlinux on this computer"
+msgstr "આ કમ્પ્યુટર પર UFlinux ઇન્સ્ટોલ કરો"
+
+#~ msgid "Refresh"
+#~ msgstr "રિફ્રેશ"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "બૂટ પાર્ટિશન FAT32 હોવું જોઈએ"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC માટે PReP બૂટ પાર્ટિશનની જરૂર છે"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "ડ્રાઇવમાં કોઈ સુસંગત BIOS બૂટ લેઆઉટ નથી"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "પસંદ કરેલા ડિસ્ક પર અલગ સુસંગત રૂટ અને બૂટ પાર્ટિશનો પસંદ કરો"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "તૈયાર રૂટ પાર્ટિશન પસંદ કરો"
+
+#~ msgid "Root filesystem"
+#~ msgstr "રૂટ ફાઇલસિસ્ટમ"
+
+#~ msgid "Root and boot"
+#~ msgstr "રૂટ અને"
+
+#~ msgid "Root partition"
+#~ msgstr "રૂટ પાર્ટિશન"
+
+#~ msgid "Boot partition"
+#~ msgstr "બૂટ પાર્ટિશન"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "બૂટ ફાઇલો અને બૂટલોડર સેક્ટરો બદલવામાં આવી શકે છે."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "તૈયાર કરેલા પાર્ટિશનોનો ઉપયોગ કરો"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "તમારી કીબોર્ડ ચકાસવા માટે અહીં ટાઇપ કરો"
+
+#~ msgid "Scan for networks"
+#~ msgstr "નેટવ"
+
+#~ msgid "Power Off"
+#~ msgstr "શટ ડાઉન કરો"

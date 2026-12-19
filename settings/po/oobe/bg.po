@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Рестартиране на принтера"
+
+msgid "Shut down"
+msgstr "Изключване"
+
 msgid "Installer request too large"
 msgstr "Заявката на инсталатора е твърде голяма"
 
@@ -286,22 +293,14 @@ msgstr "Достъпен превод"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Преместване · Enter Избор · Esc Отказване"
 
-msgid "Type here to test your keyboard"
-msgstr "Въведете текст тук, за да тествате клавиатурата си"
+msgid "Keyboard layout unavailable"
+msgstr "Клавиатурното разположение не е налично"
 
 msgid "Sign in with your new account to continue."
 msgstr "Влезте с новата си акаунт, за да продължите."
 
 msgid "UFlinux Setup"
 msgstr "Настройка на UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Захранване"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Рестартиране на принтера"
 
 msgid "Choose your language to get started."
 msgstr "Изберете езика си, за да започнете."
@@ -332,15 +331,9 @@ msgstr "Всичко е готово"
 msgid "Your UFlinux desktop is ready."
 msgstr "Работният ви плот UFlinux е готов."
 
-msgid "Connected"
-msgstr "Свързано"
-
-msgid "Disconnected"
-msgstr "Разкачено"
-
 # Matched against installed GNOME translation catalogs.
-msgid "Wi-Fi"
-msgstr "Безжична мрежа"
+msgid "Power"
+msgstr "Захранване"
 
 msgid "Regional preview"
 msgstr "Преглед на регионалните настройки"
@@ -371,29 +364,18 @@ msgstr "Търсене по име или код"
 msgid "Clear search"
 msgstr "Изчистване на търсенето"
 
-msgid "Keyboard layout unavailable"
-msgstr "Клавиатурното разположение не е налично"
-
 msgid "Partially translated · English fallback"
 msgstr "Частично преведено · резервно използване на английски"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ще използва английски, където преводите не са налични"
 
-msgid "Resume setup with the original user name"
-msgstr "Възобновете настройката с оригиналното потребителско име"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Изберете потребителско име, което все още не е използвано"
-
-msgid "Power Off"
-msgstr "Изключване"
-
-msgid "Shut down"
-msgstr "Изключване"
-
 msgid "Connections"
 msgstr "Свързвания"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Wi-Fi"
+msgstr "Безжична мрежа"
 
 msgid "VPN"
 msgstr "ВЧМ (VPN)"
@@ -404,8 +386,8 @@ msgstr "Мрежата е деактивирана"
 msgid "No network adapters found"
 msgstr "Не са намерени мрежови адаптери"
 
-msgid "Refresh"
-msgstr "Опресняване"
+msgid "Scan"
+msgstr "Сканиране"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Използвайте хардуерното превключване, за да активирате Wi-Fi."
@@ -425,9 +407,6 @@ msgstr "Корпоративна Wi-Fi…"
 msgid "Available networks"
 msgstr "Налични мрежи"
 
-msgid "Scan"
-msgstr "Сканиране"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan конфигурира кабелните връзки автоматично."
 
@@ -443,11 +422,14 @@ msgstr "Импорт на WireGuard конфигурация…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Все още няма VPN връзки. Импортирайте клиентска WireGuard конфигурация, за да"
-" добавите такава."
+"Все още няма VPN връзки. Импортирайте клиентска WireGuard конфигурация, за "
+"да добавите такава."
 
 msgid "VPN connection"
 msgstr "VPN връзка"
+
+msgid "Connected"
+msgstr "Свързано"
 
 msgid "Connecting…"
 msgstr "Свързване…"
@@ -455,14 +437,48 @@ msgstr "Свързване…"
 msgid "Connection failed"
 msgstr "Връзката е неуспешна"
 
+msgid "Disconnected"
+msgstr "Разкачено"
+
 msgid "Remove"
 msgstr "Премахване"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} ще бъде премахнат от списъка. Импортираният от вас файл си остава "
+"на мястото, така че можете да го добавите отново."
+
+msgid "Remove this VPN connection?"
+msgstr "Премахване на тази VPN връзка?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "В конфигурацията липсва стойност за [Interface]"
 
 msgid "Open"
 msgstr "Отваряне"
 
 msgid "Import WireGuard configuration"
 msgstr "Импорт на WireGuard конфигурация"
+
+msgid "Cannot read the configuration"
+msgstr "Конфигурацията не може да се прочете"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфигурацията трябва да е текст в UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Конфигурационният файл е твърде голям"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; очакваше се клиентска конфигурация на WireGuard с [Interface] и "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Потвърждаване на VPN връзката"
@@ -472,6 +488,36 @@ msgid ""
 msgstr ""
 "Прегледайте тунела преди записване. ConnMan го съхранява и се свързва при "
 "поискване."
+
+msgid "Name"
+msgstr "Име"
+
+msgid "Endpoint host"
+msgstr "Хост на крайната точка"
+
+msgid "Private key"
+msgstr "Частен ключ"
+
+msgid "Server public key"
+msgstr "Явен ключ на сървъра"
+
+msgid "Tunnel address"
+msgstr "Адрес на тунела"
+
+msgid "Allowed IPs"
+msgstr "Разрешени IP"
+
+msgid "Preshared key (optional)"
+msgstr "Предварително споделен ключ (незадължително)"
+
+msgid "Local port (optional)"
+msgstr "Локален порт (незадължително)"
+
+msgid "Endpoint port (optional)"
+msgstr "Порт на крайната точка (незадължително)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Секунди за поддържане на връзката (незадължително)"
 
 msgid "Save VPN connection"
 msgstr "Запазване на VPN връзката"
@@ -491,6 +537,12 @@ msgstr "Не са намерени Wi-Fi мрежи"
 msgid "No wired connections"
 msgstr "Няма кабелни връзки"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Още {count} мрежа не е показана"
+msgstr[1] "Още {count} мрежи не са показани"
+
 msgid "Wi-Fi authentication"
 msgstr "автентикация Wi-Fi"
 
@@ -504,12 +556,31 @@ msgstr "Парола"
 msgid "Join hidden Wi-Fi"
 msgstr "Присъединяване към скритата Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Име на мрежата (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Оставете паролата празна за отворена мрежа. Изисква се точното име на "
 "мрежата."
+
+msgid "Connection"
+msgstr "Връзка"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Текущ IPv4: {v4}\n"
+"Текущ IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Недостъпно"
 
 msgid "Connect automatically"
 msgstr "Автоматично свързване"
@@ -520,8 +591,33 @@ msgstr "Адреси, DNS и прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Адрес на IPv4"
+
+msgid "Netmask"
+msgstr "Мрежова маска"
+
+msgid "IPv4 gateway"
+msgstr "Шлюз на IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Адрес на IPv6"
+
+msgid "Prefix length"
+msgstr "Дължина на представката"
+
+msgid "IPv6 gateway"
+msgstr "Шлюз на IPv6"
+
+msgid "DNS servers"
+msgstr "Сървъри за DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Домейни за търсене"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -533,6 +629,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Сървър-посредник"
 
+msgid "PAC URL"
+msgstr "URL на PAC"
+
+msgid "Proxy servers"
+msgstr "Прокси сървъри"
+
+msgid "Proxy exceptions"
+msgstr "Изключения на прокито"
+
 msgid "Apply connection settings"
 msgstr "Прилагане на настройките на връзката"
 
@@ -541,6 +646,38 @@ msgstr "Допълнителни маршрути…"
 
 msgid "Forget this connection"
 msgstr "Забравяне на тази връзка"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} ще бъде забравена, заедно със запазената за нея парола. Ще трябва "
+"да я въведете отново, за да се свържете."
+
+msgid "Automatic (DHCP)"
+msgstr "Автоматично (DHCP)"
+
+msgid "Manual"
+msgstr "Ръчно"
+
+msgid "Disabled"
+msgstr "Изключено"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "Automatic (PAC)"
+msgstr "Автоматично (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертификат"
 
 msgid "Additional routes"
 msgstr "Допълнителни маршрути"
@@ -552,11 +689,35 @@ msgstr ""
 "Маршрутите се запазват за тази връзка и се възстановяват при свързване. "
 "Премахват се само маршрутите, създадени от UFlinux Настройки."
 
+msgid "Reading the routes on this connection…"
+msgstr "Четене на маршрутите за тази връзка…"
+
 msgid "Add route"
 msgstr "Добавяне на маршрут"
 
 msgid "Save additional routes"
 msgstr "Запазване на допълнителни маршрути"
+
+msgid "Every route needs a destination address."
+msgstr "Всяка маршрута изисква адрес на дестинацията."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Метриката на маршрута е цяло число, например 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Вече запазените маршрути за тази връзка не можеха да се прочетат."
+
+msgid "Read the saved routes again"
+msgstr "Повторно четене на запазените маршрути"
+
+msgid "Destination (CIDR)"
+msgstr "Дестинация (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Шлюз (по избор)"
+
+msgid "Metric"
+msgstr "Метрика"
 
 msgid "Remove route"
 msgstr "Премахване на маршрут"
@@ -582,6 +743,9 @@ msgstr "Избор на файл…"
 msgid "Import certificate or private key"
 msgstr "Импорт на сертификат или частен ключ"
 
+msgid "Cannot read certificate"
+msgstr "Сертификатът не може да се прочете"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоративна Wi-Fi"
 
@@ -592,15 +756,54 @@ msgstr ""
 "Изисква се проверка на сървъра. Получете сертификата на CA и домейна на "
 "сървъра от мрежовия си администратор."
 
+msgid "Network name"
+msgstr "Име на мрежата"
+
 msgid "Authentication"
 msgstr "Идентификация"
+
+msgid "Identity"
+msgstr "Идентичност"
+
+msgid "Anonymous identity (optional)"
+msgstr "Анонимна идентичност (по избор)"
+
+msgid "Server domain"
+msgstr "Домен на сървъра"
+
+msgid "CA certificate"
+msgstr "Сертификат на CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Клиентски сертификат (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Клиентски ключ (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Парола на ключа (по избор)"
 
 msgid "Save enterprise profile"
 msgstr "Запазване на корпоративен профил"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "След запазване сканирайте и се свържете чрез списъка с връзки. ConnMan ще "
 "управлява връзката; iwd чете защитения профил."
+
+msgid "Resume setup with the original user name"
+msgstr "Възобновете настройката с оригиналното потребителско име"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Изберете потребителско име, което все още не е използвано"
+
+#~ msgid "Refresh"
+#~ msgstr "Опресняване"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Въведете текст тук, за да тествате клавиатурата си"
+
+#~ msgid "Power Off"
+#~ msgstr "Изключване"

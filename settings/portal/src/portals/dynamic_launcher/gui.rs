@@ -51,9 +51,11 @@ impl DynamicLauncherUi {
             crate::tr("Create Application")
         };
         let subtitle = if is_webapp {
-            crate::tr("%{app_id} wants to create a web application.").replace("%{app_id}", &self.app_id)
+            crate::tr("%{app_id} wants to create a web application.")
+                .replace("%{app_id}", &self.app_id)
         } else {
-            crate::tr("%{app_id} wants to create an application.").replace("%{app_id}", &self.app_id)
+            crate::tr("%{app_id} wants to create an application.")
+                .replace("%{app_id}", &self.app_id)
         };
 
         let dialog = crate::gui::dialog::CustomDialog::new(&title, self.modal);

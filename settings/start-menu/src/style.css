@@ -1,5 +1,7 @@
-.uflinux-start-menu .description { opacity: 0.75; }
-.uflinux-start-menu .error { color: #c01c28; padding: 8px; }
+/* The same secondary-text size and error tint as the Settings card's pair in
+   shared/style.css; these two files load in different processes. */
+.uflinux-start-menu .description { opacity: 0.75; font-size: 0.94em; }
+.uflinux-start-menu .error { color: @error_color; padding: 8px; opacity: 1; }
 /* The shell is transparent and only the card paints a background. */
 .uflinux-start-menu.start-shell { background: transparent; }
 /* Cairo renders the card shadow into a full-output surface. */

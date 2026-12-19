@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Dib u bilaab"
+
+msgid "Shut down"
+msgstr "Xidh"
+
+msgid "Installer request too large"
+msgstr "Codsiga rakibaha waa aad u weyn yahay"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Rakibaad kale UFlinux ayaa horey u socota"
+
 msgid "Unsupported drive"
 msgstr "Drive aan la taageerin"
 
@@ -30,18 +42,6 @@ msgstr "Lama xaqiijin karin helitaanka drive-ka"
 msgid "Invalid installer request"
 msgstr "Codsiga rakibaha waa mid aan ansax ahayn"
 
-msgid "The boot partition must be FAT32"
-msgstr "Qaybta boot-ka waa inay noqotaa FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC waxay u baahan tahay qaybta boot-ka PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Lama baari karo qaybaha BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Drive-ku ma laha qaabka boot-ka BIOS ee iswaafaqsan"
-
 msgid "Disk changed since review; review storage again"
 msgstr ""
 "Disk-ku wuu isbeddelay tan iyo dib-u-eegista; dib u eeg kaydka mar kale"
@@ -54,9 +54,6 @@ msgstr "Qaybta bartilmaameedkii way isbeddelatay"
 
 msgid "Unsupported filesystem"
 msgstr "Nidaamka faylalka aan la taageerin"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Rakibaad kale UFlinux ayaa horey u socota"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Backend-ka rakibaha wuxuu u baahan yahay UFlinux kalfadhiga nool"
@@ -99,9 +96,6 @@ msgstr "Dhammaystiraya rakibidda"
 msgid "Installation complete"
 msgstr "Rakibidda dhammaatay"
 
-msgid "Installer request too large"
-msgstr "Codsiga rakibaha waa aad u weyn yahay"
-
 msgid "Invalid backend operation"
 msgstr "Hawsha backend-ka aan sax ahayn"
 
@@ -136,17 +130,11 @@ msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr ""
 "Dooro drive leh meel bannaan oo loogu talagalay root 8 GiB iyo qaybaha boot"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Dooro qaybo root iyo boot oo kala duwan oo iswaafaqsan oo ku yaal diskka la "
-"doortay"
+msgid "Unsupported storage mode"
+msgstr "Habka kaydinta la taageerin"
 
 msgid "Select an available drive"
 msgstr "Dooro drive diyaar ah"
-
-msgid "Select a prepared root partition"
-msgstr "Dooro qaybta root ee la diyaariyay"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Dooro gobol iyo qaabeynta kiiboodh oo ansax ah"
@@ -166,14 +154,16 @@ msgstr "Disk"
 msgid "Installation method"
 msgstr "Habka rakibidda"
 
-msgid "Root filesystem"
-msgstr "Nidaamka faylka root"
+msgid "Erase disk and install UFlinux"
+msgstr "Tirtir diskka oo rakib UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Nidaamka iyo gurigu waxay wadaagaan meelaha la heli karo ee XFS thin volumes "
+"gaar ah."
 
 msgid "Boot layout"
 msgstr "Qaabka boot"
-
-msgid "Root and boot"
-msgstr "Root iyo boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Qaybta nidaamka EFI (1 GiB)"
@@ -209,11 +199,19 @@ msgid "None"
 msgstr "Midna"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux waxay soo dejin doontaa driver-ka NVIDIA. Dib u bilow kadib "
+"qaboojinta si aad u isticmaasho. Kernel-ga stock wuu sii joogaa menu-ga boot-"
+"ka."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux wuxuu soo dejin doonaa NVIDIA driver-ka wuxuuna si caadi ah u bootin"
-" doonaa kernel-kiisa. Kernel-ka asalka ah weli wuu diyaar u yahay menu-ka "
+"UFlinux wuxuu soo dejin doonaa NVIDIA driver-ka wuxuuna si caadi ah u bootin "
+"doonaa kernel-kiisa. Kernel-ka asalka ah weli wuu diyaar u yahay menu-ka "
 "boot-ka."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
@@ -222,12 +220,54 @@ msgstr "Offline. Ku rakib darawalka NVIDIA mar dambe ee Settings."
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA graphics la ogaaday"
 
+msgid "Invalid user name"
+msgstr "Magaca isticmaalaha aan sax ahayn"
+
+msgid "Invalid hostname"
+msgstr "Magaca host-ka aan sax ahayn"
+
+msgid "Invalid display name"
+msgstr "Magaca bandhigga aan sax ahayn"
+
+msgid "Invalid password"
+msgstr "Erayga sirta ah aan sax ahayn"
+
 msgid "Could not inspect disks."
 msgstr "Lama baari karin diskadaha."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
 "Rakibiddu way guuldareysatay. Hadafka laga yaabee inuu aan dhamaystirnayn."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Dejinta shabakadda iyo aqoonsiga la kaydiyay waxaa la soo koobi doonaa "
+"kombiyuutarkan."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Lama gudbin karo dejinta shabakadda la kaydiyay. Dejiso xiriirkaaga Dejinta."
+
+msgid "OEM installation"
+msgstr "Rakibid OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Ku rakib UFlinux hadda. Milkiiluhu wuxuu dejin doonaa akoonkiisa, luqaddiisa "
+"iyo abkaaga boot-ka ugu horreeya."
+
+msgid "Shut Down"
+msgstr "Xidh"
+
+msgid "Network unavailable"
+msgstr "Shabakadda lama heli karo"
+
+msgid "Connection failed. Try again."
+msgstr "Xiriirku guuldarraystay. Mar kale isku day."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -322,6 +362,9 @@ msgstr "Rakibidda xirmooyinka software"
 msgid "Configuring the system"
 msgstr "Habaynta nidaamka"
 
+msgid "Display language"
+msgstr "Luqadda bandhiga"
+
 msgid "Open Live Shell"
 msgstr "Furo Live Shell"
 
@@ -333,12 +376,6 @@ msgstr "Raac luqadda bandhiga"
 
 msgid "Find a city or time zone"
 msgstr "Hel magaalo ama aag waqti"
-
-msgid "Root partition"
-msgstr "Qaybta Root"
-
-msgid "Boot partition"
-msgstr "Qaybta Boot"
 
 msgid "Looking for disks…"
 msgstr "Raadinaya diskadaha…"
@@ -394,18 +431,11 @@ msgstr "› Dib u eeg isbeddellada diskka · ←→ Guji si aad u rogto"
 msgid "  Review disk changes"
 msgstr "  Dib u eeg isbeddellada diskka"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr ""
-"Faylalka boot-ka iyo qaybaha bootloader-ka waxaa laga yaabaa in la beddelo."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Dhammaan xogta ku jirta diskka la doortay waxaa la tirtiri doonaa."
 
 msgid "No matching time zones"
 msgstr "Ma jiraan aagag waqti oo iswaafaqsan"
-
-msgid "Display language"
-msgstr "Luqadda bandhiga"
 
 msgid "Use the live system from the command line."
 msgstr "Isticmaal nidaamka live-ka ee ka imanaya safka amarka."
@@ -452,11 +482,17 @@ msgstr "Turjumaad la heli karo"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Dhaqaaji · Enter Xulo · Esc Jooji"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Tirtir diskka oo rakib UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Qaabka kiiboodhka lama heli karo"
 
-msgid "Use prepared partitions"
-msgstr "Isticmaal qaybaha la diyaariyay"
+msgid "Connect to a network"
+msgstr "Ku xir shabakad"
+
+msgid "Network"
+msgstr "Shabakad"
+
+msgid "Continue offline"
+msgstr "Sii wad offline"
 
 msgid "Try UFlinux"
 msgstr "Isku day UFlinux"
@@ -469,6 +505,12 @@ msgstr "Faahfaahinta rakibidda"
 
 msgid "Steps"
 msgstr "Tallaabooyinka"
+
+msgid "Return to installer"
+msgstr "Ku noqo rakibaha"
+
+msgid "Power"
+msgstr "Korontada"
 
 msgid "Regional preview"
 msgstr "Muuqaal tijaabo ah oo gobolka"
@@ -500,9 +542,6 @@ msgstr "Raadi magac ama kood"
 msgid "Clear search"
 msgstr "Nadiifi raadinta"
 
-msgid "Keyboard layout unavailable"
-msgstr "Qaabka kiiboodhka lama heli karo"
-
 msgid "Partially translated · English fallback"
 msgstr "Qayb ahaan loo tarjumay · Ingiriisi beddelka"
 
@@ -511,85 +550,14 @@ msgstr ""
 "UFlinux waxay isticmaali doontaa Ingiriisi halka tarjumaaduhu aanay la heli "
 "karin"
 
-msgid "Install UFlinux on this computer"
-msgstr "Rakib UFlinux kombuyuutarkan"
-
-msgid "Invalid user name"
-msgstr "Magaca isticmaalaha aan sax ahayn"
-
-msgid "Invalid hostname"
-msgstr "Magaca host-ka aan sax ahayn"
-
-msgid "Invalid display name"
-msgstr "Magaca bandhigga aan sax ahayn"
-
-msgid "Invalid password"
-msgstr "Erayga sirta ah aan sax ahayn"
-
-msgid "OEM installation"
-msgstr "Rakibid OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Ku rakib UFlinux hadda. Milkiiluhu wuxuu dejin doonaa akoonkiisa, luqaddiisa"
-" iyo abkaaga boot-ka ugu horreeya."
-
-msgid "Shut Down"
-msgstr "Xidh"
-
-msgid "Network unavailable"
-msgstr "Shabakadda lama heli karo"
-
-msgid "Connection failed. Try again."
-msgstr "Xiriirku guuldarraystay. Mar kale isku day."
-
-msgid "Connect to a network"
-msgstr "Ku xir shabakad"
-
-msgid "Network"
-msgstr "Shabakad"
-
-msgid "Continue offline"
-msgstr "Sii wad offline"
-
-msgid "Type here to test your keyboard"
-msgstr "Halkan ku qor si aad u tijaabiso kiiboodhkaaga"
-
-msgid "Return to installer"
-msgstr "Ku noqo rakibaha"
-
-msgid "Power"
-msgstr "Korontada"
-
-msgid "Restart"
-msgstr "Dib u bilaab"
-
-msgid "Connect"
-msgstr "Xiriir"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Isku xiran"
-
-msgid "Disconnected"
-msgstr "Go'ay"
+msgid "Connections"
+msgstr "Xiriirada"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Baadh shabakadaha"
-
-msgid "Power Off"
-msgstr "Xidh"
-
-msgid "Shut down"
-msgstr "Xidh"
-
-msgid "Connections"
-msgstr "Xiriirada"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -600,8 +568,8 @@ msgstr "Shabakaynta waa la damiyay"
 msgid "No network adapters found"
 msgstr "Ma jiraan adapters shabakadeed la helay"
 
-msgid "Refresh"
-msgstr "Dib u cusboonaysii"
+msgid "Scan"
+msgstr "Skaan"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Isticmaal furaha qalabka si aad u firfiriso Wi-Fi."
@@ -621,11 +589,11 @@ msgstr "Enterprise Wi-Fi…"
 msgid "Available networks"
 msgstr "Shabakadaha la heli karo"
 
-msgid "Scan"
-msgstr "Skaan"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan si otomaatig ah ayuu u habeynayaa xiriirada fiilada leh."
+
+msgid "Connect"
+msgstr "Xiriir"
 
 msgid "Disconnect"
 msgstr "Ka gooy xiriirka"
@@ -639,11 +607,14 @@ msgstr "Soo deji habaynta WireGuard…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Weli ma jiraan xiriirro VPN. Soo deji habaynta macmiilka WireGuard si mid loo"
-" daro."
+"Weli ma jiraan xiriirro VPN. Soo deji habaynta macmiilka WireGuard si mid "
+"loo daro."
 
 msgid "VPN connection"
 msgstr "Xiriirka VPN"
+
+msgid "Connected"
+msgstr "Isku xiran"
 
 msgid "Connecting…"
 msgstr "Isku xiraya…"
@@ -651,14 +622,48 @@ msgstr "Isku xiraya…"
 msgid "Connection failed"
 msgstr "Isku xirku wuu guuldareystay"
 
+msgid "Disconnected"
+msgstr "Go'ay"
+
 msgid "Remove"
 msgstr "Ka saar"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} waa laga saari doonaa liiska. Faylka aad keentay wuu halkiisii ka "
+"joogaa, sidaas darteed waad ku dari kartaa."
+
+msgid "Remove this VPN connection?"
+msgstr "Ka saar xiriirintan VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Qaabeynta waxaa ka maqan qiime [Interface] ah"
 
 msgid "Open"
 msgstr "Furo"
 
 msgid "Import WireGuard configuration"
 msgstr "Soo deji habaynta WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Lama akhrin karo qaabeynta"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Qaabeyntu waa inay noqotaa qoraal UTF-8 ah"
+
+msgid "The configuration file is too large"
+msgstr "Faylka qaabeyntu aad buu u weyn yahay"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; waxaa la filayay qaabeyn macmiil WireGuard oo leh [Interface] iyo "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Xaqiiji xiriirka VPN"
@@ -668,6 +673,36 @@ msgid ""
 msgstr ""
 "Dib u eeg tunnel-ka ka hor inta aan la kaydin. ConnMan wuu kaydiyaa oo wuxuu "
 "isku xiraa marka loo baahdo."
+
+msgid "Name"
+msgstr "Magaca"
+
+msgid "Endpoint host"
+msgstr "Martigeliyaha endpoint-ka"
+
+msgid "Private key"
+msgstr "Furaha gaarka ah"
+
+msgid "Server public key"
+msgstr "Furaha guud ee serbaakaha"
+
+msgid "Tunnel address"
+msgstr "Ciwaanka tunnel-ka"
+
+msgid "Allowed IPs"
+msgstr "IP-yada la ogol yahay"
+
+msgid "Preshared key (optional)"
+msgstr "Furaha hore loo wadaagay (ikhtiyaari)"
+
+msgid "Local port (optional)"
+msgstr "Dekedda maxalliga ah (ikhtiyaari)"
+
+msgid "Endpoint port (optional)"
+msgstr "Dekedda dhamaadka (ikhtiyaari)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Ilbiriqsiyada noolaanshaha (ikhtiyaari)"
 
 msgid "Save VPN connection"
 msgstr "Kaydi xiriirka VPN"
@@ -687,6 +722,12 @@ msgstr "Ma jiraan Wi-Fi shabakado la helay"
 msgid "No wired connections"
 msgstr "Ma jiraan xiriirro fiilo leh"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} shabakad oo kale kuma jirto liiska"
+msgstr[1] "{count} shabakadood oo kale kuma jiraan liiska"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi aqoonsi"
 
@@ -700,12 +741,31 @@ msgstr "Erayga sirta ah"
 msgid "Join hidden Wi-Fi"
 msgstr "Ku biir Wi-Fi qarsoon"
 
+msgid "Network name (SSID)"
+msgstr "Magaca shabakadda (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
-"Ka tag erayga sirta ah madhan haddii ay tahay shabakad furan. Magaca saxda ah"
-" ee shabakadda waa lagama maarmaan."
+"Ka tag erayga sirta ah madhan haddii ay tahay shabakad furan. Magaca saxda "
+"ah ee shabakadda waa lagama maarmaan."
+
+msgid "Connection"
+msgstr "Isku xirka"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4-ka hadda: {v4}\n"
+"IPv6-ka hadda: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Aan la heli karin"
 
 msgid "Connect automatically"
 msgstr "Si otomaatig ah ugu xir"
@@ -716,8 +776,32 @@ msgstr "Cinwaannada, DNS iyo proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Cinwaanka IPv4"
+
+msgid "Netmask"
+msgstr "Maaska shabakadda"
+
+msgid "IPv4 gateway"
+msgstr "Albaabka IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Cinwaanka IPv6"
+
+msgid "Prefix length"
+msgstr "Dhererka prefix-ka"
+
+msgid "IPv6 gateway"
+msgstr "Albaabka IPv6"
+
+msgid "DNS servers"
+msgstr "Serbaaxyada DNS"
+
+msgid "Search domains"
+msgstr "Domaynada raadinta"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -729,6 +813,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Wakiil"
 
+msgid "PAC URL"
+msgstr "URL-ka PAC"
+
+msgid "Proxy servers"
+msgstr "Serbaaxyada proxy-ga"
+
+msgid "Proxy exceptions"
+msgstr "Ka reebitaannada proxy-ga"
+
 msgid "Apply connection settings"
 msgstr "Dhaqan geli dejimaha xiriirka"
 
@@ -738,6 +831,38 @@ msgstr "Waddooyin dheeraad ah…"
 msgid "Forget this connection"
 msgstr "Illoobi xiriirkan"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} waa la illaabi doonaa, iyada oo la raacayo erayga sirta ah ee loo "
+"kaydiyay. Waxaad u baahan doontaa inaad mar kale geliso si aad u xirirto."
+
+msgid "Automatic (DHCP)"
+msgstr "Otomaatig (DHCP)"
+
+msgid "Manual"
+msgstr "Gacanta"
+
+msgid "Disabled"
+msgstr "Damisan"
+
+msgid "Automatic"
+msgstr "Otomaatig"
+
+msgid "Automatic (PAC)"
+msgstr "Otomaatig (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / shahaado"
+
 msgid "Additional routes"
 msgstr "Waddooyin dheeraad ah"
 
@@ -745,14 +870,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Waddooyinka waxaa loo kaydiyaa xiriirkan oo dib loo soo celiyaa marka uu isku"
-" xiro. Kaliya waddooyinka uu abuuray UFlinux Settings ayaa la tirtiraa."
+"Waddooyinka waxaa loo kaydiyaa xiriirkan oo dib loo soo celiyaa marka uu "
+"isku xiro. Kaliya waddooyinka uu abuuray UFlinux Settings ayaa la tirtiraa."
+
+msgid "Reading the routes on this connection…"
+msgstr "Waxaa la akhrinayaa waddooyinka xiriirkan…"
 
 msgid "Add route"
 msgstr "Ku dar waddo"
 
 msgid "Save additional routes"
 msgstr "Kaydi waddooyinka dheeraadka ah"
+
+msgid "Every route needs a destination address."
+msgstr "Wad kasta wuxuu u baahan yahay ciwaan loo socdo."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Cabbirka wadku waa tiro buuxda, sida 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Waddooyinka hore loo kaydiyay ee xiriirkan looma akhrin karin."
+
+msgid "Read the saved routes again"
+msgstr "Mar kale akhri waddooyinka la kaydiyay"
+
+msgid "Destination (CIDR)"
+msgstr "Meesha loo socdo (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Albaabka (ikhtiyaari)"
+
+msgid "Metric"
+msgstr "Cabbir"
 
 msgid "Remove route"
 msgstr "Tirtir waddo"
@@ -778,6 +927,9 @@ msgstr "Dooro fayl…"
 msgid "Import certificate or private key"
 msgstr "Soo deji shahaadada ama furaha gaarka ah"
 
+msgid "Cannot read certificate"
+msgstr "Shahaadada lama akhrin karo"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi ee Shirkadda"
 
@@ -788,43 +940,564 @@ msgstr ""
 "Xaqiijinta server-ka waa lagama maarmaan. Ka hesho shahaadada CA iyo domain-"
 "ka server-ka maamulaha shabakaddaaga."
 
+msgid "Network name"
+msgstr "Magaca shabakadda"
+
 msgid "Authentication"
 msgstr "Aqoonsiga"
+
+msgid "Identity"
+msgstr "Aqoonsiga"
+
+msgid "Anonymous identity (optional)"
+msgstr "Aqoonsi aan la aqoon (ikhtiyaari)"
+
+msgid "Server domain"
+msgstr "Domaynka serbaakaha"
+
+msgid "CA certificate"
+msgstr "Shahaadada CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Shahaadada macmiilka (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Furaha macmiilka (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Erayga sirta ah ee furiyaha (ikhtiyaari)"
 
 msgid "Save enterprise profile"
 msgstr "Kaydi profile-ka enterprise"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Ka dib kaydinta, skan oo ku xir adigoo isticmaalaya liiska isku-xirka. "
 "ConnMan wuxuu maareyn doonaa isku-xirka; iwd wuxuu akhriyaa profile-ka la "
 "ilaaliyay."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Dejinta shabakadda iyo aqoonsiga la kaydiyay waxaa la soo koobi doonaa "
-"kombiyuutarkan."
+msgid "Cannot encode system operation"
+msgstr "Dejinta lama akhrin karo"
+
+msgid "Invalid system response"
+msgstr "Aagga waqtiga oo aan sax ahayn"
+
+msgid "Settings service is already running"
+msgstr "Adeegga Settings mar hore ayuu shaqaynayaa"
+
+msgid "The connection is no longer available"
+msgstr "Xiriirku mar dambe ma jiro"
+
+msgid "Invalid ConnMan properties"
+msgstr "Xiriir aan sax ahayn"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Liiska xiriirrada VPN ee aan sax ahayn"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Liiska xiriirrada VPN ee aan sax ahayn"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Daar Wi-Fi ka hor inta aanad baadhin"
+
+msgid "Connection disappeared"
+msgstr "Isku xirku wuu guuldareystay"
+
+msgid "Not a networking operation"
+msgstr "Ma aha hawl shabakadeed"
+
+msgid "Invalid authentication response"
+msgstr "Jawaab xaqiijin oo aan sax ahayn"
+
+msgid "Authentication request expired"
+msgstr "Aqoonsi loo baahan yahay"
+
+msgid "Invalid desktop preferences"
+msgstr "Doorashooyinka desktop-ka ee aan sax ahayn"
+
+msgid "Missing parent directory"
+msgstr "Buugga waalidku wuu maqan yahay"
+
+msgid "Unsupported wallpaper image"
+msgstr "Sawir deri oo aan la taageerin"
+
+msgid "No connected display has a usable mode"
+msgstr "Shaashadaha ku xiran midkoodna ma lehay hab la isticmaali karo"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Farqiga daaqaduhu waa inuu u dhexeeyaa 0 iyo 128 pixel"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Dooro power-saver, balanced ama performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Dooro mitigations off ama auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Dooro muujinta ama qarinta menu-ka bilaabista"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Dooro boot_menu menu ama hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf lama heli karo"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Lama gudbin karo dejinta shabakadda la kaydiyay. Dejiso xiriirkaaga Dejinta."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Shabakad qarsoon lama helin. Hubi magaceeda, calaamadda iyo xaaladda raadiyaha, ka dibna mar kale baadhin."
 
-msgid "Unsupported storage mode"
-msgstr "Habka kaydinta la taageerin"
+msgid "VPN is unavailable"
+msgstr "Cod lama heli karo"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Qaybin aan dhammaystirnayn"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Qayb kastaa waxay u baahan tahay ugu yaraan 10% ballac iyo dherer"
+
+msgid "Invalid split ratio"
+msgstr "Saamiga qaybinta oo aan sax ahayn"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Qorshuhu wuxuu noqon karaa ugu badnaan 12 qaybood"
+
+msgid "Unexpected extra tiles"
+msgstr "Qaybo dheeraad ah oo lama filaan ah"
+
+msgid "Invalid activation sensitivity"
+msgstr "Xasaasiyad kicinta oo aan sax ahayn"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Waxaa la taageersan yahay ilaa 24 qorshayaal"
+
+msgid "Keep at least one layout visible"
+msgstr "Hay ugu yaraan hal qorshe oo la arki karo"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Isticmaal magac qorshe oo 1–48 xaraf ah"
+
+msgid "Choose a different layout name"
+msgstr "Dooro magac qorshe oo kale"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Koobi hore-u-dhig si aad wax ugu beddesho"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Qaybi qorshaha ugu yaraan laba qaybood"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Dooro boqolkiiba 0 ilaa 100"
+
+msgid "Invalid connection"
+msgstr "Xiriir aan sax ahayn"
+
+msgid "Invalid Bluetooth device"
+msgstr "Qalab Bluetooth oo aan sax ahayn"
+
+msgid "Invalid VPN connection"
+msgstr "Xiriir VPN oo aan sax ahayn"
+
+msgid "Unsupported address property"
+msgstr "Hantida ciwaanka oo aan la taageerin"
+
+msgid "Unsupported address method"
+msgstr "Habka ciwaanka oo aan la taageerin"
+
+msgid "Address family does not match"
+msgstr "Qoyska ciwaanka ma waafaqsana"
+
+msgid "A manual address is required"
+msgstr "Ciwaan gacmeed ayaa loo baahan yahay"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Dooro prefix IPv6 oo u dhexeeya 0 iyo 128"
+
+msgid "A netmask is required"
+msgstr "Cinwaanka waa loo baahan yahay"
+
+msgid "Invalid netmask"
+msgstr "Wareejintu sax ma aha"
+
+msgid "Netmask must be contiguous"
+msgstr "Maaska shabakadda waa inuu ahaadaa mid isku xigta"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Adeegyayaasha DNS waa inay ahaadaan ciwaanno IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
 msgstr ""
-"Nidaamka iyo gurigu waxay wadaagaan meelaha la heli karo ee XFS thin volumes "
-"gaar ah."
+"Domain-ka raadinta ee aan sax ahayn; isticmaal magacyada ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Habka proxy-ga oo aan sax ahayn"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Habeynta proxy-gu waa inay isticmaashaa URL HTTP ama HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr ""
+"Adeegge proxy-ga oo aan sax ahayn; aqoonsyada ku dhex jira lama taageersana"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Isticmaal meesha loo socdo ee qaabka CIDR"
+
+msgid "Invalid route destination"
+msgstr "Prefix-ka waddada oo aan sax ahayn"
+
+msgid "Invalid route prefix"
+msgstr "Prefix-ka waddada oo aan sax ahayn"
+
+msgid "Invalid route gateway"
+msgstr "Prefix-ka waddada oo aan sax ahayn"
+
+msgid "Route and gateway address families differ"
+msgstr "Qoysaska ciwaannada waddada iyo albaabka way kala duwan yihiin"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Liiska shaashadaha wuu isbeddelay; cusbooneysii oo mar kale isku day"
+
+msgid "At least one display must remain enabled"
+msgstr "Ugu yaraan hal shaashad waa inay firfircoon sii ahaataa"
+
+msgid "Duplicate display"
+msgstr "Shaashad la labanlaabay"
+
+msgid "Unknown display"
+msgstr "Deked cod oo aan la aqoon"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Cabbirka, jihada ama booska shaashadda oo aan sax ahayn"
+
+msgid "Choose an advertised display mode"
+msgstr "Dooro hab shaashad oo la shaaciyay"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Kontoroolka VRR kuma jiro isku-dhifahan"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID-gu waa inuu ka kooban yahay 1–32 byte"
+
+msgid "Unsupported enterprise method"
+msgstr "Habka hay'adda oo aan la taageerin"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Waa loo baahan yahay shahaado CA iyo domain adeegge xaqiijinta"
+
+msgid "Invalid enterprise credential field"
+msgstr "Goobta aqoonsiga hay'adda oo aan sax ahayn"
+
+msgid "An identity is required"
+msgstr "Aqoonsi ayaa loo baahan yahay"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS wuxuu u baahan yahay shahaado macmiil iyo fur gaar ah"
+
+msgid "A password is required"
+msgstr "Furaha sirta ah ayaa loo baahan yahay"
+
+msgid "Certificate/key is too large"
+msgstr "Shahaadada/furuhu waa aad u waaweyn yihiin"
+
+msgid "The VPN connection is no longer available"
+msgstr "Xiriirka VPN mar dambe ma jiro"
+
+msgid "Invalid VPN connection list"
+msgstr "Liiska xiriirrada VPN ee aan sax ahayn"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Xiriirka VPN sii magac ilaa 64 xaraf ah"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Dhammaadka VPN-gu ma aha magac martiyeed ama ciwaan sax ah"
+
+msgid "Not a VPN action"
+msgstr "Ma aha fal VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Habeynta bilaabistu waa mashquulsan tahay"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Ma jiraan qoraallo bilaabis oo lagu helay qaybta bilaabista"
+
+msgid "This boot loader has no menu to show"
+msgstr "Raraha bilaabistani ma laha menu la muujiyo"
+
+msgid "Monitor worker is unavailable"
+msgstr "Shaqadii kormeeraha way fashilantay"
+
+msgid "Missing monitor worker output"
+msgstr "Shaqadii kormeeraha way fashilantay"
+
+msgid "Monitor worker output failed"
+msgstr "Shaqadii kormeeraha way fashilantay"
+
+msgid "Monitor worker failed"
+msgstr "Shaqadii kormeeraha way fashilantay"
+
+msgid "Invalid monitor worker response"
+msgstr "Jawaab xaqiijin oo aan sax ahayn"
+
+msgid "Monitor hardware access requires root"
+msgstr "Helitaanka qalabka kormeeraha waxay u baahan tahay root"
+
+msgid "Invalid monitor request"
+msgstr "Habku sax ma aha"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Kormeeruhu wuxuu soo celiyay baaxad iftiin oo aan sax ahayn"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Kormeeruhu ma bixiyo kontorool la qori karo oo astaantan ah"
+
+msgid "Value is outside the supported monitor control range"
+msgstr ""
+"Qiimuhu wuxuu ka baxsan yahay baaxadda kontoroolka kormeeraha ee la "
+"taageersan yahay"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Kormeeruhu wuu go'ay ama aqoonsigiisu wuu isbeddelay"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Kormeeruhu ma dabaqin iftiinka la codsaday"
+
+msgid "This profile does not match the selected display"
+msgstr "Profile-kani kuma habboona shaashadda la doortay"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profile-ka waxaa ku jira astaanta kormeeraha oo la labanlaabay"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profile-ka waxaa ku jira astaanta aan soo celin kara"
+
+msgid "A driver operation is already running"
+msgstr "Adeegga Settings mar hore ayuu shaqaynayaa"
+
+msgid "PC setup is not pending"
+msgstr "Dejinta PC-gu ma sugayso"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Diyaarinta initramfs-ka NVIDIA waxay u baahan tahay root ee x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Waxaa maqan kernel-ka NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Adeegga ama wadada qaybta oo aan sax ahayn"
+
+msgid "Invalid initramfs path"
+msgstr "Adeegga ama wadada qaybta oo aan sax ahayn"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Waxaa maqan initramfs-ka NVIDIA"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Wareejinta qoraallada bilaabista NVIDIA waxay u baahan tahay root"
+
+msgid "No GRUB configuration was found"
+msgstr "Habeynta bilaabistu waa mashquulsan tahay"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Rakib wadaha NVIDIA ka hor intaan beddelin furitaanka GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Gelinnada boot-ka uma egyiin dejin UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Sameeyaha menu-ka bilaabistu ma samayn wax qoraallo ah"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Qoraalka bilaabista NVIDIA Standard lama helin"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+"Qoraallada bilaabista NVIDIA waxay ka kooban yihiin bartilmaameed furitaan "
+"GPU oo aan sax ahayn"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Ma jiro xeer ogolaansho oo loo qeexay hawshan"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Ogolaanshaha maamulaha waa la diiday ama waa la joojiyay"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Adeegga nidaamka waa in D-Bus lagu kiciyaa isagoo root ah"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Jooji waqtiga otomaatiga ah intaan saacadda la dejin"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Taariikhdu waa inay u dhexeysaa 1970 iyo 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kernel-ka wuu diiday beddelka saacadda"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux waxay soo dejin doontaa driver-ka NVIDIA. Dib u bilow kadib "
-"qaboojinta si aad u isticmaasho. Kernel-ga stock wuu sii joogaa menu-ga boot-"
-"ka."
+"Isticmaal SSID 1–32 byte ah iyo furaha sirta ah ee 8–63 xaraf, ama furaha "
+"la'aan shabakad furan"
+
+msgid "Unknown operation"
+msgstr "Hawl aan la aqoon"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Dooro aag waqti oo IANA ah oo la rakibay"
+
+msgid "Timezone data is unavailable"
+msgstr "Cod lama heli karo"
+
+msgid "Unknown timezone"
+msgstr "Hawl aan la aqoon"
+
+msgid "Invalid timezone data"
+msgstr "Xogta aagga waqtiga ee aan sax ahayn"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Tusaha xaaladda la ilaaliyo waa inuusan ahaan isku-xir calaamadeed"
+
+msgid "Invalid certificate path"
+msgstr "Adeegga ama wadada qaybta oo aan sax ahayn"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Aqoonsiga shahaadada la ilaaliyo oo aan sax ahayn"
+
+msgid "Power management is busy"
+msgstr "Maamulka awoodda waa mashquulsan yahay"
+
+msgid "TLP is not installed"
+msgstr "TLP lama rakibin"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP ma warinin profile-ka awoodda la codsaday"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "Hakintu kuma jirto nidaamkan; dooro Dami ama Waxba ha samayn"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Hakintu kuma jirto nidaamkan"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Lama baari karin xannibaadaha awoodda nidaamka"
+
+msgid "A running application is blocking this power action"
+msgstr "Barnaamij socda ayaa xanibaya falkan awoodda"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Bogga tijaabada CUPS wuu ka maqan yahay sawirkan"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Isticmaal magaca daabacaha oo 1 ilaa 127 xaraf ah"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Magaca daabacaha waa inuu ku bilaabmaa xaraf ama lambar"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Magaca daabacaha isticmaal kaliya xarfo, lambarro, dhibic, xarig hoose ama "
+"jiid"
+
+msgid "The device address is not usable"
+msgstr "Ciwaanka qalabku ma aha mid la isticmaali karo"
+
+msgid "Choose a supported device address from the list"
+msgstr "Dooro ciwaan qalab oo la taageersan yahay oo liiska ku jira"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS wuu diiday daabacaha. Eeg ciwaanka oo mar kale isku day."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Lama diyaarin karo habeynta scanner-ka"
+
+msgid "Invalid ConnMan service list"
+msgstr "Liiska xiriirrada VPN ee aan sax ahayn"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr ""
+"Waxaa la taageersan yahay ugu badnaan 32 waddo oo dheeraad ah xiriir kasta"
+
+msgid "Route worker unavailable"
+msgstr "Shabakadda lama heli karo"
+
+msgid "Route worker failed"
+msgstr "Shaqadii kormeeraha way fashilantay"
+
+msgid "Simulated authorization loss"
+msgstr "Luminta ogolaanshaha oo la matalay"
+
+msgid "Invalid network interface"
+msgstr "Wareejintu sax ma aha"
+
+msgid "Network interface disappeared"
+msgstr "Wajiga shabakadda wuu lumay"
+
+msgid "Invalid route"
+msgstr "Habku sax ma aha"
+
+msgid "Invalid prefix"
+msgstr "Prefix-ka waddada oo aan sax ahayn"
+
+msgid "Invalid gateway"
+msgstr "Albaabka IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Xaqiijinta waddada lama helin"
+
+msgid "An equivalent route already exists"
+msgstr "Waddo la mid ah horey way u jirtaa"
+
+msgid "Install UFlinux on this computer"
+msgstr "Rakib UFlinux kombuyuutarkan"
+
+#~ msgid "Refresh"
+#~ msgstr "Dib u cusboonaysii"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Qaybta boot-ka waa inay noqotaa FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC waxay u baahan tahay qaybta boot-ka PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Drive-ku ma laha qaabka boot-ka BIOS ee iswaafaqsan"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Dooro qaybo root iyo boot oo kala duwan oo iswaafaqsan oo ku yaal diskka "
+#~ "la doortay"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Dooro qaybta root ee la diyaariyay"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Nidaamka faylka root"
+
+#~ msgid "Root and boot"
+#~ msgstr "Root iyo boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Qaybta Root"
+
+#~ msgid "Boot partition"
+#~ msgstr "Qaybta Boot"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "Faylalka boot-ka iyo qaybaha bootloader-ka waxaa laga yaabaa in la "
+#~ "beddelo."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Isticmaal qaybaha la diyaariyay"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Halkan ku qor si aad u tijaabiso kiiboodhkaaga"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Baadh shabakadaha"
+
+#~ msgid "Power Off"
+#~ msgstr "Xidh"

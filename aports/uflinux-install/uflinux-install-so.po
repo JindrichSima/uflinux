@@ -21,31 +21,6 @@ msgstr "uflinux-install: tallaabada guuldarraystay ma ay dhigin raad"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: tallaabada guuldarraystay way istaagtay ka dib:"
 
-msgid "Unsupported root filesystem"
-msgstr "Nidaamka faylka root ee aan la taageerin"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Kernel-ka socda ma awoodo inuu mount galo {requested}; mashiinkan waxaa loo "
-"rakibaa sidii {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Kernel-ka socda ma awoodo inuu mount galo {requested}, mana jiro nidaam fayl"
-" root oo rakibahaani qoro uu heli karo"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Kernel-ka socda ma taageero midkoodna ka mid ah nidaamyadan faylka: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: bartilmaameedku ma haysto var/log/apk.log"
 
@@ -78,8 +53,8 @@ msgstr "{path} waa in uu taageero qalab block"
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"BIOS ee GPT waxay u baahan tahay hal qayb boot oo gaar ah BIOS oo ugu yaraan"
-" 1 MiB ah"
+"BIOS ee GPT waxay u baahan tahay hal qayb boot oo gaar ah BIOS oo ugu yaraan "
+"1 MiB ah"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr ""
@@ -95,6 +70,10 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Ku shaqeeyo rakibahan doas laga bilaabo kalfadhiga live"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Rakibidda OEM waxay dejinta shakhsiga ah dib u dhigtaa ilaa boot-ka koowaad"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Dooro magac isticmaalaha caadi ah oo aan ahayn root, live, ama greetd"
 
@@ -108,10 +87,9 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot waa in ay tahay nidaam faylal gaar ah"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"Root-ka bartilmaameed waa in uu madhan yahay marka laga reebo boot iyo "
-"lost+found"
+"Root-ka ujeeddo ahaan waa inuu boos ka baxsan yahay home, boot iyo lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -159,14 +137,14 @@ msgstr "Looma baari karo shaxda qaybaha diskka boot-ka ee BIOS"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot waa inay noqdaan FAT32"
 
+msgid "Target home must be empty"
+msgstr "Home-ka ujeeddo ahaan waa inuu boos ka baxsan yahay"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA qalabka hardware-ka wuu isbeddelay tan iyo dib-u-eegista"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI doorsoomayaasha ma heli karo; bilow rakibaha ee habka UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Xirmo software aan la taageerin"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "kaydka warbaahinta rakibaadda ee la saxeexay ma heli karo"
@@ -174,38 +152,23 @@ msgstr "kaydka warbaahinta rakibaadda ee la saxeexay ma heli karo"
 msgid "Installation media is missing its kernel repository"
 msgstr "warbaahinta rakibaadda waxaa ka maqan kaydkeeda kernel-ka"
 
-msgid "Preparing storage"
-msgstr "Diyaarinaya kaydinta"
-
-msgid "Installing base system"
-msgstr "Rakibaya nidaamka aasaasiga ah"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Rakibaya darawallada NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Rakibidda xirmooyinka software"
-
-msgid "Configuring the system"
-msgstr "Habaynta nidaamka"
-
-msgid "Finishing installation"
-msgstr "Dhammaystiraya rakibidda"
-
-msgid "Could not install optional software"
-msgstr "Ma awoodo in la rakibo software ikhtiyaari ah"
-
-msgid "Retry? [y/N] "
-msgstr "Mar kale isku day? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA kernel-ku wuu maqan yahay"
+msgid "Signed installation media index is missing"
+msgstr "Tusmada saxeexan ee warbaahinta rakibidda ayaa maqan"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs-ku wuu maqan yahay"
 
 msgid "Unexpected boot menu layout"
 msgstr "qaabka menu-ga bilowga ee aan la filayn"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Furitaanka GPU ee NVIDIA ee caadiga ah oo aan la filanayn"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Lama gudbin karo dejinta shabakadda la kaydiyay. Dejiso xiriirkaaga Dejinta."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "wasakheynta akoonka Live ayaa la ogaaday; ha bilowin rakibaaddan"
@@ -237,6 +200,11 @@ msgstr "Muuji fariintan caawinta oo bax."
 msgid "Mount point of the installation root."
 msgstr "Barta rakibaadda xididka."
 
+msgid "Let the owner complete setup on first boot."
+msgstr ""
+"U ogolow milkiilaha inuu dhamaystiro dejinta markii ugu horreysay ee "
+"kombuyuutarku shido."
+
 msgid "User name for the new account."
 msgstr "Magaca isticmaalaha ee akoonka cusub."
 
@@ -249,13 +217,6 @@ msgstr "Diska oo dhan ee loo isticmaali doono bootloader-ka."
 msgid "Select the boot mode."
 msgstr "Dooro habka boot-ka."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Nidaamka faylalka root; kii kernel-ka mashiinkan ku rakibi karo, isagoo "
-"doorbidaya XFS, haddii aan la bixin"
-
 msgid "Print the installation plan and exit."
 msgstr "Daabac qorshaha rakibaadda oo bax."
 
@@ -267,12 +228,18 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Offline. Ku rakib darawalka NVIDIA mar dambe ee Settings."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Dejinta shabakadda iyo aqoonsiga la kaydiyay waxaa la soo koobi doonaa "
+"kombiyuutarkan."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Faylalka hadda jira ee nidaamka faylka boot-ka bartilmaameedka waxaa laga yaabaa in la beddelo.\n"
+"Faylalka hadda jira ee nidaamka faylka boot-ka bartilmaameedka waxaa laga "
+"yaabaa in la beddelo.\n"
 "Guji {confirmation} si aad u rakibto: "
 
 msgid "Installation cancelled"
@@ -297,39 +264,72 @@ msgstr "Rakibid kale oo UFLinux horey ayay socotaa"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
-"Rakibidda waa dhammaatay. Ka fur nidaamyada faylka ee bartilmaameedka ka hor"
-" inta aan dib loo bilaabin."
+"Rakibidda waa dhammaatay. Ka fur nidaamyada faylka ee bartilmaameedka ka hor "
+"inta aan dib loo bilaabin."
 
+msgid "Unsupported software suite"
+msgstr "Xirmo software aan la taageerin"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"U ogolow milkiilaha inuu dhamaystiro dejinta markii ugu horreysay ee "
-"kombuyuutarku shido."
+msgid "Preparing storage"
+msgstr "Diyaarinaya kaydinta"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Rakibidda OEM waxay dejinta shakhsiga ah dib u dhigtaa ilaa boot-ka koowaad"
+msgid "Installing base system"
+msgstr "Rakibaya nidaamka aasaasiga ah"
 
-msgid "Signed installation media index is missing"
-msgstr "Tusmada saxeexan ee warbaahinta rakibidda ayaa maqan"
+msgid "Installing NVIDIA drivers"
+msgstr "Rakibaya darawallada NVIDIA"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Lama gudbin karo dejinta shabakadda la kaydiyay. Dejiso xiriirkaaga Dejinta."
+msgid "Installing software suites"
+msgstr "Rakibidda xirmooyinka software"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Dejinta shabakadda iyo aqoonsiga la kaydiyay waxaa la soo koobi doonaa "
-"kombiyuutarkan."
+msgid "Configuring the system"
+msgstr "Habaynta nidaamka"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Root-ka ujeeddo ahaan waa inuu boos ka baxsan yahay home, boot iyo lost+found"
+msgid "Finishing installation"
+msgstr "Dhammaystiraya rakibidda"
 
-msgid "Target home must be empty"
-msgstr "Home-ka ujeeddo ahaan waa inuu boos ka baxsan yahay"
+msgid "Could not install optional software"
+msgstr "Ma awoodo in la rakibo software ikhtiyaari ah"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Furitaanka GPU ee NVIDIA ee caadiga ah oo aan la filanayn"
+msgid "Retry? [y/N] "
+msgstr "Mar kale isku day? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Nidaamka faylka root ee aan la taageerin"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Kernel-ka socda ma awoodo inuu mount galo {requested}; mashiinkan waxaa "
+#~ "loo rakibaa sidii {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Kernel-ka socda ma awoodo inuu mount galo {requested}, mana jiro nidaam "
+#~ "fayl root oo rakibahaani qoro uu heli karo"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Kernel-ka socda ma taageero midkoodna ka mid ah nidaamyadan faylka: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Root-ka bartilmaameed waa in uu madhan yahay marka laga reebo boot iyo "
+#~ "lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA kernel-ku wuu maqan yahay"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Nidaamka faylalka root; kii kernel-ka mashiinkan ku rakibi karo, isagoo "
+#~ "doorbidaya XFS, haddii aan la bixin"

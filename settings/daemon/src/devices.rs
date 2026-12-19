@@ -64,7 +64,7 @@ impl Monitor {
         let inner = Rc::new(unsafe {
             let context = udev_new();
             if context.is_null() {
-                return Err("Cannot initialize device events".into());
+                return Err(crate::mark("Cannot initialize device events").into());
             }
             Inner {
                 context,
@@ -72,9 +72,17 @@ impl Monitor {
             }
         });
         if inner.monitor.is_null() {
-            return Err("Cannot subscribe to device events".into());
+            return Err(crate::mark("Cannot subscribe to device events").into());
         }
-        for subsystem in [c"backlight", c"drm", c"i2c-dev", c"usbmisc", c"power_supply", c"bluetooth", c"rfkill"] {
+        for subsystem in [
+            c"backlight",
+            c"drm",
+            c"i2c-dev",
+            c"usbmisc",
+            c"power_supply",
+            c"bluetooth",
+            c"rfkill",
+        ] {
             if unsafe {
                 udev_monitor_filter_add_match_subsystem_devtype(
                     inner.monitor,
@@ -83,15 +91,15 @@ impl Monitor {
                 )
             } < 0
             {
-                return Err("Cannot filter device events".into());
+                return Err(crate::mark("Cannot filter device events").into());
             }
         }
         if unsafe { udev_monitor_enable_receiving(inner.monitor) } < 0 {
-            return Err("Cannot enable device events".into());
+            return Err(crate::mark("Cannot enable device events").into());
         }
         let fd = unsafe { udev_monitor_get_fd(inner.monitor) };
         if fd < 0 {
-            return Err("Cannot read device events".into());
+            return Err(crate::mark("Cannot read device events").into());
         }
         let active = Rc::new(Cell::new(true));
         let alive = active.clone();

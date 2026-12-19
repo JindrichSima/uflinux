@@ -1,4 +1,10 @@
 //! One-shot image capture through the compositor.
+/// Flags an error this file reports to the caller, which shows it to the user
+/// through the translating banner.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 use std::{
     collections::HashMap,
     fs::File,
@@ -77,7 +83,7 @@ impl Client {
     pub fn windows(&self) -> Result<impl Iterator<Item = &Toplevel>, String> {
         if self.state.list.is_none() || self.state.sources.is_none() || self.state.manager.is_none()
         {
-            return Err("Window capture is unavailable on this compositor".into());
+            return Err(mark("Window capture is unavailable on this compositor").into());
         }
         Ok(self.state.windows.values().filter(|window| window.done))
     }
@@ -93,11 +99,11 @@ impl Client {
             .state
             .sources
             .as_ref()
-            .ok_or("Window capture unavailable")?;
+            .ok_or(mark("Window capture unavailable"))?;
         let target = window
             .proxy
             .as_ref()
-            .ok_or("The selected window was closed")?;
+            .ok_or(mark("The selected window was closed"))?;
         let source = sources.create_source(target, &self.queue.handle(), ());
         self.frame(source, cursor, limit, cancel)
     }
@@ -113,13 +119,13 @@ impl Client {
             .state
             .output_sources
             .as_ref()
-            .ok_or("Screen capture unavailable")?;
+            .ok_or(mark("Screen capture unavailable"))?;
         let (output, _) = self
             .state
             .outputs
             .iter()
             .find(|(_, connector)| connector == name)
-            .ok_or("The selected screen is unavailable")?;
+            .ok_or(mark("The selected screen is unavailable"))?;
         let source = sources.create_source(output, &self.queue.handle(), ());
         self.frame(source, cursor, None, cancel)
     }
@@ -136,8 +142,12 @@ impl Client {
             .state
             .manager
             .as_ref()
-            .ok_or("Image capture unavailable")?;
-        let shm = self.state.shm.clone().ok_or("Shared memory unavailable")?;
+            .ok_or(mark("Image capture unavailable"))?;
+        let shm = self
+            .state
+            .shm
+            .clone()
+            .ok_or(mark("Shared memory unavailable"))?;
         self.state.size = (0, 0);
         self.state.format = None;
         self.state.constraints = false;
@@ -178,22 +188,22 @@ fn capture(
         s.constraints || s.failed
     })?;
     let (width, height) = state.size;
-    let len =
-        buffer_len(width, height, limit.is_some()).ok_or("Source exceeds capture size limit")?;
+    let len = buffer_len(width, height, limit.is_some())
+        .ok_or(mark("Source exceeds capture size limit"))?;
     // Restrict only thumbnail sources, before allocating the shared buffer.
     if limit.is_some()
         && len > 16 * 1024 * 1024
         && std::env::var("UFLINUX_PREVIEW_LOW_MEMORY").as_deref() == Ok("1")
     {
-        return Err("Source exceeds low-memory preview limit".into());
+        return Err(mark("Source exceeds low-memory preview limit").into());
     }
-    let format = state.format.ok_or("Unsupported capture format")?;
+    let format = state.format.ok_or(mark("Unsupported capture format"))?;
     if state.failed {
         return Err("Capture stopped".into());
     }
     let fd = unsafe { libc::memfd_create(c"uflinux-image-capture".as_ptr(), libc::MFD_CLOEXEC) };
     if fd < 0 {
-        return Err("Cannot allocate capture buffer".into());
+        return Err(mark("Cannot allocate capture buffer").into());
     }
     let file = unsafe { File::from_raw_fd(fd) };
     file.set_len(len as u64).map_err(|e| e.to_string())?;
@@ -233,14 +243,14 @@ fn capture(
         )
     };
     if mapped == libc::MAP_FAILED {
-        return Err("Cannot map capture buffer".into());
+        return Err(mark("Cannot map capture buffer").into());
     }
     let pixels = unsafe { std::slice::from_raw_parts(mapped.cast::<u8>(), len) };
     let image = rgba_pixels(pixels, width, height, format, state.transform, limit);
     unsafe {
         libc::munmap(mapped, len);
     }
-    image.ok_or("Unsupported capture transform".into())
+    image.ok_or(mark("Unsupported capture transform").into())
 }
 pub fn buffer_len(w: u32, h: u32, preview: bool) -> Option<usize> {
     let max_pixels = if preview { 4096 * 4096 } else { 8192 * 4320 };
@@ -391,7 +401,7 @@ fn wait(
             return Ok(());
         }
         if Instant::now() >= deadline {
-            return Err("Capture timed out".into());
+            return Err(mark("Capture timed out").into());
         }
         connection.flush().map_err(|e| e.to_string())?;
         let Some(guard) = queue.prepare_read() else {

@@ -57,7 +57,8 @@ impl UsbUi {
         dialog.action_area.append(&cancel_button);
         dialog.action_area.append(&ok_button);
 
-        let label_text = crate::tr("%{app_id} wants to access the following USB devices").replace("%{app_id}", &self.app_id);
+        let label_text = crate::tr("%{app_id} wants to access the following USB devices")
+            .replace("%{app_id}", &self.app_id);
         let label = Label::builder().label(&*label_text).wrap(true).build();
         dialog.content_area.append(&label);
 

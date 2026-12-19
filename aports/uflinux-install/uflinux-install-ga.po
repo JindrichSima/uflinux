@@ -22,33 +22,6 @@ msgstr "uflinux-install: níor fhág an chéim ar theip uirthi aon rian"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: stop an chéim ar theip uirthi tar éis:"
 
-msgid "Unsupported root filesystem"
-msgstr "Córas fréamhchomhad nach dtacaítear leis"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Ní féidir leis an eithne atá ag rith an córas comhad {requested} a fheistiú."
-" Is féidir na córais chomhad seo a úsáid chun suiteáil ar an ríomhaire seo: "
-"{supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Ní féidir leis an eithne atá ag rith an córas comhad {requested} a fheistiú,"
-" agus níl aon chóras fréamhchomhad ar fáil ar féidir leis an suiteálaí seo "
-"scríobh air"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Ní thacaíonn an eithne atá ag rith le haon cheann de na córais chomhad seo: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: níl aon var/log/apk.log ar an sprioc"
 
@@ -74,8 +47,8 @@ msgstr "Caithfear an córas comhad {filesystem} a fheistiú ag {path}"
 #, python-brace-format
 msgid "{path} must be writable and have a filesystem UUID"
 msgstr ""
-"Caithfear a bheith ábalta scríobh chuig {path}, agus ní mór UUID a bheith ag"
-" an gcóras comhad"
+"Caithfear a bheith ábalta scríobh chuig {path}, agus ní mór UUID a bheith ag "
+"an gcóras comhad"
 
 #, python-brace-format
 msgid "{path} must be backed by a block device"
@@ -101,6 +74,10 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Rith an suiteálaí seo le doas ón seisiún beo"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"Le suiteáil OEM, cuirtear socruithe pearsanta siar go dtí an chéad tosú"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Roghnaigh gnáthainm úsáideora seachas root, live nó greetd"
 
@@ -109,16 +86,15 @@ msgid "Invalid hostname"
 msgstr "Óstainm neamhbhailí"
 
 msgid "Refusing to use a live system directory as the installation root"
-msgstr ""
-"Ní féidir eolaire ón gcóras beo a úsáid mar fhréamheolaire na suiteála"
+msgstr "Ní féidir eolaire ón gcóras beo a úsáid mar fhréamheolaire na suiteála"
 
 msgid "/boot must be a separate filesystem"
 msgstr "Caithfidh /boot a bheith ar chóras comhaid ar leith"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"Ní mór don fhréamheolaire sprice a bheith folamh ach amháin i gcás na "
-"n-eolairí boot agus lost+found"
+"Ní mór an fréamhsprioc a bheith folamh ach amháin ach amháin do home, boot "
+"agus lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -167,14 +143,14 @@ msgstr "Ní féidir tábla deighiltí dhiosca tosaithe BIOS a scrúdú"
 msgid "BIOS /boot must be FAT32"
 msgstr "I mód BIOS, caithfidh /boot a bheith i bhformáid FAT32"
 
+msgid "Target home must be empty"
+msgstr "Ní mór an sprioc baile a bheith folamh"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "D’athraigh na crua-earraí NVIDIA ó rinneadh an tseiceáil"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "Níl athróga UEFI ar fáil. Tosaigh an suiteálaí i mód UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Bailiúchán bogearraí nach dtacaítear leis"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Níl stór sínithe na meán suiteála ar fáil"
@@ -182,38 +158,24 @@ msgstr "Níl stór sínithe na meán suiteála ar fáil"
 msgid "Installation media is missing its kernel repository"
 msgstr "Tá stór na heithne in easnamh ar na meáin suiteála"
 
-msgid "Preparing storage"
-msgstr "Stóras á ullmhú"
-
-msgid "Installing base system"
-msgstr "An bunchóras á shuiteáil"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Tiománaithe NVIDIA á suiteáil"
-
-msgid "Installing software suites"
-msgstr "Bailiúcháin bogearraí á suiteáil"
-
-msgid "Configuring the system"
-msgstr "An córas á chumrú"
-
-msgid "Finishing installation"
-msgstr "Ag críochnú na suiteála"
-
-msgid "Could not install optional software"
-msgstr "Níorbh fhéidir na bogearraí roghnacha a shuiteáil"
-
-msgid "Retry? [y/N] "
-msgstr "Bain triail eile as? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Tá eithne NVIDIA in easnamh"
+msgid "Signed installation media index is missing"
+msgstr "Tá innéacs sínithe an mheáin suiteála ar iarraidh"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "Tá NVIDIA initramfs ar iarraidh"
 
 msgid "Unexpected boot menu layout"
 msgstr "Leagan amach gan choinne ar an roghchlár tosaithe"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Réamhshocrú díghlasála GPU NVIDIA gan mhothúchán"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Níorbh fhéidir socruithe líonra shábháilte a aistriú. Socraigh do cheangal i "
+"Socruithe."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -246,6 +208,9 @@ msgstr "Taispeáin an teachtaireacht chabhrach seo agus scoir."
 msgid "Mount point of the installation root."
 msgstr "Pointe feistithe fhréamhchóras comhad na suiteála."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Lig don úinéir an chumraíocht a chríochnú ar an gcéad tosú."
+
 msgid "User name for the new account."
 msgstr "Ainm úsáideora don chuntas nua."
 
@@ -258,18 +223,10 @@ msgstr "An diosca iomlán ar a scríobhfar an lódálaí tosaithe."
 msgid "Select the boot mode."
 msgstr "Roghnaigh an mód tosaithe."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr ""
-"An córas fréamhchomhad. Mura sonraítear ceann, roghnaítear córas is féidir "
-"leis an eithne a fheistiú. Tugtar tús áite do XFS"
-
 msgid "Print the installation plan and exit."
 msgstr "Priontáil an plean suiteála agus scoir."
 
-msgid ""
-"Download a software suite after installing from media. May be repeated."
+msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
 "Íoslódáil bailiúchán bogearraí tar éis suiteáil ó na meáin. Is féidir an "
 "rogha seo a úsáid níos mó ná uair amháin."
@@ -277,12 +234,18 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "As líne. Suiteáil tiománaí NVIDIA níos déanaí sna Socruithe."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Déanfar cóipeanna de shocruithe líonra agus de chreidmheasais shábháilte "
+"chuig an ríomhaire seo."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"D’fhéadfaí na comhaid atá ann cheana i gcóras comhad tosaithe na sprice a fhorscríobh.\n"
+"D’fhéadfaí na comhaid atá ann cheana i gcóras comhad tosaithe na sprice a "
+"fhorscríobh.\n"
 "Clóscríobh {confirmation} chun suiteáil: "
 
 msgid "Installation cancelled"
@@ -304,51 +267,85 @@ msgstr "Ní hionann na focail faire"
 msgid "Another UFLinux installation is already running"
 msgstr "Tá suiteáil eile de chuid UFlinux ar siúl cheana féin"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
-"Tá an tsuiteáil críochnaithe. Dífheistigh córais chomhad na sprice sula "
-"n-atosaíonn tú."
+"Tá an tsuiteáil críochnaithe. Dífheistigh córais chomhad na sprice sula n-"
+"atosaíonn tú."
 
+msgid "Unsupported software suite"
+msgstr "Bailiúchán bogearraí nach dtacaítear leis"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Le suiteáil OEM, cuirtear socruithe pearsanta siar go dtí an chéad tosú"
+msgid "Preparing storage"
+msgstr "Stóras á ullmhú"
 
-msgid "Setup is not pending"
-msgstr "Níl aon chumraíocht ar feitheamh"
+msgid "Installing base system"
+msgstr "An bunchóras á shuiteáil"
 
-msgid "Resume setup with the original user name"
-msgstr "Lean leis an gcumraíocht leis an ainm úsáideora bunaidh"
+msgid "Installing NVIDIA drivers"
+msgstr "Tiománaithe NVIDIA á suiteáil"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Roghnaigh ainm úsáideora nach bhfuil in úsáid cheana"
+msgid "Installing software suites"
+msgstr "Bailiúcháin bogearraí á suiteáil"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Lig don úinéir an chumraíocht a chríochnú ar an gcéad tosú."
+msgid "Configuring the system"
+msgstr "An córas á chumrú"
 
-msgid "Signed installation media index is missing"
-msgstr "Tá innéacs sínithe an mheáin suiteála ar iarraidh"
+msgid "Finishing installation"
+msgstr "Ag críochnú na suiteála"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Níorbh fhéidir socruithe líonra shábháilte a aistriú. Socraigh do cheangal i "
-"Socruithe."
+msgid "Could not install optional software"
+msgstr "Níorbh fhéidir na bogearraí roghnacha a shuiteáil"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Déanfar cóipeanna de shocruithe líonra agus de chreidmheasais shábháilte "
-"chuig an ríomhaire seo."
+msgid "Retry? [y/N] "
+msgstr "Bain triail eile as? [y/N] "
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"Ní mór an fréamhsprioc a bheith folamh ach amháin ach amháin do home, boot "
-"agus lost+found"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Córas fréamhchomhad nach dtacaítear leis"
 
-msgid "Target home must be empty"
-msgstr "Ní mór an sprioc baile a bheith folamh"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Ní féidir leis an eithne atá ag rith an córas comhad {requested} a "
+#~ "fheistiú. Is féidir na córais chomhad seo a úsáid chun suiteáil ar an "
+#~ "ríomhaire seo: {supported}"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Réamhshocrú díghlasála GPU NVIDIA gan mhothúchán"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Ní féidir leis an eithne atá ag rith an córas comhad {requested} a "
+#~ "fheistiú, agus níl aon chóras fréamhchomhad ar fáil ar féidir leis an "
+#~ "suiteálaí seo scríobh air"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Ní thacaíonn an eithne atá ag rith le haon cheann de na córais chomhad "
+#~ "seo: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Ní mór don fhréamheolaire sprice a bheith folamh ach amháin i gcás na n-"
+#~ "eolairí boot agus lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Tá eithne NVIDIA in easnamh"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "An córas fréamhchomhad. Mura sonraítear ceann, roghnaítear córas is "
+#~ "féidir leis an eithne a fheistiú. Tugtar tús áite do XFS"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Níl aon chumraíocht ar feitheamh"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Lean leis an gcumraíocht leis an ainm úsáideora bunaidh"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Roghnaigh ainm úsáideora nach bhfuil in úsáid cheana"

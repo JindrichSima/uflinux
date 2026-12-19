@@ -154,11 +154,11 @@ fn forward() -> bool {
             eprintln!("Missing panel name");
             std::process::exit(2)
         };
-        if !["network", "bluetooth", "sound", "power"].contains(&panel.as_str()) {
+        let Some(panel) = settings_ui::app::quick_panel(&panel) else {
             eprintln!("Unknown panel: {panel}");
             std::process::exit(2);
-        }
-        vec![(panel.as_str(), output.as_str()).to_variant()]
+        };
+        vec![(panel, output.as_str()).to_variant()]
     } else {
         Vec::new()
     };

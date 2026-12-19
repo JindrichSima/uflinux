@@ -15,6 +15,18 @@ msgstr ""
 "10) == 9))))) || ((!((0 == 0))) && (!(((0 % 10) == 4) || ((0 % 10) == 6) || "
 "((0 % 10) == 9))))) ? 0 : 1);\n"
 
+msgid "Restart"
+msgstr "I-restart"
+
+msgid "Shut down"
+msgstr "I-shut down"
+
+msgid "Installer request too large"
+msgstr "Masyadong malaki ang installer request"
+
+msgid "Another UFlinux installation is already running"
+msgstr "May tumatakbo nang husto na UFlinux installation"
+
 msgid "Unsupported drive"
 msgstr "Hindi suportadong drive"
 
@@ -33,18 +45,6 @@ msgstr "Hindi ma-verify ang pagkakaroon ng drive"
 msgid "Invalid installer request"
 msgstr "Hindi wastong installer request"
 
-msgid "The boot partition must be FAT32"
-msgstr "Ang boot partition ay dapat FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "Kailangan ng PowerPC ng PReP boot partition"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Hindi ma-inspect ang mga BIOS partitions"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Wang compatible na BIOS boot layout ang drive"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Nagbago ang disk pagkatapos ng pagsusuri; suriin muli ang storage"
 
@@ -56,9 +56,6 @@ msgstr "Nagbago ang target partition"
 
 msgid "Unsupported filesystem"
 msgstr "Hindi suportadong filesystem"
-
-msgid "Another UFlinux installation is already running"
-msgstr "May tumatakbo nang husto na UFlinux installation"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Kailangan ng installer backend ng UFlinux live session"
@@ -99,9 +96,6 @@ msgstr "Pinupunan ang installation"
 msgid "Installation complete"
 msgstr "Tapos na ang installation"
 
-msgid "Installer request too large"
-msgstr "Masyadong malaki ang installer request"
-
 msgid "Invalid backend operation"
 msgstr "Hindi wastong backend operation"
 
@@ -137,16 +131,11 @@ msgstr ""
 "Pumili ng drive na may sapat na espasyo para sa 8 GiB root at mga boot "
 "partition"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Pumili ng hiwalay na magkakaibang root at boot partition sa napiling disk"
+msgid "Unsupported storage mode"
+msgstr "Hindi suportadong mode ng imbakan"
 
 msgid "Select an available drive"
 msgstr "Pumili ng available na drive"
-
-msgid "Select a prepared root partition"
-msgstr "Pumili ng handang root partition"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Pumili ng wastong rehiyon at keyboard layout"
@@ -166,14 +155,16 @@ msgstr "Disk"
 msgid "Installation method"
 msgstr "Paraan ng pag-install"
 
-msgid "Root filesystem"
-msgstr "Root na file system"
+msgid "Erase disk and install UFlinux"
+msgstr "Burahin ang disk at i-install ang UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Ang sistema at home ay nagbabahagi ng available space sa hiwalay na manipis "
+"na XFS volumes."
 
 msgid "Boot layout"
 msgstr "Ayos ng mga partisyon para sa pag-boot"
-
-msgid "Root and boot"
-msgstr "Root at boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Partisyon ng sistemang EFI (1 GiB)"
@@ -209,6 +200,13 @@ msgid "None"
 msgstr "Wala"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"I-download ng UFLinux ang NVIDIA driver. I-restart pagkatapos ng setup upang "
+"gamitin ito. Mananatiling available ang stock kernel sa boot menu."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -221,18 +219,61 @@ msgstr "Offline. I-install ang NVIDIA driver mamaya sa Settings."
 msgid "NVIDIA graphics detected"
 msgstr "Natukoy ang NVIDIA graphics"
 
+msgid "Invalid user name"
+msgstr "Hindi wastong pangalan ng user"
+
+msgid "Invalid hostname"
+msgstr "Hindi tanggap na hostname"
+
+msgid "Invalid display name"
+msgstr "Hindi wastong pangalan ng display"
+
+msgid "Invalid password"
+msgstr "Hindi wastong password"
+
 msgid "Could not inspect disks."
 msgstr "Hindi ma-inspect ang mga disk."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Hindi tagumpay ang pag-install. Maaaring hindi kumpleto ang target."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Ang mga na-save na setting ng network at credentials ay kopyahin sa computer "
+"na ito."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Hindi ma-transfer ang mga na-save na setting ng network. I-set up ang iyong "
+"koneksyon sa Mga setting."
+
+msgid "OEM installation"
+msgstr "Pag-install ng OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"I-install ang UFlinux ngayon. I-set up ng may-ari ang kanilang account, "
+"wika, at mga app sa unang boot."
+
+msgid "Shut Down"
+msgstr "I-shut down"
+
+msgid "Network unavailable"
+msgstr "Hindi available ang network"
+
+msgid "Connection failed. Try again."
+msgstr "Hindi nakonekta. Subukan ulit."
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
 msgstr ""
-"Ii-install ng UFlinux mula sa media na ito. Kinakailangan ng internet access"
-" ang mga software suite at NVIDIA drivers."
+"Ii-install ng UFlinux mula sa media na ito. Kinakailangan ng internet access "
+"ang mga software suite at NVIDIA drivers."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
@@ -319,6 +360,9 @@ msgstr "Inii-install ang mga suite ng software"
 msgid "Configuring the system"
 msgstr "Iniuuugnay ang system"
 
+msgid "Display language"
+msgstr "Wika ng display"
+
 msgid "Open Live Shell"
 msgstr "Buksan ang Live Shell"
 
@@ -330,12 +374,6 @@ msgstr "Sundan ang wika ng display"
 
 msgid "Find a city or time zone"
 msgstr "Hanapin ang lungsod o time zone"
-
-msgid "Root partition"
-msgstr "Root na partisyon"
-
-msgid "Boot partition"
-msgstr "Partisyon para sa pag-boot"
 
 msgid "Looking for disks…"
 msgstr "Naghahanap ng mga disk…"
@@ -393,17 +431,11 @@ msgstr "› Suriin ang mga pagbabago sa disk · ←→ I-scroll"
 msgid "  Review disk changes"
 msgstr "  Suriin ang mga pagbabago sa disk"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Maaaring palitan ang mga boot file at bootloader sectors."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Mabubura ang lahat ng datos sa napiling disk."
 
 msgid "No matching time zones"
 msgstr "Walang tumutugmang time zone"
-
-msgid "Display language"
-msgstr "Wika ng display"
 
 msgid "Use the live system from the command line."
 msgstr "Gumamit ng live system mula sa command line."
@@ -449,11 +481,17 @@ msgstr "Mayroong available na pagsasalin"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Igalaw · Enter Piliin · Esc Kanselahin"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Burahin ang disk at i-install ang UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Hindi available ang keyboard layout"
 
-msgid "Use prepared partitions"
-msgstr "Gumamit ng mga naipahandang partition"
+msgid "Connect to a network"
+msgstr "Kumonekta sa isang network"
+
+msgid "Network"
+msgstr "Network"
+
+msgid "Continue offline"
+msgstr "Magpatuloy nang offline"
 
 msgid "Try UFlinux"
 msgstr "Subukan ang UFlinux"
@@ -466,6 +504,12 @@ msgstr "Mga detalye ng installation"
 
 msgid "Steps"
 msgstr "Mga hakbang"
+
+msgid "Return to installer"
+msgstr "Bumalik sa installer"
+
+msgid "Power"
+msgstr "Mga opsyon sa kuryente"
 
 msgid "Regional preview"
 msgstr "Preview ng rehiyon"
@@ -497,94 +541,20 @@ msgstr "Maghanap ayon sa pangalan o code"
 msgid "Clear search"
 msgstr "Burahin ang hanap"
 
-msgid "Keyboard layout unavailable"
-msgstr "Hindi available ang keyboard layout"
-
 msgid "Partially translated · English fallback"
 msgstr "Bahagyang nasalin · English fallback"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "Gagamitin ng UFlinux ang English kung wala ang mga pagsasalin"
 
-msgid "Install UFlinux on this computer"
-msgstr "I-install ang UFlinux sa kompyuter na ito"
-
-msgid "Invalid user name"
-msgstr "Hindi wastong pangalan ng user"
-
-msgid "Invalid hostname"
-msgstr "Hindi tanggap na hostname"
-
-msgid "Invalid display name"
-msgstr "Hindi wastong pangalan ng display"
-
-msgid "Invalid password"
-msgstr "Hindi wastong password"
-
-msgid "OEM installation"
-msgstr "Pag-install ng OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"I-install ang UFlinux ngayon. I-set up ng may-ari ang kanilang account, "
-"wika, at mga app sa unang boot."
-
-msgid "Shut Down"
-msgstr "I-shut down"
-
-msgid "Network unavailable"
-msgstr "Hindi available ang network"
-
-msgid "Connection failed. Try again."
-msgstr "Hindi nakonekta. Subukan ulit."
-
-msgid "Connect to a network"
-msgstr "Kumonekta sa isang network"
-
-msgid "Network"
-msgstr "Network"
-
-msgid "Continue offline"
-msgstr "Magpatuloy nang offline"
-
-msgid "Type here to test your keyboard"
-msgstr "Mag-type dito upang subukan ang iyong keyboard"
-
-msgid "Return to installer"
-msgstr "Bumalik sa installer"
-
-msgid "Power"
-msgstr "Mga opsyon sa kuryente"
-
-msgid "Restart"
-msgstr "I-restart"
-
-msgid "Connect"
-msgstr "Kumonekta"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Nakonekta"
-
-msgid "Disconnected"
-msgstr "Hindi nakonekta"
+msgid "Connections"
+msgstr "Mga koneksyon"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Mag-scan ng mga network"
-
-msgid "Power Off"
-msgstr "I-shut down"
-
-msgid "Shut down"
-msgstr "I-shut down"
-
-msgid "Connections"
-msgstr "Mga koneksyon"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -595,8 +565,8 @@ msgstr "Naka-disable ang networking"
 msgid "No network adapters found"
 msgstr "Walang natagpuang network adapters"
 
-msgid "Refresh"
-msgstr "I-refresh"
+msgid "Scan"
+msgstr "I-scan"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Gamitin ang hardware switch upang i-enable ang Wi-Fi."
@@ -616,11 +586,11 @@ msgstr "Enterprise Wi-Fi…"
 msgid "Available networks"
 msgstr "Mga available na network"
 
-msgid "Scan"
-msgstr "I-scan"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "Awtomatikong inuugnay ng ConnMan ang mga wired connection."
+
+msgid "Connect"
+msgstr "Kumonekta"
 
 msgid "Disconnect"
 msgstr "I-disconnect"
@@ -634,11 +604,14 @@ msgstr "I-import ang WireGuard configuration…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Wala pang koneksyon ng VPN. I-import ang WireGuard client configuration upang"
-" magdagdag."
+"Wala pang koneksyon ng VPN. I-import ang WireGuard client configuration "
+"upang magdagdag."
 
 msgid "VPN connection"
 msgstr "Koneksyon ng VPN"
+
+msgid "Connected"
+msgstr "Nakonekta"
 
 msgid "Connecting…"
 msgstr "Nagkokonekta…"
@@ -646,14 +619,48 @@ msgstr "Nagkokonekta…"
 msgid "Connection failed"
 msgstr "Hindi nakonekta"
 
+msgid "Disconnected"
+msgstr "Hindi nakonekta"
+
 msgid "Remove"
 msgstr "Alisin"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Aalisin ang {profile} sa listahan. Nanatili ang file na iyong na-import sa "
+"lugar nito, kaya maaari mo itong muling idagdag."
+
+msgid "Remove this VPN connection?"
+msgstr "Alisin ang koneksyong VPN na ito?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Walang value para sa [Interface] sa configuration"
 
 msgid "Open"
 msgstr "Buksan"
 
 msgid "Import WireGuard configuration"
 msgstr "I-import ang WireGuard configuration"
+
+msgid "Cannot read the configuration"
+msgstr "Hindi mabasa ang configuration"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Dapat UTF-8 text ang configuration"
+
+msgid "The configuration file is too large"
+msgstr "Masyadong malaki ang configuration file"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; inaasahan ang configuration ng WireGuard client na may [Interface] "
+"at [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Kumpirmahin ang koneksyon ng VPN"
@@ -663,6 +670,36 @@ msgid ""
 msgstr ""
 "Suriin ang tunnel bago i-save. Ii-save ito ng ConnMan at kikonekta kapag "
 "kinakailangan."
+
+msgid "Name"
+msgstr "Pangalan"
+
+msgid "Endpoint host"
+msgstr "Host ng endpoint"
+
+msgid "Private key"
+msgstr "Pribadong key"
+
+msgid "Server public key"
+msgstr "Pampublikong key ng server"
+
+msgid "Tunnel address"
+msgstr "Address ng tunnel"
+
+msgid "Allowed IPs"
+msgstr "Mga pinayagang IP"
+
+msgid "Preshared key (optional)"
+msgstr "Paunang ibinahaging key (opsyonal)"
+
+msgid "Local port (optional)"
+msgstr "Lokal na port (opsyonal)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port ng endpoint (opsyonal)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Segundo ng keepalive (opsyonal)"
 
 msgid "Save VPN connection"
 msgstr "I-save ang koneksyon ng VPN"
@@ -682,6 +719,12 @@ msgstr "Walang natagpuang Wi-Fi networks"
 msgid "No wired connections"
 msgstr "Walang wired connection"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} pang network ang hindi nakalista"
+msgstr[1] "{count} pang network ang hindi nakalista"
+
 msgid "Wi-Fi authentication"
 msgstr "Pagpapatunay sa Wi-Fi"
 
@@ -695,12 +738,31 @@ msgstr "Pariralang panseguridad"
 msgid "Join hidden Wi-Fi"
 msgstr "Sumali sa hidden Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Pangalan ng network (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Iwanang blangko ang password para sa bukas na network. Kailangan ang "
 "eksaktong pangalan ng network."
+
+msgid "Connection"
+msgstr "Koneksyon"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Kasalukuyang IPv4: {v4}\n"
+"Kasalukuyang IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Hindi magamit"
 
 msgid "Connect automatically"
 msgstr "Kumonekta nang awtomatiko"
@@ -711,8 +773,32 @@ msgstr "Mga address, DNS at proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 address"
+
+msgid "Netmask"
+msgstr "Netmask"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 gateway"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 address"
+
+msgid "Prefix length"
+msgstr "Haba ng prefix"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 gateway"
+
+msgid "DNS servers"
+msgstr "Mga server ng DNS"
+
+msgid "Search domains"
+msgstr "Mga domain sa paghahanap"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -724,6 +810,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL ng PAC"
+
+msgid "Proxy servers"
+msgstr "Mga server ng proxy"
+
+msgid "Proxy exceptions"
+msgstr "Mga pagbubukod sa proxy"
+
 msgid "Apply connection settings"
 msgstr "I-apply ang mga setting ng koneksyon"
 
@@ -733,6 +828,38 @@ msgstr "Mga karagdagang ruta…"
 msgid "Forget this connection"
 msgstr "Kalimutan ang koneksyong ito"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Kalimutan ang {network}, kasama ang nakatagong password na ini-save para "
+"rito. Kailangan mong isulat itong muli para kumonekta muli."
+
+msgid "Automatic (DHCP)"
+msgstr "Awtomatiko (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Naka-disable"
+
+msgid "Automatic"
+msgstr "Awtomatiko"
+
+msgid "Automatic (PAC)"
+msgstr "Awtomatiko (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertipiko"
+
 msgid "Additional routes"
 msgstr "Mga karagdagang ruta"
 
@@ -740,14 +867,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"I-save ang mga ruta para sa koneksyong ito at i-restore kapag nagkonekta ito."
-" Tanging ang mga ruta na gawa ng UFlinux Settings ang tatanggalin."
+"I-save ang mga ruta para sa koneksyong ito at i-restore kapag nagkonekta "
+"ito. Tanging ang mga ruta na gawa ng UFlinux Settings ang tatanggalin."
+
+msgid "Reading the routes on this connection…"
+msgstr "Binabasa ang mga ruta sa koneksyong ito…"
 
 msgid "Add route"
 msgstr "Magdagdag ng ruta"
 
 msgid "Save additional routes"
 msgstr "I-save ang mga karagdagang ruta"
+
+msgid "Every route needs a destination address."
+msgstr "Kailangan ng bawat ruta ng address ng patutunguhan."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Ang metric ng ruta ay isang buong numero, halimbawa 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Hindi mabasa ang mga rutang na-save na para sa koneksyong ito."
+
+msgid "Read the saved routes again"
+msgstr "Basahin muli ang mga rutang naka-save"
+
+msgid "Destination (CIDR)"
+msgstr "Patutunguan (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (opsyonal)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Alisin ang ruta"
@@ -773,6 +924,9 @@ msgstr "Pumili ng file…"
 msgid "Import certificate or private key"
 msgstr "I-import ang certificate o private key"
 
+msgid "Cannot read certificate"
+msgstr "Hindi mabasa ang sertipiko"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi para sa organisasyon"
 
@@ -783,42 +937,558 @@ msgstr ""
 "Kailangan ng server verification. Kumuha ng CA certificate at server domain "
 "mula sa iyong network administrator."
 
+msgid "Network name"
+msgstr "Pangalan ng network"
+
 msgid "Authentication"
 msgstr "Pagpapatunay"
+
+msgid "Identity"
+msgstr "Pagkakakilanlan"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonimong pagkakakilanlan (opsyonal)"
+
+msgid "Server domain"
+msgstr "Domain ng server"
+
+msgid "CA certificate"
+msgstr "Sertipiko ng CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Sertipiko ng client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Key ng client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Password ng key (opsyonal)"
 
 msgid "Save enterprise profile"
 msgstr "I-save ang enterprise profile"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pagkatapos i-save, i-scan at kumonekta gamit ang listahan ng koneksyon. Ang "
 "ConnMan ang pamamahala ng koneksyon; binabasa ng iwd ang protected profile."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Ang mga na-save na setting ng network at credentials ay kopyahin sa computer "
-"na ito."
+msgid "Cannot encode system operation"
+msgstr "Hindi mabasa ang configuration"
+
+msgid "Invalid system response"
+msgstr "Di-wastong time zone"
+
+msgid "Settings service is already running"
+msgstr "Tumatakbo na ang Settings service"
+
+msgid "The connection is no longer available"
+msgstr "Hindi na available ang connection"
+
+msgid "Invalid ConnMan properties"
+msgstr "Di-wastong connection"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Di-wastong listahan ng VPN connection"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Di-wastong listahan ng VPN connection"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "I-on ang Wi-Fi bago mag-scan"
+
+msgid "Connection disappeared"
+msgstr "Hindi nakonekta"
+
+msgid "Not a networking operation"
+msgstr "Hindi ito networking operation"
+
+msgid "Invalid authentication response"
+msgstr "Di-wastong sagot sa authentication"
+
+msgid "Authentication request expired"
+msgstr "Kailangan ng Pagpapatunay"
+
+msgid "Invalid desktop preferences"
+msgstr "Di-wastong kagustuhan sa desktop"
+
+msgid "Missing parent directory"
+msgstr "Kulang ang parent directory"
+
+msgid "Unsupported wallpaper image"
+msgstr "Hindi sinusuportahang wallpaper image"
+
+msgid "No connected display has a usable mode"
+msgstr "Walang nakakonektang display na may magagamit na mode"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Ang puwang ng bintana ay dapat nasa pagitan ng 0 at 128 pixel"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Pumili ng power-saver, balanced o performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Pumili ng mitigations off o auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Pumili ng ipakita o itago ng boot menu"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Pumili ng boot_menu menu o hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Hindi magamit ang Wolf"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Hindi ma-transfer ang mga na-save na setting ng network. I-set up ang iyong "
-"koneksyon sa Mga setting."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Walang natagpuang hidden network. Suriin ang pangalan, signal at kalagayan ng radio, tapos muling mag-scan."
 
-msgid "Unsupported storage mode"
-msgstr "Hindi suportadong mode ng imbakan"
+msgid "VPN is unavailable"
+msgstr "Hindi available ang audio"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Di-kumpletong paghahati"
+
+msgid "Each tile needs at least 10% of the width and height"
 msgstr ""
-"Ang sistema at home ay nagbabahagi ng available space sa hiwalay na manipis "
-"na XFS volumes."
+"Ang bawat tile ay nangangailangan ng hindi bababa sa 10% ng lapad at taas"
+
+msgid "Invalid split ratio"
+msgstr "Di-wastong split ratio"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Ang isang layout ay maaaring magkaroon ng hanggang 12 tiles"
+
+msgid "Unexpected extra tiles"
+msgstr "Di-inaasahang karagdagang tile"
+
+msgid "Invalid activation sensitivity"
+msgstr "Di-wastong activation sensitivity"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Hanggang 24 layout ang sinusuportahan"
+
+msgid "Keep at least one layout visible"
+msgstr "Panatilihing nakikita ang kahit isang layout"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Gumamit ng pangalan ng layout na 1–48 karakter"
+
+msgid "Choose a different layout name"
+msgstr "Pumili ng ibang pangalan ng layout"
+
+msgid "Duplicate a preset to edit it"
+msgstr "I-duplicate ang preset para ma-edit ito"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Hatiin ang layout sa hindi bababa sa dalawang tile"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Pumili ng porsyento mula 0 hanggang 100"
+
+msgid "Invalid connection"
+msgstr "Di-wastong connection"
+
+msgid "Invalid Bluetooth device"
+msgstr "Di-wastong Bluetooth device"
+
+msgid "Invalid VPN connection"
+msgstr "Di-wastong VPN connection"
+
+msgid "Unsupported address property"
+msgstr "Hindi sinusuportahang address property"
+
+msgid "Unsupported address method"
+msgstr "Hindi sinusuportahang address method"
+
+msgid "Address family does not match"
+msgstr "Hindi tugma ang address family"
+
+msgid "A manual address is required"
+msgstr "Kailangan ng manual na address"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Pumili ng IPv6 prefix sa pagitan ng 0 at 128"
+
+msgid "A netmask is required"
+msgstr "Kailangan ang address"
+
+msgid "Invalid netmask"
+msgstr "Di-wastong paglilipat"
+
+msgid "Netmask must be contiguous"
+msgstr "Ang netmask ay dapat tuloy-tuloy"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Ang mga DNS server ay dapat mga IP address"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Di-wastong search domain; gumamit ng ASCII/punycode na pangalan"
+
+msgid "Invalid proxy method"
+msgstr "Di-wastong proxy method"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Ang proxy configuration ay dapat gumamit ng HTTP o HTTPS URL"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr ""
+"Di-wastong proxy server; hindi sinusuportahan ang nakapaloob na kredensyal"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Gumamit ng patutunguhan sa notasyong CIDR"
+
+msgid "Invalid route destination"
+msgstr "Di-wastong route prefix"
+
+msgid "Invalid route prefix"
+msgstr "Di-wastong route prefix"
+
+msgid "Invalid route gateway"
+msgstr "Di-wastong route prefix"
+
+msgid "Route and gateway address families differ"
+msgstr "Magkaiba ang address family ng route at gateway"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Nagbago ang listahan ng display; i-refresh at subukang muli"
+
+msgid "At least one display must remain enabled"
+msgstr "Kahit isang display ang dapat nanatiling naka-enable"
+
+msgid "Duplicate display"
+msgstr "Dobleng display"
+
+msgid "Unknown display"
+msgstr "Hindi kilalang audio port"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Di-wastong scale, orientasyon o posisyon ng display"
+
+msgid "Choose an advertised display mode"
+msgstr "Pumili ng iniaanunsyong display mode"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Hindi available ang kontrol ng VRR sa compositor na ito"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "Ang SSID ay dapat may 1–32 byte"
+
+msgid "Unsupported enterprise method"
+msgstr "Hindi sinusuportahang enterprise method"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Kailangan ng CA certificate at domain ng authentication server"
+
+msgid "Invalid enterprise credential field"
+msgstr "Di-wastong field ng enterprise credential"
+
+msgid "An identity is required"
+msgstr "Kailangan ng pagkakakilanlan"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "Nangangailangan ang EAP-TLS ng client certificate at private key"
+
+msgid "A password is required"
+msgstr "Kailangan ng password"
+
+msgid "Certificate/key is too large"
+msgstr "Masyadong malaki ang certificate/key"
+
+msgid "The VPN connection is no longer available"
+msgstr "Hindi na available ang VPN connection"
+
+msgid "Invalid VPN connection list"
+msgstr "Di-wastong listahan ng VPN connection"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Bigyan ng pangalan na hanggang 64 karakter ang VPN connection"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Ang VPN endpoint ay hindi wastong host name o address"
+
+msgid "Not a VPN action"
+msgstr "Hindi ito VPN action"
+
+msgid "Boot configuration is busy"
+msgstr "Abala ang boot configuration"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Walang nahanap na boot entry sa boot partition"
+
+msgid "This boot loader has no menu to show"
+msgstr "Walang menu na ipapakita ang boot loader na ito"
+
+msgid "Monitor worker is unavailable"
+msgstr "Nabigo ang monitor worker"
+
+msgid "Missing monitor worker output"
+msgstr "Nabigo ang monitor worker"
+
+msgid "Monitor worker output failed"
+msgstr "Nabigo ang monitor worker"
+
+msgid "Monitor worker failed"
+msgstr "Nabigo ang monitor worker"
+
+msgid "Invalid monitor worker response"
+msgstr "Di-wastong sagot sa authentication"
+
+msgid "Monitor hardware access requires root"
+msgstr "Kailangan ng root para ma-access ang monitor hardware"
+
+msgid "Invalid monitor request"
+msgstr "Di-wastong mode"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Bumigay ang monitor ng di-wastong hanay ng liwanag"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr ""
+"Hindi nag-aalok ang monitor ng maisusulat na kontrol para sa katangiang ito"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Nasa labas ng sinusuportahang hanay ng kontrol ng monitor ang halaga"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Naihiwalay ang monitor o nagbago ang pagkakakilanlan nito"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Hindi inilagay ng monitor ang hinihingiang liwanag"
+
+msgid "This profile does not match the selected display"
+msgstr "Hindi tugma ang profile sa napiling display"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "May dobleng katangian ng monitor ang profile"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "May katangian ang profile na hindi maibalik"
+
+msgid "A driver operation is already running"
+msgstr "Tumatakbo na ang Settings service"
+
+msgid "PC setup is not pending"
+msgstr "Hindi nakabinbin ang setup ng PC"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Kailangan ng root sa x86_64 para ihanda ang NVIDIA initramfs"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Kulang ang kernel ng NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Di-wastong serbisyo o path ng item"
+
+msgid "Invalid initramfs path"
+msgstr "Di-wastong serbisyo o path ng item"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Kulang ang NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Kailangan ng root para ilipat ang mga NVIDIA boot entry"
+
+msgid "No GRUB configuration was found"
+msgstr "Abala ang boot configuration"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "I-install ang NVIDIA driver bago baguhin ang GPU unlock"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Hindi mukhang configuration ng UFlinux ang mga entry sa pag-boot"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Walang nagawa na entry ang boot menu generator"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Hindi mahanap ang NVIDIA Standard boot entry"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "May di-wastong target ng GPU unlock sa mga NVIDIA boot entry"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Walang nakatakdang tuntunin ng awtorisasyon para sa operasyong ito"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Tinanggihan o kinansela ang awtorisasyon ng administrator"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Ang system service ay dapat i-activate sa D-Bus bilang root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "I-disable ang awtomatikong oras bago itakda ang orasan"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Ang petsa ay dapat nasa pagitan ng 1970 at 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Tinanggihan ng kernel ang pagbabago ng orasan"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"I-download ng UFLinux ang NVIDIA driver. I-restart pagkatapos ng setup upang "
-"gamitin ito. Mananatiling available ang stock kernel sa boot menu."
+"Gumamit ng 1–32 byte na SSID at 8–63 karakter na passphrase, o walang "
+"passphrase para sa bukas na network"
+
+msgid "Unknown operation"
+msgstr "Hindi kilalang operasyon"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Pumili ng naka-install na IANA timezone"
+
+msgid "Timezone data is unavailable"
+msgstr "Hindi available ang audio"
+
+msgid "Unknown timezone"
+msgstr "Hindi kilalang operasyon"
+
+msgid "Invalid timezone data"
+msgstr "Di-wastong data ng timezone"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Ang protektadong directory ng estado ay hindi dapat symbolic link"
+
+msgid "Invalid certificate path"
+msgstr "Di-wastong serbisyo o path ng item"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Di-wastong identifier ng protektadong certificate"
+
+msgid "Power management is busy"
+msgstr "Abala ang pamamahala ng kuryente"
+
+msgid "TLP is not installed"
+msgstr "Hindi naka-install ang TLP"
+
+msgid "TLP did not report the requested power profile"
+msgstr "Hindi naiulat ng TLP ang hinihingiang power profile"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Walang suspend sa sistemang ito; pumili ng Shut down o Huwag gumawa ng "
+"anumang bagay"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Walang suspend sa sistemang ito"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Hindi ma-inspect ang mga inhibitor ng power ng sistema"
+
+msgid "A running application is blocking this power action"
+msgstr "May gumaganang application na humaharang sa power action na ito"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Kulang ang test page ng CUPS sa imaheng ito"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Gumamit ng pangalan ng printer na 1 hanggang 127 karakter"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Ang pangalan ng printer ay dapat magsimula sa letra o numero"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Sa pangalan ng printer, letra, numero, tuldok, underscore o gitling lang ang "
+"gamitin"
+
+msgid "The device address is not usable"
+msgstr "Hindi magamit ang address ng device"
+
+msgid "Choose a supported device address from the list"
+msgstr "Pumili ng sinusuportahang address ng device mula sa listahan"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "Tinanggihan ng CUPS ang printer. Tingnan ang address at subukang muli."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Hindi maandik ang configuration ng scanner"
+
+msgid "Invalid ConnMan service list"
+msgstr "Di-wastong listahan ng VPN connection"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Hanggang 32 karagdagang route bawat connection ang sinusuportahan"
+
+msgid "Route worker unavailable"
+msgstr "Hindi available ang network"
+
+msgid "Route worker failed"
+msgstr "Nabigo ang monitor worker"
+
+msgid "Simulated authorization loss"
+msgstr "Simuladong pagkawala ng awtorisasyon"
+
+msgid "Invalid network interface"
+msgstr "Di-wastong paglilipat"
+
+msgid "Network interface disappeared"
+msgstr "Nawala ang network interface"
+
+msgid "Invalid route"
+msgstr "Di-wastong mode"
+
+msgid "Invalid prefix"
+msgstr "Di-wastong route prefix"
+
+msgid "Invalid gateway"
+msgstr "IPv4 gateway"
+
+msgid "No route acknowledgement received"
+msgstr "Walang natanggap na pagkilala ng route"
+
+msgid "An equivalent route already exists"
+msgstr "May katumbas nang route"
+
+msgid "Install UFlinux on this computer"
+msgstr "I-install ang UFlinux sa kompyuter na ito"
+
+#~ msgid "Refresh"
+#~ msgstr "I-refresh"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Ang boot partition ay dapat FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "Kailangan ng PowerPC ng PReP boot partition"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Wang compatible na BIOS boot layout ang drive"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Pumili ng hiwalay na magkakaibang root at boot partition sa napiling disk"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Pumili ng handang root partition"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Root na file system"
+
+#~ msgid "Root and boot"
+#~ msgstr "Root at boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Root na partisyon"
+
+#~ msgid "Boot partition"
+#~ msgstr "Partisyon para sa pag-boot"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Maaaring palitan ang mga boot file at bootloader sectors."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Gumamit ng mga naipahandang partition"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Mag-type dito upang subukan ang iyong keyboard"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Mag-scan ng mga network"
+
+#~ msgid "Power Off"
+#~ msgstr "I-shut down"

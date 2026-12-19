@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Berrabiarazi"
+
+msgid "Shut down"
+msgstr "Itzali"
+
+msgid "Installer request too large"
+msgstr "Instalatzailearen eskaera handiegia da"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Beste UFlinux instalazio bat dagoeneko martxan dago"
+
 msgid "Unsupported drive"
 msgstr "Euskaraz ez den unitatea"
 
@@ -30,18 +42,6 @@ msgstr "Ezin izan da unitatearen eskuragarritasuna egiaztatu"
 msgid "Invalid installer request"
 msgstr "Balioz gabeko instalatzaile-eskaera"
 
-msgid "The boot partition must be FAT32"
-msgstr "Abio-partizioak FAT32 izan behar du"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC-k PReP abio-partizioa behar du"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Ezin dira BIOS partizioak aztertu"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Unitateak ez du BIOS abio-antolamendurik"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Diskua aldatu da berrikusketatik; berrikusi biltegiratzea berriro"
 
@@ -53,9 +53,6 @@ msgstr "Helburu-partizioa aldatu da"
 
 msgid "Unsupported filesystem"
 msgstr "Balioz gabeko fitxategi-sistema"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Beste UFlinux instalazio bat dagoeneko martxan dago"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Instalatzailearen atzekoak UFlinux bizi-sesioa behar du"
@@ -96,9 +93,6 @@ msgstr "Instalazioa amaitzen"
 msgid "Installation complete"
 msgstr "Instalazioa osatu da"
 
-msgid "Installer request too large"
-msgstr "Instalatzailearen eskaera handiegia da"
-
 msgid "Invalid backend operation"
 msgstr "Balioz gabeko atzeko-eragiketa"
 
@@ -135,17 +129,11 @@ msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr ""
 "Hautatu 8 GiB erroarentzako eta abio-partizioetarako leku bat duen unitatea"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Hautatu disko hautatuko biltegiratze-sistema eta abiarazte partizio "
-"bateragarriak"
+msgid "Unsupported storage mode"
+msgstr "Biltegiratzeko modu ezezaguna"
 
 msgid "Select an available drive"
 msgstr "Hautatu unitate erabilgarri bat"
-
-msgid "Select a prepared root partition"
-msgstr "Hautatu prestatutako biltegiratze-sistema partizio bat"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Hautatu eskualde eta teklatu-disposizio baliozkoak"
@@ -165,14 +153,16 @@ msgstr "Diskoa"
 msgid "Installation method"
 msgstr "Instalazio-metodoa"
 
-msgid "Root filesystem"
-msgstr "Biltegiratze-sistema"
+msgid "Erase disk and install UFlinux"
+msgstr "Ezabatu diskua eta instalatu UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistema eta etxeak espazio erabilgarria partekatzen dute XFS bolumen mehe "
+"bereizietan."
 
 msgid "Boot layout"
 msgstr "Abiarazte-disposizioa"
-
-msgid "Root and boot"
-msgstr "Biltegiratze-sistema eta abiaraztea"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI sistemaren partizioa (1 GiB)"
@@ -210,6 +200,14 @@ msgid "None"
 msgstr "Bat ere ez"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinuxek NVIDIA gidaria deskargatuko du. Berrabiarazi konfigurazioaren "
+"ondoren erabiltzeko. Nukleo estandarra abiarazte-menuan eskuragarri geratzen "
+"da."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -222,11 +220,54 @@ msgstr "Lineaz kanpo. Instalatu NVIDIA gidaria geroago Ezarpenetan."
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA grafikoak detektatu dira"
 
+msgid "Invalid user name"
+msgstr "Erabiltzaile-izen baliogabea"
+
+msgid "Invalid hostname"
+msgstr "Ostalari-izen baliogabea"
+
+msgid "Invalid display name"
+msgstr "Bistaratze-izen baliogabea"
+
+msgid "Invalid password"
+msgstr "Pasahitz baliogabea"
+
 msgid "Could not inspect disks."
 msgstr "Ezin izan dira diskoak aztertu."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalazioak huts egin du. Helburua osatu gabe egon daiteke."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Gorde diren sareko ezarpen eta kredentzialak ordenagailu honetara kopiatuko "
+"dira."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Ezin izan dira gorde diren sareko ezarpenak transferitu. Konfiguratu zure "
+"konexioa Ezarpenetan."
+
+msgid "OEM installation"
+msgstr "OEM instalazioa"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Instalatu UFlinux orain. Jabeak bere kontua, hizkuntza eta aplikazioak "
+"ezarriko ditu lehen abioan."
+
+msgid "Shut Down"
+msgstr "Itzali"
+
+msgid "Network unavailable"
+msgstr "Sarea ez dago erabilgarri"
+
+msgid "Connection failed. Try again."
+msgstr "Konektatzeak huts egin du. Saiatu berriro."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -320,6 +361,9 @@ msgstr "Software-multzoak instalatzen"
 msgid "Configuring the system"
 msgstr "Sistema konfiguratzen"
 
+msgid "Display language"
+msgstr "Pantailaren hizkuntza"
+
 msgid "Open Live Shell"
 msgstr "Ireki Live Shell-a"
 
@@ -331,12 +375,6 @@ msgstr "Jarraitu pantailaren hizkuntza"
 
 msgid "Find a city or time zone"
 msgstr "Bilatu hiri bat edo ordu-eremua"
-
-msgid "Root partition"
-msgstr "Root partizioa"
-
-msgid "Boot partition"
-msgstr "Boot partizioa"
 
 msgid "Looking for disks…"
 msgstr "Diskoak bilatzen…"
@@ -397,17 +435,11 @@ msgstr "› Biraztertu disko-aldaketak · ←→ Korritu"
 msgid "  Review disk changes"
 msgstr "  Biraztertu disko-aldaketak"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Boot fitxategiak eta bootloader sektoreak ordezka daitezke."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Hautatutako diskoan dagoen datu guztia ezabatuko da."
 
 msgid "No matching time zones"
 msgstr "Ez da ordu-eremu baterekin bat egiten"
-
-msgid "Display language"
-msgstr "Pantailaren hizkuntza"
 
 msgid "Use the live system from the command line."
 msgstr "Erabili sistema bidea komando-lerrotik."
@@ -446,8 +478,7 @@ msgstr "Ez dago bat-etorpenik"
 msgid ""
 "The installer will use English. Your selected language will be installed."
 msgstr ""
-"Instalatzaileak ingelesez erabiliko du. Hautatutako hizkuntza instalatuko "
-"da."
+"Instalatzaileak ingelesez erabiliko du. Hautatutako hizkuntza instalatuko da."
 
 msgid "Translation available"
 msgstr "Itzulpena eskuragarri"
@@ -455,11 +486,17 @@ msgstr "Itzulpena eskuragarri"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Mugitu · Enter Hautatu · Esc Utzi"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Ezabatu diskua eta instalatu UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Teklatu-disposizioa ez dago eskuragarri"
 
-msgid "Use prepared partitions"
-msgstr "Erabili prestatutako partizioak"
+msgid "Connect to a network"
+msgstr "Konektatu sare batera"
+
+msgid "Network"
+msgstr "Sarea"
+
+msgid "Continue offline"
+msgstr "Jarraitu linean gabe"
 
 msgid "Try UFlinux"
 msgstr "Saiatu UFlinux"
@@ -472,6 +509,12 @@ msgstr "Instalazio-xehetasunak"
 
 msgid "Steps"
 msgstr "Ukituak"
+
+msgid "Return to installer"
+msgstr "Itzuli instalatzailera"
+
+msgid "Power"
+msgstr "Energia"
 
 msgid "Regional preview"
 msgstr "Eremuko aurrebista"
@@ -506,166 +549,20 @@ msgstr "Bilatu izen edo kodetik"
 msgid "Clear search"
 msgstr "Garbitu bilaketa"
 
-msgid "Keyboard layout unavailable"
-msgstr "Teklatu-disposizioa ez dago eskuragarri"
-
 msgid "Partially translated · English fallback"
 msgstr "Partzialki itzulia · ingelesezko ordezkoa"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux-k ingelesez erabiliko du itzulpenik ez dagoenean"
 
-msgid "Install UFlinux on this computer"
-msgstr "Instalatu UFlinux ordenagailu honetan"
-
-msgid "Setup is not pending"
-msgstr "Ezarpenak ez daude zain"
-
-msgid "Setup complete"
-msgstr "Ezarpenak osatu dira"
-
-msgid "OEM installation"
-msgstr "OEM instalazioa"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Instalatu UFlinux orain. Jabeak bere kontua, hizkuntza eta aplikazioak "
-"ezarriko ditu lehen abioan."
-
-msgid "Get Started"
-msgstr "Hasi"
-
-msgid "Shut Down"
-msgstr "Itzali"
-
-msgid "Finish setup"
-msgstr "Amaitu ezarpenak"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr ""
-"Ezarpenak aktibo daude beste kontsola batean. Amaitu han edo itzuli Ongi "
-"etorri pantailara."
-
-msgid "Continue"
-msgstr "Jarraitu"
-
-msgid "Connect to a network"
-msgstr "Konektatu sare batera"
-
-msgid "Getting ready"
-msgstr "Prestatzen"
-
-msgid "Network unavailable"
-msgstr "Sarea ez dago erabilgarri"
-
-msgid "Connection failed. Try again."
-msgstr "Konektatzeak huts egin du. Saiatu berriro."
-
-msgid "Connect"
-msgstr "Konektatu"
-
-msgid "Turn on Wi-Fi"
-msgstr "Piztu Wi-Fi"
-
-msgid "Scan for networks"
-msgstr "Bilatu sareak"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "Jarraitu linean gabe"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"Konfigurazioa ingelesez jarraituko du. Zure mahaigainak hautatutako "
-"hizkuntza erabiliko du."
-
-msgid "Type here to test your keyboard"
-msgstr "Idatzi hemen zure teklatua probatzeko"
-
-msgid "Sign in with your new account to continue."
-msgstr "Sartu zure kontu berriarekin jarraitzeko."
-
-msgid "UFlinux Setup"
-msgstr "UFlinux konfigurazioa"
-
-msgid "Power"
-msgstr "Energia"
-
-msgid "Restart"
-msgstr "Berrabiarazi"
-
-msgid "Choose your language to get started."
-msgstr "Hautatu zure hizkuntza hasi ahal izateko."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "Hautatu data, ordu eta zenbakiak nola agertzen diren."
-
-msgid "Try your keyboard before entering a password."
-msgstr "Probatu zure teklatua pasahitz bat sartu aurretik."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr "Konektatu orain aplikazioak deskargatzeko, edo jarraitu linean gabe."
-
-msgid "Use at least eight characters for your password."
-msgstr "Erabili gutxienez zortzi karaktere zure pasahitzarentzat."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "Hautatu nahi dituzun aplikazioak. Beti gehitu ditzakezu geroago."
-
-msgid "Select a setting to change it."
-msgstr "Hautatu ezarpen bat aldatzeko."
-
-msgid "You're all set"
-msgstr "Dena prest dago"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "Zure UFlinux mahaigaina prest dago."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "Mantendu ordenagailua piztuta ezarpenak amaitu arte."
-
-msgid "Connected"
-msgstr "Konektatuta"
-
-msgid "Disconnected"
-msgstr "Deskonektatuta"
+msgid "Connections"
+msgstr "Konektaketa"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "Erabiltzaile-izen baliogabea"
-
-msgid "Invalid hostname"
-msgstr "Ostalari-izen baliogabea"
-
-msgid "Invalid display name"
-msgstr "Bistaratze-izen baliogabea"
-
-msgid "Invalid password"
-msgstr "Pasahitz baliogabea"
-
-msgid "Network"
-msgstr "Sarea"
-
-msgid "Return to installer"
-msgstr "Itzuli instalatzailera"
-
-msgid "Power Off"
-msgstr "Itzali"
-
-msgid "Shut down"
-msgstr "Itzali"
-
-msgid "Connections"
-msgstr "Konektaketa"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPNa"
@@ -676,8 +573,8 @@ msgstr "Sarea desgaituta"
 msgid "No network adapters found"
 msgstr "Ez da sare-moldurik aurkitu"
 
-msgid "Refresh"
-msgstr "Freskatu"
+msgid "Scan"
+msgstr "Eskaneatu"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Erabili gailuaren txandaketa-botoia Wi-Fi gaitzeko."
@@ -697,11 +594,11 @@ msgstr "Enpresako Wi-Fi…"
 msgid "Available networks"
 msgstr "Erabilgarri dauden sareak"
 
-msgid "Scan"
-msgstr "Eskaneatu"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan-ek kablezko konektaketa automatikoki konfiguratzen ditu."
+
+msgid "Connect"
+msgstr "Konektatu"
 
 msgid "Disconnect"
 msgstr "Deskonektatu"
@@ -721,20 +618,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN konektaketa"
 
+msgid "Connected"
+msgstr "Konektatuta"
+
 msgid "Connecting…"
 msgstr "Konektatzen…"
 
 msgid "Connection failed"
 msgstr "Konexioak huts egin du"
 
+msgid "Disconnected"
+msgstr "Deskonektatuta"
+
 msgid "Remove"
 msgstr "Kendu"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} zerrendatik kenduko da. Inportatu duzun fitxategia dagokion lekuan "
+"geratzen da, eta berriro gehitu ahal izango duzu."
+
+msgid "Remove this VPN connection?"
+msgstr "Kendu VPN konexio hau?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurazioan [Interface] balioa falta da"
 
 msgid "Open"
 msgstr "Ireki"
 
 msgid "Import WireGuard configuration"
 msgstr "Inportatu WireGuard konfigurazioa"
+
+msgid "Cannot read the configuration"
+msgstr "Ezin da konfigurazioa irakurri"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurazioak UTF-8 testua izan behar du"
+
+msgid "The configuration file is too large"
+msgstr "Konfigurazio-fitxategia handiegia da"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; WireGuard bezero-konfigurazio bat espero zen, [Interface] eta "
+"[Peer] atalekin"
 
 msgid "Confirm VPN connection"
 msgstr "Berrestu VPN konektaketa"
@@ -744,6 +678,36 @@ msgid ""
 msgstr ""
 "Aztertu tunela gordetzen aurretik. ConnMan-ek gordetzen du eta behar denean "
 "konektatzen du."
+
+msgid "Name"
+msgstr "Izena"
+
+msgid "Endpoint host"
+msgstr "Amaierako ostalaria"
+
+msgid "Private key"
+msgstr "Gako pribatua"
+
+msgid "Server public key"
+msgstr "Zerbitzariaren gako publikoa"
+
+msgid "Tunnel address"
+msgstr "Tunnelaren helbidea"
+
+msgid "Allowed IPs"
+msgstr "Baimendutako IPak"
+
+msgid "Preshared key (optional)"
+msgstr "Aurretik partekatutako gakoa (aukerakoa)"
+
+msgid "Local port (optional)"
+msgstr "Ataka lokala (aukerakoa)"
+
+msgid "Endpoint port (optional)"
+msgstr "Amaierako puntuaren ataka (aukerakoa)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive segundo (aukerakoa)"
 
 msgid "Save VPN connection"
 msgstr "Gorde VPN konektaketa"
@@ -763,6 +727,12 @@ msgstr "Ez da Wi-Fi sare bat ere aurkitu"
 msgid "No wired connections"
 msgstr "Ez dago kablezko konektaketarik"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} sare gehiago ez dago zerrendatuta"
+msgstr[1] "{count} sare gehiago ez daude zerrendatuta"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikazioa"
 
@@ -776,11 +746,30 @@ msgstr "Pasalaukia"
 msgid "Join hidden Wi-Fi"
 msgstr "Sartu Wi-Fi ezkutuan"
 
+msgid "Network name (SSID)"
+msgstr "Sarearen izena (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Utzi pasahitza hutsik sare ireki baterako. Sarearen izen zehatza behar da."
+
+msgid "Connection"
+msgstr "Konexioa"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 unekoa: {v4}\n"
+"IPv6 unekoa: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ez dago erabilgarri"
 
 msgid "Connect automatically"
 msgstr "Konektatu automatikoki"
@@ -791,8 +780,33 @@ msgstr "Helbideak, DNS eta proxya"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 helbidea"
+
+msgid "Netmask"
+msgstr "Sare-maskara"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 atebidea"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 helbidea"
+
+msgid "Prefix length"
+msgstr "Aurrizkiaren luzera"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 atebidea"
+
+msgid "DNS servers"
+msgstr "DNS zerbitzariak"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Bilaketa-domeinuak"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -804,6 +818,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxya"
 
+msgid "PAC URL"
+msgstr "PAC URLa"
+
+msgid "Proxy servers"
+msgstr "Proxy zerbitzariak"
+
+msgid "Proxy exceptions"
+msgstr "Proxy salbuespenak"
+
 msgid "Apply connection settings"
 msgstr "Aplikatu konektatze-ezarpenak"
 
@@ -812,6 +835,38 @@ msgstr "Bide gehigarriak…"
 
 msgid "Forget this connection"
 msgstr "Ahaztu konektatze hau"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} ahaztuko da, beretzat gordetako pasahitzarekin batera. Berriro "
+"idatzi beharko duzu berriz konektatzeko."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatikoa (DHCP)"
+
+msgid "Manual"
+msgstr "Eskuz"
+
+msgid "Disabled"
+msgstr "Desgaituta"
+
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgid "Automatic (PAC)"
+msgstr "Automatikoa (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / ziurtagiria"
 
 msgid "Additional routes"
 msgstr "Bide gehigarriak"
@@ -823,11 +878,36 @@ msgstr ""
 "Bideak gordetzen dira konektatze honetarako eta berreskuratzen dira "
 "konektatzean. UFlinux Ezarpenek sortutako bideak soilik kentzen dira."
 
+msgid "Reading the routes on this connection…"
+msgstr "Konektatze honetako bideak irakurtzen…"
+
 msgid "Add route"
 msgstr "Gehitu bidea"
 
 msgid "Save additional routes"
 msgstr "Gorde bide gehigarriak"
+
+msgid "Every route needs a destination address."
+msgstr "Bide bakoitzak helmugako helbide bat behar du."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Bide-metrika zenbaki osoa da, 100 adibidez."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Ezin izan dira konektatze honetarako dagoeneko gordetako bideak irakurri."
+
+msgid "Read the saved routes again"
+msgstr "Irakurri gordetako bideak berriro"
+
+msgid "Destination (CIDR)"
+msgstr "Helburua (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Atebidea (aukerakoa)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Kendu bidea"
@@ -853,6 +933,9 @@ msgstr "Aukeratu fitxategia…"
 msgid "Import certificate or private key"
 msgstr "Inportatu ziurtagiria edo gako pribatua"
 
+msgid "Cannot read certificate"
+msgstr "Ezin da ziurtagiria irakurri"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Enpresako Wi-Fi"
 
@@ -863,43 +946,627 @@ msgstr ""
 "Zerbitzariaren egiaztapena behar da. Lortu CA ziurtagiria eta zerbitzariaren "
 "domeinua sare-administritzailearen bitartez."
 
+msgid "Network name"
+msgstr "Sarearen izena"
+
 msgid "Authentication"
 msgstr "Autentifikazioa"
+
+msgid "Identity"
+msgstr "Nortasuna"
+
+msgid "Anonymous identity (optional)"
+msgstr "Nortasun anonimoa (aukerakoa)"
+
+msgid "Server domain"
+msgstr "Zerbitzariaren domeinua"
+
+msgid "CA certificate"
+msgstr "CA ziurtagiria"
+
+msgid "Client certificate (TLS)"
+msgstr "Bezeroaren ziurtagiria (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Bezeroaren gakoa (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Gakoaren pasahitza (aukerakoa)"
 
 msgid "Save enterprise profile"
 msgstr "Gorde enpresako profila"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Gordeta, eskaneatu eta konektatu konektatze-zerrendaren bidez. ConnMan-ek "
 "kudeatuko du konektatzea; iwd-k irakurriko du profila babestua."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Gorde diren sareko ezarpen eta kredentzialak ordenagailu honetara kopiatuko "
-"dira."
+msgid "Cannot encode system operation"
+msgstr "Ezin da konfigurazioa irakurri"
+
+msgid "Invalid system response"
+msgstr "Ordu-eremu baliogabea"
+
+msgid "Settings service is already running"
+msgstr "Ezarpenen zerbitzua dagoeneko martxan dago"
+
+msgid "The connection is no longer available"
+msgstr "Konexioa ez dago erabilgarri jada"
+
+msgid "Invalid ConnMan properties"
+msgstr "Konexio baliogabea"
+
+msgid "Invalid ConnMan technology list"
+msgstr "VPN konexioen zerrenda baliogabea"
+
+msgid "Invalid ConnMan connection list"
+msgstr "VPN konexioen zerrenda baliogabea"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Piztu Wi-Fi bilatu aurretik"
+
+msgid "Connection disappeared"
+msgstr "Konexioak huts egin du"
+
+msgid "Not a networking operation"
+msgstr "Ez da sare-eragiketa bat"
+
+msgid "Invalid authentication response"
+msgstr "Autentifikazio-erantzun baliogabea"
+
+msgid "Authentication request expired"
+msgstr "Autentifikazioa behar da"
+
+msgid "Invalid desktop preferences"
+msgstr "Mahaigaineko hobespen baliogabeak"
+
+msgid "Missing parent directory"
+msgstr "Guraso-karpeta falta da"
+
+msgid "Unsupported wallpaper image"
+msgstr "Onartzen ez den horma-paper irudia"
+
+msgid "No connected display has a usable mode"
+msgstr "Konektatutako pantaila batek ere ez du erabilgarri den modurik"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Leihoen arteko tarteek 0 eta 128 pixel artekoak izan behar dute"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Aukeratu energia aurreztea, orekatua edo errendimendua"
+
+msgid "Choose mitigations off or auto"
+msgstr "Aukeratu off edo auto mitigations-erako"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Aukeratu abio-menua erakustea edo ezkutatzea"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Aukeratu menu edo hidden boot_menu-rako"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf ez dago erabilgarri"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Ezin izan dira gorde diren sareko ezarpenak transferitu. Konfiguratu zure "
-"konexioa Ezarpenetan."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Ezkutuko sarea ez da aurkitu. Egiaztatu haren izena, seinalea eta erradioaren egoera, eta bilatu berriro."
 
-msgid "Unsupported storage mode"
-msgstr "Biltegiratzeko modu ezezaguna"
+msgid "VPN is unavailable"
+msgstr "Soinua ez dago erabilgarri"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Zatiketa osatu gabea"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Lauza bakoitzak zabaleraren eta altueraren % 10 behar du gutxienez"
+
+msgid "Invalid split ratio"
+msgstr "Zatiketa-proportzio baliogabea"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Diseinu batek gehienez 12 lauza izan ditzake"
+
+msgid "Unexpected extra tiles"
+msgstr "Ustekabeko lauza gehigarriak"
+
+msgid "Invalid activation sensitivity"
+msgstr "Aktibazio-sentsibilitate baliogabea"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Gehienez 24 diseinu onartzen dira"
+
+msgid "Keep at least one layout visible"
+msgstr "Mantendu gutxienez diseinu bat ikusgai"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Erabili 1–48 karaktereko diseinu-izena"
+
+msgid "Choose a different layout name"
+msgstr "Aukeratu beste diseinu-izen bat"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Bikoiztu aurrezarpena hura editatzeko"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Banatu diseinua gutxienez bi lauzatan"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Aukeratu 0 eta 100 arteko ehunekoa"
+
+msgid "Invalid connection"
+msgstr "Konexio baliogabea"
+
+msgid "Invalid Bluetooth device"
+msgstr "Bluetooth gailu baliogabea"
+
+msgid "Invalid VPN connection"
+msgstr "VPN konexio baliogabea"
+
+msgid "Unsupported address property"
+msgstr "Onartzen ez den helbide-propietatea"
+
+msgid "Unsupported address method"
+msgstr "Onartzen ez den helbide-metodoa"
+
+msgid "Address family does not match"
+msgstr "Helbide-familia ez dator bat"
+
+msgid "A manual address is required"
+msgstr "Eskuzko helbidea behar da"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Aukeratu 0 eta 128 arteko IPv6 aurrizkia"
+
+msgid "A netmask is required"
+msgstr "Helbidea behar da"
+
+msgid "Invalid netmask"
+msgstr "Transferentzia baliogabea"
+
+msgid "Netmask must be contiguous"
+msgstr "Sare-maskarak jarraitua izan behar du"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS zerbitzariek IP helbideak izan behar dute"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Bilaketa-domeinu baliogabea; erabili ASCII/punycode izenak"
+
+msgid "Invalid proxy method"
+msgstr "Proxy metodo baliogabea"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Proxy konfigurazioak HTTP edo HTTPS URLa erabili behar du"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
 msgstr ""
-"Sistema eta etxeak espazio erabilgarria partekatzen dute XFS bolumen mehe "
-"bereizietan."
+"Proxy zerbitzari baliogabea; kapsulatutako kredentzialak ez dira onartzen"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Erabili helburu bat CIDR idazkeran"
+
+msgid "Invalid route destination"
+msgstr "Ibilbide-aurrizki baliogabea"
+
+msgid "Invalid route prefix"
+msgstr "Ibilbide-aurrizki baliogabea"
+
+msgid "Invalid route gateway"
+msgstr "Ibilbide-aurrizki baliogabea"
+
+msgid "Route and gateway address families differ"
+msgstr "Ibilbidearen eta atebidearen helbide-familiak ez datoz bat"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Pantaila-zerrenda aldatu da; freskatu eta saiatu berriro"
+
+msgid "At least one display must remain enabled"
+msgstr "Gutxienez pantaila batek gaituta jarraitu behar du"
+
+msgid "Duplicate display"
+msgstr "Pantaila bikoiztua"
+
+msgid "Unknown display"
+msgstr "Soinu-portu ezezaguna"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Pantailaren eskala, orientazio edo posizio baliogabea"
+
+msgid "Choose an advertised display mode"
+msgstr "Aukeratu iragarritako pantaila-modu bat"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR kontrola ez dago erabilgarri konposatzaile honetan"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSIDak 1–32 byte izan behar ditu"
+
+msgid "Unsupported enterprise method"
+msgstr "Onartzen ez den enpresa-metodoa"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr ""
+"Beharrezkoa da CA ziurtagiria eta autentifikazio-zerbitzariaren domeinua"
+
+msgid "Invalid enterprise credential field"
+msgstr "Enpresa-kredentzialen eremu baliogabea"
+
+msgid "An identity is required"
+msgstr "Identitatea behar da"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS-k bezero-ziurtagiria eta gako pribatua behar ditu"
+
+msgid "A password is required"
+msgstr "Pasahitza behar da"
+
+msgid "Certificate/key is too large"
+msgstr "Ziurtagiria/gakoa handiegia da"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN konexioa ez dago erabilgarri jada"
+
+msgid "Invalid VPN connection list"
+msgstr "VPN konexioen zerrenda baliogabea"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Eman gehienez 64 karaktereko izena VPN konexioari"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN amaiera-puntua ez da ostalari-izen edo helbide baliozkoa"
+
+msgid "Not a VPN action"
+msgstr "Ez da VPN-ekintza bat"
+
+msgid "Boot configuration is busy"
+msgstr "Abio-konfigurazioa okupatuta dago"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Ez da abio-sarrerarik aurkitu abioko partizioan"
+
+msgid "This boot loader has no menu to show"
+msgstr "Abio-kargatzaile honek ez du erakusteko menurik"
+
+msgid "Monitor worker is unavailable"
+msgstr "Monitore-prozesuak huts egin du"
+
+msgid "Missing monitor worker output"
+msgstr "Monitore-prozesuak huts egin du"
+
+msgid "Monitor worker output failed"
+msgstr "Monitore-prozesuak huts egin du"
+
+msgid "Monitor worker failed"
+msgstr "Monitore-prozesuak huts egin du"
+
+msgid "Invalid monitor worker response"
+msgstr "Autentifikazio-erantzun baliogabea"
+
+msgid "Monitor hardware access requires root"
+msgstr "Monitorearen hardwarera sartzeko root behar da"
+
+msgid "Invalid monitor request"
+msgstr "Modu baliogabea"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitoreak distira-tarte baliogabea itzuli du"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitoreak ez du eginbide honetarako kontrol idazgarririk eskaintzen"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Balioa monitorearen kontrol-tarte onartutik kanpo dago"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitorea deskonektatu da edo bere identitatea aldatu da"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitoreak ez du eskatutako distira aplikatu"
+
+msgid "This profile does not match the selected display"
+msgstr "Profil hau ez dator bat hautatutako pantailarekin"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profilak monitore-eginbide bikoiztua du"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profilak leheneratu ezin den eginbide bat du"
+
+msgid "A driver operation is already running"
+msgstr "Ezarpenen zerbitzua dagoeneko martxan dago"
+
+msgid "PC setup is not pending"
+msgstr "Ordenagailuaren konfigurazioa ez dago egiteke"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "NVIDIA initramfs prestatzeak root behar du x86_64-n"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA nukleoa falta da"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Elementuaren zerbitzu edo bidea baliogabea da"
+
+msgid "Invalid initramfs path"
+msgstr "Elementuaren zerbitzu edo bidea baliogabea da"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs falta da"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA abio-sarrerak migratzeko root behar da"
+
+msgid "No GRUB configuration was found"
+msgstr "Abio-konfigurazioa okupatuta dago"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Instalatu NVIDIA kontrolatzailea GPU desblokeatzea aldatu aurretik"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Abioko sarrerak ez dira UFlinux konfigurazio baten antzera"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Abio-menuaren sortzaileak ez du sarrerarik sortu"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Ezin izan da NVIDIA Standard abio-sarrera aurkitu"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA abio-sarrerek GPU desblokeatzeko helburu baliogabea dute"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Ez da baimen-araurik zehaztu eragiketa honetarako"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Administratzailearen baimena ukatu edo bertan behera utzi da"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Sistema-zerbitzua D-Bus bidez aktibatu behar da root gisa"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Desgaitu ordu automatikoa erlojua ezarri aurretik"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Datak 1970 eta 9999 artean egon behar du"
+
+msgid "The kernel rejected the clock change"
+msgstr "Nukleoak erloju-aldaketa baztertu du"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinuxek NVIDIA gidaria deskargatuko du. Berrabiarazi konfigurazioaren "
-"ondoren erabiltzeko. Nukleo estandarra abiarazte-menuan eskuragarri geratzen "
-"da."
+"Erabili 1–32 byteko SSIDa eta 8–63 karaktereko pasaesaldia, edo ez erabili "
+"pasaesaldirik sare ireki baterako"
+
+msgid "Unknown operation"
+msgstr "Eragiketa ezezaguna"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Aukeratu instalatutako IANA ordu-eremu bat"
+
+msgid "Timezone data is unavailable"
+msgstr "Soinua ez dago erabilgarri"
+
+msgid "Unknown timezone"
+msgstr "Eragiketa ezezaguna"
+
+msgid "Invalid timezone data"
+msgstr "Ordu-eremuko datu baliogabeak"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Babestutako egoera-direktorioak ezin du esteka sinbolikoa izan"
+
+msgid "Invalid certificate path"
+msgstr "Elementuaren zerbitzu edo bidea baliogabea da"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Babestutako ziurtagiriaren identifikatzaile baliogabea"
+
+msgid "Power management is busy"
+msgstr "Energia-kudeaketa okupatuta dago"
+
+msgid "TLP is not installed"
+msgstr "TLP ez dago instalatuta"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP-k ez du eskatu den energia-profila jakinarazi"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Esekitzea ez dago erabilgarri sistema honetan; aukeratu Itzali edo Ez egin "
+"ezer"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Esekitzea ez dago erabilgarri sistema honetan"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Ezin dira sistemaren energia-inhibidoreak aztertu"
+
+msgid "A running application is blocking this power action"
+msgstr "Abian dagoen aplikazio batek energia-ekintza hau blokeatzen du"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "CUPS probako orria falta da irudi honetan"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Erabili 1 eta 127 karaktere arteko inprimagailu-izena"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Inprimagailuaren izenak hizki edo digitu batekin hasi behar du"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Erabili letrak, digituak, puntua, azpimarra edo marratxoa soilik "
+"inprimagailu-izenean"
+
+msgid "The device address is not usable"
+msgstr "Gailu-helbidea ezin da erabili"
+
+msgid "Choose a supported device address from the list"
+msgstr "Aukeratu onartutako gailu-helbide bat zerrendatik"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr ""
+"CUPS-ek inprimagailua baztertu du. Egiaztatu helbidea eta saiatu berriro."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Ezin da eskanerraren konfigurazioa prestatu"
+
+msgid "Invalid ConnMan service list"
+msgstr "VPN konexioen zerrenda baliogabea"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Gehienez 32 ibilbide gehigarri onartzen dira konexio bakoitzeko"
+
+msgid "Route worker unavailable"
+msgstr "Sarea ez dago erabilgarri"
+
+msgid "Route worker failed"
+msgstr "Monitore-prozesuak huts egin du"
+
+msgid "Simulated authorization loss"
+msgstr "Baimen-galera simulatua"
+
+msgid "Invalid network interface"
+msgstr "Transferentzia baliogabea"
+
+msgid "Network interface disappeared"
+msgstr "Sare-interfazea desagertu da"
+
+msgid "Invalid route"
+msgstr "Modu baliogabea"
+
+msgid "Invalid prefix"
+msgstr "Ibilbide-aurrizki baliogabea"
+
+msgid "Invalid gateway"
+msgstr "IPv4 atebidea"
+
+msgid "No route acknowledgement received"
+msgstr "Ez da ibilbidearen berrespenik jaso"
+
+msgid "An equivalent route already exists"
+msgstr "Ibilbide baliokide bat badago dagoeneko"
+
+msgid "Install UFlinux on this computer"
+msgstr "Instalatu UFlinux ordenagailu honetan"
+
+#~ msgid "Refresh"
+#~ msgstr "Freskatu"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Abio-partizioak FAT32 izan behar du"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC-k PReP abio-partizioa behar du"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Unitateak ez du BIOS abio-antolamendurik"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Hautatu disko hautatuko biltegiratze-sistema eta abiarazte partizio "
+#~ "bateragarriak"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Hautatu prestatutako biltegiratze-sistema partizio bat"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Biltegiratze-sistema"
+
+#~ msgid "Root and boot"
+#~ msgstr "Biltegiratze-sistema eta abiaraztea"
+
+#~ msgid "Root partition"
+#~ msgstr "Root partizioa"
+
+#~ msgid "Boot partition"
+#~ msgstr "Boot partizioa"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Boot fitxategiak eta bootloader sektoreak ordezka daitezke."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Erabili prestatutako partizioak"
+
+#~ msgid "Setup complete"
+#~ msgstr "Ezarpenak osatu dira"
+
+#~ msgid "Get Started"
+#~ msgstr "Hasi"
+
+#~ msgid "Finish setup"
+#~ msgstr "Amaitu ezarpenak"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr ""
+#~ "Ezarpenak aktibo daude beste kontsola batean. Amaitu han edo itzuli Ongi "
+#~ "etorri pantailara."
+
+#~ msgid "Continue"
+#~ msgstr "Jarraitu"
+
+#~ msgid "Getting ready"
+#~ msgstr "Prestatzen"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "Piztu Wi-Fi"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Bilatu sareak"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "Konfigurazioa ingelesez jarraituko du. Zure mahaigainak hautatutako "
+#~ "hizkuntza erabiliko du."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Idatzi hemen zure teklatua probatzeko"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "Sartu zure kontu berriarekin jarraitzeko."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "UFlinux konfigurazioa"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "Hautatu zure hizkuntza hasi ahal izateko."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "Hautatu data, ordu eta zenbakiak nola agertzen diren."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "Probatu zure teklatua pasahitz bat sartu aurretik."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr ""
+#~ "Konektatu orain aplikazioak deskargatzeko, edo jarraitu linean gabe."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "Erabili gutxienez zortzi karaktere zure pasahitzarentzat."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr "Hautatu nahi dituzun aplikazioak. Beti gehitu ditzakezu geroago."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "Hautatu ezarpen bat aldatzeko."
+
+#~ msgid "You're all set"
+#~ msgstr "Dena prest dago"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "Zure UFlinux mahaigaina prest dago."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "Mantendu ordenagailua piztuta ezarpenak amaitu arte."
+
+#~ msgid "Power Off"
+#~ msgstr "Itzali"

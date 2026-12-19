@@ -8,15 +8,17 @@ pub mod app;
 mod append;
 #[path = "../../shared/auth.rs"]
 mod auth;
+#[path = "../../shared/locale_ui.rs"]
+mod locale_ui;
+#[path = "../../shared/metrics.rs"]
+mod metrics;
 #[path = "../../shared/pages/mod.rs"]
 mod pages;
 #[path = "../../shared/popup.rs"]
 mod popup;
-#[path="../../shared/locale_ui.rs"]
-mod locale_ui;
+mod search;
 #[path = "../../shared/timezone_ui.rs"]
 mod timezone_ui;
-mod search;
 mod widgets;
 
 fn main() {

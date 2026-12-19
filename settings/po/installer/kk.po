@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Қайта қосу"
+
+msgid "Shut down"
+msgstr "Өшіру"
+
+msgid "Installer request too large"
+msgstr "Инсталлятор сұрауы тым үлкен"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Басқа UFlinux орнату қазірдің өзінде жүріп жатыр"
+
 msgid "Unsupported drive"
 msgstr "Қолдау көрсетілмейтін диск"
 
@@ -30,18 +42,6 @@ msgstr "Дисктің қолжетімділігін растау мүмкін 
 msgid "Invalid installer request"
 msgstr "Жарамсыз инсталлятор сұрауы"
 
-msgid "The boot partition must be FAT32"
-msgstr "Жүктеу бөлімшесі FAT32 болуы керек"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC PReP жүктеу бөлімшесін қажет етеді"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS бөлімшелерін тексеру мүмкін емес"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Дискте үйлесімді BIOS жүктеу орналасуы жоқ"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Диск қараудан бері өзгерді; сақтау орнын қайта қараңыз"
 
@@ -53,9 +53,6 @@ msgstr "Мақсатты бөлімше өзгерді"
 
 msgid "Unsupported filesystem"
 msgstr "Қолдау көрсетілмейтін файлдық жүйе"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Басқа UFlinux орнату қазірдің өзінде жүріп жатыр"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Орнатушының бэкенді UFlinux лайв сессиясын қажет етеді"
@@ -96,9 +93,6 @@ msgstr "Орнатуды аяқтау"
 msgid "Installation complete"
 msgstr "Орнату аяқталды"
 
-msgid "Installer request too large"
-msgstr "Инсталлятор сұрауы тым үлкен"
-
 msgid "Invalid backend operation"
 msgstr "Жарамсыз бэкенд операциясы"
 
@@ -134,16 +128,11 @@ msgstr "Қолдау көрсетілмейтін архитектура нем�
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 ГиБ root және жүктеу бөлімдеріне орын бар дискіні таңдаңыз"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Таңдалған дискіде бөлек үйлесімді root және жүктеу бөлімдерін таңдаңыз"
+msgid "Unsupported storage mode"
+msgstr "Қолдау көрсетілмейтін сақтау режимі"
 
 msgid "Select an available drive"
 msgstr "Қолжетімді дискіні таңдаңыз"
-
-msgid "Select a prepared root partition"
-msgstr "Дайындалған түбірлік бөлімді таңдаңыз"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Жарамды аймақ пен пернетақта орналасуын таңдаңыз"
@@ -163,14 +152,15 @@ msgstr "Диск"
 msgid "Installation method"
 msgstr "Орнату әдісі"
 
-msgid "Root filesystem"
-msgstr "Түбірлік файлдық жүйе"
+msgid "Erase disk and install UFlinux"
+msgstr "Дискті жойып, UFlinux орнатыңыз"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Жүйе және үй бөлімдері бөлек XFS жіңішке томдарында бос орынды бөліседі."
 
 msgid "Boot layout"
 msgstr "Жүктеу орналасуы"
-
-msgid "Root and boot"
-msgstr "Түбірлік және жүктеу"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI жүйелік бөлімі (1 ГиБ)"
@@ -207,6 +197,13 @@ msgid "None"
 msgstr "Ешнәрсе"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA драйверін жүктейді. Оны қолдану үшін орнатудан кейін жүйені "
+"қайта іске қосыңыз. Стандартты ядро жүктеу мәзірінде қолжетімді болып қалады."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -219,18 +216,59 @@ msgstr "Офлайн. NVIDIA драйверін кейінірек Параме�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA графикалық құрылғылар анықталды"
 
+msgid "Invalid user name"
+msgstr "Жарамсыз пайдаланушы аты"
+
+msgid "Invalid hostname"
+msgstr "Хост атауы жарамсыз"
+
+msgid "Invalid display name"
+msgstr "Жарамсыз көрсетілетін атау"
+
+msgid "Invalid password"
+msgstr "Жарамсыз құпия сөз"
+
 msgid "Could not inspect disks."
 msgstr "Дискілерді тексеру мүмкін болмады."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Орнату сәтсіз аяқталды. Мақсатты нысан толық емес болуы мүмкін."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Сақталған желілік баaptaулар мен куәліктер осы компьютерге көшіріледі."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Сақталған желілік баптауларды тасымалдау мүмкін болмады. Қосылымыңызды "
+"Баптауларда орнатыңыз."
+
+msgid "OEM installation"
+msgstr "ОЕМ орнатуы"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"UFlinux-ді қазір орнатыңыз. Иесі алғашқы іске қосу кезінде өз аккаунтын, "
+"тілін және қолданбаларын баптайды."
+
+msgid "Shut Down"
+msgstr "Өшіру"
+
+msgid "Network unavailable"
+msgstr "Желі қолжетімсіз"
+
+msgid "Connection failed. Try again."
+msgstr "Қосылу сәтсіз аяқталды. Қайта орындаңыз."
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
 msgstr ""
-"UFlinux осы медиадан орнатады. Бағдарламалық жинақтар мен NVIDIA драйверлері"
-" интернетке қосылуды талап етеді."
+"UFlinux осы медиадан орнатады. Бағдарламалық жинақтар мен NVIDIA драйверлері "
+"интернетке қосылуды талап етеді."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
@@ -317,6 +355,9 @@ msgstr "Бағдарламалық жинақтарды орнату"
 msgid "Configuring the system"
 msgstr "Жүйені конфигурациялау"
 
+msgid "Display language"
+msgstr "Дисплей тілі"
+
 msgid "Open Live Shell"
 msgstr "Live Shell-ді ашыңыз"
 
@@ -328,12 +369,6 @@ msgstr "Дисплей тіліне сәйкес келу"
 
 msgid "Find a city or time zone"
 msgstr "Қала немесе уақыт белдеуін табу"
-
-msgid "Root partition"
-msgstr "Рут бөлімі"
-
-msgid "Boot partition"
-msgstr "Іске қосу бөлімі"
 
 msgid "Looking for disks…"
 msgstr "Дискілерді іздеп жатыр…"
@@ -394,17 +429,11 @@ msgstr "› Диск өзгерістерін қарау · ←→ Айналд�
 msgid "  Review disk changes"
 msgstr "  Диск өзгерістерін қарау"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Бут файлдары мен бутлоадер секторлары ауыстырылуы мүмкін."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Таңдалған дисктегі барлық деректер жойылады."
 
 msgid "No matching time zones"
 msgstr "Сәйкес келетін уақыт белдеулері жоқ"
-
-msgid "Display language"
-msgstr "Дисплей тілі"
 
 msgid "Use the live system from the command line."
 msgstr "Живжүйені командалық жолдан пайдаланыңыз."
@@ -449,11 +478,17 @@ msgstr "Аударма қолжетімді"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Жылжыту · Enter Таңдау · Esc Бас тарту"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Дискті жойып, UFlinux орнатыңыз"
+msgid "Keyboard layout unavailable"
+msgstr "Пернетақта орналасуы қолжетімсіз"
 
-msgid "Use prepared partitions"
-msgstr "Дайындалған бөлімдерді пайдаланыңыз"
+msgid "Connect to a network"
+msgstr "Желіге қосылу"
+
+msgid "Network"
+msgstr "Желі"
+
+msgid "Continue offline"
+msgstr "Офлайн режимде жалғастыру"
 
 msgid "Try UFlinux"
 msgstr "UFlinux-ді сынап көріңіз"
@@ -466,6 +501,12 @@ msgstr "Орнату мәліметтері"
 
 msgid "Steps"
 msgstr "Қадамдар"
+
+msgid "Return to installer"
+msgstr "Инсталляторға оралу"
+
+msgid "Power"
+msgstr "Эл. қорегі"
 
 msgid "Regional preview"
 msgstr "Аймақтық алдын ала қарау"
@@ -499,9 +540,6 @@ msgstr "Атау немесе код бойынша іздеу"
 msgid "Clear search"
 msgstr "Іздеуді тазалау"
 
-msgid "Keyboard layout unavailable"
-msgstr "Пернетақта орналасуы қолжетімсіз"
-
 msgid "Partially translated · English fallback"
 msgstr "Ішінара аударылған · Ағылшын тілі резервтік нұсқасы"
 
@@ -509,85 +547,14 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux аудармалар қолжетімсіз болған жағдайда ағылшын тілін пайдаланады"
 
-msgid "Install UFlinux on this computer"
-msgstr "Осы компьютерге UFlinux орнатыңыз"
-
-msgid "Invalid user name"
-msgstr "Жарамсыз пайдаланушы аты"
-
-msgid "Invalid hostname"
-msgstr "Хост атауы жарамсыз"
-
-msgid "Invalid display name"
-msgstr "Жарамсыз көрсетілетін атау"
-
-msgid "Invalid password"
-msgstr "Жарамсыз құпия сөз"
-
-msgid "OEM installation"
-msgstr "ОЕМ орнатуы"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"UFlinux-ді қазір орнатыңыз. Иесі алғашқы іске қосу кезінде өз аккаунтын, "
-"тілін және қолданбаларын баптайды."
-
-msgid "Shut Down"
-msgstr "Өшіру"
-
-msgid "Network unavailable"
-msgstr "Желі қолжетімсіз"
-
-msgid "Connection failed. Try again."
-msgstr "Қосылу сәтсіз аяқталды. Қайта орындаңыз."
-
-msgid "Connect to a network"
-msgstr "Желіге қосылу"
-
-msgid "Network"
-msgstr "Желі"
-
-msgid "Continue offline"
-msgstr "Офлайн режимде жалғастыру"
-
-msgid "Type here to test your keyboard"
-msgstr "Пернетақтаны сынау үшін осында теріңіз"
-
-msgid "Return to installer"
-msgstr "Инсталляторға оралу"
-
-msgid "Power"
-msgstr "Эл. қорегі"
-
-msgid "Restart"
-msgstr "Қайта қосу"
-
-msgid "Connect"
-msgstr "Байланысу"
-
-msgid "Ethernet"
-msgstr "Этернет"
-
-msgid "Connected"
-msgstr "Байланысқан"
-
-msgid "Disconnected"
-msgstr "Қосылым ажыратылды"
+msgid "Connections"
+msgstr "Қосылымдар"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Желілерді сканерлеу"
-
-msgid "Power Off"
-msgstr "Өшіру"
-
-msgid "Shut down"
-msgstr "Өшіру"
-
-msgid "Connections"
-msgstr "Қосылымдар"
+msgid "Ethernet"
+msgstr "Этернет"
 
 msgid "VPN"
 msgstr "VPN"
@@ -598,8 +565,8 @@ msgstr "Желілік қосылым өшірілген"
 msgid "No network adapters found"
 msgstr "Желілік адаптерлер табылмады"
 
-msgid "Refresh"
-msgstr "Жаңарту"
+msgid "Scan"
+msgstr "Сканерлеу"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi-ді қосу үшін аппараттық ажыратқышты пайдаланыңыз."
@@ -619,11 +586,11 @@ msgstr "Кәсіпорын Wi-Fi…"
 msgid "Available networks"
 msgstr "Қолжетімді желілер"
 
-msgid "Scan"
-msgstr "Сканерлеу"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan сымдық қосылымдарды автоматты түрде конфигурациялайды."
+
+msgid "Connect"
+msgstr "Байланысу"
 
 msgid "Disconnect"
 msgstr "Байланысты үзу"
@@ -643,20 +610,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN қосылымы"
 
+msgid "Connected"
+msgstr "Байланысқан"
+
 msgid "Connecting…"
 msgstr "Қосылуда…"
 
 msgid "Connection failed"
 msgstr "Байланыс орнату сәтсіз"
 
+msgid "Disconnected"
+msgstr "Қосылым ажыратылды"
+
 msgid "Remove"
 msgstr "Өшіру"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} тізімнен жойылады. Сіз импорттаған файл орнында қалады, сондықтан "
+"оны қайта қоса аласыз."
+
+msgid "Remove this VPN connection?"
+msgstr "Осы VPN қосылысын өшіру керек пе?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Конфигурацияда [Interface] мәні жоқ"
 
 msgid "Open"
 msgstr "Ашу"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard конфигурациясын импорттау"
+
+msgid "Cannot read the configuration"
+msgstr "Конфигурацияны оқу мүмкін емес"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфигурация UTF-8 мәтіні болуы керек"
+
+msgid "The configuration file is too large"
+msgstr "Конфигурация файлы тым үлкен"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] және [Peer] бар WireGuard клиент конфигурациясы күтілді"
 
 msgid "Confirm VPN connection"
 msgstr "VPN қосылымын растау"
@@ -666,6 +669,36 @@ msgid ""
 msgstr ""
 "Сақтау алдында туннельді қараңыз. ConnMan оны сақтайды және қажет кезде "
 "қосады."
+
+msgid "Name"
+msgstr "Аты"
+
+msgid "Endpoint host"
+msgstr "Соңғы хост"
+
+msgid "Private key"
+msgstr "Жеке кілт"
+
+msgid "Server public key"
+msgstr "Сервердің ашық кілті"
+
+msgid "Tunnel address"
+msgstr "Туннель адресі"
+
+msgid "Allowed IPs"
+msgstr "Рұқсат етілген IP"
+
+msgid "Preshared key (optional)"
+msgstr "Алдын ала бөліс кілті (міндетті емес)"
+
+msgid "Local port (optional)"
+msgstr "Жергілікті порт (міндетті емес)"
+
+msgid "Endpoint port (optional)"
+msgstr "Шеткі порт (міндетті емес)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Байланысты ұстау секундтары (міндетті емес)"
 
 msgid "Save VPN connection"
 msgstr "VPN қосылымын сақтау"
@@ -685,6 +718,12 @@ msgstr "Wi-Fi желілер табылмады"
 msgid "No wired connections"
 msgstr "Сымды қосылымдар жоқ"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Тағы {count} желі тізімде көрсетілмеген"
+msgstr[1] "Тағы {count} желі тізімде көрсетілмеген"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификация"
 
@@ -698,10 +737,29 @@ msgstr "Пассфраза"
 msgid "Join hidden Wi-Fi"
 msgstr "Жасырын Wi-Fi-ге қосылу"
 
+msgid "Network name (SSID)"
+msgstr "Желі аты (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Ашық желі үшін құпиясөзді бос қалдырыңыз. Дәл желі атауы қажет."
+
+msgid "Connection"
+msgstr "Қосылым"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Ағымдағы IPv4: {v4}\n"
+"Ағымдағы IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Қолжетімсіз"
 
 msgid "Connect automatically"
 msgstr "Автоматты түрде қосылу"
@@ -712,8 +770,32 @@ msgstr "Мекенжайлар, DNS және прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 мекенжайы"
+
+msgid "Netmask"
+msgstr "Желі маскасы"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 қақпасы"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 мекенжайы"
+
+msgid "Prefix length"
+msgstr "Префикс ұзындығы"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 қақпасы"
+
+msgid "DNS servers"
+msgstr "DNS серверлері"
+
+msgid "Search domains"
+msgstr "Іздеу домендері"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -725,6 +807,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Прокси"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Прокси-серверлер"
+
+msgid "Proxy exceptions"
+msgstr "Прокси ерекшеліктері"
+
 msgid "Apply connection settings"
 msgstr "Қосылым параметрлерін қолдану"
 
@@ -733,6 +824,38 @@ msgstr "Қосымша маршруттар…"
 
 msgid "Forget this connection"
 msgstr "Осы қосылымды ұмыту"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} оған сақталған құпиясөзімен бірге ұмытылады. Қайта қосылу үшін оны "
+"қайта енгізуіңіз керек."
+
+msgid "Automatic (DHCP)"
+msgstr "Автоматты (DHCP)"
+
+msgid "Manual"
+msgstr "Қолмен"
+
+msgid "Disabled"
+msgstr "Сөндірулі"
+
+msgid "Automatic"
+msgstr "Автоматты"
+
+msgid "Automatic (PAC)"
+msgstr "Автоматты (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертификат"
 
 msgid "Additional routes"
 msgstr "Қосымша маршруттар"
@@ -744,11 +867,35 @@ msgstr ""
 "Маршруттар осы қосылым үшін сақталады және ол қосылған кезде қалпына "
 "келтіріледі. Тек UFlinux Параметрлер арқылы жасалған маршруттар жойылады."
 
+msgid "Reading the routes on this connection…"
+msgstr "Осы қосылымның маршруттарын оқу…"
+
 msgid "Add route"
 msgstr "Маршрут қосу"
 
 msgid "Save additional routes"
 msgstr "Қосымша маршруттарды сақтау"
+
+msgid "Every route needs a destination address."
+msgstr "Әр бағытқа мақсат адресі қажет."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Бағыт метрикасы — 100 сияқты бүтін сан."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Осы қосылым үшін бұрын сақталған маршруттарды оқу мүмкін болмады."
+
+msgid "Read the saved routes again"
+msgstr "Сақталған маршруттарды қайта оқу"
+
+msgid "Destination (CIDR)"
+msgstr "Мақсат (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Қақпа (міндетті емес)"
+
+msgid "Metric"
+msgstr "Метрика"
 
 msgid "Remove route"
 msgstr "Маршрутты жою"
@@ -774,6 +921,9 @@ msgstr "Файл таңдау…"
 msgid "Import certificate or private key"
 msgstr "Сертификатты немесе жеке кілтті импорттау"
 
+msgid "Cannot read certificate"
+msgstr "Сертификатты оқу мүмкін емес"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Кәсіпорын Wi-Fi"
 
@@ -784,39 +934,554 @@ msgstr ""
 "Серверді растау қажет. CA сертификатын және сервер доменін желі әкімшіңізден "
 "алыңыз."
 
+msgid "Network name"
+msgstr "Желі аты"
+
 msgid "Authentication"
 msgstr "Аутентификация"
+
+msgid "Identity"
+msgstr "Идентификатор"
+
+msgid "Anonymous identity (optional)"
+msgstr "Аноним идентификатор (міндетті емес)"
+
+msgid "Server domain"
+msgstr "Сервер домені"
+
+msgid "CA certificate"
+msgstr "CA сертификаты"
+
+msgid "Client certificate (TLS)"
+msgstr "Клиент сертификаты (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Клиент кілті (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Кілт құпиясөзі (міндетті емес)"
 
 msgid "Save enterprise profile"
 msgstr "Корпоративтік профильді сақтау"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Сақтағаннан кейін сканерлеу және қосылымдар тізімін пайдаланып қосылу. "
 "ConnMan қосылымды басқарады; iwd қорғалған профильді оқиды."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Сақталған желілік баaptaулар мен куәліктер осы компьютерге көшіріледі."
+msgid "Cannot encode system operation"
+msgstr "Конфигурацияны оқу мүмкін емес"
+
+msgid "Invalid system response"
+msgstr "Жарамсыз уақыт белдеуі"
+
+msgid "Settings service is already running"
+msgstr "Баптаулар қызметі бұрыннан жұмыс істеп тұр"
+
+msgid "The connection is no longer available"
+msgstr "Байланыс енді қолжетімді емес"
+
+msgid "Invalid ConnMan properties"
+msgstr "Байланыс жарамсыз"
+
+msgid "Invalid ConnMan technology list"
+msgstr "VPN байланыстарының тізімі жарамсыз"
+
+msgid "Invalid ConnMan connection list"
+msgstr "VPN байланыстарының тізімі жарамсыз"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Іздеу алдында Wi-Fi қосыңыз"
+
+msgid "Connection disappeared"
+msgstr "Байланыс орнату сәтсіз"
+
+msgid "Not a networking operation"
+msgstr "Бұл желі операциясы емес"
+
+msgid "Invalid authentication response"
+msgstr "Сәйкестендіру жауабы жарамсыз"
+
+msgid "Authentication request expired"
+msgstr "Аутентификация керек"
+
+msgid "Invalid desktop preferences"
+msgstr "Жұмыс үстелі баптаулары жарамсыз"
+
+msgid "Missing parent directory"
+msgstr "Ата-бума жоқ"
+
+msgid "Unsupported wallpaper image"
+msgstr "Түсқағаз бейнесі қолдау таппайды"
+
+msgid "No connected display has a usable mode"
+msgstr "Қосылған дисплейлердің ешқайсысында қолдануға жарайтын режим жоқ"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Терезе алшақтығы 0 мен 128 пиксель аралығында болуы керек"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "қуат үнемдеу, тепе-теңдік немесе өнімділік режимін таңдаңыз"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations мәнін off немесе auto етіп таңдаңыз"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Жүктеу мәзірін көрсету немесе жасыруды таңдаңыз"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu мәнін menu немесе hidden етіп таңдаңыз"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf қолжетімсіз"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Сақталған желілік баптауларды тасымалдау мүмкін болмады. Қосылымыңызды "
-"Баптауларда орнатыңыз."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Жасырын желі табылмады. Атын, сигналын және радио күйін тексеріп, қайта іздеңіз."
 
-msgid "Unsupported storage mode"
-msgstr "Қолдау көрсетілмейтін сақтау режимі"
+msgid "VPN is unavailable"
+msgstr "Дыбыс қолжетімсіз"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"Жүйе және үй бөлімдері бөлек XFS жіңішке томдарында бос орынды бөліседі."
+msgid "Incomplete split"
+msgstr "Бөлу толық емес"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Әр плитка ені мен биіктігінің кем дегенде 10%-ын алуы керек"
+
+msgid "Invalid split ratio"
+msgstr "Бөлу қатынасы жарамсыз"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Орналасуда ең көбі 12 плитка бола алады"
+
+msgid "Unexpected extra tiles"
+msgstr "Күтпеген қосымша плиткалар"
+
+msgid "Invalid activation sensitivity"
+msgstr "Белсендіру сезімталдығы жарамсыз"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Ең көбі 24 орналасу қолданылады"
+
+msgid "Keep at least one layout visible"
+msgstr "Кем дегенде бір орналасу көрініп тұрсын"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Орналасу аты 1–48 таңба болсын"
+
+msgid "Choose a different layout name"
+msgstr "Орналасу атын өзгеше таңдаңыз"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Өңдеу үшін үлгіні көшіріңіз"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Орналасуды кем дегенде екі плиткаға бөліңіз"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 мен 100 арасында пайыз таңдаңыз"
+
+msgid "Invalid connection"
+msgstr "Байланыс жарамсыз"
+
+msgid "Invalid Bluetooth device"
+msgstr "Bluetooth құрылғысы жарамсыз"
+
+msgid "Invalid VPN connection"
+msgstr "VPN байланысы жарамсыз"
+
+msgid "Unsupported address property"
+msgstr "Мекенжай қасиеті қолдау таппайды"
+
+msgid "Unsupported address method"
+msgstr "Мекенжай әдісі қолдау таппайды"
+
+msgid "Address family does not match"
+msgstr "Мекенжай отбасы сәйкес емес"
+
+msgid "A manual address is required"
+msgstr "Қолмен енгізілген мекенжай қажет"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 мен 128 арасында IPv6 префиксін таңдаңыз"
+
+msgid "A netmask is required"
+msgstr "Мекенжай қажет"
+
+msgid "Invalid netmask"
+msgstr "Беріліс жарамсыз"
+
+msgid "Netmask must be contiguous"
+msgstr "Маска үздіксіз болуы керек"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS серверлері IP мекенжай болуы керек"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Іздеу домені жарамсыз; ASCII/punycode аттарын қолданыңыз"
+
+msgid "Invalid proxy method"
+msgstr "Прокси әдісі жарамсыз"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Прокси баптауы HTTP немесе HTTPS URL қолдануы керек"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Прокси сервері жарамсыз; ішкі деректер қолдау таппайды"
+
+msgid "Use a destination in CIDR notation"
+msgstr "CIDR жазылымындағы мақсатты қолданыңыз"
+
+msgid "Invalid route destination"
+msgstr "Бағыт префиксі жарамсыз"
+
+msgid "Invalid route prefix"
+msgstr "Бағыт префиксі жарамсыз"
+
+msgid "Invalid route gateway"
+msgstr "Бағыт префиксі жарамсыз"
+
+msgid "Route and gateway address families differ"
+msgstr "Бағыт пен шлюз мекенжай отбасылары әртүрлі"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Дисплейлер тізімі өзгерді; бетті жаңартып, қайталап көріңіз"
+
+msgid "At least one display must remain enabled"
+msgstr "Кем дегенде бір дисплей қосулы қалуы керек"
+
+msgid "Duplicate display"
+msgstr "Дисплей қайталанған"
+
+msgid "Unknown display"
+msgstr "Белгісіз дыбыс порты"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Дисплей масштабы, бағыты немесе орны жарамсыз"
+
+msgid "Choose an advertised display mode"
+msgstr "Жарияланған дисплей режимін таңдаңыз"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Бұл композиторда VRR басқаруы қолжетімді емес"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID 1–32 байт болуы керек"
+
+msgid "Unsupported enterprise method"
+msgstr "Кәсіпорын әдісі қолдау таппайды"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA куәлігі мен сәйкестендіру серверінің домені қажет"
+
+msgid "Invalid enterprise credential field"
+msgstr "Кәсіпорын тіркелгі деректері өрісі жарамсыз"
+
+msgid "An identity is required"
+msgstr "Кімдік дерек қажет"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS үшін клиент куәлігі мен жеке кілт қажет"
+
+msgid "A password is required"
+msgstr "Құпия сөз қажет"
+
+msgid "Certificate/key is too large"
+msgstr "Куәлік немесе кілт тым үлкен"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN байланысы енді қолжетімді емес"
+
+msgid "Invalid VPN connection list"
+msgstr "VPN байланыстарының тізімі жарамсыз"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN байланысына 64 таңбадан аспайтын ат беріңіз"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN түйіні жарамды хост аты немесе мекенжай емес"
+
+msgid "Not a VPN action"
+msgstr "Бұл VPN әрекеті емес"
+
+msgid "Boot configuration is busy"
+msgstr "Жүктеу баптаулары бос емес"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Жүктеу бөлімінде жүктеу жазбалары табылмады"
+
+msgid "This boot loader has no menu to show"
+msgstr "Бұл жүктегіштің көрсетілетін мәзірі жоқ"
+
+msgid "Monitor worker is unavailable"
+msgstr "Монитор процесі сәтсіз аяқталды"
+
+msgid "Missing monitor worker output"
+msgstr "Монитор процесі сәтсіз аяқталды"
+
+msgid "Monitor worker output failed"
+msgstr "Монитор процесі сәтсіз аяқталды"
+
+msgid "Monitor worker failed"
+msgstr "Монитор процесі сәтсіз аяқталды"
+
+msgid "Invalid monitor worker response"
+msgstr "Сәйкестендіру жауабы жарамсыз"
+
+msgid "Monitor hardware access requires root"
+msgstr "Монитор жабдығына қол жеткізу үшін root қажет"
+
+msgid "Invalid monitor request"
+msgstr "Режим жарамсыз"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Монитор жарамсыз жарық диапазонын қайтарды"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Монитор бұл мүмкіндік үшін жазылатын басқару элементін бермейді"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Мән монитор басқаруының қолдауы бар ауқымынан тыс"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Монитор ажыратылды немесе сәйкестігі өзгерді"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Монитор сұралған жарықты қолданбады"
+
+msgid "This profile does not match the selected display"
+msgstr "Бұл үлгі таңдалған дисплейге сәйкес емес"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Үлгіде монитордың қайталанған мүмкіндігі бар"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Үлгіде қалпына келтірілмейтін мүмкіндік бар"
+
+msgid "A driver operation is already running"
+msgstr "Баптаулар қызметі бұрыннан жұмыс істеп тұр"
+
+msgid "PC setup is not pending"
+msgstr "Компьютерді баптау кезекте емес"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "NVIDIA initramfs дайындау үшін x86_64-те root қажет"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA ядросы жоқ"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Элементтің қызметі немесе жолы жарамсыз"
+
+msgid "Invalid initramfs path"
+msgstr "Элементтің қызметі немесе жолы жарамсыз"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs жоқ"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA жүктеу жазбаларын көшіру үшін root қажет"
+
+msgid "No GRUB configuration was found"
+msgstr "Жүктеу баптаулары бос емес"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU бұғатын ашпас бұрын NVIDIA драйверін орнатыңыз"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Жүктеу жазбалары UFlinux баптауларына ұқсамайды"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Жүктеу мәзірін құрастырғыш жазба шығармады"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard жүктеу жазбасы табылмады"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA жүктеу жазбаларында жарамсыз GPU бұғат ашу мақсаты бар"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Бұл амал үшін авторизация ережесі анықталмаған"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Әкімші рұқсаты қабылданбады немесе бас тартылды"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Жүйелік қызмет root ретінде D-Bus арқылы іске қосылуы керек"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Сағатты реттемес бұрын автоматты уақытты өшіріңіз"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Күні 1970 бен 9999 аралығында болуы керек"
+
+msgid "The kernel rejected the clock change"
+msgstr "Ядро сағат өзгерісін қабылдамады"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux NVIDIA драйверін жүктейді. Оны қолдану үшін орнатудан кейін жүйені "
-"қайта іске қосыңыз. Стандартты ядро жүктеу мәзірінде қолжетімді болып қалады."
+"1–32 байт SSID және 8–63 таңбалы құпия сөз қолданыңыз, ал ашық желіде құпия "
+"сөз қолданбаңыз"
+
+msgid "Unknown operation"
+msgstr "Белгісіз операция"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Орнатылған IANA уақыт белдеуін таңдаңыз"
+
+msgid "Timezone data is unavailable"
+msgstr "Дыбыс қолжетімсіз"
+
+msgid "Unknown timezone"
+msgstr "Белгісіз операция"
+
+msgid "Invalid timezone data"
+msgstr "Уақыт белдеуі деректері жарамсыз"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Қорғалған күй қалтасы символдық сілтеме болмауы керек"
+
+msgid "Invalid certificate path"
+msgstr "Элементтің қызметі немесе жолы жарамсыз"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Қорғалған куәлік идентификаторы жарамсыз"
+
+msgid "Power management is busy"
+msgstr "Қуатты басқару бос емес"
+
+msgid "TLP is not installed"
+msgstr "TLP орнатылмаған"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP сұралған қуат үлгісін хабарламады"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Бұл жүйеде ұйықтау режимі қолжетімді емес; Сөндіру немесе Ештеңе істемеу "
+"таңдаңыз"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Бұл жүйеде ұйықтау режимі қолжетімді емес"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Жүйелік қуат тежегіштерін тексеру мүмкін болмады"
+
+msgid "A running application is blocking this power action"
+msgstr "Жұмыс істеп тұрған қосымша осы қуат әрекетін бұғаттайды"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Бұл бейнеде CUPS сынақ беті жоқ"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Принтер аты 1 мен 127 таңба аралығында болсын"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Принтер аты әріптен немесе цифрдан басталуы керек"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Принтер атында тек әріп, цифр, нүкте, асты белгісі немесе дефис қолданыңыз"
+
+msgid "The device address is not usable"
+msgstr "Құрылғы мекенжайын қолдануға болмайды"
+
+msgid "Choose a supported device address from the list"
+msgstr "Тізімнен қолдауы бар құрылғы мекенжайын таңдаңыз"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS принтерді қабылдамады. Мекенжайды тексеріп, қайталап көріңіз"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Сканер баптауын дайындау мүмкін емес"
+
+msgid "Invalid ConnMan service list"
+msgstr "VPN байланыстарының тізімі жарамсыз"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Байланыс сайын ең көбі 32 қосымша бағыт қолданылады"
+
+msgid "Route worker unavailable"
+msgstr "Желі қолжетімсіз"
+
+msgid "Route worker failed"
+msgstr "Монитор процесі сәтсіз аяқталды"
+
+msgid "Simulated authorization loss"
+msgstr "Рұқсат жоғалуы имитацияланды"
+
+msgid "Invalid network interface"
+msgstr "Беріліс жарамсыз"
+
+msgid "Network interface disappeared"
+msgstr "Желі интерфейсі жоғалып кетті"
+
+msgid "Invalid route"
+msgstr "Режим жарамсыз"
+
+msgid "Invalid prefix"
+msgstr "Бағыт префиксі жарамсыз"
+
+msgid "Invalid gateway"
+msgstr "IPv4 қақпасы"
+
+msgid "No route acknowledgement received"
+msgstr "Бағыт растауы алынбады"
+
+msgid "An equivalent route already exists"
+msgstr "Осындай бағыт бұрыннан бар"
+
+msgid "Install UFlinux on this computer"
+msgstr "Осы компьютерге UFlinux орнатыңыз"
+
+#~ msgid "Refresh"
+#~ msgstr "Жаңарту"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Жүктеу бөлімшесі FAT32 болуы керек"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC PReP жүктеу бөлімшесін қажет етеді"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Дискте үйлесімді BIOS жүктеу орналасуы жоқ"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Таңдалған дискіде бөлек үйлесімді root және жүктеу бөлімдерін таңдаңыз"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Дайындалған түбірлік бөлімді таңдаңыз"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Түбірлік файлдық жүйе"
+
+#~ msgid "Root and boot"
+#~ msgstr "Түбірлік және жүктеу"
+
+#~ msgid "Root partition"
+#~ msgstr "Рут бөлімі"
+
+#~ msgid "Boot partition"
+#~ msgstr "Іске қосу бөлімі"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Бут файлдары мен бутлоадер секторлары ауыстырылуы мүмкін."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Дайындалған бөлімдерді пайдаланыңыз"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Пернетақтаны сынау үшін осында теріңіз"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Желілерді сканерлеу"
+
+#~ msgid "Power Off"
+#~ msgstr "Өшіру"

@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Restartar"
+
+msgid "Shut down"
+msgstr "Extinguez"
+
+msgid "Installer request too large"
+msgstr "Instalero-petado tro granda"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Altra UFlinux instalado jam esas en kurso"
+
 msgid "Unsupported drive"
 msgstr "Neapogita disko"
 
@@ -30,18 +42,6 @@ msgstr "Ne povis verificar la disponebleso dil disk"
 msgid "Invalid installer request"
 msgstr "Nevalida instalero-petado"
 
-msgid "The boot partition must be FAT32"
-msgstr "La boot-particion devas esar FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC bezonas PReP boot-particion"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Ne povas inspektar la BIOS particioni"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "La disk ne havas kompatibla BIOS boot-dispozajo"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Disko chanjesis pos la revizio; revizez la stokilo denove"
 
@@ -53,9 +53,6 @@ msgstr "La celi-particion chanjesis"
 
 msgid "Unsupported filesystem"
 msgstr "Neapogita filesistemo"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Altra UFlinux instalado jam esas en kurso"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "La instalero-backend bezonas la UFlinux viva sesiono"
@@ -96,9 +93,6 @@ msgstr "Finante la instalado"
 msgid "Installation complete"
 msgstr "Instalado kompleta"
 
-msgid "Installer request too large"
-msgstr "Instalero-petado tro granda"
-
 msgid "Invalid backend operation"
 msgstr "Nevalida backend-operaco"
 
@@ -132,16 +126,11 @@ msgstr "Arkiteturo o firmware-modo ne suportata"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Selektez disko kun spaco por 8 GiB radiko e la boot-particioni"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Selektez separata kompatibla radiko e boot-particioni sur la selektita disko"
+msgid "Unsupported storage mode"
+msgstr "Nesubtenata stokada reĝimo"
 
 msgid "Select an available drive"
 msgstr "Selektez disponebla disko"
-
-msgid "Select a prepared root partition"
-msgstr "Selektez preparita radiko-particiono"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Elektez valida regiono e klavolado"
@@ -161,14 +150,16 @@ msgstr "Disko"
 msgid "Installation method"
 msgstr "Instala metodo"
 
-msgid "Root filesystem"
-msgstr "Radika filesistemo"
+msgid "Erase disk and install UFlinux"
+msgstr "Forigar la diskosuro e instalar UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistemo kaj hejmo kunhavas disponeblan spacon sur apartaj XFS-maldikaj "
+"volumoj."
 
 msgid "Boot layout"
 msgstr "Boot-dispozico"
-
-msgid "Root and boot"
-msgstr "Radiko e boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI sistem-particiono (1 GiB)"
@@ -204,6 +195,13 @@ msgid "None"
 msgstr "Nula"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux elŝutos la NVIDIA-stirilon. Rekomencu post agordo por uzi ĝin. La "
+"norma kernelo restas disponebla en la ŝargomenuo."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -216,11 +214,52 @@ msgstr "Senretala. Instalez la NVIDIA drivero pos en Aglaji."
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA grafiko detektita"
 
+msgid "Invalid user name"
+msgstr "Nevalida uzantonomo"
+
+msgid "Invalid hostname"
+msgstr "Nevalida gastigantonomo"
+
+msgid "Invalid display name"
+msgstr "Nevalida montrata nomo"
+
+msgid "Invalid password"
+msgstr "Nevalida pasvorto"
+
 msgid "Could not inspect disks."
 msgstr "Ne povis inspektar la diskis."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalado falis. La celo povas esar ne kompleta."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "Savita retala konfiguri e kredencali esos kopiata a ca komputero."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Ne povis transferar savita retala konfiguri. Konfigurar vua konekto en "
+"Konfiguri."
+
+msgid "OEM installation"
+msgstr "OEM-instalo"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Instalez UFlinux nun. La proprietanto konfiguros sua konto, linguo ed "
+"aplikuri dum la unesma starto."
+
+msgid "Shut Down"
+msgstr "Extingar"
+
+msgid "Network unavailable"
+msgstr "Reto ne disponebla"
+
+msgid "Connection failed. Try again."
+msgstr "Konektado falis. Provu de novo."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -314,6 +353,9 @@ msgstr "Instalante programari"
 msgid "Configuring the system"
 msgstr "Konfigurante la sistemo"
 
+msgid "Display language"
+msgstr "Montra linguo"
+
 msgid "Open Live Shell"
 msgstr "Uvertar viva shelo"
 
@@ -325,12 +367,6 @@ msgstr "Seguar la linguo de la ekrano"
 
 msgid "Find a city or time zone"
 msgstr "Trovar urbo o horozono"
-
-msgid "Root partition"
-msgstr "Radikala partiono"
-
-msgid "Boot partition"
-msgstr "Botala partiono"
 
 msgid "Looking for disks…"
 msgstr "Serchante disketi…"
@@ -386,17 +422,11 @@ msgstr "› Revidez la diskachangi · ←→ Rulizez"
 msgid "  Review disk changes"
 msgstr "  Revidez la diskachangi"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "La boot-faji e la boot-rejoni povus esar remplasata."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Omna datumi sur la selektita diskosuro esus forigata."
 
 msgid "No matching time zones"
 msgstr "Nula konformanta horizono"
-
-msgid "Display language"
-msgstr "Montra linguo"
 
 msgid "Use the live system from the command line."
 msgstr "Uzitez la viva sistemo de la komandolinio."
@@ -442,11 +472,17 @@ msgstr "Tradukuro disponebla"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Movar · Enter Selektar · Esc Abrogez"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Forigar la diskosuro e instalar UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "La klaviatur-dispozo ne disponeblas"
 
-msgid "Use prepared partitions"
-msgstr "Uzitez la preparita partioni"
+msgid "Connect to a network"
+msgstr "Konektar a reto"
+
+msgid "Network"
+msgstr "Reto"
+
+msgid "Continue offline"
+msgstr "Dumirar sen reto"
 
 msgid "Try UFlinux"
 msgstr "Provezar UFlinux"
@@ -459,6 +495,12 @@ msgstr "Detali pri la instalado"
 
 msgid "Steps"
 msgstr "Pasi"
+
+msgid "Return to installer"
+msgstr "Retroirar a la instalilo"
+
+msgid "Power"
+msgstr "Potenco"
 
 msgid "Regional preview"
 msgstr "Regionala antocopo"
@@ -491,165 +533,20 @@ msgstr "Serchez segun nomo o kodo"
 msgid "Clear search"
 msgstr "Nulesar la sercho"
 
-msgid "Keyboard layout unavailable"
-msgstr "La klaviatur-dispozo ne disponeblas"
-
 msgid "Partially translated · English fallback"
 msgstr "Partiale traduktita · Angla rezervo"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux uzos Angla linguo qua ne havas tradukto"
 
-msgid "Install UFlinux on this computer"
-msgstr "Instalez UFlinux sur ca komputero"
-
-
-msgid "Invalid user name"
-msgstr "Nevalida uzantonomo"
-
-msgid "Invalid hostname"
-msgstr "Nevalida gastigantonomo"
-
-msgid "Invalid display name"
-msgstr "Nevalida montrata nomo"
-
-msgid "Invalid password"
-msgstr "Nevalida pasvorto"
-
-msgid "OEM installation"
-msgstr "OEM-instalo"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Instalez UFlinux nun. La proprietanto konfiguros sua konto, linguo ed "
-"aplikuri dum la unesma starto."
-
-msgid "Shut Down"
-msgstr "Extingar"
-
-msgid "Type here to test your keyboard"
-msgstr "Skribez hike por testar vua klavaro"
-
-msgid "Setup is not pending"
-msgstr "La instalado ne atendas"
-
-msgid "Setup complete"
-msgstr "Instalado kompleta"
-
-msgid "Get Started"
-msgstr "Komencar"
-
-msgid "Finish setup"
-msgstr "Finar la instalado"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr ""
-"La instalado esas aktiva sur altra konsolo. Finu tie o revenu a la bon-"
-"venko."
-
-msgid "Continue"
-msgstr "Dumirar"
-
-msgid "Connect to a network"
-msgstr "Konektar a reto"
-
-msgid "Getting ready"
-msgstr "Preparante"
-
-msgid "Network unavailable"
-msgstr "Reto ne disponebla"
-
-msgid "Connection failed. Try again."
-msgstr "Konektado falis. Provu de novo."
-
-msgid "Connect"
-msgstr "Konektar"
-
-msgid "Turn on Wi-Fi"
-msgstr "Aktivar Wi-Fi"
-
-msgid "Scan for networks"
-msgstr "Skanar por reti"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "Dumirar sen reto"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"La instalado dumiros en Angla. Via skribotabulo uzos la choizita linguo."
-
-msgid "Sign in with your new account to continue."
-msgstr "Enskribez per via nova konto por dumirar."
-
-msgid "UFlinux Setup"
-msgstr "UFlinux Agordado"
-
-msgid "Power"
-msgstr "Potenco"
-
-msgid "Restart"
-msgstr "Restartar"
-
-msgid "Choose your language to get started."
-msgstr "Choizez via linguo por komencar."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "Choizez kom datumi, hori e nombri aparas."
-
-msgid "Try your keyboard before entering a password."
-msgstr "Provezez via klavaro ante enligar pasfrazo."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr "Konektez nun por telecharger programi, o continuez sen konekto."
-
-msgid "Use at least eight characters for your password."
-msgstr "Uzez al minime ok karakteri por via pasfrazo."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "Choizez la programi qua vi volas. Vi povas sempre adionar pluse pos."
-
-msgid "Select a setting to change it."
-msgstr "Selektez agordo por modifikar ol."
-
-msgid "You're all set"
-msgstr "Ol esas prepa"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "Via UFlinux skribotabulo esas prepa."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "Kepeze via komputilo en potenco-estado til la agordado finas."
-
-msgid "Connected"
-msgstr "Konektita"
-
-msgid "Disconnected"
-msgstr "Dekonektita"
+msgid "Connections"
+msgstr "Konekti"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Network"
-msgstr "Reto"
-
-msgid "Return to installer"
-msgstr "Retroirar a la instalilo"
-
-msgid "Power Off"
-msgstr "Extingar"
-
-msgid "Shut down"
-msgstr "Extinguez"
-
-msgid "Connections"
-msgstr "Konekti"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -660,8 +557,8 @@ msgstr "Reto desaktivigita"
 msgid "No network adapters found"
 msgstr "Nula retala adaptatori trovita"
 
-msgid "Refresh"
-msgstr "Rifreskar"
+msgid "Scan"
+msgstr "Skanar"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Uzetez la aparata switcho por aktivar Wi-Fi."
@@ -681,11 +578,11 @@ msgstr "Entrepreno Wi-Fi…"
 msgid "Available networks"
 msgstr "Disponibla reti"
 
-msgid "Scan"
-msgstr "Skanar"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automatale konfiguras kabla konekti."
+
+msgid "Connect"
+msgstr "Konektar"
 
 msgid "Disconnect"
 msgstr "Dekonektar"
@@ -704,14 +601,34 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-konekto"
 
+msgid "Connected"
+msgstr "Konektita"
+
 msgid "Connecting…"
 msgstr "Konektante…"
 
 msgid "Connection failed"
 msgstr "Konekto mizeskabis"
 
+msgid "Disconnected"
+msgstr "Dekonektita"
+
 msgid "Remove"
 msgstr "Forigez"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} esos forigita de la listo. La dosiero quan vu importis restas ibe, "
+"do vu povas risarjar lo."
+
+msgid "Remove this VPN connection?"
+msgstr "Forigar ca VPN-konekto?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "La konfiguraco havas nula valoro [Interface]"
 
 msgid "Open"
 msgstr "Ferar"
@@ -719,12 +636,59 @@ msgstr "Ferar"
 msgid "Import WireGuard configuration"
 msgstr "Importar WireGuard-konfiguro"
 
+msgid "Cannot read the configuration"
+msgstr "Ne povas lektar la konfiguraco"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "La konfiguraco mustas esar teksto UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "La dosiero di konfiguraco esas tro granda"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; on expectis konfiguraco di kliento WireGuard kun [Interface] e "
+"[Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Konfirmar VPN-konekto"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "Revizez la tunelo ante salvar. ConnMan stocas ol e konektas sur peto."
+
+msgid "Name"
+msgstr "Nomo"
+
+msgid "Endpoint host"
+msgstr "Hosto dil finopunto"
+
+msgid "Private key"
+msgstr "Privata klozo"
+
+msgid "Server public key"
+msgstr "Publika klefo dil servilo"
+
+msgid "Tunnel address"
+msgstr "Tunelo-adreso"
+
+msgid "Allowed IPs"
+msgstr "Permisita IP-adresi"
+
+msgid "Preshared key (optional)"
+msgstr "Ante-partagita klozo (ne obligatory)"
+
+msgid "Local port (optional)"
+msgstr "Loka porto (ne obligatory)"
+
+msgid "Endpoint port (optional)"
+msgstr "Finopunto-porto (ne obligatory)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekundi por mantenar la konekto (ne obligatory)"
 
 msgid "Save VPN connection"
 msgstr "Salvar VPN-konekto"
@@ -744,6 +708,12 @@ msgstr "Nula Wi-Fi-reti trovita"
 msgid "No wired connections"
 msgstr "Nula kabla konekti"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} plua reto ne esas listigita"
+msgstr[1] "{count} plua reti ne esas listigita"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentikado"
 
@@ -757,11 +727,30 @@ msgstr "Pasfrazo"
 msgid "Join hidden Wi-Fi"
 msgstr "Konektar a skulta Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Nomo dil reto (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lasez la pasvorto vana por libera reto. La exakta reto-nomo esas necesa."
+
+msgid "Connection"
+msgstr "Konekto"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Aktuala IPv4: {v4}\n"
+"Aktuala IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ne-disponebla"
 
 msgid "Connect automatically"
 msgstr "Automate konektar"
@@ -772,8 +761,33 @@ msgstr "Adresi, DNS e proxo"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adreso"
+
+msgid "Netmask"
+msgstr "Reto-masko"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-kluzo"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adreso"
+
+msgid "Prefix length"
+msgstr "Longeso dil prefixo"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-kluzo"
+
+msgid "DNS servers"
+msgstr "DNS-servili"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Sercho-domini"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -784,6 +798,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxo"
 
+msgid "PAC URL"
+msgstr "URL di PAC"
+
+msgid "Proxy servers"
+msgstr "Proxy-servili"
+
+msgid "Proxy exceptions"
+msgstr "Ecepti di proxy"
+
 msgid "Apply connection settings"
 msgstr "Aplicar konekta parametri"
 
@@ -793,6 +816,38 @@ msgstr "Adiciona ruti…"
 msgid "Forget this connection"
 msgstr "Forgetar ca konekto"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} esos forgetata, kun la pasvorto konservita por lo. Vu devos "
+"riskribar lo por rikonektar."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatike (DHCP)"
+
+msgid "Manual"
+msgstr "Manuale"
+
+msgid "Disabled"
+msgstr "Desaktivigita"
+
+msgid "Automatic"
+msgstr "Automatike"
+
+msgid "Automatic (PAC)"
+msgstr "Automatike (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certifikilo"
+
 msgid "Additional routes"
 msgstr "Adiciona routi"
 
@@ -800,14 +855,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Routi esas konservata por ca konekto e restabligata quan la konekto esas. Nur"
-" routi kreita da UFlinux Parametri esas forjita."
+"Routi esas konservata por ca konekto e restabligata quan la konekto esas. "
+"Nur routi kreita da UFlinux Parametri esas forjita."
+
+msgid "Reading the routes on this connection…"
+msgstr "Legante la routi di ca konekto…"
 
 msgid "Add route"
 msgstr "Adicionar ruto"
 
 msgid "Save additional routes"
 msgstr "Konservar adiciona routi"
+
+msgid "Every route needs a destination address."
+msgstr "Omna voyo postulas adreso di destino."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Voyo-metriko esas integra nombro, exemple 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "La routi jam konservita por ca konekto ne esis lexebla."
+
+msgid "Read the saved routes again"
+msgstr "Rilegar la konservita routi"
+
+msgid "Destination (CIDR)"
+msgstr "Destino (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Kluzo (ne-obligatora)"
+
+msgid "Metric"
+msgstr "Metriko"
 
 msgid "Remove route"
 msgstr "Forigar ruto"
@@ -833,6 +912,9 @@ msgstr "Choizar dokumento…"
 msgid "Import certificate or private key"
 msgstr "Importar atestilo o privata kleo"
 
+msgid "Cannot read certificate"
+msgstr "Ne povas lektar la atestilo"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Entrepriza Wi-Fi"
 
@@ -843,40 +925,620 @@ msgstr ""
 "Servero-verifikado esas necesa. Acirchez la CA-atestilo e la servero-domeno "
 "de via reto-administradoro."
 
+msgid "Network name"
+msgstr "Nomo dil reto"
+
 msgid "Authentication"
 msgstr "Autentikado"
+
+msgid "Identity"
+msgstr "Identeso"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonima identeso (ne-obligatora)"
+
+msgid "Server domain"
+msgstr "Dominio dil servilo"
+
+msgid "CA certificate"
+msgstr "CA-atestilo"
+
+msgid "Client certificate (TLS)"
+msgstr "Kliento-atestilo (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kliento-klozo (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Pasvorto dil klozo (ne-obligatora)"
 
 msgid "Save enterprise profile"
 msgstr "Konservar entrapreza profilo"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pos la konservado, skanez e konektez uzante la konekto-listo. ConnMan "
 "administras la konekto; iwd legas la protektita profilo."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "Savita retala konfiguri e kredencali esos kopiata a ca komputero."
+msgid "Cannot encode system operation"
+msgstr "Ne povas lektar la konfigururo"
+
+msgid "Invalid system response"
+msgstr "Nevalida horzono"
+
+msgid "Settings service is already running"
+msgstr "Agordado-servilo ja kuras"
+
+msgid "The connection is no longer available"
+msgstr "La konekto ne plus esas disponebla"
+
+msgid "Invalid ConnMan properties"
+msgstr "Nevalida konekto"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Nevalida listo di VPN-konekti"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Nevalida listo di VPN-konekti"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Aktivez Wi-Fi ante skanado"
+
+msgid "Connection disappeared"
+msgstr "Konekto mizeskabis"
+
+msgid "Not a networking operation"
+msgstr "Ne reto-operaco"
+
+msgid "Invalid authentication response"
+msgstr "Nevalida autentikigo-respondo"
+
+msgid "Authentication request expired"
+msgstr "Autentikigo necesa"
+
+msgid "Invalid desktop preferences"
+msgstr "Nevalida desktop-preferi"
+
+msgid "Missing parent directory"
+msgstr "Mankanta gepatra dosieruyo"
+
+msgid "Unsupported wallpaper image"
+msgstr "Nesupportata murpapiro-imajo"
+
+msgid "No connected display has a usable mode"
+msgstr "Nula konektita ekranizi havas uzebla modo"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Fenestro-intervali devas esar inter 0 e 128 pikseli"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Selektez power-saver, balanced o performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Selektez off o auto por mitigations"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Selektez montrar o celar la boot-menuo"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Selektez menu o hidden por boot_menu"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf ne-disponebla"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Ne povis transferar savita retala konfiguri. Konfigurar vua konekto en "
-"Konfiguri."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "La skulta reto ne trovesis. Kontrolez lua nomo, signalo e radio-stado, e pose skanesitez iterume."
 
-msgid "Unsupported storage mode"
-msgstr "Nesubtenata stokada reĝimo"
+msgid "VPN is unavailable"
+msgstr "Audio ne es disponebla"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"Sistemo kaj hejmo kunhavas disponeblan spacon sur apartaj XFS-maldikaj "
-"volumoj."
+msgid "Incomplete split"
+msgstr "Divido nekompleta"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Chaque plakto bezonas almenau 10% del larjeso e alteso"
+
+msgid "Invalid split ratio"
+msgstr "Nevalida divido-proporciono"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Aranjamento povas havar til 12 plakti"
+
+msgid "Unexpected extra tiles"
+msgstr "Neexpectita extra plakti"
+
+msgid "Invalid activation sensitivity"
+msgstr "Nevalida aktivigo-senteso"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Til 24 aranjamenti esas suportata"
+
+msgid "Keep at least one layout visible"
+msgstr "Gardez almenau un aranjamento videbla"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Usez aranjamento-nomo de 1–48 karakteri"
+
+msgid "Choose a different layout name"
+msgstr "Selektez altra nomo di aranjamento"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Duopligez predefino por modifikar ol"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Dividez la aranjamento en almenau du plakti"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Selektez procento de 0 til 100"
+
+msgid "Invalid connection"
+msgstr "Nevalida konekto"
+
+msgid "Invalid Bluetooth device"
+msgstr "Nevalida Bluetooth-aparataro"
+
+msgid "Invalid VPN connection"
+msgstr "Nevalida VPN-konekto"
+
+msgid "Unsupported address property"
+msgstr "Nesupportata adreso-proprietato"
+
+msgid "Unsupported address method"
+msgstr "Nesupportata adreso-metodo"
+
+msgid "Address family does not match"
+msgstr "Adresofamilio ne kongruas"
+
+msgid "A manual address is required"
+msgstr "Manuala adreso esas bezonata"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Selektez IPv6-prefixo inter 0 e 128"
+
+msgid "A netmask is required"
+msgstr "Adreso esas bezonata"
+
+msgid "Invalid netmask"
+msgstr "Transfero nevalida"
+
+msgid "Netmask must be contiguous"
+msgstr "Reto-masko devas esar kontinua"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS-servili devas esar IP-adresi"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Nevalida sercho-dominio; usez nomi ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Nevalida proxy-metodo"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Proxy-konfigurado devas uzar URL HTTP o HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Nevalida proxy-servilo; inkluzita kredentialesi ne esas suportata"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Uzez destino en CIDR-notaco"
+
+msgid "Invalid route destination"
+msgstr "Nevalida routo-prefixo"
+
+msgid "Invalid route prefix"
+msgstr "Nevalida routo-prefixo"
+
+msgid "Invalid route gateway"
+msgstr "Nevalida routo-prefixo"
+
+msgid "Route and gateway address families differ"
+msgstr "Routo- e gateway-adresofamilii diferi"
+
+msgid "Display list changed; refresh and try again"
+msgstr "La listo di ekranii changeis; aktualizitez e probitez iterum"
+
+msgid "At least one display must remain enabled"
+msgstr "Almenau un ekrano devas restar aktiva"
+
+msgid "Duplicate display"
+msgstr "Duopligar la ekrano"
+
+msgid "Unknown display"
+msgstr "Audio-porto nekonocata"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Nevalida skalo, orientizo o poziciono di ekrano"
+
+msgid "Choose an advertised display mode"
+msgstr "Selektez anuncata ekrano-modo"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR-kontrolo ne esas disponebla sur ca kompozilo"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID devas kontener 1–32 bayti"
+
+msgid "Unsupported enterprise method"
+msgstr "Nesupportata enterprise-metodo"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Ca-certifiko e dominio di autentikigo-servilo esas bezonata"
+
+msgid "Invalid enterprise credential field"
+msgstr "Nevalida enterprise-kredentialeso-kampo"
+
+msgid "An identity is required"
+msgstr "Identeso esas bezonata"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS postulas klientala certifilo e privata kluvo"
+
+msgid "A password is required"
+msgstr "Pasvorto esas bezonata"
+
+msgid "Certificate/key is too large"
+msgstr "Certifilo/kluvo esas tro granda"
+
+msgid "The VPN connection is no longer available"
+msgstr "La VPN-konekto ne plus esas disponebla"
+
+msgid "Invalid VPN connection list"
+msgstr "Nevalida listo di VPN-konekti"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Donez a la VPN-konekto nomo til 64 karakteri"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "La VPN-extremitato ne esas valid hosto-nomo o adreso"
+
+msgid "Not a VPN action"
+msgstr "Ne VPN-ago"
+
+msgid "Boot configuration is busy"
+msgstr "Boot-konfigurado esas okupata"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Nula boot-eniro trovesis sur la boot-particiono"
+
+msgid "This boot loader has no menu to show"
+msgstr "Ca boot-loader ne havas menuo montranda"
+
+msgid "Monitor worker is unavailable"
+msgstr "Monitor-laboristo faliis"
+
+msgid "Missing monitor worker output"
+msgstr "Monitor-laboristo faliis"
+
+msgid "Monitor worker output failed"
+msgstr "Monitor-laboristo faliis"
+
+msgid "Monitor worker failed"
+msgstr "Monitor-laboristo faliis"
+
+msgid "Invalid monitor worker response"
+msgstr "Nevalida autentikigo-respondo"
+
+msgid "Monitor hardware access requires root"
+msgstr "Adiro a monitor-hardware postulas root"
+
+msgid "Invalid monitor request"
+msgstr "Modo nevalida"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "La monitoro retrodonis nevalida lumizeso-intervalo"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "La monitoro ne expozas skribebla kontrolo por ca funkcionalo"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Valoro esas exter la suportata monitoro-kontrolo-intervalo"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "La monitoro deskonektis o sua identeso changesis"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "La monitoro ne aplikis la postulata lumizeso"
+
+msgid "This profile does not match the selected display"
+msgstr "Ca profilo ne kongruas kun la elektita ekrano"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "La profilo kontenas duopigita monitoro-funcionalo"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "La profilo kontenas funcionalo qua ne esas restaurebla"
+
+msgid "A driver operation is already running"
+msgstr "Agordado-servilo ja kuras"
+
+msgid "PC setup is not pending"
+msgstr "PC-preparado ne esas pendanta"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Preparado di NVIDIA-initramfs postulas root sur x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA-kernelo mankas"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Nevalida servado o percorso di elemento"
+
+msgid "Invalid initramfs path"
+msgstr "Nevalida servado o percorso di elemento"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA-initramfs mankas"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Transito di NVIDIA-boot-eniri postulas root"
+
+msgid "No GRUB configuration was found"
+msgstr "Boot-konfigurado esas okupata"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Instalez la NVIDIA-pelilo ante modifikar GPU-desblokado"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "La boot-entradi ne aspektas kom UFlinux-konfigurado"
+
+msgid "The boot menu generator produced no entries"
+msgstr "La boot-menuojenatoro produktis nula eniri"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "La NVIDIA Standard boot-eneiro ne trovesis"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "La NVIDIA-boot-eniri kontenas nevalida GPU-desblokado-celo"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Nula autorizo-regulo esas definita por ca operaco"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Administral autorizo esis refuzita o nuligita"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "La sistemo-servilo devas esar aktivigita per D-Bus kom root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Desaktivez automatala horo ante agordar la horlojo"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Dato devas esar inter 1970 e 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "La kernelo refuzis la horlojo-modifiko"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux elŝutos la NVIDIA-stirilon. Rekomencu post agordo por uzi ĝin. La "
-"norma kernelo restas disponebla en la ŝargomenuo."
+"Usez SSID de 1–32 bayti e pasvorto de 8–63 karakteri, o nula pasvorto por "
+"aperta reto"
+
+msgid "Unknown operation"
+msgstr "Nekonocata operaco"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Selektez instalita IANA-tem-zono"
+
+msgid "Timezone data is unavailable"
+msgstr "Audio ne es disponebla"
+
+msgid "Unknown timezone"
+msgstr "Nekonocata operaco"
+
+msgid "Invalid timezone data"
+msgstr "Nevalida tem-zono-datumoi"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Protektita stando-dosieruyo ne devas esar simbolala ligilo"
+
+msgid "Invalid certificate path"
+msgstr "Nevalida servado o percorso di elemento"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Nevalida identifikilo di protektita certifilo"
+
+msgid "Power management is busy"
+msgstr "La administrado di potenteso esas okupata"
+
+msgid "TLP is not installed"
+msgstr "TLP ne esas instalita"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP ne reportis la postulata energio-profilo"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Suspend ne esas disponebla sur ca sistemo; selektez Extingar o Ne facarulo"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Suspend ne esas disponebla sur ca sistemo"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Ne eblas inspektar la energio-inhibitori dil sistemo"
+
+msgid "A running application is blocking this power action"
+msgstr "Kuranta aplikajo blokizas ca energio-ago"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "La CUPS test-pagino mankas en ca imajo"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Usez imprimilo-nomo de 1 til 127 karakteri"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Nomo di imprimilo devas komencar per litero o cifero"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "Uzez nur literi, cifri, punto, undersigno o hyphen en imprimilo-nomo"
+
+msgid "The device address is not usable"
+msgstr "La aparataro-adreso ne esasuzebla"
+
+msgid "Choose a supported device address from the list"
+msgstr "Selektez de la listo suportata aparataro-adreso"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS refuzis la imprimilo. Kontrola la adreso e proba iterum."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Ne eblas preparar la skanilo-konfigurado"
+
+msgid "Invalid ConnMan service list"
+msgstr "Nevalida listo di VPN-konekti"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Til 32 extra routi po konekto esas suportata"
+
+msgid "Route worker unavailable"
+msgstr "Reto ne disponebla"
+
+msgid "Route worker failed"
+msgstr "Monitor-laboristo faliis"
+
+msgid "Simulated authorization loss"
+msgstr "Simulita perdo di autorizo"
+
+msgid "Invalid network interface"
+msgstr "Transfero nevalida"
+
+msgid "Network interface disappeared"
+msgstr "Reto-interfaco disparis"
+
+msgid "Invalid route"
+msgstr "Modo nevalida"
+
+msgid "Invalid prefix"
+msgstr "Nevalida routo-prefixo"
+
+msgid "Invalid gateway"
+msgstr "IPv4-kluzo"
+
+msgid "No route acknowledgement received"
+msgstr "Routo-konfirmo ne recevis"
+
+msgid "An equivalent route already exists"
+msgstr "Equivala routo ja existas"
+
+msgid "Install UFlinux on this computer"
+msgstr "Instalez UFlinux sur ca komputero"
+
+#~ msgid "Refresh"
+#~ msgstr "Rifreskar"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "La boot-particion devas esar FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC bezonas PReP boot-particion"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "La disk ne havas kompatibla BIOS boot-dispozajo"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Selektez separata kompatibla radiko e boot-particioni sur la selektita "
+#~ "disko"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Selektez preparita radiko-particiono"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Radika filesistemo"
+
+#~ msgid "Root and boot"
+#~ msgstr "Radiko e boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Radikala partiono"
+
+#~ msgid "Boot partition"
+#~ msgstr "Botala partiono"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "La boot-faji e la boot-rejoni povus esar remplasata."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Uzitez la preparita partioni"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Skribez hike por testar vua klavaro"
+
+#~ msgid "Setup complete"
+#~ msgstr "Instalado kompleta"
+
+#~ msgid "Get Started"
+#~ msgstr "Komencar"
+
+#~ msgid "Finish setup"
+#~ msgstr "Finar la instalado"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr ""
+#~ "La instalado esas aktiva sur altra konsolo. Finu tie o revenu a la bon-"
+#~ "venko."
+
+#~ msgid "Continue"
+#~ msgstr "Dumirar"
+
+#~ msgid "Getting ready"
+#~ msgstr "Preparante"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "Aktivar Wi-Fi"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Skanar por reti"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "La instalado dumiros en Angla. Via skribotabulo uzos la choizita linguo."
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "Enskribez per via nova konto por dumirar."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "UFlinux Agordado"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "Choizez via linguo por komencar."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "Choizez kom datumi, hori e nombri aparas."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "Provezez via klavaro ante enligar pasfrazo."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr "Konektez nun por telecharger programi, o continuez sen konekto."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "Uzez al minime ok karakteri por via pasfrazo."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr ""
+#~ "Choizez la programi qua vi volas. Vi povas sempre adionar pluse pos."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "Selektez agordo por modifikar ol."
+
+#~ msgid "You're all set"
+#~ msgstr "Ol esas prepa"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "Via UFlinux skribotabulo esas prepa."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "Kepeze via komputilo en potenco-estado til la agordado finas."
+
+#~ msgid "Power Off"
+#~ msgstr "Extingar"

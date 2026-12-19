@@ -81,7 +81,7 @@ impl Desktop {
     }
     pub fn layer(&self) -> crate::Result<String> {
         if self.search > 2 || self.reduced_motion > 2 || self.corner > 3 || self.delay > 1000 {
-            return Err("Invalid desktop preferences".into());
+            return Err(crate::mark("Invalid desktop preferences").into());
         }
         let position =
             ["top-left", "top-right", "bottom-left", "bottom-right"][self.corner as usize];

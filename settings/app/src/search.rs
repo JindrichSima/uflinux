@@ -1,242 +1,27 @@
 //! The index contains strings only. Resolve a target against the active page
 //! after activation, including when the initial snapshot has not arrived yet.
 use crate::{
-    app::{App, PAGES},
+    app::App,
     widgets::{page_icon, tr},
 };
 use adw::prelude::*;
 use settings_core::Displays;
 use std::{cell::RefCell, rc::Rc};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Destination {
-    page: &'static str,
-    target: &'static str,
+/// The shared index lives with the page table it resolves against.
+use crate::app::search_index::{Destination, index, rank, vrr_monitor};
+
+/// Marks a literal as interface text for the message extractor; see `app/src/pages/mod.rs`.
+const fn mark(text: &str) -> &str {
+    text
 }
 
-const fn mark(s: &str) -> &str { s }
-
-// Page id, displayed result, native row/group title or stack child, aliases.
-#[rustfmt::skip]
-const SETTINGS: &[(&str,&str,&str,&str)] = &[
-    ("network", mark("Wi-Fi"), "wifi", mark("wifi wireless internet scan hidden enterprise dns proxy routes addressing")),
-    ("network", mark("Ethernet"), "ethernet", mark("wired lan internet dns proxy ip address routes")),
-    ("bluetooth", mark("Add device"), "Bluetooth", mark("pair scan connect devices headphones earbuds radio noise cancelling anc")),
-    ("bluetooth", mark("Receive files"), "Bluetooth", mark("send transfer obex sharing")),
-    ("network", mark("VPN"), "vpn", mark("wireguard import tunnel")),
-    ("displays", mark("Display arrangement"), "Display layout", mark("monitors screen position layout drag")),
-    ("displays", mark("Resolution and refresh rate"), "Resolution and refresh rate", mark("screen frequency hz")),
-    ("displays", mark("Scale"), "Scale", mark("zoom dpi size")),
-    ("displays", mark("Orientation"), "Orientation", mark("rotation rotate")),
-    ("displays", mark("Variable refresh rate"), "Variable refresh rate", mark("vrr adaptive sync")),
-    ("displays", mark("Brightness"), "Brightness", mark("backlight ddc")),
-    ("audio", mark("Output volume"), "output", mark("sound speakers headphones mute balance playback")),
-    ("audio", mark("Microphone"), "input", mark("sound mic input volume mute recording")),
-    ("audio", mark("Mute microphone"), "Mute microphone", mark("mic input")),
-    ("audio", mark("Mute output"), "Mute output", mark("sound speakers")),
-    ("audio", mark("Device profiles"), "Device profiles", mark("sound cards output")),
-    ("audio", mark("Application volume"), "Applications", mark("mixer stream playback")),
-    ("power", mark("Battery"), "Battery", mark("charge energy")),
-    ("power", mark("Power mode"), "Power mode", mark("saver balanced performance profile tlp")),
-    ("power", mark("Power button"), "Power button", mark("press shutdown suspend")),
-    ("power", mark("Inactivity"), "Inactivity", mark("idle sleep dim screen suspend timeout displays")),
-    ("performance", mark("CPU vulnerability mitigations"), "Workarounds for CPU vulnerabilities", mark("vulnerabilities speculative spectre meltdown security speed slowdown restart")),
-    ("performance", mark("Startup menu"), "Show the boot menu", mark("boot recovery console firmware")),
-    ("default-apps", mark("Web browser"), "Web browser", mark("internet http https")),
-    ("default-apps", mark("Email"), "Email", mark("mail mailto")),
-    ("default-apps", mark("File manager"), "File manager", mark("files folders directory")),
-    ("default-apps", mark("Text"), "Text", mark("editor documents")),
-    ("default-apps", mark("PDF"), "PDF", mark("viewer documents")),
-    ("default-apps", mark("Images"), "Images", mark("photos pictures")),
-    ("default-apps", mark("Music"), "Music", mark("player audio")),
-    ("default-apps", mark("Video"), "Video", mark("player movies")),
-    ("default-apps", mark("Other file types"), "Other file types", mark("mime associations extensions")),
-    ("language", mark("Display language"), "Display language", mark("language locale translation")),
-    ("language", mark("Regional formats"), "Regional formats", mark("region date number format currency")),
-    ("language", mark("Keyboard layout"), "Keyboard layout", mark("keyboard layout variant input")),
-    ("datetime", mark("Automatic date and time"), "Automatic date and time", mark("clock sntp synchronization sync")),
-    ("datetime", mark("Time zone"), "Region / city", mark("timezone region city")),
-    ("datetime", mark("Time servers"), "Time servers", mark("ntp sntp")),
-    ("datetime", mark("Manual date and time"), "Manual date and time", mark("clock calendar set time")),
-    ("appearance", mark("Style"), "Style", mark("theme dark light color scheme")),
-    ("appearance", mark("Background"), "Background", mark("wallpaper desktop picture solid color photo")),
-    ("appearance", mark("Image fit"), "Fit", mark("crop stretch tile")),
-    ("desktop", mark("Search"), "Search", mark("files apps launcher box icon hidden")),
-    ("desktop", mark("Show search in Start menu"), "Show search in Start menu", mark("launcher box hide show")),
-    ("desktop", mark("Overview button"), "Overview button", mark("windows spread super tab")),
-    ("desktop", mark("Show desktop button"), "Show desktop button", mark("minimize restore super d")),
-    ("desktop", mark("Running apps"), "Running apps", mark("current all taskbar workspaces")),
-    ("desktop", mark("Include files"), "Include files", mark("documents folders index")),
-    ("desktop", mark("Include hidden files"), "Include hidden files", mark("dotfiles")),
-    ("desktop", mark("Search file contents"), "Search file contents", mark("index full text")),
-    ("desktop", mark("Desktops"), "Desktops", mark("dynamic single virtual workspaces")),
-    ("desktop", mark("Open Overview from a hot corner"), "Open Overview from a hot corner", mark("overview mouse")),
-    ("desktop", mark("Hot corner"), "Hot corner", mark("position top left right bottom")),
-    ("desktop", mark("Corner delay (ms)"), "Corner delay (ms)", mark("delay milliseconds")),
-    ("desktop", mark("Reduced motion"), "Reduced motion", mark("animation accessibility software rendering")),
-    ("desktop", mark("Open windows"), "Open windows", mark("animations")),
-    ("desktop", mark("Close windows"), "Close windows", mark("animations")),
-    ("desktop", mark("Minimize and restore"), "Minimize and restore", mark("animations")),
-    ("desktop", mark("Switch desktops"), "Switch desktops", mark("workspace animation slide")),
-    ("desktop", mark("Overview"), "Overview", mark("spread windows animation")),
-    ("desktop", mark("Shell popups"), "Shell popups", mark("menu animation")),
-    ("tiling", mark("Tiling flyout"), "Tiling flyout", mark("snap layouts windows drag top assistant")),
-    ("tiling", mark("Show drag indicator"), "Show drag indicator", mark("window tiling guide")),
-    ("tiling", mark("Activation sensitivity"), "Activation sensitivity", mark("tiling trigger")),
-    ("tiling", mark("Placement preview"), "Placement preview", mark("snap highlight")),
-    ("tiling", mark("Window gaps"), "Window gaps", mark("space padding margins")),
-    ("tiling", mark("Open with Super+Z"), "Open with Super+Z", mark("keyboard shortcut snap layouts")),
-    ("tiling", mark("Layouts"), "Layouts", mark("custom layout editor create tiles split")),
-    ("screen-capture", mark("Screenshots"), "Screenshots", mark("print screen")),
-    ("screen-capture", mark("Image format"), "Image format", mark("screenshot png webp jpeg")),
-    ("screen-capture", mark("Save location"), "Save location", mark("screenshot folder recording directory path")),
-    ("screen-capture", mark("Copy to clipboard"), "Copy to clipboard", mark("screenshot paste")),
-    ("screen-capture", mark("Include mouse cursor"), "Include mouse cursor", mark("pointer screenshot")),
-    ("screen-capture", mark("Flash screen when capturing"), "Flash screen when capturing", mark("flash screenshot")),
-    ("screen-capture", mark("Delay before capture"), "Delay before capture (seconds)", mark("timer screenshot")),
-    ("screen-capture", mark("Capture target"), "Capture target", mark("area window recording")),
-    ("screen-capture", mark("Audio source"), "Audio", mark("microphone recording")),
-    ("appearance", mark("Window previews"), "Window previews", mark("taskbar thumbnails alt tab")),
-    ("screen-capture", mark("Video quality"), "Video quality", mark("recording bitrate")),
-    ("screen-capture", mark("Frame rate"), "Frame rate (frames per second)", mark("fps video recording")),
-    ("screen-capture", mark("Screen recording"), "Screen recording", mark("video audio capture")),
-    ("screen-capture", mark("Advanced recording"), "Advanced", mark("video codec container encoding")),
-    ("screen-capture", mark("Recorder backend"), "Backend", mark("gpu screen recorder")),
-    ("screen-capture", mark("Keyboard shortcuts"), "Keyboard shortcuts", mark("printscreen keys")),
-    ("remote-desktop", mark("Share this desktop"), "Share this desktop", mark("rdp connect server")),
-    ("remote-desktop", mark("Moonlight"), "Moonlight", mark("gamestream pin pairing streaming")),
-    ("remote-desktop", mark("Connectivity"), "Connectivity", mark("rdp port web https")),
-    ("remote-desktop", mark("Certificate"), "Certificate", mark("tls key security")),
-    ("remote-desktop", mark("Codecs"), "Codecs", mark("video compression hardware acceleration")),
-    ("remote-desktop", mark("Sessions"), "Sessions", mark("connected clients disconnect")),
-    ("printing", mark("Printers"), "Printers", mark("printer cups queue add test page")),
-    ("printing", mark("Scanners"), "Scanners", mark("scan document sane")),
-    ("printing", mark("Sharing and discovery"), "Sharing and discovery", mark("printer network share")),
-    ("nvidia", mark("NVIDIA driver"), "Install the NVIDIA driver", mark("gpu graphics nouveau open kernel module turing cuda geforce quadro")),
-    ("nvidia", mark("NVIDIA graphics cards"), "NVIDIA graphics cards", mark("gpu hardware compatibility")),
-    ("about", mark("Hardware"), "Hardware", mark("system information memory ram processor cpu storage")),
-    ("about", mark("Software"), "Software", mark("distribution linux kernel version")),
-    ("about", mark("Graphics"), "Graphics", mark("renderer displays monitors")),
-];
-
-struct Entry {
-    destination: Destination,
-    name: String,
-    parent: String,
-    label: String,
-    words: String,
-}
-fn normalize(text: &str) -> String {
-    text.to_lowercase()
-        .replace(['‐', '‑', '-'], "")
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|s| !s.is_empty())
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-fn index() -> Vec<Entry> {
-    let mut entries = Vec::new();
-    for &(page, title) in PAGES {
-        let parent = tr(title).to_string();
-        let mut add = |title: &str, target, aliases: &str| {
-            let name = tr(title).to_string();
-            let label = normalize(&name);
-            let words = normalize(&format!(
-                "{label} {title} {} {aliases} {parent}",
-                tr(aliases)
-            ));
-            entries.push(Entry {
-                destination: Destination { page, target },
-                name,
-                parent: parent.clone(),
-                label,
-                words,
-            });
-        };
-        add(title, "", page);
-        for &(id, label, target, aliases) in SETTINGS {
-            if id == page {
-                add(label, target, aliases);
-            }
-        }
-    }
-    entries
-}
-
-// One insertion, deletion, substitution or transposition. Bound the work on
-// pasted text and avoid fuzzy matches for short terms like IP or VRR.
-fn close(a: &str, b: &str) -> bool {
-    if a.len() < 5 || a.len().abs_diff(b.len()) > 1 || !a.is_ascii() || !b.is_ascii() {
-        return false;
-    }
-    let (a, b) = if a.len() >= b.len() {
-        (a.as_bytes(), b.as_bytes())
-    } else {
-        (b.as_bytes(), a.as_bytes())
-    };
-    let i = a.iter().zip(b).take_while(|(a, b)| a == b).count();
-    if a.len() != b.len() {
-        return a[i + 1..] == b[i..];
-    }
-    i == a.len()
-        || a[i + 1..] == b[i + 1..]
-        || (i + 1 < a.len() && a[i] == b[i + 1] && a[i + 1] == b[i] && a[i + 2..] == b[i + 2..])
-}
-fn rank(entries: &[Entry], query: &str) -> Vec<usize> {
-    if query.len() > 512 {
-        return vec![];
-    }
-    let query = normalize(query);
-    if query.is_empty() {
-        return vec![];
-    }
-    let mut results = Vec::new();
-    for (i, e) in entries.iter().enumerate() {
-        let score = if e.label == query {
-            0
-        } else if e.label.starts_with(&query) {
-            1
-        } else {
-            let score = query
-                .split_whitespace()
-                .map(|q| {
-                    if e.label.split_whitespace().any(|w| w == q) {
-                        2
-                    } else if e.words.split_whitespace().any(|w| w == q) {
-                        3
-                    } else if e.words.split_whitespace().any(|w| w.starts_with(q)) {
-                        4
-                    } else if e.words.contains(q) {
-                        5
-                    } else if e.words.split_whitespace().any(|w| close(q, w)) {
-                        6
-                    } else {
-                        7
-                    }
-                })
-                .max()
-                .unwrap_or(7);
-            if score == 7 {
-                continue;
-            }
-            score
-        };
-        results.push((score, i));
-    }
-    results.sort_unstable();
-    results.into_iter().map(|(_, i)| i).collect()
-}
-
-fn vrr_monitor<'a>(displays: &'a Displays, selected: Option<&str>) -> Option<&'a str> {
-    if !displays.available {
-        return None;
-    }
-    displays
-        .outputs
-        .iter()
-        .filter(|o| o.adaptive_sync_control)
-        .min_by_key(|o| (Some(o.name.as_str()) != selected, !o.enabled))
-        .map(|o| o.name.as_str())
+thread_local! {
+    /// Where each visible result row leads, keyed by the row widget. The list is
+    /// rebuilt whole, so the table is emptied with it and a freed widget can never
+    /// be read as a row of a later list.
+    static ROWS: RefCell<std::collections::HashMap<usize, Destination>> =
+        RefCell::new(std::collections::HashMap::new());
 }
 
 pub fn refresh_availability(app: &App, previous: &Displays, current: &Displays) {
@@ -257,7 +42,6 @@ pub fn install(
 ) {
     app.search_entry.set(Some(search));
     let entries = Rc::new(std::cell::LazyCell::new(index));
-    let matches = Rc::new(RefCell::new(Vec::new()));
     let list = gtk::ListBox::new();
     list.add_css_class("navigation-sidebar");
     let scroll = gtk::ScrolledWindow::builder()
@@ -269,19 +53,29 @@ pub fn install(
     let (pages, rows, found, index) = (
         sidebar.downgrade(),
         list.downgrade(),
-        matches.clone(),
+        Rc::new(RefCell::new(Vec::new())),
         entries.clone(),
     );
 
+    // The benchmark flag is read once. The handler below runs on every
+    // keystroke, and reading the environment there is the measurement's own
+    // cost, paid even in a release build that never asks for it.
+    static BENCH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let bench = *BENCH.get_or_init(|| std::env::var_os("UFLINUX_SETTINGS_BENCH").is_some());
     let settings = Rc::downgrade(app);
-    search.connect_changed(move |entry| {
+    // One answer per pause in the typing, not one per character. Ranking the whole
+    // index and rebuilding every result row on each keystroke meant that typing
+    // "bluetooth" built the same list ten times and the user read the last one;
+    // the field still echoes what is typed, because only the results wait.
+    let scheduled: Rc<RefCell<Option<glib::SourceId>>> = Rc::new(RefCell::new(None));
+    let pending: Rc<RefCell<Option<String>>> = Rc::new(RefCell::new(None));
+    let run: Rc<dyn Fn(&str)> = Rc::new(move |text| {
         let (Some(pages), Some(rows)) = (pages.upgrade(), rows.upgrade()) else {
             return;
         };
-        let text = entry.text();
-        if !text.is_empty() && std::env::var_os("UFLINUX_SETTINGS_BENCH").is_some() {
+        if !text.is_empty() && bench {
             let started = std::time::Instant::now();
-            entry.add_tick_callback(move |_, _| {
+            rows.add_tick_callback(move |_, _| {
                 eprintln!("UFLINUX_SEARCH_READY_US={}", started.elapsed().as_micros());
                 glib::ControlFlow::Break
             });
@@ -290,7 +84,7 @@ pub fn install(
         if text.is_empty() {
             found.clear();
         } else {
-            *found = rank(&index, &text);
+            *found = rank(&index, text);
             if let Some(app) = settings.upgrade() {
                 let state = app.state.borrow();
                 let vrr = vrr_monitor(&state.displays, None).is_some();
@@ -301,6 +95,9 @@ pub fn install(
                 });
             }
         }
+        // Rows are thrown away and built again, so a row is only ever asked about
+        // while the table that made it is the one on screen.
+        ROWS.with(|rows_by_widget| rows_by_widget.borrow_mut().clear());
         rows.remove_all();
         if text.trim().is_empty() {
             pages.set_visible_child_name("pages");
@@ -342,6 +139,16 @@ pub fn install(
             }
             line.append(&labels);
             rows.append(&line);
+            // The answer travels with the row that shows it. Reading it back by
+            // position meant that a click landing while the list was being rebuilt
+            // opened whatever happened to sit at that number by then.
+            if let Some(row) = rows.last_child() {
+                ROWS.with(|rows_by_widget| {
+                    rows_by_widget
+                        .borrow_mut()
+                        .insert(row.as_ptr() as usize, index[idx].destination);
+                });
+            }
         }
         pages.set_visible_child_name("matches");
         rows.select_row(rows.row_at_index(0).as_ref());
@@ -352,14 +159,42 @@ pub fn install(
             scroll.vadjustment().set_value(0.);
         }
     });
+    let waiting = pending.clone();
+    let answer = run.clone();
+    let armed = scheduled.clone();
+    search.connect_search_changed(move |entry| {
+        let text = entry.text().to_string();
+        // Whatever was armed for the last keystroke answers this one instead.
+        if let Some(id) = armed.borrow_mut().take() {
+            id.remove();
+        }
+        if text.trim().is_empty() {
+            // An empty field is not a query in progress: the pages come back at
+            // once, without waiting out a pause in the typing.
+            *waiting.borrow_mut() = None;
+            answer("");
+            return;
+        }
+        *waiting.borrow_mut() = Some(text);
+        let due = waiting.clone();
+        let answer = answer.clone();
+        *armed.borrow_mut() = Some(glib::timeout_add_local_once(
+            std::time::Duration::from_millis(120),
+            move || {
+                if let Some(text) = due.borrow_mut().take() {
+                    answer(&text);
+                }
+            },
+        ));
+    });
     let weak = Rc::downgrade(app);
     let entry = search.downgrade();
     list.connect_row_activated(move |_, row| {
         let Some(app) = weak.upgrade() else { return };
-        let Some(idx) = matches.borrow().get(row.index() as usize).copied() else {
+        let Some(dest) = ROWS.with(|rows| rows.borrow().get(&(row.as_ptr() as usize)).copied())
+        else {
             return;
         };
-        let dest = entries[idx].destination;
         if let Some(entry) = entry.upgrade() {
             entry.set_text("");
         }
@@ -368,7 +203,13 @@ pub fn install(
         reveal(&app);
     });
     let rows = list.downgrade();
+    let waiting = pending.clone();
+    let answer = run.clone();
     search.connect_activate(move |_| {
+        // Enter is the end of the query, not another keystroke.
+        if let Some(text) = waiting.borrow_mut().take() {
+            answer(&text);
+        }
         if let Some(list) = rows.upgrade()
             && let Some(row) = list.selected_row()
         {
@@ -500,7 +341,7 @@ pub fn reveal(app: &Rc<App>) {
         return;
     }
     let Some(target) = find(&body, dest.target) else {
-        app.toast("This setting is unavailable on this device.");
+        app.toast(mark("This setting is unavailable on this device."));
         return;
     };
     if target.has_css_class("subpage")
@@ -540,6 +381,7 @@ pub fn reveal(app: &Rc<App>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::app::{PAGES, search_index::Destination};
     #[test]
     fn vrr_search_selects_a_capable_monitor_even_when_vrr_is_off() {
         let mut displays = Displays {

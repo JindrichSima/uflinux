@@ -528,23 +528,23 @@ fn parse_color(color: &str) -> (f64, f64, f64) {
     }
 }
 
-fn paint_scale(mode: &str, (w,h): (i32,i32), (iw,ih): (i32,i32)) -> (f64,f64) {
+fn paint_scale(mode: &str, (w, h): (i32, i32), (iw, ih): (i32, i32)) -> (f64, f64) {
     let x = w.max(1) as f64 / iw.max(1) as f64;
     let y = h.max(1) as f64 / ih.max(1) as f64;
     match mode {
-        "stretch" => (x,y),
+        "stretch" => (x, y),
         "fit" => (x.min(y), x.min(y)),
-        "center" | "tile" => (1.,1.),
+        "center" | "tile" => (1., 1.),
         _ => (x.max(y), x.max(y)),
     }
 }
 
 #[test]
 fn capped_wallpapers_fill_the_canvas() {
-    for size in [(4096,1152), (2304,4096), (4096,2304)] {
-        let (x,y) = paint_scale("fill", (5120,2880), size);
+    for size in [(4096, 1152), (2304, 4096), (4096, 2304)] {
+        let (x, y) = paint_scale("fill", (5120, 2880), size);
         assert!(x * size.0 as f64 >= 5120. && y * size.1 as f64 >= 2880.);
-        assert_eq!(x,y);
-        assert_eq!(paint_scale("tile",(5120,2880),size), (1.,1.));
+        assert_eq!(x, y);
+        assert_eq!(paint_scale("tile", (5120, 2880), size), (1., 1.));
     }
 }

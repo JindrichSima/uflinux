@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Rinis"
+
+msgid "Shut down"
+msgstr "Fik"
+
+msgid "Installer request too large"
+msgstr "Kërkesa e instaluesit është shumë e madhe"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Një instalim tjetër UFlinux është tashmë në ekzekutim"
+
 msgid "Unsupported drive"
 msgstr "Njësia e ruajtjes nuk mbështetet"
 
@@ -19,8 +31,7 @@ msgid "Drive is read-only"
 msgstr "Njësia e ruajtjes është vetëm për lexim"
 
 msgid "Drive contains mounted filesystems or live media"
-msgstr ""
-"Njësia e ruajtjes përmban sisteme skedarish të montuara ose media live"
+msgstr "Njësia e ruajtjes përmban sisteme skedarish të montuara ose media live"
 
 msgid "Drive is in use"
 msgstr "Njësia e ruajtjes është në përdorim"
@@ -30,18 +41,6 @@ msgstr "Nuk u verifikua disponueshmëria e njësive të ruajtjes"
 
 msgid "Invalid installer request"
 msgstr "Kërkesë e pavlefshme e instaluesit"
-
-msgid "The boot partition must be FAT32"
-msgstr "Particioni i nisjes duhet të jetë FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC kërkon një particion nisjeje PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Nuk mund të inspektohen particionet BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Njësia e ruajtjes nuk ka asnjë plan nisjeje të përshtatshëm BIOS"
 
 msgid "Disk changed since review; review storage again"
 msgstr "Disku u ndryshua që nga shqyrtimi; shqyrtoni ruajtjen përsëri"
@@ -54,9 +53,6 @@ msgstr "Particioni i synuar u ndryshua"
 
 msgid "Unsupported filesystem"
 msgstr "Sistem skedarish i pambështetur"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Një instalim tjetër UFlinux është tashmë në ekzekutim"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Backend-i i instaluesit kërkon seancën live UFlinux"
@@ -98,9 +94,6 @@ msgstr "Duke përfunduar instalimin"
 msgid "Installation complete"
 msgstr "Instalimi u krye"
 
-msgid "Installer request too large"
-msgstr "Kërkesa e instaluesit është shumë e madhe"
-
 msgid "Invalid backend operation"
 msgstr "Veprim i pavlefshëm i backend-it"
 
@@ -136,17 +129,11 @@ msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr ""
 "Zgjidh një disk me hapësirë për një rrënjë 8 GiB dhe pjesëtarët e nisjes"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Zgjidh pjesëtarë të veçantë dhe të përshtatshëm për rrënjë dhe nisje në "
-"diskun e zgjedhur"
+msgid "Unsupported storage mode"
+msgstr "Modaliteti i ruajtjes i pambështetur"
 
 msgid "Select an available drive"
 msgstr "Zgjidh një disk të disponueshëm"
-
-msgid "Select a prepared root partition"
-msgstr "Zgjidh një pjesëtar rrënjë të përgatitur"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Zgjidh një rajon dhe një shpërndarje tastiere të vlefshme"
@@ -166,14 +153,16 @@ msgstr "Disku"
 msgid "Installation method"
 msgstr "Mënyra e instalimit"
 
-msgid "Root filesystem"
-msgstr "Sistemi i skedarëve rrënjë"
+msgid "Erase disk and install UFlinux"
+msgstr "Fshi diskun dhe instalo UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistemi dhe shtëpia ndajnë hapësirën e disponueshme në vëllime të holla XFS "
+"të veçanta."
 
 msgid "Boot layout"
 msgstr "Shpërndarja e nisjes"
-
-msgid "Root and boot"
-msgstr "Rrënjë dhe nisje"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Pjesëtar sistemi EFI (1 GiB)"
@@ -209,11 +198,18 @@ msgid "None"
 msgstr "Asnjë"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux do të shkarkojë driverin NVIDIA. Rinisni pas konfigurimit për ta "
+"përdorur. Bërthama origjinale mbetet e disponueshme në menunë e nisjes."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux do të shkarkojë drejtpërdrejtuesin NVIDIA dhe do të nisë bërthamën e"
-" tij si parazgjedhje. Bërthama origjinale mbetet e disponueshme në menunë e "
+"UFlinux do të shkarkojë drejtpërdrejtuesin NVIDIA dhe do të nisë bërthamën e "
+"tij si parazgjedhje. Bërthama origjinale mbetet e disponueshme në menunë e "
 "nisjes."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
@@ -222,11 +218,54 @@ msgstr "Pa internet. Instalo drejtpërdrejtuesin NVIDIA më vonë në Cilësimet
 msgid "NVIDIA graphics detected"
 msgstr "U zbulua grafikë NVIDIA"
 
+msgid "Invalid user name"
+msgstr "Emër përdoruesi i pasaktë"
+
+msgid "Invalid hostname"
+msgstr "Emër host i pasaktë"
+
+msgid "Invalid display name"
+msgstr "Emër shfaqjeje i pasaktë"
+
+msgid "Invalid password"
+msgstr "Fjalëkalim i pasaktë"
+
 msgid "Could not inspect disks."
 msgstr "Nuk u mundë inspektimi i disqeve."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalimi dështoi. Synimi mund të jetë i papërfunduar."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Cilësimet e ruajtura dhe kredencialet e rrjetit do të kopjohen në këtë "
+"kompjuter."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"S’u transferuan cilësimet e ruajtura të rrjetit. Konfiguro lidhjen tuaj në "
+"Cilësimet."
+
+msgid "OEM installation"
+msgstr "Instalim OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Instalo UFlinux tani. Pronari do të vendos llogarinë, gjuhën dhe "
+"aplikacionet e tij në nisjen e parë."
+
+msgid "Shut Down"
+msgstr "Fikje"
+
+msgid "Network unavailable"
+msgstr "Rrjeti nuk është i disponueshëm"
+
+msgid "Connection failed. Try again."
+msgstr "Lidhja dështoi. Përpiquni përsëri."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -320,6 +359,9 @@ msgstr "Duke instaluar suita softueri"
 msgid "Configuring the system"
 msgstr "Duke konfiguruar sistemin"
 
+msgid "Display language"
+msgstr "Gjuja e shfaqjes"
+
 msgid "Open Live Shell"
 msgstr "Hap Shell-in Live"
 
@@ -331,12 +373,6 @@ msgstr "Ndiq gjuhën e ekranit"
 
 msgid "Find a city or time zone"
 msgstr "Gjej një qytet ose zonë kohore"
-
-msgid "Root partition"
-msgstr "Pjesa rrënjë"
-
-msgid "Boot partition"
-msgstr "Pjesa e nisjes"
 
 msgid "Looking for disks…"
 msgstr "Duke kërkuar disket…"
@@ -392,17 +428,11 @@ msgstr "› Shqyrto ndryshimet e diskut · ←→ Rrëshqit"
 msgid "  Review disk changes"
 msgstr "  Shqyrto ndryshimet e diskut"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Skedarët e nisjes dhe sektorët e bootloader-it mund të zëvendësohen."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Të gjitha të dhënat në diskun e zgjedhur do të fshihen."
 
 msgid "No matching time zones"
 msgstr "Nuk u gjetën zona kohore përputhëse"
-
-msgid "Display language"
-msgstr "Gjuja e shfaqjes"
 
 msgid "Use the live system from the command line."
 msgstr "Përdor sistemin live nga rreshti i komandave."
@@ -450,11 +480,17 @@ msgstr "Përkthimi i disponueshëm"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Lëviz · Enter Zgjidh · Esc Anullo"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Fshi diskun dhe instalo UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Rregullimi i tastierës i padisponueshëm"
 
-msgid "Use prepared partitions"
-msgstr "Përdor pjesët e përgatitura"
+msgid "Connect to a network"
+msgstr "Lidhuni me një rrjet"
+
+msgid "Network"
+msgstr "Rrjeti"
+
+msgid "Continue offline"
+msgstr "Vazhdo pa internet"
 
 msgid "Try UFlinux"
 msgstr "Provo UFlinux"
@@ -467,6 +503,12 @@ msgstr "Detajet e instalimit"
 
 msgid "Steps"
 msgstr "Hapat"
+
+msgid "Return to installer"
+msgstr "Kthehu te instaluesi"
+
+msgid "Power"
+msgstr "Fuqia"
 
 msgid "Regional preview"
 msgstr "Parapamja rajonale"
@@ -499,9 +541,6 @@ msgstr "Kërko me emër ose kod"
 msgid "Clear search"
 msgstr "Pastro kërkimin"
 
-msgid "Keyboard layout unavailable"
-msgstr "Rregullimi i tastierës i padisponueshëm"
-
 msgid "Partially translated · English fallback"
 msgstr "I përkthyer pjesërisht · Rezervë në anglisht"
 
@@ -509,85 +548,14 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux do të përdorë anglishten kur përkthimet nuk janë të disponueshme"
 
-msgid "Install UFlinux on this computer"
-msgstr "Instalo UFlinux në këtë kompjuter"
-
-msgid "Invalid user name"
-msgstr "Emër përdoruesi i pasaktë"
-
-msgid "Invalid hostname"
-msgstr "Emër host i pasaktë"
-
-msgid "Invalid display name"
-msgstr "Emër shfaqjeje i pasaktë"
-
-msgid "Invalid password"
-msgstr "Fjalëkalim i pasaktë"
-
-msgid "OEM installation"
-msgstr "Instalim OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Instalo UFlinux tani. Pronari do të vendos llogarinë, gjuhën dhe "
-"aplikacionet e tij në nisjen e parë."
-
-msgid "Shut Down"
-msgstr "Fikje"
-
-msgid "Network unavailable"
-msgstr "Rrjeti nuk është i disponueshëm"
-
-msgid "Connection failed. Try again."
-msgstr "Lidhja dështoi. Përpiquni përsëri."
-
-msgid "Connect to a network"
-msgstr "Lidhuni me një rrjet"
-
-msgid "Network"
-msgstr "Rrjeti"
-
-msgid "Continue offline"
-msgstr "Vazhdo pa internet"
-
-msgid "Type here to test your keyboard"
-msgstr "Shkruani këtu për të testuar tastierën tuaj"
-
-msgid "Return to installer"
-msgstr "Kthehu te instaluesi"
-
-msgid "Power"
-msgstr "Fuqia"
-
-msgid "Restart"
-msgstr "Rinis"
-
-msgid "Connect"
-msgstr "Lidhu"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "I lidhur"
-
-msgid "Disconnected"
-msgstr "I shkëputur"
+msgid "Connections"
+msgstr "Lidhjet"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Skanoni rrjetet"
-
-msgid "Power Off"
-msgstr "Fikje"
-
-msgid "Shut down"
-msgstr "Fik"
-
-msgid "Connections"
-msgstr "Lidhjet"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -598,8 +566,8 @@ msgstr "Rrjeti i çaktivizuar"
 msgid "No network adapters found"
 msgstr "Nuk u gjetën adaptere rrjeti"
 
-msgid "Refresh"
-msgstr "Rifresko"
+msgid "Scan"
+msgstr "Skanim"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Përdor çelësin e harduerit për të aktivizuar Wi-Fi."
@@ -619,11 +587,11 @@ msgstr "Wi-Fi për ndërmarrje…"
 msgid "Available networks"
 msgstr "Rrjetet e disponueshme"
 
-msgid "Scan"
-msgstr "Skanim"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan konfigurim automatikisht lidhjet me kabllo."
+
+msgid "Connect"
+msgstr "Lidhu"
 
 msgid "Disconnect"
 msgstr "Shkëput"
@@ -643,20 +611,55 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Lidhja VPN"
 
+msgid "Connected"
+msgstr "I lidhur"
+
 msgid "Connecting…"
 msgstr "Duke u lidhur…"
 
 msgid "Connection failed"
 msgstr "Lidhja dështoi"
 
+msgid "Disconnected"
+msgstr "I shkëputur"
+
 msgid "Remove"
 msgstr "Hiq"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} do të hiqet nga lista. Skedari që importuat mbetet aty ku është, "
+"pra mund ta shtoni përsëri."
+
+msgid "Remove this VPN connection?"
+msgstr "Të hiqet kjo lidhje VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurimit i mungon një vlerë [Interface]"
 
 msgid "Open"
 msgstr "Hap"
 
 msgid "Import WireGuard configuration"
 msgstr "Importo konfigurimin WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Konfigurimi nuk mund të lexohet"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurimi duhet të jetë tekst UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Skedari i konfigurimit është tepër i madh"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; pritej konfigurim klienti WireGuard me [Interface] dhe [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Konfirmo lidhjen VPN"
@@ -665,6 +668,36 @@ msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
 "Shqyrto tunelin para se ta ruash. ConnMan e ruaj dhe lidhet sipas kërkesës."
+
+msgid "Name"
+msgstr "Emri"
+
+msgid "Endpoint host"
+msgstr "Strehuesi i pikës fundore"
+
+msgid "Private key"
+msgstr "Çelësi privat"
+
+msgid "Server public key"
+msgstr "Çelësi publik i shërbyesit"
+
+msgid "Tunnel address"
+msgstr "Adresa e tunelit"
+
+msgid "Allowed IPs"
+msgstr "IP-të e lejuara"
+
+msgid "Preshared key (optional)"
+msgstr "Çelës i përbashkët paraprak (opsional)"
+
+msgid "Local port (optional)"
+msgstr "Porta vendore (opsional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Porta e pikës së fundit (opsional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekonda mbajtjeje gjallërie (opsional)"
 
 msgid "Save VPN connection"
 msgstr "Ruaj lidhjen VPN"
@@ -684,6 +717,12 @@ msgstr "Nuk u gjetën rrjete Wi-Fi"
 msgid "No wired connections"
 msgstr "Nuk ka lidhje me kabllo"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} rrjet tjetër nuk është i listuar"
+msgstr[1] "{count} rrjete të tjera nuk janë të listuara"
+
 msgid "Wi-Fi authentication"
 msgstr "Vërtetim Wi-Fi"
 
@@ -697,12 +736,31 @@ msgstr "Fjalëkalim"
 msgid "Join hidden Wi-Fi"
 msgstr "Bashkëngjite Wi-Fi të fshehur"
 
+msgid "Network name (SSID)"
+msgstr "Emri i rrjetit (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lëre fjalëkalimin bosh për një rrjet të hapur. Emri i saktë i rrjetit "
 "kërkohet."
+
+msgid "Connection"
+msgstr "Lidhja"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 i tanishëm: {v4}\n"
+"IPv6 i tanishëm: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "I padisponueshëm"
 
 msgid "Connect automatically"
 msgstr "Lidhu automatikisht"
@@ -713,8 +771,33 @@ msgstr "Adresa, DNS dhe proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adresa IPv4"
+
+msgid "Netmask"
+msgstr "Maska e rrjetit"
+
+msgid "IPv4 gateway"
+msgstr "Portë IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adresa IPv6"
+
+msgid "Prefix length"
+msgstr "Gjatësia e prefiksimit"
+
+msgid "IPv6 gateway"
+msgstr "Portë IPv6"
+
+msgid "DNS servers"
+msgstr "Shërbyes DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Pikat e kërkimit"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -726,6 +809,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "URL e PAC"
+
+msgid "Proxy servers"
+msgstr "Shërbyes proxy"
+
+msgid "Proxy exceptions"
+msgstr "Përjashtime proxy"
+
 msgid "Apply connection settings"
 msgstr "Apliko cilësimet e lidhjes"
 
@@ -734,6 +826,38 @@ msgstr "Rruga shtesë…"
 
 msgid "Forget this connection"
 msgstr "Harron këtë lidhje"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} do të harrohet, bashkë me fjalëkalimin e ruajtur për të. Do t'ju "
+"duhet ta shkruani përsëri që të rilidheni."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatik (DHCP)"
+
+msgid "Manual"
+msgstr "Manuale"
+
+msgid "Disabled"
+msgstr "I çaktivizuar"
+
+msgid "Automatic"
+msgstr "Automatik"
+
+msgid "Automatic (PAC)"
+msgstr "Automatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / dëshmi"
 
 msgid "Additional routes"
 msgstr "Rruga shtesë"
@@ -745,11 +869,35 @@ msgstr ""
 "Rrugët ruhen për këtë lidhje dhe rikthehen kur ajo lidhet. Vetëm rrugët e "
 "krijuara nga UFlinux Cilësimet hiqen."
 
+msgid "Reading the routes on this connection…"
+msgstr "Duke lexuar rrugët e kësaj lidhjeje…"
+
 msgid "Add route"
 msgstr "Shto rrugë"
 
 msgid "Save additional routes"
 msgstr "Ruaj rrugët shtesë"
+
+msgid "Every route needs a destination address."
+msgstr "Çdo rrugë ka nevojë për një adresë destinacioni."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika e një rruge është numër i plotë, p.sh. 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rrugët e ruajtura tashmë për këtë lidhje nuk mund të lexohen."
+
+msgid "Read the saved routes again"
+msgstr "Lexo përsëri rrugët e ruajtura"
+
+msgid "Destination (CIDR)"
+msgstr "Vendmbërritja (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Portë (opsionale)"
+
+msgid "Metric"
+msgstr "Metrikë"
 
 msgid "Remove route"
 msgstr "Hiq rrugën"
@@ -775,6 +923,9 @@ msgstr "Zgjidh skedarin…"
 msgid "Import certificate or private key"
 msgstr "Importo certifikatën ose çelësin privat"
 
+msgid "Cannot read certificate"
+msgstr "Certifikata nuk lexohet dot"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi korporativ"
 
@@ -782,45 +933,560 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"Kërkohet verifikim i serverit. Merrni certifikatën CA dhe domainin e serverit"
-" nga administratori i rrjetit tuaj."
+"Kërkohet verifikim i serverit. Merrni certifikatën CA dhe domainin e "
+"serverit nga administratori i rrjetit tuaj."
+
+msgid "Network name"
+msgstr "Emri i rrjetit"
 
 msgid "Authentication"
 msgstr "Vërtetim"
+
+msgid "Identity"
+msgstr "Identiteti"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identitet anonim (opsional)"
+
+msgid "Server domain"
+msgstr "Pika e shërbyesit"
+
+msgid "CA certificate"
+msgstr "Certifikata CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certifikata e klientit (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Çelësi i klientit (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Fjalëkalimi i kyçit (opsional)"
 
 msgid "Save enterprise profile"
 msgstr "Ruaj profilin e korporatës"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pas ruajtjes, skano dhe lidhu duke përdorur listën e lidhjeve. ConnMan do të "
 "menaxhojë lidhjen; iwd lexon profilin e mbrojtur."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Cilësimet e ruajtura dhe kredencialet e rrjetit do të kopjohen në këtë "
-"kompjuter."
+msgid "Cannot encode system operation"
+msgstr "Konfigurimi nuk mund të lexohet"
+
+msgid "Invalid system response"
+msgstr "Zonë orare e pavlefshme"
+
+msgid "Settings service is already running"
+msgstr "Shërbimi i Parametrave po ekzekutohet tashmë"
+
+msgid "The connection is no longer available"
+msgstr "Lidhja s'është më e disponueshme"
+
+msgid "Invalid ConnMan properties"
+msgstr "Lidhje e pavlefshme"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Listë lidhjesh VPN e pavlefshme"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Listë lidhjesh VPN e pavlefshme"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Aktivizoni Wi-Fi përpara skanimit"
+
+msgid "Connection disappeared"
+msgstr "Lidhja dështoi"
+
+msgid "Not a networking operation"
+msgstr "S'është operim rrjeti"
+
+msgid "Invalid authentication response"
+msgstr "Përgjigje autorizimi e pavlefshme"
+
+msgid "Authentication request expired"
+msgstr "Kërkohet vërtetim"
+
+msgid "Invalid desktop preferences"
+msgstr "Parapëlqime desktopi të pavlefshme"
+
+msgid "Missing parent directory"
+msgstr "Mungon dosja amtare"
+
+msgid "Unsupported wallpaper image"
+msgstr "Foto sfondi e pambështetur"
+
+msgid "No connected display has a usable mode"
+msgstr "Asnjë ekran i lidhur nuk ka mënyrë të përdorshme"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Hapësirat e dritareve duhet të jenë midis 0 dhe 128 pikselë"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Zgjidhni power-saver, balanced ose performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Zgjidhni mitigations off ose auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Zgjidhni shfaqjen ose fshehjen e menysë së nisjes"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Zgjidhni boot_menu menu ose hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf nuk është i disponueshëm"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"S’u transferuan cilësimet e ruajtura të rrjetit. Konfiguro lidhjen tuaj në "
-"Cilësimet."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Rrjeti i fshehur nuk u gjet. Kontrolloni emrin, sinjalin dhe gjendjen e radios, pastaj skanoni përsëri."
 
-msgid "Unsupported storage mode"
-msgstr "Modaliteti i ruajtjes i pambështetur"
+msgid "VPN is unavailable"
+msgstr "Audioja nuk është e disponueshme"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Ndarje e paplotë"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Çdo pllakë ka nevojë për të paktën 10% të gjerësisë dhe lartësisë"
+
+msgid "Invalid split ratio"
+msgstr "Raport ndarjeje i pavlefshëm"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Një skemë mund të ketë deri në 12 pllaka"
+
+msgid "Unexpected extra tiles"
+msgstr "Pllaka shtesë të papritura"
+
+msgid "Invalid activation sensitivity"
+msgstr "Ndjeshmëri aktivizimi e pavlefshme"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Mbështeten deri në 24 skema"
+
+msgid "Keep at least one layout visible"
+msgstr "Mbani të dukshme të paktën një skemë"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Përdorni një emër skeme me 1–48 karaktere"
+
+msgid "Choose a different layout name"
+msgstr "Zgjidhni një tjetër emër skeme"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Krijoni një dyfish të një parasynymi për ta përpunuar"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Ndajeni skemën në të paktën dy pllaka"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Zgjidhni një përqindje nga 0 në 100"
+
+msgid "Invalid connection"
+msgstr "Lidhje e pavlefshme"
+
+msgid "Invalid Bluetooth device"
+msgstr "Pajisje Bluetooth e pavlefshme"
+
+msgid "Invalid VPN connection"
+msgstr "Lidhje VPN e pavlefshme"
+
+msgid "Unsupported address property"
+msgstr "Vetia e adresimit e pambështetur"
+
+msgid "Unsupported address method"
+msgstr "Mënyra e adresimit e pambështetur"
+
+msgid "Address family does not match"
+msgstr "Familja e adresave nuk përputhet"
+
+msgid "A manual address is required"
+msgstr "Kërkohet një adresë manuale"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Zgjidhni një prefiks IPv6 nga 0 në 128"
+
+msgid "A netmask is required"
+msgstr "Adresa është e domosdoshme"
+
+msgid "Invalid netmask"
+msgstr "Transferim i pavlefshëm"
+
+msgid "Netmask must be contiguous"
+msgstr "Maska e rrjetit duhet të jetë e njëpasnjëshme"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Shërbyesit DNS duhet të jenë adresa IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Përkatësi kërkimi e pavlefshme; përdorni emra ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Mënyra e proxy e pavlefshme"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Formësimi i proxy duhet të përdorë një URL HTTP ose HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Shërbyes proxy i pavlefshëm; kredencialet e trupëzuara nuk mbështeten"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Përdorni një destinacion me notacion CIDR"
+
+msgid "Invalid route destination"
+msgstr "Prefiks rruge i pavlefshëm"
+
+msgid "Invalid route prefix"
+msgstr "Prefiks rruge i pavlefshëm"
+
+msgid "Invalid route gateway"
+msgstr "Prefiks rruge i pavlefshëm"
+
+msgid "Route and gateway address families differ"
+msgstr "Familjet e adresave të rrugës dhe të portës ndryshojnë"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Lista e ekranave ndryshoi; rifreskoni dhe riprovoni"
+
+msgid "At least one display must remain enabled"
+msgstr "Të paktën një ekran duhet të mbetet i aktivizuar"
+
+msgid "Duplicate display"
+msgstr "Ekran i dyfishuar"
+
+msgid "Unknown display"
+msgstr "Portë audio e panjohur"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Shkallë, orientim ose pozicion ekrani i pavlefshëm"
+
+msgid "Choose an advertised display mode"
+msgstr "Zgjidhni një mënyrë ekrani të shpallur"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Kontrolli VRR nuk është i disponueshëm në këtë përbërës"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID duhet të përmbajë 1–32 bajt"
+
+msgid "Unsupported enterprise method"
+msgstr "Mënyra e ndërmarrjes e pambështetur"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Kërkohet një certifikatë CA dhe një përkatësi shërbyesi autorizimi"
+
+msgid "Invalid enterprise credential field"
+msgstr "Fushë kredencialesh ndërmarrjeje e pavlefshme"
+
+msgid "An identity is required"
+msgstr "Kërkohet një identitet"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS kërkon një certifikatë klienti dhe një kyç privat"
+
+msgid "A password is required"
+msgstr "Kërkohet një fjalëkalim"
+
+msgid "Certificate/key is too large"
+msgstr "Certifikata/kyçi është tepër i madh"
+
+msgid "The VPN connection is no longer available"
+msgstr "Lidhja VPN s'është më e disponueshme"
+
+msgid "Invalid VPN connection list"
+msgstr "Listë lidhjesh VPN e pavlefshme"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "I vini lidhjes VPN një emër me deri në 64 karaktere"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Pika e fundit VPN s'është emër pritësi ose adresë e vlefshme"
+
+msgid "Not a VPN action"
+msgstr "S'është veprim VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Formësimi i nisjes është i zënë"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Nuk u gjetën hyrje nisjeje në ndarjen e nisjes"
+
+msgid "This boot loader has no menu to show"
+msgstr "Ky ngarkues nisjeje s'ka menu për të shfaqur"
+
+msgid "Monitor worker is unavailable"
+msgstr "Punoësi i monitorit dështoi"
+
+msgid "Missing monitor worker output"
+msgstr "Punoësi i monitorit dështoi"
+
+msgid "Monitor worker output failed"
+msgstr "Punoësi i monitorit dështoi"
+
+msgid "Monitor worker failed"
+msgstr "Punoësi i monitorit dështoi"
+
+msgid "Invalid monitor worker response"
+msgstr "Përgjigje autorizimi e pavlefshme"
+
+msgid "Monitor hardware access requires root"
+msgstr "Qasja te hardware-i i monitorit kërkon root"
+
+msgid "Invalid monitor request"
+msgstr "Modalitet i pavlefshëm"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitori ktheu një gamë ndriçimi të pavlefshme"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitori nuk ofron një kontroll të shkrueshëm për këtë veçori"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Vlera është jashtë gamës së mbështetur të kontrollit të monitorit"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitori u shkëput ose identiteti i tij ndryshoi"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitori nuk zbatoi ndriçimin e kërkuar"
+
+msgid "This profile does not match the selected display"
+msgstr "Ky profil nuk përputhet me ekranin e përzgjedhur"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profili përmban një veçori të dyfishuar monitori"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profili përmban një veçori që s'mund të rikthehet"
+
+msgid "A driver operation is already running"
+msgstr "Shërbimi i Parametrave po ekzekutohet tashmë"
+
+msgid "PC setup is not pending"
+msgstr "Përgatitja e PC-së nuk është në pritje"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Përgatitja e initramfs të NVIDIA kërkon root në x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Mungon kerneli NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Shërbim ose shteg i pavlefshëm për zërin"
+
+msgid "Invalid initramfs path"
+msgstr "Shërbim ose shteg i pavlefshëm për zërin"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Mungon initramfs i NVIDIA"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Migrimi i hyrjeve të nisjes NVIDIA kërkon root"
+
+msgid "No GRUB configuration was found"
+msgstr "Formësimi i nisjes është i zënë"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Instaloni pjesën e drejtuese NVIDIA para se të ndryshoni hapjen e GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Hyrjet e nisjes nuk duken si konfigurim UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Gjeneruesi i menysë së nisjes nuk prodhoi asnjë hyrje"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Hyrja e nisjes NVIDIA Standard nuk u gjet"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
-"Sistemi dhe shtëpia ndajnë hapësirën e disponueshme në vëllime të holla XFS "
-"të veçanta."
+"Hyrjet e nisjes NVIDIA përmbajnë një objektiv të pavlefshëm hapjeje GPU"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Nuk është përcaktuar asnjë rregull autorizimi për këtë operacion"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Autorizimi i administratorit u refuzua ose u anulua"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Shërbimi i sistemit duhet të aktivizohet me D-Bus si root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Çaktivizoni kohën automatike para se të rregulloni orën"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Data duhet të jetë midis 1970 dhe 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kerneli refuzoi ndryshimin e orës"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux do të shkarkojë driverin NVIDIA. Rinisni pas konfigurimit për ta "
-"përdorur. Bërthama origjinale mbetet e disponueshme në menunë e nisjes."
+"Përdorni një SSID 1–32 bajt dhe një frazë kalimi 8–63 karaktere, ose pa "
+"frazë kalimi për një rrjet të hapur"
+
+msgid "Unknown operation"
+msgstr "Veprim i panjohur"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Zgjidhni një zonë kohore IANA të instaluar"
+
+msgid "Timezone data is unavailable"
+msgstr "Audioja nuk është e disponueshme"
+
+msgid "Unknown timezone"
+msgstr "Veprim i panjohur"
+
+msgid "Invalid timezone data"
+msgstr "Të dhëna zone kohore të pavlefshme"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Drejtoria e mbrojtur e gjendjes nuk duhet të jetë lidhje simbolike"
+
+msgid "Invalid certificate path"
+msgstr "Shërbim ose shteg i pavlefshëm për zërin"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Identifikues i certifikatës së mbrojtur i pavlefshëm"
+
+msgid "Power management is busy"
+msgstr "Menaxhimi i energjisë është i zënë"
+
+msgid "TLP is not installed"
+msgstr "TLP nuk është i instaluar"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP nuk raportoi profilin e kërkuar të energjisë"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Përgjumja nuk është e disponueshme në këtë sistem; zgjidhni Fik ose Bëj asgjë"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Përgjumja nuk është e disponueshme në këtë sistem"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Nuk u mundë inspektimi i inhibitorëve të energjisë së sistemit"
+
+msgid "A running application is blocking this power action"
+msgstr "Një aplikacion që ekzekutohet po bllokon këtë veprim energjie"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Faqja e provës CUPS mungon në këtë imazh"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Përdorni një emër printeri me 1 deri në 127 karaktere"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Emri i printerit duhet të fillojë me një shkronjë ose një shifër"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Në një emër printeri përdorni vetëm shkronja, shifra, pikë, nënvijëz ose "
+"vizëz"
+
+msgid "The device address is not usable"
+msgstr "Adresa e pajisjes nuk është e përdorshme"
+
+msgid "Choose a supported device address from the list"
+msgstr "Zgjidhni nga lista një adresë pajisjeje të mbështetur"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS e refuzoi printerin. Kontrolloni adresën dhe riprovoni."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "S'mund të përgatitet formësimi i skanerit"
+
+msgid "Invalid ConnMan service list"
+msgstr "Listë lidhjesh VPN e pavlefshme"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Mbështeten deri në 32 rrugë shtesë për lidhje"
+
+msgid "Route worker unavailable"
+msgstr "Rrjeti i padisponueshëm"
+
+msgid "Route worker failed"
+msgstr "Punoësi i monitorit dështoi"
+
+msgid "Simulated authorization loss"
+msgstr "Humbje e simuluar autorizimi"
+
+msgid "Invalid network interface"
+msgstr "Transferim i pavlefshëm"
+
+msgid "Network interface disappeared"
+msgstr "Ndërfaqja e rrjetit u zhduk"
+
+msgid "Invalid route"
+msgstr "Modalitet i pavlefshëm"
+
+msgid "Invalid prefix"
+msgstr "Prefiks rruge i pavlefshëm"
+
+msgid "Invalid gateway"
+msgstr "Portë IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Nuk u mor njohja e rrugës"
+
+msgid "An equivalent route already exists"
+msgstr "Një rrugë ekuivalente ekziston tashmë"
+
+msgid "Install UFlinux on this computer"
+msgstr "Instalo UFlinux në këtë kompjuter"
+
+#~ msgid "Refresh"
+#~ msgstr "Rifresko"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Particioni i nisjes duhet të jetë FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC kërkon një particion nisjeje PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Njësia e ruajtjes nuk ka asnjë plan nisjeje të përshtatshëm BIOS"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Zgjidh pjesëtarë të veçantë dhe të përshtatshëm për rrënjë dhe nisje në "
+#~ "diskun e zgjedhur"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Zgjidh një pjesëtar rrënjë të përgatitur"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Sistemi i skedarëve rrënjë"
+
+#~ msgid "Root and boot"
+#~ msgstr "Rrënjë dhe nisje"
+
+#~ msgid "Root partition"
+#~ msgstr "Pjesa rrënjë"
+
+#~ msgid "Boot partition"
+#~ msgstr "Pjesa e nisjes"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "Skedarët e nisjes dhe sektorët e bootloader-it mund të zëvendësohen."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Përdor pjesët e përgatitura"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Shkruani këtu për të testuar tastierën tuaj"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Skanoni rrjetet"
+
+#~ msgid "Power Off"
+#~ msgstr "Fikje"

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Uighur\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "كۆزنەك ئارىلىقى 0 دىن 128 پېكسىلغىچە بولۇشى كېرەك"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "دېڭگەك (پەقەت ئېكران كۆرۈنۈشى ئۈچۈن)"
 
 msgid "Area"
 msgstr "رايون"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver، balanced ياكى performance نى تاللاڭ"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations ئۈچۈن off ياكى auto نى تاللاڭ"
+
+msgid "Choose boot-menu show or hide"
+msgstr "قوزغىتىش تىزىملىكىنى كۆرسىتىش ياكى يوشۇرۇشنى تاللاڭ"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu ئۈچۈن menu ياكى hidden نى تاللاڭ"
 
 msgid "Recorder exited before the request finished"
 msgstr "تەلەپ تاماملىنىشتىن بۇرۇن خاتىرىلىگۈچ چىقىپ كەتتى"
@@ -33,14 +49,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - ئېكران كۆرۈنۈشى ۋە ئېكران خاتىرىلىشى\n"
 "\n"
@@ -50,18 +69,35 @@ msgstr ""
 "  uflinux-screencapture --record [options]       خاتىرىلەشنى باشلاش\n"
 "\n"
 "تاللاشلار:\n"
-"  --target screen|window|area   دېڭگەك پەقەت ئېكران كۆرۈنۈشى ئۈچۈن (دىمەك: تەڭشەكلەردىن)\n"
+"  --target screen|window|area   دېڭگەك پەقەت ئېكران كۆرۈنۈشى ئۈچۈن (دىمەك: "
+"تەڭشەكلەردىن)\n"
 "  --delay SECONDS               تۇتۇشتىن بۇرۇن قوشۇمچە كېچىكىش (ئەڭ كۆپ 30)\n"
 "  --stop                        ئاكتىپ خاتىرىلەشنى توختىتىش\n"
 "  --silent                      مەغلۇپ بولغاندا ئۇقتۇرۇش كۆرسەتمەسلىك\n"
 "  -h, --help                    بۇ ياردەمنى كۆرسىتىش\n"
 "\n"
-"ئېكران كۆرۈنۈشلىرى ۋە خاتىرىلەر تەڭشەكلەردە تەڭشەلگەن قاتلامنى ئىشلىتىدۇ. شۇ يەردە\n"
-"دېڭگەك تاللانغان بولسا، خاتىرىلەش رايون تاللاشنى سورايدۇ. خاتىرىلەشنى ۋەزىپە\n"
+"ئېكران كۆرۈنۈشلىرى ۋە خاتىرىلەر تەڭشەكلەردە تەڭشەلگەن قاتلامنى ئىشلىتىدۇ. شۇ "
+"يەردە\n"
+"دېڭگەك تاللانغان بولسا، خاتىرىلەش رايون تاللاشنى سورايدۇ. خاتىرىلەشنى "
+"ۋەزىپە\n"
 "تىزىملىكىدىن باشقۇرۇڭ."
+
+msgid "Screen recording"
+msgstr "ئېكران يازدۇرۇش"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "WebM قاتتىق دېتال كودلاشچىسى يوق بولغاچقا، MP4 سۈپىتىدە ساقلىنىۋاتىدۇ."
 
 msgid "--delay needs a value"
 msgstr "--delay نىڭ قىممىتى كېرەك"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "كېچىكىش ئىناۋەتسىز: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "كېچىكىش ئەڭ كۆپ بولغاندا {max} سېكۇنت بولۇشى كېرەك"
 
 msgid "--target needs a value"
 msgstr "--target نىڭ قىممىتى كېرەك"
@@ -105,9 +141,3 @@ msgstr "ئېكران تۇت"
 
 msgid "Take a screenshot or record the screen"
 msgstr "ئېكران كۆرۈنۈشىنى تۇتۇڭ ياكى ئېكراننى خاتىرىلەڭ"
-
-msgid "Screen recording"
-msgstr "ئېكران يازدۇرۇش"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "WebM قاتتىق دېتال كودلاشچىسى يوق بولغاچقا، MP4 سۈپىتىدە ساقلىنىۋاتىدۇ."

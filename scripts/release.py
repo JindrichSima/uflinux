@@ -56,6 +56,10 @@ elif args.operation == "publish":
     subprocess.run(["gh", "release", "edit", tag, "--repo", repository, "--draft=false"], check=True)
 else:
     Path("out").mkdir(exist_ok=True)
+    try:
+        fingerprint = LOCK["apps"]["repository_key_sha256"]
+    except KeyError as error:
+        raise SystemExit("config/sources.lock.json does not pin apps.repository_key_sha256") from error
     notes = Path("out/release-notes.md")
     notes.write_text(
         f"UFLinux {args.version}, based on Alpine {LOCK['alpine']['version']}, with Pila and UFLinux Desktop.\n\n"
@@ -64,7 +68,7 @@ else:
         f"[verified bootstrap guide](https://github.com/{repository}/blob/{tag}/docs/apkv3.md) "
         "before updating an older system, or install a fresh image.\n\n"
         "The SHA-256 digest of `uflinux-2026.ec384.pub` is "
-        "`c0889f8c7cf1fcc23effb93bf58eba4673334ffa8bf238fb42f8f647d42718c5`.\n\n"
+        f"`{fingerprint}`.\n\n"
         "Guided installation erases the drive. The CLI accepts prepared thin volumes. "
         "System and home share one LVM thin pool using XFS. The base system installs from "
         "signed media. Online setup installs the NVIDIA driver automatically on compatible "

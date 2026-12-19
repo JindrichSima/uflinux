@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Herbegin"
+
+msgid "Shut down"
+msgstr "Skakel af"
+
 msgid "Installer request too large"
 msgstr "Installer-aanvraag te groot"
 
@@ -288,22 +295,14 @@ msgstr "Vertaling beskikbaar"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Verskuif · Enter Kies · Esc Kanselleer"
 
-msgid "Type here to test your keyboard"
-msgstr "Tik hier om jou sleutelbord te toets"
+msgid "Keyboard layout unavailable"
+msgstr "Sleutelbordopstelling nie beskikbaar nie"
 
 msgid "Sign in with your new account to continue."
 msgstr "Meld aan met jou nuwe rekening om voort te gaan."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Opstelling"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Krag"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Herbegin"
 
 msgid "Choose your language to get started."
 msgstr "Kies jou taal om te begin."
@@ -333,14 +332,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Jou UFlinux-werkskerm is gereed."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Gekoppel"
-
-msgid "Disconnected"
-msgstr "Ontkoppel"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Krag"
 
 msgid "Regional preview"
 msgstr "Streekvoorskou"
@@ -370,29 +363,17 @@ msgstr "Soek volgens naam of kode"
 msgid "Clear search"
 msgstr "Vee soek op"
 
-msgid "Keyboard layout unavailable"
-msgstr "Sleutelbordopstelling nie beskikbaar nie"
-
 msgid "Partially translated · English fallback"
 msgstr "Deels vertaal · Engels terugval"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux sal Engels gebruik waar vertalings nie beskikbaar is nie"
 
-msgid "Resume setup with the original user name"
-msgstr "Gaan voort met die opstelling met die oorspronklike gebruikersnaam"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Kies 'n gebruikersnaam wat nie reeds in gebruik is nie"
-
-msgid "Power Off"
-msgstr "Skakel af"
-
-msgid "Shut down"
-msgstr "Skakel af"
-
 msgid "Connections"
 msgstr "Verbindings"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -403,8 +384,8 @@ msgstr "Netwerkbediening gedeaktiveer"
 msgid "No network adapters found"
 msgstr "Geen netwerkadaptere gevind nie"
 
-msgid "Refresh"
-msgstr "Verfris"
+msgid "Scan"
+msgstr "Skandeer"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Gebruik die hardeware-skakelaar om Wi-Fi te aktiveer."
@@ -423,9 +404,6 @@ msgstr "Ondernemings-Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Beskikbare netwerke"
-
-msgid "Scan"
-msgstr "Skandeer"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan stel bedrade verbindings outomaties op."
@@ -448,14 +426,35 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN-verbinding"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Gekoppel"
+
 msgid "Connecting…"
 msgstr "Verbind tans…"
 
 msgid "Connection failed"
 msgstr "Koppeling het misluk"
 
+msgid "Disconnected"
+msgstr "Ontkoppel"
+
 msgid "Remove"
 msgstr "Verwyder"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} word uit die lys verwyder. Die lêer wat jy ingevoer het, bly waar "
+"dit is, sodat jy dit weer kan byvoeg."
+
+msgid "Remove this VPN connection?"
+msgstr "Verwyder hierdie VPN-verbinding?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Die konfigurasie kort 'n [Interface]-waarde"
 
 msgid "Open"
 msgstr "Maak oop"
@@ -463,14 +462,60 @@ msgstr "Maak oop"
 msgid "Import WireGuard configuration"
 msgstr "Voer WireGuard-opstelling in"
 
+msgid "Cannot read the configuration"
+msgstr "Kan nie die konfigurasie lees nie"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Die konfigurasie moet UTF-8-teks wees"
+
+msgid "The configuration file is too large"
+msgstr "Die konfigurasielêer is te groot"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; 'n WireGuard-kliëntkonfigurasie met [Interface] en [Peer] is verwag"
+
 msgid "Confirm VPN connection"
 msgstr "Bevestig VPN-verbinding"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Gaan die tonnel na voordat jy dit stoor. ConnMan stoor dit en verbind wanneer"
-" nodig."
+"Gaan die tonnel na voordat jy dit stoor. ConnMan stoor dit en verbind "
+"wanneer nodig."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Endpoint host"
+msgstr "Eindpuntgasheer"
+
+msgid "Private key"
+msgstr "Privaatsleutel"
+
+msgid "Server public key"
+msgstr "Bediener se publieke sleutel"
+
+msgid "Tunnel address"
+msgstr "Tonneladres"
+
+msgid "Allowed IPs"
+msgstr "Toegelate IP's"
+
+msgid "Preshared key (optional)"
+msgstr "Voorafgedeelde sleutel (opsioneel)"
+
+msgid "Local port (optional)"
+msgstr "Plaaslike poort (opsioneel)"
+
+msgid "Endpoint port (optional)"
+msgstr "Eindpunt-poort (opsioneel)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive-sekondes (opsioneel)"
 
 msgid "Save VPN connection"
 msgstr "Stoor VPN-verbinding"
@@ -490,6 +535,12 @@ msgstr "Geen Wi-Fi-netwerke gevind nie"
 msgid "No wired connections"
 msgstr "Geen bedrade verbindings nie"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Nog {count} netwerk word nie gelys nie"
+msgstr[1] "Nog {count} netwerke word nie gelys nie"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-outentikering"
 
@@ -503,12 +554,31 @@ msgstr "Wagwoord"
 msgid "Join hidden Wi-Fi"
 msgstr "Sluit aan by versteekte Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Netwerknaam (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Laat die wagwoord leeg vir ’n oop netwerk. Die presiese netwerknaam is "
 "vereis."
+
+msgid "Connection"
+msgstr "Koppeling"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Huidige IPv4: {v4}\n"
+"Huidige IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nie beskikbaar"
 
 msgid "Connect automatically"
 msgstr "Koppel outomaties"
@@ -519,8 +589,33 @@ msgstr "Adresse, DNS en proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adres"
+
+msgid "Netmask"
+msgstr "Netmasker"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gateway"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adres"
+
+msgid "Prefix length"
+msgstr "Voorvoegsellengte"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gateway"
+
+msgid "DNS servers"
+msgstr "DNS-bediene"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Soekdomeine"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -532,6 +627,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Proxybediene"
+
+msgid "Proxy exceptions"
+msgstr "Proxy-uitsonderings"
+
 msgid "Apply connection settings"
 msgstr "Pas verbindingsinstellings toe"
 
@@ -540,6 +644,38 @@ msgstr "Bykomende roetes…"
 
 msgid "Forget this connection"
 msgstr "Verget hierdie verbinding"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} word vergeet, saam met die wagwoord wat daarvoor gestoor is. Jy "
+"sal dit weer moet invoer om te herkoppel."
+
+msgid "Automatic (DHCP)"
+msgstr "Outomaties (DHCP)"
+
+msgid "Manual"
+msgstr "Handmatig"
+
+msgid "Disabled"
+msgstr "Gedeaktiveer"
+
+msgid "Automatic"
+msgstr "Outomaties"
+
+msgid "Automatic (PAC)"
+msgstr "Outomaties (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikaat"
 
 msgid "Additional routes"
 msgstr "Bykomende roetes"
@@ -551,11 +687,37 @@ msgstr ""
 "Roetes word vir hierdie verbinding gestoor en herstel wanneer dit koppel. "
 "Slegs roetes wat deur UFlinux Instellings geskep is, word verwyder."
 
+msgid "Reading the routes on this connection…"
+msgstr "Roetes op hierdie verbinding word gelees…"
+
 msgid "Add route"
 msgstr "Voeg roete by"
 
 msgid "Save additional routes"
 msgstr "Stoor bykomende roetes"
+
+msgid "Every route needs a destination address."
+msgstr "Elke roete benodig 'n bestemmingsadres."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "'n Roetemetriek is 'n heelgetal, soos 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Die roetes wat reeds vir hierdie verbinding gestoor is, kon nie gelees word "
+"nie."
+
+msgid "Read the saved routes again"
+msgstr "Lees die gestoorde roetes weer"
+
+msgid "Destination (CIDR)"
+msgstr "Bestemming (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (opsioneel)"
+
+msgid "Metric"
+msgstr "Metriek"
 
 msgid "Remove route"
 msgstr "Verwyder roete"
@@ -581,6 +743,9 @@ msgstr "Kies lêer…"
 msgid "Import certificate or private key"
 msgstr "Importeer sertifikaat of privésleutel"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikaat kan nie gelees word nie"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Onderneming Wi-Fi"
 
@@ -591,15 +756,54 @@ msgstr ""
 "Serververifikasie is vereis. Verkry die CA-sertifikaat en serverdomein van u "
 "netwerkbestuurder."
 
+msgid "Network name"
+msgstr "Netwerknaam"
+
 msgid "Authentication"
 msgstr "Verifiëring"
+
+msgid "Identity"
+msgstr "Identiteit"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonieme identiteit (opsioneel)"
+
+msgid "Server domain"
+msgstr "Bediendomein"
+
+msgid "CA certificate"
+msgstr "CA-sertifikaat"
+
+msgid "Client certificate (TLS)"
+msgstr "Kliëntsertifikaat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kliëntsleutel (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Sleutelwagwoord (opsioneel)"
 
 msgid "Save enterprise profile"
 msgstr "Stoor ondernemingsprofiel"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Na die stoor, skandeer en koppel met behulp van die verbindinglys. ConnMan "
 "sal die verbinding bestuur; iwd lees die beskermde profiel."
+
+msgid "Resume setup with the original user name"
+msgstr "Gaan voort met die opstelling met die oorspronklike gebruikersnaam"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Kies 'n gebruikersnaam wat nie reeds in gebruik is nie"
+
+#~ msgid "Refresh"
+#~ msgstr "Verfris"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Tik hier om jou sleutelbord te toets"
+
+#~ msgid "Power Off"
+#~ msgstr "Skakel af"

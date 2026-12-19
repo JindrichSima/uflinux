@@ -19,7 +19,7 @@ pub async fn execute(
         | Action::ConfigureConnection { .. }
         | Action::AuthReply { .. }
         | Action::AuthCancel { .. } => {
-            let network = network.ok_or("ConnMan unavailable")?;
+            let network = network.ok_or(crate::mark("ConnMan unavailable"))?;
             let forgotten = if let Action::Forget { service } = &action {
                 network
                     .view
@@ -45,7 +45,7 @@ pub async fn execute(
                 },
             )
             .await?;
-            let network = network.ok_or("ConnMan unavailable")?;
+            let network = network.ok_or(crate::mark("ConnMan unavailable"))?;
             // iwd's protected Hidden profile adds the SSID to directed scans.
             // The first scan can be passive; it must find the hidden BSS
             // before iwd includes provisioned SSIDs in a directed scan.
@@ -74,7 +74,7 @@ pub async fn execute(
                 }
                 glib::timeout_future(Duration::from_millis(250)).await;
             }
-            let found=found.ok_or("Hidden network not found. Verify its name, signal and radio state, then scan again.")?;
+            let found=found.ok_or(crate::mark("Hidden network not found. Verify its name, signal and radio state, then scan again."))?;
             network.execute(&Action::Connect { service: found }).await?;
         }
         Action::VpnActivate {}
@@ -82,7 +82,7 @@ pub async fn execute(
         | Action::VpnDisconnect { .. }
         | Action::VpnImport { .. }
         | Action::VpnRemove { .. } => {
-            let vpn = vpn.ok_or("VPN is unavailable")?;
+            let vpn = vpn.ok_or(crate::mark("VPN is unavailable"))?;
             vpn.execute(action).await?;
         }
         Action::System { operation }
@@ -95,7 +95,7 @@ pub async fn execute(
         {
             return bus::execute_system(system, operation).await;
         }
-        _ => return Err("Not a networking operation".into()),
+        _ => return Err(crate::mark("Not a networking operation").into()),
     }
     Ok(serde_json::json!({"ok": true}))
 }

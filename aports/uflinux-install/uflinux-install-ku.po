@@ -21,30 +21,6 @@ msgstr "uflinux-install: gava şikestî tu şop nemaye"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: gava şikestî piştî vê rawestiya:"
 
-msgid "Unsupported root filesystem"
-msgstr "Sîstemfa dosyayê ya root piştgirî nayê"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Kernela ku dimeşe nikare {requested} bixe mount; ev makîne wek {supported} "
-"tê sazkirin"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Kernela ku dimeşe nikare {requested} bixe mount, û tu sîstemfa dosyayê ya "
-"root ku ev sazkerek dinivîse berdest nîne"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Kernela ku dimeşe piştgirî ji van sîstemfeyên dosyayê re nake: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: armanc tu var/log/apk.log nagire"
 
@@ -93,6 +69,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Ev sazkerek bi doas ji seansa live bimeşîne"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "Sazkirina OEM mîhengên kesane heta boota yekem paş dixe"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Navê bikarhênerek normal hilbijêre ji bilî root, live, an greetd"
 
@@ -106,8 +85,8 @@ msgstr "Redkirina bikaranîna kataloga pergala live wek roota sazkirinê"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot divê pergaleke pelan a cuda be"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "Roota armanc divê vala be ji bilî boot û lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Rêça armanc divê vala be, ji home, boot û lost+found derve"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -142,8 +121,8 @@ msgstr "--boot-disk divê dîskeke temam nas bike, ne parçeyekê"
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
 msgstr ""
-"Redkirina nivîsandina bootloaderê li ser dîskekê ku medyaya live ya girêdayî"
-" tê de ye"
+"Redkirina nivîsandina bootloaderê li ser dîskekê ku medyaya live ya girêdayî "
+"tê de ye"
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr "Pergala pelan a bootê li ser --boot-disk nîne"
@@ -157,14 +136,14 @@ msgstr "Nikare tabloya parçeyên dîska bootê ya BIOS were vekolandin"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot divê FAT32 be"
 
+msgid "Target home must be empty"
+msgstr "Rêça home ya armanc divê vala be"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA hardware ji vekolînê ve guheriye"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI guherbar ne berdest in; sazkerek di moda UEFI de dest pê bike"
-
-msgid "Unsupported software suite"
-msgstr "Komela nermalavê ya nepiştgirîkirî"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "depoya medyaya sazkirinê ya îmzekirî ne berdest e"
@@ -172,38 +151,24 @@ msgstr "depoya medyaya sazkirinê ya îmzekirî ne berdest e"
 msgid "Installation media is missing its kernel repository"
 msgstr "medyaya sazkirinê depoya xwe ya kernelê tune"
 
-msgid "Preparing storage"
-msgstr "Amadekirina hilanînê"
-
-msgid "Installing base system"
-msgstr "Sazkirina pergala bingehîn"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Sazkirina ajokarên NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Sazkirina komikên nermalavê"
-
-msgid "Configuring the system"
-msgstr "Mîhengkirina pergalê"
-
-msgid "Finishing installation"
-msgstr "Temamkirina sazkirinê"
-
-msgid "Could not install optional software"
-msgstr "Nekarî nermalava vebijarkî saz bike"
-
-msgid "Retry? [y/N] "
-msgstr "Dîsa biceribîne? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA kernel tune"
+msgid "Signed installation media index is missing"
+msgstr "Pêrista îmzekirî ya medyaya sazkirinê tune ye"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs tune"
 
 msgid "Unexpected boot menu layout"
 msgstr "rêzkirina menuya destpêkê ya neçaverêkirî"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Azadkirina GPU ya NVIDIA ya bênavber a neçaverêkirî"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Neçar bû ku mîhengên torê yên hilandî were veguhastin. Girêdana xwe di "
+"Mîheng de saz bike."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "qirêjiya hesabê Live hat dîtin; vê sazkirinê dest pê neke"
@@ -232,6 +197,9 @@ msgstr "Ev peyama alîkarî nîşan bide û derkeve."
 msgid "Mount point of the installation root."
 msgstr "Xala girêdanê ya rehê sazkirinê."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Bihêle xwedan di destpêka yekem de sazkirinê temam bike."
+
 msgid "User name for the new account."
 msgstr "Navê bikarhêner ji bo hesabê nû."
 
@@ -244,13 +212,6 @@ msgstr "Tevahiya dîskê ji bo bootloaderê bikar bîne."
 msgid "Select the boot mode."
 msgstr "Şêwaza destpêkirinê hilbijêre."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Pergala pelan a rehê; ya ku kernela vê makîneyê dikare wê girê bike, bi "
-"tercîha XFS, heke neyê dayîn"
-
 msgid "Print the installation plan and exit."
 msgstr "Plana sazkirinê çap bike û derkeve."
 
@@ -260,6 +221,10 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Derketî înternetê. Drîvera NVIDIA paşê di Mîhengan de saz bike."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Mîhengên torê û bawernameyên hilandî dê werin kopîkirin bo vê kompûterê."
 
 #, python-brace-format
 msgid ""
@@ -294,32 +259,67 @@ msgstr ""
 "Sazkirin qediya. Berî ji nû ve destpêkirinê, pergalên pelan ên armanc ji "
 "dîskê derxîne."
 
+msgid "Unsupported software suite"
+msgstr "Komela nermalavê ya nepiştgirîkirî"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Bihêle xwedan di destpêka yekem de sazkirinê temam bike."
+msgid "Preparing storage"
+msgstr "Amadekirina hilanînê"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "Sazkirina OEM mîhengên kesane heta boota yekem paş dixe"
+msgid "Installing base system"
+msgstr "Sazkirina pergala bingehîn"
 
-msgid "Signed installation media index is missing"
-msgstr "Pêrista îmzekirî ya medyaya sazkirinê tune ye"
+msgid "Installing NVIDIA drivers"
+msgstr "Sazkirina ajokarên NVIDIA"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Neçar bû ku mîhengên torê yên hilandî were veguhastin. Girêdana xwe di Mîheng"
-" de saz bike."
+msgid "Installing software suites"
+msgstr "Sazkirina komikên nermalavê"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Mîhengên torê û bawernameyên hilandî dê werin kopîkirin bo vê kompûterê."
+msgid "Configuring the system"
+msgstr "Mîhengkirina pergalê"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Rêça armanc divê vala be, ji home, boot û lost+found derve"
+msgid "Finishing installation"
+msgstr "Temamkirina sazkirinê"
 
-msgid "Target home must be empty"
-msgstr "Rêça home ya armanc divê vala be"
+msgid "Could not install optional software"
+msgstr "Nekarî nermalava vebijarkî saz bike"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Azadkirina GPU ya NVIDIA ya bênavber a neçaverêkirî"
+msgid "Retry? [y/N] "
+msgstr "Dîsa biceribîne? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Sîstemfa dosyayê ya root piştgirî nayê"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Kernela ku dimeşe nikare {requested} bixe mount; ev makîne wek "
+#~ "{supported} tê sazkirin"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Kernela ku dimeşe nikare {requested} bixe mount, û tu sîstemfa dosyayê ya "
+#~ "root ku ev sazkerek dinivîse berdest nîne"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Kernela ku dimeşe piştgirî ji van sîstemfeyên dosyayê re nake: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "Roota armanc divê vala be ji bilî boot û lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA kernel tune"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Pergala pelan a rehê; ya ku kernela vê makîneyê dikare wê girê bike, bi "
+#~ "tercîha XFS, heke neyê dayîn"

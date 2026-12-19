@@ -21,31 +21,6 @@ msgstr "uflinux-install: el pasu fallíu nun dexó rastro"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: el pasu fallíu detúvose dempués de:"
 
-msgid "Unsupported root filesystem"
-msgstr "Sistema de ficheros de raíz non soportáu"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"El kernel en execución nun pue montar {requested}; esta máquina instálase "
-"como {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"El kernel en execución nun pue montar {requested}, y nun hai disponible "
-"nengún sistema de ficheros de raíz que esti instalador escriba"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"El kernel en execución nun soporta nengún d'estos sistemes de ficheros: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: el destín nun contién var/log/apk.log"
 
@@ -93,6 +68,10 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Executa esti instalador con doas dende la sesión en vivu"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"La instalación OEM difiere los axustes personales hasta la primer arrancada"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Escueyi un nome d'usuariu normal que nun seya root, live o greetd"
 
@@ -107,10 +86,8 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot tien de ser un sistema de ficheros separáu"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"La raíz de destín tien de tar vacía, sacante los directorios boot y "
-"lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "La raíz del destín tien de tar vacía, sacante home, boot y lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -160,14 +137,14 @@ msgstr "Nun pue inspeccionase la tabla de particiones del discu de bot BIOS"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot tien de ser FAT32"
 
+msgid "Target home must be empty"
+msgstr "El home del destín tien de tar vacíu"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "El hardware NVIDIA camudó dende la revisión"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "Les variables UEFI nun tán disponibles; bota l'instalador en mou UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Conxuntu de software non soportáu"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "El repositoriu de medios d'instalación con firma nun ta disponible"
@@ -175,38 +152,24 @@ msgstr "El repositoriu de medios d'instalación con firma nun ta disponible"
 msgid "Installation media is missing its kernel repository"
 msgstr "A los medios d'instalación falta-yos el repositoriu del kernel"
 
-msgid "Preparing storage"
-msgstr "Preparando l'almacenamientu"
-
-msgid "Installing base system"
-msgstr "Instalando'l sistema base"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Instalando los conductores NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Instalando conxuntos de software"
-
-msgid "Configuring the system"
-msgstr "Configurando'l sistema"
-
-msgid "Finishing installation"
-msgstr "Rematando la instalación"
-
-msgid "Could not install optional software"
-msgstr "Nun se pudo instalar el software opcional"
-
-msgid "Retry? [y/N] "
-msgstr "¿Reintenta? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Falta'l kernel NVIDIA"
+msgid "Signed installation media index is missing"
+msgstr "Falta l’índiz firmáu del mediu d’instalación"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "Falta NVIDIA initramfs"
 
 msgid "Unexpected boot menu layout"
 msgstr "Disposición inesperada del menú d'arranque"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Valor predetermináu inesperáu pal desbloquéu de la GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Nun se pudieron tresferir los axustes de rede salvaguardaos. Configura la to "
+"conexón nos Axustes."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -237,6 +200,9 @@ msgstr "Amosar esti mensaxe d'ayuda y salir."
 msgid "Mount point of the installation root."
 msgstr "Puntu de montaxe de la raíz de la instalación."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Deixa que'l propietariu complete la configuración na primer arrancada."
+
 msgid "User name for the new account."
 msgstr "Nome d'usuariu pa la nueva cuenta."
 
@@ -249,13 +215,6 @@ msgstr "Discu completu pa usar pal cargador d'arranque."
 msgid "Select the boot mode."
 msgstr "Seleicionar el mou d'arranque."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Sistema de ficheros de raíz; el que'l kernel d'esta máquina puede montar, "
-"preferiendo XFS, si nun se da"
-
 msgid "Print the installation plan and exit."
 msgstr "Amosar el plan d'instalación y salir."
 
@@ -267,12 +226,18 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Sin conexón. Instala'l conductor NVIDIA dempués na Configuración."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Los axustes de rede salvaguardaos y les credenciales copiaranse a esti "
+"ordenador."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Los ficheros esistentes nel sistema de ficheros d'arranque destináu pueden ser reemplazaos.\n"
+"Los ficheros esistentes nel sistema de ficheros d'arranque destináu pueden "
+"ser reemplazaos.\n"
 "Escribi {confirmation} pa instalar: "
 
 msgid "Installation cancelled"
@@ -300,43 +265,78 @@ msgstr ""
 "Instalación completada. Desmonta los sistemes de ficheros destináu antes de "
 "reiniciar."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"La instalación OEM difiere los axustes personales hasta la primer arrancada"
+msgid "Unsupported software suite"
+msgstr "Conxuntu de software non soportáu"
 
-msgid "Setup is not pending"
-msgstr "La configuración nun ta pendiente"
+msgid "Preparing storage"
+msgstr "Preparando l'almacenamientu"
 
-msgid "Resume setup with the original user name"
-msgstr "Reanuda la configuración col nome d'usuariu orixinal"
+msgid "Installing base system"
+msgstr "Instalando'l sistema base"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Escueyi un nome d'usuariu que nun sía yá en usu"
+msgid "Installing NVIDIA drivers"
+msgstr "Instalando los conductores NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr ""
-"Deixa que'l propietariu complete la configuración na primer arrancada."
+msgid "Installing software suites"
+msgstr "Instalando conxuntos de software"
 
-msgid "Signed installation media index is missing"
-msgstr "Falta l’índiz firmáu del mediu d’instalación"
+msgid "Configuring the system"
+msgstr "Configurando'l sistema"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Nun se pudieron tresferir los axustes de rede salvaguardaos. Configura la to "
-"conexón nos Axustes."
+msgid "Finishing installation"
+msgstr "Rematando la instalación"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Los axustes de rede salvaguardaos y les credenciales copiaranse a esti "
-"ordenador."
+msgid "Could not install optional software"
+msgstr "Nun se pudo instalar el software opcional"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "La raíz del destín tien de tar vacía, sacante home, boot y lost+found"
+msgid "Retry? [y/N] "
+msgstr "¿Reintenta? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "El home del destín tien de tar vacíu"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Sistema de ficheros de raíz non soportáu"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Valor predetermináu inesperáu pal desbloquéu de la GPU NVIDIA"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "El kernel en execución nun pue montar {requested}; esta máquina instálase "
+#~ "como {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "El kernel en execución nun pue montar {requested}, y nun hai disponible "
+#~ "nengún sistema de ficheros de raíz que esti instalador escriba"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "El kernel en execución nun soporta nengún d'estos sistemes de ficheros: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "La raíz de destín tien de tar vacía, sacante los directorios boot y "
+#~ "lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Falta'l kernel NVIDIA"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Sistema de ficheros de raíz; el que'l kernel d'esta máquina puede montar, "
+#~ "preferiendo XFS, si nun se da"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "La configuración nun ta pendiente"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Reanuda la configuración col nome d'usuariu orixinal"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Escueyi un nome d'usuariu que nun sía yá en usu"

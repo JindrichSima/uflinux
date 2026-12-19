@@ -22,30 +22,6 @@ msgstr "uflinux-install: неуспешан корак није оставио �
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: неуспешан корак је заустављен после:"
 
-msgid "Unsupported root filesystem"
-msgstr "Неподржани коренски систем датотека"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Активни кернел не може да прикачи {requested}; овај рачунар се инсталира као"
-" {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Активни кернел не може да прикачи {requested}, а ниједан коренски систем "
-"датотека који овај инсталер пише није доступан"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Активни кернел не подржава ниједан од ових система датотека: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: циљ не садржи var/log/apk.log"
 
@@ -87,11 +63,14 @@ msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
 msgstr ""
-"/boot мора бити директно повезана EFI системска партиција са типом партиције"
-" EFI"
+"/boot мора бити директно повезана EFI системска партиција са типом партиције "
+"EFI"
 
 msgid "Run this installer with doas from the live session"
 msgstr "Покрените овај инсталер са doas из живе сесије"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "При OEM инсталацији, лична подешавања се обављају при првом покретању"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Изаберите обично корисничко име које није root, live или greetd"
@@ -106,10 +85,8 @@ msgstr "Одбијамо коришћење директоријума живо�
 msgid "/boot must be a separate filesystem"
 msgstr "/boot мора бити одвојен систем датотека"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"Циљни коренски систем датотека мора бити празан, осим директоријума boot и "
-"lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Циљни root мора бити празан осим home, boot и lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -158,14 +135,14 @@ msgstr "Не могу да испитам табелу партиција под
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot мора бити FAT32"
 
+msgid "Target home must be empty"
+msgstr "Циљни home мора бити празан"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA хардвер је промењен од прегледа"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI променљиве нису доступне; подигните инсталер у UEFI режиму"
-
-msgid "Unsupported software suite"
-msgstr "Неподржани пакет софтвера"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Репозиторијум потписаних медија за инсталацију није доступан"
@@ -173,38 +150,24 @@ msgstr "Репозиторијум потписаних медија за инс
 msgid "Installation media is missing its kernel repository"
 msgstr "Медији за инсталацију немају репозиторијум кернела"
 
-msgid "Preparing storage"
-msgstr "Припрема складишта"
-
-msgid "Installing base system"
-msgstr "Инсталирање основног система"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Инсталирање NVIDIA драјвера"
-
-msgid "Installing software suites"
-msgstr "Инсталирање пакета софтвера"
-
-msgid "Configuring the system"
-msgstr "Конфигурација система"
-
-msgid "Finishing installation"
-msgstr "Завршетак инсталације"
-
-msgid "Could not install optional software"
-msgstr "Није могуће инсталирати опциони софтвер"
-
-msgid "Retry? [y/N] "
-msgstr "Поновити? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Недостаје кернел NVIDIA"
+msgid "Signed installation media index is missing"
+msgstr "Недостаје потписани индекс инсталационог медијума"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "Недостаје NVIDIA initramfs"
 
 msgid "Unexpected boot menu layout"
 msgstr "Неочекивани распоред менија за подизање"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Неочекивано подразумевано откључавање NVIDIA GPU-а"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Није могуће пренети сачувана мрежна подешавања. Поставите своју везу у "
+"Подешавањима."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Откривено загађење живог налога; не подиžite ову инсталацију"
@@ -234,6 +197,9 @@ msgstr "Прикажи ову поруку помоћи и изађи."
 msgid "Mount point of the installation root."
 msgstr "Тачка качења корена инсталације."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Нека власник доврши подешавање при првом покретању."
+
 msgid "User name for the new account."
 msgstr "Корисничко име за нови налог."
 
@@ -246,13 +212,6 @@ msgstr "Цео диск за коришћење за подизаони утов
 msgid "Select the boot mode."
 msgstr "Изаберите режим подизања."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Коренски систем датотека; онај који кернел овог рачунара може да прикачи, са"
-" предношћу за XFS, ако није наведен"
-
 msgid "Print the installation plan and exit."
 msgstr "Исписи план инсталације и изађи."
 
@@ -262,12 +221,17 @@ msgstr "Преузми пакет софтвера након инсталаци
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Без мреже. Инсталирајте NVIDIA драјвер касније у Подешавањима."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Сачувана мрежна подешاвања и акредитива ће бити копирана на овај рачунар."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Постојеће датотеке у циљном системат датотека за подизање могу бити замењене.\n"
+"Постојеће датотеке у циљном системат датотека за подизање могу бити "
+"замењене.\n"
 "Укуцајте {confirmation} за инсталацију: "
 
 msgid "Installation cancelled"
@@ -294,32 +258,68 @@ msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Инсталација завршена. Откачите циљне системе датотека пре поновног подизања."
 
+msgid "Unsupported software suite"
+msgstr "Неподржани пакет софтвера"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "При OEM инсталацији, лична подешавања се обављају при првом покретању"
+msgid "Preparing storage"
+msgstr "Припрема складишта"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Нека власник доврши подешавање при првом покретању."
+msgid "Installing base system"
+msgstr "Инсталирање основног система"
 
-msgid "Signed installation media index is missing"
-msgstr "Недостаје потписани индекс инсталационог медијума"
+msgid "Installing NVIDIA drivers"
+msgstr "Инсталирање NVIDIA драјвера"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Није могуће пренети сачувана мрежна подешавања. Поставите своју везу у "
-"Подешавањима."
+msgid "Installing software suites"
+msgstr "Инсталирање пакета софтвера"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Сачувана мрежна подешاвања и акредитива ће бити копирана на овај рачунар."
+msgid "Configuring the system"
+msgstr "Конфигурација система"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Циљни root мора бити празан осим home, boot и lost+found"
+msgid "Finishing installation"
+msgstr "Завршетак инсталације"
 
-msgid "Target home must be empty"
-msgstr "Циљни home мора бити празан"
+msgid "Could not install optional software"
+msgstr "Није могуће инсталирати опциони софтвер"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Неочекивано подразумевано откључавање NVIDIA GPU-а"
+msgid "Retry? [y/N] "
+msgstr "Поновити? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Неподржани коренски систем датотека"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Активни кернел не може да прикачи {requested}; овај рачунар се инсталира "
+#~ "као {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Активни кернел не може да прикачи {requested}, а ниједан коренски систем "
+#~ "датотека који овај инсталер пише није доступан"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Активни кернел не подржава ниједан од ових система датотека: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Циљни коренски систем датотека мора бити празан, осим директоријума boot "
+#~ "и lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Недостаје кернел NVIDIA"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Коренски систем датотека; онај који кернел овог рачунара може да прикачи, "
+#~ "са предношћу за XFS, ако није наведен"

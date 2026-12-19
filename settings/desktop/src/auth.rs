@@ -1,6 +1,12 @@
 //! Session polkit listener. Its blocking registration and PAM I/O live on a
 //! dedicated GLib context; only owned prompt strings cross to the GTK thread.
 use crate::app::App;
+
+/// Flags a label this file hands straight to a GTK setter, so the message
+/// extractor still picks it up; the label is translated at `tr` time.
+const fn mark(text: &str) -> &str {
+    text
+}
 use gtk::prelude::*;
 use std::{
     cell::RefCell,
@@ -284,7 +290,7 @@ pub fn export(
                 } else {
                     invocation.return_dbus_error(
                         "org.uflinux.Desktop.Authorization1.Unavailable",
-                        "The desktop could not register its polkit agent for this session.",
+                        mark("The desktop could not register its polkit agent for this session."),
                     );
                 }
             });

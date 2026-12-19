@@ -54,7 +54,9 @@ unsafe extern "C" {
 }
 
 pub fn request(request: &MonitorRequest) -> Result<serde_json::Value> {
-    let _guard = DDC.lock().map_err(|_| "Monitor worker is unavailable")?;
+    let _guard = DDC
+        .lock()
+        .map_err(|_| crate::mark("Monitor worker is unavailable"))?;
     let executable = std::env::current_exe().map_err(|e| e.to_string())?;
     let input = serde_json::to_string(request).map_err(|e| e.to_string())?;
     let mut child = Command::new(executable)
@@ -67,7 +69,10 @@ pub fn request(request: &MonitorRequest) -> Result<serde_json::Value> {
         .stderr(Stdio::null())
         .spawn()
         .map_err(|e| e.to_string())?;
-    let pipe = child.stdout.take().ok_or("Missing monitor worker output")?;
+    let pipe = child
+        .stdout
+        .take()
+        .ok_or(crate::mark("Missing monitor worker output"))?;
     let reader = std::thread::spawn(move || {
         let mut bytes = Vec::new();
         pipe.take(MAX_OUTPUT + 1)
@@ -85,13 +90,13 @@ pub fn request(request: &MonitorRequest) -> Result<serde_json::Value> {
             Ok(Some(status)) => {
                 let output = reader
                     .join()
-                    .map_err(|_| "Monitor worker output failed")?
+                    .map_err(|_| crate::mark("Monitor worker output failed"))?
                     .map_err(|e| e.to_string())?;
                 if !status.success() || output.len() as u64 > MAX_OUTPUT {
-                    return Err("Monitor worker failed".into());
+                    return Err(crate::mark("Monitor worker failed").into());
                 }
                 return serde_json::from_slice::<Result<serde_json::Value>>(&output)
-                    .map_err(|_| "Invalid monitor worker response".to_string())?;
+                    .map_err(|_| crate::mark("Invalid monitor worker response").to_string())?;
             }
             Ok(None) if started.elapsed() < Duration::from_secs(deadline) => {
                 std::thread::sleep(Duration::from_millis(20));
@@ -111,9 +116,10 @@ pub fn request(request: &MonitorRequest) -> Result<serde_json::Value> {
 
 pub fn worker(input: &str) -> Result<()> {
     if unsafe { libc::geteuid() } != 0 {
-        return Err("Monitor hardware access requires root".into());
+        return Err(crate::mark("Monitor hardware access requires root").into());
     }
-    let request = serde_json::from_str(input).map_err(|_| "Invalid monitor request")?;
+    let request =
+        serde_json::from_str(input).map_err(|_| crate::mark("Invalid monitor request"))?;
     let result = run(request);
     println!(
         "{}",
@@ -360,7 +366,7 @@ fn read(display: &Display, code: u8) -> Result<(u16, u16)> {
 fn brightness(display: &Display) -> Result<(u16, u16)> {
     let (value, max) = read(display, 0x10)?;
     if max == 0 || value > max {
-        return Err("The monitor returned an invalid brightness range".into());
+        return Err(crate::mark("The monitor returned an invalid brightness range").into());
     }
     Ok((value, max))
 }
@@ -475,7 +481,9 @@ fn set(
     if !feature.writable
         || (!feature.available && !matches!(feature.kind, MonitorFeatureKind::Action))
     {
-        return Err("The monitor does not expose a writable control for this feature".into());
+        return Err(
+            crate::mark("The monitor does not expose a writable control for this feature").into(),
+        );
     }
     validate_value(&feature, value)?;
     checked(unsafe { monitor_write(display.0, code, value) })?;
@@ -504,7 +512,7 @@ fn validate_value(feature: &MonitorFeature, value: u16) -> Result<()> {
     if valid {
         Ok(())
     } else {
-        Err("Value is outside the supported monitor control range".into())
+        Err(crate::mark("Value is outside the supported monitor control range").into())
     }
 }
 
@@ -600,7 +608,9 @@ fn run(request: MonitorRequest) -> Result<serde_json::Value> {
     let monitor = monitors
         .into_iter()
         .find(|monitor| &monitor.info.id == id)
-        .ok_or("The monitor disconnected or its identity changed")?;
+        .ok_or(crate::mark(
+            "The monitor disconnected or its identity changed",
+        ))?;
     let display = monitor.open()?;
     let value = match request {
         Inventory {} => unreachable!(),
@@ -611,7 +621,9 @@ fn run(request: MonitorRequest) -> Result<serde_json::Value> {
             checked(unsafe { monitor_write(display.0, 0x10, target.clamp(1, max)) })?;
             let (current, max) = brightness(&display)?;
             if current != target.clamp(1, max) {
-                return Err("The monitor did not apply the requested brightness".into());
+                return Err(
+                    crate::mark("The monitor did not apply the requested brightness").into(),
+                );
             }
             return Ok(serde_json::json!({"percent": f64::from(current) * 100. / f64::from(max)}));
         }
@@ -661,17 +673,22 @@ fn run(request: MonitorRequest) -> Result<serde_json::Value> {
                 || profile.fingerprint != monitor.info.fingerprint
                 || profile.values.is_empty()
             {
-                return Err("This profile does not match the selected display".into());
+                return Err(crate::mark("This profile does not match the selected display").into());
             }
             let caps = capabilities(&display);
             let mut seen = BTreeSet::new();
             for entry in &profile.values {
                 let MonitorProfileValue { code, value } = *entry;
                 if !seen.insert(code) {
-                    return Err("The profile contains a duplicate monitor feature".into());
+                    return Err(
+                        crate::mark("The profile contains a duplicate monitor feature").into(),
+                    );
                 }
                 if !PROFILE.contains(&code) {
-                    return Err("The profile contains a feature that cannot be restored".into());
+                    return Err(crate::mark(
+                        "The profile contains a feature that cannot be restored",
+                    )
+                    .into());
                 }
                 let feature = describe(&monitor, &display, code, &caps, true);
                 if !feature.writable || !feature.available {

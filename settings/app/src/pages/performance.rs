@@ -13,15 +13,18 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let target = active.downgrade();
     app.bind_for(Surface::Full, &active, move |s| {
         if let Some(row) = target.upgrade() {
-            row.set_subtitle(match s.boot.applied {
-                Some(Mitigations::Auto) => "Automatic mitigations enabled",
-                Some(Mitigations::Off) => "Mitigations disabled",
-                None => "Current status unknown",
-            });
+            row.set_subtitle(
+                tr(match s.boot.applied {
+                    Some(Mitigations::Auto) => mark("Automatic mitigations enabled"),
+                    Some(Mitigations::Off) => mark("Mitigations disabled"),
+                    None => mark("Current status unknown"),
+                })
+                .as_str(),
+            );
         }
     });
     security.add(&active);
-    let status = description("");
+    let status = description(NO_TEXT);
     security.set_description(Some(&crate::widgets::tr("Disabling mitigations can expose sensitive information to untrusted code, including websites. Performance impact varies by processor and workload.")));
     let target = status.downgrade();
     app.bind_for(Surface::Full, &status, move |state| {
@@ -33,14 +36,14 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         app,
         Surface::Full,
         &security,
-        "Workarounds for CPU vulnerabilities",
+        mark("Workarounds for CPU vulnerabilities"),
         |s| s.boot.configured == Mitigations::Auto,
         |enabled| Action::System {
             operation: SystemAction::SetMitigations { enabled },
         },
     );
     parent.append(&status);
-    let restart = adw::Banner::new("Restart to apply the new CPU security setting.");
+    let restart = adw::Banner::new(tr("Restart to apply the new CPU security setting.").as_str());
     parent.prepend(&restart);
     let target = restart.downgrade();
     app.bind_for(Surface::Full, &restart, move |s| {
@@ -49,9 +52,9 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         }
     });
     let startup = group(parent, "Startup");
-    startup.set_description(Some(
-        &crate::widgets::tr("The boot menu provides access to recovery, verbose startup and firmware settings."),
-    ));
+    startup.set_description(Some(&crate::widgets::tr(
+        "The boot menu provides access to recovery, verbose startup and firmware settings.",
+    )));
     toggle(
         app,
         Surface::Full,
@@ -62,51 +65,54 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             operation: SystemAction::SetBootMenu { visible },
         },
     );
-    let menu_note = description("");
+    let menu_note = description(NO_TEXT);
     parent.append(&menu_note);
     let target = menu_note.downgrade();
     app.bind_for(Surface::Full, &menu_note, move |state| {
         if let Some(label) = target.upgrade() {
-            label.set_text(if state.boot.menu.available {
+            label.set_text(&if state.boot.menu.available {
                 if state.boot.menu.configured == BootMenu::Menu {
-                    "The menu will appear at the next restart."
+                    tr("The menu will appear at the next restart.")
                 } else {
-                    "The next restart will skip the menu."
+                    tr("The next restart will skip the menu.")
                 }
             } else {
-                state.boot.menu.reason.as_str()
+                tr(state.boot.menu.reason.as_str())
             });
         }
     });
 }
 
 fn status_text(state: &Snapshot) -> String {
-    let wanted = state.boot.configured.label();
+    let wanted = tr(state.boot.configured.label()).to_string();
     if !state.boot.available {
-        return format!(
-            "Configured: {wanted}. {}",
-            if state.boot.reason.is_empty() {
-                "The boot entries could not be read."
-            } else {
-                &state.boot.reason
-            }
-        );
+        let detail = if state.boot.reason.is_empty() {
+            tr("The boot entries could not be read.").to_string()
+        } else {
+            state.boot.reason.clone()
+        };
+        return tr("Configured: {state}. {detail}")
+            .replace("{state}", &wanted)
+            .replace("{detail}", &detail);
     }
+    let word = |text: &str| tr(text).to_string();
+    let running = |applied: Mitigations| {
+        word(match applied {
+            Mitigations::Off => "off",
+            Mitigations::Auto => "on",
+        })
+    };
     match state.boot.applied {
-        Some(applied) if state.boot.reboot_required => format!(
-            "Configured: {wanted}. The system is still running with the workarounds {}; restart to apply the change.",
-            match applied {
-                Mitigations::Off => "off",
-                Mitigations::Auto => "on",
-            }
-        ),
-        Some(applied) => format!(
-            "Configured: {wanted}. The system is running with the workarounds {}.",
-            match applied {
-                Mitigations::Off => "off",
-                Mitigations::Auto => "on",
-            }
-        ),
-        None => format!("Configured: {wanted}. {}", state.boot.reason),
+        Some(applied) if state.boot.reboot_required => tr(
+            "Configured: {state}. The system is still running with the workarounds {running}; restart to apply the change.",
+        )
+        .replace("{state}", &wanted)
+        .replace("{running}", &running(applied)),
+        Some(applied) => tr("Configured: {state}. The system is running with the workarounds {running}.")
+            .replace("{state}", &wanted)
+            .replace("{running}", &running(applied)),
+        None => tr("Configured: {state}. {detail}")
+            .replace("{state}", &wanted)
+            .replace("{detail}", &state.boot.reason),
     }
 }

@@ -13,6 +13,13 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Pierazapuscić"
+
+msgid "Shut down"
+msgstr "Vyklučyć"
+
 msgid "Installer request too large"
 msgstr "Zapyt ustalavalnika zanadta vialiki"
 
@@ -86,8 +93,7 @@ msgstr "Vyklučyć"
 msgid "Finish setup"
 msgstr "Zaviaršyć nastrojku"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Nastrojka aktyŭnaja na inšaj kansoli. Zaviaršycie jaje tam abo viarniciesia "
 "na ekran vitannia."
@@ -286,22 +292,14 @@ msgstr "Pierakład dastupny"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Pieramiaščennie · Enter Vybrać · Esc Skasavać"
 
-msgid "Type here to test your keyboard"
-msgstr "Nabiarycie tut, kab pravieryć svaju kłavijaturu"
+msgid "Keyboard layout unavailable"
+msgstr "Raskładka kłavijatury niedastupnaja"
 
 msgid "Sign in with your new account to continue."
 msgstr "Uvajdzicie ŭ novy ŭlikovy zapis, kab praciahnuć."
 
 msgid "UFlinux Setup"
 msgstr "Naładžvannie UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Siłkavannie"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Pierazapuscić"
 
 msgid "Choose your language to get started."
 msgstr "Vybierycie svaju movu, kab pačać."
@@ -335,14 +333,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Vaš pracoŭny stoł UFlinux hatovy."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Złučana"
-
-msgid "Disconnected"
-msgstr "Adklučana"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Siłkavannie"
 
 msgid "Regional preview"
 msgstr "Prahlad rehijanalnych naładaŭ"
@@ -373,9 +365,6 @@ msgstr "Pošuk pa nazvie abo kodzie"
 msgid "Clear search"
 msgstr "Ačyscić pošuk"
 
-msgid "Keyboard layout unavailable"
-msgstr "Raskładka kłavijatury niedastupnaja"
-
 msgid "Partially translated · English fallback"
 msgstr "Častkova pierakładziena · vykarystoŭvajecca anhlijskaja"
 
@@ -383,20 +372,11 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux budzie vykarystoŭvać anhlijskuju, kali pierakłady niedastupnyja"
 
-msgid "Resume setup with the original user name"
-msgstr "Praciahnicie kanfihuracyju z pieršapačatkovym imiem karystalnika"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Vybierycie imia karystalnika, jakoje jašče nie vykarystoŭvajecca"
-
-msgid "Power Off"
-msgstr "Vyklučyć"
-
-msgid "Shut down"
-msgstr "Vyklučyć"
-
 msgid "Connections"
 msgstr "Złučenni"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -407,8 +387,8 @@ msgstr "Sietkavaja kamunikacyja adklučana"
 msgid "No network adapters found"
 msgstr "Sietkavyja adaptery nie znojdzieny"
 
-msgid "Refresh"
-msgstr "Abnavić"
+msgid "Scan"
+msgstr "Skaniravannie"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Vykarystoŭvajcie aparatny pieramykač, kab uklučyć Wi-Fi."
@@ -427,9 +407,6 @@ msgstr "Karparatyŭnaja sietka Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Dastupnyja sietki"
-
-msgid "Scan"
-msgstr "Skaniravannie"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan aŭtamatyčna kanfihuruje pravadnyja złučenni."
@@ -452,14 +429,33 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Złučennie VPN"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Złučana"
+
 msgid "Connecting…"
 msgstr "Złučennie…"
 
 msgid "Connection failed"
 msgstr "Nie ŭdałosia złučycca"
 
+msgid "Disconnected"
+msgstr "Adklučana"
+
 msgid "Remove"
 msgstr "Vydalić"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr "{profile} budzie vydaleny sa spisu. Impartavany vami fajł zastajecca na miescy, tamu jaho možna dadać znoŭ."
+
+msgid "Remove this VPN connection?"
+msgstr "Vydalić hetaje złučennie VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "U kanfihuracyi adsutničaje značennie [Interface]"
 
 msgid "Open"
 msgstr "Adkryć"
@@ -467,14 +463,59 @@ msgstr "Adkryć"
 msgid "Import WireGuard configuration"
 msgstr "Impartavać kanfihuracyju WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "Nie ŭdajecca pračytać kanfihuracyju"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Kanfihuracyja pavinna być tekstam UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Fajł kanfihuracyi zanadta vialiki"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; čakałasia kanfihuracyja klijenta WireGuard z [Interface] i [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Pacvierdzić złučennie VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Praviercie tunel pierad zachavanniem. ConnMan zachoŭvaje jaho i złučajecca pa"
-" patrabavanni."
+"Praviercie tunel pierad zachavanniem. ConnMan zachoŭvaje jaho i złučajecca "
+"pa patrabavanni."
+
+msgid "Name"
+msgstr "Nazva"
+
+msgid "Endpoint host"
+msgstr "Vuzieł serviera"
+
+msgid "Private key"
+msgstr "Pryvatny kluč"
+
+msgid "Server public key"
+msgstr "Adkryty kluč sierviera"
+
+msgid "Tunnel address"
+msgstr "Adras tunela"
+
+msgid "Allowed IPs"
+msgstr "Dazvolenyja IP"
+
+msgid "Preshared key (optional)"
+msgstr "Papiarednie ahulny kluč (nieabaviazkova)"
+
+msgid "Local port (optional)"
+msgstr "Łakalny port (nieabaviazkova)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port kančatkovaha punkta (nieabaviazkova)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Siekund keepalive (nieabaviazkova)"
 
 msgid "Save VPN connection"
 msgstr "Zachavać złučennie VPN"
@@ -494,6 +535,13 @@ msgstr "Sietki Wi-Fi nie znojdzieny"
 msgid "No wired connections"
 msgstr "Niemaje pravadnych złučenniaŭ"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Jašče {count} sietka nie pakazana ŭ spisie"
+msgstr[1] "Jašče {count} sietka nie pakazana ŭ spisie"
+msgstr[2] "Jašče {count} sietka nie pakazana ŭ spisie"
+
 msgid "Wi-Fi authentication"
 msgstr "Aŭtentyfikacyja Wi-Fi"
 
@@ -507,11 +555,27 @@ msgstr "Fraza-parol"
 msgid "Join hidden Wi-Fi"
 msgstr "Padklučycca da schavanaj sietki Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Nazva sietki (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Pakińcie parol pustym dla adkrytaj sietki. Treba dakładnaje nazva sietki."
+
+msgid "Connection"
+msgstr "Złučennie"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr "Biahučy IPv4: {v4}\nBiahučy IPv6: {v6}\nDNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Niedastupna"
 
 msgid "Connect automatically"
 msgstr "Aŭtamatyčnaje padklučennie"
@@ -522,8 +586,32 @@ msgstr "Adrasy, DNS i proksi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adras IPv4"
+
+msgid "Netmask"
+msgstr "Maska padsietki"
+
+msgid "IPv4 gateway"
+msgstr "Šluz IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adras IPv6"
+
+msgid "Prefix length"
+msgstr "Daŭžynia prefiksa"
+
+msgid "IPv6 gateway"
+msgstr "Šluz IPv6"
+
+msgid "DNS servers"
+msgstr "Sierviery DNS"
+
+msgid "Search domains"
+msgstr "Domieny pošuku"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -535,6 +623,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Proksi-sierviery"
+
+msgid "Proxy exceptions"
+msgstr "Vyklučenni proksi"
+
 msgid "Apply connection settings"
 msgstr "Užyć paramietry padklučennia"
 
@@ -543,6 +640,36 @@ msgstr "Dadatkovyja maršruty…"
 
 msgid "Forget this connection"
 msgstr "Zabić hetaje padklučennie"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr "{network} budzie zabytaja razam z zachavanym dla jaje parolem. Kab znoŭ padklučycca, jaho treba budzie ŭviesci nanova."
+
+msgid "Automatic (DHCP)"
+msgstr "Aŭtamatyčna (DHCP)"
+
+msgid "Manual"
+msgstr "Uručnuju"
+
+msgid "Disabled"
+msgstr "Adklučana"
+
+msgid "Automatic"
+msgstr "Aŭtamatyčna"
+
+msgid "Automatic (PAC)"
+msgstr "Aŭtamatyčna (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / siertyfikat"
 
 msgid "Additional routes"
 msgstr "Dadatkovyja maršruty"
@@ -554,11 +681,35 @@ msgstr ""
 "Maršruty zachoŭvajucca dla hetaha padklučennia i adnaŭlajucca pry jaho "
 "ŭstalavanni. Vydalajucca tolki maršruty, stvoranyja ŭ UFlinux Nastrojki."
 
+msgid "Reading the routes on this connection…"
+msgstr "Čytannie maršrutaŭ hetaha padklučennia…"
+
 msgid "Add route"
 msgstr "Dadać maršrut"
 
 msgid "Save additional routes"
 msgstr "Zachavać dadatkovyja maršruty"
+
+msgid "Every route needs a destination address."
+msgstr "Kožamu maršrutu patrebny adras pryznačennia."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Mietryka maršrutu — ceły lik, naprykład 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Nie ŭdałosia pračytać maršruty, užo zachavanyja dla hetaha padklučennia."
+
+msgid "Read the saved routes again"
+msgstr "Pračytać zachavanyja maršruty znoŭ"
+
+msgid "Destination (CIDR)"
+msgstr "Pryznačennie (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Šluz (nieabaviazkova)"
+
+msgid "Metric"
+msgstr "Metryka"
 
 msgid "Remove route"
 msgstr "Vydalić maršrut"
@@ -584,6 +735,9 @@ msgstr "Abrać fajł…"
 msgid "Import certificate or private key"
 msgstr "Impartavać siertyfikat abo pryvatny kluč"
 
+msgid "Cannot read certificate"
+msgstr "Nie ŭdajecca pračytać siertyfikat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Karparatyŭnaja sietka Wi-Fi"
 
@@ -594,16 +748,55 @@ msgstr ""
 "Patrabujecca pravierka sierviera. Atrymajcie siertyfikat CA i damien "
 "sierviera ŭ administratara sietki."
 
+msgid "Network name"
+msgstr "Nazva sietki"
+
 msgid "Authentication"
 msgstr "Aŭtentyfikacyja"
+
+msgid "Identity"
+msgstr "Identyfikacyja"
+
+msgid "Anonymous identity (optional)"
+msgstr "Ananimnaja identyfikacyja (nieabaviazkova)"
+
+msgid "Server domain"
+msgstr "Damien serviera"
+
+msgid "CA certificate"
+msgstr "Siertyfikat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Klijencki siertyfikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klijencki kluč (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Parol kluča (nieabaviazkova)"
 
 msgid "Save enterprise profile"
 msgstr "Zachavać karparatyŭny profil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pasla zachavannia adskanujcie i padklučyciesia, vykarystoŭvajučy spis "
 "padklučenniaŭ. ConnMan budzie kiravać padklučenniem; iwd čytaje abaronieny "
 "profil."
+
+msgid "Resume setup with the original user name"
+msgstr "Praciahnicie kanfihuracyju z pieršapačatkovym imiem karystalnika"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Vybierycie imia karystalnika, jakoje jašče nie vykarystoŭvajecca"
+
+#~ msgid "Refresh"
+#~ msgstr "Abnavić"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Nabiarycie tut, kab pravieryć svaju kłavijaturu"
+
+#~ msgid "Power Off"
+#~ msgstr "Vyklučyć"

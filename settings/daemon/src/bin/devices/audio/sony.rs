@@ -131,7 +131,7 @@ pub(super) fn controls(f: File, r: &Request) -> Result<Vec<Control>> {
     let (mut current, mut payload) = link.status(kind)?;
     if r.op == "set" {
         if r.id != "noise" {
-            return Err("Unsupported command".into());
+            return Err(crate::mark("Unsupported command").into());
         }
         let mode = idx(&ANC, &r.value)?;
         payload[0] = 0x68;

@@ -21,26 +21,6 @@ msgstr "uflinux-install: 실패한 단계가 흔적을 남기지 않았습니다
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: 실패한 단계가 다음 시점에 중단되었습니다:"
 
-msgid "Unsupported root filesystem"
-msgstr "지원되지 않는 루트 파일 시스템"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr "실행 중인 커널이 {requested}를 마운트할 수 없습니다. 이 기기는 {supported}로 설치됩니다"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"실행 중인 커널이 {requested}를 마운트할 수 없으며, 이 설치 프로그램이 작성하는 루트 파일 시스템이 사용 가능하지 않습니다"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "실행 중인 커널이 다음 파일 시스템을 지원하지 않습니다: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: 대상에 var/log/apk.log이 없습니다"
 
@@ -80,10 +60,14 @@ msgstr "BIOS MBR에는 첫 번째 파티션 전에 최소 1 MiB이 필요합니�
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
-msgstr "/boot은(는) EFI 파티션 유형을 가진 직접 연결된 EFI 시스템 파티션이어야 합니다"
+msgstr ""
+"/boot은(는) EFI 파티션 유형을 가진 직접 연결된 EFI 시스템 파티션이어야 합니다"
 
 msgid "Run this installer with doas from the live session"
 msgstr "라이브 세션에서 doas와 함께 이 설치 프로그램을 실행하세요"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM 설치에서는 첫 부팅 시 개인 설정을 구성합니다"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live 또는 greetd이 아닌 일반 사용자 이름을 선택하세요"
@@ -98,8 +82,8 @@ msgstr "라이브 시스템 디렉토리를 설치 루트로 사용하는 것을
 msgid "/boot must be a separate filesystem"
 msgstr "/boot은(는) 별도의 파일 시스템이어야 합니다"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "대상 루트 파일 시스템에는 boot 및 lost+found 디렉터리만 있어야 합니다"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "대상 루트는 home, boot 및 lost+found를 제외하고 비어 있어야 합니다."
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -122,7 +106,9 @@ msgstr "BIOS 및 PowerPC 설치에 --boot-disk이 필요합니다"
 msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
-msgstr "UEFI을(를) 통해 {arch} ISO를 부팅하세요. 보드별 U-Boot 설치 기능은 이 설치 프로그램의 범위를 벗어납니다"
+msgstr ""
+"UEFI을(를) 통해 {arch} ISO를 부팅하세요. 보드별 U-Boot 설치 기능은 이 설치 프"
+"로그램의 범위를 벗어납니다"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk은(는) 전체 블록 디바이스를 식별해야 합니다"
@@ -131,7 +117,8 @@ msgid "--boot-disk must identify a whole disk, not a partition"
 msgstr "--boot-disk은(는) 파티션이 아닌 전체 디스크를 식별해야 합니다"
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
-msgstr "마운트된 라이브 미디어가 포함된 디스크에 부트 로더를 작성하는 것을 거부합니다"
+msgstr ""
+"마운트된 라이브 미디어가 포함된 디스크에 부트 로더를 작성하는 것을 거부합니다"
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr "부팅 파일 시스템이 --boot-disk에 없습니다"
@@ -145,14 +132,14 @@ msgstr "BIOS 부팅 디스크 파티션 테이블을 검사할 수 없습니다"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot은(는) FAT32이어야 합니다"
 
+msgid "Target home must be empty"
+msgstr "대상 home은 비어 있어야 합니다."
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA 하드웨어가 검토 이후 변경되었습니다"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI 변수를 사용할 수 없습니다. UEFI 모드로 설치 프로그램을 부팅하세요"
-
-msgid "Unsupported software suite"
-msgstr "지원되지 않는 소프트웨어 스위트"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "서명된 설치 미디어 저장소를 사용할 수 없습니다"
@@ -160,38 +147,22 @@ msgstr "서명된 설치 미디어 저장소를 사용할 수 없습니다"
 msgid "Installation media is missing its kernel repository"
 msgstr "설치 미디어에 커널 저장소가 없습니다"
 
-msgid "Preparing storage"
-msgstr "저장소 준비 중"
-
-msgid "Installing base system"
-msgstr "기본 시스템 설치 중"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA 드라이버 설치 중"
-
-msgid "Installing software suites"
-msgstr "소프트웨어 스위트 설치 중"
-
-msgid "Configuring the system"
-msgstr "시스템 구성 중"
-
-msgid "Finishing installation"
-msgstr "설치 마무리 중"
-
-msgid "Could not install optional software"
-msgstr "선택적 소프트웨어를 설치할 수 없습니다"
-
-msgid "Retry? [y/N] "
-msgstr "다시 시도할까요? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA 커널이 없습니다"
+msgid "Signed installation media index is missing"
+msgstr "설치 미디어의 서명된 인덱스가 없습니다"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs(이)가 없습니다"
 
 msgid "Unexpected boot menu layout"
 msgstr "예기치 않은 부팅 메뉴 레이아웃"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "예상치 못한 NVIDIA GPU 잠금 해제 기본값"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "저장된 네트워크 설정을 전송할 수 없습니다. 설정에서 연결을 설정하세요."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "라이브 계정 오염이 감지되었습니다. 이 설치를 부팅하지 마세요"
@@ -220,6 +191,9 @@ msgstr "이 도움말 메시지를 표시하고 종료합니다."
 msgid "Mount point of the installation root."
 msgstr "설치 루트의 마운트 지점입니다."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "소유자가 첫 부팅 시 설정을 완료하도록 합니다."
+
 msgid "User name for the new account."
 msgstr "새 계정의 사용자 이름입니다."
 
@@ -232,19 +206,18 @@ msgstr "부트 로더에 사용할 전체 디스크입니다."
 msgid "Select the boot mode."
 msgstr "부팅 모드를 선택합니다."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr "루트 파일 시스템입니다. 지정되지 않은 경우 이 기기의 커널이 마운트할 수 있는 것을 선호하며, XFS을(를) 우선합니다"
-
 msgid "Print the installation plan and exit."
 msgstr "설치 계획을 표시하고 종료합니다."
 
 msgid "Download a software suite after installing from media. May be repeated."
-msgstr "미디어에서 설치한 후 소프트웨어 스위트를 다운로드합니다. 반복할 수 있습니다."
+msgstr ""
+"미디어에서 설치한 후 소프트웨어 스위트를 다운로드합니다. 반복할 수 있습니다."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "오프라인입니다. 나중에 설정에서 NVIDIA 드라이버를 설치하세요."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "저장된 네트워크 설정과 자격 증명이 이 컴퓨터로 복사됩니다."
 
 #, python-brace-format
 msgid ""
@@ -274,31 +247,70 @@ msgid "Another UFLinux installation is already running"
 msgstr "다른 UFLinux 설치가 이미 실행 중입니다"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr "설치가 완료되었습니다. 재부팅하기 전에 대상 파일 시스템을 언마운트하십시오."
+msgstr ""
+"설치가 완료되었습니다. 재부팅하기 전에 대상 파일 시스템을 언마운트하십시오."
 
+msgid "Unsupported software suite"
+msgstr "지원되지 않는 소프트웨어 스위트"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM 설치에서는 첫 부팅 시 개인 설정을 구성합니다"
+msgid "Preparing storage"
+msgstr "저장소 준비 중"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "소유자가 첫 부팅 시 설정을 완료하도록 합니다."
+msgid "Installing base system"
+msgstr "기본 시스템 설치 중"
 
-msgid "Signed installation media index is missing"
-msgstr "설치 미디어의 서명된 인덱스가 없습니다"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA 드라이버 설치 중"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "저장된 네트워크 설정을 전송할 수 없습니다. 설정에서 연결을 설정하세요."
+msgid "Installing software suites"
+msgstr "소프트웨어 스위트 설치 중"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "저장된 네트워크 설정과 자격 증명이 이 컴퓨터로 복사됩니다."
+msgid "Configuring the system"
+msgstr "시스템 구성 중"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "대상 루트는 home, boot 및 lost+found를 제외하고 비어 있어야 합니다."
+msgid "Finishing installation"
+msgstr "설치 마무리 중"
 
-msgid "Target home must be empty"
-msgstr "대상 home은 비어 있어야 합니다."
+msgid "Could not install optional software"
+msgstr "선택적 소프트웨어를 설치할 수 없습니다"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "예상치 못한 NVIDIA GPU 잠금 해제 기본값"
+msgid "Retry? [y/N] "
+msgstr "다시 시도할까요? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "지원되지 않는 루트 파일 시스템"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "실행 중인 커널이 {requested}를 마운트할 수 없습니다. 이 기기는 {supported}"
+#~ "로 설치됩니다"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "실행 중인 커널이 {requested}를 마운트할 수 없으며, 이 설치 프로그램이 작성"
+#~ "하는 루트 파일 시스템이 사용 가능하지 않습니다"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "실행 중인 커널이 다음 파일 시스템을 지원하지 않습니다: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "대상 루트 파일 시스템에는 boot 및 lost+found 디렉터리만 있어야 합니다"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA 커널이 없습니다"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "루트 파일 시스템입니다. 지정되지 않은 경우 이 기기의 커널이 마운트할 수 있"
+#~ "는 것을 선호하며, XFS을(를) 우선합니다"

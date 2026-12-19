@@ -21,27 +21,6 @@ msgstr "uflinux-install: ያልተሳካው ደረጃ ምንም አሻራ አል
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: ያልተሳካው ደረጃ ከዚህ በኋላ ቆመ፦"
 
-msgid "Unsupported root filesystem"
-msgstr "የማይደገፍ የራውት ፋይልሲስተም"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr "እየሠራ ያለው ኬርነል {requested}ን ማጣመር አይችልም፤ ይህ ማሽን እንደ {supported} ይጫናል"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"እየሠራ ያለው ኬርነል {requested}ን ማጣመር አይችልም፣ እና ይህ ኢንስቶለር የሚጻፈው ምንም የራውት ፋይልሲስተም "
-"የለም"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "እየሠራ ያለው ኬርነል ከእነዚህ ፋይልሲስተሞች መካከል አንዳቸውንም አይደግፍም፦ {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: ዒላማው var/log/apk.log አያኖረው"
 
@@ -86,6 +65,9 @@ msgstr "/boot የEFI ክፍል ዓይነት ያለው በቀጥታ የተገና�
 msgid "Run this installer with doas from the live session"
 msgstr "ይህን ኢንስታለር ከላይቭ ሴሽን ጋር doas በመጠቀም ሂድ"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "የOEM ግንባታ የግል ቅንብሮችን ወደ መጀመሪያው ጅምር ያዘገያል"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root፣ live ወይም"
 
@@ -99,8 +81,8 @@ msgstr "የlive system ዳ"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot የተለየ የፋይል ሲስተም መሆን አለበት"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "የዒላማው ሮት ከቡት እና ከlost+found በስተቀር ባዶ መሆን አለበት"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "የዓላማ ሩት ከhome፣ boot እና lost+found በስተቀር ባዶ መሆን አለበት"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -146,14 +128,14 @@ msgstr "BIOS የቡት ዲስክ የክፍፍል ሠንጠረዥን መመርመ
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot መሆን አለበት FAT32"
 
+msgid "Target home must be empty"
+msgstr "የዓላማ home ባዶ መሆን አለበት"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA ሃርድዌር ከግምገማው ወዲህ ተለውጧል"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI ተለዋዋጮች የሉም፤ ኢንስታለሩን በUEFI ሁነታ ጀምር"
-
-msgid "Unsupported software suite"
-msgstr "ድጋፍ የሌለው የሶፍትዌር ስብስብ"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "የተፈረመው የመጫኛ ሚዲያ ሪፖዚቶሪ አልተገኘም"
@@ -161,38 +143,22 @@ msgstr "የተፈረመው የመጫኛ ሚዲያ ሪፖዚቶሪ አልተገ�
 msgid "Installation media is missing its kernel repository"
 msgstr "የመጫኛ ሚዲያው የኬርኔል ሪፖዚቶሪው የጎደለው ነው"
 
-msgid "Preparing storage"
-msgstr "ማከማቻን በማዘጋጀት"
-
-msgid "Installing base system"
-msgstr "መሠረታዊ ሲስተም በመጫን"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA ድራይቨሮችን መጫን"
-
-msgid "Installing software suites"
-msgstr "የሶፍትዌር ስብስቦችን መጫን"
-
-msgid "Configuring the system"
-msgstr "ሲስተሙን ማዋቀር"
-
-msgid "Finishing installation"
-msgstr "ተከላውን በማጠናቀቅ"
-
-msgid "Could not install optional software"
-msgstr "አማራጭ ሶፍትዌር መጫን አልተቻለም"
-
-msgid "Retry? [y/N] "
-msgstr "እንደገና ሞክር? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA ኬርኔል የጎደለው ነው"
+msgid "Signed installation media index is missing"
+msgstr "የመጫኛ ሚዲያው የተፈረመ ማውጫ የለም"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs የጎደለው ነው"
 
 msgid "Unexpected boot menu layout"
 msgstr "ያልተጠበቀ የጀምር ምናሌ አቀማመጥ"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "ያልተጠበቀ የNVIDIA GPU መከለል ማስወገድ ውስብስብነት"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "የተቀመጡ የኔትወርክ ቅንብሮችን ማስተላለፍ አልተቻለም። ግንኙነትዎን በቅንብሮች ውስጥ ያዘጋጁ።"
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "የላይቭ አካውንት ብክለት ተገኝቷል፤ ይህን መጫኛ አትጀምር"
@@ -221,6 +187,9 @@ msgstr "ይህን የእርዳታ መልእክት አሳይ እና ውጣ።"
 msgid "Mount point of the installation root."
 msgstr "የመጫኛው ሥር የመገጠሚያ ነጥብ።"
 
+msgid "Let the owner complete setup on first boot."
+msgstr "ባለቤቱ በመጀመሪያው ማስጀመር ላይ ዝግጅቱን እንዲጨርስ ፍቀድ።"
+
 msgid "User name for the new account."
 msgstr "ለአዲሱ መለያ የተጠቃሚ ስም።"
 
@@ -233,11 +202,6 @@ msgstr "ለቡትሎ"
 msgid "Select the boot mode."
 msgstr "የቡት ሁነታውን መምረጥ።"
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr "የሩት ፋይል"
-
 msgid "Print the installation plan and exit."
 msgstr "የመጫኛ እቅዱን ያትም እና ውጣ።"
 
@@ -246,6 +210,9 @@ msgstr "ከሚዲያ ካጫኑ በኋላ የሶፍትዌር ስብስብ ያው�
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "ኦፍላይን። NVIDIA"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "የተቀመጡ የኔትወርክ ቅንብሮች እና መለያዎች ወደ ይህ ኮምፒውተር ይታወቃሉ።"
 
 #, python-brace-format
 msgid ""
@@ -277,29 +244,61 @@ msgstr "ሌላ አንድ UFLinux ተጭነት አስቀድመው እየሰራ �
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr "ትግበራው ተጠናቀቀ። እንደገና ከመጀመርዎ በፊት የዒላማውን የፋይል ሲስተሞች አውንመንት ያውጡ።"
 
+msgid "Unsupported software suite"
+msgstr "ድጋፍ የሌለው የሶፍትዌር ስብስብ"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "ባለቤቱ በመጀመሪያው ማስጀመር ላይ ዝግጅቱን እንዲጨርስ ፍቀድ።"
+msgid "Preparing storage"
+msgstr "ማከማቻን በማዘጋጀት"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "የOEM ግንባታ የግል ቅንብሮችን ወደ መጀመሪያው ጅምር ያዘገያል"
+msgid "Installing base system"
+msgstr "መሠረታዊ ሲስተም በመጫን"
 
-msgid "Signed installation media index is missing"
-msgstr "የመጫኛ ሚዲያው የተፈረመ ማውጫ የለም"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA ድራይቨሮችን መጫን"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "የተቀመጡ የኔትወርክ ቅንብሮችን ማስተላለፍ አልተቻለም። ግንኙነትዎን በቅንብሮች ውስጥ ያዘጋጁ።"
+msgid "Installing software suites"
+msgstr "የሶፍትዌር ስብስቦችን መጫን"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "የተቀመጡ የኔትወርክ ቅንብሮች እና መለያዎች ወደ ይህ ኮምፒውተር ይታወቃሉ።"
+msgid "Configuring the system"
+msgstr "ሲስተሙን ማዋቀር"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "የዓላማ ሩት ከhome፣ boot እና lost+found በስተቀር ባዶ መሆን አለበት"
+msgid "Finishing installation"
+msgstr "ተከላውን በማጠናቀቅ"
 
-msgid "Target home must be empty"
-msgstr "የዓላማ home ባዶ መሆን አለበት"
+msgid "Could not install optional software"
+msgstr "አማራጭ ሶፍትዌር መጫን አልተቻለም"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "ያልተጠበቀ የNVIDIA GPU መከለል ማስወገድ ውስብስብነት"
+msgid "Retry? [y/N] "
+msgstr "እንደገና ሞክር? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "የማይደገፍ የራውት ፋይልሲስተም"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr "እየሠራ ያለው ኬርነል {requested}ን ማጣመር አይችልም፤ ይህ ማሽን እንደ {supported} ይጫናል"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "እየሠራ ያለው ኬርነል {requested}ን ማጣመር አይችልም፣ እና ይህ ኢንስቶለር የሚጻፈው ምንም የራውት "
+#~ "ፋይልሲስተም የለም"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "እየሠራ ያለው ኬርነል ከእነዚህ ፋይልሲስተሞች መካከል አንዳቸውንም አይደግፍም፦ {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "የዒላማው ሮት ከቡት እና ከlost+found በስተቀር ባዶ መሆን አለበት"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA ኬርኔል የጎደለው ነው"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr "የሩት ፋይል"

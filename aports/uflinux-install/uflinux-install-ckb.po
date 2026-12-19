@@ -21,30 +21,6 @@ msgstr "uflinux-install: هەنگاوی سەرنەکەوتوو هیچ شوێنێ
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: هەنگاوی سەرنەکەوتوو دوای ئەمە بووەستێت:"
 
-msgid "Unsupported root filesystem"
-msgstr "سیستەمی فایلی ڕەگ پشتگیری ناکرێت"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"کێرنەلی کارلێککەر ناتوانێت {requested} بچەسپێنێت؛ ئەم مەشینە وەک {supported}"
-" دابەش دەکرێت"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"کێرنەلی کارلێککەر ناتوانێت {requested} بچەسپێنێت، و هیچ سیستەم فایلێکی ڕەگ "
-"کە ئەم دامەزرێنەرە بنووسێت بەردەست نییە"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"کێرنەلی کارلێککەر هیچی ئەم سیستەم فایلانە پشتگیری ناکات: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: ئامانج هیچ var/log/apk.log لەخۆناگرێت"
 
@@ -93,6 +69,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "ئەم دامەزرێنەرە بە doas لە سێشانی ڕاستەوخۆدا بگێڕە"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "دامەزراندنی OEM ڕێکخستنی کەسی بۆ یەکەم دەستپێکردن دوا دەخات"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "ناوی بەکارهێنەرێکی ئاسایی هەڵبژێرە جگە لە root, live, یان greetd"
 
@@ -105,8 +84,8 @@ msgstr "ڕەتکردنەوەی بەکارهێنانی پەڕگەی سیستەم�
 msgid "/boot must be a separate filesystem"
 msgstr "/boot دەبێت سیستەم فایلێکی جیاواز بێت"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "ڕەگی ئامانج دەبێت بەتاڵ بێت جگە لە boot و lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "ڕووتی ئامانج دەبێت بەتاڵ بێت جگە لە home، boot و lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -156,14 +135,14 @@ msgstr "ناتوانرێت خشتەی بەشکردنەوەی دیسکی BIOS ب�
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot دەبێت FAT32 بێت"
 
+msgid "Target home must be empty"
+msgstr "homeی ئامانج دەبێت بەتاڵ بێت"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "ئامێری NVIDIA لە کاتی پێداچوونەوەوە گۆڕاوە"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "گۆڕاوەکانی UEFI بەردەست نین؛ دامەزرێنەر لە دۆخی UEFI دەست پێ بکە"
-
-msgid "Unsupported software suite"
-msgstr "کۆمەڵەی نەرمەکاڵای پشتگیری نەکراوە"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "کۆگاگەی میدیای دامەزراندنی واژۆدار بەردەست نییە"
@@ -171,38 +150,24 @@ msgstr "کۆگاگەی میدیای دامەزراندنی واژۆدار بەر
 msgid "Installation media is missing its kernel repository"
 msgstr "میدیای دامەزراندن کۆگاگەی کێرنیڵی لەدەست داوە"
 
-msgid "Preparing storage"
-msgstr "ئامادەکردنی هەڵگرتن"
-
-msgid "Installing base system"
-msgstr "دامەزراندنی سیستەمی بنەڕەتی"
-
-msgid "Installing NVIDIA drivers"
-msgstr "دامەزراندنی درایڤەری NVIDIA"
-
-msgid "Installing software suites"
-msgstr "دامەزراندنی کۆمەڵەی نەرمەکاڵا"
-
-msgid "Configuring the system"
-msgstr "ڕێکخستنی سیستەم"
-
-msgid "Finishing installation"
-msgstr "تەواوکردنی دامەزراندن"
-
-msgid "Could not install optional software"
-msgstr "نەتوانرا نەرمەکاڵای هەڵبژێردراو دامەزێنرێت"
-
-msgid "Retry? [y/N] "
-msgstr "دووبارە بکەیتەوە؟ [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "کێرنیڵی NVIDIA لەدەست چووە"
+msgid "Signed installation media index is missing"
+msgstr "پێڕستی واژۆکراوی میدیای دامەزراندن ونە"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "initramfs ی NVIDIA لەدەست چووە"
 
 msgid "Unexpected boot menu layout"
 msgstr "ڕیزبەندی مێنیوی دەستپێکردنە نەخوازراوەکان"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "بنەڕەتی قفڵکردنی GPUی NVIDIA چاوەڕوان نەکراوە"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"نەتوانرا ڕێکخستنەکانی تۆڕی پاشەکەوتکراو گوازرایەوە. پەیوەندییەکەت لە "
+"ڕێکخستنەكاندا ڕێکبخە."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -235,6 +200,9 @@ msgstr "ئەم نامەیە یارمەتیدەر پیشان بدە و دەرچو
 msgid "Mount point of the installation root."
 msgstr "خاڵی چەسپاندنی ڕەگی دامەزراندن."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "بەخشە بەخاوەنەکە ڕێکخستن لە یەکەم دەستپێکردندا تەواو بکات."
+
 msgid "User name for the new account."
 msgstr "ناوی بەکارهێنەر بۆ هەژماری نوێ."
 
@@ -247,13 +215,6 @@ msgstr "دیسکی تەواو بۆ بەکارهێنانی بۆتڵۆدەر."
 msgid "Select the boot mode."
 msgstr "دۆخی دەستپێکردن هەڵبژێرە."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"فایل سیستەمی ڕەگ؛ ئەوەی کێرنیڵی ئەم مەشینە دەتوانێت بیچەسپێنێت، XFS ئارەزوو "
-"دەکات، ئەگەر نەدرابێت"
-
 msgid "Print the installation plan and exit."
 msgstr "پلانی دامەزراندن چاپ بکە و دەرچوون."
 
@@ -264,6 +225,9 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "ئۆفلاین. درایڤەری NVIDIA دواتر لە ڕێکخستنەکان دابمەزرێنە."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "ڕێکخستنەکان و باڵیسی تۆڕی پاشەکەوتکراو کۆپی دەکرێن بۆ ئەم کۆمپیوتەرە."
 
 #, python-brace-format
 msgid ""
@@ -296,39 +260,75 @@ msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "دامەزراندن تەواو بوو. سیستەمی پەڕگەکانی ئامانج جیا بکەرەوە پێش ڕیبووتکردن."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "دامەزراندنی OEM ڕێکخستنی کەسی بۆ یەکەم دەستپێکردن دوا دەخات"
+msgid "Unsupported software suite"
+msgstr "کۆمەڵەی نەرمەکاڵای پشتگیری نەکراوە"
 
-msgid "Setup is not pending"
-msgstr "ڕێکخستن چاوەڕوان نییە"
+msgid "Preparing storage"
+msgstr "ئامادەکردنی هەڵگرتن"
 
-msgid "Resume setup with the original user name"
-msgstr "بە ناوی بەکارهێنەری بنەڕەتی ڕێکخستن بەردەوام بکە"
+msgid "Installing base system"
+msgstr "دامەزراندنی سیستەمی بنەڕەتی"
 
-msgid "Choose a user name that is not already in use"
-msgstr "ناوی بەکارهێنەرێک هەڵبژێرە کە پێشتر بەکارنەهێنراوە"
+msgid "Installing NVIDIA drivers"
+msgstr "دامەزراندنی درایڤەری NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "بەخشە بەخاوەنەکە ڕێکخستن لە یەکەم دەستپێکردندا تەواو بکات."
+msgid "Installing software suites"
+msgstr "دامەزراندنی کۆمەڵەی نەرمەکاڵا"
 
-msgid "Signed installation media index is missing"
-msgstr "پێڕستی واژۆکراوی میدیای دامەزراندن ونە"
+msgid "Configuring the system"
+msgstr "ڕێکخستنی سیستەم"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"نەتوانرا ڕێکخستنەکانی تۆڕی پاشەکەوتکراو گوازرایەوە. پەیوەندییەکەت لە "
-"ڕێکخستنەكاندا ڕێکبخە."
+msgid "Finishing installation"
+msgstr "تەواوکردنی دامەزراندن"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "ڕێکخستنەکان و باڵیسی تۆڕی پاشەکەوتکراو کۆپی دەکرێن بۆ ئەم کۆمپیوتەرە."
+msgid "Could not install optional software"
+msgstr "نەتوانرا نەرمەکاڵای هەڵبژێردراو دامەزێنرێت"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "ڕووتی ئامانج دەبێت بەتاڵ بێت جگە لە home، boot و lost+found"
+msgid "Retry? [y/N] "
+msgstr "دووبارە بکەیتەوە؟ [y/N] "
 
-msgid "Target home must be empty"
-msgstr "homeی ئامانج دەبێت بەتاڵ بێت"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "سیستەمی فایلی ڕەگ پشتگیری ناکرێت"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "بنەڕەتی قفڵکردنی GPUی NVIDIA چاوەڕوان نەکراوە"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "کێرنەلی کارلێککەر ناتوانێت {requested} بچەسپێنێت؛ ئەم مەشینە وەک "
+#~ "{supported} دابەش دەکرێت"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "کێرنەلی کارلێککەر ناتوانێت {requested} بچەسپێنێت، و هیچ سیستەم فایلێکی "
+#~ "ڕەگ کە ئەم دامەزرێنەرە بنووسێت بەردەست نییە"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "کێرنەلی کارلێککەر هیچی ئەم سیستەم فایلانە پشتگیری ناکات: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "ڕەگی ئامانج دەبێت بەتاڵ بێت جگە لە boot و lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "کێرنیڵی NVIDIA لەدەست چووە"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "فایل سیستەمی ڕەگ؛ ئەوەی کێرنیڵی ئەم مەشینە دەتوانێت بیچەسپێنێت، XFS "
+#~ "ئارەزوو دەکات، ئەگەر نەدرابێت"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "ڕێکخستن چاوەڕوان نییە"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "بە ناوی بەکارهێنەری بنەڕەتی ڕێکخستن بەردەوام بکە"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "ناوی بەکارهێنەرێک هەڵبژێرە کە پێشتر بەکارنەهێنراوە"

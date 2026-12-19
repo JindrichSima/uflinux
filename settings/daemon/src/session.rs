@@ -1,5 +1,5 @@
-mod tiling;
 mod bluetooth_rules;
+mod tiling;
 use crate::{audio, bluetooth, capture, devices, display, network, nvidia, printing, rdp, vpn};
 use futures_util::future::join3;
 use gio::prelude::*;
@@ -91,8 +91,8 @@ impl Session {
         connection: gio::DBusConnection,
         local_change: Option<Change>,
     ) -> Result<Self> {
-        let runtime =
-            std::env::var_os("XDG_RUNTIME_DIR").ok_or("A user login session is required")?;
+        let runtime = std::env::var_os("XDG_RUNTIME_DIR")
+            .ok_or(crate::mark("A user login session is required"))?;
         let display_journal = PathBuf::from(runtime).join(format!(
             "uflinux-unconfirmed-display-{}.json",
             connection.guid()
@@ -268,10 +268,13 @@ impl Session {
                 );
                 let weak = Rc::downgrade(&app);
                 let bluetooth_client = bluetooth::Client::new(
-                    &app.system, &app.bus,
+                    &app.system,
+                    &app.bus,
                     Rc::new(move |bluetooth| {
                         if let Some(app) = weak.upgrade() {
-                            if app.view.borrow().bluetooth == bluetooth { return; }
+                            if app.view.borrow().bluetooth == bluetooth {
+                                return;
+                            }
                             app.bluetooth_changed(bluetooth);
                             app.publish();
                         }
@@ -324,7 +327,13 @@ impl Session {
                     let mut view = app.view.borrow_mut();
                     view.about = about.unwrap_or_else(|_| information());
                     let mut built_in = brightness.unwrap_or_else(|_| backlights());
-                    built_in.extend(view.displays.brightness.iter().filter(|value| value.ddc).cloned());
+                    built_in.extend(
+                        view.displays
+                            .brightness
+                            .iter()
+                            .filter(|value| value.ddc)
+                            .cloned(),
+                    );
                     view.displays.brightness = built_in;
                     view.datetime = datetime;
                 }
@@ -389,7 +398,8 @@ impl Session {
             monitor.connect_changed(move |_, _, _, event| {
                 if event == gio::FileMonitorEvent::Created
                     && let Some(app) = weak.upgrade()
-                    && let Some(bt) = app.bluetooth.borrow().as_ref() {
+                    && let Some(bt) = app.bluetooth.borrow().as_ref()
+                {
                     bt.lock();
                 }
             });
@@ -405,8 +415,12 @@ impl Session {
                 let weak = Rc::downgrade(&app);
                 monitor.connect_changed(move |_, file, other, _| {
                     if let Some(app) = weak.upgrade() {
-                        if [Some(file), other].into_iter().flatten().any(|f| f.basename().as_deref()==Some(Path::new("bluetooth-enabled"))) {
-                            if let Some(bt) = app.bluetooth.borrow().as_ref() { bt.refresh(); }
+                        if [Some(file), other].into_iter().flatten().any(|f| {
+                            f.basename().as_deref() == Some(Path::new("bluetooth-enabled"))
+                        }) {
+                            if let Some(bt) = app.bluetooth.borrow().as_ref() {
+                                bt.refresh();
+                            }
                             return;
                         }
                         app.refresh_power();
@@ -424,7 +438,9 @@ impl Session {
                 if event.backlight || event.drm {
                     app.queue_brightness(event.drm);
                 }
-                if event.bluetooth && let Some(bt) = app.bluetooth.borrow().as_ref() {
+                if event.bluetooth
+                    && let Some(bt) = app.bluetooth.borrow().as_ref()
+                {
                     bt.refresh();
                 }
                 if event.power {
@@ -449,7 +465,9 @@ impl Session {
                     if let Some(app) = weak.upgrade() {
                         app.queue_brightness(true);
                         app.refresh_power();
-                        if let Some(bt) = app.bluetooth.borrow().as_ref() { bt.refresh(); }
+                        if let Some(bt) = app.bluetooth.borrow().as_ref() {
+                            bt.refresh();
+                        }
                         let task = app.clone();
                         glib::MainContext::default().spawn_local(async move {
                             let _ = task.restore_displays().await;
@@ -566,7 +584,13 @@ impl App {
             }
             "printing" => self.refresh_printing().await,
             "nvidia" => self.refresh_nvidia().await,
-            _ => unreachable!(),
+            // Called with one of the four ids above; an unknown one must not
+            // abort the daemon, which is built with panic = "abort".
+            other => {
+                eprintln!("uflinux-settingsd: no detail source for page {other}");
+                self.refreshing.borrow_mut().remove(page);
+                return;
+            }
         }
         self.refreshing.borrow_mut().remove(page);
         self.publish();
@@ -587,7 +611,7 @@ impl App {
         current: &Rdp,
     ) -> Result<serde_json::Value> {
         if self.moonlight_change.replace(true) {
-            return Err("A Moonlight service change is already in progress".into());
+            return Err(crate::mark("A Moonlight service change is already in progress").into());
         }
         let changing = Applying(&self.moonlight_change);
         let generation = self.moonlight_generation.get().wrapping_add(1);
@@ -718,11 +742,18 @@ impl App {
             app.ddc_pending.set(false);
             app.ddc_busy.set(true);
             glib::MainContext::default().spawn_local(async move {
-                let result = app.system(&SystemAction::Monitor { monitor: MonitorRequest::Inventory {} }).await.and_then(|value|
-                    serde_json::from_value::<MonitorInventory>(value).map_err(|_| "Invalid monitor inventory".into()));
+                let result = app
+                    .system(&SystemAction::Monitor {
+                        monitor: MonitorRequest::Inventory {},
+                    })
+                    .await
+                    .and_then(|value| {
+                        serde_json::from_value::<MonitorInventory>(value)
+                            .map_err(|_| crate::mark("Invalid monitor inventory").into())
+                    });
                 {
-                    let mut view=app.view.borrow_mut();
-                    view.displays.brightness.retain(|b|!b.ddc);
+                    let mut view = app.view.borrow_mut();
+                    view.displays.brightness.retain(|b| !b.ddc);
                     match result {
                         Ok(inventory) => {
                             view.displays.brightness.extend(inventory.brightness);
@@ -735,8 +766,11 @@ impl App {
                         }
                     }
                 }
-                app.ddc_busy.set(false); app.publish();
-                if app.ddc_dirty.replace(false) { app.queue_ddc(); }
+                app.ddc_busy.set(false);
+                app.publish();
+                if app.ddc_dirty.replace(false) {
+                    app.queue_ddc();
+                }
             });
         });
     }
@@ -951,7 +985,7 @@ impl App {
                 return Ok(audio);
             }
             if std::time::Instant::now() >= deadline {
-                return Err("Audio is unavailable".into());
+                return Err(crate::mark("Audio is unavailable").into());
             }
             glib::timeout_future(Duration::from_millis(100)).await;
         }
@@ -997,7 +1031,7 @@ impl App {
         match &action {
             Action::SetLocalization { preferences } => {
                 if !preferences.validate() {
-                    return Err("Invalid language, region or keyboard layout".into());
+                    return Err(crate::mark("Invalid language, region or keyboard layout").into());
                 }
                 files::save_json(
                     &files::config_dir().join("localization.json"),
@@ -1013,7 +1047,10 @@ impl App {
                 self.publish();
             }
             Action::RefreshPage { page } => {
-                if matches!(page.as_str(), "screen-capture" | "remote-desktop" | "printing" | "nvidia") {
+                if matches!(
+                    page.as_str(),
+                    "screen-capture" | "remote-desktop" | "printing" | "nvidia"
+                ) {
                     self.refresh_detail(page).await;
                     return Ok(serde_json::Value::Null);
                 }
@@ -1076,8 +1113,8 @@ impl App {
                 let value = self
                     .system(&SystemAction::SetPowerProfile { profile: *profile })
                     .await?;
-                self.view.borrow_mut().power =
-                    serde_json::from_value(value).map_err(|_| "Invalid power state")?;
+                self.view.borrow_mut().power = serde_json::from_value(value)
+                    .map_err(|_| crate::mark("Invalid power state"))?;
                 self.publish();
             }
             Action::Networking { .. }
@@ -1098,7 +1135,13 @@ impl App {
             | Action::VpnRemove { .. } => {
                 let network = self.network.borrow().clone();
                 let vpn = self.vpn.borrow().clone();
-                return settings_core::network::execute(&self.system, network.as_deref(), vpn.as_deref(), &action).await;
+                return settings_core::network::execute(
+                    &self.system,
+                    network.as_deref(),
+                    vpn.as_deref(),
+                    &action,
+                )
+                .await;
             }
             Action::BluetoothPoll { device } => {
                 let client = self.bluetooth.borrow().clone();
@@ -1107,7 +1150,11 @@ impl App {
                 }
             }
             Action::BluetoothActivity { device } => {
-                let bluetooth = self.bluetooth.borrow().clone().ok_or("Bluetooth is unavailable")?;
+                let bluetooth = self
+                    .bluetooth
+                    .borrow()
+                    .clone()
+                    .ok_or(crate::mark("Bluetooth is unavailable"))?;
                 return bluetooth.activity(device).await;
             }
             Action::BluetoothPower { .. }
@@ -1134,7 +1181,7 @@ impl App {
                     .bluetooth
                     .borrow()
                     .clone()
-                    .ok_or("Bluetooth is unavailable")?;
+                    .ok_or(crate::mark("Bluetooth is unavailable"))?;
                 if let Action::BluetoothPower { enabled } = action
                     && !bluetooth::fixture()
                 {
@@ -1164,7 +1211,7 @@ impl App {
             }
             Action::AdjustBrightness { delta } => {
                 if !delta.is_finite() || delta.abs() > 100. {
-                    return Err("Invalid brightness adjustment".into());
+                    return Err(crate::mark("Invalid brightness adjustment").into());
                 }
                 let b = self
                     .view
@@ -1173,7 +1220,7 @@ impl App {
                     .brightness
                     .first()
                     .cloned()
-                    .ok_or("No controllable brightness device")?;
+                    .ok_or(crate::mark("No controllable brightness device"))?;
                 self.brightness(&b.id, (b.percent + delta).clamp(1., 100.))
                     .await?;
             }
@@ -1188,7 +1235,10 @@ impl App {
                         .as_ref()
                         .is_some_and(|p| p.id == *id && p.caller == caller)
                 {
-                    return Err("Display confirmation expired or belongs to another window".into());
+                    return Err(crate::mark(
+                        "Display confirmation expired or belongs to another window",
+                    )
+                    .into());
                 }
                 let outputs = self.view.borrow().displays.outputs.clone();
                 files::save_json(&files::config_dir().join("displays.json"), &outputs, 0o600)?;
@@ -1234,7 +1284,8 @@ impl App {
             }
             Action::ScreenCaptureCapabilities {} => {
                 let caps = capture::probe().await;
-                let value = serde_json::to_value(&caps).map_err(|_| "Invalid capture state")?;
+                let value = serde_json::to_value(&caps)
+                    .map_err(|_| crate::mark("Invalid capture state"))?;
                 self.view.borrow_mut().capture_capabilities = caps;
                 self.publish();
                 return Ok(value);
@@ -1244,7 +1295,7 @@ impl App {
                 let rdp = rdp::query(&self.system).await;
                 self.update_rdp(rdp, generation);
                 let value = serde_json::to_value(&self.view.borrow().rdp)
-                    .map_err(|_| "Invalid RDP state")?;
+                    .map_err(|_| crate::mark("Invalid RDP state"))?;
                 self.publish();
                 return Ok(value);
             }
@@ -1309,7 +1360,7 @@ impl App {
                 if matches!(operation, RdpSystemAction::MoonlightRefresh {}) {
                     let status = rdp::moonlight(&self.system).await;
                     let value = serde_json::to_value(&status)
-                        .map_err(|_| "Invalid Moonlight state")?;
+                        .map_err(|_| crate::mark("Invalid Moonlight state"))?;
                     if self.moonlight_generation.get() == generation
                         && !self.view.borrow().rdp.moonlight.starting
                     {
@@ -1338,7 +1389,8 @@ impl App {
             }
             Action::PrintingStatus {} => {
                 let state = printing::query(&self.system).await;
-                let value = serde_json::to_value(&state).map_err(|_| "Invalid printing state")?;
+                let value = serde_json::to_value(&state)
+                    .map_err(|_| crate::mark("Invalid printing state"))?;
                 self.view.borrow_mut().printing = state;
                 self.publish();
                 return Ok(value);
@@ -1364,7 +1416,8 @@ impl App {
             }
             Action::NvidiaStatus {} => {
                 let state = nvidia::query(&self.system).await;
-                let value = serde_json::to_value(&state).map_err(|_| "Invalid NVIDIA state")?;
+                let value = serde_json::to_value(&state)
+                    .map_err(|_| crate::mark("Invalid NVIDIA state"))?;
                 self.view.borrow_mut().nvidia = state;
                 self.publish();
                 return Ok(value);
@@ -1393,7 +1446,12 @@ impl App {
                     }
                     Err(error) => return Err(error),
                 };
-                if matches!(operation, SystemAction::Monitor { monitor: MonitorRequest::Set { .. } | MonitorRequest::Restore { .. } }) {
+                if matches!(
+                    operation,
+                    SystemAction::Monitor {
+                        monitor: MonitorRequest::Set { .. } | MonitorRequest::Restore { .. }
+                    }
+                ) {
                     self.queue_ddc();
                 }
                 if matches!(
@@ -1402,8 +1460,8 @@ impl App {
                         | SystemAction::SetPowerButtons { .. }
                         | SystemAction::SetPowerProfile { .. }
                 ) {
-                    self.view.borrow_mut().power =
-                        serde_json::from_value(value.clone()).map_err(|_| "Invalid power state")?;
+                    self.view.borrow_mut().power = serde_json::from_value(value.clone())
+                        .map_err(|_| crate::mark("Invalid power state"))?;
                     self.publish();
                 }
                 if matches!(
@@ -1412,8 +1470,8 @@ impl App {
                         | SystemAction::SetMitigations { .. }
                         | SystemAction::SetBootMenu { .. }
                 ) {
-                    self.view.borrow_mut().boot =
-                        serde_json::from_value(value.clone()).map_err(|_| "Invalid boot state")?;
+                    self.view.borrow_mut().boot = serde_json::from_value(value.clone())
+                        .map_err(|_| crate::mark("Invalid boot state"))?;
                     self.publish();
                 }
                 if matches!(
@@ -1444,19 +1502,20 @@ impl App {
             .iter()
             .any(|b| b.id == id && b.ddc)
         {
-            let response = self.system(&SystemAction::DdcBrightness {
-                id: id.into(),
-                percent,
-            })
-            .await?;
+            let response = self
+                .system(&SystemAction::DdcBrightness {
+                    id: id.into(),
+                    percent,
+                })
+                .await?;
             response["percent"].as_f64().unwrap_or(percent)
         } else {
             let device = id
                 .strip_prefix("backlight:")
-                .ok_or("Unknown brightness device")?;
+                .ok_or(crate::mark("Unknown brightness device"))?;
             let available = backlights();
             if !available.iter().any(|b| b.id == id) {
-                return Err("Backlight disappeared".into());
+                return Err(crate::mark("Backlight disappeared").into());
             }
             let maximum = fs::read_to_string(
                 Path::new("/sys/class/backlight")
@@ -1465,7 +1524,7 @@ impl App {
             )
             .ok()
             .and_then(|s| s.trim().parse::<u32>().ok())
-            .ok_or("Invalid backlight range")?;
+            .ok_or(crate::mark("Invalid backlight range"))?;
             let value = ((percent * maximum as f64 / 100.).round() as u32).clamp(1, maximum);
             bus::call(
                 &self.system,
@@ -1498,18 +1557,18 @@ impl App {
         caller: &str,
     ) -> Result<serde_json::Value> {
         if self.applying.replace(true) {
-            return Err("A display change is already being tested".into());
+            return Err(crate::mark("A display change is already being tested").into());
         }
         let _applying = Applying(&self.applying);
         if self.pending.borrow().is_some() {
-            return Err("Confirm or revert the previous display change first".into());
+            return Err(crate::mark("Confirm or revert the previous display change first").into());
         }
         validate::displays(&outputs, &self.view.borrow().displays.outputs)?;
         let client = self
             .display
             .borrow()
             .clone()
-            .ok_or("Output management is unavailable")?;
+            .ok_or(crate::mark("Output management is unavailable"))?;
         let previous = self
             .view
             .borrow()
@@ -1519,7 +1578,7 @@ impl App {
             .map(Output::config)
             .collect();
         if hdr {
-            return Err("Pila supports SDR output only".into());
+            return Err(crate::mark("Pila supports SDR output only").into());
         }
         let id = files::unique();
         let pending = Pending {
@@ -1604,7 +1663,7 @@ impl App {
             .display
             .borrow()
             .clone()
-            .ok_or("Output management disappeared")?;
+            .ok_or(crate::mark("Output management disappeared"))?;
         if client.apply(configs).await.is_err() {
             client.apply(layout::fallback(&current)?).await?;
         }
@@ -1635,7 +1694,7 @@ impl App {
             .display
             .borrow()
             .clone()
-            .ok_or("Output management unavailable")?;
+            .ok_or(crate::mark("Output management unavailable"))?;
         if client.apply(configs).await.is_err() {
             // A compositor can reject an individually valid saved combination.
             // Retry once with a single preferred-mode display, never in a loop.
@@ -1679,7 +1738,7 @@ impl App {
                             || !valid_color(color)
                     })
                 {
-                    return Err("Invalid background settings".to_string());
+                    return Err(crate::mark("Invalid background settings").to_string());
                 }
                 for wallpaper in &copy.wallpapers {
                     if !["fill", "fit", "stretch", "center", "tile"]
@@ -1687,28 +1746,34 @@ impl App {
                         || wallpaper.output.len() > 128
                         || wallpaper.output.contains('\0')
                     {
-                        return Err("Invalid wallpaper layout".into());
+                        return Err(crate::mark("Invalid wallpaper layout").into());
                     }
                     let path = Path::new(&wallpaper.file);
                     let metadata = path
                         .metadata()
-                        .map_err(|_| "Wallpaper file is unavailable")?;
+                        .map_err(|_| crate::mark("Wallpaper file is unavailable"))?;
                     if !metadata.is_file() || metadata.len() > 32 * 1024 * 1024 {
-                        return Err("Wallpaper must be a regular image smaller than 32 MiB".into());
+                        return Err(crate::mark(
+                            "Wallpaper must be a regular image smaller than 32 MiB",
+                        )
+                        .into());
                     }
                     let dimensions = settings_core::image::probe_file(path)?;
                     if let settings_core::image::ImageDimensions::Pixels { width, height } =
                         dimensions
                     {
                         if u64::from(width) * u64::from(height) > 16_777_216 {
-                            return Err("Wallpaper exceeds the 16 megapixel memory limit".into());
+                            return Err(crate::mark(
+                                "Wallpaper exceeds the 16 megapixel memory limit",
+                            )
+                            .into());
                         }
                     }
                 }
                 Ok(())
             })
             .await
-            .map_err(|_| "Wallpaper worker failed")??;
+            .map_err(|_| crate::mark("Wallpaper worker failed"))??;
         }
         if desktop_changed {
             write_desktop(&appearance.desktop)?;

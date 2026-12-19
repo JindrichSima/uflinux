@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Restart"
+msgstr "Khởi động lại"
+
+msgid "Shut down"
+msgstr "Tắt máy"
+
+msgid "Installer request too large"
+msgstr "Yêu cầu cài đặt quá lớn"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Một cài đặt UFlinux khác đang chạy"
+
 msgid "Unsupported drive"
 msgstr "Ổ đĩa không được hỗ trợ"
 
@@ -30,18 +42,6 @@ msgstr "Không thể xác minh khả năng sử dụng của ổ đĩa"
 msgid "Invalid installer request"
 msgstr "Yêu cầu cài đặt không hợp lệ"
 
-msgid "The boot partition must be FAT32"
-msgstr "Phân vùng khởi động phải là FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC yêu cầu một phân vùng khởi động PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Không thể kiểm tra các phân vùng BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Ổ đĩa không có bố cục khởi động BIOS tương thích"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Đĩa đã thay đổi kể từ khi xem xét; hãy xem xét lại lưu trữ"
 
@@ -53,9 +53,6 @@ msgstr "Phân vùng đích đã thay đổi"
 
 msgid "Unsupported filesystem"
 msgstr "Hệ thống tệp không được hỗ trợ"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Một cài đặt UFlinux khác đang chạy"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Hậu trường cài đặt yêu cầu phiên trực tiếp UFlinux"
@@ -96,9 +93,6 @@ msgstr "Đang hoàn tất cài đặt"
 msgid "Installation complete"
 msgstr "Cài đặt hoàn tất"
 
-msgid "Installer request too large"
-msgstr "Yêu cầu cài đặt quá lớn"
-
 msgid "Invalid backend operation"
 msgstr "Thao tác hậu trường không hợp lệ"
 
@@ -134,17 +128,11 @@ msgstr "Kiến trúc hoặc chế độ firmware không được hỗ trợ"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Chọn một ổ đĩa có đủ chỗ cho gốc 8 GiB và các phân vùng khởi động"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Chọn các phân vùng gốc và khởi động tương thích riêng biệt trên ổ đĩa đã "
-"chọn"
+msgid "Unsupported storage mode"
+msgstr "Chế độ lưu trữ không được hỗ trợ"
 
 msgid "Select an available drive"
 msgstr "Chọn một ổ đĩa khả dụng"
-
-msgid "Select a prepared root partition"
-msgstr "Chọn một phân vùng gốc đã được chuẩn bị"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Chọn một khu vực và bố cục bàn phím hợp lệ"
@@ -164,14 +152,16 @@ msgstr "Ổ đĩa"
 msgid "Installation method"
 msgstr "Phương pháp cài đặt"
 
-msgid "Root filesystem"
-msgstr "Hệ thống tệp gốc"
+msgid "Erase disk and install UFlinux"
+msgstr "Xóa ổ đĩa và cài đặt UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Hệ thống và home chia sẻ dung lượng trống trên các volume mỏng XFS riêng "
+"biệt."
 
 msgid "Boot layout"
 msgstr "Bố cục khởi động"
-
-msgid "Root and boot"
-msgstr "Gốc và khởi động"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Phân vùng hệ thống EFI (1 GiB)"
@@ -208,6 +198,13 @@ msgid "None"
 msgstr "Không có"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux sẽ tải xuống trình điều khiển NVIDIA. Khởi động lại sau khi thiết "
+"lập để sử dụng. Kernel mặc định vẫn khả dụng trong menu khởi động."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -220,18 +217,61 @@ msgstr "Ngoại tuyến. Cài đặt trình điều khiển NVIDIA sau trong Cà
 msgid "NVIDIA graphics detected"
 msgstr "Phát hiện đồ họa NVIDIA"
 
+msgid "Invalid user name"
+msgstr "Tên người dùng không hợp lệ"
+
+msgid "Invalid hostname"
+msgstr "Tên chủ không hợp lệ"
+
+msgid "Invalid display name"
+msgstr "Tên hiển thị không hợp lệ"
+
+msgid "Invalid password"
+msgstr "Mật khẩu không hợp lệ"
+
 msgid "Could not inspect disks."
 msgstr "Không thể kiểm tra các ổ đĩa."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Cài đặt thất bại. Mục tiêu có thể không đầy đủ."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Các cài đặt mạng và thông tin đăng nhập đã lưu sẽ được sao chép sang máy "
+"tính này."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Không thể chuyển các cài đặt mạng đã lưu. Hãy thiết lập kết nối của bạn "
+"trong Cài đặt."
+
+msgid "OEM installation"
+msgstr "Cài đặt OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Cài đặt UFlinux ngay bây giờ. Chủ sở hữu sẽ thiết lập tài khoản, ngôn ngữ và "
+"ứng dụng của họ khi khởi động lần đầu."
+
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+msgid "Network unavailable"
+msgstr "Mạng không khả dụng"
+
+msgid "Connection failed. Try again."
+msgstr "Kết nối thất bại. Hãy thử lại."
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
 msgstr ""
-"UFlinux được cài đặt từ phương tiện này. Các bộ phần mềm và trình điều khiển"
-" NVIDIA yêu cầu quyền truy cập internet."
+"UFlinux được cài đặt từ phương tiện này. Các bộ phần mềm và trình điều khiển "
+"NVIDIA yêu cầu quyền truy cập internet."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
@@ -318,6 +358,9 @@ msgstr "Đang cài đặt các bộ phần mềm"
 msgid "Configuring the system"
 msgstr "Đang cấu hình hệ thống"
 
+msgid "Display language"
+msgstr "Ngôn ngữ hiển thị"
+
 msgid "Open Live Shell"
 msgstr "Mở Live Shell"
 
@@ -329,12 +372,6 @@ msgstr "Theo ngôn ngữ hiển thị"
 
 msgid "Find a city or time zone"
 msgstr "Tìm một thành phố hoặc múi giờ"
-
-msgid "Root partition"
-msgstr "Phân vùng gốc"
-
-msgid "Boot partition"
-msgstr "Phân vùng khởi động"
 
 msgid "Looking for disks…"
 msgstr "Đang tìm ổ đĩa…"
@@ -394,17 +431,11 @@ msgstr "› Xem lại các thay đổi ổ đĩa · ←→ Cuộn"
 msgid "  Review disk changes"
 msgstr "  Xem lại các thay đổi ổ đĩa"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Các tệp khởi động và sector trình khởi động có thể bị thay thế."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Tất cả dữ liệu trên ổ đĩa đã chọn sẽ bị xóa."
 
 msgid "No matching time zones"
 msgstr "Không có múi giờ phù hợp"
-
-msgid "Display language"
-msgstr "Ngôn ngữ hiển thị"
 
 msgid "Use the live system from the command line."
 msgstr "Sử dụng hệ thống live từ dòng lệnh."
@@ -441,8 +472,7 @@ msgstr "Không có kết quả phù hợp"
 
 msgid ""
 "The installer will use English. Your selected language will be installed."
-msgstr ""
-"Trình cài đặt sẽ sử dụng tiếng Anh. Ngôn ngữ bạn chọn sẽ được cài đặt."
+msgstr "Trình cài đặt sẽ sử dụng tiếng Anh. Ngôn ngữ bạn chọn sẽ được cài đặt."
 
 msgid "Translation available"
 msgstr "Có bản dịch"
@@ -450,11 +480,17 @@ msgstr "Có bản dịch"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Di chuyển · Enter Chọn · Esc Thôi"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Xóa ổ đĩa và cài đặt UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Bố cục bàn phím không khả dụng"
 
-msgid "Use prepared partitions"
-msgstr "Sử dụng các phân vùng đã chuẩn bị"
+msgid "Connect to a network"
+msgstr "Kết nối với mạng"
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "Continue offline"
+msgstr "Tiếp tục ngoại tuyến"
 
 msgid "Try UFlinux"
 msgstr "Thử UFlinux"
@@ -467,6 +503,12 @@ msgstr "Chi tiết cài đặt"
 
 msgid "Steps"
 msgstr "Các bước"
+
+msgid "Return to installer"
+msgstr "Quay lại trình cài đặt"
+
+msgid "Power"
+msgstr "Nguồn điện"
 
 msgid "Regional preview"
 msgstr "Xem trước khu vực"
@@ -500,94 +542,20 @@ msgstr "Tìm kiếm theo tên hoặc mã"
 msgid "Clear search"
 msgstr "Xóa tìm kiếm"
 
-msgid "Keyboard layout unavailable"
-msgstr "Bố cục bàn phím không khả dụng"
-
 msgid "Partially translated · English fallback"
 msgstr "Dịch một phần · Fallback tiếng Anh"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux sẽ sử dụng tiếng Anh khi không có bản dịch"
 
-msgid "Install UFlinux on this computer"
-msgstr "Cài đặt UFlinux trên máy tính này"
-
-msgid "Invalid user name"
-msgstr "Tên người dùng không hợp lệ"
-
-msgid "Invalid hostname"
-msgstr "Tên chủ không hợp lệ"
-
-msgid "Invalid display name"
-msgstr "Tên hiển thị không hợp lệ"
-
-msgid "Invalid password"
-msgstr "Mật khẩu không hợp lệ"
-
-msgid "OEM installation"
-msgstr "Cài đặt OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Cài đặt UFlinux ngay bây giờ. Chủ sở hữu sẽ thiết lập tài khoản, ngôn ngữ và"
-" ứng dụng của họ khi khởi động lần đầu."
-
-msgid "Shut Down"
-msgstr "Tắt máy"
-
-msgid "Network unavailable"
-msgstr "Mạng không khả dụng"
-
-msgid "Connection failed. Try again."
-msgstr "Kết nối thất bại. Hãy thử lại."
-
-msgid "Connect to a network"
-msgstr "Kết nối với mạng"
-
-msgid "Network"
-msgstr "Mạng"
-
-msgid "Continue offline"
-msgstr "Tiếp tục ngoại tuyến"
-
-msgid "Type here to test your keyboard"
-msgstr "Nhập ở đây để thử bàn phím"
-
-msgid "Return to installer"
-msgstr "Quay lại trình cài đặt"
-
-msgid "Power"
-msgstr "Nguồn điện"
-
-msgid "Restart"
-msgstr "Khởi động lại"
-
-msgid "Connect"
+msgid "Connections"
 msgstr "Kết nối"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Đã kết nối"
-
-msgid "Disconnected"
-msgstr "Đã ngắt kết nối"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Quét tìm mạng"
-
-msgid "Power Off"
-msgstr "Tắt máy"
-
-msgid "Shut down"
-msgstr "Tắt máy"
-
-msgid "Connections"
-msgstr "Kết nối"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -598,8 +566,8 @@ msgstr "Mạng đã bị tắt"
 msgid "No network adapters found"
 msgstr "Không tìm thấy bộ điều hợp mạng nào"
 
-msgid "Refresh"
-msgstr "Làm mới lại"
+msgid "Scan"
+msgstr "Quét"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Sử dụng công tắc phần cứng để bật Wi-Fi."
@@ -619,11 +587,11 @@ msgstr "Wi-Fi doanh nghiệp…"
 msgid "Available networks"
 msgstr "Mạng khả dụng"
 
-msgid "Scan"
-msgstr "Quét"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan cấu hình các kết nối có dây tự động."
+
+msgid "Connect"
+msgstr "Kết nối"
 
 msgid "Disconnect"
 msgstr "Ngắt kết nối"
@@ -643,14 +611,34 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Kết nối VPN"
 
+msgid "Connected"
+msgstr "Đã kết nối"
+
 msgid "Connecting…"
 msgstr "Đang kết nối…"
 
 msgid "Connection failed"
 msgstr "Kết nối gặp lỗi"
 
+msgid "Disconnected"
+msgstr "Đã ngắt kết nối"
+
 msgid "Remove"
 msgstr "Xóa"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} sẽ bị xóa khỏi danh sách. Tệp bạn đã nhập vẫn ở nguyên đó, nên bạn "
+"có thể thêm lại."
+
+msgid "Remove this VPN connection?"
+msgstr "Gỡ kết nối VPN này?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Cấu hình thiếu giá trị [Interface]"
 
 msgid "Open"
 msgstr "Mở"
@@ -658,12 +646,57 @@ msgstr "Mở"
 msgid "Import WireGuard configuration"
 msgstr "Nhập cấu hình WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "Không thể đọc cấu hình"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Cấu hình phải là văn bản UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Tệp cấu hình quá lớn"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; cần cấu hình máy khách WireGuard có [Interface] và [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Xác nhận kết nối VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "Xem xét đường hầm trước khi lưu. ConnMan sẽ lưu nó và kết nối khi cần."
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Endpoint host"
+msgstr "Máy chủ endpoint"
+
+msgid "Private key"
+msgstr "Khóa riêng tư"
+
+msgid "Server public key"
+msgstr "Khóa công khai của máy chủ"
+
+msgid "Tunnel address"
+msgstr "Địa chỉ đường hầm"
+
+msgid "Allowed IPs"
+msgstr "Các IP được phép"
+
+msgid "Preshared key (optional)"
+msgstr "Khóa chia sẻ trước (tùy chọn)"
+
+msgid "Local port (optional)"
+msgstr "Cổng cục bộ (tùy chọn)"
+
+msgid "Endpoint port (optional)"
+msgstr "Cổng điểm cuối (tùy chọn)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Giây giữ kết nối (tùy chọn)"
 
 msgid "Save VPN connection"
 msgstr "Lưu kết nối VPN"
@@ -683,6 +716,11 @@ msgstr "Không tìm thấy mạng Wi-Fi nào"
 msgid "No wired connections"
 msgstr "Không có kết nối có dây"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Còn {count} mạng khác không được liệt kê"
+
 msgid "Wi-Fi authentication"
 msgstr "Xác thực Wi-Fi"
 
@@ -696,10 +734,29 @@ msgstr "Cụm từ mật khẩu"
 msgid "Join hidden Wi-Fi"
 msgstr "Tham gia Wi-Fi ẩn"
 
+msgid "Network name (SSID)"
+msgstr "Tên mạng (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Để trống mật khẩu cho mạng mở. Tên mạng chính xác là bắt buộc."
+
+msgid "Connection"
+msgstr "Kết nối"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 hiện tại: {v4}\n"
+"IPv6 hiện tại: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Không khả dụng"
 
 msgid "Connect automatically"
 msgstr "Tự động kết nối"
@@ -710,8 +767,32 @@ msgstr "Địa chỉ, DNS và proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Địa chỉ IPv4"
+
+msgid "Netmask"
+msgstr "Mặt nạ mạng"
+
+msgid "IPv4 gateway"
+msgstr "Cổng IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Địa chỉ IPv6"
+
+msgid "Prefix length"
+msgstr "Độ dài tiền tố"
+
+msgid "IPv6 gateway"
+msgstr "Cổng IPv6"
+
+msgid "DNS servers"
+msgstr "Máy chủ DNS"
+
+msgid "Search domains"
+msgstr "Miền tìm kiếm"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -722,6 +803,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Ủy nhiệm"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Máy chủ proxy"
+
+msgid "Proxy exceptions"
+msgstr "Ngoại lệ proxy"
+
 msgid "Apply connection settings"
 msgstr "Áp dụng cài đặt kết nối"
 
@@ -730,6 +820,38 @@ msgstr "Tuyến đường bổ sung…"
 
 msgid "Forget this connection"
 msgstr "Quên kết nối này"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} sẽ bị quên, cùng với mật khẩu đã lưu cho nó. Bạn sẽ phải nhập lại "
+"mật khẩu để kết nối lại."
+
+msgid "Automatic (DHCP)"
+msgstr "Tự động (DHCP)"
+
+msgid "Manual"
+msgstr "Thủ công"
+
+msgid "Disabled"
+msgstr "Tắt"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Automatic (PAC)"
+msgstr "Tự động (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / chứng chỉ"
 
 msgid "Additional routes"
 msgstr "Tuyến đường bổ sung"
@@ -741,11 +863,35 @@ msgstr ""
 "Các tuyến đường được lưu cho kết nối này và được khôi phục khi kết nối. Chỉ "
 "các tuyến đường được tạo bởi UFlinux Cài đặt mới bị xóa."
 
+msgid "Reading the routes on this connection…"
+msgstr "Đang đọc các tuyến trên kết nối này…"
+
 msgid "Add route"
 msgstr "Thêm tuyến đường"
 
 msgid "Save additional routes"
 msgstr "Lưu tuyến đường bổ sung"
+
+msgid "Every route needs a destination address."
+msgstr "Mỗi tuyến đường cần một địa chỉ đích."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Chỉ số tuyến đường là số nguyên, ví dụ 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Không đọc được các tuyến đã lưu cho kết nối này."
+
+msgid "Read the saved routes again"
+msgstr "Đọc lại các tuyến đã lưu"
+
+msgid "Destination (CIDR)"
+msgstr "Đích (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Cổng (tùy chọn)"
+
+msgid "Metric"
+msgstr "Metric"
 
 msgid "Remove route"
 msgstr "Xóa tuyến đường"
@@ -771,6 +917,9 @@ msgstr "Chọn tệp…"
 msgid "Import certificate or private key"
 msgstr "Nhập chứng chỉ hoặc khóa riêng tư"
 
+msgid "Cannot read certificate"
+msgstr "Không đọc được chứng nhận"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi doanh nghiệp"
 
@@ -781,42 +930,554 @@ msgstr ""
 "Yêu cầu xác minh máy chủ. Hãy lấy chứng chỉ CA và tên miền máy chủ từ quản "
 "trị viên mạng của bạn."
 
+msgid "Network name"
+msgstr "Tên mạng"
+
 msgid "Authentication"
 msgstr "Xác thực"
+
+msgid "Identity"
+msgstr "Định danh"
+
+msgid "Anonymous identity (optional)"
+msgstr "Định danh ẩn danh (tùy chọn)"
+
+msgid "Server domain"
+msgstr "Miền máy chủ"
+
+msgid "CA certificate"
+msgstr "Chứng nhận CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Chứng nhận máy khách (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Khóa máy khách (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Mật khẩu khóa (tùy chọn)"
 
 msgid "Save enterprise profile"
 msgstr "Lưu hồ sơ doanh nghiệp"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Sau khi lưu, hãy quét và kết nối bằng danh sách kết nối. ConnMan sẽ quản lý "
 "kết nối; iwd đọc hồ sơ được bảo vệ."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Các cài đặt mạng và thông tin đăng nhập đã lưu sẽ được sao chép sang máy tính"
-" này."
+msgid "Cannot encode system operation"
+msgstr "Không đọc được cấu hình"
+
+msgid "Invalid system response"
+msgstr "Múi giờ không hợp lệ"
+
+msgid "Settings service is already running"
+msgstr "Dịch vụ Cài đặt đang chạy sẵn"
+
+msgid "The connection is no longer available"
+msgstr "Kết nối không còn khả dụng"
+
+msgid "Invalid ConnMan properties"
+msgstr "Kết nối không hợp lệ"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Danh sách kết nối VPN không hợp lệ"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Danh sách kết nối VPN không hợp lệ"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Hãy bật Wi-Fi trước khi quét"
+
+msgid "Connection disappeared"
+msgstr "Kết nối gặp lỗi"
+
+msgid "Not a networking operation"
+msgstr "Không phải thao tác mạng"
+
+msgid "Invalid authentication response"
+msgstr "Phản hồi xác thực không hợp lệ"
+
+msgid "Authentication request expired"
+msgstr "Cần xác thực"
+
+msgid "Invalid desktop preferences"
+msgstr "Tùy chọn máy tính để bàn không hợp lệ"
+
+msgid "Missing parent directory"
+msgstr "Thiếu thư mục cha"
+
+msgid "Unsupported wallpaper image"
+msgstr "Ảnh nền không được hỗ trợ"
+
+msgid "No connected display has a usable mode"
+msgstr "Không màn hình nào được kết nối có chế độ khả dụng"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Kênh giữa các cửa sổ phải từ 0 đến 128 pixel"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Hãy chọn power-saver, balanced hoặc performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Hãy chọn mitigations là off hoặc auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Hãy chọn hiện hoặc ẩn menu khởi động"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Hãy chọn boot_menu là menu hoặc hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf không khả dụng"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Không thể chuyển các cài đặt mạng đã lưu. Hãy thiết lập kết nối của bạn trong"
-" Cài đặt."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Không tìm thấy mạng ẩn. Hãy kiểm tra tên, tín hiệu và trạng thái vô tuyến, rồi quét lại."
 
-msgid "Unsupported storage mode"
-msgstr "Chế độ lưu trữ không được hỗ trợ"
+msgid "VPN is unavailable"
+msgstr "Âm thanh không khả dụng"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"Hệ thống và home chia sẻ dung lượng trống trên các volume mỏng XFS riêng "
-"biệt."
+msgid "Incomplete split"
+msgstr "Phần chia chưa đầy đủ"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Mỗi ô cần ít nhất 10% chiều rộng và chiều cao"
+
+msgid "Invalid split ratio"
+msgstr "Tỷ lệ chia không hợp lệ"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Một bố cục có tối đa 12 ô"
+
+msgid "Unexpected extra tiles"
+msgstr "Có thêm ô bất ngờ"
+
+msgid "Invalid activation sensitivity"
+msgstr "Độ nhạy kích hoạt không hợp lệ"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Hỗ trợ tối đa 24 bố cục"
+
+msgid "Keep at least one layout visible"
+msgstr "Hãy giữ ít nhất một bố cục hiển thị"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Hãy dùng tên bố cục dài 1–48 ký tự"
+
+msgid "Choose a different layout name"
+msgstr "Hãy chọn tên bố cục khác"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Hãy nhân bản một cấu hình sẵn để chỉnh sửa"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Hãy chia bố cục thành ít nhất hai ô"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Hãy chọn tỷ lệ phần trăm từ 0 đến 100"
+
+msgid "Invalid connection"
+msgstr "Kết nối không hợp lệ"
+
+msgid "Invalid Bluetooth device"
+msgstr "Thiết bị Bluetooth không hợp lệ"
+
+msgid "Invalid VPN connection"
+msgstr "Kết nối VPN không hợp lệ"
+
+msgid "Unsupported address property"
+msgstr "Thuộc tính địa chỉ không được hỗ trợ"
+
+msgid "Unsupported address method"
+msgstr "Phương thức địa chỉ không được hỗ trợ"
+
+msgid "Address family does not match"
+msgstr "Họ địa chỉ không khớp"
+
+msgid "A manual address is required"
+msgstr "Phải có địa chỉ nhập tay"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Hãy chọn tiền tố IPv6 từ 0 đến 128"
+
+msgid "A netmask is required"
+msgstr "Cần có địa chỉ"
+
+msgid "Invalid netmask"
+msgstr "Lượt truyền không hợp lệ"
+
+msgid "Netmask must be contiguous"
+msgstr "Mặt nạ mạng con phải liên tục"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Máy chủ DNS phải là địa chỉ IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Tên miền tìm kiếm không hợp lệ; hãy dùng tên ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Phương thức proxy không hợp lệ"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Cấu hình proxy phải dùng URL HTTP hoặc HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Máy chủ proxy không hợp lệ; không hỗ trợ thông tin xác thực nhúng"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Hãy dùng địa chỉ đích theo ký pháp CIDR"
+
+msgid "Invalid route destination"
+msgstr "Tiền tố định tuyến không hợp lệ"
+
+msgid "Invalid route prefix"
+msgstr "Tiền tố định tuyến không hợp lệ"
+
+msgid "Invalid route gateway"
+msgstr "Tiền tố định tuyến không hợp lệ"
+
+msgid "Route and gateway address families differ"
+msgstr "Họ địa chỉ của định tuyến và cổng khác nhau"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Danh sách màn hình đã thay đổi; hãy làm mới rồi thử lại"
+
+msgid "At least one display must remain enabled"
+msgstr "Phải giữ ít nhất một màn hình được bật"
+
+msgid "Duplicate display"
+msgstr "Màn hình trùng lặp"
+
+msgid "Unknown display"
+msgstr "Cổng âm thanh không xác định"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Tỷ lệ, hướng hoặc vị trí màn hình không hợp lệ"
+
+msgid "Choose an advertised display mode"
+msgstr "Hãy chọn một chế độ màn hình được công bố"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Điều khiển VRR không khả dụng trên trình trộn này"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID phải chứa 1–32 byte"
+
+msgid "Unsupported enterprise method"
+msgstr "Phương thức doanh nghiệp không được hỗ trợ"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Phải có chứng chỉ CA và tên miền máy chủ xác thực"
+
+msgid "Invalid enterprise credential field"
+msgstr "Trường thông tin xác thực doanh nghiệp không hợp lệ"
+
+msgid "An identity is required"
+msgstr "Phải có danh tính"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS cần chứng chỉ khách và khóa riêng"
+
+msgid "A password is required"
+msgstr "Phải có mật khẩu"
+
+msgid "Certificate/key is too large"
+msgstr "Chứng chỉ/khóa quá lớn"
+
+msgid "The VPN connection is no longer available"
+msgstr "Kết nối VPN không còn khả dụng"
+
+msgid "Invalid VPN connection list"
+msgstr "Danh sách kết nối VPN không hợp lệ"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Hãy đặt cho kết nối VPN tên không quá 64 ký tự"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Điểm cuối VPN không phải tên máy hoặc địa chỉ hợp lệ"
+
+msgid "Not a VPN action"
+msgstr "Không phải hành động VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Cấu hình khởi động đang bận"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Không tìm thấy mục khởi động nào trên phân vùng khởi động"
+
+msgid "This boot loader has no menu to show"
+msgstr "Bộ khởi động này không có menu để hiển thị"
+
+msgid "Monitor worker is unavailable"
+msgstr "Tiến trình xử lý màn hình đã lỗi"
+
+msgid "Missing monitor worker output"
+msgstr "Tiến trình xử lý màn hình đã lỗi"
+
+msgid "Monitor worker output failed"
+msgstr "Tiến trình xử lý màn hình đã lỗi"
+
+msgid "Monitor worker failed"
+msgstr "Tiến trình xử lý màn hình đã lỗi"
+
+msgid "Invalid monitor worker response"
+msgstr "Phản hồi xác thực không hợp lệ"
+
+msgid "Monitor hardware access requires root"
+msgstr "Truy cập phần cứng màn hình cần quyền root"
+
+msgid "Invalid monitor request"
+msgstr "Chế độ không hợp lệ"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Màn hình trả về dải độ sáng không hợp lệ"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Màn hình không cung cấp điều khiển có thể ghi cho tính năng này"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Giá trị nằm ngoài dải điều khiển màn hình được hỗ trợ"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Màn hình đã ngắt kết nối hoặc định danh thay đổi"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Màn hình không áp dụng độ sáng được yêu cầu"
+
+msgid "This profile does not match the selected display"
+msgstr "Hồ sơ này không khớp với màn hình đã chọn"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Hồ sơ chứa một tính năng màn hình trùng lặp"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Hồ sơ chứa một tính năng không thể khôi phục"
+
+msgid "A driver operation is already running"
+msgstr "Dịch vụ Cài đặt đang chạy sẵn"
+
+msgid "PC setup is not pending"
+msgstr "Không còn thiết lập PC nào đang chờ"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Việc chuẩn bị initramfs NVIDIA trên x86_64 cần quyền root"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Thiếu hạt nhân NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Dịch vụ hoặc đường dẫn của mục không hợp lệ"
+
+msgid "Invalid initramfs path"
+msgstr "Dịch vụ hoặc đường dẫn của mục không hợp lệ"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Thiếu initramfs NVIDIA"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Việc di chuyển các mục khởi động NVIDIA cần quyền root"
+
+msgid "No GRUB configuration was found"
+msgstr "Cấu hình khởi động đang bận"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Hãy cài trình điều khiển NVIDIA trước khi đổi mở khóa GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Các mục khởi động không giống cấu hình UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Bộ sinh menu khởi động không tạo ra mục nào"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Không tìm thấy mục khởi động NVIDIA Standard"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "Các mục khởi động NVIDIA chứa đích mở khóa GPU không hợp lệ"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Chưa có quy tắc ủy quyền nào được định nghĩa cho thao tác này"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Quyền ủy quyền quản trị đã bị từ chối hoặc hủy"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Dịch vụ hệ thống phải được kích hoạt qua D-Bus với quyền root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Hãy tắt thời gian tự động trước khi đặt đồng hồ"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Ngày phải trong khoảng từ 1970 đến 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Hạt nhân đã từ chối thay đổi đồng hồ"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux sẽ tải xuống trình điều khiển NVIDIA. Khởi động lại sau khi thiết lập"
-" để sử dụng. Kernel mặc định vẫn khả dụng trong menu khởi động."
+"Hãy dùng SSID 1–32 byte và mật khẩu 8–63 ký tự, hoặc không dùng mật khẩu với "
+"mạng mở"
+
+msgid "Unknown operation"
+msgstr "Thao tác không xác định"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Hãy chọn một múi giờ IANA đã cài đặt"
+
+msgid "Timezone data is unavailable"
+msgstr "Âm thanh không khả dụng"
+
+msgid "Unknown timezone"
+msgstr "Thao tác không xác định"
+
+msgid "Invalid timezone data"
+msgstr "Dữ liệu múi giờ không hợp lệ"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Thư mục trạng thái được bảo vệ không được là liên kết tượng trưng"
+
+msgid "Invalid certificate path"
+msgstr "Dịch vụ hoặc đường dẫn của mục không hợp lệ"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Định danh chứng chỉ được bảo vệ không hợp lệ"
+
+msgid "Power management is busy"
+msgstr "Quản lý nguồn đang bận"
+
+msgid "TLP is not installed"
+msgstr "TLP chưa được cài đặt"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP không báo về cấu hình năng lượng được yêu cầu"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Hệ thống này không hỗ trợ tạm ngưng; hãy chọn Tắt máy hoặc Không làm gì"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Hệ thống này không hỗ trợ tạm ngưng"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Không thể kiểm tra các chất ức chế năng lượng của hệ thống"
+
+msgid "A running application is blocking this power action"
+msgstr "Một ứng dụng đang chạy đang chặn hành động năng lượng này"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Trang thử của CUPS không có trong ảnh này"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Hãy dùng tên máy in dài từ 1 đến 127 ký tự"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Tên máy in phải bắt đầu bằng chữ cái hoặc chữ số"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Tên máy in chỉ được dùng chữ cái, chữ số, dấu chấm, gạch dưới hoặc gạch nối"
+
+msgid "The device address is not usable"
+msgstr "Địa chỉ thiết bị không sử dụng được"
+
+msgid "Choose a supported device address from the list"
+msgstr "Hãy chọn địa chỉ thiết bị được hỗ trợ từ danh sách"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS đã từ chối máy in. Hãy kiểm tra địa chỉ rồi thử lại"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Không thể chuẩn bị cấu hình máy quét"
+
+msgid "Invalid ConnMan service list"
+msgstr "Danh sách kết nối VPN không hợp lệ"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Hỗ trợ tối đa 32 định tuyến bổ sung cho mỗi kết nối"
+
+msgid "Route worker unavailable"
+msgstr "Không có mạng"
+
+msgid "Route worker failed"
+msgstr "Tiến trình xử lý màn hình đã lỗi"
+
+msgid "Simulated authorization loss"
+msgstr "Việc mất ủy quyền được mô phỏng"
+
+msgid "Invalid network interface"
+msgstr "Lượt truyền không hợp lệ"
+
+msgid "Network interface disappeared"
+msgstr "Giao diện mạng đã biến mất"
+
+msgid "Invalid route"
+msgstr "Chế độ không hợp lệ"
+
+msgid "Invalid prefix"
+msgstr "Tiền tố định tuyến không hợp lệ"
+
+msgid "Invalid gateway"
+msgstr "Cổng IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Không nhận được xác nhận định tuyến"
+
+msgid "An equivalent route already exists"
+msgstr "Đã tồn tại một định tuyến tương đương"
+
+msgid "Install UFlinux on this computer"
+msgstr "Cài đặt UFlinux trên máy tính này"
+
+#~ msgid "Refresh"
+#~ msgstr "Làm mới lại"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Phân vùng khởi động phải là FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC yêu cầu một phân vùng khởi động PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Ổ đĩa không có bố cục khởi động BIOS tương thích"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Chọn các phân vùng gốc và khởi động tương thích riêng biệt trên ổ đĩa đã "
+#~ "chọn"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Chọn một phân vùng gốc đã được chuẩn bị"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Hệ thống tệp gốc"
+
+#~ msgid "Root and boot"
+#~ msgstr "Gốc và khởi động"
+
+#~ msgid "Root partition"
+#~ msgstr "Phân vùng gốc"
+
+#~ msgid "Boot partition"
+#~ msgstr "Phân vùng khởi động"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Các tệp khởi động và sector trình khởi động có thể bị thay thế."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Sử dụng các phân vùng đã chuẩn bị"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Nhập ở đây để thử bàn phím"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Quét tìm mạng"
+
+#~ msgid "Power Off"
+#~ msgstr "Tắt máy"

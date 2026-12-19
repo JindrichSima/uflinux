@@ -78,15 +78,24 @@ fn locales() -> &'static [String] {
     })
 }
 fn display_locales() -> impl Iterator<Item = [&'static str; 4]> {
-    include_str!("../display-locales.tsv").lines().filter_map(|line| {
-        let mut fields = line.split('\t');
-        Some([fields.next()?, fields.next()?, fields.next()?, fields.next()?])
-    })
+    include_str!("../display-locales.tsv")
+        .lines()
+        .filter_map(|line| {
+            let mut fields = line.split('\t');
+            Some([
+                fields.next()?,
+                fields.next()?,
+                fields.next()?,
+                fields.next()?,
+            ])
+        })
 }
 
 fn display_locale(input: &str) -> Option<[&'static str; 4]> {
     display_locales().find(|[code, locale, tag, _]| {
-        [*code, *locale, *tag].iter().any(|id| id.eq_ignore_ascii_case(input))
+        [*code, *locale, *tag]
+            .iter()
+            .any(|id| id.eq_ignore_ascii_case(input))
     })
 }
 
@@ -102,7 +111,10 @@ pub struct Language {
 impl Language {
     pub fn from_code(input: &str) -> Self {
         if let Some([_, locale, _, _]) = display_locale(input) {
-            return Self { locale, code: base(locale).split('_').next().unwrap_or("en") };
+            return Self {
+                locale,
+                code: base(locale).split('_').next().unwrap_or("en"),
+            };
         }
         let id = base(input).replace('-', "_");
         let id = match id.as_str() {
@@ -136,7 +148,8 @@ impl Language {
             .map_or_else(|| Self::from_code("en"), |s| Self::from_code(&s))
     }
     pub fn native(self) -> String {
-        display_locale(self.locale).map_or_else(|| name(self.locale, self.locale), |row| row[3].into())
+        display_locale(self.locale)
+            .map_or_else(|| name(self.locale, self.locale), |row| row[3].into())
     }
     pub fn catalog_codes(self) -> Vec<&'static str> {
         let full = base(self.locale);
@@ -153,7 +166,8 @@ impl Language {
     pub fn catalogs(self, domain: &str) -> impl Iterator<Item = std::path::PathBuf> + '_ {
         let root = Path::new(option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"));
         let filename = format!("{domain}.mo");
-        self.catalog_codes().into_iter()
+        self.catalog_codes()
+            .into_iter()
             .map(move |code| root.join(code).join("LC_MESSAGES").join(&filename))
             .filter(|path| path.is_file())
     }
@@ -408,13 +422,26 @@ pub fn choices(kind: Kind, display: &str, current: &str, follow: &str) -> Vec<Ch
         let regional_english = valid(current) && base(current).split('_').next() == Some("en");
         let mut rows: Vec<_> = display_locales()
             .map(|[code, locale, _, native]| {
-                let locale = if code == "en" && regional_english { current } else { locale };
-                Choice::new(locale.into(), native.into(), code.into(), flag(locale), &name(locale, "en"))
+                let locale = if code == "en" && regional_english {
+                    current
+                } else {
+                    locale
+                };
+                Choice::new(
+                    locale.into(),
+                    native.into(),
+                    code.into(),
+                    flag(locale),
+                    &name(locale, "en"),
+                )
             })
             .collect();
         if valid(current) && !rows.iter().any(|row| row.id == current) {
             rows.push(Choice::new(
-                current.into(), name(current, current), base(current).into(), flag(current),
+                current.into(),
+                name(current, current),
+                base(current).into(),
+                flag(current),
                 &name(current, "en"),
             ));
         }
@@ -495,12 +522,23 @@ mod tests {
     #[test]
     fn supported_variants_retain_their_catalogs() {
         assert_eq!(Language::from_code("sr-Latn").catalog_codes(), ["sr@latin"]);
-        assert_eq!(Language::from_code("ca_ES.UTF-8@valencia").catalog_codes(), ["ca@valencia", "ca"]);
+        assert_eq!(
+            Language::from_code("ca_ES.UTF-8@valencia").catalog_codes(),
+            ["ca@valencia", "ca"]
+        );
         assert_eq!(Language::from_code("pt").locale, "pt_PT.UTF-8");
         assert_eq!(Language::from_code("pt-BR").locale, "pt_BR.UTF-8");
         let rows = choices(Kind::Display, "en", "en_GB.UTF-8", "");
-        assert_eq!(rows.iter().filter(|row| row.detail.starts_with("en")).count(), 1);
-        assert!(rows.iter().any(|row| row.detail == "en" && row.id == "en_GB.UTF-8"));
+        assert_eq!(
+            rows.iter()
+                .filter(|row| row.detail.starts_with("en"))
+                .count(),
+            1
+        );
+        assert!(
+            rows.iter()
+                .any(|row| row.detail == "en" && row.id == "en_GB.UTF-8")
+        );
         assert!(!rows.iter().any(|row| row.detail == "nhn"));
     }
     #[test]

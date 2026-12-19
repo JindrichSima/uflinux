@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Pashto\n"
@@ -11,6 +12,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "د کړکۍ واټنونه باید د 0 او 128 پکسلونو ترمنځ وي"
+
 msgid "Screen"
 msgstr "سکرین"
 
@@ -19,6 +23,18 @@ msgstr "کونډه (یوازې اسکرین شاټونه)"
 
 msgid "Area"
 msgstr "سیمه"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver، balanced یا performance وټاکئ"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations off یا auto وټاکئ"
+
+msgid "Choose boot-menu show or hide"
+msgstr "د بوټ‌مینو ښودل یا پټول وټاکئ"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu menu یا hidden وټاکئ"
 
 msgid "Recorder exited before the request finished"
 msgstr "ریکارډر د غوښتنې بشپړېدو مخکې ووت"
@@ -32,14 +48,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - اسکرین شاټ او د سکرین ریکارډ\n"
 "\n"
@@ -49,17 +68,34 @@ msgstr ""
 "  uflinux-screencapture --record [options]       د ریکارډ پیل\n"
 "\n"
 "غیرې:\n"
-"  --target screen|window|area   کونډه یوازې د اسکرین شاټونو لپاره ده (پخواني: له تنظیماتو څخه)\n"
+"  --target screen|window|area   کونډه یوازې د اسکرین شاټونو لپاره ده "
+"(پخواني: له تنظیماتو څخه)\n"
 "  --delay SECONDS               د نیولو مخکې اضافي وخت (اعظمي 30)\n"
 "  --stop                        فعال ریکارډ درول\n"
 "  --silent                      د ناکامۍ په وخت کې خبرتیا نه ښودل\n"
 "  -h, --help                    دا مرسته ښودل\n"
 "\n"
-"اسکرین شاټونه او ریکارډونه د تنظیماتو کې تنظیم شوی ډالۍ کاروي. کله چې هلته کونډه\n"
+"اسکرین شاټونه او ریکارډونه د تنظیماتو کې تنظیم شوی ډالۍ کاروي. کله چې هلته "
+"کونډه\n"
 "وټاکل شي، ریکارډ د یوې سیمې غوښتنه کوي. ریکارډ له دنده پټۍ څخه کنټرول کړئ."
+
+msgid "Screen recording"
+msgstr "د سکرین ثبت"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr ""
+"څرنګه چې هیڅ WebM سخت‌افزاری انکوډر شتون نلري، د MP4 په توګه خوندي کیږي."
 
 msgid "--delay needs a value"
 msgstr "--delay یو ارزښت ته اړتیا لري"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "ځنډ ناسم دی: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "ځنډ باید تر {max} ثانیو زیات نه وي"
 
 msgid "--target needs a value"
 msgstr "--target یو ارزښت ته اړتیا لري"
@@ -100,10 +136,3 @@ msgstr "د سکرین نیول"
 
 msgid "Take a screenshot or record the screen"
 msgstr "یو اسکرین شاټ واخلئ یا سکرین ریکارډ کړئ"
-
-msgid "Screen recording"
-msgstr "د سکرین ثبت"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr ""
-"څرنګه چې هیڅ WebM سخت‌افزاری انکوډر شتون نلري، د MP4 په توګه خوندي کیږي."

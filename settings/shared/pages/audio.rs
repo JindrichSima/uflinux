@@ -212,7 +212,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     parent.append(&frame);
     let output = column();
     output.set_widget_name("output");
-    let controls = group_box("");
+    let controls = group_box(NO_TEXT);
     output.append(&controls);
     selector(app, &controls, Surface::Full, false);
     slider(
@@ -235,11 +235,13 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             percent,
         },
     );
-    toggle(
+    toggle_with_icon(
         app,
         Surface::Full,
         &controls,
         "Mute output",
+        "audio-volume-muted-symbolic",
+        false,
         |s| {
             s.audio
                 .outputs
@@ -257,10 +259,10 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     devices(app, &output, Surface::Full, false);
     profiles(app, &output);
     applications(app, &output, Surface::Full, false);
-    stack.add_titled(&output, Some("output"), "Output");
+    stack.add_titled(&output, Some("output"), &tr("Output"));
     let input = column();
     input.set_widget_name("input");
-    let controls = group_box("");
+    let controls = group_box(NO_TEXT);
     input.append(&controls);
     selector(app, &controls, Surface::Full, true);
     slider(
@@ -283,11 +285,13 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             percent,
         },
     );
-    toggle(
+    toggle_with_icon(
         app,
         Surface::Full,
         &controls,
         "Mute microphone",
+        "microphone-sensitivity-muted-symbolic",
+        false,
         |s| {
             s.audio
                 .inputs
@@ -304,7 +308,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     bind_available(app, &controls, true);
     devices(app, &input, Surface::Full, true);
     applications(app, &input, Surface::Full, true);
-    stack.add_titled(&input, Some("input"), "Input");
+    stack.add_titled(&input, Some("input"), &tr("Input"));
 }
 
 fn bind_available(app: &Rc<App>, target: &Group, input: bool) {
@@ -328,66 +332,87 @@ fn profiles(app: &Rc<App>, parent: &gtk::Box) {
     group.set_widget_name("Device profiles");
     group.set_visible(false);
     parent.append(&group);
+    // One binding for the whole group. Each row used to register a binding of its
+    // own from inside the group's binding, every time the group was rebuilt, so a
+    // machine with four sound cards collected four more observers on every change
+    // to the card list, all of them reading the snapshot the group had just read.
+    type Profiles = Rc<Vec<(String, String)>>;
+    let rows: RefCell<Vec<(u32, glib::WeakRef<Combo>, Profiles, Rc<Cell<bool>>)>> =
+        RefCell::new(Vec::new());
+    let built = RefCell::new(String::new());
     let target = group.downgrade();
     let weak = Rc::downgrade(app);
-    let last = RefCell::new(String::new());
     app.bind_for(Surface::Full, &group, move |state| {
-        let signature = state
+        // What a card offers changes when a card appears, disappears or gains a
+        // profile; which one is in use changes on its own. Only the first is a
+        // reason to throw the rows away — and the answer to the second belongs to
+        // the row, which is why it is written here rather than by a second binding.
+        let shape = state
             .audio
             .cards
             .iter()
             .map(|c| format!("{}:{}:{:?}", c.index, c.description, c.profiles))
             .collect::<String>();
-        if *last.borrow() == signature {
-            return;
+        let chosen = state
+            .audio
+            .cards
+            .iter()
+            .map(|c| (c.index, c.profile.clone()))
+            .collect::<Vec<_>>();
+        if *built.borrow() != shape {
+            built.replace(shape);
+            let (Some(app), Some(group)) = (weak.upgrade(), target.upgrade()) else {
+                return;
+            };
+            clear(&group);
+            group.set_visible(!state.audio.cards.is_empty());
+            rows.borrow_mut().clear();
+            section(&group, "Device profiles");
+            for card in &state.audio.cards {
+                let labels = card
+                    .profiles
+                    .iter()
+                    .map(|p| p.1.as_str())
+                    .collect::<Vec<_>>();
+                let dropdown = combo_row(&group, &card.description, &labels, 0);
+                let profiles: Profiles = Rc::new(card.profiles.clone());
+                let id = card.index;
+                let guard = Rc::new(Cell::new(false));
+                let flag = guard.clone();
+                let listed = profiles.clone();
+                let weak = Rc::downgrade(&app);
+                dropdown.connect_selected_notify(move |d| {
+                    if !flag.get() {
+                        if let (Some(app), Some(profile)) =
+                            (weak.upgrade(), listed.get(d.selected() as usize))
+                        {
+                            app.execute(
+                                Action::SetProfile {
+                                    card: id,
+                                    profile: profile.0.clone(),
+                                },
+                                None,
+                            );
+                        }
+                    }
+                });
+                rows.borrow_mut()
+                    .push((id, dropdown.downgrade(), profiles, guard));
+            }
         }
-        last.replace(signature);
-        let (Some(app), Some(group)) = (weak.upgrade(), target.upgrade()) else {
-            return;
-        };
-        clear(&group);
-        group.set_visible(!state.audio.cards.is_empty());
-        section(&group, "Device profiles");
-        for card in &state.audio.cards {
-            let labels = card
-                .profiles
-                .iter()
-                .map(|p| p.1.as_str())
-                .collect::<Vec<_>>();
-            let dropdown = combo_row(&group, &card.description, &labels, 0);
-            let profiles = card.profiles.clone();
-            let id = card.index;
-            let guard = Rc::new(Cell::new(false));
-            let flag = guard.clone();
-            let weak = Rc::downgrade(&app);
-            dropdown.connect_selected_notify(move |d| {
-                if !flag.get() {
-                    if let (Some(app), Some(profile)) =
-                        (weak.upgrade(), profiles.get(d.selected() as usize))
-                    {
-                        app.execute(
-                            Action::SetProfile {
-                                card: id,
-                                profile: profile.0.clone(),
-                            },
-                            None,
-                        );
-                    }
-                }
-            });
-            let target = dropdown.downgrade();
-            let profiles = card.profiles.clone();
-            app.bind_for(Surface::Full, &dropdown, move |s| {
-                if let Some(d) = target.upgrade() {
-                    if let Some(c) = s.audio.cards.iter().find(|c| c.index == id) {
-                        guard.set(true);
-                        d.set_selected(
-                            profiles.iter().position(|p| p.0 == c.profile).unwrap_or(0) as u32
-                        );
-                        guard.set(false);
-                    }
-                }
-            });
+        for (id, dropdown, profiles, guard) in rows.borrow().iter() {
+            let (Some(combo), Some(profile)) = (
+                dropdown.upgrade(),
+                chosen.iter().find(|(index, _)| index == id).map(|(_, p)| p),
+            ) else {
+                continue;
+            };
+            // A row answering a question the service asked, not one the user is
+            // about to answer again: the guard keeps this write from reading as a
+            // request to change the profile back to what it already is.
+            guard.set(true);
+            combo.set_selected(profiles.iter().position(|p| p.0 == *profile).unwrap_or(0) as u32);
+            guard.set(false);
         }
     });
 }

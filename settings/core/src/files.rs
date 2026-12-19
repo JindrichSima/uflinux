@@ -32,7 +32,9 @@ pub fn read_json<T: serde::de::DeserializeOwned + Default>(path: &Path) -> T {
 }
 /// Same-directory, no-follow temporary file; readers see complete old or new data.
 pub fn atomic(path: &Path, data: &[u8], mode: u32) -> Result<()> {
-    let parent = path.parent().ok_or("Missing parent directory")?;
+    let parent = path
+        .parent()
+        .ok_or(crate::mark("Missing parent directory"))?;
     fs::create_dir_all(parent).map_err(|e| e.to_string())?;
     let temporary = parent.join(format!(".uflinux-{}-{}", std::process::id(), unique()));
     let result = (|| {
@@ -107,7 +109,9 @@ pub fn pila_preferences(previews: &str) -> String {
     if let Ok(layout) = std::env::var("UFLINUX_USER_LAYOUT") {
         let variant = std::env::var("UFLINUX_USER_VARIANT").unwrap_or_default();
         if uflinux_locale::valid_keyboard(&layout, &variant) {
-            text.push_str(&format!("[keyboard]\nlayout = \"{layout}\"\nvariant = \"{variant}\"\n"));
+            text.push_str(&format!(
+                "[keyboard]\nlayout = \"{layout}\"\nvariant = \"{variant}\"\n"
+            ));
         }
     }
     text

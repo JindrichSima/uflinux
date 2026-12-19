@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Täzeden başlamak"
+
+msgid "Shut down"
+msgstr "Öçürmek"
+
 msgid "Installer request too large"
 msgstr "Gurşylyş soragy gaty uly"
 
@@ -279,20 +285,14 @@ msgstr "Täzelenme elýeterli"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Hereket · Enter Saýlamak · Esc Ybtal"
 
-msgid "Type here to test your keyboard"
-msgstr "Klaviaturaňyzy synamak üçin bu ýere ýazyň"
+msgid "Keyboard layout unavailable"
+msgstr "Klawiatura düzülüşi elýeterli däl"
 
 msgid "Sign in with your new account to continue."
 msgstr "Dowam etmek üçin täze hasabyňyz bilen girip çykyň."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Gurulşygy"
-
-msgid "Power"
-msgstr "Güýç"
-
-msgid "Restart"
-msgstr "Täzeden başlamak"
 
 msgid "Choose your language to get started."
 msgstr "Başlamak üçin diliňizi saýlaň."
@@ -322,14 +322,8 @@ msgstr "Häzir ähli zady taýýar"
 msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux iş stoluňyz taýýar."
 
-msgid "Connected"
-msgstr "Birleşdirildi"
-
-msgid "Disconnected"
-msgstr "Aýryldy"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Güýç"
 
 msgid "Regional preview"
 msgstr "Sebit önizlemesi"
@@ -358,29 +352,17 @@ msgstr "Ady ýa-da kody boýunça gözlemek"
 msgid "Clear search"
 msgstr "Gözlegi arassalamak"
 
-msgid "Keyboard layout unavailable"
-msgstr "Klawiatura düzülüşi elýeterli däl"
-
 msgid "Partially translated · English fallback"
 msgstr "Kismen terjime edildi · Inglisçe gaçyş"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "Terjime elýeterli däl ýagdaýynda UFlinux inglis dilini ulanar"
 
-msgid "Resume setup with the original user name"
-msgstr "Gurluşygy ilkinji ulanyjy ady bilen dowam ediň"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Eýýäm ulanylýan bolmadyk ulanyjy adyny saýlaň"
-
-msgid "Power Off"
-msgstr "Öçürmek"
-
-msgid "Shut down"
-msgstr "Öçürmek"
-
 msgid "Connections"
 msgstr "Baglanyşyklar"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -391,8 +373,8 @@ msgstr "Şebeke öçürildi"
 msgid "No network adapters found"
 msgstr "Şebeke adapterleri tapyylmady"
 
-msgid "Refresh"
-msgstr "Täzeden ýükle"
+msgid "Scan"
+msgstr "Skirip"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi-i işe girizmek üçin enjam düwmäni ulanyň."
@@ -411,9 +393,6 @@ msgstr "Kärhanawý Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Elýeterli şebekeler"
-
-msgid "Scan"
-msgstr "Skirip"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan simli birleşmeleri awtomatik sazlaýar."
@@ -436,20 +415,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN birleşmesi"
 
+msgid "Connected"
+msgstr "Birleşdirildi"
+
 msgid "Connecting…"
 msgstr "Birleşýär…"
 
 msgid "Connection failed"
 msgstr "Birleşme ýeterlik däl"
 
+msgid "Disconnected"
+msgstr "Aýryldy"
+
 msgid "Remove"
 msgstr "Çykar"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} sanawdan aýrylar. Import eden faýlyňyz ýerinde galar, şonuň üçin "
+"ony täzeden goşup bilersiňiz."
+
+msgid "Remove this VPN connection?"
+msgstr "Bu VPN birikmesi aýrylsynmy?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Sazlamada [Interface] bahasy ýok"
 
 msgid "Open"
 msgstr "Aç"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard sazlamasyny import et"
+
+msgid "Cannot read the configuration"
+msgstr "Sazlamany okap bolmaýar"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Sazlama UTF-8 tekst görnüşinde bolmaly"
+
+msgid "The configuration file is too large"
+msgstr "Sazlama faýly örän uly"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] we [Peer] bölümleri bolan WireGuard müşderi "
+"konfigurasiýasy gerek"
 
 msgid "Confirm VPN connection"
 msgstr "VPN birleşmesini tassykla"
@@ -459,6 +475,36 @@ msgid ""
 msgstr ""
 "Ýatda saklamazdan öň tuneli gözden geçiriň. ConnMan ony saklaýar we talap "
 "edilende birleşýär."
+
+msgid "Name"
+msgstr "Ady"
+
+msgid "Endpoint host"
+msgstr "Ahyrky host"
+
+msgid "Private key"
+msgstr "Şahsy açar"
+
+msgid "Server public key"
+msgstr "Serweriň açyk açary"
+
+msgid "Tunnel address"
+msgstr "Tunel salgysy"
+
+msgid "Allowed IPs"
+msgstr "Rugsat berlen IP-ler"
+
+msgid "Preshared key (optional)"
+msgstr "Öňünden paýlaşylan açar (islege görä)"
+
+msgid "Local port (optional)"
+msgstr "Ýerli port (islege görä)"
+
+msgid "Endpoint port (optional)"
+msgstr "Ahyrky nokadyň porty (islege görä)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Birikmä saklaýan sekuntlar (islege görä)"
 
 msgid "Save VPN connection"
 msgstr "VPN birleşmesini ýatda sakla"
@@ -478,6 +524,12 @@ msgstr "Wi-Fi şebekeleri tapylyp bilmedi"
 msgid "No wired connections"
 msgstr "Simli birleşmeler ýok"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Ýene {count} tor sanawda görkezilmedi"
+msgstr[1] "Ýene {count} tor sanawda görkezilmedi"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tassyklamasy"
 
@@ -491,10 +543,29 @@ msgstr "Parol söz"
 msgid "Join hidden Wi-Fi"
 msgstr "Gizlin Wi-Fi-a goşul"
 
+msgid "Network name (SSID)"
+msgstr "Toryň ady (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Açyk şebeka üçin paroly boş goýuň. Doly şebeka ady talap edilýär."
+
+msgid "Connection"
+msgstr "Birikme"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Häzirki IPv4: {v4}\n"
+"Häzirki IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Elýeterli däl"
 
 msgid "Connect automatically"
 msgstr "Awtomatik birleş"
@@ -505,8 +576,32 @@ msgstr "Salgy, DNS we proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 salgysy"
+
+msgid "Netmask"
+msgstr "Tor maskasy"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 derwezesi"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 salgysy"
+
+msgid "Prefix length"
+msgstr "Prefiksiň uzynlygy"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 derwezesi"
+
+msgid "DNS servers"
+msgstr "DNS serverleri"
+
+msgid "Search domains"
+msgstr "Gözleg domenleri"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -518,6 +613,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Proxy serverler"
+
+msgid "Proxy exceptions"
+msgstr "Proxy aýratynlyklary"
+
 msgid "Apply connection settings"
 msgstr "Birleşme sazlamalaryny ulan"
 
@@ -526,6 +630,38 @@ msgstr "Goşmaça marşrutlar…"
 
 msgid "Forget this connection"
 msgstr "Bu baglanyşygy ýatdan çykaryň"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} onuň üçin ýatda saklanan açar söz bilen bilelikde unudylar. "
+"Täzeden birikmek üçin ony ýene ýazmaly bolarsyňyz."
+
+msgid "Automatic (DHCP)"
+msgstr "Awtomatik (DHCP)"
+
+msgid "Manual"
+msgstr "El bilen"
+
+msgid "Disabled"
+msgstr "Öçürilen"
+
+msgid "Automatic"
+msgstr "Awtomatik"
+
+msgid "Automatic (PAC)"
+msgstr "Awtomatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / şahadatnama"
 
 msgid "Additional routes"
 msgstr "Goşmaça marşrutlar"
@@ -537,11 +673,35 @@ msgstr ""
 "Marşrutlar bu baglanyşyk üçin saklanýar we ol baglanyşanda dikeldilýär. Diňe "
 "UFlinux Sazlamalary tarapyndan döredilen marşrutlar aýrylýar."
 
+msgid "Reading the routes on this connection…"
+msgstr "Bu birikmäniň ýollaryny okamak…"
+
 msgid "Add route"
 msgstr "Marşrut goşmak"
 
 msgid "Save additional routes"
 msgstr "Goşmaça marşrutlary saklamak"
+
+msgid "Every route needs a destination address."
+msgstr "Her ýuga barýan nokadyň salgysy gerek."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Ýug metrikasi bitin san bolmaly, meselem 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Bu birikme üçin eýýäm ýatda saklanan ýollary okamak mümkin bolmady."
+
+msgid "Read the saved routes again"
+msgstr "Ýatda saklanan ýollary täzeden oka"
+
+msgid "Destination (CIDR)"
+msgstr "Maksat (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Derweze (islege görä)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Marşrudy aýyrmak"
@@ -567,6 +727,9 @@ msgstr "Faýl saýlaň…"
 msgid "Import certificate or private key"
 msgstr "Sertifikat ýa-da hususy açary import etmek"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikat okalmaýar"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Korporatiw Wi-Fi"
 
@@ -577,15 +740,54 @@ msgstr ""
 "Serwer tassyklamagy talap edilýär. CA sertifikaty we serwer domenini tor "
 "administratoryňyzdan alyň."
 
+msgid "Network name"
+msgstr "Toryň ady"
+
 msgid "Authentication"
 msgstr "Tassyklama"
+
+msgid "Identity"
+msgstr "Kimlik"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonim kimlik (islege görä)"
+
+msgid "Server domain"
+msgstr "Serveriň domeni"
+
+msgid "CA certificate"
+msgstr "CA sertifikaty"
+
+msgid "Client certificate (TLS)"
+msgstr "Müşderi sertifikaty (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Müşderi açary (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Açaryň paroly (islege görä)"
 
 msgid "Save enterprise profile"
 msgstr "Korporatiw profily saklamak"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Ýatdan soňra, baglanyşyk sanawyny skanirleýäň we baglanyşygy ýerine ýetiriň. "
 "ConnMan baglanyşygy dolandyryp, iwd goragly profili okaýar."
+
+msgid "Resume setup with the original user name"
+msgstr "Gurluşygy ilkinji ulanyjy ady bilen dowam ediň"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Eýýäm ulanylýan bolmadyk ulanyjy adyny saýlaň"
+
+#~ msgid "Refresh"
+#~ msgstr "Täzeden ýükle"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Klaviaturaňyzy synamak üçin bu ýere ýazyň"
+
+#~ msgid "Power Off"
+#~ msgstr "Öçürmek"

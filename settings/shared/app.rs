@@ -15,7 +15,11 @@ pub enum Surface {
     Quick,
 }
 type Binding = Box<dyn Fn(&Snapshot) -> bool>;
-type LocalAction = Rc<dyn Fn(Action) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<serde_json::Value>>>>>;
+type LocalAction = Rc<
+    dyn Fn(
+        Action,
+    ) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<serde_json::Value>>>>,
+>;
 pub struct App {
     pub application: gtk::Application,
     pub state: RefCell<Snapshot>,
@@ -23,17 +27,37 @@ pub struct App {
     pub bluetooth_item: glib::WeakRef<adw::SidebarItem>,
     #[cfg(uflinux_adwaita)]
     pub search_entry: glib::WeakRef<gtk::SearchEntry>,
+    /// The search index, built the first time this surface searches: every label
+    /// in it is translated, so a process that never searches pays nothing for it.
+    #[cfg(not(uflinux_adwaita))]
+    searched: Rc<std::cell::LazyCell<Vec<search_index::Entry>>>,
     pub agent: RefCell<Option<auth::Agent>>,
     pub authorization_active: Cell<bool>,
     pub submenu_open: Cell<bool>,
     pub submenu_epoch: Cell<u64>,
     #[cfg(uflinux_adwaita)]
-    pub destination: Cell<Option<crate::search::Destination>>,
+    pub destination: Cell<Option<search_index::Destination>>,
     full: RefCell<Option<gtk::Window>>,
     quick: RefCell<Option<gtk::ApplicationWindow>>,
     pub stack: RefCell<Option<gtk::Stack>>,
-    full_bindings: RefCell<Vec<Binding>>,
+    /// The pages whose widgets are alive, most recently shown first, each with the
+    /// callbacks that keep it current. See `build_page`.
+    built: RefCell<Vec<BuiltPage>>,
+    /// The page whose widgets are being built right now, so that a `bind_for` from a
+    /// page builder registers against that page and not against a flat list the next
+    /// page switch would clear.
+    building: RefCell<Option<String>>,
+    /// Full-window callbacks made outside any page build, which no page owns.
+    chrome_bindings: RefCell<Vec<Binding>>,
     quick_bindings: RefCell<Vec<Binding>>,
+    /// One per built window frame, spinning while a write waits for the daemon. The
+    /// control that started the write is insensitive and marked Busy, which says
+    /// "an answer is still coming" to an AT; an insensitive switch says nothing of the
+    /// kind to a person looking at it, and a write that takes the daemon's full 120 s
+    /// to time out is long enough to wonder about.
+    spinners: RefCell<Vec<gtk::Spinner>>,
+    /// Writes accepted by the daemon and not yet answered.
+    writes: Cell<u32>,
     banner: RefCell<Vec<widgets::Banner>>,
     quick_output: RefCell<String>,
     quick_panel: RefCell<String>,
@@ -59,31 +83,78 @@ pub struct App {
     pub background_request: RefCell<Option<Rc<dyn Fn()>>>,
     pub local_action: RefCell<Option<LocalAction>>,
 }
-const fn mark(s: &str) -> &str { s }
+/// One page whose widgets are alive. A built page is its widgets plus the callbacks that
+/// update them from a snapshot, so the cost of keeping one is real and the cache needs a
+/// bound; the benefit is that leaving a page and coming back keeps the scroll position,
+/// the expanded row and the row the user had selected, which is what a page switch feels
+/// like from the inside.
+struct BuiltPage {
+    page: String,
+    bindings: Vec<Binding>,
+}
+
+/// How many pages stay built after the user leaves them. Two is the pair a person is most
+/// likely to alternate between; two more so that a search jump does not throw away the
+/// page they came from. Every cached page is widgets the window carries while it is not
+/// on screen, so this is a limit, not a target: the tail is torn down the moment the
+/// cache is over it.
+const PAGE_CACHE: usize = 4;
+
+const fn mark(s: &str) -> &str {
+    s
+}
 
 #[cfg(all(test, uflinux_adwaita))]
 #[path = "../app/src/window_tests.rs"]
 mod window_tests;
 
-pub const PAGES: &[(&str, &str)] = &[
-    ("network", mark("Network")),
-    ("bluetooth", mark("Bluetooth")),
-    ("displays", mark("Displays")),
-    ("audio", mark("Sound")),
-    ("power", mark("Power")),
-    ("performance", mark("Performance")),
-    ("default-apps", mark("Default Applications")),
-    ("datetime", mark("Date & Time")),
-    ("language", mark("Language & Region")),
-    ("appearance", mark("Appearance")),
-    ("desktop", mark("Desktop")),
-    ("tiling", mark("Window Tiling")),
-    ("screen-capture", mark("Screen Capture")),
-    ("remote-desktop", mark("Remote Desktop")),
-    ("printing", mark("Printing")),
-    ("nvidia", mark("NVIDIA Graphics")),
-    ("about", mark("About")),
+/// The search table both interfaces answer from: this module's page ids and
+/// labels are what it indexes, and the plain GTK copy of the pages jumps to a
+/// result rather than listing them.
+#[path = "search_index.rs"]
+pub mod search_index;
+
+/// Page id, sidebar label, and whether entering the page asks the service for
+/// just that page. Everything unflagged answers from the snapshot the service
+/// already pushes, so a second read would only be traffic.
+pub const PAGES: &[(&str, &str, bool)] = &[
+    ("network", mark("Network"), true),
+    ("bluetooth", mark("Bluetooth"), false),
+    ("displays", mark("Displays"), true),
+    ("audio", mark("Sound"), false),
+    ("power", mark("Power"), true),
+    ("performance", mark("Performance"), true),
+    ("default-apps", mark("Default Applications"), false),
+    ("datetime", mark("Date & Time"), true),
+    ("language", mark("Language & Region"), false),
+    ("appearance", mark("Appearance"), false),
+    ("desktop", mark("Desktop"), false),
+    ("tiling", mark("Window Tiling"), false),
+    ("screen-capture", mark("Screen Capture"), true),
+    ("remote-desktop", mark("Remote Desktop"), true),
+    ("printing", mark("Printing"), true),
+    ("nvidia", mark("NVIDIA Graphics"), true),
+    ("about", mark("About"), true),
 ];
+/// The quick panels `--panel` accepts and the shell is willing to build. The
+/// desktop shell validates a name it received over D-Bus against this list and
+/// standalone Settings validates its own command line, so both processes have
+/// to agree on what a panel is.
+pub const QUICK_PANELS: [&str; 4] = ["network", "bluetooth", "sound", "power"];
+
+/// The panel a request names, resolved to the name the shell builds it under.
+/// `sound` is the panel's name and `audio` is the id of the page with the same
+/// contents, and both spellings are already in use — `--page audio` works, so
+/// `--panel audio` failing is a difference without a reason. Every caller that
+/// validates a name (the command line, the D-Bus method, the shell's own opener)
+/// goes through here so the two vocabularies cannot drift again.
+pub fn quick_panel(name: &str) -> Option<&'static str> {
+    let name = match name {
+        "audio" => "sound",
+        other => other,
+    };
+    QUICK_PANELS.into_iter().find(|panel| *panel == name)
+}
 pub fn run() {
     let began = Instant::now();
     let application = gtk::Application::builder()
@@ -129,10 +200,16 @@ pub fn run() {
             bluetooth_item: glib::WeakRef::new(),
             #[cfg(uflinux_adwaita)]
             search_entry: glib::WeakRef::new(),
+            #[cfg(not(uflinux_adwaita))]
+            searched: Rc::new(std::cell::LazyCell::new(search_index::index)),
             quick: RefCell::new(None),
             stack: RefCell::new(None),
-            full_bindings: RefCell::new(Vec::new()),
+            built: RefCell::new(Vec::new()),
+            building: RefCell::new(None),
+            chrome_bindings: RefCell::new(Vec::new()),
             quick_bindings: RefCell::new(Vec::new()),
+            spinners: RefCell::new(Vec::new()),
+            writes: Cell::new(0),
             banner: RefCell::new(Vec::new()),
             quick_output: RefCell::new(String::new()),
             quick_panel: RefCell::new(String::new()),
@@ -196,12 +273,12 @@ pub fn run() {
         } else if let Some(path) = value("--bluetooth-device") {
             app.open_bluetooth_device(&path);
         } else if args.iter().any(|s| s == "--quick-settings") || value("--panel").is_some() {
-            let panel = value("--panel").unwrap_or_else(|| "network".into());
-            if !["network", "bluetooth", "sound", "power"].contains(&panel.as_str()) {
-                eprintln!("Unknown panel: {panel}");
+            let asked = value("--panel").unwrap_or_else(|| "network".into());
+            let Some(panel) = quick_panel(&asked) else {
+                eprintln!("Unknown panel: {asked}");
                 return glib::ExitCode::FAILURE;
-            }
-            app.open_quick(value("--output").unwrap_or_default(), &panel);
+            };
+            app.open_quick(value("--output").unwrap_or_default(), panel);
         } else if value("--network-auth").is_some() {
             if app.parent().is_none() {
                 app.open_quick(String::new(), "network");
@@ -215,7 +292,18 @@ pub fn run() {
     let slot = controller.clone();
     application.connect_activate(move |_| {
         if let Some(app) = slot.borrow().clone() {
-            app.open_page("network");
+            // A second launch (a launcher icon, `gio open`) must not move the user
+            // off the page they are reading. Raise the window that already exists;
+            // only choose a page when there is no window yet.
+            let open = app.full.borrow().clone();
+            match open {
+                Some(window) => {
+                    widgets::show_full_page(&window);
+                    window.present();
+                    app.close_start();
+                }
+                None => app.open_page("network"),
+            }
         }
     });
     application.run();
@@ -227,22 +315,22 @@ pub fn run() {
 fn confirmation(action: &Action) -> Option<&'static str> {
     use Action::*;
     match action {
-        SetPowerProfile { .. } => Some("Power mode saved"),
-        SetProfile { .. } => Some("Device profile saved"),
-        SetAppearance { .. } => Some("Appearance saved"),
-        SetScreenCapture { .. } => Some("Recorder settings saved"),
+        SetPowerProfile { .. } => Some(mark("Power mode saved")),
+        SetProfile { .. } => Some(mark("Device profile saved")),
+        SetAppearance { .. } => Some(mark("Appearance saved")),
+        SetScreenCapture { .. } => Some(mark("Recorder settings saved")),
         System {
             operation: SystemAction::SetTimezone { .. },
-        } => Some("Time zone updated"),
+        } => Some(mark("Time zone updated")),
         System {
             operation: SystemAction::SetTime { .. },
-        } => Some("Clock updated"),
+        } => Some(mark("Clock updated")),
         System {
             operation: SystemAction::SetMitigations { .. },
-        } => Some("Kernel mitigations updated"),
+        } => Some(mark("Kernel mitigations updated")),
         System {
             operation: SystemAction::SetBootMenu { .. },
-        } => Some("Boot menu updated"),
+        } => Some(mark("Boot menu updated")),
         _ => None,
     }
 }
@@ -275,10 +363,16 @@ impl App {
             bluetooth_item: glib::WeakRef::new(),
             #[cfg(uflinux_adwaita)]
             search_entry: glib::WeakRef::new(),
+            #[cfg(not(uflinux_adwaita))]
+            searched: Rc::new(std::cell::LazyCell::new(search_index::index)),
             quick: RefCell::new(None),
             stack: RefCell::new(None),
-            full_bindings: RefCell::new(Vec::new()),
+            built: RefCell::new(Vec::new()),
+            building: RefCell::new(None),
+            chrome_bindings: RefCell::new(Vec::new()),
             quick_bindings: RefCell::new(Vec::new()),
+            spinners: RefCell::new(Vec::new()),
+            writes: Cell::new(0),
             banner: RefCell::new(Vec::new()),
             quick_output: RefCell::new(String::new()),
             quick_panel: RefCell::new(String::new()),
@@ -391,7 +485,7 @@ impl App {
                         if owner.is_empty() {
                             app.desktop_ddc_discovered.set(false);
                             if let Ok(raw) = serde_json::to_string(&Snapshot::default()) { app.update(&raw); }
-                            app.error("The settings service is unavailable.");
+                            app.error(mark("The settings service is unavailable."));
                         } else {
                             let weak = Rc::downgrade(&app);
                             glib::MainContext::default().spawn_local(async move {
@@ -413,9 +507,9 @@ impl App {
                         Err(_)=>{let _=glib::timeout_future(std::time::Duration::from_millis(200*(attempt+1))).await;}
                     }
                 }
-                match loaded{Some(raw)=>{app.update(&raw);},None=>app.error("The settings service could not start. Check the session D-Bus and service package.")}
+                match loaded{Some(raw)=>{app.update(&raw);},None=>app.error(mark("The settings service could not start. Check the session D-Bus and service package."))}
             }
-            Err(_)=>app.error("No user D-Bus session is available"),
+            Err(_)=>app.error(mark("No user D-Bus session is available")),
         }
     });
     }
@@ -462,7 +556,15 @@ impl App {
         if let Some(path) = self.bluetooth_device.take() {
             pages::bluetooth::show_detail(self, &path);
         }
-        for bindings in [&self.full_bindings, &self.quick_bindings] {
+        // Every built page is dispatched on its own, and its list is taken out of the
+        // cell before any of it runs: a callback can open a subpage or ask for a page to
+        // be rebuilt, and that reaches into this same cache.
+        for page in self.built_names() {
+            let mut previous = self.take_full_bindings(&page);
+            previous.retain(|callback| callback(state));
+            self.restore_full_bindings(&page, previous);
+        }
+        for bindings in [&self.chrome_bindings, &self.quick_bindings] {
             let mut previous = std::mem::take(&mut *bindings.borrow_mut());
             previous.retain(|callback| callback(state));
             bindings.borrow_mut().extend(previous);
@@ -485,26 +587,113 @@ impl App {
             }
         }
     }
+    /// The pages whose widgets are alive, in cache order.
+    fn built_names(&self) -> Vec<String> {
+        self.built
+            .borrow()
+            .iter()
+            .map(|built| built.page.clone())
+            .collect()
+    }
+
+    /// The page a full-window callback belongs to: the one being built, or, for a
+    /// subpage opened from a button rather than from a page builder, the one on screen.
+    fn full_owner(&self) -> String {
+        let building = self.building.borrow().clone();
+        building
+            .or_else(|| {
+                self.stack
+                    .borrow()
+                    .as_ref()
+                    .and_then(|stack| stack.visible_child_name().map(String::from))
+            })
+            .unwrap_or_default()
+    }
+
+    /// How many callbacks the owner has, so a subpage can take back the ones it added.
+    #[cfg(uflinux_adwaita)]
+    fn full_len(&self, owner: &str) -> usize {
+        match self.built.borrow().iter().find(|built| built.page == owner) {
+            Some(built) => built.bindings.len(),
+            None => self.chrome_bindings.borrow().len(),
+        }
+    }
+
+    fn push_full(&self, owner: &str, callback: Binding) {
+        match self
+            .built
+            .borrow_mut()
+            .iter_mut()
+            .find(|built| built.page == owner)
+        {
+            Some(built) => built.bindings.push(callback),
+            None => self.chrome_bindings.borrow_mut().push(callback),
+        }
+    }
+
+    /// The owner's callbacks from `start` on, leaving the earlier ones where they are.
+    #[cfg(uflinux_adwaita)]
+    fn take_full(&self, owner: &str, start: usize) -> Vec<Binding> {
+        match self
+            .built
+            .borrow_mut()
+            .iter_mut()
+            .find(|built| built.page == owner)
+        {
+            Some(built) => built.bindings.split_off(start),
+            None => self.chrome_bindings.borrow_mut().split_off(start),
+        }
+    }
+
+    fn take_full_bindings(&self, page: &str) -> Vec<Binding> {
+        match self
+            .built
+            .borrow_mut()
+            .iter_mut()
+            .find(|built| built.page == page)
+        {
+            Some(built) => std::mem::take(&mut built.bindings),
+            None => Vec::new(),
+        }
+    }
+
+    /// Put a page's callbacks back, unless the dispatch that held them evicted or
+    /// rebuilt the page: then their widgets are gone and so are they.
+    fn restore_full_bindings(&self, page: &str, bindings: Vec<Binding>) {
+        if let Some(built) = self
+            .built
+            .borrow_mut()
+            .iter_mut()
+            .find(|built| built.page == page)
+        {
+            built.bindings.extend(bindings);
+        }
+    }
+
     /// Keep a subpage's subscriptions alive only while it is on the
     /// navigation stack. Pop releases closures even before the next snapshot.
     #[cfg(uflinux_adwaita)]
     pub fn bind_subpage(&self, page: &adw::NavigationPage, build: impl FnOnce()) {
-        let start = self.full_bindings.borrow().len();
+        let owner = self.full_owner();
+        let start = self.full_len(&owner);
         build();
-        let callbacks = self.full_bindings.borrow_mut().split_off(start);
+        let callbacks = self.take_full(&owner, start);
         if callbacks.is_empty() {
             return;
         }
         let owned = Rc::new(RefCell::new(callbacks));
         let weak = Rc::downgrade(&owned);
         page.connect_destroy(move |_| owned.borrow_mut().clear());
-        self.full_bindings.borrow_mut().push(Box::new(move |state| {
-            let Some(callbacks) = weak.upgrade() else {
-                return false;
-            };
-            callbacks.borrow_mut().retain(|callback| callback(state));
-            true
-        }));
+        self.push_full(
+            &owner,
+            Box::new(move |state| {
+                let Some(callbacks) = weak.upgrade() else {
+                    return false;
+                };
+                callbacks.borrow_mut().retain(|callback| callback(state));
+                true
+            }),
+        );
     }
 
     pub fn bind_for(
@@ -516,9 +705,14 @@ impl App {
         callback(&self.state.borrow());
         let target = widget.as_ref().downgrade();
         let callback: Binding = Box::new(move |s| {
-            let Some(widget) = target.upgrade() else { return false };
+            let Some(widget) = target.upgrade() else {
+                return false;
+            };
             if matches!(surface, Surface::Quick)
-                && widget.root().and_downcast::<gtk::Window>().is_some_and(|w| !w.is_visible())
+                && widget
+                    .root()
+                    .and_downcast::<gtk::Window>()
+                    .is_some_and(|w| !w.is_visible())
             {
                 return true;
             }
@@ -526,25 +720,54 @@ impl App {
             true
         });
         match surface {
-            Surface::Full => self.full_bindings.borrow_mut().push(callback),
+            Surface::Full => {
+                let owner = self.full_owner();
+                self.push_full(&owner, callback);
+            }
             Surface::Quick => self.quick_bindings.borrow_mut().push(callback),
         };
     }
     pub fn error(&self, message: &str) {
-        let message = bus::error_message(message);
+        // The service answers in English; a failure strip is text the user reads, so it goes
+        // through the catalogue like any other label.
+        let message = widgets::tr(bus::error_message(message));
         self.banner.borrow_mut().retain(|banner| {
-            banner.set_message(message);
+            banner.set_message(&message);
             banner.is_alive()
         });
     }
-    /// Confirmation of a write, on the window the user is looking at. Only the
+    /// Confirmation of a write, on the surface the user is looking at. Only the
     /// actions whose result is not on the page get one: everywhere else the page
     /// refreshes from the service's own snapshot, and a toast on every switch
     /// would be noise over an answer the user can already see.
-    pub fn toast(&self, message: &str) {
-        if let Some(window) = &*self.full.borrow() {
-            widgets::toast(window, message);
+    ///
+    /// `origin` is the control the action came from. Its window takes the toast when
+    /// it can carry one, so a confirmation for a write started inside a dialog is not
+    /// left behind that dialog; with no origin, or from a surface that has no toast
+    /// overlay at all, the main window is used, and failing that the message strip.
+    pub fn toast_from(&self, origin: Option<&gtk::Window>, message: &str) {
+        if widgets::toast(origin, message) {
+            return;
         }
+        if let Some(window) = &*self.full.borrow() {
+            if widgets::toast(Some(window), message) {
+                return;
+            }
+        }
+        self.note(message);
+    }
+    pub fn toast(&self, message: &str) {
+        self.toast_from(None, message);
+    }
+    /// A sentence on the strip that carries failures, which is the only surface the
+    /// resident shell has. A write with no confirmation anywhere reads as a write
+    /// that did not happen, and a decision left hanging reads the same way.
+    pub fn note(&self, message: &str) {
+        let message = widgets::tr(message);
+        self.banner.borrow_mut().retain(|banner| {
+            banner.set_note(&message);
+            banner.is_alive()
+        });
     }
     pub(crate) async fn network_request(&self, action: Action) -> Result<serde_json::Value> {
         bus::execute(&action).await
@@ -574,7 +797,11 @@ impl App {
     ) {
         if let Some(widget) = &button {
             widget.set_sensitive(false);
+            // Insensitive alone reads as a control the user cannot reach. Busy
+            // is what tells an AT that the answer is still coming.
+            widget.update_state(&[gtk::accessible::State::Busy(true)]);
         }
+        self.write_started();
         let weak = Rc::downgrade(self);
         let desktop_mode = self.desktop_mode;
         let local = self.local_action.borrow().clone();
@@ -603,22 +830,29 @@ impl App {
                         )
                         .await
                         .map_err(|error| {
-                            format!("Could not start desktop authorization agent: {error}")
+                            widgets::tr("Could not start desktop authorization agent: {error}")
+                                .replace("{error}", &error.to_string())
                         })?;
                 }
                 bus::execute(&action).await
             }
             .await;
+            // The surface the user acted in, taken while the control is still there.
+            let origin = button
+                .as_ref()
+                .and_then(|widget| widget.root().and_downcast::<gtk::Window>());
             if let Some(widget) = button {
                 widget.set_sensitive(true);
+                widget.update_state(&[gtk::accessible::State::Busy(false)]);
             }
             if let Some(app) = weak.upgrade() {
+                app.write_finished();
                 let success = result.is_ok();
                 match result {
                     Err(error) => app.error(&error),
                     Ok(value) => {
                         if let Some(message) = confirmation(&action) {
-                            app.toast(message);
+                            app.toast_from(origin.as_ref(), message);
                         }
                         if matches!(action, Action::ApplyDisplays { .. }) {
                             if let Some(id) = value.get("id").and_then(|v| v.as_u64()) {
@@ -633,13 +867,19 @@ impl App {
     }
     fn launch_settings(self: &Rc<Self>, args: [&str; 2]) {
         self.hide_quick();
-        match std::process::Command::new("uflinux-settings").args(args).spawn() {
+        match std::process::Command::new("uflinux-settings")
+            .args(args)
+            .spawn()
+        {
             Ok(mut child) => {
                 std::thread::spawn(move || {
                     let _ = child.wait();
                 });
             }
-            Err(error) => self.error(&format!("Could not open Settings: {error}")),
+            Err(error) => self.error(
+                &widgets::tr("Could not open Settings: {error}")
+                    .replace("{error}", &error.to_string()),
+            ),
         }
     }
     pub fn open_bluetooth_device(self: &Rc<Self>, path: &str) {
@@ -696,61 +936,110 @@ impl App {
         self.report_first_frame(&shell.window);
     }
     #[cfg(not(uflinux_adwaita))]
-    /// The header's search field jumps to the first page whose name, id or
-    /// keywords contain the query.
+    /// The header's search field jumps to the best page the query matches. The
+    /// Settings window's result list and this one read the same index and the same
+    /// ranking, so the two interfaces cannot disagree about what a word means, and
+    /// a query in the user's own language is matched against the label they are
+    /// reading rather than the English text behind it.
     pub fn search_match(self: &Rc<Self>, query: &str) {
-        if query.is_empty() {
+        use search_index::{rank, vrr_monitor};
+        let entries = self.searched.clone();
+        let found = rank(&entries, query);
+        if found.is_empty() {
             return;
         }
-        if let Some((id, _)) = PAGES.iter().find(|(id, name)| {
-            let keywords = match *id {
-                "network" => "wifi wi-fi ethernet internet dns proxy routes addressing",
-                "displays" => {
-                    let state = self.state.borrow();
-                    if state.displays.available
-                        && state.displays.outputs.iter().any(|o| o.adaptive_sync_control)
-                    {
-                        "screen resolution refresh scale rotation brightness vrr monitors"
-                    } else {
-                        "screen resolution refresh scale rotation brightness monitors"
-                    }
-                }
-                "audio" => "sound volume microphone speakers headphones mute",
-                "power" => "battery energy power saver suspend sleep button shutdown tlp",
-                "performance" => "cpu vulnerabilities mitigations speculative speed slowdown boot restart spectre meltdown",
-                "default-apps" => "browser mail email files documents music video associations",
-                "language" => "locale region language keyboard layout formats",
-                "datetime" => "clock timezone calendar sntp synchronization",
-                "appearance" => "wallpaper background picture color",
-                "about" => "system information memory processor cpu kernel version storage graphics",
-                "nvidia" => "graphics gpu driver nouveau open kernel module turing cuda geforce quadro",
-                _ => "",
-            };
-            name.to_lowercase().contains(query) || id.contains(query) || keywords.contains(query)
-        }) {
-            self.open_page(id);
+        let state = self.state.borrow();
+        let vrr = vrr_monitor(&state.displays, None).is_some();
+        for index in found {
+            let page = entries[index].destination.page;
+            // A result on a page that cannot answer is not an answer, which is the
+            // filter the result list applies row by row.
+            if (state.bluetooth.available || page != "bluetooth")
+                && (vrr || entries[index].destination.target != "Variable refresh rate")
+            {
+                drop(state);
+                self.open_page(page);
+                return;
+            }
         }
     }
     /// The window is gone: drop the pages it held and every binding with them.
     pub fn close_full(&self) {
         self.full.borrow_mut().take();
         self.stack.borrow_mut().take();
-        self.full_bindings.borrow_mut().clear();
+        self.built.borrow_mut().clear();
+        self.chrome_bindings.borrow_mut().clear();
+        self.spinners.borrow_mut().clear();
+        self.writes.set(0);
     }
+    /// Register a window frame's in-flight indicator, shown while the shell waits for the
+    /// daemon to answer a write.
+    pub fn add_busy_indicator(&self, spinner: &gtk::Spinner) {
+        spinner.set_visible(false);
+        self.spinners.borrow_mut().push(spinner.clone());
+    }
+    /// Show every frame's spinner while any write is outstanding.
+    fn write_started(&self) {
+        self.writes.set(self.writes.get() + 1);
+        for spinner in self.spinners.borrow().iter() {
+            spinner.set_visible(true);
+            spinner.start();
+        }
+    }
+    fn write_finished(&self) {
+        let outstanding = self.writes.get().saturating_sub(1);
+        self.writes.set(outstanding);
+        if outstanding == 0 {
+            for spinner in self.spinners.borrow().iter() {
+                spinner.stop();
+                spinner.set_visible(false);
+            }
+        }
+    }
+    /// Show a page, building it if the cache does not hold it. A page the cache holds is
+    /// left exactly as the user left it: its scroll position, its expanded row and the row
+    /// under the cursor are the page, and the snapshot the service pushes keeps it current
+    /// from here, so rebuilding it would throw away an answer to a question nobody asked.
+    /// A page flagged in `PAGES` still asks the service for its own data on every entry.
     pub fn build_page(self: &Rc<Self>, page: &str) {
-        self.full_bindings.borrow_mut().clear();
+        self.show_page(page, false);
+    }
+    /// Show a page and build it again even if the cache holds it. For the one place that
+    /// changes what a page *is* rather than what it shows: the monitor page, after a
+    /// configuration was kept or reverted, has different widgets to make.
+    pub fn rebuild_page(self: &Rc<Self>, page: &str) {
+        self.show_page(page, true);
+    }
+    fn show_page(self: &Rc<Self>, page: &str, rebuild: bool) {
         let Some(stack) = self.stack.borrow().clone() else {
             return;
         };
         let Some(container) = stack.child_by_name(page).and_downcast::<gtk::Box>() else {
             return;
         };
-        // Destroy inactive page widgets and signal bindings rather than retaining hidden pages.
-        for (id, _) in PAGES {
-            if let Some(old) = stack.child_by_name(id).and_downcast::<gtk::Box>() {
-                widgets::clear(&old);
-            }
+        if !self.touch(page) || rebuild {
+            // Take this page's callbacks out of the cache before rebuilding it: the ones
+            // whose widgets are about to be destroyed go with the widgets, and a page
+            // rebuilt from a button handler must not keep firing dead closures.
+            self.drop_page(page);
+            self.build_into(page, &container);
         }
+        if !self.loaded.get() {
+            return;
+        }
+        // A search result that names something inside a page is revealed whether the page
+        // was just built or has been alive the whole time, which is what it was before the
+        // cache existed, because before the cache every entry built the page.
+        #[cfg(uflinux_adwaita)]
+        crate::search::reveal(self);
+        if PAGES.iter().any(|(id, _, refresh)| *refresh && *id == page) {
+            self.execute(Action::RefreshPage { page: page.into() }, None);
+        }
+    }
+    /// The first snapshot has not arrived: the page shows that it is waiting, and is not
+    /// cached, because there is nothing in it to keep.
+    fn build_into(self: &Rc<Self>, page: &str, container: &gtk::Box) {
+        widgets::clear(container);
         let (content, scroller) = widgets::page_body();
         container.append(&scroller);
         if !self.loaded.get() {
@@ -758,11 +1047,57 @@ impl App {
             content.append(&widgets::description("Loading settings…"));
             return;
         }
+        self.built.borrow_mut().insert(
+            0,
+            BuiltPage {
+                page: page.into(),
+                bindings: Vec::new(),
+            },
+        );
+        self.building.replace(Some(page.into()));
         pages::build(self, page, &content);
-        #[cfg(uflinux_adwaita)]
-        crate::search::reveal(self);
-        if matches!(page, "about" | "network" | "power" | "displays" | "performance" | "printing" | "nvidia" | "screen-capture" | "remote-desktop" | "datetime") {
-            self.execute(Action::RefreshPage { page: page.into() }, None);
+        self.building.replace(None);
+        self.evict();
+    }
+    /// Move a cached page to the front of the cache. False when it is not cached.
+    fn touch(&self, page: &str) -> bool {
+        let mut built = self.built.borrow_mut();
+        let index = match built.iter().position(|entry| entry.page == page) {
+            Some(index) => index,
+            None => return false,
+        };
+        let entry = built.remove(index);
+        built.insert(0, entry);
+        true
+    }
+    /// Destroy one page's widgets and forget its callbacks.
+    fn drop_page(&self, page: &str) {
+        self.built.borrow_mut().retain(|built| built.page != page);
+        if let Some(container) = self
+            .stack
+            .borrow()
+            .as_ref()
+            .and_then(|stack| stack.child_by_name(page).and_downcast::<gtk::Box>())
+        {
+            widgets::clear(&container);
+        }
+    }
+    /// Tear down everything the cache no longer has room for, least recent first. The
+    /// page on screen is always at the front of the cache, so it is never the victim.
+    fn evict(&self) {
+        loop {
+            let victim = {
+                let built = self.built.borrow();
+                if built.len() <= PAGE_CACHE {
+                    None
+                } else {
+                    built.last().map(|entry| entry.page.clone())
+                }
+            };
+            match victim {
+                Some(page) => self.drop_page(&page),
+                None => return,
+            }
         }
     }
     fn close_start(&self) {

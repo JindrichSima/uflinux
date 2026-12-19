@@ -7,6 +7,8 @@ pub mod app;
 mod append;
 #[path = "../../shared/auth.rs"]
 mod auth;
+#[path = "../../shared/metrics.rs"]
+mod metrics;
 #[path = "../../shared/pages/mod.rs"]
 mod pages;
 #[path = "../../shared/popup.rs"]

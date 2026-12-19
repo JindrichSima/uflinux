@@ -37,9 +37,9 @@ fn label(s: &Option<std::borrow::Cow<'_, str>>) -> String {
 impl Client {
     pub fn new(emit: Rc<dyn Fn(Audio)>) -> Result<Rc<Self>> {
         let mainloop = libpulse_glib_binding::Mainloop::new(None)
-            .ok_or("Cannot initialize audio event loop")?;
-        let context =
-            Context::new(&mainloop, "UFlinux Settings").ok_or("Cannot initialize audio client")?;
+            .ok_or(crate::mark("Cannot initialize audio event loop"))?;
+        let context = Context::new(&mainloop, "UFlinux Settings")
+            .ok_or(crate::mark("Cannot initialize audio client"))?;
         let this = Rc::new(Self {
             _mainloop: mainloop,
             context: RefCell::new(context),
@@ -329,7 +329,7 @@ impl Client {
             self.execute_change(action).await
         })
         .await
-        .map_err(|_| "The audio server did not acknowledge this change")?
+        .map_err(|_| crate::mark("The audio server did not acknowledge this change"))?
     }
 
     async fn default_device(&self, input: bool) -> Result<(u32, ChannelVolumes, bool)> {
@@ -407,7 +407,7 @@ impl Client {
 
     async fn execute_change(self: &Rc<Self>, action: &Action) -> Result<()> {
         if !self.ready() {
-            return Err("PipeWire audio is unavailable".into());
+            return Err(crate::mark("PipeWire audio is unavailable").into());
         }
         let (send, receive) = async_channel::bounded(1);
         let callback = move |success| {
@@ -417,7 +417,7 @@ impl Client {
         match action {
             Action::AdjustVolume { delta } => {
                 if !delta.is_finite() || delta.abs() > 100. {
-                    return Err("Invalid volume adjustment".into());
+                    return Err(crate::mark("Invalid volume adjustment").into());
                 }
                 let (index, mut volume, _) = self.default_device(false).await?;
                 volume.scale(value(percent(&volume) + delta));
@@ -447,13 +447,13 @@ impl Client {
                     .borrow()
                     .get(&(*input, name.clone()))
                     .copied()
-                    .ok_or("Audio device disappeared")?;
+                    .ok_or(crate::mark("Audio device disappeared"))?;
                 if matches!(action, Action::SetBalance { .. }) {
                     if !p.is_finite() || !(-1.0..=1.0).contains(p) {
-                        return Err("Invalid channel balance".into());
+                        return Err(crate::mark("Invalid channel balance").into());
                     }
                     if !map.can_balance() {
-                        return Err("This device does not support balance".into());
+                        return Err(crate::mark("This device does not support balance").into());
                     }
                     volume.set_balance(&map, *p as f32);
                 } else {
@@ -501,7 +501,7 @@ impl Client {
                     .find(|d| d.name == name)
                     .is_some_and(|d| d.ports.iter().any(|p| &p.0 == port))
                 {
-                    return Err("Unknown audio port".into());
+                    return Err(crate::mark("Unknown audio port").into());
                 }
                 if *input {
                     introspect.set_source_port_by_name(&name, port, Some(Box::new(callback)));
@@ -518,7 +518,7 @@ impl Client {
                     .find(|c| c.index == *card)
                     .is_some_and(|c| c.profiles.iter().any(|p| &p.0 == profile))
                 {
-                    return Err("Unknown audio profile".into());
+                    return Err(crate::mark("Unknown audio profile").into());
                 }
                 introspect.set_card_profile_by_index(*card, profile, Some(Box::new(callback)));
             }
@@ -534,7 +534,7 @@ impl Client {
                     .borrow()
                     .get(&(*input, *index))
                     .copied()
-                    .ok_or("Audio stream ended")?;
+                    .ok_or(crate::mark("Audio stream ended"))?;
                 volume.scale(value(*p));
                 if *input {
                     introspect.set_source_output_volume(*index, &volume, None);
@@ -544,14 +544,14 @@ impl Client {
                     introspect.set_sink_input_mute(*index, *muted, Some(Box::new(callback)));
                 }
             }
-            _ => return Err("Not an audio operation".into()),
+            _ => return Err(crate::mark("Not an audio operation").into()),
         }
         if !receive
             .recv()
             .await
-            .map_err(|_| "Audio operation canceled")?
+            .map_err(|_| crate::mark("Audio operation canceled"))?
         {
-            return Err("The audio server rejected this change".into());
+            return Err(crate::mark("The audio server rejected this change").into());
         }
         self.schedule();
         Ok(())
@@ -571,7 +571,7 @@ impl Client {
         if devices.iter().any(|d| d.name == name) {
             Ok(name.to_string())
         } else {
-            Err("No matching audio device".into())
+            Err(crate::mark("No matching audio device").into())
         }
     }
 }

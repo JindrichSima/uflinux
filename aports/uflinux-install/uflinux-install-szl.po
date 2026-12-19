@@ -21,31 +21,6 @@ msgstr "uflinux-install: niyudany krok niy zostoł śladu"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: niyudany krok zostoł po:"
 
-msgid "Unsupported root filesystem"
-msgstr "Niypierwiōntowany system plików na korzeniu"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Biegnōny jōdrno niy moze zamontować {requested}; to maszyno instaluje sie "
-"jako {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Biegnōny jōdrno niy moze zamontować {requested}, a żodyn system plików, kery"
-" ten instalator pisze, niy je dostympny"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Biegnōny jōdrno niy pierwiōntuje żodnygo z tych systemōw plików: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: cel niy trzymaje żodnygo var/log/apk.log"
 
@@ -95,6 +70,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Uruchōm tego instalatora z doas z sesji live"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "Instalacyjo OEM przekłōdōm osobiste nastōwki na pierwszy start"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Wibierz zwyczajny nazwa użytkownika inksza jak root, live abo greetd"
 
@@ -107,9 +85,8 @@ msgstr "Ôdmawiam używać katalogu systemu live jako korzenia instalacji"
 msgid "/boot must be a separate filesystem"
 msgstr "/boot musy być osobnym systemym plików"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"Docylowy kōrzyń musi być pusty, z wyjōntkym katalogōw boot i lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Docelowy root muszy być pusty, poza home, boot i lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -158,15 +135,14 @@ msgstr "Niymōgło zbadać tablicy partycji dysku startowego BIOS"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot musy być FAT32"
 
+msgid "Target home must be empty"
+msgstr "Docelowy home muszy być pusty"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "Sprzōt NVIDIA sie zmieniy ôd przeglōndu"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
-msgstr ""
-"UEFI zmiennych niy je dostympnych; rozstartuj instalator w trybie UEFI"
-
-msgid "Unsupported software suite"
-msgstr "Niypierwiōntowane zbiory softu"
+msgstr "UEFI zmiennych niy je dostympnych; rozstartuj instalator w trybie UEFI"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "Sygnowany repozytaryj instalacyjnego nośnika niy je dostympny"
@@ -174,38 +150,24 @@ msgstr "Sygnowany repozytaryj instalacyjnego nośnika niy je dostympny"
 msgid "Installation media is missing its kernel repository"
 msgstr "Instalacyjny nośnik niy ma repozytaryja jōdry"
 
-msgid "Preparing storage"
-msgstr "Przygotowywanie magazynu"
-
-msgid "Installing base system"
-msgstr "Instalowanie bazowego systemu"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Instalowanie sterowników NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Instalowanie zbiyrów softu"
-
-msgid "Configuring the system"
-msgstr "Konfigurowanie systemu"
-
-msgid "Finishing installation"
-msgstr "Dokōńcowanie instalacyje"
-
-msgid "Could not install optional software"
-msgstr "Niymōgło zainstalować opcjonalnego softu"
-
-msgid "Retry? [y/N] "
-msgstr "Sprōbować jeszcze? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Jōdra NVIDIA niy je"
+msgid "Signed installation media index is missing"
+msgstr "Faluje podpisanego indeksu nośnika instalacyjnego"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs niy je"
 
 msgid "Unexpected boot menu layout"
 msgstr "Niespodziany układ menu startowego"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Nieoczekiwane domyślne odblokowanie GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Niymōgło przeniyś zapōmniyōnych ustawiyńōw sieci. Skōnfirguj swōjã "
+"kōmunikacyjã w Ustawiyńach."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Wykryto zanieczyszczenie konta live; niy rozstartuj tej instalacyje"
@@ -224,8 +186,7 @@ msgstr "Niypoprawny cel instalatora"
 
 msgid "Install to mounted, preformatted partitions without formatting them."
 msgstr ""
-"Instaluj na zamontowane, wstępnie sformatowane partycje bez ich "
-"formatowania."
+"Instaluj na zamontowane, wstępnie sformatowane partycje bez ich formatowania."
 
 msgid "Options"
 msgstr "Opcyje"
@@ -235,6 +196,9 @@ msgstr "Pokaz to wiadomość pomocnicza i wyjdź."
 
 msgid "Mount point of the installation root."
 msgstr "Punkt montowania korzenia instalacyje."
+
+msgid "Let the owner complete setup on first boot."
+msgstr "Pōzwolej wōlnikowi dokōńczyć nastōwanie na pierwszym starcie."
 
 msgid "User name for the new account."
 msgstr "Nazwa użytkownika dlō nowego konta."
@@ -248,13 +212,6 @@ msgstr "Cōłki dysk do użycia dlō bootloadera."
 msgid "Select the boot mode."
 msgstr "Wybierz tryb startu."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"System plików korzenia; to, co jōdra tego komputera może zamontować, z "
-"preferencyjōm XFS, jak niy je podane"
-
 msgid "Print the installation plan and exit."
 msgstr "Wypisz plan instalacyje i wyjdź."
 
@@ -263,6 +220,11 @@ msgstr "Pobierz zbiyr softu po instalacyje z nośnika. Może być powtōrzone."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Offline. Zainstaluj sterownik NVIDIA pōźniej w Ustawieniach."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Zapōmniyōne ustawiyńa sieci i dane logowaniyōw bōdō kōpiyrowane na tyn "
+"komputer."
 
 #, python-brace-format
 msgid ""
@@ -291,46 +253,81 @@ msgstr "Hasła niy pasujōm"
 msgid "Another UFLinux installation is already running"
 msgstr "Inkszo instalacyjo UFLinux już trwŏ"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Instalacyjo dokōńczōnŏ. Ôdmontuj docylowe systymy plikōw przed resztartym."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "Instalacyjo OEM przekłōdōm osobiste nastōwki na pierwszy start"
+msgid "Unsupported software suite"
+msgstr "Niypierwiōntowane zbiory softu"
 
-msgid "Setup is not pending"
-msgstr "Niy ma oczekujōcego nastōwaniō"
+msgid "Preparing storage"
+msgstr "Przygotowywanie magazynu"
 
-msgid "Resume setup with the original user name"
-msgstr "Kōntynuuj nastōwanie z ôryginalnym mionym użiytela"
+msgid "Installing base system"
+msgstr "Instalowanie bazowego systemu"
 
-msgid "Choose a user name that is not already in use"
-msgstr "Wybierz miono użiytela, kere niy je ju używane"
+msgid "Installing NVIDIA drivers"
+msgstr "Instalowanie sterowników NVIDIA"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Pōzwolej wōlnikowi dokōńczyć nastōwanie na pierwszym starcie."
+msgid "Installing software suites"
+msgstr "Instalowanie zbiyrów softu"
 
-msgid "Signed installation media index is missing"
-msgstr "Faluje podpisanego indeksu nośnika instalacyjnego"
+msgid "Configuring the system"
+msgstr "Konfigurowanie systemu"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Niymōgło przeniyś zapōmniyōnych ustawiyńōw sieci. Skōnfirguj swōjã "
-"kōmunikacyjã w Ustawiyńach."
+msgid "Finishing installation"
+msgstr "Dokōńcowanie instalacyje"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Zapōmniyōne ustawiyńa sieci i dane logowaniyōw bōdō kōpiyrowane na tyn "
-"komputer."
+msgid "Could not install optional software"
+msgstr "Niymōgło zainstalować opcjonalnego softu"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Docelowy root muszy być pusty, poza home, boot i lost+found"
+msgid "Retry? [y/N] "
+msgstr "Sprōbować jeszcze? [y/N] "
 
-msgid "Target home must be empty"
-msgstr "Docelowy home muszy być pusty"
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Niypierwiōntowany system plików na korzeniu"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Nieoczekiwane domyślne odblokowanie GPU NVIDIA"
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Biegnōny jōdrno niy moze zamontować {requested}; to maszyno instaluje sie "
+#~ "jako {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Biegnōny jōdrno niy moze zamontować {requested}, a żodyn system plików, "
+#~ "kery ten instalator pisze, niy je dostympny"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Biegnōny jōdrno niy pierwiōntuje żodnygo z tych systemōw plików: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Docylowy kōrzyń musi być pusty, z wyjōntkym katalogōw boot i lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Jōdra NVIDIA niy je"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "System plików korzenia; to, co jōdra tego komputera może zamontować, z "
+#~ "preferencyjōm XFS, jak niy je podane"
+
+#~ msgid "Setup is not pending"
+#~ msgstr "Niy ma oczekujōcego nastōwaniō"
+
+#~ msgid "Resume setup with the original user name"
+#~ msgstr "Kōntynuuj nastōwanie z ôryginalnym mionym użiytela"
+
+#~ msgid "Choose a user name that is not already in use"
+#~ msgstr "Wybierz miono użiytela, kere niy je ju używane"

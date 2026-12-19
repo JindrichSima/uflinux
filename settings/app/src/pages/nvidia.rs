@@ -44,7 +44,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 
 /// Headline, the last helper error, the install switch and why it may be off.
 fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     let problem = note("");
     problem.set_visible(false);
     group.append(&problem);
@@ -84,7 +84,7 @@ fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
         app,
         Surface::Full,
         &switch_box,
-        "Install the NVIDIA driver",
+        mark("Install the NVIDIA driver"),
         |s| s.nvidia.installed,
         |on| Action::NvidiaSystem {
             operation: if on {
@@ -132,7 +132,9 @@ fn gpu_unlock_control(app: &Rc<App>) -> gtk::Box {
     body.set_visible(false);
     let switch = adw::SwitchRow::builder().title(tr("GPU unlock")).build();
     body.append_row(&switch);
-    let restart = note("Restart into NVIDIA Standard to apply the GPU unlock setting.");
+    let restart = note(mark(
+        "Restart into NVIDIA Standard to apply the GPU unlock setting.",
+    ));
     body.append(&restart);
 
     let weak_app = Rc::downgrade(app);
@@ -229,31 +231,37 @@ fn gpu_row(gpu: &NvidiaGpu) -> adw::ExpanderRow {
             gpu.name
                 .as_deref()
                 .filter(|n| !n.is_empty())
-                .unwrap_or("NVIDIA graphics card"),
+                .unwrap_or(&tr("NVIDIA graphics card")),
         )
-        .subtitle(if gpu.open_compatible {
-            "Supports the NVIDIA open kernel module"
-        } else {
-            "Nouveau recommended"
-        })
+        .subtitle(
+            tr(if gpu.open_compatible {
+                mark("Supports the NVIDIA open kernel module")
+            } else {
+                mark("Nouveau recommended")
+            })
+            .as_str(),
+        )
         .build();
     row.add_css_class("device-row");
     row.add_prefix(&device_icon("video-display-symbolic", false));
     if let Some(status) = &gpu.unlock {
         let (icon, class, title, detail) = match status {
-            NvidiaUnlockStatus::Working => {
-                ("emblem-ok-symbolic", "success", "GPU unlock working", None)
-            }
+            NvidiaUnlockStatus::Working => (
+                "emblem-ok-symbolic",
+                "success",
+                mark("GPU unlock working"),
+                None,
+            ),
             NvidiaUnlockStatus::Disabled => (
                 "dialog-warning-symbolic",
                 "warning",
-                "GPU unlock disabled for this boot",
+                mark("GPU unlock disabled for this boot"),
                 None,
             ),
             NvidiaUnlockStatus::Error { reason } => (
                 "dialog-error-symbolic",
                 "error",
-                "GPU unlock failed or could not be verified",
+                mark("GPU unlock failed or could not be verified"),
                 Some(reason.as_str()),
             ),
         };
@@ -305,39 +313,37 @@ fn relevant(nvidia: &Nvidia) -> bool {
 /// running", so the first match is always the most specific true statement.
 fn headline(nvidia: &Nvidia) -> String {
     if !nvidia.available && nvidia.gpus.is_empty() {
-        return "No NVIDIA graphics card was detected in this machine.".into();
+        return tr("No NVIDIA graphics card was detected in this machine.").into();
     }
     if !nvidia.available {
         return if nvidia.installed {
-            format!(
-                "The NVIDIA driver{} is installed, but no NVIDIA driver is published for this computer.",
-                version(nvidia)
-            )
+            tr("The NVIDIA driver{version} is installed, but no NVIDIA driver is published for this computer.")
+                .replace("{version}", &version(nvidia))
         } else {
-            "An NVIDIA graphics card was detected, but no NVIDIA driver is published for this computer.".into()
+            tr("An NVIDIA graphics card was detected, but no NVIDIA driver is published for this computer.").into()
         };
     }
     if !nvidia.installed && !nvidia.open_compatible {
-        return format!(
-            "Your NVIDIA graphics card predates the Turing generation, so the open kernel module does not support it. UFlinux recommends staying on the open-source nouveau driver.{}",
-            pre_turing(nvidia)
-        );
+        return tr("Your NVIDIA graphics card predates the Turing generation, so the open kernel module does not support it. UFlinux recommends staying on the open-source nouveau driver.{ids}")
+            .replace("{ids}", &pre_turing(nvidia));
     }
     if !nvidia.installed {
-        return "The NVIDIA open kernel module supports this graphics card. Installing it also installs the matching UFlinux kernel and switches the computer to it.".into();
+        return tr("The NVIDIA open kernel module supports this graphics card. Installing it also installs the matching UFlinux kernel and switches the computer to it.").into();
     }
     if nvidia.reboot_required {
-        return "The driver is installed. Restart to finish.".into();
+        return tr("The driver is installed. Restart to finish.").into();
     }
     if nvidia.modules_loaded {
         let cards = match nvidia.gpus.len() {
             0 => String::new(),
-            1 => " on 1 graphics card".into(),
-            count => format!(" on {count} graphics cards"),
+            1 => tr(" on {count} graphics card").replace("{count}", "1"),
+            count => tr(" on {count} graphics cards").replace("{count}", &count.to_string()),
         };
-        return format!("The NVIDIA driver{} is in use{}.", version(nvidia), cards);
+        return tr("The NVIDIA driver{version} is in use{cards}.")
+            .replace("{version}", &version(nvidia))
+            .replace("{cards}", &cards);
     }
-    "The driver is installed but its kernel modules are not loaded.".into()
+    tr("The driver is installed but its kernel modules are not loaded.").into()
 }
 
 /// True when the switch can actually change anything: a card has to be present,
@@ -354,7 +360,7 @@ fn version(nvidia: &Nvidia) -> String {
         .map(str::trim)
         .filter(|text| !text.is_empty())
     {
-        Some(text) => format!(" version {text}"),
+        Some(text) => tr(" version {version}").replace("{version}", text),
         None => String::new(),
     }
 }
@@ -370,7 +376,7 @@ fn pre_turing(nvidia: &Nvidia) -> String {
     if ids.is_empty() {
         String::new()
     } else {
-        format!(" Cards that have to stay on nouveau: {}.", ids.join(", "))
+        tr(" Cards that have to stay on nouveau: {ids}.").replace("{ids}", &ids.join(", "))
     }
 }
 
@@ -391,16 +397,22 @@ fn gpu_detail(gpu: &NvidiaGpu) -> String {
     )
 }
 
-const NO_CARD_NOTE: &str = "The NVIDIA driver is only needed for NVIDIA hardware, and it is only published for 64-bit x86 PCs, so this computer stays on the open-source nouveau driver.";
-const INSTALL_BLOCKED_NOTE: &str = "The open kernel module cannot drive every card in this machine, so the driver cannot be installed on it.";
+const NO_CARD_NOTE: &str = mark(
+    "The NVIDIA driver is only needed for NVIDIA hardware, and it is only published for 64-bit x86 PCs, so this computer stays on the open-source nouveau driver.",
+);
+const INSTALL_BLOCKED_NOTE: &str = mark(
+    "The open kernel module cannot drive every card in this machine, so the driver cannot be installed on it.",
+);
 const RESTART_NOTE: &str =
-    "The installed driver and the running kernel disagree. Restart the computer to finish.";
-const REMOVAL_NOTE: &str = "The stock UFlinux kernel stays installed, and the computer goes back to the open-source nouveau driver the next time it starts.";
+    mark("The installed driver and the running kernel disagree. Restart the computer to finish.");
+const REMOVAL_NOTE: &str = mark(
+    "The stock UFlinux kernel stays installed, and the computer goes back to the open-source nouveau driver the next time it starts.",
+);
 
 /// Secondary text inside a row: same look as a description, but not translated,
 /// because it is always data the machine produced.
 fn muted(text: &str) -> gtk::Label {
-    let label = gtk::Label::new(Some(text));
+    let label = gtk::Label::new(Some(&tr(text)));
     label.set_wrap(true);
     label.set_xalign(0.);
     label.add_css_class("description");

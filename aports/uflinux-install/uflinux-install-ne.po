@@ -21,31 +21,6 @@ msgstr "uflinux-install: असफल चरणले कुनै निशा�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: असफल चरणले यसपछि रोकिन्छ:"
 
-msgid "Unsupported root filesystem"
-msgstr "अनपुस्तृत रूट फाइलसिस्टम"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"चल्दै गरेको कर्नेलले {requested} माउन्ट गर्न सक्दैन; यो मेसिनले {supported} "
-"को रूपमा स्थापना गर्दछ"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"चल्दै गरेको कर्नेलले {requested} माउन्ट गर्न सक्दैन, र यो स्थापनाकर्ताले "
-"लेख्ने कुनै पनि रूट फाइलसिस्टम उपलब्ध छैन"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"चल्दै गरेको कर्नेलले यी फाइलसिस्टमहरू मध्ये कुनै पनि समर्थन गर्दैन: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: लक्ष्यमा कुनै var/log/apk.log छैन"
 
@@ -77,8 +52,7 @@ msgstr "{path} ब्लक डिभाइसद्वारा समर्थ
 
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
-msgstr ""
-"GPT मा BIOS ले कम्तीमा 1 MiB भएको एउटा समर्पित BIOS बूट पार्टिसन आवश्यक छ"
+msgstr "GPT मा BIOS ले कम्तीमा 1 MiB भएको एउटा समर्पित BIOS बूट पार्टिसन आवश्यक छ"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "MBR मा BIOS ले पहिलो पार्टिसन अघि कम्तीमा 1 MiB आवश्यक छ"
@@ -86,12 +60,13 @@ msgstr "MBR मा BIOS ले पहिलो पार्टिसन अघ�
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
-msgstr ""
-"/boot ले सिधै जोडिएको EFI सिस्टम पार्टिसन हुनुपर्छ जसमा EFI पार्टिसन प्रकार "
-"छ"
+msgstr "/boot ले सिधै जोडिएको EFI सिस्टम पार्टिसन हुनुपर्छ जसमा EFI पार्टिसन प्रकार छ"
 
 msgid "Run this installer with doas from the live session"
 msgstr "लाइभ सत्रबाट doas सहित यो स्थापनाकर्ता चलाउनुहोस्"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM स्थापनामा व्यक्तिगत सेटिङ पहिलो पटक प्रणाली सुरु गर्दा मिलाइन्छ"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live, वा greetd बाहेकको सामान्य प्रयोगकर्ता नाम छान्नुहोस्"
@@ -106,10 +81,8 @@ msgstr "लाइभ सिस्टम निर्देशकलाई स्
 msgid "/boot must be a separate filesystem"
 msgstr "/boot छुट्टै फाइलसिस्टम हुनुपर्छ"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"लक्षित मूल फाइल प्रणालीमा boot र lost+found डाइरेक्टरीबाहेक अरू केही हुनु "
-"हुँदैन"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "लक्षित रूट home, boot र lost+found बाहेक खाली हुनुपर्छ"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -133,8 +106,8 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"UEFI मार्फत {arch} ISO बूट गर्नुहोस्; बोर्ड-विशिष्ट U-Boot स्थापना यो "
-"स्थापनाकर्ताको बाहिर छ"
+"UEFI मार्फत {arch} ISO बूट गर्नुहोस्; बोर्ड-विशिष्ट U-Boot स्थापना यो स्थापनाकर्ताको "
+"बाहिर छ"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk ले पूर्ण ब्लक डिभाइस पहिचान गर्नुपर्छ"
@@ -157,14 +130,14 @@ msgstr "BIOS बूट डिस्क पार्टिसन तालिक�
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot FAT32 हुनुपर्छ"
 
+msgid "Target home must be empty"
+msgstr "लक्षित home खाली हुनुपर्छ"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "समीक्षा पछि NVIDIA हार्डवेयर परिवर्तन भयो"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI चरहरू उपलब्ध छैनन्; UEFI मोडमा स्थापनाकर्ता बूट गर्नुहोस्"
-
-msgid "Unsupported software suite"
-msgstr "असमर्थित सफ्टवेयर सूट"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "साइन गरिएको स्थापना मीडिया रिपोजिटरी उपलब्ध छैन"
@@ -172,38 +145,23 @@ msgstr "साइन गरिएको स्थापना मीडिया
 msgid "Installation media is missing its kernel repository"
 msgstr "स्थापना मीडियामा यसको कर्नेल रिपोजिटरी छैन"
 
-msgid "Preparing storage"
-msgstr "भण्डारण तयार पारिँदै"
-
-msgid "Installing base system"
-msgstr "बेस प्रणाली स्थापना गरिँदै"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA ड्राइभरहरू स्थापना गरिँदै"
-
-msgid "Installing software suites"
-msgstr "सफ्टवेयर सूटहरू स्थापना गरिँदै"
-
-msgid "Configuring the system"
-msgstr "प्रणाली विन्यास गरिँदै"
-
-msgid "Finishing installation"
-msgstr "स्थापना समाप्त गरिँदै"
-
-msgid "Could not install optional software"
-msgstr "वैकल्पिक सफ्टवेयर स्थापना गर्न सकिएन"
-
-msgid "Retry? [y/N] "
-msgstr "पुनः प्रयास गर्ने? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA कर्नेल छैन"
+msgid "Signed installation media index is missing"
+msgstr "स्थापना माध्यमको हस्ताक्षरित अनुक्रमणिका फेला परेन"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs छैन"
 
 msgid "Unexpected boot menu layout"
 msgstr "अप्रत्याशित बूट मेनु लेआउट"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "NVIDIA GPU अनलकको अप्रत्याशित पूर्वनिर्धारित मान"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"सुरक्षित नेटवर्क सेटिङहरू स्थानान्तरण गर्न सकिएन। सेटिङमा आफ्नो कनेक्सन सेटअप गर्नुहोस्।"
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "लाइभ खाता प्रदूषण पहिचान गरियो; यो स्थापना बूट नगर्नुहोस्"
@@ -221,9 +179,7 @@ msgid "Invalid installer target"
 msgstr "अवैध स्थापक लक्ष्य"
 
 msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"फर्म्याट नगरी माउन्ट गरिएका, पूर्व-फर्म्याट गरिएका पार्टिसनहरूमा स्थापना "
-"गर्नुहोस्।"
+msgstr "फर्म्याट नगरी माउन्ट गरिएका, पूर्व-फर्म्याट गरिएका पार्टिसनहरूमा स्थापना गर्नुहोस्।"
 
 msgid "Options"
 msgstr "विकल्पहरू"
@@ -233,6 +189,9 @@ msgstr "यो सहायता सन्देश देखाउनुहो
 
 msgid "Mount point of the installation root."
 msgstr "स्थापना मूलको माउन्ट बिन्दु।"
+
+msgid "Let the owner complete setup on first boot."
+msgstr "पहिलो पटक प्रणाली सुरु गर्दा मालिकलाई सेटअप पूरा गर्न दिनुहोस्।"
 
 msgid "User name for the new account."
 msgstr "नयाँ खाताको लागि प्रयोगकर्ता नाम।"
@@ -246,22 +205,17 @@ msgstr "बूटलोडरको लागि प्रयोग गर्न
 msgid "Select the boot mode."
 msgstr "बूट मोड छान्नुहोस्।"
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"मूल फाइलसिस्टम; यो मेसिनको कर्नेलले माउन्ट गर्न सक्ने, दिइएको नभए XFS लाई "
-"प्राथमिकता दिने"
-
 msgid "Print the installation plan and exit."
 msgstr "स्थापना योजना प्रिन्ट गर्नुहोस् र निस्कनुहोस्।"
 
 msgid "Download a software suite after installing from media. May be repeated."
-msgstr ""
-"मीडियामाबाट स्थापना गरेपछि सफ्टवेयर सूट डाउनलोड गर्नुहोस्। दोहोरिने सक्छ।"
+msgstr "मीडियामाबाट स्थापना गरेपछि सफ्टवेयर सूट डाउनलोड गर्नुहोस्। दोहोरिने सक्छ।"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "अफलाइन। NVIDIA ड्राइभर पछि सेटिङहरूमा स्थापना गर्नुहोस्।"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "सुरक्षित नेटवर्ク सेटिङहरू र क्रेडेन्सियलहरू यो कम्प्युटरमा प्रतिलिपि गरिनेछ।"
 
 #, python-brace-format
 msgid ""
@@ -292,35 +246,67 @@ msgid "Another UFLinux installation is already running"
 msgstr "अर्को UFLinux स्थापना पहिले नै चल्दैछ"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr ""
-"स्थापना पूर्ण भयो। रिबूट गर्नुअघि लक्ष्य फाइलसिस्टमहरू अनमाउन्ट गर्नुहोस्।"
+msgstr "स्थापना पूर्ण भयो। रिबूट गर्नुअघि लक्ष्य फाइलसिस्टमहरू अनमाउन्ट गर्नुहोस्।"
 
+msgid "Unsupported software suite"
+msgstr "असमर्थित सफ्टवेयर सूट"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM स्थापनामा व्यक्तिगत सेटिङ पहिलो पटक प्रणाली सुरु गर्दा मिलाइन्छ"
+msgid "Preparing storage"
+msgstr "भण्डारण तयार पारिँदै"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "पहिलो पटक प्रणाली सुरु गर्दा मालिकलाई सेटअप पूरा गर्न दिनुहोस्।"
+msgid "Installing base system"
+msgstr "बेस प्रणाली स्थापना गरिँदै"
 
-msgid "Signed installation media index is missing"
-msgstr "स्थापना माध्यमको हस्ताक्षरित अनुक्रमणिका फेला परेन"
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA ड्राइभरहरू स्थापना गरिँदै"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"सुरक्षित नेटवर्क सेटिङहरू स्थानान्तरण गर्न सकिएन। सेटिङमा आफ्नो कनेक्सन सेटअप"
-" गर्नुहोस्।"
+msgid "Installing software suites"
+msgstr "सफ्टवेयर सूटहरू स्थापना गरिँदै"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"सुरक्षित नेटवर्ク सेटिङहरू र क्रेडेन्सियलहरू यो कम्प्युटरमा प्रतिलिपि गरिनेछ।"
+msgid "Configuring the system"
+msgstr "प्रणाली विन्यास गरिँदै"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "लक्षित रूट home, boot र lost+found बाहेक खाली हुनुपर्छ"
+msgid "Finishing installation"
+msgstr "स्थापना समाप्त गरिँदै"
 
-msgid "Target home must be empty"
-msgstr "लक्षित home खाली हुनुपर्छ"
+msgid "Could not install optional software"
+msgstr "वैकल्पिक सफ्टवेयर स्थापना गर्न सकिएन"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "NVIDIA GPU अनलकको अप्रत्याशित पूर्वनिर्धारित मान"
+msgid "Retry? [y/N] "
+msgstr "पुनः प्रयास गर्ने? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "अनपुस्तृत रूट फाइलसिस्टम"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "चल्दै गरेको कर्नेलले {requested} माउन्ट गर्न सक्दैन; यो मेसिनले {supported} को रूपमा "
+#~ "स्थापना गर्दछ"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "चल्दै गरेको कर्नेलले {requested} माउन्ट गर्न सक्दैन, र यो स्थापनाकर्ताले लेख्ने कुनै पनि रूट "
+#~ "फाइलसिस्टम उपलब्ध छैन"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "चल्दै गरेको कर्नेलले यी फाइलसिस्टमहरू मध्ये कुनै पनि समर्थन गर्दैन: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "लक्षित मूल फाइल प्रणालीमा boot र lost+found डाइरेक्टरीबाहेक अरू केही हुनु हुँदैन"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA कर्नेल छैन"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "मूल फाइलसिस्टम; यो मेसिनको कर्नेलले माउन्ट गर्न सक्ने, दिइएको नभए XFS लाई प्राथमिकता "
+#~ "दिने"

@@ -8,11 +8,11 @@
 //! Create call. Connections expose GetProperties/SetProperty/Connect/Disconnect;
 //! removal goes through Manager.Remove, which also deletes vpnd's own storage
 //! file, so no root helper is involved.
-use glib::variant::{ObjectPath, ToVariant};
 use crate::{
     bus::{self, Properties},
     *,
 };
+use glib::variant::{ObjectPath, ToVariant};
 use std::{
     cell::{Cell, RefCell},
     collections::BTreeMap,
@@ -161,7 +161,7 @@ impl Client {
     async fn connection_call(&self, path: &str, method: &str) -> Result<()> {
         validate::vpn_connection(path)?;
         if !self.view.borrow().tunnels.iter().any(|t| t.path == path) {
-            return Err("The VPN connection is no longer available".into());
+            return Err(crate::mark("The VPN connection is no longer available").into());
         }
         bus::call(&self.bus, NAME, path, CONNECTION, method, None)
             .await
@@ -184,7 +184,7 @@ impl Client {
             .await
             .map_err(|error| error.to_string())?;
         let Some(connections) = reply.get::<(Vec<(ObjectPath, Properties)>,)>() else {
-            return Err("Invalid VPN connection list".into());
+            return Err(crate::mark("Invalid VPN connection list").into());
         };
         let view = Vpn {
             available: true,
@@ -228,7 +228,7 @@ impl Client {
             Action::VpnConnect { tunnel } => {
                 validate::vpn_connection(tunnel)?;
                 if !self.view.borrow().tunnels.iter().any(|t| t.path == *tunnel) {
-                    return Err("The VPN connection is no longer available".into());
+                    return Err(crate::mark("The VPN connection is no longer available").into());
                 }
                 bus::call(&self.bus, NAME, tunnel, CONNECTION, "Connect", None).await?;
             }
@@ -238,18 +238,23 @@ impl Client {
             Action::VpnRemove { tunnel } => {
                 validate::vpn_connection(tunnel)?;
                 if !self.view.borrow().tunnels.iter().any(|t| t.path == *tunnel) {
-                    return Err("The VPN connection is no longer available".into());
+                    return Err(crate::mark("The VPN connection is no longer available").into());
                 }
-                let path =
-                    ObjectPath::try_from(tunnel.clone()).map_err(|_| "Invalid VPN connection")?;
+                let path = ObjectPath::try_from(tunnel.clone())
+                    .map_err(|_| crate::mark("Invalid VPN connection"))?;
                 self.manager("Remove", Some(&(path,).to_variant())).await?;
             }
             Action::VpnImport { name, host, keys } => {
                 if name.trim().is_empty() || name.len() > 64 {
-                    return Err("Give the VPN connection a name up to 64 characters".into());
+                    return Err(
+                        crate::mark("Give the VPN connection a name up to 64 characters").into(),
+                    );
                 }
                 if !validate::server(host) {
-                    return Err("The VPN endpoint is not a valid host name or address".into());
+                    return Err(crate::mark(
+                        "The VPN endpoint is not a valid host name or address",
+                    )
+                    .into());
                 }
                 let mut dict: BTreeMap<String, String> = BTreeMap::new();
                 for key in KEYS {
@@ -297,7 +302,7 @@ impl Client {
                 )
                 .await?;
             }
-            _ => return Err("Not a VPN action".into()),
+            _ => return Err(crate::mark("Not a VPN action").into()),
         }
         Ok(())
     }

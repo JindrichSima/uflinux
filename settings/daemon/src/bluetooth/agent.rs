@@ -118,7 +118,7 @@ impl Client {
     }
     pub(super) fn reply(self: &Rc<Self>, id: u64, answer: Option<&str>) -> Result<()> {
         if self.view.borrow().prompt.as_ref().map(|p| p.id) != Some(id) {
-            return Err("Pairing request expired".into());
+            return Err(crate::mark("Pairing request expired").into());
         }
         let value = match (
             self.agent.pending.borrow().as_ref().map(|p| p.0.as_str()),
@@ -126,13 +126,13 @@ impl Client {
         ) {
             (Some("RequestPasskey"), Some(s)) => {
                 if s.is_empty() || s.len() > 6 || !s.bytes().all(|b| b.is_ascii_digit()) {
-                    return Err("Use up to six digits".into());
+                    return Err(crate::mark("Use up to six digits").into());
                 }
                 Some((s.parse::<u32>().unwrap(),).to_variant())
             }
             (Some("RequestPinCode"), Some(s)) => {
                 if s.is_empty() || s.len() > 16 || s.chars().any(char::is_control) {
-                    return Err("Enter a valid PIN".into());
+                    return Err(crate::mark("Enter a valid PIN").into());
                 }
                 Some((s,).to_variant())
             }

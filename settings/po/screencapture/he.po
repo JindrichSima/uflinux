@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Hebrew\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "רווחי החלונות חייבים להיות בין 0 ל־128 פיקסלים"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "חלון (צילומי מסך בלבד)"
 
 msgid "Area"
 msgstr "אזור"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "יש לבחור חיסכון בחשמל, מאוזן או ביצועים"
+
+msgid "Choose mitigations off or auto"
+msgstr "יש לבחור ב־mitigations את off או auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "יש לבחור הצגה או הסתרה לתפריט האתחול"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "יש לבחור ב־boot_menu את menu או hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "מקליט יצא לפני שהבקשה הושלמה"
@@ -33,14 +49,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - צילומי מסך והקלטת מסך\n"
 "\n"
@@ -50,7 +69,8 @@ msgstr ""
 "  uflinux-screencapture --record [options]       התחלת הקלטה\n"
 "\n"
 "אפשרויות:\n"
-"  --target screen|window|area   חלון זמין לצילומי מסך בלבד (ברירת מחדל: לפי ההגדרות)\n"
+"  --target screen|window|area   חלון זמין לצילומי מסך בלבד (ברירת מחדל: לפי "
+"ההגדרות)\n"
 "  --delay SECONDS               השהיה נוספת לפני הלכידה (עד 30 שניות)\n"
 "  --stop                        עצירת ההקלטה הפעילה\n"
 "  --silent                      לא להציג התראה במקרה של תקלה\n"
@@ -59,8 +79,22 @@ msgstr ""
 "צילומי מסך והקלטות נשמרים בתיקייה שנקבעה בהגדרות. אם נבחר שם מצב חלון,\n"
 "בתחילת ההקלטה תתבקש בחירת אזור. אפשר לשלוט בהקלטה משורת המשימות."
 
+msgid "Screen recording"
+msgstr "הקלטת מסך"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "שומר כ-MP4 כי אין מקודד חומרה זמין ל-WebM."
+
 msgid "--delay needs a value"
 msgstr "--delay דורש ערך"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "השהיה לא תקינה: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "ההשהיה חייבת להיות לכל היותר {max} שניות"
 
 msgid "--target needs a value"
 msgstr "--target דורש ערך"
@@ -103,9 +137,3 @@ msgstr "צילום המסך"
 
 msgid "Take a screenshot or record the screen"
 msgstr "צילום מסך או הקלטת המסך"
-
-msgid "Screen recording"
-msgstr "הקלטת מסך"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "שומר כ-MP4 כי אין מקודד חומרה זמין ל-WebM."

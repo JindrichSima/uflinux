@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Berrabiarazi"
+
+msgid "Shut down"
+msgstr "Itzali"
+
 msgid "Installer request too large"
 msgstr "Instalatzailearen eskaera handiegia da"
 
@@ -287,22 +294,14 @@ msgstr "Itzulpena eskuragarri"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Mugitu · Enter Hautatu · Esc Utzi"
 
-msgid "Type here to test your keyboard"
-msgstr "Idatzi hemen teklatua probatzeko"
+msgid "Keyboard layout unavailable"
+msgstr "Teklatu-disposizioa ez dago eskuragarri"
 
 msgid "Sign in with your new account to continue."
 msgstr "Sartu zure kontu berriarekin jarraitzeko."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Ezarpenak"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Energia"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Berrabiarazi"
 
 msgid "Choose your language to get started."
 msgstr "Hautatu zure hizkuntza hasi ahal izateko."
@@ -333,15 +332,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Zure UFlinux mahaigaina prest dago."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Konektatuta"
-
-msgid "Disconnected"
-msgstr "Deskonektatuta"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Wi-Fi"
-msgstr "Wifia"
+msgid "Power"
+msgstr "Energia"
 
 msgid "Regional preview"
 msgstr "Eremuko aurrebista"
@@ -372,29 +364,18 @@ msgstr "Bilatu izen edo kodetik"
 msgid "Clear search"
 msgstr "Garbitu bilaketa"
 
-msgid "Keyboard layout unavailable"
-msgstr "Teklatu-disposizioa ez dago eskuragarri"
-
 msgid "Partially translated · English fallback"
 msgstr "Partzialki itzulia · ingelesezko ordezkoa"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux-k ingelesez erabiliko du itzulpenik ez dagoenean"
 
-msgid "Resume setup with the original user name"
-msgstr "Jarraitu ezarpenak jatorrizko erabiltzaile-izenarekin"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Aukeratu erabiltzaile-izen bat, ez den oraindik erabileran"
-
-msgid "Power Off"
-msgstr "Itzali"
-
-msgid "Shut down"
-msgstr "Itzali"
-
 msgid "Connections"
 msgstr "Konektaketa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Wi-Fi"
+msgstr "Wifia"
 
 msgid "VPN"
 msgstr "VPNa"
@@ -405,8 +386,8 @@ msgstr "Sarea desgaituta"
 msgid "No network adapters found"
 msgstr "Ez da sare-moldurik aurkitu"
 
-msgid "Refresh"
-msgstr "Freskatu"
+msgid "Scan"
+msgstr "Eskaneatu"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Erabili gailuaren txandaketa-botoia Wi-Fi gaitzeko."
@@ -425,9 +406,6 @@ msgstr "Enpresako Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Erabilgarri dauden sareak"
-
-msgid "Scan"
-msgstr "Eskaneatu"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan-ek kablezko konektaketa automatikoki konfiguratzen ditu."
@@ -450,20 +428,58 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN konektaketa"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Konektatuta"
+
 msgid "Connecting…"
 msgstr "Konektatzen…"
 
 msgid "Connection failed"
 msgstr "Konexioak huts egin du"
 
+msgid "Disconnected"
+msgstr "Deskonektatuta"
+
 msgid "Remove"
 msgstr "Kendu"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} zerrendatik kenduko da. Inportatu duzun fitxategia dagokion lekuan "
+"geratzen da, eta berriro gehitu ahal izango duzu."
+
+msgid "Remove this VPN connection?"
+msgstr "Kendu VPN konexio hau?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurazioan [Interface] balioa falta da"
 
 msgid "Open"
 msgstr "Ireki"
 
 msgid "Import WireGuard configuration"
 msgstr "Inportatu WireGuard konfigurazioa"
+
+msgid "Cannot read the configuration"
+msgstr "Ezin da konfigurazioa irakurri"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurazioak UTF-8 testua izan behar du"
+
+msgid "The configuration file is too large"
+msgstr "Konfigurazio-fitxategia handiegia da"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; WireGuard bezero-konfigurazio bat espero zen, [Interface] eta "
+"[Peer] atalekin"
 
 msgid "Confirm VPN connection"
 msgstr "Berrestu VPN konektaketa"
@@ -473,6 +489,36 @@ msgid ""
 msgstr ""
 "Aztertu tunela gordetzen aurretik. ConnMan-ek gordetzen du eta behar denean "
 "konektatzen du."
+
+msgid "Name"
+msgstr "Izena"
+
+msgid "Endpoint host"
+msgstr "Amaierako ostalaria"
+
+msgid "Private key"
+msgstr "Gako pribatua"
+
+msgid "Server public key"
+msgstr "Zerbitzariaren gako publikoa"
+
+msgid "Tunnel address"
+msgstr "Tunnelaren helbidea"
+
+msgid "Allowed IPs"
+msgstr "Baimendutako IPak"
+
+msgid "Preshared key (optional)"
+msgstr "Aurretik partekatutako gakoa (aukerakoa)"
+
+msgid "Local port (optional)"
+msgstr "Ataka lokala (aukerakoa)"
+
+msgid "Endpoint port (optional)"
+msgstr "Amaierako puntuaren ataka (aukerakoa)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive segundo (aukerakoa)"
 
 msgid "Save VPN connection"
 msgstr "Gorde VPN konektaketa"
@@ -492,6 +538,12 @@ msgstr "Ez da Wi-Fi sare bat ere aurkitu"
 msgid "No wired connections"
 msgstr "Ez dago kablezko konektaketarik"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} sare gehiago ez dago zerrendatuta"
+msgstr[1] "{count} sare gehiago ez daude zerrendatuta"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikazioa"
 
@@ -505,11 +557,30 @@ msgstr "Pasalaukia"
 msgid "Join hidden Wi-Fi"
 msgstr "Sartu Wi-Fi ezkutuan"
 
+msgid "Network name (SSID)"
+msgstr "Sarearen izena (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Utzi pasahitza hutsik sare ireki baterako. Sarearen izen zehatza behar da."
+
+msgid "Connection"
+msgstr "Konexioa"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 unekoa: {v4}\n"
+"IPv6 unekoa: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ez dago erabilgarri"
 
 msgid "Connect automatically"
 msgstr "Konektatu automatikoki"
@@ -520,8 +591,33 @@ msgstr "Helbideak, DNS eta proxya"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 helbidea"
+
+msgid "Netmask"
+msgstr "Sare-maskara"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 atebidea"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 helbidea"
+
+msgid "Prefix length"
+msgstr "Aurrizkiaren luzera"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 atebidea"
+
+msgid "DNS servers"
+msgstr "DNS zerbitzariak"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Bilaketa-domeinuak"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -533,6 +629,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxya"
 
+msgid "PAC URL"
+msgstr "PAC URLa"
+
+msgid "Proxy servers"
+msgstr "Proxy zerbitzariak"
+
+msgid "Proxy exceptions"
+msgstr "Proxy salbuespenak"
+
 msgid "Apply connection settings"
 msgstr "Aplikatu konektatze-ezarpenak"
 
@@ -541,6 +646,38 @@ msgstr "Bide gehigarriak…"
 
 msgid "Forget this connection"
 msgstr "Ahaztu konektatze hau"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} ahaztuko da, beretzat gordetako pasahitzarekin batera. Berriro "
+"idatzi beharko duzu berriz konektatzeko."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatikoa (DHCP)"
+
+msgid "Manual"
+msgstr "Eskuz"
+
+msgid "Disabled"
+msgstr "Desgaituta"
+
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgid "Automatic (PAC)"
+msgstr "Automatikoa (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / ziurtagiria"
 
 msgid "Additional routes"
 msgstr "Bide gehigarriak"
@@ -552,11 +689,36 @@ msgstr ""
 "Bideak gordetzen dira konektatze honetarako eta berreskuratzen dira "
 "konektatzean. UFlinux Ezarpenek sortutako bideak soilik kentzen dira."
 
+msgid "Reading the routes on this connection…"
+msgstr "Konektatze honetako bideak irakurtzen…"
+
 msgid "Add route"
 msgstr "Gehitu bidea"
 
 msgid "Save additional routes"
 msgstr "Gorde bide gehigarriak"
+
+msgid "Every route needs a destination address."
+msgstr "Bide bakoitzak helmugako helbide bat behar du."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Bide-metrika zenbaki osoa da, 100 adibidez."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Ezin izan dira konektatze honetarako dagoeneko gordetako bideak irakurri."
+
+msgid "Read the saved routes again"
+msgstr "Irakurri gordetako bideak berriro"
+
+msgid "Destination (CIDR)"
+msgstr "Helburua (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Atebidea (aukerakoa)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Kendu bidea"
@@ -582,6 +744,9 @@ msgstr "Aukeratu fitxategia…"
 msgid "Import certificate or private key"
 msgstr "Inportatu ziurtagiria edo gako pribatua"
 
+msgid "Cannot read certificate"
+msgstr "Ezin da ziurtagiria irakurri"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Enpresako Wi-Fi"
 
@@ -592,15 +757,54 @@ msgstr ""
 "Zerbitzariaren egiaztapena behar da. Lortu CA ziurtagiria eta zerbitzariaren "
 "domeinua sare-administritzailearen bitartez."
 
+msgid "Network name"
+msgstr "Sarearen izena"
+
 msgid "Authentication"
 msgstr "Autentifikazioa"
+
+msgid "Identity"
+msgstr "Nortasuna"
+
+msgid "Anonymous identity (optional)"
+msgstr "Nortasun anonimoa (aukerakoa)"
+
+msgid "Server domain"
+msgstr "Zerbitzariaren domeinua"
+
+msgid "CA certificate"
+msgstr "CA ziurtagiria"
+
+msgid "Client certificate (TLS)"
+msgstr "Bezeroaren ziurtagiria (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Bezeroaren gakoa (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Gakoaren pasahitza (aukerakoa)"
 
 msgid "Save enterprise profile"
 msgstr "Gorde enpresako profila"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Gordeta, eskaneatu eta konektatu konektatze-zerrendaren bidez. ConnMan-ek "
 "kudeatuko du konektatzea; iwd-k irakurriko du profila babestua."
+
+msgid "Resume setup with the original user name"
+msgstr "Jarraitu ezarpenak jatorrizko erabiltzaile-izenarekin"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Aukeratu erabiltzaile-izen bat, ez den oraindik erabileran"
+
+#~ msgid "Refresh"
+#~ msgstr "Freskatu"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Idatzi hemen teklatua probatzeko"
+
+#~ msgid "Power Off"
+#~ msgstr "Itzali"

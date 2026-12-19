@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Restart"
+msgstr "Mula Semula"
+
+msgid "Shut down"
+msgstr "Matikan"
+
+msgid "Installer request too large"
+msgstr "Permintaan pemasang terlalu besar"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Pemasangan UFlinux lain sedang berjalan"
+
 msgid "Unsupported drive"
 msgstr "Peranti tidak disokong"
 
@@ -30,18 +42,6 @@ msgstr "Tidak dapat mengesahkan ketersediaan peranti"
 msgid "Invalid installer request"
 msgstr "Permintaan pemasang tidak sah"
 
-msgid "The boot partition must be FAT32"
-msgstr "Bahagian but mesti FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC memerlukan bahagian but PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Tidak dapat memeriksa bahagian BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Peranti tiada susun atur but BIOS yang serasi"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Cakera berubah sejak semakan; semak storan sekali lagi"
 
@@ -53,9 +53,6 @@ msgstr "Bahagian sasaran berubah"
 
 msgid "Unsupported filesystem"
 msgstr "Sistem fail tidak disokong"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Pemasangan UFlinux lain sedang berjalan"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Backend pemasang memerlukan sesi langsung UFlinux"
@@ -96,9 +93,6 @@ msgstr "Menyudahkan pemasangan"
 msgid "Installation complete"
 msgstr "Pemasangan selesai"
 
-msgid "Installer request too large"
-msgstr "Permintaan pemasang terlalu besar"
-
 msgid "Invalid backend operation"
 msgstr "Operasi backend tidak sah"
 
@@ -134,17 +128,11 @@ msgstr "Seni bina atau mod firmware tidak disokong"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Pilih peranti dengan ruang untuk akar 8 GiB dan bahagian but"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Pilih bahagian akar dan but yang serasi dan berasingan pada cakera yang "
-"dipilih"
+msgid "Unsupported storage mode"
+msgstr "Mod storan tidak disokong"
 
 msgid "Select an available drive"
 msgstr "Pilih pemacu yang tersedia"
-
-msgid "Select a prepared root partition"
-msgstr "Pilih bahagian akar yang telah disediakan"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Pilih wilayah dan susun atur papan kekunci yang sah"
@@ -164,14 +152,16 @@ msgstr "Cakera"
 msgid "Installation method"
 msgstr "Kaedah pemasangan"
 
-msgid "Root filesystem"
-msgstr "Sistem fail akar"
+msgid "Erase disk and install UFlinux"
+msgstr "Padam cakera dan pasang UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistem dan rumah berkongsi ruang yang tersedia pada volume nipis XFS "
+"berasingan."
 
 msgid "Boot layout"
 msgstr "Susun atur but"
-
-msgid "Root and boot"
-msgstr "Akar dan but"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Bahagian sistem EFI (1 GiB)"
@@ -207,6 +197,13 @@ msgid "None"
 msgstr "Tiada"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux akan memuat turun pemacu NVIDIA. Mulakan semula selepas persediaan "
+"untuk menggunakannya. Kernel asal kekal tersedia dalam menu but."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -219,18 +216,60 @@ msgstr "Luar talian. Pasang pemacu NVIDIA kemudian dalam Tetapan."
 msgid "NVIDIA graphics detected"
 msgstr "Grafik NVIDIA dikesan"
 
+msgid "Invalid user name"
+msgstr "Nama pengguna tidak sah"
+
+msgid "Invalid hostname"
+msgstr "Nama hos tidak sah"
+
+msgid "Invalid display name"
+msgstr "Nama paparan tidak sah"
+
+msgid "Invalid password"
+msgstr "Kata laluan tidak sah"
+
 msgid "Could not inspect disks."
 msgstr "Gagal memeriksa cakera."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Pemasangan gagal. Sasaran mungkin tidak lengkap."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Tetapan rangkaian dan kelayakan yang disimpan akan disalin ke komputer ini."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Tidak dapat memindahkan tetapan rangkaian yang disimpan. Tetapkan sambungan "
+"anda dalam Tetapan."
+
+msgid "OEM installation"
+msgstr "Pemasangan OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Pasang UFlinux sekarang. Pemilik akan menyediakan akaun, bahasa dan aplikasi "
+"semasa komputer dimulakan buat kali pertama."
+
+msgid "Shut Down"
+msgstr "Matikan komputer"
+
+msgid "Network unavailable"
+msgstr "Rangkaian tidak tersedia"
+
+msgid "Connection failed. Try again."
+msgstr "Sambungan gagal. Cuba lagi."
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
 msgstr ""
-"UFlinux dipasang dari media ini. Suite perisian dan pemacu NVIDIA memerlukan"
-" akses internet."
+"UFlinux dipasang dari media ini. Suite perisian dan pemacu NVIDIA memerlukan "
+"akses internet."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
@@ -317,6 +356,9 @@ msgstr "Memasang sui perisian"
 msgid "Configuring the system"
 msgstr "Mengkonfigurasi sistem"
 
+msgid "Display language"
+msgstr "Bahasa paparan"
+
 msgid "Open Live Shell"
 msgstr "Buka Shell Langsung"
 
@@ -328,12 +370,6 @@ msgstr "Ikuti bahasa paparan"
 
 msgid "Find a city or time zone"
 msgstr "Cari bandar atau zon waktu"
-
-msgid "Root partition"
-msgstr "Bahagian akar"
-
-msgid "Boot partition"
-msgstr "Bahagian but"
 
 msgid "Looking for disks…"
 msgstr "Mencari cakera…"
@@ -393,17 +429,11 @@ msgstr "› Semak perubahan cakera · ←→ Skrol"
 msgid "  Review disk changes"
 msgstr "  Semak perubahan cakera"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Fail but dan sektor pemuat but mungkin akan digantikan."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Semua data pada cakera yang dipilih akan dipadamkan."
 
 msgid "No matching time zones"
 msgstr "Tiada zon waktu yang sepadan"
-
-msgid "Display language"
-msgstr "Bahasa paparan"
 
 msgid "Use the live system from the command line."
 msgstr "Gunakan sistem langsung dari baris arahan."
@@ -450,11 +480,17 @@ msgstr "Terjemahan tersedia"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Pindah · Enter Pilih · Esc Batal"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Padam cakera dan pasang UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Susun atur papan kekunci tidak tersedia"
 
-msgid "Use prepared partitions"
-msgstr "Gunakan bahagian yang disediakan"
+msgid "Connect to a network"
+msgstr "Sambung ke rangkaian"
+
+msgid "Network"
+msgstr "Rangkaian"
+
+msgid "Continue offline"
+msgstr "Teruskan luar talian"
 
 msgid "Try UFlinux"
 msgstr "Cuba UFlinux"
@@ -467,6 +503,12 @@ msgstr "Butiran pemasangan"
 
 msgid "Steps"
 msgstr "Langkah"
+
+msgid "Return to installer"
+msgstr "Kembali ke pemasang"
+
+msgid "Power"
+msgstr "Kuasa"
 
 msgid "Regional preview"
 msgstr "Pratonton wilayah"
@@ -500,97 +542,20 @@ msgstr "Gelintar mengikut nama atau kod"
 msgid "Clear search"
 msgstr "Kosongkan gelintar"
 
-msgid "Keyboard layout unavailable"
-msgstr "Susun atur papan kekunci tidak tersedia"
-
 msgid "Partially translated · English fallback"
 msgstr "Diterjemahkan sebahagian · sandaran Inggeris"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux akan menggunakan Inggeris di mana terjemahan tidak tersedia"
 
-msgid "Install UFlinux on this computer"
-msgstr "Pasang UFlinux pada komputer ini"
-
-
-msgid "Invalid user name"
-msgstr "Nama pengguna tidak sah"
-
-msgid "Invalid hostname"
-msgstr "Nama hos tidak sah"
-
-msgid "Invalid display name"
-msgstr "Nama paparan tidak sah"
-
-msgid "Invalid password"
-msgstr "Kata laluan tidak sah"
-
-msgid "OEM installation"
-msgstr "Pemasangan OEM"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Pasang UFlinux sekarang. Pemilik akan menyediakan akaun, bahasa dan aplikasi"
-" semasa komputer dimulakan buat kali pertama."
-
-msgid "Shut Down"
-msgstr "Matikan komputer"
-
-msgid "Type here to test your keyboard"
-msgstr "Taip di sini untuk menguji papan kekunci"
-
-msgid "Network unavailable"
-msgstr "Rangkaian tidak tersedia"
-
-msgid "Connection failed. Try again."
-msgstr "Sambungan gagal. Cuba lagi."
-
-msgid "Connect to a network"
-msgstr "Sambung ke rangkaian"
-
-msgid "Network"
-msgstr "Rangkaian"
-
-msgid "Continue offline"
-msgstr "Teruskan luar talian"
-
-msgid "Return to installer"
-msgstr "Kembali ke pemasang"
-
-msgid "Power"
-msgstr "Kuasa"
-
-msgid "Restart"
-msgstr "Mula Semula"
-
-msgid "Connect"
-msgstr "Sambung"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Bersambung"
-
-msgid "Disconnected"
-msgstr "Terputus"
+msgid "Connections"
+msgstr "Sambungan"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Imbas rangkaian"
-
-msgid "Power Off"
-msgstr "Matikan komputer"
-
-msgid "Shut down"
-msgstr "Matikan"
-
-msgid "Connections"
-msgstr "Sambungan"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -601,8 +566,8 @@ msgstr "Penjejaringan dilumpuhkan"
 msgid "No network adapters found"
 msgstr "Tiap penyesuai rangkaian ditemui"
 
-msgid "Refresh"
-msgstr "Segarkan"
+msgid "Scan"
+msgstr "Imbas"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Gunakan suis perkakasan untuk membolehkan Wi-Fi."
@@ -622,11 +587,11 @@ msgstr "Wi-Fi Perusahaan…"
 msgid "Available networks"
 msgstr "Rangkaian tersedia"
 
-msgid "Scan"
-msgstr "Imbas"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan mengkonfigurasikan sambungan wayar secara automatik."
+
+msgid "Connect"
+msgstr "Sambung"
 
 msgid "Disconnect"
 msgstr "Putuskan"
@@ -646,20 +611,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Sambungan VPN"
 
+msgid "Connected"
+msgstr "Bersambung"
+
 msgid "Connecting…"
 msgstr "Menyambung…"
 
 msgid "Connection failed"
 msgstr "Sambungan gagal"
 
+msgid "Disconnected"
+msgstr "Terputus"
+
 msgid "Remove"
 msgstr "Buang"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} akan dibuang daripada senarai. Fail yang anda import kekal di "
+"tempatnya, jadi anda boleh menambahnya semula."
+
+msgid "Remove this VPN connection?"
+msgstr "Buang sambungan VPN ini?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurasi tidak mempunyai nilai [Interface]"
 
 msgid "Open"
 msgstr "Buka"
 
 msgid "Import WireGuard configuration"
 msgstr "Import konfigurasi WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Tidak dapat membaca konfigurasi"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurasi mesti teks UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Fail konfigurasi terlalu besar"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; dijangka konfigurasi klien WireGuard dengan [Interface] dan [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Sahkan sambungan VPN"
@@ -669,6 +670,36 @@ msgid ""
 msgstr ""
 "Semak terowong sebelum menyimpan. ConnMan menyimpannya dan menyambung atas "
 "permintaan."
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Endpoint host"
+msgstr "Hos hujung"
+
+msgid "Private key"
+msgstr "Kunci peribadi"
+
+msgid "Server public key"
+msgstr "Kunci awam pelayan"
+
+msgid "Tunnel address"
+msgstr "Alamat terowong"
+
+msgid "Allowed IPs"
+msgstr "IP dibenarkan"
+
+msgid "Preshared key (optional)"
+msgstr "Kunci pra-kongsi (pilihan)"
+
+msgid "Local port (optional)"
+msgstr "Port setempat (pilihan)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port hujung (pilihan)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Saat kekalkan sambungan (pilihan)"
 
 msgid "Save VPN connection"
 msgstr "Simpan sambungan VPN"
@@ -688,6 +719,11 @@ msgstr "Tiada rangkaian Wi-Fi ditemui"
 msgid "No wired connections"
 msgstr "Tiada sambungan wayar"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} rangkaian lagi tidak disenaraikan"
+
 msgid "Wi-Fi authentication"
 msgstr "pengesahan Wi-Fi"
 
@@ -701,12 +737,31 @@ msgstr "Frasa Laluan"
 msgid "Join hidden Wi-Fi"
 msgstr "Sertai Wi-Fi tersembunyi"
 
+msgid "Network name (SSID)"
+msgstr "Nama rangkaian (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
-"Biarkan kata laluan kosong untuk rangkaian terbuka. Nama rangkaian yang tepat"
-" diperlukan."
+"Biarkan kata laluan kosong untuk rangkaian terbuka. Nama rangkaian yang "
+"tepat diperlukan."
+
+msgid "Connection"
+msgstr "Sambungan"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 semasa: {v4}\n"
+"IPv6 semasa: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Tidak tersedia"
 
 msgid "Connect automatically"
 msgstr "Sambung secara automatik"
@@ -717,8 +772,32 @@ msgstr "Alamat, DNS dan proksi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Alamat IPv4"
+
+msgid "Netmask"
+msgstr "Topeng rangkaian"
+
+msgid "IPv4 gateway"
+msgstr "Gerbang IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Alamat IPv6"
+
+msgid "Prefix length"
+msgstr "Panjang awalan"
+
+msgid "IPv6 gateway"
+msgstr "Gerbang IPv6"
+
+msgid "DNS servers"
+msgstr "Pelayan DNS"
+
+msgid "Search domains"
+msgstr "Domain carian"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -730,6 +809,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Pelayan proksi"
+
+msgid "Proxy exceptions"
+msgstr "Pengecualian proksi"
+
 msgid "Apply connection settings"
 msgstr "Guna tetapan sambungan"
 
@@ -738,6 +826,38 @@ msgstr "Laluan tambahan…"
 
 msgid "Forget this connection"
 msgstr "Lupakan sambungan ini"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} akan dilupakan, bersama dengan kata laluan yang disimpan untuknya. "
+"Anda perlu memasukkannya semula untuk menyambung semula."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatik (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Dilumpuhkan"
+
+msgid "Automatic"
+msgstr "Automatik"
+
+msgid "Automatic (PAC)"
+msgstr "Automatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sijil"
 
 msgid "Additional routes"
 msgstr "Laluan tambahan"
@@ -749,11 +869,35 @@ msgstr ""
 "Laluan disimpan untuk sambungan ini dan dipulihkan apabila ia disambung. "
 "Hanya laluan yang dicipta oleh UFlinux Tetapan yang dibuang."
 
+msgid "Reading the routes on this connection…"
+msgstr "Membaca laluan pada sambungan ini…"
+
 msgid "Add route"
 msgstr "Tambah laluan"
 
 msgid "Save additional routes"
 msgstr "Simpan laluan tambahan"
+
+msgid "Every route needs a destination address."
+msgstr "Setiap laluan memerlukan alamat tujuan."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrik laluan ialah nombor bulat, contohnya 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Laluan yang telah disimpan untuk sambungan ini tidak dapat dibaca."
+
+msgid "Read the saved routes again"
+msgstr "Baca semula laluan tersimpan"
+
+msgid "Destination (CIDR)"
+msgstr "Destinasi (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gerbang (pilihan)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Buang laluan"
@@ -779,6 +923,9 @@ msgstr "Pilih fail…"
 msgid "Import certificate or private key"
 msgstr "Import sijil atau kunci persendirian"
 
+msgid "Cannot read certificate"
+msgstr "Tidak dapat membaca sijil"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi korporat"
 
@@ -789,41 +936,555 @@ msgstr ""
 "Pengesahan pelayan diperlukan. Dapatkan sijil CA dan domain pelayan daripada "
 "pentadbir rangkaian anda."
 
+msgid "Network name"
+msgstr "Nama rangkaian"
+
 msgid "Authentication"
 msgstr "Pengesahihan"
+
+msgid "Identity"
+msgstr "Identiti"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identiti anonim (pilihan)"
+
+msgid "Server domain"
+msgstr "Domain pelayan"
+
+msgid "CA certificate"
+msgstr "Sijil CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Sijil klien (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kunci klien (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Kata laluan kunci (pilihan)"
 
 msgid "Save enterprise profile"
 msgstr "Simpan profil korporat"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Selepas disimpan, imbas dan sambung menggunakan senarai sambungan. ConnMan "
 "akan mengurus sambungan; iwd membaca profil dilindungi."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Tetapan rangkaian dan kelayakan yang disimpan akan disalin ke komputer ini."
+msgid "Cannot encode system operation"
+msgstr "Konfigurasi tidak dapat dibaca"
+
+msgid "Invalid system response"
+msgstr "Zon waktu tidak sah"
+
+msgid "Settings service is already running"
+msgstr "Perkhidmatan tetapan sudah berjalan"
+
+msgid "The connection is no longer available"
+msgstr "Sambungan tidak lagi tersedia"
+
+msgid "Invalid ConnMan properties"
+msgstr "Sambungan tidak sah"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Senarai sambungan VPN tidak sah"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Senarai sambungan VPN tidak sah"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Hidupkan Wi-Fi sebelum mengimbas"
+
+msgid "Connection disappeared"
+msgstr "Sambungan gagal"
+
+msgid "Not a networking operation"
+msgstr "Bukan operasi rangkaian"
+
+msgid "Invalid authentication response"
+msgstr "Respons pengesahan tidak sah"
+
+msgid "Authentication request expired"
+msgstr "Pengesahihan Diperlukan"
+
+msgid "Invalid desktop preferences"
+msgstr "Keutamaan desktop tidak sah"
+
+msgid "Missing parent directory"
+msgstr "Direktori induk hilang"
+
+msgid "Unsupported wallpaper image"
+msgstr "Imej kertas dinding tidak disokong"
+
+msgid "No connected display has a usable mode"
+msgstr "Tiada paparan bersambung yang mempunyai mod boleh guna"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Jurang tetingkap mesti antara 0 dengan 128 piksel"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Pilih jimat-kuasa, seimbang atau prestasi"
+
+msgid "Choose mitigations off or auto"
+msgstr "Pilih off atau auto untuk mitigations"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Pilih papar atau sembunyi menu but"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Pilih menu atau hidden untuk boot_menu"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf tidak tersedia"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Tidak dapat memindahkan tetapan rangkaian yang disimpan. Tetapkan sambungan "
-"anda dalam Tetapan."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Rangkaian tersembunyi tidak ditemui. Semak nama, isyarat dan keadaan radionya, kemudian imbas semula."
 
-msgid "Unsupported storage mode"
-msgstr "Mod storan tidak disokong"
+msgid "VPN is unavailable"
+msgstr "Audio tidak tersedia"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"Sistem dan rumah berkongsi ruang yang tersedia pada volume nipis XFS "
-"berasingan."
+msgid "Incomplete split"
+msgstr "Pecahan tidak lengkap"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Setiap jubin memerlukan sekurang-kurangnya 10% lebar dan tinggi"
+
+msgid "Invalid split ratio"
+msgstr "Nisbah pecahan tidak sah"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Satu bentang boleh mempunyai sehingga 12 jubin"
+
+msgid "Unexpected extra tiles"
+msgstr "Jubin tambahan tidak dijangka"
+
+msgid "Invalid activation sensitivity"
+msgstr "Kepekaan pengaktifan tidak sah"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Sehingga 24 bentang disokong"
+
+msgid "Keep at least one layout visible"
+msgstr "Kekalkan sekurang-kurangnya satu bentang kelihatan"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Guna nama bentang 1–48 aksara"
+
+msgid "Choose a different layout name"
+msgstr "Pilih nama bentang yang berbeza"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Gandakan pratetap untuk mengubah suainya"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Pecahkan bentang kepada sekurang-kurangnya dua jubin"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Pilih peratusan antara 0 dengan 100"
+
+msgid "Invalid connection"
+msgstr "Sambungan tidak sah"
+
+msgid "Invalid Bluetooth device"
+msgstr "Peranti Bluetooth tidak sah"
+
+msgid "Invalid VPN connection"
+msgstr "Sambungan VPN tidak sah"
+
+msgid "Unsupported address property"
+msgstr "Sifat alamat tidak disokong"
+
+msgid "Unsupported address method"
+msgstr "Kaedah alamat tidak disokong"
+
+msgid "Address family does not match"
+msgstr "Keluarga alamat tidak sepadan"
+
+msgid "A manual address is required"
+msgstr "Alamat manual diperlukan"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Pilih awalan IPv6 antara 0 dengan 128"
+
+msgid "A netmask is required"
+msgstr "Alamat diperlukan"
+
+msgid "Invalid netmask"
+msgstr "Pemindahan tidak sah"
+
+msgid "Netmask must be contiguous"
+msgstr "Topeng rangkaian mesti selanjar"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Pelayan DNS mesti menjadi alamat IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Domain carian tidak sah; guna nama ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Kaedah proksi tidak sah"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Konfigurasi proksi mesti menggunakan URL HTTP atau HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Pelayan proksi tidak sah; kelayakan terbenam tidak disokong"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Gunakan destinasi dalam notasi CIDR"
+
+msgid "Invalid route destination"
+msgstr "Awalan laluan tidak sah"
+
+msgid "Invalid route prefix"
+msgstr "Awalan laluan tidak sah"
+
+msgid "Invalid route gateway"
+msgstr "Awalan laluan tidak sah"
+
+msgid "Route and gateway address families differ"
+msgstr "Keluarga alamat laluan dan gerbang berbeza"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Senarai paparan berubah; segarkan dan cuba lagi"
+
+msgid "At least one display must remain enabled"
+msgstr "Sekurang-kurangnya satu paparan mesti kekal didayakan"
+
+msgid "Duplicate display"
+msgstr "Paparan pendua"
+
+msgid "Unknown display"
+msgstr "Port audio tidak diketahui"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Skala, orientasi atau kedudukan paparan tidak sah"
+
+msgid "Choose an advertised display mode"
+msgstr "Pilih mod paparan yang diumumkan"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Kawalan VRR tidak tersedia pada kompositor ini"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID mesti mengandungi 1–32 bait"
+
+msgid "Unsupported enterprise method"
+msgstr "Kaedah perusahaan tidak disokong"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Sijil CA dan domain pelayan pengesahan diperlukan"
+
+msgid "Invalid enterprise credential field"
+msgstr "Medan kelayakan perusahaan tidak sah"
+
+msgid "An identity is required"
+msgstr "Identiti diperlukan"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS memerlukan sijil klien dan kunci peribadi"
+
+msgid "A password is required"
+msgstr "Kata laluan diperlukan"
+
+msgid "Certificate/key is too large"
+msgstr "Sijil/kunci terlalu besar"
+
+msgid "The VPN connection is no longer available"
+msgstr "Sambungan VPN tidak lagi tersedia"
+
+msgid "Invalid VPN connection list"
+msgstr "Senarai sambungan VPN tidak sah"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Beri sambungan VPN nama sehingga 64 aksara"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Titik akhir VPN bukan nama hos atau alamat yang sah"
+
+msgid "Not a VPN action"
+msgstr "Bukan tindakan VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Konfigurasi but sibuk"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Tiada entri but ditemui pada partisi but"
+
+msgid "This boot loader has no menu to show"
+msgstr "Pemuat but ini tiada menu untuk dipaparkan"
+
+msgid "Monitor worker is unavailable"
+msgstr "Pekerja monitor gagal"
+
+msgid "Missing monitor worker output"
+msgstr "Pekerja monitor gagal"
+
+msgid "Monitor worker output failed"
+msgstr "Pekerja monitor gagal"
+
+msgid "Monitor worker failed"
+msgstr "Pekerja monitor gagal"
+
+msgid "Invalid monitor worker response"
+msgstr "Respons pengesahan tidak sah"
+
+msgid "Monitor hardware access requires root"
+msgstr "Akses perkakasan monitor memerlukan root"
+
+msgid "Invalid monitor request"
+msgstr "Mod tidak sah"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitor mengembalikan julat kecerahan tidak sah"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitor tidak mendedahkan kawalan boleh tulis untuk ciri ini"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Nilai di luar julat kawalan monitor yang disokong"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitor diputuskan atau identitinya berubah"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitor tidak memakai kecerahan yang diminta"
+
+msgid "This profile does not match the selected display"
+msgstr "Profil ini tidak sepadan dengan paparan terpilih"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profil mengandungi ciri monitor pendua"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profil mengandungi ciri yang tidak dapat dipulihkan"
+
+msgid "A driver operation is already running"
+msgstr "Perkhidmatan tetapan sudah berjalan"
+
+msgid "PC setup is not pending"
+msgstr "Persediaan PC tidak tertangguh"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Menyediakan initramfs NVIDIA memerlukan root pada x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Kernel NVIDIA tiada"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Perkhidmatan atau laluan item tidak sah"
+
+msgid "Invalid initramfs path"
+msgstr "Perkhidmatan atau laluan item tidak sah"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "initramfs NVIDIA tiada"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Memindahkan entri but NVIDIA memerlukan root"
+
+msgid "No GRUB configuration was found"
+msgstr "Konfigurasi but sibuk"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Pasang pemacu NVIDIA sebelum menukar buka kunci GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Entri but tidak kelihatan seperti konfigurasi UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Penjana menu but tidak menghasilkan sebarang entri"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Entri but NVIDIA Standard tidak dapat ditemui"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "Entri but NVIDIA mengandungi sasaran buka kunci GPU tidak sah"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Tiada peraturan kebenaran ditetapkan untuk operasi ini"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Kebenaran pentadbir ditolak atau dibatalkan"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Perkhidmatan sistem mesti diaktifkan melalui D-Bus sebagai root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Matikan masa automatik sebelum menetapkan jam"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Tarikh mesti antara 1970 dengan 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kernel menolak perubahan jam"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux akan memuat turun pemacu NVIDIA. Mulakan semula selepas persediaan "
-"untuk menggunakannya. Kernel asal kekal tersedia dalam menu but."
+"Guna SSID 1–32 bait dan frasa laluan 8–63 aksara, atau tiada frasa laluan "
+"untuk rangkaian terbuka"
+
+msgid "Unknown operation"
+msgstr "Operasi tidak diketahui"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Pilih zon waktu IANA yang dipasang"
+
+msgid "Timezone data is unavailable"
+msgstr "Audio tidak tersedia"
+
+msgid "Unknown timezone"
+msgstr "Operasi tidak diketahui"
+
+msgid "Invalid timezone data"
+msgstr "Data zon waktu tidak sah"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Direktori keadaan terlindung tidak boleh menjadi pautan simbolik"
+
+msgid "Invalid certificate path"
+msgstr "Perkhidmatan atau laluan item tidak sah"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Pengenal pasti sijil terlindung tidak sah"
+
+msgid "Power management is busy"
+msgstr "Pengurusan kuasa sibuk"
+
+msgid "TLP is not installed"
+msgstr "TLP tidak dipasang"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP tidak melapor profil kuasa yang diminta"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Suspen tidak tersedia pada sistem ini; pilih Matikan atau Tiada Apa-apa"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Suspen tidak tersedia pada sistem ini"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Gagal memeriksa penghambat kuasa sistem"
+
+msgid "A running application is blocking this power action"
+msgstr "Aplikasi yang sedang berjalan menyekat tindakan kuasa ini"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Halaman ujian CUPS tiada dalam imej ini"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Guna nama pencetak 1 hingga 127 aksara"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Nama pencetak mesti bermula dengan huruf atau nombor"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Guna hanya huruf, angka, titik, garis bawah atau tanda sempang dalam nama "
+"pencetak"
+
+msgid "The device address is not usable"
+msgstr "Alamat peranti tidak boleh digunakan"
+
+msgid "Choose a supported device address from the list"
+msgstr "Pilih alamat peranti yang disokong daripada senarai"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS menolak pencetak. Semak alamat dan cuba lagi."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Tidak dapat menyediakan konfigurasi pengimbas"
+
+msgid "Invalid ConnMan service list"
+msgstr "Senarai sambungan VPN tidak sah"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Sehingga 32 laluan tambahan setiap sambungan disokong"
+
+msgid "Route worker unavailable"
+msgstr "Rangkaian tidak tersedia"
+
+msgid "Route worker failed"
+msgstr "Pekerja monitor gagal"
+
+msgid "Simulated authorization loss"
+msgstr "Kehilangan kebenaran disimulasikan"
+
+msgid "Invalid network interface"
+msgstr "Pemindahan tidak sah"
+
+msgid "Network interface disappeared"
+msgstr "Antaramuka rangkaian hilang"
+
+msgid "Invalid route"
+msgstr "Mod tidak sah"
+
+msgid "Invalid prefix"
+msgstr "Awalan laluan tidak sah"
+
+msgid "Invalid gateway"
+msgstr "Gerbang IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Pengakuan laluan tidak diterima"
+
+msgid "An equivalent route already exists"
+msgstr "Laluan setara sudah wujud"
+
+msgid "Install UFlinux on this computer"
+msgstr "Pasang UFlinux pada komputer ini"
+
+#~ msgid "Refresh"
+#~ msgstr "Segarkan"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Bahagian but mesti FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC memerlukan bahagian but PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Peranti tiada susun atur but BIOS yang serasi"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Pilih bahagian akar dan but yang serasi dan berasingan pada cakera yang "
+#~ "dipilih"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Pilih bahagian akar yang telah disediakan"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Sistem fail akar"
+
+#~ msgid "Root and boot"
+#~ msgstr "Akar dan but"
+
+#~ msgid "Root partition"
+#~ msgstr "Bahagian akar"
+
+#~ msgid "Boot partition"
+#~ msgstr "Bahagian but"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Fail but dan sektor pemuat but mungkin akan digantikan."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Gunakan bahagian yang disediakan"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Taip di sini untuk menguji papan kekunci"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Imbas rangkaian"
+
+#~ msgid "Power Off"
+#~ msgstr "Matikan komputer"

@@ -60,7 +60,8 @@ impl AppChooserUi {
         dialog.action_area.append(&ok_button);
 
         let label_text = if let Some(ref filename) = self.filename {
-            crate::tr("Select an application to open the file \"%{filename}\"").replace("%{filename}", &filename)
+            crate::tr("Select an application to open the file \"%{filename}\"")
+                .replace("%{filename}", &filename)
         } else {
             crate::tr("Select an application to open")
         };

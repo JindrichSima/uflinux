@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
 
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+msgid "Shut down"
+msgstr "כיבוי"
+
+msgid "Installer request too large"
+msgstr "בקשת התקנה גדולה מדי"
+
+msgid "Another UFlinux installation is already running"
+msgstr "התקנת UFlinux אחרת כבר רצה"
+
 msgid "Unsupported drive"
 msgstr "כונן לא נתמך"
 
@@ -30,18 +42,6 @@ msgstr "לא ניתן לאמת את זמינות הכונן"
 msgid "Invalid installer request"
 msgstr "בקשת התקנה לא תקינה"
 
-msgid "The boot partition must be FAT32"
-msgstr "מחיצת ההפעלה חייבת להיות FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC דורש מחיצת הפעלה PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "לא ניתן לבחון את מחיצות BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "לכונן אין פריסת הפעלה BIOS תואמת"
-
 msgid "Disk changed since review; review storage again"
 msgstr "הדיסק השתנה מאז הביקורת; יש לבחון את האחסון שוב"
 
@@ -53,9 +53,6 @@ msgstr "מחיצת היעד השתנתה"
 
 msgid "Unsupported filesystem"
 msgstr "מערכת קבצים לא נתמכת"
-
-msgid "Another UFlinux installation is already running"
-msgstr "התקנת UFlinux אחרת כבר רצה"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "המנוע האחורי של התקן ההתקנה דורש את סשן ה־UFlinux החי"
@@ -96,9 +93,6 @@ msgstr "מסיים את ההתקנה"
 msgid "Installation complete"
 msgstr "ההתקנה הושלמה"
 
-msgid "Installer request too large"
-msgstr "בקשת התקנה גדולה מדי"
-
 msgid "Invalid backend operation"
 msgstr "פעולת backend לא תקינה"
 
@@ -134,15 +128,11 @@ msgstr "ארכיטקטורה או מצב firmware לא נתמכים"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "בחר כונן עם מקום לשורש 8 GiB ולמחלקות הפריקה"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "בחר מחלקות שורש ופריקה תואמות ונפרדות על הכונן הנבחר"
+msgid "Unsupported storage mode"
+msgstr "מצב אחסון לא נתמך"
 
 msgid "Select an available drive"
 msgstr "בחר כונן זמין"
-
-msgid "Select a prepared root partition"
-msgstr "בחר חציון root מוכן"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "בחר אזור ופריסת מקלדת תקינים"
@@ -162,14 +152,14 @@ msgstr "כונן"
 msgid "Installation method"
 msgstr "שיטת התקנה"
 
-msgid "Root filesystem"
-msgstr "מערכת קבצים ראשית"
+msgid "Erase disk and install UFlinux"
+msgstr "מחיקת דיסק והתקנת UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "המערכת והבית משתפים מקום זמין על כרכים דקים נפרדים של XFS."
 
 msgid "Boot layout"
 msgstr "פריסת פריקה"
-
-msgid "Root and boot"
-msgstr "Root ופריקה"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "חציון מערכת EFI (1 GiB)"
@@ -206,6 +196,13 @@ msgid "None"
 msgstr "אין"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux יוריד את דרייבר ה-NVIDIA. הפעל מחדש לאחר ההגדרה כדי להשתמש בו. הליבה "
+"המקורית נשארת זמינה בתפריט האיתחול."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -218,11 +215,50 @@ msgstr "מחובר לאינטרנט. ניתן להתקין את דרייבר הN
 msgid "NVIDIA graphics detected"
 msgstr "נמצאה גרפיקה NVIDIA"
 
+msgid "Invalid user name"
+msgstr "שם המשתמש אינו תקין"
+
+msgid "Invalid hostname"
+msgstr "שם מארח שגוי"
+
+msgid "Invalid display name"
+msgstr "שם התצוגה אינו תקין"
+
+msgid "Invalid password"
+msgstr "הסיסמה אינה תקינה"
+
 msgid "Could not inspect disks."
 msgstr "לא ניתן לבחון את הכוננים."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ההתקנה נכשלה. ייתכן שהיעד אינו שלם."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "הגדרות רשת ואישורים שנוצרו יועתקו למחשב זה."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "לא ניתן להעביר הגדרות רשת שנוצרו. הגדר את החיבור שלך בהגדרות."
+
+msgid "OEM installation"
+msgstr "התקנת יצרן"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"התקנת UFlinux כעת. בעל המכשיר יגדיר את החשבון, השפה והאפליקציות שלו בהפעלה "
+"הראשונה."
+
+msgid "Shut Down"
+msgstr "כיבוי"
+
+msgid "Network unavailable"
+msgstr "הרשת אינה זמינה"
+
+msgid "Connection failed. Try again."
+msgstr "החיבור נכשל. נסו שוב."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -234,8 +270,7 @@ msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
 msgstr ""
-"אין חיבור לאינטרנט. חברו כדי להוריד תוכנה אופציונלית או המשיכו במצב לא "
-"מקוון."
+"אין חיבור לאינטרנט. חברו כדי להוריד תוכנה אופציונלית או המשיכו במצב לא מקוון."
 
 msgid "Check again"
 msgstr "בדיקה שוב"
@@ -315,6 +350,9 @@ msgstr "מתקין ערכות תוכנה"
 msgid "Configuring the system"
 msgstr "מגדיר את המערכת"
 
+msgid "Display language"
+msgstr "שפה למסך"
+
 msgid "Open Live Shell"
 msgstr "פתיחת שורת פקודות חיה"
 
@@ -326,12 +364,6 @@ msgstr "לעקוב אחר שפת התצוגה"
 
 msgid "Find a city or time zone"
 msgstr "מציאת עיר או אזור זמן"
-
-msgid "Root partition"
-msgstr "מחיצת השורש"
-
-msgid "Boot partition"
-msgstr "מחיצת פריקה"
 
 msgid "Looking for disks…"
 msgstr "מחפש דיסקים…"
@@ -390,17 +422,11 @@ msgstr "› סקירת שינויי דיסק · ←→ גלילה"
 msgid "  Review disk changes"
 msgstr "  סקירת שינויי דיסק"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "קבצי הפעלה ומגזרי מנהל ההפעלה עשויים להחליף."
-
 msgid "All data on the selected disk will be erased."
 msgstr "כל הנתונים על הדיסק הנבחר יימחקו."
 
 msgid "No matching time zones"
 msgstr "אין אזורי זמן תואמים"
-
-msgid "Display language"
-msgstr "שפה למסך"
 
 msgid "Use the live system from the command line."
 msgstr "השתמשו במערכת החיה משורת הפקודה."
@@ -446,11 +472,17 @@ msgstr "תרגום זמין"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ העברה · Enter בחירה · Esc ביטול"
 
-msgid "Erase disk and install UFlinux"
-msgstr "מחיקת דיסק והתקנת UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "פריסת המקלדת אינה זמינה"
 
-msgid "Use prepared partitions"
-msgstr "שימוש בחלוקות מוכנות"
+msgid "Connect to a network"
+msgstr "חיבור לרשת"
+
+msgid "Network"
+msgstr "רשת"
+
+msgid "Continue offline"
+msgstr "המשך ללא חיבור"
 
 msgid "Try UFlinux"
 msgstr "ניסיון ב-UFlinux"
@@ -463,6 +495,12 @@ msgstr "פרטי התקנה"
 
 msgid "Steps"
 msgstr "שלבים"
+
+msgid "Return to installer"
+msgstr "חזרה לתוכנית ההתקנה"
+
+msgid "Power"
+msgstr "הזנה"
 
 msgid "Regional preview"
 msgstr "תצוגה מקדימה אזורית"
@@ -496,162 +534,20 @@ msgstr "חיפוש לפי שם או קוד"
 msgid "Clear search"
 msgstr "ניקוי חיפוש"
 
-msgid "Keyboard layout unavailable"
-msgstr "פריסת המקלדת אינה זמינה"
-
 msgid "Partially translated · English fallback"
 msgstr "תורגם חלקית · חזרה לאנגלית"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ישתמש באנגלית במקומות שאין בהם תרגום"
 
-msgid "Install UFlinux on this computer"
-msgstr "התקנת UFlinux במחשב זה"
-
-msgid "Setup is not pending"
-msgstr "ההגדרה אינה ממתינה"
-
-msgid "Setup complete"
-msgstr "ההגדרה הושלמה"
-
-msgid "OEM installation"
-msgstr "התקנת יצרן"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"התקנת UFlinux כעת. בעל המכשיר יגדיר את החשבון, השפה והאפליקציות שלו בהפעלה "
-"הראשונה."
-
-msgid "Get Started"
-msgstr "התחלה"
-
-msgid "Shut Down"
-msgstr "כיבוי"
-
-msgid "Finish setup"
-msgstr "השלמת ההגדרה"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr "ההגדרה פעילה בקונסולה אחרת. השלימו שם או חזרו למסך הברכה."
-
-msgid "Continue"
-msgstr "המשך"
-
-msgid "Connect to a network"
-msgstr "חיבור לרשת"
-
-msgid "Getting ready"
-msgstr "מתכונן"
-
-msgid "Network unavailable"
-msgstr "הרשת אינה זמינה"
-
-msgid "Connection failed. Try again."
-msgstr "החיבור נכשל. נסו שוב."
-
-msgid "Connect"
-msgstr "חיבור"
-
-msgid "Turn on Wi-Fi"
-msgstr "הפעלת Wi-Fi"
-
-msgid "Scan for networks"
-msgstr "סריקת רשתות"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "המשך ללא חיבור"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr "ההגדרה תימשך באנגלית. שולחן העבודה שלך ישתמש בשפה שנבחרה."
-
-msgid "Type here to test your keyboard"
-msgstr "הקלד כאן כדי לבדוק את המקלדת שלך"
-
-msgid "Sign in with your new account to continue."
-msgstr "התחבר עם החשבון החדש שלך כדי להמשיך."
-
-msgid "UFlinux Setup"
-msgstr "הגדרות UFlinux"
-
-msgid "Power"
-msgstr "הזנה"
-
-msgid "Restart"
-msgstr "הפעלה מחדש"
-
-msgid "Choose your language to get started."
-msgstr "בחר את השפה שלך כדי להתחיל."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "בחר כיצד יוצגו תאריכים, שעות ומספרים."
-
-msgid "Try your keyboard before entering a password."
-msgstr "נסה את המקלדת שלך לפני הקלדת ססמה."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr "התחבר עכשיו כדי להוריד אפליקציות, או המשיך במצב לא מקוון."
-
-msgid "Use at least eight characters for your password."
-msgstr "השתמש לפחות באותיות שמונה תווים לססמה שלך."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr "בחר את האפליקציות שברצונך. תמיד ניתן להוסיף עוד מאוחר יותר."
-
-msgid "Select a setting to change it."
-msgstr "בחר הגדרה כדי לשנות אותה."
-
-msgid "You're all set"
-msgstr "הכול מוכן"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "שולחן העבודה שלך של UFlinux מוכן."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "השאר את המחשב שלך מחובר לחשמל עד להשלמת ההגדרה."
-
-msgid "Connected"
-msgstr "מחובר"
-
-msgid "Disconnected"
-msgstr "מנותק"
+msgid "Connections"
+msgstr "חיבורים"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "שם המשתמש אינו תקין"
-
-msgid "Invalid display name"
-msgstr "שם התצוגה אינו תקין"
-
-msgid "Invalid password"
-msgstr "הסיסמה אינה תקינה"
-
-msgid "Invalid hostname"
-msgstr "שם מארח שגוי"
-
-msgid "Network"
-msgstr "רשת"
-
-msgid "Return to installer"
-msgstr "חזרה לתוכנית ההתקנה"
-
-msgid "Power Off"
-msgstr "כיבוי"
-
-msgid "Shut down"
-msgstr "כיבוי"
-
-msgid "Connections"
-msgstr "חיבורים"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -662,8 +558,8 @@ msgstr "רשתות כבויות"
 msgid "No network adapters found"
 msgstr "לא נמצאו מתאמי רשת"
 
-msgid "Refresh"
-msgstr "רענון"
+msgid "Scan"
+msgstr "סריקה"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "השתמש במתג החומרה כדי להפעיל את Wi-Fi."
@@ -683,11 +579,11 @@ msgstr "Wi-Fi תאגידי…"
 msgid "Available networks"
 msgstr "רשתות זמינות"
 
-msgid "Scan"
-msgstr "סריקה"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan מציב חיבורים כבולים באופן אוטומטי."
+
+msgid "Connect"
+msgstr "חיבור"
 
 msgid "Disconnect"
 msgstr "התנתקות"
@@ -705,14 +601,33 @@ msgstr "אין חיבורי VPN עדיין. ייבאו תצורת לקוח WireG
 msgid "VPN connection"
 msgstr "חיבור VPN"
 
+msgid "Connected"
+msgstr "מחובר"
+
 msgid "Connecting…"
 msgstr "מתחבר…"
 
 msgid "Connection failed"
 msgstr "החיבור נכשל"
 
+msgid "Disconnected"
+msgstr "מנותק"
+
 msgid "Remove"
 msgstr "הסרה"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} יוסר מהרשימה. הקובץ שיובא נשאר במקומו, ולכן ניתן להוסיף אותו מחדש."
+
+msgid "Remove this VPN connection?"
+msgstr "להסיר את חיבור ה־VPN הזה?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "חסר ערך [Interface] בהגדרות"
 
 msgid "Open"
 msgstr "פתיחה"
@@ -720,12 +635,57 @@ msgstr "פתיחה"
 msgid "Import WireGuard configuration"
 msgstr "ייבוא תצורת WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "לא ניתן לקרוא את ההגדרות"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "ההגדרות חייבות להיות טקסט UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "קובץ ההגדרות גדול מדי"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; נדרשה הגדרת לקוח WireGuard עם [Interface] ו־[Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "אישור חיבור VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "בדקו את המנהרה לפני שמירה. ConnMan שומר אותה ומתחבר לפי דרישה."
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Endpoint host"
+msgstr "מארח קצה"
+
+msgid "Private key"
+msgstr "מפתח פרטי"
+
+msgid "Server public key"
+msgstr "המפתח הציבורי של השרת"
+
+msgid "Tunnel address"
+msgstr "כתובת המנהרה"
+
+msgid "Allowed IPs"
+msgstr "כתובות IP מותרות"
+
+msgid "Preshared key (optional)"
+msgstr "מפתח משותף מראש (רשות)"
+
+msgid "Local port (optional)"
+msgstr "פתחת מקומית (רשות)"
+
+msgid "Endpoint port (optional)"
+msgstr "פתחת קצה (רשות)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "שניות keepalive (רשות)"
 
 msgid "Save VPN connection"
 msgstr "שמירת חיבור VPN"
@@ -745,6 +705,13 @@ msgstr "לא נמצאו רשתות Wi-Fi"
 msgid "No wired connections"
 msgstr "אין חיבורים כבולים"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "עוד {count} רשת אינה מופיעה ברשימה"
+msgstr[1] "עוד {count} רשתות אינן מופיעות ברשימה"
+msgstr[2] "עוד {count} רשתות אינן מופיעות ברשימה"
+
 msgid "Wi-Fi authentication"
 msgstr "אימות Wi-Fi"
 
@@ -758,10 +725,29 @@ msgstr "משפט סיסמה"
 msgid "Join hidden Wi-Fi"
 msgstr "הצטרפות לWi-Fi נסתרת"
 
+msgid "Network name (SSID)"
+msgstr "שם רשת (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "השאירו את הסיסמה ריקה עבור רשת פתוחה. נדרש שם הרשת המדויק."
+
+msgid "Connection"
+msgstr "חיבור"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 נוכחי: {v4}\n"
+"IPv6 נוכחי: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "לא זמין"
 
 msgid "Connect automatically"
 msgstr "חיבור אוטומטי"
@@ -772,8 +758,33 @@ msgstr "כתובות, DNS ופרוקסי"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "כתובת IPv4"
+
+msgid "Netmask"
+msgstr "מסכת רשת"
+
+msgid "IPv4 gateway"
+msgstr "שער IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "כתובת IPv6"
+
+msgid "Prefix length"
+msgstr "אורך קידומת"
+
+msgid "IPv6 gateway"
+msgstr "שער IPv6"
+
+msgid "DNS servers"
+msgstr "שרתי DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "דומייני חיפוש"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -784,6 +795,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "מתווך"
 
+msgid "PAC URL"
+msgstr "כתובת URL של PAC"
+
+msgid "Proxy servers"
+msgstr "שרתי מתווך"
+
+msgid "Proxy exceptions"
+msgstr "חריגות מתווך"
+
 msgid "Apply connection settings"
 msgstr "החלת הגדרות החיבור"
 
@@ -792,6 +812,38 @@ msgstr "מסלולים נוספים…"
 
 msgid "Forget this connection"
 msgstr "שכחה של חיבור זה"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"הרשת {network} תישכח, יחד עם הסיסמה השמורה עבורה. יהיה עליך להזין אותה מחדש "
+"כדי להתחבר שוב."
+
+msgid "Automatic (DHCP)"
+msgstr "אוטומטי (DHCP)"
+
+msgid "Manual"
+msgstr "ידני"
+
+msgid "Disabled"
+msgstr "מושבת"
+
+msgid "Automatic"
+msgstr "אוטומטי"
+
+msgid "Automatic (PAC)"
+msgstr "אוטומטי (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / אישור"
 
 msgid "Additional routes"
 msgstr "מסלולים נוספים"
@@ -803,11 +855,35 @@ msgstr ""
 "המסלולים נשמרים עבור חיבור זה ומשוחזרים בעת החיבור. רק מסלולים שנוצרו על ידי "
 "הגדרות UFlinux מוסרים."
 
+msgid "Reading the routes on this connection…"
+msgstr "קורא את מסלולי חיבור זה…"
+
 msgid "Add route"
 msgstr "הוספת מסלול"
 
 msgid "Save additional routes"
 msgstr "שמירת מסלולים נוספים"
+
+msgid "Every route needs a destination address."
+msgstr "כל מסלול חייב כתובת יעד."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "המטריקה של מסלול היא מספר שלם, למשל 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "לא ניתן לקרוא את המסלולים השמורים כבר עבור חיבור זה."
+
+msgid "Read the saved routes again"
+msgstr "לקרוא שוב את המסלולים השמורים"
+
+msgid "Destination (CIDR)"
+msgstr "יעד (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "שער (רשות)"
+
+msgid "Metric"
+msgstr "מטרי"
 
 msgid "Remove route"
 msgstr "הסרת מסלול"
@@ -833,6 +909,9 @@ msgstr "בחירת קובץ…"
 msgid "Import certificate or private key"
 msgstr "ייבוא תעודה או מפתח פרטי"
 
+msgid "Cannot read certificate"
+msgstr "לא ניתן לקרוא את האישור"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi תאגידי"
 
@@ -841,36 +920,612 @@ msgid ""
 "from your network administrator."
 msgstr "נדרשת אימות שרת. רכשו את תעודת ה-CA ותחום השרת ממנהל הרשת שלכם."
 
+msgid "Network name"
+msgstr "שם רשת"
+
 msgid "Authentication"
 msgstr "אימות"
+
+msgid "Identity"
+msgstr "זהות"
+
+msgid "Anonymous identity (optional)"
+msgstr "זהות אלמונית (רשות)"
+
+msgid "Server domain"
+msgstr "תחום השרת"
+
+msgid "CA certificate"
+msgstr "אישור CA"
+
+msgid "Client certificate (TLS)"
+msgstr "אישור לקוח (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "מפתח לקוח (TLS)"
+
+msgid "Key password (optional)"
+msgstr "סיסמת המפתח (רשות)"
 
 msgid "Save enterprise profile"
 msgstr "שמירת פרופיל תאגידי"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "לאחר שמירה, סרוק והתחבר באמצעות רשימת ההתחברויות. ConnMan ינהל את ההתחברות; "
 "iwd קורא את הפרופיל המוגן."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "הגדרות רשת ואישורים שנוצרו יועתקו למחשב זה."
+msgid "Cannot encode system operation"
+msgstr "לא ניתן לקרוא את התצורה"
+
+msgid "Invalid system response"
+msgstr "אזור זמן לא חוקי"
+
+msgid "Settings service is already running"
+msgstr "שירות ההגדרות כבר פועל"
+
+msgid "The connection is no longer available"
+msgstr "החיבור אינו זמין עוד"
+
+msgid "Invalid ConnMan properties"
+msgstr "חיבור לא תקין"
+
+msgid "Invalid ConnMan technology list"
+msgstr "רשימת חיבורי VPN לא תקינה"
+
+msgid "Invalid ConnMan connection list"
+msgstr "רשימת חיבורי VPN לא תקינה"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "יש להפעיל את Wi-Fi לפני הסריקה"
+
+msgid "Connection disappeared"
+msgstr "החיבור נכשל"
+
+msgid "Not a networking operation"
+msgstr "זו אינה פעולת רשת"
+
+msgid "Invalid authentication response"
+msgstr "תגובת אימות לא תקינה"
+
+msgid "Authentication request expired"
+msgstr "נדרש אימות"
+
+msgid "Invalid desktop preferences"
+msgstr "העדפות שולחן עבודה לא תקינות"
+
+msgid "Missing parent directory"
+msgstr "תיקיית האם חסרה"
+
+msgid "Unsupported wallpaper image"
+msgstr "תמונת רקע אינה נתמכת"
+
+msgid "No connected display has a usable mode"
+msgstr "לאף תצוגה מחוברת אין מצב ניתן לשימוש"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "רווחי החלונות חייבים להיות בין 0 ל־128 פיקסלים"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "יש לבחור חיסכון בחשמל, מאוזן או ביצועים"
+
+msgid "Choose mitigations off or auto"
+msgstr "יש לבחור ב־mitigations את off או auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "יש לבחור הצגה או הסתרה לתפריט האתחול"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "יש לבחור ב־boot_menu את menu או hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf אינו זמין"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "לא ניתן להעביר הגדרות רשת שנוצרו. הגדר את החיבור שלך בהגדרות."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "הרשת הנסתרת לא נמצאה. יש לבדוק את שמה, את האות ואת מצב הרדיו, ולסרוק שוב."
 
-msgid "Unsupported storage mode"
-msgstr "מצב אחסון לא נתמך"
+msgid "VPN is unavailable"
+msgstr "השמע אינו זמין"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "המערכת והבית משתפים מקום זמין על כרכים דקים נפרדים של XFS."
+msgid "Incomplete split"
+msgstr "פיצול לא שלם"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "כל אריח חייב לתפוס לפחות 10% מהרוחב ומהגובה"
+
+msgid "Invalid split ratio"
+msgstr "יחס פיצול לא תקין"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "פריסה יכולה להכיל עד 12 אריחים"
+
+msgid "Unexpected extra tiles"
+msgstr "אריחים עודפים בלתי צפויים"
+
+msgid "Invalid activation sensitivity"
+msgstr "רגישות הפעלה לא תקינה"
+
+msgid "Up to 24 layouts are supported"
+msgstr "נתמכות עד 24 פריסות"
+
+msgid "Keep at least one layout visible"
+msgstr "יש להשאיר לפחות פריסה אחת גלויה"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "יש להשתמש בשם פריסה של 1–48 תווים"
+
+msgid "Choose a different layout name"
+msgstr "יש לבחור שם אחר לפריסה"
+
+msgid "Duplicate a preset to edit it"
+msgstr "יש לשכפל תבנית מוכנה כדי לערוך אותה"
+
+msgid "Split the layout into at least two tiles"
+msgstr "יש לפצל את הפריסה לשני אריחים לפחות"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "יש לבחור אחוז מ־0 עד 100"
+
+msgid "Invalid connection"
+msgstr "חיבור לא תקין"
+
+msgid "Invalid Bluetooth device"
+msgstr "התקן Bluetooth לא תקין"
+
+msgid "Invalid VPN connection"
+msgstr "חיבור VPN לא תקין"
+
+msgid "Unsupported address property"
+msgstr "מאפיין כתובת אינו נתמך"
+
+msgid "Unsupported address method"
+msgstr "שיטת כתובת אינה נתמכת"
+
+msgid "Address family does not match"
+msgstr "משפחת הכתובות אינה תואמת"
+
+msgid "A manual address is required"
+msgstr "נדרשת כתובת ידנית"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "יש לבחור קידומת IPv6 בין 0 ל־128"
+
+msgid "A netmask is required"
+msgstr "נדרשת כתובת"
+
+msgid "Invalid netmask"
+msgstr "ההעברה אינה תקינה"
+
+msgid "Netmask must be contiguous"
+msgstr "מסיכת הרשת חייבת להיות רציפה"
+
+msgid "DNS servers must be IP addresses"
+msgstr "שרתי DNS חייבים להיות כתובות IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "מתחם חיפוש לא תקין; יש להשתמש בשמות ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "שיטת פרוקסי לא תקינה"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "הגדרות הפרוקסי חייבות להשתמש בכתובת HTTP או HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "שרת פרוקסי לא תקין; פרטי כניסה מוטמעים אינם נתמכים"
+
+msgid "Use a destination in CIDR notation"
+msgstr "יש להשתמש ביעד בתחביר CIDR"
+
+msgid "Invalid route destination"
+msgstr "קידומת מסלול לא תקינה"
+
+msgid "Invalid route prefix"
+msgstr "קידומת מסלול לא תקינה"
+
+msgid "Invalid route gateway"
+msgstr "קידומת מסלול לא תקינה"
+
+msgid "Route and gateway address families differ"
+msgstr "משפחות הכתובות של המסלול והשער שונות"
+
+msgid "Display list changed; refresh and try again"
+msgstr "רשימת המסכים השתנתה; יש לרענן ולנסות שוב"
+
+msgid "At least one display must remain enabled"
+msgstr "חובה להשאיר לפחות מסך אחד פעיל"
+
+msgid "Duplicate display"
+msgstr "מסך כפול"
+
+msgid "Unknown display"
+msgstr "יציאת שמע לא מוכרת"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "קנה מידה, כיוון או מיקום של מסך לא תקינים"
+
+msgid "Choose an advertised display mode"
+msgstr "יש לבחור מצב תצוגה מוצהר"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "פקד VRR אינו זמין במרכיב ההרכבה הזה"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "ה־SSID חייב להכיל 1–32 בתים"
+
+msgid "Unsupported enterprise method"
+msgstr "שיטת ארגון אינה נתמכת"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "נדרשים אישור CA ומתחם של שרת אימות"
+
+msgid "Invalid enterprise credential field"
+msgstr "שדה פרטי כניסה ארגוניים לא תקין"
+
+msgid "An identity is required"
+msgstr "נדרשת זהות"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS דורש אישור לקוח ומפתח פרטי"
+
+msgid "A password is required"
+msgstr "נדרשת סיסמה"
+
+msgid "Certificate/key is too large"
+msgstr "האישור או המפתח גדולים מדי"
+
+msgid "The VPN connection is no longer available"
+msgstr "חיבור ה־VPN אינו זמין עוד"
+
+msgid "Invalid VPN connection list"
+msgstr "רשימת חיבורי VPN לא תקינה"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "יש לתת לחיבור ה־VPN שם של עד 64 תווים"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "נקודת הקצה של ה־VPN אינה שם מארח או כתובת תקינים"
+
+msgid "Not a VPN action"
+msgstr "זו אינה פעולת VPN"
+
+msgid "Boot configuration is busy"
+msgstr "הגדרות האתחול תפוסות"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "לא נמצאו רשומות אתחול במחיצת האתחול"
+
+msgid "This boot loader has no menu to show"
+msgstr "למנהל האתחול הזה אין תפריט להצגה"
+
+msgid "Monitor worker is unavailable"
+msgstr "תהליך המסך נכשל"
+
+msgid "Missing monitor worker output"
+msgstr "תהליך המסך נכשל"
+
+msgid "Monitor worker output failed"
+msgstr "תהליך המסך נכשל"
+
+msgid "Monitor worker failed"
+msgstr "תהליך המסך נכשל"
+
+msgid "Invalid monitor worker response"
+msgstr "תגובת אימות לא תקינה"
+
+msgid "Monitor hardware access requires root"
+msgstr "גישה לחומרת המסך דורשת root"
+
+msgid "Invalid monitor request"
+msgstr "המצב אינו תקין"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "המסך החזיר טווח בהירות לא תקין"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "המסך לא חושף פקד ניתן לכתיבה עבור תכונה זו"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "הערך מחוץ לטווח פקדי המסך הנתמך"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "המסך נותק או שזהותו השתנתה"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "המסך לא החיל את הבהירות המבוקשת"
+
+msgid "This profile does not match the selected display"
+msgstr "הפרופיל הזה לא תואם למסך הנבחר"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "הפרופיל מכיל תכונת מסך כפולה"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "הפרופיל מכיל תכונה שאינה ניתנת לשחזור"
+
+msgid "A driver operation is already running"
+msgstr "שירות ההגדרות כבר פועל"
+
+msgid "PC setup is not pending"
+msgstr "הגדרת המחשב אינה ממתינה"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "הכנת ה־initramfs של NVIDIA דורשת root ב־x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "ליבת NVIDIA חסרה"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "השירות או הנתיב של הפריט אינם תקינים"
+
+msgid "Invalid initramfs path"
+msgstr "השירות או הנתיב של הפריט אינם תקינים"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "חסר initramfs של NVIDIA"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "העברת רשומות האתחול של NVIDIA דורשת root"
+
+msgid "No GRUB configuration was found"
+msgstr "הגדרות האתחול תפוסות"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "יש להתקין את מנהל ההתקן של NVIDIA לפני שינוי שחרור ה־GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "רשומות האתחול אינן נראות כהגדרה של UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "מחולל תפריט האתחול לא יצר רשומות"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "לא נמצאה רשומת האתחול NVIDIA Standard"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "רשומות האתחול של NVIDIA מכילות יעד שחרור GPU לא תקין"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "לא מוגדר כלל הרשאה עבור פעולה זו"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "הרשאת המנהל נדחתה או בוטלה"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "שירות המערכת חייב להיות מופעל ב־D-Bus כ־root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "יש להשבית זמן אוטומטי לפני קביעת השעון"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "התאריך חייב להיות בין 1970 ל־9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "הליבה דחתה את שינוי השעון"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux יוריד את דרייבר ה-NVIDIA. הפעל מחדש לאחר ההגדרה כדי להשתמש בו. הליבה "
-"המקורית נשארת זמינה בתפריט האיתחול."
+"יש להשתמש ב־SSID של 1–32 בתים ובססמה של 8–63 תווים, או ללא ססמה ברשת פתוחה"
+
+msgid "Unknown operation"
+msgstr "פעולה לא ידועה"
+
+msgid "Choose an installed IANA timezone"
+msgstr "יש לבחור אזור זמן IANA מותקן"
+
+msgid "Timezone data is unavailable"
+msgstr "השמע אינו זמין"
+
+msgid "Unknown timezone"
+msgstr "פעולה לא ידועה"
+
+msgid "Invalid timezone data"
+msgstr "נתוני אזור זמן לא תקינים"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "תיקיית מצב המערכת המוגנת אינה רשאית להיות קישור סמלי"
+
+msgid "Invalid certificate path"
+msgstr "השירות או הנתיב של הפריט אינם תקינים"
+
+msgid "Invalid protected certificate identifier"
+msgstr "מזהה אישור מוגן לא תקין"
+
+msgid "Power management is busy"
+msgstr "ניהול החשמל תפוס"
+
+msgid "TLP is not installed"
+msgstr "TLP אינו מותקן"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP לא דיווח על פרופיל החשמל המבוקש"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "השהיה אינה זמינה במערכת הזאת; יש לבחור כיבוי או ללא פעולה"
+
+msgid "Suspend is unavailable on this system"
+msgstr "השהיה אינה זמינה במערכת הזאת"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "לא ניתן לבחון את מחזיקי החשמל של המערכת"
+
+msgid "A running application is blocking this power action"
+msgstr "יישום פועל חוסם את פעולת החשמל הזאת"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "דף הבדיקה של CUPS חסר בתמונה הזאת"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "יש להשתמש בשם מדפס של 1 עד 127 תווים"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "שם המדפס חייב להתחיל באות או בספרה"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "יש להשתמש רק באותיות, ספרות, נקודה, קו תחתון או מקף בשם המדפס"
+
+msgid "The device address is not usable"
+msgstr "כתובת ההתקן אינה שמישה"
+
+msgid "Choose a supported device address from the list"
+msgstr "יש לבחור כתובת התקן נתמכת מהרשימה"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS דחה את המדפס. יש לבדוק את הכתובת ולנסות שוב."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "לא ניתן להכין את הגדרות הסורק"
+
+msgid "Invalid ConnMan service list"
+msgstr "רשימת חיבורי VPN לא תקינה"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "נתמכים לכל היותר 32 מסלולים נוספים לחיבור"
+
+msgid "Route worker unavailable"
+msgstr "הרשת אינה זמינה"
+
+msgid "Route worker failed"
+msgstr "תהליך המסך נכשל"
+
+msgid "Simulated authorization loss"
+msgstr "אובדן הרשאה מדומה"
+
+msgid "Invalid network interface"
+msgstr "ההעברה אינה תקינה"
+
+msgid "Network interface disappeared"
+msgstr "מנשק הרשת נעלם"
+
+msgid "Invalid route"
+msgstr "המצב אינו תקין"
+
+msgid "Invalid prefix"
+msgstr "קידומת מסלול לא תקינה"
+
+msgid "Invalid gateway"
+msgstr "שער IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "לא התקבל אישור מסלול"
+
+msgid "An equivalent route already exists"
+msgstr "מסלול מקביל כבר קיים"
+
+msgid "Install UFlinux on this computer"
+msgstr "התקנת UFlinux במחשב זה"
+
+#~ msgid "Refresh"
+#~ msgstr "רענון"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "מחיצת ההפעלה חייבת להיות FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC דורש מחיצת הפעלה PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "לכונן אין פריסת הפעלה BIOS תואמת"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "בחר מחלקות שורש ופריקה תואמות ונפרדות על הכונן הנבחר"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "בחר חציון root מוכן"
+
+#~ msgid "Root filesystem"
+#~ msgstr "מערכת קבצים ראשית"
+
+#~ msgid "Root and boot"
+#~ msgstr "Root ופריקה"
+
+#~ msgid "Root partition"
+#~ msgstr "מחיצת השורש"
+
+#~ msgid "Boot partition"
+#~ msgstr "מחיצת פריקה"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "קבצי הפעלה ומגזרי מנהל ההפעלה עשויים להחליף."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "שימוש בחלוקות מוכנות"
+
+#~ msgid "Setup complete"
+#~ msgstr "ההגדרה הושלמה"
+
+#~ msgid "Get Started"
+#~ msgstr "התחלה"
+
+#~ msgid "Finish setup"
+#~ msgstr "השלמת ההגדרה"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr "ההגדרה פעילה בקונסולה אחרת. השלימו שם או חזרו למסך הברכה."
+
+#~ msgid "Continue"
+#~ msgstr "המשך"
+
+#~ msgid "Getting ready"
+#~ msgstr "מתכונן"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "הפעלת Wi-Fi"
+
+#~ msgid "Scan for networks"
+#~ msgstr "סריקת רשתות"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr "ההגדרה תימשך באנגלית. שולחן העבודה שלך ישתמש בשפה שנבחרה."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "הקלד כאן כדי לבדוק את המקלדת שלך"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "התחבר עם החשבון החדש שלך כדי להמשיך."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "הגדרות UFlinux"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "בחר את השפה שלך כדי להתחיל."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "בחר כיצד יוצגו תאריכים, שעות ומספרים."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "נסה את המקלדת שלך לפני הקלדת ססמה."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr "התחבר עכשיו כדי להוריד אפליקציות, או המשיך במצב לא מקוון."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "השתמש לפחות באותיות שמונה תווים לססמה שלך."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr "בחר את האפליקציות שברצונך. תמיד ניתן להוסיף עוד מאוחר יותר."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "בחר הגדרה כדי לשנות אותה."
+
+#~ msgid "You're all set"
+#~ msgstr "הכול מוכן"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "שולחן העבודה שלך של UFlinux מוכן."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "השאר את המחשב שלך מחובר לחשמל עד להשלמת ההגדרה."
+
+#~ msgid "Power Off"
+#~ msgstr "כיבוי"

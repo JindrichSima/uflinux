@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Restart"
+msgstr "ចាប់ផ្ដើមឡើងវិញ"
+
+msgid "Shut down"
+msgstr "បិទ"
+
+msgid "Installer request too large"
+msgstr "សំណើអ្នកដំឡើងធំពេក"
+
+msgid "Another UFlinux installation is already running"
+msgstr "UFlinux ការដំឡើងមួយផ្សេងទៀតកំពុងដំណើរការរួចហើយ"
+
 msgid "Unsupported drive"
 msgstr "ឌ្រាយដែលមិនត្រូវបានគាំទ្រ"
 
@@ -30,18 +42,6 @@ msgstr "មិនអាចផ្ទៀងផ្ទាត់ភាពអាចប
 msgid "Invalid installer request"
 msgstr "សំណើអ្នក"
 
-msgid "The boot partition must be FAT32"
-msgstr "ផាតធីសចាប់ផ្ដើមត្រូវតែ FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC ត្រូវការផាតធីសចាប់ផ្ដើម PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "មិនអាចពិនិត្យផាតធីស BIOS បានទេ"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "ឌ្រាយគ្មានប្លង់ចាប់ផ្ដើម BIOS ដែលត្រូវគ្នាទេ"
-
 msgid "Disk changed since review; review storage again"
 msgstr "ឌីសបានផ្លាស"
 
@@ -53,9 +53,6 @@ msgstr "ផាតស្យុងគោលដៅបានផ្លាស់ប្
 
 msgid "Unsupported filesystem"
 msgstr "ប្រព័ន្ធឯកសារដែលមិនត្រូវបានគាំទ្រ"
-
-msgid "Another UFlinux installation is already running"
-msgstr "UFlinux ការដំឡើងមួយផ្សេងទៀតកំពុងដំណើរការរួចហើយ"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "ផ្នែកខាងក្រោយនៃកម្មវិធីដំឡើងត្រូវការ UFlinux សេសសិន live"
@@ -96,9 +93,6 @@ msgstr "កំពុងបញ្ចប់ការដំឡើង"
 msgid "Installation complete"
 msgstr "ការដំឡើងបានបញ្ចប់"
 
-msgid "Installer request too large"
-msgstr "សំណើអ្នកដំឡើងធំពេក"
-
 msgid "Invalid backend operation"
 msgstr "ប្រតិបត្តិការ backend មិនត្រឹម"
 
@@ -133,17 +127,11 @@ msgstr "ស្ថាបត្យកម្ម ឬរបៀបហ្វឺមវ�
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "ជ្រើសរើសឌ្រាយដែលមានកន្លែងសម្រាប់ឫស 8 GiB និងផាតធីសចាប់ផ្ដើម"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"ជ្រើសរើសផាតធីសឫស និងផាតធីសចាប់ផ្ដើមដាច់ដោយឡែក និងឆបគ្នា "
-"នៅលើឌីសដែលបានជ្រើសរើស"
+msgid "Unsupported storage mode"
+msgstr "របៀបផ្ទុកដែលមិនត្រូវបានគាំទ្រ"
 
 msgid "Select an available drive"
 msgstr "ជ្រើសរើសឌ្រាយដែលមានស្រាប់"
-
-msgid "Select a prepared root partition"
-msgstr "ជ្រើសរើសផាតធីសឫសដែលបានរៀបចំរួច"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "ជ្រើសរើសតំបន់ និងការរៀបចំក្តារចុចដែលត្រឹមត្រូវ"
@@ -164,14 +152,14 @@ msgstr "ថាស"
 msgid "Installation method"
 msgstr "វិធីសាស្ត្រដំឡើង"
 
-msgid "Root filesystem"
-msgstr "ប្រព័ន្ធឯកសារ root"
+msgid "Erase disk and install UFlinux"
+msgstr "លុបឌីស និងដំឡើង UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "ប្រព័ន្ធ និង home ចែករំលែកទំហំទំនេរលើវ៉ុលុម XFS បន្តិចបន្តួចដាច់ដោយឡែក។"
 
 msgid "Boot layout"
 msgstr "ការរៀបចំផាតធីសចាប់ផ្ដើម"
-
-msgid "Root and boot"
-msgstr "ឫស និងចាប់ផ្ដើម"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "ផាតធីសប្រព័ន្ធ EFI (1"
@@ -208,11 +196,18 @@ msgid "None"
 msgstr "គ្មាន"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux នឹងទាញយក driver NVIDIA។ ចាប់ផ្តើមឡើងវិញបន្ទាប់ពីការកំណត់ដើម្បីប្រើប្រាស់វា។ Kernel "
+"ដើមនៅតែមាននៅក្នុងម៉ឺនុយចាប់ផ្តើម។"
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux នឹងទាញយក NVIDIA driver ហើយបើកដំណើរការ kernel របស់វាជាលំនាំដើម។ "
-"Kernel ដើមនៅតែអាចប្រើបានក្នុងម៉ឺនុយ boot។"
+"UFlinux នឹងទាញយក NVIDIA driver ហើយបើកដំណើរការ kernel របស់វាជាលំនាំដើម។ Kernel "
+"ដើមនៅតែអាចប្រើបានក្នុងម៉ឺនុយ boot។"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "អហ្វឡាញ។ សូមដំឡើង NVIDIA driver នៅពេលក្រោយក្នុង Settings។"
@@ -220,18 +215,53 @@ msgstr "អហ្វឡាញ។ សូមដំឡើង NVIDIA driver នៅ�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA រកឃើញក្រាហ្វិក"
 
+msgid "Invalid user name"
+msgstr "ឈ្មោះអ្នកប្រើមិនត្រឹមត្រូវ"
+
+msgid "Invalid hostname"
+msgstr "ឈ្មោះម៉ាស៊ីនមិនត្រឹមត្រូវ"
+
+msgid "Invalid display name"
+msgstr "ឈ្មោះបង្ហាញមិនត្រឹមត្រូវ"
+
+msgid "Invalid password"
+msgstr "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ"
+
 msgid "Could not inspect disks."
 msgstr "មិនអាចពិនិត្យឌីសបាន។"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ការដំឡើងបរាជ័យ។ គោលដៅអាចមិនពេញលេញ។"
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "ការកំណត់បណ្តាញដែលបានរក្សាទុក និងគន្លឹះនឹងត្រូវចម្លងទៅកុំព្យូទ័រនេះ។"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "មិនអាចផ្ទេរការកំណត់បណ្តាញដែលបានរក្សាទុកបានទេ។ កំណត់ការតភ្ជាប់របស់អ្នកក្នុងការកំណត់។"
+
+msgid "OEM installation"
+msgstr "ការដំឡើង OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr "ដំឡើង UFlinux ឥឡូវនេះ។ ម្ចាស់នឹងកំណត់គណនី ភាសា និងកម្មវិធីរបស់ពួកគេ នៅពេលចាប់ផ្តើមដំបូង។"
+
+msgid "Shut Down"
+msgstr "បិទ"
+
+msgid "Network unavailable"
+msgstr "បណ្តាញមិនអាចប្រើបាន"
+
+msgid "Connection failed. Try again."
+msgstr "ការតភ្ជាប់បរាជ័យ។ សាកល្បងម្តងទៀត។"
+
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
-msgstr ""
-"UFlinux ដំឡើងពីមេឌៀនេះ។ ឈុតសូហ្វវែរ និងដ្រាយវ័រ NVIDIA "
-"ត្រូវការការចូលប្រើអ៊ីនធឺណិត។"
+msgstr "UFlinux ដំឡើងពីមេឌៀនេះ។ ឈុតសូហ្វវែរ និងដ្រាយវ័រ NVIDIA ត្រូវការការចូលប្រើអ៊ីនធឺណិត។"
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
@@ -316,6 +346,9 @@ msgstr "ការដំឡើងឈុតសូហ្វវែរ"
 msgid "Configuring the system"
 msgstr "ការកំណត់រចនាសម្ព័ន្ធប្រព័ន្ធ"
 
+msgid "Display language"
+msgstr "ភាសាបង្ហាញ"
+
 msgid "Open Live Shell"
 msgstr "បើក Live Shell"
 
@@ -327,12 +360,6 @@ msgstr "អនុវត្តតាមភាសាបង្ហាញ"
 
 msgid "Find a city or time zone"
 msgstr "ស្វែងរកទីក្រុង ឬតំបន់ពេលវេលា"
-
-msgid "Root partition"
-msgstr "ផាតស៊ីយ៉ុងឫស"
-
-msgid "Boot partition"
-msgstr "ផាតស៊ីយ៉ុងប៊ូត"
 
 msgid "Looking for disks…"
 msgstr "កំពុងស្វែងរកឌីស…"
@@ -394,17 +421,11 @@ msgstr "› ពិនិត្យការផ្លាស់ប្តូរឌ�
 msgid "  Review disk changes"
 msgstr "  ពិនិត្យការផ្លាស់ប្តូរឌីស"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "ឯកសារបូត និងវិស័យបូតឡូដ័រអាចត្រូវបានជំនួស។"
-
 msgid "All data on the selected disk will be erased."
 msgstr "ទិន្នន័យទាំងអស់នៅលើឌីសដែលបានជ្រើសរើសនឹងត្រូវលុបចោល។"
 
 msgid "No matching time zones"
 msgstr "គ្មានតំបន់ពេលវេលាដែលត្រូវគ្នា"
-
-msgid "Display language"
-msgstr "ភាសាបង្ហាញ"
 
 msgid "Use the live system from the command line."
 msgstr "ប្រើប្រព័ន្ធរស់ពីបន្ទាត់បញ្ជា។"
@@ -450,11 +471,17 @@ msgstr "ការបកប្រែមាន"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ ផ្លាស់ទី · Enter ជ្រើសរើស · Esc លុបចោល"
 
-msgid "Erase disk and install UFlinux"
-msgstr "លុបឌីស និងដំឡើង UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "ការរៀបចំក្តារចុចម"
 
-msgid "Use prepared partitions"
-msgstr "ប្រើផាកស្យុងដែលបានរៀបចំរួច"
+msgid "Connect to a network"
+msgstr "ភ្ជាប់ទៅបណ្តាញ"
+
+msgid "Network"
+msgstr "បណ្ដាញ"
+
+msgid "Continue offline"
+msgstr "បន្តក្រៅបណ្ដាញ"
 
 msgid "Try UFlinux"
 msgstr "សាកល្បង UFlinux"
@@ -467,6 +494,12 @@ msgstr "ព័ត៌មានលម្អិតនៃការដំឡើង"
 
 msgid "Steps"
 msgstr "ជំហាន"
+
+msgid "Return to installer"
+msgstr "ត្រឡប់ទៅកម្មវិធីដំឡើងវិញ"
+
+msgid "Power"
+msgstr "ថាមពល"
 
 msgid "Regional preview"
 msgstr "ការមើលជាមុនតាមតំបន់"
@@ -501,94 +534,20 @@ msgstr "ស្វែងរកតាមឈ្មោះ ឬកូដ"
 msgid "Clear search"
 msgstr "លុបការស្វែងរក"
 
-msgid "Keyboard layout unavailable"
-msgstr "ការរៀបចំក្តារចុចម"
-
 msgid "Partially translated · English fallback"
 msgstr "បកប្រែមួយផ្នែក · ជម្រើសភាសាអង់គ្ល"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux នឹងប្រើភាសាអង់គ្លេស នៅពេលដែលការបកប្រែមិនអាចរកបាន"
 
-msgid "Install UFlinux on this computer"
-msgstr "ដំឡើង UFlinux នៅលើកុំព្យូទ័រនេះ"
-
-msgid "Invalid user name"
-msgstr "ឈ្មោះអ្នកប្រើមិនត្រឹមត្រូវ"
-
-msgid "Invalid hostname"
-msgstr "ឈ្មោះម៉ាស៊ីនមិនត្រឹមត្រូវ"
-
-msgid "Invalid display name"
-msgstr "ឈ្មោះបង្ហាញមិនត្រឹមត្រូវ"
-
-msgid "Invalid password"
-msgstr "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ"
-
-msgid "OEM installation"
-msgstr "ការដំឡើង OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"ដំឡើង UFlinux ឥឡូវនេះ។ ម្ចាស់នឹងកំណត់គណនី ភាសា និងកម្មវិធីរបស់ពួកគេ "
-"នៅពេលចាប់ផ្តើមដំបូង។"
-
-msgid "Shut Down"
-msgstr "បិទ"
-
-msgid "Network unavailable"
-msgstr "បណ្តាញមិនអាចប្រើបាន"
-
-msgid "Connection failed. Try again."
-msgstr "ការតភ្ជាប់បរាជ័យ។ សាកល្បងម្តងទៀត។"
-
-msgid "Connect to a network"
-msgstr "ភ្ជាប់ទៅបណ្តាញ"
-
-msgid "Network"
-msgstr "បណ្ដាញ"
-
-msgid "Continue offline"
-msgstr "បន្តក្រៅបណ្ដាញ"
-
-msgid "Type here to test your keyboard"
-msgstr "វាយនៅទីនេះ ដើម្បីសាកល្បងក្តារចុចរបស់អ្នក"
-
-msgid "Return to installer"
-msgstr "ត្រឡប់ទៅកម្មវិធីដំឡើងវិញ"
-
-msgid "Power"
-msgstr "ថាមពល"
-
-msgid "Restart"
-msgstr "ចាប់ផ្ដើមឡើងវិញ"
-
-msgid "Connect"
-msgstr "តភ្ជាប់"
-
-msgid "Ethernet"
-msgstr "អេធើណែត"
-
-msgid "Connected"
-msgstr "បាន​តភ្ជាប់"
-
-msgid "Disconnected"
-msgstr "បាន​ផ្ដាច់"
+msgid "Connections"
+msgstr "ការតភ្ជាប់"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "ស្កេនរកបណ្តាញ"
-
-msgid "Power Off"
-msgstr "បិទ"
-
-msgid "Shut down"
-msgstr "បិទ"
-
-msgid "Connections"
-msgstr "ការតភ្ជាប់"
+msgid "Ethernet"
+msgstr "អេធើណែត"
 
 msgid "VPN"
 msgstr "វីភីអិន"
@@ -599,8 +558,8 @@ msgstr "បណ្តាញត្រូ"
 msgid "No network adapters found"
 msgstr "មិនបានរកឃើញអាដាប់ទ័របណ្ដាញ"
 
-msgid "Refresh"
-msgstr "ធ្វើឱ្យស្រស់"
+msgid "Scan"
+msgstr "ស្កេន"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "ប្រើកុងតាក់ហាដវែរ ដើម្បីធ្វើឱ្យ Wi-Fi ដំណើរការ។"
@@ -620,11 +579,11 @@ msgstr "អង្គភាព Wi-Fi…"
 msgid "Available networks"
 msgstr "បណ្តាញដែលអាចប្រើបាន"
 
-msgid "Scan"
-msgstr "ស្កេន"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan កំណត់ការតភ្ជាប់ខ្សែដោយស្វ័យប្រវត្តិ។"
+
+msgid "Connect"
+msgstr "តភ្ជាប់"
 
 msgid "Disconnect"
 msgstr "ផ្តាច់ការតភ្ជាប់"
@@ -642,14 +601,34 @@ msgstr "មិនទាន់មានការតភ្ជាប់ VPN នៅ�
 msgid "VPN connection"
 msgstr "ការតភ្ជាប់ VPN"
 
+msgid "Connected"
+msgstr "បាន​តភ្ជាប់"
+
 msgid "Connecting…"
 msgstr "កំពុងភ្ជាប់…"
 
 msgid "Connection failed"
 msgstr "បាន​បរាជ័យ​ក្នុង​ការ​តភ្ជាប់"
 
+msgid "Disconnected"
+msgstr "បាន​ផ្ដាច់"
+
 msgid "Remove"
 msgstr "យកចេញ"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} នឹងត្រូវយកចេញពីបញ្ជី។ ឯកសារដែលអ្នកបាននាំចូលនៅតែស្ថិតនៅកន្លែងដដែល "
+"ដូច្នេះអ្នកអាចបន្ថែមវាឡើងវិញបាន។"
+
+msgid "Remove this VPN connection?"
+msgstr "យកការភ្ជាប់ VPN នេះចេញ?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "ការកំណត់ខ្វះតម្លៃ [Interface]"
 
 msgid "Open"
 msgstr "បើក"
@@ -657,13 +636,57 @@ msgstr "បើក"
 msgid "Import WireGuard configuration"
 msgstr "នាំចូលការកំណត់ WireGuard"
 
+msgid "Cannot read the configuration"
+msgstr "មិនអាចអានការកំណត់បានទេ"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "ការកំណត់ត្រូវតែជាអក្សរ UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "ឯកសារការកំណត់ធំពេក"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; រំពឹងការកំណត់កម្មវិធីដើម WireGuard ដែលមាន [Interface] និង [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "បញ្ជាក់ការតភ្ជាប់ VPN"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr ""
-"ពិនិត្យផ្លូវរូងមុនពេលរក្សាទុក។ ConnMan រក្សាទុកវា ហើយភ្ជាប់តាមតម្រូវការ។"
+msgstr "ពិនិត្យផ្លូវរូងមុនពេលរក្សាទុក។ ConnMan រក្សាទុកវា ហើយភ្ជាប់តាមតម្រូវការ។"
+
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgid "Endpoint host"
+msgstr "ម៉ាស៊ីនមេចុងថ្នល់"
+
+msgid "Private key"
+msgstr "សោឡ៍ឯកជន"
+
+msgid "Server public key"
+msgstr "កូនសោសាធារណៈរបស់ម៉ាស៊ីនមេ"
+
+msgid "Tunnel address"
+msgstr "អាសយដ្ឋានរូង"
+
+msgid "Allowed IPs"
+msgstr "IP ដែលអនុញ្ញាត"
+
+msgid "Preshared key (optional)"
+msgstr "សោឡ៍បានចែករំលែកមុន (មិនចាំបាច់)"
+
+msgid "Local port (optional)"
+msgstr "ផតក្នុងស្រុក (មិនចាំបាច់)"
+
+msgid "Endpoint port (optional)"
+msgstr "ផតចុងបញ្ចប់ (មិនចាំបាច់)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "វិនាទីរក្សាការភ្ជាប់ (មិនចាំបាច់)"
 
 msgid "Save VPN connection"
 msgstr "រក្សាទុកការតភ្ជាប់ VPN"
@@ -683,6 +706,11 @@ msgstr "មិនបានរកឃើញបណ្តាញ Wi-Fi ទេ"
 msgid "No wired connections"
 msgstr "គ្មានការតភ្ជាប់ខ្សែ"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង្ហាញក្នុងបញ្ជី"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ"
 
@@ -696,11 +724,29 @@ msgstr "ឃ្លាសម្ងាត់"
 msgid "Join hidden Wi-Fi"
 msgstr "ភ្ជាប់ Wi-Fi ដែលលាក់"
 
+msgid "Network name (SSID)"
+msgstr "ឈ្មោះបណ្តាញ (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
+msgstr "ទុកពាក្យសម្ងាត់ឱ្យទទេសម្រាប់បណ្តាញបើកចំហ។ ត្រូវការឈ្មោះបណ្តាញពិតប្រាកដ។"
+
+msgid "Connection"
+msgstr "ការតភ្ជាប់"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
 msgstr ""
-"ទុកពាក្យសម្ងាត់ឱ្យទទេសម្រាប់បណ្តាញបើកចំហ។ ត្រូវការឈ្មោះបណ្តាញពិតប្រាកដ។"
+"IPv4 បច្ចុប្បន្ន: {v4}\n"
+"IPv6 បច្ចុប្បន្ន: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "មិនអាចប្រើបាន"
 
 msgid "Connect automatically"
 msgstr "ភ្ជាប់ដោយស្វ័យប្រវត្តិ"
@@ -711,17 +757,50 @@ msgstr "អាសយដ្ឋាន, DNS និង proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "អាសយដ្ឋាន IPv4"
+
+msgid "Netmask"
+msgstr "ម៉ាស់បណ្តាញ"
+
+msgid "IPv4 gateway"
+msgstr "ច្រក IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "អាសយដ្ឋាន IPv6"
+
+msgid "Prefix length"
+msgstr "ប្រវែងបុព្វបទ"
+
+msgid "IPv6 gateway"
+msgstr "ច្រក IPv6"
+
+msgid "DNS servers"
+msgstr "ម៉ាស៊ីនបម្រើ DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "វិសាលគមស្វែងរក"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
-msgstr ""
-"ទុក DNS និងដែនស្វែងរកឱ្យទទេ ដើម្បីប្រើការកំណត់ដោយស្វ័យប្រវត្តិរបស់បណ្តាញ។"
+msgstr "ទុក DNS និងដែនស្វែងរកឱ្យទទេ ដើម្បីប្រើការកំណត់ដោយស្វ័យប្រវត្តិរបស់បណ្តាញ។"
 
 msgid "Proxy"
 msgstr "ប្រូកស៊ី"
+
+msgid "PAC URL"
+msgstr "URL របស់ PAC"
+
+msgid "Proxy servers"
+msgstr "ម៉ាស៊ីនបម្រើ proxy"
+
+msgid "Proxy exceptions"
+msgstr "ករណីលើកលែង proxy"
 
 msgid "Apply connection settings"
 msgstr "អនុវត្តការកំណត់ការភ្ជាប់"
@@ -732,6 +811,38 @@ msgstr "ផ្លូវបន្ថែម…"
 msgid "Forget this connection"
 msgstr "បំភ្លេចការភ្ជាប់នេះ"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} នឹងត្រូវបំភ្លេច ព្រមទាំងពាក្យសម្ងាត់ដែលបានរក្សាទុកសម្រាប់វា។ "
+"អ្នកនឹងត្រូវបញ្ចូលវាឡើងវិញដើម្បីតភ្ជាប់ឡើងវិញ។"
+
+msgid "Automatic (DHCP)"
+msgstr "ស្វ័យប្រវត្តិ (DHCP)"
+
+msgid "Manual"
+msgstr "ដោយដៃ"
+
+msgid "Disabled"
+msgstr "បានបិទ"
+
+msgid "Automatic"
+msgstr "ស្វ័យប្រវត្តិ"
+
+msgid "Automatic (PAC)"
+msgstr "ស្វ័យប្រវត្តិ (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / វិញ្ញាបនបត្រ"
+
 msgid "Additional routes"
 msgstr "ផ្លូវបន្ថែម"
 
@@ -739,15 +850,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"ផ្លូវត្រូវបានរក្សាទុកសម្រាប់ការតភ្ជាប់នេះ "
-"ហើយត្រូវបានស្ដារឡើងវិញនៅពេលវាតភ្ជាប់។ មានតែផ្លូវដែលបង្កើតឡើងដោយ UFlinux "
-"Settings ប៉ុណ្ណោះដែលត្រូវបានលុបចោល។"
+"ផ្លូវត្រូវបានរក្សាទុកសម្រាប់ការតភ្ជាប់នេះ ហើយត្រូវបានស្ដារឡើងវិញនៅពេលវាតភ្ជាប់។ "
+"មានតែផ្លូវដែលបង្កើតឡើងដោយ UFlinux Settings ប៉ុណ្ណោះដែលត្រូវបានលុបចោល។"
+
+msgid "Reading the routes on this connection…"
+msgstr "កំពុងអានផ្លូវលើការតភ្ជាប់នេះ…"
 
 msgid "Add route"
 msgstr "បន្ថែមផ្លូវ"
 
 msgid "Save additional routes"
 msgstr "រក្សាទុកផ្លូវបន្ថែម"
+
+msgid "Every route needs a destination address."
+msgstr "គ្រប់ផ្លូវត្រូវការអាសយដ្ឋានគោលដៅ។"
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "ម៉ែត្រផ្លូវជាចំនួនពេញ ឧទាហរណ៍ 100។"
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "មិនអាចអានផ្លូវដែលបានរក្សាទុកជាស្រេចសម្រាប់ការតភ្ជាប់នេះទេ។"
+
+msgid "Read the saved routes again"
+msgstr "អានផ្លូវដែលបានរក្សាទុកម្តងទៀត"
+
+msgid "Destination (CIDR)"
+msgstr "គោលដៅ (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "ច្រក (មិនចាំបាច់)"
+
+msgid "Metric"
+msgstr "ម៉ែត្រ"
 
 msgid "Remove route"
 msgstr "លុបផ្លូវ"
@@ -773,6 +907,9 @@ msgstr "ជ្រើសរើសឯកសារ…"
 msgid "Import certificate or private key"
 msgstr "នាំចូលវិញ្ញាបនបត្រ ឬកូនសោឯកជន"
 
+msgid "Cannot read certificate"
+msgstr "មិនអាចអានវិញ្ញាបនបត្របានទេ"
+
 msgid "Enterprise Wi-Fi"
 msgstr "អេនធើព្រាយស៍ Wi-Fi"
 
@@ -783,40 +920,548 @@ msgstr ""
 "ត្រូវការការផ្ទៀងផ្ទាត់ម៉ាស៊ីនមេ។ សូមទទួលបានវិញ្ញាបនបត្រ CA "
 "និងដែនម៉ាស៊ីនមេពីអ្នកគ្រប់គ្រងបណ្តាញរបស់អ្នក។"
 
+msgid "Network name"
+msgstr "ឈ្មោះបណ្តាញ"
+
 msgid "Authentication"
 msgstr "ការ​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ"
+
+msgid "Identity"
+msgstr "អត្តសញ្ញាណ"
+
+msgid "Anonymous identity (optional)"
+msgstr "អត្តសញ្ញាណអនាមិក (មិនចាំបាច់)"
+
+msgid "Server domain"
+msgstr "វិសាលគមម៉ាស៊ីនបម្រើ"
+
+msgid "CA certificate"
+msgstr "វិញ្ញាបនបត្រ CA"
+
+msgid "Client certificate (TLS)"
+msgstr "វិញ្ញាបនបត្រអតិថិជន (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "សោឡ៍អតិថិជន (TLS)"
+
+msgid "Key password (optional)"
+msgstr "ពាក្យសម្ងាត់សោ (មិនចាំបាច់)"
 
 msgid "Save enterprise profile"
 msgstr "រក្សាទុកប្រូហ្វាល់សហគ្រាស"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"បន្ទាប់ពីរក្សាទុក សូមស្កេន និងភ្ជាប់ដោយប្រើបញ្ជីការតភ្ជាប់។ ConnMan "
-"នឹងគ្រប់គ្រងការតភ្ជាប់; iwd អានប្រូហ្វាល់ដែលបានការពារ។"
+"បន្ទាប់ពីរក្សាទុក សូមស្កេន និងភ្ជាប់ដោយប្រើបញ្ជីការតភ្ជាប់។ ConnMan នឹងគ្រប់គ្រងការតភ្ជាប់; iwd "
+"អានប្រូហ្វាល់ដែលបានការពារ។"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "ការកំណត់បណ្តាញដែលបានរក្សាទុក និងគន្លឹះនឹងត្រូវចម្លងទៅកុំព្យូទ័រនេះ។"
+msgid "Cannot encode system operation"
+msgstr "មិនអាចអានការកំណត់រចនាសម្ព័ន្ធបានទេ"
+
+msgid "Invalid system response"
+msgstr "តំបន់ពេលវេលា មិនត្រឹមត្រូវ"
+
+msgid "Settings service is already running"
+msgstr "សេវាកម្មការកំណត់កំពុងដំណើរការរួចហើយ"
+
+msgid "The connection is no longer available"
+msgstr "ការតភ្ជាប់មិនអាចប្រើបានទៀតទេ"
+
+msgid "Invalid ConnMan properties"
+msgstr "ការតភ្ជាប់មិនត្រឹមត្រូវ"
+
+msgid "Invalid ConnMan technology list"
+msgstr "បញ្ជីការតភ្ជាប់ VPN មិនត្រឹមត្រូវ"
+
+msgid "Invalid ConnMan connection list"
+msgstr "បញ្ជីការតភ្ជាប់ VPN មិនត្រឹមត្រូវ"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "សូមបើក Wi-Fi មុនស្កេន"
+
+msgid "Connection disappeared"
+msgstr "បាន​បរាជ័យ​ក្នុង​ការ​តភ្ជាប់"
+
+msgid "Not a networking operation"
+msgstr "មិនមែនជាប្រតិបត្តិការបណ្ដាញ"
+
+msgid "Invalid authentication response"
+msgstr "ការឆ្លើយតបផ្ទៀងផ្ទាត់អត្តសញ្ញាណមិនត្រឹមត្រូវ"
+
+msgid "Authentication request expired"
+msgstr "បាន​ទាមទារ​ការ​ផ្ទៀងផ្ទាត់"
+
+msgid "Invalid desktop preferences"
+msgstr "ការកំណត់កុំព្យូទ័រលើតុមិនត្រឹមត្រូវ"
+
+msgid "Missing parent directory"
+msgstr "ខ្វះថតមេ"
+
+msgid "Unsupported wallpaper image"
+msgstr "រូបភាពផ្ទាំងរូបភាពមិនគាំទ្រ"
+
+msgid "No connected display has a usable mode"
+msgstr "អេក្រង់ដែលបានភ្ជាប់ គ្មានរបៀបដែលប្រើប្រាស់បាន"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "គម្លាតបង្អួចត្រូវតែចន្លោះពី 0 ដល់ 128 ភីកសែល"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "ជ្រើសរើស ការសំចៃថាមពល សមតុល្យ ឬប្រសិទ្ធភាព"
+
+msgid "Choose mitigations off or auto"
+msgstr "ជ្រើសរើស mitigations ជា off ឬ auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "ជ្រើសរើសបង្ហាញ ឬលាក់ម៉ឺនុយចាប់ផ្ដើមប្រព័ន្ធ"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "ជ្រើសរើស boot_menu ជា menu ឬ hidden"
+
+msgid "ConnMan unavailable"
+msgstr "មិនអាចប្រើ Wolf បានទេ"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"មិនអាចផ្ទេរការកំណត់បណ្តាញដែលបានរក្សាទុកបានទេ។ "
-"កំណត់ការតភ្ជាប់របស់អ្នកក្នុងការកំណត់។"
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "រកមិនឃើញបណ្តាញលាក់ទេ។ សូមពិនិត្យឈ្មោះ សញ្ញា និងស្ថានភាពរ៉ាដីយ៉ូ ហើយស្កេនម្ដងទៀត។"
 
-msgid "Unsupported storage mode"
-msgstr "របៀបផ្ទុកដែលមិនត្រូវបានគាំទ្រ"
+msgid "VPN is unavailable"
+msgstr "សំឡេង មិនអាចប្រើបាន"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"ប្រព័ន្ធ និង home ចែករំលែកទំហំទំនេរលើវ៉ុលុម XFS បន្តិចបន្តួចដាច់ដោយឡែក។"
+msgid "Incomplete split"
+msgstr "ការបំបែក មិនពេញលេញ"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "ក្រឡានីមួយៗត្រូវការយ៉ាងតិច 10% នៃទទឹង និងកម្ពស់"
+
+msgid "Invalid split ratio"
+msgstr "សមាមាត្របំបែកមិនត្រឹមត្រូវ"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "ការរៀបចំអាចមានក្រឡាបានច្រើនបំផុត 12"
+
+msgid "Unexpected extra tiles"
+msgstr "ក្រឡាបន្ថែមមិនបានរំពឹង"
+
+msgid "Invalid activation sensitivity"
+msgstr "ភាពរសើបនៃការបើកប្រើមិនត្រឹមត្រូវ"
+
+msgid "Up to 24 layouts are supported"
+msgstr "គាំទ្រការរៀបចំច្រើនបំផុត 24"
+
+msgid "Keep at least one layout visible"
+msgstr "រក្សាការរៀបចំឱ្យបង្ហាញយ៉ាងតិចមួយ"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "ប្រើឈ្មោះការរៀបចំ 1–48 តួអក្សរ"
+
+msgid "Choose a different layout name"
+msgstr "ជ្រើសរើសឈ្មោះការរៀបចំផ្សេង"
+
+msgid "Duplicate a preset to edit it"
+msgstr "ចម្លងការកំណត់ជាមុន ដើម្បីកែសម្រួល"
+
+msgid "Split the layout into at least two tiles"
+msgstr "បំបែកការរៀបចំជាយ៉ាងតិចពីរក្រឡា"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "ជ្រើសរើសភាគរយពី 0 ដល់ 100"
+
+msgid "Invalid connection"
+msgstr "ការតភ្ជាប់មិនត្រឹមត្រូវ"
+
+msgid "Invalid Bluetooth device"
+msgstr "ឧបករណ៍ Bluetooth មិនត្រឹមត្រូវ"
+
+msgid "Invalid VPN connection"
+msgstr "ការតភ្ជាប់ VPN មិនត្រឹមត្រូវ"
+
+msgid "Unsupported address property"
+msgstr "លក្ខណៈអាសយដ្ឋានមិនគាំទ្រ"
+
+msgid "Unsupported address method"
+msgstr "វិធីសាស្ត្រអាសយដ្ឋានមិនគាំទ្រ"
+
+msgid "Address family does not match"
+msgstr "គ្រួសារអាសយដ្ឋានមិនត្រូវគ្នា"
+
+msgid "A manual address is required"
+msgstr "ត្រូវការអាសយដ្ឋានដោយដៃ"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "ជ្រើសរើសបុព្វបទ IPv6 ចន្លោះ 0 ដល់ 128"
+
+msgid "A netmask is required"
+msgstr "ត្រូវការអាសយដ្ឋាន"
+
+msgid "Invalid netmask"
+msgstr "ការផ្ទេរ មិនត្រឹមត្រូវ"
+
+msgid "Netmask must be contiguous"
+msgstr "Netmask ត្រូវតែជាប់គ្នា"
+
+msgid "DNS servers must be IP addresses"
+msgstr "ម៉ាស៊ីនមេ DNS ត្រូវតែជាអាសយដ្ឋាន IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "វិសាលគមស្វែងរកមិនត្រឹមត្រូវ; សូមប្រើឈ្មោះ ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "វិធីសាស្ត្រ proxy មិនត្រឹមត្រូវ"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "ការកំណត់ proxy ត្រូវតែប្រើ URL HTTP ឬ HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "ម៉ាស៊ីនមេ proxy មិនត្រឹមត្រូវ; ទិន្នន័យផ្ទៀងផ្ទាត់បង្កប់មិនគាំទ្រទេ"
+
+msgid "Use a destination in CIDR notation"
+msgstr "ប្រើគោលដៅ ជាទម្រង់ CIDR"
+
+msgid "Invalid route destination"
+msgstr "បុព្វបទគន្លងមិនត្រឹមត្រូវ"
+
+msgid "Invalid route prefix"
+msgstr "បុព្វបទគន្លងមិនត្រឹមត្រូវ"
+
+msgid "Invalid route gateway"
+msgstr "បុព្វបទគន្លងមិនត្រឹមត្រូវ"
+
+msgid "Route and gateway address families differ"
+msgstr "គ្រួសារអាសយដ្ឋានរបស់គន្លង និង gateway ខុសគ្នា"
+
+msgid "Display list changed; refresh and try again"
+msgstr "បញ្ជីអេក្រង់បានផ្លាស់ប្ដូរ; សូមផ្ទុកឡើងវិញ ហើយព្យាយាមម្ដងទៀត"
+
+msgid "At least one display must remain enabled"
+msgstr "ត្រូវទុកអេក្រង់យ៉ាងតិចមួយឱ្យនៅបើក"
+
+msgid "Duplicate display"
+msgstr "អេក្រង់ស្ទួន"
+
+msgid "Unknown display"
+msgstr "ច្រកសំឡេង មិនស្គាល់"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "មាត្រដ្ឋាន ទិសដៅ ឬទីតាំងអេក្រង់មិនត្រឹមត្រូវ"
+
+msgid "Choose an advertised display mode"
+msgstr "ជ្រើសរើសរបៀបអេក្រង់ដែលបានប្រកាស"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "ការត្រួតពិនិត្យ VRR មិនមាននៅលើ compositor នេះទេ"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID ត្រូវតែមាន 1–32 បៃ"
+
+msgid "Unsupported enterprise method"
+msgstr "វិធីសាស្ត្រសហគ្រាសមិនគាំទ្រ"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "ត្រូវការវិញ្ញាបនបត្រ CA និងវិសាលគមរបស់ម៉ាស៊ីនមេផ្ទៀងផ្ទាត់អត្តសញ្ញាណ"
+
+msgid "Invalid enterprise credential field"
+msgstr "វាលទិន្នន័យផ្ទៀងផ្ទាត់របស់សហគ្រាសមិនត្រឹមត្រូវ"
+
+msgid "An identity is required"
+msgstr "ត្រូវការអត្តសញ្ញាណ"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS ត្រូវការវិញ្ញាបនបត្រអតិថិជន និងសោឡ៍ឯកជន"
+
+msgid "A password is required"
+msgstr "ត្រូវការពាក្យសម្ងាត់"
+
+msgid "Certificate/key is too large"
+msgstr "វិញ្ញាបនបត្រ ឬសោ ធំពេក"
+
+msgid "The VPN connection is no longer available"
+msgstr "ការតភ្ជាប់ VPN មិនអាចប្រើបានទៀតទេ"
+
+msgid "Invalid VPN connection list"
+msgstr "បញ្ជីការតភ្ជាប់ VPN មិនត្រឹមត្រូវ"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "ដាក់ឈ្មោះការតភ្ជាប់ VPN មិនលើសពី 64 តួអក្សរ"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "ចំណុចបញ្ចប់ VPN មិនមែនជាឈ្មោះម៉ាស៊ីន ឬអាសយដ្ឋានត្រឹមត្រូវទេ"
+
+msgid "Not a VPN action"
+msgstr "មិនមែនជាសកម្មភាព VPN"
+
+msgid "Boot configuration is busy"
+msgstr "ការកំណត់ចាប់ផ្ដើមប្រព័ន្ធកំពុងមមាញឹក"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "រកមិនឃើញចំណុះចាប់ផ្ដើមនៅលើភាគថាសចាប់ផ្ដើមទេ"
+
+msgid "This boot loader has no menu to show"
+msgstr "កម្មវិធីចាប់ផ្ដើមប្រព័ន្ធនេះគ្មានម៉ឺនុយបង្ហាញទេ"
+
+msgid "Monitor worker is unavailable"
+msgstr "ដំណើរការរបស់ម៉ានីទ័របរាជ័យ"
+
+msgid "Missing monitor worker output"
+msgstr "ដំណើរការរបស់ម៉ានីទ័របរាជ័យ"
+
+msgid "Monitor worker output failed"
+msgstr "ដំណើរការរបស់ម៉ានីទ័របរាជ័យ"
+
+msgid "Monitor worker failed"
+msgstr "ដំណើរការរបស់ម៉ានីទ័របរាជ័យ"
+
+msgid "Invalid monitor worker response"
+msgstr "ការឆ្លើយតបផ្ទៀងផ្ទាត់អត្តសញ្ញាណមិនត្រឹមត្រូវ"
+
+msgid "Monitor hardware access requires root"
+msgstr "ត្រូវការ root ដើម្បីចូលប្រើហារដវែររបស់ម៉ានីទ័រ"
+
+msgid "Invalid monitor request"
+msgstr "របៀប មិនត្រឹមត្រូវ"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "ម៉ានីទ័របានត្រឡប់កម្រិតពន្លឺមិនត្រឹមត្រូវ"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "ម៉ានីទ័រមិនបង្ហាញការត្រួតពិនិត្យដែលអាចសរសេរបានសម្រាប់មុខងារនេះទេ"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "តម្លៃស្ថិតនៅក្រៅជួរគាំទ្រនៃការត្រួតពិនិត្យម៉ានីទ័រ"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "ម៉ានីទ័រត្រូវបានផ្តាច់ ឬអត្តសញ្ញាណរបស់វាបានផ្លាស់ប្តូរ"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "ម៉ានីទ័រមិនបានអនុវត្តកម្រិតពន្លឺដែលបានស្នើទេ"
+
+msgid "This profile does not match the selected display"
+msgstr "ប្រូហ្វាលនេះមិនត្រូវគ្នានឹងអេក្រង់ដែលបានជ្រើសរើស"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "ប្រូហ្វាលមានមុខងារម៉ានីទ័រស្ទួន"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "ប្រូហ្វាលមានមុខងារដែលមិនអាចត្រឡប់មកវិញបាន"
+
+msgid "A driver operation is already running"
+msgstr "សេវាកម្មការកំណត់កំពុងដំណើរការរួចហើយ"
+
+msgid "PC setup is not pending"
+msgstr "ការរៀបចំកុំព្យូទ័រមិនកំពុងរង់ចាំ"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "ត្រូវការ root នៅលើ x86_64 ដើម្បីត្រៀម NVIDIA initramfs"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "ខ្វះ kernel NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "សេវា ឬផ្លូវរបស់ធាតុមិនត្រឹមត្រូវ"
+
+msgid "Invalid initramfs path"
+msgstr "សេវា ឬផ្លូវរបស់ធាតុមិនត្រឹមត្រូវ"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "ខ្វះ NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "ត្រូវការ root ដើម្បីផ្លាស់ទីចំណុះចាប់ផ្ដើមរបស់ NVIDIA"
+
+msgid "No GRUB configuration was found"
+msgstr "ការកំណត់ចាប់ផ្ដើមប្រព័ន្ធកំពុងមមាញឹក"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "ដំឡើងកម្មវិធីបញ្ជា NVIDIA មុនផ្លាស់ប្ដូរការដោះសោ GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "ធាតុចាប់ផ្ដើម មិនស្រដៀងការកំណត់ UFlinux ទេ"
+
+msgid "The boot menu generator produced no entries"
+msgstr "ម៉ាស៊ីនបង្កើតម៉ឺនុយចាប់ផ្ដើមប្រព័ន្ធមិនបានបង្កើតចំណុះទេ"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "រកមិនឃើញចំណុះចាប់ផ្ដើម NVIDIA Standard ទេ"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "ចំណុះចាប់ផ្ដើមរបស់ NVIDIA មានគោលដៅដោះសោ GPU មិនត្រឹមត្រូវ"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "គ្មានបទបញ្ញត្តិអនុញ្ញាតត្រូវបានកំណត់សម្រាប់ប្រតិបត្តិការនេះទេ"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "ការអនុញ្ញាតពីអ្នកគ្រប់គ្រងត្រូវបានបដិសេធ ឬបោះបង់"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "សេវាកម្មប្រព័ន្ធត្រូវបានបើកដំណើរការតាម D-Bus ជា root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "បិទពេលវេលាស្វ័យប្រវត្តិមុនកំណត់នាឡិកា"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "កាលបរិច្ឆេទត្រូវតែចន្លោះ 1970 ដល់ 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "kernel បានបដិសេធការផ្លាស់ប្ដូរនាឡិកា"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux នឹងទាញយក driver NVIDIA។ "
-"ចាប់ផ្តើមឡើងវិញបន្ទាប់ពីការកំណត់ដើម្បីប្រើប្រាស់វា។ Kernel "
-"ដើមនៅតែមាននៅក្នុងម៉ឺនុយចាប់ផ្តើម។"
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
+msgstr "ប្រើ SSID 1–32 បៃ និងពាក្យសម្ងាត់ 8–63 តួអក្សរ ឬគ្មានពាក្យសម្ងាត់សម្រាប់បណ្ដាញបើក"
+
+msgid "Unknown operation"
+msgstr "ប្រតិបត្តិការមិនស្គាល់"
+
+msgid "Choose an installed IANA timezone"
+msgstr "ជ្រើសរើសតំបន់ពេលវេលា IANA ដែលបានដំឡើង"
+
+msgid "Timezone data is unavailable"
+msgstr "សំឡេង មិនអាចប្រើបាន"
+
+msgid "Unknown timezone"
+msgstr "ប្រតិបត្តិការមិនស្គាល់"
+
+msgid "Invalid timezone data"
+msgstr "ទិន្នន័យតំបន់ពេលវេលាមិនត្រឹមត្រូវ"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "ថតទិន្នន័យស្ថានភាពដែលការពារមិនត្រូវតែជាតំណនិមិត្តរូប"
+
+msgid "Invalid certificate path"
+msgstr "សេវា ឬផ្លូវរបស់ធាតុមិនត្រឹមត្រូវ"
+
+msgid "Invalid protected certificate identifier"
+msgstr "អត្តសញ្ញាណវិញ្ញាបនបត្រដែលការពារមិនត្រឹមត្រូវ"
+
+msgid "Power management is busy"
+msgstr "ការគ្រប់គ្រងថាមពល កំពុងមមាញឹក"
+
+msgid "TLP is not installed"
+msgstr "មិនបានដំឡើង TLP"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP មិនបានរាយការណ៍អំពីប្រូហ្វាលថាមពលដែលបានស្នើទេ"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "របៀបផ្អាកមិនមាននៅលើប្រព័ន្ធនេះទេ; សូមជ្រើសរើស បិទម៉ាស៊ីន ឬ មិនធ្វើអ្វីទាំងអស់"
+
+msgid "Suspend is unavailable on this system"
+msgstr "របៀបផ្អាកមិនមាននៅលើប្រព័ន្ធនេះទេ"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "មិនអាចពិនិត្យឧបសគ្គថាមពលរបស់ប្រព័ន្ធបានទេ"
+
+msgid "A running application is blocking this power action"
+msgstr "កម្មវិធីដែលកំពុងដំណើរការកំពុងរាំងស្ទះសកម្មភាពថាមពលនេះ"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "ខ្វះទំព័រសាកល្បង CUPS ពីរូបភាពនេះ"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "ប្រើឈ្មោះម៉ាស៊ីនបោះពុម្ពពី 1 ដល់ 127 តួអក្សរ"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "ឈ្មោះម៉ាស៊ីនបោះពុម្ពត្រូវចាប់ផ្ដើមដោយអក្សរ ឬលេខ"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "ប្រើតែអក្សរ លេខ ចុច បន្ទាត់ក្រោម ឬឆ្នូត ក្នុងឈ្មោះម៉ាស៊ីនបោះពុម្ព"
+
+msgid "The device address is not usable"
+msgstr "អាសយដ្ឋានឧបករណ៍មិនអាចប្រើបាន"
+
+msgid "Choose a supported device address from the list"
+msgstr "ជ្រើសរើសអាសយដ្ឋានឧបករណ៍ដែលគាំទ្រពីបញ្ជី"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS បានបដិសេធម៉ាស៊ីនបោះពុម្ព។ សូមពិនិត្យអាសយដ្ឋាន ហើយព្យាយាមម្ដងទៀត"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "មិនអាចត្រៀមការកំណត់ម៉ាស៊ីនស្កេនបានទេ"
+
+msgid "Invalid ConnMan service list"
+msgstr "បញ្ជីការតភ្ជាប់ VPN មិនត្រឹមត្រូវ"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "គាំទ្រគន្លងបន្ថែមច្រើនបំផុត 32 ក្នុងមួយការតភ្ជាប់"
+
+msgid "Route worker unavailable"
+msgstr "បណ្តាញមិនអាចប្រើបាន"
+
+msgid "Route worker failed"
+msgstr "ដំណើរការរបស់ម៉ានីទ័របរាជ័យ"
+
+msgid "Simulated authorization loss"
+msgstr "ការបាត់ការអនុញ្ញាតក្លែងក្លាយ"
+
+msgid "Invalid network interface"
+msgstr "ការផ្ទេរ មិនត្រឹមត្រូវ"
+
+msgid "Network interface disappeared"
+msgstr "ចំណុចប្រទាក់បណ្ដាញបានបាត់"
+
+msgid "Invalid route"
+msgstr "របៀប មិនត្រឹមត្រូវ"
+
+msgid "Invalid prefix"
+msgstr "បុព្វបទគន្លងមិនត្រឹមត្រូវ"
+
+msgid "Invalid gateway"
+msgstr "ច្រក IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "មិនទទួលបានការបញ្ជាក់គន្លងទេ"
+
+msgid "An equivalent route already exists"
+msgstr "គន្លងសមមូលមានរួចហើយ"
+
+msgid "Install UFlinux on this computer"
+msgstr "ដំឡើង UFlinux នៅលើកុំព្យូទ័រនេះ"
+
+#~ msgid "Refresh"
+#~ msgstr "ធ្វើឱ្យស្រស់"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "ផាតធីសចាប់ផ្ដើមត្រូវតែ FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC ត្រូវការផាតធីសចាប់ផ្ដើម PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "ឌ្រាយគ្មានប្លង់ចាប់ផ្ដើម BIOS ដែលត្រូវគ្នាទេ"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "ជ្រើសរើសផាតធីសឫស និងផាតធីសចាប់ផ្ដើមដាច់ដោយឡែក និងឆបគ្នា នៅលើឌីសដែលបានជ្រើសរើស"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "ជ្រើសរើសផាតធីសឫសដែលបានរៀបចំរួច"
+
+#~ msgid "Root filesystem"
+#~ msgstr "ប្រព័ន្ធឯកសារ root"
+
+#~ msgid "Root and boot"
+#~ msgstr "ឫស និងចាប់ផ្ដើម"
+
+#~ msgid "Root partition"
+#~ msgstr "ផាតស៊ីយ៉ុងឫស"
+
+#~ msgid "Boot partition"
+#~ msgstr "ផាតស៊ីយ៉ុងប៊ូត"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "ឯកសារបូត និងវិស័យបូតឡូដ័រអាចត្រូវបានជំនួស។"
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "ប្រើផាកស្យុងដែលបានរៀបចំរួច"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "វាយនៅទីនេះ ដើម្បីសាកល្បងក្តារចុចរបស់អ្នក"
+
+#~ msgid "Scan for networks"
+#~ msgstr "ស្កេនរកបណ្តាញ"
+
+#~ msgid "Power Off"
+#~ msgstr "បិទ"

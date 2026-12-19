@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Torne invie"
+
+msgid "Shut down"
+msgstr "Fermâ"
+
 msgid "Installer request too large"
 msgstr "Richieste dal instaladôr masse grande"
 
@@ -86,8 +93,7 @@ msgstr "Distude"
 msgid "Finish setup"
 msgstr "Finìs la configurazion"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "La configurazion e je in vore suntune altre console. Finìs li o torne ae "
 "schermade di benvignût."
@@ -285,22 +291,14 @@ msgstr "Traduzion disponibile"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Sielte · Enter Selezione · Esc Anule"
 
-msgid "Type here to test your keyboard"
-msgstr "Scrîf achì par provâ la tastiere"
+msgid "Keyboard layout unavailable"
+msgstr "Disposizion tastiere no disponibile"
 
 msgid "Sign in with your new account to continue."
 msgstr "Jentre cul to gnûf account par continuâ."
 
 msgid "UFlinux Setup"
 msgstr "Configurazion di UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Alimentazion"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Torne invie"
 
 msgid "Choose your language to get started."
 msgstr "Sielç la tô lenghe par scomençâ."
@@ -330,14 +328,9 @@ msgstr "Al è dut pront"
 msgid "Your UFlinux desktop is ready."
 msgstr "Il to scritori UFlinux al è pront."
 
-msgid "Connected"
-msgstr "Tacât"
-
-msgid "Disconnected"
-msgstr "Disconetût"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+# Matched against installed GNOME translation catalogs.
+msgid "Power"
+msgstr "Alimentazion"
 
 msgid "Regional preview"
 msgstr "Anteprime regjonâl"
@@ -368,29 +361,17 @@ msgstr "Cîr par non o codiç"
 msgid "Clear search"
 msgstr "Svuide la ricercje"
 
-msgid "Keyboard layout unavailable"
-msgstr "Disposizion tastiere no disponibile"
-
 msgid "Partially translated · English fallback"
 msgstr "Traduzion parzial · ricòr a l'inglês"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux al doprarà l'inglês là che lis traduzions a son no disponibis"
 
-msgid "Resume setup with the original user name"
-msgstr "Torne a cjapâ la configurazion cul non utent origjinâl"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Sielç un non utent che nol sedi za doprât"
-
-msgid "Power Off"
-msgstr "Distude"
-
-msgid "Shut down"
-msgstr "Fermâ"
-
 msgid "Connections"
 msgstr "Coneessions"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -401,8 +382,8 @@ msgstr "Rete disativade"
 msgid "No network adapters found"
 msgstr "No si son cjatâts adapters di rêt"
 
-msgid "Refresh"
-msgstr "Inzorne"
+msgid "Scan"
+msgstr "Scjate"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Dopre il interrutôr hardware par ativâ Wi-Fi."
@@ -421,9 +402,6 @@ msgstr "Wi-Fi di impresie…"
 
 msgid "Available networks"
 msgstr "Rêts disponibulis"
-
-msgid "Scan"
-msgstr "Scjate"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan al configure automaticamentri lis coneessions filars."
@@ -446,20 +424,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Coneession VPN"
 
+msgid "Connected"
+msgstr "Tacât"
+
 msgid "Connecting…"
 msgstr "In coneession…"
 
 msgid "Connection failed"
 msgstr "Conession falide"
 
+msgid "Disconnected"
+msgstr "Disconetût"
+
 msgid "Remove"
 msgstr "Gjave"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} al vignarà gjavât de liste. Il file che tu âs impuartât al reste "
+"là che al è, cussì tu puedis tornâ a zontâlu."
+
+msgid "Remove this VPN connection?"
+msgstr "Eliminâ cheste coligade VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Al mancje un valôr [Interface] te configurazion"
 
 msgid "Open"
 msgstr "Vierç"
 
 msgid "Import WireGuard configuration"
 msgstr "Impuarte la configurazion WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "No si pues lei la configurazion"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "La configurazion e à di jessi test UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Il file di configurazion al è masse grant"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; si spietave une configurazion client WireGuard cun [Interface] e "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Conferme la coneession VPN"
@@ -469,6 +484,36 @@ msgid ""
 msgstr ""
 "Controle il tunel prime di salvâlu. ConnMan lu salve e al si coneete su "
 "domande."
+
+msgid "Name"
+msgstr "Non"
+
+msgid "Endpoint host"
+msgstr "Host dal pont finâl"
+
+msgid "Private key"
+msgstr "Clâf privât"
+
+msgid "Server public key"
+msgstr "Clâf public dal servidôr"
+
+msgid "Tunnel address"
+msgstr "Indiç dal tunnel"
+
+msgid "Allowed IPs"
+msgstr "IP permetudis"
+
+msgid "Preshared key (optional)"
+msgstr "Clâf pre-condivît (facoltatîf)"
+
+msgid "Local port (optional)"
+msgstr "Puarte locâl (facoltatîf)"
+
+msgid "Endpoint port (optional)"
+msgstr "Puarte dal pont finâl (facoltatîf)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Seconts di keepalive (facoltatîf)"
 
 msgid "Save VPN connection"
 msgstr "Salve la coneession VPN"
@@ -488,6 +533,12 @@ msgstr "Nissune Wi-Fi retis cjatade"
 msgid "No wired connections"
 msgstr "Nissune conession filade"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} rete plui no je listade"
+msgstr[1] "{count} retis plui no a son listadis"
+
 msgid "Wi-Fi authentication"
 msgstr "Autenticazion Wi-Fi"
 
@@ -501,11 +552,30 @@ msgstr "Frase di passe"
 msgid "Join hidden Wi-Fi"
 msgstr "Unìs a Wi-Fi scugnade"
 
+msgid "Network name (SSID)"
+msgstr "Non de rêt (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lasse la passe vuide par une rete vierse. Al è necessari il non esat de rete."
+
+msgid "Connection"
+msgstr "Conession"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 atuâl: {v4}\n"
+"IPv6 atuâl: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "No disponebil"
 
 msgid "Connect automatically"
 msgstr "Conet automaticamentri"
@@ -516,18 +586,51 @@ msgstr "Indirizis, DNS e proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Indiriz IPv4"
+
+msgid "Netmask"
+msgstr "Maschiere di rêt"
+
+msgid "IPv4 gateway"
+msgstr "Gateway IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Indiriz IPv6"
+
+msgid "Prefix length"
+msgstr "Lungjece dal prefìs"
+
+msgid "IPv6 gateway"
+msgstr "Gateway IPv6"
+
+msgid "DNS servers"
+msgstr "Servidôrs DNS"
+
+msgid "Search domains"
+msgstr "Dominis di ricercje"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
 msgstr ""
-"Lasse DNS e domenis di ricercje vuidis par doprâ la configurazion automatiche"
-" de rete."
+"Lasse DNS e domenis di ricercje vuidis par doprâ la configurazion "
+"automatiche de rete."
 
 msgid "Proxy"
 msgstr "Proxy"
+
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Servidôrs proxy"
+
+msgid "Proxy exceptions"
+msgstr "Eccezions dal proxy"
 
 msgid "Apply connection settings"
 msgstr "Apliche lis impostazions de conession"
@@ -537,6 +640,38 @@ msgstr "Rutis zontadis…"
 
 msgid "Forget this connection"
 msgstr "Dismente cheste conession"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} e vignarà dismenteade, insiemi ae passe salvade par jê. Tu varâs "
+"di tornâ a scrivil par tornâ a conetiti."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatic (DHCP)"
+
+msgid "Manual"
+msgstr "Manuâl"
+
+msgid "Disabled"
+msgstr "Disativât"
+
+msgid "Automatic"
+msgstr "Automatic"
+
+msgid "Automatic (PAC)"
+msgstr "Automatic (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certificât"
 
 msgid "Additional routes"
 msgstr "Rutis zontadis"
@@ -549,11 +684,35 @@ msgstr ""
 "che si coneete. A vegnin gjavade dome lis rutis creadis di UFlinux "
 "Impostazions."
 
+msgid "Reading the routes on this connection…"
+msgstr "Lestint lis rutis di cheste conession…"
+
 msgid "Add route"
 msgstr "Zonte une rute"
 
 msgid "Save additional routes"
 msgstr "Salve lis rutis zontadis"
+
+msgid "Every route needs a destination address."
+msgstr "Ogni percors al à bisugne di un indiç di destinazion."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "La metriche di un percors e je un numar intîr, par esempli 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Lis rutis za salvadis par cheste conession no àn podût jessi letis."
+
+msgid "Read the saved routes again"
+msgstr "Lei ancjemò lis rutis salvadis"
+
+msgid "Destination (CIDR)"
+msgstr "Destinazion (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (opzionâl)"
+
+msgid "Metric"
+msgstr "Metriche"
 
 msgid "Remove route"
 msgstr "Gjave la rute"
@@ -579,6 +738,9 @@ msgstr "Sielç il file…"
 msgid "Import certificate or private key"
 msgstr "Impuarte certificât o clâf private"
 
+msgid "Cannot read certificate"
+msgstr "Impussibil lei il certificât"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi di impresie"
 
@@ -589,15 +751,54 @@ msgstr ""
 "La verifiche dal server e je necessarie. Oten il certificât CA e il domeni "
 "dal server dal to amministrator di rete."
 
+msgid "Network name"
+msgstr "Non de rêt"
+
 msgid "Authentication"
 msgstr "Autenticazion"
+
+msgid "Identity"
+msgstr "Identitât"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identitât anonime (opzionâl)"
+
+msgid "Server domain"
+msgstr "Domini dal server"
+
+msgid "CA certificate"
+msgstr "Certificât CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificât dal client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Clâf dal client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Password de clâf (opzionâl)"
 
 msgid "Save enterprise profile"
 msgstr "Salve il profil di impresie"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Dopo la salvadure, scane e coneete doprant la liste des conessions. ConnMan "
 "al zestionarà la conession; iwd al learà il profil protezût."
+
+msgid "Resume setup with the original user name"
+msgstr "Torne a cjapâ la configurazion cul non utent origjinâl"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Sielç un non utent che nol sedi za doprât"
+
+#~ msgid "Refresh"
+#~ msgstr "Inzorne"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Scrîf achì par provâ la tastiere"
+
+#~ msgid "Power Off"
+#~ msgstr "Distude"

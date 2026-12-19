@@ -21,31 +21,6 @@ msgstr "uflinux-install: başarısız olan adım iz bırakmadı"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: başarısız olan adım şunun ardından durdu:"
 
-msgid "Unsupported root filesystem"
-msgstr "Desteklenmeyen kök dosya sistemi"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Çalışan çekirdek {requested} dosya sistemini bağlayamıyor; bu makine "
-"{supported} olarak kuruluyor"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Çalışan çekirdek {requested} dosya sistemini bağlayamıyor ve bu kurulum "
-"yazılımının yazdığı kök dosya sistemlerinden hiçbiri kullanılamıyor"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Çalışan çekirdek bu dosya sistemlerinden hiçbirini desteklemiyor: "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: hedefte var/log/apk.log yok"
 
@@ -93,6 +68,9 @@ msgstr ""
 msgid "Run this installer with doas from the live session"
 msgstr "Bu kurulum yazılımını canlı oturumdan doas ile çalıştırın"
 
+msgid "OEM installation defers personal settings to first boot"
+msgstr "OEM kurulumu, kişisel ayarları ilk açılışa erteler"
+
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "root, live veya greetd dışında, normal bir kullanıcı adı seçin"
 
@@ -106,9 +84,8 @@ msgstr "Canlı sistem dizininin kurulum kökü olarak kullanılmasını reddediy
 msgid "/boot must be a separate filesystem"
 msgstr "/boot ayrı bir dosya sistemi olmalıdır"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr ""
-"Hedef kök dosya sistemi, boot ve lost+found dizinleri dışında boş olmalıdır"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "Hedef kök dizin, home, boot ve lost+found dışında boş olmalıdır"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -156,6 +133,9 @@ msgstr "BIOS başlatma diskinin bölüm tablosu incelenemiyor"
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot FAT32 olmalıdır"
 
+msgid "Target home must be empty"
+msgstr "Hedef home dizini boş olmalıdır"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA donanımı incelemeden bu yana değişti"
 
@@ -163,47 +143,29 @@ msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
 "UEFI değişkenleri kullanılamıyor; kurulum aracını UEFI modunda başlatın"
 
-msgid "Unsupported software suite"
-msgstr "Desteklenmeyen yazılım paketi"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "İmzalı kurulum ortamı deposu kullanılamıyor"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Kurulum ortamında çekirdek deposu eksik"
 
-msgid "Preparing storage"
-msgstr "Depolama hazırlanıyor"
-
-msgid "Installing base system"
-msgstr "Temel sistem kuruluyor"
-
-msgid "Installing NVIDIA drivers"
-msgstr "NVIDIA sürücüleri kuruluyor"
-
-msgid "Installing software suites"
-msgstr "Yazılım paketleri kuruluyor"
-
-msgid "Configuring the system"
-msgstr "Sistem yapılandırılıyor"
-
-msgid "Finishing installation"
-msgstr "Kurulum tamamlanıyor"
-
-msgid "Could not install optional software"
-msgstr "İsteğe bağlı yazılım kurulamadı"
-
-msgid "Retry? [y/N] "
-msgstr "Tekrar denensin mi? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA çekirdeği eksik"
+msgid "Signed installation media index is missing"
+msgstr "Kurulum ortamının imzalı dizini eksik"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs eksik"
 
 msgid "Unexpected boot menu layout"
 msgstr "Beklenmeyen önyükleme menüsü düzeni"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Beklenmeyen NVIDIA GPU kilidi açma varsayılanı"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Kaydedilmiş ağ ayarları aktarılamadı. Bağlantınızı Ayarlar'da yapılandırın."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "Canlı hesap kirliliği algılandı; bu kurulumu önyüklemeyin"
@@ -234,6 +196,9 @@ msgstr "Bu yardım mesajını göster ve çık."
 msgid "Mount point of the installation root."
 msgstr "Yükleme kökünün bağlama noktası."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Kurulumun sahibinin ilk açılışta tamamlamasına izin verin."
+
 msgid "User name for the new account."
 msgstr "Yeni hesap için kullanıcı adı."
 
@@ -246,13 +211,6 @@ msgstr "Yükleyici için kullanılacak tüm disk."
 msgid "Select the boot mode."
 msgstr "Önyükleme modunu seçin."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"Kök dosya sistemi; bu makinenin çekirdeğinin bağlayabildiği, verilmezse XFS "
-"tercih edilir"
-
 msgid "Print the installation plan and exit."
 msgstr "Yükleme planını yazdır ve çık."
 
@@ -262,6 +220,10 @@ msgstr ""
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Çevrimdışı. NVIDIA sürücüsünü daha sonra Ayarlar'da yükleyin."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Kaydedilmiş ağ ayarları ve kimlik bilgileri bu bilgisayara kopyalanacak."
 
 #, python-brace-format
 msgid ""
@@ -294,33 +256,71 @@ msgstr "Zaten başka bir UFLinux yüklemesi çalışıyor"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
-"Yükleme tamamlandı. Yeniden başlatmadan önce hedef dosya sistemlerini "
-"ayırın."
+"Yükleme tamamlandı. Yeniden başlatmadan önce hedef dosya sistemlerini ayırın."
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "OEM kurulumu, kişisel ayarları ilk açılışa erteler"
+msgid "Unsupported software suite"
+msgstr "Desteklenmeyen yazılım paketi"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Kurulumun sahibinin ilk açılışta tamamlamasına izin verin."
+msgid "Preparing storage"
+msgstr "Depolama hazırlanıyor"
 
-msgid "Signed installation media index is missing"
-msgstr "Kurulum ortamının imzalı dizini eksik"
+msgid "Installing base system"
+msgstr "Temel sistem kuruluyor"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Kaydedilmiş ağ ayarları aktarılamadı. Bağlantınızı Ayarlar'da yapılandırın."
+msgid "Installing NVIDIA drivers"
+msgstr "NVIDIA sürücüleri kuruluyor"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Kaydedilmiş ağ ayarları ve kimlik bilgileri bu bilgisayara kopyalanacak."
+msgid "Installing software suites"
+msgstr "Yazılım paketleri kuruluyor"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "Hedef kök dizin, home, boot ve lost+found dışında boş olmalıdır"
+msgid "Configuring the system"
+msgstr "Sistem yapılandırılıyor"
 
-msgid "Target home must be empty"
-msgstr "Hedef home dizini boş olmalıdır"
+msgid "Finishing installation"
+msgstr "Kurulum tamamlanıyor"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Beklenmeyen NVIDIA GPU kilidi açma varsayılanı"
+msgid "Could not install optional software"
+msgstr "İsteğe bağlı yazılım kurulamadı"
+
+msgid "Retry? [y/N] "
+msgstr "Tekrar denensin mi? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Desteklenmeyen kök dosya sistemi"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Çalışan çekirdek {requested} dosya sistemini bağlayamıyor; bu makine "
+#~ "{supported} olarak kuruluyor"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Çalışan çekirdek {requested} dosya sistemini bağlayamıyor ve bu kurulum "
+#~ "yazılımının yazdığı kök dosya sistemlerinden hiçbiri kullanılamıyor"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Çalışan çekirdek bu dosya sistemlerinden hiçbirini desteklemiyor: "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "Hedef kök dosya sistemi, boot ve lost+found dizinleri dışında boş "
+#~ "olmalıdır"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA çekirdeği eksik"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Kök dosya sistemi; bu makinenin çekirdeğinin bağlayabildiği, verilmezse "
+#~ "XFS tercih edilir"

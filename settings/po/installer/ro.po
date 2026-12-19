@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 "
 ">= 1 && n % 100 <= 19 ? 1 : 2);\n"
 
+msgid "Restart"
+msgstr "Repornește"
+
+msgid "Shut down"
+msgstr "Oprește"
+
+msgid "Installer request too large"
+msgstr "Cererea instalatorului este prea mare"
+
+msgid "Another UFlinux installation is already running"
+msgstr "O altă instalare UFlinux este deja în curs de desfășurare"
+
 msgid "Unsupported drive"
 msgstr "Unitate de stocare neacceptată"
 
@@ -32,18 +44,6 @@ msgstr "Nu s-a putut verifica disponibilitatea unității de stocare"
 msgid "Invalid installer request"
 msgstr "Cerere de instalare nevalidă"
 
-msgid "The boot partition must be FAT32"
-msgstr "Partiția de pornire trebuie să fie FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC necesită o partiție de pornire PReP"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Nu se pot inspecta partițiile BIOS"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Unitatea de stocare nu are o structură de pornire BIOS compatibilă"
-
 msgid "Disk changed since review; review storage again"
 msgstr ""
 "Discul s-a modificat de la ultima verificare. Verificați din nou "
@@ -57,9 +57,6 @@ msgstr "Partiția de destinație s-a modificat"
 
 msgid "Unsupported filesystem"
 msgstr "Sistem de fișiere neacceptat"
-
-msgid "Another UFlinux installation is already running"
-msgstr "O altă instalare UFlinux este deja în curs de desfășurare"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Backend-ul de instalare necesită sesiunea live UFlinux"
@@ -102,9 +99,6 @@ msgstr "Finalizare instalare"
 msgid "Installation complete"
 msgstr "Instalare completă"
 
-msgid "Installer request too large"
-msgstr "Cererea instalatorului este prea mare"
-
 msgid "Invalid backend operation"
 msgstr "Operație de backend invalidă"
 
@@ -142,17 +136,11 @@ msgstr ""
 "Alegeți un disc cu spațiu pentru o partiție rădăcină de 8 GiB și pentru "
 "partițiile de pornire"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Alegeți pe discul selectat partiții separate și compatibile pentru rădăcină "
-"și pornire"
+msgid "Unsupported storage mode"
+msgstr "Mod de stocare nesuportat"
 
 msgid "Select an available drive"
 msgstr "Alegeți un disc disponibil"
-
-msgid "Select a prepared root partition"
-msgstr "Alegeți o partiție de rădăcină pregătită"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Alegeți o regiune și o configurație de tastatură valide"
@@ -172,14 +160,16 @@ msgstr "Disc"
 msgid "Installation method"
 msgstr "Metoda de instalare"
 
-msgid "Root filesystem"
-msgstr "Sistem de fișiere rădăcină"
+msgid "Erase disk and install UFlinux"
+msgstr "Ștergeți discul și instalați UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistemul și home împărtășesc spațiul disponibil pe volume subțiri XFS "
+"separate."
 
 msgid "Boot layout"
 msgstr "Structura de pornire"
-
-msgid "Root and boot"
-msgstr "Rădăcină și pornire"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Partiție de sistem EFI (1 GiB)"
@@ -217,6 +207,13 @@ msgid "None"
 msgstr "Niciuna"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux va descărca driverul NVIDIA. Reporniți după configurare pentru a-l "
+"utiliza. Kernelul standard rămâne disponibil în meniul de pornire."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -229,15 +226,57 @@ msgstr "Offline. Instalați mai târziu driverul NVIDIA din Setări."
 msgid "NVIDIA graphics detected"
 msgstr "S-a detectat o placă grafică NVIDIA"
 
+msgid "Invalid user name"
+msgstr "Nume de utilizator nevalid"
+
+msgid "Invalid hostname"
+msgstr "Nume de gazdă nevalid"
+
+msgid "Invalid display name"
+msgstr "Nume afișat nevalid"
+
+msgid "Invalid password"
+msgstr "Parolă nevalidă"
+
 msgid "Could not inspect disks."
 msgstr "Nu s-au putut inspecta discurile."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalarea a eșuat. Sistemul de destinație poate fi incomplet."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Setările de rețea și acreditările salvate vor fi copiate pe acest computer."
+
 msgid ""
-"UFlinux installs from this media. Software suites and NVIDIA drivers require"
-" internet access."
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Nu s-au putut transfera setările de rețea salvate. Configurează conexiunea "
+"în Preferințe."
+
+msgid "OEM installation"
+msgstr "Instalare OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Instalați UFlinux acum. La prima pornire, proprietarul își va configura "
+"contul, limba și aplicațiile."
+
+msgid "Shut Down"
+msgstr "Opriți calculatorul"
+
+msgid "Network unavailable"
+msgstr "Rețea indisponibilă"
+
+msgid "Connection failed. Try again."
+msgstr "Conectarea a eșuat. Încercați din nou."
+
+msgid ""
+"UFlinux installs from this media. Software suites and NVIDIA drivers require "
+"internet access."
 msgstr ""
 "UFlinux se instalează de pe acest suport. Suitele de programe și driverele "
 "NVIDIA necesită acces la internet."
@@ -246,8 +285,8 @@ msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
 msgstr ""
-"Fără conexiune la internet. Conectați-vă pentru a descărca software opțional"
-" sau continuați offline."
+"Fără conexiune la internet. Conectați-vă pentru a descărca software opțional "
+"sau continuați offline."
 
 msgid "Check again"
 msgstr "Verificați din nou"
@@ -327,6 +366,9 @@ msgstr "Se instalează suitele de programe"
 msgid "Configuring the system"
 msgstr "Se configurează sistemul"
 
+msgid "Display language"
+msgstr "Limba interfeței"
+
 msgid "Open Live Shell"
 msgstr "Deschideți consola sesiunii live"
 
@@ -338,12 +380,6 @@ msgstr "Folosiți limba interfeței"
 
 msgid "Find a city or time zone"
 msgstr "Căutați un oraș sau un fus orar"
-
-msgid "Root partition"
-msgstr "Partiția rădăcină"
-
-msgid "Boot partition"
-msgstr "Partiția de pornire"
 
 msgid "Looking for disks…"
 msgstr "Se caută discurile…"
@@ -404,19 +440,11 @@ msgstr "› Verificați modificările discului · ←→ Derulați"
 msgid "  Review disk changes"
 msgstr "  Verificați modificările discului"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr ""
-"Fișierele de pornire și sectoarele încărcătorului de pornire pot fi "
-"înlocuite."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Toate datele de pe discul selectat vor fi șterse."
 
 msgid "No matching time zones"
 msgstr "Nu s-au găsit fusuri orare"
-
-msgid "Display language"
-msgstr "Limba interfeței"
 
 msgid "Use the live system from the command line."
 msgstr "Folosiți sistemul live din linia de comandă."
@@ -461,11 +489,17 @@ msgstr "Traducere disponibilă"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Navigare · Enter Selectare · Esc Anulare"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Ștergeți discul și instalați UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Configurația tastaturii nu este disponibilă"
 
-msgid "Use prepared partitions"
-msgstr "Folosiți partițiile pregătite"
+msgid "Connect to a network"
+msgstr "Conectați-vă la o rețea"
+
+msgid "Network"
+msgstr "Rețea"
+
+msgid "Continue offline"
+msgstr "Continuați fără conexiune"
 
 msgid "Try UFlinux"
 msgstr "Încercați UFlinux"
@@ -478,6 +512,12 @@ msgstr "Detalii de instalare"
 
 msgid "Steps"
 msgstr "Pași"
+
+msgid "Return to installer"
+msgstr "Înapoi la programul de instalare"
+
+msgid "Power"
+msgstr "Energie"
 
 msgid "Regional preview"
 msgstr "Previzualizare regională"
@@ -511,96 +551,20 @@ msgstr "Căutați după nume sau cod"
 msgid "Clear search"
 msgstr "Goliți câmpul de căutare"
 
-msgid "Keyboard layout unavailable"
-msgstr "Configurația tastaturii nu este disponibilă"
-
 msgid "Partially translated · English fallback"
 msgstr "Traducere parțială · engleză pentru textele rămase"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux va folosi engleza acolo unde traducerile nu sunt disponibile"
 
-msgid "Install UFlinux on this computer"
-msgstr "Instalați UFlinux pe acest calculator"
-
-msgid "Invalid user name"
-msgstr "Nume de utilizator nevalid"
-
-msgid "Invalid hostname"
-msgstr "Nume de gazdă nevalid"
-
-msgid "Invalid display name"
-msgstr "Nume afișat nevalid"
-
-msgid "Invalid password"
-msgstr "Parolă nevalidă"
-
-msgid "OEM installation"
-msgstr "Instalare OEM"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Instalați UFlinux acum. La prima pornire, proprietarul își va configura "
-"contul, limba și aplicațiile."
-
-msgid "Shut Down"
-msgstr "Opriți calculatorul"
-
-msgid "Network unavailable"
-msgstr "Rețea indisponibilă"
-
-msgid "Connection failed. Try again."
-msgstr "Conectarea a eșuat. Încercați din nou."
-
-msgid "Connect to a network"
-msgstr "Conectați-vă la o rețea"
-
-msgid "Network"
-msgstr "Rețea"
-
-msgid "Continue offline"
-msgstr "Continuați fără conexiune"
-
-msgid "Type here to test your keyboard"
-msgstr "Tastați aici pentru a testa tastatura"
-
-msgid "Return to installer"
-msgstr "Înapoi la programul de instalare"
-
-msgid "Power"
-msgstr "Energie"
-
-msgid "Restart"
-msgstr "Repornește"
-
-msgid "Connect"
-msgstr "Conectează"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Conectat"
-
-msgid "Disconnected"
-msgstr "Deconectat"
+msgid "Connections"
+msgstr "Conexiuni"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Căutați rețele"
-
-msgid "Power Off"
-msgstr "Opriți calculatorul"
-
-msgid "Shut down"
-msgstr "Oprește"
-
-msgid "Connections"
-msgstr "Conexiuni"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -611,8 +575,8 @@ msgstr "Conexiunile de rețea sunt dezactivate"
 msgid "No network adapters found"
 msgstr "Nu s-au găsit adaptoare de rețea"
 
-msgid "Refresh"
-msgstr "Reîmprospătează"
+msgid "Scan"
+msgstr "Caută"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Folosește comutatorul fizic pentru a activa Wi-Fi."
@@ -632,11 +596,11 @@ msgstr "Wi-Fi pentru organizații…"
 msgid "Available networks"
 msgstr "Rețele disponibile"
 
-msgid "Scan"
-msgstr "Caută"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan configurează automat conexiunile prin cablu."
+
+msgid "Connect"
+msgstr "Conectează"
 
 msgid "Disconnect"
 msgstr "Deconectează"
@@ -656,20 +620,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Conexiune VPN"
 
+msgid "Connected"
+msgstr "Conectat"
+
 msgid "Connecting…"
 msgstr "Se conectează…"
 
 msgid "Connection failed"
 msgstr "Conectare nereușită"
 
+msgid "Disconnected"
+msgstr "Deconectat"
+
 msgid "Remove"
 msgstr "Elimină"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} va fi eliminată din listă. Fișierul importat rămâne unde este, "
+"deci îl poți adăuga din nou."
+
+msgid "Remove this VPN connection?"
+msgstr "Elimini această conexiune VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Configurației îi lipsește o valoare [Interface]"
 
 msgid "Open"
 msgstr "Deschide"
 
 msgid "Import WireGuard configuration"
 msgstr "Importă configurația WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Configurația nu poate fi citită"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Configurația trebuie să fie text UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Fișierul de configurare este prea mare"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; era așteptată o configurație de client WireGuard cu [Interface] și "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Confirmă conexiunea VPN"
@@ -679,6 +680,36 @@ msgid ""
 msgstr ""
 "Verifică tunelul înainte de a salva. ConnMan îi salvează configurația și se "
 "conectează la cerere."
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Endpoint host"
+msgstr "Gazda punctului final"
+
+msgid "Private key"
+msgstr "Cheie privată"
+
+msgid "Server public key"
+msgstr "Cheie publică a serverului"
+
+msgid "Tunnel address"
+msgstr "Adresă de tunel"
+
+msgid "Allowed IPs"
+msgstr "IP-uri permise"
+
+msgid "Preshared key (optional)"
+msgstr "Cheie precompartajată (opțional)"
+
+msgid "Local port (optional)"
+msgstr "Port local (opțional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port punct final (opțional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Secunde keepalive (opțional)"
 
 msgid "Save VPN connection"
 msgstr "Salvează conexiunea VPN"
@@ -698,6 +729,13 @@ msgstr "Nu s-au găsit rețele Wi-Fi"
 msgid "No wired connections"
 msgstr "Nu există conexiuni cu fir"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Încă {count} rețea nu este listată"
+msgstr[1] "Încă {count} rețele nu sunt listate"
+msgstr[2] "Încă {count} de rețele nu sunt listate"
+
 msgid "Wi-Fi authentication"
 msgstr "Autentificare Wi-Fi"
 
@@ -711,12 +749,31 @@ msgstr "Frază de acces"
 msgid "Join hidden Wi-Fi"
 msgstr "Conectează-te la o rețea Wi-Fi ascunsă"
 
+msgid "Network name (SSID)"
+msgstr "Numele rețelei (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
-"Lasă parola necompletată pentru o rețea deschisă. Trebuie să introduci numele"
-" exact al rețelei."
+"Lasă parola necompletată pentru o rețea deschisă. Trebuie să introduci "
+"numele exact al rețelei."
+
+msgid "Connection"
+msgstr "Conexiune"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 curent: {v4}\n"
+"IPv6 curent: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Indisponibil"
 
 msgid "Connect automatically"
 msgstr "Conectează-te automat"
@@ -727,8 +784,32 @@ msgstr "Adrese, DNS și proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adresă IPv4"
+
+msgid "Netmask"
+msgstr "Mască de rețea"
+
+msgid "IPv4 gateway"
+msgstr "Gateway IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adresă IPv6"
+
+msgid "Prefix length"
+msgstr "Lungimea prefixului"
+
+msgid "IPv6 gateway"
+msgstr "Gateway IPv6"
+
+msgid "DNS servers"
+msgstr "Servere DNS"
+
+msgid "Search domains"
+msgstr "Domenii de căutare"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -740,6 +821,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Servere proxy"
+
+msgid "Proxy exceptions"
+msgstr "Excepții proxy"
+
 msgid "Apply connection settings"
 msgstr "Aplică setările conexiunii"
 
@@ -748,6 +838,38 @@ msgstr "Rute suplimentare…"
 
 msgid "Forget this connection"
 msgstr "Elimină această conexiune salvată"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} va fi eliminată, împreună cu parola salvată pentru ea. Va trebui s-"
+"o introduci din nou pentru a te reconecta."
+
+msgid "Automatic (DHCP)"
+msgstr "Automat (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Dezactivat"
+
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "Automatic (PAC)"
+msgstr "Automat (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certificat"
 
 msgid "Additional routes"
 msgstr "Rute suplimentare"
@@ -759,11 +881,35 @@ msgstr ""
 "Rutele sunt salvate pentru această conexiune și se restabilesc la conectare. "
 "Se elimină doar rutele create de aplicația Preferințe UFlinux."
 
+msgid "Reading the routes on this connection…"
+msgstr "Se citesc rutele acestei conexiuni…"
+
 msgid "Add route"
 msgstr "Adaugă rută"
 
 msgid "Save additional routes"
 msgstr "Salvează rutele suplimentare"
+
+msgid "Every route needs a destination address."
+msgstr "Fiecare rută are nevoie de o adresă de destinație."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrica unei rute este un număr întreg, de exemplu 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rutele deja salvate pentru această conexiune nu au putut fi citite."
+
+msgid "Read the saved routes again"
+msgstr "Citește din nou rutele salvate"
+
+msgid "Destination (CIDR)"
+msgstr "Destinație (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gateway (opțional)"
+
+msgid "Metric"
+msgstr "Metrică"
 
 msgid "Remove route"
 msgstr "Elimină ruta"
@@ -789,6 +935,9 @@ msgstr "Alege fișierul…"
 msgid "Import certificate or private key"
 msgstr "Importă certificatul sau cheia privată"
 
+msgid "Cannot read certificate"
+msgstr "Certificatul nu poate fi citit"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi pentru organizații"
 
@@ -799,41 +948,559 @@ msgstr ""
 "Verificarea serverului este obligatorie. Cere administratorului de rețea "
 "certificatul CA și domeniul serverului."
 
+msgid "Network name"
+msgstr "Numele rețelei"
+
 msgid "Authentication"
 msgstr "Autentificare"
+
+msgid "Identity"
+msgstr "Identitate"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identitate anonimă (opțional)"
+
+msgid "Server domain"
+msgstr "Domeniul serverului"
+
+msgid "CA certificate"
+msgstr "Certificat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certificat de client (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Cheie de client (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Parola cheii (opțional)"
 
 msgid "Save enterprise profile"
 msgstr "Salvează profilul Wi-Fi al organizației"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "După salvare, caută rețele și conectează-te din lista de conexiuni. ConnMan "
 "gestionează conexiunea, iar iwd citește profilul protejat."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Setările de rețea și acreditările salvate vor fi copiate pe acest computer."
+msgid "Cannot encode system operation"
+msgstr "Configurația nu poate fi citită"
+
+msgid "Invalid system response"
+msgstr "Fus orar nevalid"
+
+msgid "Settings service is already running"
+msgstr "Serviciul de configurări rulează deja"
+
+msgid "The connection is no longer available"
+msgstr "Conexiunea nu mai este disponibilă"
+
+msgid "Invalid ConnMan properties"
+msgstr "Conexiune nevalidă"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Listă de conexiuni VPN nevalidă"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Listă de conexiuni VPN nevalidă"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Activați Wi-Fi înainte de scanare"
+
+msgid "Connection disappeared"
+msgstr "Conectare nereușită"
+
+msgid "Not a networking operation"
+msgstr "Nu este o operație de rețea"
+
+msgid "Invalid authentication response"
+msgstr "Răspuns de autentificare nevalid"
+
+msgid "Authentication request expired"
+msgstr "Necesită autentificare"
+
+msgid "Invalid desktop preferences"
+msgstr "Preferințe de desktop nevalide"
+
+msgid "Missing parent directory"
+msgstr "Directorul părinte lipsește"
+
+msgid "Unsupported wallpaper image"
+msgstr "Imagine de fundal nesuportată"
+
+msgid "No connected display has a usable mode"
+msgstr "Niciun ecran conectat nu are un mod utilizabil"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Spațiile dintre ferestre trebuie să fie între 0 și 128 de pixeli"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Alegeți power-saver, balanced sau performance"
+
+msgid "Choose mitigations off or auto"
+msgstr "Alegeți mitigations off sau auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Alegeți afișarea sau ascunderea meniului de pornire"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Alegeți boot_menu menu sau hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf indisponibil"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Nu s-au putut transfera setările de rețea salvate. Configurează conexiunea în"
-" Preferințe."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Rețeaua ascunsă nu a fost găsită. Verificați numele, semnalul și starea modulului radio, apoi scanați din nou."
 
-msgid "Unsupported storage mode"
-msgstr "Mod de stocare nesuportat"
+msgid "VPN is unavailable"
+msgstr "Audio nu este disponibil"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Împărțire incompletă"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Fiecare dală are nevoie de cel puțin 10% din lățime și înălțime"
+
+msgid "Invalid split ratio"
+msgstr "Raport de divizare nevalid"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "O dispunere poate avea maximum 12 dale"
+
+msgid "Unexpected extra tiles"
+msgstr "Dale suplimentare neașteptate"
+
+msgid "Invalid activation sensitivity"
+msgstr "Sensibilitate de activare nevalidă"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Sunt acceptate maximum 24 de dispuneri"
+
+msgid "Keep at least one layout visible"
+msgstr "Păstrați cel puțin o dispunere vizibilă"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Folosiți un nume de dispunere de 1–48 de caractere"
+
+msgid "Choose a different layout name"
+msgstr "Alegeți un alt nume de dispunere"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Duplicați o presetare pentru a o modifica"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Împărțiți dispunerea în cel puțin două dale"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Alegeți un procent între 0 și 100"
+
+msgid "Invalid connection"
+msgstr "Conexiune nevalidă"
+
+msgid "Invalid Bluetooth device"
+msgstr "Dispozitiv Bluetooth nevalid"
+
+msgid "Invalid VPN connection"
+msgstr "Conexiune VPN nevalidă"
+
+msgid "Unsupported address property"
+msgstr "Proprietate de adresare nesuportată"
+
+msgid "Unsupported address method"
+msgstr "Metodă de adresare nesuportată"
+
+msgid "Address family does not match"
+msgstr "Familia de adrese nu se potrivește"
+
+msgid "A manual address is required"
+msgstr "Este necesară o adresă manuală"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Alegeți un prefix IPv6 între 0 și 128"
+
+msgid "A netmask is required"
+msgstr "Este necesară o adresă"
+
+msgid "Invalid netmask"
+msgstr "Transfer nevalid"
+
+msgid "Netmask must be contiguous"
+msgstr "Masca de rețea trebuie să fie continuă"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Serverele DNS trebuie să fie adrese IP"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Domeniu de căutare nevalid; folosiți nume ASCII/punycode"
+
+msgid "Invalid proxy method"
+msgstr "Metodă proxy nevalidă"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Configurarea proxy trebuie să folosească un URL HTTP sau HTTPS"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Server proxy nevalid; credențialele încorporate nu sunt acceptate"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Utilizați o destinație în notație CIDR"
+
+msgid "Invalid route destination"
+msgstr "Prefix de rută nevalid"
+
+msgid "Invalid route prefix"
+msgstr "Prefix de rută nevalid"
+
+msgid "Invalid route gateway"
+msgstr "Prefix de rută nevalid"
+
+msgid "Route and gateway address families differ"
+msgstr "Familiile de adrese ale rutei și gateway-ului diferă"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Lista de ecrane s-a schimbat; reîmprospătați și încercați din nou"
+
+msgid "At least one display must remain enabled"
+msgstr "Cel puțin un ecran trebuie să rămână activat"
+
+msgid "Duplicate display"
+msgstr "Ecran duplicat"
+
+msgid "Unknown display"
+msgstr "Port audio necunoscut"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Scară, orientare sau poziție de ecran nevalidă"
+
+msgid "Choose an advertised display mode"
+msgstr "Alegeți un mod de afișare raportat de ecran"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Controlul VRR nu este disponibil pe acest compozitor"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID trebuie să conțină 1–32 de octeți"
+
+msgid "Unsupported enterprise method"
+msgstr "Metodă enterprise nesuportată"
+
+msgid "A CA certificate and authentication-server domain are required"
 msgstr ""
-"Sistemul și home împărtășesc spațiul disponibil pe volume subțiri XFS "
-"separate."
+"Este necesar un certificat CA și un domeniu al serverului de autentificare"
+
+msgid "Invalid enterprise credential field"
+msgstr "Câmp de credențiale enterprise nevalid"
+
+msgid "An identity is required"
+msgstr "Este necesară o identitate"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS cere un certificat de client și o cheie privată"
+
+msgid "A password is required"
+msgstr "Este necesară o parolă"
+
+msgid "Certificate/key is too large"
+msgstr "Certificatul/cheia este prea mare"
+
+msgid "The VPN connection is no longer available"
+msgstr "Conexiunea VPN nu mai este disponibilă"
+
+msgid "Invalid VPN connection list"
+msgstr "Listă de conexiuni VPN nevalidă"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Dați conexiunii VPN un nume de maximum 64 de caractere"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Punctul final VPN nu este un nume de gazdă sau o adresă validă"
+
+msgid "Not a VPN action"
+msgstr "Nu este o acțiune VPN"
+
+msgid "Boot configuration is busy"
+msgstr "Configurarea de pornire este ocupată"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Nu au fost găsite intrări de pornire pe partiția de pornire"
+
+msgid "This boot loader has no menu to show"
+msgstr "Acest încărcător de pornire nu are meniu de afișat"
+
+msgid "Monitor worker is unavailable"
+msgstr "Procesul de monitorizare a eșuat"
+
+msgid "Missing monitor worker output"
+msgstr "Procesul de monitorizare a eșuat"
+
+msgid "Monitor worker output failed"
+msgstr "Procesul de monitorizare a eșuat"
+
+msgid "Monitor worker failed"
+msgstr "Procesul de monitorizare a eșuat"
+
+msgid "Invalid monitor worker response"
+msgstr "Răspuns de autentificare nevalid"
+
+msgid "Monitor hardware access requires root"
+msgstr "Accesul la hardware-ul monitorului cere root"
+
+msgid "Invalid monitor request"
+msgstr "Mod nevalid"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitorul a returnat un interval de luminozitate nevalid"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitorul nu expune un control inscripționabil pentru această funcție"
+
+msgid "Value is outside the supported monitor control range"
+msgstr ""
+"Valoarea este în afara intervalului acceptat al controlorului monitorului"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitorul a fost deconectat sau identitatea sa s-a schimbat"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitorul nu a aplicat luminozitatea cerută"
+
+msgid "This profile does not match the selected display"
+msgstr "Acest profil nu se potrivește cu ecranul selectat"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profilul conține o funcție de monitor duplicată"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profilul conține o funcție care nu poate fi restaurată"
+
+msgid "A driver operation is already running"
+msgstr "Serviciul de configurări rulează deja"
+
+msgid "PC setup is not pending"
+msgstr "Configurarea PC-ului nu este în așteptare"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Pregătirea initramfs NVIDIA cere root pe x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Lipsește nucleul NVIDIA"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Serviciu sau cale nevalidă pentru element"
+
+msgid "Invalid initramfs path"
+msgstr "Serviciu sau cale nevalidă pentru element"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Lipsește initramfs NVIDIA"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Migrarea intrărilor de pornire NVIDIA cere root"
+
+msgid "No GRUB configuration was found"
+msgstr "Configurarea de pornire este ocupată"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Instalați driverul NVIDIA înainte de a modifica deblocarea GPU"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Intrările de pornire nu arată ca o configurare UFlinux"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Generatorul de meniu de pornire nu a produs nicio intrare"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Intrarea de pornire NVIDIA Standard nu a putut fi găsită"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "Intrările de pornire NVIDIA conțin o țintă de deblocare GPU nevalidă"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Nu este definită nicio regulă de autorizare pentru această operație"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Autorizația de administrator a fost refuzată sau anulată"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Serviciul de sistem trebuie activat prin D-Bus ca root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Dezactivați ora automată înainte de a seta ceasul"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Data trebuie să fie între 1970 și 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Nucleul a respins modificarea ceasului"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux va descărca driverul NVIDIA. Reporniți după configurare pentru a-l "
-"utiliza. Kernelul standard rămâne disponibil în meniul de pornire."
+"Folosiți un SSID de 1–32 de octeți și o frază secretă de 8–63 de caractere, "
+"sau nicio frază secretă pentru o rețea deschisă"
+
+msgid "Unknown operation"
+msgstr "Operație necunoscută"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Alegeți un fus orar IANA instalat"
+
+msgid "Timezone data is unavailable"
+msgstr "Audio nu este disponibil"
+
+msgid "Unknown timezone"
+msgstr "Operație necunoscută"
+
+msgid "Invalid timezone data"
+msgstr "Date de fus orar nevalide"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Directorul de stare protejat nu trebuie să fie legătură simbolică"
+
+msgid "Invalid certificate path"
+msgstr "Serviciu sau cale nevalidă pentru element"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Identificator de certificat protejat nevalid"
+
+msgid "Power management is busy"
+msgstr "Gestionarea alimentării este ocupată"
+
+msgid "TLP is not installed"
+msgstr "TLP nu este instalat"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP nu a raportat profilul de alimentare cerut"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Suspendarea nu este disponibilă pe acest sistem; alegeți Închidere sau Nimic"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Suspendarea nu este disponibilă pe acest sistem"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Nu s-au putut inspecta cererile de blocare a alimentării sistemului"
+
+msgid "A running application is blocking this power action"
+msgstr "O aplicație în execuție blochează această acțiune de alimentare"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Pagina de probă CUPS lipsește din această imagine"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Folosiți un nume de imprimantă de 1 până la 127 de caractere"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Numele imprimantei trebuie să înceapă cu o literă sau o cifră"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Folosiți doar litere, cifre, punct, underscore sau cratimă într-un nume de "
+"imprimantă"
+
+msgid "The device address is not usable"
+msgstr "Adresa dispozitivului nu poate fi folosită"
+
+msgid "Choose a supported device address from the list"
+msgstr "Alegeți din listă o adresă de dispozitiv acceptată"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS a respins imprimanta. Verificați adresa și încercați din nou."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Nu se poate pregăti configurarea scanerului"
+
+msgid "Invalid ConnMan service list"
+msgstr "Listă de conexiuni VPN nevalidă"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Sunt acceptate maximum 32 de rute suplimentare per conexiune"
+
+msgid "Route worker unavailable"
+msgstr "Rețea indisponibilă"
+
+msgid "Route worker failed"
+msgstr "Procesul de monitorizare a eșuat"
+
+msgid "Simulated authorization loss"
+msgstr "Pierdere de autorizare simulată"
+
+msgid "Invalid network interface"
+msgstr "Transfer nevalid"
+
+msgid "Network interface disappeared"
+msgstr "Interfața de rețea a dispărut"
+
+msgid "Invalid route"
+msgstr "Mod nevalid"
+
+msgid "Invalid prefix"
+msgstr "Prefix de rută nevalid"
+
+msgid "Invalid gateway"
+msgstr "Gateway IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Nu s-a primit confirmarea rutei"
+
+msgid "An equivalent route already exists"
+msgstr "Există deja o rută echivalentă"
+
+msgid "Install UFlinux on this computer"
+msgstr "Instalați UFlinux pe acest calculator"
+
+#~ msgid "Refresh"
+#~ msgstr "Reîmprospătează"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Partiția de pornire trebuie să fie FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC necesită o partiție de pornire PReP"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Unitatea de stocare nu are o structură de pornire BIOS compatibilă"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Alegeți pe discul selectat partiții separate și compatibile pentru "
+#~ "rădăcină și pornire"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Alegeți o partiție de rădăcină pregătită"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Sistem de fișiere rădăcină"
+
+#~ msgid "Root and boot"
+#~ msgstr "Rădăcină și pornire"
+
+#~ msgid "Root partition"
+#~ msgstr "Partiția rădăcină"
+
+#~ msgid "Boot partition"
+#~ msgstr "Partiția de pornire"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "Fișierele de pornire și sectoarele încărcătorului de pornire pot fi "
+#~ "înlocuite."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Folosiți partițiile pregătite"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Tastați aici pentru a testa tastatura"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Căutați rețele"
+
+#~ msgid "Power Off"
+#~ msgstr "Opriți calculatorul"

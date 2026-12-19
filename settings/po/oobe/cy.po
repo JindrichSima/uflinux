@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n "
 "== 3 ? 3 : n == 6 ? 4 : 5);\n"
 
+msgid "Restart"
+msgstr "Ailgychwyn"
+
+msgid "Shut down"
+msgstr "Cau i lawr"
+
 msgid "Installer request too large"
 msgstr "Gofyniad gosodwr yn rhy fawr"
 
@@ -284,20 +290,14 @@ msgstr "Cyfieithiad ar gael"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Symud · Enter Dewis · Esc Canslo"
 
-msgid "Type here to test your keyboard"
-msgstr "Teipiwch yma i brofi eich bysellfwrdd"
+msgid "Keyboard layout unavailable"
+msgstr "Dyluniad bysellfwrdd ar gael"
 
 msgid "Sign in with your new account to continue."
 msgstr "Mewngofnodwch â'ch cyfrif newydd i barhau."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Gosod"
-
-msgid "Power"
-msgstr "Pŵer"
-
-msgid "Restart"
-msgstr "Ailgychwyn"
 
 msgid "Choose your language to get started."
 msgstr "Dewiswch eich iaith i ddechrau."
@@ -328,14 +328,8 @@ msgstr "Rydych chi wedi gorffen."
 msgid "Your UFlinux desktop is ready."
 msgstr "Mae eich UFlinux desg yn barod."
 
-msgid "Connected"
-msgstr "Wedi'i gysylltu"
-
-msgid "Disconnected"
-msgstr "Wedi'i ddatgysylltu"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Pŵer"
 
 msgid "Regional preview"
 msgstr "Rhagolwg rhanbarthol"
@@ -364,29 +358,17 @@ msgstr "Chwiliwch yn ôl enw neu god"
 msgid "Clear search"
 msgstr "Clirio chwiliad"
 
-msgid "Keyboard layout unavailable"
-msgstr "Dyluniad bysellfwrdd ar gael"
-
 msgid "Partially translated · English fallback"
 msgstr "Wedi'i gyfieithu'n rhannol · Cefnogaeth Saesneg"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux bydd yn defnyddio Saesneg lle nad yw cyfieithiadau ar gael"
 
-msgid "Resume setup with the original user name"
-msgstr "Ailgychwyn y gosodiad gyda'r enw defnyddiwr gwreiddiol"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Dewiswch enw defnyddiwr nad yw eisoes yn cael ei ddefnyddio"
-
-msgid "Power Off"
-msgstr "Cau i lawr"
-
-msgid "Shut down"
-msgstr "Cau i lawr"
-
 msgid "Connections"
 msgstr "Cysylltiadau"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -397,8 +379,8 @@ msgstr "Rhwydweithio wedi'i analluogi"
 msgid "No network adapters found"
 msgstr "Ni chanfuwyd unrhyw addasyddion rhwydwaith"
 
-msgid "Refresh"
-msgstr "Adnewyddu"
+msgid "Scan"
+msgstr "Sganio"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Defnyddiwch y switsh caledwedd i alluogi Wi-Fi."
@@ -417,9 +399,6 @@ msgstr "Wi-Fi Mentrau…"
 
 msgid "Available networks"
 msgstr "Rhwydweithiau ar gael"
-
-msgid "Scan"
-msgstr "Sganio"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "Mae ConnMan yn ffurfweddu cysylltiadau gwifredig yn awtomatig."
@@ -442,20 +421,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Cysylltiad VPN"
 
+msgid "Connected"
+msgstr "Wedi'i gysylltu"
+
 msgid "Connecting…"
 msgstr "Yn cysylltu…"
 
 msgid "Connection failed"
 msgstr "Methiant cysylltiad"
 
+msgid "Disconnected"
+msgstr "Wedi'i ddatgysylltu"
+
 msgid "Remove"
 msgstr "Tynnu"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"Caiff {profile} ei dynnu o'r rhestr. Mae'r ffeil a fewnforiwyd yn aros lle "
+"mae, felly gallwch ei hychwanegu eto."
+
+msgid "Remove this VPN connection?"
+msgstr "Tynnu'r cysylltiad VPN hwn?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Mae gwerth [Interface] ar goll o'r cyfluniad"
 
 msgid "Open"
 msgstr "Agor"
 
 msgid "Import WireGuard configuration"
 msgstr "Mewnforio ffurfweddiad WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Methu darllen y cyfluniad"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Rhaid i'r cyfluniad fod yn destun UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Mae'r ffeil gyflunio yn rhy fawr"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; disgwyliwyd cyfluniad cleient WireGuard gydag [Interface] a [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Cadarnhau cysylltiad VPN"
@@ -464,6 +479,36 @@ msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
 "Adolygu'r twnnel cyn ei gadw. Mae ConnMan yn ei storio ac yn cysylltu ar alw."
+
+msgid "Name"
+msgstr "Enw"
+
+msgid "Endpoint host"
+msgstr "Gwesteiwr pen pwynt"
+
+msgid "Private key"
+msgstr "Allwedd breifat"
+
+msgid "Server public key"
+msgstr "Allwedd gyhoeddus y gweinydd"
+
+msgid "Tunnel address"
+msgstr "Cyfeiriad y twnel"
+
+msgid "Allowed IPs"
+msgstr "IP-au a ganiateir"
+
+msgid "Preshared key (optional)"
+msgstr "Allwedd rhag-rynran (dewisol)"
+
+msgid "Local port (optional)"
+msgstr "Porth lleol (dewisol)"
+
+msgid "Endpoint port (optional)"
+msgstr "Porth y pen cyrchfan (dewisol)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Eiliadau cadw'n fyw (dewisol)"
 
 msgid "Save VPN connection"
 msgstr "Cadw cysylltiad VPN"
@@ -483,6 +528,16 @@ msgstr "Ni chanfuwyd unrhyw Wi-Fi rhwydweithiau"
 msgid "No wired connections"
 msgstr "Dim cysylltiadau gwifrog"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} rhwydwaith arall heb ei restru"
+msgstr[1] "{count} rhwydwaith arall heb ei restru"
+msgstr[2] "{count} rwydwaith arall heb eu restru"
+msgstr[3] "{count} rhwydwaith arall heb eu restru"
+msgstr[4] "{count} rhwydwaith arall heb eu restru"
+msgstr[5] "{count} o rwydweithiau eraill heb eu restru"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi dilysu"
 
@@ -496,12 +551,31 @@ msgstr "Ymadrodd mynediad"
 msgid "Join hidden Wi-Fi"
 msgstr "Ymuno â Wi-Fi cudd"
 
+msgid "Network name (SSID)"
+msgstr "Enw'r rhwydwaith (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Gadewch y cyfrinair yn wag ar gyfer rhwydwaith agored. Mae angen enw'r "
 "rhwydwaith union."
+
+msgid "Connection"
+msgstr "Cysylltiad"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 presennol: {v4}\n"
+"IPv6 presennol: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ddim ar gael"
 
 msgid "Connect automatically"
 msgstr "Cysylltu'n awtomatig"
@@ -512,8 +586,33 @@ msgstr "Cyfeiriadau, DNS a phrocsi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Cyfeiriad IPv4"
+
+msgid "Netmask"
+msgstr "Masg rhwydwaith"
+
+msgid "IPv4 gateway"
+msgstr "Porth IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Cyfeiriad IPv6"
+
+msgid "Prefix length"
+msgstr "Hyd y rhagddodiad"
+
+msgid "IPv6 gateway"
+msgstr "Porth IPv6"
+
+msgid "DNS servers"
+msgstr "Gweinyddion DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Parthau chwilio"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -525,6 +624,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Procsi"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Gweinyddion dirprwy"
+
+msgid "Proxy exceptions"
+msgstr "Eithriadau dirprwy"
+
 msgid "Apply connection settings"
 msgstr "Cymhwyso gosodiadau cysylltu"
 
@@ -533,6 +641,38 @@ msgstr "Llwybrau ychwanegol…"
 
 msgid "Forget this connection"
 msgstr "Anghofio'r cysylltiad hwn"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"Caiff {network} ei hanghofio, ynghyd â'r cyfrinair a gedwir ar ei gyfer. "
+"Bydd angen i chi ei roi i mewn eto i ailgysylltu."
+
+msgid "Automatic (DHCP)"
+msgstr "Awtomatig (DHCP)"
+
+msgid "Manual"
+msgstr "Â llaw"
+
+msgid "Disabled"
+msgstr "Wedi'i analluogi"
+
+msgid "Automatic"
+msgstr "Awtomatig"
+
+msgid "Automatic (PAC)"
+msgstr "Awtomatig (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / tystysgrif"
 
 msgid "Additional routes"
 msgstr "Llwybrau ychwanegol"
@@ -544,11 +684,36 @@ msgstr ""
 "Cedwir llwybrau ar gyfer y cysylltiad hwn a'u hadfer pan fydd yn cysylltu. "
 "Dim ond llwybrau a grëwyd gan UFlinux Gosodiadau a dynnir."
 
+msgid "Reading the routes on this connection…"
+msgstr "Yn darllen llwybrau'r cysylltiad hwn…"
+
 msgid "Add route"
 msgstr "Ychwanegu llwybr"
 
 msgid "Save additional routes"
 msgstr "Cadw llwybrau ychwanegol"
+
+msgid "Every route needs a destination address."
+msgstr "Mae angen cyfeiriad cyrchfan ar bob llwybr."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Rhif cyfan yw metrig llwybr, e.e. 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+"Methwyd â darllen y llwybrau a gedwir eisoes ar gyfer y cysylltiad hwn."
+
+msgid "Read the saved routes again"
+msgstr "Darllen y llwybrau a gedwir eto"
+
+msgid "Destination (CIDR)"
+msgstr "Cyrchfan (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Porth (dewisol)"
+
+msgid "Metric"
+msgstr "Metrig"
 
 msgid "Remove route"
 msgstr "Tynnu llwybr"
@@ -574,6 +739,9 @@ msgstr "Dewis ffeil…"
 msgid "Import certificate or private key"
 msgstr "Mewnforio tystysgrif neu allwedd breifat"
 
+msgid "Cannot read certificate"
+msgstr "Methu darllen y dystysgrif"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Menter Wi-Fi"
 
@@ -584,16 +752,55 @@ msgstr ""
 "Mae dilysu gweinydd yn ofynnol. Ceisiwch y dystysgrif CA a pharth gweinydd "
 "gan eich gweinydd rhwydwaith."
 
+msgid "Network name"
+msgstr "Enw'r rhwydwaith"
+
 msgid "Authentication"
 msgstr "Dilysu"
+
+msgid "Identity"
+msgstr "Hunaniaeth"
+
+msgid "Anonymous identity (optional)"
+msgstr "Hunaniaeth anhysbys (dewisol)"
+
+msgid "Server domain"
+msgstr "Parth y gweinydd"
+
+msgid "CA certificate"
+msgstr "Tystysgrif CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Tystysgrif y cleient (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Allwedd y cleient (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Cyfrinair y allwedd (dewisol)"
 
 msgid "Save enterprise profile"
 msgstr "Cadw proffil mentraeth"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"Ar ôl cadw, sganiwch a chysylltwch gan ddefnyddio'r rhestr cysylltiadau. Bydd"
-" ConnMan yn rheoli'r cysylltiad; mae iwd yn darllen y proffil wedi'i "
+"Ar ôl cadw, sganiwch a chysylltwch gan ddefnyddio'r rhestr cysylltiadau. "
+"Bydd ConnMan yn rheoli'r cysylltiad; mae iwd yn darllen y proffil wedi'i "
 "amddiffyn."
+
+msgid "Resume setup with the original user name"
+msgstr "Ailgychwyn y gosodiad gyda'r enw defnyddiwr gwreiddiol"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Dewiswch enw defnyddiwr nad yw eisoes yn cael ei ddefnyddio"
+
+#~ msgid "Refresh"
+#~ msgstr "Adnewyddu"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Teipiwch yma i brofi eich bysellfwrdd"
+
+#~ msgid "Power Off"
+#~ msgstr "Cau i lawr"

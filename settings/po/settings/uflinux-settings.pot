@@ -117,6 +117,12 @@ msgstr ""
 msgid "Monitor controls"
 msgstr ""
 
+msgid "No monitor reports its capabilities to the display service."
+msgstr ""
+
+msgid "The display service has not answered, so no monitor is listed."
+msgstr ""
+
 msgid "The monitor is disconnected."
 msgstr ""
 
@@ -147,7 +153,34 @@ msgstr ""
 msgid "Monitor information"
 msgstr ""
 
+msgid "MCCS version"
+msgstr ""
+
+msgid "Product code"
+msgstr ""
+
+msgid "Firmware version"
+msgstr ""
+
+msgid "Current input"
+msgstr ""
+
+msgid "Desktop resolution and refresh rate"
+msgstr ""
+
+msgid "Desktop variable refresh rate"
+msgstr ""
+
+msgid "Desktop HDR status"
+msgstr ""
+
 msgid "Run"
+msgstr ""
+
+msgid "Change monitor setting?"
+msgstr ""
+
+msgid "The monitor may switch inputs, turn off, or reset its settings."
 msgstr ""
 
 msgid "Monitor setting applied."
@@ -168,22 +201,83 @@ msgstr ""
 msgid "Copy capabilities"
 msgstr ""
 
+msgid "The monitor has no readable profile controls"
+msgstr ""
+
 msgid "Open monitor profile"
+msgstr ""
+
+msgid "Choose a local profile file"
+msgstr ""
+
+msgid "Monitor profile is too large"
+msgstr ""
+
+msgid "Could not read the monitor profile"
+msgstr ""
+
+msgid "This profile is for a different monitor"
+msgstr ""
+
+msgid "Restore monitor profile?"
+msgstr ""
+
+#, rust-format
+msgid "Applied {applied} controls before the restore stopped. {error}"
+msgstr ""
+
+msgid "Read the current value"
+msgstr ""
+
+msgid "Write-only command"
 msgstr ""
 
 msgid "Save monitor data"
 msgstr ""
 
+msgid "Choose a local destination"
+msgstr ""
+
+msgid "Could not save monitor data"
+msgstr ""
+
 msgid "Graphics driver"
 msgstr ""
 
+msgid "Install the NVIDIA driver"
+msgstr ""
+
 msgid "GPU unlock"
+msgstr ""
+
+msgid "Restart into NVIDIA Standard to apply the GPU unlock setting."
 msgstr ""
 
 msgid "NVIDIA graphics cards"
 msgstr ""
 
 msgid "No NVIDIA graphics card was detected."
+msgstr ""
+
+msgid "NVIDIA graphics card"
+msgstr ""
+
+msgid "Supports the NVIDIA open kernel module"
+msgstr ""
+
+msgid "Nouveau recommended"
+msgstr ""
+
+msgid "GPU unlock working"
+msgstr ""
+
+msgid "GPU unlock disabled for this boot"
+msgstr ""
+
+msgid "GPU unlock failed or could not be verified"
+msgstr ""
+
+msgid "Technical details"
 msgstr ""
 
 msgid "Removal"
@@ -197,12 +291,103 @@ msgstr ""
 msgid "Remove driver and return to the stock kernel"
 msgstr ""
 
+msgid "No NVIDIA graphics card was detected in this machine."
+msgstr ""
+
+#, rust-format
+msgid ""
+"The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
+"for this computer."
+msgstr ""
+
+msgid ""
+"An NVIDIA graphics card was detected, but no NVIDIA driver is published for "
+"this computer."
+msgstr ""
+
+#, rust-format
+msgid ""
+"Your NVIDIA graphics card predates the Turing generation, so the open kernel "
+"module does not support it. UFlinux recommends staying on the open-source "
+"nouveau driver.{ids}"
+msgstr ""
+
+msgid ""
+"The NVIDIA open kernel module supports this graphics card. Installing it "
+"also installs the matching UFlinux kernel and switches the computer to it."
+msgstr ""
+
+msgid "The driver is installed. Restart to finish."
+msgstr ""
+
+#, rust-format
+msgid " on {count} graphics card"
+msgstr ""
+
+#, rust-format
+msgid " on {count} graphics cards"
+msgstr ""
+
+#, rust-format
+msgid "The NVIDIA driver{version} is in use{cards}."
+msgstr ""
+
+msgid "The driver is installed but its kernel modules are not loaded."
+msgstr ""
+
+#, rust-format
+msgid " version {version}"
+msgstr ""
+
+#, rust-format
+msgid " Cards that have to stay on nouveau: {ids}."
+msgstr ""
+
+msgid ""
+"The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
+"published for 64-bit x86 PCs, so this computer stays on the open-source "
+"nouveau driver."
+msgstr ""
+
+msgid ""
+"The open kernel module cannot drive every card in this machine, so the "
+"driver cannot be installed on it."
+msgstr ""
+
+msgid ""
+"The installed driver and the running kernel disagree. Restart the computer "
+"to finish."
+msgstr ""
+
+msgid ""
+"The stock UFlinux kernel stays installed, and the computer goes back to the "
+"open-source nouveau driver the next time it starts."
+msgstr ""
+
 msgid "CPU security"
+msgstr ""
+
+msgid "Running kernel"
+msgstr ""
+
+msgid "Automatic mitigations enabled"
+msgstr ""
+
+msgid "Mitigations disabled"
+msgstr ""
+
+msgid "Current status unknown"
 msgstr ""
 
 msgid ""
 "Disabling mitigations can expose sensitive information to untrusted code, "
 "including websites. Performance impact varies by processor and workload."
+msgstr ""
+
+msgid "Workarounds for CPU vulnerabilities"
+msgstr ""
+
+msgid "Restart to apply the new CPU security setting."
 msgstr ""
 
 msgid "Startup"
@@ -211,6 +396,30 @@ msgstr ""
 msgid ""
 "The boot menu provides access to recovery, verbose startup and firmware "
 "settings."
+msgstr ""
+
+msgid "The menu will appear at the next restart."
+msgstr ""
+
+msgid "The next restart will skip the menu."
+msgstr ""
+
+msgid "The boot entries could not be read."
+msgstr ""
+
+#, rust-format
+msgid "Configured: {state}. {detail}"
+msgstr ""
+
+#, rust-format
+msgid ""
+"Configured: {state}. The system is still running with the workarounds "
+"{running}; restart to apply the change."
+msgstr ""
+
+#, rust-format
+msgid ""
+"Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
 
 msgid "Internet"
@@ -225,10 +434,19 @@ msgstr ""
 msgid "No application installed"
 msgstr ""
 
+msgid "Choose an application by MIME type"
+msgstr ""
+
+msgid "Another MIME type"
+msgstr ""
+
 msgid "Enter a MIME type such as text/markdown."
 msgstr ""
 
 msgid "Choose application…"
+msgstr ""
+
+msgid "Enter a MIME type such as text/markdown"
 msgstr ""
 
 msgid "Choose default application"
@@ -240,13 +458,50 @@ msgstr ""
 msgid "Use this application"
 msgstr ""
 
+msgid "Synchronization"
+msgstr ""
+
+msgid "Automatic time is off"
+msgstr ""
+
+msgid "Time service stopped"
+msgstr ""
+
+msgid "Synchronized"
+msgstr ""
+
+msgid "Not synchronized yet"
+msgstr ""
+
+msgid "Status unknown"
+msgstr ""
+
 msgid "Time servers"
+msgstr ""
+
+msgid "Network and fallback servers"
+msgstr ""
+
+msgid "No time server is currently configured."
+msgstr ""
+
+#, rust-format
+msgid ""
+"{servers}\n"
+"ConnMan uses servers announced by the connected network first, then its "
+"configured fallback list."
 msgstr ""
 
 msgid "Time zone"
 msgstr ""
 
+msgid "Region / city"
+msgstr ""
+
 msgid "Apply time zone"
+msgstr ""
+
+msgid "Choose a date and enter the local time"
 msgstr ""
 
 msgid "Refresh clock status"
@@ -261,6 +516,27 @@ msgid "Local time"
 msgstr ""
 
 msgid "Set date and time"
+msgstr ""
+
+msgid "Invalid timezone"
+msgstr ""
+
+msgid "Invalid date or local time"
+msgstr ""
+
+msgid "Fill (crop)"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+msgid "Tile"
 msgstr ""
 
 msgid "Style"
@@ -278,13 +554,13 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-msgid "Fit"
-msgstr ""
-
 msgid "Add Picture…"
 msgstr ""
 
 msgid "Choose wallpaper"
+msgstr ""
+
+msgid "Choose a local image with a readable file name"
 msgstr ""
 
 msgid "Solid Color…"
@@ -305,13 +581,34 @@ msgstr ""
 msgid "Graphics"
 msgstr ""
 
+msgid "Distribution version"
+msgstr ""
+
+msgid "Installed memory"
+msgstr ""
+
+msgid "Available memory"
+msgstr ""
+
 msgid "Copy system information"
+msgstr ""
+
+msgid "System information copied"
 msgstr ""
 
 msgid "Refresh system information"
 msgstr ""
 
 msgid "Printing and scanning"
+msgstr ""
+
+msgid "Printing and scanning are not installed on this system."
+msgstr ""
+
+msgid "Printing is off. No print service is running and no port is open."
+msgstr ""
+
+msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
 
 msgid ""
@@ -355,10 +652,26 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#, rust-format
+msgid ""
+"{printer} will be removed from this computer, along with the queue set up "
+"for it. The printer itself is untouched, and adding it again is the same "
+"steps as the first time."
+msgstr ""
+
+msgid "Remove this printer?"
+msgstr ""
+
 msgid "Sharing and discovery"
 msgstr ""
 
 msgid "Find nearby printers and share yours on this network."
+msgstr ""
+
+msgid "Network discovery"
+msgstr ""
+
+msgid "Share printers on this network"
 msgstr ""
 
 msgid "No unconfigured devices were found."
@@ -388,16 +701,63 @@ msgid ""
 "support."
 msgstr ""
 
+msgid "Printer name"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Driver (optional)"
+msgstr ""
+
+msgid "Another discovered device…"
+msgstr ""
+
 msgid "Another discovered device"
+msgstr ""
+
+msgid "A printer name is required"
+msgstr ""
+
+msgid ""
+"Use 1 to 127 letters, digits, dot, underscore or hyphen, starting with a "
+"letter or digit"
+msgstr ""
+
+msgid "An address is required"
+msgstr ""
+
+msgid "The address cannot contain spaces"
 msgstr ""
 
 msgid "Desktop sharing"
 msgstr ""
 
+msgid "Pair devices and manage streaming clients"
+msgstr ""
+
 msgid "Connection settings"
 msgstr ""
 
+msgid "Remote Desktop and web ports"
+msgstr ""
+
+msgid "TLS certificate and private key"
+msgstr ""
+
+msgid "Video compression and hardware acceleration"
+msgstr ""
+
+msgid "Ready for pairing"
+msgstr ""
+
+msgid "Install uflinux-rds-moonlight to stream games"
+msgstr ""
+
 msgid "Moonlight (GameStream)"
+msgstr ""
+
+msgid "Enable Moonlight"
 msgstr ""
 
 msgid "Show PIN"
@@ -409,10 +769,49 @@ msgstr ""
 msgid "Refresh status"
 msgstr ""
 
+#, rust-format
+msgid ""
+"Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
+"{code}."
+msgstr ""
+
+msgid "Ready for Moonlight connections"
+msgstr ""
+
+msgid "Starting Wolf"
+msgstr ""
+
+msgid "Wolf unavailable"
+msgstr ""
+
+msgid "Moonlight is off"
+msgstr ""
+
+msgid "Install uflinux-rds-moonlight to use Moonlight."
+msgstr ""
+
+#, rust-format
+msgid "Pairing request from {client}"
+msgstr ""
+
 msgid "PIN shown in Moonlight"
 msgstr ""
 
 msgid "Enter client PIN"
+msgstr ""
+
+#, rust-format
+msgid "Revoke client {client}"
+msgstr ""
+
+msgid "The Remote Desktop service is not installed on this system."
+msgstr ""
+
+#, rust-format
+msgid "Remote Desktop is on, accepting connections on port {port}."
+msgstr ""
+
+msgid "Remote Desktop is off."
 msgstr ""
 
 msgid ""
@@ -425,12 +824,24 @@ msgid ""
 "non-standard port only hides the service."
 msgstr ""
 
+msgid "RDP port"
+msgstr ""
+
+msgid "Browser client port"
+msgstr ""
+
 msgid "Apply port settings"
+msgstr ""
+
+msgid "Browser client"
 msgstr ""
 
 msgid ""
 "The browser client is reached over HTTPS and never uses H.264, so it always "
 "falls back to QOI or RemoteFX."
+msgstr ""
+
+msgid "HTTPS for the browser client"
 msgstr ""
 
 msgid ""
@@ -446,6 +857,18 @@ msgstr ""
 msgid "Certificate"
 msgstr ""
 
+msgid "Certificate file"
+msgstr ""
+
+msgid "Choose certificate"
+msgstr ""
+
+msgid "Private key file"
+msgstr ""
+
+msgid "Choose private key"
+msgstr ""
+
 msgid ""
 "The service reads the key as its own user, so keep both files outside your "
 "home directory."
@@ -454,12 +877,29 @@ msgstr ""
 msgid "Apply certificate"
 msgstr ""
 
+msgid "A certificate file and a private key file are both required"
+msgstr ""
+
 msgid ""
 "H.264 gives the smoothest picture but only native clients use it. A browser "
 "client never negotiates H.264 and always falls back to QOI or RemoteFX."
 msgstr ""
 
+msgid "Allow H.264"
+msgstr ""
+
+msgid "Allow RemoteFX"
+msgstr ""
+
 msgid "Hardware acceleration"
+msgstr ""
+
+#, rust-format
+msgid "Hardware encoder detected: {device}."
+msgstr ""
+
+msgid ""
+"No hardware encoder found. H.264 uses the software encoder, which costs CPU."
 msgstr ""
 
 msgid "Sessions"
@@ -471,10 +911,29 @@ msgstr ""
 msgid "Maximum sessions"
 msgstr ""
 
+msgid "Connected now"
+msgstr ""
+
 msgid "Nobody is connected right now."
 msgstr ""
 
+msgid "Connected"
+msgstr ""
+
+msgid "Waiting for reconnect"
+msgstr ""
+
+msgid "Waiting for login"
+msgstr ""
+
 msgid "End session"
+msgstr ""
+
+msgid "Native client"
+msgstr ""
+
+#, rust-format
+msgid "{transport} · {codec} · connected {since}"
 msgstr ""
 
 msgid "Disconnect"
@@ -495,12 +954,27 @@ msgstr ""
 msgid "Screenshots"
 msgstr ""
 
+msgid "WebP (smaller files)"
+msgstr ""
+
+msgid "PNG (lossless)"
+msgstr ""
+
+msgid "Save location"
+msgstr ""
+
 msgid ""
 "Screenshots and recordings use the same folder. Clear the path to use the "
 "default."
 msgstr ""
 
 msgid "Choose save location"
+msgstr ""
+
+msgid "Enter an absolute folder path."
+msgstr ""
+
+msgid "Delay before capture (seconds)"
 msgstr ""
 
 msgid "Capture"
@@ -513,25 +987,67 @@ msgid ""
 "Window is for screenshots only. Recording asks you to select an area instead."
 msgstr ""
 
+msgid "Frame rate (frames per second)"
+msgstr ""
+
+msgid "Bitrate (kilobits per second)"
+msgstr ""
+
 msgid "Advanced"
 msgstr ""
 
 msgid "Codecs, container and color range"
 msgstr ""
 
+msgid "Video codec"
+msgstr ""
+
 msgid "Backend default"
+msgstr ""
+
+msgid "Audio codec"
+msgstr ""
+
+msgid "Frame rate mode"
+msgstr ""
+
+msgid "Colour range"
 msgstr ""
 
 msgid "Backend"
 msgstr ""
 
+msgid "GPU screen recorder"
+msgstr ""
+
+#, rust-format
+msgid ""
+"{state} — {formats} image formats, {codecs} codecs, {containers} containers"
+msgstr ""
+
 msgid "Available"
+msgstr ""
+
+msgid ""
+"Installed. Recording capabilities could not be detected for this session."
+msgstr ""
+
+msgid "Not installed. Install gpu-screen-recorder to record video."
+msgstr ""
+
+msgid "Checking the recorder…"
 msgstr ""
 
 msgid "Refresh"
 msgstr ""
 
 msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "Open the capture tool"
+msgstr ""
+
+msgid "Start a screen recording"
 msgstr ""
 
 msgid "Window snapping"
@@ -542,10 +1058,22 @@ msgid ""
 "tile. The very top edge still maximizes."
 msgstr ""
 
+msgid "Low"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
 msgid "Activation sensitivity"
 msgstr ""
 
 msgid "Window gaps"
+msgstr ""
+
+msgid "Space around snapped and maximized windows, in logical pixels"
 msgstr ""
 
 msgid "Layouts"
@@ -555,6 +1083,30 @@ msgid "New Layout"
 msgstr ""
 
 msgid "Restore Defaults"
+msgstr ""
+
+msgid "Restore default layouts and settings?"
+msgstr ""
+
+msgid "This will remove your custom layouts."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Move earlier"
+msgstr ""
+
+msgid "Move later"
+msgstr ""
+
+msgid "Delete layout?"
+msgstr ""
+
+msgid "Edit Layout"
+msgstr ""
+
+msgid "Custom layout"
 msgstr ""
 
 msgid "Layout name"
@@ -575,6 +1127,12 @@ msgstr ""
 msgid "Merge"
 msgstr ""
 
+msgid "Split vertically"
+msgstr ""
+
+msgid "Split horizontally"
+msgstr ""
+
 msgid "Position (%)"
 msgstr ""
 
@@ -587,14 +1145,1513 @@ msgstr ""
 msgid "Layouts changed. Reopen this editor."
 msgstr ""
 
+msgid "No Results"
+msgstr ""
+
+msgid "Try a different search."
+msgstr ""
+
+msgid "This setting is unavailable on this device."
+msgstr ""
+
+msgid "Applying…"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Search settings"
+msgstr ""
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr ""
+
+msgid "PNG"
+msgstr ""
+
+msgid "JPEG"
+msgstr ""
+
+msgid "WebP"
+msgstr ""
+
+msgid "Screen"
+msgstr ""
+
+msgid "Window (screenshots only)"
+msgstr ""
+
+msgid "Area"
+msgstr ""
+
+msgid "Very high"
+msgstr ""
+
+msgid "Ultra"
+msgstr ""
+
+msgid "Constant bitrate"
+msgstr ""
+
+msgid "Recommended for recording"
+msgstr ""
+
+msgid "Recommended for live streaming"
+msgstr ""
+
+msgid "No audio"
+msgstr ""
+
+msgid "System output"
+msgstr ""
+
+msgid "Microphone"
+msgstr ""
+
+msgid "System output and microphone"
+msgstr ""
+
+msgid "Constant"
+msgstr ""
+
+msgid "Variable"
+msgstr ""
+
+msgid "Sync to content"
+msgstr ""
+
+msgid "Limited"
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
+msgid "Self-signed"
+msgstr ""
+
+msgid "Custom certificate"
+msgstr ""
+
+msgid "Always use hardware"
+msgstr ""
+
+msgid "Software only"
+msgstr ""
+
+msgid "H.264 (hardware)"
+msgstr ""
+
+msgid "H.264 (software)"
+msgstr ""
+
+msgid "RemoteFX"
+msgstr ""
+
+msgid "QOI"
+msgstr ""
+
+msgid "QOI+zstd"
+msgstr ""
+
+msgid "Idle"
+msgstr ""
+
+msgid "Printing"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "USB"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Local"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Choose power-saver, balanced or performance"
+msgstr ""
+
+msgid "Choose mitigations off or auto"
+msgstr ""
+
+msgid "Choose boot-menu show or hide"
+msgstr ""
+
+msgid "Choose boot_menu menu or hidden"
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid "Shut down"
+msgstr ""
+
+msgid "Cannot encode system operation"
+msgstr ""
+
+msgid "This Computer"
+msgstr ""
+
+msgid "Recycle Bin"
+msgstr ""
+
+msgid "Text Document"
+msgstr ""
+
+msgid "Markdown Document"
+msgstr ""
+
+msgid "Web Page"
+msgstr ""
+
+msgid "CSV Table"
+msgstr ""
+
+msgid "JSON Document"
+msgstr ""
+
+msgid "Shell Script"
+msgstr ""
+
+msgid "OpenDocument Text"
+msgstr ""
+
+msgid "OpenDocument Spreadsheet"
+msgstr ""
+
+msgid "OpenDocument Presentation"
+msgstr ""
+
+msgid "Request too large"
+msgstr ""
+
+msgid "Missing value"
+msgstr ""
+
+msgid "Choose on or off"
+msgstr ""
+
+msgid "Specify a Bluetooth device path"
+msgstr ""
+
+msgid "Missing control"
+msgstr ""
+
+msgid ""
+"Use bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|"
+"set"
+msgstr ""
+
+msgid "Choose a power profile"
+msgstr ""
+
+msgid "Usage: uflinux-settingsctl mitigations status|on|off"
+msgstr ""
+
+msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
+msgstr ""
+
+msgid ""
+"Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
+"mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
+"status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|"
+"bluetooth status|vpn start|request|system-request < request.json"
+msgstr ""
+
+msgid "No user D-Bus session is available"
+msgstr ""
+
+#, rust-format
+msgid "Could not open Settings: {error}"
+msgstr ""
+
+msgid "Authentication Required"
+msgstr ""
+
+msgid "Authenticate"
+msgstr ""
+
+msgid "The desktop could not register its polkit agent for this session."
+msgstr ""
+
+msgid "UFlinux wallpaper"
+msgstr ""
+
+msgid "Could not create desktop shortcut"
+msgstr ""
+
+msgid "App pinned, but the desktop shortcut could not be moved to Trash"
+msgstr ""
+
+msgid "Invalid desktop provider reply"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Show in Files"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
+msgid "Desktop is shutting down"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Do Not Disturb"
+msgstr ""
+
+msgid "Clear All"
+msgstr ""
+
+msgid "No notifications"
+msgstr ""
+
+msgid "Dismiss notification"
+msgstr ""
+
+msgid "Expand"
+msgstr ""
+
+msgid "Mute banners from this app"
+msgstr ""
+
+msgid "Search apps and files"
+msgstr ""
+
+msgid "Search apps"
+msgstr ""
+
+msgid "Show 1 hidden icon"
+msgstr ""
+
+#, rust-format
+msgid "Show {count} hidden icons"
+msgstr ""
+
+msgid "Could not save taskbar launchers"
+msgstr ""
+
+msgid "Application unavailable"
+msgstr ""
+
+#, rust-format
+msgid "{id} could not be found. Right-click its icon to unpin it."
+msgstr ""
+
+msgid "Close window"
+msgstr ""
+
+msgid "New Window"
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Close all windows"
+msgstr ""
+
+msgid "UFlinux panel"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Search (Super+S)"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Overview (Super+Tab)"
+msgstr ""
+
+msgid "Show desktop (Super+D)"
+msgstr ""
+
+msgid "Hidden icons"
+msgstr ""
+
+msgid "Bluetooth off"
+msgstr ""
+
+msgid "Bluetooth on"
+msgstr ""
+
+#, rust-format
+msgid "Bluetooth · {count} connected"
+msgstr ""
+
+msgid "Date and time"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Previous window"
+msgstr ""
+
+msgid "Next window"
+msgstr ""
+
+msgid "Stop recording"
+msgstr ""
+
+msgid "Pause recording"
+msgstr ""
+
+msgid "Starting…"
+msgstr ""
+
+#, rust-format
+msgid "Software  {time}"
+msgstr ""
+
+msgid "Stop recording (software H.264)"
+msgstr ""
+
+msgid "Capture worker stopped"
+msgstr ""
+
+msgid "Window tracker stopped"
+msgstr ""
+
+msgid "Foreign-toplevel management is unavailable"
+msgstr ""
+
+msgid "Foreign-toplevel management stopped"
+msgstr ""
+
+msgid "Invalid item service or path"
+msgstr ""
+
+msgid "Too many tray items"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Bluetooth"
+msgstr ""
+
+msgid "Displays"
+msgstr ""
+
+msgid "Sound"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Default Applications"
+msgstr ""
+
+msgid "Language & Region"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Window Tiling"
+msgstr ""
+
+msgid "Screen Capture"
+msgstr ""
+
+msgid "Remote Desktop"
+msgstr ""
+
+msgid "NVIDIA Graphics"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Power mode saved"
+msgstr ""
+
+msgid "Device profile saved"
+msgstr ""
+
+msgid "Appearance saved"
+msgstr ""
+
+msgid "Recorder settings saved"
+msgstr ""
+
+msgid "Time zone updated"
+msgstr ""
+
+msgid "Clock updated"
+msgstr ""
+
+msgid "Kernel mitigations updated"
+msgstr ""
+
+msgid "Boot menu updated"
+msgstr ""
+
+msgid "The settings service is unavailable."
+msgstr ""
+
+msgid ""
+"The settings service could not start. Check the session D-Bus and service "
+"package."
+msgstr ""
+
+#, rust-format
+msgid "Could not start desktop authorization agent: {error}"
+msgstr ""
+
+msgid "Loading settings…"
+msgstr ""
+
+msgid "Administrator authorization"
+msgstr ""
+
+msgid "Display language"
+msgstr ""
+
+msgid "Regional formats"
+msgstr ""
+
+msgid "Keyboard layout"
+msgstr ""
+
+msgid "Follow display language"
+msgstr ""
+
+msgid "Regional preview"
+msgstr ""
+
+msgid "Number"
+msgstr ""
+
+msgid "Short date"
+msgstr ""
+
+msgid "Long date"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Test the selected keyboard layout"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+msgid "Search by name or code"
+msgstr ""
+
+msgid "No matches"
+msgstr ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Keyboard layout unavailable"
+msgstr ""
+
+msgid "Translation available"
+msgstr ""
+
+msgid "Partially translated · English fallback"
+msgstr ""
+
+msgid "UFlinux will use English where translations are unavailable"
+msgstr ""
+
+msgid "Output"
+msgstr ""
+
+msgid "Input"
+msgstr ""
+
+msgid "Audio is unavailable or still starting."
+msgstr ""
+
+msgid "No input devices"
+msgstr ""
+
+msgid "No output devices"
+msgstr ""
+
+msgid "Choose a device"
+msgstr ""
+
+msgid "Mute microphone"
+msgstr ""
+
+msgid "Mute output"
+msgstr ""
+
+msgid "Input volume"
+msgstr ""
+
+msgid "Output volume"
+msgstr ""
+
+msgid "Device profiles"
+msgstr ""
+
+msgid "Applications"
+msgstr ""
+
+msgid "Applications using this device will appear here."
+msgstr ""
+
+msgid "Mute application"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Balance (left → right)"
+msgstr ""
+
+msgid "Port"
+msgstr ""
+
+msgid "Choose input device"
+msgstr ""
+
+msgid "Choose output device"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "(selected)"
+msgstr ""
+
+msgid "Search for Devices…"
+msgstr ""
+
+msgid "Show unnamed devices"
+msgstr ""
+
+msgid "No devices to show"
+msgstr ""
+
+msgid "Looking for nearby devices…"
+msgstr ""
+
+msgid "No Bluetooth adapter found"
+msgstr ""
+
+msgid "Use the hardware switch to unblock Bluetooth"
+msgstr ""
+
+msgid "Turn on Bluetooth to connect your devices"
+msgstr ""
+
+msgid "Waiting for Bluetooth service…"
+msgstr ""
+
+msgid "Radio off · check airplane mode"
+msgstr ""
+
+msgid "No devices connected"
+msgstr ""
+
+#, rust-format
+msgid "Connected · {count}"
+msgstr ""
+
+#, rust-format
+msgid "{count} device connected"
+msgid_plural "{count} devices connected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Stop Scanning"
+msgstr ""
+
+msgid "Stop Receiving"
+msgstr ""
+
+msgid "Receive Files"
+msgstr ""
+
+#, rust-format
+msgid "Pairing with {device}"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "Accepting requests from paired devices for 10 minutes."
+msgstr ""
+
+msgid "Save to Downloads"
+msgstr ""
+
+msgid "Unlock…"
+msgstr ""
+
+msgid "Unlock Watch"
+msgstr ""
+
+msgid ""
+"Enter the existing 32-digit watch key, or leave blank to use a key saved in "
+"Secret Service."
+msgstr ""
+
+msgid "Save in Secret Service"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Watch key"
+msgstr ""
+
+msgid "Set Up…"
+msgstr ""
+
+msgid "Manage…"
+msgstr ""
+
+msgid "Watch notifications"
+msgstr ""
+
+msgid "Choose…"
+msgstr ""
+
+msgid "Watch Notifications"
+msgstr ""
+
+msgid ""
+"Enter the desktop IDs of apps to forward, separated by commas. Leave blank "
+"to turn forwarding off. Notifications are paused while locked or in Do Not "
+"Disturb."
+msgstr ""
+
+msgid "Apps"
+msgstr ""
+
+msgid "App name"
+msgstr ""
+
+msgid "App and title"
+msgstr ""
+
+msgid "Title and preview"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+#, rust-format
+msgid "Device module · {module}"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Remove Trust"
+msgstr ""
+
+msgid "Trust Device"
+msgstr ""
+
+msgid "Forget Device…"
+msgstr ""
+
+msgid "Forget Device?"
+msgstr ""
+
+msgid ""
+"This removes pairing and saved preferences. You will need to pair again."
+msgstr ""
+
+msgid "Forget Device"
+msgstr ""
+
+msgid "Send via Bluetooth"
+msgstr ""
+
+#, rust-format
+msgid "Choose a paired device for {count} file(s)"
+msgstr ""
+
+msgid "Turn Bluetooth on and pair a device first."
+msgstr ""
+
+msgid "Device no longer available"
+msgstr ""
+
+msgid "Refresh device controls"
+msgstr ""
+
+msgid "Device controls unavailable"
+msgstr ""
+
+msgid "Set Default"
+msgstr ""
+
+msgid "Unmute"
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "Refresh live readings"
+msgstr ""
+
+msgid "Reading activity…"
+msgstr ""
+
+msgid "No reading available"
+msgstr ""
+
+msgid "Activity"
+msgstr ""
+
+msgid "Synced to folder"
+msgstr ""
+
+msgid "Could not sync to folder"
+msgstr ""
+
+msgid "Step history"
+msgstr ""
+
+msgid "Recent sensor readings"
+msgstr ""
+
+msgid "More Settings…"
+msgstr ""
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Nearby"
+msgstr ""
+
+msgid "Pair"
+msgstr ""
+
+msgid "Presets"
+msgstr ""
+
+#, rust-format
+msgid "Last connected · {time}"
+msgstr ""
+
+msgid "Send Files…"
+msgstr ""
+
+msgid "Select up to 64 local files"
+msgstr ""
+
+msgid "Preferences…"
+msgstr ""
+
+msgid "Manage Device…"
+msgstr ""
+
+msgid "Device Preferences"
+msgstr ""
+
+msgid "Connect when Bluetooth starts"
+msgstr ""
+
+msgid "Keep 30 days of steps locally"
+msgstr ""
+
+msgid "Keep the last 96 sensor samples"
+msgstr ""
+
+msgid "Change folder…"
+msgstr ""
+
+msgid "Choose folder…"
+msgstr ""
+
+msgid "Sync latest readings to a folder"
+msgstr ""
+
+msgid "Sync readings"
+msgstr ""
+
+msgid ""
+"Opening activity reads the watch once. Folder sync replaces a JSON file with "
+"the latest readings. Anyone with access to that folder may see them. Turning "
+"sync off leaves exported files in place."
+msgstr ""
+
+msgid "Low battery alert (%)"
+msgstr ""
+
+msgid "Set the alert to zero to turn it off."
+msgstr ""
+
+msgid "Connection rules"
+msgstr ""
+
+msgid "Power profile"
+msgstr ""
+
+msgid "Use as audio output"
+msgstr ""
+
+msgid "Set volume (%)"
+msgstr ""
+
+msgid "Pause media on disconnect"
+msgstr ""
+
+msgid "Taskbar controls"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "New preset name"
+msgstr ""
+
+msgid "Save current controls"
+msgstr ""
+
+msgid "Apply on connection"
+msgstr ""
+
+msgid "Playback applications"
+msgstr ""
+
+msgid "Route here"
+msgstr ""
+
+msgid "No preset"
+msgstr ""
+
+msgid ""
+"Play audio in an app to list it here. A linked preset applies when playback "
+"opens. The connection preset returns when the last matching stream closes."
+msgstr ""
+
+msgid "Display layout"
+msgstr ""
+
+msgid "Display configuration unavailable"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Resolution and refresh rate"
+msgstr ""
+
+msgid "Scale"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "90°"
+msgstr ""
+
+msgid "180°"
+msgstr ""
+
+msgid "270°"
+msgstr ""
+
+msgid "Flipped"
+msgstr ""
+
+msgid "Flipped 90°"
+msgstr ""
+
+msgid "Flipped 180°"
+msgstr ""
+
+msgid "Flipped 270°"
+msgstr ""
+
+msgid "Orientation"
+msgstr ""
+
+msgid "Variable refresh rate"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Horizontal position"
+msgstr ""
+
+msgid "Vertical position"
+msgstr ""
+
+msgid "Apply display settings"
+msgstr ""
+
+msgid "Brightness"
+msgstr ""
+
+msgid "No controllable backlight or DDC/CI display detected."
+msgstr ""
+
+#, rust-format
+msgid ""
+"The previous configuration returns automatically in {count} second if you do "
+"not confirm."
+msgid_plural ""
+"The previous configuration returns automatically in {count} seconds if you "
+"do not confirm."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Keep these display settings?"
+msgstr ""
+
+msgid "Keep settings"
+msgstr ""
+
+msgid "Revert"
+msgstr ""
+
+msgid "The new settings stay until they revert on their own in a few seconds."
+msgstr ""
+
+msgid "Bluetooth Settings…"
+msgstr ""
+
+msgid "Sound Settings…"
+msgstr ""
+
+msgid "Power Settings…"
+msgstr ""
+
+msgid "Network Settings…"
+msgstr ""
+
+msgid "More options"
+msgstr ""
+
+msgid "Connections"
+msgstr ""
+
 msgid "Wi-Fi"
+msgstr ""
+
+msgid "Ethernet"
+msgstr ""
+
+msgid "VPN"
+msgstr ""
+
+msgid "Network unavailable"
+msgstr ""
+
+msgid "Networking disabled"
+msgstr ""
+
+msgid "No network adapters found"
+msgstr ""
+
+msgid "Scan"
+msgstr ""
+
+msgid "Use the hardware switch to enable Wi-Fi."
+msgstr ""
+
+msgid "Wi-Fi is blocked. Turn Wi-Fi on to reconnect."
+msgstr ""
+
+msgid "Wi-Fi disabled"
+msgstr ""
+
+msgid "Join hidden network…"
+msgstr ""
+
+msgid "Enterprise Wi-Fi…"
+msgstr ""
+
+msgid "Available networks"
+msgstr ""
+
+msgid "ConnMan configures wired connections automatically."
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Start VPN service"
+msgstr ""
+
+msgid "Import WireGuard configuration…"
+msgstr ""
+
+msgid ""
+"No VPN connections yet. Import a WireGuard client configuration to add one."
+msgstr ""
+
+msgid "VPN connection"
+msgstr ""
+
+msgid "Connecting…"
+msgstr ""
+
+msgid "Connection failed"
+msgstr ""
+
+msgid "Disconnected"
+msgstr ""
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+
+msgid "Remove this VPN connection?"
+msgstr ""
+
+msgid "The configuration is missing a [Interface] value"
+msgstr ""
+
+msgid "Import WireGuard configuration"
+msgstr ""
+
+msgid "Cannot read the configuration"
+msgstr ""
+
+msgid "The configuration must be UTF-8 text"
+msgstr ""
+
+msgid "The configuration file is too large"
+msgstr ""
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+
+msgid "Confirm VPN connection"
+msgstr ""
+
+msgid ""
+"Review the tunnel before saving. ConnMan stores it and connects on demand."
+msgstr ""
+
+msgid "Endpoint host"
+msgstr ""
+
+msgid "Private key"
+msgstr ""
+
+msgid "Server public key"
+msgstr ""
+
+msgid "Tunnel address"
+msgstr ""
+
+msgid "Allowed IPs"
+msgstr ""
+
+msgid "Preshared key (optional)"
+msgstr ""
+
+msgid "Local port (optional)"
+msgstr ""
+
+msgid "Endpoint port (optional)"
+msgstr ""
+
+msgid "Keepalive seconds (optional)"
+msgstr ""
+
+msgid "Save VPN connection"
+msgstr ""
+
+msgid "Unnamed / hidden network"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "No Wi-Fi networks found"
+msgstr ""
+
+msgid "No wired connections"
+msgstr ""
+
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Wi-Fi authentication"
+msgstr ""
+
+#, rust-format
+msgid "Connect to {network}"
+msgstr ""
+
+msgid "Passphrase"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Join hidden Wi-Fi"
+msgstr ""
+
+msgid "Network name (SSID)"
+msgstr ""
+
+msgid ""
+"Leave the password empty for an open network. The exact network name is "
+"required."
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+msgid "Connect automatically"
+msgstr ""
+
+msgid "Addresses, DNS and proxy"
+msgstr ""
+
+msgid "IPv4"
+msgstr ""
+
+msgid "IPv4 address"
+msgstr ""
+
+msgid "Netmask"
+msgstr ""
+
+msgid "IPv4 gateway"
+msgstr ""
+
+msgid "IPv6"
+msgstr ""
+
+msgid "IPv6 address"
+msgstr ""
+
+msgid "Prefix length"
+msgstr ""
+
+msgid "IPv6 gateway"
+msgstr ""
+
+msgid "DNS servers"
+msgstr ""
+
+msgid "Search domains"
+msgstr ""
+
+msgid ""
+"Leave DNS and search domains empty to use the network’s automatic "
+"configuration."
+msgstr ""
+
+msgid "Proxy"
+msgstr ""
+
+msgid "PAC URL"
+msgstr ""
+
+msgid "Proxy servers"
+msgstr ""
+
+msgid "Proxy exceptions"
+msgstr ""
+
+msgid "Apply connection settings"
+msgstr ""
+
+msgid "Additional routes…"
+msgstr ""
+
+msgid "Forget this connection"
+msgstr ""
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+
+msgid "Automatic (DHCP)"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Automatic (PAC)"
+msgstr ""
+
+msgid "PEAP / MSCHAPv2"
+msgstr ""
+
+msgid "TTLS / PAP"
+msgstr ""
+
+msgid "TLS / certificate"
+msgstr ""
+
+msgid "Additional routes"
+msgstr ""
+
+msgid ""
+"Routes are saved for this connection and restored when it connects. Only "
+"routes created by UFlinux Settings are removed."
+msgstr ""
+
+msgid "Reading the routes on this connection…"
+msgstr ""
+
+msgid "Add route"
+msgstr ""
+
+msgid "Save additional routes"
+msgstr ""
+
+msgid "Every route needs a destination address."
+msgstr ""
+
+msgid "A route metric is a whole number, such as 100."
+msgstr ""
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+
+msgid "Read the saved routes again"
+msgstr ""
+
+msgid "Destination (CIDR)"
+msgstr ""
+
+msgid "Gateway (optional)"
+msgstr ""
+
+msgid "Metric"
+msgstr ""
+
+msgid "Remove route"
+msgstr ""
+
+#, rust-format
+msgid "{destination}/{prefix} via {gateway} · metric {metric}"
+msgstr ""
+
+msgid "No active routes for this interface."
+msgstr ""
+
+#, rust-format
+msgid ""
+"Active routes:\n"
+"{routes}"
+msgstr ""
+
+msgid "Choose file…"
+msgstr ""
+
+msgid "Import certificate or private key"
+msgstr ""
+
+msgid "Cannot read certificate"
+msgstr ""
+
+msgid "Enterprise Wi-Fi"
+msgstr ""
+
+msgid ""
+"Server verification is required. Obtain the CA certificate and server domain "
+"from your network administrator."
+msgstr ""
+
+msgid "Network name"
+msgstr ""
+
+msgid "Authentication"
+msgstr ""
+
+msgid "Identity"
+msgstr ""
+
+msgid "Anonymous identity (optional)"
+msgstr ""
+
+msgid "Server domain"
+msgstr ""
+
+msgid "CA certificate"
+msgstr ""
+
+msgid "Client certificate (TLS)"
+msgstr ""
+
+msgid "Client key (TLS)"
+msgstr ""
+
+msgid "Key password (optional)"
+msgstr ""
+
+msgid "Save enterprise profile"
+msgstr ""
+
+msgid ""
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
+msgstr ""
+
+msgid "Power mode"
+msgstr ""
+
+msgid "Reduce energy use and extend battery life."
+msgstr ""
+
+msgid "Balance energy use and responsiveness."
+msgstr ""
+
+msgid "Favor speed at the cost of higher power use."
+msgstr ""
+
+msgid "Power profiles are unavailable."
+msgstr ""
+
+msgid "Power button"
+msgstr ""
+
+msgid "Suspend"
+msgstr ""
+
+msgid "Do nothing"
+msgstr ""
+
+msgid "When plugged in"
+msgstr ""
+
+msgid "When on battery"
+msgstr ""
+
+msgid "Apply power button settings"
+msgstr ""
+
+msgid "Choose what the power button does for each power source."
+msgstr ""
+
+msgid ""
+"Suspend is unavailable on this hardware. Power-button handling is also "
+"unavailable."
+msgstr ""
+
+msgid ""
+"Suspend is unavailable on this hardware. Choose Shut down or Do nothing for "
+"each power source."
+msgstr ""
+
+msgid ""
+"Power-button handling is not running or this device has no supported input "
+"event."
+msgstr ""
+
+msgid ""
+"System sleep and shutdown inhibitors are respected. Changes require "
+"administrator authorization."
+msgstr ""
+
+msgid "Dim, turn off displays or suspend"
+msgstr ""
+
+msgid ""
+"Minutes until each action. Set zero to disable. The live session skips "
+"automatic suspend."
+msgstr ""
+
+msgid "Dim backlight"
+msgstr ""
+
+msgid "Turn off displays"
+msgstr ""
+
+msgid "Minutes"
+msgstr ""
+
+msgid "Suspend is unavailable on this system."
+msgstr ""
+
+msgid "Apply inactivity settings"
+msgstr ""
+
+msgid "On battery"
+msgstr ""
+
+msgid "External power"
+msgstr ""
+
+msgid "Charging"
+msgstr ""
+
+msgid "Discharging"
+msgstr ""
+
+msgid "Not charging"
+msgstr ""
+
+msgid "Unknown charge"
+msgstr ""
+
+msgid "Power saver"
+msgstr ""
+
+msgid "Balanced"
 msgstr ""
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
-msgstr ""
-
-msgid "Ethernet"
 msgstr ""
 
 msgid "wired lan internet dns proxy ip address routes"
@@ -612,9 +2669,6 @@ msgstr ""
 msgid "send transfer obex sharing"
 msgstr ""
 
-msgid "VPN"
-msgstr ""
-
 msgid "wireguard import tunnel"
 msgstr ""
 
@@ -624,61 +2678,31 @@ msgstr ""
 msgid "monitors screen position layout drag"
 msgstr ""
 
-msgid "Resolution and refresh rate"
-msgstr ""
-
 msgid "screen frequency hz"
-msgstr ""
-
-msgid "Scale"
 msgstr ""
 
 msgid "zoom dpi size"
 msgstr ""
 
-msgid "Orientation"
-msgstr ""
-
 msgid "rotation rotate"
-msgstr ""
-
-msgid "Variable refresh rate"
 msgstr ""
 
 msgid "vrr adaptive sync"
 msgstr ""
 
-msgid "Brightness"
-msgstr ""
-
 msgid "backlight ddc"
-msgstr ""
-
-msgid "Output volume"
 msgstr ""
 
 msgid "sound speakers headphones mute balance playback"
 msgstr ""
 
-msgid "Microphone"
-msgstr ""
-
 msgid "sound mic input volume mute recording"
-msgstr ""
-
-msgid "Mute microphone"
 msgstr ""
 
 msgid "mic input"
 msgstr ""
 
-msgid "Mute output"
-msgstr ""
-
 msgid "sound speakers"
-msgstr ""
-
-msgid "Device profiles"
 msgstr ""
 
 msgid "sound cards output"
@@ -696,13 +2720,7 @@ msgstr ""
 msgid "charge energy"
 msgstr ""
 
-msgid "Power mode"
-msgstr ""
-
 msgid "saver balanced performance profile tlp"
-msgstr ""
-
-msgid "Power button"
 msgstr ""
 
 msgid "press shutdown suspend"
@@ -781,19 +2799,10 @@ msgstr ""
 msgid "mime associations extensions"
 msgstr ""
 
-msgid "Display language"
-msgstr ""
-
 msgid "language locale translation"
 msgstr ""
 
-msgid "Regional formats"
-msgstr ""
-
 msgid "region date number format currency"
-msgstr ""
-
-msgid "Keyboard layout"
 msgstr ""
 
 msgid "keyboard layout variant input"
@@ -827,9 +2836,6 @@ msgid "Image fit"
 msgstr ""
 
 msgid "crop stretch tile"
-msgstr ""
-
-msgid "Search"
 msgstr ""
 
 msgid "files apps launcher box icon hidden"
@@ -976,9 +2982,6 @@ msgstr ""
 msgid "screenshot png webp jpeg"
 msgstr ""
 
-msgid "Save location"
-msgstr ""
-
 msgid "screenshot folder recording directory path"
 msgstr ""
 
@@ -1111,980 +3114,49 @@ msgstr ""
 msgid "renderer displays monitors"
 msgstr ""
 
-msgid "No Results"
-msgstr ""
-
-msgid "Try a different search."
-msgstr ""
-
-msgid "Settings"
-msgstr ""
-
-msgid "Search settings"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "PNG"
-msgstr ""
-
-msgid "JPEG"
-msgstr ""
-
-msgid "WebP"
-msgstr ""
-
-msgid "Screen"
-msgstr ""
-
-msgid "Window (screenshots only)"
-msgstr ""
-
-msgid "Area"
-msgstr ""
-
-msgid "Medium"
-msgstr ""
-
-msgid "High"
-msgstr ""
-
-msgid "Very high"
-msgstr ""
-
-msgid "Ultra"
-msgstr ""
-
-msgid "Constant bitrate"
-msgstr ""
-
-msgid "Recommended for recording"
-msgstr ""
-
-msgid "Recommended for live streaming"
-msgstr ""
-
-msgid "No audio"
-msgstr ""
-
-msgid "System output"
-msgstr ""
-
-msgid "System output and microphone"
-msgstr ""
-
-msgid "Constant"
-msgstr ""
-
-msgid "Variable"
-msgstr ""
-
-msgid "Sync to content"
-msgstr ""
-
-msgid "Limited"
-msgstr ""
-
-msgid "Full"
-msgstr ""
-
-msgid "Self-signed"
-msgstr ""
-
-msgid "Custom certificate"
-msgstr ""
-
-msgid "Always use hardware"
-msgstr ""
-
-msgid "Software only"
-msgstr ""
-
-msgid "H.264 (hardware)"
-msgstr ""
-
-msgid "H.264 (software)"
-msgstr ""
-
-msgid "RemoteFX"
-msgstr ""
-
-msgid "QOI"
-msgstr ""
-
-msgid "QOI+zstd"
-msgstr ""
-
-msgid "Idle"
-msgstr ""
-
-msgid "Printing"
-msgstr ""
-
-msgid "Stopped"
-msgstr ""
-
-msgid "Unknown"
-msgstr ""
-
-msgid "USB"
-msgstr ""
-
-msgid "Local"
-msgstr ""
-
-msgid "Other"
-msgstr ""
-
-msgid "Restart"
-msgstr ""
-
-msgid "Shut down"
-msgstr ""
-
-msgid "This Computer"
-msgstr ""
-
-msgid "Recycle Bin"
-msgstr ""
-
-msgid "Text Document"
-msgstr ""
-
-msgid "Markdown Document"
-msgstr ""
-
-msgid "Web Page"
-msgstr ""
-
-msgid "CSV Table"
-msgstr ""
-
-msgid "JSON Document"
-msgstr ""
-
-msgid "Shell Script"
-msgstr ""
-
-msgid "OpenDocument Text"
-msgstr ""
-
-msgid "OpenDocument Spreadsheet"
-msgstr ""
-
-msgid "OpenDocument Presentation"
-msgstr ""
-
-msgid "Request too large"
-msgstr ""
-
-msgid "Missing value"
-msgstr ""
-
-msgid "Choose on or off"
-msgstr ""
-
-msgid "Specify a Bluetooth device path"
-msgstr ""
-
-msgid "Missing control"
-msgstr ""
-
-msgid ""
-"Use bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|"
-"set"
-msgstr ""
-
-msgid "Choose a power profile"
-msgstr ""
-
-msgid "Usage: uflinux-settingsctl mitigations status|on|off"
-msgstr ""
-
-msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
-msgstr ""
-
-msgid ""
-"Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
-"mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
-"status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|"
-"bluetooth status|vpn start|request|system-request < request.json"
-msgstr ""
-
-msgid "Authentication Required"
-msgstr ""
-
-msgid "Authenticate"
-msgstr ""
-
-msgid "UFlinux wallpaper"
-msgstr ""
-
-msgid "Could not create desktop shortcut"
-msgstr ""
-
-msgid "App pinned, but the desktop shortcut could not be moved to Trash"
-msgstr ""
-
-msgid "Open"
-msgstr ""
-
-msgid "Show in Files"
-msgstr ""
-
-msgid "Move to Trash"
-msgstr ""
-
-msgid "Notifications"
-msgstr ""
-
-msgid "Do Not Disturb"
-msgstr ""
-
-msgid "Clear All"
-msgstr ""
-
-msgid "No notifications"
-msgstr ""
-
-msgid "Dismiss notification"
-msgstr ""
-
-msgid "Expand"
-msgstr ""
-
-msgid "Mute banners from this app"
-msgstr ""
-
-msgid "Search apps and files"
-msgstr ""
-
-msgid "Search apps"
-msgstr ""
-
-msgid "Could not save taskbar launchers"
-msgstr ""
-
-msgid "Close window"
-msgstr ""
-
-msgid "Close all windows"
-msgstr ""
-
-msgid "UFlinux panel"
-msgstr ""
-
-msgid "Start"
-msgstr ""
-
-msgid "Search (Super+S)"
-msgstr ""
-
-msgid "Overview (Super+Tab)"
-msgstr ""
-
-msgid "Show desktop (Super+D)"
-msgstr ""
-
-msgid "Hidden icons"
-msgstr ""
-
-msgid "Date and time"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Stop recording"
-msgstr ""
-
-msgid "Pause recording"
-msgstr ""
-
-msgid "Starting…"
-msgstr ""
-
-msgid "Stop recording (software H.264)"
-msgstr ""
-
-msgid "Loading…"
-msgstr ""
-
-msgid "Bluetooth"
-msgstr ""
-
-msgid "Displays"
-msgstr ""
-
-msgid "Sound"
-msgstr ""
-
-msgid "Power"
-msgstr ""
-
-msgid "Performance"
-msgstr ""
-
-msgid "Default Applications"
-msgstr ""
-
-msgid "Language & Region"
-msgstr ""
-
-msgid "Appearance"
-msgstr ""
-
-msgid "Desktop"
-msgstr ""
-
-msgid "Window Tiling"
-msgstr ""
-
-msgid "Screen Capture"
-msgstr ""
-
-msgid "Remote Desktop"
-msgstr ""
-
-msgid "NVIDIA Graphics"
-msgstr ""
-
-msgid "About"
-msgstr ""
-
-msgid "Loading settings…"
-msgstr ""
-
-msgid "Administrator authorization"
-msgstr ""
-
-msgid "Follow display language"
-msgstr ""
-
-msgid "Regional preview"
-msgstr ""
-
-msgid "Number"
-msgstr ""
-
-msgid "Short date"
-msgstr ""
-
-msgid "Long date"
-msgstr ""
-
-msgid "Time"
-msgstr ""
-
-msgid "Test the selected keyboard layout"
-msgstr ""
-
-msgid "Select"
-msgstr ""
-
-msgid "Search by name or code"
-msgstr ""
-
-msgid "No matches"
-msgstr ""
-
-msgid "Clear search"
-msgstr ""
-
-msgid "Keyboard layout unavailable"
-msgstr ""
-
-msgid "Translation available"
-msgstr ""
-
-msgid "Partially translated · English fallback"
-msgstr ""
-
-msgid "UFlinux will use English where translations are unavailable"
-msgstr ""
-
-msgid "Output"
-msgstr ""
-
-msgid "Input"
-msgstr ""
-
-msgid "Audio is unavailable or still starting."
-msgstr ""
-
-msgid "No input devices"
-msgstr ""
-
-msgid "No output devices"
-msgstr ""
-
-msgid "Choose a device"
-msgstr ""
-
-msgid "Input volume"
-msgstr ""
-
-msgid "Applications using this device will appear here."
-msgstr ""
-
-msgid "Applications"
-msgstr ""
-
-msgid "Mute application"
-msgstr ""
-
-msgid "Port"
-msgstr ""
-
-msgid "Choose input device"
-msgstr ""
-
-msgid "Choose output device"
-msgstr ""
-
-msgid "Back"
-msgstr ""
-
-msgid "(selected)"
-msgstr ""
-
-msgid "Add Device…"
-msgstr ""
-
-msgid "Show unnamed devices"
-msgstr ""
-
-msgid "No devices to show"
-msgstr ""
-
-msgid "Looking for nearby devices…"
-msgstr ""
-
-msgid "No Bluetooth adapter found"
-msgstr ""
-
-msgid "Use the hardware switch to unblock Bluetooth"
-msgstr ""
-
-msgid "Turn on Bluetooth to connect your devices"
-msgstr ""
-
-msgid "Waiting for Bluetooth service…"
-msgstr ""
-
-msgid "Radio off · check airplane mode"
-msgstr ""
-
-msgid "No devices connected"
-msgstr ""
-
-#, rust-format
-msgid "Connected · {count}"
-msgstr ""
-
-#, rust-format
-msgid "{count} device connected"
-msgid_plural "{count} devices connected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Stop Scan"
-msgstr ""
-
-msgid "Stop Receiving"
-msgstr ""
-
-msgid "Receive Files"
-msgstr ""
-
-#, rust-format
-msgid "Pairing with {device}"
-msgstr ""
-
-msgid "Confirm"
-msgstr ""
-
-msgid "Accepting requests from paired devices for 10 minutes."
-msgstr ""
-
-msgid "Save to Downloads"
-msgstr ""
-
-msgid "Unlock…"
-msgstr ""
-
-msgid "Unlock Watch"
-msgstr ""
-
-msgid ""
-"Enter the existing 32-digit watch key, or leave blank to use a key saved in "
-"Secret Service."
-msgstr ""
-
-msgid "Save in Secret Service"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Watch key"
-msgstr ""
-
-msgid "Watch notifications"
-msgstr ""
-
-msgid "Choose…"
-msgstr ""
-
-msgid "Watch Notifications"
-msgstr ""
-
-msgid ""
-"Enter the desktop IDs of apps to forward, separated by commas. Leave blank "
-"to turn forwarding off. Notifications are paused while locked or in Do Not "
-"Disturb."
-msgstr ""
-
-msgid "Show"
-msgstr ""
-
-#, rust-format
-msgid "Device module · {module}"
-msgstr ""
-
-msgid "Rename"
-msgstr ""
-
-msgid "Forget Device…"
-msgstr ""
-
-msgid "Forget Device?"
-msgstr ""
-
-msgid ""
-"This removes pairing and saved preferences. You will need to pair again."
-msgstr ""
-
-msgid "Forget Device"
-msgstr ""
-
-msgid "Send via Bluetooth"
-msgstr ""
-
-msgid "Turn Bluetooth on and pair a device first."
-msgstr ""
-
-msgid "Refresh device controls"
-msgstr ""
-
-msgid "Device controls unavailable"
-msgstr ""
-
-msgid "Set Default"
-msgstr ""
-
-msgid "Refresh live readings"
-msgstr ""
-
-msgid "Reading activity…"
-msgstr ""
-
-msgid "No reading available"
-msgstr ""
-
-msgid "Activity"
-msgstr ""
-
-msgid "More Settings…"
-msgstr ""
-
-msgid "Nearby"
-msgstr ""
-
-msgid "Pair"
-msgstr ""
-
-msgid "Presets"
-msgstr ""
-
-msgid "Send Files…"
-msgstr ""
-
-msgid "Device Preferences"
-msgstr ""
-
-msgid "Sync latest readings to a folder"
-msgstr ""
-
-msgid "Change folder…"
-msgstr ""
-
-msgid "Sync readings"
-msgstr ""
-
-msgid ""
-"Opening activity reads the watch once. Folder sync replaces a JSON file with "
-"the latest readings. Anyone with access to that folder may see them. Turning "
-"sync off leaves exported files in place."
-msgstr ""
-
-msgid "Low battery alert (%)"
-msgstr ""
-
-msgid "Set the alert to zero to turn it off."
-msgstr ""
-
-msgid "Connection rules"
-msgstr ""
-
-msgid "Power profile"
-msgstr ""
-
-msgid "Use as audio output"
-msgstr ""
-
-msgid "Set volume (%)"
-msgstr ""
-
-msgid "Pause media on disconnect"
-msgstr ""
-
-msgid "New preset name"
-msgstr ""
-
-msgid "Save current controls"
-msgstr ""
-
-msgid "Apply on connection"
-msgstr ""
-
-msgid "Playback applications"
-msgstr ""
-
-msgid "Route here"
-msgstr ""
-
-msgid ""
-"Play audio in an app to list it here. A linked preset applies when playback "
-"opens. The connection preset returns when the last matching stream closes."
-msgstr ""
-
-msgid "Display layout"
-msgstr ""
-
-msgid "Display configuration unavailable"
-msgstr ""
-
-msgid "Enabled"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "Horizontal position"
-msgstr ""
-
-msgid "Vertical position"
-msgstr ""
-
-msgid "Apply display settings"
-msgstr ""
-
-msgid "Keep these display settings?"
-msgstr ""
-
-msgid ""
-"The previous configuration returns automatically in 15 seconds if you do not "
-"confirm."
-msgstr ""
-
-msgid "Keep settings"
-msgstr ""
-
-msgid "Revert"
-msgstr ""
-
-msgid "Bluetooth Settings…"
-msgstr ""
-
-msgid "Sound Settings…"
-msgstr ""
-
-msgid "Power Settings…"
-msgstr ""
-
-msgid "Network Settings…"
-msgstr ""
-
-msgid "More options"
-msgstr ""
-
-msgid "Connections"
-msgstr ""
-
-msgid "Network unavailable"
-msgstr ""
-
-msgid "Networking disabled"
-msgstr ""
-
-msgid "No network adapters found"
-msgstr ""
-
-msgid "Use the hardware switch to enable Wi-Fi."
-msgstr ""
-
-msgid "Wi-Fi is blocked. Turn Wi-Fi on to reconnect."
-msgstr ""
-
-msgid "Wi-Fi disabled"
-msgstr ""
-
-msgid "Join hidden network…"
-msgstr ""
-
-msgid "Enterprise Wi-Fi…"
-msgstr ""
-
-msgid "Available networks"
-msgstr ""
-
-msgid "Scan"
-msgstr ""
-
-msgid "ConnMan configures wired connections automatically."
-msgstr ""
-
-msgid "Connect"
-msgstr ""
-
-msgid "Start VPN service"
-msgstr ""
-
-msgid "Import WireGuard configuration…"
-msgstr ""
-
-msgid ""
-"No VPN connections yet. Import a WireGuard client configuration to add one."
-msgstr ""
-
-msgid "VPN connection"
-msgstr ""
-
-msgid "Connected"
-msgstr ""
-
-msgid "Connecting…"
-msgstr ""
-
-msgid "Connection failed"
-msgstr ""
-
-msgid "Disconnected"
-msgstr ""
-
-msgid "Import WireGuard configuration"
-msgstr ""
-
-msgid "Confirm VPN connection"
-msgstr ""
-
-msgid ""
-"Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr ""
-
-msgid "Save VPN connection"
-msgstr ""
-
-msgid "Unnamed / hidden network"
-msgstr ""
-
-msgid "Saved"
-msgstr ""
-
-msgid "No Wi-Fi networks found"
-msgstr ""
-
-msgid "No wired connections"
-msgstr ""
-
-msgid "Wi-Fi authentication"
-msgstr ""
-
-#, rust-format
-msgid "Connect to {network}"
-msgstr ""
-
-msgid "Passphrase"
-msgstr ""
-
-msgid "Password"
-msgstr ""
-
-msgid "Join hidden Wi-Fi"
-msgstr ""
-
-msgid ""
-"Leave the password empty for an open network. The exact network name is "
-"required."
-msgstr ""
-
-msgid "Connect automatically"
-msgstr ""
-
-msgid "Addresses, DNS and proxy"
-msgstr ""
-
-msgid "IPv4"
-msgstr ""
-
-msgid "IPv6"
-msgstr ""
-
-msgid ""
-"Leave DNS and search domains empty to use the network’s automatic "
-"configuration."
-msgstr ""
-
-msgid "Proxy"
-msgstr ""
-
-msgid "Apply connection settings"
-msgstr ""
-
-msgid "Additional routes…"
-msgstr ""
-
-msgid "Forget this connection"
-msgstr ""
-
-msgid "Additional routes"
-msgstr ""
-
-msgid ""
-"Routes are saved for this connection and restored when it connects. Only "
-"routes created by UFlinux Settings are removed."
-msgstr ""
-
-msgid "Add route"
-msgstr ""
-
-msgid "Save additional routes"
-msgstr ""
-
-msgid "Remove route"
-msgstr ""
-
-#, rust-format
-msgid "{destination}/{prefix} via {gateway} · metric {metric}"
-msgstr ""
-
-msgid "No active routes for this interface."
-msgstr ""
-
-#, rust-format
-msgid ""
-"Active routes:\n"
-"{routes}"
-msgstr ""
-
-msgid "Choose file…"
-msgstr ""
-
-msgid "Import certificate or private key"
-msgstr ""
-
-msgid "Enterprise Wi-Fi"
-msgstr ""
-
-msgid ""
-"Server verification is required. Obtain the CA certificate and server domain "
-"from your network administrator."
-msgstr ""
-
-msgid "Authentication"
-msgstr ""
-
-msgid "Save enterprise profile"
-msgstr ""
-
-msgid ""
-"After saving, scan and connect using the connection list. ConnMan will "
-"manage the connection; iwd reads the protected profile."
-msgstr ""
-
-msgid "Power profiles are unavailable."
-msgstr ""
-
-msgid "When plugged in"
-msgstr ""
-
-msgid "When on battery"
-msgstr ""
-
-msgid "Apply power button settings"
-msgstr ""
-
-msgid ""
-"Suspend is unavailable on this hardware. Power-button handling is also "
-"unavailable."
-msgstr ""
-
-msgid ""
-"Suspend is unavailable on this hardware. Choose Shut down or Do nothing for "
-"each power source."
-msgstr ""
-
-msgid ""
-"Power-button handling is not running or this device has no supported input "
-"event."
-msgstr ""
-
-msgid ""
-"System sleep and shutdown inhibitors are respected. Changes require "
-"administrator authorization."
-msgstr ""
-
-msgid ""
-"Minutes until each action. Set zero to disable. The live session skips "
-"automatic suspend."
-msgstr ""
-
-msgid "Minutes"
-msgstr ""
-
-msgid "Suspend is unavailable on this system."
-msgstr ""
-
-msgid "Apply inactivity settings"
-msgstr ""
-
-msgid "On battery"
-msgstr ""
-
-msgid "External power"
-msgstr ""
-
-msgid "Charging"
-msgstr ""
-
-msgid "Discharging"
-msgstr ""
-
-msgid "Not charging"
-msgstr ""
-
-msgid "Unknown charge"
-msgstr ""
-
-msgid "Power saver"
-msgstr ""
-
-msgid "Balanced"
-msgstr ""
-
 msgid "Find a city or time zone"
+msgstr ""
+
+msgid "Window capture is unavailable on this compositor"
+msgstr ""
+
+msgid "Window capture unavailable"
+msgstr ""
+
+msgid "The selected window was closed"
+msgstr ""
+
+msgid "Screen capture unavailable"
+msgstr ""
+
+msgid "The selected screen is unavailable"
+msgstr ""
+
+msgid "Image capture unavailable"
+msgstr ""
+
+msgid "Shared memory unavailable"
+msgstr ""
+
+msgid "Source exceeds capture size limit"
+msgstr ""
+
+msgid "Source exceeds low-memory preview limit"
+msgstr ""
+
+msgid "Unsupported capture format"
+msgstr ""
+
+msgid "Cannot allocate capture buffer"
+msgstr ""
+
+msgid "Cannot map capture buffer"
+msgstr ""
+
+msgid "Unsupported capture transform"
+msgstr ""
+
+msgid "Capture timed out"
 msgstr ""
 
 msgid "Start menu"
@@ -2099,9 +3171,6 @@ msgstr ""
 msgid "Lock"
 msgstr ""
 
-msgid "Suspend"
-msgstr ""
-
 msgid "Log out to end this remote session"
 msgstr ""
 
@@ -2112,9 +3181,6 @@ msgid "Try again"
 msgstr ""
 
 msgid "All"
-msgstr ""
-
-msgid "Apps"
 msgstr ""
 
 msgid "Files"
@@ -2168,7 +3234,16 @@ msgstr ""
 msgid "Back to favorites"
 msgstr ""
 
+msgid "No applications available"
+msgstr ""
+
+msgid "No matching results"
+msgstr ""
+
 msgid "This application is no longer available"
+msgstr ""
+
+msgid "Could not open file"
 msgstr ""
 
 msgid "Home"
@@ -2211,6 +3286,1141 @@ msgid "Session manager unavailable"
 msgstr ""
 
 msgid "Action could not be completed"
+msgstr ""
+
+msgid "Invalid address"
+msgstr ""
+
+msgid "Unknown model"
+msgstr ""
+
+msgid "No matching Samsung message"
+msgstr ""
+
+msgid "No recognized device response"
+msgstr ""
+
+msgid "Firmware"
+msgstr ""
+
+msgid "Missing watch response"
+msgstr ""
+
+msgid "Unsupported command"
+msgstr ""
+
+msgid "Unsupported value"
+msgstr ""
+
+msgid "Battery read rejected"
+msgstr ""
+
+msgid "Missing levels"
+msgstr ""
+
+msgid "ANC"
+msgstr ""
+
+msgid "Ambient"
+msgstr ""
+
+msgid "Active noise filter"
+msgstr ""
+
+msgid "earbud"
+msgstr ""
+
+msgid "Unknown codec"
+msgstr ""
+
+msgid "Noise control"
+msgstr ""
+
+msgid "Adaptive reduction"
+msgstr ""
+
+msgid "Unsupported setting"
+msgstr ""
+
+msgid "Unknown control"
+msgstr ""
+
+msgid "Listening mode"
+msgstr ""
+
+msgid "Ear tip fit"
+msgstr ""
+
+msgid "Adjust tip"
+msgstr ""
+
+msgid "Good"
+msgstr ""
+
+msgid "Test failed"
+msgstr ""
+
+msgid "Find earbuds"
+msgstr ""
+
+msgid "Malformed GATT tree"
+msgstr ""
+
+msgid "Unsupported sensor"
+msgstr ""
+
+msgid "Steps today"
+msgstr ""
+
+msgid "Heart rate"
+msgstr ""
+
+msgid "Speed"
+msgstr ""
+
+msgid "Cadence"
+msgstr ""
+
+msgid "Live sensors"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Incomplete"
+msgstr ""
+
+msgid "Watch pairing"
+msgstr ""
+
+msgid "Garmin data link"
+msgstr ""
+
+msgid "Watch connection"
+msgstr ""
+
+msgid "Dual connection"
+msgstr ""
+
+msgid "Stamina mode"
+msgstr ""
+
+msgid "Watch battery"
+msgstr ""
+
+msgid "Speaker battery"
+msgstr ""
+
+msgid "Unknown preset"
+msgstr ""
+
+msgid "Equalizer"
+msgstr ""
+
+msgid "Supported"
+msgstr ""
+
+msgid "Find device"
+msgstr ""
+
+msgid "Watch time"
+msgstr ""
+
+msgid "HID++ request timed out"
+msgstr ""
+
+msgid "No accessible HID++ pointer"
+msgstr ""
+
+msgid "Invalid mode"
+msgstr ""
+
+msgid "SmartShift"
+msgstr ""
+
+msgid "DPI rejected"
+msgstr ""
+
+msgid "Pointer DPI"
+msgstr ""
+
+msgid "Unavailable mapping"
+msgstr ""
+
+msgid "Unsupported mapping"
+msgstr ""
+
+msgid "Vibration"
+msgstr ""
+
+msgid "Input features"
+msgstr ""
+
+msgid "Unsupported color"
+msgstr ""
+
+msgid "Unsupported feedback"
+msgstr ""
+
+msgid "Unsupported output"
+msgstr ""
+
+msgid "Set light bar"
+msgstr ""
+
+msgid "Set trigger resistance"
+msgstr ""
+
+msgid "Invalid button order"
+msgstr ""
+
+msgid "No buttons"
+msgstr ""
+
+msgid "South and east buttons"
+msgstr ""
+
+msgid "Invalid calibration"
+msgstr ""
+
+msgid "Release the sticks before centering"
+msgstr ""
+
+msgid "Release sticks first"
+msgstr ""
+
+msgid "Cipher allocation failed"
+msgstr ""
+
+msgid "Cipher error"
+msgstr ""
+
+msgid "Expected a 16-byte watch key"
+msgstr ""
+
+msgid "No saved watch key"
+msgstr ""
+
+msgid "Missing authentication endpoint"
+msgstr ""
+
+msgid "Invalid watch challenge"
+msgstr ""
+
+msgid "Watch rejected key"
+msgstr ""
+
+msgid "No input pipe"
+msgstr ""
+
+msgid "Keyring unavailable · connected session only"
+msgstr ""
+
+msgid "Unknown request"
+msgstr ""
+
+msgid "Cannot initialize audio event loop"
+msgstr ""
+
+msgid "Cannot initialize audio client"
+msgstr ""
+
+msgid "The audio server did not acknowledge this change"
+msgstr ""
+
+msgid "PipeWire audio is unavailable"
+msgstr ""
+
+msgid "Invalid volume adjustment"
+msgstr ""
+
+msgid "Audio device disappeared"
+msgstr ""
+
+msgid "Invalid channel balance"
+msgstr ""
+
+msgid "This device does not support balance"
+msgstr ""
+
+msgid "Unknown audio port"
+msgstr ""
+
+msgid "Unknown audio profile"
+msgstr ""
+
+msgid "Audio stream ended"
+msgstr ""
+
+msgid "Not an audio operation"
+msgstr ""
+
+msgid "Audio operation canceled"
+msgstr ""
+
+msgid "The audio server rejected this change"
+msgstr ""
+
+msgid "No matching audio device"
+msgstr ""
+
+msgid "Invalid BlueZ object list"
+msgstr ""
+
+msgid "Bluetooth is off"
+msgstr ""
+
+msgid "Turn Bluetooth on before scanning"
+msgstr ""
+
+msgid "No pending pairing"
+msgstr ""
+
+msgid "Bluetooth device is no longer available"
+msgstr ""
+
+msgid "Another pairing is in progress"
+msgstr ""
+
+msgid "Invalid Bluetooth device"
+msgstr ""
+
+msgid "Invalid device"
+msgstr ""
+
+msgid "Invalid device name"
+msgstr ""
+
+msgid "Unknown Bluetooth operation"
+msgstr ""
+
+msgid "Screenshot delay must be 30 seconds or less"
+msgstr ""
+
+msgid "Frame rate must be between 1 and 240"
+msgstr ""
+
+msgid "Bitrate must be between 1 and 500000 kbps"
+msgstr ""
+
+msgid "Screenshot folder must be an absolute path"
+msgstr ""
+
+msgid "Unsupported video codec"
+msgstr ""
+
+msgid "Unsupported recording container"
+msgstr ""
+
+msgid "Cannot initialize device events"
+msgstr ""
+
+msgid "Cannot subscribe to device events"
+msgstr ""
+
+msgid "Cannot filter device events"
+msgstr ""
+
+msgid "Cannot enable device events"
+msgstr ""
+
+msgid "Cannot read device events"
+msgstr ""
+
+msgid "Display management is unavailable"
+msgstr ""
+
+msgid "Display worker stopped"
+msgstr ""
+
+msgid "Display operation canceled"
+msgstr ""
+
+msgid "The compositor did not respond to the display change"
+msgstr ""
+
+msgid "No Wayland session is available"
+msgstr ""
+
+msgid "This compositor does not expose output management"
+msgstr ""
+
+msgid "Another display change is pending"
+msgstr ""
+
+msgid "Display event polling failed"
+msgstr ""
+
+msgid "Wayland disconnected"
+msgstr ""
+
+msgid "Output manager disappeared"
+msgstr ""
+
+msgid "Display disappeared"
+msgstr ""
+
+msgid "No display mode selected"
+msgstr ""
+
+msgid "Display mode disappeared"
+msgstr ""
+
+msgid "Invalid display orientation"
+msgstr ""
+
+msgid "The NVIDIA helper reported an unreadable state"
+msgstr ""
+
+msgid "Cannot encode the NVIDIA operation"
+msgstr ""
+
+msgid "Invalid NVIDIA system response"
+msgstr ""
+
+msgid "The printing helper reported an unreadable state"
+msgstr ""
+
+msgid "Cannot encode the printing operation"
+msgstr ""
+
+msgid "Invalid printing system response"
+msgstr ""
+
+msgid "The RDS broker is not reachable"
+msgstr ""
+
+msgid "The RDS broker did not answer"
+msgstr ""
+
+msgid "The broker reply is too large"
+msgstr ""
+
+msgid "The broker sent an unreadable reply"
+msgstr ""
+
+msgid "Unsupported broker operation"
+msgstr ""
+
+msgid "Cannot encode the rds operation"
+msgstr ""
+
+msgid "Invalid rds system response"
+msgstr ""
+
+msgid "A port between 1 and 65535 is required"
+msgstr ""
+
+msgid "The RDP and web ports must differ while HTTPS is on"
+msgstr ""
+
+msgid "A certificate file is required for a custom certificate"
+msgstr ""
+
+msgid "A private key file is required for a custom certificate"
+msgstr ""
+
+msgid "Unknown session identifier"
+msgstr ""
+
+msgid "A user login session is required"
+msgstr ""
+
+msgid "A Moonlight service change is already in progress"
+msgstr ""
+
+msgid "Invalid monitor inventory"
+msgstr ""
+
+msgid "Audio is unavailable"
+msgstr ""
+
+msgid "Invalid language, region or keyboard layout"
+msgstr ""
+
+msgid "Invalid power state"
+msgstr ""
+
+msgid "Bluetooth is unavailable"
+msgstr ""
+
+msgid "Invalid brightness adjustment"
+msgstr ""
+
+msgid "No controllable brightness device"
+msgstr ""
+
+msgid "Display confirmation expired or belongs to another window"
+msgstr ""
+
+msgid "Invalid capture state"
+msgstr ""
+
+msgid "Invalid RDP state"
+msgstr ""
+
+msgid "Invalid Moonlight state"
+msgstr ""
+
+msgid "Invalid printing state"
+msgstr ""
+
+msgid "Invalid NVIDIA state"
+msgstr ""
+
+msgid "Invalid boot state"
+msgstr ""
+
+msgid "Unknown brightness device"
+msgstr ""
+
+msgid "Backlight disappeared"
+msgstr ""
+
+msgid "Invalid backlight range"
+msgstr ""
+
+msgid "A display change is already being tested"
+msgstr ""
+
+msgid "Confirm or revert the previous display change first"
+msgstr ""
+
+msgid "Output management is unavailable"
+msgstr ""
+
+msgid "Pila supports SDR output only"
+msgstr ""
+
+msgid "Output management disappeared"
+msgstr ""
+
+msgid "Output management unavailable"
+msgstr ""
+
+msgid "Invalid background settings"
+msgstr ""
+
+msgid "Invalid wallpaper layout"
+msgstr ""
+
+msgid "Wallpaper file is unavailable"
+msgstr ""
+
+msgid "Wallpaper must be a regular image smaller than 32 MiB"
+msgstr ""
+
+msgid "Wallpaper exceeds the 16 megapixel memory limit"
+msgstr ""
+
+msgid "Wallpaper worker failed"
+msgstr ""
+
+msgid "Pairing request expired"
+msgstr ""
+
+msgid "Use up to six digits"
+msgstr ""
+
+msgid "Enter a valid PIN"
+msgstr ""
+
+msgid "Device disconnected"
+msgstr ""
+
+msgid "Watch unavailable"
+msgstr ""
+
+msgid "Use a 32-digit hexadecimal key"
+msgstr ""
+
+msgid "Invalid watch preferences"
+msgstr ""
+
+msgid "Device unavailable"
+msgstr ""
+
+msgid "Device is busy"
+msgstr ""
+
+msgid "Preset contains unavailable settings"
+msgstr ""
+
+msgid "Unsupported Bluetooth control"
+msgstr ""
+
+msgid "Invalid Bluetooth address"
+msgstr ""
+
+msgid "Invalid Bluetooth module reply"
+msgstr ""
+
+msgid "Invalid Bluetooth module controls"
+msgstr ""
+
+msgid "Cannot start Bluetooth module"
+msgstr ""
+
+msgid "Device controls timed out"
+msgstr ""
+
+msgid "No device controls found"
+msgstr ""
+
+msgid "Device did not confirm the change."
+msgstr ""
+
+msgid "Preset partially applied"
+msgstr ""
+
+msgid "Module input failed"
+msgstr ""
+
+msgid "Incomplete module input"
+msgstr ""
+
+msgid "Module output failed"
+msgstr ""
+
+msgid "Module reply too large"
+msgstr ""
+
+msgid "Session locked"
+msgstr ""
+
+msgid "Watch disconnected"
+msgstr ""
+
+msgid "Watch timed out"
+msgstr ""
+
+msgid "No sensor reading"
+msgstr ""
+
+msgid "Date unavailable"
+msgstr ""
+
+msgid "Time unavailable"
+msgstr ""
+
+msgid "Unknown sender"
+msgstr ""
+
+msgid "Pair first"
+msgstr ""
+
+msgid "Incoming transfer declined"
+msgstr ""
+
+msgid "Transfer expired"
+msgstr ""
+
+msgid "Receive window closed"
+msgstr ""
+
+msgid "Invalid Downloads directory"
+msgstr ""
+
+msgid "Request expired"
+msgstr ""
+
+msgid "Pair this device first"
+msgstr ""
+
+msgid "Select 1–64 files"
+msgstr ""
+
+msgid "Select regular files only"
+msgstr ""
+
+msgid "Bluetooth unavailable"
+msgstr ""
+
+msgid "Device did not accept the transfer"
+msgstr ""
+
+msgid "Bluetooth turned off"
+msgstr ""
+
+msgid "Invalid transfer"
+msgstr ""
+
+msgid "Invalid device preferences"
+msgstr ""
+
+msgid "XML nesting limit"
+msgstr ""
+
+msgid "unsupported XML declaration or text encoding"
+msgstr ""
+
+msgid "expected one complete labwc_config document"
+msgstr ""
+
+msgid "unsupported modifier"
+msgstr ""
+
+msgid "Pila combines left and right modifier taps"
+msgstr ""
+
+msgid "requires a single action"
+msgstr ""
+
+msgid "missing command"
+msgstr ""
+
+msgid "unsupported direction or wrap"
+msgstr ""
+
+msgid "unsupported workspace"
+msgstr ""
+
+msgid "unsupported matcher"
+msgstr ""
+
+msgid "missing window matcher"
+msgstr ""
+
+msgid "unsupported decoration"
+msgstr ""
+
+msgid "Invalid system response"
+msgstr ""
+
+msgid "Settings service is already running"
+msgstr ""
+
+msgid "The connection is no longer available"
+msgstr ""
+
+msgid "Invalid ConnMan properties"
+msgstr ""
+
+msgid "Invalid ConnMan technology list"
+msgstr ""
+
+msgid "Invalid ConnMan connection list"
+msgstr ""
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr ""
+
+msgid "Connection disappeared"
+msgstr ""
+
+msgid "Not a networking operation"
+msgstr ""
+
+msgid "Invalid authentication response"
+msgstr ""
+
+msgid "Authentication request expired"
+msgstr ""
+
+msgid "Invalid desktop preferences"
+msgstr ""
+
+msgid "Missing parent directory"
+msgstr ""
+
+msgid "Unsupported wallpaper image"
+msgstr ""
+
+msgid "No connected display has a usable mode"
+msgstr ""
+
+msgid "ConnMan unavailable"
+msgstr ""
+
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+
+msgid "VPN is unavailable"
+msgstr ""
+
+msgid "Incomplete split"
+msgstr ""
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr ""
+
+msgid "Invalid split ratio"
+msgstr ""
+
+msgid "A layout can have up to 12 tiles"
+msgstr ""
+
+msgid "Unexpected extra tiles"
+msgstr ""
+
+msgid "Invalid activation sensitivity"
+msgstr ""
+
+msgid "Up to 24 layouts are supported"
+msgstr ""
+
+msgid "Keep at least one layout visible"
+msgstr ""
+
+msgid "Use a layout name of 1–48 characters"
+msgstr ""
+
+msgid "Choose a different layout name"
+msgstr ""
+
+msgid "Duplicate a preset to edit it"
+msgstr ""
+
+msgid "Split the layout into at least two tiles"
+msgstr ""
+
+msgid "Choose a percentage from 0 to 100"
+msgstr ""
+
+msgid "Invalid connection"
+msgstr ""
+
+msgid "Invalid VPN connection"
+msgstr ""
+
+msgid "Unsupported address property"
+msgstr ""
+
+msgid "Unsupported address method"
+msgstr ""
+
+msgid "Address family does not match"
+msgstr ""
+
+msgid "A manual address is required"
+msgstr ""
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr ""
+
+msgid "A netmask is required"
+msgstr ""
+
+msgid "Invalid netmask"
+msgstr ""
+
+msgid "Netmask must be contiguous"
+msgstr ""
+
+msgid "DNS servers must be IP addresses"
+msgstr ""
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr ""
+
+msgid "Invalid proxy method"
+msgstr ""
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr ""
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr ""
+
+msgid "Use a destination in CIDR notation"
+msgstr ""
+
+msgid "Invalid route destination"
+msgstr ""
+
+msgid "Invalid route prefix"
+msgstr ""
+
+msgid "Invalid route gateway"
+msgstr ""
+
+msgid "Route and gateway address families differ"
+msgstr ""
+
+msgid "Display list changed; refresh and try again"
+msgstr ""
+
+msgid "At least one display must remain enabled"
+msgstr ""
+
+msgid "Duplicate display"
+msgstr ""
+
+msgid "Unknown display"
+msgstr ""
+
+msgid "Invalid display scale, orientation or position"
+msgstr ""
+
+msgid "Choose an advertised display mode"
+msgstr ""
+
+msgid "VRR control is unavailable on this compositor"
+msgstr ""
+
+msgid "SSID must contain 1–32 bytes"
+msgstr ""
+
+msgid "Unsupported enterprise method"
+msgstr ""
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr ""
+
+msgid "Invalid enterprise credential field"
+msgstr ""
+
+msgid "An identity is required"
+msgstr ""
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr ""
+
+msgid "A password is required"
+msgstr ""
+
+msgid "Certificate/key is too large"
+msgstr ""
+
+msgid "The VPN connection is no longer available"
+msgstr ""
+
+msgid "Invalid VPN connection list"
+msgstr ""
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr ""
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr ""
+
+msgid "Not a VPN action"
+msgstr ""
+
+msgid "Boot configuration is busy"
+msgstr ""
+
+msgid "No boot entries were found on the boot partition"
+msgstr ""
+
+msgid "This boot loader has no menu to show"
+msgstr ""
+
+msgid "Monitor worker is unavailable"
+msgstr ""
+
+msgid "Missing monitor worker output"
+msgstr ""
+
+msgid "Monitor worker output failed"
+msgstr ""
+
+msgid "Monitor worker failed"
+msgstr ""
+
+msgid "Invalid monitor worker response"
+msgstr ""
+
+msgid "Monitor hardware access requires root"
+msgstr ""
+
+msgid "Invalid monitor request"
+msgstr ""
+
+msgid "The monitor returned an invalid brightness range"
+msgstr ""
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr ""
+
+msgid "Value is outside the supported monitor control range"
+msgstr ""
+
+msgid "The monitor disconnected or its identity changed"
+msgstr ""
+
+msgid "The monitor did not apply the requested brightness"
+msgstr ""
+
+msgid "This profile does not match the selected display"
+msgstr ""
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr ""
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr ""
+
+msgid "A driver operation is already running"
+msgstr ""
+
+msgid "PC setup is not pending"
+msgstr ""
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr ""
+
+msgid "The NVIDIA kernel is missing"
+msgstr ""
+
+msgid "Invalid mkinitfs configuration path"
+msgstr ""
+
+msgid "Invalid initramfs path"
+msgstr ""
+
+msgid "Missing NVIDIA initramfs"
+msgstr ""
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr ""
+
+msgid "No GRUB configuration was found"
+msgstr ""
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr ""
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr ""
+
+msgid "The boot menu generator produced no entries"
+msgstr ""
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr ""
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+
+msgid "No authorization rule is defined for this operation"
+msgstr ""
+
+msgid "Administrator authorization was denied or canceled"
+msgstr ""
+
+msgid "The system service must be D-Bus activated as root"
+msgstr ""
+
+msgid "Disable automatic time before setting the clock"
+msgstr ""
+
+msgid "Date must be between 1970 and 9999"
+msgstr ""
+
+msgid "The kernel rejected the clock change"
+msgstr ""
+
+msgid ""
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
+msgstr ""
+
+msgid "Unknown operation"
+msgstr ""
+
+msgid "Choose an installed IANA timezone"
+msgstr ""
+
+msgid "Timezone data is unavailable"
+msgstr ""
+
+msgid "Unknown timezone"
+msgstr ""
+
+msgid "Invalid timezone data"
+msgstr ""
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr ""
+
+msgid "Invalid certificate path"
+msgstr ""
+
+msgid "Invalid protected certificate identifier"
+msgstr ""
+
+msgid "Power management is busy"
+msgstr ""
+
+msgid "TLP is not installed"
+msgstr ""
+
+msgid "TLP did not report the requested power profile"
+msgstr ""
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+
+msgid "Suspend is unavailable on this system"
+msgstr ""
+
+msgid "Cannot inspect system power inhibitors"
+msgstr ""
+
+msgid "A running application is blocking this power action"
+msgstr ""
+
+msgid "The CUPS test page is missing from this image"
+msgstr ""
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr ""
+
+msgid "A printer name must start with a letter or a digit"
+msgstr ""
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+
+msgid "The device address is not usable"
+msgstr ""
+
+msgid "Choose a supported device address from the list"
+msgstr ""
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr ""
+
+msgid "Cannot prepare the scanner configuration"
+msgstr ""
+
+msgid "Invalid ConnMan service list"
+msgstr ""
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr ""
+
+msgid "Route worker unavailable"
+msgstr ""
+
+msgid "Route worker failed"
+msgstr ""
+
+msgid "Simulated authorization loss"
+msgstr ""
+
+msgid "Invalid network interface"
+msgstr ""
+
+msgid "Network interface disappeared"
+msgstr ""
+
+msgid "Invalid route"
+msgstr ""
+
+msgid "Invalid prefix"
+msgstr ""
+
+msgid "Invalid gateway"
+msgstr ""
+
+msgid "No route acknowledgement received"
+msgstr ""
+
+msgid "An equivalent route already exists"
 msgstr ""
 
 msgid "Manage UFlinux network, displays, sound and preferences"

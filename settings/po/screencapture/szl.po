@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Silesian\n"
@@ -11,6 +12,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Sztampy miyndzy ôknami musiōm być miyndzy 0 a 128 pikseli"
+
 msgid "Screen"
 msgstr "Ekran"
 
@@ -19,6 +23,18 @@ msgstr "Okno (tylo zrzuty)"
 
 msgid "Area"
 msgstr "Obszar"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Ôbier ôszczãdaniy energii, zoważōny abo wydajność"
+
+msgid "Choose mitigations off or auto"
+msgstr "Ôbier mitigations off abo auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Ôbier pokŏzanie abo skrycie menu startowaniŏ"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Ôbier boot_menu menu abo hidden"
 
 msgid "Recorder exited before the request finished"
 msgstr "Nagrańnik zawiōnził przed zakończeniem żōndowaniō"
@@ -32,14 +48,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - zrzut ekranu i nagrańje ekranu\n"
 "\n"
@@ -49,8 +68,10 @@ msgstr ""
 "  uflinux-screencapture --record [opcje]       Rozpoczyna nagrańje\n"
 "\n"
 "Opcje:\n"
-"  --target screen|window|area   Okno je tylo do zrzutōw (domyślnie: ze ustawiyń)\n"
-"  --delay SEKUNDY               Dodatkowe opōźnieńe przed nagrańym (maks. 30)\n"
+"  --target screen|window|area   Okno je tylo do zrzutōw (domyślnie: ze "
+"ustawiyń)\n"
+"  --delay SEKUNDY               Dodatkowe opōźnieńe przed nagrańym (maks. "
+"30)\n"
 "  --stop                        Zatrzymuje aktywne nagrańje\n"
 "  --silent                      Nie pokazuje powiadmiōnia przi niyudani\n"
 "  -h, --help                    Pokazuje tę pomoc\n"
@@ -58,8 +79,22 @@ msgstr ""
 "Zrzuty i nagrańa używōm katalogu z ustawiyń. Jak tam je wybrane Okno,\n"
 "nagrańje pyta ô obszar. Steruj nagrańym ze paska zadaniōw."
 
+msgid "Screen recording"
+msgstr "Nagrywanie ekrana"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Zapisywanie jako MP4, bo nie je dostympny sprzętowy enkoder WebM."
+
 msgid "--delay needs a value"
 msgstr "--delay potrzebuje wartosći"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "niyprŏwidłowe ôpōźniynie: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "ôpōźniynie niy może być wiynksze niż {max} sekund"
 
 msgid "--target needs a value"
 msgstr "--target potrzebuje wartosći"
@@ -99,9 +134,3 @@ msgstr "Nagrańje ekranu"
 
 msgid "Take a screenshot or record the screen"
 msgstr "Robi zrzut ekranu abo nagraj ekran"
-
-msgid "Screen recording"
-msgstr "Nagrywanie ekrana"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Zapisywanie jako MP4, bo nie je dostympny sprzętowy enkoder WebM."

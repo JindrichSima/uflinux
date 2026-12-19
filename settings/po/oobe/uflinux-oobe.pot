@@ -15,6 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 msgid "Restart"
 msgstr ""
@@ -370,7 +371,7 @@ msgstr ""
 msgid "No network adapters found"
 msgstr ""
 
-msgid "Refresh"
+msgid "Scan"
 msgstr ""
 
 msgid "Use the hardware switch to enable Wi-Fi."
@@ -389,9 +390,6 @@ msgid "Enterprise Wi-Fi…"
 msgstr ""
 
 msgid "Available networks"
-msgstr ""
-
-msgid "Scan"
 msgstr ""
 
 msgid "ConnMan configures wired connections automatically."
@@ -428,10 +426,37 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+
+msgid "Remove this VPN connection?"
+msgstr ""
+
+msgid "The configuration is missing a [Interface] value"
+msgstr ""
+
 msgid "Open"
 msgstr ""
 
 msgid "Import WireGuard configuration"
+msgstr ""
+
+msgid "Cannot read the configuration"
+msgstr ""
+
+msgid "The configuration must be UTF-8 text"
+msgstr ""
+
+msgid "The configuration file is too large"
+msgstr ""
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
 msgstr ""
 
 msgid "Confirm VPN connection"
@@ -439,6 +464,36 @@ msgstr ""
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Endpoint host"
+msgstr ""
+
+msgid "Private key"
+msgstr ""
+
+msgid "Server public key"
+msgstr ""
+
+msgid "Tunnel address"
+msgstr ""
+
+msgid "Allowed IPs"
+msgstr ""
+
+msgid "Preshared key (optional)"
+msgstr ""
+
+msgid "Local port (optional)"
+msgstr ""
+
+msgid "Endpoint port (optional)"
+msgstr ""
+
+msgid "Keepalive seconds (optional)"
 msgstr ""
 
 msgid "Save VPN connection"
@@ -459,6 +514,12 @@ msgstr ""
 msgid "No wired connections"
 msgstr ""
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Wi-Fi authentication"
 msgstr ""
 
@@ -472,9 +533,25 @@ msgstr ""
 msgid "Join hidden Wi-Fi"
 msgstr ""
 
+msgid "Network name (SSID)"
+msgstr ""
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
+msgstr ""
+
+msgid "Connection"
+msgstr ""
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+
+msgid "Unavailable"
 msgstr ""
 
 msgid "Connect automatically"
@@ -486,7 +563,31 @@ msgstr ""
 msgid "IPv4"
 msgstr ""
 
+msgid "IPv4 address"
+msgstr ""
+
+msgid "Netmask"
+msgstr ""
+
+msgid "IPv4 gateway"
+msgstr ""
+
 msgid "IPv6"
+msgstr ""
+
+msgid "IPv6 address"
+msgstr ""
+
+msgid "Prefix length"
+msgstr ""
+
+msgid "IPv6 gateway"
+msgstr ""
+
+msgid "DNS servers"
+msgstr ""
+
+msgid "Search domains"
 msgstr ""
 
 msgid ""
@@ -495,6 +596,15 @@ msgid ""
 msgstr ""
 
 msgid "Proxy"
+msgstr ""
+
+msgid "PAC URL"
+msgstr ""
+
+msgid "Proxy servers"
+msgstr ""
+
+msgid "Proxy exceptions"
 msgstr ""
 
 msgid "Apply connection settings"
@@ -506,6 +616,36 @@ msgstr ""
 msgid "Forget this connection"
 msgstr ""
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+
+msgid "Automatic (DHCP)"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic (PAC)"
+msgstr ""
+
+msgid "PEAP / MSCHAPv2"
+msgstr ""
+
+msgid "TTLS / PAP"
+msgstr ""
+
+msgid "TLS / certificate"
+msgstr ""
+
 msgid "Additional routes"
 msgstr ""
 
@@ -514,10 +654,34 @@ msgid ""
 "routes created by UFlinux Settings are removed."
 msgstr ""
 
+msgid "Reading the routes on this connection…"
+msgstr ""
+
 msgid "Add route"
 msgstr ""
 
 msgid "Save additional routes"
+msgstr ""
+
+msgid "Every route needs a destination address."
+msgstr ""
+
+msgid "A route metric is a whole number, such as 100."
+msgstr ""
+
+msgid "The routes already saved for this connection could not be read."
+msgstr ""
+
+msgid "Read the saved routes again"
+msgstr ""
+
+msgid "Destination (CIDR)"
+msgstr ""
+
+msgid "Gateway (optional)"
+msgstr ""
+
+msgid "Metric"
 msgstr ""
 
 msgid "Remove route"
@@ -542,6 +706,9 @@ msgstr ""
 msgid "Import certificate or private key"
 msgstr ""
 
+msgid "Cannot read certificate"
+msgstr ""
+
 msgid "Enterprise Wi-Fi"
 msgstr ""
 
@@ -550,7 +717,31 @@ msgid ""
 "from your network administrator."
 msgstr ""
 
+msgid "Network name"
+msgstr ""
+
 msgid "Authentication"
+msgstr ""
+
+msgid "Identity"
+msgstr ""
+
+msgid "Anonymous identity (optional)"
+msgstr ""
+
+msgid "Server domain"
+msgstr ""
+
+msgid "CA certificate"
+msgstr ""
+
+msgid "Client certificate (TLS)"
+msgstr ""
+
+msgid "Client key (TLS)"
+msgstr ""
+
+msgid "Key password (optional)"
 msgstr ""
 
 msgid "Save enterprise profile"

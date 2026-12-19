@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "重启"
+
+msgid "Shut down"
+msgstr "关机"
+
 msgid "Installer request too large"
 msgstr "安装程序请求过大"
 
@@ -278,22 +285,14 @@ msgstr "有可用的翻译"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ 移动 · Enter 选择 · Esc 取消"
 
-msgid "Type here to test your keyboard"
-msgstr "在此处输入以测试您的键盘"
+msgid "Keyboard layout unavailable"
+msgstr "键盘布局不可用"
 
 msgid "Sign in with your new account to continue."
 msgstr "使用您的新账户登录以继续。"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux 设置"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "电源"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "重启"
 
 msgid "Choose your language to get started."
 msgstr "选择您的语言以开始。"
@@ -322,14 +321,9 @@ msgstr "一切就绪"
 msgid "Your UFlinux desktop is ready."
 msgstr "您的 UFlinux 桌面已准备就绪。"
 
-msgid "Connected"
-msgstr "已连接"
-
-msgid "Disconnected"
-msgstr "已断开"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+# Matched against installed GNOME translation catalogs.
+msgid "Power"
+msgstr "电源"
 
 msgid "Regional preview"
 msgstr "区域预览"
@@ -360,29 +354,17 @@ msgstr "按名称或代码搜索"
 msgid "Clear search"
 msgstr "清除搜索"
 
-msgid "Keyboard layout unavailable"
-msgstr "键盘布局不可用"
-
 msgid "Partially translated · English fallback"
 msgstr "部分翻译 · 回退到英语"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux 将在翻译不可用时使用英语"
 
-msgid "Resume setup with the original user name"
-msgstr "使用原始用户名继续设置"
-
-msgid "Choose a user name that is not already in use"
-msgstr "选择一个尚未使用的用户名"
-
-msgid "Power Off"
-msgstr "关机"
-
-msgid "Shut down"
-msgstr "关机"
-
 msgid "Connections"
 msgstr "连接"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -393,8 +375,8 @@ msgstr "网络已禁用"
 msgid "No network adapters found"
 msgstr "未找到网络适配器"
 
-msgid "Refresh"
-msgstr "刷新"
+msgid "Scan"
+msgstr "扫描"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "使用硬件开关启用 Wi-Fi。"
@@ -413,9 +395,6 @@ msgstr "企业 Wi-Fi…"
 
 msgid "Available networks"
 msgstr "可用网络"
-
-msgid "Scan"
-msgstr "扫描"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan 会自动配置有线连接。"
@@ -436,14 +415,33 @@ msgstr "尚无 VPN 连接。导入 WireGuard 客户端配置以添加连接。"
 msgid "VPN connection"
 msgstr "VPN 连接"
 
+msgid "Connected"
+msgstr "已连接"
+
 msgid "Connecting…"
 msgstr "正在连接…"
 
 msgid "Connection failed"
 msgstr "连接失败"
 
+msgid "Disconnected"
+msgstr "已断开"
+
 msgid "Remove"
 msgstr "移除"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} 将从列表中移除。您导入的文件仍保留在原处，因此您可以重新添加它。"
+
+msgid "Remove this VPN connection?"
+msgstr "移除该 VPN 连接?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "配置缺少 [Interface] 值"
 
 msgid "Open"
 msgstr "打开"
@@ -451,12 +449,57 @@ msgstr "打开"
 msgid "Import WireGuard configuration"
 msgstr "导入 WireGuard 配置"
 
+msgid "Cannot read the configuration"
+msgstr "无法读取配置"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "配置必须是 UTF-8 文本"
+
+msgid "The configuration file is too large"
+msgstr "配置文件过大"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}；应为包含 [Interface] 和 [Peer] 的 WireGuard 客户端配置"
+
 msgid "Confirm VPN connection"
 msgstr "确认 VPN 连接"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "保存前请检查隧道。ConnMan 将存储该配置并在需要时连接。"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Endpoint host"
+msgstr "端点主机"
+
+msgid "Private key"
+msgstr "私钥"
+
+msgid "Server public key"
+msgstr "服务器公钥"
+
+msgid "Tunnel address"
+msgstr "隧道地址"
+
+msgid "Allowed IPs"
+msgstr "允许的 IP"
+
+msgid "Preshared key (optional)"
+msgstr "预共享密钥 (可选)"
+
+msgid "Local port (optional)"
+msgstr "本地端口 (可选)"
+
+msgid "Endpoint port (optional)"
+msgstr "端点端口 (可选)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "keepalive 秒数 (可选)"
 
 msgid "Save VPN connection"
 msgstr "保存 VPN 连接"
@@ -476,6 +519,11 @@ msgstr "未找到 Wi-Fi 网络"
 msgid "No wired connections"
 msgstr "没有有线连接"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "另有 {count} 个网络未列出"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身份验证"
 
@@ -489,10 +537,29 @@ msgstr "密码短语"
 msgid "Join hidden Wi-Fi"
 msgstr "加入隐藏 Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "网络名称（SSID）"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "对于开放网络，请留空密码。需要准确的网络名称。"
+
+msgid "Connection"
+msgstr "连接"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"当前 IPv4：{v4}\n"
+"当前 IPv6：{v6}\n"
+"DNS：{dns}"
+
+msgid "Unavailable"
+msgstr "不可用"
 
 msgid "Connect automatically"
 msgstr "自动连接"
@@ -503,8 +570,32 @@ msgstr "地址、DNS 和代理"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 地址"
+
+msgid "Netmask"
+msgstr "子网掩码"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 网关"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 地址"
+
+msgid "Prefix length"
+msgstr "前缀长度"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 网关"
+
+msgid "DNS servers"
+msgstr "DNS 服务器"
+
+msgid "Search domains"
+msgstr "搜索域"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -513,6 +604,15 @@ msgstr "留空 DNS 和搜索域以使用网络的自动配置。"
 
 msgid "Proxy"
 msgstr "代理"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "代理服务器"
+
+msgid "Proxy exceptions"
+msgstr "代理例外"
 
 msgid "Apply connection settings"
 msgstr "应用连接设置"
@@ -523,6 +623,36 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘记此连接"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr "{network} 将被忘记，连同为它保存的密码。重新连接时需要再次输入密码。"
+
+msgid "Automatic (DHCP)"
+msgstr "自动（DHCP）"
+
+msgid "Manual"
+msgstr "手动"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Automatic (PAC)"
+msgstr "自动（PAC）"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / 证书"
+
 msgid "Additional routes"
 msgstr "附加路由"
 
@@ -531,11 +661,35 @@ msgid ""
 "routes created by UFlinux Settings are removed."
 msgstr "路由将为此连接保存，并在连接时恢复。仅移除由 UFlinux 设置创建的路由。"
 
+msgid "Reading the routes on this connection…"
+msgstr "正在读取此连接上的路由…"
+
 msgid "Add route"
 msgstr "添加路由"
 
 msgid "Save additional routes"
 msgstr "保存附加路由"
+
+msgid "Every route needs a destination address."
+msgstr "每条路由都需要目标地址."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "路由度量值是整数，例如 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "无法读取此连接已保存的路由。"
+
+msgid "Read the saved routes again"
+msgstr "重新读取已保存的路由"
+
+msgid "Destination (CIDR)"
+msgstr "目标（CIDR）"
+
+msgid "Gateway (optional)"
+msgstr "网关（可选）"
+
+msgid "Metric"
+msgstr "跃点数"
 
 msgid "Remove route"
 msgstr "移除路由"
@@ -561,6 +715,9 @@ msgstr "选择文件…"
 msgid "Import certificate or private key"
 msgstr "导入证书或私钥"
 
+msgid "Cannot read certificate"
+msgstr "无法读取证书"
+
 msgid "Enterprise Wi-Fi"
 msgstr "企业 Wi-Fi"
 
@@ -569,13 +726,54 @@ msgid ""
 "from your network administrator."
 msgstr "需要服务器验证。请从网络管理员处获取 CA 证书和服务器域名。"
 
+msgid "Network name"
+msgstr "网络名称"
+
 msgid "Authentication"
 msgstr "认证"
+
+msgid "Identity"
+msgstr "身份标识"
+
+msgid "Anonymous identity (optional)"
+msgstr "匿名身份标识（可选）"
+
+msgid "Server domain"
+msgstr "服务器域名"
+
+msgid "CA certificate"
+msgstr "CA 证书"
+
+msgid "Client certificate (TLS)"
+msgstr "客户端证书 (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "客户端密钥 (TLS)"
+
+msgid "Key password (optional)"
+msgstr "密钥密码（可选）"
 
 msgid "Save enterprise profile"
 msgstr "保存企业配置文件"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
-msgstr "保存后，使用连接列表扫描并连接。ConnMan 将管理连接；iwd 读取受保护的配置文件。"
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
+msgstr ""
+"保存后，使用连接列表扫描并连接。ConnMan 将管理连接；iwd 读取受保护的配置文"
+"件。"
+
+msgid "Resume setup with the original user name"
+msgstr "使用原始用户名继续设置"
+
+msgid "Choose a user name that is not already in use"
+msgstr "选择一个尚未使用的用户名"
+
+#~ msgid "Refresh"
+#~ msgstr "刷新"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "在此处输入以测试您的键盘"
+
+#~ msgid "Power Off"
+#~ msgstr "关机"

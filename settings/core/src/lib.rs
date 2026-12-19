@@ -27,3 +27,9 @@ pub const SESSION_PATH: &str = "/org/uflinux/Settings";
 pub const SYSTEM_NAME: &str = "org.uflinux.Settings.System1";
 pub const SYSTEM_PATH: &str = "/org/uflinux/Settings/System";
 pub const MAX_REQUEST: usize = 256 * 1024;
+
+/// Flags a message this crate returns to whoever shows it, which translates it when it draws
+/// it; the crate itself only ships the English text. Extraction only, it returns its argument.
+pub const fn mark(text: &str) -> &str {
+    text
+}

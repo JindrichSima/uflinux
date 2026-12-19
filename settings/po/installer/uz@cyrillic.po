@@ -1,16 +1,18 @@
 # Translations for uflinux-installer.
 msgid ""
-msgstr ""
-"Project-Id-Version: uflinux-installer\n"
-"Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-15 00:00+0000\n"
-"Last-Translator: UFLinux contributors\n"
-"Language-Team: Uzbek (Cyrillic)\n"
-"Language: uz@cyrillic\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: uflinux-installer\nReport-Msgid-Bugs-To: \nPO-Revision-Date: 2026-12-15 00:00+0000\nLast-Translator: UFLinux contributors\nLanguage-Team: Uzbek (Cyrillic)\nLanguage: uz@cyrillic\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Restart"
+msgstr "Қайта ишга тушириш"
+
+msgid "Shut down"
+msgstr "О‘чириш"
+
+msgid "Installer request too large"
+msgstr "Ўрнатувчи сўрови хўра катта"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Бирор UFlinux ўрнатиши аллақачон ишламоқда"
 
 msgid "Unsupported drive"
 msgstr "Қўллаб-қувватланмайдиган диск"
@@ -31,18 +33,6 @@ msgstr "Диск мавжудлигини тасдиқлаб бўлмади"
 msgid "Invalid installer request"
 msgstr "Ўрнатиш сўрови нотўғри"
 
-msgid "The boot partition must be FAT32"
-msgstr "Юклаш бўлими FAT32 форматда бўлиши керак"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC учун PReP юклаш бўлими керак"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS бўлинишларини текшириб бўлмади"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Дискда BIOS орқали юклашга мос бўлимлар тузилиши йўқ"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Текширувдан бери диск ўзгарди; сақлаш жойини қайтадан текширинг"
 
@@ -54,9 +44,6 @@ msgstr "Мақсад бўлиниш ўзгарди"
 
 msgid "Unsupported filesystem"
 msgstr "Қўллаб-қувватланмайдиган файл тизими"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Бирор UFlinux ўрнатиши аллақачон ишламоқда"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Ўрнатиш орқа қисми UFlinux жонли сессиясини талаб қилади"
@@ -84,8 +71,8 @@ msgstr "Юклаш йўли нотўғри"
 
 msgid "Target root must be empty apart from boot and lost+found"
 msgstr ""
-"Ўрнатиш манзилининг илдиз каталоги boot ва lost+found каталогларидан ташқари"
-" бўш бўлиши керак"
+"Ўрнатиш манзилининг илдиз каталоги boot ва lost+found каталогларидан ташқари "
+"бўш бўлиши керак"
 
 msgid "Target boot must be a normal directory"
 msgstr "Ўрнатиш манзилидаги boot оддий каталог бўлиши керак"
@@ -98,9 +85,6 @@ msgstr "Ўрнатиш тугалланмоқда"
 
 msgid "Installation complete"
 msgstr "Ўрнатиш тугалланди"
-
-msgid "Installer request too large"
-msgstr "Ўрнатувчи сўрови хўра катта"
 
 msgid "Invalid backend operation"
 msgstr "Нотўғри орқа қисм амали"
@@ -137,15 +121,11 @@ msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr ""
 "8 GiB ҳажмли илдиз бўлим ва юклаш бўлимлари учун жойи етарли дискни танланг"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "Танланган дискда алоҳида ва мос илдиз ҳамда юклаш бўлимларини танланг"
+msgid "Unsupported storage mode"
+msgstr "Қўллаб-қувватланмайдиган сақлаш режими"
 
 msgid "Select an available drive"
 msgstr "Мавжуд дискни танланг"
-
-msgid "Select a prepared root partition"
-msgstr "Тайёрланган илдиз бўлимни танланг"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Мос ҳудуд ва клавиатура тартибини танланг"
@@ -165,14 +145,14 @@ msgstr "Диск"
 msgid "Installation method"
 msgstr "Ўрнатиш усули"
 
-msgid "Root filesystem"
-msgstr "Илдиз файллари тизими"
+msgid "Erase disk and install UFlinux"
+msgstr "Дискни тозалаш ва UFlinux ўрнатиш"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "Тизим ва home алоҳида XFS инчоқ ҳажмларида бўш жойни улашади."
 
 msgid "Boot layout"
 msgstr "Юклаш бўлимлари тузилиши"
-
-msgid "Root and boot"
-msgstr "Илдиз ва юклаш бўлимлари"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI тизим бўлими (1 GiB)"
@@ -208,6 +188,11 @@ msgid "None"
 msgstr "Йўқ"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr "UFLinux NVIDIA ҳайдовчисини юклаб олади. Ундан фойдаланиш учун созлангандан кейин қайта ишга туширинг. Стандарт ядро юклаш менюсида мавжуд бўлиб қолади."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -220,12 +205,54 @@ msgstr "Офлайн. NVIDIA драйверини кейинроқ «Созла�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA график қурилмаси аниқланди"
 
+msgid "Invalid user name"
+msgstr "Фойдаланувчи номи нотўғри"
+
+msgid "Invalid hostname"
+msgstr "Хост номи нотўғри"
+
+msgid "Invalid display name"
+msgstr "Кўрсатиладиган ном нотўғри"
+
+msgid "Invalid password"
+msgstr "Парол нотўғри"
+
 msgid "Could not inspect disks."
 msgstr "Дискларни текшириб бўлмади."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
 "Ўрнатиш амалга ошмади. Манзилдаги тизим тўлиқ ўрнатилмаган бўлиши мумкин."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Сақланган тармоқ моламалари ва аккредитивлар бу компютерга нусхаланади."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Сақланган тармоқ мосламаларини ўтказиб бўлмади. Улангангизни Мосламаларда "
+"созланг."
+
+msgid "OEM installation"
+msgstr "OEM ўрнатиш"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"UFlinuxʼни ҳозир ўрнатинг. Қурилма эгаси биринчи юклашда ўз ҳисоби, тили ва "
+"иловаларини созлайди."
+
+msgid "Shut Down"
+msgstr "Ўчириш"
+
+msgid "Network unavailable"
+msgstr "Тармоқ мавжуд эмас"
+
+msgid "Connection failed. Try again."
+msgstr "Уланиб бўлмади. Қайта уриниб кўринг."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -319,6 +346,9 @@ msgstr "Дастурлар тўпламлари ўрнатилмоқда"
 msgid "Configuring the system"
 msgstr "Тизимни созлаш"
 
+msgid "Display language"
+msgstr "Экран тили"
+
 msgid "Open Live Shell"
 msgstr "Жонли тизим буйруқ қобиғини очиш"
 
@@ -330,12 +360,6 @@ msgstr "Экран тилига мослаш"
 
 msgid "Find a city or time zone"
 msgstr "Шаҳар ёки вақт минтақасини топинг"
-
-msgid "Root partition"
-msgstr "Илдиз бўлими"
-
-msgid "Boot partition"
-msgstr "Юклаш бўлими"
 
 msgid "Looking for disks…"
 msgstr "Дисклар қидирилмоқда…"
@@ -393,17 +417,11 @@ msgstr "› Диск ўзгаришларини кўриб чиқиш · ←→ 
 msgid "  Review disk changes"
 msgstr "  Диск ўзгаришларини кўриб чиқиш"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Жўнатилувчи файллар ва бутлоадер секторлари алмаширилиши мумкин."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Танланган дискдаги барча маълумотлар ўчирилади."
 
 msgid "No matching time zones"
 msgstr "Мос вақт зоналари топилмади"
-
-msgid "Display language"
-msgstr "Экран тили"
 
 msgid "Use the live system from the command line."
 msgstr "Жонли тизимдан буйруқ сатри орқали фойдаланинг."
@@ -451,11 +469,17 @@ msgstr "Таржима мавжуд"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Суриш · Enter Танлаш · Esc Бекор қилиш"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Дискни тозалаш ва UFlinux ўрнатиш"
+msgid "Keyboard layout unavailable"
+msgstr "Клавиатура расадмиди мавжуд эмас"
 
-msgid "Use prepared partitions"
-msgstr "Тайёрланган бўлишлардан фойдаланиш"
+msgid "Connect to a network"
+msgstr "Тармоққа уланиш"
+
+msgid "Network"
+msgstr "Тармоқ"
+
+msgid "Continue offline"
+msgstr "Офлайн давом этиш"
 
 msgid "Try UFlinux"
 msgstr "UFlinux ни синанг"
@@ -468,6 +492,12 @@ msgstr "Ўрнатиш тафсилотлари"
 
 msgid "Steps"
 msgstr "Босқичлар"
+
+msgid "Return to installer"
+msgstr "Ўрнаткичга қайтиш"
+
+msgid "Power"
+msgstr "Қувват"
 
 msgid "Regional preview"
 msgstr "Ҳудудий форматларни олдиндан кўриш"
@@ -500,167 +530,20 @@ msgstr "Ном ёки код бўйича қидириш"
 msgid "Clear search"
 msgstr "Қидиришни тозалаш"
 
-msgid "Keyboard layout unavailable"
-msgstr "Клавиатура расадмиди мавжуд эмас"
-
 msgid "Partially translated · English fallback"
 msgstr "Қисман таржима қилинган · қолган матн инглиз тилида"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux таржима мавжуд бўлмаган жойларда инглис тилидан фойдаланади"
 
-msgid "Install UFlinux on this computer"
-msgstr "UFlinux ни шу компьютерга ўрнатиш"
-
-
-msgid "Setup is not pending"
-msgstr "Кутилаётган созлаш жараёни йўқ"
-
-msgid "Setup complete"
-msgstr "Созлаш тугалланди"
-
-msgid "OEM installation"
-msgstr "OEM ўрнатиш"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"UFlinuxʼни ҳозир ўрнатинг. Қурилма эгаси биринчи юклашда ўз ҳисоби, тили ва "
-"иловаларини созлайди."
-
-msgid "Get Started"
-msgstr "Бошлаш"
-
-msgid "Shut Down"
-msgstr "Ўчириш"
-
-msgid "Finish setup"
-msgstr "Созлашни якунлаш"
-
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
-msgstr ""
-"Созлаш бошқа консолда давом этмоқда. Созлашни ўша ерда якунланг ёки «Хуш "
-"келибсиз» экранига қайтинг."
-
-msgid "Continue"
-msgstr "Давом этиш"
-
-msgid "Connect to a network"
-msgstr "Тармоққа уланиш"
-
-msgid "Getting ready"
-msgstr "Тайёрланмоқда"
-
-msgid "Network unavailable"
-msgstr "Тармоқ мавжуд эмас"
-
-msgid "Connection failed. Try again."
-msgstr "Уланиб бўлмади. Қайта уриниб кўринг."
-
-msgid "Connect"
-msgstr "Уланиш"
-
-msgid "Turn on Wi-Fi"
-msgstr "Wi-Fiʼни ёқиш"
-
-msgid "Scan for networks"
-msgstr "Тармоқларни қидириш"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Continue offline"
-msgstr "Офлайн давом этиш"
-
-msgid ""
-"Setup will continue in English. Your desktop will use the selected language."
-msgstr ""
-"Созлаш инглиз тилида давом этади. Иш столида танланган тил ишлатилади."
-
-msgid "Type here to test your keyboard"
-msgstr "Клавиатурани синаш учун шу ерга ёзинг"
-
-msgid "Sign in with your new account to continue."
-msgstr "Давом этиш учун янги ҳисобингиз билан киринг."
-
-msgid "UFlinux Setup"
-msgstr "UFlinuxʼни созлаш"
-
-msgid "Power"
-msgstr "Қувват"
-
-msgid "Restart"
-msgstr "Қайта ишга тушириш"
-
-msgid "Choose your language to get started."
-msgstr "Бошлаш учун тилни танланг."
-
-msgid "Choose how dates, times and numbers appear."
-msgstr "Сана, вақт ва сонларнинг кўринишини танланг."
-
-msgid "Try your keyboard before entering a password."
-msgstr "Паролни киритишдан олдин клавиатурани синаб кўринг."
-
-msgid "Connect now to download apps, or continue offline."
-msgstr "Иловаларни юклаб олиш учун ҳозир уланинг ёки офлайн давом этинг."
-
-msgid "Use at least eight characters for your password."
-msgstr "Парол учун камида саккизта белгидан фойдаланинг."
-
-msgid "Choose the apps you want. You can always add more later."
-msgstr ""
-"Керакли иловаларни танланг. Кейинроқ бошқа иловаларни ҳам қўшиш мумкин."
-
-msgid "Select a setting to change it."
-msgstr "Ўзгартирмоқчи бўлган созламани танланг."
-
-msgid "You're all set"
-msgstr "Ҳаммаси тайёр"
-
-msgid "Your UFlinux desktop is ready."
-msgstr "UFlinux иш столи фойдаланишга тайёр."
-
-msgid "Keep your computer powered on until setup finishes."
-msgstr "Созлаш тугамагунча компьютерни ўчирманг."
-
-msgid "Connected"
-msgstr "Уланган"
-
-msgid "Disconnected"
-msgstr "Уланиш узилган"
+msgid "Connections"
+msgstr "Уланишлар"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-
-msgid "Invalid user name"
-msgstr "Фойдаланувчи номи нотўғри"
-
-msgid "Invalid display name"
-msgstr "Кўрсатиладиган ном нотўғри"
-
-msgid "Invalid password"
-msgstr "Парол нотўғри"
-
-msgid "Invalid hostname"
-msgstr "Хост номи нотўғри"
-
-msgid "Network"
-msgstr "Тармоқ"
-
-msgid "Return to installer"
-msgstr "Ўрнаткичга қайтиш"
-
-msgid "Power Off"
-msgstr "Ўчириш"
-
-msgid "Shut down"
-msgstr "О‘чириш"
-
-msgid "Connections"
-msgstr "Уланишлар"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -671,8 +554,8 @@ msgstr "Тармоқлаштириш ўчирилган"
 msgid "No network adapters found"
 msgstr "Тармоқ адаптерлари топилмади"
 
-msgid "Refresh"
-msgstr "Янгилаш"
+msgid "Scan"
+msgstr "Сканерлаш"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi ни қўшиш учун аппарат калитини ишлатинг."
@@ -692,11 +575,11 @@ msgstr "Корпоратив Wi-Fi…"
 msgid "Available networks"
 msgstr "Мавжуд тармоқлар"
 
-msgid "Scan"
-msgstr "Сканерлаш"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan симли улошувларни автоматик равишда созлайди."
+
+msgid "Connect"
+msgstr "Уланиш"
 
 msgid "Disconnect"
 msgstr "Алоқани узиш"
@@ -716,14 +599,34 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN улошуви"
 
+msgid "Connected"
+msgstr "Уланган"
+
 msgid "Connecting…"
 msgstr "Уланиш…"
 
 msgid "Connection failed"
 msgstr "Алоқа қилиб бўлмади"
 
+msgid "Disconnected"
+msgstr "Уланиш узилган"
+
 msgid "Remove"
 msgstr "Олиб ташлаш"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} рўйхатдан олиб ташланади. Импорт қилган файлингиз жойида қолади, "
+"шунинг учун уни қайта қўшишингиз мумкин."
+
+msgid "Remove this VPN connection?"
+msgstr "Ушбу VPN уланиши олиб ташлансинми?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Конфигуратсияда [Interface] қиймати йўқ"
 
 msgid "Open"
 msgstr "Очиш"
@@ -731,14 +634,61 @@ msgstr "Очиш"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard созламасини импорт қилиш"
 
+msgid "Cannot read the configuration"
+msgstr "Конфигуратсияни ўқиб бўлмади"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Конфигуратсия UTF-8 матн бўлиши керак"
+
+msgid "The configuration file is too large"
+msgstr "Конфигуратсия файли жуда катта"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] ва [Peer] бўлимлари бор WireGuard мижоз конфигуратсияси "
+"кутилган эди"
+
 msgid "Confirm VPN connection"
 msgstr "VPN улошувини тасдиқлаш"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Сақлашдан олдин туннелни кўриб чиқинг. ConnMan уни сақлайди ва талаб бўлганда"
-" уланади."
+"Сақлашдан олдин туннелни кўриб чиқинг. ConnMan уни сақлайди ва талаб "
+"бўлганда уланади."
+
+msgid "Name"
+msgstr "Ном"
+
+msgid "Endpoint host"
+msgstr "Охирги хост"
+
+msgid "Private key"
+msgstr "Шахсий калит"
+
+msgid "Server public key"
+msgstr "Сервернинг очиқ калити"
+
+msgid "Tunnel address"
+msgstr "Тунел манзили"
+
+msgid "Allowed IPs"
+msgstr "Рухсат этилган IP"
+
+msgid "Preshared key (optional)"
+msgstr "Олдиндан улашилган калит (ихтиёрий)"
+
+msgid "Local port (optional)"
+msgstr "Маҳаллий порт (ихтиёрий)"
+
+msgid "Endpoint port (optional)"
+msgstr "Охирги нуқта порти (ихтиёрий)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Уланишни сақлаш сониялари (ихтиёрий)"
 
 msgid "Save VPN connection"
 msgstr "VPN улошувини сақлаш"
@@ -758,6 +708,12 @@ msgstr "Wi-Fi тarmoqlари топилмади"
 msgid "No wired connections"
 msgstr "Симли уланишлар йўқ"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Яна {count} та тармоқ рўйхатда кўрсатилмаган"
+msgstr[1] "Яна {count} та тармоқ рўйхатда кўрсатилмаган"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификацияси"
 
@@ -771,11 +727,30 @@ msgstr "Парол ибораси"
 msgid "Join hidden Wi-Fi"
 msgstr "Яширин Wi-Fi га қўшилиш"
 
+msgid "Network name (SSID)"
+msgstr "Тармоқ номи (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Очиқ тармоқ учун паролни бўш қолдиринг. Тармоқнинг аниқ номи талаб қилинади."
+
+msgid "Connection"
+msgstr "Уланиш"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Жорий IPv4: {v4}\n"
+"Жорий IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Мавжуд эмас"
 
 msgid "Connect automatically"
 msgstr "Автоматик равишда уланиш"
@@ -786,8 +761,33 @@ msgstr "Манзиллар, DNS ва прокси"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 манзили"
+
+msgid "Netmask"
+msgstr "Тармоқ ниқоби"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 шлюзи"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 манзили"
+
+msgid "Prefix length"
+msgstr "Префикс узунлиги"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 шлюзи"
+
+msgid "DNS servers"
+msgstr "DNS серверлари"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Қидирув доменлари"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -799,6 +799,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Прокси"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Прокси серверлар"
+
+msgid "Proxy exceptions"
+msgstr "Прокси истиснолари"
+
 msgid "Apply connection settings"
 msgstr "Уланиш созламаларини қўллаш"
 
@@ -807,6 +816,38 @@ msgstr "Қўшимча йўллар…"
 
 msgid "Forget this connection"
 msgstr "Ушбу уланишни унутмоқ"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} унга сақланган парол билан бирга унутиб қўйилади. Қайта уланиш "
+"учун уни яна киритишингиз керак бўлади."
+
+msgid "Automatic (DHCP)"
+msgstr "Авоматик (DHCP)"
+
+msgid "Manual"
+msgstr "Қўлда"
+
+msgid "Disabled"
+msgstr "Ўчирилган"
+
+msgid "Automatic"
+msgstr "Авоматик"
+
+msgid "Automatic (PAC)"
+msgstr "Авоматик (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / сертификат"
 
 msgid "Additional routes"
 msgstr "Қўшимча йўллар"
@@ -818,11 +859,35 @@ msgstr ""
 "Маршрутлар шунга сақланади ва уланишда тикланади. Фақат UFlinux Sozlamalari "
 "томонидан yaratilgan маршрутлар ўчирилади."
 
+msgid "Reading the routes on this connection…"
+msgstr "Ушбу уланиш йўналишларини ўқиш…"
+
 msgid "Add route"
 msgstr "Йўл қўшиш"
 
 msgid "Save additional routes"
 msgstr "Қўшимча йўлларни сақлаш"
+
+msgid "Every route needs a destination address."
+msgstr "Ҳар бир маршрутга манзил манзили керак."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Маршрут метрикаси бутун сон, масалан 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Ушбу уланиш учун аллақачон сақланган йўналишларни ўқиб бўлмади."
+
+msgid "Read the saved routes again"
+msgstr "Сақланган йўналишларни қайта ўқиш"
+
+msgid "Destination (CIDR)"
+msgstr "Манзил (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Шлюз (ихтиёрий)"
+
+msgid "Metric"
+msgstr "Метрик"
 
 msgid "Remove route"
 msgstr "Йўлни олиб ташлаш"
@@ -848,6 +913,9 @@ msgstr "Файл танлаш…"
 msgid "Import certificate or private key"
 msgstr "Сертификат ёки махфий калидни импорт қилиш"
 
+msgid "Cannot read certificate"
+msgstr "Сертификатни ўқиб бўлмади"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоратив Wi-Fi"
 
@@ -858,39 +926,626 @@ msgstr ""
 "Серверни тасдиқлаш талаб қилинади. CA сертификати ва сервер доменини тармоқ "
 "администраторидан олинг."
 
+msgid "Network name"
+msgstr "Тармоқ номи"
+
 msgid "Authentication"
 msgstr "Автентификация"
+
+msgid "Identity"
+msgstr "Идентификатор"
+
+msgid "Anonymous identity (optional)"
+msgstr "Аноним идентификатор (ихтиёрий)"
+
+msgid "Server domain"
+msgstr "Сервер домени"
+
+msgid "CA certificate"
+msgstr "CA сертификати"
+
+msgid "Client certificate (TLS)"
+msgstr "Мижоз сертификати (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Мижоз калити (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Калит пароли (ихтиёрий)"
 
 msgid "Save enterprise profile"
 msgstr "Корпоратив профилни сақлаш"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Сақлагандан сўнг, уланиш рўйхати орқали сканерлаб, уланиш. ConnMan уланишни "
 "бошқаради; iwd ҳимояланган профилни ўқийди."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Сақланган тармоқ моламалари ва аккредитивлар бу компютерга нусхаланади."
+msgid "Cannot encode system operation"
+msgstr "Тизим амалини кодлаб бўлмади"
+
+msgid "Invalid system response"
+msgstr "Тизим жавоби нотўғри"
+
+msgid "Settings service is already running"
+msgstr "Созламалар хизмати аллақачон ишлаяпти"
+
+msgid "The connection is no longer available"
+msgstr "Уланиш энди мавжуд эмас"
+
+msgid "Invalid ConnMan properties"
+msgstr "ConnMan хусусиятлари нотўғри"
+
+msgid "Invalid ConnMan technology list"
+msgstr "ConnMan технологиялари рўйхати нотўғри"
+
+msgid "Invalid ConnMan connection list"
+msgstr "ConnMan уланишлари рўйхати нотўғри"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Қидиришдан олдин Wi-Fi ни ёқинг"
+
+msgid "Connection disappeared"
+msgstr "Алоқа қилиб бўлмади"
+
+msgid "Not a networking operation"
+msgstr "Бу тармоқ амали эмас"
+
+msgid "Invalid authentication response"
+msgstr "Аутентификатсия жавоби нотўғри"
+
+msgid "Authentication request expired"
+msgstr "Ҳақиқийлигини текшириш талаб қилинади"
+
+msgid "Invalid desktop preferences"
+msgstr "Иш столи параметрлари нотўғри"
+
+msgid "Missing parent directory"
+msgstr "Юқори папка етишмайди"
+
+msgid "Unsupported wallpaper image"
+msgstr "Қўллаб-қувватланмайдиган девор расми"
+
+msgid "No connected display has a usable mode"
+msgstr "Уланган экранларнинг ҳеч бирида ишлатиш мумкин бўлган режим йўқ"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Дераза оралиқлари 0 дан 128 пиксгача бўлиши керак"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver, balanced ёки performance ни танланг"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations учун off ёки auto ни танланг"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Юклаш менюси учун show ёки hide ни танланг"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu учун menu ёки hidden ни танланг"
+
+msgid "ConnMan unavailable"
+msgstr "ConnMan мавжуд эмас"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Яширин тармоқ топилмади. Унинг номини, сигнали ва радио ҳолатини текширинг, сўнг қайта қидириб кўринг."
+
+msgid "VPN is unavailable"
+msgstr "VPN мавжуд эмас"
+
+msgid "Incomplete split"
+msgstr "Бўлиниш тўлиқ эмас"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Ҳар бир плитка кенглик ва баландликнинг камида 10% ини талаб қилади"
+
+msgid "Invalid split ratio"
+msgstr "Бўлиш нисбати нотўғри"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Битта жойлашувда энг кўпи билан 12 плитка бўлиши мумкин"
+
+msgid "Unexpected extra tiles"
+msgstr "Кутилмаган қўшимча плиткалар"
+
+msgid "Invalid activation sensitivity"
+msgstr "Фаоллаштириш сезгирлиги нотўғри"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Энг кўпи билан 24 жойлашув қўллаб-қувватланади"
+
+msgid "Keep at least one layout visible"
+msgstr "Камида битта жойлашув кўриниб турсин"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Жойлашув номи 1–48 белгидан иборат бўлсин"
+
+msgid "Choose a different layout name"
+msgstr "Жойлашувнинг бошқа номини танланг"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Тузилмани таҳрирлаш учун ундан нусха яратинг"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Жойлашувни камида икки плиткага бўлинг"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 дан 100 гача фоизни танланг"
+
+msgid "Invalid connection"
+msgstr "Уланиш нотўғри"
+
+msgid "Invalid Bluetooth device"
+msgstr "Bluetooth қурилмаси нотўғри"
+
+msgid "Invalid VPN connection"
+msgstr "VPN уланиши нотўғри"
+
+msgid "Unsupported address property"
+msgstr "Қўллаб-қувватланмайдиган манзил атрибути"
+
+msgid "Unsupported address method"
+msgstr "Қўллаб-қувватланмайдиган манзил усули"
+
+msgid "Address family does not match"
+msgstr "Манзил оиласи мос келмади"
+
+msgid "A manual address is required"
+msgstr "Қўлда киритилган манзил талаб қилинади"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 дан 128 гача IPv6 префиксини танланг"
+
+msgid "A netmask is required"
+msgstr "Тармоқ ниқоби талаб қилинади"
+
+msgid "Invalid netmask"
+msgstr "Тармоқ ниқоби нотўғри"
+
+msgid "Netmask must be contiguous"
+msgstr "Субтасма узлуксиз бўлиши керак"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS серверлари IP манзил бўлиши керак"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Қидирув домени нотўғри; ASCII/punycode номларидан фойдаланинг"
+
+msgid "Invalid proxy method"
+msgstr "Прокси усули нотўғри"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Прокси конфигуратсияси HTTP ёки HTTPS URL дан фойдаланиши керак"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
 msgstr ""
-"Сақланган тармоқ мосламаларини ўтказиб бўлмади. Улангангизни Мосламаларда "
-"созланг."
+"Прокси сервер нотўғри; ичига киритилган ҳисоб маълумотлари қўллаб-"
+"қувватланмайди"
 
-msgid "Unsupported storage mode"
-msgstr "Қўллаб-қувватланмайдиган сақлаш режими"
+msgid "Use a destination in CIDR notation"
+msgstr "Манзилни CIDR ёзувида ишлатинг"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "Тизим ва home алоҳида XFS инчоқ ҳажмларида бўш жойни улашади."
+msgid "Invalid route destination"
+msgstr "Маршрут манзили нотўғри"
+
+msgid "Invalid route prefix"
+msgstr "Маршрут префикси нотўғри"
+
+msgid "Invalid route gateway"
+msgstr "Маршрут шлюзи нотўғри"
+
+msgid "Route and gateway address families differ"
+msgstr "Маршрут ва шлюз манзил оилалари фарқ қилади"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Экранлар рўйхати ўзгарди; янгилаб, қайта уриниб кўринг"
+
+msgid "At least one display must remain enabled"
+msgstr "Камида битта экран ёқилган ҳолда қолиши керак"
+
+msgid "Duplicate display"
+msgstr "Экран такрорланган"
+
+msgid "Unknown display"
+msgstr "Номаълум экран"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Экран масштаби, йўналиши ёки жойлашуви нотўғри"
+
+msgid "Choose an advertised display mode"
+msgstr "Эълон қилинган экран режимини танланг"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Ушбу композиторда VRR бошқаруви мавжуд эмас"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID таркибида 1–32 байт бўлиши керак"
+
+msgid "Unsupported enterprise method"
+msgstr "Қўллаб-қувватланмайдиган корхона усули"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA гувоҳномаси ва аутентификатсия сервери домени талаб қилинади"
+
+msgid "Invalid enterprise credential field"
+msgstr "Корхона ҳисоб маълумотлари майдони нотўғри"
+
+msgid "An identity is required"
+msgstr "Идентификатсия талаб қилинади"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS учун мижоз гувоҳномаси ва ёпиқ калит керак"
+
+msgid "A password is required"
+msgstr "Парол талаб қилинади"
+
+msgid "Certificate/key is too large"
+msgstr "Гувоҳнома/клатч жуда катта"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN уланиши энди мавжуд эмас"
+
+msgid "Invalid VPN connection list"
+msgstr "VPN уланишлари рўйхати нотўғри"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN уланишига энг кўпи билан 64 белгили ном беринг"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN нуқтаси тўғри хост номи ёки манзил эмас"
+
+msgid "Not a VPN action"
+msgstr "Бу VPN амали эмас"
+
+msgid "Boot configuration is busy"
+msgstr "Юклаш конфигуратсияси банд"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Юклаш бўлимида бирорта юклаш ёзуви топилмади"
+
+msgid "This boot loader has no menu to show"
+msgstr "Ушбу юкловчида кўрсатиладиган менюси йўқ"
+
+msgid "Monitor worker is unavailable"
+msgstr "Экран ёрдамчиси мавжуд эмас"
+
+msgid "Missing monitor worker output"
+msgstr "Экран ёрдамчиси чиқариши етишмайди"
+
+msgid "Monitor worker output failed"
+msgstr "Экран ёрдамчиси чиқаришида хато"
+
+msgid "Monitor worker failed"
+msgstr "Экран ёрдамчиси хато берди"
+
+msgid "Invalid monitor worker response"
+msgstr "Экран ёрдамчиси жавоби нотўғри"
+
+msgid "Monitor hardware access requires root"
+msgstr "Экран аппаратурасига кириш учун root керак"
+
+msgid "Invalid monitor request"
+msgstr "Экран сўрови нотўғри"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Экран ёрқинликнинг нотўғри оралиғини қайтарди"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Экран бу функция учун ёзиш мумкин бўлган бошқарув элементини бермайди"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Қиймат қўллаб-қувватланадиган экран бошқаруви оралиғидан ташқарида"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Монитор узилди ёки идентификатори ўзгарди"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Экран сўралган ёрқинликни қўлламади"
+
+msgid "This profile does not match the selected display"
+msgstr "Бу профил танланган экранга мос эмас"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Профилда такрорланган экран функцияси бор"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Профилда тиклаб бўлмайдиган функция бор"
+
+msgid "A driver operation is already running"
+msgstr "Драйвер амали аллақачон бажарилмоқда"
+
+msgid "PC setup is not pending"
+msgstr "PC созлаши кутилаётган ҳолатда эмас"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "x86_64 да NVIDIA initramfs тайёрлаш учун root керак"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA ядроси мавжуд эмас"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "mkinitfs созлама йўли нотўғри"
+
+msgid "Invalid initramfs path"
+msgstr "initramfs йўли нотўғри"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs мавжуд эмас"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA юклаш ёзувларини кўчириш учун root керак"
+
+msgid "No GRUB configuration was found"
+msgstr "GRUB созламаси топилмади"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr ""
+"GPU қулфдан чиқаришни ўзгартиришдан олдин NVIDIA драйверини ўрнатиб олинг"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Юклаш ёзувлари UFlinux конфигуратсиясига ўхшамайди"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Юклаш менюси генератори бирорта ёзув ҳосил қилмади"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard юклаш ёзуви топилмади"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA юклаш ёзувларида нотўғри GPU қулфдан чиқариш мақсади бор"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Ушбу амал учун рухсат қоидаси белгиланмаган"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Администратор рухсати рад этилди ёки бекор қилинди"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Тизим хизмати root сифатида D-Bus орқали фаоллаштирилиши керак"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Соатни созлашдан олдин автоматик вақтни ўчиринг"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Сана 1970 ва 9999 оралиғида бўлиши керак"
+
+msgid "The kernel rejected the clock change"
+msgstr "Ядро соат ўзгартиришни рад этди"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux NVIDIA драйверини юклайди. Ишлатиш учун ўрнатишдан кейин қайта ишга "
-"туширинг. Стандарт ядро ишга тушириш менюсида мавжуд бўлиб қолади."
+"1–32 байтли SSID ва 8–63 белгили паролдан фойдаланиб, очиқ тармоқда паролни "
+"ташлаб қўйинг"
+
+msgid "Unknown operation"
+msgstr "Номаълум амал"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Ўрнатилган ИАНА вақт минтақасини танланг"
+
+msgid "Timezone data is unavailable"
+msgstr "Вақт минтақаси маълумотлари мавжуд эмас"
+
+msgid "Unknown timezone"
+msgstr "Номаълум вақт минтақаси"
+
+msgid "Invalid timezone data"
+msgstr "Вақт минтақаси маълумотлари нотўғри"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Ҳимояланган ҳолат каталоги символик ҳавола бўлмаслиги керак"
+
+msgid "Invalid certificate path"
+msgstr "Сертификат йўли нотўғри"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Ҳимояланган гувоҳнома идентификатори нотўғри"
+
+msgid "Power management is busy"
+msgstr "Қувват бошқаруви банд"
+
+msgid "TLP is not installed"
+msgstr "TLP ўрнатилмаган"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP сўралган қувват профилини хабар қилмади"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Ушбу тизимда уйқу режими мавжуд эмас; Ўчириш ёки Ҳеч нарса қилмаслик ни "
+"танланг"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Ушбу тизимда уйқу режими мавжуд эмас"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Тизим қувват ингибиторларини текшириб бўлмади"
+
+msgid "A running application is blocking this power action"
+msgstr "Ишлаётган илова ушбу қувват амали тўсиб қўймоқда"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Ушбу образда CUPS синов саҳифаси йўқ"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Принтер номи 1 дан 127 гача белгидан иборат бўлсин"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Принтер номи ҳарф ёки рақам билан бошланиши керак"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Принтер номида фақат ҳарф, рақам, нуқта, пастки чизиқ ёки дефиз ишлатинг"
+
+msgid "The device address is not usable"
+msgstr "Қурилма манзилидан фойдалаб бўлмайди"
+
+msgid "Choose a supported device address from the list"
+msgstr "Рўйхатдан қўллаб-қувватланадиган қурилма манзилини танланг"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr ""
+"Принтер CUPS томонидан рад этилди. Манзилни текшириб, қайта уриниб кўринг"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Сканер конфигуратсиясини тайёрлаб бўлмади"
+
+msgid "Invalid ConnMan service list"
+msgstr "ConnMan хизматлари рўйхати нотўғри"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr ""
+"Ҳар бир уланиш учун энг кўпи билан 32 қўшимча маршрут қўллаб-қувватланади"
+
+msgid "Route worker unavailable"
+msgstr "Тармоқ мавжуд эмас"
+
+msgid "Route worker failed"
+msgstr "Маршрут ёрдамчиси хато берди"
+
+msgid "Simulated authorization loss"
+msgstr "Аутентификатсиянинг йўқолиши тақлид қилинди"
+
+msgid "Invalid network interface"
+msgstr "Тармоқ интерфейси нотўғри"
+
+msgid "Network interface disappeared"
+msgstr "Тармоқ интерфейси йўқолиб қолди"
+
+msgid "Invalid route"
+msgstr "Маршрут нотўғри"
+
+msgid "Invalid prefix"
+msgstr "Префикс нотўғри"
+
+msgid "Invalid gateway"
+msgstr "Шлюз нотўғри"
+
+msgid "No route acknowledgement received"
+msgstr "Маршрут тасдиғи олинмади"
+
+msgid "An equivalent route already exists"
+msgstr "Тенг маънодаги маршрут аллақачон мавжуд"
+
+msgid "Install UFlinux on this computer"
+msgstr "UFlinux ни шу компьютерга ўрнатиш"
+
+#~ msgid "Refresh"
+#~ msgstr "Янгилаш"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Юклаш бўлими FAT32 форматда бўлиши керак"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC учун PReP юклаш бўлими керак"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Дискда BIOS орқали юклашга мос бўлимлар тузилиши йўқ"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Танланган дискда алоҳида ва мос илдиз ҳамда юклаш бўлимларини танланг"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Тайёрланган илдиз бўлимни танланг"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Илдиз файллари тизими"
+
+#~ msgid "Root and boot"
+#~ msgstr "Илдиз ва юклаш бўлимлари"
+
+#~ msgid "Root partition"
+#~ msgstr "Илдиз бўлими"
+
+#~ msgid "Boot partition"
+#~ msgstr "Юклаш бўлими"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Жўнатилувчи файллар ва бутлоадер секторлари алмаширилиши мумкин."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Тайёрланган бўлишлардан фойдаланиш"
+
+#~ msgid "Setup complete"
+#~ msgstr "Созлаш тугалланди"
+
+#~ msgid "Get Started"
+#~ msgstr "Бошлаш"
+
+#~ msgid "Finish setup"
+#~ msgstr "Созлашни якунлаш"
+
+#~ msgid ""
+#~ "Setup is active on another console. Finish there or go back to Welcome."
+#~ msgstr ""
+#~ "Созлаш бошқа консолда давом этмоқда. Созлашни ўша ерда якунланг ёки «Хуш "
+#~ "келибсиз» экранига қайтинг."
+
+#~ msgid "Continue"
+#~ msgstr "Давом этиш"
+
+#~ msgid "Getting ready"
+#~ msgstr "Тайёрланмоқда"
+
+#~ msgid "Turn on Wi-Fi"
+#~ msgstr "Wi-Fiʼни ёқиш"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Тармоқларни қидириш"
+
+#~ msgid ""
+#~ "Setup will continue in English. Your desktop will use the selected "
+#~ "language."
+#~ msgstr ""
+#~ "Созлаш инглиз тилида давом этади. Иш столида танланган тил ишлатилади."
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Клавиатурани синаш учун шу ерга ёзинг"
+
+#~ msgid "Sign in with your new account to continue."
+#~ msgstr "Давом этиш учун янги ҳисобингиз билан киринг."
+
+#~ msgid "UFlinux Setup"
+#~ msgstr "UFlinuxʼни созлаш"
+
+#~ msgid "Choose your language to get started."
+#~ msgstr "Бошлаш учун тилни танланг."
+
+#~ msgid "Choose how dates, times and numbers appear."
+#~ msgstr "Сана, вақт ва сонларнинг кўринишини танланг."
+
+#~ msgid "Try your keyboard before entering a password."
+#~ msgstr "Паролни киритишдан олдин клавиатурани синаб кўринг."
+
+#~ msgid "Connect now to download apps, or continue offline."
+#~ msgstr "Иловаларни юклаб олиш учун ҳозир уланинг ёки офлайн давом этинг."
+
+#~ msgid "Use at least eight characters for your password."
+#~ msgstr "Парол учун камида саккизта белгидан фойдаланинг."
+
+#~ msgid "Choose the apps you want. You can always add more later."
+#~ msgstr ""
+#~ "Керакли иловаларни танланг. Кейинроқ бошқа иловаларни ҳам қўшиш мумкин."
+
+#~ msgid "Select a setting to change it."
+#~ msgstr "Ўзгартирмоқчи бўлган созламани танланг."
+
+#~ msgid "You're all set"
+#~ msgstr "Ҳаммаси тайёр"
+
+#~ msgid "Your UFlinux desktop is ready."
+#~ msgstr "UFlinux иш столи фойдаланишга тайёр."
+
+#~ msgid "Keep your computer powered on until setup finishes."
+#~ msgstr "Созлаш тугамагунча компьютерни ўчирманг."
+
+#~ msgid "Power Off"
+#~ msgstr "Ўчириш"

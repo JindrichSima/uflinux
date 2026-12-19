@@ -6,6 +6,12 @@ use std::{
     rc::Weak,
 };
 
+// Flags a label that reaches a helper translating it later, so the extractor
+// still sees it; the helper calls `tr` when the row is built.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 struct Page {
     app: Weak<App>,
     draft: RefCell<WindowTiling>,
@@ -36,7 +42,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let sensitivity = combo_row(
         &options,
         "Activation sensitivity",
-        &["Low", "Medium", "High"],
+        &[mark("Low"), mark("Medium"), mark("High")],
         1,
     );
     let gaps = gtk::SpinButton::with_range(0., 128., 1.);
@@ -44,7 +50,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let gap_row = row("Window gaps", &gaps);
     gap_row.set_property(
         "subtitle",
-        "Space around snapped and maximized windows, in logical pixels",
+        crate::widgets::tr("Space around snapped and maximized windows, in logical pixels"),
     );
     options.add(&gap_row);
 
@@ -111,9 +117,9 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     reset.connect_clicked(move |_| {
         if let Some(page) = weak.upgrade() {
             page.confirm(
-                "Restore default layouts and settings?",
-                "This will remove your custom layouts.",
-                "Restore",
+                mark("Restore default layouts and settings?"),
+                mark("This will remove your custom layouts."),
+                mark("Restore"),
                 |p| p.submit(Action::ResetTiling {}),
             );
         }
@@ -210,11 +216,11 @@ impl Page {
             return;
         };
         let alert = adw::AlertDialog::builder()
-            .heading(title)
-            .body(body)
+            .heading(crate::widgets::tr(title))
+            .body(crate::widgets::tr(body))
             .build();
         alert.add_response("cancel", &crate::widgets::tr("Cancel"));
-        alert.add_response("confirm", label);
+        alert.add_response("confirm", &crate::widgets::tr(label));
         alert.set_response_appearance("confirm", adw::ResponseAppearance::Destructive);
         alert.set_close_response("cancel");
         let weak = Rc::downgrade(self);
@@ -284,8 +290,8 @@ impl Page {
         for (label, enabled) in [
             ("Edit", !layout.preset),
             ("Duplicate", len < MAX_LAYOUTS),
-            ("Move earlier", i > 0),
-            ("Move later", i + 1 < len),
+            (mark("Move earlier"), i > 0),
+            (mark("Move later"), i + 1 < len),
             ("Delete", !layout.preset && can_delete),
         ] {
             if layout.preset && matches!(label, "Edit" | "Delete") {
@@ -307,7 +313,7 @@ impl Page {
                     "Edit" => page.editor(Some(i), Some(original.clone())),
                     "Delete" => {
                         let old = original.clone();
-                        page.confirm("Delete layout?", &original.name, "Delete", move |p| {
+                        page.confirm(mark("Delete layout?"), &original.name, "Delete", move |p| {
                             p.change(|v| {
                                 if v.tiling.layouts.get(i) == Some(&old) {
                                     v.tiling.layouts.remove(i);
@@ -610,9 +616,9 @@ impl Page {
         let (sheet, content) = dialog(
             &app,
             if index.is_some() {
-                "Edit Layout"
+                mark("Edit Layout")
             } else {
-                "New Layout"
+                mark("New Layout")
             },
         );
         sheet.set_height(544);
@@ -624,7 +630,7 @@ impl Page {
         });
         if index.is_none() {
             layout.name = if layout.name.is_empty() {
-                "Custom layout".into()
+                mark("Custom layout").into()
             } else {
                 format!("{} copy", layout.name.chars().take(40).collect::<String>())
             };
@@ -650,10 +656,14 @@ impl Page {
             .max_length(48)
             .placeholder_text(crate::widgets::tr("Layout name"))
             .build();
-        name.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Layout name"))]);
+        name.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+            "Layout name",
+        ))]);
         content.append(&name);
         let instructions = gtk::Label::builder()
-            .label(crate::widgets::tr("Select a tile to split it. Drag a divider or adjust its position below."))
+            .label(crate::widgets::tr(
+                "Select a tile to split it. Drag a divider or adjust its position below.",
+            ))
             .wrap(true)
             .xalign(0.)
             .build();
@@ -668,11 +678,13 @@ impl Page {
         preview.append(&canvas);
         content.append(&preview);
         let pick = gtk::DropDown::from_strings(&[]);
-        pick.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Tile or divider"))]);
+        pick.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+            "Tile or divider",
+        ))]);
         let ratio = gtk::SpinButton::with_range(10., 90., 1.);
-        ratio.update_property(&[gtk::accessible::Property::Label(
-            &crate::widgets::tr("Divider position in percent"),
-        )]);
+        ratio.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+            "Divider position in percent",
+        ))]);
         let undo = gtk::Button::with_label(&crate::widgets::tr("Undo"));
         let merge = gtk::Button::with_label(&crate::widgets::tr("Merge"));
         let message = gtk::Label::new(None);
@@ -688,7 +700,7 @@ impl Page {
             syncing: Cell::new(false),
             undo,
             merge,
-            split_buttons: ["Split vertically", "Split horizontally"]
+            split_buttons: [mark("Split vertically"), mark("Split horizontally")]
                 .map(|s| gtk::Button::with_label(s)),
             pick,
         });
@@ -811,7 +823,8 @@ impl Page {
             let layouts = &mut settings.tiling.layouts;
             if let Some(i) = index {
                 if layouts.get(i) != source.as_ref() {
-                    ed.message.set_text(&crate::widgets::tr("Layouts changed. Reopen this editor."));
+                    ed.message
+                        .set_text(&crate::widgets::tr("Layouts changed. Reopen this editor."));
                     return;
                 }
                 layouts[i] = candidate;

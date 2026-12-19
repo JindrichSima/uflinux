@@ -12,13 +12,16 @@
 // binary compiles differ: an item only the other side's pages call is still part
 // of the contract.
 #![allow(dead_code)]
+#[path = "../../shared/confirm.rs"]
+mod confirm_sheet;
 #[path = "../../shared/icons.rs"]
 mod icons;
-pub use icons::{device_icon, highlight_icon};
 use crate::app::{App, Surface};
 pub use crate::append::Append;
 use adw::prelude::*;
+pub use confirm_sheet::confirm;
 use gtk::glib;
+pub use icons::{device_icon, highlight_icon};
 use settings_core::*;
 use std::{cell::Cell, rc::Rc, time::Duration};
 
@@ -44,14 +47,47 @@ pub trait AppendRows {
     fn append(&self, row: &impl IsA<gtk::Widget>);
 }
 
-/// Where a window's toasts go. The bindings do not expose libadwaita's
-/// `AdwToastable` interface, so a toast can only be handed to an
-/// `AdwToastOverlay`; `full_window` puts one around the page area and hangs a
-/// weak pointer to it off the window, which keeps `toast` the same one call the
-/// plain GTK backend can ignore.
-#[derive(Default)]
-struct ToastSlot(std::cell::RefCell<Option<glib::WeakRef<adw::ToastOverlay>>>);
-const TOAST_KEY: &str = "uflinux-toasts";
+// Where each window's toasts go. The bindings do not expose libadwaita's
+// `AdwToastable` interface, so a toast can only be handed to an
+// `AdwToastOverlay`, and `full_window` puts one around the page area.
+//
+// The pair lives here rather than in `Object::set_data`, which stores no type
+// information: reading it back is `unsafe` and a key collision is undefined
+// behaviour, not a wrong answer. A registry also carries more than one window,
+// which is what lets a confirmation be shown on the surface the action came from
+// instead of always on the main window, behind whatever dialog covers it.
+thread_local! {
+    static TOASTS: std::cell::RefCell<Vec<(usize, glib::WeakRef<adw::ToastOverlay>)>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Records that `window` shows toasts in `overlay`, replacing any earlier
+/// registration for that window and dropping any surface that has gone away.
+pub fn register_toasts(window: &impl IsA<gtk::Window>, overlay: &adw::ToastOverlay) {
+    let key = window.as_ref().as_ptr() as usize;
+    TOASTS.with(|toasts| {
+        let mut toasts = toasts.borrow_mut();
+        toasts.retain(|(_, live)| live.upgrade().is_some());
+        toasts.retain(|(other, _)| *other != key);
+        toasts.push((key, overlay.downgrade()));
+    });
+}
+
+/// The overlay that should carry a confirmation: `window`'s own when it has one,
+/// otherwise the first registered one, which is the main window. A dialog the user
+/// opened from a page has no overlay of its own, and the write it triggered is
+/// confirmed on the window underneath it.
+fn toast_overlay(window: Option<&gtk::Window>) -> Option<adw::ToastOverlay> {
+    let wanted = window.map(|window| window.as_ptr() as usize);
+    TOASTS.with(|toasts| {
+        let toasts = toasts.borrow();
+        toasts
+            .iter()
+            .find(|(key, _)| Some(*key) == wanted)
+            .or_else(|| toasts.first())
+            .and_then(|(_, overlay)| overlay.upgrade())
+    })
+}
 
 impl Append for gtk::Box {
     fn append_row(&self, row: &impl IsA<gtk::Widget>) {
@@ -62,7 +98,7 @@ impl Append for gtk::Box {
                 .and_downcast::<Group>()
                 .filter(|g| g.has_css_class("auto-group"))
                 .unwrap_or_else(|| {
-                    let group = group_box("");
+                    let group = group_box(NO_TEXT);
                     group.add_css_class("auto-group");
                     self.append(&group);
                     group
@@ -106,17 +142,55 @@ pub struct Shell {
 /// The strip that shows a service or action failure. `AdwBanner` reveals itself
 /// while its title is set, so an empty message is a hidden strip.
 #[derive(Clone)]
-pub struct Banner(glib::WeakRef<adw::Banner>);
+pub struct Banner {
+    banner: glib::WeakRef<adw::Banner>,
+    /// Bumped by every message shown, so a note's own hide timer cannot clear a
+    /// message that replaced it.
+    shown: Rc<std::cell::Cell<u64>>,
+}
 
 impl Banner {
+    fn new(banner: &adw::Banner) -> Self {
+        Self {
+            banner: banner.downgrade(),
+            shown: Rc::new(std::cell::Cell::new(0)),
+        }
+    }
     pub fn set_message(&self, message: &str) {
-        if let Some(banner) = self.0.upgrade() {
+        self.shown.set(self.shown.get() + 1);
+        if let Some(banner) = self.banner.upgrade() {
+            banner.remove_css_class("notice");
             banner.set_title(message);
             banner.set_revealed(!message.is_empty());
         }
     }
+    /// A confirmation rather than a failure: the same strip, a different colour, and
+    /// it withdraws itself, because a note left hanging reads as a problem the user
+    /// has not been told about.
+    pub fn set_note(&self, message: &str) {
+        self.set_message(message);
+        if message.is_empty() {
+            return;
+        }
+        if let Some(banner) = self.banner.upgrade() {
+            banner.add_css_class("notice");
+        }
+        let shown = self.shown.clone();
+        let banner = self.banner.clone();
+        let epoch = self.shown.get();
+        glib::timeout_add_seconds_local(6, move || {
+            // A newer message owns the strip now; hiding it would hide an error.
+            if shown.get() != epoch {
+                return glib::ControlFlow::Break;
+            }
+            if let Some(banner) = banner.upgrade() {
+                banner.set_revealed(false);
+            }
+            glib::ControlFlow::Break
+        });
+    }
     pub fn is_alive(&self) -> bool {
-        self.0.upgrade().is_some()
+        self.banner.upgrade().is_some()
     }
 }
 
@@ -125,12 +199,20 @@ pub fn column() -> gtk::Box {
 }
 #[cfg(not(uflinux_setup))]
 pub fn tr(text: &str) -> glib::GString {
-    if text.is_empty() { return glib::GString::default(); }
+    if text.is_empty() {
+        return glib::GString::default();
+    }
     glib::dgettext(Some("uflinux-settings"), text)
 }
 #[cfg(uflinux_setup)]
 pub use crate::app::tr;
 
+/// A control with no text passes this instead of `""`. The extractor is told to read these
+/// builders' text arguments as messages, and gettext reserves an empty msgid for the
+/// catalogue's header and warns about one on every run; the builders already answer an empty
+/// argument with an empty label, so an empty argument is not a message and a constant keeps it
+/// out of the extraction.
+pub const NO_TEXT: &str = "";
 pub fn description(text: &str) -> gtk::Label {
     let label = gtk::Label::new(Some(&tr(text)));
     label.set_wrap(true);
@@ -240,22 +322,19 @@ pub fn combo_row<W: Append + ?Sized>(
     items: &[&str],
     selected: u32,
 ) -> Combo {
+    let labels = items.iter().map(|item| tr(item)).collect::<Vec<_>>();
+    let strings = labels
+        .iter()
+        .map(|label| label.as_str())
+        .collect::<Vec<_>>();
     let combo = adw::ComboRow::builder()
         .use_markup(false)
         .title(tr(name))
-        .model(&gtk::StringList::new(items))
+        .model(&gtk::StringList::new(&strings))
         .build();
     combo.set_selected(selected);
     parent.append_row(&combo);
     combo
-}
-/// The text a pick-one list is showing.
-pub fn combo_text(combo: &Combo) -> String {
-    combo
-        .selected_item()
-        .and_downcast::<gtk::StringObject>()
-        .map(|item| item.string().into())
-        .unwrap_or_default()
 }
 /// AdwComboRow needs an expression for filtering a string model.
 pub fn combo_enable_search(combo: &Combo, enabled: bool) {
@@ -289,18 +368,17 @@ pub fn empty(text: &str) -> gtk::Widget {
     status.set_margin_bottom(18);
     status.upcast()
 }
-/// Confirmation of a write, slid up from the bottom of the window the user is
+/// Confirmation of a write, slid up from the bottom of the surface the user is
 /// looking at. It says the write reached the service; what the service then did
-/// is on the page, which refreshes from the same snapshot.
-pub fn toast(window: &gtk::Window, message: &str) {
-    let slot = unsafe {
-        window
-            .data::<ToastSlot>(TOAST_KEY)
-            .and_then(|slot| slot.as_ref().0.borrow().as_ref().cloned())
+/// is on the page, which refreshes from the same snapshot. The answer says whether
+/// any surface took it: the desktop shell's plain GTK panels have no toast overlay,
+/// and a caller there confirms the write some other way rather than not at all.
+pub fn toast(window: Option<&gtk::Window>, message: &str) -> bool {
+    let Some(overlay) = toast_overlay(window) else {
+        return false;
     };
-    if let Some(overlay) = slot.and_then(|slot| slot.upgrade()) {
-        overlay.add_toast(adw::Toast::builder().title(tr(message).as_str()).build());
-    }
+    overlay.add_toast(adw::Toast::builder().title(tr(message).as_str()).build());
+    true
 }
 /// Apply the same effective session preference as the resident shell.
 pub fn apply_color_scheme(scheme: &str) {
@@ -331,16 +409,26 @@ pub fn toggle<W: Append + ?Sized>(
     get: impl Fn(&Snapshot) -> bool + 'static,
     action: impl Fn(bool) -> Action + 'static,
 ) {
+    toggle_with_icon(app, surface, parent, name, "", false, get, action);
+}
+/// A switch row that carries an icon of its own. The page names the icon and says
+/// whether it lights up with the switch: neither can be read back from `name`,
+/// which is a catalogue id and reads differently in every language. A `-muted-`
+/// icon is reinforced in place because Papirus draws those at 35% opacity.
+pub fn toggle_with_icon<W: Append + ?Sized>(
+    app: &Rc<App>,
+    surface: Surface,
+    parent: &W,
+    name: &str,
+    symbol: &str,
+    highlight: bool,
+    get: impl Fn(&Snapshot) -> bool + 'static,
+    action: impl Fn(bool) -> Action + 'static,
+) {
     let switch = adw::SwitchRow::builder().title(tr(name)).build();
-    let symbol = match name {
-        "Mute output" => "audio-volume-muted-symbolic",
-        "Mute microphone" => "microphone-sensitivity-muted-symbolic",
-        "Wi-Fi" => "network-wireless-symbolic",
-        _ => "",
-    };
     if !symbol.is_empty() {
         let icon = device_icon(symbol, false);
-        if matches!(name, "Mute output" | "Mute microphone") {
+        if symbol.contains("-muted-") {
             icon.add_css_class("mute-icon");
         }
         switch.add_prefix(&icon);
@@ -348,7 +436,7 @@ pub fn toggle<W: Append + ?Sized>(
     let guard = Rc::new(Cell::new(false));
     let weak = Rc::downgrade(app);
     let flag = guard.clone();
-    let radio = name == "Wi-Fi";
+    let radio = highlight;
     switch.connect_active_notify(move |switch| {
         if radio {
             highlight_icon(switch, switch.is_active());
@@ -399,7 +487,7 @@ pub fn slider_control(
     let scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0., 100., 1.);
     scale.set_valign(gtk::Align::Center);
     scale.set_hexpand(true);
-    scale.set_width_request(112);
+    scale.add_css_class("settings-slider");
     scale.set_draw_value(true);
     scale.set_digits(0);
     scale.update_property(&[gtk::accessible::Property::Label(&tr(name))]);
@@ -438,18 +526,32 @@ pub fn slider_control(
     });
     scale
 }
+/// The list a `choose` row shows: the labels of `values`, translated the same way
+/// in both backends. A page that has to hand a row a different list later — a
+/// capability the service reports only after the page opened — builds it here, so
+/// the two lists cannot be drawn differently from each other.
+pub fn choice_model(values: &[(&str, &str)]) -> gtk::StringList {
+    let labels = values
+        .iter()
+        .map(|(_, label)| tr(label))
+        .collect::<Vec<_>>();
+    gtk::StringList::new(
+        &labels
+            .iter()
+            .map(|label| label.as_str())
+            .collect::<Vec<_>>(),
+    )
+}
+
 pub fn choose<W: Append + ?Sized>(
     parent: &W,
     label: &str,
     values: &[(&str, &str)],
     selected: &str,
 ) -> Combo {
-    let texts = values.iter().map(|(_, label)| tr(label)).collect::<Vec<_>>();
     let combo = Combo::builder()
         .title(tr(label))
-        .model(&gtk::StringList::new(
-            &texts.iter().map(|t| t.as_str()).collect::<Vec<_>>(),
-        ))
+        .model(&choice_model(values))
         .build();
     combo.set_selected(
         values
@@ -471,7 +573,9 @@ pub fn clear(parent: &gtk::Box) {
 #[derive(Clone)]
 pub struct Dialog(adw::Dialog, Option<gtk::Window>);
 
-/// A dialog that may already be gone.
+/// A dialog that may already be gone. Cloneable, because a confirmation hands
+/// one to its button and may be asked again after an answer that did nothing.
+#[derive(Clone)]
 pub struct WeakDialog(glib::WeakRef<adw::Dialog>, Option<gtk::Window>);
 
 impl WeakDialog {
@@ -499,6 +603,11 @@ impl Dialog {
     }
     pub fn set_height(&self, height: i32) {
         self.0.set_content_height(height);
+    }
+    /// The control Enter answers through. A sheet whose entire job is one
+    /// decision has to have one, or the fastest answer to it is missing.
+    pub fn set_default(&self, widget: &impl IsA<gtk::Widget>) {
+        self.0.set_default_widget(Some(widget));
     }
     /// The sheet went away, however the user dismissed it.
     pub fn on_close(&self, closed: impl Fn() + 'static) {
@@ -529,11 +638,48 @@ pub fn dialog(app: &Rc<App>, name: &str) -> (Dialog, gtk::Box) {
     (Dialog(dialog, app.parent()), content)
 }
 
+/// A sheet that asks one question: narrower than `dialog`, and as tall as its
+/// own text needs. `content_height` is a request, not a fit, so a sheet given a
+/// height for English clips a sentence that wraps in Finnish; leaving it unset
+/// lets the dialog use the natural height of its content. The body of `confirm`
+/// goes in here.
+pub fn sheet(app: &Rc<App>, name: &str) -> (Dialog, gtk::Box) {
+    let content = column();
+    content.set_margin_start(18);
+    content.set_margin_end(18);
+    content.set_margin_top(12);
+    content.set_margin_bottom(12);
+    let view = adw::ToolbarView::new();
+    view.add_top_bar(&adw::HeaderBar::new());
+    view.set_content(Some(&content));
+    let dialog = adw::Dialog::builder()
+        .title(name)
+        .content_width(440)
+        .child(&view)
+        .build();
+    (Dialog(dialog, app.parent()), content)
+}
+
 /// The error strip and the widget that carries it. `AdwBanner` belongs in a
 /// window's top bars, so the caller places it.
 pub fn error_banner() -> (Banner, gtk::Widget) {
     let banner = adw::Banner::builder().build();
-    (Banner(banner.downgrade()), banner.upcast())
+    (Banner::new(&banner), banner.upcast())
+}
+
+/// The in-flight indicator the window header packs: shown while the shell waits for the
+/// daemon to answer a write, so that a control the shell has marked insensitive and Busy
+/// says the same thing to a person looking at it as to an AT. Hidden until then. The
+/// installer's copy of this file has a window of its own and no daemon to wait for.
+#[cfg(not(uflinux_setup))]
+pub fn busy_indicator(app: &Rc<App>) -> gtk::Spinner {
+    let spinner = gtk::Spinner::new();
+    spinner.set_valign(gtk::Align::Center);
+    let waiting = tr("Applying…");
+    spinner.set_tooltip_text(Some(&waiting));
+    spinner.update_property(&[gtk::accessible::Property::Label(&waiting)]);
+    app.add_busy_indicator(&spinner);
+    spinner
 }
 
 /// The scrollable column a page is built in: the box the page appends to, and
@@ -542,10 +688,10 @@ pub fn error_banner() -> (Banner, gtk::Widget) {
 pub fn page_body() -> (gtk::Box, gtk::Widget) {
     let content = gtk::Box::new(gtk::Orientation::Vertical, 16);
     content.set_widget_name("page-content");
-    content.set_margin_start(20);
-    content.set_margin_end(20);
-    content.set_margin_top(12);
-    content.set_margin_bottom(24);
+    content.set_margin_start(crate::metrics::PAGE_MARGIN_HORIZONTAL);
+    content.set_margin_end(crate::metrics::PAGE_MARGIN_HORIZONTAL);
+    content.set_margin_top(crate::metrics::PAGE_MARGIN_TOP);
+    content.set_margin_bottom(crate::metrics::PAGE_MARGIN_BOTTOM);
     let clamp = adw::Clamp::builder()
         .maximum_size(700)
         .tightening_threshold(540)
@@ -578,7 +724,11 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     window.set_widget_name("settings-window");
     let view = adw::ToolbarView::new();
     let (banner, strip) = error_banner();
-    view.add_top_bar(&adw::HeaderBar::new());
+    let header = adw::HeaderBar::new();
+    // The in-flight indicator lives in the header, where a widget appearing changes
+    // nothing around it.
+    header.pack_end(&busy_indicator(app));
+    view.add_top_bar(&header);
     let search = gtk::SearchEntry::new();
     search.set_placeholder_text(Some(&tr("Search settings")));
     search.set_width_chars(18);
@@ -586,15 +736,20 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     search.set_margin_bottom(10);
     search.set_margin_start(10);
     search.set_margin_end(10);
-    search.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Search settings"))]);
+    search.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+        "Search settings",
+    ))]);
     let stack = page_stack();
     let navigation = adw::Sidebar::new();
     navigation.set_vexpand(true);
     let section = adw::SidebarSection::new();
-    for (id, name) in crate::app::PAGES {
+    for (id, name, _) in crate::app::PAGES {
         let icon = page_icon(id);
-        let item=adw::SidebarItem::builder().title(tr(name)).icon_name(icon).build();
-        if *id=="bluetooth" {
+        let item = adw::SidebarItem::builder()
+            .title(tr(name))
+            .icon_name(icon)
+            .build();
+        if *id == "bluetooth" {
             app.bluetooth_item.set(Some(&item));
             item.set_visible(app.state.borrow().bluetooth.available);
         }
@@ -624,7 +779,9 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     let sidebar_page = adw::NavigationPage::new(&sidebar, &tr("Settings"));
     let toasts = adw::ToastOverlay::new();
     view.set_content(Some(&stack));
-    let root = adw::NavigationPage::with_tag(&view, &tr("Network"), "root");
+    // The page the navigation history opens on is the settings root, whatever the
+    // stack behind it shows; `stack_connect` retitles it as the stack changes.
+    let root = adw::NavigationPage::with_tag(&view, &tr("Settings"), "root");
     let history = adw::NavigationView::new();
     history.add(&root);
     let frame = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -653,14 +810,12 @@ pub fn full_window(app: &Rc<App>) -> Shell {
         Some(&adw::SidebarMode::Page.to_value()),
     );
     window.add_breakpoint(breakpoint);
-    let slot = ToastSlot::default();
-    *slot.0.borrow_mut() = Some(toasts.downgrade());
-    unsafe { window.set_data(TOAST_KEY, slot) };
+    register_toasts(&window, &toasts);
     let weak = Rc::downgrade(app);
     let layout = split.downgrade();
     let pages = stack.downgrade();
     navigation.connect_selected_notify(move |navigation| {
-        if let (Some(app), Some(split), Some(stack), Some((id, _))) = (
+        if let (Some(app), Some(split), Some(stack), Some((id, _, _))) = (
             weak.upgrade(),
             layout.upgrade(),
             pages.upgrade(),
@@ -674,7 +829,7 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     let weak = Rc::downgrade(app);
     let entry = search.downgrade();
     navigation.connect_activated(move |_, position| {
-        if let (Some(app), Some((id, _))) =
+        if let (Some(app), Some((id, _, _))) =
             (weak.upgrade(), crate::app::PAGES.get(position as usize))
         {
             if let Some(entry) = entry.upgrade() {
@@ -706,7 +861,7 @@ fn page_stack() -> gtk::Stack {
     stack.set_hexpand(true);
     stack.set_vexpand(true);
     stack.set_transition_type(gtk::StackTransitionType::None);
-    for (id, name) in crate::app::PAGES {
+    for (id, name, _) in crate::app::PAGES {
         let placeholder = gtk::Box::new(gtk::Orientation::Vertical, 0);
         stack.add_titled(&placeholder, Some(id), name);
         stack.page(&placeholder).set_visible(true);
@@ -714,7 +869,9 @@ fn page_stack() -> gtk::Stack {
     stack
 }
 
-/// Pages are built on entry and destroyed on leave; see `App::build_page`. The
+/// Pages are built on entry and kept for the last `PAGE_CACHE` of them, so that
+/// leaving a page and coming back keeps the scroll position, the expanded row and
+/// the selection; see `App::build_page`. The
 /// sidebar selection and the header title follow the stack, so `--page`, a
 /// search and a quick panel's "Settings…" button all land highlighted.
 #[cfg(not(uflinux_setup))]
@@ -730,7 +887,7 @@ fn stack_connect(
         let Some(name) = stack.visible_child_name() else {
             return;
         };
-        let Some(index) = crate::app::PAGES.iter().position(|(id, _)| *id == name) else {
+        let Some(index) = crate::app::PAGES.iter().position(|(id, _, _)| *id == name) else {
             return;
         };
         if let Some(list) = sidebar.upgrade() {
@@ -908,7 +1065,7 @@ pub fn summary(
         .accessible_role(gtk::AccessibleRole::Heading)
         .build();
     labels.append(&heading);
-    let text = description("");
+    let text = description(NO_TEXT);
     labels.append(&text);
     area.append(&labels);
     parent.append(&area);

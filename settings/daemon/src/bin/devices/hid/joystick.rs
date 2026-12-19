@@ -69,9 +69,9 @@ pub(super) fn controls(r: &Request, dev: &Path, ev: &File) -> Result<Vec<Control
             reverse = match r.value.as_str() {
                 "Normal" => false,
                 "Swap" => true,
-                _ => return Err("Invalid button order".into()),
+                _ => return Err(crate::mark("Invalid button order").into()),
             };
-            swap(&mut map[..buttons as usize], reverse).ok_or("No buttons")?;
+            swap(&mut map[..buttons as usize], reverse).ok_or(crate::mark("No buttons"))?;
             let wanted = map;
             if unsafe { libc::ioctl(fd, libc::_IOW::<[u16; 512]>(106, 0x33), map.as_ptr()) } < 0
                 || unsafe { libc::ioctl(fd, libc::_IOR::<[u16; 512]>(106, 0x34), map.as_mut_ptr()) }
@@ -84,8 +84,12 @@ pub(super) fn controls(r: &Request, dev: &Path, ev: &File) -> Result<Vec<Control
         out.push(control(
             "face_buttons",
             "South and east buttons",
-            if reverse { "Swap" } else { "Normal" },
-            &["Normal", "Swap"],
+            if reverse {
+                crate::mark("Swap")
+            } else {
+                "Normal"
+            },
+            &["Normal", crate::mark("Swap")],
         ));
     }
     let mut count = 0u8;
@@ -102,7 +106,7 @@ pub(super) fn controls(r: &Request, dev: &Path, ev: &File) -> Result<Vec<Control
             let reset = match r.value.as_str() {
                 "Center" => false,
                 "Reset" => true,
-                _ => return Err("Invalid calibration".into()),
+                _ => return Err(crate::mark("Invalid calibration").into()),
             };
             for (i, &axis) in axes[..count as usize].iter().enumerate() {
                 if !matches!(axis, 0 | 1 | 3 | 4) {
@@ -119,7 +123,8 @@ pub(super) fn controls(r: &Request, dev: &Path, ev: &File) -> Result<Vec<Control
                 {
                     return Err(Failure::InputUnavailable.into());
                 }
-                corr[i] = calibrated(&data, reset).ok_or("Release the sticks before centering")?;
+                corr[i] = calibrated(&data, reset)
+                    .ok_or(crate::mark("Release the sticks before centering"))?;
             }
             let wanted = corr;
             if unsafe { libc::ioctl(fd, libc::_IOW::<Correction>(106, 0x21), corr.as_ptr()) } < 0
@@ -142,7 +147,7 @@ pub(super) fn controls(r: &Request, dev: &Path, ev: &File) -> Result<Vec<Control
     }
     for c in &mut out {
         c.style = Some(settings_core::ControlStyle {
-            group: "Linux joystick applications".into(),
+            group: crate::mark("Linux joystick applications").into(),
             order: 3,
             ..Default::default()
         });

@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Restart"
+msgstr "다시 시작"
+
+msgid "Shut down"
+msgstr "종료"
+
+msgid "Installer request too large"
+msgstr "설치 프로그램 요청이 너무 큽니다"
+
+msgid "Another UFlinux installation is already running"
+msgstr "다른 UFlinux 설치가 이미 실행 중입니다"
+
 msgid "Unsupported drive"
 msgstr "지원되지 않는 드라이브"
 
@@ -30,18 +42,6 @@ msgstr "드라이브 사용 가능 여부를 확인할 수 없습니다"
 msgid "Invalid installer request"
 msgstr "잘못된 설치 프로그램 요청입니다"
 
-msgid "The boot partition must be FAT32"
-msgstr "부팅 파티션은 FAT32이어야 합니다"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC에는 PReP 부팅 파티션이 필요합니다"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS 파티션을 검사할 수 없습니다"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "드라이브에 호환되는 BIOS 부팅 레이아웃이 없습니다"
-
 msgid "Disk changed since review; review storage again"
 msgstr "검토 이후 디스크가 변경되었습니다. 저장장치를 다시 검토하세요"
 
@@ -53,9 +53,6 @@ msgstr "대상 파티션이 변경되었습니다"
 
 msgid "Unsupported filesystem"
 msgstr "지원되지 않는 파일 시스템입니다"
-
-msgid "Another UFlinux installation is already running"
-msgstr "다른 UFlinux 설치가 이미 실행 중입니다"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "설치 프로그램 백엔드에 UFlinux 라이브 세션이 필요합니다"
@@ -96,9 +93,6 @@ msgstr "설치 마무리 중"
 msgid "Installation complete"
 msgstr "설치 완료"
 
-msgid "Installer request too large"
-msgstr "설치 프로그램 요청이 너무 큽니다"
-
 msgid "Invalid backend operation"
 msgstr "잘못된 백엔드 작업"
 
@@ -133,15 +127,11 @@ msgstr "지원되지 않는 아키텍처 또는 펌웨어 모드"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 GiB 루트 및 부팅 파티션을 위한 공간이 있는 드라이브를 선택하세요"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "선택한 디스크에서 호환되는 개별 루트 및 부팅 파티션을 선택하세요"
+msgid "Unsupported storage mode"
+msgstr "지원되지 않는 저장 모드"
 
 msgid "Select an available drive"
 msgstr "사용 가능한 드라이브를 선택하세요"
-
-msgid "Select a prepared root partition"
-msgstr "준비된 루트 파티션을 선택하세요"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "유효한 지역 및 키보드 레이아웃을 선택하세요"
@@ -161,14 +151,14 @@ msgstr "디스크"
 msgid "Installation method"
 msgstr "설치 방법"
 
-msgid "Root filesystem"
-msgstr "루트 파일시스템"
+msgid "Erase disk and install UFlinux"
+msgstr "디스크 지우고 UFlinux 설치"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "시스템과 홈은 별도의 XFS 슬림 볼륨에서 사용 가능한 공간을 공유합니다."
 
 msgid "Boot layout"
 msgstr "부팅 레이아웃"
-
-msgid "Root and boot"
-msgstr "루트 및 부팅"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI 시스템 파티션 (1 GiB)"
@@ -204,10 +194,18 @@ msgid "None"
 msgstr "없음"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux는 NVIDIA 드라이버를 다운로드합니다. 설정 후 재시작하여 사용하십시오. "
+"기본 커널은 부팅 메뉴에서 계속 사용할 수 있습니다."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux에서 NVIDIA 드라이버를 다운로드하고 해당 커널로 기본 부팅합니다. 기존 커널은 부팅 메뉴에서 계속 선택할 수 있습니다."
+"UFlinux에서 NVIDIA 드라이버를 다운로드하고 해당 커널로 기본 부팅합니다. 기존 "
+"커널은 부팅 메뉴에서 계속 선택할 수 있습니다."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "오프라인 상태입니다. 나중에 설정에서 NVIDIA 드라이버를 설치하세요."
@@ -215,21 +213,64 @@ msgstr "오프라인 상태입니다. 나중에 설정에서 NVIDIA 드라이버
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA 그래픽 장치를 감지했습니다"
 
+msgid "Invalid user name"
+msgstr "잘못된 사용자 이름"
+
+msgid "Invalid hostname"
+msgstr "잘못된 호스트 이름"
+
+msgid "Invalid display name"
+msgstr "잘못된 표시 이름"
+
+msgid "Invalid password"
+msgstr "잘못된 비밀번호"
+
 msgid "Could not inspect disks."
 msgstr "디스크를 확인할 수 없습니다."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "설치에 실패했습니다. 대상에 설치가 완전히 끝나지 않았을 수 있습니다."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "저장된 네트워크 설정과 자격 증명이 이 컴퓨터로 복사됩니다."
+
 msgid ""
-"UFlinux installs from this media. Software suites and NVIDIA drivers require"
-" internet access."
-msgstr "이 미디어에서 UFlinux를 설치합니다. 소프트웨어 모음과 NVIDIA 드라이버를 설치하려면 인터넷에 연결해야 합니다."
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "저장된 네트워크 설정을 전송할 수 없습니다. 설정에서 연결을 설정하세요."
+
+msgid "OEM installation"
+msgstr "OEM 설치"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"지금 UFlinux을(를) 설치합니다. 소유자는 첫 부팅 시 계정, 언어 및 앱을 설정합"
+"니다."
+
+msgid "Shut Down"
+msgstr "전원 끄기"
+
+msgid "Network unavailable"
+msgstr "네트워크를 사용할 수 없습니다"
+
+msgid "Connection failed. Try again."
+msgstr "연결하지 못했습니다. 다시 시도하세요."
+
+msgid ""
+"UFlinux installs from this media. Software suites and NVIDIA drivers require "
+"internet access."
+msgstr ""
+"이 미디어에서 UFlinux를 설치합니다. 소프트웨어 모음과 NVIDIA 드라이버를 설치"
+"하려면 인터넷에 연결해야 합니다."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
-msgstr "인터넷에 연결되어 있지 않습니다. 선택 소프트웨어를 다운로드하려면 연결하세요. 오프라인으로 계속 진행할 수도 있습니다."
+msgstr ""
+"인터넷에 연결되어 있지 않습니다. 선택 소프트웨어를 다운로드하려면 연결하세"
+"요. 오프라인으로 계속 진행할 수도 있습니다."
 
 msgid "Check again"
 msgstr "다시 확인"
@@ -309,6 +350,9 @@ msgstr "소프트웨어 스위트 설치 중"
 msgid "Configuring the system"
 msgstr "시스템 구성 중"
 
+msgid "Display language"
+msgstr "표시 언어"
+
 msgid "Open Live Shell"
 msgstr "라이브 셸 열기"
 
@@ -320,12 +364,6 @@ msgstr "디스플레이 언어 따르기"
 
 msgid "Find a city or time zone"
 msgstr "도시 또는 시간대 찾기"
-
-msgid "Root partition"
-msgstr "루트 파티션"
-
-msgid "Boot partition"
-msgstr "부팅 파티션"
 
 msgid "Looking for disks…"
 msgstr "디스크 검색 중…"
@@ -384,17 +422,11 @@ msgstr "› 디스크 변경 사항 검토 · ←→ 스크롤"
 msgid "  Review disk changes"
 msgstr "  디스크 변경 사항 검토"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "부팅 파일 및 부트 로더 섹터가 대체될 수 있습니다."
-
 msgid "All data on the selected disk will be erased."
 msgstr "선택한 디스크의 모든 데이터가 삭제됩니다."
 
 msgid "No matching time zones"
 msgstr "일치하는 시간대가 없습니다"
-
-msgid "Display language"
-msgstr "표시 언어"
 
 msgid "Use the live system from the command line."
 msgstr "명령줄에서 라이브 시스템을 사용하세요."
@@ -439,11 +471,17 @@ msgstr "번역 사용 가능"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ 이동 · Enter 선택 · Esc 취소"
 
-msgid "Erase disk and install UFlinux"
-msgstr "디스크 지우고 UFlinux 설치"
+msgid "Keyboard layout unavailable"
+msgstr "키보드 레이아웃 사용 불가"
 
-msgid "Use prepared partitions"
-msgstr "준비된 파티션 사용"
+msgid "Connect to a network"
+msgstr "네트워크에 연결"
+
+msgid "Network"
+msgstr "네트워크"
+
+msgid "Continue offline"
+msgstr "오프라인으로 계속"
 
 msgid "Try UFlinux"
 msgstr "UFlinux 사용해 보기"
@@ -456,6 +494,12 @@ msgstr "설치 세부 정보"
 
 msgid "Steps"
 msgstr "단계"
+
+msgid "Return to installer"
+msgstr "설치 프로그램으로 돌아가기"
+
+msgid "Power"
+msgstr "전원"
 
 msgid "Regional preview"
 msgstr "지역 미리보기"
@@ -490,94 +534,20 @@ msgstr "이름 또는 코드로 검색"
 msgid "Clear search"
 msgstr "검색 지우기"
 
-msgid "Keyboard layout unavailable"
-msgstr "키보드 레이아웃 사용 불가"
-
 msgid "Partially translated · English fallback"
 msgstr "부분 번역됨 · 영어 대체"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "번역이 없는 경우 UFlinux은(는) 영어를 사용합니다"
 
-msgid "Install UFlinux on this computer"
-msgstr "이 컴퓨터에 UFlinux 설치"
-
-msgid "Invalid user name"
-msgstr "잘못된 사용자 이름"
-
-msgid "Invalid hostname"
-msgstr "잘못된 호스트 이름"
-
-msgid "Invalid display name"
-msgstr "잘못된 표시 이름"
-
-msgid "Invalid password"
-msgstr "잘못된 비밀번호"
-
-msgid "OEM installation"
-msgstr "OEM 설치"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr "지금 UFlinux을(를) 설치합니다. 소유자는 첫 부팅 시 계정, 언어 및 앱을 설정합니다."
-
-msgid "Shut Down"
-msgstr "전원 끄기"
-
-msgid "Type here to test your keyboard"
-msgstr "여기에 입력하여 키보드를 테스트하십시오"
-
-msgid "Network unavailable"
-msgstr "네트워크를 사용할 수 없습니다"
-
-msgid "Connection failed. Try again."
-msgstr "연결하지 못했습니다. 다시 시도하세요."
-
-msgid "Connect to a network"
-msgstr "네트워크에 연결"
-
-msgid "Network"
-msgstr "네트워크"
-
-msgid "Continue offline"
-msgstr "오프라인으로 계속"
-
-msgid "Return to installer"
-msgstr "설치 프로그램으로 돌아가기"
-
-msgid "Power"
-msgstr "전원"
-
-msgid "Restart"
-msgstr "다시 시작"
-
-msgid "Connect"
+msgid "Connections"
 msgstr "연결"
-
-msgid "Ethernet"
-msgstr "이더넷"
-
-msgid "Connected"
-msgstr "연결됨"
-
-msgid "Disconnected"
-msgstr "연결 끊김"
 
 msgid "Wi-Fi"
 msgstr "와이파이"
 
-msgid "Scan for networks"
-msgstr "네트워크 검색"
-
-msgid "Power Off"
-msgstr "전원 끄기"
-
-msgid "Shut down"
-msgstr "종료"
-
-msgid "Connections"
-msgstr "연결"
+msgid "Ethernet"
+msgstr "이더넷"
 
 msgid "VPN"
 msgstr "VPN(가상사설망)"
@@ -588,8 +558,8 @@ msgstr "네트워크 비활성화됨"
 msgid "No network adapters found"
 msgstr "네트워크 어댑터를 찾을 수 없음"
 
-msgid "Refresh"
-msgstr "새로고침"
+msgid "Scan"
+msgstr "스캔"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi을(를) 활성화하려면 하드웨어 스위치를 사용하세요."
@@ -609,11 +579,11 @@ msgstr "엔터프라이즈 Wi-Fi…"
 msgid "Available networks"
 msgstr "사용 가능한 네트워크"
 
-msgid "Scan"
-msgstr "스캔"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan은 유선 연결을 자동으로 구성합니다."
+
+msgid "Connect"
+msgstr "연결"
 
 msgid "Disconnect"
 msgstr "연결 끊기"
@@ -626,10 +596,14 @@ msgstr "WireGuard 구성 가져오기…"
 
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
-msgstr "아직 VPN 연결이 없습니다. WireGuard 클라이언트 구성을 가져와서 추가하세요."
+msgstr ""
+"아직 VPN 연결이 없습니다. WireGuard 클라이언트 구성을 가져와서 추가하세요."
 
 msgid "VPN connection"
 msgstr "VPN 연결"
+
+msgid "Connected"
+msgstr "연결됨"
 
 msgid "Connecting…"
 msgstr "연결 중…"
@@ -637,8 +611,25 @@ msgstr "연결 중…"
 msgid "Connection failed"
 msgstr "연결 실패"
 
+msgid "Disconnected"
+msgstr "연결 끊김"
+
 msgid "Remove"
 msgstr "제거"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile}이(가) 목록에서 제거됩니다. 가져온 파일은 그대로 남아 있으므로 다시 "
+"추가할 수 있습니다."
+
+msgid "Remove this VPN connection?"
+msgstr "이 VPN 연결을 제거하시겠습니까?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "설정에 [Interface] 값이 없습니다"
 
 msgid "Open"
 msgstr "열기"
@@ -646,12 +637,59 @@ msgstr "열기"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard 구성 가져오기"
 
+msgid "Cannot read the configuration"
+msgstr "설정을 읽을 수 없습니다"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "설정은 UTF-8 텍스트여야 합니다"
+
+msgid "The configuration file is too large"
+msgstr "설정 파일이 너무 큽니다"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface]와 [Peer]가 있는 WireGuard 클라이언트 설정이 필요합니다"
+
 msgid "Confirm VPN connection"
 msgstr "VPN 연결 확인"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr "저장하기 전에 터널을 검토하세요. ConnMan은 이를 저장하고 요청 시 연결합니다."
+msgstr ""
+"저장하기 전에 터널을 검토하세요. ConnMan은 이를 저장하고 요청 시 연결합니다."
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Endpoint host"
+msgstr "엔드포인트 호스트"
+
+msgid "Private key"
+msgstr "개인 키"
+
+msgid "Server public key"
+msgstr "서버 공개 키"
+
+msgid "Tunnel address"
+msgstr "터널 주소"
+
+msgid "Allowed IPs"
+msgstr "허용된 IP"
+
+msgid "Preshared key (optional)"
+msgstr "사전 공유 키 (선택)"
+
+msgid "Local port (optional)"
+msgstr "로컬 포트 (선택)"
+
+msgid "Endpoint port (optional)"
+msgstr "엔드포인트 포트 (선택)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "연결 유지 시간 (초) (선택)"
 
 msgid "Save VPN connection"
 msgstr "VPN 연결 저장"
@@ -671,6 +709,11 @@ msgstr "Wi-Fi 네트워크를 찾을 수 없음"
 msgid "No wired connections"
 msgstr "유선 연결 없음"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 인증"
 
@@ -684,10 +727,31 @@ msgstr "구분 문자열"
 msgid "Join hidden Wi-Fi"
 msgstr "숨겨진 Wi-Fi에 참여"
 
+msgid "Network name (SSID)"
+msgstr "네트워크 이름 (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
-msgstr "열려 있는 네트워크의 경우 비밀번호를 비워 두세요. 정확한 네트워크 이름이 필요합니다."
+msgstr ""
+"열려 있는 네트워크의 경우 비밀번호를 비워 두세요. 정확한 네트워크 이름이 필요"
+"합니다."
+
+msgid "Connection"
+msgstr "연결"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"현재 IPv4: {v4}\n"
+"현재 IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "사용할 수 없음"
 
 msgid "Connect automatically"
 msgstr "자동 연결"
@@ -698,8 +762,32 @@ msgstr "주소, DNS 및 프록시"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 주소"
+
+msgid "Netmask"
+msgstr "넷마스크"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 게이트웨이"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 주소"
+
+msgid "Prefix length"
+msgstr "접두사 길이"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 게이트웨이"
+
+msgid "DNS servers"
+msgstr "DNS 서버"
+
+msgid "Search domains"
+msgstr "검색 도메인"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -708,6 +796,15 @@ msgstr "네트워크의 자동 구성을 사용하려면 DNS 및 검색 도메�
 
 msgid "Proxy"
 msgstr "프록시"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "프록시 서버"
+
+msgid "Proxy exceptions"
+msgstr "프록시 예외"
 
 msgid "Apply connection settings"
 msgstr "연결 설정 적용"
@@ -718,19 +815,77 @@ msgstr "추가 경로…"
 msgid "Forget this connection"
 msgstr "이 연결 잊기"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network}이(가) 저장된 비밀번호와 함께 잊혀집니다. 다시 연결하려면 비밀번호"
+"를 다시 입력해야 합니다."
+
+msgid "Automatic (DHCP)"
+msgstr "자동 (DHCP)"
+
+msgid "Manual"
+msgstr "수동"
+
+msgid "Disabled"
+msgstr "사용 안 함"
+
+msgid "Automatic"
+msgstr "자동"
+
+msgid "Automatic (PAC)"
+msgstr "자동 (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / 인증서"
+
 msgid "Additional routes"
 msgstr "추가 경로"
 
 msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
-msgstr "경로는 이 연결에 저장되며 연결 시 복원됩니다. UFlinux 설정에서 생성된 경로만 제거됩니다."
+msgstr ""
+"경로는 이 연결에 저장되며 연결 시 복원됩니다. UFlinux 설정에서 생성된 경로만 "
+"제거됩니다."
+
+msgid "Reading the routes on this connection…"
+msgstr "이 연결의 경로 읽는 중…"
 
 msgid "Add route"
 msgstr "경로 추가"
 
 msgid "Save additional routes"
 msgstr "추가 경로 저장"
+
+msgid "Every route needs a destination address."
+msgstr "모든 경로에는 대상 주소가 필요합니다."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "경로 메트릭은 100과 같은 정수입니다."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "이 연결에 이미 저장된 경로를 읽을 수 없습니다."
+
+msgid "Read the saved routes again"
+msgstr "저장된 경로 다시 읽기"
+
+msgid "Destination (CIDR)"
+msgstr "대상 (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "게이트웨이 (선택 사항)"
+
+msgid "Metric"
+msgstr "메트릭"
 
 msgid "Remove route"
 msgstr "경로 제거"
@@ -756,42 +911,565 @@ msgstr "파일 선택…"
 msgid "Import certificate or private key"
 msgstr "인증서 또는 개인 키 가져오기"
 
+msgid "Cannot read certificate"
+msgstr "인증서를 읽을 수 없습니다"
+
 msgid "Enterprise Wi-Fi"
 msgstr "엔터프라이즈 Wi-Fi"
 
 msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
-msgstr "서버 인증이 필요합니다. 네트워크 관리자에게 CA 인증서와 서버 도메인을 요청하세요."
+msgstr ""
+"서버 인증이 필요합니다. 네트워크 관리자에게 CA 인증서와 서버 도메인을 요청하"
+"세요."
+
+msgid "Network name"
+msgstr "네트워크 이름"
 
 msgid "Authentication"
 msgstr "인증"
+
+msgid "Identity"
+msgstr "ID"
+
+msgid "Anonymous identity (optional)"
+msgstr "익명 ID (선택 사항)"
+
+msgid "Server domain"
+msgstr "서버 도메인"
+
+msgid "CA certificate"
+msgstr "CA 인증서"
+
+msgid "Client certificate (TLS)"
+msgstr "클라이언트 인증서 (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "클라이언트 키 (TLS)"
+
+msgid "Key password (optional)"
+msgstr "키 암호 (선택 사항)"
 
 msgid "Save enterprise profile"
 msgstr "엔터프라이즈 프로필 저장"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
-msgstr "저장 후 연결 목록에서 스캔하여 연결하세요. ConnMan이 연결을 관리하며, iwd가 보호된 프로필을 읽습니다."
-
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "저장된 네트워크 설정과 자격 증명이 이 컴퓨터로 복사됩니다."
-
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "저장된 네트워크 설정을 전송할 수 없습니다. 설정에서 연결을 설정하세요."
-
-msgid "Unsupported storage mode"
-msgstr "지원되지 않는 저장 모드"
-
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "시스템과 홈은 별도의 XFS 슬림 볼륨에서 사용 가능한 공간을 공유합니다."
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"UFLinux는 NVIDIA 드라이버를 다운로드합니다. 설정 후 재시작하여 사용하십시오. 기본 커널은 부팅 메뉴에서 계속 사용할 수 "
-"있습니다."
+"저장 후 연결 목록에서 스캔하여 연결하세요. ConnMan이 연결을 관리하며, iwd가 "
+"보호된 프로필을 읽습니다."
+
+msgid "Cannot encode system operation"
+msgstr "구성을 읽을 수 없습니다"
+
+msgid "Invalid system response"
+msgstr "잘못된 시간대"
+
+msgid "Settings service is already running"
+msgstr "설정 서비스가 이미 실행 중입니다"
+
+msgid "The connection is no longer available"
+msgstr "연결을 더 이상 사용할 수 없습니다"
+
+msgid "Invalid ConnMan properties"
+msgstr "연결이 올바르지 않습니다"
+
+msgid "Invalid ConnMan technology list"
+msgstr "VPN 연결 목록이 올바르지 않습니다"
+
+msgid "Invalid ConnMan connection list"
+msgstr "VPN 연결 목록이 올바르지 않습니다"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "검색 전에 Wi-Fi를 켜십시오"
+
+msgid "Connection disappeared"
+msgstr "연결 실패"
+
+msgid "Not a networking operation"
+msgstr "네트워크 작업이 아닙니다"
+
+msgid "Invalid authentication response"
+msgstr "인증 응답이 올바르지 않습니다"
+
+msgid "Authentication request expired"
+msgstr "인증 필요"
+
+msgid "Invalid desktop preferences"
+msgstr "바탕화면 설정이 올바르지 않습니다"
+
+msgid "Missing parent directory"
+msgstr "상위 폴더가 없습니다"
+
+msgid "Unsupported wallpaper image"
+msgstr "지원되지 않는 배경화면 이미지입니다"
+
+msgid "No connected display has a usable mode"
+msgstr "연결된 디스플레이에 사용 가능한 모드가 없습니다"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "창 간격은 0에서 128픽셀 사이여야 합니다"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "절전, 균형, 성능을 선택하십시오"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations에 off 또는 auto를 선택하십시오"
+
+msgid "Choose boot-menu show or hide"
+msgstr "부팅 메뉴 표시 또는 숨김을 선택하십시오"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu에 menu 또는 hidden을 선택하십시오"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf를 사용할 수 없음"
+
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "숨겨진 네트워크를 찾을 수 없습니다. 이름, 신호, 무선 상태를 확인한 후 다시 검색하십시오."
+
+msgid "VPN is unavailable"
+msgstr "소리를 사용할 수 없습니다"
+
+msgid "Incomplete split"
+msgstr "분할이 불완전합니다"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "각 타일은 너비와 높이의 10% 이상이어야 합니다"
+
+msgid "Invalid split ratio"
+msgstr "분할 비율이 올바르지 않습니다"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "레이아웃에는 타일을 최대 12개까지 넣을 수 있습니다"
+
+msgid "Unexpected extra tiles"
+msgstr "예상하지 못한 추가 타일이 있습니다"
+
+msgid "Invalid activation sensitivity"
+msgstr "활성화 감도가 올바르지 않습니다"
+
+msgid "Up to 24 layouts are supported"
+msgstr "레이아웃은 최대 24개까지 지원합니다"
+
+msgid "Keep at least one layout visible"
+msgstr "최소 한 개의 레이아웃은 표시해야 합니다"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "레이아웃 이름은 1–48자로 사용하십시오"
+
+msgid "Choose a different layout name"
+msgstr "다른 레이아웃 이름을 선택하십시오"
+
+msgid "Duplicate a preset to edit it"
+msgstr "편집하려면 사전 설정을 복제하십시오"
+
+msgid "Split the layout into at least two tiles"
+msgstr "레이아웃을 최소 두 개의 타일로 분할하십시오"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0에서 100 사이의 비율을 선택하십시오"
+
+msgid "Invalid connection"
+msgstr "연결이 올바르지 않습니다"
+
+msgid "Invalid Bluetooth device"
+msgstr "Bluetooth 장치가 올바르지 않습니다"
+
+msgid "Invalid VPN connection"
+msgstr "VPN 연결이 올바르지 않습니다"
+
+msgid "Unsupported address property"
+msgstr "지원되지 않는 주소 속성입니다"
+
+msgid "Unsupported address method"
+msgstr "지원되지 않는 주소 방식입니다"
+
+msgid "Address family does not match"
+msgstr "주소 체계가 일치하지 않습니다"
+
+msgid "A manual address is required"
+msgstr "수동 주소가 필요합니다"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0에서 128 사이의 IPv6 접두사를 선택하십시오"
+
+msgid "A netmask is required"
+msgstr "주소가 필요합니다"
+
+msgid "Invalid netmask"
+msgstr "전송이 잘못되었습니다"
+
+msgid "Netmask must be contiguous"
+msgstr "넷마스크는 연속되어야 합니다"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS 서버는 IP 주소여야 합니다"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "검색 도메인이 올바르지 않습니다. ASCII/punycode 이름을 사용하십시오"
+
+msgid "Invalid proxy method"
+msgstr "프록시 방식이 올바르지 않습니다"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "프록시 설정은 HTTP 또는 HTTPS URL을 사용해야 합니다"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "프록시 서버가 올바르지 않으며, 내장 자격 증명은 지원되지 않습니다"
+
+msgid "Use a destination in CIDR notation"
+msgstr "CIDR 표기법의 대상을 사용하십시오"
+
+msgid "Invalid route destination"
+msgstr "경로 접두사가 올바르지 않습니다"
+
+msgid "Invalid route prefix"
+msgstr "경로 접두사가 올바르지 않습니다"
+
+msgid "Invalid route gateway"
+msgstr "경로 접두사가 올바르지 않습니다"
+
+msgid "Route and gateway address families differ"
+msgstr "경로와 게이트웨이의 주소 체계가 다릅니다"
+
+msgid "Display list changed; refresh and try again"
+msgstr "디스플레이 목록이 바뀌었습니다. 새로 고침한 뒤 다시 시도하십시오"
+
+msgid "At least one display must remain enabled"
+msgstr "최소 한 개의 디스플레이는 활성화해야 합니다"
+
+msgid "Duplicate display"
+msgstr "디스플레이가 중복되었습니다"
+
+msgid "Unknown display"
+msgstr "알 수 없는 오디오 포트입니다"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "디스플레이 배율, 방향 또는 위치가 올바르지 않습니다"
+
+msgid "Choose an advertised display mode"
+msgstr "사용 가능한 디스플레이 모드를 선택하십시오"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "이 합성기에서는 VRR 제어를 사용할 수 없습니다"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID는 1–32바이트여야 합니다"
+
+msgid "Unsupported enterprise method"
+msgstr "지원되지 않는 엔터프라이즈 방식입니다"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA 인증서와 인증 서버 도메인이 필요합니다"
+
+msgid "Invalid enterprise credential field"
+msgstr "엔터프라이즈 자격 증명 항목이 올바르지 않습니다"
+
+msgid "An identity is required"
+msgstr "신원 정보가 필요합니다"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS에는 클라이언트 인증서와 개인 키가 필요합니다"
+
+msgid "A password is required"
+msgstr "암호가 필요합니다"
+
+msgid "Certificate/key is too large"
+msgstr "인증서/키가 너무 큽니다"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN 연결을 더 이상 사용할 수 없습니다"
+
+msgid "Invalid VPN connection list"
+msgstr "VPN 연결 목록이 올바르지 않습니다"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN 연결 이름을 64자 이내로 입력하십시오"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN 엔드포인트가 올바른 호스트 이름이나 주소가 아닙니다"
+
+msgid "Not a VPN action"
+msgstr "VPN 동작이 아닙니다"
+
+msgid "Boot configuration is busy"
+msgstr "부팅 설정이 사용 중입니다"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "부팅 파티션에서 부팅 항목을 찾을 수 없습니다"
+
+msgid "This boot loader has no menu to show"
+msgstr "이 부팅 로더에는 표시할 메뉴가 없습니다"
+
+msgid "Monitor worker is unavailable"
+msgstr "모니터 워커가 실패했습니다"
+
+msgid "Missing monitor worker output"
+msgstr "모니터 워커가 실패했습니다"
+
+msgid "Monitor worker output failed"
+msgstr "모니터 워커가 실패했습니다"
+
+msgid "Monitor worker failed"
+msgstr "모니터 워커가 실패했습니다"
+
+msgid "Invalid monitor worker response"
+msgstr "인증 응답이 올바르지 않습니다"
+
+msgid "Monitor hardware access requires root"
+msgstr "모니터 하드웨어에 접근하려면 root 권한이 필요합니다"
+
+msgid "Invalid monitor request"
+msgstr "모드가 잘못되었습니다"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "모니터가 잘못된 밝기 범위를 반환했습니다"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "이 기능에 쓸 수 있는 모니터 제어가 없습니다"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "값이 지원되는 모니터 제어 범위를 벗어났습니다"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "모니터 연결이 해제되었거나 식별자가 변경되었습니다"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "모니터가 요청한 밝기를 적용하지 않았습니다"
+
+msgid "This profile does not match the selected display"
+msgstr "이 프로파일이 선택한 디스플레이와 일치하지 않습니다"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "프로파일에 중복된 모니터 기능이 있습니다"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "프로파일에 복원할 수 없는 기능이 있습니다"
+
+msgid "A driver operation is already running"
+msgstr "설정 서비스가 이미 실행 중입니다"
+
+msgid "PC setup is not pending"
+msgstr "PC 설정이 대기 중이 아닙니다"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "NVIDIA initramfs를 준비하려면 x86_64에서 root 권한이 필요합니다"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA 커널이 없습니다"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "잘못된 항목 서비스 또는 경로"
+
+msgid "Invalid initramfs path"
+msgstr "잘못된 항목 서비스 또는 경로"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs가 없습니다"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA 부팅 항목을 옮기려면 root 권한이 필요합니다"
+
+msgid "No GRUB configuration was found"
+msgstr "부팅 설정이 사용 중입니다"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU 잠금 해제를 변경하기 전에 NVIDIA 드라이버를 설치하십시오"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "부팅 항목이 UFlinux 구성처럼 보이지 않습니다"
+
+msgid "The boot menu generator produced no entries"
+msgstr "부팅 메뉴 생성기가 항목을 만들지 않았습니다"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard 부팅 항목을 찾을 수 없습니다"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA 부팅 항목에 잘못된 GPU 잠금 해제 대상이 있습니다"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "이 작업에 대한 인증 규칙이 정의되지 않았습니다"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "관리자 인증이 거부되거나 취소되었습니다"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "시스템 서비스는 root로 D-Bus 활성화되어야 합니다"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "시계를 설정하기 전에 자동 시간을 끄십시오"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "날짜는 1970년에서 9999년 사이여야 합니다"
+
+msgid "The kernel rejected the clock change"
+msgstr "커널이 시계 변경을 거부했습니다"
+
+msgid ""
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
+msgstr ""
+"SSID는 1–32바이트, 암호구는 8–63자로 사용하거나, 개방 네트워크에서는 암호구"
+"를 비우십시오"
+
+msgid "Unknown operation"
+msgstr "알 수 없는 작업입니다"
+
+msgid "Choose an installed IANA timezone"
+msgstr "설치된 IANA 시간대를 선택하십시오"
+
+msgid "Timezone data is unavailable"
+msgstr "소리를 사용할 수 없습니다"
+
+msgid "Unknown timezone"
+msgstr "알 수 없는 작업입니다"
+
+msgid "Invalid timezone data"
+msgstr "시간대 데이터가 올바르지 않습니다"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "보호된 상태 디렉터리는 심볼릭 링크가 아니어야 합니다"
+
+msgid "Invalid certificate path"
+msgstr "잘못된 항목 서비스 또는 경로"
+
+msgid "Invalid protected certificate identifier"
+msgstr "보호된 인증서 식별자가 올바르지 않습니다"
+
+msgid "Power management is busy"
+msgstr "전원 관리가 사용 중입니다"
+
+msgid "TLP is not installed"
+msgstr "TLP가 설치되지 않았습니다"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP가 요청한 전원 프로파일을 보고하지 않았습니다"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"이 시스템에서는 절전 모드를 사용할 수 없으므로 종료 또는 아무 작업 안 함을 선"
+"택하십시오"
+
+msgid "Suspend is unavailable on this system"
+msgstr "이 시스템에서는 절전 모드를 사용할 수 없습니다"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "시스템 전원 억제제를 확인할 수 없습니다"
+
+msgid "A running application is blocking this power action"
+msgstr "실행 중인 애플리케이션이 이 전원 동작을 차단하고 있습니다"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "이 이미지에 CUPS 테스트 페이지가 없습니다"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "프린터 이름은 1자에서 127자 사이로 사용하십시오"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "프린터 이름은 문자나 숫자로 시작해야 합니다"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "프린터 이름에는 문자, 숫자, 점, 밑줄, 하이픈만 사용하십시오"
+
+msgid "The device address is not usable"
+msgstr "장치 주소를 사용할 수 없습니다"
+
+msgid "Choose a supported device address from the list"
+msgstr "목록에서 지원되는 장치 주소를 선택하십시오"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS가 프린터를 거부했습니다. 주소를 확인하고 다시 시도하십시오."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "스캐너 설정을 준비할 수 없습니다"
+
+msgid "Invalid ConnMan service list"
+msgstr "VPN 연결 목록이 올바르지 않습니다"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "연결마다 추가 경로는 최대 32개까지 지원합니다"
+
+msgid "Route worker unavailable"
+msgstr "네트워크 사용 불가"
+
+msgid "Route worker failed"
+msgstr "모니터 워커가 실패했습니다"
+
+msgid "Simulated authorization loss"
+msgstr "인증 상실을 시뮬레이션했습니다"
+
+msgid "Invalid network interface"
+msgstr "전송이 잘못되었습니다"
+
+msgid "Network interface disappeared"
+msgstr "네트워크 인터페이스가 사라졌습니다"
+
+msgid "Invalid route"
+msgstr "모드가 잘못되었습니다"
+
+msgid "Invalid prefix"
+msgstr "경로 접두사가 올바르지 않습니다"
+
+msgid "Invalid gateway"
+msgstr "IPv4 게이트웨이"
+
+msgid "No route acknowledgement received"
+msgstr "경로 확인 응답을 받지 못했습니다"
+
+msgid "An equivalent route already exists"
+msgstr "동일한 경로를 이미 사용하고 있습니다"
+
+msgid "Install UFlinux on this computer"
+msgstr "이 컴퓨터에 UFlinux 설치"
+
+#~ msgid "Refresh"
+#~ msgstr "새로고침"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "부팅 파티션은 FAT32이어야 합니다"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC에는 PReP 부팅 파티션이 필요합니다"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "드라이브에 호환되는 BIOS 부팅 레이아웃이 없습니다"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "선택한 디스크에서 호환되는 개별 루트 및 부팅 파티션을 선택하세요"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "준비된 루트 파티션을 선택하세요"
+
+#~ msgid "Root filesystem"
+#~ msgstr "루트 파일시스템"
+
+#~ msgid "Root and boot"
+#~ msgstr "루트 및 부팅"
+
+#~ msgid "Root partition"
+#~ msgstr "루트 파티션"
+
+#~ msgid "Boot partition"
+#~ msgstr "부팅 파티션"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "부팅 파일 및 부트 로더 섹터가 대체될 수 있습니다."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "준비된 파티션 사용"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "여기에 입력하여 키보드를 테스트하십시오"
+
+#~ msgid "Scan for networks"
+#~ msgstr "네트워크 검색"
+
+#~ msgid "Power Off"
+#~ msgstr "전원 끄기"

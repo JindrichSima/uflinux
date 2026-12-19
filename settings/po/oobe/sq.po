@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Rinis"
+
+msgid "Shut down"
+msgstr "Fik"
+
 msgid "Installer request too large"
 msgstr "Kërkesa e instaluesit është shumë e madhe"
 
@@ -85,8 +91,7 @@ msgstr "Fikje"
 msgid "Finish setup"
 msgstr "Përfundo konfigurimin"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Konfigurimi është aktiv në një konsolë tjetër. Përfundojeni atje ose "
 "kthehuni te ekrani i mirëseardhjes."
@@ -267,8 +272,8 @@ msgstr "↑↓ Lëviz · ←→ Ndrysho · Enter/Hapësira Aktivizo"
 msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr ""
-"Konfigurimi do të vazhdojë në anglisht. Mjedisi i punës do të përdorë gjuhën"
-" e zgjedhur."
+"Konfigurimi do të vazhdojë në anglisht. Mjedisi i punës do të përdorë gjuhën "
+"e zgjedhur."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
@@ -283,20 +288,14 @@ msgstr "Përkthimi i disponueshëm"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Lëviz · Enter Zgjidh · Esc Anullo"
 
-msgid "Type here to test your keyboard"
-msgstr "Shkruani këtu për të testuar tastierën tuaj"
+msgid "Keyboard layout unavailable"
+msgstr "Rregullimi i tastierës i padisponueshëm"
 
 msgid "Sign in with your new account to continue."
 msgstr "Hyni me llogarinë tuaj të re për të vazhduar."
 
 msgid "UFlinux Setup"
 msgstr "Konfigurimi i UFlinux"
-
-msgid "Power"
-msgstr "Fuqia"
-
-msgid "Restart"
-msgstr "Rinis"
 
 msgid "Choose your language to get started."
 msgstr "Zgjidhni gjuhën tuaj për të filluar."
@@ -325,14 +324,8 @@ msgstr "Gjithçka është gati"
 msgid "Your UFlinux desktop is ready."
 msgstr "Mjedisi juaj i punës në UFlinux është gati."
 
-msgid "Connected"
-msgstr "I lidhur"
-
-msgid "Disconnected"
-msgstr "I shkëputur"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Fuqia"
 
 msgid "Regional preview"
 msgstr "Parapamja rajonale"
@@ -361,9 +354,6 @@ msgstr "Kërko me emër ose kod"
 msgid "Clear search"
 msgstr "Pastro kërkimin"
 
-msgid "Keyboard layout unavailable"
-msgstr "Rregullimi i tastierës i padisponueshëm"
-
 msgid "Partially translated · English fallback"
 msgstr "I përkthyer pjesërisht · Rezervë në anglisht"
 
@@ -371,20 +361,11 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux do të përdorë anglishten kur përkthimet nuk janë të disponueshme"
 
-msgid "Resume setup with the original user name"
-msgstr "Vazhdoni konfigurimin me emrin fillestar të përdoruesit"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Zgjidhni një emër përdoruesi që nuk është në përdorim"
-
-msgid "Power Off"
-msgstr "Fikje"
-
-msgid "Shut down"
-msgstr "Fik"
-
 msgid "Connections"
 msgstr "Lidhjet"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -395,8 +376,8 @@ msgstr "Rrjeti i çaktivizuar"
 msgid "No network adapters found"
 msgstr "Nuk u gjetën adaptere rrjeti"
 
-msgid "Refresh"
-msgstr "Rifresko"
+msgid "Scan"
+msgstr "Skanim"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Përdor çelësin e harduerit për të aktivizuar Wi-Fi."
@@ -415,9 +396,6 @@ msgstr "Wi-Fi për ndërmarrje…"
 
 msgid "Available networks"
 msgstr "Rrjetet e disponueshme"
-
-msgid "Scan"
-msgstr "Skanim"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan konfigurim automatikisht lidhjet me kabllo."
@@ -440,20 +418,55 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Lidhja VPN"
 
+msgid "Connected"
+msgstr "I lidhur"
+
 msgid "Connecting…"
 msgstr "Duke u lidhur…"
 
 msgid "Connection failed"
 msgstr "Lidhja dështoi"
 
+msgid "Disconnected"
+msgstr "I shkëputur"
+
 msgid "Remove"
 msgstr "Hiq"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} do të hiqet nga lista. Skedari që importuat mbetet aty ku është, "
+"pra mund ta shtoni përsëri."
+
+msgid "Remove this VPN connection?"
+msgstr "Të hiqet kjo lidhje VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurimit i mungon një vlerë [Interface]"
 
 msgid "Open"
 msgstr "Hap"
 
 msgid "Import WireGuard configuration"
 msgstr "Importo konfigurimin WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Konfigurimi nuk mund të lexohet"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurimi duhet të jetë tekst UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Skedari i konfigurimit është tepër i madh"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}; pritej konfigurim klienti WireGuard me [Interface] dhe [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Konfirmo lidhjen VPN"
@@ -462,6 +475,36 @@ msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
 "Shqyrto tunelin para se ta ruash. ConnMan e ruaj dhe lidhet sipas kërkesës."
+
+msgid "Name"
+msgstr "Emri"
+
+msgid "Endpoint host"
+msgstr "Strehuesi i pikës fundore"
+
+msgid "Private key"
+msgstr "Çelësi privat"
+
+msgid "Server public key"
+msgstr "Çelësi publik i shërbyesit"
+
+msgid "Tunnel address"
+msgstr "Adresa e tunelit"
+
+msgid "Allowed IPs"
+msgstr "IP-të e lejuara"
+
+msgid "Preshared key (optional)"
+msgstr "Çelës i përbashkët paraprak (opsional)"
+
+msgid "Local port (optional)"
+msgstr "Porta vendore (opsional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Porta e pikës së fundit (opsional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekonda mbajtjeje gjallërie (opsional)"
 
 msgid "Save VPN connection"
 msgstr "Ruaj lidhjen VPN"
@@ -481,6 +524,12 @@ msgstr "Nuk u gjetën rrjete Wi-Fi"
 msgid "No wired connections"
 msgstr "Nuk ka lidhje me kabllo"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} rrjet tjetër nuk është i listuar"
+msgstr[1] "{count} rrjete të tjera nuk janë të listuara"
+
 msgid "Wi-Fi authentication"
 msgstr "Vërtetim Wi-Fi"
 
@@ -494,12 +543,31 @@ msgstr "Fjalëkalim"
 msgid "Join hidden Wi-Fi"
 msgstr "Bashkëngjite Wi-Fi të fshehur"
 
+msgid "Network name (SSID)"
+msgstr "Emri i rrjetit (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Lëre fjalëkalimin bosh për një rrjet të hapur. Emri i saktë i rrjetit "
 "kërkohet."
+
+msgid "Connection"
+msgstr "Lidhja"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 i tanishëm: {v4}\n"
+"IPv6 i tanishëm: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "I padisponueshëm"
 
 msgid "Connect automatically"
 msgstr "Lidhu automatikisht"
@@ -510,8 +578,33 @@ msgstr "Adresa, DNS dhe proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adresa IPv4"
+
+msgid "Netmask"
+msgstr "Maska e rrjetit"
+
+msgid "IPv4 gateway"
+msgstr "Portë IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adresa IPv6"
+
+msgid "Prefix length"
+msgstr "Gjatësia e prefiksimit"
+
+msgid "IPv6 gateway"
+msgstr "Portë IPv6"
+
+msgid "DNS servers"
+msgstr "Shërbyes DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Pikat e kërkimit"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -523,6 +616,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "URL e PAC"
+
+msgid "Proxy servers"
+msgstr "Shërbyes proxy"
+
+msgid "Proxy exceptions"
+msgstr "Përjashtime proxy"
+
 msgid "Apply connection settings"
 msgstr "Apliko cilësimet e lidhjes"
 
@@ -531,6 +633,38 @@ msgstr "Rruga shtesë…"
 
 msgid "Forget this connection"
 msgstr "Harron këtë lidhje"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} do të harrohet, bashkë me fjalëkalimin e ruajtur për të. Do t'ju "
+"duhet ta shkruani përsëri që të rilidheni."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatik (DHCP)"
+
+msgid "Manual"
+msgstr "Manuale"
+
+msgid "Disabled"
+msgstr "I çaktivizuar"
+
+msgid "Automatic"
+msgstr "Automatik"
+
+msgid "Automatic (PAC)"
+msgstr "Automatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / dëshmi"
 
 msgid "Additional routes"
 msgstr "Rruga shtesë"
@@ -542,11 +676,35 @@ msgstr ""
 "Rrugët ruhen për këtë lidhje dhe rikthehen kur ajo lidhet. Vetëm rrugët e "
 "krijuara nga UFlinux Cilësimet hiqen."
 
+msgid "Reading the routes on this connection…"
+msgstr "Duke lexuar rrugët e kësaj lidhjeje…"
+
 msgid "Add route"
 msgstr "Shto rrugë"
 
 msgid "Save additional routes"
 msgstr "Ruaj rrugët shtesë"
+
+msgid "Every route needs a destination address."
+msgstr "Çdo rrugë ka nevojë për një adresë destinacioni."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika e një rruge është numër i plotë, p.sh. 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rrugët e ruajtura tashmë për këtë lidhje nuk mund të lexohen."
+
+msgid "Read the saved routes again"
+msgstr "Lexo përsëri rrugët e ruajtura"
+
+msgid "Destination (CIDR)"
+msgstr "Vendmbërritja (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Portë (opsionale)"
+
+msgid "Metric"
+msgstr "Metrikë"
 
 msgid "Remove route"
 msgstr "Hiq rrugën"
@@ -572,6 +730,9 @@ msgstr "Zgjidh skedarin…"
 msgid "Import certificate or private key"
 msgstr "Importo certifikatën ose çelësin privat"
 
+msgid "Cannot read certificate"
+msgstr "Certifikata nuk lexohet dot"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi korporativ"
 
@@ -579,18 +740,57 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"Kërkohet verifikim i serverit. Merrni certifikatën CA dhe domainin e serverit"
-" nga administratori i rrjetit tuaj."
+"Kërkohet verifikim i serverit. Merrni certifikatën CA dhe domainin e "
+"serverit nga administratori i rrjetit tuaj."
+
+msgid "Network name"
+msgstr "Emri i rrjetit"
 
 msgid "Authentication"
 msgstr "Vërtetim"
+
+msgid "Identity"
+msgstr "Identiteti"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identitet anonim (opsional)"
+
+msgid "Server domain"
+msgstr "Pika e shërbyesit"
+
+msgid "CA certificate"
+msgstr "Certifikata CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Certifikata e klientit (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Çelësi i klientit (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Fjalëkalimi i kyçit (opsional)"
 
 msgid "Save enterprise profile"
 msgstr "Ruaj profilin e korporatës"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pas ruajtjes, skano dhe lidhu duke përdorur listën e lidhjeve. ConnMan do të "
 "menaxhojë lidhjen; iwd lexon profilin e mbrojtur."
+
+msgid "Resume setup with the original user name"
+msgstr "Vazhdoni konfigurimin me emrin fillestar të përdoruesit"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Zgjidhni një emër përdoruesi që nuk është në përdorim"
+
+#~ msgid "Refresh"
+#~ msgstr "Rifresko"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Shkruani këtu për të testuar tastierën tuaj"
+
+#~ msgid "Power Off"
+#~ msgstr "Fikje"

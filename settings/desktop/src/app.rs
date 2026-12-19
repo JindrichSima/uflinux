@@ -3,6 +3,12 @@ use glib::variant::ToVariant;
 use gtk::prelude::*;
 use std::{cell::RefCell, rc::Rc, time::Instant};
 
+/// Flags a label this file hands to a surface that translates it later, so the
+/// message extractor still picks it up.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 /// Hand freed popup memory back to the kernel. Only GNU libc keeps freed
 /// allocations mapped, and Alpine's musl has no equivalent, so this is a no-op
 /// there rather than an emulated one.
@@ -173,7 +179,7 @@ pub fn run() {
         glib::spawn_future_local(async move {
             let Some(connection) = connection else {
                 if let Some(quick) = weak.upgrade() {
-                    quick.error("No user D-Bus session is available");
+                    quick.error(mark("No user D-Bus session is available"));
                 }
                 return;
             };
@@ -299,9 +305,9 @@ pub fn run() {
                 .and_then(|i| args.get(i + 1))
                 .map(String::as_str)
                 .unwrap_or("");
-            if !["network", "bluetooth", "sound", "power"].contains(&panel.as_str()) {
+            let Some(panel) = settings_ui::app::quick_panel(panel) else {
                 return glib::ExitCode::FAILURE;
-            }
+            };
             app.open_quick(panel, output);
         } else if !args
             .iter()
@@ -413,9 +419,9 @@ impl App {
     }
     pub fn open_quick(self: &Rc<Self>, panel: &str, output: &str) {
         self.notifications.set_output(output);
-        if !["network", "bluetooth", "sound", "power"].contains(&panel) {
+        let Some(panel) = settings_ui::app::quick_panel(panel) else {
             return;
-        }
+        };
         self.prepare_quick(panel);
         // The flyout itself is the popup being opened, so it is kept; the rest
         // of the surfaces close on the next idle.
@@ -640,7 +646,10 @@ impl App {
                     let _ = child.wait();
                 });
             }
-            Err(error) => self.error(&format!("Could not open Settings: {error}")),
+            Err(error) => self.error(
+                &crate::tr("Could not open Settings: {error}")
+                    .replace("{error}", &error.to_string()),
+            ),
         }
     }
 }

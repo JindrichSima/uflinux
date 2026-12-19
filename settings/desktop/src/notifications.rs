@@ -1,4 +1,10 @@
 use gio::prelude::*;
+
+/// Flags a label this file hands straight to a GTK setter, so the message
+/// extractor still picks it up; the label is translated at `tr` time.
+const fn mark(text: &str) -> &str {
+    text
+}
 use glib::variant::ToVariant;
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
@@ -144,7 +150,7 @@ impl Center {
                 let Some(center) = weak.upgrade() else {
                     invocation.return_dbus_error(
                         "org.freedesktop.DBus.Error.Failed",
-                        "Desktop is shutting down",
+                        mark("Desktop is shutting down"),
                     );
                     return;
                 };
@@ -242,10 +248,17 @@ impl Center {
         let app = bounded(&app, 256);
         let app_key = bounded(string_hint("desktop-entry").unwrap_or(&app), 256);
         let prefs = self.preferences.borrow();
-        if !prefs.do_not_disturb && !prefs.muted_banners.contains(&app_key)
-            && !hint("transient") && !hint("suppress-sound") && !hint("x-uflinux-private")
+        if !prefs.do_not_disturb
+            && !prefs.muted_banners.contains(&app_key)
+            && !hint("transient")
+            && !hint("suppress-sound")
+            && !hint("x-uflinux-private")
             && !app_key.is_empty()
-            && let Some(settings) = self.settings.borrow().as_ref().and_then(std::rc::Weak::upgrade)
+            && let Some(settings) = self
+                .settings
+                .borrow()
+                .as_ref()
+                .and_then(std::rc::Weak::upgrade)
         {
             settings.forward_bluetooth(&app_key, &app, &title, &body);
         }

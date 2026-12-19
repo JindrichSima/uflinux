@@ -21,29 +21,6 @@ msgstr "uflinux-install: ຂັ້ນຕອນທີ່ລົ້ມເຫຼວ�
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: ຂັ້ນຕອນທີ່ລົ້ມເຫຼວໄດ້ຢຸດຫຼັງຈາກ:"
 
-msgid "Unsupported root filesystem"
-msgstr "ລະບົບໄຟລ໌ root ທີ່ບໍ່ຖືກສະໜັບສະໜູນ"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"kernel ທີ່ກຳລັງເຮັດວຽກບໍ່ສາມາດ mount {requested}; ເຄື່ອງນີ້ຕິດຕັ້ງເປັນ "
-"{supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"kernel ທີ່ກຳລັງເຮັດວຽກບໍ່ສາມາດ mount {requested}, ແລະບໍ່ມີລະບົບໄຟລ໌ root "
-"ທີ່ໂປຣແກຣມຕິດຕັ້ງນີ້ຂຽນໄວ້ໃຫ້ໃຊ້ໄດ້"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr "ເຄີເນລທີ່ກຳລັງດຳເນີນງານບໍ່ສະໜັບສະໜູນລະບົບໄຟລ໌ໃດໆໃນນີ້: {filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr "uflinux-install: ເປົ້າໝາຍບໍ່ມີ var/log/apk.log"
 
@@ -83,11 +60,13 @@ msgstr "BIOS ໃນ MBR ຕ້ອງມີຢ່າງໜ້ອຍ 1 MiB ກ່�
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
-msgstr ""
-"/boot ຕ້ອງເປັນພາກສ່ວນລະບົບ EFI ທີ່ເຊື່ອມຕໍ່ໂດຍກົງ ພ້ອມປະເພດພາກສ່ວນ EFI"
+msgstr "/boot ຕ້ອງເປັນພາກສ່ວນລະບົບ EFI ທີ່ເຊື່ອມຕໍ່ໂດຍກົງ ພ້ອມປະເພດພາກສ່ວນ EFI"
 
 msgid "Run this installer with doas from the live session"
 msgstr "ໃຫ້ລະບຸໂປຣແກຣມຕິດຕັ້ງນີ້ດ້ວຍ doas ຈາກເຊສຊັນ live"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr "ການຕິດຕັ້ງ OEM ຈະເລື່ອນການຕັ້ງຄ່າສ່ວນຕົວໄປຈົນຮອດການບູດ"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "ເລືອກຊື່ຜູ້ໃຊ້ປົກກະຕິທີ່ບໍ່ແມ່ນ root, live, ຫຼື greetd"
@@ -101,8 +80,8 @@ msgstr "ປະຕິເສດການໃຊ້ໄດເຣກລະບົບ li
 msgid "/boot must be a separate filesystem"
 msgstr "/boot ຕ້ອງເປ"
 
-msgid "Target root must be empty apart from boot and lost+found"
-msgstr "ຮາກຂອງເປົ້າໝາຍຕ້ອງວ່"
+msgid "Target root must be empty apart from home, boot and lost+found"
+msgstr "ເປົ້າໝາຍ root ຕ້ອງເປົ່າ ຍົກເວັ້ນ home, boot ແລະ lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -126,8 +105,7 @@ msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
 msgstr ""
-"ເລີ່ມຕົ້ນ ISO {arch} ຜ່ານ UEFI; ການຕິດຕັ້ງ U-Boot ສະເພາະແບດຈະລາຈອນ "
-"ຢູ່ນອກໂປຣແກຣມຕິດຕັ້ງນີ້"
+"ເລີ່ມຕົ້ນ ISO {arch} ຜ່ານ UEFI; ການຕິດຕັ້ງ U-Boot ສະເພາະແບດຈະລາຈອນ ຢູ່ນອກໂປຣແກຣມຕິດຕັ້ງນີ້"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk ຕ້ອງລະບຸອຸປະກອນບລັອກທັງໝົດ"
@@ -150,14 +128,14 @@ msgstr "ບໍ່ສາມາດກວດສອບຕາຕະລາງແບ່
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot ຕ້ອງເປັນ FAT32"
 
+msgid "Target home must be empty"
+msgstr "ເປົ້າໝາຍ home ຕ້ອງເປົ່າ"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "NVIDIA ຮາດແວປ່ຽນແປງນັບຕັ້ງແຕ່ການທົບທວນ"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr "UEFI ຕົວປ່ຽນບໍ່ມີໃຫ້ໃຊ້; ເລີ່ມຕິດຕັ້ງໃນໂໝດ UEFI"
-
-msgid "Unsupported software suite"
-msgstr "���ຸປະກອນຊອບແວທີ່ບໍ່ຮອງຮັບ"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "ຄລັງເກັບສື່ຕິດຕັ້ງທີ່ລົງນາມແລ້ວບໍ່ມີໃຫ້ໃຊ້"
@@ -165,38 +143,22 @@ msgstr "ຄລັງເກັບສື່ຕິດຕັ້ງທີ່ລົງ
 msgid "Installation media is missing its kernel repository"
 msgstr "ສື່ຕິດຕັ້ງຂາດຄລັງເກັບເຄີເນນ"
 
-msgid "Preparing storage"
-msgstr "ກຳລັງກະກຽມພື້ນທີ່ເກັບຂໍ້ມູນ"
-
-msgid "Installing base system"
-msgstr "ການຕິດຕັ້ງລະບົບພື້ນຖານ"
-
-msgid "Installing NVIDIA drivers"
-msgstr "ການຕິດຕັ້ງໄດເຣີ NVIDIA"
-
-msgid "Installing software suites"
-msgstr "ການຕິດຕັ້ງຊຸດຊອບແວ"
-
-msgid "Configuring the system"
-msgstr "ການຕັ້ງຄ່າລະບົບ"
-
-msgid "Finishing installation"
-msgstr "ການສຳເລັດການຕິດຕັ້"
-
-msgid "Could not install optional software"
-msgstr "ບໍ່ສາມາດຕິດຕັ້ງຊອບແວເລືອກໄດ້"
-
-msgid "Retry? [y/N] "
-msgstr "ລອງອີກຄັ້ງ? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "NVIDIA ເຄີເນນຂາດ"
+msgid "Signed installation media index is missing"
+msgstr "ບໍ່ພົບດັດຊະນີທີ່ເຊັນແລ້ວຂອງສື່ການຕິດຕັ້ງ"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "NVIDIA initramfs ຂາດ"
 
 msgid "Unexpected boot menu layout"
 msgstr "ການຈັດວາງເມນູເລີ່ມຕິດຕັ້ງທີ່ບໍ່ຄາດຄິດ"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "ຄ່າເລີ່ມຕົ້ນຂອງການເປີດລັອກ GPU NVIDIA ທີ່ບໍ່ຄາດຄິດ"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "ບໍ່ສາມາດສົ່ງການຕັ້ງຄ່າເຄືອຂ່າຍທີ່ບັນທຶກໄວ້ໄດ້. ຕັ້ງຄ່າການເຊື່ອມຕໍ່ຂອງທ່ານໃນການຕັ້ງຄ່າ."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr "ພົບການປົນເປື້ອນບັນຊີ Live; ຢ່າເລີ່ມຕິດຕັ້ງນີ້"
@@ -214,9 +176,7 @@ msgid "Invalid installer target"
 msgstr "ເປົ້າໝາຍການຕິດຕັ້ງບໍ່ຖືກຕ້ອງ"
 
 msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"ຕິດຕັ້ງໃສ່ແພຣຊັນທີ່ຕິດຕັ້ງໄວ້ແລ້ວ ແລະ ມີຮູບແບບກ່ອນແລ້ວ "
-"ໂດຍບໍ່ຕ້ອງຈັດຮູບແບບໃໝ່ໃຫ້."
+msgstr "ຕິດຕັ້ງໃສ່ແພຣຊັນທີ່ຕິດຕັ້ງໄວ້ແລ້ວ ແລະ ມີຮູບແບບກ່ອນແລ້ວ ໂດຍບໍ່ຕ້ອງຈັດຮູບແບບໃໝ່ໃຫ້."
 
 msgid "Options"
 msgstr "ຕົວເລືອກ"
@@ -226,6 +186,9 @@ msgstr "ສະແດງຂໍ້ຄວາມຊ່ວຍເຫຼືອນີ້
 
 msgid "Mount point of the installation root."
 msgstr "ຈຸດຕິດຕັ້ງຂອງຮາກການຕິດຕັ້ງ."
+
+msgid "Let the owner complete setup on first boot."
+msgstr "ໃຫ້ເຈົ້າຂອງລະບົບສຳເລັດການຕັ້ງຄ່າໃນການບູດຄັ້ງທຳອິດ."
 
 msgid "User name for the new account."
 msgstr "ຊື່ຜູ້ໃຊ້ສຳລັບບັນຊີໃໝ່."
@@ -239,13 +202,6 @@ msgstr "ແຜ່ນດິສທ"
 msgid "Select the boot mode."
 msgstr "ເລືອກໂໝດບູດ."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if "
-"not given"
-msgstr ""
-"ລະບົບໄຟລ໌ຣຸດ; ລະບົບທີ່ເຄີເນນຂອງເຄື່ອງນີ້ສາມາດມັດຕ໌ໄດ້, ໃຫ້ໃຊ້ XFS ກ່ອນ "
-"ຖ້າບໍ່ໄດ້ກຳນົດ"
-
 msgid "Print the installation plan and exit."
 msgstr "ພິມແຜນການຕິ"
 
@@ -254,6 +210,9 @@ msgstr "ດາວໂຫຼດຊຸດໂປຣແກຣມ ຫຼັງຈາ�
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "ອອບໄລນ໌. ຕິດຕັ້ງໄດຣເວີ NVIDIA ພາຍຫຼັງໃນການຕ"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "ການຕັ້ງຄ່າເຄືອຂ່າຍທີ່ບັນທຶກໄວ້ ແລະ ຂໍ້ມູນການເຂົ້າສູ່ລະບົບຈະຖືກສຳເນົາໄປຍັງຄອມພິວເຕີນີ້."
 
 #, python-brace-format
 msgid ""
@@ -286,33 +245,62 @@ msgstr "ການຕິດຕັ້ງ UFLinux ອີກຄັ້ງໜຶ່ງ
 msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr "ການຕິດຕັ້ງສຳເລັດແລ້ວ. ໃຫ້ຖອດມັຫັດລະບົບໄຟລ໌ເປົ"
 
+msgid "Unsupported software suite"
+msgstr "���ຸປະກອນຊອບແວທີ່ບໍ່ຮອງຮັບ"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "ໃຫ້ເຈົ້າຂອງລະບົບສຳເລັດການຕັ້ງຄ່າໃນການບູດຄັ້ງທຳອິດ."
+msgid "Preparing storage"
+msgstr "ກຳລັງກະກຽມພື້ນທີ່ເກັບຂໍ້ມູນ"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr "ການຕິດຕັ້ງ OEM ຈະເລື່ອນການຕັ້ງຄ່າສ່ວນຕົວໄປຈົນຮອດການບູດ"
+msgid "Installing base system"
+msgstr "ການຕິດຕັ້ງລະບົບພື້ນຖານ"
 
-msgid "Signed installation media index is missing"
-msgstr "ບໍ່ພົບດັດຊະນີທີ່ເຊັນແລ້ວຂອງສື່ການຕິດຕັ້ງ"
+msgid "Installing NVIDIA drivers"
+msgstr "ການຕິດຕັ້ງໄດເຣີ NVIDIA"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"ບໍ່ສາມາດສົ່ງການຕັ້ງຄ່າເຄືອຂ່າຍທີ່ບັນທຶກໄວ້ໄດ້. "
-"ຕັ້ງຄ່າການເຊື່ອມຕໍ່ຂອງທ່ານໃນການຕັ້ງຄ່າ."
+msgid "Installing software suites"
+msgstr "ການຕິດຕັ້ງຊຸດຊອບແວ"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"ການຕັ້ງຄ່າເຄືອຂ່າຍທີ່ບັນທຶກໄວ້ ແລະ "
-"ຂໍ້ມູນການເຂົ້າສູ່ລະບົບຈະຖືກສຳເນົາໄປຍັງຄອມພິວເຕີນີ້."
+msgid "Configuring the system"
+msgstr "ການຕັ້ງຄ່າລະບົບ"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "ເປົ້າໝາຍ root ຕ້ອງເປົ່າ ຍົກເວັ້ນ home, boot ແລະ lost+found"
+msgid "Finishing installation"
+msgstr "ການສຳເລັດການຕິດຕັ້"
 
-msgid "Target home must be empty"
-msgstr "ເປົ້າໝາຍ home ຕ້ອງເປົ່າ"
+msgid "Could not install optional software"
+msgstr "ບໍ່ສາມາດຕິດຕັ້ງຊອບແວເລືອກໄດ້"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "ຄ່າເລີ່ມຕົ້ນຂອງການເປີດລັອກ GPU NVIDIA ທີ່ບໍ່ຄາດຄິດ"
+msgid "Retry? [y/N] "
+msgstr "ລອງອີກຄັ້ງ? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "ລະບົບໄຟລ໌ root ທີ່ບໍ່ຖືກສະໜັບສະໜູນ"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "kernel ທີ່ກຳລັງເຮັດວຽກບໍ່ສາມາດ mount {requested}; ເຄື່ອງນີ້ຕິດຕັ້ງເປັນ {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "kernel ທີ່ກຳລັງເຮັດວຽກບໍ່ສາມາດ mount {requested}, ແລະບໍ່ມີລະບົບໄຟລ໌ root "
+#~ "ທີ່ໂປຣແກຣມຕິດຕັ້ງນີ້ຂຽນໄວ້ໃຫ້ໃຊ້ໄດ້"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr "ເຄີເນລທີ່ກຳລັງດຳເນີນງານບໍ່ສະໜັບສະໜູນລະບົບໄຟລ໌ໃດໆໃນນີ້: {filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr "ຮາກຂອງເປົ້າໝາຍຕ້ອງວ່"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "NVIDIA ເຄີເນນຂາດ"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr "ລະບົບໄຟລ໌ຣຸດ; ລະບົບທີ່ເຄີເນນຂອງເຄື່ອງນີ້ສາມາດມັດຕ໌ໄດ້, ໃຫ້ໃຊ້ XFS ກ່ອນ ຖ້າບໍ່ໄດ້ກຳນົດ"

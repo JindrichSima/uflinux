@@ -71,7 +71,12 @@ pub(super) fn network(ui: &Ui, page: &gtk::Box) {
         page.append(&view);
         return;
     }
-    let app = ui.borrow().setup.network.clone().unwrap_or_else(|| app::App::new(ui));
+    let app = ui
+        .borrow()
+        .setup
+        .network
+        .clone()
+        .unwrap_or_else(|| app::App::new(ui));
     let view = widgets::column();
     view.add_css_class("setup-network");
     app.build(&view);

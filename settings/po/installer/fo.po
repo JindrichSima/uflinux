@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Endurbyrja"
+
+msgid "Shut down"
+msgstr "Sløkk"
+
+msgid "Installer request too large"
+msgstr "Umbønin til uppsetingarforritið er ov stór"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Onnur UFlinux innstøða er longu í gongd"
+
 msgid "Unsupported drive"
 msgstr "Óstuðaður diskur"
 
@@ -30,18 +42,6 @@ msgstr "Kundi ikki staðfest um diskur er tøkur"
 msgid "Invalid installer request"
 msgstr "Ógild umbøn til uppsetingarforritið"
 
-msgid "The boot partition must be FAT32"
-msgstr "Startparturin skal hava FAT32-fíluskipan"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC krevur ein PReP-startpart"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Ber ikki til at kanna BIOS-diskpartarnar"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Diskpartarnir eru ikki skipaðir til BIOS-start"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Diskurin er broyttur síðani eftirkanningina. Kanna goymsluna aftur"
 
@@ -53,9 +53,6 @@ msgstr "Málparturin broyttist"
 
 msgid "Unsupported filesystem"
 msgstr "Óstuðað skráarskipan"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Onnur UFlinux innstøða er longu í gongd"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Innstøðarbakendi krevur UFlinux live sessión"
@@ -96,9 +93,6 @@ msgstr "Ger uppsetingina lidna"
 msgid "Installation complete"
 msgstr "Uppseting fullgjørd"
 
-msgid "Installer request too large"
-msgstr "Umbønin til uppsetingarforritið er ov stór"
-
 msgid "Invalid backend operation"
 msgstr "Ógild atgerð í bakendanum"
 
@@ -133,15 +127,11 @@ msgstr "Óstuðað arkitektur ella firmware háttur"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Vel ein disk við plássi til ein 8 GiB rótarpart og til startpartarnar"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "Vel hvør sín hóskandi rótarpart og startpart á valda diskinum"
+msgid "Unsupported storage mode"
+msgstr "Óstuðlaður geymslumóti"
 
 msgid "Select an available drive"
 msgstr "Vel ein tøkan disk"
-
-msgid "Select a prepared root partition"
-msgstr "Vel ein fyrireikaðan rótarpart"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Vel eitt gildigt øki og eitt gildigt knappaborðssnið"
@@ -161,14 +151,14 @@ msgstr "Diskur"
 msgid "Installation method"
 msgstr "Innstøðumáti"
 
-msgid "Root filesystem"
-msgstr "Rótarskráarstøði"
+msgid "Erase disk and install UFlinux"
+msgstr "Strika dáta á diskinum og set UFlinux upp"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "Kerfi og heim deila tilgongd á serligum XFS tynn volumum."
 
 msgid "Boot layout"
 msgstr "Ræsi-uppseting"
-
-msgid "Root and boot"
-msgstr "Rót og ræsi"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI kerfisparting (1 GiB)"
@@ -204,6 +194,13 @@ msgid "None"
 msgstr "Einki"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux skal niðurhala NVIDIA-drivari. Endurrætta eftir uppseting at nýta "
+"hann. Almenni kjarnin verður framvegis tilgongd í rættingarmyndini."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -216,11 +213,53 @@ msgstr "Nettøkið er av. Setja NVIDIA-drivaran upp seinni í Stillingum."
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA grafikkur funnin"
 
+msgid "Invalid user name"
+msgstr "Ógilt brúkaranavn"
+
+msgid "Invalid hostname"
+msgstr "Ógilt vertarnavn"
+
+msgid "Invalid display name"
+msgstr "Ógilt vísingarnavn"
+
+msgid "Invalid password"
+msgstr "Ógilt loyniorð"
+
 msgid "Could not inspect disks."
 msgstr "Kundi ikki kanna diskarnar."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Uppsetingin mislukkast. Málstaðurin kann vera ófullkomuligur."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Goymdar netverksstillingar og innritarupplýsingar verða kopieraðar til hesan "
+"teldu."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Kundi ikki flyta goymdar netverksstillingar. Set upp sambandið í Stillingum."
+
+msgid "OEM installation"
+msgstr "OEM-uppseting"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Set UFlinux upp nú. Eigarin setur kontu, mál og forrit upp, fyrstu ferð "
+"teldan verður startað."
+
+msgid "Shut Down"
+msgstr "Sløkk telduna"
+
+msgid "Network unavailable"
+msgstr "Net ikki til rættis"
+
+msgid "Connection failed. Try again."
+msgstr "Tengingin mislukkast. Royna aftur."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -314,6 +353,9 @@ msgstr "Setur hugbúnaðarsøvn upp"
 msgid "Configuring the system"
 msgstr "Setur upp kerfið"
 
+msgid "Display language"
+msgstr "Skjálmspråk"
+
 msgid "Open Live Shell"
 msgstr "Opna Live Shell"
 
@@ -325,12 +367,6 @@ msgstr "Fylgja skermmáli"
 
 msgid "Find a city or time zone"
 msgstr "Leita eftir býi ella tíðabelti"
-
-msgid "Root partition"
-msgstr "Rótarpartur"
-
-msgid "Boot partition"
-msgstr "Startpartur"
 
 msgid "Looking for disks…"
 msgstr "Leitar eftir diskum…"
@@ -389,18 +425,11 @@ msgstr "› Góðkenna breytingar á diskum · ←→ Skrolla"
 msgid "  Review disk changes"
 msgstr "  Góðkenna breytingar á diskum"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr ""
-"Startfílur og sektorar, sum startforritið brúkar, kunnu verða yvirskrivaðir."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Øll dáta á valda diskinum verða strikað."
 
 msgid "No matching time zones"
 msgstr "Eingin samræmandi tíðasøni funnin"
-
-msgid "Display language"
-msgstr "Skjálmspråk"
 
 msgid "Use the live system from the command line."
 msgstr "Brúktu livandi kerfið frá skipalínuni."
@@ -447,11 +476,17 @@ msgstr "Omskriving tilgongilig"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Flyt · Enter Vel · Esc Avlýs"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Strika dáta á diskinum og set UFlinux upp"
+msgid "Keyboard layout unavailable"
+msgstr "Tastaborðslegu ikki til rættis"
 
-msgid "Use prepared partitions"
-msgstr "Brúka fyrireikaðar diskpartar"
+msgid "Connect to a network"
+msgstr "Tengjast til net"
+
+msgid "Network"
+msgstr "Net"
+
+msgid "Continue offline"
+msgstr "Hald fram uttan net"
 
 msgid "Try UFlinux"
 msgstr "Royn UFlinux"
@@ -464,6 +499,12 @@ msgstr "Upplýsingar um setan"
 
 msgid "Steps"
 msgstr "Skref"
+
+msgid "Return to installer"
+msgstr "Aftur til uppsetingarforritið"
+
+msgid "Power"
+msgstr "Streymur"
 
 msgid "Regional preview"
 msgstr "Økislig forskoðing"
@@ -497,97 +538,20 @@ msgstr "Leita eftir navni ella kóða"
 msgid "Clear search"
 msgstr "Reinsa leit"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tastaborðslegu ikki til rættis"
-
 msgid "Partially translated · English fallback"
 msgstr "Partvís omskrivað · Enska afturfall"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux fer at nýta enskt, har omskrivingar ikki eru tilgongilig"
 
-msgid "Install UFlinux on this computer"
-msgstr "Set UFlinux inn á hesum teldu"
-
-
-msgid "Invalid user name"
-msgstr "Ógilt brúkaranavn"
-
-msgid "Invalid hostname"
-msgstr "Ógilt vertarnavn"
-
-msgid "Invalid display name"
-msgstr "Ógilt vísingarnavn"
-
-msgid "Invalid password"
-msgstr "Ógilt loyniorð"
-
-msgid "OEM installation"
-msgstr "OEM-uppseting"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Set UFlinux upp nú. Eigarin setur kontu, mál og forrit upp, fyrstu ferð "
-"teldan verður startað."
-
-msgid "Shut Down"
-msgstr "Sløkk telduna"
-
-msgid "Type here to test your keyboard"
-msgstr "Skriva her fyri at royna knappaborðið"
-
-msgid "Network unavailable"
-msgstr "Net ikki til rættis"
-
-msgid "Connection failed. Try again."
-msgstr "Tengingin mislukkast. Royna aftur."
-
-msgid "Connect to a network"
-msgstr "Tengjast til net"
-
-msgid "Network"
-msgstr "Net"
-
-msgid "Continue offline"
-msgstr "Hald fram uttan net"
-
-msgid "Return to installer"
-msgstr "Aftur til uppsetingarforritið"
-
-msgid "Power"
-msgstr "Streymur"
-
-msgid "Restart"
-msgstr "Endurbyrja"
-
-msgid "Connect"
-msgstr "Tengjast"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Sambundi"
-
-msgid "Disconnected"
-msgstr "Koplað frá"
+msgid "Connections"
+msgstr "Tengingar"
 
 msgid "Wi-Fi"
 msgstr "Tráðleyst net"
 
-msgid "Scan for networks"
-msgstr "Leita eftir netum"
-
-msgid "Power Off"
-msgstr "Sløkk telduna"
-
-msgid "Shut down"
-msgstr "Sløkk"
-
-msgid "Connections"
-msgstr "Tengingar"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -598,8 +562,8 @@ msgstr "Netið er sløkt"
 msgid "No network adapters found"
 msgstr "Einki netkort funnið"
 
-msgid "Refresh"
-msgstr "Endurskoða"
+msgid "Scan"
+msgstr "Leita"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Brúka rofan á tólinum fyri at tendra Wi-Fi."
@@ -619,11 +583,11 @@ msgstr "Vinnuligt Wi-Fi…"
 msgid "Available networks"
 msgstr "Tøk net"
 
-msgid "Scan"
-msgstr "Leita"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan setur sjálvvirkandi sambandið um kaðal upp."
+
+msgid "Connect"
+msgstr "Tengjast"
 
 msgid "Disconnect"
 msgstr "Kopla frá"
@@ -637,11 +601,14 @@ msgstr "Innflytja WireGuard-stilling…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Onki VPN-sambond enn. Innflytja eina WireGuard-klientastilling fyri at leggja"
-" eitt til."
+"Onki VPN-sambond enn. Innflytja eina WireGuard-klientastilling fyri at "
+"leggja eitt til."
 
 msgid "VPN connection"
 msgstr "VPN-samband"
+
+msgid "Connected"
+msgstr "Sambundi"
 
 msgid "Connecting…"
 msgstr "Setur í samband…"
@@ -649,8 +616,25 @@ msgstr "Setur í samband…"
 msgid "Connection failed"
 msgstr "Sambandið mislukkaðist"
 
+msgid "Disconnected"
+msgstr "Koplað frá"
+
 msgid "Remove"
 msgstr "Tak burtur"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} verður tikin burtur av listanum. Fílan, tú innflutti, er verðandi "
+"har hon er, so tú kanst leggja hana aftur."
+
+msgid "Remove this VPN connection?"
+msgstr "Tak hesa VPN-sambindingina burtur?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Ein [Interface]-virði manglar í uppsetingini"
 
 msgid "Open"
 msgstr "Opna"
@@ -658,14 +642,60 @@ msgstr "Opna"
 msgid "Import WireGuard configuration"
 msgstr "Innflytja WireGuard-stilling"
 
+msgid "Cannot read the configuration"
+msgstr "Ikki ber til at lesa uppsetingina"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Uppsetingin skal vera UTF-8-tekstur"
+
+msgid "The configuration file is too large"
+msgstr "Uppsetingarskráin er ov stór"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; væntað varð ein WireGuard-klientuppseting við [Interface] og [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Staðfesta VPN-samband"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Góðkanna tunnilin áðrenn tú goymir hann. ConnMan goymir hann og sambond eftir"
-" tørvi."
+"Góðkanna tunnilin áðrenn tú goymir hann. ConnMan goymir hann og sambond "
+"eftir tørvi."
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Endpoint host"
+msgstr "Vertur endapunkts"
+
+msgid "Private key"
+msgstr "Privat lykil"
+
+msgid "Server public key"
+msgstr "Almennur lykil hjá servinum"
+
+msgid "Tunnel address"
+msgstr "Túluadressa"
+
+msgid "Allowed IPs"
+msgstr "Loyvdar IP"
+
+msgid "Preshared key (optional)"
+msgstr "Fordeild lykil (valfrítt)"
+
+msgid "Local port (optional)"
+msgstr "Staðligt port (valfrítt)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port hjá endapunkti (valfrítt)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive sekund (valfrítt)"
 
 msgid "Save VPN connection"
 msgstr "Goym VPN-samband"
@@ -685,6 +715,12 @@ msgstr "Onki Wi-Fi net funnin"
 msgid "No wired connections"
 msgstr "Eingi sambond um kaðal"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} net afturat er ikki á listanum"
+msgstr[1] "{count} net afturat eru ikki á listanum"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi sannkennsla"
 
@@ -698,10 +734,29 @@ msgstr "Loyniorð"
 msgid "Join hidden Wi-Fi"
 msgstr "Set teg í samband við fjalt Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Navn á neti (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Lat loyniorðið tómt fyri opið net. Nákvørma netnavnið er neyðugt."
+
+msgid "Connection"
+msgstr "Samband"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Verandi IPv4: {v4}\n"
+"Verandi IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ikki tøkt"
 
 msgid "Connect automatically"
 msgstr "Tengjast sjálvvirkt"
@@ -712,8 +767,33 @@ msgstr "Adressur, DNS og millumtjónar"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adressa"
+
+msgid "Netmask"
+msgstr "Netmaski"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gátt"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adressa"
+
+msgid "Prefix length"
+msgstr "Lengd á forskeyti"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gátt"
+
+msgid "DNS servers"
+msgstr "DNS-tænarar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Leitarøki"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -724,6 +804,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy (millumambætari)"
 
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Millumtænarar"
+
+msgid "Proxy exceptions"
+msgstr "Undantøkur frá millumtænarum"
+
 msgid "Apply connection settings"
 msgstr "Nýt tengistillingar"
 
@@ -732,6 +821,38 @@ msgstr "Aðrar leiðir…"
 
 msgid "Forget this connection"
 msgstr "Gloym hesa tenging"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} verður gloymt, saman við tí loyniorði, sum er goymt fyri tað. Tú "
+"skalt skriva tað aftur fyri at tengjast aftur."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatiskt (DHCP)"
+
+msgid "Manual"
+msgstr "Handvirkt"
+
+msgid "Disabled"
+msgstr "Sløkt"
+
+msgid "Automatic"
+msgstr "Automatiskt"
+
+msgid "Automatic (PAC)"
+msgstr "Automatiskt (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / prógv"
 
 msgid "Additional routes"
 msgstr "Aðrar leiðir"
@@ -743,11 +864,35 @@ msgstr ""
 "Leiðir verða goymdar fyri hesa tenging og endurheimtaðar, tá ið hon tengist. "
 "Einans leiðir, sum UFlinux Stillingar hevur gjørt, verða tiknar burtur."
 
+msgid "Reading the routes on this connection…"
+msgstr "Les leiðirnar á hesari tenging…"
+
 msgid "Add route"
 msgstr "Legg leið afturat"
 
 msgid "Save additional routes"
 msgstr "Goym aðrar leiðir"
+
+msgid "Every route needs a destination address."
+msgstr "Hvør vegur krevur eina endamálsadressu."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrikkin á einum veginum er heiltal, til dømis 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Leiðirnar, sum longu eru goymdar fyri hesa tenging, kundu ikki lesast."
+
+msgid "Read the saved routes again"
+msgstr "Les goymdu leiðirnar aftur"
+
+msgid "Destination (CIDR)"
+msgstr "Mál (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gátt (valfrítt)"
+
+msgid "Metric"
+msgstr "Metrikk"
 
 msgid "Remove route"
 msgstr "Tak leið burtur"
@@ -773,6 +918,9 @@ msgstr "Vel fílu…"
 msgid "Import certificate or private key"
 msgstr "Innflyt vátta ella privatan lykil"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikatið kann ikki lesast"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi hjá fyritøkum"
 
@@ -783,40 +931,556 @@ msgstr ""
 "Tænastarin skal staðfestast. Bið netumsitaran um CA-váttanina og økisnavnið "
 "hjá tænastaranum."
 
+msgid "Network name"
+msgstr "Navn á neti"
+
 msgid "Authentication"
 msgstr "Samleikastaðfesting"
+
+msgid "Identity"
+msgstr "Identitetur"
+
+msgid "Anonymous identity (optional)"
+msgstr "Dulnevndur identitetur (valfrítt)"
+
+msgid "Server domain"
+msgstr "Tænaraøki"
+
+msgid "CA certificate"
+msgstr "CA-sertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Klientsertifikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klientlykil (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Loyniorð til lykil (valfrítt)"
 
 msgid "Save enterprise profile"
 msgstr "Goym fyritøkusniðið"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Tá ið tú hevur goymt sniðið, kanst tú leita eftir netinum og seta teg í "
 "samband úr sambandslistanum. ConnMan stýrir sambandinum, og iwd lesur vardu "
 "stillingarnar."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Goymdar netverksstillingar og innritarupplýsingar verða kopieraðar til hesan "
-"teldu."
+msgid "Cannot encode system operation"
+msgstr "Ikki ber til at lesa uppsetingina"
+
+msgid "Invalid system response"
+msgstr "Ógildig tíðarsone"
+
+msgid "Settings service is already running"
+msgstr "Stillingartænastan koyrir longu"
+
+msgid "The connection is no longer available"
+msgstr "Sambindingin er ikki longur tøk"
+
+msgid "Invalid ConnMan properties"
+msgstr "Ógyldug sambinding"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Ógyldugur listi yvir VPN-sambindingar"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Ógyldugur listi yvir VPN-sambindingar"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Kynd Wi-Fi áðrenn leiting"
+
+msgid "Connection disappeared"
+msgstr "Sambandið mislukkaðist"
+
+msgid "Not a networking operation"
+msgstr "Ikki ein netgerð"
+
+msgid "Invalid authentication response"
+msgstr "Ógyldugt samgildingarsvar"
+
+msgid "Authentication request expired"
+msgstr "Samleikastaðfesting krevst"
+
+msgid "Invalid desktop preferences"
+msgstr "Ógyldar skriveborðsstillingar"
+
+msgid "Missing parent directory"
+msgstr "Upphavsmappan manglar"
+
+msgid "Unsupported wallpaper image"
+msgstr "Bakgrundsmynd ikki stuðlað"
+
+msgid "No connected display has a usable mode"
+msgstr "Einki samankomið skíggj hevur nakað brúkiligt háttalag"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Gluggagap skal vera millum 0 og 128 pixelar"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Vel orkusparnað, javnvág ella framgongd"
+
+msgid "Choose mitigations off or auto"
+msgstr "Vel mitigations off ella auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Vel víst ella fjalist fyri uppstartarvalmyndini"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Vel boot_menu menu ella hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf er ikki tøkt"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Fjalt net varð ikki funnið. Kanna navn tess, signal og hvussu útvarpið er, og leita so aftur."
+
+msgid "VPN is unavailable"
+msgstr "Ljóð er ikki tøkt"
+
+msgid "Incomplete split"
+msgstr "Ófullfíggjað skifting"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Hvør flís skal hava í minsta lagi 10% av breiddini og hæddini"
+
+msgid "Invalid split ratio"
+msgstr "Ógyldi deilingarhlutfall"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Eitt lag kann hava í mesta lagi 12 flísar"
+
+msgid "Unexpected extra tiles"
+msgstr "Óvæntaðar afturatflísar"
+
+msgid "Invalid activation sensitivity"
+msgstr "Ógyldi næmi fyri virkjan"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Í mesta lagi 24 lög eru stuðlað"
+
+msgid "Keep at least one layout visible"
+msgstr "Halt í minsta lagi einum lagi sjónligum"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Brúk eitt navn á 1–48 tekin á lagnum"
+
+msgid "Choose a different layout name"
+msgstr "Vel eitt annað navn á lagnum"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Margfalda eina áðrennstilling fyri at broyta hana"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Sundurdeil lagið í í minsta lagi tvær flísar"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Vel eina prosent frá 0 til 100"
+
+msgid "Invalid connection"
+msgstr "Ógyldug sambinding"
+
+msgid "Invalid Bluetooth device"
+msgstr "Ógyldug Bluetooth-eind"
+
+msgid "Invalid VPN connection"
+msgstr "Ógyldug VPN-sambinding"
+
+msgid "Unsupported address property"
+msgstr "Bústaðareginleiki ikki stuðlaður"
+
+msgid "Unsupported address method"
+msgstr "Bústaðarháttur ikki stuðlaður"
+
+msgid "Address family does not match"
+msgstr "Bústaðarfamiljan passar ikki"
+
+msgid "A manual address is required"
+msgstr "Handvirkin bústaður krevst"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Vel eitt IPv6-framskoyti millum 0 og 128"
+
+msgid "A netmask is required"
+msgstr "Adressa er neyðug"
+
+msgid "Invalid netmask"
+msgstr "Ógyldig flyting"
+
+msgid "Netmask must be contiguous"
+msgstr "Netmaskin skal vera samfelld"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS-ambætarar skulu vera IP-bústaðir"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Ógyldi leitiøkið; brúk ASCII/punycode nøvn"
+
+msgid "Invalid proxy method"
+msgstr "Ógyldin háttur hjá millumliði"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Millumliðsuppsetan skal brúka eina HTTP ella HTTPS URL"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Ógyldur millumliðsambætari; innfelgd skilaprógv verða ikki stuðlað"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Nyt eitt mál í CIDR-skrivamáta"
+
+msgid "Invalid route destination"
+msgstr "Ógyldi framskoytirin á rutuni"
+
+msgid "Invalid route prefix"
+msgstr "Ógyldi framskoytirin á rutuni"
+
+msgid "Invalid route gateway"
+msgstr "Ógyldi framskoytirin á rutuni"
+
+msgid "Route and gateway address families differ"
+msgstr "Bústaðarfamiljan hjá rutu og gateway er ikki tann sama"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Skíggjalistin er broyttur; endurskoða og royna aftur"
+
+msgid "At least one display must remain enabled"
+msgstr "Í minsta lagi ein skíggji skal vera virkin"
+
+msgid "Duplicate display"
+msgstr "Tvífaldaður skíggji"
+
+msgid "Unknown display"
+msgstr "Ókent ljóðport"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Ógyldur skíggjaskali, -snúgving ella -staðseting"
+
+msgid "Choose an advertised display mode"
+msgstr "Vel eitt lýst skíggjaháttalag"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR-stýring er ikki tøkt á hesum samansettaranum"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID skal innihalda 1–32 byte"
+
+msgid "Unsupported enterprise method"
+msgstr "Fyritøkuháttur ikki stuðlaður"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA-váttur og øki hjá samgildingarambætara krevst"
+
+msgid "Invalid enterprise credential field"
+msgstr "Ógyldur reitur fyri skilaprógv fyri fyritøkur"
+
+msgid "An identity is required"
+msgstr "Ein identitetur krevst"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS krevur ein klientvátt og ein privat lykil"
+
+msgid "A password is required"
+msgstr "Loyniorð krevst"
+
+msgid "Certificate/key is too large"
+msgstr "Váttur/lykil er ov stórur"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN-sambindingin er ikki longur tøk"
+
+msgid "Invalid VPN connection list"
+msgstr "Ógyldugur listi yvir VPN-sambindingar"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Gev VPN-sambindingini eitt navn á upp í 64 tekin"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN-endapunktið er ikki eitt gyldugt vertsnavn ella bústaður"
+
+msgid "Not a VPN action"
+msgstr "Ikki eitt VPN-átak"
+
+msgid "Boot configuration is busy"
+msgstr "Uppstartauppsetan er upptikin"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Eingi uppstartarinnlegg vóru funnin á uppstartarlokunum"
+
+msgid "This boot loader has no menu to show"
+msgstr "Hesin uppstartarstýarin hevur enga valmynd at vísa"
+
+msgid "Monitor worker is unavailable"
+msgstr "Skíggja-prosessin miseydnaðist"
+
+msgid "Missing monitor worker output"
+msgstr "Skíggja-prosessin miseydnaðist"
+
+msgid "Monitor worker output failed"
+msgstr "Skíggja-prosessin miseydnaðist"
+
+msgid "Monitor worker failed"
+msgstr "Skíggja-prosessin miseydnaðist"
+
+msgid "Invalid monitor worker response"
+msgstr "Ógyldugt samgildingarsvar"
+
+msgid "Monitor hardware access requires root"
+msgstr "Atgongd til skíggjahartørúnað krevur root"
+
+msgid "Invalid monitor request"
+msgstr "Ógyldigur hamur"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Skíggjin svaraði við einum ógyldugum birtuskeiði"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Skíggjin gevur ikki eina skrivablega stýring fyri hesu funktión"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Virðið er uttan fyri tað stuðlaða skíggjastýringarskeiðið"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Skíggjin varð skeiniskur, ella eyðkenni hansara broyttist"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Skíggjin nýtti ikki umbidnu birtuna"
+
+msgid "This profile does not match the selected display"
+msgstr "Hesin profílin passar ikki til valda skíggjan"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profílin inniheldur eina tvífaldaða skíggjafunktión"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profílin inniheldur eina funktión, sum ikki kann endurskipast"
+
+msgid "A driver operation is already running"
+msgstr "Stillingartænastan koyrir longu"
+
+msgid "PC setup is not pending"
+msgstr "PC-uppsetan er ikki í bið"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "At gera NVIDIA initramfs klárt krevur root á x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA-kjarnin vantar"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Ógyldug tænasta ella stígur hjá lendinum"
+
+msgid "Invalid initramfs path"
+msgstr "Ógyldug tænasta ella stígur hjá lendinum"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs vantar"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "At flyta NVIDIA-uppstartarinnlegg krevur root"
+
+msgid "No GRUB configuration was found"
+msgstr "Uppstartauppsetan er upptikin"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Legg NVIDIA-sjálustýringina inn, áðrenn GPU-upplating verður broytt"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Ræsiføringarnar líkjast ikki eini UFlinux-uppsetan"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Uppstartarvalmyndargerin gav ongi innlegg"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard uppstartarinnleggið varð ikki funnið"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
-"Kundi ikki flyta goymdar netverksstillingar. Set upp sambandið í Stillingum."
+"NVIDIA-uppstartarinnleggini innihalda eitt ógyldið mál fyri GPU-upplating"
 
-msgid "Unsupported storage mode"
-msgstr "Óstuðlaður geymslumóti"
+msgid "No authorization rule is defined for this operation"
+msgstr "Onki heimildarregla er lýst til hesa atgerð"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "Kerfi og heim deila tilgongd á serligum XFS tynn volumum."
+msgid "Administrator authorization was denied or canceled"
+msgstr "Heimild hjá umsitara varð noktað ella avlýst"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Skipanartænastan skal vera D-Bus virkin sum root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Sløkk sjálvvirkandi tíð, áðrenn klokan verður stillað"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Datoð skal vera millum 1970 og 9999"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kjarnin noktaði broytingini av klokkuni"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux skal niðurhala NVIDIA-drivari. Endurrætta eftir uppseting at nýta "
-"hann. Almenni kjarnin verður framvegis tilgongd í rættingarmyndini."
+"Brúk eitt 1–32 byte SSID og eitt 8–63 teina loyniorð, ella einki loyniorð "
+"til eitt opið net"
+
+msgid "Unknown operation"
+msgstr "Ókend gerð"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Vel eitt IANA-tíðarsone, sum er lagt inn"
+
+msgid "Timezone data is unavailable"
+msgstr "Ljóð er ikki tøkt"
+
+msgid "Unknown timezone"
+msgstr "Ókend gerð"
+
+msgid "Invalid timezone data"
+msgstr "Ógyldug tíðarsónudáta"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Vardi støðumappin má ikki vera ein symboliskur leinkur"
+
+msgid "Invalid certificate path"
+msgstr "Ógyldug tænasta ella stígur hjá lendinum"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Ógyldugt eyðkenni hjá vardum vátti"
+
+msgid "Power management is busy"
+msgstr "Orkustýringin er upptikin"
+
+msgid "TLP is not installed"
+msgstr "TLP er ikki lagt inn"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP fráboðaði ikki umbidnu orkuprofilin"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "Hvíling er ikki tøkt á hesum kerinum; vel Sløkk ella Ger einki"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Hvíling er ikki tøkt á hesum kerinum"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Ikki ber til at kanna orkuforðingar í skipanini"
+
+msgid "A running application is blocking this power action"
+msgstr "Eitt koyrandi forrit forðar hesum orkuátaki"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "CUPS-próvsíðan vantar í hesum image"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Brúk eitt prentaranavn á 1 til 127 tekin"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Eitt prentaranavn skal byrja við einum bókstavi ella einum tali"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Brúk bert bókstavir, tøl, punkt, undirstrik ella bindestrik í einum "
+"prentaranavni"
+
+msgid "The device address is not usable"
+msgstr "Bústaðurin hjá eindini er ikki brúkiligur"
+
+msgid "Choose a supported device address from the list"
+msgstr "Vel ein stuðlaður bústaður hjá eindini í listanum"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS noktaði prentaranum. Kanna bústaðin og royna aftur."
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Kann ikki gera skannarainnstillingina klára"
+
+msgid "Invalid ConnMan service list"
+msgstr "Ógyldugur listi yvir VPN-sambindingar"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Í mesta lagi 32 afturatrutur fyri hvørja sambinding eru stuðlaðar"
+
+msgid "Route worker unavailable"
+msgstr "Net ikki til rættis"
+
+msgid "Route worker failed"
+msgstr "Skíggja-prosessin miseydnaðist"
+
+msgid "Simulated authorization loss"
+msgstr "Hermt tap av heimild"
+
+msgid "Invalid network interface"
+msgstr "Ógyldig flyting"
+
+msgid "Network interface disappeared"
+msgstr "Netmillumfløtin hvørvur"
+
+msgid "Invalid route"
+msgstr "Ógyldigur hamur"
+
+msgid "Invalid prefix"
+msgstr "Ógyldi framskoytirin á rutuni"
+
+msgid "Invalid gateway"
+msgstr "IPv4-gátt"
+
+msgid "No route acknowledgement received"
+msgstr "Eingin kvittan fyri rutu varð móttikin"
+
+msgid "An equivalent route already exists"
+msgstr "Samsvarandi ruta finst longu"
+
+msgid "Install UFlinux on this computer"
+msgstr "Set UFlinux inn á hesum teldu"
+
+#~ msgid "Refresh"
+#~ msgstr "Endurskoða"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Startparturin skal hava FAT32-fíluskipan"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC krevur ein PReP-startpart"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Diskpartarnir eru ikki skipaðir til BIOS-start"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "Vel hvør sín hóskandi rótarpart og startpart á valda diskinum"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Vel ein fyrireikaðan rótarpart"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Rótarskráarstøði"
+
+#~ msgid "Root and boot"
+#~ msgstr "Rót og ræsi"
+
+#~ msgid "Root partition"
+#~ msgstr "Rótarpartur"
+
+#~ msgid "Boot partition"
+#~ msgstr "Startpartur"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr ""
+#~ "Startfílur og sektorar, sum startforritið brúkar, kunnu verða "
+#~ "yvirskrivaðir."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Brúka fyrireikaðar diskpartar"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Skriva her fyri at royna knappaborðið"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Leita eftir netum"
+
+#~ msgid "Power Off"
+#~ msgstr "Sløkk telduna"

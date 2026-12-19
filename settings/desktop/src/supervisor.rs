@@ -237,7 +237,8 @@ fn wait_for_owner(name: &str, compositor: Pid) -> bool {
 
 /// Entry point for `uflinux-desktop --supervise`; returns the exit status.
 pub fn run(activation: Option<&str>) -> i32 {
-    let Some(compositor) = compositor_pid(std::env::var("UFLINUX_COMPOSITOR_PID").ok().as_deref()) else {
+    let Some(compositor) = compositor_pid(std::env::var("UFLINUX_COMPOSITOR_PID").ok().as_deref())
+    else {
         eprintln!("uflinux-desktop: UFLINUX_COMPOSITOR_PID is required");
         return 1;
     };

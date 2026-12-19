@@ -12,33 +12,33 @@ const MAX_DIR_LEN: usize = 4096;
 
 pub fn validate(prefs: &ScreenCapture) -> Result<()> {
     if prefs.delay_seconds > MAX_DELAY_SECONDS {
-        return Err("Screenshot delay must be 30 seconds or less".into());
+        return Err(crate::mark("Screenshot delay must be 30 seconds or less").into());
     }
     if prefs.fps == 0 || prefs.fps > MAX_FPS {
-        return Err("Frame rate must be between 1 and 240".into());
+        return Err(crate::mark("Frame rate must be between 1 and 240").into());
     }
     if prefs.bitrate_kbps == 0 || prefs.bitrate_kbps > MAX_BITRATE_KBPS {
-        return Err("Bitrate must be between 1 and 500000 kbps".into());
+        return Err(crate::mark("Bitrate must be between 1 and 500000 kbps").into());
     }
     if prefs.screenshot_dir.len() > MAX_DIR_LEN
         || prefs.screenshot_dir.contains('\0')
         || !(prefs.screenshot_dir.is_empty() || prefs.screenshot_dir.starts_with('/'))
     {
-        return Err("Screenshot folder must be an absolute path".into());
+        return Err(crate::mark("Screenshot folder must be an absolute path").into());
     }
     if prefs
         .video_codec
         .as_deref()
         .is_some_and(|c| !VIDEO_CODECS.contains(&c))
     {
-        return Err("Unsupported video codec".into());
+        return Err(crate::mark("Unsupported video codec").into());
     }
     if prefs
         .container
         .as_deref()
         .is_some_and(|c| !CONTAINERS.contains(&c))
     {
-        return Err("Unsupported recording container".into());
+        return Err(crate::mark("Unsupported recording container").into());
     }
     Ok(())
 }

@@ -54,7 +54,7 @@ pub(super) fn controls(file: File, r: &Request) -> Result<Vec<Control>> {
         .map(u16::from_le_bytes);
     let known = matches!(product, Some(0xb155 | 0xb171 | 0xb172 | 0xb184 | 0xb187));
     let modes = if mode == 4 || known {
-        &["Off", "ANC", "Ambient", "Adaptive"][..]
+        &["Off", "ANC", "Ambient", crate::mark("Adaptive")][..]
     } else {
         &ANC
     };
@@ -70,16 +70,16 @@ pub(super) fn controls(file: File, r: &Request) -> Result<Vec<Control>> {
     }
     let label = match mode {
         1..=3 => "ANC",
-        4 => "Adaptive",
+        4 => crate::mark("Adaptive"),
         5 => "Off",
         7 => "Ambient",
         _ => return Err(Failure::InvalidStatus.into()),
     };
     let mut out = vec![control("noise", "Noise control", label, modes)];
     for (id, label, read, write, off) in [
-        ("gaming", "Low latency", 0xc041, 0xf040, 2),
+        ("gaming", crate::mark("Low latency"), 0xc041, 0xf040, 2),
         ("multipoint", "Dual connection", 0xc027, 0xf01a, 0),
-        ("spatial", "Spatial audio", 0xc04f, 0xf052, 0),
+        ("spatial", crate::mark("Spatial audio"), 0xc04f, 0xf052, 0),
     ] {
         if !known || (id == "spatial" && !matches!(product, Some(0xb172 | 0xb184 | 0xb187))) {
             continue;

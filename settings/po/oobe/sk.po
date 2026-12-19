@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Reštartovať"
+
+msgid "Shut down"
+msgstr "Vypnúť"
+
 msgid "Installer request too large"
 msgstr "Požiadavka inštalátora je príliš veľká"
 
@@ -284,22 +291,14 @@ msgstr "Preklad je k dispozícii"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Presunúť · Enter Vybrať · Esc Zrušiť"
 
-msgid "Type here to test your keyboard"
-msgstr "Zadajte sem na otestovanie klávesnice"
+msgid "Keyboard layout unavailable"
+msgstr "Rozloženie klávesnice nie je k dispozícii"
 
 msgid "Sign in with your new account to continue."
 msgstr "Pre pokračovanie sa prihláste pomocou svojho nového účtu."
 
 msgid "UFlinux Setup"
 msgstr "Nastavenie UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Napájanie"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Reštartovať"
 
 msgid "Choose your language to get started."
 msgstr "Vyberte jazyk, aby ste mohli začať."
@@ -329,14 +328,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Vaša UFlinux plocha je pripravená."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Pripojené"
-
-msgid "Disconnected"
-msgstr "Odpojené"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Napájanie"
 
 msgid "Regional preview"
 msgstr "Náhľad regionálnych nastavení"
@@ -367,30 +360,17 @@ msgstr "Hľadať podľa mena alebo kódu"
 msgid "Clear search"
 msgstr "Vymazať vyhľadávanie"
 
-msgid "Keyboard layout unavailable"
-msgstr "Rozloženie klávesnice nie je k dispozícii"
-
 msgid "Partially translated · English fallback"
 msgstr "Čiastočne preložené · záložná angličtina"
 
 msgid "UFlinux will use English where translations are unavailable"
-msgstr ""
-"UFlinux bude používať angličtinu tam, kde nie sú preklady k dispozícii"
-
-msgid "Resume setup with the original user name"
-msgstr "Pokračujte v nastavení s pôvodným menom používateľa"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Vyberte meno používateľa, ktoré ešte nie je použité"
-
-msgid "Power Off"
-msgstr "Vypnúť"
-
-msgid "Shut down"
-msgstr "Vypnúť"
+msgstr "UFlinux bude používať angličtinu tam, kde nie sú preklady k dispozícii"
 
 msgid "Connections"
 msgstr "Pripojenia"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -401,8 +381,8 @@ msgstr "Sieťové pripojenie je vypnuté"
 msgid "No network adapters found"
 msgstr "Nenašli sa žiadne sieťové adaptéry"
 
-msgid "Refresh"
-msgstr "Obnoviť"
+msgid "Scan"
+msgstr "Hľadať"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Použite hardvérový prepínač na zapnutie Wi-Fi."
@@ -421,9 +401,6 @@ msgstr "Podniková Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Dostupné siete"
-
-msgid "Scan"
-msgstr "Hľadať"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automaticky konfiguruje káblové pripojenia."
@@ -446,20 +423,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN pripojenie"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Pripojené"
+
 msgid "Connecting…"
 msgstr "Pripája sa…"
 
 msgid "Connection failed"
 msgstr "Pripojenie zlyhalo"
 
+msgid "Disconnected"
+msgstr "Odpojené"
+
 msgid "Remove"
 msgstr "Odstrániť"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} sa odstráni zo zoznamu. Importovaný súbor ostáva na mieste, takže "
+"ho môžete znova pridať."
+
+msgid "Remove this VPN connection?"
+msgstr "Odstrániť toto pripojenie VPN?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "V konfigurácii chýba hodnota [Interface]"
 
 msgid "Open"
 msgstr "Otvoriť"
 
 msgid "Import WireGuard configuration"
 msgstr "Importovať konfiguráciu WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Konfiguráciu nemožno načítať"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurácia musí byť text v kódovaní UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Konfiguračný súbor je príliš veľký"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; očakávala sa klientska konfigurácia WireGuard s [Interface] a [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Potvrdiť VPN pripojenie"
@@ -469,6 +483,36 @@ msgid ""
 msgstr ""
 "Pred uložením si preskúmajte tunel. ConnMan ho uloží a pripojí sa na "
 "požiadanie."
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Endpoint host"
+msgstr "Hostiteľ koncového bodu"
+
+msgid "Private key"
+msgstr "Súkromný kľúč"
+
+msgid "Server public key"
+msgstr "Verejný kľúč servera"
+
+msgid "Tunnel address"
+msgstr "Adresa tunela"
+
+msgid "Allowed IPs"
+msgstr "Povolené adresy IP"
+
+msgid "Preshared key (optional)"
+msgstr "Predbežne zdieľaný kľúč (voliteľné)"
+
+msgid "Local port (optional)"
+msgstr "Miestny port (voliteľné)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port koncového bodu (voliteľné)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Sekundy keepalive (voliteľné)"
 
 msgid "Save VPN connection"
 msgstr "Uložiť VPN pripojenie"
@@ -488,6 +532,13 @@ msgstr "Nenašli sa žiadne siete Wi-Fi"
 msgid "No wired connections"
 msgstr "Žiadne káblové pripojenia"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Ešte {count} sieť nie je v zozname"
+msgstr[1] "Ešte {count} siete nie sú v zozname"
+msgstr[2] "Ešte {count} sietí nie je v zozname"
+
 msgid "Wi-Fi authentication"
 msgstr "Autentifikácia Wi-Fi"
 
@@ -501,11 +552,30 @@ msgstr "Heslo"
 msgid "Join hidden Wi-Fi"
 msgstr "Pripojiť sa k skrytej Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Názov siete (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Pre otvorenú sieť nechajte heslo prázdne. Je potrebný presný názov siete."
+
+msgid "Connection"
+msgstr "Pripojenie"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Aktuálny IPv4: {v4}\n"
+"Aktuálny IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nedostupné"
 
 msgid "Connect automatically"
 msgstr "Pripojiť sa automaticky"
@@ -516,8 +586,32 @@ msgstr "Adresy, DNS a proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Adresa IPv4"
+
+msgid "Netmask"
+msgstr "Maska podsiete"
+
+msgid "IPv4 gateway"
+msgstr "Brána IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Adresa IPv6"
+
+msgid "Prefix length"
+msgstr "Dĺžka predpony"
+
+msgid "IPv6 gateway"
+msgstr "Brána IPv6"
+
+msgid "DNS servers"
+msgstr "Servery DNS"
+
+msgid "Search domains"
+msgstr "Vyhľadávacie domény"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -529,6 +623,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Servery proxy"
+
+msgid "Proxy exceptions"
+msgstr "Výnimky proxy"
+
 msgid "Apply connection settings"
 msgstr "Použiť nastavenia pripojenia"
 
@@ -538,6 +641,38 @@ msgstr "Ďalšie trasy…"
 msgid "Forget this connection"
 msgstr "Zabudnúť toto pripojenie"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} sa zabudne spolu s preň uloženým heslom. Na opätovné pripojenie ho "
+"budete musieť zadať znova."
+
+msgid "Automatic (DHCP)"
+msgstr "Automaticky (DHCP)"
+
+msgid "Manual"
+msgstr "Ručne"
+
+msgid "Disabled"
+msgstr "Vypnuté"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Automatic (PAC)"
+msgstr "Automaticky (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / certifikát"
+
 msgid "Additional routes"
 msgstr "Ďalšie trasy"
 
@@ -545,14 +680,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"Trasy sa pre toto pripojenie uložia a obnovia pri pripojení. Odstránia sa iba"
-" trasy vytvorené nastaveniami UFlinux."
+"Trasy sa pre toto pripojenie uložia a obnovia pri pripojení. Odstránia sa "
+"iba trasy vytvorené nastaveniami UFlinux."
+
+msgid "Reading the routes on this connection…"
+msgstr "Čítanie trás tohto pripojenia…"
 
 msgid "Add route"
 msgstr "Pridať trasu"
 
 msgid "Save additional routes"
 msgstr "Uložiť ďalšie trasy"
+
+msgid "Every route needs a destination address."
+msgstr "Každá trasa potrebuje cieľovú adresu."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika trasy je celé číslo, napríklad 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Trasy už uložené pre toto pripojenie sa nepodarilo prečítať."
+
+msgid "Read the saved routes again"
+msgstr "Znova prečítať uložené trasy"
+
+msgid "Destination (CIDR)"
+msgstr "Cieľ (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Brána (voliteľné)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Odstrániť trasu"
@@ -578,6 +737,9 @@ msgstr "Vybrať súbor…"
 msgid "Import certificate or private key"
 msgstr "Importovať certifikát alebo súkromný kľúč"
 
+msgid "Cannot read certificate"
+msgstr "Certifikát sa nepodarilo prečítať"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Podnikové Wi-Fi"
 
@@ -588,15 +750,54 @@ msgstr ""
 "Overenie servera je povinné. Certifikát CA a doménu servera získajte od "
 "svojho sieťového administrátora."
 
+msgid "Network name"
+msgstr "Názov siete"
+
 msgid "Authentication"
 msgstr "Overenie totožnosti"
+
+msgid "Identity"
+msgstr "Identita"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonymná identita (voliteľné)"
+
+msgid "Server domain"
+msgstr "Doména servera"
+
+msgid "CA certificate"
+msgstr "Certifikát CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Klientský certifikát (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klientský kľúč (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Heslo kľúča (voliteľné)"
 
 msgid "Save enterprise profile"
 msgstr "Uložiť podnikový profil"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Po uložení naskenujte a pripojte sa pomocou zoznamu pripojení. ConnMan bude "
 "pripojenie spravovať; iwd načíta chránený profil."
+
+msgid "Resume setup with the original user name"
+msgstr "Pokračujte v nastavení s pôvodným menom používateľa"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Vyberte meno používateľa, ktoré ešte nie je použité"
+
+#~ msgid "Refresh"
+#~ msgstr "Obnoviť"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Zadajte sem na otestovanie klávesnice"
+
+#~ msgid "Power Off"
+#~ msgstr "Vypnúť"

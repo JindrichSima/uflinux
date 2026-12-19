@@ -1,8 +1,8 @@
-use glib::variant::{ObjectPath, ToVariant};
 use crate::{
     bus::{self, Properties},
     *,
 };
+use glib::variant::{ObjectPath, ToVariant};
 use std::{
     cell::{Cell, RefCell},
     collections::{BTreeMap, HashMap},
@@ -75,12 +75,17 @@ impl Client {
                         if interface == "net.connman.Service"
                             && signal.signal_name == "PropertyChanged"
                             && !this.scheduled.get()
-                            && let Some((key, value)) = signal.parameters.get::<(String, glib::Variant)>()
+                            && let Some((key, value)) =
+                                signal.parameters.get::<(String, glib::Variant)>()
                             && key == "Strength"
                             && let Some(strength) = value.get::<u8>()
                         {
                             let mut view = this.view.borrow_mut();
-                            if let Some(service) = view.services.iter_mut().find(|s| s.path == signal.object_path) {
+                            if let Some(service) = view
+                                .services
+                                .iter_mut()
+                                .find(|s| s.path == signal.object_path)
+                            {
                                 if service.strength != strength {
                                     service.strength = strength;
                                     drop(view);
@@ -193,7 +198,7 @@ impl Client {
     ) -> Result<glib::Variant> {
         validate::service(path)?;
         if !self.view.borrow().services.iter().any(|s| s.path == path) {
-            return Err("The connection is no longer available".into());
+            return Err(crate::mark("The connection is no longer available").into());
         }
         bus::call(&self.bus, NAME, path, "net.connman.Service", method, args).await
     }
@@ -202,19 +207,19 @@ impl Client {
             .manager("GetProperties", None)
             .await?
             .get::<(Properties,)>()
-            .ok_or("Invalid ConnMan properties")?
+            .ok_or(crate::mark("Invalid ConnMan properties"))?
             .0;
         let technologies = self
             .manager("GetTechnologies", None)
             .await?
             .get::<(Vec<(ObjectPath, Properties)>,)>()
-            .ok_or("Invalid ConnMan technology list")?
+            .ok_or(crate::mark("Invalid ConnMan technology list"))?
             .0;
         let services = self
             .manager("GetServices", None)
             .await?
             .get::<(Vec<(ObjectPath, Properties)>,)>()
-            .ok_or("Invalid ConnMan connection list")?
+            .ok_or(crate::mark("Invalid ConnMan connection list"))?
             .0;
         {
             let mut view = self.view.borrow_mut();
@@ -337,7 +342,7 @@ impl Client {
                 let t = technologies
                     .iter()
                     .find(|t| t.kind == "wifi" && t.powered)
-                    .ok_or("Turn Wi-Fi on before scanning")?;
+                    .ok_or(crate::mark("Turn Wi-Fi on before scanning"))?;
                 bus::call(
                     &self.bus,
                     NAME,
@@ -374,7 +379,7 @@ impl Client {
                     .iter()
                     .find(|s| &s.path == service)
                     .cloned()
-                    .ok_or("Connection disappeared")?;
+                    .ok_or(crate::mark("Connection disappeared"))?;
                 // ConnMan validates every property. Stop immediately if it rejects one.
                 let mut values: Vec<(&str, glib::Variant)> = Vec::new();
                 for (key, value) in [
@@ -433,7 +438,7 @@ impl Client {
             }
             Action::AuthCancel { id } => self.reply(*id, None)?,
             Action::AuthReply { id, values } => self.reply(*id, Some(values))?,
-            _ => return Err("Not a networking operation".into()),
+            _ => return Err(crate::mark("Not a networking operation").into()),
         }
         let _ = self.reload().await;
         Ok(())
@@ -445,14 +450,14 @@ impl Client {
                     || v.len() > 1024
                     || v.contains('\0')
             }) {
-                return Err("Invalid authentication response".into());
+                return Err(crate::mark("Invalid authentication response").into());
             }
         }
         let invocation = self
             .waiting
             .borrow_mut()
             .remove(&id)
-            .ok_or("Authentication request expired")?;
+            .ok_or(crate::mark("Authentication request expired"))?;
         if let Some(values) = values {
             let values: Properties = values
                 .iter()

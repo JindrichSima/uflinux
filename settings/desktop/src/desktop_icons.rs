@@ -1,4 +1,9 @@
 //! Desktop1 client. The file manager owns the files and their placements.
+/// Flags a label this file hands straight to a GTK setter, so the message
+/// extractor still picks it up; the label is translated at `tr` time.
+const fn mark(text: &str) -> &str {
+    text
+}
 use crate::desktop_grid as input;
 use crate::textures;
 use glib::variant::ToVariant;
@@ -698,7 +703,7 @@ async fn call(
         )
         .await
         .map_err(|error| error.to_string())?;
-    decode(&result).ok_or_else(|| "Invalid desktop provider reply".into())
+    decode(&result).ok_or_else(|| mark("Invalid desktop provider reply").into())
 }
 
 fn decode(reply: &glib::Variant) -> Option<Reply> {

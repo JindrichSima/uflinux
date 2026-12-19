@@ -3,6 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-installer\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 15:24+0000\n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Amharic\n"
@@ -11,6 +12,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Restart"
+msgstr "እንደገና ጀምር"
+
+msgid "Shut down"
+msgstr "ዝጋ"
+
+msgid "Installer request too large"
+msgstr "የኢንስቶለር ጥያቄው በጣም ትልቅ ነው"
+
+msgid "Another UFlinux installation is already running"
+msgstr "ሌላ UFlinux መጫኛ አስቀድሞ እየሰራ ነው"
 
 msgid "Unsupported drive"
 msgstr "ድጋፍ የሌለው ድራይቭ"
@@ -30,18 +43,6 @@ msgstr "የድራይቩን ተገኝነት ማረጋገጥ አልተቻለም"
 msgid "Invalid installer request"
 msgstr "የማስቀመጫ መሣሪያው ጥያቄ ትክክል አይደለም"
 
-msgid "The boot partition must be FAT32"
-msgstr "የቡት ክፍፍሉ FAT32 መሆን አለበት"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC PReP የቡት ክፍፍል ይፈልጋል"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS ክፍፍሎችን መመርመር አይቻልም"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "ድራይቭው ተኳኋኝ BIOS የመጀመሪያ ማስጀመሪያ አቀማመጥ የለውም"
-
 msgid "Disk changed since review; review storage again"
 msgstr "ዲስኩ ከግምገማው ወዲህ ተቀይሯል፤ ማከማቻውን እንደገና ያግምግሙ"
 
@@ -53,9 +54,6 @@ msgstr "ዒላማው ክፍፍል ተለወጠ"
 
 msgid "Unsupported filesystem"
 msgstr "የማይደገፍ የፋይል ሲስተም"
-
-msgid "Another UFlinux installation is already running"
-msgstr "ሌላ UFlinux መጫኛ አስቀድሞ እየሰራ ነው"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "የመጫኛው ባክኤንድ UFlinux ቀጥታ ሴሽን ይፈልጋል"
@@ -96,9 +94,6 @@ msgstr "ተከላውን በማጠናቀቅ"
 msgid "Installation complete"
 msgstr "መጫኑ ተጠናቀቀ"
 
-msgid "Installer request too large"
-msgstr "የኢንስቶለር ጥያቄው በጣም ትልቅ ነው"
-
 msgid "Invalid backend operation"
 msgstr "የማይቻል የቤክንድ ሥራ"
 
@@ -132,15 +127,11 @@ msgstr "የማይደገፍ አርክቴክቸር ወይም የፈርምዌር �
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "ለ8 GiB ሮት እና ለቡት ክፍፍሎች ቦታ ያለው ድራይቭ ይምረጡ"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "በተመረጠው ዲስክ ላይ የተለያዩ ተኳኋኝ የሮት እና የቡት ክፍፍሎችን ይምረጡ"
+msgid "Unsupported storage mode"
+msgstr "የማይደገፍ የማከማቻ ሁነታ"
 
 msgid "Select an available drive"
 msgstr "ያለ ድራይቭ ይምረጡ"
-
-msgid "Select a prepared root partition"
-msgstr "የተዘጋጀ የሮት ክፍፍል ይምረጡ"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "ትክክለኛ ክልል እና የኪቦርድ አቀማመጥ ይምረጡ"
@@ -160,14 +151,14 @@ msgstr "ዲስክ"
 msgid "Installation method"
 msgstr "የመጫኛ ዘዴ"
 
-msgid "Root filesystem"
-msgstr "የራውት ፋይል ሲስተም"
+msgid "Erase disk and install UFlinux"
+msgstr "ዲስክን ሰርዝ እና UFlinux ጫን"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "ስርዓት እና መነሻ በተለያዩ XFS ሰፊ መጠን ላይ ያለውን ባዶ ቦታ ይጋራሉ።"
 
 msgid "Boot layout"
 msgstr "የቡት አቀማመጥ"
-
-msgid "Root and boot"
-msgstr "ሮት እና ቡት"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "የEFI ሲስተም ፓርቲሽን (1 GiB)"
@@ -203,6 +194,13 @@ msgid "None"
 msgstr "ምንም"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux የ NVIDIA ዳራይቭርን ያውርዳል። ለመጠቀም ከማዋቀር በኋላ ዳግም ያስጀምሩ። የድንጋይ ከርነል በማስጀመሪያ "
+"ምናሌ ላይ ተገኝቶ ይቀጥላል።"
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -215,11 +213,48 @@ msgstr "ኦፍላይን። NVIDIA"
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA ግራፊክስ ተለይቷ"
 
+msgid "Invalid user name"
+msgstr "ውድቅ የተደረገ የተጠቃሚ ስም"
+
+msgid "Invalid hostname"
+msgstr "የእንግዳ ተቀባይ ስም ተቀብሏል"
+
+msgid "Invalid display name"
+msgstr "ውድቅ የተደረገ የማሳያ ስም"
+
+msgid "Invalid password"
+msgstr "ውድቅ የተደረገ የይለፍ ቃል"
+
 msgid "Could not inspect disks."
 msgstr "ዲስኮችን መመርመር አልተቻለም።"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "መጫኑ አልተሳካም። ዒላማው ያልተሟላ ሊሆ"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "የተቀመጡ የኔትወርክ ቅንብሮች እና መለያዎች ወደ ይህ ኮምፒውተር ይታወቃሉ።"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr "የተቀመጡ የኔትወርክ ቅንብሮችን ማስተላለፍ አልተቻለም። ግንኙነትዎን በቅንብሮች ውስጥ ያዘጋጁ።"
+
+msgid "OEM installation"
+msgstr "OEM መጫን"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr "UFlinux አሁን ጫን። ባለቤቱ በመጀመሪያው ማስጀመር ላይ መለያውን፣ ቋንቋውን እና መተግበሪያዎቹን ይዘጋጃል።"
+
+msgid "Shut Down"
+msgstr "ማጥፋት"
+
+msgid "Network unavailable"
+msgstr "ኔትወርክ አልተገኘም"
+
+msgid "Connection failed. Try again."
+msgstr "ግንኙነቱ አልተሳካም። እንደገና ሞክር።"
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -310,6 +345,9 @@ msgstr "የሶፍትዌር ስብስቦችን መጫን"
 msgid "Configuring the system"
 msgstr "ሲስተሙን ማዋቀር"
 
+msgid "Display language"
+msgstr "የማሳያ ቋንቋ"
+
 msgid "Open Live Shell"
 msgstr "ላይቭ ሼልን ክፈት"
 
@@ -321,12 +359,6 @@ msgstr "የማሳያ ቋንቋውን ይከተሉ"
 
 msgid "Find a city or time zone"
 msgstr "ከተማ ወይም የጊዜ ዞን ያ"
-
-msgid "Root partition"
-msgstr "የሩት ክፍል"
-
-msgid "Boot partition"
-msgstr "የቡት ክፍል"
 
 msgid "Looking for disks…"
 msgstr "ዲስኮችን እየፈለግኩ…"
@@ -382,17 +414,11 @@ msgstr "› የዲስክ ለውጦችን ይገመግሙ · ←→ ይንሸራ�
 msgid "  Review disk changes"
 msgstr "  የዲስክ ለውጦችን ይገመግሙ"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "የቡት ፋይሎች እና የቡትሎደር ሴክተሮች ሊተኩ ይችላሉ።"
-
 msgid "All data on the selected disk will be erased."
 msgstr "በተመረጠው ዲስክ ላይ ያለው መረጃ በሙሉ ይሰረዛል።"
 
 msgid "No matching time zones"
 msgstr "የሚመሳሰሉ የጊዜ ቀበቶዎች የሉም"
-
-msgid "Display language"
-msgstr "የማሳያ ቋንቋ"
 
 msgid "Use the live system from the command line."
 msgstr "ሕያው ሲስተሙን ከትዕዛዝ መስመር ይጠቀሙ።"
@@ -437,11 +463,17 @@ msgstr "ትርጉም ይገኛል"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ ንቀሳቅስ · Enter መርጥ · Esc ያስተላልፍ"
 
-msgid "Erase disk and install UFlinux"
-msgstr "ዲስክን ሰርዝ እና UFlinux ጫን"
+msgid "Keyboard layout unavailable"
+msgstr "የኪቦርድ አቀማመጥ አልተገኘም"
 
-msgid "Use prepared partitions"
-msgstr "የተዘጋጁትን ፓርቲሽኖች ተጠቀም"
+msgid "Connect to a network"
+msgstr "ከኔትወርክ ጋር ተገናኝ"
+
+msgid "Network"
+msgstr "ኔትወርክ"
+
+msgid "Continue offline"
+msgstr "ኦፍላይን ሆኖ ቀጥል"
 
 msgid "Try UFlinux"
 msgstr "UFlinux ሞክር"
@@ -454,6 +486,12 @@ msgstr "የጫና ዝርዝሮች"
 
 msgid "Steps"
 msgstr "ደረጃዎች"
+
+msgid "Return to installer"
+msgstr "ወደ ኢንስቶለር ተመለስ"
+
+msgid "Power"
+msgstr "ኃይል"
 
 msgid "Regional preview"
 msgstr "የክልል ቅድመ እይታ"
@@ -486,93 +524,20 @@ msgstr "በስም ወይም በኮድ ፍለግ"
 msgid "Clear search"
 msgstr "ፍለጋን ያጽዱ"
 
-msgid "Keyboard layout unavailable"
-msgstr "የኪቦርድ አቀማመጥ አልተገኘም"
-
 msgid "Partially translated · English fallback"
 msgstr "በከፊል የተተረጎመ · የእንግሊዝኛ አማራጭ"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ትርጉሞች ባልተገኙበት ጊዜ እንግሊዝኛን ይጠቀማል"
 
-msgid "Install UFlinux on this computer"
-msgstr "UFlinux በ"
-
-msgid "Invalid user name"
-msgstr "ውድቅ የተደረገ የተጠቃሚ ስም"
-
-msgid "Invalid hostname"
-msgstr "የእንግዳ ተቀባይ ስም ተቀብሏል"
-
-msgid "Invalid display name"
-msgstr "ውድቅ የተደረገ የማሳያ ስም"
-
-msgid "Invalid password"
-msgstr "ውድቅ የተደረገ የይለፍ ቃል"
-
-msgid "OEM installation"
-msgstr "OEM መጫን"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"UFlinux አሁን ጫን። ባለቤቱ በመጀመሪያው ማስጀመር ላይ መለያውን፣ ቋንቋውን እና መተግበሪያዎቹን ይዘጋጃል።"
-
-msgid "Shut Down"
-msgstr "ማጥፋት"
-
-msgid "Network unavailable"
-msgstr "ኔትወርክ አልተገኘም"
-
-msgid "Connection failed. Try again."
-msgstr "ግንኙነቱ አልተሳካም። እንደገና ሞክር።"
-
-msgid "Connect to a network"
-msgstr "ከኔትወርክ ጋር ተገናኝ"
-
-msgid "Network"
-msgstr "ኔትወርክ"
-
-msgid "Continue offline"
-msgstr "ኦፍላይን ሆኖ ቀጥል"
-
-msgid "Type here to test your keyboard"
-msgstr "ኪቦርድህን ለመፈተሽ እዚህ ጽፍ"
-
-msgid "Return to installer"
-msgstr "ወደ ኢንስቶለር ተመለስ"
-
-msgid "Power"
-msgstr "ኃይል"
-
-msgid "Restart"
-msgstr "እንደገና ጀምር"
-
-msgid "Connect"
-msgstr "ግንኙነት አድርግ"
-
-msgid "Ethernet"
-msgstr "ኤተርኔት"
-
-msgid "Connected"
-msgstr "ተገናኘ"
-
-msgid "Disconnected"
-msgstr "ተለያየ"
+msgid "Connections"
+msgstr "ግንኙነቶች"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "ለኔትወርኮች ፍለጋ አድርግ"
-
-msgid "Power Off"
-msgstr "ማጥፋት"
-
-msgid "Shut down"
-msgstr "ዝጋ"
-
-msgid "Connections"
-msgstr "ግንኙነቶች"
+msgid "Ethernet"
+msgstr "ኤተርኔት"
 
 msgid "VPN"
 msgstr "VPN"
@@ -583,8 +548,8 @@ msgstr "ኔትወርክ አልተከፈተም"
 msgid "No network adapters found"
 msgstr "የኔትወርክ አዳፕተሮች አልተገኙም"
 
-msgid "Refresh"
-msgstr "እንደገና አዘምን"
+msgid "Scan"
+msgstr "ይቃኙ"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fiን ለማንቃት የሃርድዌር ስዊችን ተጠቀም።"
@@ -604,11 +569,11 @@ msgstr "ኢንተርፕራይዝ Wi-Fi…"
 msgid "Available networks"
 msgstr "ያሉ ኔትወርኮች"
 
-msgid "Scan"
-msgstr "ይቃኙ"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan የሽቦ ግንኙነቶችን በራስ-ሰ"
+
+msgid "Connect"
+msgstr "ግንኙነት አድርግ"
 
 msgid "Disconnect"
 msgstr "አገናኝን ያቋርጥ"
@@ -626,14 +591,32 @@ msgstr "እስካሁን የVPN ግንኙነቶች የሉም። አንዱን ለ�
 msgid "VPN connection"
 msgstr "የVPN ግንኙነት"
 
+msgid "Connected"
+msgstr "ተገናኘ"
+
 msgid "Connecting…"
 msgstr "እየተገናኘ…"
 
 msgid "Connection failed"
 msgstr "ግንኙነቱ አልተሳካም"
 
+msgid "Disconnected"
+msgstr "ተለያየ"
+
 msgid "Remove"
 msgstr "አስወግድ (_R)"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr "{profile} ከዝርዝሩ ይወገዳል። ያስገቡት ፋይል እንደነበር ስለሚቀር እንደገና ማከል ይችላሉ።"
+
+msgid "Remove this VPN connection?"
+msgstr "ይህን VPN ግንኙነት አስወግድ?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "ቅንብሩ ላይ [Interface] ዋጋ ይጎድለዋል"
 
 msgid "Open"
 msgstr "ክፈት"
@@ -641,12 +624,57 @@ msgstr "ክፈት"
 msgid "Import WireGuard configuration"
 msgstr "የWireGuard ቅንብር አስመጣ"
 
+msgid "Cannot read the configuration"
+msgstr "ቅንብሩን ማንበብ አልተቻለም"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "ቅንብሩ UTF-8 ጽሑፍ መሆን አለበት"
+
+msgid "The configuration file is too large"
+msgstr "የቅንብር ፋይሉ በጣም ትልቅ ነው"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr "{error}፤ [Interface] እና [Peer] ያለው የWireGuard ደንበኛ ቅንብር ተጠብቆ ነበር"
+
 msgid "Confirm VPN connection"
 msgstr "የVPN ግንኙነትን አረጋግጥ"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr "ከማስቀመጥህ በፊት ቱኔሉን ይመልከት። ConnMan ያከማቻለት ሲሆን በፍላጎት ጊዜ ይገናኛል።"
+
+msgid "Name"
+msgstr "ስም"
+
+msgid "Endpoint host"
+msgstr "የመጨረሻ ነጥብ አስተናጋጅ"
+
+msgid "Private key"
+msgstr "የግል ቁልፍ"
+
+msgid "Server public key"
+msgstr "የአገልጋይ ግልጽ ቁልፍ"
+
+msgid "Tunnel address"
+msgstr "የቱኔል አድራሻ"
+
+msgid "Allowed IPs"
+msgstr "የተፈቀዱ IPዎች"
+
+msgid "Preshared key (optional)"
+msgstr "ቅድመ-የተጋራ ቁልፍ (አማራጭ)"
+
+msgid "Local port (optional)"
+msgstr "የአካባቢ ወደብ (አማራጭ)"
+
+msgid "Endpoint port (optional)"
+msgstr "የመድረሻ ወደብ (አማራጭ)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "የkeepalive ሰከንዶች (አማራጭ)"
 
 msgid "Save VPN connection"
 msgstr "የVPN ግንኙነትን አስቀምጥ"
@@ -666,6 +694,12 @@ msgstr "ምንም Wi-Fi ኔትወርኮች አልተገኙም"
 msgid "No wired connections"
 msgstr "የሽቦ ግንኙነቶች የሉም"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "ተጨማሪ {count} ኔትወርክ አልተካተተም"
+msgstr[1] "ተጨማሪ {count} ኔትወርኮች አልተካተቱም"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ማረጋገጫ"
 
@@ -679,10 +713,29 @@ msgstr "የመግቢያ ዓረፍተ ነገር"
 msgid "Join hidden Wi-Fi"
 msgstr "የተደበቀ Wi-Fi ይቀላቀሉ"
 
+msgid "Network name (SSID)"
+msgstr "የኔትወርክ ስም (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "ለክፍት ኔትወርክ የይለፍ ቃሉን ባዶ አትተው። ትክክለኛው የኔትወርክ ስም ያስፈልጋል።"
+
+msgid "Connection"
+msgstr "ግንኙነት"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"አሁን ያለው IPv4: {v4}\n"
+"አሁን ያለው IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "የማይገኝ"
 
 msgid "Connect automatically"
 msgstr "በራስ-ሰር ተገናኝ"
@@ -693,8 +746,32 @@ msgstr "አድራሻዎች፣ DNS እና ፕሮክሲ"
 msgid "IPv4"
 msgstr "አይፒቪ፬"
 
+msgid "IPv4 address"
+msgstr "IPv4 አድራሻ"
+
+msgid "Netmask"
+msgstr "ኔትማስክ"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 መተላለፊያ"
+
 msgid "IPv6"
 msgstr "አይፒቪ፮"
+
+msgid "IPv6 address"
+msgstr "IPv6 አድራሻ"
+
+msgid "Prefix length"
+msgstr "የቅድመ-ቅጥያ ርዝመት"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 መተላለፊያ"
+
+msgid "DNS servers"
+msgstr "DNS ሰርቨሮች"
+
+msgid "Search domains"
+msgstr "የፍለጋ ዶሜይኖች"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -704,6 +781,15 @@ msgstr "የኔትወርኩን ራስ-ሰር ውቅር ለመጠቀም DNS እና
 msgid "Proxy"
 msgstr "ፕሮክሲ"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "ፕሮክሲ ሰርቨሮች"
+
+msgid "Proxy exceptions"
+msgstr "የፕሮክሲ ልዩ ሁኔታዎች"
+
 msgid "Apply connection settings"
 msgstr "የግንኙነት ቅንብሮችን ተግባራዊ አድርግ"
 
@@ -712,6 +798,38 @@ msgstr "ተጨማሪ መንገዶች…"
 
 msgid "Forget this connection"
 msgstr "ይህን ግንኙነት ርህራሄ"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"ለእሱ የተቀመጠው የይለፍ ቃል ጋር አብሮ {network} ይረሳል። እንደገና ለመገናኘት ያንኑ እንደገና መግባት "
+"ያስፈልግሃል።"
+
+msgid "Automatic (DHCP)"
+msgstr "ራስ-ሰር (DHCP)"
+
+msgid "Manual"
+msgstr "በእጅ"
+
+msgid "Disabled"
+msgstr "ተሰናክሏል"
+
+msgid "Automatic"
+msgstr "ራስ-ሰር"
+
+msgid "Automatic (PAC)"
+msgstr "ራስ-ሰር (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / ሰርተፊኬት"
 
 msgid "Additional routes"
 msgstr "ተጨማሪ መንገዶች"
@@ -723,11 +841,35 @@ msgstr ""
 "መንገዶች ለዚህ ግንኙነት ይቀመጣሉ እና ግንኙነቱ ሲፈጠር ይመለሳሉ። በUFlinux Settings የተፈጠሩ መንገዶች ብቻ "
 "ይወገዳሉ።"
 
+msgid "Reading the routes on this connection…"
+msgstr "በዚህ ግንኙነት ላይ ያሉ መንገዶች እየተነበቡ ነው…"
+
 msgid "Add route"
 msgstr "መንገድ ጨምር"
 
 msgid "Save additional routes"
 msgstr "ተጨማሪ መንገዶችን አስቀምጥ"
+
+msgid "Every route needs a destination address."
+msgstr "እያንዳንዱ መንገድ የመድረሻ አድራሻ ያስፈልገዋል."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "የመንገድ ሜትሪክ ሙሉ ቁጥር ነው፣ ለምሳሌ 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "ለዚህ ግንኙነት አስቀድሞ የተቀመጡት መንገዶች አልተነበቡም።"
+
+msgid "Read the saved routes again"
+msgstr "የተቀመጡትን መንገዶች እንደገና ያንብቡ"
+
+msgid "Destination (CIDR)"
+msgstr "መዳረሻ (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "መተላለፊያ (አማራጭ)"
+
+msgid "Metric"
+msgstr "ሜትሪክ"
 
 msgid "Remove route"
 msgstr "መንገድ ያስወግድ"
@@ -753,6 +895,9 @@ msgstr "ፋይል ይምረጡ…"
 msgid "Import certificate or private key"
 msgstr "ሰርተፊኬት ወይም የግላዊ ቁልፍ ይመግቡ"
 
+msgid "Cannot read certificate"
+msgstr "ሰርተፊኬቱን ማንበብ አልተቻለም"
+
 msgid "Enterprise Wi-Fi"
 msgstr "ኢንተርፕራይዝ Wi-Fi"
 
@@ -761,36 +906,548 @@ msgid ""
 "from your network administrator."
 msgstr "የአገልጋይ ማረጋገጫ ያስፈልጋል። የCA ሰርተፊኬቱን እና የአገልጋዩን ዶሜይን ከኔትወርክ አስተዳዳሪዎ ያግኙ።"
 
+msgid "Network name"
+msgstr "የኔትወርክ ስም"
+
 msgid "Authentication"
 msgstr "ማረጋገጫ"
+
+msgid "Identity"
+msgstr "ማንነት"
+
+msgid "Anonymous identity (optional)"
+msgstr "ማንነት ሳይገለጽ (አማራጭ)"
+
+msgid "Server domain"
+msgstr "የሰርቨር ዶሜይን"
+
+msgid "CA certificate"
+msgstr "የCA ሰርተፊኬት"
+
+msgid "Client certificate (TLS)"
+msgstr "የደንበኛ ሰርተፊኬት (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "የደንበኛ ቁልፍ (TLS)"
+
+msgid "Key password (optional)"
+msgstr "የቁልፍ ይለፍ ቃል (አማራጭ)"
 
 msgid "Save enterprise profile"
 msgstr "የኢንተርፕራይዝ ፕሮፋይል ያስቀምጡ"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "ከተቀመጠ በኋላ፣ በግንኙነት ዝርዝሩ በመጠቀም ያስረግጡ እና ይገናኙ። ConnMan ግንኙነቱን ይቆጣጠራል፤ iwd "
 "የተጠበቀውን ፕሮፋይል ያነባል።"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "የተቀመጡ የኔትወርክ ቅንብሮች እና መለያዎች ወደ ይህ ኮምፒውተር ይታወቃሉ።"
+msgid "Cannot encode system operation"
+msgstr "ቅንብሩን ማንበብ አይቻልም"
+
+msgid "Invalid system response"
+msgstr "የተሳሳተ የጊዜ ቀበቶ"
+
+msgid "Settings service is already running"
+msgstr "የቅንብሮች አገልግሎት አስቀድሞ እየሰራ ነው"
+
+msgid "The connection is no longer available"
+msgstr "አገናኙ ሕጂ አይገኝም"
+
+msgid "Invalid ConnMan properties"
+msgstr "ልክ ያልሆነ አገናኝ"
+
+msgid "Invalid ConnMan technology list"
+msgstr "ልክ ያልሆነ የVPN አገናኝ ዝርዝር"
+
+msgid "Invalid ConnMan connection list"
+msgstr "ልክ ያልሆነ የVPN አገናኝ ዝርዝር"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "ከመቃኘትዎ በፊት Wi-Fi ያብሉ"
+
+msgid "Connection disappeared"
+msgstr "ግንኙነቱ አልተሳካም"
+
+msgid "Not a networking operation"
+msgstr "የአውታረ መረብ ተግባር አይደለም"
+
+msgid "Invalid authentication response"
+msgstr "ልክ ያልሆነ የማረጋገጫ ምላሽ"
+
+msgid "Authentication request expired"
+msgstr "ማረጋገጫ ያስፈልጋል"
+
+msgid "Invalid desktop preferences"
+msgstr "ልክ ያልሆኑ የዴስክቶፕ ምርጫዎች"
+
+msgid "Missing parent directory"
+msgstr "ወላጅ አቃፊ ጠፍቷል"
+
+msgid "Unsupported wallpaper image"
+msgstr "ያልተደገፈ የገጽታ ምስል"
+
+msgid "No connected display has a usable mode"
+msgstr "የተገናኘ ማሳያ ጠቃሚ ሁነታ የለውም"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "የመስኮት ክፍተቶች በ0 እና በ128 ፒክሰል መካከል መሆን አለባቸው"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver፣ balanced ወይም performance ይምረጡ"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations off ወይም auto ይምረጡ"
+
+msgid "Choose boot-menu show or hide"
+msgstr "የማስጀመሪያ ዝርዝር show ወይም hide ይምረጡ"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu menu ወይም hidden ይምረጡ"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf አልተገኘም"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr "የተቀመጡ የኔትወርክ ቅንብሮችን ማስተላለፍ አልተቻለም። ግንኙነትዎን በቅንብሮች ውስጥ ያዘጋጁ።"
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "የተደበቀ ኔትወርክ አልተገኘም። ስሙን፣ ምልክቱን እና የሬዲዮ ሁኔታውን አረጋግጠው እንደገና ይቃኙ።"
 
-msgid "Unsupported storage mode"
-msgstr "የማይደገፍ የማከማቻ ሁነታ"
+msgid "VPN is unavailable"
+msgstr "ኦዲዮ አይገኝም"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "ስርዓት እና መነሻ በተለያዩ XFS ሰፊ መጠን ላይ ያለውን ባዶ ቦታ ይጋራሉ።"
+msgid "Incomplete split"
+msgstr "ያልተጠናቀቀ መከፋፈል"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "እያንዳንዱ ታይል ከስፋቱ እና ከቁመቱ ቢያንስ 10% ያስፈልገዋል"
+
+msgid "Invalid split ratio"
+msgstr "ልክ ያልሆነ የመከፋፈል ሬሾ"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "አንድ ዕቅድ እስከ 12 ታይሎች ሊኖሩት ይችላል"
+
+msgid "Unexpected extra tiles"
+msgstr "ያልተጠበቀ ተጨማሪ ታይሎች"
+
+msgid "Invalid activation sensitivity"
+msgstr "ልክ ያልሆነ የማግበር ስሜታዊነት"
+
+msgid "Up to 24 layouts are supported"
+msgstr "እስከ 24 ዕቅዶች ይደገፋሉ"
+
+msgid "Keep at least one layout visible"
+msgstr "ቢያንስ አንዱ ዕቅድ ጎልቶ ሊታይ ይገባል"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "የ1–48 ፊደል ያለው የዕቅድ ስም ይጠቀሙ"
+
+msgid "Choose a different layout name"
+msgstr "የተለየ የዕቅድ ስም ይምረጡ"
+
+msgid "Duplicate a preset to edit it"
+msgstr "አንድን ቅድመ ቅንብር ለማስተካከል ይባዙት"
+
+msgid "Split the layout into at least two tiles"
+msgstr "ዕቅዱን ወደ ቢያንስ ሁለት ታይሎች ይክፈሉ"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "ከ0 እስከ 100 የሚሆን መቶኛ ይምረጡ"
+
+msgid "Invalid connection"
+msgstr "ልክ ያልሆነ አገናኝ"
+
+msgid "Invalid Bluetooth device"
+msgstr "ልክ ያልሆነ የBluetooth መሣሪያ"
+
+msgid "Invalid VPN connection"
+msgstr "ልክ ያልሆነ የVPN አገናኝ"
+
+msgid "Unsupported address property"
+msgstr "ያልተደገፈ የአድራሻ ባህሪ"
+
+msgid "Unsupported address method"
+msgstr "ያልተደገፈ የአድራሻ ዘዴ"
+
+msgid "Address family does not match"
+msgstr "የአድራሻ ቤተሰብ አይዛመድም"
+
+msgid "A manual address is required"
+msgstr "እጅ ማስገባት ያለበት አድራሻ ያስፈልጋል"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "ከ0 እስከ 128 ያለ IPv6 ቅንጅት ይምረጡ"
+
+msgid "A netmask is required"
+msgstr "አድራሻ ያስፈልጋል"
+
+msgid "Invalid netmask"
+msgstr "ልክ ያልሆነ ሽግግር"
+
+msgid "Netmask must be contiguous"
+msgstr "የአድራሻ ማሰሪያ ተከታታይ መሆን አለበት"
+
+msgid "DNS servers must be IP addresses"
+msgstr "የDNS ሰርቨሮች የአይፒ አድራሻዎች መሆን አለባቸው"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "ልክ ያልሆነ የፍለጋ ዶሜን; የASCII/ፓኒኮድ ስሞችን ይጠቀሙ"
+
+msgid "Invalid proxy method"
+msgstr "ልክ ያልሆነ የፕሮክሲ ዘዴ"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "የፕሮክሲ ቅንብር HTTP ወይም HTTPS URL መጠቀም አለበት"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "ልክ ያልሆነ የፕሮክሲ ሰርቨር; የተካተቱ ማረጋገጫዎች አይደገፉም"
+
+msgid "Use a destination in CIDR notation"
+msgstr "መዳረሻን በCIDR አጻጻፍ ይጠቀሙ"
+
+msgid "Invalid route destination"
+msgstr "ልክ ያልሆነ የመንገድ ቅንጅት"
+
+msgid "Invalid route prefix"
+msgstr "ልክ ያልሆነ የመንገድ ቅንጅት"
+
+msgid "Invalid route gateway"
+msgstr "ልክ ያልሆነ የመንገድ ቅንጅት"
+
+msgid "Route and gateway address families differ"
+msgstr "የመንገድ እና የመግቢያ አድራሻ ቤተሰቦች ይለያያሉ"
+
+msgid "Display list changed; refresh and try again"
+msgstr "የማሳያ ዝርዝር ተቀይሯል; ያድሱና እንደገና ይሞክሩ"
+
+msgid "At least one display must remain enabled"
+msgstr "ቢያንስ አንድ ማሳያ ንቁ ሆኖ መቀጠል አለበት"
+
+msgid "Duplicate display"
+msgstr "የተደጋገመ ማሳያ"
+
+msgid "Unknown display"
+msgstr "ያልታወቀ የኦዲዮ ፖርት"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "ልክ ያልሆነ የማሳያ አሃዝ፣ አቀማመጥ ወይም ቦታ"
+
+msgid "Choose an advertised display mode"
+msgstr "የቀረበ የማሳያ ሁነታ ይምረጡ"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "የVRR መቆጣጠሪያ በዚህ ኮምፖዚተር ላይ አይገኝም"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID በውስጡ 1–32 ባይቶች ሊኖሩት ይገባል"
+
+msgid "Unsupported enterprise method"
+msgstr "ያልተደገፈ የድርጅት ዘዴ"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "የ CA ማረጋገጫ እና የማረጋገጫ ሰርቨር ዶሜን ያስፈልጋል"
+
+msgid "Invalid enterprise credential field"
+msgstr "ልክ ያልሆነ የድርጅት ማረጋገጫ መስክ"
+
+msgid "An identity is required"
+msgstr "መታወቂያ ያስፈልጋል"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS የደንበኛ ማረጋገጫ እና የግል ቁልፍ ይጠይቃል"
+
+msgid "A password is required"
+msgstr "የይለፍ ቃል ያስፈልጋል"
+
+msgid "Certificate/key is too large"
+msgstr "ማረጋገጫው/ቁልፉ በጣም ትልቅ ነው"
+
+msgid "The VPN connection is no longer available"
+msgstr "የVPN አገናኙ ሕጂ አይገኝም"
+
+msgid "Invalid VPN connection list"
+msgstr "ልክ ያልሆነ የVPN አገናኝ ዝርዝር"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "ለVPN አገናኙ እስከ 64 ፊደላት ያለው ስም ይስጡ"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "የVPN መጨረሻው ልክ ያለው የአስተናጋጅ ስም ወይም አድራሻ አይደለም"
+
+msgid "Not a VPN action"
+msgstr "የVPN እርምጃ አይደለም"
+
+msgid "Boot configuration is busy"
+msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "በማስጀመሪያ ክፍሉ ላይ የማስጀመሪያ ዝርዝሮች አልተገኙም"
+
+msgid "This boot loader has no menu to show"
+msgstr "ይህ የማስጀመሪያ ጫኚ የሚያሳየው ዝርዝር የለውም"
+
+msgid "Monitor worker is unavailable"
+msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
+
+msgid "Missing monitor worker output"
+msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
+
+msgid "Monitor worker output failed"
+msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
+
+msgid "Monitor worker failed"
+msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
+
+msgid "Invalid monitor worker response"
+msgstr "ልክ ያልሆነ የማረጋገጫ ምላሽ"
+
+msgid "Monitor hardware access requires root"
+msgstr "የማሳያ አካል መዳረሻ root ይጠይቃል"
+
+msgid "Invalid monitor request"
+msgstr "ልክ ያልሆነ ሁነታ"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "ማሳያው ልክ ያልሆነ የብሩህነት ክልል መልሷል"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "ማሳያው ለዚህ ባህሪ ሊጻፍ የሚችል መቆጣጠሪያ አያቀርብም"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "እሴቱ ከተደገፈው የማሳያ መቆጣጠሪያ ክልል ውጭ ነው"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "ማሳያው ተለይቷል ወይም መታወቂያው ተቀይሯል"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "ማሳያው የተጠየቀውን ብሩህነት አልተገበረም"
+
+msgid "This profile does not match the selected display"
+msgstr "ይህ መገለጫ ከተመረጠው ማሳያ ጋር አይዛመድም"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "መገለጫው የተደጋገመ የማሳያ ባህሪ ይዟል"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "መገለጫው ሊመለስ የማይችል ባህሪ ይዟል"
+
+msgid "A driver operation is already running"
+msgstr "የቅንብሮች አገልግሎት አስቀድሞ እየሰራ ነው"
+
+msgid "PC setup is not pending"
+msgstr "የPC ዝግጅት በመጠባበቅ ላይ አይደለም"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "የNVIDIA ኒውክሊየስ ጠፍቷል"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "ልክ ያልሆነ የእቃ አገልግሎት ወይም አድራሻ"
+
+msgid "Invalid initramfs path"
+msgstr "ልክ ያልሆነ የእቃ አገልግሎት ወይም አድራሻ"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "የNVIDIA initramfs ጠፍቷል"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "የNVIDIA የማስጀመሪያ ዝርዝሮችን ማዛወር root ይጠይቃል"
+
+msgid "No GRUB configuration was found"
+msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "የGPU መክፈትን ከመቀየርዎ በፊት የNVIDIA አሽከርካሪውን ይጫኑ"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "የማስነሻ ዝርዝሮች እንደ UFlinux ቅንብር አይመስሉም"
+
+msgid "The boot menu generator produced no entries"
+msgstr "የማስጀመሪያ ዝርዝር ሠሪው ምንም ዝርዝር አላመረተም"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "የNVIDIA Standard የማስጀመሪያ ዝርዝር ማግኘት አልተቻለም"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "የNVIDIA የማስጀመሪያ ዝርዝሮች ልክ ያልሆነ የGPU መክፈቻ ገቢ ይዘዋል"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "ለዚህ ተግባር ፍቃድ ደንብ አልተወሰነም"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "የአስተዳዳሪ ፍቃድ ተከልክሏል ወይም ተሰርዟል"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "የስርዓቱ አገልግሎት እንደ root በD-Bus መነቃቃት አለበት"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "ሰዓቱን ከማስቀመጥዎ በፊት በራስ-ሰር ጊዜን ያልግሉ"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "ቀን በ1970 እና በ9999 መካከል መሆን አለበት"
+
+msgid "The kernel rejected the clock change"
+msgstr "ኒውክሊየሱ የሰዓት ለውጡን ውድቅ አድርጎታል"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux የ NVIDIA ዳራይቭርን ያውርዳል። ለመጠቀም ከማዋቀር በኋላ ዳግም ያስጀምሩ። የድንጋይ ከርነል በማስጀመሪያ "
-"ምናሌ ላይ ተገኝቶ ይቀጥላል።"
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
+msgstr "የ1–32 ባይት SSID እና የ8–63 ፊደል የይለፍ ሐረግ ይጠቀሙ፣ ለክፍት አውታረ መረብ ግን አይጠቀሙ"
+
+msgid "Unknown operation"
+msgstr "ያልታወቀ ተግባር"
+
+msgid "Choose an installed IANA timezone"
+msgstr "የተጫነ IANA የሰዓት ዞን ይምረጡ"
+
+msgid "Timezone data is unavailable"
+msgstr "ኦዲዮ አይገኝም"
+
+msgid "Unknown timezone"
+msgstr "ያልታወቀ ተግባር"
+
+msgid "Invalid timezone data"
+msgstr "ልክ ያልሆነ የሰዓት ዞን መረጃ"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "የተጠበቀው የሁኔታ ማውጫ ምልክታ ማገናኛ መሆን የለበትም"
+
+msgid "Invalid certificate path"
+msgstr "ልክ ያልሆነ የእቃ አገልግሎት ወይም አድራሻ"
+
+msgid "Invalid protected certificate identifier"
+msgstr "ልክ ያልሆነ የተጠበቀ ማረጋገጫ መታወቂያ"
+
+msgid "Power management is busy"
+msgstr "የኃይል አስተዳደር ስራ ላይ ነው"
+
+msgid "TLP is not installed"
+msgstr "TLP አልተጫነም"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP የተጠየቀውን የኃይል መገለጫ አልገለጸም"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "መሰናከል በዚህ ስርዓት ላይ አይገኝም; ማጥፋት ወይም ምንም አታድርግ ይምረጡ"
+
+msgid "Suspend is unavailable on this system"
+msgstr "መሰናከል በዚህ ስርዓት ላይ አይገኝም"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "የስርዓት ኃይል አግዳሮቶችን መመርመር አልተቻለም"
+
+msgid "A running application is blocking this power action"
+msgstr "አንድ እየሰራ ያለ መተግበሪያ ይህን የኃይል እርምጃ እያገደ ነው"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "የCUPS የፈተና ገጽ በዚህ ምስል ውስጥ ጠፍቷል"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "የ1 እስከ 127 ፊደል ያለው የአሳሳሚ ስም ይጠቀሙ"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "የአሳሳሚ ስም በፊደል ወይም በአንኳ ማስጀመር አለበት"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "በአሳሳሚ ስም ውስጥ ፊደላት፣ አንኳዎች፣ ነጥብ፣ ከታች መስመር ወይም የማያ ገጣሚ ብቻ ይጠቀሙ"
+
+msgid "The device address is not usable"
+msgstr "የመሣሪያ አድራሻው ሊያገለግል አይችልም"
+
+msgid "Choose a supported device address from the list"
+msgstr "ከዝርዝሩ ውስጥ የተደገፈ የመሣሪያ አድራሻ ይምረጡ"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS አሳሳሚውን ውድቅ አድርጎታል። አድራሻውን ያረጋግጡና እንደገና ይሞክሩ።"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "የቃኚ ቅንብር አዘጋጅቶ አይቻልም"
+
+msgid "Invalid ConnMan service list"
+msgstr "ልክ ያልሆነ የVPN አገናኝ ዝርዝር"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "በአገናኝ በኩል ከፍተኛው 32 ተጨማሪ መንገዶች ብቻ ይደገፋሉ"
+
+msgid "Route worker unavailable"
+msgstr "ኔትወርክ አልተገኘም"
+
+msgid "Route worker failed"
+msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
+
+msgid "Simulated authorization loss"
+msgstr "የተመሰለ ፍቃድ መጥፋት"
+
+msgid "Invalid network interface"
+msgstr "ልክ ያልሆነ ሽግግር"
+
+msgid "Network interface disappeared"
+msgstr "የአውታረ መረብ መሳሪያ መገናኛ ጠፍቷል"
+
+msgid "Invalid route"
+msgstr "ልክ ያልሆነ ሁነታ"
+
+msgid "Invalid prefix"
+msgstr "ልክ ያልሆነ የመንገድ ቅንጅት"
+
+msgid "Invalid gateway"
+msgstr "IPv4 መተላለፊያ"
+
+msgid "No route acknowledgement received"
+msgstr "የመንገድ መቀበል መረጃ አልተሰጠም"
+
+msgid "An equivalent route already exists"
+msgstr "እኩል የሆነ መንገድ ቀድሞ አለ"
+
+msgid "Install UFlinux on this computer"
+msgstr "UFlinux በ"
+
+#~ msgid "Refresh"
+#~ msgstr "እንደገና አዘምን"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "የቡት ክፍፍሉ FAT32 መሆን አለበት"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC PReP የቡት ክፍፍል ይፈልጋል"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "ድራይቭው ተኳኋኝ BIOS የመጀመሪያ ማስጀመሪያ አቀማመጥ የለውም"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "በተመረጠው ዲስክ ላይ የተለያዩ ተኳኋኝ የሮት እና የቡት ክፍፍሎችን ይምረጡ"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "የተዘጋጀ የሮት ክፍፍል ይምረጡ"
+
+#~ msgid "Root filesystem"
+#~ msgstr "የራውት ፋይል ሲስተም"
+
+#~ msgid "Root and boot"
+#~ msgstr "ሮት እና ቡት"
+
+#~ msgid "Root partition"
+#~ msgstr "የሩት ክፍል"
+
+#~ msgid "Boot partition"
+#~ msgstr "የቡት ክፍል"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "የቡት ፋይሎች እና የቡትሎደር ሴክተሮች ሊተኩ ይችላሉ።"
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "የተዘጋጁትን ፓርቲሽኖች ተጠቀም"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "ኪቦርድህን ለመፈተሽ እዚህ ጽፍ"
+
+#~ msgid "Scan for networks"
+#~ msgstr "ለኔትወርኮች ፍለጋ አድርግ"
+
+#~ msgid "Power Off"
+#~ msgstr "ማጥፋት"

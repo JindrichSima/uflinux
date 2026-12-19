@@ -12,6 +12,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "Վերագործարկել"
+
+msgid "Shut down"
+msgstr "Անջատել"
+
 msgid "Installer request too large"
 msgstr "Ինստալյատորի հարցումը չափազանց մեծ է"
 
@@ -279,20 +285,14 @@ msgstr "Թարգմանությունը հասանելի է"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Տեղափոխվել · Enter Ընտրել · Esc Չեղարկել"
 
-msgid "Type here to test your keyboard"
-msgstr "Մուտքագրեք այստեղ՝ ձեր ստեղնաշարը փորձարկելու համար"
+msgid "Keyboard layout unavailable"
+msgstr "Ս"
 
 msgid "Sign in with your new account to continue."
 msgstr "Մուտք գործեք ձեր նոր հաշվով՝ շարունակելու համար։"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Նախադրում"
-
-msgid "Power"
-msgstr "Ուժ"
-
-msgid "Restart"
-msgstr "Վերագործարկել"
 
 msgid "Choose your language to get started."
 msgstr "Ընտրեք ձեր լեզուն՝ սկսելու համար։"
@@ -322,14 +322,8 @@ msgstr "Դուք ամեն ինչ պատրաստ եք"
 msgid "Your UFlinux desktop is ready."
 msgstr "Ձեր UFlinux աշխատասեղանը պատրաստ է։"
 
-msgid "Connected"
-msgstr "Միաց"
-
-msgid "Disconnected"
-msgstr "Անմիացված"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Ուժ"
 
 msgid "Regional preview"
 msgstr "Տարածաշրջանային նախադիտում"
@@ -358,29 +352,17 @@ msgstr "Որոնել անունով կամ կոդով"
 msgid "Clear search"
 msgstr "Մաքրել որոնումը"
 
-msgid "Keyboard layout unavailable"
-msgstr "Ս"
-
 msgid "Partially translated · English fallback"
 msgstr "Մասամբ թարգմանված · անգլ"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux կօգտագործի անգլերեն, երբ թարգմանությունները հասանելի չեն"
 
-msgid "Resume setup with the original user name"
-msgstr "Ծավալիր կարգավորումը բն"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Ընտրե"
-
-msgid "Power Off"
-msgstr "Անջատել"
-
-msgid "Shut down"
-msgstr "Անջատել"
-
 msgid "Connections"
 msgstr "Կապեր"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -391,8 +373,8 @@ msgstr "Ցանցային ֆունկցիան անջատված է"
 msgid "No network adapters found"
 msgstr "Ցանցային ադապտերներ չեն գտնվել"
 
-msgid "Refresh"
-msgstr "Թարմացնել"
+msgid "Scan"
+msgstr "Սկանավորել"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Օգտագործեք ապարատային անջատիչը՝ Wi-Fi-ը միացնելու համար։"
@@ -411,9 +393,6 @@ msgstr "Ընկերություն Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Հասանելի ցանցեր"
-
-msgid "Scan"
-msgstr "Սկանավորել"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan-ը ավտոմատ կերպով կարգավորում է լարային միացումները։"
@@ -436,20 +415,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN միացում"
 
+msgid "Connected"
+msgstr "Միաց"
+
 msgid "Connecting…"
 msgstr "Միացում…"
 
 msgid "Connection failed"
 msgstr "Միացումը ձախողվեց"
 
+msgid "Disconnected"
+msgstr "Անմիացված"
+
 msgid "Remove"
 msgstr "Հեռացնել"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile}-ը պիցʼ է հետչակվուն ցանկից։ Ներմցʼվաց ֆայլը մնում է իրա տեգինւմ, "
+"վոտում պատզհարը կարեմ եկʼ կատվորյալ ավելածնել։"
+
+msgid "Remove this VPN connection?"
+msgstr "Հեռացնել այն VPN միջածումը?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Կարգավորմանը բածակայում է [Interface] արժեքը"
 
 msgid "Open"
 msgstr "Բացել"
 
 msgid "Import WireGuard configuration"
 msgstr "Ներմուծել WireGuard-ի կարգավորումը"
+
+msgid "Cannot read the configuration"
+msgstr "Հնարավոր չէ կարդալ կարգավորումը"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Կարգավորումը պետք է լինի UTF-8 տեքստ"
+
+msgid "The configuration file is too large"
+msgstr "Կարգավորումների ֆայլը չափազանց մեծ է"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; պահանջում է [Interface] և [Peer] պարունագօգ կլինետ կարգավորում"
 
 msgid "Confirm VPN connection"
 msgstr "Հաստատել VPN միացումը"
@@ -459,6 +474,36 @@ msgid ""
 msgstr ""
 "Վերանայեք թունելը պահպանելուց առաջ։ ConnMan-ը պահում է այն և միանում ըստ "
 "պահանջի։"
+
+msgid "Name"
+msgstr "Անւն"
+
+msgid "Endpoint host"
+msgstr "Որօշակետ հօստ"
+
+msgid "Private key"
+msgstr "Մասնավոր բանալի"
+
+msgid "Server public key"
+msgstr "Սերվերի անհատուն բանալույթ"
+
+msgid "Tunnel address"
+msgstr "Տունելի հացւմ"
+
+msgid "Allowed IPs"
+msgstr "Տերատված IP-ներ"
+
+msgid "Preshared key (optional)"
+msgstr "Նախածապված բանալի (վո պարհադիր)"
+
+msgid "Local port (optional)"
+msgstr "տեղական պորտ (վո պարհադիր)"
+
+msgid "Endpoint port (optional)"
+msgstr "Կրային պորտ (վո պարհադիր)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Միջածում պահլպանոխ վայրկյանկ (վո պարհադիր)"
 
 msgid "Save VPN connection"
 msgstr "Պահպանել VPN միացումը"
@@ -478,6 +523,12 @@ msgstr "Wi-Fi ցանցեր չեն գտնվել"
 msgid "No wired connections"
 msgstr "Մալուխային միացումներ չկան"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} ցանց և չ կա ցանկվաց"
+msgstr[1] "{count} ցանցեր և չ են ցանկվաց"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi նույնականացում"
 
@@ -491,11 +542,30 @@ msgstr "Գաղտնաբառային արտահայտություն"
 msgid "Join hidden Wi-Fi"
 msgstr "Միացիր թաքնված Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Ցանկի անւն (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Բաց ցանցի համար գաղտնաբառը թողեք դատարկ։ Ցանցի ճշգրիտ անվանումը պարտադիր է։"
+
+msgid "Connection"
+msgstr "Միացւմ"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Գօրցակիան IPv4: {v4}\n"
+"Գօրցակիան IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Անհաշանելի"
 
 msgid "Connect automatically"
 msgstr "Ավտոմատ միանալ"
@@ -506,8 +576,33 @@ msgstr "Հասցեներ, DNS և պրոքսի"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 հացւմ"
+
+msgid "Netmask"
+msgstr "Ցանկի դիմակ"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 դարկպաս"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 հացւմ"
+
+msgid "Prefix length"
+msgstr "Նահացանցի երկարւտյւն"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 դարկպաս"
+
+msgid "DNS servers"
+msgstr "DNS սերվերներ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Որւմ տարացեր"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -519,6 +614,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Պրոքսի"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Պրօքսի սերվերներ"
+
+msgid "Proxy exceptions"
+msgstr "Պրօքսի բացախարւտյւններ"
+
 msgid "Apply connection settings"
 msgstr "Կիրառել միացման կարգավորումները"
 
@@ -527,6 +631,38 @@ msgstr "Լրացուցիչ երթուղիներ…"
 
 msgid "Forget this connection"
 msgstr "Մոռանալ այս միացումը"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network}-ը պիցʼ է մորնալ մասել նմա համար պահպանվաց Գաղտնաբառի հետ։ "
+"Գաղտնաբառիը պեցʼ է վորոշ մւտքագրել վորոշ միացումու համար։"
+
+msgid "Automatic (DHCP)"
+msgstr "Աոտօմատ (DHCP)"
+
+msgid "Manual"
+msgstr "Ձերնքո"
+
+msgid "Disabled"
+msgstr "Անջջատվաց"
+
+msgid "Automatic"
+msgstr "Աոտօմատ"
+
+msgid "Automatic (PAC)"
+msgstr "Աոտօմատ (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / վկայագիր"
 
 msgid "Additional routes"
 msgstr "Լրացուցիչ երթուղիներ"
@@ -538,11 +674,35 @@ msgstr ""
 "Ուղիները պահվում են այս միացման համար և վերականգնվում, երբ այն միանում է։ "
 "Հեռացվում են միայն UFlinux Կարգավորումներով ստեղծված ուղիները։"
 
+msgid "Reading the routes on this connection…"
+msgstr "Այս միացումու երթուղերի կացւմ…"
+
 msgid "Add route"
 msgstr "Ավելացնել երթուղի"
 
 msgid "Save additional routes"
 msgstr "Պահպանել լրացուցիչ երթուղիները"
+
+msgid "Every route needs a destination address."
+msgstr "Յուրակիս երտողի հավում ե յնտրնակի հացւմը"
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Երտողի մետրիկա-ը ամբոջր տիվան ե, նորպան 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Հնարավոր վոլևաց չե կացել այս միացումու արդեն պահպանվաց երթուղերը։"
+
+msgid "Read the saved routes again"
+msgstr "Կացել պահպանվաց երթուղերը վորոշ"
+
+msgid "Destination (CIDR)"
+msgstr "Նպատակակետ (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Դարկպաս (ոցհ պարտադիր)"
+
+msgid "Metric"
+msgstr "Մետրիկա"
 
 msgid "Remove route"
 msgstr "Հեռացնել երթուղին"
@@ -568,6 +728,9 @@ msgstr "Ընտրել ֆայլ…"
 msgid "Import certificate or private key"
 msgstr "Ներմուծել վկայագիր կամ մասնավոր բանալի"
 
+msgid "Cannot read certificate"
+msgstr "Չաջողվեծ յնտերծել սերտիֆիկատը"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Ձեռնարկություն Wi-Fi"
 
@@ -578,15 +741,54 @@ msgstr ""
 "Անհրաժեշտ է սերվերի ստուգում։ CA վկայագիրը և սերվերի դոմենը ստացեք ձեր ցանցի "
 "ադմինիստրատորից։"
 
+msgid "Network name"
+msgstr "Ցանկի անւն"
+
 msgid "Authentication"
 msgstr "Վավերացում"
+
+msgid "Identity"
+msgstr "Ինկննւտյւն"
+
+msgid "Anonymous identity (optional)"
+msgstr "Անանւն ինկննւտյւն (ոցհ պարտադիր)"
+
+msgid "Server domain"
+msgstr "Սերվերի տարաց"
+
+msgid "CA certificate"
+msgstr "CA սերտիֆիկատ"
+
+msgid "Client certificate (TLS)"
+msgstr "Կլիենտի սերտիֆիկատ (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Կլիենտի բանալի (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Բանալւ գաղտնաբար (ոցհ պարտադիր)"
 
 msgid "Save enterprise profile"
 msgstr "Պահպանել ձեռնարկության պրոֆիլը"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Պահպանելուց հետո սկանավորեք և միացեք միացումների ցանկի միջոցով։ ConnMan-ը "
 "կկառավարի միացումը. iwd-ն կկարդա պաշտպանված պրոֆիլը։"
+
+msgid "Resume setup with the original user name"
+msgstr "Ծավալիր կարգավորումը բն"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Ընտրե"
+
+#~ msgid "Refresh"
+#~ msgstr "Թարմացնել"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Մուտքագրեք այստեղ՝ ձեր ստեղնաշարը փորձարկելու համար"
+
+#~ msgid "Power Off"
+#~ msgstr "Անջատել"

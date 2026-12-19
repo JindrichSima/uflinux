@@ -14,6 +14,18 @@ msgstr ""
 "19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : "
 "2;\n"
 
+msgid "Restart"
+msgstr "Perleisti"
+
+msgid "Shut down"
+msgstr "Išjungti"
+
+msgid "Installer request too large"
+msgstr "Diegimo prašymas per didelis"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Jau vyksta kita UFlinux diegimo sesija"
+
 msgid "Unsupported drive"
 msgstr "Nepalaikomas diskas"
 
@@ -32,18 +44,6 @@ msgstr "Nepavyko patikrinti disko prieinamumo"
 msgid "Invalid installer request"
 msgstr "Netinkamas diegimo prašymas"
 
-msgid "The boot partition must be FAT32"
-msgstr "Įkrovimo skiltis turi būti FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC reikalauja PReP įkrovimo skilties"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Nepavyka apžiūrėti BIOS skiltys"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Diske nėra suderinamo BIOS įkrovimo išdėstymo"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Diskas pasikeitė nuo peržiūros; vėl peržiūrėkite saugyklą"
 
@@ -55,9 +55,6 @@ msgstr "Tikslinė skiltis pasikeitė"
 
 msgid "Unsupported filesystem"
 msgstr "Nepalaikoma failų sistema"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Jau vyksta kita UFlinux diegimo sesija"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Diegimo galinėms sistemoms reikalinga UFlinux gyvoji sesija"
@@ -99,9 +96,6 @@ msgstr "Diegimo užbaigimas"
 msgid "Installation complete"
 msgstr "Diegimas baigtas"
 
-msgid "Installer request too large"
-msgstr "Diegimo prašymas per didelis"
-
 msgid "Invalid backend operation"
 msgstr "Netinkama galinės sistemos operacija"
 
@@ -139,17 +133,11 @@ msgstr ""
 "Pasirinkite diską, kuriame yra vietos 8 GiB šakninei skilčiai ir įkrovimo "
 "skilčioms"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Pasirinkite atskiras suderinamas šakninę ir paleidimo skiltis pasirinktame "
-"diske"
+msgid "Unsupported storage mode"
+msgstr "Nepalaikomas saugojimo režimas"
 
 msgid "Select an available drive"
 msgstr "Pasirinkite prieinamą diską"
-
-msgid "Select a prepared root partition"
-msgstr "Pasirinkite paruoštą šakninę skiltį"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Pasirinkite tinkamą regioną ir klaviatūros išdėstymą"
@@ -169,14 +157,16 @@ msgstr "Diskas"
 msgid "Installation method"
 msgstr "Diegimo būdas"
 
-msgid "Root filesystem"
-msgstr "Šakninė failų sistema"
+msgid "Erase disk and install UFlinux"
+msgstr "Ištrinti diską ir įdiegti UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistema ir namų katalogas dalinasi laisva vieta atskiruose XFS plonuose "
+"tomuose."
 
 msgid "Boot layout"
 msgstr "Paleidimo išdėstymas"
-
-msgid "Root and boot"
-msgstr "Šaknis ir paleidimas"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI sistemos skiltis (1 GiB)"
@@ -213,6 +203,13 @@ msgid "None"
 msgstr "Nėra"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux atsisiųs NVIDIA tvarkyklę. Po nustatymo paleiskite sistemą iš naujo, "
+"kad ją naudotumėte. Standartinis branduolys lieka prieinamas paleidimo meniu."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -225,11 +222,54 @@ msgstr "Be interneto. NVIDIA tvarkyklę įdiekite vėliau „Nustatymuose“."
 msgid "NVIDIA graphics detected"
 msgstr "Aptikta NVIDIA grafika"
 
+msgid "Invalid user name"
+msgstr "Netinkamas naudotojo vardas"
+
+msgid "Invalid hostname"
+msgstr "Netinkamas kompiuterio vardas"
+
+msgid "Invalid display name"
+msgstr "Netinkamas rodomas vardas"
+
+msgid "Invalid password"
+msgstr "Netinkamas slaptažodis"
+
 msgid "Could not inspect disks."
 msgstr "Nepavyko apžiūrėti diskų."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Diegimas nepavyko. Tikslas gali būti nepilnas."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Išsaugoti tinklo nustatymai ir prisijungimo duomenys bus nukopijuoti į šį "
+"kompiuterį."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Nepavyko perkelti išsaugotų tinklo nustatymų. Nustatykite savo ryšį "
+"„Nustatymuose“."
+
+msgid "OEM installation"
+msgstr "OEM diegimas"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Įdiekite UFlinux dabar. Pirmą kartą paleidęs sistemą savininkas nustatys "
+"savo paskyrą, kalbą ir programas."
+
+msgid "Shut Down"
+msgstr "Išjungti"
+
+msgid "Network unavailable"
+msgstr "Tinklas nepasiekiamas"
+
+msgid "Connection failed. Try again."
+msgstr "Nepavyko prisijungti. Pabandykite dar kartą."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -323,6 +363,9 @@ msgstr "Diegiami programinės įrangos rinkiniai"
 msgid "Configuring the system"
 msgstr "Konfigūruojama sistema"
 
+msgid "Display language"
+msgstr "Ekrano kalba"
+
 msgid "Open Live Shell"
 msgstr "Atidaryti gyvąją komandinę eilutę"
 
@@ -334,12 +377,6 @@ msgstr "Sekti ekrano kalbą"
 
 msgid "Find a city or time zone"
 msgstr "Rasti miestą ar laiko juostą"
-
-msgid "Root partition"
-msgstr "Šakninis skiltis"
-
-msgid "Boot partition"
-msgstr "Įkrovimo skiltis"
 
 msgid "Looking for disks…"
 msgstr "Ieškoma diskų…"
@@ -399,17 +436,11 @@ msgstr "› Peržiūrėti disko pakeitimus · ←→ Slinkti"
 msgid "  Review disk changes"
 msgstr "  Peržiūrėti disko pakeitimus"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Įkrovimo failai ir įkroviklio sektoriai gali būti pakeisti."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Visi duomenys pasirinktame diske bus ištrinti."
 
 msgid "No matching time zones"
 msgstr "Atitinkamų laiko juostų nerasta"
-
-msgid "Display language"
-msgstr "Ekrano kalba"
 
 msgid "Use the live system from the command line."
 msgstr "Naudokite gyvąją sistemą iš komandinės eilutės."
@@ -454,11 +485,17 @@ msgstr "Vertimas prieinamas"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Perkelti · Enter Pasirinkti · Esc Atsisakyti"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Ištrinti diską ir įdiegti UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Klaviatūros išdėstymas neprieinamas"
 
-msgid "Use prepared partitions"
-msgstr "Naudoti paruoštus skirsnius"
+msgid "Connect to a network"
+msgstr "Prisijungti prie tinklo"
+
+msgid "Network"
+msgstr "Tinklas"
+
+msgid "Continue offline"
+msgstr "Tęsti be interneto"
 
 msgid "Try UFlinux"
 msgstr "Išbandyti UFlinux"
@@ -471,6 +508,12 @@ msgstr "Diegimo informacija"
 
 msgid "Steps"
 msgstr "Veiksmai"
+
+msgid "Return to installer"
+msgstr "Grįžti į diegimo programą"
+
+msgid "Power"
+msgstr "Energija"
 
 msgid "Regional preview"
 msgstr "Regiono formatų peržiūra"
@@ -504,97 +547,20 @@ msgstr "Ieškoti pagal pavadinimą ar kodą"
 msgid "Clear search"
 msgstr "Išvalyti paiešką"
 
-msgid "Keyboard layout unavailable"
-msgstr "Klaviatūros išdėstymas neprieinamas"
-
 msgid "Partially translated · English fallback"
 msgstr "Išversta dalinai · anglų kalbos atsarginis variantas"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux naudos anglų kalbą ten, kur vertimai neprieinami"
 
-msgid "Install UFlinux on this computer"
-msgstr "Įdiegti UFlinux šiame kompiuteryje"
-
-
-msgid "Invalid user name"
-msgstr "Netinkamas naudotojo vardas"
-
-msgid "Invalid hostname"
-msgstr "Netinkamas kompiuterio vardas"
-
-msgid "Invalid display name"
-msgstr "Netinkamas rodomas vardas"
-
-msgid "Invalid password"
-msgstr "Netinkamas slaptažodis"
-
-msgid "OEM installation"
-msgstr "OEM diegimas"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Įdiekite UFlinux dabar. Pirmą kartą paleidęs sistemą savininkas nustatys "
-"savo paskyrą, kalbą ir programas."
-
-msgid "Shut Down"
-msgstr "Išjungti"
-
-msgid "Type here to test your keyboard"
-msgstr "Rašykite čia, kad patikrintumėte klaviatūrą"
-
-msgid "Network unavailable"
-msgstr "Tinklas nepasiekiamas"
-
-msgid "Connection failed. Try again."
-msgstr "Nepavyko prisijungti. Pabandykite dar kartą."
-
-msgid "Connect to a network"
-msgstr "Prisijungti prie tinklo"
-
-msgid "Network"
-msgstr "Tinklas"
-
-msgid "Continue offline"
-msgstr "Tęsti be interneto"
-
-msgid "Return to installer"
-msgstr "Grįžti į diegimo programą"
-
-msgid "Power"
-msgstr "Energija"
-
-msgid "Restart"
-msgstr "Perleisti"
-
-msgid "Connect"
-msgstr "Prisijungti"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Prisijungta"
-
-msgid "Disconnected"
-msgstr "Atsijungta"
+msgid "Connections"
+msgstr "Ryšiai"
 
 msgid "Wi-Fi"
 msgstr "Belaidis"
 
-msgid "Scan for networks"
-msgstr "Ieškoti tinklų"
-
-msgid "Power Off"
-msgstr "Išjungti"
-
-msgid "Shut down"
-msgstr "Išjungti"
-
-msgid "Connections"
-msgstr "Ryšiai"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -605,8 +571,8 @@ msgstr "Tinklo ryšys išjungtas"
 msgid "No network adapters found"
 msgstr "Tinklo adapterių nerasta"
 
-msgid "Refresh"
-msgstr "Atnaujinti"
+msgid "Scan"
+msgstr "Skanuoti"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Norėdami įjungti Wi-Fi, naudokite aparatinį jungiklį."
@@ -626,11 +592,11 @@ msgstr "Įmonės Wi-Fi…"
 msgid "Available networks"
 msgstr "Prieinami tinklai"
 
-msgid "Scan"
-msgstr "Skanuoti"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automatiškai konfigūruoja laidinius ryšius."
+
+msgid "Connect"
+msgstr "Prisijungti"
 
 msgid "Disconnect"
 msgstr "Atsijungti"
@@ -650,20 +616,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN ryšys"
 
+msgid "Connected"
+msgstr "Prisijungta"
+
 msgid "Connecting…"
 msgstr "Jungiamasi…"
 
 msgid "Connection failed"
 msgstr "Prisijungti nepavyko"
 
+msgid "Disconnected"
+msgstr "Atsijungta"
+
 msgid "Remove"
 msgstr "Pašalinti"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} bus pašalintas iš sąrašo. Importuotas failas lieka toje vietoje, "
+"todėl galėsite jį pridėti iš naujo."
+
+msgid "Remove this VPN connection?"
+msgstr "Pašalinti šį VPN ryšį?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigūracijoje trūksta [Interface] reikšmės"
 
 msgid "Open"
 msgstr "Atverti"
 
 msgid "Import WireGuard configuration"
 msgstr "Importuoti WireGuard konfigūraciją"
+
+msgid "Cannot read the configuration"
+msgstr "Nepavyko nuskaityti konfigūracijos"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigūracija turi būti UTF-8 tekstas"
+
+msgid "The configuration file is too large"
+msgstr "Konfigūracijos failas per didelis"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; tikėtasi WireGuard kliento konfigūracijos su [Interface] ir [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Patvirtinti VPN ryšį"
@@ -673,6 +675,36 @@ msgid ""
 msgstr ""
 "Peržiūrėkite tunelį prieš išsaugodami. ConnMan jį išsaugo ir jungiasi pagal "
 "poreikį."
+
+msgid "Name"
+msgstr "Pavadinimas"
+
+msgid "Endpoint host"
+msgstr "Galininis kompiuteris"
+
+msgid "Private key"
+msgstr "Privatusis raktas"
+
+msgid "Server public key"
+msgstr "Serverio viešasis raktas"
+
+msgid "Tunnel address"
+msgstr "Tunelio adresas"
+
+msgid "Allowed IPs"
+msgstr "Leidžiami IP"
+
+msgid "Preshared key (optional)"
+msgstr "Iš anksto bendrintas raktas (pasirenkama)"
+
+msgid "Local port (optional)"
+msgstr "Vietinis prievadas (pasirenkama)"
+
+msgid "Endpoint port (optional)"
+msgstr "Pabaigos taško prievadas (pasirenkama)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Ryšio palaikymo sekundės (pasirenkama)"
 
 msgid "Save VPN connection"
 msgstr "Išsaugoti VPN ryšį"
@@ -692,6 +724,13 @@ msgstr "Wi-Fi tinklų nerasta"
 msgid "No wired connections"
 msgstr "Laidinių ryšių nėra"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} tinklas daugiau sąraše neišvardytas"
+msgstr[1] "{count} tinklai daugiau sąraše neišvardyti"
+msgstr[2] "{count} tinklų daugiau sąraše neišvardyta"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tapatybės patvirtinimas"
 
@@ -705,12 +744,31 @@ msgstr "Slaptažodis"
 msgid "Join hidden Wi-Fi"
 msgstr "Prisijungti prie paslėpto Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Tinklo pavadinimas (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Atviroje tinkle palikite slaptažodį tuščią. Reikalingas tikslus tinklo "
 "pavadinimas."
+
+msgid "Connection"
+msgstr "Ryšys"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Dabartinis IPv4: {v4}\n"
+"Dabartinis IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nepasiekiama"
 
 msgid "Connect automatically"
 msgstr "Prisijungti automatiškai"
@@ -721,8 +779,32 @@ msgstr "Adresai, DNS ir tarpininkas"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 adresas"
+
+msgid "Netmask"
+msgstr "Tinklo kaukė"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 šliuzas"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 adresas"
+
+msgid "Prefix length"
+msgstr "Priešdėlio ilgis"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 šliuzas"
+
+msgid "DNS servers"
+msgstr "DNS serveriai"
+
+msgid "Search domains"
+msgstr "Paieškos domenai"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -734,6 +816,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Tarpinis serveris"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Įprastiniai serveriai"
+
+msgid "Proxy exceptions"
+msgstr "Įprastinių serverių išimtys"
+
 msgid "Apply connection settings"
 msgstr "Pritaikyti prisijungimo nustatymus"
 
@@ -742,6 +833,38 @@ msgstr "Papildomos maršrutizacijos…"
 
 msgid "Forget this connection"
 msgstr "Pamiršti šį prisijungimą"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} bus pamirštas kartu su jam išsaugotu slaptažodžiu. Prisijungiant "
+"iš naujo jį reikės įvesti vėl."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatinis (DHCP)"
+
+msgid "Manual"
+msgstr "Rankinis"
+
+msgid "Disabled"
+msgstr "Išjungta"
+
+msgid "Automatic"
+msgstr "Automatinis"
+
+msgid "Automatic (PAC)"
+msgstr "Automatinis (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikatas"
 
 msgid "Additional routes"
 msgstr "Papildomos maršrutizacijos"
@@ -753,11 +876,35 @@ msgstr ""
 "Maršrutizacijos išsaugomos šiam prisijungimui ir atkūrimos prisijungus. "
 "Šalinamos tik UFlinux nustatymų sukurtos maršrutizacijos."
 
+msgid "Reading the routes on this connection…"
+msgstr "Skaitomi šio prisijungimo maršrutai…"
+
 msgid "Add route"
 msgstr "Pridėti maršrutizaciją"
 
 msgid "Save additional routes"
 msgstr "Išsaugoti papildomas maršrutizacijas"
+
+msgid "Every route needs a destination address."
+msgstr "Kiekvienam maršrutui reikia paskirties adreso."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Maršruto metrika turi būti sveikasis skaičius, pvz., 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Nepavyko nuskaityti šiam prisijungimui jau išsaugotų maršrutų."
+
+msgid "Read the saved routes again"
+msgstr "Vėl nuskaityti išsaugotus maršrutus"
+
+msgid "Destination (CIDR)"
+msgstr "Paskirtis (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Šliuzas (nebūtina)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Pašalinti maršrutizaciją"
@@ -783,6 +930,9 @@ msgstr "Pasirinkti failą…"
 msgid "Import certificate or private key"
 msgstr "Importuoti sertifikatą ar privačių raktą"
 
+msgid "Cannot read certificate"
+msgstr "Nepavyko nuskaityti liudijimo"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Įmonės Wi-Fi"
 
@@ -793,42 +943,559 @@ msgstr ""
 "Būtina serverio patvirtinimas. CA sertifikatą ir serverio domeną gausite iš "
 "tinklo administratoriaus."
 
+msgid "Network name"
+msgstr "Tinklo pavadinimas"
+
 msgid "Authentication"
 msgstr "Tapatybės patvirtinimas"
+
+msgid "Identity"
+msgstr "Tapatybė"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonimiška tapatybė (nebūtina)"
+
+msgid "Server domain"
+msgstr "Serverio domenas"
+
+msgid "CA certificate"
+msgstr "CA liudijimas"
+
+msgid "Client certificate (TLS)"
+msgstr "Kliento liudijimas (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kliento raktas (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Raktos slaptažodis (nebūtina)"
 
 msgid "Save enterprise profile"
 msgstr "Išsaugoti įmonės profilį"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Po išsaugojimo nuskenavę prisijunkite naudodami prisijungimų sąrašą. ConnMan "
 "valdys prisijungimą; iwd skaitys apsaugotą profilį."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Išsaugoti tinklo nustatymai ir prisijungimo duomenys bus nukopijuoti į šį "
-"kompiuterį."
+msgid "Cannot encode system operation"
+msgstr "Konfigūracijos nuskaititi negalima"
+
+msgid "Invalid system response"
+msgstr "Neteisinga laiko juosta"
+
+msgid "Settings service is already running"
+msgstr "Nustatymų tarnyba jau veikia"
+
+msgid "The connection is no longer available"
+msgstr "Prijungtis nebeprieinama"
+
+msgid "Invalid ConnMan properties"
+msgstr "Netinkama prijungtis"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Netinkamas VPN prijungčių sąrašas"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Netinkamas VPN prijungčių sąrašas"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Prieš skenuodami įjunkite Wi-Fi"
+
+msgid "Connection disappeared"
+msgstr "Prisijungti nepavyko"
+
+msgid "Not a networking operation"
+msgstr "Ne tinklo operacija"
+
+msgid "Invalid authentication response"
+msgstr "Netinkamas autentifikavimo atsakymas"
+
+msgid "Authentication request expired"
+msgstr "Reikia patvirtinti tapatybę"
+
+msgid "Invalid desktop preferences"
+msgstr "Netinkami darbalaukio nustatymai"
+
+msgid "Missing parent directory"
+msgstr "Trūksta tėvinio aplanko"
+
+msgid "Unsupported wallpaper image"
+msgstr "Nepalaikomas darbalaukio paveikslėlis"
+
+msgid "No connected display has a usable mode"
+msgstr "Nė vienas prijungtas ekranas neturi naudojamino režimo"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Tarpai tarp langų turi būti nuo 0 iki 128 pikselių"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Pasirinkite energijos taupymo, subalansuotą arba našumo režimą"
+
+msgid "Choose mitigations off or auto"
+msgstr "Parametre mitigations pasirinkite off arba auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Pasirinkite paleidimo meniu rodymą arba slėpimą"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Parametre boot_menu pasirinkite menu arba hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf nepasiekiamas"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Nepavyko perkelti išsaugotų tinklo nustatymų. Nustatykite savo ryšį "
-"„Nustatymuose“."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Paslėptas tinklas nerastas. Patikrinkite jo pavadinimą, signalą ir radijo būseną, tada dar kartą suskenuokite."
 
-msgid "Unsupported storage mode"
-msgstr "Nepalaikomas saugojimo režimas"
+msgid "VPN is unavailable"
+msgstr "Garsas neprieinamas"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Nepilnas padalijimas"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Kiekvienas langelis turi užimti bent 10 % pločio ir aukščio"
+
+msgid "Invalid split ratio"
+msgstr "Netinkamas padalijimo santykis"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Išdėstyme gali būti ne daugiau kaip 12 langelių"
+
+msgid "Unexpected extra tiles"
+msgstr "Netikėti papildomi langeliai"
+
+msgid "Invalid activation sensitivity"
+msgstr "Netinkamas aktyvinimo jautrumas"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Palaikoma ne daugiau kaip 24 išdėstymai"
+
+msgid "Keep at least one layout visible"
+msgstr "Palikite matomą bent vieną išdėstymą"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Naudokite 1–48 simbolių išdėstymo pavadinimą"
+
+msgid "Choose a different layout name"
+msgstr "Pasirinkite kitą išdėstymo pavadinimą"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Kad galėtumėte redaguoti, dubliuokite išankstinį nustatymą"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Padalinkite išdėstymą bent į du langelius"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Pasirinkite procentus nuo 0 iki 100"
+
+msgid "Invalid connection"
+msgstr "Netinkama prijungtis"
+
+msgid "Invalid Bluetooth device"
+msgstr "Netinkamas Bluetooth įrenginys"
+
+msgid "Invalid VPN connection"
+msgstr "Netinkama VPN prijungtis"
+
+msgid "Unsupported address property"
+msgstr "Nepalaikoma adreso savybė"
+
+msgid "Unsupported address method"
+msgstr "Nepalaikomas adreso metodas"
+
+msgid "Address family does not match"
+msgstr "Adreso šeima nesutampa"
+
+msgid "A manual address is required"
+msgstr "Privaloma nurodyti rankinį adresą"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Pasirinkite IPv6 priešdėlį nuo 0 iki 128"
+
+msgid "A netmask is required"
+msgstr "Reikalingas adresas"
+
+msgid "Invalid netmask"
+msgstr "Netinkamas perdavimas"
+
+msgid "Netmask must be contiguous"
+msgstr "Tinklo maska turi būti vientisa"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS serveriai turi būti IP adresai"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Netinkama paieškos sritis; naudokite ASCII/punycode pavadinimus"
+
+msgid "Invalid proxy method"
+msgstr "Netinkamas tarpinio serverio metodas"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Tarpinio serverio konfigūracijoje turi būti HTTP arba HTTPS URL"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
 msgstr ""
-"Sistema ir namų katalogas dalinasi laisva vieta atskiruose XFS plonuose "
-"tomuose."
+"Netinkamas tarpinio serverio adresas; įterpti prisijungimo duomenys "
+"nepalaikomi"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Naudokite paskirtį CIDR notacijoje"
+
+msgid "Invalid route destination"
+msgstr "Netinkamas maršruto priešdėlis"
+
+msgid "Invalid route prefix"
+msgstr "Netinkamas maršruto priešdėlis"
+
+msgid "Invalid route gateway"
+msgstr "Netinkamas maršruto priešdėlis"
+
+msgid "Route and gateway address families differ"
+msgstr "Maršruto ir vartų adresų šeimos skiriasi"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Ekranų sąrašas pasikeitė; atnaujinkite ir bandykite dar kartą"
+
+msgid "At least one display must remain enabled"
+msgstr "Privaloma palikti įjungtą bent vieną ekraną"
+
+msgid "Duplicate display"
+msgstr "Pasikartojantis ekranas"
+
+msgid "Unknown display"
+msgstr "Nežinomas garso prievadas"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Netinkamas ekrano mastelis, orientacija arba padėtis"
+
+msgid "Choose an advertised display mode"
+msgstr "Pasirinkite skelbiamą ekrano režimą"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR valdiklis šiame kompozitoriuje nepasiekiamas"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID turi būti 1–32 baitų ilgio"
+
+msgid "Unsupported enterprise method"
+msgstr "Nepalaikomas įmonės metodas"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Privaloma nurodyti CA liudijimą ir autentifikavimo serverio domeną"
+
+msgid "Invalid enterprise credential field"
+msgstr "Netinkamas įmonės prisijungimo duomenų laukas"
+
+msgid "An identity is required"
+msgstr "Privaloma nurodyti tapatybę"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS reikia kliento liudijimo ir privatų raktą"
+
+msgid "A password is required"
+msgstr "Privalomas slaptažodis"
+
+msgid "Certificate/key is too large"
+msgstr "Per didelis liudijimas arba raktas"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN prijungtis nebeprieinama"
+
+msgid "Invalid VPN connection list"
+msgstr "Netinkamas VPN prijungčių sąrašas"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN prijungties pavadinimas turi būti ne ilgesnis kaip 64 simboliai"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN pabaigos taškas nėra tinkamas serverio vardas arba adresas"
+
+msgid "Not a VPN action"
+msgstr "Ne VPN veiksmas"
+
+msgid "Boot configuration is busy"
+msgstr "Paleidimo konfigūracija užimta"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Paleidimo skirsnyje nerasta paleidimo įrašų"
+
+msgid "This boot loader has no menu to show"
+msgstr "Ši paleidyklė neturi rodomo meniu"
+
+msgid "Monitor worker is unavailable"
+msgstr "Nepavyko monitoriaus foninė užduotis"
+
+msgid "Missing monitor worker output"
+msgstr "Nepavyko monitoriaus foninė užduotis"
+
+msgid "Monitor worker output failed"
+msgstr "Nepavyko monitoriaus foninė užduotis"
+
+msgid "Monitor worker failed"
+msgstr "Nepavyko monitoriaus foninė užduotis"
+
+msgid "Invalid monitor worker response"
+msgstr "Netinkamas autentifikavimo atsakymas"
+
+msgid "Monitor hardware access requires root"
+msgstr "Prieigai prie monitoriaus aparatinės įrangos reikia root"
+
+msgid "Invalid monitor request"
+msgstr "Netinkamas režimas"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitorius grąžino netinkamą ryškumo diapazoną"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitorius neturi šiai funkcijai rašomo valdiklio"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Reikšmė viršija palaikomą monitoriaus valdiklio diapazoną"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitorius atjungtas arba jo tapatybė pasikeitė"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitorius nepritaikė prašomo ryškumo"
+
+msgid "This profile does not match the selected display"
+msgstr "Šis profilis neatitinka pasirinkto ekrano"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profilis turi pasikartojančią monitoriaus funkciją"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profilis turi funkciją, kurios negalima atkurti"
+
+msgid "A driver operation is already running"
+msgstr "Nustatymų tarnyba jau veikia"
+
+msgid "PC setup is not pending"
+msgstr "Kompiuterio sąranka nėra laukiama"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "NVIDIA initramfs ruošimui reikia root sistemoje x86_64"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Trūksta NVIDIA branduolio"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Netinkama elemento tarnyba arba kelias"
+
+msgid "Invalid initramfs path"
+msgstr "Netinkama elemento tarnyba arba kelias"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Trūksta NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA paleidimo įrašams perkelti reikia root"
+
+msgid "No GRUB configuration was found"
+msgstr "Paleidimo konfigūracija užimta"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Prieš keisdami GPU blokavimo atleidimą, įdiekite NVIDIA tvarkyklę"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Įkėlimo įrašai nepanašūs į UFlinux konfigūraciją"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Paleidimo meniu generatorius nesukūrė jokių įrašų"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Nepavyko rasti NVIDIA Standard paleidimo įrašo"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr ""
+"NVIDIA paleidimo įrašuose yra netinkamas GPU blokavimo atleidimo tikslas"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Šiam veiksmui neapibrėžta leidimo taisyklė"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Administratoriaus leidimas atmestas arba atšauktas"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Sistemos tarnyba turi būti aktyvuota per D-Bus kaip root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Išjunkite automatinį laiką prieš nustatydami laikrodį"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Data turi būti nuo 1970 iki 9999 metų"
+
+msgid "The kernel rejected the clock change"
+msgstr "Branduolys atmetė laikrodžio keitimą"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux atsisiųs NVIDIA tvarkyklę. Po nustatymo paleiskite sistemą iš naujo, "
-"kad ją naudotumėte. Standartinis branduolys lieka prieinamas paleidimo meniu."
+"Naudokite 1–32 baitų SSID ir 8–63 simbolių slaptažodį, o atviram tinklui "
+"slaptažodžio nenustatykite"
+
+msgid "Unknown operation"
+msgstr "Nežinoma operacija"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Pasirinkite įdiegtą IANA laiko juostą"
+
+msgid "Timezone data is unavailable"
+msgstr "Garsas neprieinamas"
+
+msgid "Unknown timezone"
+msgstr "Nežinoma operacija"
+
+msgid "Invalid timezone data"
+msgstr "Netinkami laiko juostos duomenys"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Apsaugotos būsenos katalogas neturi būti simbolinė nuoroda"
+
+msgid "Invalid certificate path"
+msgstr "Netinkama elemento tarnyba arba kelias"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Netinkamas apsaugoto liudijimo identifikatorius"
+
+msgid "Power management is busy"
+msgstr "Maitinimo valdymas užimtas"
+
+msgid "TLP is not installed"
+msgstr "TLP neįdiegtas"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP nepateikė prašomo maitinimo profilio"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Pristabdymas šioje sistemoje nepasiekiamas; pasirinkite Išjungti arba Nieko "
+"nedaryti"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Pristabdymas šioje sistemoje nepasiekiamas"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Nepavyko apžiūrėti sistemos maitinimo inhibitorių"
+
+msgid "A running application is blocking this power action"
+msgstr "Veikianti programa blokuoja šį maitinimo veiksmą"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Šiame atvaizde nėra CUPS bandomojo puslapio"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Naudokite 1–127 simbolių spausdintuvo pavadinimą"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Spausdintuvo pavadinimas turi prasidėti raide ar skaitmeniu"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Spausdintuvo pavadinime naudokite tik raides, skaitmenis, tašką, pabraukimą "
+"arba brūkšnelį"
+
+msgid "The device address is not usable"
+msgstr "Įrenginio adresas netinkamas"
+
+msgid "Choose a supported device address from the list"
+msgstr "Sąraše pasirinkite palaikomą įrenginio adresą"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS atmetė spausdintuvą. Patikrinkite adresą ir bandykite dar kartą"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Nepavyko paruošti skaitytuvo konfigūracijos"
+
+msgid "Invalid ConnMan service list"
+msgstr "Netinkamas VPN prijungčių sąrašas"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Prijungimui palaikoma ne daugiau kaip 32 papildomi maršrutai"
+
+msgid "Route worker unavailable"
+msgstr "Tinklas nepasiekiamas"
+
+msgid "Route worker failed"
+msgstr "Nepavyko monitoriaus foninė užduotis"
+
+msgid "Simulated authorization loss"
+msgstr "Imituotas leidimo praradimas"
+
+msgid "Invalid network interface"
+msgstr "Netinkamas perdavimas"
+
+msgid "Network interface disappeared"
+msgstr "Tinklo sąsaja dingo"
+
+msgid "Invalid route"
+msgstr "Netinkamas režimas"
+
+msgid "Invalid prefix"
+msgstr "Netinkamas maršruto priešdėlis"
+
+msgid "Invalid gateway"
+msgstr "IPv4 šliuzas"
+
+msgid "No route acknowledgement received"
+msgstr "Negautas maršruto patvirtinimas"
+
+msgid "An equivalent route already exists"
+msgstr "Tokas pats maršrutas jau yra"
+
+msgid "Install UFlinux on this computer"
+msgstr "Įdiegti UFlinux šiame kompiuteryje"
+
+#~ msgid "Refresh"
+#~ msgstr "Atnaujinti"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Įkrovimo skiltis turi būti FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC reikalauja PReP įkrovimo skilties"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Diske nėra suderinamo BIOS įkrovimo išdėstymo"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Pasirinkite atskiras suderinamas šakninę ir paleidimo skiltis "
+#~ "pasirinktame diske"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Pasirinkite paruoštą šakninę skiltį"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Šakninė failų sistema"
+
+#~ msgid "Root and boot"
+#~ msgstr "Šaknis ir paleidimas"
+
+#~ msgid "Root partition"
+#~ msgstr "Šakninis skiltis"
+
+#~ msgid "Boot partition"
+#~ msgstr "Įkrovimo skiltis"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Įkrovimo failai ir įkroviklio sektoriai gali būti pakeisti."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Naudoti paruoštus skirsnius"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Rašykite čia, kad patikrintumėte klaviatūrą"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Ieškoti tinklų"
+
+#~ msgid "Power Off"
+#~ msgstr "Išjungti"

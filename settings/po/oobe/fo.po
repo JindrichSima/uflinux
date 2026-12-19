@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Endurbyrja"
+
+msgid "Shut down"
+msgstr "Sløkk"
+
 msgid "Installer request too large"
 msgstr "Umbønin til uppsetingarforritið er ov stór"
 
@@ -283,22 +290,14 @@ msgstr "Omskriving tilgongilig"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Flyt · Enter Vel · Esc Avlýs"
 
-msgid "Type here to test your keyboard"
-msgstr "Skriva her fyri at royna knappaborðið"
+msgid "Keyboard layout unavailable"
+msgstr "Tastaborðslegu ikki til rættis"
 
 msgid "Sign in with your new account to continue."
 msgstr "Innskriva teg við nýggju kontuni hjá tær/teg fyri at halda fram."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux uppseting"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Streymur"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Endurbyrja"
 
 msgid "Choose your language to get started."
 msgstr "Vel málið, tú ynskir at byrja við."
@@ -328,15 +327,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux skrivborðið er klárt."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Sambundi"
-
-msgid "Disconnected"
-msgstr "Koplað frá"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Wi-Fi"
-msgstr "Tráðleyst net"
+msgid "Power"
+msgstr "Streymur"
 
 msgid "Regional preview"
 msgstr "Økislig forskoðing"
@@ -367,29 +359,18 @@ msgstr "Leita eftir navni ella kóða"
 msgid "Clear search"
 msgstr "Reinsa leit"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tastaborðslegu ikki til rættis"
-
 msgid "Partially translated · English fallback"
 msgstr "Partvís omskrivað · Enska afturfall"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux fer at nýta enskt, har omskrivingar ikki eru tilgongilig"
 
-msgid "Resume setup with the original user name"
-msgstr "Held fram við uppsetingini við uppruna brúkaranavninum"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Vel eitt brúkaranavn, sum ikki longu er í brúki"
-
-msgid "Power Off"
-msgstr "Sløkk telduna"
-
-msgid "Shut down"
-msgstr "Sløkk"
-
 msgid "Connections"
 msgstr "Tengingar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Wi-Fi"
+msgstr "Tráðleyst net"
 
 msgid "VPN"
 msgstr "VPN"
@@ -400,8 +381,8 @@ msgstr "Netið er sløkt"
 msgid "No network adapters found"
 msgstr "Einki netkort funnið"
 
-msgid "Refresh"
-msgstr "Endurskoða"
+msgid "Scan"
+msgstr "Leita"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Brúka rofan á tólinum fyri at tendra Wi-Fi."
@@ -421,9 +402,6 @@ msgstr "Vinnuligt Wi-Fi…"
 msgid "Available networks"
 msgstr "Tøk net"
 
-msgid "Scan"
-msgstr "Leita"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan setur sjálvvirkandi sambandið um kaðal upp."
 
@@ -439,11 +417,15 @@ msgstr "Innflytja WireGuard-stilling…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Onki VPN-sambond enn. Innflytja eina WireGuard-klientastilling fyri at leggja"
-" eitt til."
+"Onki VPN-sambond enn. Innflytja eina WireGuard-klientastilling fyri at "
+"leggja eitt til."
 
 msgid "VPN connection"
 msgstr "VPN-samband"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Sambundi"
 
 msgid "Connecting…"
 msgstr "Setur í samband…"
@@ -451,8 +433,25 @@ msgstr "Setur í samband…"
 msgid "Connection failed"
 msgstr "Sambandið mislukkaðist"
 
+msgid "Disconnected"
+msgstr "Koplað frá"
+
 msgid "Remove"
 msgstr "Tak burtur"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} verður tikin burtur av listanum. Fílan, tú innflutti, er verðandi "
+"har hon er, so tú kanst leggja hana aftur."
+
+msgid "Remove this VPN connection?"
+msgstr "Tak hesa VPN-sambindingina burtur?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Ein [Interface]-virði manglar í uppsetingini"
 
 msgid "Open"
 msgstr "Opna"
@@ -460,14 +459,60 @@ msgstr "Opna"
 msgid "Import WireGuard configuration"
 msgstr "Innflytja WireGuard-stilling"
 
+msgid "Cannot read the configuration"
+msgstr "Ikki ber til at lesa uppsetingina"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Uppsetingin skal vera UTF-8-tekstur"
+
+msgid "The configuration file is too large"
+msgstr "Uppsetingarskráin er ov stór"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; væntað varð ein WireGuard-klientuppseting við [Interface] og [Peer]"
+
 msgid "Confirm VPN connection"
 msgstr "Staðfesta VPN-samband"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"Góðkanna tunnilin áðrenn tú goymir hann. ConnMan goymir hann og sambond eftir"
-" tørvi."
+"Góðkanna tunnilin áðrenn tú goymir hann. ConnMan goymir hann og sambond "
+"eftir tørvi."
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Endpoint host"
+msgstr "Vertur endapunkts"
+
+msgid "Private key"
+msgstr "Privat lykil"
+
+msgid "Server public key"
+msgstr "Almennur lykil hjá servinum"
+
+msgid "Tunnel address"
+msgstr "Túluadressa"
+
+msgid "Allowed IPs"
+msgstr "Loyvdar IP"
+
+msgid "Preshared key (optional)"
+msgstr "Fordeild lykil (valfrítt)"
+
+msgid "Local port (optional)"
+msgstr "Staðligt port (valfrítt)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port hjá endapunkti (valfrítt)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Keepalive sekund (valfrítt)"
 
 msgid "Save VPN connection"
 msgstr "Goym VPN-samband"
@@ -487,6 +532,12 @@ msgstr "Onki Wi-Fi net funnin"
 msgid "No wired connections"
 msgstr "Eingi sambond um kaðal"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} net afturat er ikki á listanum"
+msgstr[1] "{count} net afturat eru ikki á listanum"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi sannkennsla"
 
@@ -500,10 +551,29 @@ msgstr "Loyniorð"
 msgid "Join hidden Wi-Fi"
 msgstr "Set teg í samband við fjalt Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Navn á neti (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Lat loyniorðið tómt fyri opið net. Nákvørma netnavnið er neyðugt."
+
+msgid "Connection"
+msgstr "Samband"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Verandi IPv4: {v4}\n"
+"Verandi IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Ikki tøkt"
 
 msgid "Connect automatically"
 msgstr "Tengjast sjálvvirkt"
@@ -514,8 +584,33 @@ msgstr "Adressur, DNS og millumtjónar"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4-adressa"
+
+msgid "Netmask"
+msgstr "Netmaski"
+
+msgid "IPv4 gateway"
+msgstr "IPv4-gátt"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6-adressa"
+
+msgid "Prefix length"
+msgstr "Lengd á forskeyti"
+
+msgid "IPv6 gateway"
+msgstr "IPv6-gátt"
+
+msgid "DNS servers"
+msgstr "DNS-tænarar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Leitarøki"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -526,6 +621,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proxy (millumambætari)"
 
+msgid "PAC URL"
+msgstr "PAC-URL"
+
+msgid "Proxy servers"
+msgstr "Millumtænarar"
+
+msgid "Proxy exceptions"
+msgstr "Undantøkur frá millumtænarum"
+
 msgid "Apply connection settings"
 msgstr "Nýt tengistillingar"
 
@@ -534,6 +638,38 @@ msgstr "Aðrar leiðir…"
 
 msgid "Forget this connection"
 msgstr "Gloym hesa tenging"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} verður gloymt, saman við tí loyniorði, sum er goymt fyri tað. Tú "
+"skalt skriva tað aftur fyri at tengjast aftur."
+
+msgid "Automatic (DHCP)"
+msgstr "Automatiskt (DHCP)"
+
+msgid "Manual"
+msgstr "Handvirkt"
+
+msgid "Disabled"
+msgstr "Sløkt"
+
+msgid "Automatic"
+msgstr "Automatiskt"
+
+msgid "Automatic (PAC)"
+msgstr "Automatiskt (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / prógv"
 
 msgid "Additional routes"
 msgstr "Aðrar leiðir"
@@ -545,11 +681,35 @@ msgstr ""
 "Leiðir verða goymdar fyri hesa tenging og endurheimtaðar, tá ið hon tengist. "
 "Einans leiðir, sum UFlinux Stillingar hevur gjørt, verða tiknar burtur."
 
+msgid "Reading the routes on this connection…"
+msgstr "Les leiðirnar á hesari tenging…"
+
 msgid "Add route"
 msgstr "Legg leið afturat"
 
 msgid "Save additional routes"
 msgstr "Goym aðrar leiðir"
+
+msgid "Every route needs a destination address."
+msgstr "Hvør vegur krevur eina endamálsadressu."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrikkin á einum veginum er heiltal, til dømis 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Leiðirnar, sum longu eru goymdar fyri hesa tenging, kundu ikki lesast."
+
+msgid "Read the saved routes again"
+msgstr "Les goymdu leiðirnar aftur"
+
+msgid "Destination (CIDR)"
+msgstr "Mál (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gátt (valfrítt)"
+
+msgid "Metric"
+msgstr "Metrikk"
 
 msgid "Remove route"
 msgstr "Tak leið burtur"
@@ -575,6 +735,9 @@ msgstr "Vel fílu…"
 msgid "Import certificate or private key"
 msgstr "Innflyt vátta ella privatan lykil"
 
+msgid "Cannot read certificate"
+msgstr "Sertifikatið kann ikki lesast"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi hjá fyritøkum"
 
@@ -585,16 +748,55 @@ msgstr ""
 "Tænastarin skal staðfestast. Bið netumsitaran um CA-váttanina og økisnavnið "
 "hjá tænastaranum."
 
+msgid "Network name"
+msgstr "Navn á neti"
+
 msgid "Authentication"
 msgstr "Samleikastaðfesting"
+
+msgid "Identity"
+msgstr "Identitetur"
+
+msgid "Anonymous identity (optional)"
+msgstr "Dulnevndur identitetur (valfrítt)"
+
+msgid "Server domain"
+msgstr "Tænaraøki"
+
+msgid "CA certificate"
+msgstr "CA-sertifikat"
+
+msgid "Client certificate (TLS)"
+msgstr "Klientsertifikat (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klientlykil (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Loyniorð til lykil (valfrítt)"
 
 msgid "Save enterprise profile"
 msgstr "Goym fyritøkusniðið"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Tá ið tú hevur goymt sniðið, kanst tú leita eftir netinum og seta teg í "
 "samband úr sambandslistanum. ConnMan stýrir sambandinum, og iwd lesur vardu "
 "stillingarnar."
+
+msgid "Resume setup with the original user name"
+msgstr "Held fram við uppsetingini við uppruna brúkaranavninum"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Vel eitt brúkaranavn, sum ikki longu er í brúki"
+
+#~ msgid "Refresh"
+#~ msgstr "Endurskoða"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Skriva her fyri at royna knappaborðið"
+
+#~ msgid "Power Off"
+#~ msgstr "Sløkk telduna"

@@ -438,9 +438,10 @@ fn parse_args(args: impl Iterator<Item = String>) -> Result<Options, String> {
                 let value = args.next().ok_or(crate::tr("--delay needs a value"))?;
                 let seconds: u8 = value
                     .parse()
-                    .map_err(|_| format!("invalid delay: {value}"))?;
+                    .map_err(|_| crate::tr("invalid delay: {value}").replace("{value}", &value))?;
                 if seconds > MAX_DELAY_SECONDS {
-                    return Err(format!("delay must be at most {MAX_DELAY_SECONDS} seconds"));
+                    return Err(crate::tr("delay must be at most {max} seconds")
+                        .replace("{max}", &MAX_DELAY_SECONDS.to_string()));
                 }
                 options.delay = seconds;
             }

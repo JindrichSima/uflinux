@@ -73,9 +73,8 @@ async fn setup_network_authorized(
 
     let active_account = || {
         let marker = |path| {
-            fs::symlink_metadata(path).is_ok_and(|m| {
-                m.is_file() && m.uid() == 0 && m.mode() & 0o022 == 0
-            })
+            fs::symlink_metadata(path)
+                .is_ok_and(|m| m.is_file() && m.uid() == 0 && m.mode() & 0o022 == 0)
         };
         if marker("/run/uflinux-live") {
             Some("live")
@@ -128,9 +127,9 @@ async fn authorized(
         SystemAction::Bluetooth { .. } => "org.uflinux.settings.bluetooth",
         SystemAction::SetPowerProfile { .. } => "org.uflinux.settings.power-profile",
         SystemAction::SetPowerButtons { .. } => "org.uflinux.settings.power-admin",
-        SystemAction::DdcDiscover {} | SystemAction::DdcBrightness { .. } | SystemAction::Monitor { .. } => {
-            "org.uflinux.settings.brightness"
-        }
+        SystemAction::DdcDiscover {}
+        | SystemAction::DdcBrightness { .. }
+        | SystemAction::Monitor { .. } => "org.uflinux.settings.brightness",
         SystemAction::ForgetCredentials { ssid } if !credentials().contains_key(ssid) => {
             return Ok(());
         }
@@ -148,7 +147,17 @@ async fn authorized(
             settings_core::NvidiaSystemAction::Status {} => return Ok(()),
             _ => "org.uflinux.settings.nvidia",
         },
-        _ => "org.uflinux.settings.datetime",
+        SystemAction::SetTimezone { .. }
+        | SystemAction::SetTime { .. }
+        | SystemAction::SetTimeSync { .. } => "org.uflinux.settings.datetime",
+        // Today every variant above carries a rule, so nothing reaches this arm and
+        // rustc says so. It stays: a variant added later without a rule lands here
+        // and is refused, instead of quietly inheriting the permission of the arm
+        // that happens to precede it.
+        #[allow(unreachable_patterns)]
+        _ => {
+            return Err(crate::mark("No authorization rule is defined for this operation").into());
+        }
     };
     let details: HashMap<String, String> = HashMap::new();
     let subject = HashMap::from([("name".to_string(), sender.to_variant())]);
@@ -169,12 +178,12 @@ async fn authorized(
     if yes {
         Ok(())
     } else {
-        Err("Administrator authorization was denied or canceled".into())
+        Err(crate::mark("Administrator authorization was denied or canceled").into())
     }
 }
 pub fn run() -> Result<()> {
     if unsafe { libc::geteuid() } != 0 {
-        return Err("The system service must be D-Bus activated as root".into());
+        return Err(crate::mark("The system service must be D-Bus activated as root").into());
     }
     if std::env::args().any(|a| a == "--power-event") {
         return glib::MainContext::default().block_on(crate::power::button_event());
@@ -331,10 +340,10 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
         SystemAction::SetPowerButtons{on_ac,on_battery}=>{crate::power::set_buttons(on_ac,on_battery)?;serde_json::to_value(settings_core::power::status()).map_err(|e|e.to_string())}
         SystemAction::SetTimezone{timezone}=>{timezone_set(&timezone)?;Ok(serde_json::json!({"ok":true}))}
         SystemAction::SetTime{utc_seconds}=>{
-            if status().time_sync_enabled{return Err("Disable automatic time before setting the clock".into());}
-            if !(0..=253402300799).contains(&utc_seconds){return Err("Date must be between 1970 and 9999".into());}
+            if status().time_sync_enabled{return Err(crate::mark("Disable automatic time before setting the clock").into());}
+            if !(0..=253402300799).contains(&utc_seconds){return Err(crate::mark("Date must be between 1970 and 9999").into());}
             let time=libc::timespec{tv_sec:utc_seconds as _,tv_nsec:0};
-            if unsafe{libc::clock_settime(libc::CLOCK_REALTIME,&time)}!=0{return Err("The kernel rejected the clock change".into());}
+            if unsafe{libc::clock_settime(libc::CLOCK_REALTIME,&time)}!=0{return Err(crate::mark("The kernel rejected the clock change").into());}
             if Path::new("/dev/rtc").exists()||Path::new("/dev/rtc0").exists(){let _=command("/sbin/hwclock",&["-w","-u"],3);}
             Ok(serde_json::json!({"ok":true}))
         }
@@ -353,7 +362,7 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
             }Ok(serde_json::json!({"ok":true}))
         }
         SystemAction::HiddenProfile{ssid,passphrase}=>{
-            if ssid.is_empty()||ssid.len()>32||ssid.contains(['\0','\r','\n'])||(!passphrase.is_empty()&&!(8..=63).contains(&passphrase.len()))||passphrase.contains(['\0','\r','\n']){return Err("Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for an open network".into());}
+            if ssid.is_empty()||ssid.len()>32||ssid.contains(['\0','\r','\n'])||(!passphrase.is_empty()&&!(8..=63).contains(&passphrase.len()))||passphrase.contains(['\0','\r','\n']){return Err(crate::mark("Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for an open network").into());}
             let path=iwd_path(&ssid,if passphrase.is_empty(){"open"}else{"psk"});private_directory(Path::new("/var/lib/iwd"))?;
             let security=if passphrase.is_empty(){String::new()}else{format!("[Security]\nPassphrase={}\n",escape(&passphrase))};
             files::atomic(&path,format!("{security}[Settings]\nHidden=true\nAutoConnect=false\n").as_bytes(),0o600)?;
@@ -369,7 +378,7 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
         }
         SystemAction::Printing{printing}=>crate::printing::execute(printing),
         SystemAction::Nvidia{nvidia}=>crate::nvidia::execute(&nvidia),
-        _=>Err("Unknown operation".into()),
+        _=>Err(crate::mark("Unknown operation").into()),
     }).await.map_err(|_|"System worker failed".to_string())?
 }
 fn status() -> DateTime {
@@ -387,22 +396,22 @@ fn timezone_set(timezone: &str) -> Result<()> {
                     .all(|c| c.is_ascii_alphanumeric() || b"_+-".contains(&c))
         })
     {
-        return Err("Choose an installed IANA timezone".into());
+        return Err(crate::mark("Choose an installed IANA timezone").into());
     }
     let directory = Path::new("/usr/share/zoneinfo")
         .canonicalize()
-        .map_err(|_| "Timezone data is unavailable")?;
+        .map_err(|_| crate::mark("Timezone data is unavailable"))?;
     let source = directory
         .join(timezone)
         .canonicalize()
-        .map_err(|_| "Unknown timezone")?;
+        .map_err(|_| crate::mark("Unknown timezone"))?;
     if !source.starts_with(&directory)
         || !source.is_file()
         || !fs::read(&source)
             .map_err(|e| e.to_string())?
             .starts_with(b"TZif")
     {
-        return Err("Invalid timezone data".into());
+        return Err(crate::mark("Invalid timezone data").into());
     }
     let temporary = PathBuf::from(format!("/etc/.uflinux-localtime-{}", std::process::id()));
     let _ = fs::remove_file(&temporary);
@@ -417,7 +426,7 @@ fn timezone_set(timezone: &str) -> Result<()> {
 fn private_directory(path: &Path) -> Result<()> {
     fs::create_dir_all(path).map_err(|e| e.to_string())?;
     if path.is_symlink() {
-        return Err("Protected state directory must not be a symbolic link".into());
+        return Err(crate::mark("Protected state directory must not be a symbolic link").into());
     }
     fs::set_permissions(path, fs::Permissions::from_mode(0o700)).map_err(|e| e.to_string())
 }
@@ -467,7 +476,7 @@ fn enterprise(profile: &Enterprise) -> Result<()> {
         &[
             "x509",
             "-in",
-            ca.to_str().ok_or("Invalid certificate path")?,
+            ca.to_str().ok_or(crate::mark("Invalid certificate path"))?,
             "-noout",
             "-checkend",
             "0",
@@ -553,7 +562,7 @@ fn credentials() -> std::collections::BTreeMap<String, String> {
 }
 fn remove_certificate(identifier: &str) -> Result<()> {
     if identifier.len() != 64 || !identifier.bytes().all(|b| b.is_ascii_hexdigit()) {
-        return Err("Invalid protected certificate identifier".into());
+        return Err(crate::mark("Invalid protected certificate identifier").into());
     }
     let path = Path::new("/var/lib/uflinux-settings/certificates").join(identifier);
     if path.is_symlink() {

@@ -21,35 +21,10 @@ msgstr "uflinux-install: l’etapa que fracassèt a pas daissat cap de traça"
 msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: l’etapa que fracassèt s’es arrestada après :"
 
-msgid "Unsupported root filesystem"
-msgstr "Sistèma de fichièrs racina pas pres en carga"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}; this machine installs as "
-"{supported}"
-msgstr ""
-"Lo nuclèu en cors pòt pas montar {requested} ; sus aquesta maquina "
-"l’installacion se farà amb {supported}"
-
-#, python-brace-format
-msgid ""
-"The running kernel cannot mount {requested}, and no root filesystem this "
-"installer writes is available"
-msgstr ""
-"Lo nuclèu en cors pòt pas montar {requested}, e i a pas cap de sistèma de "
-"fichièrs racina que l’installador pòsca escriure"
-
-#, python-brace-format
-msgid "The running kernel supports none of these filesystems: {filesystems}"
-msgstr ""
-"Lo nuclèu en cors pren pas en carga cap d’aquestes sistèmas de fichièrs : "
-"{filesystems}"
-
 msgid "uflinux-install: the target holds no var/log/apk.log"
 msgstr ""
-"uflinux-install: lo sistèma de destinacion conten pas lo fichièr "
-"var/log/apk.log"
+"uflinux-install: lo sistèma de destinacion conten pas lo fichièr var/log/"
+"apk.log"
 
 msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
 msgstr "uflinux-install: var/log/apk.log conten pas d'errors ni d'avertiments"
@@ -80,8 +55,8 @@ msgstr "{path} deu èsser sus un periferic de blòcs"
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
 msgstr ""
-"Amb GPT, lo BIOS necessita una particion d’amorsatge BIOS dedicada d’al mens"
-" 1 MiB"
+"Amb GPT, lo BIOS necessita una particion d’amorsatge BIOS dedicada d’al mens "
+"1 MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "BIOS sus MBR demanda al mens 1 MiB abans la primièra particion"
@@ -95,6 +70,10 @@ msgstr ""
 
 msgid "Run this installer with doas from the live session"
 msgstr "Executatz aqueste installador amb doas dempuèi la session live"
+
+msgid "OEM installation defers personal settings to first boot"
+msgstr ""
+"L’installacion OEM daissa los paramètres personals pel primièr amorsatge"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Causissètz un nom d’utilizaire ordinari autre que root, live o greetd"
@@ -110,9 +89,9 @@ msgstr ""
 msgid "/boot must be a separate filesystem"
 msgstr "/boot deu èsser un sistèma de fichièrs separat"
 
-msgid "Target root must be empty apart from boot and lost+found"
+msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr ""
-"La racina de destinacion deu èsser voida, a l'excepcion de boot e lost+found"
+"La racina cibla deu èsser voida, a l'excepcion de home, boot e lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -162,6 +141,9 @@ msgstr ""
 msgid "BIOS /boot must be FAT32"
 msgstr "En mòde BIOS, /boot deu èsser en FAT32"
 
+msgid "Target home must be empty"
+msgstr "Lo directori home cibla deu èsser void"
+
 msgid "NVIDIA hardware changed since review"
 msgstr "Lo material NVIDIA a cambiat dempuèi la verificacion"
 
@@ -169,47 +151,30 @@ msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
 msgstr ""
 "Las variablas UEFI son pas disponiblas ; amorsatz l'installador en mòde UEFI"
 
-msgid "Unsupported software suite"
-msgstr "Suite de logicials pas presa en carga"
-
 msgid "Signed installation media repository is unavailable"
 msgstr "Lo depaus signat del mèdia d’installacion es pas disponible"
 
 msgid "Installation media is missing its kernel repository"
 msgstr "Lo depaus del nuclèu manca sul mèdia d’installacion"
 
-msgid "Preparing storage"
-msgstr "Preparacion de l'emmagazinatge"
-
-msgid "Installing base system"
-msgstr "Installacion del sistèma de basa"
-
-msgid "Installing NVIDIA drivers"
-msgstr "Installacion dels pilòts NVIDIA"
-
-msgid "Installing software suites"
-msgstr "Installacion de las suites de logicials"
-
-msgid "Configuring the system"
-msgstr "Configuracion del sistèma"
-
-msgid "Finishing installation"
-msgstr "Finalizacion de l'installacion"
-
-msgid "Could not install optional software"
-msgstr "Impossible d'installar lo logicial opcional"
-
-msgid "Retry? [y/N] "
-msgstr "Reassajar ? [y/N] "
-
-msgid "NVIDIA kernel is missing"
-msgstr "Lo nuclèu NVIDIA es mancant"
+msgid "Signed installation media index is missing"
+msgstr "Manca l’indèx signat del supòrt d’installacion"
 
 msgid "NVIDIA initramfs is missing"
 msgstr "L’initramfs per NVIDIA manca"
 
 msgid "Unexpected boot menu layout"
 msgstr "Disposicion inesperada del menú d’amorsatge"
+
+msgid "Unexpected NVIDIA GPU unlock default"
+msgstr "Valor per defaut inatenduda del desblocatge GPU NVIDIA"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Impossible de transferir los paramètres de ret salvats. Configurar vòstra "
+"connexion dins los Paramètres."
 
 msgid "Live account contamination detected; do not boot this installation"
 msgstr ""
@@ -241,6 +206,9 @@ msgstr "Mostrar aqueste messatge d'ajuda e quitar."
 msgid "Mount point of the installation root."
 msgstr "Punt de montatge de la racina de l’installacion."
 
+msgid "Let the owner complete setup on first boot."
+msgstr "Daissar lo proprietari acabar la configuracion al primièr amorsatge."
+
 msgid "User name for the new account."
 msgstr "Nom d'utilizator per lo nòu compte."
 
@@ -253,18 +221,10 @@ msgstr "Disc entièr d’utilizar per l’amorsador."
 msgid "Select the boot mode."
 msgstr "Seleccionar lo mòde d’amorsatge."
 
-msgid ""
-"Root filesystem; the one this machine's kernel can mount, preferring XFS, if"
-" not given"
-msgstr ""
-"Sistèma de fichièrs racina ; se n’indicatz pas cap, se causís un sistèma que"
-" lo nuclèu pòt montar amb prioritat a XFS"
-
 msgid "Print the installation plan and exit."
 msgstr "Afichar lo plan d'installacion e quitar."
 
-msgid ""
-"Download a software suite after installing from media. May be repeated."
+msgid "Download a software suite after installing from media. May be repeated."
 msgstr ""
 "Telecargar una suite de logicials après l’installacion dempuèi lo mèdia. "
 "L’opcion se pòt repetir."
@@ -272,12 +232,18 @@ msgstr ""
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Fòra linha. Installatz lo pilòt NVIDIA mai tard dins los Paramètres."
 
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Los paramètres de ret e las credencialas salvats seràn copiats sus aqueste "
+"ordenador."
+
 #, python-brace-format
 msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Los fichièrs existents dins lo sistèma de fichièrs d’amorsatge de destinacion pòdon èsser remplaçats.\n"
+"Los fichièrs existents dins lo sistèma de fichièrs d’amorsatge de "
+"destinacion pòdon èsser remplaçats.\n"
 "Picatz {confirmation} per installar : "
 
 msgid "Installation cancelled"
@@ -288,8 +254,7 @@ msgid "Password for {user}: "
 msgstr "Senhal per {user} : "
 
 msgid "Use at least eight characters, without colons or newlines"
-msgstr ""
-"Utilizatz al mens uèch caractèrs, sens dos punts (:) ni sauts de linha"
+msgstr "Utilizatz al mens uèch caractèrs, sens dos punts (:) ni sauts de linha"
 
 msgid "Repeat password: "
 msgstr "Repetir lo senhal : "
@@ -300,41 +265,74 @@ msgstr "Senhals non concordants"
 msgid "Another UFLinux installation is already running"
 msgstr "Una autra installacion UFLinux es ja en cors"
 
-msgid ""
-"Installation complete. Unmount the target filesystems before rebooting."
+msgid "Installation complete. Unmount the target filesystems before rebooting."
 msgstr ""
 "Installacion acabada. Desmontatz los sistèmas de fichièrs de destinacion "
 "abans de tornar amorsar."
 
+msgid "Unsupported software suite"
+msgstr "Suite de logicials pas presa en carga"
 
-msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"L’installacion OEM daissa los paramètres personals pel primièr amorsatge"
+msgid "Preparing storage"
+msgstr "Preparacion de l'emmagazinatge"
 
-msgid "Let the owner complete setup on first boot."
-msgstr "Daissar lo proprietari acabar la configuracion al primièr amorsatge."
+msgid "Installing base system"
+msgstr "Installacion del sistèma de basa"
 
-msgid "Signed installation media index is missing"
-msgstr "Manca l’indèx signat del supòrt d’installacion"
+msgid "Installing NVIDIA drivers"
+msgstr "Installacion dels pilòts NVIDIA"
 
-msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Impossible de transferir los paramètres de ret salvats. Configurar vòstra "
-"connexion dins los Paramètres."
+msgid "Installing software suites"
+msgstr "Installacion de las suites de logicials"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Los paramètres de ret e las credencialas salvats seràn copiats sus aqueste "
-"ordenador."
+msgid "Configuring the system"
+msgstr "Configuracion del sistèma"
 
-msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr ""
-"La racina cibla deu èsser voida, a l'excepcion de home, boot e lost+found"
+msgid "Finishing installation"
+msgstr "Finalizacion de l'installacion"
 
-msgid "Target home must be empty"
-msgstr "Lo directori home cibla deu èsser void"
+msgid "Could not install optional software"
+msgstr "Impossible d'installar lo logicial opcional"
 
-msgid "Unexpected NVIDIA GPU unlock default"
-msgstr "Valor per defaut inatenduda del desblocatge GPU NVIDIA"
+msgid "Retry? [y/N] "
+msgstr "Reassajar ? [y/N] "
+
+#~ msgid "Unsupported root filesystem"
+#~ msgstr "Sistèma de fichièrs racina pas pres en carga"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}; this machine installs as "
+#~ "{supported}"
+#~ msgstr ""
+#~ "Lo nuclèu en cors pòt pas montar {requested} ; sus aquesta maquina "
+#~ "l’installacion se farà amb {supported}"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The running kernel cannot mount {requested}, and no root filesystem this "
+#~ "installer writes is available"
+#~ msgstr ""
+#~ "Lo nuclèu en cors pòt pas montar {requested}, e i a pas cap de sistèma de "
+#~ "fichièrs racina que l’installador pòsca escriure"
+
+#, python-brace-format
+#~ msgid "The running kernel supports none of these filesystems: {filesystems}"
+#~ msgstr ""
+#~ "Lo nuclèu en cors pren pas en carga cap d’aquestes sistèmas de fichièrs : "
+#~ "{filesystems}"
+
+#~ msgid "Target root must be empty apart from boot and lost+found"
+#~ msgstr ""
+#~ "La racina de destinacion deu èsser voida, a l'excepcion de boot e "
+#~ "lost+found"
+
+#~ msgid "NVIDIA kernel is missing"
+#~ msgstr "Lo nuclèu NVIDIA es mancant"
+
+#~ msgid ""
+#~ "Root filesystem; the one this machine's kernel can mount, preferring XFS, "
+#~ "if not given"
+#~ msgstr ""
+#~ "Sistèma de fichièrs racina ; se n’indicatz pas cap, se causís un sistèma "
+#~ "que lo nuclèu pòt montar amb prioritat a XFS"

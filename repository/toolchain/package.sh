@@ -7,12 +7,30 @@ apk add --no-cache build-base meson linux-headers openssl-dev openssl-libs-stati
     zstd-dev zstd-static clang23 llvm23 lld23 compiler-rt cmocka-dev openssl lua5.5 lua5.5-lzlib curl
 tmp=$(mktemp -d)
 cd "$tmp"
-archive=apk-tools-v3.0.12.tar.gz
-curl --retry 4 -fsSLo "$archive" "https://distfiles.alpinelinux.org/distfiles/v3.25/$archive"
+# The version, our own revision and the Alpine series all come from the source lock: the
+# recipe builds the same version this script publishes, and a toolchain built from a
+# version the recipe does not name cannot be rebuilt by abuild. This runs in a container
+# that mounts only repository/toolchain at /src, so the workflow has to mount the
+# checkout's config directory at /config as well; SOURCES_LOCK names another copy.
+lock=${SOURCES_LOCK:-$here/../../config/sources.lock.json}
+if [ ! -f "$lock" ]; then
+    echo "No source lock at $lock: mount the checkout's config directory or set SOURCES_LOCK." >&2
+    exit 1
+fi
+# Reads one pinned value out of the source lock: lock_value apk-tools version.
+lock_value() {
+    python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]][sys.argv[3]])' \
+        "$lock" "$1" "$2"
+}
+pkgver=$(lock_value apk-tools version)
+pkgrel=$(lock_value apk-tools revision)
+series=$(lock_value alpine branch)
+archive=apk-tools-v$pkgver.tar.gz
+curl --retry 4 -fsSLo "$archive" "https://distfiles.alpinelinux.org/distfiles/$series/$archive"
 cp "$here/repo-hash-sha1.patch" .
 sha512sum -c "$here/SHA512SUMS"
 tar xzf "$archive"
-cd apk-tools-v3.0.12
+cd "apk-tools-v$pkgver"
 patch -p1 < ../repo-hash-sha1.patch
 chmod 755 "$tmp"
 chown -R nobody .
@@ -25,7 +43,7 @@ install -m755 stage/usr/lib/libapk.so.3.0.0 lib/usr/lib/
 strip root/sbin/apk lib/usr/lib/libapk.so.3.0.0
 install -m755 standalone/src/apk static/sbin/apk.static
 install -m755 standalone/src/apk "/out/apk.static-$arch"
-version=3.0.12-r100
+version=$pkgver-r$pkgrel
 make_package() {
     name=$1 dir=$2
     shift 2

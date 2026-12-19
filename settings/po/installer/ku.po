@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restart"
+msgstr "Dîsdestpêkirin"
+
+msgid "Shut down"
+msgstr "Bigire"
+
+msgid "Installer request too large"
+msgstr "Daxwaza sazkirinê pir mezin e"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Sazkirineke din UFlinux jixwe dimeşe"
+
 msgid "Unsupported drive"
 msgstr "Dîskê piştgirî nekirî"
 
@@ -30,18 +42,6 @@ msgstr "Nekarî berdestbûna dîskê piştrast bike"
 msgid "Invalid installer request"
 msgstr "Daxwaza sazkirinê ne derbasdar e"
 
-msgid "The boot partition must be FAT32"
-msgstr "Parçeya boot divê FAT32 be"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC parçeyeke boot a PReP hewce dike"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Nikare parçeyên BIOS vekolîne"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Dîsk tu rêzkirina boot a BIOS ya lihevhatî nîne"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Dîsk ji dema venihêrtinê ve guheriye; depoyê dîsa venihêre"
 
@@ -53,9 +53,6 @@ msgstr "Parçeya armanc guheriye"
 
 msgid "Unsupported filesystem"
 msgstr "Sîstema pelan a nepiştgirîkirî"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Sazkirineke din UFlinux jixwe dimeşe"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Paşxaneya sazkirinê hewceyî UFlinux seansa zindî ye"
@@ -96,9 +93,6 @@ msgstr "Temamkirina sazkirinê"
 msgid "Installation complete"
 msgstr "Sazkirin qediya"
 
-msgid "Installer request too large"
-msgstr "Daxwaza sazkirinê pir mezin e"
-
 msgid "Invalid backend operation"
 msgstr "Kiryara paşxaneyê ne derbasdar e"
 
@@ -132,16 +126,11 @@ msgstr "Mîmariya an moda firmware ya nepiştgirîkirî"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Dîskeke hilbijêre ku cih hebe ji bo roota 8 GiB û parçeyên bootê"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Li ser dîska hilbijartî parçeyên root û boot ên cuda û lihevhatî hilbijêre"
+msgid "Unsupported storage mode"
+msgstr "Moda hilanînê ya ne piştgirîkirî"
 
 msgid "Select an available drive"
 msgstr "Ajokareke berdest hilbijêre"
-
-msgid "Select a prepared root partition"
-msgstr "Parçeya root a amadekirî hilbijêre"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Herêmeke derbasdar û rêzkirina klavyeyê hilbijêre"
@@ -162,14 +151,14 @@ msgstr "Dîsk"
 msgid "Installation method"
 msgstr "Rêbaza sazkirinê"
 
-msgid "Root filesystem"
-msgstr "Pergala pelan a root"
+msgid "Erase disk and install UFlinux"
+msgstr "Dîskê paqij bike û UFlinux saz bike"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "Sîstem û mal cihê berdest li ser wêne tenik XFS yên cuda parve dikin."
 
 msgid "Boot layout"
 msgstr "Peykhatina boot"
-
-msgid "Root and boot"
-msgstr "Root û boot"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "Parçeya sîstema EFI (1 GiB)"
@@ -206,6 +195,13 @@ msgid "None"
 msgstr "Tiştek tune"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux driverê NVIDIA dakêşe. Piştî sazkirinê ji bo bikaranînê restart "
+"bike. Kernela stok di menuya boot de dimîne."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -218,11 +214,53 @@ msgstr "Derketî înternetê. Drîvera NVIDIA paşê di Mîhengan de saz bike."
 msgid "NVIDIA graphics detected"
 msgstr "Grafîka NVIDIA hat dîtin"
 
+msgid "Invalid user name"
+msgstr "Navê bikarhêner ne derbasdar e"
+
+msgid "Invalid hostname"
+msgstr "Navê hostê nederbasdar e"
+
+msgid "Invalid display name"
+msgstr "Navê nîşandanê derbasdar nîne"
+
+msgid "Invalid password"
+msgstr "Şîfreya derbasdar nîne"
+
 msgid "Could not inspect disks."
 msgstr "Nekarî dîskan kontrol bike."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Sazkirin şikest. Armanca sazkirinê dibe ku ne temam be."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Mîhengên torê û bawernameyên hilandî dê werin kopîkirin bo vê kompûterê."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Neçar bû ku mîhengên torê yên hilandî were veguhastin. Girêdana xwe di "
+"Mîheng de saz bike."
+
+msgid "OEM installation"
+msgstr "Sazkirina OEM"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Niha UFlinux saz bike. Xwedî dê di boota yekem de hesab, ziman û sepanên xwe "
+"saz bike."
+
+msgid "Shut Down"
+msgstr "Bigire"
+
+msgid "Network unavailable"
+msgstr "Tora berdest nîne"
+
+msgid "Connection failed. Try again."
+msgstr "Pêwendiya têk çû. Dîsa biceribîne."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -316,6 +354,9 @@ msgstr "Sazkirina komikên nermalavê"
 msgid "Configuring the system"
 msgstr "Mîhengkirina pergalê"
 
+msgid "Display language"
+msgstr "Zimanê nîşandanê"
+
 msgid "Open Live Shell"
 msgstr "Live Shell vekin"
 
@@ -327,12 +368,6 @@ msgstr "Li gorî zimanê dîmenderê tevbigere"
 
 msgid "Find a city or time zone"
 msgstr "Bajar an herêma demê bibîne"
-
-msgid "Root partition"
-msgstr "Parçeya root"
-
-msgid "Boot partition"
-msgstr "Parçeya boot"
 
 msgid "Looking for disks…"
 msgstr "Li dîskan digere…"
@@ -388,17 +423,11 @@ msgstr "› Guherînên dîskê binirxîne · ←→ Bişopîne"
 msgid "  Review disk changes"
 msgstr "  Guherînên dîskê binirxîne"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Dibe ku pelên boot û sektorên bootloader bên guhertin."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Hemû daneyên li ser dîska hilbijartî dê bên jêbirin."
 
 msgid "No matching time zones"
 msgstr "Qadên demê yên li hev nayên"
-
-msgid "Display language"
-msgstr "Zimanê nîşandanê"
 
 msgid "Use the live system from the command line."
 msgstr "Sîstema live ji rêza fermanan bikar bîne."
@@ -444,11 +473,17 @@ msgstr "Werger berdest e"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Bicihve · Enter Hilbijêre · Esc Betal bike"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Dîskê paqij bike û UFlinux saz bike"
+msgid "Keyboard layout unavailable"
+msgstr "Rêzkirina klavyeyê berdest nîne"
 
-msgid "Use prepared partitions"
-msgstr "Parçeyên amadekirî bikar bîne"
+msgid "Connect to a network"
+msgstr "Bi torê ve girêde"
+
+msgid "Network"
+msgstr "Tor"
+
+msgid "Continue offline"
+msgstr "Dûr ji înternetê bidomîne"
 
 msgid "Try UFlinux"
 msgstr "UFlinux biceribîne"
@@ -461,6 +496,12 @@ msgstr "Hûrgiliyên sazkirinê"
 
 msgid "Steps"
 msgstr "Gav"
+
+msgid "Return to installer"
+msgstr "Vegero ser sazkerekê"
+
+msgid "Power"
+msgstr "Hêz"
 
 msgid "Regional preview"
 msgstr "Pêşdîtina herêmî"
@@ -494,94 +535,20 @@ msgstr "Bi nav an koda lêgerînê bike"
 msgid "Clear search"
 msgstr "Lêgerînê paqij bike"
 
-msgid "Keyboard layout unavailable"
-msgstr "Rêzkirina klavyeyê berdest nîne"
-
 msgid "Partially translated · English fallback"
 msgstr "Bi qismî wergerandî · Vebijarka paşve ya Îngilîzî"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux dê li cihên ku werger neberdest in Îngilîzî bikar bîne"
 
-msgid "Install UFlinux on this computer"
-msgstr "UFlinux li ser vê kompûterê saz bike"
-
-msgid "Invalid user name"
-msgstr "Navê bikarhêner ne derbasdar e"
-
-msgid "Invalid hostname"
-msgstr "Navê hostê nederbasdar e"
-
-msgid "Invalid display name"
-msgstr "Navê nîşandanê derbasdar nîne"
-
-msgid "Invalid password"
-msgstr "Şîfreya derbasdar nîne"
-
-msgid "OEM installation"
-msgstr "Sazkirina OEM"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"Niha UFlinux saz bike. Xwedî dê di boota yekem de hesab, ziman û sepanên xwe"
-" saz bike."
-
-msgid "Shut Down"
-msgstr "Bigire"
-
-msgid "Network unavailable"
-msgstr "Tora berdest nîne"
-
-msgid "Connection failed. Try again."
-msgstr "Pêwendiya têk çû. Dîsa biceribîne."
-
-msgid "Connect to a network"
-msgstr "Bi torê ve girêde"
-
-msgid "Network"
-msgstr "Tor"
-
-msgid "Continue offline"
-msgstr "Dûr ji înternetê bidomîne"
-
-msgid "Type here to test your keyboard"
-msgstr "Li vir binivîse da ku klavyeya xwe biceribînî"
-
-msgid "Return to installer"
-msgstr "Vegero ser sazkerekê"
-
-msgid "Power"
-msgstr "Hêz"
-
-msgid "Restart"
-msgstr "Dîsdestpêkirin"
-
-msgid "Connect"
-msgstr "Girêde"
-
-msgid "Ethernet"
-msgstr "Eternet"
-
-msgid "Connected"
-msgstr "Girêdayî"
-
-msgid "Disconnected"
-msgstr "Jêgirêdayî"
+msgid "Connections"
+msgstr "Girêdan"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Ji bo toran skan bike"
-
-msgid "Power Off"
-msgstr "Bigire"
-
-msgid "Shut down"
-msgstr "Bigire"
-
-msgid "Connections"
-msgstr "Girêdan"
+msgid "Ethernet"
+msgstr "Eternet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -592,8 +559,8 @@ msgstr "Tor neçalak e"
 msgid "No network adapters found"
 msgstr "Ti adapterên torê nehatin dîtin"
 
-msgid "Refresh"
-msgstr "Nûvekirin"
+msgid "Scan"
+msgstr "Skan bike"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Ji bo çalakkirina Wi-Fi guhêrka hardware bikar bîne."
@@ -614,11 +581,11 @@ msgstr "Wi-Fi ya Karsaziyê…"
 msgid "Available networks"
 msgstr "Torên berdest"
 
-msgid "Scan"
-msgstr "Skan bike"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan girêdanên têlkirî bi xweber saz dike."
+
+msgid "Connect"
+msgstr "Girêde"
 
 msgid "Disconnect"
 msgstr "Qut bike"
@@ -632,11 +599,14 @@ msgstr "Mîhengên WireGuard împort bike…"
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"Hîn tu girêdanên VPN tune ne. Mîhengên klîyenteke WireGuard împort bike da ku"
-" yek lê zêde bikî."
+"Hîn tu girêdanên VPN tune ne. Mîhengên klîyenteke WireGuard împort bike da "
+"ku yek lê zêde bikî."
 
 msgid "VPN connection"
 msgstr "Girêdana VPN"
+
+msgid "Connected"
+msgstr "Girêdayî"
 
 msgid "Connecting…"
 msgstr "Girêdan…"
@@ -644,14 +614,48 @@ msgstr "Girêdan…"
 msgid "Connection failed"
 msgstr "Girêdan têk çû"
 
+msgid "Disconnected"
+msgstr "Jêgirêdayî"
+
 msgid "Remove"
 msgstr "Rake"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} ji lîsteyê tê rakirin. Dosyeya ku te anî hundir li cihê xwe "
+"dimîne, ji ber vê yekê tu dikî wê dîsa zêde bikî."
+
+msgid "Remove this VPN connection?"
+msgstr "Vî girêdana VPN rake?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Di veavakirinê de nirxekî [Interface] kêm e"
 
 msgid "Open"
 msgstr "Vekir"
 
 msgid "Import WireGuard configuration"
 msgstr "Veavakirina WireGuard împort bike"
+
+msgid "Cannot read the configuration"
+msgstr "Veavakirin nayê xwendin"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Veavakirin divê nivîsa UTF-8 be"
+
+msgid "The configuration file is too large"
+msgstr "Pelê veavakirinê pir mezin e"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; veavakirina kiryar a WireGuard bi [Interface] û [Peer] hate "
+"çaverêkirin"
 
 msgid "Confirm VPN connection"
 msgstr "Girêdana VPN piştrast bike"
@@ -661,6 +665,36 @@ msgid ""
 msgstr ""
 "Berî tomarkirinê tunela binirxîne. ConnMan wê diparêze û li gorî daxwazê "
 "girêdide."
+
+msgid "Name"
+msgstr "ناو"
+
+msgid "Endpoint host"
+msgstr "هۆستی کۆتایی"
+
+msgid "Private key"
+msgstr "Mifteya taybet"
+
+msgid "Server public key"
+msgstr "Kilîda vekirî ya pêşkêşkerê"
+
+msgid "Tunnel address"
+msgstr "Navnîşana tunelê"
+
+msgid "Allowed IPs"
+msgstr "IPyên destûrdar"
+
+msgid "Preshared key (optional)"
+msgstr "Mifteya pêşparvekirî (vebijarkî)"
+
+msgid "Local port (optional)"
+msgstr "Dergeha herêmî (vebijarkî)"
+
+msgid "Endpoint port (optional)"
+msgstr "Dergeha xala dawî (vebijarkî)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Çirkeyên hiştina girêdanê (vebijarkî)"
 
 msgid "Save VPN connection"
 msgstr "Girêdana VPN tomar bike"
@@ -680,6 +714,12 @@ msgstr "Ti torên Wi-Fi nehatin dîtin"
 msgid "No wired connections"
 msgstr "Ti girêdanên têlî tune"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} tora din nehatiye lîstekirin"
+msgstr[1] "{count} torên din nehatiye lîstekirin"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi piştrastkirina nasnameyê"
 
@@ -693,10 +733,29 @@ msgstr "Gotina derbasbûnê"
 msgid "Join hidden Wi-Fi"
 msgstr "Wi-Fi ya veşartî bihev bike"
 
+msgid "Network name (SSID)"
+msgstr "ناوی تۆڕ (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Ji bo tora vekirî şîfre vala bihêle. Navê rastîn ê torê pêwîst e."
+
+msgid "Connection"
+msgstr "پەیوەندی"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4ی ئێستا: {v4}\n"
+"IPv6ی ئێستا: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "بەردەست نییە"
 
 msgid "Connect automatically"
 msgstr "Bi otomatîk ve girêde"
@@ -707,8 +766,32 @@ msgstr "Navnîşan, DNS û proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "ناونیشانی IPv4"
+
+msgid "Netmask"
+msgstr "ماسکی تۆڕ"
+
+msgid "IPv4 gateway"
+msgstr "گەیتوەی IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "ناونیشانی IPv6"
+
+msgid "Prefix length"
+msgstr "درێژی پێشگر"
+
+msgid "IPv6 gateway"
+msgstr "گەیتوەی IPv6"
+
+msgid "DNS servers"
+msgstr "ڕاژەکارانی DNS"
+
+msgid "Search domains"
+msgstr "ناوەکانی گەڕان"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -720,6 +803,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksî"
 
+msgid "PAC URL"
+msgstr "ناونیشانی URL ی PAC"
+
+msgid "Proxy servers"
+msgstr "ڕاژەکارانی پرۆکسی"
+
+msgid "Proxy exceptions"
+msgstr "لادانەکانی پرۆکسی"
+
 msgid "Apply connection settings"
 msgstr "Mîhengên girêdanê bicîh bîne"
 
@@ -728,6 +820,38 @@ msgstr "Rêyên zêde…"
 
 msgid "Forget this connection"
 msgstr "Vê girêdanê ji bîr bike"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} bi şîfreya ku ji bo wê hatiye tomarkirin re ji bîr tê kirin. Ji bo "
+"girêdana dîsa divê tu wê dîsa binivîsî."
+
+msgid "Automatic (DHCP)"
+msgstr "خۆکار (DHCP)"
+
+msgid "Manual"
+msgstr "دەستی"
+
+msgid "Disabled"
+msgstr "ناچالاک"
+
+msgid "Automatic"
+msgstr "خۆکار"
+
+msgid "Automatic (PAC)"
+msgstr "خۆکار (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / بڕوانامە"
 
 msgid "Additional routes"
 msgstr "Rêyên zêde"
@@ -739,11 +863,35 @@ msgstr ""
 "Rê ji bo vê girêdanê têne tomarkirin û dema ku ew girêdide têne vegerandin. "
 "Tenê rêyên ku bi UFlinux Settings hatine afirandin têne rakirin."
 
+msgid "Reading the routes on this connection…"
+msgstr "Xwendina rêyên vê girêdanê…"
+
 msgid "Add route"
 msgstr "Rê zêde bike"
 
 msgid "Save additional routes"
 msgstr "Rêyên zêde tomarkirin"
+
+msgid "Every route needs a destination address."
+msgstr "Her rêyek navnîşana armancê hewce dike."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrika rêyekê jimareke tam e, mînak 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rêyên ku berê ji bo vê girêdanê hatine tomarkirin nekarin bên xwendin."
+
+msgid "Read the saved routes again"
+msgstr "Rêyên tomarkirî dîsa bixwîne"
+
+msgid "Destination (CIDR)"
+msgstr "ئامانج (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "گەیتوەی (ئارەزوومەندانە)"
+
+msgid "Metric"
+msgstr "مێتریک"
 
 msgid "Remove route"
 msgstr "Rê rake"
@@ -769,6 +917,9 @@ msgstr "Pel hilbijêre…"
 msgid "Import certificate or private key"
 msgstr "Sertîfîkayê an kilîda taybet împorte bike"
 
+msgid "Cannot read certificate"
+msgstr "Bawername nayê xwendin"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi ya Karsaziyê"
 
@@ -779,39 +930,553 @@ msgstr ""
 "Verastkirina serverê pêwîst e. Sertîfîkaya CA û domaina serverê ji rêvebirê "
 "tora xwe bistîne."
 
+msgid "Network name"
+msgstr "ناوی تۆڕ"
+
 msgid "Authentication"
 msgstr "Erêkirin"
+
+msgid "Identity"
+msgstr "ناسنامە"
+
+msgid "Anonymous identity (optional)"
+msgstr "ناسنامەی نەناسراو (ئارەزوومەندانە)"
+
+msgid "Server domain"
+msgstr "ناوەی ڕاژەکار"
+
+msgid "CA certificate"
+msgstr "Bawernameya CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Bawernameya klientê (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Mifteya klientê (TLS)"
+
+msgid "Key password (optional)"
+msgstr "وشەی نهێنی کلیل (ئارەزوومەندانە)"
 
 msgid "Save enterprise profile"
 msgstr "Profîla enterprise hilîne"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Piştî hilanînê, bi lîsteya girêdanê skan bike û girêde. ConnMan dê girêdanê "
 "birêve bibe; iwd profîla parastî dixwîne."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Mîhengên torê û bawernameyên hilandî dê werin kopîkirin bo vê kompûterê."
+msgid "Cannot encode system operation"
+msgstr "Nikare veavakirinê bixwîne"
+
+msgid "Invalid system response"
+msgstr "Herêma demê derbasdar nîne"
+
+msgid "Settings service is already running"
+msgstr "Karûbarê mîhengan jixwe dimeşe"
+
+msgid "The connection is no longer available"
+msgstr "Girêdan êdî berdest nîne"
+
+msgid "Invalid ConnMan properties"
+msgstr "Girêdan ne derbasdar e"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Lîsteya girêdanên VPN ne derbasdar e"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Lîsteya girêdanên VPN ne derbasdar e"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Berî scanê Wi-Fi veke"
+
+msgid "Connection disappeared"
+msgstr "Girêdan têk çû"
+
+msgid "Not a networking operation"
+msgstr "Ne operasyoneke torê ye"
+
+msgid "Invalid authentication response"
+msgstr "Bersiva rastkirinê ne derbasdar e"
+
+msgid "Authentication request expired"
+msgstr "Pêwîstiya Piştrastkirinê Heye"
+
+msgid "Invalid desktop preferences"
+msgstr "Vebijarkên rûpeleta kar ne derbasdar in"
+
+msgid "Missing parent directory"
+msgstr "Peldanka jorîn kêm e"
+
+msgid "Unsupported wallpaper image"
+msgstr "Wêneyê dîwarê ne piştgirî"
+
+msgid "No connected display has a usable mode"
+msgstr "Di dîmenên girêdayî de moda bikarhêner tune ye"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Divê valahiyên pencreyan di navbera 0 û 128 piksel de bin"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Parastina hêzê, hevseng an performansê hilbijêre"
+
+msgid "Choose mitigations off or auto"
+msgstr "Ji mitigations re off an auto hilbijêre"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Nîşandan an veşartina menuya bootê hilbijêre"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Ji boot_menu re menu an hidden hilbijêre"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf ne berdest e"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Tor veşartî nehat dîtin. Nav, sînyal û rewşa radyoyê kontrol bike, paşê dîsa scan bike."
+
+msgid "VPN is unavailable"
+msgstr "Deng ne berdest e"
+
+msgid "Incomplete split"
+msgstr "Dabeşandina ne temam"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Her perçe bi kêmî ve %10 ji firehî û bilindahiyê dixwaze"
+
+msgid "Invalid split ratio"
+msgstr "Rêjeya dabeşkirinê ne derbasdar e"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Rêzkirin dikare herî zêde 12 perçeyan hebe"
+
+msgid "Unexpected extra tiles"
+msgstr "Perçeyên zêde yên ne hêwirandî"
+
+msgid "Invalid activation sensitivity"
+msgstr "Hestiyariya çalakkirinê ne derbasdar e"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Herî zêde 24 rêzkirin têne piştgirin"
+
+msgid "Keep at least one layout visible"
+msgstr "Herî kêm rêzkirineke xuya bihêle"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Navê rêzkirinê yê 1–48 tîpan bikar bîne"
+
+msgid "Choose a different layout name"
+msgstr "Navê rêzkirineke din hilbijêre"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Ji bo edîtekirinê pêşveavakirinê kopî bike"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Rêzkirinê bi kêmî ve bike du perçe"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Rêjeyek ji 0 heta 100 hilbijêre"
+
+msgid "Invalid connection"
+msgstr "Girêdan ne derbasdar e"
+
+msgid "Invalid Bluetooth device"
+msgstr "Amûra Bluetooth ne derbasdar e"
+
+msgid "Invalid VPN connection"
+msgstr "Girêdana VPN ne derbasdar e"
+
+msgid "Unsupported address property"
+msgstr "Taybetmendiya adresê ya ne piştgirî"
+
+msgid "Unsupported address method"
+msgstr "Rêbaza adresê ya ne piştgirî"
+
+msgid "Address family does not match"
+msgstr "Malbata adresê li hev nake"
+
+msgid "A manual address is required"
+msgstr "Adresa bi destan pêwîst e"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Pêşgira IPv6 di navbera 0 û 128 de hilbijêre"
+
+msgid "A netmask is required"
+msgstr "Divê navnîşe hebe"
+
+msgid "Invalid netmask"
+msgstr "Veguhestin nederbasdar e"
+
+msgid "Netmask must be contiguous"
+msgstr "Divê netmask bênavber be"
+
+msgid "DNS servers must be IP addresses"
+msgstr "Divê serverên DNS adresên IP bin"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "Domena lêgerînê ne derbasdar e; navên ASCII/punycode bikar bîne"
+
+msgid "Invalid proxy method"
+msgstr "Rêbaza proxy ne derbasdar e"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Divê veavakirina proxy URL ya HTTP an HTTPS bikar bîne"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "Servera proxy ne derbasdar e; nasnameyên têde nayên piştgirin"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Armanc bi nîşankirina CIDR bikar bîne"
+
+msgid "Invalid route destination"
+msgstr "Pêşgira rêyê ne derbasdar e"
+
+msgid "Invalid route prefix"
+msgstr "Pêşgira rêyê ne derbasdar e"
+
+msgid "Invalid route gateway"
+msgstr "Pêşgira rêyê ne derbasdar e"
+
+msgid "Route and gateway address families differ"
+msgstr "Malbatên adresê yên rê û gateway cuda ne"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Lîsteya dîmenan guherî; nû bike û dîsa biceribîne"
+
+msgid "At least one display must remain enabled"
+msgstr "Divê herî kêm dîmenek çalak bimîne"
+
+msgid "Duplicate display"
+msgstr "Dîmen ducar e"
+
+msgid "Unknown display"
+msgstr "Porta dengî yê nenas"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Pîvan, alî an cihê dîmenê ne derbasdar e"
+
+msgid "Choose an advertised display mode"
+msgstr "Moda dîmenê ya hatî ragihandin hilbijêre"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "Kontrola VRR li ser vê composerê tune ye"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "Divê SSID 1–32 byte hebe"
+
+msgid "Unsupported enterprise method"
+msgstr "Rêbaza kargehê ya ne piştgirî"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Gevahiya CA û domena serverê rastkirinê pêwîst e"
+
+msgid "Invalid enterprise credential field"
+msgstr "Qada nasnameya kargehê ne derbasdar e"
+
+msgid "An identity is required"
+msgstr "Nasname pêwîst e"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "Ji bo EAP-TLS gevah û kilîla şexsî ya xerîdar pêwîst e"
+
+msgid "A password is required"
+msgstr "Şîfre pêwîst e"
+
+msgid "Certificate/key is too large"
+msgstr "Gevah/kilîl pir mezin e"
+
+msgid "The VPN connection is no longer available"
+msgstr "Girêdana VPN êdî berdest nîne"
+
+msgid "Invalid VPN connection list"
+msgstr "Lîsteya girêdanên VPN ne derbasdar e"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "Ji girêdana VPN re navek herî zêde 64 tîp bide"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "Xala dawî ya VPN ne navê host an adreseke derbasdar e"
+
+msgid "Not a VPN action"
+msgstr "Ne çalakiyeke VPN e"
+
+msgid "Boot configuration is busy"
+msgstr "Veavakirina bootê mijûl e"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Li ser beşa bootê tu rêzikên bootê nehatin dîtin"
+
+msgid "This boot loader has no menu to show"
+msgstr "Di vê boot loaderê de menuya nîşandanê tune ye"
+
+msgid "Monitor worker is unavailable"
+msgstr "Xebatkarê monitorê têk çû"
+
+msgid "Missing monitor worker output"
+msgstr "Xebatkarê monitorê têk çû"
+
+msgid "Monitor worker output failed"
+msgstr "Xebatkarê monitorê têk çû"
+
+msgid "Monitor worker failed"
+msgstr "Xebatkarê monitorê têk çû"
+
+msgid "Invalid monitor worker response"
+msgstr "Bersiva rastkirinê ne derbasdar e"
+
+msgid "Monitor hardware access requires root"
+msgstr "Ji bo gihîna amûrên monitorê root pêwîst e"
+
+msgid "Invalid monitor request"
+msgstr "Mod nederbasdar e"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitor rêjeya ronahiya ne derbasdar vegerand"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitor ji bo vê taybetmendiyê kontrola nivîsbar nîşan nade"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Nirx ji derveyî rêjeya piştgirî ya kontrola monitorê ye"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitor hate qetandin an nasnameya wê guheriya"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitor ronahiya xwestî bicîh nekir"
+
+msgid "This profile does not match the selected display"
+msgstr "Ev profîl bi dîmenê hilbijartî re li hev nake"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profîl taybetmendiya monitorê ya ducar dihewîne"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profîl taybetmendiyek ku nayê vegerandin dihewîne"
+
+msgid "A driver operation is already running"
+msgstr "Karûbarê mîhengan jixwe dimeşe"
+
+msgid "PC setup is not pending"
+msgstr "Sazkirina PCê li bendê nîne"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "Ji bo amadekirina initramfs ya NVIDIA li ser x86_64 root pêwîst e"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Kernela NVIDIA kêm e"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Xizmet an jî rêça babetê nederbasdar e"
+
+msgid "Invalid initramfs path"
+msgstr "Xizmet an jî rêça babetê nederbasdar e"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "initramfs ya NVIDIA kêm e"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "Ji bo koçandina rêzikên bootê yên NVIDIA root pêwîst e"
+
+msgid "No GRUB configuration was found"
+msgstr "Veavakirina bootê mijûl e"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Beriya guhertina vekirina GPU ajokera NVIDIA saz bike"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Tomarên bootê wek veavakirina UFlinux xuya nakin"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Afanderê menuya bootê tu rêzik hilberandine"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Rêzika bootê ya NVIDIA Standard nehat dîtin"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
-"Neçar bû ku mîhengên torê yên hilandî were veguhastin. Girêdana xwe di Mîheng"
-" de saz bike."
+"Di rêzikên bootê yên NVIDIA de armanca vekirina GPU ya ne derbasdar heye"
 
-msgid "Unsupported storage mode"
-msgstr "Moda hilanînê ya ne piştgirîkirî"
+msgid "No authorization rule is defined for this operation"
+msgstr "Ji bo vê operasyonê tu rêzika destûrê nehatiye diyarkirin"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "Sîstem û mal cihê berdest li ser wêne tenik XFS yên cuda parve dikin."
+msgid "Administrator authorization was denied or canceled"
+msgstr "Destûra rêveber hate redkirin an betal kirin"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Divê karûbarê pergalê wek root bi D-Bus were çalakkirin"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Berî saetê eyar bikî dema otomatîk vemelîne"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Divê dîrok di navbera 1970 û 9999 de be"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kernel guherîna saetê red kir"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux driverê NVIDIA dakêşe. Piştî sazkirinê ji bo bikaranînê restart bike."
-" Kernela stok di menuya boot de dimîne."
+"SSID ya 1–32 byte û şîfreya 8–63 tîp bikar bîne, an ji bo tora vekirî şîfre "
+"bikar neyne"
+
+msgid "Unknown operation"
+msgstr "Operasyona nenas"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Herêma demê ya IANA ya sazkirî hilbijêre"
+
+msgid "Timezone data is unavailable"
+msgstr "Deng ne berdest e"
+
+msgid "Unknown timezone"
+msgstr "Operasyona nenas"
+
+msgid "Invalid timezone data"
+msgstr "Daneyên herêma demê ne derbasdar in"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Divê peldanka rewşê ya parastî ne girêdana sembolîk be"
+
+msgid "Invalid certificate path"
+msgstr "Xizmet an jî rêça babetê nederbasdar e"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Nasandeya gevaha parastî ne derbasdar e"
+
+msgid "Power management is busy"
+msgstr "Rêveberiya hêzê mijûl e"
+
+msgid "TLP is not installed"
+msgstr "TLP nehatiye sazkirin"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP profîla hêzê ya xwestî neragihand"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Xewtandin li ser vê pergalê tune ye; Vemirandin an Tiştek neke hilbijêre"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Xewtandin li ser vê pergalê tune ye"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Nekarî astengkerên hêzê yê pergalê kontrol bike"
+
+msgid "A running application is blocking this power action"
+msgstr "Sepantek ku dimeşe vê çalakiya hêzê asteng dike"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Rûpela ceribandinê ya CUPS di vê wêneyê de kêm e"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Navê çapkerê yê 1 heta 127 tîpan bikar bîne"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Divê navê çapkerê bi tîpek an jimarek dest pê bike"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "Di navê çapkerê de tenê tîp, jimare, xal, binxet an xêzok bikar bîne"
+
+msgid "The device address is not usable"
+msgstr "Adresa amûrê nayê bikaranîn"
+
+msgid "Choose a supported device address from the list"
+msgstr "Ji lîsteyê adreseke amûrê ya piştgirî hilbijêre"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS çapker red kir. Adresê kontrol bike û dîsa biceribîne"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Veavakirina scannerê nayê amadekirin"
+
+msgid "Invalid ConnMan service list"
+msgstr "Lîsteya girêdanên VPN ne derbasdar e"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Herî zêde 32 rêyên zêde ji bo her girêdanê têne piştgirin"
+
+msgid "Route worker unavailable"
+msgstr "Tora berdest nîne"
+
+msgid "Route worker failed"
+msgstr "Xebatkarê monitorê têk çû"
+
+msgid "Simulated authorization loss"
+msgstr "Wendakirina destûrê hate simulakirin"
+
+msgid "Invalid network interface"
+msgstr "Veguhestin nederbasdar e"
+
+msgid "Network interface disappeared"
+msgstr "Rûyê torê winda bû"
+
+msgid "Invalid route"
+msgstr "Mod nederbasdar e"
+
+msgid "Invalid prefix"
+msgstr "Pêşgira rêyê ne derbasdar e"
+
+msgid "Invalid gateway"
+msgstr "گەیتوەی IPv4"
+
+msgid "No route acknowledgement received"
+msgstr "Erêkirina rêyê nehat wergirtin"
+
+msgid "An equivalent route already exists"
+msgstr "Rêyeke wekhev berê heye"
+
+msgid "Install UFlinux on this computer"
+msgstr "UFlinux li ser vê kompûterê saz bike"
+
+#~ msgid "Refresh"
+#~ msgstr "Nûvekirin"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Parçeya boot divê FAT32 be"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC parçeyeke boot a PReP hewce dike"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Dîsk tu rêzkirina boot a BIOS ya lihevhatî nîne"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Li ser dîska hilbijartî parçeyên root û boot ên cuda û lihevhatî hilbijêre"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Parçeya root a amadekirî hilbijêre"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Pergala pelan a root"
+
+#~ msgid "Root and boot"
+#~ msgstr "Root û boot"
+
+#~ msgid "Root partition"
+#~ msgstr "Parçeya root"
+
+#~ msgid "Boot partition"
+#~ msgstr "Parçeya boot"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Dibe ku pelên boot û sektorên bootloader bên guhertin."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Parçeyên amadekirî bikar bîne"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Li vir binivîse da ku klavyeya xwe biceribînî"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Ji bo toran skan bike"
+
+#~ msgid "Power Off"
+#~ msgstr "Bigire"

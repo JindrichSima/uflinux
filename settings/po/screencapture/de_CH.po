@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Swiss German\n"
@@ -11,18 +12,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Die Fensterabstände müssen zwischen 0 und 128 Pixeln liegen"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Bildschirm"
 
 msgid "Window (screenshots only)"
-msgstr ""
+msgstr "Fenster (nur Bildschirmfotos)"
 
 msgid "Area"
-msgstr ""
+msgstr "Bereich"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Wählen Sie Stromsparmodus, Ausgewogen oder Leistung"
+
+msgid "Choose mitigations off or auto"
+msgstr "Wählen Sie für mitigations den Wert off oder auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Wählen Sie für das Startmenü sichtbar oder ausgeblendet"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Wählen Sie für boot_menu den Wert menu oder hidden"
 
 msgid "Recorder exited before the request finished"
-msgstr ""
+msgstr "Der Recorder wurde beendet, bevor die Anfrage abgeschlossen war"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -33,27 +49,45 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
-msgstr ""
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
+msgstr "uflinux-screencapture - Bildschirmfoto und Bildschirmaufnahme\n\nAufruf:\n  uflinux-screencapture [Optionen]                Auswahlmenü für die Aufnahme anzeigen\n  uflinux-screencapture --screenshot [Optionen]   Bildschirmfoto aufnehmen\n  uflinux-screencapture --record [Optionen]       Aufnahme starten\n\nOptionen:\n  --target Bildschirm|Fenster|Bereich   Fenster ist nur für Bildschirmfotos verfügbar (Standard: aus den Einstellungen)\n  --delay SEKUNDEN               Zusätzliche Verzögerung vor der Aufnahme (max. 30)\n  --stop                        Aktive Aufnahme stoppen\n  --silent                      Keine Benachrichtigung bei Fehlschlag anzeigen\n  -h, --help                    Diese Hilfe anzeigen\n\nBildschirmfotos und Aufnahmen verwenden den in den Einstellungen konfigurierten Ordner. Wenn dort\nFenster ausgewählt ist, wird bei der Aufnahme nach einem Bereich gefragt. Aufnahme über die Taskleiste steuern."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen recording"
+msgstr "Bildschirmaufzeichnung"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Speichern als MP4, da kein WebM-Hardwareencoder verfügbar ist."
 
 msgid "--delay needs a value"
-msgstr ""
+msgstr "--delay benötigt einen Wert"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "ungültige Verzögerung: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "die Verzögerung darf höchstens {max} Sekunden betragen"
 
 msgid "--target needs a value"
-msgstr ""
+msgstr "--target benötigt einen Wert"
 
 msgid "--target needs --screenshot or --record"
-msgstr ""
+msgstr "--target benötigt --screenshot oder --record"
 
 msgid "Start Recording"
-msgstr ""
+msgstr "Aufnahme starten"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Capture"
@@ -64,29 +98,26 @@ msgid "Screenshot"
 msgstr "Bildschirmfoto"
 
 msgid "Record"
-msgstr ""
+msgstr "Aufnehmen"
 
 msgid "Drag to select an area"
-msgstr ""
+msgstr "Ziehen, um einen Bereich auszuwählen"
 
 msgid "Finding windows…"
-msgstr ""
+msgstr "Fenster werden gesucht…"
 
 msgid "Cancel"
 msgstr "Abbrechen"
 
 msgid "No windows available"
-msgstr ""
+msgstr "Keine Fenster verfügbar"
 
 msgid "Bad GetState reply"
-msgstr ""
+msgstr "Ungültige GetState-Antwort"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen Capture"
 msgstr "Bildschirmaufnahme"
 
 msgid "Take a screenshot or record the screen"
-msgstr ""
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Speichern als MP4, da kein WebM-Hardwareencoder verfügbar ist."
+msgstr "Bildschirmfoto aufnehmen oder Bildschirm aufnehmen"

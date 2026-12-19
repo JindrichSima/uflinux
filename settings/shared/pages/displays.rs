@@ -392,14 +392,14 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 &form,
                 "Orientation",
                 &[
-                    ("0", "Normal"),
-                    ("1", "90°"),
-                    ("2", "180°"),
-                    ("3", "270°"),
-                    ("4", "Flipped"),
-                    ("5", "Flipped 90°"),
-                    ("6", "Flipped 180°"),
-                    ("7", "Flipped 270°"),
+                    ("0", flyout::mark("Normal")),
+                    ("1", flyout::mark("90°")),
+                    ("2", flyout::mark("180°")),
+                    ("3", flyout::mark("270°")),
+                    ("4", flyout::mark("Flipped")),
+                    ("5", flyout::mark("Flipped 90°")),
+                    ("6", flyout::mark("Flipped 180°")),
+                    ("7", flyout::mark("Flipped 270°")),
                 ],
                 &output.transform.to_string(),
             );
@@ -562,7 +562,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             if app.state.borrow().displays.pending.is_some() {
                 app.execute(Action::RevertDisplays {}, None);
             } else {
-                app.build_page("displays");
+                app.rebuild_page("displays");
             }
         }
     });
@@ -630,7 +630,7 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
         clear(&group);
         if s.displays.brightness.is_empty() {
             group.append(&description(if s.displays.brightness_status.is_empty() {
-                "No controllable backlight or DDC/CI display detected."
+                flyout::mark("No controllable backlight or DDC/CI display detected.")
             } else {
                 &s.displays.brightness_status
             }));
@@ -676,26 +676,78 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
         }
     });
 }
+/// What the sheet promises, with the time it has left in it. A sentence that says
+/// "in 15 seconds" and then sits there for a quarter of a minute is a sentence the
+/// user stops believing, and the promise is the reason the sheet is allowed to
+/// decide for itself if nobody answers.
+fn seconds_left(seconds: u32) -> String {
+    glib::dngettext(
+        Some("uflinux-settings"),
+        "The previous configuration returns automatically in {count} second if you do not confirm.",
+        "The previous configuration returns automatically in {count} seconds if you do not confirm.",
+        libc::c_ulong::try_from(seconds).unwrap_or(libc::c_ulong::MAX),
+    )
+    .replace(
+        "{count}",
+        &uflinux_locale::format::number(seconds as f64, 0),
+    )
+}
+
 pub fn confirmation(app: &Rc<App>, id: u64) {
     let (window, parent) = dialog(app, "Keep these display settings?");
-    window.set_height(180);
-    parent.append(&description(
-        "The previous configuration returns automatically in 15 seconds if you do not confirm.",
-    ));
+    // No fixed height: the sentence below carries a number as well as a sentence,
+    // and a sheet that clips it in a language longer than English has taken back
+    // the warning it exists to give.
+    let countdown = description(&seconds_left(15));
+    countdown.set_wrap(true);
+    parent.append(&countdown);
     let keep = button(app, "Keep settings", move || Action::ConfirmDisplays { id });
     keep.add_css_class("suggested-action");
     parent.append(&keep);
     parent.append(&button(app, "Revert", || Action::RevertDisplays {}));
+    // Enter answers the question, and the answer a sheet about keeping a change
+    // exists to hear is the one that keeps it.
+    window.set_default(&keep);
+    // Escape closes the sheet without answering. The change stays and reverts on
+    // its own, which was only ever written on this sheet, so closing it quietly
+    // left a display configured differently from what the user last saw, with no
+    // sentence anywhere to say so.
+    let dismissed = Rc::downgrade(app);
+    window.on_close(move || {
+        if let Some(app) = dismissed.upgrade() {
+            if app.state.borrow().displays.pending == Some(id) {
+                app.note(flyout::mark(
+                    "The new settings stay until they revert on their own in a few seconds.",
+                ));
+            }
+        }
+    });
     let weak = window.downgrade();
     let application = Rc::downgrade(app);
+    // The sheet waits for the service to report that the configuration is no
+    // longer pending, which is also when the automatic revert has happened. The
+    // wait has to end on its own: a session that stops publishing snapshots would
+    // otherwise leave a 5 Hz timer running for the rest of the login. Sixteen
+    // seconds is the promised revert plus one interval of slack.
+    let ticks = std::cell::Cell::new(80_u32);
+    let counting = countdown.downgrade();
+    let shown = std::cell::Cell::new(15_u32);
     glib::timeout_add_local(std::time::Duration::from_millis(200), move || {
         let (Some(window), Some(app)) = (weak.upgrade(), application.upgrade()) else {
             return glib::ControlFlow::Break;
         };
-        if app.state.borrow().displays.pending != Some(id) {
+        if app.state.borrow().displays.pending != Some(id) || ticks.get() == 0 {
             window.close();
             app.open_page("displays");
             return glib::ControlFlow::Break;
+        }
+        ticks.set(ticks.get() - 1);
+        // Rewritten once a second, and only when the number actually moved.
+        let left = (ticks.get() / 5).max(1);
+        if shown.replace(left) != left {
+            if let Some(countdown) = counting.upgrade() {
+                countdown.set_text(&seconds_left(left));
+            }
         }
         glib::ControlFlow::Continue
     });

@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
 
+msgid "Restart"
+msgstr "Pārstartēt"
+
+msgid "Shut down"
+msgstr "Izslēgt"
+
+msgid "Installer request too large"
+msgstr "Instalētāja pieprasījums ir pārāk liels"
+
+msgid "Another UFlinux installation is already running"
+msgstr "Cita UFlinux instalācija jau notiek"
+
 msgid "Unsupported drive"
 msgstr "Nepiemērots disks"
 
@@ -31,18 +43,6 @@ msgstr "Nevarēja pārbaudīt diska pieejamību"
 msgid "Invalid installer request"
 msgstr "Nederīga instalētāja pieprasījuma"
 
-msgid "The boot partition must be FAT32"
-msgstr "Dibinājuma sadaļai ir jābūt FAT32"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC ir nepieciešama PReP dibinājuma sadaļa"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "Nevar pārbaudīt BIOS sadaļas"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "Diskā nav saderīga BIOS dibinājuma izkārtojuma"
-
 msgid "Disk changed since review; review storage again"
 msgstr "Diskss ir mainīts kopš pārskata; atkārtoti pārskatiet krātuvi"
 
@@ -54,9 +54,6 @@ msgstr "Mērķa sadaļa ir mainīta"
 
 msgid "Unsupported filesystem"
 msgstr "Nepiemērota failu sistēma"
-
-msgid "Another UFlinux installation is already running"
-msgstr "Cita UFlinux instalācija jau notiek"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "Instalētāja aizmugures daļai ir nepieciešama UFlinux darba sesija"
@@ -97,9 +94,6 @@ msgstr "Instalācijas pabeigšana"
 msgid "Installation complete"
 msgstr "Instalācija pabeigta"
 
-msgid "Installer request too large"
-msgstr "Instalētāja pieprasījums ir pārāk liels"
-
 msgid "Invalid backend operation"
 msgstr "Nederīga aizmugures daļas darbība"
 
@@ -135,17 +129,11 @@ msgstr "Nepiemērota arhitektūra vai programmatūras režīms"
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "Izvēlieties disku ar vietu 8 GiB saknei un dibinājuma sadaļām"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr ""
-"Izvēlieties atsevišķas saderīgas saknes un palaišanas partīcijas uz izvēlētā"
-" diska"
+msgid "Unsupported storage mode"
+msgstr "Nepielāgots glabāšanas režīms"
 
 msgid "Select an available drive"
 msgstr "Izvēlieties pieejamo disku"
-
-msgid "Select a prepared root partition"
-msgstr "Izvēlieties sagatavoto saknes partīciju"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "Izvēlieties derīgu reģionu un tastatūras izkārtojumu"
@@ -165,14 +153,16 @@ msgstr "Disks"
 msgid "Installation method"
 msgstr "Instalācijas metode"
 
-msgid "Root filesystem"
-msgstr "Saknes failu sistēma"
+msgid "Erase disk and install UFlinux"
+msgstr "Dzēst disku un instalēt UFlinux"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr ""
+"Sistēma un mājas direktorija koplieto pieejamo vietu atsevišķos XFS plānos "
+"apjomos."
 
 msgid "Boot layout"
 msgstr "Palaišanas izkārtojums"
-
-msgid "Root and boot"
-msgstr "Sakne un palaišana"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI sistēmas partīcija (1 GiB)"
@@ -209,6 +199,13 @@ msgid "None"
 msgstr "Nekas"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux lejupielādēs NVIDIA draiveri. Pēc iestatīšanas restartējiet, lai to "
+"izmantotu. Standarta kodols paliek pieejams palaišanas izvēlnē."
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
@@ -221,11 +218,53 @@ msgstr "Bezsaistē. NVIDIA draiveri var instalēt vēlāk Iestatījumos."
 msgid "NVIDIA graphics detected"
 msgstr "Atklāta NVIDIA grafika"
 
+msgid "Invalid user name"
+msgstr "Nederīgs lietotājvārds"
+
+msgid "Invalid hostname"
+msgstr "Nederīgs datora nosaukums"
+
+msgid "Invalid display name"
+msgstr "Nederīgs parādāmais vārds"
+
+msgid "Invalid password"
+msgstr "Nederīga parole"
+
 msgid "Could not inspect disks."
 msgstr "Nevarēja pārbaudīt diskus."
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalācija neizdevās. Mērķis var būt nepilnīgs."
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr ""
+"Saglabātie tīkla iestatījumi un pieteikšanās dati tiks kopēti uz šo datoru."
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"Neizdevās pārsūtīt saglabātos tīkla iestatījumus. Iestatiet savu savienojumu "
+"Iestatījumos."
+
+msgid "OEM installation"
+msgstr "OEM instalēšana"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"Instalējiet UFlinux tagad. Īpašnieks iestatīs savu kontu, valodu un "
+"lietotnes pirmajā sistēmas palaišanas reizē."
+
+msgid "Shut Down"
+msgstr "Izslēgt"
+
+msgid "Network unavailable"
+msgstr "Tīkls nav pieejams"
+
+msgid "Connection failed. Try again."
+msgstr "Savienojums neizdevās. Mēģiniet vēlreiz."
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -319,6 +358,9 @@ msgstr "Programmatūras kopu instalēšana"
 msgid "Configuring the system"
 msgstr "Sistēmas konfigurēšana"
 
+msgid "Display language"
+msgstr "Displeja valoda"
+
 msgid "Open Live Shell"
 msgstr "Atvērt Live apvalku"
 
@@ -330,12 +372,6 @@ msgstr "Sekot displeja valodai"
 
 msgid "Find a city or time zone"
 msgstr "Atrast pilsētu vai laika joslu"
-
-msgid "Root partition"
-msgstr "Saknes sadaļa"
-
-msgid "Boot partition"
-msgstr "Palaišanas sadaļa"
 
 msgid "Looking for disks…"
 msgstr "Meklē diski…"
@@ -396,17 +432,11 @@ msgstr "› Pārskatīt diska izmaiņas · ←→ Ritināt"
 msgid "  Review disk changes"
 msgstr "  Pārskatīt diska izmaiņas"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "Palaišanas faili un palaišanas ielādes sektori var tikt aizstāti."
-
 msgid "All data on the selected disk will be erased."
 msgstr "Visi dati izvēlētajā diskā tiks dzēsti."
 
 msgid "No matching time zones"
 msgstr "Nav atbilstošu laika joslu"
-
-msgid "Display language"
-msgstr "Displeja valoda"
 
 msgid "Use the live system from the command line."
 msgstr "Izmantojiet live sistēmu no komandrindiņas."
@@ -454,11 +484,17 @@ msgstr "Tulkojums pieejams"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Pārvietot · Enter Izvēlēties · Esc Atcelt"
 
-msgid "Erase disk and install UFlinux"
-msgstr "Dzēst disku un instalēt UFlinux"
+msgid "Keyboard layout unavailable"
+msgstr "Tastatūras izkārtojums nav pieejams"
 
-msgid "Use prepared partitions"
-msgstr "Izmantot sagatavotos partīcijas"
+msgid "Connect to a network"
+msgstr "Pievienoties tīklam"
+
+msgid "Network"
+msgstr "Tīkls"
+
+msgid "Continue offline"
+msgstr "Turpināt bezsaistē"
 
 msgid "Try UFlinux"
 msgstr "Izmēģināt UFlinux"
@@ -471,6 +507,12 @@ msgstr "Instalācijas detaļas"
 
 msgid "Steps"
 msgstr "Soļi"
+
+msgid "Return to installer"
+msgstr "Atgriezties instalētājā"
+
+msgid "Power"
+msgstr "Barošana"
 
 msgid "Regional preview"
 msgstr "Reģionāls priekšskatījums"
@@ -505,97 +547,20 @@ msgstr "Meklēt pēc nosaukuma vai koda"
 msgid "Clear search"
 msgstr "Notīrīt meklēšanu"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tastatūras izkārtojums nav pieejams"
-
 msgid "Partially translated · English fallback"
 msgstr "Daļēji tulkojums · angļu valodas rezerve"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux izmantos angļu valodu tur, kur tulkojumi nav pieejami"
 
-msgid "Install UFlinux on this computer"
-msgstr "Instalēt UFlinux šajā datorā"
-
-
-msgid "Invalid user name"
-msgstr "Nederīgs lietotājvārds"
-
-msgid "Invalid hostname"
-msgstr "Nederīgs datora nosaukums"
-
-msgid "Invalid display name"
-msgstr "Nederīgs parādāmais vārds"
-
-msgid "Invalid password"
-msgstr "Nederīga parole"
-
-msgid "OEM installation"
-msgstr "OEM instalēšana"
-
-msgid ""
-"Install UFlinux now. The owner will set up their account, language and apps "
-"on first boot."
-msgstr ""
-"Instalējiet UFlinux tagad. Īpašnieks iestatīs savu kontu, valodu un "
-"lietotnes pirmajā sistēmas palaišanas reizē."
-
-msgid "Shut Down"
-msgstr "Izslēgt"
-
-msgid "Type here to test your keyboard"
-msgstr "Rakstiet šeit, lai pārbaudītu tastatūru"
-
-msgid "Network unavailable"
-msgstr "Tīkls nav pieejams"
-
-msgid "Connection failed. Try again."
-msgstr "Savienojums neizdevās. Mēģiniet vēlreiz."
-
-msgid "Connect to a network"
-msgstr "Pievienoties tīklam"
-
-msgid "Network"
-msgstr "Tīkls"
-
-msgid "Continue offline"
-msgstr "Turpināt bezsaistē"
-
-msgid "Return to installer"
-msgstr "Atgriezties instalētājā"
-
-msgid "Power"
-msgstr "Barošana"
-
-msgid "Restart"
-msgstr "Pārstartēt"
-
-msgid "Connect"
-msgstr "Savienot"
-
-msgid "Ethernet"
-msgstr "Ethernet"
-
-msgid "Connected"
-msgstr "Savienots"
-
-msgid "Disconnected"
-msgstr "Atvienots"
+msgid "Connections"
+msgstr "Savienojumi"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "Meklēt tīklus"
-
-msgid "Power Off"
-msgstr "Izslēgt"
-
-msgid "Shut down"
-msgstr "Izslēgt"
-
-msgid "Connections"
-msgstr "Savienojumi"
+msgid "Ethernet"
+msgstr "Ethernet"
 
 msgid "VPN"
 msgstr "VPN"
@@ -606,8 +571,8 @@ msgstr "Tīklošana ir atspējota"
 msgid "No network adapters found"
 msgstr "Nav atrasts neviens tīkla adapteris"
 
-msgid "Refresh"
-msgstr "Atsvaidzināt"
+msgid "Scan"
+msgstr "Skenēt"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Lai ieslēgtu Wi-Fi, izmantojiet aparatūras slēdzi."
@@ -627,11 +592,11 @@ msgstr "Uzņēmuma Wi-Fi…"
 msgid "Available networks"
 msgstr "Pieejamie tīkli"
 
-msgid "Scan"
-msgstr "Skenēt"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan automātiski konfigurē vadi savienojumus."
+
+msgid "Connect"
+msgstr "Savienot"
 
 msgid "Disconnect"
 msgstr "Atvienot"
@@ -651,20 +616,56 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN savienojums"
 
+msgid "Connected"
+msgstr "Savienots"
+
 msgid "Connecting…"
 msgstr "Notiek savienojums…"
 
 msgid "Connection failed"
 msgstr "Savienojums neizdevās"
 
+msgid "Disconnected"
+msgstr "Atvienots"
+
 msgid "Remove"
 msgstr "Izņemt"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} tiks izņemts no saraksta. Importētā fails paliek savā vietā, tāpēc "
+"to varat pievienot atkārtoti."
+
+msgid "Remove this VPN connection?"
+msgstr "Izņemt šo VPN savienojumu?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurācijā trūkst [Interface] vērtības"
 
 msgid "Open"
 msgstr "Atvērt"
 
 msgid "Import WireGuard configuration"
 msgstr "Importēt WireGuard konfigurāciju"
+
+msgid "Cannot read the configuration"
+msgstr "Nevar nolasīt konfigurāciju"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurācijai jābūt UTF-8 tekstam"
+
+msgid "The configuration file is too large"
+msgstr "Konfigurācijas fails ir pārāk liels"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; gaidīta WireGuard klienta konfigurācija ar [Interface] un [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Apstiprināt VPN savienojumu"
@@ -674,6 +675,36 @@ msgid ""
 msgstr ""
 "Pirms saglabāšanas pārbaudiet tuneli. ConnMan to saglabā un savieno pēc "
 "pieprasījuma."
+
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "Endpoint host"
+msgstr "Gala resursdators"
+
+msgid "Private key"
+msgstr "Privātā atslēga"
+
+msgid "Server public key"
+msgstr "Servera publiskā atslēga"
+
+msgid "Tunnel address"
+msgstr "Tuneļa adrese"
+
+msgid "Allowed IPs"
+msgstr "Atļautie IP"
+
+msgid "Preshared key (optional)"
+msgstr "Iepriekš kopīgotā atslēga (pēc izvēles)"
+
+msgid "Local port (optional)"
+msgstr "Lokālais ports (pēc izvēles)"
+
+msgid "Endpoint port (optional)"
+msgstr "Beigu punkta ports (pēc izvēles)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Savienojuma uzturēšanas sekundes (pēc izvēles)"
 
 msgid "Save VPN connection"
 msgstr "Saglabāt VPN savienojumu"
@@ -693,6 +724,13 @@ msgstr "Nav atrasts neviens Wi-Fi tīkls"
 msgid "No wired connections"
 msgstr "Nav vadu savienojumu"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Vēl {count} tīklu nav sarakstā"
+msgstr[1] "Vēl {count} tīkls nav sarakstā"
+msgstr[2] "Vēl {count} tīkli nav sarakstā"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikācija"
 
@@ -706,12 +744,31 @@ msgstr "Parole"
 msgid "Join hidden Wi-Fi"
 msgstr "Pievienoties slēptajam Wi-Fi"
 
+msgid "Network name (SSID)"
+msgstr "Tīkla nosaukums (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Atvērtam tīklam atstājiet paroli tukšu. Ir nepieciešams precīzs tīkla "
 "nosaukums."
+
+msgid "Connection"
+msgstr "Savienojums"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Pašreizējais IPv4: {v4}\n"
+"Pašreizējais IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Nav pieejams"
 
 msgid "Connect automatically"
 msgstr "Savienoties automātiski"
@@ -722,8 +779,33 @@ msgstr "Adrešu, DNS un starpnieka servera iestatījumi"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 adrese"
+
+msgid "Netmask"
+msgstr "Tīkla maska"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 vārteja"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 adrese"
+
+msgid "Prefix length"
+msgstr "Prefiksa garums"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 vārteja"
+
+msgid "DNS servers"
+msgstr "DNS serveri"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Meklēšanas domēni"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -735,6 +817,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Starpniekserveris"
 
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "Starpserveri"
+
+msgid "Proxy exceptions"
+msgstr "Starpservera izņēmumi"
+
 msgid "Apply connection settings"
 msgstr "Pielietot savienojuma iestatījumus"
 
@@ -743,6 +834,38 @@ msgstr "Papildu maršruti…"
 
 msgid "Forget this connection"
 msgstr "Aizmirst šo savienojumu"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} tiks aizmirsts kopā ar tam saglabāto paroli. Atkārtoti veidojot "
+"savienojumu, tā būs jāievada no jauna."
+
+msgid "Automatic (DHCP)"
+msgstr "Automātiski (DHCP)"
+
+msgid "Manual"
+msgstr "Manuāli"
+
+msgid "Disabled"
+msgstr "Atspējots"
+
+msgid "Automatic"
+msgstr "Automātiski"
+
+msgid "Automatic (PAC)"
+msgstr "Automātiski (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikāts"
 
 msgid "Additional routes"
 msgstr "Papildu maršruti"
@@ -754,11 +877,35 @@ msgstr ""
 "Maršruti tiek saglabāti šim savienojumam un atjaunoti, kad tas tiek "
 "izveidots. Tikai maršruti, ko izveidojis UFlinux iestatījumi, tiek dzēsti."
 
+msgid "Reading the routes on this connection…"
+msgstr "Notiek šī savienojuma maršrutu lasīšana…"
+
 msgid "Add route"
 msgstr "Pievienot maršrutu"
 
 msgid "Save additional routes"
 msgstr "Saglabāt papildu maršrutus"
+
+msgid "Every route needs a destination address."
+msgstr "Katram maršrutam ir nepieciešama mērķa adrese."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Maršruta metrikai jābūt veselam skaitlim, piemēram, 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Neizdevās nolasīt šim savienojumam jau saglabātos maršrutus."
+
+msgid "Read the saved routes again"
+msgstr "Atkārtoti nolasīt saglabātos maršrutus"
+
+msgid "Destination (CIDR)"
+msgstr "Mērķis (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Vārteja (pēc izvēles)"
+
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Remove route"
 msgstr "Izņemt maršrutu"
@@ -784,6 +931,9 @@ msgstr "Izvēlēties failu…"
 msgid "Import certificate or private key"
 msgstr "Importēt sertifikātu vai privāto atslēgu"
 
+msgid "Cannot read certificate"
+msgstr "Nevar nolasīt sertifikātu"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Uzņēmuma Wi-Fi"
 
@@ -794,41 +944,558 @@ msgstr ""
 "Servera verifikācija ir obligāta. CA sertifikātu un servera domēnu iegūstiet "
 "no sava tīkla administratora."
 
+msgid "Network name"
+msgstr "Tīkla nosaukums"
+
 msgid "Authentication"
 msgstr "Autentifikācija"
+
+msgid "Identity"
+msgstr "Identitāte"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonīma identitāte (pēc izvēles)"
+
+msgid "Server domain"
+msgstr "Servera domēns"
+
+msgid "CA certificate"
+msgstr "CA sertifikāts"
+
+msgid "Client certificate (TLS)"
+msgstr "Klienta sertifikāts (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Klienta atslēga (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Atslēgas parole (pēc izvēles)"
 
 msgid "Save enterprise profile"
 msgstr "Saglabāt uzņēmuma profilu"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Pēc saglabāšanas noskenējiet un savienojieties, izmantojot savienojumu "
 "sarakstu. ConnMan pārvaldīs savienojumu; iwd lasa aizsargāto profilu."
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr ""
-"Saglabātie tīkla iestatījumi un pieteikšanās dati tiks kopēti uz šo datoru."
+msgid "Cannot encode system operation"
+msgstr "Konfigurāciju nevar nolasīt"
+
+msgid "Invalid system response"
+msgstr "Nederīga laika josla"
+
+msgid "Settings service is already running"
+msgstr "Iestatījumu serviss jau darbojas"
+
+msgid "The connection is no longer available"
+msgstr "Savienojums vairs nav pieejams"
+
+msgid "Invalid ConnMan properties"
+msgstr "Nederīgs savienojums"
+
+msgid "Invalid ConnMan technology list"
+msgstr "Nederīgs VPN savienojumu saraksts"
+
+msgid "Invalid ConnMan connection list"
+msgstr "Nederīgs VPN savienojumu saraksts"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "Pirms meklēšanas ieslēdziet Wi-Fi"
+
+msgid "Connection disappeared"
+msgstr "Savienojums neizdevās"
+
+msgid "Not a networking operation"
+msgstr "Nav tīkla darbība"
+
+msgid "Invalid authentication response"
+msgstr "Nederīga autentifikācijas atbilde"
+
+msgid "Authentication request expired"
+msgstr "Nepieciešama autentifikācija"
+
+msgid "Invalid desktop preferences"
+msgstr "Nederīgas darbvirsmas preferences"
+
+msgid "Missing parent directory"
+msgstr "Trūkst vecāku mapes"
+
+msgid "Unsupported wallpaper image"
+msgstr "Neatbalstīts darbvirsmas fonattēls"
+
+msgid "No connected display has a usable mode"
+msgstr "Nevienam pievienotajam displejam nav lietojama režīma"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "Logu atstatumiem ir jābūt no 0 līdz 128 pikseļiem"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "Izvēlieties enerģijas taupīšanu, līdzsvarotu vai ražīguma režīmu"
+
+msgid "Choose mitigations off or auto"
+msgstr "Parametrā mitigations izvēlieties off vai auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "Izvēlieties startēšanas izvēlnes rādīšanu vai slēpšanu"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "Parametrā boot_menu izvēlieties menu vai hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf nav pieejams"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"Neizdevās pārsūtīt saglabātos tīkla iestatījumus. Iestatiet savu savienojumu "
-"Iestatījumos."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "Slēpts tīkls nav atrasts. Pārbaudiet tā nosaukumu, signālu un radio stāvokli, tad meklējiet vēlreiz."
 
-msgid "Unsupported storage mode"
-msgstr "Nepielāgots glabāšanas režīms"
+msgid "VPN is unavailable"
+msgstr "Skaņa nav pieejama"
 
-msgid "System and home share available space on separate XFS thin volumes."
+msgid "Incomplete split"
+msgstr "Nepilnīgs sadalījums"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "Katrai flīzei jāaņem vismaz 10% no platuma un augstuma"
+
+msgid "Invalid split ratio"
+msgstr "Nederīga sadalījuma attiecība"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "Izkārtjumā var būt ne vairāk kā 12 flīzes"
+
+msgid "Unexpected extra tiles"
+msgstr "Negaidītas papildu flīzes"
+
+msgid "Invalid activation sensitivity"
+msgstr "Nederīga aktivizēšanas jutība"
+
+msgid "Up to 24 layouts are supported"
+msgstr "Tiek atbalstīti ne vairāk kā 24 izkārtojumi"
+
+msgid "Keep at least one layout visible"
+msgstr "Atstājiet redzamu vismaz vienu izkārtojumu"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "Lietojiet 1–48 rakstzīmļu izkārtojuma nosaukumu"
+
+msgid "Choose a different layout name"
+msgstr "Izvēlieties citu izkārtojuma nosaukumu"
+
+msgid "Duplicate a preset to edit it"
+msgstr "Lai rediģētu, duplicējiet iepriekšējo iestatījumu"
+
+msgid "Split the layout into at least two tiles"
+msgstr "Sadaliet izkārtojumu vismaz divās flīzēs"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "Izvēlieties procentus no 0 līdz 100"
+
+msgid "Invalid connection"
+msgstr "Nederīgs savienojums"
+
+msgid "Invalid Bluetooth device"
+msgstr "Nederīga Bluetooth ierīce"
+
+msgid "Invalid VPN connection"
+msgstr "Nederīgs VPN savienojums"
+
+msgid "Unsupported address property"
+msgstr "Neatbalstīta adreses īpašība"
+
+msgid "Unsupported address method"
+msgstr "Neatbalstīta adreses metode"
+
+msgid "Address family does not match"
+msgstr "Adreses saime nesakrīt"
+
+msgid "A manual address is required"
+msgstr "Nepieciešama manuāla adrese"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "Izvēlieties IPv6 prefiksu no 0 līdz 128"
+
+msgid "A netmask is required"
+msgstr "Ir nepieciešama adrese"
+
+msgid "Invalid netmask"
+msgstr "Nederīga pārsūtīšana"
+
+msgid "Netmask must be contiguous"
+msgstr "Tīkla maskai ir jābūt nepārtrauktai"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS serveriem ir jābūt IP adresēm"
+
+msgid "Invalid search domain; use ASCII/punycode names"
 msgstr ""
-"Sistēma un mājas direktorija koplieto pieejamo vietu atsevišķos XFS plānos "
-"apjomos."
+"Nederīga meklēšanas domēna nosaukums; lietojiet ASCII/punycode nosaukumus"
+
+msgid "Invalid proxy method"
+msgstr "Nederīga starpniekservera metode"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "Starpniekservera konfigurācijai ir jālieto HTTP vai HTTPS URL"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr ""
+"Nederīga starpniekservera adrese; iegulti akreditācijas dati netiek "
+"atbalstīti"
+
+msgid "Use a destination in CIDR notation"
+msgstr "Izmantojiet mērķi CIDR pierakstā"
+
+msgid "Invalid route destination"
+msgstr "Nederīgs maršruta prefikss"
+
+msgid "Invalid route prefix"
+msgstr "Nederīgs maršruta prefikss"
+
+msgid "Invalid route gateway"
+msgstr "Nederīgs maršruta prefikss"
+
+msgid "Route and gateway address families differ"
+msgstr "Maršruta un vārtu adresju saimes atšķiras"
+
+msgid "Display list changed; refresh and try again"
+msgstr "Displeju saraksts ir mainījies; atsvaidziniet un mēģiniet vēlreiz"
+
+msgid "At least one display must remain enabled"
+msgstr "Jāatstāj iespējams vismaz viens displejs"
+
+msgid "Duplicate display"
+msgstr "Displejs atkārtojas"
+
+msgid "Unknown display"
+msgstr "Nezināms audio ports"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "Nederīgs displeja mērogs, orientācija vai novietojums"
+
+msgid "Choose an advertised display mode"
+msgstr "Izvēlieties publicēto displeja režīmu"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "VRR vadīkla šajā kompozitorā nav pieejama"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID ir jāsatur 1–32 baiti"
+
+msgid "Unsupported enterprise method"
+msgstr "Neatbalstīta uzņēmuma metode"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "Nepieciešams CA sertifikāts un autentifikācijas servera domēns"
+
+msgid "Invalid enterprise credential field"
+msgstr "Nederīgs uzņēmuma akreditācijas datu lauks"
+
+msgid "An identity is required"
+msgstr "Nepieciešama identitāte"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS nepieciešams klienta sertifikāts un privātā atslēga"
+
+msgid "A password is required"
+msgstr "Nepieciešama parole"
+
+msgid "Certificate/key is too large"
+msgstr "Sertifikāts/atslēga ir par lielu"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN savienojums vairs nav pieejams"
+
+msgid "Invalid VPN connection list"
+msgstr "Nederīgs VPN savienojumu saraksts"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN savienojuma nosaukumam jābūt ne garākam par 64 rakstzīmēm"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN beigu punkts nav derīgs resursdatora nosaukums vai adrese"
+
+msgid "Not a VPN action"
+msgstr "Nav VPN darbība"
+
+msgid "Boot configuration is busy"
+msgstr "Startēšanas konfigurācija ir aizņemta"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "Startēšanas nodalījumā nav atrasts neviens startēšanas ieraksts"
+
+msgid "This boot loader has no menu to show"
+msgstr "Šajā startētājprogrammā nav menu ko rādīt"
+
+msgid "Monitor worker is unavailable"
+msgstr "Monitora fona process neizdevās"
+
+msgid "Missing monitor worker output"
+msgstr "Monitora fona process neizdevās"
+
+msgid "Monitor worker output failed"
+msgstr "Monitora fona process neizdevās"
+
+msgid "Monitor worker failed"
+msgstr "Monitora fona process neizdevās"
+
+msgid "Invalid monitor worker response"
+msgstr "Nederīga autentifikācijas atbilde"
+
+msgid "Monitor hardware access requires root"
+msgstr "Piekļuvei monitora aparatūrai ir nepieciešams root"
+
+msgid "Invalid monitor request"
+msgstr "Nederīgs režīms"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "Monitors atgrieza nederīgu spilgtuma diapazonu"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "Monitoram šai funkcijai nav rakstāmas vadīklas"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "Vērtība ir ārpus atbalstītā monitora vadīklas diapazona"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "Monitors tika atvienots vai mainījās tā identitāte"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "Monitors nepiemēroja pieprasīto spilgtumu"
+
+msgid "This profile does not match the selected display"
+msgstr "Šis profils neatbilst izvēlētajam displejam"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "Profilā ir atkārtota monitora funkcija"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "Profilā ir funkcija, ko nevar atjaunot"
+
+msgid "A driver operation is already running"
+msgstr "Iestatījumu serviss jau darbojas"
+
+msgid "PC setup is not pending"
+msgstr "Datora iestatīšana nav gaidāma"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "NVIDIA initramfs sagatavošanai uz x86_64 ir nepieciešams root"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "Trūkst NVIDIA kodola"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "Nederīga vienuma pakalpojums vai ceļš"
+
+msgid "Invalid initramfs path"
+msgstr "Nederīga vienuma pakalpojums vai ceļš"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "Trūkst NVIDIA initramfs"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA startēšanas ierakstu pārvietošanai ir nepieciešams root"
+
+msgid "No GRUB configuration was found"
+msgstr "Startēšanas konfigurācija ir aizņemta"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "Pirms GPU atbloķēšanas maiņas instalējiet NVIDIA draiveri"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "Startēšanas ieraksti neizskatās pēc UFlinux konfigurācijas"
+
+msgid "The boot menu generator produced no entries"
+msgstr "Startēšanas izvēlnes ģenerators neizveidoja nevienu ierakstu"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "Nevarēja atrast NVIDIA Standard startēšanas ierakstu"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA startēšanas ierakstos ir nederīgs GPU atbloķēšanas mērķis"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "Šai darbībai nav definēts atļaujas noteikums"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "Administratora atļauja noraidīta vai atcelta"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "Sistēmas serviss ir jāaktivizē ar D-Bus kā root"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "Pirms pulksteja iestatīšanas izslēdziet automātisko laiku"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "Datumam ir jābūt no 1970 līdz 9999 gadam"
+
+msgid "The kernel rejected the clock change"
+msgstr "Kodols noraidīja pulksteja maiņu"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux lejupielādēs NVIDIA draiveri. Pēc iestatīšanas restartējiet, lai to "
-"izmantotu. Standarta kodols paliek pieejams palaišanas izvēlnē."
+"Lietojiet 1–32 baitu SSID un 8–63 rakstzīmļu paroli, vai atvērtam tīklam "
+"paroli nelietojiet"
+
+msgid "Unknown operation"
+msgstr "Nezināma darbība"
+
+msgid "Choose an installed IANA timezone"
+msgstr "Izvēlieties instalēto IANA laika joslu"
+
+msgid "Timezone data is unavailable"
+msgstr "Skaņa nav pieejama"
+
+msgid "Unknown timezone"
+msgstr "Nezināma darbība"
+
+msgid "Invalid timezone data"
+msgstr "Nederīgi laika joslas dati"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "Aizsargātajam stāvokļa katalogam nav jābūt simboliskajai saitei"
+
+msgid "Invalid certificate path"
+msgstr "Nederīga vienuma pakalpojums vai ceļš"
+
+msgid "Invalid protected certificate identifier"
+msgstr "Nederīgs aizsargātā sertifikāta identifikators"
+
+msgid "Power management is busy"
+msgstr "Barošanas pārvaldība ir aizņemta"
+
+msgid "TLP is not installed"
+msgstr "TLP nav instalēts"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP neziņoja par pieprasīto barošanas profilu"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr ""
+"Miega režīms šajā sistēmā nav pieejams; izvēlieties Izslēgt vai Neveikt neko"
+
+msgid "Suspend is unavailable on this system"
+msgstr "Miega režīms šajā sistēmā nav pieejams"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "Nevarēja pārbaudīt sistēmas barošanas inhibitorus"
+
+msgid "A running application is blocking this power action"
+msgstr "Darbojošies lietojumprogramma bloķē šo barošanas darbību"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "Šajā attēlā trūkst CUPS testa lapas"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "Lietojiet 1 līdz 127 rakstzīmļu drukātāja nosaukumu"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "Drukātāja nosaukumam jāsākas ar burtu vai ciparu"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr ""
+"Drukātāja nosaukumā lietojiet tikai burtus, ciparus, punktu, pasvītrojumu "
+"vai defisi"
+
+msgid "The device address is not usable"
+msgstr "Ierīces adresi nevar izmantot"
+
+msgid "Choose a supported device address from the list"
+msgstr "Sarakstā izvēlieties atbalstītu ierīces adresi"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS noraidīja drukātāju. Pārbaudiet adresi un mēģiniet vēlreiz"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "Nevar sagatavot skenera konfigurāciju"
+
+msgid "Invalid ConnMan service list"
+msgstr "Nederīgs VPN savienojumu saraksts"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "Katram savienojumam tiek atbalstīti ne vairāk kā 32 papildu maršruti"
+
+msgid "Route worker unavailable"
+msgstr "Tīkls nav pieejams"
+
+msgid "Route worker failed"
+msgstr "Monitora fona process neizdevās"
+
+msgid "Simulated authorization loss"
+msgstr "Iedomāta atļaujas zaudēšana"
+
+msgid "Invalid network interface"
+msgstr "Nederīga pārsūtīšana"
+
+msgid "Network interface disappeared"
+msgstr "Tīkla saskarne pazuda"
+
+msgid "Invalid route"
+msgstr "Nederīgs režīms"
+
+msgid "Invalid prefix"
+msgstr "Nederīgs maršruta prefikss"
+
+msgid "Invalid gateway"
+msgstr "IPv4 vārteja"
+
+msgid "No route acknowledgement received"
+msgstr "Maršruta apstiprinājums netika saņemts"
+
+msgid "An equivalent route already exists"
+msgstr "Līdzvērtīgs maršruts jau eksistē"
+
+msgid "Install UFlinux on this computer"
+msgstr "Instalēt UFlinux šajā datorā"
+
+#~ msgid "Refresh"
+#~ msgstr "Atsvaidzināt"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "Dibinājuma sadaļai ir jābūt FAT32"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC ir nepieciešama PReP dibinājuma sadaļa"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "Diskā nav saderīga BIOS dibinājuma izkārtojuma"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr ""
+#~ "Izvēlieties atsevišķas saderīgas saknes un palaišanas partīcijas uz "
+#~ "izvēlētā diska"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "Izvēlieties sagatavoto saknes partīciju"
+
+#~ msgid "Root filesystem"
+#~ msgstr "Saknes failu sistēma"
+
+#~ msgid "Root and boot"
+#~ msgstr "Sakne un palaišana"
+
+#~ msgid "Root partition"
+#~ msgstr "Saknes sadaļa"
+
+#~ msgid "Boot partition"
+#~ msgstr "Palaišanas sadaļa"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "Palaišanas faili un palaišanas ielādes sektori var tikt aizstāti."
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "Izmantot sagatavotos partīcijas"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Rakstiet šeit, lai pārbaudītu tastatūru"
+
+#~ msgid "Scan for networks"
+#~ msgstr "Meklēt tīklus"
+
+#~ msgid "Power Off"
+#~ msgstr "Izslēgt"

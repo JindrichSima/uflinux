@@ -42,6 +42,11 @@ fn control(id: &str, label: &str, value: &str, options: &[&str]) -> Control {
 fn info(id: &str, label: &str, value: impl ToString) -> Control {
     control(id, label, &value.to_string(), &[])
 }
+/// Flags a label or value the Settings window translates when it draws the
+/// control; the daemon itself only ships the English text.
+pub(crate) const fn mark(text: &'static str) -> &'static str {
+    text
+}
 fn main() -> Result<()> {
     let result = execute();
     if let Err(err) = &result
@@ -59,7 +64,7 @@ fn execute() -> Result<()> {
             "set" | "probe" | "notify" | "unlock" | "activity"
         )
     {
-        return Err("Unknown request".into());
+        return Err(crate::mark("Unknown request").into());
     }
     settings_core::validate::bluetooth_device(&request.device)?;
     let controls = match request.profile.as_str() {

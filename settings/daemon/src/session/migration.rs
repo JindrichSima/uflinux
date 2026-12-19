@@ -52,7 +52,7 @@ fn parse(xml: &str) -> Result<Element> {
         match reader.read_event().map_err(|e| e.to_string())? {
             Event::Start(tag) => {
                 if stack.len() > 64 {
-                    return Err("XML nesting limit".into());
+                    return Err(crate::mark("XML nesting limit").into());
                 }
                 let mut node = Element {
                     name: String::from_utf8_lossy(tag.name().as_ref()).to_lowercase(),
@@ -90,7 +90,7 @@ fn parse(xml: &str) -> Result<Element> {
                 stack.last_mut().unwrap().text.push_str(&value);
             }
             Event::DocType(_) => {
-                return Err("unsupported XML declaration or text encoding".into());
+                return Err(crate::mark("unsupported XML declaration or text encoding").into());
             }
             Event::Eof => break,
             _ => {}
@@ -100,7 +100,7 @@ fn parse(xml: &str) -> Result<Element> {
         || stack[0].children.len() != 1
         || stack[0].children[0].name != "labwc_config"
     {
-        return Err("expected one complete labwc_config document".into());
+        return Err(crate::mark("expected one complete labwc_config document").into());
     }
     Ok(stack.remove(0).children.remove(0))
 }
@@ -115,7 +115,7 @@ fn shortcut(node: &Element) -> Result<(String, Value)> {
             "A" => "Alt",
             "S" => "Shift",
             "C" => "Ctrl",
-            _ => return Err("unsupported modifier".into()),
+            _ => return Err(crate::mark("unsupported modifier").into()),
         };
     }
     keys.push(sym);
@@ -131,7 +131,7 @@ fn shortcut(node: &Element) -> Result<(String, Value)> {
             | "Shift_L"
             | "Shift_R"
     ) {
-        return Err("Pila combines left and right modifier taps".into());
+        return Err(crate::mark("Pila combines left and right modifier taps").into());
     }
     let actions: Vec<_> = node
         .children
@@ -139,7 +139,7 @@ fn shortcut(node: &Element) -> Result<(String, Value)> {
         .filter(|n| n.name == "action")
         .collect();
     let [a] = actions.as_slice() else {
-        return Err("requires a single action".into());
+        return Err(crate::mark("requires a single action").into());
     };
     let name = a.get("name");
     let arg = match name {
@@ -147,7 +147,7 @@ fn shortcut(node: &Element) -> Result<(String, Value)> {
             a.check(&["name", "command"])?;
             let args = glib::shell_parse_argv(a.get("command")).map_err(|e| e.to_string())?;
             if args.is_empty() {
-                return Err("missing command".into());
+                return Err(crate::mark("missing command").into());
             }
             // Pila uses sh -c. Quote each original argv element independently.
             let argv = args
@@ -167,7 +167,7 @@ fn shortcut(node: &Element) -> Result<(String, Value)> {
             } else if name == "SnapToEdge" && matches!(d, "left" | "right" | "top" | "bottom") {
                 format!("snap-{d}")
             } else {
-                return Err("unsupported direction or wrap".into());
+                return Err(crate::mark("unsupported direction or wrap").into());
             }
         }
         "GoToDesktop" | "SendToDesktop" => {
@@ -181,7 +181,7 @@ fn shortcut(node: &Element) -> Result<(String, Value)> {
                     }
                 }
                 n if n.parse::<u8>().is_ok_and(|v| (1..=4).contains(&v)) => n,
-                _ => return Err("unsupported workspace".into()),
+                _ => return Err(crate::mark("unsupported workspace").into()),
             };
             if name == "GoToDesktop" {
                 format!("workspace {target}")
@@ -232,21 +232,21 @@ fn rule(node: &Element) -> Result<Value> {
     for (key, to) in [("identifier", "app-id"), ("title", "title")] {
         let v = node.get(key);
         if v.contains(['?', '[', ']', '\\']) || (v.is_empty() && node.attrs.contains_key(key)) {
-            return Err("unsupported matcher".into());
+            return Err(crate::mark("unsupported matcher").into());
         }
         if !v.is_empty() {
             out.insert(to.into(), v.into());
         }
     }
     if out.is_empty() {
-        return Err("missing window matcher".into());
+        return Err(crate::mark("missing window matcher").into());
     }
     out.insert("ignore-case".into(), true.into());
     if !node.get("serverdecoration").is_empty() {
         let value = match node.get("serverdecoration") {
             "yes" | "true" => true,
             "no" | "false" => false,
-            _ => return Err("unsupported decoration".into()),
+            _ => return Err(crate::mark("unsupported decoration").into()),
         };
         out.insert("title-bar".into(), value.into());
     }

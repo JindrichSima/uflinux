@@ -1,4 +1,9 @@
 //! One finite batch of visible windows. Dropping the request cancels any remaining work.
+/// Flags a label this file hands straight to a GTK setter, so the message
+/// extractor still picks it up; the label is translated at `tr` time.
+const fn mark(text: &str) -> &str {
+    text
+}
 use crate::wayland_capture::Client;
 use std::{
     sync::{
@@ -79,7 +84,7 @@ fn run(
             Err(std::sync::TryLockError::WouldBlock) => {
                 std::thread::sleep(Duration::from_millis(5))
             }
-            Err(_) => return Err("Capture worker stopped".into()),
+            Err(_) => return Err(mark("Capture worker stopped").into()),
         }
     };
     let mut client = Client::connect(&cancel)?;

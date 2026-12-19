@@ -108,7 +108,7 @@ fn settings_window() {
     for scheme in [theme::DARK, theme::LIGHT] {
         snapshot.appearance.color_scheme = scheme.into();
         app.receive_snapshot(&snapshot);
-        for &(page, _) in PAGES {
+        for &(page, _, _) in PAGES {
             eprintln!("{scheme} {page}");
             app.open_page(page);
             settle();
@@ -138,8 +138,12 @@ fn settings_window() {
                 assert_ne!(badges[1], badges[2]);
             }
             if page == "displays" {
-                assert!(find(&root, &|w| w.downcast_ref::<gtk::Label>().is_some_and(|label|
-                    label.text() == "Studio monitor (card0-DP-2)")).is_some());
+                assert!(
+                    find(&root, &|w| w.downcast_ref::<gtk::Label>().is_some_and(
+                        |label| label.text() == "Studio monitor (card0-DP-2)"
+                    ))
+                    .is_some()
+                );
             }
             if page == "power" {
                 let profile = find(&root, &|w| {

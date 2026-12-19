@@ -20,12 +20,12 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     );
     let (status_group, body) = status(app, &headline);
     parent.append(&status_group);
-    let settings = group(parent, "");
+    let settings = group(parent, NO_TEXT);
     let moon = subpage(
         app,
         &settings,
         "Moonlight",
-        "Pair devices and manage streaming clients",
+        mark("Pair devices and manage streaming clients"),
         "input-gaming-symbolic",
         |app, parent| parent.append(&moonlight(app)),
     );
@@ -34,7 +34,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         app,
         &advanced,
         "Connectivity",
-        "Remote Desktop and web ports",
+        mark("Remote Desktop and web ports"),
         "network-wired-symbolic",
         |app, parent| parent.append(&connectivity(app)),
     );
@@ -42,7 +42,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         app,
         &advanced,
         "Certificate",
-        "TLS certificate and private key",
+        mark("TLS certificate and private key"),
         "security-high-symbolic",
         |app, parent| parent.append(&certificate(app)),
     );
@@ -50,7 +50,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         app,
         &advanced,
         "Codecs",
-        "Video compression and hardware acceleration",
+        mark("Video compression and hardware acceleration"),
         "camera-video-symbolic",
         |app, parent| parent.append(&codec_section(app)),
     );
@@ -60,19 +60,22 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         body.set_visible(state.rdp.installed);
         advanced.set_visible(state.rdp.installed);
         sessions.set_visible(state.rdp.installed || state.rdp.moonlight.installed);
-        moon.set_subtitle(if state.rdp.moonlight.listening {
-            "Ready for pairing"
-        } else if state.rdp.moonlight.installed {
-            "Pair devices and manage streaming clients"
-        } else {
-            "Install uflinux-rds-moonlight to stream games"
-        });
+        moon.set_subtitle(
+            tr(if state.rdp.moonlight.listening {
+                mark("Ready for pairing")
+            } else if state.rdp.moonlight.installed {
+                mark("Pair devices and manage streaming clients")
+            } else {
+                mark("Install uflinux-rds-moonlight to stream games")
+            })
+            .as_str(),
+        );
     });
 }
 
 fn moonlight(app: &Rc<App>) -> Group {
     let group = group_box("Moonlight (GameStream)");
-    let status = description("");
+    let status = description(NO_TEXT);
     group.append(&status);
     let controls = column();
     group.append(&controls);
@@ -80,7 +83,7 @@ fn moonlight(app: &Rc<App>) -> Group {
         app,
         Surface::Full,
         &controls,
-        "Enable Moonlight",
+        mark("Enable Moonlight"),
         |state| state.rdp.moonlight.enabled,
         |enabled| Action::RdpSystem {
             operation: RdpSystemAction::MoonlightEnable { enabled },
@@ -89,7 +92,7 @@ fn moonlight(app: &Rc<App>) -> Group {
 
     let pairing = column();
     controls.append(&pairing);
-    let pin = description("");
+    let pin = description(NO_TEXT);
     let show_pin = gtk::Button::with_label(&crate::widgets::tr("Show PIN"));
     pairing.append(&show_pin);
     pairing.append(&pin);
@@ -97,7 +100,7 @@ fn moonlight(app: &Rc<App>) -> Group {
     pairing.append(&refresh);
     let refresh_status = gtk::Button::with_label(&crate::widgets::tr("Refresh status"));
     controls.append(&refresh_status);
-    let detail = description("");
+    let detail = description(NO_TEXT);
     controls.append(&detail);
     let pending = column();
     pairing.append(&pending);
@@ -113,7 +116,8 @@ fn moonlight(app: &Rc<App>) -> Group {
             let result = bus::execute(&Action::RdpSystem { operation: RdpSystemAction::MoonlightPin {} }).await;
             if let (Ok(reply), Some(label)) = (&result, label.upgrade()) {
                 let code = reply["pin"].as_str().unwrap_or_default();
-                let message = format!("Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin {code}.");
+                let message = tr("Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin {code}.")
+                    .replace("{code}", code);
                 label.set_text(&message);
                 let label = label.downgrade();
                 glib::timeout_add_local_once(std::time::Duration::from_secs(60), move || {
@@ -130,25 +134,27 @@ fn moonlight(app: &Rc<App>) -> Group {
     let weak = Rc::downgrade(app);
     refresh.connect_clicked(move |_| moonlight_action(&weak, RdpSystemAction::MoonlightRefresh {}));
     let weak = Rc::downgrade(app);
-    refresh_status.connect_clicked(move |_| {
-        moonlight_action(&weak, RdpSystemAction::MoonlightRefresh {})
-    });
+    refresh_status
+        .connect_clicked(move |_| moonlight_action(&weak, RdpSystemAction::MoonlightRefresh {}));
 
     let weak = Rc::downgrade(app);
     let old_pairing = RefCell::new(None);
     app.bind_for(Surface::Full, &group, move |state| {
         let live = &state.rdp.moonlight;
-        status.set_text(if live.listening {
-            "Ready for Moonlight connections"
-        } else if live.starting {
-            "Starting Wolf"
-        } else if live.enabled || live.error.is_some() {
-            "Wolf unavailable"
-        } else if live.installed {
-            "Moonlight is off"
-        } else {
-            "Install uflinux-rds-moonlight to use Moonlight."
-        });
+        status.set_text(
+            tr(if live.listening {
+                mark("Ready for Moonlight connections")
+            } else if live.starting {
+                mark("Starting Wolf")
+            } else if live.enabled || live.error.is_some() {
+                mark("Wolf unavailable")
+            } else if live.installed {
+                mark("Moonlight is off")
+            } else {
+                mark("Install uflinux-rds-moonlight to use Moonlight.")
+            })
+            .as_str(),
+        );
         controls.set_visible(live.installed);
         pairing.set_visible(live.listening);
         refresh_status.set_visible(!live.listening && !live.starting);
@@ -168,10 +174,9 @@ fn moonlight(app: &Rc<App>) -> Group {
             clients.remove(&child);
         }
         for request in &live.pending {
-            pending.append(&description(&format!(
-                "Pairing request from {}",
-                request.client_ip
-            )));
+            pending.append(&description(
+                &tr("Pairing request from {client}").replace("{client}", &request.client_ip),
+            ));
             let entry = gtk::Entry::builder()
                 .placeholder_text(crate::widgets::tr("PIN shown in Moonlight"))
                 .max_length(4)
@@ -196,7 +201,8 @@ fn moonlight(app: &Rc<App>) -> Group {
         }
         for client in &live.clients {
             let client = client.client_id.clone();
-            let button = gtk::Button::with_label(&format!("Revoke client {client}"));
+            let button =
+                gtk::Button::with_label(&tr("Revoke client {client}").replace("{client}", &client));
             let weak = weak.clone();
             button.connect_clicked(move |_| {
                 moonlight_action(
@@ -226,7 +232,7 @@ fn moonlight_action(app: &Weak<App>, operation: RdpSystemAction) {
 /// Headline, the "not installed" explanation and the last broker error. The second
 /// column holds the service switch and is hidden together with the other sections.
 fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     let problem = note("");
     problem.set_visible(false);
     group.append(&problem);
@@ -236,14 +242,12 @@ fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
         let rdp = &state.rdp;
         if let Some(label) = target.upgrade() {
             label.set_text(&if !rdp.installed {
-                "The Remote Desktop service is not installed on this system.".into()
+                tr("The Remote Desktop service is not installed on this system.").into()
             } else if rdp.enabled {
-                format!(
-                    "Remote Desktop is on, accepting connections on port {}.",
-                    rdp.rdp_port
-                )
+                tr("Remote Desktop is on, accepting connections on port {port}.")
+                    .replace("{port}", &rdp.rdp_port.to_string())
             } else {
-                "Remote Desktop is off.".into()
+                tr("Remote Desktop is off.").into()
             });
         }
         if let Some(label) = trouble.upgrade() {
@@ -278,7 +282,7 @@ fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
 
 /// RDP port, browser client, its port, and HTTPS.
 fn connectivity(app: &Rc<App>) -> Group {
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     group.append(&description(
         "Both ports are reachable from every network this machine is joined to, so a non-standard port only hides the service.",
     ));
@@ -288,12 +292,12 @@ fn connectivity(app: &Rc<App>) -> Group {
 
     let (rdp_port, _) = port_field(
         &group,
-        "RDP port",
+        mark("RDP port"),
         &app.state.borrow().rdp.rdp_port.to_string(),
     );
     let (web_port, web_row) = port_field(
         &group,
-        "Browser client port",
+        mark("Browser client port"),
         &app.state.borrow().rdp.web_port.to_string(),
     );
 
@@ -310,7 +314,9 @@ fn connectivity(app: &Rc<App>) -> Group {
         });
     }
     let apply = gtk::Button::with_label(&tr("Apply"));
-    apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr("Apply port settings"))]);
+    apply.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
+        "Apply port settings",
+    ))]);
     let target = apply.downgrade();
     let ports = (rdp_port.downgrade(), web_port.downgrade());
     let owner = Rc::downgrade(app);
@@ -378,7 +384,7 @@ fn connectivity(app: &Rc<App>) -> Group {
         app,
         Surface::Full,
         &group,
-        "Browser client",
+        mark("Browser client"),
         |s| s.rdp.web_enabled,
         move |enabled| {
             let current = published
@@ -399,7 +405,7 @@ fn connectivity(app: &Rc<App>) -> Group {
         app,
         Surface::Full,
         &group,
-        "HTTPS for the browser client",
+        mark("HTTPS for the browser client"),
         |s| s.rdp.https,
         |enabled| Action::SetRdpHttps { enabled },
     );
@@ -436,7 +442,7 @@ fn connectivity(app: &Rc<App>) -> Group {
 
 /// Certificate source, the two custom paths, and the privileged apply step.
 fn certificate(app: &Rc<App>) -> Group {
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     group.append(&description(
         "The certificate is what browser clients see when they connect. A self-signed certificate shows a warning the first time each browser is used.",
     ));
@@ -454,8 +460,8 @@ fn certificate(app: &Rc<App>) -> Group {
     let (certificate, cert_row) = path_field(
         app,
         &group,
-        "Certificate file",
-        "Choose certificate",
+        mark("Certificate file"),
+        mark("Choose certificate"),
         app.state
             .borrow()
             .rdp
@@ -466,8 +472,8 @@ fn certificate(app: &Rc<App>) -> Group {
     let (key, key_row) = path_field(
         app,
         &group,
-        "Private key file",
-        "Choose private key",
+        mark("Private key file"),
+        mark("Choose private key"),
         app.state
             .borrow()
             .rdp
@@ -521,7 +527,9 @@ fn certificate(app: &Rc<App>) -> Group {
         let certificate = field_text(&cert).trim().to_string();
         let key_path = field_text(&private).trim().to_string();
         if custom && (certificate.is_empty() || key_path.is_empty()) {
-            app.error("A certificate file and a private key file are both required");
+            app.error(mark(
+                "A certificate file and a private key file are both required",
+            ));
             return;
         }
         app.error("");
@@ -619,7 +627,7 @@ fn certificate(app: &Rc<App>) -> Group {
 
 /// Encoder policy for the host and what the probe found.
 fn codec_section(app: &Rc<App>) -> Group {
-    let group = group_box("");
+    let group = group_box(NO_TEXT);
     group.append(&description(
         "H.264 gives the smoothest picture but only native clients use it. A browser client never negotiates H.264 and always falls back to QOI or RemoteFX.",
     ));
@@ -647,7 +655,7 @@ fn codec_section(app: &Rc<App>) -> Group {
         &group,
         &draft,
         &send,
-        "Allow H.264",
+        mark("Allow H.264"),
         |codecs| codecs.allow_h264,
         |codecs, value| codecs.allow_h264 = value,
     );
@@ -656,7 +664,7 @@ fn codec_section(app: &Rc<App>) -> Group {
         &group,
         &draft,
         &send,
-        "Allow RemoteFX",
+        mark("Allow RemoteFX"),
         |codecs| codecs.allow_remotefx,
         |codecs, value| codecs.allow_remotefx = value,
     );
@@ -701,17 +709,19 @@ fn codec_section(app: &Rc<App>) -> Group {
         }
     });
 
-    let device = description("");
+    let device = description(NO_TEXT);
     group.append(&device);
     let target = device.downgrade();
     app.bind_for(Surface::Full, &device, move |state| {
         if let Some(label) = target.upgrade() {
             label.set_text(&match state.rdp.codecs.detected_device.as_deref() {
-                Some(device) => format!("Hardware encoder detected: {device}."),
-                None => {
-                    "No hardware encoder found. H.264 uses the software encoder, which costs CPU."
-                        .into()
+                Some(device) => {
+                    tr(mark("Hardware encoder detected: {device}.")).replace("{device}", device)
                 }
+                None => tr(
+                    "No hardware encoder found. H.264 uses the software encoder, which costs CPU.",
+                )
+                .into(),
             });
         }
     });
@@ -728,9 +738,9 @@ fn codec_section(app: &Rc<App>) -> Group {
 /// Session limit and the live roster.
 fn session_section(app: &Rc<App>) -> Group {
     let group = group_box("Sessions");
-    group.set_description(Some(
-        &crate::widgets::tr("Each session runs a separate desktop and uses additional memory."),
-    ));
+    group.set_description(Some(&crate::widgets::tr(
+        "Each session runs a separate desktop and uses additional memory.",
+    )));
     let limit = gtk::SpinButton::with_range(1., f64::from(MAX_RDP_SESSIONS), 1.);
     limit.set_increments(1., 1.);
     limit.set_value(f64::from(app.state.borrow().rdp.max_sessions));
@@ -814,9 +824,9 @@ fn session_section(app: &Rc<App>) -> Group {
         }
         for session in &state.rdp.moonlight.sessions {
             let client_state = match session.state.as_str() {
-                "connected" => "Connected",
-                "disconnected" => "Waiting for reconnect",
-                _ => "Waiting for login",
+                "connected" => tr("Connected"),
+                "disconnected" => tr("Waiting for reconnect"),
+                _ => tr("Waiting for login"),
             };
             let name = session.username.as_deref().unwrap_or("Moonlight");
             let button = gtk::Button::with_label(&crate::widgets::tr("End session"));
@@ -843,15 +853,14 @@ fn session_section(app: &Rc<App>) -> Group {
 /// button.
 fn session_row(app: &Rc<App>, session: &RdpSession) -> adw::ActionRow {
     let transport = if session.web {
-        "Browser client"
+        mark("Browser client")
     } else {
-        "Native client"
+        mark("Native client")
     };
-    let mut line = format!(
-        "{transport} · {} · connected {}",
-        session.codec.label(),
-        duration_text(session.connected_since_secs)
-    );
+    let mut line = tr(mark("{transport} · {codec} · connected {since}"))
+        .replace("{transport}", transport)
+        .replace("{codec}", session.codec.label())
+        .replace("{since}", &duration_text(session.connected_since_secs));
     if let Some(detail) = session.codec_detail.as_deref() {
         line = format!("{line} · {detail}");
     }

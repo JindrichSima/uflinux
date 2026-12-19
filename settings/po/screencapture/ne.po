@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-screencapture\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Nepali\n"
@@ -10,6 +11,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "विन्डो दूरी 0 देखि 128 पिक्सेल बीच हुनुपर्छ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
@@ -20,6 +24,18 @@ msgstr "विण्डो (स्क्रिनसट मात्र)"
 
 msgid "Area"
 msgstr "क्षेत्र"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "पावर-सेभर, सन्तुलित वा प्रदर्शन रोज्नुहोस्"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations का लागि off वा auto रोज्नुहोस्"
+
+msgid "Choose boot-menu show or hide"
+msgstr "बुट मेनु देखाउने वा लुकाउने रोज्नुहोस्"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu का लागि menu वा hidden रोज्नुहोस्"
 
 msgid "Recorder exited before the request finished"
 msgstr "अनुरोध पूरा हुनुअघि रिकार्डर बाहिरियो"
@@ -33,14 +49,17 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Window is for screenshots only (default: from settings)\n"
+"  --target screen|window|area   Window is for screenshots only (default: "
+"from settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
 "  -h, --help                    Show this help\n"
 "\n"
-"Screenshots and recordings use the folder configured in Settings. With Window\n"
-"selected there, recording asks for an area. Control recording from the taskbar."
+"Screenshots and recordings use the folder configured in Settings. With "
+"Window\n"
+"selected there, recording asks for an area. Control recording from the "
+"taskbar."
 msgstr ""
 "uflinux-screencapture - स्क्रिनसट र स्क्रिन रेकर्डिङ\n"
 "\n"
@@ -50,7 +69,8 @@ msgstr ""
 "  uflinux-screencapture --record [विकल्पहरू]       रेकर्डिङ सुरु गर्नुहोस्\n"
 "\n"
 "विकल्पहरू:\n"
-"  --target screen|window|area   विण्डो स्क्रिनसटका लागि मात्र हो (पूर्वनिर्धारित: सेटिङबाट)\n"
+"  --target screen|window|area   विण्डो स्क्रिनसटका लागि मात्र हो (पूर्वनिर्धारित: "
+"सेटिङबाट)\n"
 "  --delay SECONDS               क्याप्चर गर्नुअघि थप ढिलाइ (अधिकतम 30)\n"
 "  --stop                        सक्रिय रेकर्डिङ रोक्नुहोस्\n"
 "  --silent                      असफलतामा सूचना देखाउनुहोस् न\n"
@@ -59,8 +79,22 @@ msgstr ""
 "स्क्रिनसट र रेकर्डिङ सेटिङमा सेट गरिएको फोल्डर प्रयोग गर्छन्। त्यहाँ विण्डो\n"
 "छानिएको भए, रेकर्डिङले क्षेत्रको अनुरोध गर्छ। टास्कबारबाट रेकर्डिङ नियन्त्रण गर्नुहोस्।"
 
+msgid "Screen recording"
+msgstr "स्क्रिन रेकर्डिङ"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "कुनै WebM हार्डवेयर एन्कोडर उपलब्ध नभएकोले MP4 को रूपमा सुरक्षित गर्दै।"
+
 msgid "--delay needs a value"
 msgstr "--delay लाई मान चाहिन्छ"
+
+#, rust-format
+msgid "invalid delay: {value}"
+msgstr "अमान्य ढिलाइ: {value}"
+
+#, rust-format
+msgid "delay must be at most {max} seconds"
+msgstr "ढिलाइ बढीमा {max} सेकेन्ड हुनुपर्छ"
 
 msgid "--target needs a value"
 msgstr "--target लाई मान चाहिन्छ"
@@ -101,10 +135,3 @@ msgstr "पर्दा क्याप्चर"
 
 msgid "Take a screenshot or record the screen"
 msgstr "स्क्रिनसट लिनुहोस् वा पर्दा रेकर्ड गर्नुहोस्"
-
-msgid "Screen recording"
-msgstr "स्क्रिन रेकर्डिङ"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr ""
-"कुनै WebM हार्डवेयर एन्कोडर उपलब्ध नभएकोले MP4 को रूपमा सुरक्षित गर्दै।"

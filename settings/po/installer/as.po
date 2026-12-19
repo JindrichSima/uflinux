@@ -12,6 +12,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Restart"
+msgstr "পুনৰ আৰম্ভ কৰা"
+
+msgid "Shut down"
+msgstr "শাট ডাউন কৰা"
+
+msgid "Installer request too large"
+msgstr "ইনষ্টলাৰ অনুৰোধ অতি ডাঙৰ"
+
+msgid "Another UFlinux installation is already running"
+msgstr "আন এটা UFlinux ইনষ্টলেচন ইতিমধ্যে চলি আছে"
+
 msgid "Unsupported drive"
 msgstr "অসমৰ্থিত ড্ৰাইভ"
 
@@ -30,18 +42,6 @@ msgstr "ড্ৰাইভৰ উপলব্ধতা যাচাই কৰি
 msgid "Invalid installer request"
 msgstr "অবৈধ ইনষ্টলাৰ অনুৰোধ"
 
-msgid "The boot partition must be FAT32"
-msgstr "বুট পাৰ্টিছনটো অৱশ্যে FAT32 হ’ব লাগিব"
-
-msgid "PowerPC requires a PReP boot partition"
-msgstr "PowerPC-ৰ বাবে এটা PReP বুট পাৰ্টিছন প্ৰয়োজন"
-
-msgid "Cannot inspect BIOS partitions"
-msgstr "BIOS পাৰ্টিছনসমূহ পৰীক্ষা কৰিব নোৱাৰি"
-
-msgid "The drive has no compatible BIOS boot layout"
-msgstr "ড্ৰাইভটোৰ কোনো সংগতিপূৰ্ণ BIOS বুট লেআউট নাই"
-
 msgid "Disk changed since review; review storage again"
 msgstr "পৰ্যালোচনাৰ পিছত ডিস্ক সলনি হৈছে; ষ্টৰেজ পুনৰ পৰ্যালোচনা"
 
@@ -53,9 +53,6 @@ msgstr "লক্ষ্য পাৰ্টিছনটো সলনি হ'ল"
 
 msgid "Unsupported filesystem"
 msgstr "অসমৰ্থিত ফাইলছিষ্টেম"
-
-msgid "Another UFlinux installation is already running"
-msgstr "আন এটা UFlinux ইনষ্টলেচন ইতিমধ্যে চলি আছে"
 
 msgid "The installer backend requires the UFlinux live session"
 msgstr "ইনষ্টলাৰ বেকেণ্ডই UFlinux লাইভ চেছনৰ প্ৰয়োজন"
@@ -96,9 +93,6 @@ msgstr "ইনষ্টলেচন সমাপ্ত কৰা হৈছে"
 msgid "Installation complete"
 msgstr "ইনষ্টলেচন সম্পূৰ্ণ"
 
-msgid "Installer request too large"
-msgstr "ইনষ্টলাৰ অনুৰোধ অতি ডাঙৰ"
-
 msgid "Invalid backend operation"
 msgstr "অবৈধ বেকেণ্ড অপাৰেচন"
 
@@ -133,15 +127,11 @@ msgstr "অসমৰ্থিত আৰ্কিটেকচাৰ বা ফা
 msgid "Select a drive with room for an 8 GiB root and the boot partitions"
 msgstr "8 GiB ৰুট আৰু বুট পাৰ্টিছনসমূহৰ বাবে ঠাই থকা এটা ড্ৰাইভ বাছনি কৰক"
 
-msgid ""
-"Select separate compatible root and boot partitions on the selected disk"
-msgstr "বাছনি কৰা ডিস্কত পৃথক, সংগতিপূৰ্ণ ৰুট আৰু বুট পাৰ্টিছন বাছনি কৰক"
+msgid "Unsupported storage mode"
+msgstr "অসমৰ্থিত ষ্ট’ৰেজ মোড"
 
 msgid "Select an available drive"
 msgstr "উপলব্ধ এটা ড্ৰাইভ বাছনি কৰক"
-
-msgid "Select a prepared root partition"
-msgstr "প্ৰস্তুত ৰুট পাৰ্টিছন বাছনি কৰক"
 
 msgid "Choose a valid region and keyboard layout"
 msgstr "এটা বৈধ অঞ্চল আৰু কীবোৰ্ড লেআউট বাছনি কৰক"
@@ -162,14 +152,14 @@ msgstr "ডিস্ক"
 msgid "Installation method"
 msgstr "ইনষ্টলেচন পদ্ধতি"
 
-msgid "Root filesystem"
-msgstr "ৰুট ফাইলচিষ্টেম"
+msgid "Erase disk and install UFlinux"
+msgstr "ডিস্ক মচি পেলোৱা আৰু UFlinux ইনষ্টল কৰা"
+
+msgid "System and home share available space on separate XFS thin volumes."
+msgstr "প্ৰণালী আৰু হোম পৃথক XFS থিন ভলিউমত উপলব্ধ ঠাই ভাগ কৰে।"
 
 msgid "Boot layout"
 msgstr "বুট বিন্যাস"
-
-msgid "Root and boot"
-msgstr "ৰুট আৰু বুট"
 
 msgid "EFI system partition (1 GiB)"
 msgstr "EFI ছিষ্টেম পাৰ্টিছন (1 GiB)"
@@ -206,11 +196,18 @@ msgid "None"
 msgstr "ৰিক্ত"
 
 msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux-য়ে NVIDIA ড্ৰাইভাৰ ডাউনল’ড কৰিব। ইয়াক ব্যৱহাৰ কৰিবলৈ ছেটআপৰ পিছত "
+"ৰিষ্টাৰ্ট কৰক। ষ্টক কেৰ্নেল বুট মেনুত উপলব্ধ হৈ থাকিব।"
+
+msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFlinux-এ NVIDIA ড্ৰাইভাৰ ডাউনলোড কৰিব আৰু ডিফল্টভাৱে ইয়াৰ কাৰ্নেল বুট "
-"কৰিব। ষ্টক কাৰ্নেল বুট মেনুত উপলব্ধ থাকিব।"
+"UFlinux-এ NVIDIA ড্ৰাইভাৰ ডাউনলোড কৰিব আৰু ডিফল্টভাৱে ইয়াৰ কাৰ্নেল বুট কৰিব। ষ্টক "
+"কাৰ্নেল বুট মেনুত উপলব্ধ থাকিব।"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "অফলাইন। NVIDIA ড্ৰাইভাৰ পিছত ছেটিংছত ইনষ্টল কৰক।"
@@ -218,11 +215,51 @@ msgstr "অফলাইন। NVIDIA ড্ৰাইভাৰ পিছত ছ�
 msgid "NVIDIA graphics detected"
 msgstr "NVIDIA গ্ৰাফিক্স চিনাক্ত হৈছে"
 
+msgid "Invalid user name"
+msgstr "অবৈধ ব্যৱহাৰকা"
+
+msgid "Invalid hostname"
+msgstr "অৱৈধ হস্টনাম"
+
+msgid "Invalid display name"
+msgstr "অবৈধ ডিছপ্লে নাম"
+
+msgid "Invalid password"
+msgstr "অবৈধ পাছৱাৰ্ড"
+
 msgid "Could not inspect disks."
 msgstr "ডিস্কসমূহ পৰীক্ষা কৰিব নোৱাৰিলোঁ।"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ইনষ্টলেচন বিফল হ'ল। লক্ষ্যটো অসম্পূৰ্ণ হ'ব পাৰে।"
+
+msgid "Saved network settings and credentials will be copied to this computer."
+msgstr "সংৰক্ষিত নেটৰ্ক সংহতি আৰু ক্ৰেডেনচিয়েল এই কম্পিউটাৰলৈ কপি কৰা হ'ব।"
+
+msgid ""
+"Could not transfer saved network settings. Set up your connection in "
+"Settings."
+msgstr ""
+"সংৰক্ষিত নেটৱৰ্ক সংহতি স্থানান্তৰ কৰিব নোৱাৰিলে। সংহতিত আপোনাৰ সংযোগ ছেট আপ কৰক।"
+
+msgid "OEM installation"
+msgstr "OEM ইনষ্টলেচন"
+
+msgid ""
+"Install UFlinux now. The owner will set up their account, language and apps "
+"on first boot."
+msgstr ""
+"এতিয়া UFlinux ইনষ্টল কৰক। মালিকে প্ৰথম বুটত নিজৰ একাউণ্ট, ভাষা আৰু এপসমূহ সেট আপ "
+"কৰিব।"
+
+msgid "Shut Down"
+msgstr "শাট ডাউন কৰা"
+
+msgid "Network unavailable"
+msgstr "নেটৱৰ্ক উপলব্ধ নহয়"
+
+msgid "Connection failed. Try again."
+msgstr "সংযোগ বিফল হ’ল। পুনৰ চেষ্টা কৰক।"
 
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
@@ -235,8 +272,8 @@ msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
 msgstr ""
-"ইণ্টাৰনেট সংযোগ নাই। ঐচ্ছিক ছফ্টৱেৰ ডাউনলোড কৰিবলৈ সংযোগ কৰক বা অফলাইনত "
-"অগ্ৰসৰ হওক।"
+"ইণ্টাৰনেট সংযোগ নাই। ঐচ্ছিক ছফ্টৱেৰ ডাউনলোড কৰিবলৈ সংযোগ কৰক বা অফলাইনত অগ্ৰসৰ "
+"হওক।"
 
 msgid "Check again"
 msgstr "পুনৰ পৰীক্ষা কৰা"
@@ -316,6 +353,9 @@ msgstr "ছফ্টৱেৰ ছুইটস ইনষ্টল কৰা"
 msgid "Configuring the system"
 msgstr "চিষ্টেম কনফিগাৰ কৰা"
 
+msgid "Display language"
+msgstr "প্ৰদৰ্শন ভাষা"
+
 msgid "Open Live Shell"
 msgstr "Live Shell খোলক"
 
@@ -327,12 +367,6 @@ msgstr "ডিছপ্লে ভাষা অনুসৰণ কৰক"
 
 msgid "Find a city or time zone"
 msgstr "এখন চহৰ বা টাইম জোন বিচাৰক"
-
-msgid "Root partition"
-msgstr "ৰুট পাৰ্টিছন"
-
-msgid "Boot partition"
-msgstr "বুট পাৰ্টিছন"
 
 msgid "Looking for disks…"
 msgstr "ডিস্কসমূহ বিচাৰি আছোঁ…"
@@ -394,17 +428,11 @@ msgstr "› ডিস্ক পৰিৱৰ্তনসমূহ পৰ্যা
 msgid "  Review disk changes"
 msgstr "  ডিস্ক পৰিৱৰ্তনসমূহ পৰ্যালোচনা কৰক"
 
-msgid "Boot files and bootloader sectors may be replaced."
-msgstr "বুট ফাইল আৰু বুটল'ডাৰ ছেক্টৰসমূহ প্ৰতিস্থাপন কৰা হ'ব পাৰে।"
-
 msgid "All data on the selected disk will be erased."
 msgstr "নিৰ্বাচিত ডিস্কত থকা সকলো ডেটা মচি পেলোৱা হ'ব।"
 
 msgid "No matching time zones"
 msgstr "কোনো মিলা টাইম জোন নাই"
-
-msgid "Display language"
-msgstr "প্ৰদৰ্শন ভাষা"
 
 msgid "Use the live system from the command line."
 msgstr "কমাণ্ড লাইনৰ পৰা লাইভ ছিষ্টেম ব্যৱহা"
@@ -450,11 +478,17 @@ msgstr "অনুবাদ উপলব্ধ"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ স্থানান্তৰ · Enter নিৰ্বাচন কৰক · Esc বাতিল কৰক"
 
-msgid "Erase disk and install UFlinux"
-msgstr "ডিস্ক মচি পেলোৱা আৰু UFlinux ইনষ্টল কৰা"
+msgid "Keyboard layout unavailable"
+msgstr "কীবোৰ্ড লেআউট উপলব্ধ নহয়"
 
-msgid "Use prepared partitions"
-msgstr "প্ৰস্তুত কৰা পাৰ্টিছনসমূহ ব্যৱহাৰ কৰা"
+msgid "Connect to a network"
+msgstr "নেটৱৰ্কলৈ সংযোগ কৰক"
+
+msgid "Network"
+msgstr "নেটৱৰ্ক"
+
+msgid "Continue offline"
+msgstr "অফলাইনত অব্যাহত ৰাখা"
 
 msgid "Try UFlinux"
 msgstr "UFlinux চেষ্টা কৰক"
@@ -467,6 +501,12 @@ msgstr "ইনষ্টলেচনৰ বিৱৰণ"
 
 msgid "Steps"
 msgstr "পদক্ষেপসমূহ"
+
+msgid "Return to installer"
+msgstr "ইনষ্টলাৰলৈ ঘূৰি যোৱা"
+
+msgid "Power"
+msgstr "শক্তি"
 
 msgid "Regional preview"
 msgstr "আঞ্চলিক পূৰ্বাবলোকন"
@@ -501,94 +541,20 @@ msgstr "নাম বা ক’ডৰ দ্বাৰা সন্ধান ক�
 msgid "Clear search"
 msgstr "সন্ধান মচি পেলাওক"
 
-msgid "Keyboard layout unavailable"
-msgstr "কীবোৰ্ড লেআউট উপলব্ধ নহয়"
-
 msgid "Partially translated · English fallback"
 msgstr "আংশিকভাৱে অনুবাদিত · ইংৰাজী ফলব্যাক"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux অনুবাদ উপলব্ধ নোহোৱা ঠাইত ইংৰাজী ব্যৱহাৰ কৰিব"
 
-msgid "Install UFlinux on this computer"
-msgstr "এই কম্পিউটাৰত UFlinux ইনষ্টল কৰক"
-
-msgid "Invalid user name"
-msgstr "অবৈধ ব্যৱহাৰকা"
-
-msgid "Invalid hostname"
-msgstr "অৱৈধ হস্টনাম"
-
-msgid "Invalid display name"
-msgstr "অবৈধ ডিছপ্লে নাম"
-
-msgid "Invalid password"
-msgstr "অবৈধ পাছৱাৰ্ড"
-
-msgid "OEM installation"
-msgstr "OEM ইনষ্টলেচন"
-
-msgid "Install UFlinux now. The owner will set up their account, language and apps on first boot."
-msgstr ""
-"এতিয়া UFlinux ইনষ্টল কৰক। মালিকে প্ৰথম বুটত নিজৰ একাউণ্ট, ভাষা আৰু এপসমূহ "
-"সেট আপ কৰিব।"
-
-msgid "Shut Down"
-msgstr "শাট ডাউন কৰা"
-
-msgid "Network unavailable"
-msgstr "নেটৱৰ্ক উপলব্ধ নহয়"
-
-msgid "Connection failed. Try again."
-msgstr "সংযোগ বিফল হ’ল। পুনৰ চেষ্টা কৰক।"
-
-msgid "Connect to a network"
-msgstr "নেটৱৰ্কলৈ সংযোগ কৰক"
-
-msgid "Network"
-msgstr "নেটৱৰ্ক"
-
-msgid "Continue offline"
-msgstr "অফলাইনত অব্যাহত ৰাখা"
-
-msgid "Type here to test your keyboard"
-msgstr "আপোনাৰ কীবৰ্ড পৰীক্ষা কৰিবলৈ ইয়াত টাই"
-
-msgid "Return to installer"
-msgstr "ইনষ্টলাৰলৈ ঘূৰি যোৱা"
-
-msgid "Power"
-msgstr "শক্তি"
-
-msgid "Restart"
-msgstr "পুনৰ আৰম্ভ কৰা"
-
-msgid "Connect"
-msgstr "সংযোগ কৰক"
-
-msgid "Ethernet"
-msgstr "ইথাৰনেট"
-
-msgid "Connected"
-msgstr "সংযুক্ত"
-
-msgid "Disconnected"
-msgstr "বিচ্ছিন্ন"
+msgid "Connections"
+msgstr "সংযোগ"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-msgid "Scan for networks"
-msgstr "নেটৱৰ্কসমূহৰ বাবে স্কেন"
-
-msgid "Power Off"
-msgstr "শাট ডাউন কৰা"
-
-msgid "Shut down"
-msgstr "শাট ডাউন কৰা"
-
-msgid "Connections"
-msgstr "সংযোগ"
+msgid "Ethernet"
+msgstr "ইথাৰনেট"
 
 msgid "VPN"
 msgstr "VPN"
@@ -599,8 +565,8 @@ msgstr "নেটৱৰ্কিং অক্ৰিয়"
 msgid "No network adapters found"
 msgstr "কোনো নেটৱৰ্ক এডাপ্টাৰ নোপোৱা গৈছে"
 
-msgid "Refresh"
-msgstr "ৰিফ্ৰেছ"
+msgid "Scan"
+msgstr "স্কেন"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi সক্ৰিয় কৰিবলৈ হাৰ্ডৱেৰ ছুইচ ব্যৱহাৰ কৰক।"
@@ -620,11 +586,11 @@ msgstr "এণ্টাৰপ্ৰাইজ Wi-Fi…"
 msgid "Available networks"
 msgstr "উপলব্ধ নেটৱৰ্ক"
 
-msgid "Scan"
-msgstr "স্কেন"
-
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan তাৰযুক্ত সংযোগসমূহ স্বয়ংক্ৰিয়ভাৱে কনফিগাৰ কৰে।"
+
+msgid "Connect"
+msgstr "সংযোগ কৰক"
 
 msgid "Disconnect"
 msgstr "বিচ্ছিন্ন কৰা"
@@ -638,11 +604,14 @@ msgstr "WireGuard কনফিগাৰেচন ইম্পৰ্ট কৰক
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
 msgstr ""
-"এতিয়ালৈকে VPN সংযোগ নাই। এটা যোগ কৰিবলৈ WireGuard ক্লায়েণ্ট কনফিগাৰেচন "
-"ইম্পৰ্ট কৰক।"
+"এতিয়ালৈকে VPN সংযোগ নাই। এটা যোগ কৰিবলৈ WireGuard ক্লায়েণ্ট কনফিগাৰেচন ইম্পৰ্ট "
+"কৰক।"
 
 msgid "VPN connection"
 msgstr "VPN সংযোগ"
+
+msgid "Connected"
+msgstr "সংযুক্ত"
 
 msgid "Connecting…"
 msgstr "সংযোগ কৰি আছে…"
@@ -650,8 +619,25 @@ msgstr "সংযোগ কৰি আছে…"
 msgid "Connection failed"
 msgstr "সংযোগ ব্যৰ্থ"
 
+msgid "Disconnected"
+msgstr "বিচ্ছিন্ন"
+
 msgid "Remove"
 msgstr "আঁতৰাই দিয়ক"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} তালিকাখনৰ পৰা আঁতৰোৱা হ'ব। আপুনি আমদানি কৰা ফাইলটো য'ত আছে ত'তেই "
+"থাকিব, সেয়েহে আপুনি ইয়াক পুনৰ যোগ কৰিব পাৰিব।"
+
+msgid "Remove this VPN connection?"
+msgstr "এই VPN সংযোগটো আঁতৰাই দিয়ক?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "বিন্যাসটোত এটা [Interface] মান অনুপস্থিত"
 
 msgid "Open"
 msgstr "খোলক"
@@ -659,14 +645,61 @@ msgstr "খোলক"
 msgid "Import WireGuard configuration"
 msgstr "WireGuard কনফিগাৰেচন ইম্পৰ্ট কৰক"
 
+msgid "Cannot read the configuration"
+msgstr "বিন্যাসটো পঢ়িব নোৱাৰি"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "বিন্যাসটো UTF-8 পাঠ্য হ'ব লাগিব"
+
+msgid "The configuration file is too large"
+msgstr "বিন্যাস ফাইলটো বহুত ডাঙৰ"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] আৰু [Peer] থকা এটা WireGuard ক্লাএন্ট বিন্যাসৰ প্ৰত্যাশা কৰা "
+"হৈছিল"
+
 msgid "Confirm VPN connection"
 msgstr "VPN সংযোগ নিশ্চিত কৰক"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
 msgstr ""
-"ৰক্ষণ কৰাৰ আগতে টানেলটো পৰীক্ষা কৰক। ConnMan-এ ইয়াক সংৰক্ষণ কৰে আৰু প্ৰয়োজন"
-" অনুসৰি সংযোগ কৰে।"
+"ৰক্ষণ কৰাৰ আগতে টানেলটো পৰীক্ষা কৰক। ConnMan-এ ইয়াক সংৰক্ষণ কৰে আৰু প্ৰয়োজন অনুসৰি "
+"সংযোগ কৰে।"
+
+msgid "Name"
+msgstr "নাম"
+
+msgid "Endpoint host"
+msgstr "এণ্ডপইণ্ট হ'স্ট"
+
+msgid "Private key"
+msgstr "গোপন কী"
+
+msgid "Server public key"
+msgstr "চাৰ্ভাৰৰ ৰাজহুৱা কী"
+
+msgid "Tunnel address"
+msgstr "সুৰংগৰ ঠিকনা"
+
+msgid "Allowed IPs"
+msgstr "অনুমোদিত IP"
+
+msgid "Preshared key (optional)"
+msgstr "পূৰ্ব-শেয়াৰ কৰা কী (বৈকল্পিক)"
+
+msgid "Local port (optional)"
+msgstr "স্থানীয় প’ৰ্ট (বৈকল্পিক)"
+
+msgid "Endpoint port (optional)"
+msgstr "এণ্ডপইণ্টৰ প’ৰ্ট (বৈকল্পিক)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "keepalive ছেকেণ্ড (বৈকল্পিক)"
 
 msgid "Save VPN connection"
 msgstr "VPN সংযোগ ৰ"
@@ -686,6 +719,12 @@ msgstr "কোনো Wi-Fi নেটৱৰ্ক পোৱা নগ’ল"
 msgid "No wired connections"
 msgstr "কোনো ৱায়াৰ্ড সংযোগ নাই"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "আন {count}টা নেটৱৰ্ক তালিকাভুক্ত হোৱা নাই"
+msgstr[1] "আন {count}টা নেটৱৰ্ক তালিকাভুক্ত হোৱা নাই"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi প্ৰমাণীকৰণ"
 
@@ -699,10 +738,29 @@ msgstr "পাছফ্ৰেজ"
 msgid "Join hidden Wi-Fi"
 msgstr "লুকাই থকা Wi-Fi-ত যোগ দিয়ক"
 
+msgid "Network name (SSID)"
+msgstr "নেটৱৰ্কৰ নাম (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "এখন ওপেন নেটৱৰ্কৰ বাবে পাছৱৰ্ডটো খালী ৰাখক। নেটৱৰ্কৰ ঠিক নাম প্ৰয়োজন।"
+
+msgid "Connection"
+msgstr "সংযোগ"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"বৰ্তমান IPv4: {v4}\n"
+"বৰ্তমান IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "অনুপলব্ধ"
 
 msgid "Connect automatically"
 msgstr "স্বয়ংক্ৰিয়ভাৱে সংযোগ কৰক"
@@ -713,8 +771,32 @@ msgstr "ঠিকনা, DNS আৰু প্ৰক্সি"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 ঠিকনা"
+
+msgid "Netmask"
+msgstr "নেটমাস্ক"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 গেটৱে"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 ঠিকনা"
+
+msgid "Prefix length"
+msgstr "উপসৰ্গ দৈৰ্ঘ্য"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 গেটৱে"
+
+msgid "DNS servers"
+msgstr "DNS চাৰ্ভাৰ"
+
+msgid "Search domains"
+msgstr "সন্ধান ড'মেইন"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -723,6 +805,15 @@ msgstr "নেটৱৰ্কৰ স্বয়ংক্ৰিয় কনফ�
 
 msgid "Proxy"
 msgstr "প্ৰক্সি"
+
+msgid "PAC URL"
+msgstr "PAC URL"
+
+msgid "Proxy servers"
+msgstr "প্ৰক্সি চাৰ্ভাৰ"
+
+msgid "Proxy exceptions"
+msgstr "প্ৰক্সি ব্যতিক্ৰম"
 
 msgid "Apply connection settings"
 msgstr "সংযোগ ছেটিংছ প্ৰয়োগ কৰক"
@@ -733,6 +824,38 @@ msgstr "অতিৰিক্ত ৰুট…"
 msgid "Forget this connection"
 msgstr "এই সংযোগ পাহৰক"
 
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} ইয়াৰ বাবে সংৰক্ষিত কৰা পাছৱৰ্ডটোৰ সৈতে পাহৰা হ'ব। পুনৰ সংযোগ কৰিবলৈ "
+"আপুনি সেইটো পুনৰ লিখিব লাগিব।"
+
+msgid "Automatic (DHCP)"
+msgstr "স্বয়ংক্ৰিয় (DHCP)"
+
+msgid "Manual"
+msgstr "মেনুৱেল"
+
+msgid "Disabled"
+msgstr "নিষ্ক্ৰিয়"
+
+msgid "Automatic"
+msgstr "স্বয়ংক্ৰিয়"
+
+msgid "Automatic (PAC)"
+msgstr "স্বয়ংক্ৰিয় (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / প্ৰমাণপত্ৰ"
+
 msgid "Additional routes"
 msgstr "অতিৰিক্ত ৰুট"
 
@@ -740,14 +863,38 @@ msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
 msgstr ""
-"ৰুটসমূহ এই সংযোগৰ বাবে সংৰক্ষিত হয় আৰু ই সংযোগ হোৱাৰ সময়ত পুনৰুদ্ধাৰ কৰা "
-"হয়। কেৱল UFlinux Settings-এ সৃষ্টি কৰা ৰুটসমূহহে আঁতৰোৱা হয়।"
+"ৰুটসমূহ এই সংযোগৰ বাবে সংৰক্ষিত হয় আৰু ই সংযোগ হোৱাৰ সময়ত পুনৰুদ্ধাৰ কৰা হয়। কেৱল "
+"UFlinux Settings-এ সৃষ্টি কৰা ৰুটসমূহহে আঁতৰোৱা হয়।"
+
+msgid "Reading the routes on this connection…"
+msgstr "এই সংযোগৰ ৰুটসমূহ পঢ়ি আছে…"
 
 msgid "Add route"
 msgstr "ৰুট যোগ কৰক"
 
 msgid "Save additional routes"
 msgstr "অতিৰিক্ত ৰুটসমূহ সংৰক্ষণ কৰক"
+
+msgid "Every route needs a destination address."
+msgstr "প্ৰতিটো ৰাউটৰ এটা গন্তব্যৰ ঠিকনা লাগে."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "ৰাউট মেট্ৰিক এটা অখণ্ড সংখ্যা, যেনে 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "এই সংযোগৰ বাবে ইতিমধ্যে সংৰক্ষিত কৰা ৰুটসমূহ পঢ়িব পৰা নগ'ল।"
+
+msgid "Read the saved routes again"
+msgstr "সংৰক্ষিত ৰুটসমূহ পুনৰ পঢ়ক"
+
+msgid "Destination (CIDR)"
+msgstr "গন্তব্য (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "গেটৱে (বৈকল্পিক)"
+
+msgid "Metric"
+msgstr "মেট্ৰিক"
 
 msgid "Remove route"
 msgstr "ৰুট আঁতৰোৱক"
@@ -773,6 +920,9 @@ msgstr "ফাইল বাছনি কৰক…"
 msgid "Import certificate or private key"
 msgstr "চাৰ্টিফিকেট বা প্ৰাইভেট কী আমদানি কৰক"
 
+msgid "Cannot read certificate"
+msgstr "চাৰ্টিফিকেট পঢ়িব নোৱাৰি"
+
 msgid "Enterprise Wi-Fi"
 msgstr "এণ্টাৰপ্ৰাইজ Wi-Fi"
 
@@ -780,41 +930,553 @@ msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
 msgstr ""
-"ছাৰ্ভাৰ যাচাই প্ৰয়োজন। আপোনাৰ নেটৱৰ্ক প্ৰশাসকৰ পৰা CA চাৰ্টিফিকেট আৰু "
-"ছাৰ্ভাৰ ডোমেইন লওক।"
+"ছাৰ্ভাৰ যাচাই প্ৰয়োজন। আপোনাৰ নেটৱৰ্ক প্ৰশাসকৰ পৰা CA চাৰ্টিফিকেট আৰু ছাৰ্ভাৰ "
+"ডোমেইন লওক।"
+
+msgid "Network name"
+msgstr "নেটৱৰ্কৰ নাম"
 
 msgid "Authentication"
 msgstr "প্ৰমাণীকৰণ"
+
+msgid "Identity"
+msgstr "পৰিচয়"
+
+msgid "Anonymous identity (optional)"
+msgstr "নামবিহীন পৰিচয় (বৈকল্পিক)"
+
+msgid "Server domain"
+msgstr "চাৰ্ভাৰ ড'মেইন"
+
+msgid "CA certificate"
+msgstr "CA চাৰ্টিফিকেট"
+
+msgid "Client certificate (TLS)"
+msgstr "ক্লাএণ্টৰ চাৰ্টিফিকেট (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "ক্লাএণ্টৰ কী (TLS)"
+
+msgid "Key password (optional)"
+msgstr "কী পাছৱৰ্ড (বৈকল্পিক)"
 
 msgid "Save enterprise profile"
 msgstr "এণ্টাৰপ্ৰাইজ প্ৰ’ফাইল সংৰক্ষণ কৰক"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
-"সংৰক্ষণ কৰাৰ পিছত, সংযোগ তালিকা ব্যৱহাৰ কৰি স্কেন কৰক আৰু সংযোগ কৰক। "
-"ConnMan-এ সংযোগ পৰিচালনা কৰিব; iwd-এ সুৰক্ষিত প্ৰ’ফাইল পঢ়িব।"
+"সংৰক্ষণ কৰাৰ পিছত, সংযোগ তালিকা ব্যৱহাৰ কৰি স্কেন কৰক আৰু সংযোগ কৰক। ConnMan-এ "
+"সংযোগ পৰিচালনা কৰিব; iwd-এ সুৰক্ষিত প্ৰ’ফাইল পঢ়িব।"
 
-msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "সংৰক্ষিত নেটৰ্ক সংহতি আৰু ক্ৰেডেনচিয়েল এই কম্পিউটাৰলৈ কপি কৰা হ'ব।"
+msgid "Cannot encode system operation"
+msgstr "বিন্যাস পঢ়িব নোৱাৰি"
+
+msgid "Invalid system response"
+msgstr "অবৈধ সময় অঞ্চল"
+
+msgid "Settings service is already running"
+msgstr "ছেটিংস সেৱা ইতিমধ্যে চলি আছে"
+
+msgid "The connection is no longer available"
+msgstr "সংযোগ আৰু উপলব্ধ নহয়"
+
+msgid "Invalid ConnMan properties"
+msgstr "অবৈধ সংযোগ"
+
+msgid "Invalid ConnMan technology list"
+msgstr "অবৈধ VPN সংযোগৰ তালিকা"
+
+msgid "Invalid ConnMan connection list"
+msgstr "অবৈধ VPN সংযোগৰ তালিকা"
+
+msgid "Turn Wi-Fi on before scanning"
+msgstr "স্কেন কৰাৰ আগতে Wi-Fi আন কৰক"
+
+msgid "Connection disappeared"
+msgstr "সংযোগ ব্যৰ্থ"
+
+msgid "Not a networking operation"
+msgstr "নেটৱৰ্কিং অপাৰেচন নহয়"
+
+msgid "Invalid authentication response"
+msgstr "অবৈধ প্ৰমাণীকৰণ সঁহাৰি"
+
+msgid "Authentication request expired"
+msgstr "প্ৰমাণীকৰণৰ প্ৰয়োজন"
+
+msgid "Invalid desktop preferences"
+msgstr "অবৈধ ডেস্কটপ পছন্দ"
+
+msgid "Missing parent directory"
+msgstr "পেৰেণ্ট ডাইৰেক্টৰী অনুপস্থিত"
+
+msgid "Unsupported wallpaper image"
+msgstr "অসমৰ্থিত বেৰৰ ছবি"
+
+msgid "No connected display has a usable mode"
+msgstr "সংযুক্ত কোনো প্ৰদৰ্শনৰ ব্যৱহাৰযোগ্য মোড নাই"
+
+msgid "Window gaps must be between 0 and 128 pixels"
+msgstr "উইণ্ড'ৰ ব্যৱধান 0 আৰু 128 পিক্সেলৰ মাজত হ'ব লাগিব"
+
+msgid "Choose power-saver, balanced or performance"
+msgstr "power-saver, balanced বা performance বাছক"
+
+msgid "Choose mitigations off or auto"
+msgstr "mitigations বাছক off বা auto"
+
+msgid "Choose boot-menu show or hide"
+msgstr "বুট মেনু দেখুৱাওক বা লুকুৱাওক বাছক"
+
+msgid "Choose boot_menu menu or hidden"
+msgstr "boot_menu বাছক menu বা hidden"
+
+msgid "ConnMan unavailable"
+msgstr "Wolf অনুপলব্ধ"
 
 msgid ""
-"Could not transfer saved network settings. Set up your connection in "
-"Settings."
-msgstr ""
-"সংৰক্ষিত নেটৱৰ্ক সংহতি স্থানান্তৰ কৰিব নোৱাৰিলে। সংহতিত আপোনাৰ সংযোগ ছেট আপ "
-"কৰক।"
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "লুকাই থকা নেটৱৰ্ক পোৱা নগ’ল। ইয়াৰ নাম, সংকেত আৰু ৰেডিঅ’ অৱস্থা পৰীক্ষা কৰি আকৌ স্কেন কৰক।"
 
-msgid "Unsupported storage mode"
-msgstr "অসমৰ্থিত ষ্ট’ৰেজ মোড"
+msgid "VPN is unavailable"
+msgstr "অডিঅ’ অনুপলব্ধ"
 
-msgid "System and home share available space on separate XFS thin volumes."
-msgstr "প্ৰণালী আৰু হোম পৃথক XFS থিন ভলিউমত উপলব্ধ ঠাই ভাগ কৰে।"
+msgid "Incomplete split"
+msgstr "অসম্পূৰ্ণ বিভাজন"
+
+msgid "Each tile needs at least 10% of the width and height"
+msgstr "প্ৰতি টাইলৰ প্ৰয়োজন প্ৰস্থ আৰু উচ্চতাৰ কমেও 10%"
+
+msgid "Invalid split ratio"
+msgstr "অবৈধ বিভাজন অনুপাত"
+
+msgid "A layout can have up to 12 tiles"
+msgstr "এটা বিন্যাসত সৰ্বাধিক 12 টা টাইল থাকিব পাৰে"
+
+msgid "Unexpected extra tiles"
+msgstr "অপ্ৰত্যাশিত অতিৰিক্ত টাইল"
+
+msgid "Invalid activation sensitivity"
+msgstr "অবৈধ সক্ৰিয়কৰণ সংবেদনশীলতা"
+
+msgid "Up to 24 layouts are supported"
+msgstr "সৰ্বাধিক 24 টা বিন্যাস সমৰ্থিত"
+
+msgid "Keep at least one layout visible"
+msgstr "কমেও এটা বিন্যাস দৃশ্যমান ৰাখক"
+
+msgid "Use a layout name of 1–48 characters"
+msgstr "1–48 আখৰৰ বিন্যাসৰ নাম ব্যৱহাৰ কৰক"
+
+msgid "Choose a different layout name"
+msgstr "বেলেগ বিন্যাসৰ নাম বাছক"
+
+msgid "Duplicate a preset to edit it"
+msgstr "এটা প্ৰিছেট কপি কৰি সম্পাদনা কৰক"
+
+msgid "Split the layout into at least two tiles"
+msgstr "বিন্যাস কমেও দুটা টাইলত বিভক্ত কৰক"
+
+msgid "Choose a percentage from 0 to 100"
+msgstr "0 ৰ পৰা 100 লৈ শতাংশ বাছক"
+
+msgid "Invalid connection"
+msgstr "অবৈধ সংযোগ"
+
+msgid "Invalid Bluetooth device"
+msgstr "অবৈধ Bluetooth সঁজুলি"
+
+msgid "Invalid VPN connection"
+msgstr "অবৈধ VPN সংযোগ"
+
+msgid "Unsupported address property"
+msgstr "অসমৰ্থিত ঠিকনা ধৰ্ম"
+
+msgid "Unsupported address method"
+msgstr "অসমৰ্থিত ঠিকনা পদ্ধতি"
+
+msgid "Address family does not match"
+msgstr "ঠিকনা পৰিয়াল খাপ নাখায়"
+
+msgid "A manual address is required"
+msgstr "এটা হাতে দিয়া ঠিকনা প্ৰয়োজন"
+
+msgid "Choose an IPv6 prefix between 0 and 128"
+msgstr "0 আৰু 128 ৰ মাজৰ IPv6 উপসৰ্গ বাছক"
+
+msgid "A netmask is required"
+msgstr "ঠিকনা প্ৰয়োজন"
+
+msgid "Invalid netmask"
+msgstr "অবৈধ স্থানান্তৰ"
+
+msgid "Netmask must be contiguous"
+msgstr "নেটমাস্ক অবিচ্ছিন্ন হ'ব লাগিব"
+
+msgid "DNS servers must be IP addresses"
+msgstr "DNS চাৰ্ভাৰ IP ঠিকনা হ'ব লাগিব"
+
+msgid "Invalid search domain; use ASCII/punycode names"
+msgstr "অবৈধ অনুসন্ধান ডমেইন; ASCII/punycode নাম ব্যৱহাৰ কৰক"
+
+msgid "Invalid proxy method"
+msgstr "অবৈধ প্ৰক্সি পদ্ধতি"
+
+msgid "Proxy configuration must use an HTTP or HTTPS URL"
+msgstr "প্ৰক্সি বিন্যাসে HTTP বা HTTPS URL ব্যৱহাৰ কৰিব লাগিব"
+
+msgid "Invalid proxy server; embedded credentials are not supported"
+msgstr "অবৈধ প্ৰক্সি চাৰ্ভাৰ; সন্নিৱিষ্ট প্ৰমাণপত্ৰ সমৰ্থিত নহয়"
+
+msgid "Use a destination in CIDR notation"
+msgstr "CIDR টোকাৰ এটা গন্তব্য ব্যৱহাৰ কৰক"
+
+msgid "Invalid route destination"
+msgstr "অবৈধ ৰুট উপসৰ্গ"
+
+msgid "Invalid route prefix"
+msgstr "অবৈধ ৰুট উপসৰ্গ"
+
+msgid "Invalid route gateway"
+msgstr "অবৈধ ৰুট উপসৰ্গ"
+
+msgid "Route and gateway address families differ"
+msgstr "ৰুট আৰু গেটৱে ঠিকনা পৰিয়াল বেলেগ"
+
+msgid "Display list changed; refresh and try again"
+msgstr "প্ৰদৰ্শৰ তালিকা সলনি হৈছে; পুনৰ তাজা কৰি আকৌ চেষ্টা কৰক"
+
+msgid "At least one display must remain enabled"
+msgstr "কমপক্ষে এটা প্ৰদৰ্শ সক্ৰিয় হৈ থাকিব লাগিব"
+
+msgid "Duplicate display"
+msgstr "কপী কৰা প্ৰদৰ্শ"
+
+msgid "Unknown display"
+msgstr "অজ্ঞাত অডিঅ’ পোৰ্ট"
+
+msgid "Invalid display scale, orientation or position"
+msgstr "অবৈধ প্ৰদৰ্শ স্কেল, অভিমুখ বা অৱস্থান"
+
+msgid "Choose an advertised display mode"
+msgstr "ঘোষিত প্ৰদৰ্শ মোড এটা বাছক"
+
+msgid "VRR control is unavailable on this compositor"
+msgstr "এই কম্পজিটাৰত VRR নিয়ন্ত্ৰণ উপলব্ধ নহয়"
+
+msgid "SSID must contain 1–32 bytes"
+msgstr "SSID-ত 1–32 বাইট থাকিব লাগিব"
+
+msgid "Unsupported enterprise method"
+msgstr "অসমৰ্থিত উদ্যোগ পদ্ধতি"
+
+msgid "A CA certificate and authentication-server domain are required"
+msgstr "CA প্ৰমাণপত্ৰ আৰু প্ৰমাণীকৰণ চাৰ্ভাৰৰ ডমেইন প্ৰয়োজন"
+
+msgid "Invalid enterprise credential field"
+msgstr "অবৈধ উদ্যোগৰ প্ৰমাণপত্ৰ ক্ষেত্ৰ"
+
+msgid "An identity is required"
+msgstr "এটা পৰিচয় প্ৰয়োজন"
+
+msgid "EAP-TLS requires a client certificate and private key"
+msgstr "EAP-TLS-ৰ বাবে ক্লায়েণ্ট প্ৰমাণপত্ৰ আৰু ব্যক্তিগত চাবি লাগে"
+
+msgid "A password is required"
+msgstr "এটা পাছৱৰ্ড প্ৰয়োজন"
+
+msgid "Certificate/key is too large"
+msgstr "প্ৰমাণপত্ৰ/চাবি অতি ডাঙৰ"
+
+msgid "The VPN connection is no longer available"
+msgstr "VPN সংযোগ আৰু উপলব্ধ নহয়"
+
+msgid "Invalid VPN connection list"
+msgstr "অবৈধ VPN সংযোগৰ তালিকা"
+
+msgid "Give the VPN connection a name up to 64 characters"
+msgstr "VPN সংযোগটোলৈ সৰ্বাধিক 64 আখৰৰ নাম দিয়ক"
+
+msgid "The VPN endpoint is not a valid host name or address"
+msgstr "VPN সমাপ্তি বৈধ হ'ষ্ট নাম বা ঠিকনা নহয়"
+
+msgid "Not a VPN action"
+msgstr "VPN কাৰ্য নহয়"
+
+msgid "Boot configuration is busy"
+msgstr "বুট বিন্যাস ব্যস্ত"
+
+msgid "No boot entries were found on the boot partition"
+msgstr "বুট পাৰ্টিচনত কোনো বুট প্ৰৱেশ পোৱা নগ'ল"
+
+msgid "This boot loader has no menu to show"
+msgstr "এই বুট ল'ডাৰৰ দেখুৱাবলৈ মেনু নাই"
+
+msgid "Monitor worker is unavailable"
+msgstr "মনিতৰ কাৰ্যকৰী ব্যৰ্থ"
+
+msgid "Missing monitor worker output"
+msgstr "মনিতৰ কাৰ্যকৰী ব্যৰ্থ"
+
+msgid "Monitor worker output failed"
+msgstr "মনিতৰ কাৰ্যকৰী ব্যৰ্থ"
+
+msgid "Monitor worker failed"
+msgstr "মনিতৰ কাৰ্যকৰী ব্যৰ্থ"
+
+msgid "Invalid monitor worker response"
+msgstr "অবৈধ প্ৰমাণীকৰণ সঁহাৰি"
+
+msgid "Monitor hardware access requires root"
+msgstr "মনিতৰ হাৰ্ডৱেৰত প্ৰৱেশ কৰিবলৈ root লাগে"
+
+msgid "Invalid monitor request"
+msgstr "অবৈধ অৱস্থা"
+
+msgid "The monitor returned an invalid brightness range"
+msgstr "মনিতৰে অবৈধ উজ্জ্বলতা পৰিসৰ ঘুৰাই দিছে"
+
+msgid "The monitor does not expose a writable control for this feature"
+msgstr "মনিতৰে এই বৈশিষ্ট্যৰ বাবে লিখিবলগীয়া নিয়ন্ত্ৰণ দিয়ে নাই"
+
+msgid "Value is outside the supported monitor control range"
+msgstr "মান সমৰ্থিত মনিটৰ নিয়ন্ত্ৰণ পৰিসৰৰ বাহিৰত"
+
+msgid "The monitor disconnected or its identity changed"
+msgstr "মনিটৰটো বিচ্ছিন্ন হ’ল বা ইয়াৰ পৰিচয় সলনি হ’ল"
+
+msgid "The monitor did not apply the requested brightness"
+msgstr "মনিতৰে অনুৰোধিত উজ্জ্বলতা প্ৰয়োগ কৰা নাই"
+
+msgid "This profile does not match the selected display"
+msgstr "এই প্ৰ'ফাইল নিৰ্বাচিত প্ৰদৰ্শৰ সৈতে খাপ নখায়"
+
+msgid "The profile contains a duplicate monitor feature"
+msgstr "প্ৰ'ফাইলত কপী কৰা মনিটৰ বৈশিষ্ট্য আছে"
+
+msgid "The profile contains a feature that cannot be restored"
+msgstr "প্ৰ'ফাইলত এনে বৈশিষ্ট্য আছে যি পুনৰুদ্ধাৰ কৰিব নোৱাৰি"
+
+msgid "A driver operation is already running"
+msgstr "ছেটিংস সেৱা ইতিমধ্যে চলি আছে"
+
+msgid "PC setup is not pending"
+msgstr "PC সেটআপ বাকী নাই"
+
+msgid "Preparing the NVIDIA initramfs requires root on x86_64"
+msgstr "x86_64-ত NVIDIA initramfs সাজু কৰিবলৈ root লাগে"
+
+msgid "The NVIDIA kernel is missing"
+msgstr "NVIDIA কাৰ্নেল অনুপস্থিত"
+
+msgid "Invalid mkinitfs configuration path"
+msgstr "সামগ্ৰীৰ সেৱা বা পথ অবৈধ"
+
+msgid "Invalid initramfs path"
+msgstr "সামগ্ৰীৰ সেৱা বা পথ অবৈধ"
+
+msgid "Missing NVIDIA initramfs"
+msgstr "NVIDIA initramfs অনুপস্থিত"
+
+msgid "Migrating NVIDIA boot entries requires root"
+msgstr "NVIDIA বুট প্ৰৱেশ স্থানান্তৰ কৰিবলৈ root লাগে"
+
+msgid "No GRUB configuration was found"
+msgstr "বুট বিন্যাস ব্যস্ত"
+
+msgid "Install the NVIDIA driver before changing GPU unlock"
+msgstr "GPU আনলক সলনি কৰাৰ আগতে NVIDIA ড্ৰাইভাৰ স্থাপন কৰক"
+
+msgid "The boot entries do not look like a UFlinux configuration"
+msgstr "বুট প্ৰৱেশসমূহ UFlinux বিন্যাসৰ দৰে দেখা নাযায়"
+
+msgid "The boot menu generator produced no entries"
+msgstr "বুট মেনু জেনাৰেটৰে কোনো প্ৰৱেশ সৃষ্টি কৰা নাই"
+
+msgid "The NVIDIA Standard boot entry could not be found"
+msgstr "NVIDIA Standard বুট প্ৰৱেশ পোৱা নগ'ল"
+
+msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
+msgstr "NVIDIA বুট প্ৰৱেশত অবৈধ GPU আনলক লক্ষ্য আছে"
+
+msgid "No authorization rule is defined for this operation"
+msgstr "এই কাৰ্যটোৰ বাবে কোনো অনুমোদন নিয়ম সংজ্ঞায়িত কৰা হোৱা নাই"
+
+msgid "Administrator authorization was denied or canceled"
+msgstr "প্ৰশাসকৰ অনুমোদন অস্বীকাৰ বা বাতিল কৰা হৈছে"
+
+msgid "The system service must be D-Bus activated as root"
+msgstr "তন্ত্ৰৰ সেৱা root হিচাপে D-Bus-ৰে সক্ৰিয় কৰিব লাগিব"
+
+msgid "Disable automatic time before setting the clock"
+msgstr "ঘড়ি নিৰ্ধাৰণ কৰাৰ আগতে স্বয়ংক্ৰিয় সময় নিষ্ক্ৰিয় কৰক"
+
+msgid "Date must be between 1970 and 9999"
+msgstr "তাৰিখ 1970 আৰু 9999 ৰ মাজত হ'ব লাগিব"
+
+msgid "The kernel rejected the clock change"
+msgstr "কাৰ্নেলে ঘড়িৰ পৰিৱৰ্তন প্ৰত্যাখ্যান কৰিছে"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+"Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
+"an open network"
 msgstr ""
-"UFLinux-য়ে NVIDIA ড্ৰাইভাৰ ডাউনল’ড কৰিব। ইয়াক ব্যৱহাৰ কৰিবলৈ ছেটআপৰ পিছত "
-"ৰিষ্টাৰ্ট কৰক। ষ্টক কেৰ্নেল বুট মেনুত উপলব্ধ হৈ থাকিব।"
+"1–32 বাইটৰ SSID আৰু 8–63 আখৰৰ পাসফ্ৰেজ ব্যৱহাৰ কৰক, বা মুক্ত নেটৱৰ্কত পাসফ্ৰেজ "
+"নালাগে"
+
+msgid "Unknown operation"
+msgstr "অজ্ঞাত অপাৰেচন"
+
+msgid "Choose an installed IANA timezone"
+msgstr "স্থাপিত IANA সময়জোণ বাছক"
+
+msgid "Timezone data is unavailable"
+msgstr "অডিঅ’ অনুপলব্ধ"
+
+msgid "Unknown timezone"
+msgstr "অজ্ঞাত অপাৰেচন"
+
+msgid "Invalid timezone data"
+msgstr "অবৈধ সময়জোণৰ তথ্য"
+
+msgid "Protected state directory must not be a symbolic link"
+msgstr "সুৰক্ষিত অৱস্থাৰ ডাইৰেক্টৰী প্ৰতীকী সংযোগ হ'ব নোৱাৰে"
+
+msgid "Invalid certificate path"
+msgstr "সামগ্ৰীৰ সেৱা বা পথ অবৈধ"
+
+msgid "Invalid protected certificate identifier"
+msgstr "অবৈধ সুৰক্ষিত প্ৰমাণপত্ৰ চিনাক্তকাৰী"
+
+msgid "Power management is busy"
+msgstr "পাৱাৰ ব্যৱস্থাপনা ব্যস্ত"
+
+msgid "TLP is not installed"
+msgstr "TLP স্থাপন কৰা হোৱা নাই"
+
+msgid "TLP did not report the requested power profile"
+msgstr "TLP-ই অনুৰোধিত শক্তি প্ৰ'ফাইল জনোৱা নাই"
+
+msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
+msgstr "এই তন্ত্ৰত স্থগিত অৱস্থা উপলব্ধ নহয়; বন্ধ কৰক বা একো নকৰক বাছক"
+
+msgid "Suspend is unavailable on this system"
+msgstr "এই তন্ত্ৰত স্থগিত অৱস্থা উপলব্ধ নহয়"
+
+msgid "Cannot inspect system power inhibitors"
+msgstr "চিষ্টেমৰ শক্তি ইনহিবিটৰসমূহ পৰীক্ষা কৰিব নোৱাৰি"
+
+msgid "A running application is blocking this power action"
+msgstr "এটা চলি থকা এপ্লিকেচনে এই শক্তি কাৰ্য ৰোধ কৰিছে"
+
+msgid "The CUPS test page is missing from this image"
+msgstr "এই ইমেজত CUPS পৰীক্ষা পৃষ্ঠা নাই"
+
+msgid "Use a printer name of 1 to 127 characters"
+msgstr "1 ৰ পৰা 127 আখৰৰ প্ৰিণ্টাৰৰ নাম ব্যৱহাৰ কৰক"
+
+msgid "A printer name must start with a letter or a digit"
+msgstr "প্ৰিণ্টাৰৰ নাম আখৰ বা অংকৰে আৰম্ভ হ'ব লাগিব"
+
+msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
+msgstr "প্ৰিণ্টাৰৰ নামত কেৱল আখৰ, অংক, বিন্দু, আণ্ডাৰস্ক'ৰ বা হাইফেন ব্যৱহাৰ কৰক"
+
+msgid "The device address is not usable"
+msgstr "সঁজুলিৰ ঠিকনা ব্যৱহাৰযোগ্য নহয়"
+
+msgid "Choose a supported device address from the list"
+msgstr "তালিকাৰ পৰা সমৰ্থিত সঁজুলিৰ ঠিকনা বাছক"
+
+msgid "CUPS rejected the printer. Check the address and try again."
+msgstr "CUPS-এ প্ৰিণ্টাৰটো প্ৰত্যাখ্যান কৰিছে। ঠিকনাটো পৰীক্ষা কৰি আকৌ চেষ্টা কৰক।"
+
+msgid "Cannot prepare the scanner configuration"
+msgstr "স্কেনাৰৰ বিন্যাস সাজু কৰিব নোৱাৰি"
+
+msgid "Invalid ConnMan service list"
+msgstr "অবৈধ VPN সংযোগৰ তালিকা"
+
+msgid "At most 32 additional routes per connection are supported"
+msgstr "প্ৰতি সংযোগত সৰ্বাধিক 32 টা অতিৰিক্ত ৰুটহে সমৰ্থিত"
+
+msgid "Route worker unavailable"
+msgstr "নেটৱৰ্ক উপলব্ধ নহয়"
+
+msgid "Route worker failed"
+msgstr "মনিতৰ কাৰ্যকৰী ব্যৰ্থ"
+
+msgid "Simulated authorization loss"
+msgstr "অনুকাৰিত অনুমোদন হেৰুৱা"
+
+msgid "Invalid network interface"
+msgstr "অবৈধ স্থানান্তৰ"
+
+msgid "Network interface disappeared"
+msgstr "নেটৱৰ্ক ইণ্টাৰফেচ নোহোৱা হ'ল"
+
+msgid "Invalid route"
+msgstr "অবৈধ অৱস্থা"
+
+msgid "Invalid prefix"
+msgstr "অবৈধ ৰুট উপসৰ্গ"
+
+msgid "Invalid gateway"
+msgstr "IPv4 গেটৱে"
+
+msgid "No route acknowledgement received"
+msgstr "ৰুট স্বীকৃতি পোৱা নগ'ল"
+
+msgid "An equivalent route already exists"
+msgstr "এটা সমতুল্য ৰুট ইতিমধ্যে আছে"
+
+msgid "Install UFlinux on this computer"
+msgstr "এই কম্পিউটাৰত UFlinux ইনষ্টল কৰক"
+
+#~ msgid "Refresh"
+#~ msgstr "ৰিফ্ৰেছ"
+
+#~ msgid "The boot partition must be FAT32"
+#~ msgstr "বুট পাৰ্টিছনটো অৱশ্যে FAT32 হ’ব লাগিব"
+
+#~ msgid "PowerPC requires a PReP boot partition"
+#~ msgstr "PowerPC-ৰ বাবে এটা PReP বুট পাৰ্টিছন প্ৰয়োজন"
+
+#~ msgid "The drive has no compatible BIOS boot layout"
+#~ msgstr "ড্ৰাইভটোৰ কোনো সংগতিপূৰ্ণ BIOS বুট লেআউট নাই"
+
+#~ msgid ""
+#~ "Select separate compatible root and boot partitions on the selected disk"
+#~ msgstr "বাছনি কৰা ডিস্কত পৃথক, সংগতিপূৰ্ণ ৰুট আৰু বুট পাৰ্টিছন বাছনি কৰক"
+
+#~ msgid "Select a prepared root partition"
+#~ msgstr "প্ৰস্তুত ৰুট পাৰ্টিছন বাছনি কৰক"
+
+#~ msgid "Root filesystem"
+#~ msgstr "ৰুট ফাইলচিষ্টেম"
+
+#~ msgid "Root and boot"
+#~ msgstr "ৰুট আৰু বুট"
+
+#~ msgid "Root partition"
+#~ msgstr "ৰুট পাৰ্টিছন"
+
+#~ msgid "Boot partition"
+#~ msgstr "বুট পাৰ্টিছন"
+
+#~ msgid "Boot files and bootloader sectors may be replaced."
+#~ msgstr "বুট ফাইল আৰু বুটল'ডাৰ ছেক্টৰসমূহ প্ৰতিস্থাপন কৰা হ'ব পাৰে।"
+
+#~ msgid "Use prepared partitions"
+#~ msgstr "প্ৰস্তুত কৰা পাৰ্টিছনসমূহ ব্যৱহাৰ কৰা"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "আপোনাৰ কীবৰ্ড পৰীক্ষা কৰিবলৈ ইয়াত টাই"
+
+#~ msgid "Scan for networks"
+#~ msgstr "নেটৱৰ্কসমূহৰ বাবে স্কেন"
+
+#~ msgid "Power Off"
+#~ msgstr "শাট ডাউন কৰা"

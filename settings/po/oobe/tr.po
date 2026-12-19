@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Yeniden Başlat"
+
+msgid "Shut down"
+msgstr "Kapat"
+
 msgid "Installer request too large"
 msgstr "Kurulum programı isteği çok büyük"
 
@@ -85,8 +92,7 @@ msgstr "Kapat"
 msgid "Finish setup"
 msgstr "Kurulumu tamamla"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
 "Kurulum başka bir konsolda sürüyor. Orada tamamlayın veya Hoş Geldiniz "
 "ekranına dönün."
@@ -284,22 +290,14 @@ msgstr "Çeviri mevcut"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Taşı · Enter Seç · Esc İptal"
 
-msgid "Type here to test your keyboard"
-msgstr "Klavyenizi test etmek için buraya yazın"
+msgid "Keyboard layout unavailable"
+msgstr "Klavye düzeni kullanılamıyor"
 
 msgid "Sign in with your new account to continue."
 msgstr "Devam etmek için yeni hesabınızla oturum açın."
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Kurulumu"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Güç"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Yeniden Başlat"
 
 msgid "Choose your language to get started."
 msgstr "Başlamak için dilinizi seçin."
@@ -329,15 +327,9 @@ msgstr "Her şey hazır"
 msgid "Your UFlinux desktop is ready."
 msgstr "UFlinux masaüstünüz hazır."
 
-msgid "Connected"
-msgstr "Bağlandı"
-
-msgid "Disconnected"
-msgstr "Bağlantı Kesildi"
-
 # Matched against installed GNOME translation catalogs.
-msgid "Wi-Fi"
-msgstr "Kablosuz"
+msgid "Power"
+msgstr "Güç"
 
 msgid "Regional preview"
 msgstr "Bölgesel önizleme"
@@ -368,29 +360,18 @@ msgstr "Ada veya koda göre ara"
 msgid "Clear search"
 msgstr "Aramayı temizle"
 
-msgid "Keyboard layout unavailable"
-msgstr "Klavye düzeni kullanılamıyor"
-
 msgid "Partially translated · English fallback"
 msgstr "Kısmen çevrildi · İngilizce yedeği"
 
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux, çeviriler kullanılamadığında İngilizceyi kullanacak"
 
-msgid "Resume setup with the original user name"
-msgstr "İlk belirlediğiniz kullanıcı adıyla kuruluma devam edin"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Henüz kullanılmayan bir kullanıcı adı seçin"
-
-msgid "Power Off"
-msgstr "Kapat"
-
-msgid "Shut down"
-msgstr "Kapat"
-
 msgid "Connections"
 msgstr "Bağlantılar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Wi-Fi"
+msgstr "Kablosuz"
 
 msgid "VPN"
 msgstr "VPN"
@@ -401,8 +382,8 @@ msgstr "Ağ devre dışı"
 msgid "No network adapters found"
 msgstr "Ağ adaptörü bulunamadı"
 
-msgid "Refresh"
-msgstr "Yenile"
+msgid "Scan"
+msgstr "Tara"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Wi-Fi'ı etkinleştirmek için donanım anahtarını kullanın."
@@ -421,9 +402,6 @@ msgstr "Kurumsal Wi-Fi…"
 
 msgid "Available networks"
 msgstr "Mevcut ağlar"
-
-msgid "Scan"
-msgstr "Tara"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan, kablolu bağlantıları otomatik olarak yapılandırır."
@@ -446,20 +424,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "VPN bağlantısı"
 
+msgid "Connected"
+msgstr "Bağlandı"
+
 msgid "Connecting…"
 msgstr "Bağlanıyor…"
 
 msgid "Connection failed"
 msgstr "Bağlantı başarısız"
 
+msgid "Disconnected"
+msgstr "Bağlantı Kesildi"
+
 msgid "Remove"
 msgstr "Kaldır"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} listeden kaldırılacak. İçe aktardığınız dosya yerinde duruyor, "
+"böylece onu yeniden ekleyebilirsiniz."
+
+msgid "Remove this VPN connection?"
+msgstr "Bu VPN bağlantısı kaldırılsın mı?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Yapılandırmada [Interface] değeri eksik"
 
 msgid "Open"
 msgstr "Aç"
 
 msgid "Import WireGuard configuration"
 msgstr "WireGuard yapılandırmasını içe aktar"
+
+msgid "Cannot read the configuration"
+msgstr "Yapılandırma okunamıyor"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Yapılandırma UTF-8 metin olmalıdır"
+
+msgid "The configuration file is too large"
+msgstr "Yapılandırma dosyası çok büyük"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; [Interface] ve [Peer] içeren bir WireGuard istemci yapılandırması "
+"bekleniyordu"
 
 msgid "Confirm VPN connection"
 msgstr "VPN bağlantısını onayla"
@@ -469,6 +484,36 @@ msgid ""
 msgstr ""
 "Kaydetmeden önce tüneli gözden geçirin. ConnMan bunu saklar ve istek üzerine "
 "bağlanır."
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Endpoint host"
+msgstr "Uç nokta sunucusu"
+
+msgid "Private key"
+msgstr "Gizli anahtar"
+
+msgid "Server public key"
+msgstr "Sunucu genel anahtarı"
+
+msgid "Tunnel address"
+msgstr "Tünel adresi"
+
+msgid "Allowed IPs"
+msgstr "İzin verilen IP'ler"
+
+msgid "Preshared key (optional)"
+msgstr "Önceden paylaşılan anahtar (isteğe bağlı)"
+
+msgid "Local port (optional)"
+msgstr "Yerel bağlantı noktası (isteğe bağlı)"
+
+msgid "Endpoint port (optional)"
+msgstr "Uç nokta bağlantı noktası (isteğe bağlı)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Bağlantıyı koruma saniyesi (isteğe bağlı)"
 
 msgid "Save VPN connection"
 msgstr "VPN bağlantısını kaydet"
@@ -488,6 +533,12 @@ msgstr "Wi-Fi ağı bulunamadı"
 msgid "No wired connections"
 msgstr "Kablolu bağlantı yok"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "Geriye kalan {count} ağ listede gösterilmiyor"
+msgstr[1] "Geriye kalan {count} ağ listede gösterilmiyor"
+
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi kimlik doğrulama"
 
@@ -501,10 +552,29 @@ msgstr "Parola"
 msgid "Join hidden Wi-Fi"
 msgstr "Gizli Wi-Fi'a katıl"
 
+msgid "Network name (SSID)"
+msgstr "Ağ adı (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr "Açık bir ağ için parolayı boş bırakın. Tam ağ adı gereklidir."
+
+msgid "Connection"
+msgstr "Bağlantı"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"Geçerli IPv4: {v4}\n"
+"Geçerli IPv6: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Kullanılamıyor"
 
 msgid "Connect automatically"
 msgstr "Otomatik olarak bağlan"
@@ -515,8 +585,32 @@ msgstr "Adresler, DNS ve vekil"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "IPv4 adresi"
+
+msgid "Netmask"
+msgstr "Ağ maskesi"
+
+msgid "IPv4 gateway"
+msgstr "IPv4 ağ geçidi"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "IPv6 adresi"
+
+msgid "Prefix length"
+msgstr "Önek uzunluğu"
+
+msgid "IPv6 gateway"
+msgstr "IPv6 ağ geçidi"
+
+msgid "DNS servers"
+msgstr "DNS sunucuları"
+
+msgid "Search domains"
+msgstr "Arama alan adları"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -528,6 +622,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Vekil Sunucu"
 
+msgid "PAC URL"
+msgstr "PAC URL'si"
+
+msgid "Proxy servers"
+msgstr "Vekil sunucular"
+
+msgid "Proxy exceptions"
+msgstr "Vekil sunucu istisnaları"
+
 msgid "Apply connection settings"
 msgstr "Bağlantı ayarlarını uygula"
 
@@ -536,6 +639,38 @@ msgstr "Ek yollar…"
 
 msgid "Forget this connection"
 msgstr "Bu bağlantıyı unut"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network}, onun için kaydedilen parolayla birlikte unutulacak. Yeniden "
+"bağlanmak için onu tekrar girmeniz gerekecek."
+
+msgid "Automatic (DHCP)"
+msgstr "Otomatik (DHCP)"
+
+msgid "Manual"
+msgstr "El ile"
+
+msgid "Disabled"
+msgstr "Devre dışı"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Automatic (PAC)"
+msgstr "Otomatik (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifika"
 
 msgid "Additional routes"
 msgstr "Ek yollar"
@@ -547,11 +682,35 @@ msgstr ""
 "Yollar bu bağlantı için kaydedilir ve bağlantı kurulduğunda geri yüklenir. "
 "Yalnızca UFlinux Ayarları tarafından oluşturulan yollar kaldırılır."
 
+msgid "Reading the routes on this connection…"
+msgstr "Bu bağlantıdaki rotalar okunuyor…"
+
 msgid "Add route"
 msgstr "Yol ekle"
 
 msgid "Save additional routes"
 msgstr "Ek yolları kaydet"
+
+msgid "Every route needs a destination address."
+msgstr "Her yol, hedef adresi gerektirir."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Yol metriği tam sayı olmalıdır, 100 gibi."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Bu bağlantı için zaten kaydedilmiş olan rotalar okunamadı."
+
+msgid "Read the saved routes again"
+msgstr "Kayıtlı rotaları yeniden oku"
+
+msgid "Destination (CIDR)"
+msgstr "Hedef (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Ağ geçidi (isteğe bağlı)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Yolu kaldır"
@@ -577,6 +736,9 @@ msgstr "Dosya seç…"
 msgid "Import certificate or private key"
 msgstr "Sertifika veya özel anahtar içe aktar"
 
+msgid "Cannot read certificate"
+msgstr "Sertifika okunamıyor"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Kurumsal Wi-Fi"
 
@@ -587,15 +749,54 @@ msgstr ""
 "Sunucu doğrulaması gereklidir. CA sertifikasını ve sunucu alan adını ağ "
 "yöneticinizden edinin."
 
+msgid "Network name"
+msgstr "Ağ adı"
+
 msgid "Authentication"
 msgstr "Kimlik Doğrulama"
+
+msgid "Identity"
+msgstr "Kimlik"
+
+msgid "Anonymous identity (optional)"
+msgstr "Anonim kimlik (isteğe bağlı)"
+
+msgid "Server domain"
+msgstr "Sunucu alan adı"
+
+msgid "CA certificate"
+msgstr "CA sertifikası"
+
+msgid "Client certificate (TLS)"
+msgstr "İstemci sertifikası (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "İstemci anahtarı (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Anahtar parolası (isteğe bağlı)"
 
 msgid "Save enterprise profile"
 msgstr "Kurumsal profili kaydet"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Kaydettikten sonra bağlantı listesini tarayarak bağlanın. ConnMan bağlantıyı "
 "yönetir; iwd korumalı profili okur."
+
+msgid "Resume setup with the original user name"
+msgstr "İlk belirlediğiniz kullanıcı adıyla kuruluma devam edin"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Henüz kullanılmayan bir kullanıcı adı seçin"
+
+#~ msgid "Refresh"
+#~ msgstr "Yenile"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Klavyenizi test etmek için buraya yazın"
+
+#~ msgid "Power Off"
+#~ msgstr "Kapat"

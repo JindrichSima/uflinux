@@ -12,6 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Restart"
+msgstr "Nyalakan Ulang"
+
+msgid "Shut down"
+msgstr "Matikan"
+
 msgid "Installer request too large"
 msgstr "Permintaan installer terlalu besar"
 
@@ -86,11 +93,10 @@ msgstr "Matikan"
 msgid "Finish setup"
 msgstr "Selesaikan penyiapan"
 
-msgid ""
-"Setup is active on another console. Finish there or go back to Welcome."
+msgid "Setup is active on another console. Finish there or go back to Welcome."
 msgstr ""
-"Penyiapan sedang berjalan di konsol lain. Selesaikan di sana atau kembali ke"
-" layar Selamat Datang."
+"Penyiapan sedang berjalan di konsol lain. Selesaikan di sana atau kembali ke "
+"layar Selamat Datang."
 
 msgid "Continue"
 msgstr "Lanjutkan"
@@ -285,22 +291,14 @@ msgstr "Terjemahan tersedia"
 msgid "↑↓ Move · Enter Select · Esc Cancel"
 msgstr "↑↓ Pindah · Enter Pilih · Esc Batal"
 
-msgid "Type here to test your keyboard"
-msgstr "Ketik di sini untuk menguji papan ketik"
+msgid "Keyboard layout unavailable"
+msgstr "Tata letak keyboard tidak tersedia"
 
 msgid "Sign in with your new account to continue."
 msgstr "Masuk dengan akun baru Anda untuk melanjutkan."
 
 msgid "UFlinux Setup"
 msgstr "Penyiapan UFlinux"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Power"
-msgstr "Daya"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Restart"
-msgstr "Nyalakan Ulang"
 
 msgid "Choose your language to get started."
 msgstr "Pilih bahasa Anda untuk memulai."
@@ -313,8 +311,7 @@ msgstr "Uji papan ketik Anda sebelum memasukkan kata sandi."
 
 msgid "Connect now to download apps, or continue offline."
 msgstr ""
-"Sambungkan ke jaringan untuk mengunduh aplikasi atau lanjutkan tanpa "
-"koneksi."
+"Sambungkan ke jaringan untuk mengunduh aplikasi atau lanjutkan tanpa koneksi."
 
 msgid "Use at least eight characters for your password."
 msgstr "Gunakan setidaknya delapan karakter untuk kata sandi."
@@ -334,14 +331,8 @@ msgid "Your UFlinux desktop is ready."
 msgstr "Desktop UFlinux Anda siap digunakan."
 
 # Matched against installed GNOME translation catalogs.
-msgid "Connected"
-msgstr "Tersambung"
-
-msgid "Disconnected"
-msgstr "Terputus"
-
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
+msgid "Power"
+msgstr "Daya"
 
 msgid "Regional preview"
 msgstr "Pratinjau regional"
@@ -372,9 +363,6 @@ msgstr "Cari berdasarkan nama atau kode"
 msgid "Clear search"
 msgstr "Bersihkan pencarian"
 
-msgid "Keyboard layout unavailable"
-msgstr "Tata letak keyboard tidak tersedia"
-
 msgid "Partially translated · English fallback"
 msgstr "Diterjemahkan sebagian · fallback Bahasa Inggris"
 
@@ -382,20 +370,11 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux akan menggunakan Bahasa Inggris di mana terjemahan tidak tersedia"
 
-msgid "Resume setup with the original user name"
-msgstr "Lanjutkan penyiapan dengan nama pengguna semula"
-
-msgid "Choose a user name that is not already in use"
-msgstr "Pilih nama pengguna yang belum digunakan"
-
-msgid "Power Off"
-msgstr "Matikan"
-
-msgid "Shut down"
-msgstr "Matikan"
-
 msgid "Connections"
 msgstr "Sambungan"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
 
 msgid "VPN"
 msgstr "VPN"
@@ -406,8 +385,8 @@ msgstr "Jaringan dinonaktifkan"
 msgid "No network adapters found"
 msgstr "Tidak ditemukan adaptor jaringan"
 
-msgid "Refresh"
-msgstr "Segarkan"
+msgid "Scan"
+msgstr "Pindai"
 
 msgid "Use the hardware switch to enable Wi-Fi."
 msgstr "Gunakan sakelar fisik untuk mengaktifkan Wi-Fi."
@@ -426,9 +405,6 @@ msgstr "Wi-Fi perusahaan…"
 
 msgid "Available networks"
 msgstr "Jaringan yang tersedia"
-
-msgid "Scan"
-msgstr "Pindai"
 
 msgid "ConnMan configures wired connections automatically."
 msgstr "ConnMan mengatur sambungan kabel secara otomatis."
@@ -451,20 +427,57 @@ msgstr ""
 msgid "VPN connection"
 msgstr "Sambungan VPN"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Connected"
+msgstr "Tersambung"
+
 msgid "Connecting…"
 msgstr "Menyambung…"
 
 msgid "Connection failed"
 msgstr "Koneksi gagal"
 
+msgid "Disconnected"
+msgstr "Terputus"
+
 msgid "Remove"
 msgstr "Hapus"
+
+#, rust-format
+msgid ""
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
+msgstr ""
+"{profile} akan dihapus dari daftar. Berkas yang Anda impor tetap di "
+"tempatnya, sehingga Anda dapat menambahkannya kembali."
+
+msgid "Remove this VPN connection?"
+msgstr "Hapus koneksi VPN ini?"
+
+msgid "The configuration is missing a [Interface] value"
+msgstr "Konfigurasi tidak punya nilai [Interface]"
 
 msgid "Open"
 msgstr "B_uka"
 
 msgid "Import WireGuard configuration"
 msgstr "Impor konfigurasi WireGuard"
+
+msgid "Cannot read the configuration"
+msgstr "Tidak dapat membaca konfigurasi"
+
+msgid "The configuration must be UTF-8 text"
+msgstr "Konfigurasi harus berupa teks UTF-8"
+
+msgid "The configuration file is too large"
+msgstr "Berkas konfigurasi terlalu besar"
+
+#, rust-format
+msgid ""
+"{error}; expected a WireGuard client configuration with [Interface] and "
+"[Peer]"
+msgstr ""
+"{error}; diperlukan konfigurasi klien WireGuard dengan [Interface] dan [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Konfirmasi sambungan VPN"
@@ -474,6 +487,36 @@ msgid ""
 msgstr ""
 "Periksa terowongan sebelum menyimpan. ConnMan akan menyimpan pengaturannya "
 "dan menyambung saat diperlukan."
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Endpoint host"
+msgstr "Host ujung"
+
+msgid "Private key"
+msgstr "Kunci privat"
+
+msgid "Server public key"
+msgstr "Kunci publik server"
+
+msgid "Tunnel address"
+msgstr "Alamat terowongan"
+
+msgid "Allowed IPs"
+msgstr "IP yang diizinkan"
+
+msgid "Preshared key (optional)"
+msgstr "Kunci pra-berbagi (opsional)"
+
+msgid "Local port (optional)"
+msgstr "Port lokal (opsional)"
+
+msgid "Endpoint port (optional)"
+msgstr "Port titik akhir (opsional)"
+
+msgid "Keepalive seconds (optional)"
+msgstr "Detik mempertahankan koneksi (opsional)"
 
 msgid "Save VPN connection"
 msgstr "Simpan sambungan VPN"
@@ -493,6 +536,11 @@ msgstr "Tidak ada jaringan Wi-Fi yang ditemukan"
 msgid "No wired connections"
 msgstr "Tidak ada koneksi kabel"
 
+#, rust-format
+msgid "{count} more network is not listed"
+msgid_plural "{count} more networks are not listed"
+msgstr[0] "{count} jaringan lainnya tidak ditampilkan"
+
 msgid "Wi-Fi authentication"
 msgstr "autentikasi Wi-Fi"
 
@@ -506,12 +554,31 @@ msgstr "Frasa sandi"
 msgid "Join hidden Wi-Fi"
 msgstr "Gabung ke Wi-Fi tersembunyi"
 
+msgid "Network name (SSID)"
+msgstr "Nama jaringan (SSID)"
+
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
 msgstr ""
 "Biarkan kata sandi kosong untuk jaringan terbuka. Nama jaringan yang persis "
 "diperlukan."
+
+msgid "Connection"
+msgstr "Koneksi"
+
+#, rust-format
+msgid ""
+"Current IPv4: {v4}\n"
+"Current IPv6: {v6}\n"
+"DNS: {dns}"
+msgstr ""
+"IPv4 saat ini: {v4}\n"
+"IPv6 saat ini: {v6}\n"
+"DNS: {dns}"
+
+msgid "Unavailable"
+msgstr "Tidak tersedia"
 
 msgid "Connect automatically"
 msgstr "Hubungkan secara otomatis"
@@ -522,8 +589,33 @@ msgstr "Alamat, DNS, dan proxy"
 msgid "IPv4"
 msgstr "IPv4"
 
+msgid "IPv4 address"
+msgstr "Alamat IPv4"
+
+msgid "Netmask"
+msgstr "Netmask"
+
+msgid "IPv4 gateway"
+msgstr "Gerbang IPv4"
+
 msgid "IPv6"
 msgstr "IPv6"
+
+msgid "IPv6 address"
+msgstr "Alamat IPv6"
+
+msgid "Prefix length"
+msgstr "Panjang prefiks"
+
+msgid "IPv6 gateway"
+msgstr "Gerbang IPv6"
+
+msgid "DNS servers"
+msgstr "Server DNS"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Search domains"
+msgstr "Domain pencarian"
 
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
@@ -535,6 +627,15 @@ msgstr ""
 msgid "Proxy"
 msgstr "Proksi"
 
+msgid "PAC URL"
+msgstr "URL PAC"
+
+msgid "Proxy servers"
+msgstr "Server proksi"
+
+msgid "Proxy exceptions"
+msgstr "Pengecualian proksi"
+
 msgid "Apply connection settings"
 msgstr "Terapkan pengaturan koneksi"
 
@@ -543,6 +644,38 @@ msgstr "Rute tambahan…"
 
 msgid "Forget this connection"
 msgstr "Lupakan koneksi ini"
+
+#, rust-format
+msgid ""
+"{network} will be forgotten, along with the password saved for it. You will "
+"have to enter that again to reconnect."
+msgstr ""
+"{network} akan dilupakan, beserta sandi yang tersimpan untuknya. Anda harus "
+"memasukkan sandi itu lagi untuk terhubung kembali."
+
+msgid "Automatic (DHCP)"
+msgstr "Otomatis (DHCP)"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Disabled"
+msgstr "Nonaktif"
+
+msgid "Automatic"
+msgstr "Otomatis"
+
+msgid "Automatic (PAC)"
+msgstr "Otomatis (PAC)"
+
+msgid "PEAP / MSCHAPv2"
+msgstr "PEAP / MSCHAPv2"
+
+msgid "TTLS / PAP"
+msgstr "TTLS / PAP"
+
+msgid "TLS / certificate"
+msgstr "TLS / sertifikat"
 
 msgid "Additional routes"
 msgstr "Rute tambahan"
@@ -554,11 +687,35 @@ msgstr ""
 "Rute disimpan untuk koneksi ini dan dipulihkan saat terhubung. Hanya rute "
 "yang dibuat oleh Pengaturan UFlinux yang dihapus."
 
+msgid "Reading the routes on this connection…"
+msgstr "Membaca rute pada koneksi ini…"
+
 msgid "Add route"
 msgstr "Tambahkan rute"
 
 msgid "Save additional routes"
 msgstr "Simpan rute tambahan"
+
+msgid "Every route needs a destination address."
+msgstr "Setiap route memerlukan alamat tujuan."
+
+msgid "A route metric is a whole number, such as 100."
+msgstr "Metrik route adalah bilangan bulat, misalnya 100."
+
+msgid "The routes already saved for this connection could not be read."
+msgstr "Rute yang telah disimpan untuk koneksi ini tidak dapat dibaca."
+
+msgid "Read the saved routes again"
+msgstr "Baca ulang rute tersimpan"
+
+msgid "Destination (CIDR)"
+msgstr "Tujuan (CIDR)"
+
+msgid "Gateway (optional)"
+msgstr "Gerbang (opsional)"
+
+msgid "Metric"
+msgstr "Metrik"
 
 msgid "Remove route"
 msgstr "Hapus rute"
@@ -584,6 +741,9 @@ msgstr "Pilih file…"
 msgid "Import certificate or private key"
 msgstr "Impor sertifikat atau kunci privat"
 
+msgid "Cannot read certificate"
+msgstr "Tidak dapat membaca sertifikat"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi perusahaan"
 
@@ -594,15 +754,54 @@ msgstr ""
 "Verifikasi server diperlukan. Dapatkan sertifikat CA dan domain server dari "
 "administrator jaringan Anda."
 
+msgid "Network name"
+msgstr "Nama jaringan"
+
 msgid "Authentication"
 msgstr "Autentikasi"
+
+msgid "Identity"
+msgstr "Identitas"
+
+msgid "Anonymous identity (optional)"
+msgstr "Identitas anonim (opsional)"
+
+msgid "Server domain"
+msgstr "Domain server"
+
+msgid "CA certificate"
+msgstr "Sertifikat CA"
+
+msgid "Client certificate (TLS)"
+msgstr "Sertifikat klien (TLS)"
+
+msgid "Client key (TLS)"
+msgstr "Kunci klien (TLS)"
+
+msgid "Key password (optional)"
+msgstr "Kata sandi kunci (opsional)"
 
 msgid "Save enterprise profile"
 msgstr "Simpan profil perusahaan"
 
 msgid ""
-"After saving, scan and connect using the connection list. ConnMan will manage"
-" the connection; iwd reads the protected profile."
+"After saving, scan and connect using the connection list. ConnMan will "
+"manage the connection; iwd reads the protected profile."
 msgstr ""
 "Setelah menyimpan, pindai dan hubungkan menggunakan daftar koneksi. ConnMan "
 "akan mengelola koneksi; iwd membaca profil yang dilindungi."
+
+msgid "Resume setup with the original user name"
+msgstr "Lanjutkan penyiapan dengan nama pengguna semula"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Pilih nama pengguna yang belum digunakan"
+
+#~ msgid "Refresh"
+#~ msgstr "Segarkan"
+
+#~ msgid "Type here to test your keyboard"
+#~ msgstr "Ketik di sini untuk menguji papan ketik"
+
+#~ msgid "Power Off"
+#~ msgstr "Matikan"
