@@ -21,7 +21,7 @@ profile_uflinux() {
 	kernel_flavors="${UFLINUX_KERNEL_FLAVOR:?}"
 	kernel_addons=""
 	initfs_features="$initfs_features kms xfs uflinux-plymouth"
-	if [ "${UFLINUX_COMPRESSED_LIVE:-0}" = 1 ]; then
+	if [ "${UFLINUX_COMPRESSED_LIVE:-1}" = 1 ]; then
 		initfs_features="$initfs_features squashfs uflinux-overlay"
 	fi
 	# Alpine's firmware metapackage pins every vendor, so the list that keeps the
@@ -138,8 +138,8 @@ create_image_iso() {
 	sh -c '. /project/aports/uflinux/uflinux-boot-menu; grub_menu "$@"' sh \
 		"/boot/vmlinuz-$flavor" "${initrd_ucode:+$initrd_ucode }/boot/initramfs-$flavor" "" \
 		"$initfs_cmdline $kernel_cmdline" /boot/grub live > "$DESTDIR/boot/grub/grub.cfg" || return 1
-	if [ "${UFLINUX_COMPRESSED_LIVE:-0}" = 1 ]; then
-		sh /project/profiles/compressed-live.sh "$DESTDIR" "$DESTDIR/boot/initramfs-$flavor" || return 1
+	if [ "${UFLINUX_COMPRESSED_LIVE:-1}" = 1 ]; then
+		APKROOT="$APKROOT" ARCH="$ARCH" sh /project/profiles/compressed-live.sh "$DESTDIR" "$DESTDIR/boot/initramfs-$flavor" || return 1
 	fi
 	grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)"
 }

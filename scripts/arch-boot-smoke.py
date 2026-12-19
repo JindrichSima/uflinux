@@ -122,7 +122,7 @@ def main():
         with boot(command, disk, args.iso, log, args.arch, disk.parent) as child:
             with vm.trace(disk.parent, out, "live"):
                 vm.login(child, "live", "live")
-                vm.wait_handoff(child)
+                vm.wait_handoff(child, live=True)
             result["installed_root_used_mib"] = run_install(child, mode, result, log)
         with boot(command, disk, None, log, args.arch, disk.parent) as child:
             with vm.trace(disk.parent, out, "installed"):

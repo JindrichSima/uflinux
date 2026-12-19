@@ -1452,7 +1452,7 @@ class Builder:
             stage_kernels(self, arch, directory, {LIVE_TARGET[arch]})
             command += ["--repository", kernel_index("/image-kernels", arch)]
         self.chroot(*command, extra_env={"UFLINUX_KERNEL_FLAVOR": live_flavor(arch),
-                                         "UFLINUX_COMPRESSED_LIVE": os.environ.get("UFLINUX_COMPRESSED_LIVE", "0"),
+                                         "UFLINUX_COMPRESSED_LIVE": os.environ.get("UFLINUX_COMPRESSED_LIVE", "1"),
                                          "PATH": "/opt/uflinux/bin:" + self.env["PATH"],
                                          "complevel_zstd": "-" + str(LOCK["image"]["initramfs_level"]),
                                          "features_dir": "/project/aports/uflinux /etc/mkinitfs/features.d"})

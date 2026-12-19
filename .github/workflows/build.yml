@@ -285,7 +285,7 @@ jobs:
         run: |
           packages=()
           case '${{ matrix.arch }}' in
-            x86_64) packages=(qemu-system-x86 ovmf) ;;
+            x86_64) packages=(qemu-system-x86 ovmf xorriso) ;;
             aarch64) packages=(qemu-system-arm qemu-efi-aarch64) ;;
             ppc64le) packages=(qemu-system-ppc) ;;
             riscv64) packages=(qemu-system-riscv opensbi qemu-efi-riscv64) ;;
@@ -306,6 +306,9 @@ jobs:
             network=()
             if [ "$mode" = bios ]; then network+=(--network-tests); fi
             python3 scripts/vm-test.py --arch "$arch" --mode "$mode" --iso "$iso" "${network[@]}"
+            if [ "$mode" = bios ] && [ "${{ github.event_name }}" = workflow_dispatch ]; then
+              python3 scripts/live-memory.py "$iso"
+            fi
           else
             python3 scripts/arch-boot-smoke.py --arch "$arch" --iso "$iso"
           fi
