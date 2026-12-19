@@ -12,7 +12,10 @@ page entirely: they are written to the whole disk and already installed, see
 The live desktop and its core packages boot from the media without a network.
 The live image and installed system include Alpine’s `linux-firmware` collection
 except the Snapdragon-only `linux-firmware-qcom`, which only ships in the Arrow
-Dragon Q6A device image; see [the firmware list](../config/firmware-packages.txt).
+Dragon Q6A device image, together with the `linux-firmware-nouveau` package the
+apps repository extracts from NVIDIA's driver so that video decoding works on a
+Tesla, Fermi or Kepler card out of the box; see
+[the firmware list](../config/firmware-packages.txt).
 The installer always uses the signed repository on the installation media for
 the base system. If the media repository is missing, installation stops.
 

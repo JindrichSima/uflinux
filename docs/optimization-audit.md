@@ -61,7 +61,11 @@ package set and `scripts/check-packages.py` all read that one list. Alpine's
 `linux-firmware` metapackage pins all 111 vendors, so it is no longer requested
 anywhere; the installer copies the firmware lines from the live system's
 `/etc/apk/world` into the installed world. Dropping the Snapdragon-only
-`linux-firmware-qcom` removes 163 MiB of compressed APKs from every ISO.
+`linux-firmware-qcom` removes 163 MiB of compressed APKs from every ISO. The list
+has since gained one package Alpine does not publish: `linux-firmware-nouveau`,
+which the apps repository cuts out of NVIDIA's own driver because the licence
+keeps those images out of linux-firmware and the in-kernel driver needs them to
+decode anything.
 
 Per-device firmware lists remain open: `config/devices.json` still selects
 board-specific packages on top of the shared list, and a generic VM image

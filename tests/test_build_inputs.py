@@ -318,6 +318,11 @@ class DesktopDependencyTests(unittest.TestCase):
         for name in ("linux-firmware-ath10k", "linux-firmware-ath11k", "linux-firmware-ath12k",
                      "linux-firmware-qca", "linux-firmware-ar3k"):
             self.assertIn(name, builder.FIRMWARE_PACKAGES, f"{name} would lose its firmware")
+        # NVIDIA's licence keeps the video images the in-kernel nouveau driver asks for
+        # out of Alpine's collection, so the list carries this project's own package for
+        # them; a GeForce 8 through GeForce 700 card in a live session decodes nothing
+        # without it.
+        self.assertIn("linux-firmware-nouveau", builder.FIRMWARE_PACKAGES)
         for profile in ("profiles/mkimg.uflinux.sh", "profiles/genapkovl-uflinux.sh"):
             text = (Path(builder.PROJECT) / profile).read_text()
             self.assertIn("grep -v '^#' /project/config/firmware-packages.txt", text,
@@ -325,7 +330,7 @@ class DesktopDependencyTests(unittest.TestCase):
             self.assertNotIn(" linux-firmware ", text + " ",
                              f"{profile} still asks for the firmware metapackage")
         for line in listing.splitlines():
-            if line.startswith("#"):
+            if not line or line.startswith("#"):
                 continue
             self.assertIn(line, builder.FIRMWARE_PACKAGES)
 

@@ -15,10 +15,11 @@ The image-only helper removes device firmware from the modloop before signing;
 the wireless regulatory database remains there. Alpine's mkinitfs still selects
 firmware for initramfs drivers, and the live root includes the `linux-firmware`
 subpackages listed in `config/firmware-packages.txt`, which is Alpine's
-collection minus the Snapdragon-only `linux-firmware-qcom`. Devices that need
-firmware before the live root is populated depend on the initramfs selection.
-Alpine's installed helper
-and installed-system mkinitfs settings are unchanged.
+collection minus the Snapdragon-only `linux-firmware-qcom` plus the
+`linux-firmware-nouveau` package the apps repository extracts from NVIDIA's own
+driver. Devices that need firmware before the live root is populated depend on
+the initramfs selection. Alpine's installed helper and installed-system mkinitfs
+settings are unchanged.
 
 After ISO extraction, the builder checks the Zstandard frame magic, SquashFS
 compressor identifier and block size, and tests the complete initramfs stream.

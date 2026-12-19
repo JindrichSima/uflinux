@@ -145,13 +145,15 @@ FIRMWARE_PACKAGES = tuple(
 
 
 def firmware_packages():
-    """The Alpine firmware subpackages an image installs.
+    """The firmware packages an image installs, one per vendor.
 
     Alpine's linux-firmware metapackage pins every vendor, so asking for it
     always drags in linux-firmware-qcom: 163 MiB of Snapdragon board blobs that
     no PC uses and that pushed the release ISO past GitHub's per-asset limit.
     Listing the subpackages keeps that space for the Arrow Dragon Q6A image,
-    which names linux-firmware-qcom itself in config/devices.json.
+    which names linux-firmware-qcom itself in config/devices.json. The list is
+    Alpine's own except for linux-firmware-nouveau, which Alpine may not ship and
+    the apps repository extracts from NVIDIA's driver instead.
     """
     return list(FIRMWARE_PACKAGES)
 

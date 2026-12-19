@@ -75,6 +75,11 @@ APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-search
                  "uflinux-software-data", "uflinux-hardinfo2", "mission-center", "hylki",
                  "uflinux-rds", "uflinux-rds-server", "uflinux-rds-web", "uflinux-rds-system",
                  "uflinux-rds-vaapi", "uflinux-rds-moonlight"}
+# The nouveau video firmware on the image's firmware list is an app too, for this
+# purpose: the apps repository publishes it, so it is the apps index that has to
+# have it, and Alpine's, which has never been allowed to carry it, must not be
+# asked. See config/firmware-packages.txt.
+APPS_PACKAGES.add("linux-firmware-nouveau")
 # The browser is decided in one place, so the gate cannot be a list someone has to
 # keep in step with it: whatever an image installs as its browser is demanded of the
 # apps index, and a name added to the browser set without a recipe behind it fails
@@ -193,13 +198,18 @@ def check(arch):
         raise RuntimeError(f"{arch}: Alpine musl is {versions.get('musl')}, but UFLinux is based on {upstream}. Rebase the recipe.")
     # The firmware list replaces the metapackage, so it has to keep up with
     # Alpine: every published subpackage except the Snapdragon-only qcom and the
-    # empty none. Anything new that Alpine ships would otherwise go missing.
+    # empty none. Anything new that Alpine ships would otherwise go missing. The
+    # list also carries this project's own nouveau video firmware, which Alpine has
+    # never had: NVIDIA's licence keeps it out of linux-firmware, so it comes from
+    # the apps repository and check_apps() below is what holds it to an index.
     shipped = {name for name in found if name.startswith("linux-firmware")}
     expected = shipped - {"linux-firmware", "linux-firmware-none", "linux-firmware-qcom"}
-    if set(firmware_packages()) != expected:
+    listed = set(firmware_packages())
+    ours = listed & APPS_PACKAGES
+    if listed - ours != expected:
         raise RuntimeError(f"{arch}: firmware list is out of date: "
-                           f"missing {', '.join(sorted(expected - set(firmware_packages()))) or '-'}; "
-                           f"stale {', '.join(sorted(set(firmware_packages()) - expected)) or '-'}")
+                           f"missing {', '.join(sorted(expected - (listed - ours))) or '-'}; "
+                           f"stale {', '.join(sorted((listed - ours) - expected)) or '-'}")
     boots = {"grub-ieee1275"} if arch == "ppc64le" else {"grub-efi"}
     if arch in {"x86_64", "aarch64", "riscv64"}:
         boots.add("efibootmgr")
@@ -306,11 +316,13 @@ def check_device(device_id):
     for arch in device["arches"]:
         found, _ = alpine_index(arch)
         # The UFLinux subpackages are built from this repository's own aports tree,
-        # and the Nura extras are validated against the pinned Nura index below.
+        # and the Nura extras are validated against the pinned Nura index below. The
+        # apps repository's names are held against the apps index by check_apps(),
+        # and the shared firmware list it feeds now carries one of them.
         installed = [re.split(r"[=<>~]", name)[0] for name in device_packages(device, arch)
                      if not name.startswith(("uflinux", "linux-uflinux-"))
                      and re.split(r"[=<>~]", name)[0] not in device["nura_packages"]]
-        missing = set(installed) - found - local
+        missing = set(installed) - found - local - APPS_PACKAGES
         if missing:
             raise RuntimeError(f"{device_id} ({arch}): unavailable device packages: {', '.join(sorted(missing))}")
         messages.append(f"{device_id} ({arch}): {len(installed)} device packages available")

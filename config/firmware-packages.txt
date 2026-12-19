@@ -8,6 +8,9 @@
 # ath11k, ath12k, qca and ar3k, all listed here.
 #
 # Keep in sync with Alpine: every linux-firmware subpackage except qcom and none.
+# The one entry at the end of this file that Alpine has never carried is called
+# out below, and scripts/check-packages.py holds it against the apps index rather
+# than against Alpine's.
 linux-firmware-3com
 linux-firmware-adaptec
 linux-firmware-advansys
@@ -112,3 +115,11 @@ linux-firmware-vxge
 linux-firmware-wfx
 linux-firmware-xe
 linux-firmware-yamaha
+# Everything above is Alpine's, in Alpine's order. This last entry is UFLinux's
+# own, published by the apps repository. NVIDIA's licence forbids redistributing
+# its driver in pieces, so linux-firmware has never carried the images the in-kernel
+# nouveau driver asks for, and without them a GeForce 8 through GeForce 700 machine
+# gets an accelerated desktop that cannot decode video at all. The recipe downloads
+# NVIDIA's own 340.xx driver and cuts the firmware out of it at build time, which is
+# what every other distribution that ships this firmware does.
+linux-firmware-nouveau
