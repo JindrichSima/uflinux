@@ -82,6 +82,13 @@ fn main() {
 }
 
 fn headless_settings() {
+    use std::os::unix::process::CommandExt;
+    if let Ok(path) = std::env::current_exe() {
+        let daemon = path.with_file_name("uflinux-settingsd");
+        if daemon.is_file() && daemon != path {
+            let _ = std::process::Command::new(daemon).exec();
+        }
+    }
     if let Err(error) = uflinux_settings_daemon::run_headless() {
         eprintln!("uflinux-desktop settings: {error}");
         std::process::exit(1);
@@ -189,4 +196,22 @@ fn tr(message: &str) -> String {
         return String::new();
     }
     gettextrs::dgettext("uflinux-settings", message)
+}
+
+fn low_memory() -> bool {
+    static LOW: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *LOW.get_or_init(|| {
+        std::env::var("UFLINUX_PREVIEW_LOW_MEMORY").as_deref() == Ok("1")
+            || std::fs::read_to_string("/proc/meminfo")
+                .unwrap_or_default()
+                .lines()
+                .find_map(|line| {
+                    line.strip_prefix("MemTotal:")?
+                        .split_whitespace()
+                        .next()?
+                        .parse::<u64>()
+                        .ok()
+                })
+                .is_some_and(|kb| kb <= 2 * 1024 * 1024)
+    })
 }

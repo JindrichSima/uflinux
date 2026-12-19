@@ -22,7 +22,11 @@ const WIDTH: i32 = 268;
 const GAP: i32 = 6;
 const NAV_WIDTH: i32 = 28;
 const MAX_VISIBLE: i32 = 4;
-const MAX_IMAGES: usize = 8;
+// Each output can have a pending and a visible card. Account for all of
+// them together without keeping any GTK objects alive.
+thread_local! {
+    static CARDS: RefCell<Vec<Weak<Card>>> = const { RefCell::new(Vec::new()) };
+}
 
 #[derive(Default)]
 struct Timer(Rc<Cell<Option<glib::SourceId>>>);
@@ -332,6 +336,8 @@ struct Tile {
     title: gtk::Label,
     picture: Option<gtk::Picture>,
     attempted: Cell<bool>,
+    bytes: Cell<usize>,
+    used: Cell<Instant>,
 }
 
 // Keep whole tiles visible. On very narrow outputs leave the full width
@@ -550,7 +556,7 @@ impl Card {
         });
     }
 
-    fn paint(&self, image: thumbnails::Image) {
+    fn paint(self: &Rc<Self>, image: thumbnails::Image) {
         let Some(tile) = self.tiles.iter().find(|tile| {
             let window = tile.window.borrow();
             image.matches(&window)
@@ -558,28 +564,52 @@ impl Card {
             return;
         };
         let Some(picture) = &tile.picture else { return };
-        let painted = |tile: &Tile| {
-            tile.picture
-                .as_ref()
-                .is_some_and(|p| p.paintable().is_some())
-        };
-        if self.tiles.len() > MAX_IMAGES
-            && self.tiles.iter().filter(|t| painted(t)).count() >= MAX_IMAGES
-        {
-            // Keep less than 2 MiB of pixels even for unusually large window groups.
-            if let Some((_, old)) = self
-                .tiles
-                .iter()
-                .enumerate()
-                .find(|(i, t)| !self.visible(*i) && painted(t))
-            {
-                if let Some(picture) = &old.picture {
-                    picture.set_paintable(None::<&gdk::Texture>);
-                    picture.set_visible(false);
-                    old.attempted.set(false);
+        let budget = if crate::low_memory() { 4 } else { 8 } * 1024 * 1024;
+        let cards = CARDS.with(|registry| {
+            let mut list = registry.borrow_mut();
+            list.retain(|c| c.strong_count() > 0);
+            if !list.iter().any(|c| c.as_ptr() == Rc::as_ptr(self)) {
+                list.push(Rc::downgrade(self));
+            }
+            list.iter().filter_map(Weak::upgrade).collect::<Vec<_>>()
+        });
+        let mut total = image.pixels.len();
+        let mut local_count = 1;
+        let mut hidden = Vec::new();
+        for card in &cards {
+            for (i, other) in card.tiles.iter().enumerate() {
+                if std::ptr::eq(other, tile) || other.bytes.get() == 0 {
+                    continue;
+                }
+                let local = Rc::ptr_eq(self, card);
+                local_count += usize::from(local);
+                total += other.bytes.get();
+                if card.visible(i) {
+                    other.used.set(Instant::now());
+                } else {
+                    hidden.push((local, other));
                 }
             }
         }
+        // Retain the eight-image cap per card as well as the shared byte cap.
+        hidden.sort_by_key(|(local, t)| (local_count > 8 && !local, t.used.get()));
+        for (local, old) in hidden {
+            if total <= budget && local_count <= 8 {
+                break;
+            }
+            local_count -= usize::from(local);
+            if let Some(picture) = &old.picture {
+                picture.set_paintable(None::<&gdk::Texture>);
+                picture.set_visible(false);
+                old.attempted.set(false);
+                total -= old.bytes.replace(0);
+            }
+        }
+        if total > budget {
+            return;
+        }
+        tile.bytes.set(image.pixels.len());
+        tile.used.set(Instant::now());
         let bytes = glib::Bytes::from_owned(image.pixels);
         let texture = gdk::MemoryTexture::new(
             image.width,
@@ -693,6 +723,8 @@ impl Tile {
             title,
             picture,
             attempted: Cell::new(false),
+            bytes: Cell::new(0),
+            used: Cell::new(Instant::now()),
         };
         result.set_title(group, window);
         result.set_focused(window.focused);

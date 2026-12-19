@@ -568,11 +568,13 @@ impl DesktopIcons {
         if let Some((desktop, size)) = thumbnail.filter(|_| item.kind == Kind::File && !item.link) {
             let path = Path::new(desktop).join(&item.id);
             if path.is_absolute() {
+                let display_size = (ICON * output.window.scale_factor()).clamp(ICON, 512);
+                let bucket = (display_size as u32).next_power_of_two().max(128);
                 self.thumbnails.borrow_mut().push_back(Thumbnail {
                     image: image.downgrade(),
                     path: path.to_string_lossy().into_owned(),
-                    request_size: size.clamp(128, 512),
-                    display_size: (ICON * output.window.scale_factor()).clamp(ICON, 512),
+                    request_size: size.clamp(128, bucket),
+                    display_size,
                 });
             }
         }
@@ -606,7 +608,7 @@ impl DesktopIcons {
         let Some(bus) = self.bus.borrow().clone() else {
             return;
         };
-        while self.decoding.get() < 4 {
+        while self.decoding.get() < if crate::low_memory() { 1 } else { 2 } {
             let Some(job) = self.thumbnails.borrow_mut().pop_front() else {
                 break;
             };

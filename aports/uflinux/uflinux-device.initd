@@ -1,8 +1,7 @@
 #!/sbin/openrc-run
 # shellcheck shell=sh disable=SC2034
 description="Expand and monitor the shared UFlinux thin pool"
-command=/usr/libexec/uflinux-storage
-command_args=monitor
+command=/usr/libexec/uflinux-storage-monitor
 command_background=yes
 pidfile=/run/uflinux-device.pid
 
@@ -13,5 +12,6 @@ depend() {
 }
 
 start_pre() {
-    "$command" grow || ewarn "Storage expansion incomplete, will retry next boot"
+    /usr/libexec/uflinux-storage grow || ewarn "Storage expansion incomplete, will retry next boot"
+    command_args=$(/usr/libexec/uflinux-storage pool) || return 1
 }

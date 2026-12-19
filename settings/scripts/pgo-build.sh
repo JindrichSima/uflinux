@@ -161,6 +161,7 @@ for name in $binaries; do
 done
 cargo auditable build --release --frozen -p uflinux-supervisor --bin uflinux-supervisor --target "$target" --target-dir "$work/headless"
 install -m755 "$work/headless/$target/release/uflinux-supervisor" "$base/release/uflinux-supervisor"
-cargo auditable build --release --frozen --bin devices -p uflinux-settings-daemon --target "$target" --target-dir "$work/headless"
+cargo auditable build --release --frozen --bin devices --bin uflinux-settingsd -p uflinux-settings-daemon --target "$target" --target-dir "$work/headless"
+install -m755 "$work/headless/$target/release/uflinux-settingsd" "$base/release/uflinux-settingsd"
 install -m755 "$work/headless/$target/release/devices" "$base/release/devices"
 rm -rf "$work"

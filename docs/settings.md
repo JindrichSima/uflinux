@@ -222,7 +222,10 @@ The session Settings service runs inside `uflinux-desktop`. A sleeping Wayland
 worker handles output protocols and libpulse integrates asynchronously with GLib.
 The quick controls share the typed settings snapshot directly. The Settings
 window and `uflinux-settingsctl` use the same session D-Bus API. Audio reconnects
-after server restarts, and clock status refreshes on request.
+after server restarts, and clock status refreshes on request. About and external
+monitor brightness probes start on demand. A full state request also triggers
+these probes. Without Wayland, a separate GTK-free `uflinux-settingsd` handles
+Settings requests.
 
 Session D-Bus interface `org.uflinux.Settings1` at `/org/uflinux/Settings` exposes
 `GetState`, typed `Execute` requests and `Changed` subscriptions. Version 1 JSON
@@ -477,9 +480,21 @@ PipeWire and WirePlumber remain the audio stack, without a PulseAudio server.
 Devices, profiles, ports, defaults, volume, balance, mute and application streams
 share state with the flyout. Default Applications groups searchable pickers by purpose.
 Use **Other file types** for a custom MIME type. Changes use GIO/XDG associations
-and preserve unrelated mappings. The shell draws wallpapers itself on background
-surfaces, from local files up to 32 MiB/16 megapixels, with fit/color and
-per-output preferences.
+and preserve unrelated mappings. The shell loads local wallpapers up to 32 MiB
+and 16 megapixels, with fit, color and per-output preferences.
+GTK displays the wallpaper until Pila confirms a successful texture upload.
+The shell then releases its decoded copy and continues to handle desktop icons
+and input. The active renderer appears in `uflinux-desktop --status`.
+
+`UFLINUX_WALLPAPER_RENDERER` accepts `gtk`, `pila` or the default `auto`.
+By default the shell tries Pila for every wallpaper mode, including on software
+renderers and low-memory systems. Set `gtk` to skip the upload. Frames larger
+than 4096 pixels on either axis use GTK because of the Pila upload limit.
+The low-memory profile reduces the shared window preview budget
+from 8 to 4 MiB. Set `UFLINUX_PREVIEW_LOW_MEMORY=1` to exercise this profile.
+Upload temporarily needs a full frame in the per-user runtime directory.
+Unsupported compositors and failed uploads keep the GTK wallpaper.
+
 About groups hardware, software and graphics information and can copy a
 combined report. Missing hardware data is handled independently for each row.
 User preferences live under `$XDG_CONFIG_HOME/uflinux` (normally `~/.config/uflinux`)

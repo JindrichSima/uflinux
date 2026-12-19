@@ -3,9 +3,9 @@
 Click the leaf on the bottom taskbar or release either Super key to toggle the
 launcher. Super combinations still work; Super+R and Super+Space also toggle the Start menu.
 The Start menu runs in the resident GTK4 `uflinux-desktop` process, with
-Papirus-Dark icons and the selected GTK theme. Login starts it hidden with its default
-widgets, layout and application catalog prepared. It retains these between
-openings; GTK and the compositor draw buffers when the window is mapped.
+Papirus-Dark icons and the selected GTK theme. Login loads the application
+catalog for the taskbar. The first opening builds the launcher and loads icons
+as rows become visible.
 
 Both Terminal shortcuts use Ptyxis and request a new window when available.
 Right-click a desktop icon or use Menu or Shift+F10 to open it, show it in
@@ -58,8 +58,10 @@ for measurements and remaining release checks.
 `uflinux-desktop --daemon` starts or ensures the hidden resident process.
 `--hide` dismisses it, `--status` reports readiness and visibility, and `--quit`
 ends it explicitly. Closing the menu releases its search controls and resets
-selection and confirmations. The application catalog and launcher widgets stay
-ready for the next opening. Desktop-file changes refresh the
+selection and confirmations. The shell releases the hidden launcher after
+five idle minutes, keeping the catalog ready. It keeps at most one hidden
+quick panel for 60 seconds once active operations, authentication and submenus
+finish. Desktop-file changes refresh the
 catalog while hidden, and monitor removal dismisses the menu. Resident memory
 is part of the desktop's background cost; the old nonresident measurements in
 the validation record do not establish this version's memory or latency.

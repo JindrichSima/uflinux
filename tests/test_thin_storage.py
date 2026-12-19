@@ -1,6 +1,9 @@
 """Non-destructive checks for the same helper used by images and installers."""
 from pathlib import Path
 import runpy
+import shutil
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -79,3 +82,37 @@ class ThinStorage(unittest.TestCase):
                             dict(segtype='linear')):
                 with patch.dict(home, changes), self.assertRaises(ValueError):
                     pair('/', '/home')
+
+    @unittest.skipUnless(shutil.which("cc"), "requires a C compiler")
+    def test_native_polling(self):
+        source = Path(__file__).resolve().parents[1] / "aports/uflinux/storage-monitor.c"
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            code = source.read_text().replace("/run/uflinux-pool", "state").replace(
+                "/usr/libexec/uflinux-storage", "./storage")
+            (root / "monitor.c").write_text("#define main monitor_main\n" + code + """
+#undef main
+int main(void) {
+    int level = 0;
+    char line[64];
+    while (fgets(line, sizeof line, stdin)) {
+        setenv("SAMPLE", line, 1);
+        level = sample(level, 0);
+        printf("%d\\n", level);
+    }
+    return 0;
+}
+""")
+            subprocess.run(["cc", "-Wall", "-Wextra", "-Werror", "monitor.c"], cwd=root, check=True)
+            for program, body in [("lvs", 'echo "$SAMPLE"'), ("wall", "echo warn >>calls"),
+                                  ("storage", 'echo "$1" >>calls')]:
+                stub = root / program
+                stub.write_text("#!/bin/sh\n" + body + "\n")
+                stub.chmod(0o700)
+            result = subprocess.run(["./a.out"], cwd=root, env={"PATH": work},
+                                    input="1000 80 0\n1000 80 0\n1000 10 90\n1000 95 3\n"
+                                          "1000 25 0\n1000 nan 98\n1000 99 0 extra\n",
+                                    text=True, capture_output=True, check=True)
+            self.assertEqual(result.stdout.split(), ["80", "80", "90", "95", "0", "0", "0"])
+            self.assertEqual((root / "calls").read_text().split(), ["warn"] * 3 + ["emergency"])
+            self.assertEqual((root / "state").read_text(), "1000 749\n")

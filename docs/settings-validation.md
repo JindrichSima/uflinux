@@ -209,3 +209,36 @@ Machine-readable results and complete consoles are retained under
 actionlint and whitespace checks passed. Other architectures and execution of
 the updated GitHub workflow remain unverified for this correction. The real
 hwsim network/clock fixture was not repeated in these two VM runs.
+
+## Wallpaper and idle memory checks, 2026-12-19
+
+These measurements used x86_64 Alpine debug builds, headless Pila with a
+Radeon RX 7900 XTX render node, one output at 60 Hz and a 2560×1600 JPEG
+in Fill mode. Each cell gives the reduction in combined PSS of the shell
+and compositor in MiB, comparing the median of three GTK runs with the
+median of three Pila runs. The shell code was the same in both groups.
+
+| Logical output | Cairo | GL | Vulkan |
+| --- | ---: | ---: | ---: |
+| 1280×800 | 0.8 | 5.5 | 2.3 |
+| 1920×1080 | 5.4 | 6.7 | 6.3 |
+| 2560×1440 | 10.7 | 10.6 | 10.9 |
+| 3840×2160 | 9.4 | 12.1 | 11.2 |
+
+To repeat, use a fresh private D-Bus and Wayland session per run. Disable
+animations, shadows, Xwayland and autostart. Alternate
+`UFLINUX_WALLPAPER_RENDERER=gtk` and `pila` with the same `GSK_RENDERER`
+and wallpaper. Wait for the shell to become ready and confirm the renderer
+with `uflinux-desktop --status`. Sum the two `Pss` readings from
+`/proc/PID/smaps_rollup`. Record GPU memory and peak startup usage separately
+when validating a new driver. PSS does not account for all GPU allocations.
+
+The initial series sampled roughly 2.35 seconds after shell launch.
+During this series the status action lagged the texture handoff. Subsequent
+tests with the status update fixed confirmed successful uploads, matching
+GL and Vulkan screenshots at 1080p, and GTK fallback with a missing socket.
+A separate three-run 1080p Cairo comparison against the original shell at
+`f18260e` gave 219.4 MiB combined median PSS before the changes, 213.2 MiB
+with optimized GTK, and 205.9 MiB with automatic Pila selection.
+These short runs exclude the rest of the system, peak staging memory and
+long-term idle behavior. Installed-system and low-RAM validation remain open.

@@ -42,7 +42,10 @@ pub struct App {
     clock_output: RefCell<Option<String>>,
     tray_output: RefCell<Option<String>>,
     task_output: RefCell<Option<String>>,
-    quick_prepared: RefCell<std::collections::HashSet<String>>,
+    catalog: RefCell<Option<Rc<crate::catalog::Catalog>>>,
+    catalog_epoch: std::cell::Cell<u64>,
+    menu_timer: RefCell<Option<glib::SourceId>>,
+    app_monitor: gio::AppInfoMonitor,
     trim_scheduled: Rc<std::cell::Cell<bool>>,
 }
 
@@ -116,7 +119,10 @@ pub fn run() {
             clock_output: RefCell::new(None),
             tray_output: RefCell::new(None),
             task_output: RefCell::new(None),
-            quick_prepared: RefCell::new(std::collections::HashSet::new()),
+            catalog: RefCell::default(),
+            catalog_epoch: Default::default(),
+            menu_timer: RefCell::default(),
+            app_monitor: gio::AppInfoMonitor::get(),
             trim_scheduled: Rc::new(std::cell::Cell::new(false)),
         });
         // Quick controls can request authorization before the first panel
@@ -134,7 +140,13 @@ pub fn run() {
         );
         status.connect_change_state(|_, _| {});
         application.add_action(&status);
-        app.menu.replace(Some(Menu::new(&app, String::new())));
+        let weak = Rc::downgrade(&app);
+        app.app_monitor.connect_changed(move |_| {
+            if let Some(app) = weak.upgrade() {
+                app.reload_catalog();
+            }
+        });
+        app.reload_catalog();
         app.panel.replace(Some(Panel::new(&app)));
         // The wallpaper is drawn here rather than by a separate client, so the
         // appearance the service publishes has to reach these surfaces and the
@@ -351,15 +363,86 @@ impl App {
         }
     }
 
-    pub fn catalog_changed(&self, catalog: &crate::catalog::Catalog) {
-        if let Some(panel) = self.panel.borrow().as_ref() {
-            panel.set_catalog(catalog);
-        }
+    pub fn reload_catalog(self: &Rc<Self>) {
+        let epoch = self.catalog_epoch.get().wrapping_add(1);
+        self.catalog_epoch.set(epoch);
+        let weak = Rc::downgrade(self);
+        glib::spawn_future_local(async move {
+            if epoch > 1 {
+                glib::timeout_future(std::time::Duration::from_millis(100)).await;
+            }
+            if !weak
+                .upgrade()
+                .is_some_and(|app| app.catalog_epoch.get() == epoch)
+            {
+                return;
+            }
+            let result = gio::spawn_blocking(crate::catalog::load).await;
+            let Some(app) = weak
+                .upgrade()
+                .filter(|app| app.catalog_epoch.get() == epoch)
+            else {
+                return;
+            };
+            let Ok(data) = result else {
+                app.error(&crate::tr("Applications could not be loaded"));
+                return;
+            };
+            let data = Rc::new(data);
+            if let Some(panel) = app.panel.borrow().as_ref() {
+                panel.set_catalog(&data);
+            }
+            app.catalog.replace(Some(data.clone()));
+            if let Some(menu) = app.menu.borrow().as_ref() {
+                menu.set_catalog(data);
+            }
+            app.report_status();
+        });
     }
-    pub fn toggle(&self, output: &str) {
+
+    fn ensure_menu(self: &Rc<Self>) {
+        if self.menu.borrow().is_some() {
+            return;
+        }
+        let menu = Menu::new(self, String::new());
+        menu.preferences(&self.quick.appearance().desktop);
+        if let Some(data) = self.catalog.borrow().clone() {
+            menu.set_catalog(data);
+        }
+        let weak = Rc::downgrade(self);
+        menu.window.connect_visible_notify(move |window| {
+            let Some(app) = weak.upgrade() else { return };
+            if let Some(timer) = app.menu_timer.take() {
+                timer.remove();
+            }
+            if window.is_visible() {
+                return;
+            }
+            let weak = weak.clone();
+            app.menu_timer
+                .replace(Some(glib::timeout_add_seconds_local(300, move || {
+                    let Some(app) = weak.upgrade() else {
+                        return glib::ControlFlow::Break;
+                    };
+                    if !app.menu.borrow().as_ref().is_some_and(|m| m.can_release()) {
+                        return glib::ControlFlow::Continue;
+                    }
+                    app.menu_timer.take();
+                    let old = app.menu.take();
+                    if let Some(menu) = old {
+                        menu.shutdown();
+                    }
+                    glib::ControlFlow::Break
+                })));
+        });
+        self.menu.replace(Some(menu));
+    }
+
+    pub fn toggle(self: &Rc<Self>, output: &str) {
         self.open_menu(output, false)
     }
-    pub fn open_menu(&self, output: &str, search: bool) {
+    pub fn open_menu(self: &Rc<Self>, output: &str, search: bool) {
+        self.ensure_menu();
         self.notifications.set_output(output);
         // Only the other surfaces are closed, and only once this dispatch is
         // over; see `defer_close`. The start menu is either already hidden (the
@@ -397,11 +480,10 @@ impl App {
         self.defer_close(None, None, None, false, true);
     }
     fn prepare_quick(self: &Rc<Self>, panel: &str) {
-        if self.quick_prepared.borrow().contains(panel) {
+        if self.quick.has_desktop_quick(panel) {
             return;
         }
         if let Some(window) = self.quick.prepare_desktop_quick(panel) {
-            self.quick_prepared.borrow_mut().insert(panel.to_string());
             let weak = Rc::downgrade(self);
             window.connect_visible_notify(move |_| {
                 if let Some(app) = weak.upgrade() {
@@ -540,19 +622,26 @@ impl App {
         self.report_status();
     }
     pub fn report_status(&self) {
-        if let (Some(menu), Some(action)) = (
-            self.menu.borrow().as_ref(),
-            self.application
-                .lookup_action("status")
-                .and_downcast::<gio::SimpleAction>(),
-        ) {
-            let visible = menu.window.is_visible();
+        if let Some(action) = self
+            .application
+            .lookup_action("status")
+            .and_downcast::<gio::SimpleAction>()
+        {
+            let menu = self.menu.borrow().clone();
+            let visible = menu.as_ref().is_some_and(|m| m.window.is_visible());
             let quick = self.quick.quick_details();
             let clock = self.clock_output.borrow().clone();
             let tray = self.tray_output.borrow().clone();
             let task = self.task_output.borrow().clone();
             let popup = if visible {
-                Some(if menu.is_search() { "search" } else { "start" }.to_string())
+                Some(
+                    if menu.as_ref().is_some_and(|m| m.is_search()) {
+                        "search"
+                    } else {
+                        "start"
+                    }
+                    .to_string(),
+                )
             } else if let Some(quick) = quick.as_ref() {
                 Some(quick.0.clone())
             } else {
@@ -584,7 +673,7 @@ impl App {
                 &serde_json::json!({
                 // Quick controls build their widget tree when first opened, so
                 // only the application catalog has a readiness state to report.
-                "ready": menu.ready(),
+                "ready": self.catalog.borrow().is_some(),
                     "popup": popup,
                     "output": output,
                     "background": self
