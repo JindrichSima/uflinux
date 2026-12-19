@@ -285,7 +285,7 @@ def check_kernel_driver():
     release = kernels()
     entry = release["packages"].get("x86_64", {}).get("nvidia", {}).get("nvidia")
     if entry is None:
-        return "the newest kernel release carries no nvidia target; nothing pins it"
+        raise RuntimeError(f"Kernel release {release['tag']} is missing x86_64 NVIDIA open modules")
     shipped = re.match(r"linux-uflinux-nvidia-nvidia-open-(.+)-r\d+\.apk", entry["name"]).group(1)
     pinned = re.search(r"^_driverver=(.+)$",
                        (root / "aports/uflinux-nvidia/APKBUILD").read_text(), re.M).group(1)

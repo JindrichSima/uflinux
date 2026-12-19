@@ -1,40 +1,15 @@
 # Private libglvnd dispatch for the NVIDIA desktop. Alpine Mesa owns the
 # system GL, EGL and GLES filenames and remains the stock boot's renderer.
 build_dispatch() {
-	local mesa="$srcdir/mesa-$_mesaver" dest="$builddir/glvnd-root"
 	meson setup --prefix=/usr --libdir=lib --buildtype=release \
 		-Dtls=false -Ddispatch-tls=false glvnd-build "$srcdir/libglvnd-1.7.0"
-	DESTDIR="$dest" meson install -C glvnd-build
+	DESTDIR="$builddir/glvnd-root" meson install -C glvnd-build
+}
 
-	# Build just Mesa's two GLVND vendors for integrated GPUs, linking to
-	# Alpine's versioned Gallium ABI instead of duplicating its drivers.
-	#
-	# Alpine owns that soname, so a mesa roll in the chroot removes the file this
-	# links against. Name the installed version here instead of leaving the reader
-	# with a linker error a few hundred compile steps later.
-	if ! test -e "/usr/lib/libgallium-$_mesaver.so"; then
-		echo "build-gl: no libgallium-$_mesaver.so in the build chroot, which has $(apk info -e mesa)" >&2
-		echo "build-gl: raise _mesaver in the APKBUILD to match." >&2
-		return 1
-	fi
-	export PKG_CONFIG_PATH="$dest/usr/lib/pkgconfig"
-	export CFLAGS="$CFLAGS -I$dest/usr/include"
-	export LDFLAGS="$LDFLAGS -L$dest/usr/lib"
-	sed -i "s/link_for_egl += libgallium_dri/link_args_for_egl += ['-l:libgallium-$_mesaver.so']/" "$mesa/src/egl/meson.build"
-	sed -i "s/glx_gallium_link += libgallium_dri/extra_ld_args_libgl += ['-l:libgallium-$_mesaver.so']/" "$mesa/src/glx/meson.build"
-	# Both substitutions have to land: if upstream reshapes either line, sed would
-	# rewrite nothing and Mesa would link the vendors against its private
-	# libgallium_dri target, which this build does not build at all.
-	if ! grep -qF "link_args_for_egl += ['-l:libgallium-$_mesaver.so']" "$mesa/src/egl/meson.build" ||
-		! grep -qF "extra_ld_args_libgl += ['-l:libgallium-$_mesaver.so']" "$mesa/src/glx/meson.build"; then
-		echo "build-gl: Mesa $_mesaver moved its GLVND link lines; update build-gl." >&2
-		return 1
-	fi
-	meson setup --prefix=/usr --libdir=lib --buildtype=release --wrap-mode=nodownload \
-		-Dglvnd=enabled -Dgallium-drivers=softpipe -Dllvm=disabled -Dvulkan-drivers= \
-		-Dplatforms=x11,wayland -Dglx=dri -Degl=enabled -Dgbm=enabled \
-		-Dgallium-va=disabled mesa-build "$mesa"
-	ninja -C mesa-build -j"${JOBS:-2}" src/egl/libEGL_mesa.so.0.0.0 src/glx/libGLX_mesa.so.0.0.0
+package_dispatch() {
+	local dispatch="$pkgdir/usr/lib/uflinux-nvidia"
+	install -d "$dispatch"
+	cp -a glvnd-root/usr/lib/*.so* "$dispatch/"
 }
 
 # Adapted from Chimera cports user/nvidia620 and user/nvidia580/files

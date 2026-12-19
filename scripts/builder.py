@@ -1751,6 +1751,48 @@ class Builder:
         self.chroot("busybox", "true")
         self.chroot("apk", "--version")
 
+    def verify_nvidia(self):
+        arch = self.args.arch
+        release = kernels()
+        module = "linux-uflinux-nvidia-nvidia-open"
+        asset = release["packages"].get(arch, {}).get("nvidia", {}).get("nvidia")
+        if asset is None:
+            raise RuntimeError(f"{release['tag']} is missing the x86_64 NVIDIA kernel modules")
+        expected = asset["name"].removeprefix(module + "-").removesuffix(".apk")
+        directory = self.root / "verify-kernels" / arch
+        # Verify uses the public release key only. Sign the temporary kernel
+        # index with a disposable key and keep the original archive signatures.
+        with tempfile.TemporaryDirectory(dir=self.root) as temp:
+            private = Path(temp) / "kernel-index"
+            run(["openssl", "ecparam", "-name", "secp384r1", "-genkey", "-noout", "-out", private])
+            run(["openssl", "pkey", "-in", private, "-pubout", "-out",
+                 self.root / "etc/apk/keys/verify-kernels.pub"])
+            stage_kernels(self, arch, directory, {"nvidia"},
+                          signing_key="/" + private.relative_to(self.root).as_posix())
+
+        mesa = self.chroot("apk", "query", "--installed", "--format", "json", "--fields", "version",
+                           "mesa", stdout=subprocess.PIPE)
+        mesa_version = json.loads(mesa.stdout)[0]["version"]
+        # The desktop and its Mesa packages are already installed in this root.
+        # Skip boot triggers because the verifier has no target boot partition.
+        self.chroot("apk", "add", "--no-scripts", "--repository", f"/repo/{arch}/Packages.adb",
+                    "--repository", kernel_index("/verify-kernels", arch), "uflinux-nvidia")
+        result = self.chroot("apk", "query", "--installed", "--format", "json", "--fields", "name,version",
+                             "mesa", "uflinux-nvidia", module, stdout=subprocess.PIPE)
+        installed = {item["name"]: item["version"] for item in json.loads(result.stdout)}
+        if installed.get("mesa") != mesa_version:
+            raise RuntimeError(f"NVIDIA changed the desktop's Mesa from {mesa_version} to {installed.get('mesa')}")
+        driver = installed.get("uflinux-nvidia", "")
+        if installed.get(module) != expected or driver.rsplit("-r", 1)[0] != expected.rsplit("-r", 1)[0]:
+            raise RuntimeError(f"NVIDIA userspace {driver} does not match {release['tag']} open modules {expected}")
+        dispatch = "/usr/lib/uflinux-nvidia"
+        env = {"LD_LIBRARY_PATH": dispatch}
+        self.chroot("ldd", f"{dispatch}/libGLX.so.0", extra_env=env)
+        self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "nvidia", extra_env=env)
+        self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "mesa")
+        return {"driver": driver, "mesa": installed["mesa"], "kernel_release": release["tag"],
+                "kernel_modules": expected, "nvidia_egl": True, "software_egl": True}
+
     def verify_installed(self):
         (self.out / "checks" / self.args.arch / "verified.json").unlink(missing_ok=True)
         self.tools("pax-utils", "file", "dbus", "shadow", "wayland-utils", "wlr-randr", "grim", "procps", "pulseaudio-utils", "libnotify", "py3-gobject3", "py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils")
@@ -1911,11 +1953,13 @@ class Builder:
                 raise RuntimeError("The desktop application does not link libadwaita")
             (report / (path.name + "-libraries.txt")).write_text(libraries)
             settings_binaries[path.name] = {"sha256": sha(path), "bytes": path.stat().st_size}
+        nvidia = {"nvidia": self.verify_nvidia()} if self.args.arch == "x86_64" else {}
         (report / "verified.json").write_text(json.dumps({"arch": self.args.arch, "version": self.args.version,
             "desktop": "headless smoke passed", "desktop_bytes": binary.stat().st_size, "elf_machine": machine,
             "signature_rejection": True, "configuration_preserved_on_reinstall": True, "binary_sha256": sha(binary),
             "verified_packages": {p.name: sha(p) for p in sorted(repo.glob("*.apk"))},
             "settings_binaries": settings_binaries,
+            **nvidia,
             "signing": "release" if self.args.release else "development"}, indent=2) + "\n")
         self.manifest("verify")
 

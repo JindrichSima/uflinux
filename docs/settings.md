@@ -164,9 +164,12 @@ shipped and install on demand.
 On compatible x86_64 hardware the installer downloads `uflinux-nvidia` when
 online. The NVIDIA Graphics switch in Settings also lets you install it later.
 The package depends on the bootable `linux-uflinux-nvidia` kernel and pins
-`linux-uflinux-nvidia-nvidia-open` to the userspace driver version. A private
-GLVND dispatch directory lets the desktop use both the NVIDIA and Mesa graphics
-libraries. The installer builds the initramfs on the mounted boot partition.
+`linux-uflinux-nvidia-nvidia-open` to the userspace driver version. The NVIDIA
+session uses a private GLVND dispatcher with NVIDIA's EGL and GLX libraries.
+Alpine's `mesa-gbm` provides the GBM loader for NVIDIA's backend. For a desktop
+driven by an integrated GPU, use the standard boot to select Alpine's Mesa EGL
+renderer.
+The installer builds the initramfs on the mounted boot partition.
 When installing later, Settings copies the kernel and initramfs there.
 Both paths add a boot entry, which running `apk add` alone would omit.
 That entry comes from the same generator the installer used, so
