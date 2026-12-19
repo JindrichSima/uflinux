@@ -32,7 +32,7 @@ SITE = CONFIG["site"]
 KEY = CONFIG["key"]["name"]
 KEY_FILE = PROJECT / "aports/uflinux" / KEY
 API = "https://api.github.com/repos/" + REPOSITORY + "/releases"
-LIVE_TARGET = {"x86_64": "x86_64", "aarch64": "aarch64", "riscv64": "riscv64"}
+LIVE_TARGET = {"x86_64": "x86_64", "aarch64": "aarch64"}
 
 _resolved = None
 
