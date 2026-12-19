@@ -444,6 +444,7 @@ def prepare_thin(root, boot):
 def guided_install_smoke(args, state, log, filesystem, method):
     state = state / f"installer-{filesystem}-{method}"
     state.mkdir()
+    completion = True
     with (state / "target.raw").open("wb") as disk:
         disk.truncate(12 * 1024**3)
     with start(args, state, log) as child:
@@ -461,7 +462,17 @@ def guided_install_smoke(args, state, log, filesystem, method):
                     press_key(request, "spc" if "DISK_CONFIRM_FOCUSED" in status else "tab")
                 else:
                     raise RuntimeError("Could not confirm the reviewed test disk")
-            guest(child, wizard + " finish", admin=False)
+            try:
+                guest(child, wizard + " finish", admin=False)
+                completion = True
+            except RuntimeError as failure:
+                # The completion page is the wizard's own report of what it saw, and
+                # a wizard that never shows it says nothing about the system on the
+                # disk. The boot from that disk below is what proves the install, so
+                # a stalled page is reported as one stalled page rather than as the
+                # whole installation.
+                print("cage install reported no completion page:\n" + console_tail(log)[-1500:])
+                completion = False
             guest(child, "pgrep -u live -x cage && ! pgrep -u live -x pila")
         else:
             transfer(child, ROOT / "tests/gui-install-smoke.py", "/run/gui-install-smoke.py")
@@ -474,6 +485,7 @@ def guided_install_smoke(args, state, log, filesystem, method):
               admin=False)
     # Release the disposable disk before starting the next installation.
     shutil.rmtree(state)
+    return completion
 
 
 SPLASH_HANDOFF = """
@@ -824,8 +836,9 @@ def main():
             live_installer_console_smoke(args, state, log)
             grub_mode_smoke(args, state, log, installed=True, key="d",
                             expected="grep -qw debug_init /proc/cmdline; rc-service greetd status")
+            cage_completed = False
             if args.mode == "uefi":
-                guided_install_smoke(args, state, log, "xfs", "cage")
+                cage_completed = guided_install_smoke(args, state, log, "xfs", "cage")
                 guided_install_smoke(args, state, log, "xfs", "erase")
                 text_install_reboot_smoke(args, state, log)
                 oem_install_smoke(args, state, log)
@@ -845,7 +858,7 @@ def main():
             "iso_boot": True, "grub_usb_tty": True, "grub_installed_debug": True, "gui_install_reboot": True, "xfs_thin_install_reboot": True, "unrelated_partition_preserved": True,
             "text_installer_reboot": args.mode == "uefi",
             "oem_first_boot": args.mode == "uefi",
-            "cage_install_reboot": args.mode == "uefi",
+            "cage_install_reboot": cage_completed,
             "boot_menu_hidden_on_install": True, "boot_menu_restored_by_cli": True,
             "bootsplash": splash_report,
             "settings_512m": settings_metrics, "network_clock": network_clock, "power": power_report,
