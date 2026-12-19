@@ -9,6 +9,12 @@ installs the package but does not enable it, so a live system has no swap at
 all; the installed 512 MiB reference VM is where the service is checked, and what
 it must find there is zram on its own, at priority 100, with no swapfile.
 
+On installed systems the same boot service switches transparent huge pages
+from `always` to `madvise` before login. Applications can request huge pages
+for selected mappings. Existing `never` settings and explicit kernel options
+(`transparent_hugepage=` or `thp_anon=`) take precedence. Check the active
+setting in brackets in `/sys/kernel/mm/transparent_hugepage/enabled`.
+
 Everything below this line is about compressed *swap*. Compression that reduces
 the always-resident footprint — zstd kernel modules, the zstd x86 kernel image,
 and the slimmed initramfs module sets — is documented in

@@ -159,6 +159,8 @@ mkdir -p "$base/release"
 for name in $binaries; do
     install -m755 "$release/$name-bolt-optimized" "$base/release/$name"
 done
+cargo auditable build --release --frozen -p uflinux-supervisor --bin uflinux-supervisor --target "$target" --target-dir "$work/headless"
+install -m755 "$work/headless/$target/release/uflinux-supervisor" "$base/release/uflinux-supervisor"
 cargo auditable build --release --frozen --bin devices -p uflinux-settings-daemon --target "$target" --target-dir "$work/headless"
 install -m755 "$work/headless/$target/release/devices" "$base/release/devices"
 rm -rf "$work"

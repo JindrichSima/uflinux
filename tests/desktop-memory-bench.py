@@ -157,8 +157,8 @@ def main():
                 accounting = [daemon, panel, primary]
                 wait_for(lambda: 'ready=true' in run([args.legacy_dir / 'uflinux-start-menu', '--status']), 'Start readiness')
             else:
-                # The built-in supervisor restarts itself from /proc/self/exe, so it
-                # needs no copy of the binary on PATH.
+                # The packaged supervisor and desktop are siblings. Standalone
+                # builds fall back to supervision inside the desktop binary.
                 env['UFLINUX_COMPOSITOR_PID'] = str(compositor.pid)
                 supervisor = spawn('desktop-supervisor', [args.desktop, '--supervise'])
                 accounting = [supervisor]

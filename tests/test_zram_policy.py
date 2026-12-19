@@ -20,6 +20,8 @@ runtime="$root/run"
 storage="$root/bin/uflinux-storage"
 devices="$root/sys/dev/block"
 meminfo="$root/meminfo"
+cmdline="$root/cmdline"
+thp_enabled="$root/thp"
 cpuinfo="$root/cpuinfo"
 mounts="$root/mounts"
 zram_control="$root/sys/zram-control/hot_add"
@@ -45,9 +47,12 @@ class ZramPolicyTests(unittest.TestCase):
 
     def stage(self, root, *, memory_kib, processors, machine, fstype='ext4',
               confd=None, zswap=True, zram_control=True, zram_device=True,
-              zram0_state='0', pool=None):
+              zram0_state='0', pool=None, cmdline='', thp=None):
         """Build a fake /proc, sysfs and mount table for one scenario."""
         root = Path(root)
+        (root / "cmdline").write_text(cmdline)
+        if thp is not None:
+            (root / "thp").write_text(thp)
         (root / "meminfo").write_text("MemTotal:       %d kB\n" % memory_kib)
         (root / "cpuinfo").write_text(
             "".join("processor\t: %d\n" % index for index in range(processors)))
@@ -134,10 +139,26 @@ class ZramPolicyTests(unittest.TestCase):
                 path = root / "sys/zswap/parameters" / name
                 zswap[name] = path.read_text().strip() if path.is_file() else None
             return {"log": (root / "log").read_text().splitlines(),
+                    "thp": (root / "thp").read_text().strip() if (root / "thp").exists() else None,
                     "devices": devices,
                     "attributes": attributes,
                     "zswap": zswap,
                     "swapfile": str(root / "swapfile") if (root / "swapfile").exists() else None}
+
+    def test_thp_default_and_overrides(self):
+        always = "[always] madvise never"
+        never = "always madvise [never]"
+        for current, cmdline, expected in (
+            (always, "quiet splash", "madvise"),
+            (never, "", never),
+            (always, "quiet transparent_hugepage=always", always),
+            (always, "thp_anon=2M:always quiet", always),
+            (None, "", None),
+        ):
+            with self.subTest(current=current, cmdline=cmdline):
+                result = self.run_service(memory_kib=524288, processors=2,
+                                          machine="x86_64", thp=current, cmdline=cmdline)
+                self.assertEqual(result["thp"], expected)
 
     def test_reserve_and_write_failure_leave_zram_working(self):
         for config in (dict(low=True), dict(fail_dd=True), dict(confd="DISK_SWAP=no")):

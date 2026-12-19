@@ -1,13 +1,11 @@
-#!/usr/bin/python3
+#!/usr/bin/python3 -S
 """Create and maintain UFlinux single-PV thin pools. Sizes are in MiB."""
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import time
-import uuid
 
 STATE = Path('/run/uflinux-pool')
 os.environ['LC_ALL'] = 'C'
@@ -36,6 +34,8 @@ def sizes(total):
 
 
 def check(disk=None):
+    import shutil
+
     if disk:
         sizes(int(call('blockdev', '--getsize64', disk)) // 1048576)
     for tool in ('lvm', 'thin_check', 'mkfs.xfs', 'dmsetup', 'lvcreate', 'vgcreate', 'pvcreate'):
@@ -48,6 +48,8 @@ def check(disk=None):
 
 
 def create(pv, root_id=None):
+    import uuid
+
     vg = 'uf' + uuid.uuid4().hex[:16]
     opts = ['--devices', pv]
     call('pvcreate', *opts, pv)
@@ -155,6 +157,7 @@ def monitor(vg, pool, names):
             tmp.replace(STATE)
             level = max(x for x in (0, 80, 90, 95) if pressure >= x)
             if level and level != last:
+                import shutil
                 msg = f'UFlinux storage warning: pool data {used}%, metadata {row["metadata_percent"]}%'
                 call('logger', '-p', 'daemon.crit' if level >= 90 else 'daemon.warning', msg)
                 if shutil.which('wall'):

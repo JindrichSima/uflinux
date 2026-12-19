@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=77
+pkgrel=78
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -44,8 +44,8 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean -p uflinux-supervisor -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean --release -p uflinux-supervisor -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
 	cc $CFLAGS -fPIC -shared -Wl,-soname,libuflinux-format.so.1 $LDFLAGS \
@@ -69,6 +69,7 @@ package() {
 	depends="$depends uflinux-defaults"
 	install -Dm755 libuflinux-format.so.1 "$pkgdir/usr/lib/libuflinux-format.so.1"
 	local target="${CARGO_TARGET_DIR:-target}/release"
+	install -Dm755 "$target/uflinux-supervisor" "$pkgdir/usr/bin/uflinux-supervisor"
 	install -Dm755 "$target/uflinux-desktop" "$pkgdir/usr/bin/uflinux-desktop"
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
@@ -122,7 +123,7 @@ desktop() {
 	replaces="uflinux-settings-daemon xdg-desktop-portal-gtk4"
 	provides="xdg-desktop-portal-gtk4=1.6.6-r3"
 	amove usr/lib/libuflinux-format.so.1
-	amove usr/bin/uflinux-desktop usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
+	amove usr/bin/uflinux-desktop usr/bin/uflinux-supervisor usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
 	amove usr/libexec/uflinux-bluetooth
 	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
 	amove usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service

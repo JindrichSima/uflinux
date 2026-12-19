@@ -1,11 +1,5 @@
-"""Keep the desktop supervisor inside the desktop binary.
-
-The restart loop used to be a shell script, which meant the session paid for a
-second interpreter to keep one window owner resident. Its behaviour is covered
-by `cargo test -p uflinux-desktop` (run by the package `check()`); what is
-asserted here is that the session still reaches that code and that nothing
-reintroduces the script.
-"""
+"""Check autostart, the lightweight Rust supervisor and the desktop fallback."""
+import tomllib
 from pathlib import Path
 import unittest
 
@@ -23,7 +17,7 @@ class DesktopSupervisorTests(unittest.TestCase):
         self.assertNotIn('uflinux-desktop-supervisor', RECIPE.read_text(),
                          'the recipe packages a supervisor that no longer exists')
 
-    def test_the_session_uses_the_builtin_supervisor(self):
+    def test_the_session_uses_the_supervisor(self):
         autostart = AUTOSTART.read_text()
         lines = [line for line in autostart.splitlines() if line.startswith('uflinux-desktop --supervise')]
         self.assertEqual(len(lines), 1, 'the session starts the desktop exactly once')
@@ -33,6 +27,17 @@ class DesktopSupervisorTests(unittest.TestCase):
                       'the supervisor reports restarts into the session log')
         # Supervision must not hold the session open past logout.
         self.assertIn('wait', autostart)
+
+    def test_helper_has_no_gui_dependencies(self):
+        manifest = ROOT / 'settings/supervisor/Cargo.toml'
+        dependencies = tomllib.loads(manifest.read_text())['dependencies']
+        self.assertEqual(set(dependencies), {'libc'})
+        self.assertIn('program.with_file_name("uflinux-supervisor")', SUPERVISOR.read_text())
+        self.assertIn('uflinux_supervisor::run(', SUPERVISOR.read_text())
+        recipe = RECIPE.read_text()
+        self.assertIn('install -Dm755 "$target/uflinux-supervisor" "$pkgdir/usr/bin/uflinux-supervisor"', recipe)
+        self.assertRegex(recipe, r'amove .*usr/bin/uflinux-supervisor')
+        self.assertIn('--bin uflinux-supervisor', (ROOT / 'settings/scripts/pgo-build.sh').read_text())
 
     def test_supervision_runs_before_any_display_connection(self):
         main = MAIN.read_text()
