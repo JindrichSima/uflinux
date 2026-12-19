@@ -101,6 +101,11 @@ def probe(page):
             return False
         return click("I understand the listed disk changes")
     if page == "install":
+        # The transfer/install pipeline can pause at an optional-suite prompt
+        # (for example, when the test VM cannot reach the package mirror). Make
+        # the smoke test choose "Skip" rather than leaving the wizard blocked
+        # behind its retry dialog forever.
+        click("Skip")
         return click("Install")
     if page == "complete":
         if any(name.startswith("Installation failed") for _, name, *_ in items):
