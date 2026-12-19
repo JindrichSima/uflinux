@@ -87,18 +87,18 @@ Alpine's `linux-lts-6.18.62-r0` kernel APKs. The architecture set was narrowed a
 these x86_64 image tests; their recorded ISO hashes and inventories remain
 historical evidence, and the next build records the revised source lock.
 
-## Compressed live desktop candidate
+## Compressed live desktop
 
-Set `UFLINUX_COMPRESSED_LIVE=1` in the image builder environment to test the
-full desktop on a read-only Zstandard SquashFS with a temporary writable layer.
-The build installs packages from the signed media repository and embeds the
-desktop digest in the initramfs. The regular live overlay still supplies session
-configuration. A missing or corrupt desktop falls back to the signed APK boot.
-The offline installer uses the unchanged repository, which duplicates data.
+Live ISOs build a Zstandard level 9 SquashFS with 256 KiB blocks from the
+signed offline APK repository. Early boot checks the embedded SHA-256 digest
+and mounts the desktop read-only. OverlayFS puts changes in a temporary
+RAM-backed upper layer. Keep the installation medium attached while running.
+Missing or damaged lower layers fall back to a full signed APK boot, which
+requires more memory. Installed roots and disk images use their normal filesystems.
 
-Keep the APK boot default until the candidate fits the release asset limit and
-passes BIOS and UEFI on x86, Arm and RISC-V UEFI and native POWER. Check
-`findmnt -no FSTYPE /` for `overlay` so fallback cannot count as success.
-Measure peak RAM, free inodes and boot times at 2 and 4 GiB on x86. Verify
-serial recovery, offline XFS installs, reboot and package updates.
-Compare the same desktop workload and display configuration on both builds.
+The VM checks verify the root mount and a real copy into the upper layer.
+Manual BIOS checks compare the normal image against a deliberately damaged
+copy at 8 GiB, then exercise the compressed desktop at 4 and 2 GiB. See
+`out/vm/x86_64/memory` for boot times, sampled session memory, available
+memory, upper-layer usage, inode counts and ISO sizes. The sampled peak
+covers the installer and desktop samples, not the entire boot.

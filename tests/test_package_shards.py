@@ -415,7 +415,7 @@ class InputArchiveTests(unittest.TestCase):
             result = subprocess.run([sys.executable, str(builder.PROJECT / 'scripts/release-records.py'),
                                      '--version', '0.1.0'], cwd=root, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn('download.uflinux.org', result.stdout)
+            self.assertIn('download2.uflinux.org', result.stdout)
             self.assertIn(iso.name, (root / 'out/SHA256SUMS').read_text())
 
 

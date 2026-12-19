@@ -28,7 +28,9 @@ if len({p.name for p in assets}) != len(assets):
 for asset in assets:
     if not asset.stat().st_size:
         raise ValueError(f"Empty release ISO: {asset.name}")
-    if asset.stat().st_size >= RELEASE_ASSET_LIMIT:
+    if asset.name.endswith('-x86_64.iso'):
+        print(f"::notice::{asset.name} targets download2.uflinux.org")
+    elif asset.stat().st_size >= RELEASE_ASSET_LIMIT:
         print(f"::notice::{asset.name} will use download.uflinux.org")
 checksums = "".join(sha(p) + "  " + p.name + "\n" for p in sorted(assets))
 (out / "SHA256SUMS").write_text(checksums)

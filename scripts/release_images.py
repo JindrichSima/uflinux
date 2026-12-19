@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.request
 
+import r2_iso
 from image_delivery import HOST, deliver
 
 LIMIT = 2 ** 31
@@ -34,15 +35,22 @@ def rejected(code, error):
 
 def notes(body, tag, records):
     if not records:
+        if body.count(BEGIN) == body.count(END) == 1 and body.index(BEGIN) < body.index(END):
+            return body.split(BEGIN)[0] + body.split(END)[1]
         return body
     entries = sorted(records.values(), key=lambda x: x['name'])
-    lines = [BEGIN, '## Additional downloads', '',
-             'These complete images are hosted on the official UFLinux download server.', '']
+    lines = [BEGIN, '## Image downloads', '']
     for rec in entries:
         name = rec['name']
-        lines.append(f'- [{name}]({HOST}/{tag}/{name}) ({rec["size"] / 2**30:.2f} GiB)')
-    lines.extend(['', f'[Browse this release]({HOST}/{tag}/)', '',
-                  'Verify the complete image against the matching checksum on this GitHub release.'])
+        host = {'nginx': HOST, 'r2': r2_iso.HOST,
+                'github': f'https://github.com/{REPO}/releases/download'}.get(rec.get('provider', 'nginx'))
+        if host and (rec.get('provider') != 'github' or rec.get('whole')):
+            lines.append(f'- [{name}]({host}/{tag}/{name}) ({rec["size"] / 2**30:.2f} GiB)')
+        if rec.get('provider') == 'r2' and rec.get('whole'):
+            lines.append(f'  - [GitHub backup](https://github.com/{REPO}/releases/download/{tag}/{name})')
+    if any(x.get('provider', 'nginx') == 'nginx' for x in entries):
+        lines.extend(['', f'[Browse this release]({HOST}/{tag}/)'])
+    lines.extend(['', 'Verify the complete image against the matching checksum on this GitHub release.'])
     if any(x['parts'] for x in entries):
         lines.extend(['', '### GitHub backup parts', '',
                       'Download every numbered part for your image into an empty directory. '
@@ -157,15 +165,28 @@ class Release:
         digest = checksum(path)
         if not path.stat().st_size or expected != digest:
             raise ValueError('Bad image checksum ' + path.name)
-        if path.name not in self.records and self.send(path, digest, fallback=True):
-            return
-        url = deliver(self.tag, path, digest)
+        primary = path.name == r2_iso.key(self.tag).split('/')[1]
+        url = r2_iso.deliver(self.tag, path, digest) if primary else None
+        provider = 'r2' if url else 'nginx'
+        whole = False
+        parts = []
+        if not url:
+            if self.send(path, digest, fallback=True):
+                if path.name in self.records:
+                    del self.records[path.name]
+                    body = self.refresh()['body'] or ''
+                    github(self.url, 'PATCH', {'body': notes(body, self.tag, self.records)})
+                return
+            url = deliver(self.tag, path, digest)
         try:
-            parts = self.backup(path, digest)
+            if provider == 'r2' and path.stat().st_size < LIMIT:
+                whole = self.send(path, digest, fallback=True)
+            if not whole:
+                parts = self.backup(path, digest)
         except (OSError, ValueError, http.client.HTTPException) as error:
             print(f'::warning::Incomplete backup for {path.name} ({type(error).__name__}). Keeping the original.')
-            parts = []
-        self.records[path.name] = dict(name=path.name, size=path.stat().st_size, sha256=digest, parts=parts)
+        self.records[path.name] = dict(name=path.name, size=path.stat().st_size, sha256=digest,
+                                      parts=parts, provider=provider, whole=whole)
         body = self.refresh()['body'] or ''
         updated = notes(body, self.tag, self.records)
         if updated != body:

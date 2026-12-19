@@ -43,7 +43,59 @@ class Delivery(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 self.release.send(self.path, self.record['sha256'], fallback=True)
 
-    def test_split_failure_keeps_link_and_original(self):
+    def test_r2_retries_then_uses_accepted_github_asset(self):
+        with patch.object(images.r2_iso, 'client', side_effect=OSError) as client, \
+             patch.object(images.r2_iso.time, 'sleep'), patch.object(images, 'deliver') as origin, \
+             patch.object(self.release, 'send', return_value=True) as send:
+            self.release.image(self.path, self.record['sha256'])
+            self.assertEqual(client.call_count, 3)
+            send.assert_called_once_with(self.path, self.record['sha256'], fallback=True)
+            origin.assert_not_called()
+            self.assertFalse(self.release.records)
+
+    def test_r2_whole_and_split_backups(self):
+        for limit in (8, 100):
+            with patch.object(images, 'LIMIT', limit), patch.object(images.r2_iso, 'deliver', return_value='r2'), \
+                 patch.object(self.release, 'send', return_value=True), patch.object(images, 'deliver') as origin:
+                self.release.image(self.path, self.record['sha256'])
+                origin.assert_not_called()
+                item = self.release.records[self.path.name]
+                self.assertEqual(item['provider'], 'r2')
+                self.assertEqual(item['whole'], limit == 100)
+                self.assertEqual(len(item['parts']), 0 if limit == 100 else 2)
+                body = self.api.call_args.args[2]['body']
+                self.assertIn('https://download2.uflinux.org/v1.0.0/', body)
+                self.assertNotIn('Browse this release', body)
+
+    def test_retirement_requires_confirmed_backup_links(self):
+        retire = runpy.run_path(str(ROOT / 'scripts/retire-r2.py'))['retire']
+        key = images.r2_iso.key(self.tag)
+        item = dict(self.record, provider='r2', whole=True, parts=[])
+        url = f'https://github.com/{images.REPO}/releases/download/{key}'
+        self.info.update(published_at='2026-01-01', url='api',
+                         body=images.notes('Notes', self.tag, {self.path.name:item}),
+                         assets=[dict(name='SHA256SUMS', browser_download_url='sums', state='uploaded'),
+                                 dict(name=self.path.name, state='uploaded', size=9,
+                                      browser_download_url=url, digest='sha256:'+item['sha256'])])
+        s3 = unittest.mock.Mock()
+        s3.head_object.return_value = dict(ContentLength=9, Metadata=dict(sha256=item['sha256']))
+        latest = dict(tag_name='v2.0.0', published_at='2026-02-01')
+        def api(url, method='GET', data=None):
+            if method == 'PATCH':
+                self.info.update(data)
+            return self.info
+        with patch.dict(retire.__globals__, github=api, fetch=lambda url: b'bad checksum'):
+            retire(s3, latest, key)
+            s3.delete_object.assert_not_called()
+        sums = (item['sha256']+'  '+self.path.name).encode()
+        with patch.dict(retire.__globals__, github=api, fetch=lambda url: sums):
+            retire(s3, latest, key)
+            s3.delete_object.assert_called_once_with(Bucket='uflinux-iso', Key=key)
+            self.assertNotIn(images.r2_iso.HOST, self.info['body'])
+            self.assertIn(url, self.info['body'])
+
+    @patch.object(images.r2_iso, 'deliver', return_value=None)
+    def test_split_failure_keeps_link_and_original(self, r2):
         with patch.object(images, 'LIMIT', 8), patch.object(images, 'deliver') as deliver, \
              patch.object(self.release, 'backup', side_effect=OSError):
             self.release.image(self.path, self.record['sha256'])
