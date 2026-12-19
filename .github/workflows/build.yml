@@ -422,7 +422,7 @@ jobs:
           overwrite: true
 
   prepare-repo:
-    environment: ${{ needs.checks.outputs.release == 'true' && 'apk-signing' || 'unsigned-build' }}
+    environment: apk-signing
     if: needs.checks.outputs.release == 'true'
     needs: [checks, images, vm]
     runs-on: ubuntu-26.04
@@ -465,24 +465,23 @@ jobs:
         run: |
           sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/verify-repository.py --version "$VERSION" --staging out/staged
           sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH python3 scripts/release-records.py --version "$VERSION"
+      - name: Export signed apk-tools bootstrap clients from the verified repository
+        env:
+          APK_SIGNING_PRIVATE_KEY: ${{ secrets.APK_SIGNING_PRIVATE_KEY }}
+        run: python3 scripts/bootstrap_assets.py
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
+            out/bootstrap/*
             out/images/*/*.iso
             out/SHA256SUMS
       - run: python3 scripts/release.py create --version "$VERSION"
-      - name: Publish verified ISOs to the draft
-        env:
-          REPO_SFTP_HOST: ${{ vars.REPO_SFTP_HOST }}
-          REPO_SFTP_PORT: ${{ vars.REPO_SFTP_PORT }}
-          REPO_SFTP_USER: ${{ vars.REPO_SFTP_USER }}
-          REPO_SFTP_KNOWN_HOSTS: ${{ vars.REPO_SFTP_KNOWN_HOSTS }}
-          DEPLOY_KEY: ${{ secrets.REPO_SFTP_PRIVATE_KEY }}
-        run: python3 scripts/release.py prepare --version "$VERSION"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: iso-checksums
-          path: out/SHA256SUMS
+          name: release-metadata
+          path: |
+            out/SHA256SUMS
+            out/bootstrap
           retention-days: 7
           if-no-files-found: error
           overwrite: true
@@ -516,7 +515,7 @@ jobs:
           path: out
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: iso-checksums
+          name: release-metadata
           path: out
       - name: Install isolated S3 client
         run: |

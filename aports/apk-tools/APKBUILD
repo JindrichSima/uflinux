@@ -25,7 +25,7 @@ source="https://github.com/UFlinux-project/uflinux/releases/download/apk-tools-$
 builddir="$srcdir/apk-tools-v$pkgver"
 
 build() {
-    sh "$srcdir/build.sh"
+    VERSION="$pkgver-r$pkgrel" sh "$srcdir/build.sh"
 }
 
 check() {
@@ -55,5 +55,5 @@ static() {
 sha512sums="
 f8eaf545ab3a336273fc10cc69707f2957acbc6c2ee9d5f76e962dce7ec5c526c9c5e0990683b1261d564590a5279b3e251fb77ff2b5f7a8d0f996d1a12db754  apk-tools-v3.0.13.tar.gz
 6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd  repo-hash-sha1.patch
-1327f30fe056ffd131d715ca4f4e3a5e75bafb28adc3740946f0d23633478abb9c7fc8465508231e0b4735eb8724c3f2e740538234a15650e4e87534a8faa921  build.sh
+04bbbb61412dc4c7c5e323b0b3f91342280a3816eb221e71c1e52bb4a6a48733e994807f30c905c8f8c4e4c9af34b8b7dcb366457954fb88176c4106d6b6321c  build.sh
 "

@@ -584,6 +584,27 @@ def run(args, **kwargs):
     return subprocess.run([str(a) for a in args], check=True, **kwargs)
 
 
+def extract_client(repository, arch, destination):
+    spec = LOCK["apk-tools"]
+    version = f"{spec['version']}-r{spec['revision']}"
+    package = repository / arch / f"apk-tools-static-{version}.apk"
+    apk3.require(package)
+    with tempfile.TemporaryDirectory() as tmp:
+        keys = Path(tmp) / "keys"
+        keys.mkdir()
+        shutil.copyfile(repository / apk3.KEY, keys / apk3.KEY)
+        apk = [apk3.binary(), "--keys-dir", keys]
+        run([*apk, "verify", package])
+        root = Path(tmp) / "root"
+        root.mkdir()
+        run([*apk, "extract", "--destination", root, package])
+        client = root / "sbin/apk.static"
+        if client.is_symlink() or not client.is_file() or client.resolve() != client:
+            raise ValueError(f"Missing regular static client in {package}")
+        shutil.copyfile(client, destination)
+        destination.chmod(0o755)
+
+
 def sha(path, algorithm="sha256"):
     digest = hashlib.new(algorithm)
     with Path(path).open("rb") as stream:
@@ -1383,7 +1404,6 @@ class Builder:
         # Keep Alpine's installed helper intact; use a patched image-only copy.
         image_tools = self.root / "opt/uflinux/bin"
         image_tools.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(apk3.binary(self.args.arch), image_tools.parent / "apk.static")
         shutil.copy2(self.root / "usr/sbin/update-kernel", image_tools / "update-kernel")
         self.chroot("patch", "--batch", "--fuzz=0", "-d", "/opt/uflinux/bin", "-p1",
                     "-i", "/project/patches/update-kernel-zstd.patch")
@@ -1405,6 +1425,7 @@ class Builder:
         public = self.out / "repository" / (SIGNING_KEY + ".pub")
         if public.read_bytes() != (self.root / TRUSTED_KEY).read_bytes():
             raise RuntimeError("Signing key changed between signing and ISO assembly")
+        extract_client(final.parent, arch, image_tools.parent / "apk.static")
         archive = download(LOCK["sources"]["aports"], self.cache / "downloads")
         upstream = self.root / "opt/aports"
         upstream.mkdir(parents=True, exist_ok=True)

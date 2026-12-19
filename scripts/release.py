@@ -49,6 +49,11 @@ elif args.operation == "prepare":
     sums = Path("out/SHA256SUMS")
     expected = {name: digest for digest, name in (line.split() for line in sums.read_text().splitlines())}
     release.send(sums, checksum(sums))
+    from apk3 import KEY
+    for name in [KEY, *(f"apk.static-{arch}" for arch in sorted(ARCHES)),
+                 "apk-tools.SHA256SUMS", "apk-tools.SHA256SUMS.sig"]:
+        asset = Path("out/bootstrap") / name
+        release.send(asset, checksum(asset))
     for arch in sorted(ARCHES):
         image = Path("out/images") / arch / f"uflinux-{args.version}-{arch}.iso"
         release.image(image, expected[image.name])

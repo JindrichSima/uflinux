@@ -5,7 +5,7 @@ set -eu
 [ "$(id -u)" = 0 ] || { echo "Run the verified bootstrap as root" >&2; exit 1; }
 arch=$(apk --print-arch)
 case "$arch" in x86_64|aarch64|ppc64le|riscv64) ;; *) exit 1;; esac
-version=3.0.13-r100
+version=3.0.12-r100
 base="https://github.com/UFlinux-project/uflinux/releases/download/apk-tools-$version"
 repo=https://repo.uflinux.org/apk/v3.25/uflinux
 key=uflinux-2026.ec384.pub
