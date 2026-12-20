@@ -107,6 +107,15 @@ class Release:
         self.assets = {x['name']: x for x in release['assets']}
         return release
 
+    def update_notes(self, body):
+        # A body-only edit can detach a draft from its existing release tag.
+        data = {'body': body}
+        if self.draft:
+            data.update(tag_name=self.tag, draft=True)
+        result = github(self.url, 'PATCH', data)
+        if result['tag_name'] != self.tag or result['draft'] != self.draft:
+            raise RuntimeError('Release changed during note update')
+
     def send(self, path, digest, fallback=False):
         name = path.name
         if not re.fullmatch('[a-zA-Z0-9._-]+', name):
@@ -178,7 +187,7 @@ class Release:
                 if path.name in self.records:
                     del self.records[path.name]
                     body = self.refresh()['body'] or ''
-                    github(self.url, 'PATCH', {'body': notes(body, self.tag, self.records)})
+                    self.update_notes(notes(body, self.tag, self.records))
                 return
             url = deliver(self.tag, path, digest)
         try:
@@ -193,7 +202,7 @@ class Release:
         body = self.refresh()['body'] or ''
         updated = notes(body, self.tag, self.records)
         if updated != body:
-            github(self.url, 'PATCH', {'body': updated})
+            self.update_notes(updated)
         print('Published', url)
         if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
             with open(summary, 'a') as out:

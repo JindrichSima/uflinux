@@ -48,6 +48,16 @@ class Delivery(unittest.TestCase):
         self.api = self.enterContext(patch.object(images, 'github', return_value=self.info))
         self.release = images.Release(self.tag, 1, False)
 
+    def test_draft_notes_preserve_tag_and_publication_state(self):
+        self.info['draft'] = True
+        draft = images.Release(self.tag, 1, True)
+        draft.update_notes('New notes')
+        self.api.assert_called_with(draft.url, 'PATCH',
+                                    {'tag_name': self.tag, 'draft': True, 'body': 'New notes'})
+        self.info['tag_name'] = 'untagged'
+        with self.assertRaises(RuntimeError):
+            draft.update_notes('Other notes')
+
     def test_only_permanent_file_rejections_fall_back(self):
         def error(code, body=b''):
             return self.enterContext(HTTPError('https://uploads.github.com/', code, '', {}, io.BytesIO(body)))
