@@ -124,7 +124,8 @@ msgid "Sign-in background"
 msgstr "پس‌زمینهٔ ورود"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "تصویر PNG، JPEG یا WebP با اندازهٔ حداکثر 32 MiB و 16 مگاپیکسل انتخاب کنید."
+msgstr ""
+"تصویر PNG، JPEG یا WebP با اندازهٔ حداکثر 32 MiB و 16 مگاپیکسل انتخاب کنید."
 
 msgid "Save"
 msgstr "ذخیره"
@@ -132,7 +133,9 @@ msgstr "ذخیره"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "همه این تصویر را در ورود محلی و Moonlight می‌بینند. یک نسخه روی این دستگاه ذخیره می‌شود."
+msgstr ""
+"همه این تصویر را در ورود محلی و Moonlight می‌بینند. یک نسخه روی این دستگاه "
+"ذخیره می‌شود."
 
 msgid "Choose Picture…"
 msgstr "انتخاب تصویر…"
@@ -255,6 +258,7 @@ msgstr "این پروفایل برای مانیتور دیگری است"
 msgid "Restore monitor profile?"
 msgstr "بازیابی پروفایل مانیتور؟"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "پیش از توقف بازگردانی، {applied} کنترل اعمال شد. {error}"
 
@@ -330,6 +334,7 @@ msgstr "حذف درایور و بازگشت به هسته اصلی"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "هیچ کارت گرافیک NVIDIA در این دستگاه شناسایی نشد."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -344,6 +349,7 @@ msgstr ""
 "یک کارت گرافیک NVIDIA شناسایی شد، اما درایور NVIDIA برای این رایانه منتشر "
 "نشده است."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -363,21 +369,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "درایور نصب شده است. برای پایان، دوباره راه‌اندازی کنید."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " روی {count} کارت گرافیک"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " روی {count} کارت گرافیک"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "درایور NVIDIA{version} در حال استفاده است{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "درایور نصب شده است، اما ماژول‌های هستهٔ آن بارگذاری نشده‌اند."
 
+#, rust-format
 msgid " version {version}"
 msgstr " نسخهٔ {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " کارت‌هایی که باید همچنان از nouveau استفاده کنند: {ids}."
 
@@ -458,9 +469,11 @@ msgstr "در راه‌اندازی بعدی از منو رد می‌شویم."
 msgid "The boot entries could not be read."
 msgstr "خواندن ورودی‌های راه‌اندازی ممکن نبود."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "پیکربندی شد: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -468,6 +481,7 @@ msgstr ""
 "پیکربندی شد: {state}. سیستم همچنان با راهکارهای جایگزین {running} در حال "
 "اجراست؛ برای اعمال تغییر، راه‌اندازی مجدد کنید."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -539,6 +553,7 @@ msgstr "سرورهای شبکه و جایگزین"
 msgid "No time server is currently configured."
 msgstr "در حال حاضر هیچ سرور زمانی پیکربندی نشده است."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -662,11 +677,17 @@ msgstr "به‌روزرسانی اطلاعات سیستم"
 msgid "Printing and scanning"
 msgstr "چاپ و اسکن"
 
+msgid "Checking printing and scanning…"
+msgstr "در حال بررسی چاپ و اسکن…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "چاپ و اسکن روی این سیستم نصب نشده است."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "چاپ غیرفعال است. هیچ سرویس چاپی در حال اجرا نیست و هیچ پورتی باز نیست."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "سرویس چاپ در حال اجراست. پس از راه‌اندازی دوباره خاموش می‌ماند."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "چاپ هنگام بوت فعال می‌شود، اما سرویس همین حالا در حال اجرا نیست."
@@ -677,6 +698,7 @@ msgstr "هیچ چاپگری پیکربندی نشده است"
 msgid "1 printer is configured"
 msgstr "1 چاپگر پیکربندی شده است"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} چاپگر پیکربندی شده است"
 
@@ -686,11 +708,16 @@ msgstr "هیچ اسکنری شناسایی نشد"
 msgid "1 scanner detected"
 msgstr "1 اسکنر شناسایی شد"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} اسکنر شناسایی شد"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "چاپ روشن است، {printers}، {scanners}."
+
+msgid "Enable printing"
+msgstr "فعال‌سازی چاپ"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -739,6 +766,7 @@ msgstr "تنظیم به‌عنوان پیش‌فرض"
 msgid "Remove"
 msgstr "برداشتن"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -870,6 +898,10 @@ msgstr "به‌روزرسانی درخواست‌های جفت‌سازی"
 msgid "Refresh status"
 msgstr "تازه‌سازی وضعیت"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight‏ هیچ پین‌کدی برای جفت‌شدن برنگرداند."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -892,6 +924,7 @@ msgstr "Moonlight خاموش است"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "برای استفاده از Moonlight، uflinux-rds-moonlight را نصب کنید."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "درخواست جفت‌شدن از {client}"
 
@@ -901,12 +934,14 @@ msgstr "کد PIN نمایش‌داده‌شده در Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN کاربر Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "لغو دسترسی کارخواه {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "سرویس میز کار راه دور روی این سیستم نصب نشده است."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "دسترسی از راه دور روشن است و در درگاه {port} اتصال می‌پذیرد."
 
@@ -1009,6 +1044,7 @@ msgstr "اجازهٔ RemoteFX"
 msgid "Hardware acceleration"
 msgstr "شتاب‌دهی سخت‌افزاری"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "کدگذار سخت‌افزاری شناسایی شد: {device}."
 
@@ -1048,6 +1084,7 @@ msgstr "پایان نشست"
 msgid "Native client"
 msgstr "کارخواه بومی"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · متصل {since}"
 
@@ -1145,6 +1182,7 @@ msgstr "بک‌اند"
 msgid "GPU screen recorder"
 msgstr "ضبط‌کننده صفحه با GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} قالب تصویر، {codecs} کُدِک، {containers} محفظه"
@@ -1174,6 +1212,48 @@ msgstr "باز کردن ابزار گرفتن تصویر"
 
 msgid "Start a screen recording"
 msgstr "شروع ضبط صفحه"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "هموار کردن شکل و فاصلهٔ حروف"
+
+msgid "Adapt text to the display automatically"
+msgstr "سازگار کردن خودکار متن با نمایشگر"
+
+msgid "Align letters to pixels for small text"
+msgstr "تراز کردن حروف با پیکسل‌ها برای متن کوچک"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "متن"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "برای دیدن تغییرات باید بعضی برنامه‌ها را دوباره باز کنید."
+
+msgid "Natural"
+msgstr "طبیعی"
+
+msgid "Balanced"
+msgstr "متعادل"
+
+msgid "Sharp"
+msgstr "تیز"
+
+msgid "Font rendering"
+msgstr "نمایش قلم"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "اندازهٔ متن"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "تنظیم‌مجدد"
+
+msgid "Text preview"
+msgstr "پیش‌نمایش متن"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "روباه قهوه‌ای چابک از روی سگ تنبل می‌پرد."
 
 msgid "Window snapping"
 msgstr "چسباندن پنجره"
@@ -1222,6 +1302,7 @@ msgstr "این کار چیدمان‌های سفارشی شما را حذف می
 msgid "Restore"
 msgstr "بازگردانی"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "گزینه‌های {layout}"
 
@@ -1270,10 +1351,6 @@ msgstr "تقسیم افقی"
 msgid "Position (%)"
 msgstr "موقعیت (٪)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "تنظیم‌مجدد"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "چیدمان‌ها تغییر کرده‌اند. این ویرایشگر را دوباره باز کنید."
 
@@ -1296,7 +1373,9 @@ msgstr "صفحهٔ ورود"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "برای همه در ورود محلی و Moonlight اعمال می‌شود. هنگام باز کردن قفل، کاربر فعلی همچنان نمایش داده می‌شود."
+msgstr ""
+"برای همه در ورود محلی و Moonlight اعمال می‌شود. هنگام باز کردن قفل، کاربر "
+"فعلی همچنان نمایش داده می‌شود."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "پنهان کردن حساب‌های کاربری در صفحهٔ ورود"
@@ -1343,10 +1422,14 @@ msgstr "نوع حساب کاربری"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "مدیران می‌توانند نرم‌افزار نصب کنند، کاربران را مدیریت کنند و تنظیمات سیستم را تغییر دهند."
+msgstr ""
+"مدیران می‌توانند نرم‌افزار نصب کنند، کاربران را مدیریت کنند و تنظیمات سیستم را "
+"تغییر دهند."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "کاربران استاندارد می‌توانند از برنامه‌ها استفاده کنند و پرونده‌ها و تنظیمات خودشان را مدیریت کنند."
+msgstr ""
+"کاربران استاندارد می‌توانند از برنامه‌ها استفاده کنند و پرونده‌ها و تنظیمات "
+"خودشان را مدیریت کنند."
 
 msgid "Reset Password"
 msgstr "بازنشانی گذرواژه"
@@ -1357,7 +1440,9 @@ msgstr "برداشتن کاربر…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "حداکثر 31 حرف کوچک، رقم، زیرخط یا خط تیره استفاده کنید. با حرف یا زیرخط شروع کنید."
+msgstr ""
+"حداکثر 31 حرف کوچک، رقم، زیرخط یا خط تیره استفاده کنید. با حرف یا زیرخط شروع "
+"کنید."
 
 msgid "That username is already taken."
 msgstr "این نام‌کاربری قبلاً استفاده شده است."
@@ -1372,7 +1457,9 @@ msgstr "حذف پوشهٔ خانه"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "خاموش بگذارید تا پرونده‌ها در /home/.uflinux-removed/ بمانند و مدیر بتواند آن‌ها را بازیابی کند."
+msgstr ""
+"خاموش بگذارید تا پرونده‌ها در /home/.uflinux-removed/ بمانند و مدیر بتواند "
+"آن‌ها را بازیابی کند."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "نامی با حداکثر 128 نویسه بدون ویرگول یا دونقطه وارد کنید."
@@ -1401,6 +1488,7 @@ msgstr "گذرواژه‌ها یکسان نیستند."
 msgid "The current password is too long."
 msgstr "گذرواژهٔ فعلی خیلی بلند است."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1412,6 +1500,7 @@ msgstr "این پرونده‌ها برای همیشه حذف شوند؟"
 msgid "Delete Files"
 msgstr "حذف پرونده‌ها"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "یک مدیر می‌تواند پرونده‌ها را از {path} بازیابی کند."
 
@@ -1626,6 +1715,10 @@ msgstr "کم‌مصرف، متعادل یا عملکرد را انتخاب کن�
 msgid "Choose mitigations off or auto"
 msgstr "برای mitigations مقدار off یا auto را انتخاب کنید"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "نمایش‌داده‌شده"
+
 msgid "Choose boot-menu show or hide"
 msgstr "نمایش یا مخفی‌کردن را برای فهرست بوت انتخاب کنید"
 
@@ -1741,6 +1834,7 @@ msgstr "نشست D-Bus کاربر در دسترس نیست"
 msgid "Applications could not be loaded"
 msgstr "امکان بارگذاری برنامه‌ها وجود ندارد"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "باز کردن تنظیمات ممکن نبود: {error}"
 
@@ -1817,6 +1911,7 @@ msgstr "جست‌وجوی کاره‌ها"
 msgid "Show 1 hidden icon"
 msgstr "نمایش 1 آیکون پنهان"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "نمایش {count} آیکون پنهان"
 
@@ -1826,6 +1921,7 @@ msgstr "نمی‌توان راه‌اندازهای نوار وظیفه را ذ�
 msgid "Application unavailable"
 msgstr "برنامه در دسترس نیست"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} پیدا نشد. برای برداشتن سنجاق، روی نماد آن راست‌کلیک کنید."
 
@@ -1876,6 +1972,7 @@ msgstr "بلوتوث خاموش"
 msgid "Bluetooth on"
 msgstr "بلوتوث روشن"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "بلوتوث · {count} متصل"
 
@@ -1902,6 +1999,7 @@ msgid "Starting…"
 msgstr "در حال شروع…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "نرم‌افزار  {time}"
 
@@ -2016,6 +2114,7 @@ msgid ""
 "package."
 msgstr "سرویس تنظیمات شروع نشد. D-Bus نشست و بسته سرویس را بررسی کنید."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "راه‌اندازی عامل مجوزدهی دسکتاپ ممکن نبود: {error}"
 
@@ -2174,9 +2273,11 @@ msgstr "رادیو خاموش · حالت پرواز را بررسی کنید"
 msgid "No devices connected"
 msgstr "دستگاهی متصل نیست"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "متصل · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} دستگاه متصل"
@@ -2191,6 +2292,7 @@ msgstr "توقف دریافت"
 msgid "Receive Files"
 msgstr "دریافت فایل‌ها"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "جفت‌شدن با {device}"
 
@@ -2268,6 +2370,7 @@ msgstr "عنوان و پیش‌نمایش"
 msgid "Show"
 msgstr "نمایش"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "ماژول دستگاه · {module}"
 
@@ -2300,11 +2403,20 @@ msgstr "فراموش کردن دستگاه"
 msgid "Send via Bluetooth"
 msgstr "ارسال از طریق Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "یک دستگاه جفت‌شده برای {count} فایل انتخاب کنید"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "ابتدا Bluetooth را روشن کنید و یک دستگاه را جفت‌سازی کنید."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · در حال شارژ"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "دستگاه دیگر در دسترس نیست"
@@ -2363,6 +2475,7 @@ msgstr "جفت‌سازی"
 msgid "Presets"
 msgstr "پیش‌تنظیم‌ها"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "آخرین اتصال · {time}"
 
@@ -2534,6 +2647,7 @@ msgstr "روشنایی"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "نور پس‌زمینه قابل کنترل یا نمایشگر DDC/CI یافت نشد."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2652,6 +2766,7 @@ msgstr "اتّصال شکست خورد"
 msgid "Disconnected"
 msgstr "قطع شده"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2677,6 +2792,7 @@ msgstr "پیکربندی باید متن UTF-8 باشد"
 msgid "The configuration file is too large"
 msgstr "پروندهٔ پیکربندی بیش از حد بزرگ است"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2734,6 +2850,7 @@ msgstr "هیچ شبکهٔ Wi-Fi پیدا نشد"
 msgid "No wired connections"
 msgstr "اتصال سیمی وجود ندارد"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} شبکهٔ دیگر فهرست نشده است"
@@ -2742,6 +2859,7 @@ msgstr[1] "{count} شبکهٔ دیگر فهرست نشده است"
 msgid "Wi-Fi authentication"
 msgstr "احراز هویت Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "اتصال به {network}"
 
@@ -2765,6 +2883,7 @@ msgstr "برای شبکه باز، گذرواژه را خالی بگذارید. 
 msgid "Connection"
 msgstr "اتصال"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2841,6 +2960,7 @@ msgstr "مسیرهای اضافی…"
 msgid "Forget this connection"
 msgstr "فراموش کردن این اتصال"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2917,12 +3037,14 @@ msgstr "متریک"
 msgid "Remove route"
 msgstr "برداشتن مسیر"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} از طریق {gateway} · متریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "مسیر فعالی برای این رابط وجود ندارد."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2986,6 +3108,12 @@ msgid ""
 msgstr ""
 "پس از ذخیره، از فهرست اتصال اسکن و متصل شوید. ConnMan اتصال را مدیریت می‌کند؛ "
 "iwd پروفایل محافظت‌شده را می‌خواند."
+
+msgid "IP addresses"
+msgstr "نشانی‌های IP"
+
+msgid "Link-local"
+msgstr "پیوند محلی"
 
 msgid "Power mode"
 msgstr "حالت برق"
@@ -3095,9 +3223,6 @@ msgstr "شارژ نامشخص"
 
 msgid "Power saver"
 msgstr "حافظه‌گر مصرف برق"
-
-msgid "Balanced"
-msgstr "متعادل"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3213,10 +3338,6 @@ msgstr "مدیر فایل"
 msgid "files folders directory"
 msgstr "فایل‌ها پوشه‌ها دایرکتوری"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "متن"
-
 msgid "editor documents"
 msgstr "ویرایشگر اسناد"
 
@@ -3294,6 +3415,12 @@ msgstr "ورود تصویر پس‌زمینه عکس خوش‌آمدگویی"
 
 msgid "theme dark light color scheme"
 msgstr "پوسته تیره روشن طرح رنگ"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "قلم متن هموارسازی راهنمایی طبیعی متعادل تیز"
+
+msgid "text scaling larger smaller fonts"
+msgstr "مقیاس متن بزرگ‌تر کوچک‌تر قلم‌ها"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "تصویر زمینه دسکتاپ عکس رنگ یکدست عکس"
@@ -4869,6 +4996,12 @@ msgstr "انتقال نامعتبر است"
 msgid "Invalid device preferences"
 msgstr "ترجیحات دستگاه نامعتبر است"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "اندازهٔ متن باید بین 80% و200% باشد"
+
+msgid "Text settings are unavailable"
+msgstr "تنظیمات متن در دسترس نیست"
+
 msgid "XML nesting limit"
 msgstr "حد تو‌در‌تویی XML"
 
@@ -4971,12 +5104,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN در دسترس نیست"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · اتصال محدود"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "در حال اتصال به {name}"
 
@@ -4987,18 +5123,23 @@ msgstr "صوت در دسترس نیست"
 msgid "Sound muted"
 msgstr "صدا"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "میزان صدا {volume}٪"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "باتری {percent}٪ · در حال شارژ"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "باتری {percent}٪ · در حال تخلیه"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "باتری {percent}٪ · کاملاً شارژ شده"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "باتری {percent}٪ · در حال شارژ نیست"
 
@@ -5445,6 +5586,9 @@ msgstr "نشانی دستگاه قابل استفاده نیست"
 msgid "Choose a supported device address from the list"
 msgstr "یک نشانی دستگاه پشتیبانی‌شده از فهرست انتخاب کنید"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "اعطای دسترسی مدیر به سرویس چاپ ممکن نشد"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS چاپگر را رد کرد. نشانی را بررسی کنید و دوباره بیازمایید."
 
@@ -5497,18 +5641,22 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "این حساب کاربری تغییر کرده است. دوباره بازش کنید و تلاش کنید."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "به‌روزرسانی حساب کاربری ممکن نشد. فهرست کاربران را بررسی کنید و دوباره تلاش کنید."
+msgstr ""
+"به‌روزرسانی حساب کاربری ممکن نشد. فهرست کاربران را بررسی کنید و دوباره تلاش "
+"کنید."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "پوشهٔ خانه را نمی‌توان به‌طور امن منتقل کرد. از یک مدیر بخواهید آن را بررسی کند."
+msgstr ""
+"پوشهٔ خانه را نمی‌توان به‌طور امن منتقل کرد. از یک مدیر بخواهید آن را بررسی کند."
 
 msgid "Another account change is in progress."
 msgstr "تغییر دیگری روی حساب کاربری در حال انجام است."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "گذرواژهٔ شما تغییر نکرد. گذرواژهٔ فعلی‌تان را بررسی کنید و دوباره تلاش کنید."
+msgstr ""
+"گذرواژهٔ شما تغییر نکرد. گذرواژهٔ فعلی‌تان را بررسی کنید و دوباره تلاش کنید."
 
 msgid "The new password was rejected."
 msgstr "گذرواژهٔ جدید پذیرفته نشد."
@@ -5518,13 +5666,15 @@ msgstr "این نام‌کاربری یا پوشهٔ خانه از قبل وجو
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "نمی‌توانید حساب کاربری‌تان را بردارید یا دسترسی مدیر خودتان را کنار بگذارید."
+msgstr ""
+"نمی‌توانید حساب کاربری‌تان را بردارید یا دسترسی مدیر خودتان را کنار بگذارید."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "حداقل یک مدیر که بتواند وارد شود، نگه دارید."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "کاربر برداشته شد، اما بعضی پرونده‌ها در /home/.uflinux-removed/ باقی مانده‌اند."
+msgstr ""
+"کاربر برداشته شد، اما بعضی پرونده‌ها در /home/.uflinux-removed/ باقی مانده‌اند."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "مدیریت شبکه، نمایشگرها، صدا و ترجیحات UFlinux"

@@ -489,14 +489,17 @@ msgstr "↑↓ يۆتكە · Enter تاللا · Esc بىكار قىل"
 msgid "Keyboard layout unavailable"
 msgstr "كلاۋىاتۇر لايىھەسى مۇيەسسەر بولمىدى"
 
+msgid "Continue offline"
+msgstr "ئوفلىن ھالەتتە داۋاملاشتۇر"
+
+msgid "Continue"
+msgstr "داۋاملاشتۇرۇش"
+
 msgid "Connect to a network"
 msgstr "تورغا ئۇلاڭ"
 
 msgid "Network"
 msgstr "تور"
-
-msgid "Continue offline"
-msgstr "ئوفلىن ھالەتتە داۋاملاشتۇر"
 
 msgid "Try UFlinux"
 msgstr "UFlinux نى سىناپ كۆرۈڭ"
@@ -515,6 +518,12 @@ msgstr "ئورنىتقۇچقا قايتىڭ"
 
 msgid "Power"
 msgstr "توك مەنبە"
+
+msgid "Network setup"
+msgstr "تور تەڭشىكى"
+
+msgid "Connecting…"
+msgstr "ئۇلىنىۋاتىدۇ…"
 
 msgid "Regional preview"
 msgstr "رايونلۇق ئالدىن كۆرۈنۈش."
@@ -621,9 +630,6 @@ msgstr "VPN ئۇلاش"
 msgid "Connected"
 msgstr "باغلاندى"
 
-msgid "Connecting…"
-msgstr "ئۇلىنىۋاتىدۇ…"
-
 msgid "Connection failed"
 msgstr "باغلىنالمىدى"
 
@@ -633,6 +639,7 @@ msgstr "ئۇلىنىش ئۈزۈلدى."
 msgid "Remove"
 msgstr "چىقىرىۋەت"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -661,6 +668,7 @@ msgstr "تەڭشەك UTF-8 تېكىستى بولۇشى كېرەك"
 msgid "The configuration file is too large"
 msgstr "تەڭشەك ھۆججىتى بەك چوڭ"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -723,6 +731,7 @@ msgstr "ھېچقانداق Wi-Fi تور تېپىلمىدى"
 msgid "No wired connections"
 msgstr "ھېچقانداق سىملىق ئۇلاش يوق"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "يەنە {count} تور تىزىملىكتە كۆرسىتىلمىگەن"
@@ -731,6 +740,7 @@ msgstr[1] "يەنە {count} تور تىزىملىكتە كۆرسىتىلمىگە
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ئىسپاتلاش"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} بىلەن ئۇلاش"
 
@@ -751,6 +761,7 @@ msgstr "ئوچۇق تور ئۈچۈن پارولنى بوش قالدۇرۇڭ. ت�
 msgid "Connection"
 msgstr "ئۇلىنىش"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -828,6 +839,7 @@ msgstr "قوشۇمچە يوللار…"
 msgid "Forget this connection"
 msgstr "بۇ ئۇلاشنى ئۇنتۇڭ"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,12 +914,14 @@ msgstr "مېترىكا"
 msgid "Remove route"
 msgstr "يولنى چىقىرىۋېتىڭ"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} ئارقىلىق · مېترىك {metric}"
 
 msgid "No active routes for this interface."
 msgstr "بۇ ئىنتېرفېيس ئۈچۈن ھېچقانداق ئاكتىپ يول يوق."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1079,6 +1093,12 @@ msgstr "power-saver، balanced ياكى performance نى تاللاڭ"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations ئۈچۈن off ياكى auto نى تاللاڭ"
 
+msgid "Shown"
+msgstr "كۆرسىتىلگەن"
+
+msgid "Hidden"
+msgstr "يوشۇرۇن"
+
 msgid "Choose boot-menu show or hide"
 msgstr "قوزغىتىش تىزىملىكىنى كۆرسىتىش ياكى يوشۇرۇشنى تاللاڭ"
 
@@ -1101,12 +1121,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "ئاۋاز ئىشلىتىشكە بولمايدۇ"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · چەكلەنگەن تور ئۇلىنىشى"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} غا ئۇلىنىۋاتىدۇ"
 
@@ -1116,21 +1139,26 @@ msgstr "ئاۋاز ئىشلەتكىلى بولمايدۇ"
 msgid "Sound muted"
 msgstr "ئاۋاز"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "ئاۋاز دەرىجىسى {volume}%"
 
 msgid "External power"
 msgstr "تاشقى قۇۋۋەت"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "باتارېيە {percent}% · زەرەتلىنىۋاتىدۇ"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "باتارېيە {percent}% · زەرەت تارقىلىۋاتىدۇ"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "باتارېيە {percent}% · تولۇق زەرەتلىنىپتۇ"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "باتارېيە {percent}% · زەرەتلەنمەۋاتىدۇ"
 
@@ -1587,6 +1615,9 @@ msgstr "ئۈسكۈنە ئادرېسىنى ئىشلەتكىلى بولمايدۇ"
 msgid "Choose a supported device address from the list"
 msgstr "تىزىملىكتىن قوللايدىغان ئۈسكۈنە ئادرېسىنى تاللاڭ"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "بېسىش مۇلازىمىتىگە باشقۇرغۇچى زىيارەت ھوقۇقى بېرىلمىدى"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS پرىنتېرنى رەت قىلدى. ئادرېسنى تەكشۈرۈپ قايتا سىناڭ"
 
@@ -1633,24 +1664,30 @@ msgid "Invalid account request."
 msgstr "ھېساب تەلىپى ئىناۋەتسىز."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "بۇ ئىشلەتكۈچى سىستېمىغا كىرگەن ياكى ئىشلەۋاتقان ۋەزىپىسى بار. ئاۋۋال ئۇنىڭ تىزىمىنى چۈشۈرۈڭ."
+msgstr ""
+"بۇ ئىشلەتكۈچى سىستېمىغا كىرگەن ياكى ئىشلەۋاتقان ۋەزىپىسى بار. ئاۋۋال ئۇنىڭ "
+"تىزىمىنى چۈشۈرۈڭ."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "بۇ ھېساب ئۆزگەرگەن. قايتا ئېچىپ سىناڭ."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "ھېسابنى يېڭىلاشقا بولمىدى. ئىشلەتكۈچى تىزىملىكىنى تەكشۈرۈپ قايتا سىناڭ."
+msgstr ""
+"ھېسابنى يېڭىلاشقا بولمىدى. ئىشلەتكۈچى تىزىملىكىنى تەكشۈرۈپ قايتا سىناڭ."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "باش مۇندەرىجىنى بىخەتەر يۆتكەشكە بولمايدۇ. بىر باشقارغۇچىدىن تەكشۈرۈپ بېقىشىنى تەلەپ قىلىڭ."
+msgstr ""
+"باش مۇندەرىجىنى بىخەتەر يۆتكەشكە بولمايدۇ. بىر باشقارغۇچىدىن تەكشۈرۈپ "
+"بېقىشىنى تەلەپ قىلىڭ."
 
 msgid "Another account change is in progress."
 msgstr "يەنە بىر ھېساب ئۆزگەرتىش ئېلىپ بېرىلىۋاتىدۇ."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "ئىمىڭىزنى ئۆزگەرتكىلى بولمىدى. نۆۋەتتىكى ئىمىڭىزنى تەكشۈرۈپ قايتا سىناڭ."
+msgstr ""
+"ئىمىڭىزنى ئۆزگەرتكىلى بولمىدى. نۆۋەتتىكى ئىمىڭىزنى تەكشۈرۈپ قايتا سىناڭ."
 
 msgid "The new password was rejected."
 msgstr "يېڭى ئىم قوبۇل قىلىنمىدى."
@@ -1660,13 +1697,17 @@ msgstr "بۇ ئىشلەتكۈچى ئاتى ياكى باش مۇندەرىجە م
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "ئۆز ھېسابىڭىزنى چىقىرىۋېتەلمەيسىز ياكى ئۆزىڭىزنىڭ باشقارغۇچى ھوقۇقىدىن ۋاز كەچمەيسىز."
+msgstr ""
+"ئۆز ھېسابىڭىزنى چىقىرىۋېتەلمەيسىز ياكى ئۆزىڭىزنىڭ باشقارغۇچى ھوقۇقىدىن ۋاز "
+"كەچمەيسىز."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "كىرەلەيدىغان كەم دېگەندە بىر باشقارغۇچى قالدۇرۇڭ."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "ئىشلەتكۈچى چىقىرىۋېتىلدى، ئەمما /home/.uflinux-removed/ دا بىر قىسىم ھۆججەت قالىدۇ."
+msgstr ""
+"ئىشلەتكۈچى چىقىرىۋېتىلدى، ئەمما /home/.uflinux-removed/ دا بىر قىسىم ھۆججەت "
+"قالىدۇ."
 
 msgid "Install UFlinux on this computer"
 msgstr "بۇ كومپيۇتېرغا UFlinux نى ئورنىتىڭ"

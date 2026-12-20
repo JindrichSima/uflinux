@@ -497,14 +497,17 @@ msgstr "↑↓ Помести · Enter Избери · Esc Откажи"
 msgid "Keyboard layout unavailable"
 msgstr "Распоредбата на тастатурата не е достапна"
 
+msgid "Continue offline"
+msgstr "Продолжи без мрежна врска"
+
+msgid "Continue"
+msgstr "Продолжи"
+
 msgid "Connect to a network"
 msgstr "Поврзи се на мрежа"
 
 msgid "Network"
 msgstr "Мрежа"
-
-msgid "Continue offline"
-msgstr "Продолжи без мрежна врска"
 
 msgid "Try UFlinux"
 msgstr "Пробај UFlinux"
@@ -523,6 +526,12 @@ msgstr "Врати се во инсталаторот"
 
 msgid "Power"
 msgstr "Енергија"
+
+msgid "Network setup"
+msgstr "Поставување на мрежа"
+
+msgid "Connecting…"
+msgstr "Се поврзува…"
 
 msgid "Regional preview"
 msgstr "Преглед на регионот"
@@ -629,9 +638,6 @@ msgstr "VPN поврзување"
 msgid "Connected"
 msgstr "Поврзан"
 
-msgid "Connecting…"
-msgstr "Се поврзува…"
-
 msgid "Connection failed"
 msgstr "Врската не успеа"
 
@@ -641,6 +647,7 @@ msgstr "Неповрзан"
 msgid "Remove"
 msgstr "Отстрани"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -669,6 +676,7 @@ msgstr "Конфигурацијата мора да биде UTF-8 текст"
 msgid "The configuration file is too large"
 msgstr "Датотеката со конфигурација е преголема"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -733,6 +741,7 @@ msgstr "Не се најдени Wi-Fi мрежи"
 msgid "No wired connections"
 msgstr "Нема кабелски поврзувања"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Уште {count} мрежа не е на списокот"
@@ -741,6 +750,7 @@ msgstr[1] "Уште {count} мрежи не се на списокот"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi автентикација"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Поврзи се со {network}"
 
@@ -763,6 +773,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Врска"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -839,6 +850,7 @@ msgstr "Дополнителни рути…"
 msgid "Forget this connection"
 msgstr "Заборавај го ова поврзување"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -913,12 +925,14 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Отстрани рута"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} преку {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Нема активни рути за овој интерфејс."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1092,6 +1106,12 @@ msgstr "Изберете заштеда на енергија, балансир�
 msgid "Choose mitigations off or auto"
 msgstr "Изберете mitigations off или auto"
 
+msgid "Shown"
+msgstr "Показан"
+
+msgid "Hidden"
+msgstr "Скриен"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Изберете прикажи или скриј го менито за подигање"
 
@@ -1114,12 +1134,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Аудиото е недостапно"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ограничена поврзаност"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Се поврзувам со {name}"
 
@@ -1129,21 +1152,26 @@ msgstr "Аудиото е недостапно"
 msgid "Sound muted"
 msgstr "Звук"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Јачина на звук {volume}%"
 
 msgid "External power"
 msgstr "Надворешно напојување"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батерија {percent}% · се полни"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батерија {percent}% · се празни"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батерија {percent}% · целосно наполнета"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батерија {percent}% · не се полни"
 
@@ -1600,6 +1628,9 @@ msgstr "Адресата на уредот не е употреблива"
 msgid "Choose a supported device address from the list"
 msgstr "Изберете поддржана адреса на уред од списокот"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Не може да ѝ се даде администраторски пристап на услугата за печатење"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS го одби печатарот. Проверете ја адресата и обидете се повторно."
 
@@ -1652,18 +1683,24 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "Оваа сметка е променета. Отворете ја одново и обидете се повторно."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Не можеше да се ажурира сметката. Проверете ја листата со корисници и обидете се повторно."
+msgstr ""
+"Не можеше да се ажурира сметката. Проверете ја листата со корисници и "
+"обидете се повторно."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Домашната папка не може безбедно да се премести. Побарајте од администратор да ја провери."
+msgstr ""
+"Домашната папка не може безбедно да се премести. Побарајте од администратор "
+"да ја провери."
 
 msgid "Another account change is in progress."
 msgstr "Во тек е друга промена на сметка."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Не можеше да се смени вашата лозинка. Проверете ја тековната лозинка и обидете се повторно."
+msgstr ""
+"Не можеше да се смени вашата лозинка. Проверете ја тековната лозинка и "
+"обидете се повторно."
 
 msgid "The new password was rejected."
 msgstr "Новата лозинка е одбиена."
@@ -1673,13 +1710,16 @@ msgstr "Тоа корисничко име или домашна папка ве
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Не можете да ја отстраните вашата сметка ниту да се откажете од администраторските права."
+msgstr ""
+"Не можете да ја отстраните вашата сметка ниту да се откажете од "
+"администраторските права."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Зачувајте барем еден администратор кој може да се најави."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Корисникот е отстранет, но некои датотеки останаа во /home/.uflinux-removed/."
+msgstr ""
+"Корисникот е отстранет, но некои датотеки останаа во /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Инсталирај UFlinux на овој компјутер"

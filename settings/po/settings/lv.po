@@ -126,7 +126,9 @@ msgid "Sign-in background"
 msgstr "Pieteikšanās fons"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Izvēlieties PNG, JPEG vai WebP attēlu, kas nepārsniedz 32 MiB un 16 megapikseļus."
+msgstr ""
+"Izvēlieties PNG, JPEG vai WebP attēlu, kas nepārsniedz 32 MiB un 16 "
+"megapikseļus."
 
 msgid "Save"
 msgstr "Saglabāt"
@@ -134,7 +136,9 @@ msgstr "Saglabāt"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Šo attēlu redz visi, kas pieteicas vietēji vai caur Moonlight. Kopija tiek saglabāta šajā ierīcē."
+msgstr ""
+"Šo attēlu redz visi, kas pieteicas vietēji vai caur Moonlight. Kopija tiek "
+"saglabāta šajā ierīcē."
 
 msgid "Choose Picture…"
 msgstr "Izvēlēties attēlu…"
@@ -258,6 +262,7 @@ msgstr "Šis profils ir citam monitoram"
 msgid "Restore monitor profile?"
 msgstr "Atjaunot monitora profilu?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Atjaunošana apstājās, piemērojot {applied} pārvaldes elementus. {error}"
@@ -333,6 +338,7 @@ msgstr "Izņemt draiveri un atgriezties pie standarta kodola"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Šajā datorā netika konstatēta NVIDIA grafikas karte."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -347,6 +353,7 @@ msgstr ""
 "Tika noteikta NVIDIA grafikas karte, bet šim datoram NVIDIA draiveris nav "
 "publicēts."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -367,21 +374,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Draiveris ir instalēts. Lai pabeigtu, pārstartējiet."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " uz {count} grafikas kartes"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " uz {count} grafikas kartēm"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA draiveris{version} tiek izmantots{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Draiveris ir instalēts, bet tā kodola moduļi nav ielādēti."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versija {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kartes, kurām ir jāpaliek pie nouveau: {ids}."
 
@@ -463,9 +475,11 @@ msgstr "Nākamajā pārstartēšanā izvēlne tiks izlaista."
 msgid "The boot entries could not be read."
 msgstr "Neizdevās nolasīt startēšanas ierakstus."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Sakonfigurēts: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -473,6 +487,7 @@ msgstr ""
 "Sakonfigurēts: {state}. Sistēma joprojām darbojas ar apvedrisinājumiem "
 "{running}; restartējiet, lai piemērotu izmaiņu."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -543,6 +558,7 @@ msgstr "Tīkla un rezerves serveri"
 msgid "No time server is currently configured."
 msgstr "Laika serveris pašlaik nav konfigurēts."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -666,6 +682,9 @@ msgstr "Atjaunināt sistēmas informāciju"
 msgid "Printing and scanning"
 msgstr "Drukāšana un skenēšana"
 
+msgid "Checking printing and scanning…"
+msgstr "Pārbauda drukāšanu un skenēšanu…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Drukāšana un skenēšana šajā sistēmā nav instalēta."
 
@@ -673,6 +692,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Drukāšana ir izslēgta. Drukāšanas pakalpojums nedarbojas un neviena osta nav "
 "atvērta."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Drukāšana darbojas. Pēc pārstartēšanas tā paliks izslēgta."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -685,6 +707,7 @@ msgstr "nav konfigurētu printeru"
 msgid "1 printer is configured"
 msgstr "Konfigurēts 1 printeris"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Konfigurēti {count} printeri"
 
@@ -694,11 +717,16 @@ msgstr "nav atklātu skeneru"
 msgid "1 scanner detected"
 msgstr "Atklāts 1 skeneris"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "Atklāti {count} skeneri"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Drukāšana ir ieslēgta, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Ļaut drukāšanu"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -748,6 +776,7 @@ msgstr "Padarīt par noklusējuma"
 msgid "Remove"
 msgstr "Izņemt"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -881,6 +910,10 @@ msgstr "Atjaunināt pārošanas pieprasījumus"
 msgid "Refresh status"
 msgstr "Atsvaidzināt statusu"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight nesniedza pārošanās PIN kodu."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -903,6 +936,7 @@ msgstr "Moonlight ir izslēgts"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Instalējiet uflinux-rds-moonlight, lai izmantotu Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Pārošanas pieprasījums no {client}"
 
@@ -912,12 +946,14 @@ msgstr "PIN, kas rādīts Moonlight"
 msgid "Enter client PIN"
 msgstr "Enter koda PIN"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Atsaukt klientu {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Attālinās darbvirsmas pakalpojums šajā sistēmā nav instalēts."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Attālinātā darbvirsma ir ieslēgta, pieņem savienojumus portā {port}."
 
@@ -1021,6 +1057,7 @@ msgstr "Atļaut RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Aparatūras paātrinājums"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Atklāts aparatūras kodētājs: {device}."
 
@@ -1064,6 +1101,7 @@ msgstr "Beidzt sesiju"
 msgid "Native client"
 msgstr "Vietējais klients"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · savienots kopš {since}"
 
@@ -1163,6 +1201,7 @@ msgstr "Aizmugures daļa"
 msgid "GPU screen recorder"
 msgstr "Ekrāna ierakstītājs, izmantojot GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1193,6 +1232,47 @@ msgstr "Atvērt ekrānuzņēmuma rīku"
 
 msgid "Start a screen recording"
 msgstr "Sākt ekrāna ierakstīšanu"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Burtu formu un atstarpju izlīdzināšana"
+
+msgid "Adapt text to the display automatically"
+msgstr "Automātiski pielāgot tekstu ekrānam"
+
+msgid "Align letters to pixels for small text"
+msgstr "Maza teksta burtu izlīdzināšana pa pikseļiem"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Teksts"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Dažas lietotnes ir jāatver no jauna, lai redzētu izmaiņas."
+
+msgid "Natural"
+msgstr "Dabisks"
+
+msgid "Balanced"
+msgstr "Līdzsvarots"
+
+msgid "Sharp"
+msgstr "Asks"
+
+msgid "Font rendering"
+msgstr "Fontu renderēšana"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Teksta izmērs"
+
+msgid "Reset"
+msgstr "Atiestatīt"
+
+msgid "Text preview"
+msgstr "Teksta priekšskatījums"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Ātrā brūnā lapsa lec pāri slinkajam sunim."
 
 msgid "Window snapping"
 msgstr "Logu pievienošana"
@@ -1243,6 +1323,7 @@ msgstr "Tiks noņemti jūsu pielāgotie izkārtojumi."
 msgid "Restore"
 msgstr "Atjaunot"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} opcijas"
 
@@ -1291,9 +1372,6 @@ msgstr "Sadalīt horizontāli"
 msgid "Position (%)"
 msgstr "Pozīcija (%)"
 
-msgid "Reset"
-msgstr "Atiestatīt"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Izkārtojumi ir mainīti. Atveriet šo redaktoru vēlreiz."
 
@@ -1316,7 +1394,9 @@ msgstr "Pieteikšanās ekrāns"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Attiecas uz visu vietējo un Moonlight pieteikšanos. Atslēdzot joprojām tiek rādīts pašreizējais lietotājs."
+msgstr ""
+"Attiecas uz visu vietējo un Moonlight pieteikšanos. Atslēdzot joprojām tiek "
+"rādīts pašreizējais lietotājs."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Slēpt lietotāju kontus pieteikšanās ekrānā"
@@ -1363,10 +1443,14 @@ msgstr "Konta tips"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administratori var instalēt programmatūru, pārvaldīt lietotājus un mainīt sistēmas iestatījumus."
+msgstr ""
+"Administratori var instalēt programmatūru, pārvaldīt lietotājus un mainīt "
+"sistēmas iestatījumus."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Standarta lietotāji var lietot lietotnes un pārvaldīt savas datnes un preferences."
+msgstr ""
+"Standarta lietotāji var lietot lietotnes un pārvaldīt savas datnes un "
+"preferences."
 
 msgid "Reset Password"
 msgstr "Atiestatīt paroli"
@@ -1377,7 +1461,9 @@ msgstr "Izņemt lietotāju…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Izmantojiet līdz 31 mazajiem burtiem, cipariem, pasvītrojumiem vai defisēm. Sāciet ar burtu vai pasvītrojumu."
+msgstr ""
+"Izmantojiet līdz 31 mazajiem burtiem, cipariem, pasvītrojumiem vai defisēm. "
+"Sāciet ar burtu vai pasvītrojumu."
 
 msgid "That username is already taken."
 msgstr "Šis lietotājvārds jau ir aizņemts."
@@ -1392,10 +1478,14 @@ msgstr "Dzēst mājas mapi"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Atstājiet izslēgtu, lai datnes saglabātos mapē /home/.uflinux-removed/ administratora atjaunošanai."
+msgstr ""
+"Atstājiet izslēgtu, lai datnes saglabātos mapē /home/.uflinux-removed/ "
+"administratora atjaunošanai."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
-msgstr "Ievadiet līdz 128 rakstzīmju garu vārdu bez komatiem vai divkāršajiem punktiem."
+msgstr ""
+"Ievadiet līdz 128 rakstzīmju garu vārdu bez komatiem vai divkāršajiem "
+"punktiem."
 
 msgid "Use at least eight characters for your password."
 msgstr "Izmantojiet vismaz astoņas paroles rakstzīmes."
@@ -1413,7 +1503,9 @@ msgid "Enter your current password."
 msgstr "Ievadiet pašreizējo paroli."
 
 msgid "Use 8 to 1024 characters without colons or line breaks."
-msgstr "Izmantojiet no 8 līdz 1024 rakstzīmēm bez divkāršajiem punktiem vai rindiņu pārnesumiem."
+msgstr ""
+"Izmantojiet no 8 līdz 1024 rakstzīmēm bez divkāršajiem punktiem vai rindiņu "
+"pārnesumiem."
 
 msgid "Passwords do not match."
 msgstr "Paroles nesakrīt."
@@ -1421,10 +1513,13 @@ msgstr "Paroles nesakrīt."
 msgid "The current password is too long."
 msgstr "Pašreizējā parole ir pārāk gara."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Izņemot {user}, tiks neatgriezeniski dzēsta arī viņa mājas mape un viss tās saturs."
+msgstr ""
+"Izņemot {user}, tiks neatgriezeniski dzēsta arī viņa mājas mape un viss tās "
+"saturs."
 
 msgid "Permanently delete these files?"
 msgstr "Neatgriezeniski dzēst šīs datnes?"
@@ -1432,6 +1527,7 @@ msgstr "Neatgriezeniski dzēst šīs datnes?"
 msgid "Delete Files"
 msgstr "Dzēst datnes"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Administrators var atgūt datnes no {path}."
 
@@ -1445,7 +1541,8 @@ msgid "User created."
 msgstr "Lietotājs izveidots."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Konts atjaunināts. Jaunā loma stāsies spēkā nākamajā pieteikšanās reizē."
+msgstr ""
+"Konts atjaunināts. Jaunā loma stāsies spēkā nākamajā pieteikšanās reizē."
 
 msgid "Account updated."
 msgstr "Konts atjaunināts."
@@ -1649,6 +1746,10 @@ msgstr "Izvēlieties enerģijas taupīšanu, līdzsvarotu vai ražīguma režīm
 msgid "Choose mitigations off or auto"
 msgstr "Parametrā mitigations izvēlieties off vai auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Rādāms"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Izvēlieties startēšanas izvēlnes rādīšanu vai slēpšanu"
 
@@ -1764,6 +1865,7 @@ msgstr "Lietotāja D-Bus sesija nav pieejama"
 msgid "Applications could not be loaded"
 msgstr "Lietotnes nevarēja ielādēt"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Neizdevās atvērt iestatījumus: {error}"
 
@@ -1842,6 +1944,7 @@ msgstr "Meklēt lietotnes"
 msgid "Show 1 hidden icon"
 msgstr "Rādīt 1 paslēptu ikonu"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Rādīt {count} paslēptas ikonas"
 
@@ -1851,6 +1954,7 @@ msgstr "Neizdevās saglabāt uzdevumu joslas palaišanas pogas"
 msgid "Application unavailable"
 msgstr "Lietotne nav pieejama"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} nav atrasts. Noklikšķiniet ar peles labo pogu uz tā ikonas, lai noņemtu "
@@ -1901,6 +2005,7 @@ msgstr "Bluetooth ir izslēgts"
 msgid "Bluetooth on"
 msgstr "Bluetooth ir ieslēgts"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} savienoti"
 
@@ -1927,6 +2032,7 @@ msgid "Starting…"
 msgstr "Sākas…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Programmatūra  {time}"
 
@@ -2042,6 +2148,7 @@ msgstr ""
 "Neizdevās startēt iestatījumu pakalpojumu. Pārbaudiet sesijas D-Bus un "
 "pakalpojuma pakotni."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Neizdevās startēt darbvirsmas autorizācijas aģentu: {error}"
 
@@ -2202,9 +2309,11 @@ msgstr "Radio izslēgts · pārbaudiet lidmašīnas režīmu"
 msgid "No devices connected"
 msgstr "Nav savienotu ierīču"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Savienots · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Savienota {count} ierīce"
@@ -2220,6 +2329,7 @@ msgstr "Apturēt saņemšanu"
 msgid "Receive Files"
 msgstr "Saņemt failus"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Pārošanās ar {device}"
 
@@ -2295,6 +2405,7 @@ msgstr "Nosaukums un priekšskatījums"
 msgid "Show"
 msgstr "Rādīt"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Ierīces modulis · {module}"
 
@@ -2329,11 +2440,20 @@ msgstr "Aizmirst ierīci"
 msgid "Send via Bluetooth"
 msgstr "Sūtīt ar Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Izvēlieties sapārotu ierīci {count} datnēm"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Ieslēdziet Bluetooth un vispirms pārojiet ierīci."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · uzlādējas"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Ierīce vairs nav pieejama"
@@ -2392,6 +2512,7 @@ msgstr "Pārot"
 msgid "Presets"
 msgstr "Iepriekšiestatījumi"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Pēdējoreiz savienots · {time}"
 
@@ -2564,6 +2685,7 @@ msgstr "Gaišums"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nav konstatēts vadāma apgaismojuma vai DDC/CI displejs."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2682,6 +2804,7 @@ msgstr "Savienojums neizdevās"
 msgid "Disconnected"
 msgstr "Atvienots"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2707,6 +2830,7 @@ msgstr "Konfigurācijai jābūt UTF-8 tekstam"
 msgid "The configuration file is too large"
 msgstr "Konfigurācijas fails ir pārāk liels"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2765,6 +2889,7 @@ msgstr "Nav atrasts neviens Wi-Fi tīkls"
 msgid "No wired connections"
 msgstr "Nav vadu savienojumu"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Vēl {count} tīklu nav sarakstā"
@@ -2774,6 +2899,7 @@ msgstr[2] "Vēl {count} tīkli nav sarakstā"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikācija"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Savienoties ar {network}"
 
@@ -2799,6 +2925,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Savienojums"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2876,6 +3003,7 @@ msgstr "Papildu maršruti…"
 msgid "Forget this connection"
 msgstr "Aizmirst šo savienojumu"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2952,12 +3080,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Izņemt maršrutu"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} caur {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nav aktīvu maršrutu šai saskarnei."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3022,6 +3152,12 @@ msgid ""
 msgstr ""
 "Pēc saglabāšanas noskenējiet un savienojieties, izmantojot savienojumu "
 "sarakstu. ConnMan pārvaldīs savienojumu; iwd lasa aizsargāto profilu."
+
+msgid "IP addresses"
+msgstr "IP adreses"
+
+msgid "Link-local"
+msgstr "Lokāls"
 
 msgid "Power mode"
 msgstr "Enerģijas režīms"
@@ -3133,9 +3269,6 @@ msgstr "Nezināma uzlāde"
 
 msgid "Power saver"
 msgstr "Energoefektivitāte"
-
-msgid "Balanced"
-msgstr "Līdzsvarots"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3259,10 +3392,6 @@ msgstr "Failu pārvaldnieks"
 msgid "files folders directory"
 msgstr "faili mapes direktorija"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Teksts"
-
 msgid "editor documents"
 msgstr "redaktors dokumenti"
 
@@ -3329,16 +3458,24 @@ msgid "edit profile password change name"
 msgstr "rediģēt profilu parole maiņa vārds"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "pārvaldīt pievienot izņemt lietotāju konti administrators standarta loma"
+msgstr ""
+"pārvaldīt pievienot izņemt lietotāju konti administrators standarta loma"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "pieteikšanās privātums slēpt kontus lietotājvārds slēgšanas ekrāns Moonlight"
+msgstr ""
+"pieteikšanās privātums slēpt kontus lietotājvārds slēgšanas ekrāns Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "pieteikšanās fonu attēli attēli pieteikšanās ekrāns"
 
 msgid "theme dark light color scheme"
 msgstr "tēma tumša gaiša krāsu shēma"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "fonts teksts izlīdzināšana hintings dabisks līdzsvarots asks"
+
+msgid "text scaling larger smaller fonts"
+msgstr "teksts mērogošana lielāks mazāks fonti"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "fona attēls darbvirsma attēls viendabīga krāsa foto"
@@ -4904,6 +5041,12 @@ msgstr "Nederīga pārsūtīšana"
 msgid "Invalid device preferences"
 msgstr "Nederīgas ierīces preferences"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Teksta izmēram jābūt no 80% līdz 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Teksta iestatījumi nav pieejami"
+
 msgid "XML nesting limit"
 msgstr "XML iegulumu ierobežojums"
 
@@ -5007,12 +5150,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN nav pieejams"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ierobežots savienojums"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Pievienojas {name}"
 
@@ -5023,18 +5169,23 @@ msgstr "Skaņa nav pieejama"
 msgid "Sound muted"
 msgstr "Skaņa"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Skaļums {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akumulators {percent}% · tiek uzlādēts"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akumulators {percent}% · tiek izlādēts"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akumulators {percent}% · pilnībā uzlādēts"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akumulators {percent}% · nelādējas"
 
@@ -5487,6 +5638,9 @@ msgstr "Ierīces adresi nevar izmantot"
 msgid "Choose a supported device address from the list"
 msgstr "Sarakstā izvēlieties atbalstītu ierīces adresi"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Drukāšanas pakalpojumam nevarēja piešķirt administratora piekļuvi"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS noraidīja drukātāju. Pārbaudiet adresi un mēģiniet vēlreiz"
 
@@ -5533,24 +5687,31 @@ msgid "Invalid account request."
 msgstr "Nederīgs konta pieprasījums."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Šis lietotājs ir pieteicies vai viņam ir palaisti uzdevumi. Vispirms izrakstiet viņu."
+msgstr ""
+"Šis lietotājs ir pieteicies vai viņam ir palaisti uzdevumi. Vispirms "
+"izrakstiet viņu."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Šis konts ir mainījies. Atveriet to no jauna un mēģiniet vēlreiz."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Neizdevās atjaunināt kontu. Pārbaudiet lietotāju sarakstu un mēģiniet vēlreiz."
+msgstr ""
+"Neizdevās atjaunināt kontu. Pārbaudiet lietotāju sarakstu un mēģiniet "
+"vēlreiz."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Mājas mapi nevar droši pārvietot. Palūdziet administratoru to pārbaudīt."
+msgstr ""
+"Mājas mapi nevar droši pārvietot. Palūdziet administratoru to pārbaudīt."
 
 msgid "Another account change is in progress."
 msgstr "Notiek cita konta maina."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Neizdevās nomainīt jūsu paroli. Pārbaudiet pašreizējo paroli un mēģiniet vēlreiz."
+msgstr ""
+"Neizdevās nomainīt jūsu paroli. Pārbaudiet pašreizējo paroli un mēģiniet "
+"vēlreiz."
 
 msgid "The new password was rejected."
 msgstr "Jaunā parole tika noraidīta."
@@ -5566,7 +5727,8 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Atstājiet vismaz vienu administratoru, kurš var pieteikties."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Lietotājs tika izņemts, bet dažas datnes palika mapē /home/.uflinux-removed/."
+msgstr ""
+"Lietotājs tika izņemts, bet dažas datnes palika mapē /home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Pārvaldīt UFlinux tīklu, displejus, skaņu un iestatījumus"
@@ -5595,19 +5757,23 @@ msgid "Manage local user accounts"
 msgstr "Pārvaldīt vietējos lietotāju kontus"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Lai pārvaldītu vietējos lietotāju kontus, nepieciešams administratora apstiprinājums"
+msgstr ""
+"Lai pārvaldītu vietējos lietotāju kontus, nepieciešams administratora "
+"apstiprinājums"
 
 msgid "Change the sign-in background"
 msgstr "Mainīt pieteikšanās fonu"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Lai mainītu pieteikšanās fonu, nepieciešams administratora apstiprinājums"
+msgstr ""
+"Lai mainītu pieteikšanās fonu, nepieciešams administratora apstiprinājums"
 
 msgid "Change sign-in screen privacy"
 msgstr "Mainīt pieteikšanās ekrāna privātumu"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Lai mainītu pieteikšanās ekrāna privātumu, nepieciešama autentifikācija"
+msgstr ""
+"Lai mainītu pieteikšanās ekrāna privātumu, nepieciešama autentifikācija"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

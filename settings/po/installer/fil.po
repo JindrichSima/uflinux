@@ -492,14 +492,17 @@ msgstr "↑↓ Igalaw · Enter Pumili · Esc Kanselahin"
 msgid "Keyboard layout unavailable"
 msgstr "Hindi available ang keyboard layout"
 
+msgid "Continue offline"
+msgstr "Magpatuloy nang offline"
+
+msgid "Continue"
+msgstr "Magpatuloy"
+
 msgid "Connect to a network"
 msgstr "Ikonekta sa network"
 
 msgid "Network"
 msgstr "Network"
-
-msgid "Continue offline"
-msgstr "Magpatuloy nang offline"
 
 msgid "Try UFlinux"
 msgstr "Subukan ang UFlinux"
@@ -518,6 +521,12 @@ msgstr "Bumalik sa installer"
 
 msgid "Power"
 msgstr "Mga opsyon sa kuryente"
+
+msgid "Network setup"
+msgstr "Pagtatakda ng network"
+
+msgid "Connecting…"
+msgstr "Nagkonekta…"
 
 msgid "Regional preview"
 msgstr "Rehiyonal na preview"
@@ -623,9 +632,6 @@ msgstr "Koneksyon ng VPN"
 msgid "Connected"
 msgstr "Nakakonekta"
 
-msgid "Connecting…"
-msgstr "Nagkonekta…"
-
 msgid "Connection failed"
 msgstr "Hindi nakonekta"
 
@@ -635,6 +641,7 @@ msgstr "Hindi nakakonekta"
 msgid "Remove"
 msgstr "Alisin"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -663,6 +670,7 @@ msgstr "Dapat UTF-8 text ang configuration"
 msgid "The configuration file is too large"
 msgstr "Masyadong malaki ang configuration file"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -727,6 +735,7 @@ msgstr "Walang natagpuang Wi-Fi networks"
 msgid "No wired connections"
 msgstr "Walang mga wired connection"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Hindi nakalista ang {count} pang network"
@@ -735,6 +744,7 @@ msgstr[1] "Hindi nakalista ang {count} pang network"
 msgid "Wi-Fi authentication"
 msgstr "Pagpapatunay sa Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Kumonekta sa {network}"
 
@@ -757,6 +767,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Koneksyon"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -834,6 +845,7 @@ msgstr "Mga karagdagang ruta…"
 msgid "Forget this connection"
 msgstr "Kalimutan ang koneksyong ito"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -909,12 +921,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Alisin ang ruta"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} sa pamamagitan ng {gateway} · metriko {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Walang aktibong ruta para sa interface na ito."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1087,6 +1101,12 @@ msgstr "Pumili ng power-saver, balanse o performance"
 msgid "Choose mitigations off or auto"
 msgstr "Pumili ng mitigations off o auto"
 
+msgid "Shown"
+msgstr "Ipakita"
+
+msgid "Hidden"
+msgstr "Nakatago"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Pumili ng ipakita o itago para sa boot menu"
 
@@ -1109,12 +1129,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Hindi available ang audio"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · limitadong koneksiyon"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kumokonekta sa {name}"
 
@@ -1124,21 +1147,26 @@ msgstr "Walang available na audio"
 msgid "Sound muted"
 msgstr "Tunog"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Lakas ng tunog {volume}%"
 
 msgid "External power"
 msgstr "Panlabas na suplay ng kuryente"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterya {percent}% · nagcha-charge"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterya {percent}% · nagdi-discharge"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterya {percent}% · puno na"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterya {percent}% · hindi nagcha-charge"
 
@@ -1601,6 +1629,9 @@ msgstr "Hindi magamit ang address ng device"
 msgid "Choose a supported device address from the list"
 msgstr "Pumili ng sinusuportahang address ng device mula sa listahan"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Hindi mabigyan ng katayuang administrator ang serbisyo ng pag-print"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "Tinanggihan ng CUPS ang printer. Tingnan ang address at subukan muli."
 
@@ -1647,24 +1678,31 @@ msgid "Invalid account request."
 msgstr "Di-wastong kahilingan sa account."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Naka-sign in ang user na ito o may tumatakbong gawain. I-log out muna siya."
+msgstr ""
+"Naka-sign in ang user na ito o may tumatakbong gawain. I-log out muna siya."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Nagbago ang account na ito. Buksan muli ito at subukang muli."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Hindi magawang i-update ang account. Tingnan ang listahan ng mga user at subukang muli."
+msgstr ""
+"Hindi magawang i-update ang account. Tingnan ang listahan ng mga user at "
+"subukang muli."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Hindi ligtas na mailipat ang folder ng tahanan. Hilingan ang administrator na suriin ito."
+msgstr ""
+"Hindi ligtas na mailipat ang folder ng tahanan. Hilingan ang administrator "
+"na suriin ito."
 
 msgid "Another account change is in progress."
 msgstr "May isa pang pagbabago sa account na isinasagawa."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Hindi magawang baguhin ang password mo. Tingnan ang kasalukuyang password mo at subukang muli."
+msgstr ""
+"Hindi magawang baguhin ang password mo. Tingnan ang kasalukuyang password mo "
+"at subukang muli."
 
 msgid "The new password was rejected."
 msgstr "Tinanggihan ang bagong password."
@@ -1674,13 +1712,17 @@ msgstr "Umiiral na ang pangalan ng user na iyan o ang folder ng tahanan."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Hindi mo maaaring alisin ang account mo o iwan ang sarili mong access ng administrator."
+msgstr ""
+"Hindi mo maaaring alisin ang account mo o iwan ang sarili mong access ng "
+"administrator."
 
 msgid "Keep at least one administrator who can sign in."
-msgstr "Panatilihin ang hindi bababa sa isang administrator na makakapag-sign in."
+msgstr ""
+"Panatilihin ang hindi bababa sa isang administrator na makakapag-sign in."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Inalis ang user, ngunit may mga file na natira sa /home/.uflinux-removed/."
+msgstr ""
+"Inalis ang user, ngunit may mga file na natira sa /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "I-install ang UFlinux sa kompyuterng ito"
@@ -1735,9 +1777,6 @@ msgstr "I-install ang UFlinux sa kompyuterng ito"
 #~ msgstr ""
 #~ "Isinasagawa ang setup sa ibang console. Tapusin ito roon o bumalik sa "
 #~ "screen na “Maligayang pagdating”."
-
-#~ msgid "Continue"
-#~ msgstr "Magpatuloy"
 
 #~ msgid "Getting ready"
 #~ msgstr "Inihahanda"

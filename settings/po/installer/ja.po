@@ -495,14 +495,17 @@ msgstr "↑↓ 移動 · Enter 選択 · Esc キャンセル"
 msgid "Keyboard layout unavailable"
 msgstr "キーボードレイアウトが利用できません"
 
+msgid "Continue offline"
+msgstr "オフラインで続行"
+
+msgid "Continue"
+msgstr "続行"
+
 msgid "Connect to a network"
 msgstr "ネットワークに接続"
 
 msgid "Network"
 msgstr "ネットワーク"
-
-msgid "Continue offline"
-msgstr "オフラインで続行"
 
 msgid "Try UFlinux"
 msgstr "UFlinux を試す"
@@ -521,6 +524,12 @@ msgstr "インストーラーに戻る"
 
 msgid "Power"
 msgstr "電源"
+
+msgid "Network setup"
+msgstr "ネットワーク設定"
+
+msgid "Connecting…"
+msgstr "接続中…"
 
 msgid "Regional preview"
 msgstr "地域プレビュー"
@@ -626,9 +635,6 @@ msgstr "VPN 接続"
 msgid "Connected"
 msgstr "接続済み"
 
-msgid "Connecting…"
-msgstr "接続中…"
-
 msgid "Connection failed"
 msgstr "接続失敗"
 
@@ -638,6 +644,7 @@ msgstr "接続解除済み"
 msgid "Remove"
 msgstr "削除"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -666,6 +673,7 @@ msgstr "設定は UTF-8 テキストである必要があります"
 msgid "The configuration file is too large"
 msgstr "設定ファイルが大きすぎます"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -729,6 +737,7 @@ msgstr "Wi-Fiネットワークが見つかりません"
 msgid "No wired connections"
 msgstr "有線接続がありません"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ほか {count} 件のネットワークは一覧に表示されていません"
@@ -736,6 +745,7 @@ msgstr[0] "ほか {count} 件のネットワークは一覧に表示されてい
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 認証"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} に接続"
 
@@ -758,6 +768,7 @@ msgstr ""
 msgid "Connection"
 msgstr "接続"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -834,6 +845,7 @@ msgstr "追加ルート…"
 msgid "Forget this connection"
 msgstr "この接続を忘れる"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,12 +920,14 @@ msgstr "メトリック"
 msgid "Remove route"
 msgstr "ルートを削除"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · メトリック {metric}"
 
 msgid "No active routes for this interface."
 msgstr "このインターフェースにはアクティブなルートがありません。"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1087,6 +1101,12 @@ msgstr "power-saver、balanced、performanceのいずれかを選択してくだ
 msgid "Choose mitigations off or auto"
 msgstr "mitigationsにはoffまたはautoを選択してください"
 
+msgid "Shown"
+msgstr "表示"
+
+msgid "Hidden"
+msgstr "非表示"
+
 msgid "Choose boot-menu show or hide"
 msgstr "ブートメニューを表示するか隠すかを選択してください"
 
@@ -1109,12 +1129,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "オーディオを利用できません"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 接続制限あり"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} に接続中"
 
@@ -1124,21 +1147,26 @@ msgstr "音声を利用できません"
 msgid "Sound muted"
 msgstr "サウンド"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
 msgid "External power"
 msgstr "外部電源"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "バッテリ {percent}% · 充電中"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "バッテリ {percent}% · 放電中"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "バッテリ {percent}% · 満充電"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "バッテリ {percent}% · 充電されていません"
 
@@ -1595,6 +1623,9 @@ msgstr "デバイスのアドレスは使用できません"
 msgid "Choose a supported device address from the list"
 msgstr "一覧から対応しているデバイスのアドレスを選択してください"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "印刷サービスに管理者権限を付与できませんでした"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "CUPSがプリンターを拒否しました。アドレスを確認してもう一度お試しください。"
@@ -1642,24 +1673,31 @@ msgid "Invalid account request."
 msgstr "無効なアカウント要求です。"
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "このユーザーはログイン中か、実行中のタスクがあります。先にログアウトさせてください。"
+msgstr ""
+"このユーザーはログイン中か、実行中のタスクがあります。先にログアウトさせてく"
+"ださい。"
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "このアカウントは変更されています。開き直してもう一度お試しください。"
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "アカウントを更新できませんでした。ユーザー一覧を確認してもう一度お試しください。"
+msgstr ""
+"アカウントを更新できませんでした。ユーザー一覧を確認してもう一度お試しくださ"
+"い。"
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "ホームフォルダーを安全に移動できません。管理者に確認を依頼してください。"
+msgstr ""
+"ホームフォルダーを安全に移動できません。管理者に確認を依頼してください。"
 
 msgid "Another account change is in progress."
 msgstr "他のアカウントの変更が進行中です。"
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "パスワードを変更できませんでした。現在のパスワードを確認してもう一度お試しください。"
+msgstr ""
+"パスワードを変更できませんでした。現在のパスワードを確認してもう一度お試しく"
+"ださい。"
 
 msgid "The new password was rejected."
 msgstr "新しいパスワードは拒否されました。"
@@ -1669,13 +1707,16 @@ msgstr "そのユーザー名またはホームフォルダーは既に存在し
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "自分のアカウントを削除したり、自分自身の管理者権限を解除したりはできません。"
+msgstr ""
+"自分のアカウントを削除したり、自分自身の管理者権限を解除したりはできません。"
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "ログインできる管理者を少なくとも 1 人残してください。"
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "ユーザーは削除されましたが、一部のファイルが /home/.uflinux-removed/ に残っています。"
+msgstr ""
+"ユーザーは削除されましたが、一部のファイルが /home/.uflinux-removed/ に残って"
+"います。"
 
 msgid "Install UFlinux on this computer"
 msgstr "このコンピューターに UFlinux をインストール"
@@ -1731,9 +1772,6 @@ msgstr "このコンピューターに UFlinux をインストール"
 #~ msgstr ""
 #~ "セットアップは別のコンソールで実行中です。そこで完了するか、ようこそ画面に"
 #~ "戻ってください。"
-
-#~ msgid "Continue"
-#~ msgstr "続行"
 
 #~ msgid "Getting ready"
 #~ msgstr "準備中"

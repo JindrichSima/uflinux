@@ -495,14 +495,17 @@ msgstr "↑↓ Bewegen · Enter Auswählen · Esc Abbrechen"
 msgid "Keyboard layout unavailable"
 msgstr "Tastaturlayout nicht verfügbar"
 
+msgid "Continue offline"
+msgstr "Offline fortfahren"
+
+msgid "Continue"
+msgstr "Weiter"
+
 msgid "Connect to a network"
 msgstr "Mit einem Netzwerk verbinden"
 
 msgid "Network"
 msgstr "Netzwerk"
-
-msgid "Continue offline"
-msgstr "Offline fortfahren"
 
 msgid "Try UFlinux"
 msgstr "UFlinux testen"
@@ -521,6 +524,12 @@ msgstr "Zurück zum Installationsprogramm"
 
 msgid "Power"
 msgstr "Energie"
+
+msgid "Network setup"
+msgstr "Netzwerkeinrichtung"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
 
 msgid "Regional preview"
 msgstr "Regionalvorschau"
@@ -628,9 +637,6 @@ msgstr "VPN-Verbindung"
 msgid "Connected"
 msgstr "Verbunden"
 
-msgid "Connecting…"
-msgstr "Verbinden…"
-
 msgid "Connection failed"
 msgstr "Verbindung fehlgeschlagen"
 
@@ -640,6 +646,7 @@ msgstr "Nicht verbunden"
 msgid "Remove"
 msgstr "Entfernen"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -668,6 +675,7 @@ msgstr "Die Konfiguration muss UTF-8-Text sein"
 msgid "The configuration file is too large"
 msgstr "Die Konfigurationsdatei ist zu groß"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -732,6 +740,7 @@ msgstr "Keine WLAN-Netzwerke gefunden"
 msgid "No wired connections"
 msgstr "Keine kabelgebundenen Verbindungen"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} weiteres Netzwerk ist nicht aufgelistet"
@@ -740,6 +749,7 @@ msgstr[1] "{count} weitere Netzwerke sind nicht aufgelistet"
 msgid "Wi-Fi authentication"
 msgstr "WLAN-Authentifizierung"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Mit {network} verbinden"
 
@@ -762,6 +772,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Verbindung"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -838,6 +849,7 @@ msgstr "Zusätzliche Routen…"
 msgid "Forget this connection"
 msgstr "Diese Verbindung vergessen"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -915,12 +927,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Route entfernen"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} über {gateway} · Metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Keine aktiven Routen für diese Schnittstelle."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1093,6 +1107,12 @@ msgstr "Wählen Sie Stromsparmodus, Ausgewogen oder Leistung"
 msgid "Choose mitigations off or auto"
 msgstr "Wählen Sie für mitigations den Wert off oder auto"
 
+msgid "Shown"
+msgstr "Angezeigt"
+
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Wählen Sie für das Startmenü sichtbar oder ausgeblendet"
 
@@ -1115,12 +1135,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audio ist nicht verfügbar"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · eingeschränkte Verbindung"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Verbindung mit {name} wird hergestellt"
 
@@ -1130,21 +1153,26 @@ msgstr "Audio nicht verfügbar"
 msgid "Sound muted"
 msgstr "Audio"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Lautstärke {volume}%"
 
 msgid "External power"
 msgstr "Externe Stromversorgung"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akku {percent}% · wird geladen"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akku {percent}% · wird entladen"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akku {percent}% · vollständig geladen"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akku {percent}% · lädt nicht"
 
@@ -1617,6 +1645,9 @@ msgstr "Die Geräteadresse ist nicht verwendbar"
 msgid "Choose a supported device address from the list"
 msgstr "Wählen Sie eine unterstützte Geräteadresse aus der Liste"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Der Druckdienst konnte keinen Administratorzugriff erhalten"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS hat den Drucker abgelehnt. Adresse prüfen und erneut versuchen."
 
@@ -1663,24 +1694,34 @@ msgid "Invalid account request."
 msgstr "Ungültige Kontenanfrage."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Dieser Benutzer ist angemeldet oder hat laufende Aufgaben. Melden Sie ihn zuerst ab."
+msgstr ""
+"Dieser Benutzer ist angemeldet oder hat laufende Aufgaben. Melden Sie ihn "
+"zuerst ab."
 
 msgid "This account has changed. Reopen it and try again."
-msgstr "Das Konto hat sich geändert. Öffnen Sie es erneut und versuchen Sie es noch einmal."
+msgstr ""
+"Das Konto hat sich geändert. Öffnen Sie es erneut und versuchen Sie es noch "
+"einmal."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Das Konto konnte nicht aktualisiert werden. Überprüfen Sie die Benutzerliste und versuchen Sie es erneut."
+msgstr ""
+"Das Konto konnte nicht aktualisiert werden. Überprüfen Sie die Benutzerliste "
+"und versuchen Sie es erneut."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Der persönliche Ordner kann nicht sicher verschoben werden. Bitten Sie einen Administrator, ihn zu prüfen."
+msgstr ""
+"Der persönliche Ordner kann nicht sicher verschoben werden. Bitten Sie einen "
+"Administrator, ihn zu prüfen."
 
 msgid "Another account change is in progress."
 msgstr "Eine andere Kontenänderung ist bereits im Gange."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Ihr Passwort konnte nicht geändert werden. Überprüfen Sie Ihr aktuelles Passwort und versuchen Sie es erneut."
+msgstr ""
+"Ihr Passwort konnte nicht geändert werden. Überprüfen Sie Ihr aktuelles "
+"Passwort und versuchen Sie es erneut."
 
 msgid "The new password was rejected."
 msgstr "Das neue Passwort wurde abgelehnt."
@@ -1690,13 +1731,17 @@ msgstr "Dieser Benutzername oder persönliche Ordner existiert bereits."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Sie können Ihr eigenes Konto nicht entfernen und Ihre Administratorrechte nicht abgeben."
+msgstr ""
+"Sie können Ihr eigenes Konto nicht entfernen und Ihre Administratorrechte "
+"nicht abgeben."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Behalten Sie mindestens einen Administrator, der sich anmelden kann."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Der Benutzer wurde entfernt, aber einige Dateien verbleiben in /home/.uflinux-removed/."
+msgstr ""
+"Der Benutzer wurde entfernt, aber einige Dateien verbleiben in /"
+"home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux auf diesem Computer installieren"
@@ -1751,9 +1796,6 @@ msgstr "UFlinux auf diesem Computer installieren"
 #~ msgstr ""
 #~ "Die Einrichtung läuft auf einer anderen Konsole. Schließen Sie sie dort "
 #~ "ab oder kehren Sie zur Willkommensseite zurück."
-
-#~ msgid "Continue"
-#~ msgstr "Weiter"
 
 #~ msgid "Getting ready"
 #~ msgstr "Vorbereitung läuft"

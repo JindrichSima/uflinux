@@ -491,14 +491,17 @@ msgstr "↑↓ Flytt · Enter Velg · Esc Avbryt"
 msgid "Keyboard layout unavailable"
 msgstr "Tastaturlayout utilgjengelig"
 
+msgid "Continue offline"
+msgstr "Fortsett uten nett"
+
+msgid "Continue"
+msgstr "Fortsett"
+
 msgid "Connect to a network"
 msgstr "Koble til et nettverk"
 
 msgid "Network"
 msgstr "Nettverk"
-
-msgid "Continue offline"
-msgstr "Fortsett uten nett"
 
 msgid "Try UFlinux"
 msgstr "Prøv UFlinux"
@@ -517,6 +520,12 @@ msgstr "Tilbake til installasjonsprogrammet"
 
 msgid "Power"
 msgstr "Strøm"
+
+msgid "Network setup"
+msgstr "Nettverksoppsett"
+
+msgid "Connecting…"
+msgstr "Kobler til…"
 
 msgid "Regional preview"
 msgstr "Regionforhåndsvisning"
@@ -623,9 +632,6 @@ msgstr "VPN-tilkobling"
 msgid "Connected"
 msgstr "Tilkoblet"
 
-msgid "Connecting…"
-msgstr "Kobler til…"
-
 msgid "Connection failed"
 msgstr "Tilkobling mislyktes"
 
@@ -635,6 +641,7 @@ msgstr "Frakoblet"
 msgid "Remove"
 msgstr "Fjern"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -663,6 +670,7 @@ msgstr "Oppsettet må være UTF-8-tekst"
 msgid "The configuration file is too large"
 msgstr "Oppsettsfilen er for stor"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -726,6 +734,7 @@ msgstr "Ingen Wi-Fi-nettverk funnet"
 msgid "No wired connections"
 msgstr "Ingen kabeltilkoblinger"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} nettverk til er ikke oppført"
@@ -734,6 +743,7 @@ msgstr[1] "{count} nettverk til er ikke oppført"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentisering"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Koble til {network}"
 
@@ -756,6 +766,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Tilkobling"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -833,6 +844,7 @@ msgstr "Ytterligere ruter…"
 msgid "Forget this connection"
 msgstr "Glem denne tilkoblingen"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,12 +920,14 @@ msgstr "Metrikk"
 msgid "Remove route"
 msgstr "Fjern rute"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ingen aktive ruter for denne grensesnittet."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1086,6 +1100,12 @@ msgstr "Velg strømsparer, balansert eller ytelse"
 msgid "Choose mitigations off or auto"
 msgstr "Velg off eller auto for mitigations"
 
+msgid "Shown"
+msgstr "Vist"
+
+msgid "Hidden"
+msgstr "Skjult"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Velg vis eller skjul oppstartsmenyen"
 
@@ -1108,12 +1128,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Lyd er utilgjengelig"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · begrenset tilkobling"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kobler til {name}"
 
@@ -1123,21 +1146,26 @@ msgstr "Lyd utilgjengelig"
 msgid "Sound muted"
 msgstr "Lyd"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
 msgid "External power"
 msgstr "Ekstern strøm"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteri {percent}% · lader"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteri {percent}% · tommer for strøm"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteri {percent}% · fullt ladet"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteri {percent}% · lader ikke"
 
@@ -1596,6 +1624,9 @@ msgstr "Enhetsadressen kan ikke brukes"
 msgid "Choose a supported device address from the list"
 msgstr "Velg en støttet enhetsadresse fra listen"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Kunne ikke gi utskriftstjenesten administratortilgang"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS avslo skriveren. Kontroller adressen og forsøk på nytt."
 
@@ -1642,7 +1673,8 @@ msgid "Invalid account request."
 msgstr "Ugyldig kontoforespørsel."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Brukeren er logget inn eller har kjørende oppgaver. Logg ut brukeren først."
+msgstr ""
+"Brukeren er logget inn eller har kjørende oppgaver. Logg ut brukeren først."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Kontoen er endret. Åpne den på nytt og prøv igjen."
@@ -1652,14 +1684,17 @@ msgstr "Kontoen kunne ikke oppdateres. Kontroller brukerlisten og prøv igjen."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Hjemmemappen kan ikke flyttes på sikker måte. Be en administrator om å kontrollere den."
+msgstr ""
+"Hjemmemappen kan ikke flyttes på sikker måte. Be en administrator om å "
+"kontrollere den."
 
 msgid "Another account change is in progress."
 msgstr "En annen endring av kontoen pågår."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Passordet ditt kunne ikke endres. Kontroller gjeldende passord og prøv igjen."
+msgstr ""
+"Passordet ditt kunne ikke endres. Kontroller gjeldende passord og prøv igjen."
 
 msgid "The new password was rejected."
 msgstr "Det nye passordet ble avvist."
@@ -1669,13 +1704,15 @@ msgstr "Brukernavnet eller hjemmemappen finnes fra før."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Du kan ikke fjerne kontoen din eller gi opp administratortilgangen din."
+msgstr ""
+"Du kan ikke fjerne kontoen din eller gi opp administratortilgangen din."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "La det være minst én administrator som kan logge inn."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Brukeren ble fjernet, men noen filer ligger igjen i /home/.uflinux-removed/."
+msgstr ""
+"Brukeren ble fjernet, men noen filer ligger igjen i /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Installer UFlinux på denne datamaskinen"

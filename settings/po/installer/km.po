@@ -480,14 +480,17 @@ msgstr "↑↓ ផ្លាស់ទី · Enter ជ្រើសរើស · Esc
 msgid "Keyboard layout unavailable"
 msgstr "ការរៀបចំក្តារចុចម"
 
+msgid "Continue offline"
+msgstr "បន្តក្រៅបណ្ដាញ"
+
+msgid "Continue"
+msgstr "បន្ត"
+
 msgid "Connect to a network"
 msgstr "ភ្ជាប់ទៅបណ្តាញ"
 
 msgid "Network"
 msgstr "បណ្ដាញ"
-
-msgid "Continue offline"
-msgstr "បន្តក្រៅបណ្ដាញ"
 
 msgid "Try UFlinux"
 msgstr "សាកល្បង UFlinux"
@@ -506,6 +509,12 @@ msgstr "ត្រឡប់ទៅកម្មវិធីដំឡើងវិញ
 
 msgid "Power"
 msgstr "ថាមពល"
+
+msgid "Network setup"
+msgstr "ការដំឡើងបណ្ដាញ"
+
+msgid "Connecting…"
+msgstr "កំពុងភ្ជាប់…"
 
 msgid "Regional preview"
 msgstr "ការមើលជាមុនតាមតំបន់"
@@ -610,9 +619,6 @@ msgstr "ការតភ្ជាប់ VPN"
 msgid "Connected"
 msgstr "បាន​តភ្ជាប់"
 
-msgid "Connecting…"
-msgstr "កំពុងភ្ជាប់…"
-
 msgid "Connection failed"
 msgstr "បាន​បរាជ័យ​ក្នុង​ការ​តភ្ជាប់"
 
@@ -622,6 +628,7 @@ msgstr "បាន​ផ្ដាច់"
 msgid "Remove"
 msgstr "យកចេញ"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -650,6 +657,7 @@ msgstr "ការកំណត់ត្រូវតែជាអក្សរ UTF-8
 msgid "The configuration file is too large"
 msgstr "ឯកសារការកំណត់ធំពេក"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -710,6 +718,7 @@ msgstr "មិនបានរកឃើញបណ្តាញ Wi-Fi ទេ"
 msgid "No wired connections"
 msgstr "គ្មានការតភ្ជាប់ខ្សែ"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង្ហាញក្នុងបញ្ជី"
@@ -717,6 +726,7 @@ msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "ភ្ជាប់ទៅ {network}"
 
@@ -737,6 +747,7 @@ msgstr "ទុកពាក្យសម្ងាត់ឱ្យទទេសម្
 msgid "Connection"
 msgstr "ការតភ្ជាប់"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -812,6 +823,7 @@ msgstr "ផ្លូវបន្ថែម…"
 msgid "Forget this connection"
 msgstr "បំភ្លេចការភ្ជាប់នេះ"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -886,12 +898,14 @@ msgstr "ម៉ែត្រ"
 msgid "Remove route"
 msgstr "លុបផ្លូវ"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} តាមរយៈ {gateway} · មេទ្រិក {metric}"
 
 msgid "No active routes for this interface."
 msgstr "គ្មានផ្លូវសកម្មសម្រាប់អ៊ីនធឺហ្វេសនេះទ"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1063,6 +1077,12 @@ msgstr "ជ្រើសរើស ការសំចៃថាមពល សមត�
 msgid "Choose mitigations off or auto"
 msgstr "ជ្រើសរើស mitigations ជា off ឬ auto"
 
+msgid "Shown"
+msgstr "បង្ហាញ"
+
+msgid "Hidden"
+msgstr "លាក់"
+
 msgid "Choose boot-menu show or hide"
 msgstr "ជ្រើសរើសបង្ហាញ ឬលាក់ម៉ឺនុយចាប់ផ្ដើមប្រព័ន្ធ"
 
@@ -1083,12 +1103,15 @@ msgstr "រកមិនឃើញបណ្តាញលាក់ទេ។ សូ�
 msgid "VPN is unavailable"
 msgstr "សំឡេង មិនអាចប្រើបាន"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ការតភ្ជាប់មានកម្រិត"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "កំពុងតភ្ជាប់ទៅ {name}"
 
@@ -1098,21 +1121,26 @@ msgstr "អូឌីយ៉ូគ្មានទេ"
 msgid "Sound muted"
 msgstr "សំឡេង"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "មាត្រដ្ឋានសំឡេង {volume}%"
 
 msgid "External power"
 msgstr "ថាមពលខាងក្រៅ"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ថ្ម {percent}% · កំពុងសាក"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ថ្ម {percent}% · កំពុងបញ្ចេញ"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ថ្ម {percent}% · សាកពេញ"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ថ្ម {percent}% · មិនកំពុងសាក"
 
@@ -1561,6 +1589,9 @@ msgstr "អាសយដ្ឋានឧបករណ៍មិនអាចប្រ
 msgid "Choose a supported device address from the list"
 msgstr "ជ្រើសរើសអាសយដ្ឋានឧបករណ៍ដែលគាំទ្រពីបញ្ជី"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "មិនអាចផ្តល់សិទ្ធិអ្នកគ្រប់គ្រងដល់សេវាកម្មបោះពុម្ពបានទេ"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS បានបដិសេធម៉ាស៊ីនបោះពុម្ព។ សូមពិនិត្យអាសយដ្ឋាន ហើយព្យាយាមម្ដងទៀត"
 
@@ -1624,7 +1655,8 @@ msgstr "ការផ្លាស់ប្ដូរគណនីមួយទៀត
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "មិនអាចផ្លាស់ប្ដូរពាក្យសម្ងាត់របស់អ្នកបានទេ។ សូមពិនិត្យពាក្យសម្ងាត់បច្ចុប្បន្ន រួចព្យាយាមម្ដងទៀត។"
+msgstr ""
+"មិនអាចផ្លាស់ប្ដូរពាក្យសម្ងាត់របស់អ្នកបានទេ។ សូមពិនិត្យពាក្យសម្ងាត់បច្ចុប្បន្ន រួចព្យាយាមម្ដងទៀត។"
 
 msgid "The new password was rejected."
 msgstr "ពាក្យសម្ងាត់ថ្មីត្រូវបានបដិសេធ។"

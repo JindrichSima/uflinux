@@ -125,7 +125,8 @@ msgid "Sign-in background"
 msgstr "Фон екрана входу"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Виберіть зображення PNG, JPEG або WebP розміром до 32 МіБ і 16 мегапікселів."
+msgstr ""
+"Виберіть зображення PNG, JPEG або WebP розміром до 32 МіБ і 16 мегапікселів."
 
 msgid "Save"
 msgstr "_Зберегти"
@@ -133,7 +134,9 @@ msgstr "_Зберегти"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Це зображення бачать усі при локальному вході та вході через Moonlight. Його копію збережено на цьому пристрої."
+msgstr ""
+"Це зображення бачать усі при локальному вході та вході через Moonlight. Його "
+"копію збережено на цьому пристрої."
 
 msgid "Choose Picture…"
 msgstr "Вибрати зображення…"
@@ -257,6 +260,7 @@ msgstr "Цей профіль призначено для іншого моні�
 msgid "Restore monitor profile?"
 msgstr "Відновити профіль монітора?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Застосовано {applied} елементів керування, перш ніж відновлення зупинилося. "
@@ -334,6 +338,7 @@ msgstr "Вилучити драйвер і повернутися до стан�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "У цьому комп'ютері не виявлено жодної відеокарти NVIDIA."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -348,6 +353,7 @@ msgstr ""
 "Виявлено відеокарту NVIDIA, але для цього комп’ютера не опубліковано жодного "
 "драйвера NVIDIA."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -368,21 +374,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Драйвер встановлено. Перезапустіть, щоб завершити."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " на {count} відеокарті"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " на {count} відеокартах"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Драйвер NVIDIA{version} використовується{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Драйвер встановлено, але його модулі ядра не завантажено."
 
+#, rust-format
 msgid " version {version}"
 msgstr " версія {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Картки, які мають залишитися на nouveau: {ids}."
 
@@ -464,9 +475,11 @@ msgstr "Наступного завантаження меню буде проп
 msgid "The boot entries could not be read."
 msgstr "Не вдалося прочитати записи завантаження."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Налаштовано: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -474,6 +487,7 @@ msgstr ""
 "Налаштовано: {state}. Система досі працює з обхідними рішеннями {running}; "
 "перезапустіть, щоб застосувати зміну."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Налаштовано: {state}. Система працює з обхідними рішеннями {running}."
@@ -544,6 +558,7 @@ msgstr "Мережеві та резервні сервери"
 msgid "No time server is currently configured."
 msgstr "Сервер часу зараз не налаштовано."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -666,11 +681,17 @@ msgstr "Оновити інформацію про систему"
 msgid "Printing and scanning"
 msgstr "Друкування та сканування"
 
+msgid "Checking printing and scanning…"
+msgstr "Перевірка служб друку та сканування…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Друкування та сканування не встановлено в цій системі."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "Друк вимкнено. Служба друку не працює, жоден порт не відкрито."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Друк працює. Після перезапуску він залишиться вимкненим."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Друк увімкнено під час завантаження, але служба зараз не працює."
@@ -681,6 +702,7 @@ msgstr "не налаштовано жодного принтера"
 msgid "1 printer is configured"
 msgstr "Налаштовано 1 принтер"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Налаштовано принтерів: {count}"
 
@@ -690,11 +712,16 @@ msgstr "не виявлено жодного сканера"
 msgid "1 scanner detected"
 msgstr "Виявлено 1 сканер"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "Виявлено сканерів: {count}"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Друк увімкнено, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Увімкнути друк"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -744,6 +771,7 @@ msgstr "Зробити типовим"
 msgid "Remove"
 msgstr "Вилучити"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -876,6 +904,10 @@ msgstr "Оновити запити на спарювання"
 msgid "Refresh status"
 msgstr "Оновити статус"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight не повернув PIN-код спряження."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -898,6 +930,7 @@ msgstr "Moonlight вимкнено"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Встановіть uflinux-rds-moonlight, щоб користуватися Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Запит на сполучення від {client}"
 
@@ -907,12 +940,14 @@ msgstr "PIN-код, показаний у Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN клієнта Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Відкликати доступ клієнта {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Службу віддаленої стільниці не встановлено в цій системі."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Віддалену стільницю увімкнено, з’єднання приймаються на порту {port}."
 
@@ -1016,6 +1051,7 @@ msgstr "Дозволити RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Апаратне прискорення"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Виявлено апаратний кодувальник: {device}."
 
@@ -1058,6 +1094,7 @@ msgstr "Завершити сесію"
 msgid "Native client"
 msgstr "Нативний клієнт"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · з'єднано {since}"
 
@@ -1156,6 +1193,7 @@ msgstr "Засіб"
 msgid "GPU screen recorder"
 msgstr "Запис екрана на GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1187,6 +1225,48 @@ msgstr "Відкрити засіб захоплення"
 
 msgid "Start a screen recording"
 msgstr "Почати запис екрана"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Плавні контури літер та інтервали"
+
+msgid "Adapt text to the display automatically"
+msgstr "Автоматично припасовувати текст до екрана"
+
+msgid "Align letters to pixels for small text"
+msgstr "Вирівнювати літери за пікселями для дрібного тексту"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Текст"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Щоб побачити зміни, деякі програми потрібно відкрити знову."
+
+msgid "Natural"
+msgstr "Природний"
+
+msgid "Balanced"
+msgstr "Збалансований"
+
+msgid "Sharp"
+msgstr "Чіткий"
+
+msgid "Font rendering"
+msgstr "Відтворення шрифтів"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Розмір тексту"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "Text preview"
+msgstr "Попередній перегляд тексту"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Швидка коричнева лисиця перестрибує лінивого собаку."
 
 msgid "Window snapping"
 msgstr "Прив’язка вікон"
@@ -1236,6 +1316,7 @@ msgstr "Ваші власні розкладки буде вилучено."
 msgid "Restore"
 msgstr "Відновити"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Параметри {layout}"
 
@@ -1283,10 +1364,6 @@ msgstr "Розділити горизонтально"
 msgid "Position (%)"
 msgstr "Положення (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Скинути"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Розкладки змінено. Відкрийте цей редактор повторно."
 
@@ -1309,7 +1386,9 @@ msgstr "Екран входу"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Стосується локального входу та входу через Moonlight для всіх. Розблокування все одно показує поточного користувача."
+msgstr ""
+"Стосується локального входу та входу через Moonlight для всіх. Розблокування "
+"все одно показує поточного користувача."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Приховувати облікові записи на екрані входу"
@@ -1356,10 +1435,14 @@ msgstr "Тип облікового запису"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Адміністратори можуть встановлювати програми, керувати користувачами та змінювати параметри системи."
+msgstr ""
+"Адміністратори можуть встановлювати програми, керувати користувачами та "
+"змінювати параметри системи."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Стандартні користувачі можуть користуватися програмами та керувати власними файлами й параметрами."
+msgstr ""
+"Стандартні користувачі можуть користуватися програмами та керувати власними "
+"файлами й параметрами."
 
 msgid "Reset Password"
 msgstr "Скинути пароль"
@@ -1370,7 +1453,9 @@ msgstr "Вилучити користувача…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Використовуйте до 31 малої літери, цифри, підкреслення чи дефіси. Починайте з літери або підкреслення."
+msgstr ""
+"Використовуйте до 31 малої літери, цифри, підкреслення чи дефіси. Починайте "
+"з літери або підкреслення."
 
 msgid "That username is already taken."
 msgstr "Це ім'я користувача вже зайняте."
@@ -1385,7 +1470,9 @@ msgstr "Видалити домашню теку"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Не вмикайте, щоб файли збереглися в /home/.uflinux-removed/ і адміністратор міг їх відновити."
+msgstr ""
+"Не вмикайте, щоб файли збереглися в /home/.uflinux-removed/ і адміністратор "
+"міг їх відновити."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Введіть назву до 128 символів без ком і двокрапок."
@@ -1414,10 +1501,12 @@ msgstr "Паролі не збігаються."
 msgid "The current password is too long."
 msgstr "Поточний пароль завеликий."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Після вилучення {user} його домашня тека та все в ній буде видалено назавжди."
+msgstr ""
+"Після вилучення {user} його домашня тека та все в ній буде видалено назавжди."
 
 msgid "Permanently delete these files?"
 msgstr "Видалити ці файли назавжди?"
@@ -1425,6 +1514,7 @@ msgstr "Видалити ці файли назавжди?"
 msgid "Delete Files"
 msgstr "Видалити файли"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Адміністратор може відновити файли з {path}."
 
@@ -1438,7 +1528,8 @@ msgid "User created."
 msgstr "Користувача створено."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Обліковий запис оновлено. Нова роль набере чинності після наступного входу."
+msgstr ""
+"Обліковий запис оновлено. Нова роль набере чинності після наступного входу."
 
 msgid "Account updated."
 msgstr "Обліковий запис оновлено."
@@ -1640,6 +1731,10 @@ msgstr "Виберіть power-saver, balanced або performance"
 msgid "Choose mitigations off or auto"
 msgstr "Виберіть для mitigations значення off або auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Показано"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Виберіть показ або приховування меню завантаження"
 
@@ -1755,6 +1850,7 @@ msgstr "Сеансовий D-Bus користувача недоступний"
 msgid "Applications could not be loaded"
 msgstr "Не вдалося завантажити програми"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Не вдалося відкрити «Параметри»: {error}"
 
@@ -1832,6 +1928,7 @@ msgstr "Шукати серед програм"
 msgid "Show 1 hidden icon"
 msgstr "Показати 1 прихований значок"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Показати приховані значки: {count}"
 
@@ -1841,6 +1938,7 @@ msgstr "Не вдалося зберегти запускові елементи
 msgid "Application unavailable"
 msgstr "Програма недоступна"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Не вдалося знайти {id}. Клацніть значок правою кнопкою, щоб відкріпити його."
@@ -1890,6 +1988,7 @@ msgstr "Bluetooth вимкнено"
 msgid "Bluetooth on"
 msgstr "Bluetooth увімкнено"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · з'єднано {count}"
 
@@ -1916,6 +2015,7 @@ msgid "Starting…"
 msgstr "Запуск…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Програмно  {time}"
 
@@ -2031,6 +2131,7 @@ msgstr ""
 "Не вдалося запустити службу налаштувань. Перевірте сеансовий D-Bus і пакунок "
 "служби."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Не вдалося запустити агент уповноваження стільниці: {error}"
 
@@ -2191,9 +2292,11 @@ msgstr "Радіо вимкнено · перевірте режим польо�
 msgid "No devices connected"
 msgstr "Немає під’єднаних пристроїв"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Під’єднано · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Під’єднано пристрій {count}"
@@ -2209,6 +2312,7 @@ msgstr "Зупинити отримання"
 msgid "Receive Files"
 msgstr "Отримати файли"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Співпраця з {device}"
 
@@ -2288,6 +2392,7 @@ msgstr "Заголовок і попередній перегляд"
 msgid "Show"
 msgstr "Показати"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Модуль пристрою · {module}"
 
@@ -2321,11 +2426,20 @@ msgstr "Забути пристрій"
 msgid "Send via Bluetooth"
 msgstr "Надіслати за допомогою Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Виберіть сполучений пристрій для файлів: {count}"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Спершу увімкніть Bluetooth та спаруйте пристрій."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · заряджається"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Пристрій більше недоступний"
@@ -2384,6 +2498,7 @@ msgstr "Парування"
 msgid "Presets"
 msgstr "Шаблони"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Останнє з’єднання · {time}"
 
@@ -2555,6 +2670,7 @@ msgstr "Яскравість"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Не виявлено дисплея з керованим підсвічуванням або DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2673,6 +2789,7 @@ msgstr "Не вдалось з'єднатись"
 msgid "Disconnected"
 msgstr "Відключено"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2698,6 +2815,7 @@ msgstr "Налаштування мають бути текстом UTF-8"
 msgid "The configuration file is too large"
 msgstr "Файл налаштувань завеликий"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2756,6 +2874,7 @@ msgstr "Не знайдено мереж Wi-Fi"
 msgid "No wired connections"
 msgstr "Немає дротових з’єднань"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ще {count} мережу не показано в списку"
@@ -2765,6 +2884,7 @@ msgstr[2] "Ще {count} мереж не показано в списку"
 msgid "Wi-Fi authentication"
 msgstr "Автентифікація Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Підключитися до {network}"
 
@@ -2790,6 +2910,7 @@ msgstr ""
 msgid "Connection"
 msgstr "З'єднання"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2867,6 +2988,7 @@ msgstr "Додаткові маршрути…"
 msgid "Forget this connection"
 msgstr "Забути це з'єднання"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2944,12 +3066,14 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Вилучити маршрут"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} через {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Немає активних маршрутів для цього інтерфейсу."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3014,6 +3138,12 @@ msgid ""
 msgstr ""
 "Після збереження проскануйте та підключіться за допомогою списку з'єднань. "
 "ConnMan керуватиме з'єднанням; iwd читає захищений профіль."
+
+msgid "IP addresses"
+msgstr "IP-адреси"
+
+msgid "Link-local"
+msgstr "Локальний для каналу"
 
 msgid "Power mode"
 msgstr "Режим живлення"
@@ -3125,9 +3255,6 @@ msgstr "Невідомий заряд"
 
 msgid "Power saver"
 msgstr "Економія живлення"
-
-msgid "Balanced"
-msgstr "Збалансований"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3249,10 +3376,6 @@ msgstr "Файловий менеджер"
 msgid "files folders directory"
 msgstr "файли теки каталог"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Текст"
-
 msgid "editor documents"
 msgstr "редактор документи"
 
@@ -3320,16 +3443,26 @@ msgid "edit profile password change name"
 msgstr "редагувати профіль пароль змінити ім'я"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "керувати додати вилучити користувачі облікові записи адміністратор стандартний роль"
+msgstr ""
+"керувати додати вилучити користувачі облікові записи адміністратор "
+"стандартний роль"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "вхід приватність приховати облікові записи ім'я користувача екран блокування Moonlight"
+msgstr ""
+"вхід приватність приховати облікові записи ім'я користувача екран блокування "
+"Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "вхід шпалери зображення екран входу"
 
 msgid "theme dark light color scheme"
 msgstr "тема темна світла кольорова схема"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "шрифт текст згладжування хінтинг природний збалансований чіткий"
+
+msgid "text scaling larger smaller fonts"
+msgstr "масштаб текст більші менші шрифти"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "шпалери робочий стіл зображення однорідний колір фото"
@@ -4902,6 +5035,12 @@ msgstr "Некоректна передача"
 msgid "Invalid device preferences"
 msgstr "Некоректні параметри пристрою"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Розмір тексту має бути від 80% до 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Налаштування тексту недоступні"
+
 msgid "XML nesting limit"
 msgstr "Досягнуто обмеження вкладеності XML"
 
@@ -5004,12 +5143,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN недоступний"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · обмежене з'єднання"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "З'єднання з {name}"
 
@@ -5020,18 +5162,23 @@ msgstr "Звук недоступний"
 msgid "Sound muted"
 msgstr "Звук"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Гучність {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · заряджається"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · розряджається"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · повністю заряджена"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · не заряджається"
 
@@ -5482,6 +5629,9 @@ msgstr "Адреса пристрою непридатна до використ
 msgid "Choose a supported device address from the list"
 msgstr "Виберіть зі списку підтримувану адресу пристрою"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Не вдалося надати службі друку права адміністратора"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS відхилив принтер. Перевірте адресу й спробуйте ще раз"
 
@@ -5528,24 +5678,31 @@ msgid "Invalid account request."
 msgstr "Некоректний запит щодо облікового запису."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Цей користувач увійшов або має запущені завдання. Спершу завершіть його сеанс."
+msgstr ""
+"Цей користувач увійшов або має запущені завдання. Спершу завершіть його "
+"сеанс."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Цей обліковий запис змінився. Перевідкрийте його та спробуйте ще раз."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Не вдалося оновити обліковий запис. Перевірте список користувачів і спробуйте ще раз."
+msgstr ""
+"Не вдалося оновити обліковий запис. Перевірте список користувачів і "
+"спробуйте ще раз."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Домашню теку не можна безпечно перемістити. Попросіть адміністратора перевірити її."
+msgstr ""
+"Домашню теку не можна безпечно перемістити. Попросіть адміністратора "
+"перевірити її."
 
 msgid "Another account change is in progress."
 msgstr "Виконується інша зміна облікового запису."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Не вдалося змінити пароль. Перевірте поточний пароль і спробуйте ще раз."
+msgstr ""
+"Не вдалося змінити пароль. Перевірте поточний пароль і спробуйте ще раз."
 
 msgid "The new password was rejected."
 msgstr "Новий пароль відхилено."
@@ -5555,13 +5712,16 @@ msgstr "Таке ім'я користувача або домашня тека �
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Не можна вилучити власний обліковий запис або позбутися власних адміністративних прав."
+msgstr ""
+"Не можна вилучити власний обліковий запис або позбутися власних "
+"адміністративних прав."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Залиште принаймні одного адміністратора, який може входити в систему."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Користувача вилучено, але деякі файли лишилися в /home/.uflinux-removed/."
+msgstr ""
+"Користувача вилучено, але деякі файли лишилися в /home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Керування мережею UFlinux, дисплеями, звуком і параметрами"
@@ -5589,7 +5749,8 @@ msgid "Manage local user accounts"
 msgstr "Керування локальними обліковими записами"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Щоб керувати локальними обліковими записами, потрібна згода адміністратора"
+msgstr ""
+"Щоб керувати локальними обліковими записами, потрібна згода адміністратора"
 
 msgid "Change the sign-in background"
 msgstr "Змінити фон екрана входу"

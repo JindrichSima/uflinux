@@ -44,9 +44,7 @@ msgstr "虛擬桌面"
 msgid ""
 "Open Overview with Super+Tab. Drag a window to another desktop or press "
 "Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"按 Super+Tab 開啟總覽。將視窗拖曳到另一個桌面，或按 Super+Ctrl+Shift+←，也可"
-"以用相同的輔助鍵搭配向右鍵。"
+msgstr "按 Super+Tab 開啟總覽。將視窗拖曳到另一個桌面，或按 Super+Ctrl+Shift+←，也可以用相同的輔助鍵搭配向右鍵。"
 
 msgid "Dynamic"
 msgstr "動態"
@@ -251,6 +249,7 @@ msgstr "此設定檔適用於其他監視器"
 msgid "Restore monitor profile?"
 msgstr "還原監視器設定檔？"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "還原停止前已套用 {applied} 個控件。{error}"
 
@@ -322,6 +321,7 @@ msgstr "移除驅動程式並改回原有核心"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "未在此電腦上檢測到 NVIDIA 顯示卡。"
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -332,39 +332,41 @@ msgid ""
 "this computer."
 msgstr "偵測到 NVIDIA 顯示卡，但沒有為此電腦發佈 NVIDIA 驅動程式。"
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
 "nouveau driver.{ids}"
-msgstr ""
-"您的 NVIDIA 顯示卡早於 Turing 世代，因此開放原始碼核心模組不支援它。UFlinux "
-"建議繼續使用開放原始碼的 nouveau 驅動程式。{ids}"
+msgstr "您的 NVIDIA 顯示卡早於 Turing 世代，因此開放原始碼核心模組不支援它。UFlinux 建議繼續使用開放原始碼的 nouveau 驅動程式。{ids}"
 
 msgid ""
 "The NVIDIA open kernel module supports this graphics card. Installing it "
 "also installs the matching UFlinux kernel and switches the computer to it."
-msgstr ""
-"NVIDIA 開放原始碼核心模組支援這張顯示卡。安裝它也會安裝相對應的 UFlinux 核"
-"心，並讓電腦改用該核心。"
+msgstr "NVIDIA 開放原始碼核心模組支援這張顯示卡。安裝它也會安裝相對應的 UFlinux 核心，並讓電腦改用該核心。"
 
 msgid "The driver is installed. Restart to finish."
 msgstr "驅動程式已安裝。重新開機即可完成。"
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " 在 {count} 張顯示卡上"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " 在 {count} 張顯示卡上"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA 驅動程式{version}使用中{cards}。"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "驅動程式已安裝，但其核心模組尚未載入。"
 
+#, rust-format
 msgid " version {version}"
 msgstr " 版本 {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " 必須留在 nouveau 上的顯示卡：{ids}。"
 
@@ -372,15 +374,12 @@ msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
 "published for 64-bit x86 PCs, so this computer stays on the open-source "
 "nouveau driver."
-msgstr ""
-"NVIDIA 驅動程式只有 NVIDIA 硬體才需要，而且僅針對 64 位元 x86 電腦發佈，因此"
-"這部電腦會繼續使用開放原始碼的 nouveau 驅動程式。"
+msgstr "NVIDIA 驅動程式只有 NVIDIA 硬體才需要，而且僅針對 64 位元 x86 電腦發佈，因此這部電腦會繼續使用開放原始碼的 nouveau 驅動程式。"
 
 msgid ""
 "The open kernel module cannot drive every card in this machine, so the "
 "driver cannot be installed on it."
-msgstr ""
-"開放原始碼核心模組無法驅動這部電腦中的每張顯示卡，因此無法為它安裝驅動程式。"
+msgstr "開放原始碼核心模組無法驅動這部電腦中的每張顯示卡，因此無法為它安裝驅動程式。"
 
 msgid ""
 "The installed driver and the running kernel disagree. Restart the computer "
@@ -390,9 +389,7 @@ msgstr "已安裝的驅動程式與執行中的核心不一致。請重新開機
 msgid ""
 "The stock UFlinux kernel stays installed, and the computer goes back to the "
 "open-source nouveau driver the next time it starts."
-msgstr ""
-"原有 UFlinux 核心仍會保持安裝，電腦會在下次開機時改回開放原始碼的 nouveau 驅"
-"動程式。"
+msgstr "原有 UFlinux 核心仍會保持安裝，電腦會在下次開機時改回開放原始碼的 nouveau 驅動程式。"
 
 msgid "CPU security"
 msgstr "CPU 安全"
@@ -412,9 +409,7 @@ msgstr "目前的狀態未知"
 msgid ""
 "Disabling mitigations can expose sensitive information to untrusted code, "
 "including websites. Performance impact varies by processor and workload."
-msgstr ""
-"停用漏洞緩解措施可能讓不受信任的程式碼讀取敏感資訊，包含網頁所執行的程式碼。"
-"效能影響因處理器與工作負載而異。"
+msgstr "停用漏洞緩解措施可能讓不受信任的程式碼讀取敏感資訊，包含網頁所執行的程式碼。效能影響因處理器與工作負載而異。"
 
 msgid "Workarounds for CPU vulnerabilities"
 msgstr "CPU 漏洞的變通方法"
@@ -439,14 +434,17 @@ msgstr "下次重新開機時會跳過選單。"
 msgid "The boot entries could not be read."
 msgstr "無法讀取開機項目。"
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "已設定：{state}。{detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
 msgstr "已設定：{state}。系統仍以 {running} 變通方法執行；重新開機以套用變更。"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "已設定：{state}。系統正以 {running} 變通方法執行。"
@@ -517,13 +515,12 @@ msgstr "網路與備援伺服器"
 msgid "No time server is currently configured."
 msgstr "目前未設定時間伺服器。"
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
 "configured fallback list."
-msgstr ""
-"{servers}\n"
-"ConnMan 會先使用已連線網路通告的伺服器，接著使用其設定的備援清單。"
+msgstr "{servers}\nConnMan 會先使用已連線網路通告的伺服器，接著使用其設定的備援清單。"
 
 msgid "Time zone"
 msgstr "時區"
@@ -543,9 +540,7 @@ msgstr "重新整理時鐘狀態"
 msgid ""
 "Disable automatic time before changing the clock. The selected date and time "
 "use the system timezone. The hardware clock remains in UTC."
-msgstr ""
-"變更時鐘前請先停用自動設定時間。選取的日期與時間會使用系統時區，硬體時鐘則維"
-"持 UTC。"
+msgstr "變更時鐘前請先停用自動設定時間。選取的日期與時間會使用系統時區，硬體時鐘則維持 UTC。"
 
 msgid "Local time"
 msgstr "本地時間"
@@ -639,11 +634,17 @@ msgstr "重新整理系統資訊"
 msgid "Printing and scanning"
 msgstr "列印和掃描"
 
+msgid "Checking printing and scanning…"
+msgstr "正在檢查列印與掃描…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "此系統未安裝列印和掃描功能。"
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "列印已關閉。沒有列印服務在執行，也沒有開啟任何通訊埠。"
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "列印正在執行。重新啟動後它會保持關閉。"
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "列印會在開機時啟用，但服務目前未執行。"
@@ -654,6 +655,7 @@ msgstr "未設定任何印表機"
 msgid "1 printer is configured"
 msgstr "已設定 1 台印表機"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "已設定 {count} 台印表機"
 
@@ -663,18 +665,21 @@ msgstr "未偵測到任何掃描器"
 msgid "1 scanner detected"
 msgstr "偵測到 1 台掃描器"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "偵測到 {count} 台掃描器"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "列印功能已開啟，{printers}，{scanners}。"
+
+msgid "Enable printing"
+msgstr "啟用列印"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
 "Document Scanner shortcut take effect at the next sign-in."
-msgstr ""
-"啟用列印後，系統會開始搜尋印表機。印表機和掃描器群組的存取權限以及「文件掃描"
-"器」捷徑將在下次登入時生效。"
+msgstr "啟用列印後，系統會開始搜尋印表機。印表機和掃描器群組的存取權限以及「文件掃描器」捷徑將在下次登入時生效。"
 
 msgid "Start service"
 msgstr "啟動服務"
@@ -715,13 +720,12 @@ msgstr "設為預設"
 msgid "Remove"
 msgstr "移除"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
 "steps as the first time."
-msgstr ""
-"{printer} 將從這台電腦上移除，連同為它設定的佇列。印表機本身不受影響，重新新"
-"增它的步驟與第一次相同。"
+msgstr "{printer} 將從這台電腦上移除，連同為它設定的佇列。印表機本身不受影響，重新新增它的步驟與第一次相同。"
 
 msgid "Remove this printer?"
 msgstr "移除這台印表機?"
@@ -770,9 +774,7 @@ msgid ""
 "Pick a discovered device or type an address such as ipp://192.0.2.10/ipp/"
 "print. Leave the driver empty to use the printer's built-in driverless "
 "support."
-msgstr ""
-"選取已找到的裝置，或輸入位址，例如 ipp://192.0.2.10/ipp/print。若要使用印表機"
-"內建的免驅動功能，請將驅動程式欄位留空。"
+msgstr "選取已找到的裝置，或輸入位址，例如 ipp://192.0.2.10/ipp/print。若要使用印表機內建的免驅動功能，請將驅動程式欄位留空。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Printer name"
@@ -844,12 +846,14 @@ msgstr "重新整理配對請求"
 msgid "Refresh status"
 msgstr "重新整理狀態"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight 沒有傳回配對 PIN。"
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
-msgstr ""
-"請在 60 秒內使用 {code}。在 Moonlight Qt 中，執行 moonlight pair HOST --pin "
-"{code}。"
+msgstr "請在 60 秒內使用 {code}。在 Moonlight Qt 中，執行 moonlight pair HOST --pin {code}。"
 
 msgid "Ready for Moonlight connections"
 msgstr "已準備好接受 Moonlight 連線"
@@ -867,6 +871,7 @@ msgstr "Moonlight 已關閉"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "安裝 uflinux-rds-moonlight 以使用 Moonlight。"
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "來自 {client} 的配對要求"
 
@@ -876,12 +881,14 @@ msgstr "Moonlight 中顯示的 PIN 碼"
 msgid "Enter client PIN"
 msgstr "輸入用戶端的 PIN"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "撤銷用戶端 {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "此系統未安裝遠端桌面服務。"
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "遠端桌面已開啟，正在通訊埠 {port} 接受連線。"
 
@@ -896,9 +903,7 @@ msgstr "獲授權的使用者可透過網路連線。分享會立即啟動，且
 msgid ""
 "Both ports are reachable from every network this machine is joined to, so a "
 "non-standard port only hides the service."
-msgstr ""
-"這部電腦所連接的每個網路都可連線到這兩個連接埠。使用非標準連接埠只能讓服務較"
-"不易被發現。"
+msgstr "這部電腦所連接的每個網路都可連線到這兩個連接埠。使用非標準連接埠只能讓服務較不易被發現。"
 
 msgid "RDP port"
 msgstr "RDP 連接埠"
@@ -915,8 +920,7 @@ msgstr "瀏覽器用戶端"
 msgid ""
 "The browser client is reached over HTTPS and never uses H.264, so it always "
 "falls back to QOI or RemoteFX."
-msgstr ""
-"瀏覽器用戶端透過 HTTPS 存取，且不使用 H.264，因此一律改用 QOI 或 RemoteFX。"
+msgstr "瀏覽器用戶端透過 HTTPS 存取，且不使用 H.264，因此一律改用 QOI 或 RemoteFX。"
 
 msgid "HTTPS for the browser client"
 msgstr "瀏覽器用戶端使用 HTTPS"
@@ -924,15 +928,12 @@ msgstr "瀏覽器用戶端使用 HTTPS"
 msgid ""
 "Turning HTTPS off serves the browser client over plain HTTP, which sends the "
 "password unencrypted."
-msgstr ""
-"關閉 HTTPS 後，瀏覽器用戶端會透過一般 HTTP 連線，密碼將以未加密的方式傳送。"
+msgstr "關閉 HTTPS 後，瀏覽器用戶端會透過一般 HTTP 連線，密碼將以未加密的方式傳送。"
 
 msgid ""
 "The certificate is what browser clients see when they connect. A self-signed "
 "certificate shows a warning the first time each browser is used."
-msgstr ""
-"瀏覽器用戶端在連線時會收到此憑證。若使用自簽憑證，每個瀏覽器在首次連線時都會"
-"顯示警告。"
+msgstr "瀏覽器用戶端在連線時會收到此憑證。若使用自簽憑證，每個瀏覽器在首次連線時都會顯示警告。"
 
 msgid "Certificate"
 msgstr "憑證"
@@ -963,9 +964,7 @@ msgstr "必須同時提供憑證檔案與私鑰檔案"
 msgid ""
 "H.264 gives the smoothest picture but only native clients use it. A browser "
 "client never negotiates H.264 and always falls back to QOI or RemoteFX."
-msgstr ""
-"H.264 的畫面最流暢，但只有原生用戶端支援。瀏覽器用戶端不會協商使用 H.264，而"
-"是一律改用 QOI 或 RemoteFX。"
+msgstr "H.264 的畫面最流暢，但只有原生用戶端支援。瀏覽器用戶端不會協商使用 H.264，而是一律改用 QOI 或 RemoteFX。"
 
 msgid "Allow H.264"
 msgstr "允許 H.264"
@@ -976,6 +975,7 @@ msgstr "允許 RemoteFX"
 msgid "Hardware acceleration"
 msgstr "硬體加速"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "偵測到硬體編碼器: {device}."
 
@@ -1014,6 +1014,7 @@ msgstr "結束會話"
 msgid "Native client"
 msgstr "原生用戶端"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · 已連線 {since}"
 
@@ -1105,10 +1106,10 @@ msgstr "後端"
 msgid "GPU screen recorder"
 msgstr "GPU 螢幕錄製"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
-msgstr ""
-"{state} — {formats} 種影像格式、{codecs} 種編解碼器、{containers} 種容器"
+msgstr "{state} — {formats} 種影像格式、{codecs} 種編解碼器、{containers} 種容器"
 
 msgid "Available"
 msgstr "可用"
@@ -1135,15 +1136,55 @@ msgstr "開啟擷取工具"
 msgid "Start a screen recording"
 msgstr "開始螢幕錄製"
 
+msgid "Smooth letter shapes and spacing"
+msgstr "平滑字形與間距"
+
+msgid "Adapt text to the display automatically"
+msgstr "自動調整文字以配合顯示器"
+
+msgid "Align letters to pixels for small text"
+msgstr "讓小字與像素對齊"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "文字"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "部分應用程式需要重新開啟才會顯示變更。"
+
+msgid "Natural"
+msgstr "自然"
+
+msgid "Balanced"
+msgstr "平衡模式"
+
+msgid "Sharp"
+msgstr "銳利"
+
+msgid "Font rendering"
+msgstr "字型渲染"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "文字大小"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "重設"
+
+msgid "Text preview"
+msgstr "文字預覽"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "敏捷的棕色狐狸跳過懶惰的狗。"
+
 msgid "Window snapping"
 msgstr "視窗吸附"
 
 msgid ""
 "Drag a window toward the top center of the screen and release it over a "
 "tile. The very top edge still maximizes."
-msgstr ""
-"將視窗拖到螢幕上方中央，再移到要使用的版面區塊上放開。若拖到螢幕最上緣，視窗"
-"仍會最大化。"
+msgstr "將視窗拖到螢幕上方中央，再移到要使用的版面區塊上放開。若拖到螢幕最上緣，視窗仍會最大化。"
 
 msgid "Low"
 msgstr "低"
@@ -1183,6 +1224,7 @@ msgstr "這會移除您自訂的佈局。"
 msgid "Restore"
 msgstr "恢復"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} 選項"
 
@@ -1229,10 +1271,6 @@ msgstr "水平分割"
 
 msgid "Position (%)"
 msgstr "位置（%）"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "重設"
 
 msgid "Layouts changed. Reopen this editor."
 msgstr "佈局已更改。請重新開啟此編輯器。"
@@ -1360,6 +1398,7 @@ msgstr "密碼不一致。"
 msgid "The current password is too long."
 msgstr "目前的密碼太長。"
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1371,6 +1410,7 @@ msgstr "要永久刪除這些檔案嗎？"
 msgid "Delete Files"
 msgstr "刪除檔案"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "管理員可以從 {path} 還原這些檔案。"
 
@@ -1583,6 +1623,9 @@ msgstr "請選擇 power-saver、balanced 或 performance"
 msgid "Choose mitigations off or auto"
 msgstr "請為 mitigations 選擇 off 或 auto"
 
+msgid "Shown"
+msgstr "顯示"
+
 msgid "Choose boot-menu show or hide"
 msgstr "請選擇顯示或隱藏開機選單"
 
@@ -1668,9 +1711,7 @@ msgstr "缺少控制元件"
 msgid ""
 "Use bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|"
 "set"
-msgstr ""
-"使用 bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|"
-"refresh|set"
+msgstr "使用 bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set"
 
 msgid "Choose a power profile"
 msgstr "選擇電源設定檔"
@@ -1689,11 +1730,7 @@ msgid ""
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
 "status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|"
 "bluetooth status|vpn start|request|system-request < request.json"
-msgstr ""
-"用法：uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|"
-"mic-mute|power-profile power-saver/balanced/performance|mitigations status/"
-"on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|bluetooth "
-"status|vpn start|request|system-request < request.json"
+msgstr "用法：uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|mic-mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn start|request|system-request < request.json"
 
 msgid "No user D-Bus session is available"
 msgstr "沒有使用者 D-Bus 工作階段可用"
@@ -1701,6 +1738,7 @@ msgstr "沒有使用者 D-Bus 工作階段可用"
 msgid "Applications could not be loaded"
 msgstr "無法載入應用程式"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "無法開啟「設定」：{error}"
 
@@ -1776,6 +1814,7 @@ msgstr "搜尋應用程式"
 msgid "Show 1 hidden icon"
 msgstr "顯示 1 個隱藏圖示"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "顯示 {count} 個隱藏圖示"
 
@@ -1785,6 +1824,7 @@ msgstr "無法儲存工作列啟動器"
 msgid "Application unavailable"
 msgstr "應用程式無法使用"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "找不到 {id}。右鍵點擊其圖示即可取消釘選。"
 
@@ -1836,6 +1876,7 @@ msgstr "Bluetooth 已關閉"
 msgid "Bluetooth on"
 msgstr "Bluetooth 已開啟"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · 已連線 {count}"
 
@@ -1862,6 +1903,7 @@ msgid "Starting…"
 msgstr "正在啟動…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "軟體編碼  {time}"
 
@@ -1973,6 +2015,7 @@ msgid ""
 "package."
 msgstr "無法啟動設定服務。請檢查會話 D-Bus 和服務套件。"
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "無法啟動桌面授權代理程式：{error}"
 
@@ -2131,9 +2174,11 @@ msgstr "無線電已關閉 · 請檢查飛航模式"
 msgid "No devices connected"
 msgstr "沒有已連線的裝置"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "已連接 · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "已連接 {count} 部裝置"
@@ -2147,6 +2192,7 @@ msgstr "停止接收"
 msgid "Receive Files"
 msgstr "接收檔案"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "正在與 {device} 配對"
 
@@ -2168,8 +2214,7 @@ msgstr "解鎖手錶"
 msgid ""
 "Enter the existing 32-digit watch key, or leave blank to use a key saved in "
 "Secret Service."
-msgstr ""
-"請輸入手錶現有的 32 位數金鑰，或留空以使用儲存在 Secret Service 中的金鑰。"
+msgstr "請輸入手錶現有的 32 位數金鑰，或留空以使用儲存在 Secret Service 中的金鑰。"
 
 msgid "Save in Secret Service"
 msgstr "儲存在機密服務中"
@@ -2199,9 +2244,7 @@ msgid ""
 "Enter the desktop IDs of apps to forward, separated by commas. Leave blank "
 "to turn forwarding off. Notifications are paused while locked or in Do Not "
 "Disturb."
-msgstr ""
-"請輸入要轉送通知的應用程式桌面 ID，以逗號分隔。留空可停用轉送。鎖定螢幕或開啟"
-"勿擾模式時會暫停通知。"
+msgstr "請輸入要轉送通知的應用程式桌面 ID，以逗號分隔。留空可停用轉送。鎖定螢幕或開啟勿擾模式時會暫停通知。"
 
 msgid "Apps"
 msgstr "應用程式"
@@ -2218,6 +2261,7 @@ msgstr "標題與預覽"
 msgid "Show"
 msgstr "顯示"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "裝置模組 · {module}"
 
@@ -2250,11 +2294,20 @@ msgstr "將該裝置遺忘"
 msgid "Send via Bluetooth"
 msgstr "透過 Bluetooth 傳送"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "為 {count} 個檔案選擇已配對的裝置"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "請先開啟 Bluetooth 並配對一個裝置。"
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · 正在充電"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "裝置已無法使用"
@@ -2313,6 +2366,7 @@ msgstr "配對"
 msgid "Presets"
 msgstr "預設"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "上次連線 · {time}"
 
@@ -2356,9 +2410,7 @@ msgid ""
 "Opening activity reads the watch once. Folder sync replaces a JSON file with "
 "the latest readings. Anyone with access to that folder may see them. Turning "
 "sync off leaves exported files in place."
-msgstr ""
-"開啟活動頁面時會讀取手錶一次。資料夾同步會以最新讀數覆寫一個 JSON 檔案。任何"
-"能存取該資料夾的人都可能查看這些讀數。停用同步後，已匯出的檔案仍會保留。"
+msgstr "開啟活動頁面時會讀取手錶一次。資料夾同步會以最新讀數覆寫一個 JSON 檔案。任何能存取該資料夾的人都可能查看這些讀數。停用同步後，已匯出的檔案仍會保留。"
 
 msgid "Low battery alert (%)"
 msgstr "低電量警報（%）"
@@ -2411,9 +2463,7 @@ msgstr "無預設值"
 msgid ""
 "Play audio in an app to list it here. A linked preset applies when playback "
 "opens. The connection preset returns when the last matching stream closes."
-msgstr ""
-"應用程式播放音訊時會列在這裡。開始播放時會套用該應用程式連結的預設值。最後一"
-"個相符的音訊串流關閉後，會改回連線的預設值。"
+msgstr "應用程式播放音訊時會列在這裡。開始播放時會套用該應用程式連結的預設值。最後一個相符的音訊串流關閉後，會改回連線的預設值。"
 
 msgid "Display layout"
 msgstr "顯示佈局"
@@ -2481,6 +2531,7 @@ msgstr "亮度"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "未偵測到可控制背光或 DDC/CI 顯示器。"
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2588,11 +2639,11 @@ msgstr "連線失敗"
 msgid "Disconnected"
 msgstr "已斷開"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
-msgstr ""
-"{profile} 將從清單中移除。您匯入的檔案仍留在原處，因此您可以重新新增它。"
+msgstr "{profile} 將從清單中移除。您匯入的檔案仍留在原處，因此您可以重新新增它。"
 
 msgid "Remove this VPN connection?"
 msgstr "移除這個 VPN 連線?"
@@ -2612,6 +2663,7 @@ msgstr "設定必須是 UTF-8 文字"
 msgid "The configuration file is too large"
 msgstr "設定檔過大"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2666,6 +2718,7 @@ msgstr "未找到 Wi-Fi 網路"
 msgid "No wired connections"
 msgstr "沒有有線連線"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 個網路未列入清單"
@@ -2673,6 +2726,7 @@ msgstr[0] "另有 {count} 個網路未列入清單"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身分驗證"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "連線到 {network}"
 
@@ -2697,14 +2751,12 @@ msgstr "若是開放網路，請將密碼欄位留空。網路名稱必須完全
 msgid "Connection"
 msgstr "連線"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
 "DNS: {dns}"
-msgstr ""
-"目前 IPv4：{v4}\n"
-"目前 IPv6：{v6}\n"
-"DNS：{dns}"
+msgstr "目前 IPv4：{v4}\n目前 IPv6：{v6}\nDNS：{dns}"
 
 msgid "Unavailable"
 msgstr "無法使用"
@@ -2772,6 +2824,7 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘記此連線"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2810,8 +2863,7 @@ msgstr "附加路由"
 msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
-msgstr ""
-"路由會儲存到此連線的設定，並在連線時還原。只會移除由 UFlinux 設定建立的路由。"
+msgstr "路由會儲存到此連線的設定，並在連線時還原。只會移除由 UFlinux 設定建立的路由。"
 
 msgid "Reading the routes on this connection…"
 msgstr "正在讀取此連線上的路由…"
@@ -2846,18 +2898,18 @@ msgstr "躍點數"
 msgid "Remove route"
 msgstr "移除路由"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 經由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此介面沒有活動路由。"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
-msgstr ""
-"活動路由：\n"
-"{routes}"
+msgstr "活動路由：\n{routes}"
 
 msgid "Choose file…"
 msgstr "選擇檔案…"
@@ -2911,9 +2963,13 @@ msgstr "儲存企業設定檔"
 msgid ""
 "After saving, scan and connect using the connection list. ConnMan will "
 "manage the connection; iwd reads the protected profile."
-msgstr ""
-"儲存後，請在連線清單中掃描並連線。ConnMan 會管理連線，iwd 會讀取受保護的設定"
-"檔。"
+msgstr "儲存後，請在連線清單中掃描並連線。ConnMan 會管理連線，iwd 會讀取受保護的設定檔。"
+
+msgid "IP addresses"
+msgstr "IP 位址"
+
+msgid "Link-local"
+msgstr "連結本機"
 
 msgid "Power mode"
 msgstr "電源模式"
@@ -2979,9 +3035,7 @@ msgstr "調暗或關閉顯示器，或暫停系統"
 msgid ""
 "Minutes until each action. Set zero to disable. The live session skips "
 "automatic suspend."
-msgstr ""
-"執行各項動作前等待的分鐘數。設為 0 即可停用相應動作。試用工作階段會略過自動暫"
-"停。"
+msgstr "執行各項動作前等待的分鐘數。設為 0 即可停用相應動作。試用工作階段會略過自動暫停。"
 
 msgid "Dim backlight"
 msgstr "調暗背光"
@@ -3018,9 +3072,6 @@ msgstr "未知電量"
 
 msgid "Power saver"
 msgstr "省電模式"
-
-msgid "Balanced"
-msgstr "平衡模式"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3136,10 +3187,6 @@ msgstr "檔案管理器"
 msgid "files folders directory"
 msgstr "檔案資料夾目錄"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "文字"
-
 msgid "editor documents"
 msgstr "編輯器文件"
 
@@ -3216,6 +3263,12 @@ msgstr "登入 桌布 圖片 登入畫面"
 
 msgid "theme dark light color scheme"
 msgstr "主題 深色 淺色 配色方案"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "字型 文字 平滑 微調 自然 平衡 銳利"
+
+msgid "text scaling larger smaller fonts"
+msgstr "文字 縮放 較大 較小 字型"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "桌布 桌面 圖片 純色 照片"
@@ -4797,6 +4850,12 @@ msgstr "傳輸無效"
 msgid "Invalid device preferences"
 msgstr "裝置偏好設定無效"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "文字大小必須介於 80% 到 200% 之間"
+
+msgid "Text settings are unavailable"
+msgstr "文字設定無法使用"
+
 msgid "XML nesting limit"
 msgstr "XML 巢狀層級達上限"
 
@@ -4898,12 +4957,15 @@ msgstr "找不到隱藏網路。請確認其名稱、訊號與無線網路狀態
 msgid "VPN is unavailable"
 msgstr "VPN 無法使用"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 連線受限"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "正在連線到 {name}"
 
@@ -4914,18 +4976,23 @@ msgstr "音訊無法使用"
 msgid "Sound muted"
 msgstr "音效"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "電池 {percent}% · 正在充電"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "電池 {percent}% · 正在放電"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "電池 {percent}% · 已充飽"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "電池 {percent}% · 未在充電"
 
@@ -5369,6 +5436,9 @@ msgstr "裝置位址無法使用"
 msgid "Choose a supported device address from the list"
 msgstr "請從清單中選擇支援的裝置位址"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "無法授予列印服務管理員存取權限"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS 拒絕了這台印表機，請檢查位址後再試一次"
 
@@ -5456,9 +5526,7 @@ msgstr "管理 UFlinux 網路、顯示、聲音和偏好設定"
 msgid ""
 "Bluetooth;pair;headphones;Wi-"
 "Fi;network;display;screen;audio;volume;brightness;wallpaper;time;power;battery;performance;"
-msgstr ""
-"Bluetooth;配對;耳機;Wi-Fi;網路;顯示;螢幕;音訊;音量;亮度;桌布;時間;電源;電池;"
-"效能;"
+msgstr "Bluetooth;配對;耳機;Wi-Fi;網路;顯示;螢幕;音訊;音量;亮度;桌布;時間;電源;電池;效能;"
 
 msgid "Choose the system power profile"
 msgstr "選擇系統電源設定檔"

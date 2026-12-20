@@ -129,7 +129,8 @@ msgstr "_שמירה"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "תמונה זו גלויה לכול בכניסה מקומית ובכניסת Moonlight. עותק נשמר בהתקן זה."
+msgstr ""
+"תמונה זו גלויה לכול בכניסה מקומית ובכניסת Moonlight. עותק נשמר בהתקן זה."
 
 msgid "Choose Picture…"
 msgstr "בחירת תמונה…"
@@ -251,6 +252,7 @@ msgstr "הפרופיל הזה מיועד למסך אחר"
 msgid "Restore monitor profile?"
 msgstr "לשחזר פרופיל מסך?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "הוחלו {applied} פקדים לפני שהשחזור נעצר. {error}"
 
@@ -325,6 +327,7 @@ msgstr "הסרת הדרייבר וחזרה לליבת ברירת המחדל"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "לא נמצא כרטיס גרפיקה NVIDIA במכונה זו."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -338,6 +341,7 @@ msgid ""
 msgstr ""
 "נמצא כרטיס גרפיקה NVIDIA, אך לא פורסם מנהל התקן של NVIDIA עבור מחשב זה."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -356,21 +360,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "הדרייבר מותקן. יש להפעיל מחדש לסיום."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " בכרטיס מסך {count}"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " בכרטיסי מסך {count}"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "מנהל ההתקן של NVIDIA{version} נמצא בשימוש{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "הדרייבר מותקן אך מודולי הליבה שלו אינם טעונים."
 
+#, rust-format
 msgid " version {version}"
 msgstr " גרסה {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " כרטיסים שחייבים להישאר עם nouveau: {ids}."
 
@@ -447,9 +456,11 @@ msgstr "ההפעלה מחדש הבאה תדלג על התפריט."
 msgid "The boot entries could not be read."
 msgstr "לא ניתן לקרוא את רשומות האתחול."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "הוגדר: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -457,6 +468,7 @@ msgstr ""
 "הוגדר: {state}. המערכת עדיין פועלת עם העקיפות {running}; יש להפעיל מחדש כדי "
 "להחיל את השינוי."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "הוגדר: {state}. המערכת פועלת עם העקיפות {running}."
@@ -527,6 +539,7 @@ msgstr "שרתי רשת וגיבוי"
 msgid "No time server is currently configured."
 msgstr "לא מוגדר כרגע שרת זמן."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -650,11 +663,17 @@ msgstr "רענון מידע מערכת"
 msgid "Printing and scanning"
 msgstr "הדפסה וסריקה"
 
+msgid "Checking printing and scanning…"
+msgstr "בדיקת שירותי ההדפסה והסריקה…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "הדפסה וסריקה אינן מותקנות במערכת זו."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "ההדפסה כבויה. אין שירות הדפסה שפועל ואין יציאה פתוחה."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "שירות ההדפסה פועל. הוא יישאר כבוי לאחר הפעלה מחדש."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "ההדפסה מופעלת באתחול אך השירות לא פועל כרגע."
@@ -665,6 +684,7 @@ msgstr "אין מודפסות מוגדרות"
 msgid "1 printer is configured"
 msgstr "מודפסת אחת מוגדרת"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} מודפסות מוגדרות"
 
@@ -674,11 +694,16 @@ msgstr "לא אותרו סורקים"
 msgid "1 scanner detected"
 msgstr "סורק אחד אותר"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} סורקים אותרו"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "ההדפסה פעילה, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "הפעלת הדפסה"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -727,6 +752,7 @@ msgstr "הגדרה כברירת מחדל"
 msgid "Remove"
 msgstr "הסרה"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -858,6 +884,10 @@ msgstr "רענון בקשות צימוד"
 msgid "Refresh status"
 msgstr "רענון מצב"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight לא החזיר מספר PIN לצימוד."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -880,6 +910,7 @@ msgstr "Moonlight כבוי"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "יש להתקין את uflinux-rds-moonlight כדי להשתמש ב־Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "בקשת צימוד מאת {client}"
 
@@ -889,12 +920,14 @@ msgstr "קוד ה־PIN שמוצג ב־Moonlight"
 msgid "Enter client PIN"
 msgstr "קוד PIN של הלקוח Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "ביטול הגישה של הלקוח {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "שירות שולחן העבודה המרוחק אינו מותקן במערכת זו."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "שולחן העבודה המרוחק פעיל ומקבל חיבורים ביציאה {port}."
 
@@ -993,6 +1026,7 @@ msgstr "לאפשר RemoteFX"
 msgid "Hardware acceleration"
 msgstr "האצת חומרה"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "מקודד חומרה אותר: {device}."
 
@@ -1030,6 +1064,7 @@ msgstr "סיום אזור הפעילות"
 msgid "Native client"
 msgstr "לקוח מקורי"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · מחובר מ־{since}"
 
@@ -1125,6 +1160,7 @@ msgstr "מערכת בסיסית"
 msgid "GPU screen recorder"
 msgstr "מקליט מסך GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1156,6 +1192,48 @@ msgstr "פתיחת כלי הלכידה"
 
 msgid "Start a screen recording"
 msgstr "התחלת הקלטת מסך"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "החלקת צורת האותיות והמרווחים"
+
+msgid "Adapt text to the display automatically"
+msgstr "התאמה אוטומטית של הטקסט לתצוגה"
+
+msgid "Align letters to pixels for small text"
+msgstr "יישר אותיות לפיקסלים עבור טקסט קטן"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "טקסט"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "יש לפתוח מחדש יישומים מסוימים כדי לראות את השינויים."
+
+msgid "Natural"
+msgstr "טבעי"
+
+msgid "Balanced"
+msgstr "מאוזן"
+
+msgid "Sharp"
+msgstr "חד"
+
+msgid "Font rendering"
+msgstr "עיבוד גופנים"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "גודל טקסט"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "איפוס"
+
+msgid "Text preview"
+msgstr "תצוגה מקדימה של טקסט"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "דג סקרן שט בים מאוכזב ולפתע מצא לו חברה."
 
 msgid "Window snapping"
 msgstr "צמידת חלונות"
@@ -1205,6 +1283,7 @@ msgstr "הפעולה תסיר את הפריסות המותאמות אישית ש
 msgid "Restore"
 msgstr "שחזור"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "אפשרויות {layout}"
 
@@ -1251,10 +1330,6 @@ msgstr "פיצול אופקי"
 msgid "Position (%)"
 msgstr "מיקום (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "איפוס"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "הפריסות שונו. פתח מחדש את העורך הזה."
 
@@ -1277,7 +1352,9 @@ msgstr "מסך הכניסה"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "חל על הכניסה למערכת מקומית ועל כניסת Moonlight אצל כולם. בשחרור הנעילה עדיין יוצג המשתמש הנוכחי."
+msgstr ""
+"חל על הכניסה למערכת מקומית ועל כניסת Moonlight אצל כולם. בשחרור הנעילה עדיין "
+"יוצג המשתמש הנוכחי."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "הסתרת חשבונות משתמשים במסך הכניסה"
@@ -1327,7 +1404,8 @@ msgid ""
 msgstr "מנהלים יכולים להתקין תוכנה, לנהל משתמשים ולשנות הגדרות מערכת."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "משתמשים סטנדרטיים יכולים להשתמש ביישומים ולנהל את הקבצים וההעדפות שלהם."
+msgstr ""
+"משתמשים סטנדרטיים יכולים להשתמש ביישומים ולנהל את הקבצים וההעדפות שלהם."
 
 msgid "Reset Password"
 msgstr "איפוס ססמה"
@@ -1338,7 +1416,9 @@ msgstr "הסרת משתמש…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "יש להשתמש ב־31 תווים לכל היותר: אותיות קטנות, ספרות, קו תחתון או מקף. יש להתחיל באות או בקו תחתון."
+msgstr ""
+"יש להשתמש ב־31 תווים לכל היותר: אותיות קטנות, ספרות, קו תחתון או מקף. יש "
+"להתחיל באות או בקו תחתון."
 
 msgid "That username is already taken."
 msgstr "שם המשתמש הזה כבר תפוס."
@@ -1353,7 +1433,9 @@ msgstr "מחיקת תיקיית הבית"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "יש להשאיר כבוי כדי שהקבצים ישמרו ב־/home/.uflinux-removed/ לטובת שחזור על ידי מנהל."
+msgstr ""
+"יש להשאיר כבוי כדי שהקבצים ישמרו ב־/home/.uflinux-removed/ לטובת שחזור על "
+"ידי מנהל."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "יש להזין שם של עד 128 תווים ללא פסיקים או נקודתיים."
@@ -1382,6 +1464,7 @@ msgstr "הססמאות אינן זהות."
 msgid "The current password is too long."
 msgstr "הססמה הנוכחית ארוכה מדי."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1393,6 +1476,7 @@ msgstr "למחוק את הקבצים האלה לצמיתות?"
 msgid "Delete Files"
 msgstr "מחיקת קבצים"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "מנהל יכול לשחזר את הקבצים מ־{path}."
 
@@ -1609,6 +1693,10 @@ msgstr "יש לבחור חיסכון בחשמל, מאוזן או ביצועים"
 msgid "Choose mitigations off or auto"
 msgstr "יש לבחור ב־mitigations את off או auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "מוצג"
+
 msgid "Choose boot-menu show or hide"
 msgstr "יש לבחור הצגה או הסתרה לתפריט האתחול"
 
@@ -1724,6 +1812,7 @@ msgstr "ישיבת D-Bus של המשתמש אינה זמינה"
 msgid "Applications could not be loaded"
 msgstr "לא ניתן לטעון את היישומים"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "לא ניתן לפתוח את ההגדרות: {error}"
 
@@ -1801,6 +1890,7 @@ msgstr "חיפוש יישומים"
 msgid "Show 1 hidden icon"
 msgstr "הצגת סמל מוסתר אחד"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "הצגת {count} סמלים מוסתרים"
 
@@ -1810,6 +1900,7 @@ msgstr "לא ניתן לשמור את מפעילי שורת המשימות"
 msgid "Application unavailable"
 msgstr "היישום אינו זמין"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "לא ניתן למצוא את {id}. יש ללחוץ לחיצה ימנית על הסמל שלו כדי לבטל את הצמדתו."
@@ -1861,6 +1952,7 @@ msgstr "Bluetooth כבוי"
 msgid "Bluetooth on"
 msgstr "Bluetooth דולק"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} מחוברים"
 
@@ -1887,6 +1979,7 @@ msgid "Starting…"
 msgstr "מתחיל…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "תכנה  {time}"
 
@@ -2002,6 +2095,7 @@ msgid ""
 msgstr ""
 "שירות ההגדרות לא הצליח לעלות. נא לבדוק את D-Bus של הסשן ואת חבילת השירות."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "לא ניתן להפעיל את סוכן ההרשאות של שולחן העבודה: {error}"
 
@@ -2161,9 +2255,11 @@ msgstr "רדיו כבוי · בדקו מצב טיסה"
 msgid "No devices connected"
 msgstr "אין התקנים מחוברים"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "מחוברים · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} התקן מחובר"
@@ -2179,6 +2275,7 @@ msgstr "הפסקת קבלה"
 msgid "Receive Files"
 msgstr "קבלת קבצים"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "מתבצע צימוד ל־{device}"
 
@@ -2256,6 +2353,7 @@ msgstr "כותרת ותצוגה מקדימה"
 msgid "Show"
 msgstr "הצגה"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "מודול התקן · {module}"
 
@@ -2287,11 +2385,20 @@ msgstr "לשכוח את המכשיר"
 msgid "Send via Bluetooth"
 msgstr "שליחה באמצעות Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "בחירת מכשיר מצומד עבור {count} קבצים"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "הפעל את Bluetooth ובצע זיווג עם מכשיר תחילה."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} ‏{percent}% · בטעינה"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} ‏{percent}%"
 
 msgid "Device no longer available"
 msgstr "ההתקן אינו זמין עוד"
@@ -2350,6 +2457,7 @@ msgstr "זיווג"
 msgid "Presets"
 msgstr "הגדרות מראש"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "התחברות אחרונה · {time}"
 
@@ -2519,6 +2627,7 @@ msgstr "בהירות"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "לא אותרה תאורת רקע הניתנת לשליטה או תצוגת DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2629,6 +2738,7 @@ msgstr "החיבור נכשל"
 msgid "Disconnected"
 msgstr "מנותק"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2653,6 +2763,7 @@ msgstr "התצורה חייבת להיות טקסט UTF-8"
 msgid "The configuration file is too large"
 msgstr "קובץ התצורה גדול מדי"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2707,6 +2818,7 @@ msgstr "לא נמצאו רשתות Wi-Fi"
 msgid "No wired connections"
 msgstr "אין חיבורים כבולים"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "עוד {count} רשת אינה מופיעה ברשימה"
@@ -2716,6 +2828,7 @@ msgstr[2] "עוד {count} רשתות אינן מופיעות ברשימה"
 msgid "Wi-Fi authentication"
 msgstr "אימות Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "התחברות ל{network}"
 
@@ -2739,6 +2852,7 @@ msgstr "השאירו את הסיסמה ריקה עבור רשת פתוחה. נד
 msgid "Connection"
 msgstr "חיבור"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2815,6 +2929,7 @@ msgstr "מסלולים נוספים…"
 msgid "Forget this connection"
 msgstr "שכחה של חיבור זה"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2891,12 +3006,14 @@ msgstr "מטרי"
 msgid "Remove route"
 msgstr "הסרת מסלול"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} דרך {gateway} · מדד {metric}"
 
 msgid "No active routes for this interface."
 msgstr "אין מסלולים פעילים לממשק זה."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2959,6 +3076,12 @@ msgid ""
 msgstr ""
 "לאחר שמירה, סרוק והתחבר באמצעות רשימת ההתחברויות. ConnMan ינהל את ההתחברות; "
 "iwd קורא את הפרופיל המוגן."
+
+msgid "IP addresses"
+msgstr "כתובות IP"
+
+msgid "Link-local"
+msgstr "קישור מקומי"
 
 msgid "Power mode"
 msgstr "מצב כוח"
@@ -3063,9 +3186,6 @@ msgstr "טעינה לא ידועה"
 
 msgid "Power saver"
 msgstr "שומר אנרגיה"
-
-msgid "Balanced"
-msgstr "מאוזן"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3181,10 +3301,6 @@ msgstr "מנהל קבצים"
 msgid "files folders directory"
 msgstr "קבצים תיקיות תיקייה"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "טקסט"
-
 msgid "editor documents"
 msgstr "עורך מסמכים"
 
@@ -3261,6 +3377,12 @@ msgstr "כניסה למערכת רקעים תמונות מסך קבלת פנים
 
 msgid "theme dark light color scheme"
 msgstr "ערכת נושא כהה בהיר תוכנית צבעים"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "גופן טקסט החלקה רמיזה טבעי מאוזן חד"
+
+msgid "text scaling larger smaller fonts"
+msgstr "טקסט הגדלה גדול קטן גופנים"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "תמונת רקע שולחן עבודה תמונה צבע אחיד תמונה"
@@ -4826,6 +4948,12 @@ msgstr "ההעברה אינה תקינה"
 msgid "Invalid device preferences"
 msgstr "העדפות ההתקן אינן תקינות"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "גודל הטקסט חייב להיות בין 80% ל־200%"
+
+msgid "Text settings are unavailable"
+msgstr "הגדרות הטקסט אינן זמינות"
+
 msgid "XML nesting limit"
 msgstr "מגבלת קינון XML"
 
@@ -4926,12 +5054,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN אינו זמין"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · קישוריות מוגבלת"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "מתחבר אל {name}"
 
@@ -4942,18 +5073,23 @@ msgstr "השמע אינו זמין"
 msgid "Sound muted"
 msgstr "צליל"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "עצמת קול {volume}٪"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "סוללה {percent}٪ · בטעינה"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "סוללה {percent}٪ · בפריקה"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "סוללה {percent}٪ · טעונה במלואה"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "סוללה {percent}٪ · לא נטענת"
 
@@ -5395,6 +5531,9 @@ msgstr "כתובת ההתקן אינה שמישה"
 
 msgid "Choose a supported device address from the list"
 msgstr "יש לבחור כתובת התקן נתמכת מהרשימה"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "לא ניתן להעניק לשירות ההדפסה גישת מנהל"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS דחה את המדפס. יש לבדוק את הכתובת ולנסות שוב."

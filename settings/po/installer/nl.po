@@ -491,14 +491,17 @@ msgstr "↑↓ Verplaatsen · Enter Selecteren · Esc Annuleren"
 msgid "Keyboard layout unavailable"
 msgstr "Toetsenbordindeling niet beschikbaar"
 
+msgid "Continue offline"
+msgstr "Offline doorgaan"
+
+msgid "Continue"
+msgstr "Doorgaan"
+
 msgid "Connect to a network"
 msgstr "Verbinding maken met een netwerk"
 
 msgid "Network"
 msgstr "Netwerk"
-
-msgid "Continue offline"
-msgstr "Offline doorgaan"
 
 msgid "Try UFlinux"
 msgstr "UFlinux proberen"
@@ -517,6 +520,12 @@ msgstr "Terug naar het installatieprogramma"
 
 msgid "Power"
 msgstr "Energie"
+
+msgid "Network setup"
+msgstr "Netwerkinstellingen"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
 
 msgid "Regional preview"
 msgstr "Regionale voorvertoning"
@@ -622,9 +631,6 @@ msgstr "VPN-verbinding"
 msgid "Connected"
 msgstr "Verbonden"
 
-msgid "Connecting…"
-msgstr "Verbinden…"
-
 msgid "Connection failed"
 msgstr "Verbinding mislukt"
 
@@ -634,6 +640,7 @@ msgstr "Verbinding verbroken"
 msgid "Remove"
 msgstr "Verwijderen"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -662,6 +669,7 @@ msgstr "De configuratie moet UTF-8-tekst zijn"
 msgid "The configuration file is too large"
 msgstr "Het configuratiebestand is te groot"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -726,6 +734,7 @@ msgstr "Geen Wi-Fi-netwerken gevonden"
 msgid "No wired connections"
 msgstr "Geen bekabelde verbindingen"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Nog {count} netwerk staat niet in de lijst"
@@ -734,6 +743,7 @@ msgstr[1] "Nog {count} netwerken staan niet in de lijst"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-authenticatie"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Verbinden met {network}"
 
@@ -756,6 +766,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Verbinding"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -832,6 +843,7 @@ msgstr "Extra routes…"
 msgid "Forget this connection"
 msgstr "Deze verbinding vergeten"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,12 +920,14 @@ msgstr "Metric"
 msgid "Remove route"
 msgstr "Route verwijderen"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metriek {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Geen actieve routes voor dit interface."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1087,6 +1101,12 @@ msgstr "Kies energiebesparing, gebalanceerd of prestaties"
 msgid "Choose mitigations off or auto"
 msgstr "Kies off of auto voor mitigations"
 
+msgid "Shown"
+msgstr "Getoond"
+
+msgid "Hidden"
+msgstr "Verborgen"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Kies opstartmenu tonen of verbergen"
 
@@ -1109,12 +1129,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audio is niet beschikbaar"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · beperkte connectiviteit"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Verbinden met {name}"
 
@@ -1124,21 +1147,26 @@ msgstr "Audio niet beschikbaar"
 msgid "Sound muted"
 msgstr "Geluid"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
 msgid "External power"
 msgstr "Externe voeding"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batterij {percent}% · wordt opgeladen"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batterij {percent}% · ontlaadt"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batterij {percent}% · volledig opgeladen"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batterij {percent}% · laadt niet op"
 
@@ -1600,6 +1628,9 @@ msgstr "Het apparaatadres is niet bruikbaar"
 msgid "Choose a supported device address from the list"
 msgstr "Kies een ondersteund apparaatadres uit de lijst"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "De afdrukservice kon geen beheerderstoegang krijgen"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "CUPS heeft de printer geweigerd. Controleer het adres en probeer opnieuw."
@@ -1647,24 +1678,32 @@ msgid "Invalid account request."
 msgstr "Ongeldige accountaanvraag."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Deze gebruiker is aangemeld of heeft taken die actief zijn. Meld de gebruiker eerst af."
+msgstr ""
+"Deze gebruiker is aangemeld of heeft taken die actief zijn. Meld de "
+"gebruiker eerst af."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Dit account is gewijzigd. Open het opnieuw en probeer het opnieuw."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Kan het account niet bijwerken. Controleer de gebruikerslijst en probeer het opnieuw."
+msgstr ""
+"Kan het account niet bijwerken. Controleer de gebruikerslijst en probeer het "
+"opnieuw."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "De persoonlijke map kan niet veilig worden verplaatst. Vraag een beheerder om dit te controleren."
+msgstr ""
+"De persoonlijke map kan niet veilig worden verplaatst. Vraag een beheerder "
+"om dit te controleren."
 
 msgid "Another account change is in progress."
 msgstr "Er is nog een andere wijziging van het account bezig."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Uw wachtwoord kan niet worden gewijzigd. Controleer uw huidige wachtwoord en probeer het opnieuw."
+msgstr ""
+"Uw wachtwoord kan niet worden gewijzigd. Controleer uw huidige wachtwoord en "
+"probeer het opnieuw."
 
 msgid "The new password was rejected."
 msgstr "Het nieuwe wachtwoord is afgewezen."
@@ -1674,13 +1713,17 @@ msgstr "Die gebruikersnaam of persoonlijke map bestaat al."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "U kunt uw eigen account niet verwijderen en uw eigen beheerdersrechten niet opgeven."
+msgstr ""
+"U kunt uw eigen account niet verwijderen en uw eigen beheerdersrechten niet "
+"opgeven."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Zorg dat er minstens één beheerder blijft die zich kan aanmelden."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "De gebruiker is verwijderd, maar er blijven enkele bestanden over in /home/.uflinux-removed/."
+msgstr ""
+"De gebruiker is verwijderd, maar er blijven enkele bestanden over in /"
+"home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux op deze computer installeren"
@@ -1736,9 +1779,6 @@ msgstr "UFlinux op deze computer installeren"
 #~ msgstr ""
 #~ "De configuratie is actief op een andere console. Rond de configuratie "
 #~ "daar af of ga terug naar het welkomstscherm."
-
-#~ msgid "Continue"
-#~ msgstr "Doorgaan"
 
 #~ msgid "Getting ready"
 #~ msgstr "Bezig met voorbereiden"

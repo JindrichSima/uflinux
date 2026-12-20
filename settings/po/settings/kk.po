@@ -123,7 +123,9 @@ msgid "Sign-in background"
 msgstr "Кіру фоны"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "32 МиБ және 16 мегапиксельден аспайтын PNG, JPEG немесе WebP кескінін таңдаңыз."
+msgstr ""
+"32 МиБ және 16 мегапиксельден аспайтын PNG, JPEG немесе WebP кескінін "
+"таңдаңыз."
 
 msgid "Save"
 msgstr "Сақтау"
@@ -131,7 +133,9 @@ msgstr "Сақтау"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Бұл сурет жергілікті және Moonlight арқылы кіру кезінде бәріне көрінеді. Оның көшірмесі осы құрылғыда сақталады."
+msgstr ""
+"Бұл сурет жергілікті және Moonlight арқылы кіру кезінде бәріне көрінеді. "
+"Оның көшірмесі осы құрылғыда сақталады."
 
 msgid "Choose Picture…"
 msgstr "Суретті таңдау…"
@@ -254,6 +258,7 @@ msgstr "Бұл профиль басқа мониторға арналған"
 msgid "Restore monitor profile?"
 msgstr "Монитор профилін қалпына келтіру керек пе?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Қалпына келтіру тоқтағанға дейін {applied} басқару элементі қолданылды. "
@@ -331,6 +336,7 @@ msgstr "Драйверді жойып, стандартты ядроға ора�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Бұл машинада NVIDIA графикалық картасы анықталмады."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -345,6 +351,7 @@ msgstr ""
 "NVIDIA графикалық картасы анықталды, бірақ бұл компьютерге NVIDIA драйвері "
 "жарияланбаған."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -364,21 +371,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Драйвер орнатылған. Аяқтау үшін қайта қосыңыз."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} графикалық картада"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} графикалық картада"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA{version} драйвері қолданылуда{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Драйвер орнатылған, бірақ оның ядро модульдері жүктелмеген."
 
+#, rust-format
 msgid " version {version}"
 msgstr " {version} нұсқасы"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau драйверінде қалуы тиіс карталар: {ids}."
 
@@ -460,9 +472,11 @@ msgstr "Келесі қайта қосу мәзірді айналып өтед�
 msgid "The boot entries could not be read."
 msgstr "Жүктеу жазбаларын оқу мүмкін болмады."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Бапталды: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -470,6 +484,7 @@ msgstr ""
 "Бапталды: {state}. Жүйе әлі де {running} айналып өту тәсілдерімен жұмыс "
 "істеп тұр; өзгерісті қолдану үшін қайта іске қосыңыз."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -541,6 +556,7 @@ msgstr "Желі және қосалқы серверлер"
 msgid "No time server is currently configured."
 msgstr "Қазір уақыт сервері бапталмаған."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -663,6 +679,9 @@ msgstr "Жүйе ақпаратын жаңарту"
 msgid "Printing and scanning"
 msgstr "Басып шығару және сканерлеу"
 
+msgid "Checking printing and scanning…"
+msgstr "Басып шығару мен сканерлеу тексерілуде…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Бұл жүйеде басып шығару және сканерлеу орнатылмаған."
 
@@ -670,6 +689,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Басып шығару өшірулі. Басып шығару қызметі жұмыс істемейді және порт ашық "
 "емес."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Басып шығару жұмыс істеп тұр. Қайта қосқаннан кейін ол сөндіулі күйінде қалады."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -682,6 +704,7 @@ msgstr "бірдебір принтер бапталмаған"
 msgid "1 printer is configured"
 msgstr "1 принтер бапталған"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} принтер бапталған"
 
@@ -691,11 +714,16 @@ msgstr "бірдебір сканер анықталмады"
 msgid "1 scanner detected"
 msgstr "1 сканер анықталды"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} сканер анықталды"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Басып шығару қосулы, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Басып шығаруды қосу"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -744,6 +772,7 @@ msgstr "Әдепкі мәнге қою"
 msgid "Remove"
 msgstr "Өшіру"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -878,6 +907,10 @@ msgstr "Жұптау сұраныстарын жаңарту"
 msgid "Refresh status"
 msgstr "Күй жаңарту"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight түйіндесу PIN-кодын қайтармады."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -900,6 +933,7 @@ msgstr "Moonlight сөнулі"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight пайдалану үшін uflinux-rds-moonlight орнатыңыз."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} мекенжайынан жұптау сұрауы"
 
@@ -909,12 +943,14 @@ msgstr "Moonlight-те көрсетілетін PIN"
 msgid "Enter client PIN"
 msgstr "Клиенттік PIN енгізіңіз"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "{client} клиентінің рұқсатын қайтарып алу"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Қашықтағы жұмыс үстелі қызметі осы жүйеге орнатылмаған."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Қашықтағы жұмыс үстелі қосулы, {port} портында қосылымдарды қабылдап тұр."
@@ -1018,6 +1054,7 @@ msgstr "RemoteFX-ке рұқсат ету"
 msgid "Hardware acceleration"
 msgstr "Аппараттық жеделдету"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Қатты денелі кодтағыш табылды: {device}."
 
@@ -1060,6 +1097,7 @@ msgstr "Сессияны аяқтау"
 msgid "Native client"
 msgstr "Негізгі клиент"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since} бұрын қосылған"
 
@@ -1159,6 +1197,7 @@ msgstr "Бэкенд"
 msgid "GPU screen recorder"
 msgstr "GPU экран жазғышы"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1189,6 +1228,48 @@ msgstr "Түсіру құралын ашу"
 
 msgid "Start a screen recording"
 msgstr "Экранды жазуды бастау"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Әріп пішіні мен аралықтарын тегістеу"
+
+msgid "Adapt text to the display automatically"
+msgstr "Мәтінді дисплейге автоматты түрде бейімдеу"
+
+msgid "Align letters to pixels for small text"
+msgstr "Кіші мәтін әріптерін пиксельдерге теңестіру"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Мәтін"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Өзгерістерді көру үшін кейбір қосымшаларды қайта ашу қажет."
+
+msgid "Natural"
+msgstr "Табиғи"
+
+msgid "Balanced"
+msgstr "Теңгерілген"
+
+msgid "Sharp"
+msgstr "Анық"
+
+msgid "Font rendering"
+msgstr "Қаріпті көрсету"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Мәтін өлшемі"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Тастау"
+
+msgid "Text preview"
+msgstr "Мәтінді алдын-ала қарау"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Жүйрік қоңыр түлкі жалқа иттің үстінен секіреді."
 
 msgid "Window snapping"
 msgstr "Терезені бекіту"
@@ -1241,6 +1322,7 @@ msgstr "Бұл сіздің таңдаулы лейауттарыңызды жо
 msgid "Restore"
 msgstr "Қалпына келтіру"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} параметрлері"
 
@@ -1289,10 +1371,6 @@ msgstr "Көлденең бөлу"
 msgid "Position (%)"
 msgstr "Орын (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Тастау"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Лейауттар өзгертілді. Осы редакторды қайта ашыңыз."
 
@@ -1315,7 +1393,9 @@ msgstr "Кіру экраны"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Барлығы үшін жергілікті және Moonlight арқылы кіруге қолданылады. Құлып ашылғанда ағымдағы пайдаланушы бәрібір көрсетіледі."
+msgstr ""
+"Барлығы үшін жергілікті және Moonlight арқылы кіруге қолданылады. Құлып "
+"ашылғанда ағымдағы пайдаланушы бәрібір көрсетіледі."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Кіру экранында пайдаланушы тіркелгілерін жасыру"
@@ -1362,10 +1442,14 @@ msgstr "Тіркелгі түрі"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Әкімшілер бағдарламаларды орната, пайдаланушыларды басқара және жүйе баптауларын өзгерте алады."
+msgstr ""
+"Әкімшілер бағдарламаларды орната, пайдаланушыларды басқара және жүйе "
+"баптауларын өзгерте алады."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Стандартты пайдаланушылар қосымшаларды қолдана алады және өз файлдары мен баптауларын өзі басқарады."
+msgstr ""
+"Стандартты пайдаланушылар қосымшаларды қолдана алады және өз файлдары мен "
+"баптауларын өзі басқарады."
 
 msgid "Reset Password"
 msgstr "Парольді қалпына келтіру"
@@ -1376,7 +1460,9 @@ msgstr "Пайдаланушыны өшіру…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Кіші әріптер, цифрлар, асты сызулар немесе дефистерден тұратын 31 таңбадан аспайтын мән қолданыңыз. Әріптен немесе асты сызудан бастаңыз."
+msgstr ""
+"Кіші әріптер, цифрлар, асты сызулар немесе дефистерден тұратын 31 таңбадан "
+"аспайтын мән қолданыңыз. Әріптен немесе асты сызудан бастаңыз."
 
 msgid "That username is already taken."
 msgstr "Бұл пайдаланушы аты бос емес."
@@ -1391,7 +1477,9 @@ msgstr "Үй қалтасын жою"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Өшірулі тұрса, файлдар /home/.uflinux-removed/ ішінде сақталады; оларды әкімші қалпына келтіре алады."
+msgstr ""
+"Өшірулі тұрса, файлдар /home/.uflinux-removed/ ішінде сақталады; оларды "
+"әкімші қалпына келтіре алады."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Үтір немесе қос нүкте қолданбай, 128 таңбадан аспайтын ат енгізіңіз."
@@ -1420,10 +1508,13 @@ msgstr "Парольдер сәйкес емес."
 msgid "The current password is too long."
 msgstr "Ағымдағы пароль тым ұзын."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "{user} өшірілгенде оның үй қалтасы да, ішіндегі барлық нәрсе де мәңгілікке жойылады."
+msgstr ""
+"{user} өшірілгенде оның үй қалтасы да, ішіндегі барлық нәрсе де мәңгілікке "
+"жойылады."
 
 msgid "Permanently delete these files?"
 msgstr "Бұл файлдар мәңгілікке жойылсын ба?"
@@ -1431,6 +1522,7 @@ msgstr "Бұл файлдар мәңгілікке жойылсын ба?"
 msgid "Delete Files"
 msgstr "Файлдарды жою"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Файлдарды {path} орнынан әкімші қалпына келтіре алады."
 
@@ -1647,6 +1739,10 @@ msgstr "қуат үнемдеу, тепе-теңдік немесе өнімді
 msgid "Choose mitigations off or auto"
 msgstr "mitigations мәнін off немесе auto етіп таңдаңыз"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Көрінетін"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Жүктеу мәзірін көрсету немесе жасыруды таңдаңыз"
 
@@ -1762,6 +1858,7 @@ msgstr "Пайдаланушының D-Bus сеансы қолжетімсіз"
 msgid "Applications could not be loaded"
 msgstr "Қолданбалар жүктелмеді"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Баптауларды ашу мүмкін болмады: {error}"
 
@@ -1841,6 +1938,7 @@ msgstr "Қолданбалардан іздеу"
 msgid "Show 1 hidden icon"
 msgstr "1 жасырын белгішені көрсету"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} жасырын белгішені көрсету"
 
@@ -1850,6 +1948,7 @@ msgstr "Тапсырмалар жолағындағы іске қосушыла�
 msgid "Application unavailable"
 msgstr "Қолданба қолжетімсіз"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} табылмады. Бекітуден алу үшін оның белгішесін оң жақ түймемен басыңыз."
@@ -1899,6 +1998,7 @@ msgstr "Bluetooth өшірулі"
 msgid "Bluetooth on"
 msgstr "Bluetooth қосулы"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} қосылған"
 
@@ -1925,6 +2025,7 @@ msgid "Starting…"
 msgstr "Басталу…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Бағд. қамтамасы  {time}"
 
@@ -2041,6 +2142,7 @@ msgstr ""
 "Баптаулар қызметін іске қосу мүмкін болмады. Сеанс D-Bus және қызмет пакетін "
 "тексеріңіз."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Жұмыс үстелін авторизациялау агентін іске қосу мүмкін болмады: {error}"
 
@@ -2202,9 +2304,11 @@ msgstr "Радио өшіру · ұшу режимін тексеру"
 msgid "No devices connected"
 msgstr "Ешбір құрылғы қосылмаған"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Қосылған · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} құрылғы қосылған"
@@ -2219,6 +2323,7 @@ msgstr "Қабылдауды тоқтату"
 msgid "Receive Files"
 msgstr "Файлдарды қабылдау"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-мен жұптастыру"
 
@@ -2295,6 +2400,7 @@ msgstr "Тақырып және алдын ала қарау"
 msgid "Show"
 msgstr "Көрсету"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Құрылғы модулі · {module}"
 
@@ -2328,11 +2434,20 @@ msgstr "Құрылғыны ұмыту"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth арқылы жіберу"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} файл үшін жұпталған құрылғыны таңдаңыз"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Алдымен Bluetooth қосып, құрылғыны жұптастырыңыз."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · зарядталуда"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Құрылғы енді қолжетімді емес"
@@ -2391,6 +2506,7 @@ msgstr "Жұптау"
 msgid "Presets"
 msgstr "Алдын ала орнатылған мәндер"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Соңғы байланыс · {time}"
 
@@ -2562,6 +2678,7 @@ msgstr "Жарықтылығы"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Басқарылатын артқы жарық немесе DDC/CI дисплей табылмады."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2678,6 +2795,7 @@ msgstr "Байланыс орнату сәтсіз"
 msgid "Disconnected"
 msgstr "Қосылым ажыратылды"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2703,6 +2821,7 @@ msgstr "Конфигурация UTF-8 мәтіні болуы керек"
 msgid "The configuration file is too large"
 msgstr "Конфигурация файлы тым үлкен"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2761,6 +2880,7 @@ msgstr "Wi-Fi желілер табылмады"
 msgid "No wired connections"
 msgstr "Сымды қосылымдар жоқ"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Тағы {count} желі тізімде көрсетілмеген"
@@ -2769,6 +2889,7 @@ msgstr[1] "Тағы {count} желі тізімде көрсетілмеген"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификация"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-ге қосылу"
 
@@ -2792,6 +2913,7 @@ msgstr "Ашық желі үшін құпиясөзді бос қалдырың�
 msgid "Connection"
 msgstr "Қосылым"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2869,6 +2991,7 @@ msgstr "Қосымша маршруттар…"
 msgid "Forget this connection"
 msgstr "Осы қосылымды ұмыту"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2945,12 +3068,14 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Маршрутты жою"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} арқылы · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Осы интерфейс үшін белсенді маршруттар жоқ."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3015,6 +3140,12 @@ msgid ""
 msgstr ""
 "Сақтағаннан кейін сканерлеу және қосылымдар тізімін пайдаланып қосылу. "
 "ConnMan қосылымды басқарады; iwd қорғалған профильді оқиды."
+
+msgid "IP addresses"
+msgstr "IP мекенжайлары"
+
+msgid "Link-local"
+msgstr "Жергілікті"
 
 msgid "Power mode"
 msgstr "Қуат режимі"
@@ -3126,9 +3257,6 @@ msgstr "Белгісіз заряд"
 
 msgid "Power saver"
 msgstr "Қуат үнемдеуіш"
-
-msgid "Balanced"
-msgstr "Теңгерілген"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3250,10 +3378,6 @@ msgstr "Файл менеджері"
 msgid "files folders directory"
 msgstr "файлдар қалталар каталог"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Мәтін"
-
 msgid "editor documents"
 msgstr "редактор құжаттар"
 
@@ -3324,13 +3448,21 @@ msgid "manage add remove user accounts administrator standard role"
 msgstr "басқару қосу өшіру пайдаланушы тіркелгілері әкімші стандартты рөл"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "жүйеге кіру құпиялылық тіркелгілерді жасыру пайдаланушы аты құлып экраны Moonlight"
+msgstr ""
+"жүйеге кіру құпиялылық тіркелгілерді жасыру пайдаланушы аты құлып экраны "
+"Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "кіру тұсқағаз сурет кіру экраны"
 
 msgid "theme dark light color scheme"
 msgstr "тақырып қараңғы жарық түс схемасы"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "қаріп мәтін тегістеу хинтинг табиғи теңгерілген анық"
+
+msgid "text scaling larger smaller fonts"
+msgstr "мәтін масштабдау үлкен кіші қаріптер"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "жұмыс үстелінің фон суреті біртүсті фото"
@@ -4899,6 +5031,12 @@ msgstr "Беріліс жарамсыз"
 msgid "Invalid device preferences"
 msgstr "Құрылғы баптаулары жарамсыз"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Мәтін өлшемі 80% бен 200% аралығында болуы керек"
+
+msgid "Text settings are unavailable"
+msgstr "Мәтін баптаулары қолжетімсіз"
+
 msgid "XML nesting limit"
 msgstr "XML ішкі орналасу шегі"
 
@@ -5003,12 +5141,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN қолжетімсіз"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · байланысы шектеулі"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} байланысуда"
 
@@ -5019,18 +5160,23 @@ msgstr "Дыбыс қолжетімсіз"
 msgid "Sound muted"
 msgstr "Дыбыс"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Дыбыс деңгейі {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · зарядталуда"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · разрядталуда"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · толық зарядталған"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · зарядталмайды"
 
@@ -5479,6 +5625,9 @@ msgstr "Құрылғы мекенжайын қолдануға болмайды"
 msgid "Choose a supported device address from the list"
 msgstr "Тізімнен қолдауы бар құрылғы мекенжайын таңдаңыз"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Басып шығару қызметіне әкімші рұқсатын беруге болмады"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS принтерді қабылдамады. Мекенжайды тексеріп, қайталап көріңіз"
 
@@ -5525,13 +5674,17 @@ msgid "Invalid account request."
 msgstr "Тіркелгі сұранысы жарамсыз."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Бұл пайдаланушы жүйеге кірген немесе тапсырмалары орындалып тұр. Алдымен оны шығарыңыз."
+msgstr ""
+"Бұл пайдаланушы жүйеге кірген немесе тапсырмалары орындалып тұр. Алдымен оны "
+"шығарыңыз."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Бұл тіркелгі өзгерді. Оны қайта ашып, қайталап көріңіз."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Тіркелгіні жаңарту мүмкін болмады. Пайдаланушылар тізімін тексеріп, қайталап көріңіз."
+msgstr ""
+"Тіркелгіні жаңарту мүмкін болмады. Пайдаланушылар тізімін тексеріп, қайталап "
+"көріңіз."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
@@ -5542,7 +5695,8 @@ msgstr "Тағы бір тіркелгі өзгерісі орындалып ж�
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Пароліңіз өзгертілмеді. Ағымдағы пароліңізді тексеріп, қайталап көріңіз."
+msgstr ""
+"Пароліңіз өзгертілмеді. Ағымдағы пароліңізді тексеріп, қайталап көріңіз."
 
 msgid "The new password was rejected."
 msgstr "Жаңа пароль қабылданбады."
@@ -5552,13 +5706,16 @@ msgstr "Бұл пайдаланушы аты немесе үй қалтасы б
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Өз тіркелгіңізді өшіруге немесе әкімші құқығыңыздан бас тартуға болмайды."
+msgstr ""
+"Өз тіркелгіңізді өшіруге немесе әкімші құқығыңыздан бас тартуға болмайды."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Кіре алатын кемінде бір әкімшіні қалдырыңыз."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Пайдаланушы өшірілді, бірақ кейбір файлдар /home/.uflinux-removed/ ішінде қалды."
+msgstr ""
+"Пайдаланушы өшірілді, бірақ кейбір файлдар /home/.uflinux-removed/ ішінде "
+"қалды."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinux желіні, дисплейлерді, дыбысты және параметрлерді басқару"
@@ -5586,7 +5743,8 @@ msgid "Manage local user accounts"
 msgstr "Жергілікті пайдаланушы тіркелгілерін басқару"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Жергілікті пайдаланушы тіркелгілерін басқару үшін әкімшінің рұқсаты қажет"
+msgstr ""
+"Жергілікті пайдаланушы тіркелгілерін басқару үшін әкімшінің рұқсаты қажет"
 
 msgid "Change the sign-in background"
 msgstr "Кіру фонын өзгерту"

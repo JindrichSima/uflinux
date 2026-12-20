@@ -131,7 +131,9 @@ msgstr "Simpan"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Semua orang boleh melihat gambar ini semasa daftar masuk setempat dan Moonlight. Salinannya disimpan pada peranti ini."
+msgstr ""
+"Semua orang boleh melihat gambar ini semasa daftar masuk setempat dan "
+"Moonlight. Salinannya disimpan pada peranti ini."
 
 msgid "Choose Picture…"
 msgstr "Pilih Gambar…"
@@ -256,6 +258,7 @@ msgstr "Profil ini untuk monitor lain"
 msgid "Restore monitor profile?"
 msgstr "Pulihkan profil monitor?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "{applied} kawalan digunakan sebelum pemulihan berhenti. {error}"
 
@@ -330,6 +333,7 @@ msgstr "Singkirkan pemacu dan kembali ke kernel asal"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Tiada kad grafik NVIDIA dikesan dalam mesin ini."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -344,6 +348,7 @@ msgstr ""
 "Kad grafik NVIDIA dikesan, tetapi tiada pemacu NVIDIA diterbitkan untuk "
 "komputer ini."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -363,21 +368,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Pemacu telah dipasang. Mula semula untuk selesai."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " pada {count} kad grafik"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " pada {count} kad grafik"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Pemandu NVIDIA{version} sedang digunakan{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Pemacu telah dipasang tetapi modul kernelnya tidak dimuatkan."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versi {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kad yang mesti kekal pada nouveau: {ids}."
 
@@ -459,9 +469,11 @@ msgstr "Mula semula seterusnya akan melangkau menu."
 msgid "The boot entries could not be read."
 msgstr "Entri but tidak dapat dibaca."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Dikonfigurasi: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -469,6 +481,7 @@ msgstr ""
 "Dikonfigurasi: {state}. Sistem masih berjalan dengan penyelesaian {running}; "
 "mula semula untuk menggunakan perubahan."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Dikonfigurasi: {state}. Sistem berjalan dengan penyelesaian {running}."
@@ -537,6 +550,7 @@ msgstr "Pelayan rangkaian dan sandaran"
 msgid "No time server is currently configured."
 msgstr "Tiada pelayan masa dikonfigurasi pada masa ini."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -660,6 +674,9 @@ msgstr "Muat semula maklumat sistem"
 msgid "Printing and scanning"
 msgstr "Pencetakan dan pengimbasan"
 
+msgid "Checking printing and scanning…"
+msgstr "Menyemak pencetakan dan pengimbasan…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Pencetakan dan pengimbasan tidak dipasang pada sistem ini."
 
@@ -667,6 +684,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Pencetakan dimatikan. Tiada perkhidmatan cetak berjalan dan tiada port "
 "dibuka."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Pencetakan berjalan. Ia akan kekal mati selepas mula semula."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -678,6 +698,7 @@ msgstr "tiada pencetak dikonfigur"
 msgid "1 printer is configured"
 msgstr "1 pencetak dikonfigur"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} pencetak dikonfigur"
 
@@ -687,11 +708,16 @@ msgstr "tiada pengimbas dikesan"
 msgid "1 scanner detected"
 msgstr "1 pengimbas dikesan"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} pengimbas dikesan"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Mencetak dihidupkan, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Dayakan pencetakan"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -740,6 +766,7 @@ msgstr "Jadikan lalai"
 msgid "Remove"
 msgstr "Buang"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -873,6 +900,10 @@ msgstr "Muat semula permintaan berpasangan"
 msgid "Refresh status"
 msgstr "Muat semula status"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight tidak mengembalikan PIN pemadanan."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -895,6 +926,7 @@ msgstr "Moonlight mati"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Pasang uflinux-rds-moonlight untuk menggunakan Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Permintaan gandingan daripada {client}"
 
@@ -904,12 +936,14 @@ msgstr "PIN dipaparkan dalam Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN klien Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Batalkan kebenaran klien {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Perkhidmatan Meja Kerja Jauh tidak dipasang pada sistem ini."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Desktop Jauh aktif, menerima sambungan pada port {port}."
 
@@ -1012,6 +1046,7 @@ msgstr "Benarkan RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Pecutan perkakasan"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Pengekod perkakasan dikesan: {device}."
 
@@ -1054,6 +1089,7 @@ msgstr "Akhirkan sesi"
 msgid "Native client"
 msgstr "Klien asli"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · disambung sejak {since}"
 
@@ -1151,6 +1187,7 @@ msgstr "Sistem pemprosesan"
 msgid "GPU screen recorder"
 msgstr "Perakam skrin GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} format imej, {codecs} kodek, {containers} bekas"
@@ -1179,6 +1216,48 @@ msgstr "Buka alat tangkapan"
 
 msgid "Start a screen recording"
 msgstr "Mula rakaman skrin"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Lancarkan bentuk dan jarak huruf"
+
+msgid "Adapt text to the display automatically"
+msgstr "Sesuaikan teks dengan paparan secara automatik"
+
+msgid "Align letters to pixels for small text"
+msgstr "Sejajarkan huruf pada piksel untuk teks kecil"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Teks"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Sesetengah aplikasi perlu dibuka semula untuk menunjukkan perubahan."
+
+msgid "Natural"
+msgstr "Semula Jadi"
+
+msgid "Balanced"
+msgstr "Sederhana"
+
+msgid "Sharp"
+msgstr "Tajam"
+
+msgid "Font rendering"
+msgstr "Pengacanaan fon"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Saiz teks"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Tetap Semula"
+
+msgid "Text preview"
+msgstr "Pratonton teks"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Rubah coklat yang pantas melompat melewati anjing malas."
 
 msgid "Window snapping"
 msgstr "Penyambungan tetingkap"
@@ -1229,6 +1308,7 @@ msgstr "Ini akan membuang susun atur suka anda."
 msgid "Restore"
 msgstr "Pulihkan"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Pilihan {layout}"
 
@@ -1277,10 +1357,6 @@ msgstr "Bahagi mengufuk"
 msgid "Position (%)"
 msgstr "Kedudukan (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Tetap Semula"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Susun atur telah berubah. Buka semula penyunting ini."
 
@@ -1303,7 +1379,9 @@ msgstr "Skrin daftar masuk"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Terpakai kepada daftar masuk setempat dan Moonlight untuk semua orang. Membuka kunci masih memaparkan pengguna semasa."
+msgstr ""
+"Terpakai kepada daftar masuk setempat dan Moonlight untuk semua orang. "
+"Membuka kunci masih memaparkan pengguna semasa."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Sembunyikan akaun pengguna pada skrin daftar masuk"
@@ -1349,10 +1427,14 @@ msgstr "Jenis akaun"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Pentadbir boleh memasang perisian, mengurus pengguna dan menukar tetapan sistem."
+msgstr ""
+"Pentadbir boleh memasang perisian, mengurus pengguna dan menukar tetapan "
+"sistem."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Pengguna piawai boleh menggunakan aplikasi dan mengurus fail serta keutamaan mereka sendiri."
+msgstr ""
+"Pengguna piawai boleh menggunakan aplikasi dan mengurus fail serta keutamaan "
+"mereka sendiri."
 
 msgid "Reset Password"
 msgstr "Tetapkan Semula Kata Laluan"
@@ -1363,7 +1445,9 @@ msgstr "Buang Pengguna…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Gunakan sehingga 31 huruf kecil, nombor, garis bawah atau tanda sempang. Mulakan dengan huruf atau garis bawah."
+msgstr ""
+"Gunakan sehingga 31 huruf kecil, nombor, garis bawah atau tanda sempang. "
+"Mulakan dengan huruf atau garis bawah."
 
 msgid "That username is already taken."
 msgstr "Namapengguna itu telah digunakan."
@@ -1378,7 +1462,9 @@ msgstr "Padam folder rumah"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Biarkan dimatikan untuk menyimpan fail dalam /home/.uflinux-removed/ supaya pentadbir dapat memulihkannya."
+msgstr ""
+"Biarkan dimatikan untuk menyimpan fail dalam /home/.uflinux-removed/ supaya "
+"pentadbir dapat memulihkannya."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Masukkan nama sehingga 128 aksara tanpa koma atau titik bertindih."
@@ -1407,10 +1493,13 @@ msgstr "Kata laluan tidak sepadan."
 msgid "The current password is too long."
 msgstr "Kata laluan semasa terlalu panjang."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Membuang {user} juga akan memadam folder rumahnya dan semua kandungannya secara kekal."
+msgstr ""
+"Membuang {user} juga akan memadam folder rumahnya dan semua kandungannya "
+"secara kekal."
 
 msgid "Permanently delete these files?"
 msgstr "Padam fail ini secara kekal?"
@@ -1418,6 +1507,7 @@ msgstr "Padam fail ini secara kekal?"
 msgid "Delete Files"
 msgstr "Padam Fail"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Pentadbir boleh memulihkan fail daripada {path}."
 
@@ -1431,7 +1521,9 @@ msgid "User created."
 msgstr "Pengguna dicipta."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Akaun dikemas kini. Peranan baharu berkuat kuasa apabila daftar masuk seterusnya."
+msgstr ""
+"Akaun dikemas kini. Peranan baharu berkuat kuasa apabila daftar masuk "
+"seterusnya."
 
 msgid "Account updated."
 msgstr "Akaun dikemas kini."
@@ -1630,6 +1722,9 @@ msgstr "Pilih jimat-kuasa, seimbang atau prestasi"
 msgid "Choose mitigations off or auto"
 msgstr "Pilih off atau auto untuk mitigations"
 
+msgid "Shown"
+msgstr "Tunjuk"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Pilih papar atau sembunyi menu but"
 
@@ -1745,6 +1840,7 @@ msgstr "Sesi D-Bus pengguna tidak tersedia"
 msgid "Applications could not be loaded"
 msgstr "Aplikasi tidak dapat dimuatkan"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Tidak dapat membuka Tetapan: {error}"
 
@@ -1823,6 +1919,7 @@ msgstr "Cari aplikasi"
 msgid "Show 1 hidden icon"
 msgstr "Papar 1 ikon tersembunyi"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Papar {count} ikon tersembunyi"
 
@@ -1832,6 +1929,7 @@ msgstr "Tidak dapat menyimpan pelancar bar tugas"
 msgid "Application unavailable"
 msgstr "Aplikasi tidak tersedia"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} tidak dapat ditemui. Klik-kanan ikonnya untuk membuka pin."
 
@@ -1880,6 +1978,7 @@ msgstr "Bluetooth dimatikan"
 msgid "Bluetooth on"
 msgstr "Bluetooth dihidupkan"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} bersambung"
 
@@ -1906,6 +2005,7 @@ msgid "Starting…"
 msgstr "Memulakan…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Perisian  {time}"
 
@@ -2018,6 +2118,7 @@ msgstr ""
 "Perkhidmatan tetapan tidak dapat dimulakan. Periksa D-Bus sesi dan pakej "
 "perkhidmatan."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Tidak dapat memulakan agen pengesahan desktop: {error}"
 
@@ -2176,9 +2277,11 @@ msgstr "Radio dimatikan · semak mod kapal terbang"
 msgid "No devices connected"
 msgstr "Tiada peranti disambungkan"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Disambungkan · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} peranti disambungkan"
@@ -2192,6 +2295,7 @@ msgstr "Henti Menerima"
 msgid "Receive Files"
 msgstr "Terima Fail"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Pasangan dengan {device}"
 
@@ -2267,6 +2371,7 @@ msgstr "Tajuk dan pratonton"
 msgid "Show"
 msgstr "Tunjuk"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul peranti · {module}"
 
@@ -2302,11 +2407,20 @@ msgstr "_Lupakan Peranti"
 msgid "Send via Bluetooth"
 msgstr "Hantar melalui Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Pilih peranti berpasangan untuk {count} fail"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Nyalakan Bluetooth dan pasangkan peranti terlebih dahulu."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · sedang dicas"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Peranti tidak lagi tersedia"
@@ -2365,6 +2479,7 @@ msgstr "Pasangkan"
 msgid "Presets"
 msgstr "Pratetapan"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Terakhir disambungkan · {time}"
 
@@ -2534,6 +2649,7 @@ msgstr "Kecerahan"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Tiada lampu belakang yang boleh dikawal atau paparan DDC/CI dikesan."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2644,6 +2760,7 @@ msgstr "Sambungan gagal"
 msgid "Disconnected"
 msgstr "Terputus"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2669,6 +2786,7 @@ msgstr "Konfigurasi mesti teks UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fail konfigurasi terlalu besar"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2726,6 +2844,7 @@ msgstr "Tiada rangkaian Wi-Fi ditemui"
 msgid "No wired connections"
 msgstr "Tiada sambungan wayar"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rangkaian lagi tidak disenaraikan"
@@ -2733,6 +2852,7 @@ msgstr[0] "{count} rangkaian lagi tidak disenaraikan"
 msgid "Wi-Fi authentication"
 msgstr "pengesahan Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Sambung ke {network}"
 
@@ -2758,6 +2878,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Sambungan"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2834,6 +2955,7 @@ msgstr "Laluan tambahan…"
 msgid "Forget this connection"
 msgstr "Lupakan sambungan ini"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2910,12 +3032,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Buang laluan"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} melalui {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Tiada laluan aktif untuk antara muka ini."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2980,6 +3104,12 @@ msgid ""
 msgstr ""
 "Selepas disimpan, imbas dan sambung menggunakan senarai sambungan. ConnMan "
 "akan mengurus sambungan; iwd membaca profil dilindungi."
+
+msgid "IP addresses"
+msgstr "Alamat IP"
+
+msgid "Link-local"
+msgstr "Pautan tempatan"
 
 msgid "Power mode"
 msgstr "Mod kuasa"
@@ -3092,9 +3222,6 @@ msgstr "Cas tidak diketahui"
 
 msgid "Power saver"
 msgstr "Penjimat kuasa"
-
-msgid "Balanced"
-msgstr "Sederhana"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3215,10 +3342,6 @@ msgstr "Pengurus fail"
 msgid "files folders directory"
 msgstr "fail folder direktori"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Teks"
-
 msgid "editor documents"
 msgstr "penyunting dokumen"
 
@@ -3287,13 +3410,20 @@ msgid "manage add remove user accounts administrator standard role"
 msgstr "urus tambah buang pengguna akaun pentadbir piawai peranan"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "daftar masuk privasi sembunyikan akaun namapengguna skrin kunci Moonlight"
+msgstr ""
+"daftar masuk privasi sembunyikan akaun namapengguna skrin kunci Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "daftar masuk kertas dinding gambar penyambut"
 
 msgid "theme dark light color scheme"
 msgstr "tema gelap terang skema warna"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "fon teks penghalusan hinting tabii sederhana tajam"
+
+msgid "text scaling larger smaller fonts"
+msgstr "teks skala besar kecil fon"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "wallpaper gambar desktop warna pepejal foto"
@@ -4857,6 +4987,12 @@ msgstr "Pemindahan tidak sah"
 msgid "Invalid device preferences"
 msgstr "Pilihan peranti tidak sah"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Saiz teks mestilah antara 80% dan 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Tetapan teks tidak tersedia"
+
 msgid "XML nesting limit"
 msgstr "Had bersarang XML"
 
@@ -4959,12 +5095,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN tidak tersedia"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektiviti terhad"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Menyambung ke {name}"
 
@@ -4975,18 +5114,23 @@ msgstr "Audio tiada"
 msgid "Sound muted"
 msgstr "Bunyi"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Kelantangan {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateri {percent}% · sedang dicas"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateri {percent}% · sedang disahaskan"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateri {percent}% · penuh dicas"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateri {percent}% · tidak dicas"
 
@@ -5435,6 +5579,9 @@ msgstr "Alamat peranti tidak boleh digunakan"
 msgid "Choose a supported device address from the list"
 msgstr "Pilih alamat peranti yang disokong daripada senarai"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Tidak dapat memberikan akses pentadbir kepada servis pencetakan"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS menolak pencetak. Semak alamat dan cuba lagi."
 
@@ -5481,7 +5628,9 @@ msgid "Invalid account request."
 msgstr "Permintaan akaun tidak sah."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Pengguna ini telah daftar masuk atau mempunyai tugas yang sedang berjalan. Daftar keluarkannya dahulu."
+msgstr ""
+"Pengguna ini telah daftar masuk atau mempunyai tugas yang sedang berjalan. "
+"Daftar keluarkannya dahulu."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Akaun ini telah berubah. Buka semula dan cuba lagi."
@@ -5491,14 +5640,17 @@ msgstr "Tidak dapat mengemas kini akaun. Semak senarai pengguna dan cuba lagi."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Folder rumah tidak dapat dialihkan dengan selamat. Minta pentadbir memeriksanya."
+msgstr ""
+"Folder rumah tidak dapat dialihkan dengan selamat. Minta pentadbir "
+"memeriksanya."
 
 msgid "Another account change is in progress."
 msgstr "Perubahan akaun yang lain sedang berlangsung."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Kata laluan anda tidak dapat ditukar. Semak kata laluan semasa dan cuba lagi."
+msgstr ""
+"Kata laluan anda tidak dapat ditukar. Semak kata laluan semasa dan cuba lagi."
 
 msgid "The new password was rejected."
 msgstr "Kata laluan baharu ditolak."
@@ -5508,13 +5660,17 @@ msgstr "Namapengguna atau folder rumah itu sudah wujud."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Anda tidak boleh membuang akaun anda atau melepaskan akses pentadbir anda sendiri."
+msgstr ""
+"Anda tidak boleh membuang akaun anda atau melepaskan akses pentadbir anda "
+"sendiri."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Kekalkan sekurang-kurangnya seorang pentadbir yang boleh daftar masuk."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Pengguna telah dibuang, tetapi beberapa fail masih berada dalam /home/.uflinux-removed/."
+msgstr ""
+"Pengguna telah dibuang, tetapi beberapa fail masih berada dalam /"
+"home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Urus rangkaian, paparan, bunyi dan pilihan UFlinux"
@@ -5549,7 +5705,8 @@ msgid "Change the sign-in background"
 msgstr "Tukar latar belakang daftar masuk"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Kelulusan pentadbir diperlukan untuk menukar latar belakang daftar masuk"
+msgstr ""
+"Kelulusan pentadbir diperlukan untuk menukar latar belakang daftar masuk"
 
 msgid "Change sign-in screen privacy"
 msgstr "Tukar privasi skrin daftar masuk"

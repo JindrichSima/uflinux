@@ -484,14 +484,17 @@ msgstr "↑↓ Taşı · Enter Seç · Esc İptal"
 msgid "Keyboard layout unavailable"
 msgstr "Klavye düzeni kullanılamıyor"
 
+msgid "Continue offline"
+msgstr "Çevrimdışı devam et"
+
+msgid "Continue"
+msgstr "Devam"
+
 msgid "Connect to a network"
 msgstr "Bir ağa bağlanın"
 
 msgid "Network"
 msgstr "Ağ"
-
-msgid "Continue offline"
-msgstr "Çevrimdışı devam et"
 
 msgid "Try UFlinux"
 msgstr "UFlinux'ı dene"
@@ -510,6 +513,12 @@ msgstr "Yükleyiciye dön"
 
 msgid "Power"
 msgstr "Güç"
+
+msgid "Network setup"
+msgstr "Ağ kurulumu"
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
 
 msgid "Regional preview"
 msgstr "Bölgesel önizleme"
@@ -615,9 +624,6 @@ msgstr "VPN bağlantısı"
 msgid "Connected"
 msgstr "Bağlandı"
 
-msgid "Connecting…"
-msgstr "Bağlanıyor…"
-
 msgid "Connection failed"
 msgstr "Bağlantı başarısız"
 
@@ -627,6 +633,7 @@ msgstr "Bağlantı Kesildi"
 msgid "Remove"
 msgstr "Kaldır"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -655,6 +662,7 @@ msgstr "Yapılandırma UTF-8 metin olmalıdır"
 msgid "The configuration file is too large"
 msgstr "Yapılandırma dosyası çok büyük"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -719,6 +727,7 @@ msgstr "Wi-Fi ağı bulunamadı"
 msgid "No wired connections"
 msgstr "Kablolu bağlantı yok"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Geriye kalan {count} ağ listede gösterilmiyor"
@@ -727,6 +736,7 @@ msgstr[1] "Geriye kalan {count} ağ listede gösterilmiyor"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi kimlik doğrulama"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}'a bağlan"
 
@@ -747,6 +757,7 @@ msgstr "Açık bir ağ için parolayı boş bırakın. Tam ağ adı gereklidir."
 msgid "Connection"
 msgstr "Bağlantı"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -823,6 +834,7 @@ msgstr "Ek yollar…"
 msgid "Forget this connection"
 msgstr "Bu bağlantıyı unut"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -897,12 +909,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Yolu kaldır"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} üzerinden {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Bu arayüz için etkin rota yok."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1076,6 +1090,12 @@ msgstr "güç tasarrufu, dengeli veya performans seçin"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations için off veya auto seçin"
 
+msgid "Shown"
+msgstr "Görünür"
+
+msgid "Hidden"
+msgstr "Gizli"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Önyükleme menüsünü göster veya gizle seçin"
 
@@ -1098,12 +1118,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ses kullanılamıyor"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · sınırlı bağlantı"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} bağlanılıyor"
 
@@ -1113,21 +1136,26 @@ msgstr "Ses kullanılamıyor"
 msgid "Sound muted"
 msgstr "Ses"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ses düzeyi {volume}%"
 
 msgid "External power"
 msgstr "Harici güç"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pil {percent}% · şarj oluyor"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pil {percent}% · boşalıyor"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pil {percent}% · tam dolu"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pil {percent}% · şarj olmuyor"
 
@@ -1582,6 +1610,9 @@ msgstr "Aygıt adresi kullanılabilir değil"
 msgid "Choose a supported device address from the list"
 msgstr "Listeden desteklenen bir aygıt adresi seçin"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Yazdırma hizmetine yönetici erişimi verilemedi"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS yazıcıyı reddetti. Adresi denetleyip yeniden deneyin."
 
@@ -1628,24 +1659,29 @@ msgid "Invalid account request."
 msgstr "Geçersiz hesap isteği."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Bu kullanıcı oturum açmış veya çalışan görevleri var. Önce oturumunu kapatın."
+msgstr ""
+"Bu kullanıcı oturum açmış veya çalışan görevleri var. Önce oturumunu kapatın."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Bu hesap değiştirildi. Yeniden açıp tekrar deneyin."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Hesap güncellenemedi. Kullanıcı listesini kontrol edip yeniden deneyin."
+msgstr ""
+"Hesap güncellenemedi. Kullanıcı listesini kontrol edip yeniden deneyin."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ev klasörü güvenli bir şekilde taşınamıyor. Bir yöneticiden kontrol etmesini isteyin."
+msgstr ""
+"Ev klasörü güvenli bir şekilde taşınamıyor. Bir yöneticiden kontrol etmesini "
+"isteyin."
 
 msgid "Another account change is in progress."
 msgstr "Başka bir hesap değişikliği sürüyor."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Parolanız değiştirilemedi. Mevcut parolanızı kontrol edip yeniden deneyin."
+msgstr ""
+"Parolanız değiştirilemedi. Mevcut parolanızı kontrol edip yeniden deneyin."
 
 msgid "The new password was rejected."
 msgstr "Yeni parola reddedildi."
@@ -1655,13 +1691,16 @@ msgstr "Bu kullanıcı adı veya ev klasörü zaten mevcut."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Hesabınızı kaldıramaz veya kendi yönetici erişiminizden vazgeçemezsiniz."
+msgstr ""
+"Hesabınızı kaldıramaz veya kendi yönetici erişiminizden vazgeçemezsiniz."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Oturum açabilen en az bir yönetici bulundurun."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Kullanıcı kaldırıldı ancak /home/.uflinux-removed/ konumunda bazı dosyalar kaldı."
+msgstr ""
+"Kullanıcı kaldırıldı ancak /home/.uflinux-removed/ konumunda bazı dosyalar "
+"kaldı."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux'ı bu bilgisayara kur"

@@ -124,7 +124,8 @@ msgid "Sign-in background"
 msgstr "Kirish ekrani foni"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "32 MiB va 16 megapikselgacha boʻlgan PNG, JPEG yoki WebP rasmini tanlang."
+msgstr ""
+"32 MiB va 16 megapikselgacha boʻlgan PNG, JPEG yoki WebP rasmini tanlang."
 
 msgid "Save"
 msgstr "Saqlash"
@@ -132,7 +133,9 @@ msgstr "Saqlash"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Ushbu rasm har kimga mahalliy va Moonlight orqali kirishda koʻrinadi. Uning nusxasi ushbu qurilmada saqlangan."
+msgstr ""
+"Ushbu rasm har kimga mahalliy va Moonlight orqali kirishda koʻrinadi. Uning "
+"nusxasi ushbu qurilmada saqlangan."
 
 msgid "Choose Picture…"
 msgstr "Rasm tanlash…"
@@ -256,6 +259,7 @@ msgstr "Ushbu profil boshqa monitor uchun"
 msgid "Restore monitor profile?"
 msgstr "Monitor profili tiklansinmi?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Tiklash to‘xtaguncha {applied} boshqaruv elementi qo‘llandi. {error}"
 
@@ -331,6 +335,7 @@ msgstr "Drayverni olib tashlash va standart yadroga qaytish"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Ushbu kompyuterda NVIDIA grafik kartasi topilmadi."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -345,6 +350,7 @@ msgstr ""
 "NVIDIA grafik kartasi topildi, ammo bu kompyuter uchun eʼlon qilingan NVIDIA "
 "drayveri yoʻq."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -365,21 +371,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Drayver oʻrnatilgan. Yakunlash uchun qayta ishga tushiring."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} grafik kartada"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} grafik kartada"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA drivery{version} ishlatilmoqda{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Drayver oʻrnatilgan, ammo uning yadro modullari yuklanmagan."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versiya {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau’da qolishi kerak bo‘lgan kartalar: {ids}."
 
@@ -463,9 +474,11 @@ msgstr "Keyingi qayta ishga tushirishda menyu koʻrsatilmaydi."
 msgid "The boot entries could not be read."
 msgstr "Yuklash yozuvlarini o‘qib bo‘lmadi."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Sozlangan: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -473,6 +486,7 @@ msgstr ""
 "Sozlangan: {state}. Tizim hali ham {running} vaqtinchalik yechimlar bilan "
 "ishlayapti; o‘zgarishni qo‘llash uchun qayta ishga tushiring."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -542,6 +556,7 @@ msgstr "Tarmoq va zaxira serverlar"
 msgid "No time server is currently configured."
 msgstr "Hozircha vaqt serveri sozlanmagan."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -666,6 +681,9 @@ msgstr "Tizim maʼlumotlarini yangilash"
 msgid "Printing and scanning"
 msgstr "Chop etish va skanerlash"
 
+msgid "Checking printing and scanning…"
+msgstr "Chop etish va skanerlash tekshirilmoqda…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Ushbu tizimda chop etish va skanerlash oʻrnatilmagan."
 
@@ -673,6 +691,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Chop etish oʻchirilgan. Chop etish xizmati ishlamayapti va hech qanday port "
 "ochiq emas."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Chop etish xizmati ishlayapti. Qayta ishga tushirgandan keyin oʻchiq qoladi."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Chop etish yuklashda yoqiladi, ammo xizmat ayni paytda ishlamayapti."
@@ -683,6 +704,7 @@ msgstr "birorta printer sozlanmagan"
 msgid "1 printer is configured"
 msgstr "1 printer sozlangan"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} printer sozlangan"
 
@@ -692,11 +714,16 @@ msgstr "birorta skaner aniqlanmadi"
 msgid "1 scanner detected"
 msgstr "1 skaner aniqlandi"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} skaner aniqlandi"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Chop etish yoqilgan, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Chop etishni faollashtirish"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -746,6 +773,7 @@ msgstr "Anʼanaviy qilish"
 msgid "Remove"
 msgstr "Oʻchirish"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -879,6 +907,10 @@ msgstr "Juftlashuv soʻrovlarini yangilash"
 msgid "Refresh status"
 msgstr "Holatni yangilash"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight juftlashtirish PIN kodini qaytarmadi."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -901,6 +933,7 @@ msgstr "Moonlight oʻchirilgan"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight’dan foydalanish uchun uflinux-rds-moonlight’ni oʻrnating."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} manzilidan ulash so‘rovi"
 
@@ -910,12 +943,14 @@ msgstr "Moonlight dasturida koʻrsatilgan PIN"
 msgid "Enter client PIN"
 msgstr "Mijoz dasturining PIN kodini kiriting"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "{client} mijozining ruxsatini bekor qilish"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Bu tizimda Masofaviy ish stoli xizmati oʻrnatilmagan."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Masofaviy ish stoli yoqilgan, {port} portida ulanishlarni qabul qilmoqda."
@@ -1020,6 +1055,7 @@ msgstr "RemoteFXga ruxsat berish"
 msgid "Hardware acceleration"
 msgstr "Apparat tejovchanligi"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Qurilma kodlagichi topildi: {device}."
 
@@ -1063,6 +1099,7 @@ msgstr "Sessiyani tugatish"
 msgid "Native client"
 msgstr "Asl mijoz"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since}dan beri ulangan"
 
@@ -1157,6 +1194,7 @@ msgstr "Orqa qism"
 msgid "GPU screen recorder"
 msgstr "GPU ekran yozuvchisi"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1188,6 +1226,48 @@ msgstr "Tasvirga olish vositasini ochish"
 
 msgid "Start a screen recording"
 msgstr "Ekranni yozib olishni boshlang"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Harflar shakli va oraliqlarini silliqlash"
+
+msgid "Adapt text to the display automatically"
+msgstr "Matnni ekranga avtomatik moslashtirish"
+
+msgid "Align letters to pixels for small text"
+msgstr "Kichik matn uchun harflarni piksellarga tekislash"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Matn"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Oʻzgarishlarni koʻrish uchun ayrim ilovalarni qayta ochish kerak."
+
+msgid "Natural"
+msgstr "Tabiiy"
+
+msgid "Balanced"
+msgstr "Muvofiq"
+
+msgid "Sharp"
+msgstr "Oʻtkir"
+
+msgid "Font rendering"
+msgstr "Shrift aks etishi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Matn oʻlchami"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Qayta tiklash"
+
+msgid "Text preview"
+msgstr "Matnni koʻrib chiqish"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Tez yuradigan jigarrang tulki dangasa itning ustidan sakrab oʻtadi."
 
 msgid "Window snapping"
 msgstr "Oknolarni qisqa qilish"
@@ -1240,6 +1320,7 @@ msgstr "Bu maxsus maketlaringizni olib tashlaydi."
 msgid "Restore"
 msgstr "Tiklash"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} variantlari"
 
@@ -1288,10 +1369,6 @@ msgstr "Gorizontal bo'lish"
 msgid "Position (%)"
 msgstr "Joylashuv (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Qayta tiklash"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Joylashuvlar oʻzgardi. Ushbu tahrirlovchini qayta oching."
 
@@ -1314,7 +1391,9 @@ msgstr "Kirish ekrani"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Bu hamma uchun mahalliy va Moonlight orqali kirishga taalluqli. Qulf ochilganda ham joriy foydalanuvchi koʻrsatiladi."
+msgstr ""
+"Bu hamma uchun mahalliy va Moonlight orqali kirishga taalluqli. Qulf "
+"ochilganda ham joriy foydalanuvchi koʻrsatiladi."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Kirish ekranida foydalanuvchi hisoblarini yashirish"
@@ -1332,7 +1411,9 @@ msgid "This session is not using a local user account."
 msgstr "Ushbu seans mahalliy foydalanuvchi hisobidan foydalanmayapti."
 
 msgid "Add a user to give someone their own desktop and files."
-msgstr "Biror kishiga oʻz ish stoli va fayllari boʻlishi uchun foydalanuvchi qoʻshing."
+msgstr ""
+"Biror kishiga oʻz ish stoli va fayllari boʻlishi uchun foydalanuvchi "
+"qoʻshing."
 
 msgid "Edit Profile"
 msgstr "Profilni tahrirlash"
@@ -1361,10 +1442,14 @@ msgstr "Hisob turi"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administratorlar dasturlarni oʻrnatishi, foydalanuvchilarni boshqarishi va tizim sozlamalarini oʻzgartirishi mumkin."
+msgstr ""
+"Administratorlar dasturlarni oʻrnatishi, foydalanuvchilarni boshqarishi va "
+"tizim sozlamalarini oʻzgartirishi mumkin."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Andoza foydalanuvchilar ilovalardan foydalana oladi va oʻz fayllari hamda afzal koʻrishlarini boshqaradi."
+msgstr ""
+"Andoza foydalanuvchilar ilovalardan foydalana oladi va oʻz fayllari hamda "
+"afzal koʻrishlarini boshqaradi."
 
 msgid "Reset Password"
 msgstr "Parolni tiklash"
@@ -1375,7 +1460,9 @@ msgstr "Foydalanuvchini oʻchirish…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "31 tagacha kichik harf, raqam, pastki chiziq yoki defisdan foydalaning. Harf yoki pastki chiziq bilan boshlang."
+msgstr ""
+"31 tagacha kichik harf, raqam, pastki chiziq yoki defisdan foydalaning. Harf "
+"yoki pastki chiziq bilan boshlang."
 
 msgid "That username is already taken."
 msgstr "Bu foydalanuvchi nomi band."
@@ -1390,7 +1477,9 @@ msgstr "Uy papkasini oʻchirish"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Oʻchiq holda qoldiring — fayllar /home/.uflinux-removed/ da saqlanadi va administrator ularni tiklay oladi."
+msgstr ""
+"Oʻchiq holda qoldiring — fayllar /home/.uflinux-removed/ da saqlanadi va "
+"administrator ularni tiklay oladi."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Vergulsiz va ikki nuqtasiz, 128 tagacha belgidan iborat nom kiriting."
@@ -1411,7 +1500,8 @@ msgid "Enter your current password."
 msgstr "Joriy parolingizni kiriting."
 
 msgid "Use 8 to 1024 characters without colons or line breaks."
-msgstr "Ikki nuqtasiz va satr uzilishlarisiz 8 dan 1024 tagacha belgi ishlating."
+msgstr ""
+"Ikki nuqtasiz va satr uzilishlarisiz 8 dan 1024 tagacha belgi ishlating."
 
 msgid "Passwords do not match."
 msgstr "Parollar mos kelmadi."
@@ -1419,10 +1509,13 @@ msgstr "Parollar mos kelmadi."
 msgid "The current password is too long."
 msgstr "Joriy parol juda uzun."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "{user} oʻchirilganda, uning uy papkasi va ichidagi hamma narsa ham butunlay oʻchiriladi."
+msgstr ""
+"{user} oʻchirilganda, uning uy papkasi va ichidagi hamma narsa ham butunlay "
+"oʻchiriladi."
 
 msgid "Permanently delete these files?"
 msgstr "Ushbu fayllar butunlay oʻchirilsinmi?"
@@ -1430,6 +1523,7 @@ msgstr "Ushbu fayllar butunlay oʻchirilsinmi?"
 msgid "Delete Files"
 msgstr "Fayllarni oʻchirish"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Administrator {path} joyidagi fayllarni tiklab bera oladi."
 
@@ -1647,6 +1741,9 @@ msgstr "power-saver, balanced yoki performance ni tanlang"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations uchun off yoki auto ni tanlang"
 
+msgid "Shown"
+msgstr "Koʻrsatilgan"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Yuklash menyusi uchun show yoki hide ni tanlang"
 
@@ -1762,6 +1859,7 @@ msgstr "Foydalanuvchining D-Bus seansi mavjud emas"
 msgid "Applications could not be loaded"
 msgstr "Dasturlar yuklanmadi"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Sozlamalar ochilmadi: {error}"
 
@@ -1839,6 +1937,7 @@ msgstr "Ilovalarni qidirish"
 msgid "Show 1 hidden icon"
 msgstr "1 yashirilgan belgini koʻrsatish"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Yashirilgan belgilarni koʻrsatish: {count}"
 
@@ -1848,6 +1947,7 @@ msgstr "Vazifalar paneli ishga tushiruvchilarini saqlab bo'lmadi"
 msgid "Application unavailable"
 msgstr "Ilova mavjud emas"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} topilmadi. Qotirib qo‘yishni bekor qilish uchun belgisiga "
@@ -1898,6 +1998,7 @@ msgstr "Bluetooth o'chirilgan"
 msgid "Bluetooth on"
 msgstr "Bluetooth yoqilgan"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} ulangan"
 
@@ -1924,6 +2025,7 @@ msgid "Starting…"
 msgstr "Boshlanmoqda…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Dasturiy usulda  {time}"
 
@@ -2040,6 +2142,7 @@ msgstr ""
 "Sozlamalar xizmatini ishga tushirib boʻlmadi. Seans D-Busʼi va xizmat "
 "paketini tekshiring."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr ""
 "Ish stolini avtorizatsiya qilish agentini ishga tushirib bo‘lmadi: {error}"
@@ -2202,9 +2305,11 @@ msgstr "Radio oʻchirilgan · uchoq rejimida ekanligini tekshiring"
 msgid "No devices connected"
 msgstr "Urilgan qurilmalar yoʻq"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Urilgan · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} ta qurilma ulandi"
@@ -2219,6 +2324,7 @@ msgstr "Qabul qilishni toʻxtatish"
 msgid "Receive Files"
 msgstr "Fayllarni qabul qilish"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device} bilan juftlanmoqda"
 
@@ -2296,6 +2402,7 @@ msgstr "Sarlavha va oldindan koʻrish"
 msgid "Show"
 msgstr "Koʻrsatish"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Qurilma moduli · {module}"
 
@@ -2331,11 +2438,20 @@ msgstr "Qurilmani unuting"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth orqali yuborish"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} ta fayl uchun ulangan qurilmani tanlang"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Avval Bluetooth ni qoʻying va qurilmani joʻrlang."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · quvvatlanmoqda"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Qurilma endi mavjud emas"
@@ -2394,6 +2510,7 @@ msgstr "Joʻrlash"
 msgid "Presets"
 msgstr "Tayyorlangan parametrlar"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Oxirgi ulanish · {time}"
 
@@ -2565,6 +2682,7 @@ msgstr "Yorqinlik"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Boshqariladigan orqa yorugʻlik yoki DDC/CI displey topilmadi."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2683,6 +2801,7 @@ msgstr "Ulanish amalga oshmadi"
 msgid "Disconnected"
 msgstr "Ulanish uzilgan"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2708,6 +2827,7 @@ msgstr "Sozlama UTF-8 matni bo‘lishi kerak"
 msgid "The configuration file is too large"
 msgstr "Sozlama fayli juda katta"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2765,6 +2885,7 @@ msgstr "Wi-Fi tarmoqlari topilmadi"
 msgid "No wired connections"
 msgstr "Simli ulanishlar yoʻq"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Yana {count} ta tarmoq ro'yxatda ko'rsatilmagan"
@@ -2773,6 +2894,7 @@ msgstr[1] "Yana {count} ta tarmoq ro'yxatda ko'rsatilmagan"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikatsiyasi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} ga ulanish"
 
@@ -2798,6 +2920,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Ulanish"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2877,6 +3000,7 @@ msgstr "Qoʻshimcha yoʻllar…"
 msgid "Forget this connection"
 msgstr "Ushbu ulanishni unutmoq"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2955,12 +3079,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Yoʻlni olib tashlash"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} manziliga {gateway} orqali · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ushbu interfeys uchun faol yoʻllar yoʻq."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3024,6 +3150,12 @@ msgid ""
 msgstr ""
 "Saqlagandan soʻng, ulanish roʻyxati orqali skanerlab, ulanish. ConnMan "
 "ulanishni boshqaradi; iwd himoyalangan profilni oʻqiydi."
+
+msgid "IP addresses"
+msgstr "IP manzillari"
+
+msgid "Link-local"
+msgstr "Mahalliy havola"
 
 msgid "Power mode"
 msgstr "Quvvat rejimi"
@@ -3136,9 +3268,6 @@ msgstr "Nomaʼlum zaryad"
 
 msgid "Power saver"
 msgstr "Quvvatni tejash"
-
-msgid "Balanced"
-msgstr "Muvofiq"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3262,10 +3391,6 @@ msgstr "Fayllar boshqaruvchisi"
 msgid "files folders directory"
 msgstr "fayllar papkalar katalog"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Matn"
-
 msgid "editor documents"
 msgstr "redaktor hujjatlar"
 
@@ -3332,16 +3457,24 @@ msgid "edit profile password change name"
 msgstr "tahrirlash profil parol oʻzgartirish nom"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "boshqarish qoʻshish oʻchirish foydalanuvchi hisoblar administrator andoza rol"
+msgstr ""
+"boshqarish qoʻshish oʻchirish foydalanuvchi hisoblar administrator andoza rol"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "kirish maxfiylik yashirish hisoblar foydalanuvchi nomi qulf ekrani Moonlight"
+msgstr ""
+"kirish maxfiylik yashirish hisoblar foydalanuvchi nomi qulf ekrani Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "kirish fon rasmi rasmlar kirish ekrani"
 
 msgid "theme dark light color scheme"
 msgstr "Tuman, yoruq, rang rejasi"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "shrift matn silliqlash hinting tabiiy muvofiq oʻtkir"
+
+msgid "text scaling larger smaller fonts"
+msgstr "matn masshtabi kattaroq kichikroq shriftlar"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "Devor naqshi, ish yuzi rasmi, yagona rang, surat"
@@ -4907,6 +5040,12 @@ msgstr "Uzatish noto‘g‘ri"
 msgid "Invalid device preferences"
 msgstr "Qurilma parametrlari noto‘g‘ri"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Matn oʻlchami 80% dan 200% gacha boʻlishi kerak"
+
+msgid "Text settings are unavailable"
+msgstr "Matn sozlamalari mavjud emas"
+
 msgid "XML nesting limit"
 msgstr "XML ichma-ichlik chegarasi"
 
@@ -5010,12 +5149,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN mavjud emas"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · cheklangan ulanish"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} ga ulanmoqda"
 
@@ -5026,18 +5168,23 @@ msgstr "Ovoz mavjud emas"
 msgid "Sound muted"
 msgstr "Tovush"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ovoz balandligi {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batareya {percent}% · zaryadlanmoqda"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batareya {percent}% · zaryadi kamaymoqda"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batareya {percent}% · to'liq zaryadlangan"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batareya {percent}% · zaryadlanmayapti"
 
@@ -5490,6 +5637,9 @@ msgstr "Qurilma manzilidan foydalab boʻlmaydi"
 msgid "Choose a supported device address from the list"
 msgstr "Roʻyxatdan qoʻllab-quvvatlanadigan qurilma manzilini tanlang"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Chop etish xizmatiga administrator ruxsatini berib boʻlmadi"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "Printer CUPS tomonidan rad etildi. Manzilni tekshirib, qayta urinib koʻring"
@@ -5539,24 +5689,31 @@ msgid "Invalid account request."
 msgstr "Hisob soʻrovi notoʻgʻri."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Bu foydalanuvchi tizimga kirgan yoki uning ishlayotgan vazifalari bor. Avval uni chiqaring."
+msgstr ""
+"Bu foydalanuvchi tizimga kirgan yoki uning ishlayotgan vazifalari bor. Avval "
+"uni chiqaring."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Bu hisob oʻzgargan. Uni qayta ochib, urinib koʻring."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Hisobni yangilab boʻlmadi. Foydalanuvchilar roʻyxatini tekshirib, qayta urinib koʻring."
+msgstr ""
+"Hisobni yangilab boʻlmadi. Foydalanuvchilar roʻyxatini tekshirib, qayta "
+"urinib koʻring."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Uy papkasini xavfsiz koʻchirib boʻlmadi. Administratorga tekshirishni ayting."
+msgstr ""
+"Uy papkasini xavfsiz koʻchirib boʻlmadi. Administratorga tekshirishni ayting."
 
 msgid "Another account change is in progress."
 msgstr "Hisob bilan yana bir oʻzgarish bajarilmoqda."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Parolingiz oʻzgartirilmadi. Joriy parolingizni tekshirib, qayta urinib koʻring."
+msgstr ""
+"Parolingiz oʻzgartirilmadi. Joriy parolingizni tekshirib, qayta urinib "
+"koʻring."
 
 msgid "The new password was rejected."
 msgstr "Yangi parol qabul qilinmadi."
@@ -5566,13 +5723,17 @@ msgstr "Bu foydalanuvchi nomi yoki uy papkasi allaqachon mavjud."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Oʻz hisobingizni oʻchira olmaysiz va administrator huquqlaridan ham voz kecha olmaysiz."
+msgstr ""
+"Oʻz hisobingizni oʻchira olmaysiz va administrator huquqlaridan ham voz "
+"kecha olmaysiz."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Kirish qila oladigan kamida bitta administratorni saqlab qoling."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Foydalanuvchi oʻchirildi, ammo baʼzi fayllar /home/.uflinux-removed/ da qoldi."
+msgstr ""
+"Foydalanuvchi oʻchirildi, ammo baʼzi fayllar /home/.uflinux-removed/ da "
+"qoldi."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinux tarmogʻini, displeylarni, ovozni va parametrlarni boshqarish"
@@ -5602,19 +5763,23 @@ msgid "Manage local user accounts"
 msgstr "Mahalliy foydalanuvchi hisoblarini boshqarish"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Mahalliy foydalanuvchi hisoblarini boshqarish uchun administrator tasdiqlashi kerak"
+msgstr ""
+"Mahalliy foydalanuvchi hisoblarini boshqarish uchun administrator "
+"tasdiqlashi kerak"
 
 msgid "Change the sign-in background"
 msgstr "Kirish ekranining fonini oʻzgartirish"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Kirish ekranining fonini oʻzgartirish uchun administrator tasdiqlashi kerak"
+msgstr ""
+"Kirish ekranining fonini oʻzgartirish uchun administrator tasdiqlashi kerak"
 
 msgid "Change sign-in screen privacy"
 msgstr "Kirish ekranining maxfiyligini oʻzgartirish"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Kirish ekranining maxfiyligini oʻzgartirish uchun tasdiqlash talab qilinadi"
+msgstr ""
+"Kirish ekranining maxfiyligini oʻzgartirish uchun tasdiqlash talab qilinadi"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

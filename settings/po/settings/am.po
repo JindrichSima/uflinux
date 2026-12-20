@@ -126,7 +126,8 @@ msgstr "ማስቀመጥ"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "ይህን ምስል ሁሉም ሰው በአካባቢም ሆነ በMoonlight መግቢያ ላይ ማየት ይችላል። ቅጂው በዚህ መሣሪያ ላይ ተቀምጧል።"
+msgstr ""
+"ይህን ምስል ሁሉም ሰው በአካባቢም ሆነ በMoonlight መግቢያ ላይ ማየት ይችላል። ቅጂው በዚህ መሣሪያ ላይ ተቀምጧል።"
 
 msgid "Choose Picture…"
 msgstr "ምስል ምረጥ…"
@@ -248,6 +249,7 @@ msgstr "ይህ ፕሮፋይል ለሌላ ሞኒተር ነው"
 msgid "Restore monitor profile?"
 msgstr "የሞኒተር ፕሮፋይልን ይመልሱ?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "ከመልሰው ማቆሙ በፊት {applied} ቁጥጥሮች ተተግብረዋል። {error}"
 
@@ -320,6 +322,7 @@ msgstr "ድራይቨሩን ያስወግዱ እና ወደ መጀመሪያው ኮ�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "በዚህ ማሽን ውስጥ ምንም NVIDIA የግራፊክስ ካርድ አልተገኘም."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -330,6 +333,7 @@ msgid ""
 "this computer."
 msgstr "የNVIDIA የግራፊክስ ካርድ ተገኝቷል፣ ግን ለዚህ ኮምፒውተር የወጣ የNVIDIA ድራይቨር የለም።"
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -348,21 +352,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ድራይቨሩ ተጭኗል። ለመጨረሻ እንደገና ያስጀምሩ።"
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " በ{count} ግራፊክ ካርድ ላይ"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " በ{count} ግራፊክ ካርዶች ላይ"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "የNVIDIA አሽከርካሪ{version} በአጠቃቀም ላይ ነው{cards}።"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ድራይቨሩ ተጭኗል ግን የኬርኔል ሞጁሎቹ አልጫኑም።"
 
+#, rust-format
 msgid " version {version}"
 msgstr " ስሪት {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " በnouveau ላይ መቆየት ያለባቸው ካርዶች፦ {ids}።"
 
@@ -436,15 +445,18 @@ msgstr "ቀጣዩ እንደገና ማስጀመሪያ ምናሌውን ይዘላ�
 msgid "The boot entries could not be read."
 msgstr "የማስነሻ ዝርዝሮችን ማንበብ አልተቻለም።"
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "የተቋቋመ፦ {state}። {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
 msgstr ""
 "የተቋቋመ፦ {state}። ስርዓቱ ገና {running} መዐደያዎችን እየተጠቀመ ነው፤ ለውጡን ለመተግበር እንደገና ያስጀምሩ።"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "የተቋቋመ፦ {state}። ስርዓቱ {running} መዐደያዎችን እየተጠቀመ ነው።"
@@ -513,6 +525,7 @@ msgstr "ኔትወርክ እና ተተኪ ሰርቨሮች"
 msgid "No time server is currently configured."
 msgstr "በአሁኑ ሰዓት ምንም የሰዓት ማገልገያ አልተቋቋመም።"
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -632,11 +645,17 @@ msgstr "የሲስተም መረጃን ማደስ"
 msgid "Printing and scanning"
 msgstr "ህትመት እና ስካኒንግ"
 
+msgid "Checking printing and scanning…"
+msgstr "ማተም እና መቃኘት እየተመረመረ ነው…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "ህትመት እና ስካኒንግ በዚህ ስርዓት ላይ አልተጫኑም."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "ህትመት ጠፍቷል። ምንም የህትመት አገልግሎት እየሰራ አይደለም፤ ምንም ፖርትም ክፍት አይደለም።"
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "ማተሚያው እየሰራ ነው። ከእንደገና ጅማሬው በኋላ ግን ጠፍቶ ይቆያል።"
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "ህትመት በማስጀመሪያ ተክቷል ግን አገልግሎቱ አሁን እየሰራ አይደለም።"
@@ -647,6 +666,7 @@ msgstr "ምንም ማተሚያዎች አልተዘጋጁም"
 msgid "1 printer is configured"
 msgstr "1 ማተሚያ ተዘጋጅቷል"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} ማተሚያዎች ተዘጋጅተዋል"
 
@@ -656,11 +676,16 @@ msgstr "ምንም መቃኛዎች አልተገኙም"
 msgid "1 scanner detected"
 msgstr "1 መቃኛ ተገኝቷል"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} መቃኛዎች ተገኝተዋል"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "የማተሚያ አገልግሎት በርቷል፣ {printers}፣ {scanners}።"
+
+msgid "Enable printing"
+msgstr "ህትመትን ማንቃት"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -704,6 +729,7 @@ msgstr "መደበኛ ያድርግ"
 msgid "Remove"
 msgstr "አስወግድ (_R)"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -831,6 +857,10 @@ msgstr "የጥንድ ማ"
 msgid "Refresh status"
 msgstr "ሁኔታን አድሳ"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight የመጣመሪያ PIN አልሰጠም።"
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -853,6 +883,7 @@ msgstr "Moonlight ጠፍቷል"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlightን ለመጠቀም uflinux-rds-moonlight ይጫኑ።"
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "ከ{client} የተላከ የማጣመር ጥያቄ"
 
@@ -862,12 +893,14 @@ msgstr "በMoonlight ውስጥ የሚታየው PIN"
 msgid "Enter client PIN"
 msgstr "የደንበኛውን PIN ያስገቡ"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "የ{client} ደንበኛ ፈቃድ ሰርዝ"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "የርቀት ዴስክቶፕ አገልግሎት በዚህ ስርዓት ላይ አልተጫነም።"
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "የርቀት ገጽታ ተክፍቷል፣ በቁጥር {port} ላይ ግንኙነቶችን ይቀበላል።"
 
@@ -961,6 +994,7 @@ msgstr "RemoteFX አፍቅ"
 msgid "Hardware acceleration"
 msgstr "የሃርድዌር ማፋጠን"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "የሃርድዌር አንኮደር ተገኝቷል: {device}."
 
@@ -998,6 +1032,7 @@ msgstr "ሴሽንን ያቁም"
 msgid "Native client"
 msgstr "ዋና ደንበኛ"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · ተገናኝቷል {since}"
 
@@ -1085,6 +1120,7 @@ msgstr "ቤክንድ"
 msgid "GPU screen recorder"
 msgstr "GPU ማያ ገጽ መቅጃ"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} የምስል ቅርጸቶች፣ {codecs} ኮዴኮች፣ {containers} መያዣዎች"
@@ -1113,6 +1149,47 @@ msgstr "የመያዣ መሳሪያውን ክፈት"
 
 msgid "Start a screen recording"
 msgstr "የስክሪን ቀረጻ ይጀምሩ"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "የፊደሎችን ቅርጽ እና ክፍተት ማለስላስ"
+
+msgid "Adapt text to the display automatically"
+msgstr "ጽሑፉን ለማሳያው በራስ-ሰር አስማት"
+
+msgid "Align letters to pixels for small text"
+msgstr "ለትንሽ ጽሑፍ ፊደላትን ከፒክሰሎች ጋር ያስተካክሉ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "ጽሑፍ"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "ለውጦቹ ለማየት አንዳንድ መተግበሪያዎችን እንደገና መክፈት ያስፈልጋል።"
+
+msgid "Natural"
+msgstr "ተፈጥሯዊ"
+
+msgid "Balanced"
+msgstr "ሚዛናዊ"
+
+msgid "Sharp"
+msgstr "ግልጽ"
+
+msgid "Font rendering"
+msgstr "የጽሑፍ ዓይነት ማሳየት"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "የጽሑፍ መጠን"
+
+msgid "Reset"
+msgstr "እንደገና ማስጀመር"
+
+msgid "Text preview"
+msgstr "የጽሑፍ ቅድመ ዕይታ"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "ፈጣኑ ቡናማ ጦጣ ሰነፉን ውሻ አለፈ።"
 
 msgid "Window snapping"
 msgstr "የመስኮት ማስተካከል"
@@ -1158,6 +1235,7 @@ msgstr "ይህ የራስዎን አቀማመጦች ያስወግዳል።"
 msgid "Restore"
 msgstr "መልስ"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "የ{layout} አማራጮች"
 
@@ -1203,9 +1281,6 @@ msgstr "በአግድም መስመር ክፈል"
 msgid "Position (%)"
 msgstr "አቀማመጥ (%)"
 
-msgid "Reset"
-msgstr "እንደገና ማስጀመር"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "አቀማመጦች ተለውጠዋል። ይህን አርታኢ እንደገና ክፈት።"
 
@@ -1227,7 +1302,8 @@ msgstr "የመግቢያ ማሳያ"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "ለሁሉም ሰው በአካባቢም ሆነ በMoonlight መግቢያ ላይ ተግባራዊ ነው። ቁልፍ ሲከፈት ግን የአሁኑ ተጠቃሚ ይታያል።"
+msgstr ""
+"ለሁሉም ሰው በአካባቢም ሆነ በMoonlight መግቢያ ላይ ተግባራዊ ነው። ቁልፍ ሲከፈት ግን የአሁኑ ተጠቃሚ ይታያል።"
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "የተጠቃሚ መለያዎችን በመግቢያ ማሳያ ላይ ደብቅ"
@@ -1288,7 +1364,8 @@ msgstr "ተጠቃሚ አስወግድ…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "እስከ 31 ትናንሽ ፊደላት፣ ቁጥሮች፣ የታች መስመሮች ወይም ማያያዣዎች ይጠቀሙ። በፊደል ወይም በታች መስመር ይጀምሩ።"
+msgstr ""
+"እስከ 31 ትናንሽ ፊደላት፣ ቁጥሮች፣ የታች መስመሮች ወይም ማያያዣዎች ይጠቀሙ። በፊደል ወይም በታች መስመር ይጀምሩ።"
 
 msgid "That username is already taken."
 msgstr "ይህ የተጠቃሚ ስም ቀድሞ ተወስዷል።"
@@ -1332,6 +1409,7 @@ msgstr "የይለፍ ቃሎች አይዛመዱም።"
 msgid "The current password is too long."
 msgstr "የአሁኑ የይለፍ ቃል ረጅም ሆኗል።"
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1343,6 +1421,7 @@ msgstr "እነዚህ ፋይሎች ለዘላቸው ይጠፉ?"
 msgid "Delete Files"
 msgstr "ፋይሎችን አጥፋ"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "አስተዳዳሪ ፋይሎቹን ከ{path} ማገገም ይችላል።"
 
@@ -1551,6 +1630,9 @@ msgstr "power-saver፣ balanced ወይም performance ይምረጡ"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations off ወይም auto ይምረጡ"
 
+msgid "Shown"
+msgstr "የሚታይ"
+
 msgid "Choose boot-menu show or hide"
 msgstr "የማስጀመሪያ ዝርዝር show ወይም hide ይምረጡ"
 
@@ -1664,6 +1746,7 @@ msgstr "የተጠቃሚ D-Bus ክፍለ ጊዜ አልተገኘም"
 msgid "Applications could not be loaded"
 msgstr "መተግበሪያዎች ሊጫኑ አልቻሉም"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "ቅንብሮችን መክፈት አልተቻለም፦ {error}"
 
@@ -1736,6 +1819,7 @@ msgstr "መተግበሪያዎችን ፈልግ"
 msgid "Show 1 hidden icon"
 msgstr "1 የተደበቀ አዶ አሳይ"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} የተደበቁ አዶዎችን ያሳዩ"
 
@@ -1745,6 +1829,7 @@ msgstr "የስራ አሞሌ ማስጀመሪያዎችን ማስቀመጥ አል�
 msgid "Application unavailable"
 msgstr "መተግበሪያ አይገኝም"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} ማግኘት አልተቻለም። ከመሰው ለማንጠልጣል አዶውን በቀኝ ይጫኑ።"
 
@@ -1793,6 +1878,7 @@ msgstr "Bluetooth ጠፍቷል"
 msgid "Bluetooth on"
 msgstr "Bluetooth በርቷል"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} ተገናኝተዋል"
 
@@ -1818,6 +1904,7 @@ msgid "Starting…"
 msgstr "በመጀመር ላይ…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "ሶፍትዌር  {time}"
 
@@ -1923,6 +2010,7 @@ msgid ""
 "package."
 msgstr "የቅንብሮች አገልግሎቱ ማስጀመር አልተቻለም። የሴሽኑን D-Bus እና የአገልግሎት ጥቅል ይፈትሹ።"
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "የስርዓተ ገጽታ ፈቃድ ወኪል ማስጀመር አልተቻለም፦ {error}"
 
@@ -2079,9 +2167,11 @@ msgstr "ሬ"
 msgid "No devices connected"
 msgstr "የተገናኙ መሣሪያዎች የሉም"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "ተገናኘ · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} መሣሪያዎች ተገናኝተዋል"
@@ -2096,6 +2186,7 @@ msgstr "መቀበልን ያቁም"
 msgid "Receive Files"
 msgstr "ፋይሎችን ተቀበል"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "ከ{device} ጋር መጣመር"
 
@@ -2166,6 +2257,7 @@ msgstr "ርዕስ እና ቅድመ እይታ"
 msgid "Show"
 msgstr "ያሳያ"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "የመሣሪያ ሞጁል · {module}"
 
@@ -2198,11 +2290,20 @@ msgstr "መሣሪያን"
 msgid "Send via Bluetooth"
 msgstr "በBluetooth በኩል ይላኩ"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "ለ{count} ፋይል(ዎች) የተጣመረ መሣሪያ ይምረጡ"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetooth በርዝ እና መጀመሪያ መሣሪያ አጣምር።"
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · እየተሞላ ነው"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "መሣሪያው አሁን አይገኝም"
@@ -2262,6 +2363,7 @@ msgstr "ጥንድ"
 msgid "Presets"
 msgstr "አስቀድመው የተዘጋጁ ቅንብሮች"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "መጨረሻ የተገናኘው · {time}"
 
@@ -2425,6 +2527,7 @@ msgstr "ብሩህነት"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "ሊቆጣጠር የሚቻል የጀርባ ብርሃን ወይም DDC/CI ማሳያ አልተገኘም።"
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2531,6 +2634,7 @@ msgstr "ግንኙነቱ አልተሳካም"
 msgid "Disconnected"
 msgstr "ተለያየ"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2554,6 +2658,7 @@ msgstr "ቅንብሩ የUTF-8 ጽሑፍ መሆን አለበት"
 msgid "The configuration file is too large"
 msgstr "የቅንብር ፋይሉ በጣም ትልቅ ነው"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2608,6 +2713,7 @@ msgstr "ምንም Wi-Fi ኔትወርኮች አልተገኙም"
 msgid "No wired connections"
 msgstr "የሽቦ ግንኙነቶች የሉም"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ተጨማሪ {count} ኔትወርክ አልተካተተም"
@@ -2616,6 +2722,7 @@ msgstr[1] "ተጨማሪ {count} ኔትወርኮች አልተካተቱም"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ማረጋገጫ"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "ከ{network} ጋር ተገናኝ"
 
@@ -2639,6 +2746,7 @@ msgstr "ለክፍት ኔትወርክ የይለፍ ቃሉን ባዶ አትተው�
 msgid "Connection"
 msgstr "ግንኙነት"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2713,6 +2821,7 @@ msgstr "ተጨማሪ መንገዶች…"
 msgid "Forget this connection"
 msgstr "ይህን ግንኙነት ርህራሄ"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2787,12 +2896,14 @@ msgstr "ሜትሪክ"
 msgid "Remove route"
 msgstr "መንገድ ያስወግድ"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} በ{gateway} በኩል · መለኪያ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ለዚህ በይነገጽ ንቁ መንገዶች የሉም።"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2853,6 +2964,12 @@ msgid ""
 msgstr ""
 "ከተቀመጠ በኋላ፣ በግንኙነት ዝርዝሩ በመጠቀም ያስረግጡ እና ይገናኙ። ConnMan ግንኙነቱን ይቆጣጠራል፤ iwd "
 "የተጠበቀውን ፕሮፋይል ያነባል።"
+
+msgid "IP addresses"
+msgstr "የIP አድራሻዎች"
+
+msgid "Link-local"
+msgstr "አካባቢያዊ ሊንክ"
 
 msgid "Power mode"
 msgstr "የኃይል ሁነታ"
@@ -2955,9 +3072,6 @@ msgstr "ያልታወቀ ክፍያ"
 
 msgid "Power saver"
 msgstr "የኃይል ቆጣቢ"
-
-msgid "Balanced"
-msgstr "ሚዛናዊ"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3072,10 +3186,6 @@ msgstr "የፋይል አስተዳዳሪ"
 msgid "files folders directory"
 msgstr "ፋይሎች መደርደሪያዎች ዳይሬክተሪ"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "ጽሑፍ"
-
 msgid "editor documents"
 msgstr "አርታኢ ሰነዶች"
 
@@ -3150,6 +3260,12 @@ msgstr "መግቢያ የግድግዳ ሽፋኖች ምስሎች የመግቢያ �
 
 msgid "theme dark light color scheme"
 msgstr "ጭብጥ ጨለማ ብርሃን የቀለም እቅድ"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "ፊደል ጽሑፍ ማለስላስ ማስተካከያ ተፈጥሯዊ ሚዛናዊ ግልጽ"
+
+msgid "text scaling larger smaller fonts"
+msgstr "ጽሑፍ ማጉላት ትልቅ ትንሽ ፊደሎች"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "የግድግዳ ወረቀት ዴስክቶፕ ምስል አንድ ቀለም ፎቶ"
@@ -4703,6 +4819,12 @@ msgstr "ልክ ያልሆነ ሽግግር"
 msgid "Invalid device preferences"
 msgstr "ልክ ያልሆኑ የመሣሪያ ምርጫዎች"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "የጽሑፍ መጠን በ80% እና በ200% መካከል መሆን አለበት"
+
+msgid "Text settings are unavailable"
+msgstr "የጽሑፍ ቅንብሮች አይገኙም"
+
 msgid "XML nesting limit"
 msgstr "የXML መደጋገፍ ገደብ"
 
@@ -4801,12 +4923,15 @@ msgstr "የተደበቀ ኔትወርክ አልተገኘም። ስሙን፣ ም�
 msgid "VPN is unavailable"
 msgstr "VPN አይገኝም"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · የተገደበ ግንኙነት"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "ከ{name} ጋር በመገናኘት ላይ"
 
@@ -4817,18 +4942,23 @@ msgstr "ኦዲዮ አይገኝም"
 msgid "Sound muted"
 msgstr "ድምፅ"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "ድምጽ {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ባትሪ {percent}% · በመሙላት ላይ"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ባትሪ {percent}% · በመውጣት ላይ"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ባትሪ {percent}% · ሙሉ በሙሉ ተሞልቷል"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ባትሪ {percent}% · አይሞላም"
 
@@ -5267,6 +5397,9 @@ msgstr "የመሣሪያ አድራሻው ሊያገለግል አይችልም"
 
 msgid "Choose a supported device address from the list"
 msgstr "ከዝርዝሩ ውስጥ የተደገፈ የመሣሪያ አድራሻ ይምረጡ"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "ለማተሚያው አገልግሎት የአስተዳዳሪ መዳረሻ መስጠት አልተቻለም"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS አሳሳሚውን ውድቅ አድርጎታል። አድራሻውን ያረጋግጡና እንደገና ይሞክሩ።"

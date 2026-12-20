@@ -489,14 +489,17 @@ msgstr "↑↓ Symud · Enter Dewis · Esc Canslo"
 msgid "Keyboard layout unavailable"
 msgstr "Dyluniad bysellfwrdd ar gael"
 
+msgid "Continue offline"
+msgstr "Parhau all-lein"
+
+msgid "Continue"
+msgstr "Parhau"
+
 msgid "Connect to a network"
 msgstr "Cysylltu â rhwydwaith"
 
 msgid "Network"
 msgstr "Rhwydwaith"
-
-msgid "Continue offline"
-msgstr "Parhau all-lein"
 
 msgid "Try UFlinux"
 msgstr "Rhowch gynnig ar UFlinux"
@@ -515,6 +518,12 @@ msgstr "Dychwelwch i'r gosodwr"
 
 msgid "Power"
 msgstr "Pŵer"
+
+msgid "Network setup"
+msgstr "Gosod rhwydwaith"
+
+msgid "Connecting…"
+msgstr "Yn cysylltu…"
 
 msgid "Regional preview"
 msgstr "Rhagolwg rhanbarthol"
@@ -619,9 +628,6 @@ msgstr "Cysylltiad VPN"
 msgid "Connected"
 msgstr "Wedi'i gysylltu"
 
-msgid "Connecting…"
-msgstr "Yn cysylltu…"
-
 msgid "Connection failed"
 msgstr "Methiant cysylltiad"
 
@@ -631,6 +637,7 @@ msgstr "Wedi'i ddatgysylltu"
 msgid "Remove"
 msgstr "Tynnu"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -659,6 +666,7 @@ msgstr "Rhaid i'r cyfluniad fod yn destun UTF-8"
 msgid "The configuration file is too large"
 msgstr "Mae'r ffeil gyflunio yn rhy fawr"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,6 +729,7 @@ msgstr "Ni chanfuwyd unrhyw Wi-Fi rhwydweithiau"
 msgid "No wired connections"
 msgstr "Dim cysylltiadau gwifrog"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rhwydwaith arall heb ei restru"
@@ -733,6 +742,7 @@ msgstr[5] "{count} o rwydweithiau eraill heb eu restru"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi dilysu"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Cysylltu â {network}"
 
@@ -755,6 +765,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Cysylltiad"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -832,6 +843,7 @@ msgstr "Llwybrau ychwanegol…"
 msgid "Forget this connection"
 msgstr "Anghofio'r cysylltiad hwn"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -907,12 +919,14 @@ msgstr "Metrig"
 msgid "Remove route"
 msgstr "Tynnu llwybr"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} trwy {gateway} · metrig {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nid oes llwybrau gweithredol ar gyfer yr rhyngwyneb hwn."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1086,6 +1100,12 @@ msgstr "Dewiswch arbed pwer, cydbwysedig neu berfformiad"
 msgid "Choose mitigations off or auto"
 msgstr "Dewiswch off neu auto ar gyfer mitigations"
 
+msgid "Shown"
+msgstr "Wedi'i ddangos"
+
+msgid "Hidden"
+msgstr "Cuddiedig"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Dewiswch ddangos neu guddio'r ddewislen gychwyn"
 
@@ -1108,12 +1128,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Nid yw sain ar gael"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · cysylltedd cyfyngedig"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Yn cysylltu â {name}"
 
@@ -1123,21 +1146,26 @@ msgstr "Sain ddim ar gael"
 msgid "Sound muted"
 msgstr "Sain"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Cyfaint {volume}%"
 
 msgid "External power"
 msgstr "Pŵer allanol"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batri {percent}% · yn gwefru"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batri {percent}% · yn rhyddhau gwefr"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batri {percent}% · wedi'i wefrnu'n llawn"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batri {percent}% · ddim yn gwefru"
 
@@ -1596,6 +1624,9 @@ msgstr "Nid yw cyfeiriad y ddyfais yn ddefnyddiadwy"
 msgid "Choose a supported device address from the list"
 msgstr "Dewiswch gyfeiriad dyfais a gefnogir o'r rhestr"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Methu rhoi mynediad gweinyddwr i'r gwasanaeth argraffu"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "Gwrthododd CUPS yr argranydd. Gwiriwch y cyfeiriad a cheisiwch eto."
 
@@ -1642,24 +1673,31 @@ msgid "Invalid account request."
 msgstr "Cais cyfrif annilys."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Mae'r defnyddiwr hwn wedi mewngofnodi neu â tasgau'n rhedeg. Allgofnodwch ef yn gyntaf."
+msgstr ""
+"Mae'r defnyddiwr hwn wedi mewngofnodi neu â tasgau'n rhedeg. Allgofnodwch ef "
+"yn gyntaf."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Mae'r cyfrif hwn wedi newid. Ailagorwch ef a rhowch gynnig arall arni."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Methu diweddaru'r cyfrif. Gwiriwch y rhestr ddefnyddwyr a rhowch gynnig arall arni."
+msgstr ""
+"Methu diweddaru'r cyfrif. Gwiriwch y rhestr ddefnyddwyr a rhowch gynnig "
+"arall arni."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ni ellir symud y ffolder cartref yn ddiogel. Gofynnwch i weinyddwr ei wirio."
+msgstr ""
+"Ni ellir symud y ffolder cartref yn ddiogel. Gofynnwch i weinyddwr ei wirio."
 
 msgid "Another account change is in progress."
 msgstr "Mae newid cyfrif arall ar y gweill."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Methu newid eich cyfrinair. Gwiriwch eich cyfrinair cyfredol a rhowch gynnig arall arni."
+msgstr ""
+"Methu newid eich cyfrinair. Gwiriwch eich cyfrinair cyfredol a rhowch gynnig "
+"arall arni."
 
 msgid "The new password was rejected."
 msgstr "Gwrthodwyd y cyfrinair newydd."
@@ -1669,13 +1707,17 @@ msgstr "Mae'r enw defnyddiwr neu'r ffolder cartref hwnnw eisoes yn bodoli."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Ni allwch dynnu eich cyfrif na rhoi'r gorau i'ch mynediad gweinyddol eich hun."
+msgstr ""
+"Ni allwch dynnu eich cyfrif na rhoi'r gorau i'ch mynediad gweinyddol eich "
+"hun."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Cadwch o leiaf un gweinyddwr sy'n gallu mewngofnodi."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Cafodd y defnyddiwr ei dynnu, ond mae rhai ffeiliau yn aros yn /home/.uflinux-removed/."
+msgstr ""
+"Cafodd y defnyddiwr ei dynnu, ond mae rhai ffeiliau yn aros yn /"
+"home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Gosodwch UFlinux ar y cyfrifiadur hwn"

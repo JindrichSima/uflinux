@@ -491,14 +491,17 @@ msgstr "↑↓ Hamisha · Enter Chagua · Esc Futa"
 msgid "Keyboard layout unavailable"
 msgstr "Mpangilio wa kibodi hauapatikani"
 
+msgid "Continue offline"
+msgstr "Endelea nje ya mtandao"
+
+msgid "Continue"
+msgstr "Endelea"
+
 msgid "Connect to a network"
 msgstr "Unganisha kwenye mtandao"
 
 msgid "Network"
 msgstr "Mtandao"
-
-msgid "Continue offline"
-msgstr "Endelea nje ya mtandao"
 
 msgid "Try UFlinux"
 msgstr "Jaribu UFlinux"
@@ -517,6 +520,12 @@ msgstr "Rudi kwa msakinishaji"
 
 msgid "Power"
 msgstr "Nguvu"
+
+msgid "Network setup"
+msgstr "Mipangilio ya mtandao"
+
+msgid "Connecting…"
+msgstr "Inaunganisha…"
 
 msgid "Regional preview"
 msgstr "Onyesho la awali la kikanda"
@@ -621,9 +630,6 @@ msgstr "Miunganisho ya VPN"
 msgid "Connected"
 msgstr "Imeunganishwa"
 
-msgid "Connecting…"
-msgstr "Inaunganisha…"
-
 msgid "Connection failed"
 msgstr "Muunganisho umeshindwa"
 
@@ -633,6 +639,7 @@ msgstr "Imetenganishwa"
 msgid "Remove"
 msgstr "Ondoa"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -661,6 +668,7 @@ msgstr "Usanidi lazima uwe maandishi ya UTF-8"
 msgid "The configuration file is too large"
 msgstr "Faili ya usanidi ni kubwa mno"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -725,6 +733,7 @@ msgstr "Hakuna mitandao Wi-Fi iliyopatikana"
 msgid "No wired connections"
 msgstr "Hakuna miunganisho ya waya"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Mitandao {count} zaidi haijaorodheshwa"
@@ -733,6 +742,7 @@ msgstr[1] "Mitandao {count} zaidi haijaorodheshwa"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi uthibitishaji"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Unganisha kwenye {network}"
 
@@ -754,6 +764,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Muunganiko"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -831,6 +842,7 @@ msgstr "Njia za ziada…"
 msgid "Forget this connection"
 msgstr "Sahau muunganisho huu"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -905,12 +917,14 @@ msgstr "Kipimo"
 msgid "Remove route"
 msgstr "Ondoa njia"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} kupitia {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Hakuna njia zinazofanya kazi kwa kiolesura hiki."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1082,6 +1096,12 @@ msgstr "Chagua kuokoa nguvu, sawia au utendaji"
 msgid "Choose mitigations off or auto"
 msgstr "Chagua mitigations off au auto"
 
+msgid "Shown"
+msgstr "Onyesha"
+
+msgid "Hidden"
+msgstr "Imefichwa"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Chagua kuonyesha au kuficha menyu ya kuanzisha"
 
@@ -1104,12 +1124,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Sauti haipatikani"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · muunganisho uliopunguzwa"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Inaunganisha kwa {name}"
 
@@ -1119,21 +1142,26 @@ msgstr "Sauti haipatikani"
 msgid "Sound muted"
 msgstr "Sauti"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Kiwango cha sauti {volume}%"
 
 msgid "External power"
 msgstr "Nishati ya nje"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Betri {percent}% · inachajiwa"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Betri {percent}% · inatoa chaji"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Betri {percent}% · imejaa"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Betri {percent}% · hachajiwi"
 
@@ -1590,6 +1618,9 @@ msgstr "Anwani ya kifaa haiwezi kutumika"
 msgid "Choose a supported device address from the list"
 msgstr "Chagua anwani ya kifaa inayoungwa mkono kutoka kwenye orodha"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Haikuweza kupa huduma ya uchapishaji ufikiaji wa msimamizi"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS ilikataa kichapishi. Angalia anwani ujaribu tena."
 
@@ -1637,24 +1668,29 @@ msgid "Invalid account request."
 msgstr "Ombi batili la akaunti."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Mtumiaji huyu ameingia au ana kazi zinazoendelea. Mtoe nje ya akaunti kwanza."
+msgstr ""
+"Mtumiaji huyu ameingia au ana kazi zinazoendelea. Mtoe nje ya akaunti kwanza."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Akaunti hii imebadilishwa. Ifungue upya na ujaribu tena."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Haikuwezekana kusasisha akaunti. Angalia orodha ya watumiaji na ujaribu tena."
+msgstr ""
+"Haikuwezekana kusasisha akaunti. Angalia orodha ya watumiaji na ujaribu tena."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Folda ya nyumbani haiwezi kuhamishwa kwa usalama. Mwombe msimamizi aikague."
+msgstr ""
+"Folda ya nyumbani haiwezi kuhamishwa kwa usalama. Mwombe msimamizi aikague."
 
 msgid "Another account change is in progress."
 msgstr "Mabadiliko mengine ya akaunti yanaendelea."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Haikuwezekana kubadilisha nenosiri lako. Angalia nenosiri lako la sasa na ujaribu tena."
+msgstr ""
+"Haikuwezekana kubadilisha nenosiri lako. Angalia nenosiri lako la sasa na "
+"ujaribu tena."
 
 msgid "The new password was rejected."
 msgstr "Nenosiri jipya likakataliwa."
@@ -1670,7 +1706,9 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Weka angalau msimamizi mmoja anayeweza kuingia."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Mtumiaji alionolewa, lakini baadhi ya faili zimebaki kwenye /home/.uflinux-removed/."
+msgstr ""
+"Mtumiaji alionolewa, lakini baadhi ya faili zimebaki kwenye /home/.uflinux-"
+"removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Sakinisha UFlinux kwenye kompyuta hii"

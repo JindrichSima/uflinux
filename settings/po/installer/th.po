@@ -480,14 +480,17 @@ msgstr "↑↓ เลื่อน · Enter เลือก · Esc ยกเล�
 msgid "Keyboard layout unavailable"
 msgstr "การจัดวางแป้นพิมพ์ไม่พร้อมใช้งาน"
 
+msgid "Continue offline"
+msgstr "ดำเนินการต่อแบบออฟไลน์"
+
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
 msgid "Connect to a network"
 msgstr "เชื่อมต่อเครือข่าย"
 
 msgid "Network"
 msgstr "เครือข่าย"
-
-msgid "Continue offline"
-msgstr "ดำเนินการต่อแบบออฟไลน์"
 
 msgid "Try UFlinux"
 msgstr "ลองใช้ UFlinux"
@@ -506,6 +509,12 @@ msgstr "กลับไปยังโปรแกรมติดตั้ง"
 
 msgid "Power"
 msgstr "พลังงาน"
+
+msgid "Network setup"
+msgstr "การตั้งค่าเครือข่าย"
+
+msgid "Connecting…"
+msgstr "กำลังเชื่อมต่อ…"
 
 msgid "Regional preview"
 msgstr "ตัวอย่างภูมิภาค"
@@ -610,9 +619,6 @@ msgstr "การเชื่อมต่อ VPN"
 msgid "Connected"
 msgstr "เชื่อมต่อแล้ว"
 
-msgid "Connecting…"
-msgstr "กำลังเชื่อมต่อ…"
-
 msgid "Connection failed"
 msgstr "เชื่อมต่อไม่สำเร็จ"
 
@@ -622,6 +628,7 @@ msgstr "การเชื่อมต่อถูกตัด"
 msgid "Remove"
 msgstr "ลบออก"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -649,6 +656,7 @@ msgstr "การกำหนดค่าต้องเป็นข้อคว
 msgid "The configuration file is too large"
 msgstr "ไฟล์การกำหนดค่ามีขนาดใหญ่เกินไป"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -709,6 +717,7 @@ msgstr "ไม่พบเครือข่าย Wi-Fi"
 msgid "No wired connections"
 msgstr "ไม่มีการเชื่อมต่อแบบมีสาย"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "เครือข่ายอีก {count} เครือข่ายไม่อยู่ในรายการ"
@@ -716,6 +725,7 @@ msgstr[0] "เครือข่ายอีก {count} เครือข่า
 msgid "Wi-Fi authentication"
 msgstr "การยืนยันตัวตน Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "เชื่อมต่อกับ {network}"
 
@@ -736,6 +746,7 @@ msgstr "เว้นรหัสผ่านว่างไว้สำหรั
 msgid "Connection"
 msgstr "การเชื่อมต่อ"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -811,6 +822,7 @@ msgstr "เส้นทางเพิ่มเติม…"
 msgid "Forget this connection"
 msgstr "ลืมการเชื่อมต่อนี้"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -885,12 +897,14 @@ msgstr "เมตริก"
 msgid "Remove route"
 msgstr "ลบเส้นทางออก"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} ผ่าน {gateway} · เมตริก {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ไม่มีเส้นทางที่ใช้งานอยู่สำหรับอินเทอร์เฟซนี้"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1061,6 +1075,12 @@ msgstr "เลือกประหยัดพลังงาน สมดุ�
 msgid "Choose mitigations off or auto"
 msgstr "เลือก mitigations เป็น off หรือ auto"
 
+msgid "Shown"
+msgstr "แสดง"
+
+msgid "Hidden"
+msgstr "ซ่อน"
+
 msgid "Choose boot-menu show or hide"
 msgstr "เลือกแสดงหรือซ่อนเมนูบูต"
 
@@ -1081,12 +1101,15 @@ msgstr "ไม่พบเครือข่ายที่ซ่อนอยู
 msgid "VPN is unavailable"
 msgstr "เสียงไม่พร้อมใช้งาน"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · การเชื่อมต่อจำกัด"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "กำลังเชื่อมต่อกับ {name}"
 
@@ -1096,21 +1119,26 @@ msgstr "ไม่มีเสียงใช้งาน"
 msgid "Sound muted"
 msgstr "เสียง"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "ระดับเสียง {volume}%"
 
 msgid "External power"
 msgstr "ไฟภายนอก"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "แบตเตอรี่ {percent}% · กำลังชาร์จ"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "แบตเตอรี่ {percent}% · กำลังคายประจุ"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "แบตเตอรี่ {percent}% · ชาร์จเต็ม"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "แบตเตอรี่ {percent}% · ไม่ได้ชาร์จ"
 
@@ -1558,6 +1586,9 @@ msgstr "ใช้แอดเดรสอุปกรณ์นี้ไม่ไ
 
 msgid "Choose a supported device address from the list"
 msgstr "เลือกแอดเดรสอุปกรณ์ที่รองรับจากรายการ"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "ไม่สามารถมอบสิทธิ์ผู้ดูแลให้กับบริการพิมพ์ได้"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS ปฏิเสธเครื่องพิมพ์ ตรวจสอบแอดเดรสแล้วลองอีกครั้ง"

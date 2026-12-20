@@ -162,9 +162,7 @@ msgid "Erase disk and install UFlinux"
 msgstr "Apagar o disco e instalar UFlinux"
 
 msgid "System and home share available space on separate XFS thin volumes."
-msgstr ""
-"O sistema e o home compartilham espaço disponível em volumes finos XFS "
-"separados."
+msgstr "O sistema e o home compartilham espaço disponível em volumes finos XFS separados."
 
 msgid "Boot layout"
 msgstr "Layout de inicialização"
@@ -207,9 +205,7 @@ msgstr "Nenhum"
 msgid ""
 "UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
 "stock kernel stays available in the boot menu."
-msgstr ""
-"O UFLinux baixará o driver NVIDIA. Reinicie após a configuração para usá-lo. "
-"O kernel padrão permanece disponível no menu de inicialização."
+msgstr "O UFLinux baixará o driver NVIDIA. Reinicie após a configuração para usá-lo. O kernel padrão permanece disponível no menu de inicialização."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -492,14 +488,17 @@ msgstr "↑↓ Mover · Enter Selecionar · Esc Cancelar"
 msgid "Keyboard layout unavailable"
 msgstr "Layout de teclado indisponível"
 
+msgid "Continue offline"
+msgstr "Continuar sem conexão"
+
+msgid "Continue"
+msgstr "Continuar"
+
 msgid "Connect to a network"
 msgstr "Conectar-se a uma rede"
 
 msgid "Network"
 msgstr "Rede"
-
-msgid "Continue offline"
-msgstr "Continuar sem conexão"
 
 msgid "Try UFlinux"
 msgstr "Experimentar UFlinux"
@@ -518,6 +517,12 @@ msgstr "Voltar ao instalador"
 
 msgid "Power"
 msgstr "Energia"
+
+msgid "Network setup"
+msgstr "Configuração da rede"
+
+msgid "Connecting…"
+msgstr "Conectando…"
 
 msgid "Regional preview"
 msgstr "Pré-visualização regional"
@@ -624,9 +629,6 @@ msgstr "Conexão VPN"
 msgid "Connected"
 msgstr "Conectado"
 
-msgid "Connecting…"
-msgstr "Conectando…"
-
 msgid "Connection failed"
 msgstr "Falha na ligação"
 
@@ -636,12 +638,11 @@ msgstr "Desconectado"
 msgid "Remove"
 msgstr "Remover"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
-msgstr ""
-"{profile} será removida da lista. O ficheiro que importou fica onde está, "
-"pelo que pode adicioná-lo novamente."
+msgstr "{profile} será removida da lista. O ficheiro que importou fica onde está, pelo que pode adicioná-lo novamente."
 
 msgid "Remove this VPN connection?"
 msgstr "Remover esta ligação VPN?"
@@ -664,12 +665,11 @@ msgstr "A configuração tem de ser texto UTF-8"
 msgid "The configuration file is too large"
 msgstr "O ficheiro de configuração é demasiado grande"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
-msgstr ""
-"{error}; esperava-se uma configuração de cliente WireGuard com [Interface] e "
-"[Peer]"
+msgstr "{error}; esperava-se uma configuração de cliente WireGuard com [Interface] e [Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Confirmar conexão VPN"
@@ -727,6 +727,7 @@ msgstr "Nenhuma rede Wi-Fi encontrada"
 msgid "No wired connections"
 msgstr "Nenhuma conexão cabeada"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Mais {count} rede não está listada"
@@ -736,6 +737,7 @@ msgstr[2] "Mais {count} redes não estão listadas"
 msgid "Wi-Fi authentication"
 msgstr "Autenticação Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Conectar a {network}"
 
@@ -757,14 +759,12 @@ msgstr ""
 msgid "Connection"
 msgstr "Ligação"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
 "DNS: {dns}"
-msgstr ""
-"IPv4 atual: {v4}\n"
-"IPv6 atual: {v6}\n"
-"DNS: {dns}"
+msgstr "IPv4 atual: {v4}\nIPv6 atual: {v6}\nDNS: {dns}"
 
 msgid "Unavailable"
 msgstr "Indisponível"
@@ -833,12 +833,11 @@ msgstr "Rotas adicionais…"
 msgid "Forget this connection"
 msgstr "Esquecer esta conexão"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
-msgstr ""
-"{network} será esquecida, juntamente com a palavra-passe guardada para ela. "
-"Terá de a introduzir novamente para se voltar a ligar."
+msgstr "{network} será esquecida, juntamente com a palavra-passe guardada para ela. Terá de a introduzir novamente para se voltar a ligar."
 
 msgid "Automatic (DHCP)"
 msgstr "Automático (DHCP)"
@@ -907,18 +906,18 @@ msgstr "Métrica"
 msgid "Remove route"
 msgstr "Remover rota"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · métrica {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nenhuma rota ativa para esta interface."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
-msgstr ""
-"Rotas ativas:\n"
-"{routes}"
+msgstr "Rotas ativas:\n{routes}"
 
 msgid "Choose file…"
 msgstr "Escolher arquivo…"
@@ -1001,9 +1000,7 @@ msgid "Invalid ConnMan connection list"
 msgstr "Lista de ligações VPN inválida"
 
 msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
-msgstr ""
-"Não existe nenhum dispositivo Wi-Fi disponível. Verifique o interruptor de "
-"hardware ou o firmware."
+msgstr "Não existe nenhum dispositivo Wi-Fi disponível. Verifique o interruptor de hardware ou o firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Ative o Wi-Fi antes de procurar dispositivos"
@@ -1086,6 +1083,12 @@ msgstr "Escolha power-saver, balanced ou performance"
 msgid "Choose mitigations off or auto"
 msgstr "Escolha mitigations off ou auto"
 
+msgid "Shown"
+msgstr "Mostrado"
+
+msgid "Hidden"
+msgstr "Oculto"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Escolha mostrar ou ocultar o menu de arranque"
 
@@ -1108,12 +1111,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "O áudio não está disponível"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · conectividade limitada"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "A ligar a {name}"
 
@@ -1123,21 +1129,26 @@ msgstr "Áudio indisponível"
 msgid "Sound muted"
 msgstr "Som"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
 msgid "External power"
 msgstr "Alimentação externa"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · a carregar"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · a descarregar"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · totalmente carregada"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · não está a carregar"
 
@@ -1301,8 +1312,7 @@ msgid "Unsupported enterprise method"
 msgstr "Método empresarial não suportado"
 
 msgid "A CA certificate and authentication-server domain are required"
-msgstr ""
-"É necessário um certificado de AC e um domínio do servidor de autenticação"
+msgstr "É necessário um certificado de AC e um domínio do servidor de autenticação"
 
 msgid "Invalid enterprise credential field"
 msgstr "Campo de credenciais empresariais inválido"
@@ -1338,8 +1348,7 @@ msgid "Boot configuration is busy"
 msgstr "A configuração de arranque está ocupada"
 
 msgid "The boot partition could not be found, or it is mounted read-only"
-msgstr ""
-"A partição de arranque não foi encontrada, ou está montada apenas em leitura"
+msgstr "A partição de arranque não foi encontrada, ou está montada apenas em leitura"
 
 msgid "The boot entries disagree about the mitigation setting"
 msgstr "As entradas de arranque estão em desacordo sobre a opção de mitigação"
@@ -1354,8 +1363,7 @@ msgid "The boot entries disagree about the boot menu"
 msgstr "As entradas de arranque estão em desacordo sobre o menu de arranque"
 
 msgid "The boot entries were written before the menu could be hidden"
-msgstr ""
-"As entradas de arranque foram escritas antes de o menu poder ser ocultado"
+msgstr "As entradas de arranque foram escritas antes de o menu poder ser ocultado"
 
 msgid "The boot entries do not record a boot menu setting"
 msgstr "As entradas de arranque não registam nenhuma opção do menu de arranque"
@@ -1405,9 +1413,7 @@ msgstr "O monitor devolveu um intervalo de brilho inválido"
 msgid ""
 "The monitor did not return a complete capabilities list. Common controls are "
 "checked directly."
-msgstr ""
-"O monitor não devolveu uma lista completa de funcionalidades. Os controlos "
-"habituais são verificados diretamente."
+msgstr "O monitor não devolveu uma lista completa de funcionalidades. Os controlos habituais são verificados diretamente."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "O monitor não expõe um controlo gravável para esta funcionalidade"
@@ -1476,9 +1482,7 @@ msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Não foi possível encontrar a entrada de arranque NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
-msgstr ""
-"As entradas de arranque da NVIDIA contêm um destino de desbloqueio de GPU "
-"inválido"
+msgstr "As entradas de arranque da NVIDIA contêm um destino de desbloqueio de GPU inválido"
 
 msgid "The GPU unlock module is inactive"
 msgstr "O módulo de desbloqueio da GPU está inativo"
@@ -1525,9 +1529,7 @@ msgstr "O kernel recusou a alteração do relógio"
 msgid ""
 "Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
 "an open network"
-msgstr ""
-"Use um SSID de 1–32 bytes e uma frase passe de 8–63 caracteres, ou nenhuma "
-"frase passe numa rede aberta"
+msgstr "Use um SSID de 1–32 bytes e uma frase passe de 8–63 caracteres, ou nenhuma frase passe numa rede aberta"
 
 msgid "Unknown operation"
 msgstr "Operação desconhecida"
@@ -1566,9 +1568,7 @@ msgid "TLP did not report the requested power profile"
 msgstr "O TLP não comunicou o perfil de energia pedido"
 
 msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
-msgstr ""
-"A suspensão não está disponível neste sistema; escolha Encerrar ou Não fazer "
-"nada"
+msgstr "A suspensão não está disponível neste sistema; escolha Encerrar ou Não fazer nada"
 
 msgid "Suspend is unavailable on this system"
 msgstr "A suspensão não está disponível neste sistema"
@@ -1589,15 +1589,16 @@ msgid "A printer name must start with a letter or a digit"
 msgstr "O nome da impressora deve começar por uma letra ou um algarismo"
 
 msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
-msgstr ""
-"Use apenas letras, algarismos, ponto, sublinhado ou hífen num nome de "
-"impressora"
+msgstr "Use apenas letras, algarismos, ponto, sublinhado ou hífen num nome de impressora"
 
 msgid "The device address is not usable"
 msgstr "O endereço do dispositivo não é utilizável"
 
 msgid "Choose a supported device address from the list"
 msgstr "Escolha da lista um endereço de dispositivo suportado"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "Não foi possível conceder acesso de administrador ao serviço de impressão"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "O CUPS recusou a impressora. Verifique o endereço e tente novamente."

@@ -490,14 +490,17 @@ msgstr "↑↓ Pomeraj · Enter Izaberi · Esc Ot_kaži"
 msgid "Keyboard layout unavailable"
 msgstr "Raspored tastature nije dostupan"
 
+msgid "Continue offline"
+msgstr "Nastavi bez mreže"
+
+msgid "Continue"
+msgstr "Nastavi"
+
 msgid "Connect to a network"
 msgstr "Povezi se na mrežu"
 
 msgid "Network"
 msgstr "Mreža"
-
-msgid "Continue offline"
-msgstr "Nastavi bez mreže"
 
 msgid "Try UFlinux"
 msgstr "Probaj UFlinux"
@@ -516,6 +519,12 @@ msgstr "Nazad na program za instalaciju"
 
 msgid "Power"
 msgstr "Napajanje"
+
+msgid "Network setup"
+msgstr "Podešavanje mreže"
+
+msgid "Connecting…"
+msgstr "Povezivanje…"
 
 msgid "Regional preview"
 msgstr "Pregled regiona"
@@ -622,9 +631,6 @@ msgstr "VPN povezivanje"
 msgid "Connected"
 msgstr "Povezano"
 
-msgid "Connecting…"
-msgstr "Povezivanje…"
-
 msgid "Connection failed"
 msgstr "Povezivanje nije uspelo"
 
@@ -634,6 +640,7 @@ msgstr "Isključeno"
 msgid "Remove"
 msgstr "Ukloni"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -662,6 +669,7 @@ msgstr "Konfiguracija mora biti UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Datoteka konfiguracije je prevelika"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -724,6 +732,7 @@ msgstr "Nije pronađen nijedan Wi-Fi mreža"
 msgid "No wired connections"
 msgstr "Nema kablovskih povezivanja"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Još {count} mreža nije na listi"
@@ -733,6 +742,7 @@ msgstr[2] "Još {count} mreža nije na listi"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikacija"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Povezi se na {network}"
 
@@ -754,6 +764,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Veza"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -830,6 +841,7 @@ msgstr "Dodatne rute…"
 msgid "Forget this connection"
 msgstr "Zaboravi ovu vezu"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -904,12 +916,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Ukloni rutu"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} preko {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nema aktivnih ruta za ovo sučelje."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1083,6 +1097,12 @@ msgstr "Izaberite power-saver, balanced ili performance"
 msgid "Choose mitigations off or auto"
 msgstr "Izaberite mitigations off ili auto"
 
+msgid "Shown"
+msgstr "Prikazano"
+
+msgid "Hidden"
+msgstr "Skriveno"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Izaberite prikazivanje ili skrivanje menija za podizanje"
 
@@ -1105,12 +1125,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Zvuk nije dostupan"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ograničena povezanost"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Povezujem se sa {name}"
 
@@ -1120,21 +1143,26 @@ msgstr "Zvuk nije dostupan"
 msgid "Sound muted"
 msgstr "Zvuk"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Jačina zvuka {volume}%"
 
 msgid "External power"
 msgstr "Spoljašnje napajanje"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterija {percent}% · puni se"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterija {percent}% · prazni se"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterija {percent}% · potpuno napunjena"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterija {percent}% · ne puni se"
 
@@ -1593,6 +1621,9 @@ msgstr "Adresa uređaja se ne može koristiti"
 msgid "Choose a supported device address from the list"
 msgstr "Izaberite podržanu adresu uređaja sa spiska"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Nije uspelo davanje administratorskog pristupa usluzi štampanja"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS je odbio štampač. Proverite adresu i pokušajte ponovo."
 
@@ -1645,18 +1676,23 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "Ovaj nalog je promenjen. Ponovo ga otvori i pokušaj ponovo."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Nisam mogao da ažuriram nalog. Proveri spisak korisnika i pokušaj ponovo."
+msgstr ""
+"Nisam mogao da ažuriram nalog. Proveri spisak korisnika i pokušaj ponovo."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Lična fascikla ne može bezbedno da se premesti. Traži od administratora da je proveri."
+msgstr ""
+"Lična fascikla ne može bezbedno da se premesti. Traži od administratora da "
+"je proveri."
 
 msgid "Another account change is in progress."
 msgstr "Još jedna izmena naloga je u toku."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Nisam mogao da promenim tvoju lozinku. Proveri trenutnu lozinku i pokušaj ponovo."
+msgstr ""
+"Nisam mogao da promenim tvoju lozinku. Proveri trenutnu lozinku i pokušaj "
+"ponovo."
 
 msgid "The new password was rejected."
 msgstr "Nova lozinka je odbijena."
@@ -1666,13 +1702,15 @@ msgstr "To korisničko ime ili lična fascikla već postoji."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Ne možeš ukloniti sopstveni nalog niti se odreći administratorskih prava."
+msgstr ""
+"Ne možeš ukloniti sopstveni nalog niti se odreći administratorskih prava."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Zadrži bar jednog administratora koji može da se prijavi."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Korisnik je uklonjen, ali neke datoteke ostaju u /home/.uflinux-removed/."
+msgstr ""
+"Korisnik je uklonjen, ali neke datoteke ostaju u /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Instaliraj UFlinux na ovom računaru"

@@ -492,14 +492,17 @@ msgstr "↑↓ Movu · Enigu Elektu · Esc Nuligu"
 msgid "Keyboard layout unavailable"
 msgstr "Klavara aranĝo ne disponeblas"
 
+msgid "Continue offline"
+msgstr "Daŭrigi senrete"
+
+msgid "Continue"
+msgstr "Daŭrigi"
+
 msgid "Connect to a network"
 msgstr "Konektiĝu al reto"
 
 msgid "Network"
 msgstr "Reto"
-
-msgid "Continue offline"
-msgstr "Daŭrigi senrete"
 
 msgid "Try UFlinux"
 msgstr "Provu UFlinux"
@@ -518,6 +521,12 @@ msgstr "Reen al la instalilo"
 
 msgid "Power"
 msgstr "Elektro"
+
+msgid "Network setup"
+msgstr "Reta agordo"
+
+msgid "Connecting…"
+msgstr "Konektiĝante…"
 
 msgid "Regional preview"
 msgstr "Regiona antaŭrigardo"
@@ -623,9 +632,6 @@ msgstr "VPN-konekto"
 msgid "Connected"
 msgstr "Konektita"
 
-msgid "Connecting…"
-msgstr "Konektiĝante…"
-
 msgid "Connection failed"
 msgstr "Konekto malsukcesis"
 
@@ -635,6 +641,7 @@ msgstr "Malkunligita"
 msgid "Remove"
 msgstr "Forigi"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -663,6 +670,7 @@ msgstr "La agordo devas esti UTF-8-teksto"
 msgid "The configuration file is too large"
 msgstr "La agordodosiero estas tro granda"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -725,6 +733,7 @@ msgstr "Neniu Wi-Fi reto trovita"
 msgid "No wired connections"
 msgstr "Neniu drata konekto"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ankoraŭ {count} reto ne estas listigita"
@@ -733,6 +742,7 @@ msgstr[1] "Ankoraŭ {count} retoj ne estas listigitaj"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi aŭtentikigo"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Konekti al {network}"
 
@@ -755,6 +765,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Konekto"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -830,6 +841,7 @@ msgstr "Pliaj itineroj…"
 msgid "Forget this connection"
 msgstr "Forgesu ĉi tiun konekton"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -904,12 +916,14 @@ msgstr "Metriko"
 msgid "Remove route"
 msgstr "Forigu itineron"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} tra {gateway} · metriko {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Neniu aktivaj itineroj por ĉi tiu interfaco."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1083,6 +1097,12 @@ msgstr "Elektu energioŝparon, ekvilibron aŭ plenumforton"
 msgid "Choose mitigations off or auto"
 msgstr "Elektu off aŭ auto por mitigations"
 
+msgid "Shown"
+msgstr "Montrita"
+
+msgid "Hidden"
+msgstr "Kaŝita"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Elektu montri aŭ kaŝi la praŝargan menuon"
 
@@ -1105,12 +1125,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Sono ne haveblas"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · limigita konekteco"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Konektas al {name}"
 
@@ -1120,21 +1143,26 @@ msgstr "Sono ne disponeblas"
 msgid "Sound muted"
 msgstr "Sono"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Laŭto {volume}%"
 
 msgid "External power"
 msgstr "Ekstera elektroprovizo"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterio {percent}% · ŝargasante"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterio {percent}% · malŝargasante"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterio {percent}% · plene ŝargita"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterio {percent}% · ne ŝargasante"
 
@@ -1589,6 +1617,9 @@ msgstr "La adreso de la aparato ne uzeblas"
 msgid "Choose a supported device address from the list"
 msgstr "Elektu subtenatan adreson de aparato el la listo"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Ne eblis doni administran aliron al la presa servo"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS rifuzis la printilon. Kontrolu la adreson kaj reprovu."
 
@@ -1635,24 +1666,31 @@ msgid "Invalid account request."
 msgstr "Nevalida konta peto."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Ĉi tiu uzanto estas ensalutinta aŭ havas rulantiĝantajn taskojn. Unue adiaŭigu tiun uzanton."
+msgstr ""
+"Ĉi tiu uzanto estas ensalutinta aŭ havas rulantiĝantajn taskojn. Unue "
+"adiaŭigu tiun uzanton."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Tiu konto ŝanĝiĝis. Malfermu ĝin denove kaj provu denove."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Ne eblis ĝisdatigi la konton. Kontrolu la uzantoliston kaj provu denove."
+msgstr ""
+"Ne eblis ĝisdatigi la konton. Kontrolu la uzantoliston kaj provu denove."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "La hejma dosierujo ne povas esti movebla senrice. Petu administranton kontroli ĝin."
+msgstr ""
+"La hejma dosierujo ne povas esti movebla senrice. Petu administranton "
+"kontroli ĝin."
 
 msgid "Another account change is in progress."
 msgstr "Alia ŝanĝo de konto estas okazanta."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Ne eblis ŝanĝi vian pasvorton. Kontrolu vian nunan pasvorton kaj provu denove."
+msgstr ""
+"Ne eblis ŝanĝi vian pasvorton. Kontrolu vian nunan pasvorton kaj provu "
+"denove."
 
 msgid "The new password was rejected."
 msgstr "La nova pasvorto estis rifuzita."
@@ -1662,13 +1700,15 @@ msgstr "Tiu uzantonomo aŭ hejma dosierujo jam ekzistas."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Vi ne povas forigi vian konton aŭ rezigni viajn administrantajn rajtojn."
+msgstr ""
+"Vi ne povas forigi vian konton aŭ rezigni viajn administrantajn rajtojn."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Tenu almenaŭ unu administranton, kiu povas ensaluti."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "La uzanto estis forigita, sed iuj dosieroj restas en /home/.uflinux-removed/."
+msgstr ""
+"La uzanto estis forigita, sed iuj dosieroj restas en /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Instalu UFlinux sur ĉi tiu komputilo"

@@ -493,14 +493,17 @@ msgstr "↑↓ Liiguta · Enter Vali · Esc Loobu"
 msgid "Keyboard layout unavailable"
 msgstr "Klaviatuurilahendus ei ole saadaval"
 
+msgid "Continue offline"
+msgstr "Jätka võrguta"
+
+msgid "Continue"
+msgstr "Jätka"
+
 msgid "Connect to a network"
 msgstr "Ühendu võrguga"
 
 msgid "Network"
 msgstr "Võrk"
-
-msgid "Continue offline"
-msgstr "Jätka võrguta"
 
 msgid "Try UFlinux"
 msgstr "Proovi UFlinux"
@@ -519,6 +522,12 @@ msgstr "Tagasi paigaldusprogrammi"
 
 msgid "Power"
 msgstr "Toide"
+
+msgid "Network setup"
+msgstr "Võrgu häälestamine"
+
+msgid "Connecting…"
+msgstr "Ühendamine…"
 
 msgid "Regional preview"
 msgstr "Piirkonna eelvaade"
@@ -623,9 +632,6 @@ msgstr "VPN-ühendus"
 msgid "Connected"
 msgstr "Ühendatud"
 
-msgid "Connecting…"
-msgstr "Ühendamine…"
-
 msgid "Connection failed"
 msgstr "Ühendumine nurjus"
 
@@ -635,6 +641,7 @@ msgstr "Ühendus katkestatud"
 msgid "Remove"
 msgstr "Eemalda"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -663,6 +670,7 @@ msgstr "Seadistus peab olema UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Seadistusfail on liiga suur"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -727,6 +735,7 @@ msgstr "Wi-Fi võrgu ei leitud"
 msgid "No wired connections"
 msgstr "Ühendusi pole"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Veel {count} võrk ei ole nimekirjas"
@@ -735,6 +744,7 @@ msgstr[1] "Veel {count} võrku ei ole nimekirjas"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentimine"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Ühendu võrguga {network}"
 
@@ -755,6 +765,7 @@ msgstr "Ava võrgu jaoks jäta parool tühjaks. Täpne võrgu nimi on nõutav."
 msgid "Connection"
 msgstr "Ühendus"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -831,6 +842,7 @@ msgstr "Lisarooted…"
 msgid "Forget this connection"
 msgstr "Unusta see ühendus"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -905,12 +917,14 @@ msgstr "Mõõdik"
 msgid "Remove route"
 msgstr "Eemalda marsruut"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · meeter {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Selle liidesel pole aktiivseid marsruute."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1084,6 +1098,12 @@ msgstr "Vali voolusääst, tasakaalustatud või jõudlus"
 msgid "Choose mitigations off or auto"
 msgstr "Vali mitigations väärtuseks off või auto"
 
+msgid "Shown"
+msgstr "Nähtav"
+
+msgid "Hidden"
+msgstr "Peidetud"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Vali alglaadimismeenüü kuvamine või peitmine"
 
@@ -1106,12 +1126,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Heli pole saadaval"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · piiratud ühendus"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ühendamine: {name}"
 
@@ -1121,21 +1144,26 @@ msgstr "Heli pole saadaval"
 msgid "Sound muted"
 msgstr "Heli"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Helitugevus {volume}%"
 
 msgid "External power"
 msgstr "Väline toide"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Aku {percent}% · laadimine"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Aku {percent}% · tühjenemine"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Aku {percent}% · täielikult laetud"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Aku {percent}% · ei lae"
 
@@ -1594,6 +1622,9 @@ msgstr "Seadme aadress ei ole kasutatav"
 msgid "Choose a supported device address from the list"
 msgstr "Vali loendist toetatud seadme aadress"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Trükkimisteenusele ei saanud halduri õigusi anda"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS keeldus printeriga. Kontrolli aadressi ja proovi uuesti."
 
@@ -1640,24 +1671,30 @@ msgid "Invalid account request."
 msgstr "Vigane kontopäring."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "See kasutaja on sisse loginud või tal on töös ülesanded. Enne seda peab ta välja logima."
+msgstr ""
+"See kasutaja on sisse loginud või tal on töös ülesanded. Enne seda peab ta "
+"välja logima."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Seda kontot on muudetud. Ava see uuesti ja proovi veelkord."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Konto uuendamine ebaõnnestus. Kontrolli kasutajate loendit ja proovi uuesti."
+msgstr ""
+"Konto uuendamine ebaõnnestus. Kontrolli kasutajate loendit ja proovi uuesti."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Kodukataloogi ei saa turvaliselt liigutada. Palu administraatoril seda kontrollida."
+msgstr ""
+"Kodukataloogi ei saa turvaliselt liigutada. Palu administraatoril seda "
+"kontrollida."
 
 msgid "Another account change is in progress."
 msgstr "Teine konto muutmine on käsil."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Parooli muutmine ebaõnnestus. Kontrolli praegust parooli ja proovi uuesti."
+msgstr ""
+"Parooli muutmine ebaõnnestus. Kontrolli praegust parooli ja proovi uuesti."
 
 msgid "The new password was rejected."
 msgstr "Uus parool lükati tagasi."
@@ -1673,7 +1710,8 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Jäta alles vähemalt üks administraator, kes saab sisse logida."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Kasutaja eemaldati, kuid mõned failid jäid kohta /home/.uflinux-removed/."
+msgstr ""
+"Kasutaja eemaldati, kuid mõned failid jäid kohta /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Paigalda UFlinux sellele arvutile"
@@ -1726,9 +1764,6 @@ msgstr "Paigalda UFlinux sellele arvutile"
 #~ msgstr ""
 #~ "Seadistamine on teisel konsoolil aktiivne. Lõpeta seal või naase "
 #~ "tervitusele."
-
-#~ msgid "Continue"
-#~ msgstr "Jätka"
 
 #~ msgid "Getting ready"
 #~ msgstr "Ettevalmistamine"

@@ -126,7 +126,9 @@ msgstr "Hifadhi"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Kila mtu anaweza kuona picha hii wakati wa kuingia kwa ndani na kupitia Moonlight. Nakala itahifadhiwa kwenye kifaa hiki."
+msgstr ""
+"Kila mtu anaweza kuona picha hii wakati wa kuingia kwa ndani na kupitia "
+"Moonlight. Nakala itahifadhiwa kwenye kifaa hiki."
 
 msgid "Choose Picture…"
 msgstr "Chagua Picha…"
@@ -249,6 +251,7 @@ msgstr "Wasifu huu ni wa skrini nyingine"
 msgid "Restore monitor profile?"
 msgstr "Rudisha wasifu wa skrini?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Vidhibiti {applied} vilitumika kabla urejeshaji kusimama. {error}"
 
@@ -324,6 +327,7 @@ msgstr "Ondoa dereva na rudi kwenye kernel ya msingi"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Hakuna kadi ya picha ya NVIDIA iliyogunduliwa kwenye mashine hii."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -338,6 +342,7 @@ msgstr ""
 "Kadi ya picha ya NVIDIA iligunduliwa, lakini hakuna kiendeshi cha NVIDIA "
 "kilichotolewa kwa kompyuta hii."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -358,21 +363,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Kiendeshi kimesakinishwa. Anzisha upya ili kumaliza."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " kwenye kadi {count} ya michoro"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " kwenye kadi {count} za michoro"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Kiendeshi cha NVIDIA{version} kinatumika{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Kiendeshi kimesakinishwa lakini moduli zake za kernel hazijapakiwa."
 
+#, rust-format
 msgid " version {version}"
 msgstr " toleo {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kadi zinazopaswa kubaki kwenye nouveau: {ids}."
 
@@ -454,9 +464,11 @@ msgstr "Uanzishaji upya unaofuata utaruka menyu."
 msgid "The boot entries could not be read."
 msgstr "Maingizo ya kuwasha mfumo hayakuweza kusomwa."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Imesanidiwa: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -464,6 +476,7 @@ msgstr ""
 "Imesanidiwa: {state}. Mfumo bado unatumia mbinu za muda {running}; anzisha "
 "upya ili kutumia mabadiliko."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Imesanidiwa: {state}. Mfumo unatumia mbinu za muda {running}."
@@ -531,6 +544,7 @@ msgstr "Seva za mtandao na chelezo"
 msgid "No time server is currently configured."
 msgstr "Kwa sasa hakuna seva ya muda iliyosanidiwa."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -649,6 +663,9 @@ msgstr "Sasisha taarifa za mfumo"
 msgid "Printing and scanning"
 msgstr "Uchapishaji na uchunguzi"
 
+msgid "Checking printing and scanning…"
+msgstr "Inakagua uchapishaji na uchanganuzi…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Uchapishaji na uchunguzi havijasakinishwa kwenye mfumo huu."
 
@@ -656,6 +673,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Uchapishaji umezimwa. Hakuna huduma ya uchapishaji inayofanya kazi wala "
 "hakuna portu iliyofunguliwa."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Uchapishaji unaendelea. Utabaki zima baada ya kuanzisha upya."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -668,6 +688,7 @@ msgstr "hakuna vichapishi vilivyosanidiwa"
 msgid "1 printer is configured"
 msgstr "Kichapishi 1 kimesanidiwa"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Vichapishi {count} vimesanidiwa"
 
@@ -677,11 +698,16 @@ msgstr "hakuna vichanganuzi vilivyogunduliwa"
 msgid "1 scanner detected"
 msgstr "Kichanganuzi 1 kimegunduliwa"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "Vichanganuzi {count} vimegunduliwa"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Uchapishaji umewashwa, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Washa uchapishaji"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -727,6 +753,7 @@ msgstr "Fanya iwe chaguo-msingi"
 msgid "Remove"
 msgstr "Ondoa"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -858,6 +885,10 @@ msgstr "Sasisha maombi ya upatanisho"
 msgid "Refresh status"
 msgstr "Sasisha hali"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight haikutoa PIN ya uoanishaji."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -880,6 +911,7 @@ msgstr "Moonlight imezimwa"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Sakinisha uflinux-rds-moonlight ili kutumia Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Ombi la kuoanisha kutoka kwa {client}"
 
@@ -889,12 +921,14 @@ msgstr "PIN inaonyeshwa katika Moonlight"
 msgid "Enter client PIN"
 msgstr "Ingiza PIN ya kliendi"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Batilisha ruhusa ya mteja {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Huduma ya Meza ya Mbali haijasakinishwa kwenye mfumo huu."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Eneo-kazi la Mbali limewashwa na linapokea miunganisho kwenye lango {port}."
@@ -998,6 +1032,7 @@ msgstr "Ruhusu RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Haraka ya vifaa"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Kisimbaji cha maada kimegunduliwa: {device}."
 
@@ -1037,6 +1072,7 @@ msgstr "Mwisho wa seseni"
 msgid "Native client"
 msgstr "Mteja asilia"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · imeunganishwa {since}"
 
@@ -1131,6 +1167,7 @@ msgstr "Backend"
 msgid "GPU screen recorder"
 msgstr "Kinasa skrini cha GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1161,6 +1198,45 @@ msgstr "Fungua zana ya kunasa"
 
 msgid "Start a screen recording"
 msgstr "Anza kurekodi skrini"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Lainisha umbo na nafasi za herufi"
+
+msgid "Adapt text to the display automatically"
+msgstr "Rekebisha maandishi kulingana na onyesho kiotomatiki"
+
+msgid "Align letters to pixels for small text"
+msgstr "Panga herufi kwenye pikseli kwa maandishi madogo"
+
+msgid "Text"
+msgstr "Maandishi"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Baadhi ya programu lazima zafunguliwe upya ili kuonyesha mabadiliko."
+
+msgid "Natural"
+msgstr "Asili"
+
+msgid "Balanced"
+msgstr "Imezuilika"
+
+msgid "Sharp"
+msgstr "Mkali"
+
+msgid "Font rendering"
+msgstr "Uchoraji wa fonti"
+
+msgid "Text size"
+msgstr "Ukubwa wa maandishi"
+
+msgid "Reset"
+msgstr "Rejesha"
+
+msgid "Text preview"
+msgstr "Onyesho la awali la maandishi"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Dhambi kahawia mwerevu anaruka juu ya mbwa mvivu."
 
 msgid "Window snapping"
 msgstr "Kuunganisha dirisha"
@@ -1211,6 +1287,7 @@ msgstr "Hii itaondoa mipangilio yako maalum."
 msgid "Restore"
 msgstr "Rejesha"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Machaguo ya {layout}"
 
@@ -1259,9 +1336,6 @@ msgstr "Gawanya mlalo"
 msgid "Position (%)"
 msgstr "Nafasi (%)"
 
-msgid "Reset"
-msgstr "Rejesha"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Mpangilio umebadilika. Fungua upya kihariri hiki."
 
@@ -1283,7 +1357,9 @@ msgstr "Skrini ya kuingia"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Inatumika kwa kuingia kwa ndani na kupitia Moonlight kwa wote. Kufungua bado kunaonyesha mtumiaji wa sasa."
+msgstr ""
+"Inatumika kwa kuingia kwa ndani na kupitia Moonlight kwa wote. Kufungua bado "
+"kunaonyesha mtumiaji wa sasa."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Ficha akaunti za watumiaji kwenye skrini ya kuingia"
@@ -1329,10 +1405,14 @@ msgstr "Aina ya akaunti"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Wasimamizi wanaweza kusakinisha programu, kusimamia watumiaji na kubadilisha mipangilio ya mfumo."
+msgstr ""
+"Wasimamizi wanaweza kusakinisha programu, kusimamia watumiaji na kubadilisha "
+"mipangilio ya mfumo."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Watumiaji wa kawaida wanaweza kutumia programu na kusimamia faili na mapendeleo yao wenyewe."
+msgstr ""
+"Watumiaji wa kawaida wanaweza kutumia programu na kusimamia faili na "
+"mapendeleo yao wenyewe."
 
 msgid "Reset Password"
 msgstr "Weka Upya Nenosiri"
@@ -1343,7 +1423,9 @@ msgstr "Ondoa Mtumiaji…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Tumia hadi herufi ndogo 31, tarakimu, mistari ya chini au mistari ya kuunganishia. Anza na herufi au mstari wa chini."
+msgstr ""
+"Tumia hadi herufi ndogo 31, tarakimu, mistari ya chini au mistari ya "
+"kuunganishia. Anza na herufi au mstari wa chini."
 
 msgid "That username is already taken."
 msgstr "Jina hilo la mtumiaji tayari linatumika."
@@ -1357,7 +1439,9 @@ msgstr "Futa folda ya nyumbani"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Usiwashe ili faili zibaki kwenye /home/.uflinux-removed/ kwa msimamizi kuzirejesha."
+msgstr ""
+"Usiwashe ili faili zibaki kwenye /home/.uflinux-removed/ kwa msimamizi "
+"kuzirejesha."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Andika jina la herufi 128 au chache bila koma wala koloni."
@@ -1386,10 +1470,13 @@ msgstr "Manenosiri hayalingani."
 msgid "The current password is too long."
 msgstr "Nenosiri la sasa ni refu mno."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Kuondoa {user} kutafuta folda yao ya nyumbani kabisa, pamoja na kila kilicho ndani yake."
+msgstr ""
+"Kuondoa {user} kutafuta folda yao ya nyumbani kabisa, pamoja na kila kilicho "
+"ndani yake."
 
 msgid "Permanently delete these files?"
 msgstr "Ufute faili hizi kabisa?"
@@ -1397,6 +1484,7 @@ msgstr "Ufute faili hizi kabisa?"
 msgid "Delete Files"
 msgstr "Futa Faili"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Msimamizi anaweza kurejesha faili kutoka {path}."
 
@@ -1607,6 +1695,9 @@ msgstr "Chagua kuokoa nguvu, sawia au utendaji"
 msgid "Choose mitigations off or auto"
 msgstr "Chagua mitigations off au auto"
 
+msgid "Shown"
+msgstr "Onyesha"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Chagua kuonyesha au kuficha menyu ya kuanzisha"
 
@@ -1721,6 +1812,7 @@ msgstr "Hakuna sesheni ya D-Bus ya mtumiaji inayopatikana"
 msgid "Applications could not be loaded"
 msgstr "Programu hazikuweza kupakuliwa"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Haikuweza kufungua Mipangilio: {error}"
 
@@ -1798,6 +1890,7 @@ msgstr "Tafuta programu"
 msgid "Show 1 hidden icon"
 msgstr "Onyesha ikoni 1 iliyofichwa"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Onyesha ikoni {count} zilizofichwa"
 
@@ -1807,6 +1900,7 @@ msgstr "Imeshindwa kuhifadhi vifunguzi vya taskbar"
 msgid "Application unavailable"
 msgstr "Programu haipatikani"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} haikupatikana. Bofya kulia ikoni yake ili kuiondoa kwenye "
@@ -1857,6 +1951,7 @@ msgstr "Bluetooth imezimwa"
 msgid "Bluetooth on"
 msgstr "Bluetooth imewashwa"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} zimeunganishwa"
 
@@ -1882,6 +1977,7 @@ msgstr "Pausa urekodi"
 msgid "Starting…"
 msgstr "Inaanza…"
 
+#, rust-format
 msgid "Software  {time}"
 msgstr "Kwa programu  {time}"
 
@@ -1990,6 +2086,7 @@ msgstr ""
 "Huduma ya mipangilio haikuweza kuanza. Angalia D-Bus ya sesheni na kifurushi "
 "cha huduma."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Haikuweza kuanzisha wakala wa uidhinishaji wa eneo-kazi: {error}"
 
@@ -2147,9 +2244,11 @@ msgstr "Redio imezimwa · angalia hali ya ndege"
 msgid "No devices connected"
 msgstr "Hakuna vifaa vilivounganishwa"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Imeunganishwa · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} kifaa kimeunganishwa"
@@ -2164,6 +2263,7 @@ msgstr "Acha Upokeaji"
 msgid "Receive Files"
 msgstr "Pokea Faili"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Kuunganisha na {device}"
 
@@ -2238,6 +2338,7 @@ msgstr "Kichwa na onyesho la awali"
 msgid "Show"
 msgstr "Onyesha"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Moduli ya kifaa · {module}"
 
@@ -2271,11 +2372,20 @@ msgstr "Sahau Kifaa"
 msgid "Send via Bluetooth"
 msgstr "Tuma kupitia Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Chagua kifaa kilichooanishwa kwa faili {count}"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Washa Bluetooth kwanza na upatanishe kifaa."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · inachajiwa"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Kifaa hakipatikani tena"
@@ -2334,6 +2444,7 @@ msgstr "Viungo viwili"
 msgid "Presets"
 msgstr "Viwekezaji vilivyowekwa awali"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Muunganisho wa mwisho · {time}"
 
@@ -2505,6 +2616,7 @@ msgid "No controllable backlight or DDC/CI display detected."
 msgstr ""
 "Hakuna mwanga wa nyuma unaodhibitiwa au onyesho la DDC/CI lililopatikana."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2621,6 +2733,7 @@ msgstr "Muunganisho umeshindwa"
 msgid "Disconnected"
 msgstr "Imetenganishwa"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2646,6 +2759,7 @@ msgstr "Usanidi lazima uwe maandishi ya UTF-8"
 msgid "The configuration file is too large"
 msgstr "Faili ya usanidi ni kubwa mno"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2704,6 +2818,7 @@ msgstr "Hakuna mitandao Wi-Fi iliyopatikana"
 msgid "No wired connections"
 msgstr "Hakuna miunganisho ya waya"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Mitandao {count} zaidi haijaorodheshwa"
@@ -2712,6 +2827,7 @@ msgstr[1] "Mitandao {count} zaidi haijaorodheshwa"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi uthibitishaji"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Unganisha kwenye {network}"
 
@@ -2736,6 +2852,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Muunganiko"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2812,6 +2929,7 @@ msgstr "Njia za ziada…"
 msgid "Forget this connection"
 msgstr "Sahau muunganisho huu"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2887,12 +3005,14 @@ msgstr "Kipimo"
 msgid "Remove route"
 msgstr "Ondoa njia"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} kupitia {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Hakuna njia zinazofanya kazi kwa kiolesura hiki."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2955,6 +3075,12 @@ msgid ""
 msgstr ""
 "Baada ya kuhifadhi, skana na uunganishe kwa kutumia orodha ya miunganisho. "
 "ConnMan itasimamia muunganisho; iwd inasoma wasifu uliohifadhiwa."
+
+msgid "IP addresses"
+msgstr "Anwani za IP"
+
+msgid "Link-local"
+msgstr "Kiungo cha ndani"
 
 msgid "Power mode"
 msgstr "hali ya nguvu"
@@ -3066,9 +3192,6 @@ msgstr "Chaji isiyojulikana"
 
 msgid "Power saver"
 msgstr "Kihifadhi nishati"
-
-msgid "Balanced"
-msgstr "Imezuilika"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3190,9 +3313,6 @@ msgstr "Msimamizi wa faili"
 msgid "files folders directory"
 msgstr "faili folda orodha ya faili"
 
-msgid "Text"
-msgstr "Maandishi"
-
 msgid "editor documents"
 msgstr "kihariri hati"
 
@@ -3260,13 +3380,20 @@ msgid "manage add remove user accounts administrator standard role"
 msgstr "simamia ongeza ondoa akaunti za watumiaji msimamizi kawaida wajibu"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "ingia faragha ficha akaunti jina la mtumiaji skrini ya kufungia Moonlight"
+msgstr ""
+"ingia faragha ficha akaunti jina la mtumiaji skrini ya kufungia Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "ingia mandhari za ukuta picha skrini ya kuingia"
 
 msgid "theme dark light color scheme"
 msgstr "Mada: mpango wa rangi giza na angavu"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "fonti maandishi ulaini hinting asili imezuilika mkali"
+
+msgid "text scaling larger smaller fonts"
+msgstr "maandishi kipimo kubwa ndogo fonti"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "picha ya desktop ya karatasi ya ukuta, picha ya rangi moja"
@@ -4823,6 +4950,12 @@ msgstr "Uhamisho si sahihi"
 msgid "Invalid device preferences"
 msgstr "Mapendeleo ya kifaa si sahihi"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Ukubwa wa maandishi lazima uwe kati ya 80% na 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Mipangilio ya maandishi haipatikani"
+
 msgid "XML nesting limit"
 msgstr "Kikomo cha XML kujikita kimezidishwa"
 
@@ -4925,12 +5058,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN haipatikani"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · muunganisho uliopunguzwa"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Inaunganisha kwa {name}"
 
@@ -4940,18 +5076,23 @@ msgstr "Sauti haipatikani"
 msgid "Sound muted"
 msgstr "Sauti"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Kiwango cha sauti {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Betri {percent}% · inachajiwa"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Betri {percent}% · inatoa chaji"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Betri {percent}% · imejaa"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Betri {percent}% · hachajiwi"
 
@@ -5400,6 +5541,9 @@ msgstr "Anwani ya kifaa haiwezi kutumika"
 msgid "Choose a supported device address from the list"
 msgstr "Chagua anwani ya kifaa inayoungwa mkono kutoka kwenye orodha"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Haikuweza kupa huduma ya uchapishaji ufikiaji wa msimamizi"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS ilikataa kichapishi. Angalia anwani ujaribu tena."
 
@@ -5447,24 +5591,29 @@ msgid "Invalid account request."
 msgstr "Ombi batili la akaunti."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Mtumiaji huyu ameingia au ana kazi zinazoendelea. Mtoe nje ya akaunti kwanza."
+msgstr ""
+"Mtumiaji huyu ameingia au ana kazi zinazoendelea. Mtoe nje ya akaunti kwanza."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Akaunti hii imebadilishwa. Ifungue upya na ujaribu tena."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Haikuwezekana kusasisha akaunti. Angalia orodha ya watumiaji na ujaribu tena."
+msgstr ""
+"Haikuwezekana kusasisha akaunti. Angalia orodha ya watumiaji na ujaribu tena."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Folda ya nyumbani haiwezi kuhamishwa kwa usalama. Mwombe msimamizi aikague."
+msgstr ""
+"Folda ya nyumbani haiwezi kuhamishwa kwa usalama. Mwombe msimamizi aikague."
 
 msgid "Another account change is in progress."
 msgstr "Mabadiliko mengine ya akaunti yanaendelea."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Haikuwezekana kubadilisha nenosiri lako. Angalia nenosiri lako la sasa na ujaribu tena."
+msgstr ""
+"Haikuwezekana kubadilisha nenosiri lako. Angalia nenosiri lako la sasa na "
+"ujaribu tena."
 
 msgid "The new password was rejected."
 msgstr "Nenosiri jipya likakataliwa."
@@ -5480,7 +5629,9 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Weka angalau msimamizi mmoja anayeweza kuingia."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Mtumiaji alionolewa, lakini baadhi ya faili zimebaki kwenye /home/.uflinux-removed/."
+msgstr ""
+"Mtumiaji alionolewa, lakini baadhi ya faili zimebaki kwenye /home/.uflinux-"
+"removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Usimamizi wa UFlinux mtandao, maonyesho, sauti na mapendeleo"
@@ -5510,19 +5661,22 @@ msgid "Manage local user accounts"
 msgstr "Simamia akaunti za watumiaji wa ndani"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Idhini ya msimamizi inahitajika ili kusimamia akaunti za watumiaji wa ndani"
+msgstr ""
+"Idhini ya msimamizi inahitajika ili kusimamia akaunti za watumiaji wa ndani"
 
 msgid "Change the sign-in background"
 msgstr "Badilisha usuli wa skrini ya kuingia"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Idhini ya msimamizi inahitajika ili kubadilisha usuli wa skrini ya kuingia"
+msgstr ""
+"Idhini ya msimamizi inahitajika ili kubadilisha usuli wa skrini ya kuingia"
 
 msgid "Change sign-in screen privacy"
 msgstr "Badilisha faragha ya skrini ya kuingia"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Uhakiki wa utambulisho unahitajika kubadilisha faragha ya skrini ya kuingia"
+msgstr ""
+"Uhakiki wa utambulisho unahitajika kubadilisha faragha ya skrini ya kuingia"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

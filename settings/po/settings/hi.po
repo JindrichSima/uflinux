@@ -130,7 +130,9 @@ msgstr "सहेजें (_S)"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "यह चित्र सभी को स्थानीय और Moonlight साइन-इन पर दिखता है। इसकी एक प्रति इस डिवाइस पर सहेजी जाती है।"
+msgstr ""
+"यह चित्र सभी को स्थानीय और Moonlight साइन-इन पर दिखता है। इसकी एक प्रति इस "
+"डिवाइस पर सहेजी जाती है।"
 
 msgid "Choose Picture…"
 msgstr "चित्र चुनें…"
@@ -252,6 +254,7 @@ msgstr "यह प्रोफ़ाइल किसी दूसरे मॉ�
 msgid "Restore monitor profile?"
 msgstr "मॉनिटर प्रोफ़ाइल पुनर्स्थापित करें?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "पुनर्स्थापना रुकने से पहले {applied} नियंत्रण लागू किए गए। {error}"
 
@@ -325,6 +328,7 @@ msgstr "ड्राइवर हटाएं और स्टॉक कर्�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "इस मशीन में कोई NVIDIA ग्राफिक्स कार्ड नहीं मिला।"
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -339,6 +343,7 @@ msgstr ""
 "एक NVIDIA ग्राफिक्स कार्ड मिला, लेकिन इस कंप्यूटर के लिए कोई NVIDIA ड्राइवर प्रकाशित "
 "नहीं है।"
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -357,21 +362,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ड्राइवर इंस्टॉल है। पूरा करने के लिए पुनः प्रारंभ करें।"
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} ग्राफ़िक्स कार्ड पर"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} ग्राफ़िक्स कार्ड पर"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA ड्राइवर{version} उपयोग में है{cards}।"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ड्राइवर इंस्टॉल है लेकिन उसके कर्नेल मॉड्यूल लोड नहीं हैं।"
 
+#, rust-format
 msgid " version {version}"
 msgstr " संस्करण {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " ऐसे कार्ड जिन्हें nouveau पर ही रहना होगा: {ids}।"
 
@@ -448,9 +458,11 @@ msgstr "अगला पुनः प्रारंभ मेन्यू छ�
 msgid "The boot entries could not be read."
 msgstr "बूट प्रविष्टियाँ पढ़ी नहीं जा सकीं।"
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "कॉन्फ़िगर किया गया: {state}। {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -458,6 +470,7 @@ msgstr ""
 "कॉन्फ़िगर किया गया: {state}। सिस्टम अभी भी वैकल्पिक उपायों {running} के साथ चल रहा "
 "है; बदलाव लागू करने के लिए पुनः प्रारंभ करें।"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -528,6 +541,7 @@ msgstr "नेटवर्क और वैकल्पिक सर्वर"
 msgid "No time server is currently configured."
 msgstr "फ़िलहाल कोई समय सर्वर कॉन्फ़िगर नहीं है।"
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -651,11 +665,17 @@ msgstr "सिस्टम जानकारी ताज़ा करें"
 msgid "Printing and scanning"
 msgstr "प्रिंटिंग और स्कैनिंग"
 
+msgid "Checking printing and scanning…"
+msgstr "प्रिंटिंग और स्कैनिंग की जाँच हो रही है…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "इस सिस्टम पर प्रिंटिंग और स्कैनिंग इंस्टॉल नहीं है।"
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "प्रिंटिंग बंद है। कोई प्रिंट सेवा नहीं चल रही है और कोई पोर्ट खुला नहीं है।"
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "प्रिंटिंग चल रही है। पुनः प्रारंभ के बाद भी यह बंद रहेगी।"
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "बूट पर प्रिंटिंग सक्षम की जाती है लेकिन सेवा अभी नहीं चल रही है।"
@@ -666,6 +686,7 @@ msgstr "कोई प्रिंटर कॉन्फ़िगर नहीं
 msgid "1 printer is configured"
 msgstr "1 प्रिंटर कॉन्फ़िगर किया गया है"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} प्रिंटर कॉन्फ़िगर हैं"
 
@@ -675,11 +696,16 @@ msgstr "कोई स्कैनर नहीं मिला"
 msgid "1 scanner detected"
 msgstr "1 स्कैनर मिला"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} स्कैनर मिले"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "प्रिंटिंग चालू है, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "प्रिंटिंग सक्षम करें"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -728,6 +754,7 @@ msgstr "डिफ़ॉल्ट बनाएं"
 msgid "Remove"
 msgstr "हटाएं"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -856,6 +883,10 @@ msgstr "पेयरिंग अनुरोध ताज़ा करें"
 msgid "Refresh status"
 msgstr "स्थिति रीफ्रेश करें"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight पेयरिंग PIN नहीं लौटाया।"
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -878,6 +909,7 @@ msgstr "Moonlight बंद है"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight इस्तेमाल करने के लिए uflinux-rds-moonlight इंस्टॉल करें।"
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} से जोड़ी का अनुरोध"
 
@@ -887,12 +919,14 @@ msgstr "मूनलाइट में दिखाया गया PIN"
 msgid "Enter client PIN"
 msgstr "क्लाइंट का PIN दर्ज करें"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "क्लाइंट {client} निरस्त करें"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "इस सिस्टम पर रिमोट डेस्कटॉप सेवा इंस्टॉल नहीं है।"
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "रिमोट डेस्कटॉप चालू है और पोर्ट {port} पर कनेक्शन स्वीकार कर रहा है।"
 
@@ -994,6 +1028,7 @@ msgstr "RemoteFX की अनुमति दें"
 msgid "Hardware acceleration"
 msgstr "हार्डवेयर एक्सीलरेशन"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "हार्डवेयर एन्कोडर मिला: {device}."
 
@@ -1033,6 +1068,7 @@ msgstr "सत्र समाप्त करें"
 msgid "Native client"
 msgstr "नेटिव क्लाइंट"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · जुड़ा {since}"
 
@@ -1129,6 +1165,7 @@ msgstr "बैकएंड"
 msgid "GPU screen recorder"
 msgstr "GPU स्क्रीन रिकॉर्डर"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} छवि प्रारूप, {codecs} कोडेक, {containers} कंटेनर"
@@ -1158,6 +1195,48 @@ msgstr "कैप्चर उपकरण खोलें"
 
 msgid "Start a screen recording"
 msgstr "स्क्रीन रिकॉर्डिंग शुरू करें"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "अक्षरों के रूप और अंतराल कोमल किए जाते हैं"
+
+msgid "Adapt text to the display automatically"
+msgstr "प्रदर्शन के अनुसार पाठ स्वतः समायोजित किया जाता है"
+
+msgid "Align letters to pixels for small text"
+msgstr "छोटे पाठ के लिए अक्षर पिक्सेल के साथ संरेखित किए जाते हैं"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "पाठ"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "बदलाव दिखाने के लिए कुछ अनुप्रयोगों को दोबारा खोलना पड़ सकता है।"
+
+msgid "Natural"
+msgstr "प्राकृतिक"
+
+msgid "Balanced"
+msgstr "संतुलित"
+
+msgid "Sharp"
+msgstr "तीखा"
+
+msgid "Font rendering"
+msgstr "फ़ॉन्ट रेंडरिंग"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "पाठ का आकार"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "रीसेट करें"
+
+msgid "Text preview"
+msgstr "पाठ पूर्वावलोकन"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "तेज़ भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूदती है।"
 
 msgid "Window snapping"
 msgstr "विंडो स्नैपिंग"
@@ -1208,6 +1287,7 @@ msgstr "इससे आपके कस्टम लेआउट हट जा�
 msgid "Restore"
 msgstr "बहाल करें"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} विकल्प"
 
@@ -1255,10 +1335,6 @@ msgstr "क्षैतिज बाँटें"
 msgid "Position (%)"
 msgstr "स्थिति (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "रीसेट करें"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "लेआउट बदल गए हैं। यह संपादक पुनः खोलें।"
 
@@ -1281,7 +1357,9 @@ msgstr "साइन-इन स्क्रीन"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "यह सभी के लिए स्थानीय और Moonlight साइन-इन पर लागू होता है। अनलॉक करने पर भी वर्तमान उपयोगकर्ता ही दिखेगा।"
+msgstr ""
+"यह सभी के लिए स्थानीय और Moonlight साइन-इन पर लागू होता है। अनलॉक करने पर भी "
+"वर्तमान उपयोगकर्ता ही दिखेगा।"
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "साइन-इन स्क्रीन पर उपयोगकर्ता खाते छिपाएँ"
@@ -1328,7 +1406,9 @@ msgstr "खाता प्रकार"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "प्रशासक सॉफ़्टवेयर इंस्टॉल कर सकते हैं, उपयोगकर्ताओं का प्रबंधन कर सकते हैं और सिस्टम सेटिंग बदल सकते हैं।"
+msgstr ""
+"प्रशासक सॉफ़्टवेयर इंस्टॉल कर सकते हैं, उपयोगकर्ताओं का प्रबंधन कर सकते हैं और सिस्टम सेटिंग "
+"बदल सकते हैं।"
 
 msgid "Standard users can use apps and manage their own files and preferences."
 msgstr "मानक उपयोक्ता ऐप्स इस्तेमाल कर सकते हैं और अपनी फ़ाइलें व पसंद का प्रबंधन कर सकते हैं।"
@@ -1342,7 +1422,8 @@ msgstr "उपयोगकर्ता हटाएं…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "31 तक लघु अक्षर, अंक, अंडरस्कोर या हाइफ़न इस्तेमाल करें। अक्षर या अंडरस्कोर से शुरू करें।"
+msgstr ""
+"31 तक लघु अक्षर, अंक, अंडरस्कोर या हाइफ़न इस्तेमाल करें। अक्षर या अंडरस्कोर से शुरू करें।"
 
 msgid "That username is already taken."
 msgstr "यह उपयोक्तानाम पहले से लिया गया है।"
@@ -1357,7 +1438,8 @@ msgstr "गृह फ़ोल्डर हटाएँ"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "इसे बंद रखें ताकि फ़ाइलें /home/.uflinux-removed/ में रहें और प्रशासक उन्हें बहाल कर सकें।"
+msgstr ""
+"इसे बंद रखें ताकि फ़ाइलें /home/.uflinux-removed/ में रहें और प्रशासक उन्हें बहाल कर सकें।"
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "अल्पविराम या कोलन के बिना 128 अक्षरों तक का नाम दर्ज करें।"
@@ -1386,10 +1468,12 @@ msgstr "पासवर्ड मेल नहीं खाते।"
 msgid "The current password is too long."
 msgstr "वर्तमान पासवर्ड बहुत लंबा है।"
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "{user} को हटाने से उनका गृह फ़ोल्डर और उसकी सारी सामग्री भी स्थायी रूप से हट जाएगी।"
+msgstr ""
+"{user} को हटाने से उनका गृह फ़ोल्डर और उसकी सारी सामग्री भी स्थायी रूप से हट जाएगी।"
 
 msgid "Permanently delete these files?"
 msgstr "इन फ़ाइलों को स्थायी रूप से हटाएँ?"
@@ -1397,6 +1481,7 @@ msgstr "इन फ़ाइलों को स्थायी रूप से 
 msgid "Delete Files"
 msgstr "फ़ाइलें हटाएँ"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "प्रशासक {path} से फ़ाइलें बहाल कर सकते हैं।"
 
@@ -1614,6 +1699,10 @@ msgstr "power-saver, balanced या performance चुनें"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations के लिए off या auto चुनें"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "दिखाया हुआ"
+
 msgid "Choose boot-menu show or hide"
 msgstr "बूट-मेन्यू दिखाना या छिपाना चुनें"
 
@@ -1729,6 +1818,7 @@ msgstr "उपयोगकर्ता का D-Bus सत्र उपलब्
 msgid "Applications could not be loaded"
 msgstr "अनुप्रयोग लोड नहीं किए जा सके"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "सेटिंग नहीं खोली जा सकीं: {error}"
 
@@ -1805,6 +1895,7 @@ msgstr "ऐप खोजें"
 msgid "Show 1 hidden icon"
 msgstr "1 छिपा हुआ आइकन दिखाएँ"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} छिपे हुए आइकन दिखाएँ"
 
@@ -1814,6 +1905,7 @@ msgstr "टैस्कबार लॉन्चर सहेजे नहीं
 msgid "Application unavailable"
 msgstr "ऐप्लिकेशन उपलब्ध नहीं है"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} नहीं मिला। उसे अनपिन करने के लिए उसके आइकन पर राइट-क्लिक करें।"
 
@@ -1864,6 +1956,7 @@ msgstr "Bluetooth बंद"
 msgid "Bluetooth on"
 msgstr "Bluetooth चालू"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} जुड़े"
 
@@ -1890,6 +1983,7 @@ msgid "Starting…"
 msgstr "शुरू हो रहा है…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "सॉफ़्टवेयर  {time}"
 
@@ -2002,6 +2096,7 @@ msgid ""
 "package."
 msgstr "सेटिंग्स सेवा शुरू नहीं हो सकी। सत्र D-Bus और सेवा पैकेज की जाँच करें।"
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "डेस्कटॉप प्राधिकरण एजेंट शुरू नहीं किया जा सका: {error}"
 
@@ -2162,9 +2257,11 @@ msgstr "रेडियो बंद · एयरप्लेन मोड ज�
 msgid "No devices connected"
 msgstr "कोई डिवाइस कनेक्ट नहीं है"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "कनेक्टेड · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} डिवाइस कनेक्टेड"
@@ -2179,6 +2276,7 @@ msgstr "प्राप्ति रोकें"
 msgid "Receive Files"
 msgstr "फ़ाइलें प्राप्त करें"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device} के साथ पेयरिंग हो रही है"
 
@@ -2253,6 +2351,7 @@ msgstr "शीर्षक और पूर्वावलोकन"
 msgid "Show"
 msgstr "दिखाएं"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "डिवाइस मॉड्यूल · {module}"
 
@@ -2287,11 +2386,20 @@ msgstr "उपकरण भूलें"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth से भेजें"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} फ़ाइल(ों) के लिए जोड़ा गया उपकरण चुनें"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "पहले Bluetooth चालू करें और डिवाइस पेयर करें।"
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · चार्ज हो रही है"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "डिवाइस अब उपलब्ध नहीं है"
@@ -2350,6 +2458,7 @@ msgstr "पेयर करें"
 msgid "Presets"
 msgstr "प्रीसेट"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "अंतिम कनेक्शन · {time}"
 
@@ -2520,6 +2629,7 @@ msgstr "चमकीलापन"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "कोई नियंत्रण-योग्य बैकलाइट या DDC/CI डिस्प्ले नहीं मिला।"
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2630,6 +2740,7 @@ msgstr "कनेक्शन विफल"
 msgid "Disconnected"
 msgstr "डिस्कनेक्ट किया गया"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2655,6 +2766,7 @@ msgstr "कॉन्फ़िगरेशन UTF-8 टेक्स्ट हो�
 msgid "The configuration file is too large"
 msgstr "कॉन्फ़िगरेशन फ़ाइल बहुत बड़ी है"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2712,6 +2824,7 @@ msgstr "कोई Wi-Fi नेटवर्क नहीं मिला"
 msgid "No wired connections"
 msgstr "कोई वायर्ड कनेक्शन नहीं"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "होर {count} नेटवर्क सूची में नहीं है"
@@ -2720,6 +2833,7 @@ msgstr[1] "होर {count} नेटवर्क सूची में नह
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi प्रमाणीकरण"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} से कनेक्ट करें"
 
@@ -2743,6 +2857,7 @@ msgstr "खुले नेटवर्क के लिए पासवर्�
 msgid "Connection"
 msgstr "कनेक्शन"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2819,6 +2934,7 @@ msgstr "अतिरिक्त राउट…"
 msgid "Forget this connection"
 msgstr "इस कनेक्शन को भूल जाएं"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2896,12 +3012,14 @@ msgstr "मेट्रिक"
 msgid "Remove route"
 msgstr "राउट हटाएं"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} गेटवे {gateway} से · मेट्रिक {metric}"
 
 msgid "No active routes for this interface."
 msgstr "इस इंटरफ़ेस के लिए कोई सक्रिय राउट नहीं है।"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2965,6 +3083,12 @@ msgid ""
 msgstr ""
 "सहेजने के बाद, कनेक्शन सूची का उपयोग करके स्कैन करें और कनेक्ट करें। ConnMan कनेक्शन का प्रबंधन "
 "करेगा; iwd सुरक्षित प्रोफ़ाइल पढ़ता है।"
+
+msgid "IP addresses"
+msgstr "IP पते"
+
+msgid "Link-local"
+msgstr "लिंक-लोकल"
 
 msgid "Power mode"
 msgstr "पावर मोड"
@@ -3070,9 +3194,6 @@ msgstr "अज्ञात चार्ज"
 
 msgid "Power saver"
 msgstr "पावर सेवर"
-
-msgid "Balanced"
-msgstr "संतुलित"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3189,10 +3310,6 @@ msgstr "फ़ाइल प्रबंधक"
 msgid "files folders directory"
 msgstr "फ़ाइलें फ़ोल्डर डायरेक्टरी"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "पाठ"
-
 msgid "editor documents"
 msgstr "संपादक दस्तावेज़"
 
@@ -3270,6 +3387,12 @@ msgstr "लॉगिन वॉलपेपर चित्र स्वागत
 
 msgid "theme dark light color scheme"
 msgstr "थीम डार्क लाइट रंग योजना"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "फ़ॉन्ट पाठ स्मूदिंग हिंटिंग प्राकृतिक संतुलित तीखा"
+
+msgid "text scaling larger smaller fonts"
+msgstr "पाठ स्केलिंग बड़ा छोटा फ़ॉन्ट"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "वॉलपेपर डेस्कटॉप चित्र ठोस रंग फ़ोटो"
@@ -4839,6 +4962,12 @@ msgstr "ट्रांसफ़र अमान्य है"
 msgid "Invalid device preferences"
 msgstr "डिवाइस प्राथमिकताएँ अमान्य हैं"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "पाठ का आकार 80% और 200% के बीच होना चाहिए"
+
+msgid "Text settings are unavailable"
+msgstr "पाठ सेटिंग अनुपलब्ध हैं"
+
 msgid "XML nesting limit"
 msgstr "XML नेस्टिंग सीमा"
 
@@ -4938,12 +5067,15 @@ msgstr "गुप्त नेटवर्क नहीं मिला। इ�
 msgid "VPN is unavailable"
 msgstr "VPN अनुपलब्ध"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · सीमित कनेक्टिविटी"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} से जुड़ रहा है"
 
@@ -4954,18 +5086,23 @@ msgstr "ध्वनि अनुपलब्ध"
 msgid "Sound muted"
 msgstr "ध्वनि"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "आवाज़ {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "बैटरी {percent}% · चार्ज हो रही है"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "बैटरी {percent}% · डिस्चार्ज हो रही है"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "बैटरी {percent}% · पूरी तरह चार्ज"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "बैटरी {percent}% · चार्ज नहीं हो रही"
 
@@ -5406,6 +5543,9 @@ msgstr "डिवाइस पता इस्तेमाल योग्य �
 
 msgid "Choose a supported device address from the list"
 msgstr "सूची से समर्थित डिवाइस पता चुनें"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "प्रिंटिंग सेवा को प्रशासक अधिकार नहीं दिया जा सका"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS ने प्रिंटर अस्वीकार किया। पता जांचें और फिर कोशिश करें"

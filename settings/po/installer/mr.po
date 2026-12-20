@@ -486,14 +486,17 @@ msgstr "↑↓ हलवा · Enter निवडा · Esc रद्द कर�
 msgid "Keyboard layout unavailable"
 msgstr "कीबोर्ड लेआउट उपलब्ध नाही"
 
+msgid "Continue offline"
+msgstr "ऑफलाइन सुरू ठेव"
+
+msgid "Continue"
+msgstr "पुढे चला"
+
 msgid "Connect to a network"
 msgstr "नेटवर्कशी कनेक्ट होऊन"
 
 msgid "Network"
 msgstr "नेटवर्क"
-
-msgid "Continue offline"
-msgstr "ऑफलाइन सुरू ठेव"
 
 msgid "Try UFlinux"
 msgstr "UFlinux वापरून पहा"
@@ -512,6 +515,12 @@ msgstr "इन्स्टॉलरवर परत जा"
 
 msgid "Power"
 msgstr "पावर"
+
+msgid "Network setup"
+msgstr "नेटवर्क रचना"
+
+msgid "Connecting…"
+msgstr "कनेक्ट होत आहे…"
 
 msgid "Regional preview"
 msgstr "प्रादेशिक पूर्वावलोकन"
@@ -617,9 +626,6 @@ msgstr "VPN कनेक्शन"
 msgid "Connected"
 msgstr "जुळले"
 
-msgid "Connecting…"
-msgstr "कनेक्ट होत आहे…"
-
 msgid "Connection failed"
 msgstr "जोडणी अपयशी"
 
@@ -629,6 +635,7 @@ msgstr "कनेक्शन तुटले"
 msgid "Remove"
 msgstr "नष्ट करा"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -657,6 +664,7 @@ msgstr "संरचना UTF-8 मजकूर असली पाहिजे
 msgid "The configuration file is too large"
 msgstr "संरचना फाइल खूप मोठी आहे"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -718,6 +726,7 @@ msgstr "Wi-Fi नेटवर्क सापडली नाहीत"
 msgid "No wired connections"
 msgstr "कोणतीही वायर्ड कनेक्शन्स नाहीत"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} नेटवर्क अजून यादीत नाही"
@@ -726,6 +735,7 @@ msgstr[1] "{count} नेटवर्क्स अजून यादीत न�
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi प्रमाणीकरण"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} शी कनेक्ट करा"
 
@@ -746,6 +756,7 @@ msgstr "ओपन नेटवर्कसाठी पासवर्ड रि
 msgid "Connection"
 msgstr "कनेक्शन"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -821,6 +832,7 @@ msgstr "अतिरिक्त मार्ग…"
 msgid "Forget this connection"
 msgstr "हे कनेक्शन विसरा"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -895,12 +907,14 @@ msgstr "मेट्रिक"
 msgid "Remove route"
 msgstr "मार्ग काढून टाका"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} द्वारे · मेट्रिक {metric}"
 
 msgid "No active routes for this interface."
 msgstr "या इंटरफेससाठी कोणतेही सक्रिय मार्ग नाहीत."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1072,6 +1086,12 @@ msgstr "ऊर्जा-बचत, संतुलित किंवा का�
 msgid "Choose mitigations off or auto"
 msgstr "mitigations साठी off किंवा auto निवडा"
 
+msgid "Shown"
+msgstr "दाखवलेले"
+
+msgid "Hidden"
+msgstr "लपलेले"
+
 msgid "Choose boot-menu show or hide"
 msgstr "बूट मेनू दाखवा किंवा लपवा निवडा"
 
@@ -1093,12 +1113,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "ऑडिओ अनुपलब्ध आहे"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · मर्यादित कनेक्टिव्हिटी"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} शी जोडत आहे"
 
@@ -1108,21 +1131,26 @@ msgstr "ऑडिओ उपलब्ध नाही"
 msgid "Sound muted"
 msgstr "आवाज"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "आवाज {volume}%"
 
 msgid "External power"
 msgstr "बाह्य पॉवर"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "बॅटरी {percent}% · चार्ज होत आहे"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "बॅटरी {percent}% · डिस्चार्ज होत आहे"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "बॅटरी {percent}% · पूर्ण चार्ज"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "बॅटरी {percent}% · चार्ज होत नाही"
 
@@ -1571,6 +1599,9 @@ msgstr "साधन पत्ता वापरता येण्याजो
 
 msgid "Choose a supported device address from the list"
 msgstr "यादीतून समर्थित साधन पत्ता निवडा"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "प्रिंटिंग सेवेला प्रशासक प्रवेश देता आला नाही"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS ने प्रिंटर नाकारला. पत्ता तपासा आणि पुन्हा प्रयत्न करा."

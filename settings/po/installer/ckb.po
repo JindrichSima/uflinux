@@ -488,14 +488,17 @@ msgstr "↑↓ جوڵان · Enter دیاریکردن · Esc هه‌ڵوه‌ش�
 msgid "Keyboard layout unavailable"
 msgstr "ڕێکخستنی کیبۆرد بەردەست نییە"
 
+msgid "Continue offline"
+msgstr "بێ ئینتەرنێت بەردەوام بە"
+
+msgid "Continue"
+msgstr "بەردەوامبوون"
+
 msgid "Connect to a network"
 msgstr "پەیوەندی بە تۆڕێکەوە بکە"
 
 msgid "Network"
 msgstr "ڕایەڵە"
-
-msgid "Continue offline"
-msgstr "بێ ئینتەرنێت بەردەوام بە"
 
 msgid "Try UFlinux"
 msgstr "UFlinux تاقی بکەرەوە"
@@ -514,6 +517,12 @@ msgstr "گەڕانەوە بۆ ئینستالەر"
 
 msgid "Power"
 msgstr "وزە"
+
+msgid "Network setup"
+msgstr "ڕێکخستنی تۆڕ"
+
+msgid "Connecting…"
+msgstr "پەیوەندیدان…"
 
 msgid "Regional preview"
 msgstr "پێشبینینی ناوچەیی"
@@ -617,9 +626,6 @@ msgstr "پەیوەندیی VPN"
 msgid "Connected"
 msgstr "پەیوەستە"
 
-msgid "Connecting…"
-msgstr "پەیوەندیدان…"
-
 msgid "Connection failed"
 msgstr "پەیوەندی سەرکەوتوونەبوو"
 
@@ -629,6 +635,7 @@ msgstr "پەیوەندییەکە تەواو بوو"
 msgid "Remove"
 msgstr "سڕینەوە"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -657,6 +664,7 @@ msgstr "ڕێکخستن دەبێت دەقی UTF-8 بێت"
 msgid "The configuration file is too large"
 msgstr "پەڕگەی ڕێکخستن زۆر گەورەیە"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -720,6 +728,7 @@ msgstr "هیچ تۆڕێکی Wi-Fi نەدۆزرایەوە"
 msgid "No wired connections"
 msgstr "هیچ پەیوەندییەکی وایەردار نییە"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} تۆڕی دیکە لە لیستدا نییە"
@@ -728,6 +737,7 @@ msgstr[1] "{count} تۆڕی دیکە لە لیستدا نین"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi پشتڕاستکردنەوەی ناسنامە"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "پەیوەندی بکە بە {network}"
 
@@ -748,6 +758,7 @@ msgstr "وشەی نهێنی بەتاڵ بهێڵە بۆ تۆڕێکی کراوە. 
 msgid "Connection"
 msgstr "پەیوەندی"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -824,6 +835,7 @@ msgstr "ڕێگاکانی زیادە…"
 msgid "Forget this connection"
 msgstr "ئەم پەیوەندییە لەبیر بکە"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -899,12 +911,14 @@ msgstr "مێتریک"
 msgid "Remove route"
 msgstr "ڕێگا لابەرە"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} بە ڕێگەی {gateway} · مێتریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "هیچ ڕێگایەکی چالاک بۆ ئەم ئینتەرفەیسە نییە."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1077,6 +1091,12 @@ msgstr "پاشەکەوتکردنی وزە، هاوسەنگ یان کارایی �
 msgid "Choose mitigations off or auto"
 msgstr "بۆ mitigations، off یان auto هەڵبژێرە"
 
+msgid "Shown"
+msgstr "پیشاندراوە"
+
+msgid "Hidden"
+msgstr "شاراوە"
+
 msgid "Choose boot-menu show or hide"
 msgstr "پیشاندان یان شاردنەوەی پێڕستی بووت هەڵبژێرە"
 
@@ -1099,12 +1119,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "دەنگ بەردەست نییە"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · پەیوەندی سنووردار"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "پەیوەندیکردن لەگەڵ {name}"
 
@@ -1114,21 +1137,26 @@ msgstr "دەنگ بەردەست نییە"
 msgid "Sound muted"
 msgstr "دەنگ"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "قەبارە {volume}٪"
 
 msgid "External power"
 msgstr "وزەی دەرەکی"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "پاتوو {percent}٪ · بارکردن"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "پاتوو {percent}٪ · خاڵیبوونەوە"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "پاتوو {percent}٪ · بە تەواوی بارکراوە"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "پاتوو {percent}٪ · بارناکرێت"
 
@@ -1581,6 +1609,9 @@ msgstr "ناونیشانی ئامێر بەکارناهێنرێت"
 msgid "Choose a supported device address from the list"
 msgstr "ناونیشانی ئامێرێکی پشتگیریکراو لە لیستەکە هەڵبژێرە"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "نەتوانی مۆڵەتی بەڕێوەبەر بە خزمەتگوزاری چاپکردن ببەخشێت"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS چاپکەری ڕەتکردەوە. ناونیشانەکە بپشکنە و دووبارە هەوڵ بدەرەوە."
 
@@ -1633,18 +1664,23 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "ئەم هەژمارە گۆڕاوە. دووبارە بیکەرەوە و هەوڵ بدەرەوە."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "نەتوانرا هەژمار نوێ بکرێتەوە. لیستی بەکارهێنەران بپشکنەوە و دووبارە هەوڵ بدەرەوە."
+msgstr ""
+"نەتوانرا هەژمار نوێ بکرێتەوە. لیستی بەکارهێنەران بپشکنەوە و دووبارە هەوڵ "
+"بدەرەوە."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "فۆڵدەری ماڵەوە بە سەلامەتی ناگوازڕێتەوە. داوا لە بەڕێوەبەرێک بکە بیپشکنێت."
+msgstr ""
+"فۆڵدەری ماڵەوە بە سەلامەتی ناگوازڕێتەوە. داوا لە بەڕێوەبەرێک بکە بیپشکنێت."
 
 msgid "Another account change is in progress."
 msgstr "گۆڕانێکی تری هەژمار لە جێبەجێکردندایە."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "نەتوانرا تێپەڕەوشەکەت بگۆڕدرێت. تێپەڕەوشەی ئێستات بپشکنەوە و دووبارە هەوڵ بدەرەوە."
+msgstr ""
+"نەتوانرا تێپەڕەوشەکەت بگۆڕدرێت. تێپەڕەوشەی ئێستات بپشکنەوە و دووبارە هەوڵ "
+"بدەرەوە."
 
 msgid "The new password was rejected."
 msgstr "تێپەڕەوشەی نوێ ڕەتکرایەوە."
@@ -1654,13 +1690,15 @@ msgstr "ئەو ناوە بەکارهێنەرە یان فۆڵدەری ماڵەو�
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "ناتوانیت هەژمارەکەت بسڕیتەوە یان دەسەڵاتی بەڕێوەبەرایەتی خۆت لەدەست بدەیت."
+msgstr ""
+"ناتوانیت هەژمارەکەت بسڕیتەوە یان دەسەڵاتی بەڕێوەبەرایەتی خۆت لەدەست بدەیت."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "لانیکەم بەڕێوەبەرێک هەڵبگرە کە بتوانێت بچێتەژوورەوە."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "بەکارهێنەر سڕایەوە، بەڵام هەندێک پەڕگە لە /home/.uflinux-removed/ ماونەتەوە."
+msgstr ""
+"بەکارهێنەر سڕایەوە، بەڵام هەندێک پەڕگە لە /home/.uflinux-removed/ ماونەتەوە."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux لەسەر ئەم کۆمپیوتەرە دامەزرێنە"

@@ -123,7 +123,8 @@ msgid "Sign-in background"
 msgstr "Bakgrunn på innloggingsskjermen"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Vel eit PNG-, JPEG- eller WebP-bilete på opptil 32 MiB og 16 megapiksel."
+msgstr ""
+"Vel eit PNG-, JPEG- eller WebP-bilete på opptil 32 MiB og 16 megapiksel."
 
 msgid "Save"
 msgstr "Lagre"
@@ -131,7 +132,9 @@ msgstr "Lagre"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Alle kan sjå dette biletet ved lokal innlogging og Moonlight-innlogging. Ein kopi blir lagra på denne eininga."
+msgstr ""
+"Alle kan sjå dette biletet ved lokal innlogging og Moonlight-innlogging. Ein "
+"kopi blir lagra på denne eininga."
 
 msgid "Choose Picture…"
 msgstr "Vel bilete…"
@@ -255,6 +258,7 @@ msgstr "Denne profilen er for ein annan skjerm"
 msgid "Restore monitor profile?"
 msgstr "Gjenopprette skjermprofilen?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Brukte {applied} kontrollar før gjenopprettinga stoppa. {error}"
 
@@ -330,6 +334,7 @@ msgstr "Fjern drivaren og gje att til standardkjernen"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Det vart ikkje oppdaga noko NVIDIA-skjermkort i denne maskina."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -344,6 +349,7 @@ msgstr ""
 "Det vart oppdaga eit NVIDIA grafikkort, men det er ikkje gjeve ut nokon "
 "NVIDIA-drivar for denne datamaskina."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -364,21 +370,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Drivaren er installert. Start på nytt for å fullføre."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " på {count} skjermkort"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " på {count} skjermkort"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA-drivaren{version} er i bruk{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Drivaren er installert, men kjernemodulane er ikkje lasta."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versjon {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kort som må halde fram på nouveau: {ids}."
 
@@ -462,9 +473,11 @@ msgstr "Neste omstart hoppar over menyen."
 msgid "The boot entries could not be read."
 msgstr "Oppstartsoppføringane kunne ikkje lesast."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Sett opp: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -472,6 +485,7 @@ msgstr ""
 "Sett opp: {state}. Systemet køyrer framleis med naudløysingane {running}; "
 "start på nytt for å ta i bruk endringa."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Sett opp: {state}. Systemet køyrer med naudløysingane {running}."
@@ -541,6 +555,7 @@ msgstr "Nettverk og reserveserver"
 msgid "No time server is currently configured."
 msgstr "Ingen tidstenar er sett opp for tida."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -664,12 +679,18 @@ msgstr "Oppdater systeminformasjon"
 msgid "Printing and scanning"
 msgstr "Skriving og skanning"
 
+msgid "Checking printing and scanning…"
+msgstr "Kontrollerer utskrift og skanning…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Utskrift og skanning er ikkje installert på dette systemet."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Utskrift er slått av. Ingen utskriftsteneste køyrer og ingen port er open."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Utskrift køyrer. Ho blir verande av etter omstart."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -681,6 +702,7 @@ msgstr "Ingen skrivarar er sette opp"
 msgid "1 printer is configured"
 msgstr "1 skrivar er sett opp"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} skrivarar er sette opp"
 
@@ -690,11 +712,16 @@ msgstr "Ingen skannarar oppdaga"
 msgid "1 scanner detected"
 msgstr "1 skannar oppdaga"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} skannarar oppdaga"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Utskrift er slått på, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Aktiver utskrift"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -743,6 +770,7 @@ msgstr "Gjer til standard"
 msgid "Remove"
 msgstr "Fjern"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -875,6 +903,10 @@ msgstr "Oppdater paringsforespurnader"
 msgid "Refresh status"
 msgstr "Oppdater status"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight gav ikkje tilbake nokon PIN-kode for paring."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -897,6 +929,7 @@ msgstr "Moonlight er av"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installer uflinux-rds-moonlight for å bruke Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Paringsførespurnad frå {client}"
 
@@ -906,12 +939,14 @@ msgstr "PIN-kode vist i Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN-kode for klienten Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Trekk att klient {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Tenesta for fjernskrivebord er ikkje installert på dette systemet."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Fjernskrivebordet er på, tek imot tilkoplingar på port {port}."
 
@@ -1015,6 +1050,7 @@ msgstr "Tillat RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Maskinvareakselerasjon"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Fann maskinvarekodar: {device}."
 
@@ -1056,6 +1092,7 @@ msgstr "Avslutt økta"
 msgid "Native client"
 msgstr "Innfødd klient"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · tilkopla sidan {since}"
 
@@ -1152,6 +1189,7 @@ msgstr "Opptaksmotor"
 msgid "GPU screen recorder"
 msgstr "Skjerminspeling via GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1181,6 +1219,46 @@ msgstr "Opne opptaksverktøyet"
 
 msgid "Start a screen recording"
 msgstr "Start skjermopptak"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Jamn ut bokstavformer og mellomrom"
+
+msgid "Adapt text to the display automatically"
+msgstr "Tilpass teksten automatisk til skjermen"
+
+msgid "Align letters to pixels for small text"
+msgstr "Juster bokstavar etter pikslar for liten tekst"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Nokre program må opnast på nytt for å vise endringane."
+
+msgid "Natural"
+msgstr "Naturleg"
+
+msgid "Balanced"
+msgstr "Balansert"
+
+msgid "Sharp"
+msgstr "Skarp"
+
+msgid "Font rendering"
+msgstr "Skriftrendering"
+
+msgid "Text size"
+msgstr "Tekststorleik"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Tilbakestill"
+
+msgid "Text preview"
+msgstr "Tekstførehandsvising"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Den snare brune reven hoppar over den late hunden."
 
 msgid "Window snapping"
 msgstr "Festing av vindauge"
@@ -1232,6 +1310,7 @@ msgstr "Dette fjerner dei tilpassa oppsetta dine."
 msgid "Restore"
 msgstr "Gjenopprett"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout}-alternativ"
 
@@ -1278,10 +1357,6 @@ msgstr "Del vassrett"
 msgid "Position (%)"
 msgstr "Plassering (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Tilbakestill"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Oppsetta er endra. Opne redigeringsverktøyet på nytt."
 
@@ -1304,7 +1379,9 @@ msgstr "Innloggingsskjerm"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Gjeld lokal innlogging og Moonlight-innlogging for alle. Når du låser opp, blir den gjeldande brukaren framleis vist."
+msgstr ""
+"Gjeld lokal innlogging og Moonlight-innlogging for alle. Når du låser opp, "
+"blir den gjeldande brukaren framleis vist."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Skjul brukarkontoar på innloggingsskjermen"
@@ -1322,7 +1399,9 @@ msgid "This session is not using a local user account."
 msgstr "Denne økta brukar ikkje ein lokal brukarkonto."
 
 msgid "Add a user to give someone their own desktop and files."
-msgstr "Legg til ein brukar slik at vedkomande får sitt eige skrivebord og eigne filer."
+msgstr ""
+"Legg til ein brukar slik at vedkomande får sitt eige skrivebord og eigne "
+"filer."
 
 msgid "Edit Profile"
 msgstr "Rediger profil"
@@ -1350,10 +1429,14 @@ msgstr "Kontotype"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administratorar kan installere programvare, handtere brukarar og endre systeminnstillingar."
+msgstr ""
+"Administratorar kan installere programvare, handtere brukarar og endre "
+"systeminnstillingar."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Vanlege brukarar kan bruke appar og handtere sine eigne filer og innstillingar."
+msgstr ""
+"Vanlege brukarar kan bruke appar og handtere sine eigne filer og "
+"innstillingar."
 
 msgid "Reset Password"
 msgstr "Tilbakestill passord"
@@ -1364,7 +1447,9 @@ msgstr "Fjern brukar…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Bruk opptil 31 små bokstavar, tal, understrekar eller bindestrekar. Start med ein bokstav eller understrek."
+msgstr ""
+"Bruk opptil 31 små bokstavar, tal, understrekar eller bindestrekar. Start "
+"med ein bokstav eller understrek."
 
 msgid "That username is already taken."
 msgstr "Dette brukarnamnet er alt i bruk."
@@ -1379,7 +1464,9 @@ msgstr "Slett heimemappe"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "La stå av for å behalde filer i /home/.uflinux-removed/ slik at ein administrator kan gjenopprette dei."
+msgstr ""
+"La stå av for å behalde filer i /home/.uflinux-removed/ slik at ein "
+"administrator kan gjenopprette dei."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Skriv inn eit namn på opptil 128 teikn utan komma eller kolon."
@@ -1408,10 +1495,13 @@ msgstr "Passorda samsvarar ikkje."
 msgid "The current password is too long."
 msgstr "Det noverande passordet er for langt."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Når du fjernar {user}, blir òg heimemappa og alt innhaldet hennar sletta for alltid."
+msgstr ""
+"Når du fjernar {user}, blir òg heimemappa og alt innhaldet hennar sletta for "
+"alltid."
 
 msgid "Permanently delete these files?"
 msgstr "Slette desse filene for alltid?"
@@ -1419,6 +1509,7 @@ msgstr "Slette desse filene for alltid?"
 msgid "Delete Files"
 msgstr "Slett filer"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Ein administrator kan gjenopprette filene frå {path}."
 
@@ -1634,6 +1725,10 @@ msgstr "Vel straumsparar, balansert eller yting"
 msgid "Choose mitigations off or auto"
 msgstr "Vel off eller auto for mitigations"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Vist"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Vel vis eller gøym oppstartsmenyen"
 
@@ -1749,6 +1844,7 @@ msgstr "Inga D-Bus-økt for brukaren er tilgjengeleg"
 msgid "Applications could not be loaded"
 msgstr "Kunne ikkje laste inn program"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Kunne ikkje opne Innstillingar: {error}"
 
@@ -1827,6 +1923,7 @@ msgstr "Søk i programvare"
 msgid "Show 1 hidden icon"
 msgstr "Vis 1 gøymt ikon"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Vis {count} gøymde ikon"
 
@@ -1836,6 +1933,7 @@ msgstr "Kunne ikkje lagre oppgåvelinje-startarar"
 msgid "Application unavailable"
 msgstr "Programmet er utilgjengeleg"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} vart ikkje funnen. Høgreklikk ikonet for å fjerne festinga."
 
@@ -1886,6 +1984,7 @@ msgstr "Bluetooth er av"
 msgid "Bluetooth on"
 msgstr "Bluetooth er på"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} tilkopla"
 
@@ -1912,6 +2011,7 @@ msgid "Starting…"
 msgstr "Startar…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Programvare  {time}"
 
@@ -2028,6 +2128,7 @@ msgstr ""
 "Innstillingstenesta kunne ikkje startast. Sjekk D-Bus for økta og pakka for "
 "tenesta."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Kunne ikkje starte autorisasjonsagent for skrivebordet: {error}"
 
@@ -2186,9 +2287,11 @@ msgstr "Radio av · sjekk flymodus"
 msgid "No devices connected"
 msgstr "Ingen utstyr koplede til"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Koplede til · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} utstyr koplede til"
@@ -2203,6 +2306,7 @@ msgstr "Stopp mottak"
 msgid "Receive Files"
 msgstr "Motta filer"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Parar med {device}"
 
@@ -2280,6 +2384,7 @@ msgstr "Tittel og førehandsvising"
 msgid "Show"
 msgstr "Vis"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Eitingsmodul · {module}"
 
@@ -2311,11 +2416,20 @@ msgstr "Gleim eiting"
 msgid "Send via Bluetooth"
 msgstr "Send via Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vel ei para eining for {count} fil(er)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Slå på Bluetooth og par ein eiting først."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · ladar"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Utstyret er ikkje tilgjengeleg lenger"
@@ -2374,6 +2488,7 @@ msgstr "Par"
 msgid "Presets"
 msgstr "Forhåndsinnstillingar"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Sist tilkopla · {time}"
 
@@ -2544,6 +2659,7 @@ msgstr "Lysstyrke"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Ingen kontrollerbar bakgrunnsbelysning eller DDC/CI-skjerm oppdaga."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2662,6 +2778,7 @@ msgstr "Tilkopling feila"
 msgid "Disconnected"
 msgstr "Fråkopla"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2687,6 +2804,7 @@ msgstr "Oppsettet må vere UTF-8-tekst"
 msgid "The configuration file is too large"
 msgstr "Oppsettsfila er for stor"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2744,6 +2862,7 @@ msgstr "Fann ingen Wi-Fi-nettverk"
 msgid "No wired connections"
 msgstr "Inga kabelkopling"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} nettverk til er ikkje lista"
@@ -2752,6 +2871,7 @@ msgstr[1] "{count} nettverk til er ikkje lista"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentisering"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Kople til {network}"
 
@@ -2777,6 +2897,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Tilkopling"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2854,6 +2975,7 @@ msgstr "Ytterlegge rutar…"
 msgid "Forget this connection"
 msgstr "Gleim denne tilkoplinga"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2930,12 +3052,14 @@ msgstr "Metrikk"
 msgid "Remove route"
 msgstr "Fjern rute"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrikke {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Inga aktiv rute for dette grensesnittet."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3000,6 +3124,12 @@ msgid ""
 msgstr ""
 "Etter lagring, skan og kople til ved hjelp av tilkoplingslista. ConnMan vil "
 "handtere tilkoplinga; iwd les den beskytta profilen."
+
+msgid "IP addresses"
+msgstr "IP-adresser"
+
+msgid "Link-local"
+msgstr "Link-lokal"
 
 msgid "Power mode"
 msgstr "Strømløys"
@@ -3111,9 +3241,6 @@ msgstr "Ukjent lading"
 
 msgid "Power saver"
 msgstr "Strømsparmodus"
-
-msgid "Balanced"
-msgstr "Balansert"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3232,9 +3359,6 @@ msgstr "Filhandsamarbeidar"
 msgid "files folders directory"
 msgstr "filer mapper katalog"
 
-msgid "Text"
-msgstr "Tekst"
-
 msgid "editor documents"
 msgstr "redigering dokument"
 
@@ -3310,6 +3434,12 @@ msgstr "innlogging bakgrunnsbilete bilete innloggingsskjerm"
 
 msgid "theme dark light color scheme"
 msgstr "tema mørk lys fargeskjema"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "skrift tekst utjamning hinting naturleg balansert skarp"
+
+msgid "text scaling larger smaller fonts"
+msgstr "tekst skalering større mindre skrifter"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "veggpapir skrivebord bilete fast farge foto"
@@ -4880,6 +5010,12 @@ msgstr "Ugyldig overføring"
 msgid "Invalid device preferences"
 msgstr "Ugyldige einingspreferansar"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Tekststorleiken må vere mellom 80% og 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Tekstinnstillingane er utilgjengelege"
+
 msgid "XML nesting limit"
 msgstr "Grense for XML-nesting"
 
@@ -4982,12 +5118,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN er utilgjengeleg"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · avgrensa tilkopling"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Koplar til {name}"
 
@@ -4998,18 +5137,23 @@ msgstr "Ljod utilgjengeleg"
 msgid "Sound muted"
 msgstr "Lyd"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteri {percent}% · ladar"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteri {percent}% · tommar for straum"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteri {percent}% · fullada"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteri {percent}% · ladar ikkje"
 
@@ -5460,6 +5604,9 @@ msgstr "Einingsadressa kan ikkje brukast"
 msgid "Choose a supported device address from the list"
 msgstr "Vel ei støtta einingsadresse frå lista"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Klarte ikkje gje utskriftstenesta administratortilgang"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS avslo skrivaren. Kontroller adressa og freist på nytt."
 
@@ -5506,24 +5653,31 @@ msgid "Invalid account request."
 msgstr "Ugyldig kontoførespurnad."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Denne brukaren er innlogga eller har oppgåver som køyrer. Logg brukaren ut først."
+msgstr ""
+"Denne brukaren er innlogga eller har oppgåver som køyrer. Logg brukaren ut "
+"først."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Denne kontoen er endra. Opne han på nytt og prøv igjen."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Klarte ikkje å oppdatere kontoen. Kontroller brukarlista og prøv på nytt."
+msgstr ""
+"Klarte ikkje å oppdatere kontoen. Kontroller brukarlista og prøv på nytt."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Heimemappa kan ikkje flyttast på ein trygg måte. Be ein administrator om å kontrollere henne."
+msgstr ""
+"Heimemappa kan ikkje flyttast på ein trygg måte. Be ein administrator om å "
+"kontrollere henne."
 
 msgid "Another account change is in progress."
 msgstr "Ei anna kontoendring er i gang."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Klarte ikkje å endre passordet ditt. Kontroller det noverande passordet og prøv på nytt."
+msgstr ""
+"Klarte ikkje å endre passordet ditt. Kontroller det noverande passordet og "
+"prøv på nytt."
 
 msgid "The new password was rejected."
 msgstr "Det nye passordet vart avvist."
@@ -5533,13 +5687,16 @@ msgstr "Dette brukarnamnet eller denne heimemappa finst alt."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Du kan ikkje fjerne kontoen din eller gi frå deg din eigen administratortilgang."
+msgstr ""
+"Du kan ikkje fjerne kontoen din eller gi frå deg din eigen "
+"administratortilgang."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Ha minst éin administrator som kan logge inn."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Brukaren vart fjerna, men nokre filer ligg att i /home/.uflinux-removed/."
+msgstr ""
+"Brukaren vart fjerna, men nokre filer ligg att i /home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Styr UFlinux-nettverk, skjermer, lyd og innstillingar"
@@ -5567,13 +5724,16 @@ msgid "Manage local user accounts"
 msgstr "Handter lokale brukarkontoar"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Administratorgodkjenning er nødvendig for å handtere lokale brukarkontoar"
+msgstr ""
+"Administratorgodkjenning er nødvendig for å handtere lokale brukarkontoar"
 
 msgid "Change the sign-in background"
 msgstr "Endre bakgrunnen på innloggingsskjermen"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Administratorgodkjenning er nødvendig for å endre bakgrunnen på innloggingsskjermen"
+msgstr ""
+"Administratorgodkjenning er nødvendig for å endre bakgrunnen på "
+"innloggingsskjermen"
 
 msgid "Change sign-in screen privacy"
 msgstr "Endre personvernet på innloggingsskjermen"

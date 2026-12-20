@@ -487,14 +487,17 @@ msgstr "↑↓ Жылжыту · Enter Таңдау · Esc Бас тарту"
 msgid "Keyboard layout unavailable"
 msgstr "Пернетақта орналасуы қолжетімсіз"
 
+msgid "Continue offline"
+msgstr "Офлайн режимде жалғастыру"
+
+msgid "Continue"
+msgstr "Жалғастыру"
+
 msgid "Connect to a network"
 msgstr "Желіге қосылу"
 
 msgid "Network"
 msgstr "Желі"
-
-msgid "Continue offline"
-msgstr "Офлайн режимде жалғастыру"
 
 msgid "Try UFlinux"
 msgstr "UFlinux-ді сынап көріңіз"
@@ -513,6 +516,12 @@ msgstr "Инсталляторға оралу"
 
 msgid "Power"
 msgstr "Эл. қорегі"
+
+msgid "Network setup"
+msgstr "Желіні реттеу"
+
+msgid "Connecting…"
+msgstr "Қосылуда…"
 
 msgid "Regional preview"
 msgstr "Аймақтық алдын ала қарау"
@@ -619,9 +628,6 @@ msgstr "VPN қосылымы"
 msgid "Connected"
 msgstr "Байланысқан"
 
-msgid "Connecting…"
-msgstr "Қосылуда…"
-
 msgid "Connection failed"
 msgstr "Байланыс орнату сәтсіз"
 
@@ -631,6 +637,7 @@ msgstr "Қосылым ажыратылды"
 msgid "Remove"
 msgstr "Өшіру"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -659,6 +666,7 @@ msgstr "Конфигурация UTF-8 мәтіні болуы керек"
 msgid "The configuration file is too large"
 msgstr "Конфигурация файлы тым үлкен"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -722,6 +730,7 @@ msgstr "Wi-Fi желілер табылмады"
 msgid "No wired connections"
 msgstr "Сымды қосылымдар жоқ"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Тағы {count} желі тізімде көрсетілмеген"
@@ -730,6 +739,7 @@ msgstr[1] "Тағы {count} желі тізімде көрсетілмеген"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификация"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-ге қосылу"
 
@@ -750,6 +760,7 @@ msgstr "Ашық желі үшін құпиясөзді бос қалдырың�
 msgid "Connection"
 msgstr "Қосылым"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -826,6 +837,7 @@ msgstr "Қосымша маршруттар…"
 msgid "Forget this connection"
 msgstr "Осы қосылымды ұмыту"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,12 +912,14 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Маршрутты жою"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} арқылы · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Осы интерфейс үшін белсенді маршруттар жоқ."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1079,6 +1093,12 @@ msgstr "қуат үнемдеу, тепе-теңдік немесе өнімді
 msgid "Choose mitigations off or auto"
 msgstr "mitigations мәнін off немесе auto етіп таңдаңыз"
 
+msgid "Shown"
+msgstr "Көрінетін"
+
+msgid "Hidden"
+msgstr "Жасырын"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Жүктеу мәзірін көрсету немесе жасыруды таңдаңыз"
 
@@ -1101,12 +1121,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Дыбыс қолжетімсіз"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · байланысы шектеулі"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} байланысуда"
 
@@ -1116,21 +1139,26 @@ msgstr "Дыбыс қолжетімсіз"
 msgid "Sound muted"
 msgstr "Дыбыс"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Дыбыс деңгейі {volume}%"
 
 msgid "External power"
 msgstr "Сыртқы қуат көзі"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · зарядталуда"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · разрядталуда"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · толық зарядталған"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · зарядталмайды"
 
@@ -1586,6 +1614,9 @@ msgstr "Құрылғы мекенжайын қолдануға болмайды"
 msgid "Choose a supported device address from the list"
 msgstr "Тізімнен қолдауы бар құрылғы мекенжайын таңдаңыз"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Басып шығару қызметіне әкімші рұқсатын беруге болмады"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS принтерді қабылдамады. Мекенжайды тексеріп, қайталап көріңіз"
 
@@ -1632,13 +1663,17 @@ msgid "Invalid account request."
 msgstr "Тіркелгі сұранысы жарамсыз."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Бұл пайдаланушы жүйеге кірген немесе тапсырмалары орындалып тұр. Алдымен оны шығарыңыз."
+msgstr ""
+"Бұл пайдаланушы жүйеге кірген немесе тапсырмалары орындалып тұр. Алдымен оны "
+"шығарыңыз."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Бұл тіркелгі өзгерді. Оны қайта ашып, қайталап көріңіз."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Тіркелгіні жаңарту мүмкін болмады. Пайдаланушылар тізімін тексеріп, қайталап көріңіз."
+msgstr ""
+"Тіркелгіні жаңарту мүмкін болмады. Пайдаланушылар тізімін тексеріп, қайталап "
+"көріңіз."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
@@ -1649,7 +1684,8 @@ msgstr "Тағы бір тіркелгі өзгерісі орындалып ж�
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Пароліңіз өзгертілмеді. Ағымдағы пароліңізді тексеріп, қайталап көріңіз."
+msgstr ""
+"Пароліңіз өзгертілмеді. Ағымдағы пароліңізді тексеріп, қайталап көріңіз."
 
 msgid "The new password was rejected."
 msgstr "Жаңа пароль қабылданбады."
@@ -1659,13 +1695,16 @@ msgstr "Бұл пайдаланушы аты немесе үй қалтасы б
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Өз тіркелгіңізді өшіруге немесе әкімші құқығыңыздан бас тартуға болмайды."
+msgstr ""
+"Өз тіркелгіңізді өшіруге немесе әкімші құқығыңыздан бас тартуға болмайды."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Кіре алатын кемінде бір әкімшіні қалдырыңыз."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Пайдаланушы өшірілді, бірақ кейбір файлдар /home/.uflinux-removed/ ішінде қалды."
+msgstr ""
+"Пайдаланушы өшірілді, бірақ кейбір файлдар /home/.uflinux-removed/ ішінде "
+"қалды."
 
 msgid "Install UFlinux on this computer"
 msgstr "Осы компьютерге UFlinux орнатыңыз"

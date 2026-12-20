@@ -123,7 +123,8 @@ msgid "Sign-in background"
 msgstr "Aanmeldingsachtergrond"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Kies een PNG-, JPEG- of WebP-afbeelding van maximaal 32 MiB en 16 megapixels."
+msgstr ""
+"Kies een PNG-, JPEG- of WebP-afbeelding van maximaal 32 MiB en 16 megapixels."
 
 msgid "Save"
 msgstr "Op_slaan"
@@ -131,7 +132,9 @@ msgstr "Op_slaan"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Iedereen kan deze afbeelding zien bij lokale aanmelding en Moonlight-aanmelding. Er wordt een kopie op dit apparaat opgeslagen."
+msgstr ""
+"Iedereen kan deze afbeelding zien bij lokale aanmelding en Moonlight-"
+"aanmelding. Er wordt een kopie op dit apparaat opgeslagen."
 
 msgid "Choose Picture…"
 msgstr "Afbeelding kiezen…"
@@ -143,7 +146,8 @@ msgid "Restore default wallpaper"
 msgstr "Standaardachtergrond herstellen"
 
 msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
-msgstr "De opgeslagen afbeelding is groter dan 32 MiB. Kies een kleinere afbeelding."
+msgstr ""
+"De opgeslagen afbeelding is groter dan 32 MiB. Kies een kleinere afbeelding."
 
 msgid "Monitor controls"
 msgstr "Monitorbesturingen"
@@ -257,6 +261,7 @@ msgstr "Dit profiel is voor een andere monitor"
 msgid "Restore monitor profile?"
 msgstr "Monitorprofiel herstellen?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Er zijn {applied} bedieningselementen toegepast voordat het herstel stoppte. "
@@ -334,6 +339,7 @@ msgstr "Driver verwijderen en terugkeren naar de standaardkernel"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Er is geen NVIDIA grafische kaart gedetecteerd in deze machine."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -348,6 +354,7 @@ msgstr ""
 "Er is een NVIDIA grafische kaart gedetecteerd, maar er is geen NVIDIA-"
 "stuurprogramma uitgebracht voor deze computer."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -368,12 +375,15 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Het stuurprogramma is geïnstalleerd. Start opnieuw op om te voltooien."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " op {count} videokaart"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " op {count} videokaarten"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Het NVIDIA-stuurprogramma{version} is in gebruik{cards}."
 
@@ -381,9 +391,11 @@ msgid "The driver is installed but its kernel modules are not loaded."
 msgstr ""
 "Het stuurprogramma is geïnstalleerd, maar de kernelmodules zijn niet geladen."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versie {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kaarten die op nouveau moeten blijven: {ids}."
 
@@ -467,9 +479,11 @@ msgstr "Bij de volgende herstart wordt het menu overgeslagen."
 msgid "The boot entries could not be read."
 msgstr "De opstartitems konden niet worden gelezen."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Ingesteld: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -477,6 +491,7 @@ msgstr ""
 "Ingesteld: {state}. Het systeem draait nog met de oplossingen {running}; "
 "start opnieuw op om de wijziging toe te passen."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Ingesteld: {state}. Het systeem draait met de oplossingen {running}."
@@ -545,6 +560,7 @@ msgstr "Netwerk- en uitwijkserver"
 msgid "No time server is currently configured."
 msgstr "Er is momenteel geen tijdserver ingesteld."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -667,6 +683,9 @@ msgstr "Systeemgegevens vernieuwen"
 msgid "Printing and scanning"
 msgstr "Printen en scannen"
 
+msgid "Checking printing and scanning…"
+msgstr "Afdrukken en scannen controleren…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Printen en scannen zijn niet geïnstalleerd op dit systeem."
 
@@ -674,6 +693,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Afdrukken staat uit. Er draait geen afdrukservice en er is geen poort "
 "geopend."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Afdrukken is actief. Na het herstarten blijft de service uitgeschakeld."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -686,6 +708,7 @@ msgstr "er zijn geen printers geconfigureerd"
 msgid "1 printer is configured"
 msgstr "1 printer is geconfigureerd"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} printers zijn geconfigureerd"
 
@@ -695,11 +718,16 @@ msgstr "er zijn geen scanners gedetecteerd"
 msgid "1 scanner detected"
 msgstr "1 scanner gedetecteerd"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} scanners gedetecteerd"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Afdrukken is ingeschakeld, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Afdrukken inschakelen"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -748,6 +776,7 @@ msgstr "Als standaard instellen"
 msgid "Remove"
 msgstr "Verwijderen"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -879,6 +908,10 @@ msgstr "Koppelaanvragen vernieuwen"
 msgid "Refresh status"
 msgstr "Status vernieuwen"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight heeft geen pincode voor het koppelen teruggegeven."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -901,6 +934,7 @@ msgstr "Moonlight staat uit"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installeer uflinux-rds-moonlight om Moonlight te gebruiken."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Koppelingsverzoek van {client}"
 
@@ -910,12 +944,14 @@ msgstr "PIN weergegeven in Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN van Enter-client"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Client {client} intrekken"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "De service Bureaublad op afstand is niet op dit systeem geïnstalleerd."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Bureaublad op afstand is ingeschakeld en accepteert verbindingen op poort "
@@ -1023,6 +1059,7 @@ msgstr "RemoteFX toestaan"
 msgid "Hardware acceleration"
 msgstr "Hardwareversnelling"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hardware-encoder gedetecteerd: {device}."
 
@@ -1065,6 +1102,7 @@ msgstr "Sessie beëindigen"
 msgid "Native client"
 msgstr "Inheemse client"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · verbonden sinds {since}"
 
@@ -1162,6 +1200,7 @@ msgstr "Backend"
 msgid "GPU screen recorder"
 msgstr "GPU-schermopname"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1196,6 +1235,48 @@ msgstr "Opnamehulpmiddel openen"
 
 msgid "Start a screen recording"
 msgstr "Een schermopname starten"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Lettervormen en tussenruimtes verzachten"
+
+msgid "Adapt text to the display automatically"
+msgstr "Tekst automatisch aanpassen aan het scherm"
+
+msgid "Align letters to pixels for small text"
+msgstr "Letters uitlijnen op pixels voor kleine tekst"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Sommige toepassingen moeten opnieuw worden geopend om wijzigingen te tonen."
+
+msgid "Natural"
+msgstr "Natuurlijk"
+
+msgid "Balanced"
+msgstr "Gebalanceerd"
+
+msgid "Sharp"
+msgstr "Scherp"
+
+msgid "Font rendering"
+msgstr "Lettertypeweergave"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Herstellen"
+
+msgid "Text preview"
+msgstr "Tekstvoorbeeld"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Pa’s wijze lynx bezag vroom het fikse aquaduct."
 
 msgid "Window snapping"
 msgstr "Vensters vastzetten"
@@ -1247,6 +1328,7 @@ msgstr "Hierdoor worden uw aangepaste indelingen verwijderd."
 msgid "Restore"
 msgstr "Herstellen"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Opties voor {layout}"
 
@@ -1295,10 +1377,6 @@ msgstr "Horizontaal splitsen"
 msgid "Position (%)"
 msgstr "Positie (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Herstellen"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Indelingen gewijzigd. Open deze editor opnieuw."
 
@@ -1321,7 +1399,9 @@ msgstr "Aanmeldingsscherm"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Geldt voor iedereen bij lokale aanmelding en Moonlight-aanmelding. Bij ontgrendelen wordt nog steeds de huidige gebruiker getoond."
+msgstr ""
+"Geldt voor iedereen bij lokale aanmelding en Moonlight-aanmelding. Bij "
+"ontgrendelen wordt nog steeds de huidige gebruiker getoond."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Gebruikersaccounts verbergen op het aanmeldingsscherm"
@@ -1339,7 +1419,9 @@ msgid "This session is not using a local user account."
 msgstr "Deze sessie gebruikt geen lokaal gebruikersaccount."
 
 msgid "Add a user to give someone their own desktop and files."
-msgstr "Voeg een gebruiker toe om iemand een eigen bureaublad en eigen bestanden te geven."
+msgstr ""
+"Voeg een gebruiker toe om iemand een eigen bureaublad en eigen bestanden te "
+"geven."
 
 msgid "Edit Profile"
 msgstr "Profiel bewerken"
@@ -1368,10 +1450,14 @@ msgstr "Accounttype"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Beheerders kunnen software installeren, gebruikers beheren en systeeminstellingen wijzigen."
+msgstr ""
+"Beheerders kunnen software installeren, gebruikers beheren en "
+"systeeminstellingen wijzigen."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Standaardgebruikers kunnen apps gebruiken en hun eigen bestanden en voorkeuren beheren."
+msgstr ""
+"Standaardgebruikers kunnen apps gebruiken en hun eigen bestanden en "
+"voorkeuren beheren."
 
 msgid "Reset Password"
 msgstr "Wachtwoord opnieuw instellen"
@@ -1382,7 +1468,9 @@ msgstr "Gebruiker verwijderen…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Gebruik maximaal 31 kleine letters, cijfers, liggende streepjes of koppeltekens. Begin met een letter of een liggend streepje."
+msgstr ""
+"Gebruik maximaal 31 kleine letters, cijfers, liggende streepjes of "
+"koppeltekens. Begin met een letter of een liggend streepje."
 
 msgid "That username is already taken."
 msgstr "Die gebruikersnaam is al in gebruik."
@@ -1397,10 +1485,13 @@ msgstr "Persoonlijke map verwijderen"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Laat dit uit om bestanden in /home/.uflinux-removed/ te bewaren, zodat een beheerder ze kan herstellen."
+msgstr ""
+"Laat dit uit om bestanden in /home/.uflinux-removed/ te bewaren, zodat een "
+"beheerder ze kan herstellen."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
-msgstr "Voer een naam in van maximaal 128 tekens zonder komma’s of dubbele punten."
+msgstr ""
+"Voer een naam in van maximaal 128 tekens zonder komma’s of dubbele punten."
 
 msgid "Use at least eight characters for your password."
 msgstr "Gebruik minstens acht tekens voor uw wachtwoord."
@@ -1426,10 +1517,13 @@ msgstr "Wachtwoorden komen niet overeen."
 msgid "The current password is too long."
 msgstr "Het huidige wachtwoord is te lang."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Als {user} wordt verwijderd, wordt ook de persoonlijke map met alle inhoud definitief verwijderd."
+msgstr ""
+"Als {user} wordt verwijderd, wordt ook de persoonlijke map met alle inhoud "
+"definitief verwijderd."
 
 msgid "Permanently delete these files?"
 msgstr "Deze bestanden definitief verwijderen?"
@@ -1437,6 +1531,7 @@ msgstr "Deze bestanden definitief verwijderen?"
 msgid "Delete Files"
 msgstr "Bestanden verwijderen"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Een beheerder kan de bestanden herstellen uit {path}."
 
@@ -1450,7 +1545,8 @@ msgid "User created."
 msgstr "Gebruiker aangemaakt."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Account bijgewerkt. De nieuwe rol wordt toegepast bij de volgende aanmelding."
+msgstr ""
+"Account bijgewerkt. De nieuwe rol wordt toegepast bij de volgende aanmelding."
 
 msgid "Account updated."
 msgstr "Account bijgewerkt."
@@ -1653,6 +1749,10 @@ msgstr "Kies energiebesparing, gebalanceerd of prestaties"
 msgid "Choose mitigations off or auto"
 msgstr "Kies off of auto voor mitigations"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Getoond"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Kies opstartmenu tonen of verbergen"
 
@@ -1768,6 +1868,7 @@ msgstr "Geen gebruikers-D-Bus-sessie beschikbaar"
 msgid "Applications could not be loaded"
 msgstr "Toepassingen konden niet worden geladen"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Instellingen kon niet worden geopend: {error}"
 
@@ -1846,6 +1947,7 @@ msgstr "Zoeken in toepassingen"
 msgid "Show 1 hidden icon"
 msgstr "1 verborgen pictogram tonen"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} verborgen pictogrammen tonen"
 
@@ -1855,6 +1957,7 @@ msgstr "Kon taakbalkstarters niet opslaan"
 msgid "Application unavailable"
 msgstr "Toepassing niet beschikbaar"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} is niet gevonden. Klik met de rechtermuisknop op het pictogram om los "
@@ -1905,6 +2008,7 @@ msgstr "Bluetooth uitgeschakeld"
 msgid "Bluetooth on"
 msgstr "Bluetooth ingeschakeld"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} verbonden"
 
@@ -1930,6 +2034,7 @@ msgstr "Opname pauzeren"
 msgid "Starting…"
 msgstr "Starten…"
 
+#, rust-format
 msgid "Software  {time}"
 msgstr "Software  {time}"
 
@@ -2045,6 +2150,7 @@ msgstr ""
 "De instellingenservice kon niet starten. Controleer de sessie-D-Bus en het "
 "servicepakket."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr ""
 "De autorisatieagent voor het bureaublad kon niet worden gestart: {error}"
@@ -2206,9 +2312,11 @@ msgstr "Radio uit · controleer vliegtuigmodus"
 msgid "No devices connected"
 msgstr "Geen apparaten verbonden"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Verbonden · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} apparaat verbonden"
@@ -2223,6 +2331,7 @@ msgstr "Ontvangen stoppen"
 msgid "Receive Files"
 msgstr "Bestanden ontvangen"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Koppelen met {device}"
 
@@ -2301,6 +2410,7 @@ msgstr "Titel en voorvertoning"
 msgid "Show"
 msgstr "Tonen"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Apparaatmodule · {module}"
 
@@ -2334,11 +2444,20 @@ msgstr "Apparaat vergeten"
 msgid "Send via Bluetooth"
 msgstr "Verzenden via Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Gekoppeld apparaat kiezen voor {count} bestand(en)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Schakel Bluetooth eerst in en koppel een apparaat."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · wordt opgeladen"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Apparaat niet meer beschikbaar"
@@ -2397,6 +2516,7 @@ msgstr "Koppelen"
 msgid "Presets"
 msgstr "Voorinstellingen"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Laatst verbonden · {time}"
 
@@ -2570,6 +2690,7 @@ msgstr "Helderheid"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Geen aanpasbare achtergrondverlichting of DDC/CI-beeldscherm gevonden."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2688,6 +2809,7 @@ msgstr "Verbinding mislukt"
 msgid "Disconnected"
 msgstr "Verbond verbroken"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2713,6 +2835,7 @@ msgstr "De configuratie moet UTF-8-tekst zijn"
 msgid "The configuration file is too large"
 msgstr "Het configuratiebestand is te groot"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2771,6 +2894,7 @@ msgstr "Geen Wi-Fi-netwerken gevonden"
 msgid "No wired connections"
 msgstr "Geen bekabelde verbindingen"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Nog {count} netwerk staat niet in de lijst"
@@ -2779,6 +2903,7 @@ msgstr[1] "Nog {count} netwerken staan niet in de lijst"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-authenticatie"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Verbinden met {network}"
 
@@ -2804,6 +2929,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Verbinding"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2880,6 +3006,7 @@ msgstr "Extra routes…"
 msgid "Forget this connection"
 msgstr "Deze verbinding vergeten"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2959,12 +3086,14 @@ msgstr "Metric"
 msgid "Remove route"
 msgstr "Route verwijderen"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metriek {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Geen actieve routes voor dit interface."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3029,6 +3158,12 @@ msgid ""
 msgstr ""
 "Na het opslaan, scannen en verbinden via de verbindingenlijst. ConnMan "
 "beheert de verbinding; iwd leest het beveiligde profiel."
+
+msgid "IP addresses"
+msgstr "IP-adressen"
+
+msgid "Link-local"
+msgstr "Link-lokaal"
 
 msgid "Power mode"
 msgstr "Voedingsmodus"
@@ -3140,9 +3275,6 @@ msgstr "Onbekende lading"
 
 msgid "Power saver"
 msgstr "Energiebesparend"
-
-msgid "Balanced"
-msgstr "Gebalanceerd"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3265,10 +3397,6 @@ msgstr "Bestandsbeheer"
 msgid "files folders directory"
 msgstr "bestanden mappen map"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Tekst"
-
 msgid "editor documents"
 msgstr "bewerker documenten"
 
@@ -3335,16 +3463,25 @@ msgid "edit profile password change name"
 msgstr "profiel bewerken wachtwoord wijzigen naam"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "beheren toevoegen verwijderen gebruikers accounts beheerder standaard rol"
+msgstr ""
+"beheren toevoegen verwijderen gebruikers accounts beheerder standaard rol"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "aanmelden privacy accounts verbergen gebruikersnaam vergrendelscherm Moonlight"
+msgstr ""
+"aanmelden privacy accounts verbergen gebruikersnaam vergrendelscherm "
+"Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "aanmelden achtergrondafbeeldingen afbeeldingen aanmeldingsscherm"
 
 msgid "theme dark light color scheme"
 msgstr "thema donker licht kleurenschema"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "lettertype tekst verzachten hinting natuurlijk gebalanceerd scherp"
+
+msgid "text scaling larger smaller fonts"
+msgstr "tekst schalen groter kleiner lettertypen"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "achtergrond bureaublad afbeelding vaste kleur foto"
@@ -4916,6 +5053,12 @@ msgstr "Ongeldige overdracht"
 msgid "Invalid device preferences"
 msgstr "Ongeldige apparaatvoorkeuren"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Tekstgrootte moet tussen 80% en 200% liggen"
+
+msgid "Text settings are unavailable"
+msgstr "Tekstinstellingen zijn niet beschikbaar"
+
 msgid "XML nesting limit"
 msgstr "XML-nestingslimiet"
 
@@ -5019,12 +5162,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN is niet beschikbaar"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · beperkte connectiviteit"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Verbinden met {name}"
 
@@ -5035,18 +5181,23 @@ msgstr "Audio niet beschikbaar"
 msgid "Sound muted"
 msgstr "Geluid"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batterij {percent}% · wordt opgeladen"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batterij {percent}% · ontlaadt"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batterij {percent}% · volledig opgeladen"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batterij {percent}% · laadt niet op"
 
@@ -5499,6 +5650,9 @@ msgstr "Het apparaatadres is niet bruikbaar"
 msgid "Choose a supported device address from the list"
 msgstr "Kies een ondersteund apparaatadres uit de lijst"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "De afdrukservice kon geen beheerderstoegang krijgen"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "CUPS heeft de printer geweigerd. Controleer het adres en probeer opnieuw."
@@ -5546,24 +5700,32 @@ msgid "Invalid account request."
 msgstr "Ongeldige accountaanvraag."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Deze gebruiker is aangemeld of heeft taken die actief zijn. Meld de gebruiker eerst af."
+msgstr ""
+"Deze gebruiker is aangemeld of heeft taken die actief zijn. Meld de "
+"gebruiker eerst af."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Dit account is gewijzigd. Open het opnieuw en probeer het opnieuw."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Kan het account niet bijwerken. Controleer de gebruikerslijst en probeer het opnieuw."
+msgstr ""
+"Kan het account niet bijwerken. Controleer de gebruikerslijst en probeer het "
+"opnieuw."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "De persoonlijke map kan niet veilig worden verplaatst. Vraag een beheerder om dit te controleren."
+msgstr ""
+"De persoonlijke map kan niet veilig worden verplaatst. Vraag een beheerder "
+"om dit te controleren."
 
 msgid "Another account change is in progress."
 msgstr "Er is nog een andere wijziging van het account bezig."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Uw wachtwoord kan niet worden gewijzigd. Controleer uw huidige wachtwoord en probeer het opnieuw."
+msgstr ""
+"Uw wachtwoord kan niet worden gewijzigd. Controleer uw huidige wachtwoord en "
+"probeer het opnieuw."
 
 msgid "The new password was rejected."
 msgstr "Het nieuwe wachtwoord is afgewezen."
@@ -5573,13 +5735,17 @@ msgstr "Die gebruikersnaam of persoonlijke map bestaat al."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "U kunt uw eigen account niet verwijderen en uw eigen beheerdersrechten niet opgeven."
+msgstr ""
+"U kunt uw eigen account niet verwijderen en uw eigen beheerdersrechten niet "
+"opgeven."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Zorg dat er minstens één beheerder blijft die zich kan aanmelden."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "De gebruiker is verwijderd, maar er blijven enkele bestanden over in /home/.uflinux-removed/."
+msgstr ""
+"De gebruiker is verwijderd, maar er blijven enkele bestanden over in /"
+"home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Beheer UFlinux netwerk, schermen, geluid en voorkeuren"
@@ -5609,19 +5775,24 @@ msgid "Manage local user accounts"
 msgstr "Lokale gebruikersaccounts beheren"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Goedkeuring van een beheerder is vereist om lokale gebruikersaccounts te beheren"
+msgstr ""
+"Goedkeuring van een beheerder is vereist om lokale gebruikersaccounts te "
+"beheren"
 
 msgid "Change the sign-in background"
 msgstr "Aanmeldingsachtergrond wijzigen"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Goedkeuring van een beheerder is vereist om de aanmeldingsachtergrond te wijzigen"
+msgstr ""
+"Goedkeuring van een beheerder is vereist om de aanmeldingsachtergrond te "
+"wijzigen"
 
 msgid "Change sign-in screen privacy"
 msgstr "Privacy van het aanmeldingsscherm wijzigen"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Verificatie is vereist om de privacy van het aanmeldingsscherm te wijzigen"
+msgstr ""
+"Verificatie is vereist om de privacy van het aanmeldingsscherm te wijzigen"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

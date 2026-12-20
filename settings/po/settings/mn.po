@@ -123,7 +123,8 @@ msgid "Sign-in background"
 msgstr "Нэвтрэх дэвсгэр"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "32 MiB, 16 мегапикселиас хэтрээгүй PNG, JPEG эсвэл WebP зураг сонгоно уу."
+msgstr ""
+"32 MiB, 16 мегапикселиас хэтрээгүй PNG, JPEG эсвэл WebP зураг сонгоно уу."
 
 msgid "Save"
 msgstr "Хадгалах"
@@ -131,7 +132,9 @@ msgstr "Хадгалах"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Энэ зургийг бүх хүн орон нутгийн болон Moonlight нэвтрэлтэд харах боломжтой. Хуулбарыг энэ төхөөрөмжид хадгалсан."
+msgstr ""
+"Энэ зургийг бүх хүн орон нутгийн болон Moonlight нэвтрэлтэд харах боломжтой. "
+"Хуулбарыг энэ төхөөрөмжид хадгалсан."
 
 msgid "Choose Picture…"
 msgstr "Зураг сонгох…"
@@ -256,6 +259,7 @@ msgstr "Энэ профайл өөр мониторт зориулагдсан"
 msgid "Restore monitor profile?"
 msgstr "Мониторын профайлыг сэргээх үү?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Сэргээлт зогсохоос өмнө {applied} удирдлагыг хэрэглэв. {error}"
 
@@ -331,6 +335,7 @@ msgstr "Драйверыг арилгаж, сток кернел рүү буца
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Энэ машинд NVIDIA график карт олдсонгүй."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -345,6 +350,7 @@ msgstr ""
 "NVIDIA график карт илэрсэн ч энэ компьютерт зориулсан NVIDIA драйвер "
 "нийтлэгдээгүй байна."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -364,21 +370,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Драйвер суулгагдсан. Дуусгахын тулд дахин эхлүүлнэ үү."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} график карт дээр"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} график карт дээр"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA драйвер{version} хэрэглэгдэж байна{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Драйвер суулгагдсан ч түүний цөмийн модулууд ачаалагдаагүй байна."
 
+#, rust-format
 msgid " version {version}"
 msgstr " хувилбар {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau дээр үлдэх ёстой картууд: {ids}."
 
@@ -460,9 +471,11 @@ msgstr "Дараагийн дахин эхлэлтэд цэсийг алгасн
 msgid "The boot entries could not be read."
 msgstr "Ачаалах бичлэгүүдийг уншиж чадсангүй."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Тохиргоо: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -470,6 +483,7 @@ msgstr ""
 "Тохиргоо: {state}. Систем {running} арга хэмжээтэйгээр ажилласаар байна; "
 "өөрчлөлтийг хүчинтэй болгохын тулд дахин ачаална уу."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Тохиргоо: {state}. Систем {running} арга хэмжээтэйгээр ажиллаж байна."
@@ -539,6 +553,7 @@ msgstr "Сүлжээ ба нөөцийн серверүүд"
 msgid "No time server is currently configured."
 msgstr "Одоогоор цагийн сервер тохируулаагүй байна."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -661,12 +676,18 @@ msgstr "Системийн мэдээллийг шинэчлэх"
 msgid "Printing and scanning"
 msgstr "Хэвлэлт ба сканнердах"
 
+msgid "Checking printing and scanning…"
+msgstr "Хэвлэлт болон сканерлалтыг шалгаж байна…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Энэ системд хэвлэлт болон сканер суулгаагүй."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Хэвлэлт унтраалттай байна. Хэвлэх үйлчилгээ ажиллахгүй, порт ч нээлттэй биш."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Хэвлэлт ажиллаж байна. Дахин эхлүүлсний дараа унтарсан хэвээр байх болно."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Ачаалахад хэвлэлт идэвхждэг ч одоогоор үйлчилгээ ажиллахгүй байна."
@@ -677,6 +698,7 @@ msgstr "принтер тохируулаагүй"
 msgid "1 printer is configured"
 msgstr "1 принтер тохируулагдсан"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} принтер тохируулагдсан"
 
@@ -686,11 +708,16 @@ msgstr "сканнер илэрээгүй"
 msgid "1 scanner detected"
 msgstr "1 сканнер илэрсэн"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} сканнер илэрсэн"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Хэвлэлт асаалтууттай, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Хэвлэхийг идэвхжүүлэх"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -737,6 +764,7 @@ msgstr "Анхдагч болгох"
 msgid "Remove"
 msgstr "Устга"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -867,6 +895,10 @@ msgstr "Жууглалтын хүсэлтүүдийг шинэчлэх"
 msgid "Refresh status"
 msgstr "Статусыг шинэчлэх"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight хослолын PIN өгөөгүй."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -889,6 +921,7 @@ msgstr "Moonlight унтарсан"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight ашиглахын тулд uflinux-rds-moonlight суулгана уу."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client}-аас ирсэн хослуулах хүсэлт"
 
@@ -898,12 +931,14 @@ msgstr "Moonlight дээр харагдах PIN"
 msgid "Enter client PIN"
 msgstr "Клиентийн PIN оруулах"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "{client} үйлчлэгчийн итгэлийг хүчингүй болгох"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Энэ системд Алсын дэсктопын үйлчилгээ суугаагүй байна."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Алсын ажлын ширээ асаалттай, {port} порт дээр холболт хүлээж авч байна."
@@ -1007,6 +1042,7 @@ msgstr "RemoteFX-г зөвшөөрөх"
 msgid "Hardware acceleration"
 msgstr "Техник хэрэгслийн хурдасгал"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Хардварын кодлогч олдсон: {device}."
 
@@ -1046,6 +1082,7 @@ msgstr "Сессийг дуусгах"
 msgid "Native client"
 msgstr "Үндсэн клиент"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since}-ийн өмнө холбогдсон"
 
@@ -1138,6 +1175,7 @@ msgstr "Бэкенд"
 msgid "GPU screen recorder"
 msgstr "GPU дэлгэцийн бичлэг"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1167,6 +1205,47 @@ msgstr "Дэлгэц авах хэрэгслээ нээх"
 
 msgid "Start a screen recording"
 msgstr "Дэлгэцийн бичлэг эхлүүлэх"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Үсгийн хэлбэр болон зайг зөөлрүүлэх"
+
+msgid "Adapt text to the display automatically"
+msgstr "Текстийг дэлгэцэнд автоматаар тааруулах"
+
+msgid "Align letters to pixels for small text"
+msgstr "Жижиг текстэд үсгийг пикселд эгнүүлэх"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Текст"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Өөрчлөлтийг харуулахын тулд зарим програмыг дахин нээх шаардлагатай."
+
+msgid "Natural"
+msgstr "Байгалийн"
+
+msgid "Balanced"
+msgstr "Тэнцвэртэй"
+
+msgid "Sharp"
+msgstr "Хурц"
+
+msgid "Font rendering"
+msgstr "Шрифтийн дүрслэл"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Текстын хэмжээ"
+
+msgid "Reset"
+msgstr "Ресет"
+
+msgid "Text preview"
+msgstr "Текстийг урьдчилан харах"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Хурдан бор үнэг залхуй нохойн дээгүүр үсрэв."
 
 msgid "Window snapping"
 msgstr "Цонхыг товших байрлалд наах"
@@ -1216,6 +1295,7 @@ msgstr "Энэ нь таны өөрчилсөн байрлалуудыг ари�
 msgid "Restore"
 msgstr "Сэргээх"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} сонголтууд"
 
@@ -1262,9 +1342,6 @@ msgstr "Хэвтээгээр хуваах"
 msgid "Position (%)"
 msgstr "Байрлал (%)"
 
-msgid "Reset"
-msgstr "Ресет"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Загварууд өөрчлөгдсөн. Энэхүү редакторыг дахин нээ."
 
@@ -1286,7 +1363,9 @@ msgstr "Нэвтрэх дэлгэц"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Бүх хүний орон нутгийн болон Moonlight нэвтрэлтэд хамаарна. Тайлах үед одоогийн хэрэглэгч хэвээр харагдана."
+msgstr ""
+"Бүх хүний орон нутгийн болон Moonlight нэвтрэлтэд хамаарна. Тайлах үед "
+"одоогийн хэрэглэгч хэвээр харагдана."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Нэвтрэх дэлгэц дээрх хэрэглэгчийн данснуудыг нуух"
@@ -1333,10 +1412,14 @@ msgstr "Тооцооны дансны төрөл"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Администраторууд софт суулгаж, хэрэглэгчдийг удирдаж, системийн тохиргоог өөрчилж чадна."
+msgstr ""
+"Администраторууд софт суулгаж, хэрэглэгчдийг удирдаж, системийн тохиргоог "
+"өөрчилж чадна."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Стандарт хэрэглэгчид апп ашиглаж, өөрсдийн файлууд болон тохиргоог удирдаж чадна."
+msgstr ""
+"Стандарт хэрэглэгчид апп ашиглаж, өөрсдийн файлууд болон тохиргоог удирдаж "
+"чадна."
 
 msgid "Reset Password"
 msgstr "Нууц үг дахин тохируулах"
@@ -1347,7 +1430,9 @@ msgstr "Хэрэглэгч устга…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Жижиг үсэг, цифэр, доогуур зураас эсвэл зааг зураасаас 31-ийг хэтрэхгүй ашиглана уу. Үсэг эсвэл доогуур зураасаар эхлүүлнэ үү."
+msgstr ""
+"Жижиг үсэг, цифэр, доогуур зураас эсвэл зааг зураасаас 31-ийг хэтрэхгүй "
+"ашиглана уу. Үсэг эсвэл доогуур зураасаар эхлүүлнэ үү."
 
 msgid "That username is already taken."
 msgstr "Тэр хэрэглэгчийн нэр аль хэдийн авсан байна."
@@ -1361,10 +1446,13 @@ msgstr "Үндсэн хавтасыг устгах"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Унтраалгаар нь үлдээвэл файлууд /home/.uflinux-removed/ дээр хадгалагдаж, администратор сэргээх боломжтой."
+msgstr ""
+"Унтраалгаар нь үлдээвэл файлууд /home/.uflinux-removed/ дээр хадгалагдаж, "
+"администратор сэргээх боломжтой."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
-msgstr "Таслал, загийн тэмдэг агуулаагүй, 128 тэмдэгтэд хэтрэхгүй нэр бичнэ үү."
+msgstr ""
+"Таслал, загийн тэмдэг агуулаагүй, 128 тэмдэгтэд хэтрэхгүй нэр бичнэ үү."
 
 msgid "Use at least eight characters for your password."
 msgstr "Нууц үгтээ дор хаяж найман тэмдэгт ашиглана уу."
@@ -1390,10 +1478,13 @@ msgstr "Нууц үг таарахгүй байна."
 msgid "The current password is too long."
 msgstr "Одоогийн нууц үг хэтэрхий урт байна."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "{user}-г устгавал тухайн хэрэглэгчийн үндсэн хавтас болон доторх бүх зүйл бүрмөсөн устана."
+msgstr ""
+"{user}-г устгавал тухайн хэрэглэгчийн үндсэн хавтас болон доторх бүх зүйл "
+"бүрмөсөн устана."
 
 msgid "Permanently delete these files?"
 msgstr "Эдгээр файлуудыг бүрмөсөн устгах уу?"
@@ -1401,6 +1492,7 @@ msgstr "Эдгээр файлуудыг бүрмөсөн устгах уу?"
 msgid "Delete Files"
 msgstr "Файлуудыг устгах"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Администратор {path}-гаас файлуудыг сэргээж чадна."
 
@@ -1414,7 +1506,9 @@ msgid "User created."
 msgstr "Хэрэглэгч үүсгэгдлээ."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Тооцооны данс шинэчлэгдсэн. Шинэ үүрэг дараагийн нэвтрэлтээс эхлэн хүчинтэй болно."
+msgstr ""
+"Тооцооны данс шинэчлэгдсэн. Шинэ үүрэг дараагийн нэвтрэлтээс эхлэн хүчинтэй "
+"болно."
 
 msgid "Account updated."
 msgstr "Тооцооны данс шинэчлэгдсэн."
@@ -1610,6 +1704,9 @@ msgstr "Тэжээл хэмнэх, тэнцвэртэй, гүйцэтгэл со
 msgid "Choose mitigations off or auto"
 msgstr "mitigations off эсвэл auto сонгоно уу"
 
+msgid "Shown"
+msgstr "Харагдах"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Ачаалалтын цэс харуулах эсвэл нуухыг сонгоно уу"
 
@@ -1724,6 +1821,7 @@ msgstr "Хэрэглэгчийн D-Bus сесс боломжгүй"
 msgid "Applications could not be loaded"
 msgstr "Аппликейшнуудыг ачаалах боломжгүй болсон"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Тохиргоог нээж чадсангүй: {error}"
 
@@ -1798,6 +1896,7 @@ msgstr "Програм хайх"
 msgid "Show 1 hidden icon"
 msgstr "1 нуусан дүрс тэмдгийг харуулах"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} нуусан дүрс тэмдгийг харуулах"
 
@@ -1807,6 +1906,7 @@ msgstr "Бодлогын самбарын эхлүүлэгчдийг хадга�
 msgid "Application unavailable"
 msgstr "Аппликэйшн боломжгүй"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} олдсонгүй. Бэхэлгээг тайлахын тулд түүний дүрс дээр баруун товч дарна "
@@ -1857,6 +1957,7 @@ msgstr "Bluetooth унтарсан"
 msgid "Bluetooth on"
 msgstr "Bluetooth асаасан"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} холбогдсон"
 
@@ -1882,6 +1983,7 @@ msgid "Starting…"
 msgstr "Эхэлж байна…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Програм хангамж  {time}"
 
@@ -1988,6 +2090,7 @@ msgstr ""
 "Тохиргооны үйлчилгээ эхлэх боломжгүй байна. Сессийн D-Bus болон үйлчилгээний "
 "багцыг шалгана уу."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Ажлын ширээний зөвшөөрлийн агентийг эхлүүлж чадсангүй: {error}"
 
@@ -2146,9 +2249,11 @@ msgstr "Радиог унтраа · нисэх онгоцны горимыг ш
 msgid "No devices connected"
 msgstr "Холбогдсон төхөөрөмж байхгүй"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Холбогдсон · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} төхөөрөмж холбогдсон"
@@ -2163,6 +2268,7 @@ msgstr "Хүлээн авахыг зогсоо"
 msgid "Receive Files"
 msgstr "Файлуудыг хүлээн авах"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-тэй хослох"
 
@@ -2236,6 +2342,7 @@ msgstr "Гарчиг ба урьдчилсан хараулт"
 msgid "Show"
 msgstr "Харуулах"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Төхөөрөмжийн модуль · {module}"
 
@@ -2270,11 +2377,20 @@ msgstr "Төхөөрөмжийг мартуулах"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth-ээр илгээ"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} файлд хосласан төхөөрөмж сонгох"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetooth-ийг асаагаад, эхлээд төхөөрөмжтэй хосло."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · цэнэглэж байна"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Төхөөрөмж одоо боломжгүй"
@@ -2334,6 +2450,7 @@ msgstr "Хос"
 msgid "Presets"
 msgstr "Урьдчилан тогтоосон тохиргоо"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Сүүлд холбогдсон · {time}"
 
@@ -2502,6 +2619,7 @@ msgstr "Гэрэлтэлт"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Удирдаж болох дэд гэрэлтэй эсвэл DDC/CI дэлгэц олдсонгүй."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2615,6 +2733,7 @@ msgstr "Холболт бүтэлгүйтсэн"
 msgid "Disconnected"
 msgstr "Салсан"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2640,6 +2759,7 @@ msgstr "Тохиргоо UTF-8 текст байх ёстой"
 msgid "The configuration file is too large"
 msgstr "Тохиргооны файл хэтэрхий том байна"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2698,6 +2818,7 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
@@ -2706,6 +2827,7 @@ msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-тэй холбогдох"
 
@@ -2731,6 +2853,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Холболт"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2807,6 +2930,7 @@ msgstr "Нэмэлт замууд…"
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2881,12 +3005,14 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Замыг устгах"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway}-ээр · метрик {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Энэ интерфейсийн хувьд идэвхтэй зам байхгүй."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2950,6 +3076,12 @@ msgid ""
 msgstr ""
 "Хадгалсны дараа скан хийж, холболтын жагсаалтаар дамжуулан холбогдоно уу. "
 "ConnMan холболтыг удирдана; iwd хамгаалагдсан профайлыг уншина."
+
+msgid "IP addresses"
+msgstr "IP хаягууд"
+
+msgid "Link-local"
+msgstr "Орон нутгийн холбоос"
 
 msgid "Power mode"
 msgstr "Тэжээлийн горим"
@@ -3060,9 +3192,6 @@ msgstr "Тодорхойгүй цэнэг"
 
 msgid "Power saver"
 msgstr "Цахилгаан хэмнэгч"
-
-msgid "Balanced"
-msgstr "Тэнцвэртэй"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3185,10 +3314,6 @@ msgstr "Файл менежер"
 msgid "files folders directory"
 msgstr "файлууд хавтаснууд директор"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Текст"
-
 msgid "editor documents"
 msgstr "редакторын баримт бичгүүд"
 
@@ -3264,6 +3389,12 @@ msgstr "нэвтрэх ханын зураг зураг угтах дэлгэц"
 
 msgid "theme dark light color scheme"
 msgstr "дизайны гоо зүй: харанхуй, гэрэлт, өнгөний схем"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "шрифт текст зөөлрүүлэх хинтинг байгалийн тэнцвэртэй хурц"
+
+msgid "text scaling larger smaller fonts"
+msgstr "текст масштабчлал том жижиг шрифтууд"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "ажлын хавтангийн ханын цаас, зураг, нэг өнгөт зураг"
@@ -4820,6 +4951,12 @@ msgstr "Шилжүүлгэ буруу"
 msgid "Invalid device preferences"
 msgstr "Төхөөрөмжийн тохиргоо буруу"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Текстын хэмжээ 80%-иас 200% хооронд байх ёстой"
+
+msgid "Text settings are unavailable"
+msgstr "Текстын тохиргоо боломжгүй"
+
 msgid "XML nesting limit"
 msgstr "XML-ийн үүрлэлтийн хязгаар"
 
@@ -4920,12 +5057,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN боломжгүй"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · хязгаарлагдмал холболт"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}- холбогдож байна"
 
@@ -4935,18 +5075,23 @@ msgstr "Дуу боломжгүй"
 msgid "Sound muted"
 msgstr "Аудио"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Дууны чимээ {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарей {percent}% · цэнэглэж байна"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарей {percent}% · цэнэг алдаж байна"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарей {percent}% · бүрэн цэнэглэгдсэн"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарей {percent}% · цэнэглэгдэхгүй байна"
 
@@ -5392,6 +5537,9 @@ msgstr "Төхөөрөмжийн хаяг ашиглахад тохиромжг�
 msgid "Choose a supported device address from the list"
 msgstr "Жагсаалтаас дэмжигдсэн төхөөрөмжийн хаяг сонгоно уу"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Хэвлэлийн үйлчилгээнд администраторын хандалт олгох боломжгүй байлаа"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS принтерийг татгалзав. Хаягийг шалгаад дахин оролдоно уу."
 
@@ -5438,13 +5586,16 @@ msgid "Invalid account request."
 msgstr "Дансны хүсэлт буруу."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Энэ хэрэглэгч нэвтэрсэн эсвэл ажиллаж буй даалгавартай. Эхлээд хэрэглэгчийг гаргана уу."
+msgstr ""
+"Энэ хэрэглэгч нэвтэрсэн эсвэл ажиллаж буй даалгавартай. Эхлээд хэрэглэгчийг "
+"гаргана уу."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Энэ данс өөрчлөгдсөн. Дахин нээгээд оролдоно уу."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Дансыг шинэчилж чадсангүй. Хэрэглэгчийн жагсаалтыг шалгаад дахин оролдоно уу."
+msgstr ""
+"Дансыг шинэчилж чадсангүй. Хэрэглэгчийн жагсаалтыг шалгаад дахин оролдоно уу."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
@@ -5455,7 +5606,9 @@ msgstr "Өөр нэг дансны өөрчлөлт явагдаж байна."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Таны нууц үгийг өөрчилж чадсангүй. Одоогийн нууц үгээ шалгаад дахин оролдоно уу."
+msgstr ""
+"Таны нууц үгийг өөрчилж чадсангүй. Одоогийн нууц үгээ шалгаад дахин оролдоно "
+"уу."
 
 msgid "The new password was rejected."
 msgstr "Шинэ нууц үг хүлээн зөвшөөрөгдсөнгүй."
@@ -5465,7 +5618,8 @@ msgstr "Тэр хэрэглэгчийн нэр эсвэл үндсэн хавт�
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Та өөрийн дансаа устгах эсвэл администраторын эрхээсээ татгалзах боломжгүй."
+msgstr ""
+"Та өөрийн дансаа устгах эсвэл администраторын эрхээсээ татгалзах боломжгүй."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Нэвтрэх боломжтой дор хаяж нэг администратор үлдээгээрэй."
@@ -5500,7 +5654,9 @@ msgid "Manage local user accounts"
 msgstr "Орон нутгийн хэрэглэгчийн дансныг удирдах"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Орон нутгийн хэрэглэгчийн дансныг удирдахад администраторын зөвшөөрөл шаардагдана"
+msgstr ""
+"Орон нутгийн хэрэглэгчийн дансныг удирдахад администраторын зөвшөөрөл "
+"шаардагдана"
 
 msgid "Change the sign-in background"
 msgstr "Нэвтрэх дэвсгэрийг өөрчлөх"

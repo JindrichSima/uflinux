@@ -130,7 +130,9 @@ msgstr "Lưu"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Mọi người đều có thể thấy ảnh này khi đăng nhập cục bộ và qua Moonlight. Một bản sao được lưu trên thiết bị này."
+msgstr ""
+"Mọi người đều có thể thấy ảnh này khi đăng nhập cục bộ và qua Moonlight. Một "
+"bản sao được lưu trên thiết bị này."
 
 msgid "Choose Picture…"
 msgstr "Chọn ảnh…"
@@ -254,6 +256,7 @@ msgstr "Hồ sơ này dành cho màn hình khác"
 msgid "Restore monitor profile?"
 msgstr "Khôi phục hồ sơ màn hình?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Đã áp dụng {applied} điều khiển trước khi quá trình khôi phục dừng lại. "
@@ -329,6 +332,7 @@ msgstr "Xóa trình điều khiển và quay lại nhân gốc"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Không phát hiện thấy card đồ họa NVIDIA trên máy này."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -343,6 +347,7 @@ msgstr ""
 "Đã phát hiện card đồ họa NVIDIA, nhưng không có trình điều khiển NVIDIA nào "
 "được phát hành cho máy tính này."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -362,12 +367,15 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Đã cài đặt trình điều khiển. Khởi động lại để hoàn tất."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " trên {count} card đồ họa"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " trên {count} card đồ họa"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Trình điều khiển NVIDIA{version} đang được sử dụng{cards}."
 
@@ -375,9 +383,11 @@ msgid "The driver is installed but its kernel modules are not loaded."
 msgstr ""
 "Đã cài đặt trình điều khiển nhưng các mô-đun kernel của nó chưa được nạp."
 
+#, rust-format
 msgid " version {version}"
 msgstr " phiên bản {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Card buộc phải dùng nouveau: {ids}."
 
@@ -459,9 +469,11 @@ msgstr "Lần khởi động lại tiếp theo sẽ bỏ qua menu."
 msgid "The boot entries could not be read."
 msgstr "Không đọc được các mục khởi động."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Đã cấu hình: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -469,6 +481,7 @@ msgstr ""
 "Đã cấu hình: {state}. Hệ thống vẫn đang chạy với các giải pháp tạm thời "
 "{running}; khởi động lại để áp dụng thay đổi."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -540,6 +553,7 @@ msgstr "Máy chủ mạng và dự phòng"
 msgid "No time server is currently configured."
 msgstr "Hiện chưa cấu hình máy chủ thời gian nào."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -663,12 +677,18 @@ msgstr "Làm mới thông tin hệ thống"
 msgid "Printing and scanning"
 msgstr "In và quét"
 
+msgid "Checking printing and scanning…"
+msgstr "Đang kiểm tra in và quét…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "In và quét chưa được cài đặt trên hệ thống này."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Đã tắt in. Không có dịch vụ in nào đang chạy và không có cổng nào đang mở."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Dịch vụ in đang chạy. Nó sẽ vẫn tắt sau khi khởi động lại."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Việc in được bật khi khởi động nhưng dịch vụ hiện không chạy."
@@ -679,6 +699,7 @@ msgstr "Chưa cấu hình máy in nào"
 msgid "1 printer is configured"
 msgstr "Đã cấu hình 1 máy in"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Đã cấu hình {count} máy in"
 
@@ -688,11 +709,16 @@ msgstr "Chưa phát hiện máy quét nào"
 msgid "1 scanner detected"
 msgstr "Đã phát hiện 1 máy quét"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "Đã phát hiện {count} máy quét"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Đã bật tính năng in, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Kích hoạt in ấn"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -741,6 +767,7 @@ msgstr "Đặt làm mặc định"
 msgid "Remove"
 msgstr "Xóa"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -873,6 +900,10 @@ msgstr "Làm mới yêu cầu ghép nối"
 msgid "Refresh status"
 msgstr "Làm mới trạng thái"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight đã không trả về mã PIN ghép nối."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -895,6 +926,7 @@ msgstr "Moonlight đang tắt"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Cài uflinux-rds-moonlight để sử dụng Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Yêu cầu ghép nối từ {client}"
 
@@ -904,12 +936,14 @@ msgstr "PIN hiển thị trong Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN của máy khách Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Thu hồi quyền của máy khách {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Dịch vụ Máy tính từ xa chưa được cài đặt trên hệ thống này."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Máy tính từ xa đang bật, chấp nhận kết nối ở cổng {port}."
 
@@ -1013,6 +1047,7 @@ msgstr "Cho phép RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Tăng tốc phần cứng"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Đã phát hiện bộ mã hóa phần cứng: {device}."
 
@@ -1054,6 +1089,7 @@ msgstr "Kết thúc phiên"
 msgid "Native client"
 msgstr "Máy khách nguyên bản"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · đã kết nối {since}"
 
@@ -1150,6 +1186,7 @@ msgstr "Nền tảng"
 msgid "GPU screen recorder"
 msgstr "Trình ghi màn hình GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1180,6 +1217,46 @@ msgstr "Mở công cụ chụp"
 
 msgid "Start a screen recording"
 msgstr "Bắt đầu ghi màn hình"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Làm mượt hình dạng và khoảng cách chữ"
+
+msgid "Adapt text to the display automatically"
+msgstr "Tự động điều chỉnh văn bản cho phù hợp với màn hình"
+
+msgid "Align letters to pixels for small text"
+msgstr "Căn chữ vào điểm ảnh cho văn bản nhỏ"
+
+msgid "Text"
+msgstr "Văn bản"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Một số ứng dụng cần được mở lại để hiển thị các thay đổi."
+
+msgid "Natural"
+msgstr "Tự nhiên"
+
+msgid "Balanced"
+msgstr "Cân bằng"
+
+msgid "Sharp"
+msgstr "Sắc nét"
+
+msgid "Font rendering"
+msgstr "Kết xuất phông chữ"
+
+msgid "Text size"
+msgstr "Cỡ chữ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "Text preview"
+msgstr "Xem thử văn bản"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Con cáo nâu nhanh nhẹn nhảy qua con chó lười."
 
 msgid "Window snapping"
 msgstr "Ghim cửa sổ"
@@ -1230,6 +1307,7 @@ msgstr "Thao tác này sẽ xóa các bố cục tùy chỉnh của bạn."
 msgid "Restore"
 msgstr "Khôi phục"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Tùy chọn {layout}"
 
@@ -1277,10 +1355,6 @@ msgstr "Chia ngang"
 msgid "Position (%)"
 msgstr "Vị trí (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Đặt lại"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Bố cục đã thay đổi. Mở lại trình chỉnh sửa này."
 
@@ -1303,7 +1377,9 @@ msgstr "Màn hình đăng nhập"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Áp dụng cho mọi người khi đăng nhập cục bộ và qua Moonlight. Màn hình mở khóa vẫn hiển thị người dùng hiện tại."
+msgstr ""
+"Áp dụng cho mọi người khi đăng nhập cục bộ và qua Moonlight. Màn hình mở "
+"khóa vẫn hiển thị người dùng hiện tại."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Ẩn tài khoản người dùng trên màn hình đăng nhập"
@@ -1350,10 +1426,14 @@ msgstr "Loại tài khoản"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Quản trị viên có thể cài đặt phần mềm, quản lý người dùng và thay đổi cài đặt hệ thống."
+msgstr ""
+"Quản trị viên có thể cài đặt phần mềm, quản lý người dùng và thay đổi cài "
+"đặt hệ thống."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Người dùng thông thường có thể sử dụng ứng dụng và quản lý tập tin cùng tùy chọn riêng của mình."
+msgstr ""
+"Người dùng thông thường có thể sử dụng ứng dụng và quản lý tập tin cùng tùy "
+"chọn riêng của mình."
 
 msgid "Reset Password"
 msgstr "Đặt lại mật khẩu"
@@ -1364,7 +1444,9 @@ msgstr "Xóa người dùng…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Dùng tối đa 31 chữ cái thường, chữ số, dấu gạch dưới hoặc dấu gạch nối. Bắt đầu bằng chữ cái hoặc dấu gạch dưới."
+msgstr ""
+"Dùng tối đa 31 chữ cái thường, chữ số, dấu gạch dưới hoặc dấu gạch nối. Bắt "
+"đầu bằng chữ cái hoặc dấu gạch dưới."
 
 msgid "That username is already taken."
 msgstr "Tên người dùng này đã được sử dụng."
@@ -1379,7 +1461,9 @@ msgstr "Xóa thư mục riêng"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Tắt tùy chọn này để giữ tập tin trong /home/.uflinux-removed/ cho quản trị viên khôi phục."
+msgstr ""
+"Tắt tùy chọn này để giữ tập tin trong /home/.uflinux-removed/ cho quản trị "
+"viên khôi phục."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Nhập tên tối đa 128 ký tự, không chứa dấu phẩy hoặc dấu hai chấm."
@@ -1408,6 +1492,7 @@ msgstr "Mật khẩu không khớp."
 msgid "The current password is too long."
 msgstr "Mật khẩu hiện tại quá dài."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1419,6 +1504,7 @@ msgstr "Xóa vĩnh viễn các tập tin này?"
 msgid "Delete Files"
 msgstr "Xóa tập tin"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Quản trị viên có thể khôi phục tập tin từ {path}."
 
@@ -1432,7 +1518,9 @@ msgid "User created."
 msgstr "Đã tạo người dùng."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Đã cập nhật tài khoản. Vai trò mới sẽ có hiệu lực vào lần đăng nhập tiếp theo."
+msgstr ""
+"Đã cập nhật tài khoản. Vai trò mới sẽ có hiệu lực vào lần đăng nhập tiếp "
+"theo."
 
 msgid "Account updated."
 msgstr "Đã cập nhật tài khoản."
@@ -1636,6 +1724,10 @@ msgstr "Hãy chọn power-saver, balanced hoặc performance"
 msgid "Choose mitigations off or auto"
 msgstr "Hãy chọn mitigations là off hoặc auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Hiện"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Hãy chọn hiện hoặc ẩn menu khởi động"
 
@@ -1751,6 +1843,7 @@ msgstr "Không có phiên D-Bus của người dùng"
 msgid "Applications could not be loaded"
 msgstr "Không thể tải ứng dụng"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Không mở được Cài đặt: {error}"
 
@@ -1830,6 +1923,7 @@ msgstr "Tìm kiếm ứng dụng"
 msgid "Show 1 hidden icon"
 msgstr "Hiện 1 biểu tượng ẩn"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Hiện {count} biểu tượng ẩn"
 
@@ -1839,6 +1933,7 @@ msgstr "Không thể lưu trình khởi chạy trên thanh tác vụ"
 msgid "Application unavailable"
 msgstr "Ứng dụng không khả dụng"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "Không tìm thấy {id}. Nhấp chuột phải vào biểu tượng của nó để bỏ ghim."
 
@@ -1887,6 +1982,7 @@ msgstr "Bluetooth đã tắt"
 msgid "Bluetooth on"
 msgstr "Bluetooth đã bật"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} đã kết nối"
 
@@ -1913,6 +2009,7 @@ msgid "Starting…"
 msgstr "Đang bắt đầu…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Phần mềm  {time}"
 
@@ -2029,6 +2126,7 @@ msgstr ""
 "Không thể khởi động dịch vụ cài đặt. Hãy kiểm tra D-Bus của phiên và gói "
 "dịch vụ."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Không khởi động được agent xác thực màn hình nền: {error}"
 
@@ -2189,9 +2287,11 @@ msgstr "Tắt sóng vô tuyến · kiểm tra chế độ máy bay"
 msgid "No devices connected"
 msgstr "Không có thiết bị nào được kết nối"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Đã kết nối · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} thiết bị đã kết nối"
@@ -2205,6 +2305,7 @@ msgstr "Dừng nhận"
 msgid "Receive Files"
 msgstr "Nhận tệp"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Đang ghép nối với {device}"
 
@@ -2280,6 +2381,7 @@ msgstr "Tiêu đề và xem trước"
 msgid "Show"
 msgstr "Hiện"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Mô-đun thiết bị · {module}"
 
@@ -2314,11 +2416,20 @@ msgstr "Quên thiết bị"
 msgid "Send via Bluetooth"
 msgstr "Gửi qua Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Chọn thiết bị đã ghép nối cho {count} tệp"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bật Bluetooth và ghép nối một thiết bị trước."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · đang sạc"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Thiết bị không còn khả dụng"
@@ -2377,6 +2488,7 @@ msgstr "Ghép nối"
 msgid "Presets"
 msgstr "Cài đặt trước"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Kết nối lần cuối · {time}"
 
@@ -2548,6 +2660,7 @@ msgid "No controllable backlight or DDC/CI display detected."
 msgstr ""
 "Không phát hiện màn hình có đèn nền điều khiển được hoặc hỗ trợ DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2658,6 +2771,7 @@ msgstr "Kết nối gặp lỗi"
 msgid "Disconnected"
 msgstr "Đã ngắt kết nối"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2683,6 +2797,7 @@ msgstr "Cấu hình phải là văn bản UTF-8"
 msgid "The configuration file is too large"
 msgstr "Tệp cấu hình quá lớn"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2737,6 +2852,7 @@ msgstr "Không tìm thấy mạng Wi-Fi nào"
 msgid "No wired connections"
 msgstr "Không có kết nối có dây"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Còn {count} mạng khác không được liệt kê"
@@ -2744,6 +2860,7 @@ msgstr[0] "Còn {count} mạng khác không được liệt kê"
 msgid "Wi-Fi authentication"
 msgstr "Xác thực Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Kết nối đến {network}"
 
@@ -2767,6 +2884,7 @@ msgstr "Để trống mật khẩu cho mạng mở. Tên mạng chính xác là 
 msgid "Connection"
 msgstr "Kết nối"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2843,6 +2961,7 @@ msgstr "Tuyến đường bổ sung…"
 msgid "Forget this connection"
 msgstr "Quên kết nối này"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2919,12 +3038,14 @@ msgstr "Metric"
 msgid "Remove route"
 msgstr "Xóa tuyến đường"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} qua {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Không có tuyến đường hoạt động nào cho giao diện này."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2989,6 +3110,12 @@ msgid ""
 msgstr ""
 "Sau khi lưu, hãy quét và kết nối bằng danh sách kết nối. ConnMan sẽ quản lý "
 "kết nối; iwd đọc hồ sơ được bảo vệ."
+
+msgid "IP addresses"
+msgstr "Địa chỉ IP"
+
+msgid "Link-local"
+msgstr "Liên kết nội bộ"
 
 msgid "Power mode"
 msgstr "Chế độ nguồn"
@@ -3099,9 +3226,6 @@ msgstr "Mức sạc không xác định"
 
 msgid "Power saver"
 msgstr "Tiết kiệm pin"
-
-msgid "Balanced"
-msgstr "Cân bằng"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3222,9 +3346,6 @@ msgstr "Trình quản lý tệp"
 msgid "files folders directory"
 msgstr "tệp thư mục"
 
-msgid "Text"
-msgstr "Văn bản"
-
 msgid "editor documents"
 msgstr "Tài liệu trình soạn thảo"
 
@@ -3294,13 +3415,20 @@ msgid "manage add remove user accounts administrator standard role"
 msgstr "quản lý thêm xóa tài khoản người dùng quản trị viên tiêu chuẩn vai trò"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "đăng nhập quyền riêng tư ẩn tài khoản tên người dùng màn hình khóa Moonlight"
+msgstr ""
+"đăng nhập quyền riêng tư ẩn tài khoản tên người dùng màn hình khóa Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "đăng nhập hình nền ảnh màn hình chào mừng"
 
 msgid "theme dark light color scheme"
 msgstr "giao diện tối sáng bảng màu"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "font văn bản làm trơn hinting tự nhiên cân bằng sắc nét"
+
+msgid "text scaling larger smaller fonts"
+msgstr "văn bản tỉ lệ lớn hơn nhỏ hơn phông chữ"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "nền màn hình hình ảnh nền màu đơn sắc ảnh"
@@ -4866,6 +4994,12 @@ msgstr "Lượt truyền không hợp lệ"
 msgid "Invalid device preferences"
 msgstr "Tùy chọn thiết bị không hợp lệ"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Cỡ chữ phải từ 80% đến 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Các cài đặt văn bản không khả dụng"
+
 msgid "XML nesting limit"
 msgstr "Giới hạn lồng XML"
 
@@ -4968,12 +5102,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN không khả dụng"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · kết nối bị giới hạn"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Đang kết nối với {name}"
 
@@ -4984,18 +5121,23 @@ msgstr "Âm thanh không khả dụng"
 msgid "Sound muted"
 msgstr "Âm thanh"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Âm lượng {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pin {percent}% · đang sạc"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pin {percent}% · đang xả"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pin {percent}% · đã sạc đầy"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pin {percent}% · không sạc"
 
@@ -5443,6 +5585,9 @@ msgstr "Địa chỉ thiết bị không sử dụng được"
 msgid "Choose a supported device address from the list"
 msgstr "Hãy chọn địa chỉ thiết bị được hỗ trợ từ danh sách"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Không thể cấp quyền quản trị cho dịch vụ in"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS đã từ chối máy in. Hãy kiểm tra địa chỉ rồi thử lại"
 
@@ -5489,17 +5634,22 @@ msgid "Invalid account request."
 msgstr "Yêu cầu tài khoản không hợp lệ."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Người dùng này đang đăng nhập hoặc có tác vụ đang chạy. Hãy đăng xuất họ trước."
+msgstr ""
+"Người dùng này đang đăng nhập hoặc có tác vụ đang chạy. Hãy đăng xuất họ "
+"trước."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Tài khoản này đã thay đổi. Hãy mở lại và thử lại."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Không thể cập nhật tài khoản. Hãy kiểm tra danh sách người dùng và thử lại."
+msgstr ""
+"Không thể cập nhật tài khoản. Hãy kiểm tra danh sách người dùng và thử lại."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Không thể di chuyển thư mục riêng một cách an toàn. Hãy nhờ quản trị viên kiểm tra."
+msgstr ""
+"Không thể di chuyển thư mục riêng một cách an toàn. Hãy nhờ quản trị viên "
+"kiểm tra."
 
 msgid "Another account change is in progress."
 msgstr "Một thay đổi tài khoản khác đang được thực hiện."
@@ -5516,13 +5666,17 @@ msgstr "Tên người dùng hoặc thư mục riêng này đã tồn tại."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Bạn không thể xóa tài khoản của mình hoặc từ bỏ quyền quản trị viên của chính mình."
+msgstr ""
+"Bạn không thể xóa tài khoản của mình hoặc từ bỏ quyền quản trị viên của "
+"chính mình."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Hãy giữ lại ít nhất một quản trị viên có thể đăng nhập."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Đã xóa người dùng, nhưng vẫn còn một số tập tin trong /home/.uflinux-removed/."
+msgstr ""
+"Đã xóa người dùng, nhưng vẫn còn một số tập tin trong /home/.uflinux-"
+"removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Quản lý mạng, màn hình, âm thanh và tùy chọn của UFlinux"
@@ -5550,13 +5704,16 @@ msgid "Manage local user accounts"
 msgstr "Quản lý tài khoản người dùng cục bộ"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Cần có sự chấp thuận của quản trị viên để quản lý tài khoản người dùng cục bộ"
+msgstr ""
+"Cần có sự chấp thuận của quản trị viên để quản lý tài khoản người dùng cục bộ"
 
 msgid "Change the sign-in background"
 msgstr "Thay đổi hình nền màn hình đăng nhập"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Cần có sự chấp thuận của quản trị viên để thay đổi hình nền màn hình đăng nhập"
+msgstr ""
+"Cần có sự chấp thuận của quản trị viên để thay đổi hình nền màn hình đăng "
+"nhập"
 
 msgid "Change sign-in screen privacy"
 msgstr "Thay đổi quyền riêng tư trên màn hình đăng nhập"

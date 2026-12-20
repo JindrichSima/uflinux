@@ -494,14 +494,17 @@ msgstr "↑↓ Mozgatás · Enter Kijelölés · Esc Mégse"
 msgid "Keyboard layout unavailable"
 msgstr "A billentyűzetelrendezés nem érhető el"
 
+msgid "Continue offline"
+msgstr "Folytatás hálózat nélkül"
+
+msgid "Continue"
+msgstr "Folytatás"
+
 msgid "Connect to a network"
 msgstr "Csatlakozás hálózathoz"
 
 msgid "Network"
 msgstr "Hálózat"
-
-msgid "Continue offline"
-msgstr "Folytatás hálózat nélkül"
 
 msgid "Try UFlinux"
 msgstr "UFlinux kipróbálása"
@@ -520,6 +523,12 @@ msgstr "Vissza a telepítőhöz"
 
 msgid "Power"
 msgstr "Energiagazdálkodás"
+
+msgid "Network setup"
+msgstr "Hálózatbeállítás"
+
+msgid "Connecting…"
+msgstr "Csatlakozás…"
 
 msgid "Regional preview"
 msgstr "Régió előnézet"
@@ -625,9 +634,6 @@ msgstr "VPN-kapcsolat"
 msgid "Connected"
 msgstr "Csatlakoztatva"
 
-msgid "Connecting…"
-msgstr "Csatlakozás…"
-
 msgid "Connection failed"
 msgstr "Kapcsolódás meghiúsult"
 
@@ -637,6 +643,7 @@ msgstr "Kapcsolat bontva"
 msgid "Remove"
 msgstr "Eltávolítás"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -665,6 +672,7 @@ msgstr "A konfigurációnak UTF-8 kódolású szövegnek kell lennie"
 msgid "The configuration file is too large"
 msgstr "A konfigurációs fájl túl nagy"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -729,6 +737,7 @@ msgstr "Nem található Wi-Fi hálózat"
 msgid "No wired connections"
 msgstr "Nincsenek vezetékes kapcsolatok"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} további hálózat nem szerepel a listán"
@@ -737,6 +746,7 @@ msgstr[1] "{count} további hálózat nem szerepel a listán"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi hitelesítés"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Csatlakozás a(z) {network} hálózathoz"
 
@@ -759,6 +769,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Kapcsolat"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -835,6 +846,7 @@ msgstr "További útvonalak…"
 msgid "Forget this connection"
 msgstr "Ez a kapcsolat elfelejtése"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -910,12 +922,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Útvonal eltávolítása"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} a {gateway} keresztül · metrika: {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nincs aktív útvonal ehhez a felülethez."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1089,6 +1103,12 @@ msgstr "Válasszon power-saver, balanced vagy performance értéket"
 msgid "Choose mitigations off or auto"
 msgstr "Válasszon off vagy auto értéket a mitigations-höz"
 
+msgid "Shown"
+msgstr "Látható"
+
+msgid "Hidden"
+msgstr "Rejtett"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Válassza a rendszerindító menü megjelenítését vagy elrejtését"
 
@@ -1111,12 +1131,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "A hang nem érhető el"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · korlátozott kapcsolat"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kapcsolódás: {name}"
 
@@ -1126,21 +1149,26 @@ msgstr "A hang nem érhető el"
 msgid "Sound muted"
 msgstr "Hang"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hangerő {volume}%"
 
 msgid "External power"
 msgstr "Külső tápellátás"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akkumulátor {percent}% · töltés"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akkumulátor {percent}% · merülés"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akkumulátor {percent}% · teljesen feltöltve"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akkumulátor {percent}% · nem töltődik"
 
@@ -1607,6 +1635,9 @@ msgstr "Az eszköz címe nem használható"
 msgid "Choose a supported device address from the list"
 msgstr "Válasszon támogatott eszközcímet a listából"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "A nyomtatási szolgáltatás nem kapta meg a rendszergazdai jogosultságot"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "A CUPS elutasította a nyomtatót. Ellenőrizze a címet, és próbálja újra"
 
@@ -1653,24 +1684,32 @@ msgid "Invalid account request."
 msgstr "Érvénytelen fiókkérelem."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Ez a felhasználó be van jelentkezve, vagy futó feladatai vannak. Előbb jelentkeztetned kell."
+msgstr ""
+"Ez a felhasználó be van jelentkezve, vagy futó feladatai vannak. Előbb "
+"jelentkeztetned kell."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Ez a fiók megváltozott. Nyisd újra, és próbáld újra."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Nem sikerült frissíteni a fiókot. Ellenőrizd a felhasználólistát, és próbáld újra."
+msgstr ""
+"Nem sikerült frissíteni a fiókot. Ellenőrizd a felhasználólistát, és próbáld "
+"újra."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "A saját mappa nem helyezhető át biztonságosan. Kérd meg egy rendszergazdát, hogy ellenőrizze."
+msgstr ""
+"A saját mappa nem helyezhető át biztonságosan. Kérd meg egy rendszergazdát, "
+"hogy ellenőrizze."
 
 msgid "Another account change is in progress."
 msgstr "Egy másik fiókmódosítás már folyamatban van."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Nem sikerült megváltoztatni a jelszavadat. Ellenőrizd a jelenlegi jelszavadat, és próbáld újra."
+msgstr ""
+"Nem sikerült megváltoztatni a jelszavadat. Ellenőrizd a jelenlegi "
+"jelszavadat, és próbáld újra."
 
 msgid "The new password was rejected."
 msgstr "A rendszer elutasította az új jelszót."
@@ -1680,13 +1719,17 @@ msgstr "Ez a felhasználónév vagy saját mappa már létezik."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Nem távolíthatod el a saját fiókodat, és nem adhatod fel a saját rendszergazdai jogosultságodat."
+msgstr ""
+"Nem távolíthatod el a saját fiókodat, és nem adhatod fel a saját "
+"rendszergazdai jogosultságodat."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Legalább egy bejelentkezni tudó rendszergazdának meg kell maradnia."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "A felhasználó eltávolításra került, de egyes fájlok megmaradtak a /home/.uflinux-removed/ mappában."
+msgstr ""
+"A felhasználó eltávolításra került, de egyes fájlok megmaradtak a /"
+"home/.uflinux-removed/ mappában."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux telepítése erre a számítógépre"

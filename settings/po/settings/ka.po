@@ -130,7 +130,9 @@ msgstr "_შენახვა"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "ეს სურათი ყველას ჩანს ადგილობრივ და Moonlight შესვლისას. ასლი ინახება ამ მოწყობილობაზე."
+msgstr ""
+"ეს სურათი ყველას ჩანს ადგილობრივ და Moonlight შესვლისას. ასლი ინახება ამ "
+"მოწყობილობაზე."
 
 msgid "Choose Picture…"
 msgstr "სურათის არჩევა…"
@@ -254,6 +256,7 @@ msgstr "ეს პროფილი სხვა მონიტორისთ
 msgid "Restore monitor profile?"
 msgstr "აღდგეს მონიტორის პროფილი?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "აღდგენის შეჩერებამდე {applied} კონტროლი იქნა გამოყენებული. {error}"
 
@@ -329,6 +332,7 @@ msgstr "დრაივერის წაშლა და სტანდარ
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "ამ კომპიუტერში NVIDIA გრაფიკული ბარათი ვერ იქნა გამოვლენილი."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -343,6 +347,7 @@ msgstr ""
 "ნაპოვნია NVIDIA გრაფიკული ბარათი, მაგრამ ამ კომპიუტერისთვის NVIDIA დრაივერი "
 "გამოქვეყნებული არ არის."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -363,12 +368,15 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "დრაივერი დაყენებულია. გადატვირთეთ დასასრულებლად."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} გრაფიკულ ბარათზე"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} გრაფიკულ ბარათზე"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA-ის დრაივერი{version} გამოიყენება{cards}."
 
@@ -376,9 +384,11 @@ msgid "The driver is installed but its kernel modules are not loaded."
 msgstr ""
 "დრაივერი დაყენებულია, მაგრამ მისი კერნელის მოდულები ჩატვირთული არ არის."
 
+#, rust-format
 msgid " version {version}"
 msgstr " ვერსია {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " ბარათები, რომლებმაც nouveau უნდა გამოიყენონ: {ids}."
 
@@ -460,9 +470,11 @@ msgstr "შემდეგი გადატვირთვა მენიუ�
 msgid "The boot entries could not be read."
 msgstr "ტვირთვის ჩანაწერების წაკითხვა ვერ მოხერხდა."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "კონფიგურირებულია: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -470,6 +482,7 @@ msgstr ""
 "კონფიგურირებულია: {state}. სისტემა კვლავ მუშაობს შემოვლითი გზებით {running}; "
 "ცვლილების გამოსაყენებლად გადატვირთეთ."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "კონფიგურირებულია: {state}. სისტემა მუშაობს შემოვლითი გზებით {running}."
@@ -539,6 +552,7 @@ msgstr "ქსელისა და სარეზერვო სერვე
 msgid "No time server is currently configured."
 msgstr "დროის სერვერი ამჟამად კონფიგურირებული არ არის."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -660,11 +674,17 @@ msgstr "სისტემის ინფორმაციის განა�
 msgid "Printing and scanning"
 msgstr "ბეჭდვა და სკანირება"
 
+msgid "Checking printing and scanning…"
+msgstr "ბეჭდვისა და სკანირების შემოწმება…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "ბეჭდვა და სკანირება ამ სისტემაში დაყენებული არ არის."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "ბეჭდვა გამორთულია. ბეჭდვის სერვისი არ მუშაობს და პორტი ღია არ არის."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "ბეჭდვა მუშაობს. გადატვირთვის შემდეც გამორთული დარჩება."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "ბეჭდვა ჩართულია ჩატვირთვისას, მაგრამ სერვისი ამჟამად არ მუშაობს."
@@ -675,6 +695,7 @@ msgstr "ამომბეჭდავი არ არის მორგებ
 msgid "1 printer is configured"
 msgstr "1 ამომბეჭდავი მორგებულია"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} ამომბეჭდავია მორგებული"
 
@@ -684,11 +705,16 @@ msgstr "სკანერი არ აღმოჩნდა"
 msgid "1 scanner detected"
 msgstr "1 სკანერი აღმოჩნდა"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} სკანერი აღმოჩნდა"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "ბეჭდვა ჩართულია, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "დაამთავრ"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -736,6 +762,7 @@ msgstr "ნაგულისხმევად დასახელება"
 msgid "Remove"
 msgstr "წაშლა"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -868,6 +895,10 @@ msgstr "წყვილების შექმნის მოთხოვნ�
 msgid "Refresh status"
 msgstr "სტატუსის განახლება"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight-მა ვერ დააბრუნა დაწყვილების PIN."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -890,6 +921,7 @@ msgstr "Moonlight გამორთულია"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "დააყენეთ uflinux-rds-moonlight Moonlight-ის გამოსაყენებლად."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "დაწყვილების მოთხოვნა მისგან: {client}"
 
@@ -899,12 +931,14 @@ msgstr "Moonlight-ში ნაჩვენები PIN-კოდი"
 msgid "Enter client PIN"
 msgstr "Enter კლიენტის PIN"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "კლიენტის {client} გაუქმება"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "დაშორებული სამუშაო მაგიდის სერვისი ამ სისტემაზე დაყენებული არ არის."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "დისტანციური სამუშაო მაგიდა ჩართულია და კავშირებს {port} პორტზე იღებს."
 
@@ -1008,6 +1042,7 @@ msgstr "RemoteFX-ის დაშვება"
 msgid "Hardware acceleration"
 msgstr "აპარატული აჩქარება"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "აღმოჩენილია აპარატურული კოდერი: {device}."
 
@@ -1048,6 +1083,7 @@ msgstr "სესიის დასრულება"
 msgid "Native client"
 msgstr "ადგილობრივი კლიენტი"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · დაკავშირებულია {since}-ის წინ"
 
@@ -1146,6 +1182,7 @@ msgstr "ბექენდი"
 msgid "GPU screen recorder"
 msgstr "GPU ეკრანის ჩამწერი"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1177,6 +1214,48 @@ msgstr "გადაღების ინსტრუმენტის გა�
 
 msgid "Start a screen recording"
 msgstr "ეკრანის ჩანაწერის დაწყება"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "ასოების ფორმებისა და შუალედების გამთლიანება"
+
+msgid "Adapt text to the display automatically"
+msgstr "ტექსტის ავტომატურად მონიტორისთვის მორგება"
+
+msgid "Align letters to pixels for small text"
+msgstr "მცირე ტექსტისთვის ასოების პიქსელებთან გასწორება"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "ტექსტი"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "ზოგიერთი აპლიკაციის ხელახლა გახსნაა საჭირო ცვლილებების საჩვენებლად."
+
+msgid "Natural"
+msgstr "ბუნებრივი"
+
+msgid "Balanced"
+msgstr "ბალანსირებული"
+
+msgid "Sharp"
+msgstr "მკვეთრი"
+
+msgid "Font rendering"
+msgstr "შრიფტის გამოსახვა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "ტექსტის ზომა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "განულება"
+
+msgid "Text preview"
+msgstr "ტექსტის გადახედვა"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "სწრაფი ყავისფერი ფოცხვერი ზარმაც ძაღლზე გადახტა."
 
 msgid "Window snapping"
 msgstr "ფანჯრის მიმაგრება"
@@ -1227,6 +1306,7 @@ msgstr "ეს წაშლის თქვენს მორგებულ �
 msgid "Restore"
 msgstr "აღდგენა"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout}-ის პარამეტრები"
 
@@ -1273,10 +1353,6 @@ msgstr "ჰორიზონტალურად დაყოფა"
 msgid "Position (%)"
 msgstr "პოზიცია (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "განულება"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "ლაი-აუტები შეიცვალა. ხელახლა გახსენით ეს რედაქტორი."
 
@@ -1299,7 +1375,9 @@ msgstr "შესვლის ეკრანი"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "ეს ეხება ყველას ადგილობრივ და Moonlight შესვლას. საკეტი ეკრანის მოხსნისას მიმდინარე მომხმარებელი მაინც ჩანს."
+msgstr ""
+"ეს ეხება ყველას ადგილობრივ და Moonlight შესვლას. საკეტი ეკრანის მოხსნისას "
+"მიმდინარე მომხმარებელი მაინც ჩანს."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "მომხმარებლის ანგარიშების დამალვა შესვლის ეკრანზე"
@@ -1346,10 +1424,14 @@ msgstr "ანგარიშის ტიპი"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "ადმინისტრატორებს შეუძლიათ დააინსტალირონ პროგრამები, მართონ მომხმარებლები და შეცვალონ სისტემის მორგება."
+msgstr ""
+"ადმინისტრატორებს შეუძლიათ დააინსტალირონ პროგრამები, მართონ მომხმარებლები და "
+"შეცვალონ სისტემის მორგება."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "სტანდარტული მომხმარებლებს შეუძლიათ გამოიყენონ აპები და მართონ საკუთარი ფაილები და მორგება."
+msgstr ""
+"სტანდარტული მომხმარებლებს შეუძლიათ გამოიყენონ აპები და მართონ საკუთარი "
+"ფაილები და მორგება."
 
 msgid "Reset Password"
 msgstr "პაროლის აღდგენა"
@@ -1360,7 +1442,9 @@ msgstr "მომხმარებლის წაშლა…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "გამოიყენეთ მაქსიმუმ 31 პატარა ასო, ციფრი, ქვედა ხაზოცი ან დეფისი. დაიწყეთ ასოთი ან ქვედა ხაზოცით."
+msgstr ""
+"გამოიყენეთ მაქსიმუმ 31 პატარა ასო, ციფრი, ქვედა ხაზოცი ან დეფისი. დაიწყეთ "
+"ასოთი ან ქვედა ხაზოცით."
 
 msgid "That username is already taken."
 msgstr "ეს მომხმარებლის სახელი უკვე დაკავებულია."
@@ -1375,7 +1459,9 @@ msgstr "მთავარი დაფის წაშლა"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "თუ გამორთავთ, ფაილები /home/.uflinux-removed/-ში დარჩება, რომ ადმინისტრატორმა აღადგინოს."
+msgstr ""
+"თუ გამორთავთ, ფაილები /home/.uflinux-removed/-ში დარჩება, რომ "
+"ადმინისტრატორმა აღადგინოს."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "ჩაწერეთ სახელი 128 სიმბოლომდე, მძიმეებისა და ორწერტილების გარეშე."
@@ -1396,7 +1482,9 @@ msgid "Enter your current password."
 msgstr "ჩაწერეთ მიმდინარე პაროლი."
 
 msgid "Use 8 to 1024 characters without colons or line breaks."
-msgstr "გამოიყენეთ 8-დან 1024-მდე სიმბოლო, ორწერტილებისა და სტრიქონის გადატანის გარეშე."
+msgstr ""
+"გამოიყენეთ 8-დან 1024-მდე სიმბოლო, ორწერტილებისა და სტრიქონის გადატანის "
+"გარეშე."
 
 msgid "Passwords do not match."
 msgstr "პაროლები არ ემთხვევა ერთმანეთს."
@@ -1404,10 +1492,13 @@ msgstr "პაროლები არ ემთხვევა ერთმა
 msgid "The current password is too long."
 msgstr "მიმდინარე პაროლი ძალიან გრძელია."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "მომხმარებლის {user} წაშვისას სამუდამოდ წაიშლება მისი მთავარი დაფაც და ყველაფერი მასში."
+msgstr ""
+"მომხმარებლის {user} წაშვისას სამუდამოდ წაიშლება მისი მთავარი დაფაც და "
+"ყველაფერი მასში."
 
 msgid "Permanently delete these files?"
 msgstr "წაიშალოს ეს ფაილები სამუდამოდ?"
@@ -1415,6 +1506,7 @@ msgstr "წაიშალოს ეს ფაილები სამუდა
 msgid "Delete Files"
 msgstr "ფაილების წაშლა"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "ადმინისტრატორს შეუძლია აღადგინოს ფაილები {path}-დან."
 
@@ -1629,6 +1721,10 @@ msgstr "აირჩიეთ ენერგიის დაზოგვა, �
 msgid "Choose mitigations off or auto"
 msgstr "აირჩიეთ mitigations-სთვის off ან auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "ნაჩვენები"
+
 msgid "Choose boot-menu show or hide"
 msgstr "აირჩიეთ ჩატვირთვის მენიუს ჩვენება ან დამალვა"
 
@@ -1744,6 +1840,7 @@ msgstr "მომხმარებლის D-Bus სესია მიუწ�
 msgid "Applications could not be loaded"
 msgstr "აპლიკაციების ჩატვირთვა ვერ მოხერხდა"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "პარამეტრების გახსნა ვერ მოხერხდა: {error}"
 
@@ -1823,6 +1920,7 @@ msgstr "აპების ძებნა"
 msgid "Show 1 hidden icon"
 msgstr "1 დამალული იკონის ჩვენება"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} დამალული იკონის ჩვენება"
 
@@ -1832,6 +1930,7 @@ msgstr "დავალების ზოლის გაშვების ვ
 msgid "Application unavailable"
 msgstr "აპლიკაცია მიუწვდომელია"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} ვერ მოიძებნა. ჩამაგრების მოსახსნელად მის ხატულაზე მარჯვენა ღილაკით "
@@ -1884,6 +1983,7 @@ msgstr "Bluetooth გამორთულია"
 msgid "Bluetooth on"
 msgstr "Bluetooth ჩართულია"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · დაკავშირებულია {count}"
 
@@ -1910,6 +2010,7 @@ msgid "Starting…"
 msgstr "დაწყება…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "პროგრამები  {time}"
 
@@ -2027,6 +2128,7 @@ msgstr ""
 "მორგების სერვისის გაშვება ვერ მოხერხდა. შეამოწმეთ სესიის D-Bus და სერვისის "
 "პაკეტი."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "სამუშაო მაგიდის ავტორიზაციის აგენტის გაშვება ვერ მოხერხდა: {error}"
 
@@ -2186,9 +2288,11 @@ msgstr "რადიო გამორთულია · შეამოწმ�
 msgid "No devices connected"
 msgstr "დაკავშირებული მოწყობილობები არ არის"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "დაკავშირებულია · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} მოწყობილობა დაკავშირებულია"
@@ -2203,6 +2307,7 @@ msgstr "მიღების შეჩერება"
 msgid "Receive Files"
 msgstr "ფაილების მიღება"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-თან შეწყვილება"
 
@@ -2281,6 +2386,7 @@ msgstr "სათაური და წინასწარი ნახვა
 msgid "Show"
 msgstr "ჩვენება"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "მოწყობილობის მოდული · {module}"
 
@@ -2313,11 +2419,20 @@ msgstr "მოწყობილობის დასახსოვრად"
 msgid "Send via Bluetooth"
 msgstr "გაგზავნა Bluetooth-ით"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "აირჩიეთ დაწყვილებული მოწყობილობა {count} ფაილისთვის"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "ჩართეთ Bluetooth და ჯერ შეაწყვილეთ მოწყობილობა."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · იტენება"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "მოწყობილობა ხელმისაწვდომი აღარ არის"
@@ -2376,6 +2491,7 @@ msgstr "წყვილის შექმნა"
 msgid "Presets"
 msgstr "წინასწარ განსაზღვრული პარამეტრები"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "ბოლო კავშირი · {time}"
 
@@ -2547,6 +2663,7 @@ msgstr "სიკაშკაშე"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "მართვადი უკანა განათება ან DDC/CI ეკრანი ვერ აღმოჩნდა."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2659,6 +2776,7 @@ msgstr "შეერთების შეცდომა"
 msgid "Disconnected"
 msgstr "გათიშულია"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2684,6 +2802,7 @@ msgstr "კონფიგურაცია UTF-8 ტექსტი უნდ�
 msgid "The configuration file is too large"
 msgstr "კონფიგურაციის ფაილი ძალიან დიდია"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2742,6 +2861,7 @@ msgstr "Wi-Fi ქსელი ვერ მოიძებნა"
 msgid "No wired connections"
 msgstr "კაბელური კავშირები არ არის"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} ქსელი კიდევ სიაში არ ჩანს"
@@ -2750,6 +2870,7 @@ msgstr[1] "{count} ქსელი კიდევ სიაში არ ჩა
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ავთენტიფიკაცია"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "მიერთება {network}-თან"
 
@@ -2775,6 +2896,7 @@ msgstr ""
 msgid "Connection"
 msgstr "კავშირი"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2852,6 +2974,7 @@ msgstr "დამატებითი მარშრუტები…"
 msgid "Forget this connection"
 msgstr "ამ კავშირის დასახსოვრად"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2928,12 +3051,14 @@ msgstr "მეტრიკა"
 msgid "Remove route"
 msgstr "მარშრუტის წაშლა"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} მარშრუტით {gateway} · მეტრიკა {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ამ ინტერფეისისთვის აქტიური მარშრუტები არ არის."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2997,6 +3122,12 @@ msgid ""
 msgstr ""
 "შენახვის შემდეგ, სკანირება და დაკავშირება შეგიძლიათ კავშირების სიაში. "
 "ConnMan მართავს კავშირს; iwd კითხულობს დაცულ პროფილს."
+
+msgid "IP addresses"
+msgstr "IP მისამართები"
+
+msgid "Link-local"
+msgstr "ლოკალური ბმული"
 
 msgid "Power mode"
 msgstr "ენერგიის რეჟიმი"
@@ -3108,9 +3239,6 @@ msgstr "დამუხტვის დონე უცნობია"
 
 msgid "Power saver"
 msgstr "ენერგიის ეკონომია"
-
-msgid "Balanced"
-msgstr "ბალანსირებული"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3231,10 +3359,6 @@ msgstr "ფაილების მმართველი"
 msgid "files folders directory"
 msgstr "ფაილები, ფოლდერები, დირექტორია"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "ტექსტი"
-
 msgid "editor documents"
 msgstr "რედაქტორი, დოკუმენტები"
 
@@ -3302,16 +3426,25 @@ msgid "edit profile password change name"
 msgstr "რედაქტირება პროფილი პაროლი შეცვლა სახელი"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "მართვა დამატება წაშლა მომხმარებელი ანგარიში ადმინისტრატორი სტანდარტული როლი"
+msgstr ""
+"მართვა დამატება წაშლა მომხმარებელი ანგარიში ადმინისტრატორი სტანდარტული როლი"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "შესვლა კონფიდენციალურობა დამალვა ანგარიშები მომხმარებლის სახელი საკეტი ეკრანი Moonlight"
+msgstr ""
+"შესვლა კონფიდენციალურობა დამალვა ანგარიშები მომხმარებლის სახელი საკეტი "
+"ეკრანი Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "შესვლა ტილოები სურათები მისალმება"
 
 msgid "theme dark light color scheme"
 msgstr "თემა მუქი ღია ფერის სქემა"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "შრიფტი ტექსტი გამთლიანება მინიშნება ბუნებრივი ბალანსირებული მკვეთრი"
+
+msgid "text scaling larger smaller fonts"
+msgstr "ტექსტი მასშტაბი დიდი პატარა შრიფტები"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "სამუშაო მაგიდის ფონი სურათი ერთფეროვანი ფერი ფოტო"
@@ -4879,6 +5012,12 @@ msgstr "გადაცემა არასწორია"
 msgid "Invalid device preferences"
 msgstr "მოწყობილობის პარამეტრები არასწორია"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "ტექსტის ზომა 80%-სა და 200%-ს შორის უნდა იყოს"
+
+msgid "Text settings are unavailable"
+msgstr "ტექსტის მორგება მიუწვდომელია"
+
 msgid "XML nesting limit"
 msgstr "XML ჩადგმის ზღვარი"
 
@@ -4982,12 +5121,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN მიუწვდომელია"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · შეზღუდული კავშირი"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "მიერთება {name}"
 
@@ -4998,18 +5140,23 @@ msgstr "ხმა მიუწვდომელია"
 msgid "Sound muted"
 msgstr "ხმა"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "ხმის სიძლიერე {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ბატარეა {percent}% · იტენება"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ბატარეა {percent}% · იცლება"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ბატარეა {percent}% · სრულად დამუხტულია"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ბატარეა {percent}% · არ იტენება"
 
@@ -5460,6 +5607,9 @@ msgstr "მოწყობილობის მისამართი გა�
 msgid "Choose a supported device address from the list"
 msgstr "აირჩიეთ სიაში მხარდაჭერილი მოწყობილობის მისამართი"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "ბეჭდვის სერვისისთვის ადმინისტრატორის წვდომის მინიჭება ვერ მოხერხდა"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS-მა პრინტერი უარყო. შეამოწმეთ მისამართი და სცადეთ თავიდან"
 
@@ -5512,18 +5662,23 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "ეს ანგარიში შეიცვალა. ხელახლა გახსენით და სცადეთ."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "ანგარიშის განახლება ვერ მოხერხდა. შეამოწმეთ მომხმარებლების სია და სცადეთ ხელახლა."
+msgstr ""
+"ანგარიშის განახლება ვერ მოხერხდა. შეამოწმეთ მომხმარებლების სია და სცადეთ "
+"ხელახლა."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "მთავარი დაფის უსაფრთხოდ გადატანა შეუძლებელია. სთხოვეთ ადმინისტრატორს შეამოწმოს."
+msgstr ""
+"მთავარი დაფის უსაფრთხოდ გადატანა შეუძლებელია. სთხოვეთ ადმინისტრატორს "
+"შეამოწმოს."
 
 msgid "Another account change is in progress."
 msgstr "მიმდინარეობს ანგარიშის სხვა ცვლილება."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "პაროლის შეცვლა ვერ მოხერხდა. შეამოწმეთ მიმდინარე პაროლი და სცადეთ ხელახლა."
+msgstr ""
+"პაროლის შეცვლა ვერ მოხერხდა. შეამოწმეთ მიმდინარე პაროლი და სცადეთ ხელახლა."
 
 msgid "The new password was rejected."
 msgstr "ახალი პაროლი უარყოფილია."
@@ -5533,13 +5688,16 @@ msgstr "ეს მომხმარებლის სახელი ან �
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "ვერ შეძლებთ საკუთარი ანგარიშის წაშლას ან საკუთარი ადმინისტრატორული წვდომის უარყოფას."
+msgstr ""
+"ვერ შეძლებთ საკუთარი ანგარიშის წაშლას ან საკუთარი ადმინისტრატორული წვდომის "
+"უარყოფას."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "დატოვეთ მინიმუმ ერთი ადმინისტრატორი, ვისაც შესვლა შეუძლია."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "მომხმარებელი წაიშალა, მაგრამ ზოგიერთი ფაილი /home/.uflinux-removed/-ში დარჩა."
+msgstr ""
+"მომხმარებელი წაიშალა, მაგრამ ზოგიერთი ფაილი /home/.uflinux-removed/-ში დარჩა."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinux ქსელის, ჩვენებების, ხმის და პარამეტრების მართვა"
@@ -5567,7 +5725,9 @@ msgid "Manage local user accounts"
 msgstr "ადგილობრივი მომხმარებლის ანგარიშების მართვა"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "ადგილობრივი მომხმარებლის ანგარიშების მართვისთვის ადმინისტრატორის თანხმობაა საჭირო"
+msgstr ""
+"ადგილობრივი მომხმარებლის ანგარიშების მართვისთვის ადმინისტრატორის თანხმობაა "
+"საჭირო"
 
 msgid "Change the sign-in background"
 msgstr "შესვლის ეკრანის ფონის შეცვლა"

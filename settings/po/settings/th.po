@@ -130,7 +130,8 @@ msgstr "บันทึก"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "ทุกคนจะเห็นรูปนี้ที่การเข้าสู่ระบบในเครื่องและ Moonlight. สำเนาหนึ่งจะถูกบันทึกไว้ในเครื่องนี้."
+msgstr ""
+"ทุกคนจะเห็นรูปนี้ที่การเข้าสู่ระบบในเครื่องและ Moonlight. สำเนาหนึ่งจะถูกบันทึกไว้ในเครื่องนี้."
 
 msgid "Choose Picture…"
 msgstr "เลือกรูปภาพ…"
@@ -252,6 +253,7 @@ msgstr "โปรไฟล์นี้เป็นของจอภาพอี
 msgid "Restore monitor profile?"
 msgstr "กู้คืนโปรไฟล์จอภาพ?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "ใช้การควบคุม {applied} รายการก่อนการคืนค่าจะหยุดลง {error}"
 
@@ -325,6 +327,7 @@ msgstr "ลบไดรเวอร์และกลับไปยังเค
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "ไม่พบการ์ดกราฟิกส์ NVIDIA ในเครื่องนี้."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -337,6 +340,7 @@ msgid ""
 "this computer."
 msgstr "พบการ์ดกราฟิกส์ NVIDIA แต่ไม่มีไดรเวอร์ NVIDIA ที่เผยแพร่สำหรับคอมพิวเตอร์เครื่องนี้"
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -355,21 +359,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ติดตั้งไดรเวอร์แล้ว รีสตาร์ทเพื่อให้เสร็จ"
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " บนการ์ดกราฟิก {count} ใบ"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " บนการ์ดกราฟิก {count} ใบ"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "กำลังใช้ไดรเวอร์ NVIDIA{version}{cards}"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ติดตั้งไดรเวอร์แล้ว แต่โมดูลเคอร์เนลของไดรเวอร์ยังไม่ถูกโหลด"
 
+#, rust-format
 msgid " version {version}"
 msgstr " เวอร์ชัน {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " การ์ดที่ต้องใช้ nouveau ต่อไป: {ids}"
 
@@ -443,9 +452,11 @@ msgstr "การรีสตาร์ทครั้งถัดไปจะข
 msgid "The boot entries could not be read."
 msgstr "อ่านรายการบูตไม่ได้"
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "กำหนดค่าแล้ว: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -453,6 +464,7 @@ msgstr ""
 "กำหนดค่าแล้ว: {state}. ระบบยังคงทำงานด้วยวิธีแก้ปัญหา {running}; "
 "เริ่มระบบใหม่เพื่อใช้การเปลี่ยนแปลง"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "กำหนดค่าแล้ว: {state}. ระบบกำลังทำงานด้วยวิธีแก้ปัญหา {running}"
@@ -522,6 +534,7 @@ msgstr "เซิร์ฟเวอร์เครือข่ายและเ
 msgid "No time server is currently configured."
 msgstr "ยังไม่ได้กำหนดค่าเซิร์ฟเวอร์เวลา"
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -644,11 +657,17 @@ msgstr "รีเฟรชข้อมูลระบบ"
 msgid "Printing and scanning"
 msgstr "การพิมพ์และการสแกน"
 
+msgid "Checking printing and scanning…"
+msgstr "กำลังตรวจสอบการพิมพ์และการสแกน…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "ยังไม่ได้ติดตั้งการพิมพ์และการสแกนบนระบบนี้."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "การพิมพ์ถูกปิดอยู่ ไม่มีบริการการพิมพ์ทำงานอยู่ และไม่มีพอร์ตใดเปิดอยู่"
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "การพิมพ์กำลังทำงานอยู่ แต่จะปิดอยู่หลังจากรีสตาร์ท."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "การพิมพ์ถูกเปิดใช้งานตอนบูต แต่บริการไม่ทำงานอยู่ในขณะนี้"
@@ -659,6 +678,7 @@ msgstr "ไม่ได้ตั้งค่าเครื่องพิมพ
 msgid "1 printer is configured"
 msgstr "ตั้งค่าเครื่องพิมพ์ไว้ 1 เครื่อง"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "ตั้งค่าเครื่องพิมพ์ไว้ {count} เครื่อง"
 
@@ -668,11 +688,16 @@ msgstr "ไม่พบเครื่องสแกน"
 msgid "1 scanner detected"
 msgstr "พบเครื่องสแกน 1 เครื่อง"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "พบเครื่องสแกน {count} เครื่อง"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "การพิมพ์เปิดอยู่, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "เปิดใช้งานการพิมพ์"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -721,6 +746,7 @@ msgstr "ตั้งเป็นค่าเริ่มต้น"
 msgid "Remove"
 msgstr "ลบออก"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -851,6 +877,10 @@ msgstr "รีเฟรชคำขอการจับคู่"
 msgid "Refresh status"
 msgstr "รีเฟรชสถานะ"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight ไม่ได้ส่ง PIN การจับคู่กลับมา."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -873,6 +903,7 @@ msgstr "ปิด Moonlight อยู่"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "ติดตั้ง uflinux-rds-moonlight เพื่อใช้ Moonlight"
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "คำขอจับคู่จาก {client}"
 
@@ -882,12 +913,14 @@ msgstr "PIN ที่แสดงใน Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN ของไคลเอนต์ Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "เพิกถอนสิทธิ์ไคลเอนต์ {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "ยังไม่ได้ติดตั้งบริการเดสก์ท็อประยะไกลบนระบบนี้"
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "เดสก์ท็อประยะไกลเปิดอยู่และรับการเชื่อมต่อที่พอร์ต {port}"
 
@@ -986,6 +1019,7 @@ msgstr "อนุญาต RemoteFX"
 msgid "Hardware acceleration"
 msgstr "การเร่งความเร็วด้วยฮาร์ดแวร์"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "พบตัวเข้ารหัสฮาร์ดแวร์: {device}."
 
@@ -1023,6 +1057,7 @@ msgstr "สิ้นสุดเซสชัน"
 msgid "Native client"
 msgstr "ไคลเอนต์แบบเดิม"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · เชื่อมต่อ {since}"
 
@@ -1117,6 +1152,7 @@ msgstr "แบ็กเอนด์"
 msgid "GPU screen recorder"
 msgstr "เครื่องบันทึกหน้าจอ GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1147,6 +1183,47 @@ msgstr "เปิดเครื่องมือจับภาพ"
 
 msgid "Start a screen recording"
 msgstr "เริ่มการบันทึกหน้าจอ"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "ทำให้รูปตัวอักษรและระยะห่างเรียบเนียน"
+
+msgid "Adapt text to the display automatically"
+msgstr "ปรับข้อความให้เข้ากับการแสดงผลโดยอัตโนมัติ"
+
+msgid "Align letters to pixels for small text"
+msgstr "จัดตัวอักษรให้ตรงกับพิกเซลสำหรับข้อความขนาดเล็ก"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "ข้อความ"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "บางแอปพลิเคชันต้องเปิดใหม่เพื่อแสดงการเปลี่ยนแปลง."
+
+msgid "Natural"
+msgstr "ธรรมชาติ"
+
+msgid "Balanced"
+msgstr "สมดุล"
+
+msgid "Sharp"
+msgstr "คมชัด"
+
+msgid "Font rendering"
+msgstr "การเรนเดอร์ฟอนต์"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "ขนาดข้อความ"
+
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgid "Text preview"
+msgstr "ตัวอย่างข้อความ"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "สุนัขจิ้งจอกสีน้ำตาลว่องไวกระโดดข้ามหมาขี้เกียจ."
 
 msgid "Window snapping"
 msgstr "การตรึงหน้าต่าง"
@@ -1195,6 +1272,7 @@ msgstr "การดำเนินการนี้จะลบเลย์เ
 msgid "Restore"
 msgstr "คืนค่า"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "ตัวเลือก {layout}"
 
@@ -1240,9 +1318,6 @@ msgstr "แบ่งแนวนอน"
 msgid "Position (%)"
 msgstr "ตำแหน่ง (%)"
 
-msgid "Reset"
-msgstr "รีเซ็ต"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "เลย์เอาต์มีการเปลี่ยนแปลง เปิดโปรแกรมแก้ไขนี้อีกครั้ง"
 
@@ -1265,7 +1340,8 @@ msgstr "หน้าจอเข้าสู่ระบบ"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "มีผลกับการเข้าสู่ระบบในเครื่องและ Moonlight ของทุกคน. เมื่อปลดล็อกจะยังแสดงผู้ใช้ปัจจุบัน"
+msgstr ""
+"มีผลกับการเข้าสู่ระบบในเครื่องและ Moonlight ของทุกคน. เมื่อปลดล็อกจะยังแสดงผู้ใช้ปัจจุบัน"
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "ซ่อนบัญชีผู้ใช้บนหน้าจอเข้าสู่ระบบ"
@@ -1326,7 +1402,9 @@ msgstr "ลบผู้ใช้…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "ใช้ตัวพิมพ์เล็ก ตัวเลข เครื่องหมายขีดเส้นใต้ หรือเครื่องหมายยัติภังค์ได้ไม่เกิน 31 ตัว. ขึ้นต้นด้วยตัวอักษรหรือเครื่องหมายขีดเส้นใต้."
+msgstr ""
+"ใช้ตัวพิมพ์เล็ก ตัวเลข เครื่องหมายขีดเส้นใต้ หรือเครื่องหมายยัติภังค์ได้ไม่เกิน 31 ตัว. "
+"ขึ้นต้นด้วยตัวอักษรหรือเครื่องหมายขีดเส้นใต้."
 
 msgid "That username is already taken."
 msgstr "ชื่อผู้ใช้นี้ถูกใช้แล้ว."
@@ -1370,6 +1448,7 @@ msgstr "รหัสผ่านไม่ตรงกัน."
 msgid "The current password is too long."
 msgstr "รหัสผ่านปัจจุบันยาวเกินไป."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1381,6 +1460,7 @@ msgstr "ลบไฟล์เหล่านี้อย่างถาวรห
 msgid "Delete Files"
 msgstr "ลบไฟล์"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "ผู้ดูแลระบบกู้คืนไฟล์จาก {path} ได้."
 
@@ -1597,6 +1677,10 @@ msgstr "เลือกประหยัดพลังงาน สมดุ�
 msgid "Choose mitigations off or auto"
 msgstr "เลือก mitigations เป็น off หรือ auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "แสดง"
+
 msgid "Choose boot-menu show or hide"
 msgstr "เลือกแสดงหรือซ่อนเมนูบูต"
 
@@ -1712,6 +1796,7 @@ msgstr "ไม่มีเซสชัน D-Bus ของผู้ใช้"
 msgid "Applications could not be loaded"
 msgstr "ไม่สามารถโหลดแอปพลิเคชันได้"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "เปิดการตั้งค่าไม่ได้: {error}"
 
@@ -1788,6 +1873,7 @@ msgstr "ค้นหาแอป"
 msgid "Show 1 hidden icon"
 msgstr "แสดงไอคอนที่ซ่อนอยู่ 1 ไอคอน"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "แสดงไอคอนที่ซ่อนอยู่ {count} ไอคอน"
 
@@ -1797,6 +1883,7 @@ msgstr "ไม่สามารถบันทึกตัวเรียกใ
 msgid "Application unavailable"
 msgstr "แอปพลิเคชันไม่พร้อมใช้งาน"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "ไม่พบ {id} คลิกขวาที่ไอคอนเพื่อเลิกปักหมุด"
 
@@ -1847,6 +1934,7 @@ msgstr "Bluetooth ปิดอยู่"
 msgid "Bluetooth on"
 msgstr "Bluetooth เปิดอยู่"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · เชื่อมต่อ {count} เครื่อง"
 
@@ -1873,6 +1961,7 @@ msgid "Starting…"
 msgstr "กำลังเริ่มต้น…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "ซอฟต์แวร์  {time}"
 
@@ -1988,6 +2077,7 @@ msgid ""
 "package."
 msgstr "ไม่สามารถเริ่มบริการการตั้งค่าได้ ตรวจสอบ D-Bus ของเซสชันและแพ็กเกจบริการ"
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "เริ่มเอเจนต์อนุญาตเดสก์ท็อปไม่ได้: {error}"
 
@@ -2147,9 +2237,11 @@ msgstr "ปิดวิทยุ · ตรวจสอบโหมดเคร�
 msgid "No devices connected"
 msgstr "ไม่มีอุปกรณ์เชื่อมต่อ"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "เชื่อมต่อแล้ว · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "อุปกรณ์ {count} เชื่อมต่อแล้ว"
@@ -2163,6 +2255,7 @@ msgstr "หยุดรับ"
 msgid "Receive Files"
 msgstr "รับไฟล์"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "กำลังจับคู่กับ {device}"
 
@@ -2236,6 +2329,7 @@ msgstr "ชื่อและตัวอย่าง"
 msgid "Show"
 msgstr "แสดง"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "โมดูลอุปกรณ์ · {module}"
 
@@ -2269,11 +2363,20 @@ msgstr "ลบอุปกรณ์ทิ้ง"
 msgid "Send via Bluetooth"
 msgstr "ส่งผ่าน Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "เลือกอุปกรณ์ที่จับคู่แล้วสำหรับ {count} ไฟล์"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "เปิด Bluetooth และจับคู่กับอุปกรณ์ก่อน"
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · กำลังชาร์จ"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "อุปกรณ์ไม่พร้อมใช้งานอีกต่อไป"
@@ -2332,6 +2435,7 @@ msgstr "จับคู่"
 msgid "Presets"
 msgstr "ค่าที่ตั้งไว้ล่วงหน้า"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "เชื่อมต่อล่าสุด · {time}"
 
@@ -2501,6 +2605,7 @@ msgstr "ความสว่าง"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "ไม่พบจอภาพที่มีไฟพื้นหลังที่ควบคุมได้หรือรองรับ DDC/CI"
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2609,6 +2714,7 @@ msgstr "เชื่อมต่อไม่สำเร็จ"
 msgid "Disconnected"
 msgstr "ตัดการเชื่อมต่อแล้ว"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2633,6 +2739,7 @@ msgstr "การกำหนดค่าต้องเป็นข้อคว
 msgid "The configuration file is too large"
 msgstr "ไฟล์การกำหนดค่ามีขนาดใหญ่เกินไป"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2687,6 +2794,7 @@ msgstr "ไม่พบเครือข่าย Wi-Fi"
 msgid "No wired connections"
 msgstr "ไม่มีการเชื่อมต่อแบบมีสาย"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "เครือข่ายอีก {count} เครือข่ายไม่อยู่ในรายการ"
@@ -2694,6 +2802,7 @@ msgstr[0] "เครือข่ายอีก {count} เครือข่า
 msgid "Wi-Fi authentication"
 msgstr "การยืนยันตัวตน Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "เชื่อมต่อกับ {network}"
 
@@ -2717,6 +2826,7 @@ msgstr "เว้นรหัสผ่านว่างไว้สำหรั
 msgid "Connection"
 msgstr "การเชื่อมต่อ"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2792,6 +2902,7 @@ msgstr "เส้นทางเพิ่มเติม…"
 msgid "Forget this connection"
 msgstr "ลืมการเชื่อมต่อนี้"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2868,12 +2979,14 @@ msgstr "เมตริก"
 msgid "Remove route"
 msgstr "ลบเส้นทางออก"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} ผ่าน {gateway} · เมตริก {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ไม่มีเส้นทางที่ใช้งานอยู่สำหรับอินเทอร์เฟซนี้"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2937,6 +3050,12 @@ msgid ""
 msgstr ""
 "หลังจากบันทึกแล้ว สแกนและเชื่อมต่อโดยใช้รายการการเชื่อมต่อ ConnMan จะจัดการการเชื่อมต่อ iwd "
 "จะอ่านโปรไฟล์ที่ป้องกัน"
+
+msgid "IP addresses"
+msgstr "ที่อยู่ IP"
+
+msgid "Link-local"
+msgstr "ลิงก์ท้องถิ่น"
 
 msgid "Power mode"
 msgstr "โหมดพลังงาน"
@@ -3041,9 +3160,6 @@ msgstr "ระดับแบตเตอรี่ไม่ทราบ"
 
 msgid "Power saver"
 msgstr "ประหยัดพลังงาน"
-
-msgid "Balanced"
-msgstr "สมดุล"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3159,10 +3275,6 @@ msgstr "โปรแกรมจัดการไฟล์"
 msgid "files folders directory"
 msgstr "ไฟล์ โฟลเดอร์ ディレクトリ"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "ข้อความ"
-
 msgid "editor documents"
 msgstr "โปรแกรมแก้ไข เอกสาร"
 
@@ -3239,6 +3351,12 @@ msgstr "เข้าสู่ระบบ วอลเปเปอร์ รู�
 
 msgid "theme dark light color scheme"
 msgstr "ธีม มืด สว่าง โหมดสี"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "ฟอนต์ ข้อความ ความเรียบ hinting ธรรมชาติ สมดุล คมชัด"
+
+msgid "text scaling larger smaller fonts"
+msgstr "ข้อความ การขยาย ใหญ่ขึ้น เล็กลง ฟอนต์"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "วอลเปเปอร์ เดสก์ท็อป รูปภาพ สีพื้นเดียว ภาพถ่าย"
@@ -4806,6 +4924,12 @@ msgstr "การโอนไม่ถูกต้อง"
 msgid "Invalid device preferences"
 msgstr "ค่ากำหนดอุปกรณ์ไม่ถูกต้อง"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "ขนาดข้อความต้องอยู่ระหว่าง 80% ถึง 200%"
+
+msgid "Text settings are unavailable"
+msgstr "การตั้งค่าข้อความไม่พร้อมใช้งาน"
+
 msgid "XML nesting limit"
 msgstr "เกินขีดจำกัดการซ้อน XML"
 
@@ -4905,12 +5029,15 @@ msgstr "ไม่พบเครือข่ายที่ซ่อนอยู
 msgid "VPN is unavailable"
 msgstr "VPN ไม่พร้อมใช้งาน"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · การเชื่อมต่อจำกัด"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "กำลังเชื่อมต่อกับ {name}"
 
@@ -4921,18 +5048,23 @@ msgstr "ไม่มีเสียงใช้งาน"
 msgid "Sound muted"
 msgstr "เสียง"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "ระดับเสียง {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "แบตเตอรี่ {percent}% · กำลังชาร์จ"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "แบตเตอรี่ {percent}% · กำลังคายประจุ"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "แบตเตอรี่ {percent}% · ชาร์จเต็ม"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "แบตเตอรี่ {percent}% · ไม่ได้ชาร์จ"
 
@@ -5372,6 +5504,9 @@ msgstr "ใช้แอดเดรสอุปกรณ์นี้ไม่ไ
 
 msgid "Choose a supported device address from the list"
 msgstr "เลือกแอดเดรสอุปกรณ์ที่รองรับจากรายการ"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "ไม่สามารถมอบสิทธิ์ผู้ดูแลให้กับบริการพิมพ์ได้"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS ปฏิเสธเครื่องพิมพ์ ตรวจสอบแอดเดรสแล้วลองอีกครั้ง"

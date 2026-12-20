@@ -132,7 +132,9 @@ msgstr "_Shrani"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "To sliko bodo vsi videli pri lokalni prijavi in prijavi prek Moonlight. Kopija je shranjena na tej napravi."
+msgstr ""
+"To sliko bodo vsi videli pri lokalni prijavi in prijavi prek Moonlight. "
+"Kopija je shranjena na tej napravi."
 
 msgid "Choose Picture…"
 msgstr "Izberite sliko…"
@@ -255,6 +257,7 @@ msgstr "Ta profil je za drug monitor"
 msgid "Restore monitor profile?"
 msgstr "Obnoviti profil monitorja?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Preden se je obnovitev ustavila, je bilo uporabljenih {applied} "
@@ -332,6 +335,7 @@ msgstr "Odstrani gonilnik in se vrni na privzeto jedro"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "V tem računalniku ni zaznane nobene NVIDIA grafične kartice."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -346,6 +350,7 @@ msgstr ""
 "Zaznana je grafična kartica NVIDIA, a gonilnik NVIDIA za ta računalnik ni "
 "objavljen."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -365,21 +370,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Gonilnik je nameščen. Za dokončanje znova zaženi."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " na {count} grafični kartici"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " na {count} grafičnih karticah"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Gonilnik NVIDIA{version} je v uporabi{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Gonilnik je nameščen, a njegovi moduli jedra naloženi niso."
 
+#, rust-format
 msgid " version {version}"
 msgstr " različica {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kartice, ki morajo ostati pri nouveau: {ids}."
 
@@ -461,9 +471,11 @@ msgstr "Naslednji zagon bo meni preskočil."
 msgid "The boot entries could not be read."
 msgstr "Zagonskih vnosov ni bilo mogoče prebrati."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Nastavljeno: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -471,6 +483,7 @@ msgstr ""
 "Nastavljeno: {state}. Sistem še vedno deluje z nadomestnimi rešitvami "
 "{running}; znova ga zaženite, da uveljavite spremembo."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -541,6 +554,7 @@ msgstr "Omrežni in nadomestni strežniki"
 msgid "No time server is currently configured."
 msgstr "Trenutno ni konfiguriran noben časovni strežnik."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -663,6 +677,9 @@ msgstr "Osveži podatke o sistemu"
 msgid "Printing and scanning"
 msgstr "Tiskanje in skeniranje"
 
+msgid "Checking printing and scanning…"
+msgstr "Preverjanje storitev tiskanja in optičnega branja…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Tiskanje in skeniranje v tem sistemu nista nameščena."
 
@@ -670,6 +687,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Tiskanje je izklopljeno. Storitev tiskanja ne teče in nobena vrata niso "
 "odprta."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Tiskanje deluje. Po ponovnem zagonu bo ostalo izklopljeno."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Tiskanje je omogočeno ob zagonu, a storitev trenutno ne teče."
@@ -680,6 +700,7 @@ msgstr "Noben tiskalnik ni nastavljen"
 msgid "1 printer is configured"
 msgstr "Nastaven je 1 tiskalnik"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Nastavljenih tiskalnikov: {count}"
 
@@ -689,11 +710,16 @@ msgstr "Noben skenirnik ni zaznan"
 msgid "1 scanner detected"
 msgstr "Zaznan je 1 skenirnik"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "Zaznanih skenirnikov: {count}"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Tiskanje je vklopljeno, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Omogoči tiskanje"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -743,6 +769,7 @@ msgstr "Nastavi kot privzeto"
 msgid "Remove"
 msgstr "Odstrani"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -876,6 +903,10 @@ msgstr "Osveži zahteve za usklajevanje"
 msgid "Refresh status"
 msgstr "Osveži stanje"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight ni vrnil kode PIN za seznanjanje."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -898,6 +929,7 @@ msgstr "Moonlight je izklopljen"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Za uporabo Moonlight namesti uflinux-rds-moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Zahtevek za seznanitev z naslova {client}"
 
@@ -907,12 +939,14 @@ msgstr "PIN, prikazan v Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN stranke Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Prekliči odjema {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Storitev Oddaljeno namizje v tem sistemu ni nameščena."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Oddaljeno namizje je vklopljeno in sprejema povezave na vratih {port}."
 
@@ -1015,6 +1049,7 @@ msgstr "Dovoli RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Pospeševanje strojne opreme"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Zaznan hardverski kodek: {device}."
 
@@ -1054,6 +1089,7 @@ msgstr "Končaj sejo"
 msgid "Native client"
 msgstr "Izvorni odjemalec"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · povezano {since}"
 
@@ -1151,6 +1187,7 @@ msgstr "Ozadje"
 msgid "GPU screen recorder"
 msgstr "Snemanje zaslona z GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1182,6 +1219,48 @@ msgstr "Odpri orodje za zajemanje"
 
 msgid "Start a screen recording"
 msgstr "Začni snemanje zaslona"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Gladke oblike črk in razmiki"
+
+msgid "Adapt text to the display automatically"
+msgstr "Samodejno prilagoditi besedilo zaslonu"
+
+msgid "Align letters to pixels for small text"
+msgstr "Poravnati črke s slikovnimi pikami za drobno besedilo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Besedilo"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Nekatere programe je treba znova odpreti, da se prikažejo spremembe."
+
+msgid "Natural"
+msgstr "Naravno"
+
+msgid "Balanced"
+msgstr "Uravnoteženo"
+
+msgid "Sharp"
+msgstr "Ostro"
+
+msgid "Font rendering"
+msgstr "Izrisovanje pisav"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Velikost besedila"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Ponastavi"
+
+msgid "Text preview"
+msgstr "Predogled besedila"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Hitra rjava lisica skače čez lenega psa."
 
 msgid "Window snapping"
 msgstr "Prilepitev oken"
@@ -1231,6 +1310,7 @@ msgstr "To bo odstranilo vaše prilagojene razporeditve."
 msgid "Restore"
 msgstr "Ponastavi"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Možnosti {layout}"
 
@@ -1279,10 +1359,6 @@ msgstr "Razdeli vodoravno"
 msgid "Position (%)"
 msgstr "Lega (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Ponastavi"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Razporeditve so bile spremenjene. Ponovno odprite ta urejevalnik."
 
@@ -1305,7 +1381,9 @@ msgstr "Zaslon za prijavo"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Velja za vse pri lokalni prijavi in prijavi prek Moonlight. Pri odklepu je še vedno prikazan trenutni uporabnik."
+msgstr ""
+"Velja za vse pri lokalni prijavi in prijavi prek Moonlight. Pri odklepu je "
+"še vedno prikazan trenutni uporabnik."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Skrij uporabniške račune na zaslonu za prijavo"
@@ -1352,10 +1430,14 @@ msgstr "Vrsta računa"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Skrbniki lahko nameščajo programe, upravljajo uporabnike in spreminjajo sistemske nastavitve."
+msgstr ""
+"Skrbniki lahko nameščajo programe, upravljajo uporabnike in spreminjajo "
+"sistemske nastavitve."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Standardni uporabniki lahko uporabljajo programe ter upravljajo svoje datoteke in nastavitve."
+msgstr ""
+"Standardni uporabniki lahko uporabljajo programe ter upravljajo svoje "
+"datoteke in nastavitve."
 
 msgid "Reset Password"
 msgstr "Ponastavi geslo"
@@ -1366,7 +1448,9 @@ msgstr "Odstrani uporabnika…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Uporabite največ 31 malih črk, številk, podčrtajev ali vezajev. Začnite s črko ali podčrtajem."
+msgstr ""
+"Uporabite največ 31 malih črk, številk, podčrtajev ali vezajev. Začnite s "
+"črko ali podčrtajem."
 
 msgid "That username is already taken."
 msgstr "To uporabniško ime je že zasedeno."
@@ -1381,7 +1465,9 @@ msgstr "Izbriši domačo mapo"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Pustite izklopljeno, da datoteke ostanejo v /home/.uflinux-removed/ in jih lahko skrbnik obnovi."
+msgstr ""
+"Pustite izklopljeno, da datoteke ostanejo v /home/.uflinux-removed/ in jih "
+"lahko skrbnik obnovi."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Vnesite ime z največ 128 znaki, brez vejic in dvopičij."
@@ -1410,10 +1496,13 @@ msgstr "Gesli se ne ujemata."
 msgid "The current password is too long."
 msgstr "Trenutno geslo je predolgo."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Odstranitev uporabnika {user} bo trajno izbrisala tudi njegovo domačo mapo in vsebino le-te."
+msgstr ""
+"Odstranitev uporabnika {user} bo trajno izbrisala tudi njegovo domačo mapo "
+"in vsebino le-te."
 
 msgid "Permanently delete these files?"
 msgstr "Trajno izbrišem te datoteke?"
@@ -1421,6 +1510,7 @@ msgstr "Trajno izbrišem te datoteke?"
 msgid "Delete Files"
 msgstr "Izbriši datoteke"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Skrbnik lahko datoteke obnovi iz {path}."
 
@@ -1637,6 +1727,10 @@ msgstr "Izberite power-saver, balanced ali performance"
 msgid "Choose mitigations off or auto"
 msgstr "Izberite mitigations off ali auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Prikazano"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Izberite prikaz ali skrivanje zagonskega menija"
 
@@ -1752,6 +1846,7 @@ msgstr "Uporabniška seja D-Bus ni na voljo"
 msgid "Applications could not be loaded"
 msgstr "Programov ni bilo mogoče naložiti"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nastavitev ni bilo mogoče odpreti: {error}"
 
@@ -1831,6 +1926,7 @@ msgstr "Iskanje programov"
 msgid "Show 1 hidden icon"
 msgstr "Pokaži 1 skrito ikono"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Pokaži {count} skritih ikon"
 
@@ -1840,6 +1936,7 @@ msgstr "Zažigalnikov na nalaganjski vrstici ni bilo mogoče shraniti"
 msgid "Application unavailable"
 msgstr "Aplikacija ni na voljo"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} ni bilo mogoče najti. Z desno tipko miške kliknite njegovo ikono, da ga "
@@ -1890,6 +1987,7 @@ msgstr "Bluetooth je izklopljen"
 msgid "Bluetooth on"
 msgstr "Bluetooth je vklopljen"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · povezano {count}"
 
@@ -1916,6 +2014,7 @@ msgid "Starting…"
 msgstr "Začenjam…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Programsko  {time}"
 
@@ -2032,6 +2131,7 @@ msgstr ""
 "Storitve nastavitev ni bilo mogoče zagnati. Preverite D-Bus seje in paket "
 "storitve."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Agenta za avtorizacijo namizja ni bilo mogoče zagnati: {error}"
 
@@ -2191,9 +2291,11 @@ msgstr "Radijski prenos izklopljen · preverite letalski način"
 msgid "No devices connected"
 msgstr "Ni povezanih naprav"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Povezano · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Povezana naprava: {count}"
@@ -2210,6 +2312,7 @@ msgstr "Ustavi prejemanje"
 msgid "Receive Files"
 msgstr "Prejmi datoteke"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Usklajevanje z {device}"
 
@@ -2287,6 +2390,7 @@ msgstr "Naslov in predogled"
 msgid "Show"
 msgstr "Pokaži"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul naprave · {module}"
 
@@ -2320,11 +2424,20 @@ msgstr "Pozabi napravo"
 msgid "Send via Bluetooth"
 msgstr "Pošlji prek Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Izberite seznanjeno napravo za {count} datotek(e)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Najprej vklopite Bluetooth in povežite napravo."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · polnjenje"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Naprava ni več na voljo"
@@ -2383,6 +2496,7 @@ msgstr "Poveži"
 msgid "Presets"
 msgstr "Prednastavitve"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Nazadnje povezano · {time}"
 
@@ -2553,6 +2667,7 @@ msgstr "Svetlost"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Zaslon z nadzorljivo osvetlitvijo ali DDC/CI ni bil zaznan."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2671,6 +2786,7 @@ msgstr "Povezovanje je spodletelo"
 msgid "Disconnected"
 msgstr "Odklopljeno"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2696,6 +2812,7 @@ msgstr "Konfiguracija mora biti besedilo UTF-8"
 msgid "The configuration file is too large"
 msgstr "Konfiguracijska datoteka je prevelika"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2754,6 +2871,7 @@ msgstr "Ni najdenih omrežij Wi-Fi"
 msgid "No wired connections"
 msgstr "Ni žičnih povezav"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Še {count} omrežje ni na seznamu"
@@ -2764,6 +2882,7 @@ msgstr[3] "Še {count} omrežij ni na seznamu"
 msgid "Wi-Fi authentication"
 msgstr "overjanje Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Poveži se z {network}"
 
@@ -2788,6 +2907,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Povezava"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2865,6 +2985,7 @@ msgstr "Dodatne poti …"
 msgid "Forget this connection"
 msgstr "Pozabi to povezavo"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2941,12 +3062,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odstrani pot"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} prek {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Za ta vmesnik ni aktivnih poti."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3011,6 +3134,12 @@ msgid ""
 msgstr ""
 "Po shranjevanju skenirajte in se povežite s pomočjo seznama povezav. ConnMan "
 "bo upravljal povezavo; iwd prebere zaščiteni profil."
+
+msgid "IP addresses"
+msgstr "Naslovi IP"
+
+msgid "Link-local"
+msgstr "Lokalno za povezavo"
 
 msgid "Power mode"
 msgstr "Način napajanja"
@@ -3121,9 +3250,6 @@ msgstr "Neznan nabor"
 
 msgid "Power saver"
 msgstr "Varčevanje z energijo"
-
-msgid "Balanced"
-msgstr "Uravnoteženo"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3247,10 +3373,6 @@ msgstr "Upravitelj datotek"
 msgid "files folders directory"
 msgstr "datoteke, mape, imenik"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Besedilo"
-
 msgid "editor documents"
 msgstr "dokumenti urejevalnika"
 
@@ -3320,13 +3442,20 @@ msgid "manage add remove user accounts administrator standard role"
 msgstr "upravljaj dodaj odstrani uporabniki računi skrbnik standard vloga"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "prijava zasebnost skrij računi uporabniško ime zaklepanje zaslon Moonlight"
+msgstr ""
+"prijava zasebnost skrij računi uporabniško ime zaklepanje zaslon Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "prijava ozadja slike pozdravni zaslon"
 
 msgid "theme dark light color scheme"
 msgstr "tema temna svetla barvna shema"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "pisava besedilo glajenje hinting naravno uravnoteženo ostro"
+
+msgid "text scaling larger smaller fonts"
+msgstr "merilo besedilo večje manjše pisave"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "ozadje namizna slika enobarvna fotografija"
@@ -4902,6 +5031,12 @@ msgstr "Neveljaven prenos"
 msgid "Invalid device preferences"
 msgstr "Neveljavne nastavitve naprave"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Velikost besedila mora biti med 80 % in 200 %"
+
+msgid "Text settings are unavailable"
+msgstr "Nastavitve besedila niso na voljo"
+
 msgid "XML nesting limit"
 msgstr "Presežena je omejitev gnezdenja XML"
 
@@ -5006,12 +5141,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN ni na voljo"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · omejena povezljivost"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Povezovanje z {name}"
 
@@ -5022,18 +5160,23 @@ msgstr "Zvok ni na voljo"
 msgid "Sound muted"
 msgstr "Zvok"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Glasnost {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterija {percent}% · polnjenje"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterija {percent}% · praznjenje"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterija {percent}% · polno napolnjena"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterija {percent}% · se ne polni"
 
@@ -5483,6 +5626,9 @@ msgstr "Naslov naprave ni uporaben"
 msgid "Choose a supported device address from the list"
 msgstr "S seznama izberite podprt naslov naprave"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Tiskalniški storitvi ni bilo mogoče dodeliti skrbniškega dostopa"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS je zavrnil tiskalnik. Preverite naslov in poskusite znova."
 
@@ -5529,24 +5675,29 @@ msgid "Invalid account request."
 msgstr "Neveljavna zahteva za račun."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Ta uporabnik je prijavljen ali ima zagnana opravila. Najprej ga odjavite."
+msgstr ""
+"Ta uporabnik je prijavljen ali ima zagnana opravila. Najprej ga odjavite."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Ta račun se je vmes spremenil. Odprite ga znova in poskusite."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Računa ni bilo mogoče posodobiti. Preverite seznam uporabnikov in poskusite znova."
+msgstr ""
+"Računa ni bilo mogoče posodobiti. Preverite seznam uporabnikov in poskusite "
+"znova."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Domače mape ni mogoče varno premakniti. Prosite skrbnika, naj jo preveri."
+msgstr ""
+"Domače mape ni mogoče varno premakniti. Prosite skrbnika, naj jo preveri."
 
 msgid "Another account change is in progress."
 msgstr "Poteka sprememba drugega računa."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Gesla ni bilo mogoče spremeniti. Preverite trenutno geslo in poskusite znova."
+msgstr ""
+"Gesla ni bilo mogoče spremeniti. Preverite trenutno geslo in poskusite znova."
 
 msgid "The new password was rejected."
 msgstr "Novo geslo je bilo zavrnjeno."
@@ -5556,13 +5707,17 @@ msgstr "To uporabniško ime ali domača mapa že obstaja."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Svojega računa ne morete odstraniti, niti se odpovedati svojim skrbniškim pravicam."
+msgstr ""
+"Svojega računa ne morete odstraniti, niti se odpovedati svojim skrbniškim "
+"pravicam."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Ohranite vsaj enega skrbnika, ki se lahko prijavi."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Uporabnik je bil odstranjen, a nekaj datotek je še vedno v /home/.uflinux-removed/."
+msgstr ""
+"Uporabnik je bil odstranjen, a nekaj datotek je še vedno v /home/.uflinux-"
+"removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Upravljanje omrežja, zaslonov, zvoka in nastavitev za UFlinux"
@@ -5591,7 +5746,8 @@ msgid "Manage local user accounts"
 msgstr "Upravljanje lokalnih uporabniških računov"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Za upravljanje lokalnih uporabniških računov je potrebna potrditev skrbnika"
+msgstr ""
+"Za upravljanje lokalnih uporabniških računov je potrebna potrditev skrbnika"
 
 msgid "Change the sign-in background"
 msgstr "Spremeni ozadje prijave"

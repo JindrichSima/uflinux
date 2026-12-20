@@ -249,6 +249,7 @@ msgstr "Tento profil patří jinému monitoru"
 msgid "Restore monitor profile?"
 msgstr "Obnovit profil monitoru?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Obnova se zastavila po použití {applied} ovládání. {error}"
 
@@ -322,6 +323,7 @@ msgstr "Odebrat ovladač a vrátit se k původnímu jádru"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "V tomto počítači nebyla zjištěna žádná grafická karta NVIDIA."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -336,6 +338,7 @@ msgstr ""
 "Byl zjištěn grafický čip NVIDIA, ale pro tento počítač není publikován žádný "
 "ovladač NVIDIA."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -355,21 +358,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Ovladač je nainstalován. Restartujte pro dokončení."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " na {count} grafické kartě"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " na {count} grafických kartách"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Ovladač NVIDIA{version} se používá{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Ovladač je nainstalován, ale jeho kernel moduly nejsou zavedeny."
 
+#, rust-format
 msgid " version {version}"
 msgstr " verze {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Karty, které musí zůstat u ovladače nouveau: {ids}."
 
@@ -449,9 +457,11 @@ msgstr "Příští restart nabídku přeskočí."
 msgid "The boot entries could not be read."
 msgstr "Záznamy spouštěcí nabídky nelze načíst."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Nastaveno: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -459,6 +469,7 @@ msgstr ""
 "Nastaveno: {state}. Systém stále běží s obejitími {running}; změnu projevíte "
 "restartem."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Nastaveno: {state}. Systém běží s ochranou {running}."
@@ -526,6 +537,7 @@ msgstr "Síťové a záložní servery"
 msgid "No time server is currently configured."
 msgstr "Není nastaven žádný časový server."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -644,12 +656,18 @@ msgstr "Aktualizovat informace o systému"
 msgid "Printing and scanning"
 msgstr "Tisk a skenování"
 
+msgid "Checking printing and scanning…"
+msgstr "Kontroluje se tisk a skenování…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Tisk a skenování nejsou na tomto systému nainstalovány."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Tisk je vypnutý. Neběží žádná tisková služba a žádný port není otevřený."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Tisk je spuštěný. Po restartu zůstane vypnutý."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Tisk je při startu povolen, ale služba právě neběží."
@@ -660,6 +678,7 @@ msgstr "Nejsou nakonfigurovány žádné tiskárny"
 msgid "1 printer is configured"
 msgstr "Je nakonfigurována 1 tiskárna"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Počet nakonfigurovaných tiskáren: {count}"
 
@@ -669,11 +688,16 @@ msgstr "Nebyly rozpoznány žádné skenery"
 msgid "1 scanner detected"
 msgstr "Byl rozpoznán 1 skener"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "Počet rozpoznaných skenerů: {count}"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Tisk je zapnutý, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Povolit tisk"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -718,6 +742,7 @@ msgstr "Nastavit jako výchozí"
 msgid "Remove"
 msgstr "Odebrat"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -848,6 +873,10 @@ msgstr "Obnovit žádosti o spárování"
 msgid "Refresh status"
 msgstr "Obnovit stav"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight nevrátil párovací PIN."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -870,6 +899,7 @@ msgstr "Moonlight je vypnutý"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Pro použití Moonlight nainstalujte uflinux-rds-moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Žádost o párování od {client}"
 
@@ -879,12 +909,14 @@ msgstr "PIN zobrazený v aplikaci Moonlight"
 msgid "Enter client PIN"
 msgstr "Zadejte PIN klienta"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Odebrat klienta {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Služba Vzdálená plocha není na tomto systému nainstalována."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Vzdálená plocha je zapnutá a přijímá připojení na portu {port}."
 
@@ -985,6 +1017,7 @@ msgstr "Povolit RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hardwarová akcelerace"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Zjištěn hardwarový kodér: {device}."
 
@@ -1024,6 +1057,7 @@ msgstr "Ukončit relaci"
 msgid "Native client"
 msgstr "Nativní klient"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · připojeno {since}"
 
@@ -1113,6 +1147,7 @@ msgstr "Nahrávací program"
 msgid "GPU screen recorder"
 msgstr "Záznam obrazovky přes GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1143,6 +1178,45 @@ msgstr "Otevřít nástroj pro zachytávání"
 
 msgid "Start a screen recording"
 msgstr "Spustit nahrávání obrazovky"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Plynulé tvary písmen a přirozené rozestupy"
+
+msgid "Adapt text to the display automatically"
+msgstr "Automaticky přizpůsobit text displeji"
+
+msgid "Align letters to pixels for small text"
+msgstr "Zarovnat písmena drobného textu na pixely"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "V některých aplikacích se změny projeví až po jejich opětovném spuštění."
+
+msgid "Natural"
+msgstr "Přirozené"
+
+msgid "Balanced"
+msgstr "Vyvážený"
+
+msgid "Sharp"
+msgstr "Ostré"
+
+msgid "Font rendering"
+msgstr "Vykreslování písma"
+
+msgid "Text size"
+msgstr "Velikost textu"
+
+msgid "Reset"
+msgstr "Obnovit"
+
+msgid "Text preview"
+msgstr "Náhled textu"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Příliš žluťoučký kůň úpěl ďábelské ódy."
 
 msgid "Window snapping"
 msgstr "Přichytávání oken"
@@ -1190,6 +1264,7 @@ msgstr "Tím se odstraní vaše vlastní rozvržení."
 msgid "Restore"
 msgstr "Obnovit"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Volby rozložení {layout}"
 
@@ -1236,9 +1311,6 @@ msgstr "Rozdělit vodorovně"
 
 msgid "Position (%)"
 msgstr "Poloha (%)"
-
-msgid "Reset"
-msgstr "Obnovit"
 
 msgid "Layouts changed. Reopen this editor."
 msgstr "Rozložení se změnila. Otevřete editor znovu."
@@ -1374,6 +1446,7 @@ msgstr "Hesla se neshodují."
 msgid "The current password is too long."
 msgstr "Současné heslo je příliš dlouhé."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1387,6 +1460,7 @@ msgstr "Trvale smazat tyto soubory?"
 msgid "Delete Files"
 msgstr "Smazat soubory"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Správce může soubory obnovit z umístění {path}."
 
@@ -1594,6 +1668,9 @@ msgstr "Zvolte úsporný, vyvážený nebo výkon"
 msgid "Choose mitigations off or auto"
 msgstr "Zvolte u mitigations hodnotu off nebo auto"
 
+msgid "Shown"
+msgstr "Zobrazené"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Zvolte, zda nabídku zavádění zobrazit nebo skrýt"
 
@@ -1708,6 +1785,7 @@ msgstr "Uživatelská relace D-Bus není dostupná"
 msgid "Applications could not be loaded"
 msgstr "Aplikace se nepodařilo načíst"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nastavení nelze otevřít: {error}"
 
@@ -1782,6 +1860,7 @@ msgstr "Hledat aplikace"
 msgid "Show 1 hidden icon"
 msgstr "Zobrazit 1 skrytou ikonu"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Zobrazit skryté ikony ({count})"
 
@@ -1791,6 +1870,7 @@ msgstr "Spouštěče na hlavním panelu se nepodařilo uložit"
 msgid "Application unavailable"
 msgstr "Aplikace není dostupná"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "Aplikaci {id} nelze najít. Ikonu odepnete kliknutím pravým tlačítkem."
 
@@ -1839,6 +1919,7 @@ msgstr "Bluetooth vypnuto"
 msgid "Bluetooth on"
 msgstr "Bluetooth zapnuto"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} připojeno"
 
@@ -1863,6 +1944,7 @@ msgstr "Pozastavit nahrávání"
 msgid "Starting…"
 msgstr "Spouštění…"
 
+#, rust-format
 msgid "Software  {time}"
 msgstr "Softwarově  {time}"
 
@@ -1969,6 +2051,7 @@ msgstr ""
 "Službu nastavení se nepodařilo spustit. Zkontrolujte D-Bus relace a balíček "
 "služby."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Agenta autorizace prostředí nelze spustit: {error}"
 
@@ -2125,9 +2208,11 @@ msgstr "Rádio je vypnuté · zkontrolujte režim letadlo"
 msgid "No devices connected"
 msgstr "Žádné připojené zařízení"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Připojeno · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Připojeno {count} zařízení"
@@ -2143,6 +2228,7 @@ msgstr "Ukončit příjem"
 msgid "Receive Files"
 msgstr "Přijímat soubory"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Párování se zařízením {device}"
 
@@ -2216,6 +2302,7 @@ msgstr "Titulek a náhled"
 msgid "Show"
 msgstr "Zobrazit"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul zařízení · {module}"
 
@@ -2249,11 +2336,20 @@ msgstr "Zapomenout zařízení"
 msgid "Send via Bluetooth"
 msgstr "Odeslat přes Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vyberte spárované zařízení pro {count} soubor(ů)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Nejprve zapněte Bluetooth a spárujte zařízení."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · nabíjí se"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Zařízení již není dostupné"
@@ -2312,6 +2408,7 @@ msgstr "Spárovat"
 msgid "Presets"
 msgstr "Předvolby"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Naposledy připojeno · {time}"
 
@@ -2479,6 +2576,7 @@ msgstr "Jas"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nebyl zjištěn monitor s říditelným podsvícením ani DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2594,6 +2692,7 @@ msgstr "Připojení selhalo"
 msgid "Disconnected"
 msgstr "Odpojeno"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2619,6 +2718,7 @@ msgstr "Konfigurace musí být text v kódování UTF-8"
 msgid "The configuration file is too large"
 msgstr "Soubor s konfigurací je příliš velký"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2676,6 +2776,7 @@ msgstr "Nebyly nalezeny žádné sítě Wi-Fi"
 msgid "No wired connections"
 msgstr "Žádná kabelová připojení"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Není uvedena {count} další síť"
@@ -2685,6 +2786,7 @@ msgstr[2] "Není uvedeno {count} dalších sítí"
 msgid "Wi-Fi authentication"
 msgstr "Ověření Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Připojit k síti {network}"
 
@@ -2708,6 +2810,7 @@ msgstr "U otevřené sítě ponechte heslo prázdné. Zadejte přesný název s�
 msgid "Connection"
 msgstr "Připojení"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2728,12 +2831,6 @@ msgstr "Adresy, DNS a proxy"
 
 msgid "IPv4"
 msgstr "IPv4"
-
-msgid "IP addresses"
-msgstr "Adresy IP"
-
-msgid "Link-local"
-msgstr "Místní pro linku"
 
 msgid "IPv4 address"
 msgstr "Adresa IPv4"
@@ -2790,6 +2887,7 @@ msgstr "Další trasy…"
 msgid "Forget this connection"
 msgstr "Zapomenout toto připojení"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2864,12 +2962,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odebrat trasu"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} přes {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pro toto rozhraní nejsou žádné aktivní trasy."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2932,6 +3032,12 @@ msgid ""
 msgstr ""
 "Po uložení síť vyhledejte a připojte přes seznam připojení. Připojení bude "
 "spravovat ConnMan; iwd čte chráněný profil."
+
+msgid "IP addresses"
+msgstr "Adresy IP"
+
+msgid "Link-local"
+msgstr "Místní pro linku"
 
 msgid "Power mode"
 msgstr "Režim napájení"
@@ -3040,9 +3146,6 @@ msgstr "Neznámá úroveň nabití"
 
 msgid "Power saver"
 msgstr "Úsporný"
-
-msgid "Balanced"
-msgstr "Vyvážený"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3160,9 +3263,6 @@ msgstr "Správce souborů"
 msgid "files folders directory"
 msgstr "soubory složky adresář"
 
-msgid "Text"
-msgstr "Text"
-
 msgid "editor documents"
 msgstr "editor dokumenty"
 
@@ -3238,6 +3338,12 @@ msgstr "přihlášení tapety obrázky přihlašovací obrazovka"
 
 msgid "theme dark light color scheme"
 msgstr "motiv tmavý světlý barevné schéma"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "písmo text vyhlazování hinting přirozené vyvážené ostré"
+
+msgid "text scaling larger smaller fonts"
+msgstr "měřítko textu větší menší písmo"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "tapeta plocha obrázek barva fotografie"
@@ -4788,6 +4894,12 @@ msgstr "Neplatný přenos"
 msgid "Invalid device preferences"
 msgstr "Neplatné předvolby zařízení"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Velikost textu musí být mezi 80 % a 200 %"
+
+msgid "Text settings are unavailable"
+msgstr "Nastavení textu není dostupné"
+
 msgid "XML nesting limit"
 msgstr "Limit vnoření XML"
 
@@ -4890,12 +5002,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN není dostupná"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · omezené připojení"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Připojování k {name}"
 
@@ -4905,18 +5020,23 @@ msgstr "Zvuk není dostupný"
 msgid "Sound muted"
 msgstr "Zvuk"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hlasitost {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterie {percent}% · nabíjí se"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterie {percent}% · vybíjí se"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterie {percent}% · plně nabitá"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterie {percent}% · nenabíjí se"
 
@@ -5362,6 +5482,9 @@ msgstr "Adresa zařízení není použitelná"
 msgid "Choose a supported device address from the list"
 msgstr "Zvolte podporovanou adresu zařízení ze seznamu"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Tiskové službě se nepodařilo udělit oprávnění správce"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS tiskárnu odmítl. Zkontrolujte adresu a zkuste to znovu."
 
@@ -5547,60 +5670,3 @@ msgstr "Zapnutí nebo vypnutí Bluetooth vyžaduje oprávnění"
 
 #~ msgid "Add Device…"
 #~ msgstr "Přidat zařízení…"
-
-msgid "Smooth letter shapes and spacing"
-msgstr "Plynulé tvary písmen a přirozené rozestupy"
-
-msgid "Adapt text to the display automatically"
-msgstr "Automaticky přizpůsobit text displeji"
-
-msgid "Align letters to pixels for small text"
-msgstr "Zarovnat písmena drobného textu na pixely"
-
-msgid "Some applications need to be reopened to show changes."
-msgstr "V některých aplikacích se změny projeví až po jejich opětovném spuštění."
-
-msgid "Natural"
-msgstr "Přirozené"
-
-msgid "Sharp"
-msgstr "Ostré"
-
-msgid "Font rendering"
-msgstr "Vykreslování písma"
-
-msgid "Text size"
-msgstr "Velikost textu"
-
-msgid "Text preview"
-msgstr "Náhled textu"
-
-msgid "The quick brown fox jumps over the lazy dog."
-msgstr "Příliš žluťoučký kůň úpěl ďábelské ódy."
-
-msgid "font text smoothing hinting natural balanced sharp"
-msgstr "písmo text vyhlazování hinting přirozené vyvážené ostré"
-
-msgid "text scaling larger smaller fonts"
-msgstr "měřítko textu větší menší písmo"
-
-msgid "Text size must be between 80% and 200%"
-msgstr "Velikost textu musí být mezi 80 % a 200 %"
-
-msgid "Text settings are unavailable"
-msgstr "Nastavení textu není dostupné"
-
-msgid "Checking printing and scanning…"
-msgstr "Kontroluje se tisk a skenování…"
-
-msgid "Printing is running. It will stay off after restart."
-msgstr "Tisk je spuštěný. Po restartu zůstane vypnutý."
-
-msgid "Enable printing"
-msgstr "Povolit tisk"
-
-msgid "Moonlight did not return a pairing PIN."
-msgstr "Moonlight nevrátil párovací PIN."
-
-msgid "Could not grant the printing service administrator access"
-msgstr "Tiskové službě se nepodařilo udělit oprávnění správce"

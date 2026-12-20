@@ -125,7 +125,8 @@ msgid "Sign-in background"
 msgstr "Saioa hasteko atzeko irudia"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Aukeratu PNG, JPEG edo WebP irudi bat, 32 MiB eta 16 megapixel artekoa."
+msgstr ""
+"Aukeratu PNG, JPEG edo WebP irudi bat, 32 MiB eta 16 megapixel artekoa."
 
 msgid "Save"
 msgstr "Gorde"
@@ -133,7 +134,9 @@ msgstr "Gorde"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Irudi hau denek ikusiko dute tokiko eta Moonlight saio-hasieretan. Kopia bat gailu honetan gordetzen da."
+msgstr ""
+"Irudi hau denek ikusiko dute tokiko eta Moonlight saio-hasieretan. Kopia bat "
+"gailu honetan gordetzen da."
 
 msgid "Choose Picture…"
 msgstr "Aukeratu irudia…"
@@ -260,6 +263,7 @@ msgstr "Profil hau beste monitore batekoa da"
 msgid "Restore monitor profile?"
 msgstr "Berrezarri monitorearen profila?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Berrezarpena gelditu aurretik {applied} kontrol aplikatu dira. {error}"
 
@@ -334,6 +338,7 @@ msgstr "Kendu motorra eta itzuli kernel lehenetsira"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Ez da NVIDIA grafiko-tarterik detektatu makina honetan."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -348,6 +353,7 @@ msgstr ""
 "NVIDIA grafiko-tarta detektatu da, baina ez dago ordenagailu honetarako "
 "NVIDIA kontrolatzailerik argitaratuta."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -368,12 +374,15 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Kontrolatzailea instalatuta dago. Berrabiarazi amaitzeko."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} txartel grafikoan"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} txartel grafikotan"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA kontrolatzailea{version} erabiltzen ari da{cards}."
 
@@ -382,9 +391,11 @@ msgstr ""
 "Kontrolatzailea instalatuta dago, baina bere kernel-moduluak ez daude "
 "kargatuta."
 
+#, rust-format
 msgid " version {version}"
 msgstr " {version} bertsioa"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau erabiltzen jarraitu behar duten txartelak: {ids}."
 
@@ -468,9 +479,11 @@ msgstr "Hurrengo berrabiarazteak menua saltatu egingo du."
 msgid "The boot entries could not be read."
 msgstr "Ezin izan dira abioko sarrerak irakurri."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Konfiguratuta: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -478,6 +491,7 @@ msgstr ""
 "Konfiguratuta: {state}. Sistemak oraindik {running} konponbideekin "
 "funtzionatzen du; berrabiarazi aldaketa aplikatzeko."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Konfiguratuta: {state}. Sistema {running} konponbideekin ari da."
@@ -547,6 +561,7 @@ msgstr "Sare-zerbitzariak eta ordezko zerbitzariak"
 msgid "No time server is currently configured."
 msgstr "Une honetan ez dago ordu-zerbitzaririk konfiguratuta."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -670,6 +685,9 @@ msgstr "Eguneratu sistemaren informazioa"
 msgid "Printing and scanning"
 msgstr "Inprimatzea eta eskaneratzea"
 
+msgid "Checking printing and scanning…"
+msgstr "Inprimatzea eta eskaneatzea egiaztatzen…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Inprimatzea eta eskaneratzea ez daude instalatuta sistema honetan."
 
@@ -677,6 +695,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Inprimatzea desgaituta dago. Ez dago inprimatze-zerbitzurik exekutatzen, eta "
 "ez dago porturik irekita."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Inprimaketa martxan dago. Berrabiarazi ondoren desaktibatuta egongo da."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -688,6 +709,7 @@ msgstr "ez dago inprimagailurik konfiguratuta"
 msgid "1 printer is configured"
 msgstr "Inprimagailu 1 dago konfiguratuta"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} inprimagailu daude konfiguratuta"
 
@@ -697,11 +719,16 @@ msgstr "ez da eskaneatzailerik detektatu"
 msgid "1 scanner detected"
 msgstr "Eskaneatzaile 1 detektatu da"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} eskaneatzaile detektatu dira"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Inprimatzen aktibo dago, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Inprimatzea gaitu"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -751,6 +778,7 @@ msgstr "Egin lehenetsia"
 msgid "Remove"
 msgstr "Kendu"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -884,6 +912,10 @@ msgstr "Eguneratu bikoteztatzeko eskaerak"
 msgid "Refresh status"
 msgstr "Freskatu egoera"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight-ek ez du parekatze-PINik itzuli."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -906,6 +938,7 @@ msgstr "Moonlight itzalita dago"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Instalatu uflinux-rds-moonlight Moonlight erabiltzeko."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Parekatze-eskaera hemendik: {client}"
 
@@ -915,12 +948,14 @@ msgstr "Moonlight-en erakusten den PINa"
 msgid "Enter client PIN"
 msgstr "Enter bezeroaren PINa"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Baliogabetu {client} bezeroa"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Urruneko mahaigainaren zerbitzua ez dago instalatuta sistema honetan."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Urruneko mahaigaina aktibatuta dago, eta konexioak onartzen ditu {port} "
@@ -1026,6 +1061,7 @@ msgstr "Baimendu RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hardware bidezko azelerazioa"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hardware-kodetzailea detektatu da: {device}."
 
@@ -1069,6 +1105,7 @@ msgstr "Amaitu saioa"
 msgid "Native client"
 msgstr "Bezero natiboa"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · konekatuta {since}"
 
@@ -1169,6 +1206,7 @@ msgstr "Atzeko-zerbitzua"
 msgid "GPU screen recorder"
 msgstr "GPU pantaila-grabatzailea"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1200,6 +1238,48 @@ msgstr "Ireki kaptura-tresna"
 
 msgid "Start a screen recording"
 msgstr "Hasi pantaila-grabaketa"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Letren formak eta tartea leuntzen ditu"
+
+msgid "Adapt text to the display automatically"
+msgstr "Testua pantailara automatikoki egokitzen da"
+
+msgid "Align letters to pixels for small text"
+msgstr "Letrak pixelkatu testu txikirako"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Testua"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Aplikazio batzuk berriro ireki behar dira aldaketak erakusteko."
+
+msgid "Natural"
+msgstr "Naturala"
+
+msgid "Balanced"
+msgstr "Ekuilibrikoa"
+
+msgid "Sharp"
+msgstr "Zorrotza"
+
+msgid "Font rendering"
+msgstr "Testuaren errenderatzea"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Testu-tamaina"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Berrezarri"
+
+msgid "Text preview"
+msgstr "Testuaren aurrebista"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Vulpe marroi azkarrak txakur nagia gainetik jauzi egiten du."
 
 msgid "Window snapping"
 msgstr "Leihoen kokapena"
@@ -1250,6 +1330,7 @@ msgstr "Horrek zure diseinu pertsonalizatuak kenduko ditu."
 msgid "Restore"
 msgstr "Leheneratu"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} aukerak"
 
@@ -1298,10 +1379,6 @@ msgstr "Zatitu horizontalki"
 msgid "Position (%)"
 msgstr "Posizioa (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Berrezarri"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Egiturak aldatu dira. Berriro ireki editore hau."
 
@@ -1324,7 +1401,9 @@ msgstr "Saioa hasteko pantaila"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Denontzat aplikatzen da tokiko eta Moonlight saio-hasieretan. Desblokeatzean, uneko erabiltzailea erakusten jarraitzen du."
+msgstr ""
+"Denontzat aplikatzen da tokiko eta Moonlight saio-hasieretan. "
+"Desblokeatzean, uneko erabiltzailea erakusten jarraitzen du."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Ezkutatu erabiltzaile kontuak saioa hasteko pantailan"
@@ -1371,10 +1450,14 @@ msgstr "Kontu mota"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administratzaileek softwarea instala dezakete, erabiltzaileak kudeatu eta sistemaren ezarpenak aldatu."
+msgstr ""
+"Administratzaileek softwarea instala dezakete, erabiltzaileak kudeatu eta "
+"sistemaren ezarpenak aldatu."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Erabiltzaile estandarrek aplikazioak erabili ditzakete eta haien fitxategi eta hobespenak kudeatu."
+msgstr ""
+"Erabiltzaile estandarrek aplikazioak erabili ditzakete eta haien fitxategi "
+"eta hobespenak kudeatu."
 
 msgid "Reset Password"
 msgstr "Berrezarri pasahitza"
@@ -1385,7 +1468,9 @@ msgstr "Kendu erabiltzailea…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Erabili gehienez 31 letra xehe, zenbaki, azpimarratu edo marratxo. Hasi letra batekin edo azpimarratu batekin."
+msgstr ""
+"Erabili gehienez 31 letra xehe, zenbaki, azpimarratu edo marratxo. Hasi "
+"letra batekin edo azpimarratu batekin."
 
 msgid "That username is already taken."
 msgstr "Erabiltzaile-izen hori jada erabilita dago."
@@ -1400,7 +1485,9 @@ msgstr "Ezabatu karpeta nagusia"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Utzi desaktibatuta fitxategiak /home/.uflinux-removed/ karpetan mantentzeko, administratzaile batek berreskura ditzan."
+msgstr ""
+"Utzi desaktibatuta fitxategiak /home/.uflinux-removed/ karpetan mantentzeko, "
+"administratzaile batek berreskura ditzan."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Sartu 128 karaktere arteko izena, komarik eta bi punturik gabe."
@@ -1421,7 +1508,8 @@ msgid "Enter your current password."
 msgstr "Sartu uneko pasahitza."
 
 msgid "Use 8 to 1024 characters without colons or line breaks."
-msgstr "Erabili 8 eta 1024 karaktere artean, bi punturik eta lerro-jaurerik gabe."
+msgstr ""
+"Erabili 8 eta 1024 karaktere artean, bi punturik eta lerro-jaurerik gabe."
 
 msgid "Passwords do not match."
 msgstr "Pasahitzak ez datoz bat."
@@ -1429,10 +1517,13 @@ msgstr "Pasahitzak ez datoz bat."
 msgid "The current password is too long."
 msgstr "Uneko pasahitza luzeegia da."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "{user} kentzean, bere karpeta nagusia eta barruko guztia behin betiko ezabatuko dira."
+msgstr ""
+"{user} kentzean, bere karpeta nagusia eta barruko guztia behin betiko "
+"ezabatuko dira."
 
 msgid "Permanently delete these files?"
 msgstr "Behin betiko ezabatu fitxategi hauek?"
@@ -1440,8 +1531,10 @@ msgstr "Behin betiko ezabatu fitxategi hauek?"
 msgid "Delete Files"
 msgstr "Ezabatu fitxategiak"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
-msgstr "Administratzaile batek {path} kokapeneko fitxategiak berreskura ditzake."
+msgstr ""
+"Administratzaile batek {path} kokapeneko fitxategiak berreskura ditzake."
 
 msgid "User removed"
 msgstr "Erabiltzailea kenduta"
@@ -1656,6 +1749,10 @@ msgstr "Aukeratu energia aurreztea, orekatua edo errendimendua"
 msgid "Choose mitigations off or auto"
 msgstr "Aukeratu off edo auto mitigations-erako"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Erakutsita"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Aukeratu abio-menua erakustea edo ezkutatzea"
 
@@ -1771,6 +1868,7 @@ msgstr "Erabiltzailearen D-Bus saioa ez dago erabilgarri"
 msgid "Applications could not be loaded"
 msgstr "Ezin izan dira aplikazioak kargatu"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Ezin izan dira ezarpenak ireki: {error}"
 
@@ -1851,6 +1949,7 @@ msgstr "Bilatu aplikazioak"
 msgid "Show 1 hidden icon"
 msgstr "Erakutsi izkutiko ikono 1"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Erakutsi {count} izkutiko ikono"
 
@@ -1860,6 +1959,7 @@ msgstr "Ezin izan dira ataza-barrako abiarazleak gorde"
 msgid "Application unavailable"
 msgstr "Aplikazioa ez dago erabilgarri"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Ezin izan da {id} aurkitu. Egin eskuin-klik haren ikonoan aingura kentzeko."
@@ -1911,6 +2011,7 @@ msgstr "Bluetooth desaktibatuta"
 msgid "Bluetooth on"
 msgstr "Bluetooth aktibatuta"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} konekatuta"
 
@@ -1937,6 +2038,7 @@ msgid "Starting…"
 msgstr "Hasi…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Softwarea  {time}"
 
@@ -2054,6 +2156,7 @@ msgstr ""
 "Ezarpenen zerbitzua ezin izan da abiarazi. Egiaztatu saioaren D-Bus eta "
 "zerbitzuaren paketea."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Ezin izan da mahaigaineko baimen-agentea abiarazi: {error}"
 
@@ -2214,9 +2317,11 @@ msgstr "Erradioa itzala · egiaztatu hegazkin-modua"
 msgid "No devices connected"
 msgstr "Ez dago gailurik konektatuta"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Konektatuta · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} gailu konektatuta"
@@ -2231,6 +2336,7 @@ msgstr "Gelditu jaso"
 msgid "Receive Files"
 msgstr "Jaso fitxategiak"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-rekin bikoteztatzen"
 
@@ -2308,6 +2414,7 @@ msgstr "Izenburua eta aurrebista"
 msgid "Show"
 msgstr "Erakutsi"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Gailu-modulua · {module}"
 
@@ -2341,11 +2448,20 @@ msgstr "Gorde gailua"
 msgid "Send via Bluetooth"
 msgstr "Bidali Bluetooth bidez"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Aukeratu parekatutako gailua {count} fitxategientzat"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Piztu Bluetooth eta bikote-erlazionatu gailu bat lehenik."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · kargatzen"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Gailua jada ez dago erabilgarri"
@@ -2404,6 +2520,7 @@ msgstr "Bikote-erlazionatu"
 msgid "Presets"
 msgstr "Aurrezarpenak"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Azken konexioa · {time}"
 
@@ -2576,6 +2693,7 @@ msgstr "Distira"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Ez da atzeko argi kontrolagarririk edo DDC/CI pantailarik aurkitu."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2692,6 +2810,7 @@ msgstr "Konexioak huts egin du"
 msgid "Disconnected"
 msgstr "Deskonektatuta"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2717,6 +2836,7 @@ msgstr "Konfigurazioak UTF-8 testua izan behar du"
 msgid "The configuration file is too large"
 msgstr "Konfigurazio-fitxategia handiegia da"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2775,6 +2895,7 @@ msgstr "Ez da Wi-Fi sare bat ere aurkitu"
 msgid "No wired connections"
 msgstr "Ez dago kablezko konektaketarik"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} sare gehiago ez dago zerrendatuta"
@@ -2783,6 +2904,7 @@ msgstr[1] "{count} sare gehiago ez daude zerrendatuta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikazioa"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Konektatu {network}-ra"
 
@@ -2807,6 +2929,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Konexioa"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2884,6 +3007,7 @@ msgstr "Bide gehigarriak…"
 msgid "Forget this connection"
 msgstr "Ahaztu konektatze hau"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2962,12 +3086,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Kendu bidea"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} bidez · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ez dago bide aktiborik interfaze honetarako."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3032,6 +3158,12 @@ msgid ""
 msgstr ""
 "Gordeta, eskaneatu eta konektatu konektatze-zerrendaren bidez. ConnMan-ek "
 "kudeatuko du konektatzea; iwd-k irakurriko du profila babestua."
+
+msgid "IP addresses"
+msgstr "IP helbideak"
+
+msgid "Link-local"
+msgstr "Esteki lokala"
 
 msgid "Power mode"
 msgstr "Eguzki-modua"
@@ -3143,9 +3275,6 @@ msgstr "Karga ezezaguna"
 
 msgid "Power saver"
 msgstr "Energia aurrezki"
-
-msgid "Balanced"
-msgstr "Ekuilibrikoa"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3267,10 +3396,6 @@ msgstr "Fitxategi kudeatzailea"
 msgid "files folders directory"
 msgstr "fitxategiak karpetak direktorioa"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Testua"
-
 msgid "editor documents"
 msgstr "editorea dokumentuak"
 
@@ -3338,16 +3463,25 @@ msgid "edit profile password change name"
 msgstr "editatu profila pasahitza aldatu izena"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "kudeatu gehitu kendu erabiltzaile kontuak administratzailea estandarra rola"
+msgstr ""
+"kudeatu gehitu kendu erabiltzaile kontuak administratzailea estandarra rola"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "saioa hasi pribatutasuna ezkutatu kontuak erabiltzaile-izena blokeo-pantaila Moonlight"
+msgstr ""
+"saioa hasi pribatutasuna ezkutatu kontuak erabiltzaile-izena blokeo-pantaila "
+"Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "saioa hasi aurrebista hormapaperak irudiak ongietorria"
 
 msgid "theme dark light color scheme"
 msgstr "gaia iluna argia kolore-eskema"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "letra-tipoa testua leunketa hinting naturala ekuilibrikoa zorrotza"
+
+msgid "text scaling larger smaller fonts"
+msgstr "testua eskalatzea handiagoa txikiagoa letra-tipoak"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "hormapiña mahaigaineko irudia kolore solidoa argazkia"
@@ -4926,6 +5060,12 @@ msgstr "Transferentzia baliogabea"
 msgid "Invalid device preferences"
 msgstr "Gailuaren hobespen baliogabeak"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Testu-tamaina 80% eta 200% artean egon behar du"
+
+msgid "Text settings are unavailable"
+msgstr "Testuaren ezarpenak ez daude erabilgarri"
+
 msgid "XML nesting limit"
 msgstr "XMLaren barrukatze-muga"
 
@@ -5030,12 +5170,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN-a ez dago erabilgarri"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektibitate mugatua"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}(e)ra konektatzen"
 
@@ -5046,18 +5189,23 @@ msgstr "Audioa ez dago erabilgarri"
 msgid "Sound muted"
 msgstr "Soinua"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Bolumena {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · kargatzen"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · deskargatzen"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · guztiz kargatuta"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · ez da kargatzen"
 
@@ -5509,6 +5657,9 @@ msgstr "Gailu-helbidea ezin da erabili"
 msgid "Choose a supported device address from the list"
 msgstr "Aukeratu onartutako gailu-helbide bat zerrendatik"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Ezin izan da inprimatze-zerbitzuari administratzaile-baimena eman"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "CUPS-ek inprimagailua baztertu du. Egiaztatu helbidea eta saiatu berriro."
@@ -5556,24 +5707,32 @@ msgid "Invalid account request."
 msgstr "Kontu-eskaera baliogabea."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Erabiltzaile hau saioan dago edo exekutatzen ari diren zereginak ditu. Amaitu bere saioa lehenik."
+msgstr ""
+"Erabiltzaile hau saioan dago edo exekutatzen ari diren zereginak ditu. "
+"Amaitu bere saioa lehenik."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Kontu hau aldatu da. Ireki berriro eta saiatu berriro."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Ezin izan da kontua eguneratu. Egiaztatu erabiltzaileen zerrenda eta saiatu berriro."
+msgstr ""
+"Ezin izan da kontua eguneratu. Egiaztatu erabiltzaileen zerrenda eta saiatu "
+"berriro."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Karpeta nagusia ezin da modu seguruan lekualdatu. Eskatu administratzaile bati egiaztatzeko."
+msgstr ""
+"Karpeta nagusia ezin da modu seguruan lekualdatu. Eskatu administratzaile "
+"bati egiaztatzeko."
 
 msgid "Another account change is in progress."
 msgstr "Beste kontu-aldaketa bat abian da."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Ezin izan da zure pasahitza aldatu. Egiaztatu uneko pasahitza eta saiatu berriro."
+msgstr ""
+"Ezin izan da zure pasahitza aldatu. Egiaztatu uneko pasahitza eta saiatu "
+"berriro."
 
 msgid "The new password was rejected."
 msgstr "Pasahitz berria baztertu da."
@@ -5583,13 +5742,16 @@ msgstr "Erabiltzaile-izen hori edo karpeta nagusia jada existitzen da."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Ezin duzu zure kontua kendu, ezta zu zeu administratzaile izateari utzi ere."
+msgstr ""
+"Ezin duzu zure kontua kendu, ezta zu zeu administratzaile izateari utzi ere."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Utzi saioa has dezakeen administratzaile bat gutxienez."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Erabiltzailea kendu da, baina fitxategi batzuk /home/.uflinux-removed/ karpetan geratzen dira."
+msgstr ""
+"Erabiltzailea kendu da, baina fitxategi batzuk /home/.uflinux-removed/ "
+"karpetan geratzen dira."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Kudeatu UFlinux sareak, pantailak, soinua eta hobespenak"
@@ -5618,19 +5780,23 @@ msgid "Manage local user accounts"
 msgstr "Kudeatu tokiko erabiltzaile kontuak"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Administratzailearen oniritzia behar da tokiko erabiltzaile kontuak kudeatzeko"
+msgstr ""
+"Administratzailearen oniritzia behar da tokiko erabiltzaile kontuak "
+"kudeatzeko"
 
 msgid "Change the sign-in background"
 msgstr "Aldatu saioa hasteko atzeko irudia"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Administratzailearen oniritzia behar da saioa hasteko atzeko irudia aldatzeko"
+msgstr ""
+"Administratzailearen oniritzia behar da saioa hasteko atzeko irudia aldatzeko"
 
 msgid "Change sign-in screen privacy"
 msgstr "Aldatu saioa hasteko pantailaren pribatutasuna"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Autentifikazioa behar da saioa hasteko pantailaren pribatutasuna aldatzeko"
+msgstr ""
+"Autentifikazioa behar da saioa hasteko pantailaren pribatutasuna aldatzeko"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

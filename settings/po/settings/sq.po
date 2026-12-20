@@ -120,7 +120,9 @@ msgid "Sign-in background"
 msgstr "Sfondi i hyrjes"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Zgjidh një imazh PNG, JPEG ose WebP me madhësi deri në 32 MiB dhe 16 megapixel."
+msgstr ""
+"Zgjidh një imazh PNG, JPEG ose WebP me madhësi deri në 32 MiB dhe 16 "
+"megapixel."
 
 msgid "Save"
 msgstr "Ruaj"
@@ -128,7 +130,9 @@ msgstr "Ruaj"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Të gjithë e shohin këtë foto gjatë hyrjes vendase dhe asaj Moonlight. Një kopje ruhet në këtë pajisje."
+msgstr ""
+"Të gjithë e shohin këtë foto gjatë hyrjes vendase dhe asaj Moonlight. Një "
+"kopje ruhet në këtë pajisje."
 
 msgid "Choose Picture…"
 msgstr "Zgjidh foto…"
@@ -254,6 +258,7 @@ msgstr "Ky profil është për një monitor tjetër"
 msgid "Restore monitor profile?"
 msgstr "Të rikthehet profili i monitorit?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "U zbatuan {applied} kontrolle para se rikthimi të ndalonte. {error}"
 
@@ -328,6 +333,7 @@ msgstr "Hiq përcjellësin dhe rikthehu te bërthama origjinale"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Nuk u zbulua asnjë kartë grafike NVIDIA në këtë makinë."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -342,6 +348,7 @@ msgstr ""
 "U zbulua një kartë grafike NVIDIA, por për këtë kompjuter nuk ka asnjë "
 "përcjellës NVIDIA të publikuar."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -361,12 +368,15 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Përcjellësi është i instaluar. Rinis për të përfunduar."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " në {count} kartë grafike"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " në {count} karta grafike"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Drejtuesi NVIDIA{version} është në përdorim{cards}."
 
@@ -375,9 +385,11 @@ msgstr ""
 "Përcjellësi është i instaluar, por modulet e tij të kernelit nuk janë "
 "ngarkuar."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versioni {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kartat që duhet të mbeten te nouveau: {ids}."
 
@@ -459,9 +471,11 @@ msgstr "Në rinisjen tjetër menuja do të anashkalohet."
 msgid "The boot entries could not be read."
 msgstr "Hyrjet e nisjes nuk mund të lexoheshin."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "U konfigurua: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -469,6 +483,7 @@ msgstr ""
 "U konfigurua: {state}. Sistemi vazhdon të punojë me zgjidhjet alternative "
 "{running}; riniseni për të zbatuar ndryshimin."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -539,6 +554,7 @@ msgstr "Shërbyes të rrjetit dhe rezervë"
 msgid "No time server is currently configured."
 msgstr "Aktualisht nuk është konfiguruar asnjë server kohe."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -659,6 +675,9 @@ msgstr "Rifresko informacionin e sistemit"
 msgid "Printing and scanning"
 msgstr "Printimi dhe skanimi"
 
+msgid "Checking printing and scanning…"
+msgstr "Duke kontrolluar printimin dhe skanimin…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Printimi dhe skanimi nuk janë të instaluar në këtë sistem."
 
@@ -666,6 +685,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Printimi është i fikur. Asnjë shërbim printimi nuk është në punë dhe asnjë "
 "portë nuk është e hapur."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Printimi po punon. Do të mbetet i fikur pas rifillimit."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -677,6 +699,7 @@ msgstr "asnjë printer i konfiguruar"
 msgid "1 printer is configured"
 msgstr "1 printer i konfiguruar"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} printerë të konfiguruar"
 
@@ -686,11 +709,16 @@ msgstr "asnjë skaner i detektuar"
 msgid "1 scanner detected"
 msgstr "1 skaner i detektuar"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} skanerë të detektuar"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Dërgimi në shtypje është i aktivizuar, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Aktivizo printimin"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -736,6 +764,7 @@ msgstr "Bëje parazgjedhje"
 msgid "Remove"
 msgstr "Hiq"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -865,6 +894,10 @@ msgstr "Rifresko kërkesat e çiftëzimit"
 msgid "Refresh status"
 msgstr "Rifresko statusin"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight nuk dha asnjë PIN çiftëzimi."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -887,6 +920,7 @@ msgstr "Moonlight është i fikur"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Instalo uflinux-rds-moonlight për të përdorur Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Kërkesë çiftëzimi nga {client}"
 
@@ -896,12 +930,14 @@ msgstr "PIN i shfaqur në Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN i klientit Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Shfuqizo klientin {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Shërbimi Desktopi i largët nuk është i instaluar në këtë sistem."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Desktopi në distancë është aktiv dhe pranon lidhje në portën {port}."
 
@@ -1004,6 +1040,7 @@ msgstr "Lejo RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Nxitja me hardware"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "U pikas kodues hardware: {device}."
 
@@ -1044,6 +1081,7 @@ msgstr "Mbyll sesionin"
 msgid "Native client"
 msgstr "Klient nativ"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · i lidhur {since}"
 
@@ -1138,6 +1176,7 @@ msgstr "Moduli i regjistrimit"
 msgid "GPU screen recorder"
 msgstr "Regjistruesi i ekranit me GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1170,6 +1209,46 @@ msgstr "Hap mjetin e kapjes"
 
 msgid "Start a screen recording"
 msgstr "Fillo regjistrimin e ekranit"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Butëso formën e shkronjave dhe hapësirat"
+
+msgid "Adapt text to the display automatically"
+msgstr "Përshtat tekstin me ekranin automatikisht"
+
+msgid "Align letters to pixels for small text"
+msgstr "Vendos shkronjat mbi piksel për tekstin e vogël"
+
+msgid "Text"
+msgstr "Teksti"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Disa zbatime duhet të rihappen për të parë ndryshimet."
+
+msgid "Natural"
+msgstr "Natyrshëm"
+
+msgid "Balanced"
+msgstr "I ekuilibruar"
+
+msgid "Sharp"
+msgstr "I mprehtë"
+
+msgid "Font rendering"
+msgstr "Paraqitja e shkronjav"
+
+msgid "Text size"
+msgstr "Madhësia e tekstit"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Pastro"
+
+msgid "Text preview"
+msgstr "Pamja e parë e tekstit"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Dhelpra kafe e shpejtë kërcen mbi qenin e përtur."
 
 msgid "Window snapping"
 msgstr "Ngjitja e dritareve"
@@ -1221,6 +1300,7 @@ msgstr "Kjo do të heqë planet tuaja të personalizuara."
 msgid "Restore"
 msgstr "Rikthe"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Opsionet e {layout}"
 
@@ -1268,10 +1348,6 @@ msgstr "Ndajë horizontalisht"
 msgid "Position (%)"
 msgstr "Pozicioni (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Pastro"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Planimetritë u ndryshuan. Rihapni këtë editor."
 
@@ -1294,7 +1370,9 @@ msgstr "Ekrani i hyrjes"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Zbatohet për hyrjen vendase dhe atë Moonlight për të gjithë. Zhbllokimi e shfaq prapë përdoruesin aktual."
+msgstr ""
+"Zbatohet për hyrjen vendase dhe atë Moonlight për të gjithë. Zhbllokimi e "
+"shfaq prapë përdoruesin aktual."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Fshih llogaritë e përdoruesve në ekranin e hyrjes"
@@ -1341,10 +1419,14 @@ msgstr "Lloji i llogarisë"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administratorët mund të instalojnë software, të menaxhojnë përdoruesit dhe të ndryshojnë cilësimet e sistemit."
+msgstr ""
+"Administratorët mund të instalojnë software, të menaxhojnë përdoruesit dhe "
+"të ndryshojnë cilësimet e sistemit."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Përdoruesit standart mund të përdorin zbatimet dhe të menaxhojnë file-t dhe parapëlqimet e tyre."
+msgstr ""
+"Përdoruesit standart mund të përdorin zbatimet dhe të menaxhojnë file-t dhe "
+"parapëlqimet e tyre."
 
 msgid "Reset Password"
 msgstr "Ricakto fjalëkalimin"
@@ -1355,7 +1437,9 @@ msgstr "Hiq përdoruesin…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Përdor deri në 31 shkronja të vogla, numra, nënvijë ose vizëza. Fillo me një shkronjë ose nënvijë."
+msgstr ""
+"Përdor deri në 31 shkronja të vogla, numra, nënvijë ose vizëza. Fillo me një "
+"shkronjë ose nënvijë."
 
 msgid "That username is already taken."
 msgstr "Ky emër përdoruesi është marrë tashmë."
@@ -1370,7 +1454,9 @@ msgstr "Fshi dosjen e shtëpisë"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Lëre të fikur që file-t të ruhen në /home/.uflinux-removed/ që administratori t'i rikuperojë."
+msgstr ""
+"Lëre të fikur që file-t të ruhen në /home/.uflinux-removed/ që "
+"administratori t'i rikuperojë."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Shkruaj një emër me deri në 128 karaktere, pa presje ose dy pika."
@@ -1399,10 +1485,13 @@ msgstr "Fjalëkalimet nuk përputhen."
 msgid "The current password is too long."
 msgstr "Fjalëkalimi aktual është shumë i gjatë."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Heqja e {user} do të fshijë përgjithmonë edhe dosjen e shtëpisë dhe gjithçka brenda saj."
+msgstr ""
+"Heqja e {user} do të fshijë përgjithmonë edhe dosjen e shtëpisë dhe gjithçka "
+"brenda saj."
 
 msgid "Permanently delete these files?"
 msgstr "Të fshihen përgjithmonë këto file?"
@@ -1410,6 +1499,7 @@ msgstr "Të fshihen përgjithmonë këto file?"
 msgid "Delete Files"
 msgstr "Fshi file-t"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Administratori mund t'i rikuperojë file-t nga {path}."
 
@@ -1619,6 +1709,9 @@ msgstr "Zgjidhni power-saver, balanced ose performance"
 msgid "Choose mitigations off or auto"
 msgstr "Zgjidhni mitigations off ose auto"
 
+msgid "Shown"
+msgstr "I shfaqur"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Zgjidhni shfaqjen ose fshehjen e menysë së nisjes"
 
@@ -1733,6 +1826,7 @@ msgstr "Nuk ka gjendje D-Bus përdoruesi"
 msgid "Applications could not be loaded"
 msgstr "Aplikacionet nuk mund të u ngarkuar"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nuk mund të hapeshin Cilësimet: {error}"
 
@@ -1808,6 +1902,7 @@ msgstr "Kërko aplikacione"
 msgid "Show 1 hidden icon"
 msgstr "Shfaq 1 ikonë të fshehur"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Shfaq {count} ikona të fshehura"
 
@@ -1817,6 +1912,7 @@ msgstr "S’u ruajtën lançuesit e shiritit të detyrave"
 msgid "Application unavailable"
 msgstr "Aplikacioni nuk është i disponueshëm"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} nuk u gjet. Klikoni me të djathtën mbi ikonën për ta hequr nga të "
@@ -1867,6 +1963,7 @@ msgstr "Bluetooth i çaktivizuar"
 msgid "Bluetooth on"
 msgstr "Bluetooth i aktivizuar"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} të lidhur"
 
@@ -1891,6 +1988,7 @@ msgstr "Vendos në pauzë regjistrimin"
 msgid "Starting…"
 msgstr "Duke nisur…"
 
+#, rust-format
 msgid "Software  {time}"
 msgstr "Me program  {time}"
 
@@ -2000,6 +2098,7 @@ msgstr ""
 "Shërbimi i cilësimeve nuk mundi të nisej. Kontrolloni D-Bus e sesionit dhe "
 "paketën e shërbimit."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Agjenti i autorizimit të desktopit nuk mund të nisej: {error}"
 
@@ -2157,9 +2256,11 @@ msgstr "Radioja e fikur · kontrollo modalitetin e avionit"
 msgid "No devices connected"
 msgstr "Nuk ka pajisje të lidhura"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "E lidhur · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} pajisje e lidhur"
@@ -2174,6 +2275,7 @@ msgstr "Ndalo Pranimin"
 msgid "Receive Files"
 msgstr "Merr Skedarët"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Duke emëruar me {device}"
 
@@ -2247,6 +2349,7 @@ msgstr "Titulli dhe pamja paraprake"
 msgid "Show"
 msgstr "Shfaq"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Moduli i pajisjes · {module}"
 
@@ -2281,11 +2384,20 @@ msgstr "Harr Pajisjen"
 msgid "Send via Bluetooth"
 msgstr "Dërgo me Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Zgjidhni një pajisje të çiftëzuar për {count} skedarë"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Aktivizo Bluetooth dhe çiftëzo një pajisje fillimisht."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · duke u karikuar"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Pajisja nuk është më e disponueshme"
@@ -2344,6 +2456,7 @@ msgstr "Çiftëzo"
 msgid "Presets"
 msgstr "Parazgjedhjet"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Lidhja e fundit · {time}"
 
@@ -2512,6 +2625,7 @@ msgstr "Dritësia"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "S'u detektua ndriçim i pasmëm i kontrollueshëm ose ekran DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2625,6 +2739,7 @@ msgstr "Lidhja dështoi"
 msgid "Disconnected"
 msgstr "I shkëputur"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2650,6 +2765,7 @@ msgstr "Konfigurimi duhet të jetë tekst UTF-8"
 msgid "The configuration file is too large"
 msgstr "Skedari i konfigurimit është tepër i madh"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2705,6 +2821,7 @@ msgstr "Nuk u gjetën rrjete Wi-Fi"
 msgid "No wired connections"
 msgstr "Nuk ka lidhje me kabllo"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rrjet tjetër nuk është i listuar"
@@ -2713,6 +2830,7 @@ msgstr[1] "{count} rrjete të tjera nuk janë të listuara"
 msgid "Wi-Fi authentication"
 msgstr "Vërtetim Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Lidhu me {network}"
 
@@ -2738,6 +2856,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Lidhja"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2814,6 +2933,7 @@ msgstr "Rruga shtesë…"
 msgid "Forget this connection"
 msgstr "Harron këtë lidhje"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2888,12 +3008,14 @@ msgstr "Metrikë"
 msgid "Remove route"
 msgstr "Hiq rrugën"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} përmes {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nuk ka rruga aktive për këtë ndërfaqe."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2957,6 +3079,12 @@ msgid ""
 msgstr ""
 "Pas ruajtjes, skano dhe lidhu duke përdorur listën e lidhjeve. ConnMan do të "
 "menaxhojë lidhjen; iwd lexon profilin e mbrojtur."
+
+msgid "IP addresses"
+msgstr "Adresa IP"
+
+msgid "Link-local"
+msgstr "Lokale"
 
 msgid "Power mode"
 msgstr "Modaliteti i energjisë"
@@ -3068,9 +3196,6 @@ msgstr "Ngarkim i panjohur"
 
 msgid "Power saver"
 msgstr "Ruajtës i energjisë"
-
-msgid "Balanced"
-msgstr "I ekuilibruar"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3191,9 +3316,6 @@ msgstr "Menaxheri i skedarëve"
 msgid "files folders directory"
 msgstr "skedarë dosje direktori"
 
-msgid "Text"
-msgstr "Teksti"
-
 msgid "editor documents"
 msgstr "redaktor dokumente"
 
@@ -3270,6 +3392,12 @@ msgstr "hyrje papier muri foto mirëseardhje"
 
 msgid "theme dark light color scheme"
 msgstr "temë e errët e dritë shema ngjyrash"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "shkronjë tekst butësim udhëzim natyror ekuilibruar mprehtë"
+
+msgid "text scaling larger smaller fonts"
+msgstr "tekst shkallëzim madh vogël shkronja"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "pamje sfondi foto desktopi ngjyrë e vetme foto"
@@ -4825,6 +4953,12 @@ msgstr "Transferim i pavlefshëm"
 msgid "Invalid device preferences"
 msgstr "Preferencat e pajisjes janë të pavlefshme"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Madhësia e tekstit duhet të jetë midis 80% dhe 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Cilësimet e tekstit nuk janë të disponueshme"
+
 msgid "XML nesting limit"
 msgstr "U tejkalua kufiri i folezimit XML"
 
@@ -4925,12 +5059,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN nuk është i disponueshëm"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · lidhshmëri e kufizuar"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Duke u lidhur me {name}"
 
@@ -4941,18 +5078,23 @@ msgstr "Audio e paarritshme"
 msgid "Sound muted"
 msgstr "Zëri"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Vëllimi {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · duke u karikuar"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · duke u shkarkuar"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · plotësisht e karikuar"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · nuk karikohet"
 
@@ -5400,6 +5542,9 @@ msgstr "Adresa e pajisjes nuk është e përdorshme"
 msgid "Choose a supported device address from the list"
 msgstr "Zgjidhni nga lista një adresë pajisjeje të mbështetur"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Shërbimit të printimit nuk iu dën qasja e administratorit"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS e refuzoi printerin. Kontrolloni adresën dhe riprovoni."
 
@@ -5446,24 +5591,32 @@ msgid "Invalid account request."
 msgstr "Kërkesë e pavlefshme llogarie."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Ky përdorues është i identifikuar ose ka detyra që ekzekutohen. Së pari mbyll seancën e tij."
+msgstr ""
+"Ky përdorues është i identifikuar ose ka detyra që ekzekutohen. Së pari "
+"mbyll seancën e tij."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Kjo llogari është ndryshuar. Rihape dhe provo përsëri."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Llogaria nuk u përditësua dot. Kontrollo listën e përdoruesve dhe provo përsëri."
+msgstr ""
+"Llogaria nuk u përditësua dot. Kontrollo listën e përdoruesve dhe provo "
+"përsëri."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Dosja e shtëpisë nuk mund të lëvizet në mënyrë të sigurt. Kërko nga administratori ta kontrollojë."
+msgstr ""
+"Dosja e shtëpisë nuk mund të lëvizet në mënyrë të sigurt. Kërko nga "
+"administratori ta kontrollojë."
 
 msgid "Another account change is in progress."
 msgstr "Ndryshim tjetër i llogarisë është në zbatim."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Fjalëkalimi yt nuk u ndryshua dot. Kontrollo fjalëkalimin aktual dhe provo përsëri."
+msgstr ""
+"Fjalëkalimi yt nuk u ndryshua dot. Kontrollo fjalëkalimin aktual dhe provo "
+"përsëri."
 
 msgid "The new password was rejected."
 msgstr "Fjalëkalimi i ri u refuzua."
@@ -5473,7 +5626,9 @@ msgstr "Ky emër përdoruesi ose dosja e shtëpisë ekziston tashmë."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Nuk mund të heqësh llogarinë tënde, as të heqësh dorë nga e drejta jote e administratorit."
+msgstr ""
+"Nuk mund të heqësh llogarinë tënde, as të heqësh dorë nga e drejta jote e "
+"administratorit."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Mbaj të paktën një administrator që mund të hyjë."
@@ -5508,7 +5663,9 @@ msgid "Manage local user accounts"
 msgstr "Menaxho llogaritë vendase të përdoruesve"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Kërkohet miratimi i administratorit për të menaxhuar llogaritë vendase të përdoruesve"
+msgstr ""
+"Kërkohet miratimi i administratorit për të menaxhuar llogaritë vendase të "
+"përdoruesve"
 
 msgid "Change the sign-in background"
 msgstr "Ndrysho sfondin e hyrjes"

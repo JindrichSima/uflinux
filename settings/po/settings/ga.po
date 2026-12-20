@@ -132,7 +132,9 @@ msgstr "Sábháil"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Feicfidh gach duine an pictiúr seo ag logáil isteach áitiúil agus Moonlight. Sábháiltear cóip ar an ngléas seo."
+msgstr ""
+"Feicfidh gach duine an pictiúr seo ag logáil isteach áitiúil agus Moonlight. "
+"Sábháiltear cóip ar an ngléas seo."
 
 msgid "Choose Picture…"
 msgstr "Roghnaigh Pictiúr…"
@@ -258,6 +260,7 @@ msgstr "Tá an prófíl seo le haghaidh monatóir eile"
 msgid "Restore monitor profile?"
 msgstr "Athchóirigh prófíl an mhonaitóra?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Cuireadh {applied} rialtán i bhfeidhm sular stop an t-athchóiriú. {error}"
@@ -334,6 +337,7 @@ msgstr "Bain an tiománaí agus fil ar an gcoirne bunaidh"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Níor aimsíodh cárta grafaice NVIDIA ar an meaisín seo."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -348,6 +352,7 @@ msgstr ""
 "Aimsíodh cárta grafaice NVIDIA, ach níl tiománaí NVIDIA foilsithe don "
 "ríomhaire seo."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -368,21 +373,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Tá an tiománaí suiteáilte. Aththosaigh chun críocha a chur air."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " ar {count} chárta grafaicí"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " ar {count} chárta grafaicí"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Tá tiománaí NVIDIA{version} in úsáid{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Tá an tiománaí suiteáilte ach níl a mhodúil cró noicil lódáilte."
 
+#, rust-format
 msgid " version {version}"
 msgstr " leagan {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Cártaí nach mór fanacht ar nouveau: {ids}."
 
@@ -464,9 +474,11 @@ msgstr "Scipfear an roghchlár ag an chéad aththosú eile."
 msgid "The boot entries could not be read."
 msgstr "Níorbh fhéidir na hiontrálacha tosaithe a léamh."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Cumraithe: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -474,6 +486,7 @@ msgstr ""
 "Cumraithe: {state}. Tá an córas fós ag rith leis na réitigh sheachanta "
 "{running}; atosaigh chun an t-athrú a chur i bhfeidhm."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -544,6 +557,7 @@ msgstr "Freastalaithe líonra agus cúltaca"
 msgid "No time server is currently configured."
 msgstr "Níl freastalaí ama cumraithe faoi láthair."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -668,6 +682,9 @@ msgstr "Nuashonraigh eolas córais"
 msgid "Printing and scanning"
 msgstr "Priontáil agus scanáil"
 
+msgid "Checking printing and scanning…"
+msgstr "Ag seiceáil priontála agus scanála…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Níl priontáil ná scanáil suiteáilte ar an gcóras seo."
 
@@ -675,6 +692,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Tá an chlóphriontáil as feidhm. Níl aon seirbhís clóphriontála ag rith agus "
 "níl aon port oscailte."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Tá an phriontáil ag rith. Fanfaidh sí as tar éis atosú."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -687,6 +707,7 @@ msgstr "níl aon phrintéir cumraithe"
 msgid "1 printer is configured"
 msgstr "Tá 1 phrintéir cumraithe"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Tá {count} printéirí cumraithe"
 
@@ -696,11 +717,16 @@ msgstr "níl aon scanóir braite"
 msgid "1 scanner detected"
 msgstr "1 scanóir braite"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} scanóirí braite"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Tá priontáil ar siúl, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Cumasaigh priontáil"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -749,6 +775,7 @@ msgstr "Déan réamshocraithe"
 msgid "Remove"
 msgstr "Bain"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -882,6 +909,10 @@ msgstr "Nuashonraigh iarratais péireáil"
 msgid "Refresh status"
 msgstr "Athnuaigh stádas"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Níor thug Moonlight PIN péireála ar ais."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -904,6 +935,7 @@ msgstr "Tá Moonlight múchta"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Suiteáil uflinux-rds-moonlight chun Moonlight a úsáid."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Iarratas péireála ó {client}"
 
@@ -913,12 +945,14 @@ msgstr "PIN a thaispeántar i Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN an ghaolaithe Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Aisghair cliant {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Níl seirbhís na Deisce Ciandaí suiteáilte ar an gcóras seo."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Tá Deasc Cianda ar siúl agus glacann sé le naisc ar phort {port}."
 
@@ -1022,6 +1056,7 @@ msgstr "Ceadaigh RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Treoireacht chrua-earraí"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Ionchódaí crua-earraí braite: {device}."
 
@@ -1063,6 +1098,7 @@ msgstr "Críochnaigh seisiún"
 msgid "Native client"
 msgstr "Cliant dúchasach"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · nasctha {since}"
 
@@ -1157,6 +1193,7 @@ msgstr "Cúlra"
 msgid "GPU screen recorder"
 msgstr "Taifeadair scáileáin GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1188,6 +1225,48 @@ msgstr "Oscail an uirlis gabhála"
 
 msgid "Start a screen recording"
 msgstr "Tosaigh taifeadadh scáileáin"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Réitigh cruthanna agus spásáil litreacha"
+
+msgid "Adapt text to the display automatically"
+msgstr "Cuir téacs in oiriúint don scáileán go huathoibríoch"
+
+msgid "Align letters to pixels for small text"
+msgstr "Ailínigh litreacha go picteilíní le haghaidh téacs beag"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Téacs"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Ní mór roinnt feidhmchlár a athoscailt chun na hathruithe a thaispeáint."
+
+msgid "Natural"
+msgstr "Nádúrtha"
+
+msgid "Balanced"
+msgstr "Cothromaithe"
+
+msgid "Sharp"
+msgstr "Géar"
+
+msgid "Font rendering"
+msgstr "Rindreáil cló"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Méid an téacs"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Athshocraigh"
+
+msgid "Text preview"
+msgstr "Réamhamharc téacs"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Léim an sionnach donn tapaidh thar an madra leisciúil."
 
 msgid "Window snapping"
 msgstr "Snaipéireacht uinneag"
@@ -1237,6 +1316,7 @@ msgstr "Bainfear do leaganacha amach saincheaptha."
 msgid "Restore"
 msgstr "Athchóirigh"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Roghanna {layout}"
 
@@ -1285,10 +1365,6 @@ msgstr "Roinn go cothrománach"
 msgid "Position (%)"
 msgstr "Suíomh (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Athshocraigh"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Athraíodh na leaganacha amach. Oscail an eagarthóir seo arís."
 
@@ -1310,7 +1386,9 @@ msgstr "Scáileán logála isteach"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Baineann sé le logáil isteach áitiúil agus Moonlight do gach duine. Taispeántar an t-úsáideoir reatha ag an díghlasáil fós."
+msgstr ""
+"Baineann sé le logáil isteach áitiúil agus Moonlight do gach duine. "
+"Taispeántar an t-úsáideoir reatha ag an díghlasáil fós."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Folaigh cuntais úsáideora ar an scáileán logála isteach"
@@ -1328,7 +1406,8 @@ msgid "This session is not using a local user account."
 msgstr "Níl cuntas úsáideora áitiúil in úsáid ag an seisiún seo."
 
 msgid "Add a user to give someone their own desktop and files."
-msgstr "Cuir úsáideoir leis chun deasc agus comhaid féin a thabhairt do dhuine."
+msgstr ""
+"Cuir úsáideoir leis chun deasc agus comhaid féin a thabhairt do dhuine."
 
 msgid "Edit Profile"
 msgstr "Cuir Próifíl in Eagar"
@@ -1356,10 +1435,14 @@ msgstr "Cineál cuntais"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Is féidir le riarthóirí bogearraí a shuiteáil, úsáideoirí a bhainistiú agus socruithe an chórais a athrú."
+msgstr ""
+"Is féidir le riarthóirí bogearraí a shuiteáil, úsáideoirí a bhainistiú agus "
+"socruithe an chórais a athrú."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Is féidir le húsáideoirí caighdeánacha aipeanna a úsáid agus a gcuid comhad agus sainroghanna féin a bhainistiú."
+msgstr ""
+"Is féidir le húsáideoirí caighdeánacha aipeanna a úsáid agus a gcuid comhad "
+"agus sainroghanna féin a bhainistiú."
 
 msgid "Reset Password"
 msgstr "Athshocraigh Focal Faire"
@@ -1370,7 +1453,9 @@ msgstr "Bain Úsáideoir…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Úsáid suas le 31 litir bheag, uimhreacha, faoiroinntí nó fleiscíní. Tosaigh le litir nó faoiroinn."
+msgstr ""
+"Úsáid suas le 31 litir bheag, uimhreacha, faoiroinntí nó fleiscíní. Tosaigh "
+"le litir nó faoiroinn."
 
 msgid "That username is already taken."
 msgstr "Tá an t-ainm úsáideora sin tógtha cheana."
@@ -1385,7 +1470,9 @@ msgstr "Scrios an fillteán baile"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Fág as feidhm chun comhaid a choinneáil in /home/.uflinux-removed/ ionas go mbeidh riarthóir in ann iad a aisghabháil."
+msgstr ""
+"Fág as feidhm chun comhaid a choinneáil in /home/.uflinux-removed/ ionas go "
+"mbeidh riarthóir in ann iad a aisghabháil."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Cuir ainm isteach suas le 128 carachtar gan camóga ná fotphointí."
@@ -1414,10 +1501,13 @@ msgstr "Níl na focail fhaire mar an gcéanna."
 msgid "The current password is too long."
 msgstr "Tá an focal faire reatha rófhada."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Má bhaintear {user}, scriosfar a fhillteán baile go buan chomh maith, in éineacht le gach rud atá ann."
+msgstr ""
+"Má bhaintear {user}, scriosfar a fhillteán baile go buan chomh maith, in "
+"éineacht le gach rud atá ann."
 
 msgid "Permanently delete these files?"
 msgstr "Scrios na comhaid seo go buan?"
@@ -1425,6 +1515,7 @@ msgstr "Scrios na comhaid seo go buan?"
 msgid "Delete Files"
 msgstr "Scrios na Comhaid"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Is féidir le riarthóir na comhaid a aisghabháil ó {path}."
 
@@ -1438,7 +1529,9 @@ msgid "User created."
 msgstr "Cruthaíodh an t-úsáideoir."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Nuashonraíodh an cuntas. Tiocfaidh an ról nua i bhfeidhm ag an chéad logáil isteach eile."
+msgstr ""
+"Nuashonraíodh an cuntas. Tiocfaidh an ról nua i bhfeidhm ag an chéad logáil "
+"isteach eile."
 
 msgid "Account updated."
 msgstr "Nuashonraíodh an cuntas."
@@ -1637,6 +1730,9 @@ msgstr "Roghnaigh sábháil fuinnimh, cothromaithe nó feidhmíocht"
 msgid "Choose mitigations off or auto"
 msgstr "Roghnaigh mitigations off nó auto"
 
+msgid "Shown"
+msgstr "Taispeánta"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Roghnaigh taispeáin nó folaigh don roghchlár tosaithe"
 
@@ -1751,6 +1847,7 @@ msgstr "Níl seisiún D-Bus an úsáideora ar fáil"
 msgid "Applications could not be loaded"
 msgstr "Níor bhí féideartha na feidhmchláir a lódáil"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Níorbh fhéidir Socruithe a oscailt: {error}"
 
@@ -1827,6 +1924,7 @@ msgstr "Cuardaigh feidhmchláir"
 msgid "Show 1 hidden icon"
 msgstr "Taispeáin 1 deilbhín folaithe"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Taispeáin {count} deilbhín folaithe"
 
@@ -1836,6 +1934,7 @@ msgstr "Níorbh fhéidir seolaithe barra tasc a shábháil"
 msgid "Application unavailable"
 msgstr "Níl an feidhmchlár ar fáil"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Níorbh fhéidir {id} a aimsiú. Deaschliceáil a dheilbhín chun é a dhíphinniú."
@@ -1886,6 +1985,7 @@ msgstr "Bluetooth as"
 msgid "Bluetooth on"
 msgstr "Bluetooth ar"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} nasctha"
 
@@ -1912,6 +2012,7 @@ msgid "Starting…"
 msgstr "Ag tosú…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Bogearraí  {time}"
 
@@ -2023,6 +2124,7 @@ msgstr ""
 "Níorbh fhéidir seirbhís na socruithe a thosú. Seiceáil D-Bus an tseisiúin "
 "agus pacáiste na seirbhíse."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Níorbh fhéidir gníomhaire údaraithe na deisce a thosú: {error}"
 
@@ -2181,9 +2283,11 @@ msgstr "Raidió as · seiceáil mód aeráin"
 msgid "No devices connected"
 msgstr "Níl aon chriostál ceangailte"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Ceangailte · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} gléas ceangailte"
@@ -2201,6 +2305,7 @@ msgstr "Stad an Glacadh"
 msgid "Receive Files"
 msgstr "Glac Comhaid"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Cúplaíocht le {device}"
 
@@ -2275,6 +2380,7 @@ msgstr "Teideal agus réamhamharc"
 msgid "Show"
 msgstr "Taispeáin"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Módúil Gléas · {module}"
 
@@ -2308,11 +2414,20 @@ msgstr "Déagair an Gléas"
 msgid "Send via Bluetooth"
 msgstr "Seol trí Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Roghnaigh gléas péireáilte do {count} comhad"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Cuir Bluetooth ar agus péireáil gléas ar dtús."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · á luchtú"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Níl an gléas ar fáil a thuilleadh"
@@ -2371,6 +2486,7 @@ msgstr "Péireáil"
 msgid "Presets"
 msgstr "Réamhshocruithe"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "An nasc deireanach · {time}"
 
@@ -2541,6 +2657,7 @@ msgstr "Gile"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Níor braheadh cúlsoilsiú inrialaithe ná taispeáint DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2666,6 +2783,7 @@ msgstr "Theip an ceangal"
 msgid "Disconnected"
 msgstr "Dícheangailte"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2691,6 +2809,7 @@ msgstr "Ní mór téacs UTF-8 a bheith sa chumraíocht"
 msgid "The configuration file is too large"
 msgstr "Tá an comhad cumraíochta ró-mhór"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2749,6 +2868,7 @@ msgstr "Níor aimsíodh aon líonraí Wi-Fi"
 msgid "No wired connections"
 msgstr "Níl aon nascanna sreangaithe ann"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Níl {count} líonra eile liostaithe"
@@ -2760,6 +2880,7 @@ msgstr[4] "Níl {count} líonra eile liostaithe"
 msgid "Wi-Fi authentication"
 msgstr "fíricheachtú Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Ceangal le {network}"
 
@@ -2785,6 +2906,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Ceangal"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2862,6 +2984,7 @@ msgstr "Bealaí breise…"
 msgid "Forget this connection"
 msgstr "Déan dearmad ar an gceangal seo"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2940,12 +3063,14 @@ msgstr "Méadrach"
 msgid "Remove route"
 msgstr "Bain bealach"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} trí {gateway} · méadrach {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Níl aon bhealach gníomhach don aghaidh seo."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3010,6 +3135,12 @@ msgid ""
 msgstr ""
 "Tar éis sábháilte, scan agus ceangail ag baint úsáide as an liosta ceangal. "
 "Bainfidh ConnMan úsáid as an gceangal; léann iwd an phróifíl chosanta."
+
+msgid "IP addresses"
+msgstr "Seoltaí IP"
+
+msgid "Link-local"
+msgstr "Nasc-áitiúil"
 
 msgid "Power mode"
 msgstr "Mód cumhachta"
@@ -3122,9 +3253,6 @@ msgstr "Lánú anaithnid"
 
 msgid "Power saver"
 msgstr "Sábháilteach cumhachta"
-
-msgid "Balanced"
-msgstr "Cothromaithe"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3246,10 +3374,6 @@ msgstr "Bainisteoir comhad"
 msgid "files folders directory"
 msgstr "comhad comhaidh comhadlann"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Téacs"
-
 msgid "editor documents"
 msgstr "eagarthóir doiciméid"
 
@@ -3316,16 +3440,25 @@ msgid "edit profile password change name"
 msgstr "cuir in eagar próifíl focal faire athrú ainm"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "bainistigh cuir leis bain úsáideoirí cuntais riarthóir caighdeánach ról"
+msgstr ""
+"bainistigh cuir leis bain úsáideoirí cuntais riarthóir caighdeánach ról"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "logáil isteach príobháideacht folaigh cuntais ainm úsáideora scáileán glasála Moonlight"
+msgstr ""
+"logáil isteach príobháideacht folaigh cuntais ainm úsáideora scáileán "
+"glasála Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "logáil isteach páipéir balla pictiúir scáileán fáilte"
 
 msgid "theme dark light color scheme"
 msgstr "Téama dorcha, soláthraí, scéim dath"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "clófhoirne téacs réidhniú leidithe nádúrtha cothromaithe géar"
+
+msgid "text scaling larger smaller fonts"
+msgstr "téacs scálú mó lú clófhoirne"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "Péintéar deasc, pictiúr deasc, dath soladach, grianghraf"
@@ -4899,6 +5032,12 @@ msgstr "Aistriú neamhbhailí"
 msgid "Invalid device preferences"
 msgstr "Sainroghanna gléis neamhbhailí"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Caithfidh méid an téacs a bheith idir 80% agus 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Níl socruithe téacs ar fáil"
+
 msgid "XML nesting limit"
 msgstr "Teorainn neadaithe XML"
 
@@ -5003,12 +5142,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Níl an VPN ar fáil"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · nascacht theoranta"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ag nascadh le {name}"
 
@@ -5019,18 +5161,23 @@ msgstr "Níl fuaime ar fáil"
 msgid "Sound muted"
 msgstr "Fuaim"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Airde {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Ceallán {percent}% · á luchtú"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Ceallán {percent}% · á dhíluchtú"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Ceallán {percent}% · luchtaithe go hiomlán"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Ceallán {percent}% · gan luchtú"
 
@@ -5478,6 +5625,9 @@ msgstr "Níl an seoladh gléise inúsáidte"
 msgid "Choose a supported device address from the list"
 msgstr "Roghnaigh seoladh gléis a thacaítear leis ón liosta"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Níorbh fhéidir rochtain riarthóra a thabhairt don tseirbhís priontála"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "Dhiúltaigh CUPS an printéir. Seiceáil an seoladh agus bain triail eile as."
@@ -5525,24 +5675,32 @@ msgid "Invalid account request."
 msgstr "Iarratas cuntais neamhbhailí."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Tá an t-úsáideoir seo logáilte isteach nó tá tascanna ar siúl aige. Logáil amach é ar dtús."
+msgstr ""
+"Tá an t-úsáideoir seo logáilte isteach nó tá tascanna ar siúl aige. Logáil "
+"amach é ar dtús."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Athraíodh an cuntas seo. Athosclaíll é agus bain triail as arís."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Níorbh fhéidir an cuntas a nuashonrú. Seiceáil an liosta úsáideoirí agus bain triail as arís."
+msgstr ""
+"Níorbh fhéidir an cuntas a nuashonrú. Seiceáil an liosta úsáideoirí agus "
+"bain triail as arís."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ní féidir an fillteán baile a bhogadh go sábháilte. Iarr ar riarthóir é a sheiceáil."
+msgstr ""
+"Ní féidir an fillteán baile a bhogadh go sábháilte. Iarr ar riarthóir é a "
+"sheiceáil."
 
 msgid "Another account change is in progress."
 msgstr "Tá athrú eile ar chuntas ar siúl."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Níorbh fhéidir d'fhocal faire a athrú. Seiceáil d'fhocal faire reatha agus bain triail as arís."
+msgstr ""
+"Níorbh fhéidir d'fhocal faire a athrú. Seiceáil d'fhocal faire reatha agus "
+"bain triail as arís."
 
 msgid "The new password was rejected."
 msgstr "Diúltaíodh an focal faire nua."
@@ -5552,13 +5710,17 @@ msgstr "Tá an t-ainm úsáideora nó an fillteán baile sin ann cheana."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Ní féidir leat do chuntas a bhaint ná do rochtain riarthóra féin a thabhairt uait."
+msgstr ""
+"Ní féidir leat do chuntas a bhaint ná do rochtain riarthóra féin a thabhairt "
+"uait."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Coinnigh riarthóir amháin ar a laghad ar féidir leis logáil isteach."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Baineadh an t-úsáideoir, ach tá roinnt comhad fágtha in /home/.uflinux-removed/."
+msgstr ""
+"Baineadh an t-úsáideoir, ach tá roinnt comhad fágtha in /home/.uflinux-"
+"removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Bainistigh UFlinux líonra, taispeántáin, fuaim agus roghanna"
@@ -5586,19 +5748,24 @@ msgid "Manage local user accounts"
 msgstr "Bainistigh cuntais úsáideora áitiúla"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Teastaíonn formhuiniú riarthóra chun cuntais úsáideora áitiúla a bhainistiú"
+msgstr ""
+"Teastaíonn formhuiniú riarthóra chun cuntais úsáideora áitiúla a bhainistiú"
 
 msgid "Change the sign-in background"
 msgstr "Athraigh cúlra an scáileáin logála isteach"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Teastaíonn formhuiniú riarthóra chun cúlra an scáileáin logála isteach a athrú"
+msgstr ""
+"Teastaíonn formhuiniú riarthóra chun cúlra an scáileáin logála isteach a "
+"athrú"
 
 msgid "Change sign-in screen privacy"
 msgstr "Athraigh príobháideacht an scáileáin logála isteach"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Teastaíonn fíordheimhniú chun príobháideacht an scáileáin logála isteach a athrú"
+msgstr ""
+"Teastaíonn fíordheimhniú chun príobháideacht an scáileáin logála isteach a "
+"athrú"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

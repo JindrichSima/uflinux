@@ -489,14 +489,17 @@ msgstr "↑↓ Lëviz · Enter Zgjidh · Esc Anullo"
 msgid "Keyboard layout unavailable"
 msgstr "Rregullimi i tastierës i padisponueshëm"
 
+msgid "Continue offline"
+msgstr "Vazhdo pa internet"
+
+msgid "Continue"
+msgstr "Vazhdo"
+
 msgid "Connect to a network"
 msgstr "Lidhuni me një rrjet"
 
 msgid "Network"
 msgstr "Rrjeti"
-
-msgid "Continue offline"
-msgstr "Vazhdo pa internet"
 
 msgid "Try UFlinux"
 msgstr "Provo UFlinux"
@@ -515,6 +518,12 @@ msgstr "Kthehu te instaluesi"
 
 msgid "Power"
 msgstr "Fuqia"
+
+msgid "Network setup"
+msgstr "Configuracioni i rrjetit"
+
+msgid "Connecting…"
+msgstr "Duke u lidhur…"
 
 msgid "Regional preview"
 msgstr "Parapamja rajonale"
@@ -620,9 +629,6 @@ msgstr "Lidhja VPN"
 msgid "Connected"
 msgstr "I lidhur"
 
-msgid "Connecting…"
-msgstr "Duke u lidhur…"
-
 msgid "Connection failed"
 msgstr "Lidhja dështoi"
 
@@ -632,6 +638,7 @@ msgstr "I shkëputur"
 msgid "Remove"
 msgstr "Hiq"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -660,6 +667,7 @@ msgstr "Konfigurimi duhet të jetë tekst UTF-8"
 msgid "The configuration file is too large"
 msgstr "Skedari i konfigurimit është tepër i madh"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,6 +729,7 @@ msgstr "Nuk u gjetën rrjete Wi-Fi"
 msgid "No wired connections"
 msgstr "Nuk ka lidhje me kabllo"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rrjet tjetër nuk është i listuar"
@@ -729,6 +738,7 @@ msgstr[1] "{count} rrjete të tjera nuk janë të listuara"
 msgid "Wi-Fi authentication"
 msgstr "Vërtetim Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Lidhu me {network}"
 
@@ -751,6 +761,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Lidhja"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -828,6 +839,7 @@ msgstr "Rruga shtesë…"
 msgid "Forget this connection"
 msgstr "Harron këtë lidhje"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,12 +914,14 @@ msgstr "Metrikë"
 msgid "Remove route"
 msgstr "Hiq rrugën"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} përmes {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nuk ka rruga aktive për këtë ndërfaqe."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1079,6 +1093,12 @@ msgstr "Zgjidhni power-saver, balanced ose performance"
 msgid "Choose mitigations off or auto"
 msgstr "Zgjidhni mitigations off ose auto"
 
+msgid "Shown"
+msgstr "I shfaqur"
+
+msgid "Hidden"
+msgstr "I fshehur"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Zgjidhni shfaqjen ose fshehjen e menysë së nisjes"
 
@@ -1101,12 +1121,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audioja nuk është e disponueshme"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · lidhshmëri e kufizuar"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Duke u lidhur me {name}"
 
@@ -1116,21 +1139,26 @@ msgstr "Audio e paarritshme"
 msgid "Sound muted"
 msgstr "Zëri"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Vëllimi {volume}%"
 
 msgid "External power"
 msgstr "Energji e jashtme"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · duke u karikuar"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · duke u shkarkuar"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · plotësisht e karikuar"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · nuk karikohet"
 
@@ -1587,6 +1615,9 @@ msgstr "Adresa e pajisjes nuk është e përdorshme"
 msgid "Choose a supported device address from the list"
 msgstr "Zgjidhni nga lista një adresë pajisjeje të mbështetur"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Shërbimit të printimit nuk iu dën qasja e administratorit"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS e refuzoi printerin. Kontrolloni adresën dhe riprovoni."
 
@@ -1633,24 +1664,32 @@ msgid "Invalid account request."
 msgstr "Kërkesë e pavlefshme llogarie."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Ky përdorues është i identifikuar ose ka detyra që ekzekutohen. Së pari mbyll seancën e tij."
+msgstr ""
+"Ky përdorues është i identifikuar ose ka detyra që ekzekutohen. Së pari "
+"mbyll seancën e tij."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Kjo llogari është ndryshuar. Rihape dhe provo përsëri."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Llogaria nuk u përditësua dot. Kontrollo listën e përdoruesve dhe provo përsëri."
+msgstr ""
+"Llogaria nuk u përditësua dot. Kontrollo listën e përdoruesve dhe provo "
+"përsëri."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Dosja e shtëpisë nuk mund të lëvizet në mënyrë të sigurt. Kërko nga administratori ta kontrollojë."
+msgstr ""
+"Dosja e shtëpisë nuk mund të lëvizet në mënyrë të sigurt. Kërko nga "
+"administratori ta kontrollojë."
 
 msgid "Another account change is in progress."
 msgstr "Ndryshim tjetër i llogarisë është në zbatim."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Fjalëkalimi yt nuk u ndryshua dot. Kontrollo fjalëkalimin aktual dhe provo përsëri."
+msgstr ""
+"Fjalëkalimi yt nuk u ndryshua dot. Kontrollo fjalëkalimin aktual dhe provo "
+"përsëri."
 
 msgid "The new password was rejected."
 msgstr "Fjalëkalimi i ri u refuzua."
@@ -1660,7 +1699,9 @@ msgstr "Ky emër përdoruesi ose dosja e shtëpisë ekziston tashmë."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Nuk mund të heqësh llogarinë tënde, as të heqësh dorë nga e drejta jote e administratorit."
+msgstr ""
+"Nuk mund të heqësh llogarinë tënde, as të heqësh dorë nga e drejta jote e "
+"administratorit."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Mbaj të paktën një administrator që mund të hyjë."

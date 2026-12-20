@@ -501,14 +501,17 @@ msgstr "↑↓ Μετακίνηση · Enter Επιλογή · Esc Ακύρωσ�
 msgid "Keyboard layout unavailable"
 msgstr "Η διάταξη πληκτρολογίου δεν είναι διαθέσιμη"
 
+msgid "Continue offline"
+msgstr "Συνέχεια χωρίς σύνδεση"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
 msgid "Connect to a network"
 msgstr "Σύνδεση σε δίκτυο"
 
 msgid "Network"
 msgstr "Δίκτυο"
-
-msgid "Continue offline"
-msgstr "Συνέχεια χωρίς σύνδεση"
 
 msgid "Try UFlinux"
 msgstr "Δοκιμή του UFlinux"
@@ -528,6 +531,12 @@ msgstr "Επιστροφή στο πρόγραμμα εγκατάστασης"
 
 msgid "Power"
 msgstr "Τροφοδοσία"
+
+msgid "Network setup"
+msgstr "Ρύθμιση δικτύου"
+
+msgid "Connecting…"
+msgstr "Σύνδεση…"
 
 msgid "Regional preview"
 msgstr "Προεπισκόπηση περιφερειακών ρυθμίσεων"
@@ -635,9 +644,6 @@ msgstr "Σύνδεση VPN"
 msgid "Connected"
 msgstr "Συνδεδεμένο"
 
-msgid "Connecting…"
-msgstr "Σύνδεση…"
-
 msgid "Connection failed"
 msgstr "Αποτυχία σύνδεσης"
 
@@ -647,6 +653,7 @@ msgstr "Αποσυνδεδεμένο"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -675,6 +682,7 @@ msgstr "Η διαμόρφωση πρέπει να είναι κείμενο UTF-
 msgid "The configuration file is too large"
 msgstr "Το αρχείο διαμόρφωσης είναι πολύ μεγάλο"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -738,6 +746,7 @@ msgstr "Δεν βρέθηκαν δίκτυα Wi-Fi"
 msgid "No wired connections"
 msgstr "Καμία συρματική σύνδεση"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} ακόμη δίκτυο δεν παρατίθεται"
@@ -746,6 +755,7 @@ msgstr[1] "{count} ακόμη δίκτυα δεν παρατίθενται"
 msgid "Wi-Fi authentication"
 msgstr "Πιστοποίηση Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Σύνδεση στο {network}"
 
@@ -768,6 +778,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Σύνδεση"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -845,6 +856,7 @@ msgstr "Επιπλέον διαδρομές…"
 msgid "Forget this connection"
 msgstr "Ξεχάστε αυτή τη σύνδεση"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -922,12 +934,14 @@ msgstr "Μετρική"
 msgid "Remove route"
 msgstr "Αφαίρεση διαδρομής"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} μέσω {gateway} · μετρική {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Καμία ενεργή διαδρομή για αυτή τη διεπαφή."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1102,6 +1116,12 @@ msgstr "Επιλέξτε εξοικονόμηση ενέργειας, ισορρ
 msgid "Choose mitigations off or auto"
 msgstr "Επιλέξτε off ή auto για τα mitigations"
 
+msgid "Shown"
+msgstr "Ορατό"
+
+msgid "Hidden"
+msgstr "Κρυφό"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Επιλέξτε εμφάνιση ή απόκρυψη του μενού εκκίνησης"
 
@@ -1124,12 +1144,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ο ήχος δεν είναι διαθέσιμος"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · περιορισμένη συνδεσιμότητα"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Σύνδεση σε {name}"
 
@@ -1139,21 +1162,26 @@ msgstr "Μη διαθέσιμος ήχος"
 msgid "Sound muted"
 msgstr "Ήχος"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ένταση ήχου {volume}%"
 
 msgid "External power"
 msgstr "Εξωτερική τροφοδοσία"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Μπαταρία {percent}% · φόρτιση"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Μπαταρία {percent}% · εκφόρτιση"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Μπαταρία {percent}% · πλήρως φορτισμένη"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Μπαταρία {percent}% · δεν φορτίζει"
 
@@ -1616,6 +1644,9 @@ msgstr "Η διεύθυνση συσκευής δεν είναι χρησιμο�
 msgid "Choose a supported device address from the list"
 msgstr "Επιλέξτε μια υποστηριζόμενη διεύθυνση συσκευής από τη λίστα"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Δεν ήταν δυνατή η παραχώρηση πρόσβασης διαχειριστή στην υπηρεσία εκτύπωσης"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "Το CUPS απέρριψε τον εκτυπωτή. Ελέγξτε τη διεύθυνση και δοκιμάστε ξανά."
@@ -1663,24 +1694,32 @@ msgid "Invalid account request."
 msgstr "Μη έγκυρο αίτημα λογαριασμού."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Αυτός ο χρήστης είναι συνδεδεμένος ή έχει εργασίες σε εκτέλεση. Αποσυνδέστε τον πρώτα."
+msgstr ""
+"Αυτός ο χρήστης είναι συνδεδεμένος ή έχει εργασίες σε εκτέλεση. Αποσυνδέστε "
+"τον πρώτα."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Αυτός ο λογαριασμός άλλαξε. Ανοίξτε τον ξανά και δοκιμάστε ξανά."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Δεν ήταν δυνατή η ενημέρωση του λογαριασμού. Ελέγξτε τη λίστα χρηστών και δοκιμάστε ξανά."
+msgstr ""
+"Δεν ήταν δυνατή η ενημέρωση του λογαριασμού. Ελέγξτε τη λίστα χρηστών και "
+"δοκιμάστε ξανά."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ο προσωπικός φάκελος δεν μπορεί να μετακινηθεί με ασφάλεια. Ζητήστε από έναν διαχειριστή να τον ελέγξει."
+msgstr ""
+"Ο προσωπικός φάκελος δεν μπορεί να μετακινηθεί με ασφάλεια. Ζητήστε από έναν "
+"διαχειριστή να τον ελέγξει."
 
 msgid "Another account change is in progress."
 msgstr "Μια άλλη αλλαγή λογαριασμού είναι σε εξέλιξη."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Δεν ήταν δυνατή η αλλαγή του κωδικού πρόσβασής σας. Ελέγξτε τον τρέχοντα κωδικό σας και δοκιμάστε ξανά."
+msgstr ""
+"Δεν ήταν δυνατή η αλλαγή του κωδικού πρόσβασής σας. Ελέγξτε τον τρέχοντα "
+"κωδικό σας και δοκιμάστε ξανά."
 
 msgid "The new password was rejected."
 msgstr "Ο νέος κωδικός πρόσβασης απορρίφθηκε."
@@ -1690,13 +1729,17 @@ msgstr "Το όνομα χρήστη ή ο προσωπικός φάκελος �
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Δεν μπορείτε να αφαιρέσετε τον λογαριασμό σας ή να εγκαταλείψετε τα δικαιώματα διαχειριστή σας."
+msgstr ""
+"Δεν μπορείτε να αφαιρέσετε τον λογαριασμό σας ή να εγκαταλείψετε τα "
+"δικαιώματα διαχειριστή σας."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Διατηρήστε τουλάχιστον έναν διαχειριστή που μπορεί να συνδεθεί."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Ο χρήστης αφαιρέθηκε, αλλά μερικά αρχεία παραμένουν στον φάκελο /home/.uflinux-removed/."
+msgstr ""
+"Ο χρήστης αφαιρέθηκε, αλλά μερικά αρχεία παραμένουν στον φάκελο /"
+"home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Εγκατάσταση του UFlinux σε αυτόν τον υπολογιστή"
@@ -1753,9 +1796,6 @@ msgstr "Εγκατάσταση του UFlinux σε αυτόν τον υπολο�
 #~ msgstr ""
 #~ "Η ρύθμιση είναι ενεργή σε άλλη κονσόλα. Ολοκληρώστε την εκεί ή επιστρέψτε "
 #~ "στην Καλωσοριστική οθόνη."
-
-#~ msgid "Continue"
-#~ msgstr "Συνέχεια"
 
 #~ msgid "Getting ready"
 #~ msgstr "Ετοιμασία"

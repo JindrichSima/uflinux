@@ -2012,10 +2012,13 @@ impl BootMenu {
             Self::Hidden => "hidden",
         }
     }
+    /// What the boot-menu row calls the two states. The page translates this with
+    /// `tr(state.boot.configured.label())`, and a `match` arm is invisible to
+    /// `xgettext`, so the two words carry the crate's no-op marker.
     pub fn label(self) -> &'static str {
         match self {
-            Self::Menu => "Shown",
-            Self::Hidden => "Hidden",
+            Self::Menu => crate::mark("Shown"),
+            Self::Hidden => crate::mark("Hidden"),
         }
     }
     /// The digit the generated configuration records this state as.

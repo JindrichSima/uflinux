@@ -284,12 +284,6 @@ msgstr ""
 msgid "Check again"
 msgstr "Zkontrolovat znovu"
 
-msgid "Network setup"
-msgstr "Nastavení sítě"
-
-msgid "Continue"
-msgstr "Pokračovat"
-
 msgid "Checking internet connection…"
 msgstr "Kontroluje se připojení k internetu…"
 
@@ -486,14 +480,17 @@ msgstr "↑↓ Pohyb · Enter Vybrat · Esc Zrušit"
 msgid "Keyboard layout unavailable"
 msgstr "Rozložení klávesnice není dostupné"
 
+msgid "Continue offline"
+msgstr "Pokračovat offline"
+
+msgid "Continue"
+msgstr "Pokračovat"
+
 msgid "Connect to a network"
 msgstr "Připojení k síti"
 
 msgid "Network"
 msgstr "Síť"
-
-msgid "Continue offline"
-msgstr "Pokračovat offline"
 
 msgid "Try UFlinux"
 msgstr "Vyzkoušet UFlinux"
@@ -512,6 +509,12 @@ msgstr "Zpět do instalátoru"
 
 msgid "Power"
 msgstr "Napájení"
+
+msgid "Network setup"
+msgstr "Nastavení sítě"
+
+msgid "Connecting…"
+msgstr "Připojování…"
 
 msgid "Regional preview"
 msgstr "Náhled formátů"
@@ -615,9 +618,6 @@ msgstr "Připojení VPN"
 msgid "Connected"
 msgstr "Připojeno"
 
-msgid "Connecting…"
-msgstr "Připojování…"
-
 msgid "Connection failed"
 msgstr "Připojení selhalo"
 
@@ -627,6 +627,7 @@ msgstr "Odpojeno"
 msgid "Remove"
 msgstr "Odebrat"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -655,6 +656,7 @@ msgstr "Konfigurace musí být text v kódování UTF-8"
 msgid "The configuration file is too large"
 msgstr "Konfigurační soubor je příliš velký"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -718,6 +720,7 @@ msgstr "Nebyly nalezeny žádné sítě Wi-Fi"
 msgid "No wired connections"
 msgstr "Žádná kabelová připojení"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Není uvedena {count} další síť"
@@ -727,6 +730,7 @@ msgstr[2] "Není uvedeno {count} dalších sítí"
 msgid "Wi-Fi authentication"
 msgstr "Ověření Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Připojit k síti {network}"
 
@@ -747,6 +751,7 @@ msgstr "U otevřené sítě ponechte heslo prázdné. Zadejte přesný název s�
 msgid "Connection"
 msgstr "Připojení"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -823,6 +828,7 @@ msgstr "Další trasy…"
 msgid "Forget this connection"
 msgstr "Zapomenout toto připojení"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -897,12 +903,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odebrat trasu"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} přes {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pro toto rozhraní nejsou žádné aktivní trasy."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1076,6 +1084,12 @@ msgstr "Zvolte úsporný, vyvážený nebo výkon"
 msgid "Choose mitigations off or auto"
 msgstr "Zvolte u mitigations hodnotu off nebo auto"
 
+msgid "Shown"
+msgstr "Zobrazené"
+
+msgid "Hidden"
+msgstr "Skryté"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Zvolte, zda nabídku zavádění zobrazit nebo skrýt"
 
@@ -1098,12 +1112,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Zvuk není dostupný"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · omezené připojení"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Připojování k {name}"
 
@@ -1113,21 +1130,26 @@ msgstr "Zvuk není dostupný"
 msgid "Sound muted"
 msgstr "Zvuk"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hlasitost {volume}%"
 
 msgid "External power"
 msgstr "Napájení ze sítě"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterie {percent}% · nabíjí se"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterie {percent}% · vybíjí se"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterie {percent}% · plně nabitá"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterie {percent}% · nenabíjí se"
 
@@ -1582,6 +1604,9 @@ msgstr "Adresa zařízení není použitelná"
 msgid "Choose a supported device address from the list"
 msgstr "Zvolte podporovanou adresu zařízení ze seznamu"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Tiskové službě se nepodařilo udělit oprávnění správce"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS tiskárnu odmítl. Zkontrolujte adresu a zkuste to znovu."
 
@@ -1628,24 +1653,30 @@ msgid "Invalid account request."
 msgstr "Neplatný požadavek na účet."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Tento uživatel je přihlášen nebo má spuštěné úlohy. Nejprve jej odhlaste."
+msgstr ""
+"Tento uživatel je přihlášen nebo má spuštěné úlohy. Nejprve jej odhlaste."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Tento účet se změnil. Znovu jej otevřete a zkuste to znovu."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Účet se nepodařilo aktualizovat. Zkontrolujte seznam uživatelů a zkuste to znovu."
+msgstr ""
+"Účet se nepodařilo aktualizovat. Zkontrolujte seznam uživatelů a zkuste to "
+"znovu."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Domovskou složku nelze bezpečně přesunout. Požádejte správce o kontrolu."
+msgstr ""
+"Domovskou složku nelze bezpečně přesunout. Požádejte správce o kontrolu."
 
 msgid "Another account change is in progress."
 msgstr "Probíhá jiná změna účtu."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Heslo se nepodařilo změnit. Zkontrolujte své současné heslo a zkuste to znovu."
+msgstr ""
+"Heslo se nepodařilo změnit. Zkontrolujte své současné heslo a zkuste to "
+"znovu."
 
 msgid "The new password was rejected."
 msgstr "Nové heslo bylo zamítnuto."
@@ -1661,7 +1692,8 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Ponechte alespoň jednoho správce, který se může přihlásit."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Uživatel byl odebrán, ale některé soubory zůstaly v /home/.uflinux-removed/."
+msgstr ""
+"Uživatel byl odebrán, ale některé soubory zůstaly v /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Nainstalovat UFlinux do tohoto počítače"

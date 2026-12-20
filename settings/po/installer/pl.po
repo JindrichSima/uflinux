@@ -499,14 +499,17 @@ msgstr "↑↓ Przesuń · Enter Wybierz · Esc Anuluj"
 msgid "Keyboard layout unavailable"
 msgstr "Układ klawiatury niedostępny"
 
+msgid "Continue offline"
+msgstr "Kontynuuj offline"
+
+msgid "Continue"
+msgstr "Kontynuuj"
+
 msgid "Connect to a network"
 msgstr "Połącz się z siecią"
 
 msgid "Network"
 msgstr "Sieć"
-
-msgid "Continue offline"
-msgstr "Kontynuuj offline"
 
 msgid "Try UFlinux"
 msgstr "Wypróbuj UFlinux"
@@ -525,6 +528,12 @@ msgstr "Wróć do instalatora"
 
 msgid "Power"
 msgstr "Zasilanie"
+
+msgid "Network setup"
+msgstr "Konfiguracja sieci"
+
+msgid "Connecting…"
+msgstr "Łączenie…"
 
 msgid "Regional preview"
 msgstr "Podgląd regionalny"
@@ -631,9 +640,6 @@ msgstr "Połączenie VPN"
 msgid "Connected"
 msgstr "Połączono"
 
-msgid "Connecting…"
-msgstr "Łączenie…"
-
 msgid "Connection failed"
 msgstr "Połączenie się nie powiodło"
 
@@ -643,6 +649,7 @@ msgstr "Rozłączono"
 msgid "Remove"
 msgstr "Usuń"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -671,6 +678,7 @@ msgstr "Konfiguracja musi być tekstem w kodowaniu UTF-8"
 msgid "The configuration file is too large"
 msgstr "Plik konfiguracji jest zbyt duży"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -735,6 +743,7 @@ msgstr "Nie znaleziono sieci Wi-Fi"
 msgid "No wired connections"
 msgstr "Brak połączeń przewodowych"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Na liście brakuje jeszcze {count} sieci"
@@ -744,6 +753,7 @@ msgstr[2] "Na liście brakuje jeszcze {count} sieci"
 msgid "Wi-Fi authentication"
 msgstr "Uwierzytelnianie Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Połącz z {network}"
 
@@ -765,6 +775,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Połączenie"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -842,6 +853,7 @@ msgstr "Dodatkowe trasy…"
 msgid "Forget this connection"
 msgstr "Zapomnij to połączenie"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -916,12 +928,14 @@ msgstr "Metryka"
 msgid "Remove route"
 msgstr "Usuń trasę"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} przez {gateway} · metryka {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Brak aktywnych tras dla tego interfejsu."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1095,6 +1109,12 @@ msgstr "Wybierz power-saver, balanced lub performance"
 msgid "Choose mitigations off or auto"
 msgstr "Wybierz mitigations off lub auto"
 
+msgid "Shown"
+msgstr "Wyświetlany"
+
+msgid "Hidden"
+msgstr "Ukryty"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Wybierz pokazanie lub ukrycie menu rozruchu"
 
@@ -1117,12 +1137,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Dźwięk jest niedostępny"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ograniczona łączność"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Łączenie z {name}"
 
@@ -1132,21 +1155,26 @@ msgstr "Dźwięk niedostępny"
 msgid "Sound muted"
 msgstr "Dźwięk"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Głośność {volume}%"
 
 msgid "External power"
 msgstr "Zasilanie zewnętrzne"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · ładowanie"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · rozładowywanie"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · naładowana w pełni"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · nie ładuje się"
 
@@ -1604,6 +1632,9 @@ msgstr "Adres urządzenia nie może zostać użyty"
 msgid "Choose a supported device address from the list"
 msgstr "Wybierz z listy obsługiwany adres urządzenia"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Nie udało się przyznać usłudze drukowania uprawnień administratora"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS odrzucił drukarkę. Sprawdź adres i spróbuj ponownie."
 
@@ -1650,17 +1681,23 @@ msgid "Invalid account request."
 msgstr "Nieprawidłowe żądanie dotyczące konta."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Ten użytkownik jest zalogowany lub ma uruchomione zadania. Najpierw go wyloguj."
+msgstr ""
+"Ten użytkownik jest zalogowany lub ma uruchomione zadania. Najpierw go "
+"wyloguj."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "To konto zostało zmienione. Otwórz je ponownie i spróbuj jeszcze raz."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Nie udało się zaktualizować konta. Sprawdź listę użytkowników i spróbuj ponownie."
+msgstr ""
+"Nie udało się zaktualizować konta. Sprawdź listę użytkowników i spróbuj "
+"ponownie."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Katalog domowy nie może zostać bezpiecznie przeniesiony. Poproś administratora o jego sprawdzenie."
+msgstr ""
+"Katalog domowy nie może zostać bezpiecznie przeniesiony. Poproś "
+"administratora o jego sprawdzenie."
 
 msgid "Another account change is in progress."
 msgstr "Trwa inna zmiana konta."
@@ -1677,13 +1714,17 @@ msgstr "Ta nazwa użytkownika lub katalog domowy już istnieje."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Nie można usunąć własnego konta ani zrezygnować z własnych uprawnień administratora."
+msgstr ""
+"Nie można usunąć własnego konta ani zrezygnować z własnych uprawnień "
+"administratora."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Pozostaw co najmniej jednego administratora, który może się zalogować."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Użytkownik został usunięty, ale część plików pozostała w /home/.uflinux-removed/."
+msgstr ""
+"Użytkownik został usunięty, ale część plików pozostała w /home/.uflinux-"
+"removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Zainstaluj UFlinux na tym komputerze"
@@ -1737,9 +1778,6 @@ msgstr "Zainstaluj UFlinux na tym komputerze"
 #~ msgstr ""
 #~ "Konfiguracja jest aktywna na innej konsoli. Zakończ ją tam lub wróć do "
 #~ "ekranu powitalnego."
-
-#~ msgid "Continue"
-#~ msgstr "Kontynuuj"
 
 #~ msgid "Getting ready"
 #~ msgstr "Przygotowywanie"

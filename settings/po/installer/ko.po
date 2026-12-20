@@ -480,14 +480,17 @@ msgstr "↑↓ 이동 · Enter 선택 · Esc 취소"
 msgid "Keyboard layout unavailable"
 msgstr "키보드 레이아웃 사용 불가"
 
+msgid "Continue offline"
+msgstr "오프라인으로 계속"
+
+msgid "Continue"
+msgstr "계속"
+
 msgid "Connect to a network"
 msgstr "네트워크에 연결"
 
 msgid "Network"
 msgstr "네트워크"
-
-msgid "Continue offline"
-msgstr "오프라인으로 계속"
 
 msgid "Try UFlinux"
 msgstr "UFlinux 사용해 보기"
@@ -506,6 +509,12 @@ msgstr "설치 프로그램으로 돌아가기"
 
 msgid "Power"
 msgstr "전원"
+
+msgid "Network setup"
+msgstr "네트워크 설정"
+
+msgid "Connecting…"
+msgstr "연결 중…"
 
 msgid "Regional preview"
 msgstr "지역 미리보기"
@@ -611,9 +620,6 @@ msgstr "VPN 연결"
 msgid "Connected"
 msgstr "연결됨"
 
-msgid "Connecting…"
-msgstr "연결 중…"
-
 msgid "Connection failed"
 msgstr "연결 실패"
 
@@ -623,6 +629,7 @@ msgstr "연결 끊김"
 msgid "Remove"
 msgstr "제거"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -651,6 +658,7 @@ msgstr "설정은 UTF-8 텍스트여야 합니다"
 msgid "The configuration file is too large"
 msgstr "설정 파일이 너무 큽니다"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -713,6 +721,7 @@ msgstr "Wi-Fi 네트워크를 찾을 수 없음"
 msgid "No wired connections"
 msgstr "유선 연결 없음"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
@@ -720,6 +729,7 @@ msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 인증"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}에 연결"
 
@@ -742,6 +752,7 @@ msgstr ""
 msgid "Connection"
 msgstr "연결"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -816,6 +827,7 @@ msgstr "추가 경로…"
 msgid "Forget this connection"
 msgstr "이 연결 잊기"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -890,12 +902,14 @@ msgstr "메트릭"
 msgid "Remove route"
 msgstr "경로 제거"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{gateway}을(를) 통해 {destination}/{prefix} · 메트릭 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "이 인터페이스에 활성 경로가 없습니다."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1067,6 +1081,12 @@ msgstr "절전, 균형, 성능을 선택하십시오"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations에 off 또는 auto를 선택하십시오"
 
+msgid "Shown"
+msgstr "보이기"
+
+msgid "Hidden"
+msgstr "숨김"
+
 msgid "Choose boot-menu show or hide"
 msgstr "부팅 메뉴 표시 또는 숨김을 선택하십시오"
 
@@ -1089,12 +1109,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "소리를 사용할 수 없습니다"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 연결 제한됨"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}에 연결 중"
 
@@ -1104,21 +1127,26 @@ msgstr "오디오를 사용할 수 없음"
 msgid "Sound muted"
 msgstr "소리"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "음량 {volume}%"
 
 msgid "External power"
 msgstr "외부 전원"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "배터리 {percent}% · 충전 중"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "배터리 {percent}% · 방전 중"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "배터리 {percent}% · 완전히 충전됨"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "배터리 {percent}% · 충전되지 않음"
 
@@ -1573,6 +1601,9 @@ msgstr "장치 주소를 사용할 수 없습니다"
 msgid "Choose a supported device address from the list"
 msgstr "목록에서 지원되는 장치 주소를 선택하십시오"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "인쇄 서비스에 관리자 접근 권한을 부여할 수 없습니다"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS가 프린터를 거부했습니다. 주소를 확인하고 다시 시도하십시오."
 
@@ -1619,13 +1650,15 @@ msgid "Invalid account request."
 msgstr "올바르지 않은 계정 요청입니다."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "이 사용자가 로그인 중이거나 실행 중인 작업이 있습니다. 먼저 로그아웃하세요."
+msgstr ""
+"이 사용자가 로그인 중이거나 실행 중인 작업이 있습니다. 먼저 로그아웃하세요."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "이 계정이 변경되었습니다. 다시 연 후 시도하세요."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "계정을 업데이트할 수 없습니다. 사용자 목록을 확인한 후 다시 시도하세요."
+msgstr ""
+"계정을 업데이트할 수 없습니다. 사용자 목록을 확인한 후 다시 시도하세요."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
@@ -1636,7 +1669,8 @@ msgstr "다른 계정 변경 작업이 진행 중입니다."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인한 후 다시 시도하세요."
+msgstr ""
+"비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인한 후 다시 시도하세요."
 
 msgid "The new password was rejected."
 msgstr "새 비밀번호가 거부되었습니다."
@@ -1652,7 +1686,8 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "로그인할 수 있는 관리자를 최소 한 명 남겨 두세요."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "사용자가 제거되었지만 일부 파일이 /home/.uflinux-removed/에 남아 있습니다."
+msgstr ""
+"사용자가 제거되었지만 일부 파일이 /home/.uflinux-removed/에 남아 있습니다."
 
 msgid "Install UFlinux on this computer"
 msgstr "이 컴퓨터에 UFlinux 설치"

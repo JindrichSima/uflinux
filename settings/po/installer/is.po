@@ -497,14 +497,17 @@ msgstr "↑↓ Færa · Enter Velja · Esc Hætta við"
 msgid "Keyboard layout unavailable"
 msgstr "Lyklaborðsuppsetning ekki tiltæk"
 
+msgid "Continue offline"
+msgstr "Halda áfram án nettengingar"
+
+msgid "Continue"
+msgstr "Halda áfram"
+
 msgid "Connect to a network"
 msgstr "Tengjast neti"
 
 msgid "Network"
 msgstr "Netkerfi"
-
-msgid "Continue offline"
-msgstr "Halda áfram án nettengingar"
 
 msgid "Try UFlinux"
 msgstr "Prófa UFlinux"
@@ -523,6 +526,12 @@ msgstr "Aftur í uppsetningarforritið"
 
 msgid "Power"
 msgstr "Aflstjórnun"
+
+msgid "Network setup"
+msgstr "Netuppsetning"
+
+msgid "Connecting…"
+msgstr "Tengir…"
 
 msgid "Regional preview"
 msgstr "Forskoðun svæðissniða"
@@ -629,9 +638,6 @@ msgstr "VPN-tenging"
 msgid "Connected"
 msgstr "Tengt"
 
-msgid "Connecting…"
-msgstr "Tengir…"
-
 msgid "Connection failed"
 msgstr "Tenging mistókst"
 
@@ -641,6 +647,7 @@ msgstr "Aftengd"
 msgid "Remove"
 msgstr "Fjarlægja"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -669,6 +676,7 @@ msgstr "Stillingarnar verða að vera UTF-8-texti"
 msgid "The configuration file is too large"
 msgstr "Stillingaskráin er of stór"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -731,6 +739,7 @@ msgstr "Engin Wi-Fi netkerfi fundust"
 msgid "No wired connections"
 msgstr "Engar vírðar tengingar"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} netkerfi í viðbót er ekki á listanum"
@@ -739,6 +748,7 @@ msgstr[1] "{count} netkerfi í viðbót eru ekki á listanum"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi auðkenning"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Tengjast {network}"
 
@@ -760,6 +770,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Tenging"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -836,6 +847,7 @@ msgstr "Aukalegar leiðir…"
 msgid "Forget this connection"
 msgstr "Gleyma þessari tengingu"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -911,12 +923,14 @@ msgstr "Mælikvarði"
 msgid "Remove route"
 msgstr "Fjarlægja leið"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} um {gateway} · mælikvarði {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Engar virkar leiðir fyrir þetta netgögn."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1088,6 +1102,12 @@ msgstr "Veldu power-saver, balanced eða performance"
 msgid "Choose mitigations off or auto"
 msgstr "Veldu off eða auto fyrir mitigations"
 
+msgid "Shown"
+msgstr "Birt"
+
+msgid "Hidden"
+msgstr "Falið"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Veldu að birta eða fela ræsivalmynd"
 
@@ -1110,12 +1130,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Hljóð er ekki tiltækt"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · takmörkuð tenging"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Tengist við {name}"
 
@@ -1125,21 +1148,26 @@ msgstr "Hljóð ekki tiltækt"
 msgid "Sound muted"
 msgstr "Hljóð"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hljóðstyrkur {volume}%"
 
 msgid "External power"
 msgstr "Ytri orka"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Rafhlaða {percent}% · hleðst"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Rafhlaða {percent}% · tæmist"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Rafhlaða {percent}% · fullhlaðin"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Rafhlaða {percent}% · hleðst ekki"
 
@@ -1594,6 +1622,9 @@ msgstr "Netfang tækisins er ekki nothæft"
 msgid "Choose a supported device address from the list"
 msgstr "Veldu stutt netfang tækis úr listanum"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Ekki tókst að veita prentþjónustunni kerfisstjóraaðgang"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS hafnaði prentaranum. Athugaðu netfangið og reyndu aftur."
 
@@ -1646,18 +1677,23 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "Þessi aðgangur hefur breyst. Opnaðu hann aftur og reyndu aftur."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Ekki tókst að uppfæra aðganginn. Athugaðu notendalistann og reyndu aftur."
+msgstr ""
+"Ekki tókst að uppfæra aðganginn. Athugaðu notendalistann og reyndu aftur."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ekki er hægt að færa heimasafnið örugglega. Fáðu kerfisstjóra til að athuga það."
+msgstr ""
+"Ekki er hægt að færa heimasafnið örugglega. Fáðu kerfisstjóra til að athuga "
+"það."
 
 msgid "Another account change is in progress."
 msgstr "Önnur breyting á aðgangi er í gangi."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Ekki tókst að breyta lykilorðinu þínu. Athugaðu núverandi lykilorð og reyndu aftur."
+msgstr ""
+"Ekki tókst að breyta lykilorðinu þínu. Athugaðu núverandi lykilorð og reyndu "
+"aftur."
 
 msgid "The new password was rejected."
 msgstr "Nýja lykilorðinu var hafnað."
@@ -1667,13 +1703,17 @@ msgstr "Notandanafnið eða heimasafnið er þegar til."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Þú getur ekki fjarlægt þinn eigin aðgang eða gefið frá þér kerfisstjóraréttindi."
+msgstr ""
+"Þú getur ekki fjarlægt þinn eigin aðgang eða gefið frá þér "
+"kerfisstjóraréttindi."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Vertu með að minnsta kosti einn kerfisstjóra sem getur skráð sig inn."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Notandinn var fjarlægður en sumar skrárnar eru eftir í /home/.uflinux-removed/."
+msgstr ""
+"Notandinn var fjarlægður en sumar skrárnar eru eftir í /home/.uflinux-"
+"removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Setja UFlinux inn á þessari tölvu"

@@ -489,14 +489,17 @@ msgstr "↑↓ நகர் · Enter தேர்ந்தெடு · Esc ர�
 msgid "Keyboard layout unavailable"
 msgstr "விசைப்பலகை அமைப்பு கிடைக்கவில்லை"
 
+msgid "Continue offline"
+msgstr "ஆஃப்லைனில் தொடர்"
+
+msgid "Continue"
+msgstr "தொடர்"
+
 msgid "Connect to a network"
 msgstr "ஒரு நெட்வொர்க்குடன் இணைக்கவும்"
 
 msgid "Network"
 msgstr "பிணையம்"
-
-msgid "Continue offline"
-msgstr "ஆஃப்லைனில் தொடர்"
 
 msgid "Try UFlinux"
 msgstr "UFlinux-ஐ முயற்சி செய்"
@@ -515,6 +518,12 @@ msgstr "இன்ஸ்டாலருக்குத் திரும்ப�
 
 msgid "Power"
 msgstr "சக்தி"
+
+msgid "Network setup"
+msgstr "பிணைய அமைவு"
+
+msgid "Connecting…"
+msgstr "இணைக்கப்படுகிறது…"
 
 msgid "Regional preview"
 msgstr "பிராந்திய முன்னோட்டம்"
@@ -618,9 +627,6 @@ msgstr "VPN இணைப்பு"
 msgid "Connected"
 msgstr "இணைக்கப்பட்டது"
 
-msgid "Connecting…"
-msgstr "இணைக்கப்படுகிறது…"
-
 msgid "Connection failed"
 msgstr "இணைப்பு தோல்வியுற்றது"
 
@@ -630,6 +636,7 @@ msgstr "இணைப்பு துண்டிக்கப்பட்டத�
 msgid "Remove"
 msgstr "நீக்கு"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -658,6 +665,7 @@ msgstr "கட்டமைப்பு UTF-8 உரையாக இருக்�
 msgid "The configuration file is too large"
 msgstr "கட்டமைப்புக் கோப்பு மிகப் பெரியது"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,6 +729,7 @@ msgstr "Wi-Fi நெட்வொர்க்குகள் காணப்ப�
 msgid "No wired connections"
 msgstr "வயர்டு இணைப்புகள் இல்லை"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "மேலும் {count} நெட்வொர்க் பட்டியலில் இல்லை"
@@ -729,6 +738,7 @@ msgstr[1] "மேலும் {count} நெட்வொர்க்குகள
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi அங்கீகாரம்"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-ஐ"
 
@@ -750,6 +760,7 @@ msgstr ""
 msgid "Connection"
 msgstr "இணைப்பு"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -826,6 +837,7 @@ msgstr "கூடுதல் வழித்தடங்கள்…"
 msgid "Forget this connection"
 msgstr "இந்த இணைப்பை மறக்க"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,12 +912,14 @@ msgstr "அளவீடு"
 msgid "Remove route"
 msgstr "வழித்தடத்தை நீக்கு"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} வழியாக · அளவீடு {metric}"
 
 msgid "No active routes for this interface."
 msgstr "இந்த இடைமுகத்திற்கு செயலில் உள்ள வ"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1077,6 +1091,12 @@ msgstr "மின்சேமிப்பு, சமநிலை அல்லத
 msgid "Choose mitigations off or auto"
 msgstr "mitigations என்பதற்கு off அல்லது auto ஐத் தேர்வுசெய்யவும்"
 
+msgid "Shown"
+msgstr "காட்டப்பட்டுள்ளது"
+
+msgid "Hidden"
+msgstr "மறைக்கப்பட்டது"
+
 msgid "Choose boot-menu show or hide"
 msgstr "தொடக்கப் பட்டியலைக் காட்டு அல்லது மறை எனத் தேர்வுசெய்யவும்"
 
@@ -1099,12 +1119,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "ஒலி கிடைக்கவில்லை"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · வரையறுக்கப்பட்ட இணைப்பு"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} உடன் இணைகிறது"
 
@@ -1114,21 +1137,26 @@ msgstr "ஆடியோ கிடைக்கவில்லை"
 msgid "Sound muted"
 msgstr "ஒலி"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "ஒலியளவு {volume}%"
 
 msgid "External power"
 msgstr "வெளிப்புற மின்சாரம்"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "பேட்டரி {percent}% · சார்ஜாகிறது"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "பேட்டரி {percent}% · டிஸ்சார்ஜாகிறது"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "பேட்டரி {percent}% · முழுமையாக சார்ஜாகிவிட்டது"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "பேட்டரி {percent}% · சார்ஜாகவில்லை"
 
@@ -1584,6 +1612,9 @@ msgstr "சாதன முகவரி பயன்படுத்தத்த�
 msgid "Choose a supported device address from the list"
 msgstr "பட்டியலில் ஆதரிக்கப்படும் சாதன முகவரியைத் தேர்வுசெய்யவும்"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "அச்சுச் சேவைக்கு நிர்வாக அணுகலை வழங்க முடியவில்லை"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS அச்சுப்பொறியை நிராகரித்தது. முகவரியைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."
 
@@ -1630,24 +1661,30 @@ msgid "Invalid account request."
 msgstr "தவறான கணக்குக் கோரிக்கை."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "இந்தப் பயனர் உள்நுழைந்துள்ளார் அல்லது அவரது பணிகள் இயங்குகின்றன. அவரை முதலில் வெளியேற்றவும்."
+msgstr ""
+"இந்தப் பயனர் உள்நுழைந்துள்ளார் அல்லது அவரது பணிகள் இயங்குகின்றன. அவரை முதலில் "
+"வெளியேற்றவும்."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "இந்தக் கணக்கு மாற்றப்பட்டது. மீண்டும் திறந்து முயற்சிக்கவும்."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "கணக்கைப் புதுப்பிக்க முடியவில்லை. பயனர் பட்டியலைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."
+msgstr ""
+"கணக்கைப் புதுப்பிக்க முடியவில்லை. பயனர் பட்டியலைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "இல்லக் கோப்புறையைப் பாதுகாப்பாக நகர்த்த முடியவில்லை. நிர்வாகியிடம் சொல்லிச் சரிபார்க்கவும்."
+msgstr ""
+"இல்லக் கோப்புறையைப் பாதுகாப்பாக நகர்த்த முடியவில்லை. நிர்வாகியிடம் சொல்லிச் சரிபார்க்கவும்."
 
 msgid "Another account change is in progress."
 msgstr "வேறு கணக்கு மாற்றம் நடைபெறுகிறது."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "உங்கள் கடவுச்சொல்லை மாற்ற முடியவில்லை. தற்போதைய கடவுச்சொல்லைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்."
+msgstr ""
+"உங்கள் கடவுச்சொல்லை மாற்ற முடியவில்லை. தற்போதைய கடவுச்சொல்லைச் சரிபார்த்து மீண்டும் "
+"முயற்சிக்கவும்."
 
 msgid "The new password was rejected."
 msgstr "புதிய கடவுச்சொல் நிராகரிக்கப்பட்டது."

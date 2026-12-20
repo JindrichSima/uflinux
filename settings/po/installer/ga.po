@@ -496,14 +496,17 @@ msgstr "↑↓ Bog · Enter Roghnaigh · Esc Cealaigh"
 msgid "Keyboard layout unavailable"
 msgstr "Níl an leagan eochairchláir ar fáil"
 
+msgid "Continue offline"
+msgstr "Lean ar aghaidh as líne"
+
+msgid "Continue"
+msgstr "Lean ar aghaidh"
+
 msgid "Connect to a network"
 msgstr "Ceangail le líonra"
 
 msgid "Network"
 msgstr "Líonra"
-
-msgid "Continue offline"
-msgstr "Lean ar aghaidh as líne"
 
 msgid "Try UFlinux"
 msgstr "Bain triail as UFlinux"
@@ -522,6 +525,12 @@ msgstr "Fill ar an suiteálaí"
 
 msgid "Power"
 msgstr "Cumhacht"
+
+msgid "Network setup"
+msgstr "Socrú líonra"
+
+msgid "Connecting…"
+msgstr "Ag nascadh…"
 
 msgid "Regional preview"
 msgstr "Réamhamharc réigiúin"
@@ -628,9 +637,6 @@ msgstr "Nasc VPN"
 msgid "Connected"
 msgstr "Ceangailte"
 
-msgid "Connecting…"
-msgstr "Ag nascadh…"
-
 msgid "Connection failed"
 msgstr "Theip an ceangal"
 
@@ -640,6 +646,7 @@ msgstr "Dícheangailte"
 msgid "Remove"
 msgstr "Bain"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -668,6 +675,7 @@ msgstr "Ní mór téacs UTF-8 a bheith sa chumraíocht"
 msgid "The configuration file is too large"
 msgstr "Tá comhad na cumraíochta rómhór"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -732,6 +740,7 @@ msgstr "Níor aimsíodh aon líonraí Wi-Fi"
 msgid "No wired connections"
 msgstr "Níl aon nascanna sreangaithe ann"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Níl {count} líonra eile liostaithe"
@@ -743,6 +752,7 @@ msgstr[4] "Níl {count} líonra eile liostaithe"
 msgid "Wi-Fi authentication"
 msgstr "fíricheachtú Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Ceangal le {network}"
 
@@ -765,6 +775,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Ceangal"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -841,6 +852,7 @@ msgstr "Bealaí breise…"
 msgid "Forget this connection"
 msgstr "Déan dearmad ar an gceangal seo"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -916,12 +928,14 @@ msgstr "Méadrach"
 msgid "Remove route"
 msgstr "Bain bealach"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} trí {gateway} · méadrach {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Níl aon bhealach gníomhach don aghaidh seo."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1094,6 +1108,12 @@ msgstr "Roghnaigh sábháil fuinnimh, cothromaithe nó feidhmíocht"
 msgid "Choose mitigations off or auto"
 msgstr "Roghnaigh mitigations off nó auto"
 
+msgid "Shown"
+msgstr "Taispeánta"
+
+msgid "Hidden"
+msgstr "Folaite"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Roghnaigh taispeáin nó folaigh don roghchlár tosaithe"
 
@@ -1116,12 +1136,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Níl an fhuaim ar fáil"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · nascacht theoranta"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ag nascadh le {name}"
 
@@ -1131,21 +1154,26 @@ msgstr "Níl fuaime ar fáil"
 msgid "Sound muted"
 msgstr "Fuaim"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Airde {volume}%"
 
 msgid "External power"
 msgstr "Cumhacht sheachtrach"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Ceallán {percent}% · á luchtú"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Ceallán {percent}% · á dhíluchtú"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Ceallán {percent}% · luchtaithe go hiomlán"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Ceallán {percent}% · gan luchtú"
 
@@ -1600,6 +1628,9 @@ msgstr "Níl an seoladh gléise inúsáidte"
 msgid "Choose a supported device address from the list"
 msgstr "Roghnaigh seoladh gléis a thacaítear leis ón liosta"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Níorbh fhéidir rochtain riarthóra a thabhairt don tseirbhís priontála"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "Dhiúltaigh CUPS an printéir. Seiceáil an seoladh agus bain triail eile as."
@@ -1647,24 +1678,32 @@ msgid "Invalid account request."
 msgstr "Iarratas cuntais neamhbhailí."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Tá an t-úsáideoir seo logáilte isteach nó tá tascanna ar siúl aige. Logáil amach é ar dtús."
+msgstr ""
+"Tá an t-úsáideoir seo logáilte isteach nó tá tascanna ar siúl aige. Logáil "
+"amach é ar dtús."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Athraíodh an cuntas seo. Athosclaíll é agus bain triail as arís."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Níorbh fhéidir an cuntas a nuashonrú. Seiceáil an liosta úsáideoirí agus bain triail as arís."
+msgstr ""
+"Níorbh fhéidir an cuntas a nuashonrú. Seiceáil an liosta úsáideoirí agus "
+"bain triail as arís."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ní féidir an fillteán baile a bhogadh go sábháilte. Iarr ar riarthóir é a sheiceáil."
+msgstr ""
+"Ní féidir an fillteán baile a bhogadh go sábháilte. Iarr ar riarthóir é a "
+"sheiceáil."
 
 msgid "Another account change is in progress."
 msgstr "Tá athrú eile ar chuntas ar siúl."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Níorbh fhéidir d'fhocal faire a athrú. Seiceáil d'fhocal faire reatha agus bain triail as arís."
+msgstr ""
+"Níorbh fhéidir d'fhocal faire a athrú. Seiceáil d'fhocal faire reatha agus "
+"bain triail as arís."
 
 msgid "The new password was rejected."
 msgstr "Diúltaíodh an focal faire nua."
@@ -1674,13 +1713,17 @@ msgstr "Tá an t-ainm úsáideora nó an fillteán baile sin ann cheana."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Ní féidir leat do chuntas a bhaint ná do rochtain riarthóra féin a thabhairt uait."
+msgstr ""
+"Ní féidir leat do chuntas a bhaint ná do rochtain riarthóra féin a thabhairt "
+"uait."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Coinnigh riarthóir amháin ar a laghad ar féidir leis logáil isteach."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Baineadh an t-úsáideoir, ach tá roinnt comhad fágtha in /home/.uflinux-removed/."
+msgstr ""
+"Baineadh an t-úsáideoir, ach tá roinnt comhad fágtha in /home/.uflinux-"
+"removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Suiteáil UFlinux ar an ríomhaire seo"
@@ -1737,9 +1780,6 @@ msgstr "Suiteáil UFlinux ar an ríomhaire seo"
 #~ msgstr ""
 #~ "Tá an chumraíocht ar siúl ar chonsól eile. Críochnaigh ansin í nó fill ar "
 #~ "an scáileán Fáilte."
-
-#~ msgid "Continue"
-#~ msgstr "Lean ar aghaidh"
 
 #~ msgid "Getting ready"
 #~ msgstr "Ag ullmhú"

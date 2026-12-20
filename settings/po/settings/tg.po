@@ -132,7 +132,9 @@ msgstr "Захира кардан"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Ин тасвирро ҳама дар воридшавии маҳаллӣ ва Moonlight дидан метавонанд. Як нусха дар ин дастгоҳ захира мешавад."
+msgstr ""
+"Ин тасвирро ҳама дар воридшавии маҳаллӣ ва Moonlight дидан метавонанд. Як "
+"нусха дар ин дастгоҳ захира мешавад."
 
 msgid "Choose Picture…"
 msgstr "Интихоби тасвир…"
@@ -144,7 +146,8 @@ msgid "Restore default wallpaper"
 msgstr "Барқарор кардани қағаздивори пешфарз"
 
 msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
-msgstr "Тасвири захирашуда аз 32 MiB зиёд аст. Тасвири хурдтарро интихоб кунед."
+msgstr ""
+"Тасвири захирашуда аз 32 MiB зиёд аст. Тасвири хурдтарро интихоб кунед."
 
 msgid "Monitor controls"
 msgstr "Идоракунии монитор"
@@ -257,6 +260,7 @@ msgstr "Ин профиль барои монитори дигар аст"
 msgid "Restore monitor profile?"
 msgstr "Профили монитор барқарор карда шавад?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Пеш аз қатъ шудани барқарорсозӣ {applied} танзим татбиқ шуд. {error}"
 
@@ -332,6 +336,7 @@ msgstr "Райверро тоза кардан ва ба ядрои аслӣ б�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Дар ин компютер ягон корти графикаии NVIDIA муайян нашуд."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -346,6 +351,7 @@ msgstr ""
 "Корти графикаии NVIDIA муайян шуд, вале барои ин компютер ягон райвери "
 "NVIDIA нашр нашудааст."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -365,21 +371,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Райвер насб шудааст. Барои анҷом додан бозоғозӣ кунед."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " дар {count} корти графикӣ"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " дар {count} корти графикӣ"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Драйвери NVIDIA{version} истифода мешавад{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Райвер насб шудааст, аммо модулҳои ядроии он бор шуда нестанд."
 
+#, rust-format
 msgid " version {version}"
 msgstr " версияи {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Кортҳое, ки бояд дар nouveau бимонанд: {ids}."
 
@@ -461,9 +472,11 @@ msgstr "Бозоғозии оянда менюро мегузаронад."
 msgid "The boot entries could not be read."
 msgstr "Вурудҳои роҳандозиро хондан имкон надошт."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Танзим шуд: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -471,6 +484,7 @@ msgstr ""
 "Танзим шуд: {state}. Система то ҳол бо роҳҳои ҳаллии {running} кор мекунад; "
 "барои татбиқи тағйирот онро бозоғозӣ кунед."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Танзим шуд: {state}. Система бо роҳҳои ҳаллии {running} кор мекунад."
@@ -540,6 +554,7 @@ msgstr "Шабака ва серверҳои эҳтиётӣ"
 msgid "No time server is currently configured."
 msgstr "Айни ҳол ягон сервери вақт танзим нашудааст."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -664,12 +679,18 @@ msgstr "Навсозии маълумоти система"
 msgid "Printing and scanning"
 msgstr "Чоп ва скан"
 
+msgid "Checking printing and scanning…"
+msgstr "Чоп ва скан санҷида мешавад…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Чоп ва скан дар ин система насб нашудааст."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Чоп хомӯш аст. Ҳеҷ хизматрасонии чоп фаъол нест ва ҳеҷ порт кушода нест."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Чоп кор мекунад. Баъд аз азнав оғоз хомӯш мемонад."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -681,6 +702,7 @@ msgstr "ҳеҷ чопгар танзим нашудааст"
 msgid "1 printer is configured"
 msgstr "1 чопгар танзим шудааст"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} чопгар танзим шудааст"
 
@@ -690,11 +712,16 @@ msgstr "ҳеҷ сканер ёфт нашуд"
 msgid "1 scanner detected"
 msgstr "1 сканер ёфт шуд"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} сканер ёфт шуд"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Чоп кардан фаъол аст, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Фаъол кардани чоп"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -742,6 +769,7 @@ msgstr "Асосӣ кардан"
 msgid "Remove"
 msgstr "Тоза кардан"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -874,6 +902,10 @@ msgstr "Навсозии дархостҳои ҷуфткунӣ"
 msgid "Refresh status"
 msgstr "Навсозии ҳолат"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight рамзи PIN-и ҷуфтшавиро надод."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -896,6 +928,7 @@ msgstr "Moonlight хомӯш аст"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Барои истифодаи Moonlight uflinux-rds-moonlight-ро насб кунед."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Дархости ҷуфткунӣ аз {client}"
 
@@ -905,12 +938,14 @@ msgstr "PIN дар Moonlight нишон дода шудааст"
 msgid "Enter client PIN"
 msgstr "PIN-и мизоҷи Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Бекор кардани иҷозати муштарии {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Хизматрасонии Мизи дурдаст дар ин система насб нашудааст."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Мизи кории дурдаст фаъол аст ва пайвастҳоро дар бандари {port} қабул мекунад."
@@ -1015,6 +1050,7 @@ msgstr "RemoteFX-ро иҷозат диҳед"
 msgid "Hardware acceleration"
 msgstr "Шитобдиҳии сахтафзорӣ"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Кодеки таҷҳизот ёфт шуд: {device}."
 
@@ -1058,6 +1094,7 @@ msgstr "Пӯшидани сессия"
 msgid "Native client"
 msgstr "Мизоҷи аслӣ"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · пайваст {since}"
 
@@ -1154,6 +1191,7 @@ msgstr "Бекенд"
 msgid "GPU screen recorder"
 msgstr "Сабткунандаи экрани GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1185,6 +1223,47 @@ msgstr "Асбоби гирфтиро кушоед"
 
 msgid "Start a screen recording"
 msgstr "Оғози сабти экран"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Шакли ҳуруфот ва фосилаҳоро ҳамвор кардан"
+
+msgid "Adapt text to the display automatically"
+msgstr "Матнро ба экран ба таври худкор мутобиқ кардан"
+
+msgid "Align letters to pixels for small text"
+msgstr "Ҳуруфотро барои матни хурд ба пикселҳо рост кардан"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Матн"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Барои дидани тағйирот баъзе барномаҳоро бояд аз нав кушод."
+
+msgid "Natural"
+msgstr "Табиӣ"
+
+msgid "Balanced"
+msgstr "Мувозинат"
+
+msgid "Sharp"
+msgstr "Равшан"
+
+msgid "Font rendering"
+msgstr "Намоиши шрифт"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Андозаи матн"
+
+msgid "Reset"
+msgstr "Бозсозӣ"
+
+msgid "Text preview"
+msgstr "Пешнамоиши матн"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Рӯбоҳи қаҳваранги тезрав аз болои саги танбал ҷаҳида мегузарад."
 
 msgid "Window snapping"
 msgstr "Пайваст кардани панҷараҳо"
@@ -1236,6 +1315,7 @@ msgstr "Ин амал ҷойгиркуниҳои фардии шуморо не�
 msgid "Restore"
 msgstr "Баргардонидан"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Гузинаҳои {layout}"
 
@@ -1285,9 +1365,6 @@ msgstr "Ба таври уфуқӣ ҷудо кардан"
 msgid "Position (%)"
 msgstr "Мавқеъ (%)"
 
-msgid "Reset"
-msgstr "Бозсозӣ"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Тарҳбандиҳо тағйир ёфтанд. Ин таҳрирчаро дубора кушоед."
 
@@ -1309,7 +1386,9 @@ msgstr "Экрани воридшавӣ"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Барои ҳама дар воридшавии маҳаллӣ ва Moonlight татбиқ мешавад. Ҳангоми кушодани қулф боз ҳам корбари ҷорӣ нишон дода мешавад."
+msgstr ""
+"Барои ҳама дар воридшавии маҳаллӣ ва Moonlight татбиқ мешавад. Ҳангоми "
+"кушодани қулф боз ҳам корбари ҷорӣ нишон дода мешавад."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Дар экрани воридшавӣ ҳисобҳои корбариро пинҳон доред"
@@ -1355,10 +1434,14 @@ msgstr "Навъи ҳисоб"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Маъмурон метавонанд нармафзор насб кунанд, корбаронро идора намоянд ва танзимоти системаро тағйир диҳанд."
+msgstr ""
+"Маъмурон метавонанд нармафзор насб кунанд, корбаронро идора намоянд ва "
+"танзимоти системаро тағйир диҳанд."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Корбарони муқаррарӣ барномаҳоро истифода бурда, файлҳо ва танзимоти худро идора карда метавонанд."
+msgstr ""
+"Корбарони муқаррарӣ барномаҳоро истифода бурда, файлҳо ва танзимоти худро "
+"идора карда метавонанд."
 
 msgid "Reset Password"
 msgstr "Бозтанзимкунии ниҳонвожа"
@@ -1369,7 +1452,9 @@ msgstr "Тоза кардани корбар…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "То 31 ҳарфи хурд, рақам, аломати зери хат ё дефис истифода баред. Бо ҳарф ё аломати зери хат оғоз кунед."
+msgstr ""
+"То 31 ҳарфи хурд, рақам, аломати зери хат ё дефис истифода баред. Бо ҳарф ё "
+"аломати зери хат оғоз кунед."
 
 msgid "That username is already taken."
 msgstr "Ин номи корбар аллакай истифода шудааст."
@@ -1384,7 +1469,9 @@ msgstr "Ҷузвдони хонаро нест кунед"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Хомӯш гузоред, то файлҳо дар /home/.uflinux-removed/ боқӣ монанд ва маъмур онҳоро барқарор карда тавонад."
+msgstr ""
+"Хомӯш гузоред, то файлҳо дар /home/.uflinux-removed/ боқӣ монанд ва маъмур "
+"онҳоро барқарор карда тавонад."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Номе то 128 аломат бе вергул ё ду нуқта ворид кунед."
@@ -1413,10 +1500,13 @@ msgstr "Ниҳонвожаҳо мувофиқат намекунанд."
 msgid "The current password is too long."
 msgstr "Ниҳонвожаи ҷорӣ хеле дароз аст."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Бо тоза кардани {user} ҷузвдони хонаи ӯ ва ҳамаи мундариҷаш ҳамешагӣ нест карда мешавад."
+msgstr ""
+"Бо тоза кардани {user} ҷузвдони хонаи ӯ ва ҳамаи мундариҷаш ҳамешагӣ нест "
+"карда мешавад."
 
 msgid "Permanently delete these files?"
 msgstr "Ин файлҳо ҳамешагӣ нест карда шаванд?"
@@ -1424,6 +1514,7 @@ msgstr "Ин файлҳо ҳамешагӣ нест карда шаванд?"
 msgid "Delete Files"
 msgstr "Нест кардани файлҳо"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Маъмур метавонад файлҳоро аз {path} барқарор кунад."
 
@@ -1437,7 +1528,8 @@ msgid "User created."
 msgstr "Корбар эҷод шуд."
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Ҳисоб навсозӣ шуд. Нақши нав аз воридшавии навбатӣ эътибор пайдо мекунад."
+msgstr ""
+"Ҳисоб навсозӣ шуд. Нақши нав аз воридшавии навбатӣ эътибор пайдо мекунад."
 
 msgid "Account updated."
 msgstr "Ҳисоб навсозӣ шуд."
@@ -1636,6 +1728,9 @@ msgstr "Сарфаҷаи барқ, мутавозин ё иҷроро интих
 msgid "Choose mitigations off or auto"
 msgstr "Барои mitigations интихоб кунед: off ё auto"
 
+msgid "Shown"
+msgstr "Намоён"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Нишон додан ё пинҳон кардани менюи боркуниро интихоб кунед"
 
@@ -1751,6 +1846,7 @@ msgstr "Сессияи D-Bus-и корбар дастрас нест"
 msgid "Applications could not be loaded"
 msgstr "Барномаҳоро бор кардан мумкин нест"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Танзимотро кушодан имкон надошт: {error}"
 
@@ -1829,6 +1925,7 @@ msgstr "Ҷустуҷӯи барномаҳо"
 msgid "Show 1 hidden icon"
 msgstr "Нишон додани 1 нишонаи пинҳон"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Нишон додани {count} нишонаи пинҳон"
 
@@ -1838,6 +1935,7 @@ msgstr "Интиқолдиҳандаҳои санади вазифаҳо зах�
 msgid "Application unavailable"
 msgstr "Барнома дастрас нест"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id}-ро пайдо кардан имкон надошт. Барои ҷудо кардани он нишонаашро бо "
@@ -1888,6 +1986,7 @@ msgstr "Bluetooth хомӯш"
 msgid "Bluetooth on"
 msgstr "Bluetooth фаъол"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} пайваст"
 
@@ -1914,6 +2013,7 @@ msgid "Starting…"
 msgstr "Оғоз…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Бо нармафзор  {time}"
 
@@ -2025,6 +2125,7 @@ msgstr ""
 "Хизматрасонии танзимот оғоз шуда натавонист. D-Bus-и сессия ва бастаи "
 "хизматрасониро санҷед."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Агенти иҷозатдиҳии мизи кориро оғоз кардан имкон надошт: {error}"
 
@@ -2186,9 +2287,11 @@ msgstr "Радио хомӯш · ҳолати ҳавопаймоиро санҷ�
 msgid "No devices connected"
 msgstr "Ҳеҷ дастгоҳе пайваст нест"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Пайваст · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} асбоб пайваст шуд"
@@ -2203,6 +2306,7 @@ msgstr "Таввақуф кардани қабул"
 msgid "Receive Files"
 msgstr "Қабули файлҳо"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Ҷуфтшавӣ бо {device}"
 
@@ -2277,6 +2381,7 @@ msgstr "Унвон ва пешнамоиш"
 msgid "Show"
 msgstr "Намоиш"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Модули дастгоҳ · {module}"
 
@@ -2312,11 +2417,20 @@ msgstr "Дастгоҳро аз руйхат комилан тоза намое�
 msgid "Send via Bluetooth"
 msgstr "Бо Bluetooth фиристодан"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Барои {count} файл дастгоҳи ҷуфтшударо интихоб кунед"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Аввал Bluetooth-ро фаъол кунед ва дастгоҳро ҷуфт кунед."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · дар ҳоли заряд"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Дастгоҳ дигар дастрас нест"
@@ -2375,6 +2489,7 @@ msgstr "Ҷуфт кардан"
 msgid "Presets"
 msgstr "Пештанзимҳо"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Пайвасти охирин · {time}"
 
@@ -2545,6 +2660,7 @@ msgstr "Дурахшонӣ"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Чароғи пасзаминаи идорашаванда ё намоишгоҳи DDC/CI ёфт нашуд."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2660,6 +2776,7 @@ msgstr "Пайваст қатъ шудааст"
 msgid "Disconnected"
 msgstr "Пароканда шуд"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2685,6 +2802,7 @@ msgstr "Танзимот бояд матни UTF-8 бошад"
 msgid "The configuration file is too large"
 msgstr "Файли танзимот хеле калон аст"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2742,6 +2860,7 @@ msgstr "Шабакаҳои Wi-Fi ёфт нашуданд"
 msgid "No wired connections"
 msgstr "Пайвастшавиҳои симдор вуҷуд надоранд"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} шабакаи дигар дар рӯйхат нишон дода нашудааст"
@@ -2750,6 +2869,7 @@ msgstr[1] "{count} шабакаи дигар дар рӯйхат нишон до
 msgid "Wi-Fi authentication"
 msgstr "Аутентификатсияи Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Пайваст шудан ба {network}"
 
@@ -2774,6 +2894,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Пайваст"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2850,6 +2971,7 @@ msgstr "Роҳҳои иловагӣ…"
 msgid "Forget this connection"
 msgstr "Ин пайвастшавиро фаромӯш кардан"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2927,12 +3049,14 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Роҳро нест кардан"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} тавассути {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Роҳҳои фаъол барои ин интерфейси вуҷуд надоранд."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2997,6 +3121,12 @@ msgid ""
 msgstr ""
 "Пас аз захира кардан, бо рӯйхати пайвастшавӣ скан карда, пайваст шавед. "
 "ConnMan пайвастшавиро идора мекунад; iwd профили муҳофизатшударо мехонад."
+
+msgid "IP addresses"
+msgstr "Суроғаҳои IP"
+
+msgid "Link-local"
+msgstr "Маҳаллӣ"
 
 msgid "Power mode"
 msgstr "Режими қувва"
@@ -3108,9 +3238,6 @@ msgstr "Заряди номаълум"
 
 msgid "Power saver"
 msgstr "Ҳифзи қувва"
-
-msgid "Balanced"
-msgstr "Мувозинат"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3233,10 +3360,6 @@ msgstr "Мудири файлҳо"
 msgid "files folders directory"
 msgstr "файлҳо ҷадвалҳо каталог"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Матн"
-
 msgid "editor documents"
 msgstr "муҳаррир ҳуҷҷатҳо"
 
@@ -3303,7 +3426,8 @@ msgid "edit profile password change name"
 msgstr "таҳрир профил ниҳонвожа иваз кардан ном"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "идора кардан илова кардан тоза кардан корбар ҳисобҳо маъмур муқаррарӣ нақш"
+msgstr ""
+"идора кардан илова кардан тоза кардан корбар ҳисобҳо маъмур муқаррарӣ нақш"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
 msgstr "воридшавӣ махфият пинҳон ҳисобҳо номи корбар экрани қулф Moonlight"
@@ -3313,6 +3437,12 @@ msgstr "воридшавӣ заминаҳои экран тасвирҳо экр
 
 msgid "theme dark light color scheme"
 msgstr "мавзӯъ торик равшан схемаи ранг"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "шрифт матн ҳамворкунӣ ҳинтинг табиӣ мувозинат равшан"
+
+msgid "text scaling larger smaller fonts"
+msgstr "матн миқёс калон хурд шрифтҳо"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "поси экран рӯи миз тасвир ранги ягона акс"
@@ -4880,6 +5010,12 @@ msgstr "Интиқол нодуруст аст"
 msgid "Invalid device preferences"
 msgstr "Танзимоти дастгоҳ нодуруст аст"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Андозаи матн бояд байни 80% ва 200% бошад"
+
+msgid "Text settings are unavailable"
+msgstr "Танзимоти матн дастрас нест"
+
 msgid "XML nesting limit"
 msgstr "Ҳадди дохилсозии XML гузаштааст"
 
@@ -4983,12 +5119,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN дастрас нест"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · пайвастагии маҳдуд"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Пайваст шудан ба {name}"
 
@@ -4999,18 +5138,23 @@ msgstr "Аудио дастрас нест"
 msgid "Sound muted"
 msgstr "Садо"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Сатҳи овоз {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · дар ҳоли заряд"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · дар ҳоли тамомшавӣ"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · пурра заряд шуд"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · заряд намешавад"
 
@@ -5461,6 +5605,9 @@ msgstr "Суроғаи дастгоҳ истифодашаванда нест"
 msgid "Choose a supported device address from the list"
 msgstr "Суроғаи дастгоҳи дастгирӣшавандаро аз рӯйхат интихоб кунед"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Ба хизмати чоп дастрасии маъмур дода натавонист"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS чопгарро рад кард. Суроғаро санҷида, дубора кӯшиш кунед."
 
@@ -5507,7 +5654,8 @@ msgid "Invalid account request."
 msgstr "Дархости нодурусти ҳисоб."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Ин корбар ворид шудааст ё вазифаҳои иҷрошаванда дорад. Аввал ӯро хориҷ кунед."
+msgstr ""
+"Ин корбар ворид шудааст ё вазифаҳои иҷрошаванда дорад. Аввал ӯро хориҷ кунед."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Ин ҳисоб тағйир ёфтааст. Онро аз нав кушоед ва боз кӯшиш кунед."
@@ -5517,14 +5665,18 @@ msgstr "Ҳисоб навсозӣ нашуд. Рӯйхати корбаронр�
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ҷузвдони хонаро бехатар кӯчонидан мумкин нест. Аз маъмур хоҳиш кунед, ки онро санҷад."
+msgstr ""
+"Ҷузвдони хонаро бехатар кӯчонидан мумкин нест. Аз маъмур хоҳиш кунед, ки "
+"онро санҷад."
 
 msgid "Another account change is in progress."
 msgstr "Тағйири дигари ҳисоб идома дорад."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Ниҳонвожаи шумо тағйир наёфт. Ниҳонвожаи ҷории худро санҷед ва боз кӯшиш кунед."
+msgstr ""
+"Ниҳонвожаи шумо тағйир наёфт. Ниҳонвожаи ҷории худро санҷед ва боз кӯшиш "
+"кунед."
 
 msgid "The new password was rejected."
 msgstr "Ниҳонвожаи нав қабул нашуд."
@@ -5534,13 +5686,17 @@ msgstr "Ин номи корбар ё ҷузвдони хона аллакай �
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Шумо наметавонед ҳисоби худро тоза кунед ё дастрасии маъмурии худро аз даст диҳед."
+msgstr ""
+"Шумо наметавонед ҳисоби худро тоза кунед ё дастрасии маъмурии худро аз даст "
+"диҳед."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Ҳадди ақал як маъмуреро гузоред, ки ворид шуда тавонад."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Корбар тоза карда шуд, аммо баъзе файлҳо дар /home/.uflinux-removed/ боқӣ мондаанд."
+msgstr ""
+"Корбар тоза карда шуд, аммо баъзе файлҳо дар /home/.uflinux-removed/ боқӣ "
+"мондаанд."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Идоракунии шабакаи UFlinux, дисплейҳо, овоз ва танзимот"

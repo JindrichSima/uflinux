@@ -134,7 +134,9 @@ msgstr "Į_rašyti"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Šį paveikslėlį mato visi prisijungiantys vietoje ir per Moonlight. Jo kopija įrašoma šiame įrenginyje."
+msgstr ""
+"Šį paveikslėlį mato visi prisijungiantys vietoje ir per Moonlight. Jo kopija "
+"įrašoma šiame įrenginyje."
 
 msgid "Choose Picture…"
 msgstr "Pasirinkti paveikslėlį…"
@@ -258,6 +260,7 @@ msgstr "Šis profilis skirtas kitam monitoriui"
 msgid "Restore monitor profile?"
 msgstr "Atkurti monitoriaus profilį?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Atkūrimas sustojo, pritaikius {applied} valdiklius. {error}"
 
@@ -333,6 +336,7 @@ msgstr "Pašalinti priedą ir grįžti prie standartinio branduolio"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Šiame kompiuteryje NVIDIA vaizdo plokštė nerasta."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -347,6 +351,7 @@ msgstr ""
 "Aptikta NVIDIA grafikos plokštė, tetapi šiam kompiuteriui NVIDIA tvarkyklė "
 "nepaskelbta."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -367,21 +372,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Tvarkyklė įdiegta. Perleiskite norėdami užbaigti."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " ant {count} vaizdo plokštės"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " ant {count} vaizdo plokščių"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA tvarkyklė{version} naudojama{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Tvarkyklė įdiegta, tetapi jos branduolio moduliai neįkelti."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versijos {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Plokštės, kurios turi likti prie nouveau: {ids}."
 
@@ -463,9 +473,11 @@ msgstr "Kitą kartą perleidus meniu bus praleistas."
 msgid "The boot entries could not be read."
 msgstr "Nepavyko nuskaityti įkėlimo įrašų."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Sukonfigūruota: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -473,6 +485,7 @@ msgstr ""
 "Sukonfigūruota: {state}. Sistema vis dar veikia su apeimo priemonėmis "
 "{running}; paleiskite iš naujo, kad pakeitimas įsigaliotų."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -544,6 +557,7 @@ msgstr "Tinklo ir atsarginiai serveriai"
 msgid "No time server is currently configured."
 msgstr "Laiko serveris šiuo metu nesukonfigūruotas."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -666,6 +680,9 @@ msgstr "Atnaujinti sistemos informaciją"
 msgid "Printing and scanning"
 msgstr "Spausdinimas ir skenavimas"
 
+msgid "Checking printing and scanning…"
+msgstr "Tikrinamas spausdinimas ir skaitymas…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Spausdinimas ir skenimas šioje sistemoje neįdiegti."
 
@@ -673,6 +690,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Spausdinimas išjungtas. Spausdinimo tarnyba neveikia ir nė vienas prievadas "
 "nėra atviras."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Spausdinimas veikia. Paleidus iš naujo jis liks išjungtas."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -684,6 +704,7 @@ msgstr "nėra sukonfigūruotų spausdintuvų"
 msgid "1 printer is configured"
 msgstr "Sukonfigūruotas 1 spausdintuvas"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "Sukonfigūruoti {count} spausdintuvai"
 
@@ -693,11 +714,16 @@ msgstr "nerasta skaitytuvų"
 msgid "1 scanner detected"
 msgstr "Aptiktas 1 skaitytuvas"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "Aptikta {count} skaitytuvų"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Spausdinimas įjungtas, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Įjungti spausdinimą"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -747,6 +773,7 @@ msgstr "Nustatyti kaip numatytąjį"
 msgid "Remove"
 msgstr "Pašalinti"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -880,6 +907,10 @@ msgstr "Atnaujinti poravimo užklausas"
 msgid "Refresh status"
 msgstr "Atnaujinti būseną"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "„Moonlight“ negrąžino poravimo PIN kodo."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -902,6 +933,7 @@ msgstr "Moonlight išjungtas"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Įdiekite uflinux-rds-moonlight, kad galėtumėte naudoti Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Susiejimo užklausa iš {client}"
 
@@ -911,12 +943,14 @@ msgstr "PIN kodas, rodomas „Moonlight“"
 msgid "Enter client PIN"
 msgstr "Enter kliento PIN kodas"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Atšaukti klientą {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Nuotolinio darbalaukio tarnyba šioje sistemoje neįdiegta."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Nuotolinis darbalaukis įjungtas, priimami prisijungimai per {port} prievadą."
@@ -1021,6 +1055,7 @@ msgstr "Leisti RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Aparatinis pagreitinimas"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Aptiktas aparatinis koduotuvas: {device}."
 
@@ -1063,6 +1098,7 @@ msgstr "Baigti sesiją"
 msgid "Native client"
 msgstr "Gimtoji kliento programa"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · prisijungta prieš {since}"
 
@@ -1160,6 +1196,7 @@ msgstr "Galutinis galas"
 msgid "GPU screen recorder"
 msgstr "Ekrano įrašymas naudojant GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1192,6 +1229,48 @@ msgstr "Atidaryti ekrano kopijos įrankį"
 
 msgid "Start a screen recording"
 msgstr "Pradėti ekrano įrašymą"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Raidžių formų ir tarpų išlyginimas"
+
+msgid "Adapt text to the display automatically"
+msgstr "Automatiškai pritaikyti tekstą ekranui"
+
+msgid "Align letters to pixels for small text"
+msgstr "Mažo teksto raidžių lygiavimas pikseliais"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Tekstas"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Kai kurias programas reikia vėl atidaryti, kad pakeitimai būtų matomi."
+
+msgid "Natural"
+msgstr "Natūralu"
+
+msgid "Balanced"
+msgstr "Subalansuota"
+
+msgid "Sharp"
+msgstr "Aštru"
+
+msgid "Font rendering"
+msgstr "Šriftų atvaizdavimas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Teksto dydis"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Atstatyti"
+
+msgid "Text preview"
+msgstr "Teksto peržiūra"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Greita ruda lapė šoka per tingų šunį."
 
 msgid "Window snapping"
 msgstr "Langų pritaikymas"
@@ -1241,6 +1320,7 @@ msgstr "Tai pašalins jūsų tinkintus išdėstymus."
 msgid "Restore"
 msgstr "Atkurti"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} parinktys"
 
@@ -1289,10 +1369,6 @@ msgstr "Skaidyti horizontaliai"
 msgid "Position (%)"
 msgstr "Padėtis (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Atstatyti"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Išdėstymai pakeisti. Atidarykite šį redaktorių iš naujo."
 
@@ -1315,7 +1391,9 @@ msgstr "Prisijungimo ekranas"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Taikoma visiems prisijungiant vietoje ir per Moonlight. Atrakinant dabartinis naudotojas vis tiek rodomas."
+msgstr ""
+"Taikoma visiems prisijungiant vietoje ir per Moonlight. Atrakinant "
+"dabartinis naudotojas vis tiek rodomas."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Slėpti naudotojų paskyras prisijungimo ekrane"
@@ -1362,10 +1440,14 @@ msgstr "Paskyros tipas"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administratoriai gali diegti programinę įrangą, tvarkyti naudotojus ir keisti sistemos nustatymus."
+msgstr ""
+"Administratoriai gali diegti programinę įrangą, tvarkyti naudotojus ir "
+"keisti sistemos nustatymus."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Standartiniai naudotojai gali naudoti programas bei tvarkyti savo failus ir nuostatas."
+msgstr ""
+"Standartiniai naudotojai gali naudoti programas bei tvarkyti savo failus ir "
+"nuostatas."
 
 msgid "Reset Password"
 msgstr "Atstatyti slaptažodį"
@@ -1376,7 +1458,9 @@ msgstr "Pašalinti naudotoją…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Naudokite iki 31 mažosios raidės, skaitmens, pabraukimo arba brūkšnelio. Pradėkite raide arba pabraukimu."
+msgstr ""
+"Naudokite iki 31 mažosios raidės, skaitmens, pabraukimo arba brūkšnelio. "
+"Pradėkite raide arba pabraukimu."
 
 msgid "That username is already taken."
 msgstr "Toks naudotojo vardas jau užimtas."
@@ -1391,10 +1475,13 @@ msgstr "Ištrinti namų katalogą"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Palikite išjungtą, kad failai liktų /home/.uflinux-removed/ ir administratorius galėtų juos atkurti."
+msgstr ""
+"Palikite išjungtą, kad failai liktų /home/.uflinux-removed/ ir "
+"administratorius galėtų juos atkurti."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
-msgstr "Įveskite iki 128 simbolių ilgio vardą, kuriame nėra kablelių ar dvitaškių."
+msgstr ""
+"Įveskite iki 128 simbolių ilgio vardą, kuriame nėra kablelių ar dvitaškių."
 
 msgid "Use at least eight characters for your password."
 msgstr "Naudokite bent aštuonis slaptažodžio simbolius."
@@ -1420,10 +1507,13 @@ msgstr "Slaptažodžiai nesutampa."
 msgid "The current password is too long."
 msgstr "Dabartinis slaptažodis per ilgas."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Pašalinus {user} bus visiškai ištrintas ir naudotojo namų katalogas su visu turiniu."
+msgstr ""
+"Pašalinus {user} bus visiškai ištrintas ir naudotojo namų katalogas su visu "
+"turiniu."
 
 msgid "Permanently delete these files?"
 msgstr "Visiškai ištrinti šiuos failus?"
@@ -1431,6 +1521,7 @@ msgstr "Visiškai ištrinti šiuos failus?"
 msgid "Delete Files"
 msgstr "Ištrinti failus"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Administratorius gali atkurti failus iš {path}."
 
@@ -1646,6 +1737,10 @@ msgstr "Pasirinkite energijos taupymo, subalansuotą arba našumo režimą"
 msgid "Choose mitigations off or auto"
 msgstr "Parametre mitigations pasirinkite off arba auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Rodoma"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Pasirinkite paleidimo meniu rodymą arba slėpimą"
 
@@ -1761,6 +1856,7 @@ msgstr "Nėra naudotojo D-Bus sesijos"
 msgid "Applications could not be loaded"
 msgstr "Programų įkelti nepavyko"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nepavyko atverti nustatymų: {error}"
 
@@ -1839,6 +1935,7 @@ msgstr "Ieškoti programų"
 msgid "Show 1 hidden icon"
 msgstr "Rodyti 1 paslėptą piktogramą"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Rodyti {count} paslėptas piktogramas"
 
@@ -1848,6 +1945,7 @@ msgstr "Nepavyko išsaugoti užduočių juostos paleidimo mygtukų"
 msgid "Application unavailable"
 msgstr "Programa neprieinama"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} nerastas. Spustelėkite dešiniuoju pelės mygtuku jo piktogramą, kad "
@@ -1898,6 +1996,7 @@ msgstr "Bluetooth išjungtas"
 msgid "Bluetooth on"
 msgstr "Bluetooth įjungtas"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} prisijungę"
 
@@ -1924,6 +2023,7 @@ msgid "Starting…"
 msgstr "Pradedama…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Programa  {time}"
 
@@ -2040,6 +2140,7 @@ msgstr ""
 "Nepavyko paleisti nustatymų tarnybos. Patikrinkite sesijos D-Bus ir tarnybos "
 "paketą."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Nepavyko paleisti darbalaukio autorizacijos agento: {error}"
 
@@ -2199,9 +2300,11 @@ msgstr "Radijas išjungtas · patikrinkite lėktuvo režimą"
 msgid "No devices connected"
 msgstr "Nėra prijungtų įrenginių"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Prijungta · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} įrenginys prijungtas"
@@ -2217,6 +2320,7 @@ msgstr "Sustabdyti gavimą"
 msgid "Receive Files"
 msgstr "Gauti failus"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Sujungama su {device}"
 
@@ -2294,6 +2398,7 @@ msgstr "Pavadinimas ir peržiūra"
 msgid "Show"
 msgstr "Rodyti"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Įrenginio modulis · {module}"
 
@@ -2326,11 +2431,20 @@ msgstr "Pamiršti įrenginį"
 msgid "Send via Bluetooth"
 msgstr "Siųsti per Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Pasirinkite suporuotą įrenginį {count} failui (-ams)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Įjunkite Bluetooth ir pirmiausia suporuokite įrenginį."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · įkraunama"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Įrenginys nebeprieinamas"
@@ -2389,6 +2503,7 @@ msgstr "Poruoti"
 msgid "Presets"
 msgstr "Išankstiniai nustatymai"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Paskutinė jungtis · {time}"
 
@@ -2561,6 +2676,7 @@ msgstr "Šviesumas"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nerastas ekranas su valdomu fono apšvietimu arba DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2680,6 +2796,7 @@ msgstr "Prisijungti nepavyko"
 msgid "Disconnected"
 msgstr "Atsijungta"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2705,6 +2822,7 @@ msgstr "Konfigūracija turi būti UTF-8 tekstas"
 msgid "The configuration file is too large"
 msgstr "Konfigūracijos failas per didelis"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2762,6 +2880,7 @@ msgstr "Wi-Fi tinklų nerasta"
 msgid "No wired connections"
 msgstr "Laidinių ryšių nėra"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tinklas daugiau sąraše neišvardytas"
@@ -2771,6 +2890,7 @@ msgstr[2] "{count} tinklų daugiau sąraše neišvardyta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tapatybės patvirtinimas"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Prisijungti prie {network}"
 
@@ -2796,6 +2916,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Ryšys"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2873,6 +2994,7 @@ msgstr "Papildomos maršrutizacijos…"
 msgid "Forget this connection"
 msgstr "Pamiršti šį prisijungimą"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2950,12 +3072,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Pašalinti maršrutizaciją"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} per {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Šiam sąsajai nėra aktyvių maršrutizacijų."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3020,6 +3144,12 @@ msgid ""
 msgstr ""
 "Po išsaugojimo nuskenavę prisijunkite naudodami prisijungimų sąrašą. ConnMan "
 "valdys prisijungimą; iwd skaitys apsaugotą profilį."
+
+msgid "IP addresses"
+msgstr "IP adresai"
+
+msgid "Link-local"
+msgstr "Vietinis"
 
 msgid "Power mode"
 msgstr "Maitinimo režimas"
@@ -3131,9 +3261,6 @@ msgstr "Nežinomas įkrovimas"
 
 msgid "Power saver"
 msgstr "Energijos taupymas"
-
-msgid "Balanced"
-msgstr "Subalansuota"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3256,10 +3383,6 @@ msgstr "Failų tvarkyklė"
 msgid "files folders directory"
 msgstr "failai aplankai katalogas"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Tekstas"
-
 msgid "editor documents"
 msgstr "rengyklė dokumentai"
 
@@ -3327,16 +3450,26 @@ msgid "edit profile password change name"
 msgstr "keisti profilį slaptažodis vardas redaguoti"
 
 msgid "manage add remove user accounts administrator standard role"
-msgstr "tvarkyti pridėti pašalinti naudotojas paskyros administratorius standartinis rolė"
+msgstr ""
+"tvarkyti pridėti pašalinti naudotojas paskyros administratorius standartinis "
+"rolė"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "prisijungimas privatumas slėpti paskyros naudotojo vardas užrakto ekranas Moonlight"
+msgstr ""
+"prisijungimas privatumas slėpti paskyros naudotojo vardas užrakto ekranas "
+"Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "prisijungimas fonai paveikslėliai prisijungimo ekranas"
 
 msgid "theme dark light color scheme"
 msgstr "tema tamsi šviesi spalvų schema"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "šriftas tekstas išlyginimas hintingas natūralu subalansuota aštru"
+
+msgid "text scaling larger smaller fonts"
+msgstr "tekstas mastelis didesnis mažesnis šriftai"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "darbalaukio fonas paveikslas vientisa spalva nuotrauka"
@@ -4902,6 +5035,12 @@ msgstr "Netinkamas perdavimas"
 msgid "Invalid device preferences"
 msgstr "Netinkamos įrenginio nuostatos"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Teksto dydis turi būti nuo 80% iki 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Teksto nustatymai nepasiekiami"
+
 msgid "XML nesting limit"
 msgstr "XML įdėjimo limitas"
 
@@ -5004,12 +5143,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN neprieinamas"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · apribotas ryšys"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Jungiama prie {name}"
 
@@ -5020,18 +5162,23 @@ msgstr "Garsas neprieinamas"
 msgid "Sound muted"
 msgstr "Garsas"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Garsumas {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterija {percent}% · įkraunama"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterija {percent}% · iškraunama"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterija {percent}% · pilnai įkrauta"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterija {percent}% · nekraunama"
 
@@ -5484,6 +5631,9 @@ msgstr "Įrenginio adresas netinkamas"
 msgid "Choose a supported device address from the list"
 msgstr "Sąraše pasirinkite palaikomą įrenginio adresą"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Nepavyko suteikti spausdinimo tarnybai administratoriaus prieigos"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS atmetė spausdintuvą. Patikrinkite adresą ir bandykite dar kartą"
 
@@ -5530,24 +5680,32 @@ msgid "Invalid account request."
 msgstr "Netinkamas paskyros prašymas."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Šis naudotojas yra prisijungęs arba turi vykdomų užduočių. Pirmiausia jį atjunkite."
+msgstr ""
+"Šis naudotojas yra prisijungęs arba turi vykdomų užduočių. Pirmiausia jį "
+"atjunkite."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Ši paskyra pasikeitė. Vėl ją atidarykite ir bandykite dar kartą."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Nepavyko atnaujinti paskyros. Patikrinkite naudotojų sąrašą ir bandykite dar kartą."
+msgstr ""
+"Nepavyko atnaujinti paskyros. Patikrinkite naudotojų sąrašą ir bandykite dar "
+"kartą."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Namų katalogo saugiai perkelti nepavyksta. Paprašykite administratoriaus, kad jį patikrintų."
+msgstr ""
+"Namų katalogo saugiai perkelti nepavyksta. Paprašykite administratoriaus, "
+"kad jį patikrintų."
 
 msgid "Another account change is in progress."
 msgstr "Vykdomas kitas paskyros keitimas."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Nepavyko pakeisti slaptažodžio. Patikrinkite dabartinį slaptažodį ir bandykite dar kartą."
+msgstr ""
+"Nepavyko pakeisti slaptažodžio. Patikrinkite dabartinį slaptažodį ir "
+"bandykite dar kartą."
 
 msgid "The new password was rejected."
 msgstr "Naujas slaptažodis atmestas."
@@ -5557,13 +5715,15 @@ msgstr "Toks naudotojo vardas arba namų katalogas jau yra."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Negalite pašalinti savo paskyros ar atsisakyti savo administratoriaus teisių."
+msgstr ""
+"Negalite pašalinti savo paskyros ar atsisakyti savo administratoriaus teisių."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Palikite bent vieną administratorių, kuris gali prisijungti."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Naudotojas pašalintas, tačiau kai kurie failai liko /home/.uflinux-removed/."
+msgstr ""
+"Naudotojas pašalintas, tačiau kai kurie failai liko /home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Valdyti UFlinux tinklą, ekranus, garsą ir nustatymus"
@@ -5592,7 +5752,9 @@ msgid "Manage local user accounts"
 msgstr "Tvarkyti vietines naudotojų paskyras"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Tvarkant vietines naudotojų paskyras reikalingas administratoriaus patvirtinimas"
+msgstr ""
+"Tvarkant vietines naudotojų paskyras reikalingas administratoriaus "
+"patvirtinimas"
 
 msgid "Change the sign-in background"
 msgstr "Keisti prisijungimo foną"
@@ -5604,7 +5766,8 @@ msgid "Change sign-in screen privacy"
 msgstr "Keisti prisijungimo ekrano privatumą"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Keičiant prisijungimo ekrano privatumą reikalingas tapatybės patvirtinimas"
+msgstr ""
+"Keičiant prisijungimo ekrano privatumą reikalingas tapatybės patvirtinimas"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

@@ -488,14 +488,17 @@ msgstr "↑↓ جابه‌جایی · Enter انتخاب · Esc لغو"
 msgid "Keyboard layout unavailable"
 msgstr "چیدمان صفحه‌کلید در دسترس نیست"
 
+msgid "Continue offline"
+msgstr "ادامه بدون اتصال"
+
+msgid "Continue"
+msgstr "ادامه"
+
 msgid "Connect to a network"
 msgstr "اتصال به شبکه"
 
 msgid "Network"
 msgstr "شبکه"
-
-msgid "Continue offline"
-msgstr "ادامه بدون اتصال"
 
 msgid "Try UFlinux"
 msgstr "آزمایش UFlinux"
@@ -514,6 +517,12 @@ msgstr "بازگشت به نصب‌کننده"
 
 msgid "Power"
 msgstr "برق"
+
+msgid "Network setup"
+msgstr "راه‌اندازی شبکه"
+
+msgid "Connecting…"
+msgstr "در حال اتصال…"
 
 msgid "Regional preview"
 msgstr "پیش‌نمایش منطقه‌ای"
@@ -619,9 +628,6 @@ msgstr "اتصال VPN"
 msgid "Connected"
 msgstr "اتصال برقرار شد"
 
-msgid "Connecting…"
-msgstr "در حال اتصال…"
-
 msgid "Connection failed"
 msgstr "اتّصال شکست خورد"
 
@@ -631,6 +637,7 @@ msgstr "اتصال قطع شد"
 msgid "Remove"
 msgstr "برداشتن"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -659,6 +666,7 @@ msgstr "پیکربندی باید متن UTF-8 باشد"
 msgid "The configuration file is too large"
 msgstr "پروندهٔ پیکربندی بیش از حد بزرگ است"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -722,6 +730,7 @@ msgstr "هیچ شبکهٔ Wi-Fi پیدا نشد"
 msgid "No wired connections"
 msgstr "اتصال سیمی وجود ندارد"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} شبکهٔ دیگر فهرست نشده است"
@@ -730,6 +739,7 @@ msgstr[1] "{count} شبکهٔ دیگر فهرست نشده است"
 msgid "Wi-Fi authentication"
 msgstr "احراز هویت Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "اتصال به {network}"
 
@@ -750,6 +760,7 @@ msgstr "برای شبکه باز، گذرواژه را خالی بگذارید. 
 msgid "Connection"
 msgstr "اتصال"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -826,6 +837,7 @@ msgstr "مسیرهای اضافی…"
 msgid "Forget this connection"
 msgstr "فراموش کردن این اتصال"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,12 +912,14 @@ msgstr "متریک"
 msgid "Remove route"
 msgstr "برداشتن مسیر"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} از طریق {gateway} · متریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "مسیر فعالی برای این رابط وجود ندارد."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1077,6 +1091,12 @@ msgstr "کم‌مصرف، متعادل یا عملکرد را انتخاب کن�
 msgid "Choose mitigations off or auto"
 msgstr "برای mitigations مقدار off یا auto را انتخاب کنید"
 
+msgid "Shown"
+msgstr "نمایش‌داده‌شده"
+
+msgid "Hidden"
+msgstr "پنهان"
+
 msgid "Choose boot-menu show or hide"
 msgstr "نمایش یا مخفی‌کردن را برای فهرست بوت انتخاب کنید"
 
@@ -1099,12 +1119,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "صدا در دسترس نیست"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · اتصال محدود"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "در حال اتصال به {name}"
 
@@ -1114,21 +1137,26 @@ msgstr "صوت در دسترس نیست"
 msgid "Sound muted"
 msgstr "صدا"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "میزان صدا {volume}٪"
 
 msgid "External power"
 msgstr "برق شهری"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "باتری {percent}٪ · در حال شارژ"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "باتری {percent}٪ · در حال تخلیه"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "باتری {percent}٪ · کاملاً شارژ شده"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "باتری {percent}٪ · در حال شارژ نیست"
 
@@ -1583,6 +1611,9 @@ msgstr "نشانی دستگاه قابل استفاده نیست"
 msgid "Choose a supported device address from the list"
 msgstr "یک نشانی دستگاه پشتیبانی‌شده از فهرست انتخاب کنید"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "اعطای دسترسی مدیر به سرویس چاپ ممکن نشد"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS چاپگر را رد کرد. نشانی را بررسی کنید و دوباره بیازمایید."
 
@@ -1635,18 +1666,22 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "این حساب کاربری تغییر کرده است. دوباره بازش کنید و تلاش کنید."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "به‌روزرسانی حساب کاربری ممکن نشد. فهرست کاربران را بررسی کنید و دوباره تلاش کنید."
+msgstr ""
+"به‌روزرسانی حساب کاربری ممکن نشد. فهرست کاربران را بررسی کنید و دوباره تلاش "
+"کنید."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "پوشهٔ خانه را نمی‌توان به‌طور امن منتقل کرد. از یک مدیر بخواهید آن را بررسی کند."
+msgstr ""
+"پوشهٔ خانه را نمی‌توان به‌طور امن منتقل کرد. از یک مدیر بخواهید آن را بررسی کند."
 
 msgid "Another account change is in progress."
 msgstr "تغییر دیگری روی حساب کاربری در حال انجام است."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "گذرواژهٔ شما تغییر نکرد. گذرواژهٔ فعلی‌تان را بررسی کنید و دوباره تلاش کنید."
+msgstr ""
+"گذرواژهٔ شما تغییر نکرد. گذرواژهٔ فعلی‌تان را بررسی کنید و دوباره تلاش کنید."
 
 msgid "The new password was rejected."
 msgstr "گذرواژهٔ جدید پذیرفته نشد."
@@ -1656,13 +1691,15 @@ msgstr "این نام‌کاربری یا پوشهٔ خانه از قبل وجو
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "نمی‌توانید حساب کاربری‌تان را بردارید یا دسترسی مدیر خودتان را کنار بگذارید."
+msgstr ""
+"نمی‌توانید حساب کاربری‌تان را بردارید یا دسترسی مدیر خودتان را کنار بگذارید."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "حداقل یک مدیر که بتواند وارد شود، نگه دارید."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "کاربر برداشته شد، اما بعضی پرونده‌ها در /home/.uflinux-removed/ باقی مانده‌اند."
+msgstr ""
+"کاربر برداشته شد، اما بعضی پرونده‌ها در /home/.uflinux-removed/ باقی مانده‌اند."
 
 msgid "Install UFlinux on this computer"
 msgstr "نصب UFlinux روی این رایانه"
@@ -1715,9 +1752,6 @@ msgstr "نصب UFlinux روی این رایانه"
 #~ msgstr ""
 #~ "برپایی در کنسول دیگری فعال است. آنجا آن را به پایان برسانید یا به خوش "
 #~ "آمدید بازگردید."
-
-#~ msgid "Continue"
-#~ msgstr "ادامه"
 
 #~ msgid "Getting ready"
 #~ msgstr "در حال آماده‌سازی"

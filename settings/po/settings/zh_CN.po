@@ -128,7 +128,8 @@ msgstr "保存(_S)"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "所有人都能在本地和 Moonlight 登录时看到此图片。此设备上保存了一份副本。"
+msgstr ""
+"所有人都能在本地和 Moonlight 登录时看到此图片。此设备上保存了一份副本。"
 
 msgid "Choose Picture…"
 msgstr "选择图片…"
@@ -250,6 +251,7 @@ msgstr "此配置文件适用于另一台显示器"
 msgid "Restore monitor profile?"
 msgstr "恢复显示器配置文件？"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "恢复停止前已应用 {applied} 个控件。{error}"
 
@@ -323,6 +325,7 @@ msgstr "移除驱动程序并返回默认内核"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "未在此计算机上检测到 NVIDIA 显卡。"
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -333,6 +336,7 @@ msgid ""
 "this computer."
 msgstr "检测到 NVIDIA 显卡，但没有为此计算机发布 NVIDIA 驱动。"
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -351,21 +355,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "驱动程序已安装。重启以完成。"
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " 在 {count} 块显卡上"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " 在 {count} 块显卡上"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA 驱动{version}正在使用{cards}。"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "驱动程序已安装，但其内核模块未加载。"
 
+#, rust-format
 msgid " version {version}"
 msgstr " 版本 {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " 必须留在 nouveau 上的显卡：{ids}。"
 
@@ -438,14 +447,17 @@ msgstr "下次重启将跳过菜单。"
 msgid "The boot entries could not be read."
 msgstr "无法读取启动项。"
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "已配置：{state}。{detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
 msgstr "已配置：{state}。系统仍在以 {running} 变通措施运行；重启以应用更改。"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "已配置：{state}。系统正以 {running} 变通措施运行。"
@@ -516,6 +528,7 @@ msgstr "网络与备用服务器"
 msgid "No time server is currently configured."
 msgstr "当前未配置时间服务器。"
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -636,11 +649,17 @@ msgstr "刷新系统信息"
 msgid "Printing and scanning"
 msgstr "打印和扫描"
 
+msgid "Checking printing and scanning…"
+msgstr "正在检查打印和扫描…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "此系统未安装打印和扫描功能。"
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "打印已关闭。没有打印服务在运行，也没有端口处于开放状态。"
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "打印正在运行。重启后它将保持关闭。"
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "打印已随启动启用，但服务当前未运行。"
@@ -651,6 +670,7 @@ msgstr "未配置打印机"
 msgid "1 printer is configured"
 msgstr "已配置 1 台打印机"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "已配置 {count} 台打印机"
 
@@ -660,11 +680,16 @@ msgstr "未检测到扫描仪"
 msgid "1 scanner detected"
 msgstr "检测到 1 台扫描仪"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "检测到 {count} 台扫描仪"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "打印功能已开启，{printers}，{scanners}。"
+
+msgid "Enable printing"
+msgstr "启用打印"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -712,6 +737,7 @@ msgstr "设为默认"
 msgid "Remove"
 msgstr "移除"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -840,6 +866,10 @@ msgstr "刷新配对请求"
 msgid "Refresh status"
 msgstr "刷新状态"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight 未返回配对 PIN。"
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -862,6 +892,7 @@ msgstr "Moonlight 已关闭"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "安装 uflinux-rds-moonlight 以使用 Moonlight。"
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "来自 {client} 的配对请求"
 
@@ -871,12 +902,14 @@ msgstr "Moonlight 中显示的 PIN 码"
 msgid "Enter client PIN"
 msgstr "输入客户端 PIN 码"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "撤销客户端 {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "此系统未安装远程桌面服务。"
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "远程桌面已开启，正在端口 {port} 上接受连接。"
 
@@ -970,6 +1003,7 @@ msgstr "允许 RemoteFX"
 msgid "Hardware acceleration"
 msgstr "硬件加速"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "检测到硬件编码器: {device}."
 
@@ -1007,6 +1041,7 @@ msgstr "结束会话"
 msgid "Native client"
 msgstr "原生客户端"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · 已连接 {since}"
 
@@ -1101,6 +1136,7 @@ msgstr "后端"
 msgid "GPU screen recorder"
 msgstr "GPU 屏幕录制"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1130,6 +1166,48 @@ msgstr "打开截图工具"
 
 msgid "Start a screen recording"
 msgstr "开始屏幕录制"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "平滑字形和间距"
+
+msgid "Adapt text to the display automatically"
+msgstr "自动调整文本以适配显示器"
+
+msgid "Align letters to pixels for small text"
+msgstr "让小字与像素对齐"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "文本"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "部分应用程序需要重新打开才能显示更改。"
+
+msgid "Natural"
+msgstr "自然"
+
+msgid "Balanced"
+msgstr "平衡模式"
+
+msgid "Sharp"
+msgstr "锐利"
+
+msgid "Font rendering"
+msgstr "字体渲染"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "文本大小"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "重置"
+
+msgid "Text preview"
+msgstr "文本预览"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "敏捷的棕色狐狸跳过懒狗。"
 
 msgid "Window snapping"
 msgstr "窗口吸附"
@@ -1178,6 +1256,7 @@ msgstr "这将移除您的自定义布局。"
 msgid "Restore"
 msgstr "恢复"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} 个选项"
 
@@ -1223,10 +1302,6 @@ msgstr "水平拆分"
 
 msgid "Position (%)"
 msgstr "位置（%）"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "重置"
 
 msgid "Layouts changed. Reopen this editor."
 msgstr "布局已更改。请重新打开此编辑器。"
@@ -1311,7 +1386,8 @@ msgstr "移除用户…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "最多使用 31 个小写字母、数字、下划线或连字符。首字符必须是字母或下划线。"
+msgstr ""
+"最多使用 31 个小写字母、数字、下划线或连字符。首字符必须是字母或下划线。"
 
 msgid "That username is already taken."
 msgstr "该用户名已被占用。"
@@ -1355,6 +1431,7 @@ msgstr "两次输入的密码不一致。"
 msgid "The current password is too long."
 msgstr "当前密码过长。"
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1366,6 +1443,7 @@ msgstr "要永久删除这些文件吗？"
 msgid "Delete Files"
 msgstr "删除文件"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "管理员可以从 {path} 恢复文件。"
 
@@ -1580,6 +1658,10 @@ msgstr "请选择 power-saver、balanced 或 performance"
 msgid "Choose mitigations off or auto"
 msgstr "请为 mitigations 选择 off 或 auto"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "显示"
+
 msgid "Choose boot-menu show or hide"
 msgstr "请选择显示还是隐藏启动菜单"
 
@@ -1695,6 +1777,7 @@ msgstr "没有可用的用户 D-Bus 会话"
 msgid "Applications could not be loaded"
 msgstr "无法加载应用程序"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "无法打开“设置”：{error}"
 
@@ -1772,6 +1855,7 @@ msgstr "搜索应用"
 msgid "Show 1 hidden icon"
 msgstr "显示 1 个隐藏图标"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "显示 {count} 个隐藏图标"
 
@@ -1781,6 +1865,7 @@ msgstr "无法保存任务栏启动器"
 msgid "Application unavailable"
 msgstr "应用不可用"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "找不到 {id}。右键点击其图标可将其取消固定。"
 
@@ -1831,6 +1916,7 @@ msgstr "Bluetooth 已关闭"
 msgid "Bluetooth on"
 msgstr "Bluetooth 已开启"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · 已连接 {count}"
 
@@ -1857,6 +1943,7 @@ msgid "Starting…"
 msgstr "正在启动…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "软件编码  {time}"
 
@@ -1971,6 +2058,7 @@ msgid ""
 "package."
 msgstr "无法启动设置服务。请检查会话 D-Bus 和服务软件包。"
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "无法启动桌面授权代理：{error}"
 
@@ -2130,9 +2218,11 @@ msgstr "无线电已关闭 · 请检查飞行模式"
 msgid "No devices connected"
 msgstr "没有已连接的设备"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "已连接 · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "已连接 {count} 个设备"
@@ -2146,6 +2236,7 @@ msgstr "停止接收"
 msgid "Receive Files"
 msgstr "接收文件"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "正在与 {device} 配对"
 
@@ -2220,6 +2311,7 @@ msgstr "标题和预览"
 msgid "Show"
 msgstr "显示"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "设备模块 · {module}"
 
@@ -2251,11 +2343,20 @@ msgstr "忘记设备"
 msgid "Send via Bluetooth"
 msgstr "通过 Bluetooth 发送"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "为 {count} 个文件选择已配对的设备"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "请先打开 Bluetooth 并配对一个设备。"
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · 正在充电"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "设备不再可用"
@@ -2314,6 +2415,7 @@ msgstr "配对"
 msgid "Presets"
 msgstr "预设"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "上次连接 · {time}"
 
@@ -2482,6 +2584,7 @@ msgstr "亮度"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "未检测到可控背光或 DDC/CI 显示器。"
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2590,6 +2693,7 @@ msgstr "连接失败"
 msgid "Disconnected"
 msgstr "已断开"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2614,6 +2718,7 @@ msgstr "配置必须是 UTF-8 文本"
 msgid "The configuration file is too large"
 msgstr "配置文件过大"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2668,6 +2773,7 @@ msgstr "未找到 Wi-Fi 网络"
 msgid "No wired connections"
 msgstr "没有有线连接"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 个网络未列出"
@@ -2675,6 +2781,7 @@ msgstr[0] "另有 {count} 个网络未列出"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身份验证"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "连接到 {network}"
 
@@ -2698,6 +2805,7 @@ msgstr "对于开放网络，请留空密码。需要准确的网络名称。"
 msgid "Connection"
 msgstr "连接"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2773,6 +2881,7 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘记此连接"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2845,12 +2954,14 @@ msgstr "跃点数"
 msgid "Remove route"
 msgstr "移除路由"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 经由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此接口没有活动路由。"
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2912,6 +3023,12 @@ msgid ""
 msgstr ""
 "保存后，使用连接列表扫描并连接。ConnMan 将管理连接；iwd 读取受保护的配置文"
 "件。"
+
+msgid "IP addresses"
+msgstr "IP 地址"
+
+msgid "Link-local"
+msgstr "链路本地"
 
 msgid "Power mode"
 msgstr "电源模式"
@@ -3014,9 +3131,6 @@ msgstr "未知电量"
 
 msgid "Power saver"
 msgstr "省电模式"
-
-msgid "Balanced"
-msgstr "平衡模式"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3131,10 +3245,6 @@ msgstr "文件管理器"
 msgid "files folders directory"
 msgstr "文件文件夹目录"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "文本"
-
 msgid "editor documents"
 msgstr "编辑器文档"
 
@@ -3212,6 +3322,12 @@ msgstr "登录 壁纸 图片 欢迎界面"
 
 msgid "theme dark light color scheme"
 msgstr "主题 深色 浅色 配色方案"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "字体 文本 平滑 微调 自然 平衡 锐利"
+
+msgid "text scaling larger smaller fonts"
+msgstr "文本 缩放 更大 更小 字体"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "壁纸 桌面 图片 纯色 照片"
@@ -4780,6 +4896,12 @@ msgstr "传输无效"
 msgid "Invalid device preferences"
 msgstr "设备偏好设置无效"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "文本大小必须在 80% 到 200% 之间"
+
+msgid "Text settings are unavailable"
+msgstr "文本设置不可用"
+
 msgid "XML nesting limit"
 msgstr "XML 嵌套层级达到上限"
 
@@ -4880,12 +5002,15 @@ msgstr "未找到隐藏网络。请确认其名称、信号和无线电状态，
 msgid "VPN is unavailable"
 msgstr "VPN 不可用"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 连接受限"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "正在连接到 {name}"
 
@@ -4896,18 +5021,23 @@ msgstr "音频不可用"
 msgid "Sound muted"
 msgstr "声音"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "电池 {percent}% · 正在充电"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "电池 {percent}% · 正在放电"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "电池 {percent}% · 已充满"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "电池 {percent}% · 未在充电"
 
@@ -5347,6 +5477,9 @@ msgstr "设备地址不可用"
 
 msgid "Choose a supported device address from the list"
 msgstr "请从列表中选择受支持的设备地址"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "无法向打印服务授予管理员访问权限"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS 拒绝了该打印机，请检查地址后重试"

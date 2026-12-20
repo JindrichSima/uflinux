@@ -489,14 +489,17 @@ msgstr "↑↓ Pindah · Enter Pilih · Esc Batal"
 msgid "Keyboard layout unavailable"
 msgstr "Tata letak keyboard tidak tersedia"
 
+msgid "Continue offline"
+msgstr "Lanjutkan tanpa koneksi"
+
+msgid "Continue"
+msgstr "Lanjutkan"
+
 msgid "Connect to a network"
 msgstr "Sambungkan ke jaringan"
 
 msgid "Network"
 msgstr "Jaringan"
-
-msgid "Continue offline"
-msgstr "Lanjutkan tanpa koneksi"
 
 msgid "Try UFlinux"
 msgstr "Coba UFlinux"
@@ -515,6 +518,12 @@ msgstr "Kembali ke penginstal"
 
 msgid "Power"
 msgstr "Daya"
+
+msgid "Network setup"
+msgstr "Penyiapan jaringan"
+
+msgid "Connecting…"
+msgstr "Menyambung…"
 
 msgid "Regional preview"
 msgstr "Pratinjau regional"
@@ -621,9 +630,6 @@ msgstr "Sambungan VPN"
 msgid "Connected"
 msgstr "Tersambung"
 
-msgid "Connecting…"
-msgstr "Menyambung…"
-
 msgid "Connection failed"
 msgstr "Koneksi gagal"
 
@@ -633,6 +639,7 @@ msgstr "Terputus"
 msgid "Remove"
 msgstr "Hapus"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -661,6 +668,7 @@ msgstr "Konfigurasi harus berupa teks UTF-8"
 msgid "The configuration file is too large"
 msgstr "Berkas konfigurasi terlalu besar"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -724,6 +732,7 @@ msgstr "Tidak ada jaringan Wi-Fi yang ditemukan"
 msgid "No wired connections"
 msgstr "Tidak ada koneksi kabel"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} jaringan lainnya tidak ditampilkan"
@@ -731,6 +740,7 @@ msgstr[0] "{count} jaringan lainnya tidak ditampilkan"
 msgid "Wi-Fi authentication"
 msgstr "autentikasi Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Hubungkan ke {network}"
 
@@ -753,6 +763,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Koneksi"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -830,6 +841,7 @@ msgstr "Rute tambahan…"
 msgid "Forget this connection"
 msgstr "Lupakan koneksi ini"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -904,12 +916,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Hapus rute"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Tidak ada rute aktif untuk antarmuka ini."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1083,6 +1097,12 @@ msgstr "Pilih power-saver, balanced, atau performance"
 msgid "Choose mitigations off or auto"
 msgstr "Pilih off atau auto untuk mitigations"
 
+msgid "Shown"
+msgstr "Tampilkan"
+
+msgid "Hidden"
+msgstr "Tersembunyi"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Pilih tampilkan atau sembunyikan menu boot"
 
@@ -1105,12 +1125,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audio tidak tersedia"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektivitas terbatas"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Menyambung ke {name}"
 
@@ -1120,21 +1143,26 @@ msgstr "Audio tidak tersedia"
 msgid "Sound muted"
 msgstr "Suara"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
 msgid "External power"
 msgstr "Daya eksternal"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterai {percent}% · sedang diisi"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterai {percent}% · sedang dikuras"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterai {percent}% · terisi penuh"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterai {percent}% · tidak mengisi"
 
@@ -1591,6 +1619,9 @@ msgstr "Alamat perangkat tidak dapat dipakai"
 msgid "Choose a supported device address from the list"
 msgstr "Pilih alamat perangkat yang didukung dari daftar"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Tidak dapat memberikan akses administrator ke layanan pencetakan"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS menolak printer. Periksa alamatnya dan coba lagi."
 
@@ -1637,7 +1668,9 @@ msgid "Invalid account request."
 msgstr "Permintaan akun tidak valid."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Pengguna ini sedang masuk atau memiliki tugas yang berjalan. Keluarkan pengguna ini terlebih dahulu."
+msgstr ""
+"Pengguna ini sedang masuk atau memiliki tugas yang berjalan. Keluarkan "
+"pengguna ini terlebih dahulu."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Akun ini telah berubah. Buka ulang akun dan coba lagi."
@@ -1647,14 +1680,18 @@ msgstr "Tidak dapat memperbarui akun. Periksa daftar pengguna dan coba lagi."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Folder rumah tidak dapat dipindahkan dengan aman. Mohon administrator memeriksanya."
+msgstr ""
+"Folder rumah tidak dapat dipindahkan dengan aman. Mohon administrator "
+"memeriksanya."
 
 msgid "Another account change is in progress."
 msgstr "Perubahan akun lain sedang berlangsung."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Tidak dapat mengubah kata sandi Anda. Periksa kata sandi Anda saat ini dan coba lagi."
+msgstr ""
+"Tidak dapat mengubah kata sandi Anda. Periksa kata sandi Anda saat ini dan "
+"coba lagi."
 
 msgid "The new password was rejected."
 msgstr "Kata sandi baru ditolak."
@@ -1664,13 +1701,17 @@ msgstr "Nama pengguna atau folder rumah itu sudah ada."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Anda tidak dapat menghapus akun Anda sendiri atau melepas hak administrator Anda."
+msgstr ""
+"Anda tidak dapat menghapus akun Anda sendiri atau melepas hak administrator "
+"Anda."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Sisakan setidaknya satu administrator yang dapat masuk."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Pengguna telah dihapus, tetapi beberapa berkas tetap ada di /home/.uflinux-removed/."
+msgstr ""
+"Pengguna telah dihapus, tetapi beberapa berkas tetap ada di /home/.uflinux-"
+"removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Pasang UFlinux di komputer ini"

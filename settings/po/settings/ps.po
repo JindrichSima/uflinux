@@ -127,7 +127,9 @@ msgstr "خوندي کړه"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "دا انځور ټول په ځایی او Moonlight ننوتلو کې ویني. یوه کاپي یې پر دې وسیله خوندي ده."
+msgstr ""
+"دا انځور ټول په ځایی او Moonlight ننوتلو کې ویني. یوه کاپي یې پر دې وسیله "
+"خوندي ده."
 
 msgid "Choose Picture…"
 msgstr "انځور وټاکئ…"
@@ -249,6 +251,7 @@ msgstr "دا پروفایل د بل ښودونکي لپاره دی"
 msgid "Restore monitor profile?"
 msgstr "د ښودونکي پروفایل بیا رغول شي؟"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "د بېرته راګرځولو تر درېدو مخکې {applied} کنټرولونه پلي شول. {error}"
 
@@ -322,6 +325,7 @@ msgstr "ډرایور لرې کړئ او بېرته اصلي کرنل ته راس
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "په دې ماشین کې هیڅ NVIDIA ګرافیک کارت ونه موندل شو."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -336,6 +340,7 @@ msgstr ""
 "د NVIDIA ګرافیک کارت وموندل شو، خو د دې کمپیوټر لپاره هیڅ NVIDIA ډرایور خپور "
 "شوی نه دی."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -355,21 +360,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ډرایور نصب شوی دی. د پای ته رسولو لپاره بیا پیل کړئ."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " پر {count} ګرافیک کارت"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " پر {count} ګرافیک کارتونو"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "د NVIDIA چلوونکی{version} کارول کېږي{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ډرایور نصب شوی دی خو د کرنل ماډلونه یې بار شوي نه دي."
 
+#, rust-format
 msgid " version {version}"
 msgstr " نسخه {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " هغه کارتونه چې باید په nouveau پاتې شي: {ids}."
 
@@ -449,9 +459,11 @@ msgstr "راتلونکی بیا پیل به له مینو پرته وي."
 msgid "The boot entries could not be read."
 msgstr "د بوټ ننوتنې ونه لوستل شوې."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "تنظیم شو: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -459,6 +471,7 @@ msgstr ""
 "تنظیم شو: {state}. سیسټم لا هم د {running} کاري لارو سره چلېږي؛ د بدلون پلي "
 "کولو لپاره یې بیاچالان کړئ."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "تنظیم شو: {state}. سیسټم د {running} کاري لارو سره چلېږي."
@@ -528,6 +541,7 @@ msgstr "شبکه او بدیل پالنګرونه"
 msgid "No time server is currently configured."
 msgstr "اوس مهال د وخت هېڅ سرور نه دی تنظیم شوی."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -649,11 +663,17 @@ msgstr "د سیستم معلومات تازه کړي"
 msgid "Printing and scanning"
 msgstr "چاپ او اسکن کول"
 
+msgid "Checking printing and scanning…"
+msgstr "د چاپ او سکن کولو ارزونه…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "په دې سیسټم کې چاپ او اسکن کول نصب شوي نه دي."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "چاپ بند دی. هیڅ د چاپ خدمت نه چلېږي او هیڅ پرانیستی پورټ نشته."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "د چاپ خدمت روانه ده. له بیا پیل وروسته به بنده پاتې شي."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "چاپ په بوټ کې فعالېږي خو خدمت اوس نه چلېږي."
@@ -664,6 +684,7 @@ msgstr "هیڅ چاپګر نه دی تنظیم شوی"
 msgid "1 printer is configured"
 msgstr "1 چاپګر تنظیم شوی دی"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} چاپګرونه تنظیم شوي دي"
 
@@ -673,11 +694,16 @@ msgstr "هیڅ سکینر ونه موندل شو"
 msgid "1 scanner detected"
 msgstr "1 سکینر وموندل شو"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} سکینرونه وموندل شول"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "چاپ فعال دی، {printers}، {scanners}."
+
+msgid "Enable printing"
+msgstr "چاپ فعال کړئ"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -723,6 +749,7 @@ msgstr "ډیفالټ کړئ"
 msgid "Remove"
 msgstr "ړنګول"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -851,6 +878,10 @@ msgstr "د جوړه کولو غوښتنې تازه کړئ"
 msgid "Refresh status"
 msgstr "د حالت تازه کول"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight د جوړېدا PIN ونه لېږه."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -873,6 +904,7 @@ msgstr "Moonlight غیر فعال دی"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "د Moonlight د کارونې لپاره uflinux-rds-moonlight نصب کړئ."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "له {client} څخه د جوړې غوښتنه"
 
@@ -882,12 +914,14 @@ msgstr "PIN په Moonlight کې ښودل شوی"
 msgid "Enter client PIN"
 msgstr "د کلاینټ PIN دننه کړئ"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "د {client} مراجع لاسرسی لغوه کول"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "د لرې ډیسکټاپ خدمت په دې سیسټم کې نصب شوی نه دی."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "لرې ډیسکتاپ فعال دی او پر {port} درشل اړیکې مني."
 
@@ -988,6 +1022,7 @@ msgstr "د RemoteFX اجازه ورکړئ"
 msgid "Hardware acceleration"
 msgstr "د هارډویر چټکتیا"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "سخت‌افزايي کوډر وموندل شو: {device}."
 
@@ -1027,6 +1062,7 @@ msgstr "سیشن پای ته ورسوه"
 msgid "Native client"
 msgstr "اصلي پیرودونکی"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · نښلول شوی {since}"
 
@@ -1120,6 +1156,7 @@ msgstr "بیک انډ"
 msgid "GPU screen recorder"
 msgstr "د GPU پردې ثبتوونکی"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1149,6 +1186,48 @@ msgstr "د نیولو آله پرانیزئ"
 
 msgid "Start a screen recording"
 msgstr "د پردې ثبت پیل کړئ"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "د تورو بڼې او واټن نرمېږي"
+
+msgid "Adapt text to the display automatically"
+msgstr "متن په اتوماتيک ډول د ښودنې سره برابرېږي"
+
+msgid "Align letters to pixels for small text"
+msgstr "د کوچني متن توري له پېکسلونو سره برابرېږي"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "ليکنه"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "د بدلونونو د لیدلو لپاره ځینې کاریالونه باید بیا پرانیستل شي."
+
+msgid "Natural"
+msgstr "طبیعي"
+
+msgid "Balanced"
+msgstr "متوازن"
+
+msgid "Sharp"
+msgstr "تیز"
+
+msgid "Font rendering"
+msgstr "د لیکبڼې ښودنه"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "د متن کچ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "بياټاکل"
+
+msgid "Text preview"
+msgstr "د متن مخکتنه"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "ژر نسواري ثعلب د ټټر سپي له پاسه ټوپ وهي."
 
 msgid "Window snapping"
 msgstr "د کړکۍ نښلول"
@@ -1198,6 +1277,7 @@ msgstr "دا به ستاسو ځانګړي ترتیبونه له منځه یوس�
 msgid "Restore"
 msgstr "بیرته راوګرځوه"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "د {layout} انتخابونه"
 
@@ -1245,10 +1325,6 @@ msgstr "افقي ویشل"
 msgid "Position (%)"
 msgstr "موقعیت (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "بياټاکل"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "ترتیبات بدل شول. دا ایډیټر بیا پرانیزئ."
 
@@ -1270,7 +1346,9 @@ msgstr "د ننوتلو پرده"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "د ټولو لپاره پر ځایی او Moonlight ننوتلو پلي کېږي. د قلف خلاصول بیا هم اوسنی کارونکی ښيي."
+msgstr ""
+"د ټولو لپاره پر ځایی او Moonlight ننوتلو پلي کېږي. د قلف خلاصول بیا هم اوسنی "
+"کارونکی ښيي."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "د ننوتلو پر پرده د کارونکو حسابونه پټ کړئ"
@@ -1317,10 +1395,14 @@ msgstr "د حساب ډول"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "مدیران کولای شي سافټویرونه نصب کړي، کارونکي اداره کړي او د سیسټم تنظیمات بدل کړي."
+msgstr ""
+"مدیران کولای شي سافټویرونه نصب کړي، کارونکي اداره کړي او د سیسټم تنظیمات بدل "
+"کړي."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "معیاري کارونکي کولای شي له پليدنو کار واخلي او خپلې دوتنې او غوره‌توبونه اداره کړي."
+msgstr ""
+"معیاري کارونکي کولای شي له پليدنو کار واخلي او خپلې دوتنې او غوره‌توبونه "
+"اداره کړي."
 
 msgid "Reset Password"
 msgstr "پاسورډ بیا وټاکئ"
@@ -1331,7 +1413,9 @@ msgstr "کارونکی وړنګ کړئ…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "تر 31 کوچني تورو، عددونو، لاندې کرښو یا وېشونکو نښو پورې وکاروئ. په یوه توري یا لاندې کرښه یې پیل کړئ."
+msgstr ""
+"تر 31 کوچني تورو، عددونو، لاندې کرښو یا وېشونکو نښو پورې وکاروئ. په یوه توري "
+"یا لاندې کرښه یې پیل کړئ."
 
 msgid "That username is already taken."
 msgstr "دا د کارن نوم لا دمخه نیول شوی دی."
@@ -1346,7 +1430,9 @@ msgstr "د کور فولډر ړنګ کړئ"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "بنده یې پریږدئ ترڅو دوتنې په /home/.uflinux-removed/ کې پاتې شي او مدیر یې بېرته ترلاسه کړي."
+msgstr ""
+"بنده یې پریږدئ ترڅو دوتنې په /home/.uflinux-removed/ کې پاتې شي او مدیر یې "
+"بېرته ترلاسه کړي."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "تر 128 تورو پورې داسې نوم ولیکئ چې کامه یا دوه ټکي پکې نه وي."
@@ -1375,10 +1461,12 @@ msgstr "پاسورډونه سره سمون نه لري."
 msgid "The current password is too long."
 msgstr "اوسنی پاسورډ ډېر اوږد دی."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "د {user} په ړنګولو کې به د هغه د کور فولډر او پکې هر څه هم د تل لپاره ړنګ شي."
+msgstr ""
+"د {user} په ړنګولو کې به د هغه د کور فولډر او پکې هر څه هم د تل لپاره ړنګ شي."
 
 msgid "Permanently delete these files?"
 msgstr "دا دوتنې د تل لپاره ړنګ شي؟"
@@ -1386,6 +1474,7 @@ msgstr "دا دوتنې د تل لپاره ړنګ شي؟"
 msgid "Delete Files"
 msgstr "دوتنې ړنګ کړئ"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "مدیر کولای شي دوتنې له {path} څخه بېرته ترلاسه کړي."
 
@@ -1595,6 +1684,9 @@ msgstr "power-saver، balanced یا performance وټاکئ"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations off یا auto وټاکئ"
 
+msgid "Shown"
+msgstr "ښکاره"
+
 msgid "Choose boot-menu show or hide"
 msgstr "د بوټ‌مینو ښودل یا پټول وټاکئ"
 
@@ -1709,6 +1801,7 @@ msgstr "د کارونکي D-Bus سیشن نشته"
 msgid "Applications could not be loaded"
 msgstr "اپلیکیشنونه نشو پورته کېدای"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "تنظیمات پرانیستل نه شول: {error}"
 
@@ -1781,6 +1874,7 @@ msgstr "د اپلیکیشنونو لټون"
 msgid "Show 1 hidden icon"
 msgstr "۱ پټ آیکون وښیئ"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} پټې نښې وښیئ"
 
@@ -1790,6 +1884,7 @@ msgstr "د ټاسکبار لانچرونه نشو خوندي کیدلی"
 msgid "Application unavailable"
 msgstr "اپلېکېشن شتون نه لري"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} ونه موندل شو. د نښان د لرې کولو لپاره یې پر نښه ښي کلیک وکړئ."
 
@@ -1838,6 +1933,7 @@ msgstr "Bluetooth بند"
 msgid "Bluetooth on"
 msgstr "Bluetooth پر"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} نښلول شوي"
 
@@ -1863,6 +1959,7 @@ msgid "Starting…"
 msgstr "پیل کیږي…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "سافټویر  {time}"
 
@@ -1967,6 +2064,7 @@ msgid ""
 "package."
 msgstr "د تنظیماتو خدمت پیل کیدلی نه شو. د سیشن D-Bus او د خدمت بسته وګورئ."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "د ډیسکتاپ د اجازې استازی پیل نه شو: {error}"
 
@@ -2123,9 +2221,11 @@ msgstr "راډیو بند · د الوتکې حالت وګوره"
 msgid "No devices connected"
 msgstr "هیڅ وسایل نه دي نښلول شوي"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "نښلول شوي · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} وسیله نښلول شوې"
@@ -2140,6 +2240,7 @@ msgstr "ترلاسه کول بند کړه"
 msgid "Receive Files"
 msgstr "فایلونه ترلاسه کړه"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "له {device} سره جوړه کول"
 
@@ -2213,6 +2314,7 @@ msgstr "سرلیک او پیش‌ښودنه"
 msgid "Show"
 msgstr "وښایه"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "د وسیلې ماډل · {module}"
 
@@ -2246,11 +2348,20 @@ msgstr "وسیله هېره کړه"
 msgid "Send via Bluetooth"
 msgstr "د Bluetooth له لارې ولېږه"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "د {count} دوتنو لپاره جوړه شوې وسیله وټاکئ"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetooth فعال کړئ او لومړی یوه وسیله جوړه کړئ."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · چارج کېږي"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "وسیله نورې لاسر وړ نه ده"
@@ -2309,6 +2420,7 @@ msgstr "جوړه کول"
 msgid "Presets"
 msgstr "مخکیني تنظیمات"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "وروستی پیوستون · {time}"
 
@@ -2476,6 +2588,7 @@ msgstr "روښانتیا"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "هیڅ د کنټرول وړ شالید رڼا یا DDC/CI څرګندون نه وموندل شو."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2588,6 +2701,7 @@ msgstr "نښلون ناکام شو"
 msgid "Disconnected"
 msgstr "جلا شوی"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2613,6 +2727,7 @@ msgstr "تنظیمات باید د UTF-8 متن وي"
 msgid "The configuration file is too large"
 msgstr "د تنظیماتو دوتنه ډېره لویه ده"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2668,6 +2783,7 @@ msgstr "هیڅ Wi-Fi شبکې ونه موندل شوې"
 msgid "No wired connections"
 msgstr "هیڅ تار لرونکي اړیکې نشته"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} بله شبکه په لیست کې نشته"
@@ -2676,6 +2792,7 @@ msgstr[1] "{count} نورې شبکې په لیست کې نشته"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi تصدیق"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "له {network} سره ونښلوه"
 
@@ -2699,6 +2816,7 @@ msgstr "د خلاصې شبکې لپاره پاسورډ خالي پرېږده. د
 msgid "Connection"
 msgstr "اړیکه"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2774,6 +2892,7 @@ msgstr "اضافي لارې…"
 msgid "Forget this connection"
 msgstr "دا نښلونه هېر کړئ"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2848,12 +2967,14 @@ msgstr "میټریک"
 msgid "Remove route"
 msgstr "لاره لرې کړئ"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} د {gateway} له لارې · میټریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "د دې انټرفیس لپاره هیڅ فعالې لارې نشته."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2917,6 +3038,12 @@ msgid ""
 msgstr ""
 "له خوندي کولو وروسته، سکن کړئ او د نښلونو له لیست څخه کار اخیستلو سره "
 "ونښلوئ. ConnMan به نښلونه مدیریت کړي؛ iwd به خوندي شوی پروفایل ولولي."
+
+msgid "IP addresses"
+msgstr "د IP پتې"
+
+msgid "Link-local"
+msgstr "سیمه ییز تړاو"
 
 msgid "Power mode"
 msgstr "د بریښنا حالت"
@@ -3023,9 +3150,6 @@ msgstr "نامعلوم چارج"
 
 msgid "Power saver"
 msgstr "د بریښنا سپموونکی"
-
-msgid "Balanced"
-msgstr "متوازن"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3141,10 +3265,6 @@ msgstr "د فایل مدیر"
 msgid "files folders directory"
 msgstr "فایلونه، فولډرونه، ډایرکټوري"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "ليکنه"
-
 msgid "editor documents"
 msgstr "د ایډیټر اسناد"
 
@@ -3221,6 +3341,12 @@ msgstr "ننوتل پس منظرې انځورونه د ننوتلو پرده"
 
 msgid "theme dark light color scheme"
 msgstr "تیم تور روښانه د رنګونو طرحه"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "لیکبڼه متن نرمول هینټنګ طبیعي متوازن تېز"
+
+msgid "text scaling larger smaller fonts"
+msgstr "متن کچه لویه کوچنۍ لیکبڼې"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "د مېز پس منظر د مېز انځور یو رنګ عکس"
@@ -4773,6 +4899,12 @@ msgstr "لېږد ناسم دی"
 msgid "Invalid device preferences"
 msgstr "د وسیلې غوره‌توبونه ناسم دي"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "د متن کچ باید د 80% او 200% ترمنځ وي"
+
+msgid "Text settings are unavailable"
+msgstr "د متن امستنې شتون نه لري"
+
 msgid "XML nesting limit"
 msgstr "د XML د ځالې حد"
 
@@ -4873,12 +5005,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN شتون نه لري"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · محدود اړیکه"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "له {name} سره نښلېږي"
 
@@ -4888,18 +5023,23 @@ msgstr "غږ شتون نلري"
 msgid "Sound muted"
 msgstr "غږ"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "د غږ کچه {volume}٪"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "بیټرۍ {percent}٪ · په چارج کېدو"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "بیټرۍ {percent}٪ · په خاليېدو"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "بیټرۍ {percent}٪ · په بشپړ ډول چارҷ شوې"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "بیټرۍ {percent}٪ · نه چارج کیږي"
 
@@ -5343,6 +5483,9 @@ msgstr "د وسیلې پته د کارولو وړ نه دی"
 msgid "Choose a supported device address from the list"
 msgstr "له لیست څخه ملاتړ شوې د وسیلې پته وټاکئ"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "د چاپ خدمت ته د مدیر لاسرسی نه شو ورکولی"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS چاپګر رد کړ. پته وګورئ او بیا هڅه وکړئ."
 
@@ -5399,7 +5542,8 @@ msgstr "حساب تازه نه شو. د کارونکو لیست وګورئ او 
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "د کور فولډر په خوندي ډول نه شي انتقالیدای. له مدیر وغواړئ چې و یې وګوري."
+msgstr ""
+"د کور فولډر په خوندي ډول نه شي انتقالیدای. له مدیر وغواړئ چې و یې وګوري."
 
 msgid "Another account change is in progress."
 msgstr "د حساب بل بدلون پرمخ ځي."

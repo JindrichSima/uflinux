@@ -495,14 +495,17 @@ msgstr "↑↓ Mugitu · Enter Hautatu · Esc Utzi"
 msgid "Keyboard layout unavailable"
 msgstr "Teklatu-disposizioa ez dago eskuragarri"
 
+msgid "Continue offline"
+msgstr "Jarraitu linean gabe"
+
+msgid "Continue"
+msgstr "Jarraitu"
+
 msgid "Connect to a network"
 msgstr "Konektatu sare batera"
 
 msgid "Network"
 msgstr "Sarea"
-
-msgid "Continue offline"
-msgstr "Jarraitu linean gabe"
 
 msgid "Try UFlinux"
 msgstr "Saiatu UFlinux"
@@ -521,6 +524,12 @@ msgstr "Itzuli instalatzailera"
 
 msgid "Power"
 msgstr "Energia"
+
+msgid "Network setup"
+msgstr "Sarearen konfigurazioa"
+
+msgid "Connecting…"
+msgstr "Konektatzen…"
 
 msgid "Regional preview"
 msgstr "Eremuko aurrebista"
@@ -627,9 +636,6 @@ msgstr "VPN konektaketa"
 msgid "Connected"
 msgstr "Konektatuta"
 
-msgid "Connecting…"
-msgstr "Konektatzen…"
-
 msgid "Connection failed"
 msgstr "Konexioak huts egin du"
 
@@ -639,6 +645,7 @@ msgstr "Deskonektatuta"
 msgid "Remove"
 msgstr "Kendu"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -667,6 +674,7 @@ msgstr "Konfigurazioak UTF-8 testua izan behar du"
 msgid "The configuration file is too large"
 msgstr "Konfigurazio-fitxategia handiegia da"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -731,6 +739,7 @@ msgstr "Ez da Wi-Fi sare bat ere aurkitu"
 msgid "No wired connections"
 msgstr "Ez dago kablezko konektaketarik"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} sare gehiago ez dago zerrendatuta"
@@ -739,6 +748,7 @@ msgstr[1] "{count} sare gehiago ez daude zerrendatuta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikazioa"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Konektatu {network}-ra"
 
@@ -760,6 +770,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Konexioa"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -837,6 +848,7 @@ msgstr "Bide gehigarriak…"
 msgid "Forget this connection"
 msgstr "Ahaztu konektatze hau"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -912,12 +924,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Kendu bidea"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} bidez · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ez dago bide aktiborik interfaze honetarako."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1091,6 +1105,12 @@ msgstr "Aukeratu energia aurreztea, orekatua edo errendimendua"
 msgid "Choose mitigations off or auto"
 msgstr "Aukeratu off edo auto mitigations-erako"
 
+msgid "Shown"
+msgstr "Erakutsita"
+
+msgid "Hidden"
+msgstr "Ezkutua"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Aukeratu abio-menua erakustea edo ezkutatzea"
 
@@ -1113,12 +1133,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Soinua ez dago erabilgarri"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektibitate mugatua"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}(e)ra konektatzen"
 
@@ -1128,21 +1151,26 @@ msgstr "Audioa ez dago erabilgarri"
 msgid "Sound muted"
 msgstr "Soinua"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Bolumena {volume}%"
 
 msgid "External power"
 msgstr "Kanpoko energia"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · kargatzen"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · deskargatzen"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · guztiz kargatuta"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · ez da kargatzen"
 
@@ -1601,6 +1629,9 @@ msgstr "Gailu-helbidea ezin da erabili"
 msgid "Choose a supported device address from the list"
 msgstr "Aukeratu onartutako gailu-helbide bat zerrendatik"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Ezin izan da inprimatze-zerbitzuari administratzaile-baimena eman"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
 "CUPS-ek inprimagailua baztertu du. Egiaztatu helbidea eta saiatu berriro."
@@ -1648,24 +1679,32 @@ msgid "Invalid account request."
 msgstr "Kontu-eskaera baliogabea."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Erabiltzaile hau saioan dago edo exekutatzen ari diren zereginak ditu. Amaitu bere saioa lehenik."
+msgstr ""
+"Erabiltzaile hau saioan dago edo exekutatzen ari diren zereginak ditu. "
+"Amaitu bere saioa lehenik."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Kontu hau aldatu da. Ireki berriro eta saiatu berriro."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Ezin izan da kontua eguneratu. Egiaztatu erabiltzaileen zerrenda eta saiatu berriro."
+msgstr ""
+"Ezin izan da kontua eguneratu. Egiaztatu erabiltzaileen zerrenda eta saiatu "
+"berriro."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Karpeta nagusia ezin da modu seguruan lekualdatu. Eskatu administratzaile bati egiaztatzeko."
+msgstr ""
+"Karpeta nagusia ezin da modu seguruan lekualdatu. Eskatu administratzaile "
+"bati egiaztatzeko."
 
 msgid "Another account change is in progress."
 msgstr "Beste kontu-aldaketa bat abian da."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Ezin izan da zure pasahitza aldatu. Egiaztatu uneko pasahitza eta saiatu berriro."
+msgstr ""
+"Ezin izan da zure pasahitza aldatu. Egiaztatu uneko pasahitza eta saiatu "
+"berriro."
 
 msgid "The new password was rejected."
 msgstr "Pasahitz berria baztertu da."
@@ -1675,13 +1714,16 @@ msgstr "Erabiltzaile-izen hori edo karpeta nagusia jada existitzen da."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Ezin duzu zure kontua kendu, ezta zu zeu administratzaile izateari utzi ere."
+msgstr ""
+"Ezin duzu zure kontua kendu, ezta zu zeu administratzaile izateari utzi ere."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Utzi saioa has dezakeen administratzaile bat gutxienez."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Erabiltzailea kendu da, baina fitxategi batzuk /home/.uflinux-removed/ karpetan geratzen dira."
+msgstr ""
+"Erabiltzailea kendu da, baina fitxategi batzuk /home/.uflinux-removed/ "
+"karpetan geratzen dira."
 
 msgid "Install UFlinux on this computer"
 msgstr "Instalatu UFlinux ordenagailu honetan"
@@ -1736,9 +1778,6 @@ msgstr "Instalatu UFlinux ordenagailu honetan"
 #~ msgstr ""
 #~ "Ezarpenak aktibo daude beste kontsola batean. Amaitu han edo itzuli Ongi "
 #~ "etorri pantailara."
-
-#~ msgid "Continue"
-#~ msgstr "Jarraitu"
 
 #~ msgid "Getting ready"
 #~ msgstr "Prestatzen"

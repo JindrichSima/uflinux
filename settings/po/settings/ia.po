@@ -132,7 +132,9 @@ msgstr "Salvar"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Totes pote vider iste imagine al accesso local e de Moonlight. Un copia es salvate in iste dispositivo."
+msgstr ""
+"Totes pote vider iste imagine al accesso local e de Moonlight. Un copia es "
+"salvate in iste dispositivo."
 
 msgid "Choose Picture…"
 msgstr "Eliger imagine…"
@@ -258,6 +260,7 @@ msgstr "Iste profilo es pro un altere monitor"
 msgid "Restore monitor profile?"
 msgstr "Restaurar le profilo del monitor?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "{applied} controllos applicate ante que le restauration haltava. {error}"
@@ -334,6 +337,7 @@ msgstr "Remover le conductor e retornar al nucleo standard"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Nulle carta graphic NVIDIA ha essite detectate in iste machina."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -348,6 +352,7 @@ msgstr ""
 "Un carta graphic NVIDIA ha essite detectate, ma non es publicate alcun "
 "conductor NVIDIA pro iste computer."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -368,21 +373,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Le conductor es installate. Reinitia pro finir."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " sur {count} carta graphic"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " sur {count} cartas graphic"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Le driver NVIDIA{version} es in uso{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Le conductor es installate ma su modulos de nucleo non es cargate."
 
+#, rust-format
 msgid " version {version}"
 msgstr " version {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Cartas que debe remaner con nouveau: {ids}."
 
@@ -464,9 +474,11 @@ msgstr "Le proxime reinitio saltara le menu."
 msgid "The boot entries could not be read."
 msgstr "Impossibile leger le entratas de initio."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Configurate: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -474,6 +486,7 @@ msgstr ""
 "Configurate: {state}. Le systema continua a functionar con le solutiones "
 "alternative {running}; reinitia pro applicar le cambio."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -543,6 +556,7 @@ msgstr "Servitores de rete e de reserva"
 msgid "No time server is currently configured."
 msgstr "Nulle servitor de tempore es configurate actualmente."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -665,6 +679,9 @@ msgstr "Actualisar le information del systema"
 msgid "Printing and scanning"
 msgstr "Imprimitation e scan"
 
+msgid "Checking printing and scanning…"
+msgstr "Verification de imprimition e scansion…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Le imprimitura e le scan non es installate in iste systema."
 
@@ -672,6 +689,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Le imprimitura es deactivate. Nulle servicio de imprimitura es in execution "
 "e nulle porta es aperte."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Le imprimition es active. Illa remanera disactivate post le reinitio."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -684,6 +704,7 @@ msgstr "nulle imprimitor es configurate"
 msgid "1 printer is configured"
 msgstr "1 imprimitor es configurate"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} imprimitores es configurate"
 
@@ -693,11 +714,16 @@ msgstr "nulle scanner detegite"
 msgid "1 scanner detected"
 msgstr "1 scanner detegite"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} scanners detegite"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Imprimition active, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Activare stampationem"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -747,6 +773,7 @@ msgstr "Facer predefinite"
 msgid "Remove"
 msgstr "Remover"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -880,6 +907,10 @@ msgstr "Actualisar le petitiones de appariamento"
 msgid "Refresh status"
 msgstr "Actualisar le stato"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight non retornava un PIN de association."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -902,6 +933,7 @@ msgstr "Moonlight es disactivate"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installa uflinux-rds-moonlight pro usar Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Requesta de association de {client}"
 
@@ -911,12 +943,14 @@ msgstr "PIN monstrate in Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN del cliente Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Revocar le cliente {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Le servicio de scriptorio remote non es installate in iste systema."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Scriptorio remote es activate e accepta connexiones sur le porta {port}."
@@ -1020,6 +1054,7 @@ msgstr "Permitter RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Acceleration de hardware"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Codificator hardware detectate: {device}."
 
@@ -1061,6 +1096,7 @@ msgstr "Finir le session"
 msgid "Native client"
 msgstr "Cliente native"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · connectite desde {since}"
 
@@ -1159,6 +1195,7 @@ msgstr "Servitor de fundo"
 msgid "GPU screen recorder"
 msgstr "Registrator de schermo GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1191,6 +1228,48 @@ msgstr "Aperir le instrumento de captura"
 
 msgid "Start a screen recording"
 msgstr "Initiar un registration de schermo"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Lisar formas e spatiation del litteras"
+
+msgid "Adapt text to the display automatically"
+msgstr "Adaptar le texto al le schermo automaticamente"
+
+msgid "Align letters to pixels for small text"
+msgstr "Alignar litteras al pixeles pro texto parve"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Texto"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Alcun applicationes debe esser reaperite pro monstrar le cambios."
+
+msgid "Natural"
+msgstr "Natural"
+
+msgid "Balanced"
+msgstr "Balanciate"
+
+msgid "Sharp"
+msgstr "Acute"
+
+msgid "Font rendering"
+msgstr "Rendering del typo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Dimension del texto"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "Reinitialisar"
+
+msgid "Text preview"
+msgstr "Previsualisation del texto"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Le vulpe brun e rapide salta super le can pigre."
 
 msgid "Window snapping"
 msgstr "Ajustamento de fenestras"
@@ -1240,6 +1319,7 @@ msgstr "Isto removera tu dispositiones personalisate."
 msgid "Restore"
 msgstr "Restaurar"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Optiones de {layout}"
 
@@ -1288,10 +1368,6 @@ msgstr "Divider horizontalmente"
 msgid "Position (%)"
 msgstr "Position (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "Reinitialisar"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Dispositiones cambiate. Reapri iste editor."
 
@@ -1313,7 +1389,9 @@ msgstr "Schermo de accesso"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Se applica al accesso local e de Moonlight pro totes. Le disblocamento monstra ancora le usator actual."
+msgstr ""
+"Se applica al accesso local e de Moonlight pro totes. Le disblocamento "
+"monstra ancora le usator actual."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Celar le contos de usatores sur le schermo de accesso"
@@ -1359,10 +1437,14 @@ msgstr "Typo de conto"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Le administratores pote installar software, gerer usatores e cambiar le parametros del systema."
+msgstr ""
+"Le administratores pote installar software, gerer usatores e cambiar le "
+"parametros del systema."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Le usatores de typo Norma pote usar applicationes e gerer lor proprie files e preferentias."
+msgstr ""
+"Le usatores de typo Norma pote usar applicationes e gerer lor proprie files "
+"e preferentias."
 
 msgid "Reset Password"
 msgstr "Reinitialisar contrasigno"
@@ -1373,7 +1455,9 @@ msgstr "Remover usator…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Usa usque 31 litteras minuscul, cifras, underscores o hyphenes. Comencia con un littera o un underscore."
+msgstr ""
+"Usa usque 31 litteras minuscul, cifras, underscores o hyphenes. Comencia con "
+"un littera o un underscore."
 
 msgid "That username is already taken."
 msgstr "Iste nomine de usator jam es usate."
@@ -1388,7 +1472,9 @@ msgstr "Deler le dossier initial"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Lassa disactivate pro retener le files in /home/.uflinux-removed/, ubi un administrator pote recuperar los."
+msgstr ""
+"Lassa disactivate pro retener le files in /home/.uflinux-removed/, ubi un "
+"administrator pote recuperar los."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Scribe un nomine de usque 128 characteres sin commas ni duo punctos."
@@ -1417,10 +1503,13 @@ msgstr "Le contrasignos non coincide."
 msgid "The current password is too long."
 msgstr "Le contrasigno actual es troppo longe."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Remover {user} delera anque definitivamente lor dossier initial e toto in illo."
+msgstr ""
+"Remover {user} delera anque definitivamente lor dossier initial e toto in "
+"illo."
 
 msgid "Permanently delete these files?"
 msgstr "Deler iste files definitivamente?"
@@ -1428,6 +1517,7 @@ msgstr "Deler iste files definitivamente?"
 msgid "Delete Files"
 msgstr "Deler files"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Un administrator pote recuperar le files de {path}."
 
@@ -1641,6 +1731,10 @@ msgstr "Selige power-saver, balanced o performance"
 msgid "Choose mitigations off or auto"
 msgstr "Selige off o auto pro mitigations"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Shown"
+msgstr "Monstrate"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Selige monstrar o celar le menu de boot"
 
@@ -1756,6 +1850,7 @@ msgstr "Nulle session D-Bus de usator es disponibile"
 msgid "Applications could not be loaded"
 msgstr "Le applicationes non poteva esser cargate"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Impossibile aperir le Configurationes: {error}"
 
@@ -1834,6 +1929,7 @@ msgstr "Recercar applicationes"
 msgid "Show 1 hidden icon"
 msgstr "Monstrar 1 icone celate"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Monstrar {count} iconas celate"
 
@@ -1843,6 +1939,7 @@ msgstr "Impossibile salveguardar le lanceatores del barra de cargas"
 msgid "Application unavailable"
 msgstr "Application indisponibile"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Impossibile trovar {id}. Clicca con le button dextere sur su icone pro "
@@ -1893,6 +1990,7 @@ msgstr "Bluetooth deactivate"
 msgid "Bluetooth on"
 msgstr "Bluetooth activate"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} connectite"
 
@@ -1918,6 +2016,7 @@ msgstr "Pausar le inscription"
 msgid "Starting…"
 msgstr "Initiante…"
 
+#, rust-format
 msgid "Software  {time}"
 msgstr "Software  {time}"
 
@@ -2031,6 +2130,7 @@ msgstr ""
 "Le servicio de parametros non poteva initiar. Verifica le D-Bus de session e "
 "le pacchetto del servicio."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Impossibile initiar le agente de autorisation del scriptorio: {error}"
 
@@ -2188,9 +2288,11 @@ msgstr "Radio off · verificar modo avion"
 msgid "No devices connected"
 msgstr "Nulle apparatos connectite"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Connectite · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} apparato connectite"
@@ -2205,6 +2307,7 @@ msgstr "Stoppar le reception"
 msgid "Receive Files"
 msgstr "Reciper files"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Appariamento con {device}"
 
@@ -2280,6 +2383,7 @@ msgstr "Titulo e previsualisation"
 msgid "Show"
 msgstr "Monstrar"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Modulo de apparato · {module}"
 
@@ -2313,11 +2417,20 @@ msgstr "Oblidar le apparato"
 msgid "Send via Bluetooth"
 msgstr "Mitter via Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Selige un dispositivo associate pro {count} file(s)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Activar Bluetooth e appariar un apparato prime."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · in carga"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Le apparato non es plus disponibile"
@@ -2376,6 +2489,7 @@ msgstr "Par"
 msgid "Presets"
 msgstr "Preconfigurations"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Ultime connexion · {time}"
 
@@ -2548,6 +2662,7 @@ msgid "No controllable backlight or DDC/CI display detected."
 msgstr ""
 "Nulle lumine de retroillumination controllabile o monitor DDC/CI detectate."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2665,6 +2780,7 @@ msgstr "Falleva le connexion"
 msgid "Disconnected"
 msgstr "Disconectate"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2690,6 +2806,7 @@ msgstr "Le configuration debe esser texto UTF-8"
 msgid "The configuration file is too large"
 msgstr "Le file de configuration es troppo grande"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2747,6 +2864,7 @@ msgstr "Nulle retes Wi-Fi trovate"
 msgid "No wired connections"
 msgstr "Nulle connectiones filate"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rete additional non es listate"
@@ -2755,6 +2873,7 @@ msgstr[1] "{count} retes additional non es listate"
 msgid "Wi-Fi authentication"
 msgstr "Authentication Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Connecter a {network}"
 
@@ -2780,6 +2899,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Connection"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2856,6 +2976,7 @@ msgstr "Rutas additional…"
 msgid "Forget this connection"
 msgstr "Oblidar iste connection"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2931,12 +3052,14 @@ msgstr "Metrica"
 msgid "Remove route"
 msgstr "Remover rota"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrica {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nulle rotas active pro iste interfacie."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3000,6 +3123,12 @@ msgid ""
 msgstr ""
 "Poste salvar, scanner e connecter usante le lista de connectiones. ConnMan "
 "gevera le connection; iwd lege le profilo protectite."
+
+msgid "IP addresses"
+msgstr "Adresses IP"
+
+msgid "Link-local"
+msgstr "Ligamine local"
 
 msgid "Power mode"
 msgstr "Modo de energia"
@@ -3112,9 +3241,6 @@ msgstr "Carga incognite"
 
 msgid "Power saver"
 msgstr "Economia de potentia"
-
-msgid "Balanced"
-msgstr "Balanciate"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3236,10 +3362,6 @@ msgstr "Gestor de files"
 msgid "files folders directory"
 msgstr "files directorios"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Texto"
-
 msgid "editor documents"
 msgstr "editor documentos"
 
@@ -3308,13 +3430,21 @@ msgid "manage add remove user accounts administrator standard role"
 msgstr "gerer adder remover contos de usatores administrator norma rol"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "accesso confidentialitate celar contos nomine de usator schermo blocate Moonlight"
+msgstr ""
+"accesso confidentialitate celar contos nomine de usator schermo blocate "
+"Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "accesso fondos de murus imagines schermo de accesso"
 
 msgid "theme dark light color scheme"
 msgstr "thema obscur lucide schema de colores"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "typo texto lisar hinting natural balanciate acute"
+
+msgid "text scaling larger smaller fonts"
+msgstr "texto scalamento major minor typos"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "papel de pariete desktop imagine color solid photo"
@@ -4880,6 +5010,12 @@ msgstr "Transferimento invalide"
 msgid "Invalid device preferences"
 msgstr "Preferentias del dispositivo invalide"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Le dimension del texto debe esser inter 80% e 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Parametros de texto indisponibile"
+
 msgid "XML nesting limit"
 msgstr "Limite de imbrication XML"
 
@@ -4984,12 +5120,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN non es disponibile"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · connectivitate limitate"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Connectente a {name}"
 
@@ -4999,18 +5138,23 @@ msgstr "Audio non disponibile"
 msgid "Sound muted"
 msgstr "Sono"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteria {percent}% · in carga"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteria {percent}% · in descarga"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteria {percent}% · completemente cargate"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteria {percent}% · non se carga"
 
@@ -5462,6 +5606,9 @@ msgstr "Le adresse del dispositivo non es usabile"
 msgid "Choose a supported device address from the list"
 msgstr "Selige un adresse de dispositivo supportate del lista"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Impossibile conceder accesso de administrator al le servicio de imprimition"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS ha rejectate le imprimente. Verifica le adresse e tenta de novo."
 
@@ -5508,24 +5655,32 @@ msgid "Invalid account request."
 msgstr "Requesta de conto invalide."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Iste usator ha aperite un session o ha taskos in execution. Disconnecta le session de iste usator primo."
+msgstr ""
+"Iste usator ha aperite un session o ha taskos in execution. Disconnecta le "
+"session de iste usator primo."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Iste conto ha cambiate. Reaperi lo e proba de novo."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Impossibile actualisar le conto. Verifica le lista de usatores e proba de novo."
+msgstr ""
+"Impossibile actualisar le conto. Verifica le lista de usatores e proba de "
+"novo."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Le dossier initial non pote esser movite con securitate. Prega un administrator de verificar lo."
+msgstr ""
+"Le dossier initial non pote esser movite con securitate. Prega un "
+"administrator de verificar lo."
 
 msgid "Another account change is in progress."
 msgstr "Un altere modification de conto es in progresso."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Impossibile cambiar tu contrasigno. Verifica tu contrasigno actual e proba de novo."
+msgstr ""
+"Impossibile cambiar tu contrasigno. Verifica tu contrasigno actual e proba "
+"de novo."
 
 msgid "The new password was rejected."
 msgstr "Le nove contrasigno esseva rejectate."
@@ -5535,13 +5690,16 @@ msgstr "Iste nomine de usator o dossier initial jam existe."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Tu non pote remover tu conto ni relinquer tu proprie accesso de administrator."
+msgstr ""
+"Tu non pote remover tu conto ni relinquer tu proprie accesso de "
+"administrator."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Mantene al minus un administrator que pote acceder."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Le usator esseva removite, ma alcun files remane in /home/.uflinux-removed/."
+msgstr ""
+"Le usator esseva removite, ma alcun files remane in /home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Gestionar le rete UFlinux, le monitores, le audio e le preferentias"
@@ -5571,19 +5729,25 @@ msgid "Manage local user accounts"
 msgstr "Gerer le contos de usatores local"
 
 msgid "Administrator approval is required to manage local user accounts"
-msgstr "Le approbation de un administrator es requerite pro gerer le contos de usatores local"
+msgstr ""
+"Le approbation de un administrator es requerite pro gerer le contos de "
+"usatores local"
 
 msgid "Change the sign-in background"
 msgstr "Cambiar le fundo del schermo de accesso"
 
 msgid "Administrator approval is required to change the sign-in background"
-msgstr "Le approbation de un administrator es requerite pro cambiar le fundo del schermo de accesso"
+msgstr ""
+"Le approbation de un administrator es requerite pro cambiar le fundo del "
+"schermo de accesso"
 
 msgid "Change sign-in screen privacy"
 msgstr "Cambiar le confidentialitate del schermo de accesso"
 
 msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Authentication es requerite pro cambiar le confidentialitate del schermo de accesso"
+msgstr ""
+"Authentication es requerite pro cambiar le confidentialitate del schermo de "
+"accesso"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

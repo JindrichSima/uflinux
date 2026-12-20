@@ -117,7 +117,8 @@ msgid "Sign-in background"
 msgstr "Fon ekran koneksyon"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Chwazi yon imaj PNG, JPEG oswa WebP ki pa depase 32 MiB ak 16 megapiksèl."
+msgstr ""
+"Chwazi yon imaj PNG, JPEG oswa WebP ki pa depase 32 MiB ak 16 megapiksèl."
 
 msgid "Save"
 msgstr "Sove"
@@ -125,7 +126,9 @@ msgstr "Sove"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Tout moun ka wè imaj sa a nan koneksyon lokal ak Moonlight. Yo kenbe yon kopi sou aparèy sa a."
+msgstr ""
+"Tout moun ka wè imaj sa a nan koneksyon lokal ak Moonlight. Yo kenbe yon "
+"kopi sou aparèy sa a."
 
 msgid "Choose Picture…"
 msgstr "Chwazi imaj…"
@@ -248,6 +251,7 @@ msgstr "Pwofil sa a pou yon lòt monitè"
 msgid "Restore monitor profile?"
 msgstr "Retabli pwofil monitè a?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "{applied} kontwòl te aplike anvan restorasyon an sispann. {error}"
 
@@ -321,6 +325,7 @@ msgstr "Retire pilòt la epi tounen nan nwayo estanda a"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Yo pa t detekte okenn kat grafik NVIDIA nan machin sa a."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -335,6 +340,7 @@ msgstr ""
 "Yo detekte yon kat grafik NVIDIA, men pa gen okenn drivè NVIDIA pibliye pou "
 "òdinatè sa a."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -354,21 +360,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Drivè a enstale. Redemare pou fini."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " sou {count} kat grafik"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " sou {count} kat grafik"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Pilòt NVIDIA{version} lan nan itilizasyon{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Drivè a enstale men modil nwayo li yo pa chaje."
 
+#, rust-format
 msgid " version {version}"
 msgstr " vèsyon {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kat ki dwe rete sou nouveau: {ids}."
 
@@ -446,9 +457,11 @@ msgstr "Pwochen redemaraj la ap sote meni a."
 msgid "The boot entries could not be read."
 msgstr "Pa t kapab li antre demaraj yo."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Konfigire: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -456,6 +469,7 @@ msgstr ""
 "Konfigire: {state}. Sistèm nan toujou ap fonksyone ak detounman yo "
 "{running}; rekòmanse pou aplike chanjman an."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Konfigire: {state}. Sistèm nan ap fonksyone ak detounman yo {running}."
@@ -523,6 +537,7 @@ msgstr "Sèvè rezo ak sèvè sekou"
 msgid "No time server is currently configured."
 msgstr "Pa gen sèvè lè ki konfigire kounye a."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -641,6 +656,9 @@ msgstr "Ranfrèshi enfòmasyon sistèm nan"
 msgid "Printing and scanning"
 msgstr "Enprime ak eskane"
 
+msgid "Checking printing and scanning…"
+msgstr "N ap verifye enprime ak eskane…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Enprime ak eskane pa enstale sou sistèm sa a."
 
@@ -648,6 +666,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Enprime a dezaktive. Pa gen okenn sèvis enprime k ap kouri e pa gen okenn pò "
 "ki louvri."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Enprime a ap mache. L ap rete dezaktive apre redemaraj."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Enprime a aktive nan demaraj men sèvis la pa kouri kounye a."
@@ -658,6 +679,7 @@ msgstr "pa gen okenn enprimant konfigire"
 msgid "1 printer is configured"
 msgstr "1 enprimant konfigire"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} enprimant konfigire"
 
@@ -667,11 +689,16 @@ msgstr "pa gen okenn eskana detekte"
 msgid "1 scanner detected"
 msgstr "1 eskana detekte"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} eskana detekte"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Sèvis enpresyon an aktive, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Aktive enprimant"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -716,6 +743,7 @@ msgstr "Fè l pa defo"
 msgid "Remove"
 msgstr "Retire"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -846,6 +874,10 @@ msgstr "Ranfrèch demann apèyeman"
 msgid "Refresh status"
 msgstr "Rafrechi estat la"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight pa t bay yon PIN akoupleman."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -868,6 +900,7 @@ msgstr "Moonlight dezaktive"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Enstale uflinux-rds-moonlight pou itilize Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Demann makònen ki soti nan {client}"
 
@@ -877,12 +910,14 @@ msgstr "PIN ki parèt nan Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN kliyan Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Retire kliyan {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Sèvis Desktop Distans lan pa enstale sou sistèm sa a."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Biwo a distans lan aktive, l ap aksepte koneksyon sou pò {port}."
 
@@ -983,6 +1018,7 @@ msgstr "Pèmèt RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Akselerasyon materyèl"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Ankodè materyèl detekte: {device}."
 
@@ -1022,6 +1058,7 @@ msgstr "Fini sesyon an"
 msgid "Native client"
 msgstr "Kliyan natifnatal"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · konekte pandan {since}"
 
@@ -1113,6 +1150,7 @@ msgstr "Sèvis dèyè aplikasyon an"
 msgid "GPU screen recorder"
 msgstr "Anrejistè ekran GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} fòma imaj, {codecs} kodèk, {containers} resipyan"
@@ -1141,6 +1179,45 @@ msgstr "Louvri zouti kapti a"
 
 msgid "Start a screen recording"
 msgstr "Kòmanse yon anrejistreman ekràn"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Douse fòm ak entèval lèt yo"
+
+msgid "Adapt text to the display automatically"
+msgstr "Ajiste tekst la otomatikman pou ekran an"
+
+msgid "Align letters to pixels for small text"
+msgstr "Aliniye lèt yo ak piksèl pou ti tekst"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Fòk ou rerouvri kèk aplikasyon pou montre chanjman yo."
+
+msgid "Natural"
+msgstr "Natirèl"
+
+msgid "Balanced"
+msgstr "Ekilibre"
+
+msgid "Sharp"
+msgstr "File"
+
+msgid "Font rendering"
+msgstr "Rendu poliss"
+
+msgid "Text size"
+msgstr "Gwosè tèks"
+
+msgid "Reset"
+msgstr "Reyajiste"
+
+msgid "Text preview"
+msgstr "Apèsi sou tekst"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Ren mawon ki prese a sote pa-dessus chen pare a."
 
 msgid "Window snapping"
 msgstr "Koleman fenèt"
@@ -1188,6 +1265,7 @@ msgstr "Sa ap retire dizèn pèsonèl ou yo."
 msgid "Restore"
 msgstr "Retabli"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "Opsyon {layout}"
 
@@ -1235,9 +1313,6 @@ msgstr "Divize orizontal"
 msgid "Position (%)"
 msgstr "Pozisyon (%)"
 
-msgid "Reset"
-msgstr "Reyajiste"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Dizèn yo chanje. Rouvri editè sa a."
 
@@ -1259,7 +1334,9 @@ msgstr "Ekran koneksyon"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Sa aplike pou koneksyon lokal ak Moonlight pou tout moun. Dezblokaj la ap toujou montre itilizatè aktyèl la."
+msgstr ""
+"Sa aplike pou koneksyon lokal ak Moonlight pou tout moun. Dezblokaj la ap "
+"toujou montre itilizatè aktyèl la."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Kache kont itilizatè yo sou ekran koneksyon an"
@@ -1305,10 +1382,14 @@ msgstr "Tip kont"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administratè yo ka enstale lojisyèl, jere itilizatè yo epi chanje paramèt sistèm nan."
+msgstr ""
+"Administratè yo ka enstale lojisyèl, jere itilizatè yo epi chanje paramèt "
+"sistèm nan."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Itilizatè estanda yo ka sèvi ak aplikasyon epi jere pwòp fichye ak preferans yo."
+msgstr ""
+"Itilizatè estanda yo ka sèvi ak aplikasyon epi jere pwòp fichye ak preferans "
+"yo."
 
 msgid "Reset Password"
 msgstr "Reyinisyalize modpas"
@@ -1319,7 +1400,9 @@ msgstr "Retire itilizatè…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Sèvi ak 31 lèt miniskil, chif, senbòl anba oswa tiya maksimòm. Kòmanse ak yon lèt oswa yon senbòl anba."
+msgstr ""
+"Sèvi ak 31 lèt miniskil, chif, senbòl anba oswa tiya maksimòm. Kòmanse ak "
+"yon lèt oswa yon senbòl anba."
 
 msgid "That username is already taken."
 msgstr "Non itilizatè sa a deja pran."
@@ -1333,7 +1416,9 @@ msgstr "Efase dosye kay la"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Kite l dezaktive pou fichye yo rete nan /home/.uflinux-removed/ pou yon administratè ka rekiperè yo."
+msgstr ""
+"Kite l dezaktive pou fichye yo rete nan /home/.uflinux-removed/ pou yon "
+"administratè ka rekiperè yo."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Antre yon non ki gen 128 karaktè maksimòm, san vigil ni de-pwen."
@@ -1362,6 +1447,7 @@ msgstr "Modpas yo pa menm."
 msgid "The current password is too long."
 msgstr "Modpas aktyèl la twò long."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1373,6 +1459,7 @@ msgstr "Efase fichye sa yo nèt?"
 msgid "Delete Files"
 msgstr "Efase fichye"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Yon administratè ka rekiperè fichye yo nan {path}."
 
@@ -1580,6 +1667,9 @@ msgstr "Chwazi power-saver, balanced oswa performance"
 msgid "Choose mitigations off or auto"
 msgstr "Chwazi off oswa auto pou mitigations"
 
+msgid "Shown"
+msgstr "Afiche"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Chwazi montre oswa kache meni demaraj la"
 
@@ -1694,6 +1784,7 @@ msgstr "Pa gen okenn sesyon D-Bus itilizatè ki disponib"
 msgid "Applications could not be loaded"
 msgstr "Pa t kapab chaje aplikasyon yo"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Pa t kapab ouvri Paramèt yo: {error}"
 
@@ -1767,6 +1858,7 @@ msgstr "Chèche aplikasyon"
 msgid "Show 1 hidden icon"
 msgstr "Montre 1 ikon kache"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Montre {count} ikon kache"
 
@@ -1776,6 +1868,7 @@ msgstr "Pa t ka sove lansè barè tache a"
 msgid "Application unavailable"
 msgstr "Aplikasyon an pa disponib"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "Pa t kapab jwenn {id}. Klike dwat sou ikòn li pou detache li."
 
@@ -1824,6 +1917,7 @@ msgstr "Bluetooth dezaktive"
 msgid "Bluetooth on"
 msgstr "Bluetooth aktive"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} konekte"
 
@@ -1848,6 +1942,7 @@ msgstr "Poze anrejistreman an"
 msgid "Starting…"
 msgstr "Ap kòmanse…"
 
+#, rust-format
 msgid "Software  {time}"
 msgstr "Lojisyèl  {time}"
 
@@ -1953,6 +2048,7 @@ msgid ""
 msgstr ""
 "Sèvis paramèt la pa t kapab demare. Tcheke D-Bus sesyon an ak pakè sèvis la."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Pa t kapab kòmanse ajan otorizasyon biwo a: {error}"
 
@@ -2109,9 +2205,11 @@ msgstr "Radio fèmen · tcheke mòd avyon"
 msgid "No devices connected"
 msgstr "Pa gen okenn aparèy konekte"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Konekte · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} aparèy konekte"
@@ -2125,6 +2223,7 @@ msgstr "Kanpe Resevwa"
 msgid "Receive Files"
 msgstr "Resevwa Fichye"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "N ap fè appèying ak {device}"
 
@@ -2198,6 +2297,7 @@ msgstr "Tit ak aperçu"
 msgid "Show"
 msgstr "Montre"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Mòdil aparèy · {module}"
 
@@ -2231,11 +2331,20 @@ msgstr "Oubliye Aparèy"
 msgid "Send via Bluetooth"
 msgstr "Voye atravè Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Chwazi yon aparèy ki makònen pou {count} fichye(s)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Aktive Bluetooth epi fè appèying yon aparèy anvan."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · ap chaje"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Aparèy la pa disponib ankò"
@@ -2294,6 +2403,7 @@ msgstr "Fè yon pè"
 msgid "Presets"
 msgstr "Preset"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Dènye koneksyon · {time}"
 
@@ -2461,6 +2571,7 @@ msgstr "Lantè"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Pa gen okenn limyè dèyè kontwolab ni ekran DDC/CI ki detekte."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2570,6 +2681,7 @@ msgstr "Koneksyon an echwe"
 msgid "Disconnected"
 msgstr "Dez konekte"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2595,6 +2707,7 @@ msgstr "Konfigirasyon an dwe tèks UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fichye konfigirasyon an twò gwo"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2653,6 +2766,7 @@ msgstr "Pa jwenn okenn rezo Wi-Fi"
 msgid "No wired connections"
 msgstr "Pa gen koneksyon kab"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} lòt rezo pa nan lis la"
@@ -2660,6 +2774,7 @@ msgstr[0] "{count} lòt rezo pa nan lis la"
 msgid "Wi-Fi authentication"
 msgstr "Otorizasyon Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Konekte ak {network}"
 
@@ -2685,6 +2800,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Koneksyon"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2760,6 +2876,7 @@ msgstr "Wout adisyonèl…"
 msgid "Forget this connection"
 msgstr "Oubliye koneksyon sa a"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2834,12 +2951,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Retire wout"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pa gen okenn wout aktif pou entèfas sa a."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2902,6 +3021,12 @@ msgid ""
 msgstr ""
 "Apre ou fin sove, skane epi konekte lè l sèvi avèk lis koneksyon an. ConnMan "
 "ap jere koneksyon an; iwd li pwofil pwoteje a."
+
+msgid "IP addresses"
+msgstr "Adrès IP"
+
+msgid "Link-local"
+msgstr "Lokal"
 
 msgid "Power mode"
 msgstr "Mòd pouvwa"
@@ -3012,9 +3137,6 @@ msgstr "Chaj inconnu"
 
 msgid "Power saver"
 msgstr "Ekonomi enèji"
-
-msgid "Balanced"
-msgstr "Ekilibre"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3131,9 +3253,6 @@ msgstr "Jesyonn fichye a"
 msgid "files folders directory"
 msgstr "fichye, dosye, direktwa"
 
-msgid "Text"
-msgstr "Tekst"
-
 msgid "editor documents"
 msgstr "editè, dokiman"
 
@@ -3208,6 +3327,12 @@ msgstr "koneksyon dekal imaj ekran byenveni"
 
 msgid "theme dark light color scheme"
 msgstr "tèm fonse klè koulè plan"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "font tekst lisaj endis natirèl ekilibre file"
+
+msgid "text scaling larger smaller fonts"
+msgstr "tekst echèl gwo piti font"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "papye parèt biwo imaj koulè sèl foto"
@@ -4758,6 +4883,12 @@ msgstr "Transfè a pa valab"
 msgid "Invalid device preferences"
 msgstr "Preferans aparèy yo pa valab"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Gwosè tèks la dwe ant 80% ak 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Paramèt tekst yo pa disponib"
+
 msgid "XML nesting limit"
 msgstr "Limit anidasyon XML"
 
@@ -4860,12 +4991,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN nan pa disponib"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · koneksyon limite"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Konekte ak {name}"
 
@@ -4875,18 +5009,23 @@ msgstr "Odyo pa disponib"
 msgid "Sound muted"
 msgstr "Son"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volim {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batri {percent}% · ap chaje"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batri {percent}% · ap dechaje"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batri {percent}% · chaje nèt"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batri {percent}% · pa ap chaje"
 
@@ -5331,6 +5470,9 @@ msgstr "Adrès aparèy la pa ka itilize"
 msgid "Choose a supported device address from the list"
 msgstr "Chwazi yon adrès aparèy sipòte nan lis la"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "N pa t ka bay sèvis enprime a aksè administratè"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS refize enprimant lan. Verifye adrès la epi eseye ankò"
 
@@ -5383,11 +5525,13 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "Kont sa a chanje. Louvri l ankò epi eseye ankò."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Nou pa t ka mete kont la ajou. Verifye lis itilizatè yo epi eseye ankò."
+msgstr ""
+"Nou pa t ka mete kont la ajou. Verifye lis itilizatè yo epi eseye ankò."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Yo pa ka deplase dosye kay la san danje. Mande yon administratè verifye l."
+msgstr ""
+"Yo pa ka deplase dosye kay la san danje. Mande yon administratè verifye l."
 
 msgid "Another account change is in progress."
 msgstr "Yon lòt chanjman kont ap fèt kounye a."
@@ -5410,7 +5554,9 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Kenbe omwen yon administratè ki ka konekte."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Yo retire itilizatè a, men gen kèk fichye ki rete nan /home/.uflinux-removed/."
+msgstr ""
+"Yo retire itilizatè a, men gen kèk fichye ki rete nan /home/.uflinux-"
+"removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Jere rezo UFlinux, ekran, son ak preferans yo"

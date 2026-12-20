@@ -131,7 +131,9 @@ msgstr "حفظ"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "يمكن للجميع رؤية هذه الصورة عند تسجيل الدخول محليًا أو عبر Moonlight. تُحفظ نسخة منها على هذا الجهاز."
+msgstr ""
+"يمكن للجميع رؤية هذه الصورة عند تسجيل الدخول محليًا أو عبر Moonlight. تُحفظ "
+"نسخة منها على هذا الجهاز."
 
 msgid "Choose Picture…"
 msgstr "اختيار صورة…"
@@ -254,6 +256,7 @@ msgstr "هذا الملف الشخصي مخصص لشاشة أخرى"
 msgid "Restore monitor profile?"
 msgstr "استعادة الملف الشخصي للشاشة؟"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "طُبِّق {applied} من عناصر التحكم قبل أن يتوقف الاستعادة. {error}"
 
@@ -327,6 +330,7 @@ msgstr "إزالة برنامج التشغيل والعودة إلى النوا�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "لم يتم اكتشاف أي بطاقة رسوميات NVIDIA في هذا الجهاز."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -339,6 +343,7 @@ msgstr ""
 "تم اكتشاف بطاقة رسوميات NVIDIA، لكن لا يوجد برنامج تشغيل NVIDIA منشور لهذا "
 "الحاسوب."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -357,21 +362,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "برنامج التشغيل مثبَّت. أعِد التشغيل للإكمال."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " على بطاقة رسوميات {count}"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " على {count} بطاقات رسوميات"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "مُشغِّل NVIDIA{version} مستخدم{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "برنامج التشغيل مثبَّت، لكن وحدات النواة الخاصة به غير محمَّلة."
 
+#, rust-format
 msgid " version {version}"
 msgstr " بالإصدار {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " البطاقات التي يجب أن تبقى على nouveau: {ids}."
 
@@ -452,9 +462,11 @@ msgstr "سيتخطّى الإقلاع التالي القائمة."
 msgid "The boot entries could not be read."
 msgstr "تعذّرت قراءة مدخلات الإقلاع."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "المهيّأ: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -462,6 +474,7 @@ msgstr ""
 "المهيّأ: {state}. ما زال النظام يعمل بالحلول البديلة {running}؛ أعد التشغيل "
 "لتطبيق التغيير."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "المهيّأ: {state}. النظام يعمل بالحلول البديلة {running}."
@@ -531,6 +544,7 @@ msgstr "خوادم الشبكة والاحتياط"
 msgid "No time server is currently configured."
 msgstr "لا يوجد خادم زمنية مهيّأ حاليًا."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -654,11 +668,17 @@ msgstr "تحديث معلومات النظام"
 msgid "Printing and scanning"
 msgstr "الطباعة والمسح الضوئي"
 
+msgid "Checking printing and scanning…"
+msgstr "جارٍ التحقق من الطباعة والمسح الضوئي…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "الطباعة والمسح الضوئي غير مُثبَّتين على هذا النظام."
 
 msgid "Printing is off. No print service is running and no port is open."
 msgstr "الطباعة متوقفة. لا توجد خدمة طباعة عاملة ولا يوجد منفذ مفتوح."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "خدمة الطباعة قيد التشغيل. وستظل متوقفة بعد إعادة التشغيل."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "الطباعة مفعَّلة عند الإقلاع لكن الخدمة غير عاملة الآن."
@@ -669,6 +689,7 @@ msgstr "لا توجد طابعات مُهيَّأة"
 msgid "1 printer is configured"
 msgstr "طابعة واحدة مُهيَّأة"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} طابعات مُهيَّأة"
 
@@ -678,11 +699,16 @@ msgstr "لا توجد ماسحات مرصودة"
 msgid "1 scanner detected"
 msgstr "ماسحة واحدة مرصودة"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} ماسحات مرصودة"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "الطباعة مفعّلة، {printers}، {scanners}."
+
+msgid "Enable printing"
+msgstr "تفعيل الطباعة"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -730,6 +756,7 @@ msgstr "تعيين كافتراضي"
 msgid "Remove"
 msgstr "أزل"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -863,6 +890,10 @@ msgstr "تحديث طلبات الاقتران"
 msgid "Refresh status"
 msgstr "تحديث الحالة"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "لم يُعِد Moonlight رمز PIN للاقتران."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -885,6 +916,7 @@ msgstr "Moonlight مغلق"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "ثبّت uflinux-rds-moonlight لاستخدام Moonlight."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "طلب إقران من {client}"
 
@@ -894,12 +926,14 @@ msgstr "رمز PIN الظاهر في Moonlight"
 msgid "Enter client PIN"
 msgstr "رمز PIN للعميل Enter"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "إلغاء صلاحية العميل {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "لم يتم تثبيت خدمة سطح المكتب عن بعد على هذا النظام."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "سطح المكتب البعيد مُفعَّل، ويقبل الاتصالات على المنفذ {port}."
 
@@ -1001,6 +1035,7 @@ msgstr "اسمح بـ RemoteFX"
 msgid "Hardware acceleration"
 msgstr "التسريع العتادي"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "تم اكتشاف مُرمِّز عتاد: {device}."
 
@@ -1039,6 +1074,7 @@ msgstr "إنهاء الجلسة"
 msgid "Native client"
 msgstr "عميل أصلي"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · متصل منذ {since}"
 
@@ -1135,6 +1171,7 @@ msgstr "واجهة الخلفية"
 msgid "GPU screen recorder"
 msgstr "مسجل الشاشة باستخدام GPU"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} صيغة رسوم، {codecs} مُرمِّزًا، {containers} حاوية"
@@ -1163,6 +1200,48 @@ msgstr "افتح أداة الالتقاط"
 
 msgid "Start a screen recording"
 msgstr "بدء تسجيل الشاشة"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "تنعيم أشكال الحروف والمسافات"
+
+msgid "Adapt text to the display automatically"
+msgstr "تكييف النص تلقائيًا ليتناسب مع الشاشة"
+
+msgid "Align letters to pixels for small text"
+msgstr "محاذاة الحروف مع وحدات البكسل للنص الصغير"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "النّص"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "يجب إعادة فتح بعض التطبيقات لإظهار التغييرات."
+
+msgid "Natural"
+msgstr "طبيعي"
+
+msgid "Balanced"
+msgstr "متوازن"
+
+msgid "Sharp"
+msgstr "حاد"
+
+msgid "Font rendering"
+msgstr "عرض الخط"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "حجم النص"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Reset"
+msgstr "صفّر"
+
+msgid "Text preview"
+msgstr "معاينة النص"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "يقفز الثعلب البني السريع فوق الكلب الكسول."
 
 msgid "Window snapping"
 msgstr "تثبيت النوافذ"
@@ -1213,6 +1292,7 @@ msgstr "سيؤدي هذا إلى إزالة التخطيطات المخصصة ل
 msgid "Restore"
 msgstr "استعادة"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "خيارات {layout}"
 
@@ -1259,10 +1339,6 @@ msgstr "تقسيم أفقي"
 msgid "Position (%)"
 msgstr "الموقع (%)"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Reset"
-msgstr "صفّر"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "تم تغيير التخطيطات. أعد فتح هذا المحرر."
 
@@ -1285,7 +1361,9 @@ msgstr "شاشة تسجيل الدخول"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "يسري على تسجيل الدخول المحلي وعبر Moonlight لجميع المستخدمين. يبقى المستخدم الحالي ظاهرًا عند إلغاء القفل."
+msgstr ""
+"يسري على تسجيل الدخول المحلي وعبر Moonlight لجميع المستخدمين. يبقى المستخدم "
+"الحالي ظاهرًا عند إلغاء القفل."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "إخفاء حسابات المستخدمين في شاشة تسجيل الدخول"
@@ -1334,7 +1412,8 @@ msgid ""
 msgstr "يمكن للمديرين تثبيت البرمجيات وإدارة المستخدمين وتغيير إعدادات النظام."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "يمكن للمستخدمين العاديين استخدام التطبيقات وإدارة ملفاتهم وتفضيلاتهم الخاصة."
+msgstr ""
+"يمكن للمستخدمين العاديين استخدام التطبيقات وإدارة ملفاتهم وتفضيلاتهم الخاصة."
 
 msgid "Reset Password"
 msgstr "إعادة تعيين كلمة السر"
@@ -1345,7 +1424,9 @@ msgstr "إزالة المستخدم…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "استخدم حتى 31 حرفًا صغيرًا أو رقمًا أو شرطة سفلية أو شرطة. ابدأ بحرف أو شرطة سفلية."
+msgstr ""
+"استخدم حتى 31 حرفًا صغيرًا أو رقمًا أو شرطة سفلية أو شرطة. ابدأ بحرف أو شرطة "
+"سفلية."
 
 msgid "That username is already taken."
 msgstr "اسم المستخدم هذا محجوز بالفعل."
@@ -1360,7 +1441,8 @@ msgstr "حذف المجلد الرئيسي"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "اتركه مغلقًا لتبقى الملفات في /home/.uflinux-removed/ ويستطيع مدير استعادتها."
+msgstr ""
+"اتركه مغلقًا لتبقى الملفات في /home/.uflinux-removed/ ويستطيع مدير استعادتها."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "أدخل اسمًا حتى 128 حرفًا دون فواصل أو نقطتين."
@@ -1389,6 +1471,7 @@ msgstr "كلمتا السر غير متطابقتين."
 msgid "The current password is too long."
 msgstr "كلمة السر الحالية طويلة جدًا."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1400,6 +1483,7 @@ msgstr "أتحذف هذه الملفات نهائيًا؟"
 msgid "Delete Files"
 msgstr "حذف الملفات"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "يمكن لمدير استرجاع الملفات من {path}."
 
@@ -1613,6 +1697,9 @@ msgstr "اختر power-saver أو balanced أو performance"
 msgid "Choose mitigations off or auto"
 msgstr "اختر mitigations إلى off أو auto"
 
+msgid "Shown"
+msgstr "ظاهر"
+
 msgid "Choose boot-menu show or hide"
 msgstr "اختر إظهار قائمة التمهيد أو إخفاءها"
 
@@ -1728,6 +1815,7 @@ msgstr "لم تتح جلسة D-Bus للمستخدم"
 msgid "Applications could not be loaded"
 msgstr "تعذر تحميل التطبيقات"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "تعذّر فتح الإعدادات: {error}"
 
@@ -1804,6 +1892,7 @@ msgstr "البحث في التطبيقات"
 msgid "Show 1 hidden icon"
 msgstr "إظهار أيقونة واحدة مخفية"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "إظهار {count} من الأيقونات المخفية"
 
@@ -1813,6 +1902,7 @@ msgstr "تعذر حفظ مشغلات شريط المهام"
 msgid "Application unavailable"
 msgstr "التطبيق غير متاح"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "تعذّر العثور على {id}. انقر بزر الفأرة الأيمن على أيقونته لإلغاء تثبيتها."
@@ -1864,6 +1954,7 @@ msgstr "بلوتوث مغلق"
 msgid "Bluetooth on"
 msgstr "بلوتوث مفعّل"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "بلوتوث · {count} متصل"
 
@@ -1890,6 +1981,7 @@ msgid "Starting…"
 msgstr "جارٍ البدء…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "البرمجيات  {time}"
 
@@ -2002,6 +2094,7 @@ msgid ""
 "package."
 msgstr "تعذَّر بدء خدمة الإعدادات. تحقَّق من D-Bus الجلسة وحزمة الخدمة."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "تعذّر تشغيل وكيل التفويض في سطح المكتب: {error}"
 
@@ -2160,9 +2253,11 @@ msgstr "الإشارة مغلقة · تحقق من وضع الطيران"
 msgid "No devices connected"
 msgstr "لا توجد أجهزة متصلة"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "متصل · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "الأجهزة المتصلة: {count}"
@@ -2181,6 +2276,7 @@ msgstr "إيقاف الاستقبال"
 msgid "Receive Files"
 msgstr "استلام الملفات"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "جارٍ الاقتران مع {device}"
 
@@ -2254,6 +2350,7 @@ msgstr "العنوان والمعاينة"
 msgid "Show"
 msgstr "عرض"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "وحدة الجهاز · {module}"
 
@@ -2289,11 +2386,20 @@ msgstr "انس الجهاز"
 msgid "Send via Bluetooth"
 msgstr "إرسال عبر Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "اختر جهازًا مقترنًا لإرسال {count} ملف(ات)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "شغّل Bluetooth واقترن بجهاز أولاً."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label}‏ {percent}% · قيد الشحن"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label}‏ {percent}%"
 
 msgid "Device no longer available"
 msgstr "الجهاز لم يعد متاحًا"
@@ -2352,6 +2458,7 @@ msgstr "إقران"
 msgid "Presets"
 msgstr "إعدادات مسبقة"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "آخر اتصال · {time}"
 
@@ -2522,6 +2629,7 @@ msgstr "السطوع"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "لم يُعثر على إضاءة خلفية قابلة للتحكم أو شاشة DDC/CI."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2637,6 +2745,7 @@ msgstr "فشل الاتصال"
 msgid "Disconnected"
 msgstr "غير متصل"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2662,6 +2771,7 @@ msgstr "يجب أن يكون الإعداد نصًا بترميز UTF-8"
 msgid "The configuration file is too large"
 msgstr "ملف الإعداد كبير جدًا"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2716,6 +2826,7 @@ msgstr "لم يتم العثور على شبكات Wi-Fi"
 msgid "No wired connections"
 msgstr "لا توجد اتصالات سلكية"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} شبكة إضافية غير مُدرجة"
@@ -2728,6 +2839,7 @@ msgstr[5] "{count} شبكة إضافية غير مُدرجة"
 msgid "Wi-Fi authentication"
 msgstr "مصادقة Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "الاتصال بـ {network}"
 
@@ -2751,6 +2863,7 @@ msgstr "اترك كلمة المرور فارغة للشبكة المفتوحة.
 msgid "Connection"
 msgstr "الاتصال"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2825,6 +2938,7 @@ msgstr "مسارات إضافية…"
 msgid "Forget this connection"
 msgstr "نسيان هذا الاتصال"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2902,12 +3016,14 @@ msgstr "المقياس"
 msgid "Remove route"
 msgstr "إزالة المسار"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} عبر {gateway} · المعيار {metric}"
 
 msgid "No active routes for this interface."
 msgstr "لا توجد مسارات نشطة لهذا الواجهة."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2972,6 +3088,12 @@ msgid ""
 msgstr ""
 "بعد الحفظ، امسح واتصل باستخدام قائمة الاتصالات. سيقوم ConnMan بإدارة "
 "الاتصال؛ يقرأ iwd الملف المحمي."
+
+msgid "IP addresses"
+msgstr "عناوين IP"
+
+msgid "Link-local"
+msgstr "رابط محلي"
 
 msgid "Power mode"
 msgstr "وضع الطاقة"
@@ -3081,9 +3203,6 @@ msgstr "شحنة غير معروفة"
 
 msgid "Power saver"
 msgstr "موفر الطاقة"
-
-msgid "Balanced"
-msgstr "متوازن"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3200,10 +3319,6 @@ msgstr "مدير الملفات"
 msgid "files folders directory"
 msgstr "الملفات، المجلدات، الدليل"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "النّص"
-
 msgid "editor documents"
 msgstr "المحرر، المستندات"
 
@@ -3281,6 +3396,12 @@ msgstr "تسجيل الدخول خلفيات صور شاشة الترحيب"
 
 msgid "theme dark light color scheme"
 msgstr "سمة داكن فاتح مخطط ألوان"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "خط نص تلطيف تلميح طبيعي متوازن حاد"
+
+msgid "text scaling larger smaller fonts"
+msgstr "تحجيم النص أكبر أصغر الخطوط"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "خلفية سطح مكتب صورة لون صلب صورة"
@@ -4854,6 +4975,12 @@ msgstr "النقل غير صالح"
 msgid "Invalid device preferences"
 msgstr "تفضيلات الجهاز غير صالحة"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "يجب أن يكون حجم النص بين 80% و200%"
+
+msgid "Text settings are unavailable"
+msgstr "إعدادات النص غير متاحة"
+
 msgid "XML nesting limit"
 msgstr "حد التداخل في XML"
 
@@ -4956,12 +5083,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN غير متوفر"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · اتصال محدود"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "جارٍ الاتصال بـ {name}"
 
@@ -4972,18 +5102,23 @@ msgstr "الصوت غير متاح"
 msgid "Sound muted"
 msgstr "الصوت"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "مستوى الصوت {volume}٪"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "البطارية {percent}٪ · قيد الشحن"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "البطارية {percent}٪ · قيد التفريغ"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "البطارية {percent}٪ · مشحونة بالكامل"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "البطارية {percent}٪ · لا تشحن"
 
@@ -5427,6 +5562,9 @@ msgstr "عنوان الجهاز غير قابل للاستخدام"
 
 msgid "Choose a supported device address from the list"
 msgstr "اختر عنوان جهاز مدعوم من القائمة"
+
+msgid "Could not grant the printing service administrator access"
+msgstr "تعذّر منح خدمة الطباعة صلاحية المسؤول"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "رفض CUPS الطابعة. تحقق من العنوان ثم أعد المحاولة."

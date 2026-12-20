@@ -487,14 +487,17 @@ msgstr "↑↓ Presunúť · Enter Vybrať · Esc Zrušiť"
 msgid "Keyboard layout unavailable"
 msgstr "Rozloženie klávesnice nie je k dispozícii"
 
+msgid "Continue offline"
+msgstr "Pokračovať offline"
+
+msgid "Continue"
+msgstr "Pokračovať"
+
 msgid "Connect to a network"
 msgstr "Pripojiť sa k sieti"
 
 msgid "Network"
 msgstr "Sieť"
-
-msgid "Continue offline"
-msgstr "Pokračovať offline"
 
 msgid "Try UFlinux"
 msgstr "Vyskúšať UFlinux"
@@ -513,6 +516,12 @@ msgstr "Späť do inštalátora"
 
 msgid "Power"
 msgstr "Napájanie"
+
+msgid "Network setup"
+msgstr "Nastavenie siete"
+
+msgid "Connecting…"
+msgstr "Pripája sa…"
 
 msgid "Regional preview"
 msgstr "Náhľad regionálnych nastavení"
@@ -618,9 +627,6 @@ msgstr "VPN pripojenie"
 msgid "Connected"
 msgstr "Pripojené"
 
-msgid "Connecting…"
-msgstr "Pripája sa…"
-
 msgid "Connection failed"
 msgstr "Pripojenie zlyhalo"
 
@@ -630,6 +636,7 @@ msgstr "Odpojené"
 msgid "Remove"
 msgstr "Odstrániť"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -658,6 +665,7 @@ msgstr "Konfigurácia musí byť text v kódovaní UTF-8"
 msgid "The configuration file is too large"
 msgstr "Konfiguračný súbor je príliš veľký"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,6 +729,7 @@ msgstr "Nenašli sa žiadne siete Wi-Fi"
 msgid "No wired connections"
 msgstr "Žiadne káblové pripojenia"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ešte {count} sieť nie je v zozname"
@@ -730,6 +739,7 @@ msgstr[2] "Ešte {count} sietí nie je v zozname"
 msgid "Wi-Fi authentication"
 msgstr "Autentifikácia Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Pripojiť sa k {network}"
 
@@ -751,6 +761,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Pripojenie"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -827,6 +838,7 @@ msgstr "Ďalšie trasy…"
 msgid "Forget this connection"
 msgstr "Zabudnúť toto pripojenie"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -901,12 +913,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odstrániť trasu"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} cez {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pre toto rozhranie neexistujú žiadne aktívne trasy."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1080,6 +1094,12 @@ msgstr "Vyberte power-saver, balanced alebo performance"
 msgid "Choose mitigations off or auto"
 msgstr "Vyberte mitigations off alebo auto"
 
+msgid "Shown"
+msgstr "Zobrazené"
+
+msgid "Hidden"
+msgstr "Skryté"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Vyberte zobrazenie alebo skrytie zavádzacej ponuky"
 
@@ -1102,12 +1122,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Zvuk nie je dostupný"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · obmedzené pripojenie"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Pripája sa k {name}"
 
@@ -1117,21 +1140,26 @@ msgstr "Zvuk nie je dostupný"
 msgid "Sound muted"
 msgstr "Zvuk"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hlasitosť {volume}%"
 
 msgid "External power"
 msgstr "Externé napájanie"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batéria {percent}% · nabíja sa"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batéria {percent}% · vybíja sa"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batéria {percent}% · úplne nabitá"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batéria {percent}% · nenabíja sa"
 
@@ -1588,6 +1616,9 @@ msgstr "Adresa zariadenia sa nedá použiť"
 msgid "Choose a supported device address from the list"
 msgstr "Vyberte podporovanú adresu zariadenia zo zoznamu"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Tlačovej službe sa nepodarilo udeliť správcovský prístup"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS odmietol tlačiareň. Skontrolujte adresu a skúste to znova."
 
@@ -1634,24 +1665,31 @@ msgid "Invalid account request."
 msgstr "Neplatná požiadavka účtu."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Tento používateľ je prihlásený alebo má spustené úlohy. Najprv ho odhláste."
+msgstr ""
+"Tento používateľ je prihlásený alebo má spustené úlohy. Najprv ho odhláste."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Tento účet sa zmenil. Znova ho otvorte a skúste to."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Nepodarilo sa aktualizovať účet. Skontrolujte zoznam používateľov a skúste to znova."
+msgstr ""
+"Nepodarilo sa aktualizovať účet. Skontrolujte zoznam používateľov a skúste "
+"to znova."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Domovský priečinok sa nedá bezpečne presunúť. Požiadajte správcu, aby ho skontroloval."
+msgstr ""
+"Domovský priečinok sa nedá bezpečne presunúť. Požiadajte správcu, aby ho "
+"skontroloval."
 
 msgid "Another account change is in progress."
 msgstr "Prebieha zmena iného účtu."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Nepodarilo sa zmeniť vaše heslo. Skontrolujte súčasné heslo a skúste to znova."
+msgstr ""
+"Nepodarilo sa zmeniť vaše heslo. Skontrolujte súčasné heslo a skúste to "
+"znova."
 
 msgid "The new password was rejected."
 msgstr "Nové heslo bolo zamietnuté."
@@ -1667,7 +1705,9 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Nechajte aspoň jedného správcu, ktorý sa môže prihlásiť."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Používateľ bol odstránený, ale v /home/.uflinux-removed/ zostalo niekoľko súborov."
+msgstr ""
+"Používateľ bol odstránený, ale v /home/.uflinux-removed/ zostalo niekoľko "
+"súborov."
 
 msgid "Install UFlinux on this computer"
 msgstr "Nainštalovať UFlinux na tento počítač"

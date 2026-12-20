@@ -486,14 +486,17 @@ msgstr "↑↓ Hərəkət et · Enter Seç · Esc Ləğv et"
 msgid "Keyboard layout unavailable"
 msgstr "Klaviatura düzülüşü mövcud deyil"
 
+msgid "Continue offline"
+msgstr "Oflayn davam et"
+
+msgid "Continue"
+msgstr "Davam et"
+
 msgid "Connect to a network"
 msgstr "Şəbəkəyə qoşulun"
 
 msgid "Network"
 msgstr "Şəbəkə"
-
-msgid "Continue offline"
-msgstr "Oflayn davam et"
 
 msgid "Try UFlinux"
 msgstr "UFlinux-u sına"
@@ -512,6 +515,12 @@ msgstr "Quraşdırıcıya qayıt"
 
 msgid "Power"
 msgstr "Enerji"
+
+msgid "Network setup"
+msgstr "Şəbəkə qurulumu"
+
+msgid "Connecting…"
+msgstr "Bağlanır…"
 
 msgid "Regional preview"
 msgstr "Regional formatlara önbaxış"
@@ -617,9 +626,6 @@ msgstr "VPN bağlantısı"
 msgid "Connected"
 msgstr "Bağlandı"
 
-msgid "Connecting…"
-msgstr "Bağlanır…"
-
 msgid "Connection failed"
 msgstr "Bağlantı uğursuz oldu"
 
@@ -629,6 +635,7 @@ msgstr "Bağlantı kəsildi"
 msgid "Remove"
 msgstr "Yığışdır"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -657,6 +664,7 @@ msgstr "Konfiqurasiya UTF-8 mətni olmalıdır"
 msgid "The configuration file is too large"
 msgstr "Konfiqurasiya faylı çox böyükdür"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,6 +729,7 @@ msgstr "Wi-Fi şəbəkəsi tapılmadı"
 msgid "No wired connections"
 msgstr "Simli bağlantı yoxdur"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Daha {count} şəbəkə siyahıda göstərilmir"
@@ -729,6 +738,7 @@ msgstr[1] "Daha {count} şəbəkə siyahıda göstərilmir"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikasiyası"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} şəbəkəsinə bağlan"
 
@@ -749,6 +759,7 @@ msgstr "Açıq şəbəkə üçün parolu boş buraxın. Dəqiq şəbəkə adı t
 msgid "Connection"
 msgstr "Qoşulma"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -826,6 +837,7 @@ msgstr "Əlavə marşrutlar…"
 msgid "Forget this connection"
 msgstr "Bu bağlantını unut"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,12 +912,14 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Marşrutu yığışdır"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} vasitəsilə {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Bu interfeys üçün aktiv marşrutlar yoxdur."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1079,6 +1093,12 @@ msgstr "power-saver, balanced və ya performance seçin"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations üçün off və ya auto seçin"
 
+msgid "Shown"
+msgstr "Görünən"
+
+msgid "Hidden"
+msgstr "Gizli"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Yükləmə menyusu üçün göstər və ya gizlət seçin"
 
@@ -1101,12 +1121,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Səs əlçatan deyil"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · məhdud qoşulma"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} qoşulur"
 
@@ -1116,21 +1139,26 @@ msgstr "Səs əlçatan deyil"
 msgid "Sound muted"
 msgstr "Səs"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Səs səviyyəsi {volume}%"
 
 msgid "External power"
 msgstr "Xarici güc"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batareya {percent}% · yüklənir"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batareya {percent}% · boşalır"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batareya {percent}% · tam yüklü"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batareya {percent}% · yüklənmir"
 
@@ -1585,6 +1613,9 @@ msgstr "Cihaz ünvanı istifadəyə yararlı deyil"
 msgid "Choose a supported device address from the list"
 msgstr "Siyahıdan dəstəklənən cihaz ünvanı seçin"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Çap xidmətinə administrator girişi verilmədi"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS printeri rədd etdi. Ünvanı yoxlayıb yenidən cəhd edin."
 
@@ -1631,24 +1662,30 @@ msgid "Invalid account request."
 msgstr "Yanlış hesab sorğusu."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Bu istifadəçi sistemə daxil olub və ya işləyən tapşırıqları var. Əvvəlcə onun iclasını sonlandırın."
+msgstr ""
+"Bu istifadəçi sistemə daxil olub və ya işləyən tapşırıqları var. Əvvəlcə "
+"onun iclasını sonlandırın."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Bu hesab dəyişib. Onu yenidən açıb cəhd edin."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Hesab yenilənə bilmədi. İstifadəçi siyahısını yoxlayıb yenidən cəhd edin."
+msgstr ""
+"Hesab yenilənə bilmədi. İstifadəçi siyahısını yoxlayıb yenidən cəhd edin."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Ev qovluğunu təhlükəsiz köçürmək mümkün deyil. Administratorndan yoxlamağı xahiş edin."
+msgstr ""
+"Ev qovluğunu təhlükəsiz köçürmək mümkün deyil. Administratorndan yoxlamağı "
+"xahiş edin."
 
 msgid "Another account change is in progress."
 msgstr "Başqa bir hesab dəyişikliyi aparılır."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Şifrəniz dəyişdirilə bilmədi. Cari şifrənizi yoxlayıb yenidən cəhd edin."
+msgstr ""
+"Şifrəniz dəyişdirilə bilmədi. Cari şifrənizi yoxlayıb yenidən cəhd edin."
 
 msgid "The new password was rejected."
 msgstr "Yeni şifrə qəbul edilmədi."
@@ -1658,13 +1695,17 @@ msgstr "Belə istifadəçi adı və ya ev qovluğu artıq mövcuddur."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Hesabınızı yığışdıra və öz administrator imtiyazınızdan imtina edə bilməzsiniz."
+msgstr ""
+"Hesabınızı yığışdıra və öz administrator imtiyazınızdan imtina edə "
+"bilməzsiniz."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Giriş edə bilən ən azı bir administrator saxlayın."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "İstifadəçi yığışdırıldı, lakin bəzi fayllar /home/.uflinux-removed/ qovluğunda qaldı."
+msgstr ""
+"İstifadəçi yığışdırıldı, lakin bəzi fayllar /home/.uflinux-removed/ "
+"qovluğunda qaldı."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux-u bu kompüterə quraşdır"

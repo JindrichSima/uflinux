@@ -493,14 +493,17 @@ msgstr "↑↓ Pārvietot · Enter Izvēlēties · Esc Atcelt"
 msgid "Keyboard layout unavailable"
 msgstr "Tastatūras izkārtojums nav pieejams"
 
+msgid "Continue offline"
+msgstr "Turpināt bezsaistē"
+
+msgid "Continue"
+msgstr "Turpināt"
+
 msgid "Connect to a network"
 msgstr "Pievienoties tīklam"
 
 msgid "Network"
 msgstr "Tīkls"
-
-msgid "Continue offline"
-msgstr "Turpināt bezsaistē"
 
 msgid "Try UFlinux"
 msgstr "Izmēģināt UFlinux"
@@ -519,6 +522,12 @@ msgstr "Atgriezties instalētājā"
 
 msgid "Power"
 msgstr "Barošana"
+
+msgid "Network setup"
+msgstr "Tīkla iestatīšana"
+
+msgid "Connecting…"
+msgstr "Notiek savienojums…"
 
 msgid "Regional preview"
 msgstr "Reģionāls priekšskatījums"
@@ -625,9 +634,6 @@ msgstr "VPN savienojums"
 msgid "Connected"
 msgstr "Savienots"
 
-msgid "Connecting…"
-msgstr "Notiek savienojums…"
-
 msgid "Connection failed"
 msgstr "Savienojums neizdevās"
 
@@ -637,6 +643,7 @@ msgstr "Atvienots"
 msgid "Remove"
 msgstr "Izņemt"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -665,6 +672,7 @@ msgstr "Konfigurācijai jābūt UTF-8 tekstam"
 msgid "The configuration file is too large"
 msgstr "Konfigurācijas fails ir pārāk liels"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -728,6 +736,7 @@ msgstr "Nav atrasts neviens Wi-Fi tīkls"
 msgid "No wired connections"
 msgstr "Nav vadu savienojumu"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Vēl {count} tīklu nav sarakstā"
@@ -737,6 +746,7 @@ msgstr[2] "Vēl {count} tīkli nav sarakstā"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikācija"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Savienoties ar {network}"
 
@@ -759,6 +769,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Savienojums"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -836,6 +847,7 @@ msgstr "Papildu maršruti…"
 msgid "Forget this connection"
 msgstr "Aizmirst šo savienojumu"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -910,12 +922,14 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Izņemt maršrutu"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} caur {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nav aktīvu maršrutu šai saskarnei."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1089,6 +1103,12 @@ msgstr "Izvēlieties enerģijas taupīšanu, līdzsvarotu vai ražīguma režīm
 msgid "Choose mitigations off or auto"
 msgstr "Parametrā mitigations izvēlieties off vai auto"
 
+msgid "Shown"
+msgstr "Rādāms"
+
+msgid "Hidden"
+msgstr "Paslēpts"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Izvēlieties startēšanas izvēlnes rādīšanu vai slēpšanu"
 
@@ -1111,12 +1131,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Skaņa nav pieejama"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ierobežots savienojums"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Pievienojas {name}"
 
@@ -1126,21 +1149,26 @@ msgstr "Skaņa nav pieejama"
 msgid "Sound muted"
 msgstr "Skaņa"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Skaļums {volume}%"
 
 msgid "External power"
 msgstr "Ārējā barošana"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akumulators {percent}% · tiek uzlādēts"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akumulators {percent}% · tiek izlādēts"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akumulators {percent}% · pilnībā uzlādēts"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akumulators {percent}% · nelādējas"
 
@@ -1600,6 +1628,9 @@ msgstr "Ierīces adresi nevar izmantot"
 msgid "Choose a supported device address from the list"
 msgstr "Sarakstā izvēlieties atbalstītu ierīces adresi"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Drukāšanas pakalpojumam nevarēja piešķirt administratora piekļuvi"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS noraidīja drukātāju. Pārbaudiet adresi un mēģiniet vēlreiz"
 
@@ -1646,24 +1677,31 @@ msgid "Invalid account request."
 msgstr "Nederīgs konta pieprasījums."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Šis lietotājs ir pieteicies vai viņam ir palaisti uzdevumi. Vispirms izrakstiet viņu."
+msgstr ""
+"Šis lietotājs ir pieteicies vai viņam ir palaisti uzdevumi. Vispirms "
+"izrakstiet viņu."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Šis konts ir mainījies. Atveriet to no jauna un mēģiniet vēlreiz."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Neizdevās atjaunināt kontu. Pārbaudiet lietotāju sarakstu un mēģiniet vēlreiz."
+msgstr ""
+"Neizdevās atjaunināt kontu. Pārbaudiet lietotāju sarakstu un mēģiniet "
+"vēlreiz."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Mājas mapi nevar droši pārvietot. Palūdziet administratoru to pārbaudīt."
+msgstr ""
+"Mājas mapi nevar droši pārvietot. Palūdziet administratoru to pārbaudīt."
 
 msgid "Another account change is in progress."
 msgstr "Notiek cita konta maina."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Neizdevās nomainīt jūsu paroli. Pārbaudiet pašreizējo paroli un mēģiniet vēlreiz."
+msgstr ""
+"Neizdevās nomainīt jūsu paroli. Pārbaudiet pašreizējo paroli un mēģiniet "
+"vēlreiz."
 
 msgid "The new password was rejected."
 msgstr "Jaunā parole tika noraidīta."
@@ -1679,7 +1717,8 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Atstājiet vismaz vienu administratoru, kurš var pieteikties."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Lietotājs tika izņemts, bet dažas datnes palika mapē /home/.uflinux-removed/."
+msgstr ""
+"Lietotājs tika izņemts, bet dažas datnes palika mapē /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Instalēt UFlinux šajā datorā"

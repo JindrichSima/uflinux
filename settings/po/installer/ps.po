@@ -478,14 +478,17 @@ msgstr "↑↓ حرکت · Enter غوره کړئ · Esc لغوه کړئ"
 msgid "Keyboard layout unavailable"
 msgstr "کیبورډ ترتیب شتون نلري"
 
+msgid "Continue offline"
+msgstr "آفلاین ته دوام ورکړئ"
+
+msgid "Continue"
+msgstr "دوام ورکړئ"
+
 msgid "Connect to a network"
 msgstr "له شبکې سره ونښلوه"
 
 msgid "Network"
 msgstr "ځال"
-
-msgid "Continue offline"
-msgstr "آفلاین ته دوام ورکړئ"
 
 msgid "Try UFlinux"
 msgstr "UFlinux وآزموئ"
@@ -504,6 +507,12 @@ msgstr "بیرته انسټالر ته"
 
 msgid "Power"
 msgstr "بریښنا"
+
+msgid "Network setup"
+msgstr "د ځال تنظیم"
+
+msgid "Connecting…"
+msgstr "نښلول…"
 
 msgid "Regional preview"
 msgstr "سیمه‌ایز مخکتن"
@@ -608,9 +617,6 @@ msgstr "د VPN نښلون"
 msgid "Connected"
 msgstr "نښلول شوی"
 
-msgid "Connecting…"
-msgstr "نښلول…"
-
 msgid "Connection failed"
 msgstr "نښلون ناکام شو"
 
@@ -620,6 +626,7 @@ msgstr "جلا شوی"
 msgid "Remove"
 msgstr "ړنګول"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -648,6 +655,7 @@ msgstr "سازونه باید د UTF-8 متن وي"
 msgid "The configuration file is too large"
 msgstr "د سازونې فایل ډېر لوی دی"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -710,6 +718,7 @@ msgstr "هیڅ Wi-Fi شبکې ونه موندل شوې"
 msgid "No wired connections"
 msgstr "هیڅ تار لرونکي اړیکې نشته"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} بله شبکه په لیست کې نشته"
@@ -718,6 +727,7 @@ msgstr[1] "{count} نورې شبکې په لیست کې نشته"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi تصدیق"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "له {network} سره ونښلوه"
 
@@ -738,6 +748,7 @@ msgstr "د خلاصې شبکې لپاره پاسورډ خالي پرېږده. د
 msgid "Connection"
 msgstr "اړیکه"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -813,6 +824,7 @@ msgstr "اضافي لارې…"
 msgid "Forget this connection"
 msgstr "دا نښلونه هېر کړئ"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -887,12 +899,14 @@ msgstr "میټریک"
 msgid "Remove route"
 msgstr "لاره لرې کړئ"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} د {gateway} له لارې · میټریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "د دې انټرفیس لپاره هیڅ فعالې لارې نشته."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1064,6 +1078,12 @@ msgstr "power-saver، balanced یا performance وټاکئ"
 msgid "Choose mitigations off or auto"
 msgstr "mitigations off یا auto وټاکئ"
 
+msgid "Shown"
+msgstr "ښکاره"
+
+msgid "Hidden"
+msgstr "پټ"
+
 msgid "Choose boot-menu show or hide"
 msgstr "د بوټ‌مینو ښودل یا پټول وټاکئ"
 
@@ -1086,12 +1106,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "غږ شتون نه لري"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · محدود اړیکه"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "له {name} سره نښلېږي"
 
@@ -1101,21 +1124,26 @@ msgstr "غږ شتون نلري"
 msgid "Sound muted"
 msgstr "غږ"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "د غږ کچه {volume}٪"
 
 msgid "External power"
 msgstr "بهرنۍ بریښنا"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "بیټرۍ {percent}٪ · په چارج کېدو"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "بیټرۍ {percent}٪ · په خاليېدو"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "بیټرۍ {percent}٪ · په بشپړ ډول چارҷ شوې"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "بیټرۍ {percent}٪ · نه چارج کیږي"
 
@@ -1568,6 +1596,9 @@ msgstr "د وسیلې پته د کارولو وړ نه دی"
 msgid "Choose a supported device address from the list"
 msgstr "له لیست څخه ملاتړ شوې د وسیلې پته وټاکئ"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "د چاپ خدمت ته د مدیر لاسرسی نه شو ورکولی"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS چاپګر رد کړ. پته وګورئ او بیا هڅه وکړئ."
 
@@ -1624,7 +1655,8 @@ msgstr "حساب تازه نه شو. د کارونکو لیست وګورئ او 
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "د کور فولډر په خوندي ډول نه شي انتقالیدای. له مدیر وغواړئ چې و یې وګوري."
+msgstr ""
+"د کور فولډر په خوندي ډول نه شي انتقالیدای. له مدیر وغواړئ چې و یې وګوري."
 
 msgid "Another account change is in progress."
 msgstr "د حساب بل بدلون پرمخ ځي."

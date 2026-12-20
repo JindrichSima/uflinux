@@ -113,16 +113,16 @@ pub(super) fn group(parts: &[BatteryPart], compact: bool) -> gtk::Box {
         } else if part.percent < 20 {
             cell.add_css_class("bt-low");
         }
-        let accessible = format!(
-            "{} {}%{}",
-            part.label,
-            part.percent,
-            if part.charging == Some(true) {
-                ", charging"
-            } else {
-                ""
-            }
-        );
+        // The screen-reader and tooltip text, as one sentence per state: a language
+        // that puts the percentage before the device name, or that spells "charging"
+        // as a verb phrase, cannot be served by gluing ", charging" onto the end.
+        let accessible = crate::widgets::tr(if part.charging == Some(true) {
+            flyout::mark("{label} {percent}% · charging")
+        } else {
+            flyout::mark("{label} {percent}%")
+        })
+        .replace("{label}", &part.label)
+        .replace("{percent}", &part.percent.to_string());
         label.update_property(&[gtk::accessible::Property::Label(&accessible)]);
         cell.set_tooltip_text(Some(&accessible));
         line.append(&cell);

@@ -487,14 +487,17 @@ msgstr "↑↓ Шилжүүл · Enter Сонгох · Esc Цуцлах"
 msgid "Keyboard layout unavailable"
 msgstr "Гарын товчны зохион байгуулалт байхгүй"
 
+msgid "Continue offline"
+msgstr "Офлайн горимд үргэлжлүүлэх"
+
+msgid "Continue"
+msgstr "Үргэлжлүүлэх"
+
 msgid "Connect to a network"
 msgstr "Сүлжээнд холбогдох"
 
 msgid "Network"
 msgstr "Сүлжээ"
-
-msgid "Continue offline"
-msgstr "Офлайн горимд үргэлжлүүлэх"
 
 msgid "Try UFlinux"
 msgstr "UFlinux-ийг туршиж үз"
@@ -513,6 +516,12 @@ msgstr "Инсталлятор руу буцах"
 
 msgid "Power"
 msgstr "Хүч"
+
+msgid "Network setup"
+msgstr "Сүлжээний тохиргоо"
+
+msgid "Connecting…"
+msgstr "Холбож байна…"
 
 msgid "Regional preview"
 msgstr "Бүс нутгийн урьдчилсан харау"
@@ -617,9 +626,6 @@ msgstr "VPN холболт"
 msgid "Connected"
 msgstr "Холбогдсон"
 
-msgid "Connecting…"
-msgstr "Холбож байна…"
-
 msgid "Connection failed"
 msgstr "Холболт бүтэлгүйтсэн"
 
@@ -629,6 +635,7 @@ msgstr "Салсан"
 msgid "Remove"
 msgstr "Устга"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -657,6 +664,7 @@ msgstr "Тохиргоо UTF-8 текст байх ёстой"
 msgid "The configuration file is too large"
 msgstr "Тохиргооны файл хэтэрхий том"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,6 +729,7 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
@@ -729,6 +738,7 @@ msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-тэй холбогдох"
 
@@ -751,6 +761,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Холболт"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -828,6 +839,7 @@ msgstr "Нэмэлт замууд…"
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,12 +914,14 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Замыг устгах"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway}-ээр · метрик {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Энэ интерфейсийн хувьд идэвхтэй зам байхгүй."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1079,6 +1093,12 @@ msgstr "Тэжээл хэмнэх, тэнцвэртэй, гүйцэтгэл со
 msgid "Choose mitigations off or auto"
 msgstr "mitigations off эсвэл auto сонгоно уу"
 
+msgid "Shown"
+msgstr "Харагдах"
+
+msgid "Hidden"
+msgstr "Нуугдсан"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Ачаалалтын цэс харуулах эсвэл нуухыг сонгоно уу"
 
@@ -1101,12 +1121,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Аудио боломжгүй"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · хязгаарлагдмал холболт"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}- холбогдож байна"
 
@@ -1116,21 +1139,26 @@ msgstr "Дуу боломжгүй"
 msgid "Sound muted"
 msgstr "Аудио"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Дууны чимээ {volume}%"
 
 msgid "External power"
 msgstr "Гадаад тэжээл"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарей {percent}% · цэнэглэж байна"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарей {percent}% · цэнэг алдаж байна"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарей {percent}% · бүрэн цэнэглэгдсэн"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарей {percent}% · цэнэглэгдэхгүй байна"
 
@@ -1585,6 +1613,9 @@ msgstr "Төхөөрөмжийн хаяг ашиглахад тохиромжг�
 msgid "Choose a supported device address from the list"
 msgstr "Жагсаалтаас дэмжигдсэн төхөөрөмжийн хаяг сонгоно уу"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Хэвлэлийн үйлчилгээнд администраторын хандалт олгох боломжгүй байлаа"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS принтерийг татгалзав. Хаягийг шалгаад дахин оролдоно уу."
 
@@ -1631,13 +1662,16 @@ msgid "Invalid account request."
 msgstr "Дансны хүсэлт буруу."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Энэ хэрэглэгч нэвтэрсэн эсвэл ажиллаж буй даалгавартай. Эхлээд хэрэглэгчийг гаргана уу."
+msgstr ""
+"Энэ хэрэглэгч нэвтэрсэн эсвэл ажиллаж буй даалгавартай. Эхлээд хэрэглэгчийг "
+"гаргана уу."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Энэ данс өөрчлөгдсөн. Дахин нээгээд оролдоно уу."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Дансыг шинэчилж чадсангүй. Хэрэглэгчийн жагсаалтыг шалгаад дахин оролдоно уу."
+msgstr ""
+"Дансыг шинэчилж чадсангүй. Хэрэглэгчийн жагсаалтыг шалгаад дахин оролдоно уу."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
@@ -1648,7 +1682,9 @@ msgstr "Өөр нэг дансны өөрчлөлт явагдаж байна."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Таны нууц үгийг өөрчилж чадсангүй. Одоогийн нууц үгээ шалгаад дахин оролдоно уу."
+msgstr ""
+"Таны нууц үгийг өөрчилж чадсангүй. Одоогийн нууц үгээ шалгаад дахин оролдоно "
+"уу."
 
 msgid "The new password was rejected."
 msgstr "Шинэ нууц үг хүлээн зөвшөөрөгдсөнгүй."
@@ -1658,7 +1694,8 @@ msgstr "Тэр хэрэглэгчийн нэр эсвэл үндсэн хавт�
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Та өөрийн дансаа устгах эсвэл администраторын эрхээсээ татгалзах боломжгүй."
+msgstr ""
+"Та өөрийн дансаа устгах эсвэл администраторын эрхээсээ татгалзах боломжгүй."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Нэвтрэх боломжтой дор хаяж нэг администратор үлдээгээрэй."

@@ -489,14 +489,17 @@ msgstr "↑↓ Di chuyển · Enter Chọn · Esc Thôi"
 msgid "Keyboard layout unavailable"
 msgstr "Bố cục bàn phím không khả dụng"
 
+msgid "Continue offline"
+msgstr "Tiếp tục ngoại tuyến"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
 msgid "Connect to a network"
 msgstr "Kết nối với mạng"
 
 msgid "Network"
 msgstr "Mạng"
-
-msgid "Continue offline"
-msgstr "Tiếp tục ngoại tuyến"
 
 msgid "Try UFlinux"
 msgstr "Thử UFlinux"
@@ -515,6 +518,12 @@ msgstr "Quay lại trình cài đặt"
 
 msgid "Power"
 msgstr "Nguồn điện"
+
+msgid "Network setup"
+msgstr "Thiết lập mạng"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
 
 msgid "Regional preview"
 msgstr "Xem trước khu vực"
@@ -620,9 +629,6 @@ msgstr "Kết nối VPN"
 msgid "Connected"
 msgstr "Đã kết nối"
 
-msgid "Connecting…"
-msgstr "Đang kết nối…"
-
 msgid "Connection failed"
 msgstr "Kết nối gặp lỗi"
 
@@ -632,6 +638,7 @@ msgstr "Đã ngắt kết nối"
 msgid "Remove"
 msgstr "Xóa"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -660,6 +667,7 @@ msgstr "Cấu hình phải là văn bản UTF-8"
 msgid "The configuration file is too large"
 msgstr "Tệp cấu hình quá lớn"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -720,6 +728,7 @@ msgstr "Không tìm thấy mạng Wi-Fi nào"
 msgid "No wired connections"
 msgstr "Không có kết nối có dây"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Còn {count} mạng khác không được liệt kê"
@@ -727,6 +736,7 @@ msgstr[0] "Còn {count} mạng khác không được liệt kê"
 msgid "Wi-Fi authentication"
 msgstr "Xác thực Wi-Fi"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Kết nối đến {network}"
 
@@ -747,6 +757,7 @@ msgstr "Để trống mật khẩu cho mạng mở. Tên mạng chính xác là 
 msgid "Connection"
 msgstr "Kết nối"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -822,6 +833,7 @@ msgstr "Tuyến đường bổ sung…"
 msgid "Forget this connection"
 msgstr "Quên kết nối này"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -896,12 +908,14 @@ msgstr "Metric"
 msgid "Remove route"
 msgstr "Xóa tuyến đường"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} qua {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Không có tuyến đường hoạt động nào cho giao diện này."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1074,6 +1088,12 @@ msgstr "Hãy chọn power-saver, balanced hoặc performance"
 msgid "Choose mitigations off or auto"
 msgstr "Hãy chọn mitigations là off hoặc auto"
 
+msgid "Shown"
+msgstr "Hiện"
+
+msgid "Hidden"
+msgstr "Ẩn"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Hãy chọn hiện hoặc ẩn menu khởi động"
 
@@ -1096,12 +1116,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Âm thanh không khả dụng"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · kết nối bị giới hạn"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Đang kết nối với {name}"
 
@@ -1111,21 +1134,26 @@ msgstr "Âm thanh không khả dụng"
 msgid "Sound muted"
 msgstr "Âm thanh"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Âm lượng {volume}%"
 
 msgid "External power"
 msgstr "Nguồn điện bên ngoài"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pin {percent}% · đang sạc"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pin {percent}% · đang xả"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pin {percent}% · đã sạc đầy"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pin {percent}% · không sạc"
 
@@ -1580,6 +1608,9 @@ msgstr "Địa chỉ thiết bị không sử dụng được"
 msgid "Choose a supported device address from the list"
 msgstr "Hãy chọn địa chỉ thiết bị được hỗ trợ từ danh sách"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Không thể cấp quyền quản trị cho dịch vụ in"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS đã từ chối máy in. Hãy kiểm tra địa chỉ rồi thử lại"
 
@@ -1626,17 +1657,22 @@ msgid "Invalid account request."
 msgstr "Yêu cầu tài khoản không hợp lệ."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Người dùng này đang đăng nhập hoặc có tác vụ đang chạy. Hãy đăng xuất họ trước."
+msgstr ""
+"Người dùng này đang đăng nhập hoặc có tác vụ đang chạy. Hãy đăng xuất họ "
+"trước."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Tài khoản này đã thay đổi. Hãy mở lại và thử lại."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Không thể cập nhật tài khoản. Hãy kiểm tra danh sách người dùng và thử lại."
+msgstr ""
+"Không thể cập nhật tài khoản. Hãy kiểm tra danh sách người dùng và thử lại."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Không thể di chuyển thư mục riêng một cách an toàn. Hãy nhờ quản trị viên kiểm tra."
+msgstr ""
+"Không thể di chuyển thư mục riêng một cách an toàn. Hãy nhờ quản trị viên "
+"kiểm tra."
 
 msgid "Another account change is in progress."
 msgstr "Một thay đổi tài khoản khác đang được thực hiện."
@@ -1653,13 +1689,17 @@ msgstr "Tên người dùng hoặc thư mục riêng này đã tồn tại."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Bạn không thể xóa tài khoản của mình hoặc từ bỏ quyền quản trị viên của chính mình."
+msgstr ""
+"Bạn không thể xóa tài khoản của mình hoặc từ bỏ quyền quản trị viên của "
+"chính mình."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Hãy giữ lại ít nhất một quản trị viên có thể đăng nhập."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Đã xóa người dùng, nhưng vẫn còn một số tập tin trong /home/.uflinux-removed/."
+msgstr ""
+"Đã xóa người dùng, nhưng vẫn còn một số tập tin trong /home/.uflinux-"
+"removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Cài đặt UFlinux trên máy tính này"

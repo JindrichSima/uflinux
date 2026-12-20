@@ -491,14 +491,17 @@ msgstr "↑↓ Siirrä · Enter Valitse · Esc Peru"
 msgid "Keyboard layout unavailable"
 msgstr "Näppäimistön asettelu ei ole käytettävissä"
 
+msgid "Continue offline"
+msgstr "Jatka ilman verkkoyhteyttä"
+
+msgid "Continue"
+msgstr "Jatka"
+
 msgid "Connect to a network"
 msgstr "Yhdistä verkkoon"
 
 msgid "Network"
 msgstr "Verkko"
-
-msgid "Continue offline"
-msgstr "Jatka ilman verkkoyhteyttä"
 
 msgid "Try UFlinux"
 msgstr "Kokeile UFlinux"
@@ -517,6 +520,12 @@ msgstr "Palaa asennusohjelmaan"
 
 msgid "Power"
 msgstr "Virta"
+
+msgid "Network setup"
+msgstr "Verkon määritys"
+
+msgid "Connecting…"
+msgstr "Yhteys muodostetaan…"
 
 msgid "Regional preview"
 msgstr "Alueellinen esikatselu"
@@ -624,9 +633,6 @@ msgstr "VPN-yhteys"
 msgid "Connected"
 msgstr "Yhdistetty"
 
-msgid "Connecting…"
-msgstr "Yhteys muodostetaan…"
-
 msgid "Connection failed"
 msgstr "Yhteys epäonnistui"
 
@@ -636,6 +642,7 @@ msgstr "Yhteys katkaistu"
 msgid "Remove"
 msgstr "Poista"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -664,6 +671,7 @@ msgstr "Kokoonpanon on oltava UTF-8-tekstiä"
 msgid "The configuration file is too large"
 msgstr "Kokoonpanotiedosto on liian suuri"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -728,6 +736,7 @@ msgstr "Wi-Fi-verkkoyhteyksiä ei löytynyt"
 msgid "No wired connections"
 msgstr "Ei kaapeliliittymiä"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} verkko lisää ei ole luettelossa"
@@ -736,6 +745,7 @@ msgstr[1] "{count} verkkoa lisää ei ole luettelossa"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-todennus"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Yhdistä {network}:een"
 
@@ -757,6 +767,7 @@ msgstr ""
 msgid "Connection"
 msgstr "Yhteys"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -833,6 +844,7 @@ msgstr "Lisäreitit…"
 msgid "Forget this connection"
 msgstr "Unohda tämä yhteys"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -907,12 +919,14 @@ msgstr "Mittari"
 msgid "Remove route"
 msgstr "Poista reitti"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} reitin {gateway} kautta · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ei aktiivisia reittejä tälle liitännäiselle."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1085,6 +1099,12 @@ msgstr "Valitse virransäästö, tasapaino tai suorituskyky"
 msgid "Choose mitigations off or auto"
 msgstr "Valitse mitigations-arvoksi off tai auto"
 
+msgid "Shown"
+msgstr "Näkyvissä"
+
+msgid "Hidden"
+msgstr "Piilotettu"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Valitse käynnistyvalikolle näytä tai piilota"
 
@@ -1107,12 +1127,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ääni ei ole käytettävissä"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · rajoitettu yhteys"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Yhdistetään: {name}"
 
@@ -1122,21 +1145,26 @@ msgstr "Ääni ei ole käytettävissä"
 msgid "Sound muted"
 msgstr "Ääni"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Äänenvoimakkuus {volume} %"
 
 msgid "External power"
 msgstr "Ulkoisvirta"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akku {percent} % · latautuu"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akku {percent} % · purkautuu"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akku {percent} % · täynnä"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akku {percent} % · ei lataudu"
 
@@ -1594,6 +1622,9 @@ msgstr "Laitteen osoitetta ei voi käyttää"
 msgid "Choose a supported device address from the list"
 msgstr "Valitse tuettu laitteen osoite luettelosta"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Tulostuspalvelulle ei voitu myöntää järjestelmänvalvojan oikeuksia"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS hylkäsi tulostimen. Tarkista osoite ja yritä uudelleen."
 
@@ -1640,24 +1671,31 @@ msgid "Invalid account request."
 msgstr "Virheellinen tilipyyntö."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Käyttäjä on kirjautuneena tai hänellä on käynnissä olevia tehtäviä. Kirjaa hänet ensin ulos."
+msgstr ""
+"Käyttäjä on kirjautuneena tai hänellä on käynnissä olevia tehtäviä. Kirjaa "
+"hänet ensin ulos."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Tiliä on muutettu. Avaa se uudelleen ja yritä uudelleen."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Tilin päivitys ei onnistunut. Tarkista käyttäjäluettelo ja yritä uudelleen."
+msgstr ""
+"Tilin päivitys ei onnistunut. Tarkista käyttäjäluettelo ja yritä uudelleen."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Kotikansiota ei voida siirtää turvallisesti. Pyydä järjestelmänvalvojaa tarkistamaan se."
+msgstr ""
+"Kotikansiota ei voida siirtää turvallisesti. Pyydä järjestelmänvalvojaa "
+"tarkistamaan se."
 
 msgid "Another account change is in progress."
 msgstr "Toinen tilamuutos on käynnissä."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Salasanan vaihto ei onnistunut. Tarkista nykyinen salasanasi ja yritä uudelleen."
+msgstr ""
+"Salasanan vaihto ei onnistunut. Tarkista nykyinen salasanasi ja yritä "
+"uudelleen."
 
 msgid "The new password was rejected."
 msgstr "Uusi salasana hylättiin."
@@ -1667,13 +1705,17 @@ msgstr "Tämä käyttäjätunnus tai kotikansio on jo olemassa."
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Et voi poistaa omaa tiliäsi etkä luopua omista järjestelmänvalvojan oikeuksistasi."
+msgstr ""
+"Et voi poistaa omaa tiliäsi etkä luopua omista järjestelmänvalvojan "
+"oikeuksistasi."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Pidä vähintään yksi järjestelmänvalvoja, joka voi kirjautua."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Käyttäjä poistettiin, mutta joitakin tiedostoja on jäljellä polussa /home/.uflinux-removed/."
+msgstr ""
+"Käyttäjä poistettiin, mutta joitakin tiedostoja on jäljellä polussa /"
+"home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Asenna UFlinux tähän tietokoneeseen"
@@ -1728,9 +1770,6 @@ msgstr "Asenna UFlinux tähän tietokoneeseen"
 #~ msgstr ""
 #~ "Käyttöönotto on käynnissä toisessa konsolissa. Viimeistele se siellä tai "
 #~ "palaa tervetulonäkymään."
-
-#~ msgid "Continue"
-#~ msgstr "Jatka"
 
 #~ msgid "Getting ready"
 #~ msgstr "Valmistellaan"

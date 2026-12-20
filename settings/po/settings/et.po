@@ -131,7 +131,9 @@ msgstr "Salvesta"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "Kõik näevad seda pilti kohalikul ja Moonlight sisselogimisel. Selle koopia on salvestatud sellesse seadmesse."
+msgstr ""
+"Kõik näevad seda pilti kohalikul ja Moonlight sisselogimisel. Selle koopia "
+"on salvestatud sellesse seadmesse."
 
 msgid "Choose Picture…"
 msgstr "Vali pilt…"
@@ -256,6 +258,7 @@ msgstr "See profiil on teise monitori jaoks"
 msgid "Restore monitor profile?"
 msgstr "Taasta monitori profiil?"
 
+#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Enne taastamise peatumist rakendati {applied} juhtelementi. {error}"
 
@@ -331,6 +334,7 @@ msgstr "Eemalda draiver ja naase algse tuuma juurde"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Selles masinas ei tuvastatud NVIDIA graafikakaarti."
 
+#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -345,6 +349,7 @@ msgstr ""
 "Detekteeriti NVIDIA graafikakaart, kuid sellele arvutile pole NVIDIA "
 "draiverit avaldatud."
 
+#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -364,21 +369,26 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Draiver on paigaldatud. Lõpetamiseks taaskäivitage."
 
+#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} graafikakaardil"
 
+#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} graafikakaardil"
 
+#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA draiver{version} on kasutusel{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Draiver on paigaldatud, kuid selle tuumamoodulid pole laaditud."
 
+#, rust-format
 msgid " version {version}"
 msgstr " versioon {version}"
 
+#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kaardid, mis peavad jääma nouveau kasutajaks: {ids}."
 
@@ -460,9 +470,11 @@ msgstr "Järgmine taaskäivitus jätab menüü vahele."
 msgid "The boot entries could not be read."
 msgstr "Käivituskirjeid ei saanud lugeda."
 
+#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Seadistatud: {state}. {detail}"
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -470,6 +482,7 @@ msgstr ""
 "Seadistatud: {state}. Süsteem töötab endiselt ümbersõitudega {running}; "
 "muudatuse rakendamiseks taaskäivitage."
 
+#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Seadistatud: {state}. Süsteem töötab ümbersõitudega {running}."
@@ -539,6 +552,7 @@ msgstr "Võrgu- ja varuserverid"
 msgid "No time server is currently configured."
 msgstr "Aj serverit pole praegu seadistatud."
 
+#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -662,6 +676,9 @@ msgstr "Värskenda süsteemiandmeid"
 msgid "Printing and scanning"
 msgstr "Trükkimine ja skaneerimine"
 
+msgid "Checking printing and scanning…"
+msgstr "Trükkimise ja skannimise kontrollimine…"
+
 msgid "Printing and scanning are not installed on this system."
 msgstr "Selles süsteemis ei ole trükkimist ega skaneerimist paigaldatud."
 
@@ -669,6 +686,9 @@ msgid "Printing is off. No print service is running and no port is open."
 msgstr ""
 "Trükkimine on välja lülitatud. Ükski trükkimisteenus ei tööta ja ükski port "
 "pole avatud."
+
+msgid "Printing is running. It will stay off after restart."
+msgstr "Trükkimine on käivitatud. Taaskäivitamise järel jääb see seisma."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Trükkimine lubatakse käivitamisel, kuid teenus ei tööta praegu."
@@ -679,6 +699,7 @@ msgstr "pole ühtegi seadistatud printerit"
 msgid "1 printer is configured"
 msgstr "1 printer on seadistatud"
 
+#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} printerit on seadistatud"
 
@@ -688,11 +709,16 @@ msgstr "skannereid ei tuvastatud"
 msgid "1 scanner detected"
 msgstr "1 skanner tuvastatud"
 
+#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} skannerit tuvastatud"
 
+#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Trükkimine on sisse lülitatud, {printers}, {scanners}."
+
+msgid "Enable printing"
+msgstr "Luba printimine"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -740,6 +766,7 @@ msgstr "Määra vaikimisi"
 msgid "Remove"
 msgstr "Eemalda"
 
+#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -871,6 +898,10 @@ msgstr "Värskenda paariühenduse taotlusi"
 msgid "Refresh status"
 msgstr "Värskenda olekut"
 
+msgid "Moonlight did not return a pairing PIN."
+msgstr "Moonlight ei tagastanud sidestumise PIN-koodi."
+
+#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -893,6 +924,7 @@ msgstr "Moonlight on välja lülitatud"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Paigaldage uflinux-rds-moonlight, et kasutada Moonlighti."
 
+#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Sidestustaotlus aadressilt {client}"
 
@@ -902,12 +934,14 @@ msgstr "PIN, mis kuvatakse Moonlightis"
 msgid "Enter client PIN"
 msgstr "Enter kliendi PIN"
 
+#, rust-format
 msgid "Revoke client {client}"
 msgstr "Tühista kliendi {client} volitus"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Kaugtöölaua teenus pole selles süsteemis paigaldatud."
 
+#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Kaugtöölaud on sisse lülitatud ja võtab ühendusi vastu pordil {port}."
 
@@ -1010,6 +1044,7 @@ msgstr "Luba RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Riistvarakiirendus"
 
+#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Leiti riistvaraline kodeerija: {device}."
 
@@ -1051,6 +1086,7 @@ msgstr "Lõpeta sessioon"
 msgid "Native client"
 msgstr "Loomulik klient"
 
+#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · ühendatud {since}"
 
@@ -1144,6 +1180,7 @@ msgstr "Taustaprogramm"
 msgid "GPU screen recorder"
 msgstr "GPU ekraanisalvesti"
 
+#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1174,6 +1211,47 @@ msgstr "Ava ekraanipiltide tööriist"
 
 msgid "Start a screen recording"
 msgstr "Käivita ekraanisalvestus"
+
+msgid "Smooth letter shapes and spacing"
+msgstr "Tähtede kujude ja vahede silumine"
+
+msgid "Adapt text to the display automatically"
+msgstr "Teksti automaatne kohandamine kuvaga"
+
+msgid "Align letters to pixels for small text"
+msgstr "Väikese teksti tähtide joondamine pikslitele"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Some applications need to be reopened to show changes."
+msgstr "Mõnede rakenduste puhul tuleb muudatuste nägemiseks need uuesti avada."
+
+msgid "Natural"
+msgstr "Loomulik"
+
+msgid "Balanced"
+msgstr "Mõõdukas"
+
+msgid "Sharp"
+msgstr "Terav"
+
+msgid "Font rendering"
+msgstr "Fontide renderdamine"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text size"
+msgstr "Teksti suurus"
+
+msgid "Reset"
+msgstr "Lähtesta"
+
+msgid "Text preview"
+msgstr "Teksti eelvaade"
+
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "Kiire pruun rebane hüppab üle laisa koera."
 
 msgid "Window snapping"
 msgstr "Aknakinnitamine"
@@ -1223,6 +1301,7 @@ msgstr "See eemaldab sinu kohandatud paigutused."
 msgid "Restore"
 msgstr "Taasta"
 
+#, rust-format
 msgid "{layout} options"
 msgstr "{layout} valikud"
 
@@ -1271,9 +1350,6 @@ msgstr "Jaga horisontaalselt"
 msgid "Position (%)"
 msgstr "Asukoht (%)"
 
-msgid "Reset"
-msgstr "Lähtesta"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Paigutused muudeti. Ava see redaktor uuesti."
 
@@ -1295,7 +1371,9 @@ msgstr "Sisselogimisekraan"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "Kehtib kõigi jaoks kohalikul ja Moonlight sisselogimisel. Avamisel näidatakse endiselt praegust kasutajat."
+msgstr ""
+"Kehtib kõigi jaoks kohalikul ja Moonlight sisselogimisel. Avamisel "
+"näidatakse endiselt praegust kasutajat."
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "Peida kasutajakontod sisselogimisekraanil"
@@ -1341,10 +1419,14 @@ msgstr "Konto tüüp"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "Administraatorid saavad installida tarkvara, hallata kasutajaid ja muuta süsteemi sätteid."
+msgstr ""
+"Administraatorid saavad installida tarkvara, hallata kasutajaid ja muuta "
+"süsteemi sätteid."
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Standardsed kasutajad saavad kasutada rakendusi ja hallata oma faile ning eelistusi."
+msgstr ""
+"Standardsed kasutajad saavad kasutada rakendusi ja hallata oma faile ning "
+"eelistusi."
 
 msgid "Reset Password"
 msgstr "Lähtesta parool"
@@ -1355,7 +1437,9 @@ msgstr "Eemalda kasutaja…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "Kasuta kuni 31 väiketähte, numbrit, alakriipsu või sidekriipsu. Alusta tähe või alakriipsuga."
+msgstr ""
+"Kasuta kuni 31 väiketähte, numbrit, alakriipsu või sidekriipsu. Alusta tähe "
+"või alakriipsuga."
 
 msgid "That username is already taken."
 msgstr "See kasutajanimi on juba kasutusel."
@@ -1370,7 +1454,9 @@ msgstr "Kustuta kodukataloog"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "Hoia väljalülitatuna, et failid jääks kohta /home/.uflinux-removed/ ja administraator saaks need taastada."
+msgstr ""
+"Hoia väljalülitatuna, et failid jääks kohta /home/.uflinux-removed/ ja "
+"administraator saaks need taastada."
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "Sisesta kuni 128 tähemärgi pikkune nimi ilma koma ja koolonita."
@@ -1399,10 +1485,13 @@ msgstr "Paroolid ei kattu."
 msgid "The current password is too long."
 msgstr "Praegune parool on liiga pikk."
 
+#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
-msgstr "Kasutaja {user} eemaldamine kustutab lõplikult ka tema kodukataloogi ja kogu selle sisu."
+msgstr ""
+"Kasutaja {user} eemaldamine kustutab lõplikult ka tema kodukataloogi ja kogu "
+"selle sisu."
 
 msgid "Permanently delete these files?"
 msgstr "Kustutada need failid lõplikult?"
@@ -1410,6 +1499,7 @@ msgstr "Kustutada need failid lõplikult?"
 msgid "Delete Files"
 msgstr "Kustuta failid"
 
+#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Administraator saab need failid taastada asukohast {path}."
 
@@ -1621,6 +1711,9 @@ msgstr "Vali voolusääst, tasakaalustatud või jõudlus"
 msgid "Choose mitigations off or auto"
 msgstr "Vali mitigations väärtuseks off või auto"
 
+msgid "Shown"
+msgstr "Nähtav"
+
 msgid "Choose boot-menu show or hide"
 msgstr "Vali alglaadimismeenüü kuvamine või peitmine"
 
@@ -1735,6 +1828,7 @@ msgstr "Kasutaja D-Buse seanss pole saadaval"
 msgid "Applications could not be loaded"
 msgstr "Rakendusi ei õnnestunud laadida"
 
+#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Seadeid ei saanud avada: {error}"
 
@@ -1810,6 +1904,7 @@ msgstr "Rakenduste otsimine"
 msgid "Show 1 hidden icon"
 msgstr "Kuva 1 peidetud ikoon"
 
+#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Kuva {count} peidetud ikooni"
 
@@ -1819,6 +1914,7 @@ msgstr "Tegevusriba käivitajate salvestamine ei õnnestunud"
 msgid "Application unavailable"
 msgstr "Rakendus pole saadaval"
 
+#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} ei leitud. Eemaldamiseks paremklõpsake selle ikoonil."
 
@@ -1868,6 +1964,7 @@ msgstr "Bluetooth väljas"
 msgid "Bluetooth on"
 msgstr "Bluetooth sees"
 
+#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} ühendatud"
 
@@ -1894,6 +1991,7 @@ msgid "Starting…"
 msgstr "Käivitamine…"
 
 # Matched against installed GNOME translation catalogs.
+#, rust-format
 msgid "Software  {time}"
 msgstr "Tarkvara  {time}"
 
@@ -2005,6 +2103,7 @@ msgstr ""
 "Seadistusteenust ei õnnestunud käivitada. Kontrolli seansi D-Bus ja teenuse "
 "paketti."
 
+#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Töölaua autoriseerimisagenti ei saanud käivitada: {error}"
 
@@ -2164,9 +2263,11 @@ msgstr "Raadio välja · kontrolli lennurežiimi"
 msgid "No devices connected"
 msgstr "Seadmeid pole ühendatud"
 
+#, rust-format
 msgid "Connected · {count}"
 msgstr "Ühendatud · {count}"
 
+#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} seade ühendatud"
@@ -2181,6 +2282,7 @@ msgstr "Vastuvõtu peatamine"
 msgid "Receive Files"
 msgstr "Failide vastuvõtt"
 
+#, rust-format
 msgid "Pairing with {device}"
 msgstr "Paaristamine seadmega {device}"
 
@@ -2255,6 +2357,7 @@ msgstr "Pealkiri ja eelvaade"
 msgid "Show"
 msgstr "Näita"
 
+#, rust-format
 msgid "Device module · {module}"
 msgstr "Seadme moodul · {module}"
 
@@ -2287,11 +2390,20 @@ msgstr "Unusta seade"
 msgid "Send via Bluetooth"
 msgstr "Saada läbi Bluetooth"
 
+#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vali sidestatud seade {count} faili jaoks"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Lülita Bluetooth sisse ja sidu esmalt seade."
+
+#, rust-format
+msgid "{label} {percent}% · charging"
+msgstr "{label} {percent}% · laadimine"
+
+#, rust-format
+msgid "{label} {percent}%"
+msgstr "{label} {percent}%"
 
 msgid "Device no longer available"
 msgstr "Seade pole enam saadaval"
@@ -2350,6 +2462,7 @@ msgstr "Sidu"
 msgid "Presets"
 msgstr "Eelvalikud"
 
+#, rust-format
 msgid "Last connected · {time}"
 msgstr "Viimane ühendus · {time}"
 
@@ -2520,6 +2633,7 @@ msgstr "Heledus"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Ei leitud hallatava taustvalgusega ega DDC/CI ekraani."
 
+#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2633,6 +2747,7 @@ msgstr "Ühendumine nurjus"
 msgid "Disconnected"
 msgstr "Ühendus katkestatud"
 
+#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2658,6 +2773,7 @@ msgstr "Konfiguratsioon peab olema UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Konfiguratsioonifail on liiga suur"
 
+#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2716,6 +2832,7 @@ msgstr "Wi-Fi võrgu ei leitud"
 msgid "No wired connections"
 msgstr "Ühendusi pole"
 
+#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Veel {count} võrk ei ole nimekirjas"
@@ -2724,6 +2841,7 @@ msgstr[1] "Veel {count} võrku ei ole nimekirjas"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentimine"
 
+#, rust-format
 msgid "Connect to {network}"
 msgstr "Ühendu võrguga {network}"
 
@@ -2747,6 +2865,7 @@ msgstr "Ava võrgu jaoks jäta parool tühjaks. Täpne võrgu nimi on nõutav."
 msgid "Connection"
 msgstr "Ühendus"
 
+#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2824,6 +2943,7 @@ msgstr "Lisarooted…"
 msgid "Forget this connection"
 msgstr "Unusta see ühendus"
 
+#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2901,12 +3021,14 @@ msgstr "Mõõdik"
 msgid "Remove route"
 msgstr "Eemalda marsruut"
 
+#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · meeter {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Selle liidesel pole aktiivseid marsruute."
 
+#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2971,6 +3093,12 @@ msgid ""
 msgstr ""
 "Pärast salvestamist skannige ja ühenduge ühenduste nimekirja kaudu. ConnMan "
 "haldab ühendust; iwd loeb kaitstud profiili."
+
+msgid "IP addresses"
+msgstr "IP-aadressid"
+
+msgid "Link-local"
+msgstr "Lokaalne"
 
 msgid "Power mode"
 msgstr "Toitumise režiim"
@@ -3081,9 +3209,6 @@ msgstr "Tundmatu laadimine"
 
 msgid "Power saver"
 msgstr "Energiakulu vähendamine"
-
-msgid "Balanced"
-msgstr "Mõõdukas"
 
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
@@ -3205,10 +3330,6 @@ msgstr "Failihaldur"
 msgid "files folders directory"
 msgstr "failid kaustad kaust"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Tekst"
-
 msgid "editor documents"
 msgstr "redaktor dokumendid"
 
@@ -3277,13 +3398,20 @@ msgid "manage add remove user accounts administrator standard role"
 msgstr "haldamine lisa eemalda kasutajakontod administraator standardne roll"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "sisselogimine privaatsus peida kontod kasutajanimi lukustusekraan Moonlight"
+msgstr ""
+"sisselogimine privaatsus peida kontod kasutajanimi lukustusekraan Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "sisselogimine taustapildid pildid tervitusekraan"
 
 msgid "theme dark light color scheme"
 msgstr "teema tume hele värvilahendus"
+
+msgid "font text smoothing hinting natural balanced sharp"
+msgstr "font tekst silumine joondamine loomulik mõõdukas terav"
+
+msgid "text scaling larger smaller fonts"
+msgstr "tekst skaleerimine suurem väiksem fondid"
 
 msgid "wallpaper desktop picture solid color photo"
 msgstr "lahter töölaua pilt ühtne värv foto"
@@ -4848,6 +4976,12 @@ msgstr "Ülekanne on vigane"
 msgid "Invalid device preferences"
 msgstr "Seadme eelistused on valed"
 
+msgid "Text size must be between 80% and 200%"
+msgstr "Teksti suurus peab olema vahemikus 80% kuni 200%"
+
+msgid "Text settings are unavailable"
+msgstr "Teksti sätted pole saadaval"
+
 msgid "XML nesting limit"
 msgstr "XML-i põimumise piirang"
 
@@ -4950,12 +5084,15 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN pole saadaval"
 
+#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · piiratud ühendus"
 
+#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
+#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ühendamine: {name}"
 
@@ -4966,18 +5103,23 @@ msgstr "Heli pole saadaval"
 msgid "Sound muted"
 msgstr "Heli"
 
+#, rust-format
 msgid "Volume {volume}%"
 msgstr "Helitugevus {volume}%"
 
+#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Aku {percent}% · laadimine"
 
+#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Aku {percent}% · tühjenemine"
 
+#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Aku {percent}% · täielikult laetud"
 
+#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Aku {percent}% · ei lae"
 
@@ -5428,6 +5570,9 @@ msgstr "Seadme aadress ei ole kasutatav"
 msgid "Choose a supported device address from the list"
 msgstr "Vali loendist toetatud seadme aadress"
 
+msgid "Could not grant the printing service administrator access"
+msgstr "Trükkimisteenusele ei saanud halduri õigusi anda"
+
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS keeldus printeriga. Kontrolli aadressi ja proovi uuesti."
 
@@ -5474,24 +5619,30 @@ msgid "Invalid account request."
 msgstr "Vigane kontopäring."
 
 msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "See kasutaja on sisse loginud või tal on töös ülesanded. Enne seda peab ta välja logima."
+msgstr ""
+"See kasutaja on sisse loginud või tal on töös ülesanded. Enne seda peab ta "
+"välja logima."
 
 msgid "This account has changed. Reopen it and try again."
 msgstr "Seda kontot on muudetud. Ava see uuesti ja proovi veelkord."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Konto uuendamine ebaõnnestus. Kontrolli kasutajate loendit ja proovi uuesti."
+msgstr ""
+"Konto uuendamine ebaõnnestus. Kontrolli kasutajate loendit ja proovi uuesti."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Kodukataloogi ei saa turvaliselt liigutada. Palu administraatoril seda kontrollida."
+msgstr ""
+"Kodukataloogi ei saa turvaliselt liigutada. Palu administraatoril seda "
+"kontrollida."
 
 msgid "Another account change is in progress."
 msgstr "Teine konto muutmine on käsil."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Parooli muutmine ebaõnnestus. Kontrolli praegust parooli ja proovi uuesti."
+msgstr ""
+"Parooli muutmine ebaõnnestus. Kontrolli praegust parooli ja proovi uuesti."
 
 msgid "The new password was rejected."
 msgstr "Uus parool lükati tagasi."
@@ -5507,7 +5658,8 @@ msgid "Keep at least one administrator who can sign in."
 msgstr "Jäta alles vähemalt üks administraator, kes saab sisse logida."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Kasutaja eemaldati, kuid mõned failid jäid kohta /home/.uflinux-removed/."
+msgstr ""
+"Kasutaja eemaldati, kuid mõned failid jäid kohta /home/.uflinux-removed/."
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Haldake UFlinux võrgu, kuvamist, heli ja eelistusi"
