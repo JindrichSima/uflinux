@@ -174,7 +174,10 @@ pub fn run() {
         ));
         let css = gtk::CssProvider::new();
         #[cfg(uflinux_adwaita)]
-        let style = concat!(include_str!("setup.css"), include_str!("../app/src/settings.css"));
+        let style = concat!(
+            include_str!("setup.css"),
+            include_str!("../app/src/settings.css")
+        );
         #[cfg(not(uflinux_adwaita))]
         let style = "";
         css.load_from_string(&format!(

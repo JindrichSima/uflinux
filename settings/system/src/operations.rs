@@ -198,8 +198,10 @@ async fn set_sign_in_background(
 ) -> Result<String> {
     let invalid = crate::mark("Invalid sign-in image.");
     let data = image.fixed_array::<u8>().map_err(|_| invalid)?;
-    if sender.is_empty() || (!data.is_empty() &&
-        (!data.starts_with(b"\x89PNG\r\n\x1a\n") || !greeter::valid_picture(data))) {
+    if sender.is_empty()
+        || (!data.is_empty()
+            && (!data.starts_with(b"\x89PNG\r\n\x1a\n") || !greeter::valid_picture(data)))
+    {
         return Err(invalid.into());
     }
     check_permission(conn, sender, "org.uflinux.settings.login-background").await?;
@@ -207,14 +209,18 @@ async fn set_sign_in_background(
         let path = Path::new(greeter::BACKGROUND);
         let data = image.fixed_array::<u8>().map_err(|_| invalid)?;
         if data.is_empty() {
-            if let Err(e) = fs::remove_file(path) && e.kind() != std::io::ErrorKind::NotFound {
+            if let Err(e) = fs::remove_file(path)
+                && e.kind() != std::io::ErrorKind::NotFound
+            {
                 return Err(e.to_string());
             }
         } else {
             files::atomic(path, data, 0o644)?;
         }
         Ok(String::new())
-    }).await.map_err(|_| invalid)?
+    })
+    .await
+    .map_err(|_| invalid)?
 }
 
 pub fn run() -> Result<()> {
