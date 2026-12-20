@@ -1,4 +1,11 @@
 #!/bin/sh
+# Repair scheduler administration on systems already running CUPS.
+if [ "$(apk version -t "$2" 0.1.0-r86)" = '<' ]; then
+    if ! /usr/libexec/uflinux-settings-system --repair-printing; then
+        echo "CUPS administrator access could not be updated. Retry from UFLinux Settings." >&2
+    fi
+fi
+
 # Migrate once when crossing the release that adds the GPU unlock setting.
 [ "$(apk version -t "$2" 0.1.0-r70)" = '<' ] || exit 0
 # A firmware or boot-partition error must not interrupt the package upgrade.

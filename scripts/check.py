@@ -165,7 +165,7 @@ for device_id, device in devices.items():
 for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-storage", ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py", ROOT / "aports/uflinux/grub-theme.py"]:
     ast.parse(path.read_text(), filename=str(path))
 for path in [*ROOT.glob("scripts/*.sh"), *ROOT.glob("tests/*.sh"), *ROOT.glob("profiles/*.sh"), *ROOT.glob("aports/*/APKBUILD"),
-             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-live-session", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh")], *[ROOT / "settings/oobe/data" / ("uflinux-oobe-" + suffix) for suffix in ("console", "prepare", "session")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
+             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-live-session", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh", "uflinux-motd.initd")], *[ROOT / "settings/oobe/data" / ("uflinux-oobe-" + suffix) for suffix in ("console", "prepare", "session")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
     subprocess.run(["sh", "-n", str(path)], check=True)
 for path in (ROOT / "aports/uflinux").glob("*.xml"):
     ET.parse(path)
@@ -203,6 +203,12 @@ check("0010-Encoder-align-v4l2-m2m-capture-for-Qualcomm-venus.patch" in recorder
 # must be installed under both /etc/xdg and /etc for each toolkit; if either
 # copy goes missing, affected apps fall back to the built-in "menu:close".
 uflinux_apkbuild = (ROOT / "aports/uflinux/APKBUILD").read_text()
+font_defaults = uflinux_apkbuild.split("defaults() {", 1)[1].split("\n}", 1)[0]
+for family in ("font-ubuntu-sans-variable", "font-ubuntu-sans-mono-variable",
+               "font-nerd-fonts-symbols", "font-noto-cjk", "font-noto-emoji"):
+    check(family in font_defaults, f"uflinux-defaults must install {family}")
+for old in ("font-ubuntu-nerd", "font-ubuntu-mono-nerd"):
+    check(old not in uflinux_apkbuild, f"obsolete dependency: {old}")
 for path in ("/etc/xdg/gtk-3.0/settings.ini", "/etc/xdg/gtk-4.0/settings.ini",
              "/etc/gtk-3.0/settings.ini", "/etc/gtk-4.0/settings.ini"):
     check(f'install -Dm644 "$srcdir/gtk-settings.ini" "$pkgdir{path}"' in uflinux_apkbuild, \
@@ -218,6 +224,10 @@ check("etc/profile.d/30-uflinux-prompt.sh" in uflinux_apkbuild, \
 for env_file in ("uflinux-session",):
     check("ENV=/etc/profile.d/30-uflinux-prompt.sh" in (ROOT / "aports/uflinux" / env_file).read_text(), \
         f"{env_file} must export ENV so interactive ash loads the prompt")
+for path in ("etc/init.d/uflinux-motd", "etc/runlevels/boot/uflinux-motd", "usr/share/uflinux/motd"):
+    check(path in font_defaults, f"uflinux-defaults must claim {path}")
+check('ln -s ../../init.d/uflinux-motd "$pkgdir/etc/runlevels/boot/uflinux-motd"' in uflinux_apkbuild,
+      "The MOTD service must run on live media, fresh installations, and upgrades")
 # The tuning is only live if the split package that every image installs owns
 # the drop-ins: OpenRC applies /etc/sysctl.d and /usr/lib/modules-load.d,
 # and udev applies /usr/lib/udev/rules.d. Dropping
@@ -272,7 +282,7 @@ for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux
              "uflinux-native-gles.patch", "uflinux-redraw.patch", "uflinux-motion.patch",
              "uflinux-uploads.patch", "uflinux-window-events.patch", "uflinux-workspaces.patch",
              "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
-             "uflinux-vulkan.patch", "uflinux-blur-budget.patch", "uflinux-wallpaper.patch", "vulkan-probe.c"):
+             "uflinux-vulkan.patch", "uflinux-blur-budget.patch", "uflinux-wallpaper.patch", "uflinux-fonts.patch", "vulkan-probe.c"):
     check(pila_sources.count(name) == 1, f"List {name} once in Pila's source array")
     digest = hashlib.sha512((ROOT / "aports/pila" / name).read_bytes()).hexdigest()
     check(f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}")

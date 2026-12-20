@@ -66,6 +66,16 @@ struct Account {
 /// Runs one privileged verb. The caller already authorised it through polkit.
 pub fn execute(action: PrintingSystemAction) -> Result<Value> {
     use PrintingSystemAction::*;
+    if matches!(
+        action,
+        SetShared { .. }
+            | AddPrinter { .. }
+            | RemovePrinter { .. }
+            | SetDefaultPrinter { .. }
+            | SetPrinterEnabled { .. }
+    ) {
+        repair_running_service()?;
+    }
     match action {
         Status {} => serde_json::to_value(observe()).map_err(|e| e.to_string()),
         Enable {} => {
@@ -77,13 +87,12 @@ pub fn execute(action: PrintingSystemAction) -> Result<Value> {
             Ok(json!({"ok": true}))
         }
         Start {} => {
-            service(AVAHI_SERVICE, "start");
-            service(CUPS_SERVICE, "start");
+            start_printing()?;
             Ok(json!({"ok": true}))
         }
         Stop {} => {
-            service(CUPS_SERVICE, "stop");
-            service(AVAHI_SERVICE, "stop");
+            service(CUPS_SERVICE, "stop")?;
+            service(AVAHI_SERVICE, "stop")?;
             Ok(json!({"ok": true}))
         }
         SetShared { shared } => {
@@ -210,25 +219,28 @@ fn best_effort(executable: &str, args: &[&str]) {
     let _ = command(executable, args, 15);
 }
 
-fn service(name: &str, verb: &str) {
-    let _ = command("/sbin/rc-service", &[name, verb], 60);
+fn service(name: &str, verb: &str) -> Result<()> {
+    command("/sbin/rc-service", &[name, verb], 60).map(|_| ())
 }
 
 fn group_members(group: &str) -> Option<BTreeSet<String>> {
     let text = fs::read_to_string("/etc/group").ok()?;
-    let prefix = format!("{group}:");
+    members_from_group_file(&text, group)
+}
+
+fn members_from_group_file(text: &str, group: &str) -> Option<BTreeSet<String>> {
     text.lines()
-        .find_map(|line| line.strip_prefix(&prefix))
-        .map(|rest| {
-            let mut members = BTreeSet::new();
-            if let Some(list) = rest.split(':').nth(1) {
-                members.extend(
-                    list.split(',')
-                        .filter(|m| !m.is_empty())
-                        .map(str::to_string),
-                );
-            }
-            members
+        .find_map(|line| {
+            let mut fields = line.splitn(4, ':');
+            (fields.next() == Some(group))
+                .then(|| fields.nth(2))
+                .flatten()
+        })
+        .map(|list| {
+            list.split(',')
+                .filter(|member| !member.is_empty())
+                .map(str::to_owned)
+                .collect()
         })
 }
 
@@ -240,7 +252,37 @@ fn add_to_group(user: &str, group: &str) {
     if group_members(group).is_some_and(|members| members.contains(user)) {
         return;
     }
-    best_effort("/usr/sbin/adduser", &[user, group]);
+    best_effort("/usr/sbin/addgroup", &[user, group]);
+}
+
+fn ensure_cups_admin() -> Result<bool> {
+    let has_root = || group_members("lpadmin").is_some_and(|members| members.contains("root"));
+    if has_root() {
+        return Ok(false);
+    }
+    command("/usr/sbin/addgroup", &["root", "lpadmin"], 15)?;
+    if !has_root() {
+        return Err(crate::mark("Could not grant the printing service administrator access").into());
+    }
+    Ok(true)
+}
+
+pub fn repair_running_service() -> Result<()> {
+    if scheduler_running() && ensure_cups_admin()? {
+        service(CUPS_SERVICE, "restart")?;
+    }
+    Ok(())
+}
+
+fn start_printing() -> Result<()> {
+    let added = ensure_cups_admin()?;
+    service(AVAHI_SERVICE, "start")?;
+    let verb = if added && Path::new(STARTED_DIR).join(CUPS_SERVICE).exists() {
+        "restart"
+    } else {
+        "start"
+    };
+    service(CUPS_SERVICE, verb)
 }
 
 /// Interactive accounts: everything at or above Alpine's first user uid.
@@ -271,16 +313,13 @@ fn accounts() -> Vec<Account> {
 }
 
 /// Turns the feature on: groups first so the scheduler can be administered,
-/// then the runlevel, then the services, then application visibility.
+/// then the services, the runlevel, and application visibility.
 fn enable() -> Result<()> {
     for group in USER_GROUPS {
         if !group_exists(group) {
             best_effort("/usr/sbin/addgroup", &["-S", group]);
         }
     }
-    // cupsd authenticates administrative requests against lpadmin, root
-    // included, and this helper is the only thing that administers CUPS.
-    add_to_group("root", "lpadmin");
     // Every desktop account gets device access. The new membership lands at the
     // next login, which is also when a freshly attached device shows up.
     for account in accounts() {
@@ -290,10 +329,9 @@ fn enable() -> Result<()> {
             }
         }
     }
-    best_effort("/sbin/rc-update", &["add", CUPS_SERVICE, "default"]);
-    best_effort("/sbin/rc-update", &["add", AVAHI_SERVICE, "default"]);
-    service(AVAHI_SERVICE, "start");
-    service(CUPS_SERVICE, "start");
+    start_printing()?;
+    command("/sbin/rc-update", &["add", CUPS_SERVICE, "default"], 15)?;
+    command("/sbin/rc-update", &["add", AVAHI_SERVICE, "default"], 15)?;
     sync_document_scanner(true);
     Ok(())
 }
@@ -301,8 +339,8 @@ fn enable() -> Result<()> {
 /// Turns the feature off. Group memberships are kept: they grant nothing while
 /// cupsd is down, and dropping them would needlessly surprise a later re-enable.
 fn disable() -> Result<()> {
-    service(CUPS_SERVICE, "stop");
-    service(AVAHI_SERVICE, "stop");
+    service(CUPS_SERVICE, "stop")?;
+    service(AVAHI_SERVICE, "stop")?;
     best_effort("/sbin/rc-update", &["del", CUPS_SERVICE, "default"]);
     best_effort("/sbin/rc-update", &["del", AVAHI_SERVICE, "default"]);
     sync_document_scanner(false);
@@ -414,7 +452,6 @@ fn observe() -> PrintingObservation {
     if !scheduler_running() {
         return observed;
     }
-    ensure_root_admin();
     if let Ok(text) = command("/usr/bin/lpstat", &["-p", "-d"], 10) {
         parse_queues(&text, &mut observed);
     }
@@ -441,14 +478,6 @@ fn observe() -> PrintingObservation {
 /// a direct status request stays cheap as well.
 fn scheduler_running() -> bool {
     fs::symlink_metadata(format!("{STARTED_DIR}/{CUPS_SERVICE}")).is_ok()
-}
-
-/// cupsd refuses every administrative verb to a uid outside `lpadmin`, root
-/// included, so the helper makes sure it is a member before it asks anything.
-fn ensure_root_admin() {
-    if !group_members("lpadmin").is_some_and(|members| members.contains("root")) {
-        add_to_group("root", "lpadmin");
-    }
 }
 
 /// Creates a queue. `everywhere` is the modern driverless path, but it fails
@@ -787,6 +816,17 @@ fn rebuild_sane_dir(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scheduler_administrators_come_from_the_member_field() {
+        let groups = "lp:x:7:alice\nlpadmin:x:102:root,bob\nempty:x:103:\n";
+        assert_eq!(
+            members_from_group_file(groups, "lpadmin").unwrap(),
+            BTreeSet::from(["root".to_owned(), "bob".to_owned()])
+        );
+        assert!(members_from_group_file(groups, "empty").unwrap().is_empty());
+        assert!(members_from_group_file(groups, "missing").is_none());
+    }
 
     fn queues(text: &str) -> PrintingObservation {
         let mut observed = PrintingObservation::default();

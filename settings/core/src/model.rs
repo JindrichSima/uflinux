@@ -503,8 +503,25 @@ pub enum MonitorRequest {
     Restore { id: String, profile: MonitorProfile },
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum FontRenderingPreset {
+    Natural,
+    #[default]
+    Balanced,
+    Sharp,
+}
+
+fn normal_text_scale() -> f64 {
+    1.0
+}
+
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 pub struct Appearance {
+    #[serde(default)]
+    pub font_rendering: FontRenderingPreset,
+    #[serde(default = "normal_text_scale", skip_serializing_if = "is_normal_scale")]
+    pub text_scale: f64,
     #[serde(default)]
     pub desktop: crate::desktop::Desktop,
     #[serde(default = "previews_enabled")]
@@ -538,6 +555,8 @@ impl Default for Appearance {
     fn default() -> Self {
         Self {
             desktop: Default::default(),
+            font_rendering: FontRenderingPreset::default(),
+            text_scale: normal_text_scale(),
             window_previews: true,
             wallpapers: vec![Wallpaper {
                 output: "*".into(),
@@ -549,6 +568,9 @@ impl Default for Appearance {
             color_scheme: "default".into(),
         }
     }
+}
+fn is_normal_scale(scale: &f64) -> bool {
+    *scale == 1.0
 }
 fn follow_desktop() -> String {
     "default".into()
@@ -1127,7 +1149,10 @@ impl CodecTier {
 /// nothing until the switch is flipped.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Printing {
-    /// False while cupsd is missing from the image.
+    /// False until the service has checked the installed printing stack.
+    #[serde(default)]
+    pub checked: bool,
+    /// False when cupsd is missing from the image.
     pub installed: bool,
     /// True when cupsd is in the default runlevel, i.e. the toggle is on.
     pub enabled: bool,
@@ -1151,6 +1176,7 @@ pub struct Printing {
 impl Default for Printing {
     fn default() -> Self {
         Self {
+            checked: false,
             installed: false,
             enabled: false,
             running: false,
@@ -1629,6 +1655,10 @@ pub enum Action {
     ToggleMute {
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         input: bool,
+    },
+    SetTextRendering {
+        preset: FontRenderingPreset,
+        scale: f64,
     },
     SetAppearance {
         appearance: Appearance,

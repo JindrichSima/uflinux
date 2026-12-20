@@ -39,17 +39,15 @@ fn started(service: &str) -> bool {
 /// Builds the panel state. The device lists are only gathered while cupsd is
 /// actually up, so a disabled feature never runs lpstat, lpinfo or scanimage.
 pub async fn query(system: &gio::DBusConnection) -> Printing {
-    if !exists(CUPSD_BINARY.to_owned()) {
-        return Printing::default();
-    }
     let base = Printing {
-        installed: true,
+        checked: true,
+        installed: exists(CUPSD_BINARY.to_owned()),
         enabled: is_enabled(),
         running: started(CUPS_SERVICE),
         discovery: started(AVAHI_SERVICE),
         ..Default::default()
     };
-    if !base.running {
+    if !base.installed || !base.running {
         return base;
     }
     match observe(system).await {

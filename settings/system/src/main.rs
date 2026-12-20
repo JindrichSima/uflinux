@@ -22,6 +22,7 @@ fn main() {
             nvidia::prepare_installer_initramfs()
         }
         [argument] if argument == "--migrate-nvidia-unlock" => nvidia::migrate_gpu_unlock(),
+        [argument] if argument == "--repair-printing" => printing::repair_running_service(),
         _ => operations::run(),
     };
     if let Err(error) = result {

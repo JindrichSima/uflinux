@@ -68,6 +68,8 @@ pub const SETTINGS: &[(&str,&str,&str,&str)] = &[
     ("users", mark("Sign-in screen"), "Sign-in screen", mark("login privacy hide accounts username lock screen Moonlight")),
     ("users", mark("Sign-in background"), "Sign-in background", mark("login wallpapers pictures greeter")),
     ("appearance", mark("Style"), "Style", mark("theme dark light color scheme")),
+    ("appearance", mark("Font rendering"), "Font rendering", mark("font text smoothing hinting natural balanced sharp")),
+    ("appearance", mark("Text size"), "Text size", mark("text scaling larger smaller fonts")),
     ("appearance", mark("Background"), "Background", mark("wallpaper desktop picture solid color photo")),
     ("appearance", mark("Image fit"), "Fit", mark("crop stretch tile")),
     ("desktop", mark("Search"), "Search", mark("files apps launcher box icon hidden")),

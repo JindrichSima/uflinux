@@ -1,0 +1,15 @@
+{
+  "logo": {
+    "type": "file-raw",
+    "source": "/usr/share/uflinux/motd/leaf-ubuntu-mono.txt",
+    "padding": { "right": 3 }
+  },
+  "modules": [
+    { "type": "title", "format": "UFlinux" },
+    "break",
+    { "type": "os", "format": "{pretty-name} ({arch})" },
+    { "type": "kernel", "format": "{release}" },
+    { "type": "cpu", "format": "{name}" },
+    { "type": "memory", "format": "{total}" }
+  ]
+}

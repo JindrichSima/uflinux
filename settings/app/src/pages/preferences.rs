@@ -941,6 +941,8 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
             }
         }
     });
+
+    super::text::controls(app, parent);
 }
 
 fn wallpaper_picture() -> (gtk::Overlay, gtk::Picture) {

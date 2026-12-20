@@ -174,6 +174,7 @@ settings_daemon=$panel
 # Nothing may reach a portal before the resident shell is here, which is why the
 # artwork probe, whose GTK4 defaults read activates the portal, runs only now: a
 # later activation finds this process and asks it for the name, as in a session.
+python3 /project/tests/fonts-smoke.py > "$results/fonts.txt"
 python3 /project/tests/artwork-smoke.py > "$results/artwork.txt"
 for _attempt in $(seq 1 10); do
 	pactl set-sink-volume uflinux_test 50%

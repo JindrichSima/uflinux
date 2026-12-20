@@ -226,6 +226,21 @@ fn settings_window() {
                 }
             };
             capture(page);
+            if page == "appearance" {
+                use adw::prelude::ComboRowExt;
+                let rendering = find(&root, &|w| w.downcast_ref::<adw::ComboRow>()
+                    .is_some_and(|row| row.title() == "Font rendering"))
+                    .and_downcast::<adw::ComboRow>().unwrap();
+                assert_eq!(rendering.selected(), 1);
+                let mut changed = snapshot.clone();
+                changed.appearance.font_rendering = FontRenderingPreset::Sharp;
+                changed.appearance.text_scale = 1.375;
+                app.receive_snapshot(&changed);
+                assert_eq!(rendering.selected(), 2);
+                assert!(settings.is_gtk_hint_font_metrics());
+                app.receive_snapshot(&snapshot);
+                assert_eq!(rendering.selected(), 1);
+            }
             if page == "users" {
                 use adw::prelude::{
                     ActionRowExt, AdwApplicationWindowExt, AdwDialogExt, ComboRowExt,

@@ -126,6 +126,10 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
     frame.append(&switcher);
     frame.append(&stack);
     parent.append(&frame);
+    #[cfg(not(uflinux_setup))]
+    if compact {
+        app.watch_network_addresses(parent);
+    }
     let pages = Rc::new(RefCell::new(BTreeMap::<&'static str, gtk::StackPage>::new()));
     let weak = Rc::downgrade(app);
     let bound_stack = stack.downgrade();
@@ -343,7 +347,7 @@ fn ethernet_tab(app: &Rc<App>, surface: Surface, compact: bool) -> gtk::Box {
     tab
 }
 
-fn connected(state: &str) -> bool {
+pub(super) fn connected(state: &str) -> bool {
     matches!(state, "ready" | "online")
 }
 
@@ -849,7 +853,8 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         } else {
             "network-wired-symbolic"
         };
-        line.append(&device_icon(symbol, connected(&service.state)));
+        let is_connected = connected(&service.state);
+        line.append(&device_icon(symbol, is_connected));
         text.set_hexpand(true);
         let name = flyout::name_label(&service.name);
         if service.name.is_empty() {
@@ -858,6 +863,20 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         name.set_xalign(0.);
         name.add_css_class(if compact { "network-name" } else { "heading" });
         text.append(&name);
+        #[cfg(not(uflinux_setup))]
+        let address_watch = if compact {
+            app.network_addresses.get()
+        } else {
+            None
+        };
+        #[cfg(not(uflinux_setup))]
+        let address_tooltip = address_watch.filter(|_| is_connected);
+        #[cfg(not(uflinux_setup))]
+        let wifi_details = if address_tooltip.is_some() && service.kind == "wifi" {
+            wifi_status_parts(&service).collect::<Vec<_>>().join(" · ")
+        } else {
+            String::new()
+        };
         let status = {
             let mut parts = vec![];
             match service.state.as_str() {
@@ -868,17 +887,29 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
                 _ if service.kind != "wifi" => parts.push(tr("Disconnected").to_string()),
                 _ => {}
             }
-            if service.kind == "wifi" {
-                parts.push(format!("{}%", service.strength));
-                parts.extend(service.security.iter().map(|name| name.to_uppercase()));
-            } else if !service.address.is_empty() {
-                parts.push(service.address.clone());
+            #[cfg(not(uflinux_setup))]
+            if let Some(watch) = address_watch {
+                if is_connected {
+                    if let Some(primary) = watch.primary(&service) {
+                        parts.push(primary.to_string());
+                    }
+                } else if service.kind == "wifi" {
+                    parts.extend(wifi_status_parts(&service));
+                }
+                parts.join(" · ")
+            } else {
+                service_status_details(&service, parts)
             }
-            parts.join(" · ")
+            #[cfg(uflinux_setup)]
+            service_status_details(&service, parts)
         };
         if compact {
             let subtitle = flyout::label(&status);
             subtitle.add_css_class("description");
+            #[cfg(not(uflinux_setup))]
+            if address_tooltip.is_some() {
+                subtitle.set_has_tooltip(false);
+            }
             text.append(&subtitle);
         } else {
             text.append(&description(&status));
@@ -916,6 +947,34 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
                 }
             });
             line.append(&details);
+        } else {
+            #[cfg(not(uflinux_setup))]
+            if let Some(watch) = address_tooltip {
+                let watch = watch.clone();
+                let weak = Rc::downgrade(&app);
+                let path = service.path;
+                line.set_has_tooltip(true);
+                line.set_focusable(true);
+                line.connect_query_tooltip(move |_, _, _, _, tooltip| {
+                    let Some(app) = weak.upgrade() else {
+                        return false;
+                    };
+                    let state = app.state.borrow();
+                    let Some(service) = state
+                        .network
+                        .services
+                        .iter()
+                        .find(|service| service.path == path && connected(&service.state))
+                    else {
+                        return false;
+                    };
+                    let Some(details) = watch.tooltip(service, &wifi_details) else {
+                        return false;
+                    };
+                    tooltip.set_text(Some(&details));
+                    true
+                });
+            }
         }
         container.append(&line);
     });
@@ -968,6 +1027,12 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
     let weak_model = model.downgrade();
     let kind = kind.to_string();
     let limit = if compact { 32 } else { 128 };
+    #[cfg(not(uflinux_setup))]
+    let address_watch = if compact {
+        app.network_addresses.get().cloned()
+    } else {
+        None
+    };
     app.bind_for(surface, &list, move |s| {
         let matching = || {
             s.network
@@ -989,7 +1054,25 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
             .replace("{count}", &uflinux_locale::format::number(hidden as f64, 0))
         });
         omitted.set_visible(hidden > 0);
-        let values = next.iter().map(row_mark).collect::<Vec<_>>();
+        let values = next
+            .iter()
+            .map(|service| {
+                let mark = row_mark(service);
+                #[cfg(not(uflinux_setup))]
+                if compact
+                    && connected(&service.state)
+                    && let Some(watch) = &address_watch
+                {
+                    let primary = watch.primary(service);
+                    return format!(
+                        "{mark}\u{1}{}\u{1}{}",
+                        service.interface,
+                        primary.map(|ip| ip.to_string()).unwrap_or_default()
+                    );
+                }
+                mark
+            })
+            .collect::<Vec<_>>();
         let keys = next
             .iter()
             .map(|service| service.path.clone())
@@ -1010,26 +1093,38 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
                 .zip(values[prefix..].iter().rev())
                 .take_while(|(a, b)| a == b)
                 .count();
-            // The table before the splice: a row that is inserted binds at once,
-            // and reading a stale entry would draw the signal strength the scan
-            // has just replaced.
-            let mut table = shown.borrow_mut();
-            table.retain(|path, _| keys.iter().any(|key| key == path));
-            for service in &next {
-                table.insert(service.path.clone(), service.clone());
+            // GTK can bind a row synchronously during the splice. Publish the
+            // new services and release the table before the factory reads it.
+            {
+                let mut table = shown.borrow_mut();
+                table.retain(|path, _| keys.iter().any(|key| key == path));
+                for service in next {
+                    table.insert(service.path.clone(), service);
+                }
             }
             let refs = keys[prefix..keys.len() - suffix]
                 .iter()
                 .map(String::as_str)
                 .collect::<Vec<_>>();
-            model.splice(
-                prefix as u32,
-                (previous.len() - prefix - suffix) as u32,
-                &refs,
-            );
+            let removed = previous.len() - prefix - suffix;
+            *previous = values;
+            drop(previous);
+            model.splice(prefix as u32, removed as u32, &refs);
         }
-        *previous = values;
     });
+}
+fn service_status_details(service: &Service, mut parts: Vec<String>) -> String {
+    if service.kind == "wifi" {
+        parts.extend(wifi_status_parts(service));
+    } else if !service.address.is_empty() {
+        parts.push(service.address.clone());
+    }
+    parts.join(" · ")
+}
+
+fn wifi_status_parts(service: &Service) -> impl Iterator<Item = String> + '_ {
+    std::iter::once(format!("{}%", service.strength))
+        .chain(service.security.iter().map(|name| name.to_uppercase()))
 }
 pub fn authentication(app: &Rc<App>, request: AuthRequest) {
     let inline = app.quick_auth.borrow().clone();

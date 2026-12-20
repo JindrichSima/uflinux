@@ -1,4 +1,44 @@
 #!/bin/sh
+# The installed menu sources fonts.cfg before enabling gfxterm. Refresh only
+# stock typography assets. Never regenerate grub.cfg or change boot policy.
+refresh_grub_fonts() (
+    set -eu
+    src=/usr/share/uflinux/grub-theme
+    dst=/boot/grub/themes/uflinux
+    [ -d "$dst" ] && [ -f "$dst/fonts.cfg" ] && [ -f "$src/fonts.cfg" ] || exit 0
+    [ -w "$dst" ] || exit 0
+    # A separate boot partition may be offline during an upgrade.
+    if grep -qs '^[^#[:space:]]*[[:space:]]\+/boot[[:space:]]' /etc/fstab; then
+        grep -qs ' /boot ' /proc/mounts || exit 0
+    fi
+    cd "$dst"
+    [ -f UbuntuMono-Regular-16.pf2 ] || exit 0
+    grep -qs 'UbuntuMono Nerd Font Regular' normal-main-3.txt || exit 0
+    work=$(mktemp -d .uflinux-fonts.XXXXXX)
+    tmp=$work/asset
+    trap 'rm -f "$tmp"; rmdir "$work"' EXIT
+    for f in "$src"/Ubuntu*.pf2 "$src"/NOTICE "$src"/Ubuntu-Font-Licence.txt; do
+        cp "$f" "$tmp"
+        chmod 644 "$tmp"
+        mv -f "$tmp" "${f##*/}"
+    done
+    if ! grep -q '^set gfxterm_font=' fonts.cfg; then
+        sed -n '/^set gfxterm_font=/p; /^export gfxterm_font$/p' "$src"/fonts.cfg > "$tmp"
+        cat fonts.cfg >> "$tmp"
+        chmod 644 "$tmp"
+        mv -f "$tmp" fonts.cfg
+    fi
+    # Preserve edits to widget geometry, menu labels and custom artwork.
+    for f in ./*.txt; do
+        grep -q 'Ubuntu.*Nerd Font' "$f" || continue
+        sed -e 's/UbuntuMono Nerd Font Regular/Ubuntu Sans Mono Regular/g' \
+            -e 's/Ubuntu Nerd Font /Ubuntu Sans /g' "$f" > "$tmp"
+        chmod 644 "$tmp"
+        mv -f "$tmp" "$f"
+    done
+)
+refresh_grub_fonts
+
 # Only migrate pre-switch installations. Never undo a subsequent opt-out.
 [ "$(apk version -t "$2" 0.1.0-r54)" = '<' ] || exit 0
 [ -e /etc/runlevels/default/uflinux-bluetooth ] || exit 0

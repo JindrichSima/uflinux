@@ -34,6 +34,19 @@ Dark is the default. Choose a shipped wallpaper from the preview grid, add a
 local picture, or pick a solid color. A display-specific background takes
 precedence over the shared background.
 
+**Appearance → Text** previews the interface and terminal fonts. Balanced lets
+GTK choose its rendering automatically and uses slight hinting in Fontconfig.
+Natural disables hinting. Sharp aligns glyphs to pixels with full hinting.
+Text size changes from 80% to 200% in five percentage point steps, independently
+of display scale. Reset restores Balanced and 100%. Reopen applications that
+load their font settings only at startup.
+
+The session reads the scale from `org.gnome.desktop.interface text-scaling-factor`.
+It saves the preset in `uflinux/appearance.json` under the XDG configuration
+directory. It updates its own Fontconfig and Pila files and creates a GTK 4
+settings file for hint metrics only when one is absent. Existing personal
+GTK settings files take precedence over generated defaults.
+
 ```sh
 uflinux-settings --page network
 uflinux-settings --panel network --output DP-1

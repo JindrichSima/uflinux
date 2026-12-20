@@ -39,11 +39,16 @@ pub fn load_appearance(settings: Option<&gio::Settings>) -> Appearance {
         }
     }
     appearance.color_scheme = effective(settings).into();
+    appearance.text_scale = settings
+        .filter(|s| s.settings_schema().is_some_and(|schema| schema.has_key("text-scaling-factor")))
+        .map_or(1.0, |s| s.double("text-scaling-factor"));
     appearance
 }
 
 pub fn save_appearance(appearance: &Appearance) -> crate::Result<()> {
     let mut stored = appearance.clone();
+    // Text scaling belongs to GSettings, including custom values set by other clients.
+    stored.text_scale = 1.0;
     stored.color_scheme = "default".into();
     files::save_json(&files::config_dir().join("appearance.json"), &stored, 0o600)
 }

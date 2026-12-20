@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+
+description="Generate the UFLinux terminal message of the day"
+
+depend() {
+	after bootmisc
+}
+
+render_motd() (
+	dir=/run/uflinux-motd
+	checkpath -d -m 0755 -o root:root "$dir" || exit 1
+	tmp=$(mktemp "$dir/.banner.XXXXXX") || exit 1
+	trap 'rm -f "$tmp"' EXIT
+	# Plain output takes on the foreground of each terminal's own palette.
+	timeout -k 1 5 /usr/bin/fastfetch --config /usr/share/uflinux/motd/fastfetch.jsonc --pipe true >"$tmp" &&
+		[ -s "$tmp" ] && chmod 644 "$tmp" && mv -f "$tmp" "$dir/banner"
+)
+
+start() {
+	ebegin "Generating UFLinux MOTD"
+	render_motd
+	eend $?
+}
+
+stop() {
+	# Keep the last complete banner available through a failed restart.
+	:
+}

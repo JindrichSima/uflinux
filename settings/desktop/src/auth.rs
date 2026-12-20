@@ -8,6 +8,7 @@ const fn mark(text: &str) -> &str {
     text
 }
 use gtk::prelude::*;
+use gtk4_layer_shell::{KeyboardMode, Layer, LayerShell};
 use std::{
     cell::RefCell,
     ffi::{CStr, CString, c_char, c_int, c_void},
@@ -199,6 +200,12 @@ fn handle_event(weak: &Weak<App>, event: Event) {
         .build();
     if let Some(parent) = app.parent() {
         window.set_transient_for(Some(&parent));
+    } else if gtk4_layer_shell::is_supported() {
+        // An external app (for example Store) has no GtkWindow in this process.
+        // A modal GTK window without a transient parent cannot stay above it.
+        window.init_layer_shell();
+        window.set_layer(Layer::Overlay);
+        window.set_keyboard_mode(KeyboardMode::Exclusive);
     }
     let column = crate::widgets::column();
     column.set_margin_top(24);

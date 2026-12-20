@@ -1,4 +1,5 @@
 mod bluetooth_rules;
+mod fonts;
 mod tiling;
 use crate::{audio, bluetooth, capture, devices, display, network, nvidia, printing, rdp, vpn};
 use futures_util::future::join3;
@@ -477,6 +478,10 @@ impl Session {
         let initial = app.clone();
         glib::MainContext::default().spawn_local(async move {
             let appearance = initial.view.borrow().appearance.clone();
+            if let Err(error) = fonts::sync(&appearance) {
+                initial.view.borrow_mut().error = Some(error);
+                initial.publish();
+            }
             let enabled = appearance.window_previews;
             match write_window_previews(enabled) {
                 Ok(()) => {}
@@ -493,6 +498,38 @@ impl Session {
         });
         if let Some(theme) = &theme {
             let weak = Rc::downgrade(&app);
+            if theme.settings_schema().is_some_and(|s| s.has_key(fonts::SCALE)) {
+                let weak = weak.clone();
+                theme.connect_changed(Some(fonts::SCALE), move |settings, _| {
+                    if let Some(app) = weak.upgrade() {
+                        let scale = settings.double(fonts::SCALE);
+                        let mut view = app.view.borrow_mut();
+                        if view.appearance.text_scale == scale {
+                            return;
+                        }
+                        view.appearance.text_scale = scale;
+                        if let Err(error) = fonts::sync(&view.appearance) {
+                            view.error = Some(error);
+                        }
+                        drop(view);
+                        app.publish();
+                    }
+                });
+                app.view.borrow_mut().appearance.text_scale = theme.double(fonts::SCALE);
+            }
+            if theme.settings_schema().is_some_and(|s| s.has_key("font-name")) {
+                let weak = weak.clone();
+                theme.connect_changed(Some("font-name"), move |_, _| {
+                    if let Some(app) = weak.upgrade() {
+                        let appearance = app.view.borrow().appearance.clone();
+                        if let Err(error) = fonts::sync(&appearance) {
+                            app.view.borrow_mut().error = Some(error);
+                            app.publish();
+                        }
+                    }
+                });
+                let _ = theme.string("font-name");
+            }
             theme.connect_changed(Some(settings_core::theme::KEY), move |settings, _| {
                 if let Some(app) = weak.upgrade() {
                     app.view.borrow_mut().appearance.color_scheme =
@@ -1263,6 +1300,12 @@ impl App {
             Action::RevertDisplays {} => {
                 self.revert().await?;
             }
+            Action::SetTextRendering { preset, scale } => {
+                let previous = self.view.borrow().appearance.clone();
+                let next = fonts::save(&previous, *preset, *scale)?;
+                self.view.borrow_mut().appearance = next;
+                self.publish();
+            }
             Action::SetAppearance { appearance } => {
                 self.set_appearance(appearance.clone()).await?;
             }
@@ -1414,7 +1457,7 @@ impl App {
                     PrintingSystemAction::Disable {} => Some(false),
                     _ => None,
                 };
-                let value = printing::system(&self.system, operation).await?;
+                let result = printing::system(&self.system, operation).await;
                 let mut state = printing::query(&self.system).await;
                 // OpenRC starts cupsd asynchronously, so the first read after an
                 // enable can still miss the runlevel symlink. Read again before
@@ -1425,7 +1468,7 @@ impl App {
                 }
                 self.view.borrow_mut().printing = state;
                 self.publish();
-                return Ok(value);
+                return result;
             }
             Action::NvidiaStatus {} => {
                 let state = nvidia::query(&self.system).await;
@@ -1794,6 +1837,10 @@ impl App {
             .await
             .map_err(|_| crate::mark("Wallpaper worker failed"))??;
         }
+        // Wallpaper validation can yield while another client changes text preferences.
+        let mut appearance = appearance;
+        appearance.font_rendering = self.view.borrow().appearance.font_rendering;
+        appearance.text_scale = self.view.borrow().appearance.text_scale;
         if desktop_changed {
             write_desktop(&appearance.desktop)?;
         }
@@ -1818,7 +1865,6 @@ impl App {
             }
         }
         let mut view = self.view.borrow_mut();
-        let mut appearance = appearance;
         appearance
             .color_scheme
             .clone_from(&view.appearance.color_scheme);

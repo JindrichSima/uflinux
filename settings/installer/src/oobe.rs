@@ -75,15 +75,7 @@ pub(super) fn navigation(state: &Installer) {
     state.footer.set_visible(w.step != 7 || s.done);
     state.back.set_visible(w.step > 0 && w.step < 7);
     state.back.set_label(&tr("Back"));
-    state.next.set_label(&tr(match w.step {
-        6 => APPLY,
-        7 => START,
-        3 if !w.software.connected => mark("Continue offline"),
-        _ => CONTINUE,
-    }));
-    state
-        .next
-        .set_sensitive(!state.runs && (w.step != 6 || !state.network_busy));
+    forward(state);
     let current = index(state);
     while let Some(dot) = s.dots.first_child() {
         s.dots.remove(&dot);
@@ -108,6 +100,9 @@ pub(super) fn navigation(state: &Installer) {
 }
 
 fn index(state: &Installer) -> usize {
+    if state.on_network() {
+        return 4;
+    }
     match state.wizard.step {
         0 => 0,
         1 if !state.setup.keyboard => 1,
@@ -220,40 +215,33 @@ pub(super) fn heading(state: &Installer) {
     }
 }
 
-pub(super) fn review(ui: &Ui, summary: &adw::PreferencesGroup, rows: Vec<(String, String)>) {
+pub(super) fn editable_review_row(ui: &Ui, row: &adw::ActionRow, index: usize) {
     // Match the shared personal summary: language, region, layout, zone, account, apps.
-    for ((title, value), (step, keyboard)) in rows.into_iter().zip([
+    let (step, keyboard) = [
         (0, false),
         (1, false),
         (1, true),
         (2, false),
         (4, false),
         (5, false),
-    ]) {
-        let row = adw::ActionRow::builder()
-            .title(title)
-            .subtitle(value)
-            .use_markup(false)
-            .activatable(true)
-            .build();
-        row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
-        let weak = Rc::downgrade(ui);
-        row.connect_activated(move |_| {
-            let Some(ui) = weak.upgrade() else {
-                return;
-            };
-            {
-                let mut state = ui.borrow_mut();
-                state.wizard.step = step;
-                state.setup.keyboard = keyboard;
-            }
-            if step == 5 {
-                software::probe(&ui);
-            }
-            render(&ui);
-        });
-        summary.add(&row);
-    }
+    ][index];
+    row.set_activatable(true);
+    row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+    let weak = Rc::downgrade(ui);
+    row.connect_activated(move |_| {
+        let Some(ui) = weak.upgrade() else {
+            return;
+        };
+        {
+            let mut state = ui.borrow_mut();
+            state.wizard.step = step;
+            state.setup.keyboard = keyboard;
+        }
+        if step == 5 {
+            software::probe(&ui);
+        }
+        render(&ui);
+    });
 }
 
 pub(super) fn sign_in(ui: &Ui) {

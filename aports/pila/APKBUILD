@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=pila
 pkgver=0.15.0
-pkgrel=12
+pkgrel=13
 _commit=d5653c5bd6cca39b2b871507f602c2feaabe9c75
 pkgdesc="Pila stacking Wayland compositor with UFlinux session integration"
 url="https://github.com/igalmarino/pila"
@@ -18,7 +18,7 @@ source="pila-$pkgver.tar.gz::https://codeload.github.com/igalmarino/pila/tar.gz/
 	uflinux-adaptive-vblank.patch uflinux-pacing.patch
 	uflinux-native-gles.patch uflinux-redraw.patch uflinux-motion.patch
 	uflinux-uploads.patch uflinux-window-events.patch
-	uflinux-workspaces.patch uflinux-blur-budget.patch uflinux-wallpaper.patch
+	uflinux-workspaces.patch uflinux-blur-budget.patch uflinux-wallpaper.patch uflinux-fonts.patch
 	vulkan-probe.c tiling.rs pgo-train.py optimize.sh headless.sh"
 builddir="$srcdir/pila-$_commit"
 case "$CARCH" in
@@ -101,6 +101,7 @@ e045e1620fdd89ed26f63e54b89abdccd36c29f0d224abc5e4bb0212116dbddd086487731d97a6c6
 c519299f2f51f33b2edd717d7867eb6882d5807ef18cf1e4880610b9e6113ce1556d4fe81b61c866354114248a5c455ccb271ba7604b1010cf064d8e2aa50d37  uflinux-workspaces.patch
 8014469e5ce603d053ed7a6618a60604a437b7a25f21a59ca3e2d30fd44cf7973523eb9b42ef6729698569438efd77854eaf217f13feb864752f1bda39772c48  uflinux-blur-budget.patch
 5058c73658aad28bfa43a24035a0d60b1a94ef29c33d217367a4d01522ff5a1cbad041e20a11e37afc2d0ee9084c66ef81c9c0cdca327a517a3494b1c4f9a079  uflinux-wallpaper.patch
+c790cb30cabf551798839071e17332c40425df85d9f8d38862f4a3edd2adaab29c8b945501d7ea4af6829e92b2b5af5d0717b213393536fc12cc4654b95a0f1b  uflinux-fonts.patch
 ef2e0e9fff08edc6d5c4b8d5c8be14290534c23ecb4a18158dcd24df06dc4a98488a883434d057e54cc47e0fe3a3cdc5ecca5c99d9a4361d5a1ab03b4e209718  vulkan-probe.c
 11da84e2d74567a96ebf7bb3d220efc2c50dfe39166617189b4b7020e9614b95f26298fb629d42ad3ef3b153f80adab06c5d131cf577426688570032e3ebd79d  tiling.rs
 97b10b1cef6d58231a66a30df9e5e35429629b9016113de96875f0b4ffa0ce480987d2b0cb9aa37122c6a956d52c2c9d878fd0a83c856fbe402bba6ed3dd1838  pgo-train.py

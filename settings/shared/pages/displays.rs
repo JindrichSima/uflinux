@@ -178,13 +178,19 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 .position(|o| o.name == c.name)
                 .unwrap_or_default()
                 + 1;
-            for (label, size, offset) in [(index.to_string(), 32., 0.), (c.name.clone(), 13., 26.)]
-            {
-                cr.set_font_size(size);
-                if let Ok(ext) = cr.text_extents(&label) {
-                    cr.move_to(x + (pw - ext.width()) / 2., y + ph / 2. + offset);
-                    let _ = cr.show_text(&label);
-                }
+            let layout = widget.create_pango_layout(None);
+            layout.set_width(((pw - 8.).max(1.) * gtk::pango::SCALE as f64) as i32);
+            layout.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            layout.set_alignment(gtk::pango::Alignment::Center);
+            layout.set_markup(&format!(
+                "<span size='xx-large' weight='semibold'>{index}</span>\n{}",
+                glib::markup_escape_text(&c.name)
+            ));
+            let snapshot = gtk::Snapshot::new();
+            snapshot.append_layout(&layout, &fg);
+            if let Some(node) = snapshot.to_node() {
+                cr.translate(x + 4., y + (ph - layout.pixel_size().1 as f64) / 2.);
+                node.draw(cr);
             }
             let _ = cr.restore();
             boxes

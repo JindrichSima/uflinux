@@ -1,56 +1,279 @@
 use super::*;
+use crate::connectivity::{Link, Status};
+use std::time::Instant;
 
-pub(super) fn probe(ui: &Ui) {
-    let sender = {
-        let mut state = ui.borrow_mut();
-        if state.network_busy {
+#[derive(Default)]
+pub(super) struct View {
+    notice: Option<Notice>,
+    suites: Option<(gtk::Label, Vec<SuiteCard>)>,
+    review: Option<(adw::PreferencesGroup, Vec<adw::ActionRow>)>,
+}
+
+struct Notice {
+    row: gtk::Box,
+    message: gtk::Label,
+    icon: gtk::Image,
+    spinner: adw::Spinner,
+    actions: adw::WrapBox,
+}
+
+struct SuiteCard {
+    id: &'static str,
+    button: gtk::ToggleButton,
+    tick: gtk::Image,
+    size: Option<gtk::Label>,
+}
+
+pub(super) fn watch_desktop(ui: &Ui) {
+    let weak = Rc::downgrade(ui);
+    let updates = ui.borrow().sender.clone();
+    glib::spawn_future_local(async move {
+        let Ok(bus) = gtk::gio::bus_get_future(gtk::gio::BusType::System).await else {
             return;
+        };
+        let observer = settings_core::connman::Client::with_role(
+            &bus,
+            Rc::new(move |network| {
+                let _ = updates.try_send(Update::Link(Link::from(&network)));
+            }),
+            settings_core::connman::Role::Status,
+        )
+        .await;
+        if let Some(ui) = weak.upgrade() {
+            ui.borrow_mut().network_observer = observer.ok();
         }
-        state.network_busy = true;
-        state.sender.clone()
-    };
-    std::thread::spawn(move || {
-        let _ = sender.send_blocking(Update::Network(software_status()));
     });
 }
 
-pub(super) fn notice(ui: &Ui, page: &gtk::Box) {
-    let state = ui.borrow();
-    let w = &state.wizard;
-    let tr = |s| translate(s, w.language);
-    if w.step == 0 && state.connection_page.is_none() {
-        page.append(&label(&tr(NETWORK_NOTE)));
+pub(super) fn probe(ui: &Ui) {
+    if ui.borrow().embedded_network() {
+        session::network_app(ui);
     }
-    if w.software.connected && !state.network_busy {
-        return;
-    }
-    let row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    row.add_css_class("connection-note");
-    let icon = gtk::Image::from_icon_name("network-offline-symbolic");
-    let message = label(&tr(if state.network_busy {
-        CHECKING
-    } else {
-        OFFLINE
-    }));
-    message.set_hexpand(true);
-    row.append(&icon);
-    row.append(&message);
-    if !state.network_busy {
-        row.add_css_class("warning");
-        let link = Rc::downgrade(ui);
-        action(&row, &tr(CHECK), move || {
-            if let Some(ui) = link.upgrade() {
-                probe(&ui);
-                if ui.borrow().setup.network_notice.is_some() {
-                    navigation(&ui);
-                    session::refresh_network_notice(&ui);
-                } else {
-                    render(&ui);
-                }
-            }
+    ui.borrow_mut().connectivity.ensure(Instant::now());
+    request_sizes(ui);
+    refresh(ui);
+}
+
+pub(super) fn retry(ui: &Ui) {
+    ui.borrow_mut().connectivity.retry(Instant::now());
+    refresh(ui);
+}
+
+fn request_sizes(ui: &Ui) {
+    let mut state = ui.borrow_mut();
+    if state.on_software_page()
+        && state.connectivity.status() == Status::Online
+        && !state.sizing
+        && state.wizard.sizes.is_empty()
+    {
+        state.sizing = true;
+        let sender = state.sender.clone();
+        std::thread::spawn(move || {
+            let _ = sender.send_blocking(Update::Sizes(suite_sizes()));
         });
     }
+}
+
+fn poll(ui: &Ui) {
+    let mut state = ui.borrow_mut();
+    if let Some(wake) = state.network_wake.take() {
+        wake.remove();
+    }
+    if state.runs || !state.watches_connectivity() {
+        return;
+    }
+    let now = Instant::now();
+    let Some(probe) = state.connectivity.begin(now) else {
+        if let Some(due) = state.connectivity.due() {
+            let weak = Rc::downgrade(ui);
+            state.network_wake = Some(glib::timeout_add_local_once(
+                due.saturating_duration_since(now),
+                move || {
+                    if let Some(ui) = weak.upgrade() {
+                        ui.borrow_mut().network_wake.take();
+                        poll(&ui);
+                    }
+                },
+            ));
+        }
+        return;
+    };
+    let sender = state.sender.clone();
+    std::thread::spawn(move || {
+        let _ = sender.send_blocking(Update::Network(probe, software_status()));
+    });
+}
+
+pub(super) fn refresh(ui: &Ui) {
+    {
+        let state = ui.borrow();
+        if state.runs {
+            return;
+        }
+        forward(&state);
+        if let Some(notice) = &state.software_view.notice {
+            notice.update(state.connectivity.status(), state.wizard.language);
+        }
+        if let Some((summary, cards)) = &state.software_view.suites {
+            summary.set_text(&state.wizard.software_summary());
+            for card in cards {
+                card.update(&state);
+            }
+        }
+    }
+    poll(ui);
+}
+
+pub(super) fn completed(ui: &Ui, probe: u64, result: Software) {
+    let ack = {
+        let mut state = ui.borrow_mut();
+        let confirmed = state.connectivity.complete(probe, result, Instant::now());
+        if state.runs || state.wizard.step == 7 {
+            return;
+        }
+        if let Some(status) = confirmed {
+            state.wizard.update_software(status);
+        }
+        state
+            .review_ack
+            .clone()
+            .map(|check| (check, state.wizard.acknowledgement))
+    };
+    if let Some((check, value)) = ack {
+        check.set_active(value);
+    }
+    request_sizes(ui);
+    refresh_review(ui);
+    refresh(ui);
+}
+
+pub(super) fn sizes_changed(ui: &Ui) {
+    refresh_review(ui);
+    refresh(ui);
+}
+
+pub(super) fn notice(ui: &Ui, page: &gtk::Box) {
+    let (language, on_network, welcome) = {
+        let state = ui.borrow();
+        (
+            state.wizard.language,
+            state.on_network(),
+            state.wizard.step == 0,
+        )
+    };
+    let tr = |s| translate(s, language);
+    if welcome && !on_network {
+        page.append(&label(&tr(NETWORK_NOTE)));
+    }
+    let row = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    row.add_css_class("connection-note");
+    let heading = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    let icon = gtk::Image::from_icon_name("network-offline-symbolic");
+    let spinner = adw::Spinner::new();
+    let message = label("");
+    message.set_hexpand(true);
+    heading.append(&icon);
+    heading.append(&spinner);
+    heading.append(&message);
+    row.append(&heading);
+    let actions = widgets::actions();
+    if !on_network {
+        let button = gtk::Button::with_label(&tr(mark("Network setup")));
+        let weak = Rc::downgrade(ui);
+        button.connect_clicked(move |_| {
+            if let Some(ui) = weak.upgrade() {
+                session::open_network_setup(&ui);
+            }
+        });
+        actions.append(&button);
+    }
+    let button = gtk::Button::with_label(&tr(CHECK));
+    let weak = Rc::downgrade(ui);
+    button.connect_clicked(move |_| {
+        if let Some(ui) = weak.upgrade() {
+            retry(&ui);
+        }
+    });
+    actions.append(&button);
+    row.append(&actions);
     page.append(&row);
+    let notice = Notice {
+        row,
+        message,
+        icon,
+        spinner,
+        actions,
+    };
+    let mut state = ui.borrow_mut();
+    notice.update(state.connectivity.status(), language);
+    state.software_view.notice = Some(notice);
+}
+
+impl Notice {
+    fn update(&self, status: Status, language: Language) {
+        let offline = status == Status::Offline;
+        self.row.set_visible(status != Status::Online);
+        self.icon.set_visible(offline);
+        self.spinner
+            .set_visible(!offline && status != Status::Online);
+        self.actions.set_visible(offline);
+        if offline {
+            self.row.add_css_class("warning");
+        } else {
+            self.row.remove_css_class("warning");
+        }
+        self.message.set_text(&translate(
+            match status {
+                Status::Connecting => mark("Connecting…"),
+                Status::Checking => CHECKING,
+                Status::Offline => OFFLINE,
+                Status::Online => return,
+            },
+            language,
+        ));
+    }
+}
+
+pub(super) fn review(ui: &Ui, page: &gtk::Box) {
+    ui.borrow_mut().software_view.review = Some((group(page), Vec::new()));
+    refresh_review(ui);
+}
+
+fn refresh_review(ui: &Ui) {
+    let mut state = ui.borrow_mut();
+    if state.on_network() || state.software_view.review.is_none() {
+        return;
+    }
+    let setup = state.wizard.mode == Mode::FirstBoot;
+    let mut data = state.wizard.review().unwrap_or_default();
+    if setup {
+        // First boot has editable rows for the six personal choices.
+        data.truncate(6);
+    }
+    let Some((group, rows)) = &mut state.software_view.review else {
+        return;
+    };
+    while rows.len() > data.len() {
+        group.remove(&rows.pop().expect("surplus row"));
+    }
+    for (index, (title, value)) in data.into_iter().enumerate() {
+        if let Some(row) = rows.get(index) {
+            row.set_title(&title);
+            row.set_subtitle(&value);
+        } else {
+            let row = adw::ActionRow::builder()
+                .title(title)
+                .subtitle(value)
+                .use_markup(false)
+                .subtitle_selectable(!setup)
+                .build();
+            if setup {
+                oobe::editable_review_row(ui, &row, index);
+            }
+            group.add(&row);
+            rows.push(row);
+        }
+    }
 }
 
 pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
@@ -68,6 +291,7 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         .column_spacing(10)
         .row_spacing(10)
         .build();
+    let mut cards = Vec::new();
     for suite in suites(&w.discovery.arch) {
         let content = gtk::Box::new(gtk::Orientation::Vertical, 7);
         let header = gtk::Box::new(gtk::Orientation::Horizontal, 5);
@@ -86,36 +310,16 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         tick.add_css_class("accent");
         let selected = w.suites.contains(suite.id);
         header.append(&tick);
-        let online = w.software.connected;
-        let update_tick = move |on| {
-            tick.set_icon_name(Some(if on {
-                "object-select-symbolic"
-            } else if online {
-                "list-add-symbolic"
-            } else {
-                "changes-prevent-symbolic"
-            }))
-        };
-        update_tick(selected);
         content.append(&header);
         let title = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         let name = label(&tr(suite.name));
         name.add_css_class("heading");
         name.set_hexpand(true);
         title.append(&name);
-        let badge = if suite.id == "gaming" {
-            Some("Flatpak".into())
-        } else {
-            w.sizes
-                .get(suite.id)
-                .map(|sizes| format!("≈ {} MiB", sizes[0].div_ceil(1 << 20)))
-        };
-        if let Some(text) = badge {
-            let badge = label(&text);
-            badge.add_css_class("caption");
-            badge.add_css_class("suite-badge");
-            title.append(&badge);
-        }
+        let badge = label(if suite.id == "gaming" { "Flatpak" } else { "" });
+        badge.add_css_class("caption");
+        badge.add_css_class("suite-badge");
+        title.append(&badge);
         content.append(&title);
         let description = label(&tr(suite.description));
         description.set_max_width_chars(29);
@@ -125,7 +329,6 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         let card = gtk::ToggleButton::builder()
             .child(&content)
             .active(selected)
-            .sensitive(w.software.connected || selected)
             .build();
         card.add_css_class("suite-card");
         card.update_property(&[
@@ -133,11 +336,9 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
             gtk::accessible::Property::Description(&tr(suite.description)),
         ]);
         let link = Rc::downgrade(ui);
-        let summary = summary.clone();
         card.connect_toggled(move |button| {
             if let Some(ui) = link.upgrade() {
                 let on = button.is_active();
-                update_tick(on);
                 edit(&ui, 5, |w| {
                     if on {
                         w.suites.insert(suite.id.into());
@@ -145,15 +346,45 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
                         w.suites.remove(suite.id);
                     }
                 });
-                let state = ui.borrow();
-                button.set_sensitive(state.wizard.software.connected || on);
-                summary.set_text(&state.wizard.software_summary());
+                refresh(&ui);
             }
         });
+        let controls = SuiteCard {
+            id: suite.id,
+            button: card.clone(),
+            tick,
+            size: (suite.id != "gaming").then_some(badge),
+        };
+        controls.update(&state);
+        cards.push(controls);
         grid.append(&card);
     }
     page.append(&summary);
     page.append(&grid);
+    drop(state);
+    ui.borrow_mut().software_view.suites = Some((summary, cards));
+}
+
+impl SuiteCard {
+    fn update(&self, state: &Installer) {
+        let online = state.connectivity.status() == Status::Online;
+        let selected = self.button.is_active();
+        self.button.set_sensitive(online || selected);
+        self.tick.set_icon_name(Some(if selected {
+            "object-select-symbolic"
+        } else if online {
+            "list-add-symbolic"
+        } else {
+            "changes-prevent-symbolic"
+        }));
+        if let Some(badge) = &self.size {
+            let size = state.wizard.sizes.get(self.id);
+            badge.set_visible(size.is_some());
+            if let Some(size) = size {
+                badge.set_text(&format!("≈ {} MiB", size[0].div_ceil(1 << 20)));
+            }
+        }
+    }
 }
 
 pub(super) fn progress(state: &Installer, p: &Progress) {

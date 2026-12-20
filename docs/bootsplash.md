@@ -31,7 +31,8 @@ configuration is `/etc/plymouth/plymouthd.conf`.
 ## Boot menu
 
 GRUB on new images uses the Setup colours, leaf, Dark Ivy wallpaper and
-Ubuntu Nerd Font. The build converts Regular, Bold and Ubuntu Mono to PF2, so the menu
+Ubuntu Sans. The build freezes the variable fonts at weights 450 and 650 and
+Ubuntu Sans Mono at 400, then converts printable ASCII to PF2. The menu
 needs no access to the installed root filesystem. GRUB chooses a compact,
 normal or large layout from the actual framebuffer dimensions and the
 number of available entries. Both BIOS and UEFI can use the graphical menu.

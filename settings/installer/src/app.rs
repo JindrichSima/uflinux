@@ -1,5 +1,5 @@
 //! Settings Network page host for the self-contained Cage sessions.
-use crate::{Ui, Update, network_page, widgets};
+use crate::{Ui, Update, connectivity::Link, network_page, widgets};
 use adw::prelude::*;
 use gtk::{gio, glib};
 use settings_core::{Action, Network, Result, Snapshot, Vpn, connman, network, vpn};
@@ -44,6 +44,9 @@ pub struct App {
     vpn: RefCell<Option<Rc<vpn::Client>>>,
     pub state: RefCell<Snapshot>,
     bindings: RefCell<Vec<Binding>>,
+    updates: async_channel::Sender<Update>,
+    connecting: Cell<u32>,
+    reported_attempt: Cell<bool>,
     active: Cell<bool>,
     auth_id: Cell<Option<u64>>,
     pub quick_auth: RefCell<Option<gtk::Box>>,
@@ -61,13 +64,15 @@ impl App {
             vpn: RefCell::default(),
             state: RefCell::default(),
             bindings: RefCell::default(),
+            updates: installer.sender.clone(),
+            connecting: Cell::new(0),
+            reported_attempt: Cell::new(false),
             active: Cell::new(false),
             auth_id: Cell::default(),
             quick_auth: RefCell::default(),
             auth_window: RefCell::default(),
         });
         let owner = Rc::downgrade(&app);
-        let updates = installer.sender.clone();
         glib::spawn_future_local(async move {
             let Ok(bus) = gio::bus_get_future(gio::BusType::System).await else {
                 if let Some(app) = owner.upgrade() {
@@ -83,11 +88,10 @@ impl App {
                 &bus,
                 Rc::new(move |network| {
                     let Some(app) = weak.upgrade() else { return };
-                    let changed = app.state.borrow().network.state != network.state;
+                    let link = Link::from(&network);
                     app.update_network(network);
-                    if changed {
-                        let _ = updates.try_send(Update::ConnectivityChanged);
-                    }
+                    let _ = app.updates.try_send(Update::Link(link));
+                    app.publish_attempt();
                 }),
             )
             .await;
@@ -178,14 +182,25 @@ impl App {
         if let Some(button) = &button {
             button.set_sensitive(false);
         }
+        let connecting = matches!(action, Action::Connect { .. } | Action::ConnectHidden { .. });
+        if connecting {
+            self.connecting.set(self.connecting.get() + 1);
+            self.publish_attempt();
+        }
         let weak = Rc::downgrade(self);
         glib::spawn_future_local(async move {
             let Some(app) = weak.upgrade() else { return };
             if !app.active.get() && !matches!(action, Action::AuthCancel { .. }) {
+                if connecting {
+                    app.end_connect();
+                }
                 return;
             }
             app.error("");
             let result = app.network_request(action).await;
+            if connecting {
+                app.end_connect();
+            }
             if let Some(button) = button {
                 button.set_sensitive(true);
             }
@@ -193,6 +208,19 @@ impl App {
                 app.error(&message);
             }
         });
+    }
+
+    fn end_connect(&self) {
+        self.connecting.set(self.connecting.get() - 1);
+        self.publish_attempt();
+    }
+
+    fn publish_attempt(&self) {
+        let pending =
+            self.connecting.get() != 0 || self.state.borrow().network.authentication.is_some();
+        if self.reported_attempt.replace(pending) != pending {
+            let _ = self.updates.try_send(Update::ConnectAttempt(pending));
+        }
     }
 
     fn publish(&self) {

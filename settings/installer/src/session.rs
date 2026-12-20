@@ -67,16 +67,13 @@ pub(super) fn power_actions(state: &Installer, complete: bool) -> gtk::Box {
 }
 
 pub(super) fn network(ui: &Ui, page: &gtk::Box) {
-    if let Some(view) = ui.borrow().setup.network_view.clone() {
+    let existing = ui.borrow().setup.network_view.clone();
+    if let Some(view) = existing {
         page.append(&view);
+        refresh_network_notice(ui);
         return;
     }
-    let app = ui
-        .borrow()
-        .setup
-        .network
-        .clone()
-        .unwrap_or_else(|| app::App::new(ui));
+    let app = network_app(ui);
     let view = widgets::column();
     view.add_css_class("setup-network");
     app.build(&view);
@@ -85,15 +82,24 @@ pub(super) fn network(ui: &Ui, page: &gtk::Box) {
     page.append(&view);
     {
         let mut state = ui.borrow_mut();
-        state.setup.network = Some(app);
         state.setup.network_view = Some(view);
         state.setup.network_notice = Some(notice);
     }
     refresh_network_notice(ui);
 }
 
-pub(super) fn refresh_network_notice(ui: &Ui) {
-    if let Some(notice) = ui.borrow().setup.network_notice.clone() {
+pub(super) fn network_app(ui: &Ui) -> Rc<app::App> {
+    let existing = ui.borrow().setup.network.clone();
+    existing.unwrap_or_else(|| {
+        let app = app::App::new(ui);
+        ui.borrow_mut().setup.network = Some(app.clone());
+        app
+    })
+}
+
+fn refresh_network_notice(ui: &Ui) {
+    let notice = ui.borrow().setup.network_notice.clone();
+    if let Some(notice) = notice {
         widgets::clear(&notice);
         software::notice(ui, &notice);
     }
@@ -113,13 +119,21 @@ pub(super) fn desktop_network(ui: &Ui) {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum ConnectionPage {
     BeforeStorage,
-    Toolbar,
+    Detour,
+}
+
+pub(super) fn open_network_setup(ui: &Ui) {
+    if ui.borrow().embedded_network() {
+        connect(ui, ConnectionPage::Detour);
+    } else {
+        desktop_network(ui);
+    }
 }
 
 pub(super) fn connect(ui: &Ui, page: ConnectionPage) {
     {
         let mut state = ui.borrow_mut();
-        if state.runs || state.live.is_none() {
+        if state.runs || !state.embedded_network() || state.on_network() {
             return;
         }
         if page == ConnectionPage::BeforeStorage {

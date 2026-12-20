@@ -19,6 +19,7 @@ mod preferences;
 mod printing;
 mod remote_desktop;
 mod screen_capture;
+mod text;
 mod tiling;
 mod users;
 

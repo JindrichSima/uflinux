@@ -218,7 +218,7 @@ for inert_service in ('cupsd', 'avahi-daemon'):
         f'{inert_service} must not start at boot on a fresh install'
     assert not Path('/etc/runlevels/boot', inert_service).exists(), \
         f'{inert_service} must not start at boot on a fresh install'
-assert state()['printing'] == {'installed': True, 'enabled': False, 'running': False,
+assert state()['printing'] == {'checked': True, 'installed': True, 'enabled': False, 'running': False,
                                'shared': False, 'discovery': False, 'queues': [],
                                'devices': [], 'scanners': [], 'default': '',
                                'error': None}, state()['printing']

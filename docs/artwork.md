@@ -11,6 +11,16 @@ Adwaita to fit the live filesystem's inode budget. The desktop shell uses the
 GTK icon theme for its application icons. Personal preferences can override the
 packaged defaults.
 
+UFlinux packages the upright and italic variable fonts from Canonical’s
+[Ubuntu Sans](https://github.com/canonical/Ubuntu-Sans-fonts) and
+[Ubuntu Sans Mono](https://github.com/canonical/Ubuntu-Sans-Mono-fonts)
+repositories under the Ubuntu Font Licence. Both default to 10 pt. The interface
+uses weight 450 for body text and 500–600 for controls and headings. Ptyxis
+inherits the system monospace preference. Noto provides regional CJK faces,
+symbols and color emoji. Symbols Nerd Font Mono covers terminal icons.
+See [Settings](settings.md) for rendering options and [GRUB](bootsplash.md#boot-menu)
+for the fixed boot fonts.
+
 The pointer uses the Adwaita dark scheme of the `simp1e-cursors` theme, built
 from the pinned upstream source in `aports/simp1e-cursors`. Only the base theme
 and that variant are generated, so the recipe is a trimmed copy of Alpine's

@@ -93,6 +93,7 @@ fn moonlight(app: &Rc<App>) -> Group {
     let pairing = column();
     controls.append(&pairing);
     let pin = description(NO_TEXT);
+    pin.set_selectable(true);
     let show_pin = gtk::Button::with_label(&crate::widgets::tr("Show PIN"));
     pairing.append(&show_pin);
     pairing.append(&pin);
@@ -109,13 +110,29 @@ fn moonlight(app: &Rc<App>) -> Group {
 
     let weak = Rc::downgrade(app);
     let label = pin.downgrade();
-    show_pin.connect_clicked(move |_| {
+    show_pin.connect_clicked(move |button| {
         let weak = weak.clone();
         let label = label.clone();
+        button.set_sensitive(false);
+        let button = button.downgrade();
+        if let Some(label) = label.upgrade() {
+            label.set_text("");
+        }
         glib::MainContext::default().spawn_local(async move {
             let result = bus::execute(&Action::RdpSystem { operation: RdpSystemAction::MoonlightPin {} }).await;
+            if let Some(button) = button.upgrade() {
+                button.set_sensitive(true);
+            }
             if let (Ok(reply), Some(label)) = (&result, label.upgrade()) {
-                let code = reply["pin"].as_str().unwrap_or_default();
+                let Some(code) = reply["pin"]
+                    .as_str()
+                    .filter(|code| code.len() == 4 && code.bytes().all(|byte| byte.is_ascii_digit()))
+                else {
+                    if let Some(app) = weak.upgrade() {
+                        app.error(&tr("Moonlight did not return a pairing PIN."));
+                    }
+                    return;
+                };
                 let message = tr("Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin {code}.")
                     .replace("{code}", code);
                 label.set_text(&message);

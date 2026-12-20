@@ -144,7 +144,12 @@ The compositor reads these files in order. Later entries win.
 3. `uflinux-theme.toml` and `uflinux-preferences.toml` in the same directory
    follow the GTK theme and Settings.
 4. `uflinux-tiling.toml` stores the layouts, flyout preferences and window gaps.
-5. `~/.config/pila/config.toml` holds personal settings and normal Pila includes.
+5. `uflinux-desktop.toml` provides desktop preferences.
+6. `uflinux-fonts.toml` supplies the rendering preset, text scale and GTK font
+   name for XSettings. Titles use Fontconfig’s sans-serif family at weight 550.
+   Pila rasterizes at the output scale in 120ths and caps the font size at 80%
+   of the available title height.
+7. `~/.config/pila/config.toml` holds personal settings and normal Pila includes.
 
 The paths follow XDG configuration and state directories. The first login
 reads `~/.config/labwc/rc.xml` and `environment` without executing either or

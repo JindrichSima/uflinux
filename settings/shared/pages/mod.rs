@@ -4,6 +4,7 @@ mod displays;
 mod flyout;
 pub(crate) use flyout::{panel_height, scroll as quick_scroll};
 mod network;
+pub(crate) mod network_addresses;
 mod power;
 // The pages below only ever appear in the full Settings window, so they are
 // compiled by that application alone, with libadwaita. The desktop shell's copy

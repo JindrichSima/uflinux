@@ -2,6 +2,9 @@
 from io import BytesIO
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
@@ -77,7 +80,7 @@ def layout(out, logo, bold, size):
     for page in ("main", "advanced"):
         for count in range(2, 7):
             widgets = ['desktop-image: "ivy.jpg"', 'desktop-image-scale-method: "crop"',
-                       'title-text: ""', 'terminal-font: "UbuntuMono Nerd Font Regular 16"']
+                       'title-text: ""', 'terminal-font: "Ubuntu Sans Mono Regular 16"']
 
             def widget(kind, x, y, width, height, **props):
                 widgets.append(f"+ {kind} {{\n  left = 50%{x-w//2:+}\n  top = 50%{y-h//2:+}\n"
@@ -87,7 +90,7 @@ def layout(out, logo, bold, size):
                 widgets.append("}")
 
             def label(text, x, y, width, font, align="center", color="#ffffff", **kwargs):
-                widget("label", x, y, width, int(font.split()[-1])*3//2, text=text, font=f"Ubuntu Nerd Font {font}",
+                widget("label", x, y, width, int(font.split()[-1])*3//2, text=text, font=f"Ubuntu Sans {font}",
                        align=align, color=color, **kwargs)
 
             if page == "main":
@@ -105,7 +108,7 @@ def layout(out, logo, bold, size):
             margin = w//11
             pad = 2*(row_h//5)
             widget("boot_menu", margin, y+content-menu_h, w-2*margin, menu_h,
-                   item_font=f"Ubuntu Nerd Font Regular {body}", selected_item_font=f"Ubuntu Nerd Font Bold {body}",
+                   item_font=f"Ubuntu Sans Regular {body}", selected_item_font=f"Ubuntu Sans Bold {body}",
                    item_color="#ffffff", selected_item_color="#ffffff", icon_width=icon, icon_height=icon,
                    item_icon_space=small, item_padding=0, item_height=row_h-pad, item_spacing=gap+pad,
                    item_pixmap_style=f"{size}-row-*.png", selected_item_pixmap_style=f"{size}-focus-*.png")
@@ -132,6 +135,25 @@ def layout(out, logo, bold, size):
 
 
 def build(out, wallpaper, logo, fonts):
+    # GRUB consumes PF2 bitmaps. Keep static instances out of the system font path.
+    with TemporaryDirectory() as tmp:
+        for family, style, weight in (("UbuntuSans", "Regular", 450),
+                                      ("UbuntuSans", "Bold", 650),
+                                      ("UbuntuSansMono", "Regular", 400)):
+            with TTFont(fonts / f"{family}.ttf", recalcTimestamp=False) as face:
+                axes = {"wght": weight}
+                if family == "UbuntuSans":
+                    axes["wdth"] = 100
+                instantiateVariableFont(face, axes, inplace=True)
+                # FreeType reads the bold bit when grub-mkfont creates the PF2 name.
+                if style == "Bold":
+                    face["head"].macStyle |= 1
+                    face["OS/2"].fsSelection = (face["OS/2"].fsSelection | 32) & ~64
+                face.save(Path(tmp) / f"{family}-{style}.ttf")
+        render(out, wallpaper, logo, Path(tmp))
+
+
+def render(out, wallpaper, logo, fonts):
     (out / "icons").mkdir(parents=True, exist_ok=True)
     ivy = Image.open(wallpaper).convert("RGB")
     ivy.thumbnail((1600, 1200))
@@ -142,26 +164,31 @@ def build(out, wallpaper, logo, fonts):
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" '
                'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>')
         raster(svg.encode(), 48).save(out / "icons" / f"{name}.png")
-    commands = ["set ui_ready=1"]
+    commands = ["set ui_ready=1", 'set gfxterm_font="Ubuntu Sans Mono Regular 16"', "export gfxterm_font"]
 
     def font(name, size, source):
-        subprocess.run(["grub-mkfont", "-s", str(size), "-r", "0x20-0x7e",
+        family = "Ubuntu Sans Mono" if name.startswith("UbuntuMono") else "Ubuntu Sans"
+        subprocess.run(["grub-mkfont", "-n", family, "-s", str(size), "-r", "0x20-0x7e",
                         "-o", out / name, source], check=True)
+        style = "Bold" if "-Bold-" in name else "Regular"
+        expected = f"{family} {style} {size}".encode() + b"\0"
+        if expected not in (out / name).read_bytes():
+            raise ValueError(f"{name} does not advertise {expected!r}")
         commands.append(f"if [ -f $ui/{name} ]; then\n"
                         f"    if loadfont $ui/{name}; then true; else set ui_ready=0; fi\n"
                         "else set ui_ready=0; fi")
 
     font("UbuntuMono-Regular-16.pf2", 16,
-         fonts.parent / "ubuntu-mono-nerd/UbuntuMonoNerdFont-Regular.ttf")
+         fonts / "UbuntuSansMono-Regular.ttf")
     for weight in ("Regular", "Bold"):
         indices = (5, 6, 7) if weight == "Bold" else (5, 6)
         for px in sorted({v[i] for v in SIZES.values() for i in indices}):
-            font(f"Ubuntu-{weight}-{px}.pf2", px, fonts / f"UbuntuNerdFont-{weight}.ttf")
+            font(f"Ubuntu-{weight}-{px}.pf2", px, fonts / f"UbuntuSans-{weight}.ttf")
     for module in ("all_video", "png", "jpeg", "gfxmenu", "gfxterm"):
         commands.append(f"if insmod {module}; then true; else set ui_ready=0; fi")
     (out / "fonts.cfg").write_text("\n".join(commands)+"\n")
     for size in SIZES:
-        layout(out, logo.read_bytes(), fonts / "UbuntuNerdFont-Bold.ttf", size)
+        layout(out, logo.read_bytes(), fonts / "UbuntuSans-Bold.ttf", size)
 
 
 if __name__ == "__main__":

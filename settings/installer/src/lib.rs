@@ -1,6 +1,7 @@
 mod app;
 #[path = "../../shared/append.rs"]
 mod append;
+mod connectivity;
 mod keymap;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
@@ -23,11 +24,12 @@ use uflinux_installer_core::*;
 
 type Ui = Rc<RefCell<Installer>>;
 enum Update {
-    ConnectivityChanged,
+    Link(connectivity::Link),
+    ConnectAttempt(bool),
     SignedIn(bool),
     Disks(Result<Discovery, String>),
     Phase(Event),
-    Network(Software),
+    Network(u64, Software),
     Sizes(Sizes),
     Logs,
     Finished(Result<(), String>),
@@ -51,7 +53,11 @@ struct Installer {
     footer: gtk::Box,
     error: gtk::Label,
     phase: gtk::Label,
-    network_busy: bool,
+    connectivity: connectivity::Connectivity,
+    network_wake: Option<glib::SourceId>,
+    network_observer: Option<Rc<settings_core::connman::Client>>,
+    software_view: software::View,
+    review_ack: Option<gtk::CheckButton>,
     sizing: bool,
     bar: gtk::ProgressBar,
     detail: gtk::Label,
@@ -81,14 +87,58 @@ fn group(page: &gtk::Box) -> adw::PreferencesGroup {
     group
 }
 
-fn text_row(group: &adw::PreferencesGroup, title: &str, subtitle: &str) {
-    group.add(
-        &adw::ActionRow::builder()
-            .title(title)
-            .subtitle(subtitle)
-            .use_markup(false)
-            .subtitle_selectable(true)
-            .build(),
+impl Installer {
+    fn embedded_network(&self) -> bool {
+        self.live.is_some() || self.wizard.mode == Mode::FirstBoot
+    }
+
+    fn on_network(&self) -> bool {
+        self.connection_page.is_some()
+            || (self.wizard.mode == Mode::FirstBoot && self.wizard.step == 3)
+    }
+
+    fn on_software_page(&self) -> bool {
+        self.wizard.step == 5 && !self.on_network()
+    }
+
+    fn watches_connectivity(&self) -> bool {
+        self.on_network()
+            || matches!(self.wizard.step, 5 | 6)
+            || (!self.embedded_network() && self.wizard.step == 0)
+    }
+}
+
+fn blocks_forward(state: &Installer) -> bool {
+    use connectivity::Status::{Checking, Connecting};
+    matches!(state.connectivity.status(), Checking | Connecting)
+        && (state.on_network()
+            || state.wizard.step == 6
+            || (state.on_software_page() && !state.wizard.suites.is_empty()))
+}
+
+fn forward(state: &Installer) {
+    let w = &state.wizard;
+    let setup = w.mode == Mode::FirstBoot;
+    let label = if state.on_network() {
+        match state.connectivity.status() {
+            connectivity::Status::Offline => mark("Continue offline"),
+            _ if setup || state.connection_page == Some(ConnectionPage::Detour) => mark("Continue"),
+            _ => mark("Next"),
+        }
+    } else {
+        match w.step {
+            6 if setup => APPLY,
+            6 => install_msg("Install"),
+            7 if setup => START,
+            _ if setup => CONTINUE,
+            _ => mark("Next"),
+        }
+    };
+    state.next.set_label(&translate(label, w.language));
+    state.next.set_sensitive(
+        !state.runs
+            && !blocks_forward(state)
+            && (state.on_network() || w.step != 6 || setup || w.acknowledgement),
     );
 }
 
@@ -204,28 +254,15 @@ fn navigation(ui: &Ui) {
         .window
         .set_title(Some(&tr(install_msg("Install UFlinux"))));
     state.back.set_label(&tr("Back"));
+    forward(&state);
     if connecting {
         state.back.set_visible(true);
         state.next.set_visible(true);
-        state.next.set_sensitive(true);
-        state.next.set_label(&tr(if w.software.connected {
-            mark("Next")
-        } else {
-            install_msg("Continue offline")
-        }));
         state.footer.set_visible(true);
         return;
     }
     state.back.set_visible(w.step > 0 && w.step < 7);
-    state.next.set_label(&tr(if w.step == 6 {
-        install_msg("Install")
-    } else {
-        mark("Next")
-    }));
     state.next.set_visible((1..7).contains(&w.step));
-    state
-        .next
-        .set_sensitive(w.step != 6 || (!state.network_busy && w.acknowledgement));
     state.footer.set_visible(w.step != 0);
 }
 
@@ -508,6 +545,8 @@ fn render(ui: &Ui) {
         state.scroll.vadjustment().set_value(0.0);
         state.error.set_text("");
         state.zone_time = None;
+        state.software_view = software::View::default();
+        state.review_ack = None;
         (state.page.clone(), state.wizard.step, state.wizard.language)
     };
     navigation(ui);
@@ -524,10 +563,14 @@ fn render(ui: &Ui) {
         });
     }
     if connecting {
-        let title = label(&tr(install_msg("Connect to a network")));
-        title.add_css_class("title-1");
-        page.append(&title);
-        page.append(&label(&tr(NETWORK_NOTE)));
+        if setup {
+            oobe::heading(&ui.borrow());
+        } else {
+            let title = label(&tr(install_msg("Connect to a network")));
+            title.add_css_class("title-1");
+            page.append(&title);
+            page.append(&label(&tr(NETWORK_NOTE)));
+        }
         session::network(ui, &page);
         return;
     }
@@ -729,20 +772,11 @@ fn render(ui: &Ui) {
             if !setup || !ui.borrow().wizard.suites.is_empty() {
                 software::notice(ui, &page);
             }
-            let state = ui.borrow();
-            let summary = group(&page);
-            if let Ok(rows) = state.wizard.review() {
-                if setup {
-                    oobe::review(ui, &summary, rows);
-                } else {
-                    for (title, value) in rows {
-                        text_row(&summary, &title, &value);
-                    }
-                }
-            }
+            software::review(ui, &page);
             if setup {
                 return;
             }
+            let mut state = ui.borrow_mut();
             if state.wizard.mode == Mode::Standard {
                 page.append(&label(&tr(NETWORK_TRANSFER)));
             }
@@ -760,12 +794,11 @@ fn render(ui: &Ui) {
                 if let Some(ui) = link.upgrade() {
                     let mut state = ui.borrow_mut();
                     state.wizard.acknowledgement = button.is_active();
-                    state
-                        .next
-                        .set_sensitive(button.is_active() && !state.network_busy);
+                    forward(&state);
                 }
             });
             page.append(&acknowledge);
+            state.review_ack = Some(acknowledge);
         }
         _ => {
             let state = ui.borrow();
@@ -822,6 +855,9 @@ fn render(ui: &Ui) {
 }
 
 fn advance(ui: &Ui) {
+    if blocks_forward(&ui.borrow()) {
+        return;
+    }
     if session::return_from_network(ui, false) {
         return;
     }
@@ -1085,7 +1121,11 @@ fn build(
         footer,
         error,
         phase: label(""),
-        network_busy: false,
+        connectivity: Default::default(),
+        network_wake: None,
+        network_observer: None,
+        software_view: Default::default(),
+        review_ack: None,
         sizing: false,
         bar: gtk::ProgressBar::builder().show_text(true).build(),
         detail: label(""),
@@ -1104,7 +1144,7 @@ fn build(
         let link = Rc::downgrade(&ui);
         connect.connect_clicked(move |_| {
             if let Some(ui) = link.upgrade() {
-                session::connect(&ui, ConnectionPage::Toolbar);
+                session::connect(&ui, ConnectionPage::Detour);
             }
         });
     }
@@ -1115,13 +1155,17 @@ fn build(
                 session::desktop_network(&ui);
             }
         });
+    }
+    if !cage && !first {
         let link = Rc::downgrade(&ui);
         window.connect_is_active_notify(move |window| {
             if window.is_active()
                 && let Some(ui) = link.upgrade()
-                && !ui.borrow().runs
             {
-                software::probe(&ui);
+                let retry = !ui.borrow().runs;
+                if retry {
+                    software::retry(&ui);
+                }
             }
         });
     }
@@ -1224,16 +1268,20 @@ fn build(
                             dialog.present(Some(&state.window));
                         }
                     }
-                    Update::ConnectivityChanged => {
-                        let state = ui.borrow();
-                        let on_network =
-                            state.connection_page.is_some() || (first && state.wizard.step == 3);
-                        let refresh =
-                            on_network || ((first || cage) && matches!(state.wizard.step, 5 | 6));
-                        drop(state);
-                        if refresh {
-                            software::probe(&ui);
+                    Update::Link(link) => {
+                        let changed = ui
+                            .borrow_mut()
+                            .connectivity
+                            .observe(link, std::time::Instant::now());
+                        if changed {
+                            software::refresh(&ui);
                         }
+                    }
+                    Update::ConnectAttempt(pending) => {
+                        ui.borrow_mut()
+                            .connectivity
+                            .set_attempt(pending, std::time::Instant::now());
+                        software::refresh(&ui);
                     }
                     Update::Disks(result) => {
                         let mut state = ui.borrow_mut();
@@ -1252,45 +1300,13 @@ fn build(
                             state.error.set_text(&translate(&e, state.wizard.language));
                         }
                     }
-                    Update::Network(status) => {
-                        let mut state = ui.borrow_mut();
-                        state.network_busy = false;
-                        if state.wizard.step == 7 {
-                            continue;
-                        }
-                        state.wizard.update_software(status);
-                        if state.wizard.step == 5
-                            && state.wizard.software.connected
-                            && !state.sizing
-                            && state.wizard.sizes.is_empty()
-                        {
-                            state.sizing = true;
-                            let sender = state.sender.clone();
-                            std::thread::spawn(move || {
-                                let _ = sender.send_blocking(Update::Sizes(suite_sizes()));
-                            });
-                        }
-                        let on_network =
-                            state.connection_page.is_some() || (first && state.wizard.step == 3);
-                        let refresh = matches!(state.wizard.step, 5 | 6)
-                            || (!first && !cage && state.wizard.step == 0);
-                        drop(state);
-                        if on_network {
-                            navigation(&ui);
-                            session::refresh_network_notice(&ui);
-                        } else if refresh {
-                            render(&ui);
-                        }
-                    }
+                    Update::Network(probe, status) => software::completed(&ui, probe, status),
                     Update::Sizes(sizes) => {
                         let mut state = ui.borrow_mut();
                         state.sizing = false;
                         state.wizard.sizes = sizes;
-                        let refresh = state.wizard.step == 5 && state.connection_page.is_none();
                         drop(state);
-                        if refresh {
-                            render(&ui);
-                        }
+                        software::sizes_changed(&ui);
                     }
                     Update::Phase(event) => {
                         let mut state = ui.borrow_mut();
@@ -1498,6 +1514,7 @@ fn build(
         if std::path::Path::new("/run/uflinux-live").exists() {
             live::desktop_preferences(&mut ui.borrow_mut().wizard);
         }
+        software::watch_desktop(&ui);
         software::probe(&ui);
         refresh(&ui);
     }

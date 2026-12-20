@@ -13,11 +13,8 @@ DESKTOP_PACKAGES = (
     "connman", "iwd", "busybox-openrc", "uflinux-lockscreen",
 )
 
-# The console prompt the boot tests wait for before sending a command. The
-# shipped prompt ends in "❯ " (etc/profile.d/30-uflinux-prompt.sh), but the
-# tests also drive shells without that drop-in: the initramfs rescue shell,
-# `su`/`ash` before the profile is sourced, and foreign images. Matching all
-# of them here keeps a future restyle of the prompt a one-line change.
+# Match the shipped "$ " and "# " prompt suffixes and the arrow suffix used
+# by older UFLinux images.
 SHELL_PROMPT = r"(?:[$#]|\u276f) "
 
 # doas writes "doas (user@host) password: " in lower case, while the installer

@@ -1,13 +1,14 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=99
+pkgrel=101
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="all"
 license="GPL-3.0-only"
 depends="uflinux-desktop-meta=$pkgver-r$pkgrel"
-subpackages="uflinux-release:release uflinux-defaults:defaults uflinux-desktop-meta:desktop
+subpackages="uflinux-release:release font-ubuntu-sans-variable:sans:noarch
+	font-ubuntu-sans-mono-variable:mono:noarch uflinux-defaults:defaults uflinux-desktop-meta:desktop
 	uflinux-live:live uflinux-live-openrc:live_openrc
 	uflinux-bootsplash-openrc:bootsplash_openrc uflinux-initramfs:initramfs
 	uflinux-device:device uflinux-zram:zram uflinux-setup-common:setup_common uflinux-hwdb:hwdb"
@@ -16,17 +17,24 @@ triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/a
 	uflinux-hwdb.trigger=/usr/lib/udev/hwdb.d:/etc/udev/hwdb.d"
 # Configuration and installer checks are run by scripts/check.py and verify.
 options="!check"
-makedepends="grub-mkfont font-ubuntu-nerd font-ubuntu-mono-nerd py3-pillow rsvg-convert python3 libjpeg-turbo-utils hwdata-pci hwdata-usb"
+makedepends="grub-mkfont py3-fonttools py3-pillow rsvg-convert python3 libjpeg-turbo-utils hwdata-pci hwdata-usb"
 builddir="$srcdir"
 source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names.json Road.webp ColdWarm.webp Carefree.ogg DreamCulture.ogg BellevueCanyon.mp4
 	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu grub-theme.py NOTICE Ubuntu-Font-Licence.txt uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
+	uflinux-motd.initd fastfetch-motd.jsonc leaf-ubuntu-mono.txt
 	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-storage storage-monitor.c uflinux-plymouth.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-rv2-graphics uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync
 	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE pila.toml
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	pila-portals.conf greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux-2026.ec384.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules uflinux-device-names.awk
+	UbuntuSans.ttf::https://raw.githubusercontent.com/canonical/Ubuntu-Sans-fonts/9554af00fb9d438a12c916df8451c10dcedc9b7e/fonts/variable/UbuntuSans%5Bwdth%2Cwght%5D.ttf
+	UbuntuSans-Italic.ttf::https://raw.githubusercontent.com/canonical/Ubuntu-Sans-fonts/9554af00fb9d438a12c916df8451c10dcedc9b7e/fonts/variable/UbuntuSans-Italic%5Bwdth%2Cwght%5D.ttf
+	UbuntuSans-License.txt::https://raw.githubusercontent.com/canonical/Ubuntu-Sans-fonts/9554af00fb9d438a12c916df8451c10dcedc9b7e/LICENCE.txt
+	UbuntuSansMono.ttf::https://raw.githubusercontent.com/canonical/Ubuntu-Sans-Mono-fonts/c57353c1772eb8aaab9c539e3d42c971a03a5fcd/fonts/variable/UbuntuSansMono%5Bwght%5D.ttf
+	UbuntuSansMono-Italic.ttf::https://raw.githubusercontent.com/canonical/Ubuntu-Sans-Mono-fonts/c57353c1772eb8aaab9c539e3d42c971a03a5fcd/fonts/variable/UbuntuSansMono-Italic%5Bwght%5D.ttf
+	UbuntuSansMono-License.txt::https://raw.githubusercontent.com/canonical/Ubuntu-Sans-Mono-fonts/c57353c1772eb8aaab9c539e3d42c971a03a5fcd/LICENCE.txt
 	https://download.gnome.org/sources/gnome-backgrounds/3.38/gnome-backgrounds-3.38.0.tar.xz"
 
 build() {
@@ -62,7 +70,7 @@ package() {
 	install -d "$pkgdir/usr/share/uflinux/grub-theme"
 	python3 "$srcdir/grub-theme.py" "$pkgdir/usr/share/uflinux/grub-theme" \
 		"$srcdir/gnome-backgrounds-3.38.0/backgrounds/Dark_Ivy.jpg" \
-		"$srcdir/uflinux-logo.svg" /usr/share/fonts/ubuntu-nerd
+		"$srcdir/uflinux-logo.svg" "$srcdir"
 	install -m644 "$srcdir/NOTICE" "$srcdir/Ubuntu-Font-Licence.txt" "$pkgdir/usr/share/uflinux/grub-theme/"
 	install -Dm644 "$srcdir/uflinux-openrc.conf" "$pkgdir/etc/rc.conf.d/uflinux.conf"
 	install -d "$pkgdir/usr/share/plymouth/themes/uflinux"
@@ -117,6 +125,11 @@ package() {
 	install -Dm755 "$srcdir/uflinux-compositor" "$pkgdir/usr/libexec/uflinux-compositor"
 	install -Dm644 "$srcdir/uflinux-rv2-graphics" "$pkgdir/usr/libexec/uflinux-rv2-graphics"
 	install -Dm644 "$srcdir/uflinux-prompt.sh" "$pkgdir/etc/profile.d/30-uflinux-prompt.sh"
+	install -Dm755 "$srcdir/uflinux-motd.initd" "$pkgdir/etc/init.d/uflinux-motd"
+	install -Dm644 "$srcdir/fastfetch-motd.jsonc" "$pkgdir/usr/share/uflinux/motd/fastfetch.jsonc"
+	install -Dm644 "$srcdir/leaf-ubuntu-mono.txt" "$pkgdir/usr/share/uflinux/motd/leaf-ubuntu-mono.txt"
+	install -d "$pkgdir/etc/runlevels/boot"
+	ln -s ../../init.d/uflinux-motd "$pkgdir/etc/runlevels/boot/uflinux-motd"
 	install -Dm755 "$srcdir/uflinux-network-init" "$pkgdir/usr/libexec/uflinux-network-init"
 	install -Dm755 "$srcdir/uflinux-image-user" "$pkgdir/usr/libexec/uflinux-image-user"
 	install -Dm755 "$srcdir/uflinux-live-console" "$pkgdir/usr/libexec/uflinux-live-console"
@@ -196,10 +209,32 @@ release() {
 	amove etc/os-release usr/share/uflinux/version usr/share/uflinux/os-release usr/share/uflinux/repositories etc/apk/keys/uflinux-2026.ec384.pub
 }
 
+_variable_font() {
+	local stem="$1" dir="$subpkgdir/usr/share/fonts/$subpkgname"
+	license="LicenseRef-Ubuntu-Font-1.0"
+	depends="fontconfig"
+	install -d "$dir"
+	install -m644 "$srcdir/$stem.ttf" "$srcdir/$stem-Italic.ttf" "$dir/"
+	install -Dm644 "$srcdir/$stem-License.txt" "$subpkgdir/usr/share/licenses/$subpkgname/LICENCE.txt"
+}
+
+sans() {
+	pkgdesc="Ubuntu Sans variable interface fonts"
+	_variable_font UbuntuSans
+}
+
+mono() {
+	pkgdesc="Ubuntu Sans Mono variable terminal fonts"
+	_variable_font UbuntuSansMono
+}
+
 defaults() {
 	pkgdesc="UFlinux Pila desktop defaults"
-	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC0-1.0 AND CC-BY-4.0"
-	depends="shared-mime-info adw-gtk3 adwaita-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel"
+	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC0-1.0 AND CC-BY-4.0 AND LicenseRef-Ubuntu-Font-1.0"
+	depends="font-ubuntu-sans-variable=$pkgver-r$pkgrel font-ubuntu-sans-mono-variable=$pkgver-r$pkgrel
+		font-nerd-fonts-symbols font-noto font-noto-cjk font-noto-emoji font-noto-symbols
+		shared-mime-info adw-gtk3 adwaita-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel
+		fastfetch openrc"
 	# Papirus alone has more entries than the live tmpfs has inodes on an
 	# 8 GiB PowerPC guest with 64 KiB pages.
 	if [ "$CARCH" != ppc64le ]; then
@@ -216,6 +251,7 @@ defaults() {
 	amove etc/fonts etc/rc.conf.d etc/xdg etc/gtk-3.0 etc/gtk-4.0 etc/greetd etc/pam.d etc/connman etc/iwd etc/conf.d/connman usr/bin \
 		etc/sysctl.d/60-uflinux.conf usr/lib/udev/rules.d usr/lib/modules-load.d \
 		etc/profile.d/30-uflinux-prompt.sh \
+		etc/init.d/uflinux-motd etc/runlevels/boot/uflinux-motd usr/share/uflinux/motd \
 		usr/share/wayland-sessions usr/share/backgrounds usr/share/dbus-1 usr/share/mime \
 		usr/share/icons usr/share/flatpak/remotes.d usr/share/glib-2.0/schemas usr/lib/firefox usr/lib/firefox-esr usr/share/licenses/uflinux-defaults
 }
@@ -234,7 +270,7 @@ desktop() {
 	pkgdesc="UFlinux minimal desktop dependencies"
 	depends="desktop-file-utils uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel python3
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r9 libnotify uflinux-desktop>=0.1.0-r66 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r13 libnotify uflinux-desktop>=0.1.0-r66 uflinux-settings uflinux-screencapture gpu-screen-recorder
 		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
 		snapshot gnome-calculator gnome-characters gnome-font-viewer
 		fragments celluloid gnome-disk-utility file-roller
@@ -244,7 +280,7 @@ desktop() {
 		greetd greetd-openrc uflinux-lockscreen cage polkit-elogind
 		connman=2.0-r8 connman-openrc=2.0-r8 connman-vpn=2.0-r8 connman-vpn-openrc=2.0-r8
 		bluez bluez-openrc bluez-deprecated bluez-obexd pipewire-spa-bluez iwd iwd-openrc busybox-openrc tzdata wireguard-tools
-		pipewire pipewire-tools pipewire-pulse wireplumber wireplumber-logind upower font-ubuntu-nerd font-ubuntu-mono-nerd font-noto font-noto-cjk simp1e-cursors-adw-dark
+		pipewire pipewire-tools pipewire-pulse wireplumber wireplumber-logind upower simp1e-cursors-adw-dark
 		mesa-dri-gallium mesa-va-gallium libva-utils doas sudo"
 	# Hardware video encoding for gpu-screen-recorder needs a VA-API driver for
 	# the GPU; without one, recording fails with "no video codec available".
@@ -288,7 +324,7 @@ live() {
 	pkgdesc="Ephemeral UFlinux live session setup; never install on disk"
 	depends="uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		greetd greetd-openrc uflinux-lockscreen eudev eudev-openrc uflinux-hwdb=$pkgver-r$pkgrel elogind elogind-openrc dbus dbus-openrc connman connman-openrc iwd iwd-openrc
-		mesa-dri-gallium font-noto font-noto-cjk uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r76 cage uflinux-setup-cage>=0.3.1-r0 dbus-x11"
+		mesa-dri-gallium uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r76 cage uflinux-setup-cage>=0.3.1-r0 dbus-x11"
 	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console usr/libexec/uflinux-live-session
 }
 
@@ -357,9 +393,9 @@ a1f49858d48e44bd824c580ce86c9b692e8f0f4e74d435f44c3cb4d32eeb3373b441542becabbfda
 520e5d53a5aed9c95e8d69ab1d9ef5e91492b141d07f0699dd77d91c292fa12b3fdd05aa01d7567a18e5f6bca28a888f78b117405454b2f24a3bb5ff77384768  CC-BY-4.0.txt
 1eb4436f8d58766cbe99db97e5e8c0db8a706376afd291c337de1ba7a6b066d3791dc85ad034bdd54ea336bed6e6e8e7a037d8b04b2773c9c7517b9d9921d1fa  CC0-1.0.txt
 77670881041bbaf73bf7f29c0ab57c6ac727d31eabb62f1fc88a673c4ff3b8acdab5b0a8e824a2854e5061c16a0927e3cea6964cf3f0f9e7655038ed0e343fc0  uflinux-live-intel.modules
-d10ec495530aa33283c22fdcd977437c4e4d3c50bbc3eea50fbe54b09d72979300069dab1724d82c4eb57a4159e397cc8115e47de98beadea6e046a8ded650be  uflinux-boot-menu
-47bc504afd4e93d4d3323e24ebdf73fc2501ca6d83a9d69e79493c0bd1d95544dd89bea275169271b5f45b13bef5259d93e97519287611a552e4b4c5270c284e  grub-theme.py
-4377fc0502267c0860e1f7237b3a83f61e96931f48ef7ed28338aa395cff2a47460974a54e2f55de13418db4342cc8af71ddcee0c8f4841f02d5c54091070394  NOTICE
+49bf9d7688724eaf22027a385c45aca1d134aca47c5316d6e684383adacf4a66806300e4fa429d788db1b0ffdc7d5143f5ea9d971de728dd2a266593f5f58409  uflinux-boot-menu
+ef10d927b92411e69828ad65c4d4ea03525979387e4dc2da353fb8984fc73f9b0ef630607960b9776d2721539497521d1dad22fce555737c21bdc199264d306d  grub-theme.py
+83351d14833c6121622e67831a92702bc281dadec9f9a734fe2ff13f5990c48b18a2ca35831a10e8aaf6eaab2d06113afe4656ccfbc1e8c3712ace6a5acaf865  NOTICE
 e8741b4341085ee2da8f6b2d150cb171f63a4879a701f80d02bbdc06190954e219cf6f75766e449d3ac73083501bb614d8aacfba764219a8816ede9d88900fb7  Ubuntu-Font-Licence.txt
 95f31af7ca71da18cfb6ba890f7bdf9b39ef25e91f7c7ba55051281f8bd3a40cc09760bbab5af1d57247cd46a3c9166f433cf75ab4574fa5fbb004c139c98749  uflinux-image-user
 e609def5a7fde0e7a128b5eb705e0d96cbddf8530614b9663d4f47a7e7b872fa8555170c093e4571d5937b60ddd46b074eaa7e5272fd2447bf0fe3e6151addcb  uflinux-openrc.conf
@@ -371,6 +407,9 @@ e609def5a7fde0e7a128b5eb705e0d96cbddf8530614b9663d4f47a7e7b872fa8555170c093e4571
 e66926af51b334f3471b9e214cce4f95b9f1f9365e38580f4ee495c980bdc1534b342bc9feb333701cc46b55b34bdd136d4273b2e414a4d0e9e6d06da1e0bbbb  uflinux-boot-assets.py
 720a0666802e417ddf82281dd1cbbe9031c7635c4b72af744467662d6eebbb4b47972a9212dd5b58c025ad5262be255f08142ce9eadaeb99ee8dff2c363323ae  uflinux-splash-original.png
 156fc7f3a9b4ae06ff7f47028ff54ded93781ca9f9061443e534bfc67ffc2c24a4b4801e8482df266a4b4067498b37647826efdb50f00a14080a973f0ecb5c43  plymouthd.conf
+54366b3540b6422ae5dbc6d08feb01ccd3541d9f9eee52cde7d1d7ddc7d9dea36538f47265742b1524ee02aa095e5f9c93b21519fce0692ea3e99ba0daa91d7e  uflinux-motd.initd
+b04b283a1e36b27195912fcffe183ca6d09de87fa3ff4d2990266d5d1bbde526375f1228cfad6cb63d9029c04a0d31199e6f530d1397a9faea730b34755909fd  fastfetch-motd.jsonc
+d52407d8926b4281fadfdf7b105036fc687828661706cb11508d9884f8312c2c8d71874eee443e246813dda47af3e6eb884012e6cc4cd92b600bbed753c882d0  leaf-ubuntu-mono.txt
 5551d0783db9f34d4568d6cc4901d43a5bd5577bdb57fda25980da8c48a0a9f0392bd2da256d25db8fd424f9249b2e70a0374c910d0d01392c92834091725894  uflinux-bootsplash
 e6287df5cef14ca04ed83d98c6f370bc981f4f9c7d232c845736c75b0b6ac38f71acfa64fc3bafcb6b0073413132d28559c756c961738968728f9d49bb2a4500  uflinux-initramfs-init
 977316fe0777ecee3f310d85d62e221065d2c187b0b68950bda0ca2561a47c600123cd55177385ed67ede799218bdf32964425ba50b5904470f65042f6d9f12f  uflinux-initramfs-splash
@@ -385,7 +424,7 @@ d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8
 5e3b4121676be5a5022aaa4a33329d7753e36eb19ca837ec9cd3376f6cf90f58224eba289cd397d36fba910be4269ae69739b5e2d279bea0c096804b0d1d4900  uflinux-session
 422c258a6b4fcf32ce57ae807e23f028abd750b634fd94416a3c54425fdd0f4917f5b545c26b4b10920f4323542c76fdb26cd9f169cbe9ac7498eb5d6897ea7c  uflinux-compositor
 f152d2f7a1fb5e7a2ae16931416a0ff32511cc93fb60bd86df260db0f79966a3a7fa549cff38751b333ac3d7a486bfa481291bb27ec98caef1dbd846a83eece5  uflinux-rv2-graphics
-8aa543ab3aa7627ee538935137fcdef8bd7d4aff809df567c0e14b4fccd7353665f027712c4ba66574c978e576da0f81639b469bd9efb870013cd00aac138038  uflinux-prompt.sh
+6f63af7e1354355c53e4ed1719e7f863aea26a1c62c67d4576331adeb68ee663967746a0594b3dd192955e6933782bd7093b73f2a4f1bb8502d0403a864276b7  uflinux-prompt.sh
 1ca03ccb1ec4f73b9ed3f2b5939239f729cda5df5348b132858e3363abf901a48cff059273db3030c9eb74bce96ee2dca668374dd05af16301e6bd93225af641  uflinux-autostart
 95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
 e73d65b87c124d97284527af3b932b5cd7fa8f7dc2c656d636e4a5b8b7507102f3ba2664ed852ff9630a051a26fcd0ba42e81a7477df709a2c36ba00ab7610ce  uflinux-lock
@@ -405,13 +444,13 @@ d755cce2e951c6d67229873b41a77c26a069018e226e22c9f5ba30e168756019a2cfed0cfb35472c
 2c4bc926abc85b818305af2c8fcba0aff27d8c307d59fea20415c60c0c47874b63efc3cceccc95ba569587d748d607f54b94c768b66b9642f4e8c6089e180d13  uflinux-logo.svg
 5d99c027a1eb8043e67e99e9fd65000b980112bb635706d9b91911a9566af28578d66930d38df80ebe8dfac8e93e6835f33ee7aeb546f17ae93714e23e766fd0  artwork-NOTICE
 56d759a9d08e91c16d67d51dbe6edaf8f4fb72f1fab5577c2e941f65e37ea79fac5234be4225e72c5826f0c83c3a05c46481719360715812b0e675b5a9133b43  pila.toml
-dc7c3404477bb9a9b859bc515eaedb86daf90f88546cdf15f5db0ae13e36cfc9b2ce20f0878d5863e6bdd8094b70c02c9e93c87cfbf17eb42cc9a5004fd2a0f2  gtk-settings.ini
+6c2089e56d30d6d3501bdd6830d9188daa82a0229938470b55c832f0bc6b5c23398974aeb21e3066f92fc8e26734df9819ae6e6715f23d8cb93b734065a20ff3  gtk-settings.ini
 752cdb2f0f4774ac6966033edc989456764cf8fe9a2a97918c75ecfd47b2dacb567e98ede00168f780a8fc97ae6e413bb550ebd2323cb4aefb578469d9338a4d  flathub.flatpakrepo
 a3a818c30f8b64e87ceaf6782c410cc0a64cab43bfd284614309c171729c87fbb2e8f3bea7efe8675819400c14a3e0ff7d6518519acb7ed330283ca6cc02a3a3  flatpark.flatpakrepo
 c695c493550386d622db35d800616b5c7c748a2ec0907ac0dc3606d00aa682844115f757094ec3466a197097e97e1041550e3515b538eda18eed4117a3508270  uflinux-mimeapps.list
 4df98903c55a8587047a267a2fed42ac0ab19eb30e265572417f9a7cca8428ebd34733dca756d0c14bcf6e770a97d33da6a25f9074663ea230f30363fb473a9b  uflinux-alpine-package.xml
-450ed9faa72cff03bf854420dd77f964afda4ec8519f2f6a469b9530c76a00c4caa627aa2f2506beb6e4154f02e0711e59614ffb58252f71905fe8cf4dc7075e  90-uflinux.gschema.override
-1209352f7b7d7d06bb842aafd88dfb4bfe0fabee3c734bc58308c482683767644d1c941da8d8a5e4c9dfc6f84415821c223d44b372e18da35459499e22567308  45-uflinux-fonts.conf
+d796a300f511a8c3b7deec207de9d09fff564e2b6dd4388a807e7b2bdc3f6d664af1605c348984c1922a8028ab2468b7a1b49ef78d8a414cfe27073f4f082b94  90-uflinux.gschema.override
+0233ac359f17c3ee19aa4cf6983216f821ab0f78660a0f3ff3f105139695cd10639163731ee99c2748d182daef1d6027e478e1587f639b5dfef05736e12c1a0a  45-uflinux-fonts.conf
 e66c6e8e3c9381090221eb26517651c62dae180f1df7afac010d9e900da1e552fa22aa7b759724ad1a12592c50a44c119f0ed2103baacc3befa381fdeaa5096c  firefox-defaults.js
 4f16c16b8e30e768b98fc4af98f634f2911486718557bda5e37e45fb1cde32f2217b6b070cd24d32636b17e1f699cf2ab57a8dc35301deef6fd2ea3b8886609e  pila-portals.conf
 670fe3f6d40d0dbd0f01cc628a16e6a26fd2e87818696e8e40aeaa04c839afbbaadb66b6376d0ddd6f07676a881b72667880fd4ab49fc80d4cfb5104f039fc6d  greetd-installed.toml
@@ -427,5 +466,11 @@ a98042a27e3b2831de9ccf4dd6c553e5da176f27a47e885983791601ac03cdc60c4f017a6ddfeebd
 71d9f9f0e725edbb1a4feff2c17db405ed394e74ad5ed4c9107e15e5092b6750ad16af7d37d5dbef71dd24815585eaebcb2d52d5334cdae44369c87a828cdf99  uflinux-fq-codel.conf
 5ba1d9b7ffca906edd39cd84776028fdc36c8a9eb6455f08a21d6a4b82ad122f8222127a892f9b2c1b62d9d597d9a6530393910647f5080304f603efd985c177  uflinux-bfq.rules
 caeb10cf12a6277d8546e1c8265dc9514d28d41d0544cacf449f25a9175187def2a34b306bcaa179e2c65116c0d30bea2a0a3d491eee5f6873766b9fe9cea31a  uflinux-device-names.awk
+a8311322eb432abd45af2a572c5cbd5748279b6962a885420f310fadc917b2c292a4109c0490563d6bd3935c14a364b4126c4a6a1b7457acf5f9e9e3d9bfb0b0  UbuntuSans.ttf
+4ac592d1aedb0146da13b878b58b52d7330373b4f0a232e67cb3174d27e220b2b274479c0e6b0cf39f6e78e266f2a48c92535be114d629b724018c10b1d88bc7  UbuntuSans-Italic.ttf
+e8741b4341085ee2da8f6b2d150cb171f63a4879a701f80d02bbdc06190954e219cf6f75766e449d3ac73083501bb614d8aacfba764219a8816ede9d88900fb7  UbuntuSans-License.txt
+f3b0d3d626933f938517b5ec148ae302d44e3ad4b9f7c111fd634efe12b546556d1c9989e2e445aa6604b28d2cd1b09e79bb7ca34d53488ad9b78ab9136df773  UbuntuSansMono.ttf
+dbd7027afe91a8ff95a1299530e66f1fce51911ad0d3a99b2c1a4a721483601927388927c5071e3d9b1500aa3d89bff3406ac86411afcca7860fce94f40adda7  UbuntuSansMono-Italic.ttf
+e8741b4341085ee2da8f6b2d150cb171f63a4879a701f80d02bbdc06190954e219cf6f75766e449d3ac73083501bb614d8aacfba764219a8816ede9d88900fb7  UbuntuSansMono-License.txt
 01000409d6d54af81e520b8b292c24bb64e763a493c69cf71cabb9f885c7feee5a1805db40e2d0544834c40b7866f889c106e9816fd8e8b8f5273b0a099f1488  gnome-backgrounds-3.38.0.tar.xz
 "

@@ -453,7 +453,7 @@ PACKAGE_NAMES = {
                          "uflinux-settings-doc", "uflinux-settings-system", "uflinux-settings-system-openrc", "uflinux-desktop", "uflinux-screencapture"},
     "uflinux-install": {"uflinux-install"},
     "uflinux-oobe": {"uflinux-oobe"},
-    "uflinux": {"uflinux", "uflinux-defaults", "uflinux-desktop-meta",
+    "uflinux": {"font-ubuntu-sans-variable", "font-ubuntu-sans-mono-variable", "uflinux", "uflinux-defaults", "uflinux-desktop-meta",
                 "uflinux-live", "uflinux-live-openrc", "uflinux-setup-common", "uflinux-release", "uflinux-bootsplash-openrc",
                 "uflinux-initramfs", "uflinux-device", "uflinux-zram", "uflinux-hwdb"},
     "simp1e-cursors": {"simp1e-cursors", "simp1e-cursors-adw-dark"},
@@ -1193,6 +1193,11 @@ class Builder:
                 shutil.copy2(archive, self.root / "var/cache/distfiles" /
                              f"glibc-string-{LOCK['musl']['glibc_string_version']}.tar.gz")
         if "uflinux" in selected:
+            for family in ("UbuntuSans", "UbuntuSansMono"):
+                for suffix in ("", "-Italic", "-License"):
+                    spec = LOCK["sources"][family + suffix]
+                    font = download(spec, self.cache / "downloads")
+                    shutil.copy2(font, self.root / "var/cache/distfiles" / spec["filename"])
             artwork = download(LOCK["sources"]["gnome-backgrounds"], self.cache / "downloads")
             shutil.copy2(artwork, self.root / "var/cache/distfiles/gnome-backgrounds-3.38.0.tar.xz")
         if "pila" in selected or getattr(self.args, "settings_pgo", False):
@@ -1484,7 +1489,7 @@ class Builder:
         # A development key may change while APK control hashes stay the same.
         # Always fetch custom packages from the freshly signed local repository.
         local_prefixes = ("pila-", "uflinux-", "connman-", "gpu-screen-recorder-",
-                          "simp1e-cursors-")
+                          "simp1e-cursors-", "font-ubuntu-sans-")
         for path in (self.cache / self.args.arch / "image-apk").glob("*.apk"):
             if path.name.startswith(local_prefixes) or (
                     path.name.startswith("musl-") and "-" + LOCK["musl"]["version"] + "-r" in path.name):

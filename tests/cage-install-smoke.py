@@ -54,6 +54,11 @@ def controls():
                 elif call("state_set_contains", integer, states, 12):
                     print("DISK_CONFIRM_FOCUSED")
                 return True
+            states = ptr(call("accessible_get_state_set", ptr, node))
+            # ATSPI_STATE_SENSITIVE. The network page can remain on screen
+            # while the probe is still running and its forward button is disabled.
+            if not states or not call("state_set_contains", integer, states, 24):
+                return False
             action = ptr(call("accessible_get_action_iface", ptr, node))
             return action and call("action_do_action", integer, action, 0, None)
 
@@ -100,17 +105,22 @@ def probe(page):
         if not any(role == "label" and "/dev/vda" in name.split() for role, name, *_ in items):
             return False
         return click("I understand the listed disk changes")
-    if page == "install":
+    if page in ("install", "complete"):
         # The transfer/install pipeline can pause at an optional-suite prompt
         # (for example, when the test VM cannot reach the package mirror). Make
         # the smoke test choose "Skip" rather than leaving the wizard blocked
         # behind its retry dialog forever.
-        click("Skip")
-        return click("Install")
+        if click("Skip"):
+            return False
+        if page == "install":
+            return click("Install")
     if page == "complete":
         if any(name.startswith("Installation failed") for _, name, *_ in items):
             raise RuntimeError("Graphical installation failed")
-        return {"Restart now", "Power Off"} <= {name for role, name, *_ in items if role == "button"}
+        return (
+            any(role == "label" and name == "Installation complete" for role, name, *_ in items)
+            and any(role == "button" and name == "Restart now" for role, name, *_ in items)
+        )
     # The page title is the first label, ahead of the sidebar's repeated titles.
     heading = next((name for role, name, *_ in items if role == "label"), None)
     return heading == page and click("Next", "Continue offline")

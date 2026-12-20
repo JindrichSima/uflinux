@@ -74,13 +74,13 @@ def command(args, state, installed=False, usb=False):
     return cmd
 
 
-def guest(child, script, admin=True):
+def guest(child, script, admin=True, timeout=-1):
     prefix = "doas sh -ec " if admin else "sh -ec "
     child.sendline(prefix + shlex.quote(script) + "; printf '\\nUFLINUX_RC:%s\\n' $?")
     # The persist ticket expires while the long installed test runs, so an
     # administrative command can ask again. Answering here keeps a diagnostic
     # call from waiting out the whole pexpect timeout on the prompt.
-    while child.expect([DOAS_PROMPT, GUEST_STATUS]) == 0:
+    while child.expect([DOAS_PROMPT, GUEST_STATUS], timeout=timeout) == 0:
         child.sendline("uflinux-test-password")
     result = child.before
     if child.match.group(1) != "0":
@@ -186,7 +186,8 @@ def try_live_desktop(child, state, out, began):
 
 def collect_idle(child, destination):
     transfer(child, ROOT / "tests/session-idle-baseline.py", "/run/uflinux-session-idle.py")
-    guest(child, "python3 /run/uflinux-session-idle.py --settle-seconds 30")
+    guest(child, "python3 /run/uflinux-session-idle.py --settle-seconds 30 --idle-seconds 120",
+          timeout=210)
     idle = guest(child, "cat /run/uflinux-session-idle.json")
     baseline = re.search(r"UFLINUX_SESSION_METRICS:(\{[^\r\n]*\})", idle)
     if not baseline:
@@ -481,14 +482,15 @@ def guided_install_smoke(args, state, log, filesystem, method):
                 else:
                     raise RuntimeError("Could not confirm the reviewed test disk")
             try:
-                guest(child, wizard + " finish", admin=False)
-                completion = True
-            except RuntimeError as failure:
-                # The completion page is the wizard's own report of what it saw, and
-                # a wizard that never shows it says nothing about the system on the
-                # disk. The boot from that disk below is what proves the install, so
-                # a stalled page is reported as one stalled page rather than as the
-                # whole installation.
+                # The guest can spend 90 seconds reaching Install and 1,500
+                # waiting for completion, plus up to one probe at each deadline.
+                guest(child, wizard + " finish", admin=False, timeout=1710)
+            except (RuntimeError, pexpect.TIMEOUT) as failure:
+                with qmp(state) as request:
+                    frame = Path(log.name).with_name("guided-install-failure.ppm")
+                    request("screendump", {"filename": str(frame)})
+                if isinstance(failure, pexpect.TIMEOUT):
+                    raise RuntimeError(f"Graphical installer did not return. Screenshot saved at {frame}") from failure
                 print("cage install reported no completion page:\n" + console_tail(log)[-1500:])
                 completion = False
             guest(child, "pgrep -u live -x cage && ! pgrep -u live -x pila")

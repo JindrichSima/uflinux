@@ -826,6 +826,14 @@ mod tests {
         let mut w = wizard();
         assert!(w.suites.is_empty());
         assert!(w.validate(5).is_ok());
+        w.acknowledgement = true;
+        w.update_software(Software {
+            connected: true,
+            nvidia: false,
+        });
+        assert!(w.acknowledgement);
+        w.update_software(Software::default());
+        assert!(w.acknowledgement);
         assert_eq!(suites("x86_64").count(), 6);
         for arch in ["aarch64", "ppc64le", "riscv64"] {
             assert_eq!(suites(arch).count(), 5);

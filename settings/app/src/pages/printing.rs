@@ -1,5 +1,8 @@
 use super::*;
-use std::{cell::RefCell, rc::Rc};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
 
 /// The Printing page is the only way to reach CUPS and SANE on UFLinux. Every
 /// control sends the printing `Action` that owns the field it edits and is
@@ -48,10 +51,14 @@ fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
     app.bind_for(Surface::Full, &group, move |state| {
         let printing = &state.printing;
         if let Some(label) = target.upgrade() {
-            label.set_text(&if !printing.installed {
+            label.set_text(&if !printing.checked && !printing.installed {
+                tr("Checking printing and scanning…").into()
+            } else if !printing.installed {
                 tr("Printing and scanning are not installed on this system.").into()
-            } else if !printing.enabled {
+            } else if !printing.enabled && !printing.running {
                 tr("Printing is off. No print service is running and no port is open.").into()
+            } else if !printing.enabled {
+                tr("Printing is running. It will stay off after restart.").into()
             } else if !printing.running {
                 tr("Printing is enabled at boot but the service is not running right now.").into()
             } else {
@@ -82,20 +89,42 @@ fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
     body.set_visible(false);
     group.append(&body);
 
-    toggle(
-        app,
-        Surface::Full,
-        &body,
-        "Enable printing",
-        |s| s.printing.enabled,
-        |on| Action::PrintingSystem {
-            operation: if on {
-                PrintingSystemAction::Enable {}
-            } else {
-                PrintingSystemAction::Disable {}
+    let enable = adw::SwitchRow::builder().title(tr("Enable printing")).build();
+    let updating = Rc::new(Cell::new(false));
+    let weak = Rc::downgrade(app);
+    let guard = updating.clone();
+    enable.connect_active_notify(move |widget| {
+        let Some(app) = weak.upgrade().filter(|_| !guard.get()) else {
+            return;
+        };
+        let requested = widget.is_active();
+        let confirmed = app.state.borrow().printing.enabled;
+        if requested == confirmed {
+            return;
+        }
+        guard.set(true);
+        widget.set_active(confirmed);
+        guard.set(false);
+        app.execute(
+            Action::PrintingSystem {
+                operation: if requested {
+                    PrintingSystemAction::Enable {}
+                } else {
+                    PrintingSystemAction::Disable {}
+                },
             },
-        },
-    );
+            Some(widget.clone().upcast()),
+        );
+    });
+    let target = enable.downgrade();
+    app.bind_for(Surface::Full, &enable, move |state| {
+        if let Some(widget) = target.upgrade() {
+            updating.set(true);
+            widget.set_active(state.printing.enabled);
+            updating.set(false);
+        }
+    });
+    body.append_row(&enable);
     let details = description(
         "Enabling printing starts discovery. Printer and scanner group access and the Document Scanner shortcut take effect at the next sign-in.",
     );

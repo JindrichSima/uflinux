@@ -167,10 +167,9 @@ class BootTests(unittest.TestCase):
         self.assertEqual(memory_mib(installed=True), 512)
 
     def test_shell_prompt_matches_the_shipped_prompt_and_plain_shells(self):
-        # etc/profile.d/30-uflinux-prompt.sh paints the arrow in colour, so the
-        # console really shows the escape sequences around it.
-        self.assertRegex("\x1b[1;36mlive@uflinux \x1b[0m~ \x1b[36m❯ \x1b[0m", SHELL_PROMPT)
-        for prompt in ("uflinux:~ # ", "[alice@uflinux ~]$ "):
+        for prompt in ("\x1b[1;32mlive@uflinux\x1b[0m:\x1b[1;34m~\x1b[0m$ ",
+                       "\x1b[1;32mroot@uflinux\x1b[0m:\x1b[1;34m/root\x1b[0m# ",
+                       "uflinux:~ # ", "[alice@uflinux ~]$ ", "live@uflinux ~ ❯ "):
             self.assertRegex(prompt, SHELL_PROMPT)
         # Waiting on the prompt must not be satisfied by the login banner.
         self.assertNotRegex("Welcome to UFLinux\r\n\r\nuflinux login: ", SHELL_PROMPT)
@@ -187,7 +186,7 @@ class BootTests(unittest.TestCase):
         self.assertRegex("\r\ndoas (alice@uflinux) password: ", DOAS_PROMPT)
         # The echoed command line and the prompt must not look like a re-prompt.
         for text in ("doas sh -ec 'ps -o pid'\r\n",
-                     "\x1b[1;36malice@uflinux \x1b[0m~ \x1b[36m❯ \x1b[0m"):
+                     "\x1b[1;32malice@uflinux\x1b[0m:\x1b[1;34m~\x1b[0m$ "):
             self.assertNotRegex(text, DOAS_PROMPT)
 
     def test_root_filesystem_probe_needs_no_util_linux(self):

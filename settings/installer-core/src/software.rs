@@ -122,10 +122,13 @@ pub fn suite_sizes() -> Sizes {
 
 impl Wizard {
     pub fn update_software(&mut self, status: Software) {
-        if self.software != status {
+        if self.software.nvidia != status.nvidia
+            || (self.software.connected != status.connected
+                && (status.nvidia || !self.suites.is_empty()))
+        {
             self.acknowledgement = false;
-            self.software = status;
         }
+        self.software = status;
     }
 
     pub fn software_summary(&self) -> String {

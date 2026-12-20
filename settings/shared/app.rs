@@ -73,6 +73,7 @@ pub struct App {
     bluetooth_send: RefCell<Option<Vec<String>>>,
     bluetooth_device: RefCell<Option<String>>,
     desktop_mode: bool,
+    pub(crate) network_addresses: std::cell::OnceCell<Rc<pages::network_addresses::Watch>>,
     desktop_quicks: RefCell<std::collections::HashMap<String, DesktopQuick>>,
     desktop_monitor: RefCell<Option<(gtk::gdk::Monitor, glib::SignalHandlerId)>>,
     desktop_ddc_discovered: Cell<bool>,
@@ -231,6 +232,7 @@ pub fn run() {
             bluetooth_send: RefCell::new(None),
             bluetooth_device: Default::default(),
             desktop_mode: false,
+            network_addresses: Default::default(),
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
             desktop_monitor: RefCell::new(None),
             desktop_ddc_discovered: Cell::new(false),
@@ -396,6 +398,7 @@ impl App {
             bluetooth_send: RefCell::new(None),
             bluetooth_device: Default::default(),
             desktop_mode: true,
+            network_addresses: Default::default(),
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
             desktop_monitor: RefCell::new(None),
             desktop_ddc_discovered: Cell::new(false),
@@ -538,6 +541,11 @@ impl App {
         if !self.loaded.get() || previous.appearance.color_scheme != state.appearance.color_scheme {
             widgets::apply_color_scheme(&state.appearance.color_scheme);
         }
+        if (!self.loaded.get() || previous.appearance.font_rendering != state.appearance.font_rendering)
+            && let Some(settings) = gtk::Settings::default()
+        {
+            settings.set_gtk_hint_font_metrics(state.appearance.font_rendering == FontRenderingPreset::Sharp);
+        }
         if self.desktop_mode && (!self.loaded.get() || previous.appearance != state.appearance) {
             if let Some(request) = self.background_request.borrow().as_ref() {
                 request();
@@ -575,11 +583,10 @@ impl App {
             previous.retain(|callback| callback(state));
             self.restore_full_bindings(&page, previous);
         }
-        for bindings in [&self.chrome_bindings, &self.quick_bindings] {
-            let mut previous = std::mem::take(&mut *bindings.borrow_mut());
-            previous.retain(|callback| callback(state));
-            bindings.borrow_mut().extend(previous);
-        }
+        let mut chrome = self.chrome_bindings.take();
+        chrome.retain(|callback| callback(state));
+        self.chrome_bindings.borrow_mut().extend(chrome);
+        self.refresh_quick_bindings(state);
         self.error(state.error.as_deref().unwrap_or_default());
         if state.network.authentication.is_some() {
             // Answering the request can require polkit, so the agent has to be
@@ -598,6 +605,20 @@ impl App {
             }
         }
     }
+    pub(crate) fn refresh_quick_bindings(&self, state: &Snapshot) {
+        let mut bindings = self.quick_bindings.take();
+        bindings.retain(|callback| callback(state));
+        self.quick_bindings.borrow_mut().extend(bindings);
+    }
+
+    pub(crate) fn watch_network_addresses(self: &Rc<Self>, panel: &gtk::Box) {
+        if self.desktop_mode {
+            self.network_addresses
+                .get_or_init(|| pages::network_addresses::Watch::new(self))
+                .bind(self, panel);
+        }
+    }
+
     /// The pages whose widgets are alive, in cache order.
     fn built_names(&self) -> Vec<String> {
         self.built

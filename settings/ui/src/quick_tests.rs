@@ -22,6 +22,86 @@ fn paint(name: &str) {
     }
 }
 
+#[gtk::test]
+#[ignore = "requires a private Wayland display and D-Bus session"]
+fn network_addresses() {
+    let app = quick_app("org.uflinux.QuickNetworkTest");
+    let state = fixture();
+    app.receive_snapshot(&state);
+    app.open_quick(String::new(), "network");
+    paint("network-addresses");
+    let window = app.quick_window().unwrap().upcast::<gtk::Widget>();
+    let card = find(&window, &|widget| {
+        widget.has_css_class("uflinux-popup-card")
+    })
+    .unwrap();
+    let stack = find(&card, &|widget| widget.is::<gtk::StackSwitcher>())
+        .and_downcast::<gtk::StackSwitcher>()
+        .unwrap()
+        .stack()
+        .unwrap();
+    let mut addressed = state.clone();
+    let wifi = &mut addressed.network.services[0];
+    wifi.ipv4.insert("Address".into(), "192.0.2.2".into());
+    wifi.ipv6.insert("Address".into(), "2001:db8::42".into());
+    app.receive_snapshot(&addressed);
+    paint("wifi-ipv6");
+    let check = |address: &str| {
+        let subtitle = find(&card, &|widget| {
+            widget
+                .downcast_ref::<gtk::Label>()
+                .is_some_and(|label| label.text().contains(address))
+        })
+        .expect("address in quick subtitle");
+        let row = subtitle.parent().unwrap().parent().unwrap();
+        assert!(row.has_tooltip() && row.is_focusable());
+        let tooltip = glib::Object::new::<gtk::Tooltip>();
+        assert!(row.emit_by_name::<bool>("query-tooltip", &[&0i32, &0i32, &true, &tooltip]));
+    };
+    check("2001:db8::42");
+    addressed.network.services[0]
+        .ipv6
+        .insert("Address".into(), "fe80::42".into());
+    app.receive_snapshot(&addressed);
+    paint("wifi-ipv4");
+    check("192.0.2.2");
+    addressed.network.services.push(Service {
+        path: "/net/connman/service/ethernet_address_test".into(),
+        name: "Wired address test".into(),
+        state: "ready".into(),
+        kind: "ethernet".into(),
+        interface: "lo".into(),
+        ..Default::default()
+    });
+    app.receive_snapshot(&addressed);
+    stack.set_visible_child_name("ethernet");
+    paint("ethernet-address");
+    // The test uses Linux's real loopback interface to exercise the asynchronous
+    // address read and the lifetime of the kernel listener without privileges.
+    let linux_loopback = find(&card, &|widget| {
+        widget
+            .downcast_ref::<gtk::Label>()
+            .is_some_and(|label| label.text().contains("::1"))
+    });
+    check(if linux_loopback.is_some() {
+        "::1"
+    } else {
+        "127.0.0.1"
+    });
+    let watch = app.network_addresses.get().unwrap();
+    assert_eq!(watch.resources(), (true, true, false));
+    app.hide_quick();
+    assert_eq!(watch.resources(), (false, false, false));
+    app.open_quick(String::new(), "network");
+    paint("network-address-reopened");
+    assert_eq!(watch.resources(), (true, true, false));
+    app.receive_snapshot(&state);
+    assert_eq!(watch.resources(), (false, false, false));
+    stack.set_visible_child_name("wifi");
+    paint("wifi-address-cleared");
+    app.hide_quick();
+}
+
 /// The outer safety scroller must not compete with a scrollable list.
 fn check_scroll(card: &gtk::Widget, expected: bool) {
     let overflow = |scroll: &gtk::ScrolledWindow| {
@@ -155,12 +235,9 @@ fn sound_picker(
     assert!(button.is_focus());
 }
 
-#[test]
-#[ignore = "requires a private Wayland display and D-Bus session"]
-fn quick_panels() {
-    gtk::init().unwrap();
+fn quick_app(application_id: &str) -> Rc<App> {
     let application = gtk::Application::builder()
-        .application_id("org.uflinux.QuickTest")
+        .application_id(application_id)
         .build();
     application.register(gio::Cancellable::NONE).unwrap();
     let css = gtk::CssProvider::new();
@@ -170,7 +247,13 @@ fn quick_panels() {
         &css,
         gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
     );
-    let app = App::for_desktop(&application);
+    App::for_desktop(&application)
+}
+
+#[gtk::test]
+#[ignore = "requires a private Wayland display and D-Bus session"]
+fn quick_panels() {
+    let app = quick_app("org.uflinux.QuickTest");
     let actions = Rc::new(RefCell::new(Vec::new()));
     let writes = actions.clone();
     let hold_scan = Rc::new(std::cell::Cell::new(true));
