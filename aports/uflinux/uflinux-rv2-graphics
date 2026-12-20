@@ -1,0 +1,33 @@
+# Sourced by the local graphical launchers.
+rv2_framebuffer=/dev/dri/by-path/platform-7f700000.framebuffer-card
+rv2_powervr_icd=/usr/share/uflinux/powervr/icd.json
+
+rv2_has_framebuffer() {
+    [ -c "$rv2_framebuffer" ]
+}
+
+rv2_has_powervr() {
+    rv2_has_framebuffer &&
+        [ -c /dev/dri/by-path/platform-cac00000.gpu-render ] &&
+        [ -r "$rv2_powervr_icd" ]
+}
+
+rv2_enable_powervr() {
+    export VK_DRIVER_FILES="${VK_DRIVER_FILES:-$rv2_powervr_icd}"
+    export PVR_I_WANT_A_BROKEN_VULKAN_DRIVER=1
+    export GSK_RENDERER="${GSK_RENDERER:-gl}"
+}
+
+rv2_kiosk_graphics() {
+    rv2_has_framebuffer || return 0
+    export WLR_DRM_DEVICES="${WLR_DRM_DEVICES:-$rv2_framebuffer}"
+    if [ -n "${WLR_RENDERER:-}${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ]; then
+        return 0
+    fi
+    if rv2_has_powervr; then
+        rv2_enable_powervr
+    else
+        export WLR_RENDERER=pixman
+        export GSK_RENDERER="${GSK_RENDERER:-cairo}"
+    fi
+}

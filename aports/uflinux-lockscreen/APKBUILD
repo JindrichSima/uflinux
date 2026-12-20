@@ -1,0 +1,47 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=uflinux-lockscreen
+pkgver=0.1.0
+pkgrel=4
+pkgdesc="UFlinux sign-in and Wayland session lock"
+url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
+arch="x86_64 aarch64 riscv64 ppc64le"
+license="GPL-3.0-only"
+makedepends="greetd icu-dev libxkbcommon-dev linux-pam-dev gtk4-layer-shell-dev>=1.2 cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 pkgconf"
+checkdepends="icu-data-full xkeyboard-config"
+options="net"
+_workspace_version=0.1.0
+source="uflinux-settings-$_workspace_version.tar"
+builddir="$srcdir/uflinux-settings-$_workspace_version"
+export CARGO_INCREMENTAL=0
+export CARGO_PROFILE_TEST_DEBUG=0
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=s
+export CARGO_PROFILE_RELEASE_LTO=fat
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=8
+export CARGO_PROFILE_RELEASE_PANIC=abort
+
+prepare() {
+	default_prepare
+	cargo fetch --locked --target="$CTARGET"
+	# Normalized timestamps can hide local changes in a restored target cache.
+	local packages="-p uflinux-lockscreen -p settings-core -p uflinux-locale"
+	cargo clean $packages
+	cargo clean --release $packages
+}
+build() {
+	unset CARGO_PROFILE_RELEASE_DEBUG
+	RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-lockscreen" \
+		cargo auditable build -p uflinux-lockscreen --release --frozen
+}
+check() {
+	cargo test -p uflinux-lockscreen --frozen
+	cargo test -p settings-core --frozen -- greeter connman::access_tests
+}
+package() {
+	depends="greetd uflinux-defaults uflinux-desktop>=0.1.0-r82 linux-pam gtk4-layer-shell>=1.2
+		gtk4.0>=4.24 libadwaita>=1.10 icu-data-full tzdata swaylock"
+	install -Dm755 "${CARGO_TARGET_DIR:-target}/release/uflinux-lockscreen" "$pkgdir/usr/bin/uflinux-lockscreen"
+	install -Dm644 lockscreen/uflinux-lockscreen.pam "$pkgdir/etc/pam.d/uflinux-lockscreen"
+	install -dm700 -o greetd -g greetd "$pkgdir/var/lib/uflinux-lockscreen"
+}
+
+sha512sums=""

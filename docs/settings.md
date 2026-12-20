@@ -134,7 +134,7 @@ Moonlight. Enter its PIN on the corresponding request in Settings. To use the
 Moonlight Qt command line, select **Show PIN** and run
 `moonlight pair HOST --pin PIN` on the client before the PIN expires.
 
-Moonlight lists **Desktop**. Start it to sign in through ReGreet with a UFLinux
+Moonlight lists **Desktop**. Start it to sign in through `uflinux-lockscreen` with a UFLinux
 account. Disconnecting leaves the desktop running for five minutes so the same
 paired client can resume it. Quit in Moonlight or log out to end the desktop.
 The settings for account access and maximum sessions apply to Moonlight and RDP.
@@ -172,19 +172,13 @@ renderer.
 The installer builds the initramfs on the mounted boot partition.
 When installing later, Settings copies the kernel and initramfs there.
 Both paths add a boot entry, which running `apk add` alone would omit.
-That entry comes from the same generator the installer used, so
-it offers the same three boot modes, reuses the root device, microcode files
-and arguments of the entry already there, and picks up the mitigation policy
-the Performance page maintains. It is inserted as a fenced block ahead of the
-stock entries, and that position is what makes it the entry GRUB selects: the
-configuration opens with `set default=0`, and that index counts entries in the
-order they are defined, so the first defined entry is the default. Nothing else
-in the file is rewritten: the preamble the installer wrote, including the line
-that decides whether a menu is drawn at all, is left alone rather than
-duplicated, the three stock entries are left alone, and the fence is replaced
-rather than added again, so installing twice does not offer the kernel twice. Removing the block restores the previous default on its own. The
-page asks for a restart afterwards: the running kernel is still the stock one
-until the machine boots the new flavour. Removing the driver takes the entry
+On new installations **Start UFlinux** boots NVIDIA. **Advanced options**
+keeps the standard kernel available and lists the debug and console modes
+for both kernels. Settings uses the installer's generator and preserves
+the root device, microcode, kernel arguments and menu visibility. It replaces
+one marked block on reinstall. Removing that block restores the original
+configuration. Older installations keep their existing flat menu. Restart
+to boot the new kernel. Removing the driver takes the entry
 and the two files away before it runs `apk del` on that one package name, and
 apk prunes the `nvidia` kernel flavour with it because the flavour was pulled
 in as a dependency and is now orphaned; the stock kernel was part of the image,
@@ -198,7 +192,8 @@ vendored denylist of PCI device ids, the page recommends staying on nouveau,
 and the switch is disabled. The NVIDIA kernel package also carries the
 `gpu-unlock` module for supported GeForce GPUs. UFLinux includes the module and
 firmware in the NVIDIA initramfs and requests `gpu_unlock.targets=all` in the
-NVIDIA Standard entry. NVIDIA Debug and NVIDIA TTY only bypass the unlock.
+default NVIDIA entry. **Debug mode (NVIDIA)** and **Console only (NVIDIA)**
+bypass the unlock.
 On upgrade, UFLinux preserves an explicit target list or opt-out from the
 existing NVIDIA entries.
 
@@ -234,15 +229,17 @@ larger than 256 KiB are rejected. This is a project interface, not a general
 command or D-Bus forwarding API. `uflinux-settingsctl request` reads its request
 from standard input. Never pass credentials as command arguments.
 
-The system helper is a separate root D-Bus service, authorized per typed operation
-with polkit. Its allowed actions are clocks/timezones and time synchronization,
-protected Wi-Fi
-profiles, exact additional routes, identity-checked DDC brightness, the boot-time
+The system helper is a separate root D-Bus service. It authorizes changes with
+polkit or verifies the current password for self-service password changes.
+Its actions include local accounts, sign-in privacy, clocks and synchronization,
+protected Wi-Fi profiles, exact additional routes, identity-checked DDC brightness,
+the boot-time
 CPU mitigation setting and the printing administration above. It accepts
 no shell commands or arbitrary paths. It normally exits after 45 idle seconds;
-saved routes keep its ConnMan subscription alive. Only the open GTK4 UI registers
-a libpolkit-agent-1/PAM authentication agent. Wheel administrators authenticate
-with their own password; the root account remains locked. Backlights use elogind.
+saved routes keep its ConnMan subscription alive. The desktop registers a
+libpolkit-agent-1/PAM authentication agent on demand. When several administrators
+are eligible, choose the account to authenticate with. The root account stays
+locked. Backlights use elogind.
 Authorization without an active local session can be denied; console `doas` is
 available for administration.
 
@@ -395,16 +392,16 @@ the firmware's own picture survive until the startup animation takes the display
 over — a GRUB configuration with the menu hidden loads no font, no video driver
 and no theme, so nothing is painted between the firmware and the kernel. `Show
 the boot menu` lists the entries for five seconds on the next restart, which is
-how you reach the verbose startup, a text-only start when the graphics driver
-misbehaves, or the firmware's own setup screen. `uflinux-settingsctl boot-menu
+how you reach **Advanced options** for verbose or text-only startup and
+**UEFI firmware** for setup on compatible machines. `uflinux-settingsctl boot-menu
 status|show|hide` reads and changes the same state through the same polkit
 action.
 
 The two halves of `/etc/uflinux/boot.conf` are changed apart, so switching the
 menu never rewrites the mitigation token and vice versa. The installation media
 records `boot_menu=menu`, because a machine that has not been installed yet is
-the one worth choosing an entry on; its menu also offers Memtest86+, which is a
-feature of the media rather than of an installed machine.
+the one where you choose how to install. Its menu also offers Memtest86+
+when available.
 
 The menu line is a GRUB idea, so a device image whose entries are an extlinux
 menu or a Raspberry Pi `cmdline.txt` reports the switch unavailable with the
@@ -413,6 +410,13 @@ configuration written before the switch existed is refused the same way, with a
 message saying so; regenerating the entries from the installer puts the line
 there. Anything in the file but `hidden` is read as a menu, so a hand-edited
 policy cannot hide the recovery entries by accident.
+
+## Reduced motion
+
+UFLinux enables reduced motion for new profiles. In **Settings → Desktop**,
+choose **Automatic** to follow the renderer or **Off** to enable animations.
+The preference applies to Pila, the desktop shell, and applications that use
+the GTK or desktop portal animation setting.
 
 ## Window Tiling
 
@@ -524,6 +528,82 @@ separate hardware validation. See [recorded results](settings-validation.md).
 The resident [Start menu](start-menu.md) runs inside the taskbar's `uflinux-desktop`
 process and launches Settings when requested. See its [validation record](start-menu-validation.md) for launcher tests
 and measurements.
+
+## Users
+
+Open **Settings → Users** or run `uflinux-settings --page users`. The **My
+Account** tab shows the signed-in user’s name, username and role. **Change
+Password** asks for the current password. **Edit Profile** opens the full name
+and account type settings.
+
+On the **Manage** tab, **Add User** creates a Standard account by default.
+An administrator can create accounts, edit display names, change roles, reset
+other users’ passwords and remove accounts.
+The username stays fixed. Sign out and back in after a role change.
+
+Removing an account keeps its home folder by default. The confirmation shows
+its new location under `/home/.uflinux-removed/`, which only root can access.
+Settings skips retained home owners’ numeric IDs when creating accounts.
+**Delete home folder** requires a second confirmation. Sign the user out and
+stop their running tasks before removal. Settings protects the current account
+and the last administrator who can sign in.
+
+The page reads local account metadata and watches the account and group files
+while loaded. The `ManageUser` method on `org.uflinux.Settings.System1` accepts
+a typed request and a Unix file descriptor for a single password message.
+The helper uses the system bus sender’s UID to identify the caller. PAM checks
+the current password for self-service changes. Other changes require
+`org.uflinux.settings.manage-users` through polkit. Administrator access uses
+the wheel group. Before changing membership, creating or removing accounts,
+the helper converts legacy UFlinux owner grants to wheel rules if their content
+matches the original templates. Independently configured access rules remain
+the administrator’s responsibility.
+
+## Sign-in and locking
+
+The local sign-in screen opens on the last account that signed in locally, or the
+only available account. **Switch user** lists other accounts and **Other user**
+allows manual entry. Moonlight starts with account selection. Both start
+`/usr/bin/uflinux-session` through the greetd protocol.
+
+The greeter decodes the background while GTK starts and prepares the window.
+The local splash handoff waits for a painted frame with the picture in place.
+On systems without a DRM render node or NVIDIA device, the local and Moonlight
+greeters default to Cairo. An explicit `GSK_RENDERER` setting takes precedence.
+The account list and power menu are built when first shown.
+
+Under **Settings → Users → Manage → Sign-in background**, choose a bundled
+wallpaper or a local PNG, JPEG or WebP image and save with administrator approval.
+The next local and Moonlight sign-in screens show the picture. The service stores
+a public copy at `/etc/uflinux/sign-in.png` and never needs access to a home folder.
+**Restore default wallpaper** and **Save** remove the copy and restore Dark Ivy.
+This setting leaves desktop and unlock backgrounds unchanged.
+
+An administrator can enable **Settings → Users → Manage → Sign-in screen → Hide user
+accounts on the sign-in screen**. The next local and Moonlight prompts ask for
+both username and password. Neither reads the account list in this mode. The
+system helper writes `/etc/uflinux/lockscreen.json` with `{"hide_accounts":true}`.
+Escape or a minute without input clears the form. To preview either layout
+without authenticating, run `uflinux-lockscreen --preview` or
+`uflinux-lockscreen --preview --private`. Escape closes the preview.
+
+At local sign-in, the network button shows wired status and lets anyone at the
+keyboard scan, join or disconnect visible Wi-Fi networks. Moonlight leaves
+connectivity and power controls to the host. A locked desktop shows connection
+status only.
+
+**Super+L** locks the existing desktop using the Wayland session lock protocol.
+The password belongs to the session owner, whose name stays visible in both
+privacy modes. Sign-in and unlock use the same gradient as the installer and
+first-run setup. Unlock uses each display’s desktop background, with Dark Ivy
+as the fallback. The wrapper keeps the Bluetooth lock marker in place
+until unlock and starts swaylock if the primary locker fails. The RDP desktop
+continues to disable locking.
+
+The installed-system check in `scripts/vm-test.py` signs in using the focused
+password field, sends **Super+L** and unlocks the same desktop. It checks the
+last local account, the lock marker and the desktop process ID, and saves
+`lock-screen.ppm` before entering the unlock password.
 
 ## Idle actions
 

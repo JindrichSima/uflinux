@@ -218,66 +218,9 @@ pub fn network_client(
     tx
 }
 
-pub fn suggested_user(name: &str) -> String {
-    name.to_ascii_lowercase()
-        .chars()
-        .filter(|c| c.is_ascii_alphanumeric())
-        .skip_while(|c| !c.is_ascii_lowercase())
-        .take(31)
-        .collect()
-}
+pub use settings_core::users::suggested_user;
 
 // Use the current greeter socket exactly once. No on-disk autologin setting.
 pub fn open_desktop(user: &str, password: &str) -> std::io::Result<()> {
-    use serde_json::json;
-    use std::{
-        io::{Error, Read},
-        os::unix::net::UnixStream,
-    };
-    let mut socket = UnixStream::connect(
-        std::env::var_os("GREETD_SOCK").ok_or_else(|| Error::other("greetd"))?,
-    )?;
-    socket.set_read_timeout(Some(std::time::Duration::from_secs(15)))?;
-    let mut exchange = |value: serde_json::Value| -> std::io::Result<serde_json::Value> {
-        let data = serde_json::to_vec(&value)?;
-        socket.write_all(&(data.len() as u32).to_ne_bytes())?;
-        socket.write_all(&data)?;
-        let mut size = [0; 4];
-        socket.read_exact(&mut size)?;
-        let length = u32::from_ne_bytes(size) as usize;
-        if length > 65536 {
-            return Err(Error::other("greetd"));
-        }
-        let mut bytes = vec![0; length];
-        socket.read_exact(&mut bytes)?;
-        Ok(serde_json::from_slice(&bytes)?)
-    };
-    let mut reply = exchange(json!({"type":"create_session","username":user}))?;
-    let mut sent = false;
-    for _ in 0..10 {
-        match reply["type"].as_str() {
-            Some("success") => {
-                let response = exchange(
-                    json!({"type":"start_session","cmd":["/usr/bin/uflinux-session"],"env":[]}),
-                )?;
-                if response["type"] == "success" {
-                    return Ok(());
-                }
-                break;
-            }
-            Some("auth_message") => {
-                let answer = match reply["auth_message_type"].as_str() {
-                    Some("secret") if !sent => {
-                        sent = true;
-                        Some(password)
-                    }
-                    Some("info" | "error") => None,
-                    _ => break,
-                };
-                reply = exchange(json!({"type":"post_auth_message_response","response":answer}))?;
-            }
-            _ => break,
-        }
-    }
-    Err(Error::other("greetd"))
+    settings_core::greeter::Client::connect()?.login(user, password, |_, _| None)
 }

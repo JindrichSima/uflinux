@@ -44,13 +44,33 @@
      }
      elements
  }
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -22,6 +22,7 @@
+ drm-ffi = "0.9"
+ # sigprocmask, to start programs with no signals blocked (`Pila::session_env`).
+ libc = "0.2"
++memmap2 = "0.9"
+ # Pila's default wallpaper, drawn in `[colors]` and handed to swaybg
+ # (`wallpaper.rs`): pure Rust, so no new system library.
+ png = "0.18"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1330,6 +1330,7 @@
+  "drm-ffi",
+  "input",
+  "libc",
++ "memmap2",
+  "pipewire",
+  "png",
+  "polib",
 --- /dev/null
 +++ b/src/uf_background.rs
-@@ -0,0 +1,173 @@
+@@ -0,0 +1,265 @@
 +//! Optional private handoff from the shell. Only decoded, bounded XRGB frames
 +//! cross the boundary. Drop CPU pixels immediately after the renderer imports them.
-+use crate::render::{PilaRenderElement, texture_element};
-+use serde_json::{Value, json};
++use crate::render::{texture_element, PilaRenderElement};
++use serde_json::{json, Value};
 +use smithay::{
 +    backend::{
 +        allocator::Fourcc,
@@ -59,16 +79,99 @@
 +            gles::{GlesRenderer, GlesTexture},
 +        },
 +    },
-+    desktop::{LayerSurface, layer_map_for_output},
++    desktop::{layer_map_for_output, LayerSurface},
 +    utils::{Logical, Point, Rectangle, Scale, Transform},
 +};
 +use std::{
 +    cell::RefCell,
 +    io::Read,
 +    os::unix::fs::OpenOptionsExt,
++    os::unix::{fs::MetadataExt, io::AsRawFd},
++    path::{Path, PathBuf},
 +    rc::{Rc, Weak},
 +    sync::mpsc,
 +};
++
++enum Frame {
++    Owned(Vec<u8>),
++    Snapshot(memmap2::Mmap),
++}
++
++impl Frame {
++    fn bytes(&self) -> &[u8] {
++        match self {
++            Self::Owned(bytes) => bytes,
++            Self::Snapshot(map) => map,
++        }
++    }
++
++    fn read(path: &Path, len: usize, cached: bool) -> Option<Self> {
++        let file = std::fs::OpenOptions::new()
++            .read(true)
++            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
++            .open(path)
++            .ok()?;
++        let meta = file.metadata().ok()?;
++        // SAFETY: geteuid has no arguments.
++        if !meta.is_file()
++            || meta.len() != len as u64
++            || meta.uid() != unsafe { libc::geteuid() }
++            || meta.mode() & 0o077 != 0
++        {
++            return None;
++        }
++        if cached {
++            if let Some(map) = Self::snapshot(&file, path.parent()?, len) {
++                return Some(Self::Snapshot(map));
++            }
++        }
++        let mut data = vec![0; len];
++        file.take(len as u64).read_exact(&mut data).ok()?;
++        Some(Self::Owned(data))
++    }
++
++    fn snapshot(file: &std::fs::File, dir: &Path, len: usize) -> Option<memmap2::Mmap> {
++        let copy = std::fs::OpenOptions::new()
++            .read(true)
++            .write(true)
++            .custom_flags(libc::O_TMPFILE | libc::O_EXCL)
++            .mode(0o600)
++            .open(dir)
++            .ok()?;
++        // SAFETY: both descriptors remain open throughout the FICLONE call.
++        if unsafe { libc::ioctl(copy.as_raw_fd(), libc::FICLONE, file.as_raw_fd()) } != 0
++            || copy.metadata().ok()?.len() != len as u64
++        {
++            return None;
++        }
++        // SAFETY: this unlinked private inode has no other writers. The
++        // original cache entry can be truncated or replaced independently.
++        unsafe { memmap2::Mmap::map(&copy).ok() }
++    }
++}
++
++fn cache_path(key: &str, token: &str) -> Option<PathBuf> {
++    if ![key, token]
++        .iter()
++        .all(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))
++    {
++        return None;
++    }
++    let base = std::env::var_os("XDG_CACHE_HOME")
++        .map(PathBuf::from)
++        .filter(|p| p.is_absolute())
++        .or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".cache")))?;
++    Some(
++        base.join("uflinux/wallpapers")
++            .join(format!("{key}-{token}.xrgb")),
++    )
++}
++
++#[test]
++fn rejects_paths_in_cache_identifiers() {
++    assert!(cache_path("../private", &"0".repeat(64)).is_none());
++    assert!(cache_path(&"0".repeat(64), &"/".repeat(64)).is_none());
++}
 +
 +type Buffer = TextureRenderBuffer<GlesTexture>;
 +#[derive(Default)]
@@ -76,7 +179,7 @@
 +    id: String,
 +    token: String,
 +    size: (i32, i32),
-+    work: Option<mpsc::Receiver<Option<Vec<u8>>>>,
++    work: Option<mpsc::Receiver<Option<Frame>>>,
 +    texture: Option<Rc<Buffer>>,
 +}
 +
@@ -115,7 +218,7 @@
 +            }
 +            return Ok(json!({}));
 +        }
-+        Some("load") => {
++        Some("load" | "load-cache") => {
 +            let size: (i32, i32) =
 +                serde_json::from_value(msg["size"].clone()).map_err(|_| "size")?;
 +            if !(1..=4096).contains(&size.0) || !(1..=4096).contains(&size.1) {
@@ -128,29 +231,38 @@
 +            if token.len() != 64 || !token.bytes().all(|b| b.is_ascii_hexdigit()) {
 +                return Err("invalid token".into());
 +            }
-+            let path =
-+                std::path::PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR").ok_or("runtime")?)
-+                    .join(format!("uf-bg-{id}"));
++            // Reuse a live texture before allocating another staging frame.
++            let key = format!("{}:{}x{}", token, size.0, size.1);
++            let shared = SHARED.with(|list| {
++                list.borrow()
++                    .iter()
++                    .find(|(k, _)| *k == key)
++                    .and_then(|(_, t)| t.upgrade())
++            });
++            if let Some(texture) = shared {
++                *image = Image {
++                    id: id.to_owned(),
++                    token: token.to_owned(),
++                    size,
++                    work: None,
++                    texture: Some(texture),
++                };
++                state.queue_redraw_output(&output);
++                return Ok(json!({"ready":true, "pending":false}));
++            }
++            let cached = msg["op"] == "load-cache";
++            let path = if cached {
++                cache_path(msg["key"].as_str().ok_or("key")?, token).ok_or("invalid cache key")?
++            } else {
++                PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR").ok_or("runtime")?)
++                    .join(format!("uf-bg-{id}"))
++            };
 +            let len = (size.0 * size.1 * 4) as usize;
 +            let (tx, rx) = mpsc::sync_channel(1);
 +            std::thread::Builder::new()
 +                .name("wallpaper".into())
 +                .spawn(move || {
-+                    let read = || {
-+                        let file = std::fs::OpenOptions::new()
-+                            .read(true)
-+                            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
-+                            .open(path)
-+                            .ok()?;
-+                        let meta = file.metadata().ok()?;
-+                        if !meta.is_file() || meta.len() != len as u64 {
-+                            return None;
-+                        }
-+                        let mut data = Vec::with_capacity(len);
-+                        file.take(len as u64).read_to_end(&mut data).ok()?;
-+                        (data.len() == len).then_some(data)
-+                    };
-+                    let _ = tx.send(read());
++                    let _ = tx.send(Frame::read(&path, len, cached));
 +                })
 +                .map_err(|_| "worker")?;
 +            *image = Image {
@@ -196,7 +308,7 @@
 +            let buffer = Rc::new(
 +                TextureRenderBuffer::from_memory(
 +                    renderer,
-+                    &pixels,
++                    pixels.bytes(),
 +                    Fourcc::Argb8888,
 +                    size,
 +                    false,

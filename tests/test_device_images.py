@@ -30,10 +30,11 @@ KERNEL_INDEX = json.loads((Path(__file__).resolve().parent / "fixtures" /
 # partition. The verifier reads the menu instead of being told which boards an
 # image supports, so these stand in for the profile's own output.
 MENU_PATH = "extlinux/extlinux.conf"
+ROOT_UUID = "7f142807-9960-e656-c4ec-87a12de8ec34"
 MENU = (b"LABEL uflinux-standard\n"
         b"\tMENU LABEL UFLinux (Orange Pi RV2)\n"
         b"\tLINUX /boot/vmlinuz\n\tINITRD /boot/initramfs\n"
-        b"\tFDT /dtbs/spacemit/k1-orangepi-rv2.dtb\n"
+        b"\tFDT /dtbs/spacemit/k1-orangepi-rv2-firmware-fb.dtb\n"
         b"\tAPPEND root=UUID=fixture\n")
 
 _kernel_index = patch("builder.kernels", return_value=KERNEL_INDEX)
@@ -359,7 +360,7 @@ class DeviceImageCheckTests(unittest.TestCase):
         report = self.report("extlinux", {"boot/vmlinuz": b"MZkern",
                                           "boot/initramfs": b"\x28\xb5\x2f\xfd" + b"x",
                                           "extlinux/extlinux.conf": MENU,
-                                          "dtbs/spacemit/k1-orangepi-rv2.dtb": b"dtb",
+                                          "dtbs/spacemit/k1-orangepi-rv2-firmware-fb.dtb": b"dtb",
                                           "dtbs/k1/k1-orangepi-r2s.dtb": b"dtb",
                                           "dtbs/spacemit/k1-bananapi-f3.dtb": b"dtb"},
                              arch="riscv64", device=DEVICES["spacemit-k1"])
@@ -368,7 +369,7 @@ class DeviceImageCheckTests(unittest.TestCase):
 
     def test_extlinux_requires_a_device_tree_for_every_board_the_menu_offers(self):
         files = {"boot/vmlinuz": b"kernel", "boot/initramfs": b"\x28\xb5\x2f\xfd",
-                 MENU_PATH: MENU, "dtbs/spacemit/k1-orangepi-rv2.dtb": b"dtb",
+                 MENU_PATH: MENU, "dtbs/spacemit/k1-orangepi-rv2-firmware-fb.dtb": b"dtb",
                  "dtbs/spacemit/k1-orangepi-r2s.dtb": b"dtb"}
         with self.assertRaisesRegex(ValueError, "k1-bananapi-f3.dtb"):
             self.report("extlinux", files, arch="riscv64", device=DEVICES["spacemit-k1"])
@@ -376,7 +377,7 @@ class DeviceImageCheckTests(unittest.TestCase):
     def test_extlinux_requires_a_menu_that_names_a_device_tree(self):
         files = {"boot/vmlinuz": b"kernel", "boot/initramfs": b"\x28\xb5\x2f\xfd",
                  MENU_PATH: b"LABEL uflinux-standard\n\tAPPEND root=UUID=fixture\n",
-                 "dtbs/spacemit/k1-orangepi-rv2.dtb": b"dtb",
+                 "dtbs/spacemit/k1-orangepi-rv2-firmware-fb.dtb": b"dtb",
                  "dtbs/spacemit/k1-orangepi-r2s.dtb": b"dtb",
                  "dtbs/spacemit/k1-bananapi-f3.dtb": b"dtb"}
         with self.assertRaisesRegex(ValueError, "names no device tree"):
@@ -385,7 +386,7 @@ class DeviceImageCheckTests(unittest.TestCase):
     def test_extlinux_rejects_a_device_tree_the_image_does_not_carry(self):
         files = {"boot/vmlinuz": b"kernel", "boot/initramfs": b"\x28\xb5\x2f\xfd",
                  MENU_PATH: MENU.replace(b"/dtbs/spacemit/", b"/dtbs/gone/"),
-                 "dtbs/spacemit/k1-orangepi-rv2.dtb": b"dtb",
+                 "dtbs/spacemit/k1-orangepi-rv2-firmware-fb.dtb": b"dtb",
                  "dtbs/spacemit/k1-orangepi-r2s.dtb": b"dtb",
                  "dtbs/spacemit/k1-bananapi-f3.dtb": b"dtb"}
         with self.assertRaisesRegex(ValueError, "dtbs/gone/"):
@@ -393,12 +394,12 @@ class DeviceImageCheckTests(unittest.TestCase):
 
     def test_extlinux_rejects_an_append_that_overflows_vendor_uboot(self):
         files = {"boot/vmlinuz": b"kernel", "boot/initramfs": b"\x28\xb5\x2f\xfd",
-                 "dtbs/spacemit/k1-orangepi-rv2.dtb": b"dtb",
+                 "dtbs/spacemit/k1-orangepi-rv2-firmware-fb.dtb": b"dtb",
                  "dtbs/spacemit/k1-orangepi-r2s.dtb": b"dtb",
                  "dtbs/spacemit/k1-bananapi-f3.dtb": b"dtb"}
         for size in (255, 256):
             with self.subTest(size=size):
-                files[MENU_PATH] = (b"LABEL uflinux-standard\n\tFDT /dtbs/spacemit/k1-orangepi-rv2.dtb\n"
+                files[MENU_PATH] = (b"LABEL uflinux-standard\n\tFDT /dtbs/spacemit/k1-orangepi-rv2-firmware-fb.dtb\n"
                                     b"\tAPPEND ") + b"a" * size + b"\n"
                 if size == 255:
                     self.report("extlinux", files, arch="riscv64", device=DEVICES["spacemit-k1"])
@@ -425,14 +426,14 @@ class DeviceImageCheckTests(unittest.TestCase):
                          UFLINUX_DTB_MENU=" ".join(spacemit["dtb_menu"]),
                          UFLINUX_MITIGATIONS="off", cmdline="console=ttyS0,115200n8",
                          consoleargs="",
-                         rootargs="root=UUID=fixture rootwait rootfstype=xfs rootflags=ro"),
+                         rootargs=f"root=UUID={ROOT_UUID} rootwait rootfstype=xfs rootflags=ro"),
                 capture_output=True, text=True)
             config = (esp / MENU_PATH).read_text() if result.returncode == 0 else ""
         return result, config
 
     def test_rv2_extlinux_keeps_graphical_and_recovery_entries_bootable(self):
         result, config = self.run_extlinux_profile(
-            ["spacemit/k1-orangepi-rv2.dtb", "spacemit/k1-orangepi-r2s.dtb",
+            ["spacemit/k1-orangepi-rv2-firmware-fb.dtb", "spacemit/k1-orangepi-r2s.dtb",
              "spacemit/k1-bananapi-f3.dtb"])
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("DEFAULT uflinux-standard\n", config)
@@ -443,22 +444,25 @@ class DeviceImageCheckTests(unittest.TestCase):
                              if line.lstrip().startswith("APPEND "))
             self.assertLessEqual(len(arguments.encode()) + 1, 256)
             entries[label] = arguments.split()
-        for mode in ("standard", "debug", "tty"):
+        for mode in ("standard", "software", "debug", "tty"):
             self.assertTrue({
-                "console=ttyS0,115200n8", "console=tty0", "root=/dev/mmcblk0p2",
+                "console=ttyS0,115200n8", "console=tty0", f"root=UUID={ROOT_UUID}",
                 "rootflags=ro", "clk_ignore_unused", "plymouth.enable=0",
             }.issubset(entries["uflinux-" + mode]))
         # Every menu entry has to name a device tree the kernel package actually
         # ships, which is the one thing a kernel flavor change breaks in silence.
-        for dtb in ("spacemit/k1-orangepi-rv2.dtb", "spacemit/k1-orangepi-r2s.dtb",
+        for dtb in ("spacemit/k1-orangepi-rv2-firmware-fb.dtb", "spacemit/k1-orangepi-r2s.dtb",
                     "spacemit/k1-bananapi-f3.dtb"):
             self.assertIn("FDT /dtbs/" + dtb, config)
-        self.assertIn("Graphical setup", config)
+        self.assertIn("Orange Pi RV2, PowerVR", config)
+        self.assertIn("cpufreq.off=1", entries["uflinux-standard"])
+        self.assertIn("module_blacklist=k1_jpeg", entries["uflinux-standard"])
+        self.assertIn("module_blacklist=powervr,k1_jpeg", entries["uflinux-software"])
         self.assertNotIn("rc_runlevel=tty", entries["uflinux-standard"])
-        self.assertIn("initcall_debug", entries["uflinux-debug"])
+        self.assertIn("loglevel=8", entries["uflinux-debug"])
         self.assertIn("rc_runlevel=tty", entries["uflinux-tty"])
         for board in ("orangepi-r2s", "bananapi-f3"):
-            self.assertIn("root=UUID=fixture", entries[board + "-standard"])
+            self.assertIn(f"root=UUID={ROOT_UUID}", entries[board + "-standard"])
             # The same clock argument as the RV2 entry: the menu's other two boards
             # run this kernel against the same U-Boot.
             self.assertIn("clk_ignore_unused", entries[board + "-standard"])
@@ -468,14 +472,14 @@ class DeviceImageCheckTests(unittest.TestCase):
         # only, so a release that reorganises its device trees moves the FDT lines
         # instead of producing an image that dies on first boot.
         result, config = self.run_extlinux_profile(
-            ["k1/k1-orangepi-rv2.dtb", "k1/k1-orangepi-r2s.dtb", "k1/k1-bananapi-f3.dtb"])
+            ["k1/k1-orangepi-rv2-firmware-fb.dtb", "k1/k1-orangepi-r2s.dtb", "k1/k1-bananapi-f3.dtb"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        for dtb in ("k1-orangepi-rv2.dtb", "k1-orangepi-r2s.dtb", "k1-bananapi-f3.dtb"):
+        for dtb in ("k1-orangepi-rv2-firmware-fb.dtb", "k1-orangepi-r2s.dtb", "k1-bananapi-f3.dtb"):
             self.assertIn("FDT /dtbs/k1/" + dtb + "\n", config)
 
     def test_extlinux_menu_fails_when_the_kernel_stops_shipping_a_board(self):
         result, config = self.run_extlinux_profile(
-            ["spacemit/k1-orangepi-rv2.dtb", "spacemit/k1-orangepi-r2s.dtb"])
+            ["spacemit/k1-orangepi-rv2-firmware-fb.dtb", "spacemit/k1-orangepi-r2s.dtb"])
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("k1-bananapi-f3.dtb", result.stderr)
         self.assertEqual(config, "")

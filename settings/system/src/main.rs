@@ -5,6 +5,7 @@ mod operations;
 mod power;
 mod printing;
 mod routes;
+mod users;
 
 /// Flags a message this service returns over D-Bus, which the Settings window translates when
 /// it shows it; the service itself only ships the English text. Extraction only.

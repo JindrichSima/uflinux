@@ -8,6 +8,7 @@ pub struct Refresh {
     online: Cell<bool>,
     queued: Cell<bool>,
     attempts: Cell<u8>,
+    deadline: Cell<Option<std::time::Instant>>,
 }
 
 impl Refresh {
@@ -40,14 +41,39 @@ impl Refresh {
         {
             return;
         }
+        self.after(Duration::from_secs(10));
+    }
+
+    fn after(self: &Rc<Self>, delay: Duration) {
         let weak = Rc::downgrade(self);
-        glib::timeout_add_local_once(Duration::from_secs(10), move || {
-            if let Some(refresh) = weak.upgrade() {
-                refresh.queued.set(false);
-                if refresh.online.get() {
-                    refresh.run();
+        glib::timeout_add_local_once(delay, move || {
+            glib::spawn_future_local(async move {
+                let Some(refresh) = weak.upgrade() else {
+                    return;
+                };
+                if !refresh.online.get() || Path::new("/run/uflinux-live").exists() {
+                    refresh.queued.set(false);
+                    return;
                 }
-            }
+                let now = std::time::Instant::now();
+                let deadline = refresh
+                    .deadline
+                    .get()
+                    .unwrap_or(now + Duration::from_secs(120));
+                refresh.deadline.set(Some(deadline));
+                let busy = now < deadline
+                    && (settings_core::memory::pressure() || crate::start_search::indexing().await);
+                if !refresh.online.get() || Path::new("/run/uflinux-live").exists() {
+                    refresh.queued.set(false);
+                    return;
+                }
+                if let Some(wait) = defer(std::time::Instant::now(), deadline, busy) {
+                    refresh.after(wait);
+                    return;
+                }
+                refresh.queued.set(false);
+                refresh.run();
+            });
         });
     }
 
@@ -90,5 +116,26 @@ impl Refresh {
                 self.attempts.set(2);
             }
         }
+    }
+}
+
+fn defer(now: std::time::Instant, deadline: std::time::Instant, busy: bool) -> Option<Duration> {
+    (busy && now < deadline).then(|| (deadline - now).min(Duration::from_secs(15)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn pressure_deferrals_share_a_finite_deadline() {
+        let now = std::time::Instant::now();
+        let end = now + Duration::from_secs(120);
+        assert_eq!(defer(now, end, false), None);
+        assert_eq!(defer(now, end, true), Some(Duration::from_secs(15)));
+        assert_eq!(
+            defer(end - Duration::from_secs(2), end, true),
+            Some(Duration::from_secs(2))
+        );
+        assert_eq!(defer(end, end, true), None);
     }
 }

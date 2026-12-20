@@ -13,6 +13,21 @@
     <message>Authentication is required to change power-button settings</message>
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
   </action>
+  <action id="org.uflinux.settings.manage-users">
+    <description>Manage local user accounts</description>
+    <message>Administrator approval is required to manage local user accounts</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="org.uflinux.settings.login-background">
+    <description>Change the sign-in background</description>
+    <message>Administrator approval is required to change the sign-in background</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+  <action id="org.uflinux.settings.login-privacy">
+    <description>Change sign-in screen privacy</description>
+    <message>Authentication is required to change sign-in screen privacy</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
   <action id="org.uflinux.settings.boot-options">
     <description>Change how the system boots: CPU vulnerability mitigations and the boot menu</description>
     <message>Authentication is required to change how the system boots</message>

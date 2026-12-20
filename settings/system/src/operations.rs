@@ -125,6 +125,7 @@ async fn authorized(
             "org.uflinux.settings.boot-options"
         }
         SystemAction::Bluetooth { .. } => "org.uflinux.settings.bluetooth",
+        SystemAction::SetLoginPrivacy { .. } => "org.uflinux.settings.login-privacy",
         SystemAction::SetPowerProfile { .. } => "org.uflinux.settings.power-profile",
         SystemAction::SetPowerButtons { .. } => "org.uflinux.settings.power-admin",
         SystemAction::DdcDiscover {}
@@ -159,6 +160,14 @@ async fn authorized(
             return Err(crate::mark("No authorization rule is defined for this operation").into());
         }
     };
+    check_permission(bus, sender, action).await
+}
+
+pub(crate) async fn check_permission(
+    bus: &gio::DBusConnection,
+    sender: &str,
+    action: &str,
+) -> Result<()> {
     let details: HashMap<String, String> = HashMap::new();
     let subject = HashMap::from([("name".to_string(), sender.to_variant())]);
     let parameters = (("system-bus-name", subject), action, details, 1u32, "").to_variant();
@@ -181,6 +190,33 @@ async fn authorized(
         Err(crate::mark("Administrator authorization was denied or canceled").into())
     }
 }
+// The sender supplies a rendered image, never a path for the service to open.
+async fn set_sign_in_background(
+    conn: &gio::DBusConnection,
+    sender: &str,
+    image: glib::Variant,
+) -> Result<String> {
+    let invalid = crate::mark("Invalid sign-in image.");
+    let data = image.fixed_array::<u8>().map_err(|_| invalid)?;
+    if sender.is_empty() || (!data.is_empty() &&
+        (!data.starts_with(b"\x89PNG\r\n\x1a\n") || !greeter::valid_picture(data))) {
+        return Err(invalid.into());
+    }
+    check_permission(conn, sender, "org.uflinux.settings.login-background").await?;
+    gio::spawn_blocking(move || {
+        let path = Path::new(greeter::BACKGROUND);
+        let data = image.fixed_array::<u8>().map_err(|_| invalid)?;
+        if data.is_empty() {
+            if let Err(e) = fs::remove_file(path) && e.kind() != std::io::ErrorKind::NotFound {
+                return Err(e.to_string());
+            }
+        } else {
+            files::atomic(path, data, 0o644)?;
+        }
+        Ok(String::new())
+    }).await.map_err(|_| invalid)?
+}
+
 pub fn run() -> Result<()> {
     if unsafe { libc::geteuid() } != 0 {
         return Err(crate::mark("The system service must be D-Bus activated as root").into());
@@ -213,6 +249,33 @@ pub fn run() -> Result<()> {
         connection
             .register_object(SYSTEM_PATH, &info)
             .method_call(move |conn, sender, _, _, method, parameters, invocation| {
+                let background = method == "SetSignInBackground";
+                if background || method == "ManageUser" {
+                    if live.get() >= 8 {
+                        invocation
+                            .return_dbus_error("org.uflinux.Settings.Error.Busy", "Service busy");
+                        return;
+                    }
+                    let live = live.clone();
+                    let recent = recent.clone();
+                    live.set(live.get() + 1);
+                    let sender = sender.unwrap_or_default().to_owned();
+                    glib::spawn_future_local(async move {
+                        let result = if background {
+                            set_sign_in_background(&conn, &sender, parameters.child_value(0)).await
+                        } else {
+                            crate::users::manage(&conn, &sender, parameters, &invocation).await
+                        };
+                        match result {
+                            Ok(value) => invocation.return_value(Some(&(value,).to_variant())),
+                            Err(error) => invocation
+                                .return_dbus_error("org.uflinux.Settings.Error.Failed", &error),
+                        }
+                        live.set(live.get() - 1);
+                        recent.set(Instant::now());
+                    });
+                    return;
+                }
                 if method != "Execute" {
                     invocation.return_dbus_error(
                         "org.freedesktop.DBus.Error.UnknownMethod",
@@ -335,6 +398,10 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
     gio::spawn_blocking(move||match operation {
         SystemAction::Status {}=>serde_json::to_value(status()).map_err(|e|e.to_string()),
         SystemAction::PowerStatus {}=>serde_json::to_value(settings_core::power::status()).map_err(|e|e.to_string()),
+        SystemAction::SetLoginPrivacy { hide } => {
+            files::save_json(Path::new(greeter::POLICY), &greeter::Policy { hide_accounts: hide }, 0o644)?;
+            Ok(serde_json::Value::Bool(hide))
+        }
         SystemAction::BootStatus {}=>serde_json::to_value(crate::boot::status()).map_err(|e|e.to_string()),
         SystemAction::SetMitigations{enabled}=>serde_json::to_value(crate::boot::set(enabled)?).map_err(|e|e.to_string()),
         SystemAction::SetBootMenu{visible}=>serde_json::to_value(crate::boot::set_menu(visible)?).map_err(|e|e.to_string()),

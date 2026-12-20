@@ -118,6 +118,7 @@ impl Session {
             local_change,
             view: RefCell::new(Snapshot {
                 appearance,
+                hide_accounts: greeter::Policy::load().hide_accounts,
                 window_tiling: tiling::load(),
                 screen_capture,
                 localization: files::read_json(&files::config_dir().join("localization.json")),
@@ -1083,6 +1084,9 @@ impl App {
                         self.ddc_requested.set(true);
                         self.queue_brightness(true);
                     }
+                    "users" => {
+                        self.view.borrow_mut().hide_accounts = greeter::Policy::load().hide_accounts
+                    }
                     "performance" => self.refresh_boot(),
                     "power" => self.refresh_power(),
                     _ => {}
@@ -1472,6 +1476,10 @@ impl App {
                 ) {
                     self.view.borrow_mut().power = serde_json::from_value(value.clone())
                         .map_err(|_| crate::mark("Invalid power state"))?;
+                    self.publish();
+                }
+                if matches!(operation, SystemAction::SetLoginPrivacy { .. }) {
+                    self.view.borrow_mut().hide_accounts = greeter::Policy::load().hide_accounts;
                     self.publish();
                 }
                 if matches!(

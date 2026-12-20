@@ -1,6 +1,6 @@
 # Installation
 
-Boot a matching ISO using firmware supported for that architecture. Choose **Standard**
+Boot a matching ISO using firmware supported for that architecture. Choose **Try or install UFlinux**
 to launch the graphical installer as `live`. Serial consoles use **live / live**.
 The account can run `doas` without a password. Use the network button in the
 installer toolbar to configure ConnMan and iwd. On the desktop, use the taskbar
@@ -82,7 +82,7 @@ interface, boots the newly installed disk and signs in as the new user.
 
 ## Text installer
 
-From the ISO boot menu, choose **Text-based Installer** (`T`) to open the
+From the ISO boot menu, choose **Text installer** (`t`) to open the
 installer on the attached monitor and the configured serial console. On the
 installer's welcome screen, choose **Open Live Shell** to use an interactive shell
 as `live` on that console.
@@ -120,8 +120,8 @@ approximate and shared dependencies can reduce the total.
 On x86_64 with an internet connection, the installer also downloads the UFlinux
 NVIDIA packages if every NVIDIA graphics card supports the open kernel modules
 (Turing, including GTX 16 and RTX 20, or newer). Review shows the driver plan.
-The NVIDIA kernel boots by default and the stock entries remain available in
-GRUB. An offline installation keeps the stock kernel. You can install the
+The NVIDIA kernel boots by default. Choose **Advanced options** in GRUB to
+start the standard kernel. An offline installation keeps the stock kernel. You can install the
 driver later in Settings. Mixed supported and older NVIDIA cards stay on the
 stock driver.
 
@@ -232,7 +232,7 @@ initramfs directly on the ESP, so package updates update the files that firmware
 will actually boot. On PowerPC GRUB's core image goes to the PReP partition,
 which is where Open Firmware looks for it. The installed system gets a new
 regular user, password-authenticated `doas`, locked root, and a
-ReGreet login using the adw-gtk3 dark theme. ReGreet starts the UFLinux desktop directly without a session selector. Live credentials, live autologin, and live-only services are
+UFlinux sign-in screen. After authentication, greetd starts the UFLinux desktop directly. Live credentials, live autologin, and live-only services are
 excluded. If installation fails, do not boot the partial target; inspect the
 reported failure and clean/reprepare the target before retrying.
 
@@ -302,17 +302,22 @@ larger rollbacks, use the immutable signed repository snapshot from that UFLinux
 release. Installed XFS roots have no automatic filesystem snapshots.
 
 
-An installed machine shows no boot menu at all: the firmware hands over, the
-kernel starts, and the startup animation is the first thing drawn. The entries
-still exist — Standard (Plymouth and desktop), Debug (verbose startup and
-desktop), and TTY only (local and serial login), plus Firmware Settings on
-compatible UEFI systems — and `Show the boot menu` in Settings → Performance,
-or `doas uflinux-settingsctl boot-menu show`, lists them for five seconds on the
-next restart. Hiding the menu skips the theme. Legacy BIOS can still need a graphics mode change to display Plymouth.
+Fresh installations hide the boot menu by default. Enable **Show the boot
+menu** in Settings → Performance or run `doas uflinux-settingsctl boot-menu show`
+to display it for five seconds at startup.
 
-Memtest86+ is a feature of the installation media rather than of an installed
-machine: the media always shows its menu, because a machine that has not been
-installed yet is the one worth testing the memory of.
+- **Start UFlinux** boots the desktop, using the NVIDIA kernel when installed.
+- **Advanced options** opens **Debug mode** for verbose startup and **Console only**
+  for a text login. With NVIDIA installed, this menu also offers the standard
+  kernel and separate debug and console choices for each kernel.
+- **UEFI firmware** opens setup on machines that support it.
+
+Use the arrow keys to move and Enter to select. Esc returns from Advanced
+options without restarting the countdown. On the installation media,
+**Test memory (Memtest86+)** appears directly in the menu when available.
+The installer leaves the memory tester off the installed disk. Device images
+that include it offer it under **Advanced options**.
+
 [Memtest86+ source](https://memtest.org/download/v9.10/mt86plus_9.10.src.zip)
 
 Every entry also carries `mitigations=off`, UFLinux's default, which trades

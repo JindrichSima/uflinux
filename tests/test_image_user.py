@@ -48,8 +48,8 @@ done
 test "$(grep -c '^scanner:' /etc/group)" = 0
 test "$(stat -c %a /etc/sudoers.d/uflinux-user)" = 440
 test "$(stat -c %a /etc/doas.d/uflinux-user.conf)" = 600
-grep -qxF 'user ALL=(ALL:ALL) ALL' /etc/sudoers.d/uflinux-user
-grep -qxF 'permit persist user as root' /etc/doas.d/uflinux-user.conf
+grep -qxF '%wheel ALL=(ALL:ALL) ALL' /etc/sudoers.d/uflinux-user
+grep -qxF 'permit persist :wheel as root' /etc/doas.d/uflinux-user.conf
 visudo -cf /etc/sudoers
 printf 'user:changed-password\n' | chpasswd
 before=$(awk -F: '$1 == "user" { print $2 }' /etc/shadow)

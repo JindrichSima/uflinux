@@ -20,6 +20,7 @@ mod printing;
 mod remote_desktop;
 mod screen_capture;
 mod tiling;
+mod users;
 
 /// Builds one of these pages, or reports that the name is not one of ours.
 pub fn page(app: &Rc<App>, page: &str, parent: &gtk::Box) -> bool {
@@ -28,6 +29,7 @@ pub fn page(app: &Rc<App>, page: &str, parent: &gtk::Box) -> bool {
         "default-apps" => preferences::defaults(app, parent),
         "language" => language::page(app, parent),
         "datetime" => preferences::datetime(app, parent),
+        "users" => users::page(app, parent),
         "appearance" => preferences::appearance(app, parent),
         "desktop" => desktop::page(app, parent),
         "tiling" => tiling::page(app, parent),

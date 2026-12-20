@@ -1561,7 +1561,10 @@ pub fn run(first: bool) -> glib::ExitCode {
             style.set_color_scheme(adw::ColorScheme::PreferDark);
         }
         let css = gtk::CssProvider::new();
-        css.load_from_string(include_str!("installer.css"));
+        css.load_from_string(concat!(
+            include_str!("../../shared/setup.css"),
+            include_str!("installer.css")
+        ));
         if let Some(display) = gtk::gdk::Display::default() {
             gtk::style_context_add_provider_for_display(
                 &display,

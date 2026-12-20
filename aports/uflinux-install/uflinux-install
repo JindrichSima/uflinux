@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Install to explicitly mounted, preformatted partitions; never run a mkfs."""
 import argparse
+from collections import deque
 import configparser
 import contextlib
 import fcntl
@@ -41,13 +42,14 @@ def run_logged(command, trace, env=None, report=lambda *_: None):
 def describe_trace(trace, limit=40):
     """Report where a traced command gave up, as far as its own trace shows."""
     try:
-        lines = Path(trace).read_text(errors="replace").splitlines()
+        with Path(trace).open(errors="replace") as stream:
+            lines = deque(stream, maxlen=limit)
     except OSError:
         print(tr("uflinux-install: the failed step left no trace"), file=sys.stderr)
         return
     print(tr("uflinux-install: the failed step stopped after:"), file=sys.stderr)
-    for line in lines[-limit:]:
-        print("  " + line, file=sys.stderr)
+    for line in lines:
+        print("  " + line.rstrip("\n"), file=sys.stderr)
 
 
 def relax_installed_fstab(target):
@@ -497,20 +499,24 @@ def install_grub(target, plan, records):
     serial = {"aarch64": "ttyAMA0", "ppc64le": "hvc0"}.get(arch, "ttyS0")
     consoles = (f"console={serial},115200 console=tty0" if arch == "x86_64"
                 else f"console=tty0 console={serial},115200")
-    config = output("chroot", str(target), "/usr/libexec/uflinux-boot-menu",
-                    f"/vmlinuz-{flavor}{extension}", " ".join(initrds), "",
-                    f"root=UUID={plan['root']['uuid']} rootfstype={plan['root']['fstype']} rw {consoles}", "/grub",
-                    env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(records),
-                             UFLINUX_BOOT_MENU=boot_menu(records)))
+    variant = "installed"
     if plan.get("driver_ready"):
         default = target / "usr/share/uflinux/nvidia/gpu-unlock.targets"
-        targets = default.read_text().strip() if default.is_file() else "all"
-        config = nvidia_menu(config, targets)
+        if default.is_file() and default.read_text().strip() != "all":
+            raise InstallError("Unexpected NVIDIA GPU unlock default")
+        variant = "nvidia"
+    config = output("chroot", str(target), "/usr/libexec/uflinux-boot-menu",
+                    f"/vmlinuz-{flavor}{extension}", " ".join(initrds), "",
+                    f"root=UUID={plan['root']['uuid']} rootfstype={plan['root']['fstype']} rw {consoles}",
+                    "/grub", variant,
+                    env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(records),
+                             UFLINUX_BOOT_MENU=boot_menu(records)))
+    grub_install = "/usr/lib/uflinux/grub/sbin/grub-install"
     write(boot, "grub/grub.cfg", config + "\n")
     write(target, "etc/uflinux/boot.conf", boot_policy(records))
     write(target, "etc/update-grub.conf", "disable_trigger=1\n")
     if mode == "bios":
-        run("grub-install", "--target=i386-pc", "--boot-directory=" + str(boot), plan["boot_disk"])
+        run(grub_install, "--target=i386-pc", "--boot-directory=" + str(boot), plan["boot_disk"])
         return
     if mode != "uefi":
         # Open Firmware looks for GRUB's core image in the PReP partition, and
@@ -518,10 +524,10 @@ def install_grub(target, plan, records):
         # GUID the partitioning tools report in the other case, so its own
         # grub-install gets no device at all and leaves the machine with nothing
         # to boot. Write the image where the firmware actually looks.
-        run("grub-install", "--target=powerpc-ieee1275", "--boot-directory=" + str(boot), plan["prep"])
+        run(grub_install, "--target=powerpc-ieee1275", "--boot-directory=" + str(boot), plan["prep"])
         return
     platform = {"x86_64": "x86_64-efi", "aarch64": "arm64-efi", "riscv64": "riscv64-efi"}[arch]
-    run("grub-install", "--target=" + platform, "--no-nvram", "--bootloader-id=UFLinux",
+    run(grub_install, "--target=" + platform, "--no-nvram", "--bootloader-id=UFLinux",
         "--efi-directory=" + str(boot), "--boot-directory=" + str(boot))
     suffix = EFI_ARCH[arch]
     binary = boot / "EFI/UFLinux" / f"grub{suffix}.efi"
@@ -636,24 +642,6 @@ def prepare_nvidia(target):
     run("chroot", str(target), "/usr/libexec/uflinux-settings-system", "--prepare-nvidia-initramfs")
     if not (target / "boot/initramfs-uflinux-nvidia").stat().st_size:
         raise InstallError("NVIDIA initramfs is missing")
-
-
-def nvidia_menu(config, targets="all"):
-    # Use the same fences and IDs as Settings so removal restores the stock default.
-    start = config.index("menuentry ")
-    entries = re.findall(r"^menuentry 'UFLinux \(.*?^}", config, flags=re.M | re.S)
-    if len(entries) != 3:
-        raise InstallError("Unexpected boot menu layout")
-    block = "\n".join(entries).replace("UFLinux (", "UFLinux (NVIDIA driver, ")
-    block = block.replace("--id uflinux-", "--id uflinux-nvidia-")
-    block = re.sub(r" --hotkey=\S+", "", block)
-    block = block.replace("-uflinux-x86_64", "-uflinux-nvidia")
-    if targets != "all":
-        raise InstallError("Unexpected NVIDIA GPU unlock default")
-    # Standard comes first. Debug and TTY keep a boot path without the unlock.
-    block = re.sub(r"^(\s*linux /vmlinuz-uflinux-nvidia .*)$",
-                   rf"\1 modules=gpu_unlock gpu_unlock.targets={targets}", block, count=1, flags=re.M)
-    return config[:start] + "# uflinux-nvidia begin\n" + block + "\n# uflinux-nvidia end\n" + config[start:]
 
 
 NETWORK_STORAGE = Path("var/lib")
@@ -882,7 +870,6 @@ def install(args, plan, password):
         # PowerPC it left a machine that boots back into Open Firmware. The trace
         # of the run is kept for the failure report, and -v is what makes it say
         # which devices and filesystems it took the target to be.
-        trace = temporary / "setup-disk.trace"
         command = ["sh", "-x", "/usr/sbin/setup-disk", "-v", "-m", "sys", "-k", flavor,
                    "-B", "none", "-o", str(archive), str(target)]
         env = dict(os.environ, ROOTFS="xfs", BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
@@ -903,7 +890,11 @@ def install(args, plan, password):
         live_cache.mkdir(parents=True, exist_ok=True)
         target_cache = target / "var/cache/apk"
         target_cache.mkdir(parents=True, exist_ok=True)
-        with temporary_repositories(source_repositories, install_repositories):
+        # Keep the potentially large shell trace on the mounted destination.
+        # The private directory is removed on success and on setup-disk failure.
+        with tempfile.TemporaryDirectory(prefix=".uflinux-log-", dir=target) as logs, \
+                temporary_repositories(source_repositories, install_repositories):
+            trace = Path(logs) / "setup-disk.trace"
             run("mount", "--bind", str(target_cache), str(live_cache))
             try:
                 progress.report(1)
@@ -950,6 +941,7 @@ def install(args, plan, password):
                 run("chroot", str(target), "addgroup", args.user, group)
         run("chroot", str(target), "chpasswd", input=f"{args.user}:{password}\n")
     run("chroot", str(target), "passwd", "-l", "root", stdout=subprocess.DEVNULL)
+    write(target, "etc/sudoers.d/uflinux-owner", "%wheel ALL=(ALL:ALL) ALL\n", 0o440)
     write(target, "etc/doas.d/uflinux.conf", "permit persist :wheel as root\n", 0o600)
     # All persistent login settings come from the installed defaults package.
     if (target / "etc/doas.d/uflinux-live.conf").exists() or (target / "home/live").exists():

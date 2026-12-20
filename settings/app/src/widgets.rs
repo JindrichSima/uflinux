@@ -940,6 +940,7 @@ pub fn page_icon(id: &str) -> &'static str {
         "default-apps" => "application-x-executable-symbolic",
         "datetime" => "preferences-system-time-symbolic",
         "language" => "preferences-desktop-locale-symbolic",
+        "users" => "system-users-symbolic",
         "appearance" => "preferences-desktop-wallpaper-symbolic",
         "desktop" => "video-display-symbolic",
         "tiling" => "view-grid-symbolic",

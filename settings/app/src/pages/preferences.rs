@@ -467,7 +467,15 @@ fn manual_time(app: &Rc<App>, parent: &gtk::Box) {
     parent.append(&save);
     primary(&save);
 }
-const BACKGROUNDS: &str = "/usr/share/backgrounds/uflinux";
+pub(super) const WALLPAPERS: [(&str, &str); 6] = [
+    ("Dark_Ivy", "Dark Ivy"),
+    ("ColdWarm", "Cold Warm"),
+    ("Endless-shapes", "Endless Shapes"),
+    ("Road", "Road"),
+    ("Symbolics-1", "Symbolics 1"),
+    ("Symbolics-2", "Symbolics 2"),
+];
+pub(super) const BACKGROUNDS: &str = "/usr/share/backgrounds/uflinux";
 const WALLPAPER_FITS: [(&str, &str); 5] = [
     ("fill", mark("Fill (crop)")),
     ("fit", mark("Fit")),
@@ -658,14 +666,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
         .build();
     parent.append(&gallery);
     let mut tiles = Vec::new();
-    for (file, label) in [
-        ("Dark_Ivy", "Dark Ivy"),
-        ("ColdWarm", "Cold Warm"),
-        ("Endless-shapes", "Endless Shapes"),
-        ("Road", "Road"),
-        ("Symbolics-1", "Symbolics 1"),
-        ("Symbolics-2", "Symbolics 2"),
-    ] {
+    for (file, label) in WALLPAPERS {
         let file = format!("{BACKGROUNDS}/{file}.jpg");
         let tile = gtk::Button::new();
         let (preview, picture) = wallpaper_picture();
@@ -964,7 +965,7 @@ fn wallpaper_picture() -> (gtk::Overlay, gtk::Picture) {
     (preview, picture)
 }
 
-fn load_thumbnail(file: String, picture: &gtk::Picture) {
+pub(super) fn load_thumbnail(file: String, picture: &gtk::Picture) {
     picture.set_tooltip_text(Some(&file));
     let requested = file.clone();
     let picture = picture.downgrade();

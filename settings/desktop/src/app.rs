@@ -425,8 +425,15 @@ impl App {
                 return;
             }
             let weak = weak.clone();
+            let grace = if settings_core::memory::pressure() {
+                30
+            } else if settings_core::memory::constrained() {
+                60
+            } else {
+                300
+            };
             app.menu_timer
-                .replace(Some(glib::timeout_add_seconds_local(300, move || {
+                .replace(Some(glib::timeout_add_seconds_local(grace, move || {
                     let Some(app) = weak.upgrade() else {
                         return glib::ControlFlow::Break;
                     };

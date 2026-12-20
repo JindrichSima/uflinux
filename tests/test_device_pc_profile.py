@@ -1,6 +1,7 @@
 """The same GRUB menu drives both PC firmware modes."""
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -35,6 +36,15 @@ class DevicePcProfileTests(unittest.TestCase):
     def command_lines(self, result):
         return [line.strip() for line in result.splitlines() if line.strip().startswith("linux ")]
 
+    def test_grub_accepts_all_menu_variants(self):
+        checker = shutil.which("grub-script-check") or shutil.which("grub2-script-check")
+        if not checker:
+            self.skipTest("GRUB script checker unavailable")
+        for variant in ("live", "installed", "nvidia", "legacy", "driver-block"):
+            with self.subTest(variant=variant):
+                config = self.menu("root=UUID=abc rw", variant=variant)
+                subprocess.run([checker], input=config, text=True, check=True)
+
     def test_all_modes_keep_root_and_microcode(self):
         initrds = "/boot/amd-ucode.img /boot/intel-ucode.img /boot/initramfs"
         command = ["sh", str(MENU), "/boot/vmlinuz", initrds, "",
@@ -51,7 +61,7 @@ class DevicePcProfileTests(unittest.TestCase):
         inherited = "quiet console=tty0 console=ttyAMA0,115200 uflinux.installer=wrong"
         result = self.menu(inherited, variant="live")
         self.assertIn("set default=0", result)
-        self.assertIn("'UFLinux (Text-based Installer)' --id uflinux-text-installer --hotkey=t", result)
+        self.assertIn("'Text installer' --id uflinux-text-installer --hotkey=t", result)
         self.assertNotIn("Serial Installer", result)
         self.assertNotIn("TTY only", result)
         standard, debug, terminal = self.command_lines(result)
@@ -61,7 +71,13 @@ class DevicePcProfileTests(unittest.TestCase):
         self.assertIn("console=tty0 console=ttyAMA0,115200", terminal)
         self.assertEqual(terminal.count("uflinux.installer="), 1)
         installed = self.menu(inherited)
-        self.assertIn("'UFLinux (TTY only)' --id uflinux-tty --hotkey=t", installed)
+        self.assertIn('menuentry "$tty_title" --id uflinux-tty --hotkey=t', installed)
+        self.assertIn("set tty_title='Console only'", installed)
+        self.assertIn("submenu 'Advanced options' --id uflinux-advanced --hotkey=a", installed)
+        self.assertNotIn("submenu ", result)
+        self.assertIn("menuentry 'Try or install UFlinux'", result)
+        self.assertLess(installed.index("submenu "), installed.index("--id uflinux-debug"))
+        self.assertLess(installed.index("--id memtest"), installed.index("--id firmware"))
         self.assertNotIn("uflinux.installer=", installed)
 
     def test_every_entry_boots_with_mitigations_off(self):
@@ -137,7 +153,7 @@ class DevicePcProfileTests(unittest.TestCase):
         self.assertLess(result.index("set uflinux_menu=0"), guard)
         self.assertLess(guard, result.index("set timeout=5"))
         self.assertLess(guard, result.index("set gfxmode="))
-        self.assertLess(guard, result.index("loadfont"))
+        self.assertLess(guard, result.index("source $ui/fonts.cfg"))
         self.assertLess(guard, result.index("gfxterm"))
 
     def test_an_unreadable_menu_value_keeps_the_menu_visible(self):
@@ -168,7 +184,7 @@ class DevicePcProfileTests(unittest.TestCase):
         # The payload the entry chainloads is named without its version, so the
         # label says nothing a release bump could get wrong.
         result = self.menu("root=UUID=abc")
-        self.assertIn("'Memtest86+' --id memtest", result)
+        self.assertIn("'Test memory (Memtest86+)' --id memtest", result)
         self.assertNotIn("Memtest86+ ", result)
 
     def test_no_implicit_uart_probe(self):
@@ -183,6 +199,8 @@ class DevicePcProfileTests(unittest.TestCase):
             self.assertIn('set gfxpayload=keep', standard)
             self.assertIn('1024x768x32,800x600x32,640x480x32,auto,text', standard)
             self.assertNotIn("gfxpayload", "".join(recovery))
-            if variant == "live":
-                self.assertIn('if [ "$grub_platform" = efi -a "live" = live ]; then', header)
-                self.assertIn('terminal_output --append console\n    else', header)
+            self.assertIn("terminal_output --append gfxterm", header)
+            self.assertIn("set gfxterm_font=", header)
+            self.assertIn("set uflinux_page=main", header)
+            self.assertIn("source $ui/fonts.cfg", header)
+            self.assertNotIn('grub_platform" = efi', header)

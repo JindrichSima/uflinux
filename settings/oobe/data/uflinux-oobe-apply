@@ -165,7 +165,7 @@ def apply_setup():
         if user not in grp.getgrnam(group).gr_mem:
             run("addgroup", user, group)
     write(Path("/"), "etc/doas.d/uflinux.conf", "permit persist :wheel as root\n", 0o600)
-    write(Path("/"), "etc/sudoers.d/uflinux-owner", f"{user} ALL=(ALL:ALL) ALL\n", 0o440)
+    write(Path("/"), "etc/sudoers.d/uflinux-owner", "%wheel ALL=(ALL:ALL) ALL\n", 0o440)
     progress.report(5)
     run("chpasswd", input=f"{user}:{account['password']}\n")
     if request.get("console"):

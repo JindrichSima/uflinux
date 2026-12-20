@@ -246,7 +246,7 @@ for _ in range(60):
 else:
     raise AssertionError('The Document Scanner is not hidden for the account')
 for page in ('network', 'displays', 'audio', 'power', 'performance', 'default-apps',
-             'datetime', 'appearance', 'screen-capture', 'printing', 'nvidia', 'about'):
+             'datetime', 'users', 'appearance', 'screen-capture', 'printing', 'nvidia', 'about'):
     run('uflinux-settings', '--page', page)
     time.sleep(.4)
 full_pss = pss(gui_pid())

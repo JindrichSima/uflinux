@@ -162,7 +162,7 @@ check(hashlib.sha256((ROOT / "aports/uflinux/uflinux-2026.ec384.pub").read_bytes
 for device_id, device in devices.items():
     if device["nura"]:
         check(set(device["arches"]) <= set(nura["arches"]), f"{device_id} uses Nura on an unpinned architecture")
-for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-storage", ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
+for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-storage", ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py", ROOT / "aports/uflinux/grub-theme.py"]:
     ast.parse(path.read_text(), filename=str(path))
 for path in [*ROOT.glob("scripts/*.sh"), *ROOT.glob("tests/*.sh"), *ROOT.glob("profiles/*.sh"), *ROOT.glob("aports/*/APKBUILD"),
              *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-live-session", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh")], *[ROOT / "settings/oobe/data" / ("uflinux-oobe-" + suffix) for suffix in ("console", "prepare", "session")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
@@ -180,7 +180,7 @@ for name in artwork["logo"]["copies"]:
 for name in artwork["logotype"]["copies"]:
     check(hashlib.sha512((ROOT / name).read_bytes()).hexdigest() == artwork["logotype"]["sha512"], "Imported boot logotype differs from its pinned original")
 check((ROOT / "LICENSE").read_bytes() == (ROOT / "aports/uflinux/LICENSE").read_bytes())
-for name in ("greetd-installed.toml", "greetd-live.toml", "regreet.toml"):
+for name in ("greetd-installed.toml", "greetd-live.toml"):
     tomllib.loads((ROOT / "aports/uflinux" / name).read_text())
 subprocess.run([sys.executable, str(ROOT / "scripts/update-checksums.py"), "--check"], check=True)
 subprocess.run([sys.executable, str(ROOT / "scripts/settings-source.py"), "--check"], check=True)
@@ -188,10 +188,6 @@ connman=(ROOT / "aports/connman/APKBUILD").read_text()
 check(lock["sources"]["connman"]["sha512"] in connman)
 for name,digest in lock["connman"]["patches"].items():
     check(hashlib.sha512((ROOT / "aports/connman" / name).read_bytes()).hexdigest()==digest)
-regreet = (ROOT / "aports/uflinux-regreet/APKBUILD").read_text()
-check(lock["sources"]["uflinux-regreet"]["sha512"] in regreet)
-for name, digest in lock["uflinux-regreet"]["patches"].items():
-    check(hashlib.sha512((ROOT / "aports/uflinux-regreet" / name).read_bytes()).hexdigest() == digest)
 recorder = (ROOT / "aports/gpu-screen-recorder/APKBUILD").read_text()
 check(lock["sources"]["gpu-screen-recorder"]["sha512"] in recorder)
 for name, digest in lock["gpu-screen-recorder"]["patches"].items():
@@ -366,7 +362,7 @@ check(glibc_string["sha512"] in musl, "musl must verify the locked glibc-string 
 check(glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
 ))
-for origin in ("pila", "musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-setup-cage", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
+for origin in ("uflinux-grub", "pila", "musl", "connman", "gpu-screen-recorder", "uflinux-lockscreen", "uflinux-setup-cage", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
     check(recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix")
 for name, digest in lock["image"]["patches"].items():
@@ -378,7 +374,7 @@ for setting in ("codegen-units", "panic"):
     check(f"export {variable}={profile[setting]}" in recipe, f"abuild must enforce {variable}")
 check("export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in recipe, "Settings must build with -Os")
 check(re.search(r"^export CARGO_PROFILE_RELEASE_LTO=\S+", recipe, re.M), "abuild must set LTO")
-for origin in ("uflinux-regreet",):
+for origin in ("uflinux-lockscreen",):
     check("export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in (ROOT / "aports" / origin / "APKBUILD").read_text(), \
         f"{origin} must build with -Os")
 for origin in ("connman", "gpu-screen-recorder"):
@@ -405,7 +401,7 @@ check("set uflinux_menu=$visible" in menu, \
     "the generator must record the menu decision on the line the helper rewrites")
 check('$uflinux_menu" = 1' in menu, "the menu decision must guard a conditional block")
 for repaint in ("set timeout=$timeout", "set timeout_style=menu", "set gfxmode=",
-                "loadfont", "gfxterm", "set theme="):
+                "source \\$ui/fonts.cfg", "gfxterm", "set theme="):
     check(menu.index('$uflinux_menu" = 1') < menu.index(repaint), \
         f"{repaint} must sit behind the menu guard, or a hidden menu still repaints")
 shipped_policy = (ROOT / "settings/data/uflinux-boot.conf").read_text()

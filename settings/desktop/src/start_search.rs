@@ -13,6 +13,32 @@ const NAME: &str = "org.uflinux.Search1";
 const PATH: &str = "/org/uflinux/Search";
 const PAGE_SIZE: usize = 20;
 
+/// Advisory only. A missing or unresponsive daemon must never block updates.
+pub async fn indexing() -> bool {
+    let check = async {
+        let bus = gio::bus_get_future(gio::BusType::Session).await.ok()?;
+        let reply = bus
+            .call_future(
+                Some(NAME),
+                PATH,
+                NAME,
+                "Indexing",
+                Some(&("{}",).to_variant()),
+                Some(glib::VariantTy::new("(s)").ok()?),
+                gio::DBusCallFlags::NO_AUTO_START,
+                250,
+            )
+            .await
+            .ok()?;
+        let (body,) = reply.get::<(String,)>()?;
+        Some(body == "true")
+    };
+    matches!(
+        glib::future_with_timeout(Duration::from_millis(250), check).await,
+        Ok(Some(true))
+    )
+}
+
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 pub struct Hit {
     pub path: String,

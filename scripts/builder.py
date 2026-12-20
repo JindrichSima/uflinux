@@ -169,6 +169,8 @@ def device_packages(device, arch):
     # the solver.
     packages = ["uflinux-desktop-meta", "uflinux-device", "uflinux-oobe", f"{kernel}={version}",
                 f"{kernel}-modules={version}"] + list(device["packages"])
+    if device["boot"] in ("pc", "efi"):
+        packages.append("uflinux-grub")
     # The same desktop the live ISO installs, minus the live-only pieces.
     packages += ["musl-locales", "musl-locales-lang", "glib-lang", "gtk4.0-lang",
                  "vulkan-loader", "xfsprogs"]
@@ -436,12 +438,14 @@ PROFILE_ARCHES = {"x86_64", "aarch64"}
 CLANG_APORTS = {"connman", "gpu-screen-recorder", "pila"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
 PACKAGE_NAMES = {
+    "uflinux-rv2-powervr": {"uflinux-rv2-powervr"},
+    "uflinux-grub": {"uflinux-grub"},
     "apk-tools": {"apk-tools", "libapk", "apk-tools-static"},
     "pila": {"pila", "pila-dbg", "pila-doc"},
     "musl": {"musl", "musl-dev", "musl-dbg", "musl-utils", "musl-libintl"},
     "connman": {"connman", "connman-dbg", "connman-dev", "connman-doc", "connman-openrc",
                 "connman-vpn", "connman-vpn-openrc"},
-    "uflinux-regreet": {"uflinux-regreet"},
+    "uflinux-lockscreen": {"uflinux-lockscreen"},
     "uflinux-setup-cage": {"uflinux-setup-cage"},
     "gpu-screen-recorder": {"gpu-screen-recorder", "gpu-screen-recorder-dbg",
                             "gpu-screen-recorder-dev", "gpu-screen-recorder-doc"},
@@ -458,14 +462,14 @@ PACKAGE_NAMES = {
     "uflinux-nvidia": {"uflinux-nvidia", "uflinux-nvidia-libs", "uflinux-nvidia-utils",
                        "uflinux-nvidia-firmware", "uflinux-nvidia-opencl"},
 }
-WORKSPACE_ORIGINS = {"uflinux-settings", "uflinux-install", "uflinux-oobe"}
-CARGO_ORIGINS = WORKSPACE_ORIGINS | {"uflinux-regreet"}
-DISTRIBUTION_ORIGINS = ("uflinux", "uflinux-install", "uflinux-oobe")
+WORKSPACE_ORIGINS = {"uflinux-settings", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen"}
+CARGO_ORIGINS = WORKSPACE_ORIGINS
+DISTRIBUTION_ORIGINS = ("uflinux", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen")
 # Origins that exist on some architectures only. The NVIDIA driver is published for
 # x86_64 alone because the open kernel modules the kernel repository builds for the
 # "nvidia" flavour are x86_64-only, so no other architecture may compile, merge,
 # publish or reuse it. Every origin not listed here is built for every architecture.
-PACKAGE_ARCHES = {"uflinux-nvidia": {"x86_64"}}
+PACKAGE_ARCHES = {"uflinux-nvidia": {"x86_64"}, "uflinux-rv2-powervr": {"riscv64"}}
 
 
 def origins_for(arch):
@@ -484,6 +488,8 @@ def allowed_packages(arch):
 def package_version(origin, distribution_version):
     if origin in DISTRIBUTION_ORIGINS:
         return distribution_version
+    if origin == "uflinux-grub":
+        return LOCK["sources"]["grub-q6a"]["version"]
     if origin == "uflinux-settings":
         return LOCK["settings"]["version"]
     if origin == "uflinux-nvidia":
@@ -525,7 +531,8 @@ def stage_musl_aport(archive, destination):
 # matters on machines with an NVIDIA GPU, and the ISO boots those machines with
 # the in-kernel nouveau driver instead; shipping the vendor blob on the ISO would
 # put it on every image to serve a minority of them.
-ISO_EXCLUDED_PACKAGES = {"uflinux-settings-daemon"} | PACKAGE_NAMES["uflinux-nvidia"]
+ISO_EXCLUDED_PACKAGES = ({"uflinux-settings-daemon"} | PACKAGE_NAMES["uflinux-nvidia"]
+                         | PACKAGE_NAMES["uflinux-rv2-powervr"])
 
 
 def omit_modloop_firmware(update_kernel):
@@ -1159,11 +1166,21 @@ class Builder:
             apkbuild = source / name / "APKBUILD"
             apkbuild.write_text(re.sub(r"^pkgver=.*$", "pkgver=" + self.args.version, apkbuild.read_text(), flags=re.M))
         # Only fetch the selected origin's sources in a package shard.
-        for origin in ("connman", "uflinux-regreet", "uflinux-setup-cage", "gpu-screen-recorder"):
+        for origin in ("connman", "uflinux-setup-cage", "gpu-screen-recorder"):
             if origin in selected:
                 archive = download(LOCK["sources"][origin], self.cache / "downloads")
                 suffix = "tar.xz" if origin == "connman" else "tar.gz"
                 shutil.copy2(archive, self.root / "var/cache/distfiles" / f"{origin}-{LOCK[origin]['version']}.{suffix}")
+        if "uflinux-rv2-powervr" in selected:
+            for name in LOCK["uflinux-rv2-powervr"]["sources"]:
+                spec = LOCK["sources"][name]
+                archive = download(spec, self.cache / "downloads")
+                filename = spec.get("filename", Path(spec["url"]).name)
+                shutil.copy2(archive, self.root / "var/cache/distfiles" / filename)
+        if "uflinux-grub" in selected:
+            grub = LOCK["sources"]["grub-q6a"]
+            shutil.copy2(download(grub, self.cache / "downloads"),
+                         self.root / "var/cache/distfiles" / Path(grub["url"]).name)
         if "musl" in selected:
             archive = download(LOCK["sources"]["musl"], self.cache / "downloads")
             shutil.copy2(archive, self.root / "var/cache/distfiles" /
@@ -1367,6 +1384,8 @@ class Builder:
                     "bsd-compat-headers", "linux-headers", "patch", "gettext-dev", "xz-dev")
         self.chroot("patch", "--batch", "--fuzz=0", "-p1", "-d", "/opt/uflinux/grub-2.14",
                     "-i", "/project/patches/grub-q6a-efi-fixup.patch")
+        self.chroot("patch", "--batch", "--fuzz=0", "-p1", "-d", "/opt/uflinux/grub-2.14",
+                    "-i", "/project/aports/uflinux-grub/uflinux-menu.patch")
         build = (self.root / "opt/uflinux/grub-q6a")
         if build.exists():
             remove_tree(build)
@@ -1431,6 +1450,14 @@ class Builder:
         if public.read_bytes() != (self.root / TRUSTED_KEY).read_bytes():
             raise RuntimeError("Signing key changed between signing and ISO assembly")
         extract_client(final.parent, arch, image_tools.parent / "apk.static")
+        self.chroot("apk", "add", "--repository", f"/repo/{arch}/Packages.adb", "uflinux-grub")
+        # Use the exact same generated assets that setup copies to the target.
+        defaults = self.root / "opt/uflinux/defaults"
+        if defaults.exists():
+            remove_tree(defaults)
+        defaults.mkdir()
+        package, = repo.glob("uflinux-defaults-*.apk")
+        self.chroot("apk", "extract", "--destination", "/opt/uflinux/defaults", f"/repo/{arch}/{package.name}")
         archive = download(LOCK["sources"]["aports"], self.cache / "downloads")
         upstream = self.root / "opt/aports"
         upstream.mkdir(parents=True, exist_ok=True)
@@ -1552,9 +1579,12 @@ class Builder:
         settings = {line.strip() for line in menu.splitlines()}
         if not {"set uflinux_menu=1", "set timeout=30", "set timeout_style=menu"} <= settings:
             raise RuntimeError(f"{arch}: installer media must offer a visible 30-second GRUB menu")
-        if (destination / "themes/uflinux/splash.png").read_bytes() != (
-                PROJECT / "aports/uflinux/splash.png").read_bytes():
-            raise RuntimeError(f"{arch}: GRUB splash differs from the packaged theme")
+        theme = destination / "themes/uflinux"
+        packaged = self.root / "opt/uflinux/defaults/usr/share/uflinux/grub-theme"
+        for path in packaged.rglob("*"):
+            if path.is_file() and sha(theme / path.relative_to(packaged)) != sha(path):
+                raise RuntimeError(f"{arch}: GRUB theme differs from the packaged asset {path.name}")
+        self.chroot("grub-script-check", "/iso-grub/themes/uflinux/fonts.cfg")
         if arch in {"x86_64", "aarch64"} and (destination / "memtest86plus").read_bytes() != (
                 self.root / "opt/uflinux/memtest86plus").read_bytes():
             raise RuntimeError(f"{arch}: installer ISO has the wrong Memtest86+ payload")
@@ -1719,17 +1749,19 @@ class Builder:
         mcopy += sorted(str(path) for path in esp.iterdir())
         run(mcopy + ["::/"], env=dict(os.environ, MTOOLS_SKIP_CHECK="1"))
         if is_pc:
-            modules = root.root / "usr/lib/grub/i386-pc"
+            modules = root.root / "usr/lib/uflinux/grub/lib/grub/i386-pc"
             shutil.copytree(modules, esp / "boot/grub/i386-pc", dirs_exist_ok=True)
             run(["mcopy", "-s", "-i", f"{disk}@@{layout['esp_start']}s",
                  esp / "boot/grub/i386-pc", "::/boot/grub/"])
-            early = snapshot / "bios.cfg"
+            early = root.root / "tmp/bios.cfg"
             fat_id = uuids["serial"][:4] + "-" + uuids["serial"][4:]
             early.write_text(f"search.fs_uuid {fat_id.upper()} root\n"
                              'set prefix="($root)/boot/grub"\n')
             shutil.copy2(modules / "boot.img", snapshot)
-            run(["grub-mkimage", "-d", modules, "-O", "i386-pc", "-p", "/boot/grub",
-                 "-c", early, "-o", snapshot / "core.img", "biosdisk", "part_gpt", "fat", "search_fs_uuid", "normal"])
+            root.chroot("/usr/lib/uflinux/grub/bin/grub-mkimage", "-O", "i386-pc", "-p", "/boot/grub",
+                        "-c", "/tmp/bios.cfg", "-o", "/tmp/core.img", "biosdisk", "part_gpt",
+                        "fat", "search_fs_uuid", "normal")
+            shutil.copy2(root.root / "tmp/core.img", snapshot)
             loop = run(["losetup", "--find", "--show", "--partscan", disk],
                        stdout=subprocess.PIPE, text=True).stdout.strip()
             try:
@@ -1966,7 +1998,7 @@ class Builder:
         if machine != expected or elf_type != 3:
             raise RuntimeError("Desktop must be a position-independent executable for the target architecture")
         settings_binaries = {}
-        for relative in ("usr/bin/uflinux-oobe", "usr/bin/uflinux-oobe-tui", "usr/libexec/uflinux-oobe-backend",
+        for relative in ("usr/bin/uflinux-lockscreen", "usr/bin/uflinux-oobe", "usr/bin/uflinux-oobe-tui", "usr/libexec/uflinux-oobe-backend",
                          "usr/bin/uflinux-installer", "usr/bin/uflinux-installer-tui",
                          "usr/libexec/uflinux-installer-backend", "usr/bin/uflinux-settings", "usr/bin/uflinux-settingsctl",
                          "usr/libexec/uflinux-settings-system", "usr/sbin/connmand",
@@ -1979,7 +2011,7 @@ class Builder:
             libraries = self.chroot("ldd", "/" + relative, stdout=subprocess.PIPE).stdout.decode()
             if (relative.startswith("usr/libexec/") or relative.endswith("-tui")) and any(name in libraries for name in ("libgtk-4", "libadwaita")):
                 raise RuntimeError("A background settings service links GTK")
-            if relative in ("usr/bin/uflinux-settings", "usr/bin/uflinux-installer", "usr/bin/uflinux-oobe") and "libadwaita" not in libraries:
+            if relative in ("usr/bin/uflinux-lockscreen", "usr/bin/uflinux-settings", "usr/bin/uflinux-installer", "usr/bin/uflinux-oobe") and "libadwaita" not in libraries:
                 raise RuntimeError("The desktop application does not link libadwaita")
             (report / (path.name + "-libraries.txt")).write_text(libraries)
             settings_binaries[path.name] = {"sha256": sha(path), "bytes": path.stat().st_size}

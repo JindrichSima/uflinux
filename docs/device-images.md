@@ -39,15 +39,16 @@ available. Offline users and anyone who skips a failed download can install
 the driver later under **Settings → NVIDIA Graphics**.
 
 The SpacemiT K1 image uses the Orange Pi RV2 kernel. Its extlinux menu defaults
-to graphical first-run setup on the RV2. This entry uses `/dev/mmcblk0p2` as
-the SD root filesystem and shows the boot console over HDMI and the debug UART.
-The Debug and TTY-only entries use the same SD boot settings. The RV2 entries
-keep unused clocks enabled and skip two vendor driver initializers that blocked
-boot. This can affect onboard audio and auxiliary processor features.
+to graphical first-run setup with experimental PowerVR acceleration. It uses
+the existing RV2 U-Boot installation and its 1920×1080 firmware HDMI framebuffer.
+The image includes the PowerVR Vulkan driver for Zink OpenGL and the AP6256
+Wi-Fi board firmware. The software graphics and serial recovery entries boot
+the same XFS root volume and disable the PowerVR driver.
+The image build needs a signed kernel release containing
+`spacemit/k1-orangepi-rv2-firmware-fb.dtb` and its matching modules.
 
-The menu includes a separate Orange Pi R2S entry. The Banana Pi F3 entry relies
-on a firmware-provided device tree. Boot on the F3 is unverified and the kernel
-APK does not include an F3 device tree.
+The menu includes separate Orange Pi R2S and Banana Pi F3 entries using their
+own kernel device trees. Boot on the F3 is unverified.
 
 Dragon Q6A boots the EFI stub and Q6A device tree from its kernel APK.
 The image carries Nura's `dtbloader` EFI driver at `EFI/uflinux/dtbloader.efi`

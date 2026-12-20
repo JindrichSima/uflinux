@@ -29,7 +29,10 @@ fn settings_window() {
         Box::pin(async { Ok(serde_json::Value::Null) })
     })));
     let css = gtk::CssProvider::new();
-    css.load_from_string(include_str!("settings.css"));
+    css.load_from_string(concat!(
+        include_str!("../../shared/setup.css"),
+        include_str!("settings.css")
+    ));
     gtk::style_context_add_provider_for_display(
         &gtk::gdk::Display::default().unwrap(),
         &css,
@@ -115,6 +118,17 @@ fn settings_window() {
             let stack = app.stack.borrow().clone().unwrap();
             assert_eq!(stack.visible_child_name().as_deref(), Some(page));
             let root = stack.visible_child().unwrap();
+            let privacy = || {
+                find(&root, &|widget| {
+                    widget.downcast_ref::<adw::SwitchRow>().is_some_and(|row| {
+                        row.title() == "Hide user accounts on the sign-in screen"
+                    })
+                })
+                .and_downcast::<adw::SwitchRow>()
+            };
+            if page == "users" || page == "appearance" {
+                assert!(privacy().is_none());
+            }
             if page == "network" {
                 check_name(&root, &snapshot.network.services[1].name);
             }
@@ -199,15 +213,200 @@ fn settings_window() {
                 assert!(icon.has_css_class("icon-active"));
                 settle();
             }
-            if let Some(dir) = &directory {
-                let file = std::path::Path::new(dir).join(format!("{scheme}-{page}.png"));
+            let capture = |name: &str| {
+                if let Some(dir) = &directory {
+                    let file = std::path::Path::new(dir).join(format!("{scheme}-{name}.png"));
+                    assert!(
+                        std::process::Command::new("grim")
+                            .arg(file)
+                            .status()
+                            .unwrap()
+                            .success()
+                    );
+                }
+            };
+            capture(page);
+            if page == "users" {
+                use adw::prelude::{
+                    ActionRowExt, AdwApplicationWindowExt, AdwDialogExt, ComboRowExt,
+                };
+                let window = app
+                    .parent()
+                    .unwrap()
+                    .downcast::<adw::ApplicationWindow>()
+                    .unwrap();
+                let tabs = find(&root, &|w| w.is::<adw::ToggleGroup>())
+                    .and_downcast::<adw::ToggleGroup>()
+                    .unwrap();
+                let reveal = |target| {
+                    app.destination.set(Some(search_index::Destination {
+                        page: "users",
+                        target,
+                    }));
+                    crate::search::reveal(&app);
+                    settle();
+                };
+                assert_eq!(tabs.active_name().as_deref(), Some("My Account"));
+                let users = settings_core::users::local().unwrap();
+                let uid = unsafe { libc::getuid() };
+                let account_rows = |root: &gtk::Widget| {
+                    find(root, &|w| {
+                        w.is::<adw::ActionRow>()
+                            && find(w, &|child| child.is::<adw::Avatar>()).is_some()
+                    })
+                    .and_downcast::<adw::ActionRow>()
+                };
+                assert!(account_rows(&root).is_none());
+                if users.iter().any(|u| u.uid == uid) {
+                    for (title, shot) in [
+                        ("Edit Profile", "users-edit"),
+                        ("Change Password", "users-password"),
+                    ] {
+                        let row = find(&root, &|w| {
+                            w.downcast_ref::<adw::ActionRow>()
+                                .is_some_and(|r| r.title() == title)
+                        })
+                        .and_downcast::<adw::ActionRow>()
+                        .unwrap();
+                        ActionRowExt::activate(&row);
+                        settle();
+                        let dialog = window.visible_dialog().unwrap();
+                        assert_eq!(dialog.title(), title);
+                        assert_eq!(
+                            find(dialog.upcast_ref(), &|w| w
+                                .downcast_ref::<adw::PasswordEntryRow>()
+                                .is_some_and(|r| r.title() == "Current password"))
+                            .is_some(),
+                            title == "Change Password"
+                        );
+                        capture(shot);
+                        dialog.close();
+                        settle();
+                    }
+                }
+                tabs.set_active(1);
+                settle();
+                let row = privacy().unwrap();
+                assert!(!row.is_active());
+                capture("users-manage");
+                let background = find(&root, &|w| {
+                    w.downcast_ref::<adw::ActionRow>()
+                        .is_some_and(|row| row.title() == "Sign-in background")
+                })
+                .and_downcast::<adw::ActionRow>()
+                .unwrap();
+                ActionRowExt::activate(&background);
+                settle();
+                let picker = window.visible_dialog().unwrap();
+                assert_eq!(picker.title(), "Sign-in background");
+                let save = picker.default_widget().unwrap();
+                assert!(!save.is_sensitive());
+                if std::path::Path::new("/usr/share/backgrounds/uflinux/Road.jpg").is_file() {
+                    let tile = find(picker.upcast_ref(), &|w| {
+                        w.tooltip_text().as_deref() == Some("Road")
+                    })
+                    .and_downcast::<gtk::Button>()
+                    .unwrap();
+                    tile.emit_clicked();
+                    for _ in 0..15 {
+                        settle();
+                        if save.is_sensitive() {
+                            break;
+                        }
+                    }
+                    assert!(save.is_sensitive());
+                }
+                capture("users-wallpaper");
+                picker.close();
+                settle();
+                let mut hidden = snapshot.clone();
+                hidden.hide_accounts = true;
+                app.receive_snapshot(&hidden);
+                assert!(row.is_active());
+                settle();
+                capture("users-private");
+                app.receive_snapshot(&snapshot);
+                assert!(!row.is_active());
+                if let Some(other) = users.iter().find(|u| u.uid != uid) {
+                    let row = account_rows(&root).unwrap();
+                    assert_eq!(row.title(), other.name);
+                    ActionRowExt::activate(&row);
+                    settle();
+                    let editor = window.visible_dialog().unwrap();
+                    assert_eq!(editor.title(), "Manage User");
+                    capture("users-other");
+                    let reset = find(editor.upcast_ref(), &|w| {
+                        w.downcast_ref::<adw::ActionRow>()
+                            .is_some_and(|r| r.title() == "Reset Password")
+                    })
+                    .and_downcast::<adw::ActionRow>()
+                    .unwrap();
+                    ActionRowExt::activate(&reset);
+                    settle();
+                    let dialog = window.visible_dialog().unwrap();
+                    assert_eq!(dialog.title(), "Reset Password");
+                    capture("users-reset");
+                    dialog.close();
+                    settle();
+                    editor.close();
+                    settle();
+                } else {
+                    assert!(account_rows(&root).is_none());
+                }
+                let add = find(&root, &|w| {
+                    w.downcast_ref::<adw::ButtonContent>()
+                        .is_some_and(|content| content.label() == "Add User")
+                })
+                .unwrap();
+                add.ancestor(gtk::Button::static_type())
+                    .and_downcast::<gtk::Button>()
+                    .unwrap()
+                    .emit_clicked();
+                settle();
+                let dialog = window.visible_dialog().unwrap();
+                let role = find(dialog.upcast_ref(), &|w| w.is::<adw::ComboRow>()).unwrap();
+                assert_eq!(role.downcast_ref::<adw::ComboRow>().unwrap().selected(), 0);
+                let field = |title: &str| {
+                    find(dialog.upcast_ref(), &|w| {
+                        w.downcast_ref::<adw::EntryRow>()
+                            .is_some_and(|row| row.title() == title)
+                    })
+                    .unwrap()
+                    .downcast::<adw::EntryRow>()
+                    .unwrap()
+                };
+                field("Full name").set_text("Jamie Lee");
+                assert_eq!(field("Username").text(), "jamielee");
+                field("Username").set_text("jamie");
+                field("Full name").set_text("Jamie Lin");
+                assert_eq!(field("Username").text(), "jamie");
+                settle();
+                capture("add-user");
+                // Invalid input is rejected locally, before any system bus call.
+                field("Username").set_text("-invalid");
+                dialog
+                    .default_widget()
+                    .unwrap()
+                    .downcast::<gtk::Button>()
+                    .unwrap()
+                    .emit_clicked();
+                settle();
                 assert!(
-                    std::process::Command::new("grim")
-                        .arg(file)
-                        .status()
-                        .unwrap()
-                        .success()
+                    find(dialog.upcast_ref(), &|w| w.is::<gtk::Label>()
+                        && w.has_css_class("error")
+                        && w.is_mapped())
+                    .is_some()
                 );
+                dialog.close();
+                settle();
+                reveal("My Account");
+                assert_eq!(tabs.active(), 0);
+                assert!(privacy().is_none());
+                reveal("Sign-in screen");
+                assert_eq!(tabs.active_name().as_deref(), Some("Manage"));
+                assert!(privacy().is_some());
+                tabs.set_active(0);
+                settle();
             }
         }
     }

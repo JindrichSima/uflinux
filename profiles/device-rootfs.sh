@@ -91,7 +91,7 @@ case "$device" in
 	vm) early="virtio_gpu" ;;
 	rpi) early="vc4" ;;
 	qcs6490) early="msm" ;;
-	spacemit-k1) early="spacemit_drm" ;;
+	spacemit-k1) early="spacemit_pm_domains simpledrm spacemit_drm" ;;
 	*) early="" ;;
 esac
 if [ -n "$early" ]; then
@@ -139,6 +139,23 @@ if [ -n "$foreign" ]; then
 fi
 
 depmod -a "$kversion"
+if [ "$device" = spacemit-k1 ]; then
+	for module in simpledrm powervr spacemit_pm_domains brcmfmac rfkill; do
+		if ! modinfo -k "$kversion" "$module" >/dev/null 2>&1; then
+			echo "device-rootfs: the SpacemiT kernel package is missing $module" >&2
+			exit 1
+		fi
+	done
+	for payload in /usr/share/uflinux/powervr/icd.json \
+		/usr/lib/uflinux-rv2/libvulkan_powervr_mesa.so \
+		/lib/firmware/powervr/rogue_36.29.52.182_v1.fw \
+		/lib/firmware/brcm/brcmfmac43456-sdio.xunlong,orangepi-rv2.txt; do
+		if [ ! -s "$payload" ]; then
+			echo "device-rootfs: the RV2 graphics or firmware package is missing $payload" >&2
+			exit 1
+		fi
+	done
+fi
 if [ -n "${UFLINUX_INITRAMFS_MODULES:-}" ]; then
 	feature=/etc/mkinitfs/features.d/uflinux-graphics.modules
 	: > "$feature"
@@ -227,6 +244,11 @@ if [ "$device" = spacemit-k1 ]; then
 		cpio -i --to-stdout "usr/lib/$loader" "./usr/lib/$loader" "lib/$loader" "./lib/$loader" 2>/dev/null |
 		cmp - "/lib/$loader"; then
 		echo "device-rootfs: the SpacemiT initramfs must use the installed musl loader" >&2
+		exit 1
+	fi
+	if ! "$initramfs_compression" -dc "/boot/initramfs-$kflavor" |
+		cpio -it 2>/dev/null | grep -Eq '/simpledrm\.ko(\.[[:alnum:]]+)?$'; then
+		echo "device-rootfs: the SpacemiT initramfs is missing simpledrm" >&2
 		exit 1
 	fi
 fi
@@ -326,7 +348,7 @@ efi|pc)
 			'set uflinux_dt_fixup=1' 'export uflinux_dt_fixup' >> "$early"
 	fi
 	printf '%s\n' 'configfile /boot/grub/grub.cfg' >> "$early"
-	grub-mkstandalone --locales="" --fonts="" "$@" -o "$esp/EFI/BOOT/$fallback" \
+	/usr/lib/uflinux/grub/bin/grub-mkstandalone --locales="" --fonts="" "$@" -o "$esp/EFI/BOOT/$fallback" \
 		"boot/grub/grub.cfg=$early"
 	;;
 rpi)
@@ -378,8 +400,10 @@ extlinux)
 		printf 'TIMEOUT 30\n'
 		printf 'DEFAULT uflinux-standard\n'
 		for tree in "$UFLINUX_DTB" ${UFLINUX_DTB_MENU:-}; do
+			modes="$boot_modes"
 			case "$tree" in
-			k1-orangepi-rv2.dtb) board=uflinux; label="Orange Pi RV2" ;;
+			k1-orangepi-rv2-firmware-fb.dtb)
+				board=uflinux; label="Orange Pi RV2"; modes="standard software debug tty" ;;
 			k1-orangepi-r2s.dtb) board=orangepi-r2s; label="Orange Pi R2S" ;;
 			k1-bananapi-f3.dtb) board=bananapi-f3; label="Banana Pi F3 (unverified)" ;;
 			*) echo "device-rootfs: no boot menu entry for $tree" >&2; exit 1 ;;
@@ -395,20 +419,24 @@ extlinux)
 				echo "device-rootfs: the kernel package ships no $tree" >&2
 				exit 1
 			fi
-			for mode in $boot_modes; do
-				mode_label=$(boot_label "$mode")
+			for mode in $modes; do
 				if [ "$board" = uflinux ]; then
-					# Use the SD partition directly to avoid probing the SPI flash for the root UUID.
 					# clk_ignore_unused because U-Boot leaves the K1 clocks enabled and the CCU has no
 					# boot-state knowledge, so a clock no driver has claimed yet would be gated.
-					args="console=ttyS0,115200n8 console=tty0 root=/dev/mmcblk0p2 rootwait rootfstype=$rootfs rootflags=ro"
-					args="$args mitigations=$(mitigations_policy) clk_ignore_unused plymouth.enable=0"
+					args="console=tty0 console=ttyS0,115200n8 $rootargs"
+					args="$args mitigations=$(mitigations_policy) clk_ignore_unused plymouth.enable=0 cpufreq.off=1"
 					case "$mode" in
-					standard) mode_label="Graphical setup" ;;
-					debug) args="$args loglevel=8 initcall_debug" ;;
-					tty) args="$args rc_runlevel=tty" ;;
+					standard) mode_label="PowerVR"; args="$args module_blacklist=k1_jpeg" ;;
+					software) mode_label="Software graphics"; args="$args module_blacklist=powervr,k1_jpeg" ;;
+					debug) mode_label="Debug"; args="$args module_blacklist=powervr,k1_jpeg loglevel=8" ;;
+					tty) mode_label="Serial recovery"; args="$args module_blacklist=powervr,k1_jpeg rc_runlevel=tty" ;;
 					esac
+					if [ "${#args}" -ge 256 ]; then
+						echo "device-rootfs: RV2 $mode arguments exceed the U-Boot limit" >&2
+						exit 1
+					fi
 				else
+					mode_label=$(boot_label "$mode")
 					args=$(boot_arguments "$mode" "$cmdline$consoleargs $rootargs")
 					args="$args clk_ignore_unused"
 				fi

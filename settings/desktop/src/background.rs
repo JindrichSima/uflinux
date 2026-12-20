@@ -18,6 +18,8 @@ use std::{
 const MAX_EDGE: i32 = 4096;
 #[path = "native_background.rs"]
 mod native_background;
+#[path = "wallpaper_cache.rs"]
+mod wallpaper_cache;
 type Pixels = (glib::Bytes, bool, i32, i32, i32);
 type Key = (String, String, i32, i32);
 
@@ -435,6 +437,13 @@ impl Surface {
         }
         self.image.take();
         self.desired.replace(Some(key.clone()));
+        if wallpaper_cache::eligible(file) && self.handoff(key.clone(), None) {
+            return None;
+        }
+        self.decode(key)
+    }
+
+    fn decode(self: &Rc<Self>, key: Key) -> Option<gdk::MemoryTexture> {
         let mut decoded = self.images.decoded.borrow_mut();
         decoded.retain(|_, image| image.upgrade().is_some());
         if let Some(image) = decoded.get(&key).and_then(glib::WeakRef::upgrade) {
@@ -495,7 +504,7 @@ impl Surface {
                     surface.image.replace(Some((key.clone(), image.clone())));
                     surface.failed.take();
                     if let Some(pixels) = decoded.clone() {
-                        surface.handoff(key.clone(), pixels);
+                        surface.handoff(key.clone(), Some(pixels));
                     }
                 } else {
                     surface.failed.replace(Some(key.0.clone()));

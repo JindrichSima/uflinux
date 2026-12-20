@@ -615,19 +615,9 @@ impl Wizard {
 }
 
 pub fn validate_account(account: &Account) -> Result<(), String> {
-    fn forbidden(s: &str) -> bool {
-        s.contains([':', '\n', '\r', '\0'])
-    }
+    use settings_core::users::{valid_login, valid_name, valid_password};
     let valid_lower = |c: u8| c.is_ascii_lowercase() || c.is_ascii_digit();
-    let user = account.user.as_bytes();
-    if user.is_empty()
-        || user.len() > 31
-        || !(user[0].is_ascii_lowercase() || user[0] == b'_')
-        || !user
-            .iter()
-            .all(|&c| valid_lower(c) || [b'_', b'-'].contains(&c))
-        || matches!(account.user.as_str(), "root" | "live" | "greetd")
-    {
+    if !valid_login(&account.user) {
         return Err(mark("Invalid user name").into());
     }
     let hostname = account.hostname.as_bytes();
@@ -638,10 +628,10 @@ pub fn validate_account(account: &Account) -> Result<(), String> {
     {
         return Err(mark("Invalid hostname").into());
     }
-    if !(1..=128).contains(&account.name.chars().count()) || forbidden(&account.name) {
+    if !valid_name(&account.name) {
         return Err(mark("Invalid display name").into());
     }
-    if !(8..=1024).contains(&account.password.chars().count()) || forbidden(&account.password) {
+    if !valid_password(&account.password) {
         return Err(mark("Invalid password").into());
     }
     Ok(())

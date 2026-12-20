@@ -1,0 +1,22 @@
+.setup-background {
+  background-color: #132d29;
+  --setup-picture: url("file:///usr/share/backgrounds/uflinux/Dark_Ivy.jpg");
+}
+/* On unlock the desktop canvas supplies the picture underneath this gradient. */
+.setup-background, .setup-tint {
+  background-image: linear-gradient(135deg, rgba(6,23,23,.30), rgba(4,16,19,.62)), var(--setup-picture, none);
+  background-origin: border-box;
+  background-position: center;
+  background-size: cover;
+}
+.setup-panel {
+  background: var(--window-bg-color);
+  color: var(--window-fg-color);
+  border-radius: 24px;
+  box-shadow: 0 18px 56px rgba(0,0,0,.4), inset 0 0 0 1px alpha(currentColor,.14);
+}
+.setup-header { padding: 14px 20px 4px; }
+.installer-footer { padding: 12px 20px; border-top: 1px solid alpha(currentColor, 0.12); }
+.setup-panel .installer-footer { padding: 16px 22px; }
+.setup-panel .installer-footer button { min-height: 34px; padding: 3px 20px; border-radius: 12px; }
+.setup-panel .installer-footer .suggested-action { min-width: 104px; }

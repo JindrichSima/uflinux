@@ -1,4 +1,9 @@
 fn main() {
+    println!("cargo:rerun-if-changed=src/password.c");
+    cc::Build::new()
+        .file("src/password.c")
+        .compile("uflinux_password");
+    println!("cargo:rustc-link-lib=pam");
     println!("cargo:rerun-if-changed=src/monitor/ddc.c");
     let lib = pkg_config::Config::new()
         .atleast_version("2.2.1")

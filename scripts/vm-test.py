@@ -16,7 +16,7 @@ import time
 
 import pexpect
 from builder import LOCK, sha
-from boot_frames import describe, trace
+from boot_frames import trace
 from vm_control import (NEXT_KEY, complete_first_boot, wait_for_screen, press_for_screen, wizard_next,
                         qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen, DESKTOP_PACKAGES,
                         auth_controls, masked_length, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
@@ -195,36 +195,29 @@ def collect_idle(child, destination):
         json.dumps(json.loads(baseline.group(1)), indent=2) + "\n")
 
 
+def submit_focused_password(request, frame):
+    """Wait for two painted frames before exercising the default entry focus."""
+    previous = None
+    for _ in range(120):
+        request("screendump", {"filename": str(frame)})
+        position = greeter_button(frame.read_bytes())
+        if position and position == previous:
+            break
+        previous = position
+        time.sleep(0.5)
+    else:
+        raise RuntimeError(f"UFlinux authentication UI did not appear in {frame.name}")
+    for character in "uflinux-test-password":
+        press_key(request, "minus" if character == "-" else character)
+    start = time.monotonic()
+    press_key(request, "ret")
+    return start
+
+
 def graphical_login(child, state):
     """Use the installed greeter's controls; leave autologin disabled."""
-    # The initial frame can appear before ReGreet finishes populating users and
-    # fullscreen layout. Its pinned-version log confirms the selected test user.
-    guest(child, "for i in $(seq 1 90); do grep -Fq 'user_id: Some(\"alice\")' /var/log/regreet/log 2>/dev/null && exit 0; sleep 1; done; echo 'ReGreet did not select alice'; exit 1")
-    guest(child, "wc -l < /var/log/regreet/log > /run/uflinux-greeter-log-line")
     with qmp(state) as request:
-        def wait_for_login_button(minimum_y=0):
-            # ReGreet's configured adw-gtk3 theme has a blue Login button. Wait
-            # for the actual frame, rather than sending keys during GTK startup.
-            # The button moves down when PAM's password entry becomes visible.
-            frame = state / "greeter.ppm"
-            previous = None
-            for _ in range(120):
-                request("screendump", {"filename": str(frame)})
-                position = greeter_button(frame.read_bytes())
-                if position is not None and position[1] >= minimum_y and position == previous:
-                    return position
-                previous = position
-                time.sleep(0.5)
-            raise RuntimeError("ReGreet did not display its login/password controls")
-
-        initial = wait_for_login_button()
-        click(request, initial)
-        guest(child, "first=$(($(cat /run/uflinux-greeter-log-line) + 1)); for i in $(seq 1 90); do tail -n +\"$first\" /var/log/regreet/log | grep -Fq 'greetd asks for a secret auth input' && exit 0; sleep 1; done; echo 'ReGreet did not request a password'; exit 1")
-        password = wait_for_login_button(initial[1] + 10)
-        for character in "uflinux-test-password":
-            press_key(request, "minus" if character == "-" else character)
-        login_start = time.monotonic()
-        click(request, password)
+        login_start = submit_focused_password(request, state / "greeter.ppm")
     # Do not flood the serial console with the harness transfer while the new
     # graphical session is still authenticating or starting its compositor.
     guest(child, "for i in $(seq 1 90); do pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon' >/dev/null && exit 0; sleep 1; done; echo 'Installed graphical session did not start'; exit 1")
@@ -232,12 +225,30 @@ def graphical_login(child, state):
     return time.monotonic() - login_start
 
 
+def graphical_unlock(child, state, out):
+    """Lock through Pila and verify that PAM returns to the same desktop."""
+    desktop = "pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon'"
+    locker = "pgrep -u alice -f '^/usr/bin/uflinux-lockscreen --lock$'"
+    marker = '/run/user/$(id -u alice)/uflinux-locked'
+    guest(child, f'test "$(cat /var/lib/uflinux-lockscreen/last-user)" = alice; '
+                 f'{desktop} > /run/desktop-before-lock; test -s /run/desktop-before-lock')
+    with qmp(state) as request:
+        request("send-key", {"keys": [{"type": "qcode", "data": key} for key in ("meta_l", "l")]})
+    guest(child, f'for i in $(seq 1 60); do test -d {marker} && {locker} && exit 0; '
+                 'sleep 1; done; echo "The UFlinux locker did not start"; exit 1')
+    with qmp(state) as request:
+        submit_focused_password(request, (out / "lock-screen.ppm").resolve())
+    guest(child, f'for i in $(seq 1 60); do if test ! -e {marker} && ! {locker}; then '
+                 f'{desktop} | cmp - /run/desktop-before-lock; exit 0; fi; '
+                 'sleep 1; done; echo "The desktop did not unlock"; exit 1')
+
+
 def start(args, state, log, installed=False, usb=False):
     cmd = command(args, state, installed, usb)
     log.write(shlex.join(cmd) + "\n")
     child = pexpect.spawn(cmd[0], cmd[1:], encoding="utf-8", codec_errors="replace", timeout=args.timeout)
     child.logfile = log
-    child.themed_menu_state = state if installed or args.mode == "bios" else None
+    child.themed_menu_state = state
     return child
 
 
@@ -253,14 +264,14 @@ def console_tail(log, limit=2000):
     return "\n".join(line.strip() for line in text.strip().splitlines())[-limit:]
 
 
-def choose_grub(child, key):
+def choose_grub(child, key, previous=None):
     state = getattr(child, "themed_menu_state", None)
     if state is None:
-        child.expect_exact("UFLinux (Standard)")
+        child.expect_exact("Try or install UFlinux")
         child.send(key)
         return
-    # Only the UEFI live menu uses the mirrored firmware console. Select
-    # themed entries using the emulated keyboard once GRUB paints them.
+    # A full blue selection row plus the dark panel distinguish the menu
+    # from both the firmware logo and the small Plymouth spinner.
     path = (state / "grub-screen.ppm").resolve()
     for _ in range(300):
         time.sleep(.1)
@@ -268,17 +279,24 @@ def choose_grub(child, key):
             continue
         with qmp(state) as request:
             request("screendump", {"filename": str(path)})
-            frame = describe(path.read_bytes())
-            if frame["width"] == 1024 and frame["white"] > 300:
+            frame = path.read_bytes().split(b"\n", 3)[-1]
+            if frame.count(bytes.fromhex("3584e4")) < 9000 or frame.count(bytes.fromhex("222226")) < 50000:
+                continue
+            # Exclude the clock. Wait for the selected row to change before
+            # sending an Advanced options shortcut on slow firmware.
+            start = frame.index(bytes.fromhex("3584e4"))
+            selection = frame[start:start + len(frame) // 16]
+            if selection != previous:
                 press_key(request, key)
-                return
+                return selection
     raise RuntimeError("The graphical GRUB menu did not appear")
 
 
 def grub_mode_smoke(args, state, log, installed, key, expected):
     child = start(args, state, log, installed=installed, usb=not installed)
     try:
-        choose_grub(child, key)
+        main_menu = choose_grub(child, "a") if installed and key in ("d", "t") else None
+        choose_grub(child, key, previous=main_menu)
         login(child, "alice" if installed else "live",
               "uflinux-test-password" if installed else "live")
         if installed:
@@ -643,7 +661,7 @@ def main():
                          "if pgrep -x \"$name\"; then echo \"Unexpected service: $name\"; exit 1; fi; done")
             guest(child, "for n in $(seq 1 30); do pgrep -x pila >/dev/null && pgrep -f '[u]flinux-desktop --daemon' >/dev/null && break; sleep 1; done; if ! pgrep -x pila || ! pgrep -f '[u]flinux-desktop --daemon'; then "
                          "rc-status; cat /var/log/messages; "
-                         "find /var/log -type f \\( -name '*greet*' -o -path '*/regreet/*' \\) "
+                         "find /var/log -type f \\( -name '*greet*' \\) "
                          "-exec tail -80 {} ';'; dmesg | tail -100; exit 1; fi")
             # The serial login does not inherit the graphical session's private
             # bus. The process can appear before it has registered Settings.
@@ -698,7 +716,7 @@ def main():
             installed_root_mib = int(guest(child, "cat /tmp/used-mib").strip().splitlines()[-1])
             if args.mode == "uefi":
                 guest(child, "test -s /mnt/boot/EFI/BOOT/BOOT*.EFI; test -s /mnt/boot/grub/grub.cfg; ls -lh /mnt/boot/initramfs-uflinux-x86_64; efibootmgr -v")
-            guest(child, "grep -q uflinux-debug /mnt/boot/grub/grub.cfg; grep -q rc_runlevel=tty /mnt/boot/grub/grub.cfg; test -s /mnt/boot/grub/themes/uflinux/splash.png")
+            guest(child, "grep -q uflinux-debug /mnt/boot/grub/grub.cfg; grep -q rc_runlevel=tty /mnt/boot/grub/grub.cfg; test -s /mnt/boot/grub/themes/uflinux/Ubuntu-Regular-18.pf2; test -s /mnt/boot/grub/themes/uflinux/normal-advanced-2.txt")
             # A machine that has just been installed boots straight through the
             # boot loader, and the memory tester belongs to the media it came
             # from rather than to the disk it was written to: the installer never
@@ -749,6 +767,7 @@ def main():
                 handoff_seconds = time.monotonic() - installed_start
                 panel_seconds = graphical_login(child, state)
                 collect_idle(child, out / "session-idle-512m.json")
+                graphical_unlock(child, state, out)
                 transfer(child, ROOT / "tests/settings-installed.py", "/run/uflinux-settings-installed.py")
                 guest(child, "python3 /run/uflinux-settings-installed.py")
             except RuntimeError:
@@ -757,7 +776,7 @@ def main():
                 try:
                     with qmp(state) as request:
                         request("screendump", {"filename": str(out / "installed-failure.ppm")})
-                    diagnostics = guest(child, "ps -o pid,user,comm,args; ls -al /run/user/1000 || true; tail -80 /var/log/messages; cat /var/lib/regreet/state.toml 2>/dev/null || true; find /var/log/regreet -type f -exec tail -80 '{}' ';'")
+                    diagnostics = guest(child, "ps -o pid,user,comm,args; ls -al /run/user/1000 || true; tail -80 /var/log/messages")
                     (out / "installed-failure.txt").write_text(diagnostics)
                 except (OSError, RuntimeError, pexpect.ExceptionPexpect) as error:
                     print("Could not collect installed-session diagnostics:", error, file=sys.stderr)

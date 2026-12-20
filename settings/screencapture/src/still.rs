@@ -56,7 +56,15 @@ fn capture_image(target: &Target, cursor: bool) -> Result<gdk_pixbuf::Pixbuf, St
             client.window_frame(&window, cursor, None, &cancel)?
         }
         Target::Screen(monitor, _) | Target::Area(monitor, _) => {
-            client.output_frame(monitor, cursor, &cancel)?
+            let crop = match target {
+                Target::Area(_, region) => Some(crate::wayland_capture::Crop {
+                    origin: (region.x, region.y),
+                    extent: (region.width, region.height),
+                    output: (region.output.width(), region.output.height()),
+                }),
+                _ => None,
+            };
+            client.output_frame(monitor, cursor, crop, &cancel)?
         }
     };
     let image = gdk_pixbuf::Pixbuf::from_bytes(
@@ -68,24 +76,7 @@ fn capture_image(target: &Target, cursor: bool) -> Result<gdk_pixbuf::Pixbuf, St
         height,
         width * 4,
     );
-    if let Target::Area(_, region) = target {
-        let x = |logical| scale_edge(logical, width, region.output.width());
-        let y = |logical| scale_edge(logical, height, region.output.height());
-        let left = x(region.x);
-        let top = y(region.y);
-        let crop_width = x(region.x + region.width) - left;
-        let crop_height = y(region.y + region.height) - top;
-        if crop_width <= 0 || crop_height <= 0 {
-            return Err("The selected area is empty".into());
-        }
-        Ok(image.new_subpixbuf(left, top, crop_width, crop_height))
-    } else {
-        Ok(image)
-    }
-}
-
-fn scale_edge(edge: i32, pixels: i32, logical: i32) -> i32 {
-    ((f64::from(edge) * f64::from(pixels) / f64::from(logical)).round() as i32).clamp(0, pixels)
+    Ok(image)
 }
 
 fn save(image: &gdk_pixbuf::Pixbuf, path: &Path, format: CaptureFormat) -> Result<(), String> {
@@ -112,17 +103,21 @@ fn save(image: &gdk_pixbuf::Pixbuf, path: &Path, format: CaptureFormat) -> Resul
             if len == 0 {
                 return Err("Could not encode WebP screenshot".into());
             }
-            let bytes = unsafe { std::slice::from_raw_parts(output, len) }.to_vec();
+            let result = write_image(path, unsafe { std::slice::from_raw_parts(output, len) });
             unsafe { WebPFree(output.cast()) };
-            bytes
+            return result;
         }
     };
+    write_image(path, &bytes)
+}
+
+fn write_image(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let mut file = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
         .open(path)
         .map_err(|error| error.to_string())?;
-    if let Err(error) = std::io::Write::write_all(&mut file, &bytes) {
+    if let Err(error) = std::io::Write::write_all(&mut file, bytes) {
         drop(file);
         let _ = std::fs::remove_file(path);
         return Err(error.to_string());

@@ -1,4 +1,7 @@
 #!/bin/sh
 set -eu
 [ -f /var/lib/uflinux/oobe/pending ] || exit 0
+# shellcheck source=/dev/null
+. /usr/libexec/uflinux-rv2-graphics
+rv2_kiosk_graphics
 exec /usr/libexec/uflinux-setup/cage -s -mlast -d -- /usr/bin/uflinux-oobe

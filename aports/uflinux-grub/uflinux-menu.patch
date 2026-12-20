@@ -1,0 +1,166 @@
+--- a/grub-core/normal/menu.c
++++ b/grub-core/normal/menu.c
+@@ -427,8 +427,15 @@
+ 	      grub_error (GRUB_ERR_BAD_MODULE,
+ 			  N_("module `%s' isn't loaded"),
+ 			  "gfxmenu");
+-	    grub_print_error ();
+-	    grub_wait_after_message ();
++	    /* Reuse the active terminal for the text viewer. Switching back
++	       to firmware text after a GOP mode change can blank the display. */
++	    if (grub_env_get ("uflinux_page"))
++	      grub_env_unset ("theme");
++	    else
++	      {
++		grub_print_error ();
++		grub_wait_after_message ();
++	      }
+ 	  }
+ 	grub_errno = GRUB_ERR_NONE;
+ 	term->fullscreen ();
+--- a/grub-core/normal/menu_text.c
++++ b/grub-core/normal/menu_text.c
+@@ -558,6 +558,99 @@
+   grub_term_refresh (data->term);
+ }
+ 
++/* Only UFlinux menus opt in. Keep the editor and small/dumb terminals
++   on GRUB's standard viewer. All labels in the generated menu are ASCII. */
++static void
++uf_write (grub_term_output_t term, int x, int y, const char *s, int width,
++          grub_uint8_t color)
++{
++  grub_uint8_t saved = grub_term_normal_color;
++  grub_term_normal_color = color;
++  grub_term_setcolorstate (term, GRUB_TERM_COLOR_NORMAL);
++  grub_term_gotoxy (term, (struct grub_term_coordinate) {x, y});
++  while (width-- > 0)
++    grub_putcode (*s ? *s++ : ' ', term);
++  grub_term_normal_color = saved;
++  grub_term_setcolorstate (term, GRUB_TERM_COLOR_NORMAL);
++}
++
++static void
++uf_select (int selected, void *ptr)
++{
++  struct menu_viewer_data *data = ptr;
++  grub_term_output_t term = data->term;
++  int i, w = data->geo.entry_width;
++  for (i = 0; i < data->menu->size; ++i)
++    {
++      grub_menu_entry_t item = grub_menu_get_entry (data->menu, i);
++      int x = data->geo.first_entry_x;
++      int y = data->geo.first_entry_y + i * data->offset;
++      grub_uint8_t color = i == selected ? 0xb0 : 0x07;
++      uf_write (term, x, y, i == selected ? "> " : "  ", 2, color);
++      uf_write (term, x + 2, y, item->title, w - 2, color);
++    }
++  grub_term_refresh (term);
++}
++
++static void
++uf_timeout (int seconds, void *ptr)
++{
++  struct menu_viewer_data *data = ptr;
++  char label[32] = "";
++  if (seconds >= 0)
++    grub_snprintf (label, sizeof (label), "Starting in %d s", seconds);
++  uf_write (data->term, grub_term_width (data->term) - 21, 0, label, 19, 0x0b);
++  grub_term_refresh (data->term);
++}
++
++static void
++uf_clear (void *ptr)
++{
++  uf_timeout (-1, ptr);
++}
++
++static int
++uf_page (struct menu_viewer_data *data, struct grub_menu_viewer *viewer, int entry)
++{
++  grub_term_output_t term = data->term;
++  int width = grub_term_width (term), height = grub_term_height (term);
++  int count = data->menu->size, i, y;
++  const char *page = grub_env_get ("uflinux_page");
++  const char *title, *keys;
++
++  if (!page || width < 40 || height < count + 9 || !term->gotoxy)
++    return 0;
++  title = grub_strcmp (page, "advanced") ? "Choose how to start" : "Advanced options";
++  keys = grub_strcmp (page, "advanced")
++    ? "Up/Down  Move    Enter  Select    e  Edit    c  Command line"
++    : "Up/Down  Move   Enter  Select   Esc  Back   e  Edit   c  Command line";
++  if ((int) grub_strlen (keys) > width - 2)
++    keys = grub_strcmp (page, "advanced") ? "Up/Down Move   Enter Select" :
++      "Up/Down Move  Enter Select  Esc Back";
++
++  grub_term_cls (term);
++  data->geo.entry_width = grub_min (46, width - 4);
++  data->geo.first_entry_x = (width - data->geo.entry_width) / 2;
++  data->offset = height >= 2 * count + 10 ? 2 : 1;
++  y = (height - (count - 1) * data->offset - 2) / 2;
++  data->geo.first_entry_y = y + 2;
++  uf_write (term, 2, 0, "UFlinux", 7, 0x0b);
++  for (i = 1; i <= height - 3; i += height - 4)
++    {
++      grub_term_gotoxy (term, (struct grub_term_coordinate) {1, i});
++      for (int col = 1; col < width - 1; ++col) grub_putcode ('-', term);
++    }
++  uf_write (term, (width - grub_strlen (title)) / 2, y, title,
++            grub_strlen (title), 0x0b);
++  uf_write (term, (width - grub_strlen (keys)) / 2, height - 2, keys,
++            grub_strlen (keys), 0x0b);
++  viewer->set_chosen_entry = uf_select;
++  viewer->print_timeout = uf_timeout;
++  viewer->clear_timeout = uf_clear;
++  uf_select (entry, data);
++  return 1;
++}
++
+ grub_err_t
+ grub_menu_try_text (struct grub_term_output *term,
+ 		    int entry, grub_menu_t menu, int nested)
+@@ -589,6 +682,11 @@
+   data->first = 0;
+ 
+   grub_term_setcursor (data->term, 0);
++  if (uf_page (data, instance, entry))
++    {
++      grub_menu_register_viewer (instance);
++      return GRUB_ERR_NONE;
++    }
+   grub_menu_init_page (nested, 0, &data->geo, data->term);
+ 
+   if (data->offset > data->geo.num_entries - 1)
+--- a/grub-core/gfxmenu/gfxmenu.c
++++ b/grub-core/gfxmenu/gfxmenu.c
+@@ -71,7 +71,28 @@
+   if (!instance)
+     return grub_errno;
+ 
+-  if (theme_path[0] != '/' && theme_path[0] != '(')
++  /* Select a layout after firmware mode negotiation and dynamic entries. */
++  if (grub_env_get ("uflinux_page"))
++    {
++      const char *size = (mode_info.width >= 1800 && mode_info.height >= 1400)
++        ? "large" : (mode_info.width >= 800 && mode_info.height >= 680)
++        ? "normal" : "compact";
++      const char *page = grub_env_get ("uflinux_page");
++      unsigned rows = grub_min (6, grub_max (2, menu->size));
++      if (mode_info.width < 640 || mode_info.height < 480 || menu->size > 6)
++        {
++          grub_free (instance);
++          return grub_error (GRUB_ERR_BAD_ARGUMENT, "No fitting boot layout");
++        }
++      full_theme_path = grub_xasprintf ("%s/%s-%s-%u.txt", theme_path,
++                                        size, page, rows);
++      if (!full_theme_path)
++        {
++          grub_free (instance);
++          return grub_errno;
++        }
++    }
++  else if (theme_path[0] != '/' && theme_path[0] != '(')
+     {
+       const char *prefix;
+       prefix = grub_env_get ("prefix");

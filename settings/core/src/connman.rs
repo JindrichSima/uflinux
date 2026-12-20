@@ -19,7 +19,35 @@ const AGENT_XML: &str = r#"<node><interface name="net.connman.Agent">
 <method name="RequestInput"><arg type="o" direction="in"/><arg type="a{sv}" direction="in"/><arg type="a{sv}" direction="out"/></method>
 </interface></node>"#;
 
+#[derive(Clone, Copy, PartialEq)]
+pub enum Role {
+    Desktop,
+    Greeter,
+    Status,
+}
+
+impl Role {
+    fn allows(self, action: &Action, view: &Network) -> bool {
+        match self {
+            Self::Desktop => true,
+            Self::Status => false,
+            Self::Greeter => match action {
+                Action::Scan {} | Action::AuthCancel { .. } => true,
+                Action::AuthReply { values, .. } => {
+                    values.len() == 1 && values.contains_key("Passphrase")
+                }
+                Action::Connect { service } | Action::Disconnect { service } => view
+                    .services
+                    .iter()
+                    .any(|s| s.kind == "wifi" && !s.name.is_empty() && s.path == *service),
+                _ => false,
+            },
+        }
+    }
+}
+
 pub struct Client {
+    role: Role,
     subscriptions: RefCell<Vec<gio::SignalSubscription>>,
     pub bus: gio::DBusConnection,
     pub view: RefCell<Network>,
@@ -31,8 +59,17 @@ pub struct Client {
 }
 impl Client {
     pub async fn new(system: &gio::DBusConnection, emit: Rc<dyn Fn(Network)>) -> Result<Rc<Self>> {
+        Self::with_role(system, emit, Role::Desktop).await
+    }
+
+    pub async fn with_role(
+        system: &gio::DBusConnection,
+        emit: Rc<dyn Fn(Network)>,
+        role: Role,
+    ) -> Result<Rc<Self>> {
         let bus = system.clone();
         let this = Rc::new(Self {
+            role,
             subscriptions: RefCell::new(Vec::new()),
             bus,
             view: RefCell::new(Network::default()),
@@ -42,20 +79,22 @@ impl Client {
             again: Cell::new(false),
             emit,
         });
-        let info = gio::DBusNodeInfo::for_xml(AGENT_XML)
-            .map_err(|e| e.to_string())?
-            .interfaces()[0]
-            .clone();
-        let weak = Rc::downgrade(&this);
-        this.bus
-            .register_object(AGENT, &info)
-            .method_call(move |_, sender, _, _, method, args, invocation| {
-                if let Some(this) = weak.upgrade() {
-                    this.agent(sender, method, args, invocation);
-                }
-            })
-            .build()
-            .map_err(|e| e.to_string())?;
+        if role != Role::Status {
+            let info = gio::DBusNodeInfo::for_xml(AGENT_XML)
+                .map_err(|e| e.to_string())?
+                .interfaces()[0]
+                .clone();
+            let weak = Rc::downgrade(&this);
+            this.bus
+                .register_object(AGENT, &info)
+                .method_call(move |_, sender, _, _, method, args, invocation| {
+                    if let Some(this) = weak.upgrade() {
+                        this.agent(sender, method, args, invocation);
+                    }
+                })
+                .build()
+                .map_err(|e| e.to_string())?;
+        }
         for (interface, path) in [
             (MANAGER, Some("/")),
             ("net.connman.Service", None),
@@ -175,7 +214,7 @@ impl Client {
             if *self.owner.borrow() != owner {
                 return;
             }
-            if !registered {
+            if self.role != Role::Status && !registered {
                 registered = self.manager("RegisterAgent", Some(&agent)).await.is_ok();
             }
             if self.reload().await.is_ok() {
@@ -305,6 +344,9 @@ impl Client {
         Ok(())
     }
     pub async fn execute(&self, action: &Action) -> Result<()> {
+        if !self.role.allows(action, &self.view.borrow()) {
+            return Err("Network action unavailable".into());
+        }
         match action {
             Action::Networking { enabled } => {
                 self.manager(
@@ -531,23 +573,25 @@ impl Client {
                     fields,
                 });
                 self.publish();
-                // Activate the desktop if it is not already handling the session.
-                glib::MainContext::default().spawn_local(async move {
-                    if let Ok(bus) = gio::bus_get_future(gio::BusType::Session).await {
-                        let _ = bus
-                            .call_future(
-                                Some("org.freedesktop.DBus"),
-                                "/org/freedesktop/DBus",
-                                "org.freedesktop.DBus",
-                                "StartServiceByName",
-                                Some(&("org.uflinux.Desktop", 0u32).to_variant()),
-                                None,
-                                gio::DBusCallFlags::NONE,
-                                5000,
-                            )
-                            .await;
-                    }
-                });
+                if self.role == Role::Desktop {
+                    // Activate the desktop if it is not already handling the session.
+                    glib::MainContext::default().spawn_local(async move {
+                        if let Ok(bus) = gio::bus_get_future(gio::BusType::Session).await {
+                            let _ = bus
+                                .call_future(
+                                    Some("org.freedesktop.DBus"),
+                                    "/org/freedesktop/DBus",
+                                    "org.freedesktop.DBus",
+                                    "StartServiceByName",
+                                    Some(&("org.uflinux.Desktop", 0u32).to_variant()),
+                                    None,
+                                    gio::DBusCallFlags::NONE,
+                                    5000,
+                                )
+                                .await;
+                        }
+                    });
+                }
                 let weak = Rc::downgrade(self);
                 glib::timeout_add_local_once(std::time::Duration::from_secs(90), move || {
                     if let Some(this) = weak.upgrade() {
@@ -576,5 +620,44 @@ impl Client {
                 "Unknown agent operation",
             ),
         }
+    }
+}
+
+#[cfg(test)]
+mod access_tests {
+    use super::*;
+
+    #[test]
+    fn only_visible_wifi_can_be_changed_at_sign_in() {
+        let mut view = Network::default();
+        for (kind, name, path) in [
+            ("wifi", "Studio", "visible"),
+            ("wifi", "", "hidden"),
+            ("ethernet", "LAN", "wired"),
+        ] {
+            view.services.push(Service {
+                kind: kind.into(),
+                name: name.into(),
+                path: path.into(),
+                ..Service::default()
+            });
+        }
+        for path in ["visible", "hidden", "wired", "unknown"] {
+            for action in [
+                Action::Connect {
+                    service: path.into(),
+                },
+                Action::Disconnect {
+                    service: path.into(),
+                },
+            ] {
+                assert!(!Role::Status.allows(&action, &view));
+                assert_eq!(Role::Greeter.allows(&action, &view), path == "visible");
+            }
+        }
+        assert!(!Role::Status.allows(&Action::Scan {}, &view));
+        assert!(Role::Greeter.allows(&Action::Scan {}, &view));
+        assert!(!Role::Greeter.allows(&Action::Wifi { enabled: false }, &view));
+        assert!(Role::Desktop.allows(&Action::Wifi { enabled: false }, &view));
     }
 }

@@ -16,7 +16,7 @@ use std::{
     rc::{Rc, Weak},
 };
 use uflinux_desktop::{
-    taskbar::{Activation, Application, Group, Taskbar, WindowId},
+    taskbar::{Activation, Group, Taskbar, WindowId},
     toplevel::{Client, Command},
 };
 
@@ -329,17 +329,9 @@ impl Panel {
         panel
     }
     pub fn set_catalog(self: &Rc<Self>, catalog: &catalog::Catalog) {
-        let applications = catalog
-            .entries
-            .iter()
-            .map(|entry| Application {
-                desktop_id: entry.id.clone(),
-                name: entry.name.clone(),
-                icon: entry.icon.clone(),
-                startup_wm_class: entry.startup_wm_class.clone(),
-            })
-            .collect();
-        self.taskbar.borrow_mut().set_applications(applications);
+        self.taskbar
+            .borrow_mut()
+            .set_applications(catalog.entries.clone());
         self.render();
     }
     fn update_clock(&self) {

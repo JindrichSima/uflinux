@@ -100,8 +100,8 @@ def main():
                        "-drive", f"if=pflash,unit=1,format=raw,file={variables}",
                        "-drive", f"if=pflash,unit=0,format=raw,readonly=on,file={firmware}"]
             with boot(command, None, args.iso, log, args.arch, disk.parent) as child:
-                child.expect_exact("UFLinux (Standard)")
-                child.expect_exact("UFLinux (Text-based Installer)")
+                child.expect_exact("Try or install UFlinux")
+                child.expect_exact("Text installer")
             result["grub_menu"] = True
         else:
             if args.arch == "aarch64":

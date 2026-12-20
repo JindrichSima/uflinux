@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=79
+pkgrel=85
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -9,7 +9,7 @@ license="GPL-3.0-only"
 # Only the Settings window links libadwaita.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita"
-makedepends="glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
+makedepends="linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
 checkdepends="icu-data-full xkeyboard-config pax-utils"
 install="$pkgname-system.post-upgrade"
@@ -59,7 +59,7 @@ build() {
 		return
 	fi
 	RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-settings" \
-		cargo auditable build --workspace --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --release --frozen
+		cargo auditable build --workspace --exclude uflinux-lockscreen --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --release --frozen
 }
 check() {
 	local helper deps
@@ -69,7 +69,7 @@ check() {
 			""|*libgtk*|*libadwaita*) echo "Unexpected dependencies for $helper $deps" >&2; return 1 ;;
 		esac
 	done
-	cargo test --workspace --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --frozen
+	cargo test --workspace --exclude uflinux-lockscreen --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --frozen
 }
 package() {
 	# The wallpaper files are a runtime dependency built in another package shard.
@@ -100,6 +100,7 @@ package() {
 	install -Dm644 data/org.uflinux.Settings1.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Settings1.service"
 	install -Dm644 data/org.uflinux.Settings.System1.service "$pkgdir/usr/share/dbus-1/system-services/org.uflinux.Settings.System1.service"
 	install -Dm644 data/org.uflinux.Settings.System1.conf "$pkgdir/usr/share/dbus-1/system.d/org.uflinux.Settings.System1.conf"
+	install -Dm644 data/uflinux-settings.pam "$pkgdir/etc/pam.d/uflinux-settings"
 	install -Dm644 data/org.uflinux.settings.policy "$pkgdir/usr/share/polkit-1/actions/org.uflinux.settings.policy"
 	install -Dm644 data/50-uflinux-settings.rules "$pkgdir/usr/share/polkit-1/rules.d/50-uflinux-settings.rules"
 	install -Dm644 data/uflinux-ddc.conf "$pkgdir/usr/lib/modules-load.d/uflinux-ddc.conf"
@@ -162,11 +163,11 @@ daemon() {
 }
 system() {
 	pkgdesc="Authorized UFlinux system settings helper"
-	depends="polkit-elogind ddcutil tzdata openssl busybox-openrc lsblk tlp~1.11 tlp-openrc tlp-udev
+	depends="shadow linux-pam polkit-elogind ddcutil tzdata openssl busybox-openrc lsblk tlp~1.11 tlp-openrc tlp-udev
 		!tlp-pd !power-profiles-daemon !acpid !acpid-openrc $pkgname-system-openrc=$pkgver-r$pkgrel"
 	amove usr/libexec/uflinux-settings-system usr/share/dbus-1/system-services usr/share/dbus-1/system.d
 	amove usr/share/polkit-1 usr/lib/modules-load.d
-	amove etc/uflinux etc/tlp.d etc/elogind
+	amove etc/uflinux etc/tlp.d etc/elogind etc/pam.d/uflinux-settings
 }
 system_openrc() {
 	pkgdesc="UFlinux route restoration OpenRC startup hook"

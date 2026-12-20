@@ -38,7 +38,7 @@ impl Default for Desktop {
             hot_corner: false,
             corner: 0,
             delay: 200,
-            reduced_motion: 0,
+            reduced_motion: 1,
             open: true,
             close: true,
             minimize: true,
@@ -153,7 +153,13 @@ mod tests {
 
     #[test]
     fn motion_policy() {
-        let mut d = Desktop::default();
+        let mut d: Desktop = serde_json::from_str("{}").unwrap();
+        assert_eq!(d.reduced_motion, 1);
+        assert!(!d.motion_for("AMD Radeon"));
+        let default_layer = d.layer().unwrap();
+        assert!(default_layer.contains("automatic-motion = false"));
+        assert!(default_layer.contains("enabled = false"));
+        d = serde_json::from_str(r#"{"reduced_motion":0}"#).unwrap();
         for r in [
             "",
             "unknown",

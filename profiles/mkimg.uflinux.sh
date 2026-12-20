@@ -31,7 +31,7 @@ profile_uflinux() {
 	kernel_cmdline="$kernel_cmdline quiet"
 	modloop_addons="$modloop_addons uflinux-initramfs"
 	apks="$apks apk-tools libapk apk-tools-static musl musl-utils uflinux uflinux-live uflinux-install uflinux-oobe musl-locales musl-locales-lang glib-lang gtk4.0-lang $(grep -v '^#' /project/config/firmware-packages.txt)
-		grub mkinitfs kmod xfsprogs e2fsprogs dosfstools util-linux vulkan-loader mesa-vulkan-ati"
+		grub uflinux-grub mkinitfs kmod xfsprogs e2fsprogs dosfstools util-linux vulkan-loader mesa-vulkan-ati"
 	# create_image_iso unwraps the kernel as it builds media, and the release
 	# kernel is a Zstandard container on every architecture but x86_64. Alpine's
 	# standard profile brings gzip, which is why only the x86_64 image worked
@@ -131,8 +131,8 @@ create_image_iso() {
 		;;
 	esac
 	rm -f "$DESTDIR"/boot/System.map-* "$DESTDIR"/boot/config-*
-	mkdir -p "$DESTDIR/boot/grub/themes/uflinux"
-	cp /project/aports/uflinux/Ubuntu.pf2 /project/aports/uflinux/theme.txt /project/aports/uflinux/splash.png "$DESTDIR/boot/grub/themes/uflinux/"
+	mkdir -p "$DESTDIR/boot/grub/themes"
+	cp -a /opt/uflinux/defaults/usr/share/uflinux/grub-theme "$DESTDIR/boot/grub/themes/uflinux" || return 1
 	[ ! -f /opt/uflinux/memtest86plus ] || cp /opt/uflinux/memtest86plus "$DESTDIR/boot/grub/"
 	if [ "$ARCH" = ppc64le ]; then kernel_cmdline="$kernel_cmdline console=hvc0"; fi
 	sh -c '. /project/aports/uflinux/uflinux-boot-menu; grub_menu "$@"' sh \
@@ -141,5 +141,5 @@ create_image_iso() {
 	if [ "${UFLINUX_COMPRESSED_LIVE:-1}" = 1 ]; then
 		APKROOT="$APKROOT" ARCH="$ARCH" sh /project/profiles/compressed-live.sh "$DESTDIR" "$DESTDIR/boot/initramfs-$flavor" || return 1
 	fi
-	grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)"
+	/usr/lib/uflinux/grub/bin/grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)"
 }

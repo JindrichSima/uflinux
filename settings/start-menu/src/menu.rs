@@ -20,7 +20,7 @@ const SEARCH_HEIGHT: i32 = 30;
 
 #[derive(Clone, PartialEq, Eq)]
 enum Row {
-    App(Entry),
+    App(std::sync::Arc<Entry>),
     File(Hit),
 }
 

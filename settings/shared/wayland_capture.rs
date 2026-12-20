@@ -105,7 +105,7 @@ impl Client {
             .as_ref()
             .ok_or(mark("The selected window was closed"))?;
         let source = sources.create_source(target, &self.queue.handle(), ());
-        self.frame(source, cursor, limit, cancel)
+        self.frame(source, cursor, limit, None, cancel)
     }
 
     #[allow(dead_code)] // Output frames are used by the screenshot tool.
@@ -113,6 +113,7 @@ impl Client {
         &mut self,
         name: &str,
         cursor: bool,
+        crop: Option<Crop>,
         cancel: &AtomicBool,
     ) -> Result<(i32, i32, Vec<u8>), String> {
         let sources = self
@@ -127,7 +128,7 @@ impl Client {
             .find(|(_, connector)| connector == name)
             .ok_or(mark("The selected screen is unavailable"))?;
         let source = sources.create_source(output, &self.queue.handle(), ());
-        self.frame(source, cursor, None, cancel)
+        self.frame(source, cursor, None, crop, cancel)
     }
 
     fn frame(
@@ -135,6 +136,7 @@ impl Client {
         source: source::ExtImageCaptureSourceV1,
         cursor: bool,
         limit: Option<(u32, u32)>,
+        crop: Option<Crop>,
         cancel: &AtomicBool,
     ) -> Result<(i32, i32, Vec<u8>), String> {
         let qh = self.queue.handle();
@@ -168,6 +170,7 @@ impl Client {
             &session,
             &shm,
             limit,
+            crop,
         );
         session.destroy();
         source.destroy();
@@ -183,6 +186,7 @@ fn capture(
     session: &session::ExtImageCopyCaptureSessionV1,
     shm: &wl_shm::WlShm,
     limit: Option<(u32, u32)>,
+    crop: Option<Crop>,
 ) -> Result<(i32, i32, Vec<u8>), String> {
     wait(connection, queue, state, cancel, |s| {
         s.constraints || s.failed
@@ -191,10 +195,7 @@ fn capture(
     let len = buffer_len(width, height, limit.is_some())
         .ok_or(mark("Source exceeds capture size limit"))?;
     // Restrict only thumbnail sources, before allocating the shared buffer.
-    if limit.is_some()
-        && len > 16 * 1024 * 1024
-        && std::env::var("UFLINUX_PREVIEW_LOW_MEMORY").as_deref() == Ok("1")
-    {
+    if limit.is_some() && len > 16 * 1024 * 1024 && settings_core::memory::constrained() {
         return Err(mark("Source exceeds low-memory preview limit").into());
     }
     let format = state.format.ok_or(mark("Unsupported capture format"))?;
@@ -246,7 +247,7 @@ fn capture(
         return Err(mark("Cannot map capture buffer").into());
     }
     let pixels = unsafe { std::slice::from_raw_parts(mapped.cast::<u8>(), len) };
-    let image = rgba_pixels(pixels, width, height, format, state.transform, limit);
+    let image = convert(pixels, width, height, format, state.transform, limit, crop);
     unsafe {
         libc::munmap(mapped, len);
     }
@@ -260,6 +261,14 @@ pub fn buffer_len(w: u32, h: u32, preview: bool) -> Option<usize> {
     }
     usize::try_from(pixels.checked_mul(4)?).ok()
 }
+#[derive(Clone, Copy)]
+pub struct Crop {
+    pub output: (i32, i32),
+    pub origin: (i32, i32),
+    pub extent: (i32, i32),
+}
+
+#[cfg(test)]
 pub fn rgba_pixels(
     bytes: &[u8],
     w: u32,
@@ -267,6 +276,18 @@ pub fn rgba_pixels(
     format: wl_shm::Format,
     transform: u32,
     limit: Option<(u32, u32)>,
+) -> Option<(i32, i32, Vec<u8>)> {
+    convert(bytes, w, h, format, transform, limit, None)
+}
+
+fn convert(
+    bytes: &[u8],
+    w: u32,
+    h: u32,
+    format: wl_shm::Format,
+    transform: u32,
+    limit: Option<(u32, u32)>,
+    crop: Option<Crop>,
 ) -> Option<(i32, i32, Vec<u8>)> {
     if transform > 7 || bytes.len() != buffer_len(w, h, limit.is_some())? {
         return None;
@@ -290,10 +311,30 @@ pub fn rgba_pixels(
             (ow, oh),
         ));
     }
+    let (left, top, ow, oh) = if let Some(area) = crop {
+        let axis = |edge: i32, span: i32, pixels: u32, logical: i32| {
+            if logical <= 0 || span <= 0 {
+                return None;
+            }
+            let scale = |v: i32| {
+                (f64::from(v) * f64::from(pixels) / f64::from(logical))
+                    .round()
+                    .clamp(0., f64::from(pixels)) as u32
+            };
+            let start = scale(edge);
+            let end = scale(edge.checked_add(span)?);
+            (end > start).then_some((start, end - start))
+        };
+        let (x, width) = axis(area.origin.0, area.extent.0, ow, area.output.0)?;
+        let (y, height) = axis(area.origin.1, area.extent.1, oh, area.output.1)?;
+        (x, y, width, height)
+    } else {
+        (0, 0, ow, oh)
+    };
     let mut out = Vec::with_capacity((ow * oh * 4) as usize);
     for y in 0..oh {
         for x in 0..ow {
-            let (sx, sy) = source_pixel(x, y, w, h, transform);
+            let (sx, sy) = source_pixel(x + left, y + top, w, h, transform);
             let i = ((sy as usize * w as usize) + sx as usize) * 4;
             let p = u32::from_ne_bytes(bytes[i..i + 4].try_into().ok()?);
             let bgr = matches!(format, wl_shm::Format::Xbgr8888 | wl_shm::Format::Abgr8888);
@@ -618,3 +659,31 @@ noop!(
     manager::ExtImageCopyCaptureManagerV1,
     output_manager::ExtOutputImageCaptureSourceManagerV1
 );
+
+#[cfg(test)]
+mod crop_tests {
+    use super::*;
+    #[test]
+    fn fractional_crop_matches_full_conversion_for_every_transform() {
+        let data: Vec<u8> = (0..96).collect();
+        for transform in 0..8 {
+            let format = wl_shm::Format::Xrgb8888;
+            let (w, h, full) = rgba_pixels(&data, 6, 4, format, transform, None).unwrap();
+            let crop = Crop {
+                output: (3, 3),
+                origin: (1, 1),
+                extent: (1, 1),
+            };
+            let (cw, ch, area) = convert(&data, 6, 4, format, transform, None, Some(crop)).unwrap();
+            let (left, top) = (w / 3, h / 3);
+            assert_eq!((cw, ch), (2, 2));
+            for y in 0..ch {
+                let start = (((top + y) * w + left) * 4) as usize;
+                assert_eq!(
+                    &area[(y * 8) as usize..(y * 8 + 8) as usize],
+                    &full[start..start + 8]
+                );
+            }
+        }
+    }
+}

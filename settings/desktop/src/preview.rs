@@ -569,7 +569,14 @@ impl Card {
             return;
         };
         let Some(picture) = &tile.picture else { return };
-        let budget = if crate::low_memory() { 4 } else { 8 } * 1024 * 1024;
+        let budget = if settings_core::memory::pressure() {
+            2
+        } else if crate::low_memory() {
+            4
+        } else {
+            8
+        } * 1024
+            * 1024;
         let cards = CARDS.with(|registry| {
             let mut list = registry.borrow_mut();
             list.retain(|c| c.strong_count() > 0);

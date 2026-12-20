@@ -38,6 +38,8 @@ pub struct Snapshot {
     #[serde(default)]
     pub boot: Boot,
     #[serde(default)]
+    pub hide_accounts: bool,
+    #[serde(default)]
     pub window_tiling: WindowTiling,
     #[serde(default)]
     pub screen_capture: ScreenCapture,
@@ -530,6 +532,8 @@ impl Appearance {
     }
 }
 
+pub const DEFAULT_WALLPAPER: &str = "/usr/share/backgrounds/uflinux/Dark_Ivy.jpg";
+
 impl Default for Appearance {
     fn default() -> Self {
         Self {
@@ -537,7 +541,7 @@ impl Default for Appearance {
             window_previews: true,
             wallpapers: vec![Wallpaper {
                 output: "*".into(),
-                file: "/usr/share/backgrounds/uflinux/Dark_Ivy.jpg".into(),
+                file: DEFAULT_WALLPAPER.into(),
                 fit: "fill".into(),
             }],
             color: "#102c46".into(),
@@ -1790,6 +1794,9 @@ pub enum SystemAction {
     SetPowerButtons {
         on_ac: PowerButtonAction,
         on_battery: PowerButtonAction,
+    },
+    SetLoginPrivacy {
+        hide: bool,
     },
     BootStatus {},
     SetMitigations {

@@ -116,20 +116,41 @@ unsafe extern "C" fn event(
     } else {
         gtk::InputPurpose::Password
     });
-    column.append(&entry);
+    // Event 3 precedes the PAM conversation when polkit offers several identities.
+    let choices: Vec<_> = text.lines().collect();
+    let administrator = gtk::DropDown::from_strings(&choices);
+    if kind == 3 {
+        let label = gtk::Label::new(Some(&crate::widgets::tr("Administrator")));
+        label.set_halign(gtk::Align::Start);
+        administrator
+            .update_relation(&[gtk::accessible::Relation::LabelledBy(&[label.upcast_ref()])]);
+        column.append(&label);
+        column.append(&administrator);
+    } else {
+        column.append(&entry);
+    }
     let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let cancel = gtk::Button::with_label(&crate::widgets::tr("Cancel"));
     let authenticate = gtk::Button::with_label(&crate::widgets::tr("Authenticate"));
+    if kind == 3 {
+        authenticate.set_label(&crate::widgets::tr("Continue"));
+    }
     authenticate.add_css_class("suggested-action");
     buttons.append(&cancel);
     buttons.append(&authenticate);
     column.append(&buttons);
     let weak = Rc::downgrade(&app);
     let field = entry.clone();
-    authenticate.connect_clicked(move |_| {
+    let selected = administrator.clone();
+    authenticate.connect_clicked(move |button| {
         if let Some(app) = weak.upgrade() {
             if let Some(agent) = &*app.agent.borrow() {
-                agent.respond(&field.text());
+                button.set_sensitive(false);
+                if kind == 3 {
+                    agent.respond(&selected.selected().to_string());
+                } else {
+                    agent.respond(&field.text());
+                }
                 field.set_text("");
             }
         }
@@ -154,6 +175,10 @@ unsafe extern "C" fn event(
     window.set_child(Some(&column));
     window.set_default_widget(Some(&authenticate));
     window.present();
-    entry.grab_focus();
+    if kind == 3 {
+        administrator.grab_focus();
+    } else {
+        entry.grab_focus();
+    }
     DIALOG.with(|d| d.replace(Some(window.upcast())));
 }

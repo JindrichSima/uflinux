@@ -11,14 +11,10 @@
 //! an entry for the second kernel, so an `apk add` on its own installs a kernel
 //! that no menu offers, and this module adds and removes that entry itself.
 //!
-//! The entry has to be added rather than regenerated: calling the boot menu
-//! generator a second time would duplicate its preamble, its firmware and
-//! memtest entries and its menu ids, so only the `menuentry` blocks are kept,
-//! they are rebranded so their ids, hotkeys and labels cannot collide with the
-//! installed ones, and they are fenced by a pair of comment lines that make the
-//! whole addition removable. The block goes in ahead of the stock entries, which
-//! is what makes it the entry GRUB picks, since the configuration opens with
-//! `set default=0` and that index counts entries in definition order. The kernel
+//! On new boot partitions a single removable block supplies Start UFlinux
+//! and the driver-specific entries for Advanced options. Older partitions
+//! keep their flat menu and get individually fenced entries. In both cases
+//! the driver comes first so default=0 continues to work. The kernel
 //! and initramfs are copied onto the boot partition too, because nothing mounts
 //! that partition once the system is up and `apk` therefore writes them into an
 //! empty directory on the root filesystem.
@@ -106,6 +102,7 @@ const STAGING: &str = "/boot";
 const LAYOUTS: [&str; 2] = ["", "boot"];
 const BEGIN: &str = "# uflinux-nvidia begin";
 const END: &str = "# uflinux-nvidia end";
+const PRIMARY: &str = "# uflinux-primary";
 const ENTRY: &str = "menuentry 'UFLinux (";
 /// The generator writes an entry's identity as two words, `--id` and the name.
 const ID: &str = "--id";
@@ -406,6 +403,7 @@ fn install_at(root: &Path) -> Result<()> {
     let mut initrds = ucode;
     initrds.push(format!("/{INITRAMFS}"));
     let initrds = initrds.join(" ");
+    let submenu = base.lines().any(|line| line == PRIMARY);
     let generated = command(
         MENU,
         &[
@@ -414,10 +412,20 @@ fn install_at(root: &Path) -> Result<()> {
             "",
             arguments.as_str(),
             directory,
+            if submenu { "driver-block" } else { "legacy" },
         ],
         MENU_TIMEOUT,
     )?;
-    let block = entry_block(&generated);
+    let block = if submenu {
+        // The generator supplies one removable block defining both the
+        // main action and the function invoked inside Advanced options.
+        if !generated.starts_with(BEGIN) || !generated.trim_end().ends_with(END) {
+            return Err(crate::mark("The boot menu generator produced no entries").into());
+        }
+        generated.lines().map(String::from).collect()
+    } else {
+        entry_block(&generated)
+    };
     if block.is_empty() {
         return Err(crate::mark("The boot menu generator produced no entries").to_string());
     }
@@ -503,7 +511,7 @@ fn insert_block(text: &str, block: &[String]) -> String {
             updated.push('\n');
         }
         first = false;
-        if !inserted && line.starts_with(ENTRY) {
+        if !inserted && (line == PRIMARY || line.starts_with(ENTRY)) {
             inserted = true;
             for entry in block {
                 updated.push_str(entry);
@@ -874,6 +882,27 @@ mod tests {
         \tinitrd /amd-ucode.img /intel-ucode.img /initramfs-uflinux-nvidia\n\
         }\n\
         menuentry 'Memtest86+' --id memtest --hotkey=m { linux16 /grub/memtest86plus; }\n";
+
+    #[test]
+    fn submenu_driver_block_can_be_replaced_and_removed() {
+        let base = "set default=0\n# uflinux-primary\nfunction uflinux_stock {\n\
+            menuentry \"$1\" --id uflinux-standard {\n    linux /stock root=UUID=1 rw\n}\n}\n\
+            submenu 'Advanced options' { uflinux_driver_modes; }\n";
+        let block = "# uflinux-nvidia begin\nset uflinux_nvidia=1\n\
+            menuentry 'Start UFlinux' --id uflinux-nvidia-standard {\n    linux /driver root=UUID=1 rw\n}\n\
+            function uflinux_driver_modes {\n\
+            menuentry 'Debug mode (NVIDIA)' --id uflinux-nvidia-debug {\n    linux /driver debug_init\n}\n\
+            menuentry 'Console only (NVIDIA)' --id uflinux-nvidia-tty {\n    linux /driver rc_runlevel=tty\n}\n\
+            }\n# uflinux-nvidia end";
+        let entries: Vec<_> = block.lines().map(String::from).collect();
+        let updated = insert_block(base, &entries);
+        assert!(updated.find(BEGIN).unwrap() < updated.find(PRIMARY).unwrap());
+        let enabled = unlock::update(&updated, Some("all")).unwrap();
+        assert_eq!(enabled.matches("gpu_unlock.targets=all").count(), 1);
+        assert_eq!(strip_block(&enabled), base);
+        assert_eq!(insert_block(&strip_block(&enabled), &entries), updated);
+        assert_eq!(stock_entry(base, Kind::Grub).unwrap().1, "root=UUID=1 rw");
+    }
 
     #[test]
     fn only_standard_gets_the_default_and_disabling_keeps_other_modules() {

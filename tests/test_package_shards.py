@@ -96,11 +96,11 @@ class ShardTests(FixtureMixin, unittest.TestCase):
             self.fixture(out)
             merge.collect(out, 'x86_64', '0.1.0')
             packages = out / 'packages/x86_64'
-            self.assertEqual(len(list(packages.glob('*.apk'))), sum(map(len, builder.PACKAGE_NAMES.values())))
+            self.assertEqual(len(list(packages.glob('*.apk'))), len(builder.allowed_packages('x86_64')))
             keys = json.loads((packages / 'build-keys.json').read_text())
-            self.assertEqual(len(set(keys.values())), len(builder.PACKAGE_NAMES))
+            self.assertEqual(len(set(keys.values())), len(builder.origins_for('x86_64')))
             proof = json.loads((out / 'metadata/x86_64/reproducibility.json').read_text())
-            self.assertEqual(len(proof['baseline']), sum(map(len, builder.PACKAGE_NAMES.values())))
+            self.assertEqual(len(proof['baseline']), len(builder.allowed_packages('x86_64')))
             self.assertEqual(proof['baseline'], proof['rebuilt'])
             self.assertTrue((out / 'inputs/x86_64/uflinux-settings/cargo-sources.tar.gz').exists())
 
@@ -115,7 +115,7 @@ class ShardTests(FixtureMixin, unittest.TestCase):
             self.assertFalse((out / 'inputs').exists())
             proof = json.loads((out / 'metadata/x86_64/reproducibility.json').read_text())
             self.assertTrue(proof['matched'])
-            self.assertEqual(len(proof['baseline']), sum(map(len, builder.PACKAGE_NAMES.values())))
+            self.assertEqual(len(proof['baseline']), len(builder.allowed_packages('x86_64')))
 
     def test_invalid_inputs_never_replace_existing_signing_inputs(self):
         for mode in ('missing-shard', 'missing-apk', 'tampered-apk', 'mixed-commit', 'wrong-proof', 'missing-cache'):
@@ -227,7 +227,7 @@ class ReuseTests(ShardTests):
         return None if outputs is None else outputs.read_text()
 
     def test_the_compile_gate_skips_only_a_reused_origin(self):
-        origin = 'uflinux-regreet'
+        origin = 'uflinux-lockscreen'
         filenames = sorted(reuse.expected_files(origin, self.VERSION))
         with tempfile.TemporaryDirectory() as temporary:
             out, outputs = Path(temporary), Path(temporary) / 'output'
@@ -269,7 +269,7 @@ class ReuseTests(ShardTests):
                 self.assertEqual(merged['reused'], [origin])
 
     def test_reuse_writes_a_shard_the_merge_accepts_without_a_rebuild_proof(self):
-        origin = 'uflinux-regreet'
+        origin = 'uflinux-lockscreen'
         filenames = sorted(reuse.expected_files(origin, self.VERSION))
         with tempfile.TemporaryDirectory() as temporary:
             out = Path(temporary)
@@ -297,14 +297,14 @@ class ReuseTests(ShardTests):
             merge.collect(out, self.ARCH, self.VERSION)
             merged = json.loads((out / 'metadata/x86_64/compile.json').read_text())
             self.assertEqual(merged['reused'], [origin])
-            self.assertEqual(len(merged['files']), sum(map(len, builder.PACKAGE_NAMES.values())))
+            self.assertEqual(len(merged['files']), len(builder.allowed_packages(self.ARCH)))
             self.assertIn('packages/x86_64/' + filenames[0], merged['files'])
             proof = json.loads((out / 'metadata/x86_64/reproducibility.json').read_text())
             self.assertEqual(proof['reused'], [origin])
-            self.assertEqual(len(proof['baseline']), sum(map(len, builder.PACKAGE_NAMES.values())))
+            self.assertEqual(len(proof['baseline']), len(builder.allowed_packages(self.ARCH)))
 
     def test_reuse_skips_an_origin_without_a_complete_published_set(self):
-        origin = 'uflinux-regreet'
+        origin = 'uflinux-lockscreen'
         filenames = sorted(reuse.expected_files(origin, self.VERSION))
         with tempfile.TemporaryDirectory() as temporary:
             out = Path(temporary)
@@ -322,7 +322,7 @@ class ReuseTests(ShardTests):
                 reuse.verify_published(path)
 
     def test_reuse_rejects_a_published_apk_that_is_not_the_expected_build(self):
-        origin = 'uflinux-regreet'
+        origin = 'uflinux-lockscreen'
         filenames = sorted(reuse.expected_files(origin, self.VERSION))
         wrong = stream('.SIGN.' + builder.SIGN_STREAM + '.' + builder.APPS_KEY, b'sig') + stream(
             '.PKGINFO', f'pkgname = {origin}\npkgver = 9.9.9-r9\norigin = {origin}\narch = {self.ARCH}\n'.encode()
@@ -333,7 +333,7 @@ class ReuseTests(ShardTests):
             self.assertFalse((out / 'package-shards/x86_64' / origin).exists())
 
     def test_merge_rejects_a_modified_reused_apk(self):
-        origin = 'uflinux-regreet'
+        origin = 'uflinux-lockscreen'
         with tempfile.TemporaryDirectory() as temporary:
             out = Path(temporary)
             self.fixture(out)
@@ -358,7 +358,7 @@ class InputArchiveTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
             directory=root/'out/inputs/x86_64'
-            for origin in builder.PACKAGE_NAMES:
+            for origin in builder.origins_for("x86_64"):
                 target=directory/origin
                 target.mkdir(parents=True)
                 for name in ('build-apks.tar.gz','sources.tar.gz'):
@@ -373,9 +373,10 @@ class InputArchiveTests(unittest.TestCase):
             command=[sys.executable,str(builder.PROJECT/'scripts/release-inputs.py'),'--arch','x86_64','--version','0.1.0']
             subprocess.run(command,cwd=root,check=True,capture_output=True)
             entries=(root/'out/SHA256SUMS-x86_64-inputs').read_text().splitlines()
-            self.assertEqual(len(entries),35)
-            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),35)
+            self.assertEqual(len(entries),37)
+            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),37)
             self.assertTrue(any("uflinux-install-cargo-sources.tar.gz" in line for line in entries))
+            self.assertTrue(any("uflinux-lockscreen-cargo-sources.tar.gz" in line for line in entries))
             (directory/'uflinux-install/cargo-sources.tar.gz').unlink()
             rejected=subprocess.run(command,cwd=root,capture_output=True)
             self.assertNotEqual(rejected.returncode,0)
@@ -450,10 +451,10 @@ class EmulatedDependencyTests(unittest.TestCase):
                 if failed:
                     build.side_effect = RuntimeError('compiler failed')
                     with self.assertRaisesRegex(RuntimeError, 'compiler failed'):
-                        instance.build_origins(('uflinux-regreet',), {})
+                        instance.build_origins(('uflinux-lockscreen',), {})
                 else:
-                    instance.build_origins(('uflinux-regreet', 'connman'), {})
+                    instance.build_origins(('uflinux-lockscreen', 'connman'), {})
                     self.assertEqual([call.args[0] for call in build.call_args_list],
-                                     ['uflinux-regreet', 'connman'])
+                                     ['uflinux-lockscreen', 'connman'])
                 self.assertEqual(instance.chroot.call_args.args,
                                  ('sh', '-ec', 'chmod -R a+rX /cache/cargo /cache/target'))

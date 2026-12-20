@@ -82,6 +82,7 @@ touch "$UFLINUX_LIVE_SESSION/desktop"'''), ["auto default us:", "desktop"])
         pending = self.root / "pending"
         script = launcher.read_text().replace("/var/lib/uflinux/oobe/pending", str(pending))
         script = script.replace("/usr/libexec/uflinux-setup/cage", str(self.root / "cage"))
+        script = script.replace("/usr/libexec/uflinux-rv2-graphics", str(SOURCE / "uflinux-rv2-graphics"))
         self.fake("cage", '''test -z "${UFLINUX_SETUP_LAYOUT:-}"
 test "$*" = "-s -mlast -d -- /usr/bin/uflinux-oobe"
 echo setup''')

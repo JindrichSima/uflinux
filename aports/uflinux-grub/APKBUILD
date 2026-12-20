@@ -1,0 +1,66 @@
+# Maintainer: UFlinux contributors <noreply@example.invalid>
+pkgname=uflinux-grub
+pkgver=2.14
+pkgrel=0
+pkgdesc="Private GRUB tools and platform modules for UFlinux boot media"
+url="https://www.gnu.org/software/grub/"
+arch="x86_64 aarch64 riscv64 ppc64le"
+license="GPL-3.0-or-later"
+depends="grub"
+makedepends="bison flex python3 gawk bsd-compat-headers linux-headers gettext-dev xz-dev"
+options="!strip"
+source="https://ftp.gnu.org/gnu/grub/grub-2.14.tar.xz
+	uflinux-menu.patch"
+builddir="$srcdir/grub-$pkgver"
+_prefix=/usr/lib/uflinux/grub
+
+build() {
+	# Alpine's -fno-plt introduces GOT relocations in freestanding BIOS modules.
+	export CFLAGS="${CFLAGS//-fno-plt/}"
+	local platforms=efi platform target
+	case "$CARCH" in
+	x86_64) platforms="pc efi" ;;
+	ppc64le) platforms=ieee1275 ;;
+	esac
+	for platform in $platforms; do
+		target=$CARCH
+		[ "$platform" != pc ] || target=i386
+		[ "$platform" != ieee1275 ] || target=powerpc
+		mkdir -p "$srcdir/$platform"
+		cd "$srcdir/$platform"
+		"$builddir/configure" --prefix="$_prefix" --target="$target" \
+			--with-platform="$platform" --disable-werror --disable-nls \
+			--disable-grub-mkfont --disable-efiemu --disable-grub-mount --disable-grub-emu
+		# New ELF linkers accept --image-base but offset .text by the ELF
+		# header. The BIOS kernel must begin at precisely 0x9000.
+		make TARGET_IMG_BASE_LDOPT=-Wl,-Ttext
+		make TARGET_IMG_BASE_LDOPT=-Wl,-Ttext DESTDIR="$srcdir/staged" install
+	done
+}
+
+check() {
+	local directory
+	for directory in "$srcdir/staged$_prefix"/lib/grub/*; do
+		test -s "$directory/normal.mod"
+		"$srcdir/staged$_prefix/bin/grub-mkimage" -d "$directory" \
+			-O "${directory##*/}" -p /boot/grub -o "$srcdir/test.img" normal
+	done
+}
+
+package() {
+	local base="$pkgdir$_prefix"
+	mkdir -p "$base/bin" "$base/sbin" "$base/share/grub"
+	cd "$srcdir/staged$_prefix"
+	cp -a lib "$base/"
+	# GRUB loads .mod files. Leave the intermediate debug objects behind.
+	rm -f "$base"/lib/grub/*/*.module "$base"/lib/grub/*/*.exec
+	cp bin/grub-mkrescue bin/grub-mkimage bin/grub-mkstandalone "$base/bin/"
+	cp sbin/grub-install "$base/sbin/"
+	strip "$base"/bin/* "$base"/sbin/*
+	ln -s /usr/share/grub/unicode.pf2 "$base/share/grub/unicode.pf2"
+}
+
+sha512sums="
+5008e3b70072798d2b34301219fe174cc6bcfead40a9ab25fe32f30c62a392ffb7bf2eb629d481f4a6c19c2925324af3f08d7043e62623e746be2d8b3cbd1182  grub-2.14.tar.xz
+da37f48b4100df69c0824d33061d2f7b6984911a30dfba4e6672bcc0bb6fdba7532ac3fc4cb24fa7eda00671d17914f6e5a54a4461c6e9a9878cde9edbd93c85  uflinux-menu.patch
+"

@@ -9,6 +9,8 @@ pub const SESSION_XML: &str = r#"<node><interface name="org.uflinux.Settings1">
 <signal name="Changed"><arg type="s"/></signal>
 </interface></node>"#;
 pub const SYSTEM_XML: &str = r#"<node><interface name="org.uflinux.Settings.System1">
+<method name="SetSignInBackground"><arg type="ay" direction="in"/><arg type="s" direction="out"/></method>
+<method name="ManageUser"><arg type="s" direction="in"/><arg type="h" direction="in"/><arg type="s" direction="out"/></method>
 <method name="Execute"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
 </interface></node>"#;
 

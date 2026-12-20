@@ -527,7 +527,8 @@ class SoftwareTests(unittest.TestCase):
     def test_grub_preserves_stock_and_boots_nvidia_first(self):
         stock = installer.output("sh", str(ROOT / "aports/uflinux/uflinux-boot-menu"), "/vmlinuz-uflinux-x86_64",
                                  "/intel-ucode.img /initramfs-uflinux-x86_64", "", "root=UUID=abc rw", "/grub")
-        cfg = installer.nvidia_menu(stock)
+        cfg = installer.output("sh", str(ROOT / "aports/uflinux/uflinux-boot-menu"), "/vmlinuz-uflinux-x86_64",
+                               "/intel-ucode.img /initramfs-uflinux-x86_64", "", "root=UUID=abc rw", "/grub", "nvidia")
         start, rest = cfg.split("# uflinux-nvidia begin\n")
         nvidia, end = rest.split("# uflinux-nvidia end\n")
         self.assertEqual(start + end, stock)
@@ -539,7 +540,32 @@ class SoftwareTests(unittest.TestCase):
         standard, bypass = nvidia.split("--id uflinux-nvidia-debug", 1)
         self.assertIn("modules=gpu_unlock gpu_unlock.targets=all", standard)
         self.assertNotIn("gpu_unlock", bypass)
-        self.assertNotIn("--hotkey", nvidia)
+        self.assertIn("function uflinux_driver_modes {", nvidia)
+        self.assertIn("menuentry 'Start UFlinux' --id uflinux-nvidia-standard --hotkey=s", nvidia)
+        self.assertNotIn("--hotkey", bypass)
+        self.assertEqual(cfg.count("submenu "), 1)
+        self.assertIn("uflinux_stock 'Start UFlinux (standard kernel)'", end)
+        block = installer.output("sh", str(ROOT / "aports/uflinux/uflinux-boot-menu"), "/vmlinuz-uflinux-nvidia",
+                                 "/intel-ucode.img /initramfs-uflinux-nvidia", "", "root=UUID=abc rw", "/grub",
+                                 "driver-block")
+        self.assertIn(block, cfg)
+
+    def test_driver_menu_keeps_existing_initramfs_modules(self):
+        menu = str(ROOT / "aports/uflinux/uflinux-boot-menu")
+        args = ["/vmlinuz-uflinux-nvidia", "/initramfs-uflinux-nvidia", "",
+                "root=UUID=abc modules=nvme,ahci rw", "/grub"]
+        block = installer.output("sh", menu, *args, "driver-block")
+        kernels = [line.strip() for line in block.splitlines() if line.strip().startswith("linux ")]
+        self.assertEqual(len(kernels), 3)
+        self.assertIn("modules=nvme,ahci,gpu_unlock gpu_unlock.targets=all", kernels[0])
+        for line in kernels:
+            self.assertEqual(line.count("modules="), 1)
+        for line in kernels[1:]:
+            self.assertIn("modules=nvme,ahci", line)
+            self.assertNotIn("gpu_unlock", line)
+        legacy = installer.output("sh", menu, *args, "legacy")
+        self.assertEqual(legacy.count("menuentry 'UFLinux ("), 3)
+        self.assertNotIn("submenu ", legacy)
 
     def test_offline_base_does_not_mount_or_download_extras(self):
         plan = dict(suites=[], nvidia=False)

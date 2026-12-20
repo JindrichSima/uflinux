@@ -322,6 +322,7 @@ pub fn reveal(app: &Rc<App>) {
         let tab = match dest.target {
             "Device profiles" | "Applications" | "Mute output" => "output",
             "Mute microphone" => "input",
+            "Other users" | "Sign-in screen" | "Sign-in background" => "Manage",
             name => name,
         };
         if let Some(child) = tabs.child_by_name(tab)
@@ -425,6 +426,10 @@ mod tests {
             ),
             ("printer", "printing", "Printers"),
             ("wallpaper", "appearance", "Background"),
+            ("login wallpaper", "users", "Sign-in background"),
+            ("edit profile", "users", "My Account"),
+            ("login privacy", "users", "Sign-in screen"),
+            ("administrator", "users", "Other users"),
             ("Sound", "audio", ""),
             ("screen codec", "screen-capture", "Advanced"),
             ("power mode", "power", "Power mode"),

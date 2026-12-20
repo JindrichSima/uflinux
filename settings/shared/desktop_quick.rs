@@ -7,6 +7,14 @@ struct DesktopQuick {
     scroll: gtk::ScrolledWindow,
 }
 
+fn quick_grace() -> u64 {
+    if settings_core::memory::constrained() {
+        20
+    } else {
+        60
+    }
+}
+
 impl App {
     pub fn has_desktop_quick(&self, panel: &str) -> bool {
         self.desktop_quicks.borrow().contains_key(panel)
@@ -43,7 +51,10 @@ impl App {
         };
         self.eviction_pending.set(true);
         let weak = Rc::downgrade(self);
-        let delay = if age >= 60 { 10 } else { 60 - age as u32 };
+        let delay = match quick_grace().saturating_sub(age) {
+            0 => 10,
+            remaining => remaining as u32,
+        };
         glib::timeout_add_seconds_local_once(delay, move || {
             let Some(app) = weak.upgrade() else { return };
             app.eviction_pending.set(false);
@@ -61,12 +72,13 @@ impl App {
             return;
         }
         let mut panels = self.desktop_quicks.borrow_mut();
+        let pressure = settings_core::memory::pressure();
         let newest = panels.values().filter_map(|q| q.hidden).max();
         let expired: Vec<_> = panels
             .iter()
             .filter(|(_, q)| {
                 q.hidden
-                    .is_some_and(|t| Some(t) != newest || t.elapsed().as_secs() >= 60)
+                    .is_some_and(|t| pressure || Some(t) != newest || t.elapsed().as_secs() >= quick_grace())
             })
             .map(|(k, _)| k.clone())
             .collect();

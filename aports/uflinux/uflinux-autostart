@@ -8,7 +8,9 @@ esac
 # D-Bus activated applications need the compositor's environment.
 dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP PILA_SOCKET UFLINUX_COMPOSITOR_PID UFLINUX_RENDERER UFLINUX_SOFTWARE_RENDERING XCURSOR_THEME QT_QPA_PLATFORM
 if [ -n "${DISPLAY:-}" ]; then dbus-update-activation-environment DISPLAY XAUTHORITY; fi
-if [ -n "${GSK_RENDERER:-}" ]; then dbus-update-activation-environment GSK_RENDERER; fi
+for variable in GSK_RENDERER VK_DRIVER_FILES PVR_I_WANT_A_BROKEN_VULKAN_DRIVER; do
+    if printenv "$variable" >/dev/null; then dbus-update-activation-environment "$variable"; fi
+done
 # Start media services alongside the panel. Only media clients wait for them.
 # Avoid a mkdir race between libpulse clients and pipewire-pulse at login.
 (umask 077; mkdir -p "$XDG_RUNTIME_DIR/pulse")

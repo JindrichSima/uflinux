@@ -13,8 +13,8 @@ python3 scripts/preflight.py --arch ppc64le
 ```
 
 `config/sources.lock.json` pins minirootfs hashes, commit archive hashes for the
-vendored sources (aports, ConnMan, gnome-backgrounds, gpu-screen-recorder, the
-Pila and ReGreet), feature choices, and the default source epoch.
+vendored sources (aports, ConnMan, gnome-backgrounds, gpu-screen-recorder and
+Pila), feature choices, and the default source epoch.
 Downloaded files are checked again on every reuse. Alpine's official package
 repositories remain on the named
 stable branch so security revisions can be incorporated. Their resolved package
@@ -66,7 +66,7 @@ restores a cache directory cannot read those files otherwise.
 
 GitHub compiles ten independent origins per architecture. These include `connman`,
 `gpu-screen-recorder`, `musl`, `pila`, `simp1e-cursors`, `uflinux`,
-`uflinux-install`, `uflinux-oobe`, `uflinux-regreet` and `uflinux-settings`, plus
+`uflinux-install`, `uflinux-oobe`, `uflinux-lockscreen` and `uflinux-settings`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
 architecture alone. PR/main builds schedule eleven compile jobs (x86_64 only).
 A release tag or a full-matrix manual run schedules one job per architecture and
@@ -132,7 +132,7 @@ publish gate work unchanged.
 
 ```sh
 python3 scripts/reuse-packages.py --arch x86_64 --version 0.1.0 --list
-python3 scripts/reuse-packages.py --arch x86_64 --version 0.1.0 --package uflinux-regreet
+python3 scripts/reuse-packages.py --arch x86_64 --version 0.1.0 --package uflinux-lockscreen
 ```
 
 `--list` prints the origins that can be reused and writes nothing; `--package`
@@ -170,7 +170,7 @@ the clean-rebuild steps when the fetch produced a complete shard. Every job stil
 uploads a shard, so image assembly is unaffected.
 
 The build produces 43 custom APKs per architecture and 48 on x86_64.
-These include ConnMan (7), Pila (3), musl (5), ReGreet (1), the Simp1e
+These include ConnMan (7), Pila (3), musl (5), uflinux-lockscreen (1), the Simp1e
 cursors (2), gpu-screen-recorder (4), Settings (8), the distribution packages
 (11), `uflinux-install` (1) and `uflinux-oobe` (1).
 The x86_64 extra is the NVIDIA driver origin (five: meta, libraries, utilities,
@@ -218,6 +218,13 @@ and the installer defaults to `hidden` for boots that go straight to the startup
 animation. A caller generating for another root can pass `UFLINUX_MITIGATIONS`
 and `UFLINUX_BOOT_MENU` to supply the target's policy. See
 [Settings](settings.md#cpu-vulnerability-mitigations).
+
+The `uflinux-grub` package builds matching GRUB tools and platform modules
+under `/usr/lib/uflinux/grub`. Its menu viewer activates only when the generated
+configuration sets `uflinux_page`. The `uflinux-defaults` package builds the
+[theme and fonts](bootsplash.md#boot-menu) once for live media, the installer
+and GRUB device images. Rebuilding an image picks up the new viewer and
+assets. Package upgrades leave existing boot partitions in place.
 
 The chroot exposes proc and selected device nodes, but not host sysfs. It is a
 build environment, not a security boundary for hostile source code. GitHub uses
@@ -282,8 +289,8 @@ help reproducibility; byte-for-byte reproducibility is not claimed until two
 clean builds with identical resolved packages have been compared.
 
 The ordinary Rust package builds use `opt-level=s`, eight codegen units, abort-on-panic, and
-dynamically linked Alpine libraries. Settings, the installer and first-boot setup enable fat LTO in
-their APKBUILDs. ReGreet only sets the optimization level. Release builds use
+dynamically linked Alpine libraries. Settings, the installer, first-boot setup and the lock screen enable fat LTO in
+their APKBUILDs. Release builds use
 Cargo's default Rust debug-info level; Alpine still splits any available debug
 symbols into the debug APKs. There is no `target-cpu=native` or host instruction-set tuning.
 

@@ -22,6 +22,7 @@ pub fn fixture() -> Snapshot {
         ("Library", "idle", 48),
     ] {
         s.network.services.push(Service {
+            path: format!("/net/connman/service/wifi_{strength}"),
             name: name.into(),
             state: state.into(),
             strength,

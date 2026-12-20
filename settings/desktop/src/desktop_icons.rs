@@ -613,7 +613,12 @@ impl DesktopIcons {
         let Some(bus) = self.bus.borrow().clone() else {
             return;
         };
-        while self.decoding.get() < if crate::low_memory() { 1 } else { 2 } {
+        let limit = if crate::low_memory() || settings_core::memory::pressure() {
+            1
+        } else {
+            2
+        };
+        while self.decoding.get() < limit {
             let Some(job) = self.thumbnails.borrow_mut().pop_front() else {
                 break;
             };

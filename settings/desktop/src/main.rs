@@ -199,19 +199,5 @@ fn tr(message: &str) -> String {
 }
 
 fn low_memory() -> bool {
-    static LOW: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *LOW.get_or_init(|| {
-        std::env::var("UFLINUX_PREVIEW_LOW_MEMORY").as_deref() == Ok("1")
-            || std::fs::read_to_string("/proc/meminfo")
-                .unwrap_or_default()
-                .lines()
-                .find_map(|line| {
-                    line.strip_prefix("MemTotal:")?
-                        .split_whitespace()
-                        .next()?
-                        .parse::<u64>()
-                        .ok()
-                })
-                .is_some_and(|kb| kb <= 2 * 1024 * 1024)
-    })
+    settings_core::memory::constrained()
 }

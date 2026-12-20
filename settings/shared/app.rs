@@ -129,6 +129,7 @@ pub const PAGES: &[(&str, &str, bool)] = &[
     ("default-apps", mark("Default Applications"), false),
     ("datetime", mark("Date & Time"), true),
     ("language", mark("Language & Region"), false),
+    ("users", mark("Users"), true),
     ("appearance", mark("Appearance"), false),
     ("desktop", mark("Desktop"), false),
     ("tiling", mark("Window Tiling"), false),
@@ -173,7 +174,7 @@ pub fn run() {
         ));
         let css = gtk::CssProvider::new();
         #[cfg(uflinux_adwaita)]
-        let style = include_str!("../app/src/settings.css");
+        let style = concat!(include_str!("setup.css"), include_str!("../app/src/settings.css"));
         #[cfg(not(uflinux_adwaita))]
         let style = "";
         css.load_from_string(&format!(

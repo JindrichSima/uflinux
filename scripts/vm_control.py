@@ -10,7 +10,7 @@ import time
 # exists for upgrades and is deliberately absent from fresh installations.
 DESKTOP_PACKAGES = (
     "uflinux", "uflinux-desktop", "pila", "uflinux-settings", "uflinux-settings-system",
-    "connman", "iwd", "busybox-openrc",
+    "connman", "iwd", "busybox-openrc", "uflinux-lockscreen",
 )
 
 # The console prompt the boot tests wait for before sending a command. The
@@ -287,7 +287,7 @@ def auth_controls(frame, dialog):
 
 
 def greeter_button(frame):
-    """Locate ReGreet's blue Login control in a QEMU PPM frame."""
+    """Locate the blue Sign in or Unlock control in a QEMU PPM frame."""
     magic, dimensions, maximum, pixels = frame.split(b"\n", 3)
     width, height = map(int, dimensions.split())
     if magic != b"P6" or maximum != b"255" or len(pixels) != width * height * 3:

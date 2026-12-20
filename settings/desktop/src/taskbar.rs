@@ -1,15 +1,17 @@
 //! Window grouping and taskbar activation without GUI or compositor ownership.
-use std::collections::HashMap;
+use std::{collections::HashMap, sync::Arc};
 
 pub type WindowId = u64;
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Default, Clone, serde::Serialize, serde::Deserialize, Debug, PartialEq, Eq)]
 pub struct Application {
-    /// Desktop file ID, including `.desktop`.
-    pub desktop_id: String,
+    pub id: String,
+    pub path: Option<std::path::PathBuf>,
     pub name: String,
     pub icon: String,
     pub startup_wm_class: Option<String>,
+    pub description: String,
+    pub new_window: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -43,7 +45,7 @@ pub enum Activation {
 /// An ordered list of favorites and first-seen running applications.
 #[derive(Default)]
 pub struct Taskbar {
-    apps: Vec<Application>,
+    apps: Vec<Arc<Application>>,
     by_name: HashMap<String, usize>,
     pinned: Vec<String>,
     windows: HashMap<WindowId, Window>,
@@ -113,11 +115,11 @@ impl Taskbar {
     }
 
     /// Replace the catalog after a desktop-file change, regrouping existing windows.
-    pub fn set_applications(&mut self, apps: Vec<Application>) {
+    pub fn set_applications(&mut self, apps: Vec<Arc<Application>>) {
         // Resolve desktop IDs before aliases, retaining catalog order on ties.
         self.by_name.clear();
         for (index, app) in apps.iter().enumerate() {
-            self.by_name.entry(key(&app.desktop_id)).or_insert(index);
+            self.by_name.entry(key(&app.id)).or_insert(index);
         }
         for (index, app) in apps.iter().enumerate() {
             if let Some(class) = &app.startup_wm_class {
@@ -146,7 +148,9 @@ impl Taskbar {
         if wanted.is_empty() {
             return None;
         }
-        self.by_name.get(&wanted).map(|&index| &self.apps[index])
+        self.by_name
+            .get(&wanted)
+            .map(|&index| self.apps[index].as_ref())
     }
 
     /// The tracker uses stable unique IDs. Notification bursts can yield
@@ -159,7 +163,7 @@ impl Taskbar {
     fn group(&self, app_id: &str, pinned: bool) -> Group {
         let app = self.app_for(app_id);
         let id = app
-            .map(|item| item.desktop_id.clone())
+            .map(|item| item.id.clone())
             .unwrap_or_else(|| app_id.to_owned());
         Group {
             name: app
@@ -240,13 +244,14 @@ mod tests {
             minimized: false,
         }
     }
-    fn apps() -> Vec<Application> {
-        vec![Application {
-            desktop_id: "nemo.desktop".into(),
+    fn apps() -> Vec<Arc<Application>> {
+        vec![Arc::new(Application {
+            id: "nemo.desktop".into(),
             name: "Files".into(),
             icon: "folder".into(),
             startup_wm_class: Some("NemoWindow".into()),
-        }]
+            ..Default::default()
+        })]
     }
 
     #[test]
@@ -254,7 +259,7 @@ mod tests {
         let mut model = Taskbar::default();
         let mut catalog = apps();
         let mut exact = catalog[0].clone();
-        exact.desktop_id = "nemowindow.desktop".into();
+        Arc::make_mut(&mut exact).id = "nemowindow.desktop".into();
         catalog.push(exact);
         model.set_applications(catalog);
         model.upsert_window(window(1, "NemoWindow", true));

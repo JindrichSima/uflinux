@@ -5,7 +5,7 @@ This desktop draws on the icon theme and default wallpaper selected by the
 Papirus and GNOME's `Dark_Ivy.jpg`. Those assets were third-party artwork used by
 the original distribution, rather than artwork authored by UFLinux.
 
-GTK3, GTK4, ReGreet and Mako select Papirus-Dark from Alpine's signed
+GTK3, GTK4 (including the sign-in screen) and Mako select Papirus-Dark from Alpine's signed
 `papirus-icon-theme` package on x86_64, aarch64 and riscv64. PowerPC defaults to
 Adwaita to fit the live filesystem's inode budget. The desktop shell uses the
 GTK icon theme for its application icons. Personal preferences can override the
@@ -19,7 +19,7 @@ community repositories, and Alpine's 49 scheme subpackages would be wasted
 space. The variant ships as its own `simp1e-cursors-adw-dark` package, which
 depends on the base `simp1e-cursors` package so that selecting the variant also
 pulls the scheme it extends. GTK and GSettings pick it up from the drop-ins
-below. ReGreet uses `cursor_theme_name` and Pila uses the `[cursor]` table in
+below. Pila uses the `[cursor]` table in
 `/etc/xdg/pila/uflinux.toml`.
 
 GTK3 and GTK4 apps use `adw-gtk3-dark` from Alpine's signed `adw-gtk3` package.

@@ -1,11 +1,29 @@
 #!/bin/sh
 set -eu
+# shellcheck source=uflinux-rv2-graphics
+. /usr/libexec/uflinux-rv2-graphics
+
+has_only_simpledrm() (
+    found=no
+    for card in /sys/class/drm/card[0-9]*; do
+        [ -f "$card/dev" ] || continue
+        case "$(readlink "$card/device/driver")" in
+            */simple-framebuffer) found=yes ;;
+            *) exit 1 ;;
+        esac
+    done
+    [ "$found" = yes ]
+)
+
 : "${XDG_RUNTIME_DIR:?A login session is required}"
 original_umask=$(umask)
 umask 077
 dir=${XDG_CONFIG_HOME:-"$HOME/.config"}/pila
 defaults=/etc/xdg/pila/uflinux.toml
 config=$dir/config.toml
+if [ "${UFLINUX_RDS_SESSION:-0}" != 1 ] && rv2_has_framebuffer; then
+    defaults=/etc/xdg/pila/uflinux-rv2.toml
+fi
 export UFLINUX_PILA_DEFAULTS=$defaults UFLINUX_COMPOSITOR_PID=$$
 export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}" XCURSOR_THEME="${XCURSOR_THEME:-simp1e-cursors-adw-dark}"
 # Never source arbitrary shell input as keyboard settings.
@@ -39,13 +57,41 @@ case "${UFLINUX_RDS_SESSION:-0}" in
         set -- "$@" --backend udev
         # Explicit driver choices belong to the user, including in child apps.
         if [ -z "${MESA_LOADER_DRIVER_OVERRIDE:-}${GALLIUM_DRIVER:-}${LIBGL_ALWAYS_SOFTWARE:-}" ]; then
+            ready="$XDG_RUNTIME_DIR/uflinux-compositor-ready"
+            rm -f "$ready"
+            if rv2_has_powervr; then
+                # The HDMI device scans out frames allocated through Mesa's
+                # render-only path. Let Mesa select the driver for that device.
+                if [ "${UFLINUX_PILA_RENDERER:-auto}" != gles ]; then
+                    if (
+                        rv2_enable_powervr
+                        exec sh -c '
+                            export UFLINUX_PILA_ATTEMPT=zink UFLINUX_COMPOSITOR_PID=$$
+                            exec pila "$@"
+                        ' pila "$@"
+                    ); then
+                        exit 0
+                    else
+                        status=$?
+                    fi
+                    [ "$status" = 75 ] && [ ! -e "$ready" ] || exit "$status"
+                fi
+                export UFLINUX_PILA_ATTEMPT=software GALLIUM_DRIVER=llvmpipe
+                export GSK_RENDERER="${GSK_RENDERER:-cairo}"
+                exec pila "$@"
+            fi
+            # With only simpledrm, leave Mesa's GBM driver selection automatic.
+            # Forcing kms_swrast can make EGL reject the framebuffer device.
+            if rv2_has_framebuffer || has_only_simpledrm; then
+                export UFLINUX_PILA_ATTEMPT=software GALLIUM_DRIVER=llvmpipe
+                export GSK_RENDERER="${GSK_RENDERER:-cairo}"
+                exec pila "$@"
+            fi
             case "${UFLINUX_PILA_RENDERER:-auto}" in
                 gles) attempts=gles ;;
                 zink) attempts="zink gles" ;;
                 *) attempts="gles zink" ;;
             esac
-            ready="$XDG_RUNTIME_DIR/uflinux-compositor-ready"
-            rm -f "$ready"
             for driver in $attempts; do
                 if [ "$driver" = zink ]; then
                     if [ ! -r /usr/lib/dri/zink_dri.so ] ||

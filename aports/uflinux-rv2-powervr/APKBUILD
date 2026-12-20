@@ -1,0 +1,69 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=uflinux-rv2-powervr
+pkgver=26.3.2
+pkgrel=0
+pkgdesc="PowerVR Vulkan driver and board firmware for the Orange Pi RV2"
+url="https://mesa3d.org/"
+arch="riscv64"
+license="MIT AND LicenseRef-PowerVR AND LicenseRef-Broadcom"
+depends="mesa-egl mesa-gbm mesa-dri-gallium vulkan-loader linux-firmware-brcm"
+makedepends="meson samurai clang23-dev llvm23-dev libclc-dev spirv-llvm-translator-dev
+	spirv-tools-dev spirv-headers libdrm-dev expat-dev zlib-dev zstd-dev
+	wayland-dev wayland-protocols libdisplay-info-dev py3-mako py3-packaging py3-yaml"
+# The Rogue firmware is an ELF blob for a different processor.
+options="!check !strip"
+
+_rogue=rogue_36.29.52.182_v1.fw
+_nvram=brcmfmac43456-sdio.xunlong,orangepi-rv2.txt
+source="https://archive.mesa3d.org/mesa-26.3.2.tar.xz
+	mesa-powervr-transfer-heap.patch
+	https://gitlab.freedesktop.org/imagination/linux-firmware/-/raw/8a58f81883f7be458daa34e418cc4079f995b279/powervr/rogue_36.29.52.182_v1.fw
+	https://gitlab.freedesktop.org/imagination/linux-firmware/-/raw/8a58f81883f7be458daa34e418cc4079f995b279/LICENSE.powervr
+	rv2-ap6256-nvram.txt::https://raw.githubusercontent.com/dgshue/OpenWrt-RISC/03eae49fba51d47ce40fe486b4e800225c17407c/target/linux/spacemit/base-files/lib/firmware/brcm/brcmfmac43456-sdio.xunlong,orangepi-rv2.txt
+	https://raw.githubusercontent.com/dgshue/OpenWrt-RISC/03eae49fba51d47ce40fe486b4e800225c17407c/target/linux/spacemit/base-files/lib/firmware/brcm/LICENSE.brcm80211
+	uflinux-rv2-powervr.conf"
+builddir="$srcdir/mesa-$pkgver"
+
+build() {
+	export LLVM_CONFIG=/usr/lib/llvm23/bin/llvm-config
+	abuild-meson \
+		--libdir=/usr/lib/uflinux-rv2 \
+		-Dplatforms=wayland -Dvideo-codecs=[] \
+		-Dgallium-drivers=[] -Dvulkan-drivers=imagination \
+		-Dglx=disabled -Degl=disabled -Dgbm=disabled \
+		-Dgles1=disabled -Dgles2=disabled -Dopengl=false \
+		-Dllvm=enabled -Dshared-llvm=enabled -Dvalgrind=disabled \
+		-Dmesa-clc=enabled -Dprecomp-compiler=enabled . output
+	# Prebuild the USC library header before compiling the Vulkan sources.
+	ninja -j "${JOBS:-3}" -C output src/imagination/pco/usclib/pco_usclib.h
+	ninja -j "${JOBS:-3}" -C output src/imagination/vulkan/libvulkan_powervr_mesa.so \
+		src/imagination/vulkan/powervr_mesa_icd.riscv64.json
+}
+
+package() {
+	local icd=output/src/imagination/vulkan/powervr_mesa_icd.riscv64.json
+	grep -Fq '"/usr/lib/uflinux-rv2/libvulkan_powervr_mesa.so"' "$icd"
+	install -Dm755 output/src/imagination/vulkan/libvulkan_powervr_mesa.so \
+		"$pkgdir/usr/lib/uflinux-rv2/libvulkan_powervr_mesa.so"
+	"${STRIP:-strip}" --strip-unneeded "$pkgdir/usr/lib/uflinux-rv2/libvulkan_powervr_mesa.so"
+	install -Dm644 "$icd" "$pkgdir/usr/share/uflinux/powervr/icd.json"
+	install -Dm644 "$srcdir/$_rogue" "$pkgdir/lib/firmware/powervr/$_rogue"
+	install -Dm644 "$srcdir/rv2-ap6256-nvram.txt" "$pkgdir/lib/firmware/brcm/$_nvram"
+	install -Dm644 "$srcdir/uflinux-rv2-powervr.conf" \
+		"$pkgdir/usr/lib/modprobe.d/uflinux-rv2-powervr.conf"
+	install -Dm644 docs/license.rst "$pkgdir/usr/share/licenses/$pkgname/mesa.rst"
+	local license_file
+	for license_file in LICENSE.powervr LICENSE.brcm80211; do
+		install -Dm644 "$srcdir/$license_file" "$pkgdir/usr/share/licenses/$pkgname/$license_file"
+	done
+}
+
+sha512sums="
+5310730e3f3e4b8c258667dc0d38cb363da9ba29898ab20f47616e229817ca023ba6b2e660abf4392f72911e3211320d36ead699d09a615b3316060cbfd3b31a  mesa-26.3.2.tar.xz
+7d6b960cc5894297a300e725b3881df405991afd72b2df6ea4a38b318fbcceac32f146298a9547f7af21f4edba11d204f4598518119aa4d0fd4379097a0642ed  mesa-powervr-transfer-heap.patch
+b815c714a1a9190f2569478da53c0081ed7b068bad4a1c5a8ce55a29655fb5ed19f67470150e1ca85145cf3996759a1c705b862cd0a8043cfc7c80bee80bbe60  rogue_36.29.52.182_v1.fw
+612f7f854f43d40354474b1d409e952e4336f0b4aa1a73c70e28f1449f22b64f82d7536c27c2c778858dda79183fed3a8b050049dbe90746e2a57415c8b3c2c5  LICENSE.powervr
+a66bd35b78274a0af5f59093dec5495c1cacbda1b440e26783746bf9f830242bd0fcb6282d78db63529ad8d3508f3fc57a49f45b19460077b3aa73fc270f4e49  rv2-ap6256-nvram.txt
+345a081c0df701028f7177856881cdba0a4111d11f3b828397fc92a69e87a427d923cf8b8ff5075e3118d94e73726c0a4220c01658b844e8ae1f84b3a74eeba9  LICENSE.brcm80211
+f0f2e1e92669cc0aa2c179f819fd13d1f7929dabf4e71bb99414f742993d8cb5ff5db28746c70fadca911e62f0b31ee91f75d12e542a72558f4e8ec742d24d24  uflinux-rv2-powervr.conf
+"

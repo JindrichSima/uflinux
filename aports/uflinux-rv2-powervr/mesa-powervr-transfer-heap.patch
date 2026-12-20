@@ -1,0 +1,104 @@
+Subject: [PATCH] pvr: allocate transfer preparation data off the stack
+
+Rogue transfer jobs on RISC-V can use roughly 380 KiB of stack for
+the submission data. This overflows the default musl worker stack
+when Zink submits a transfer. Allocate the scratch buffer once per
+job and reuse it across the transfer commands.
+
+diff --git a/src/imagination/vulkan/pvr_arch_job_transfer.c b/src/imagination/vulkan/pvr_arch_job_transfer.c
+--- a/src/imagination/vulkan/pvr_arch_job_transfer.c
++++ b/src/imagination/vulkan/pvr_arch_job_transfer.c
+@@ -5946,17 +5946,19 @@
+ }
+ 
+ static VkResult pvr_queue_transfer(struct pvr_transfer_ctx *ctx,
++                                   struct pvr_transfer_submit *submit,
+                                    struct pvr_transfer_cmd *transfer_cmd,
+                                    struct vk_sync *wait,
+                                    struct vk_sync *signal_sync)
+ {
+    struct pvr_transfer_prep_data *prep_data = NULL;
+    struct pvr_transfer_prep_data *prev_prep_data;
+-   struct pvr_transfer_submit submit = { 0U };
+    bool finished = false;
+    uint32_t pass = 0U;
+    VkResult result;
+ 
++   submit->prep_count = 0;
++
+    /* Transfer queue might decide to do a blit in multiple passes. When the
+     * prepare doesn't set the finished flag this code will keep calling the
+     * prepare with increasing pass. If queued transfers are submitted from
+@@ -5979,7 +5981,7 @@
+ 
+    while (!finished) {
+       prev_prep_data = prep_data;
+-      prep_data = &submit.prep_array[submit.prep_count++];
++      prep_data = &submit->prep_array[submit->prep_count++];
+ 
+       /* Clear down the memory before we write to this prep. */
+       memset(prep_data, 0U, sizeof(*prep_data));
+@@ -6005,17 +6007,17 @@
+          return result;
+ 
+       /* Submit if we have finished the blit or if we are out of prepares. */
+-      if (finished || submit.prep_count == ARRAY_SIZE(submit.prep_array)) {
++      if (finished || submit->prep_count == ARRAY_SIZE(submit->prep_array)) {
+          result = pvr_submit_transfer(ctx,
+-                                      &submit,
++                                      submit,
+                                       wait,
+                                       finished ? signal_sync : NULL);
+          if (result != VK_SUCCESS)
+             return result;
+ 
+          /* Check if we need to reset prep_count. */
+-         if (submit.prep_count == ARRAY_SIZE(submit.prep_array))
+-            submit.prep_count = 0U;
++         if (submit->prep_count == ARRAY_SIZE(submit->prep_array))
++            submit->prep_count = 0U;
+       }
+ 
+       pass++;
+@@ -6029,6 +6031,16 @@
+                                       struct vk_sync *wait_sync,
+                                       struct vk_sync *signal_sync)
+ {
++   /* The prepare array is too large for the default musl worker stack. */
++   struct pvr_transfer_submit *submit = vk_alloc(&ctx->device->vk.alloc,
++                                                sizeof(*submit),
++                                                alignof(struct pvr_transfer_submit),
++                                                VK_SYSTEM_ALLOCATION_SCOPE_COMMAND);
++   if (!submit)
++      return vk_error(ctx->device, VK_ERROR_OUT_OF_HOST_MEMORY);
++
++   VkResult result = VK_SUCCESS;
++
+    list_for_each_entry_safe (struct pvr_transfer_cmd,
+                              transfer_cmd,
+                              sub_cmd->transfer_cmds,
+@@ -6039,7 +6051,6 @@
+        */
+       struct vk_sync *first_cmd_wait_sync = NULL;
+       struct vk_sync *last_cmd_signal_sync = NULL;
+-      VkResult result;
+ 
+       if (list_first_entry(sub_cmd->transfer_cmds,
+                            struct pvr_transfer_cmd,
+@@ -6054,12 +6065,14 @@
+       }
+ 
+       result = pvr_queue_transfer(ctx,
++                                  submit,
+                                   transfer_cmd,
+                                   first_cmd_wait_sync,
+                                   last_cmd_signal_sync);
+       if (result != VK_SUCCESS)
+-         return result;
++         break;
+    }
+ 
+-   return VK_SUCCESS;
++   vk_free(&ctx->device->vk.alloc, submit);
++   return result;
+ }

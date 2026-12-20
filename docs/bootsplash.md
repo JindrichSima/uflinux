@@ -30,12 +30,24 @@ configuration is `/etc/plymouth/plymouthd.conf`.
 
 ## Boot menu
 
-New UEFI live images use the firmware text console for the 30-second menu.
-Legacy BIOS uses the themed menu when supported. Standard keeps the framebuffer
-for Plymouth or selects a 32-bit VBE mode when BIOS GRUB has no graphics terminal.
-Debug and text installation leave Plymouth disabled. GRUB probes COM1 only when
-early platform configuration sets `uflinux_serial=1`. Kernel serial logging
-and serial logins remain available independently.
+GRUB on new images uses the Setup colours, leaf, Dark Ivy wallpaper and
+Ubuntu Nerd Font. The build converts Regular, Bold and Ubuntu Mono to PF2, so the menu
+needs no access to the installed root filesystem. GRUB chooses a compact,
+normal or large layout from the actual framebuffer dimensions and the
+number of available entries. Both BIOS and UEFI can use the graphical menu.
+
+When video setup fails, theme files are unavailable or the screen is
+smaller than 640×480, GRUB offers the same choices on the console. The
+console uses the terminal's own glyphs. Small or limited terminals retain
+GRUB's standard text viewer. GRUB probes COM1 only when early platform
+configuration sets `uflinux_serial=1`. Kernel serial logging and serial
+logins work independently.
+
+Live media shows the menu for 30 seconds. On installed systems the
+[boot menu setting](settings.md#startup-menu) controls visibility.
+The normal boot keeps the framebuffer for Plymouth or selects a 32-bit
+VBE mode on BIOS without a graphics terminal. Debug and text modes
+disable Plymouth.
 
 ## Boot lifecycle and fallback
 

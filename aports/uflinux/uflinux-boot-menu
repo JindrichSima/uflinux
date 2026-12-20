@@ -53,9 +53,94 @@ boot_arguments() {
 	esac
 }
 
+# Keep the mode IDs stable. GRUB classes select icons independently of titles.
+grub_entry() {
+	local mode="$1" label="$2" driver="${3-}" key icon title word args="" modules=""
+	case "$mode" in
+	standard) key=s; icon=desktop ;;
+	debug) key=d; icon=debug ;;
+	tty|text-installer) key=t; icon=terminal ;;
+	esac
+	title="'$label'"
+	# The GRUB interpreter expands the runtime titles.
+	# shellcheck disable=SC2016
+	case "$label" in
+	@title) title='"$1"' ;;
+	@debug) title='"$debug_title"' ;;
+	@tty) title='"$tty_title"' ;;
+	esac
+	if [ "$driver" = nvidia- ]; then
+		key=""
+		if [ "$mode" = standard ]; then
+			key=" --hotkey=s"
+			# Preserve any modules the stock kernel already requested.
+			for word in $options; do
+				case "$word" in
+				modules=*) modules="${word#modules=}" ;;
+				*) args="$args $word" ;;
+				esac
+			done
+		fi
+	else
+		key=" --hotkey=$key"
+	fi
+	printf 'menuentry %s --id uflinux-%s%s%s --class %s {\n' "$title" "$driver" "$mode" "$key" "$icon"
+	if [ "$mode" = standard ]; then
+		cat <<'VIDEO'
+    if [ "$grub_platform" = pc ]; then
+        if [ "$uflinux_gfx" = 1 ]; then
+            set gfxpayload=keep
+        else
+            insmod all_video
+            set gfxpayload=1024x768x32,800x600x32,640x480x32,auto,text
+        fi
+    elif [ "$grub_platform" = efi ]; then
+        set gfxpayload=keep
+    fi
+VIDEO
+	fi
+	[ -z "$dtb" ] || printf '    devicetree %s\n' "$dtb"
+	if [ "$driver$mode" = nvidia-standard ]; then
+		args="$(boot_arguments "$mode" "$args") modules=${modules:+$modules,}gpu_unlock gpu_unlock.targets=all"
+	else
+		args=$(boot_arguments "$mode" "$options")
+	fi
+	printf '    linux %s %s\n    initrd %s\n}\n' "$kernel" "$args" "$initrds"
+}
+
+# A single removable block supplies the default and registers a function
+# for its two recovery entries. The stock configuration stays byte-identical.
+nvidia_entries() {
+	local kernel="$1" initrds="$2" dtb="" options="$3"
+	echo '# uflinux-nvidia begin'
+	echo 'set uflinux_nvidia=1'
+	echo 'export uflinux_nvidia'
+	grub_entry standard 'Start UFlinux' nvidia-
+	echo 'function uflinux_driver_modes {'
+	grub_entry debug 'Debug mode (NVIDIA)' nvidia-
+	grub_entry tty 'Console only (NVIDIA)' nvidia-
+	echo '}'
+	echo '# uflinux-nvidia end'
+}
+
+grub_firmware() {
+	cat <<'FIRMWARE'
+if [ "$grub_platform" = efi ]; then
+    if fwsetup --is-supported; then
+        menuentry 'UEFI firmware' --id firmware --class firmware { fwsetup; }
+    fi
+fi
+FIRMWARE
+}
+
 grub_menu() {
-	local kernel="$1" initrds="$2" dtb="$3" options="$4" dir="$5" mode hotkey visible modes="$boot_modes"
+	local kernel="$1" initrds="$2" dtb="$3" options="$4" dir="$5" mode visible modes="$boot_modes"
 	local variant="${6:-installed}" timeout=5
+	if [ "$variant" = legacy ]; then
+		# Settings still supports pre-submenu boot partitions.
+		for mode in $boot_modes; do grub_entry "$mode" "UFLinux ($(boot_label "$mode"))"; done
+		return
+	fi
 	if [ "$variant" = live ]; then
 		modes='standard debug text-installer'
 		visible=1
@@ -85,59 +170,83 @@ CONFIG
 		printf '%s\n' '    set timeout_style=menu'
 	fi
 	cat <<CONFIG
-    if [ "\$grub_platform" = efi -a "$variant" = live ]; then
-        terminal_input --append console
-        terminal_output --append console
-    else
-        set gfxmode=1024x768x32,800x600x32,640x480x32,auto
-        if loadfont (\$root)$dir/themes/uflinux/Ubuntu.pf2; then
-            insmod all_video
-            insmod png
-            insmod gfxmenu
+    set uflinux_page=main
+    export uflinux_page
+    set ui=(\$root)$dir/themes/uflinux
+    set gfxterm_font="UbuntuMono Nerd Font Regular 16"
+    export gfxterm_font
+    set gfxmode=auto,1024x768x32,800x600x32,640x480x32
+    if [ -f \$ui/normal-main-3.txt -a -f \$ui/ivy.jpg -a -f \$ui/fonts.cfg ]; then
+        source \$ui/fonts.cfg
+        if [ "\$ui_ready" = 1 ]; then
             if terminal_output --append gfxterm; then
                 set uflinux_gfx=1
+                export uflinux_gfx
                 terminal_output --remove console
-                set theme=(\$root)$dir/themes/uflinux/theme.txt
+                set theme=\$ui
                 export theme
             fi
         fi
     fi
 fi
 CONFIG
-	for mode in $modes; do
-		case "$mode" in standard) hotkey=s ;; debug) hotkey=d ;; tty|text-installer) hotkey=t ;; esac
-		printf "menuentry 'UFLinux (%s)' --id uflinux-%s --hotkey=%s {\n" "$(boot_label "$mode")" "$mode" "$hotkey"
-		if [ "$mode" = standard ]; then
-			cat <<'VIDEO'
-    if [ "$grub_platform" = pc ]; then
-        if [ "$uflinux_gfx" = 1 ]; then
-            set gfxpayload=keep
-        else
-            insmod all_video
-            set gfxpayload=1024x768x32,800x600x32,640x480x32,auto,text
-        fi
-    elif [ "$grub_platform" = efi ]; then
-        set gfxpayload=keep
-    fi
-VIDEO
+	case "$variant" in
+	live)
+		for mode in $modes; do
+			case "$mode" in
+			standard) grub_entry standard 'Try or install UFlinux' ;;
+			debug) grub_entry debug 'Debug mode' ;;
+			text-installer) grub_entry text-installer 'Text installer' ;;
+			esac
+		done
+		grub_firmware
+		;;
+	*)
+		if [ "$variant" = nvidia ]; then
+			nvidia_entries /vmlinuz-uflinux-nvidia "${initrds%/*}/initramfs-uflinux-nvidia" "$options"
 		fi
-		[ -z "$dtb" ] || printf '    devicetree %s\n' "$dtb"
-		printf '    linux %s %s\n    initrd %s\n}\n' "$kernel" "$(boot_arguments "$mode" "$options")" "$initrds"
-	done
+		echo '# uflinux-primary'
+		echo 'function uflinux_stock {'
+		grub_entry standard '@title'
+		cat <<'ADVANCED'
+}
+if [ "$uflinux_nvidia" != 1 ]; then
+    uflinux_stock 'Start UFlinux'
+fi
+submenu 'Advanced options' --id uflinux-advanced --hotkey=a --class advanced {
+    set uflinux_page=advanced
+    if [ "$uflinux_nvidia" = 1 ]; then
+        uflinux_stock 'Start UFlinux (standard kernel)'
+        set debug_title='Debug mode (standard kernel)'
+        set tty_title='Console only (standard kernel)'
+    else
+        set debug_title='Debug mode'
+        set tty_title='Console only'
+    fi
+ADVANCED
+		grub_entry debug '@debug'
+		grub_entry tty '@tty'
+		# shellcheck disable=SC2016
+		echo '    if [ "$uflinux_nvidia" = 1 ]; then uflinux_driver_modes; fi'
+		;;
+	esac
 	cat <<CONFIG
-if [ "\$grub_platform" = efi ]; then
-    if fwsetup --is-supported; then
-        menuentry 'UEFI Firmware Settings' --id firmware { fwsetup; }
+if [ -f $dir/memtest86plus ]; then
+    if [ "\$grub_platform" = efi ]; then
+        menuentry 'Test memory (Memtest86+)' --id memtest --hotkey=m --class memory { chainloader $dir/memtest86plus; }
+    elif [ "\$grub_platform" = pc ]; then
+        menuentry 'Test memory (Memtest86+)' --id memtest --hotkey=m --class memory { linux16 $dir/memtest86plus; }
     fi
-    if [ -f $dir/memtest86plus ]; then
-        menuentry 'Memtest86+' --id memtest --hotkey=m { chainloader $dir/memtest86plus; }
-    fi
-elif [ "\$grub_platform" = pc -a -f $dir/memtest86plus ]; then
-    menuentry 'Memtest86+' --id memtest --hotkey=m { linux16 $dir/memtest86plus; }
 fi
 CONFIG
+	[ "$variant" = live ] || echo '}'
+	[ "$variant" = live ] || grub_firmware
 }
 
 if [ "${0##*/}" = uflinux-boot-menu ]; then
-	grub_menu "$@"
+	if [ "${6-}" = driver-block ]; then
+		nvidia_entries "$1" "$2" "$4"
+	else
+		grub_menu "$@"
+	fi
 fi
