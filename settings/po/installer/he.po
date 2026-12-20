@@ -72,6 +72,9 @@ msgstr "משתני UEFI אינם זמינים"
 msgid "Preparing storage"
 msgstr "מכינה אחסון"
 
+msgid "Invalid home path"
+msgstr "נתיב הבית אינו תקין"
+
 msgid "Invalid target path"
 msgstr "נתיב יעד לא תקין"
 
@@ -229,6 +232,9 @@ msgstr "הסיסמה אינה תקינה"
 
 msgid "Could not inspect disks."
 msgstr "לא ניתן לבחון את הכוננים."
+
+msgid "Incompatible installer backend"
+msgstr "צד השרת של המתקין אינו תואם"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ההתקנה נכשלה. ייתכן שהיעד אינו שלם."
@@ -957,6 +963,9 @@ msgstr ""
 "לאחר שמירה, סרוק והתחבר באמצעות רשימת ההתחברויות. ConnMan ינהל את ההתחברות; "
 "iwd קורא את הפרופיל המוגן."
 
+msgid "Invalid Settings reply"
+msgstr "תשובה בלתי־תקפה מההגדרות"
+
 msgid "Cannot encode system operation"
 msgstr "לא ניתן לקרוא את התצורה"
 
@@ -977,6 +986,9 @@ msgstr "רשימת חיבורי VPN לא תקינה"
 
 msgid "Invalid ConnMan connection list"
 msgstr "רשימת חיבורי VPN לא תקינה"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "אין התקן אלחוטי זמין. נא לבדוק את מתג החומרה או את התוכנה הקשיחה."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "יש להפעיל את Wi-Fi לפני הסריקה"
@@ -1008,6 +1020,51 @@ msgstr "לאף תצוגה מחוברת אין מצב ניתן לשימוש"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "רווחי החלונות חייבים להיות בין 0 ל־128 פיקסלים"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "חיפוש שירותי Bluetooth דורש את sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "התקן ה־Bluetooth אינו זמין עוד"
+
+msgid "Device did not advertise a control channel"
+msgstr "ההתקן לא אישר את השינוי."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth אינו זמין"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth אינו זמין"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "התקן ה־Bluetooth אינו זמין עוד"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "תם הזמן המוקדם להמתנה לתגובת ההתקן"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "לא התקבלה תגובה מזוהה מההתקן"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth אינו זמין"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "פקד Bluetooth אינו נתמך"
+
+msgid "Device control channel is busy"
+msgstr "פג הזמן שהוקצב לבקרות המכשיר"
+
+msgid "Could not connect to the device control channel"
+msgstr "לא ניתן להתחבר לערוץ הבקרה של ההתקן"
+
+msgid "Timed out waiting for earbud status"
+msgstr "תם הזמן המוקדם להמתנה למצב האוזניות"
+
+msgid "No valid earbud status received"
+msgstr "לא התקבל מצב תקין של אוזניות"
+
+msgid "Earbuds did not confirm the change"
+msgstr "ההתקן לא אישר את השינוי."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "יש לבחור חיסכון בחשמל, מאוזן או ביצועים"
 
@@ -1020,16 +1077,64 @@ msgstr "יש לבחור הצגה או הסתרה לתפריט האתחול"
 msgid "Choose boot_menu menu or hidden"
 msgstr "יש לבחור ב־boot_menu את menu או hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "הגדרות האתחול תפוסות"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf אינו זמין"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "הרשת הנסתרת לא נמצאה. יש לבדוק את שמה, את האות ואת מצב הרדיו, ולסרוק שוב."
+msgstr ""
+"הרשת הנסתרת לא נמצאה. יש לבדוק את שמה, את האות ואת מצב הרדיו, ולסרוק שוב."
 
 msgid "VPN is unavailable"
 msgstr "השמע אינו זמין"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · קישוריות מוגבלת"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "מתחבר אל {name}"
+
+msgid "Audio unavailable"
+msgstr "השמע אינו זמין"
+
+msgid "Sound muted"
+msgstr "צליל"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "עצמת קול {volume}٪"
+
+msgid "External power"
+msgstr "הזנה חיצונית"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "סוללה {percent}٪ · בטעינה"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "סוללה {percent}٪ · בפריקה"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "סוללה {percent}٪ · טעונה במלואה"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "סוללה {percent}٪ · לא נטענת"
+
+msgid "Battery level unavailable"
+msgstr "רמת הסוללה אינה זמינה"
 
 msgid "Incomplete split"
 msgstr "פיצול לא שלם"
@@ -1045,6 +1150,30 @@ msgstr "פריסה יכולה להכיל עד 12 אריחים"
 
 msgid "Unexpected extra tiles"
 msgstr "אריחים עודפים בלתי צפויים"
+
+msgid "Halves"
+msgstr "חצאים"
+
+msgid "Wide left"
+msgstr "רחב משמאל"
+
+msgid "Wide right"
+msgstr "עליון ימני"
+
+msgid "Thirds"
+msgstr "שלישים"
+
+msgid "Focus"
+msgstr "מיקוד"
+
+msgid "Quarters"
+msgstr "מדפסות"
+
+msgid "Stacked right"
+msgstr "נערם מימין"
+
+msgid "Stacked left"
+msgstr "ברירת המחדל של המערכת הבסיסית"
 
 msgid "Invalid activation sensitivity"
 msgstr "רגישות הפעלה לא תקינה"
@@ -1196,11 +1325,41 @@ msgstr "זו אינה פעולת VPN"
 msgid "Boot configuration is busy"
 msgstr "הגדרות האתחול תפוסות"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "מחלק ההעלאה לא נמצא, או שהוא מעוגן לקריאה בלבד"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "רשומות ההעלאה חלוקות בעניין הגדרת הצמצום"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "רשומות ההעלאה אינן מזכירות צמצומי מעבד"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "הליבה הפועלת הופעלה ללא הגדרת צמצום"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "רשומות ההעלאה חלוקות בעניין תפריט ההעלאה"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "רשומות ההעלאה נכתבו לפני שהתפריט יכול היה להיות מוסתר"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "רשומות ההעלאה אינן רושמות הגדרת תפריט העלאה"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "לא נמצאו רשומות אתחול במחיצת האתחול"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "ההתקן לא קיבל את ההעברה"
+
 msgid "This boot loader has no menu to show"
 msgstr "למנהל האתחול הזה אין תפריט להצגה"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "ההתקן לא קיבל את ההעברה"
+
+msgid "The boot partition is missing"
+msgstr "מחיצת ההעלאה חסרה"
 
 msgid "Monitor worker is unavailable"
 msgstr "תהליך המסך נכשל"
@@ -1217,6 +1376,9 @@ msgstr "תהליך המסך נכשל"
 msgid "Invalid monitor worker response"
 msgstr "תגובת אימות לא תקינה"
 
+msgid "The monitor did not respond in time"
+msgstr "הצג לא הגיב בזמן"
+
 msgid "Monitor hardware access requires root"
 msgstr "גישה לחומרת המסך דורשת root"
 
@@ -1225,6 +1387,11 @@ msgstr "המצב אינו תקין"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "המסך החזיר טווח בהירות לא תקין"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "הצג לא החזיר רשימת יכולות מלאה. פקדים רגילים נבדקים ישירות."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "המסך לא חושף פקד ניתן לכתיבה עבור תכונה זו"
@@ -1252,6 +1419,9 @@ msgstr "שירות ההגדרות כבר פועל"
 
 msgid "PC setup is not pending"
 msgstr "הגדרת המחשב אינה ממתינה"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "לא ניתן לקרוא את פרופיל המסך"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "הכנת ה־initramfs של NVIDIA דורשת root ב־x86_64"
@@ -1283,11 +1453,26 @@ msgstr "רשומות האתחול אינן נראות כהגדרה של UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "מחולל תפריט האתחול לא יצר רשומות"
 
+msgid "The package database is unreadable"
+msgstr "מאגר החבילות בלתי־קריא"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "לא נמצאה רשומת האתחול NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "רשומות האתחול של NVIDIA מכילות יעד שחרור GPU לא תקין"
+
+msgid "The GPU unlock module is inactive"
+msgstr "מודול פתיחת הנעילה של ה־GPU לא פעיל"
+
+msgid "The GPU unlock module did not load"
+msgstr "מודול פתיחת הנעילה של ה־GPU לא נטען"
+
+msgid "The kernel log could not be read"
+msgstr "לא ניתן לקרוא את רשומות האתחול."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "הליבה לא דיווחה על פתיחת נעילה עבור ה־GPU הזה"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "לא מוגדר כלל הרשאה עבור פעולה זו"
@@ -1297,6 +1482,15 @@ msgstr "הרשאת המנהל נדחתה או בוטלה"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "שירות המערכת חייב להיות מופעל ב־D-Bus כ־root"
+
+msgid "Invalid request"
+msgstr "בקשה בלתי־תקפה"
+
+msgid "Request too large or service busy"
+msgstr "הבקשה גדולה מדי"
+
+msgid "Unknown typed operation"
+msgstr "פעולה מוקלדת לא ידועה"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "יש להשבית זמן אוטומטי לפני קביעת השעון"
@@ -1315,6 +1509,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "פעולה לא ידועה"
+
+msgid "System worker failed"
+msgstr "עובד המערכת נכשל"
 
 msgid "Choose an installed IANA timezone"
 msgstr "יש לבחור אזור זמן IANA מותקן"
@@ -1423,9 +1620,6 @@ msgstr "התקנת UFlinux במחשב זה"
 
 #~ msgid "Refresh"
 #~ msgstr "רענון"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "מחיצת ההפעלה חייבת להיות FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC דורש מחיצת הפעלה PReP"

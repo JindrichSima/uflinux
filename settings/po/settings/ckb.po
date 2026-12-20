@@ -627,6 +627,9 @@ msgstr "نەرمەکاڵا"
 msgid "Graphics"
 msgstr "گرافیک"
 
+msgid "Distribution"
+msgstr "دابەشکردن"
+
 msgid "Distribution version"
 msgstr "وەشانی بڵاوکراوە"
 
@@ -1269,6 +1272,51 @@ msgstr "ڕێکخستنەکانی گەڕان"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "بۆشایی پەنجەرەکان دەبێت لە نێوان 0 و 128 پیکسڵ بێت"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "گەڕان بۆ خزمەتگوزاری بلوتوس sdptool دەوێت"
+
+msgid "Bluetooth service lookup failed"
+msgstr "ئامێری Bluetooth چیتر بەردەست نییە"
+
+msgid "Device did not advertise a control channel"
+msgstr "ئامێر گۆڕانکارییەکەی پشتڕاستنەکردەوە."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth بەردەست نییە"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth بەردەست نییە"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "ئامێری Bluetooth چیتر بەردەست نییە"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "کاتی چاوەڕوانی بۆ وەڵامی ئامێر تەواو بوو"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "هیچ وەڵامێکی ناسراوی ئامێر نییە"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth بەردەست نییە"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "کۆنترۆڵی Bluetooth ی پشتگیری نەکراو"
+
+msgid "Device control channel is busy"
+msgstr "کاتی کۆنترۆڵەکانی ئامێر تەواو بوو"
+
+msgid "Could not connect to the device control channel"
+msgstr "نەتوانرا بەستراوەتەوە بە کەناڵی کۆنترۆڵی ئامێر"
+
+msgid "Timed out waiting for earbud status"
+msgstr "کاتی چاوەڕوانی بۆ دۆخی گوێچکە تەواو بوو"
+
+msgid "No valid earbud status received"
+msgstr "دۆخی دروستی گوێچکە وەرنەگیرا"
+
+msgid "Earbuds did not confirm the change"
+msgstr "ئامێر گۆڕانکارییەکەی پشتڕاستنەکردەوە."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1396,6 +1444,9 @@ msgstr "پیشاندان یان شاردنەوەی پێڕستی بووت هەڵ�
 msgid "Choose boot_menu menu or hidden"
 msgstr "بۆ boot_menu، menu یان hidden هەڵبژێرە"
 
+msgid "Boot configuration has not been read yet"
+msgstr "ڕێکخستنی بووت سەرقاڵە"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "دووبارە پێکردنەوە"
@@ -1405,6 +1456,9 @@ msgstr "داخستن"
 
 msgid "Cannot encode system operation"
 msgstr "کارگێڕی سیستەم ناتوانرێت کۆد بکرێت"
+
+msgid "Invalid system reply"
+msgstr "وەڵامی نادروستی سیستەم"
 
 msgid "This Computer"
 msgstr "ئەم کۆمپیوتەرە"
@@ -1442,14 +1496,23 @@ msgstr "پێشکەشکردنی OpenDocument"
 msgid "Request too large"
 msgstr "داواکاری زۆر گەورەیە"
 
+msgid "Invalid typed system request"
+msgstr "داواکاری نووسراوی سیستەمی نادروست"
+
 msgid "Missing value"
 msgstr "بەهای ون"
+
+msgid "Invalid value"
+msgstr "بەهای نادروست"
 
 msgid "Choose on or off"
 msgstr "هەڵبژێرە لەسەر یان کوژێنەرەوە"
 
 msgid "Specify a Bluetooth device path"
 msgstr "ڕێڕەوی Bluetooth ئامێر دیاری بکە"
+
+msgid "Invalid state"
+msgstr "دۆخی نادروست"
 
 msgid "Missing control"
 msgstr "کۆنترۆڵی ون"
@@ -1470,6 +1533,9 @@ msgstr "بەکارهێنان: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "بەکارهێنان: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "داواکاری نووسراوی نادروست"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1483,6 +1549,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "سێشنی D-Busی بەکارهێنەر بەردەست نییە"
+
+msgid "Applications could not be loaded"
+msgstr "نەتوانرا ئەپلیکەیشنەکان باربکرێن"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3359,8 +3428,14 @@ msgstr "سەرچاوە سنووری پێشبینینی بیرگەی کەم دە�
 msgid "Unsupported capture format"
 msgstr "فۆرماتی گرتن پشتگیری ناکرێت"
 
+msgid "Capture stopped"
+msgstr "گرتن وەستا"
+
 msgid "Cannot allocate capture buffer"
 msgstr "ناتوانرێت بافێری گرتن دابەزێنرێت"
+
+msgid "Capture failed"
+msgstr "گرتن سەرکەوتوو نەبوو"
 
 msgid "Cannot map capture buffer"
 msgstr "ناتوانرێت بافێری گرتن نەخشە بکرێت"
@@ -3423,9 +3498,6 @@ msgstr "چەسپاندن بە باڵی ئەرک"
 
 msgid "Open containing folder"
 msgstr "کراوەی ڕوومارەکەی بکەرەوە"
-
-msgid "Applications could not be loaded"
-msgstr "نەتوانرا ئەپلیکەیشنەکان باربکرێن"
 
 msgid "Searching…"
 msgstr "گەڕان..."
@@ -3503,6 +3575,21 @@ msgstr "بەڕێوەبەری سێشن بەردەست نییە"
 msgid "Action could not be completed"
 msgstr "نەتوانرا کردارەکە تەواو بکرێت"
 
+msgid "Bass Up"
+msgstr "بیس بەرزکردنەوە"
+
+msgid "Bass Off"
+msgstr "بیس کوژاوەتەوە"
+
+msgid "Voice"
+msgstr "دەنگ"
+
+msgid "Heavy"
+msgstr "قورس"
+
+msgid "Classic"
+msgstr "کلاسیک"
+
 msgid "Invalid address"
 msgstr "ناونیشانی نادروست"
 
@@ -3515,6 +3602,66 @@ msgstr "هیچ نامەیەکی Samsung هاوتا نییە"
 msgid "No recognized device response"
 msgstr "هیچ وەڵامێکی ناسراوی ئامێر نییە"
 
+msgid "Left"
+msgstr "چەپ"
+
+msgid "Right"
+msgstr "ڕاست"
+
+msgid "Case"
+msgstr "قوتوو"
+
+msgid "Bass boost"
+msgstr "بەرزکردنەوەی بیس"
+
+msgid "Smooth"
+msgstr "نەرم"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Clear"
+msgstr "پاککردنەوە"
+
+msgid "Treble boost"
+msgstr "بەرزکردنەوەی تێز"
+
+msgid "Custom"
+msgstr "دڵخواز"
+
+msgid "Noise control with one earbud"
+msgstr "کۆنترۆڵی ژاوەژاو بە یەک گوێچکە"
+
+msgid "Ambient level"
+msgstr "ئاستی دەنگی دەوروبەر"
+
+msgid "Voice detect"
+msgstr "دۆزینەوەی دەنگ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "بەردەبوونەوە دوای"
+
+msgid "Pause when removed"
+msgstr "وەستانی کاتێک لایبردا"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "دۆزینەوەی زەنگ"
+
+msgid "Ambient sound during calls"
+msgstr "دەنگی دەوروبەر لەکاتی پەیوەندییەکاندا"
+
+msgid "Calls"
+msgstr "پەیوەندییەکان"
+
+msgid "Seamless connection"
+msgstr "پەیوەندی بێ درزی"
+
+msgid "General"
+msgstr "گشتی"
+
+msgid "Neck stretch reminder"
+msgstr "بیرخستنەوەی درێژکردنی مل"
+
 msgid "Firmware"
 msgstr "نەرمەکاڵای ناوخۆیی"
 
@@ -3526,6 +3673,9 @@ msgstr "فەرمانی پشتگیری نەکراو"
 
 msgid "Unsupported value"
 msgstr "بەهای پشتگیری نەکراو"
+
+msgid "Sound through"
+msgstr "دەنگ لە ڕێگەی"
 
 msgid "Battery read rejected"
 msgstr "خوێندنەوەی پاتری ڕەتکرایەوە"
@@ -3542,14 +3692,66 @@ msgstr "دەوروبەر"
 msgid "Active noise filter"
 msgstr "پاڵاوتەی چالاکی دەنگ"
 
+msgid "Earbud battery"
+msgstr "پاتری گوێچکە"
+
 msgid "earbud"
 msgstr "گوێکێش"
 
 msgid "Unknown codec"
 msgstr "کۆدێکی نەناسراو"
 
+msgid "Automatic ear detection"
+msgstr "دۆزینەوەی ئاویزە بەخۆکارانە"
+
+msgid "Noise control with one AirPod"
+msgstr "کۆنترۆڵی ژاوەژاو بە یەک AirPod"
+
+msgid "Swipe to change volume"
+msgstr "ببزلێنە بۆ گۆڕینی ئاستی دەنگ"
+
+msgid "Personalized volume"
+msgstr "ئاستی دەنگی کەسی"
+
+msgid "Conversation awareness"
+msgstr "ئاگایی لە گفتوگۆ"
+
+msgid "Adaptive"
+msgstr "خۆگونجاو"
+
 msgid "Noise control"
 msgstr "کۆنترۆڵی دەنگ"
+
+msgid "Press speed"
+msgstr "خێرایی پەستان"
+
+msgid "Default"
+msgstr "بنەڕەت"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "هێواشتر"
+
+msgid "Slowest"
+msgstr "هێواشترین"
+
+msgid "Hold duration"
+msgstr "ماوەی پەستان"
+
+msgid "Shorter"
+msgstr "کورتتر"
+
+msgid "Shortest"
+msgstr "کورتترین"
+
+msgid "Swipe length"
+msgstr "درێژی پاڵسان"
+
+msgid "Longer"
+msgstr "درێژتر"
+
+msgid "Longest"
+msgstr "درێژترین"
 
 msgid "Adaptive reduction"
 msgstr "کەمکردنەوەی گونجاو"
@@ -3560,11 +3762,83 @@ msgstr "ڕێکخستنی پشتگیری نەکراو"
 msgid "Unknown control"
 msgstr "کۆنترۆڵی نەزانراو"
 
+msgid "Quiet"
+msgstr "هێمن"
+
+msgid "Aware"
+msgstr "ئاگادار"
+
 msgid "Listening mode"
 msgstr "دۆخی گوێگرتن"
 
+msgid "Never"
+msgstr "هەرگیز"
+
+msgid "1 hour"
+msgstr "١ کاتژمێر"
+
+msgid "Still"
+msgstr "جێگیر"
+
+msgid "Voice prompts"
+msgstr "ئاگادارکردنەوە دەنگییەکان"
+
+msgid "Standby timer"
+msgstr "کاتژمێری چاوەڕوانی"
+
+msgid "Multipoint"
+msgstr "فرە خاڵ"
+
+msgid "Immersive audio"
+msgstr "دەنگی پوختە"
+
+msgid "Touch controls"
+msgstr "کۆنترۆڵەکانی لێدان"
+
+msgid "Single pinch"
+msgstr "یەک پەستان"
+
+msgid "Double pinch"
+msgstr "پەستانەوەی دووجار"
+
+msgid "Triple pinch"
+msgstr "پەستانەوەی سێجار"
+
+msgid "Pinch and hold"
+msgstr "پەستان و ڕاگرتن"
+
+msgid "Double pinch during calls"
+msgstr "پەستانەوەی دووجار لەکاتی پەیوەندییەکاندا"
+
+msgid "Hold during calls"
+msgstr "پەستان لەکاتی پەیوەندییەکاندا"
+
+msgid "Volume swipe"
+msgstr "پاڵسانی دەنگ"
+
+msgid "Gestures"
+msgstr "جوڵەکان"
+
+msgid "360 audio"
+msgstr "دەنگی ٣٦٠"
+
+msgid "Head tracking"
+msgstr "شوێنکەوتنی سەر"
+
+msgid "Voice boost"
+msgstr "بەرزکردنەوەی دەنگ"
+
+msgid "Volume normalization"
+msgstr "ئاساییکردنەوەی قەبارەی دەنگ"
+
 msgid "Ear tip fit"
 msgstr "گونجانی سەری گوێکێش"
+
+msgid "Left fit"
+msgstr "گونجانی چەپ"
+
+msgid "Right fit"
+msgstr "گونجانی ڕاست"
 
 msgid "Adjust tip"
 msgstr "سەری گوێکێش ڕێک بخە"
@@ -3576,8 +3850,20 @@ msgstr "باش"
 msgid "Test failed"
 msgstr "تاقیکردنەوەکە سەرکەوتوو نەبوو"
 
+msgid "Ring briefly"
+msgstr "زەنگێکی کورت"
+
+msgid "Stop"
+msgstr "وەستان"
+
 msgid "Find earbuds"
 msgstr "گوێکێشەکان بدۆزەرەوە"
+
+msgid "Low latency"
+msgstr "دواکەوتنی کەم"
+
+msgid "Spatial audio"
+msgstr "دەنگی بۆشایی"
 
 msgid "Malformed GATT tree"
 msgstr "درەختی GATTی هەڵە"
@@ -3627,6 +3913,15 @@ msgstr "باتریی کاتژمێر"
 msgid "Speaker battery"
 msgstr "باتریی بڵندگۆ"
 
+msgid "Main"
+msgstr "ئاسایی"
+
+msgid "Bass Boost"
+msgstr "زیادکردنی بیس"
+
+msgid "Flat"
+msgstr "تەخت"
+
 msgid "Unknown preset"
 msgstr "پێشکۆکراوەیەکی نەزانراو"
 
@@ -3636,11 +3931,23 @@ msgstr "یەکسانکەرەوەی دەنگ"
 msgid "Supported"
 msgstr "پاڵپشتکراوە"
 
+msgid "Ring"
+msgstr "زەنگ"
+
 msgid "Find device"
 msgstr "ئامێر بدۆزەرەوە"
 
+msgid "Sync"
+msgstr "هاوکاتکردن"
+
 msgid "Watch time"
 msgstr "کاتی کاتژمێر"
+
+msgid "Model"
+msgstr "مۆدێل"
+
+msgid "Manufacturer"
+msgstr "دامەزراوە"
 
 msgid "HID++ request timed out"
 msgstr "داوای HID++ کاتەکەی تەواو بوو"
@@ -3661,17 +3968,90 @@ msgstr "DPI ڕەتکرایەوە"
 msgid "Pointer DPI"
 msgstr "DPIی نیشاندەر"
 
+msgid "Middle"
+msgstr "ناوەڕاست"
+
+msgid "Forward"
+msgstr "بڕۆ پێشەوە"
+
 msgid "Unavailable mapping"
 msgstr "نەخشەکردن بەردەست نییە"
 
 msgid "Unsupported mapping"
 msgstr "نەخشەکردنی پشتگیری نەکراو"
 
+msgid "Mouse buttons"
+msgstr "دکمەکانی ماوس"
+
+msgid "High-resolution scrolling"
+msgstr "گەڕانی ڕوونی بەرز"
+
+msgid "Horizontal scrolling"
+msgstr "گەڕانی ئاسۆیی"
+
+msgid "Multi-touch"
+msgstr "فرە دەست"
+
+msgid "Pressure"
+msgstr "پەستان"
+
+msgid "Volume keys"
+msgstr "دکمەکانی قەبارەی دەنگ"
+
+msgid "Playback keys"
+msgstr "کلیلەکانی لێدان"
+
+msgid "Side buttons"
+msgstr "دکمە لادایەکان"
+
+msgid "Guide button"
+msgstr "دکمی ڕێنمایی"
+
+msgid "Stick clicks"
+msgstr "کلیکی ستک"
+
+msgid "D-pad"
+msgstr "دی-پاد"
+
+msgid "Analog triggers"
+msgstr "ترایگەری ئانالۆگ"
+
+msgid "Test"
+msgstr "تاقیکردنەوە"
+
 msgid "Vibration"
 msgstr "لەرزین"
 
+msgid "Axis sample"
+msgstr "نموونەی تەوەر"
+
 msgid "Input features"
 msgstr "تایبەتمەندییەکانی چوونەژوورەوە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "شین"
+
+msgid "Mint"
+msgstr "مێنت"
+
+msgid "Purple"
+msgstr "مۆر"
+
+msgid "Amber"
+msgstr "کەهڕەبا"
+
+msgid "Red"
+msgstr "سوور"
+
+msgid "Release"
+msgstr "بەردانی"
+
+msgid "Light"
+msgstr "ڕووناک"
+
+msgid "Firm"
+msgstr "پت"
 
 msgid "Unsupported color"
 msgstr "ڕەنگی پشتگیری نەکراو"
@@ -3688,11 +4068,17 @@ msgstr "شریتی ڕووناکی ڕێکبخە"
 msgid "Set trigger resistance"
 msgstr "بەرگریی ماشە ڕێکبخە"
 
+msgid "Controller"
+msgstr "کۆنترۆڵەر"
+
 msgid "Invalid button order"
 msgstr "ڕیزبەندی دوگمەکان هەڵەیە"
 
 msgid "No buttons"
 msgstr "هیچ دوگمەیەک نییە"
+
+msgid "Swap"
+msgstr "گۆڕینەوە"
 
 msgid "South and east buttons"
 msgstr "دوگمەکانی خوارەوە و ڕاست"
@@ -3705,6 +4091,9 @@ msgstr "پێش ناوەندکردن دەستکەکان بەردە"
 
 msgid "Release sticks first"
 msgstr "سەرەتا دارەکان بەربدە"
+
+msgid "Linux joystick applications"
+msgstr "ئەپەکانی جۆی‌ستیکی لینوکس"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3743,8 +4132,18 @@ msgstr "خولی ڕووداوی دەنگ ناتوانرێت دەستپێبکرێ
 msgid "Cannot initialize audio client"
 msgstr "کڕیاری دەنگ ناتوانرێت دەستپێبکرێت"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "پەیوەندی دەنگ سەرکەوتوو نەبوو"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "سێڤەری دەنگ ئەم گۆڕانکارییەی پشتڕاستنەکردەوە"
+
+msgid "No default audio input"
+msgstr "هیچ دەرباز بوونی دەنگی بنەڕەتی نییە"
+
+msgid "No default audio output"
+msgstr "هیچ دەرچەیەکی دەنگی بنەڕەتی نییە"
 
 msgid "PipeWire audio is unavailable"
 msgstr "دەنگی PipeWire بەردەست نییە"
@@ -3785,12 +4184,21 @@ msgstr "هیچ ئامێرێکی دەنگی هاوتا نییە"
 msgid "Invalid BlueZ object list"
 msgstr "لیستی ئۆبجێکتەکانی BlueZ هەڵەیە"
 
+msgid "Low Bluetooth battery"
+msgstr "پاتری Bluetooth کەمە"
+
+msgid "Bluetooth device"
+msgstr "ئامێری Bluetooth"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth کوژاوەتەوە"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "پێش گەڕان Bluetooth چالاک بکە"
+
+msgid "Scan cancelled"
+msgstr "پشکنین هەڵوەشایەوە"
 
 msgid "No pending pairing"
 msgstr "هیچ جوتاکردنێکی چاوەڕوانکراو نییە"
@@ -3888,6 +4296,15 @@ msgstr "دۆخی نمایش ون بوو"
 msgid "Invalid display orientation"
 msgstr "ئاراستەی نمایشی نادروست"
 
+msgid "Output management ended"
+msgstr "بەڕێوەبردنی دەرچە کۆتایی هات"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "شۆفێری شاشە ئەم دۆخە یان پێوانە یان ڕێکخستنی VRR ی ڕەتکردەوە"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "شاشەکان لە کاتی جێبەجێکردندا گۆڕان؛ نوێ بکەرەوە و دووبارە هەوڵ بدەرەوە"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "یارمەتیدەری NVIDIA دۆخێکی نەخوێندراوی ڕاگەیاند"
 
@@ -3906,6 +4323,9 @@ msgstr "کارگێڕی چاپکردن ناتوانرێت کۆد بکرێت"
 msgid "Invalid printing system response"
 msgstr "وەڵامی سیستەمی چاپکردن نادروستە"
 
+msgid "The broker reported an unreadable state"
+msgstr "نێوەند دۆخێکی نەخوێندراوی ڕاگەیاند"
+
 msgid "The RDS broker is not reachable"
 msgstr "ناونێری RDS بەردەست نییە"
 
@@ -3917,6 +4337,9 @@ msgstr "وەڵامی برۆکەر زۆر گەورەیە"
 
 msgid "The broker sent an unreadable reply"
 msgstr "برۆکەر وەڵامێکی نەخوێندراوی نارد"
+
+msgid "The broker refused the request"
+msgstr "نێوەند داواکاریی ڕەتکردەوە"
 
 msgid "Unsupported broker operation"
 msgstr "کرداری برۆکەری پشتگیری نەکراو"
@@ -3945,8 +4368,17 @@ msgstr "ناسنامەی سێشنێکی نەزانراو"
 msgid "A user login session is required"
 msgstr "دانیشتنی چوونەژوورەوەی بەکارهێنەر پێویستە"
 
+msgid "Invalid request"
+msgstr "داواکاری نادروست"
+
+msgid "Unknown typed operation"
+msgstr "کرداری نووسراوی نەناسراو"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "گۆڕانێکی خزمەتگوزاری Moonlight پێشتر بەڕێوەیە"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf بەکات ئامادە نەبوو"
 
 msgid "Invalid monitor inventory"
 msgstr "لیستەی مۆنیتەر نادروستە"
@@ -3987,6 +4419,13 @@ msgstr "دۆخی چاپکردن نادروست"
 msgid "Invalid NVIDIA state"
 msgstr "دۆخی NVIDIA نادروست"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"ڕووناکی شاشەی دەرەکی بەردەست نییە. دانیشتنی ناوخۆیی چالاک و پشتگیری DDC/CI "
+"پێویستە."
+
 msgid "Invalid boot state"
 msgstr "دۆخی بارکردن نادروست"
 
@@ -4011,6 +4450,9 @@ msgstr "بەڕێوەبردنی دەرچوون بەردەست نییە"
 msgid "Pila supports SDR output only"
 msgstr "Pila تەنها پشتگیری دەرچوونی SDR دەکات"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "ئەپلیکەیشن داواکار داخرا؛ گۆڕانکاری شاشە گەڕێندرایەوە"
+
 msgid "Output management disappeared"
 msgstr "بەڕێوەبردنی دەرچوون ون بوو"
 
@@ -4034,6 +4476,15 @@ msgstr "وێنەی پاشبنەما لە سنووری 16 مێگاپیکسڵ زۆ
 
 msgid "Wallpaper worker failed"
 msgstr "پرۆسەی وێنەی شینە سەرکەوتوو نەبوو"
+
+msgid "Enter the PIN shown on the device"
+msgstr "پینەکەی سەر ئامێرەکە بنووسە"
+
+msgid "Enter the six-digit passkey"
+msgstr "کلیلی شەش ژمارەیی بنووسە"
+
+msgid "Allow this device to pair?"
+msgstr "ڕێگە بەم ئامێرە بدە بۆ جووتکردن؟"
 
 msgid "Pairing request expired"
 msgstr "داوای جوتاکردن بەسەرچوو"
@@ -4123,6 +4574,25 @@ msgstr "بەروار بەردەست نییە"
 msgid "Time unavailable"
 msgstr "کات بەردەست نییە"
 
+msgid "Could not save the received file"
+msgstr "نەتوانرا فایلی وەرگیراو پاشەکەوت بکرێت"
+
+msgid "Not accepting this file"
+msgstr "ئەم فایلە وەرنەگیراوە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "داواکی فایلی Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Bluetooth بکەرەوە بۆ وەرگرتن یان ڕەتکردنەوەی فایل."
+
+msgid "File transfer complete"
+msgstr "گواستنەوەی پەڕگە تەواو بوو"
+
+msgid "File transfer failed"
+msgstr "گواستنەوەی فایل سەرکەوتوو نەبوو"
+
 msgid "Unknown sender"
 msgstr "نێردەری نەزانراو"
 
@@ -4204,6 +4674,9 @@ msgstr "هاوتاکەری پەنجەرە نییە"
 msgid "unsupported decoration"
 msgstr "ڕازاوەکردنی پشتگیری نەکراو"
 
+msgid "Invalid Settings reply"
+msgstr "وەڵامی نادروستی ڕێکخستنەکان"
+
 msgid "Invalid system response"
 msgstr "وەڵامی سیستەم نادروستە"
 
@@ -4221,6 +4694,9 @@ msgstr "لیستەی تەکنەلۆژیای ConnMan نادروستە"
 
 msgid "Invalid ConnMan connection list"
 msgstr "لیستەی پەیوەندییەکانی ConnMan نادروستە"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "هیچ ئامێرێکی وای فای بەردەست نییە. سوێچەی ئامێر یان فێرموێر بپشکنە."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "پێش گەڕان Wi-Fi بکەرەوە"
@@ -4257,10 +4733,54 @@ msgstr "ConnMan بەردەست نییە"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "تۆری شاراوە نەدۆزرایەوە. ناو و سیگناڵ و دۆخی ڕادیۆ بپشکنە، پاشان دووبارە بگەڕێ."
+msgstr ""
+"تۆری شاراوە نەدۆزرایەوە. ناو و سیگناڵ و دۆخی ڕادیۆ بپشکنە، پاشان دووبارە "
+"بگەڕێ."
 
 msgid "VPN is unavailable"
 msgstr "VPN بەردەست نییە"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · پەیوەندی سنووردار"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "پەیوەندیکردن لەگەڵ {name}"
+
+msgid "Audio unavailable"
+msgstr "دەنگ بەردەست نییە"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "دەنگ"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "قەبارە {volume}٪"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "پاتوو {percent}٪ · بارکردن"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "پاتوو {percent}٪ · خاڵیبوونەوە"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "پاتوو {percent}٪ · بە تەواوی بارکراوە"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "پاتوو {percent}٪ · بارناکرێت"
+
+msgid "Battery level unavailable"
+msgstr "ئاستی پاتری بەردەست نییە"
 
 msgid "Incomplete split"
 msgstr "دابەشکردنی ناتەواو"
@@ -4276,6 +4796,31 @@ msgstr "ڕێکخستنێک دەتوانێت تا 12 تەختە هەبێت"
 
 msgid "Unexpected extra tiles"
 msgstr "تەختەی زیادەی چاوەڕواننەکراو"
+
+msgid "Halves"
+msgstr "نیوەکان"
+
+msgid "Wide left"
+msgstr "پان لە چەپ"
+
+msgid "Wide right"
+msgstr "سەرەوە ڕاست"
+
+msgid "Thirds"
+msgstr "سێیەکەکان"
+
+msgid "Focus"
+msgstr "فۆکەس"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "چاپکەرەکان"
+
+msgid "Stacked right"
+msgstr "کەڵەکە لە ڕاست"
+
+msgid "Stacked left"
+msgstr "بنەڕەتی باکئێند"
 
 msgid "Invalid activation sensitivity"
 msgstr "هەستیاری چالاککردن نادروستە"
@@ -4426,11 +4971,41 @@ msgstr "کردارێکی VPN نییە"
 msgid "Boot configuration is busy"
 msgstr "ڕێکخستنی بووت سەرقاڵە"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "بەشی بووت نەدۆزرایەوە، یان تەنها بۆ خوێندنەوە دامەزراوە"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "تۆمارەکانی بووتن لەسەر ڕێکخستنی کەمکردنەوە ڕێک ناکەون"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "تۆمارەکانی بووتن باسی کەمکردنەوەکانی CPU ناکەن"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "ناوکی ڕاڵاو بەبێ ڕێکخستنی کەمکردنەوە دەستیپێکرد"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "تۆمارەکانی بووتن لەسەر پێڕستی بووتن ڕێک ناکەون"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "تۆمارەکانی بووت پێش ئەوەی مێنو بسێپێردرێت نووسراون"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "تۆمارەکانی بووتن ڕێکخستنی پێڕستی بووتن تۆمار ناکەن"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "هیچ تۆمارێکی بووت لە پارچەی بووت نەدۆزرایەوە"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "ئامێر گواستنەوەکەی وەرنەگرت"
+
 msgid "This boot loader has no menu to show"
 msgstr "ئەم بارکەری بووتە هیچ پێڕستێکی بۆ پیشاندان نییە"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "ئامێر گواستنەوەکەی وەرنەگرت"
+
+msgid "The boot partition is missing"
+msgstr "بەشی بووتن ونە"
 
 msgid "Monitor worker is unavailable"
 msgstr "پرۆسەی مۆنیتەر بەردەست نییە"
@@ -4447,6 +5022,9 @@ msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
 msgid "Invalid monitor worker response"
 msgstr "وەڵامی پرۆسەی مۆنیتەر نادروستە"
 
+msgid "The monitor did not respond in time"
+msgstr "شاشە لە کاتی خۆیدا وەڵامی نەدایەوە"
+
 msgid "Monitor hardware access requires root"
 msgstr "دەستگەیشتن بە ئامێری چاودێر پێویستی بە root هەیە"
 
@@ -4455,6 +5033,12 @@ msgstr "داواکاری مۆنیتەر نادروستە"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "چاودێر مەودای ڕووناکییەکی نادروستی گەڕاندەوە"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"شاشە لیستەی تەواوی تواناکانی نەگەڕاندەوە. کۆنترۆڵە باوەکان ڕاستەوخۆ پشکنراون."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "چاودێر کۆنترۆڵێکی نووسین‌پێکراو بۆ ئەم تایبەتمەندییە پیشان نادات"
@@ -4482,6 +5066,9 @@ msgstr "کارگێڕی پاڵنەر ئێستا جێبەجێ دەکرێت"
 
 msgid "PC setup is not pending"
 msgstr "دامەزراندنی کۆمپیوتەر چاوەڕوان نییە"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "نەتوانرا پرۆفایلی مۆنیتۆر بخوێندرێتەوە"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "ئامادەکردنی initramfsی NVIDIA لەسەر x86_64 پێویستی بە root هەیە"
@@ -4513,11 +5100,26 @@ msgstr "توومارەکانی بووت شێوەی ڕێکخستنی UFlinux-یا
 msgid "The boot menu generator produced no entries"
 msgstr "بەرهەمهێنەری پێڕستی بووت هیچ تۆمارێکی دروست نەکرد"
 
+msgid "The package database is unreadable"
+msgstr "بنکەدراوەی پاکێجەکان نەخوێندراوە"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "تۆماری بووتی NVIDIA Standard نەدۆزرایەوە"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "تۆمارەکانی بووتی NVIDIA ئامانجێکی نادروستی کردنەوەی GPUیان تێدایە"
+
+msgid "The GPU unlock module is inactive"
+msgstr "مۆدیولی کردنەوەی قوفڵی GPU چالاک نییە"
+
+msgid "The GPU unlock module did not load"
+msgstr "مۆدیولی کردنەوەی قوفڵی GPU بار نەبوو"
+
+msgid "The kernel log could not be read"
+msgstr "نەیتوانی توومارەکانی بوونەوە بخوێندرێنەوە."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "ناوک هیچ کردنەوەیەکی بۆ ئەم GPU ی نەگەیاند"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "بۆ ئەم کردارە هیچ ڕێساى دەسەڵاتدانێك دیاری نەكراوە"
@@ -4527,6 +5129,9 @@ msgstr "ڕێگەپێدانی بەڕێوەبەر ڕەتکرایەوە یان هە
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "خزمەتگوزاری سیستەم دەبێت بە D-Bus وەک root چالاک بکرێت"
+
+msgid "Request too large or service busy"
+msgstr "داواکاری زۆر گەورەیە"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "کاتی خۆکار ناچالاک بکە پێش ڕێکخستنی کاتژمێر"
@@ -4546,6 +5151,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "کرداری نەناسراو"
+
+msgid "System worker failed"
+msgstr "کارکەری سیستەم سەرکەوتوو نەبوو"
 
 msgid "Choose an installed IANA timezone"
 msgstr "ناوچەی کاتی IANAی دامەزراو هەڵبژێرە"
@@ -4722,6 +5330,9 @@ msgstr "Bluetooth ڕووشن بکە یان کوژێنەرەوە"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "مۆڵەتدان پێویستە بۆ گۆڕینی وزەی Bluetooth"
+
+#~ msgid "Service "
+#~ msgstr "وەستاندنی خزمەتگوزاری"
 
 #~ msgid "Add Device…"
 #~ msgstr "ئامێر زیاد بکە…"

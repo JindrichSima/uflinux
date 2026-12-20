@@ -72,6 +72,9 @@ msgstr "متغیرهای UEFI در دسترس نیستند"
 msgid "Preparing storage"
 msgstr "آماده‌سازی ذخیره‌سازی"
 
+msgid "Invalid home path"
+msgstr "مسیر پوشهٔ خانه نامعتبر است"
+
 msgid "Invalid target path"
 msgstr "مسیر مقصد نامعتبر است"
 
@@ -231,6 +234,9 @@ msgstr "گذرواژه نامعتبر است"
 
 msgid "Could not inspect disks."
 msgstr "امکان بازرسی دیسک‌ها وجود ندارد."
+
+msgid "Incompatible installer backend"
+msgstr "پشتیبان نصب‌کننده ناسازگار است"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "نصب ناموفق بود. مقصد ممکن است ناقص باشد."
@@ -970,6 +976,9 @@ msgstr ""
 "پس از ذخیره، از فهرست اتصال اسکن و متصل شوید. ConnMan اتصال را مدیریت می‌کند؛ "
 "iwd پروفایل محافظت‌شده را می‌خواند."
 
+msgid "Invalid Settings reply"
+msgstr "پاسخ نامعتبر تنظیمات"
+
 msgid "Cannot encode system operation"
 msgstr "خواندن پیکربندی ممکن نیست"
 
@@ -990,6 +999,10 @@ msgstr "فهرست اتصالات VPN نامعتبر"
 
 msgid "Invalid ConnMan connection list"
 msgstr "فهرست اتصالات VPN نامعتبر"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"هیچ دستگاه وای‌فای در دسترس نیست. کلید سخت‌افزاری یا ریزافزار را بررسی کنید."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "پیش از پویش، Wi-Fi را روشن کنید"
@@ -1021,6 +1034,51 @@ msgstr "هیچ نمایشگر متصلی حالت قابل استفاده ندا
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "فاصلهٔ پنجره‌ها باید بین 0 و 128 پیکسل باشد"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "جست‌وجوی سرویس‌های بلوتوث به sdptool نیاز دارد"
+
+msgid "Bluetooth service lookup failed"
+msgstr "دستگاه Bluetooth دیگر در دسترس نیست"
+
+msgid "Device did not advertise a control channel"
+msgstr "دستگاه تغییر را تأیید نکرد."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth در دسترس نیست"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth در دسترس نیست"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "دستگاه Bluetooth دیگر در دسترس نیست"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "زمان انتظار برای پاسخ دستگاه به پایان رسید"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "پاسخ شناخته‌شده‌ای از دستگاه نیست"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth در دسترس نیست"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "کنترل Bluetooth پشتیبانی نمی‌شود"
+
+msgid "Device control channel is busy"
+msgstr "مهلت کنترل‌های دستگاه به پایان رسید"
+
+msgid "Could not connect to the device control channel"
+msgstr "اتصال به کانال کنترل دستگاه ممکن نشد"
+
+msgid "Timed out waiting for earbud status"
+msgstr "زمان انتظار برای وضعیت گوشی شنیداری به پایان رسید"
+
+msgid "No valid earbud status received"
+msgstr "وضعیت معتبر گوشی شنیداری دریافت نشد"
+
+msgid "Earbuds did not confirm the change"
+msgstr "دستگاه تغییر را تأیید نکرد."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "کم‌مصرف، متعادل یا عملکرد را انتخاب کنید"
 
@@ -1033,16 +1091,65 @@ msgstr "نمایش یا مخفی‌کردن را برای فهرست بوت ان
 msgid "Choose boot_menu menu or hidden"
 msgstr "برای boot_menu مقدار menu یا hidden را انتخاب کنید"
 
+msgid "Boot configuration has not been read yet"
+msgstr "پیکربندی بوت مشغول است"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf در دسترس نیست"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "شبکه پنهان یافت نشد. نام، سیگنال و وضعیت رادیوی آن را بررسی کنید و دوباره پویش کنید."
+msgstr ""
+"شبکه پنهان یافت نشد. نام، سیگنال و وضعیت رادیوی آن را بررسی کنید و دوباره "
+"پویش کنید."
 
 msgid "VPN is unavailable"
 msgstr "صدا در دسترس نیست"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · اتصال محدود"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "در حال اتصال به {name}"
+
+msgid "Audio unavailable"
+msgstr "صوت در دسترس نیست"
+
+msgid "Sound muted"
+msgstr "صدا"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "میزان صدا {volume}٪"
+
+msgid "External power"
+msgstr "برق شهری"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "باتری {percent}٪ · در حال شارژ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "باتری {percent}٪ · در حال تخلیه"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "باتری {percent}٪ · کاملاً شارژ شده"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "باتری {percent}٪ · در حال شارژ نیست"
+
+msgid "Battery level unavailable"
+msgstr "سطح باتری در دسترس نیست"
 
 msgid "Incomplete split"
 msgstr "تقسیم ناقص"
@@ -1058,6 +1165,30 @@ msgstr "یک چیدمان می‌تواند حداکثر 12 کاشی داشته 
 
 msgid "Unexpected extra tiles"
 msgstr "کاشی‌های اضافی غیرمنتظره"
+
+msgid "Halves"
+msgstr "نیمه‌ها"
+
+msgid "Wide left"
+msgstr "عریض در چپ"
+
+msgid "Wide right"
+msgstr "بالا راست"
+
+msgid "Thirds"
+msgstr "یک‌سوم‌ها"
+
+msgid "Focus"
+msgstr "تمرکز"
+
+msgid "Quarters"
+msgstr "چاپگرها"
+
+msgid "Stacked right"
+msgstr "پشته راست"
+
+msgid "Stacked left"
+msgstr "پیش‌فرض بک‌اند"
 
 msgid "Invalid activation sensitivity"
 msgstr "حساسیت فعال‌سازی نامعتبر"
@@ -1209,11 +1340,41 @@ msgstr "این یک اقدام VPN نیست"
 msgid "Boot configuration is busy"
 msgstr "پیکربندی بوت مشغول است"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "تقسیم‌بندی بوت یافت نشد، یا فقط‌خواندنی سوار شده است"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "مدخل‌های بوت درباره تنظیم کاهش اختلاف دارند"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "مدخل‌های بوت کاهش‌های پردازنده را ذکر نمی‌کنند"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "هستهٔ در حال اجرا بدون تنظیم کاهش شروع شد"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "مدخل‌های بوت درباره منوی بوت اختلاف دارند"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "ورودی‌های بوت پیش از آنکه بتوان منو را پنهان کرد نوشته شده‌اند"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "مدخل‌های بوت تنظیم منوی بوت را ثبت نمی‌کنند"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "هیچ ورودی بوتی روی بخش بوت یافت نشد"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "دستگاه انتقال را نپذیرفت"
+
 msgid "This boot loader has no menu to show"
 msgstr "این بارکنندهٔ بوت فهرستی برای نمایش ندارد"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "دستگاه انتقال را نپذیرفت"
+
+msgid "The boot partition is missing"
+msgstr "تقسیم‌بندی بوت وجود ندارد"
 
 msgid "Monitor worker is unavailable"
 msgstr "کارگر نمایشگر شکست خورد"
@@ -1230,6 +1391,9 @@ msgstr "کارگر نمایشگر شکست خورد"
 msgid "Invalid monitor worker response"
 msgstr "پاسخ احراز هویت نامعتبر"
 
+msgid "The monitor did not respond in time"
+msgstr "نمایشگر به‌موقع پاسخ نداد"
+
 msgid "Monitor hardware access requires root"
 msgstr "دسترسی به سخت‌افزار نمایشگر به root نیاز دارد"
 
@@ -1238,6 +1402,13 @@ msgstr "حالت نامعتبر است"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "نمایشگر یک بازهٔ روشنایی نامعتبر برگرداند"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"نمایشگر فهرست کامل توانمندی‌ها را برنگرداند. کنترل‌های معمول مستقیم بررسی "
+"می‌شوند."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "نمایشگر کنترلی قابل نوشتن برای این ویژگی ارائه نمی‌کند"
@@ -1265,6 +1436,9 @@ msgstr "سرویس تنظیمات از قبل در حال اجرا است"
 
 msgid "PC setup is not pending"
 msgstr "تنظیم رایانه در انتظار نیست"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "خواندن پروفایل مانیتور ممکن نشد"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "آماده‌سازی initramfs NVIDIA روی x86_64 به root نیاز دارد"
@@ -1296,11 +1470,26 @@ msgstr "ورودی‌های راه‌اندازی شبیه پیکربندی UFli
 msgid "The boot menu generator produced no entries"
 msgstr "تولیدکنندهٔ فهرست بوت هیچ ورودی‌ای تولید نکرد"
 
+msgid "The package database is unreadable"
+msgstr "پایگاه داده بسته‌ها ناخوانا است"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "ورودی بوت NVIDIA Standard یافت نشد"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "ورودی‌های بوت NVIDIA یک هدف قفل‌گشایی GPU نامعتبر دارند"
+
+msgid "The GPU unlock module is inactive"
+msgstr "ماژول قفل‌گشایی GPU غیرفعال است"
+
+msgid "The GPU unlock module did not load"
+msgstr "ماژول قفل‌گشایی GPU بارگذاری نشد"
+
+msgid "The kernel log could not be read"
+msgstr "خواندن ورودی‌های راه‌اندازی ممکن نبود."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "هسته برای این GPU قفل‌گشایی گزارش نکرد"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "هیچ قانون مجوزی برای این عملیات تعریف نشده است"
@@ -1310,6 +1499,15 @@ msgstr "مجوز مدیر رد یا لغو شد"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "سرویس سامانه باید به‌عنوان root از راه D-Bus فعال شود"
+
+msgid "Invalid request"
+msgstr "درخواست نامعتبر"
+
+msgid "Request too large or service busy"
+msgstr "درخواست بیش از حد بزرگ است"
+
+msgid "Unknown typed operation"
+msgstr "عملیات تایپ‌شده ناشناخته"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "پیش از تنظیم ساعت، زمان خودکار را غیرفعال کنید"
@@ -1329,6 +1527,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "عملیات ناشناخته"
+
+msgid "System worker failed"
+msgstr "کارگر سیستم ناموفق بود"
 
 msgid "Choose an installed IANA timezone"
 msgstr "یک منطقهٔ زمانی IANA نصب‌شده انتخاب کنید"
@@ -1439,9 +1640,6 @@ msgstr "نصب UFlinux روی این رایانه"
 
 #~ msgid "Refresh"
 #~ msgstr "نوسازی"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "پارتیشن بوت باید FAT32 باشد"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC به یک پارتیشن بوت PReP نیاز دارد"

@@ -618,6 +618,9 @@ msgstr "सफ्टवेयर"
 msgid "Graphics"
 msgstr "ग्राफिक्स"
 
+msgid "Distribution"
+msgstr "वितरण"
+
 msgid "Distribution version"
 msgstr "वितरण संस्करण"
 
@@ -1253,6 +1256,51 @@ msgstr "सेटिङ खोजी गर्नुहोस्"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "विन्डो दूरी 0 देखि 128 पिक्सेल बीच हुनुपर्छ"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth सेवा खोज्न sdptool आवश्यक छ"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth यन्त्र अब उपलब्ध छैन"
+
+msgid "Device did not advertise a control channel"
+msgstr "उपकरणले परिवर्तन पुष्टि गरेन।"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth उपलब्ध छैन"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth उपलब्ध छैन"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth यन्त्र अब उपलब्ध छैन"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "यन्त्रको प्रतिक्रिया पर्खँदा समय सकियो"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "कुनै चिनिने यन्त्र प्रतिक्रिया छैन"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth उपलब्ध छैन"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "असमर्थित Bluetooth नियन्त्रण"
+
+msgid "Device control channel is busy"
+msgstr "उपकरण नियन्त्रणको म्याद सकियो"
+
+msgid "Could not connect to the device control channel"
+msgstr "यन्त्रको नियन्त्रण च्यानलसँग जडान गर्न सकिएन"
+
+msgid "Timed out waiting for earbud status"
+msgstr "इयरबड स्थिति पर्खँदा समय सकियो"
+
+msgid "No valid earbud status received"
+msgstr "इयरबडको मान्य स्थिति प्राप्त भएन"
+
+msgid "Earbuds did not confirm the change"
+msgstr "उपकरणले परिवर्तन पुष्टि गरेन।"
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1383,6 +1431,9 @@ msgstr "बुट मेनु देखाउने वा लुकाउन�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu का लागि menu वा hidden रोज्नुहोस्"
 
+msgid "Boot configuration has not been read yet"
+msgstr "बुट कन्फिगरेसन व्यस्त छ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "पुन: सुरु गर्नुहोस्"
@@ -1392,6 +1443,9 @@ msgstr "बन्द गर्नुहोस्"
 
 msgid "Cannot encode system operation"
 msgstr "प्रणाली सञ्चालन एन्कोड गर्न सकिएन"
+
+msgid "Invalid system reply"
+msgstr "प्रणालीको अमान्य जवाफ"
 
 msgid "This Computer"
 msgstr "यो कम्प्युटर"
@@ -1429,14 +1483,23 @@ msgstr "ओपनडकुमेन्ट प्रस्तुति"
 msgid "Request too large"
 msgstr "अनुरोध धेरै ठूलो छ"
 
+msgid "Invalid typed system request"
+msgstr "अमान्य टाइप गरिएको प्रणाली अनुरोध"
+
 msgid "Missing value"
 msgstr "मान छुटेको छ"
+
+msgid "Invalid value"
+msgstr "अमान्य मान"
 
 msgid "Choose on or off"
 msgstr "चालु वा बन्द छान्नुहोस्"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth डिभाइस पथ निर्दिष्ट गर्नुहोस्"
+
+msgid "Invalid state"
+msgstr "अमान्य अवस्था"
 
 msgid "Missing control"
 msgstr "नियन्त्रण छुटेको छ"
@@ -1457,6 +1520,9 @@ msgstr "प्रयोग: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "प्रयोग: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "अमान्य टाइप गरिएको अनुरोध"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1470,6 +1536,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "प्रयोगकर्ताको D-Bus सत्र अनुपलब्ध"
+
+msgid "Applications could not be loaded"
+msgstr "अनुप्रयोगहरू लोड गर्न सकिन"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3329,8 +3398,14 @@ msgstr "स्रोतले कम-मेमोरी पूर्वदृश
 msgid "Unsupported capture format"
 msgstr "असमर्थित क्याप्चर प्रारूप"
 
+msgid "Capture stopped"
+msgstr "क्याप्चर रोकियो"
+
 msgid "Cannot allocate capture buffer"
 msgstr "स्क्रिनसट बफर छुट्याउन सकिएन"
+
+msgid "Capture failed"
+msgstr "क्याप्चर असफल"
 
 msgid "Cannot map capture buffer"
 msgstr "स्क्रिनसट बफर म्याप गर्न सकिएन"
@@ -3392,9 +3467,6 @@ msgstr "ट्यास्कबारमा पिन् गर्नुहो�
 
 msgid "Open containing folder"
 msgstr "फोल्डर खोल्नुहोस्"
-
-msgid "Applications could not be loaded"
-msgstr "अनुप्रयोगहरू लोड गर्न सकिन"
 
 msgid "Searching…"
 msgstr "खोजी गर्दै…"
@@ -3472,6 +3544,21 @@ msgstr "सत्र प्रबन्धक उपलब्ध छैन"
 msgid "Action could not be completed"
 msgstr "कार्य पूरा गर्न सकिन"
 
+msgid "Bass Up"
+msgstr "बस माथि"
+
+msgid "Bass Off"
+msgstr "बस बन्द"
+
+msgid "Voice"
+msgstr "आवाज"
+
+msgid "Heavy"
+msgstr "गह्रौ"
+
+msgid "Classic"
+msgstr "क्लासिक"
+
 msgid "Invalid address"
 msgstr "अमान्य ठेगाना"
 
@@ -3484,6 +3571,65 @@ msgstr "कुनै मिल्ने Samsung सन्देश छैन"
 msgid "No recognized device response"
 msgstr "कुनै चिनिने यन्त्र प्रतिक्रिया छैन"
 
+msgid "Left"
+msgstr "बायाँ"
+
+msgid "Right"
+msgstr "दायाँ"
+
+msgid "Case"
+msgstr "केस"
+
+msgid "Bass boost"
+msgstr "बस बुस्ट"
+
+msgid "Smooth"
+msgstr "चिक्लो"
+
+msgid "Clear"
+msgstr "स्पष्ट"
+
+msgid "Treble boost"
+msgstr "ट्रेबल बुस्ट"
+
+msgid "Custom"
+msgstr "अनुकूलन"
+
+msgid "Noise control with one earbud"
+msgstr "एउटा इयरबडमा शोर नियन्त्रण"
+
+msgid "Ambient level"
+msgstr "वातावरणीय सतह"
+
+msgid "Voice detect"
+msgstr "आवाज पहिचान"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "पछि जारी राख्नुहोस्"
+
+msgid "Pause when removed"
+msgstr "हटाउँदा रोक्नुहोस्"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "सायरन पहिचान"
+
+msgid "Ambient sound during calls"
+msgstr "कलको समयमा वातावरणीय ध्वनि"
+
+msgid "Calls"
+msgstr "कलहरू"
+
+msgid "Seamless connection"
+msgstr "निर्विघ्न जडान"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Neck stretch reminder"
+msgstr "घाँटी तन्काउने सम्झना"
+
 msgid "Firmware"
 msgstr "फर्मवेयर"
 
@@ -3495,6 +3641,9 @@ msgstr "असमर्थित आदेश"
 
 msgid "Unsupported value"
 msgstr "असमर्थित मान"
+
+msgid "Sound through"
+msgstr "ध्वनि यसमार्फत"
 
 msgid "Battery read rejected"
 msgstr "ब्याट्री पठन अस्वीकृत"
@@ -3511,14 +3660,66 @@ msgstr "वातावरण"
 msgid "Active noise filter"
 msgstr "सक्रिय शोर फिल्टर"
 
+msgid "Earbud battery"
+msgstr "इयरबड ब्याट्री"
+
 msgid "earbud"
 msgstr "इयरबड"
 
 msgid "Unknown codec"
 msgstr "अज्ञात कोडेक"
 
+msgid "Automatic ear detection"
+msgstr "कान स्वचालित पहिचान"
+
+msgid "Noise control with one AirPod"
+msgstr "एउटा AirPod मा शोर नियन्त्रण"
+
+msgid "Swipe to change volume"
+msgstr "भोल्युम परिवर्तन गर्न स्वाइप गर्नुहोस्"
+
+msgid "Personalized volume"
+msgstr "व्यक्तिगत भोल्युम"
+
+msgid "Conversation awareness"
+msgstr "कुराकानीको चेतना"
+
+msgid "Adaptive"
+msgstr "अनुकूली"
+
 msgid "Noise control"
 msgstr "शोर नियन्त्रण"
+
+msgid "Press speed"
+msgstr "प्रेस गति"
+
+msgid "Default"
+msgstr "पूर्वनिर्धारित"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "बिस्तारै"
+
+msgid "Slowest"
+msgstr "सबैभन्दा सुस्त"
+
+msgid "Hold duration"
+msgstr "होल्ड अवधि"
+
+msgid "Shorter"
+msgstr "छोटो"
+
+msgid "Shortest"
+msgstr "सबैभन्दा छोटो"
+
+msgid "Swipe length"
+msgstr "स्वाइप लम्बाइ"
+
+msgid "Longer"
+msgstr "लामो"
+
+msgid "Longest"
+msgstr "सबैभन्दा लामो"
 
 msgid "Adaptive reduction"
 msgstr "अनुकूली कमी"
@@ -3529,11 +3730,83 @@ msgstr "असमर्थित सेटिङ"
 msgid "Unknown control"
 msgstr "अज्ञात नियन्त्रण"
 
+msgid "Quiet"
+msgstr "शान्त"
+
+msgid "Aware"
+msgstr "सतर्क"
+
 msgid "Listening mode"
 msgstr "श्रवण मोड"
 
+msgid "Never"
+msgstr "कहिल्यै होइन"
+
+msgid "1 hour"
+msgstr "१ घण्टा"
+
+msgid "Still"
+msgstr "स्थिर"
+
+msgid "Voice prompts"
+msgstr "आवाज सूचनाहरू"
+
+msgid "Standby timer"
+msgstr "स्ट्यान्डबाई टाइमर"
+
+msgid "Multipoint"
+msgstr "मल्टिपोइन्ट"
+
+msgid "Immersive audio"
+msgstr "इमर्सिभ अडियो"
+
+msgid "Touch controls"
+msgstr "छुवाइ नियन्त्रणहरू"
+
+msgid "Single pinch"
+msgstr "एक थिचाइ"
+
+msgid "Double pinch"
+msgstr "दोहोरो पिन्च"
+
+msgid "Triple pinch"
+msgstr "त्रि-पिन्च"
+
+msgid "Pinch and hold"
+msgstr "थिचेर राख्नुहोस्"
+
+msgid "Double pinch during calls"
+msgstr "कलको समयमा दोहोरो पिन्च"
+
+msgid "Hold during calls"
+msgstr "कलको समयमा समात्नुहोस्"
+
+msgid "Volume swipe"
+msgstr "भोल्युम स्वाइप"
+
+msgid "Gestures"
+msgstr "इसारा"
+
+msgid "360 audio"
+msgstr "३६० अडिओ"
+
+msgid "Head tracking"
+msgstr "टाउक अनुगमन"
+
+msgid "Voice boost"
+msgstr "आवाज बुस्ट"
+
+msgid "Volume normalization"
+msgstr "भोल्युम सामान्यीकरण"
+
 msgid "Ear tip fit"
 msgstr "कान टुपी फिट"
+
+msgid "Left fit"
+msgstr "बायाँ फिट"
+
+msgid "Right fit"
+msgstr "दायाँ फिट"
 
 msgid "Adjust tip"
 msgstr "टुपी मिलाउनुहोस्"
@@ -3545,8 +3818,20 @@ msgstr "राम्रो"
 msgid "Test failed"
 msgstr "परीक्षण असफल"
 
+msgid "Ring briefly"
+msgstr "छोटो घण्टी"
+
+msgid "Stop"
+msgstr "रोक्नुहोस्"
+
 msgid "Find earbuds"
 msgstr "इयरबड खोज्नुहोस्"
+
+msgid "Low latency"
+msgstr "कम विलम्ब"
+
+msgid "Spatial audio"
+msgstr "स्थानिक अडिओ"
 
 msgid "Malformed GATT tree"
 msgstr "अमान्य GATT रूख"
@@ -3598,6 +3883,15 @@ msgstr "घडी ब्याट्री"
 msgid "Speaker battery"
 msgstr "स्पीकर ब्याट्री"
 
+msgid "Main"
+msgstr "मुख्य"
+
+msgid "Bass Boost"
+msgstr "बस बढाउनुहोस्"
+
+msgid "Flat"
+msgstr "समथर"
+
 msgid "Unknown preset"
 msgstr "अज्ञात प्रिसेट"
 
@@ -3607,11 +3901,23 @@ msgstr "समतोलक"
 msgid "Supported"
 msgstr "समर्थित"
 
+msgid "Ring"
+msgstr "बजाउनुहोस्"
+
 msgid "Find device"
 msgstr "यन्त्र खोज्नुहोस्"
 
+msgid "Sync"
+msgstr "सिंक"
+
 msgid "Watch time"
 msgstr "घडीको समय"
+
+msgid "Model"
+msgstr "शैली"
+
+msgid "Manufacturer"
+msgstr "उत्पादक"
 
 msgid "HID++ request timed out"
 msgstr "HID++ अनुरोधको म्याद सकियो"
@@ -3632,17 +3938,90 @@ msgstr "DPI अस्वीकृत"
 msgid "Pointer DPI"
 msgstr "संकेतक DPI"
 
+msgid "Middle"
+msgstr "बीच"
+
+msgid "Forward"
+msgstr "पठाउनुहोस्"
+
 msgid "Unavailable mapping"
 msgstr "म्यापिङ उपलब्ध छैन"
 
 msgid "Unsupported mapping"
 msgstr "असमर्थित म्यापिङ"
 
+msgid "Mouse buttons"
+msgstr "माउस बटनहरू"
+
+msgid "High-resolution scrolling"
+msgstr "उच्च-रिजोल्युन स्क्रोल"
+
+msgid "Horizontal scrolling"
+msgstr "तेर्सो स्क्रोल"
+
+msgid "Multi-touch"
+msgstr "मल्टि-टच"
+
+msgid "Pressure"
+msgstr "चाप"
+
+msgid "Volume keys"
+msgstr "भोल्युम बटनहरू"
+
+msgid "Playback keys"
+msgstr "प्लेब्याक कुञ्जीहरू"
+
+msgid "Side buttons"
+msgstr "छेउका बटनहरू"
+
+msgid "Guide button"
+msgstr "मार्गदर्शन बटन"
+
+msgid "Stick clicks"
+msgstr "स्टिक क्लिकहरू"
+
+msgid "D-pad"
+msgstr "डी-प्याड"
+
+msgid "Analog triggers"
+msgstr "एनालग ट्रिगर"
+
+msgid "Test"
+msgstr "परीक्षण"
+
 msgid "Vibration"
 msgstr "कम्पन"
 
+msgid "Axis sample"
+msgstr "अक्ष नमुना"
+
 msgid "Input features"
 msgstr "इनपुट विशेषताहरू"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "निलो"
+
+msgid "Mint"
+msgstr "मिन्ट"
+
+msgid "Purple"
+msgstr "बैजनी"
+
+msgid "Amber"
+msgstr "अम्बर"
+
+msgid "Red"
+msgstr "रातो"
+
+msgid "Release"
+msgstr "छोड्नुहोस्"
+
+msgid "Light"
+msgstr "उज्यालो"
+
+msgid "Firm"
+msgstr "कडा"
 
 msgid "Unsupported color"
 msgstr "असमर्थित रङ"
@@ -3659,11 +4038,17 @@ msgstr "लाइट बार सेट गर्नुहोस्"
 msgid "Set trigger resistance"
 msgstr "ट्रिगर प्रतिरोध सेट गर्नुहोस्"
 
+msgid "Controller"
+msgstr "नियन्त्रक"
+
 msgid "Invalid button order"
 msgstr "अमान्य बटन क्रम"
 
 msgid "No buttons"
 msgstr "कुनै बटन छैन"
+
+msgid "Swap"
+msgstr "साट्नुहोस्"
 
 msgid "South and east buttons"
 msgstr "दक्षिण र पूर्व बटनहरू"
@@ -3676,6 +4061,9 @@ msgstr "केन्द्रबिन्दुमा ल्याउनुअ�
 
 msgid "Release sticks first"
 msgstr "पहिले स्टिक छोड्नुहोस्"
+
+msgid "Linux joystick applications"
+msgstr "Linux जोयस्टिक अनुप्रयोग"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3714,8 +4102,18 @@ msgstr "अडियो घटना लुप सुरु गर्न सक�
 msgid "Cannot initialize audio client"
 msgstr "अडियो क्लाइन्ट सुरु गर्न सकिएन"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "अडिओ जडान असफल"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "अडियो सर्भरले यो परिवर्तन स्वीकार गरेन"
+
+msgid "No default audio input"
+msgstr "कुनै पूर्वनिर्धारित अडियो इनपुट छैन"
+
+msgid "No default audio output"
+msgstr "पूर्वनिर्धारित अडिओ आउटपुट छैन"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire अडियो उपलब्ध छैन"
@@ -3756,12 +4154,21 @@ msgstr "कुनै मिल्ने अडियो यन्त्र छ�
 msgid "Invalid BlueZ object list"
 msgstr "अमान्य BlueZ वस्तु सूची"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth ब्याट्री कम"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth यन्त्र"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth बन्द छ"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "स्क्यान गर्नुअघि Bluetooth अन गर्नुहोस्"
+
+msgid "Scan cancelled"
+msgstr "स्क्यान रद्द गरियो"
 
 msgid "No pending pairing"
 msgstr "कुनै पर्खिरहेको जोडाइ छैन"
@@ -3859,6 +4266,15 @@ msgstr "प्रदर्शन मोड हरायो"
 msgid "Invalid display orientation"
 msgstr "अमान्य प्रदर्शन अभिविन्यास"
 
+msgid "Output management ended"
+msgstr "आउटपुट व्यवस्थापन सकियो"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "प्रदर्शन ड्राइभरले यो मोड, स्केल वा VRR सेटिङ अस्वीकार गर्यो"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "लागू गर्दा स्क्रिनहरू परिवर्तन भए; ताजा बनाएर फेरि प्रयास गर्नुहोस्"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA सहायकले पढ्न नसकिने अवस्था जनायो"
 
@@ -3877,6 +4293,9 @@ msgstr "छपाइ सञ्चालन एन्कोड गर्न स�
 msgid "Invalid printing system response"
 msgstr "छपाइ प्रणाली प्रतिक्रिया अमान्य"
 
+msgid "The broker reported an unreadable state"
+msgstr "ब्रोकरले पढ्न नसकिने अवस्था रिपोर्ट गर्यो"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS ब्रोकर पहुँचयोग्य छैन"
 
@@ -3888,6 +4307,9 @@ msgstr "ब्रोकर प्रतिक्रिया धेरै ठू
 
 msgid "The broker sent an unreadable reply"
 msgstr "ब्रोकरले पढ्न नसकिने प्रतिक्रिया पठायो"
+
+msgid "The broker refused the request"
+msgstr "ब्रोकरले अनुरोध अस्वीकार गर्यो"
 
 msgid "Unsupported broker operation"
 msgstr "असमर्थित ब्रोकर सञ्चालन"
@@ -3916,8 +4338,17 @@ msgstr "अज्ञात सत्र पहिचानकर्ता"
 msgid "A user login session is required"
 msgstr "प्रयोगकर्ता लगइन सत्र आवश्यक छ"
 
+msgid "Invalid request"
+msgstr "अमान्य अनुरोध"
+
+msgid "Unknown typed operation"
+msgstr "अज्ञात टाइप गरिएको सञ्चालन"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight सेवा परिवर्तन पहिले नै चलिरहेको छ"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf समयमै तयार भएन"
 
 msgid "Invalid monitor inventory"
 msgstr "अमान्य मोनिटर सूची"
@@ -3958,6 +4389,11 @@ msgstr "अमान्य छपाइ अवस्था"
 msgid "Invalid NVIDIA state"
 msgstr "अमान्य NVIDIA अवस्था"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr "बाह्य प्रदर्शन चमक अनुपलब्ध छ। सक्रिय स्थानीय सत्र र DDC/CI समर्थन आवश्यक छ।"
+
 msgid "Invalid boot state"
 msgstr "अमान्य बुट अवस्था"
 
@@ -3982,6 +4418,9 @@ msgstr "आउटपुट व्यवस्थापन उपलब्ध छ
 msgid "Pila supports SDR output only"
 msgstr "Pila ले SDR आउटपुट मात्र समर्थन गर्छ"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "अनुरोध गर्ने एप बन्द भयो; प्रदर्शन परिवर्तन पूर्ववत गरियो"
+
 msgid "Output management disappeared"
 msgstr "आउटपुट व्यवस्थापन हरायो"
 
@@ -4005,6 +4444,15 @@ msgstr "वॉलपेपरले 16 मेगापिक्सेल स्�
 
 msgid "Wallpaper worker failed"
 msgstr "वॉलपेपर वर्कर असफल भयो"
+
+msgid "Enter the PIN shown on the device"
+msgstr "यन्त्रमा देखाइएको पिन प्रविष्ट गर्नुहोस्"
+
+msgid "Enter the six-digit passkey"
+msgstr "छ अंकको पासकी प्रविष्ट गर्नुहोस्"
+
+msgid "Allow this device to pair?"
+msgstr "यो यन्त्रलाई जोडा मन्जुर दिने?"
 
 msgid "Pairing request expired"
 msgstr "जोडाइ अनुरोधको म्याद सकियो"
@@ -4094,6 +4542,25 @@ msgstr "मिति उपलब्ध छैन"
 msgid "Time unavailable"
 msgstr "समय उपलब्ध छैन"
 
+msgid "Could not save the received file"
+msgstr "प्राप्त फाइल सुरक्षित गर्न सकिएन"
+
+msgid "Not accepting this file"
+msgstr "यो फाइल स्वीकार गरिँदैन"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "Bluetooth फाइल अनुरोध"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "फाइल स्वीकार वा अस्वीकार गर्न Bluetooth खोल्नुहोस्।"
+
+msgid "File transfer complete"
+msgstr "फाइल स्थानान्तरण पूरा"
+
+msgid "File transfer failed"
+msgstr "फाइल स्थानान्तरण असफल"
+
 msgid "Unknown sender"
 msgstr "अज्ञात पठाउने"
 
@@ -4175,6 +4642,9 @@ msgstr "झ्याल मिलानकर्ता छुटेको"
 msgid "unsupported decoration"
 msgstr "असमर्थित सजावट"
 
+msgid "Invalid Settings reply"
+msgstr "सेटिङको अमान्य जवाफ"
+
 msgid "Invalid system response"
 msgstr "प्रणाली प्रतिक्रिया अमान्य"
 
@@ -4192,6 +4662,9 @@ msgstr "ConnMan प्रविधि सूची अमान्य"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan जडान सूची अमान्य"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "कुनै पनि Wi-Fi यन्त्र उपलब्ध छैन। हार्डवेयर स्विच वा फर्मवेयर जाँच गर्नुहोस्।"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "स्क्यान गर्नुअघि Wi-Fi अन गर्नुहोस्"
@@ -4228,10 +4701,54 @@ msgstr "ConnMan अनुपलब्ध"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "लुकेको नेटवर्क फेला परेन। यसको नाम, संकेत र रेडियो अवस्था जाँच्नुहोस्, त्यसपछि फेरि स्क्यान गर्नुहोस्।"
+msgstr ""
+"लुकेको नेटवर्क फेला परेन। यसको नाम, संकेत र रेडियो अवस्था जाँच्नुहोस्, त्यसपछि फेरि स्क्यान "
+"गर्नुहोस्।"
 
 msgid "VPN is unavailable"
 msgstr "VPN अनुपलब्ध"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · सीमित जडान"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} मा जडान हुँदै"
+
+msgid "Audio unavailable"
+msgstr "अडिओ उपलब्ध छैन"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "ध्वनि"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "भोल्युम {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "ब्याट्री {percent}% · चार्ज हुँदैछ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "ब्याट्री {percent}% · डिस्चार्ज हुँदैछ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "ब्याट्री {percent}% · पूर्ण चार्ज"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "ब्याट्री {percent}% · चार्ज हुँदैन"
+
+msgid "Battery level unavailable"
+msgstr "ब्याट्री सतह उपलब्ध छैन"
 
 msgid "Incomplete split"
 msgstr "अपूर्ण विभाजन"
@@ -4247,6 +4764,31 @@ msgstr "एउटा लेआउटमा बढीमा 12 टायल र�
 
 msgid "Unexpected extra tiles"
 msgstr "अपेक्षितभन्दा बढी टायलहरू"
+
+msgid "Halves"
+msgstr "आधा"
+
+msgid "Wide left"
+msgstr "बायाँतिर चौडा"
+
+msgid "Wide right"
+msgstr "माथि दायाँ"
+
+msgid "Thirds"
+msgstr "तीन भाग"
+
+msgid "Focus"
+msgstr "फोकस"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "मुद्रणयन्त्रहरू"
+
+msgid "Stacked right"
+msgstr "दायाँमा थपिएको"
+
+msgid "Stacked left"
+msgstr "ब्याकएन्डको पूर्वनिर्धारित मान"
 
 msgid "Invalid activation sensitivity"
 msgstr "अमान्य सक्रियण संवेदनशीलता"
@@ -4396,11 +4938,41 @@ msgstr "VPN कार्य होइन"
 msgid "Boot configuration is busy"
 msgstr "बुट कन्फिगरेसन व्यस्त छ"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "बुट विभाग फेला परेन, वा यो पठन-मात्र माउन्ट हो"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "बुट प्रविष्टिहरू शमन सेटिङबारे असहमत"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "बुट प्रविष्टिहरूले CPU शमन उल्लेख गर्दैनन्"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "चलिरहेको कर्नेल शमन सेटिङ बिना सुरु गरियो"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "बुट प्रविष्टिहरू बुट मेनुबारे असहमत"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "मेनु लुकाउनु अघि नै बुट प्रविष्टिहरू लेखिसकिएका थिए"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "बुट प्रविष्टिहरूले बुट मेनु सेटिङ दर्ता गर्दैनन्"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "बुट विभाजनमा कुनै बुट प्रविष्टि फेला परेन"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "यन्त्रले स्थानान्तरण स्वीकार गरेन"
+
 msgid "This boot loader has no menu to show"
 msgstr "यो बुट लोडरमा देखाउने मेनु छैन"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "यन्त्रले स्थानान्तरण स्वीकार गरेन"
+
+msgid "The boot partition is missing"
+msgstr "बुट विभाजन वेपत्ता"
 
 msgid "Monitor worker is unavailable"
 msgstr "मोनिटर वर्कर उपलब्ध छैन"
@@ -4417,6 +4989,9 @@ msgstr "मोनिटर वर्कर असफल भयो"
 msgid "Invalid monitor worker response"
 msgstr "मोनिटर वर्कर प्रतिक्रिया अमान्य"
 
+msgid "The monitor did not respond in time"
+msgstr "मनिटरले समयमा जवाफ दिएन"
+
 msgid "Monitor hardware access requires root"
 msgstr "मोनिटर हार्डवेयर पहुँचका लागि root चाहिन्छ"
 
@@ -4425,6 +5000,11 @@ msgstr "अमान्य मोनिटर अनुरोध"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "मोनिटरले अमान्य चमक दायरा फर्क्यो"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "मनिटरले पूर्ण क्षमता सूची फर्काएन। सामान्य नियन्त्रणहरू सिधै जाँचिन्छन्।"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "मोनिटरले यो सुविधाका लागि लेखनयोग्य नियन्त्रण दिँदैन"
@@ -4452,6 +5032,9 @@ msgstr "ड्राइभर सञ्चालन पहिले नै च�
 
 msgid "PC setup is not pending"
 msgstr "PC सेटअप बाँकी छैन"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "निर्देशक प्रोफाइल पढ्न सकिएन"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 मा NVIDIA initramfs तयार पार्न root चाहिन्छ"
@@ -4483,11 +5066,26 @@ msgstr "बुट प्रविष्टिहरू UFlinux कन्फि�
 msgid "The boot menu generator produced no entries"
 msgstr "बुट मेनु जेनेरेटरले कुनै प्रविष्टि बनाएन"
 
+msgid "The package database is unreadable"
+msgstr "प्याकेज डाटाबेस पढ्न नसकिने"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard बुट प्रविष्टि फेला परेन"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA बुट प्रविष्टिहरूमा अमान्य GPU अनलक लक्ष्य छ"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU अनलक मोड्युल निष्क्रिय छ"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU अनलक मोड्युल लोड भएन"
+
+msgid "The kernel log could not be read"
+msgstr "बुट प्रविष्टिहरू पढ्न सकिएन।"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "कर्नेलले यो GPU का लागि अनलक रिपोर्ट गरेन"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "यस सञ्चालनका लागि स्वीकृति नियम परिभाषित गरिएको छैन"
@@ -4497,6 +5095,9 @@ msgstr "प्रशासक स्वीकृति अस्वीकार 
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "प्रणाली सेवालाई root को रूपमा D-Bus मार्फत सक्रिय गर्नुपर्छ"
+
+msgid "Request too large or service busy"
+msgstr "अनुरोध धेरै ठूलो छ"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "घडी मिलाउनुअघि स्वचालित समय निष्क्रिय पार्नुहोस्"
@@ -4516,6 +5117,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "अज्ञात सञ्चालन"
+
+msgid "System worker failed"
+msgstr "प्रणाली कार्यकर्ता असफल"
 
 msgid "Choose an installed IANA timezone"
 msgstr "जडान गरिएको IANA समय क्षेत्र रोज्नुहोस्"
@@ -4690,6 +5294,9 @@ msgstr "Bluetooth चालू वा बन्द गर्नुहोस्"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth पावर परिवर्तन गर्न अधिकृतिकरण आवश्यक छ"
+
+#~ msgid "Service "
+#~ msgstr "सेवा रोक्नुहोस्"
 
 #~ msgid "Add Device…"
 #~ msgstr "उपकरण थप्नुहोस्…"

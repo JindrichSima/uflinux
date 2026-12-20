@@ -73,6 +73,9 @@ msgstr "Las variablas de UEFI son pas disponiblas"
 msgid "Preparing storage"
 msgstr "Preparacion de l'emmagazinatge"
 
+msgid "Invalid home path"
+msgstr "Camin de l’espaci personal invalid"
+
 msgid "Invalid target path"
 msgstr "Camin de destinacion invalid"
 
@@ -236,6 +239,9 @@ msgstr "Senhal invalid"
 
 msgid "Could not inspect disks."
 msgstr "Impossible d'inspeccionar los discs."
+
+msgid "Incompatible installer backend"
+msgstr "Backend de l’installador incompatible"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
@@ -983,6 +989,9 @@ msgstr ""
 "Après l’enregistrament, cercatz las rets e connectatz-vos dempuèi la lista "
 "de connexions. ConnMan gerís la connexion e iwd legís lo perfil protegit."
 
+msgid "Invalid Settings reply"
+msgstr "Responsa invalida dels Paramètres"
+
 msgid "Cannot encode system operation"
 msgstr "Se pòt pas legir la configuracion"
 
@@ -1003,6 +1012,11 @@ msgstr "Lista de connexions VPN invalida"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Lista de connexions VPN invalida"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Cap de periferic Wi-Fi disponible. Verificatz l’interruptor material o lo "
+"micrologicial."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Activatz Wi-Fi abans de la recèrca"
@@ -1034,6 +1048,51 @@ msgstr "Cap d'afichatge connectat a pas de mòde utilizable"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Los espacis entre fenèstras devon èsser entre 0 e 128 picèls"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "La recèrca dels servicis Bluetooth demanda sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Lo periferic Bluetooth es pas pus disponible"
+
+msgid "Device did not advertise a control channel"
+msgstr "Lo dispositiu a pas confirmat la modificacion."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth es pas disponible"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth es pas disponible"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Lo periferic Bluetooth es pas pus disponible"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Esperada agachada de la responsa del periferic"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Cap de responsa de periferic reconeguda"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth es pas disponible"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Contraròtle Bluetooth pas pres en carga"
+
+msgid "Device control channel is busy"
+msgstr "Los contraròtles del dispositiu an expirat"
+
+msgid "Could not connect to the device control channel"
+msgstr "Impossible de se connectar al canal de contraròtle del periferic"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Esperada agachada de l’estat dels cascos"
+
+msgid "No valid earbud status received"
+msgstr "Cap d’estat valid dels cascos pas recebut"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Lo dispositiu a pas confirmat la modificacion."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Causissètz estalvi d'energia, equilibrat o performància"
 
@@ -1046,16 +1105,65 @@ msgstr "Causissètz afichar o amagar lo menu d'aviada"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Causissètz menu o hidden per boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "La configuracion d'aviada es ocupada"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf indisponible"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Ret amagada pas trobada. Verificatz son nom, lo sinal e l'estat de la ràdio, puèi tornatz lançar la recèrca."
+msgstr ""
+"Ret amagada pas trobada. Verificatz son nom, lo sinal e l'estat de la ràdio, "
+"puèi tornatz lançar la recèrca."
 
 msgid "VPN is unavailable"
 msgstr "L’àudio es pas disponible"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · connectivitat limitada"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Connexion a {name}"
+
+msgid "Audio unavailable"
+msgstr "Àudio pas disponible"
+
+msgid "Sound muted"
+msgstr "Son"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volum {volume}%"
+
+msgid "External power"
+msgstr "Alimentacion extèrna"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batariá {percent}% · en cargament"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batariá {percent}% · en descargament"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batariá {percent}% · completament cargada"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batariá {percent}% · se carga pas"
+
+msgid "Battery level unavailable"
+msgstr "Nivèl de bateria pas disponible"
 
 msgid "Incomplete split"
 msgstr "Devesiment incomplet"
@@ -1071,6 +1179,30 @@ msgstr "Una disposicion pòt aver al mai 12 mosaicas"
 
 msgid "Unexpected extra tiles"
 msgstr "Mosaicas additionalas inesperadas"
+
+msgid "Halves"
+msgstr "Mojas"
+
+msgid "Wide left"
+msgstr "Large a esquèrra"
+
+msgid "Wide right"
+msgstr "En naut a drecha"
+
+msgid "Thirds"
+msgstr "Tèrços"
+
+msgid "Focus"
+msgstr "Fòc"
+
+msgid "Quarters"
+msgstr "Imprimentas"
+
+msgid "Stacked right"
+msgstr "Paquet a drecha"
+
+msgid "Stacked left"
+msgstr "Valor per defaut del motor"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensibilitat d'activacion invalida"
@@ -1225,11 +1357,42 @@ msgstr "Es pas una accion VPN"
 msgid "Boot configuration is busy"
 msgstr "La configuracion d'aviada es ocupada"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"La particion d’aviada es pas estada trobada, o es montada en lectura sola"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Las entradas d’aviada son en desacòrd sus l’opcion d’alleujament"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Las entradas d’aviada mencionan pas los alleujaments del CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Lo kernel en execucion es estat aviada sens opcion d’enuciment"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Las entradas d’aviada son en desacòrd sus lo menú d’aviada"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Las entradas d’aviada foguèron escritas abans de poder amagar lo menu"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Las entradas d’aviada registran cap d’opcion del menú d’aviada"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Cap d'entrada d'aviada trobada sus la particion d'aviada"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Lo periferic a pas acceptat lo transpòrt"
+
 msgid "This boot loader has no menu to show"
 msgstr "Aqueste cargador d'aviada a pas de menu d'afichar"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Lo periferic a pas acceptat lo transpòrt"
+
+msgid "The boot partition is missing"
+msgstr "La particion d’aviada manca"
 
 msgid "Monitor worker is unavailable"
 msgstr "Lo worker del monitor a fracassat"
@@ -1246,6 +1409,9 @@ msgstr "Lo worker del monitor a fracassat"
 msgid "Invalid monitor worker response"
 msgstr "Responsa d'autentificacion invalida"
 
+msgid "The monitor did not respond in time"
+msgstr "Lo monitor a pas respondut a temps"
+
 msgid "Monitor hardware access requires root"
 msgstr "L'accès al material del monitor demanda root"
 
@@ -1254,6 +1420,13 @@ msgstr "Mòde invalid"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Lo monitor a tornat una gamma de luminositat invalida"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"L’ecran a pas tornat una lista complèta de capacitats. Los contraròtles "
+"abituels son verificats dirèctament."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Lo monitor exponís pas de comanda escrivibla per aquesta foncionalitat"
@@ -1281,6 +1454,9 @@ msgstr "Lo servici dels paramètres es ja aviat"
 
 msgid "PC setup is not pending"
 msgstr "L'installacion del PC es pas en espèra"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Impossible de legir lo perfil del monitor"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Preparar NVIDIA initramfs demanda root sus x86_64"
@@ -1312,12 +1488,27 @@ msgstr "Los punts d'aviada semblan pas una configuracion UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Lo generator del menu d'aviada a produsit cap d'entrada"
 
+msgid "The package database is unreadable"
+msgstr "La basa de donadas dels paquets es ilegibla"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "L'entrada d'aviada NVIDIA Standard a pas pogut èsser trobada"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Las entradas d'aviada NVIDIA contenon una cible de desblocatge GPU invalida"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Lo mòdul de desblocatge del GPU es inactiu"
+
+msgid "The GPU unlock module did not load"
+msgstr "Lo mòdul de desblocatge del GPU es pas cargat"
+
+msgid "The kernel log could not be read"
+msgstr "Los punts d’aviada se podián pas legir."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Lo kernel a senhalat cap de desblocatge per aqueste GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "I a pas de règla d'autorizacion definida per aquesta operacion"
@@ -1327,6 +1518,15 @@ msgstr "L'autorizacion d'administrator es estada refusada o anulada"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Lo servici del sistèma deu èsser activat per D-Bus coma root"
+
+msgid "Invalid request"
+msgstr "Demanda invalida"
+
+msgid "Request too large or service busy"
+msgstr "Demanda tròp granda"
+
+msgid "Unknown typed operation"
+msgstr "Operacion picada desconeguda"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Desactivatz l'ora automatica abans de reglar l'ora"
@@ -1346,6 +1546,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operacion desconeguda"
+
+msgid "System worker failed"
+msgstr "Fracàs del worker sistèma"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Causissètz una fusorariá IANA installada"
@@ -1386,7 +1589,8 @@ msgid "Suspend is unavailable on this system"
 msgstr "La suspension es pas disponibla sus aqueste sistèma"
 
 msgid "Cannot inspect system power inhibitors"
-msgstr "Impossible d'inspeccionar las demandas d'empach d'alimentacion del sistèma"
+msgstr ""
+"Impossible d'inspeccionar las demandas d'empach d'alimentacion del sistèma"
 
 msgid "A running application is blocking this power action"
 msgstr "Una aplicacion avirada bloca aquesta accion d'alimentacion"
@@ -1458,9 +1662,6 @@ msgstr "Installar UFlinux sus aqueste ordenador"
 
 #~ msgid "Refresh"
 #~ msgstr "Actualizar"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "La particion d’amorsatge deu èsser en FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC demanda una particion d'aviada PReP"

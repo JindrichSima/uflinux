@@ -73,6 +73,9 @@ msgstr "Tsy misy ny UEFI variables"
 msgid "Preparing storage"
 msgstr "Manomana ny fitahirizana"
 
+msgid "Invalid home path"
+msgstr "Lalan'ny home tsy marina"
+
 msgid "Invalid target path"
 msgstr "Lalana kendrena tsy marina"
 
@@ -233,6 +236,9 @@ msgstr "Tenimiafina tsy mety"
 
 msgid "Could not inspect disks."
 msgstr "Tsy afaka nandinika ny kapila."
+
+msgid "Incompatible installer backend"
+msgstr "Tsy mifanaraka ny backend mpampetraka"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Tsy nahomby ny fametrahana. Mety tsy feno ny tanjona."
@@ -974,6 +980,9 @@ msgstr ""
 "fifandraisana. Ny ConnMan no hitantana ny fifandraisana; ny iwd no mamaky ny "
 "profil voaaro."
 
+msgid "Invalid Settings reply"
+msgstr "Valiny tsy mety avy amin'ny Settings"
+
 msgid "Cannot encode system operation"
 msgstr "Tsy azo vakina ny fandrindrana"
 
@@ -994,6 +1003,9 @@ msgstr "Tsy mety ny lisitry ny fifandraisana VPN"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Tsy mety ny lisitry ny fifandraisana VPN"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Tsy misy fitaovana Wi-Fi azo. Jereo ny switch hardware na ny firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Arehoy aloha ny Wi-Fi vao hamaky"
@@ -1025,6 +1037,51 @@ msgstr "Tsy misy fampisehoana mifandray manana fomba azo ampiasaina"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Tokony ho anelanelan'ny 0 sy 128 pikosela ny elanelan'ny varavarankely"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Mila sdptool ny fikarohana serivisy Bluetooth"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Tsy azo intsony ny fitaovana Bluetooth"
+
+msgid "Device did not advertise a control channel"
+msgstr "Tsy nanamafy ny fiovana ny fitaovana."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Tsy azo ampiasaina ny Bluetooth"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Tsy azo ampiasaina ny Bluetooth"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Tsy azo intsony ny fitaovana Bluetooth"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Lany ny fotoana nandrasana valiny amin'ny fitaovana"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Tsy misy valin'ny fitaovana fantatra"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Tsy azo ampiasaina ny Bluetooth"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Fanaraha-maso Bluetooth tsy tohanana"
+
+msgid "Device control channel is busy"
+msgstr "Lany ny fotoana amin'ny fanaraha-maso ny fitaovana"
+
+msgid "Could not connect to the device control channel"
+msgstr "Tsy afara niditra tao amin'ny fantsona fanaraha-maso ny fitaovana"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Lany ny fotoana nandrasana ny toe-javatra sofina"
+
+msgid "No valid earbud status received"
+msgstr "Tsy nahazo toe-javatra mety ho an'ny sofina"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Tsy nanamafy ny fiovana ny fitaovana."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Safidio fampihenana herina, mifandanjara na fahombiazana"
 
@@ -1037,16 +1094,65 @@ msgstr "Safidio raha asehoy na afeno ny menu fombohana"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Safidio menu na hidden ho an'ny boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Bebola ny fanamboarana ny fombohana"
+
 msgid "ConnMan unavailable"
 msgstr "Tsy azo Wolf"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Tsy hita ny tambajotra miafina. Jereo ny anarany, ny taratra ary ny toetran'ny radio, dia hamaky indray."
+msgstr ""
+"Tsy hita ny tambajotra miafina. Jereo ny anarany, ny taratra ary ny "
+"toetran'ny radio, dia hamaky indray."
 
 msgid "VPN is unavailable"
 msgstr "Tsy azo ampiasaina ny feo"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · fifandraisana voafetra"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Mifandray amin'ny {name}"
+
+msgid "Audio unavailable"
+msgstr "Tsy azo ny feo"
+
+msgid "Sound muted"
+msgstr "Feo"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Hamafin'ny feo {volume}%"
+
+msgid "External power"
+msgstr "Herinaratra ivelany"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Bateria {percent}% · mandeha"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Bateria {percent}% · miala"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Bateria {percent}% · feno"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Bateria {percent}% · tsy mandeha"
+
+msgid "Battery level unavailable"
+msgstr "Tsy azo ny ambaratongan'ny bateratra"
 
 msgid "Incomplete split"
 msgstr "Tsy feno ny fizarana"
@@ -1063,6 +1169,30 @@ msgstr "Azo atao takelaka 12 farafahakeliny ny firindrana"
 
 msgid "Unexpected extra tiles"
 msgstr "Takelaka fanampiny tsy natao ho eo"
+
+msgid "Halves"
+msgstr "Antony"
+
+msgid "Wide left"
+msgstr "Malalana havia"
+
+msgid "Wide right"
+msgstr "Ambony havanana"
+
+msgid "Thirds"
+msgstr "Lorony telo"
+
+msgid "Focus"
+msgstr "Fifantona"
+
+msgid "Quarters"
+msgstr "Mpampirinty"
+
+msgid "Stacked right"
+msgstr "Vangiana ankavanana"
+
+msgid "Stacked left"
+msgstr "Default amin'ny backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Tsy mety ny fahatsapan'ny fanandrindrana"
@@ -1214,11 +1344,41 @@ msgstr "Tsy hetsika VPN"
 msgid "Boot configuration is busy"
 msgstr "Bebola ny fanamboarana ny fombohana"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Tsy hita ny pejy boot, na montaina amin'ny famakiana ihany"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Miolikolica ny fisoratana boot momba ny fanamafisana ny famelanana"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Tsy mambara ny famelanana ny CPU ny fisoratana boot"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Nomboka tsy nisy fanapahana ny mandeha kernel"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Miolikolica ny fisoratana boot momba ny tsangambaton'ny boot"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Soratana ny fizarana boot talohan'ny afaka nanafina ny menu"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Tsy soratan'ny fisoratana boot ny fanamafisana ny tsangambaton'ny boot"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Tsy nisy rakitra fombohana hita teo amin'ny tapany fombohana"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Tsy nanaiky ny fitaterana ny fitaovana"
+
 msgid "This boot loader has no menu to show"
 msgstr "Tsy misy menu haseho ity mpamily fombohana ity"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Tsy nanaiky ny fitaterana ny fitaovana"
+
+msgid "The boot partition is missing"
+msgstr "Tsy eo ny ampahany boot"
 
 msgid "Monitor worker is unavailable"
 msgstr "Tsy nahomby ny mpiasan'ny monito"
@@ -1235,6 +1395,9 @@ msgstr "Tsy nahomby ny mpiasan'ny monito"
 msgid "Invalid monitor worker response"
 msgstr "Tsy mety ny valin'ny fanamafiana"
 
+msgid "The monitor did not respond in time"
+msgstr "Tsy namaly ara-potoana ny efijery"
+
 msgid "Monitor hardware access requires root"
 msgstr "Mila root ny fahazoana ny fitaovan'ny monito"
 
@@ -1243,6 +1406,13 @@ msgstr "Tsy mety ny fomba fiasa"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Namerina sisin'ny fahazavana tsy mety ny monito"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Tsy namerina lisitra feno ny fahaizana efetra. Hojerenina mivantana ny "
+"fanaraha-maso mahazatra."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
@@ -1272,6 +1442,9 @@ msgstr "Mandeha ny serivisy fanamboarana"
 
 msgid "PC setup is not pending"
 msgstr "Tsy miandry ny fanomanana ny PC"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Tsy nahavita namaky ny profile an'ny ecran"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Mila root amin'ny x86_64 ny fanomanana ny NVIDIA initramfs"
@@ -1303,11 +1476,26 @@ msgstr "Tsy mitovy amin'ny fanamboarana UFlinux ny safidy fidirana"
 msgid "The boot menu generator produced no entries"
 msgstr "Tsy niteraka rakitra ny mpamorona ny menu fombohana"
 
+msgid "The package database is unreadable"
+msgstr "Tsy azo vakina ny fototry ny takelaka"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Tsy hita ny rakitra fombohana NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Misy tanjona fanafahana GPU tsy mety ny rakitry ny fombohana NVIDIA"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Tsy mavitrika ny module fanafahana GPU"
+
+msgid "The GPU unlock module did not load"
+msgstr "Tsy natao ny module fanafahana GPU"
+
+msgid "The kernel log could not be read"
+msgstr "Tsy azo vakina ny safidy fidirana."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Tsy nampandre ny fanafahana ho an'ity GPU ity ny kernel"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Tsy misy fitsipika fanoloran-tena voafaritra ho an'ity asa ity"
@@ -1317,6 +1505,15 @@ msgstr "Nolavina na voafana ny fanoloran-tenan'ny mpandrindra"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Tokony hampiasaina amin'ny D-Bus ho root ny serivisy rafitra"
+
+msgid "Invalid request"
+msgstr "Fangatahana tsy mety"
+
+msgid "Request too large or service busy"
+msgstr "Fangatahana lehibe loatra"
+
+msgid "Unknown typed operation"
+msgstr "Asa soratsaina tsy fantatra"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Azaveno ny ora automatique alohan'ny fanapetraka ny famantaranandro"
@@ -1336,6 +1533,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Tsy fantatra ny asa"
+
+msgid "System worker failed"
+msgstr "Tahompotsy ny mpiasan'ny rafitra"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Safidio ny faritra ora IANA voapetraka"
@@ -1447,9 +1647,6 @@ msgstr "Apetraho UFlinux amin'ity solosaina ity"
 
 #~ msgid "Refresh"
 #~ msgstr "Havaozina"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Ny partition boot dia tsy maintsy FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC dia mitaky partition boot PReP"

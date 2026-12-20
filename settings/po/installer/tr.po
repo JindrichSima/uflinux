@@ -72,6 +72,9 @@ msgstr "UEFI değişkeni kullanılamıyor"
 msgid "Preparing storage"
 msgstr "Depolama hazırlanıyor"
 
+msgid "Invalid home path"
+msgstr "Geçersiz ev dizini yolu"
+
 msgid "Invalid target path"
 msgstr "Geçersiz hedef yolu"
 
@@ -229,6 +232,9 @@ msgstr "Geçersiz parola"
 
 msgid "Could not inspect disks."
 msgstr "Diskler incelenemedi."
+
+msgid "Incompatible installer backend"
+msgstr "Uyumsuz kurulum arka ucu"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Kurulum başarısız oldu. Hedef eksik olabilir."
@@ -968,6 +974,9 @@ msgstr ""
 "Kaydettikten sonra bağlantı listesini tarayarak bağlanın. ConnMan bağlantıyı "
 "yönetir; iwd korumalı profili okur."
 
+msgid "Invalid Settings reply"
+msgstr "Ayarlar geçersiz yanıt"
+
 msgid "Cannot encode system operation"
 msgstr "Yapılandırma okunamıyor"
 
@@ -988,6 +997,11 @@ msgstr "Geçersiz VPN bağlantısı listesi"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Geçersiz VPN bağlantısı listesi"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Kullanılabilir bir Wi-Fi aygıtı yok. Donanım anahtarını veya aygıt "
+"yazılımını denetleyin."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Taramadan önce Wi-Fi'ı açın"
@@ -1019,6 +1033,51 @@ msgstr "Bağlı ekranların hiçbirinde kullanılabilir mod yok"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Pencere aralıkları 0 ile 128 piksel arasında olmalıdır"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth hizmetleri araması sdptool gerektirir"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth aygıtı artık kullanılamıyor"
+
+msgid "Device did not advertise a control channel"
+msgstr "Cihaz değişikliği onaylamadı."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth kullanılamıyor"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth kullanılamıyor"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth aygıtı artık kullanılamıyor"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Aygıt yanıtı bekleme zaman aşımına uğradı"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Tanınan bir aygıt yanıtı yok"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth kullanılamıyor"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth denetimi desteklenmiyor"
+
+msgid "Device control channel is busy"
+msgstr "Cihaz kontrolleri zaman aşımına uğradı"
+
+msgid "Could not connect to the device control channel"
+msgstr "Aygıtın denetim kanalına bağlanılamadı"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Kulaklık durumu bekleme zaman aşımına uğradı"
+
+msgid "No valid earbud status received"
+msgstr "Geçerli kulaklık durumu alınmadı"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Cihaz değişikliği onaylamadı."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "güç tasarrufu, dengeli veya performans seçin"
 
@@ -1031,16 +1090,65 @@ msgstr "Önyükleme menüsünü göster veya gizle seçin"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu için menu veya hidden seçin"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Önyükleme yapılandırması meşgul"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf kullanılamıyor"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Gizli ağ bulunamadı. Adını, sinyali ve radyo durumunu denetleyin, ardından yeniden tarayın."
+msgstr ""
+"Gizli ağ bulunamadı. Adını, sinyali ve radyo durumunu denetleyin, ardından "
+"yeniden tarayın."
 
 msgid "VPN is unavailable"
 msgstr "Ses kullanılamıyor"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · sınırlı bağlantı"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} bağlanılıyor"
+
+msgid "Audio unavailable"
+msgstr "Ses kullanılamıyor"
+
+msgid "Sound muted"
+msgstr "Ses"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Ses düzeyi {volume}%"
+
+msgid "External power"
+msgstr "Harici güç"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Pil {percent}% · şarj oluyor"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Pil {percent}% · boşalıyor"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Pil {percent}% · tam dolu"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Pil {percent}% · şarj olmuyor"
+
+msgid "Battery level unavailable"
+msgstr "Pil düzeyi kullanılamıyor"
 
 msgid "Incomplete split"
 msgstr "Eksik bölme"
@@ -1056,6 +1164,30 @@ msgstr "Bir düzen en fazla 12 parça içerebilir"
 
 msgid "Unexpected extra tiles"
 msgstr "Beklenmedik fazla parça"
+
+msgid "Halves"
+msgstr "Yarım"
+
+msgid "Wide left"
+msgstr "Sola geniş"
+
+msgid "Wide right"
+msgstr "Sağ üst"
+
+msgid "Thirds"
+msgstr "Üçte birler"
+
+msgid "Focus"
+msgstr "Odak"
+
+msgid "Quarters"
+msgstr "Yazıcılar"
+
+msgid "Stacked right"
+msgstr "Sağda yığılmış"
+
+msgid "Stacked left"
+msgstr "Arka uç varsayılanı"
 
 msgid "Invalid activation sensitivity"
 msgstr "Geçersiz etkinleştirme duyarlılığı"
@@ -1207,11 +1339,41 @@ msgstr "Bu bir VPN eylemi değil"
 msgid "Boot configuration is busy"
 msgstr "Önyükleme yapılandırması meşgul"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Önyükleme bölümü bulunamadı veya salt okunur olarak bağlanmış"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Oluşturucu girdileri azaltma ayarında uyuşmuyor"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Oluşturucu girdileri CPU azaltmalarından söz etmiyor"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Çalışan çekirdek bir azaltma ayarı olmadan başlatıldı"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Oluşturucu girdileri önyükleme menüsünde uyuşmuyor"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Menü gizlenemeden önce önyükleme girdileri yazılmıştı"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Oluşturucu girdileri önyükleme menüsü ayarını kaydetmiyor"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Önyükleme bölümünde önyükleme girdisi bulunamadı"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Aygıt aktarımı kabul etmedi"
+
 msgid "This boot loader has no menu to show"
 msgstr "Bu önyükleyicide gösterilecek menü yok"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Aygıt aktarımı kabul etmedi"
+
+msgid "The boot partition is missing"
+msgstr "Önyükleme bölümü eksik"
 
 msgid "Monitor worker is unavailable"
 msgstr "Ekran görevlisi başarısız oldu"
@@ -1228,6 +1390,9 @@ msgstr "Ekran görevlisi başarısız oldu"
 msgid "Invalid monitor worker response"
 msgstr "Geçersiz doğrulama yanıtı"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitör zamanında yanıt vermedi"
+
 msgid "Monitor hardware access requires root"
 msgstr "Ekran donanımına erişim root gerektirir"
 
@@ -1236,6 +1401,13 @@ msgstr "Geçersiz mod"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Ekran geçersiz bir parlaklık aralığı döndürdü"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Ekran tam bir yetenek listesi döndürmedi. Yaygın denetimler doğrudan "
+"denetleniyor."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Ekran bu özellik için yazılabilir bir denetim sunmuyor"
@@ -1263,6 +1435,9 @@ msgstr "Ayarlar servisi zaten çalışıyor"
 
 msgid "PC setup is not pending"
 msgstr "Bekleyen bir bilgisayar kurulumu yok"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Monitör profili okunamadı"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs'in hazırlanması x86_64 üzerinde root gerektirir"
@@ -1294,12 +1469,27 @@ msgstr "Önyükleme girdileri bir UFlinux yapılandırmasına benzemiyor"
 msgid "The boot menu generator produced no entries"
 msgstr "Önyükleme menüsü üreteci girdi üretmedi"
 
+msgid "The package database is unreadable"
+msgstr "Paket veritabanı okunamıyor"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard önyükleme girdisi bulunamadı"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "NVIDIA önyükleme girdileri geçersiz bir GPU kilidini açma hedefi içeriyor"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU kilidini açma modülü etkin değil"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU kilidini açma modülü yüklenmedi"
+
+msgid "The kernel log could not be read"
+msgstr "Önyükleme girdileri okunamadı."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Çekirdek bu GPU için bir kilit açma bildirmedi"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Bu işlem için bir yetkilendirme kuralı tanımlanmadı"
@@ -1309,6 +1499,15 @@ msgstr "Yönetici yetkilendirilmesi reddedildi veya iptal edildi"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistem servisi root olarak D-Bus ile etkinleştirilmelidir"
+
+msgid "Invalid request"
+msgstr "Geçersiz istek"
+
+msgid "Request too large or service busy"
+msgstr "İstek çok büyük"
+
+msgid "Unknown typed operation"
+msgstr "Bilinmeyen yazılan işlem"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Saati ayarlamadan önce otomatik saati kapatın"
@@ -1328,6 +1527,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Bilinmeyen işlem"
+
+msgid "System worker failed"
+msgstr "Sistem işçisi başarısız"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Kurulu bir IANA saat dilimi seçin"
@@ -1437,9 +1639,6 @@ msgstr "UFlinux'ı bu bilgisayara kur"
 
 #~ msgid "Refresh"
 #~ msgstr "Yenile"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Önyüklenme bölümü FAT32 olmalıdır"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC, PReP önyüklenme bölümü gerektirir"

@@ -628,6 +628,9 @@ msgstr "Perangkat Lunak"
 msgid "Graphics"
 msgstr "Grafik"
 
+msgid "Distribution"
+msgstr "Distribusi"
+
 msgid "Distribution version"
 msgstr "Versi distribusi"
 
@@ -1280,6 +1283,51 @@ msgstr "Cari pengaturan"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Celah jendela harus antara 0 dan 128 piksel"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Pencarian layanan Bluetooth membutuhkan sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Perangkat Bluetooth tidak tersedia lagi"
+
+msgid "Device did not advertise a control channel"
+msgstr "Perangkat tidak mengonfirmasi perubahan."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth tidak tersedia"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth tidak tersedia"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Perangkat Bluetooth tidak tersedia lagi"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Waktu tunggu respons perangkat habis"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Tidak ada respons perangkat yang dikenali"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth tidak tersedia"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Kontrol Bluetooth tidak didukung"
+
+msgid "Device control channel is busy"
+msgstr "Waktu kontrol perangkat habis"
+
+msgid "Could not connect to the device control channel"
+msgstr "Tidak dapat terhubung ke kanal kendali perangkat"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Waktu tunggu status earbud habis"
+
+msgid "No valid earbud status received"
+msgstr "Tidak menerima status earbud yang sah"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Perangkat tidak mengonfirmasi perubahan."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1408,6 +1456,9 @@ msgstr "Pilih tampilkan atau sembunyikan menu boot"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Pilih menu atau hidden untuk boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Konfigurasi boot sedang sibuk"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Nyalakan Ulang"
@@ -1417,6 +1468,9 @@ msgstr "Matikan"
 
 msgid "Cannot encode system operation"
 msgstr "Operasi sistem tidak dapat dikodekan"
+
+msgid "Invalid system reply"
+msgstr "Balasan sistem tidak sah"
 
 msgid "This Computer"
 msgstr "Komputer Ini"
@@ -1454,14 +1508,23 @@ msgstr "Presentasi OpenDocument"
 msgid "Request too large"
 msgstr "Permintaan terlalu besar"
 
+msgid "Invalid typed system request"
+msgstr "Permintaan sistem bertipe tidak sah"
+
 msgid "Missing value"
 msgstr "Nilai hilang"
+
+msgid "Invalid value"
+msgstr "Nilai tidak sah"
 
 msgid "Choose on or off"
 msgstr "Pilih nyala atau mati"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Tentukan jalur perangkat Bluetooth"
+
+msgid "Invalid state"
+msgstr "Status tidak sah"
 
 msgid "Missing control"
 msgstr "Kontrol hilang"
@@ -1482,6 +1545,9 @@ msgstr "Penggunaan: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Penggunaan: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Permintaan bertipe tidak sah"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1495,6 +1561,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Sesi D-Bus pengguna tidak tersedia"
+
+msgid "Applications could not be loaded"
+msgstr "Aplikasi tidak dapat dimuat"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3370,8 +3439,14 @@ msgstr "Sumber melebihi batas pratinjau memori rendah"
 msgid "Unsupported capture format"
 msgstr "Format tangkapan tidak didukung"
 
+msgid "Capture stopped"
+msgstr "Penangkapan dihentikan"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Tidak dapat mengalokasikan buffer tangkapan"
+
+msgid "Capture failed"
+msgstr "Penangkapan gagal"
 
 msgid "Cannot map capture buffer"
 msgstr "Tidak dapat memetakan buffer tangkapan"
@@ -3434,9 +3509,6 @@ msgstr "Sematkan ke bilah tugas"
 
 msgid "Open containing folder"
 msgstr "Buka folder yang berisi"
-
-msgid "Applications could not be loaded"
-msgstr "Aplikasi tidak dapat dimuat"
 
 msgid "Searching…"
 msgstr "Mencari…"
@@ -3515,6 +3587,21 @@ msgstr "Manajer sesi tidak tersedia"
 msgid "Action could not be completed"
 msgstr "Tindakan tidak dapat diselesaikan"
 
+msgid "Bass Up"
+msgstr "Bass naik"
+
+msgid "Bass Off"
+msgstr "Bass mati"
+
+msgid "Voice"
+msgstr "Suara"
+
+msgid "Heavy"
+msgstr "Berat"
+
+msgid "Classic"
+msgstr "Klasik"
+
 msgid "Invalid address"
 msgstr "Alamat tidak valid"
 
@@ -3527,6 +3614,65 @@ msgstr "Tidak ada pesan Samsung yang cocok"
 msgid "No recognized device response"
 msgstr "Tidak ada respons perangkat yang dikenali"
 
+msgid "Left"
+msgstr "Kiri"
+
+msgid "Right"
+msgstr "Kanan"
+
+msgid "Case"
+msgstr "Kasing"
+
+msgid "Bass boost"
+msgstr "Penguatan bass"
+
+msgid "Smooth"
+msgstr "Halus"
+
+msgid "Clear"
+msgstr "Bening"
+
+msgid "Treble boost"
+msgstr "Penguatan treble"
+
+msgid "Custom"
+msgstr "Suai"
+
+msgid "Noise control with one earbud"
+msgstr "Kontrol kebisingan dengan satu earphone"
+
+msgid "Ambient level"
+msgstr "Tingkat ambien"
+
+msgid "Voice detect"
+msgstr "Deteksi suara"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Lanjutkan setelah"
+
+msgid "Pause when removed"
+msgstr "Jeda saat dilepas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Deteksi sirine"
+
+msgid "Ambient sound during calls"
+msgstr "Suara lingkungan selama panggilan"
+
+msgid "Calls"
+msgstr "Panggilan"
+
+msgid "Seamless connection"
+msgstr "Koneksi mulus"
+
+msgid "General"
+msgstr "Umum"
+
+msgid "Neck stretch reminder"
+msgstr "Pengingat peregangan leher"
+
 msgid "Firmware"
 msgstr "Firmware"
 
@@ -3538,6 +3684,9 @@ msgstr "Perintah tidak didukung"
 
 msgid "Unsupported value"
 msgstr "Nilai tidak didukung"
+
+msgid "Sound through"
+msgstr "Suara melalui"
 
 msgid "Battery read rejected"
 msgstr "Pembacaan baterai ditolak"
@@ -3554,14 +3703,66 @@ msgstr "Suara sekitar"
 msgid "Active noise filter"
 msgstr "Filter bising aktif"
 
+msgid "Earbud battery"
+msgstr "Baterai earphone"
+
 msgid "earbud"
 msgstr "earbud"
 
 msgid "Unknown codec"
 msgstr "Codec tidak diketahui"
 
+msgid "Automatic ear detection"
+msgstr "Deteksi telinga otomatis"
+
+msgid "Noise control with one AirPod"
+msgstr "Kontrol kebisingan dengan satu AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Geser untuk mengubah volume"
+
+msgid "Personalized volume"
+msgstr "Volume personal"
+
+msgid "Conversation awareness"
+msgstr "Kesadaran percakapan"
+
+msgid "Adaptive"
+msgstr "Adaptif"
+
 msgid "Noise control"
 msgstr "Kontrol bising"
+
+msgid "Press speed"
+msgstr "Kecepatan tekan"
+
+msgid "Default"
+msgstr "Baku"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Lebih lambat"
+
+msgid "Slowest"
+msgstr "Paling lambat"
+
+msgid "Hold duration"
+msgstr "Durasi tahan"
+
+msgid "Shorter"
+msgstr "Lebih pendek"
+
+msgid "Shortest"
+msgstr "Terpendek"
+
+msgid "Swipe length"
+msgstr "Panjang sapuan"
+
+msgid "Longer"
+msgstr "Lebih panjang"
+
+msgid "Longest"
+msgstr "Terpanjang"
 
 msgid "Adaptive reduction"
 msgstr "Pengurangan bising adaptif"
@@ -3572,11 +3773,83 @@ msgstr "Pengaturan tidak didukung"
 msgid "Unknown control"
 msgstr "Kontrol tidak dikenal"
 
+msgid "Quiet"
+msgstr "Tenang"
+
+msgid "Aware"
+msgstr "Waspada"
+
 msgid "Listening mode"
 msgstr "Mode mendengarkan"
 
+msgid "Never"
+msgstr "Tidak pernah"
+
+msgid "1 hour"
+msgstr "1 jam"
+
+msgid "Still"
+msgstr "Diam"
+
+msgid "Voice prompts"
+msgstr "Prompt suara"
+
+msgid "Standby timer"
+msgstr "Pewaktu siaga"
+
+msgid "Multipoint"
+msgstr "Multipoint"
+
+msgid "Immersive audio"
+msgstr "Audio imersif"
+
+msgid "Touch controls"
+msgstr "Kontrol sentuh"
+
+msgid "Single pinch"
+msgstr "Sekali cubit"
+
+msgid "Double pinch"
+msgstr "Tekan ganda"
+
+msgid "Triple pinch"
+msgstr "Tekan tiga"
+
+msgid "Pinch and hold"
+msgstr "Cubit dan tahan"
+
+msgid "Double pinch during calls"
+msgstr "Tekan ganda selama panggilan"
+
+msgid "Hold during calls"
+msgstr "Tahan selama panggilan"
+
+msgid "Volume swipe"
+msgstr "Sapuan volume"
+
+msgid "Gestures"
+msgstr "Gestur"
+
+msgid "360 audio"
+msgstr "Audio 360"
+
+msgid "Head tracking"
+msgstr "Pelacakan kepala"
+
+msgid "Voice boost"
+msgstr "Penguatan suara"
+
+msgid "Volume normalization"
+msgstr "Normalisasi volume"
+
 msgid "Ear tip fit"
 msgstr "Kecocokan ujung earbud"
+
+msgid "Left fit"
+msgstr "Kecocokan kiri"
+
+msgid "Right fit"
+msgstr "Kecocokan kanan"
 
 msgid "Adjust tip"
 msgstr "Sesuaikan ujung earbud"
@@ -3588,8 +3861,20 @@ msgstr "Baik"
 msgid "Test failed"
 msgstr "Tes gagal"
 
+msgid "Ring briefly"
+msgstr "Bunyi sebentar"
+
+msgid "Stop"
+msgstr "Hentikan"
+
 msgid "Find earbuds"
 msgstr "Cari earbud"
+
+msgid "Low latency"
+msgstr "Latensi rendah"
+
+msgid "Spatial audio"
+msgstr "Audio spasial"
 
 msgid "Malformed GATT tree"
 msgstr "Pohon GATT cacat bentuk"
@@ -3641,6 +3926,15 @@ msgstr "Baterai jam tangan"
 msgid "Speaker battery"
 msgstr "Baterai speaker"
 
+msgid "Main"
+msgstr "Normal"
+
+msgid "Bass Boost"
+msgstr "Naikkan bass"
+
+msgid "Flat"
+msgstr "Datar"
+
 msgid "Unknown preset"
 msgstr "Prasetel tidak dikenal"
 
@@ -3650,11 +3944,23 @@ msgstr "Ekualiser"
 msgid "Supported"
 msgstr "Didukung"
 
+msgid "Ring"
+msgstr "Bunyikan"
+
 msgid "Find device"
 msgstr "Cari perangkat"
 
+msgid "Sync"
+msgstr "Sinkronkan"
+
 msgid "Watch time"
 msgstr "Waktu jam tangan"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Manufacturer"
+msgstr "Pabrikan"
 
 msgid "HID++ request timed out"
 msgstr "Waktu permintaan HID++ habis"
@@ -3675,17 +3981,89 @@ msgstr "DPI ditolak"
 msgid "Pointer DPI"
 msgstr "DPI penunjuk"
 
+msgid "Middle"
+msgstr "Tengah"
+
+msgid "Forward"
+msgstr "Maju"
+
 msgid "Unavailable mapping"
 msgstr "Pemetaan tidak tersedia"
 
 msgid "Unsupported mapping"
 msgstr "Pemetaan tidak didukung"
 
+msgid "Mouse buttons"
+msgstr "Tombol tetikus"
+
+msgid "High-resolution scrolling"
+msgstr "Guliran resolusi tinggi"
+
+msgid "Horizontal scrolling"
+msgstr "Gulir mendatar"
+
+msgid "Multi-touch"
+msgstr "Multi sentuh"
+
+msgid "Pressure"
+msgstr "Tekanan"
+
+msgid "Volume keys"
+msgstr "Tombol volume"
+
+msgid "Playback keys"
+msgstr "Tombol pemutaran"
+
+msgid "Side buttons"
+msgstr "Tombol samping"
+
+msgid "Guide button"
+msgstr "Tombol Guide"
+
+msgid "Stick clicks"
+msgstr "Klik stik"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Pemicu analog"
+
+msgid "Test"
+msgstr "Uji"
+
 msgid "Vibration"
 msgstr "Getaran"
 
+msgid "Axis sample"
+msgstr "Sampel sumbu"
+
 msgid "Input features"
 msgstr "Fitur masukan"
+
+msgid "Blue"
+msgstr "Biru"
+
+msgid "Mint"
+msgstr "Mint"
+
+msgid "Purple"
+msgstr "Ungu"
+
+msgid "Amber"
+msgstr "Ambar"
+
+msgid "Red"
+msgstr "Merah"
+
+msgid "Release"
+msgstr "Lepas"
+
+msgid "Light"
+msgstr "Terang"
+
+msgid "Firm"
+msgstr "Kuat"
 
 msgid "Unsupported color"
 msgstr "Warna tidak didukung"
@@ -3702,11 +4080,17 @@ msgstr "Atur bilah lampu"
 msgid "Set trigger resistance"
 msgstr "Atur resistansi pemicu"
 
+msgid "Controller"
+msgstr "Pengendali"
+
 msgid "Invalid button order"
 msgstr "Urutan tombol tidak valid"
 
 msgid "No buttons"
 msgstr "Tidak ada tombol"
+
+msgid "Swap"
+msgstr "Tukar"
 
 msgid "South and east buttons"
 msgstr "Tombol bawah dan kanan"
@@ -3719,6 +4103,9 @@ msgstr "Lepas stik sebelum memusatkan"
 
 msgid "Release sticks first"
 msgstr "Lepaskan stik terlebih dahulu"
+
+msgid "Linux joystick applications"
+msgstr "Aplikasi joystick Linux"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3757,8 +4144,18 @@ msgstr "Loop peristiwa audio tidak dapat diinisialisasi"
 msgid "Cannot initialize audio client"
 msgstr "Klien audio tidak dapat diinisialisasi"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Koneksi audio gagal"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Server audio tidak mengonfirmasi perubahan ini"
+
+msgid "No default audio input"
+msgstr "Tidak ada masukan audio bawaan"
+
+msgid "No default audio output"
+msgstr "Tidak ada keluaran audio bawaan"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Audio PipeWire tidak tersedia"
@@ -3799,11 +4196,20 @@ msgstr "Tidak ada perangkat audio yang cocok"
 msgid "Invalid BlueZ object list"
 msgstr "Daftar objek BlueZ tidak valid"
 
+msgid "Low Bluetooth battery"
+msgstr "Baterai Bluetooth lemah"
+
+msgid "Bluetooth device"
+msgstr "Perangkat Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth mati"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Aktifkan Bluetooth sebelum memindai"
+
+msgid "Scan cancelled"
+msgstr "Pemindaian dibatalkan"
 
 msgid "No pending pairing"
 msgstr "Tidak ada pemasangan yang tertunda"
@@ -3901,6 +4307,15 @@ msgstr "Mode tampilan hilang"
 msgid "Invalid display orientation"
 msgstr "Orientasi tampilan tidak valid"
 
+msgid "Output management ended"
+msgstr "Manajemen keluaran berakhir"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Pengemudi layar menolak mode, skala, atau pengaturan VRR ini"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Saat menerapkan, tampilan berubah; segarkan dan coba lagi"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Pembantu NVIDIA melaporkan keadaan yang tidak terbaca"
 
@@ -3919,6 +4334,9 @@ msgstr "Operasi cetak tidak dapat dikodekan"
 msgid "Invalid printing system response"
 msgstr "Respons sistem cetak tidak valid"
 
+msgid "The broker reported an unreadable state"
+msgstr "Broker melaporkan status tak terbaca"
+
 msgid "The RDS broker is not reachable"
 msgstr "Broker RDS tidak dapat dijangkau"
 
@@ -3930,6 +4348,9 @@ msgstr "Balasan broker terlalu besar"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Broker mengirim balasan yang tidak terbaca"
+
+msgid "The broker refused the request"
+msgstr "Broker menolak permintaan"
 
 msgid "Unsupported broker operation"
 msgstr "Operasi broker tidak didukung"
@@ -3958,8 +4379,17 @@ msgstr "Pengenal sesi tidak dikenal"
 msgid "A user login session is required"
 msgstr "Sesi login pengguna diperlukan"
 
+msgid "Invalid request"
+msgstr "Permintaan tidak sah"
+
+msgid "Unknown typed operation"
+msgstr "Operasi bertipe tak dikenal"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Perubahan layanan Moonlight sedang berlangsung"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf tidak siap tepat waktu"
 
 msgid "Invalid monitor inventory"
 msgstr "Inventaris monitor tidak valid"
@@ -3980,7 +4410,9 @@ msgid "Invalid brightness adjustment"
 msgstr "Penyesuaian kecerahan tidak valid"
 
 msgid "No controllable brightness device"
-msgstr "Tidak ada lampu latar yang dapat dikendalikan atau layar DDC/CI yang terdeteksi"
+msgstr ""
+"Tidak ada lampu latar yang dapat dikendalikan atau layar DDC/CI yang "
+"terdeteksi"
 
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Konfirmasi layar kedaluwarsa atau milik jendela lain"
@@ -3999,6 +4431,13 @@ msgstr "Status cetak tidak valid"
 
 msgid "Invalid NVIDIA state"
 msgstr "Status NVIDIA tidak valid"
+
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Kecerahan layar eksternal tidak tersedia. Dibutuhkan sesi lokal aktif dan "
+"dukungan DDC/CI."
 
 msgid "Invalid boot state"
 msgstr "Status boot tidak valid"
@@ -4024,6 +4463,9 @@ msgstr "Pengelolaan keluaran tidak tersedia"
 msgid "Pila supports SDR output only"
 msgstr "Pila hanya mendukung keluaran SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Aplikasi peminta ditutup; perubahan tampilan dikembalikan"
+
 msgid "Output management disappeared"
 msgstr "Pengelolaan keluaran hilang"
 
@@ -4047,6 +4489,15 @@ msgstr "Wallpaper melebihi batas memori 16 megapiksel"
 
 msgid "Wallpaper worker failed"
 msgstr "Pekerja wallpaper gagal"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Masukkan PIN yang ditampilkan pada perangkat"
+
+msgid "Enter the six-digit passkey"
+msgstr "Masukkan kunci enam angka"
+
+msgid "Allow this device to pair?"
+msgstr "Izinkan perangkat ini dipasangkan?"
 
 msgid "Pairing request expired"
 msgstr "Permintaan pemasangan kedaluwarsa"
@@ -4136,6 +4587,24 @@ msgstr "Tanggal tidak tersedia"
 msgid "Time unavailable"
 msgstr "Waktu tidak tersedia"
 
+msgid "Could not save the received file"
+msgstr "Berkas yang diterima tidak dapat disimpan"
+
+msgid "Not accepting this file"
+msgstr "Berkas ini tidak diterima"
+
+msgid "Bluetooth file request"
+msgstr "Permintaan berkas Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Buka Bluetooth untuk menerima atau menolak berkas."
+
+msgid "File transfer complete"
+msgstr "Transfer berkas selesai"
+
+msgid "File transfer failed"
+msgstr "Transfer berkas gagal"
+
 msgid "Unknown sender"
 msgstr "Pengirim tidak dikenal"
 
@@ -4217,6 +4686,9 @@ msgstr "Pencocok jendela tidak ada"
 msgid "unsupported decoration"
 msgstr "Dekorasi tidak didukung"
 
+msgid "Invalid Settings reply"
+msgstr "Balasan Pengaturan tidak sah"
+
 msgid "Invalid system response"
 msgstr "Respons sistem tidak valid"
 
@@ -4234,6 +4706,11 @@ msgstr "Daftar teknologi ConnMan tidak valid"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Daftar koneksi ConnMan tidak valid"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Tidak ada perangkat Wi-Fi yang tersedia. Periksa sakelar perangkat keras "
+"atau firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Aktifkan Wi-Fi sebelum memindai"
@@ -4269,10 +4746,54 @@ msgstr "ConnMan tidak tersedia"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Jaringan tersembunyi tidak ditemukan. Periksa nama, sinyal, dan kondisi radio, lalu pindai lagi."
+msgstr ""
+"Jaringan tersembunyi tidak ditemukan. Periksa nama, sinyal, dan kondisi "
+"radio, lalu pindai lagi."
 
 msgid "VPN is unavailable"
 msgstr "VPN tidak tersedia"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · konektivitas terbatas"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Menyambung ke {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio tidak tersedia"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Suara"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volume {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterai {percent}% · sedang diisi"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterai {percent}% · sedang dikuras"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterai {percent}% · terisi penuh"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterai {percent}% · tidak mengisi"
+
+msgid "Battery level unavailable"
+msgstr "Tingkat baterai tidak tersedia"
 
 msgid "Incomplete split"
 msgstr "Pembagian tidak lengkap"
@@ -4288,6 +4809,31 @@ msgstr "Tata letak dapat memiliki hingga 12 ubin"
 
 msgid "Unexpected extra tiles"
 msgstr "Ubin tambahan tak terduga"
+
+msgid "Halves"
+msgstr "Setengah"
+
+msgid "Wide left"
+msgstr "Lebar kiri"
+
+msgid "Wide right"
+msgstr "Kanan atas"
+
+msgid "Thirds"
+msgstr "Sepertiga"
+
+msgid "Focus"
+msgstr "Fokus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Pencetak"
+
+msgid "Stacked right"
+msgstr "Tumpuk kanan"
+
+msgid "Stacked left"
+msgstr "Bawaan sistem pemrosesan"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensitivitas aktivasi tidak valid"
@@ -4436,11 +4982,41 @@ msgstr "Bukan aksi VPN"
 msgid "Boot configuration is busy"
 msgstr "Konfigurasi boot sedang sibuk"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Partisi boot tidak ditemukan, atau dikaitkan hanya-baca"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Entri boot tidak sepakat tentang pengaturan mitigasi"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Entri boot tidak menyebut mitigasi CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Kernel yang berjalan dimulai tanpa pengaturan mitigasi"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Entri boot tidak sepakat tentang menu boot"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Entri boot ditulis sebelum menu bisa disembunyikan"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Entri boot tidak mencatat pengaturan menu boot"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Tidak ada entri boot yang ditemukan di partisi boot"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Perangkat tidak menerima transfer"
+
 msgid "This boot loader has no menu to show"
 msgstr "Boot loader ini tidak memiliki menu untuk ditampilkan"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Perangkat tidak menerima transfer"
+
+msgid "The boot partition is missing"
+msgstr "Partisi boot hilang"
 
 msgid "Monitor worker is unavailable"
 msgstr "Pekerja monitor tidak tersedia"
@@ -4457,6 +5033,9 @@ msgstr "Pekerja monitor gagal"
 msgid "Invalid monitor worker response"
 msgstr "Respons pekerja monitor tidak valid"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor tidak merespons tepat waktu"
+
 msgid "Monitor hardware access requires root"
 msgstr "Akses perangkat keras monitor memerlukan root"
 
@@ -4465,6 +5044,13 @@ msgstr "Permintaan monitor tidak valid"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor mengembalikan rentang kecerahan yang tidak valid"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor tidak mengembalikan daftar kemampuan lengkap. Kontrol umum diperiksa "
+"secara langsung."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor tidak menyediakan kontrol yang dapat ditulis untuk fitur ini"
@@ -4492,6 +5078,9 @@ msgstr "Operasi driver sedang berlangsung"
 
 msgid "PC setup is not pending"
 msgstr "Penyiapan PC tidak tertunda"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Tidak dapat membaca profil monitor"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Menyiapkan initramfs NVIDIA memerlukan root pada x86_64"
@@ -4523,11 +5112,26 @@ msgstr "Entri boot tidak terlihat seperti konfigurasi UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Pembuat menu boot tidak menghasilkan entri"
 
+msgid "The package database is unreadable"
+msgstr "Basis data paket tidak terbaca"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Entri boot NVIDIA Standard tidak dapat ditemukan"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Entri boot NVIDIA berisi target buka kunci GPU yang tidak valid"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modul pembuka GPU tidak aktif"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modul pembuka GPU tidak termuat"
+
+msgid "The kernel log could not be read"
+msgstr "Entri boot tidak dapat dibaca."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kernel tidak melaporkan pembukaan untuk GPU ini"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Tidak ada aturan otorisasi yang didefinisikan untuk operasi ini"
@@ -4537,6 +5141,9 @@ msgstr "Otorisasi administrator ditolak atau dibatalkan"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Layanan sistem harus diaktifkan lewat D-Bus sebagai root"
+
+msgid "Request too large or service busy"
+msgstr "Permintaan terlalu besar"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Nonaktifkan waktu otomatis sebelum mengatur jam"
@@ -4556,6 +5163,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operasi tidak dikenal"
+
+msgid "System worker failed"
+msgstr "Pekerja sistem gagal"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Pilih zona waktu IANA yang terpasang"
@@ -4735,6 +5345,9 @@ msgstr "Nyalakan atau matikan Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Otorisasi diperlukan untuk mengubah daya Bluetooth"
+
+#~ msgid "Service "
+#~ msgstr "Hentikan layanan"
 
 #~ msgid "Add Device…"
 #~ msgstr "Tambahkan Perangkat…"

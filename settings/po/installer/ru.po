@@ -74,6 +74,9 @@ msgstr "Переменные UEFI недоступны"
 msgid "Preparing storage"
 msgstr "Подготовка хранилища"
 
+msgid "Invalid home path"
+msgstr "Недопустимый путь к домашней папке"
+
 msgid "Invalid target path"
 msgstr "Неверный целевой путь"
 
@@ -232,6 +235,9 @@ msgstr "Недопустимый пароль"
 
 msgid "Could not inspect disks."
 msgstr "Не удалось проверить диски."
+
+msgid "Incompatible installer backend"
+msgstr "Несовместимый бэкенд установщика"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Установка не удалась. Целевая система может быть неполной."
@@ -976,6 +982,9 @@ msgstr ""
 "После сохранения отсканируйте и подключитесь, используя список подключений. "
 "ConnMan будет управлять подключением; iwd читает защищённый профиль."
 
+msgid "Invalid Settings reply"
+msgstr "Недопустимый ответ настроек"
+
 msgid "Cannot encode system operation"
 msgstr "Не удаётся прочитать конфигурацию"
 
@@ -996,6 +1005,10 @@ msgstr "Неверный список соединений VPN"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Неверный список соединений VPN"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Устройство Wi-Fi недоступно. Проверьте аппаратный переключатель или прошивку."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Включите Wi-Fi перед сканированием"
@@ -1027,6 +1040,51 @@ msgstr "Ни один подключённый дисплей не имеет п
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Промежутки между окнами должны быть от 0 до 128 пикселей"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Для поиска служб Bluetooth нужен sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Устройство Bluetooth больше недоступно"
+
+msgid "Device did not advertise a control channel"
+msgstr "Устройство не подтвердило изменение."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth недоступен"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth недоступен"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Устройство Bluetooth больше недоступно"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Истекло время ожидания ответа устройства"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Нет распознанного ответа устройства"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth недоступен"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Управление Bluetooth не поддерживается"
+
+msgid "Device control channel is busy"
+msgstr "Время ожидания элементов управления устройством истекло"
+
+msgid "Could not connect to the device control channel"
+msgstr "Не удалось подключиться к каналу управления устройства"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Истекло время ожидания состояния наушников"
+
+msgid "No valid earbud status received"
+msgstr "Не получено корректное состояние наушников"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Устройство не подтвердило изменение."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Выберите power-saver, balanced или performance"
 
@@ -1039,16 +1097,65 @@ msgstr "Выберите показ или скрытие меню загруз�
 msgid "Choose boot_menu menu or hidden"
 msgstr "Выберите boot_menu menu или hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Конфигурация загрузки занята"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf недоступен"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Скрытая сеть не найдена. Проверьте её имя, сигнал и состояние радиопередачи, затем повторите сканирование."
+msgstr ""
+"Скрытая сеть не найдена. Проверьте её имя, сигнал и состояние радиопередачи, "
+"затем повторите сканирование."
 
 msgid "VPN is unavailable"
 msgstr "Звук недоступен"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · ограниченный доступ к сети"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Подключение к «{name}»"
+
+msgid "Audio unavailable"
+msgstr "Аудио недоступно"
+
+msgid "Sound muted"
+msgstr "Звук"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Громкость {volume}%"
+
+msgid "External power"
+msgstr "Внешнее питание"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарея {percent}% · заряжается"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарея {percent}% · разряжается"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарея {percent}% · полностью заряжена"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарея {percent}% · не заряжается"
+
+msgid "Battery level unavailable"
+msgstr "Уровень заряда недоступен"
 
 msgid "Incomplete split"
 msgstr "Неполное разделение"
@@ -1064,6 +1171,30 @@ msgstr "В макете может быть не более 12 плиток"
 
 msgid "Unexpected extra tiles"
 msgstr "Лишние плитки"
+
+msgid "Halves"
+msgstr "Пополам"
+
+msgid "Wide left"
+msgstr "Широко слева"
+
+msgid "Wide right"
+msgstr "Верхний правый"
+
+msgid "Thirds"
+msgstr "На три части"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Quarters"
+msgstr "Принтеры"
+
+msgid "Stacked right"
+msgstr "Справа друг над другом"
+
+msgid "Stacked left"
+msgstr "Значение по умолчанию для бэкенда"
 
 msgid "Invalid activation sensitivity"
 msgstr "Неверная чувствительность активации"
@@ -1215,11 +1346,41 @@ msgstr "Это не действие VPN"
 msgid "Boot configuration is busy"
 msgstr "Конфигурация загрузки занята"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Загрузочный раздел не найден или смонтирован только для чтения"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Записи загрузки не согласуются о параметре сглаживаний"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Записи загрузки не упоминают сглаживания ЦП"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Запущенное ядро было загружено без параметра смягчения"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Записи загрузки не согласуются о меню загрузки"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Записи загрузки были записаны до того, как меню удалось скрыть"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Записи загрузки не сохраняют параметр меню загрузки"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "На разделе загрузки не найдено записей загрузки"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Устройство не приняло передачу"
+
 msgid "This boot loader has no menu to show"
 msgstr "У этого загрузчика нет меню для показа"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Устройство не приняло передачу"
+
+msgid "The boot partition is missing"
+msgstr "Раздел загрузки отсутствует"
 
 msgid "Monitor worker is unavailable"
 msgstr "Сбой службы мониторинга"
@@ -1236,6 +1397,9 @@ msgstr "Сбой службы мониторинга"
 msgid "Invalid monitor worker response"
 msgstr "Неверный ответ аутентификации"
 
+msgid "The monitor did not respond in time"
+msgstr "Монитор не ответил вовремя"
+
 msgid "Monitor hardware access requires root"
 msgstr "Для доступа к оборудованию монитора требуются права root"
 
@@ -1244,6 +1408,13 @@ msgstr "Недопустимый режим"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор вернул неверный диапазон яркости"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Монитор не вернул полный список возможностей. Обычные органы управления "
+"проверяются напрямую."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор не предоставляет доступную для записи настройку этой функции"
@@ -1271,6 +1442,9 @@ msgstr "Служба параметров уже запущена"
 
 msgid "PC setup is not pending"
 msgstr "Настройка ПК не ожидается"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Не удалось прочитать профиль монитора"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Для подготовки initramfs NVIDIA на x86_64 требуются права root"
@@ -1302,11 +1476,26 @@ msgstr "Записи загрузки не похожи на конфигура�
 msgid "The boot menu generator produced no entries"
 msgstr "Генератор меню загрузки не создал записей"
 
+msgid "The package database is unreadable"
+msgstr "База данных пакетов не читается"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Не удалось найти запись загрузки NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Записи загрузки NVIDIA содержат неверную цель разблокировки GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Модуль разблокировки GPU неактивен"
+
+msgid "The GPU unlock module did not load"
+msgstr "Модуль разблокировки GPU не загружен"
+
+msgid "The kernel log could not be read"
+msgstr "Не удалось прочитать записи загрузки."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ядро не сообщило о разблокировке для этого GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Для этой операции не задано правило авторизации"
@@ -1316,6 +1505,15 @@ msgstr "Авторизация администратора отклонена �
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Системная служба должна активироваться через D-Bus от имени root"
+
+msgid "Invalid request"
+msgstr "Недопустимый запрос"
+
+msgid "Request too large or service busy"
+msgstr "Слишком большой запрос"
+
+msgid "Unknown typed operation"
+msgstr "Неизвестная строковая операция"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Отключите автоматическое время перед установкой часов"
@@ -1335,6 +1533,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Неизвестная операция"
+
+msgid "System worker failed"
+msgstr "Системный процесс завершился сбоем"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Выберите установленный часовой пояс IANA"
@@ -1447,9 +1648,6 @@ msgstr "Установить UFlinux на этот компьютер"
 
 #~ msgid "Refresh"
 #~ msgstr "Обновление"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Раздел загрузки должен быть в формате FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC требует раздел загрузки PReP"

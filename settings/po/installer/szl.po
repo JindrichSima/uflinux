@@ -72,6 +72,9 @@ msgstr "Zmienne UEFI są niedostãpne"
 msgid "Preparing storage"
 msgstr "Przygotowywanie magazynowaniŏ"
 
+msgid "Invalid home path"
+msgstr "Niyprŏwidłowo ścieżka katalogu domowego"
+
 msgid "Invalid target path"
 msgstr "Nieprawidłowy celowy ścieżka"
 
@@ -228,6 +231,9 @@ msgstr "Niyprŏwidłowe hasło"
 
 msgid "Could not inspect disks."
 msgstr "Niymōgło inspekcyjowac dysków."
+
+msgid "Incompatible installer backend"
+msgstr "Niykompatybilny backend instalatora"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalacyja sie niy udala. Cel mo byc niykompletny."
@@ -962,6 +968,9 @@ msgstr ""
 "Po zapisaniu, zeskanuj i pōłōncz używōnc listy pōłōnczyni. ConnMy zarzōndzi "
 "pōłōnczynã; iwd czyta ôchroniony profil."
 
+msgid "Invalid Settings reply"
+msgstr "Niynŏleżnŏ ôdpowiedź Ustawiyniōw"
+
 msgid "Cannot encode system operation"
 msgstr "Niy idzie przeczytać kōnfiguracyje"
 
@@ -982,6 +991,9 @@ msgstr "Niyprawidlowŏ lista połōnczyń VPN"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Niyprawidlowŏ lista połōnczyń VPN"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Niy ma urzōndziŏ Wi-Fi. Sprŏwdź przełōncznik sprzyntu abo firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Włōncz Wi-Fi przed skanowanim"
@@ -1013,6 +1025,51 @@ msgstr "Żŏden podłōńczōny ekran niy mŏ używecnygo trybu"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Sztampy miyndzy ôknami musiōm być miyndzy 0 a 128 pikseli"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Szukanie usług Bluetooth wymogŏ sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Urzōndzynio Bluetooth niy je już dostympne"
+
+msgid "Device did not advertise a control channel"
+msgstr "Urzōndzyniy niy potwierdziōło zmiany."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth niy ma dostympny"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth niy ma dostympny"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Urzōndzynio Bluetooth niy je już dostympne"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Minōł czas czekaniŏ na ôdpowiedz urzōndziŏ"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ôdpowiedź urzōndzynio niyrozpoznanŏ"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth niy ma dostympny"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Ôbsługa Bluetooth niy je ôbsługiwanŏ"
+
+msgid "Device control channel is busy"
+msgstr "Przekroczōno limit czasu sterowaniŏ urzōndzyniym"
+
+msgid "Could not connect to the device control channel"
+msgstr "Niy szło połōnczyć sie z kanałym sterowaniŏ urzōndziŏ"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Minōł czas czekaniŏ na stan słuchawek"
+
+msgid "No valid earbud status received"
+msgstr "Niy ôtrzymano prawiłowego stanu słuchawek"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Urzōndzyniy niy potwierdziōło zmiany."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Ôbier ôszczãdaniy energii, zoważōny abo wydajność"
 
@@ -1025,16 +1082,65 @@ msgstr "Ôbier pokŏzanie abo skrycie menu startowaniŏ"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Ôbier boot_menu menu abo hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Kōnfiguracyjŏ startowaniŏ je zaprzōntŏ"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf niydostympny"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Ukrytŏ sieć niy była znalezionŏ. Sprawdzij jeji nazwa, signal i stan radia, potym skanuj nazŏd."
+msgstr ""
+"Ukrytŏ sieć niy była znalezionŏ. Sprawdzij jeji nazwa, signal i stan radia, "
+"potym skanuj nazŏd."
 
 msgid "VPN is unavailable"
 msgstr "Dźwięk niy ma dostympny"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · ôgraniczōne połōncze"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Łōnczynie sie z {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio niy je dostōpne"
+
+msgid "Sound muted"
+msgstr "Dzyń"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Głośność {volume}%"
+
+msgid "External power"
+msgstr "Zewnynszno zasilaniy"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterijo {percent}% · ładowanie"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterijo {percent}% · rozładowywanie"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterijo {percent}% · cołko naładowano"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterijo {percent}% · niy sie ładowie"
+
+msgid "Battery level unavailable"
+msgstr "Poziōm baterije niy je dostōpny"
 
 msgid "Incomplete split"
 msgstr "Niycałkowity podział"
@@ -1050,6 +1156,30 @@ msgstr "Rozkłŏd może mieć nojwiyncyj 12 płytek"
 
 msgid "Unexpected extra tiles"
 msgstr "Niespodziane dodatkowe płytki"
+
+msgid "Halves"
+msgstr "Połowy"
+
+msgid "Wide left"
+msgstr "Szeroko po lewej"
+
+msgid "Wide right"
+msgstr "U gōry po prawyj"
+
+msgid "Thirds"
+msgstr "Trzecie czyńści"
+
+msgid "Focus"
+msgstr "Skupiyń"
+
+msgid "Quarters"
+msgstr "Drukarki"
+
+msgid "Stacked right"
+msgstr "Ułożōne po prawej"
+
+msgid "Stacked left"
+msgstr "Domyślne tyłu"
 
 msgid "Invalid activation sensitivity"
 msgstr "Niyprawidlowŏ czułość aktivacyje"
@@ -1201,11 +1331,41 @@ msgstr "To niy je akcyjo VPN"
 msgid "Boot configuration is busy"
 msgstr "Kōnfiguracyjŏ startowaniŏ je zaprzōntŏ"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Partycjŏ startowŏ niy szła znojś, abo je prziłōnczōnŏ ino do czytaniŏ"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Wpisowe startowaniŏ niy sōm zgodne ô nasztalowaniu łagodzyniŏ"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Wpisowe startowaniŏ niy wspōminajōm ô łagodzyniŏ procesora"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Rdzyn w wykōnaniu bōł startowany bez szteliōnu złagodzyniŏ"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Wpisowe startowaniŏ niy sōm zgodne ô menu startowym"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Wpisy startowe były spisane, nim menu mogło być skryte"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Wpisowe startowaniŏ niy notujōm nasztalowaniŏ menu startowego"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Na partycyji startowaniŏ niy szło żŏdnych wpisōw startowaniŏ"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Urzōndzynie niy przijōło transferu"
+
 msgid "This boot loader has no menu to show"
 msgstr "Tyn zŏczytŏcz niy mŏ menu do pokŏzaniŏ"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Urzōndzynie niy przijōło transferu"
+
+msgid "The boot partition is missing"
+msgstr "Brak partycji startowaniŏ"
 
 msgid "Monitor worker is unavailable"
 msgstr "Proces monitora niy darzi sie"
@@ -1222,6 +1382,9 @@ msgstr "Proces monitora niy darzi sie"
 msgid "Invalid monitor worker response"
 msgstr "Niyprawidlowŏ ôdpowedź uwierzytelniŏ"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor niy ôdpowiedzioł na czas"
+
 msgid "Monitor hardware access requires root"
 msgstr "Dostymp do hardware'u monitora żōda roota"
 
@@ -1230,6 +1393,13 @@ msgstr "Nieprawidłowy tryb"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor zwrōciōł niyprawidlowy zakreos jaskrawości"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor niy wrzōciōł połnyj listy możności. Zwykłe sterowaniy sōm sprawdzane "
+"bezpostrzednio."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor niy ôfiaruje zapisywalnyj kontrole dlŏ tyj fůnkcyje"
@@ -1257,6 +1427,9 @@ msgstr "Służba Nastaw już idzie"
 
 msgid "PC setup is not pending"
 msgstr "Sztalowaniy komputera niy ceko"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Niy szło przeczytać profilu monitora"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Przygotowaniy initramfs NVIDIA żōda roota na x86_64"
@@ -1288,11 +1461,26 @@ msgstr "Wpisy startowe niy wyglōndajōm jak kōnfiguracyjŏ UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Generator menu startowaniŏ niy dażōł żŏdnych wpisōw"
 
+msgid "The package database is unreadable"
+msgstr "Baza pakōwt je niyczytelna"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Niy szło najść wpisu startowaniŏ NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Wpisy startowaniŏ NVIDIA majōm niyprawidlowy cel ôdblokowaniŏ GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modul ôdblokowaniŏ GPU je nieaktywny"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modul ôdblokowaniŏ GPU niy sie wczytoł"
+
+msgid "The kernel log could not be read"
+msgstr "Niy szło przeczytać wpisōw startowych."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Rdzyń niy zgłosiōł ôdblokowaniŏ dlŏ teho GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Niy ma zdefiniowanego prawiła uwierzytelniania dlŏ tyj operacyje"
@@ -1302,6 +1490,15 @@ msgstr "Uwierzytelnianie administratora ôstało ôdkazane abo anulowane"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Służba systemowŏ musi być startowanŏ bez D-Bus jako root"
+
+msgid "Invalid request"
+msgstr "Niynŏleżne żōndanie"
+
+msgid "Request too large or service busy"
+msgstr "Żądanie za duże"
+
+msgid "Unknown typed operation"
+msgstr "Niyznane wpisane działyńe"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Wypnij autōmatyczny czas, nim nastawisz zegar"
@@ -1321,6 +1518,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Niyznŏmŏ akcyjo"
+
+msgid "System worker failed"
+msgstr "Proces systemu niy szło"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Ôbier zainstalowanõ strefã czasowõ IANA"
@@ -1430,9 +1630,6 @@ msgstr "Zainstaluj UFlinux na tym kōmputrze"
 
 #~ msgid "Refresh"
 #~ msgstr "Odśwież"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Partycja startowŏ musy być FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC wymŏga partycję startowŏ PReP"

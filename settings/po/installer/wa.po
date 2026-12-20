@@ -72,6 +72,9 @@ msgstr "Les variåbes UEFI n' sont nén disponibes"
 msgid "Preparing storage"
 msgstr "Préparaedje des stocaedjes"
 
+msgid "Invalid home path"
+msgstr "Tchmin do domicile nén valide"
+
 msgid "Invalid target path"
 msgstr "Tchmin ciblê nén valide"
 
@@ -231,6 +234,9 @@ msgstr "Mot di passe nén valide"
 
 msgid "Could not inspect disks."
 msgstr "N' a nén stî possibe d' examiner les diskes."
+
+msgid "Incompatible installer backend"
+msgstr "Backend do staler nén compatible"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
@@ -971,6 +977,9 @@ msgstr ""
 "Årtour l' savêye, scannez et cnoxhoz avou l' liste di cnoxhances. ConnMan va "
 "dmander l' cnoxhance; iwd lére li profîl proteyî."
 
+msgid "Invalid Settings reply"
+msgstr "Response nén valåve des Parametes"
+
 msgid "Cannot encode system operation"
 msgstr "L' apontiaedje ni pout esse lu"
 
@@ -991,6 +1000,10 @@ msgstr "Djivêye des connexions VPN nén valide"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Djivêye des connexions VPN nén valide"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nou sfwait Wi-Fi disponibe. Verifyî l' interrupteur metier ou l' micrologice."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Alomez Wi-Fi dvant d' scanner"
@@ -1022,6 +1035,51 @@ msgstr "Nou pont d' waitroûle raloyî avou on modê utilisåve"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Les espåces inte les fnestres divèt esse inte 0 ey 128 pixels"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Cweraedje des siervices Bluetooth a dandjî di sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "L' aparate Bluetooth n' est pus disponibe"
+
+msgid "Device did not advertise a control channel"
+msgstr "L' usteye n' a nén acertiné l' candjmint."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth n' est nén disponibe"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth n' est nén disponibe"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "L' aparate Bluetooth n' est pus disponibe"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Tins d' ratinda po l' responde do sfwait passé"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ni gn a pont di respondo d' aparate ricnoxhowe"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth n' est nén disponibe"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Controla Bluetooth nén sihou"
+
+msgid "Device control channel is busy"
+msgstr "Les comandes di l' usteye ont stî houte do tins d' ratindaedje"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nén possibe di si raloyî å canal di control do sfwait"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Tins d' ratinda po l' estat des ostantchets passé"
+
+msgid "No valid earbud status received"
+msgstr "Reçuwén nou estat valåbe des candjletes"
+
+msgid "Earbuds did not confirm the change"
+msgstr "L' usteye n' a nén acertiné l' candjmint."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Tchoezixhoz power-saver, balanced u performance"
 
@@ -1034,16 +1092,65 @@ msgstr "Tchoezixhoz di mostrer ou catchî l' minou d' amorcnaedje"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Tchoezixhoz po boot_menu: menu ou hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Li configuråcion d' amorcnaedje est ocupeye"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nén disponibe"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Li rwaie cachîye n' a nén stî trovêye. Verifyîz si no, si signal ey l' estat del radio, pu scannoz co on côp."
+msgstr ""
+"Li rwaie cachîye n' a nén stî trovêye. Verifyîz si no, si signal ey l' estat "
+"del radio, pu scannoz co on côp."
 
 msgid "VPN is unavailable"
 msgstr "L' audio n' est nén disponibe"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · conectivité limetêye"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Dji me li a {name}"
+
+msgid "Audio unavailable"
+msgstr "Ådjo nén disponibe"
+
+msgid "Sound muted"
+msgstr "Son"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volum {volume}%"
+
+msgid "External power"
+msgstr "Foircêye e-sternêye"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batarêye {percent}% · e tchedje"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batarêye {percent}% · e discarge"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batarêye {percent}% · padrî plinne"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batarêye {percent}% · ni si tchedje nén"
+
+msgid "Battery level unavailable"
+msgstr "Nivieu del bateye nén disponibe"
 
 msgid "Incomplete split"
 msgstr "Pårtixhaedje nén acavé"
@@ -1059,6 +1166,30 @@ msgstr "Ene rindåve ni pout aveur ki 12 bokets"
 
 msgid "Unexpected extra tiles"
 msgstr "Des bokets e troe"
+
+msgid "Halves"
+msgstr "Mités"
+
+msgid "Wide left"
+msgstr "Larje a goiche"
+
+msgid "Wide right"
+msgstr "Hôt a droete"
+
+msgid "Thirds"
+msgstr "Tiers"
+
+msgid "Focus"
+msgstr "Fwaite"
+
+msgid "Quarters"
+msgstr "Imprimantes"
+
+msgid "Stacked right"
+msgstr "Eploussî a droete"
+
+msgid "Stacked left"
+msgstr "Predefondu do backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sintivité d' alouvaedje nén valide"
@@ -1210,11 +1341,46 @@ msgstr "Nén ene accion VPN"
 msgid "Boot configuration is busy"
 msgstr "Li configuråcion d' amorcnaedje est ocupeye"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Li paerticion d' ahivaedje n' a nén stî trovêye, ou elye est montêye e lete "
+"seule"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr ""
+"Les intrées d' atelêye ni s' metnut d' acoird so l' paramete d' ashonnaedje"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Les intrées d' atelêye ni nommèt nén les ashonnaedjes do CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Li kernel en alaedje a stî ahivou sins ene tchuzire di mitigåcion"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Les intrées d' atelêye ni s' metnut d' acoird so l' menu d' atelêye"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Les intrêyes di ahivaedje estént escrivowes divant ki l' menou poleut esse "
+"catchî"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Les intrées d' atelêye ni eplontèt nole paramete do menu d' atelêye"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Gn a pont d' intrêyes d' amorcnaedje so l' pårtixhaedje d' amorcnaedje"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "L' aparate n' a nén acceptî l' transfer"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ci tcheu d' amorcnaedje ci n' a pont d' minou a mostrer"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "L' aparate n' a nén acceptî l' transfer"
+
+msgid "The boot partition is missing"
+msgstr "Li pårteye d' atelêye manke"
 
 msgid "Monitor worker is unavailable"
 msgstr "L' ashofteu d' ecran a fwait houte"
@@ -1231,6 +1397,9 @@ msgstr "L' ashofteu d' ecran a fwait houte"
 msgid "Invalid monitor worker response"
 msgstr "Respôse d' otentificaedje nén valide"
 
+msgid "The monitor did not respond in time"
+msgstr "Li moniteu n' a nén respondou a tins"
+
 msgid "Monitor hardware access requires root"
 msgstr "Po-z aveur accès å matereul d' ecran, i fåt root"
 
@@ -1239,6 +1408,13 @@ msgstr "Modê nén valåbe"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "L' ecran a rindou on spåce di clarté nén valide"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Li waité n' a nén rivoyî ene djivêye complete di cpacités. L' ordinaires "
+"controloes sont verifyîs å direct."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "L' ecran ni presente nou comande sicrijhåve po ciste fonccionålité ci"
@@ -1267,6 +1443,9 @@ msgstr "Li servu des parametres est ddja en alaedje"
 msgid "PC setup is not pending"
 msgstr "L' atelê do PC n' est nén e ratinte"
 
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Li profil do moniteu ni pout esse lu"
+
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Po pareyî l' initramfs NVIDIA so x86_64, i fåt root"
 
@@ -1292,10 +1471,14 @@ msgid "Install the NVIDIA driver before changing GPU unlock"
 msgstr "Astalez li pilote NVIDIA prumir do candjî l' disclôdaedje do GPU"
 
 msgid "The boot entries do not look like a UFlinux configuration"
-msgstr "Les intrées di demaraedje ni samblent nén esse ene configuråcion UFlinux"
+msgstr ""
+"Les intrées di demaraedje ni samblent nén esse ene configuråcion UFlinux"
 
 msgid "The boot menu generator produced no entries"
 msgstr "L' ahiveu do minou d' amorcnaedje n' a fwait noune intrêye"
+
+msgid "The package database is unreadable"
+msgstr "La båze di dnêyes des pakets est nén lijhbe"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "L' intrêye d' amorcnaedje NVIDIA Standard ni pout esse trovêye"
@@ -1305,6 +1488,18 @@ msgstr ""
 "Les intrêyes d' amorcnaedje NVIDIA ont on but di disclôdaedje do GPU nén "
 "valide"
 
+msgid "The GPU unlock module is inactive"
+msgstr "Li module di disblocaedje do GPU est inactif"
+
+msgid "The GPU unlock module did not load"
+msgstr "Li module di disblocaedje do GPU n' a nén stî tchedjî"
+
+msgid "The kernel log could not be read"
+msgstr "Les intrées di demaraedje ni polént esse lûtes."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Li kernel n' a nén signalé do disblocaedje po ciste GPU la"
+
 msgid "No authorization rule is defined for this operation"
 msgstr "Pon di rulesse d' otorijåcion definowe po ciste operåcion"
 
@@ -1313,6 +1508,15 @@ msgstr "L' otorijåcion di l' administreaire fourit rfudêye ou anoncêye"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Li servu do sistinme doet esse alouvé pa D-Bus come root"
+
+msgid "Invalid request"
+msgstr "Dimande nén valåve"
+
+msgid "Request too large or service busy"
+msgstr "Demånde trop grande"
+
+msgid "Unknown typed operation"
+msgstr "Operåcion tapêyeén cnoxhowe"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Disactiver l' eure otomatike prumir di regler l' ôrlodje"
@@ -1332,6 +1536,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operåcion nén cnoxhowe"
+
+msgid "System worker failed"
+msgstr "L' ovrî do sistinme a fouxh"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Tchoezixhoz on fuz IANA ki vs avoz astalé"
@@ -1444,9 +1651,6 @@ msgstr "Indjiner UFlinux so ç' tins d' ordinåteu"
 
 #~ msgid "Refresh"
 #~ msgstr "Rfréxhî"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "L' pårticion di demaråje doet esse FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC dmande ene pårticion di demaråje PReP"

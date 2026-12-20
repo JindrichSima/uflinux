@@ -73,6 +73,9 @@ msgstr "A(z) UEFI változók nem érhetők el"
 msgid "Preparing storage"
 msgstr "Háttértár előkészítése"
 
+msgid "Invalid home path"
+msgstr "A saját mappa útvonala érvénytelen"
+
 msgid "Invalid target path"
 msgstr "Érvénytelen célútvonal"
 
@@ -236,6 +239,9 @@ msgstr "Érvénytelen jelszó"
 
 msgid "Could not inspect disks."
 msgstr "Nem sikerült ellenőrizni a lemezeket."
+
+msgid "Incompatible installer backend"
+msgstr "Nem kompatibilis a telepítő háttérprogramja"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "A telepítés sikertelen. A cél lehet hiányos."
@@ -981,6 +987,9 @@ msgstr ""
 "Mentés után válassza ki a kapcsolatot a listából, és csatlakozzon. A ConnMan "
 "kezeli a kapcsolatot; az iwd beolvassa a védett profilt."
 
+msgid "Invalid Settings reply"
+msgstr "Érvénytelen válasz a Beállításoktól"
+
 msgid "Cannot encode system operation"
 msgstr "A konfiguráció nem olvasható"
 
@@ -1001,6 +1010,11 @@ msgstr "Érvénytelen VPN-kapcsolatlista"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Érvénytelen VPN-kapcsolatlista"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nincs elérhető Wi-Fi eszköz. Ellenőrizze a hardverkapcsolót vagy a firmware-"
+"t."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "A keresés előtt kapcsolja be a Wi-Fi-t"
@@ -1032,6 +1046,51 @@ msgstr "Egyik csatlakozott megjelenítőnek sincs használható módja"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Az ablakhézagoknak 0 és 128 képpont között kell lenniük"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "A Bluetooth-szolgáltatások keresése az sdptool eszközt igényli"
+
+msgid "Bluetooth service lookup failed"
+msgstr "A Bluetooth eszköz már nem érhető el"
+
+msgid "Device did not advertise a control channel"
+msgstr "Az eszköz nem erősítette meg a módosítást."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "A Bluetooth nem érhető el"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "A Bluetooth nem érhető el"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "A Bluetooth eszköz már nem érhető el"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Időtúllépés az eszköz válaszának várásakor"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nincs felismert eszközválasz"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "A Bluetooth nem érhető el"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "A Bluetooth-vezérlés nem támogatott"
+
+msgid "Device control channel is busy"
+msgstr "Az eszközvezérlés túllépte az időkorlátot"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nem sikerült csatlakozni az eszköz vezérlőcsatornájához"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Időtúllépés a fülhallgató állapotának várásakor"
+
+msgid "No valid earbud status received"
+msgstr "Nem érkezett érvényes fülhallgató-állapot"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Az eszköz nem erősítette meg a módosítást."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Válasszon power-saver, balanced vagy performance értéket"
 
@@ -1044,16 +1103,65 @@ msgstr "Válassza a rendszerindító menü megjelenítését vagy elrejtését"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Válasszon menu vagy hidden értéket a boot_menu-hoz"
 
+msgid "Boot configuration has not been read yet"
+msgstr "A rendszerindítási konfiguráció foglalt"
+
 msgid "ConnMan unavailable"
 msgstr "A Wolf nem érhető el"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "A rejtett hálózat nem található. Ellenőrizze a nevét, a jelet és a rádió állapotát, majd keresse újra."
+msgstr ""
+"A rejtett hálózat nem található. Ellenőrizze a nevét, a jelet és a rádió "
+"állapotát, majd keresse újra."
 
 msgid "VPN is unavailable"
 msgstr "A hang nem érhető el"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · korlátozott kapcsolat"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Kapcsolódás: {name}"
+
+msgid "Audio unavailable"
+msgstr "A hang nem érhető el"
+
+msgid "Sound muted"
+msgstr "Hang"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Hangerő {volume}%"
+
+msgid "External power"
+msgstr "Külső tápellátás"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Akkumulátor {percent}% · töltés"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Akkumulátor {percent}% · merülés"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Akkumulátor {percent}% · teljesen feltöltve"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Akkumulátor {percent}% · nem töltődik"
+
+msgid "Battery level unavailable"
+msgstr "Az akkumulátor szintje nem érhető el"
 
 msgid "Incomplete split"
 msgstr "Hiányos felosztás"
@@ -1069,6 +1177,30 @@ msgstr "Egy elrendezés legfeljebb 12 csempét tartalmazhat"
 
 msgid "Unexpected extra tiles"
 msgstr "Váratlan további csempék"
+
+msgid "Halves"
+msgstr "Felek"
+
+msgid "Wide left"
+msgstr "Széles balra"
+
+msgid "Wide right"
+msgstr "Jobb felső"
+
+msgid "Thirds"
+msgstr "Harmadok"
+
+msgid "Focus"
+msgstr "Fókusz"
+
+msgid "Quarters"
+msgstr "Nyomtatók"
+
+msgid "Stacked right"
+msgstr "Halmozott jobbra"
+
+msgid "Stacked left"
+msgstr "Háttérszoftver alapértelmezése"
 
 msgid "Invalid activation sensitivity"
 msgstr "Érvénytelen aktiválási érzékenység"
@@ -1221,11 +1353,47 @@ msgstr "Nem VPN-művelet"
 msgid "Boot configuration is busy"
 msgstr "A rendszerindítási konfiguráció foglalt"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"A rendszerindító partíció nem található, vagy csak olvashatóan van csatolva"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr ""
+"A rendszerindító bejegyzések nem értenek egyet az enyhítési beállítással"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "A rendszerindító bejegyzések nem említik a CPU-enyhítéseket"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "A futó kernel enyhítési beállítás nélkül indult"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr ""
+"A rendszerindító bejegyzések nem értenek egyet a rendszerindító menüről"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"A rendszerindító bejegyzések akkor íródtak, amikor a menüt még nem lehetett "
+"elrejteni"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr ""
+"A rendszerindító bejegyzések nem rögzítenek rendszerindító menü beállítást"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Nem található rendszerindító bejegyzés az indítópartíción"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Az eszköz nem fogadta el az átvitelt"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ebben a rendszerbetöltőben nincs menü a megjelenítéshez"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Az eszköz nem fogadta el az átvitelt"
+
+msgid "The boot partition is missing"
+msgstr "A rendszerindító partíció hiányzik"
 
 msgid "Monitor worker is unavailable"
 msgstr "A monitor háttérfolyamata meghibásodott"
@@ -1242,6 +1410,9 @@ msgstr "A monitor háttérfolyamata meghibásodott"
 msgid "Invalid monitor worker response"
 msgstr "Érvénytelen hitelesítési válasz"
 
+msgid "The monitor did not respond in time"
+msgstr "A monitor nem válaszolt időben"
+
 msgid "Monitor hardware access requires root"
 msgstr "A monitorhardver-eléréshez root szükséges"
 
@@ -1250,6 +1421,13 @@ msgstr "Érvénytelen mód"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "A monitor érvénytelen fényerőtartományt adott vissza"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"A monitor nem adta vissza a teljes képességlistát. A szokásos vezérlőket "
+"közvetlenül ellenőrizzük."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "A monitor nem biztosít írható vezérlőt ehhez a funkcióhoz"
@@ -1277,6 +1455,9 @@ msgstr "A Beállítások szolgáltatás már fut"
 
 msgid "PC setup is not pending"
 msgstr "Nincs függőben lévő PC-beállítás"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Nem sikerült beolvasni a monitorprofilt"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Az NVIDIA initramfs előkészítéséhez root szükséges x86_64-en"
@@ -1308,6 +1489,9 @@ msgstr "A rendszerindítási bejegyzések nem UFlinux konfigurációnak tűnnek"
 msgid "The boot menu generator produced no entries"
 msgstr "A rendszerindító menü készítője nem hozott létre bejegyzést"
 
+msgid "The package database is unreadable"
+msgstr "A csomagadatbázis olvashatatlan"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Az NVIDIA Standard rendszerindító bejegyzés nem található"
 
@@ -1315,6 +1499,18 @@ msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Az NVIDIA rendszerindító bejegyzések érvénytelen GPU-feloldási célt "
 "tartalmaznak"
+
+msgid "The GPU unlock module is inactive"
+msgstr "A GPU feloldó modul inaktív"
+
+msgid "The GPU unlock module did not load"
+msgstr "A GPU feloldó modul nem töltődött be"
+
+msgid "The kernel log could not be read"
+msgstr "A rendszerindítási bejegyzések nem olvashatók."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "A kernel nem jelentett feloldást ehhez a GPU-hoz"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ehhez a művelethez nincs megadva jogosultsági szabály"
@@ -1326,6 +1522,15 @@ msgid "The system service must be D-Bus activated as root"
 msgstr ""
 "A rendszerszolgáltatásnak root jogosultsággal, D-Bus aktiválással kell "
 "indulnia"
+
+msgid "Invalid request"
+msgstr "Érvénytelen kérés"
+
+msgid "Request too large or service busy"
+msgstr "Túl nagy kérés"
+
+msgid "Unknown typed operation"
+msgstr "Ismeretlen típusos művelet"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Tiltsa le az automatikus időbeállítást az óra beállítása előtt"
@@ -1345,6 +1550,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Ismeretlen művelet"
+
+msgid "System worker failed"
+msgstr "A rendszer munkafolyamat sikertelen"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Válasszon telepített IANA időzónát"
@@ -1456,9 +1664,6 @@ msgstr "UFlinux telepítése erre a számítógépre"
 
 #~ msgid "Refresh"
 #~ msgstr "Frissít"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "A bootpartíciónak FAT32-nak kell lennie"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "A(z) PowerPC egy PReP bootpartíciót igényel"

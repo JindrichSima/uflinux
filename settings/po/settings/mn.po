@@ -628,6 +628,9 @@ msgstr "Програм хангамж"
 msgid "Graphics"
 msgstr "График"
 
+msgid "Distribution"
+msgstr "Түгээлт"
+
 msgid "Distribution version"
 msgstr "Тархалтын хувилбар"
 
@@ -1258,6 +1261,51 @@ msgstr "Хайлтын тохиргоо"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Цонхны завсар 0-ээс 128 пикселийн хооронд байх ёстой"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth үйлчилгээ хайхад sdptool шаардагдана"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth төхөөрөмж одоо байхгүй"
+
+msgid "Device did not advertise a control channel"
+msgstr "Төхөөрөмж өөрчлөлтийг батлаагүй."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth боломжгүй"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth боломжгүй"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth төхөөрөмж одоо байхгүй"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Төхөөрөмжийн хариуг хүлээх хугацаа дууслаа"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Танигдсан төхөөрөмжийн хариу алга"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth боломжгүй"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Дэмжигдээгүй Bluetooth удирдлага"
+
+msgid "Device control channel is busy"
+msgstr "Төхөөрөмжийн удирдлага хугацаагаар тасарлаа"
+
+msgid "Could not connect to the device control channel"
+msgstr "Төхөөрөмжийн удирдлагын сувагт холбогдож чадсангүй"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Чихэвчний төлөвийг хүлээх хугацаа дууслаа"
+
+msgid "No valid earbud status received"
+msgstr "Чихэвчний хүчинтэй төлөв аваагүй"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Төхөөрөмж өөрчлөлтийг батлаагүй."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1383,6 +1431,9 @@ msgstr "Ачаалалтын цэс харуулах эсвэл нуухыг с�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu menu эсвэл hidden сонгоно уу"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Ачаалах тохиргоо завгүй байна"
+
 msgid "Restart"
 msgstr "Дахин эхлүүл"
 
@@ -1391,6 +1442,9 @@ msgstr "Унтраах"
 
 msgid "Cannot encode system operation"
 msgstr "Системийн үйлдлийг кодож чадсангүй"
+
+msgid "Invalid system reply"
+msgstr "Системийн буруу хариу"
 
 msgid "This Computer"
 msgstr "Энэ компьютер"
@@ -1428,14 +1482,23 @@ msgstr "OpenDocument танилцуулга"
 msgid "Request too large"
 msgstr "Хүсэлт хэт том"
 
+msgid "Invalid typed system request"
+msgstr "Бичсэн системийн буруу хүсэлт"
+
 msgid "Missing value"
 msgstr "Дутуу утга"
+
+msgid "Invalid value"
+msgstr "Буруу утга"
 
 msgid "Choose on or off"
 msgstr "Асаалттай эсвэл унтраалттай гэж сонго"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth төхөөрөмжийн замыг заа"
+
+msgid "Invalid state"
+msgstr "Буруу төлөв"
 
 msgid "Missing control"
 msgstr "Дутуу хяналт"
@@ -1456,6 +1519,9 @@ msgstr "Хэрэглээ: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Хэрэглээ: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Бичсэн буруу хүсэлт"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1469,6 +1535,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Хэрэглэгчийн D-Bus сесс боломжгүй"
+
+msgid "Applications could not be loaded"
+msgstr "Аппликейшнуудыг ачаалах боломжгүй болсон"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3324,8 +3393,14 @@ msgstr ""
 msgid "Unsupported capture format"
 msgstr "Дэмждэггүй зураг авалтын формат"
 
+msgid "Capture stopped"
+msgstr "Авалт зогслоо"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Авах бафферыг хуваарилах боломжгүй"
+
+msgid "Capture failed"
+msgstr "Авалт амжилтгүй боллоо"
 
 msgid "Cannot map capture buffer"
 msgstr "Авах бафферыг холбох боломжгүй"
@@ -3388,9 +3463,6 @@ msgstr "Бичлэгт бэхлэх"
 
 msgid "Open containing folder"
 msgstr "Агуулсан хавтасыг нээх"
-
-msgid "Applications could not be loaded"
-msgstr "Аппликейшнуудыг ачаалах боломжгүй болсон"
 
 msgid "Searching…"
 msgstr "Хайж байна…"
@@ -3469,6 +3541,21 @@ msgstr "Сессийн менежер боломжгүй байна"
 msgid "Action could not be completed"
 msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
 
+msgid "Bass Up"
+msgstr "Бас дээш"
+
+msgid "Bass Off"
+msgstr "Бас унтарсан"
+
+msgid "Voice"
+msgstr "Дуу хоолой"
+
+msgid "Heavy"
+msgstr "Хүнд"
+
+msgid "Classic"
+msgstr "Сонгодог"
+
 msgid "Invalid address"
 msgstr "Буруу хаяг"
 
@@ -3481,6 +3568,63 @@ msgstr "Тохирох Samsung мессеж алга"
 msgid "No recognized device response"
 msgstr "Танигдсан төхөөрөмжийн хариу алга"
 
+msgid "Left"
+msgstr "Зүүн"
+
+msgid "Right"
+msgstr "Баруун"
+
+msgid "Case"
+msgstr "Хайрцаг"
+
+msgid "Bass boost"
+msgstr "Бас өсгөлт"
+
+msgid "Smooth"
+msgstr "Гөлгөр"
+
+msgid "Clear"
+msgstr "Цэвэр"
+
+msgid "Treble boost"
+msgstr "Өндөр давтамжийн өсгөлт"
+
+msgid "Custom"
+msgstr "Захиалгаар"
+
+msgid "Noise control with one earbud"
+msgstr "Нэг чихэвчээр дуу чимээ хянах"
+
+msgid "Ambient level"
+msgstr "Орчны түвшин"
+
+msgid "Voice detect"
+msgstr "Дуу хоолой таних"
+
+msgid "Resume after"
+msgstr "Дараа нь үргэлжлүүлэх"
+
+msgid "Pause when removed"
+msgstr "Салгахад зогсоох"
+
+msgid "Siren detection"
+msgstr "Дуут сирэнэ таних"
+
+msgid "Ambient sound during calls"
+msgstr "Ярианы үеийн орчны дуу"
+
+msgid "Calls"
+msgstr "Дуудлага"
+
+msgid "Seamless connection"
+msgstr "Тасралтгүй холболт"
+
+msgid "General"
+msgstr "Ерөнхий"
+
+msgid "Neck stretch reminder"
+msgstr "Хүзүү татах сануулга"
+
 msgid "Firmware"
 msgstr "Фирмвер"
 
@@ -3492,6 +3636,9 @@ msgstr "Дэмжигдээгүй команд"
 
 msgid "Unsupported value"
 msgstr "Дэмжигдээгүй утга"
+
+msgid "Sound through"
+msgstr "Дуу дамжуулах"
 
 msgid "Battery read rejected"
 msgstr "Батаррейг уншихыг татгалзав"
@@ -3508,14 +3655,65 @@ msgstr "Тойрсны дуу"
 msgid "Active noise filter"
 msgstr "Идэвхтэй шуугианы шүүлт"
 
+msgid "Earbud battery"
+msgstr "Чихэвчний батарей"
+
 msgid "earbud"
 msgstr "чихэвч"
 
 msgid "Unknown codec"
 msgstr "Үл мэдэгдэх кодек"
 
+msgid "Automatic ear detection"
+msgstr "Чихийг автоматаар таних"
+
+msgid "Noise control with one AirPod"
+msgstr "Нэг AirPod-оор дуу чимээ хянах"
+
+msgid "Swipe to change volume"
+msgstr "Дууны түвшин өөрчлөхөд гулсуулах"
+
+msgid "Personalized volume"
+msgstr "Хувийн дууны түвшин"
+
+msgid "Conversation awareness"
+msgstr "Ярилцлагыг мэдэрч байх"
+
+msgid "Adaptive"
+msgstr "Дасан зохицох"
+
 msgid "Noise control"
 msgstr "Шуугианы хяналт"
+
+msgid "Press speed"
+msgstr "Даралтын хурд"
+
+msgid "Default"
+msgstr "Стандарт"
+
+msgid "Slower"
+msgstr "Удаан"
+
+msgid "Slowest"
+msgstr "Хамгийн удаан"
+
+msgid "Hold duration"
+msgstr "Барих хугацаа"
+
+msgid "Shorter"
+msgstr "Богино"
+
+msgid "Shortest"
+msgstr "Хамгийн богино"
+
+msgid "Swipe length"
+msgstr "Гүйлгэхийн урт"
+
+msgid "Longer"
+msgstr "Урт"
+
+msgid "Longest"
+msgstr "Хамгийн урт"
 
 msgid "Adaptive reduction"
 msgstr "Дасан зохицох бууруулалт"
@@ -3526,11 +3724,84 @@ msgstr "Дэмжигдээгүй тохиргоо"
 msgid "Unknown control"
 msgstr "Үл мэдэгдэх удирдлага"
 
+msgid "Quiet"
+msgstr "Чимээгүй"
+
+msgid "Aware"
+msgstr "Сэрэг"
+
 msgid "Listening mode"
 msgstr "Сонсох горим"
 
+msgid "Never"
+msgstr "Хэзээ ч"
+
+msgid "1 hour"
+msgstr "1 цаг"
+
+msgid "Still"
+msgstr "Хөдөлгөөнгүй"
+
+msgid "Voice prompts"
+msgstr "Дуут мэдэгдэл"
+
+msgid "Standby timer"
+msgstr "Хүлээх цаг тоологч"
+
+msgid "Multipoint"
+msgstr "Олон цэг"
+
+msgid "Immersive audio"
+msgstr "Оруулах дуу"
+
+msgid "Touch controls"
+msgstr "Мөчлөгийн удирдлага"
+
+msgid "Single pinch"
+msgstr "Нэг даралт"
+
+msgid "Double pinch"
+msgstr "Давхар даралт"
+
+msgid "Triple pinch"
+msgstr "Гурав дахин даралт"
+
+msgid "Pinch and hold"
+msgstr "Дарж барих"
+
+msgid "Double pinch during calls"
+msgstr "Дуудлагын үеийн давхар даралт"
+
+msgid "Hold during calls"
+msgstr "Дуудлагын үед барих"
+
+msgid "Volume swipe"
+msgstr "Дууны түвшний гүйлгэх"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Gestures"
+msgstr "Хөдөлгөөн"
+
+msgid "360 audio"
+msgstr "360 градусийн дуу"
+
+msgid "Head tracking"
+msgstr "Толгой хөдөлгөөн дагах"
+
+msgid "Voice boost"
+msgstr "Дуу хоолой өсгөх"
+
+msgid "Volume normalization"
+msgstr "Дууны түвшний хэвийнчүүлэлт"
+
 msgid "Ear tip fit"
 msgstr "Чихэвчний тааралт"
+
+msgid "Left fit"
+msgstr "Зүүн тааруулга"
+
+msgid "Right fit"
+msgstr "Баруун тааруулга"
 
 msgid "Adjust tip"
 msgstr "Үзүүрийг тохируулах"
@@ -3541,8 +3812,20 @@ msgstr "Сайн"
 msgid "Test failed"
 msgstr "Тест амжилтгүй"
 
+msgid "Ring briefly"
+msgstr "Богино дуу"
+
+msgid "Stop"
+msgstr "Зогсоох"
+
 msgid "Find earbuds"
 msgstr "Чихэвч олох"
+
+msgid "Low latency"
+msgstr "Бага хоцрогдол"
+
+msgid "Spatial audio"
+msgstr "Орон зайн дуу"
 
 msgid "Malformed GATT tree"
 msgstr "GATT мод буруу"
@@ -3592,6 +3875,15 @@ msgstr "Цагны батерей"
 msgid "Speaker battery"
 msgstr "Дуу өргөгчийн батерей"
 
+msgid "Main"
+msgstr "Хэвийн"
+
+msgid "Bass Boost"
+msgstr "Бас ихэсгэх"
+
+msgid "Flat"
+msgstr "Хавтгай"
+
 msgid "Unknown preset"
 msgstr "Үл мэдэгдэх урьдчилсан тохиргоо"
 
@@ -3601,11 +3893,23 @@ msgstr "Тэнцвэржүүлэгч"
 msgid "Supported"
 msgstr "Дэмжигдсэн"
 
+msgid "Ring"
+msgstr "Дуудлага хийх"
+
 msgid "Find device"
 msgstr "Төхөөрөмж олох"
 
+msgid "Sync"
+msgstr "Тэнцвэржүүлэх"
+
 msgid "Watch time"
 msgstr "Цагны хугацаа"
+
+msgid "Model"
+msgstr "Загвар"
+
+msgid "Manufacturer"
+msgstr "Үйлдвэрлэгч"
 
 msgid "HID++ request timed out"
 msgstr "HID++ хүсэлт хугацаагаар тасарлаа"
@@ -3625,17 +3929,89 @@ msgstr "DPI татгалзав"
 msgid "Pointer DPI"
 msgstr "Заагчийн DPI"
 
+msgid "Middle"
+msgstr "Дунд"
+
+msgid "Forward"
+msgstr "Урагш"
+
 msgid "Unavailable mapping"
 msgstr "Хуваарилалт боломжгүй"
 
 msgid "Unsupported mapping"
 msgstr "Дэмжигдээгүй хуваарилалт"
 
+msgid "Mouse buttons"
+msgstr "Хулганы товчлуурууд"
+
+msgid "High-resolution scrolling"
+msgstr "Өндөр нарийвчлалтай гүйлгэх"
+
+msgid "Horizontal scrolling"
+msgstr "Хэвтээ гүйлгэх"
+
+msgid "Multi-touch"
+msgstr "Олон хүрэлт"
+
+msgid "Pressure"
+msgstr "Даралт"
+
+msgid "Volume keys"
+msgstr "Дууны түвшний товч"
+
+msgid "Playback keys"
+msgstr "Тоглуулах товчлуурууд"
+
+msgid "Side buttons"
+msgstr "Хажуугийн товчлуурууд"
+
+msgid "Guide button"
+msgstr "Зааврын товч"
+
+msgid "Stick clicks"
+msgstr "Жичний даралт"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Аналог триггер"
+
+msgid "Test"
+msgstr "Шалгах"
+
 msgid "Vibration"
 msgstr "Чичрэлт"
 
+msgid "Axis sample"
+msgstr "Тэнхлэгийн дээж"
+
 msgid "Input features"
 msgstr "Оруулгын онцлогууд"
+
+msgid "Blue"
+msgstr "Цэнхэр"
+
+msgid "Mint"
+msgstr "Мята"
+
+msgid "Purple"
+msgstr "Ягаан"
+
+msgid "Amber"
+msgstr "Амбер"
+
+msgid "Red"
+msgstr "Улаан"
+
+msgid "Release"
+msgstr "Суллах"
+
+msgid "Light"
+msgstr "Гэрэлт"
+
+msgid "Firm"
+msgstr "Хатуу"
 
 msgid "Unsupported color"
 msgstr "Дэмжигдээгүй өнгө"
@@ -3652,11 +4028,17 @@ msgstr "Гэрлийн зурвас тохируулах"
 msgid "Set trigger resistance"
 msgstr "Триггерийн эсэргүүцэл тохируулах"
 
+msgid "Controller"
+msgstr "Удирдагч"
+
 msgid "Invalid button order"
 msgstr "Товчлуурын дараалал буруу"
 
 msgid "No buttons"
 msgstr "Товчлуур алга"
+
+msgid "Swap"
+msgstr "Сольих"
 
 msgid "South and east buttons"
 msgstr "Өмнөд болон дорнод товчлуурууд"
@@ -3669,6 +4051,9 @@ msgstr "Төвлөрүүлэхээс өмнө жолоог суллах"
 
 msgid "Release sticks first"
 msgstr "Эхлээд жолоог суллах"
+
+msgid "Linux joystick applications"
+msgstr "Linux жойстик програм"
 
 msgid "Cipher allocation failed"
 msgstr "Шифр хуваарилалт амжилтгүй"
@@ -3706,8 +4091,17 @@ msgstr "Аудио үйл явдлын гогцоог эхлүүлж чадса�
 msgid "Cannot initialize audio client"
 msgstr "Аудио клиентийг эхлүүлж чадсангүй"
 
+msgid "Audio connection failed"
+msgstr "Дууны холболт амжилтгүй"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Аудио сервер энэ өөрчлөлтийг зөвшөөрөөгүй"
+
+msgid "No default audio input"
+msgstr "Анхдагч аудио оролт байхгүй"
+
+msgid "No default audio output"
+msgstr "Өгөгдмөл дуу гаралт байхгүй"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire аудио боломжгүй"
@@ -3748,11 +4142,20 @@ msgstr "Тохирох аудио төхөөрөмж алга"
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ объектын жагсаалт буруу"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth батарей бага"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth төхөөрөмж"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth унссан"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Скан хийхээс өмнө Bluetooth-ийг асаана уу"
+
+msgid "Scan cancelled"
+msgstr "Скан хаслагдлаа"
 
 msgid "No pending pairing"
 msgstr "Хүлээгдэж буй хослуулалт байхгүй"
@@ -3850,6 +4253,15 @@ msgstr "Дэлгэцийн горим алга боллоо"
 msgid "Invalid display orientation"
 msgstr "Дэлгэцийн чиглэл буруу"
 
+msgid "Output management ended"
+msgstr "Гаралтыг удирдах дууслаа"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Дэлгэцийн драйвер энэ горим, масштаб эсвэл VRR тохиргоог татгалзав"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Хэрэглэх явцад дэлгэцүүд өөрчлөгдсөн; шинэчлээд дахин оролд"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA-гийн туслах уншиж болохгүй төлөвийг мэдэгдлээ"
 
@@ -3868,6 +4280,9 @@ msgstr "Хэвлэх үйлдлийг кодож чадсангүй"
 msgid "Invalid printing system response"
 msgstr "Хэвлэх системийн хариу буруу"
 
+msgid "The broker reported an unreadable state"
+msgstr "Брокер уншихын аргагүй төлөвийг мэдэгдэв"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS брокерт холбогдож чадсангүй"
 
@@ -3879,6 +4294,9 @@ msgstr "Брокерын хариу хэт том"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Брокер уншиж болохгүй хариу илгээсэн"
+
+msgid "The broker refused the request"
+msgstr "Брокер хүсэлтийг татгалзав"
 
 msgid "Unsupported broker operation"
 msgstr "Дэмжигдээгүй брокерын үйлдэл"
@@ -3907,8 +4325,17 @@ msgstr "Үл мэдэгдэх сессийн танигч"
 msgid "A user login session is required"
 msgstr "Хэрэглэгчийн нэвтрэх сесс шаардлагатай"
 
+msgid "Invalid request"
+msgstr "Буруу хүсэлт"
+
+msgid "Unknown typed operation"
+msgstr "Үл мэдэгдэх бичсэн үйлдэл"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight үйлчилгээний өөрчлөлт аль хэдийн явагдаж байна"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf цагт бэлэн болоогүй"
 
 msgid "Invalid monitor inventory"
 msgstr "Мониторын жагсаалт буруу"
@@ -3949,6 +4376,13 @@ msgstr "Хэвлэх төлөв буруу"
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA төлөв буруу"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Гадна дэлгэцийн тод байдал боломжгүй. Идэвхтэй локал сесс болон DDC/CI "
+"дэмжлэг шаардлагатай."
+
 msgid "Invalid boot state"
 msgstr "Ачаалах төлөв буруу"
 
@@ -3973,6 +4407,9 @@ msgstr "Гаралтын удирдлага боломжгүй"
 msgid "Pila supports SDR output only"
 msgstr "Pila зөвхөн SDR гаралтыг дэмждэг"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Хүсэлт гаргасан апп хаагдсан; дэлгэцийн өөрчлөлтийг буцаав"
+
 msgid "Output management disappeared"
 msgstr "Гаралтын удирдлага алга боллоо"
 
@@ -3996,6 +4433,15 @@ msgstr "Ханын зураг 16 мегапикселийн хязгаарыг �
 
 msgid "Wallpaper worker failed"
 msgstr "Ханын зургийн процесс амжилтгүй боллоо"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Төхөөрөмж дээр харуулсан PIN-г оруулна уу"
+
+msgid "Enter the six-digit passkey"
+msgstr "Зургаан оронтой түлхүүрийг оруулна уу"
+
+msgid "Allow this device to pair?"
+msgstr "Энэ төхөөрөмжийг хослуулах зөвшөөрөх үү?"
 
 msgid "Pairing request expired"
 msgstr "Хослуулалтын хүсэлт хугацаа дууссан"
@@ -4084,6 +4530,24 @@ msgstr "Огноо боломжгүй"
 msgid "Time unavailable"
 msgstr "Цаг боломжгүй"
 
+msgid "Could not save the received file"
+msgstr "Хүлээн авсан файлыг хадгалах боломжгүй"
+
+msgid "Not accepting this file"
+msgstr "Энэ файлыг зөвшөөрөхгүй байна"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth файлын хүсэлт"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Файлыг зөвшөөрөх эсвэл татгалзахын тулд Bluetooth нээ."
+
+msgid "File transfer complete"
+msgstr "Файл шилжүүлэлт дууслаа"
+
+msgid "File transfer failed"
+msgstr "Файл шилжүүлэх амжилтгүй"
+
 msgid "Unknown sender"
 msgstr "Үл мэдэгдэх илгээгч"
 
@@ -4165,6 +4629,9 @@ msgstr "цонхны тохируулагч дутуу"
 msgid "unsupported decoration"
 msgstr "дэмжигдээгүй чимэглэл"
 
+msgid "Invalid Settings reply"
+msgstr "Тохиргооны буруу хариу"
+
 msgid "Invalid system response"
 msgstr "Системийн хариу буруу"
 
@@ -4182,6 +4649,9 @@ msgstr "ConnMan технологийн жагсаалт буруу"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan холболтын жагсаалт буруу"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi төхөөрөмж алга. Хэрэгсэл унтраагуур эсвэл firmware-г шалгана уу."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Скан хийхээс өмнө Wi-Fi-г асаана уу"
@@ -4216,10 +4686,53 @@ msgstr "ConnMan боломжгүй"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Нууц сүлжээ олдсонгүй. Нэр, дохио, радионы төлөвийг шалгаад дахин скан хийнэ үү."
+msgstr ""
+"Нууц сүлжээ олдсонгүй. Нэр, дохио, радионы төлөвийг шалгаад дахин скан хийнэ "
+"үү."
 
 msgid "VPN is unavailable"
 msgstr "VPN боломжгүй"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · хязгаарлагдмал холболт"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name}- холбогдож байна"
+
+msgid "Audio unavailable"
+msgstr "Дуу боломжгүй"
+
+msgid "Sound muted"
+msgstr "Аудио"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Дууны чимээ {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарей {percent}% · цэнэглэж байна"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарей {percent}% · цэнэг алдаж байна"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарей {percent}% · бүрэн цэнэглэгдсэн"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарей {percent}% · цэнэглэгдэхгүй байна"
+
+msgid "Battery level unavailable"
+msgstr "Батарейны түвшин боломжгүй"
 
 msgid "Incomplete split"
 msgstr "Хуваалт бүрэн биш"
@@ -4235,6 +4748,30 @@ msgstr "Хээнд хамгийн ихдээ 12 хавтан байж болно
 
 msgid "Unexpected extra tiles"
 msgstr "Илүү дутуу хавтангууд байна"
+
+msgid "Halves"
+msgstr "Хагас"
+
+msgid "Wide left"
+msgstr "Зүүн талдаа өргөн"
+
+msgid "Wide right"
+msgstr "Дээд баруун"
+
+msgid "Thirds"
+msgstr "Гуравт хэсгүүд"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Quarters"
+msgstr "Принтерууд"
+
+msgid "Stacked right"
+msgstr "Баруун талд цэгцэлсэн"
+
+msgid "Stacked left"
+msgstr "Бэкендийн анхдагч"
 
 msgid "Invalid activation sensitivity"
 msgstr "Идэвхжүүлэлтийн мэдрэмж буруу"
@@ -4383,11 +4920,41 @@ msgstr "VPN үйлдэл биш"
 msgid "Boot configuration is busy"
 msgstr "Ачаалах тохиргоо завгүй байна"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Ачаалалтын хэсэг олдсонгүй, эсвэл зөвхөн-унших горимоор холбогдсон"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Жүктөөгийн бичлэгүүд хөнгөвчлөлийн тохиргооны тухай зөрүүтэй"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Ачааллын бичлэгүүд CPU хөнгөвчлөлийг дурдаагүй"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Ажиллаж буй цөм хөнгөвчлөх тохиргоогүйгээр эхэлсэн"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Жүктөөгийн бичлэгүүд жүктээний цэсний тухай зөрүүтэй"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Цэсгийг нуухаас өмнө ачаалалтын бичлэгүүд бичигдсэн"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Ачааллын бичлэгүүд ачааллын цэврийн тохиргоог бичээгүй"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ачаалах хэсгээс ачаалалтын бичлэг олдсонгүй"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Төхөөрөмж шилжүүлгэ хүлээж авсангүй"
+
 msgid "This boot loader has no menu to show"
 msgstr "Энэ ачаалагцад харуулах цэс байхгүй"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Төхөөрөмж шилжүүлгэ хүлээж авсангүй"
+
+msgid "The boot partition is missing"
+msgstr "Ачааллын хуваалт алга"
 
 msgid "Monitor worker is unavailable"
 msgstr "Мониторын процесс боломжгүй"
@@ -4404,6 +4971,9 @@ msgstr "Мониторын процесс амжилтгүй боллоо"
 msgid "Invalid monitor worker response"
 msgstr "Мониторын процессын хариу буруу"
 
+msgid "The monitor did not respond in time"
+msgstr "Хянагч хугацаанд хариулаагүй"
+
 msgid "Monitor hardware access requires root"
 msgstr "Мониторын аппарат руу нэвтрэхэд root хэрэгтэй"
 
@@ -4412,6 +4982,13 @@ msgstr "Мониторын хүсэлт буруу"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор буруу гэрэлтүүлгийн муж илгээв"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Дэлгэц чадавхийн бүрэн жагсаалтыг буцаасангүй. Хэвийн удирдлагуудыг шууд "
+"шалгана."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор энэ боломжийн бичих хяналт өгдөггүй"
@@ -4439,6 +5016,9 @@ msgstr "Драйверын үйлдэл аль хэдийн ажиллаж ба�
 
 msgid "PC setup is not pending"
 msgstr "Компьютерийн тохиргоо хүлээгдэж буйгүй"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Мониторын профайлыг уншиж чадсангүй"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 дээр NVIDIA initramfs бэлтгэхэд root хэрэгтэй"
@@ -4470,11 +5050,26 @@ msgstr "Ачаалах бичлэгүүд UFlinux тохиргоо шиг хар
 msgid "The boot menu generator produced no entries"
 msgstr "Ачаалалтын цэс үүсгэгч бичлэг үүсгээгүй"
 
+msgid "The package database is unreadable"
+msgstr "Багцын мэдээллийн сан уншихын аргагүй"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ачаалалтын бичлэг олдсонгүй"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA ачаалалтын бичлэгт буруу GPU тайлах байрлал байна"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU тайлах модуль идэвхгүй"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU тайлах модуль ачаалаагүй"
+
+msgid "The kernel log could not be read"
+msgstr "Ачаалах бичлэгүүдийг уншиж чадсангүй."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Энэ GPU-ийн тайлтыг цөм мэдэгдээгүй"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Энэ үйлдэлд зөвшөөрлийн дүрэм тодорхойлоогүй байна"
@@ -4484,6 +5079,9 @@ msgstr "Администраторын зөвшөөрлийг татгалзса
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Системийн үйлчилгээг root болгож D-Bus-аар идэвхжүүлэх ёстой"
+
+msgid "Request too large or service busy"
+msgstr "Хүсэлт хэт том"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Цагийг тохируулахаас өмнө автоматай цагийг унтраана уу"
@@ -4503,6 +5101,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Үйлдлийг танихгүй"
+
+msgid "System worker failed"
+msgstr "Системийн ажилтан амжилтгүй"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Суулгасан IANA цагийн бүс сонгоно уу"
@@ -4684,6 +5285,9 @@ msgstr "Bluetooth-ийг асаах эсвэл унтраах"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth тэжээлийн тохиргоог өөрчлөхийн тулд эрх олгох шаардлагатай"
+
+#~ msgid "Service "
+#~ msgstr "Үйлчилгээг зогсоох"
 
 #~ msgid "Add Device…"
 #~ msgstr "Төхөөрөмж нэмэх…"

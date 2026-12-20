@@ -357,12 +357,14 @@ impl Recorder {
         }
         match exit.code {
             Some(EXIT_OK) if self.path.is_file() => Outcome::Saved(self.path.clone()),
-            Some(EXIT_OK) => Outcome::Failed("Recorder did not write any video".into()),
+            Some(EXIT_OK) => {
+                Outcome::Failed(settings_core::mark("Recorder did not write any video").into())
+            }
             Some(code) => Outcome::Failed(
                 exit.detail
                     .unwrap_or_else(|| format!("Recorder failed (exit {code})")),
             ),
-            None => Outcome::Failed("Recording was interrupted".into()),
+            None => Outcome::Failed(settings_core::mark("Recording was interrupted").into()),
         }
     }
 }
@@ -612,7 +614,7 @@ mod tests {
                 detail: None,
                 cancelled: false,
             }),
-            Outcome::Failed("Recorder did not write any video".into())
+            Outcome::Failed(settings_core::mark("Recorder did not write any video").into())
         );
         assert!(!path.exists());
     }

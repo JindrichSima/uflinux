@@ -72,6 +72,9 @@ msgstr "Varyab UEFI yo pa disponib"
 msgid "Preparing storage"
 msgstr "N ap prepare estokaj la"
 
+msgid "Invalid home path"
+msgstr "Chemen dakèy la pa valab"
+
 msgid "Invalid target path"
 msgstr "Chemin sib pa valab"
 
@@ -226,6 +229,9 @@ msgstr "Modpas la pa valab"
 
 msgid "Could not inspect disks."
 msgstr "Pa t kapab egzamine dis yo."
+
+msgid "Incompatible installer backend"
+msgstr "Backend enstalatè a pa konpatib"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Enstalasyon an echwe. Objektif la ka pa konplè."
@@ -959,6 +965,9 @@ msgstr ""
 "Apre ou fin sove, skane epi konekte lè l sèvi avèk lis koneksyon an. ConnMan "
 "ap jere koneksyon an; iwd li pwofil pwoteje a."
 
+msgid "Invalid Settings reply"
+msgstr "Repons Paramètres yo bay la pa valab"
+
 msgid "Cannot encode system operation"
 msgstr "Pa kapab li konfigirasyon an"
 
@@ -979,6 +988,11 @@ msgstr "Lis koneksyon VPN envalid"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Lis koneksyon VPN envalid"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Pa gen okenn aparèy Wi-Fi disponib. Verifye entèriptè materyèl la oswa "
+"firmware la."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Limen Wi-Fi anvan ou eskane"
@@ -1010,6 +1024,51 @@ msgstr "Okenn ekran konekte pa gen yon mòd itilizab"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Espas ant fenèt yo dwe ant 0 ak 128 piksèl"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Rechèch sèvis Bluetooth mande sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Aparèy Bluetooth la pa disponib ankò"
+
+msgid "Device did not advertise a control channel"
+msgstr "Aparèy la pa t konfime chanjman an."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth pa disponib"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth pa disponib"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Aparèy Bluetooth la pa disponib ankò"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Tan tann pou repons aparèy la fin"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Pa gen repons aparèy yo rekonèt"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth pa disponib"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Kontwòl Bluetooth sa a pa sipòte"
+
+msgid "Device control channel is busy"
+msgstr "Delè kontwòl aparèy la fini"
+
+msgid "Could not connect to the device control channel"
+msgstr "Pa ka konekte ak chanèl kontwòl aparèy la"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Tan tann pou eta kaskèt yo fin"
+
+msgid "No valid earbud status received"
+msgstr "Pa t resevwa yon eta valab pou kaskèt yo"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Aparèy la pa t konfime chanjman an."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Chwazi power-saver, balanced oswa performance"
 
@@ -1022,16 +1081,65 @@ msgstr "Chwazi montre oswa kache meni demaraj la"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Chwazi menu oswa hidden pou boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Konfigurasyon demaraj la okipe"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf pa disponib"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Yo pa jwenn rezo kache a. Verifye non li, siyal li ak eta radyo a, epi eskane ankò."
+msgstr ""
+"Yo pa jwenn rezo kache a. Verifye non li, siyal li ak eta radyo a, epi "
+"eskane ankò."
 
 msgid "VPN is unavailable"
 msgstr "Odyo pa disponib"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · koneksyon limite"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Konekte ak {name}"
+
+msgid "Audio unavailable"
+msgstr "Odyo pa disponib"
+
+msgid "Sound muted"
+msgstr "Son"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volim {volume}%"
+
+msgid "External power"
+msgstr "Enèji ekstèn"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batri {percent}% · ap chaje"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batri {percent}% · ap dechaje"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batri {percent}% · chaje nèt"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batri {percent}% · pa ap chaje"
+
+msgid "Battery level unavailable"
+msgstr "Nivo batri a pa disponib"
 
 msgid "Incomplete split"
 msgstr "Separasyon an pa konplè"
@@ -1047,6 +1155,30 @@ msgstr "Yon dispozisyon ka gen jiska 12 mozayik"
 
 msgid "Unexpected extra tiles"
 msgstr "Mozayik anplis enatandi"
+
+msgid "Halves"
+msgstr "Mwatye"
+
+msgid "Wide left"
+msgstr "Lajè bò gòch"
+
+msgid "Wide right"
+msgstr "Anwo dwat"
+
+msgid "Thirds"
+msgstr "Twazyèm"
+
+msgid "Focus"
+msgstr "Foki"
+
+msgid "Quarters"
+msgstr "Enprime"
+
+msgid "Stacked right"
+msgstr "An pile adwat"
+
+msgid "Stacked left"
+msgstr "Defo backend la"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sansibilizasyon aktivasyon envalid"
@@ -1198,11 +1330,41 @@ msgstr "Se pa yon aksyon VPN"
 msgid "Boot configuration is busy"
 msgstr "Konfigurasyon demaraj la okipe"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Patisyon demaraj pa jwenn, oswa li monte an lekti sèlman"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Antre boot yo pa dakò sou paramèt rediksyon an"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Antre boot yo pa mansyone rediksyon CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Nwayo k ap kouri a te demare san paramèt rediksyon"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Antre boot yo pa dakò sou meni boot la"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Antre demaraj yo te ekri anvan meni a te ka kache"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Antre boot yo pa anrejistre okenn paramèt meni boot"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Okenn antre demaraj jwenn sou patisyon demaraj la"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Aparèy la pa t aksepte transfè a"
+
 msgid "This boot loader has no menu to show"
 msgstr "Chajè demaraj sa a pa gen meni pou montre"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Aparèy la pa t aksepte transfè a"
+
+msgid "The boot partition is missing"
+msgstr "Patisyon boot la manke"
 
 msgid "Monitor worker is unavailable"
 msgstr "Prosesus monitè a echwe"
@@ -1219,6 +1381,9 @@ msgstr "Prosesus monitè a echwe"
 msgid "Invalid monitor worker response"
 msgstr "Repons otantifikasyon envalid"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitè a pa t reponn alè"
+
 msgid "Monitor hardware access requires root"
 msgstr "Aksè materyèl monitè a mande root"
 
@@ -1227,6 +1392,13 @@ msgstr "Mòd la pa valab"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitè a te retounen yon ranje klète envalid"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitè a pa t retounen yon lis konplè kapasite. Kontwòl abityèl yo tcheke "
+"dirèkteman."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitè a pa ofri yon kontwòl ki ka ekri pou fonksyonalite sa a"
@@ -1254,6 +1426,9 @@ msgstr "Sèvis Paramèt la ap kouri deja"
 
 msgid "PC setup is not pending"
 msgstr "Konfigurasyon PC a pa ann atant"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Pa t kapab li pwofil monitè a"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Preparasyon NVIDIA initramfs la mande root sou x86_64"
@@ -1285,11 +1460,26 @@ msgstr "Antre demaraj yo pa sanble yon konfigurasyon UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Jeneratè meni demaraj la pa t pwodwi okenn antre"
 
+msgid "The package database is unreadable"
+msgstr "Baz done pakè a pa lizib"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Antre demaraj NVIDIA Standard la pa t ka jwenn"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Antre demaraj NVIDIA yo gen yon sib debloke GPU envalid"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modil debloke GPU a pa aktif"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modil debloke GPU a pa t chaje"
+
+msgid "The kernel log could not be read"
+msgstr "Pa t kapab li antre demaraj yo."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Nwayo a pa t rapòte yon deblokaj pou GPU sa a"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Pa gen okenn règ otorizasyon ki defini pou operasyon sa a"
@@ -1299,6 +1489,15 @@ msgstr "Otorizasyon administratè a te refize oswa anile"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Fòk sèvis sistèm nan aktive via D-Bus kòm root"
+
+msgid "Invalid request"
+msgstr "Demann pa valab"
+
+msgid "Request too large or service busy"
+msgstr "Demann twò gwo"
+
+msgid "Unknown typed operation"
+msgstr "Operasyon tape li pa konnen"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Dezaktive lè otomatik la anvan w fikse revèy la"
@@ -1318,6 +1517,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Aksyon enkoni"
+
+msgid "System worker failed"
+msgstr "Travayè sistèm nan echwe"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Chwazi yon zòn tan IANA ki enstale"
@@ -1427,9 +1629,6 @@ msgstr "Enstale UFlinux sou òdinatè sa a"
 
 #~ msgid "Refresh"
 #~ msgstr "Ranfrèch"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Patiyon demaraj la dwe FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC mande yon patiyo demaraj PReP"

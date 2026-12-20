@@ -438,10 +438,10 @@ impl Client {
                             .any(|p| p.id == b.id && p.percent > threshold)
                 }) {
                     self.notice(
-                        "Low Bluetooth battery",
+                        crate::mark("Low Bluetooth battery"),
                         &format!(
                             "{} · {} {}%",
-                            d.display_name().unwrap_or("Bluetooth device"),
+                            d.display_name().unwrap_or(crate::mark("Bluetooth device")),
                             part.label,
                             part.percent
                         ),
@@ -509,7 +509,7 @@ impl Client {
                     }
                 }
                 if self.scans.borrow().is_empty() {
-                    return Err(failure.unwrap_or("Scan cancelled".into()));
+                    return Err(failure.unwrap_or(crate::mark("Scan cancelled").into()));
                 }
                 self.render();
                 let weak = Rc::downgrade(self);

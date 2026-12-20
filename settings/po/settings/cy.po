@@ -630,6 +630,9 @@ msgstr "Meddalwedd"
 msgid "Graphics"
 msgstr "Graffeg"
 
+msgid "Distribution"
+msgstr "Dosbarthiad"
+
 msgid "Distribution version"
 msgstr "Fersiwn y dosbarthiad"
 
@@ -1265,6 +1268,51 @@ msgstr "Gosodiadau chwilio"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Rhaid i fylchau rhwng ffenestri fod rhwng 0 a 128 o bicselau"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Mae chwilio am wasanaethau Bluetooth yn gofyn am sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Nid yw'r ddyfais Bluetooth ar gael mwyach"
+
+msgid "Device did not advertise a control channel"
+msgstr "Ni chadarnhaodd y ddyfais y newid."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Nid yw Bluetooth ar gael"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Nid yw Bluetooth ar gael"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Nid yw'r ddyfais Bluetooth ar gael mwyach"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Daeth yr aros am ateb y ddyfais i ben"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Dim ateb dyfais a adnabuwyd"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Nid yw Bluetooth ar gael"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Rheolaeth Bluetooth heb ei chefnogi"
+
+msgid "Device control channel is busy"
+msgstr "Daeth terfyn amser ar reolyddion y ddyfais"
+
+msgid "Could not connect to the device control channel"
+msgstr "Methu cysylltu â sianel reoli'r ddyfais"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Daeth yr aros am gyflwr y clustffonau i ben"
+
+msgid "No valid earbud status received"
+msgstr "Heb dderbyn cyflwr clustffonau dilys"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Ni chadarnhaodd y ddyfais y newid."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1391,6 +1439,9 @@ msgstr "Dewiswch ddangos neu guddio'r ddewislen gychwyn"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Dewiswch menu neu hidden ar gyfer boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Mae cyfluniad y gychwyn yn brysur"
+
 msgid "Restart"
 msgstr "Ailgychwyn"
 
@@ -1399,6 +1450,9 @@ msgstr "Cau i lawr"
 
 msgid "Cannot encode system operation"
 msgstr "Methu amgodio gweithred y system"
+
+msgid "Invalid system reply"
+msgstr "Ateb annilys y system"
 
 msgid "This Computer"
 msgstr "Y Cyfrifiadur Hwn"
@@ -1436,14 +1490,23 @@ msgstr "Cyflwyniad OpenDocument"
 msgid "Request too large"
 msgstr "Cais rhy fawr"
 
+msgid "Invalid typed system request"
+msgstr "Cais system teipiedig annilys"
+
 msgid "Missing value"
 msgstr "Gwerth ar goll"
+
+msgid "Invalid value"
+msgstr "Gwerth annilys"
 
 msgid "Choose on or off"
 msgstr "Dewis ymlaen neu i ffwrdd"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Pennu llwybr dyfais Bluetooth"
+
+msgid "Invalid state"
+msgstr "Cyflwr annilys"
 
 msgid "Missing control"
 msgstr "Rheolaeth ar goll"
@@ -1464,6 +1527,9 @@ msgstr "Defnydd: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Defnydd: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Cais teipiedig annilys"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1477,6 +1543,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Nid oes sesiwn D-Bus defnyddiwr ar gael"
+
+msgid "Applications could not be loaded"
+msgstr "Ni lwyddwyd i lwytho'r cymwysiadau"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3347,8 +3416,14 @@ msgstr "Mae’r ffynhonnell yn mynd heibio terfyn rhagolwg cof isel"
 msgid "Unsupported capture format"
 msgstr "Fformat dal heb ei gefnogi"
 
+msgid "Capture stopped"
+msgstr "Saibwyd y dal"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Methu dyrannu byffer dal"
+
+msgid "Capture failed"
+msgstr "Methwyd dal"
 
 msgid "Cannot map capture buffer"
 msgstr "Methu mapio byffer dal"
@@ -3410,9 +3485,6 @@ msgstr "Pinio i'r bar tasgau"
 
 msgid "Open containing folder"
 msgstr "Agor y ffolder sy'n cynnwys"
-
-msgid "Applications could not be loaded"
-msgstr "Ni lwyddwyd i lwytho'r cymwysiadau"
 
 msgid "Searching…"
 msgstr "Yn chwilio…"
@@ -3491,6 +3563,21 @@ msgstr "Rheolwr sesiwn ar gael"
 msgid "Action could not be completed"
 msgstr "Ni lwyddwyd i gwblhau'r weithred"
 
+msgid "Bass Up"
+msgstr "Bas i fyny"
+
+msgid "Bass Off"
+msgstr "Bas i ffwrdd"
+
+msgid "Voice"
+msgstr "Llais"
+
+msgid "Heavy"
+msgstr "Trwm"
+
+msgid "Classic"
+msgstr "Clasurol"
+
 msgid "Invalid address"
 msgstr "Cyfeiriad annilys"
 
@@ -3503,6 +3590,64 @@ msgstr "Dim neges Samsung sy'n cyfateb"
 msgid "No recognized device response"
 msgstr "Dim ateb dyfais a adnabuwyd"
 
+msgid "Left"
+msgstr "Chwith"
+
+msgid "Right"
+msgstr "De"
+
+msgid "Case"
+msgstr "Cas"
+
+msgid "Bass boost"
+msgstr "Codi bas"
+
+msgid "Smooth"
+msgstr "Llyfn"
+
+msgid "Clear"
+msgstr "Clir"
+
+msgid "Treble boost"
+msgstr "Codi sain uchel"
+
+msgid "Custom"
+msgstr "Personol"
+
+msgid "Noise control with one earbud"
+msgstr "Rheoli sŵn gydag un clustffon"
+
+msgid "Ambient level"
+msgstr "Lefel y sŵn o amgylch"
+
+msgid "Voice detect"
+msgstr "Canfod llais"
+
+msgid "Resume after"
+msgstr "Ailgychwyn ar ôl"
+
+msgid "Pause when removed"
+msgstr "Saib pan dynnir"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Canfod sŵren"
+
+msgid "Ambient sound during calls"
+msgstr "Sain amgylchynol yn ystod galwadau"
+
+msgid "Calls"
+msgstr "Galwadau"
+
+msgid "Seamless connection"
+msgstr "Cysylltiad diweud"
+
+msgid "General"
+msgstr "Cyffredinol"
+
+msgid "Neck stretch reminder"
+msgstr "Atgoffa ymestyn y gwddf"
+
 msgid "Firmware"
 msgstr "Ffirmiwar"
 
@@ -3514,6 +3659,9 @@ msgstr "Gorchymyn heb ei gefnogi"
 
 msgid "Unsupported value"
 msgstr "Gwerth heb ei gefnogi"
+
+msgid "Sound through"
+msgstr "Sain drwy"
 
 msgid "Battery read rejected"
 msgstr "Gwrthodwyd darlleniad batri"
@@ -3530,14 +3678,65 @@ msgstr "Amgylchynol"
 msgid "Active noise filter"
 msgstr "Hidlydd sŵn gweithredol"
 
+msgid "Earbud battery"
+msgstr "Batri’r clustffonau"
+
 msgid "earbud"
 msgstr "clustfain"
 
 msgid "Unknown codec"
 msgstr "Codec anhysbys"
 
+msgid "Automatic ear detection"
+msgstr "Canfod clust awtomatig"
+
+msgid "Noise control with one AirPod"
+msgstr "Rheoli sŵn gydag un AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Lithro i newid cyfaint"
+
+msgid "Personalized volume"
+msgstr "Cyfaint personol"
+
+msgid "Conversation awareness"
+msgstr "Ymwybyddiaeth o sgwrs"
+
+msgid "Adaptive"
+msgstr "Addasol"
+
 msgid "Noise control"
 msgstr "Rheoli sŵn"
+
+msgid "Press speed"
+msgstr "Cyflymder pwys"
+
+msgid "Default"
+msgstr "Rhagosodiad"
+
+msgid "Slower"
+msgstr "Arafach"
+
+msgid "Slowest"
+msgstr "Arafaf"
+
+msgid "Hold duration"
+msgstr "Hyd dal"
+
+msgid "Shorter"
+msgstr "Terrach"
+
+msgid "Shortest"
+msgstr "Terraf"
+
+msgid "Swipe length"
+msgstr "Hyd y llithriad"
+
+msgid "Longer"
+msgstr "Hirach"
+
+msgid "Longest"
+msgstr "Hiraf"
 
 msgid "Adaptive reduction"
 msgstr "Gostyngiad addasol"
@@ -3548,11 +3747,83 @@ msgstr "Gosodiad heb ei gefnogi"
 msgid "Unknown control"
 msgstr "Rheolaeth anhysbys"
 
+msgid "Quiet"
+msgstr "Tawel"
+
+msgid "Aware"
+msgstr "Ymwybodol"
+
 msgid "Listening mode"
 msgstr "Modd gwrando"
 
+msgid "Never"
+msgstr "Byth"
+
+msgid "1 hour"
+msgstr "1 awr"
+
+msgid "Still"
+msgstr "Heb symud"
+
+msgid "Voice prompts"
+msgstr "Anogaethau llais"
+
+msgid "Standby timer"
+msgstr "Amserydd seibio"
+
+msgid "Multipoint"
+msgstr "Amlbwynt"
+
+msgid "Immersive audio"
+msgstr "Sain dryledol"
+
+msgid "Touch controls"
+msgstr "Rheolyddion cyffwrdd"
+
+msgid "Single pinch"
+msgstr "Un pwysiad"
+
+msgid "Double pinch"
+msgstr "Pwysu dwbl"
+
+msgid "Triple pinch"
+msgstr "Pwysu triphlyg"
+
+msgid "Pinch and hold"
+msgstr "Pwyso a dal"
+
+msgid "Double pinch during calls"
+msgstr "Pwysu dwbl yn ystod galwadau"
+
+msgid "Hold during calls"
+msgstr "Dal yn ystod galwadau"
+
+msgid "Volume swipe"
+msgstr "Llithriad cyfaint"
+
+msgid "Gestures"
+msgstr "Oediadau"
+
+msgid "360 audio"
+msgstr "Sain 360"
+
+msgid "Head tracking"
+msgstr "Dilyn pen"
+
+msgid "Voice boost"
+msgstr "Codi'r llais"
+
+msgid "Volume normalization"
+msgstr "Normaleiddio cyfaint"
+
 msgid "Ear tip fit"
 msgstr "Ffit y pig clust"
+
+msgid "Left fit"
+msgstr "Ffit chwith"
+
+msgid "Right fit"
+msgstr "Ffit de"
 
 msgid "Adjust tip"
 msgstr "Tiwnio'r pig"
@@ -3563,8 +3834,20 @@ msgstr "Da"
 msgid "Test failed"
 msgstr "Methodd y prawf"
 
+msgid "Ring briefly"
+msgstr "Curiad byr"
+
+msgid "Stop"
+msgstr "Stopio"
+
 msgid "Find earbuds"
 msgstr "Canfod clustfain"
+
+msgid "Low latency"
+msgstr "Oedi isel"
+
+msgid "Spatial audio"
+msgstr "Sain ofodol"
 
 msgid "Malformed GATT tree"
 msgstr "Collen GATT amhurf"
@@ -3614,6 +3897,15 @@ msgstr "Batri'r cloc"
 msgid "Speaker battery"
 msgstr "Batri'r siaradwr"
 
+msgid "Main"
+msgstr "Arferol"
+
+msgid "Bass Boost"
+msgstr "Codi'r bas"
+
+msgid "Flat"
+msgstr "Plân"
+
 msgid "Unknown preset"
 msgstr "Rhagosodiad anhysbys"
 
@@ -3623,11 +3915,23 @@ msgstr "Cyfartalwyr"
 msgid "Supported"
 msgstr "A gefnogir"
 
+msgid "Ring"
+msgstr "Curo"
+
 msgid "Find device"
 msgstr "Canfod dyfais"
 
+msgid "Sync"
+msgstr "Cydweddu"
+
 msgid "Watch time"
 msgstr "Amser y cloc"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Manufacturer"
+msgstr "Gweithgynhyrchydd"
 
 msgid "HID++ request timed out"
 msgstr "Cais HID++ wedi cyrraedd terfyn amser"
@@ -3647,17 +3951,89 @@ msgstr "Gwrthodwyd DPI"
 msgid "Pointer DPI"
 msgstr "DPI y pwyntydd"
 
+msgid "Middle"
+msgstr "Canol"
+
+msgid "Forward"
+msgstr "Ymlaen"
+
 msgid "Unavailable mapping"
 msgstr "Mapio ddim ar gael"
 
 msgid "Unsupported mapping"
 msgstr "Mapio heb ei gefnogi"
 
+msgid "Mouse buttons"
+msgstr "Botymau llygoden"
+
+msgid "High-resolution scrolling"
+msgstr "Sgrolio cydraniad uchel"
+
+msgid "Horizontal scrolling"
+msgstr "Sgrolio llorweddol"
+
+msgid "Multi-touch"
+msgstr "Amlgyffwrdd"
+
+msgid "Pressure"
+msgstr "Pwysau"
+
+msgid "Volume keys"
+msgstr "Botymau cyfaint"
+
+msgid "Playback keys"
+msgstr "Allweddi ailchwarae"
+
+msgid "Side buttons"
+msgstr "Botymau ochr"
+
+msgid "Guide button"
+msgstr "Botwm Guide"
+
+msgid "Stick clicks"
+msgstr "Cliciau bonion"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Trigerion analog"
+
+msgid "Test"
+msgstr "Prawf"
+
 msgid "Vibration"
 msgstr "Dirgryniad"
 
+msgid "Axis sample"
+msgstr "Sampl echelin"
+
 msgid "Input features"
 msgstr "Nodweddion mewnbwn"
+
+msgid "Blue"
+msgstr "Glas"
+
+msgid "Mint"
+msgstr "Mintys"
+
+msgid "Purple"
+msgstr "Porffor"
+
+msgid "Amber"
+msgstr "Ambr"
+
+msgid "Red"
+msgstr "Coch"
+
+msgid "Release"
+msgstr "Rhyddhau"
+
+msgid "Light"
+msgstr "Golau"
+
+msgid "Firm"
+msgstr "Caled"
 
 msgid "Unsupported color"
 msgstr "Lliw heb ei gefnogi"
@@ -3674,11 +4050,17 @@ msgstr "Gosod y bar golau"
 msgid "Set trigger resistance"
 msgstr "Gosod gwrthiant y trigerau"
 
+msgid "Controller"
+msgstr "Rheolydd"
+
 msgid "Invalid button order"
 msgstr "Trefn botymau annilys"
 
 msgid "No buttons"
 msgstr "Dim botymau"
+
+msgid "Swap"
+msgstr "Cyfnewid"
 
 msgid "South and east buttons"
 msgstr "Botymau de a dwyrain"
@@ -3691,6 +4073,9 @@ msgstr "Rhyddhewch y bacynion cyn canoli"
 
 msgid "Release sticks first"
 msgstr "Rhyddhewch y bacynion yn gyntaf"
+
+msgid "Linux joystick applications"
+msgstr "Cymwysiadau joistig Linux"
 
 msgid "Cipher allocation failed"
 msgstr "Methodd dyrannu amgryptio"
@@ -3728,8 +4113,17 @@ msgstr "Methu cychwyn dolen digwyddiadau sain"
 msgid "Cannot initialize audio client"
 msgstr "Methu cychwyn cleient sain"
 
+msgid "Audio connection failed"
+msgstr "Methwyd cysylltu sain"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Nid yw'r gweinydd sain wedi cydnabod y newid hwn"
+
+msgid "No default audio input"
+msgstr "Dim mewnbwn sain rhagosodedig"
+
+msgid "No default audio output"
+msgstr "Dim allbwn sain rhagosodedig"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Nid yw sain PipeWire ar gael"
@@ -3770,11 +4164,20 @@ msgstr "Dim dyfais sain sy'n cyfateb"
 msgid "Invalid BlueZ object list"
 msgstr "Rhestr gwrthrychau BlueZ annilys"
 
+msgid "Low Bluetooth battery"
+msgstr "Batri Bluetooth isel"
+
+msgid "Bluetooth device"
+msgstr "Dyfais Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Mae Bluetooth i ffwrdd"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Rhowch Bluetooth ymlaen cyn sganio"
+
+msgid "Scan cancelled"
+msgstr "Canslwyd yr sganiad"
 
 msgid "No pending pairing"
 msgstr "Dim paru yn aros"
@@ -3872,6 +4275,15 @@ msgstr "Modd arddangos wedi diflannu"
 msgid "Invalid display orientation"
 msgstr "Cyfeiriadedd sgrin annilys"
 
+msgid "Output management ended"
+msgstr "Daeth rheoli allbwn i ben"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Gwrthododd yrrwr y sgrin y modd, graddfa neu osodiad VRR hwn"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Newidiodd y sgriniau wrth weithredu; ail-lwythwch a cheisiwch eto"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Adroddodd cynorthwddydd NVIDIA gyflwr annarllenadwy"
 
@@ -3890,6 +4302,9 @@ msgstr "Methu amgodio gweithred argraffu"
 msgid "Invalid printing system response"
 msgstr "Ateb system argraffu annilys"
 
+msgid "The broker reported an unreadable state"
+msgstr "Rhoes y bwroker gyflwr anlldadadwy"
+
 msgid "The RDS broker is not reachable"
 msgstr "Nid yw'r brocer RDS yn gyrhaeddadwy"
 
@@ -3901,6 +4316,9 @@ msgstr "Ateb y broker yn rhy fawr"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Anfonodd y brocer ateb annarllenadwy"
+
+msgid "The broker refused the request"
+msgstr "Gwrthododd y bwroker y cais"
 
 msgid "Unsupported broker operation"
 msgstr "Gweithred broker heb ei chefnogi"
@@ -3929,8 +4347,17 @@ msgstr "Adnabyn sesiwn anhysbys"
 msgid "A user login session is required"
 msgstr "Mae angen sesiwn mewngofnodi defnyddiwr"
 
+msgid "Invalid request"
+msgstr "Cais annilys"
+
+msgid "Unknown typed operation"
+msgstr "Gweithred teipiedig anhysbys"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Mae newid gwasanaeth Moonlight eisoes ar waith"
+
+msgid "Wolf did not become ready in time"
+msgstr "Ni aeth Wolf yn barod mewn amser"
 
 msgid "Invalid monitor inventory"
 msgstr "Stoc monitrodd annilys"
@@ -3971,6 +4398,13 @@ msgstr "Cyflwr argraffu annilys"
 msgid "Invalid NVIDIA state"
 msgstr "Cyflwr NVIDIA annilys"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Nid yw disgleirdeb y sgrin allanol ar gael. Angen sesiwn leol weithredol a "
+"chefnogaeth DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Cyflwr gychwyn annilys"
 
@@ -3995,6 +4429,9 @@ msgstr "Nid yw rheoli allbynnau ar gael"
 msgid "Pila supports SDR output only"
 msgstr "Mae Pila yn cefnogi allbwn SDR yn unig"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Caeodd y cais a ofynnodd; dirdynnwyd y newid sgrin"
+
 msgid "Output management disappeared"
 msgstr "Rheoli allbynnau wedi diflannu"
 
@@ -4018,6 +4455,15 @@ msgstr "Mae'r papur wal yn mynd y tu hwnt i'r terfyn 16 megapsel"
 
 msgid "Wallpaper worker failed"
 msgstr "Methodd gweithredydd y papur wal"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Rhowch y PIN a ddangosir ar y ddyfais"
+
+msgid "Enter the six-digit passkey"
+msgstr "Rhowch y passcod chwe digid"
+
+msgid "Allow this device to pair?"
+msgstr "Caniatáu i'r ddyfais hon paru?"
 
 msgid "Pairing request expired"
 msgstr "Cais paru wedi dod i ben"
@@ -4106,6 +4552,24 @@ msgstr "Dyddiad ddim ar gael"
 msgid "Time unavailable"
 msgstr "Amser ddim ar gael"
 
+msgid "Could not save the received file"
+msgstr "Methodd cadw’r ffeil a dderbyniwyd"
+
+msgid "Not accepting this file"
+msgstr "Heb dderbyn y ffeil hon"
+
+msgid "Bluetooth file request"
+msgstr "Cais am ffeil Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Agorwch Bluetooth i dderbyn neu wrthod y ffeil."
+
+msgid "File transfer complete"
+msgstr "Trosglwyddo'r ffeil wedi'i chwblhau"
+
+msgid "File transfer failed"
+msgstr "Methodd trosglwyddo’r ffeil"
+
 msgid "Unknown sender"
 msgstr "Anfonwr anhysbys"
 
@@ -4187,6 +4651,9 @@ msgstr "cyfatebydd ffenestri ar goll"
 msgid "unsupported decoration"
 msgstr "addurniad heb ei gefnogi"
 
+msgid "Invalid Settings reply"
+msgstr "Ateb annilys y Gosodiadau"
+
 msgid "Invalid system response"
 msgstr "Ateb system annilys"
 
@@ -4204,6 +4671,10 @@ msgstr "Rhestr dechnolegau ConnMan annilys"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Rhestr cysylltiadau ConnMan annilys"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Does dim dyfais Wi-Fi ar gael. Gwiriwch y switsh caledwedd neu'r ffirmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Trowch Wi-Fi ymlaen cyn sganio"
@@ -4238,10 +4709,54 @@ msgstr "ConnMan ddim ar gael"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Heb ganfod rhwydwaith cudd. Gwiriwch ei enw, ei signal a chyflwr y radio, yna sganiwch eto."
+msgstr ""
+"Heb ganfod rhwydwaith cudd. Gwiriwch ei enw, ei signal a chyflwr y radio, "
+"yna sganiwch eto."
 
 msgid "VPN is unavailable"
 msgstr "Nid yw VPN ar gael"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · cysylltedd cyfyngedig"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Yn cysylltu â {name}"
+
+msgid "Audio unavailable"
+msgstr "Sain ddim ar gael"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Sain"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Cyfaint {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batri {percent}% · yn gwefru"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batri {percent}% · yn rhyddhau gwefr"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batri {percent}% · wedi'i wefrnu'n llawn"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batri {percent}% · ddim yn gwefru"
+
+msgid "Battery level unavailable"
+msgstr "Lefel y batri ddim ar gael"
 
 msgid "Incomplete split"
 msgstr "Rhaniad anghyflawn"
@@ -4257,6 +4772,30 @@ msgstr "Gall cynllun gael hyd at 12 deil"
 
 msgid "Unexpected extra tiles"
 msgstr "Teils ychwanegol annisgwyl"
+
+msgid "Halves"
+msgstr "Hannerion"
+
+msgid "Wide left"
+msgstr "Llydan ar y chwith"
+
+msgid "Wide right"
+msgstr "Dde uchaf"
+
+msgid "Thirds"
+msgstr "Tair rhan"
+
+msgid "Focus"
+msgstr "Ffocws"
+
+msgid "Quarters"
+msgstr "Printwyr"
+
+msgid "Stacked right"
+msgstr "Pentyrru i'r dde"
+
+msgid "Stacked left"
+msgstr "Gwerth diofyn cefnfor"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensitifrwydd actifadu annilys"
@@ -4405,11 +4944,42 @@ msgstr "Nid weithred VPN"
 msgid "Boot configuration is busy"
 msgstr "Mae cyfluniad y gychwyn yn brysur"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Ni chanfuwyd y rhaniad cychwyn, neu mae wedi'i fountio'n ddarllen yn unig"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Mae’r mynegion cychwyn yn anghytuno am y gosodiad lliniaru"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Nid yw’r mynegion cychwyn yn sôn am liniaru’r CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Cychwynnwyd y cnewyllyn sy'n rhedeg heb osodiad lleddfu"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Mae’r mynegion cychwyn yn anghytuno am y ddewislen gychwyn"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Ysgrifennwyd y cofnodion cychwyn cyn y gellid cuddio'r ddewislen"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Nid yw’r mynegion cychwyn yn cofnodi gosodiad dewislen gychwyn"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ni chanfuwyd unrhyw gofnodion gychwyn ar y rhaniad gychwyn"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Ni wnaeth y ddyfais dderbyn y trosglwyddiad"
+
 msgid "This boot loader has no menu to show"
 msgstr "Does gan y llwychydd gychwyn hwn ddim dewislen i'w dangos"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Ni wnaeth y ddyfais dderbyn y trosglwyddiad"
+
+msgid "The boot partition is missing"
+msgstr "Mae’r rhaniad cychwyn ar goll"
 
 msgid "Monitor worker is unavailable"
 msgstr "Gweithredydd y monitrodd ddim ar gael"
@@ -4426,6 +4996,9 @@ msgstr "Methodd gweithredydd y monitrodd"
 msgid "Invalid monitor worker response"
 msgstr "Ateb gweithredydd y monitrodd annilys"
 
+msgid "The monitor did not respond in time"
+msgstr "Ni atebodd y monitror mewn pryd"
+
 msgid "Monitor hardware access requires root"
 msgstr "Mae mynediad caledwedd monitrodd yn gofyn am root"
 
@@ -4434,6 +5007,13 @@ msgstr "Cais y monitrodd annilys"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Dychwelodd y monitrodd ystod disgleirdeb annilys"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Ni ddarparuodd y monitord restr gyflawn o alluoedd. Gwirir rheolyddion "
+"cyffredin yn uniongyrchol."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
@@ -4462,6 +5042,9 @@ msgstr "Mae gweithred yrrwr eisoes yn rhedeg"
 
 msgid "PC setup is not pending"
 msgstr "Nid yw sefydlu'r cyfrifiadur yn aros"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Methwyd darllen proffil y monitwr"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Mae paratoi initramfs NVIDIA yn gofyn am root ar x86_64"
@@ -4493,11 +5076,26 @@ msgstr "Nid yw'r mynediadau cychwyn yn edrych fel cyfluniad UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Ni chynhyrchodd cynhyrchiadur y ddewislen gychwyn unrhyw gofnodion"
 
+msgid "The package database is unreadable"
+msgstr "Mae’r cronfa ddata pecynnau yn anlldadadwy"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Methwyd canfod cofnod gychwyn NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Mae cofnodion gychwyn NVIDIA yn cynnwys targed datgloi GPU annilys"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Mae'r modiwl datgloi GPU yn anweithredol"
+
+msgid "The GPU unlock module did not load"
+msgstr "Ni lwythwyd y modiwl datgloi GPU"
+
+msgid "The kernel log could not be read"
+msgstr "Methodd darllen y mynediadau cychwyn."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ni adroddodd y cnewyllyn am ddatgloi ar gyfer y GPU hwn"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nid oes rheol awdurdodi wedi’i diffinio ar gyfer y gweithred hon"
@@ -4507,6 +5105,9 @@ msgstr "Gwrthodwyd neu ganslwyd awdurdodiad gweinyddwr"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Rhaid actifadu'r gwasanaeth system drwy D-Bus fel root"
+
+msgid "Request too large or service busy"
+msgstr "Cais rhy fawr"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Analluogwch amser awtomatig cyn gosod y cloc"
@@ -4526,6 +5127,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Gweithred anhysbys"
+
+msgid "System worker failed"
+msgstr "Methodd gweithiwr y system"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Dewiswch barth amser IANA wedi'i osod"
@@ -4705,6 +5309,9 @@ msgstr "Troi Bluetooth ymlaen neu i ffwrdd"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Mae awdurdodiad yn ofynnol i newid Bluetooth pŵer"
+
+#~ msgid "Service "
+#~ msgstr "Atal gwasanaeth"
 
 #~ msgid "Add Device…"
 #~ msgstr "Ychwanegu Dyfais…"

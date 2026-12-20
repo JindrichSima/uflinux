@@ -72,6 +72,9 @@ msgstr "UEFI ভেরিয়েবলগুলো উপলব্ধ নয�
 msgid "Preparing storage"
 msgstr "স্টোরেজ প্রস্তুত করা হচ্ছে"
 
+msgid "Invalid home path"
+msgstr "অবৈধ হোম পাথ"
+
 msgid "Invalid target path"
 msgstr "অবৈধ লক্ষ্য পথ"
 
@@ -230,6 +233,9 @@ msgstr "পাসওয়ার্ড বৈধ নয়"
 
 msgid "Could not inspect disks."
 msgstr "ডিস্ক পরিদর্শন করা যায়নি।"
+
+msgid "Incompatible installer backend"
+msgstr "ইনস্টলারের ব্যাকএন্ড সামঞ্জস্যপূর্ণ নয়"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "ইনস্টলেশন ব্যর্থ হয়েছে। লক্ষ্যটি অসম্পূর্ণ হতে পারে।"
@@ -971,6 +977,9 @@ msgstr ""
 "সংরক্ষণের পরে, সংযোগ তালিকা ব্যবহার করে স্ক্যান এবং সংযোগ করুন। ConnMan সংযোগটি "
 "পরিচালনা করবে; iwd সুরক্ষিত প্রোফাইলটি পড়বে।"
 
+msgid "Invalid Settings reply"
+msgstr "অবৈধ Settings উত্তর"
+
 msgid "Cannot encode system operation"
 msgstr "কনফিগারেশন পড়া যাচ্ছে না"
 
@@ -991,6 +1000,9 @@ msgstr "অবৈধ VPN সংযোগের তালিকা"
 
 msgid "Invalid ConnMan connection list"
 msgstr "অবৈধ VPN সংযোগের তালিকা"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "কোনো Wi-Fi ডিভাইস নেই। হার্ডওয়্যার সুইচ বা ফার্মওয়্যার পরীক্ষা করুন।"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "স্ক্যান করার আগে Wi-Fi চালু করুন"
@@ -1022,6 +1034,51 @@ msgstr "সংযুক্ত কোনো প্রদর্শনে ব্য
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "জানালার ফাঁক 0 থেকে 128 পিক্সেলের মধ্যে হতে হবে"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth পরিষেবা খুঁজতে sdptool প্রয়োজন"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth ডিভাইসটি আর অনুপলব্ধ"
+
+msgid "Device did not advertise a control channel"
+msgstr "ডিভাইসটি পরিবর্তন নিশ্চিত করেনি।"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth অনুপলব্ধ"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth অনুপলব্ধ"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth ডিভাইসটি আর অনুপলব্ধ"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "ডিভাইসের উত্তরের অপেক্ষায় সময় শেষ"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "কোনো চিহ্নিত ডিভাইস প্রতিক্রিয়া নেই"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth অনুপলব্ধ"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "অসমর্থিত Bluetooth নিয়ন্ত্রণ"
+
+msgid "Device control channel is busy"
+msgstr "ডিভাইস নিয়ন্ত্রণের সময় শেষ"
+
+msgid "Could not connect to the device control channel"
+msgstr "ডিভাইসের নিয়ন্ত্রণ চ্যানেলে সংযোগ করা যায়নি"
+
+msgid "Timed out waiting for earbud status"
+msgstr "ইয়ারবাডের অবস্থার অপেক্ষায় সময় শেষ"
+
+msgid "No valid earbud status received"
+msgstr "ইয়ারবাডের বৈধ অবস্থা পাওয়া যায়নি"
+
+msgid "Earbuds did not confirm the change"
+msgstr "ডিভাইসটি পরিবর্তন নিশ্চিত করেনি।"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver, balanced বা performance বাছুন"
 
@@ -1034,16 +1091,65 @@ msgstr "বুট মেনু দেখানো বা লুকানো ব�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu হিসেবে menu বা hidden বাছুন"
 
+msgid "Boot configuration has not been read yet"
+msgstr "বুট কনফিগারেশন ব্যস্ত"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf অনুপলব্ধ"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "গোপন নেটওয়ার্ক পাওয়া যায়নি। এর নাম, সংকেত এবং রেডিও অবস্থা পরীক্ষা করে আবার স্ক্যান করুন।"
+msgstr ""
+"গোপন নেটওয়ার্ক পাওয়া যায়নি। এর নাম, সংকেত এবং রেডিও অবস্থা পরীক্ষা করে আবার "
+"স্ক্যান করুন।"
 
 msgid "VPN is unavailable"
 msgstr "অডিও অনুপলব্ধ"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · সীমিত সংযোগ"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name}-এর সাথে সংযুক্ত হচ্ছে"
+
+msgid "Audio unavailable"
+msgstr "অডিও অনুপলব্ধ"
+
+msgid "Sound muted"
+msgstr "শব্দ"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ভলিউম {volume}%"
+
+msgid "External power"
+msgstr "বাহ্যিক বিদ্যুৎ"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "ব্যাটারি {percent}% · চার্জ হচ্ছে"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "ব্যাটারি {percent}% · ডিসচার্জ হচ্ছে"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "ব্যাটারি {percent}% · সম্পূর্ণ চার্জ হয়েছে"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "ব্যাটারি {percent}% · চার্জ হচ্ছে না"
+
+msgid "Battery level unavailable"
+msgstr "ব্যাটারির মাত্রা অনুপলব্ধ"
 
 msgid "Incomplete split"
 msgstr "অসম্পূর্ণ বিভাজন"
@@ -1059,6 +1165,30 @@ msgstr "একটি বিন্যাসে সর্বোচ্চ 12টি 
 
 msgid "Unexpected extra tiles"
 msgstr "অপ্রত্যাশিত অতিরিক্ত টাইল"
+
+msgid "Halves"
+msgstr "দুই ভাগ"
+
+msgid "Wide left"
+msgstr "বামে চওড়া"
+
+msgid "Wide right"
+msgstr "উপরের ডান"
+
+msgid "Thirds"
+msgstr "তিন ভাগ"
+
+msgid "Focus"
+msgstr "ফোকাস"
+
+msgid "Quarters"
+msgstr "মুদ্রণযন্ত্র"
+
+msgid "Stacked right"
+msgstr "ডানে স্তূপ"
+
+msgid "Stacked left"
+msgstr "ব্যাকএন্ড ডিফল্ট"
 
 msgid "Invalid activation sensitivity"
 msgstr "অবৈধ সক্রিয়করণ সংবেদনশীলতা"
@@ -1210,11 +1340,41 @@ msgstr "VPN ক্রিয়া নয়"
 msgid "Boot configuration is busy"
 msgstr "বুট কনফিগারেশন ব্যস্ত"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "বুট পার্টিশন পাওয়া যায়নি, অথবা এটি শুধু-পাঠ্যভাবে মাউন্ট করা"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "বুট এন্ট্রিগুলো প্রশমন সেটিং নিয়ে দ্বিমত পোষণ করে"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "বুট এন্ট্রিগুলো CPU প্রশমন উল্লেখ করে না"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "চলমান কার্নেলটি প্রশমন সেটিং ছাড়াই শুরু হয়েছে"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "বুট এন্ট্রিগুলো বুট মেনু নিয়ে দ্বিমত পোষণ করে"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "মেনু লুকানোর আগেই বুট এন্ট্রি লেখা হয়েছিল"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "বুট এন্ট্রিগুলো বুট মেনুর সেটিং রেকর্ড করে না"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "বুট পার্টিশনে কোনো বুট এন্ট্রি পাওয়া যায়নি"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "ডিভাইস স্থানান্তর গ্রহণ করেনি"
+
 msgid "This boot loader has no menu to show"
 msgstr "এই বুট লোডারের দেখানোর মতো মেনু নেই"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "ডিভাইস স্থানান্তর গ্রহণ করেনি"
+
+msgid "The boot partition is missing"
+msgstr "বুট পার্টিশন নেই"
 
 msgid "Monitor worker is unavailable"
 msgstr "মনিটর ওয়ার্কার ব্যর্থ"
@@ -1231,6 +1391,9 @@ msgstr "মনিটর ওয়ার্কার ব্যর্থ"
 msgid "Invalid monitor worker response"
 msgstr "অবৈধ প্রমাণীকরণ উত্তর"
 
+msgid "The monitor did not respond in time"
+msgstr "মনিটর সময়মতো সাড়া দেয়নি"
+
 msgid "Monitor hardware access requires root"
 msgstr "মনিটরের হার্ডওয়্যার প্রবেশাধিকারে root প্রয়োজন"
 
@@ -1239,6 +1402,11 @@ msgstr "অবৈধ মোড"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "মনিটর অবৈধ উজ্জ্বলতার পরিসর ফিরিয়েছে"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "মনিটর সম্পূর্ণ বৈশিষ্ট্যের তালিকা ফেরত দেয়নি। সাধারণ নিয়ন্ত্রণগুলো সরাসরি পরীক্ষা করা হয়।"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "মনিটর এই বৈশিষ্ট্যের জন্য লেখার মতো নিয়ন্ত্রণ দেয় না"
@@ -1266,6 +1434,9 @@ msgstr "সেটিংস পরিষেবা ইতিমধ্যে চল
 
 msgid "PC setup is not pending"
 msgstr "PC সেটআপ বাকি নেই"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "মনিটরের প্রোফাইল পড়া যায়নি"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64-এ NVIDIA initramfs প্রস্তুত করতে root প্রয়োজন"
@@ -1297,11 +1468,26 @@ msgstr "বুট এন্ট্রিগুলো UFlinux কনফিগা�
 msgid "The boot menu generator produced no entries"
 msgstr "বুট মেনু জেনারেটর কোনো এন্ট্রি তৈরি করেনি"
 
+msgid "The package database is unreadable"
+msgstr "প্যাকেজ ডেটাবেস অপঠনীয়"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard বুট এন্ট্রি খুঁজে পাওয়া যায়নি"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA বুট এন্ট্রিতে অবৈধ GPU আনলক লক্ষ্য আছে"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU আনলক মডিউল নিষ্ক্রিয়"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU আনলক মডিউল লোড হয়নি"
+
+msgid "The kernel log could not be read"
+msgstr "বুট এন্ট্রিগুলো পড়া যায়নি।"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "কার্নেল এই GPU-র আনলক জানায়নি"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "এই কাজের জন্য কোনো অনুমোদন নিয়ম নির্ধারিত নেই"
@@ -1311,6 +1497,15 @@ msgstr "প্রশাসকের অনুমোদন প্রত্যা�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "সিস্টেম পরিষেবা root হিসেবে D-Bus দিয়ে সক্রিয় করতে হবে"
+
+msgid "Invalid request"
+msgstr "অবৈধ অনুরোধ"
+
+msgid "Request too large or service busy"
+msgstr "অনুরোধ খুব বড়"
+
+msgid "Unknown typed operation"
+msgstr "অজানা টাইপ করা অপারেশন"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "ঘড়ি নির্ধারণের আগে স্বয়ংক্রিয় সময় নিষ্ক্রিয় করুন"
@@ -1330,6 +1525,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "অজানা অপারেশন"
+
+msgid "System worker failed"
+msgstr "সিস্টেম ওয়ার্কার ব্যর্থ"
 
 msgid "Choose an installed IANA timezone"
 msgstr "ইনস্টল করা একটি IANA সময় অঞ্চল বাছুন"

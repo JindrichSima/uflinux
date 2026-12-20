@@ -630,6 +630,9 @@ msgstr "Softvér"
 msgid "Graphics"
 msgstr "Grafika"
 
+msgid "Distribution"
+msgstr "Distribúcia"
+
 msgid "Distribution version"
 msgstr "Verzia distribúcie"
 
@@ -1278,6 +1281,51 @@ msgstr "hľadať nastavenie"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Medzery medzi oknami musia byť od 0 do 128 pixelov"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Vyhľadávanie služieb Bluetooth vyžaduje sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Zariadenie Bluetooth už nie je dostupné"
+
+msgid "Device did not advertise a control channel"
+msgstr "Zariadenie nepotvrdilo zmenu."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth nie je dostupný"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth nie je dostupný"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Zariadenie Bluetooth už nie je dostupné"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Vypršal čas čakania na odpoveď zariadenia"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nenašla sa rozpoznaná odpoveď zariadenia"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth nie je dostupný"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Ovládanie Bluetooth nie je podporované"
+
+msgid "Device control channel is busy"
+msgstr "Vypršal časový limit ovládania zariadenia"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nepodarilo sa pripojiť k riadiacemu kanálu zariadenia"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Vypršal čas čakania na stav slúchadiel"
+
+msgid "No valid earbud status received"
+msgstr "Neprišla platná stavová informácia slúchadiel"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Zariadenie nepotvrdilo zmenu."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1407,6 +1455,9 @@ msgstr "Vyberte zobrazenie alebo skrytie zavádzacej ponuky"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Vyberte boot_menu menu alebo hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Konfigurácia zavádzania je zaneprázdnená"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Reštartovať"
@@ -1416,6 +1467,9 @@ msgstr "Vypnúť"
 
 msgid "Cannot encode system operation"
 msgstr "Systémovú operáciu nie je možné zakódovať"
+
+msgid "Invalid system reply"
+msgstr "Neplatná odpoveď systému"
 
 msgid "This Computer"
 msgstr "Tento počítač"
@@ -1453,14 +1507,23 @@ msgstr "Prezentácia OpenDocument"
 msgid "Request too large"
 msgstr "Príliš veľká požiadavka"
 
+msgid "Invalid typed system request"
+msgstr "Neplatná zadaná systémová žiadosť"
+
 msgid "Missing value"
 msgstr "Chýba hodnota"
+
+msgid "Invalid value"
+msgstr "Neplatná hodnota"
 
 msgid "Choose on or off"
 msgstr "Vyberte zapnuté alebo vypnuté"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Zadajte cestu k zariadeniu Bluetooth"
+
+msgid "Invalid state"
+msgstr "Neplatný stav"
 
 msgid "Missing control"
 msgstr "Chýba ovládanie"
@@ -1481,6 +1544,9 @@ msgstr "Použitie: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Použitie: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Neplatná zadaná žiadosť"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1494,6 +1560,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Používateľská relácia D-Bus nie je k dispozícii"
+
+msgid "Applications could not be loaded"
+msgstr "Aplikácie sa nepodarilo načítať"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3385,8 +3454,14 @@ msgstr "Zdroj presahuje limit náhľadu pri nízkej pamäti"
 msgid "Unsupported capture format"
 msgstr "Nepodporovaný formát zachytávania"
 
+msgid "Capture stopped"
+msgstr "Snímanie bolo zastavené"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Nemožno prideliť vyrovnávaciu pamäť snímania"
+
+msgid "Capture failed"
+msgstr "Snímanie zlyhalo"
 
 msgid "Cannot map capture buffer"
 msgstr "Nemožno zmapovať vyrovnávaciu pamäť snímania"
@@ -3449,9 +3524,6 @@ msgstr "Pripnúť na panel úloh"
 
 msgid "Open containing folder"
 msgstr "Otvoriť obsahujúci priečinok"
-
-msgid "Applications could not be loaded"
-msgstr "Aplikácie sa nepodarilo načítať"
 
 msgid "Searching…"
 msgstr "Hľadá sa…"
@@ -3532,6 +3604,21 @@ msgstr "Správca relácií nie je k dispozícii"
 msgid "Action could not be completed"
 msgstr "Akciu sa nepodarilo dokončiť"
 
+msgid "Bass Up"
+msgstr "Basy hore"
+
+msgid "Bass Off"
+msgstr "Basy vypnuté"
+
+msgid "Voice"
+msgstr "Reč"
+
+msgid "Heavy"
+msgstr "Ťažké"
+
+msgid "Classic"
+msgstr "Klasické"
+
 msgid "Invalid address"
 msgstr "Neplatná adresa"
 
@@ -3544,6 +3631,65 @@ msgstr "Nenašla sa zodpovedajúca správa Samsung"
 msgid "No recognized device response"
 msgstr "Nenašla sa rozpoznaná odpoveď zariadenia"
 
+msgid "Left"
+msgstr "Vľavo"
+
+msgid "Right"
+msgstr "Vpravo"
+
+msgid "Case"
+msgstr "Puzdro"
+
+msgid "Bass boost"
+msgstr "Posilnenie basov"
+
+msgid "Smooth"
+msgstr "Hladké"
+
+msgid "Clear"
+msgstr "Číry"
+
+msgid "Treble boost"
+msgstr "Posilnenie výšok"
+
+msgid "Custom"
+msgstr "Vlastné"
+
+msgid "Noise control with one earbud"
+msgstr "Potlačenie hluku v jednom slúchadle"
+
+msgid "Ambient level"
+msgstr "Úroveň okolia"
+
+msgid "Voice detect"
+msgstr "Detekcia reči"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Pokračovať po"
+
+msgid "Pause when removed"
+msgstr "Po vybratí pozastaviť"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Rozpoznanie sirény"
+
+msgid "Ambient sound during calls"
+msgstr "Okolitý zvuk počas hovorov"
+
+msgid "Calls"
+msgstr "Hovory"
+
+msgid "Seamless connection"
+msgstr "Neprerušené pripojenie"
+
+msgid "General"
+msgstr "Všeobecné"
+
+msgid "Neck stretch reminder"
+msgstr "Pripomienka na naťahovanie krku"
+
 msgid "Firmware"
 msgstr "Firmvér"
 
@@ -3555,6 +3701,9 @@ msgstr "Príkaz nie je podporovaný"
 
 msgid "Unsupported value"
 msgstr "Nepodporovaná hodnota"
+
+msgid "Sound through"
+msgstr "Zvuk cez"
 
 msgid "Battery read rejected"
 msgstr "Čítanie batérie bolo odmietnuté"
@@ -3571,14 +3720,66 @@ msgstr "Okolie"
 msgid "Active noise filter"
 msgstr "Filter aktívneho rušenia"
 
+msgid "Earbud battery"
+msgstr "Batéria slúchadla"
+
 msgid "earbud"
 msgstr "slúchadlo"
 
 msgid "Unknown codec"
 msgstr "Neznámy kodek"
 
+msgid "Automatic ear detection"
+msgstr "Automatické rozpoznanie ucha"
+
+msgid "Noise control with one AirPod"
+msgstr "Potlačenie hluku v jednom AirPode"
+
+msgid "Swipe to change volume"
+msgstr "Potiahnutím zmeníte hlasitosť"
+
+msgid "Personalized volume"
+msgstr "Osobitná hlasitosť"
+
+msgid "Conversation awareness"
+msgstr "Všímanie si rozhovoru"
+
+msgid "Adaptive"
+msgstr "Adaptívne"
+
 msgid "Noise control"
 msgstr "Riadenie hluku"
+
+msgid "Press speed"
+msgstr "Rýchlosť stlačenia"
+
+msgid "Default"
+msgstr "Výchozne"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Pomalšie"
+
+msgid "Slowest"
+msgstr "Najpomalšie"
+
+msgid "Hold duration"
+msgstr "Trvanie podržania"
+
+msgid "Shorter"
+msgstr "Kratšie"
+
+msgid "Shortest"
+msgstr "Najkratšie"
+
+msgid "Swipe length"
+msgstr "Dĺžka prejdenia"
+
+msgid "Longer"
+msgstr "Dlhšie"
+
+msgid "Longest"
+msgstr "Najdlhšie"
 
 msgid "Adaptive reduction"
 msgstr "Adaptívne potlačenie"
@@ -3589,11 +3790,83 @@ msgstr "Nepodporované nastavenie"
 msgid "Unknown control"
 msgstr "Neznále ovládanie"
 
+msgid "Quiet"
+msgstr "Tichý"
+
+msgid "Aware"
+msgstr "Vstretný"
+
 msgid "Listening mode"
 msgstr "Režim počúvania"
 
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "1 hour"
+msgstr "1 hodina"
+
+msgid "Still"
+msgstr "Nehybné"
+
+msgid "Voice prompts"
+msgstr "Hlasové výzvy"
+
+msgid "Standby timer"
+msgstr "Časovač pohotovosti"
+
+msgid "Multipoint"
+msgstr "Multipoint"
+
+msgid "Immersive audio"
+msgstr "Priestorový zvuk"
+
+msgid "Touch controls"
+msgstr "Dotykové ovládanie"
+
+msgid "Single pinch"
+msgstr "Jedno stlačenie"
+
+msgid "Double pinch"
+msgstr "Dvojité stlačenie"
+
+msgid "Triple pinch"
+msgstr "Trojité stlačenie"
+
+msgid "Pinch and hold"
+msgstr "Stlačiť adržať"
+
+msgid "Double pinch during calls"
+msgstr "Dvojité stlačenie počas hovorov"
+
+msgid "Hold during calls"
+msgstr "Podržanie počas hovorov"
+
+msgid "Volume swipe"
+msgstr "Prejdenie hlasitosti"
+
+msgid "Gestures"
+msgstr "Gestá"
+
+msgid "360 audio"
+msgstr "360-stupňový zvuk"
+
+msgid "Head tracking"
+msgstr "Sledovanie hlavy"
+
+msgid "Voice boost"
+msgstr "Posilnenie reči"
+
+msgid "Volume normalization"
+msgstr "Normalizácia hlasitosti"
+
 msgid "Ear tip fit"
 msgstr "Tesnosť násadiek"
+
+msgid "Left fit"
+msgstr "Ľavé sedenie"
+
+msgid "Right fit"
+msgstr "Pravé sedenie"
 
 msgid "Adjust tip"
 msgstr "Upraviť násadku"
@@ -3605,8 +3878,20 @@ msgstr "Dobré"
 msgid "Test failed"
 msgstr "Test zlyhal"
 
+msgid "Ring briefly"
+msgstr "Krátke zazvonenie"
+
+msgid "Stop"
+msgstr "Zastaviť"
+
 msgid "Find earbuds"
 msgstr "Nájsť slúchadlá"
+
+msgid "Low latency"
+msgstr "Nízka odozva"
+
+msgid "Spatial audio"
+msgstr "Priestorový zvuk"
 
 msgid "Malformed GATT tree"
 msgstr "Neplatný strom GATT"
@@ -3658,6 +3943,15 @@ msgstr "Batéria hodín"
 msgid "Speaker battery"
 msgstr "Batéria reproduktora"
 
+msgid "Main"
+msgstr "Hlavný"
+
+msgid "Bass Boost"
+msgstr "Posilnenie basov"
+
+msgid "Flat"
+msgstr "Vyvážené"
+
 msgid "Unknown preset"
 msgstr "Neznáma predvoľba"
 
@@ -3667,11 +3961,23 @@ msgstr "Ekvalizér"
 msgid "Supported"
 msgstr "Podporované"
 
+msgid "Ring"
+msgstr "Zvoniť"
+
 msgid "Find device"
 msgstr "Nájsť zariadenie"
 
+msgid "Sync"
+msgstr "Synchronizovať"
+
 msgid "Watch time"
 msgstr "Čas hodín"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Manufacturer"
+msgstr "Výrobca"
 
 msgid "HID++ request timed out"
 msgstr "Časový limit požiadavky HID++ vypršal"
@@ -3692,17 +3998,89 @@ msgstr "DPI bolo odmietnuté"
 msgid "Pointer DPI"
 msgstr "DPI kurzora"
 
+msgid "Middle"
+msgstr "Prostredný"
+
+msgid "Forward"
+msgstr "Dopredu"
+
 msgid "Unavailable mapping"
 msgstr "Mapovanie nie je dostupné"
 
 msgid "Unsupported mapping"
 msgstr "Nepodporované mapovanie"
 
+msgid "Mouse buttons"
+msgstr "Tlačidlá myši"
+
+msgid "High-resolution scrolling"
+msgstr "Posúvanie s vysokým rozlíšením"
+
+msgid "Horizontal scrolling"
+msgstr "Vodorovné posúvanie"
+
+msgid "Multi-touch"
+msgstr "Multitouch"
+
+msgid "Pressure"
+msgstr "Tlak"
+
+msgid "Volume keys"
+msgstr "Tlačidlá hlasitosti"
+
+msgid "Playback keys"
+msgstr "Tlačidlá prehrávania"
+
+msgid "Side buttons"
+msgstr "Bočné tlačidlá"
+
+msgid "Guide button"
+msgstr "Tlačidlo Guide"
+
+msgid "Stick clicks"
+msgstr "Kliky páčok"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Analogové spúšte"
+
+msgid "Test"
+msgstr "Test"
+
 msgid "Vibration"
 msgstr "Vibrácie"
 
+msgid "Axis sample"
+msgstr "Vzorka osi"
+
 msgid "Input features"
 msgstr "Funkcie vstupu"
+
+msgid "Blue"
+msgstr "Modrá"
+
+msgid "Mint"
+msgstr "Mätový"
+
+msgid "Purple"
+msgstr "Fialová"
+
+msgid "Amber"
+msgstr "Jantárová"
+
+msgid "Red"
+msgstr "Červená"
+
+msgid "Release"
+msgstr "Uvoľniť"
+
+msgid "Light"
+msgstr "Svetlý"
+
+msgid "Firm"
+msgstr "Tvrdé"
 
 msgid "Unsupported color"
 msgstr "Nepodporovaná farba"
@@ -3719,11 +4097,17 @@ msgstr "Nastaviť svetelnú lištu"
 msgid "Set trigger resistance"
 msgstr "Nastaviť odpor spúšťadiel"
 
+msgid "Controller"
+msgstr "Ovládač"
+
 msgid "Invalid button order"
 msgstr "Neplatné poradie tlačidiel"
 
 msgid "No buttons"
 msgstr "Žiadne tlačidlá"
+
+msgid "Swap"
+msgstr "Vymeniť"
 
 msgid "South and east buttons"
 msgstr "Južné a východné tlačidlá"
@@ -3736,6 +4120,9 @@ msgstr "Najprv pustite ovládacie páčky"
 
 msgid "Release sticks first"
 msgstr "Najprv uvoľnite páčky"
+
+msgid "Linux joystick applications"
+msgstr "Aplikácie pre joystick v Linuxe"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3774,8 +4161,18 @@ msgstr "Nie je možné inicializovať slučku zvukových udalostí"
 msgid "Cannot initialize audio client"
 msgstr "Nie je možné inicializovať zvukového klienta"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Zlyhalo pripojenie zvuku"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Zvukový server nepotvrdil túto zmenu"
+
+msgid "No default audio input"
+msgstr "Nie je predvolený audio vstup"
+
+msgid "No default audio output"
+msgstr "Nie je predvolený zvukový výstup"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Zvuk PipeWire nie je dostupný"
@@ -3816,11 +4213,20 @@ msgstr "Nenašlo sa zodpovedajúce zvukové zariadenie"
 msgid "Invalid BlueZ object list"
 msgstr "Neplatný zoznam objektov BlueZ"
 
+msgid "Low Bluetooth battery"
+msgstr "Nízka batéria Bluetooth"
+
+msgid "Bluetooth device"
+msgstr "Zariadenie Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth je vypnutý"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Pred skenovaním zapnite Bluetooth"
+
+msgid "Scan cancelled"
+msgstr "Skenovanie zrušené"
 
 msgid "No pending pairing"
 msgstr "Nie je žiadne čakajúce párovanie"
@@ -3918,6 +4324,15 @@ msgstr "Režim displeja zmizol"
 msgid "Invalid display orientation"
 msgstr "Neplatná orientácia displeja"
 
+msgid "Output management ended"
+msgstr "Správa výstupu sa skončila"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Ovládač displeja odmietol tento režim, mierku alebo nastavenie VRR"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Obrazovky sa počas aplikovania zmenili; obnovte a skúste znova"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Podporná služba NVIDIA oznámila nečitateľný stav"
 
@@ -3936,6 +4351,9 @@ msgstr "Tlačovú operáciu nie je možné zakódovať"
 msgid "Invalid printing system response"
 msgstr "Neplatná odpoveď tlačového systému"
 
+msgid "The broker reported an unreadable state"
+msgstr "Sprostredkovateľ nahlásil nečitateľný stav"
+
 msgid "The RDS broker is not reachable"
 msgstr "Sprostredkovateľ RDS nie je dosiahnuteľný"
 
@@ -3947,6 +4365,9 @@ msgstr "Odpoveď sprostredkovateľa je príliš veľká"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Sprostredkovateľ poslal nečitateľnú odpoveď"
+
+msgid "The broker refused the request"
+msgstr "Sprostredkovateľ odmietol žiadosť"
 
 msgid "Unsupported broker operation"
 msgstr "Operácia sprostredkovateľa nie je podporovaná"
@@ -3975,8 +4396,17 @@ msgstr "Neznámy identifikátor relácie"
 msgid "A user login session is required"
 msgstr "Vyžaduje sa prihlasovacia relácia používateľa"
 
+msgid "Invalid request"
+msgstr "Neplatná žiadosť"
+
+msgid "Unknown typed operation"
+msgstr "Neznáma zadaná operácia"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Zmena služby Moonlight už prebieha"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf nestihol byť pripravený"
 
 msgid "Invalid monitor inventory"
 msgstr "Neplatný zoznam monitorov"
@@ -4017,6 +4447,13 @@ msgstr "Neplatný stav tlače"
 msgid "Invalid NVIDIA state"
 msgstr "Neplatný stav NVIDIA"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Jas externého displeja nie je dostupný. Vyžaduje sa aktívna lokálna relácia "
+"a podpora DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Neplatný stav zavádzania"
 
@@ -4041,6 +4478,9 @@ msgstr "Správa výstupov nie je dostupná"
 msgid "Pila supports SDR output only"
 msgstr "Pila podporuje iba výstup SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Žiadajúca aplikácia sa zatvorila; zmena displeja bola vrátená"
+
 msgid "Output management disappeared"
 msgstr "Správa výstupov zmizla"
 
@@ -4064,6 +4504,15 @@ msgstr "Tapeta prekračuje limit pamäte 16 megapixelov"
 
 msgid "Wallpaper worker failed"
 msgstr "Proces tapiety zlyhal"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Zadajte PIN zobrazený na zariadení"
+
+msgid "Enter the six-digit passkey"
+msgstr "Zadajte šesťmiestny kľúč"
+
+msgid "Allow this device to pair?"
+msgstr "Povoliť spárovanie tohto zariadenia?"
 
 msgid "Pairing request expired"
 msgstr "Platnosť žiadosti o párovanie vypršala"
@@ -4153,6 +4602,24 @@ msgstr "Dátum nie je dostupný"
 msgid "Time unavailable"
 msgstr "Čas nie je dostupný"
 
+msgid "Could not save the received file"
+msgstr "Prijatý súbor sa nepodarilo uložiť"
+
+msgid "Not accepting this file"
+msgstr "Tento súbor sa neprijíma"
+
+msgid "Bluetooth file request"
+msgstr "Žiadosť o súbor Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Otvorte Bluetooth a súbor prijmite alebo odmietnite."
+
+msgid "File transfer complete"
+msgstr "Prenos súboru dokončený"
+
+msgid "File transfer failed"
+msgstr "Prenos súboru zlyhal"
+
 msgid "Unknown sender"
 msgstr "Neznámy odosielateľ"
 
@@ -4234,6 +4701,9 @@ msgstr "chýba porovnávač okien"
 msgid "unsupported decoration"
 msgstr "dekorácia nie je podporovaná"
 
+msgid "Invalid Settings reply"
+msgstr "Neplatná odpoveď Nastavení"
+
 msgid "Invalid system response"
 msgstr "Neplatná odpoveď systému"
 
@@ -4251,6 +4721,11 @@ msgstr "Neplatný zoznam technológií ConnMan"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Neplatný zoznam pripojení ConnMan"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nie je k dispozícii žiadne zariadenie Wi-Fi. Skontrolujte hardvérový "
+"prepínač alebo firmvér."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Pred skenovaním zapnite Wi-Fi"
@@ -4286,10 +4761,54 @@ msgstr "ConnMan nie je dostupný"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Skrytá sieť sa nenašla. Skontrolujte jej názov, signál a stav vysielača a znova skenujte."
+msgstr ""
+"Skrytá sieť sa nenašla. Skontrolujte jej názov, signál a stav vysielača a "
+"znova skenujte."
 
 msgid "VPN is unavailable"
 msgstr "VPN nie je dostupný"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · obmedzené pripojenie"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Pripája sa k {name}"
+
+msgid "Audio unavailable"
+msgstr "Zvuk nie je dostupný"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Zvuk"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Hlasitosť {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batéria {percent}% · nabíja sa"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batéria {percent}% · vybíja sa"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batéria {percent}% · úplne nabitá"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batéria {percent}% · nenabíja sa"
+
+msgid "Battery level unavailable"
+msgstr "Úroveň batérie nie je dostupná"
 
 msgid "Incomplete split"
 msgstr "Neúplné rozdelenie"
@@ -4305,6 +4824,31 @@ msgstr "Rozloženie môže mať najviac 12 dlaždíc"
 
 msgid "Unexpected extra tiles"
 msgstr "Neočakávané dodatočné dlaždice"
+
+msgid "Halves"
+msgstr "Polovice"
+
+msgid "Wide left"
+msgstr "Široké vľavo"
+
+msgid "Wide right"
+msgstr "Horný pravý"
+
+msgid "Thirds"
+msgstr "Tretiny"
+
+msgid "Focus"
+msgstr "Zameranie"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Tlačiarne"
+
+msgid "Stacked right"
+msgstr "Zoskupené vpravo"
+
+msgid "Stacked left"
+msgstr "Predvolená hodnota backendu"
 
 msgid "Invalid activation sensitivity"
 msgstr "Neplatná citlivosť aktivácie"
@@ -4453,11 +4997,41 @@ msgstr "Nie je to akcia VPN"
 msgid "Boot configuration is busy"
 msgstr "Konfigurácia zavádzania je zaneprázdnená"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Spúšťací oddiel sa nenašiel, alebo je pripojený len na čítanie"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Záznamy o zavádzaní sa nezhodujú o nastavení tlmenia"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Záznamy o zavádzaní neuvádzajú tlmenia procesora"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Spustené jadro bolo spustené bez nastavenia zmiernenia"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Záznamy o zavádzaní sa nezhodujú o štartovacej ponuke"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Záznamy spustenia boli zapísané skôr, ako sa dala skryť ponuka"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Záznamy o zavádzaní nezapísali nastavenie štartovacej ponuky"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Na zavádzacom oddiele sa nenašli žiadne zavádzacie položky"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Zariadenie neprijalo prenos"
+
 msgid "This boot loader has no menu to show"
 msgstr "Tento zavádzač nemá ponuku na zobrazenie"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Zariadenie neprijalo prenos"
+
+msgid "The boot partition is missing"
+msgstr "Chýba zavádzací oddiel"
 
 msgid "Monitor worker is unavailable"
 msgstr "Proces monitora nie je dostupný"
@@ -4474,6 +5048,9 @@ msgstr "Pracovný proces monitora zlyhal"
 msgid "Invalid monitor worker response"
 msgstr "Neplatná odpoveď procesu monitora"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor neodpovedal včas"
+
 msgid "Monitor hardware access requires root"
 msgstr "Prístup k hardvéru monitora vyžaduje root"
 
@@ -4482,6 +5059,13 @@ msgstr "Neplatná požiadavka monitora"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor vrátil neplatný rozsah jasu"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor nevrátil úplný zoznam možností. Bežné ovládacie prvky sa skontrolujú "
+"priamo."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor pre túto funkciu neposkytuje zapisovateľné ovládanie"
@@ -4509,6 +5093,9 @@ msgstr "Operácia ovládača už prebieha"
 
 msgid "PC setup is not pending"
 msgstr "Nastavenie PC nečaká"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Profil monitora sa nepodarilo prečítať"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Príprava NVIDIA initramfs vyžaduje root na x86_64"
@@ -4540,11 +5127,26 @@ msgstr "Záznamy zavádzania nevyzerajú ako konfigurácia UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Generátor zavádzacej ponuky nevytvoril žiadne položky"
 
+msgid "The package database is unreadable"
+msgstr "Databáza balíkov je nečitateľná"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Zavádzacia položka NVIDIA Standard sa nenašla"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Zavádzacie položky NVIDIA obsahujú neplatný cieľ odomknutia GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modul odomknutia GPU je neaktívny"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modul odomknutia GPU sa nenačítal"
+
+msgid "The kernel log could not be read"
+msgstr "Záznamy zavádzania sa nepodarilo načítať."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Jadro nenahlásilo odomknutie pre tento GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Pre túto operáciu nie je definované pravidlo autorizácie"
@@ -4554,6 +5156,9 @@ msgstr "Autorizácia správcu bola zamietnutá alebo zrušená"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systémová služba musí byť aktivovaná cez D-Bus ako root"
+
+msgid "Request too large or service busy"
+msgstr "Príliš veľká požiadavka"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Pred nastavením hodín vypnite automatický čas"
@@ -4573,6 +5178,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Neznáma operácia"
+
+msgid "System worker failed"
+msgstr "Systémový proces zlyhal"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Vyberte nainštalované časové pásmo IANA"
@@ -4752,6 +5360,9 @@ msgstr "Zapnúť alebo vypnúť Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Na zmenu napájania Bluetooth je potrebné oprávnenie."
+
+#~ msgid "Service "
+#~ msgstr "Zastaviť službu"
 
 #~ msgid "Add Device…"
 #~ msgstr "Pridať zariadenie…"

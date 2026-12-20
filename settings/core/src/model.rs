@@ -184,21 +184,27 @@ pub enum BluetoothControlError {
 impl std::fmt::Display for BluetoothControlError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
-            Self::MissingSdpTool => "Bluetooth service lookup requires sdptool",
-            Self::ServiceLookup => "Bluetooth service lookup failed",
-            Self::MissingChannel => "Device did not advertise a control channel",
-            Self::MissingService => "Required Bluetooth service unavailable",
-            Self::MissingCharacteristic => "Required Bluetooth characteristic unavailable",
-            Self::InputUnavailable => "Bluetooth input device is not ready or accessible",
-            Self::ResponseTimeout => "Timed out waiting for the device to respond",
-            Self::IncompatibleResponse => "Unrecognized device response or unsupported firmware",
-            Self::Adapter => "Bluetooth adapter unavailable for controls",
-            Self::Socket => "Could not open a Bluetooth control socket",
-            Self::ChannelBusy => "Device control channel is busy",
-            Self::ChannelConnect => "Could not connect to the device control channel",
-            Self::StatusTimeout => "Timed out waiting for earbud status",
-            Self::InvalidStatus => "No valid earbud status received",
-            Self::Unconfirmed => "Earbuds did not confirm the change",
+            Self::MissingSdpTool => crate::mark("Bluetooth service lookup requires sdptool"),
+            Self::ServiceLookup => crate::mark("Bluetooth service lookup failed"),
+            Self::MissingChannel => crate::mark("Device did not advertise a control channel"),
+            Self::MissingService => crate::mark("Required Bluetooth service unavailable"),
+            Self::MissingCharacteristic => {
+                crate::mark("Required Bluetooth characteristic unavailable")
+            }
+            Self::InputUnavailable => {
+                crate::mark("Bluetooth input device is not ready or accessible")
+            }
+            Self::ResponseTimeout => crate::mark("Timed out waiting for the device to respond"),
+            Self::IncompatibleResponse => {
+                crate::mark("Unrecognized device response or unsupported firmware")
+            }
+            Self::Adapter => crate::mark("Bluetooth adapter unavailable for controls"),
+            Self::Socket => crate::mark("Could not open a Bluetooth control socket"),
+            Self::ChannelBusy => crate::mark("Device control channel is busy"),
+            Self::ChannelConnect => crate::mark("Could not connect to the device control channel"),
+            Self::StatusTimeout => crate::mark("Timed out waiting for earbud status"),
+            Self::InvalidStatus => crate::mark("No valid earbud status received"),
+            Self::Unconfirmed => crate::mark("Earbuds did not confirm the change"),
         })
     }
 }
@@ -2033,7 +2039,7 @@ impl Default for Boot {
             configured: Mitigations::Off,
             applied: None,
             reboot_required: false,
-            reason: "Boot configuration has not been read yet".into(),
+            reason: crate::mark("Boot configuration has not been read yet").into(),
             menu: BootMenuState::default(),
         }
     }
@@ -2057,7 +2063,7 @@ impl Default for BootMenuState {
         Self {
             available: false,
             configured: BootMenu::Menu,
-            reason: "Boot configuration has not been read yet".into(),
+            reason: crate::mark("Boot configuration has not been read yet").into(),
         }
     }
 }

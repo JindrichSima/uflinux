@@ -72,6 +72,9 @@ msgstr "UEFI fariabelen binne net beskikber"
 msgid "Preparing storage"
 msgstr "Opslach foarbereidzje"
 
+msgid "Invalid home path"
+msgstr "Unjildich thúspaad"
+
 msgid "Invalid target path"
 msgstr "Unjildich teikenpad"
 
@@ -227,6 +230,9 @@ msgstr "Unjildich wachtwurd"
 
 msgid "Could not inspect disks."
 msgstr "Koene de skijven net ûndersykje."
+
+msgid "Incompatible installer backend"
+msgstr "De ynstallaasjebakend is net kompatibel"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Ynstallaasje mislearre. It doel is miskien net folslein."
@@ -974,6 +980,9 @@ msgstr ""
 "Nei it bewarjen, sken en ferbin mei de ferbininglist. ConnMan behearket de "
 "ferbining; iwd lit it beskerme profiel lêze."
 
+msgid "Invalid Settings reply"
+msgstr "Ongeldich antwurd fan Instellings"
+
 msgid "Cannot encode system operation"
 msgstr "De konfiguraasje kin net lêzen wurde"
 
@@ -994,6 +1003,10 @@ msgstr "Unjildige list mei VPN-ferbiningen"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Unjildige list mei VPN-ferbiningen"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Gjin Wi-Fi-apparaat beskikber. Kontrolearje de hardware-skeakel of firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Skeakelje Wi-Fi yn foar it sykjen"
@@ -1025,6 +1038,51 @@ msgstr "Gjin ien ferbûn skerm hat in brûkbere modus"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ofstannen tusken finsters moatte tusken 0 en 128 pixels wêze"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Sykje nei Bluetooth-tsjinsten fereasket sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "It Bluetooth-apparaat is net mear beskikber"
+
+msgid "Device did not advertise a control channel"
+msgstr "It apparaat hat de wiziging net befêstige."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth is net beskikber"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth is net beskikber"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "It Bluetooth-apparaat is net mear beskikber"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Tiid ferrûn by wachtsjen op antwurd fan it apparaat"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Gjin werkenber apparaatantwurd"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth is net beskikber"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth-kontrôle wurdt net stipe"
+
+msgid "Device control channel is busy"
+msgstr "Apparaatbestjoeren is ferrûn"
+
+msgid "Could not connect to the device control channel"
+msgstr "Kin net ferbine mei it regelkanaal fan it apparaat"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Tiid ferrûn by wachtsjen op status fan eardopkes"
+
+msgid "No valid earbud status received"
+msgstr "Gjin jildige status fan de eardopkes ûntfongen"
+
+msgid "Earbuds did not confirm the change"
+msgstr "It apparaat hat de wiziging net befêstige."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Kies enerzjybesparring, balansearre of prestaasje"
 
@@ -1037,16 +1095,65 @@ msgstr "Kies toane of ferstopje foar it opstartmenu"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Kies boot_menu menu of hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Opstartkonfiguraasje is beset"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf net beskikber"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Ferburgen netwur net fûn. Kontrolearje de namme, it signaal en de radiostân en sykje dan opnij."
+msgstr ""
+"Ferburgen netwur net fûn. Kontrolearje de namme, it signaal en de radiostân "
+"en sykje dan opnij."
 
 msgid "VPN is unavailable"
 msgstr "Audio is net beskikber"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · beheinde ferbining"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Ferbine mei {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio net beskikber"
+
+msgid "Sound muted"
+msgstr "Lûd"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Folume {volume}%"
+
+msgid "External power"
+msgstr "Eksterne stroom"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batterij {percent}% · opladen"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batterij {percent}% · ûntladen"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batterij {percent}% · folslein opladen"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batterij {percent}% · laadt net"
+
+msgid "Battery level unavailable"
+msgstr "Batterynivo net beskikber"
 
 msgid "Incomplete split"
 msgstr "Unfolsleine ferdieling"
@@ -1062,6 +1169,30 @@ msgstr "In yndieling kin maksimaal 12 tegels hawwe"
 
 msgid "Unexpected extra tiles"
 msgstr "Unferwachte oertallige tegels"
+
+msgid "Halves"
+msgstr "Hichten"
+
+msgid "Wide left"
+msgstr "Breid lofts"
+
+msgid "Wide right"
+msgstr "Boppe-rjochts"
+
+msgid "Thirds"
+msgstr "Treden"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Printers"
+
+msgid "Stacked right"
+msgstr "Stapele rjochts"
+
+msgid "Stacked left"
+msgstr "Standert fan de efterkant"
 
 msgid "Invalid activation sensitivity"
 msgstr "Unjildige aktivaasjegefoelichheid"
@@ -1214,11 +1345,42 @@ msgstr "Gjin VPN-aksje"
 msgid "Boot configuration is busy"
 msgstr "Opstartkonfiguraasje is beset"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "De bootpartysje is net fûn, of is allinnich-lêzen keppeld"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "De bootfermeldingen binne it net iens oer de ferminderings-ynstelling"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "De bootfermeldingen neame gjin CPU-ferminderingen"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "De draaiende kernel waard start sûnder ynstelling foar fermindering"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "De bootfermeldingen binne it net iens oer it bootmenu"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"De bootfermeldingen skreaun waarden foardat it menu ferburgen wurde koe"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "De bootfermeldingen registrearje gjin bootmenu-ynstelling"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Gjin opstartfermeldingen fûn op it opstartpartisje"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "It apparaat hat de oerdracht net akseptearre"
+
 msgid "This boot loader has no menu to show"
 msgstr "Dizze opstartlader hat gjin menu om te toanen"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "It apparaat hat de oerdracht net akseptearre"
+
+msgid "The boot partition is missing"
+msgstr "It bootpartisje ûntbrekt"
 
 msgid "Monitor worker is unavailable"
 msgstr "Skermproses mislearre"
@@ -1235,6 +1397,9 @@ msgstr "Skermproses mislearre"
 msgid "Invalid monitor worker response"
 msgstr "Unjildich autentikaasjeantwurd"
 
+msgid "The monitor did not respond in time"
+msgstr "It skerm antwurde net op tiid"
+
 msgid "Monitor hardware access requires root"
 msgstr "Tagong ta skermhardware fereasket root"
 
@@ -1243,6 +1408,13 @@ msgstr "Unjildige modus"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "It skerm joech in ûnjildich helderberik werom"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"It skerm joech de folsleine list mei mooglikheden net werom. Gewoane "
+"regelaars wurde direkt kontrolearre."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "It skerm jout gjin skriuwbere betsjinning foar dizze funksje"
@@ -1270,6 +1442,9 @@ msgstr "De ynstellingentsjinner rint al"
 
 msgid "PC setup is not pending"
 msgstr "PC-ynstelling is net yn de wacht"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "It monitorprofyl koe net lizen wurde"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "It tarieden fan it NVIDIA initramfs fereasket root op x86_64"
@@ -1302,12 +1477,27 @@ msgstr "De bootyngongen lykje net op in UFlinux-konfiguraasje"
 msgid "The boot menu generator produced no entries"
 msgstr "De generator fan it opstartmenu hat gjin fermeldingen oplevere"
 
+msgid "The package database is unreadable"
+msgstr "De pakketdatabase is ûnlêsber"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "De NVIDIA Standard-opstartfermelding koe net fûn wurde"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "De NVIDIA-opstartfermeldingen befetsje in ûnjildich doel foar GPU-ûntsluting"
+
+msgid "The GPU unlock module is inactive"
+msgstr "It GPU-ûntslutingsmodule is ynaktyf"
+
+msgid "The GPU unlock module did not load"
+msgstr "It GPU-ûntslutingsmodule is net laden"
+
+msgid "The kernel log could not be read"
+msgstr "De bootyngongen koene net lêzen wurde."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "De kernel meldde gjin ûntsluting foar dizze GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Foar dizze aksje is gjin autorisaasjeregel definiearre"
@@ -1317,6 +1507,15 @@ msgstr "Beheardertoeferking is wegere of annulearre"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "De systeemtsjinner moat as root fia D-Bus aktyfearre wurde"
+
+msgid "Invalid request"
+msgstr "Ongeldich fersyk"
+
+msgid "Request too large or service busy"
+msgstr "Fersyk te grut"
+
+msgid "Unknown typed operation"
+msgstr "Unbekend typearre bewurking"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Skeakelje automatyske tiid út foardat jo de klok ynstelle"
@@ -1336,6 +1535,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Unbekende operaasje"
+
+msgid "System worker failed"
+msgstr "Systeemworker is mislearre"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Kies in ynstallearre IANA-tiidsône"
@@ -1446,9 +1648,6 @@ msgstr "UFlinux op dizze kompjûter ynstallearje"
 
 #~ msgid "Refresh"
 #~ msgstr "Fernije"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "De opstartpartysje moat FAT32 wêze"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC fereasket in PReP opstartpartysje"

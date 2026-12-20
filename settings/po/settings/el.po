@@ -642,6 +642,9 @@ msgstr "Λογισμικό"
 msgid "Graphics"
 msgstr "Γραφικά"
 
+msgid "Distribution"
+msgstr "Διανομή"
+
 msgid "Distribution version"
 msgstr "Έκδοση διανομής"
 
@@ -1310,6 +1313,51 @@ msgstr "Αναζήτηση ρυθμίσεων"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Τα κενά παραθύρων πρέπει να είναι μεταξύ 0 και 128 εικονοστοιχείων"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Η αναζήτηση υπηρεσιών Bluetooth απαιτεί το sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Η συσκευή Bluetooth δεν είναι πλέον διαθέσιμη"
+
+msgid "Device did not advertise a control channel"
+msgstr "Η συσκευή δεν επιβεβαίωσε την αλλαγή."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Το Bluetooth δεν είναι διαθέσιμο"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Το Bluetooth δεν είναι διαθέσιμο"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Η συσκευή Bluetooth δεν είναι πλέον διαθέσιμη"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Λήξη χρονικού ορίου αναμονής απόκρισης συσκευής"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Δεν αναγνωρίστηκε απάντηση από τη συσκευή"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Το Bluetooth δεν είναι διαθέσιμο"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Μη υποστηριζόμενος έλεγχος Bluetooth"
+
+msgid "Device control channel is busy"
+msgstr "Λήξη χρονικού ορίου ελέγχων συσκευής"
+
+msgid "Could not connect to the device control channel"
+msgstr "Δεν ήταν δυνατή η σύνδεση στο κανάλι ελέγχου της συσκευής"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Λήξη χρονικού ορίου αναμονής κατάστασης ακουστικών"
+
+msgid "No valid earbud status received"
+msgstr "Δεν ελήφθη έγκυρη κατάσταση ακουστικών"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Η συσκευή δεν επιβεβαίωσε την αλλαγή."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1439,6 +1487,9 @@ msgstr "Επιλέξτε εμφάνιση ή απόκρυψη του μενού 
 msgid "Choose boot_menu menu or hidden"
 msgstr "Επιλέξτε menu ή hidden για το boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Η διαμόρφωση εκκίνησης είναι απασχολημένη"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Επανεκκίνηση"
@@ -1448,6 +1499,9 @@ msgstr "Τερματισμός"
 
 msgid "Cannot encode system operation"
 msgstr "Δεν είναι δυνατή η κωδικοποίηση της συστηματικής λειτουργίας"
+
+msgid "Invalid system reply"
+msgstr "Μη έγκυρη απάντηση συστήματος"
 
 msgid "This Computer"
 msgstr "Αυτός ο υπολογιστής"
@@ -1485,14 +1539,23 @@ msgstr "Παρουσίαση OpenDocument"
 msgid "Request too large"
 msgstr "Ζήτηση πολύ μεγάλη"
 
+msgid "Invalid typed system request"
+msgstr "Μη έγκυρο πληκτρολογημένο αίτημα συστήματος"
+
 msgid "Missing value"
 msgstr "Λείπει τιμή"
+
+msgid "Invalid value"
+msgstr "Μη έγκυρη τιμή"
 
 msgid "Choose on or off"
 msgstr "Επιλέξτε ενεργοποίηση ή απενεργοποίηση"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Ορίστε μια διαδρομή συσκευής Bluetooth"
+
+msgid "Invalid state"
+msgstr "Μη έγκυρη κατάσταση"
 
 msgid "Missing control"
 msgstr "Λείπει έλεγχος"
@@ -1513,6 +1576,9 @@ msgstr "Χρήση: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Χρήση: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Μη έγκυρο πληκτρολογημένο αίτημα"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1526,6 +1592,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Δεν είναι διαθέσιμη συνεδρία D-Bus χρήστη"
+
+msgid "Applications could not be loaded"
+msgstr "Δεν ήταν δυνατή η φόρτωση των εφαρμογών"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3417,8 +3486,14 @@ msgstr "Η πηγή ξεπερνά το όριο προεπισκόπησης σ
 msgid "Unsupported capture format"
 msgstr "Μη υποστηριζόμενη μορφή λήψης"
 
+msgid "Capture stopped"
+msgstr "Η αποτύπωση σταμάτησε"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Δεν είναι δυνατή η δέσμευση ενδιάμεσης μνήμης αποτύπωσης"
+
+msgid "Capture failed"
+msgstr "Η αποτύπωση απέτυχε"
 
 msgid "Cannot map capture buffer"
 msgstr "Δεν είναι δυνατή η αντιστοίχιση ενδιάμεσης μνήμης αποτύπωσης"
@@ -3481,9 +3556,6 @@ msgstr "Σύρσιμο στη γραμμή εργασιών"
 
 msgid "Open containing folder"
 msgstr "Άνοιγμα περιέχοντος φακέλου"
-
-msgid "Applications could not be loaded"
-msgstr "Δεν ήταν δυνατή η φόρτωση των εφαρμογών"
 
 msgid "Searching…"
 msgstr "Αναζήτηση…"
@@ -3564,6 +3636,21 @@ msgstr "Ο διαχειριστής συνεδριών δεν είναι δια�
 msgid "Action could not be completed"
 msgstr "Η ενέργεια δεν ολοκληρώθηκε"
 
+msgid "Bass Up"
+msgstr "Μπάσα πάνω"
+
+msgid "Bass Off"
+msgstr "Μπάσα ανενεργά"
+
+msgid "Voice"
+msgstr "Φωνή"
+
+msgid "Heavy"
+msgstr "Βαρύ"
+
+msgid "Classic"
+msgstr "Κλασικά"
+
 msgid "Invalid address"
 msgstr "Μη έγκυρη διεύθυνση"
 
@@ -3576,6 +3663,65 @@ msgstr "Δεν υπάρχει αντίστοιχο μήνυμα Samsung"
 msgid "No recognized device response"
 msgstr "Δεν αναγνωρίστηκε απάντηση από τη συσκευή"
 
+msgid "Left"
+msgstr "Αριστερά"
+
+msgid "Right"
+msgstr "Δεξιά"
+
+msgid "Case"
+msgstr "Θήκη"
+
+msgid "Bass boost"
+msgstr "Ενίσχυση μπάσων"
+
+msgid "Smooth"
+msgstr "Ομαλά"
+
+msgid "Clear"
+msgstr "Καθαρός"
+
+msgid "Treble boost"
+msgstr "Ενίσχυση οξέων"
+
+msgid "Custom"
+msgstr "Προσαρμοσμένη"
+
+msgid "Noise control with one earbud"
+msgstr "Έλεγχος θορύβου με ένα ακουστικό"
+
+msgid "Ambient level"
+msgstr "Επίπεδο περιβάλλοντος"
+
+msgid "Voice detect"
+msgstr "Ανίχνευση φωνής"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Συνέχιση μετά από"
+
+msgid "Pause when removed"
+msgstr "Παύση κατά την αφαίρεση"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Ανίχνευση σειρήνας"
+
+msgid "Ambient sound during calls"
+msgstr "Περιβαλλοντικός ήχος κατά τις κλήσεις"
+
+msgid "Calls"
+msgstr "Κλήσεις"
+
+msgid "Seamless connection"
+msgstr "Άορρη σύνδεση"
+
+msgid "General"
+msgstr "Γενικά"
+
+msgid "Neck stretch reminder"
+msgstr "Υπενθύμιση διατάσεων λαιμού"
+
 msgid "Firmware"
 msgstr "Υλικολογισμικό"
 
@@ -3587,6 +3733,9 @@ msgstr "Μη υποστηριζόμενη εντολή"
 
 msgid "Unsupported value"
 msgstr "Μη υποστηριζόμενη τιμή"
+
+msgid "Sound through"
+msgstr "Έξοδος ήχου μέσω"
 
 msgid "Battery read rejected"
 msgstr "Η ανάγνωση μπαταρίας απορρίφθηκε"
@@ -3603,14 +3752,66 @@ msgstr "Περιβάλλον"
 msgid "Active noise filter"
 msgstr "Ενεργό φίλτρο θορύβου"
 
+msgid "Earbud battery"
+msgstr "Μπαταρία ακουστικών"
+
 msgid "earbud"
 msgstr "ακουστικό"
 
 msgid "Unknown codec"
 msgstr "Άγνωστος κωδικοποιητής"
 
+msgid "Automatic ear detection"
+msgstr "Αυτόματη ανίχνευση αυτιού"
+
+msgid "Noise control with one AirPod"
+msgstr "Έλεγχος θορύβου με ένα AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Σύρετε για αλλαγή έντασης"
+
+msgid "Personalized volume"
+msgstr "Προσωπική ένταση"
+
+msgid "Conversation awareness"
+msgstr "Συνείδηση ομιλίας"
+
+msgid "Adaptive"
+msgstr "Προσαρμοστικό"
+
 msgid "Noise control"
 msgstr "Έλεγχος θορύβου"
+
+msgid "Press speed"
+msgstr "Ταχύτητα πατήματος"
+
+msgid "Default"
+msgstr "Προεπιλογή"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Πιο αργά"
+
+msgid "Slowest"
+msgstr "Πιο αργό"
+
+msgid "Hold duration"
+msgstr "Διάρκεια πατήματος"
+
+msgid "Shorter"
+msgstr "Πιο μικρό"
+
+msgid "Shortest"
+msgstr "Το μικρότερο"
+
+msgid "Swipe length"
+msgstr "Μήκος συρόμενης κίνησης"
+
+msgid "Longer"
+msgstr "Πιο μεγάλο"
+
+msgid "Longest"
+msgstr "Το μεγαλύτερο"
 
 msgid "Adaptive reduction"
 msgstr "Προσαρμοστική μείωση"
@@ -3621,11 +3822,83 @@ msgstr "Μη υποστηριζόμενη ρύθμιση"
 msgid "Unknown control"
 msgstr "Άγνωστος έλεγχος"
 
+msgid "Quiet"
+msgstr "Σιωπή"
+
+msgid "Aware"
+msgstr "Εγρήγορση"
+
 msgid "Listening mode"
 msgstr "Λειτουργία ακρόασης"
 
+msgid "Never"
+msgstr "Ποτέ"
+
+msgid "1 hour"
+msgstr "1 ώρα"
+
+msgid "Still"
+msgstr "Ακίνητα"
+
+msgid "Voice prompts"
+msgstr "Φωνητικές εκφωνήσεις"
+
+msgid "Standby timer"
+msgstr "Χρονοδιακόπτης αναμονής"
+
+msgid "Multipoint"
+msgstr "Πολλαπλά σημεία"
+
+msgid "Immersive audio"
+msgstr "Ήχος εμβύθισης"
+
+msgid "Touch controls"
+msgstr "Χειριστές αφής"
+
+msgid "Single pinch"
+msgstr "Μία πίεση"
+
+msgid "Double pinch"
+msgstr "Διπλό πάτημα"
+
+msgid "Triple pinch"
+msgstr "Τριπλό πάτημα"
+
+msgid "Pinch and hold"
+msgstr "Πίεση και παραμονή"
+
+msgid "Double pinch during calls"
+msgstr "Διπλό πάτημα κατά τις κλήσεις"
+
+msgid "Hold during calls"
+msgstr "Παραμονή κατά τις κλήσεις"
+
+msgid "Volume swipe"
+msgstr "Σύρσιμο έντασης"
+
+msgid "Gestures"
+msgstr "Χειρονομίες"
+
+msgid "360 audio"
+msgstr "Ήχος 360"
+
+msgid "Head tracking"
+msgstr "Παρακολούθηση κεφαλής"
+
+msgid "Voice boost"
+msgstr "Ενίσχυση φωνής"
+
+msgid "Volume normalization"
+msgstr "Εξομάλυνση έντασης"
+
 msgid "Ear tip fit"
 msgstr "Εφαρμογή άκρου ακουστικού"
+
+msgid "Left fit"
+msgstr "Αριστερή εφαρμογή"
+
+msgid "Right fit"
+msgstr "Δεξιά εφαρμογή"
 
 msgid "Adjust tip"
 msgstr "Ρύθμιση άκρου"
@@ -3637,8 +3910,20 @@ msgstr "Καλή"
 msgid "Test failed"
 msgstr "Η δοκιμή απέτυχε"
 
+msgid "Ring briefly"
+msgstr "Σύντομος ήχος κλήσης"
+
+msgid "Stop"
+msgstr "Διακοπή"
+
 msgid "Find earbuds"
 msgstr "Εύρεση ακουστικών"
+
+msgid "Low latency"
+msgstr "Χαμηλή λανθάνουσα καθυστέρηση"
+
+msgid "Spatial audio"
+msgstr "Χωρικός ήχος"
 
 msgid "Malformed GATT tree"
 msgstr "Δέντρο GATT με εσφαλμένη δομή"
@@ -3689,6 +3974,15 @@ msgstr "Μπαταρία ρολογιού"
 msgid "Speaker battery"
 msgstr "Μπαταρία ηχείου"
 
+msgid "Main"
+msgstr "Κανονικά"
+
+msgid "Bass Boost"
+msgstr "Ενίσχυση μπάσων"
+
+msgid "Flat"
+msgstr "Ισορροπημένα"
+
 msgid "Unknown preset"
 msgstr "Άγνωστη προεπιλογή"
 
@@ -3698,11 +3992,23 @@ msgstr "Ισοσταθμιστής"
 msgid "Supported"
 msgstr "Υποστηρίζεται"
 
+msgid "Ring"
+msgstr "Κουδούνισμα"
+
 msgid "Find device"
 msgstr "Εύρεση συσκευής"
 
+msgid "Sync"
+msgstr "Συγχρονισμός"
+
 msgid "Watch time"
 msgstr "Ώρα ρολογιού"
+
+msgid "Model"
+msgstr "Μοντέλο"
+
+msgid "Manufacturer"
+msgstr "Κατασκευαστής"
 
 msgid "HID++ request timed out"
 msgstr "Λήξη χρονικού ορίου αιτήματος HID++"
@@ -3723,17 +4029,89 @@ msgstr "Το DPI απορρίφθηκε"
 msgid "Pointer DPI"
 msgstr "DPI δείκτη"
 
+msgid "Middle"
+msgstr "Μεσαίο"
+
+msgid "Forward"
+msgstr "Μπροστά"
+
 msgid "Unavailable mapping"
 msgstr "Μη διαθέσιμη αντιστοίχιση"
 
 msgid "Unsupported mapping"
 msgstr "Μη υποστηριζόμενη αντιστοίχιση"
 
+msgid "Mouse buttons"
+msgstr "Κουμπιά ποντικιού"
+
+msgid "High-resolution scrolling"
+msgstr "Κύλιση υψηλής ανάλυσης"
+
+msgid "Horizontal scrolling"
+msgstr "Οριζόντια κύλιση"
+
+msgid "Multi-touch"
+msgstr "Πολλαφή αφή"
+
+msgid "Pressure"
+msgstr "Πίεση"
+
+msgid "Volume keys"
+msgstr "Κουμπιά έντασης"
+
+msgid "Playback keys"
+msgstr "Πλήτρα αναπαραγωγής"
+
+msgid "Side buttons"
+msgstr "Πλευρικά κουμπιά"
+
+msgid "Guide button"
+msgstr "Κουμπί Guide"
+
+msgid "Stick clicks"
+msgstr "Κλικ αναλογικών μοχλών"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Αναλογικοί μοχλοί"
+
+msgid "Test"
+msgstr "Δοκιμή"
+
 msgid "Vibration"
 msgstr "Δόνηση"
 
+msgid "Axis sample"
+msgstr "Δείγμα άξονα"
+
 msgid "Input features"
 msgstr "Λειτουργίες εισόδου"
+
+msgid "Blue"
+msgstr "Μπλε"
+
+msgid "Mint"
+msgstr "Μέντα"
+
+msgid "Purple"
+msgstr "Μωβ"
+
+msgid "Amber"
+msgstr "Κεχριμπαρί"
+
+msgid "Red"
+msgstr "Κόκκινο"
+
+msgid "Release"
+msgstr "Χαλαρό"
+
+msgid "Light"
+msgstr "Φωτεινό"
+
+msgid "Firm"
+msgstr "Στερεό"
 
 msgid "Unsupported color"
 msgstr "Μη υποστηριζόμενο χρώμα"
@@ -3750,11 +4128,17 @@ msgstr "Ρύθμιση φωτεινής μπάρας"
 msgid "Set trigger resistance"
 msgstr "Ρύθμιση αντίστασης σκανδάλης"
 
+msgid "Controller"
+msgstr "Χειριστήριο"
+
 msgid "Invalid button order"
 msgstr "Μη έγκυρη σειρά κουμπιών"
 
 msgid "No buttons"
 msgstr "Δεν υπάρχουν κουμπιά"
+
+msgid "Swap"
+msgstr "Εναλλαγή"
 
 msgid "South and east buttons"
 msgstr "Κουμπιά νότου και ανατολής"
@@ -3767,6 +4151,9 @@ msgstr "Απελευθερώστε τους μοχλούς πριν το κεν�
 
 msgid "Release sticks first"
 msgstr "Απελευθερώστε πρώτα τα χειριστήρια"
+
+msgid "Linux joystick applications"
+msgstr "Εφαρμογές χειριστηρίων παιχνιδιών Linux"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3805,8 +4192,18 @@ msgstr "Δεν είναι δυνατή η αρχικοποίηση του βρό
 msgid "Cannot initialize audio client"
 msgstr "Δεν είναι δυνατή η αρχικοποίηση του πελάτη ήχου"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Η σύνδεση ήχου απέτυχε"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Ο διακομιστής ήχου δεν επιβεβαίωσε αυτήν την αλλαγή"
+
+msgid "No default audio input"
+msgstr "Καμία προεπιλεγμένη είσοδος ήχου"
+
+msgid "No default audio output"
+msgstr "Καμία προεπιλεγμένη έξοδος ήχου"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Ο ήχος PipeWire δεν είναι διαθέσιμος"
@@ -3847,11 +4244,20 @@ msgstr "Δεν υπάρχει αντίστοιχη συσκευή ήχου"
 msgid "Invalid BlueZ object list"
 msgstr "Μη έγκυρη λίστα αντικειμένων BlueZ"
 
+msgid "Low Bluetooth battery"
+msgstr "Χαμηλή μπαταρία Bluetooth"
+
+msgid "Bluetooth device"
+msgstr "Συσκευή Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Το Bluetooth είναι απενεργοποιημένο"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Ενεργοποιήστε το Bluetooth πριν την αναζήτηση"
+
+msgid "Scan cancelled"
+msgstr "Η σάρωση ακυρώθηκε"
 
 msgid "No pending pairing"
 msgstr "Δεν υπάρχει εκκρεμής σύζευξη"
@@ -3950,6 +4356,15 @@ msgstr "Η λειτουργία οθόνης εξαφανίστηκε"
 msgid "Invalid display orientation"
 msgstr "Μη έγκυρος προσανατολισμός οθόνης"
 
+msgid "Output management ended"
+msgstr "Η διαχείριση εξόδων ολοκληρώθηκε"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Ο οδηγός οθόνης απέρριψε αυτή τη λειτουργία, κλίμακα ή ρύθμιση VRR"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Οι οθόνες άλλαξαν κατά την εφαρμογή· ανανεώστε και δοκιμάστε ξανά"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Το βοηθητικό πρόγραμμα NVIDIA ανέφερε μη αναγνώσιμη κατάσταση"
 
@@ -3968,6 +4383,9 @@ msgstr "Δεν είναι δυνατή η κωδικοποίηση της λει
 msgid "Invalid printing system response"
 msgstr "Μη έγκυρη απάντηση του συστήματος εκτύπωσης"
 
+msgid "The broker reported an unreadable state"
+msgstr "Ο μεσίτης ανέφερε μη αναγνώσιμη κατάσταση"
+
 msgid "The RDS broker is not reachable"
 msgstr "Ο μεσίτης RDS δεν είναι προσβάσιμος"
 
@@ -3979,6 +4397,9 @@ msgstr "Η απάντηση του μεσίτη είναι πολύ μεγάλη
 
 msgid "The broker sent an unreadable reply"
 msgstr "Ο μεσίτης έστειλε μη αναγνώσιμη απάντηση"
+
+msgid "The broker refused the request"
+msgstr "Ο μεσίτης απέρριψε το αίτημα"
 
 msgid "Unsupported broker operation"
 msgstr "Μη υποστηριζόμενη λειτουργία μεσίτη"
@@ -4007,8 +4428,17 @@ msgstr "Άγνωστο αναγνωριστικό συνεδρίας"
 msgid "A user login session is required"
 msgstr "Απαιτείται συνεδρία σύνδεσης χρήστη"
 
+msgid "Invalid request"
+msgstr "Μη έγκυρο αίτημα"
+
+msgid "Unknown typed operation"
+msgstr "Άγνωστη πληκτρολογημένη λειτουργία"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Μια αλλαγή της υπηρεσίας Moonlight είναι ήδη σε εξέλιξη"
+
+msgid "Wolf did not become ready in time"
+msgstr "Το Wolf δεν έγινε έγκαιρα έτοιμο"
 
 msgid "Invalid monitor inventory"
 msgstr "Μη έγκυρη καταγραφή οθονών"
@@ -4049,6 +4479,13 @@ msgstr "Μη έγκυρη κατάσταση εκτύπωσης"
 msgid "Invalid NVIDIA state"
 msgstr "Μη έγκυρη κατάσταση NVIDIA"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Η φωτεινότητα εξωτερικής οθόνης δεν είναι διαθέσιμη. Απαιτείται ενεργή "
+"τοπική συνεδρία και υποστήριξη DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Μη έγκυρη κατάσταση εκκίνησης"
 
@@ -4073,6 +4510,9 @@ msgstr "Η διαχείριση εξόδου δεν είναι διαθέσιμ�
 msgid "Pila supports SDR output only"
 msgstr "Το Pila υποστηρίζει μόνο έξοδο SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Η εφαρμογή που ζήτησε έκλεισε· η αλλαγή οθόνης αναιρέθηκε"
+
 msgid "Output management disappeared"
 msgstr "Η διαχείριση εξόδου εξαφανίστηκε"
 
@@ -4096,6 +4536,15 @@ msgstr "Η ταπετσαρία ξεπερνά το όριο 16 megapixel"
 
 msgid "Wallpaper worker failed"
 msgstr "Η υποδιεργασία ταπετσαρίας απέτυχε"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Εισάγετε το PIN που εμφανίζεται στη συσκευή"
+
+msgid "Enter the six-digit passkey"
+msgstr "Εισάγετε το εξαψήφιο κλειδί"
+
+msgid "Allow this device to pair?"
+msgstr "Να επιτραπεί η σύζευξη αυτής της συσκευής;"
 
 msgid "Pairing request expired"
 msgstr "Το αίτημα σύζευξης έληξε"
@@ -4185,6 +4634,24 @@ msgstr "Η ημερομηνία δεν είναι διαθέσιμη"
 msgid "Time unavailable"
 msgstr "Η ώρα δεν είναι διαθέσιμη"
 
+msgid "Could not save the received file"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του παραληφθέντος αρχείου"
+
+msgid "Not accepting this file"
+msgstr "Το αρχείο δεν γίνεται αποδεκτό"
+
+msgid "Bluetooth file request"
+msgstr "Αίτημα αρχείου Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Ανοίξτε το Bluetooth για να αποδεχτείτε ή να απορρίψετε το αρχείο."
+
+msgid "File transfer complete"
+msgstr "Η μεταφορά αρχείου ολοκληρώθηκε"
+
+msgid "File transfer failed"
+msgstr "Η μεταφορά αρχείου απέτυχε"
+
 msgid "Unknown sender"
 msgstr "Άγνωστος αποστολέας"
 
@@ -4266,6 +4733,9 @@ msgstr "λείπει το κριτήριο αντιστοίχισης παραθ
 msgid "unsupported decoration"
 msgstr "μη υποστηριζόμενη διακόσμηση"
 
+msgid "Invalid Settings reply"
+msgstr "Μη έγκυρη απάντηση των Ρυθμίσεων"
+
 msgid "Invalid system response"
 msgstr "Μη έγκυρη απάντηση συστήματος"
 
@@ -4283,6 +4753,11 @@ msgstr "Μη έγκυρη λίστα τεχνολογιών ConnMan"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Μη έγκυρη λίστα συνδέσεων ConnMan"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Δεν υπάρχει διαθέσιμη συσκευή Wi-Fi. Ελέγξτε τον διακόπτη υλικού ή το "
+"υλικολογισμικό."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Ενεργοποιήστε το Wi-Fi πριν την αναζήτηση"
@@ -4318,10 +4793,54 @@ msgstr "ConnMan μη διαθέσιμος"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Το κρυφό δίκτυο δεν βρέθηκε. Ελέγξτε το όνομά του, το σήμα και την κατάσταση του ραδιοφώνου και κάντε ξανά αναζήτηση."
+msgstr ""
+"Το κρυφό δίκτυο δεν βρέθηκε. Ελέγξτε το όνομά του, το σήμα και την κατάσταση "
+"του ραδιοφώνου και κάντε ξανά αναζήτηση."
 
 msgid "VPN is unavailable"
 msgstr "Το VPN δεν είναι διαθέσιμο"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · περιορισμένη συνδεσιμότητα"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Σύνδεση σε {name}"
+
+msgid "Audio unavailable"
+msgstr "Μη διαθέσιμος ήχος"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Ήχος"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Ένταση ήχου {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Μπαταρία {percent}% · φόρτιση"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Μπαταρία {percent}% · εκφόρτιση"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Μπαταρία {percent}% · πλήρως φορτισμένη"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Μπαταρία {percent}% · δεν φορτίζει"
+
+msgid "Battery level unavailable"
+msgstr "Μη διαθέσιμο επίπεδο μπαταρίας"
 
 msgid "Incomplete split"
 msgstr "Ελλιπής κατάτμηση"
@@ -4337,6 +4856,31 @@ msgstr "Μια διάταξη μπορεί να έχει έως 12 πλακίδ�
 
 msgid "Unexpected extra tiles"
 msgstr "Απρόσμενα επιπλέον πλακίδια"
+
+msgid "Halves"
+msgstr "Μισά"
+
+msgid "Wide left"
+msgstr "Πλατιά αριστερά"
+
+msgid "Wide right"
+msgstr "Δεξιά πάνω γωνία"
+
+msgid "Thirds"
+msgstr "Τρίτα"
+
+msgid "Focus"
+msgstr "Εστίαση"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Εκτυπωτές"
+
+msgid "Stacked right"
+msgstr "Σωρός δεξιά"
+
+msgid "Stacked left"
+msgstr "Προεπιλογή της μηχανής καταγραφής"
 
 msgid "Invalid activation sensitivity"
 msgstr "Μη έγκυρη ευαισθησία ενεργοποίησης"
@@ -4488,11 +5032,42 @@ msgstr "Δεν είναι ενέργεια VPN"
 msgid "Boot configuration is busy"
 msgstr "Η διαμόρφωση εκκίνησης είναι απασχολημένη"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Δεν βρέθηκε το partition εκκίνησης, ή είναι προσαρτημένο μόνο για ανάγνωση"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Οι εγγραφές εκκίνησης διαφωνούν για τη ρύθμιση μετριασμού"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Οι εγγραφές εκκίνησης δεν αναφέρουν μετριασμούς CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Ο πυρήνας που εκτελείται ξεκίνησε χωρίς ρύθμιση μετριασμού"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Οι εγγραφές εκκίνησης διαφωνούν για το μενού εκκίνησης"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Οι εγγραφές εκκίνησης γράφτηκαν πριν μπορέσει να κρυφτεί το μενού"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Οι εγγραφές εκκίνησης δεν καταγράφουν ρύθμιση μενού εκκίνησης"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Δεν βρέθηκαν εγγραφές εκκίνησης στο διαμέρισμα εκκίνησης"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Η συσκευή δεν δέχτηκε τη μεταφορά"
+
 msgid "This boot loader has no menu to show"
 msgstr "Αυτός ο φορτωτής εκκίνησης δεν έχει μενού για εμφάνιση"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Η συσκευή δεν δέχτηκε τη μεταφορά"
+
+msgid "The boot partition is missing"
+msgstr "Λείπει η κατάτμηση εκκίνησης"
 
 msgid "Monitor worker is unavailable"
 msgstr "Η υποδιεργασία της οθόνης δεν είναι διαθέσιμη"
@@ -4509,6 +5084,9 @@ msgstr "Η υποδιεργασία της οθόνης απέτυχε"
 msgid "Invalid monitor worker response"
 msgstr "Μη έγκυρη απάντηση υποδιεργασίας οθόνης"
 
+msgid "The monitor did not respond in time"
+msgstr "Η οθόνη δεν απάντησε εγκαίρως"
+
 msgid "Monitor hardware access requires root"
 msgstr "Η πρόσβαση στο υλικό της οθόνης απαιτεί root"
 
@@ -4517,6 +5095,13 @@ msgstr "Μη έγκυρο αίτημα οθόνης"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Η οθόνη επέστρεψε μη έγκυρο εύρος φωτεινότητας"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Η οθόνη δεν επέστρεψε πλήρη λίστα δυνατοτήτων. Οι συνηθισμένοι χειριστές "
+"ελέγχονται απευθείας."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Η οθόνη δεν παρέχει εγγράψιμο χειριστήριο για αυτήν τη δυνατότητα"
@@ -4544,6 +5129,9 @@ msgstr "Μια λειτουργία οδηγού εκτελείται ήδη"
 
 msgid "PC setup is not pending"
 msgstr "Η ρύθμιση του υπολογιστή δεν εκκρεμεί"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Δεν ήταν δυνατή η ανάγνωση του προφίλ οθόνης"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Η προετοιμασία του initramfs NVIDIA απαιτεί root σε x86_64"
@@ -4575,12 +5163,27 @@ msgstr "Οι εγγραφές εκκίνησης δεν μοιάζουν με δ
 msgid "The boot menu generator produced no entries"
 msgstr "Ο δημιουργός μενού εκκίνησης δεν παρήγαγε εγγραφές"
 
+msgid "The package database is unreadable"
+msgstr "Η βάση δεδομένων πακέτων δεν είναι αναγνώσιμη"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Δεν ήταν δυνατή η εύρεση της εγγραφής εκκίνησης NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Οι εγγραφές εκκίνησης NVIDIA περιέχουν μη έγκυρο στόχο ξεκλειδώματος GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Η μονάδα ξεκλειδώματος GPU είναι ανενεργή"
+
+msgid "The GPU unlock module did not load"
+msgstr "Η μονάδα ξεκλειδώματος GPU δεν φορτώθηκε"
+
+msgid "The kernel log could not be read"
+msgstr "Δεν ήταν δυνατή η ανάγνωση των εγγραφών εκκίνησης."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ο πυρήνας δεν ανέφερε ξεκλείδωμα για αυτή την GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Δεν έχει οριστεί κανόνας εξουσιοδότησης για αυτήν την ενέργεια"
@@ -4590,6 +5193,9 @@ msgstr "Η εξουσιοδότηση διαχειριστή απορρίφθη�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Η υπηρεσία συστήματος πρέπει να ενεργοποιείται μέσω D-Bus ως root"
+
+msgid "Request too large or service busy"
+msgstr "Ζήτηση πολύ μεγάλη"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Απενεργοποιήστε την αυτόματη ώρα πριν ρυθμίσετε το ρολόι"
@@ -4609,6 +5215,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Άγνωστη λειτουργία"
+
+msgid "System worker failed"
+msgstr "Ο εργαζόμενος του συστήματος απέτυχε"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Επιλέξτε μια εγκατεστημένη ζώνη ώρας IANA"
@@ -4792,6 +5401,9 @@ msgstr "Ενεργοποίηση ή απενεργοποίηση Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Απαιτείται εξουσιοδότηση για αλλαγή τροφοδοσίας Bluetooth"
+
+#~ msgid "Service "
+#~ msgstr "Διακοπή υπηρεσίας"
 
 #~ msgid "Add Device…"
 #~ msgstr "Προσθήκη συσκευής…"

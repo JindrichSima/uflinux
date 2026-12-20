@@ -76,6 +76,9 @@ msgstr "Variabilele UEFI nu sunt disponibile"
 msgid "Preparing storage"
 msgstr "Pregătirea stocării"
 
+msgid "Invalid home path"
+msgstr "Cale dosar personal nevalidă"
+
 msgid "Invalid target path"
 msgstr "Cale de destinație nevalidă"
 
@@ -240,6 +243,9 @@ msgstr "Parolă nevalidă"
 
 msgid "Could not inspect disks."
 msgstr "Nu s-au putut inspecta discurile."
+
+msgid "Incompatible installer backend"
+msgstr "Backend incompatibil al instalatorului"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalarea a eșuat. Sistemul de destinație poate fi incomplet."
@@ -985,6 +991,9 @@ msgstr ""
 "După salvare, caută rețele și conectează-te din lista de conexiuni. ConnMan "
 "gestionează conexiunea, iar iwd citește profilul protejat."
 
+msgid "Invalid Settings reply"
+msgstr "Răspuns invalid de la Setări"
+
 msgid "Cannot encode system operation"
 msgstr "Configurația nu poate fi citită"
 
@@ -1005,6 +1014,11 @@ msgstr "Listă de conexiuni VPN nevalidă"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Listă de conexiuni VPN nevalidă"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nu este disponibil niciun dispozitiv Wi-Fi. Verificați comutatorul hardware "
+"sau firmware-ul."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Activați Wi-Fi înainte de scanare"
@@ -1036,6 +1050,51 @@ msgstr "Niciun ecran conectat nu are un mod utilizabil"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Spațiile dintre ferestre trebuie să fie între 0 și 128 de pixeli"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Căutarea serviciilor Bluetooth necesită sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Dispozitivul Bluetooth nu mai este disponibil"
+
+msgid "Device did not advertise a control channel"
+msgstr "Dispozitivul nu a confirmat modificarea."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth nu este disponibil"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth nu este disponibil"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Dispozitivul Bluetooth nu mai este disponibil"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "A expirat așteptarea răspunsului dispozitivului"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nu există un răspuns recunoscut al dispozitivului"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth nu este disponibil"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Comandă Bluetooth neacceptată"
+
+msgid "Device control channel is busy"
+msgstr "Comenzile dispozitivului au depășit timpul de așteptare"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nu s-a putut conecta la canalul de control al dispozitivului"
+
+msgid "Timed out waiting for earbud status"
+msgstr "A expirat așteptarea stării căștilor"
+
+msgid "No valid earbud status received"
+msgstr "Nu s-a primit o stare validă a căștilor"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Dispozitivul nu a confirmat modificarea."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Alegeți power-saver, balanced sau performance"
 
@@ -1048,16 +1107,65 @@ msgstr "Alegeți afișarea sau ascunderea meniului de pornire"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Alegeți boot_menu menu sau hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Configurarea de pornire este ocupată"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf indisponibil"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Rețeaua ascunsă nu a fost găsită. Verificați numele, semnalul și starea modulului radio, apoi scanați din nou."
+msgstr ""
+"Rețeaua ascunsă nu a fost găsită. Verificați numele, semnalul și starea "
+"modulului radio, apoi scanați din nou."
 
 msgid "VPN is unavailable"
 msgstr "Audio nu este disponibil"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · conectivitate limitată"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Se conectează la {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio indisponibil"
+
+msgid "Sound muted"
+msgstr "Sunet"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volum {volume}%"
+
+msgid "External power"
+msgstr "Alimentare externă"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterie {percent}% · se încarcă"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterie {percent}% · se descarcă"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterie {percent}% · încărcată complet"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterie {percent}% · nu se încarcă"
+
+msgid "Battery level unavailable"
+msgstr "Nivelul bateriei indisponibil"
 
 msgid "Incomplete split"
 msgstr "Împărțire incompletă"
@@ -1073,6 +1181,30 @@ msgstr "O dispunere poate avea maximum 12 dale"
 
 msgid "Unexpected extra tiles"
 msgstr "Dale suplimentare neașteptate"
+
+msgid "Halves"
+msgstr "Jumătăți"
+
+msgid "Wide left"
+msgstr "Lat pe stânga"
+
+msgid "Wide right"
+msgstr "Sus dreapta"
+
+msgid "Thirds"
+msgstr "Treimi"
+
+msgid "Focus"
+msgstr "Focalizare"
+
+msgid "Quarters"
+msgstr "Imprimante"
+
+msgid "Stacked right"
+msgstr "Stivuit pe dreapta"
+
+msgid "Stacked left"
+msgstr "Valoarea implicită a motorului"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensibilitate de activare nevalidă"
@@ -1225,11 +1357,44 @@ msgstr "Nu este o acțiune VPN"
 msgid "Boot configuration is busy"
 msgstr "Configurarea de pornire este ocupată"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Partiția de pornire nu a fost găsită, sau este montată doar-pentru-citire"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Intrările de pornire nu concordă despre opțiunea de atenuare"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Intrările de pornire nu menționează atenuările CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Nucleul care rulează a fost pornit fără o opțiune de atenuare"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Intrările de pornire nu concordă despre meniul de pornire"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Intrările de pornire au fost scrise înainte ca meniul să poată fi ascuns"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr ""
+"Intrările de pornire nu înregistrează nicio opțiune a meniului de pornire"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Nu au fost găsite intrări de pornire pe partiția de pornire"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Dispozitivul nu a acceptat transferul"
+
 msgid "This boot loader has no menu to show"
 msgstr "Acest încărcător de pornire nu are meniu de afișat"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Dispozitivul nu a acceptat transferul"
+
+msgid "The boot partition is missing"
+msgstr "Partiția de pornire lipsește"
 
 msgid "Monitor worker is unavailable"
 msgstr "Procesul de monitorizare a eșuat"
@@ -1246,6 +1411,9 @@ msgstr "Procesul de monitorizare a eșuat"
 msgid "Invalid monitor worker response"
 msgstr "Răspuns de autentificare nevalid"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitorul nu a răspuns la timp"
+
 msgid "Monitor hardware access requires root"
 msgstr "Accesul la hardware-ul monitorului cere root"
 
@@ -1254,6 +1422,13 @@ msgstr "Mod nevalid"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitorul a returnat un interval de luminozitate nevalid"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitorul nu a returnat o listă completă de capabilități. Controalele uzuale "
+"sunt verificate direct."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitorul nu expune un control inscripționabil pentru această funcție"
@@ -1282,6 +1457,9 @@ msgstr "Serviciul de configurări rulează deja"
 
 msgid "PC setup is not pending"
 msgstr "Configurarea PC-ului nu este în așteptare"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Nu a putut fi citit profilul monitorului"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Pregătirea initramfs NVIDIA cere root pe x86_64"
@@ -1313,11 +1491,26 @@ msgstr "Intrările de pornire nu arată ca o configurare UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Generatorul de meniu de pornire nu a produs nicio intrare"
 
+msgid "The package database is unreadable"
+msgstr "Baza de date a pachetelor este ilizibilă"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Intrarea de pornire NVIDIA Standard nu a putut fi găsită"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Intrările de pornire NVIDIA conțin o țintă de deblocare GPU nevalidă"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modulul de deblocare a GPU este inactiv"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modulul de deblocare a GPU nu a fost încărcat"
+
+msgid "The kernel log could not be read"
+msgstr "Intrările de pornire nu au putut fi citite."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Nucleul nu a raportat nicio deblocare pentru acest GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nu este definită nicio regulă de autorizare pentru această operație"
@@ -1327,6 +1520,15 @@ msgstr "Autorizația de administrator a fost refuzată sau anulată"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Serviciul de sistem trebuie activat prin D-Bus ca root"
+
+msgid "Invalid request"
+msgstr "Cerere invalidă"
+
+msgid "Request too large or service busy"
+msgstr "Cererea este prea mare"
+
+msgid "Unknown typed operation"
+msgstr "Operație tastată necunoscută"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Dezactivați ora automată înainte de a seta ceasul"
@@ -1346,6 +1548,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operație necunoscută"
+
+msgid "System worker failed"
+msgstr "Procesul de sistem a eșuat"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Alegeți un fus orar IANA instalat"
@@ -1457,9 +1662,6 @@ msgstr "Instalați UFlinux pe acest calculator"
 
 #~ msgid "Refresh"
 #~ msgstr "Reîmprospătează"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Partiția de pornire trebuie să fie FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC necesită o partiție de pornire PReP"

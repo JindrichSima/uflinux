@@ -73,6 +73,9 @@ msgstr "UEFI-muuttujia ei ole saatavilla"
 msgid "Preparing storage"
 msgstr "Valmistella tallennustilaa"
 
+msgid "Invalid home path"
+msgstr "Virheellinen kotihakemiston polku"
+
 msgid "Invalid target path"
 msgstr "Virheellinen kohlekohdepolku"
 
@@ -234,6 +237,9 @@ msgstr "Virheellinen salasana"
 
 msgid "Could not inspect disks."
 msgstr "Levyjä ei voitu tarkastella."
+
+msgid "Incompatible installer backend"
+msgstr "Asennusbackend ei ole yhteensopiva"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Asennus epäonnistui. Kohde voi olla puutteellinen."
@@ -978,6 +984,9 @@ msgstr ""
 "Tallennuksen jälkeen skannaa ja yhdistä käyttäen yhteyslistaa. ConnMan "
 "hallinnoi yhteyttä; iwd lukee suojatun profiilin."
 
+msgid "Invalid Settings reply"
+msgstr "Asetusten virheellinen vastaus"
+
 msgid "Cannot encode system operation"
 msgstr "Määritystä ei voi lukea"
 
@@ -998,6 +1007,10 @@ msgstr "Virheellinen VPN-yhteyksien luettelo"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Virheellinen VPN-yhteyksien luettelo"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Ei Wi-Fi-laitetta käytettävissä. Tarkista laitekytkin tai laiteohjelmisto."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Ota Wi-Fi käyttöön ennen hakua"
@@ -1029,6 +1042,51 @@ msgstr "Millään yhdistetyllä näytöllä ei ole käyttökelpoista tilaa"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ikkunoiden välien on oltava 0–128 pikseliä"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth-palveluiden haku vaatii ohjelman sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth-laite ei ole enää käytettävissä"
+
+msgid "Device did not advertise a control channel"
+msgstr "Laite ei vahvistanut muutosta."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ei ole käytettävissä"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ei ole käytettävissä"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth-laite ei ole enää käytettävissä"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Aikakatkaisu laitteen vastausta odotettaessa"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Laitteelta ei saatu tunnistettua vastausta"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ei ole käytettävissä"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth-ohjausta ei tueta"
+
+msgid "Device control channel is busy"
+msgstr "Laitteen ohjainten aikakatkaisu"
+
+msgid "Could not connect to the device control channel"
+msgstr "Laitteen ohjauskanavaan ei voitu yhdistää"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Aikakatkaisu kuulokkeiden tilaa odotettaessa"
+
+msgid "No valid earbud status received"
+msgstr "Kuulokkeiden kelvollista tilaa ei saatu"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Laite ei vahvistanut muutosta."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Valitse virransäästö, tasapaino tai suorituskyky"
 
@@ -1041,16 +1099,65 @@ msgstr "Valitse käynnistyvalikolle näytä tai piilota"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Valitse boot_menu-arvoksi menu tai hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Käynnistysasetukset ovat varattuja"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ei ole käytettävissä"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Piilotettua verkkoa ei löytynyt. Tarkista sen nimi, signaali ja radion tila ja hae uudelleen."
+msgstr ""
+"Piilotettua verkkoa ei löytynyt. Tarkista sen nimi, signaali ja radion tila "
+"ja hae uudelleen."
 
 msgid "VPN is unavailable"
 msgstr "Ääni ei ole käytettävissä"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · rajoitettu yhteys"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Yhdistetään: {name}"
+
+msgid "Audio unavailable"
+msgstr "Ääni ei ole käytettävissä"
+
+msgid "Sound muted"
+msgstr "Ääni"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Äänenvoimakkuus {volume} %"
+
+msgid "External power"
+msgstr "Ulkoisvirta"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Akku {percent} % · latautuu"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Akku {percent} % · purkautuu"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Akku {percent} % · täynnä"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Akku {percent} % · ei lataudu"
+
+msgid "Battery level unavailable"
+msgstr "Akun varaustaso ei ole käytettävissä"
 
 msgid "Incomplete split"
 msgstr "Keskeneräinen jako"
@@ -1066,6 +1173,30 @@ msgstr "Asettelussa voi olla enintään 12 laattaa"
 
 msgid "Unexpected extra tiles"
 msgstr "Odottamattomia ylimääräisiä laattoja"
+
+msgid "Halves"
+msgstr "Puolikkaat"
+
+msgid "Wide left"
+msgstr "Leveä vasemmalla"
+
+msgid "Wide right"
+msgstr "Yläoikea"
+
+msgid "Thirds"
+msgstr "Kolmasosat"
+
+msgid "Focus"
+msgstr "Kohdennus"
+
+msgid "Quarters"
+msgstr "Tulostimet"
+
+msgid "Stacked right"
+msgstr "Pino oikealla"
+
+msgid "Stacked left"
+msgstr "Taustapalvelimen oletus"
 
 msgid "Invalid activation sensitivity"
 msgstr "Virheellinen aktivointiherkkyys"
@@ -1218,11 +1349,41 @@ msgstr "Ei VPN-toiminto"
 msgid "Boot configuration is busy"
 msgstr "Käynnistysasetukset ovat varattuja"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Käynnistusosiota ei löytynyt, tai se on liitetty vain luku -tilassa"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Käynnistysmerkinnät ovat erimieltä lievennysasetuksesta"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Käynnistysmerkinnät eivät mainitse prosessorin lievennyksiä"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Käynnissä oleva ydin käynnistettiin ilman lievennysasetusta"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Käynnistysmerkinnät ovat erimieltä käynnistysvalikosta"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Käynnistysmerkinnät kirjoitettiin ennen valikon piilottamista"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Käynnistysmerkinnät eivät tallenna käynnistysvalikkoasetusta"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Käynnistysosiosta ei löytynyt käynnistysmerkintöjä"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Laite ei hyväksynyt siirtoa"
+
 msgid "This boot loader has no menu to show"
 msgstr "Käynnistyslataimessa ei ole näytettävää valikkoa"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Laite ei hyväksynyt siirtoa"
+
+msgid "The boot partition is missing"
+msgstr "Käynnistysosio puuttuu"
 
 msgid "Monitor worker is unavailable"
 msgstr "Näytön ohjausprosessi epäonnistui"
@@ -1239,6 +1400,9 @@ msgstr "Näytön ohjausprosessi epäonnistui"
 msgid "Invalid monitor worker response"
 msgstr "Virheellinen todennusvastaus"
 
+msgid "The monitor did not respond in time"
+msgstr "Näyttö ei vastannut ajoissa"
+
 msgid "Monitor hardware access requires root"
 msgstr "Näytön laitteistokäyttö vaatii root-oikeudet"
 
@@ -1247,6 +1411,13 @@ msgstr "Virheellinen tila"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Näyttö palautti virheellisen kirkkausalueen"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Näyttö ei palauttanut täydellistä kykyjen luetteloa. Tavalliset säätimet "
+"tarkistetaan suoraan."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Näytöstä ei löydy kirjoitettavaa ohjausta tätä ominaisuutta varten"
@@ -1274,6 +1445,9 @@ msgstr "Asetuspalvelu on jo käynnissä"
 
 msgid "PC setup is not pending"
 msgstr "PC:n käyttöönotto ei ole odottamassa"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Näytön profiilin lukeminen ei onnistunut"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA-initramfsin valmistelu vaatii root-oikeudet x86_64-alustalla"
@@ -1305,11 +1479,26 @@ msgstr "Käynnistysmerkinnät eivät näytä UFlinux-asetuksilta"
 msgid "The boot menu generator produced no entries"
 msgstr "Käynnistyvalikon generointi ei tuottanut merkintöjä"
 
+msgid "The package database is unreadable"
+msgstr "Paketkitietokantaa ei voi lukea"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-käynnistysmerkintää ei löytynyt"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA-käynnistysmerkinnöissä on virheellinen GPU:n lukituksen kohde"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU:n lukituksen avausmoduuli ei ole käytössä"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU:n lukituksen avausmoduulia ei ladattu"
+
+msgid "The kernel log could not be read"
+msgstr "Käynnistysmerkintöjä ei voitu lukea."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ydin ei ilmoittanut tämän GPU:n lukituksen avauksesta"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Tälle toiminnolle ei ole määritelty valtuutussääntöä"
@@ -1319,6 +1508,15 @@ msgstr "Järjestelmänvalvojan valtuutus hylättiin tai peruttiin"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Järjestelmäpalvelu on aktivoitava D-Busin kautta root-käyttäjänä"
+
+msgid "Invalid request"
+msgstr "Virheellinen pyyntö"
+
+msgid "Request too large or service busy"
+msgstr "Pyyntö liian suuri"
+
+msgid "Unknown typed operation"
+msgstr "Tuntematon syötetty toimenpide"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Poista automaattinen aika käytöstä ennen kellon asettamista"
@@ -1338,6 +1536,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Tuntematon toiminto"
+
+msgid "System worker failed"
+msgstr "Järjestelmätyöntekijä epäonnistui"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Valitse asennettu IANA-aikavyöhyke"
@@ -1450,9 +1651,6 @@ msgstr "Asenna UFlinux tähän tietokoneeseen"
 
 #~ msgid "Refresh"
 #~ msgstr "Päivitä"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Käynnistysosion on oltava FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC vaatii PReP-käynnistysosion"

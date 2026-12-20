@@ -68,7 +68,10 @@ impl Client {
                             ));
                         }
                         Err(_) => {
-                            self.notice("Bluetooth", "Could not save the received file");
+                            self.notice(
+                                "Bluetooth",
+                                crate::mark("Could not save the received file"),
+                            );
                             break;
                         }
                     }
@@ -185,7 +188,7 @@ impl Client {
                         let Ok((name, device)) = this.incoming(&id).await else {
                             inv.return_dbus_error(
                                 "org.bluez.obex.Error.Rejected",
-                                "Not accepting this file",
+                                crate::mark("Not accepting this file"),
                             );
                             return;
                         };
@@ -200,8 +203,8 @@ impl Client {
                             .borrow_mut()
                             .insert(id.clone(), (inv, name));
                         this.notice(
-                            "Bluetooth file request",
-                            "Open Bluetooth to accept or decline the file.",
+                            crate::mark("Bluetooth file request"),
+                            crate::mark("Open Bluetooth to accept or decline the file."),
                         );
                         this.render();
                         let weak = Rc::downgrade(&this);
@@ -273,9 +276,9 @@ impl Client {
             self.notice(
                 "Bluetooth",
                 if status == "complete" {
-                    "File transfer complete"
+                    crate::mark("File transfer complete")
                 } else {
-                    "File transfer failed"
+                    crate::mark("File transfer failed")
                 },
             );
         } else {

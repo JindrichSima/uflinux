@@ -73,6 +73,9 @@ msgstr "متغيرات UEFI غير متاحة"
 msgid "Preparing storage"
 msgstr "جارٍ إعداد التخزين"
 
+msgid "Invalid home path"
+msgstr "مسار المجلد الرئيسي غير صالح"
+
 msgid "Invalid target path"
 msgstr "مسار الهدف غير صالح"
 
@@ -232,6 +235,9 @@ msgstr "كلمة المرور غير صالحة"
 
 msgid "Could not inspect disks."
 msgstr "تعذر فحص الأقراص."
+
+msgid "Incompatible installer backend"
+msgstr "الواجهة الخلفية للمثبّت غير متوافقة"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "فشل التثبيت. قد يكون الهدف غير مكتمل."
@@ -968,6 +974,9 @@ msgstr ""
 "بعد الحفظ، امسح واتصل باستخدام قائمة الاتصالات. سيقوم ConnMan بإدارة "
 "الاتصال؛ يقرأ iwd الملف المحمي."
 
+msgid "Invalid Settings reply"
+msgstr "ردّ غير صالح من الإعدادات"
+
 msgid "Cannot encode system operation"
 msgstr "لا يمكن قراءة الإعداد"
 
@@ -988,6 +997,9 @@ msgstr "قائمة اتصالات VPN غير صالحة"
 
 msgid "Invalid ConnMan connection list"
 msgstr "قائمة اتصالات VPN غير صالحة"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "لا يتوفر جهاز لاسلكي. تحقق من مفتاح العتاد أو البرنامج الثابت."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "شغّل Wi-Fi قبل البحث"
@@ -1019,6 +1031,51 @@ msgstr "لا يوجد عرض متصل له وضع قابل للاستخدام"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "يجب أن تكون فجوات النوافذ بين 0 و128 بكسلًا"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "البحث عن خدمة بلوتوث يتطلب sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "لم يعد جهاز Bluetooth متاحًا"
+
+msgid "Device did not advertise a control channel"
+msgstr "لم يؤكد الجهاز التغيير."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth غير متوفر"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth غير متوفر"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "لم يعد جهاز Bluetooth متاحًا"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "انتهت مهلة انتظار استجابة الجهاز"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "لا يوجد رد جهاز معروف"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth غير متوفر"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "عنصر تحكم Bluetooth غير مدعوم"
+
+msgid "Device control channel is busy"
+msgstr "انتهت مهلة عناصر التحكم بالجهاز"
+
+msgid "Could not connect to the device control channel"
+msgstr "تعذّر الاتصال بقناة تحكم الجهاز"
+
+msgid "Timed out waiting for earbud status"
+msgstr "انتهت مهلة انتظار حالة سماعات الأذن"
+
+msgid "No valid earbud status received"
+msgstr "لم يُستلم حالة صالحة لسماعات الأذن"
+
+msgid "Earbuds did not confirm the change"
+msgstr "لم يؤكد الجهاز التغيير."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "اختر power-saver أو balanced أو performance"
 
@@ -1031,16 +1088,65 @@ msgstr "اختر إظهار قائمة التمهيد أو إخفاءها"
 msgid "Choose boot_menu menu or hidden"
 msgstr "اختر boot_menu إلى menu أو hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "إعداد التمهيد مشغول"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf غير متاح"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "لم يُعثر على الشبكة المخفية. تحقق من اسمها وإشارتها وحالة اللاسلكي ثم أعد البحث."
+msgstr ""
+"لم يُعثر على الشبكة المخفية. تحقق من اسمها وإشارتها وحالة اللاسلكي ثم أعد "
+"البحث."
 
 msgid "VPN is unavailable"
 msgstr "الصوت غير متاح"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · اتصال محدود"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "جارٍ الاتصال بـ {name}"
+
+msgid "Audio unavailable"
+msgstr "الصوت غير متاح"
+
+msgid "Sound muted"
+msgstr "الصوت"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "مستوى الصوت {volume}٪"
+
+msgid "External power"
+msgstr "طاقة خارجية"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "البطارية {percent}٪ · قيد الشحن"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "البطارية {percent}٪ · قيد التفريغ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "البطارية {percent}٪ · مشحونة بالكامل"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "البطارية {percent}٪ · لا تشحن"
+
+msgid "Battery level unavailable"
+msgstr "مستوى البطارية غير متاح"
 
 msgid "Incomplete split"
 msgstr "تقسيم غير مكتمل"
@@ -1056,6 +1162,30 @@ msgstr "يمكن أن يحتوي التخطيط على 12 بلاطة كحد أق
 
 msgid "Unexpected extra tiles"
 msgstr "بلاطات إضافية غير متوقعة"
+
+msgid "Halves"
+msgstr "نصفان"
+
+msgid "Wide left"
+msgstr "واسع يسار"
+
+msgid "Wide right"
+msgstr "أعلى يمين"
+
+msgid "Thirds"
+msgstr "أثلاث"
+
+msgid "Focus"
+msgstr "التركيز"
+
+msgid "Quarters"
+msgstr "الطابعات"
+
+msgid "Stacked right"
+msgstr "مكدس يمين"
+
+msgid "Stacked left"
+msgstr "الافتراضي للخلفية"
 
 msgid "Invalid activation sensitivity"
 msgstr "حساسية التنشيط غير صالحة"
@@ -1207,11 +1337,41 @@ msgstr "ليس إجراء VPN"
 msgid "Boot configuration is busy"
 msgstr "إعداد التمهيد مشغول"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "لم يُعثر على قسم الإقلاع، أو أنه مُثبّت للقراءة فقط"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "تتعارض مدخلات الإقلاع بشأن ضبط التخفيف"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "لا تذكر مدخلات الإقلاع تخفيفات المعالج"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "بدأت النواة العاملة بدون إعداد تخفيف"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "تتعارض مدخلات الإقلاع بشأن قائمة الإقلاع"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "كُتبت خيارات الإقلاع قبل إمكانية إخفاء القائمة"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "لا تسجّل مدخلات الإقلاع ضبط قائمة الإقلاع"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "لم تُعثر على مدخلات تمهيد في قسم التمهيد"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "لم يقبل الجهاز عملية النقل"
+
 msgid "This boot loader has no menu to show"
 msgstr "لا يملك برنامج التمهيد هذا قائمة لعرضها"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "لم يقبل الجهاز عملية النقل"
+
+msgid "The boot partition is missing"
+msgstr "قسم الإقلاع مفقود"
 
 msgid "Monitor worker is unavailable"
 msgstr "فشل عامل الشاشة"
@@ -1228,6 +1388,9 @@ msgstr "فشل عامل الشاشة"
 msgid "Invalid monitor worker response"
 msgstr "استجابة المصادقة غير صالحة"
 
+msgid "The monitor did not respond in time"
+msgstr "لم تستجب الشاشة في الوقت المحدد"
+
 msgid "Monitor hardware access requires root"
 msgstr "الوصول إلى عتاد الشاشة يتطلب صلاحيات root"
 
@@ -1236,6 +1399,11 @@ msgstr "الوضع غير صالح"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "أعادت الشاشة نطاق سطوع غير صالح"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "لم يُرجع الشاشة قائمة كاملة بالقدرات. تُفحص عناصر التحكم الشائعة مباشرة."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "لا توفّر الشاشة عنصر تحكم قابل للكتابة لهذه الميزة"
@@ -1263,6 +1431,9 @@ msgstr "خدمة الإعدادات قيد التشغيل بالفعل"
 
 msgid "PC setup is not pending"
 msgstr "إعداد PC غير معلّق"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "تعذّرت قراءة الملف الشخصي للشاشة"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "يتطلب تجهيز initramfs لـ NVIDIA صلاحيات root على x86_64"
@@ -1294,11 +1465,26 @@ msgstr "لا تبدو مدخلات الإقلاع كتكوين UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "لم يُنتج مولّد قائمة التمهيد أي مدخلات"
 
+msgid "The package database is unreadable"
+msgstr "قاعدة بيانات الحزم غير مقروءة"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "تعذّر العثور على مدخل التمهيد NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "تحتوي مدخلات التمهيد في NVIDIA على هدف غير صالح لفتح قفل GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "وحدة فك قفل معالجة الرسوميات غير نشطة"
+
+msgid "The GPU unlock module did not load"
+msgstr "لم يُحمَّل وحدة فك قفل معالجة الرسوميات"
+
+msgid "The kernel log could not be read"
+msgstr "تعذّرت قراءة مدخلات الإقلاع."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "لم يُبلغ النواة عن فك قفل لهذه المعالجة"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "لا توجد قاعدة تفويض محددة لهذه العملية"
@@ -1308,6 +1494,15 @@ msgstr "رُفض تفويض المدير أو أُلغي"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "يجب تنشيط خدمة النظام عبر D-Bus بصلاحيات root"
+
+msgid "Invalid request"
+msgstr "طلب غير صالح"
+
+msgid "Request too large or service busy"
+msgstr "الطلب كبير جدًا"
+
+msgid "Unknown typed operation"
+msgstr "عملية مكتوبة غير معروفة"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "عطّل الوقت التلقائي قبل ضبط الساعة"
@@ -1327,6 +1522,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "عملية غير معروفة"
+
+msgid "System worker failed"
+msgstr "فشل عامل النظام"
 
 msgid "Choose an installed IANA timezone"
 msgstr "اختر منطقة زمنية IANA مثبتة"
@@ -1436,9 +1634,6 @@ msgstr "ثبت UFlinux على هذا الحاسوب"
 
 #~ msgid "Refresh"
 #~ msgstr "تحديث"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "يجب أن تكون قسم الإقلاع FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "يتطلّب PowerPC قسم إقلاع PReP"

@@ -252,7 +252,7 @@ fn unmounted() -> Option<Directory> {
 }
 pub(crate) fn locate(writable: bool) -> Result<Directory> {
     mounted(writable).or_else(unmounted).ok_or_else(|| {
-        "The boot partition could not be found, or it is mounted read-only".to_string()
+        crate::mark("The boot partition could not be found, or it is mounted read-only").to_string()
     })
 }
 
@@ -305,16 +305,16 @@ fn view(
         .flatten();
     let reason = if entries.is_none() {
         if values.iter().any(|value| value.is_some()) {
-            "The boot entries disagree about the mitigation setting".to_string()
+            crate::mark("The boot entries disagree about the mitigation setting").to_string()
         } else if !values.is_empty() {
-            "The boot entries do not mention CPU mitigations".to_string()
+            crate::mark("The boot entries do not mention CPU mitigations").to_string()
         } else if !reason.is_empty() {
             reason
         } else {
             "No boot entries were found on the boot partition".to_string()
         }
     } else if booted.is_none() {
-        "The running kernel was started without a mitigation setting".to_string()
+        crate::mark("The running kernel was started without a mitigation setting").to_string()
     } else {
         String::new()
     };
@@ -372,15 +372,15 @@ fn menu_view(root: Option<&Path>, failure: Option<String>, configured: BootMenu)
     let reason = if recorded.is_some() {
         String::new()
     } else if values.iter().any(|value| value.is_some()) {
-        "The boot entries disagree about the boot menu".to_string()
+        crate::mark("The boot entries disagree about the boot menu").to_string()
     } else if !unreadable.is_empty() {
         unreadable
     } else if !grub {
         "This boot loader has no menu to show".to_string()
     } else if values.is_empty() {
-        "The boot entries were written before the menu could be hidden".to_string()
+        crate::mark("The boot entries were written before the menu could be hidden").to_string()
     } else {
-        "The boot entries do not record a boot menu setting".to_string()
+        crate::mark("The boot entries do not record a boot menu setting").to_string()
     };
     BootMenuState {
         available: recorded.is_some(),
@@ -474,7 +474,8 @@ pub fn set(enabled: bool) -> Result<Boot> {
     if failure.is_none() {
         let values = observed(&directory.root).unwrap_or_default();
         if values.is_empty() || !values.iter().all(|value| *value == Some(wanted)) {
-            failure = Some("The boot loader did not accept the mitigation setting".into());
+            failure =
+                Some(crate::mark("The boot loader did not accept the mitigation setting").into());
         }
     }
     if let Some(error) = failure {
@@ -506,9 +507,9 @@ pub fn set_menu(visible: bool) -> Result<Boot> {
     }
     if recorded.iter().all(|value| value.is_none()) {
         return Err(if recorded.is_empty() {
-            "The boot entries were written before the menu could be hidden".to_string()
+            crate::mark("The boot entries were written before the menu could be hidden").to_string()
         } else {
-            "The boot entries do not record a boot menu setting".to_string()
+            crate::mark("The boot entries do not record a boot menu setting").to_string()
         });
     }
     files::atomic(Path::new(POLICY), render_policy(policy).as_bytes(), 0o644)?;
@@ -518,7 +519,8 @@ pub fn set_menu(visible: bool) -> Result<Boot> {
     if failure.is_none() {
         let (_, values) = observed_menu(&directory.root).unwrap_or((true, Vec::new()));
         if values.is_empty() || !values.iter().all(|value| *value == Some(wanted)) {
-            failure = Some("The boot loader did not accept the boot menu setting".into());
+            failure =
+                Some(crate::mark("The boot loader did not accept the boot menu setting").into());
         }
     }
     if let Some(error) = failure {
@@ -634,13 +636,13 @@ menuentry 'UFLinux' {
         let boot = view(
             None,
             Mitigations::Off,
-            Some("The boot partition is missing".into()),
+            Some(crate::mark("The boot partition is missing").into()),
             Some(Mitigations::Off),
         );
         assert!(!boot.available);
         assert_eq!(boot.applied, Some(Mitigations::Off));
         assert!(!boot.reboot_required);
-        assert_eq!(boot.reason, "The boot partition is missing");
+        assert_eq!(boot.reason, crate::mark("The boot partition is missing"));
     }
 
     #[test]

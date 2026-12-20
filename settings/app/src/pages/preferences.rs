@@ -1123,7 +1123,7 @@ pub fn about(app: &Rc<App>, parent: &gtk::Box) {
         }
         for (key, mut value) in values {
             let (idx, title, symbol) = match key.as_str() {
-                "PRETTY_NAME" => (1, "Distribution", "computer-symbolic"),
+                "PRETTY_NAME" => (1, mark("Distribution"), "computer-symbolic"),
                 "VERSION_ID" => (1, mark("Distribution version"), "help-about-symbolic"),
                 "MemTotal" => (0, mark("Installed memory"), "media-flash-symbolic"),
                 "MemAvailable" => (0, mark("Available memory"), "media-flash-symbolic"),

@@ -630,6 +630,9 @@ msgstr "Бағд. қамтамасы"
 msgid "Graphics"
 msgstr "Графика"
 
+msgid "Distribution"
+msgstr "Дистрибутив"
+
 msgid "Distribution version"
 msgstr "Дистрибутив нұсқасы"
 
@@ -1289,6 +1292,51 @@ msgstr "Баптаулардан іздеу"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Терезе алшақтығы 0 мен 128 пиксель аралығында болуы керек"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth қызметтерін іздеу үшін sdptool керек"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth құрылғысы енді қолжетімді емес"
+
+msgid "Device did not advertise a control channel"
+msgstr "Құрылғы өзгерісті растамады."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth қолжетімсіз"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth қолжетімсіз"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth құрылғысы енді қолжетімді емес"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Құрылғы жауабын күту уақыты бітті"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Танылған құрылғы жауабы жоқ"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth қолжетімсіз"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Қолдауы жоқ Bluetooth басқармасы"
+
+msgid "Device control channel is busy"
+msgstr "Құрылғыны басқару уақыты бітті"
+
+msgid "Could not connect to the device control channel"
+msgstr "Құрылғының басқару арнасына қосылу мүмкін болмады"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Құлақшын күйін күту уақыты бітті"
+
+msgid "No valid earbud status received"
+msgstr "Құлақшынның жарамды күйі алынбады"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Құрылғы өзгерісті растамады."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1418,6 +1466,9 @@ msgstr "Жүктеу мәзірін көрсету немесе жасыруды
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu мәнін menu немесе hidden етіп таңдаңыз"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Жүктеу баптаулары бос емес"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Қайта қосу"
@@ -1427,6 +1478,9 @@ msgstr "Өшіру"
 
 msgid "Cannot encode system operation"
 msgstr "Жүйелік операцияны кодтау мүмкін емес"
+
+msgid "Invalid system reply"
+msgstr "Жүйе жауабы жарамсыз"
 
 msgid "This Computer"
 msgstr "Бұл компьютер"
@@ -1464,14 +1518,23 @@ msgstr "OpenDocument презентациясы"
 msgid "Request too large"
 msgstr "Тым үлкен сұраныс"
 
+msgid "Invalid typed system request"
+msgstr "Терілген жүйелік сұраныс жарамсыз"
+
 msgid "Missing value"
 msgstr "Жоқ мән"
+
+msgid "Invalid value"
+msgstr "Мән жарамсыз"
 
 msgid "Choose on or off"
 msgstr "Қосу немесе өшіруді таңдаңыз"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth құрылғы жолын көрсетіңіз"
+
+msgid "Invalid state"
+msgstr "Күй жарамсыз"
 
 msgid "Missing control"
 msgstr "Басқару элементі жоқ"
@@ -1492,6 +1555,9 @@ msgstr "Пайдалану: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Пайдалану: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Терілген сұраныс жарамсыз"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1505,6 +1571,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Пайдаланушының D-Bus сеансы қолжетімсіз"
+
+msgid "Applications could not be loaded"
+msgstr "Қолданбалар жүктелмеді"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3390,8 +3459,14 @@ msgstr "Дерек көзі жады аз кездегі алдын ала қа�
 msgid "Unsupported capture format"
 msgstr "Қолдау көрсетілмейтін түсіру пішімі"
 
+msgid "Capture stopped"
+msgstr "Түсіру тоқтатылды"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Түсіру буферін бөлу мүмкін емес"
+
+msgid "Capture failed"
+msgstr "Түсіру сәтсіз аяқталды"
 
 msgid "Cannot map capture buffer"
 msgstr "Түсіру буферін картаға түсіру мүмкін емес"
@@ -3454,9 +3529,6 @@ msgstr "Тапсырма жолағына бекіту"
 
 msgid "Open containing folder"
 msgstr "Сәйкес қалтаны ашу"
-
-msgid "Applications could not be loaded"
-msgstr "Қолданбалар жүктелмеді"
 
 msgid "Searching…"
 msgstr "Іздеу…"
@@ -3534,6 +3606,21 @@ msgstr "Сессия менеджері қолжетімсіз"
 msgid "Action could not be completed"
 msgstr "Әрекет аяқтала алмады"
 
+msgid "Bass Up"
+msgstr "Бас жоғары"
+
+msgid "Bass Off"
+msgstr "Бас өшірулі"
+
+msgid "Voice"
+msgstr "Дауыс"
+
+msgid "Heavy"
+msgstr "Ауыр"
+
+msgid "Classic"
+msgstr "Классикалық"
+
 msgid "Invalid address"
 msgstr "Мекенжай жарамсыз"
 
@@ -3546,6 +3633,65 @@ msgstr "Сәйкес Samsung хабарламасы жоқ"
 msgid "No recognized device response"
 msgstr "Танылған құрылғы жауабы жоқ"
 
+msgid "Left"
+msgstr "Сол"
+
+msgid "Right"
+msgstr "Оң"
+
+msgid "Case"
+msgstr "Қаптама"
+
+msgid "Bass boost"
+msgstr "Басты күшейту"
+
+msgid "Smooth"
+msgstr "Тегіс"
+
+msgid "Clear"
+msgstr "Таза"
+
+msgid "Treble boost"
+msgstr "Жоғарғы жиіліктерді күшейту"
+
+msgid "Custom"
+msgstr "Таңдаулы"
+
+msgid "Noise control with one earbud"
+msgstr "Бір құлаққаспа арқылы шу бақылауы"
+
+msgid "Ambient level"
+msgstr "Қоршаған деңгей"
+
+msgid "Voice detect"
+msgstr "Дауысты тану"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Кейін жалғастыру"
+
+msgid "Pause when removed"
+msgstr "Шығарылғанда кідірту"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Сиренаны тану"
+
+msgid "Ambient sound during calls"
+msgstr "Қоңырау кезіндегі қоршаған дыбыс"
+
+msgid "Calls"
+msgstr "Қоңыраулар"
+
+msgid "Seamless connection"
+msgstr "Үздіксіз байланыс"
+
+msgid "General"
+msgstr "Жалпы"
+
+msgid "Neck stretch reminder"
+msgstr "Мойын созу ескерткіші"
+
 msgid "Firmware"
 msgstr "Микробағдарлама"
 
@@ -3557,6 +3703,9 @@ msgstr "Қолдауы жоқ команда"
 
 msgid "Unsupported value"
 msgstr "Қолдауы жоқ мән"
+
+msgid "Sound through"
+msgstr "Дыбыс арқылы"
 
 msgid "Battery read rejected"
 msgstr "Батареяны оқу қабылданбады"
@@ -3573,14 +3722,66 @@ msgstr "Қоршаған орта"
 msgid "Active noise filter"
 msgstr "Белсенді шуды сүзу"
 
+msgid "Earbud battery"
+msgstr "Құлаққаспа батареясы"
+
 msgid "earbud"
 msgstr "құлаққап"
 
 msgid "Unknown codec"
 msgstr "Белгісіз кодек"
 
+msgid "Automatic ear detection"
+msgstr "Құлақты автоматты тану"
+
+msgid "Noise control with one AirPod"
+msgstr "Бір AirPod арқылы шу бақылауы"
+
+msgid "Swipe to change volume"
+msgstr "Дыбыс деңгейін өзгерту үшін сырғытыңыз"
+
+msgid "Personalized volume"
+msgstr "Жеке дыбыс деңгейі"
+
+msgid "Conversation awareness"
+msgstr "Сөйлесуді сезіну"
+
+msgid "Adaptive"
+msgstr "Бейімделмелі"
+
 msgid "Noise control"
 msgstr "Шуды басқару"
+
+msgid "Press speed"
+msgstr "Басу жылдамдығы"
+
+msgid "Default"
+msgstr "Әдепкі"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Баяуырақ"
+
+msgid "Slowest"
+msgstr "Ең баяу"
+
+msgid "Hold duration"
+msgstr "Басып тұру ұзақтығы"
+
+msgid "Shorter"
+msgstr "Қысқарақ"
+
+msgid "Shortest"
+msgstr "Ең қысқа"
+
+msgid "Swipe length"
+msgstr "Сүзу ұзындығы"
+
+msgid "Longer"
+msgstr "Ұзынырақ"
+
+msgid "Longest"
+msgstr "Ең ұзын"
 
 msgid "Adaptive reduction"
 msgstr "Бейімделмелі бәсеңдету"
@@ -3591,11 +3792,83 @@ msgstr "Қолдауы жоқ баптау"
 msgid "Unknown control"
 msgstr "Белгісіз басқару"
 
+msgid "Quiet"
+msgstr "Тыныш"
+
+msgid "Aware"
+msgstr "Ояу"
+
 msgid "Listening mode"
 msgstr "Тыңдау режимі"
 
+msgid "Never"
+msgstr "Ешқашан"
+
+msgid "1 hour"
+msgstr "1 сағат"
+
+msgid "Still"
+msgstr "Қозғалмайды"
+
+msgid "Voice prompts"
+msgstr "Дауысты хабарламалар"
+
+msgid "Standby timer"
+msgstr "Күту режиміндегі таймер"
+
+msgid "Multipoint"
+msgstr "Көп нүктелі"
+
+msgid "Immersive audio"
+msgstr "Шомылдырмалы дыбыс"
+
+msgid "Touch controls"
+msgstr "Сүру басқарулары"
+
+msgid "Single pinch"
+msgstr "Бір рет басу"
+
+msgid "Double pinch"
+msgstr "Қос басу"
+
+msgid "Triple pinch"
+msgstr "Үш рет басу"
+
+msgid "Pinch and hold"
+msgstr "Басып ұстап тұру"
+
+msgid "Double pinch during calls"
+msgstr "Қоңырау кезінде қос басу"
+
+msgid "Hold during calls"
+msgstr "Қоңырау кезінде басып тұру"
+
+msgid "Volume swipe"
+msgstr "Дыбыс сүзуі"
+
+msgid "Gestures"
+msgstr "Ымдар"
+
+msgid "360 audio"
+msgstr "360 дыбыс"
+
+msgid "Head tracking"
+msgstr "Басқа ілесу"
+
+msgid "Voice boost"
+msgstr "Дауысты күшейту"
+
+msgid "Volume normalization"
+msgstr "Дыбысты қалыпқа келтіру"
+
 msgid "Ear tip fit"
 msgstr "Құлаққап ұшының сәйкестігі"
+
+msgid "Left fit"
+msgstr "Солға қону"
+
+msgid "Right fit"
+msgstr "Оңға қону"
 
 msgid "Adjust tip"
 msgstr "Құлаққап ұшын реттеу"
@@ -3607,8 +3880,20 @@ msgstr "Жақсы"
 msgid "Test failed"
 msgstr "Сынақ сәтсіз аяқталды"
 
+msgid "Ring briefly"
+msgstr "Қысқа қоңырау"
+
+msgid "Stop"
+msgstr "Тоқтату"
+
 msgid "Find earbuds"
 msgstr "Құлаққаптарды табу"
+
+msgid "Low latency"
+msgstr "Төмен кідіріс"
+
+msgid "Spatial audio"
+msgstr "Кеңістіктік дыбыс"
 
 msgid "Malformed GATT tree"
 msgstr "Пішімі бұзылған GATT ағашы"
@@ -3660,6 +3945,15 @@ msgstr "Сағат батареясы"
 msgid "Speaker battery"
 msgstr "Динамик батареясы"
 
+msgid "Main"
+msgstr "Қалыпты"
+
+msgid "Bass Boost"
+msgstr "Басты күшейту"
+
+msgid "Flat"
+msgstr "Тегіс"
+
 msgid "Unknown preset"
 msgstr "Белгісіз дайын параметр"
 
@@ -3669,11 +3963,23 @@ msgstr "Эквалайзер"
 msgid "Supported"
 msgstr "Қолдау көрсетілген"
 
+msgid "Ring"
+msgstr "Қоңырау соғу"
+
 msgid "Find device"
 msgstr "Құрылғыны табу"
 
+msgid "Sync"
+msgstr "Синхрондау"
+
 msgid "Watch time"
 msgstr "Сағат уақыты"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Manufacturer"
+msgstr "Шығарушы"
 
 msgid "HID++ request timed out"
 msgstr "HID++ сұранысының уақыты бітті"
@@ -3694,17 +4000,89 @@ msgstr "DPI қабылданбады"
 msgid "Pointer DPI"
 msgstr "Меңзер DPI"
 
+msgid "Middle"
+msgstr "Ортаңғы"
+
+msgid "Forward"
+msgstr "Алға"
+
 msgid "Unavailable mapping"
 msgstr "Қолжетімсіз сәйкестендіру"
 
 msgid "Unsupported mapping"
 msgstr "Қолдауы жоқ сәйкестендіру"
 
+msgid "Mouse buttons"
+msgstr "Тышқан түймелері"
+
+msgid "High-resolution scrolling"
+msgstr "Жоғары ажыратымдылықты айналдыру"
+
+msgid "Horizontal scrolling"
+msgstr "Көлденең айналдыру"
+
+msgid "Multi-touch"
+msgstr "Көп саусақты"
+
+msgid "Pressure"
+msgstr "Қысым"
+
+msgid "Volume keys"
+msgstr "Дыбыс түймелері"
+
+msgid "Playback keys"
+msgstr "Ойнату пернелері"
+
+msgid "Side buttons"
+msgstr "Бүйір түймелері"
+
+msgid "Guide button"
+msgstr "Guide түймесі"
+
+msgid "Stick clicks"
+msgstr "Таяқша шертулері"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Аналогтік триггерлер"
+
+msgid "Test"
+msgstr "Сынау"
+
 msgid "Vibration"
 msgstr "Діріл"
 
+msgid "Axis sample"
+msgstr "Ось үлгісі"
+
 msgid "Input features"
 msgstr "Енгізу мүмкіндіктері"
+
+msgid "Blue"
+msgstr "Көк"
+
+msgid "Mint"
+msgstr "Жалбыз"
+
+msgid "Purple"
+msgstr "Күлгін"
+
+msgid "Amber"
+msgstr "Қоңыр сары"
+
+msgid "Red"
+msgstr "Қызыл"
+
+msgid "Release"
+msgstr "Босату"
+
+msgid "Light"
+msgstr "Ашық"
+
+msgid "Firm"
+msgstr "Қатты"
 
 msgid "Unsupported color"
 msgstr "Қолдауы жоқ түс"
@@ -3721,11 +4099,17 @@ msgstr "Жарық жолағын орнату"
 msgid "Set trigger resistance"
 msgstr "Триггер кедергісін орнату"
 
+msgid "Controller"
+msgstr "Ойын басқарғыш"
+
 msgid "Invalid button order"
 msgstr "Түйме реті жарамсыз"
 
 msgid "No buttons"
 msgstr "Түйме жоқ"
+
+msgid "Swap"
+msgstr "Ауыстыру"
 
 msgid "South and east buttons"
 msgstr "Төменгі және оң жақ түймелер"
@@ -3738,6 +4122,9 @@ msgstr "Алдымен таяқшаларды босатыңыз"
 
 msgid "Release sticks first"
 msgstr "Алдымен таяқшаларды босатыңыз"
+
+msgid "Linux joystick applications"
+msgstr "Linux джойстик қосымшалары"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3776,8 +4163,18 @@ msgstr "Дыбыс оқиғалар ілмегін инициализациял�
 msgid "Cannot initialize audio client"
 msgstr "Дыбыс клиентін инициализациялау мүмкін емес"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Дыбыс байланысы сәтсіз"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Дыбыс сервері бұл өзгертуді растамады"
+
+msgid "No default audio input"
+msgstr "Әдепкі аудио кірісі жоқ"
+
+msgid "No default audio output"
+msgstr "Әдепкі дыбыс шығысы жоқ"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire дыбысы қолжетімсіз"
@@ -3818,11 +4215,20 @@ msgstr "Сәйкес дыбыс құрылғысы жоқ"
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ нысандар тізімі жарамсыз"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth батареясы төмен"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth құрылғысы"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth сөнген"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Іздеу алдында Bluetooth қосыңыз"
+
+msgid "Scan cancelled"
+msgstr "Сканерлеу тоқтатылды"
 
 msgid "No pending pairing"
 msgstr "Күтудегі жұптастыру жоқ"
@@ -3920,6 +4326,15 @@ msgstr "Дисплей режимі жоғалып кетті"
 msgid "Invalid display orientation"
 msgstr "Дисплей бағыты жарамсыз"
 
+msgid "Output management ended"
+msgstr "Шығысты басқару аяқталды"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Экран драйвері бұл режимді, масштабты немесе VRR баптауын бас тартты"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Қолдану кезінде экрандар өзгерді; жаңартып, қайталап көріңіз"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA көмекшісі оқылуға келмейтін күй туралы хабарлады"
 
@@ -3938,6 +4353,9 @@ msgstr "Басып шығару операциясын кодтау мүмкін
 msgid "Invalid printing system response"
 msgstr "Басып шығару жүйесінің жауабы жарамсыз"
 
+msgid "The broker reported an unreadable state"
+msgstr "Брокер оқылмайтын күйді хабарлады"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS брокеріне жету мүмкін емес"
 
@@ -3949,6 +4367,9 @@ msgstr "Брокер жауабы тым үлкен"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Брокер оқылуға келмейтін жауап жіберді"
+
+msgid "The broker refused the request"
+msgstr "Брокер сұранысты бас тартты"
 
 msgid "Unsupported broker operation"
 msgstr "Қолдауы жоқ брокер операциясы"
@@ -3977,8 +4398,17 @@ msgstr "Белгісіз сеанс идентификаторы"
 msgid "A user login session is required"
 msgstr "Пайдаланушының кіру сеансы қажет"
 
+msgid "Invalid request"
+msgstr "Сұраныс жарамсыз"
+
+msgid "Unknown typed operation"
+msgstr "Белгісіз терілген амал"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight қызметін өзгерту бұрыннан жүріп жатыр"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf уақытында дайын болмады"
 
 msgid "Invalid monitor inventory"
 msgstr "Мониторлар тізімі жарамсыз"
@@ -4019,6 +4449,13 @@ msgstr "Басып шығару күйі жарамсыз"
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA күйі жарамсыз"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Сыртқы экран жарықтығы қолжетімсіз. Белсенді жергілікті сеанс пен DDC/CI "
+"қолдауы қажет."
+
 msgid "Invalid boot state"
 msgstr "Жүктеу күйі жарамсыз"
 
@@ -4043,6 +4480,9 @@ msgstr "Шығыстарды басқару қолжетімсіз"
 msgid "Pila supports SDR output only"
 msgstr "Pila тек SDR шығысын қолдайды"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Сұраныс жіберген қосымша жабылды; экран өзгерісі кері қайтарылды"
+
 msgid "Output management disappeared"
 msgstr "Шығыстарды басқару жоғалып кетті"
 
@@ -4066,6 +4506,15 @@ msgstr "Түсқағаз 16 мегапиксельдік жады шегінен
 
 msgid "Wallpaper worker failed"
 msgstr "Тұсқағаз процесі сәтсіз аяқталды"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Құрылғыда көрсетілген PIN енгізіңіз"
+
+msgid "Enter the six-digit passkey"
+msgstr "Алты таңбалы кілтті енгізіңіз"
+
+msgid "Allow this device to pair?"
+msgstr "Бұл құрылғының түйінделуіне рұқсат етіңіз бе?"
 
 msgid "Pairing request expired"
 msgstr "Теңестіру сұранысының уақыты бітті"
@@ -4155,6 +4604,24 @@ msgstr "Күні қолжетімсіз"
 msgid "Time unavailable"
 msgstr "Уақыты қолжетімсіз"
 
+msgid "Could not save the received file"
+msgstr "Алынған файлды сақтау мүмкін емес"
+
+msgid "Not accepting this file"
+msgstr "Бұл файл қабылданбайды"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth файл сұранысы"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Файлды қабылдау немесе бас тарту үшін Bluetooth ашыңыз."
+
+msgid "File transfer complete"
+msgstr "Файл тасымалдауы аяқталды"
+
+msgid "File transfer failed"
+msgstr "Файл тасымалы сәтсіз"
+
 msgid "Unknown sender"
 msgstr "Белгісіз жіберуші"
 
@@ -4236,6 +4703,9 @@ msgstr "терезе сәйкестіргіші жоқ"
 msgid "unsupported decoration"
 msgstr "қолдауы жоқ безендіру"
 
+msgid "Invalid Settings reply"
+msgstr "Баптаулар жауабы жарамсыз"
+
 msgid "Invalid system response"
 msgstr "Жүйенің жауабы жарамсыз"
 
@@ -4253,6 +4723,11 @@ msgstr "ConnMan технологияларының тізімі жарамсыз
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan байланыстарының тізімі жарамсыз"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Wi-Fi құрылғысы жоқ. Аппарат ауыстырғышты немесе бағдарламалық жасақтаманы "
+"тексеріңіз."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Іздеу алдында Wi-Fi қосыңыз"
@@ -4289,10 +4764,54 @@ msgstr "ConnMan қолжетімсіз"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Жасырын желі табылмады. Атын, сигналын және радио күйін тексеріп, қайта іздеңіз."
+msgstr ""
+"Жасырын желі табылмады. Атын, сигналын және радио күйін тексеріп, қайта "
+"іздеңіз."
 
 msgid "VPN is unavailable"
 msgstr "VPN қолжетімсіз"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · байланысы шектеулі"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} байланысуда"
+
+msgid "Audio unavailable"
+msgstr "Дыбыс қолжетімсіз"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Дыбыс"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Дыбыс деңгейі {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарея {percent}% · зарядталуда"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарея {percent}% · разрядталуда"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарея {percent}% · толық зарядталған"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарея {percent}% · зарядталмайды"
+
+msgid "Battery level unavailable"
+msgstr "Батарея деңгейі қолжетімсіз"
 
 msgid "Incomplete split"
 msgstr "Бөлу толық емес"
@@ -4308,6 +4827,31 @@ msgstr "Орналасуда ең көбі 12 плитка бола алады"
 
 msgid "Unexpected extra tiles"
 msgstr "Күтпеген қосымша плиткалар"
+
+msgid "Halves"
+msgstr "Жартылар"
+
+msgid "Wide left"
+msgstr "Солға кең"
+
+msgid "Wide right"
+msgstr "Жоғарғы оң жақ"
+
+msgid "Thirds"
+msgstr "Үштен бірлер"
+
+msgid "Focus"
+msgstr "Фокус"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Принтерлер"
+
+msgid "Stacked right"
+msgstr "Оңға жиналған"
+
+msgid "Stacked left"
+msgstr "Бэкендтің әдепкі мәні"
 
 msgid "Invalid activation sensitivity"
 msgstr "Белсендіру сезімталдығы жарамсыз"
@@ -4457,11 +5001,41 @@ msgstr "Бұл VPN әрекеті емес"
 msgid "Boot configuration is busy"
 msgstr "Жүктеу баптаулары бос емес"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Бастау бөлімі табылмады, немесе тек оқу үшін тіркелген"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Жүктеу жазбалары жеңілдету баптауы туралы келіспейді"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Жүктеу жазбалары CPU жеңілдетулерін атамайды"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Жүріп тұрған ядро бәсеңдету параметрінсіз іске қосылды"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Жүктеу жазбалары жүктеу мәзірі туралы келіспейді"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Бастау жазбалары мәзірді жасыруға болмай тұрып жазылды"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Жүктеу жазбалары жүктеу мәзірі баптауын тіркемейді"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Жүктеу бөлімінде жүктеу жазбалары табылмады"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Құрылғы берілісті қабылдамады"
+
 msgid "This boot loader has no menu to show"
 msgstr "Бұл жүктегіштің көрсетілетін мәзірі жоқ"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Құрылғы берілісті қабылдамады"
+
+msgid "The boot partition is missing"
+msgstr "Жүктеу бөлімі жоқ"
 
 msgid "Monitor worker is unavailable"
 msgstr "Монитор процесі қолжетімсіз"
@@ -4478,6 +5052,9 @@ msgstr "Монитор процесі сәтсіз аяқталды"
 msgid "Invalid monitor worker response"
 msgstr "Монитор процесінің жауабы жарамсыз"
 
+msgid "The monitor did not respond in time"
+msgstr "Монитор уақытында жауап бермеді"
+
 msgid "Monitor hardware access requires root"
 msgstr "Монитор жабдығына қол жеткізу үшін root қажет"
 
@@ -4486,6 +5063,13 @@ msgstr "Монитор сұранысы жарамсыз"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор жарамсыз жарық диапазонын қайтарды"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Монитор мүмкіндіктердің толық тізімін қайтармады. Кәдімгі басқару "
+"элементтері тікелей тексеріледі."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор бұл мүмкіндік үшін жазылатын басқару элементін бермейді"
@@ -4513,6 +5097,9 @@ msgstr "Драйвер операциясы бұрыннан жүріп жаты
 
 msgid "PC setup is not pending"
 msgstr "Компьютерді баптау кезекте емес"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Монитор профилін оқу мүмкін болмады"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs дайындау үшін x86_64-те root қажет"
@@ -4544,11 +5131,26 @@ msgstr "Жүктеу жазбалары UFlinux баптауларына ұқс�
 msgid "The boot menu generator produced no entries"
 msgstr "Жүктеу мәзірін құрастырғыш жазба шығармады"
 
+msgid "The package database is unreadable"
+msgstr "Пакеттер дерекқоры оқылмайды"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard жүктеу жазбасы табылмады"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA жүктеу жазбаларында жарамсыз GPU бұғат ашу мақсаты бар"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU босату модулі сөндірулі"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU босату модулі жүктелмеді"
+
+msgid "The kernel log could not be read"
+msgstr "Жүктеу жазбаларын оқу мүмкін болмады."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ядро бұл GPU үшін босатуды хабарламады"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Бұл амал үшін авторизация ережесі анықталмаған"
@@ -4558,6 +5160,9 @@ msgstr "Әкімші рұқсаты қабылданбады немесе бас
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Жүйелік қызмет root ретінде D-Bus арқылы іске қосылуы керек"
+
+msgid "Request too large or service busy"
+msgstr "Тым үлкен сұраныс"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Сағатты реттемес бұрын автоматты уақытты өшіріңіз"
@@ -4577,6 +5182,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Белгісіз операция"
+
+msgid "System worker failed"
+msgstr "Жүйелік жұмысшы сәтсіз"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Орнатылған IANA уақыт белдеуін таңдаңыз"
@@ -4757,6 +5365,9 @@ msgstr "Bluetooth-ді қосу немесе өшіру"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth қуатын өзгерту үшін авторизация қажет"
+
+#~ msgid "Service "
+#~ msgstr "Қызметті тоқтату"
 
 #~ msgid "Add Device…"
 #~ msgstr "Құрылғы қосу…"

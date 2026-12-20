@@ -72,6 +72,9 @@ msgstr "Variablat UEFI nuk janë të disponueshme"
 msgid "Preparing storage"
 msgstr "Duke përgatitur ruajtjen"
 
+msgid "Invalid home path"
+msgstr "Shteg i pavlefshëm i shtëpisë"
+
 msgid "Invalid target path"
 msgstr "Shteg i pavlefshëm i synuar"
 
@@ -232,6 +235,9 @@ msgstr "Fjalëkalim i pasaktë"
 
 msgid "Could not inspect disks."
 msgstr "Nuk u mundë inspektimi i disqeve."
+
+msgid "Incompatible installer backend"
+msgstr "Backend i papërshtatshëm i instaluesit"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalimi dështoi. Synimi mund të jetë i papërfunduar."
@@ -973,6 +979,9 @@ msgstr ""
 "Pas ruajtjes, skano dhe lidhu duke përdorur listën e lidhjeve. ConnMan do të "
 "menaxhojë lidhjen; iwd lexon profilin e mbrojtur."
 
+msgid "Invalid Settings reply"
+msgstr "Përgjigje e pavlefshme e Settings"
+
 msgid "Cannot encode system operation"
 msgstr "Konfigurimi nuk mund të lexohet"
 
@@ -993,6 +1002,9 @@ msgstr "Listë lidhjesh VPN e pavlefshme"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Listë lidhjesh VPN e pavlefshme"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Nuk ka pajisje Wi-Fi. Kontrollo çelësin hardware ose firmware-in."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Aktivizoni Wi-Fi përpara skanimit"
@@ -1024,6 +1036,51 @@ msgstr "Asnjë ekran i lidhur nuk ka mënyrë të përdorshme"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Hapësirat e dritareve duhet të jenë midis 0 dhe 128 pikselë"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Kërkimi i shërbimeve Bluetooth kërkon sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Pajisja Bluetooth nuk është më e disponueshme"
+
+msgid "Device did not advertise a control channel"
+msgstr "Pajisja nuk e konfirmoi ndryshimin."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth nuk është i disponueshëm"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth nuk është i disponueshëm"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Pajisja Bluetooth nuk është më e disponueshme"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Mbaroi koha për përgjigjen e pajisjes"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nuk ka përgjigje të njohur të pajisjes"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth nuk është i disponueshëm"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Kontrolli Bluetooth nuk mbështetet"
+
+msgid "Device control channel is busy"
+msgstr "Kontrollet e pajisjes humbën kohën e duhur"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nuk u lidh me kanalin e kontrollit të pajisjes"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Mbaroi koha për gjendjen e kufjeve"
+
+msgid "No valid earbud status received"
+msgstr "Nuk u mor gjendje e vlefshme e kufjeve"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Pajisja nuk e konfirmoi ndryshimin."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Zgjidhni power-saver, balanced ose performance"
 
@@ -1036,16 +1093,65 @@ msgstr "Zgjidhni shfaqjen ose fshehjen e menysë së nisjes"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Zgjidhni boot_menu menu ose hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Formësimi i nisjes është i zënë"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nuk është i disponueshëm"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Rrjeti i fshehur nuk u gjet. Kontrolloni emrin, sinjalin dhe gjendjen e radios, pastaj skanoni përsëri."
+msgstr ""
+"Rrjeti i fshehur nuk u gjet. Kontrolloni emrin, sinjalin dhe gjendjen e "
+"radios, pastaj skanoni përsëri."
 
 msgid "VPN is unavailable"
 msgstr "Audioja nuk është e disponueshme"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · lidhshmëri e kufizuar"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Duke u lidhur me {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio e paarritshme"
+
+msgid "Sound muted"
+msgstr "Zëri"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Vëllimi {volume}%"
+
+msgid "External power"
+msgstr "Energji e jashtme"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Bateria {percent}% · duke u karikuar"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Bateria {percent}% · duke u shkarkuar"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Bateria {percent}% · plotësisht e karikuar"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Bateria {percent}% · nuk karikohet"
+
+msgid "Battery level unavailable"
+msgstr "Niveli i baterisë i paarritshëm"
 
 msgid "Incomplete split"
 msgstr "Ndarje e paplotë"
@@ -1061,6 +1167,30 @@ msgstr "Një skemë mund të ketë deri në 12 pllaka"
 
 msgid "Unexpected extra tiles"
 msgstr "Pllaka shtesë të papritura"
+
+msgid "Halves"
+msgstr "Për gjysma"
+
+msgid "Wide left"
+msgstr "Gjerë majtas"
+
+msgid "Wide right"
+msgstr "Këndi i sipërm djathtas"
+
+msgid "Thirds"
+msgstr "Të tretat"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Printerët"
+
+msgid "Stacked right"
+msgstr "I grumbulluar djathtas"
+
+msgid "Stacked left"
+msgstr "Parazgjedhja e backend-it"
 
 msgid "Invalid activation sensitivity"
 msgstr "Ndjeshmëri aktivizimi e pavlefshme"
@@ -1212,11 +1342,41 @@ msgstr "S'është veprim VPN"
 msgid "Boot configuration is busy"
 msgstr "Formësimi i nisjes është i zënë"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Nuk u gjet pjesa e nisjes, ose është montuar vetëm për lexim"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Regjistrimet e nisjes nuk bien dakord për cilësimin e lehtësimit"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Regjistrimet e nisjes nuk përmendin lehtësimet e CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Kerneli në ekzekutim u nis pa një cilësim lehtësimi"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Regjistrimet e nisjes nuk bien dakord për menynë e nisjes"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Regjistrimet e nisjes u shkruan para se të mund të fshihej menuja"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Regjistrimet e nisjes nuk regjistrojnë cilësim të menysë së nisjes"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Nuk u gjetën hyrje nisjeje në ndarjen e nisjes"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Pajisja nuk e pranoi transferimin"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ky ngarkues nisjeje s'ka menu për të shfaqur"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Pajisja nuk e pranoi transferimin"
+
+msgid "The boot partition is missing"
+msgstr "Mungon ndarja e nisjes"
 
 msgid "Monitor worker is unavailable"
 msgstr "Punoësi i monitorit dështoi"
@@ -1233,6 +1393,9 @@ msgstr "Punoësi i monitorit dështoi"
 msgid "Invalid monitor worker response"
 msgstr "Përgjigje autorizimi e pavlefshme"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitori nuk u përgjigj me kohë"
+
 msgid "Monitor hardware access requires root"
 msgstr "Qasja te hardware-i i monitorit kërkon root"
 
@@ -1241,6 +1404,13 @@ msgstr "Modalitet i pavlefshëm"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitori ktheu një gamë ndriçimi të pavlefshme"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitori nuk ktheu një listë të plotë aftësish. Kontrollet e zakonshme "
+"kontrollohen drejtpërdrejt."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitori nuk ofron një kontroll të shkrueshëm për këtë veçori"
@@ -1268,6 +1438,9 @@ msgstr "Shërbimi i Parametrave po ekzekutohet tashmë"
 
 msgid "PC setup is not pending"
 msgstr "Përgatitja e PC-së nuk është në pritje"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Profili i monitorit nuk mund të lexohej"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Përgatitja e initramfs të NVIDIA kërkon root në x86_64"
@@ -1299,12 +1472,27 @@ msgstr "Hyrjet e nisjes nuk duken si konfigurim UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Gjeneruesi i menysë së nisjes nuk prodhoi asnjë hyrje"
 
+msgid "The package database is unreadable"
+msgstr "Baza e të dhënave të paketave është e palexueshme"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Hyrja e nisjes NVIDIA Standard nuk u gjet"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Hyrjet e nisjes NVIDIA përmbajnë një objektiv të pavlefshëm hapjeje GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Moduli i çkylljes së GPU-së është joaktiv"
+
+msgid "The GPU unlock module did not load"
+msgstr "Moduli i çkylljes së GPU-së nuk u ngarkua"
+
+msgid "The kernel log could not be read"
+msgstr "Hyrjet e nisjes nuk mund të lexoheshin."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kerneli nuk raportoi çkyllje për këtë GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nuk është përcaktuar asnjë rregull autorizimi për këtë operacion"
@@ -1314,6 +1502,15 @@ msgstr "Autorizimi i administratorit u refuzua ose u anulua"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Shërbimi i sistemit duhet të aktivizohet me D-Bus si root"
+
+msgid "Invalid request"
+msgstr "Kërkesë e pavlefshme"
+
+msgid "Request too large or service busy"
+msgstr "Kërkesa shumë e madhe"
+
+msgid "Unknown typed operation"
+msgstr "Veprim i shtypur i panjohur"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Çaktivizoni kohën automatike para se të rregulloni orën"
@@ -1333,6 +1530,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Veprim i panjohur"
+
+msgid "System worker failed"
+msgstr "Punëtori i sistemit dështoi"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Zgjidhni një zonë kohore IANA të instaluar"
@@ -1444,9 +1644,6 @@ msgstr "Instalo UFlinux në këtë kompjuter"
 
 #~ msgid "Refresh"
 #~ msgstr "Rifresko"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Particioni i nisjes duhet të jetë FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC kërkon një particion nisjeje PReP"

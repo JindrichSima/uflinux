@@ -72,6 +72,9 @@ msgstr "UEFI 变量不可用"
 msgid "Preparing storage"
 msgstr "正在准备存储"
 
+msgid "Invalid home path"
+msgstr "主目录路径无效"
+
 msgid "Invalid target path"
 msgstr "目标路径无效"
 
@@ -227,6 +230,9 @@ msgstr "密码无效"
 
 msgid "Could not inspect disks."
 msgstr "无法检查磁盘。"
+
+msgid "Incompatible installer backend"
+msgstr "安装程序后端不兼容"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "安装失败。目标可能不完整。"
@@ -942,6 +948,9 @@ msgstr ""
 "保存后，使用连接列表扫描并连接。ConnMan 将管理连接；iwd 读取受保护的配置文"
 "件。"
 
+msgid "Invalid Settings reply"
+msgstr "设置返回无效响应"
+
 msgid "Cannot encode system operation"
 msgstr "无法读取配置"
 
@@ -962,6 +971,9 @@ msgstr "VPN 连接列表无效"
 
 msgid "Invalid ConnMan connection list"
 msgstr "VPN 连接列表无效"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "没有可用的 Wi-Fi 设备。请检查硬件开关或固件。"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "扫描前请先开启 Wi-Fi"
@@ -993,6 +1005,51 @@ msgstr "已连接的显示器均无可用模式"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "窗口间距必须在 0 到 128 像素之间"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "查找蓝牙服务需要 sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "蓝牙设备现已不可用"
+
+msgid "Device did not advertise a control channel"
+msgstr "设备未确认此更改。"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "蓝牙不可用"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "蓝牙不可用"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "蓝牙设备现已不可用"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "等待设备响应超时"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "没有可识别的设备响应"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "蓝牙不可用"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "不支持的蓝牙控制项"
+
+msgid "Device control channel is busy"
+msgstr "设备控制超时"
+
+msgid "Could not connect to the device control channel"
+msgstr "无法连接到设备控制通道"
+
+msgid "Timed out waiting for earbud status"
+msgstr "等待耳机状态超时"
+
+msgid "No valid earbud status received"
+msgstr "未收到有效的耳机状态"
+
+msgid "Earbuds did not confirm the change"
+msgstr "设备未确认此更改。"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "请选择 power-saver、balanced 或 performance"
 
@@ -1005,6 +1062,9 @@ msgstr "请选择显示还是隐藏启动菜单"
 msgid "Choose boot_menu menu or hidden"
 msgstr "请为 boot_menu 选择 menu 或 hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "启动配置正忙"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf 不可用"
 
@@ -1015,6 +1075,50 @@ msgstr "未找到隐藏网络。请确认其名称、信号和无线电状态，
 
 msgid "VPN is unavailable"
 msgstr "音频不可用"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · 连接受限"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "正在连接到 {name}"
+
+msgid "Audio unavailable"
+msgstr "音频不可用"
+
+msgid "Sound muted"
+msgstr "声音"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "音量 {volume}%"
+
+msgid "External power"
+msgstr "外部电源"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "电池 {percent}% · 正在充电"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "电池 {percent}% · 正在放电"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "电池 {percent}% · 已充满"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "电池 {percent}% · 未在充电"
+
+msgid "Battery level unavailable"
+msgstr "无法获取电池电量"
 
 msgid "Incomplete split"
 msgstr "拆分不完整"
@@ -1030,6 +1134,30 @@ msgstr "一个布局最多可包含 12 个磁贴"
 
 msgid "Unexpected extra tiles"
 msgstr "出现了多余的磁贴"
+
+msgid "Halves"
+msgstr "对半分"
+
+msgid "Wide left"
+msgstr "左侧加宽"
+
+msgid "Wide right"
+msgstr "右上角"
+
+msgid "Thirds"
+msgstr "三等分"
+
+msgid "Focus"
+msgstr "聚焦"
+
+msgid "Quarters"
+msgstr "打印机"
+
+msgid "Stacked right"
+msgstr "右侧堆叠"
+
+msgid "Stacked left"
+msgstr "后端默认值"
 
 msgid "Invalid activation sensitivity"
 msgstr "激活灵敏度无效"
@@ -1181,11 +1309,41 @@ msgstr "这不是 VPN 操作"
 msgid "Boot configuration is busy"
 msgstr "启动配置正忙"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "找不到启动分区，或它以只读方式挂载"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "引导项之间对缓解设置存在分歧"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "引导项未提及 CPU 缓解"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "当前内核启动时未带缓解设置"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "引导项之间对引导菜单存在分歧"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "启动项已写入，但菜单尚未隐藏"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "引导项未记录引导菜单设置"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "在启动分区上未找到任何启动项"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "设备未接受该传输"
+
 msgid "This boot loader has no menu to show"
 msgstr "此引导加载程序没有可显示的菜单"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "设备未接受该传输"
+
+msgid "The boot partition is missing"
+msgstr "缺少引导分区"
 
 msgid "Monitor worker is unavailable"
 msgstr "显示器工作进程失败"
@@ -1202,6 +1360,9 @@ msgstr "显示器工作进程失败"
 msgid "Invalid monitor worker response"
 msgstr "身份验证响应无效"
 
+msgid "The monitor did not respond in time"
+msgstr "显示器未及时响应"
+
 msgid "Monitor hardware access requires root"
 msgstr "访问显示器硬件需要 root 权限"
 
@@ -1210,6 +1371,11 @@ msgstr "模式无效"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "显示器返回了无效的亮度范围"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "显示器未返回完整的能力列表。将直接检查常用控制项。"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "显示器未为此功能提供可写入的控制项"
@@ -1237,6 +1403,9 @@ msgstr "设置服务已在运行"
 
 msgid "PC setup is not pending"
 msgstr "没有待处理的电脑设置"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "无法读取显示器配置文件"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "在 x86_64 上准备 NVIDIA initramfs 需要 root 权限"
@@ -1268,11 +1437,26 @@ msgstr "启动项看起来不是 UFlinux 配置"
 msgid "The boot menu generator produced no entries"
 msgstr "启动菜单生成器未生成任何条目"
 
+msgid "The package database is unreadable"
+msgstr "软件包数据库无法读取"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "找不到 NVIDIA Standard 启动项"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA 启动项包含无效的 GPU 解锁目标"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU 解锁模块未启用"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU 解锁模块未加载"
+
+msgid "The kernel log could not be read"
+msgstr "无法读取启动项。"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "内核未报告此 GPU 已解锁"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "此操作未定义授权规则"
@@ -1282,6 +1466,15 @@ msgstr "管理员授权被拒绝或已取消"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "系统服务必须以 root 身份通过 D-Bus 激活"
+
+msgid "Invalid request"
+msgstr "无效请求"
+
+msgid "Request too large or service busy"
+msgstr "请求过大"
+
+msgid "Unknown typed operation"
+msgstr "未知的类型化操作"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "设置时钟前请先关闭自动时间"
@@ -1299,6 +1492,9 @@ msgstr "请使用 1–32 字节的 SSID 和 8–63 个字符的密码，开放�
 
 msgid "Unknown operation"
 msgstr "操作未知"
+
+msgid "System worker failed"
+msgstr "系统工作进程失败"
 
 msgid "Choose an installed IANA timezone"
 msgstr "请选择已安装的 IANA 时区"
@@ -1407,9 +1603,6 @@ msgstr "在此计算机上安装 UFlinux"
 
 #~ msgid "Refresh"
 #~ msgstr "刷新"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "引导分区必须是 FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC 需要 PReP 引导分区"

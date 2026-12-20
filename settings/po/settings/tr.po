@@ -626,6 +626,9 @@ msgstr "Yazılım"
 msgid "Graphics"
 msgstr "Ekran Kartı"
 
+msgid "Distribution"
+msgstr "Dağıtım"
+
 msgid "Distribution version"
 msgstr "Dağıtım sürümü"
 
@@ -1275,6 +1278,51 @@ msgstr "Ayar ara"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Pencere aralıkları 0 ile 128 piksel arasında olmalıdır"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth hizmetleri araması sdptool gerektirir"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth aygıtı artık kullanılamıyor"
+
+msgid "Device did not advertise a control channel"
+msgstr "Cihaz değişikliği onaylamadı."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth kullanılamıyor"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth kullanılamıyor"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth aygıtı artık kullanılamıyor"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Aygıt yanıtı bekleme zaman aşımına uğradı"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Tanınan bir aygıt yanıtı yok"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth kullanılamıyor"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth denetimi desteklenmiyor"
+
+msgid "Device control channel is busy"
+msgstr "Cihaz kontrolleri zaman aşımına uğradı"
+
+msgid "Could not connect to the device control channel"
+msgstr "Aygıtın denetim kanalına bağlanılamadı"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Kulaklık durumu bekleme zaman aşımına uğradı"
+
+msgid "No valid earbud status received"
+msgstr "Geçerli kulaklık durumu alınmadı"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Cihaz değişikliği onaylamadı."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1402,6 +1450,9 @@ msgstr "Önyükleme menüsünü göster veya gizle seçin"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu için menu veya hidden seçin"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Önyükleme yapılandırması meşgul"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Yeniden Başlat"
@@ -1411,6 +1462,9 @@ msgstr "Kapat"
 
 msgid "Cannot encode system operation"
 msgstr "Sistem işlemi kodlamıyor"
+
+msgid "Invalid system reply"
+msgstr "Sistem geçersiz yanıt"
 
 msgid "This Computer"
 msgstr "Bu Bilgisayar"
@@ -1448,14 +1502,23 @@ msgstr "OpenDocument Sunumu"
 msgid "Request too large"
 msgstr "İstek çok büyük"
 
+msgid "Invalid typed system request"
+msgstr "Geçersiz yazılan sistem isteği"
+
 msgid "Missing value"
 msgstr "Değer eksik"
+
+msgid "Invalid value"
+msgstr "Geçersiz değer"
 
 msgid "Choose on or off"
 msgstr "Açık veya kapalı seçin"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth cihaz yolu belirtin"
+
+msgid "Invalid state"
+msgstr "Geçersiz durum"
 
 msgid "Missing control"
 msgstr "Denetim eksik"
@@ -1476,6 +1539,9 @@ msgstr "Kullanım: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Kullanım: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Geçersiz yazılan istek"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1489,6 +1555,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Kullanıcı D-Bus oturumu kullanılamıyor"
+
+msgid "Applications could not be loaded"
+msgstr "Uygulamalar yüklenemedi"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3368,8 +3437,14 @@ msgstr "Kaynak, düşük bellek önizleme sınırını aşıyor"
 msgid "Unsupported capture format"
 msgstr "Desteklenmeyen yakalama biçimi"
 
+msgid "Capture stopped"
+msgstr "Yakalama durduruldu"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Yakalama arabelleği ayrılamıyor"
+
+msgid "Capture failed"
+msgstr "Yakalama başarısız"
 
 msgid "Cannot map capture buffer"
 msgstr "Yakalama arabelleği eşlenemiyor"
@@ -3432,9 +3507,6 @@ msgstr "Görev çubuğuna sabitle"
 
 msgid "Open containing folder"
 msgstr "İçeren klasörü aç"
-
-msgid "Applications could not be loaded"
-msgstr "Uygulamalar yüklenemedi"
 
 msgid "Searching…"
 msgstr "Aranıyor…"
@@ -3513,6 +3585,21 @@ msgstr "Oturum yöneticisi kullanılamıyor"
 msgid "Action could not be completed"
 msgstr "İşlem tamamlanamadı"
 
+msgid "Bass Up"
+msgstr "Bas yukarı"
+
+msgid "Bass Off"
+msgstr "Bas kapalı"
+
+msgid "Voice"
+msgstr "Ses"
+
+msgid "Heavy"
+msgstr "Ağır"
+
+msgid "Classic"
+msgstr "Klasik"
+
 msgid "Invalid address"
 msgstr "Geçersiz adres"
 
@@ -3525,6 +3612,65 @@ msgstr "Eşleşen Samsung iletisi yok"
 msgid "No recognized device response"
 msgstr "Tanınan bir aygıt yanıtı yok"
 
+msgid "Left"
+msgstr "Sol"
+
+msgid "Right"
+msgstr "Sağ"
+
+msgid "Case"
+msgstr "Kılıf"
+
+msgid "Bass boost"
+msgstr "Bas yükseltme"
+
+msgid "Smooth"
+msgstr "Yumuşak"
+
+msgid "Clear"
+msgstr "Berrak"
+
+msgid "Treble boost"
+msgstr "Tiz yükseltme"
+
+msgid "Custom"
+msgstr "Özel"
+
+msgid "Noise control with one earbud"
+msgstr "Tek kulaklıkla gürültü kontrolü"
+
+msgid "Ambient level"
+msgstr "Ortam düzeyi"
+
+msgid "Voice detect"
+msgstr "Ses algılama"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Şundan sonra sürdür"
+
+msgid "Pause when removed"
+msgstr "Kaldırıldığında duraklat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Siren algılama"
+
+msgid "Ambient sound during calls"
+msgstr "Aramalar sırasında ortam sesi"
+
+msgid "Calls"
+msgstr "Aramalar"
+
+msgid "Seamless connection"
+msgstr "Dikişsiz bağlantı"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Neck stretch reminder"
+msgstr "Boyun germe hatırlatıcısı"
+
 msgid "Firmware"
 msgstr "Donanım yazılımı"
 
@@ -3536,6 +3682,9 @@ msgstr "Komut desteklenmiyor"
 
 msgid "Unsupported value"
 msgstr "Desteklenmeyen değer"
+
+msgid "Sound through"
+msgstr "Ses şu aygıttan"
 
 msgid "Battery read rejected"
 msgstr "Pil okuması reddedildi"
@@ -3552,14 +3701,66 @@ msgstr "Ortam"
 msgid "Active noise filter"
 msgstr "Etkin gürültü filtresi"
 
+msgid "Earbud battery"
+msgstr "Kulaklık pili"
+
 msgid "earbud"
 msgstr "kulaklık"
 
 msgid "Unknown codec"
 msgstr "Bilinmeyen codec"
 
+msgid "Automatic ear detection"
+msgstr "Kulağı otomatik algılama"
+
+msgid "Noise control with one AirPod"
+msgstr "Tek AirPod ile gürültü kontrolü"
+
+msgid "Swipe to change volume"
+msgstr "Ses düzeyini değiştirmek için kaydırın"
+
+msgid "Personalized volume"
+msgstr "Kişiselleştirilmiş ses düzeyi"
+
+msgid "Conversation awareness"
+msgstr "Sohbet farkındalığı"
+
+msgid "Adaptive"
+msgstr "Uyarlanabilir"
+
 msgid "Noise control"
 msgstr "Gürültü denetimi"
+
+msgid "Press speed"
+msgstr "Basma hızı"
+
+msgid "Default"
+msgstr "Öntanımlı"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Daha yavaş"
+
+msgid "Slowest"
+msgstr "En yavaş"
+
+msgid "Hold duration"
+msgstr "Basma süresi"
+
+msgid "Shorter"
+msgstr "Daha kısa"
+
+msgid "Shortest"
+msgstr "En kısa"
+
+msgid "Swipe length"
+msgstr "Kaydırma uzunluğu"
+
+msgid "Longer"
+msgstr "Daha uzun"
+
+msgid "Longest"
+msgstr "En uzun"
 
 msgid "Adaptive reduction"
 msgstr "Uyarlanabilir azaltma"
@@ -3570,11 +3771,83 @@ msgstr "Desteklenmeyen ayar"
 msgid "Unknown control"
 msgstr "Bilinmeyen denetim"
 
+msgid "Quiet"
+msgstr "Sessiz"
+
+msgid "Aware"
+msgstr "Duyarlı"
+
 msgid "Listening mode"
 msgstr "Dinleme modu"
 
+msgid "Never"
+msgstr "Asla"
+
+msgid "1 hour"
+msgstr "1 saat"
+
+msgid "Still"
+msgstr "Hareketsiz"
+
+msgid "Voice prompts"
+msgstr "Sesli istemler"
+
+msgid "Standby timer"
+msgstr "Bekleme zamanlayıcısı"
+
+msgid "Multipoint"
+msgstr "Çoklu nokta"
+
+msgid "Immersive audio"
+msgstr "Sarmalayıcı ses"
+
+msgid "Touch controls"
+msgstr "Dokunmatik kontroller"
+
+msgid "Single pinch"
+msgstr "Tek sıkma"
+
+msgid "Double pinch"
+msgstr "Çift sıkıştırma"
+
+msgid "Triple pinch"
+msgstr "Üçlü sıkıştırma"
+
+msgid "Pinch and hold"
+msgstr "Sıkın ve basılı tutun"
+
+msgid "Double pinch during calls"
+msgstr "Aramalar sırasında çift sıkıştırma"
+
+msgid "Hold during calls"
+msgstr "Aramalar sırasında basılı tutma"
+
+msgid "Volume swipe"
+msgstr "Ses kaydırması"
+
+msgid "Gestures"
+msgstr "Hareketler"
+
+msgid "360 audio"
+msgstr "360 derece ses"
+
+msgid "Head tracking"
+msgstr "Kafa takibi"
+
+msgid "Voice boost"
+msgstr "Ses yükseltme"
+
+msgid "Volume normalization"
+msgstr "Ses düzeyini normalleştirme"
+
 msgid "Ear tip fit"
 msgstr "Kulak ucu uyumu"
+
+msgid "Left fit"
+msgstr "Sol uyum"
+
+msgid "Right fit"
+msgstr "Sağ uyum"
 
 msgid "Adjust tip"
 msgstr "Ucu ayarla"
@@ -3586,8 +3859,20 @@ msgstr "İyi"
 msgid "Test failed"
 msgstr "Test başarısız"
 
+msgid "Ring briefly"
+msgstr "Kısa çal"
+
+msgid "Stop"
+msgstr "Durdur"
+
 msgid "Find earbuds"
 msgstr "Kulaklıkları Bul"
+
+msgid "Low latency"
+msgstr "Düşük gecikme"
+
+msgid "Spatial audio"
+msgstr "Uzamsal ses"
 
 msgid "Malformed GATT tree"
 msgstr "Geçersiz GATT ağacı"
@@ -3639,6 +3924,15 @@ msgstr "Saat pili"
 msgid "Speaker battery"
 msgstr "Hoparlör pili"
 
+msgid "Main"
+msgstr "Ana"
+
+msgid "Bass Boost"
+msgstr "Bas yükseltme"
+
+msgid "Flat"
+msgstr "Düz"
+
 msgid "Unknown preset"
 msgstr "Bilinmeyen ön ayar"
 
@@ -3648,11 +3942,23 @@ msgstr "Ekolayzer"
 msgid "Supported"
 msgstr "Destekleniyor"
 
+msgid "Ring"
+msgstr "Çaldır"
+
 msgid "Find device"
 msgstr "Cihazı Bul"
 
+msgid "Sync"
+msgstr "Eşitle"
+
 msgid "Watch time"
 msgstr "Saat zamanı"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Manufacturer"
+msgstr "Üretici firma"
 
 msgid "HID++ request timed out"
 msgstr "HID++ isteğinin zaman aşımı oldu"
@@ -3672,17 +3978,89 @@ msgstr "DPI reddedildi"
 msgid "Pointer DPI"
 msgstr "İşaretçi DPI"
 
+msgid "Middle"
+msgstr "Orta"
+
+msgid "Forward"
+msgstr "İleri"
+
 msgid "Unavailable mapping"
 msgstr "Eşleme kullanılamıyor"
 
 msgid "Unsupported mapping"
 msgstr "Desteklenmeyen eşleme"
 
+msgid "Mouse buttons"
+msgstr "Fare düğmeleri"
+
+msgid "High-resolution scrolling"
+msgstr "Yüksek çözünürlüklü kaydırma"
+
+msgid "Horizontal scrolling"
+msgstr "Yatay kaydırma"
+
+msgid "Multi-touch"
+msgstr "Çoklu dokunuş"
+
+msgid "Pressure"
+msgstr "Basınç"
+
+msgid "Volume keys"
+msgstr "Ses düğmeleri"
+
+msgid "Playback keys"
+msgstr "Oynatma tuşları"
+
+msgid "Side buttons"
+msgstr "Yan düğmeler"
+
+msgid "Guide button"
+msgstr "Rehber düğmesi"
+
+msgid "Stick clicks"
+msgstr "Kol tıklamaları"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Analog tetikleyiciler"
+
+msgid "Test"
+msgstr "Sına"
+
 msgid "Vibration"
 msgstr "Titreşim"
 
+msgid "Axis sample"
+msgstr "Eksen örneği"
+
 msgid "Input features"
 msgstr "Giriş özellikleri"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Mint"
+msgstr "Nane"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Amber"
+msgstr "Kehribar"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Release"
+msgstr "Bırak"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Firm"
+msgstr "Sert"
 
 msgid "Unsupported color"
 msgstr "Desteklenmeyen renk"
@@ -3699,11 +4077,17 @@ msgstr "Işık çubuğunu ayarla"
 msgid "Set trigger resistance"
 msgstr "Tetik direncini ayarla"
 
+msgid "Controller"
+msgstr "Denetleyici"
+
 msgid "Invalid button order"
 msgstr "Geçersiz düğme sırası"
 
 msgid "No buttons"
 msgstr "Düğme yok"
+
+msgid "Swap"
+msgstr "Değiştir"
 
 msgid "South and east buttons"
 msgstr "Alt ve sağ düğmeler"
@@ -3716,6 +4100,9 @@ msgstr "Ortalama öncesi kumanda kollarını bırakın"
 
 msgid "Release sticks first"
 msgstr "Önce çubukları bırakın"
+
+msgid "Linux joystick applications"
+msgstr "Linux joypad uygulamaları"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3754,8 +4141,18 @@ msgstr "Ses olay döngüsü başlatılamıyor"
 msgid "Cannot initialize audio client"
 msgstr "Ses istemcisi başlatılamıyor"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Ses bağlantısı başarısız"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Ses sunucusu bu değişikliği onaylamadı"
+
+msgid "No default audio input"
+msgstr "Öntanımlı ses girişi yok"
+
+msgid "No default audio output"
+msgstr "Öntanımlı ses çıkışı yok"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire sesi kullanılamıyor"
@@ -3796,11 +4193,20 @@ msgstr "Eşleşen ses aygıtı yok"
 msgid "Invalid BlueZ object list"
 msgstr "Geçersiz BlueZ nesne listesi"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth pili zayıf"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth aygıtı"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth kapalı"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Taramadan önce Bluetooth'u açın"
+
+msgid "Scan cancelled"
+msgstr "Tarama iptal edildi"
 
 msgid "No pending pairing"
 msgstr "Bekleyen eşleştirme yok"
@@ -3898,6 +4304,15 @@ msgstr "Ekran modu kayboldu"
 msgid "Invalid display orientation"
 msgstr "Geçersiz ekran yönelimi"
 
+msgid "Output management ended"
+msgstr "Çıkış yönetimi sonlandı"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Ekran sürücüsü bu kipi, ölçeği veya VRR ayarını reddetti"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Uygulama sırasında ekranlar değişti; yenileyin ve yeniden deneyin"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA yardımcı hizmeti okunamaz bir durum bildirdi"
 
@@ -3916,6 +4331,9 @@ msgstr "Yazdırma işlemi kodlamıyor"
 msgid "Invalid printing system response"
 msgstr "Geçersiz yazdırma sistemi yanıtı"
 
+msgid "The broker reported an unreadable state"
+msgstr "Aracı okunamayan durum bildirdi"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS aracısına ulaşılamıyor"
 
@@ -3927,6 +4345,9 @@ msgstr "Aracı yanıtı çok büyük"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Aracı okunamaz bir yanıt gönderdi"
+
+msgid "The broker refused the request"
+msgstr "Aracı isteği reddetti"
 
 msgid "Unsupported broker operation"
 msgstr "Aracı işlemi desteklenmiyor"
@@ -3955,8 +4376,17 @@ msgstr "Bilinmeyen oturum tanımlayıcısı"
 msgid "A user login session is required"
 msgstr "Bir kullanıcı oturumu gerekiyor"
 
+msgid "Invalid request"
+msgstr "Geçersiz istek"
+
+msgid "Unknown typed operation"
+msgstr "Bilinmeyen yazılan işlem"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight hizmet değişikliği zaten sürüyor"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf zamanında hazır olmadı"
 
 msgid "Invalid monitor inventory"
 msgstr "Geçersiz monitör envanteri"
@@ -3997,6 +4427,13 @@ msgstr "Geçersiz yazdırma durumu"
 msgid "Invalid NVIDIA state"
 msgstr "Geçersiz NVIDIA durumu"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Harici ekran parlaklığı kullanılamıyor. Etkin bir yerel oturum ve DDC/CI "
+"desteği gerekiyor."
+
 msgid "Invalid boot state"
 msgstr "Geçersiz önyükleme durumu"
 
@@ -4021,6 +4458,9 @@ msgstr "Çıkış yönetimi kullanılamıyor"
 msgid "Pila supports SDR output only"
 msgstr "Pila yalnızca SDR çıkışını destekler"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "İstekte bulunan uygulama kapandı; ekran değişikliği geri alındı"
+
 msgid "Output management disappeared"
 msgstr "Çıkış yönetimi kayboldu"
 
@@ -4044,6 +4484,15 @@ msgstr "Duvar kâğıdı 16 megapiksel bellek sınırını aşıyor"
 
 msgid "Wallpaper worker failed"
 msgstr "Duvar kağıdı görevlisi başarısız oldu"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Aygıtta gösterilen PIN'i girin"
+
+msgid "Enter the six-digit passkey"
+msgstr "Altı haneli anahtarı girin"
+
+msgid "Allow this device to pair?"
+msgstr "Bu aygıtın eşleşmesine izin verilsin mi?"
 
 msgid "Pairing request expired"
 msgstr "Eşleştirme isteğinin süresi doldu"
@@ -4133,6 +4582,24 @@ msgstr "Tarih kullanılamıyor"
 msgid "Time unavailable"
 msgstr "Zaman kullanılamıyor"
 
+msgid "Could not save the received file"
+msgstr "Alınan dosya kaydedilemedi"
+
+msgid "Not accepting this file"
+msgstr "Bu dosya kabul edilmiyor"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth dosya isteği"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Dosyayı kabul etmek veya reddetmek için Bluetooth'u açın."
+
+msgid "File transfer complete"
+msgstr "Dosya aktarımı tamamlandı"
+
+msgid "File transfer failed"
+msgstr "Dosya aktarımı başarısız"
+
 msgid "Unknown sender"
 msgstr "Bilinmeyen gönderen"
 
@@ -4214,6 +4681,9 @@ msgstr "pencere eşleştiricisi eksik"
 msgid "unsupported decoration"
 msgstr "dekorasyon desteklenmiyor"
 
+msgid "Invalid Settings reply"
+msgstr "Ayarlar geçersiz yanıt"
+
 msgid "Invalid system response"
 msgstr "Geçersiz sistem yanıtı"
 
@@ -4231,6 +4701,11 @@ msgstr "Geçersiz ConnMan teknoloji listesi"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Geçersiz ConnMan bağlantı listesi"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Kullanılabilir bir Wi-Fi aygıtı yok. Donanım anahtarını veya aygıt "
+"yazılımını denetleyin."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Taramadan önce Wi-Fi'ı açın"
@@ -4267,10 +4742,54 @@ msgstr "ConnMan kullanılamıyor"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Gizli ağ bulunamadı. Adını, sinyali ve radyo durumunu denetleyin, ardından yeniden tarayın."
+msgstr ""
+"Gizli ağ bulunamadı. Adını, sinyali ve radyo durumunu denetleyin, ardından "
+"yeniden tarayın."
 
 msgid "VPN is unavailable"
 msgstr "VPN kullanılamıyor"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · sınırlı bağlantı"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} bağlanılıyor"
+
+msgid "Audio unavailable"
+msgstr "Ses kullanılamıyor"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Ses"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Ses düzeyi {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Pil {percent}% · şarj oluyor"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Pil {percent}% · boşalıyor"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Pil {percent}% · tam dolu"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Pil {percent}% · şarj olmuyor"
+
+msgid "Battery level unavailable"
+msgstr "Pil düzeyi kullanılamıyor"
 
 msgid "Incomplete split"
 msgstr "Eksik bölme"
@@ -4286,6 +4805,30 @@ msgstr "Bir düzen en fazla 12 parça içerebilir"
 
 msgid "Unexpected extra tiles"
 msgstr "Beklenmedik fazla parça"
+
+msgid "Halves"
+msgstr "Yarım"
+
+msgid "Wide left"
+msgstr "Sola geniş"
+
+msgid "Wide right"
+msgstr "Sağ üst"
+
+msgid "Thirds"
+msgstr "Üçte birler"
+
+msgid "Focus"
+msgstr "Odak"
+
+msgid "Quarters"
+msgstr "Yazıcılar"
+
+msgid "Stacked right"
+msgstr "Sağda yığılmış"
+
+msgid "Stacked left"
+msgstr "Arka uç varsayılanı"
 
 msgid "Invalid activation sensitivity"
 msgstr "Geçersiz etkinleştirme duyarlılığı"
@@ -4435,11 +4978,41 @@ msgstr "Bu bir VPN eylemi değil"
 msgid "Boot configuration is busy"
 msgstr "Önyükleme yapılandırması meşgul"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Önyükleme bölümü bulunamadı veya salt okunur olarak bağlanmış"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Oluşturucu girdileri azaltma ayarında uyuşmuyor"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Oluşturucu girdileri CPU azaltmalarından söz etmiyor"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Çalışan çekirdek bir azaltma ayarı olmadan başlatıldı"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Oluşturucu girdileri önyükleme menüsünde uyuşmuyor"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Menü gizlenemeden önce önyükleme girdileri yazılmıştı"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Oluşturucu girdileri önyükleme menüsü ayarını kaydetmiyor"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Önyükleme bölümünde önyükleme girdisi bulunamadı"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Aygıt aktarımı kabul etmedi"
+
 msgid "This boot loader has no menu to show"
 msgstr "Bu önyükleyicide gösterilecek menü yok"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Aygıt aktarımı kabul etmedi"
+
+msgid "The boot partition is missing"
+msgstr "Önyükleme bölümü eksik"
 
 msgid "Monitor worker is unavailable"
 msgstr "Monitör görevlisi kullanılamıyor"
@@ -4456,6 +5029,9 @@ msgstr "Ekran görevlisi başarısız oldu"
 msgid "Invalid monitor worker response"
 msgstr "Geçersiz monitör görevlisi yanıtı"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitör zamanında yanıt vermedi"
+
 msgid "Monitor hardware access requires root"
 msgstr "Ekran donanımına erişim root gerektirir"
 
@@ -4464,6 +5040,13 @@ msgstr "Geçersiz monitör isteği"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Ekran geçersiz bir parlaklık aralığı döndürdü"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Ekran tam bir yetenek listesi döndürmedi. Yaygın denetimler doğrudan "
+"denetleniyor."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Ekran bu özellik için yazılabilir bir denetim sunmuyor"
@@ -4491,6 +5074,9 @@ msgstr "Bir sürücü işlemi zaten çalışıyor"
 
 msgid "PC setup is not pending"
 msgstr "Bekleyen bir bilgisayar kurulumu yok"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Monitör profili okunamadı"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs'in hazırlanması x86_64 üzerinde root gerektirir"
@@ -4522,12 +5108,27 @@ msgstr "Önyükleme girdileri bir UFlinux yapılandırmasına benzemiyor"
 msgid "The boot menu generator produced no entries"
 msgstr "Önyükleme menüsü üreteci girdi üretmedi"
 
+msgid "The package database is unreadable"
+msgstr "Paket veritabanı okunamıyor"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard önyükleme girdisi bulunamadı"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "NVIDIA önyükleme girdileri geçersiz bir GPU kilidini açma hedefi içeriyor"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU kilidini açma modülü etkin değil"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU kilidini açma modülü yüklenmedi"
+
+msgid "The kernel log could not be read"
+msgstr "Önyükleme girdileri okunamadı."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Çekirdek bu GPU için bir kilit açma bildirmedi"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Bu işlem için bir yetkilendirme kuralı tanımlanmadı"
@@ -4537,6 +5138,9 @@ msgstr "Yönetici yetkilendirilmesi reddedildi veya iptal edildi"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistem servisi root olarak D-Bus ile etkinleştirilmelidir"
+
+msgid "Request too large or service busy"
+msgstr "İstek çok büyük"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Saati ayarlamadan önce otomatik saati kapatın"
@@ -4556,6 +5160,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Bilinmeyen işlem"
+
+msgid "System worker failed"
+msgstr "Sistem işçisi başarısız"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Kurulu bir IANA saat dilimi seçin"
@@ -4733,6 +5340,9 @@ msgstr "Bluetooth'ı açın veya kapatın"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth gücünü değiştirmek için yetkilendirme gereklidir"
+
+#~ msgid "Service "
+#~ msgstr "Hizmeti durdur"
 
 #~ msgid "Add Device…"
 #~ msgstr "Cihaz Ekle…"

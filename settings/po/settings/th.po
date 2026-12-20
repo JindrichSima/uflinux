@@ -611,6 +611,9 @@ msgstr "ซอฟต์แวร์"
 msgid "Graphics"
 msgstr "กราฟิกส์"
 
+msgid "Distribution"
+msgstr "การแจกจ่าย"
+
 msgid "Distribution version"
 msgstr "เวอร์ชันของ distribution"
 
@@ -1239,6 +1242,51 @@ msgstr "ค้นหาการตั้งค่า"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ช่องว่างระหว่างหน้าต่างต้องอยู่ระหว่าง 0 ถึง 128 พิกเซล"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "การหาบริการ Bluetooth ต้องใช้ sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "อุปกรณ์ Bluetooth ไม่พร้อมใช้งานอีกต่อไป"
+
+msgid "Device did not advertise a control channel"
+msgstr "อุปกรณ์ไม่ได้ยืนยันการเปลี่ยนแปลงนี้."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ไม่พร้อมใช้งาน"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ไม่พร้อมใช้งาน"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "อุปกรณ์ Bluetooth ไม่พร้อมใช้งานอีกต่อไป"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "หมดเวลารอการตอบสนองจากอุปกรณ์"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "ไม่มีการตอบกลับจากอุปกรณ์ที่รู้จัก"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ไม่พร้อมใช้งาน"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "ไม่รองรับการควบคุม Bluetooth"
+
+msgid "Device control channel is busy"
+msgstr "การควบคุมอุปกรณ์หมดเวลา"
+
+msgid "Could not connect to the device control channel"
+msgstr "ไม่สามารถเชื่อมต่อกับช่องทางควบคุมของอุปกรณ์ได้"
+
+msgid "Timed out waiting for earbud status"
+msgstr "หมดเวลารอสถานะหูฟัง"
+
+msgid "No valid earbud status received"
+msgstr "ไม่ได้รับสถานะหูฟังที่ถูกต้อง"
+
+msgid "Earbuds did not confirm the change"
+msgstr "อุปกรณ์ไม่ได้ยืนยันการเปลี่ยนแปลงนี้."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1368,6 +1416,9 @@ msgstr "เลือกแสดงหรือซ่อนเมนูบูต
 msgid "Choose boot_menu menu or hidden"
 msgstr "เลือก boot_menu เป็น menu หรือ hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "การตั้งค่าการบูตกำลังถูกใช้งาน"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "รีสตาร์ท"
@@ -1377,6 +1428,9 @@ msgstr "ปิดระบบ"
 
 msgid "Cannot encode system operation"
 msgstr "ไม่สามารถเข้ารหัสการดำเนินงานของระบบได้"
+
+msgid "Invalid system reply"
+msgstr "การตอบกลับของระบบไม่ถูกต้อง"
 
 msgid "This Computer"
 msgstr "คอมพิวเตอร์เครื่องนี้"
@@ -1414,14 +1468,23 @@ msgstr "งานนำเสนอ OpenDocument"
 msgid "Request too large"
 msgstr "คำขอมีขนาดใหญ่มาก"
 
+msgid "Invalid typed system request"
+msgstr "คำขอระบบที่พิมพ์ไม่ถูกต้อง"
+
 msgid "Missing value"
 msgstr "ค่าไม่ครบถ้วน"
+
+msgid "Invalid value"
+msgstr "ค่าไม่ถูกต้อง"
 
 msgid "Choose on or off"
 msgstr "เลือกเปิดหรือปิด"
 
 msgid "Specify a Bluetooth device path"
 msgstr "ระบุเส้นทางอุปกรณ์ Bluetooth"
+
+msgid "Invalid state"
+msgstr "สถานะไม่ถูกต้อง"
 
 msgid "Missing control"
 msgstr "ขาดการควบคุม"
@@ -1442,6 +1505,9 @@ msgstr "การใช้งาน: uflinux-settingsctl mitigations status|on|o
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "การใช้งาน: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "คำขอที่พิมพ์ไม่ถูกต้อง"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1455,6 +1521,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "ไม่มีเซสชัน D-Bus ของผู้ใช้"
+
+msgid "Applications could not be loaded"
+msgstr "ไม่สามารถโหลดแอปพลิเคชันได้"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3298,8 +3367,14 @@ msgstr "แหล่งที่มาเกินขีดจำกัดภา
 msgid "Unsupported capture format"
 msgstr "รูปแบบการจับภาพไม่ได้รับการสนับสนุน"
 
+msgid "Capture stopped"
+msgstr "การจับภาพหยุดทำงานแล้ว"
+
 msgid "Cannot allocate capture buffer"
 msgstr "ไม่สามารถจองหน่วยความจำชั่วคราวสำหรับการจับภาพได้"
+
+msgid "Capture failed"
+msgstr "จับภาพไม่สำเร็จ"
 
 msgid "Cannot map capture buffer"
 msgstr "ไม่สามารถแมปหน่วยความจำชั่วคราวสำหรับการจับภาพได้"
@@ -3360,9 +3435,6 @@ msgstr "ตรึงกับแถบงาน"
 
 msgid "Open containing folder"
 msgstr "เปิดโฟลเดอร์ที่บรรจุ"
-
-msgid "Applications could not be loaded"
-msgstr "ไม่สามารถโหลดแอปพลิเคชันได้"
 
 msgid "Searching…"
 msgstr "กำลังค้นหา…"
@@ -3441,6 +3513,21 @@ msgstr "ผู้จัดการเซสชันไม่พร้อมใ
 msgid "Action could not be completed"
 msgstr "ไม่สามารถดำเนินการเสร็จสิ้นได้"
 
+msgid "Bass Up"
+msgstr "เบสขึ้น"
+
+msgid "Bass Off"
+msgstr "ปิดเสียงเบส"
+
+msgid "Voice"
+msgstr "เสียงพูด"
+
+msgid "Heavy"
+msgstr "หนัก"
+
+msgid "Classic"
+msgstr "คลาสสิก"
+
 msgid "Invalid address"
 msgstr "ที่อยู่ไม่ถูกต้อง"
 
@@ -3453,6 +3540,65 @@ msgstr "ไม่มีข้อความ Samsung ที่ตรงกัน
 msgid "No recognized device response"
 msgstr "ไม่มีการตอบกลับจากอุปกรณ์ที่รู้จัก"
 
+msgid "Left"
+msgstr "ซ้าย"
+
+msgid "Right"
+msgstr "ขวา"
+
+msgid "Case"
+msgstr "เคส"
+
+msgid "Bass boost"
+msgstr "การเพิ่มเสียงเบส"
+
+msgid "Smooth"
+msgstr "เรียบ"
+
+msgid "Clear"
+msgstr "ใส"
+
+msgid "Treble boost"
+msgstr "เพิ่มเสียงแหลม"
+
+msgid "Custom"
+msgstr "กำหนดเอง"
+
+msgid "Noise control with one earbud"
+msgstr "การควบคุมเสียงรบกวนด้วยหูฟัง หนึ่งข้าง"
+
+msgid "Ambient level"
+msgstr "ระดับเสียงรอบข้าง"
+
+msgid "Voice detect"
+msgstr "ตรวจจับเสียงพูด"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "เล่นต่อหลัง"
+
+msgid "Pause when removed"
+msgstr "หยุดชั่วคราวเมื่อถอดออก"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "การตรวจจับเสียงไซเรน"
+
+msgid "Ambient sound during calls"
+msgstr "เสียงแวดล้อมระหว่างโทรศัพท์"
+
+msgid "Calls"
+msgstr "สายเรียกออก"
+
+msgid "Seamless connection"
+msgstr "การเชื่อมต่อไร้รอยต่อ"
+
+msgid "General"
+msgstr "ทั่วไป"
+
+msgid "Neck stretch reminder"
+msgstr "การเตือนยืดคอ"
+
 msgid "Firmware"
 msgstr "เฟิร์มแวร์"
 
@@ -3464,6 +3610,9 @@ msgstr "ไม่รองรับคำสั่ง"
 
 msgid "Unsupported value"
 msgstr "ไม่รองรับค่านี้"
+
+msgid "Sound through"
+msgstr "เสียงผ่าน"
 
 msgid "Battery read rejected"
 msgstr "การอ่านแบตเตอรี่ถูกปฏิเสธ"
@@ -3480,14 +3629,66 @@ msgstr "เสียงรอบข้าง"
 msgid "Active noise filter"
 msgstr "ตัวกรองเสียงรบกวนแบบแอ็กทีฟ"
 
+msgid "Earbud battery"
+msgstr "แบตเตอรี่หูฟัง"
+
 msgid "earbud"
 msgstr "หูฟัง"
 
 msgid "Unknown codec"
 msgstr "ไม่รู้จักตัวแปลงสัญญาณ"
 
+msgid "Automatic ear detection"
+msgstr "การตรวจจับหูอัตโนมัติ"
+
+msgid "Noise control with one AirPod"
+msgstr "การควบคุมเสียงรบกวนด้วย AirPod หนึ่งข้าง"
+
+msgid "Swipe to change volume"
+msgstr "ปัดเพื่อเปลี่ยนระดับเสียง"
+
+msgid "Personalized volume"
+msgstr "ระดับเสียงส่วนบุคคล"
+
+msgid "Conversation awareness"
+msgstr "การรับรู้บทสนทนา"
+
+msgid "Adaptive"
+msgstr "ปรับตัว"
+
 msgid "Noise control"
 msgstr "การควบคุมเสียงรบกวน"
+
+msgid "Press speed"
+msgstr "ความเร็วการกด"
+
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "ช้าลง"
+
+msgid "Slowest"
+msgstr "ช้าที่สุด"
+
+msgid "Hold duration"
+msgstr "เวลากดค้าง"
+
+msgid "Shorter"
+msgstr "สั้นขึ้น"
+
+msgid "Shortest"
+msgstr "สั้นที่สุด"
+
+msgid "Swipe length"
+msgstr "ความยาวของการปัด"
+
+msgid "Longer"
+msgstr "ยาวขึ้น"
+
+msgid "Longest"
+msgstr "ยาวที่สุด"
 
 msgid "Adaptive reduction"
 msgstr "ลดเสียงรบกวนแบบปรับตามสภาพ"
@@ -3498,11 +3699,83 @@ msgstr "ไม่รองรับการตั้งค่านี้"
 msgid "Unknown control"
 msgstr "ไม่รู้จักตัวควบคุม"
 
+msgid "Quiet"
+msgstr "เงียบ"
+
+msgid "Aware"
+msgstr "ตื่นตัว"
+
 msgid "Listening mode"
 msgstr "โหมดการฟัง"
 
+msgid "Never"
+msgstr "ไม่เลย"
+
+msgid "1 hour"
+msgstr "1 ชั่วโมง"
+
+msgid "Still"
+msgstr "นิ่ง"
+
+msgid "Voice prompts"
+msgstr "คำพูดแนะนำ"
+
+msgid "Standby timer"
+msgstr "ตัวจับเวลารอใช้งาน"
+
+msgid "Multipoint"
+msgstr "มัลติ포인트"
+
+msgid "Immersive audio"
+msgstr "เสียงแบบดื่มด่ำ"
+
+msgid "Touch controls"
+msgstr "การควบคุมแบบสัมผัส"
+
+msgid "Single pinch"
+msgstr "กดครั้งเดียว"
+
+msgid "Double pinch"
+msgstr "บีบสองครั้ง"
+
+msgid "Triple pinch"
+msgstr "บีบสามครั้ง"
+
+msgid "Pinch and hold"
+msgstr "กดค้างไว้"
+
+msgid "Double pinch during calls"
+msgstr "บีบสองครั้งระหว่างโทรศัพท์"
+
+msgid "Hold during calls"
+msgstr "กดค้างระหว่างโทรศัพท์"
+
+msgid "Volume swipe"
+msgstr "การปัดปรับระดับเสียง"
+
+msgid "Gestures"
+msgstr "ท่าทาง"
+
+msgid "360 audio"
+msgstr "เสียง 360 องศา"
+
+msgid "Head tracking"
+msgstr "ติดตามศีรษะ"
+
+msgid "Voice boost"
+msgstr "เพิ่มเสียงพูด"
+
+msgid "Volume normalization"
+msgstr "การปรับระดับเสียงให้เป็นบรรทัดฐาน"
+
 msgid "Ear tip fit"
 msgstr "ความกระชับของจุกหูฟัง"
+
+msgid "Left fit"
+msgstr "การสวมใส่ด้านซ้าย"
+
+msgid "Right fit"
+msgstr "การสวมใส่ด้านขวา"
 
 msgid "Adjust tip"
 msgstr "ปรับจุกหูฟัง"
@@ -3514,8 +3787,20 @@ msgstr "ดี"
 msgid "Test failed"
 msgstr "ทดสอบไม่สำเร็จ"
 
+msgid "Ring briefly"
+msgstr "ดังสั้น ๆ"
+
+msgid "Stop"
+msgstr "หยุด"
+
 msgid "Find earbuds"
 msgstr "ค้นหาหูฟัง"
+
+msgid "Low latency"
+msgstr "หน่วงเวลาต่ำ"
+
+msgid "Spatial audio"
+msgstr "เสียงเชิงพื้นที่"
 
 msgid "Malformed GATT tree"
 msgstr "ต้นไม้ GATT ไม่ถูกต้อง"
@@ -3567,6 +3852,15 @@ msgstr "แบตเตอรี่นาฬิกา"
 msgid "Speaker battery"
 msgstr "แบตเตอรี่ลำโพง"
 
+msgid "Main"
+msgstr "หลัก"
+
+msgid "Bass Boost"
+msgstr "เพิ่มเสียงเบส"
+
+msgid "Flat"
+msgstr "แบน"
+
 msgid "Unknown preset"
 msgstr "ไม่รู้จักค่าที่ตั้งไว้"
 
@@ -3576,11 +3870,23 @@ msgstr "อีควอไลเซอร์"
 msgid "Supported"
 msgstr "รองรับ"
 
+msgid "Ring"
+msgstr "เรียก"
+
 msgid "Find device"
 msgstr "ค้นหาอุปกรณ์"
 
+msgid "Sync"
+msgstr "ซิงก์"
+
 msgid "Watch time"
 msgstr "เวลานาฬิกา"
+
+msgid "Model"
+msgstr "รุ่น"
+
+msgid "Manufacturer"
+msgstr "ผู้ผลิต"
 
 msgid "HID++ request timed out"
 msgstr "คำขอ HID++ หมดเวลา"
@@ -3601,17 +3907,90 @@ msgstr "DPI ถูกปฏิเสธ"
 msgid "Pointer DPI"
 msgstr "DPI ของตัวชี้"
 
+msgid "Middle"
+msgstr "กลาง"
+
+msgid "Forward"
+msgstr "ต่อไป"
+
 msgid "Unavailable mapping"
 msgstr "การแมปไม่พร้อมใช้งาน"
 
 msgid "Unsupported mapping"
 msgstr "ไม่รองรับการจับคู่"
 
+msgid "Mouse buttons"
+msgstr "ปุ่มเมาส์"
+
+msgid "High-resolution scrolling"
+msgstr "เลื่อนแบบความละเอียดสูง"
+
+msgid "Horizontal scrolling"
+msgstr "เลื่อนแนวนอน"
+
+msgid "Multi-touch"
+msgstr "มัลติทัช"
+
+msgid "Pressure"
+msgstr "ความกด"
+
+msgid "Volume keys"
+msgstr "ปุ่มปรับระดับเสียง"
+
+msgid "Playback keys"
+msgstr "ปุ่มเล่น"
+
+msgid "Side buttons"
+msgstr "ปุ่มด้านข้าง"
+
+msgid "Guide button"
+msgstr "ปุ่มไกด์"
+
+msgid "Stick clicks"
+msgstr "คลิกของสติก"
+
+msgid "D-pad"
+msgstr "ดี-แพด"
+
+msgid "Analog triggers"
+msgstr "ทริกเกอร์แอนะล็อก"
+
+msgid "Test"
+msgstr "ทดสอบ"
+
 msgid "Vibration"
 msgstr "การสั่น"
 
+msgid "Axis sample"
+msgstr "ตัวอย่างแกน"
+
 msgid "Input features"
 msgstr "คุณสมบัติอินพุต"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "สีน้ำเงิน"
+
+msgid "Mint"
+msgstr "มินต์"
+
+msgid "Purple"
+msgstr "ม่วง"
+
+msgid "Amber"
+msgstr "สีอำพัน"
+
+msgid "Red"
+msgstr "สีแดง"
+
+msgid "Release"
+msgstr "ปล่อย"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "Firm"
+msgstr "แน่น"
 
 msgid "Unsupported color"
 msgstr "ไม่รองรับสี"
@@ -3628,11 +4007,17 @@ msgstr "ตั้งค่าแถบไฟ"
 msgid "Set trigger resistance"
 msgstr "ตั้งค่าแรงต้านไก"
 
+msgid "Controller"
+msgstr "ตัวควบคุม"
+
 msgid "Invalid button order"
 msgstr "ลำดับปุ่มไม่ถูกต้อง"
 
 msgid "No buttons"
 msgstr "ไม่มีปุ่ม"
+
+msgid "Swap"
+msgstr "สลับ"
 
 msgid "South and east buttons"
 msgstr "ปุ่มล่างและขวา"
@@ -3645,6 +4030,9 @@ msgstr "ปล่อยจอยสติกก่อนการจัดกึ
 
 msgid "Release sticks first"
 msgstr "ปล่อยก้านควบคุมก่อน"
+
+msgid "Linux joystick applications"
+msgstr "แอปพลิเคชันจอยสติกของลีนุกซ์"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3683,8 +4071,18 @@ msgstr "เริ่มวนเหตุการณ์เสียงไม่
 msgid "Cannot initialize audio client"
 msgstr "เริ่มไคลเอ็นต์เสียงไม่ได้"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "การเชื่อมต่อเสียงล้มเหลว"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "เซิร์ฟเวอร์เสียงไม่ได้ยืนยันการเปลี่ยนแปลงนี้"
+
+msgid "No default audio input"
+msgstr "ไม่มีอินพุตเสียงเริ่มต้น"
+
+msgid "No default audio output"
+msgstr "ไม่มีเอาต์พุตเสียงเริ่มต้น"
 
 msgid "PipeWire audio is unavailable"
 msgstr "เสียง PipeWire ไม่พร้อมใช้งาน"
@@ -3725,12 +4123,21 @@ msgstr "ไม่มีอุปกรณ์เสียงที่ตรงก
 msgid "Invalid BlueZ object list"
 msgstr "รายการออบเจ็กต์ BlueZ ไม่ถูกต้อง"
 
+msgid "Low Bluetooth battery"
+msgstr "แบตเตอรี่บลูทูธต่ำ"
+
+msgid "Bluetooth device"
+msgstr "อุปกรณ์บลูทูธ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "ปิด Bluetooth อยู่"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "เปิด Bluetooth ก่อนสแกน"
+
+msgid "Scan cancelled"
+msgstr "ยกเลิกการสแกนแล้ว"
 
 msgid "No pending pairing"
 msgstr "ไม่มีการจับคู่รอดำเนินการ"
@@ -3828,6 +4235,15 @@ msgstr "โหมดหน้าจอหายไป"
 msgid "Invalid display orientation"
 msgstr "ทิศทางดิสเพลย์ไม่ถูกต้อง"
 
+msgid "Output management ended"
+msgstr "การจัดการเอาต์พุตสิ้นสุดแล้ว"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "ไดรเวอร์จอภาพปฏิเสธโหมด อัตราส่วน หรือการตั้งค่า VRR นี้"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "จอแสดงผลเปลี่ยนระหว่างการนำไปใช้ โปรดโหลดข้อมูลใหม่แล้วลองอีกครั้ง"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "ตัวช่วย NVIDIA รายงานสถานะที่อ่านไม่ได้"
 
@@ -3846,6 +4262,9 @@ msgstr "ไม่สามารถเข้ารหัสการทำงา
 msgid "Invalid printing system response"
 msgstr "การตอบกลับไม่ถูกต้องจากระบบการพิมพ์"
 
+msgid "The broker reported an unreadable state"
+msgstr "ตัวกลางรายงานสถานะที่อ่านไม่ออก"
+
 msgid "The RDS broker is not reachable"
 msgstr "เข้าถึงตัวกลาง RDS ไม่ได้"
 
@@ -3857,6 +4276,9 @@ msgstr "คำตอบจากตัวกลางใหญ่เกินไ
 
 msgid "The broker sent an unreadable reply"
 msgstr "ตัวกลางส่งคำตอบที่อ่านไม่ได้"
+
+msgid "The broker refused the request"
+msgstr "ตัวกลางปฏิเสธคำขอ"
 
 msgid "Unsupported broker operation"
 msgstr "ไม่รองรับการทำงานของตัวกลาง"
@@ -3885,8 +4307,17 @@ msgstr "ไม่รู้จักตัวระบุเซสชัน"
 msgid "A user login session is required"
 msgstr "ต้องมีการเข้าสู่ระบบเซสชันของผู้ใช้"
 
+msgid "Invalid request"
+msgstr "คำขอไม่ถูกต้อง"
+
+msgid "Unknown typed operation"
+msgstr "การทำงานที่พิมพ์ไม่รู้จัก"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "กำลังเปลี่ยนบริการ Moonlight อยู่แล้ว"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf ไม่พร้อมทันเวลา"
 
 msgid "Invalid monitor inventory"
 msgstr "รายการจอภาพไม่ถูกต้อง"
@@ -3927,6 +4358,11 @@ msgstr "สถานะการพิมพ์ไม่ถูกต้อง"
 msgid "Invalid NVIDIA state"
 msgstr "สถานะ NVIDIA ไม่ถูกต้อง"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr "ความสว่างจอภายนอกใช้ไม่ได้ ต้องมีเซสชันท้องถิ่นที่ใช้งานและการรองรับ DDC/CI"
+
 msgid "Invalid boot state"
 msgstr "สถานะการบูตไม่ถูกต้อง"
 
@@ -3951,6 +4387,9 @@ msgstr "การจัดการเอาต์พุตไม่พร้อ
 msgid "Pila supports SDR output only"
 msgstr "Pila รองรับเอาต์พุต SDR เท่านั้น"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "แอปที่ร้องขอปิดตัวลง การเปลี่ยนการแสดงผลถูกย้อนกลับ"
+
 msgid "Output management disappeared"
 msgstr "การจัดการเอาต์พุตหายไป"
 
@@ -3974,6 +4413,15 @@ msgstr "วอลเปเปอร์เกินขีดจำกัดหน
 
 msgid "Wallpaper worker failed"
 msgstr "โพรเซสภาพพื้นหลังล้มเหลว"
+
+msgid "Enter the PIN shown on the device"
+msgstr "ใส่ PIN ที่แสดงบนอุปกรณ์"
+
+msgid "Enter the six-digit passkey"
+msgstr "ใส่รหัสผ่านหกหลัก"
+
+msgid "Allow this device to pair?"
+msgstr "อนุญาตให้อุปกรณ์นี้จับคู่หรือไม่"
 
 msgid "Pairing request expired"
 msgstr "คำขอจับคู่หมดอายุแล้ว"
@@ -4063,6 +4511,25 @@ msgstr "วันที่ไม่พร้อมใช้งาน"
 msgid "Time unavailable"
 msgstr "เวลาไม่พร้อมใช้งาน"
 
+msgid "Could not save the received file"
+msgstr "ไม่สามารถบันทึกไฟล์ที่ได้รับได้"
+
+msgid "Not accepting this file"
+msgstr "ไม่ยอมรับไฟล์นี้"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "คำขอไฟล์บลูทูธ"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "เปิดบลูทูธเพื่อยอมรับหรือปฏิเสธไฟล์"
+
+msgid "File transfer complete"
+msgstr "การโอนไฟล์เสร็จสิ้น"
+
+msgid "File transfer failed"
+msgstr "การถ่ายโอนไฟล์ล้มเหลว"
+
 msgid "Unknown sender"
 msgstr "ไม่รู้จักผู้ส่ง"
 
@@ -4144,6 +4611,9 @@ msgstr "ไม่มีตัวจับคู่หน้าต่าง"
 msgid "unsupported decoration"
 msgstr "ไม่รองรับการตกแต่ง"
 
+msgid "Invalid Settings reply"
+msgstr "การตอบกลับจากการตั้งค่าไม่ถูกต้อง"
+
 msgid "Invalid system response"
 msgstr "การตอบกลับไม่ถูกต้องจากระบบ"
 
@@ -4161,6 +4631,9 @@ msgstr "รายการเทคโนโลยี ConnMan ไม่ถูก
 
 msgid "Invalid ConnMan connection list"
 msgstr "รายการการเชื่อมต่อ ConnMan ไม่ถูกต้อง"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "ไม่มีอุปกรณ์ Wi-Fi ตรวจสอบสวิตช์ฮาร์ดแวร์หรือเฟิร์มแวร์"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "เปิด Wi-Fi ก่อนสแกน"
@@ -4201,6 +4674,48 @@ msgstr "ไม่พบเครือข่ายที่ซ่อนอยู
 msgid "VPN is unavailable"
 msgstr "VPN ไม่พร้อมใช้งาน"
 
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · การเชื่อมต่อจำกัด"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "กำลังเชื่อมต่อกับ {name}"
+
+msgid "Audio unavailable"
+msgstr "ไม่มีเสียงใช้งาน"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "เสียง"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ระดับเสียง {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "แบตเตอรี่ {percent}% · กำลังชาร์จ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "แบตเตอรี่ {percent}% · กำลังคายประจุ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "แบตเตอรี่ {percent}% · ชาร์จเต็ม"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "แบตเตอรี่ {percent}% · ไม่ได้ชาร์จ"
+
+msgid "Battery level unavailable"
+msgstr "ไม่พบระดับแบตเตอรี่"
+
 msgid "Incomplete split"
 msgstr "การแบ่งไม่ครบถ้วน"
 
@@ -4215,6 +4730,31 @@ msgstr "รูปแบบหนึ่งมีได้สูงสุด 12 �
 
 msgid "Unexpected extra tiles"
 msgstr "มีช่องเกินมาโดยไม่คาดคิด"
+
+msgid "Halves"
+msgstr "ครึ่ง"
+
+msgid "Wide left"
+msgstr "กว้างไปซ้าย"
+
+msgid "Wide right"
+msgstr "มุมบนขวา"
+
+msgid "Thirds"
+msgstr "สามส่วน"
+
+msgid "Focus"
+msgstr "โฟกัส"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "เครื่องพิมพ์"
+
+msgid "Stacked right"
+msgstr "ซ้อนด้านขวา"
+
+msgid "Stacked left"
+msgstr "ค่าเริ่มต้นของแบ็กเอนด์"
 
 msgid "Invalid activation sensitivity"
 msgstr "ความไวการเปิดใช้ไม่ถูกต้อง"
@@ -4363,11 +4903,41 @@ msgstr "ไม่ใช่การกระทำของ VPN"
 msgid "Boot configuration is busy"
 msgstr "การตั้งค่าการบูตกำลังถูกใช้งาน"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "ไม่พบพาร์ติชันบูต หรือถูกเมานต์แบบอ่านอย่างเดียว"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "รายการบูตไม่ตรงกันเรื่องการตั้งค่าการบรรเทา"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "รายการบูตไม่กล่าวถึงการบรรเทาของซีพียู"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "คอร์เนลที่ทำงานถูกเริ่มโดยไม่มีการตั้งค่าการบรรเทา"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "รายการบูตไม่ตรงกันเรื่องเมนูบูต"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "รายการบูตถูกเขียนก่อนจะซ่อนเมนูได้"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "รายการบูตไม่บันทึกการตั้งค่าเมนูบูต"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "ไม่พบรายการบูตในพาร์ทิชันบูต"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "อุปกรณ์ไม่ยอมรับการโอน"
+
 msgid "This boot loader has no menu to show"
 msgstr "ตัวโหลดบูตนี้ไม่มีเมนูให้แสดง"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "อุปกรณ์ไม่ยอมรับการโอน"
+
+msgid "The boot partition is missing"
+msgstr "ไม่มีพาร์ทิชันบูต"
 
 msgid "Monitor worker is unavailable"
 msgstr "โพรเซสจอภาพไม่พร้อมใช้งาน"
@@ -4384,6 +4954,9 @@ msgstr "โพรเซสจอภาพล้มเหลว"
 msgid "Invalid monitor worker response"
 msgstr "การตอบกลับไม่ถูกต้องจากโพรเซสจอภาพ"
 
+msgid "The monitor did not respond in time"
+msgstr "จอภาพไม่ตอบสนองภายในเวลา"
+
 msgid "Monitor hardware access requires root"
 msgstr "การเข้าถึงฮาร์ดแวร์จอภาพต้องใช้ root"
 
@@ -4392,6 +4965,11 @@ msgstr "คำขอจอภาพไม่ถูกต้อง"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "จอภาพส่งช่วงความสว่างที่ไม่ถูกต้องกลับมา"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "จอภาพไม่ส่งรายการความสามารถที่ครบถ้วน กลับมา จะตรวจสอบตัวควบคุมทั่วไปโดยตรง"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "จอภาพไม่มีตัวควบคุมที่เขียนได้สำหรับคุณสมบัตินี้"
@@ -4419,6 +4997,9 @@ msgstr "การทำงานของไดรเวอร์กำลัง
 
 msgid "PC setup is not pending"
 msgstr "ไม่มีการตั้งค่าพีซีค้างอยู่"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "อ่านโปรไฟล์จอภาพไม่ได้"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "การเตรียม initramfs ของ NVIDIA ต้องใช้ root บน x86_64"
@@ -4450,11 +5031,26 @@ msgstr "รายการบูตดูไม่เหมือนการก
 msgid "The boot menu generator produced no entries"
 msgstr "ตัวสร้างเมนูบูตไม่สร้างรายการใด"
 
+msgid "The package database is unreadable"
+msgstr "ฐานข้อมูลแพ็กเกจอ่านไม่ได้"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "ไม่พบรายการบูต NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "รายการบูต NVIDIA มีเป้าหมายการปลดล็อก GPU ไม่ถูกต้อง"
+
+msgid "The GPU unlock module is inactive"
+msgstr "โมดูลปลดล็อก GPU ไม่ได้เปิดใช้"
+
+msgid "The GPU unlock module did not load"
+msgstr "โมดูลปลดล็อก GPU ไม่ได้โหลด"
+
+msgid "The kernel log could not be read"
+msgstr "อ่านรายการบูตไม่ได้"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "คอร์เนลไม่ได้รายงานการปลดล็อกสำหรับ GPU นี้"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ยังไม่ได้กำหนดกฎการอนุญาตสำหรับการทำงานนี้"
@@ -4464,6 +5060,9 @@ msgstr "การอนุญาตผู้ดูแลระบบถูกป
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "ต้องเปิดใช้บริการระบบผ่าน D-Bus ในฐานะ root"
+
+msgid "Request too large or service busy"
+msgstr "คำขอมีขนาดใหญ่มาก"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "ปิดเวลาอัตโนมัติก่อนตั้งนาฬิกา"
@@ -4481,6 +5080,9 @@ msgstr "ใช้ SSID 1–32 ไบต์ และรหัสผ่าน 8�
 
 msgid "Unknown operation"
 msgstr "การดำเนินงานไม่รู้จัก"
+
+msgid "System worker failed"
+msgstr "เวิร์กเกอร์ระบบล้มเหลว"
 
 msgid "Choose an installed IANA timezone"
 msgstr "เลือกเขตเวลา IANA ที่ติดตั้งแล้ว"
@@ -4654,6 +5256,9 @@ msgstr "เปิดหรือปิด Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "จำเป็นต้องมีการอนุญาตเพื่อเปลี่ยนพลังงานของ Bluetooth"
+
+#~ msgid "Service "
+#~ msgstr "หยุดบริการ"
 
 #~ msgid "Add Device…"
 #~ msgstr "เพิ่มอุปกรณ์…"

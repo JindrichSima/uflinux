@@ -1366,7 +1366,9 @@ impl Panel {
         // should not invalidate the other three buttons or their AT-SPI labels.
         app.quick
             .bind_for(settings_ui::app::Surface::Full, &root, move |snapshot| {
-                let [network, sound, power] = settings_core::panel::status(snapshot);
+                // The service ships these in English; the shell translates them here.
+                let [network, sound, power] =
+                    settings_core::panel::status_in(snapshot, |text| crate::tr(text));
                 let bt = &snapshot.bluetooth;
                 let bluetooth = if bt.available {
                     let count = bt.devices.iter().filter(|d| d.connected).count();

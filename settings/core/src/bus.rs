@@ -296,7 +296,7 @@ pub async fn session_with_timeout(
     reply
         .get::<(String,)>()
         .map(|v| v.0)
-        .ok_or_else(|| "Invalid Settings reply".into())
+        .ok_or_else(|| crate::mark("Invalid Settings reply").into())
 }
 pub async fn execute(action: &crate::Action) -> Result<serde_json::Value> {
     let raw = serde_json::to_string(action).map_err(|e| e.to_string())?;

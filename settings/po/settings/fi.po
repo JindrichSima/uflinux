@@ -631,6 +631,9 @@ msgstr "Ohjelmisto"
 msgid "Graphics"
 msgstr "Grafiikka"
 
+msgid "Distribution"
+msgstr "Jakelu"
+
 msgid "Distribution version"
 msgstr "Jakelun versio"
 
@@ -1283,6 +1286,51 @@ msgstr "Etsi asetuksia"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ikkunoiden välien on oltava 0–128 pikseliä"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth-palveluiden haku vaatii ohjelman sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth-laite ei ole enää käytettävissä"
+
+msgid "Device did not advertise a control channel"
+msgstr "Laite ei vahvistanut muutosta."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ei ole käytettävissä"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ei ole käytettävissä"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth-laite ei ole enää käytettävissä"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Aikakatkaisu laitteen vastausta odotettaessa"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Laitteelta ei saatu tunnistettua vastausta"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ei ole käytettävissä"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth-ohjausta ei tueta"
+
+msgid "Device control channel is busy"
+msgstr "Laitteen ohjainten aikakatkaisu"
+
+msgid "Could not connect to the device control channel"
+msgstr "Laitteen ohjauskanavaan ei voitu yhdistää"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Aikakatkaisu kuulokkeiden tilaa odotettaessa"
+
+msgid "No valid earbud status received"
+msgstr "Kuulokkeiden kelvollista tilaa ei saatu"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Laite ei vahvistanut muutosta."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1412,6 +1460,9 @@ msgstr "Valitse käynnistyvalikolle näytä tai piilota"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Valitse boot_menu-arvoksi menu tai hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Käynnistysasetukset ovat varattuja"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Käynnistä uudelleen"
@@ -1421,6 +1472,9 @@ msgstr "Sammuta"
 
 msgid "Cannot encode system operation"
 msgstr "Järjestelmätoimintoa ei voi koodata"
+
+msgid "Invalid system reply"
+msgstr "Järjestelmän virheellinen vastaus"
 
 msgid "This Computer"
 msgstr "Tämä tietokone"
@@ -1458,14 +1512,23 @@ msgstr "OpenDocument-esitys"
 msgid "Request too large"
 msgstr "Pyyntö liian suuri"
 
+msgid "Invalid typed system request"
+msgstr "Syötetty virheellinen järjestelmäpyyntö"
+
 msgid "Missing value"
 msgstr "Arvo puuttuu"
+
+msgid "Invalid value"
+msgstr "Virheellinen arvo"
 
 msgid "Choose on or off"
 msgstr "Valitse päälle tai pois"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Määritä Bluetooth-laitteen polku"
+
+msgid "Invalid state"
+msgstr "Virheellinen tila"
 
 msgid "Missing control"
 msgstr "Ohjauspuuttuu"
@@ -1486,6 +1549,9 @@ msgstr "Käyttö: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Käyttö: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Syötetty virheellinen pyyntö"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1499,6 +1565,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Käyttäjän D-Bus-istuntoa ei ole käytettävissä"
+
+msgid "Applications could not be loaded"
+msgstr "Sovelluksia ei voitu ladata"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3387,8 +3456,14 @@ msgstr "Lähde ylittää vähämuistisen esikatselun rajan"
 msgid "Unsupported capture format"
 msgstr "Kaappausmuotoa ei tueta"
 
+msgid "Capture stopped"
+msgstr "Kaappaus pysäytetty"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Kaappauspuskuria ei voi varata"
+
+msgid "Capture failed"
+msgstr "Kuvakaappaus epäonnistui"
 
 msgid "Cannot map capture buffer"
 msgstr "Kaappauspuskuria ei voi kartoittaa"
@@ -3451,9 +3526,6 @@ msgstr "Kiinnitä tehtäväpalkkiin"
 
 msgid "Open containing folder"
 msgstr "Avaa sisältävä kansio"
-
-msgid "Applications could not be loaded"
-msgstr "Sovelluksia ei voitu ladata"
 
 msgid "Searching…"
 msgstr "Etsitään…"
@@ -3533,6 +3605,21 @@ msgstr "Istunnonhallinta ei ole käytettävissä"
 msgid "Action could not be completed"
 msgstr "Toimintoa ei voitu suorittaa loppuun"
 
+msgid "Bass Up"
+msgstr "Basso ylös"
+
+msgid "Bass Off"
+msgstr "Basso pois"
+
+msgid "Voice"
+msgstr "Puhe"
+
+msgid "Heavy"
+msgstr "Raskas"
+
+msgid "Classic"
+msgstr "Klassinen"
+
 msgid "Invalid address"
 msgstr "Virheellinen osoite"
 
@@ -3545,6 +3632,65 @@ msgstr "Vastaavaa Samsung-viestiä ei löytynyt"
 msgid "No recognized device response"
 msgstr "Laitteelta ei saatu tunnistettua vastausta"
 
+msgid "Left"
+msgstr "Vasen"
+
+msgid "Right"
+msgstr "Oikea"
+
+msgid "Case"
+msgstr "Kotelo"
+
+msgid "Bass boost"
+msgstr "Basson vahvistus"
+
+msgid "Smooth"
+msgstr "Sujuva"
+
+msgid "Clear"
+msgstr "Kirkas"
+
+msgid "Treble boost"
+msgstr "Diskantin nostatus"
+
+msgid "Custom"
+msgstr "Mukautettu"
+
+msgid "Noise control with one earbud"
+msgstr "Melunhallinta yhdellä kuulokkeella"
+
+msgid "Ambient level"
+msgstr "Ympäristön taso"
+
+msgid "Voice detect"
+msgstr "Puheentunnistus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Jatka jälkeen"
+
+msgid "Pause when removed"
+msgstr "Keskeytä irrotettaessa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Sireenin tunnistus"
+
+msgid "Ambient sound during calls"
+msgstr "Ympäristöääni puhelujen aikana"
+
+msgid "Calls"
+msgstr "Puhelut"
+
+msgid "Seamless connection"
+msgstr "Saumaton yhteys"
+
+msgid "General"
+msgstr "Yleiset"
+
+msgid "Neck stretch reminder"
+msgstr "Muistutus niskan venytyksestä"
+
 msgid "Firmware"
 msgstr "Laiteohjelmisto"
 
@@ -3556,6 +3702,9 @@ msgstr "Komentoa ei tueta"
 
 msgid "Unsupported value"
 msgstr "Arvoa ei tueta"
+
+msgid "Sound through"
+msgstr "Äänilähteenä"
 
 msgid "Battery read rejected"
 msgstr "Akun lukeminen hylättiin"
@@ -3572,14 +3721,66 @@ msgstr "Ympäristö"
 msgid "Active noise filter"
 msgstr "Aktiivinen melusuodatin"
 
+msgid "Earbud battery"
+msgstr "Kuulokkeen akku"
+
 msgid "earbud"
 msgstr "korvakuuloke"
 
 msgid "Unknown codec"
 msgstr "Tuntematon koodekki"
 
+msgid "Automatic ear detection"
+msgstr "Korvan automaattinen tunnistus"
+
+msgid "Noise control with one AirPod"
+msgstr "Melunhallinta yhdellä AirPodilla"
+
+msgid "Swipe to change volume"
+msgstr "Vaihda voimakkuutta pyyhkäisemällä"
+
+msgid "Personalized volume"
+msgstr "Henkilökohtainen voimakkuus"
+
+msgid "Conversation awareness"
+msgstr "Keskustelun havaitseminen"
+
+msgid "Adaptive"
+msgstr "Sopeutuva"
+
 msgid "Noise control"
 msgstr "Melunhallinta"
+
+msgid "Press speed"
+msgstr "Painallusnopeus"
+
+msgid "Default"
+msgstr "Oletus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Hitaammin"
+
+msgid "Slowest"
+msgstr "Hitain"
+
+msgid "Hold duration"
+msgstr "Painalluksen kesto"
+
+msgid "Shorter"
+msgstr "Lyhyempi"
+
+msgid "Shortest"
+msgstr "Lyhin"
+
+msgid "Swipe length"
+msgstr "Pyyhkäisyn pituus"
+
+msgid "Longer"
+msgstr "Pidempi"
+
+msgid "Longest"
+msgstr "Pisin"
 
 msgid "Adaptive reduction"
 msgstr "Mukautuva vaimennus"
@@ -3590,11 +3791,83 @@ msgstr "Asetusta ei tueta"
 msgid "Unknown control"
 msgstr "Tuntematon ohjaus"
 
+msgid "Quiet"
+msgstr "Hiljainen"
+
+msgid "Aware"
+msgstr "Valpas"
+
 msgid "Listening mode"
 msgstr "Kuuntelutila"
 
+msgid "Never"
+msgstr "Ei koskaan"
+
+msgid "1 hour"
+msgstr "1 tunti"
+
+msgid "Still"
+msgstr "Paikoillaan"
+
+msgid "Voice prompts"
+msgstr "Puhekehotteet"
+
+msgid "Standby timer"
+msgstr "Valmiusajastin"
+
+msgid "Multipoint"
+msgstr "Multipoint"
+
+msgid "Immersive audio"
+msgstr "Immersiivinen ääni"
+
+msgid "Touch controls"
+msgstr "Kosketusohjaimet"
+
+msgid "Single pinch"
+msgstr "Yksi puristus"
+
+msgid "Double pinch"
+msgstr "Tuplanipaus"
+
+msgid "Triple pinch"
+msgstr "Kolmoisnipaus"
+
+msgid "Pinch and hold"
+msgstr "Purista ja pidä"
+
+msgid "Double pinch during calls"
+msgstr "Tuplanipaus puhelujen aikana"
+
+msgid "Hold during calls"
+msgstr "Pito puhelujen aikana"
+
+msgid "Volume swipe"
+msgstr "Äänenvoimakkuuden pyyhkäisy"
+
+msgid "Gestures"
+msgstr "Eleet"
+
+msgid "360 audio"
+msgstr "360-ääni"
+
+msgid "Head tracking"
+msgstr "Pään seuranta"
+
+msgid "Voice boost"
+msgstr "Puheen nostatus"
+
+msgid "Volume normalization"
+msgstr "Äänenvoimakkuuden normalisointi"
+
 msgid "Ear tip fit"
 msgstr "Kärkien istuvuus"
+
+msgid "Left fit"
+msgstr "Vasemman istuvuus"
+
+msgid "Right fit"
+msgstr "Oikean istuvuus"
 
 msgid "Adjust tip"
 msgstr "Säädä kärkeä"
@@ -3606,8 +3879,20 @@ msgstr "Hyvä"
 msgid "Test failed"
 msgstr "Testi epäonnistui"
 
+msgid "Ring briefly"
+msgstr "Soi lyhyesti"
+
+msgid "Stop"
+msgstr "Pysäytä"
+
 msgid "Find earbuds"
 msgstr "Etsi kuulokkeet"
+
+msgid "Low latency"
+msgstr "Matala viive"
+
+msgid "Spatial audio"
+msgstr "Tilaääni"
 
 msgid "Malformed GATT tree"
 msgstr "Virheellisen muotoinen GATT-puu"
@@ -3658,6 +3943,15 @@ msgstr "Kellon akku"
 msgid "Speaker battery"
 msgstr "Kaiuttimen akku"
 
+msgid "Main"
+msgstr "Normaali"
+
+msgid "Bass Boost"
+msgstr "Basson nosto"
+
+msgid "Flat"
+msgstr "Tasainen"
+
 msgid "Unknown preset"
 msgstr "Tuntematon esiasetus"
 
@@ -3667,11 +3961,23 @@ msgstr "Taajuuskorjain"
 msgid "Supported"
 msgstr "Tuettu"
 
+msgid "Ring"
+msgstr "Soi"
+
 msgid "Find device"
 msgstr "Etsi laite"
 
+msgid "Sync"
+msgstr "Synkronoi"
+
 msgid "Watch time"
 msgstr "Kellon aika"
+
+msgid "Model"
+msgstr "Malli"
+
+msgid "Manufacturer"
+msgstr "Valmistaja"
 
 msgid "HID++ request timed out"
 msgstr "HID++-pyynnön aikakatkaisu"
@@ -3692,17 +3998,89 @@ msgstr "DPI hylättiin"
 msgid "Pointer DPI"
 msgstr "Osoittimen DPI"
 
+msgid "Middle"
+msgstr "Keskimmäinen"
+
+msgid "Forward"
+msgstr "Eteenpäin"
+
 msgid "Unavailable mapping"
 msgstr "Määritys ei ole käytettävissä"
 
 msgid "Unsupported mapping"
 msgstr "Kartoitusta ei tueta"
 
+msgid "Mouse buttons"
+msgstr "Hiiren painikkeet"
+
+msgid "High-resolution scrolling"
+msgstr "Korkean resoluution vieritys"
+
+msgid "Horizontal scrolling"
+msgstr "Vaakasuuntainen vieritys"
+
+msgid "Multi-touch"
+msgstr "Monikosketus"
+
+msgid "Pressure"
+msgstr "Paine"
+
+msgid "Volume keys"
+msgstr "Äänenvoimakkuuspainikkeet"
+
+msgid "Playback keys"
+msgstr "Toistonäppäimet"
+
+msgid "Side buttons"
+msgstr "Sivupainikkeet"
+
+msgid "Guide button"
+msgstr "Guide-painike"
+
+msgid "Stick clicks"
+msgstr "Sauvojen napsautukset"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Analogiset liipaisimet"
+
+msgid "Test"
+msgstr "Testi"
+
 msgid "Vibration"
 msgstr "Värinä"
 
+msgid "Axis sample"
+msgstr "Akselin näyte"
+
 msgid "Input features"
 msgstr "Syöttötoiminnot"
+
+msgid "Blue"
+msgstr "Sininen"
+
+msgid "Mint"
+msgstr "Minttu"
+
+msgid "Purple"
+msgstr "Purppura"
+
+msgid "Amber"
+msgstr "Meripihä"
+
+msgid "Red"
+msgstr "Punainen"
+
+msgid "Release"
+msgstr "Vapauta"
+
+msgid "Light"
+msgstr "Vaalea"
+
+msgid "Firm"
+msgstr "Jämäkkä"
 
 msgid "Unsupported color"
 msgstr "Väriä ei tueta"
@@ -3719,11 +4097,17 @@ msgstr "Aseta valopalkki"
 msgid "Set trigger resistance"
 msgstr "Aseta liipaisimen vastus"
 
+msgid "Controller"
+msgstr "Ohjain"
+
 msgid "Invalid button order"
 msgstr "Virheellinen painikkeiden järjestys"
 
 msgid "No buttons"
 msgstr "Ei painikkeita"
+
+msgid "Swap"
+msgstr "Vaihda"
 
 msgid "South and east buttons"
 msgstr "Etelän ja idän painikkeet"
@@ -3736,6 +4120,9 @@ msgstr "Vapauta tangot ensin"
 
 msgid "Release sticks first"
 msgstr "Vapauta tangot ensin"
+
+msgid "Linux joystick applications"
+msgstr "Linuxin joystick-sovellukset"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3774,8 +4161,18 @@ msgstr "Äänen tapahtumasilmukkaa ei voi alustaa"
 msgid "Cannot initialize audio client"
 msgstr "Ääniasiakasta ei voi alustaa"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Ääniyhteys epäonnistui"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Äänpalvelin ei vahvistanut tätä muutosta"
+
+msgid "No default audio input"
+msgstr "Ei oletusääntuloa"
+
+msgid "No default audio output"
+msgstr "Oletusäänilähtöä ei ole"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire-ääni ei ole käytettävissä"
@@ -3816,11 +4213,20 @@ msgstr "Vastaavaa äänilaitetta ei löytynyt"
 msgid "Invalid BlueZ object list"
 msgstr "Virheellinen BlueZ-objektiluettelo"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth-akku vähissä"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth-laite"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth ei ole päällä"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Ota Bluetooth käyttöön ennen hakua"
+
+msgid "Scan cancelled"
+msgstr "Haku peruutettu"
 
 msgid "No pending pairing"
 msgstr "Ei odottavaa pariliitosta"
@@ -3918,6 +4324,15 @@ msgstr "Näytön tila katosi"
 msgid "Invalid display orientation"
 msgstr "Virheellinen näytön suunta"
 
+msgid "Output management ended"
+msgstr "Lähtöjen hallinta päättyi"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Näytönohjain hylkäsi tämän tilan, skaalan tai VRR-asetuksen"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Näytöt muuttuivat asetusta sovellettaessa; päivitä ja yritä uudelleen"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA-avustaja ilmoitti lukukelvottomasta tilasta"
 
@@ -3936,6 +4351,9 @@ msgstr "Tulostustoimintoa ei voi koodata"
 msgid "Invalid printing system response"
 msgstr "Tulostusjärjestelmän virheellinen vastaus"
 
+msgid "The broker reported an unreadable state"
+msgstr "Välittäjä ilmoitti lukukelvottomasta tilasta"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS-välittäjään ei saada yhteyttä"
 
@@ -3947,6 +4365,9 @@ msgstr "Välittäjän vastaus on liian suuri"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Välittäjä lähetti lukukelvottoman vastauksen"
+
+msgid "The broker refused the request"
+msgstr "Välittäjä hylkäsi pyynnön"
 
 msgid "Unsupported broker operation"
 msgstr "Välittäjän toimintoa ei tueta"
@@ -3975,8 +4396,17 @@ msgstr "Tuntematon istunnon tunniste"
 msgid "A user login session is required"
 msgstr "Käyttäjän kirjautumisistunto tarvitaan"
 
+msgid "Invalid request"
+msgstr "Virheellinen pyyntö"
+
+msgid "Unknown typed operation"
+msgstr "Tuntematon syötetty toimenpide"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight-palvelun muutos on jo käynnissä"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf ei valmistunut ajoissa"
 
 msgid "Invalid monitor inventory"
 msgstr "Näyttöluettelo on virheellinen"
@@ -4017,6 +4447,13 @@ msgstr "Virheellinen tulostuksen tila"
 msgid "Invalid NVIDIA state"
 msgstr "Virheellinen NVIDIA-tila"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Ulkoisen näytön kirkkautta ei ole käytettävissä. Aktiivinen paikallinen "
+"istunto ja DDC/CI-tuki vaaditaan."
+
 msgid "Invalid boot state"
 msgstr "Virheellinen käynnistystila"
 
@@ -4041,6 +4478,9 @@ msgstr "Lähtöjen hallinta ei ole käytettävissä"
 msgid "Pila supports SDR output only"
 msgstr "Pila tukee vain SDR-ulostuloa"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Pyytävä sovellus sulkeutui; näytön muutus peruttiin"
+
 msgid "Output management disappeared"
 msgstr "Lähtöjen hallinta katosi"
 
@@ -4064,6 +4504,15 @@ msgstr "Taustakuva ylittää 16 megapikselin muistirajan"
 
 msgid "Wallpaper worker failed"
 msgstr "Taustakuvan prosessi epäonnistui"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Anna laitteessa näkyvä PIN-koodi"
+
+msgid "Enter the six-digit passkey"
+msgstr "Anna kuusinumeroinen avain"
+
+msgid "Allow this device to pair?"
+msgstr "Muodostetaanko tämän laitteen pariliitos?"
 
 msgid "Pairing request expired"
 msgstr "Pariliitospyyntö vanheni"
@@ -4153,6 +4602,24 @@ msgstr "Päivämäärä ei ole käytettävissä"
 msgid "Time unavailable"
 msgstr "Kellonaika ei ole käytettävissä"
 
+msgid "Could not save the received file"
+msgstr "Vastaanotettua tiedostoa ei voitu tallentaa"
+
+msgid "Not accepting this file"
+msgstr "Tätä tiedostoa ei hyväksytä"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth-tiedostopyyntö"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Hyväksy tai hylkää tiedosto avaamalla Bluetooth."
+
+msgid "File transfer complete"
+msgstr "Tiedonsiirto valmis"
+
+msgid "File transfer failed"
+msgstr "Tiedostonsiirto epäonnistui"
+
 msgid "Unknown sender"
 msgstr "Tuntematon lähettäjä"
 
@@ -4234,6 +4701,9 @@ msgstr "Ikkunan täsmääjä puuttuu"
 msgid "unsupported decoration"
 msgstr "Koristetta ei tueta"
 
+msgid "Invalid Settings reply"
+msgstr "Asetusten virheellinen vastaus"
+
 msgid "Invalid system response"
 msgstr "Järjestelmän virheellinen vastaus"
 
@@ -4251,6 +4721,10 @@ msgstr "Virheellinen ConnMan-teknologialuettelo"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Virheellinen ConnMan-yhteyksien luettelo"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Ei Wi-Fi-laitetta käytettävissä. Tarkista laitekytkin tai laiteohjelmisto."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Ota Wi-Fi käyttöön ennen hakua"
@@ -4287,10 +4761,54 @@ msgstr "ConnMan ei ole käytettävissä"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Piilotettua verkkoa ei löytynyt. Tarkista sen nimi, signaali ja radion tila ja hae uudelleen."
+msgstr ""
+"Piilotettua verkkoa ei löytynyt. Tarkista sen nimi, signaali ja radion tila "
+"ja hae uudelleen."
 
 msgid "VPN is unavailable"
 msgstr "VPN ei ole käytettävissä"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · rajoitettu yhteys"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Yhdistetään: {name}"
+
+msgid "Audio unavailable"
+msgstr "Ääni ei ole käytettävissä"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Ääni"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Äänenvoimakkuus {volume} %"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Akku {percent} % · latautuu"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Akku {percent} % · purkautuu"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Akku {percent} % · täynnä"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Akku {percent} % · ei lataudu"
+
+msgid "Battery level unavailable"
+msgstr "Akun varaustaso ei ole käytettävissä"
 
 msgid "Incomplete split"
 msgstr "Keskeneräinen jako"
@@ -4306,6 +4824,31 @@ msgstr "Asettelussa voi olla enintään 12 laattaa"
 
 msgid "Unexpected extra tiles"
 msgstr "Odottamattomia ylimääräisiä laattoja"
+
+msgid "Halves"
+msgstr "Puolikkaat"
+
+msgid "Wide left"
+msgstr "Leveä vasemmalla"
+
+msgid "Wide right"
+msgstr "Yläoikea"
+
+msgid "Thirds"
+msgstr "Kolmasosat"
+
+msgid "Focus"
+msgstr "Kohdennus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Tulostimet"
+
+msgid "Stacked right"
+msgstr "Pino oikealla"
+
+msgid "Stacked left"
+msgstr "Taustapalvelimen oletus"
 
 msgid "Invalid activation sensitivity"
 msgstr "Virheellinen aktivointiherkkyys"
@@ -4456,11 +4999,41 @@ msgstr "Ei VPN-toiminto"
 msgid "Boot configuration is busy"
 msgstr "Käynnistysasetukset ovat varattuja"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Käynnistusosiota ei löytynyt, tai se on liitetty vain luku -tilassa"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Käynnistysmerkinnät ovat erimieltä lievennysasetuksesta"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Käynnistysmerkinnät eivät mainitse prosessorin lievennyksiä"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Käynnissä oleva ydin käynnistettiin ilman lievennysasetusta"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Käynnistysmerkinnät ovat erimieltä käynnistysvalikosta"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Käynnistysmerkinnät kirjoitettiin ennen valikon piilottamista"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Käynnistysmerkinnät eivät tallenna käynnistysvalikkoasetusta"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Käynnistysosiosta ei löytynyt käynnistysmerkintöjä"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Laite ei hyväksynyt siirtoa"
+
 msgid "This boot loader has no menu to show"
 msgstr "Käynnistyslataimessa ei ole näytettävää valikkoa"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Laite ei hyväksynyt siirtoa"
+
+msgid "The boot partition is missing"
+msgstr "Käynnistysosio puuttuu"
 
 msgid "Monitor worker is unavailable"
 msgstr "Näytön ohjausprosessi ei ole käytettävissä"
@@ -4477,6 +5050,9 @@ msgstr "Näytön ohjausprosessi epäonnistui"
 msgid "Invalid monitor worker response"
 msgstr "Näytön ohjausprosessin virheellinen vastaus"
 
+msgid "The monitor did not respond in time"
+msgstr "Näyttö ei vastannut ajoissa"
+
 msgid "Monitor hardware access requires root"
 msgstr "Näytön laitteistokäyttö vaatii root-oikeudet"
 
@@ -4485,6 +5061,13 @@ msgstr "Virheellinen näytön pyyntö"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Näyttö palautti virheellisen kirkkausalueen"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Näyttö ei palauttanut täydellistä kykyjen luetteloa. Tavalliset säätimet "
+"tarkistetaan suoraan."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Näytöstä ei löydy kirjoitettavaa ohjausta tätä ominaisuutta varten"
@@ -4512,6 +5095,9 @@ msgstr "Ohjaintoiminto on jo käynnissä"
 
 msgid "PC setup is not pending"
 msgstr "PC:n käyttöönotto ei ole odottamassa"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Näytön profiilin lukeminen ei onnistunut"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA-initramfsin valmistelu vaatii root-oikeudet x86_64-alustalla"
@@ -4543,11 +5129,26 @@ msgstr "Käynnistysmerkinnät eivät näytä UFlinux-asetuksilta"
 msgid "The boot menu generator produced no entries"
 msgstr "Käynnistyvalikon generointi ei tuottanut merkintöjä"
 
+msgid "The package database is unreadable"
+msgstr "Paketkitietokantaa ei voi lukea"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-käynnistysmerkintää ei löytynyt"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA-käynnistysmerkinnöissä on virheellinen GPU:n lukituksen kohde"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU:n lukituksen avausmoduuli ei ole käytössä"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU:n lukituksen avausmoduulia ei ladattu"
+
+msgid "The kernel log could not be read"
+msgstr "Käynnistysmerkintöjä ei voitu lukea."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ydin ei ilmoittanut tämän GPU:n lukituksen avauksesta"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Tälle toiminnolle ei ole määritelty valtuutussääntöä"
@@ -4557,6 +5158,9 @@ msgstr "Järjestelmänvalvojan valtuutus hylättiin tai peruttiin"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Järjestelmäpalvelu on aktivoitava D-Busin kautta root-käyttäjänä"
+
+msgid "Request too large or service busy"
+msgstr "Pyyntö liian suuri"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Poista automaattinen aika käytöstä ennen kellon asettamista"
@@ -4576,6 +5180,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Tuntematon toiminto"
+
+msgid "System worker failed"
+msgstr "Järjestelmätyöntekijä epäonnistui"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Valitse asennettu IANA-aikavyöhyke"
@@ -4755,6 +5362,9 @@ msgstr "Kytke Bluetooth päälle tai pois"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth-virtauksen muuttamiseen tarvitaan valtuutus"
+
+#~ msgid "Service "
+#~ msgstr "Pysäytä palvelu"
 
 #~ msgid "Add Device…"
 #~ msgstr "Lisää laite…"

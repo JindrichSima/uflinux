@@ -247,7 +247,8 @@ fn preferences(app: &Rc<App>, d: &BluetoothDevice) {
             let active = p.quick.as_ref().map_or(c.quick, |v| v.contains(&c.id));
             let check = gtk::CheckButton::builder()
                 .active(active)
-                .label(&c.label)
+                // The control's name comes from the devices service, which only ships English.
+                .label(tr(&c.label).as_str())
                 .hexpand(true)
                 .build();
             let edit = gtk::Box::new(gtk::Orientation::Horizontal, 8);

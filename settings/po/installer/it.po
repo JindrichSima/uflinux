@@ -73,6 +73,9 @@ msgstr "Le variabili UEFI non sono disponibili"
 msgid "Preparing storage"
 msgstr "Preparazione dell'archivio"
 
+msgid "Invalid home path"
+msgstr "Percorso home non valido"
+
 msgid "Invalid target path"
 msgstr "Percorso di destinazione non valido"
 
@@ -235,6 +238,9 @@ msgstr "Password non valida"
 
 msgid "Could not inspect disks."
 msgstr "Impossibile ispezionare i dischi."
+
+msgid "Incompatible installer backend"
+msgstr "Backend dell'installatore non compatibile"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
@@ -982,6 +988,9 @@ msgstr ""
 "delle connessioni. ConnMan gestirà la connessione; iwd legge il profilo "
 "protetto."
 
+msgid "Invalid Settings reply"
+msgstr "Risposta non valida delle Impostazioni"
+
 msgid "Cannot encode system operation"
 msgstr "Impossibile leggere la configurazione"
 
@@ -1002,6 +1011,11 @@ msgstr "Elenco di connessioni VPN non valido"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Elenco di connessioni VPN non valido"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nessun dispositivo Wi-Fi disponibile. Verificare l'interruttore hardware o "
+"il firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Attiva Wi-Fi prima di eseguire la scansione"
@@ -1033,6 +1047,51 @@ msgstr "Nessun monitor connesso ha una modalità utilizzabile"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Lo spazio tra le finestre deve essere compreso tra 0 e 128 pixel"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "La ricerca dei servizi Bluetooth richiede sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Il dispositivo Bluetooth non è più disponibile"
+
+msgid "Device did not advertise a control channel"
+msgstr "Il dispositivo non ha confermato la modifica."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth non è disponibile"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth non è disponibile"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Il dispositivo Bluetooth non è più disponibile"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Timeout in attesa della risposta del dispositivo"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nessuna risposta riconosciuta dal dispositivo"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth non è disponibile"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Controllo Bluetooth non supportato"
+
+msgid "Device control channel is busy"
+msgstr "Controlli del dispositivo scaduti"
+
+msgid "Could not connect to the device control channel"
+msgstr "Impossibile connettersi al canale di controllo del dispositivo"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Timeout in attesa dello stato degli auricolari"
+
+msgid "No valid earbud status received"
+msgstr "Nessuno stato valido degli auricolari ricevuto"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Il dispositivo non ha confermato la modifica."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Scegli power-saver, balanced o performance"
 
@@ -1045,16 +1104,65 @@ msgstr "Scegli se mostrare o nascondere il menu di avvio"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Scegli menu o hidden per boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "La configurazione di avvio è occupata"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf non disponibile"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Rete nascosta non trovata. Controlla nome, segnale e stato della radio, quindi riesegui la scansione."
+msgstr ""
+"Rete nascosta non trovata. Controlla nome, segnale e stato della radio, "
+"quindi riesegui la scansione."
 
 msgid "VPN is unavailable"
 msgstr "L'audio non è disponibile"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · connettività limitata"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Connessione a {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio non disponibile"
+
+msgid "Sound muted"
+msgstr "Audio"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volume {volume}%"
+
+msgid "External power"
+msgstr "Alimentazione esterna"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batteria {percent}% · in carica"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batteria {percent}% · in scarica"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batteria {percent}% · completamente carica"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batteria {percent}% · non in carica"
+
+msgid "Battery level unavailable"
+msgstr "Livello della batteria non disponibile"
 
 msgid "Incomplete split"
 msgstr "Divisione incompleta"
@@ -1070,6 +1178,30 @@ msgstr "Un layout può contenere fino a 12 riquadri"
 
 msgid "Unexpected extra tiles"
 msgstr "Riquadri extra imprevisti"
+
+msgid "Halves"
+msgstr "Metà"
+
+msgid "Wide left"
+msgstr "Largo a sinistra"
+
+msgid "Wide right"
+msgstr "In alto a destra"
+
+msgid "Thirds"
+msgstr "Terzi"
+
+msgid "Focus"
+msgstr "Fuoco"
+
+msgid "Quarters"
+msgstr "Stampanti"
+
+msgid "Stacked right"
+msgstr "Affiancato a destra"
+
+msgid "Stacked left"
+msgstr "Predefinito backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensibilità di attivazione non valida"
@@ -1222,11 +1354,44 @@ msgstr "Non è un'azione VPN"
 msgid "Boot configuration is busy"
 msgstr "La configurazione di avvio è occupata"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"La partizione di avvio non è stata trovata, oppure è montata in sola lettura"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Le voci di avvio non sono concordi sull’opzione di mitigazione"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Le voci di avvio non menzionano le mitigazioni della CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr ""
+"Il kernel in esecuzione è stato avviato senza un'opzione di mitigazione"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Le voci di avvio non sono concordi sul menu di avvio"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Le voci di avvio sono state scritte prima che il menu potesse essere nascosto"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Le voci di avvio non registrano alcuna opzione del menu di avvio"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Nessuna voce di avvio trovata nella partizione di avvio"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Il dispositivo non ha accettato il trasferimento"
+
 msgid "This boot loader has no menu to show"
 msgstr "Questo bootloader non ha un menu da mostrare"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Il dispositivo non ha accettato il trasferimento"
+
+msgid "The boot partition is missing"
+msgstr "La partizione di avvio mancante"
 
 msgid "Monitor worker is unavailable"
 msgstr "Processo del monitor non riuscito"
@@ -1243,6 +1408,9 @@ msgstr "Processo del monitor non riuscito"
 msgid "Invalid monitor worker response"
 msgstr "Risposta di autenticazione non valida"
 
+msgid "The monitor did not respond in time"
+msgstr "Il monitor non ha risposto in tempo"
+
 msgid "Monitor hardware access requires root"
 msgstr "L'accesso all'hardware del monitor richiede root"
 
@@ -1251,6 +1419,13 @@ msgstr "Modalità non valida"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Il monitor ha restituito un intervallo di luminosità non valido"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Il monitor non ha restituito un elenco completo delle funzionalità. I "
+"controlli comuni vengono verificati direttamente."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Il monitor non espone un controllo scrivibile per questa funzione"
@@ -1278,6 +1453,9 @@ msgstr "Il servizio delle impostazioni è già in esecuzione"
 
 msgid "PC setup is not pending"
 msgstr "Configurazione del PC non in sospeso"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Impossibile leggere il profilo del monitor"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "La preparazione dell'initramfs NVIDIA richiede root su x86_64"
@@ -1309,12 +1487,27 @@ msgstr "Le voci di avvio non sembrano una configurazione UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Il generatore del menu di avvio non ha prodotto voci"
 
+msgid "The package database is unreadable"
+msgstr "Il database dei pacchetti è illeggibile"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Impossibile trovare la voce di avvio NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Le voci di avvio NVIDIA contengono una destinazione di sblocco GPU non valida"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Il modulo di sblocco della GPU è inattivo"
+
+msgid "The GPU unlock module did not load"
+msgstr "Il modulo di sblocco della GPU non è stato caricato"
+
+msgid "The kernel log could not be read"
+msgstr "Impossibile leggere le voci di avvio."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Il kernel non ha segnalato alcuno sblocco per questa GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nessuna regola di autorizzazione è definita per questa operazione"
@@ -1324,6 +1517,15 @@ msgstr "Autorizzazione dell'amministratore negata o annullata"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Il servizio di sistema deve essere attivato via D-Bus come root"
+
+msgid "Invalid request"
+msgstr "Richiesta non valida"
+
+msgid "Request too large or service busy"
+msgstr "Richiesta troppo grande"
+
+msgid "Unknown typed operation"
+msgstr "Operazione digitata sconosciuta"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Disattiva l'ora automatica prima di impostare l'orologio"
@@ -1343,6 +1545,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operazione sconosciuta"
+
+msgid "System worker failed"
+msgstr "Il worker di sistema non funziona"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Scegli un fuso orario IANA installato"
@@ -1455,9 +1660,6 @@ msgstr "Installa UFlinux su questo computer"
 
 #~ msgid "Refresh"
 #~ msgstr "Aggiorna"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "La partizione di avvio deve essere FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC richiede una partizione di avvio PReP"

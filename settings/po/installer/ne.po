@@ -72,6 +72,9 @@ msgstr "UEFI चरहरू उपलब्ध छैनन्"
 msgid "Preparing storage"
 msgstr "भण्डारण तयार पार्दै"
 
+msgid "Invalid home path"
+msgstr "अमान्य होम पथ"
+
 msgid "Invalid target path"
 msgstr "अमान्य लक्षित पथ"
 
@@ -229,6 +232,9 @@ msgstr "अमान्य पासवर्ड"
 
 msgid "Could not inspect disks."
 msgstr "डिस्कहरू जाँच्न सकिएन।"
+
+msgid "Incompatible installer backend"
+msgstr "असंगत इनस्टलर ब्याकएन्ड"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "स्थापना असफल भयो। लक्षित डिस्कमा स्थापना अपूरो हुन सक्छ।"
@@ -964,6 +970,9 @@ msgstr ""
 "सुरक्षित गरेपछि, कनेक्सन सूची प्रयोग गरेर स्क्यान र जोड्नुहोस्। ConnMan ले कनेक्सन व्यवस्थापन "
 "गर्नेछ; iwd ले सुरक्षित प्रोफाइल पढ्छ।"
 
+msgid "Invalid Settings reply"
+msgstr "सेटिङको अमान्य जवाफ"
+
 msgid "Cannot encode system operation"
 msgstr "कन्फिगरेसन पढ्न सकिँदैन"
 
@@ -984,6 +993,9 @@ msgstr "अमान्य VPN जडान सूची"
 
 msgid "Invalid ConnMan connection list"
 msgstr "अमान्य VPN जडान सूची"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "कुनै पनि Wi-Fi यन्त्र उपलब्ध छैन। हार्डवेयर स्विच वा फर्मवेयर जाँच गर्नुहोस्।"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "स्क्यान गर्नुअघि Wi-Fi अन गर्नुहोस्"
@@ -1015,6 +1027,51 @@ msgstr "जोडिएको कुनै पनि प्रदर्शकम
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "विन्डो दूरी 0 देखि 128 पिक्सेल बीच हुनुपर्छ"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth सेवा खोज्न sdptool आवश्यक छ"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth यन्त्र अब उपलब्ध छैन"
+
+msgid "Device did not advertise a control channel"
+msgstr "उपकरणले परिवर्तन पुष्टि गरेन।"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth उपलब्ध छैन"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth उपलब्ध छैन"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth यन्त्र अब उपलब्ध छैन"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "यन्त्रको प्रतिक्रिया पर्खँदा समय सकियो"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "कुनै चिनिने यन्त्र प्रतिक्रिया छैन"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth उपलब्ध छैन"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "असमर्थित Bluetooth नियन्त्रण"
+
+msgid "Device control channel is busy"
+msgstr "उपकरण नियन्त्रणको म्याद सकियो"
+
+msgid "Could not connect to the device control channel"
+msgstr "यन्त्रको नियन्त्रण च्यानलसँग जडान गर्न सकिएन"
+
+msgid "Timed out waiting for earbud status"
+msgstr "इयरबड स्थिति पर्खँदा समय सकियो"
+
+msgid "No valid earbud status received"
+msgstr "इयरबडको मान्य स्थिति प्राप्त भएन"
+
+msgid "Earbuds did not confirm the change"
+msgstr "उपकरणले परिवर्तन पुष्टि गरेन।"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "पावर-सेभर, सन्तुलित वा प्रदर्शन रोज्नुहोस्"
 
@@ -1027,16 +1084,65 @@ msgstr "बुट मेनु देखाउने वा लुकाउन�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu का लागि menu वा hidden रोज्नुहोस्"
 
+msgid "Boot configuration has not been read yet"
+msgstr "बुट कन्फिगरेसन व्यस्त छ"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf अनुपलब्ध"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "लुकेको नेटवर्क फेला परेन। यसको नाम, संकेत र रेडियो अवस्था जाँच्नुहोस्, त्यसपछि फेरि स्क्यान गर्नुहोस्।"
+msgstr ""
+"लुकेको नेटवर्क फेला परेन। यसको नाम, संकेत र रेडियो अवस्था जाँच्नुहोस्, त्यसपछि फेरि स्क्यान "
+"गर्नुहोस्।"
 
 msgid "VPN is unavailable"
 msgstr "अडियो उपलब्ध छैन"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · सीमित जडान"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} मा जडान हुँदै"
+
+msgid "Audio unavailable"
+msgstr "अडिओ उपलब्ध छैन"
+
+msgid "Sound muted"
+msgstr "ध्वनि"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "भोल्युम {volume}%"
+
+msgid "External power"
+msgstr "बाह्य बिजुली"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "ब्याट्री {percent}% · चार्ज हुँदैछ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "ब्याट्री {percent}% · डिस्चार्ज हुँदैछ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "ब्याट्री {percent}% · पूर्ण चार्ज"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "ब्याट्री {percent}% · चार्ज हुँदैन"
+
+msgid "Battery level unavailable"
+msgstr "ब्याट्री सतह उपलब्ध छैन"
 
 msgid "Incomplete split"
 msgstr "अपूर्ण विभाजन"
@@ -1052,6 +1158,30 @@ msgstr "एउटा लेआउटमा बढीमा 12 टायल र�
 
 msgid "Unexpected extra tiles"
 msgstr "अपेक्षितभन्दा बढी टायलहरू"
+
+msgid "Halves"
+msgstr "आधा"
+
+msgid "Wide left"
+msgstr "बायाँतिर चौडा"
+
+msgid "Wide right"
+msgstr "माथि दायाँ"
+
+msgid "Thirds"
+msgstr "तीन भाग"
+
+msgid "Focus"
+msgstr "फोकस"
+
+msgid "Quarters"
+msgstr "मुद्रणयन्त्रहरू"
+
+msgid "Stacked right"
+msgstr "दायाँमा थपिएको"
+
+msgid "Stacked left"
+msgstr "ब्याकएन्डको पूर्वनिर्धारित मान"
 
 msgid "Invalid activation sensitivity"
 msgstr "अमान्य सक्रियण संवेदनशीलता"
@@ -1203,11 +1333,41 @@ msgstr "VPN कार्य होइन"
 msgid "Boot configuration is busy"
 msgstr "बुट कन्फिगरेसन व्यस्त छ"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "बुट विभाग फेला परेन, वा यो पठन-मात्र माउन्ट हो"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "बुट प्रविष्टिहरू शमन सेटिङबारे असहमत"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "बुट प्रविष्टिहरूले CPU शमन उल्लेख गर्दैनन्"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "चलिरहेको कर्नेल शमन सेटिङ बिना सुरु गरियो"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "बुट प्रविष्टिहरू बुट मेनुबारे असहमत"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "मेनु लुकाउनु अघि नै बुट प्रविष्टिहरू लेखिसकिएका थिए"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "बुट प्रविष्टिहरूले बुट मेनु सेटिङ दर्ता गर्दैनन्"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "बुट विभाजनमा कुनै बुट प्रविष्टि फेला परेन"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "यन्त्रले स्थानान्तरण स्वीकार गरेन"
+
 msgid "This boot loader has no menu to show"
 msgstr "यो बुट लोडरमा देखाउने मेनु छैन"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "यन्त्रले स्थानान्तरण स्वीकार गरेन"
+
+msgid "The boot partition is missing"
+msgstr "बुट विभाजन वेपत्ता"
 
 msgid "Monitor worker is unavailable"
 msgstr "मोनिटर वर्कर असफल भयो"
@@ -1224,6 +1384,9 @@ msgstr "मोनिटर वर्कर असफल भयो"
 msgid "Invalid monitor worker response"
 msgstr "अमान्य प्रमाणीकरण प्रतिक्रिया"
 
+msgid "The monitor did not respond in time"
+msgstr "मनिटरले समयमा जवाफ दिएन"
+
 msgid "Monitor hardware access requires root"
 msgstr "मोनिटर हार्डवेयर पहुँचका लागि root चाहिन्छ"
 
@@ -1232,6 +1395,11 @@ msgstr "अमान्य मोड"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "मोनिटरले अमान्य चमक दायरा फर्क्यो"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "मनिटरले पूर्ण क्षमता सूची फर्काएन। सामान्य नियन्त्रणहरू सिधै जाँचिन्छन्।"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "मोनिटरले यो सुविधाका लागि लेखनयोग्य नियन्त्रण दिँदैन"
@@ -1259,6 +1427,9 @@ msgstr "सेटिङ सेवा पहिले नै चलिरहे�
 
 msgid "PC setup is not pending"
 msgstr "PC सेटअप बाँकी छैन"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "निर्देशक प्रोफाइल पढ्न सकिएन"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 मा NVIDIA initramfs तयार पार्न root चाहिन्छ"
@@ -1290,11 +1461,26 @@ msgstr "बुट प्रविष्टिहरू UFlinux कन्फि�
 msgid "The boot menu generator produced no entries"
 msgstr "बुट मेनु जेनेरेटरले कुनै प्रविष्टि बनाएन"
 
+msgid "The package database is unreadable"
+msgstr "प्याकेज डाटाबेस पढ्न नसकिने"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard बुट प्रविष्टि फेला परेन"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA बुट प्रविष्टिहरूमा अमान्य GPU अनलक लक्ष्य छ"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU अनलक मोड्युल निष्क्रिय छ"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU अनलक मोड्युल लोड भएन"
+
+msgid "The kernel log could not be read"
+msgstr "बुट प्रविष्टिहरू पढ्न सकिएन।"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "कर्नेलले यो GPU का लागि अनलक रिपोर्ट गरेन"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "यस सञ्चालनका लागि स्वीकृति नियम परिभाषित गरिएको छैन"
@@ -1304,6 +1490,15 @@ msgstr "प्रशासक स्वीकृति अस्वीकार 
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "प्रणाली सेवालाई root को रूपमा D-Bus मार्फत सक्रिय गर्नुपर्छ"
+
+msgid "Invalid request"
+msgstr "अमान्य अनुरोध"
+
+msgid "Request too large or service busy"
+msgstr "अनुरोध धेरै ठूलो छ"
+
+msgid "Unknown typed operation"
+msgstr "अज्ञात टाइप गरिएको सञ्चालन"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "घडी मिलाउनुअघि स्वचालित समय निष्क्रिय पार्नुहोस्"
@@ -1323,6 +1518,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "अज्ञात सञ्चालन"
+
+msgid "System worker failed"
+msgstr "प्रणाली कार्यकर्ता असफल"
 
 msgid "Choose an installed IANA timezone"
 msgstr "जडान गरिएको IANA समय क्षेत्र रोज्नुहोस्"
@@ -1431,9 +1629,6 @@ msgstr "यस कम्प्युटरमा UFlinux स्थापना �
 
 #~ msgid "Refresh"
 #~ msgstr "ताजा पार्नुहोस्"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "बुट पार्टिसन FAT32 हुनुपर्छ"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC ले PReP बुट पार्टिसन आवश्यक पार्छ"

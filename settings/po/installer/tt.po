@@ -72,6 +72,9 @@ msgstr "UEFI үзгәрүчәннәре җитми"
 msgid "Preparing storage"
 msgstr "Саклау әзерләнә"
 
+msgid "Invalid home path"
+msgstr "Өй папкасы юлы дөрес түгел"
+
 msgid "Invalid target path"
 msgstr "Максат юлы дөрес түгел"
 
@@ -228,6 +231,9 @@ msgstr "Серсүз дөрес түгел"
 
 msgid "Could not inspect disks."
 msgstr "Дискларны тикшереп булмады."
+
+msgid "Incompatible installer backend"
+msgstr "Урнаштыру backend'ы туры килми"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Урнаштыру уңышсыз булды. Максат тулы булмаган булырга мөмкин."
@@ -963,6 +969,9 @@ msgstr ""
 "Саклаганнан соң, тоташулар исемлеген кулланып сканерлагыз һәм тоташыгыз. "
 "ConnMan тоташуны идарә итәчәк; iwd якланган профильне укый."
 
+msgid "Invalid Settings reply"
+msgstr "Көйләүләрнең дөрес булмаган җавабы"
+
 msgid "Cannot encode system operation"
 msgstr "Көйләнешне укып булмады"
 
@@ -983,6 +992,9 @@ msgstr "Дөрес булмаган VPN тоташулары исемлеге"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Дөрес булмаган VPN тоташулары исемлеге"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi җайһазы юк. Җиһаз ачкычын яки firmware тикшерегез."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Эзләү алдыннан Wi-Fi-ны кабызыгыз"
@@ -1014,6 +1026,51 @@ msgstr "Тоташтырылган экраннарның берсендә дә 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Тәрәзә арасы 0 белән 128 пиксель арасында булырга тиеш"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth хезмәтләрен эзләү өчен sdptool кирәк"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth җайланмасы хәзер мөмкин түгел"
+
+msgid "Device did not advertise a control channel"
+msgstr "Җайланма үзгәрешне расламады."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth мөмкин түгел"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth мөмкин түгел"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth җайланмасы хәзер мөмкин түгел"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Җайһаз җавабын көтү вакыты бетте"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Танылган җайланма җавабы юк"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth мөмкин түгел"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth белән идарә итү тәэмин ителми"
+
+msgid "Device control channel is busy"
+msgstr "Җайланма көйләүләре өчен вакыт бетте"
+
+msgid "Could not connect to the device control channel"
+msgstr "Җайһаз идарә каналына тоташып булмады"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Колакчыннар хәлен көтү вакыты бетте"
+
+msgid "No valid earbud status received"
+msgstr "Колакчыннарның дөрес хәле алынmadı"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Җайланма үзгәрешне расламады."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "энергияне саклау, тигез яки җитештерүчәнлек сайлагыз"
 
@@ -1026,16 +1083,65 @@ msgstr "Йөкләнеш исемлеген күрсәтү яки яшерүне
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu өчен menu яки hidden сайлагыз"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Йөкләнеш көйләве мәшгуль"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf кулланып булмый"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Яшерен рәсәй табылмады. Аның исемен, сигналын һәм радио халәтен тикшерегез, аннары яңадан эзләгез."
+msgstr ""
+"Яшерен рәсәй табылмады. Аның исемен, сигналын һәм радио халәтен тикшерегез, "
+"аннары яңадан эзләгез."
 
 msgid "VPN is unavailable"
 msgstr "Тавыш мөмкин түгел"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · чикләнгән тоташу"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} тоташтырыла"
+
+msgid "Audio unavailable"
+msgstr "Тавыш кулланылышта түгел"
+
+msgid "Sound muted"
+msgstr "Тавыш"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Тавыш дәрәҗәсе {volume}%"
+
+msgid "External power"
+msgstr "Тышкы энергия"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарея {percent}% · корыла"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарея {percent}% · бушый"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарея {percent}% · тулысынча корылган"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарея {percent}% · корылмый"
+
+msgid "Battery level unavailable"
+msgstr "Батарея дәрәҗәсе кулланылышта түгел"
 
 msgid "Incomplete split"
 msgstr "Бүленеш тулы түгел"
@@ -1051,6 +1157,30 @@ msgstr "Бер урнашу тәртибендә иң күбе 12 табачык
 
 msgid "Unexpected extra tiles"
 msgstr "Көтелмәгән өстәмә табачыклар"
+
+msgid "Halves"
+msgstr "Яртылар"
+
+msgid "Wide left"
+msgstr "Сулга киңрәк"
+
+msgid "Wide right"
+msgstr "Өске уң"
+
+msgid "Thirds"
+msgstr "Өстән берләр"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Quarters"
+msgstr "Принтерлар"
+
+msgid "Stacked right"
+msgstr "Уңга тупланган"
+
+msgid "Stacked left"
+msgstr "Backend стандарты"
 
 msgid "Invalid activation sensitivity"
 msgstr "Дөрес булмаган активлаштыру сизгерлеге"
@@ -1203,11 +1333,41 @@ msgstr "Бу VPN гамәле түгел"
 msgid "Boot configuration is busy"
 msgstr "Йөкләнеш көйләве мәшгуль"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Йөкләү бүлеге табылмады, яки ул фәкать-укыу режимында тоташтырылган"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Йөкләү язмалары җиңеләйтү көйләүе турында килешмиләр"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Йөкләү язмалары CPU җиңеләйтүләрен әйтмиләр"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Эшләп торган үзәк җиңеләйтү көйләвеченсез башланды"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Йөкләү язмалары йөкләү менюсы турында килешмиләр"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Менюны яшереп булганчы йөкләү язмалары язылган иде"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Йөкләү язмалары йөкләү менюсы көйләүен язмыйлар"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Йөкләнеш бүлегендә бер дә йөкләнеш язмасы табылмады"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Җайланма тапшыруны кабул итмәде"
+
 msgid "This boot loader has no menu to show"
 msgstr "Бу йөкләүченең күрсәтер исемлеге юк"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Җайланма тапшыруны кабул итмәде"
+
+msgid "The boot partition is missing"
+msgstr "Йөкләү бүлеге юк"
 
 msgid "Monitor worker is unavailable"
 msgstr "Монитор эшчесе уңышсыз булды"
@@ -1224,6 +1384,9 @@ msgstr "Монитор эшчесе уңышсыз булды"
 msgid "Invalid monitor worker response"
 msgstr "Дөрес булмаган аутентификация җавабы"
 
+msgid "The monitor did not respond in time"
+msgstr "Монитор вакытында җавап бирмәде"
+
 msgid "Monitor hardware access requires root"
 msgstr "Монитор җиһазларына керү root таләп итә"
 
@@ -1232,6 +1395,13 @@ msgstr "Режим дөрес түгел"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор дөрес булмаган яктылык арасы кайтарды"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Монитор мөмкинлекләрнең тулы исемлеген кайтармады. Гадәти идарә элементлары "
+"турыдан-туры тикшерелә."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор бу үзенчәлек өчен язарга мөмкин идарә тәкъдим итми"
@@ -1259,6 +1429,9 @@ msgstr "Көйләүләр хезмәте инде эшли"
 
 msgid "PC setup is not pending"
 msgstr "Компьютер көйләве көтүдә түгел"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Монитор профилен укып булмады"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs әзерләү x86_64 өстендә root таләп итә"
@@ -1290,12 +1463,27 @@ msgstr "Йөкләү язмалары UFlinux көйләвенә охшамый"
 msgid "The boot menu generator produced no entries"
 msgstr "Йөкләнеш исемлеге генераторы бер дә язма бирмәде"
 
+msgid "The package database is unreadable"
+msgstr "Пакетлар базасы укып булмый"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard йөкләнеш язмасы табылмады"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "NVIDIA йөкләнеш язмаларында дөрес булмаган GPU ирекгә чыгару максаты бар"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU ачу модуле актив түгел"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU ачу модуле йөкләнмәде"
+
+msgid "The kernel log could not be read"
+msgstr "Йөкләү язмаларын укып булмады."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Үзәк бу GPU өчен ачу хәбәр итмәде"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Бу гамәл өчен рөхсәт кагыйдәсе билгеләнмәгән"
@@ -1305,6 +1493,15 @@ msgstr "Администратор рөхсәте кире кагылды яки
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Система хезмәтен root буларак D-Bus аша активлаштырырга кирәк"
+
+msgid "Invalid request"
+msgstr "Дөрес булмаган сорау"
+
+msgid "Request too large or service busy"
+msgstr "Сорау бик зур"
+
+msgid "Unknown typed operation"
+msgstr "Билгесез басылган гамәл"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Сәгатьне куймас элек автоматик вакытны сүндерегез"
@@ -1324,6 +1521,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Билгесез гамәл"
+
+msgid "System worker failed"
+msgstr "Система эшчесе уңышсыз"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Урнаштырылган IANA вакыт зонасын сайлагыз"
@@ -1435,9 +1635,6 @@ msgstr "Бу компьютерга UFlinux урнаштыру"
 
 #~ msgid "Refresh"
 #~ msgstr "Яңарту"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Boot бүлекчәсе FAT32 булырга тиеш"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC PReP boot бүлекчәсен таләп итә"

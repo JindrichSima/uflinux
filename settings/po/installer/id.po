@@ -72,6 +72,9 @@ msgstr "Variabel UEFI tidak tersedia"
 msgid "Preparing storage"
 msgstr "Menyiapkan penyimpanan"
 
+msgid "Invalid home path"
+msgstr "Jalur beranda tidak valid"
+
 msgid "Invalid target path"
 msgstr "Jalur target tidak valid"
 
@@ -229,6 +232,9 @@ msgstr "Kata sandi tidak valid"
 
 msgid "Could not inspect disks."
 msgstr "Tidak dapat memeriksa disk."
+
+msgid "Incompatible installer backend"
+msgstr "Backend installer tidak kompatibel"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Pemasangan gagal. Target mungkin tidak lengkap."
@@ -975,6 +981,9 @@ msgstr ""
 "Setelah menyimpan, pindai dan hubungkan menggunakan daftar koneksi. ConnMan "
 "akan mengelola koneksi; iwd membaca profil yang dilindungi."
 
+msgid "Invalid Settings reply"
+msgstr "Balasan Pengaturan tidak sah"
+
 msgid "Cannot encode system operation"
 msgstr "Konfigurasi tidak dapat dibaca"
 
@@ -995,6 +1004,11 @@ msgstr "Daftar koneksi VPN tidak valid"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Daftar koneksi VPN tidak valid"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Tidak ada perangkat Wi-Fi yang tersedia. Periksa sakelar perangkat keras "
+"atau firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Aktifkan Wi-Fi sebelum memindai"
@@ -1026,6 +1040,51 @@ msgstr "Tidak ada tampilan terhubung yang memiliki mode yang layak"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Celah jendela harus antara 0 dan 128 piksel"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Pencarian layanan Bluetooth membutuhkan sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Perangkat Bluetooth tidak tersedia lagi"
+
+msgid "Device did not advertise a control channel"
+msgstr "Perangkat tidak mengonfirmasi perubahan."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth tidak tersedia"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth tidak tersedia"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Perangkat Bluetooth tidak tersedia lagi"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Waktu tunggu respons perangkat habis"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Tidak ada respons perangkat yang dikenali"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth tidak tersedia"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Kontrol Bluetooth tidak didukung"
+
+msgid "Device control channel is busy"
+msgstr "Waktu kontrol perangkat habis"
+
+msgid "Could not connect to the device control channel"
+msgstr "Tidak dapat terhubung ke kanal kendali perangkat"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Waktu tunggu status earbud habis"
+
+msgid "No valid earbud status received"
+msgstr "Tidak menerima status earbud yang sah"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Perangkat tidak mengonfirmasi perubahan."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Pilih power-saver, balanced, atau performance"
 
@@ -1038,16 +1097,65 @@ msgstr "Pilih tampilkan atau sembunyikan menu boot"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Pilih menu atau hidden untuk boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Konfigurasi boot sedang sibuk"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf tidak tersedia"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Jaringan tersembunyi tidak ditemukan. Periksa nama, sinyal, dan kondisi radio, lalu pindai lagi."
+msgstr ""
+"Jaringan tersembunyi tidak ditemukan. Periksa nama, sinyal, dan kondisi "
+"radio, lalu pindai lagi."
 
 msgid "VPN is unavailable"
 msgstr "Audio tidak tersedia"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · konektivitas terbatas"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Menyambung ke {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio tidak tersedia"
+
+msgid "Sound muted"
+msgstr "Suara"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volume {volume}%"
+
+msgid "External power"
+msgstr "Daya eksternal"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterai {percent}% · sedang diisi"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterai {percent}% · sedang dikuras"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterai {percent}% · terisi penuh"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterai {percent}% · tidak mengisi"
+
+msgid "Battery level unavailable"
+msgstr "Tingkat baterai tidak tersedia"
 
 msgid "Incomplete split"
 msgstr "Pembagian tidak lengkap"
@@ -1063,6 +1171,30 @@ msgstr "Tata letak dapat memiliki hingga 12 ubin"
 
 msgid "Unexpected extra tiles"
 msgstr "Ubin tambahan tak terduga"
+
+msgid "Halves"
+msgstr "Setengah"
+
+msgid "Wide left"
+msgstr "Lebar kiri"
+
+msgid "Wide right"
+msgstr "Kanan atas"
+
+msgid "Thirds"
+msgstr "Sepertiga"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Pencetak"
+
+msgid "Stacked right"
+msgstr "Tumpuk kanan"
+
+msgid "Stacked left"
+msgstr "Bawaan sistem pemrosesan"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensitivitas aktivasi tidak valid"
@@ -1214,11 +1346,41 @@ msgstr "Bukan aksi VPN"
 msgid "Boot configuration is busy"
 msgstr "Konfigurasi boot sedang sibuk"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Partisi boot tidak ditemukan, atau dikaitkan hanya-baca"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Entri boot tidak sepakat tentang pengaturan mitigasi"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Entri boot tidak menyebut mitigasi CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Kernel yang berjalan dimulai tanpa pengaturan mitigasi"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Entri boot tidak sepakat tentang menu boot"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Entri boot ditulis sebelum menu bisa disembunyikan"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Entri boot tidak mencatat pengaturan menu boot"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Tidak ada entri boot yang ditemukan di partisi boot"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Perangkat tidak menerima transfer"
+
 msgid "This boot loader has no menu to show"
 msgstr "Boot loader ini tidak memiliki menu untuk ditampilkan"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Perangkat tidak menerima transfer"
+
+msgid "The boot partition is missing"
+msgstr "Partisi boot hilang"
 
 msgid "Monitor worker is unavailable"
 msgstr "Pekerja monitor gagal"
@@ -1235,6 +1397,9 @@ msgstr "Pekerja monitor gagal"
 msgid "Invalid monitor worker response"
 msgstr "Respons autentikasi tidak valid"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor tidak merespons tepat waktu"
+
 msgid "Monitor hardware access requires root"
 msgstr "Akses perangkat keras monitor memerlukan root"
 
@@ -1243,6 +1408,13 @@ msgstr "Mode tidak valid"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor mengembalikan rentang kecerahan yang tidak valid"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor tidak mengembalikan daftar kemampuan lengkap. Kontrol umum diperiksa "
+"secara langsung."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor tidak menyediakan kontrol yang dapat ditulis untuk fitur ini"
@@ -1270,6 +1442,9 @@ msgstr "Layanan pengaturan sudah berjalan"
 
 msgid "PC setup is not pending"
 msgstr "Penyiapan PC tidak tertunda"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Tidak dapat membaca profil monitor"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Menyiapkan initramfs NVIDIA memerlukan root pada x86_64"
@@ -1301,11 +1476,26 @@ msgstr "Entri boot tidak terlihat seperti konfigurasi UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Pembuat menu boot tidak menghasilkan entri"
 
+msgid "The package database is unreadable"
+msgstr "Basis data paket tidak terbaca"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Entri boot NVIDIA Standard tidak dapat ditemukan"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Entri boot NVIDIA berisi target buka kunci GPU yang tidak valid"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modul pembuka GPU tidak aktif"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modul pembuka GPU tidak termuat"
+
+msgid "The kernel log could not be read"
+msgstr "Entri boot tidak dapat dibaca."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kernel tidak melaporkan pembukaan untuk GPU ini"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Tidak ada aturan otorisasi yang didefinisikan untuk operasi ini"
@@ -1315,6 +1505,15 @@ msgstr "Otorisasi administrator ditolak atau dibatalkan"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Layanan sistem harus diaktifkan lewat D-Bus sebagai root"
+
+msgid "Invalid request"
+msgstr "Permintaan tidak sah"
+
+msgid "Request too large or service busy"
+msgstr "Permintaan terlalu besar"
+
+msgid "Unknown typed operation"
+msgstr "Operasi bertipe tak dikenal"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Nonaktifkan waktu otomatis sebelum mengatur jam"
@@ -1334,6 +1533,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operasi tidak dikenal"
+
+msgid "System worker failed"
+msgstr "Pekerja sistem gagal"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Pilih zona waktu IANA yang terpasang"
@@ -1446,9 +1648,6 @@ msgstr "Pasang UFlinux di komputer ini"
 
 #~ msgid "Refresh"
 #~ msgstr "Segarkan"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Partisi boot harus FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC memerlukan partisi boot PReP"

@@ -74,6 +74,9 @@ msgstr "Мутағаййирҳои UEFI дастрас нестанд"
 msgid "Preparing storage"
 msgstr "Омода кардани захираҳо"
 
+msgid "Invalid home path"
+msgstr "Роҳи папкаи хонагӣ нодуруст аст"
+
 msgid "Invalid target path"
 msgstr "Роҳи мақсаднок нодуруст аст"
 
@@ -232,6 +235,9 @@ msgstr "Ниҳонвожа нодуруст аст"
 
 msgid "Could not inspect disks."
 msgstr "Намудани дискҳо имконнопазир буд."
+
+msgid "Incompatible installer backend"
+msgstr "Пешбурди насбкунандаи номувофиқ"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Насб ноком шуд. Мақсад номукаммал аст."
@@ -982,6 +988,9 @@ msgstr ""
 "Пас аз захира кардан, бо рӯйхати пайвастшавӣ скан карда, пайваст шавед. "
 "ConnMan пайвастшавиро идора мекунад; iwd профили муҳофизатшударо мехонад."
 
+msgid "Invalid Settings reply"
+msgstr "Ҷавоби нодурусти Танзимот"
+
 msgid "Cannot encode system operation"
 msgstr "Танзимотро хондан имкон надорад"
 
@@ -1002,6 +1011,10 @@ msgstr "Рӯйхати пайвастагиҳои VPN нодуруст аст"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Рӯйхати пайвастагиҳои VPN нодуруст аст"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Дастгоҳи Wi-Fi дастрас нест. Калиди сахтафзор ё нармафзори сахтро санҷед."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Пеш аз ҷустуҷӯ Wi-Fi-ро фаъол кунед"
@@ -1033,6 +1046,51 @@ msgstr "Ҳеҷ экрани пайвастшуда реҷаи корбаст н�
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Фосилаи равзанаҳо бояд байни 0 ва 128 пиксел бошад"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Ҷустуҷӯи хизматрасониҳои Bluetooth sdptool-ро талаб мекунад"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Дастгоҳи Bluetooth дигар дастрас нест"
+
+msgid "Device did not advertise a control channel"
+msgstr "Дастгоҳ тағйиротро тасдиқ накард."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth дастрас нест"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth дастрас нест"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Дастгоҳи Bluetooth дигар дастрас нест"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Интизори ҷавоби дастгоҳ ба охир расид"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Посухи шинохташудаи дастгоҳ нест"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth дастрас нест"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Идоракунии Bluetooth дастгирӣ намешавад"
+
+msgid "Device control channel is busy"
+msgstr "Вақти интизории идоракунии дастгоҳ тамом шуд"
+
+msgid "Could not connect to the device control channel"
+msgstr "Ба канали идоракунии дастгоҳ пайваст шудан ғайриимкон буд"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Интизори вазъияти гӯшмонак ба охир расид"
+
+msgid "No valid earbud status received"
+msgstr "Вазъияти дурусти гӯшмонак гирифта нашуд"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Дастгоҳ тағйиротро тасдиқ накард."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Сарфаҷаи барқ, мутавозин ё иҷроро интихоб кунед"
 
@@ -1045,16 +1103,65 @@ msgstr "Нишон додан ё пинҳон кардани менюи борк
 msgid "Choose boot_menu menu or hidden"
 msgstr "Барои boot_menu интихоб кунед: menu ё hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Танзими боркунӣ машғул аст"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf дастрас нест"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Шабакаи пинҳонӣ ёфт нашуд. Номи он, сигнал ва ҳолати радиоиро санҷед, сипас дубора ҷустуҷӯ кунед."
+msgstr ""
+"Шабакаи пинҳонӣ ёфт нашуд. Номи он, сигнал ва ҳолати радиоиро санҷед, сипас "
+"дубора ҷустуҷӯ кунед."
 
 msgid "VPN is unavailable"
 msgstr "Садо дастрас нест"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · пайвастагии маҳдуд"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Пайваст шудан ба {name}"
+
+msgid "Audio unavailable"
+msgstr "Аудио дастрас нест"
+
+msgid "Sound muted"
+msgstr "Садо"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Сатҳи овоз {volume}%"
+
+msgid "External power"
+msgstr "Қувваи беруна"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарея {percent}% · дар ҳоли заряд"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарея {percent}% · дар ҳоли тамомшавӣ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарея {percent}% · пурра заряд шуд"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарея {percent}% · заряд намешавад"
+
+msgid "Battery level unavailable"
+msgstr "Сатҳи батарея дастрас нест"
 
 msgid "Incomplete split"
 msgstr "Тақсимоти нопурра"
@@ -1070,6 +1177,30 @@ msgstr "Як тарҳ метавонад то 12 қисм дошта бошад"
 
 msgid "Unexpected extra tiles"
 msgstr "Қисмҳои иловагии ғайричашмдошт"
+
+msgid "Halves"
+msgstr "Нимҳо"
+
+msgid "Wide left"
+msgstr "Чап паҳн"
+
+msgid "Wide right"
+msgstr "Баланд рост"
+
+msgid "Thirds"
+msgstr "Сеякҳо"
+
+msgid "Focus"
+msgstr "Диққат"
+
+msgid "Quarters"
+msgstr "Принтерҳо"
+
+msgid "Stacked right"
+msgstr "Рост ҷамъшуда"
+
+msgid "Stacked left"
+msgstr "Пешфарзи бекенд"
 
 msgid "Invalid activation sensitivity"
 msgstr "Ҳассосияти фаъолсозӣ нодуруст аст"
@@ -1222,11 +1353,41 @@ msgstr "Амали VPN нест"
 msgid "Boot configuration is busy"
 msgstr "Танзими боркунӣ машғул аст"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Қисми боргирӣ ёфт нашуд, ё танҳо-хондан насб шудааст"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Сабтҳои боркунӣ дар бораи танзими коҳиш розӣ нестанд"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Сабтҳои боркунӣ коҳишҳои CPU-ро зикр намекунанд"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Ҳастаи коркунанда бе танзими коҳиш оғоз шуд"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Сабтҳои боркунӣ дар бораи менюи боркунӣ розӣ нестанд"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Сабтҳои боргирӣ пеш аз пинҳон кардани меню навишта шуданд"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Сабтҳои боркунӣ танзими менюи боркуниро сабт намекунанд"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Дар қисми боркунӣ ҳеҷ вуруди боркунӣ ёфт нашуд"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Дастгоҳ интиқолро қабул накард"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ин борикунонанда менюе барои нишон додан надорад"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Дастгоҳ интиқолро қабул накард"
+
+msgid "The boot partition is missing"
+msgstr "Қисми боркунӣ мавҷуд нест"
 
 msgid "Monitor worker is unavailable"
 msgstr "Раванди кории монитор ноком шуд"
@@ -1243,6 +1404,9 @@ msgstr "Раванди кории монитор ноком шуд"
 msgid "Invalid monitor worker response"
 msgstr "Ҷавоби аутентификатсия нодуруст аст"
 
+msgid "The monitor did not respond in time"
+msgstr "Монитор ба маҳал ҷавоб надод"
+
 msgid "Monitor hardware access requires root"
 msgstr "Дастрасии сахтафзори монитор root-ро талаб мекунад"
 
@@ -1251,6 +1415,13 @@ msgstr "Реҷа нодуруст аст"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор фосилаи нодурусти дурахшониро баргардонид"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Монитор рӯйхати пурраи имкониятҳоро барнагардонд. Идоракуниҳои маъмулӣ "
+"мустақиман санҷида мешаванд."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор барои ин имконият назорати навишташаванда надорад"
@@ -1278,6 +1449,9 @@ msgstr "Хадамоти Танзимот аллакай кор мекунад"
 
 msgid "PC setup is not pending"
 msgstr "Танзими компютер дар интизор нест"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Профили мониторро хондан имкон надошт"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Омода кардани initramfs-и NVIDIA дар x86_64 root-ро талаб мекунад"
@@ -1309,12 +1483,27 @@ msgstr "Вурудҳои роҳандозӣ ба танзими UFlinux мона
 msgid "The boot menu generator produced no entries"
 msgstr "Тавлидкунандаи менюи боркунӣ ҳеҷ вуруд надод"
 
+msgid "The package database is unreadable"
+msgstr "Пойгоҳи маълумоти бастаҳо ғайриқобили хондан аст"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Вуруди боркунии NVIDIA Standard ёфт нашуд"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Вурудҳои боркунии NVIDIA ҳадафи нодурусти кушодашавии GPU-ро дар бар доранд"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Модули кушодани GPU ғайрифаъол аст"
+
+msgid "The GPU unlock module did not load"
+msgstr "Модули кушодани GPU боргирӣ нашуд"
+
+msgid "The kernel log could not be read"
+msgstr "Вурудҳои роҳандозиро хондан имкон надошт."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ҳаста барои ин GPU кушоданро хабар надод"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Барои ин амал қоидаи иҷозат муайян карда нашудааст"
@@ -1324,6 +1513,15 @@ msgstr "Иҷозати маъмур рад ё бекор карда шуд"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Хадамоти система бояд ҳамчун root тавассути D-Bus фаъол шавад"
+
+msgid "Invalid request"
+msgstr "Дархости нодуруст"
+
+msgid "Request too large or service busy"
+msgstr "Даъват хеле калон аст"
+
+msgid "Unknown typed operation"
+msgstr "Амали воридшудаи номаълум"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Пеш аз гузоштани соат танзими худкори вақтро ғайрифаъол кунед"
@@ -1343,6 +1541,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Амали номаълум"
+
+msgid "System worker failed"
+msgstr "Коркуни система ноком шуд"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Минтақаи замони IANA-и насбшударо интихоб кунед"
@@ -1454,9 +1655,6 @@ msgstr "UFlinux-ро дар ин компютер насб кардан"
 
 #~ msgid "Refresh"
 #~ msgstr "Навсозӣ"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Қисми бут бояд FAT32 бошад"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC ба қисми бут-и PReP ниёз дорад"

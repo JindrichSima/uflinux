@@ -593,6 +593,9 @@ msgstr "軟體"
 msgid "Graphics"
 msgstr "顯示卡"
 
+msgid "Distribution"
+msgstr "發行版"
+
 msgid "Distribution version"
 msgstr "發行版版本"
 
@@ -1197,6 +1200,51 @@ msgstr "搜尋設定"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "視窗間距必須介於 0 到 128 像素之間"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "尋找藍牙服務需要 sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "藍牙裝置已無法使用"
+
+msgid "Device did not advertise a control channel"
+msgstr "裝置未確認此變更。"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "藍牙無法使用"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "藍牙無法使用"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "藍牙裝置已無法使用"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "等待裝置回應逾時"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "無法辨識裝置回應"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "藍牙無法使用"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "不支援的藍牙控制項"
+
+msgid "Device control channel is busy"
+msgstr "裝置控制逾時"
+
+msgid "Could not connect to the device control channel"
+msgstr "無法連線到裝置控制通道"
+
+msgid "Timed out waiting for earbud status"
+msgstr "等待耳機狀態逾時"
+
+msgid "No valid earbud status received"
+msgstr "未收到有效的耳機狀態"
+
+msgid "Earbuds did not confirm the change"
+msgstr "裝置未確認此變更。"
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1320,6 +1368,9 @@ msgstr "請選擇顯示或隱藏開機選單"
 msgid "Choose boot_menu menu or hidden"
 msgstr "請為 boot_menu 選擇 menu 或 hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "開機設定值忙碌中"
+
 msgid "Restart"
 msgstr "重新啟動"
 
@@ -1328,6 +1379,9 @@ msgstr "關機"
 
 msgid "Cannot encode system operation"
 msgstr "無法編碼系統作業"
+
+msgid "Invalid system reply"
+msgstr "系統回覆無效"
 
 msgid "This Computer"
 msgstr "本機"
@@ -1365,14 +1419,23 @@ msgstr "OpenDocument 投影片"
 msgid "Request too large"
 msgstr "請求過大"
 
+msgid "Invalid typed system request"
+msgstr "無效的型別化系統請求"
+
 msgid "Missing value"
 msgstr "缺少值"
+
+msgid "Invalid value"
+msgstr "無效的值"
 
 msgid "Choose on or off"
 msgstr "選擇開或關"
 
 msgid "Specify a Bluetooth device path"
 msgstr "指定 Bluetooth 裝置路徑"
+
+msgid "Invalid state"
+msgstr "無效狀態"
 
 msgid "Missing control"
 msgstr "缺少控制元件"
@@ -1393,6 +1456,9 @@ msgstr "用法：uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "用法：uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "無效的型別化請求"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1406,6 +1472,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "沒有使用者 D-Bus 工作階段可用"
+
+msgid "Applications could not be loaded"
+msgstr "無法載入應用程式"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3199,8 +3268,14 @@ msgstr "來源超出低記憶體預覽限制"
 msgid "Unsupported capture format"
 msgstr "不支援的擷取格式"
 
+msgid "Capture stopped"
+msgstr "擷取已停止"
+
 msgid "Cannot allocate capture buffer"
 msgstr "無法配置擷取緩衝區"
+
+msgid "Capture failed"
+msgstr "擷取失敗"
 
 msgid "Cannot map capture buffer"
 msgstr "無法對應擷取緩衝區"
@@ -3261,9 +3336,6 @@ msgstr "固定至工作列"
 
 msgid "Open containing folder"
 msgstr "開啟所在資料夾"
-
-msgid "Applications could not be loaded"
-msgstr "無法載入應用程式"
 
 msgid "Searching…"
 msgstr "正在搜尋…"
@@ -3340,6 +3412,21 @@ msgstr "會話管理器不可用"
 msgid "Action could not be completed"
 msgstr "無法完成操作"
 
+msgid "Bass Up"
+msgstr "低音調高"
+
+msgid "Bass Off"
+msgstr "低音關閉"
+
+msgid "Voice"
+msgstr "語音"
+
+msgid "Heavy"
+msgstr "厚重"
+
+msgid "Classic"
+msgstr "經典"
+
 msgid "Invalid address"
 msgstr "位址無效"
 
@@ -3352,6 +3439,63 @@ msgstr "沒有相符的 Samsung 訊息"
 msgid "No recognized device response"
 msgstr "無法辨識裝置回應"
 
+msgid "Left"
+msgstr "左"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Case"
+msgstr "充電盒"
+
+msgid "Bass boost"
+msgstr "低音增強"
+
+msgid "Smooth"
+msgstr "平滑"
+
+msgid "Clear"
+msgstr "清澈"
+
+msgid "Treble boost"
+msgstr "高音增強"
+
+msgid "Custom"
+msgstr "自訂"
+
+msgid "Noise control with one earbud"
+msgstr "單耳耳機降噪"
+
+msgid "Ambient level"
+msgstr "環境音水準"
+
+msgid "Voice detect"
+msgstr "語音偵測"
+
+msgid "Resume after"
+msgstr "稍後恢復"
+
+msgid "Pause when removed"
+msgstr "取下時暫停"
+
+msgid "Siren detection"
+msgstr "警笛偵測"
+
+msgid "Ambient sound during calls"
+msgstr "通話時環境音"
+
+msgid "Calls"
+msgstr "通話"
+
+msgid "Seamless connection"
+msgstr "無縫連線"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Neck stretch reminder"
+msgstr "頸部伸展提醒"
+
 msgid "Firmware"
 msgstr "韌體"
 
@@ -3363,6 +3507,9 @@ msgstr "不支援的命令"
 
 msgid "Unsupported value"
 msgstr "不支援的值"
+
+msgid "Sound through"
+msgstr "音訊輸出途徑"
 
 msgid "Battery read rejected"
 msgstr "電池讀取遭拒"
@@ -3379,14 +3526,65 @@ msgstr "環境音"
 msgid "Active noise filter"
 msgstr "主動降噪濾鏡"
 
+msgid "Earbud battery"
+msgstr "耳機電池"
+
 msgid "earbud"
 msgstr "耳機"
 
 msgid "Unknown codec"
 msgstr "未知的編解碼器"
 
+msgid "Automatic ear detection"
+msgstr "自動偵測配戴"
+
+msgid "Noise control with one AirPod"
+msgstr "單耳 AirPod 降噪"
+
+msgid "Swipe to change volume"
+msgstr "滑動以調整音量"
+
+msgid "Personalized volume"
+msgstr "個人音量"
+
+msgid "Conversation awareness"
+msgstr "對話感知"
+
+msgid "Adaptive"
+msgstr "自動調整"
+
 msgid "Noise control"
 msgstr "噪音控制"
+
+msgid "Press speed"
+msgstr "按壓速度"
+
+msgid "Default"
+msgstr "預設"
+
+msgid "Slower"
+msgstr "較慢"
+
+msgid "Slowest"
+msgstr "最慢"
+
+msgid "Hold duration"
+msgstr "長按時間"
+
+msgid "Shorter"
+msgstr "較短"
+
+msgid "Shortest"
+msgstr "最短"
+
+msgid "Swipe length"
+msgstr "輕掃長度"
+
+msgid "Longer"
+msgstr "較長"
+
+msgid "Longest"
+msgstr "最長"
 
 msgid "Adaptive reduction"
 msgstr "自適應降噪"
@@ -3397,11 +3595,83 @@ msgstr "不支援的設定"
 msgid "Unknown control"
 msgstr "未知的控制項"
 
+msgid "Quiet"
+msgstr "安靜"
+
+msgid "Aware"
+msgstr "Aware"
+
 msgid "Listening mode"
 msgstr "聆聽模式"
 
+msgid "Never"
+msgstr "從不"
+
+msgid "1 hour"
+msgstr "1 小時"
+
+msgid "Still"
+msgstr "靜止"
+
+msgid "Voice prompts"
+msgstr "語音提示"
+
+msgid "Standby timer"
+msgstr "待機計時器"
+
+msgid "Multipoint"
+msgstr "多點連線"
+
+msgid "Immersive audio"
+msgstr "沉浸式音訊"
+
+msgid "Touch controls"
+msgstr "觸控控制"
+
+msgid "Single pinch"
+msgstr "單次捏合"
+
+msgid "Double pinch"
+msgstr "雙指捏合"
+
+msgid "Triple pinch"
+msgstr "三指捏合"
+
+msgid "Pinch and hold"
+msgstr "捏合並按住"
+
+msgid "Double pinch during calls"
+msgstr "通話時雙指捏合"
+
+msgid "Hold during calls"
+msgstr "通話時長按"
+
+msgid "Volume swipe"
+msgstr "音量輕掃"
+
+msgid "Gestures"
+msgstr "手勢"
+
+msgid "360 audio"
+msgstr "360 度音訊"
+
+msgid "Head tracking"
+msgstr "頭部追蹤"
+
+msgid "Voice boost"
+msgstr "語音增強"
+
+msgid "Volume normalization"
+msgstr "音量標準化"
+
 msgid "Ear tip fit"
 msgstr "耳塞貼合度"
+
+msgid "Left fit"
+msgstr "左側貼合"
+
+msgid "Right fit"
+msgstr "右側貼合"
 
 msgid "Adjust tip"
 msgstr "調整耳塞套"
@@ -3412,8 +3682,20 @@ msgstr "良好"
 msgid "Test failed"
 msgstr "測試失敗"
 
+msgid "Ring briefly"
+msgstr "短暫響鈴"
+
+msgid "Stop"
+msgstr "停止"
+
 msgid "Find earbuds"
 msgstr "尋找耳機"
+
+msgid "Low latency"
+msgstr "低延遲"
+
+msgid "Spatial audio"
+msgstr "空間音訊"
 
 msgid "Malformed GATT tree"
 msgstr "GATT 樹狀結構無效"
@@ -3463,6 +3745,15 @@ msgstr "手錶電量"
 msgid "Speaker battery"
 msgstr "喇叭電量"
 
+msgid "Main"
+msgstr "主模式"
+
+msgid "Bass Boost"
+msgstr "強化低音"
+
+msgid "Flat"
+msgstr "平直"
+
 msgid "Unknown preset"
 msgstr "未知的預設值"
 
@@ -3472,11 +3763,23 @@ msgstr "等化器"
 msgid "Supported"
 msgstr "受支援"
 
+msgid "Ring"
+msgstr "響鈴"
+
 msgid "Find device"
 msgstr "尋找裝置"
 
+msgid "Sync"
+msgstr "同步"
+
 msgid "Watch time"
 msgstr "手錶時間"
+
+msgid "Model"
+msgstr "型號"
+
+msgid "Manufacturer"
+msgstr "製造商"
 
 msgid "HID++ request timed out"
 msgstr "HID++ 請求逾時"
@@ -3496,17 +3799,89 @@ msgstr "DPI 遭拒"
 msgid "Pointer DPI"
 msgstr "指標 DPI"
 
+msgid "Middle"
+msgstr "中"
+
+msgid "Forward"
+msgstr "前進"
+
 msgid "Unavailable mapping"
 msgstr "對應無法使用"
 
 msgid "Unsupported mapping"
 msgstr "不支援的對應"
 
+msgid "Mouse buttons"
+msgstr "滑鼠按鈕"
+
+msgid "High-resolution scrolling"
+msgstr "高解析度捲動"
+
+msgid "Horizontal scrolling"
+msgstr "橫向捲動"
+
+msgid "Multi-touch"
+msgstr "多點觸控"
+
+msgid "Pressure"
+msgstr "壓力"
+
+msgid "Volume keys"
+msgstr "音量鍵"
+
+msgid "Playback keys"
+msgstr "播放鍵"
+
+msgid "Side buttons"
+msgstr "側邊按鈕"
+
+msgid "Guide button"
+msgstr "引導按鈕"
+
+msgid "Stick clicks"
+msgstr "搖桿按下"
+
+msgid "D-pad"
+msgstr "方向鍵"
+
+msgid "Analog triggers"
+msgstr "類比扳機"
+
+msgid "Test"
+msgstr "測試"
+
 msgid "Vibration"
 msgstr "震動"
 
+msgid "Axis sample"
+msgstr "軸取樣"
+
 msgid "Input features"
 msgstr "輸入功能"
+
+msgid "Blue"
+msgstr "藍色"
+
+msgid "Mint"
+msgstr "薄荷綠"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Amber"
+msgstr "琥珀色"
+
+msgid "Red"
+msgstr "紅色"
+
+msgid "Release"
+msgstr "放開"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Firm"
+msgstr "強"
 
 msgid "Unsupported color"
 msgstr "不支援的顏色"
@@ -3523,11 +3898,17 @@ msgstr "設定燈條"
 msgid "Set trigger resistance"
 msgstr "設定扳機阻力"
 
+msgid "Controller"
+msgstr "控制器"
+
 msgid "Invalid button order"
 msgstr "按鍵順序無效"
 
 msgid "No buttons"
 msgstr "無按鈕"
+
+msgid "Swap"
+msgstr "交換"
 
 msgid "South and east buttons"
 msgstr "南側與東側按鈕"
@@ -3540,6 +3921,9 @@ msgstr "置中前請先放開搖桿"
 
 msgid "Release sticks first"
 msgstr "先放開搖桿"
+
+msgid "Linux joystick applications"
+msgstr "Linux 遊戲搖桿應用程式"
 
 msgid "Cipher allocation failed"
 msgstr "加密配置失敗"
@@ -3577,8 +3961,17 @@ msgstr "無法初始化音訊事件迴圈"
 msgid "Cannot initialize audio client"
 msgstr "無法初始化音訊客戶端"
 
+msgid "Audio connection failed"
+msgstr "音訊連線失敗"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "音訊伺服器未確認此變更"
+
+msgid "No default audio input"
+msgstr "沒有預設音訊輸入"
+
+msgid "No default audio output"
+msgstr "沒有預設音訊輸出"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire 音訊無法使用"
@@ -3619,11 +4012,20 @@ msgstr "沒有相符的音訊裝置"
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ 物件清單無效"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth 電量低"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth 裝置"
+
 msgid "Bluetooth is off"
 msgstr "藍牙已關閉"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "掃描前請先開啟藍牙"
+
+msgid "Scan cancelled"
+msgstr "已取消掃描"
 
 msgid "No pending pairing"
 msgstr "沒有等候中的配對"
@@ -3721,6 +4123,15 @@ msgstr "顯示模式已消失"
 msgid "Invalid display orientation"
 msgstr "顯示方向無效"
 
+msgid "Output management ended"
+msgstr "輸出管理已結束"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "顯示驅動程式已拒絕此模式、縮放或 VRR 設定"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "套用過程中顯示器發生變化，請重新整理後重試"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA 輔助程式回報無法讀取的狀態"
 
@@ -3739,6 +4150,9 @@ msgstr "無法編碼列印作業"
 msgid "Invalid printing system response"
 msgstr "列印系統回覆無效"
 
+msgid "The broker reported an unreadable state"
+msgstr "仲介回報無法讀取的狀態"
+
 msgid "The RDS broker is not reachable"
 msgstr "無法連線至 RDS 代理程式"
 
@@ -3750,6 +4164,9 @@ msgstr "代理程式回應過大"
 
 msgid "The broker sent an unreadable reply"
 msgstr "代理程式傳送了無法讀取的回覆"
+
+msgid "The broker refused the request"
+msgstr "仲介已拒絕請求"
 
 msgid "Unsupported broker operation"
 msgstr "不支援的代理程式操作"
@@ -3778,8 +4195,17 @@ msgstr "未知的工作階段識別碼"
 msgid "A user login session is required"
 msgstr "需要使用者登入工作階段"
 
+msgid "Invalid request"
+msgstr "無效請求"
+
+msgid "Unknown typed operation"
+msgstr "未知的型別化操作"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight 服務變更已在進行中"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf 未能及時就緒"
 
 msgid "Invalid monitor inventory"
 msgstr "監視器清單無效"
@@ -3820,6 +4246,11 @@ msgstr "列印狀態無效"
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA 狀態無效"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr "無法調整外接顯示器亮度。需要作用中的本機工作階段以及 DDC/CI 支援。"
+
 msgid "Invalid boot state"
 msgstr "開機狀態無效"
 
@@ -3844,6 +4275,9 @@ msgstr "輸出管理無法使用"
 msgid "Pila supports SDR output only"
 msgstr "Pila 僅支援 SDR 輸出"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "提出要求之應用程式已結束；顯示變更已復原"
+
 msgid "Output management disappeared"
 msgstr "輸出管理已消失"
 
@@ -3867,6 +4301,15 @@ msgstr "桌布超過 16 百萬像素的記憶體上限"
 
 msgid "Wallpaper worker failed"
 msgstr "桌布處理常式失敗"
+
+msgid "Enter the PIN shown on the device"
+msgstr "輸入裝置上顯示的 PIN"
+
+msgid "Enter the six-digit passkey"
+msgstr "輸入六位配對碼"
+
+msgid "Allow this device to pair?"
+msgstr "允許此裝置配對嗎？"
 
 msgid "Pairing request expired"
 msgstr "配對請求已過期"
@@ -3955,6 +4398,24 @@ msgstr "日期無法使用"
 msgid "Time unavailable"
 msgstr "時間無法使用"
 
+msgid "Could not save the received file"
+msgstr "無法儲存已接收的檔案"
+
+msgid "Not accepting this file"
+msgstr "正在拒絕此檔案"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth 檔案請求"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "請開啟 Bluetooth 以接受或拒絕該檔案。"
+
+msgid "File transfer complete"
+msgstr "檔案傳輸完成"
+
+msgid "File transfer failed"
+msgstr "檔案傳輸失敗"
+
 msgid "Unknown sender"
 msgstr "未知的傳送者"
 
@@ -4036,6 +4497,9 @@ msgstr "缺少視窗比對條件"
 msgid "unsupported decoration"
 msgstr "不支援的裝飾"
 
+msgid "Invalid Settings reply"
+msgstr "設定回覆無效"
+
 msgid "Invalid system response"
 msgstr "系統回覆無效"
 
@@ -4053,6 +4517,9 @@ msgstr "ConnMan 技術清單無效"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan 連線清單無效"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "沒有可用的 Wi-Fi 裝置。請檢查硬體開關或韌體。"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "掃描前請先開啟 Wi-Fi"
@@ -4092,6 +4559,47 @@ msgstr "找不到隱藏網路。請確認其名稱、訊號與無線電狀態，
 msgid "VPN is unavailable"
 msgstr "VPN 無法使用"
 
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · 連線受限"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "正在連線到 {name}"
+
+msgid "Audio unavailable"
+msgstr "音訊無法使用"
+
+msgid "Sound muted"
+msgstr "音效"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "音量 {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "電池 {percent}% · 正在充電"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "電池 {percent}% · 正在放電"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "電池 {percent}% · 已充飽"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "電池 {percent}% · 未在充電"
+
+msgid "Battery level unavailable"
+msgstr "無法取得電量"
+
 msgid "Incomplete split"
 msgstr "分割不完整"
 
@@ -4106,6 +4614,30 @@ msgstr "一個版面配置最多可包含 12 個磁磚"
 
 msgid "Unexpected extra tiles"
 msgstr "有多餘的磁磚"
+
+msgid "Halves"
+msgstr "對半分"
+
+msgid "Wide left"
+msgstr "左側加寬"
+
+msgid "Wide right"
+msgstr "右上"
+
+msgid "Thirds"
+msgstr "三等分"
+
+msgid "Focus"
+msgstr "對焦"
+
+msgid "Quarters"
+msgstr "印表機"
+
+msgid "Stacked right"
+msgstr "右側堆疊"
+
+msgid "Stacked left"
+msgstr "後端預設值"
 
 msgid "Invalid activation sensitivity"
 msgstr "啟用敏感度無效"
@@ -4254,11 +4786,41 @@ msgstr "這不是 VPN 動作"
 msgid "Boot configuration is busy"
 msgstr "開機設定值忙碌中"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "找不到開機分割區，或以唯讀方式掛載"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "開机項目之間對緩解設定有分歧"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "開機項目未提及 CPU 緩解"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "執行中的核心啟動時未附帶減緩設定"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "開機項目之間對開機選單有分歧"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "開機選單項目已寫入，但選單尚未隱藏"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "開機項目未記錄開機選單設定"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "在開機分割區上找不到任何開機項目"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "裝置未接受該傳輸"
+
 msgid "This boot loader has no menu to show"
 msgstr "這個開機載入器沒有可顯示的選單"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "裝置未接受該傳輸"
+
+msgid "The boot partition is missing"
+msgstr "缺少開機分割區"
 
 msgid "Monitor worker is unavailable"
 msgstr "顯示器處理常式無法使用"
@@ -4275,6 +4837,9 @@ msgstr "顯示器處理常式失敗"
 msgid "Invalid monitor worker response"
 msgstr "顯示器處理常式回覆無效"
 
+msgid "The monitor did not respond in time"
+msgstr "螢幕未在期限內回應"
+
 msgid "Monitor hardware access requires root"
 msgstr "存取顯示器硬體需要 root"
 
@@ -4283,6 +4848,11 @@ msgstr "監視器請求無效"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "顯示器傳回無效的亮度範圍"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "顯示器未回傳完整的功能清單。將直接檢查常用控制項。"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "顯示器未提供這個功能可寫入的控制項"
@@ -4310,6 +4880,9 @@ msgstr "驅動程式作業已在執行"
 
 msgid "PC setup is not pending"
 msgstr "沒有待處理的電腦設定"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "無法讀取監視器設定檔"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "在 x86_64 上準備 NVIDIA initramfs 需要 root"
@@ -4341,11 +4914,26 @@ msgstr "開機項目看起來不是 UFlinux 設定值"
 msgid "The boot menu generator produced no entries"
 msgstr "開機選單產生器未產生任何項目"
 
+msgid "The package database is unreadable"
+msgstr "軟體套件資料庫無法讀取"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "找不到 NVIDIA Standard 開機項目"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA 開機項目包含無效的 GPU 解除鎖定目標"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU 解鎖模組未啟用"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU 解鎖模組未載入"
+
+msgid "The kernel log could not be read"
+msgstr "無法讀取開機項目。"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "核心未回報此 GPU 已解鎖"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "此操作未定義授權規則"
@@ -4355,6 +4943,9 @@ msgstr "管理員授權遭拒絕或已取消"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "系統服務必須以 root 身分經 D-Bus 啟動"
+
+msgid "Request too large or service busy"
+msgstr "請求過大"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "設定時鐘前請先停用自動時間"
@@ -4372,6 +4963,9 @@ msgstr "請使用 1–32 位元組的 SSID 與 8–63 個字元的密碼，開�
 
 msgid "Unknown operation"
 msgstr "未知的作業"
+
+msgid "System worker failed"
+msgstr "系統工作程序失敗"
 
 msgid "Choose an installed IANA timezone"
 msgstr "請選擇已安裝的 IANA 時區"
@@ -4545,6 +5139,9 @@ msgstr "開啟或關閉 Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "開啟或關閉藍牙需要授權"
+
+#~ msgid "Service "
+#~ msgstr "停止服務"
 
 #~ msgid "Add Device…"
 #~ msgstr "新增裝置…"

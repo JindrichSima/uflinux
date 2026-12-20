@@ -73,6 +73,9 @@ msgstr "Vigeu UEFI havipo"
 msgid "Preparing storage"
 msgstr "Kuandaa hifadhi"
 
+msgid "Invalid home path"
+msgstr "Njia ya nyumbani isiyo sahihi"
+
 msgid "Invalid target path"
 msgstr "Njia lengwa isiyo sahihi"
 
@@ -231,6 +234,9 @@ msgstr "Nenosiri lisilo halali"
 
 msgid "Could not inspect disks."
 msgstr "Haikuwezekana kukagua diski."
+
+msgid "Incompatible installer backend"
+msgstr "Sehemu ya nyuma ya usakinishaji isiyolingana"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Usakinishaji ulishindikana. Lengo linaweza kuwa lisilokamilika."
@@ -976,6 +982,9 @@ msgstr ""
 "Baada ya kuhifadhi, skana na uunganishe kwa kutumia orodha ya miunganisho. "
 "ConnMan itasimamia muunganisho; iwd inasoma wasifu uliohifadhiwa."
 
+msgid "Invalid Settings reply"
+msgstr "Jibu batili ma Mipangilio"
+
 msgid "Cannot encode system operation"
 msgstr "Haiwezi kusoma usanidi"
 
@@ -996,6 +1005,9 @@ msgstr "Orodha batili ya miunganisho ya VPN"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Orodha batili ya miunganisho ya VPN"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Hakuna kifaa cha Wi-Fi. Angalia swichi ya maunzi au programmu hai."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Washa Wi-Fi kabla ya kutafuta"
@@ -1027,6 +1039,51 @@ msgstr "Hakuna skrini iliyounganishwa yenye hali inayoweza kutumika"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mapengo ya madirisha lazima yawe kati ya pikseli 0 na 128"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Utafutaji wa huduma za Bluetooth unahitaji sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Kifaa cha Bluetooth hakipatikani tena"
+
+msgid "Device did not advertise a control channel"
+msgstr "Kifaa hakuthibitisha mabadiliko hayo."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth haipatikani"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth haipatikani"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Kifaa cha Bluetooth hakipatikani tena"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Muda umeisha kusubiri jibu la kifaa"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Jibu la kifaa halitambuliki"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth haipatikani"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Udhibiti wa Bluetooth hautumiki"
+
+msgid "Device control channel is busy"
+msgstr "Vidhibiti vya kifaa vimeisha muda"
+
+msgid "Could not connect to the device control channel"
+msgstr "Haikuwezekana kuunganisha kwenye njia ya udhibiti ya kifaa"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Muda umeisha kusubiri hali ya vipokeza sauti"
+
+msgid "No valid earbud status received"
+msgstr "Hakupokewa hali sahihi ya vipokeza sauti"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Kifaa hakuthibitisha mabadiliko hayo."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Chagua kuokoa nguvu, sawia au utendaji"
 
@@ -1039,16 +1096,65 @@ msgstr "Chagua kuonyesha au kuficha menyu ya kuanzisha"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Chagua boot_menu menu au hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Mipangilio ya kuanzisha inashughulishwa"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf haipatikani"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Mtandao uliofichwa haukupatikana. Angalia jina lake, ishara na hali ya redio, kisha tafuta tena."
+msgstr ""
+"Mtandao uliofichwa haukupatikana. Angalia jina lake, ishara na hali ya "
+"redio, kisha tafuta tena."
 
 msgid "VPN is unavailable"
 msgstr "Sauti haipatikani"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · muunganisho uliopunguzwa"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Inaunganisha kwa {name}"
+
+msgid "Audio unavailable"
+msgstr "Sauti haipatikani"
+
+msgid "Sound muted"
+msgstr "Sauti"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Kiwango cha sauti {volume}%"
+
+msgid "External power"
+msgstr "Nishati ya nje"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Betri {percent}% · inachajiwa"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Betri {percent}% · inatoa chaji"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Betri {percent}% · imejaa"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Betri {percent}% · hachajiwi"
+
+msgid "Battery level unavailable"
+msgstr "Kiwango cha betri hakipatikani"
 
 msgid "Incomplete split"
 msgstr "Mgawanyo haujakamilika"
@@ -1064,6 +1170,30 @@ msgstr "Mpangilio unaweza kuwa na vipande 12 kwa kiwango cha juu"
 
 msgid "Unexpected extra tiles"
 msgstr "Vipande vya ziada visivyotarajiwa"
+
+msgid "Halves"
+msgstr "Nusu"
+
+msgid "Wide left"
+msgstr "Pana kushoto"
+
+msgid "Wide right"
+msgstr "Kulia juu"
+
+msgid "Thirds"
+msgstr "Thuluthi"
+
+msgid "Focus"
+msgstr "Umakini"
+
+msgid "Quarters"
+msgstr "Printa"
+
+msgid "Stacked right"
+msgstr "Imepangwa kulia"
+
+msgid "Stacked left"
+msgstr "Chaguo-msingi cha backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Unyeti batili wa kuamsha"
@@ -1216,11 +1346,41 @@ msgstr "Si kitendo cha VPN"
 msgid "Boot configuration is busy"
 msgstr "Mipangilio ya kuanzisha inashughulishwa"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Sehemu ya kuanzilia haijapatikana, au imeunganishwa kusoma tu"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Rekodi za uanzishaji hazikubalianu kuhusu mpangilio wa upunguzaji"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Rekodi za uanzishaji hazitaji upunguzaji wa CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Kiini kinachoendelezwa kilianzishwa bila mpangilio wa upunguzaji"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Rekodi za uanzishaji hazikubalianu kuhusu menyu ya uanzishaji"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Rekodi zaanzilishi zimeandikwa kabla ya menyu kujificha"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Rekodi za uanzishaji hazirekodi mpangilio wa menyu ya uanzishaji"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Hakuna ingizo za kuanzisha zilizopatikana kwenye sehemu ya kuanzisha"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Kifaa hakikukubali uhamisho"
+
 msgid "This boot loader has no menu to show"
 msgstr "Kizinduzi hiki hakina menyu ya kuonyesha"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Kifaa hakikukubali uhamisho"
+
+msgid "The boot partition is missing"
+msgstr "Kipande cha uanzishaji hakipo"
 
 msgid "Monitor worker is unavailable"
 msgstr "Kifanyakazi cha skrini kimeshindwa"
@@ -1237,6 +1397,9 @@ msgstr "Kifanyakazi cha skrini kimeshindwa"
 msgid "Invalid monitor worker response"
 msgstr "Majibu batili ya uthibitisho"
 
+msgid "The monitor did not respond in time"
+msgstr "Skrini hakijibu kwa wakati"
+
 msgid "Monitor hardware access requires root"
 msgstr "Ufikiaji wa hardware ya skrini unahitaji root"
 
@@ -1245,6 +1408,13 @@ msgstr "Hali si sahihi"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Skrini imerudisha ukanda batili wa mwangaza"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Kimenyeko hakirudishi orodha kamili ya uwezo. Vidhibiti vya kawaida "
+"hukaguliwa moja kwa moja."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Skrini haitoi kidhibiti kinachoandikika kwa kipengele hiki"
@@ -1272,6 +1442,9 @@ msgstr "Huduma ya Mipangilio tayari inafanya kazi"
 
 msgid "PC setup is not pending"
 msgstr "Usanidi wa kompyuta hausubiri"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Haikuwezekana kusoma wasifu wa skrini"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Kuandaa initramfs ya NVIDIA kunahitaji root kwenye x86_64"
@@ -1303,11 +1476,26 @@ msgstr "Maingizo ya kuwasha mfumo hayaonekani kama usanidi wa UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Kizalishaji cha menyu ya kuanzisha hakutoa ingizo yoyote"
 
+msgid "The package database is unreadable"
+msgstr "Hifadhidata ya kifurushi haisomeki"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ingizo la kuanzisha la NVIDIA Standard halikupatikana"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Ingizo za kuanzisha za NVIDIA zina lengo batili la kufungua GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Moduli ya kufungua GPU si hai"
+
+msgid "The GPU unlock module did not load"
+msgstr "Moduli ya kufungua GPU haijapakiwa"
+
+msgid "The kernel log could not be read"
+msgstr "Maingizo ya kuwasha mfumo hayakuweza kusomwa."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kiini hakiripoti ufunguzi wa GPU hii"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Hakuna kanuni ya idhini iliyowekwa kwa operesheni hii"
@@ -1317,6 +1505,15 @@ msgstr "Idhini ya msimamizi ilikataliwa au kughairiwa"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Huduma ya mfumo lazima iamshwe kwa D-Bus kama root"
+
+msgid "Invalid request"
+msgstr "Ombi batili"
+
+msgid "Request too large or service busy"
+msgstr "Ombi kubwa mno"
+
+msgid "Unknown typed operation"
+msgstr "Uendeshaji ulioandikwa usiojulikana"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Zima saa ya kiotomatiki kabla ya kuweka saa"
@@ -1336,6 +1533,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operesheni isiyojulikana"
+
+msgid "System worker failed"
+msgstr "Mfanyakazi wa mfumo ameshindwa"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Chagua ukanda wa saa wa IANA uliowekwa"
@@ -1448,9 +1648,6 @@ msgstr "Sakinisha UFlinux kwenye kompyuta hii"
 
 #~ msgid "Refresh"
 #~ msgstr "Sasisha"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Sehemu ya boot lazima iwe FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC inahitaji sehemu ya boot ya PReP"

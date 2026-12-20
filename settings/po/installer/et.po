@@ -73,6 +73,9 @@ msgstr "UEFI muutujad ei ole kättesaadavad"
 msgid "Preparing storage"
 msgstr "Salvestusruumi ettevalmistamine"
 
+msgid "Invalid home path"
+msgstr "Kodukataloogi tee on vigane"
+
 msgid "Invalid target path"
 msgstr "Vale sihttee"
 
@@ -233,6 +236,9 @@ msgstr "Vigane parool"
 
 msgid "Could not inspect disks."
 msgstr "Kettasid ei saanud kontrollida."
+
+msgid "Incompatible installer backend"
+msgstr "Paigaldusprogrammi tagakülg ei ühildu"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Paigaldamine ebaõnnestus. Sihtketas võib olla puudulik."
@@ -976,6 +982,9 @@ msgstr ""
 "Pärast salvestamist skannige ja ühenduge ühenduste nimekirja kaudu. ConnMan "
 "haldab ühendust; iwd loeb kaitstud profiili."
 
+msgid "Invalid Settings reply"
+msgstr "Sätete vigane vastus"
+
 msgid "Cannot encode system operation"
 msgstr "Konfiguratsiooni ei saa lugeda"
 
@@ -996,6 +1005,11 @@ msgstr "Vigane VPN-ühenduste loend"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Vigane VPN-ühenduste loend"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Ühtegi Wi-Fi seadet pole saadaval. Kontrollige riistvaralist lülitit või "
+"pinovara."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Enne otsimist lülita Wi-Fi sisse"
@@ -1027,6 +1041,51 @@ msgstr "Ühelgi ühendatud kuval pole kasutatavat režiimi"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Akende vahekaugused peavad olema vahemikus 0 kuni 128 pikslit"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetoothi teenuste otsing vajab programmi sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth-seade pole enam saadaval"
+
+msgid "Device did not advertise a control channel"
+msgstr "Seade ei kinnitanud muudatust."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth pole saadaval"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth pole saadaval"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth-seade pole enam saadaval"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Seadme vastuse ootamine ületas aja"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Seadme vastust ei tuvastatud"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth pole saadaval"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Mittetoetatud Bluetoothi juhtnupp"
+
+msgid "Device control channel is busy"
+msgstr "Seadme juhtnupud aegusid"
+
+msgid "Could not connect to the device control channel"
+msgstr "Seadme juhtkanaliga ei õnnestunud ühendada"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Kõrvaklappide oleku ootamine ületas aja"
+
+msgid "No valid earbud status received"
+msgstr "Kõrvaklappide korrektset olekut ei saadud"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Seade ei kinnitanud muudatust."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Vali voolusääst, tasakaalustatud või jõudlus"
 
@@ -1039,16 +1098,65 @@ msgstr "Vali alglaadimismeenüü kuvamine või peitmine"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Vali boot_menu väärtuseks menu või hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Alglaadimise seadistus on hõivatud"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf pole saadaval"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Peidetud võrku ei leitud. Kontrolli selle nime, signaali ja raadio olekut, seejärel otsi uuesti."
+msgstr ""
+"Peidetud võrku ei leitud. Kontrolli selle nime, signaali ja raadio olekut, "
+"seejärel otsi uuesti."
 
 msgid "VPN is unavailable"
 msgstr "Heli pole saadaval"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · piiratud ühendus"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Ühendamine: {name}"
+
+msgid "Audio unavailable"
+msgstr "Heli pole saadaval"
+
+msgid "Sound muted"
+msgstr "Heli"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Helitugevus {volume}%"
+
+msgid "External power"
+msgstr "Väline toide"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Aku {percent}% · laadimine"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Aku {percent}% · tühjenemine"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Aku {percent}% · täielikult laetud"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Aku {percent}% · ei lae"
+
+msgid "Battery level unavailable"
+msgstr "Aku tase pole saadaval"
 
 msgid "Incomplete split"
 msgstr "Ebatäielik jaotus"
@@ -1064,6 +1172,30 @@ msgstr "Paigutusel võib olla kuni 12 paanet"
 
 msgid "Unexpected extra tiles"
 msgstr "Ootamatud lisapaanid"
+
+msgid "Halves"
+msgstr "Pooled"
+
+msgid "Wide left"
+msgstr "Lai vasakul"
+
+msgid "Wide right"
+msgstr "Ülemine parem"
+
+msgid "Thirds"
+msgstr "Kolmandikud"
+
+msgid "Focus"
+msgstr "Fookus"
+
+msgid "Quarters"
+msgstr "Printerid"
+
+msgid "Stacked right"
+msgstr "Virn paremal"
+
+msgid "Stacked left"
+msgstr "Taustaprogrammi vaikimisi väärtus"
 
 msgid "Invalid activation sensitivity"
 msgstr "Vigane aktiveerimise tundlikkus"
@@ -1215,11 +1347,42 @@ msgstr "Ei ole VPN-i toiming"
 msgid "Boot configuration is busy"
 msgstr "Alglaadimise seadistus on hõivatud"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Alglaadimise partitsiooni ei leitud või on see ühendatud ainult lugemiseks"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Alglaadimiskirjed ei ole ühel meelel leevendusmeetme seadistuse osas"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Alglaadimiskirjed ei maini protsessori leevendusmeetmeid"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Töötav tuuma käivitati ilma leevenduse seadistuseta"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Alglaadimiskirjed ei ole ühel meelel alglaadimismeenüü osas"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Alglaadimise kirjed kirjutati enne, kui menüüd sai peita"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Alglaadimiskirjed ei sisalda alglaadimismeenüü seadistust"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Alglaadimispartitsioonilt ei leitud ühtki alglaadimiskirjet"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Seade ei aktsepteerinud ülekannet"
+
 msgid "This boot loader has no menu to show"
 msgstr "Sellel alglaaduril ei ole kuvatavat menüüd"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Seade ei aktsepteerinud ülekannet"
+
+msgid "The boot partition is missing"
+msgstr "Alglaadimispartitsioon puudub"
 
 msgid "Monitor worker is unavailable"
 msgstr "Monitori töötaja nurjus"
@@ -1236,6 +1399,9 @@ msgstr "Monitori töötaja nurjus"
 msgid "Invalid monitor worker response"
 msgstr "Vigane autentimisvastus"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor ei vastanud õigeaegselt"
+
 msgid "Monitor hardware access requires root"
 msgstr "Monitori riistvarale ligipääs nõuab õigust root"
 
@@ -1244,6 +1410,13 @@ msgstr "Režiim on vigane"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor tagastas vigase heleduse vahemiku"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Kuvar ei taganud täielikku võimete nimekirja. Tavalisi juhtelemente "
+"kontrollitakse otse."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor ei paku selle funktsiooni jaoks kirjutatavat juhtelementi"
@@ -1271,6 +1444,9 @@ msgstr "Seadistuste teenus on juba käiv"
 
 msgid "PC setup is not pending"
 msgstr "Arvuti seadistus ei ole ootel"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Monitori profiili lugemine ebaõnnestus"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr ""
@@ -1303,11 +1479,26 @@ msgstr "Käivituskirjed ei näi UFlinuxi seadistus"
 msgid "The boot menu generator produced no entries"
 msgstr "Alglaadimismeenüü generaator ei tootnud ühtki kirjet"
 
+msgid "The package database is unreadable"
+msgstr "Paketibase on lugematu"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard alglaadimiskirjet ei leitud"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA alglaadimiskirjed sisaldavad vigast GPU avamise sihtkohta"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU avamise moodul on mitteaktiivne"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU avamise moodulit ei laaditud"
+
+msgid "The kernel log could not be read"
+msgstr "Käivituskirjeid ei saanud lugeda."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Tuuma ei teatanud selle GPU avamisest"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Selle toiming jaoks pole volituse reeglit määratletud"
@@ -1317,6 +1508,15 @@ msgstr "Administraatori volitus keelduti või tühistati"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Süsteemiteenus tuleb aktiveerida D-Bus kaudu õigusega root"
+
+msgid "Invalid request"
+msgstr "Vigane päring"
+
+msgid "Request too large or service busy"
+msgstr "Päring on liiga suur"
+
+msgid "Unknown typed operation"
+msgstr "Tundmatu sisestatud operatsioon"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Lülita automaatne aeg välja enne kella seadistamist"
@@ -1336,6 +1536,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Tundmatu toiming"
+
+msgid "System worker failed"
+msgstr "Süsteemi tööline ebaõnnestus"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Vali paigaldatud IANA ajavöönd"
@@ -1448,9 +1651,6 @@ msgstr "Paigalda UFlinux sellele arvutile"
 
 #~ msgid "Refresh"
 #~ msgstr "Värskenda"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Käivituspartitsioon peab olema FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC nõuab PReP käivituspartitsiooni"

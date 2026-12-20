@@ -60,12 +60,13 @@ jobs:
             --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe --domain uflinux-install
       - name: Require every locale to track every domain
         run: |
-          # The domains are translated to different depths, and a domain that quietly falls
-          # behind its peers is how a catalogue ends up half empty in the languages nobody
-          # tests. 90 % is a floor this tree clears today with its least-maintained locale at
-          # 93.8 %: a batch of new strings has to land with this number changed on purpose,
-          # not with a locale drifting under it unremarked.
-          python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" --min-coverage 90 \
+          # A domain that quietly falls behind its peers is how a catalogue ends up half empty
+          # in the languages nobody tests. Measured over the staged catalogs every one of the
+          # four domains is complete in all 113 locales, so the floor is 99 % rather than 100 %
+          # only to leave room for a locale that is one sentence short while a batch is in
+          # flight. A batch of new strings has to land with this number changed on purpose, not
+          # with a locale drifting under it unremarked.
+          python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" --min-coverage 99 \
             --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe --domain uflinux-install
       - name: Require complete staged catalogs
         if: inputs.require_complete

@@ -72,6 +72,9 @@ msgstr "ตัวแปร UEFI ไม่พร้อมใช้งาน"
 msgid "Preparing storage"
 msgstr "กำลังเตรียมที่เก็บข้อมูล"
 
+msgid "Invalid home path"
+msgstr "เส้นทางไดเรกทอรีบ้านไม่ถูกต้อง"
+
 msgid "Invalid target path"
 msgstr "เส้นทางเป้าหมายไม่ถูกต้อง"
 
@@ -229,6 +232,9 @@ msgstr "รหัสผ่านไม่ถูกต้อง"
 
 msgid "Could not inspect disks."
 msgstr "ไม่สามารถตรวจสอบดิสก์ได้"
+
+msgid "Incompatible installer backend"
+msgstr "ส่วนหลังของตัวติดตั้งที่ไม่เข้ากัน"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "การติดตั้งล้มเหลว เป้าหมายอาจไม่สมบูรณ์"
@@ -955,6 +961,9 @@ msgstr ""
 "หลังจากบันทึกแล้ว สแกนและเชื่อมต่อโดยใช้รายการการเชื่อมต่อ ConnMan จะจัดการการเชื่อมต่อ iwd "
 "จะอ่านโปรไฟล์ที่ป้องกัน"
 
+msgid "Invalid Settings reply"
+msgstr "การตอบกลับจากการตั้งค่าไม่ถูกต้อง"
+
 msgid "Cannot encode system operation"
 msgstr "อ่านการกำหนดค่าไม่ได้"
 
@@ -975,6 +984,9 @@ msgstr "รายการการเชื่อมต่อ VPN ไม่ถ�
 
 msgid "Invalid ConnMan connection list"
 msgstr "รายการการเชื่อมต่อ VPN ไม่ถูกต้อง"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "ไม่มีอุปกรณ์ Wi-Fi ตรวจสอบสวิตช์ฮาร์ดแวร์หรือเฟิร์มแวร์"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "เปิด Wi-Fi ก่อนสแกน"
@@ -1006,6 +1018,51 @@ msgstr "ไม่มีจอภาพที่เชื่อมต่อใด
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ช่องว่างระหว่างหน้าต่างต้องอยู่ระหว่าง 0 ถึง 128 พิกเซล"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "การหาบริการ Bluetooth ต้องใช้ sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "อุปกรณ์ Bluetooth ไม่พร้อมใช้งานอีกต่อไป"
+
+msgid "Device did not advertise a control channel"
+msgstr "อุปกรณ์ไม่ได้ยืนยันการเปลี่ยนแปลงนี้."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ไม่พร้อมใช้งาน"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ไม่พร้อมใช้งาน"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "อุปกรณ์ Bluetooth ไม่พร้อมใช้งานอีกต่อไป"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "หมดเวลารอการตอบสนองจากอุปกรณ์"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "ไม่มีการตอบกลับจากอุปกรณ์ที่รู้จัก"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ไม่พร้อมใช้งาน"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "ไม่รองรับการควบคุม Bluetooth"
+
+msgid "Device control channel is busy"
+msgstr "การควบคุมอุปกรณ์หมดเวลา"
+
+msgid "Could not connect to the device control channel"
+msgstr "ไม่สามารถเชื่อมต่อกับช่องทางควบคุมของอุปกรณ์ได้"
+
+msgid "Timed out waiting for earbud status"
+msgstr "หมดเวลารอสถานะหูฟัง"
+
+msgid "No valid earbud status received"
+msgstr "ไม่ได้รับสถานะหูฟังที่ถูกต้อง"
+
+msgid "Earbuds did not confirm the change"
+msgstr "อุปกรณ์ไม่ได้ยืนยันการเปลี่ยนแปลงนี้."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "เลือกประหยัดพลังงาน สมดุล หรือประสิทธิภาพ"
 
@@ -1018,6 +1075,9 @@ msgstr "เลือกแสดงหรือซ่อนเมนูบูต
 msgid "Choose boot_menu menu or hidden"
 msgstr "เลือก boot_menu เป็น menu หรือ hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "การตั้งค่าการบูตกำลังถูกใช้งาน"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ไม่พร้อมใช้งาน"
 
@@ -1028,6 +1088,50 @@ msgstr "ไม่พบเครือข่ายที่ซ่อนอยู
 
 msgid "VPN is unavailable"
 msgstr "เสียงไม่พร้อมใช้งาน"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · การเชื่อมต่อจำกัด"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "กำลังเชื่อมต่อกับ {name}"
+
+msgid "Audio unavailable"
+msgstr "ไม่มีเสียงใช้งาน"
+
+msgid "Sound muted"
+msgstr "เสียง"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ระดับเสียง {volume}%"
+
+msgid "External power"
+msgstr "ไฟภายนอก"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "แบตเตอรี่ {percent}% · กำลังชาร์จ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "แบตเตอรี่ {percent}% · กำลังคายประจุ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "แบตเตอรี่ {percent}% · ชาร์จเต็ม"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "แบตเตอรี่ {percent}% · ไม่ได้ชาร์จ"
+
+msgid "Battery level unavailable"
+msgstr "ไม่พบระดับแบตเตอรี่"
 
 msgid "Incomplete split"
 msgstr "การแบ่งไม่ครบถ้วน"
@@ -1043,6 +1147,30 @@ msgstr "รูปแบบหนึ่งมีได้สูงสุด 12 �
 
 msgid "Unexpected extra tiles"
 msgstr "มีช่องเกินมาโดยไม่คาดคิด"
+
+msgid "Halves"
+msgstr "ครึ่ง"
+
+msgid "Wide left"
+msgstr "กว้างไปซ้าย"
+
+msgid "Wide right"
+msgstr "มุมบนขวา"
+
+msgid "Thirds"
+msgstr "สามส่วน"
+
+msgid "Focus"
+msgstr "โฟกัส"
+
+msgid "Quarters"
+msgstr "เครื่องพิมพ์"
+
+msgid "Stacked right"
+msgstr "ซ้อนด้านขวา"
+
+msgid "Stacked left"
+msgstr "ค่าเริ่มต้นของแบ็กเอนด์"
 
 msgid "Invalid activation sensitivity"
 msgstr "ความไวการเปิดใช้ไม่ถูกต้อง"
@@ -1194,11 +1322,41 @@ msgstr "ไม่ใช่การกระทำของ VPN"
 msgid "Boot configuration is busy"
 msgstr "การตั้งค่าการบูตกำลังถูกใช้งาน"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "ไม่พบพาร์ติชันบูต หรือถูกเมานต์แบบอ่านอย่างเดียว"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "รายการบูตไม่ตรงกันเรื่องการตั้งค่าการบรรเทา"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "รายการบูตไม่กล่าวถึงการบรรเทาของซีพียู"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "คอร์เนลที่ทำงานถูกเริ่มโดยไม่มีการตั้งค่าการบรรเทา"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "รายการบูตไม่ตรงกันเรื่องเมนูบูต"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "รายการบูตถูกเขียนก่อนจะซ่อนเมนูได้"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "รายการบูตไม่บันทึกการตั้งค่าเมนูบูต"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "ไม่พบรายการบูตในพาร์ทิชันบูต"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "อุปกรณ์ไม่ยอมรับการโอน"
+
 msgid "This boot loader has no menu to show"
 msgstr "ตัวโหลดบูตนี้ไม่มีเมนูให้แสดง"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "อุปกรณ์ไม่ยอมรับการโอน"
+
+msgid "The boot partition is missing"
+msgstr "ไม่มีพาร์ทิชันบูต"
 
 msgid "Monitor worker is unavailable"
 msgstr "โพรเซสจอภาพล้มเหลว"
@@ -1215,6 +1373,9 @@ msgstr "โพรเซสจอภาพล้มเหลว"
 msgid "Invalid monitor worker response"
 msgstr "การตอบกลับการยืนยันตัวตนไม่ถูกต้อง"
 
+msgid "The monitor did not respond in time"
+msgstr "จอภาพไม่ตอบสนองภายในเวลา"
+
 msgid "Monitor hardware access requires root"
 msgstr "การเข้าถึงฮาร์ดแวร์จอภาพต้องใช้ root"
 
@@ -1223,6 +1384,11 @@ msgstr "โหมดไม่ถูกต้อง"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "จอภาพส่งช่วงความสว่างที่ไม่ถูกต้องกลับมา"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "จอภาพไม่ส่งรายการความสามารถที่ครบถ้วน กลับมา จะตรวจสอบตัวควบคุมทั่วไปโดยตรง"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "จอภาพไม่มีตัวควบคุมที่เขียนได้สำหรับคุณสมบัตินี้"
@@ -1250,6 +1416,9 @@ msgstr "บริการการตั้งค่าทำงานอยู
 
 msgid "PC setup is not pending"
 msgstr "ไม่มีการตั้งค่าพีซีค้างอยู่"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "อ่านโปรไฟล์จอภาพไม่ได้"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "การเตรียม initramfs ของ NVIDIA ต้องใช้ root บน x86_64"
@@ -1281,11 +1450,26 @@ msgstr "รายการบูตดูไม่เหมือนการก
 msgid "The boot menu generator produced no entries"
 msgstr "ตัวสร้างเมนูบูตไม่สร้างรายการใด"
 
+msgid "The package database is unreadable"
+msgstr "ฐานข้อมูลแพ็กเกจอ่านไม่ได้"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "ไม่พบรายการบูต NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "รายการบูต NVIDIA มีเป้าหมายการปลดล็อก GPU ไม่ถูกต้อง"
+
+msgid "The GPU unlock module is inactive"
+msgstr "โมดูลปลดล็อก GPU ไม่ได้เปิดใช้"
+
+msgid "The GPU unlock module did not load"
+msgstr "โมดูลปลดล็อก GPU ไม่ได้โหลด"
+
+msgid "The kernel log could not be read"
+msgstr "อ่านรายการบูตไม่ได้"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "คอร์เนลไม่ได้รายงานการปลดล็อกสำหรับ GPU นี้"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ยังไม่ได้กำหนดกฎการอนุญาตสำหรับการทำงานนี้"
@@ -1295,6 +1479,15 @@ msgstr "การอนุญาตผู้ดูแลระบบถูกป
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "ต้องเปิดใช้บริการระบบผ่าน D-Bus ในฐานะ root"
+
+msgid "Invalid request"
+msgstr "คำขอไม่ถูกต้อง"
+
+msgid "Request too large or service busy"
+msgstr "คำขอมีขนาดใหญ่มาก"
+
+msgid "Unknown typed operation"
+msgstr "การทำงานที่พิมพ์ไม่รู้จัก"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "ปิดเวลาอัตโนมัติก่อนตั้งนาฬิกา"
@@ -1312,6 +1505,9 @@ msgstr "ใช้ SSID 1–32 ไบต์ และรหัสผ่าน 8�
 
 msgid "Unknown operation"
 msgstr "การดำเนินงานไม่รู้จัก"
+
+msgid "System worker failed"
+msgstr "เวิร์กเกอร์ระบบล้มเหลว"
 
 msgid "Choose an installed IANA timezone"
 msgstr "เลือกเขตเวลา IANA ที่ติดตั้งแล้ว"
@@ -1420,9 +1616,6 @@ msgstr "ติดตั้ง UFlinux บนคอมพิวเตอร์เ
 
 #~ msgid "Refresh"
 #~ msgstr "รีเฟรช"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "พาร์ติชันบูตต้องเป็น FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC ต้องการพาร์ติชันบูต PReP"

@@ -74,6 +74,9 @@ msgstr "Nid yw'r UEFI newidynnau ar gael"
 msgid "Preparing storage"
 msgstr "Paratoi storfa"
 
+msgid "Invalid home path"
+msgstr "Llwybr ffolder cartref annilys"
+
 msgid "Invalid target path"
 msgstr "Llwybr targed anghyfreithlon"
 
@@ -232,6 +235,9 @@ msgstr "Cyfrinair anghyfreithlon"
 
 msgid "Could not inspect disks."
 msgstr "Ni lwyddwyd i archwilio disgiau."
+
+msgid "Incompatible installer backend"
+msgstr "Cefndir anghydnaws y gosodwr"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Methiodd y gosodiad. Efallai bod y targed yn anghyflawn."
@@ -979,6 +985,9 @@ msgstr ""
 "Bydd ConnMan yn rheoli'r cysylltiad; mae iwd yn darllen y proffil wedi'i "
 "amddiffyn."
 
+msgid "Invalid Settings reply"
+msgstr "Ateb annilys y Gosodiadau"
+
 msgid "Cannot encode system operation"
 msgstr "Methu darllen y cyfluniad"
 
@@ -999,6 +1008,10 @@ msgstr "Rhestr gysylltiadau VPN annilys"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Rhestr gysylltiadau VPN annilys"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Does dim dyfais Wi-Fi ar gael. Gwiriwch y switsh caledwedd neu'r ffirmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Trowch Wi-Fi ymlaen cyn sganio"
@@ -1030,6 +1043,51 @@ msgstr "Nid oes gan unrhyw arddangosiad wedi'i gysylltu fodd defnyddiadwy"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Rhaid i fylchau rhwng ffenestri fod rhwng 0 a 128 o bicselau"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Mae chwilio am wasanaethau Bluetooth yn gofyn am sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Nid yw'r ddyfais Bluetooth ar gael mwyach"
+
+msgid "Device did not advertise a control channel"
+msgstr "Ni chadarnhaodd y ddyfais y newid."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Nid yw Bluetooth ar gael"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Nid yw Bluetooth ar gael"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Nid yw'r ddyfais Bluetooth ar gael mwyach"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Daeth yr aros am ateb y ddyfais i ben"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Dim ateb dyfais a adnabuwyd"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Nid yw Bluetooth ar gael"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Rheolaeth Bluetooth heb ei chefnogi"
+
+msgid "Device control channel is busy"
+msgstr "Daeth terfyn amser ar reolyddion y ddyfais"
+
+msgid "Could not connect to the device control channel"
+msgstr "Methu cysylltu â sianel reoli'r ddyfais"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Daeth yr aros am gyflwr y clustffonau i ben"
+
+msgid "No valid earbud status received"
+msgstr "Heb dderbyn cyflwr clustffonau dilys"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Ni chadarnhaodd y ddyfais y newid."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Dewiswch arbed pwer, cydbwysedig neu berfformiad"
 
@@ -1042,16 +1100,65 @@ msgstr "Dewiswch ddangos neu guddio'r ddewislen gychwyn"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Dewiswch menu neu hidden ar gyfer boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Mae cyfluniad y gychwyn yn brysur"
+
 msgid "ConnMan unavailable"
 msgstr "Nid yw Wolf ar gael"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Heb ganfod rhwydwaith cudd. Gwiriwch ei enw, ei signal a chyflwr y radio, yna sganiwch eto."
+msgstr ""
+"Heb ganfod rhwydwaith cudd. Gwiriwch ei enw, ei signal a chyflwr y radio, "
+"yna sganiwch eto."
 
 msgid "VPN is unavailable"
 msgstr "Nid yw sain ar gael"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · cysylltedd cyfyngedig"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Yn cysylltu â {name}"
+
+msgid "Audio unavailable"
+msgstr "Sain ddim ar gael"
+
+msgid "Sound muted"
+msgstr "Sain"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Cyfaint {volume}%"
+
+msgid "External power"
+msgstr "Pŵer allanol"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batri {percent}% · yn gwefru"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batri {percent}% · yn rhyddhau gwefr"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batri {percent}% · wedi'i wefrnu'n llawn"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batri {percent}% · ddim yn gwefru"
+
+msgid "Battery level unavailable"
+msgstr "Lefel y batri ddim ar gael"
 
 msgid "Incomplete split"
 msgstr "Rhaniad anghyflawn"
@@ -1067,6 +1174,30 @@ msgstr "Gall cynllun gael hyd at 12 deil"
 
 msgid "Unexpected extra tiles"
 msgstr "Teils ychwanegol annisgwyl"
+
+msgid "Halves"
+msgstr "Hannerion"
+
+msgid "Wide left"
+msgstr "Llydan ar y chwith"
+
+msgid "Wide right"
+msgstr "Dde uchaf"
+
+msgid "Thirds"
+msgstr "Tair rhan"
+
+msgid "Focus"
+msgstr "Ffocws"
+
+msgid "Quarters"
+msgstr "Printwyr"
+
+msgid "Stacked right"
+msgstr "Pentyrru i'r dde"
+
+msgid "Stacked left"
+msgstr "Gwerth diofyn cefnfor"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensitifrwydd actifadu annilys"
@@ -1218,11 +1349,42 @@ msgstr "Nid weithred VPN"
 msgid "Boot configuration is busy"
 msgstr "Mae cyfluniad y gychwyn yn brysur"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Ni chanfuwyd y rhaniad cychwyn, neu mae wedi'i fountio'n ddarllen yn unig"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Mae’r mynegion cychwyn yn anghytuno am y gosodiad lliniaru"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Nid yw’r mynegion cychwyn yn sôn am liniaru’r CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Cychwynnwyd y cnewyllyn sy'n rhedeg heb osodiad lleddfu"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Mae’r mynegion cychwyn yn anghytuno am y ddewislen gychwyn"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Ysgrifennwyd y cofnodion cychwyn cyn y gellid cuddio'r ddewislen"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Nid yw’r mynegion cychwyn yn cofnodi gosodiad dewislen gychwyn"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ni chanfuwyd unrhyw gofnodion gychwyn ar y rhaniad gychwyn"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Ni wnaeth y ddyfais dderbyn y trosglwyddiad"
+
 msgid "This boot loader has no menu to show"
 msgstr "Does gan y llwychydd gychwyn hwn ddim dewislen i'w dangos"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Ni wnaeth y ddyfais dderbyn y trosglwyddiad"
+
+msgid "The boot partition is missing"
+msgstr "Mae’r rhaniad cychwyn ar goll"
 
 msgid "Monitor worker is unavailable"
 msgstr "Methodd gweithredydd y monitrodd"
@@ -1239,6 +1401,9 @@ msgstr "Methodd gweithredydd y monitrodd"
 msgid "Invalid monitor worker response"
 msgstr "Ateb dilysu annilys"
 
+msgid "The monitor did not respond in time"
+msgstr "Ni atebodd y monitror mewn pryd"
+
 msgid "Monitor hardware access requires root"
 msgstr "Mae mynediad caledwedd monitrodd yn gofyn am root"
 
@@ -1247,6 +1412,13 @@ msgstr "Modd annilys"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Dychwelodd y monitrodd ystod disgleirdeb annilys"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Ni ddarparuodd y monitord restr gyflawn o alluoedd. Gwirir rheolyddion "
+"cyffredin yn uniongyrchol."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
@@ -1275,6 +1447,9 @@ msgstr "Mae gwasanaeth Gosodiadau eisoes yn rhedeg"
 
 msgid "PC setup is not pending"
 msgstr "Nid yw sefydlu'r cyfrifiadur yn aros"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Methwyd darllen proffil y monitwr"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Mae paratoi initramfs NVIDIA yn gofyn am root ar x86_64"
@@ -1306,11 +1481,26 @@ msgstr "Nid yw'r mynediadau cychwyn yn edrych fel cyfluniad UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Ni chynhyrchodd cynhyrchiadur y ddewislen gychwyn unrhyw gofnodion"
 
+msgid "The package database is unreadable"
+msgstr "Mae’r cronfa ddata pecynnau yn anlldadadwy"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Methwyd canfod cofnod gychwyn NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Mae cofnodion gychwyn NVIDIA yn cynnwys targed datgloi GPU annilys"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Mae'r modiwl datgloi GPU yn anweithredol"
+
+msgid "The GPU unlock module did not load"
+msgstr "Ni lwythwyd y modiwl datgloi GPU"
+
+msgid "The kernel log could not be read"
+msgstr "Methodd darllen y mynediadau cychwyn."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ni adroddodd y cnewyllyn am ddatgloi ar gyfer y GPU hwn"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nid oes rheol awdurdodi wedi’i diffinio ar gyfer y gweithred hon"
@@ -1320,6 +1510,15 @@ msgstr "Gwrthodwyd neu ganslwyd awdurdodiad gweinyddwr"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Rhaid actifadu'r gwasanaeth system drwy D-Bus fel root"
+
+msgid "Invalid request"
+msgstr "Cais annilys"
+
+msgid "Request too large or service busy"
+msgstr "Cais rhy fawr"
+
+msgid "Unknown typed operation"
+msgstr "Gweithred teipiedig anhysbys"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Analluogwch amser awtomatig cyn gosod y cloc"
@@ -1339,6 +1538,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Gweithred anhysbys"
+
+msgid "System worker failed"
+msgstr "Methodd gweithiwr y system"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Dewiswch barth amser IANA wedi'i osod"
@@ -1451,9 +1653,6 @@ msgstr "Gosodwch UFlinux ar y cyfrifiadur hwn"
 
 #~ msgid "Refresh"
 #~ msgstr "Adnewyddu"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Rhaid i'r rhaniad cychwyn fod yn FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "Mae PowerPC angen rhaniad cychwyn PReP"

@@ -73,6 +73,9 @@ msgstr "UEFI ተለዋዋጮች የማይገኙ ናቸው"
 msgid "Preparing storage"
 msgstr "ማከማቻን በማዘጋጀት"
 
+msgid "Invalid home path"
+msgstr "ልክ ያልሆነ የቤት መንገድ"
+
 msgid "Invalid target path"
 msgstr "የማይስማማ የዒላማ መንገድ"
 
@@ -227,6 +230,9 @@ msgstr "ውድቅ የተደረገ የይለፍ ቃል"
 
 msgid "Could not inspect disks."
 msgstr "ዲስኮችን መመርመር አልተቻለም።"
+
+msgid "Incompatible installer backend"
+msgstr "ያልተጣጣመ የመጫኛ ባክኤንድ"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "መጫኑ አልተሳካም። ዒላማው ያልተሟላ ሊሆ"
@@ -943,6 +949,9 @@ msgstr ""
 "ከተቀመጠ በኋላ፣ በግንኙነት ዝርዝሩ በመጠቀም ያስረግጡ እና ይገናኙ። ConnMan ግንኙነቱን ይቆጣጠራል፤ iwd "
 "የተጠበቀውን ፕሮፋይል ያነባል።"
 
+msgid "Invalid Settings reply"
+msgstr "ልክ ያልሆነ የቅንብሮች ምላሽ"
+
 msgid "Cannot encode system operation"
 msgstr "ቅንብሩን ማንበብ አይቻልም"
 
@@ -963,6 +972,9 @@ msgstr "ልክ ያልሆነ የVPN አገናኝ ዝርዝር"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ልክ ያልሆነ የVPN አገናኝ ዝርዝር"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "ምንም የዋይፋይ መሣሪያ የለም። የሃርድዌር ቀያሪውን ወይም ፊርዌሩን ይመልከቱ።"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "ከመቃኘትዎ በፊት Wi-Fi ያብሉ"
@@ -994,6 +1006,51 @@ msgstr "የተገናኘ ማሳያ ጠቃሚ ሁነታ የለውም"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "የመስኮት ክፍተቶች በ0 እና በ128 ፒክሰል መካከል መሆን አለባቸው"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "የብሉቱዝ አገልግሎት ፍለጋ sdptool ይፈልጋል"
+
+msgid "Bluetooth service lookup failed"
+msgstr "የBluetooth መሣሪያ ሕጂ አይገኝም"
+
+msgid "Device did not advertise a control channel"
+msgstr "መሣሪያው ለውጡን አረጋግጧልም።"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth አልተገኘም"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth አልተገኘም"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "የBluetooth መሣሪያ ሕጂ አይገኝም"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "የመሣሪያውን ምላሽ ለመጠበቅ ጊዜው አልፏል"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "የተለየ የመሣሪያ ምላሽ የለም"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth አልተገኘም"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "ያልተደገፈ የBluetooth ቁጥጥር"
+
+msgid "Device control channel is busy"
+msgstr "የመሣሪያ ቁጥጥሮች ጊዜው አልፏል"
+
+msgid "Could not connect to the device control channel"
+msgstr "ከመሣሪያው መቆጣጠሪያ መንገድ ጋር መገናኘት አልተቻለም"
+
+msgid "Timed out waiting for earbud status"
+msgstr "የጆሮ ማዳመጫ ሁኔታ ለመጠበቅ ጊዜው አልፏል"
+
+msgid "No valid earbud status received"
+msgstr "የተሟላ የጆሮ ማዳመጫ ሁኔታ አልተቀበለም"
+
+msgid "Earbuds did not confirm the change"
+msgstr "መሣሪያው ለውጡን አረጋግጧልም።"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver፣ balanced ወይም performance ይምረጡ"
 
@@ -1006,6 +1063,9 @@ msgstr "የማስጀመሪያ ዝርዝር show ወይም hide ይምረጡ"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu menu ወይም hidden ይምረጡ"
 
+msgid "Boot configuration has not been read yet"
+msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf አልተገኘም"
 
@@ -1016,6 +1076,50 @@ msgstr "የተደበቀ ኔትወርክ አልተገኘም። ስሙን፣ ም�
 
 msgid "VPN is unavailable"
 msgstr "ኦዲዮ አይገኝም"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · የተገደበ ግንኙነት"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "ከ{name} ጋር በመገናኘት ላይ"
+
+msgid "Audio unavailable"
+msgstr "ኦዲዮ አይገኝም"
+
+msgid "Sound muted"
+msgstr "ድምፅ"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ድምጽ {volume}%"
+
+msgid "External power"
+msgstr "ውጫዊ ኃይል"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "ባትሪ {percent}% · በመሙላት ላይ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "ባትሪ {percent}% · በመውጣት ላይ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "ባትሪ {percent}% · ሙሉ በሙሉ ተሞልቷል"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "ባትሪ {percent}% · አይሞላም"
+
+msgid "Battery level unavailable"
+msgstr "የባትሪ ደረጃ አይገኝም"
 
 msgid "Incomplete split"
 msgstr "ያልተጠናቀቀ መከፋፈል"
@@ -1031,6 +1135,30 @@ msgstr "አንድ ዕቅድ እስከ 12 ታይሎች ሊኖሩት ይችላል"
 
 msgid "Unexpected extra tiles"
 msgstr "ያልተጠበቀ ተጨማሪ ታይሎች"
+
+msgid "Halves"
+msgstr "ግማሾች"
+
+msgid "Wide left"
+msgstr "ሰፊ ግራ"
+
+msgid "Wide right"
+msgstr "ላይ ቀኝ"
+
+msgid "Thirds"
+msgstr "ሦስተኛዎች"
+
+msgid "Focus"
+msgstr "ትኩረት"
+
+msgid "Quarters"
+msgstr "ፕሪንተሮች"
+
+msgid "Stacked right"
+msgstr "ቀኝ ተደራራቢ"
+
+msgid "Stacked left"
+msgstr "የቤክንድ መደበኛ"
 
 msgid "Invalid activation sensitivity"
 msgstr "ልክ ያልሆነ የማግበር ስሜታዊነት"
@@ -1182,11 +1310,41 @@ msgstr "የVPN እርምጃ አይደለም"
 msgid "Boot configuration is busy"
 msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "የስርዓተ ጅምር ክፍሉ አልተገኘም፣ ወይም ለንባብ ብቻ ተቆጣጥሯል"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች ስለ ማስታገሻ ቅንብር ይጋጫሉ"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች ስለ CPU ማስታገሻዎች አይገልጹም"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "የሚሰራው ከርነል ያለ የመቀነሻ ቅንብር ተጀምሯል"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች ስለ ጭነት ዝርዝር ይጋጫሉ"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "የጀማሪ ምርጫዎቹ ዝርዝሩ ሊደበቅ በፊት ተጽፈዋል"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች የጭነት ዝርዝር ቅንብር አይዘረዝሩም"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "በማስጀመሪያ ክፍሉ ላይ የማስጀመሪያ ዝርዝሮች አልተገኙም"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "መሣሪያው ሽግግሩን አልተቀበለውም"
+
 msgid "This boot loader has no menu to show"
 msgstr "ይህ የማስጀመሪያ ጫኚ የሚያሳየው ዝርዝር የለውም"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "መሣሪያው ሽግግሩን አልተቀበለውም"
+
+msgid "The boot partition is missing"
+msgstr "የኮሙፕተር ጭነት ክፍል ጠፍቷል"
 
 msgid "Monitor worker is unavailable"
 msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
@@ -1203,6 +1361,9 @@ msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
 msgid "Invalid monitor worker response"
 msgstr "ልክ ያልሆነ የማረጋገጫ ምላሽ"
 
+msgid "The monitor did not respond in time"
+msgstr "ማሳያው በጊዜው ምላሽ አልሰጠም"
+
 msgid "Monitor hardware access requires root"
 msgstr "የማሳያ አካል መዳረሻ root ይጠይቃል"
 
@@ -1211,6 +1372,11 @@ msgstr "ልክ ያልሆነ ሁነታ"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "ማሳያው ልክ ያልሆነ የብሩህነት ክልል መልሷል"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "ክትትል ማሳያው ሙሉ የችል አዝማሚያ ዝርዝር አልመለሰም። የተለመዱ መቆጣጠሪያዎች በቀጥታ ይፈተሻሉ።"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ማሳያው ለዚህ ባህሪ ሊጻፍ የሚችል መቆጣጠሪያ አያቀርብም"
@@ -1238,6 +1404,9 @@ msgstr "የቅንብሮች አገልግሎት አስቀድሞ እየሰራ ነ�
 
 msgid "PC setup is not pending"
 msgstr "የPC ዝግጅት በመጠባበቅ ላይ አይደለም"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "የሞኒተር ፕሮፋይልን ማንበብ አልተቻለም"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
@@ -1269,11 +1438,26 @@ msgstr "የማስነሻ ዝርዝሮች እንደ UFlinux ቅንብር አይመ
 msgid "The boot menu generator produced no entries"
 msgstr "የማስጀመሪያ ዝርዝር ሠሪው ምንም ዝርዝር አላመረተም"
 
+msgid "The package database is unreadable"
+msgstr "የጥቅል መረጃ ማከማቻው ማንበብ አይቻልም"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "የNVIDIA Standard የማስጀመሪያ ዝርዝር ማግኘት አልተቻለም"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "የNVIDIA የማስጀመሪያ ዝርዝሮች ልክ ያልሆነ የGPU መክፈቻ ገቢ ይዘዋል"
+
+msgid "The GPU unlock module is inactive"
+msgstr "የGPU ነፃ ማውጫ ሞጁል አልተንቀሳቀሰም"
+
+msgid "The GPU unlock module did not load"
+msgstr "የGPU ነፃ ማውጫ ሞጁል አልገባም"
+
+msgid "The kernel log could not be read"
+msgstr "የማስነሻ ዝርዝሮችን ማንበብ አልተቻለም።"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "ከርነሉ ለዚህ GPU ነፃ ማውጣት አልዘገበም"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ለዚህ ተግባር ፍቃድ ደንብ አልተወሰነም"
@@ -1283,6 +1467,15 @@ msgstr "የአስተዳዳሪ ፍቃድ ተከልክሏል ወይም ተሰር�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "የስርዓቱ አገልግሎት እንደ root በD-Bus መነቃቃት አለበት"
+
+msgid "Invalid request"
+msgstr "ልክ ያልሆነ ጥያቄ"
+
+msgid "Request too large or service busy"
+msgstr "ጥያቄው በጣም ትልቅ ነው"
+
+msgid "Unknown typed operation"
+msgstr "ያልታወቀ የተጻፈ ክንውን"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "ሰዓቱን ከማስቀመጥዎ በፊት በራስ-ሰር ጊዜን ያልግሉ"
@@ -1300,6 +1493,9 @@ msgstr "የ1–32 ባይት SSID እና የ8–63 ፊደል የይለፍ ሐረ�
 
 msgid "Unknown operation"
 msgstr "ያልታወቀ ተግባር"
+
+msgid "System worker failed"
+msgstr "የስርዓት ሠራተኛ አልተሳካም"
 
 msgid "Choose an installed IANA timezone"
 msgstr "የተጫነ IANA የሰዓት ዞን ይምረጡ"
@@ -1408,9 +1604,6 @@ msgstr "UFlinux በ"
 
 #~ msgid "Refresh"
 #~ msgstr "እንደገና አዘምን"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "የቡት ክፍፍሉ FAT32 መሆን አለበት"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC PReP የቡት ክፍፍል ይፈልጋል"

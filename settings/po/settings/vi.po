@@ -630,6 +630,9 @@ msgstr "Phần mềm"
 msgid "Graphics"
 msgstr "Đồ họa"
 
+msgid "Distribution"
+msgstr "Phân phối"
+
 msgid "Distribution version"
 msgstr "Phiên bản phân phối"
 
@@ -1278,6 +1281,51 @@ msgstr "Tìm kiếm các cài đặt"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Kênh giữa các cửa sổ phải từ 0 đến 128 pixel"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Việc tìm dịch vụ Bluetooth cần có sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Thiết bị Bluetooth không còn khả dụng"
+
+msgid "Device did not advertise a control channel"
+msgstr "Thiết bị đã không xác nhận thay đổi."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth không khả dụng"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth không khả dụng"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Thiết bị Bluetooth không còn khả dụng"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Hết thời gian chờ thiết bị phản hồi"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Không nhận ra phản hồi của thiết bị"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth không khả dụng"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Điều khiển Bluetooth không được hỗ trợ"
+
+msgid "Device control channel is busy"
+msgstr "Hết thời gian điều khiển thiết bị"
+
+msgid "Could not connect to the device control channel"
+msgstr "Không kết nối được với kênh điều khiển của thiết bị"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Hết thời gian chờ trạng thái tai nghe"
+
+msgid "No valid earbud status received"
+msgstr "Không nhận được trạng thái hợp lệ của tai nghe"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Thiết bị đã không xác nhận thay đổi."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1407,6 +1455,9 @@ msgstr "Hãy chọn hiện hoặc ẩn menu khởi động"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Hãy chọn boot_menu là menu hoặc hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Cấu hình khởi động đang bận"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Khởi động lại"
@@ -1416,6 +1467,9 @@ msgstr "Tắt máy"
 
 msgid "Cannot encode system operation"
 msgstr "Không mã hóa được thao tác hệ thống"
+
+msgid "Invalid system reply"
+msgstr "Phản hồi hệ thống không hợp lệ"
 
 msgid "This Computer"
 msgstr "Máy tính này"
@@ -1453,14 +1507,23 @@ msgstr "Bài thuyết trình OpenDocument"
 msgid "Request too large"
 msgstr "Yêu cầu quá lớn"
 
+msgid "Invalid typed system request"
+msgstr "Yêu cầu hệ thống đã gõ không hợp lệ"
+
 msgid "Missing value"
 msgstr "Thiếu giá trị"
+
+msgid "Invalid value"
+msgstr "Giá trị không hợp lệ"
 
 msgid "Choose on or off"
 msgstr "Chọn bật hoặc tắt"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Chỉ định đường dẫn thiết bị Bluetooth"
+
+msgid "Invalid state"
+msgstr "Trạng thái không hợp lệ"
 
 msgid "Missing control"
 msgstr "Thiếu điều khiển"
@@ -1481,6 +1544,9 @@ msgstr "Cách dùng: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Cách dùng: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Yêu cầu đã gõ không hợp lệ"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1494,6 +1560,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Không có phiên D-Bus của người dùng"
+
+msgid "Applications could not be loaded"
+msgstr "Không thể tải ứng dụng"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3360,8 +3429,14 @@ msgstr "Nguồn vượt quá giới hạn xem trước khi thiếu bộ nhớ"
 msgid "Unsupported capture format"
 msgstr "Định dạng chụp không được hỗ trợ"
 
+msgid "Capture stopped"
+msgstr "Tiến trình chụp đã dừng"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Không thể cấp phát bộ đệm chụp"
+
+msgid "Capture failed"
+msgstr "Chụp màn hình thất bại"
 
 msgid "Cannot map capture buffer"
 msgstr "Không thể ánh xạ bộ đệm chụp"
@@ -3424,9 +3499,6 @@ msgstr "Ghim vào thanh tác vụ"
 
 msgid "Open containing folder"
 msgstr "Mở thư mục chứa"
-
-msgid "Applications could not be loaded"
-msgstr "Không thể tải ứng dụng"
 
 msgid "Searching…"
 msgstr "Tìm kiếm…"
@@ -3505,6 +3577,21 @@ msgstr "Trình quản lý phiên không khả dụng"
 msgid "Action could not be completed"
 msgstr "Không thể hoàn tất hành động"
 
+msgid "Bass Up"
+msgstr "Tăng âm trầm lên"
+
+msgid "Bass Off"
+msgstr "Tắt âm trầm"
+
+msgid "Voice"
+msgstr "Giọng nói"
+
+msgid "Heavy"
+msgstr "Nặng"
+
+msgid "Classic"
+msgstr "Cổ điển"
+
 msgid "Invalid address"
 msgstr "Địa chỉ không hợp lệ"
 
@@ -3517,6 +3604,65 @@ msgstr "Không có tin nhắn Samsung phù hợp"
 msgid "No recognized device response"
 msgstr "Không nhận ra phản hồi của thiết bị"
 
+msgid "Left"
+msgstr "Trái"
+
+msgid "Right"
+msgstr "Phải"
+
+msgid "Case"
+msgstr "Hộp"
+
+msgid "Bass boost"
+msgstr "Tăng âm trầm"
+
+msgid "Smooth"
+msgstr "Mượt"
+
+msgid "Clear"
+msgstr "Trong"
+
+msgid "Treble boost"
+msgstr "Tăng âm cao"
+
+msgid "Custom"
+msgstr "Tuỳ biến"
+
+msgid "Noise control with one earbud"
+msgstr "Kiểm soát ồn với một tai nghe"
+
+msgid "Ambient level"
+msgstr "Mức âm môi trường"
+
+msgid "Voice detect"
+msgstr "Phát hiện giọng nói"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Tiếp tục sau"
+
+msgid "Pause when removed"
+msgstr "Tạm dừng khi rút ra"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Nhận còi báo động"
+
+msgid "Ambient sound during calls"
+msgstr "Âm thanh môi trường trong lúc gọi"
+
+msgid "Calls"
+msgstr "Cuộc gọi"
+
+msgid "Seamless connection"
+msgstr "Kết nối liền mạch"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Neck stretch reminder"
+msgstr "Nhắc giãn cơ cổ"
+
 msgid "Firmware"
 msgstr "Phần sụn"
 
@@ -3528,6 +3674,9 @@ msgstr "Lệnh không được hỗ trợ"
 
 msgid "Unsupported value"
 msgstr "Giá trị không được hỗ trợ"
+
+msgid "Sound through"
+msgstr "Âm thanh qua"
 
 msgid "Battery read rejected"
 msgstr "Thiết bị từ chối đọc pin"
@@ -3544,14 +3693,66 @@ msgstr "Âm thanh xung quanh"
 msgid "Active noise filter"
 msgstr "Bộ lọc tiếng ồn chủ động"
 
+msgid "Earbud battery"
+msgstr "Pin tai nghe"
+
 msgid "earbud"
 msgstr "tai nghe"
 
 msgid "Unknown codec"
 msgstr "Bộ mã hóa không xác định"
 
+msgid "Automatic ear detection"
+msgstr "Tự động nhận diện tai"
+
+msgid "Noise control with one AirPod"
+msgstr "Kiểm soát ồn với một AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Vuốt để thay đổi âm lượng"
+
+msgid "Personalized volume"
+msgstr "Âm lượng cá nhân hóa"
+
+msgid "Conversation awareness"
+msgstr "Nhận biết hội thoại"
+
+msgid "Adaptive"
+msgstr "Thích ứng"
+
 msgid "Noise control"
 msgstr "Kiểm soát tiếng ồn"
+
+msgid "Press speed"
+msgstr "Tốc độ nhấn"
+
+msgid "Default"
+msgstr "Mặc định"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Chậm hơn"
+
+msgid "Slowest"
+msgstr "Chậm nhất"
+
+msgid "Hold duration"
+msgstr "Thời gian giữ"
+
+msgid "Shorter"
+msgstr "Ngắn hơn"
+
+msgid "Shortest"
+msgstr "Ngắn nhất"
+
+msgid "Swipe length"
+msgstr "Độ dài vuốt"
+
+msgid "Longer"
+msgstr "Dài hơn"
+
+msgid "Longest"
+msgstr "Dài nhất"
 
 msgid "Adaptive reduction"
 msgstr "Giảm tiếng ồn thích ứng"
@@ -3562,11 +3763,83 @@ msgstr "Cài đặt không được hỗ trợ"
 msgid "Unknown control"
 msgstr "Điều khiển không xác định"
 
+msgid "Quiet"
+msgstr "Yên tĩnh"
+
+msgid "Aware"
+msgstr "Tỉnh táo"
+
 msgid "Listening mode"
 msgstr "Chế độ nghe"
 
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "1 hour"
+msgstr "1 giờ"
+
+msgid "Still"
+msgstr "Tĩnh"
+
+msgid "Voice prompts"
+msgstr "Nhắc bằng giọng nói"
+
+msgid "Standby timer"
+msgstr "Hẹn giờ chờ"
+
+msgid "Multipoint"
+msgstr "Nhiều điểm"
+
+msgid "Immersive audio"
+msgstr "Âm thanh sống động"
+
+msgid "Touch controls"
+msgstr "Điều khiển cảm ứng"
+
+msgid "Single pinch"
+msgstr "Một lần bóp"
+
+msgid "Double pinch"
+msgstr "Chạm hai lần"
+
+msgid "Triple pinch"
+msgstr "Chạm ba lần"
+
+msgid "Pinch and hold"
+msgstr "Bóp và giữ"
+
+msgid "Double pinch during calls"
+msgstr "Chạm hai lần trong lúc gọi"
+
+msgid "Hold during calls"
+msgstr "Giữ trong lúc gọi"
+
+msgid "Volume swipe"
+msgstr "Vuốt âm lượng"
+
+msgid "Gestures"
+msgstr "Cử chỉ"
+
+msgid "360 audio"
+msgstr "Âm thanh 360 độ"
+
+msgid "Head tracking"
+msgstr "Theo dõi đầu"
+
+msgid "Voice boost"
+msgstr "Tăng giọng nói"
+
+msgid "Volume normalization"
+msgstr "Chuẩn hoá âm lượng"
+
 msgid "Ear tip fit"
 msgstr "Độ vừa khít của nút tai"
+
+msgid "Left fit"
+msgstr "Vừa vặn bên trái"
+
+msgid "Right fit"
+msgstr "Vừa vặn bên phải"
 
 msgid "Adjust tip"
 msgstr "Điều chỉnh nút tai"
@@ -3577,8 +3850,20 @@ msgstr "Tốt"
 msgid "Test failed"
 msgstr "Kiểm tra thất bại"
 
+msgid "Ring briefly"
+msgstr "Kêu ngắn"
+
+msgid "Stop"
+msgstr "Dừng"
+
 msgid "Find earbuds"
 msgstr "Tìm tai nghe"
+
+msgid "Low latency"
+msgstr "Độ trễ thấp"
+
+msgid "Spatial audio"
+msgstr "Âm thanh không gian"
 
 msgid "Malformed GATT tree"
 msgstr "Cây GATT không hợp lệ"
@@ -3630,6 +3915,15 @@ msgstr "Pin đồng hồ"
 msgid "Speaker battery"
 msgstr "Pin loa"
 
+msgid "Main"
+msgstr "Chính"
+
+msgid "Bass Boost"
+msgstr "Tăng âm trầm"
+
+msgid "Flat"
+msgstr "Bằng phẳng"
+
 msgid "Unknown preset"
 msgstr "Cấu hình sẵn không xác định"
 
@@ -3639,11 +3933,23 @@ msgstr "Bộ cân bằng âm thanh"
 msgid "Supported"
 msgstr "Được hỗ trợ"
 
+msgid "Ring"
+msgstr "Chuông"
+
 msgid "Find device"
 msgstr "Tìm thiết bị"
 
+msgid "Sync"
+msgstr "Đồng bộ"
+
 msgid "Watch time"
 msgstr "Thời gian đồng hồ"
+
+msgid "Model"
+msgstr "Mô hình"
+
+msgid "Manufacturer"
+msgstr "Nhà sản xuất"
 
 msgid "HID++ request timed out"
 msgstr "Yêu cầu HID++ đã hết thời gian"
@@ -3664,17 +3970,89 @@ msgstr "DPI bị từ chối"
 msgid "Pointer DPI"
 msgstr "DPI con trỏ"
 
+msgid "Middle"
+msgstr "Ở giữa"
+
+msgid "Forward"
+msgstr "Kế tiếp"
+
 msgid "Unavailable mapping"
 msgstr "Không có ánh xạ khả dụng"
 
 msgid "Unsupported mapping"
 msgstr "Ánh xạ không được hỗ trợ"
 
+msgid "Mouse buttons"
+msgstr "Nút chuột"
+
+msgid "High-resolution scrolling"
+msgstr "Cuộn phân giải cao"
+
+msgid "Horizontal scrolling"
+msgstr "Cuộn ngang"
+
+msgid "Multi-touch"
+msgstr "Cảm ứng đa điểm"
+
+msgid "Pressure"
+msgstr "Độ ép"
+
+msgid "Volume keys"
+msgstr "Phím âm lượng"
+
+msgid "Playback keys"
+msgstr "Phím phát"
+
+msgid "Side buttons"
+msgstr "Nút cạnh"
+
+msgid "Guide button"
+msgstr "Nút Guide"
+
+msgid "Stick clicks"
+msgstr "Nhấn cần analog"
+
+msgid "D-pad"
+msgstr "Phím D-pad"
+
+msgid "Analog triggers"
+msgstr "Cò súng analog"
+
+msgid "Test"
+msgstr "Thử"
+
 msgid "Vibration"
 msgstr "Rung"
 
+msgid "Axis sample"
+msgstr "Mẫu trục"
+
 msgid "Input features"
 msgstr "Tính năng đầu vào"
+
+msgid "Blue"
+msgstr "Xanh dương"
+
+msgid "Mint"
+msgstr "Bạc hà"
+
+msgid "Purple"
+msgstr "Tím"
+
+msgid "Amber"
+msgstr "Hổ phách"
+
+msgid "Red"
+msgstr "Đỏ"
+
+msgid "Release"
+msgstr "Thả ra"
+
+msgid "Light"
+msgstr "Sáng"
+
+msgid "Firm"
+msgstr "Chặt"
 
 msgid "Unsupported color"
 msgstr "Màu không được hỗ trợ"
@@ -3691,11 +4069,17 @@ msgstr "Đặt thanh đèn"
 msgid "Set trigger resistance"
 msgstr "Đặt lực cản cò"
 
+msgid "Controller"
+msgstr "Bộ điều khiển"
+
 msgid "Invalid button order"
 msgstr "Thứ tự nút không hợp lệ"
 
 msgid "No buttons"
 msgstr "Không có nút"
+
+msgid "Swap"
+msgstr "Đổi chỗ"
 
 msgid "South and east buttons"
 msgstr "Nút phía dưới và bên phải"
@@ -3708,6 +4092,9 @@ msgstr "Thả cần gạt trước khi căn giữa"
 
 msgid "Release sticks first"
 msgstr "Thả cần điều khiển trước"
+
+msgid "Linux joystick applications"
+msgstr "Ứng dụng tay cầm Linux"
 
 msgid "Cipher allocation failed"
 msgstr "Không cấp phát được bộ mã hóa"
@@ -3745,8 +4132,17 @@ msgstr "Không khởi tạo được vòng lặp sự kiện âm thanh"
 msgid "Cannot initialize audio client"
 msgstr "Không khởi tạo được máy khách âm thanh"
 
+msgid "Audio connection failed"
+msgstr "Kết nối âm thanh thất bại"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Máy chủ âm thanh đã không xác nhận thay đổi này"
+
+msgid "No default audio input"
+msgstr "Không có đầu vào âm thanh mặc định"
+
+msgid "No default audio output"
+msgstr "Không có đầu ra âm thanh mặc định"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Âm thanh PipeWire không khả dụng"
@@ -3787,11 +4183,20 @@ msgstr "Không có thiết bị âm thanh phù hợp"
 msgid "Invalid BlueZ object list"
 msgstr "Danh sách đối tượng BlueZ không hợp lệ"
 
+msgid "Low Bluetooth battery"
+msgstr "Pin Bluetooth yếu"
+
+msgid "Bluetooth device"
+msgstr "Thiết bị Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth đã tắt"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Hãy bật Bluetooth trước khi quét"
+
+msgid "Scan cancelled"
+msgstr "Đã hủy quét"
 
 msgid "No pending pairing"
 msgstr "Không có quá trình ghép nối nào đang chờ"
@@ -3889,6 +4294,16 @@ msgstr "Chế độ hiển thị đã biến mất"
 msgid "Invalid display orientation"
 msgstr "Hướng hiển thị không hợp lệ"
 
+msgid "Output management ended"
+msgstr "Quản lý đầu ra đã kết thúc"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr ""
+"Trình điều khiển màn hình đã từ chối chế độ, tỉ lệ hoặc thiết lập VRR này"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Màn hình đã thay đổi khi áp dụng; hãy tải lại rồi thử lại"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Chương trình trợ giúp NVIDIA đã báo cáo trạng thái không đọc được"
 
@@ -3907,6 +4322,9 @@ msgstr "Không mã hóa được thao tác in"
 msgid "Invalid printing system response"
 msgstr "Phản hồi hệ thống in không hợp lệ"
 
+msgid "The broker reported an unreadable state"
+msgstr "Môi giới đã báo cáo trạng thái không đọc được"
+
 msgid "The RDS broker is not reachable"
 msgstr "Không tiếp cận được broker RDS"
 
@@ -3918,6 +4336,9 @@ msgstr "Phản hồi của broker quá lớn"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Broker đã gửi phản hồi không đọc được"
+
+msgid "The broker refused the request"
+msgstr "Môi giới đã từ chối yêu cầu"
 
 msgid "Unsupported broker operation"
 msgstr "Thao tác broker không được hỗ trợ"
@@ -3946,8 +4367,17 @@ msgstr "Bộ định danh phiên không xác định"
 msgid "A user login session is required"
 msgstr "Cần có phiên đăng nhập của người dùng"
 
+msgid "Invalid request"
+msgstr "Yêu cầu không hợp lệ"
+
+msgid "Unknown typed operation"
+msgstr "Thao tác đã gõ không xác định"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Một thay đổi dịch vụ Moonlight đang được thực hiện"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf đã không sẵn sàng kịp lúc"
 
 msgid "Invalid monitor inventory"
 msgstr "Danh mục màn hình không hợp lệ"
@@ -3988,6 +4418,13 @@ msgstr "Trạng thái in không hợp lệ"
 msgid "Invalid NVIDIA state"
 msgstr "Trạng thái NVIDIA không hợp lệ"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Độ sáng màn hình ngoài không khả dụng. Cần có phiên cục bộ đang hoạt động và "
+"hỗ trợ DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Trạng thái khởi động không hợp lệ"
 
@@ -4012,6 +4449,9 @@ msgstr "Quản lý đầu ra không khả dụng"
 msgid "Pila supports SDR output only"
 msgstr "Pila chỉ hỗ trợ đầu ra SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Ứng dụng yêu cầu đã đóng; thay đổi màn hình đã được hoàn tác"
+
 msgid "Output management disappeared"
 msgstr "Quản lý đầu ra đã biến mất"
 
@@ -4035,6 +4475,15 @@ msgstr "Hình nền vượt giới hạn bộ nhớ 16 megapixel"
 
 msgid "Wallpaper worker failed"
 msgstr "Tiến trình hình nền đã lỗi"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Nhập mã PIN hiển thị trên thiết bị"
+
+msgid "Enter the six-digit passkey"
+msgstr "Nhập khóa sáu chữ số"
+
+msgid "Allow this device to pair?"
+msgstr "Cho phép ghép nối thiết bị này?"
 
 msgid "Pairing request expired"
 msgstr "Yêu cầu ghép nối đã hết hạn"
@@ -4123,6 +4572,24 @@ msgstr "Ngày không khả dụng"
 msgid "Time unavailable"
 msgstr "Giờ không khả dụng"
 
+msgid "Could not save the received file"
+msgstr "Không thể lưu tập tin đã nhận"
+
+msgid "Not accepting this file"
+msgstr "Không nhận tập tin này"
+
+msgid "Bluetooth file request"
+msgstr "Yêu cầu tập tin Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Mở Bluetooth để chấp nhận hoặc từ chối tập tin."
+
+msgid "File transfer complete"
+msgstr "Đã truyền xong tệp"
+
+msgid "File transfer failed"
+msgstr "Chuyển tập tin thất bại"
+
 msgid "Unknown sender"
 msgstr "Người gửi không xác định"
 
@@ -4204,6 +4671,9 @@ msgstr "thiếu bộ khớp cửa sổ"
 msgid "unsupported decoration"
 msgstr "trang trí không được hỗ trợ"
 
+msgid "Invalid Settings reply"
+msgstr "Phản hồi Không hợp lệ từ Cài đặt"
+
 msgid "Invalid system response"
 msgstr "Phản hồi hệ thống không hợp lệ"
 
@@ -4221,6 +4691,10 @@ msgstr "Danh sách công nghệ ConnMan không hợp lệ"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Danh sách kết nối ConnMan không hợp lệ"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Không có thiết bị Wi-Fi nào. Hãy kiểm tra công tắc phần cứng hoặc phần sụn."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Hãy bật Wi-Fi trước khi quét"
@@ -4256,10 +4730,54 @@ msgstr "ConnMan không khả dụng"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Không tìm thấy mạng ẩn. Hãy kiểm tra tên, tín hiệu và trạng thái vô tuyến, rồi quét lại."
+msgstr ""
+"Không tìm thấy mạng ẩn. Hãy kiểm tra tên, tín hiệu và trạng thái vô tuyến, "
+"rồi quét lại."
 
 msgid "VPN is unavailable"
 msgstr "VPN không khả dụng"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · kết nối bị giới hạn"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Đang kết nối với {name}"
+
+msgid "Audio unavailable"
+msgstr "Âm thanh không khả dụng"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Âm thanh"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Âm lượng {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Pin {percent}% · đang sạc"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Pin {percent}% · đang xả"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Pin {percent}% · đã sạc đầy"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Pin {percent}% · không sạc"
+
+msgid "Battery level unavailable"
+msgstr "Không có mức pin"
 
 msgid "Incomplete split"
 msgstr "Phần chia chưa đầy đủ"
@@ -4275,6 +4793,31 @@ msgstr "Một bố cục có tối đa 12 ô"
 
 msgid "Unexpected extra tiles"
 msgstr "Có thêm ô bất ngờ"
+
+msgid "Halves"
+msgstr "Một nửa"
+
+msgid "Wide left"
+msgstr "Rộng bên trái"
+
+msgid "Wide right"
+msgstr "Trên cùng bên phải"
+
+msgid "Thirds"
+msgstr "Một phần ba"
+
+msgid "Focus"
+msgstr "Tiêu điểm"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Máy in"
+
+msgid "Stacked right"
+msgstr "Xếp chồng bên phải"
+
+msgid "Stacked left"
+msgstr "Mặc định của nền tảng"
 
 msgid "Invalid activation sensitivity"
 msgstr "Độ nhạy kích hoạt không hợp lệ"
@@ -4424,11 +4967,41 @@ msgstr "Không phải hành động VPN"
 msgid "Boot configuration is busy"
 msgstr "Cấu hình khởi động đang bận"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Không tìm thấy phân vùng khởi động, hoặc phân vùng được gắn chỉ đọc"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Các mục khởi động không thống nhất về thiết lập giảm thiểu"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Các mục khởi động không nhắc đến giảm thiểu CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Nhân đang chạy được khởi động mà không có thiết lập giảm thiểu"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Các mục khởi động không thống nhất về menu khởi động"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Các mục khởi động đã được ghi trước khi menu có thể bị ẩn"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Các mục khởi động không ghi thiết lập menu khởi động"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Không tìm thấy mục khởi động nào trên phân vùng khởi động"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Thiết bị không chấp nhận truyền"
+
 msgid "This boot loader has no menu to show"
 msgstr "Bộ khởi động này không có menu để hiển thị"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Thiết bị không chấp nhận truyền"
+
+msgid "The boot partition is missing"
+msgstr "Thiếu phân vùng khởi động"
 
 msgid "Monitor worker is unavailable"
 msgstr "Tiến trình giám sát không khả dụng"
@@ -4445,6 +5018,9 @@ msgstr "Tiến trình xử lý màn hình đã lỗi"
 msgid "Invalid monitor worker response"
 msgstr "Phản hồi của tiến trình giám sát không hợp lệ"
 
+msgid "The monitor did not respond in time"
+msgstr "Màn hình không phản hồi kịp"
+
 msgid "Monitor hardware access requires root"
 msgstr "Truy cập phần cứng màn hình cần quyền root"
 
@@ -4453,6 +5029,13 @@ msgstr "Yêu cầu màn hình không hợp lệ"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Màn hình trả về dải độ sáng không hợp lệ"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Màn hình không trả về danh sách tính năng đầy đủ. Các điều khiển phổ biến "
+"được kiểm tra trực tiếp."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Màn hình không cung cấp điều khiển có thể ghi cho tính năng này"
@@ -4480,6 +5063,9 @@ msgstr "Một thao tác trình điều khiển đang chạy"
 
 msgid "PC setup is not pending"
 msgstr "Không còn thiết lập PC nào đang chờ"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Không đọc được hồ sơ màn hình"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Việc chuẩn bị initramfs NVIDIA trên x86_64 cần quyền root"
@@ -4511,11 +5097,26 @@ msgstr "Các mục khởi động không giống cấu hình UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Bộ sinh menu khởi động không tạo ra mục nào"
 
+msgid "The package database is unreadable"
+msgstr "Cơ sở dữ liệu gói không đọc được"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Không tìm thấy mục khởi động NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Các mục khởi động NVIDIA chứa đích mở khóa GPU không hợp lệ"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Mô-đun mở khóa GPU đang không hoạt động"
+
+msgid "The GPU unlock module did not load"
+msgstr "Mô-đun mở khóa GPU không được tải"
+
+msgid "The kernel log could not be read"
+msgstr "Không đọc được các mục khởi động."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Nhân không báo cáo việc mở khóa cho GPU này"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Chưa có quy tắc ủy quyền nào được định nghĩa cho thao tác này"
@@ -4525,6 +5126,9 @@ msgstr "Quyền ủy quyền quản trị đã bị từ chối hoặc hủy"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Dịch vụ hệ thống phải được kích hoạt qua D-Bus với quyền root"
+
+msgid "Request too large or service busy"
+msgstr "Yêu cầu quá lớn"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Hãy tắt thời gian tự động trước khi đặt đồng hồ"
@@ -4544,6 +5148,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Thao tác không xác định"
+
+msgid "System worker failed"
+msgstr "Trình xử lý hệ thống thất bại"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Hãy chọn một múi giờ IANA đã cài đặt"
@@ -4721,6 +5328,9 @@ msgstr "Bật hoặc tắt Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Cần ủy quyền để thay đổi nguồn điện Bluetooth"
+
+#~ msgid "Service "
+#~ msgstr "Dừng dịch vụ"
 
 #~ msgid "Add Device…"
 #~ msgstr "Thêm thiết bị…"

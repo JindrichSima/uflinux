@@ -58,7 +58,7 @@ async fn broker(system: &gio::DBusConnection) -> Rdp {
     match helper(system, &json!({"operation": "broker-state"})).await {
         Ok(reply) => match serde_json::from_value::<BrokerState>(reply["state"].clone()) {
             Ok(state) => state_to_rdp(state),
-            Err(_) => unavailable("The broker reported an unreadable state".into()),
+            Err(_) => unavailable(crate::mark("The broker reported an unreadable state").into()),
         },
         Err(error) => unavailable(error),
     }
@@ -118,7 +118,7 @@ fn exchange_at(path: &Path, request: &Value) -> Result<Value> {
         _ => Err(reply
             .get("message")
             .and_then(Value::as_str)
-            .unwrap_or("The broker refused the request")
+            .unwrap_or(crate::mark("The broker refused the request"))
             .to_owned()),
     }
 }

@@ -199,7 +199,7 @@ fn capture(
     }
     let format = state.format.ok_or(mark("Unsupported capture format"))?;
     if state.failed {
-        return Err("Capture stopped".into());
+        return Err(mark("Capture stopped").into());
     }
     let fd = unsafe { libc::memfd_create(c"uflinux-image-capture".as_ptr(), libc::MFD_CLOEXEC) };
     if fd < 0 {
@@ -228,7 +228,7 @@ fn capture(
     buffer.destroy();
     result?;
     if state.failed {
-        return Err("Capture failed".into());
+        return Err(mark("Capture failed").into());
     }
     // The compositor has finished writing. Map the source instead of making
     // another full-size copy while scaling it down.

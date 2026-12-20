@@ -36,7 +36,7 @@ async fn execute_system(operation: &SystemAction) -> Result<String> {
     reply
         .get::<(String,)>()
         .map(|(raw,)| raw)
-        .ok_or_else(|| "Invalid system reply".into())
+        .ok_or_else(|| crate::mark("Invalid system reply").into())
 }
 
 fn seed_desktop(dir: &std::path::Path, installer: Option<&std::path::Path>) -> std::io::Result<()> {
@@ -246,11 +246,11 @@ fn run() -> Result<()> {
         if args.first().map(String::as_str)==Some("system-request") {
             let mut raw=String::new();std::io::stdin().lock().take(MAX_REQUEST as u64+1).read_to_string(&mut raw).map_err(|e|e.to_string())?;
             if raw.len()>MAX_REQUEST{return Err(crate::tr("Request too large"));}
-            let operation: SystemAction=serde_json::from_str(&raw).map_err(|_|"Invalid typed system request")?;
+            let operation: SystemAction=serde_json::from_str(&raw).map_err(|_|crate::mark("Invalid typed system request"))?;
             println!("{}", execute_system(&operation).await?);
             return Ok(());
         }
-        let number=|| args.get(1).ok_or(crate::tr("Missing value"))?.parse::<f64>().map_err(|_|"Invalid value".to_string());
+        let number=|| args.get(1).ok_or(crate::tr("Missing value"))?.parse::<f64>().map_err(|_|crate::mark("Invalid value").to_string());
         let enabled=||match args.get(1).map(String::as_str){Some("on")=>Ok(true),Some("off")=>Ok(false),_=>Err(crate::tr("Choose on or off"))};
         let action=match args.first().map(String::as_str) {
             Some("status") => {
@@ -270,7 +270,7 @@ fn run() -> Result<()> {
             Some("bluetooth") => {
                 let device=|| args.get(2).cloned().ok_or(crate::tr("Specify a Bluetooth device path"));
                 match args.get(1).map(String::as_str) {
-                    Some("status")|None=>{let state: Snapshot=serde_json::from_str(&bus::session("GetCachedState",None).await?).map_err(|_|"Invalid state")?;
+                    Some("status")|None=>{let state: Snapshot=serde_json::from_str(&bus::session("GetCachedState",None).await?).map_err(|_|crate::mark("Invalid state"))?;
                         println!("{}",serde_json::to_string_pretty(&state.bluetooth).unwrap());return Ok(())},
                     Some("on"|"off")=>Action::BluetoothPower{enabled:enabled()?},
                     Some("scan")=>Action::BluetoothScan{},
@@ -304,7 +304,7 @@ fn run() -> Result<()> {
                 let mut input=String::new();
                 std::io::stdin().lock().take(MAX_REQUEST as u64+1).read_to_string(&mut input).map_err(|e|e.to_string())?;
                 if input.len()>MAX_REQUEST {return Err(crate::tr("Request too large"));}
-                serde_json::from_str(&input).map_err(|_|"Invalid typed request".to_string())?
+                serde_json::from_str(&input).map_err(|_|crate::mark("Invalid typed request").to_string())?
             }
             _=>return Err(crate::tr("Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|mic-mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn start|request|system-request < request.json")),
         };

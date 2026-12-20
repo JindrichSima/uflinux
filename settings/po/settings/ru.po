@@ -630,6 +630,9 @@ msgstr "Программное обеспечение"
 msgid "Graphics"
 msgstr "Графика"
 
+msgid "Distribution"
+msgstr "Дистрибутив"
+
 msgid "Distribution version"
 msgstr "Версия дистрибутива"
 
@@ -1271,6 +1274,51 @@ msgstr "Поиск настроек"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Промежутки между окнами должны быть от 0 до 128 пикселей"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Для поиска служб Bluetooth нужен sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Устройство Bluetooth больше недоступно"
+
+msgid "Device did not advertise a control channel"
+msgstr "Устройство не подтвердило изменение."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth недоступен"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth недоступен"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Устройство Bluetooth больше недоступно"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Истекло время ожидания ответа устройства"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Нет распознанного ответа устройства"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth недоступен"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Управление Bluetooth не поддерживается"
+
+msgid "Device control channel is busy"
+msgstr "Время ожидания элементов управления устройством истекло"
+
+msgid "Could not connect to the device control channel"
+msgstr "Не удалось подключиться к каналу управления устройства"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Истекло время ожидания состояния наушников"
+
+msgid "No valid earbud status received"
+msgstr "Не получено корректное состояние наушников"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Устройство не подтвердило изменение."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1398,6 +1446,9 @@ msgstr "Выберите показ или скрытие меню загруз�
 msgid "Choose boot_menu menu or hidden"
 msgstr "Выберите boot_menu menu или hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Конфигурация загрузки занята"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Перезапустить"
@@ -1407,6 +1458,9 @@ msgstr "Завершение работы"
 
 msgid "Cannot encode system operation"
 msgstr "Не удалось закодировать системную операцию"
+
+msgid "Invalid system reply"
+msgstr "Недопустимый ответ системы"
 
 msgid "This Computer"
 msgstr "Этот компьютер"
@@ -1444,14 +1498,23 @@ msgstr "Презентация OpenDocument"
 msgid "Request too large"
 msgstr "Слишком большой запрос"
 
+msgid "Invalid typed system request"
+msgstr "Недопустимый строковый системный запрос"
+
 msgid "Missing value"
 msgstr "Отсутствует значение"
+
+msgid "Invalid value"
+msgstr "Недопустимое значение"
 
 msgid "Choose on or off"
 msgstr "Выберите вкл. или выкл."
 
 msgid "Specify a Bluetooth device path"
 msgstr "Укажите путь к устройству Bluetooth"
+
+msgid "Invalid state"
+msgstr "Недопустимое состояние"
 
 msgid "Missing control"
 msgstr "Отсутствует элемент управления"
@@ -1472,6 +1535,9 @@ msgstr "Использование: uflinux-settingsctl mitigations status|on|of
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Использование: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Недопустимый строковый запрос"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1485,6 +1551,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Пользовательский сеанс D-Bus недоступен"
+
+msgid "Applications could not be loaded"
+msgstr "Не удалось загрузить приложения"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3373,8 +3442,14 @@ msgstr "Источник превышает ограничение предпр�
 msgid "Unsupported capture format"
 msgstr "Неподдерживаемый формат захвата"
 
+msgid "Capture stopped"
+msgstr "Захват остановлен"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Не удалось выделить буфер захвата"
+
+msgid "Capture failed"
+msgstr "Не удалось сделать снимок"
 
 msgid "Cannot map capture buffer"
 msgstr "Не удалось отобразить в память буфер захвата"
@@ -3437,9 +3512,6 @@ msgstr "Закрепить на панели задач"
 
 msgid "Open containing folder"
 msgstr "Открыть содержащую папку"
-
-msgid "Applications could not be loaded"
-msgstr "Не удалось загрузить приложения"
 
 msgid "Searching…"
 msgstr "Поиск…"
@@ -3518,6 +3590,21 @@ msgstr "Менеджер сеансов недоступен"
 msgid "Action could not be completed"
 msgstr "Не удалось завершить действие"
 
+msgid "Bass Up"
+msgstr "Низкие частоты выше"
+
+msgid "Bass Off"
+msgstr "Низкие частоты выключены"
+
+msgid "Voice"
+msgstr "Голос"
+
+msgid "Heavy"
+msgstr "Тяжело"
+
+msgid "Classic"
+msgstr "Классический"
+
 msgid "Invalid address"
 msgstr "Недопустимый адрес"
 
@@ -3530,6 +3617,65 @@ msgstr "Нет подходящего сообщения Samsung"
 msgid "No recognized device response"
 msgstr "Нет распознанного ответа устройства"
 
+msgid "Left"
+msgstr "Слева"
+
+msgid "Right"
+msgstr "Справа"
+
+msgid "Case"
+msgstr "Кейс"
+
+msgid "Bass boost"
+msgstr "Усиление низких частот"
+
+msgid "Smooth"
+msgstr "Плавно"
+
+msgid "Clear"
+msgstr "Чистый"
+
+msgid "Treble boost"
+msgstr "Усиление высоких частот"
+
+msgid "Custom"
+msgstr "Настраиваемый"
+
+msgid "Noise control with one earbud"
+msgstr "Шумоподавление в одном наушнике"
+
+msgid "Ambient level"
+msgstr "Уровень окружающего звука"
+
+msgid "Voice detect"
+msgstr "Обнаружение голоса"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Возобновить через"
+
+msgid "Pause when removed"
+msgstr "Пауза при извлечении"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Обнаружение сирены"
+
+msgid "Ambient sound during calls"
+msgstr "Окружающий звук во время звонков"
+
+msgid "Calls"
+msgstr "Звонки"
+
+msgid "Seamless connection"
+msgstr "Бесшовное подключение"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Neck stretch reminder"
+msgstr "Напоминание о растяжке шеи"
+
 msgid "Firmware"
 msgstr "Прошивка"
 
@@ -3541,6 +3687,9 @@ msgstr "Команда не поддерживается"
 
 msgid "Unsupported value"
 msgstr "Неподдерживаемое значение"
+
+msgid "Sound through"
+msgstr "Звук через"
 
 msgid "Battery read rejected"
 msgstr "Чтение данных батареи отклонено"
@@ -3557,14 +3706,66 @@ msgstr "Окружающий звук"
 msgid "Active noise filter"
 msgstr "Фильтр активного шумоподавления"
 
+msgid "Earbud battery"
+msgstr "Батарея наушника"
+
 msgid "earbud"
 msgstr "наушник"
 
 msgid "Unknown codec"
 msgstr "Неизвестный кодек"
 
+msgid "Automatic ear detection"
+msgstr "Автоматическое обнаружение уха"
+
+msgid "Noise control with one AirPod"
+msgstr "Шумоподавление в одном AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Проведите, чтобы изменить громкость"
+
+msgid "Personalized volume"
+msgstr "Индивидуальная громкость"
+
+msgid "Conversation awareness"
+msgstr "Осознание разговора"
+
+msgid "Adaptive"
+msgstr "Адаптивный"
+
 msgid "Noise control"
 msgstr "Управление шумом"
+
+msgid "Press speed"
+msgstr "Скорость нажатия"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Медленнее"
+
+msgid "Slowest"
+msgstr "Самый медленный"
+
+msgid "Hold duration"
+msgstr "Длительность удержания"
+
+msgid "Shorter"
+msgstr "Короче"
+
+msgid "Shortest"
+msgstr "Самый короткий"
+
+msgid "Swipe length"
+msgstr "Длина прокрутки"
+
+msgid "Longer"
+msgstr "Длиннее"
+
+msgid "Longest"
+msgstr "Самый длинный"
 
 msgid "Adaptive reduction"
 msgstr "Адаптивное шумоподавление"
@@ -3575,11 +3776,83 @@ msgstr "Неподдерживаемый параметр"
 msgid "Unknown control"
 msgstr "Неизвестный элемент управления"
 
+msgid "Quiet"
+msgstr "Тихо"
+
+msgid "Aware"
+msgstr "Внимательный"
+
 msgid "Listening mode"
 msgstr "Режим прослушивания"
 
+msgid "Never"
+msgstr "Никогда"
+
+msgid "1 hour"
+msgstr "1 час"
+
+msgid "Still"
+msgstr "Неподвижно"
+
+msgid "Voice prompts"
+msgstr "Голосовые подсказки"
+
+msgid "Standby timer"
+msgstr "Таймер ожидания"
+
+msgid "Multipoint"
+msgstr "Мультипоинт"
+
+msgid "Immersive audio"
+msgstr "Пространственный звук"
+
+msgid "Touch controls"
+msgstr "Сенсорные управления"
+
+msgid "Single pinch"
+msgstr "Одно сжатие"
+
+msgid "Double pinch"
+msgstr "Двойное сжатие"
+
+msgid "Triple pinch"
+msgstr "Тройное сжатие"
+
+msgid "Pinch and hold"
+msgstr "Сжатие и удержание"
+
+msgid "Double pinch during calls"
+msgstr "Двойное сжатие во время звонков"
+
+msgid "Hold during calls"
+msgstr "Удержание во время звонков"
+
+msgid "Volume swipe"
+msgstr "Прокрутка громкости"
+
+msgid "Gestures"
+msgstr "Жесты"
+
+msgid "360 audio"
+msgstr "Пространственный звук 360"
+
+msgid "Head tracking"
+msgstr "Отслеживание головы"
+
+msgid "Voice boost"
+msgstr "Усиление голоса"
+
+msgid "Volume normalization"
+msgstr "Нормализация громкости"
+
 msgid "Ear tip fit"
 msgstr "Посадка амбушюры"
+
+msgid "Left fit"
+msgstr "Посадка слева"
+
+msgid "Right fit"
+msgstr "Посадка справа"
 
 msgid "Adjust tip"
 msgstr "Проверить посадку"
@@ -3591,8 +3864,20 @@ msgstr "Хорошо"
 msgid "Test failed"
 msgstr "Проверка не пройдена"
 
+msgid "Ring briefly"
+msgstr "Короткий звонок"
+
+msgid "Stop"
+msgstr "Остановить"
+
 msgid "Find earbuds"
 msgstr "Найти наушники"
+
+msgid "Low latency"
+msgstr "Низкая задержка"
+
+msgid "Spatial audio"
+msgstr "Пространственный звук"
 
 msgid "Malformed GATT tree"
 msgstr "Недопустимое дерево GATT"
@@ -3644,6 +3929,15 @@ msgstr "Заряд часов"
 msgid "Speaker battery"
 msgstr "Заряд динамика"
 
+msgid "Main"
+msgstr "Основной"
+
+msgid "Bass Boost"
+msgstr "Усиление низких"
+
+msgid "Flat"
+msgstr "Нейтрально"
+
 msgid "Unknown preset"
 msgstr "Неизвестный пресет"
 
@@ -3653,11 +3947,23 @@ msgstr "Эквалайзер"
 msgid "Supported"
 msgstr "Поддерживается"
 
+msgid "Ring"
+msgstr "Позвонить"
+
 msgid "Find device"
 msgstr "Найти устройство"
 
+msgid "Sync"
+msgstr "Синхронизировать"
+
 msgid "Watch time"
 msgstr "Время на часах"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Manufacturer"
+msgstr "Производитель"
 
 msgid "HID++ request timed out"
 msgstr "Истекло время ожидания запроса HID++"
@@ -3677,17 +3983,89 @@ msgstr "DPI отклонён"
 msgid "Pointer DPI"
 msgstr "DPI указателя"
 
+msgid "Middle"
+msgstr "Средний"
+
+msgid "Forward"
+msgstr "Вперёд"
+
 msgid "Unavailable mapping"
 msgstr "Сопоставление недоступно"
 
 msgid "Unsupported mapping"
 msgstr "Неподдерживаемое сопоставление"
 
+msgid "Mouse buttons"
+msgstr "Кнопки мыши"
+
+msgid "High-resolution scrolling"
+msgstr "Плавная прокрутка с высокой точностью"
+
+msgid "Horizontal scrolling"
+msgstr "Горизонтальная прокрутка"
+
+msgid "Multi-touch"
+msgstr "Мультитач"
+
+msgid "Pressure"
+msgstr "Нажатие"
+
+msgid "Volume keys"
+msgstr "Клавиши громкости"
+
+msgid "Playback keys"
+msgstr "Клавиши воспроизведения"
+
+msgid "Side buttons"
+msgstr "Боковые кнопки"
+
+msgid "Guide button"
+msgstr "Кнопка Guide"
+
+msgid "Stick clicks"
+msgstr "Нажатия стиков"
+
+msgid "D-pad"
+msgstr "D-образный крест"
+
+msgid "Analog triggers"
+msgstr "Аналоговые триггеры"
+
+msgid "Test"
+msgstr "Проверка"
+
 msgid "Vibration"
 msgstr "Вибрация"
 
+msgid "Axis sample"
+msgstr "Образец оси"
+
 msgid "Input features"
 msgstr "Возможности ввода"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Mint"
+msgstr "Мятный"
+
+msgid "Purple"
+msgstr "Фиолетовый"
+
+msgid "Amber"
+msgstr "Янтарный"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Release"
+msgstr "Отпустить"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Firm"
+msgstr "Плотный"
 
 msgid "Unsupported color"
 msgstr "Неподдерживаемый цвет"
@@ -3704,11 +4082,17 @@ msgstr "Настроить световую панель"
 msgid "Set trigger resistance"
 msgstr "Настроить сопротивление триггеров"
 
+msgid "Controller"
+msgstr "Геймпад"
+
 msgid "Invalid button order"
 msgstr "Недопустимый порядок кнопок"
 
 msgid "No buttons"
 msgstr "Нет кнопок"
+
+msgid "Swap"
+msgstr "Поменять местами"
 
 msgid "South and east buttons"
 msgstr "Кнопки на юге и востоке"
@@ -3721,6 +4105,9 @@ msgstr "Отпустите стики перед центрированием"
 
 msgid "Release sticks first"
 msgstr "Сначала отпустите стики"
+
+msgid "Linux joystick applications"
+msgstr "Приложения Linux для джойстиков"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3759,8 +4146,18 @@ msgstr "Не удаётся инициализировать цикл событ
 msgid "Cannot initialize audio client"
 msgstr "Не удаётся инициализировать аудиоклиент"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Не удалось подключиться к аудио"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Аудиосервер не подтвердил это изменение"
+
+msgid "No default audio input"
+msgstr "Нет аудио входа по умолчанию"
+
+msgid "No default audio output"
+msgstr "Нет аудиовыхода по умолчанию"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Звук PipeWire недоступен"
@@ -3801,11 +4198,20 @@ msgstr "Нет подходящего аудиоустройства"
 msgid "Invalid BlueZ object list"
 msgstr "Недопустимый список объектов BlueZ"
 
+msgid "Low Bluetooth battery"
+msgstr "Низкий заряд батареи Bluetooth"
+
+msgid "Bluetooth device"
+msgstr "Устройство Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth отключён"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Включите Bluetooth перед сканированием"
+
+msgid "Scan cancelled"
+msgstr "Сканирование отменено"
 
 msgid "No pending pairing"
 msgstr "Нет ожидающего сопряжения"
@@ -3903,6 +4309,15 @@ msgstr "Режим дисплея исчез"
 msgid "Invalid display orientation"
 msgstr "Недопустимая ориентация дисплея"
 
+msgid "Output management ended"
+msgstr "Управление выводами завершено"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Драйвер экрана отклонил этот режим, масштаб или параметр VRR"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Во время применения дисплеи изменились; обновите список и повторите"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Вспомогательная служба NVIDIA сообщила о нечитаемом состоянии"
 
@@ -3921,6 +4336,9 @@ msgstr "Не удалось закодировать операцию печат
 msgid "Invalid printing system response"
 msgstr "Некорректный ответ системы печати"
 
+msgid "The broker reported an unreadable state"
+msgstr "Брокер сообщил о неразборчивом состоянии"
+
 msgid "The RDS broker is not reachable"
 msgstr "Брокер RDS недоступен"
 
@@ -3932,6 +4350,9 @@ msgstr "Ответ брокера слишком велик"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Брокер прислал нечитаемый ответ"
+
+msgid "The broker refused the request"
+msgstr "Брокер отклонил запрос"
 
 msgid "Unsupported broker operation"
 msgstr "Операция брокера не поддерживается"
@@ -3960,8 +4381,17 @@ msgstr "Неизвестный идентификатор сеанса"
 msgid "A user login session is required"
 msgstr "Требуется сеанс входа пользователя"
 
+msgid "Invalid request"
+msgstr "Недопустимый запрос"
+
+msgid "Unknown typed operation"
+msgstr "Неизвестная строковая операция"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Изменение службы Moonlight уже выполняется"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf не успел подготовиться"
 
 msgid "Invalid monitor inventory"
 msgstr "Недопустимый перечень мониторов"
@@ -4002,6 +4432,13 @@ msgstr "Недопустимое состояние печати"
 msgid "Invalid NVIDIA state"
 msgstr "Недопустимое состояние NVIDIA"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Яркость внешнего дисплея недоступна. Требуется активная локальная сессия и "
+"поддержка DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Недопустимое состояние загрузки"
 
@@ -4026,6 +4463,9 @@ msgstr "Управление выводами недоступно"
 msgid "Pila supports SDR output only"
 msgstr "Pila поддерживает только вывод SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Запросившее приложение закрылось; изменение дисплея отменено"
+
 msgid "Output management disappeared"
 msgstr "Управление выводами исчезло"
 
@@ -4049,6 +4489,15 @@ msgstr "Обои превышают предел памяти в 16 мегапи
 
 msgid "Wallpaper worker failed"
 msgstr "Сбой службы обоев"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Введите PIN-код, показанный на устройстве"
+
+msgid "Enter the six-digit passkey"
+msgstr "Введите шестизначный ключ"
+
+msgid "Allow this device to pair?"
+msgstr "Разрешить сопряжение этого устройства?"
 
 msgid "Pairing request expired"
 msgstr "Срок запроса на сопряжение истёк"
@@ -4138,6 +4587,24 @@ msgstr "Дата недоступна"
 msgid "Time unavailable"
 msgstr "Время недоступно"
 
+msgid "Could not save the received file"
+msgstr "Не удалось сохранить полученный файл"
+
+msgid "Not accepting this file"
+msgstr "Файл не принимается"
+
+msgid "Bluetooth file request"
+msgstr "Запрос файла Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Откройте Bluetooth, чтобы принять или отклонить файл."
+
+msgid "File transfer complete"
+msgstr "Передача файла завершена"
+
+msgid "File transfer failed"
+msgstr "Не удалось передать файл"
+
 msgid "Unknown sender"
 msgstr "Неизвестный отправитель"
 
@@ -4219,6 +4686,9 @@ msgstr "отсутствует фильтр окна"
 msgid "unsupported decoration"
 msgstr "оформление не поддерживается"
 
+msgid "Invalid Settings reply"
+msgstr "Недопустимый ответ настроек"
+
 msgid "Invalid system response"
 msgstr "Недопустимый ответ системы"
 
@@ -4236,6 +4706,10 @@ msgstr "Недопустимый список технологий ConnMan"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Недопустимый список соединений ConnMan"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Устройство Wi-Fi недоступно. Проверьте аппаратный переключатель или прошивку."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Включите Wi-Fi перед сканированием"
@@ -4271,10 +4745,54 @@ msgstr "ConnMan недоступен"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Скрытая сеть не найдена. Проверьте её имя, сигнал и состояние радиопередачи, затем повторите сканирование."
+msgstr ""
+"Скрытая сеть не найдена. Проверьте её имя, сигнал и состояние радиопередачи, "
+"затем повторите сканирование."
 
 msgid "VPN is unavailable"
 msgstr "VPN недоступен"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · ограниченный доступ к сети"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Подключение к «{name}»"
+
+msgid "Audio unavailable"
+msgstr "Аудио недоступно"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Звук"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Громкость {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарея {percent}% · заряжается"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарея {percent}% · разряжается"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарея {percent}% · полностью заряжена"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарея {percent}% · не заряжается"
+
+msgid "Battery level unavailable"
+msgstr "Уровень заряда недоступен"
 
 msgid "Incomplete split"
 msgstr "Неполное разделение"
@@ -4290,6 +4808,30 @@ msgstr "В макете может быть не более 12 плиток"
 
 msgid "Unexpected extra tiles"
 msgstr "Лишние плитки"
+
+msgid "Halves"
+msgstr "Пополам"
+
+msgid "Wide left"
+msgstr "Широко слева"
+
+msgid "Wide right"
+msgstr "Верхний правый"
+
+msgid "Thirds"
+msgstr "На три части"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Quarters"
+msgstr "Принтеры"
+
+msgid "Stacked right"
+msgstr "Справа друг над другом"
+
+msgid "Stacked left"
+msgstr "Значение по умолчанию для бэкенда"
 
 msgid "Invalid activation sensitivity"
 msgstr "Неверная чувствительность активации"
@@ -4438,11 +4980,41 @@ msgstr "Это не действие VPN"
 msgid "Boot configuration is busy"
 msgstr "Конфигурация загрузки занята"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Загрузочный раздел не найден или смонтирован только для чтения"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Записи загрузки не согласуются о параметре сглаживаний"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Записи загрузки не упоминают сглаживания ЦП"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Запущенное ядро было загружено без параметра смягчения"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Записи загрузки не согласуются о меню загрузки"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Записи загрузки были записаны до того, как меню удалось скрыть"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Записи загрузки не сохраняют параметр меню загрузки"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "На разделе загрузки не найдено записей загрузки"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Устройство не приняло передачу"
+
 msgid "This boot loader has no menu to show"
 msgstr "У этого загрузчика нет меню для показа"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Устройство не приняло передачу"
+
+msgid "The boot partition is missing"
+msgstr "Раздел загрузки отсутствует"
 
 msgid "Monitor worker is unavailable"
 msgstr "Служба мониторинга недоступна"
@@ -4459,6 +5031,9 @@ msgstr "Сбой службы мониторинга"
 msgid "Invalid monitor worker response"
 msgstr "Недопустимый ответ службы мониторинга"
 
+msgid "The monitor did not respond in time"
+msgstr "Монитор не ответил вовремя"
+
 msgid "Monitor hardware access requires root"
 msgstr "Для доступа к оборудованию монитора требуются права root"
 
@@ -4467,6 +5042,13 @@ msgstr "Недопустимый запрос монитора"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор вернул неверный диапазон яркости"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Монитор не вернул полный список возможностей. Обычные органы управления "
+"проверяются напрямую."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор не предоставляет доступную для записи настройку этой функции"
@@ -4494,6 +5076,9 @@ msgstr "Операция драйвера уже выполняется"
 
 msgid "PC setup is not pending"
 msgstr "Настройка ПК не ожидается"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Не удалось прочитать профиль монитора"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Для подготовки initramfs NVIDIA на x86_64 требуются права root"
@@ -4525,11 +5110,26 @@ msgstr "Записи загрузки не похожи на конфигура�
 msgid "The boot menu generator produced no entries"
 msgstr "Генератор меню загрузки не создал записей"
 
+msgid "The package database is unreadable"
+msgstr "База данных пакетов не читается"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Не удалось найти запись загрузки NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Записи загрузки NVIDIA содержат неверную цель разблокировки GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Модуль разблокировки GPU неактивен"
+
+msgid "The GPU unlock module did not load"
+msgstr "Модуль разблокировки GPU не загружен"
+
+msgid "The kernel log could not be read"
+msgstr "Не удалось прочитать записи загрузки."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ядро не сообщило о разблокировке для этого GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Для этой операции не задано правило авторизации"
@@ -4539,6 +5139,9 @@ msgstr "Авторизация администратора отклонена �
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Системная служба должна активироваться через D-Bus от имени root"
+
+msgid "Request too large or service busy"
+msgstr "Слишком большой запрос"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Отключите автоматическое время перед установкой часов"
@@ -4558,6 +5161,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Неизвестная операция"
+
+msgid "System worker failed"
+msgstr "Системный процесс завершился сбоем"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Выберите установленный часовой пояс IANA"
@@ -4738,6 +5344,9 @@ msgstr "Включить или выключить Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Для изменения Bluetooth питания требуется авторизация"
+
+#~ msgid "Service "
+#~ msgstr "Остановить службу"
 
 #~ msgid "Add Device…"
 #~ msgstr "Добавить устройство…"

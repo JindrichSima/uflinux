@@ -659,7 +659,7 @@ pub fn discover() -> Result<Discovery, String> {
     }
     let discovery: Discovery = serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())?;
     if discovery.version != VERSION {
-        return Err("Incompatible installer backend".into());
+        return Err(install_msg("Incompatible installer backend").into());
     }
     Ok(discovery)
 }

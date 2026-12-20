@@ -643,6 +643,9 @@ msgstr "Bathar-bog"
 msgid "Graphics"
 msgstr "Grafaigeachd"
 
+msgid "Distribution"
+msgstr "Sgaoileadh"
+
 msgid "Distribution version"
 msgstr "Tionndadh an sgaoilidh"
 
@@ -1306,6 +1309,51 @@ msgstr "Ruidhlichean rannsachaidh"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Feumaidh beàrnan uinneig a bhith eadar 0 is 128 piogsail"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Sireadh sheirbheisean Bluetooth ag iarraidh sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Cha bhi inneal Bluetooth ri fhaighinn tuilleadh"
+
+msgid "Device did not advertise a control channel"
+msgstr "Cha do dhearbh an t-uidheam an t-atharrachadh."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Chan eil Bluetooth ri fhaighinn"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Chan eil Bluetooth ri fhaighinn"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Cha bhi inneal Bluetooth ri fhaighinn tuilleadh"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Chaidh ùine a-mach a' feitheamh ri freagairt an uidheim"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Cha d’ fhuaras freagairt uidheim aithnichte"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Chan eil Bluetooth ri fhaighinn"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Smachd Bluetooth gun taic"
+
+msgid "Device control channel is busy"
+msgstr "Dh’fhalbh ùine smachdan an inneil"
+
+msgid "Could not connect to the device control channel"
+msgstr "Cha b' urrainn dhuinn ceangal ri seanail smachd an uidheim"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Chaidh ùine a-mach a' feitheamh ri staid nan cluasagan"
+
+msgid "No valid earbud status received"
+msgstr "Cha deach staid dhligheach nan cluasagan a fhaighinn"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Cha do dhearbh an t-uidheam an t-atharrachadh."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1433,6 +1481,9 @@ msgstr "Tagh seall no falaich airson clàr-taice na tòiseachaidh"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Tagh boot_menu menu no hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Tha rèiteachadh tòiseachaidh trang"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Ath-thòisich"
@@ -1442,6 +1493,9 @@ msgstr "Dùin sìos"
 
 msgid "Cannot encode system operation"
 msgstr "Cha ghabh gnìomh an t-siostaim a chòdachadh"
+
+msgid "Invalid system reply"
+msgstr "Freagairt mhì-dhligheach an t-siostaim"
 
 msgid "This Computer"
 msgstr "An coimpiutair seo"
@@ -1479,14 +1533,23 @@ msgstr "Taisbeanadh OpenDocument"
 msgid "Request too large"
 msgstr "Iarrtas ro mhòr"
 
+msgid "Invalid typed system request"
+msgstr "Iarrtas siostaim sgrìobhte mì-dhligheach"
+
 msgid "Missing value"
 msgstr "Luach a dhìth"
+
+msgid "Invalid value"
+msgstr "Luach mì-dhligheach"
 
 msgid "Choose on or off"
 msgstr "Tagh air no dheth"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Sònraich slighe inneil Bluetooth"
+
+msgid "Invalid state"
+msgstr "Staid mhì-dhligheach"
 
 msgid "Missing control"
 msgstr "Smachd a dhìth"
@@ -1507,6 +1570,9 @@ msgstr "Cleachdadh: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Cleachdadh: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Iarrtas sgrìobhte mì-dhligheach"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1520,6 +1586,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Chan eil seisean D-Bus a' chleachdaiche ri fhaighinn"
+
+msgid "Applications could not be loaded"
+msgstr "Cha deach na tagraidhean a luchdachadh"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3418,8 +3487,14 @@ msgstr "Tha an tùs nas motha na crìoch an ro-sheallaidh le cuimhne ìosal"
 msgid "Unsupported capture format"
 msgstr "Cruth gabhail gun taic"
 
+msgid "Capture stopped"
+msgstr "Stad an glacadh"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Cha ghabh bufer glacaidh aonachadh"
+
+msgid "Capture failed"
+msgstr "Dh'fhàillig an glacadh"
 
 msgid "Cannot map capture buffer"
 msgstr "Cha ghabh bufer glacaidh mapadh"
@@ -3482,9 +3557,6 @@ msgstr "Pinn gu bàr-tasg"
 
 msgid "Open containing folder"
 msgstr "Fosgail am pasgan a tha a’ cumail"
-
-msgid "Applications could not be loaded"
-msgstr "Cha deach na tagraidhean a luchdachadh"
 
 msgid "Searching…"
 msgstr "’Ga lorg…"
@@ -3565,6 +3637,21 @@ msgstr "Chan eil manaidsear seisein ri fhaighinn"
 msgid "Action could not be completed"
 msgstr "Cha deach an gnìomh a chrìochnachadh"
 
+msgid "Bass Up"
+msgstr "Bass suas"
+
+msgid "Bass Off"
+msgstr "Bass dheth"
+
+msgid "Voice"
+msgstr "Glòir"
+
+msgid "Heavy"
+msgstr "Trom"
+
+msgid "Classic"
+msgstr "Clasach"
+
 msgid "Invalid address"
 msgstr "Seòladh mì-dhligheach"
 
@@ -3577,6 +3664,66 @@ msgstr "Cha deach teachdaireachd Samsung fhreagarrach a lorg"
 msgid "No recognized device response"
 msgstr "Cha d’ fhuaras freagairt uidheim aithnichte"
 
+msgid "Left"
+msgstr "Clì"
+
+msgid "Right"
+msgstr "Deas"
+
+msgid "Case"
+msgstr "Bogsa"
+
+msgid "Bass boost"
+msgstr "Neartachadh bass"
+
+msgid "Smooth"
+msgstr "Rèidh"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Clear"
+msgstr "Glan"
+
+msgid "Treble boost"
+msgstr "Neartachadh àrd-fhuaim"
+
+msgid "Custom"
+msgstr "Gnàthaichte"
+
+msgid "Noise control with one earbud"
+msgstr "Smachd fuaim le aon chluais-bhinse"
+
+msgid "Ambient level"
+msgstr "Ìre na h-àrainneachd"
+
+msgid "Voice detect"
+msgstr "Lorg glòire"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Lean air adhart an dèidh"
+
+msgid "Pause when removed"
+msgstr "Cuir ’na stad nuair a thèid a thoirt air falbh"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Lorg siorraim"
+
+msgid "Ambient sound during calls"
+msgstr "Fuaim na h-àrainneachd rè ghairmean"
+
+msgid "Calls"
+msgstr "Gairmean"
+
+msgid "Seamless connection"
+msgstr "Ceangal rèidh"
+
+msgid "General"
+msgstr "Coitcheann"
+
+msgid "Neck stretch reminder"
+msgstr "Cuimhneachan sìneadh amhach"
+
 msgid "Firmware"
 msgstr "Firmware"
 
@@ -3588,6 +3735,9 @@ msgstr "Òrdugh gun taic"
 
 msgid "Unsupported value"
 msgstr "Luach gun taic"
+
+msgid "Sound through"
+msgstr "Fuaim tro"
 
 msgid "Battery read rejected"
 msgstr "Chaidh leughadh a’ bhataraidh a dhiùltadh"
@@ -3604,14 +3754,66 @@ msgstr "Àrainneachdail"
 msgid "Active noise filter"
 msgstr "Criathrag fuaim ghnìomhach"
 
+msgid "Earbud battery"
+msgstr "Bataraidh a’ chluais-binse"
+
 msgid "earbud"
 msgstr "cluasán"
 
 msgid "Unknown codec"
 msgstr "Codec neo-aithnichte"
 
+msgid "Automatic ear detection"
+msgstr "Lorg-cluaise fèin-obrachail"
+
+msgid "Noise control with one AirPod"
+msgstr "Smachd fuaim le aon AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Slaod gus an àirde atharrachadh"
+
+msgid "Personalized volume"
+msgstr "Àirde pearsanaichte"
+
+msgid "Conversation awareness"
+msgstr "Mothachadh còmhraidh"
+
+msgid "Adaptive"
+msgstr "Freagarrach"
+
 msgid "Noise control"
 msgstr "Smachd fuaim"
+
+msgid "Press speed"
+msgstr "Astar brùthaidh"
+
+msgid "Default"
+msgstr "Bun-roghainn"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Nas slaodaiche"
+
+msgid "Slowest"
+msgstr "As slaodaiche"
+
+msgid "Hold duration"
+msgstr "Fad an brùthaidh"
+
+msgid "Shorter"
+msgstr "Nas giorra"
+
+msgid "Shortest"
+msgstr "As giorra"
+
+msgid "Swipe length"
+msgstr "Fad slaoid"
+
+msgid "Longer"
+msgstr "Nas fhaide"
+
+msgid "Longest"
+msgstr "As fhaide"
 
 msgid "Adaptive reduction"
 msgstr "Lùghdachadh gnathachaill"
@@ -3622,11 +3824,83 @@ msgstr "Rèiteachadh gun taic"
 msgid "Unknown control"
 msgstr "Smachd neo-aithnichte"
 
+msgid "Quiet"
+msgstr "Socair"
+
+msgid "Aware"
+msgstr "Mùinte"
+
 msgid "Listening mode"
 msgstr "Modh èisteachd"
 
+msgid "Never"
+msgstr "A-riamh"
+
+msgid "1 hour"
+msgstr "1 uair"
+
+msgid "Still"
+msgstr "Gun ghluasad"
+
+msgid "Voice prompts"
+msgstr "Aithris ghutha"
+
+msgid "Standby timer"
+msgstr "Timer deiseil"
+
+msgid "Multipoint"
+msgstr "Ioma-phuing"
+
+msgid "Immersive audio"
+msgstr "Fuaim bhogte"
+
+msgid "Touch controls"
+msgstr "Smachdan suathaidh"
+
+msgid "Single pinch"
+msgstr "Aon bhrùthadh"
+
+msgid "Double pinch"
+msgstr "Brùthadh dùbailte"
+
+msgid "Triple pinch"
+msgstr "Brùthadh triarach"
+
+msgid "Pinch and hold"
+msgstr "Brùth is cum"
+
+msgid "Double pinch during calls"
+msgstr "Brùthadh dùbailte rè ghairmean"
+
+msgid "Hold during calls"
+msgstr "Cùm rè ghairmean"
+
+msgid "Volume swipe"
+msgstr "Slaod na h-airde"
+
+msgid "Gestures"
+msgstr "Gluasadan"
+
+msgid "360 audio"
+msgstr "Fuaim 360"
+
+msgid "Head tracking"
+msgstr "Leantainn a' chinn"
+
+msgid "Voice boost"
+msgstr "Neartachadh glòire"
+
+msgid "Volume normalization"
+msgstr "Rèiteachadh na h-airde"
+
 msgid "Ear tip fit"
 msgstr "Freagarrachd a' bhairr"
+
+msgid "Left fit"
+msgstr "Freagarrachd clì"
+
+msgid "Right fit"
+msgstr "Freagarrachd deas"
 
 msgid "Adjust tip"
 msgstr "Rèitich am barr"
@@ -3637,8 +3911,20 @@ msgstr "Math"
 msgid "Test failed"
 msgstr "Dh'fhàillig an deuchainn"
 
+msgid "Ring briefly"
+msgstr "Fuaimean goirid"
+
+msgid "Stop"
+msgstr "Stad"
+
 msgid "Find earbuds"
 msgstr "Lorg cluasagan"
+
+msgid "Low latency"
+msgstr "Moill ìosal"
+
+msgid "Spatial audio"
+msgstr "Fuaim fhànais"
 
 msgid "Malformed GATT tree"
 msgstr "Craobh GATT mì-cruthach"
@@ -3689,6 +3975,15 @@ msgstr "Bataraidh a' faire"
 msgid "Speaker battery"
 msgstr "Bataraidh an labhairteir"
 
+msgid "Main"
+msgstr "Àbhaisteach"
+
+msgid "Bass Boost"
+msgstr "Bass nas àirde"
+
+msgid "Flat"
+msgstr "Cothromach"
+
 msgid "Unknown preset"
 msgstr "Ro-shuidheachadh neo-aithnichte"
 
@@ -3698,11 +3993,23 @@ msgstr "Cothromaiche"
 msgid "Supported"
 msgstr "Le taic"
 
+msgid "Ring"
+msgstr "Clag"
+
 msgid "Find device"
 msgstr "Lorg inneal"
 
+msgid "Sync"
+msgstr "Sioncronaich"
+
 msgid "Watch time"
 msgstr "Àm a' faire"
+
+msgid "Model"
+msgstr "Am modail"
+
+msgid "Manufacturer"
+msgstr "Saothraiche"
 
 msgid "HID++ request timed out"
 msgstr "Dh’fhalbh ùine iarrtas HID++"
@@ -3723,17 +4030,89 @@ msgstr "Chaidh DPI a dhiùltadh"
 msgid "Pointer DPI"
 msgstr "DPI a' chomharraidh"
 
+msgid "Middle"
+msgstr "Meadhanach"
+
+msgid "Forward"
+msgstr "Air adhart"
+
 msgid "Unavailable mapping"
 msgstr "Mapadh nach eil ri fhaighinn"
 
 msgid "Unsupported mapping"
 msgstr "Mapadh gun taic"
 
+msgid "Mouse buttons"
+msgstr "Putanan na luchaige"
+
+msgid "High-resolution scrolling"
+msgstr "Sgroladh àrd-rèiteachaidh"
+
+msgid "Horizontal scrolling"
+msgstr "Sgroladh còmhnard"
+
+msgid "Multi-touch"
+msgstr "Ioma-shuathadh"
+
+msgid "Pressure"
+msgstr "Cudrom"
+
+msgid "Volume keys"
+msgstr "Putanan na h-airde"
+
+msgid "Playback keys"
+msgstr "Iuchraichean ath-chluich"
+
+msgid "Side buttons"
+msgstr "Putanan taobh"
+
+msgid "Guide button"
+msgstr "Putan Guide"
+
+msgid "Stick clicks"
+msgstr "Cliogan nan stick"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Truicearan analogue"
+
+msgid "Test"
+msgstr "Deuchainn"
+
 msgid "Vibration"
 msgstr "Crith"
 
+msgid "Axis sample"
+msgstr "Sampall na h-aiseil"
+
 msgid "Input features"
 msgstr "Feartan cur-a-steach"
+
+msgid "Blue"
+msgstr "Gorm"
+
+msgid "Mint"
+msgstr "Miontas"
+
+msgid "Purple"
+msgstr "Purpaidh"
+
+msgid "Amber"
+msgstr "Ambar"
+
+msgid "Red"
+msgstr "Dearg"
+
+msgid "Release"
+msgstr "Saor"
+
+msgid "Light"
+msgstr "Solas"
+
+msgid "Firm"
+msgstr "Cruaidh"
 
 msgid "Unsupported color"
 msgstr "Dath gun taic"
@@ -3750,11 +4129,17 @@ msgstr "Suidhich am bàr solais"
 msgid "Set trigger resistance"
 msgstr "Suidhich strìth nan truigear"
 
+msgid "Controller"
+msgstr "Smachdadaire"
+
 msgid "Invalid button order"
 msgstr "Òrdugh phutanan mì-dhligheach"
 
 msgid "No buttons"
 msgstr "Chan eil putan sam bith ann"
+
+msgid "Swap"
+msgstr "Dèan iomlaid"
 
 msgid "South and east buttons"
 msgstr "Putanan deas is ear"
@@ -3767,6 +4152,9 @@ msgstr "Leig às na maidean mus cuir thu sa mheadhan iad"
 
 msgid "Release sticks first"
 msgstr "Leig ma sgaoil na maidean an toiseach"
+
+msgid "Linux joystick applications"
+msgstr "Tagraidhean joystick Linux"
 
 msgid "Cipher allocation failed"
 msgstr "Dh’fhàillig riarachadh an t-sìfir"
@@ -3804,8 +4192,17 @@ msgstr "Cha ghabh lùib tachartasan fuaima a thiseachadh"
 msgid "Cannot initialize audio client"
 msgstr "Cha ghabh cliant fuaima a thiseachadh"
 
+msgid "Audio connection failed"
+msgstr "Dh’fhàillig leis a’ cheangal fhuaim"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Cha do dhearbh an frithealaiche fuaim an t-atharrachadh seo"
+
+msgid "No default audio input"
+msgstr "Chan eil input fuaimneach ro-sheallte ann"
+
+msgid "No default audio output"
+msgstr "Gun a-mach fuaim bhunasach"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Chan eil fuaim PipeWire ri fhaighinn"
@@ -3846,11 +4243,20 @@ msgstr "Cha deach uidheam fuaime freagarrach a lorg"
 msgid "Invalid BlueZ object list"
 msgstr "Liosta oibseactan BlueZ mì-dhligheach"
 
+msgid "Low Bluetooth battery"
+msgstr "Bataraidh Bluetooth ìosal"
+
+msgid "Bluetooth device"
+msgstr "Uidheam Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Tha Bluetooth dheth"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Cuir Bluetooth air mus dèan thu sganadh"
+
+msgid "Scan cancelled"
+msgstr "Sgan air a chur dheth"
 
 msgid "No pending pairing"
 msgstr "Chan eil paidhrigeadh ri feitheamh ann"
@@ -3948,6 +4354,18 @@ msgstr "Chaidh modh na sgrìn a dhìth"
 msgid "Invalid display orientation"
 msgstr "Comhair a' chlàir-thaisbeanaidh mhì-dhligheach"
 
+msgid "Output management ended"
+msgstr "Chaidh riaghladh an a-mach a chrìochnachadh"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr ""
+"Dh’ànich draibhear na sgrìne an seòrsa, an sgèile no an roghainn VRR seo"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr ""
+"Dh’atharraich na sgrìnean fhad ’s a bha sinn ag cur an sàs; ath-nuadhais is "
+"feuch ris a-rithist"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Thug an cuideachadair NVIDIA aithris air staid do-leughadain"
 
@@ -3966,6 +4384,9 @@ msgstr "Cha ghabh gnìomh na clò-bhualaidh a chòdachadh"
 msgid "Invalid printing system response"
 msgstr "Freagairt shiostam na clò-bhualaidh mì-dhligheach"
 
+msgid "The broker reported an unreadable state"
+msgstr "Mhothaich am bròcair do staid do-leughaidh"
+
 msgid "The RDS broker is not reachable"
 msgstr "Cha ghabh bròcair RDS ruighinn"
 
@@ -3977,6 +4398,9 @@ msgstr "Tha freagairt a’ bhròcair ro mhòr"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Sheol am bròcair freagairt do-leughadain"
+
+msgid "The broker refused the request"
+msgstr "Dh’ànich am bròcair an t-iarrtas"
 
 msgid "Unsupported broker operation"
 msgstr "Gnìomh bròcair gun taic"
@@ -3998,7 +4422,8 @@ msgid "A certificate file is required for a custom certificate"
 msgstr "Tha feum air faidhle teisteanais airson teisteanas gnàthaichte"
 
 msgid "A private key file is required for a custom certificate"
-msgstr "Tha feum air faidhle iuchrach phrìobhaideach airson teisteanas gnàthaichte"
+msgstr ""
+"Tha feum air faidhle iuchrach phrìobhaideach airson teisteanas gnàthaichte"
 
 msgid "Unknown session identifier"
 msgstr "Aithnichear seisein neo-aithnichte"
@@ -4006,8 +4431,17 @@ msgstr "Aithnichear seisein neo-aithnichte"
 msgid "A user login session is required"
 msgstr "Tha feum air seisean clàraidh a-steach a' chleachdaiche"
 
+msgid "Invalid request"
+msgstr "Iarrtas mì-dhligheach"
+
+msgid "Unknown typed operation"
+msgstr "Gnìomh sgrìobhte neo-aithnichte"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Tha atharrachadh air seirbheis Moonlight a’ dol air adhart mu thràth"
+
+msgid "Wolf did not become ready in time"
+msgstr "Cha do dh'èirich Wolf deiseil ann an ùine"
 
 msgid "Invalid monitor inventory"
 msgstr "Liosta sgrìnean mì-dhligheach"
@@ -4048,6 +4482,13 @@ msgstr "Staid chlò-bhualaidh mhì-dhligheach"
 msgid "Invalid NVIDIA state"
 msgstr "Staid NVIDIA mhì-dhligheach"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Chan eil soilleireachd an sgrìn a-muigh ri fhaighinn. Feumaidh seisean "
+"ionadail gnìomhach agus taic DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Staid bhòtaidh mhì-dhligheach"
 
@@ -4073,6 +4514,11 @@ msgstr "Cha robh stiùireadh an toraidh ri fhaighinn"
 msgid "Pila supports SDR output only"
 msgstr "Chan eil Pila a’ cur taic ach ri toradh SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr ""
+"Chaidh an tagradh a dh'iarr a dhùnadh; chaidh an t-atharrachadh sgrìn a "
+"thilleadh"
+
 msgid "Output management disappeared"
 msgstr "Chaidh stiùireadh an toraidh a dhìth"
 
@@ -4097,6 +4543,15 @@ msgstr "Tha am pàipear-balla a’ dol thairis air crìoch cuimhne 16 megapixel"
 
 msgid "Wallpaper worker failed"
 msgstr "Dh'fhàillig leis an obraiche balla-pàipeir"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Cuir a-steach am PIN a sheallas an t-uidheam"
+
+msgid "Enter the six-digit passkey"
+msgstr "Cuir a-steach an iuchair sia-àireamhach"
+
+msgid "Allow this device to pair?"
+msgstr "Ceadaich don uidheam seo paidhreachadh?"
 
 msgid "Pairing request expired"
 msgstr "Dh’fhalbh ùine iarrtas a’ phaidhrigidh"
@@ -4185,6 +4640,24 @@ msgstr "Chan eil an ceann-latha ri fhaighinn"
 msgid "Time unavailable"
 msgstr "Chan eil an t-àm ri fhaighinn"
 
+msgid "Could not save the received file"
+msgstr "Cha b’ urrainn dhuinn an faidhle a chaidh a ghlacadh a shàbhaladh"
+
+msgid "Not accepting this file"
+msgstr "Chan eil an faidhle seo ga ghabhail"
+
+msgid "Bluetooth file request"
+msgstr "Iarrtas faidhle Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Fosgail Bluetooth gus an faidhle a ghabhail no a dhiùltadh."
+
+msgid "File transfer complete"
+msgstr "Tar-chur faidhle coileanta"
+
+msgid "File transfer failed"
+msgstr "Cha do dh’obraich tar-chur an fhaidhle"
+
 msgid "Unknown sender"
 msgstr "Neach-cuiridh neo-aithnichte"
 
@@ -4268,6 +4741,9 @@ msgstr "Maidsiche uinneig a dhìth"
 msgid "unsupported decoration"
 msgstr "Sgeadachadh gun taic"
 
+msgid "Invalid Settings reply"
+msgstr "Freagairt mhì-dhligheach bho na roghainnean"
+
 msgid "Invalid system response"
 msgstr "Freagairt shiostam mhì-dhligheach"
 
@@ -4285,6 +4761,11 @@ msgstr "Liosta theicneòlasan ConnMan mì-dhligheach"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Liosta cheanglaichean ConnMan mì-dhligheach"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Chan eil uidheam Wi-Fi ri fhaighinn. Thoir sùil air an suidhiche-chruaidh no "
+"am firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Cuir Wi-Fi air mus dèan thu sganadh"
@@ -4320,10 +4801,54 @@ msgstr "Chan eil ConnMan ri fhaighinn"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Cha deach an lìonra falaichte a lorg. Thoir sùil air an ainm, an comharra agus staid an radio is dèan sganadh a-rithist."
+msgstr ""
+"Cha deach an lìonra falaichte a lorg. Thoir sùil air an ainm, an comharra "
+"agus staid an radio is dèan sganadh a-rithist."
 
 msgid "VPN is unavailable"
 msgstr "Chan eil VPN ri fhaighinn"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · ceangal cuingealaichte"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "A’ ceangal ri {name}"
+
+msgid "Audio unavailable"
+msgstr "Chan eil fuaim ri fhaighinn"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Fuaim"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Àirde {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Bataraidh {percent}% · ga theairdsinn"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Bataraidh {percent}% · ga dhì-teairdsinn"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Bataraidh {percent}% · làn theairdste"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Bataraidh {percent}% · chan eil ga theairdsinn"
+
+msgid "Battery level unavailable"
+msgstr "Chan eil ìre a’ bhataraidh ri fhaighinn"
 
 msgid "Incomplete split"
 msgstr "Sgaradh neo-iomlan"
@@ -4339,6 +4864,31 @@ msgstr "Faodaidh suas ri 12 leacan a bhith ann an rèiteachadh"
 
 msgid "Unexpected extra tiles"
 msgstr "Leacan a bharrachd gun fhios"
+
+msgid "Halves"
+msgstr "Leththe"
+
+msgid "Wide left"
+msgstr "Leathann air an taobh chlì"
+
+msgid "Wide right"
+msgstr "Mullach deas"
+
+msgid "Thirds"
+msgstr "Triuchdan"
+
+msgid "Focus"
+msgstr "Fòcas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Clò-bhualadairean"
+
+msgid "Stacked right"
+msgstr "Cruach air an deas"
+
+msgid "Stacked left"
+msgstr "Roghainn bhunaiteach cùl-fhrithealaiche"
 
 msgid "Invalid activation sensitivity"
 msgstr "Mothalachd gnìomhachaidh mhì-dhligheach"
@@ -4491,12 +5041,49 @@ msgstr "Chan e gnìomh VPN a th' ann"
 msgid "Boot configuration is busy"
 msgstr "Tha rèiteachadh tòiseachaidh trang"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Cha deach pàirtition an tòiseachaidh a lorg, no tha e air a mhuntadh le "
+"leughadh a-mhàin"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr ""
+"Chan eil innteartan a’ bhòotaidh ag aontachadh mu roghainn na lasachaidh"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Cha tug innteartan a’ bhòotaidh iomradh air lasachaidhean a’ CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr ""
+"Chaidh an t-eitean a tha ag ruith a thòiseachadh gun roghainn maolachaidh"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr ""
+"Chan eil innteartan a’ bhòotaidh ag aontachadh mu chlàr-taice a’ bhòotaidh"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Chaidh na clàran-tòiseachaidh a sgrìobhadh mus b' urrainn dhan chlàr-taice a "
+"bhith air a falaich"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Cha chlàraich innteartan a’ bhòotaidh roghainn clàr-taice a’ bhòotaidh"
+
 msgid "No boot entries were found on the boot partition"
 msgstr ""
 "Cha deach innteart tòiseachaidh a lorg air a' phàirteachan tòiseachaidh"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Cha do ghabh an t-uidheam ris a’ ghluasad"
+
 msgid "This boot loader has no menu to show"
 msgstr "Chan eil clàr-taice aig an luchdaiche-tòiseachaidh seo ri shealltainn"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Cha do ghabh an t-uidheam ris a’ ghluasad"
+
+msgid "The boot partition is missing"
+msgstr "Tha roinn a’ bhòotaidh a dhìth"
 
 msgid "Monitor worker is unavailable"
 msgstr "Cha robh obraiche an sgrìn ri fhaighinn"
@@ -4513,6 +5100,9 @@ msgstr "Dh'fhàillig le pròiseas na sgrìn"
 msgid "Invalid monitor worker response"
 msgstr "Freagairt obraiche an sgrìn mhì-dhligheach"
 
+msgid "The monitor did not respond in time"
+msgstr "Cha do dh’fhreagair a’ mhonaidh ann an ùine"
+
 msgid "Monitor hardware access requires root"
 msgstr "Tha feum air root airson inntrigeadh gu bathar-cruaidh na sgrìn"
 
@@ -4521,6 +5111,13 @@ msgstr "Iarrtas sgrìn mì-dhligheach"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Thill an sgrìn raon soilleireachd mì-dhligheach"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Cha do thill an sgrìn-lios liosta shlàn de chomasan. Thèid smachdan cumanta "
+"a sgrùdadh gu dìreach."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Chan eil smachd so-sgrìobhte aig an sgrìn don ghoireas seo"
@@ -4549,6 +5146,9 @@ msgstr "Tha gnìomh an draibhair ri ruith mar-thà"
 msgid "PC setup is not pending"
 msgstr "Chan eil rèiteachadh a' PC ri theillean"
 
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Cha deach pròifil an monitair a leughadh"
+
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Tha feum air root air x86_64 airson initramfs NVIDIA ullachadh"
 
@@ -4574,11 +5174,15 @@ msgid "Install the NVIDIA driver before changing GPU unlock"
 msgstr "Stàlaich draibhear NVIDIA mus atharraich thu glas-fhuasgladh a' GPU"
 
 msgid "The boot entries do not look like a UFlinux configuration"
-msgstr "Chan eil coltas rèiteachadh UFlinux air na h-inntrigidhean tòiseachaidh"
+msgstr ""
+"Chan eil coltas rèiteachadh UFlinux air na h-inntrigidhean tòiseachaidh"
 
 msgid "The boot menu generator produced no entries"
 msgstr ""
 "Cha do chruthaich gineadair clàr-taice na tòiseachaidh innteart sam bith"
+
+msgid "The package database is unreadable"
+msgstr "Chan urrainnear leughadh à bunait-dàta nam pacaid"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Cha deach innteart tòiseachaidh NVIDIA Standard a lorg"
@@ -4588,6 +5192,18 @@ msgstr ""
 "Tha amas glas-fhuasgladh GPU mì-dhligheach ann an innteartan tòiseachaidh "
 "NVIDIA"
 
+msgid "The GPU unlock module is inactive"
+msgstr "Tha am modúl dì-ghlasaidh GPU neo-ghnìomhach"
+
+msgid "The GPU unlock module did not load"
+msgstr "Cha deach am modúl dì-ghlasaidh GPU a luchdachadh"
+
+msgid "The kernel log could not be read"
+msgstr "Cha b’ urrainn dhuinn na h-inntrigidhean tòiseachaidh a leughadh."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Cha do dh'ithris an t-eitean dì-ghlasadh airson a' GPU seo"
+
 msgid "No authorization rule is defined for this operation"
 msgstr "Cha deach riail ùghdarrachaidh a mhìneachadh airson an gnìomh seo"
 
@@ -4596,6 +5212,9 @@ msgstr "Chaidh cead an rianaire a dhiùltadh no a chur dheth"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Feumar seirbheis an t-siostaim a ghlasadh gnìomhach tro D-Bus mar root"
+
+msgid "Request too large or service busy"
+msgstr "Iarrtas ro mhòr"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Cuir à comas an ùine fèin-obrachail mus suidhich thu a' chloc"
@@ -4615,6 +5234,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Gnìomhachas anaithnid"
+
+msgid "System worker failed"
+msgstr "Cha do dh’obraich neach-obrach an t-siostaim"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Tagh raon-ama IANA air a stàladh"
@@ -4806,6 +5428,9 @@ msgstr "Cuir Bluetooth air no dheth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Tha ùghdarrachadh riatanach gus Bluetooth cumhachd atharrachadh"
+
+#~ msgid "Service "
+#~ msgstr "Stad seirbheis"
 
 #~ msgid "Add Device…"
 #~ msgstr "Inneal a chur ris…"

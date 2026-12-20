@@ -621,6 +621,9 @@ msgstr "البرمجيات"
 msgid "Graphics"
 msgstr "الرسوميات"
 
+msgid "Distribution"
+msgstr "توزيعة"
+
 msgid "Distribution version"
 msgstr "إصدار التوزيع"
 
@@ -1257,6 +1260,51 @@ msgstr "البحث في الإعدادات"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "يجب أن تكون فجوات النوافذ بين 0 و128 بكسلًا"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "البحث عن خدمة بلوتوث يتطلب sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "لم يعد جهاز Bluetooth متاحًا"
+
+msgid "Device did not advertise a control channel"
+msgstr "لم يؤكد الجهاز التغيير."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth غير متوفر"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth غير متوفر"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "لم يعد جهاز Bluetooth متاحًا"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "انتهت مهلة انتظار استجابة الجهاز"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "لا يوجد رد جهاز معروف"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth غير متوفر"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "عنصر تحكم Bluetooth غير مدعوم"
+
+msgid "Device control channel is busy"
+msgstr "انتهت مهلة عناصر التحكم بالجهاز"
+
+msgid "Could not connect to the device control channel"
+msgstr "تعذّر الاتصال بقناة تحكم الجهاز"
+
+msgid "Timed out waiting for earbud status"
+msgstr "انتهت مهلة انتظار حالة سماعات الأذن"
+
+msgid "No valid earbud status received"
+msgstr "لم يُستلم حالة صالحة لسماعات الأذن"
+
+msgid "Earbuds did not confirm the change"
+msgstr "لم يؤكد الجهاز التغيير."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1385,6 +1433,9 @@ msgstr "اختر إظهار قائمة التمهيد أو إخفاءها"
 msgid "Choose boot_menu menu or hidden"
 msgstr "اختر boot_menu إلى menu أو hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "إعداد التمهيد مشغول"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "أعِد التشغيل"
@@ -1394,6 +1445,9 @@ msgstr "إيقاف التشغيل"
 
 msgid "Cannot encode system operation"
 msgstr "لا يمكن ترميز عملية النظام"
+
+msgid "Invalid system reply"
+msgstr "ردّ غير صالح من النظام"
 
 msgid "This Computer"
 msgstr "هذا الكمبيوتر"
@@ -1431,14 +1485,23 @@ msgstr "عرض تقديمي OpenDocument"
 msgid "Request too large"
 msgstr "الطلب كبير جدًا"
 
+msgid "Invalid typed system request"
+msgstr "طلب نظام مكتوب غير صالح"
+
 msgid "Missing value"
 msgstr "قيمة مفقودة"
+
+msgid "Invalid value"
+msgstr "قيمة غير صالحة"
 
 msgid "Choose on or off"
 msgstr "اختر تشغيلًا أو إيقافًا"
 
 msgid "Specify a Bluetooth device path"
 msgstr "حدد مسار جهاز Bluetooth"
+
+msgid "Invalid state"
+msgstr "حالة غير صالحة"
 
 msgid "Missing control"
 msgstr "عنصر تحكم مفقود"
@@ -1459,6 +1522,9 @@ msgstr "الاستخدام: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "الاستخدام: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "طلب مكتوب غير صالح"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1472,6 +1538,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "لم تتح جلسة D-Bus للمستخدم"
+
+msgid "Applications could not be loaded"
+msgstr "تعذر تحميل التطبيقات"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3341,8 +3410,14 @@ msgstr "المصدر يتجاوز حد المعاينة عند انخفاض ال
 msgid "Unsupported capture format"
 msgstr "صيغة الالتقاط غير مدعومة"
 
+msgid "Capture stopped"
+msgstr "توقّف الالتقاط"
+
 msgid "Cannot allocate capture buffer"
 msgstr "تعذَّر تخصيص المخزن المؤقت للالتقاط"
+
+msgid "Capture failed"
+msgstr "فشل الالتقاط"
 
 msgid "Cannot map capture buffer"
 msgstr "تعذَّر ربط المخزن المؤقت للالتقاط بالذاكرة"
@@ -3404,9 +3479,6 @@ msgstr "تثبيت في شريط المهام"
 
 msgid "Open containing folder"
 msgstr "فتح المجلد الحاوي"
-
-msgid "Applications could not be loaded"
-msgstr "تعذر تحميل التطبيقات"
 
 msgid "Searching…"
 msgstr "يبحث…"
@@ -3485,6 +3557,21 @@ msgstr "مدير الجلسة غير متاح"
 msgid "Action could not be completed"
 msgstr "تعذر إكمال الإجراء"
 
+msgid "Bass Up"
+msgstr "زيادة الجهير"
+
+msgid "Bass Off"
+msgstr "إيقاف الجهير"
+
+msgid "Voice"
+msgstr "الصوت"
+
+msgid "Heavy"
+msgstr "ثقيل"
+
+msgid "Classic"
+msgstr "كلاسيكي"
+
 msgid "Invalid address"
 msgstr "عنوان غير صالح"
 
@@ -3496,6 +3583,66 @@ msgstr "لا توجد رسالة Samsung مطابقة"
 
 msgid "No recognized device response"
 msgstr "لا يوجد رد جهاز معروف"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Case"
+msgstr "العلبة"
+
+msgid "Bass boost"
+msgstr "تعزيز الجهير"
+
+msgid "Smooth"
+msgstr "سلس"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Treble boost"
+msgstr "تعزيز الحاد"
+
+msgid "Custom"
+msgstr "مخصّص"
+
+msgid "Noise control with one earbud"
+msgstr "التحكم في الضوضاء بسماعة أذن واحدة"
+
+msgid "Ambient level"
+msgstr "مستوى الصوت المحيط"
+
+msgid "Voice detect"
+msgstr "كشف الصوت"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "استئناف بعد"
+
+msgid "Pause when removed"
+msgstr "إيقاف مؤقت عند الخلع"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "كشف صفارة الإنذار"
+
+msgid "Ambient sound during calls"
+msgstr "الصوت المحيط أثناء المكالمات"
+
+msgid "Calls"
+msgstr "المكالمات"
+
+msgid "Seamless connection"
+msgstr "اتصال سلس"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Neck stretch reminder"
+msgstr "تذكير تمديد الرقبة"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Firmware"
@@ -3509,6 +3656,9 @@ msgstr "أمر غير مدعوم"
 
 msgid "Unsupported value"
 msgstr "قيمة غير مدعومة"
+
+msgid "Sound through"
+msgstr "الصوت عبر"
 
 msgid "Battery read rejected"
 msgstr "رُفضت قراءة البطارية"
@@ -3525,14 +3675,66 @@ msgstr "محيطي"
 msgid "Active noise filter"
 msgstr "مرشح الضوضاء النشط"
 
+msgid "Earbud battery"
+msgstr "بطارية سماعة الأذن"
+
 msgid "earbud"
 msgstr "سماعة أذن"
 
 msgid "Unknown codec"
 msgstr "مُرمِّز غير معروف"
 
+msgid "Automatic ear detection"
+msgstr "كشف الأذن تلقائيًا"
+
+msgid "Noise control with one AirPod"
+msgstr "التحكم في الضوضاء بسماعة AirPod واحدة"
+
+msgid "Swipe to change volume"
+msgstr "اسحب لتغيير مستوى الصوت"
+
+msgid "Personalized volume"
+msgstr "مستوى صوت مخصص"
+
+msgid "Conversation awareness"
+msgstr "الوعي بالحديث"
+
+msgid "Adaptive"
+msgstr "تكيّفي"
+
 msgid "Noise control"
 msgstr "التحكم في الضوضاء"
+
+msgid "Press speed"
+msgstr "سرعة الضغط"
+
+msgid "Default"
+msgstr "المبدئي"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "أبطأ"
+
+msgid "Slowest"
+msgstr "الأبطأ"
+
+msgid "Hold duration"
+msgstr "مدة الضغط"
+
+msgid "Shorter"
+msgstr "أقصر"
+
+msgid "Shortest"
+msgstr "الأقصر"
+
+msgid "Swipe length"
+msgstr "طول السحبة"
+
+msgid "Longer"
+msgstr "أطول"
+
+msgid "Longest"
+msgstr "الأطول"
 
 msgid "Adaptive reduction"
 msgstr "خفض تكيفي"
@@ -3543,11 +3745,85 @@ msgstr "إعداد غير مدعوم"
 msgid "Unknown control"
 msgstr "عنصر تحكم غير معروف"
 
+msgid "Quiet"
+msgstr "هادئ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Aware"
+msgstr "واعٍ"
+
 msgid "Listening mode"
 msgstr "وضع الاستماع"
 
+msgid "Never"
+msgstr "أبدًا"
+
+msgid "1 hour"
+msgstr "ساعة واحدة"
+
+msgid "Still"
+msgstr "ثابت"
+
+msgid "Voice prompts"
+msgstr "رسائل صوتية"
+
+msgid "Standby timer"
+msgstr "مؤقّت الاستعداد"
+
+msgid "Multipoint"
+msgstr "نقاط اتصال متعددة"
+
+msgid "Immersive audio"
+msgstr "صوت غامر"
+
+msgid "Touch controls"
+msgstr "عناصر تحكم باللمس"
+
+msgid "Single pinch"
+msgstr "ضغطة واحدة"
+
+msgid "Double pinch"
+msgstr "نقرة مزدوجة"
+
+msgid "Triple pinch"
+msgstr "نقرة ثلاثية"
+
+msgid "Pinch and hold"
+msgstr "اضغط واضغط"
+
+msgid "Double pinch during calls"
+msgstr "نقرة مزدوجة أثناء المكالمات"
+
+msgid "Hold during calls"
+msgstr "الضغط المطول أثناء المكالمات"
+
+msgid "Volume swipe"
+msgstr "سحب الصوت"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Gestures"
+msgstr "إيماءات"
+
+msgid "360 audio"
+msgstr "صوت محيطي 360"
+
+msgid "Head tracking"
+msgstr "تتبع الرأس"
+
+msgid "Voice boost"
+msgstr "تعزيز الصوت"
+
+msgid "Volume normalization"
+msgstr "تسوية مستوى الصوت"
+
 msgid "Ear tip fit"
 msgstr "ملاءمة طرف الأذن"
+
+msgid "Left fit"
+msgstr "ملاءمة اليسار"
+
+msgid "Right fit"
+msgstr "ملاءمة اليمين"
 
 msgid "Adjust tip"
 msgstr "ضبط الطرف"
@@ -3559,8 +3835,20 @@ msgstr "جيد"
 msgid "Test failed"
 msgstr "فشل الاختبار"
 
+msgid "Ring briefly"
+msgstr "رنّة قصيرة"
+
+msgid "Stop"
+msgstr "إيقاف"
+
 msgid "Find earbuds"
 msgstr "العثور على سماعات الأذن"
+
+msgid "Low latency"
+msgstr "زمن استجابة منخفض"
+
+msgid "Spatial audio"
+msgstr "صوت مكاني"
 
 msgid "Malformed GATT tree"
 msgstr "شجرة GATT غير سليمة البنية"
@@ -3611,6 +3899,15 @@ msgstr "بطارية الساعة"
 msgid "Speaker battery"
 msgstr "بطارية مكبر الصوت"
 
+msgid "Main"
+msgstr "عادي"
+
+msgid "Bass Boost"
+msgstr "رفع الجهير"
+
+msgid "Flat"
+msgstr "مسطح"
+
 msgid "Unknown preset"
 msgstr "إعداد مسبق غير معروف"
 
@@ -3620,11 +3917,23 @@ msgstr "معادل الصوت"
 msgid "Supported"
 msgstr "مدعوم"
 
+msgid "Ring"
+msgstr "رن"
+
 msgid "Find device"
 msgstr "العثور على الجهاز"
 
+msgid "Sync"
+msgstr "مزامنة"
+
 msgid "Watch time"
 msgstr "وقت الساعة"
+
+msgid "Model"
+msgstr "الطراز"
+
+msgid "Manufacturer"
+msgstr "المُصنِّع"
 
 msgid "HID++ request timed out"
 msgstr "انتهت مهلة طلب HID++"
@@ -3645,17 +3954,91 @@ msgstr "رُفضت قيمة DPI"
 msgid "Pointer DPI"
 msgstr "DPI المؤشر"
 
+msgid "Middle"
+msgstr "الوسطى"
+
+msgid "Forward"
+msgstr "إلى الأمام"
+
 msgid "Unavailable mapping"
 msgstr "التعيين غير متاح"
 
 msgid "Unsupported mapping"
 msgstr "تعيين غير مدعوم"
 
+msgid "Mouse buttons"
+msgstr "أزرار الفأرة"
+
+msgid "High-resolution scrolling"
+msgstr "تمرير عالي الدقة"
+
+msgid "Horizontal scrolling"
+msgstr "التمرير الأفقي"
+
+msgid "Multi-touch"
+msgstr "تحسس متعدد"
+
+msgid "Pressure"
+msgstr "ضغط"
+
+msgid "Volume keys"
+msgstr "مفاتيح الصوت"
+
+msgid "Playback keys"
+msgstr "مفاتيح التشغيل"
+
+msgid "Side buttons"
+msgstr "أزرار جانبية"
+
+msgid "Guide button"
+msgstr "زر المرشد"
+
+msgid "Stick clicks"
+msgstr "نقرات العصا"
+
+msgid "D-pad"
+msgstr "لوحة الاتجاهات"
+
+msgid "Analog triggers"
+msgstr "محفّزات تماثلية"
+
+msgid "Test"
+msgstr "اختبار"
+
 msgid "Vibration"
 msgstr "الاهتزاز"
 
+msgid "Axis sample"
+msgstr "عينة المحور"
+
 msgid "Input features"
 msgstr "ميزات الإدخال"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "أزرق"
+
+msgid "Mint"
+msgstr "نعناعي"
+
+msgid "Purple"
+msgstr "بنفسجي"
+
+msgid "Amber"
+msgstr "كهرماني"
+
+msgid "Red"
+msgstr "أحمر"
+
+msgid "Release"
+msgstr "حر"
+
+msgid "Light"
+msgstr "فاتح"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Firm"
+msgstr "صلب"
 
 msgid "Unsupported color"
 msgstr "لون غير مدعوم"
@@ -3672,11 +4055,17 @@ msgstr "ضبط شريط الإضاءة"
 msgid "Set trigger resistance"
 msgstr "ضبط مقاومة الزناد"
 
+msgid "Controller"
+msgstr "الوحدة"
+
 msgid "Invalid button order"
 msgstr "ترتيب الأزرار غير صالح"
 
 msgid "No buttons"
 msgstr "لا توجد أزرار"
+
+msgid "Swap"
+msgstr "تبديل"
 
 msgid "South and east buttons"
 msgstr "الزران الجنوبي والشرقي"
@@ -3689,6 +4078,9 @@ msgstr "حرر العصي قبل التوسيط"
 
 msgid "Release sticks first"
 msgstr "حرر العصي أولًا"
+
+msgid "Linux joystick applications"
+msgstr "تطبيقات عصا الألعاب في لينكس"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3727,8 +4119,18 @@ msgstr "لا يمكن تهيئة حلقة أحداث الصوت"
 msgid "Cannot initialize audio client"
 msgstr "لا يمكن تهيئة عميل الصوت"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "فشلت اتصال الصوت"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "لم يقر خادم الصوت هذا التغيير"
+
+msgid "No default audio input"
+msgstr "لا يوجد مدخل صوت افتراضي"
+
+msgid "No default audio output"
+msgstr "لا يوجد مخرج صوت افتراضي"
 
 msgid "PipeWire audio is unavailable"
 msgstr "صوت PipeWire غير متاح"
@@ -3769,12 +4171,21 @@ msgstr "لا يوجد جهاز صوت مطابق"
 msgid "Invalid BlueZ object list"
 msgstr "قائمة كائنات BlueZ غير صالحة"
 
+msgid "Low Bluetooth battery"
+msgstr "بطارية Bluetooth منخفضة"
+
+msgid "Bluetooth device"
+msgstr "جهاز Bluetooth"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth مغلق"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "شغّل Bluetooth قبل البحث"
+
+msgid "Scan cancelled"
+msgstr "أُلغي البحث"
 
 msgid "No pending pairing"
 msgstr "لا يوجد اقتران قيد الانتظار"
@@ -3872,6 +4283,15 @@ msgstr "اختفى وضع العرض"
 msgid "Invalid display orientation"
 msgstr "اتجاه العرض غير صالح"
 
+msgid "Output management ended"
+msgstr "انتهت إدارة المخارج"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "رفض مشغّل الشاشة هذا الوضع أو المقياس أو ضبط VRR"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "تغيّرت الشاشات أثناء التطبيق؛ حدّث وحاول مجددًا"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "أبلغ مساعد NVIDIA عن حالة غير مقروءة"
 
@@ -3890,6 +4310,9 @@ msgstr "لا يمكن ترميز عملية الطباعة"
 msgid "Invalid printing system response"
 msgstr "رد نظام الطباعة غير صالح"
 
+msgid "The broker reported an unreadable state"
+msgstr "أفاد الوسيط بحالة غير مقروءة"
+
 msgid "The RDS broker is not reachable"
 msgstr "لا يمكن الوصول إلى وسيط RDS"
 
@@ -3901,6 +4324,9 @@ msgstr "رد الوسيط كبير جدًا"
 
 msgid "The broker sent an unreadable reply"
 msgstr "أرسل الوسيط ردا غير مقروء"
+
+msgid "The broker refused the request"
+msgstr "رفض الوسيط الطلب"
 
 msgid "Unsupported broker operation"
 msgstr "عملية وسيط غير مدعومة"
@@ -3929,8 +4355,17 @@ msgstr "معرّف جلسة غير معروف"
 msgid "A user login session is required"
 msgstr "يلزم وجود جلسة تسجيل دخول للمستخدم"
 
+msgid "Invalid request"
+msgstr "طلب غير صالح"
+
+msgid "Unknown typed operation"
+msgstr "عملية مكتوبة غير معروفة"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "يوجد تغيير في خدمة Moonlight قيد التنفيذ بالفعل"
+
+msgid "Wolf did not become ready in time"
+msgstr "لم يصبح Wolf جاهزا في الوقت المحدد"
 
 msgid "Invalid monitor inventory"
 msgstr "جرد الشاشة غير صالح"
@@ -3971,6 +4406,11 @@ msgstr "حالة الطباعة غير صالحة"
 msgid "Invalid NVIDIA state"
 msgstr "حالة NVIDIA غير صالحة"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr "سطوع الشاشة الخارجية غير متاح. يلزم وجود جلسة محلية نشطة ودعم DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "حالة التمهيد غير صالحة"
 
@@ -3995,6 +4435,9 @@ msgstr "إدارة المخرجات غير متاحة"
 msgid "Pila supports SDR output only"
 msgstr "يدعم Pila مخرج SDR فقط"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "أُغلق التطبيق الطالب؛ وتراجع تغيير الشاشة"
+
 msgid "Output management disappeared"
 msgstr "اختفت إدارة المخرجات"
 
@@ -4018,6 +4461,15 @@ msgstr "تتجاوز خلفية سطح المكتب حد الذاكرة البا
 
 msgid "Wallpaper worker failed"
 msgstr "فشل عامل خلفية سطح المكتب"
+
+msgid "Enter the PIN shown on the device"
+msgstr "أدخل الرمز السري الظاهر على الجهاز"
+
+msgid "Enter the six-digit passkey"
+msgstr "أدخل مفتاح المرور المكون من ستة أرقام"
+
+msgid "Allow this device to pair?"
+msgstr "السماح لهذا الجهاز بالإقران؟"
 
 msgid "Pairing request expired"
 msgstr "انتهت مهلة طلب الاقتران"
@@ -4107,6 +4559,25 @@ msgstr "التاريخ غير متاح"
 msgid "Time unavailable"
 msgstr "الوقت غير متاح"
 
+msgid "Could not save the received file"
+msgstr "تعذّر حفظ الملف المستلم"
+
+msgid "Not accepting this file"
+msgstr "لا يتم قبول هذا الملف"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "طلب ملف Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "افتح Bluetooth لقبول الملف أو رفضه."
+
+msgid "File transfer complete"
+msgstr "اكتمل نقل الملف"
+
+msgid "File transfer failed"
+msgstr "فشلت نقل الملف"
+
 msgid "Unknown sender"
 msgstr "مرسل غير معروف"
 
@@ -4188,6 +4659,9 @@ msgstr "مطابق النوافذ مفقود"
 msgid "unsupported decoration"
 msgstr "زخرفة غير مدعومة"
 
+msgid "Invalid Settings reply"
+msgstr "ردّ غير صالح من الإعدادات"
+
 msgid "Invalid system response"
 msgstr "رد النظام غير صالح"
 
@@ -4205,6 +4679,9 @@ msgstr "قائمة تقنيات ConnMan غير صالحة"
 
 msgid "Invalid ConnMan connection list"
 msgstr "قائمة اتصالات ConnMan غير صالحة"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "لا يتوفر جهاز لاسلكي. تحقق من مفتاح العتاد أو البرنامج الثابت."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "شغّل Wi-Fi قبل البحث"
@@ -4241,10 +4718,54 @@ msgstr "ConnMan غير متوفر"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "لم يُعثر على الشبكة المخفية. تحقق من اسمها وإشارتها وحالة اللاسلكي ثم أعد البحث."
+msgstr ""
+"لم يُعثر على الشبكة المخفية. تحقق من اسمها وإشارتها وحالة اللاسلكي ثم أعد "
+"البحث."
 
 msgid "VPN is unavailable"
 msgstr "VPN غير متوفر"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · اتصال محدود"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "جارٍ الاتصال بـ {name}"
+
+msgid "Audio unavailable"
+msgstr "الصوت غير متاح"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "الصوت"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "مستوى الصوت {volume}٪"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "البطارية {percent}٪ · قيد الشحن"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "البطارية {percent}٪ · قيد التفريغ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "البطارية {percent}٪ · مشحونة بالكامل"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "البطارية {percent}٪ · لا تشحن"
+
+msgid "Battery level unavailable"
+msgstr "مستوى البطارية غير متاح"
 
 msgid "Incomplete split"
 msgstr "تقسيم غير مكتمل"
@@ -4260,6 +4781,31 @@ msgstr "يمكن أن يحتوي التخطيط على 12 بلاطة كحد أق
 
 msgid "Unexpected extra tiles"
 msgstr "بلاطات إضافية غير متوقعة"
+
+msgid "Halves"
+msgstr "نصفان"
+
+msgid "Wide left"
+msgstr "واسع يسار"
+
+msgid "Wide right"
+msgstr "أعلى يمين"
+
+msgid "Thirds"
+msgstr "أثلاث"
+
+msgid "Focus"
+msgstr "التركيز"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "الطابعات"
+
+msgid "Stacked right"
+msgstr "مكدس يمين"
+
+msgid "Stacked left"
+msgstr "الافتراضي للخلفية"
 
 msgid "Invalid activation sensitivity"
 msgstr "حساسية التنشيط غير صالحة"
@@ -4409,11 +4955,41 @@ msgstr "ليس إجراء VPN"
 msgid "Boot configuration is busy"
 msgstr "إعداد التمهيد مشغول"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "لم يُعثر على قسم الإقلاع، أو أنه مُثبّت للقراءة فقط"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "تتعارض مدخلات الإقلاع بشأن ضبط التخفيف"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "لا تذكر مدخلات الإقلاع تخفيفات المعالج"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "بدأت النواة العاملة بدون إعداد تخفيف"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "تتعارض مدخلات الإقلاع بشأن قائمة الإقلاع"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "كُتبت خيارات الإقلاع قبل إمكانية إخفاء القائمة"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "لا تسجّل مدخلات الإقلاع ضبط قائمة الإقلاع"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "لم تُعثر على مدخلات تمهيد في قسم التمهيد"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "لم يقبل الجهاز عملية النقل"
+
 msgid "This boot loader has no menu to show"
 msgstr "لا يملك برنامج التمهيد هذا قائمة لعرضها"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "لم يقبل الجهاز عملية النقل"
+
+msgid "The boot partition is missing"
+msgstr "قسم الإقلاع مفقود"
 
 msgid "Monitor worker is unavailable"
 msgstr "عامل الشاشة غير متاح"
@@ -4430,6 +5006,9 @@ msgstr "فشل عامل الشاشة"
 msgid "Invalid monitor worker response"
 msgstr "رد عامل الشاشة غير صالح"
 
+msgid "The monitor did not respond in time"
+msgstr "لم تستجب الشاشة في الوقت المحدد"
+
 msgid "Monitor hardware access requires root"
 msgstr "الوصول إلى عتاد الشاشة يتطلب صلاحيات root"
 
@@ -4438,6 +5017,11 @@ msgstr "طلب الشاشة غير صالح"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "أعادت الشاشة نطاق سطوع غير صالح"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "لم يُرجع الشاشة قائمة كاملة بالقدرات. تُفحص عناصر التحكم الشائعة مباشرة."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "لا توفّر الشاشة عنصر تحكم قابل للكتابة لهذه الميزة"
@@ -4465,6 +5049,9 @@ msgstr "هناك عملية لبرنامج التشغيل قيد التنفيذ 
 
 msgid "PC setup is not pending"
 msgstr "إعداد PC غير معلّق"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "تعذّرت قراءة الملف الشخصي للشاشة"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "يتطلب تجهيز initramfs لـ NVIDIA صلاحيات root على x86_64"
@@ -4496,11 +5083,26 @@ msgstr "لا تبدو مدخلات الإقلاع كتكوين UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "لم يُنتج مولّد قائمة التمهيد أي مدخلات"
 
+msgid "The package database is unreadable"
+msgstr "قاعدة بيانات الحزم غير مقروءة"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "تعذّر العثور على مدخل التمهيد NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "تحتوي مدخلات التمهيد في NVIDIA على هدف غير صالح لفتح قفل GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "وحدة فك قفل معالجة الرسوميات غير نشطة"
+
+msgid "The GPU unlock module did not load"
+msgstr "لم يُحمَّل وحدة فك قفل معالجة الرسوميات"
+
+msgid "The kernel log could not be read"
+msgstr "تعذّرت قراءة مدخلات الإقلاع."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "لم يُبلغ النواة عن فك قفل لهذه المعالجة"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "لا توجد قاعدة تفويض محددة لهذه العملية"
@@ -4510,6 +5112,9 @@ msgstr "رُفض تفويض المدير أو أُلغي"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "يجب تنشيط خدمة النظام عبر D-Bus بصلاحيات root"
+
+msgid "Request too large or service busy"
+msgstr "الطلب كبير جدًا"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "عطّل الوقت التلقائي قبل ضبط الساعة"
@@ -4529,6 +5134,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "عملية غير معروفة"
+
+msgid "System worker failed"
+msgstr "فشل عامل النظام"
 
 msgid "Choose an installed IANA timezone"
 msgstr "اختر منطقة زمنية IANA مثبتة"
@@ -4703,6 +5311,9 @@ msgstr "تشغيل أو إيقاف Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "يلزم الحصول على تفويض لتشغيل Bluetooth أو إيقافه"
+
+#~ msgid "Service "
+#~ msgstr "إيقاف الخدمة"
 
 #~ msgid "Add Device…"
 #~ msgstr "إضافة جهاز…"

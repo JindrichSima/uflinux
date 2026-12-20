@@ -73,6 +73,9 @@ msgstr "UEFI mainīgie nav pieejami"
 msgid "Preparing storage"
 msgstr "Krātuves sagatavošana"
 
+msgid "Invalid home path"
+msgstr "Nederīgs mājas direktorijas ceļš"
+
 msgid "Invalid target path"
 msgstr "Nederīgs mērķa ceļš"
 
@@ -232,6 +235,9 @@ msgstr "Nederīga parole"
 
 msgid "Could not inspect disks."
 msgstr "Nevarēja pārbaudīt diskus."
+
+msgid "Incompatible installer backend"
+msgstr "Nesaderīga instalētāja aizmugures daļa"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalācija neizdevās. Mērķis var būt nepilnīgs."
@@ -981,6 +987,9 @@ msgstr ""
 "Pēc saglabāšanas noskenējiet un savienojieties, izmantojot savienojumu "
 "sarakstu. ConnMan pārvaldīs savienojumu; iwd lasa aizsargāto profilu."
 
+msgid "Invalid Settings reply"
+msgstr "Nederīga iestatījumu atbilde"
+
 msgid "Cannot encode system operation"
 msgstr "Konfigurāciju nevar nolasīt"
 
@@ -1001,6 +1010,11 @@ msgstr "Nederīgs VPN savienojumu saraksts"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Nederīgs VPN savienojumu saraksts"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nav pieejama Wi-Fi ierīce. Pārbaudiet aparatūras slēdzi vai "
+"programmaparatūru."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Pirms meklēšanas ieslēdziet Wi-Fi"
@@ -1032,6 +1046,51 @@ msgstr "Nevienam pievienotajam displejam nav lietojama režīma"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Logu atstatumiem ir jābūt no 0 līdz 128 pikseļiem"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth pakalpojumu meklēšanai ir nepieciešams sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth ierīce vairs nav pieejama"
+
+msgid "Device did not advertise a control channel"
+msgstr "Ierīce neapstiprināja izmaiņu."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth nav pieejams"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth nav pieejams"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth ierīce vairs nav pieejama"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Iestāja laika ierobežojums, gaidot ierīces atbildi"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nav atpazītas ierīces atbildes"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth nav pieejams"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Neatbalstīta Bluetooth vadīkla"
+
+msgid "Device control channel is busy"
+msgstr "Ierīces vadība noildza"
+
+msgid "Could not connect to the device control channel"
+msgstr "Neizdevās izveidot savienojumu ar ierīces vadības kanālu"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Iestāja laika ierobežojums, gaidot austiņu stāvokli"
+
+msgid "No valid earbud status received"
+msgstr "Netika saņemts derīgs austiņu stāvoklis"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Ierīce neapstiprināja izmaiņu."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Izvēlieties enerģijas taupīšanu, līdzsvarotu vai ražīguma režīmu"
 
@@ -1044,16 +1103,65 @@ msgstr "Izvēlieties startēšanas izvēlnes rādīšanu vai slēpšanu"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Parametrā boot_menu izvēlieties menu vai hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Startēšanas konfigurācija ir aizņemta"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nav pieejams"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Slēpts tīkls nav atrasts. Pārbaudiet tā nosaukumu, signālu un radio stāvokli, tad meklējiet vēlreiz."
+msgstr ""
+"Slēpts tīkls nav atrasts. Pārbaudiet tā nosaukumu, signālu un radio "
+"stāvokli, tad meklējiet vēlreiz."
 
 msgid "VPN is unavailable"
 msgstr "Skaņa nav pieejama"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · ierobežots savienojums"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Pievienojas {name}"
+
+msgid "Audio unavailable"
+msgstr "Skaņa nav pieejama"
+
+msgid "Sound muted"
+msgstr "Skaņa"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Skaļums {volume}%"
+
+msgid "External power"
+msgstr "Ārējā barošana"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Akumulators {percent}% · tiek uzlādēts"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Akumulators {percent}% · tiek izlādēts"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Akumulators {percent}% · pilnībā uzlādēts"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Akumulators {percent}% · nelādējas"
+
+msgid "Battery level unavailable"
+msgstr "Akumulatora līmenis nav pieejams"
 
 msgid "Incomplete split"
 msgstr "Nepilnīgs sadalījums"
@@ -1069,6 +1177,30 @@ msgstr "Izkārtjumā var būt ne vairāk kā 12 flīzes"
 
 msgid "Unexpected extra tiles"
 msgstr "Negaidītas papildu flīzes"
+
+msgid "Halves"
+msgstr "Puses"
+
+msgid "Wide left"
+msgstr "Plats pa kreisi"
+
+msgid "Wide right"
+msgstr "Augšējais labais"
+
+msgid "Thirds"
+msgstr "Trešdaļas"
+
+msgid "Focus"
+msgstr "Fokuss"
+
+msgid "Quarters"
+msgstr "Printeri"
+
+msgid "Stacked right"
+msgstr "Sakārtots pa labi"
+
+msgid "Stacked left"
+msgstr "Aizmugures daļas noklusējums"
 
 msgid "Invalid activation sensitivity"
 msgstr "Nederīga aktivizēšanas jutība"
@@ -1223,11 +1355,42 @@ msgstr "Nav VPN darbība"
 msgid "Boot configuration is busy"
 msgstr "Startēšanas konfigurācija ir aizņemta"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Starta nodalījums nav atrasts, vai arī tas ir pieslēgts tikai lasīšanai"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Ieraksti par mīkstinājuma iestatījumu nesakrīt"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Ieraksti nemina CPU mīkstinājumus"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Darbojošais kodols tika startēts bez mācināšanas iestatījuma"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Ieraksti par palaišanas izvēlni nesakrīt"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Starta ieraksti tika rakstīti, pirms izvēlne varēja tikt paslēpta"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Ieraksti neieraksta palaišanas izvēlnes iestatījumu"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Startēšanas nodalījumā nav atrasts neviens startēšanas ieraksts"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Ierīce nepieņēma pārsūtīšanu"
+
 msgid "This boot loader has no menu to show"
 msgstr "Šajā startētājprogrammā nav menu ko rādīt"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Ierīce nepieņēma pārsūtīšanu"
+
+msgid "The boot partition is missing"
+msgstr "Trūkst palaišanas nodalījuma"
 
 msgid "Monitor worker is unavailable"
 msgstr "Monitora fona process neizdevās"
@@ -1244,6 +1407,9 @@ msgstr "Monitora fona process neizdevās"
 msgid "Invalid monitor worker response"
 msgstr "Nederīga autentifikācijas atbilde"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitoris neatbildēja laikā"
+
 msgid "Monitor hardware access requires root"
 msgstr "Piekļuvei monitora aparatūrai ir nepieciešams root"
 
@@ -1252,6 +1418,13 @@ msgstr "Nederīgs režīms"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitors atgrieza nederīgu spilgtuma diapazonu"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitoris neatdeva pilnu iespēju sarakstu. Ierastās vadīklas tiek "
+"pārbaudītas tieši."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitoram šai funkcijai nav rakstāmas vadīklas"
@@ -1279,6 +1452,9 @@ msgstr "Iestatījumu serviss jau darbojas"
 
 msgid "PC setup is not pending"
 msgstr "Datora iestatīšana nav gaidāma"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Neizdevās nolasīt monitora profilu"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs sagatavošanai uz x86_64 ir nepieciešams root"
@@ -1310,11 +1486,26 @@ msgstr "Startēšanas ieraksti neizskatās pēc UFlinux konfigurācijas"
 msgid "The boot menu generator produced no entries"
 msgstr "Startēšanas izvēlnes ģenerators neizveidoja nevienu ierakstu"
 
+msgid "The package database is unreadable"
+msgstr "Pakotņu datubāze nav nolasāma"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nevarēja atrast NVIDIA Standard startēšanas ierakstu"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA startēšanas ierakstos ir nederīgs GPU atbloķēšanas mērķis"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU atbloķēšanas modulis nav aktīvs"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU atbloķēšanas modulis netika ielādēts"
+
+msgid "The kernel log could not be read"
+msgstr "Neizdevās nolasīt startēšanas ierakstus."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kodols nepaziņoja par šī GPU atbloķēšanu"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Šai darbībai nav definēts atļaujas noteikums"
@@ -1324,6 +1515,15 @@ msgstr "Administratora atļauja noraidīta vai atcelta"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistēmas serviss ir jāaktivizē ar D-Bus kā root"
+
+msgid "Invalid request"
+msgstr "Nederīgs pieprasījums"
+
+msgid "Request too large or service busy"
+msgstr "Pārāk liels pieprasījums"
+
+msgid "Unknown typed operation"
+msgstr "Nezināma ievadīta darbība"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Pirms pulksteja iestatīšanas izslēdziet automātisko laiku"
@@ -1343,6 +1543,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Nezināma darbība"
+
+msgid "System worker failed"
+msgstr "Sistēmas process neizdevās"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Izvēlieties instalēto IANA laika joslu"
@@ -1454,9 +1657,6 @@ msgstr "Instalēt UFlinux šajā datorā"
 
 #~ msgid "Refresh"
 #~ msgstr "Atsvaidzināt"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Dibinājuma sadaļai ir jābūt FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC ir nepieciešama PReP dibinājuma sadaļa"

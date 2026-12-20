@@ -73,6 +73,9 @@ msgstr "UEFI varyablen yo pa disponib"
 msgid "Preparing storage"
 msgstr "Qed nippreparaw l-ħażna"
 
+msgid "Invalid home path"
+msgstr "Adras n uxxam mačči d ameɣtu"
+
 msgid "Invalid target path"
 msgstr "Chemin sib ki pa valab"
 
@@ -232,6 +235,9 @@ msgstr "Hashtag mhux valid"
 
 msgid "Could not inspect disks."
 msgstr "Impossiblе d'inspecter les disques."
+
+msgid "Incompatible installer backend"
+msgstr "Backend n umsebded ur yemṭaḥ ara"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "L'installation a échoué. La cible peut être incomplète."
@@ -975,6 +981,9 @@ msgstr ""
 "Wara li tħalli, skennja u konnettja bl-użu tal-lista tal-konnessjonijiet. "
 "ConnMan se jġib ruħu mal-konnessjoni; iwd jaqra l-profil protett."
 
+msgid "Invalid Settings reply"
+msgstr "Tiririt n izerfan mačči d tameɣtut"
+
 msgid "Cannot encode system operation"
 msgstr "Ur nezmir ara ad neɣreḍ aseɣwer"
 
@@ -995,6 +1004,11 @@ msgstr "Uccuḍen n tuqqnawin VPN mačči d ahwyan"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Uccuḍen n tuqqnawin VPN mačči d ahwyan"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Ula d yiwen n yifeccik Wi-Fi ur yelli ara. Senqed sbel n hardware neɣ "
+"firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Rmu Wi-Fi uqbel anadi"
@@ -1026,6 +1040,51 @@ msgstr "Ula d yiwen n wekkid yeqqnen ur yesɛi ara askar yettwasxdamen"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Iɣbel gar yiswafen ilaq ad yili ger 0 ar 128 n yikilaten"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Anadi n wuɣlanen Bluetooth yesra sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Ibnek n uBluetooth ulac-it tura"
+
+msgid "Device did not advertise a control channel"
+msgstr "Ibnek ur isentem ara asenfal."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Ulac Bluetooth"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Ulac Bluetooth"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Ibnek n uBluetooth ulac-it tura"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Akwud n uḥsab i tramt n yifeccik yemmed"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ulac tiririt n ubnek yettwasnen"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Ulac Bluetooth"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Anagen n uBluetooth ur yettalleɣ ara"
+
+msgid "Device control channel is busy"
+msgstr "Akud n yisenkaden n ubnek ifuk"
+
+msgid "Could not connect to the device control channel"
+msgstr "Ur nezmir ara ad nɛeṭṭef afidi n ulawi n yifeccik"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Akwud n uḥsab i waddad n yikeččwen yemmed"
+
+msgid "No valid earbud status received"
+msgstr "Ur yewwiḍ ara waddad n yikeččwen"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Ibnek ur isentem ara asenfal."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Fren aḥraz n tezmert, ameskan neɣ tarira"
 
@@ -1038,16 +1097,65 @@ msgstr "Fren seknud neɣ ffer menu n usebdadu"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Fren menu neɣ hidden i boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Iɣewwaren n usebdadu n uɛebbiɛel"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ulac"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Xarab umuffar ulac-it. Senkey isem-is, asignal d waddad n urradyu, seld ɛawed anadi."
+msgstr ""
+"Xarab umuffar ulac-it. Senkey isem-is, asignal d waddad n urradyu, seld "
+"ɛawed anadi."
 
 msgid "VPN is unavailable"
 msgstr "Ulac imeslawen"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · amḍil n tuqqna yettwamḍil"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Nettuqqna ɣer {name}"
+
+msgid "Audio unavailable"
+msgstr "Ula d ameslaw yella"
+
+msgid "Sound muted"
+msgstr "Imesli"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volume {volume}%"
+
+msgid "External power"
+msgstr "Enerġija esterna"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Tabatrimt {percent}% · tettawa"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Tabatrimt {percent}% · yettneḥfa"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Tabatrimt {percent}% · temleḥ d war"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Tabatrimt {percent}% · ur tettawa ara"
+
+msgid "Battery level unavailable"
+msgstr "Ula d awan n bṭiri yellin"
 
 msgid "Incomplete split"
 msgstr "Abḍi ur ikemmla ara"
@@ -1063,6 +1171,30 @@ msgstr "Agzum ur yezmir ara ad yesɛu ugar n 12 n tsfiftin"
 
 msgid "Unexpected extra tiles"
 msgstr "Tsfiftin-nniḍen yettwarnan ur d-tettwalin ara"
+
+msgid "Halves"
+msgstr "Imẓen"
+
+msgid "Wide left"
+msgstr "Aweṛiḍ zelmaḍ"
+
+msgid "Wide right"
+msgstr "Asawen ɣer uyeffus"
+
+msgid "Thirds"
+msgstr "Kraḍ imẓen"
+
+msgid "Focus"
+msgstr "Tiswi"
+
+msgid "Quarters"
+msgstr "Tisaggazin"
+
+msgid "Stacked right"
+msgstr "Yebdedd ɣer yeffus"
+
+msgid "Stacked left"
+msgstr "Predefinit tal-backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Tifattist n usemdu mačči d ahwyan"
@@ -1214,11 +1346,41 @@ msgstr "Mačči d ighawas VPN"
 msgid "Boot configuration is busy"
 msgstr "Iɣewwaren n usebdadu n uɛebbiɛel"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Tabanurt n umeddaḥ ur tufiḍ ara, neɣ tettwaseḍḍef s teqrayt kan"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Inekcamen n unekcum mraran ɣef uɣewwar n imitigasen"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Inekcamen n unekcum ur dtakaren ara imitigasen n CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Tawla teddan tettwabded s war isefka n ttemʣit"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Inekcamen n unekcum mraran ɣef umenu n unekcum"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Irekmani n umeddaḥ unadin aya send n usefreq n umuɣ"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Inekcamen n unekcum ur ttseklesen ara aɣewwar n umenu n unekcum"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ulac yizmagen n usebdadu ɣef uḥric n usebdadu"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Ibnek ur iqbil ara anisfel"
+
 msgid "This boot loader has no menu to show"
 msgstr "Umunef n usebdadu-a ur yesɛi menu i yellan"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Ibnek ur iqbil ara anisfel"
+
+msgid "The boot partition is missing"
+msgstr "Tabanektit n unekcum tulac"
 
 msgid "Monitor worker is unavailable"
 msgstr "Imahel n wmonitur yeccew"
@@ -1235,6 +1397,9 @@ msgstr "Imahel n wmonitur yeccew"
 msgid "Invalid monitor worker response"
 msgstr "Tarast n usesteb mačči d ahwyan"
 
+msgid "The monitor did not respond in time"
+msgstr "Aniyyaf n wunig yrefed aya, akkid neɣ aɣewwar VRR"
+
 msgid "Monitor hardware access requires root"
 msgstr "Menuṭ n monitur yesra root"
 
@@ -1243,6 +1408,13 @@ msgstr "Aswir d arameɣtu"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Umonitur yuɣal-d afaz n tafat arhwant"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Moniṭur ur d-yuɣal ara tabdart n tfukiyin. Inaḍen iliqen ttwaqaddren s "
+"talqit."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Umonitur ur d-ifek ara aɛeggen i tzemren ad ttwarin i tfella-a"
@@ -1270,6 +1442,9 @@ msgstr "Taddadut n yigmaḍen teddu yakan"
 
 msgid "PC setup is not pending"
 msgstr "Iselaken n useqdec n UMSUL ulac-iten"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Ur nezmir ara ad neldi amaɣnu n ugdil"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Awehhi n NVIDIA initramfs yesra root ɣef x86_64"
@@ -1301,11 +1476,26 @@ msgstr "Inekcam n usekker mačči d aɣewwaren n UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Aselkaid n umenu n usebdadu ur d-yefki ayen"
 
+msgid "The package database is unreadable"
+msgstr "Taffa n isefka n yipakicen ur tezri ara"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ur d-naf ara azamul n usebdadu NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Izmagen n usebdadu NVIDIA sɛan tameṭṭut n usewḥel n GPU tarhwant"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Amudul n userreḥ GPU ur yeddim ara"
+
+msgid "The GPU unlock module did not load"
+msgstr "Amudul n userreḥ GPU ur yettuwwiḍ"
+
+msgid "The kernel log could not be read"
+msgstr "Ur nezmir ara ad neɣreḍ inekcam n usekker."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Tawla ur d-tini ara userreḥ i u-GPU-a"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ula d yiwen n ungal n usireg ur yettwamlen i tmahilt-a"
@@ -1315,6 +1505,15 @@ msgstr "Asuref n unehhar yugi neɣ yefay"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Taddadut n unagraw ilaq ad d-ttwaked s D-Bus am root"
+
+msgid "Invalid request"
+msgstr "Isuḥaf mačči d ameɣtu"
+
+msgid "Request too large or service busy"
+msgstr "Demande trop grande"
+
+msgid "Unknown typed operation"
+msgstr "Tigawt yettwagaznen yettwassen"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Sens aḥric awurman n wakud send amesway n tensa"
@@ -1334,6 +1533,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Amahil ur netussin ara"
+
+msgid "System worker failed"
+msgstr "Amahil n unagraw yerri"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Fren tama n wakud IANA id-yusan"
@@ -1444,9 +1646,6 @@ msgstr "Čaf UFlinux fuq kompjuter hawn"
 
 #~ msgid "Refresh"
 #~ msgstr "Smiren"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Il-partizzjoni tal-boot irid tkun FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC jeħtieġ partizzjoni tal-boot PReP"

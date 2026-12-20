@@ -1,4 +1,5 @@
 """Exercise read-only root mount transfers with the real Linux mount syscalls."""
+import functools
 import os
 from pathlib import Path
 import shutil
@@ -11,9 +12,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import builder
 
 
+@functools.lru_cache(maxsize=1)
+def unshare_maps_uids() -> bool:
+    """Whether `unshare --map-auto` works here. A minimal Alpine image installs BusyBox's applet at
+    the same path, and that one rejects the option with a usage message, which the assertion below
+    would read as a build failure rather than as a host without util-linux."""
+    return subprocess.run(
+        ["unshare", "--user", "--map-auto", "--map-root-user", "/bin/true"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
+
 @unittest.skipUnless(os.environ.get("UFLINUX_TEST_MOUNT_HANDOFF")
-                     and shutil.which("bwrap") and shutil.which("unshare"),
-                     "requires user namespaces, bwrap and UFLINUX_TEST_MOUNT_HANDOFF=1")
+                     and shutil.which("bwrap") and shutil.which("unshare")
+                     and unshare_maps_uids(),
+                     "requires user namespaces, bwrap, an unshare that supports --map-auto and "
+                     "UFLINUX_TEST_MOUNT_HANDOFF=1")
 class MountHandoffTests(unittest.TestCase):
     def test_runtime_mounts_move_into_a_read_only_root_snapshot(self):
         with tempfile.TemporaryDirectory() as temporary:

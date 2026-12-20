@@ -620,6 +620,9 @@ msgstr "소프트웨어"
 msgid "Graphics"
 msgstr "그래픽"
 
+msgid "Distribution"
+msgstr "분포"
+
 msgid "Distribution version"
 msgstr "배포판 버전"
 
@@ -1257,6 +1260,51 @@ msgstr "설정 검색"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "창 간격은 0에서 128픽셀 사이여야 합니다"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth 서비스 검색에는 sdptool이 필요합니다"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth 장치를 더 이상 사용할 수 없습니다"
+
+msgid "Device did not advertise a control channel"
+msgstr "장치가 변경을 확인하지 않았습니다."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth를 사용할 수 없습니다"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth를 사용할 수 없습니다"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth 장치를 더 이상 사용할 수 없습니다"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "기기 응답 대기 시간 초과"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "인식된 장치 응답이 없습니다"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth를 사용할 수 없습니다"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "지원되지 않는 Bluetooth 제어입니다"
+
+msgid "Device control channel is busy"
+msgstr "장치 제어 시간이 초과되었습니다"
+
+msgid "Could not connect to the device control channel"
+msgstr "기기 제어 채널에 연결할 수 없습니다"
+
+msgid "Timed out waiting for earbud status"
+msgstr "이어버드 상태 대기 시간 초과"
+
+msgid "No valid earbud status received"
+msgstr "올바른 이어버드 상태를 받지 못했습니다"
+
+msgid "Earbuds did not confirm the change"
+msgstr "장치가 변경을 확인하지 않았습니다."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1384,6 +1432,9 @@ msgstr "부팅 메뉴 표시 또는 숨김을 선택하십시오"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu에 menu 또는 hidden을 선택하십시오"
 
+msgid "Boot configuration has not been read yet"
+msgstr "부팅 설정이 사용 중입니다"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "다시 시작"
@@ -1393,6 +1444,9 @@ msgstr "종료"
 
 msgid "Cannot encode system operation"
 msgstr "시스템 작업을 인코딩할 수 없습니다"
+
+msgid "Invalid system reply"
+msgstr "시스템 응답이 잘못됨"
 
 msgid "This Computer"
 msgstr "내 컴퓨터"
@@ -1430,14 +1484,23 @@ msgstr "오픈독문트 프레젠테이션"
 msgid "Request too large"
 msgstr "요청이 너무 큼"
 
+msgid "Invalid typed system request"
+msgstr "잘못된 입력 시스템 요청"
+
 msgid "Missing value"
 msgstr "값 누락"
+
+msgid "Invalid value"
+msgstr "잘못된 값"
 
 msgid "Choose on or off"
 msgstr "켜기 또는 끄기 선택"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth 장치 경로 지정"
+
+msgid "Invalid state"
+msgstr "잘못된 상태"
 
 msgid "Missing control"
 msgstr "컨트롤 누락"
@@ -1458,6 +1521,9 @@ msgstr "사용법: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "사용법: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "잘못된 입력 요청"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1471,6 +1537,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "사용자 D-Bus 세션이 없습니다"
+
+msgid "Applications could not be loaded"
+msgstr "프로그램을 로드할 수 없습니다"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3327,8 +3396,14 @@ msgstr "소스가 저메모리 미리보기 제한을 초과했습니다"
 msgid "Unsupported capture format"
 msgstr "지원되지 않는 캡처 형식"
 
+msgid "Capture stopped"
+msgstr "캡처 중지됨"
+
 msgid "Cannot allocate capture buffer"
 msgstr "캡처 버퍼를 할당할 수 없습니다"
+
+msgid "Capture failed"
+msgstr "캡처 실패"
 
 msgid "Cannot map capture buffer"
 msgstr "캡처 버퍼를 매핑할 수 없습니다"
@@ -3391,9 +3466,6 @@ msgstr "작업 표시줄에 고정"
 
 msgid "Open containing folder"
 msgstr "포함된 폴더 열기"
-
-msgid "Applications could not be loaded"
-msgstr "프로그램을 로드할 수 없습니다"
 
 msgid "Searching…"
 msgstr "검색하는 중…"
@@ -3471,6 +3543,21 @@ msgstr "세션 관리자를 사용할 수 없습니다"
 msgid "Action could not be completed"
 msgstr "작업을 완료할 수 없습니다"
 
+msgid "Bass Up"
+msgstr "저음 올림"
+
+msgid "Bass Off"
+msgstr "저음 끔"
+
+msgid "Voice"
+msgstr "음성"
+
+msgid "Heavy"
+msgstr "무겁게"
+
+msgid "Classic"
+msgstr "클래식"
+
 msgid "Invalid address"
 msgstr "주소가 잘못되었습니다"
 
@@ -3483,6 +3570,65 @@ msgstr "일치하는 Samsung 메시지가 없습니다"
 msgid "No recognized device response"
 msgstr "인식된 장치 응답이 없습니다"
 
+msgid "Left"
+msgstr "왼쪽"
+
+msgid "Right"
+msgstr "오른쪽"
+
+msgid "Case"
+msgstr "케이스"
+
+msgid "Bass boost"
+msgstr "저음 부스트"
+
+msgid "Smooth"
+msgstr "부드러움"
+
+msgid "Clear"
+msgstr "선명"
+
+msgid "Treble boost"
+msgstr "고음 부스트"
+
+msgid "Custom"
+msgstr "사용자 지정"
+
+msgid "Noise control with one earbud"
+msgstr "이어버드 한쪽 소음 제어"
+
+msgid "Ambient level"
+msgstr "주변 소리 수준"
+
+msgid "Voice detect"
+msgstr "음성 감지"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "다음 후에 재개"
+
+msgid "Pause when removed"
+msgstr "분리 시 일시정지"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "사이렌 감지"
+
+msgid "Ambient sound during calls"
+msgstr "통화 중 주변 소리"
+
+msgid "Calls"
+msgstr "통화"
+
+msgid "Seamless connection"
+msgstr "부드러운 연결"
+
+msgid "General"
+msgstr "일반"
+
+msgid "Neck stretch reminder"
+msgstr "목 스트레칭 알림"
+
 msgid "Firmware"
 msgstr "펌웨어"
 
@@ -3494,6 +3640,9 @@ msgstr "지원되지 않는 명령입니다"
 
 msgid "Unsupported value"
 msgstr "지원되지 않는 값입니다"
+
+msgid "Sound through"
+msgstr "오디오 출력 경로"
 
 msgid "Battery read rejected"
 msgstr "배터리 정보 읽기가 거부되었습니다"
@@ -3510,14 +3659,66 @@ msgstr "주변 소리"
 msgid "Active noise filter"
 msgstr "액티브 노이즈 필터"
 
+msgid "Earbud battery"
+msgstr "이어버터리 배터리"
+
 msgid "earbud"
 msgstr "이어버드"
 
 msgid "Unknown codec"
 msgstr "알 수 없는 코덱입니다"
 
+msgid "Automatic ear detection"
+msgstr "귀 자동 감지"
+
+msgid "Noise control with one AirPod"
+msgstr "AirPod 한쪽 소음 제어"
+
+msgid "Swipe to change volume"
+msgstr "쓸어서 볼륨 변경"
+
+msgid "Personalized volume"
+msgstr "개인 볼륨"
+
+msgid "Conversation awareness"
+msgstr "대화 감지"
+
+msgid "Adaptive"
+msgstr "적응형"
+
 msgid "Noise control"
 msgstr "소음 제어"
+
+msgid "Press speed"
+msgstr "누르기 속도"
+
+msgid "Default"
+msgstr "기본값"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "느리게"
+
+msgid "Slowest"
+msgstr "가장 느림"
+
+msgid "Hold duration"
+msgstr "길게 누르기 시간"
+
+msgid "Shorter"
+msgstr "짧게"
+
+msgid "Shortest"
+msgstr "가장 짧게"
+
+msgid "Swipe length"
+msgstr "스와이프 길이"
+
+msgid "Longer"
+msgstr "길게"
+
+msgid "Longest"
+msgstr "가장 길게"
 
 msgid "Adaptive reduction"
 msgstr "적응형 소음 감소"
@@ -3528,11 +3729,83 @@ msgstr "지원되지 않는 설정입니다"
 msgid "Unknown control"
 msgstr "알 수 없는 컨트롤"
 
+msgid "Quiet"
+msgstr "조용함"
+
+msgid "Aware"
+msgstr "어웨어"
+
 msgid "Listening mode"
 msgstr "리스닝 모드"
 
+msgid "Never"
+msgstr "사용 안 함"
+
+msgid "1 hour"
+msgstr "1시간"
+
+msgid "Still"
+msgstr "정지"
+
+msgid "Voice prompts"
+msgstr "음성 안내"
+
+msgid "Standby timer"
+msgstr "대기 타이머"
+
+msgid "Multipoint"
+msgstr "멀티포인트"
+
+msgid "Immersive audio"
+msgstr "몰입형 오디오"
+
+msgid "Touch controls"
+msgstr "터치 조작"
+
+msgid "Single pinch"
+msgstr "1회 집기"
+
+msgid "Double pinch"
+msgstr "더블 프레스"
+
+msgid "Triple pinch"
+msgstr "트리플 프레스"
+
+msgid "Pinch and hold"
+msgstr "집어서 유지"
+
+msgid "Double pinch during calls"
+msgstr "통화 중 더블 프레스"
+
+msgid "Hold during calls"
+msgstr "통화 중 길게 누르기"
+
+msgid "Volume swipe"
+msgstr "볼륨 스와이프"
+
+msgid "Gestures"
+msgstr "제스처"
+
+msgid "360 audio"
+msgstr "360도 오디오"
+
+msgid "Head tracking"
+msgstr "헤드 트래킹"
+
+msgid "Voice boost"
+msgstr "음성 강조"
+
+msgid "Volume normalization"
+msgstr "볼륨 정규화"
+
 msgid "Ear tip fit"
 msgstr "이어팁 밀착 상태"
+
+msgid "Left fit"
+msgstr "왼쪽 착용"
+
+msgid "Right fit"
+msgstr "오른쪽 착용"
 
 msgid "Adjust tip"
 msgstr "이어팁 조절"
@@ -3543,8 +3816,20 @@ msgstr "양호"
 msgid "Test failed"
 msgstr "테스트 실패"
 
+msgid "Ring briefly"
+msgstr "짧게 알림"
+
+msgid "Stop"
+msgstr "정지"
+
 msgid "Find earbuds"
 msgstr "이어버드 찾기"
+
+msgid "Low latency"
+msgstr "낮은 지연"
+
+msgid "Spatial audio"
+msgstr "공간 음향"
 
 msgid "Malformed GATT tree"
 msgstr "GATT 트리가 잘못되었습니다"
@@ -3596,6 +3881,15 @@ msgstr "워치 배터리"
 msgid "Speaker battery"
 msgstr "스피커 배터리"
 
+msgid "Main"
+msgstr "표준"
+
+msgid "Bass Boost"
+msgstr "저음 강조"
+
+msgid "Flat"
+msgstr "플랫"
+
 msgid "Unknown preset"
 msgstr "알 수 없는 프리셋"
 
@@ -3605,11 +3899,23 @@ msgstr "이퀄라이저"
 msgid "Supported"
 msgstr "지원됨"
 
+msgid "Ring"
+msgstr "울림"
+
 msgid "Find device"
 msgstr "기기 찾기"
 
+msgid "Sync"
+msgstr "동기화"
+
 msgid "Watch time"
 msgstr "워치 시간"
+
+msgid "Model"
+msgstr "모델"
+
+msgid "Manufacturer"
+msgstr "제조사"
 
 msgid "HID++ request timed out"
 msgstr "HID++ 요청 시간이 초과되었습니다"
@@ -3629,17 +3935,90 @@ msgstr "DPI가 거부되었습니다"
 msgid "Pointer DPI"
 msgstr "포인터 DPI"
 
+msgid "Middle"
+msgstr "가운데"
+
+msgid "Forward"
+msgstr "앞으로"
+
 msgid "Unavailable mapping"
 msgstr "사용할 수 없는 매핑입니다"
 
 msgid "Unsupported mapping"
 msgstr "지원되지 않는 매핑입니다"
 
+msgid "Mouse buttons"
+msgstr "마우스 버튼"
+
+msgid "High-resolution scrolling"
+msgstr "고해상도 스크롤"
+
+msgid "Horizontal scrolling"
+msgstr "가로 스크롤"
+
+msgid "Multi-touch"
+msgstr "멀티 터치"
+
+msgid "Pressure"
+msgstr "압력"
+
+msgid "Volume keys"
+msgstr "볼륨 버튼"
+
+msgid "Playback keys"
+msgstr "재생 키"
+
+msgid "Side buttons"
+msgstr "측면 버튼"
+
+msgid "Guide button"
+msgstr "가이드 버튼"
+
+msgid "Stick clicks"
+msgstr "스틱 클릭"
+
+msgid "D-pad"
+msgstr "방향 패드"
+
+msgid "Analog triggers"
+msgstr "아날로그 트리거"
+
+msgid "Test"
+msgstr "테스트"
+
 msgid "Vibration"
 msgstr "진동"
 
+msgid "Axis sample"
+msgstr "축 샘플"
+
 msgid "Input features"
 msgstr "입력 기능"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "파랑"
+
+msgid "Mint"
+msgstr "민트"
+
+msgid "Purple"
+msgstr "보라색"
+
+msgid "Amber"
+msgstr "호박색"
+
+msgid "Red"
+msgstr "빨강"
+
+msgid "Release"
+msgstr "느슨하게"
+
+msgid "Light"
+msgstr "밝게"
+
+msgid "Firm"
+msgstr "강함"
 
 msgid "Unsupported color"
 msgstr "지원되지 않는 색입니다"
@@ -3656,11 +4035,17 @@ msgstr "라이트 바 설정"
 msgid "Set trigger resistance"
 msgstr "트리거 저항 설정"
 
+msgid "Controller"
+msgstr "컨트롤러"
+
 msgid "Invalid button order"
 msgstr "버튼 순서가 잘못되었습니다"
 
 msgid "No buttons"
 msgstr "버튼 없음"
+
+msgid "Swap"
+msgstr "교체"
 
 msgid "South and east buttons"
 msgstr "남쪽 및 동쪽 버튼"
@@ -3673,6 +4058,9 @@ msgstr "가운데 정렬 전에 스틱을 놓으십시오"
 
 msgid "Release sticks first"
 msgstr "스틱 먼저 놓기"
+
+msgid "Linux joystick applications"
+msgstr "Linux 조이스틱 애플리케이션"
 
 msgid "Cipher allocation failed"
 msgstr "암호화 알고리즘 할당에 실패했습니다"
@@ -3710,8 +4098,17 @@ msgstr "오디오 이벤트 루프를 초기화할 수 없습니다"
 msgid "Cannot initialize audio client"
 msgstr "오디오 클라이언트를 초기화할 수 없습니다"
 
+msgid "Audio connection failed"
+msgstr "오디오 연결 실패"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "오디오 서버가 이 변경을 확인하지 않았습니다"
+
+msgid "No default audio input"
+msgstr "기본 오디오 입력이 없습니다"
+
+msgid "No default audio output"
+msgstr "기본 오디오 출력 없음"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire 오디오를 사용할 수 없습니다"
@@ -3752,12 +4149,21 @@ msgstr "일치하는 오디오 장치가 없습니다"
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ 개체 목록이 잘못되었습니다"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth 배터리 부족"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth 기기"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth가 꺼져 있습니다"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "검색 전에 Bluetooth를 켜십시오"
+
+msgid "Scan cancelled"
+msgstr "검색을 취소했습니다"
 
 msgid "No pending pairing"
 msgstr "대기 중인 페어링이 없습니다"
@@ -3855,6 +4261,15 @@ msgstr "디스플레이 모드가 사라졌습니다"
 msgid "Invalid display orientation"
 msgstr "디스플레이 방향이 잘못되었습니다"
 
+msgid "Output management ended"
+msgstr "출력 관리가 끝났습니다"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "디스플레이 드라이버가 이 모드, 배율 또는 VRR 설정을 거부함"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "적용 중 디스플레이가 변경되었습니다. 새로 고침 후 다시 시도하십시오"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA 도우미가 읽을 수 없는 상태를 보고했습니다"
 
@@ -3873,6 +4288,9 @@ msgstr "인쇄 작업을 인코딩할 수 없습니다"
 msgid "Invalid printing system response"
 msgstr "인쇄 시스템 응답이 잘못되었습니다"
 
+msgid "The broker reported an unreadable state"
+msgstr "브로커가 읽을 수 없는 상태를 보고함"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS 브로커에 연결할 수 없습니다"
 
@@ -3884,6 +4302,9 @@ msgstr "브로커 응답이 너무 큽니다"
 
 msgid "The broker sent an unreadable reply"
 msgstr "브로커가 읽을 수 없는 응답을 보냈습니다"
+
+msgid "The broker refused the request"
+msgstr "브로커가 요청을 거부함"
 
 msgid "Unsupported broker operation"
 msgstr "지원되지 않는 브로커 작업입니다"
@@ -3912,8 +4333,17 @@ msgstr "알 수 없는 세션 식별자"
 msgid "A user login session is required"
 msgstr "사용자 로그인 세션이 필요합니다"
 
+msgid "Invalid request"
+msgstr "잘못된 요청"
+
+msgid "Unknown typed operation"
+msgstr "알 수 없는 입력 작업"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight 서비스 변경이 이미 진행 중입니다"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf가 제시간에 준비되지 않았습니다"
 
 msgid "Invalid monitor inventory"
 msgstr "모니터 목록이 잘못되었습니다"
@@ -3954,6 +4384,13 @@ msgstr "인쇄 상태가 잘못되었습니다"
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA 상태가 잘못되었습니다"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"외부 디스플레이 밝기를 사용할 수 없습니다. 활성 로컬 세션과 DDC/CI 지원이 필"
+"요합니다."
+
 msgid "Invalid boot state"
 msgstr "부팅 상태가 잘못되었습니다"
 
@@ -3978,6 +4415,9 @@ msgstr "출력 관리를 사용할 수 없습니다"
 msgid "Pila supports SDR output only"
 msgstr "Pila는 SDR 출력만 지원합니다"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "요청한 앱이 종료되어 디스플레이 변경을 되돌렸습니다"
+
 msgid "Output management disappeared"
 msgstr "출력 관리가 사라졌습니다"
 
@@ -4001,6 +4441,15 @@ msgstr "벽지가 1600만 화소 메모리 한도를 초과합니다"
 
 msgid "Wallpaper worker failed"
 msgstr "배경화면 워커가 실패했습니다"
+
+msgid "Enter the PIN shown on the device"
+msgstr "기기에 표시된 PIN을 입력하세요"
+
+msgid "Enter the six-digit passkey"
+msgstr "6자리 패스키를 입력하세요"
+
+msgid "Allow this device to pair?"
+msgstr "이 기기의 페어링을 허용하시겠습니까?"
 
 msgid "Pairing request expired"
 msgstr "페어링 요청이 만료되었습니다"
@@ -4089,6 +4538,25 @@ msgstr "날짜를 사용할 수 없습니다"
 msgid "Time unavailable"
 msgstr "시간을 사용할 수 없습니다"
 
+msgid "Could not save the received file"
+msgstr "수신한 파일을 저장할 수 없음"
+
+msgid "Not accepting this file"
+msgstr "이 파일을 허용하지 않음"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "Bluetooth 파일 요청"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "파일을 수락하거나 거절하려면 Bluetooth를 여십시오."
+
+msgid "File transfer complete"
+msgstr "파일 전송이 완료되었습니다"
+
+msgid "File transfer failed"
+msgstr "파일 전송 실패"
+
 msgid "Unknown sender"
 msgstr "알 수 없는 보내는 사람"
 
@@ -4170,6 +4638,9 @@ msgstr "창 일치 조건이 없습니다"
 msgid "unsupported decoration"
 msgstr "지원되지 않는 장식입니다"
 
+msgid "Invalid Settings reply"
+msgstr "설정 응답이 잘못됨"
+
 msgid "Invalid system response"
 msgstr "시스템 응답이 잘못되었습니다"
 
@@ -4187,6 +4658,9 @@ msgstr "ConnMan 기술 목록이 잘못되었습니다"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan 연결 목록이 잘못되었습니다"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi 기기가 없습니다. 하드웨어 스위치 또는 펌웨어를 확인하세요."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "검색 전에 Wi-Fi를 켜십시오"
@@ -4221,10 +4695,54 @@ msgstr "ConnMan을 사용할 수 없습니다"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "숨겨진 네트워크를 찾을 수 없습니다. 이름, 신호, 무선 상태를 확인한 후 다시 검색하십시오."
+msgstr ""
+"숨겨진 네트워크를 찾을 수 없습니다. 이름, 신호, 무선 상태를 확인한 후 다시 검"
+"색하십시오."
 
 msgid "VPN is unavailable"
 msgstr "VPN을 사용할 수 없습니다"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · 연결 제한됨"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name}에 연결 중"
+
+msgid "Audio unavailable"
+msgstr "오디오를 사용할 수 없음"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "소리"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "음량 {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "배터리 {percent}% · 충전 중"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "배터리 {percent}% · 방전 중"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "배터리 {percent}% · 완전히 충전됨"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "배터리 {percent}% · 충전되지 않음"
+
+msgid "Battery level unavailable"
+msgstr "배터리 수준을 알 수 없음"
 
 msgid "Incomplete split"
 msgstr "분할이 불완전합니다"
@@ -4240,6 +4758,30 @@ msgstr "레이아웃에는 타일을 최대 12개까지 넣을 수 있습니다"
 
 msgid "Unexpected extra tiles"
 msgstr "예상하지 못한 추가 타일이 있습니다"
+
+msgid "Halves"
+msgstr "반"
+
+msgid "Wide left"
+msgstr "왼쪽으로 넓게"
+
+msgid "Wide right"
+msgstr "오른쪽 위"
+
+msgid "Thirds"
+msgstr "3분할"
+
+msgid "Focus"
+msgstr "포커스"
+
+msgid "Quarters"
+msgstr "프린터"
+
+msgid "Stacked right"
+msgstr "오른쪽으로 쌓음"
+
+msgid "Stacked left"
+msgstr "백엔드 기본값"
 
 msgid "Invalid activation sensitivity"
 msgstr "활성화 감도가 올바르지 않습니다"
@@ -4388,11 +4930,41 @@ msgstr "VPN 동작이 아닙니다"
 msgid "Boot configuration is busy"
 msgstr "부팅 설정이 사용 중입니다"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "부팅 파티션을 찾을 수 없거나 읽기 전용으로 마운트되었습니다"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "부팅 항목이 완화 설정에 대해 일치하지 않음"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "부팅 항목에 CPU 완화 옵션이 없음"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "실행 중인 커널이 완충 설정 없이 시작되었습니다"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "부팅 항목이 부팅 메뉴에 대해 일치하지 않음"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "메뉴를 숨기기 전에 부팅 항목이 기록되었습니다"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "부팅 항목에 부팅 메뉴 설정이 기록되지 않음"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "부팅 파티션에서 부팅 항목을 찾을 수 없습니다"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "장치가 전송을 수락하지 않았습니다"
+
 msgid "This boot loader has no menu to show"
 msgstr "이 부팅 로더에는 표시할 메뉴가 없습니다"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "장치가 전송을 수락하지 않았습니다"
+
+msgid "The boot partition is missing"
+msgstr "부팅 파티션이 없음"
 
 msgid "Monitor worker is unavailable"
 msgstr "모니터 워커를 사용할 수 없습니다"
@@ -4409,6 +4981,9 @@ msgstr "모니터 워커가 실패했습니다"
 msgid "Invalid monitor worker response"
 msgstr "모니터 워커 응답이 잘못되었습니다"
 
+msgid "The monitor did not respond in time"
+msgstr "모니터가 제시간에 응답하지 않음"
+
 msgid "Monitor hardware access requires root"
 msgstr "모니터 하드웨어에 접근하려면 root 권한이 필요합니다"
 
@@ -4417,6 +4992,13 @@ msgstr "모니터 요청이 잘못되었습니다"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "모니터가 잘못된 밝기 범위를 반환했습니다"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"모니터가 전체 기능 목록을 반환하지 않았습니다. 일반 제어 항목을 직접 확인합니"
+"다."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "이 기능에 쓸 수 있는 모니터 제어가 없습니다"
@@ -4444,6 +5026,9 @@ msgstr "드라이버 작업이 이미 실행 중입니다"
 
 msgid "PC setup is not pending"
 msgstr "PC 설정이 대기 중이 아닙니다"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "모니터 프로필을 읽을 수 없습니다"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs를 준비하려면 x86_64에서 root 권한이 필요합니다"
@@ -4475,11 +5060,26 @@ msgstr "부팅 항목이 UFlinux 구성처럼 보이지 않습니다"
 msgid "The boot menu generator produced no entries"
 msgstr "부팅 메뉴 생성기가 항목을 만들지 않았습니다"
 
+msgid "The package database is unreadable"
+msgstr "패키지 데이터베이스를 읽을 수 없음"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard 부팅 항목을 찾을 수 없습니다"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA 부팅 항목에 잘못된 GPU 잠금 해제 대상이 있습니다"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU 잠금 해제 모듈이 비활성화되었습니다"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU 잠금 해제 모듈을 불러오지 못했습니다"
+
+msgid "The kernel log could not be read"
+msgstr "부팅 항목을 읽을 수 없습니다."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "커널이 이 GPU의 잠금 해제를 보고하지 않았습니다"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "이 작업에 대한 인증 규칙이 정의되지 않았습니다"
@@ -4489,6 +5089,9 @@ msgstr "관리자 인증이 거부되거나 취소되었습니다"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "시스템 서비스는 root로 D-Bus 활성화되어야 합니다"
+
+msgid "Request too large or service busy"
+msgstr "요청이 너무 큼"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "시계를 설정하기 전에 자동 시간을 끄십시오"
@@ -4508,6 +5111,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "알 수 없는 작업입니다"
+
+msgid "System worker failed"
+msgstr "시스템 워커 실패"
 
 msgid "Choose an installed IANA timezone"
 msgstr "설치된 IANA 시간대를 선택하십시오"
@@ -4683,6 +5289,9 @@ msgstr "Bluetooth을(를) 켜거나 끕니다"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth 전원을 변경하려면 인증이 필요합니다"
+
+#~ msgid "Service "
+#~ msgstr "서비스 중지"
 
 #~ msgid "Add Device…"
 #~ msgstr "장치 추가…"

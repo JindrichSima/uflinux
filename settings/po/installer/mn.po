@@ -72,6 +72,9 @@ msgstr "UEFI хувьсагчид боломжгүй"
 msgid "Preparing storage"
 msgstr "Санах ойг бэлтгэж байна"
 
+msgid "Invalid home path"
+msgstr "Хүчингүй гэрийн зам"
+
 msgid "Invalid target path"
 msgstr "Хүчингүй зорилтот зам"
 
@@ -232,6 +235,9 @@ msgstr "Хүчингүй нууц үг"
 
 msgid "Could not inspect disks."
 msgstr "Дискүүдийг шалгаж чадсангүй."
+
+msgid "Incompatible installer backend"
+msgstr "Инсталляторын нийцэхгүй бэкэнд"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Суулгалт бүтэлгүйтсэн. Зорилтот орчин дутуу байж болно."
@@ -973,6 +979,9 @@ msgstr ""
 "Хадгалсны дараа скан хийж, холболтын жагсаалтаар дамжуулан холбогдоно уу. "
 "ConnMan холболтыг удирдана; iwd хамгаалагдсан профайлыг уншина."
 
+msgid "Invalid Settings reply"
+msgstr "Тохиргооны буруу хариу"
+
 msgid "Cannot encode system operation"
 msgstr "Тохиргоог унших боломжгүй"
 
@@ -993,6 +1002,9 @@ msgstr "Буруу VPN холболтын жагсаалт"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Буруу VPN холболтын жагсаалт"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi төхөөрөмж алга. Хэрэгсэл унтраагуур эсвэл firmware-г шалгана уу."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Скан хийхээс өмнө Wi-Fi-г асаана уу"
@@ -1024,6 +1036,51 @@ msgstr "Холбогдсон аль дэлгэцэд ч ашиглаж боло�
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Цонхны завсар 0-ээс 128 пикселийн хооронд байх ёстой"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth үйлчилгээ хайхад sdptool шаардагдана"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth төхөөрөмж одоо байхгүй"
+
+msgid "Device did not advertise a control channel"
+msgstr "Төхөөрөмж өөрчлөлтийг батлаагүй."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth боломжгүй"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth боломжгүй"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth төхөөрөмж одоо байхгүй"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Төхөөрөмжийн хариуг хүлээх хугацаа дууслаа"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Танигдсан төхөөрөмжийн хариу алга"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth боломжгүй"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Дэмжигдээгүй Bluetooth удирдлага"
+
+msgid "Device control channel is busy"
+msgstr "Төхөөрөмжийн удирдлага хугацаагаар тасарлаа"
+
+msgid "Could not connect to the device control channel"
+msgstr "Төхөөрөмжийн удирдлагын сувагт холбогдож чадсангүй"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Чихэвчний төлөвийг хүлээх хугацаа дууслаа"
+
+msgid "No valid earbud status received"
+msgstr "Чихэвчний хүчинтэй төлөв аваагүй"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Төхөөрөмж өөрчлөлтийг батлаагүй."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Тэжээл хэмнэх, тэнцвэртэй, гүйцэтгэл сонгоно уу"
 
@@ -1036,16 +1093,65 @@ msgstr "Ачаалалтын цэс харуулах эсвэл нуухыг с�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu menu эсвэл hidden сонгоно уу"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Ачаалах тохиргоо завгүй байна"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf боломжгүй"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Нууц сүлжээ олдсонгүй. Нэр, дохио, радионы төлөвийг шалгаад дахин скан хийнэ үү."
+msgstr ""
+"Нууц сүлжээ олдсонгүй. Нэр, дохио, радионы төлөвийг шалгаад дахин скан хийнэ "
+"үү."
 
 msgid "VPN is unavailable"
 msgstr "Аудио боломжгүй"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · хязгаарлагдмал холболт"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name}- холбогдож байна"
+
+msgid "Audio unavailable"
+msgstr "Дуу боломжгүй"
+
+msgid "Sound muted"
+msgstr "Аудио"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Дууны чимээ {volume}%"
+
+msgid "External power"
+msgstr "Гадаад тэжээл"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарей {percent}% · цэнэглэж байна"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарей {percent}% · цэнэг алдаж байна"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарей {percent}% · бүрэн цэнэглэгдсэн"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарей {percent}% · цэнэглэгдэхгүй байна"
+
+msgid "Battery level unavailable"
+msgstr "Батарейны түвшин боломжгүй"
 
 msgid "Incomplete split"
 msgstr "Хуваалт бүрэн биш"
@@ -1061,6 +1167,30 @@ msgstr "Хээнд хамгийн ихдээ 12 хавтан байж болно
 
 msgid "Unexpected extra tiles"
 msgstr "Илүү дутуу хавтангууд байна"
+
+msgid "Halves"
+msgstr "Хагас"
+
+msgid "Wide left"
+msgstr "Зүүн талдаа өргөн"
+
+msgid "Wide right"
+msgstr "Дээд баруун"
+
+msgid "Thirds"
+msgstr "Гуравт хэсгүүд"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Quarters"
+msgstr "Принтерууд"
+
+msgid "Stacked right"
+msgstr "Баруун талд цэгцэлсэн"
+
+msgid "Stacked left"
+msgstr "Бэкендийн анхдагч"
 
 msgid "Invalid activation sensitivity"
 msgstr "Идэвхжүүлэлтийн мэдрэмж буруу"
@@ -1212,11 +1342,41 @@ msgstr "VPN үйлдэл биш"
 msgid "Boot configuration is busy"
 msgstr "Ачаалах тохиргоо завгүй байна"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Ачаалалтын хэсэг олдсонгүй, эсвэл зөвхөн-унших горимоор холбогдсон"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Жүктөөгийн бичлэгүүд хөнгөвчлөлийн тохиргооны тухай зөрүүтэй"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Ачааллын бичлэгүүд CPU хөнгөвчлөлийг дурдаагүй"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Ажиллаж буй цөм хөнгөвчлөх тохиргоогүйгээр эхэлсэн"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Жүктөөгийн бичлэгүүд жүктээний цэсний тухай зөрүүтэй"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Цэсгийг нуухаас өмнө ачаалалтын бичлэгүүд бичигдсэн"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Ачааллын бичлэгүүд ачааллын цэврийн тохиргоог бичээгүй"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ачаалах хэсгээс ачаалалтын бичлэг олдсонгүй"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Төхөөрөмж шилжүүлгэ хүлээж авсангүй"
+
 msgid "This boot loader has no menu to show"
 msgstr "Энэ ачаалагцад харуулах цэс байхгүй"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Төхөөрөмж шилжүүлгэ хүлээж авсангүй"
+
+msgid "The boot partition is missing"
+msgstr "Ачааллын хуваалт алга"
 
 msgid "Monitor worker is unavailable"
 msgstr "Мониторын процесс амжилтгүй боллоо"
@@ -1233,6 +1393,9 @@ msgstr "Мониторын процесс амжилтгүй боллоо"
 msgid "Invalid monitor worker response"
 msgstr "Баталгаажуулалтын хариу буруу"
 
+msgid "The monitor did not respond in time"
+msgstr "Хянагч хугацаанд хариулаагүй"
+
 msgid "Monitor hardware access requires root"
 msgstr "Мониторын аппарат руу нэвтрэхэд root хэрэгтэй"
 
@@ -1241,6 +1404,13 @@ msgstr "Горим буруу"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор буруу гэрэлтүүлгийн муж илгээв"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Дэлгэц чадавхийн бүрэн жагсаалтыг буцаасангүй. Хэвийн удирдлагуудыг шууд "
+"шалгана."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор энэ боломжийн бичих хяналт өгдөггүй"
@@ -1268,6 +1438,9 @@ msgstr "Тохиргооны үйлчилгээ аль хэдийн ажилла
 
 msgid "PC setup is not pending"
 msgstr "Компьютерийн тохиргоо хүлээгдэж буйгүй"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Мониторын профайлыг уншиж чадсангүй"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 дээр NVIDIA initramfs бэлтгэхэд root хэрэгтэй"
@@ -1299,11 +1472,26 @@ msgstr "Ачаалах бичлэгүүд UFlinux тохиргоо шиг хар
 msgid "The boot menu generator produced no entries"
 msgstr "Ачаалалтын цэс үүсгэгч бичлэг үүсгээгүй"
 
+msgid "The package database is unreadable"
+msgstr "Багцын мэдээллийн сан уншихын аргагүй"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ачаалалтын бичлэг олдсонгүй"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA ачаалалтын бичлэгт буруу GPU тайлах байрлал байна"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU тайлах модуль идэвхгүй"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU тайлах модуль ачаалаагүй"
+
+msgid "The kernel log could not be read"
+msgstr "Ачаалах бичлэгүүдийг уншиж чадсангүй."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Энэ GPU-ийн тайлтыг цөм мэдэгдээгүй"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Энэ үйлдэлд зөвшөөрлийн дүрэм тодорхойлоогүй байна"
@@ -1313,6 +1501,15 @@ msgstr "Администраторын зөвшөөрлийг татгалзса
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Системийн үйлчилгээг root болгож D-Bus-аар идэвхжүүлэх ёстой"
+
+msgid "Invalid request"
+msgstr "Буруу хүсэлт"
+
+msgid "Request too large or service busy"
+msgstr "Хүсэлт хэт том"
+
+msgid "Unknown typed operation"
+msgstr "Үл мэдэгдэх бичсэн үйлдэл"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Цагийг тохируулахаас өмнө автоматай цагийг унтраана уу"
@@ -1332,6 +1529,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Үйлдлийг танихгүй"
+
+msgid "System worker failed"
+msgstr "Системийн ажилтан амжилтгүй"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Суулгасан IANA цагийн бүс сонгоно уу"
@@ -1442,9 +1642,6 @@ msgstr "Энэ компьютерт UFlinux суулга"
 
 #~ msgid "Refresh"
 #~ msgstr "Шинэчлэх"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Ачаалах хуваарилалт нь FAT32 байх ёстой"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC нь PReP ачаалах хуваарилалтыг шаардана"

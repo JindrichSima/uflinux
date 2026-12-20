@@ -73,6 +73,9 @@ msgstr "Zmiennyja UEFI niedastupnyja"
 msgid "Preparing storage"
 msgstr "Padrychtoŭka schovišča"
 
+msgid "Invalid home path"
+msgstr "Niapraviłny šłiach da chatniaha katałoha"
+
 msgid "Invalid target path"
 msgstr "Niapravilny metavy šlach"
 
@@ -202,7 +205,10 @@ msgstr "Niama"
 msgid ""
 "UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
 "stock kernel stays available in the boot menu."
-msgstr "UFLinux zahruścić drajvier NVIDIA. Perahruście systemicu paslia naładki, kab vykarystoŭvać jaho. Standartnaje jadro zastajecca dostupnym u mieniu zahruzki."
+msgstr ""
+"UFLinux zahruścić drajvier NVIDIA. Perahruście systemicu paslia naładki, kab "
+"vykarystoŭvać jaho. Standartnaje jadro zastajecca dostupnym u mieniu "
+"zahruzki."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -231,6 +237,9 @@ msgstr "Niapravilny parol"
 
 msgid "Could not inspect disks."
 msgstr "Nie atrymałasia ahladzieć dyski."
+
+msgid "Incompatible installer backend"
+msgstr "Niesumiaščałny bekend ustałiavałnika"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Ustalavannie nie atrymałasia. Meta moža być niapoŭnaj."
@@ -617,7 +626,7 @@ msgid "VPN connection"
 msgstr "Złučennie VPN"
 
 msgid "Connected"
-msgstr "Padłučana"
+msgstr "Padkłiučana"
 
 msgid "Connecting…"
 msgstr "Złučennie…"
@@ -626,7 +635,7 @@ msgid "Connection failed"
 msgstr "Nie ŭdałosia złučycca"
 
 msgid "Disconnected"
-msgstr "Adłučana"
+msgstr "Adkłiučana"
 
 msgid "Remove"
 msgstr "Vydalić"
@@ -981,6 +990,9 @@ msgstr ""
 "padklučenniaŭ. ConnMan budzie kiravać padklučenniem; iwd čytaje abaronieny "
 "profil."
 
+msgid "Invalid Settings reply"
+msgstr "Niapraviłny adkaz Settings"
+
 msgid "Cannot encode system operation"
 msgstr "Niemahčyma pračytać kanfihuracyju"
 
@@ -1001,6 +1013,11 @@ msgstr "Niapravilny spis złučenniaŭ VPN"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Niapravilny spis złučenniaŭ VPN"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Niama dastupnaj pryłady Wi-Fi. Praviercie aparatny pierakłiučałnik abo "
+"mikraprahramu."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Uklučycie Wi-Fi pierad skanavanniem"
@@ -1032,6 +1049,51 @@ msgstr "Nivodny padłučany dysplej nie maje prydatnaha režyma"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Adlehłasci pamiž aknami pavinny być ad 0 da 128 piksielaŭ"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Dłia pošuku słužbaŭ Bluetooth patrabujecca sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Pryłada Bluetooth bolš niedastupnaja"
+
+msgid "Device did not advertise a control channel"
+msgstr "Pryłada nie pacvierdziła zmianiennie."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth niedastupny"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth niedastupny"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Pryłada Bluetooth bolš niedastupnaja"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Čas čakannia adkazu pryłady zakinčyŭsia"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Niama raspaznanaha adkazu pryłady"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth niedastupny"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Niepadtrymlivajemaje kiravannie Bluetooth"
+
+msgid "Device control channel is busy"
+msgstr "Čas kiravannia pryładaj skončyŭsia"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nie ŭdałosia padkłiučycca da kanała kiravannia pryłady"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Čas čakannia stanu navušnikaŭ zakinčyŭsia"
+
+msgid "No valid earbud status received"
+msgstr "Atrymana niesapraŭdny stan navušnikaŭ"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Pryłada nie pacvierdziła zmianiennie."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Vybierycie power-saver, balanced abo performance"
 
@@ -1044,16 +1106,65 @@ msgstr "Vybierycie pakaz abo schavannie mieniu zahruzki"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Dla boot_menu vybierycie menu abo hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Kanfihuracyja zahruzki zaniataja"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf niedastupny"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Schavanaja sietka nie znajdziena. Praviercie jaje nazvu, sinyal i stan radyjo, zatym skanujcie znoŭ."
+msgstr ""
+"Schavanaja sietka nie znajdziena. Praviercie jaje nazvu, sinyal i stan "
+"radyjo, zatym skanujcie znoŭ."
 
 msgid "VPN is unavailable"
 msgstr "Huk niedastupny"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · abmiežavanaje złučennie"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Złučennie z {name}"
+
+msgid "Audio unavailable"
+msgstr "Aŭdyja niedastupnaje"
+
+msgid "Sound muted"
+msgstr "Huk"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Hučnasc {volume}%"
+
+msgid "External power"
+msgstr "Zniešniaje enierhazabiespiačennie"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batareja {percent}% · zaradžajecca"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batareja {percent}% · razradžajecca"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batareja {percent}% · poŭna zaradžana"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batareja {percent}% · nie zaradžajecca"
+
+msgid "Battery level unavailable"
+msgstr "Uzrovien zaradu batarei niedastupny"
 
 msgid "Incomplete split"
 msgstr "Niepoŭny padzieł"
@@ -1069,6 +1180,30 @@ msgstr "Raskładka moža mieć da 12 plitak"
 
 msgid "Unexpected extra tiles"
 msgstr "Niečakanyja lišnija plitki"
+
+msgid "Halves"
+msgstr "Pałovy"
+
+msgid "Wide left"
+msgstr "Šyroki złieva"
+
+msgid "Wide right"
+msgstr "Vierch-prav"
+
+msgid "Thirds"
+msgstr "Treci"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Pryntary"
+
+msgid "Stacked right"
+msgstr "Stos sprava"
+
+msgid "Stacked left"
+msgstr "Standartnaje značennie bekenda"
 
 msgid "Invalid activation sensitivity"
 msgstr "Niapravilnaja adčuvalnasć aktyvacyi"
@@ -1222,11 +1357,43 @@ msgstr "Nie dziejannie VPN"
 msgid "Boot configuration is busy"
 msgstr "Kanfihuracyja zahruzki zaniataja"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Razdzieł zahruzki nie znojdzieny abo ion mantavany tołki dłia čytannia"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Zapisy zahruzki nie zhadžajucca adnosna paramietra zmiakčennia"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Zapisy zahruzki nie zhadvajuc zmiakčenni pracesara"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr ""
+"JAdro, iakoje pracuje, było zapuščana biez paramietra zmianšennia ryzyk"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Zapisy zahruzki nie zhadžajucca adnosna mieniu zahruzki"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Zahruzačnyja zapisy byłi zapisany da taho, iak mieniu možna było schavac"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Zapisy zahruzki nie ŭtrymłivajuc paramietr mieniu zahruzki"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Na razdziele zahruzki zapisy zahruzki nie znojdzieny"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Pryłada nie pryniała pieradaču"
+
 msgid "This boot loader has no menu to show"
 msgstr "U hetaha zahruzčyka niama mieniu dla pakazu"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Pryłada nie pryniała pieradaču"
+
+msgid "The boot partition is missing"
+msgstr "Razdzieł zahruzki adsutničaje"
 
 msgid "Monitor worker is unavailable"
 msgstr "Pamyłka pracesu manitora"
@@ -1243,6 +1410,9 @@ msgstr "Pamyłka pracesu manitora"
 msgid "Invalid monitor worker response"
 msgstr "Niapravilny adkaz aŭtentyfikacyi"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor nie adkazaŭ svoječasova"
+
 msgid "Monitor hardware access requires root"
 msgstr "Dostup da aparatnaha zabiespiačennia manitora patrabuje root"
 
@@ -1251,6 +1421,13 @@ msgstr "Niasapraŭdny režym"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Manitor viarnuŭ niapravilny dyjapazon jarkasci"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Manitor nie viarnuŭ poŭny spis mahčymasciej. Ahułnyja ełiemienty kiravannia "
+"praviarajucca napramuju."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Manitor nie daje zapisvalnaha kiravannia dla hetaj funkcyi"
@@ -1278,6 +1455,9 @@ msgstr "Słužba naład užo pracuje"
 
 msgid "PC setup is not pending"
 msgstr "Nałada PK nie čakaje vykanannia"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Nie ŭdałosia pračytać profil manitora"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Padrychtoŭka initramfs NVIDIA patrabuje root na x86_64"
@@ -1309,11 +1489,26 @@ msgstr "Zapisy zahruzki nie padobnyja na kanfihuracyju UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Hienieratar mieniu zahruzki nie stvaryŭ zapisaŭ"
 
+msgid "The package database is unreadable"
+msgstr "Baza danych pakietaŭ nie čytajecca"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nie ŭdałosia znajsci zapis zahruzki NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Zapisy zahruzki NVIDIA zmiaščajuć niapravilnuju meć razbłakiroŭki GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Moduł razbłakiroŭki GPU nieaktyŭny"
+
+msgid "The GPU unlock module did not load"
+msgstr "Moduł razbłakiroŭki GPU nie zahruziŭsia"
+
+msgid "The kernel log could not be read"
+msgstr "Nie ŭdałosia pračytać zapisy zahruzki."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "JAdro nie paviedamiła ab razbłakiroŭcy hetaha GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Dla hetaj apieracyi nie vyznačana praviła aŭtaryzacyi"
@@ -1323,6 +1518,15 @@ msgstr "Aŭtaryzacyja administratara adchilena abo admieniena"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistemnaja słužba pavinna aktyvavacca praz D-Bus ad imia root"
+
+msgid "Invalid request"
+msgstr "Niapraviłny zapyt"
+
+msgid "Request too large or service busy"
+msgstr "Zapyt zanadta vialiki"
+
+msgid "Unknown typed operation"
+msgstr "Nieviadomaja ŭviedzienaja apieracyja"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Adklučycie aŭtamatyčny čas pierad ustalavanniem hadzinnika"
@@ -1342,6 +1546,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Nieviadomaja apieracyja"
+
+msgid "System worker failed"
+msgstr "Sistemny rabotnik nie spracavaŭ"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Vybierycie ŭstalavanuju časavuju zonu IANA"
@@ -1454,9 +1661,6 @@ msgstr "Ustalavać UFlinux na hetym kamputary"
 
 #~ msgid "Refresh"
 #~ msgstr "Abnavić"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Zahruzačny razdzieł pavinien być FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC patrabuje zahruzačny razdzieł PReP"

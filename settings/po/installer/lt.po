@@ -74,6 +74,9 @@ msgstr "UEFI kintamieji negalimi"
 msgid "Preparing storage"
 msgstr "Saugyklos paruošimas"
 
+msgid "Invalid home path"
+msgstr "Netinkamas namų katalogo kelias"
+
 msgid "Invalid target path"
 msgstr "Netinkamas tikslinis kelias"
 
@@ -236,6 +239,9 @@ msgstr "Netinkamas slaptažodis"
 
 msgid "Could not inspect disks."
 msgstr "Nepavyko apžiūrėti diskų."
+
+msgid "Incompatible installer backend"
+msgstr "Nesuderinama diegiklio galinė sistema"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Diegimas nepavyko. Tikslas gali būti nepilnas."
@@ -980,6 +986,9 @@ msgstr ""
 "Po išsaugojimo nuskenavę prisijunkite naudodami prisijungimų sąrašą. ConnMan "
 "valdys prisijungimą; iwd skaitys apsaugotą profilį."
 
+msgid "Invalid Settings reply"
+msgstr "Netinkamas nustatymų atsakymas"
+
 msgid "Cannot encode system operation"
 msgstr "Konfigūracijos nuskaititi negalima"
 
@@ -1000,6 +1009,10 @@ msgstr "Netinkamas VPN prijungčių sąrašas"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Netinkamas VPN prijungčių sąrašas"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nėra Wi-Fi įrenginio. Patikrinkite aparatinę jungiklį arba programinę įrangą."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Prieš skenuodami įjunkite Wi-Fi"
@@ -1031,6 +1044,51 @@ msgstr "Nė vienas prijungtas ekranas neturi naudojamino režimo"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Tarpai tarp langų turi būti nuo 0 iki 128 pikselių"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth paslaugų paieškai reikia sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth įrenginys nebeprieinamas"
+
+msgid "Device did not advertise a control channel"
+msgstr "Įrenginys nepatvirtino keitimo."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth yra neprieinamas"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth yra neprieinamas"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth įrenginys nebeprieinamas"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Baigėsi laikas laukiant įrenginio atsakymo"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nėra atpažinto įrenginio atsakymo"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth yra neprieinamas"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Nepalaikomas Bluetooth valdiklis"
+
+msgid "Device control channel is busy"
+msgstr "Įrenginio valdiklių laikas baigėsi"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nepavyko prisijungti prie įrenginio valdymo kanalo"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Baigėsi laikas laukiant ausinių būsenos"
+
+msgid "No valid earbud status received"
+msgstr "Negauta tinkama ausinių būsena"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Įrenginys nepatvirtino keitimo."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Pasirinkite energijos taupymo, subalansuotą arba našumo režimą"
 
@@ -1043,16 +1101,65 @@ msgstr "Pasirinkite paleidimo meniu rodymą arba slėpimą"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Parametre boot_menu pasirinkite menu arba hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Paleidimo konfigūracija užimta"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nepasiekiamas"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Paslėptas tinklas nerastas. Patikrinkite jo pavadinimą, signalą ir radijo būseną, tada dar kartą suskenuokite."
+msgstr ""
+"Paslėptas tinklas nerastas. Patikrinkite jo pavadinimą, signalą ir radijo "
+"būseną, tada dar kartą suskenuokite."
 
 msgid "VPN is unavailable"
 msgstr "Garsas neprieinamas"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · apribotas ryšys"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Jungiama prie {name}"
+
+msgid "Audio unavailable"
+msgstr "Garsas neprieinamas"
+
+msgid "Sound muted"
+msgstr "Garsas"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Garsumas {volume}%"
+
+msgid "External power"
+msgstr "Išorinis maitinimas"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterija {percent}% · įkraunama"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterija {percent}% · iškraunama"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterija {percent}% · pilnai įkrauta"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterija {percent}% · nekraunama"
+
+msgid "Battery level unavailable"
+msgstr "Baterijos lygis neprieinamas"
 
 msgid "Incomplete split"
 msgstr "Nepilnas padalijimas"
@@ -1068,6 +1175,30 @@ msgstr "Išdėstyme gali būti ne daugiau kaip 12 langelių"
 
 msgid "Unexpected extra tiles"
 msgstr "Netikėti papildomi langeliai"
+
+msgid "Halves"
+msgstr " Pusės"
+
+msgid "Wide left"
+msgstr "Plati kairėje"
+
+msgid "Wide right"
+msgstr "Viršuje dešinėje"
+
+msgid "Thirds"
+msgstr "Trečdaliai"
+
+msgid "Focus"
+msgstr "Fokusas"
+
+msgid "Quarters"
+msgstr "Spausdintuvai"
+
+msgid "Stacked right"
+msgstr "Sudėta dešinėje"
+
+msgid "Stacked left"
+msgstr "Numatytasis galinio galo"
 
 msgid "Invalid activation sensitivity"
 msgstr "Netinkamas aktyvinimo jautrumas"
@@ -1221,11 +1352,41 @@ msgstr "Ne VPN veiksmas"
 msgid "Boot configuration is busy"
 msgstr "Paleidimo konfigūracija užimta"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Įkrovimo skaidinys nerastas, arba jis prijungtas tik skaitymui"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Įrašai nesutampa dėl sumažinimo nustatymo"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Įrašuose neminimi CPU sumažinimai"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Vykdomas branduolys paleistas be sumažinimo nustatymo"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Įrašai paleidimo meniu nesutampa"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Įkrovimo įrašai įrašyti prieš tai, kai meniu galėjo būti paslėptas"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Įrašuose neįrašomas paleidimo meniu nustatymas"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Paleidimo skirsnyje nerasta paleidimo įrašų"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Įrenginys nepriėmė perdavimo"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ši paleidyklė neturi rodomo meniu"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Įrenginys nepriėmė perdavimo"
+
+msgid "The boot partition is missing"
+msgstr "Trūksta paleidimo skirsnio"
 
 msgid "Monitor worker is unavailable"
 msgstr "Nepavyko monitoriaus foninė užduotis"
@@ -1242,6 +1403,9 @@ msgstr "Nepavyko monitoriaus foninė užduotis"
 msgid "Invalid monitor worker response"
 msgstr "Netinkamas autentifikavimo atsakymas"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitorius per vėlai neatsakė"
+
 msgid "Monitor hardware access requires root"
 msgstr "Prieigai prie monitoriaus aparatinės įrangos reikia root"
 
@@ -1250,6 +1414,13 @@ msgstr "Netinkamas režimas"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitorius grąžino netinkamą ryškumo diapazoną"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitorius negrąžino pilno galimybių sąrašo. Įprasti valdikliai tikrinami "
+"tiesiogiai."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitorius neturi šiai funkcijai rašomo valdiklio"
@@ -1277,6 +1448,9 @@ msgstr "Nustatymų tarnyba jau veikia"
 
 msgid "PC setup is not pending"
 msgstr "Kompiuterio sąranka nėra laukiama"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Nepavyko nuskaityti monitoriaus profilio"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs ruošimui reikia root sistemoje x86_64"
@@ -1308,12 +1482,27 @@ msgstr "Įkėlimo įrašai nepanašūs į UFlinux konfigūraciją"
 msgid "The boot menu generator produced no entries"
 msgstr "Paleidimo meniu generatorius nesukūrė jokių įrašų"
 
+msgid "The package database is unreadable"
+msgstr "Paketų duomenų bazė neįskaitoma"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nepavyko rasti NVIDIA Standard paleidimo įrašo"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "NVIDIA paleidimo įrašuose yra netinkamas GPU blokavimo atleidimo tikslas"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU atrakinimo modulis neveiksnus"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU atrakinimo modulis neįkeltas"
+
+msgid "The kernel log could not be read"
+msgstr "Nepavyko nuskaityti įkėlimo įrašų."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Branduolys nepranešė apie šio GPU atrakinimą"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Šiam veiksmui neapibrėžta leidimo taisyklė"
@@ -1323,6 +1512,15 @@ msgstr "Administratoriaus leidimas atmestas arba atšauktas"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistemos tarnyba turi būti aktyvuota per D-Bus kaip root"
+
+msgid "Invalid request"
+msgstr "Netinkamas prašymas"
+
+msgid "Request too large or service busy"
+msgstr "Prašymas per didelis"
+
+msgid "Unknown typed operation"
+msgstr "Nežinoma įvesta operacija"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Išjunkite automatinį laiką prieš nustatydami laikrodį"
@@ -1342,6 +1540,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Nežinoma operacija"
+
+msgid "System worker failed"
+msgstr "Nepavyko sistemos procesas"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Pasirinkite įdiegtą IANA laiko juostą"
@@ -1454,9 +1655,6 @@ msgstr "Įdiegti UFlinux šiame kompiuteryje"
 
 #~ msgid "Refresh"
 #~ msgstr "Atnaujinti"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Įkrovimo skiltis turi būti FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC reikalauja PReP įkrovimo skilties"

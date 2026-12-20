@@ -627,6 +627,9 @@ msgstr "პროგრამები"
 msgid "Graphics"
 msgstr "გრაფიკა"
 
+msgid "Distribution"
+msgstr "გავრცელება"
+
 msgid "Distribution version"
 msgstr "გავრცელების ვერსია"
 
@@ -1273,6 +1276,51 @@ msgstr "ძიების პარამეტრები"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ფანჯრებს შორის სიგანე 0-სა და 128 პიქსელს შორის უნდა იყოს"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth სერვისების ძიებას სჭირდება sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth მოწყობილობა აღარ არის ხელმისაწვდომი"
+
+msgid "Device did not advertise a control channel"
+msgstr "მოწყობილობამ ცვლილება არ დაადასტურა."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth მიუწვდომელია"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth მიუწვდომელია"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth მოწყობილობა აღარ არის ხელმისაწვდომი"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "მოწყობილობის პასუხის ლოდინი დროში ამოიწურა"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "ამოცნობილი მოწყობილობის პასუხი არ არის"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth მიუწვდომელია"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "მხარდაუალი Bluetooth მართვის ელემენტი"
+
+msgid "Device control channel is busy"
+msgstr "მოწყობილობის კონტროლის დრო ამოიწურა"
+
+msgid "Could not connect to the device control channel"
+msgstr "მოწყობრლობის სამართავ არხთან დაკავშირება ვერ მოხერხდა"
+
+msgid "Timed out waiting for earbud status"
+msgstr "ყურსასმენების მდგომარეობის ლოდინი დროში ამოიწურა"
+
+msgid "No valid earbud status received"
+msgstr "ყურსასმენების სწორი მდგომარეობა ვერ მიღებულა"
+
+msgid "Earbuds did not confirm the change"
+msgstr "მოწყობილობამ ცვლილება არ დაადასტურა."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1400,6 +1448,9 @@ msgstr "აირჩიეთ ჩატვირთვის მენიუს 
 msgid "Choose boot_menu menu or hidden"
 msgstr "აირჩიეთ boot_menu-სთვის menu ან hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "ჩატვირთვის კონფიგურაცია დაკავებულია"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "გადატვრთვა"
@@ -1409,6 +1460,9 @@ msgstr "გამორთვა"
 
 msgid "Cannot encode system operation"
 msgstr "სისტემური ოპერაციის კოდირება შეუძლებელია"
+
+msgid "Invalid system reply"
+msgstr "სისტემის არასწორი პასუხი"
 
 msgid "This Computer"
 msgstr "ეს კომპიუტერი"
@@ -1446,14 +1500,23 @@ msgstr "OpenDocument პრეზენტაცია"
 msgid "Request too large"
 msgstr "მოთხოვნა ძალიან დიდია"
 
+msgid "Invalid typed system request"
+msgstr "არასწორი აკრეფილი სისტემური მოთხოვნა"
+
 msgid "Missing value"
 msgstr "მნიშვნელობა არ არის"
+
+msgid "Invalid value"
+msgstr "არასწორი მნიშვნელობა"
 
 msgid "Choose on or off"
 msgstr "აირჩიეთ ჩართული ან გამორთული"
 
 msgid "Specify a Bluetooth device path"
 msgstr "უთქვამთ Bluetooth მოწყობილობის გზა"
+
+msgid "Invalid state"
+msgstr "არასწორი მდგომარეობა"
 
 msgid "Missing control"
 msgstr "მართვის ელემენტი არ არის"
@@ -1474,6 +1537,9 @@ msgstr "გამოყენება: uflinux-settingsctl mitigations status|o
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "გამოყენება: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "არასწორი აკრეფილი მოთხოვნა"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1487,6 +1553,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "მომხმარებლის D-Bus სესია მიუწვდომელია"
+
+msgid "Applications could not be loaded"
+msgstr "აპლიკაციების ჩატვირთვა ვერ მოხერხდა"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3371,8 +3440,14 @@ msgstr "წყარო აღემატება წინასწარი 
 msgid "Unsupported capture format"
 msgstr "გადაღების მხარდაუჭირებელი ფორმატი"
 
+msgid "Capture stopped"
+msgstr "ჩაჭერა შეჩერდა"
+
 msgid "Cannot allocate capture buffer"
 msgstr "ჩანაწერის ბუფერის გამოყოფა შეუძლებელია"
+
+msgid "Capture failed"
+msgstr "ჩაჭერა ვერ მოხერხდა"
 
 msgid "Cannot map capture buffer"
 msgstr "ჩანაწერის ბუფერის ასახვა შეუძლებელია"
@@ -3435,9 +3510,6 @@ msgstr "ფიქსაცია ამოცნობის ზოლზე"
 
 msgid "Open containing folder"
 msgstr "შემცველი საქაღალდის გახსნა"
-
-msgid "Applications could not be loaded"
-msgstr "აპლიკაციების ჩატვირთვა ვერ მოხერხდა"
 
 msgid "Searching…"
 msgstr "ძებნა…"
@@ -3516,6 +3588,21 @@ msgstr "სესიების მენეჯერი ხელმისა�
 msgid "Action could not be completed"
 msgstr "ოპერაცია ვერ დასრულდა"
 
+msgid "Bass Up"
+msgstr "ბასი ზემოთ"
+
+msgid "Bass Off"
+msgstr "ბასი გამორთულია"
+
+msgid "Voice"
+msgstr "მეტყველება"
+
+msgid "Heavy"
+msgstr "მძიმე"
+
+msgid "Classic"
+msgstr "კლასიკური"
+
 msgid "Invalid address"
 msgstr "მისამართი არასწორია"
 
@@ -3528,6 +3615,65 @@ msgstr "Samsung შესაბამისი შეტყობინება
 msgid "No recognized device response"
 msgstr "ამოცნობილი მოწყობილობის პასუხი არ არის"
 
+msgid "Left"
+msgstr "მარცხენა"
+
+msgid "Right"
+msgstr "მარჯვენა"
+
+msgid "Case"
+msgstr "ყუთუკი"
+
+msgid "Bass boost"
+msgstr "ბასის გაძლიერება"
+
+msgid "Smooth"
+msgstr "გლუვი"
+
+msgid "Clear"
+msgstr "განცხადი"
+
+msgid "Treble boost"
+msgstr "მაღალი სიხშირეების გაძლიერება"
+
+msgid "Custom"
+msgstr "მორგებული"
+
+msgid "Noise control with one earbud"
+msgstr "ხმაურის კონტროლი ერთ ყურსასმენით"
+
+msgid "Ambient level"
+msgstr "გარემოს დონე"
+
+msgid "Voice detect"
+msgstr "მეტყველების ამოცნობა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "გაგრძელება შემდეგ"
+
+msgid "Pause when removed"
+msgstr "შეჩერება მოხსნისას"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "სირენის ამოცნობა"
+
+msgid "Ambient sound during calls"
+msgstr "გარემო ხმა ზარების დროს"
+
+msgid "Calls"
+msgstr "ზარები"
+
+msgid "Seamless connection"
+msgstr "უწყვეტი კავშირი"
+
+msgid "General"
+msgstr "ზოგადი"
+
+msgid "Neck stretch reminder"
+msgstr "ყელის გაჭიმვის შენახსენებელი"
+
 msgid "Firmware"
 msgstr "მიკროპროგრამა"
 
@@ -3539,6 +3685,9 @@ msgstr "მხარდაუალი ბრძანება"
 
 msgid "Unsupported value"
 msgstr "მხარდაუალი მნიშვნელობა"
+
+msgid "Sound through"
+msgstr "ხმა საშუალებით"
 
 msgid "Battery read rejected"
 msgstr "ბატარეის წაკითხვა უარყოფილია"
@@ -3555,14 +3704,66 @@ msgstr "გარემო"
 msgid "Active noise filter"
 msgstr "ხმაურის აქტიური ფილტრი"
 
+msgid "Earbud battery"
+msgstr "ყურსასმენის ბატარეა"
+
 msgid "earbud"
 msgstr "ყურსასმენელი"
 
 msgid "Unknown codec"
 msgstr "უცნობი კოდეკი"
 
+msgid "Automatic ear detection"
+msgstr "ყურის ავტომატური ამოცნობა"
+
+msgid "Noise control with one AirPod"
+msgstr "ხმაურის კონტროლი ერთ AirPod-ით"
+
+msgid "Swipe to change volume"
+msgstr "გადაფურცლეთ ხმის სიძლიერის შესაცვლელად"
+
+msgid "Personalized volume"
+msgstr "პირადი ხმის სიძლიერე"
+
+msgid "Conversation awareness"
+msgstr "საუბრის ცნობიერება"
+
+msgid "Adaptive"
+msgstr "ადაპტიური"
+
 msgid "Noise control"
 msgstr "ხმაურის მართვა"
+
+msgid "Press speed"
+msgstr "დაჭერის სიჩქარე"
+
+msgid "Default"
+msgstr "ნაგულისხმევი"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "ნელა"
+
+msgid "Slowest"
+msgstr "უფერმკრთალესი"
+
+msgid "Hold duration"
+msgstr "დაჭერის ხანგრძლივობა"
+
+msgid "Shorter"
+msgstr "უფრო მოკლე"
+
+msgid "Shortest"
+msgstr "ყველაზე მოკლე"
+
+msgid "Swipe length"
+msgstr "გადასმის სიგრძე"
+
+msgid "Longer"
+msgstr "უფრო გრძელი"
+
+msgid "Longest"
+msgstr "ყველაზე გრძელი"
 
 msgid "Adaptive reduction"
 msgstr "ადაპტური შემცირება"
@@ -3573,11 +3774,83 @@ msgstr "მხარდაუალი პარამეტრი"
 msgid "Unknown control"
 msgstr "უცნობი მართვის ელემენტი"
 
+msgid "Quiet"
+msgstr "მშვიდი"
+
+msgid "Aware"
+msgstr "ღრმა ყურადღება"
+
 msgid "Listening mode"
 msgstr "მოსმენის რეჟიმი"
 
+msgid "Never"
+msgstr "არასდროს"
+
+msgid "1 hour"
+msgstr "1 საათი"
+
+msgid "Still"
+msgstr "უძრავი"
+
+msgid "Voice prompts"
+msgstr "მეტყველების მინიშნებები"
+
+msgid "Standby timer"
+msgstr "ლოდინის ტაიმერი"
+
+msgid "Multipoint"
+msgstr "მრავალწერტილიანი"
+
+msgid "Immersive audio"
+msgstr "გარშემოხვეული ხმა"
+
+msgid "Touch controls"
+msgstr "შეხების ორგანოები"
+
+msgid "Single pinch"
+msgstr "ერთი დაჭერა"
+
+msgid "Double pinch"
+msgstr "ორმაგი დაჭერა"
+
+msgid "Triple pinch"
+msgstr "სამმაგი დაჭერა"
+
+msgid "Pinch and hold"
+msgstr "დააჭირეთ და დაიმაგრეთ"
+
+msgid "Double pinch during calls"
+msgstr "ორმაგი დაჭერა ზარების დროს"
+
+msgid "Hold during calls"
+msgstr "დაჭერა ზარების დროს"
+
+msgid "Volume swipe"
+msgstr "ხმის გადასმა"
+
+msgid "Gestures"
+msgstr "ჟესტები"
+
+msgid "360 audio"
+msgstr "360° ხმა"
+
+msgid "Head tracking"
+msgstr "თავის თვალთვალი"
+
+msgid "Voice boost"
+msgstr "მეტყველების გაძლიერება"
+
+msgid "Volume normalization"
+msgstr "ხმის ნორმალიზაცია"
+
 msgid "Ear tip fit"
 msgstr "წვერის შესაბამისობა"
+
+msgid "Left fit"
+msgstr "მარცხენა მორგება"
+
+msgid "Right fit"
+msgstr "მარჯვენა მორგება"
 
 msgid "Adjust tip"
 msgstr "წვერის მორგება"
@@ -3588,8 +3861,20 @@ msgstr "კარგი"
 msgid "Test failed"
 msgstr "ტესტი ჩავარდა"
 
+msgid "Ring briefly"
+msgstr "მოკლე ზარი"
+
+msgid "Stop"
+msgstr "შეჩერება"
+
 msgid "Find earbuds"
 msgstr "ყურსასმენლების პოვნა"
+
+msgid "Low latency"
+msgstr "დაბალი დაყოვნება"
+
+msgid "Spatial audio"
+msgstr "სივრცითი ხმა"
 
 msgid "Malformed GATT tree"
 msgstr "არასწორი ფორმის GATT-ხე"
@@ -3641,6 +3926,15 @@ msgstr "საათის აკუმულატორი"
 msgid "Speaker battery"
 msgstr "დინამიკის აკუმულატორი"
 
+msgid "Main"
+msgstr "ნორმალური"
+
+msgid "Bass Boost"
+msgstr "ბასის ამაღლება"
+
+msgid "Flat"
+msgstr "ბრტყელი"
+
 msgid "Unknown preset"
 msgstr "უცნობი წინასწარი პარამეტრი"
 
@@ -3650,11 +3944,23 @@ msgstr "ექულაიზერი"
 msgid "Supported"
 msgstr "მხარდაჭერილი"
 
+msgid "Ring"
+msgstr "რეკვა"
+
 msgid "Find device"
 msgstr "მოწყობილობის პოვნა"
 
+msgid "Sync"
+msgstr "გათანგვა"
+
 msgid "Watch time"
 msgstr "საათის დრო"
+
+msgid "Model"
+msgstr "მოდელი"
+
+msgid "Manufacturer"
+msgstr "მწარმოებელი"
 
 msgid "HID++ request timed out"
 msgstr "HID++ მოთხოვნის დრო ამოიწურა"
@@ -3674,17 +3980,90 @@ msgstr "DPI უარყოფილია"
 msgid "Pointer DPI"
 msgstr "მაჩვენებლის DPI"
 
+msgid "Middle"
+msgstr "შუა"
+
+msgid "Forward"
+msgstr "წინ"
+
 msgid "Unavailable mapping"
 msgstr "მიუწვდომელი მიბმა"
 
 msgid "Unsupported mapping"
 msgstr "მხარდაუალი შესაბამისობა"
 
+msgid "Mouse buttons"
+msgstr "თაგანის ღილაკები"
+
+msgid "High-resolution scrolling"
+msgstr "მაღალი გარჩევადობის გადაფურცვლა"
+
+msgid "Horizontal scrolling"
+msgstr "ჰორიზონტალური გადაფურცლვა"
+
+msgid "Multi-touch"
+msgstr "მრავალშეხება"
+
+msgid "Pressure"
+msgstr "წნევა"
+
+msgid "Volume keys"
+msgstr "ხმის ღილაკები"
+
+msgid "Playback keys"
+msgstr "დაკვრის კლავიშები"
+
+msgid "Side buttons"
+msgstr "გვერდითი ღილაკები"
+
+msgid "Guide button"
+msgstr "მითითების ღილაკი"
+
+msgid "Stick clicks"
+msgstr "სტიკების დაწკაპუნება"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "ანალოგური ტრიგერები"
+
+msgid "Test"
+msgstr "შემოწმება"
+
 msgid "Vibration"
 msgstr "ვიბრაცია"
 
+msgid "Axis sample"
+msgstr "ღერძის ნიმუში"
+
 msgid "Input features"
 msgstr "შეტანის ფუნქციები"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "ლურჯი"
+
+msgid "Mint"
+msgstr "პიტნისფერი"
+
+msgid "Purple"
+msgstr "იისფერი"
+
+msgid "Amber"
+msgstr "ქარვისფერი"
+
+msgid "Red"
+msgstr "წითელი"
+
+msgid "Release"
+msgstr "გათავისუფლება"
+
+msgid "Light"
+msgstr "ღია"
+
+msgid "Firm"
+msgstr "მტკიცე"
 
 msgid "Unsupported color"
 msgstr "მხარდაუალი ფერი"
@@ -3701,11 +4080,17 @@ msgstr "სინათლის ზოლის მორგება"
 msgid "Set trigger resistance"
 msgstr "ტრიგერების წინააღმდეგობის მორგება"
 
+msgid "Controller"
+msgstr "კონტროლერი"
+
 msgid "Invalid button order"
 msgstr "ღილაკების თანმიმდევრობა არასწორია"
 
 msgid "No buttons"
 msgstr "ღილაკები არ არის"
+
+msgid "Swap"
+msgstr "გადატანა"
 
 msgid "South and east buttons"
 msgstr "სამხრეთული და აღმოსავლეთის ღილაკები"
@@ -3718,6 +4103,9 @@ msgstr "გაათავისუფლეთ ხელკეტები ც�
 
 msgid "Release sticks first"
 msgstr "ჯერ გაათავისუფლეთ ღეროები"
+
+msgid "Linux joystick applications"
+msgstr "Linux-ის ჯოისტიკის აპები"
 
 msgid "Cipher allocation failed"
 msgstr "გაშიფვრის ალგორითმის გამოყოფა ჩავარდა"
@@ -3755,8 +4143,17 @@ msgstr "აუდიო მოვლენების მარყუჟის 
 msgid "Cannot initialize audio client"
 msgstr "აუდიო კლიენტის ინიციალიზაცია შეუძლებელია"
 
+msgid "Audio connection failed"
+msgstr "ხმასთან დაკავშირება ვერ მოხერხდა"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "აუდიოს სერვერმა ეს ცვლილება არ დაადასტურა"
+
+msgid "No default audio input"
+msgstr "ნაგულისხმევი აუდიო შესასვლელი არ არის"
+
+msgid "No default audio output"
+msgstr "ნაგულისხმები ხმის გამოსავალი არ არის"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire აუდიო მიუწვდომელია"
@@ -3797,12 +4194,21 @@ msgstr "შესაბამისი აუდიო მოწყობილ�
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ ობიექტების სია არასწორია"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth-ის ბატარეა დაბალია"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth-მოწყობილობა"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth გამორთულია"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "სკანირებამდე ჩართეთ Bluetooth"
+
+msgid "Scan cancelled"
+msgstr "სკანირება გაუქმდა"
 
 msgid "No pending pairing"
 msgstr "მოლოდინში მყოფი დაწყვილება არ არის"
@@ -3900,8 +4306,18 @@ msgstr "ეკრანის რეჟიმი გაქრა"
 msgid "Invalid display orientation"
 msgstr "ეკრანის ორიენტაცია არასწორია"
 
+msgid "Output management ended"
+msgstr "გამოსავლის მართვა დასრულდა"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "ეკრანის დრაივერმა უარყო ეს რეჟიმი, მასშტაბი ან VRR პარამეტრი"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "გადატანისას ეკრანები შეიცვალა; განაახლეთ და სცადეთ თავიდან"
+
 msgid "The NVIDIA helper reported an unreadable state"
-msgstr "NVIDIA-ის დამხმარე პროგრამამ წაუკითხავი მდგომარეობის შესახებ შეატყობინა"
+msgstr ""
+"NVIDIA-ის დამხმარე პროგრამამ წაუკითხავი მდგომარეობის შესახებ შეატყობინა"
 
 msgid "Cannot encode the NVIDIA operation"
 msgstr "NVIDIA-ს ოპერაციის კოდირება შეუძლებელია"
@@ -3918,6 +4334,9 @@ msgstr "ბეჭდვითი ოპერაციის კოდირე�
 msgid "Invalid printing system response"
 msgstr "ბეჭდვითი სისტემის არასწორი პასუხი"
 
+msgid "The broker reported an unreadable state"
+msgstr "ბროკერმა წაუკითხავი მდგომარეობა დააფიქსირა"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS ბროკერი მიუწვდომელია"
 
@@ -3929,6 +4348,9 @@ msgstr "ბროკერის პასუხი ზედმეტად დ
 
 msgid "The broker sent an unreadable reply"
 msgstr "ბროკერმა წაუკითხავი პასუხი გაგზავნა"
+
+msgid "The broker refused the request"
+msgstr "ბროკერმა უარყო მოთხოვნა"
 
 msgid "Unsupported broker operation"
 msgstr "მხარდაუალი ბროკერის ოპერაცია"
@@ -3957,8 +4379,17 @@ msgstr "სესიის უცნობი იდენტიფიკატ�
 msgid "A user login session is required"
 msgstr "საჭიროა მომხმარებლის შესვლის სესია"
 
+msgid "Invalid request"
+msgstr "არასწორი მოთხოვნა"
+
+msgid "Unknown typed operation"
+msgstr "უცნობი აკრეფილი ოპერაცია"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight სერვისის ცვლილება უკვე მიმდინარეობს"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf დროულად მზად არ იყო"
 
 msgid "Invalid monitor inventory"
 msgstr "მონიტორების ინვენტარი არასწორია"
@@ -3999,6 +4430,13 @@ msgstr "ბეჭდვის მდგომარეობა არასწ�
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA-ს მდგომარეობა არასწორია"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"გარე ეკრანის სიკაშკაშე ხელმიუწვდომელია. საჭიროა აქტიური ლოკალური სესია და "
+"DDC/CI მხარდაჭერა."
+
 msgid "Invalid boot state"
 msgstr "ჩატვირთვის მდგომარეობა არასწორია"
 
@@ -4023,6 +4461,9 @@ msgstr "გამოსვლების მართვა მიუწვდ�
 msgid "Pila supports SDR output only"
 msgstr "Pila მხოლოდ SDR გამოსასვლელს უჭერს მხარს"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "მომთხოვ აპლიკაცია დაიხურა; ეკრანის ცვლილება გაუქმდა"
+
 msgid "Output management disappeared"
 msgstr "გამოსვლების მართვა გაქრა"
 
@@ -4046,6 +4487,15 @@ msgstr "ფონის სურათი 16 მეგაპიქსელი�
 
 msgid "Wallpaper worker failed"
 msgstr "ფონის სურათის დამმუშავებელი ჩავარდა"
+
+msgid "Enter the PIN shown on the device"
+msgstr "შიყვანეთ PIN, რომელსაც მოწყობილობა აჩვენებს"
+
+msgid "Enter the six-digit passkey"
+msgstr "შიყვანეთ ექვსნიშნა გასაღები"
+
+msgid "Allow this device to pair?"
+msgstr "ნება მივცეთ ამ მოწყობილობას დაწყვილების?"
 
 msgid "Pairing request expired"
 msgstr "დაწყვილების მოთხოვნის ვადა გავიდა"
@@ -4134,6 +4584,25 @@ msgstr "თარიღი მიუწვდომელია"
 msgid "Time unavailable"
 msgstr "დრო მიუწვდომელია"
 
+msgid "Could not save the received file"
+msgstr "მიღებული ფაილის შენახვა ვერ მოხერხდა"
+
+msgid "Not accepting this file"
+msgstr "ეს ფაილი მიღებული არ არის"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "Bluetooth-ფაილის მოთხოვნა"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "გახსენით Bluetooth ფაილის მისაღებად ან უაროსაყბად."
+
+msgid "File transfer complete"
+msgstr "ფაილის გადაცემა დასრულდა"
+
+msgid "File transfer failed"
+msgstr "ფაილის გადაცემა ვერ მოხერხდა"
+
 msgid "Unknown sender"
 msgstr "უცნობი გამგზავნი"
 
@@ -4215,6 +4684,9 @@ msgstr "ფანჯრის ამომცნობი აკლია"
 msgid "unsupported decoration"
 msgstr "მხარდაუალი გაფორმება"
 
+msgid "Invalid Settings reply"
+msgstr "პარამეტრების არასწორი პასუხი"
+
 msgid "Invalid system response"
 msgstr "სისტემის არასწორი პასუხი"
 
@@ -4232,6 +4704,11 @@ msgstr "ConnMan-ის ტექნოლოგიების სია არ�
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan-ის კავშირების სია არასწორია"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Wi-Fi მოწყობილობა ხელმიუწვდომელია. შეამოწმეთ ჰარდვერის გადამრთველი ან "
+"მიკროპროგრამა."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "სკანირებამდე ჩართეთ Wi-Fi"
@@ -4267,10 +4744,54 @@ msgstr "ConnMan მიუწვდომელია"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "დამალული ქსელი ვერ მოიძებნა. შეამოწმეთ მისი სახელი, სიგნალი და რადიოს მდგომარეობა, შემდეგ კვლავ დაასკანირეთ."
+msgstr ""
+"დამალული ქსელი ვერ მოიძებნა. შეამოწმეთ მისი სახელი, სიგნალი და რადიოს "
+"მდგომარეობა, შემდეგ კვლავ დაასკანირეთ."
 
 msgid "VPN is unavailable"
 msgstr "VPN მიუწვდომელია"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · შეზღუდული კავშირი"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "მიერთება {name}"
+
+msgid "Audio unavailable"
+msgstr "ხმა მიუწვდომელია"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "ხმა"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ხმის სიძლიერე {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "ბატარეა {percent}% · იტენება"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "ბატარეა {percent}% · იცლება"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "ბატარეა {percent}% · სრულად დამუხტულია"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "ბატარეა {percent}% · არ იტენება"
+
+msgid "Battery level unavailable"
+msgstr "ბატარეის დონე მიუწვდომელია"
 
 msgid "Incomplete split"
 msgstr "გაყოფა არასრულია"
@@ -4286,6 +4807,30 @@ msgstr "განლაგებაში შეიძლება მაქს�
 
 msgid "Unexpected extra tiles"
 msgstr "მოულოდნელი დამატებითი კაფლები"
+
+msgid "Halves"
+msgstr "ნახევრები"
+
+msgid "Wide left"
+msgstr "განი მარცხნივ"
+
+msgid "Wide right"
+msgstr "ზედა მარჯვენა"
+
+msgid "Thirds"
+msgstr "მესამედები"
+
+msgid "Focus"
+msgstr "ფოკუსი"
+
+msgid "Quarters"
+msgstr "პრინტერები"
+
+msgid "Stacked right"
+msgstr "მარჯვნივ დაწყობილი"
+
+msgid "Stacked left"
+msgstr "ბექენდის ნაგულისხმევი"
 
 msgid "Invalid activation sensitivity"
 msgstr "არასწორი აქტივაციის მგრძნობელობა"
@@ -4435,11 +4980,42 @@ msgstr "ეს არ არის VPN-მოქმედება"
 msgid "Boot configuration is busy"
 msgstr "ჩატვირთვის კონფიგურაცია დაკავებულია"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "ჩატვირთვის დანაყოფი ვერ მოიძებნა, ან მხოლოდ-წაკითხვად არის მიერთებული"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "ჩატვირთვის ჩანაწერები არ დაეთანხმნენ შემსუბუქების პარამეტრს"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "ჩატვირთვის ჩანაწერები არ იხსენიებს CPU-ს შემსუბუქებებს"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "გაშვებული ბირთვის გაშვება შეამცირების პარამეტრის გარეშე მოხდა"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "ჩატვირთვის ჩანაწერები არ დაეთანხმნენ ჩატვირთვის მენიუს"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"ჩატვირთვის ჩანაწერები ჩაიწერა იმის წინ, სანამ მენიუს დამალვა შეიძლებოდა"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "ჩატვირთვის ჩანაწერები არ ნახავს ჩატვირთვის მენიუს პარამეტრს"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "ჩატვირთვის პარტიციაში ჩატვირთვის ჩანაწერები ვერ მოიძებნა"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "მოწყობილობამ გადაცემა არ მიიღო"
+
 msgid "This boot loader has no menu to show"
 msgstr "ამ ჩამტვირთავს საჩვენებელი მენიუ არ აქვს"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "მოწყობილობამ გადაცემა არ მიიღო"
+
+msgid "The boot partition is missing"
+msgstr "ჩატვირთვის დანაწევრება აკლია"
 
 msgid "Monitor worker is unavailable"
 msgstr "მონიტორის დამმუშავებელი მიუწვდომელია"
@@ -4456,6 +5032,9 @@ msgstr "მონიტორის დამმუშავებელი ჩ�
 msgid "Invalid monitor worker response"
 msgstr "მონიტორის დამმუშავებლის არასწორი პასუხი"
 
+msgid "The monitor did not respond in time"
+msgstr "მონიტორმა დროულად არ უპასუხა"
+
 msgid "Monitor hardware access requires root"
 msgstr "მონიტორის ჰარდვეილზე წვდომას root სჭირდება"
 
@@ -4464,6 +5043,13 @@ msgstr "მონიტორის მოთხოვნა არასწო�
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "მონიტორმა არასწორი სიკაშკავის დიაპაზონი დააბრუნა"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"მონიტორმა შესაძლებლობების სრული სია არ დააბრუნა. ჩვეულებრივი მართვის "
+"საშუალებები პირდაპირ შემოწმდება."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "მონიტორი ამ ფუნქციისთვის ჩასაწერ მართულს არ ავლენს"
@@ -4491,6 +5077,9 @@ msgstr "დრაივერის ოპერაცია უკვე გა
 
 msgid "PC setup is not pending"
 msgstr "კომპიუტერის მორიგება არ არის მოსალოდნელი"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "მონიტორის პროფილის წაკითხვა ვერ მოხერხდა"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs-ის მომზადებას x86_64-ზე root სჭირდება"
@@ -4522,12 +5111,27 @@ msgstr "ჩატვირთვის ჩანაწერები UFlinux-�
 msgid "The boot menu generator produced no entries"
 msgstr "ჩატვირთვის მენიუს გენერატორმა ჩანაწერები ვერ შექმნა"
 
+msgid "The package database is unreadable"
+msgstr "პაკეტების ბაზა წაუკითხავია"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-ის ჩატვირთვის ჩანაწერი ვერ მოიძებნა"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "NVIDIA-ს ჩატვირთვის ჩანაწერებში არასწორი GPU-ს ჩაკეტვის მოხსნის სამიზნეა"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU-ის განბლოკვის მოდული არააქტიურია"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU-ის განბლოკვის მოდული არ ჩატვირთულა"
+
+msgid "The kernel log could not be read"
+msgstr "ტვირთვის ჩანაწერების წაკითხვა ვერ მოხერხდა."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "ბირთვმა ამ GPU-ს განბლოკვის შესახებ არ გააზიარა"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ამ ოპერაციისთვის ავტორიზაციის წესი არ არის განსაზღვრული"
@@ -4537,6 +5141,9 @@ msgstr "ადმინისტრატორის ავტორიზა�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "სისტემური სერვისი root-ად D-Bus-ით უნდა გააქტიურდეს"
+
+msgid "Request too large or service busy"
+msgstr "მოთხოვნა ძალიან დიდია"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "საათის დაყენებამდე გამორთეთ ავტომატური დრო"
@@ -4556,6 +5163,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "უცნობი ოპერაცია"
+
+msgid "System worker failed"
+msgstr "სისტემის დამმუშავებელი ჩავარდა"
 
 msgid "Choose an installed IANA timezone"
 msgstr "აირჩიეთ დაინსტალირებული IANA დროის სარტყელი"
@@ -4735,6 +5345,9 @@ msgstr "Bluetooth-ის ჩართვა ან გამორთვა"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth-ის ენერგომომარაგების ცვლილებისთვის ავტორიზაციაა საჭირო"
+
+#~ msgid "Service "
+#~ msgstr "სერვისის შეჩერება"
 
 #~ msgid "Add Device…"
 #~ msgstr "მოწყობილობის დამატება…"

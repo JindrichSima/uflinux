@@ -47,7 +47,9 @@ msgstr "Virtualnyja desktopy"
 msgid ""
 "Open Overview with Super+Tab. Drag a window to another desktop or press "
 "Super+Ctrl+Shift+Left or Right."
-msgstr "Adkryć Aŭglad z Super+Tab. Peraciahnicie akno na inšy pracouny stol abo nacisnicie Super+Ctrl+Shift+Left abo Right."
+msgstr ""
+"Adkryć Aŭglad z Super+Tab. Peraciahnicie akno na inšy pracouny stol abo "
+"nacisnicie Super+Ctrl+Shift+Left abo Right."
 
 msgid "Dynamic"
 msgstr "Dynamyčny"
@@ -630,6 +632,9 @@ msgstr "Prahrama"
 msgid "Graphics"
 msgstr "Hrafika"
 
+msgid "Distribution"
+msgstr "Dystrybutcyja"
+
 msgid "Distribution version"
 msgstr "Viersija dystrybutyvu"
 
@@ -1012,7 +1017,7 @@ msgstr "U hety momant nichto nie padklučany."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Connected"
-msgstr "Złučana"
+msgstr "Padkłiučana"
 
 msgid "Waiting for reconnect"
 msgstr "Čakajem pierapadłučennia"
@@ -1283,6 +1288,51 @@ msgstr "Pošuk naład"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Adlehłasci pamiž aknami pavinny być ad 0 da 128 piksielaŭ"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Dłia pošuku słužbaŭ Bluetooth patrabujecca sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Pryłada Bluetooth bolš niedastupnaja"
+
+msgid "Device did not advertise a control channel"
+msgstr "Pryłada nie pacvierdziła zmianiennie."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth niedastupny"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth niedastupny"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Pryłada Bluetooth bolš niedastupnaja"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Čas čakannia adkazu pryłady zakinčyŭsia"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Niama raspaznanaha adkazu pryłady"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth niedastupny"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Niepadtrymlivajemaje kiravannie Bluetooth"
+
+msgid "Device control channel is busy"
+msgstr "Čas kiravannia pryładaj skončyŭsia"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nie ŭdałosia padkłiučycca da kanała kiravannia pryłady"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Čas čakannia stanu navušnikaŭ zakinčyŭsia"
+
+msgid "No valid earbud status received"
+msgstr "Atrymana niesapraŭdny stan navušnikaŭ"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Pryłada nie pacvierdziła zmianiennie."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1410,6 +1460,9 @@ msgstr "Vybierycie pakaz abo schavannie mieniu zahruzki"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Dla boot_menu vybierycie menu abo hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Kanfihuracyja zahruzki zaniataja"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Pierazapuscić"
@@ -1419,6 +1472,9 @@ msgstr "Vyklučyć"
 
 msgid "Cannot encode system operation"
 msgstr "Niemahčyma zakadavać systemnuju apieracyju"
+
+msgid "Invalid system reply"
+msgstr "Niapraviłny adkaz sistemy"
 
 msgid "This Computer"
 msgstr "Hety kampjutar"
@@ -1456,14 +1512,23 @@ msgstr "Prezientacyja OpenDocument"
 msgid "Request too large"
 msgstr "Zapyt zanadta vialiki"
 
+msgid "Invalid typed system request"
+msgstr "Niapraviłny ŭviedzieny sistemny zapyt"
+
 msgid "Missing value"
 msgstr "Adsutničaje značennie"
+
+msgid "Invalid value"
+msgstr "Niapraviłnaje značennie"
 
 msgid "Choose on or off"
 msgstr "Vybierycie ŭklučana abo vyklučana"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Ukažycie šlach da pryłady Bluetooth"
+
+msgid "Invalid state"
+msgstr "Niapraviłny stan"
 
 msgid "Missing control"
 msgstr "Adsutničaje kiravannie"
@@ -1484,6 +1549,9 @@ msgstr "Vykarystannie: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Vykarystannie: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Niapraviłny ŭviedzieny zapyt"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1497,6 +1565,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Sieans D-Bus karystalnika niedastupny"
+
+msgid "Applications could not be loaded"
+msgstr "Nie ŭdałosia zahruzić prahramy"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -2416,7 +2487,7 @@ msgid "Connection failed"
 msgstr "Nie ŭdałosia złučycca"
 
 msgid "Disconnected"
-msgstr "Adklučana"
+msgstr "Adkłiučana"
 
 #, rust-format
 msgid ""
@@ -3391,8 +3462,14 @@ msgstr ""
 msgid "Unsupported capture format"
 msgstr "Niepadtrymlivajemy farmat zachopu"
 
+msgid "Capture stopped"
+msgstr "Zachop spynieny"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Nie ŭdałosia vyłučyć bufier zachopu"
+
+msgid "Capture failed"
+msgstr "Zachop nie ŭdałosia"
 
 msgid "Cannot map capture buffer"
 msgstr "Nie ŭdałosia adlustravać bufier zachopu"
@@ -3454,9 +3531,6 @@ msgstr "Prykrypić da paneli zadań"
 
 msgid "Open containing folder"
 msgstr "Adkryć utrymlivałnuju tečku"
-
-msgid "Applications could not be loaded"
-msgstr "Nie ŭdałosia zahruzić prahramy"
 
 msgid "Searching…"
 msgstr "Pošuk…"
@@ -3536,6 +3610,21 @@ msgstr "Kiraŭnik sieansaŭ niedastupny"
 msgid "Action could not be completed"
 msgstr "Nie ŭdałosia vykanać dziejannie"
 
+msgid "Bass Up"
+msgstr "Basy ŭhoru"
+
+msgid "Bass Off"
+msgstr "Basy vykłiučany"
+
+msgid "Voice"
+msgstr "Hołas"
+
+msgid "Heavy"
+msgstr "Ciažka"
+
+msgid "Classic"
+msgstr "Kłasika"
+
 msgid "Invalid address"
 msgstr "Niapravilny adras"
 
@@ -3548,6 +3637,65 @@ msgstr "Niama adpaviednaha paviedamlennia Samsung"
 msgid "No recognized device response"
 msgstr "Niama raspaznanaha adkazu pryłady"
 
+msgid "Left"
+msgstr "Łievy"
+
+msgid "Right"
+msgstr "Pravy"
+
+msgid "Case"
+msgstr "Futłiar"
+
+msgid "Bass boost"
+msgstr "Paviełičennie basoŭ"
+
+msgid "Smooth"
+msgstr "Roŭna"
+
+msgid "Clear"
+msgstr "Ačyscic"
+
+msgid "Treble boost"
+msgstr "Paviełičennie vysokich častot"
+
+msgid "Custom"
+msgstr "Ułasny"
+
+msgid "Noise control with one earbud"
+msgstr "Kiravannie šumam z adnym navušnikam"
+
+msgid "Ambient level"
+msgstr "Uzrovien navakołnaha huku"
+
+msgid "Voice detect"
+msgstr "Vyjaŭłiennie hołasu"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Praciahnuc pasłia"
+
+msgid "Pause when removed"
+msgstr "Prypynac pry vymanni"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Vyjaŭłiennie sirieny"
+
+msgid "Ambient sound during calls"
+msgstr "Navakołnaje asiaroddzie padčas zvankoŭ"
+
+msgid "Calls"
+msgstr "Zvanki"
+
+msgid "Seamless connection"
+msgstr "Biasšvoŭnaje złučennie"
+
+msgid "General"
+msgstr "Ahułnyja"
+
+msgid "Neck stretch reminder"
+msgstr "Nahadvannie pra rasciažku šyi"
+
 msgid "Firmware"
 msgstr "Prašyŭka"
 
@@ -3559,6 +3707,9 @@ msgstr "Niepadtrymlivajemaja kamanda"
 
 msgid "Unsupported value"
 msgstr "Niepadtrymlivajemnaje značennie"
+
+msgid "Sound through"
+msgstr "Hukpraz"
 
 msgid "Battery read rejected"
 msgstr "Čytannie batarei adchilena"
@@ -3575,14 +3726,66 @@ msgstr "Navakolny huk"
 msgid "Active noise filter"
 msgstr "Filtr aktyŭnaha šumapryhłušennia"
 
+msgid "Earbud battery"
+msgstr "Batareja navušnikaŭ"
+
 msgid "earbud"
 msgstr "navušnik"
 
 msgid "Unknown codec"
 msgstr "Nieviadomy kodek"
 
+msgid "Automatic ear detection"
+msgstr "Aŭtamatyčnaje vyznačennie vušej"
+
+msgid "Noise control with one AirPod"
+msgstr "Kiravannie šumam z adnym AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Prakrucicie, kab zmianic hučnasc"
+
+msgid "Personalized volume"
+msgstr "Indyviduałnaja hučnasc"
+
+msgid "Conversation awareness"
+msgstr "Uvaha da razmovy"
+
+msgid "Adaptive"
+msgstr "Adaptyŭnaje"
+
 msgid "Noise control"
 msgstr "Kiravannie šumam"
+
+msgid "Press speed"
+msgstr "CHutkasc naciskannia"
+
+msgid "Default"
+msgstr "Pa zmaŭčanni"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Pavołniej"
+
+msgid "Slowest"
+msgstr "Najpavołniej"
+
+msgid "Hold duration"
+msgstr "Praciahłasc naciskannia"
+
+msgid "Shorter"
+msgstr "Karaciej"
+
+msgid "Shortest"
+msgstr "Najkaraciej"
+
+msgid "Swipe length"
+msgstr "Daŭžynia prakručvannia"
+
+msgid "Longer"
+msgstr "Daŭžej"
+
+msgid "Longest"
+msgstr "Najdaŭžej"
 
 msgid "Adaptive reduction"
 msgstr "Adaptyŭnaje šumapryhłušennie"
@@ -3593,11 +3796,83 @@ msgstr "Niepadtrymlivajemy nalaad"
 msgid "Unknown control"
 msgstr "Nieviadomaje kiravannie"
 
+msgid "Quiet"
+msgstr "Cicha"
+
+msgid "Aware"
+msgstr "Uvažłivy"
+
 msgid "Listening mode"
 msgstr "Režym prasłuchoŭvannia"
 
+msgid "Never"
+msgstr "Nikołi"
+
+msgid "1 hour"
+msgstr "1 hadzina"
+
+msgid "Still"
+msgstr "Nieruchomy"
+
+msgid "Voice prompts"
+msgstr "Hałasavyja padkazki"
+
+msgid "Standby timer"
+msgstr "Tajmier čakannia"
+
+msgid "Multipoint"
+msgstr "Šmatkroŭnasc"
+
+msgid "Immersive audio"
+msgstr "Ab'jomny huk"
+
+msgid "Touch controls"
+msgstr "Siensornaje kiravannie"
+
+msgid "Single pinch"
+msgstr "Adzin nacisk"
+
+msgid "Double pinch"
+msgstr "Padvojnaje naciskannie"
+
+msgid "Triple pinch"
+msgstr "Patrojnaje naciskannie"
+
+msgid "Pinch and hold"
+msgstr "Nacisnuc i trymac"
+
+msgid "Double pinch during calls"
+msgstr "Padvojnaje naciskannie padčas zvankoŭ"
+
+msgid "Hold during calls"
+msgstr "Trymac padčas zvankoŭ"
+
+msgid "Volume swipe"
+msgstr "Prakručvannie hučnasci"
+
+msgid "Gestures"
+msgstr "Žesty"
+
+msgid "360 audio"
+msgstr "360-hradusny huk"
+
+msgid "Head tracking"
+msgstr "Sačennie za hałavoj"
+
+msgid "Voice boost"
+msgstr "Paviełičennie hołasu"
+
+msgid "Volume normalization"
+msgstr "Narmałizacyja hučnasci"
+
 msgid "Ear tip fit"
 msgstr "Pasadka ambušury"
+
+msgid "Left fit"
+msgstr "Pasadka złieva"
+
+msgid "Right fit"
+msgstr "Pasadka sprava"
 
 msgid "Adjust tip"
 msgstr "Pravieryć pasadku"
@@ -3609,8 +3884,20 @@ msgstr "Dobra"
 msgid "Test failed"
 msgstr "Pravierka nie projdziena"
 
+msgid "Ring briefly"
+msgstr "Karotki sihnał"
+
+msgid "Stop"
+msgstr "Spynic"
+
 msgid "Find earbuds"
 msgstr "Znajsci navušniki"
+
+msgid "Low latency"
+msgstr "Nizkaja zatrymka"
+
+msgid "Spatial audio"
+msgstr "Prastoravy huk"
 
 msgid "Malformed GATT tree"
 msgstr "Drjeva GATT niapravilnaj formy"
@@ -3661,6 +3948,15 @@ msgstr "Zarad hadzinnika"
 msgid "Speaker battery"
 msgstr "Zarad dynamika"
 
+msgid "Main"
+msgstr "Zvyčajna"
+
+msgid "Bass Boost"
+msgstr "Paviełičennie basoŭ"
+
+msgid "Flat"
+msgstr "Roŭna"
+
 msgid "Unknown preset"
 msgstr "Nieviadomy presiet"
 
@@ -3670,11 +3966,23 @@ msgstr "Ekvałajzier"
 msgid "Supported"
 msgstr "Padtrymlivajecca"
 
+msgid "Ring"
+msgstr "Zazvanic"
+
 msgid "Find device"
 msgstr "Znajsci pryładu"
 
+msgid "Sync"
+msgstr "Sinchranizavac"
+
 msgid "Watch time"
 msgstr "Čas na hadzinniku"
+
+msgid "Model"
+msgstr "Madel"
+
+msgid "Manufacturer"
+msgstr "Vytvorca"
 
 msgid "HID++ request timed out"
 msgstr "Čas zapytu HID++ skončyŭsia"
@@ -3695,17 +4003,89 @@ msgstr "DPI adchileny"
 msgid "Pointer DPI"
 msgstr "DPI pakazalnika"
 
+msgid "Middle"
+msgstr "Siaredniaja"
+
+msgid "Forward"
+msgstr "Napierad"
+
 msgid "Unavailable mapping"
 msgstr "Supastaŭlennie niedastupnaje"
 
 msgid "Unsupported mapping"
 msgstr "Niepadtrymlivajemaje supastaŭlennie"
 
+msgid "Mouse buttons"
+msgstr "Knopki myšy"
+
+msgid "High-resolution scrolling"
+msgstr "Prakrutka vysokaj dakładnasci"
+
+msgid "Horizontal scrolling"
+msgstr "Haryzantałnaje prakručvannie"
+
+msgid "Multi-touch"
+msgstr "Šmatkrocievy"
+
+msgid "Pressure"
+msgstr "Cisk"
+
+msgid "Volume keys"
+msgstr "Knopki hučnasci"
+
+msgid "Playback keys"
+msgstr "Knop prajhravannia"
+
+msgid "Side buttons"
+msgstr "Bakavyja knopki"
+
+msgid "Guide button"
+msgstr "Knopka Guide"
+
+msgid "Stick clicks"
+msgstr "Prakrutka stikaŭ"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Anałahavyja tryhiery"
+
+msgid "Test"
+msgstr "Pravierka"
+
 msgid "Vibration"
 msgstr "Vibracyja"
 
+msgid "Axis sample"
+msgstr "Vybarka vosi"
+
 msgid "Input features"
 msgstr "Mahčymasci ŭvodu"
+
+msgid "Blue"
+msgstr "Sini"
+
+msgid "Mint"
+msgstr "Miatny"
+
+msgid "Purple"
+msgstr "Fijałietavy"
+
+msgid "Amber"
+msgstr "Burštynavy"
+
+msgid "Red"
+msgstr "Čyrvony"
+
+msgid "Release"
+msgstr "Asłabic"
+
+msgid "Light"
+msgstr "Svietłaja"
+
+msgid "Firm"
+msgstr "Mocna"
 
 msgid "Unsupported color"
 msgstr "Niepadtrymlivajemy koler"
@@ -3722,11 +4102,17 @@ msgstr "Naładzić svietłavuju panel"
 msgid "Set trigger resistance"
 msgstr "Naładzić supraciŭlennie tryhieraŭ"
 
+msgid "Controller"
+msgstr "Kantrołier"
+
 msgid "Invalid button order"
 msgstr "Niasapraŭdny paradak knopak"
 
 msgid "No buttons"
 msgstr "Niama knopak"
+
+msgid "Swap"
+msgstr "Zmianic"
 
 msgid "South and east buttons"
 msgstr "Knopki na poŭdni i ŭschodzie"
@@ -3739,6 +4125,9 @@ msgstr "Adpuscicie styki pierad centryravam"
 
 msgid "Release sticks first"
 msgstr "Spačatku adpuscicie styki"
+
+msgid "Linux joystick applications"
+msgstr "Prahramy dłia hułniavych džojstykaŭ Linux"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3777,8 +4166,18 @@ msgstr "Niemahčyma inicyjalizavać cykł padziejaŭ aŭdyjo"
 msgid "Cannot initialize audio client"
 msgstr "Niemahčyma inicyjalizavać klijenta aŭdyjo"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Nie ŭdałosia złučycca z aŭdyja"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Aŭdyjosiervier nie padacvierdziŭ hetuju zmienu"
+
+msgid "No default audio input"
+msgstr "Niama standartnaha aŭdyjoŭvadu"
+
+msgid "No default audio output"
+msgstr "Niama pradvyznačanaha aŭdyjavychadu"
 
 msgid "PipeWire audio is unavailable"
 msgstr "Aŭdyjo PipeWire niedastupnaje"
@@ -3819,11 +4218,20 @@ msgstr "Niama adpaviednaj aŭdyjopryłady"
 msgid "Invalid BlueZ object list"
 msgstr "Niasapraŭdny spis abjektaŭ BlueZ"
 
+msgid "Low Bluetooth battery"
+msgstr "Nizki zarad batarei Bluetooth"
+
+msgid "Bluetooth device"
+msgstr "Pryłada Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth vyklučany"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Uklučycie Bluetooth pierad skanavanniem"
+
+msgid "Scan cancelled"
+msgstr "Skanavannie skasovana"
 
 msgid "No pending pairing"
 msgstr "Niama spałučennia ŭ čakanni"
@@ -3921,6 +4329,15 @@ msgstr "Režym dyspleja znik"
 msgid "Invalid display orientation"
 msgstr "Niapravilnaja aryjentacyja dyspleja"
 
+msgid "Output management ended"
+msgstr "Kiravannie vychadam zaviaršyłasia"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Drajvier ekrana adchiłiŭ hety režym, maštab abo paramietr VRR"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Ekrany zmianiłisia padčas užyvannia; abnavicie i pasprabujcie znoŭ"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Dapamožnaja prahrama NVIDIA paviedamila pra niečytelny stan"
 
@@ -3939,6 +4356,9 @@ msgstr "Niemahčyma zakadavać apieracyju druku"
 msgid "Invalid printing system response"
 msgstr "Niapravilny adkaz systemy druku"
 
+msgid "The broker reported an unreadable state"
+msgstr "Pasrednik paviedamiŭ pra niečytełny stan"
+
 msgid "The RDS broker is not reachable"
 msgstr "Brokier RDS niedastupny"
 
@@ -3950,6 +4370,9 @@ msgstr "Adkaz brokiera zanadta vialiki"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Brokier dasłaŭ niečytelny adkaz"
+
+msgid "The broker refused the request"
+msgstr "Pasrednik adchiłiŭ zapyt"
 
 msgid "Unsupported broker operation"
 msgstr "Niepadtrymlivajemaja apieracyja brokiera"
@@ -3978,8 +4401,17 @@ msgstr "Nieviadomy identyifikatar sieansa"
 msgid "A user login session is required"
 msgstr "Patrabujecca sieans uvachodu karystalnika"
 
+msgid "Invalid request"
+msgstr "Niapraviłny zapyt"
+
+msgid "Unknown typed operation"
+msgstr "Nieviadomaja ŭviedzienaja apieracyja"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Zmiena servisu Moonlight užo vykonvajecca"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf nie padrychtavaŭsia svoječasova"
 
 msgid "Invalid monitor inventory"
 msgstr "Niapravilny inwientar manitora"
@@ -4020,6 +4452,13 @@ msgstr "Niapravilny stan druku"
 msgid "Invalid NVIDIA state"
 msgstr "Niapravilny stan NVIDIA"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"JArkasc zniešniaha ekrana niedastupnaja. Patrabujecca aktyŭnaja łakałnaja "
+"siesija i padtrymka DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Niapravilny stan zahruzki"
 
@@ -4044,6 +4483,9 @@ msgstr "Kiravannie vychadami niedastupnaje"
 msgid "Pila supports SDR output only"
 msgstr "Pila padtrymlivaje tolki vychad SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Prahrama, iakaja zapytvała, zakryłasia; zmianiennie ekrana admieniena"
+
 msgid "Output management disappeared"
 msgstr "Kiravannie vychadami znikła"
 
@@ -4067,6 +4509,15 @@ msgstr "Špalery pieravyšajuć limit pamiaci ŭ 16 miehapiksielaŭ"
 
 msgid "Wallpaper worker failed"
 msgstr "Pamyłka pracesu špaler"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Uviadzicie PIN-kod, pakazany na pryładzie"
+
+msgid "Enter the six-digit passkey"
+msgstr "Uviadzicie šasciznačny kłiuč"
+
+msgid "Allow this device to pair?"
+msgstr "Dazvołic hetaj pryładzie spałučycca?"
 
 msgid "Pairing request expired"
 msgstr "Termin zapytu na spałučennie skončyŭsia"
@@ -4156,6 +4607,24 @@ msgstr "Data niedastupnaja"
 msgid "Time unavailable"
 msgstr "Čas niedastupny"
 
+msgid "Could not save the received file"
+msgstr "Nie ŭdałosia zachavac atrymany fajł"
+
+msgid "Not accepting this file"
+msgstr "Hety fajł nie prymajecca"
+
+msgid "Bluetooth file request"
+msgstr "Zapyt fajła Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Adkryjcie Bluetooth, kab pryniac abo adchiłic fajł."
+
+msgid "File transfer complete"
+msgstr "Pieradača fajła zavieršana"
+
+msgid "File transfer failed"
+msgstr "Pieradača fajła nie atrymałasia"
+
 msgid "Unknown sender"
 msgstr "Nieviadomy adpraŭnik"
 
@@ -4237,6 +4706,9 @@ msgstr "adsutničaje adpaviadannie akna"
 msgid "unsupported decoration"
 msgstr "niepadtrymlivajecca dekaracyja"
 
+msgid "Invalid Settings reply"
+msgstr "Niapraviłny adkaz Settings"
+
 msgid "Invalid system response"
 msgstr "Niapravilny adkaz systemy"
 
@@ -4254,6 +4726,11 @@ msgstr "Niapravilny spis technalohij ConnMan"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Niapravilny spis złučenniaŭ ConnMan"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Niama dastupnaj pryłady Wi-Fi. Praviercie aparatny pierakłiučałnik abo "
+"mikraprahramu."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Uklučycie Wi-Fi pierad skanavanniem"
@@ -4290,10 +4767,54 @@ msgstr "ConnMan niedastupny"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Schavanaja sietka nie znajdziena. Praviercie jaje nazvu, sinyal i stan radyjo, zatym skanujcie znoŭ."
+msgstr ""
+"Schavanaja sietka nie znajdziena. Praviercie jaje nazvu, sinyal i stan "
+"radyjo, zatym skanujcie znoŭ."
 
 msgid "VPN is unavailable"
 msgstr "VPN niedastupny"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · abmiežavanaje złučennie"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Złučennie z {name}"
+
+msgid "Audio unavailable"
+msgstr "Aŭdyja niedastupnaje"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Huk"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Hučnasc {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batareja {percent}% · zaradžajecca"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batareja {percent}% · razradžajecca"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batareja {percent}% · poŭna zaradžana"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batareja {percent}% · nie zaradžajecca"
+
+msgid "Battery level unavailable"
+msgstr "Uzrovien zaradu batarei niedastupny"
 
 msgid "Incomplete split"
 msgstr "Niepoŭny padzieł"
@@ -4309,6 +4830,31 @@ msgstr "Raskładka moža mieć da 12 plitak"
 
 msgid "Unexpected extra tiles"
 msgstr "Niečakanyja lišnija plitki"
+
+msgid "Halves"
+msgstr "Pałovy"
+
+msgid "Wide left"
+msgstr "Šyroki złieva"
+
+msgid "Wide right"
+msgstr "Vierch-prav"
+
+msgid "Thirds"
+msgstr "Treci"
+
+msgid "Focus"
+msgstr "Fokus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Pryntary"
+
+msgid "Stacked right"
+msgstr "Stos sprava"
+
+msgid "Stacked left"
+msgstr "Standartnaje značennie bekenda"
 
 msgid "Invalid activation sensitivity"
 msgstr "Niapravilnaja adčuvalnasć aktyvacyi"
@@ -4460,11 +5006,43 @@ msgstr "Nie dziejannie VPN"
 msgid "Boot configuration is busy"
 msgstr "Kanfihuracyja zahruzki zaniataja"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Razdzieł zahruzki nie znojdzieny abo ion mantavany tołki dłia čytannia"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Zapisy zahruzki nie zhadžajucca adnosna paramietra zmiakčennia"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Zapisy zahruzki nie zhadvajuc zmiakčenni pracesara"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr ""
+"JAdro, iakoje pracuje, było zapuščana biez paramietra zmianšennia ryzyk"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Zapisy zahruzki nie zhadžajucca adnosna mieniu zahruzki"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Zahruzačnyja zapisy byłi zapisany da taho, iak mieniu možna było schavac"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Zapisy zahruzki nie ŭtrymłivajuc paramietr mieniu zahruzki"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Na razdziele zahruzki zapisy zahruzki nie znojdzieny"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Pryłada nie pryniała pieradaču"
+
 msgid "This boot loader has no menu to show"
 msgstr "U hetaha zahruzčyka niama mieniu dla pakazu"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Pryłada nie pryniała pieradaču"
+
+msgid "The boot partition is missing"
+msgstr "Razdzieł zahruzki adsutničaje"
 
 msgid "Monitor worker is unavailable"
 msgstr "Praces manitora niedastupny"
@@ -4481,6 +5059,9 @@ msgstr "Pamyłka pracesu manitora"
 msgid "Invalid monitor worker response"
 msgstr "Niapravilny adkaz pracesu manitora"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor nie adkazaŭ svoječasova"
+
 msgid "Monitor hardware access requires root"
 msgstr "Dostup da aparatnaha zabiespiačennia manitora patrabuje root"
 
@@ -4489,6 +5070,13 @@ msgstr "Niapravilny zapyt manitora"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Manitor viarnuŭ niapravilny dyjapazon jarkasci"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Manitor nie viarnuŭ poŭny spis mahčymasciej. Ahułnyja ełiemienty kiravannia "
+"praviarajucca napramuju."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Manitor nie daje zapisvalnaha kiravannia dla hetaj funkcyi"
@@ -4516,6 +5104,9 @@ msgstr "Apieracyja drejvera ŭžo vykonvajecca"
 
 msgid "PC setup is not pending"
 msgstr "Nałada PK nie čakaje vykanannia"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Nie ŭdałosia pračytać profil manitora"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Padrychtoŭka initramfs NVIDIA patrabuje root na x86_64"
@@ -4547,11 +5138,26 @@ msgstr "Zapisy zahruzki nie padobnyja na kanfihuracyju UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Hienieratar mieniu zahruzki nie stvaryŭ zapisaŭ"
 
+msgid "The package database is unreadable"
+msgstr "Baza danych pakietaŭ nie čytajecca"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nie ŭdałosia znajsci zapis zahruzki NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Zapisy zahruzki NVIDIA zmiaščajuć niapravilnuju meć razbłakiroŭki GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Moduł razbłakiroŭki GPU nieaktyŭny"
+
+msgid "The GPU unlock module did not load"
+msgstr "Moduł razbłakiroŭki GPU nie zahruziŭsia"
+
+msgid "The kernel log could not be read"
+msgstr "Nie ŭdałosia pračytać zapisy zahruzki."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "JAdro nie paviedamiła ab razbłakiroŭcy hetaha GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Dla hetaj apieracyi nie vyznačana praviła aŭtaryzacyi"
@@ -4561,6 +5167,9 @@ msgstr "Aŭtaryzacyja administratara adchilena abo admieniena"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistemnaja słužba pavinna aktyvavacca praz D-Bus ad imia root"
+
+msgid "Request too large or service busy"
+msgstr "Zapyt zanadta vialiki"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Adklučycie aŭtamatyčny čas pierad ustalavanniem hadzinnika"
@@ -4580,6 +5189,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Nieviadomaja apieracyja"
+
+msgid "System worker failed"
+msgstr "Sistemny rabotnik nie spracavaŭ"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Vybierycie ŭstalavanuju časavuju zonu IANA"
@@ -4764,6 +5376,9 @@ msgstr "Uklučyć abo vyklučyć Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Dla zmieny stanu chartavannia Bluetooth patrabujecca aŭtaryzacyja"
+
+#~ msgid "Service "
+#~ msgstr "Spynić słužbu"
 
 #~ msgid "Add Device…"
 #~ msgstr "Dadać pryładu…"

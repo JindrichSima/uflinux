@@ -113,14 +113,14 @@ impl Default for Tiling {
         let half = UNIT / 2;
         let third = UNIT / 3;
         let layouts = [
-            ("Halves", vec![half, 0, 0]),
-            ("Wide left", vec![2 * third, 0, 0]),
-            ("Wide right", vec![third, 0, 0]),
-            ("Thirds", vec![third, 0, half, 0, 0]),
-            ("Focus", vec![UNIT / 4, 0, 2 * third, 0, 0]),
-            ("Quarters", vec![half, -half, 0, 0, -half, 0, 0]),
-            ("Stacked right", vec![half, 0, -half, 0, 0]),
-            ("Stacked left", vec![half, -half, 0, 0, 0]),
+            (mark("Halves"), vec![half, 0, 0]),
+            (mark("Wide left"), vec![2 * third, 0, 0]),
+            (mark("Wide right"), vec![third, 0, 0]),
+            (mark("Thirds"), vec![third, 0, half, 0, 0]),
+            (mark("Focus"), vec![UNIT / 4, 0, 2 * third, 0, 0]),
+            (mark("Quarters"), vec![half, -half, 0, 0, -half, 0, 0]),
+            (mark("Stacked right"), vec![half, 0, -half, 0, 0]),
+            (mark("Stacked left"), vec![half, -half, 0, 0, 0]),
         ]
         .into_iter()
         .map(|(name, splits)| Layout {

@@ -633,6 +633,9 @@ msgstr "Logiciel"
 msgid "Graphics"
 msgstr "Graphiques"
 
+msgid "Distribution"
+msgstr "Distribution"
+
 msgid "Distribution version"
 msgstr "Version de la distribution"
 
@@ -1288,6 +1291,51 @@ msgstr "Paramètres de recherche"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "L’espacement des fenêtres doit être compris entre 0 et 128 pixels"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "La recherche de services Bluetooth nécessite sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Le périphérique Bluetooth n’est plus disponible"
+
+msgid "Device did not advertise a control channel"
+msgstr "L’appareil n’a pas confirmé la modification."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth est indisponible"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth est indisponible"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Le périphérique Bluetooth n’est plus disponible"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Délai d'attente dépassé pour la réponse de l'appareil"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Aucune réponse d’appareil reconnue"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth est indisponible"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Commande Bluetooth non prise en charge"
+
+msgid "Device control channel is busy"
+msgstr "Les contrôles de l’appareil ont expiré"
+
+msgid "Could not connect to the device control channel"
+msgstr "Impossible de se connecter au canal de contrôle de l'appareil"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Délai d'attente dépassé pour l'état des écouteurs"
+
+msgid "No valid earbud status received"
+msgstr "Aucun état valide des écouteurs reçu"
+
+msgid "Earbuds did not confirm the change"
+msgstr "L’appareil n’a pas confirmé la modification."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1414,6 +1462,9 @@ msgstr "Choisissez afficher ou masquer pour le menu de démarrage"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Choisissez menu ou masqué pour boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "La configuration de démarrage est occupée"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Redémarrer"
@@ -1423,6 +1474,9 @@ msgstr "Éteindre"
 
 msgid "Cannot encode system operation"
 msgstr "Impossible d’encoder l’opération système"
+
+msgid "Invalid system reply"
+msgstr "Réponse non valide du système"
 
 msgid "This Computer"
 msgstr "Cet ordinateur"
@@ -1460,14 +1514,23 @@ msgstr "Présentation OpenDocument"
 msgid "Request too large"
 msgstr "Requête trop volumineuse"
 
+msgid "Invalid typed system request"
+msgstr "Demande système typée non valide"
+
 msgid "Missing value"
 msgstr "Valeur manquante"
+
+msgid "Invalid value"
+msgstr "Valeur non valide"
 
 msgid "Choose on or off"
 msgstr "Choisir activé ou désactivé"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Spécifier un chemin de périphérique Bluetooth"
+
+msgid "Invalid state"
+msgstr "État non valide"
 
 msgid "Missing control"
 msgstr "Contrôle manquant"
@@ -1488,6 +1551,9 @@ msgstr "Utilisation : uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Utilisation : uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Demande typée non valide"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1501,6 +1567,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Aucune session D-Bus utilisateur n’est disponible"
+
+msgid "Applications could not be loaded"
+msgstr "Impossible de charger les applications"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3388,8 +3457,14 @@ msgstr "La source dépasse la limite d’aperçu en mémoire limitée"
 msgid "Unsupported capture format"
 msgstr "Format de capture non pris en charge"
 
+msgid "Capture stopped"
+msgstr "Capture arrêtée"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Impossible d’allouer la mémoire tampon de capture"
+
+msgid "Capture failed"
+msgstr "Échec de la capture"
 
 msgid "Cannot map capture buffer"
 msgstr "Impossible de mapper la mémoire tampon de capture"
@@ -3451,9 +3526,6 @@ msgstr "Épingler à la barre des tâches"
 
 msgid "Open containing folder"
 msgstr "Ouvrir le dossier parent"
-
-msgid "Applications could not be loaded"
-msgstr "Impossible de charger les applications"
 
 msgid "Searching…"
 msgstr "Recherche en cours…"
@@ -3533,6 +3605,21 @@ msgstr "Gestionnaire de session indisponible"
 msgid "Action could not be completed"
 msgstr "L’action n’a pas pu être terminée"
 
+msgid "Bass Up"
+msgstr "Graves vers le haut"
+
+msgid "Bass Off"
+msgstr "Graves désactivés"
+
+msgid "Voice"
+msgstr "Voix"
+
+msgid "Heavy"
+msgstr "Lourd"
+
+msgid "Classic"
+msgstr "Classique"
+
 msgid "Invalid address"
 msgstr "Adresse non valide"
 
@@ -3545,6 +3632,64 @@ msgstr "Aucun message Samsung correspondant"
 msgid "No recognized device response"
 msgstr "Aucune réponse d’appareil reconnue"
 
+msgid "Left"
+msgstr "Gauche"
+
+msgid "Right"
+msgstr "Droite"
+
+msgid "Case"
+msgstr "Étui"
+
+msgid "Bass boost"
+msgstr "Renforcement des graves"
+
+msgid "Smooth"
+msgstr "Doux"
+
+msgid "Clear"
+msgstr "Clair"
+
+msgid "Treble boost"
+msgstr "Renforcement des aigus"
+
+msgid "Custom"
+msgstr "Personnalisé"
+
+msgid "Noise control with one earbud"
+msgstr "Réduction du bruit avec un écouteur"
+
+msgid "Ambient level"
+msgstr "Niveau ambiant"
+
+msgid "Voice detect"
+msgstr "Détection de la voix"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Reprendre après"
+
+msgid "Pause when removed"
+msgstr "Mettre en pause au retrait"
+
+msgid "Siren detection"
+msgstr "Détection de sirène"
+
+msgid "Ambient sound during calls"
+msgstr "Son ambiant pendant les appels"
+
+msgid "Calls"
+msgstr "Appels"
+
+msgid "Seamless connection"
+msgstr "Connexion fluide"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Neck stretch reminder"
+msgstr "Rappel d’étirement du cou"
+
 msgid "Firmware"
 msgstr "Micrologiciel"
 
@@ -3556,6 +3701,9 @@ msgstr "Commande non prise en charge"
 
 msgid "Unsupported value"
 msgstr "Valeur non prise en charge"
+
+msgid "Sound through"
+msgstr "Sortie du son par"
 
 msgid "Battery read rejected"
 msgstr "La lecture de la batterie a été refusée"
@@ -3572,14 +3720,66 @@ msgstr "Ambiant"
 msgid "Active noise filter"
 msgstr "Filtre de bruit actif"
 
+msgid "Earbud battery"
+msgstr "Batterie de l’écouteur"
+
 msgid "earbud"
 msgstr "écouteur"
 
 msgid "Unknown codec"
 msgstr "Codec inconnu"
 
+msgid "Automatic ear detection"
+msgstr "Détection automatique de l’oreille"
+
+msgid "Noise control with one AirPod"
+msgstr "Réduction du bruit avec un AirPod"
+
+msgid "Swipe to change volume"
+msgstr "Balayer pour modifier le volume"
+
+msgid "Personalized volume"
+msgstr "Volume personnalisé"
+
+msgid "Conversation awareness"
+msgstr "Conscience de la conversation"
+
+msgid "Adaptive"
+msgstr "Adaptatif"
+
 msgid "Noise control"
 msgstr "Contrôle du bruit"
+
+msgid "Press speed"
+msgstr "Vitesse d'appui"
+
+msgid "Default"
+msgstr "Par défaut"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Plus lent"
+
+msgid "Slowest"
+msgstr "Le plus lent"
+
+msgid "Hold duration"
+msgstr "Durée d'appui"
+
+msgid "Shorter"
+msgstr "Plus court"
+
+msgid "Shortest"
+msgstr "Le plus court"
+
+msgid "Swipe length"
+msgstr "Longueur du balayage"
+
+msgid "Longer"
+msgstr "Plus long"
+
+msgid "Longest"
+msgstr "Le plus long"
 
 msgid "Adaptive reduction"
 msgstr "Réduction adaptative"
@@ -3590,11 +3790,83 @@ msgstr "Paramètre non pris en charge"
 msgid "Unknown control"
 msgstr "Contrôle inconnu"
 
+msgid "Quiet"
+msgstr "Silencieux"
+
+msgid "Aware"
+msgstr "Éveillé"
+
 msgid "Listening mode"
 msgstr "Mode d’écoute"
 
+msgid "Never"
+msgstr "Jamais"
+
+msgid "1 hour"
+msgstr "1 heure"
+
+msgid "Still"
+msgstr "Immobile"
+
+msgid "Voice prompts"
+msgstr "Annonces vocales"
+
+msgid "Standby timer"
+msgstr "Minuterie de veille"
+
+msgid "Multipoint"
+msgstr "Multipoint"
+
+msgid "Immersive audio"
+msgstr "Son immersif"
+
+msgid "Touch controls"
+msgstr "Commandes tactiles"
+
+msgid "Single pinch"
+msgstr "Une pince"
+
+msgid "Double pinch"
+msgstr "Appui double"
+
+msgid "Triple pinch"
+msgstr "Appui triple"
+
+msgid "Pinch and hold"
+msgstr "Pincer et maintenir"
+
+msgid "Double pinch during calls"
+msgstr "Appui double pendant les appels"
+
+msgid "Hold during calls"
+msgstr "Maintien pendant les appels"
+
+msgid "Volume swipe"
+msgstr "Balayage du volume"
+
+msgid "Gestures"
+msgstr "Gestes"
+
+msgid "360 audio"
+msgstr "Audio 360"
+
+msgid "Head tracking"
+msgstr "Suivi de la tête"
+
+msgid "Voice boost"
+msgstr "Renforcement de la voix"
+
+msgid "Volume normalization"
+msgstr "Normalisation du volume"
+
 msgid "Ear tip fit"
 msgstr "Ajustement des embouts"
+
+msgid "Left fit"
+msgstr "Ajustement gauche"
+
+msgid "Right fit"
+msgstr "Ajustement droite"
 
 msgid "Adjust tip"
 msgstr "Ajuster l’embout"
@@ -3605,8 +3877,20 @@ msgstr "Correct"
 msgid "Test failed"
 msgstr "Échec du test"
 
+msgid "Ring briefly"
+msgstr "Sonner brièvement"
+
+msgid "Stop"
+msgstr "Arrêter"
+
 msgid "Find earbuds"
 msgstr "Localiser les écouteurs"
+
+msgid "Low latency"
+msgstr "Faible latence"
+
+msgid "Spatial audio"
+msgstr "Audio spatial"
 
 msgid "Malformed GATT tree"
 msgstr "Arborescence GATT malformée"
@@ -3658,6 +3942,15 @@ msgstr "Batterie de la montre"
 msgid "Speaker battery"
 msgstr "Batterie du haut-parleur"
 
+msgid "Main"
+msgstr "Normal"
+
+msgid "Bass Boost"
+msgstr "Renforcer les graves"
+
+msgid "Flat"
+msgstr "Plat"
+
 msgid "Unknown preset"
 msgstr "Préréglage inconnu"
 
@@ -3667,11 +3960,23 @@ msgstr "Égaliseur"
 msgid "Supported"
 msgstr "Pris en charge"
 
+msgid "Ring"
+msgstr "Faire sonner"
+
 msgid "Find device"
 msgstr "Localiser l’appareil"
 
+msgid "Sync"
+msgstr "Synchroniser"
+
 msgid "Watch time"
 msgstr "Heure de la montre"
+
+msgid "Model"
+msgstr "Modèle"
+
+msgid "Manufacturer"
+msgstr "Fabricant"
 
 msgid "HID++ request timed out"
 msgstr "La requête HID++ a expiré"
@@ -3691,17 +3996,89 @@ msgstr "DPI refusé"
 msgid "Pointer DPI"
 msgstr "DPI du pointeur"
 
+msgid "Middle"
+msgstr "Milieu"
+
+msgid "Forward"
+msgstr "Avancer"
+
 msgid "Unavailable mapping"
 msgstr "Mappage indisponible"
 
 msgid "Unsupported mapping"
 msgstr "Mappage non pris en charge"
 
+msgid "Mouse buttons"
+msgstr "Boutons de la souris"
+
+msgid "High-resolution scrolling"
+msgstr "Défilement haute résolution"
+
+msgid "Horizontal scrolling"
+msgstr "Défilement horizontal"
+
+msgid "Multi-touch"
+msgstr "Multi-touch"
+
+msgid "Pressure"
+msgstr "Pression"
+
+msgid "Volume keys"
+msgstr "Touches de volume"
+
+msgid "Playback keys"
+msgstr "Touches de lecture"
+
+msgid "Side buttons"
+msgstr "Boutons latéraux"
+
+msgid "Guide button"
+msgstr "Bouton Guide"
+
+msgid "Stick clicks"
+msgstr "Clics des sticks"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Gâchettes analogiques"
+
+msgid "Test"
+msgstr "Tester"
+
 msgid "Vibration"
 msgstr "Vibreur"
 
+msgid "Axis sample"
+msgstr "Échantillon de l'axe"
+
 msgid "Input features"
 msgstr "Fonctionnalités d’entrée"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Mint"
+msgstr "Menthe"
+
+msgid "Purple"
+msgstr "Violet"
+
+msgid "Amber"
+msgstr "Ambre"
+
+msgid "Red"
+msgstr "Rouge"
+
+msgid "Release"
+msgstr "Relâcher"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Firm"
+msgstr "Ferme"
 
 msgid "Unsupported color"
 msgstr "Couleur non prise en charge"
@@ -3718,11 +4095,17 @@ msgstr "Définir la barre lumineuse"
 msgid "Set trigger resistance"
 msgstr "Définir la résistance des gâchettes"
 
+msgid "Controller"
+msgstr "Manette"
+
 msgid "Invalid button order"
 msgstr "Ordre des boutons invalide"
 
 msgid "No buttons"
 msgstr "Aucun bouton"
+
+msgid "Swap"
+msgstr "Inverser"
 
 msgid "South and east buttons"
 msgstr "Boutons sud et est"
@@ -3735,6 +4118,9 @@ msgstr "Relâchez les sticks avant de recentrer"
 
 msgid "Release sticks first"
 msgstr "Relâchez d’abord les sticks"
+
+msgid "Linux joystick applications"
+msgstr "Applications Linux pour joystick"
 
 msgid "Cipher allocation failed"
 msgstr "L’allocation du chiffrement a échoué"
@@ -3772,8 +4158,17 @@ msgstr "Impossible d’initialiser la boucle d’événements audio"
 msgid "Cannot initialize audio client"
 msgstr "Impossible d’initialiser le client audio"
 
+msgid "Audio connection failed"
+msgstr "Échec de la connexion audio"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Le serveur audio n’a pas confirmé cette modification"
+
+msgid "No default audio input"
+msgstr "Aucune entrée audio par défaut"
+
+msgid "No default audio output"
+msgstr "Pas de sortie audio par défaut"
 
 msgid "PipeWire audio is unavailable"
 msgstr "L’audio PipeWire est indisponible"
@@ -3814,11 +4209,20 @@ msgstr "Aucun appareil audio correspondant"
 msgid "Invalid BlueZ object list"
 msgstr "Liste d’objets BlueZ invalide"
 
+msgid "Low Bluetooth battery"
+msgstr "Batterie Bluetooth faible"
+
+msgid "Bluetooth device"
+msgstr "Périphérique Bluetooth"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth est désactivé"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Activez Bluetooth avant de lancer la recherche"
+
+msgid "Scan cancelled"
+msgstr "Analyse annulée"
 
 msgid "No pending pairing"
 msgstr "Aucun appairage en attente"
@@ -3916,6 +4320,17 @@ msgstr "Le mode d’affichage a disparu"
 msgid "Invalid display orientation"
 msgstr "Orientation d’affichage non valide"
 
+msgid "Output management ended"
+msgstr "La gestion des sorties s’est terminée"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr ""
+"Le pilote d’affichage a refusé ce mode, cette échelle ou cette option VRR"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr ""
+"Les affichages ont changé pendant l’application ; actualisez et réessayez"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "L’assistant NVIDIA a signalé un état illisible"
 
@@ -3934,6 +4349,9 @@ msgstr "Impossible d’encoder l’opération d’impression"
 msgid "Invalid printing system response"
 msgstr "Réponse du système d’impression non valide"
 
+msgid "The broker reported an unreadable state"
+msgstr "Le courtier a signalé un état illisible"
+
 msgid "The RDS broker is not reachable"
 msgstr "Le broker RDS est injoignable"
 
@@ -3945,6 +4363,9 @@ msgstr "La réponse du broker est trop volumineuse"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Le broker a envoyé une réponse illisible"
+
+msgid "The broker refused the request"
+msgstr "Le courtier a refusé la demande"
 
 msgid "Unsupported broker operation"
 msgstr "Opération du broker non prise en charge"
@@ -3973,8 +4394,17 @@ msgstr "Identifiant de session inconnu"
 msgid "A user login session is required"
 msgstr "Une session de connexion utilisateur est requise"
 
+msgid "Invalid request"
+msgstr "Demande non valide"
+
+msgid "Unknown typed operation"
+msgstr "Opération typée inconnue"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Une modification du service Moonlight est déjà en cours"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf n'est pas devenu prêt à temps"
 
 msgid "Invalid monitor inventory"
 msgstr "Inventaire des moniteurs non valide"
@@ -4016,6 +4446,13 @@ msgstr "État d’impression non valide"
 msgid "Invalid NVIDIA state"
 msgstr "État NVIDIA non valide"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"La luminosité de l'écran externe n'est pas disponible. Une session locale "
+"active et une prise en charge DDC/CI sont nécessaires."
+
 msgid "Invalid boot state"
 msgstr "État de démarrage non valide"
 
@@ -4040,6 +4477,11 @@ msgstr "La gestion des sorties est indisponible"
 msgid "Pila supports SDR output only"
 msgstr "Pila prend uniquement en charge la sortie SDR"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr ""
+"L'application demanderesse s'est fermée ; la modification d'affichage a été "
+"annulée"
+
 msgid "Output management disappeared"
 msgstr "La gestion des sorties a disparu"
 
@@ -4063,6 +4505,15 @@ msgstr "Le fond d’écran dépasse la limite mémoire de 16 mégapixels"
 
 msgid "Wallpaper worker failed"
 msgstr "Le processus du fond d’écran a échoué"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Saisissez le code PIN affiché sur l'appareil"
+
+msgid "Enter the six-digit passkey"
+msgstr "Saisissez la clé à six chiffres"
+
+msgid "Allow this device to pair?"
+msgstr "Autoriser ce périphérique à s’appairer ?"
 
 msgid "Pairing request expired"
 msgstr "La demande d’appairage a expiré"
@@ -4151,6 +4602,24 @@ msgstr "Date indisponible"
 msgid "Time unavailable"
 msgstr "Heure indisponible"
 
+msgid "Could not save the received file"
+msgstr "Impossible d’enregistrer le fichier reçu"
+
+msgid "Not accepting this file"
+msgstr "Ce fichier n’est pas accepté"
+
+msgid "Bluetooth file request"
+msgstr "Demande de fichier Bluetooth"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Ouvrez Bluetooth pour accepter ou refuser le fichier."
+
+msgid "File transfer complete"
+msgstr "Transfert de fichier terminé"
+
+msgid "File transfer failed"
+msgstr "Échec du transfert du fichier"
+
 msgid "Unknown sender"
 msgstr "Expéditeur inconnu"
 
@@ -4232,6 +4701,9 @@ msgstr "Correspondance de fenêtre manquante"
 msgid "unsupported decoration"
 msgstr "Décoration non prise en charge"
 
+msgid "Invalid Settings reply"
+msgstr "Réponse non valide des Paramètres"
+
 msgid "Invalid system response"
 msgstr "Réponse du système non valide"
 
@@ -4249,6 +4721,11 @@ msgstr "Liste des technologies ConnMan non valide"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Liste des connexions ConnMan non valide"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Aucun appareil Wi-Fi n'est disponible. Vérifiez l'interrupteur matériel ou "
+"le micrologiciel."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Activez le Wi-Fi avant de lancer la recherche"
@@ -4283,10 +4760,54 @@ msgstr "ConnMan indisponible"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Réseau caché introuvable. Vérifiez son nom, son signal et l’état de la radio, puis relancez la recherche."
+msgstr ""
+"Réseau caché introuvable. Vérifiez son nom, son signal et l’état de la "
+"radio, puis relancez la recherche."
 
 msgid "VPN is unavailable"
 msgstr "Le VPN est indisponible"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · connectivité limitée"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Connexion à {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio indisponible"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Son"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volume {volume} %"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batterie {percent} % · en charge"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batterie {percent} % · en décharge"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batterie {percent} % · complètement chargée"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batterie {percent} % · pas de charge"
+
+msgid "Battery level unavailable"
+msgstr "Niveau de batterie indisponible"
 
 msgid "Incomplete split"
 msgstr "Répartition incomplète"
@@ -4303,6 +4824,30 @@ msgstr "Une disposition peut contenir jusqu’à 12 mosaïques"
 
 msgid "Unexpected extra tiles"
 msgstr "Mosaïques supplémentaires inattendues"
+
+msgid "Halves"
+msgstr "Moitiés"
+
+msgid "Wide left"
+msgstr "Large à gauche"
+
+msgid "Wide right"
+msgstr "En haut à droite"
+
+msgid "Thirds"
+msgstr "Tiers"
+
+msgid "Focus"
+msgstr "Focus"
+
+msgid "Quarters"
+msgstr "Imprimantes"
+
+msgid "Stacked right"
+msgstr "Pile à droite"
+
+msgid "Stacked left"
+msgstr "Valeur par défaut du backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Sensibilité d’activation non valide"
@@ -4456,11 +5001,44 @@ msgstr "Ce n’est pas une action VPN"
 msgid "Boot configuration is busy"
 msgstr "La configuration de démarrage est occupée"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"La partition d'amorçage est introuvable, ou elle est montée en lecture seule"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Les entrées d’amorçage sont en désaccord sur l’option d’atténuation"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Les entrées d’amorçage ne mentionnent pas les atténuations du CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Le noyau en cours d'exécution a été démarré sans option d'atténuation"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Les entrées d’amorçage sont en désaccord sur le menu de démarrage"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Les entrées d'amorçage ont été écrites avant que le menu puisse être masqué"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr ""
+"Les entrées d’amorçage n’enregistrent aucune option du menu de démarrage"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Aucune entrée de démarrage trouvée sur la partition de démarrage"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "L’appareil n’a pas accepté le transfert"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ce chargeur d’amorçage n’a aucun menu à afficher"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "L’appareil n’a pas accepté le transfert"
+
+msgid "The boot partition is missing"
+msgstr "La partition d’amorçage est manquante"
 
 msgid "Monitor worker is unavailable"
 msgstr "Le service de contrôle de l’écran est indisponible"
@@ -4477,6 +5055,9 @@ msgstr "Échec du service de contrôle de l’écran"
 msgid "Invalid monitor worker response"
 msgstr "Réponse du service de contrôle de l’écran non valide"
 
+msgid "The monitor did not respond in time"
+msgstr "L’écran n’a pas répondu à temps"
+
 msgid "Monitor hardware access requires root"
 msgstr "L’accès au matériel de l’écran nécessite root"
 
@@ -4485,6 +5066,13 @@ msgstr "Demande du moniteur non valide"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "L’écran a renvoyé une plage de luminosité non valide"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Le moniteur n'a pas renvoyé de liste complète des capacités. Les commandes "
+"habituelles sont vérifiées directement."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "L’écran n’expose pas de contrôle modifiable pour cette fonction"
@@ -4513,6 +5101,9 @@ msgstr "Une opération du pilote est déjà en cours"
 msgid "PC setup is not pending"
 msgstr "L’installation du PC n’est pas en attente"
 
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Impossible de lire le profil du moniteur"
+
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "La préparation de l’initramfs NVIDIA nécessite root sur x86_64"
 
@@ -4538,10 +5129,14 @@ msgid "Install the NVIDIA driver before changing GPU unlock"
 msgstr "Installez le pilote NVIDIA avant de modifier le déverrouillage du GPU"
 
 msgid "The boot entries do not look like a UFlinux configuration"
-msgstr "Les entrées de démarrage ne ressemblent pas à une configuration UFlinux"
+msgstr ""
+"Les entrées de démarrage ne ressemblent pas à une configuration UFlinux"
 
 msgid "The boot menu generator produced no entries"
 msgstr "Le générateur du menu de démarrage n’a produit aucune entrée"
+
+msgid "The package database is unreadable"
+msgstr "La base de données des paquets est illisible"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "L’entrée de démarrage NVIDIA Standard est introuvable"
@@ -4551,6 +5146,18 @@ msgstr ""
 "Les entrées de démarrage NVIDIA contiennent une cible de déverrouillage du "
 "GPU non valide"
 
+msgid "The GPU unlock module is inactive"
+msgstr "Le module de déverrouillage du GPU est inactif"
+
+msgid "The GPU unlock module did not load"
+msgstr "Le module de déverrouillage du GPU n'a pas été chargé"
+
+msgid "The kernel log could not be read"
+msgstr "Impossible de lire les entrées de démarrage."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Le noyau n'a signalé aucun déverrouillage pour ce GPU"
+
 msgid "No authorization rule is defined for this operation"
 msgstr "Aucune règle d’autorisation n’est définie pour cette opération"
 
@@ -4559,6 +5166,9 @@ msgstr "Autorisation d’administrateur refusée ou annulée"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Le service système doit être activé via D-Bus en tant que root"
+
+msgid "Request too large or service busy"
+msgstr "Requête trop volumineuse"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Désactivez l’heure automatique avant de régler l’horloge"
@@ -4578,6 +5188,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Opération inconnue"
+
+msgid "System worker failed"
+msgstr "Échec du worker système"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Choisissez un fuseau horaire IANA installé"
@@ -4768,6 +5381,9 @@ msgstr "Activer ou désactiver le Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Une autorisation est requise pour modifier l'alimentation du Bluetooth"
+
+#~ msgid "Service "
+#~ msgstr "Arrêter le service"
 
 #~ msgid "Add Device…"
 #~ msgstr "Ajouter un appareil…"

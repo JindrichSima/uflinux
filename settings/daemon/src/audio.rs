@@ -90,7 +90,7 @@ impl Client {
             .connect(None, FlagSet::NOAUTOSPAWN, None)
             .map_err(|e| {
                 e.to_string()
-                    .unwrap_or_else(|| "Audio connection failed".into())
+                    .unwrap_or_else(|| crate::mark("Audio connection failed").into())
             })?;
         Ok(this)
     }
@@ -373,9 +373,9 @@ impl Client {
             }
         }
         Err(if input {
-            "No default audio input"
+            crate::mark("No default audio input")
         } else {
-            "No default audio output"
+            crate::mark("No default audio output")
         }
         .into())
     }

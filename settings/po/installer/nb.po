@@ -73,6 +73,9 @@ msgstr "UEFI-variabler er utilgjengelige"
 msgid "Preparing storage"
 msgstr "Forbereder lagringsplass"
 
+msgid "Invalid home path"
+msgstr "Ugyldig hjembane"
+
 msgid "Invalid target path"
 msgstr "Ugyldig målsti"
 
@@ -230,6 +233,9 @@ msgstr "Ugyldig passord"
 
 msgid "Could not inspect disks."
 msgstr "Kunne ikke inspisere diskene."
+
+msgid "Incompatible installer backend"
+msgstr "Ukompatibel backend for installer"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Installasjonen mislyktes. Målet kan være ufullstendig."
@@ -979,6 +985,9 @@ msgstr ""
 "Etter lagring, skann og koble til ved hjelp av tilkoblingslisten. ConnMan "
 "vil administrere tilkoblingen; iwd leser den beskyttede profilen."
 
+msgid "Invalid Settings reply"
+msgstr "Ugyldig svar fra Innstillinger"
+
 msgid "Cannot encode system operation"
 msgstr "Kan ikke lese oppsettet"
 
@@ -999,6 +1008,10 @@ msgstr "Ugyldig liste over VPN-tilkoblinger"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Ugyldig liste over VPN-tilkoblinger"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Ingen Wi-Fi-enhet er tilgjengelig. Sjekk maskinvarebryteren eller fastvaren."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Slå på Wi-Fi før søk"
@@ -1030,6 +1043,51 @@ msgstr "Ingen tilkoblet skjerm har en brukbar modus"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mellomrom mellom vinduer må være mellom 0 og 128 piksler"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Søk etter Bluetooth-tjenester krever sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth-enheten er ikke lenger tilgjengelig"
+
+msgid "Device did not advertise a control channel"
+msgstr "Enheten bekreftet ikke endringen."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth er utilgjengelig"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth er utilgjengelig"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth-enheten er ikke lenger tilgjengelig"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Tidsavbrudd ved venting på enhetens svar"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ingen gjenkjent enhetssvar"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth er utilgjengelig"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Ikke støttet Bluetooth-kontroll"
+
+msgid "Device control channel is busy"
+msgstr "Enhetskontrollene fikk tidsavbrudd"
+
+msgid "Could not connect to the device control channel"
+msgstr "Kunne ikke koble til enhetens kontrollkanal"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Tidsavbrudd ved venting på øreproppstatus"
+
+msgid "No valid earbud status received"
+msgstr "Fikk ikke gyldig ørepropp-status"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Enheten bekreftet ikke endringen."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Velg strømsparer, balansert eller ytelse"
 
@@ -1042,16 +1100,65 @@ msgstr "Velg vis eller skjul oppstartsmenyen"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Velg menu eller hidden for boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Oppstartsoppsettet er opptatt"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf utilgjengelig"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Skjult nettverk ikke funnet. Kontroller navnet, signalet og radioens tilstand, og søk på nytt."
+msgstr ""
+"Skjult nettverk ikke funnet. Kontroller navnet, signalet og radioens "
+"tilstand, og søk på nytt."
 
 msgid "VPN is unavailable"
 msgstr "Lyd er utilgjengelig"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · begrenset tilkobling"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Kobler til {name}"
+
+msgid "Audio unavailable"
+msgstr "Lyd utilgjengelig"
+
+msgid "Sound muted"
+msgstr "Lyd"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volum {volume}%"
+
+msgid "External power"
+msgstr "Ekstern strøm"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batteri {percent}% · lader"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batteri {percent}% · tommer for strøm"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batteri {percent}% · fullt ladet"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batteri {percent}% · lader ikke"
+
+msgid "Battery level unavailable"
+msgstr "Batterinivå utilgjengelig"
 
 msgid "Incomplete split"
 msgstr "Ufullstendig deling"
@@ -1067,6 +1174,30 @@ msgstr "En utforming kan ha maks 12 fliser"
 
 msgid "Unexpected extra tiles"
 msgstr "Uventede ekstra fliser"
+
+msgid "Halves"
+msgstr "Halvparter"
+
+msgid "Wide left"
+msgstr "Bred til venstre"
+
+msgid "Wide right"
+msgstr "Øverst til høyre"
+
+msgid "Thirds"
+msgstr "Tredjedeler"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Skrivere"
+
+msgid "Stacked right"
+msgstr "Stablet til høyre"
+
+msgid "Stacked left"
+msgstr "Standard for backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Ugyldig aktiveringssfølsomhet"
@@ -1218,11 +1349,42 @@ msgstr "Ikke en VPN-handling"
 msgid "Boot configuration is busy"
 msgstr "Oppstartsoppsettet er opptatt"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Oppstartspartisjonen ble ikke funnet, eller den er montert skrivebeskyttet"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Oppstartsoppføringer er uenige om mykningsinnstillingen"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Oppstartsoppføringer nevner ikke CPU-myknings"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Den kjørende kjernen ble startet uten en dempningsinnstilling"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Oppstartsoppføringer er uenige om oppstartsmenyen"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Oppstartspunktene ble skrevet før menyen kunne skjules"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Oppstartsoppføringer loggfører ingen oppstartsmeny-innstilling"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Fant ingen oppstartsoppføringer på oppstartspartisjonen"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Enheten godtok ikke overføringen"
+
 msgid "This boot loader has no menu to show"
 msgstr "Denne oppstartslasteren har ingen meny å vise"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Enheten godtok ikke overføringen"
+
+msgid "The boot partition is missing"
+msgstr "Oppstartspartisjon mangler"
 
 msgid "Monitor worker is unavailable"
 msgstr "Monitorarbeideren feilet"
@@ -1239,6 +1401,9 @@ msgstr "Monitorarbeideren feilet"
 msgid "Invalid monitor worker response"
 msgstr "Ugyldig svar på autentisering"
 
+msgid "The monitor did not respond in time"
+msgstr "Skjermen svarte ikke i tide"
+
 msgid "Monitor hardware access requires root"
 msgstr "Tilgang til skjermmaskinvare krever root"
 
@@ -1247,6 +1412,13 @@ msgstr "Ugyldig modus"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Skjermen returnerte et ugyldig område for lysstyrke"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Skjermen returnerte ikke en fullstendig mulighetsliste. Vanlige kontroller "
+"kontrolleres direkte."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Skjermen har ingen skrivbar kontroll for denne funksjonen"
@@ -1274,6 +1446,9 @@ msgstr "Innstillingstjenesten kjører allerede"
 
 msgid "PC setup is not pending"
 msgstr "PC-oppsettet venter ikke"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Kunne ikke lese skjermprofilen"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Klargjøring av NVIDIA initramfs krever root på x86_64"
@@ -1305,12 +1480,27 @@ msgstr "Oppstartsoppføringene ligner ikke et UFlinux-oppsett"
 msgid "The boot menu generator produced no entries"
 msgstr "Generatoren av oppstartsmenyen lagde ingen oppføringer"
 
+msgid "The package database is unreadable"
+msgstr "Pakedatabasen er uleselig"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-oppstartsoppføringen ble ikke funnet"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "NVIDIA-oppstartsoppføringene inneholder et ugyldig mål for GPU-opplåsing"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU-låsesopplæringsmodulen er inaktiv"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU-låsesopplæringsmodulen ble ikke lastet"
+
+msgid "The kernel log could not be read"
+msgstr "Oppstartsoppføringene kunne ikke leses."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kjernen rapporterte ikke en opplåsing for denne GPU-en"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ingen autorisasjonsregel er definert for denne handlingen"
@@ -1320,6 +1510,15 @@ msgstr "Autorisasjon som administrator ble avslått eller avbrutt"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systemtjenesten må aktiveres via D-Bus som root"
+
+msgid "Invalid request"
+msgstr "Ugyldig forespørsel"
+
+msgid "Request too large or service busy"
+msgstr "Forespørsel for stor"
+
+msgid "Unknown typed operation"
+msgstr "Ukjent skrevet operasjon"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Slå av automatisk tid før klokken settes"
@@ -1339,6 +1538,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Ukjent operasjon"
+
+msgid "System worker failed"
+msgstr "Systemarbeider feilet"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Velg en IANA-tidssone som er installert"
@@ -1451,9 +1653,6 @@ msgstr "Installer UFlinux på denne datamaskinen"
 
 #~ msgid "Refresh"
 #~ msgstr "Oppdater"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Oppstartspartisjonen må være FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC krever en PReP-oppstartspartisjon"

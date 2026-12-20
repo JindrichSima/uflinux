@@ -572,7 +572,8 @@ fn module_controls(
             let labels = c.choices.clone();
             let unit = c.style.as_ref().unwrap().unit.clone();
             scale.set_format_value_func(move |_, n| {
-                format!("{}{}", labels[n.round() as usize], unit)
+                // The choice names come from the devices service, which only ships English.
+                format!("{}{}", tr(&labels[n.round() as usize]), unit)
             });
             scale.set_value(i as f64);
             let choices = c.choices.clone();
@@ -673,7 +674,8 @@ fn module_controls(
             let mut first = None;
             let mut options = Vec::new();
             for choice in &c.choices {
-                let b = gtk::ToggleButton::with_label(choice);
+                // The name the button shows comes from the service; the value it sends stays English.
+                let b = gtk::ToggleButton::with_label(&tr(choice));
                 b.set_group(first.as_ref());
                 first.get_or_insert_with(|| b.clone());
                 b.set_active(*choice == c.value);
@@ -707,9 +709,14 @@ fn module_controls(
             group.append_row(&row(&c.label, &buttons));
         } else {
             let choices = c.choices.clone();
-            let drop = gtk::DropDown::from_strings(
-                &choices.iter().map(String::as_str).collect::<Vec<_>>(),
-            );
+            // The list shows the translated names; the position still selects the English value
+            // the service was asked for.
+            let shown = choices
+                .iter()
+                .map(|c| tr(c).to_string())
+                .collect::<Vec<_>>();
+            let drop =
+                gtk::DropDown::from_strings(&shown.iter().map(String::as_str).collect::<Vec<_>>());
             drop.set_selected(
                 choices
                     .iter()

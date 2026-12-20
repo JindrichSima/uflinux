@@ -46,10 +46,7 @@ fn channel(records: &str, uuid: &str) -> Option<u8> {
                 classes = false;
                 rfcomm = false;
             }
-            _ if line.starts_with(crate::mark("Service "))
-                || line.ends_with("List:")
-                || line.is_empty() =>
-            {
+            _ if line.starts_with("Service ") || line.ends_with("List:") || line.is_empty() => {
                 (classes, matched, protocols, rfcomm) = (false, false, false, false);
             }
             _ if classes => {

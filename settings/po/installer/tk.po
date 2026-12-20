@@ -72,6 +72,9 @@ msgstr "UEFI üýtgeýänler elýeterli däl"
 msgid "Preparing storage"
 msgstr "Saklanyş taýýarlanýar"
 
+msgid "Invalid home path"
+msgstr "Nädogry öý papkasynyň ýoly"
+
 msgid "Invalid target path"
 msgstr "Nädogry nýat ýoly"
 
@@ -226,6 +229,9 @@ msgstr "Nädogry parol"
 
 msgid "Could not inspect disks."
 msgstr "Diskleri barlap bolmady."
+
+msgid "Incompatible installer backend"
+msgstr "Gurşylyşyň arka gullugy gabat gelmeýär"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Ornuna goýmak ýitdi. Nýbet doly bolmalydyr."
@@ -961,6 +967,9 @@ msgstr ""
 "Ýatdan soňra, baglanyşyk sanawyny skanirleýäň we baglanyşygy ýerine ýetiriň. "
 "ConnMan baglanyşygy dolandyryp, iwd goragly profili okaýar."
 
+msgid "Invalid Settings reply"
+msgstr "Sazlamalaryň nädogry jogaby"
+
 msgid "Cannot encode system operation"
 msgstr "Sazlamany okap bolmady"
 
@@ -981,6 +990,9 @@ msgstr "Nädogry VPN birikmeleri sanawy"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Nädogry VPN birikmeleri sanawy"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi gurluşy elýeterli däl. Enjam açaryny ýa-da firmware-i barlaň."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Gözlemezden öň Wi-Fi-y açyň"
@@ -1012,6 +1024,51 @@ msgstr "Birleşdirilen ekranlaryň hiç birinde ulanyp boljak režim ýok"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Penjire aralyklary 0 bilen 128 piksel aralygynda bolmaly"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth hyzmatlaryny gözlemek sdptool talap edýär"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth enjamy artyk elýeterli däl"
+
+msgid "Device did not advertise a control channel"
+msgstr "Enjam üýtgeşmä tassyklama bermedi."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth elýeterli däl"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth elýeterli däl"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth enjamy artyk elýeterli däl"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Gurluhyň jogabyna garaşmak wagty gutardy"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Tanalýan enjam jogaby ýok"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth elýeterli däl"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth dolandyryşy goldanylmaýar"
+
+msgid "Device control channel is busy"
+msgstr "Enjam dolandyryşyna wagt ýetmedi"
+
+msgid "Could not connect to the device control channel"
+msgstr "Gurluhyň dolandyryş kanalyna birigip bolmady"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Gulaga geýilýän enjamyň ýagdaýyna garaşmak wagty gutardy"
+
+msgid "No valid earbud status received"
+msgstr "Gulaga geýilýän enjamyň dogry ýagdaýy alynmady"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Enjam üýtgeşmä tassyklama bermedi."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "kuwwat tygşytlaýjy, deňleşdirilen ýa-da öndürijilik saýlaň"
 
@@ -1024,16 +1081,65 @@ msgstr "Ýükleniş menýusyny görkezmek ýa-da gizlemek saýlaň"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu üçin menu ýa-da hidden saýlaň"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Ýükleniş sazlamagy işlenýär"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf elýeterli däl"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Gizlin şebeka tapylyp bilmedi. Onuň adyny, signaly we radio ýagdaýyny barlaň, soňra täzeden gözläň."
+msgstr ""
+"Gizlin şebeka tapylyp bilmedi. Onuň adyny, signaly we radio ýagdaýyny "
+"barlaň, soňra täzeden gözläň."
 
 msgid "VPN is unavailable"
 msgstr "Ses elýeterli däl"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · çäkli birikme"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} birikdirilýär"
+
+msgid "Audio unavailable"
+msgstr "Ses elýeterli däl"
+
+msgid "Sound muted"
+msgstr "Ses"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Ses derejesi {volume}%"
+
+msgid "External power"
+msgstr "Daşarky energiýa çeşmesi"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batareýa {percent}% · zarýad alýar"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batareýa {percent}% · zarýadyny ýitirýär"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batareýa {percent}% · doly zarýadlanan"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batareýa {percent}% · zarýad almaýar"
+
+msgid "Battery level unavailable"
+msgstr "Batareýa derejesi elýeterli däl"
 
 msgid "Incomplete split"
 msgstr "Doly däl bölmek"
@@ -1049,6 +1155,30 @@ msgstr "Bir düzümde iň köp 12 bölek bolup biler"
 
 msgid "Unexpected extra tiles"
 msgstr "Garaşylmadyk goşmaça bölekler"
+
+msgid "Halves"
+msgstr "Ýarymlar"
+
+msgid "Wide left"
+msgstr "Çepe giň"
+
+msgid "Wide right"
+msgstr "Ýokarky sag"
+
+msgid "Thirds"
+msgstr "Üçden birler"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Çap edijiler"
+
+msgid "Stacked right"
+msgstr "Saga üýşen"
+
+msgid "Stacked left"
+msgstr "Arka tarap standarty"
 
 msgid "Invalid activation sensitivity"
 msgstr "Nädogry işjeňleşdirme duýgurlygy"
@@ -1200,11 +1330,41 @@ msgstr "Bu VPN hereketi däl"
 msgid "Boot configuration is busy"
 msgstr "Ýükleniş sazlamagy işlenýär"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Ýüklenýän bölüm tapylmady, ýa-da diňe-okalýar edip birikdirilen"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Ýüklenme ýazgylary ýeňilleşdirme sazlamasy boýunça ylalaşmaýar"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Ýüklenme ýazgylary CPU ýeňilleşdirmelerini agzamaýar"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Işleýän ýadro ýeňilleşdirme sazlamasyz başlandy"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Ýüklenme ýazgylary ýüklenme menýusy boýunça ylalaşmaýar"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Menu ýaşyrylmanka ýüklenýän ýazgylar ýazyldy"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Ýüklenme ýazgylary ýüklenme menýusy sazlamasyny ýazga girizmeýär"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ýükleniş böleginde hiç hili ýükleniş ýazgysy tapylmady"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Enjam geçirmäni kabul etmedi"
+
 msgid "This boot loader has no menu to show"
 msgstr "Bu ýükleyijiniň görkezjek menýusy ýok"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Enjam geçirmäni kabul etmedi"
+
+msgid "The boot partition is missing"
+msgstr "Ýüklenme bölümi ýok"
 
 msgid "Monitor worker is unavailable"
 msgstr "Monitor işçisi şowsuz boldy"
@@ -1221,6 +1381,9 @@ msgstr "Monitor işçisi şowsuz boldy"
 msgid "Invalid monitor worker response"
 msgstr "Nädogry kimlik tassyklaýjy jogap"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor wagtynda jogap bermedi"
+
 msgid "Monitor hardware access requires root"
 msgstr "Monitor enjamyna giriş root talap edýär"
 
@@ -1229,6 +1392,13 @@ msgstr "Režim nädogry"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor nädogry ýagtylyk aralygyny gaýtardy"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor mümkinçilikleriň doly sanawyny gaýtarmady. Adaty dolandyryşlar göni "
+"barlanýar."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor bu aýratynlyk üçin ýazyp bolýan dolandyryş hödürlemeýär"
@@ -1256,6 +1426,9 @@ msgstr "Sazlamalar hyzmaty eýýäm işleýär"
 
 msgid "PC setup is not pending"
 msgstr "Kompýuter sazlamagy garaşmaýar"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Monitor profilini okap bolmady"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs taýýarlamak x86_64-de root talap edýär"
@@ -1287,11 +1460,26 @@ msgstr "Ýüklenme ýazgylary UFlinux sazlaşygyna meňzemeýär"
 msgid "The boot menu generator produced no entries"
 msgstr "Ýükleniş menýusy döredijisi hiç hili ýazgy döretmedi"
 
+msgid "The package database is unreadable"
+msgstr "Gaplar maglumat bazasy okap bilinmeýär"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ýükleniş ýazgysy tapylmady"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA ýükleniş ýazgylarynda nädogry GPU gulby açyş nyşany bar"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU açýan modul işjeň däl"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU açýan modul ýüklenmedi"
+
+msgid "The kernel log could not be read"
+msgstr "Ýüklenme ýazgylaryny okap bolmady."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ýadro bu GPU üçin açylmagy habar bermedi"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Bu amal üçin ygtyýarnama düzgüni kesgitlenmedik"
@@ -1301,6 +1489,15 @@ msgstr "Administrator ygtyýarnamasy ret edildi ýa-da ýatyryldy"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Ulgam hyzmaty root hökmünde D-Bus arkaly işjeňleşdirilmeli"
+
+msgid "Invalid request"
+msgstr "Nädogry haýyş"
+
+msgid "Request too large or service busy"
+msgstr "Soraýyş gaty uly"
+
+msgid "Unknown typed operation"
+msgstr "Näbelli ýazylan amal"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Sagady sazlamazdan öň awtomatik wagty öçüriň"
@@ -1320,6 +1517,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Näbelli amal"
+
+msgid "System worker failed"
+msgstr "Ulgam işgäri şowsuz"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Ornaşdyrylan IANA wagt zolagyny saýlaň"
@@ -1428,9 +1628,6 @@ msgstr "UFlinux-i bu kompyuterde gurmak"
 
 #~ msgid "Refresh"
 #~ msgstr "Täzeden ýükle"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Işletme bölümi FAT32 bolmaly"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC üçin PReP işletme bölümi gerek"

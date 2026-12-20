@@ -72,6 +72,9 @@ msgstr "UEFI متغیرات دستیاب نہیں ہیں"
 msgid "Preparing storage"
 msgstr "اسٹوریج کی تیاری"
 
+msgid "Invalid home path"
+msgstr "ہوم فولڈر کا غلط راستہ"
+
 msgid "Invalid target path"
 msgstr "غلط ہدف راستہ"
 
@@ -226,6 +229,9 @@ msgstr "غلط پاس ورڈ"
 
 msgid "Could not inspect disks."
 msgstr "ڈسکوں کا معائنہ نہیں کر سکا۔"
+
+msgid "Incompatible installer backend"
+msgstr "غیر موافق انسٹالر بیک اینڈ"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "انسٹالیشن ناکام ہو گئی۔ ہدف ادھورا ہو سکتا ہے۔"
@@ -960,6 +966,9 @@ msgstr ""
 "محفوظ کرنے کے بعد، کنکشن فہرست استعمال کرتے ہوئے اسکین اور منسلک کریں۔ "
 "ConnMan کنکشن کا انتظام کرے گا؛ iwd محفوظ پروفائل پڑھے گا۔"
 
+msgid "Invalid Settings reply"
+msgstr "ترتیبات کا غلط جواب"
+
 msgid "Cannot encode system operation"
 msgstr "ترتیب نہیں پڑھی جا سکتی"
 
@@ -980,6 +989,9 @@ msgstr "VPN کنکشنز کی غلط فہرست"
 
 msgid "Invalid ConnMan connection list"
 msgstr "VPN کنکشنز کی غلط فہرست"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "کوئی Wi-Fi آلہ دستیاب نہیں۔ ہارڈ ویئر سوئچ یا فرم ویئر چیک کریں۔"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "اسکین کرنے سے پہلے Wi-Fi آن کریں"
@@ -1011,6 +1023,51 @@ msgstr "کسی جڑے ہوئے ڈسپلے کے پاس کوئی قابلِ است
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ونڈوز کے خلا 0 سے 128 پکسلز کے درمیان ہونے چاہئیں"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth خدمات کی تلاش کے لیے sdptool درکار ہے"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth ڈیوائس اب دستیاب نہیں"
+
+msgid "Device did not advertise a control channel"
+msgstr "ڈیوائس نے تبدیلی کی تصدیق نہیں کی۔"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth دستیاب نہیں"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth دستیاب نہیں"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth ڈیوائس اب دستیاب نہیں"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "آلہ کے جواب کی انتظار کی مدت ختم"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "آلے کا کوئی جانا پہچانا جواب نہیں"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth دستیاب نہیں"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "غیر معاون Bluetooth کنٹرول"
+
+msgid "Device control channel is busy"
+msgstr "ڈیوائس کنٹرولز ٹائم آؤٹ ہو گئے"
+
+msgid "Could not connect to the device control channel"
+msgstr "آلہ کے کنٹرول چینل سے ربط نہیں ہو سکا"
+
+msgid "Timed out waiting for earbud status"
+msgstr "ایئر بڈز کی حالت کی انتظار کی مدت ختم"
+
+msgid "No valid earbud status received"
+msgstr "ایئر بڈز کی درست حالت موصول نہیں ہوئی"
+
+msgid "Earbuds did not confirm the change"
+msgstr "ڈیوائس نے تبدیلی کی تصدیق نہیں کی۔"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver یا balanced یا performance چنیں"
 
@@ -1023,16 +1080,65 @@ msgstr "بوٹ مینو دکھانے یا چھپانے کا انتخاب کری�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu کے لیے menu یا hidden چنیں"
 
+msgid "Boot configuration has not been read yet"
+msgstr "بوٹ ترتیبات مصروف ہیں"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf دستیاب نہیں"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "چھپی ہوئی نیٹ ورک نہیں ملی۔ اس کا نام، سگنل اور ریڈیو حالت تصدیق کریں، پھر دوبارہ اسکین کریں۔"
+msgstr ""
+"چھپی ہوئی نیٹ ورک نہیں ملی۔ اس کا نام، سگنل اور ریڈیو حالت تصدیق کریں، پھر "
+"دوبارہ اسکین کریں۔"
 
 msgid "VPN is unavailable"
 msgstr "آڈیو دستیاب نہیں"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · محدود رابطہ"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} سے منسلک ہو رہا ہے"
+
+msgid "Audio unavailable"
+msgstr "آواز دستیاب نہیں"
+
+msgid "Sound muted"
+msgstr "آواز"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "آواز {volume}٪"
+
+msgid "External power"
+msgstr "بیرونی بجلی"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "بیٹری {percent}٪ · چارج ہو رہی ہے"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "بیٹری {percent}٪ · خارج ہو رہی ہے"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "بیٹری {percent}٪ · مکمل چارج"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "بیٹری {percent}٪ · چارج نہیں ہو رہی"
+
+msgid "Battery level unavailable"
+msgstr "بیٹری کی سطح دستیاب نہیں"
 
 msgid "Incomplete split"
 msgstr "نامکمل تقسیم"
@@ -1048,6 +1154,30 @@ msgstr "ایک لے آؤٹ میں زیادہ سے زیادہ 12 ٹائل ہو س
 
 msgid "Unexpected extra tiles"
 msgstr "غیر متوقع اضافی ٹائلز"
+
+msgid "Halves"
+msgstr "آدھے"
+
+msgid "Wide left"
+msgstr "بائیں طرف چوڑا"
+
+msgid "Wide right"
+msgstr "اوپر دائیں"
+
+msgid "Thirds"
+msgstr "تین حصے"
+
+msgid "Focus"
+msgstr "توجہ"
+
+msgid "Quarters"
+msgstr "پرنٹرز"
+
+msgid "Stacked right"
+msgstr "دائیں جمع"
+
+msgid "Stacked left"
+msgstr "بیک اینڈ ڈیفالٹ"
 
 msgid "Invalid activation sensitivity"
 msgstr "فعال کرنے کی حساسیت غلط ہے"
@@ -1199,11 +1329,41 @@ msgstr "یہ VPN عمل نہیں"
 msgid "Boot configuration is busy"
 msgstr "بوٹ ترتیبات مصروف ہیں"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "بوٹ تقسیم نہیں ملی، یا وہ صرف-پڑھن ماؤنٹ ہے"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "بوٹ اندراج تخفیف ترتیب پر متفق نہیں"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "بوٹ اندراج CPU تخفیفات کا ذکر نہیں کرتے"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "چل رہا کرنل تخفیف سیٹنگ کے بغیر شروع ہوا"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "بوٹ اندراج بوٹ مینو پر متفق نہیں"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "مینو چھپانے سے پہلے بوٹ اندراج لکھے جا چکے تھے"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "بوٹ اندراج بوٹ مینو ترتیب درج نہیں کرتے"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "بوٹ پارٹیشن پر کوئی بوٹ اندراج نہیں ملا"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "آلے نے منتقلی قبول نہیں کی"
+
 msgid "This boot loader has no menu to show"
 msgstr "اس بوٹ لوڈر میں دکھانے کے لیے مینو نہیں"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "آلے نے منتقلی قبول نہیں کی"
+
+msgid "The boot partition is missing"
+msgstr "بوٹ پارٹیشن گمشدہ"
 
 msgid "Monitor worker is unavailable"
 msgstr "مانیٹر ورکر ناکام ہو گیا"
@@ -1220,6 +1380,9 @@ msgstr "مانیٹر ورکر ناکام ہو گیا"
 msgid "Invalid monitor worker response"
 msgstr "تصدیقی جواب غلط ہے"
 
+msgid "The monitor did not respond in time"
+msgstr "مانیٹر نے وقت پر جواب نہیں دیا"
+
 msgid "Monitor hardware access requires root"
 msgstr "مانیٹر ہارڈ ویئر تک رسائی کے لیے root درکار ہے"
 
@@ -1228,6 +1391,13 @@ msgstr "موڈ غلط ہے"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "مانیٹر نے روشنی کا غلط دائرہ لوٹایا"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"مانیٹر نے مکمل صلاحیتوں کی فہرست واپس نہیں کی۔ معمول کے کنٹرول براہ راست چیک "
+"کیے جاتے ہیں۔"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "مانیٹر اس خصوصیت کے لیے لکھنے قابل کنٹرول نہیں دیتا"
@@ -1255,6 +1425,9 @@ msgstr "سیٹنگز کی خدمت پہلے سے چل رہی ہے"
 
 msgid "PC setup is not pending"
 msgstr "PC کی ترتیب زیر التوا نہیں"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "مانیٹر پروفائل پڑھا نہیں جا سکا"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 پر NVIDIA initramfs تیار کرنے کے لیے root درکار ہے"
@@ -1286,11 +1459,26 @@ msgstr "بوٹ اندراجات UFlinux ترتیبات جیسے نہیں لگت�
 msgid "The boot menu generator produced no entries"
 msgstr "بوٹ مینو جنریٹر نے کوئی اندراج نہیں بنایا"
 
+msgid "The package database is unreadable"
+msgstr "پیکج ڈیٹابیس ناقابلِ خواندہ ہے"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard بوٹ اندراج نہیں مل سکا"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA بوٹ اندراجات میں GPU انلاک کا غلط ہدف ہے"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU کھولنے کا ماڈیول غیر فعال ہے"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU کھولنے کا ماڈیول لوڈ نہیں ہوا"
+
+msgid "The kernel log could not be read"
+msgstr "بوٹ اندراج نہیں پڑھے جا سکے۔"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "کرنل نے اس GPU کے لیے کھلنے کی رپورٹ نہیں کی"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "اس آپریشن کے لیے اجازت کا کوئی اصول مقرر نہیں"
@@ -1300,6 +1488,15 @@ msgstr "منتظم کی اجازت رد کر دی گئی یا منسوخ کر د
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "نظام کی خدمت کو root کے طور پر D-Bus سے فعال ہونا چاہیے"
+
+msgid "Invalid request"
+msgstr "غلط درخواست"
+
+msgid "Request too large or service busy"
+msgstr "درخواست بہت بڑی ہے"
+
+msgid "Unknown typed operation"
+msgstr "نامعلوم ٹائپ کردہ عمل"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "گھڑی بنانے سے پہلے خودکار وقت غیر فعال کریں"
@@ -1319,6 +1516,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "نامعلوم عمل"
+
+msgid "System worker failed"
+msgstr "نظام کا ورکر ناکام"
 
 msgid "Choose an installed IANA timezone"
 msgstr "نصب شدہ IANA ٹائم زون چنیں"
@@ -1428,9 +1628,6 @@ msgstr "اس کمپیوٹر پر UFlinux انسٹال کریں"
 
 #~ msgid "Refresh"
 #~ msgstr "ریفریش"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "بوت پارٹیشن FAT32 ہونی چاہیے"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC کو PReP بوت پارٹیشن کی ضرورت ہے"

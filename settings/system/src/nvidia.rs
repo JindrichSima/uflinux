@@ -155,7 +155,7 @@ pub fn setup() -> Result<()> {
 /// Read the release from the x86 bzImage setup header. The kernel on the boot
 /// partition can be older than the one just unpacked by apk at /boot.
 fn driver_abi(kernel: &Path) -> Result<String> {
-    let invalid = "Could not read the NVIDIA boot kernel version";
+    let invalid = crate::mark("Could not read the NVIDIA boot kernel version");
     let mut image = fs::File::open(kernel).map_err(|error| error.to_string())?;
     let mut header = [0; 14];
     image.seek(SeekFrom::Start(0x202)).map_err(|_| invalid)?;
@@ -668,7 +668,7 @@ fn status() -> Value {
         "reboot_required": installed && kernel_flavour.as_deref() != Some(FLAVOUR),
     });
     if database.is_none() {
-        state["error"] = json!("The package database is unreadable");
+        state["error"] = json!(crate::mark("The package database is unreadable"));
     }
     if installed {
         let cmdline = fs::read_to_string("/proc/cmdline").unwrap_or_default();

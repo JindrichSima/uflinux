@@ -75,6 +75,9 @@ msgstr "Променливите UEFI не се достапни"
 msgid "Preparing storage"
 msgstr "Припрема на складиштето"
 
+msgid "Invalid home path"
+msgstr "Невалидна патека на домашниот директориум"
+
 msgid "Invalid target path"
 msgstr "Невалидна целна патека"
 
@@ -239,6 +242,9 @@ msgstr "Неважечка лозинка"
 
 msgid "Could not inspect disks."
 msgstr "Не можеа да се прегледаат дискот."
+
+msgid "Incompatible installer backend"
+msgstr "Неусогласен бекенд за инсталација"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Инсталацијата не успеа. Целта можеби е непотполна."
@@ -985,6 +991,9 @@ msgstr ""
 "поврзувања. ConnMan ќе го управува поврзувањето; iwd го чита заштитениот "
 "профил."
 
+msgid "Invalid Settings reply"
+msgstr "Неважечки одговор од Поставувања"
+
 msgid "Cannot encode system operation"
 msgstr "Конфигурацијата не може да се прочита"
 
@@ -1005,6 +1014,10 @@ msgstr "Неважечка листа на VPN врски"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Неважечка листа на VPN врски"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Нема достапно Wi-Fi уред. Проверете го хардверскиот прекинувач или фирмверот."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Вклучете Wi-Fi пред пребарување"
@@ -1036,6 +1049,51 @@ msgstr "Ниту еден поврзан екран нема употребли�
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Разликите меѓу прозорците мора да бидат помеѓу 0 и 128 пиксели"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Барањето Bluetooth услуги бара sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth уредот повеќе не е достапен"
+
+msgid "Device did not advertise a control channel"
+msgstr "Уредот не ја потврди промената."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth е недостапен"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth е недостапен"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth уредот повеќе не е достапен"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Измина времето за чекање на одговорот од уредот"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Нема препознаен одговор од уредот"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth е недостапен"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Неподдржана Bluetooth контрола"
+
+msgid "Device control channel is busy"
+msgstr "Контролите на уредот истечеа"
+
+msgid "Could not connect to the device control channel"
+msgstr "Не може да се поврзе со контролниот канал на уредот"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Измина времето за чекање на состојбата на слушалките"
+
+msgid "No valid earbud status received"
+msgstr "Не е примена важечка состојба на слушалките"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Уредот не ја потврди промената."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Изберете заштеда на енергија, балансирано или перформанси"
 
@@ -1048,16 +1106,65 @@ msgstr "Изберете прикажи или скриј го менито за
 msgid "Choose boot_menu menu or hidden"
 msgstr "Изберете boot_menu menu или hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Конфигурацијата за подигање е зафатена"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf е недостапен"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Скриена мрежа не е најдена. Проверете ги името, сигналот и состојбата на радиото, па пребарувајте повторно."
+msgstr ""
+"Скриена мрежа не е најдена. Проверете ги името, сигналот и состојбата на "
+"радиото, па пребарувајте повторно."
 
 msgid "VPN is unavailable"
 msgstr "Аудиото е недостапно"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · ограничена поврзаност"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Се поврзувам со {name}"
+
+msgid "Audio unavailable"
+msgstr "Аудиото е недостапно"
+
+msgid "Sound muted"
+msgstr "Звук"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Јачина на звук {volume}%"
+
+msgid "External power"
+msgstr "Надворешно напојување"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батерија {percent}% · се полни"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батерија {percent}% · се празни"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батерија {percent}% · целосно наполнета"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батерија {percent}% · не се полни"
+
+msgid "Battery level unavailable"
+msgstr "Нивото на батеријата е недостапно"
 
 msgid "Incomplete split"
 msgstr "Нецелосно разделување"
@@ -1073,6 +1180,30 @@ msgstr "Распоредот може да има најмногу 12 плочк
 
 msgid "Unexpected extra tiles"
 msgstr "Неочекувани дополнителни плочки"
+
+msgid "Halves"
+msgstr "Половини"
+
+msgid "Wide left"
+msgstr "Широко лево"
+
+msgid "Wide right"
+msgstr "Горен десен"
+
+msgid "Thirds"
+msgstr "Третини"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Quarters"
+msgstr "Печатачи"
+
+msgid "Stacked right"
+msgstr "Наредено десно"
+
+msgid "Stacked left"
+msgstr "Стандардно за позадинскиот систем"
 
 msgid "Invalid activation sensitivity"
 msgstr "Неважечка чувствителност на активирање"
@@ -1224,11 +1355,41 @@ msgstr "Не е дејство за VPN"
 msgid "Boot configuration is busy"
 msgstr "Конфигурацијата за подигање е зафатена"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Партицијата за подигање не е најдена, или е монтирана само за читање"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Внесовите за подигање не се согласуваат за поставката за ублажување"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Внесовите за подигање не спомнуваат ублажувања на процесорот"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Јадрото што работи беше стартувано без поставка за ублажување"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Внесовите за подигање не се согласуваат за менито за подигање"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Записите за подигање беа запишани пред менито да може да се скрие"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Внесовите за подигање не ја бележат поставката за менито за подигање"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Не се најдени записи за подигање на партицијата за подигање"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Уредот не го прифати преносот"
+
 msgid "This boot loader has no menu to show"
 msgstr "Овој вчитувач нема мени за прикажување"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Уредот не го прифати преносот"
+
+msgid "The boot partition is missing"
+msgstr "Недостасува партицијата за подигање"
 
 msgid "Monitor worker is unavailable"
 msgstr "Процесот на мониторот не успеа"
@@ -1245,6 +1406,9 @@ msgstr "Процесот на мониторот не успеа"
 msgid "Invalid monitor worker response"
 msgstr "Неважечки одговор за автентикација"
 
+msgid "The monitor did not respond in time"
+msgstr "Мониторот не одговори навреме"
+
 msgid "Monitor hardware access requires root"
 msgstr "За пристап до хардверот на мониторот е потребен root"
 
@@ -1253,6 +1417,13 @@ msgstr "Неважечки режим"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Мониторот врати неважечки опсег на осветленост"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Мониторот не врати целосна листа на можности. Вообичаените контроли се "
+"проверуваат директно."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Мониторот не нуди контрола за запишување за оваа можност"
@@ -1280,6 +1451,9 @@ msgstr "Сервисот за поставувања веќе работи"
 
 msgid "PC setup is not pending"
 msgstr "Поставувањето на сметачот не чека"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Не можеше да се прочита профилот на мониторот"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "За подготовка на NVIDIA initramfs е потребен root на x86_64"
@@ -1312,12 +1486,27 @@ msgstr "Ставките за подигање не личат на конфиг
 msgid "The boot menu generator produced no entries"
 msgstr "Генераторот на менито за подигање не создаде записи"
 
+msgid "The package database is unreadable"
+msgstr "Базата на пакети е нечитлива"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Записот за подигање NVIDIA Standard не може да се найде"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Записите за подигање на NVIDIA содржат неважечка цел за отклучување на GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Модулот за отклучување на GPU е неактивен"
+
+msgid "The GPU unlock module did not load"
+msgstr "Модулот за отклучување на GPU не е вчитан"
+
+msgid "The kernel log could not be read"
+msgstr "Не можеја да се прочитаат ставките за подигање."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Јадрото не пријави отклучување за овој GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Не е дефинирано правило за овластување за оваа операција"
@@ -1327,6 +1516,15 @@ msgstr "Администраторското овластување е одби�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Системскиот сервис мора да се активира преку D-Bus како root"
+
+msgid "Invalid request"
+msgstr "Неважечко барање"
+
+msgid "Request too large or service busy"
+msgstr "Заевот е премногу голем"
+
+msgid "Unknown typed operation"
+msgstr "Непозната внесена операција"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Оневозоможете го автоматското време пред да го наместите часовникот"
@@ -1346,6 +1544,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Непознато дејство"
+
+msgid "System worker failed"
+msgstr "Системскиот работник не успеа"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Изберете инсталирана IANA временска зона"
@@ -1456,9 +1657,6 @@ msgstr "Инсталирај UFlinux на овој компјутер"
 
 #~ msgid "Refresh"
 #~ msgstr "Освежи"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Партицијата за подигнување мора да биде FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC бара партиција за подигнување од тип PReP"

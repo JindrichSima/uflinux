@@ -73,6 +73,9 @@ msgstr "UEFI doorsoomayaasha lama heli karo"
 msgid "Preparing storage"
 msgstr "Diyaarinaya kaydinta"
 
+msgid "Invalid home path"
+msgstr "Waddada guriga oo aan sax ahayn"
+
 msgid "Invalid target path"
 msgstr "Waddada bartilmaameedka aan sax ahayn"
 
@@ -234,6 +237,9 @@ msgstr "Erayga sirta ah aan sax ahayn"
 
 msgid "Could not inspect disks."
 msgstr "Lama baari karin diskadaha."
+
+msgid "Incompatible installer backend"
+msgstr "Backend-ka rakibaha oo aan waafaqsanayn"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
@@ -978,6 +984,9 @@ msgstr ""
 "ConnMan wuxuu maareyn doonaa isku-xirka; iwd wuxuu akhriyaa profile-ka la "
 "ilaaliyay."
 
+msgid "Invalid Settings reply"
+msgstr "Jawaab Settings aan sax ahayn"
+
 msgid "Cannot encode system operation"
 msgstr "Dejinta lama akhrin karo"
 
@@ -998,6 +1007,9 @@ msgstr "Liiska xiriirrada VPN ee aan sax ahayn"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Liiska xiriirrada VPN ee aan sax ahayn"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Ma jirto aalad Wi-Fi ah. Hubi badhanka hardware-ka ama firmware-ka."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Daar Wi-Fi ka hor inta aanad baadhin"
@@ -1029,6 +1041,51 @@ msgstr "Shaashadaha ku xiran midkoodna ma lehay hab la isticmaali karo"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Farqiga daaqaduhu waa inuu u dhexeeyaa 0 iyo 128 pixel"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Raadinta adeegyada Bluetooth waxay u baahan tahay sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Qalabka Bluetooth mar dambe lama heli karo"
+
+msgid "Device did not advertise a control channel"
+msgstr "Qalabku isbeddelka lama xaqiijin."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth lama heli karo"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth lama heli karo"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Qalabka Bluetooth mar dambe lama heli karo"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Wakhtiga sugitaanka jawaabta aaladda waa dhammaaday"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Jawaab qalab oo la aqoonsaday ma jirto"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth lama heli karo"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Xakamaynta Bluetooth lama taageero"
+
+msgid "Device control channel is busy"
+msgstr "Kontaroolada qalabka waqtigii way ka dhammaaday"
+
+msgid "Could not connect to the device control channel"
+msgstr "Lama xiriiri karin kanaalka xakameynta aaladda"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Wakhtiga sugitaanka xaaladda dhego-mahaal waa dhammaaday"
+
+msgid "No valid earbud status received"
+msgstr "Lama helin xaalad sax ah oo dhego-mahaal"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Qalabku isbeddelka lama xaqiijin."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Dooro power-saver, balanced ama performance"
 
@@ -1041,16 +1098,65 @@ msgstr "Dooro muujinta ama qarinta menu-ka bilaabista"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Dooro boot_menu menu ama hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Habeynta bilaabistu waa mashquulsan tahay"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf lama heli karo"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Shabakad qarsoon lama helin. Hubi magaceeda, calaamadda iyo xaaladda raadiyaha, ka dibna mar kale baadhin."
+msgstr ""
+"Shabakad qarsoon lama helin. Hubi magaceeda, calaamadda iyo xaaladda "
+"raadiyaha, ka dibna mar kale baadhin."
 
 msgid "VPN is unavailable"
 msgstr "Cod lama heli karo"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · isku xirnaan xaddidan"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Ku xidhaya {name}"
+
+msgid "Audio unavailable"
+msgstr "Codad ma jiro"
+
+msgid "Sound muted"
+msgstr "Codka"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Heerka codka {volume}%"
+
+msgid "External power"
+msgstr "Koronto dibadeed"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batariga {percent}% · waa la buuxinayaa"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batariga {percent}% · waa la madhinayaa"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batariga {percent}% · si buuxda loo buuxiyay"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batariga {percent}% · lama buuxinayo"
+
+msgid "Battery level unavailable"
+msgstr "Heerka baytariyada ma jiro"
 
 msgid "Incomplete split"
 msgstr "Qaybin aan dhammaystirnayn"
@@ -1066,6 +1172,30 @@ msgstr "Qorshuhu wuxuu noqon karaa ugu badnaan 12 qaybood"
 
 msgid "Unexpected extra tiles"
 msgstr "Qaybo dheeraad ah oo lama filaan ah"
+
+msgid "Halves"
+msgstr "Baro"
+
+msgid "Wide left"
+msgstr "Ballaran bidix"
+
+msgid "Wide right"
+msgstr "Bariga sare"
+
+msgid "Thirds"
+msgstr "Saddex-meelood"
+
+msgid "Focus"
+msgstr "Diirad"
+
+msgid "Quarters"
+msgstr "Daabacayaasha"
+
+msgid "Stacked right"
+msgstr "La ururiyay midig"
+
+msgid "Stacked left"
+msgstr "Caadiga ah ee backend-ka"
 
 msgid "Invalid activation sensitivity"
 msgstr "Xasaasiyad kicinta oo aan sax ahayn"
@@ -1219,11 +1349,42 @@ msgstr "Ma aha fal VPN"
 msgid "Boot configuration is busy"
 msgstr "Habeynta bilaabistu waa mashquulsan tahay"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Qaybta bilaabista lama helin, ama waxaa lagu xiray akhris-keliya"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Qoraallada bilaabistu kuma heshiiyaan dejinta yaraynta"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Qoraallada bilaabistu ma xusaan yaraynta CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Kernel-ka socda waxaa la bilaabay iyada oo aan lahayn dejinta yareynta"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Qoraallada bilaabistu kuma heshiiyaan menu-ka bilaabista"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Qoraallada bilaabista ayaa la qoray ka hor inta aan liiska la qarin karin"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Qoraallada bilaabistu ma diiwaangeliyaan dejinta menu-ka bilaabista"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ma jiraan qoraallo bilaabis oo lagu helay qaybta bilaabista"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Qalabku ma aqbalin wareejinta"
+
 msgid "This boot loader has no menu to show"
 msgstr "Raraha bilaabistani ma laha menu la muujiyo"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Qalabku ma aqbalin wareejinta"
+
+msgid "The boot partition is missing"
+msgstr "Qaybta bilaabistu way maqan tahay"
 
 msgid "Monitor worker is unavailable"
 msgstr "Shaqadii kormeeraha way fashilantay"
@@ -1240,6 +1401,9 @@ msgstr "Shaqadii kormeeraha way fashilantay"
 msgid "Invalid monitor worker response"
 msgstr "Jawaab xaqiijin oo aan sax ahayn"
 
+msgid "The monitor did not respond in time"
+msgstr "Kormeeruhu kama uusan jawaabin xilliga"
+
 msgid "Monitor hardware access requires root"
 msgstr "Helitaanka qalabka kormeeraha waxay u baahan tahay root"
 
@@ -1248,6 +1412,13 @@ msgstr "Habku sax ma aha"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Kormeeruhu wuxuu soo celiyay baaxad iftiin oo aan sax ahayn"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Shaashaddu ma celin liis dhamaystiran oo awoodaha. Xakamaynta caadiga ah si "
+"toos ah ayaa loo hubiyaa."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Kormeeruhu ma bixiyo kontorool la qori karo oo astaantan ah"
@@ -1277,6 +1448,9 @@ msgstr "Adeegga Settings mar hore ayuu shaqaynayaa"
 
 msgid "PC setup is not pending"
 msgstr "Dejinta PC-gu ma sugayso"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Profiilka monitor-ka lama akhrin karin"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Diyaarinta initramfs-ka NVIDIA waxay u baahan tahay root ee x86_64"
@@ -1308,6 +1482,9 @@ msgstr "Gelinnada boot-ka uma egyiin dejin UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Sameeyaha menu-ka bilaabistu ma samayn wax qoraallo ah"
 
+msgid "The package database is unreadable"
+msgstr "Xogta xirmooyinku waa la akhrin kari waayay"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Qoraalka bilaabista NVIDIA Standard lama helin"
 
@@ -1315,6 +1492,18 @@ msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Qoraallada bilaabista NVIDIA waxay ka kooban yihiin bartilmaameed furitaan "
 "GPU oo aan sax ahayn"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Moduuulka furitaanka GPU waa aan firfircoonayn"
+
+msgid "The GPU unlock module did not load"
+msgstr "Moduuulka furitaanka GPU lama soo rarin"
+
+msgid "The kernel log could not be read"
+msgstr "Gelinnada boot-ka lama akhrin karin."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kernel-ku ma soo warramin furitaan loogu talagalay GPU-gan"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ma jiro xeer ogolaansho oo loo qeexay hawshan"
@@ -1324,6 +1513,15 @@ msgstr "Ogolaanshaha maamulaha waa la diiday ama waa la joojiyay"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Adeegga nidaamka waa in D-Bus lagu kiciyaa isagoo root ah"
+
+msgid "Invalid request"
+msgstr "Codsi aan sax ahayn"
+
+msgid "Request too large or service busy"
+msgstr "Codsi aad u weyn"
+
+msgid "Unknown typed operation"
+msgstr "Hawlgal la qoray oo aan la aqoon"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Jooji waqtiga otomaatiga ah intaan saacadda la dejin"
@@ -1343,6 +1541,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Hawl aan la aqoon"
+
+msgid "System worker failed"
+msgstr "Shaqaalaha nidaamku wuu fashilmay"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Dooro aag waqti oo IANA ah oo la rakibay"
@@ -1454,9 +1655,6 @@ msgstr "Rakib UFlinux kombuyuutarkan"
 
 #~ msgid "Refresh"
 #~ msgstr "Dib u cusboonaysii"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Qaybta boot-ka waa inay noqotaa FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC waxay u baahan tahay qaybta boot-ka PReP"

@@ -107,12 +107,12 @@ fn main() -> ExitCode {
     }
     if gtk::init().is_err() || !gtk4_layer_shell::is_supported() {
         return startup_error(
-            "Screen capture requires a Wayland session with layer shell",
+            mark("Screen capture requires a Wayland session with layer shell"),
             options.silent,
         );
     }
     let Some(monitor) = shell::pointed_monitor() else {
-        return startup_error("No screen available", options.silent);
+        return startup_error(mark("No screen available"), options.silent);
     };
     let mut prefs = prefs::load();
     if let Some(target) = options.target {
@@ -162,7 +162,7 @@ fn main() -> ExitCode {
     let record_target_needs_choice = mode == Some(Mode::Record) && target == CaptureTarget::Window;
     if record_target_needs_choice && options.target.is_some() {
         return startup_error(
-            "Window recording is unavailable with this recorder. Choose Screen or Area.",
+            mark("Window recording is unavailable with this recorder. Choose Screen or Area."),
             options.silent,
         );
     }
@@ -212,7 +212,7 @@ fn refresh() -> Result<(ScreenCapture, PathBuf), String> {
 fn startup_error(message: &str, silent: bool) -> ExitCode {
     eprintln!("uflinux-screencapture: {message}");
     if !silent {
-        notify("Capture failed", message);
+        notify(&tr("Capture failed"), &tr(message));
     }
     ExitCode::from(1)
 }
@@ -242,7 +242,7 @@ fn run_still(
                 gio::spawn_blocking(move || still::capture(&target, &path, format, include_cursor))
                     .await;
             let outcome =
-                result.unwrap_or_else(|_| Outcome::Failed("Capture was interrupted".into()));
+                result.unwrap_or_else(|_| Outcome::Failed(mark("Capture was interrupted").into()));
             if flash && matches!(outcome, Outcome::Saved(_)) {
                 flash::show(&monitor);
                 glib::timeout_future(flash::DURATION).await;
@@ -334,7 +334,7 @@ async fn run_recording(
             CONTROLS.with(|slot| slot.borrow_mut().take());
             let outcome = match recorder {
                 Some(recorder) => recorder.outcome(exit),
-                None => Outcome::Failed("Recording was interrupted".into()),
+                None => Outcome::Failed(mark("Recording was interrupted").into()),
             };
             finish(&loop_ref, outcome, None, silent);
         },
@@ -369,7 +369,7 @@ fn finish(
             RESULT.with(|status| status.set(ExitCode::from(1)));
             eprintln!("uflinux-screencapture: {message}");
             if !silent {
-                notify("Capture failed", &message);
+                notify(&tr("Capture failed"), &tr(&message));
             }
         }
     }

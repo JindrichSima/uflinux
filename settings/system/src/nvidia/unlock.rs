@@ -195,15 +195,15 @@ pub(super) fn card_statuses(
                 match (active, outcome) {
                     (Some(targets), Working) if targeted(targets, &address) => Working,
                     (_, Working) => Error {
-                        reason: "The GPU unlock module is inactive".into(),
+                        reason: crate::mark("The GPU unlock module is inactive").into(),
                     },
                     (_, error) => error,
                 }
             } else {
                 let reason = match (active, log) {
-                    (None, _) => "The GPU unlock module did not load",
-                    (_, None) => "The kernel log could not be read",
-                    _ => "The kernel did not report an unlock for this GPU",
+                    (None, _) => crate::mark("The GPU unlock module did not load"),
+                    (_, None) => crate::mark("The kernel log could not be read"),
+                    _ => crate::mark("The kernel did not report an unlock for this GPU"),
                 };
                 Error {
                     reason: reason.into(),

@@ -106,7 +106,7 @@ pub fn request(request: &MonitorRequest) -> Result<serde_json::Value> {
                 let _ = child.wait();
                 let _ = reader.join();
                 return Err(outcome.err().map_or_else(
-                    || "The monitor did not respond in time".into(),
+                    || crate::mark("The monitor did not respond in time").into(),
                     |e| e.to_string(),
                 ));
             }
@@ -436,7 +436,7 @@ fn capabilities(display: &Display) -> Capabilities {
             features.entry(code as u8).or_default();
         }
     }
-    let warning = (result != 0).then(|| "The monitor did not return a complete capabilities list. Common controls are checked directly.".into());
+    let warning = (result != 0).then(|| crate::mark("The monitor did not return a complete capabilities list. Common controls are checked directly.").into());
     Capabilities {
         raw,
         features,

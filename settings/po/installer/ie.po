@@ -72,6 +72,9 @@ msgstr "Le variabiles UEFI es non disponibile"
 msgid "Preparing storage"
 msgstr "Preparante le magasinage"
 
+msgid "Invalid home path"
+msgstr "Via del hem nevalibil"
+
 msgid "Invalid target path"
 msgstr "Camino de destination invalide"
 
@@ -234,6 +237,9 @@ msgstr "Contrasigne ínvalid"
 
 msgid "Could not inspect disks."
 msgstr "Non poteva inspeccionar le discos."
+
+msgid "Incompatible installer backend"
+msgstr "Backend del installator incompatibil"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Le installation ha fallite. Le destination pote esser incomplete."
@@ -980,6 +986,9 @@ msgstr ""
 "Poste salvar, scanner e connectar usante le lista de connectiones. ConnMan "
 "gevera le connexion; iwd lege le profil protectite."
 
+msgid "Invalid Settings reply"
+msgstr "Nevalid response del Parametres"
+
 msgid "Cannot encode system operation"
 msgstr "Impossibile leer le configuration"
 
@@ -1000,6 +1009,11 @@ msgstr "Nevalid liste de VPN-connexiones"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Nevalid liste de VPN-connexiones"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Null Wi-Fi aparatu es disponibil. Controla li hardware-interruptor o li "
+"firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Activa Wi-Fi antes de buscar"
@@ -1031,6 +1045,51 @@ msgstr "Null display connectat have un usabil modo"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Li intervallus inter fenestres deve esser inter 0 e 128 pixels"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Li sercha de services Bluetooth require sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Le apparato Bluetooth non es plus disponibile"
+
+msgid "Device did not advertise a control channel"
+msgstr "Li apparato ne ha confirmat li modification."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth no está disponible"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth no está disponible"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Le apparato Bluetooth non es plus disponibile"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Atendet-tempore expat por li response del aparatu"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "No hay una respuesta reconocida del dispositivo"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth no está disponible"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Control Bluetooth no compatible"
+
+msgid "Device control channel is busy"
+msgstr "Li controlos del apparato expirat"
+
+msgid "Could not connect to the device control channel"
+msgstr "Ne esset possibil connector al canal de control del aparatu"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Atendet-tempore expat por li state del audifones"
+
+msgid "No valid earbud status received"
+msgstr "Ne recevit un valid state del audifones"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Li apparato ne ha confirmat li modification."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Selecte power-saver, balanced o performance"
 
@@ -1043,16 +1102,65 @@ msgstr "Selecte monstrar o celar li menu de boot"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Selecte menu o hidden por boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Li configuration de boot es ocupat"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf índisponibil"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Li rete celat ne esset trovat. Verifica li nómine, li signal e li state del radio, e posta busca denov."
+msgstr ""
+"Li rete celat ne esset trovat. Verifica li nómine, li signal e li state del "
+"radio, e posta busca denov."
 
 msgid "VPN is unavailable"
 msgstr "Audio no disponible"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · limitat conexité"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Connectente a {name}"
+
+msgid "Audio unavailable"
+msgstr "Audio ne disponibil"
+
+msgid "Sound muted"
+msgstr "Son"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Volumine {volume}%"
+
+msgid "External power"
+msgstr "Energia externe"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batterie {percent}% · cargation"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batterie {percent}% · descargation"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batterie {percent}% · plen cargat"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batterie {percent}% · ne carga"
+
+msgid "Battery level unavailable"
+msgstr "Nivel del battery ne disponibil"
 
 msgid "Incomplete split"
 msgstr "Division incomplete"
@@ -1068,6 +1176,30 @@ msgstr "Un arrangementu posse haver usque 12 tiles"
 
 msgid "Unexpected extra tiles"
 msgstr "Ne expectet extra tiles"
+
+msgid "Halves"
+msgstr "Medies"
+
+msgid "Wide left"
+msgstr "Lat sinistru"
+
+msgid "Wide right"
+msgstr "In supra a dextri"
+
+msgid "Thirds"
+msgstr "Triesims"
+
+msgid "Focus"
+msgstr "Focus"
+
+msgid "Quarters"
+msgstr "Printatores"
+
+msgid "Stacked right"
+msgstr "Acumulat dextri"
+
+msgid "Stacked left"
+msgstr "Predefinite del backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Nevalid sensitivitá de activation"
@@ -1219,11 +1351,41 @@ msgstr "Ne un VPN-action"
 msgid "Boot configuration is busy"
 msgstr "Li configuration de boot es ocupat"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Li partition de boot ne esset trovat, o es montat solmen por lection"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Li boot-entrás ne concorda pri li mitigation-parametre"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Li boot-entrás ne mentiona mitigationes de CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Li executant kernel esset initiat sin un option de mitigation"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Li boot-entrás ne concorda pri li boot-menu"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Li entries de boot esset scrit avant que li menu esset celabil"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Li boot-entrás ne registra un boot-menu-parametre"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ne essit trovat boot-entratas sur li boot-partition"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "El dispositivo no aceptó la transferencia"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ti boot-loader ne have un menu monstrar"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "El dispositivo no aceptó la transferencia"
+
+msgid "The boot partition is missing"
+msgstr "Li boot-partision manca"
 
 msgid "Monitor worker is unavailable"
 msgstr "Li monitor-laborator hat fallit"
@@ -1240,6 +1402,9 @@ msgstr "Li monitor-laborator hat fallit"
 msgid "Invalid monitor worker response"
 msgstr "Nevalid response de authentication"
 
+msgid "The monitor did not respond in time"
+msgstr "Li monitor ne respondet in temp"
+
 msgid "Monitor hardware access requires root"
 msgstr "Li accessu al hardware del monitor exige root"
 
@@ -1248,6 +1413,13 @@ msgstr "Modo no válido"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Li monitor hat retornat un nevalid intervalle de luminositá"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Li monitor ne retornat un complet liste de capabilitás. Li comun controls es "
+"controlat directmen."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Li monitor ne monstra un scrietabil controle por ti funtion"
@@ -1275,6 +1447,9 @@ msgstr "Li configuration-servitor ja es in execution"
 
 msgid "PC setup is not pending"
 msgstr "Li PC-preparation ne es pendet"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Ne posset leger li profilo del monitoro"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Li preparation del NVIDIA-initramfs exige root sur x86_64"
@@ -1306,11 +1481,26 @@ msgstr "Li entratas de boot ne sembla un configuration de UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Li generator de boot-menus ne productet entratas"
 
+msgid "The package database is unreadable"
+msgstr "Li database de packages es índelectibil"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Li boot-entrata NVIDIA Standard ne essit trovat"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Li NVIDIA-boot-entratas contene un nevalid GPU-deblocca-target"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Li modul de deblocar li GPU ne es activ"
+
+msgid "The GPU unlock module did not load"
+msgstr "Li modul de deblocar li GPU ne esset cargat"
+
+msgid "The kernel log could not be read"
+msgstr "Li entratas de boot ne posset esser leet."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Li kernel ne reportat un deblokation por ti GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ne regula de autorisation es definit por ti operation"
@@ -1320,6 +1510,15 @@ msgstr "Li autorisation del administrator essit rejectet o annulat"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Li sistema-servitor deve esser activat per D-Bus quam root"
+
+msgid "Invalid request"
+msgstr "Nevalid pete"
+
+msgid "Request too large or service busy"
+msgstr "Requisition troppo grande"
+
+msgid "Unknown typed operation"
+msgstr "Ínnosat typat operation"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Neactiva li automatic horá ante conformar li horloge"
@@ -1339,6 +1538,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Ignosat operation"
+
+msgid "System worker failed"
+msgstr "Li system-worker ne successet"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Selecte un instalat IANA-zonue temporal"
@@ -1450,9 +1652,6 @@ msgstr "Installar UFlinux sur iste computer"
 
 #~ msgid "Refresh"
 #~ msgstr "Refriscar"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Le partition de boot debe esser FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC require un partition de boot PReP"

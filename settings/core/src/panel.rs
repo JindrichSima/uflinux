@@ -1,7 +1,14 @@
 //! Human-readable status and themed symbolic icon names for the panel.
+//!
+//! The crate has no catalogue of its own, so the text is built here and translated by whoever draws
+//! it: `status_in` and `network_status_in` take that process's translate function, and a sentence
+//! that carries a number or a network name is looked up as a template with a `{placeholder}`, then
+//! filled. The plain `status` and `network_status` leave the text in the source language, which is
+//! what a test or a log wants.
 use crate::{Snapshot, power};
 
-pub fn network_status(s: &Snapshot) -> (String, String) {
+/// The panel's network icon and label, translated by `tr`.
+pub fn network_status_in(s: &Snapshot, tr: impl Fn(&str) -> String) -> (String, String) {
     let network = &s.network;
     let vpn_up = s
         .vpn
@@ -20,12 +27,12 @@ pub fn network_status(s: &Snapshot) -> (String, String) {
     let (net_icon, net_text) = if !network.available {
         (
             "network-error-symbolic".to_string(),
-            "Network unavailable".to_string(),
+            tr(crate::mark("Network unavailable")),
         )
     } else if network.offline {
         (
             "network-offline-symbolic".to_string(),
-            "Networking disabled".to_string(),
+            tr(crate::mark("Networking disabled")),
         )
     } else if let Some(service) = active {
         let icon = if service.kind == "ethernet" {
@@ -42,23 +49,19 @@ pub fn network_status(s: &Snapshot) -> (String, String) {
         } else {
             "network-transmit-receive-symbolic".into()
         };
-        (
-            icon,
-            format!(
-                "{}{}{}",
-                if service.name.is_empty() {
-                    &service.kind
-                } else {
-                    &service.name
-                },
-                if service.state == "ready" {
-                    " · limited connectivity"
-                } else {
-                    ""
-                },
-                if vpn_up { " · VPN" } else { "" }
-            ),
-        )
+        let name = if service.name.is_empty() {
+            &service.kind
+        } else {
+            &service.name
+        };
+        let mut text = name.clone();
+        if service.state == "ready" {
+            text = tr(crate::mark("{name} · limited connectivity")).replace("{name}", &text);
+        }
+        if vpn_up {
+            text = tr(crate::mark("{name} · VPN")).replace("{name}", &text);
+        }
+        (icon, text)
     } else if let Some(service) = connecting {
         (
             if service.kind == "ethernet" {
@@ -67,7 +70,7 @@ pub fn network_status(s: &Snapshot) -> (String, String) {
                 "network-wireless-acquiring-symbolic"
             }
             .into(),
-            format!("Connecting to {}", service.name),
+            tr(crate::mark("Connecting to {name}")).replace("{name}", &service.name),
         )
     } else if network.wifi_hardware_blocked
         || network.wifi_software_blocked
@@ -79,24 +82,39 @@ pub fn network_status(s: &Snapshot) -> (String, String) {
     {
         (
             "network-wireless-disabled-symbolic".into(),
-            "Wi-Fi disabled".into(),
+            tr(crate::mark("Wi-Fi disabled")).into(),
         )
     } else {
-        ("network-offline-symbolic".into(), "Disconnected".into())
+        (
+            "network-offline-symbolic".into(),
+            tr(crate::mark("Disconnected")).into(),
+        )
     };
     (net_icon, net_text)
 }
 
-pub fn status(s: &Snapshot) -> [(String, String); 3] {
-    let (net_icon, net_text) = network_status(s);
+/// The panel's network icon and label in the source language.
+pub fn network_status(s: &Snapshot) -> (String, String) {
+    network_status_in(s, |text| text.to_string())
+}
+
+/// The panel's network, sound and power icons and labels, translated by `tr`.
+pub fn status_in(s: &Snapshot, tr: impl Fn(&str) -> String) -> [(String, String); 3] {
+    let (net_icon, net_text) = network_status_in(s, &tr);
     let device = s
         .audio
         .outputs
         .iter()
         .find(|d| d.name == s.audio.default_output);
     let (sound_icon, sound_text) = match device {
-        None => ("audio-volume-muted-symbolic", "Audio unavailable".into()),
-        Some(d) if d.muted => ("audio-volume-muted-symbolic", "Sound muted".into()),
+        None => (
+            "audio-volume-muted-symbolic",
+            tr(crate::mark("Audio unavailable")),
+        ),
+        Some(d) if d.muted => (
+            "audio-volume-muted-symbolic",
+            tr(crate::mark("Sound muted")),
+        ),
         Some(d) => (
             if d.volume < 33. {
                 "audio-volume-low-symbolic"
@@ -105,12 +123,15 @@ pub fn status(s: &Snapshot) -> [(String, String); 3] {
             } else {
                 "audio-volume-high-symbolic"
             },
-            format!("Volume {:.0}%", d.volume),
+            tr(crate::mark("Volume {volume}%")).replace("{volume}", &format!("{:.0}", d.volume)),
         ),
     };
     let batteries = &s.power.batteries;
     let (power_icon, power_text) = if batteries.is_empty() {
-        ("thunderbolt-symbolic".into(), "External power".into())
+        (
+            "thunderbolt-symbolic".into(),
+            tr(crate::mark("External power")),
+        )
     } else {
         let charging = batteries.iter().any(|b| b.status == "Charging");
         match power::battery_percent(batteries) {
@@ -126,25 +147,20 @@ pub fn status(s: &Snapshot) -> [(String, String); 3] {
                         if charging { "-charging" } else { "" }
                     )
                 };
-                (
-                    icon,
-                    format!(
-                        "Battery {p}%{}",
-                        if charging {
-                            " · charging"
-                        } else if s.power.on_battery {
-                            " · discharging"
-                        } else if batteries.iter().all(|b| b.status == "Full") {
-                            " · fully charged"
-                        } else {
-                            " · not charging"
-                        }
-                    ),
-                )
+                let state = if charging {
+                    crate::mark("Battery {percent}% · charging")
+                } else if s.power.on_battery {
+                    crate::mark("Battery {percent}% · discharging")
+                } else if batteries.iter().all(|b| b.status == "Full") {
+                    crate::mark("Battery {percent}% · fully charged")
+                } else {
+                    crate::mark("Battery {percent}% · not charging")
+                };
+                (icon, tr(state).replace("{percent}", &p.to_string()))
             }
             None => (
                 "battery-symbolic".into(),
-                "Battery level unavailable".into(),
+                tr(crate::mark("Battery level unavailable")),
             ),
         }
     };
@@ -153,6 +169,11 @@ pub fn status(s: &Snapshot) -> [(String, String); 3] {
         (sound_icon.into(), sound_text),
         (power_icon, power_text),
     ]
+}
+
+/// The panel's three buttons in the source language.
+pub fn status(s: &Snapshot) -> [(String, String); 3] {
+    status_in(s, |text| text.to_string())
 }
 
 #[cfg(test)]
@@ -180,7 +201,7 @@ mod tests {
     #[test]
     fn panel_tracks_connections_audio_and_battery() {
         let mut s = Snapshot::default();
-        assert_eq!(status(&s)[0].1, "Network unavailable");
+        assert_eq!(status(&s)[0].1, crate::mark("Network unavailable"));
         assert_eq!(status(&s)[2].0, "thunderbolt-symbolic");
         s.network.available = true;
         s.network.services.push(Service {
@@ -222,6 +243,6 @@ mod tests {
         });
         assert_eq!(status(&s)[2].0, "battery-level-50-charging-symbolic");
         s.power.batteries[0].percent = None;
-        assert_eq!(status(&s)[2].1, "Battery level unavailable");
+        assert_eq!(status(&s)[2].1, crate::mark("Battery level unavailable"));
     }
 }

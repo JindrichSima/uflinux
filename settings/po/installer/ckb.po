@@ -72,6 +72,9 @@ msgstr "UEFI گۆڕاوەکان بەردەست نین"
 msgid "Preparing storage"
 msgstr "ئامادەکردنی هەڵگرتن"
 
+msgid "Invalid home path"
+msgstr "ڕێڕەوی ماڵ نادروستە"
+
 msgid "Invalid target path"
 msgstr "ڕێڕەوی ئامانج نادروستە"
 
@@ -230,6 +233,9 @@ msgstr "تێپەڕەوشە نادروستە"
 
 msgid "Could not inspect disks."
 msgstr "نەتوانرا دیسکەکان پشکنین بکرێن."
+
+msgid "Incompatible installer backend"
+msgstr "بێکەندی دامەزرێنەر نەگونجاوە"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "دامەزراندن شکستی هێنا. لەوانەیە ئامانجەکە ناتەواو بێت."
@@ -971,6 +977,9 @@ msgstr ""
 "بکە. ConnMan بەڕێوەبردنی پەیوەندییەکە دەکات؛ iwd پرۆفایلی پارێزراو "
 "دەخوێنێتەوە."
 
+msgid "Invalid Settings reply"
+msgstr "وەڵامی نادروستی ڕێکخستنەکان"
+
 msgid "Cannot encode system operation"
 msgstr "نەیتوانی ڕێکخستنەکە بخوێنرێتەوە"
 
@@ -991,6 +1000,9 @@ msgstr "لیستی پەیوەندییەکانی VPN نادروستە"
 
 msgid "Invalid ConnMan connection list"
 msgstr "لیستی پەیوەندییەکانی VPN نادروستە"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "هیچ ئامێرێکی وای فای بەردەست نییە. سوێچەی ئامێر یان فێرموێر بپشکنە."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "پێش گەڕان Wi-Fi بکەرەوە"
@@ -1022,6 +1034,51 @@ msgstr "هیچ نمایشێکی پەیوەستکراو دۆخێکی بەکارد
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "بۆشایی پەنجەرەکان دەبێت لە نێوان 0 و 128 پیکسڵ بێت"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "گەڕان بۆ خزمەتگوزاری بلوتوس sdptool دەوێت"
+
+msgid "Bluetooth service lookup failed"
+msgstr "ئامێری Bluetooth چیتر بەردەست نییە"
+
+msgid "Device did not advertise a control channel"
+msgstr "ئامێر گۆڕانکارییەکەی پشتڕاستنەکردەوە."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth بەردەست نییە"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth بەردەست نییە"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "ئامێری Bluetooth چیتر بەردەست نییە"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "کاتی چاوەڕوانی بۆ وەڵامی ئامێر تەواو بوو"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "هیچ وەڵامێکی ناسراوی ئامێر نییە"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth بەردەست نییە"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "کۆنترۆڵی Bluetooth ی پشتگیری نەکراو"
+
+msgid "Device control channel is busy"
+msgstr "کاتی کۆنترۆڵەکانی ئامێر تەواو بوو"
+
+msgid "Could not connect to the device control channel"
+msgstr "نەتوانرا بەستراوەتەوە بە کەناڵی کۆنترۆڵی ئامێر"
+
+msgid "Timed out waiting for earbud status"
+msgstr "کاتی چاوەڕوانی بۆ دۆخی گوێچکە تەواو بوو"
+
+msgid "No valid earbud status received"
+msgstr "دۆخی دروستی گوێچکە وەرنەگیرا"
+
+msgid "Earbuds did not confirm the change"
+msgstr "ئامێر گۆڕانکارییەکەی پشتڕاستنەکردەوە."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "پاشەکەوتکردنی وزە، هاوسەنگ یان کارایی هەڵبژێرە"
 
@@ -1034,16 +1091,65 @@ msgstr "پیشاندان یان شاردنەوەی پێڕستی بووت هەڵ�
 msgid "Choose boot_menu menu or hidden"
 msgstr "بۆ boot_menu، menu یان hidden هەڵبژێرە"
 
+msgid "Boot configuration has not been read yet"
+msgstr "ڕێکخستنی بووت سەرقاڵە"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf بەردەست نییە"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "تۆری شاراوە نەدۆزرایەوە. ناو و سیگناڵ و دۆخی ڕادیۆ بپشکنە، پاشان دووبارە بگەڕێ."
+msgstr ""
+"تۆری شاراوە نەدۆزرایەوە. ناو و سیگناڵ و دۆخی ڕادیۆ بپشکنە، پاشان دووبارە "
+"بگەڕێ."
 
 msgid "VPN is unavailable"
 msgstr "دەنگ بەردەست نییە"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · پەیوەندی سنووردار"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "پەیوەندیکردن لەگەڵ {name}"
+
+msgid "Audio unavailable"
+msgstr "دەنگ بەردەست نییە"
+
+msgid "Sound muted"
+msgstr "دەنگ"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "قەبارە {volume}٪"
+
+msgid "External power"
+msgstr "وزەی دەرەکی"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "پاتوو {percent}٪ · بارکردن"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "پاتوو {percent}٪ · خاڵیبوونەوە"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "پاتوو {percent}٪ · بە تەواوی بارکراوە"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "پاتوو {percent}٪ · بارناکرێت"
+
+msgid "Battery level unavailable"
+msgstr "ئاستی پاتری بەردەست نییە"
 
 msgid "Incomplete split"
 msgstr "دابەشکردنی ناتەواو"
@@ -1059,6 +1165,30 @@ msgstr "ڕێکخستنێک دەتوانێت تا 12 تەختە هەبێت"
 
 msgid "Unexpected extra tiles"
 msgstr "تەختەی زیادەی چاوەڕواننەکراو"
+
+msgid "Halves"
+msgstr "نیوەکان"
+
+msgid "Wide left"
+msgstr "پان لە چەپ"
+
+msgid "Wide right"
+msgstr "سەرەوە ڕاست"
+
+msgid "Thirds"
+msgstr "سێیەکەکان"
+
+msgid "Focus"
+msgstr "فۆکەس"
+
+msgid "Quarters"
+msgstr "چاپکەرەکان"
+
+msgid "Stacked right"
+msgstr "کەڵەکە لە ڕاست"
+
+msgid "Stacked left"
+msgstr "بنەڕەتی باکئێند"
 
 msgid "Invalid activation sensitivity"
 msgstr "هەستیاری چالاککردن نادروستە"
@@ -1210,11 +1340,41 @@ msgstr "کردارێکی VPN نییە"
 msgid "Boot configuration is busy"
 msgstr "ڕێکخستنی بووت سەرقاڵە"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "بەشی بووت نەدۆزرایەوە، یان تەنها بۆ خوێندنەوە دامەزراوە"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "تۆمارەکانی بووتن لەسەر ڕێکخستنی کەمکردنەوە ڕێک ناکەون"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "تۆمارەکانی بووتن باسی کەمکردنەوەکانی CPU ناکەن"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "ناوکی ڕاڵاو بەبێ ڕێکخستنی کەمکردنەوە دەستیپێکرد"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "تۆمارەکانی بووتن لەسەر پێڕستی بووتن ڕێک ناکەون"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "تۆمارەکانی بووت پێش ئەوەی مێنو بسێپێردرێت نووسراون"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "تۆمارەکانی بووتن ڕێکخستنی پێڕستی بووتن تۆمار ناکەن"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "هیچ تۆمارێکی بووت لە پارچەی بووت نەدۆزرایەوە"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "ئامێر گواستنەوەکەی وەرنەگرت"
+
 msgid "This boot loader has no menu to show"
 msgstr "ئەم بارکەری بووتە هیچ پێڕستێکی بۆ پیشاندان نییە"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "ئامێر گواستنەوەکەی وەرنەگرت"
+
+msgid "The boot partition is missing"
+msgstr "بەشی بووتن ونە"
 
 msgid "Monitor worker is unavailable"
 msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
@@ -1231,6 +1391,9 @@ msgstr "پرۆسەی چاودێر سەرکەوتوو نەبوو"
 msgid "Invalid monitor worker response"
 msgstr "وەڵامی پشتڕاستکردنەوە نادروستە"
 
+msgid "The monitor did not respond in time"
+msgstr "شاشە لە کاتی خۆیدا وەڵامی نەدایەوە"
+
 msgid "Monitor hardware access requires root"
 msgstr "دەستگەیشتن بە ئامێری چاودێر پێویستی بە root هەیە"
 
@@ -1239,6 +1402,12 @@ msgstr "دۆخ هەڵەیە"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "چاودێر مەودای ڕووناکییەکی نادروستی گەڕاندەوە"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"شاشە لیستەی تەواوی تواناکانی نەگەڕاندەوە. کۆنترۆڵە باوەکان ڕاستەوخۆ پشکنراون."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "چاودێر کۆنترۆڵێکی نووسین‌پێکراو بۆ ئەم تایبەتمەندییە پیشان نادات"
@@ -1266,6 +1435,9 @@ msgstr "خزمەتگوزاری ڕێکخستنەکان پێشتر کاردەکا�
 
 msgid "PC setup is not pending"
 msgstr "دامەزراندنی کۆمپیوتەر چاوەڕوان نییە"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "نەتوانرا پرۆفایلی مۆنیتۆر بخوێندرێتەوە"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "ئامادەکردنی initramfsی NVIDIA لەسەر x86_64 پێویستی بە root هەیە"
@@ -1297,11 +1469,26 @@ msgstr "توومارەکانی بووت شێوەی ڕێکخستنی UFlinux-یا
 msgid "The boot menu generator produced no entries"
 msgstr "بەرهەمهێنەری پێڕستی بووت هیچ تۆمارێکی دروست نەکرد"
 
+msgid "The package database is unreadable"
+msgstr "بنکەدراوەی پاکێجەکان نەخوێندراوە"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "تۆماری بووتی NVIDIA Standard نەدۆزرایەوە"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "تۆمارەکانی بووتی NVIDIA ئامانجێکی نادروستی کردنەوەی GPUیان تێدایە"
+
+msgid "The GPU unlock module is inactive"
+msgstr "مۆدیولی کردنەوەی قوفڵی GPU چالاک نییە"
+
+msgid "The GPU unlock module did not load"
+msgstr "مۆدیولی کردنەوەی قوفڵی GPU بار نەبوو"
+
+msgid "The kernel log could not be read"
+msgstr "نەیتوانی توومارەکانی بوونەوە بخوێندرێنەوە."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "ناوک هیچ کردنەوەیەکی بۆ ئەم GPU ی نەگەیاند"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "بۆ ئەم کردارە هیچ ڕێساى دەسەڵاتدانێك دیاری نەكراوە"
@@ -1311,6 +1498,15 @@ msgstr "ڕێگەپێدانی بەڕێوەبەر ڕەتکرایەوە یان هە
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "خزمەتگوزاری سیستەم دەبێت بە D-Bus وەک root چالاک بکرێت"
+
+msgid "Invalid request"
+msgstr "داواکاری نادروست"
+
+msgid "Request too large or service busy"
+msgstr "داواکاری زۆر گەورەیە"
+
+msgid "Unknown typed operation"
+msgstr "کرداری نووسراوی نەناسراو"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "کاتی خۆکار ناچالاک بکە پێش ڕێکخستنی کاتژمێر"
@@ -1330,6 +1526,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "کرداری نەناسراو"
+
+msgid "System worker failed"
+msgstr "کارکەری سیستەم سەرکەوتوو نەبوو"
 
 msgid "Choose an installed IANA timezone"
 msgstr "ناوچەی کاتی IANAی دامەزراو هەڵبژێرە"
@@ -1439,9 +1638,6 @@ msgstr "UFlinux لەسەر ئەم کۆمپیوتەرە دامەزرێنە"
 
 #~ msgid "Refresh"
 #~ msgstr "نوێکردنەوە"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "پارتیشنی بووت دەبێت FAT32 بێت"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC پێویستی بە پارتیشنی بووتی PReP هەیە"

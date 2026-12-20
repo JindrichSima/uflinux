@@ -616,6 +616,9 @@ msgstr "سافٹ ویئر"
 msgid "Graphics"
 msgstr "گرافکس"
 
+msgid "Distribution"
+msgstr "تقسیم"
+
 msgid "Distribution version"
 msgstr "تقسیم کا ورژن"
 
@@ -1239,6 +1242,51 @@ msgstr "ترتیبات تلاش کریں"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ونڈوز کے خلا 0 سے 128 پکسلز کے درمیان ہونے چاہئیں"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth خدمات کی تلاش کے لیے sdptool درکار ہے"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth ڈیوائس اب دستیاب نہیں"
+
+msgid "Device did not advertise a control channel"
+msgstr "ڈیوائس نے تبدیلی کی تصدیق نہیں کی۔"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth دستیاب نہیں"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth دستیاب نہیں"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth ڈیوائس اب دستیاب نہیں"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "آلہ کے جواب کی انتظار کی مدت ختم"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "آلے کا کوئی جانا پہچانا جواب نہیں"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth دستیاب نہیں"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "غیر معاون Bluetooth کنٹرول"
+
+msgid "Device control channel is busy"
+msgstr "ڈیوائس کنٹرولز ٹائم آؤٹ ہو گئے"
+
+msgid "Could not connect to the device control channel"
+msgstr "آلہ کے کنٹرول چینل سے ربط نہیں ہو سکا"
+
+msgid "Timed out waiting for earbud status"
+msgstr "ایئر بڈز کی حالت کی انتظار کی مدت ختم"
+
+msgid "No valid earbud status received"
+msgstr "ایئر بڈز کی درست حالت موصول نہیں ہوئی"
+
+msgid "Earbuds did not confirm the change"
+msgstr "ڈیوائس نے تبدیلی کی تصدیق نہیں کی۔"
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1362,6 +1410,9 @@ msgstr "بوٹ مینو دکھانے یا چھپانے کا انتخاب کری�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu کے لیے menu یا hidden چنیں"
 
+msgid "Boot configuration has not been read yet"
+msgstr "بوٹ ترتیبات مصروف ہیں"
+
 msgid "Restart"
 msgstr "ری اسٹارٹ"
 
@@ -1370,6 +1421,9 @@ msgstr "بند کریں"
 
 msgid "Cannot encode system operation"
 msgstr "سسٹم آپریشن کو انکوڈ نہیں کیا جا سکا"
+
+msgid "Invalid system reply"
+msgstr "نظام کا غلط جواب"
 
 msgid "This Computer"
 msgstr "یہ کمپیوٹر"
@@ -1407,14 +1461,23 @@ msgstr "اوپن ڈاکیومنٹ پریزنٹیشن"
 msgid "Request too large"
 msgstr "درخواست بہت بڑی ہے"
 
+msgid "Invalid typed system request"
+msgstr "ٹائپ کردہ غلط نظام درخواست"
+
 msgid "Missing value"
 msgstr "قدر درج نہیں کی گئی"
+
+msgid "Invalid value"
+msgstr "غلط قدر"
 
 msgid "Choose on or off"
 msgstr "on یا off منتخب کریں"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth ڈیوائس کا پاتھ بتائیں"
+
+msgid "Invalid state"
+msgstr "غلط حالت"
 
 msgid "Missing control"
 msgstr "کنٹرول غائب ہے"
@@ -1435,6 +1498,9 @@ msgstr "استعمال: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "استعمال: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "ٹائپ کردہ غلط درخواست"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1448,6 +1514,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "صارف کا D-Bus سیشن دستیاب نہیں"
+
+msgid "Applications could not be loaded"
+msgstr "ایپلیکیشنز لوڈ نہیں ہو سکیں"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3277,8 +3346,14 @@ msgstr "ماخذ کم میموری پیش منظر کی حد سے زیادہ ہ�
 msgid "Unsupported capture format"
 msgstr "غیر معاون کیپچر فارمیٹ"
 
+msgid "Capture stopped"
+msgstr "کپچر رک گیا"
+
 msgid "Cannot allocate capture buffer"
 msgstr "کیپچر بفر مختص نہیں کیا جا سکتا"
+
+msgid "Capture failed"
+msgstr "کپچر ناکام رہا"
 
 msgid "Cannot map capture buffer"
 msgstr "کیپچر بفر کا نقشہ نہیں بنایا جا سکتا"
@@ -3340,9 +3415,6 @@ msgstr "ٹاسک بار پر پِن کریں"
 
 msgid "Open containing folder"
 msgstr "شامل فولڈر کھولیں"
-
-msgid "Applications could not be loaded"
-msgstr "ایپلیکیشنز لوڈ نہیں ہو سکیں"
 
 msgid "Searching…"
 msgstr "تلاش کر رہا ہے…"
@@ -3419,6 +3491,21 @@ msgstr "سیشن مینیجر دستیاب نہیں ہے"
 msgid "Action could not be completed"
 msgstr "عمل مکمل نہیں ہو سکا"
 
+msgid "Bass Up"
+msgstr "باس اوپر"
+
+msgid "Bass Off"
+msgstr "باس بند"
+
+msgid "Voice"
+msgstr "آواز"
+
+msgid "Heavy"
+msgstr "بھاری"
+
+msgid "Classic"
+msgstr "کلاسک"
+
 msgid "Invalid address"
 msgstr "غلط پتہ"
 
@@ -3431,6 +3518,63 @@ msgstr "کوئی ملتا جلتا Samsung پیغام نہیں"
 msgid "No recognized device response"
 msgstr "آلے کا کوئی جانا پہچانا جواب نہیں"
 
+msgid "Left"
+msgstr "بائیں"
+
+msgid "Right"
+msgstr "دائیں"
+
+msgid "Case"
+msgstr "کیس"
+
+msgid "Bass boost"
+msgstr "باس بوسٹ"
+
+msgid "Smooth"
+msgstr "ہموار"
+
+msgid "Clear"
+msgstr "صاف"
+
+msgid "Treble boost"
+msgstr "ٹریبل بوسٹ"
+
+msgid "Custom"
+msgstr "اپنی مرضی"
+
+msgid "Noise control with one earbud"
+msgstr "ایک ایئر بڈ کے ساتھ شور کنٹرول"
+
+msgid "Ambient level"
+msgstr "ماحول کی سطح"
+
+msgid "Voice detect"
+msgstr "آواز کی پہچان"
+
+msgid "Resume after"
+msgstr "اس کے بعد جاری رکھیں"
+
+msgid "Pause when removed"
+msgstr "نکالنے پر رکائیں"
+
+msgid "Siren detection"
+msgstr "سائرن شناخت"
+
+msgid "Ambient sound during calls"
+msgstr "کالز کے دوران ماحول کی آواز"
+
+msgid "Calls"
+msgstr "کالز"
+
+msgid "Seamless connection"
+msgstr "بے رکاوٹ کنکشن"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Neck stretch reminder"
+msgstr "گردن کھینچنے کی یاد دہانی"
+
 msgid "Firmware"
 msgstr "فرم ویئر"
 
@@ -3442,6 +3586,9 @@ msgstr "غیر معاون کمانڈ"
 
 msgid "Unsupported value"
 msgstr "غیر معاون قدر"
+
+msgid "Sound through"
+msgstr "آواز ذریعے"
 
 msgid "Battery read rejected"
 msgstr "بیٹری ریڈ مسترد کر دی گئی"
@@ -3458,14 +3605,65 @@ msgstr "ماحولیاتی آواز"
 msgid "Active noise filter"
 msgstr "فعال شور کا فلٹر"
 
+msgid "Earbud battery"
+msgstr "ایئر بڈ بیٹری"
+
 msgid "earbud"
 msgstr "ایئربڈ"
 
 msgid "Unknown codec"
 msgstr "نامعلوم کوڈیک"
 
+msgid "Automatic ear detection"
+msgstr "کان کی خودکار شناخت"
+
+msgid "Noise control with one AirPod"
+msgstr "ایک AirPod کے ساتھ شور کنٹرول"
+
+msgid "Swipe to change volume"
+msgstr "آواز کی سطح بدلنے کے لیے سوائپ کریں"
+
+msgid "Personalized volume"
+msgstr "ذاتی آواز کی سطح"
+
+msgid "Conversation awareness"
+msgstr "گفتگو کی آگاہی"
+
+msgid "Adaptive"
+msgstr "ایڈاپٹیو"
+
 msgid "Noise control"
 msgstr "شور کا کنٹرول"
+
+msgid "Press speed"
+msgstr "دبانے کی رفتار"
+
+msgid "Default"
+msgstr "ڈیفالٹ"
+
+msgid "Slower"
+msgstr "سست"
+
+msgid "Slowest"
+msgstr "سب سے سست"
+
+msgid "Hold duration"
+msgstr "تھامنے کی مدت"
+
+msgid "Shorter"
+msgstr "چھوٹا"
+
+msgid "Shortest"
+msgstr "سب سے چھوٹا"
+
+msgid "Swipe length"
+msgstr "سوائپ کی لمبائی"
+
+msgid "Longer"
+msgstr "لمبا"
+
+msgid "Longest"
+msgstr "سب سے لمبا"
 
 msgid "Adaptive reduction"
 msgstr "مطابقتی کمی"
@@ -3476,11 +3674,83 @@ msgstr "غیر معاون ترتیب"
 msgid "Unknown control"
 msgstr "نامعلوم کنٹرول"
 
+msgid "Quiet"
+msgstr "خاموش"
+
+msgid "Aware"
+msgstr "ہوشیار"
+
 msgid "Listening mode"
 msgstr "سننے کا موڈ"
 
+msgid "Never"
+msgstr "کبھی نہیں"
+
+msgid "1 hour"
+msgstr "1 گھنٹہ"
+
+msgid "Still"
+msgstr "سکون"
+
+msgid "Voice prompts"
+msgstr "آواز کے پیغامات"
+
+msgid "Standby timer"
+msgstr "اسٹینڈ بائی ٹائمر"
+
+msgid "Multipoint"
+msgstr "ملٹی پوائنٹ"
+
+msgid "Immersive audio"
+msgstr "گھرا ہوا آواز"
+
+msgid "Touch controls"
+msgstr "ٹچ کنٹرولز"
+
+msgid "Single pinch"
+msgstr "ایک دباؤ"
+
+msgid "Double pinch"
+msgstr "دہرا دبانا"
+
+msgid "Triple pinch"
+msgstr "تہرا دبانا"
+
+msgid "Pinch and hold"
+msgstr "دबा کر تھامے رکھیں"
+
+msgid "Double pinch during calls"
+msgstr "کالز کے دوران دہرا دبانا"
+
+msgid "Hold during calls"
+msgstr "کالز کے دوران تھامے رکھیں"
+
+msgid "Volume swipe"
+msgstr "آواز سوائپ"
+
+msgid "Gestures"
+msgstr "اشارے"
+
+msgid "360 audio"
+msgstr "360 آواز"
+
+msgid "Head tracking"
+msgstr "سر کی پیروی"
+
+msgid "Voice boost"
+msgstr "آواز بوسٹ"
+
+msgid "Volume normalization"
+msgstr "آواز کی معمول سازی"
+
 msgid "Ear tip fit"
 msgstr "کان کے سرے کی مناسبت"
+
+msgid "Left fit"
+msgstr "بائیں فٹ"
+
+msgid "Right fit"
+msgstr "دائیں فٹ"
 
 msgid "Adjust tip"
 msgstr "سرے کو ایڈجسٹ کریں"
@@ -3491,8 +3761,20 @@ msgstr "اچھا"
 msgid "Test failed"
 msgstr "ٹیسٹ ناکام ہوگیا"
 
+msgid "Ring briefly"
+msgstr "مختشر بجائیں"
+
+msgid "Stop"
+msgstr "روکیں"
+
 msgid "Find earbuds"
 msgstr "ایئربڈز تلاش کریں"
+
+msgid "Low latency"
+msgstr "کم تاخیر"
+
+msgid "Spatial audio"
+msgstr "خلائی آواز"
 
 msgid "Malformed GATT tree"
 msgstr "GATT درخت غلط ہے"
@@ -3542,6 +3824,15 @@ msgstr "گھڑی کی بیٹری"
 msgid "Speaker battery"
 msgstr "اسپیکر کی بیٹری"
 
+msgid "Main"
+msgstr "مرکزی"
+
+msgid "Bass Boost"
+msgstr "باس میں اضافہ"
+
+msgid "Flat"
+msgstr "ہموار"
+
 msgid "Unknown preset"
 msgstr "نامعلوم پری سیٹ"
 
@@ -3551,11 +3842,23 @@ msgstr "ایکویلائزر"
 msgid "Supported"
 msgstr "حمایت شدہ"
 
+msgid "Ring"
+msgstr "بجائیں"
+
 msgid "Find device"
 msgstr "آلہ تلاش کریں"
 
+msgid "Sync"
+msgstr "ہم آہنگ"
+
 msgid "Watch time"
 msgstr "گھڑی کا وقت"
+
+msgid "Model"
+msgstr "ماڈل"
+
+msgid "Manufacturer"
+msgstr "مینوفیکچرر"
 
 msgid "HID++ request timed out"
 msgstr "HID++ درخواست کی مدت ختم"
@@ -3575,17 +3878,89 @@ msgstr "DPI مسترد کر دیا گیا"
 msgid "Pointer DPI"
 msgstr "پوائنٹر DPI"
 
+msgid "Middle"
+msgstr "درمیانہ"
+
+msgid "Forward"
+msgstr "آگے"
+
 msgid "Unavailable mapping"
 msgstr "میپنگ دستیاب نہیں"
 
 msgid "Unsupported mapping"
 msgstr "غیر معاون نقشہ بندی"
 
+msgid "Mouse buttons"
+msgstr "ماؤس بٹن"
+
+msgid "High-resolution scrolling"
+msgstr "اعلی ریزولیوشن اسکرول"
+
+msgid "Horizontal scrolling"
+msgstr "افقی سکرول"
+
+msgid "Multi-touch"
+msgstr "ملٹی ٹچ"
+
+msgid "Pressure"
+msgstr "دباؤ"
+
+msgid "Volume keys"
+msgstr "آواز کے بٹن"
+
+msgid "Playback keys"
+msgstr "چلانے کی چابیاں"
+
+msgid "Side buttons"
+msgstr "سائیڈ بٹن"
+
+msgid "Guide button"
+msgstr "رہنما بٹن"
+
+msgid "Stick clicks"
+msgstr "اسٹک کلکس"
+
+msgid "D-pad"
+msgstr "ڈی پیڈ"
+
+msgid "Analog triggers"
+msgstr "اینالاگ ٹرگر"
+
+msgid "Test"
+msgstr "آزمائش"
+
 msgid "Vibration"
 msgstr "ارتعاش"
 
+msgid "Axis sample"
+msgstr "محور کا نمونہ"
+
 msgid "Input features"
 msgstr "ان پٹ کی خصوصیات"
+
+msgid "Blue"
+msgstr "نیلا"
+
+msgid "Mint"
+msgstr "پودینہ"
+
+msgid "Purple"
+msgstr "جامنی"
+
+msgid "Amber"
+msgstr "عنبر"
+
+msgid "Red"
+msgstr "سرخ"
+
+msgid "Release"
+msgstr "چھوڑ دیں"
+
+msgid "Light"
+msgstr "لائٹ"
+
+msgid "Firm"
+msgstr "مضبوط"
 
 msgid "Unsupported color"
 msgstr "غیر معاون رنگ"
@@ -3602,11 +3977,17 @@ msgstr "لائٹ بار ترتیب دیں"
 msgid "Set trigger resistance"
 msgstr "ٹرگر کی مزاحمت ترتیب دیں"
 
+msgid "Controller"
+msgstr "کنٹرولر"
+
 msgid "Invalid button order"
 msgstr "بٹنوں کی ترتیب غلط ہے"
 
 msgid "No buttons"
 msgstr "کوئی بٹن نہیں"
+
+msgid "Swap"
+msgstr "بدلیں"
 
 msgid "South and east buttons"
 msgstr "جنوبی اور مشرقی بٹن"
@@ -3619,6 +4000,9 @@ msgstr "پہلے اسٹک چھوڑ دیں"
 
 msgid "Release sticks first"
 msgstr "پہلے اسٹکس چھوڑیں"
+
+msgid "Linux joystick applications"
+msgstr "Linux جوائے اسٹک ایپلیکیشنز"
 
 msgid "Cipher allocation failed"
 msgstr "سفر مختص نہیں ہوا"
@@ -3656,8 +4040,17 @@ msgstr "آڈیو ایونٹ لوپ شروع نہیں کیا جا سکا"
 msgid "Cannot initialize audio client"
 msgstr "آڈیو کلائنٹ شروع نہیں کیا جا سکا"
 
+msgid "Audio connection failed"
+msgstr "آواز کنکشن ناکام"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "آڈیو سرور نے اس تبدیلی کی تصدیق نہیں کی"
+
+msgid "No default audio input"
+msgstr "کوئی بطورِ طے آڈیو ان پٹ نہیں"
+
+msgid "No default audio output"
+msgstr "کوئی بطور ڈیفالٹ آواز آؤٹ پٹ نہیں"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire آڈیو دستیاب نہیں"
@@ -3698,11 +4091,20 @@ msgstr "کوئی ملتا جلتا آڈیو آلہ نہیں"
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ آبجیکٹ فہرست غلط ہے"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth بیٹری کم"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth آلہ"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth بند ہے"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "اسکین کرنے سے پہلے Bluetooth آن کریں"
+
+msgid "Scan cancelled"
+msgstr " اسکین منسوخ"
 
 msgid "No pending pairing"
 msgstr "کوئی زیرِ انتظار پیئرنگ نہیں"
@@ -3800,6 +4202,15 @@ msgstr "ڈسپلے موڈ غائب ہو گیا"
 msgid "Invalid display orientation"
 msgstr "غلط ڈسپلے سمت"
 
+msgid "Output management ended"
+msgstr "آؤٹ پٹ انتظام ختم"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "ڈسپلے ڈرائیور نے یہ موڈ، پیمانہ یا VRR ترتیب رد کر دی"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "لاگو کرتے وقت اسکرینیں بدل گئیں؛ تازہ کریں اور دوبارہ کوشش کریں"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA مددگار نے ناقابلِ پڑھ حالت کی رپورٹ دی"
 
@@ -3818,6 +4229,9 @@ msgstr "پرنٹنگ آپریشن کو انکوڈ نہیں کیا جا سکا"
 msgid "Invalid printing system response"
 msgstr "پرنٹنگ سسٹم کا غلط جواب"
 
+msgid "The broker reported an unreadable state"
+msgstr "بروکر نے ناقابلِ خواندگی حالت کی رپورٹ کی"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS بروکر تک رسائی نہیں"
 
@@ -3829,6 +4243,9 @@ msgstr "بروکر کا جواب بہت بڑا ہے"
 
 msgid "The broker sent an unreadable reply"
 msgstr "بروکر نے ناقابلِ پڑھ جواب بھیجا"
+
+msgid "The broker refused the request"
+msgstr "بروکر نے درخواست رد کر دی"
 
 msgid "Unsupported broker operation"
 msgstr "غیر معاون بروکر کارروائی"
@@ -3857,8 +4274,17 @@ msgstr "نامعلوم سیشن شناخت کنندہ"
 msgid "A user login session is required"
 msgstr "صارف کے لاگ ان سیشن کی ضرورت ہے"
 
+msgid "Invalid request"
+msgstr "غلط درخواست"
+
+msgid "Unknown typed operation"
+msgstr "نامعلوم ٹائپ کردہ عمل"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight سروس کی تبدیلی پہلے سے جاری ہے"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf وقت پر تیار نہیں ہوا"
 
 msgid "Invalid monitor inventory"
 msgstr "مانیٹر کی غلط فہرست"
@@ -3899,6 +4325,13 @@ msgstr "پرنٹنگ کی غلط حالت"
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA کی غلط حالت"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"بیرونی اسکرین کی روشنی دستیاب نہیں۔ فعال مقامی نشست اور DDC/CI معاونت درکار "
+"ہے۔"
+
 msgid "Invalid boot state"
 msgstr "بوٹ کی غلط حالت"
 
@@ -3923,6 +4356,9 @@ msgstr "آؤٹ پٹ کا انتظام دستیاب نہیں"
 msgid "Pila supports SDR output only"
 msgstr "Pila صرف SDR آؤٹ پٹ کو سپورٹ کرتا ہے"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "درخواست کرنے والا ایپ بند ہوا؛ اسکرین تبدیلی واپس لی گئی"
+
 msgid "Output management disappeared"
 msgstr "آؤٹ پٹ کا انتظام غائب ہو گیا"
 
@@ -3946,6 +4382,15 @@ msgstr "وال پیپر 16 میگا پکسل کی میوری حد سے بڑھ ج
 
 msgid "Wallpaper worker failed"
 msgstr "وال پیپر کا عمل ناکام"
+
+msgid "Enter the PIN shown on the device"
+msgstr "آلہ پر دکھایا گیا پن درج کریں"
+
+msgid "Enter the six-digit passkey"
+msgstr "چھ ہندسوں کی چابی درج کریں"
+
+msgid "Allow this device to pair?"
+msgstr "اس آلے کو جوڑنے کی اجازت دیں؟"
 
 msgid "Pairing request expired"
 msgstr "جوڑنے کی درخواست کی مدت ختم ہو گئی"
@@ -4034,6 +4479,24 @@ msgstr "تاریخ دستیاب نہیں"
 msgid "Time unavailable"
 msgstr "وقت دستیاب نہیں"
 
+msgid "Could not save the received file"
+msgstr "موصولہ فائل محفوظ نہیں ہو سکی"
+
+msgid "Not accepting this file"
+msgstr "یہ فائل قبول نہیں کی جا رہی"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth فائل درخواست"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "فائل قبول یا رد کرنے کے لیے Bluetooth کھولیں۔"
+
+msgid "File transfer complete"
+msgstr "فائل منتقلی مکمل"
+
+msgid "File transfer failed"
+msgstr "فائل منتقلی ناکام"
+
 msgid "Unknown sender"
 msgstr "نامعلوم بھیجنے والا"
 
@@ -4115,6 +4578,9 @@ msgstr "ونڈو میچر نہیں ہے"
 msgid "unsupported decoration"
 msgstr "غیر معاون ڈیکوریشن"
 
+msgid "Invalid Settings reply"
+msgstr "ترتیبات کا غلط جواب"
+
 msgid "Invalid system response"
 msgstr "سسٹم کا غلط جواب"
 
@@ -4132,6 +4598,9 @@ msgstr "ConnMan ٹیکنالوجیز کی غلط فہرست"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan کنکشنز کی غلط فہرست"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "کوئی Wi-Fi آلہ دستیاب نہیں۔ ہارڈ ویئر سوئچ یا فرم ویئر چیک کریں۔"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "اسکین کرنے سے پہلے Wi-Fi آن کریں"
@@ -4166,10 +4635,53 @@ msgstr "ConnMan دستیاب نہیں"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "چھپی ہوئی نیٹ ورک نہیں ملی۔ اس کا نام، سگنل اور ریڈیو حالت تصدیق کریں، پھر دوبارہ اسکین کریں۔"
+msgstr ""
+"چھپی ہوئی نیٹ ورک نہیں ملی۔ اس کا نام، سگنل اور ریڈیو حالت تصدیق کریں، پھر "
+"دوبارہ اسکین کریں۔"
 
 msgid "VPN is unavailable"
 msgstr "VPN دستیاب نہیں"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · محدود رابطہ"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} سے منسلک ہو رہا ہے"
+
+msgid "Audio unavailable"
+msgstr "آواز دستیاب نہیں"
+
+msgid "Sound muted"
+msgstr "آواز"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "آواز {volume}٪"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "بیٹری {percent}٪ · چارج ہو رہی ہے"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "بیٹری {percent}٪ · خارج ہو رہی ہے"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "بیٹری {percent}٪ · مکمل چارج"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "بیٹری {percent}٪ · چارج نہیں ہو رہی"
+
+msgid "Battery level unavailable"
+msgstr "بیٹری کی سطح دستیاب نہیں"
 
 msgid "Incomplete split"
 msgstr "نامکمل تقسیم"
@@ -4185,6 +4697,30 @@ msgstr "ایک لے آؤٹ میں زیادہ سے زیادہ 12 ٹائل ہو س
 
 msgid "Unexpected extra tiles"
 msgstr "غیر متوقع اضافی ٹائلز"
+
+msgid "Halves"
+msgstr "آدھے"
+
+msgid "Wide left"
+msgstr "بائیں طرف چوڑا"
+
+msgid "Wide right"
+msgstr "اوپر دائیں"
+
+msgid "Thirds"
+msgstr "تین حصے"
+
+msgid "Focus"
+msgstr "توجہ"
+
+msgid "Quarters"
+msgstr "پرنٹرز"
+
+msgid "Stacked right"
+msgstr "دائیں جمع"
+
+msgid "Stacked left"
+msgstr "بیک اینڈ ڈیفالٹ"
 
 msgid "Invalid activation sensitivity"
 msgstr "فعال کرنے کی حساسیت غلط ہے"
@@ -4333,11 +4869,41 @@ msgstr "یہ VPN عمل نہیں"
 msgid "Boot configuration is busy"
 msgstr "بوٹ ترتیبات مصروف ہیں"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "بوٹ تقسیم نہیں ملی، یا وہ صرف-پڑھن ماؤنٹ ہے"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "بوٹ اندراج تخفیف ترتیب پر متفق نہیں"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "بوٹ اندراج CPU تخفیفات کا ذکر نہیں کرتے"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "چل رہا کرنل تخفیف سیٹنگ کے بغیر شروع ہوا"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "بوٹ اندراج بوٹ مینو پر متفق نہیں"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "مینو چھپانے سے پہلے بوٹ اندراج لکھے جا چکے تھے"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "بوٹ اندراج بوٹ مینو ترتیب درج نہیں کرتے"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "بوٹ پارٹیشن پر کوئی بوٹ اندراج نہیں ملا"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "آلے نے منتقلی قبول نہیں کی"
+
 msgid "This boot loader has no menu to show"
 msgstr "اس بوٹ لوڈر میں دکھانے کے لیے مینو نہیں"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "آلے نے منتقلی قبول نہیں کی"
+
+msgid "The boot partition is missing"
+msgstr "بوٹ پارٹیشن گمشدہ"
 
 msgid "Monitor worker is unavailable"
 msgstr "مانیٹر کا عمل دستیاب نہیں"
@@ -4354,6 +4920,9 @@ msgstr "مانیٹر ورکر ناکام ہو گیا"
 msgid "Invalid monitor worker response"
 msgstr "مانیٹر کے عمل کا غلط جواب"
 
+msgid "The monitor did not respond in time"
+msgstr "مانیٹر نے وقت پر جواب نہیں دیا"
+
 msgid "Monitor hardware access requires root"
 msgstr "مانیٹر ہارڈ ویئر تک رسائی کے لیے root درکار ہے"
 
@@ -4362,6 +4931,13 @@ msgstr "مانیٹر کی غلط درخواست"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "مانیٹر نے روشنی کا غلط دائرہ لوٹایا"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"مانیٹر نے مکمل صلاحیتوں کی فہرست واپس نہیں کی۔ معمول کے کنٹرول براہ راست چیک "
+"کیے جاتے ہیں۔"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "مانیٹر اس خصوصیت کے لیے لکھنے قابل کنٹرول نہیں دیتا"
@@ -4389,6 +4965,9 @@ msgstr "ڈرائیور آپریشن پہلے سے چل رہا ہے"
 
 msgid "PC setup is not pending"
 msgstr "PC کی ترتیب زیر التوا نہیں"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "مانیٹر پروفائل پڑھا نہیں جا سکا"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 پر NVIDIA initramfs تیار کرنے کے لیے root درکار ہے"
@@ -4420,11 +4999,26 @@ msgstr "بوٹ اندراجات UFlinux ترتیبات جیسے نہیں لگت�
 msgid "The boot menu generator produced no entries"
 msgstr "بوٹ مینو جنریٹر نے کوئی اندراج نہیں بنایا"
 
+msgid "The package database is unreadable"
+msgstr "پیکج ڈیٹابیس ناقابلِ خواندہ ہے"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard بوٹ اندراج نہیں مل سکا"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA بوٹ اندراجات میں GPU انلاک کا غلط ہدف ہے"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU کھولنے کا ماڈیول غیر فعال ہے"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU کھولنے کا ماڈیول لوڈ نہیں ہوا"
+
+msgid "The kernel log could not be read"
+msgstr "بوٹ اندراج نہیں پڑھے جا سکے۔"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "کرنل نے اس GPU کے لیے کھلنے کی رپورٹ نہیں کی"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "اس آپریشن کے لیے اجازت کا کوئی اصول مقرر نہیں"
@@ -4434,6 +5028,9 @@ msgstr "منتظم کی اجازت رد کر دی گئی یا منسوخ کر د
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "نظام کی خدمت کو root کے طور پر D-Bus سے فعال ہونا چاہیے"
+
+msgid "Request too large or service busy"
+msgstr "درخواست بہت بڑی ہے"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "گھڑی بنانے سے پہلے خودکار وقت غیر فعال کریں"
@@ -4453,6 +5050,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "نامعلوم عمل"
+
+msgid "System worker failed"
+msgstr "نظام کا ورکر ناکام"
 
 msgid "Choose an installed IANA timezone"
 msgstr "نصب شدہ IANA ٹائم زون چنیں"
@@ -4629,6 +5229,9 @@ msgstr "Bluetooth آن یا آف کریں"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth کو آن یا آف کرنے کے لیے اجازت درکار ہے"
+
+#~ msgid "Service "
+#~ msgstr "سروس روکیں"
 
 #~ msgid "Add Device…"
 #~ msgstr "ڈیوائس شامل کریں…"

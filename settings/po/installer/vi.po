@@ -72,6 +72,9 @@ msgstr "Các biến UEFI không khả dụng"
 msgid "Preparing storage"
 msgstr "Đang chuẩn bị lưu trữ"
 
+msgid "Invalid home path"
+msgstr "Đường dẫn thư mục riêng không hợp lệ"
+
 msgid "Invalid target path"
 msgstr "Đường dẫn đích không hợp lệ"
 
@@ -231,6 +234,9 @@ msgstr "Mật khẩu không hợp lệ"
 
 msgid "Could not inspect disks."
 msgstr "Không thể kiểm tra các ổ đĩa."
+
+msgid "Incompatible installer backend"
+msgstr "Hậu trường cài đặt không tương thích"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Cài đặt thất bại. Mục tiêu có thể không đầy đủ."
@@ -967,6 +973,9 @@ msgstr ""
 "Sau khi lưu, hãy quét và kết nối bằng danh sách kết nối. ConnMan sẽ quản lý "
 "kết nối; iwd đọc hồ sơ được bảo vệ."
 
+msgid "Invalid Settings reply"
+msgstr "Phản hồi Không hợp lệ từ Cài đặt"
+
 msgid "Cannot encode system operation"
 msgstr "Không đọc được cấu hình"
 
@@ -987,6 +996,10 @@ msgstr "Danh sách kết nối VPN không hợp lệ"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Danh sách kết nối VPN không hợp lệ"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Không có thiết bị Wi-Fi nào. Hãy kiểm tra công tắc phần cứng hoặc phần sụn."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Hãy bật Wi-Fi trước khi quét"
@@ -1018,6 +1031,51 @@ msgstr "Không màn hình nào được kết nối có chế độ khả dụng
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Kênh giữa các cửa sổ phải từ 0 đến 128 pixel"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Việc tìm dịch vụ Bluetooth cần có sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Thiết bị Bluetooth không còn khả dụng"
+
+msgid "Device did not advertise a control channel"
+msgstr "Thiết bị đã không xác nhận thay đổi."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth không khả dụng"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth không khả dụng"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Thiết bị Bluetooth không còn khả dụng"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Hết thời gian chờ thiết bị phản hồi"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Không nhận ra phản hồi của thiết bị"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth không khả dụng"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Điều khiển Bluetooth không được hỗ trợ"
+
+msgid "Device control channel is busy"
+msgstr "Hết thời gian điều khiển thiết bị"
+
+msgid "Could not connect to the device control channel"
+msgstr "Không kết nối được với kênh điều khiển của thiết bị"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Hết thời gian chờ trạng thái tai nghe"
+
+msgid "No valid earbud status received"
+msgstr "Không nhận được trạng thái hợp lệ của tai nghe"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Thiết bị đã không xác nhận thay đổi."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Hãy chọn power-saver, balanced hoặc performance"
 
@@ -1030,16 +1088,65 @@ msgstr "Hãy chọn hiện hoặc ẩn menu khởi động"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Hãy chọn boot_menu là menu hoặc hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Cấu hình khởi động đang bận"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf không khả dụng"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Không tìm thấy mạng ẩn. Hãy kiểm tra tên, tín hiệu và trạng thái vô tuyến, rồi quét lại."
+msgstr ""
+"Không tìm thấy mạng ẩn. Hãy kiểm tra tên, tín hiệu và trạng thái vô tuyến, "
+"rồi quét lại."
 
 msgid "VPN is unavailable"
 msgstr "Âm thanh không khả dụng"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · kết nối bị giới hạn"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Đang kết nối với {name}"
+
+msgid "Audio unavailable"
+msgstr "Âm thanh không khả dụng"
+
+msgid "Sound muted"
+msgstr "Âm thanh"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Âm lượng {volume}%"
+
+msgid "External power"
+msgstr "Nguồn điện bên ngoài"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Pin {percent}% · đang sạc"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Pin {percent}% · đang xả"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Pin {percent}% · đã sạc đầy"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Pin {percent}% · không sạc"
+
+msgid "Battery level unavailable"
+msgstr "Không có mức pin"
 
 msgid "Incomplete split"
 msgstr "Phần chia chưa đầy đủ"
@@ -1055,6 +1162,30 @@ msgstr "Một bố cục có tối đa 12 ô"
 
 msgid "Unexpected extra tiles"
 msgstr "Có thêm ô bất ngờ"
+
+msgid "Halves"
+msgstr "Một nửa"
+
+msgid "Wide left"
+msgstr "Rộng bên trái"
+
+msgid "Wide right"
+msgstr "Trên cùng bên phải"
+
+msgid "Thirds"
+msgstr "Một phần ba"
+
+msgid "Focus"
+msgstr "Tiêu điểm"
+
+msgid "Quarters"
+msgstr "Máy in"
+
+msgid "Stacked right"
+msgstr "Xếp chồng bên phải"
+
+msgid "Stacked left"
+msgstr "Mặc định của nền tảng"
 
 msgid "Invalid activation sensitivity"
 msgstr "Độ nhạy kích hoạt không hợp lệ"
@@ -1206,11 +1337,41 @@ msgstr "Không phải hành động VPN"
 msgid "Boot configuration is busy"
 msgstr "Cấu hình khởi động đang bận"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Không tìm thấy phân vùng khởi động, hoặc phân vùng được gắn chỉ đọc"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Các mục khởi động không thống nhất về thiết lập giảm thiểu"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Các mục khởi động không nhắc đến giảm thiểu CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Nhân đang chạy được khởi động mà không có thiết lập giảm thiểu"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Các mục khởi động không thống nhất về menu khởi động"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Các mục khởi động đã được ghi trước khi menu có thể bị ẩn"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Các mục khởi động không ghi thiết lập menu khởi động"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Không tìm thấy mục khởi động nào trên phân vùng khởi động"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Thiết bị không chấp nhận truyền"
+
 msgid "This boot loader has no menu to show"
 msgstr "Bộ khởi động này không có menu để hiển thị"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Thiết bị không chấp nhận truyền"
+
+msgid "The boot partition is missing"
+msgstr "Thiếu phân vùng khởi động"
 
 msgid "Monitor worker is unavailable"
 msgstr "Tiến trình xử lý màn hình đã lỗi"
@@ -1227,6 +1388,9 @@ msgstr "Tiến trình xử lý màn hình đã lỗi"
 msgid "Invalid monitor worker response"
 msgstr "Phản hồi xác thực không hợp lệ"
 
+msgid "The monitor did not respond in time"
+msgstr "Màn hình không phản hồi kịp"
+
 msgid "Monitor hardware access requires root"
 msgstr "Truy cập phần cứng màn hình cần quyền root"
 
@@ -1235,6 +1399,13 @@ msgstr "Chế độ không hợp lệ"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Màn hình trả về dải độ sáng không hợp lệ"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Màn hình không trả về danh sách tính năng đầy đủ. Các điều khiển phổ biến "
+"được kiểm tra trực tiếp."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Màn hình không cung cấp điều khiển có thể ghi cho tính năng này"
@@ -1262,6 +1433,9 @@ msgstr "Dịch vụ Cài đặt đang chạy sẵn"
 
 msgid "PC setup is not pending"
 msgstr "Không còn thiết lập PC nào đang chờ"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Không đọc được hồ sơ màn hình"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Việc chuẩn bị initramfs NVIDIA trên x86_64 cần quyền root"
@@ -1293,11 +1467,26 @@ msgstr "Các mục khởi động không giống cấu hình UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Bộ sinh menu khởi động không tạo ra mục nào"
 
+msgid "The package database is unreadable"
+msgstr "Cơ sở dữ liệu gói không đọc được"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Không tìm thấy mục khởi động NVIDIA Standard"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Các mục khởi động NVIDIA chứa đích mở khóa GPU không hợp lệ"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Mô-đun mở khóa GPU đang không hoạt động"
+
+msgid "The GPU unlock module did not load"
+msgstr "Mô-đun mở khóa GPU không được tải"
+
+msgid "The kernel log could not be read"
+msgstr "Không đọc được các mục khởi động."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Nhân không báo cáo việc mở khóa cho GPU này"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Chưa có quy tắc ủy quyền nào được định nghĩa cho thao tác này"
@@ -1307,6 +1496,15 @@ msgstr "Quyền ủy quyền quản trị đã bị từ chối hoặc hủy"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Dịch vụ hệ thống phải được kích hoạt qua D-Bus với quyền root"
+
+msgid "Invalid request"
+msgstr "Yêu cầu không hợp lệ"
+
+msgid "Request too large or service busy"
+msgstr "Yêu cầu quá lớn"
+
+msgid "Unknown typed operation"
+msgstr "Thao tác đã gõ không xác định"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Hãy tắt thời gian tự động trước khi đặt đồng hồ"
@@ -1326,6 +1524,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Thao tác không xác định"
+
+msgid "System worker failed"
+msgstr "Trình xử lý hệ thống thất bại"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Hãy chọn một múi giờ IANA đã cài đặt"
@@ -1436,9 +1637,6 @@ msgstr "Cài đặt UFlinux trên máy tính này"
 
 #~ msgid "Refresh"
 #~ msgstr "Làm mới lại"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Phân vùng khởi động phải là FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC yêu cầu một phân vùng khởi động PReP"

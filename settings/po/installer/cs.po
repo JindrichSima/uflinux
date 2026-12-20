@@ -72,6 +72,9 @@ msgstr "Proměnné UEFI nejsou dostupné"
 msgid "Preparing storage"
 msgstr "Připravuje se úložiště"
 
+msgid "Invalid home path"
+msgstr "Neplatná cesta k domovské složce"
+
 msgid "Invalid target path"
 msgstr "Neplatná cesta k cíli instalace"
 
@@ -228,6 +231,9 @@ msgstr "Neplatné heslo"
 
 msgid "Could not inspect disks."
 msgstr "Disky nelze prozkoumat."
+
+msgid "Incompatible installer backend"
+msgstr "Nekompatibilní instalační služba"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalace selhala. Cílový systém může být neúplný."
@@ -962,6 +968,9 @@ msgstr ""
 "Po uložení síť vyhledejte a připojte přes seznam připojení. Připojení bude "
 "spravovat ConnMan; iwd čte chráněný profil."
 
+msgid "Invalid Settings reply"
+msgstr "Neplatná odpověď Nastavení"
+
 msgid "Cannot encode system operation"
 msgstr "Konfiguraci nelze načíst"
 
@@ -982,6 +991,11 @@ msgstr "Neplatný seznam připojení VPN"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Neplatný seznam připojení VPN"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Není dostupné žádné Wi-Fi zařízení. Zkontrolujte hardwarový přepínač nebo "
+"firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Před vyhledáním sítí zapněte Wi-Fi"
@@ -1013,6 +1027,51 @@ msgstr "Žádný připojený displej nemá použitelný režim"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mezery mezi okny musí být v rozmezí 0 až 128 pixelů"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Vyhledání služby Bluetooth vyžaduje sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Zařízení Bluetooth již není dostupné"
+
+msgid "Device did not advertise a control channel"
+msgstr "Zařízení nepotvrdilo změnu."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth není dostupný"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth není dostupný"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Zařízení Bluetooth již není dostupné"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Vypršel časový limit čekání na odpověď zařízení"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Žádná rozpoznaná odpověď zařízení"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth není dostupný"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Nepodporovaný ovládací prvek Bluetooth"
+
+msgid "Device control channel is busy"
+msgstr "Ovládání zařízení překročilo časový limit"
+
+msgid "Could not connect to the device control channel"
+msgstr "Nelze se připojit k řídicímu kanálu zařízení"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Vypršel časový limit čekání na stav sluchátek"
+
+msgid "No valid earbud status received"
+msgstr "Nebyl přijat platný stav sluchátek"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Zařízení nepotvrdilo změnu."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Zvolte úsporný, vyvážený nebo výkon"
 
@@ -1025,6 +1084,9 @@ msgstr "Zvolte, zda nabídku zavádění zobrazit nebo skrýt"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Zvolte u boot_menu hodnotu menu nebo hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Konfigurace zavádění je zaneprázdněna"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf není dostupný"
 
@@ -1032,11 +1094,55 @@ msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
 msgstr ""
-"Skrytá síť nebyla nalezena. Zkontrolujte její název, signál a stav "
-"rádia a znovu vyhledejte."
+"Skrytá síť nebyla nalezena. Zkontrolujte její název, signál a stav rádia a "
+"znovu vyhledejte."
 
 msgid "VPN is unavailable"
 msgstr "Zvuk není dostupný"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · omezené připojení"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Připojování k {name}"
+
+msgid "Audio unavailable"
+msgstr "Zvuk není dostupný"
+
+msgid "Sound muted"
+msgstr "Zvuk"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Hlasitost {volume}%"
+
+msgid "External power"
+msgstr "Napájení ze sítě"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterie {percent}% · nabíjí se"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterie {percent}% · vybíjí se"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterie {percent}% · plně nabitá"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterie {percent}% · nenabíjí se"
+
+msgid "Battery level unavailable"
+msgstr "Úroveň baterie není dostupná"
 
 msgid "Incomplete split"
 msgstr "Rozdělení není dokončené"
@@ -1052,6 +1158,30 @@ msgstr "Rozvržení může mít nejvýše 12 dlaždic"
 
 msgid "Unexpected extra tiles"
 msgstr "Neočekávané dlaždice navíc"
+
+msgid "Halves"
+msgstr "Poloviny"
+
+msgid "Wide left"
+msgstr "Široké vlevo"
+
+msgid "Wide right"
+msgstr "Široké vpravo"
+
+msgid "Thirds"
+msgstr "Třetiny"
+
+msgid "Focus"
+msgstr "Zaměření"
+
+msgid "Quarters"
+msgstr "Čtvrtiny"
+
+msgid "Stacked right"
+msgstr "Zásobník vpravo"
+
+msgid "Stacked left"
+msgstr "Zásobník vlevo"
 
 msgid "Invalid activation sensitivity"
 msgstr "Neplatná citlivost aktivace"
@@ -1203,11 +1333,41 @@ msgstr "Nejedná se o akci VPN"
 msgid "Boot configuration is busy"
 msgstr "Konfigurace zavádění je zaneprázdněna"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Zaváděcí oddíl nebyl nalezen, nebo je připojen jen pro čtení"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Záznamy zavádění si odporují v nastavení zmírnění"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Záznamy zavádění nezmiňují zmírnění pro procesor"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Bežící kernel byl spuštěn bez nastavení zmírnění"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Záznamy zavádění si odporují v nastavení zaváděcí nabídky"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Záznamy zavádění byly zapsány dříve, než šla nabídka skrýt"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Záznamy zavádění neobsahují nastavení zaváděcí nabídky"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Na zaváděcím oddílu nebyly nalezeny žádné záznamy zavádění"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Zařízení nepřijalo přenos"
+
 msgid "This boot loader has no menu to show"
 msgstr "Tento zavaděč nemá nabídku, kterou by zobrazil"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Zařízení nepřijalo přenos"
+
+msgid "The boot partition is missing"
+msgstr "Chybí zaváděcí oddíl"
 
 msgid "Monitor worker is unavailable"
 msgstr "Pracovní proces monitoru selhal"
@@ -1224,6 +1384,9 @@ msgstr "Pracovní proces monitoru selhal"
 msgid "Invalid monitor worker response"
 msgstr "Neplatná odpověď ověřování"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor nestačil odpovědět"
+
 msgid "Monitor hardware access requires root"
 msgstr "Přístup k hardwaru monitoru vyžaduje root"
 
@@ -1232,6 +1395,13 @@ msgstr "Neplatný režim"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor vrátil neplatný rozsah jasu"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor nevrátil úplný seznam možností. Běžné ovládací prvky se kontrolují "
+"přímo."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor pro tuto funkci nenabízí zapisovatelné nastavení"
@@ -1259,6 +1429,9 @@ msgstr "Služba Nastavení již běží"
 
 msgid "PC setup is not pending"
 msgstr "Není čekající příprava počítače"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Profil monitoru nelze načíst"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Příprava initramfs NVIDIA vyžaduje root na x86_64"
@@ -1290,11 +1463,26 @@ msgstr "Položky zaváděcí nabídky nevypadají jako nastavení UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Generátor nabídky zavádění nevytvořil žádné záznamy"
 
+msgid "The package database is unreadable"
+msgstr "Databáze balíčků je nečitelná"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Záznam zavádění NVIDIA Standard nebyl nalezen"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Záznamy zavádění NVIDIA obsahují neplatný cíl odemčení GPU"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modul pro odemčení GPU je neaktivní"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modul pro odemčení GPU se nenačetl"
+
+msgid "The kernel log could not be read"
+msgstr "Záznamy spouštěcí nabídky nelze načíst."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kernel nenahlásil odemčení této GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Pro tuto operaci není definováno pravidlo autorizace"
@@ -1304,6 +1492,15 @@ msgstr "Ověření správcem bylo zamítnuto nebo zrušeno"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systémová služba musí být aktivována přes D-Bus jako root"
+
+msgid "Invalid request"
+msgstr "Neplatný požadavek"
+
+msgid "Request too large or service busy"
+msgstr "Požadavek je příliš velký"
+
+msgid "Unknown typed operation"
+msgstr "Neznámá typovaná operace"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Před nastavením hodin vypněte automatický čas"
@@ -1323,6 +1520,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Neznámá operace"
+
+msgid "System worker failed"
+msgstr "Systémový proces selhal"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Zvolte nainstalovanou časovou zónu IANA"

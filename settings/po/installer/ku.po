@@ -72,6 +72,9 @@ msgstr "UEFI guherbar ne berdest in"
 msgid "Preparing storage"
 msgstr "Amadekirina hilanînê"
 
+msgid "Invalid home path"
+msgstr "Rêça malê ne derbasdar e"
+
 msgid "Invalid target path"
 msgstr "Rêça armancê ne derbasdar e"
 
@@ -228,6 +231,9 @@ msgstr "Şîfreya derbasdar nîne"
 
 msgid "Could not inspect disks."
 msgstr "Nekarî dîskan kontrol bike."
+
+msgid "Incompatible installer backend"
+msgstr "Paşxaneya sazkirinê ya neguncaw"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Sazkirin şikest. Armanca sazkirinê dibe ku ne temam be."
@@ -967,6 +973,9 @@ msgstr ""
 "Piştî hilanînê, bi lîsteya girêdanê skan bike û girêde. ConnMan dê girêdanê "
 "birêve bibe; iwd profîla parastî dixwîne."
 
+msgid "Invalid Settings reply"
+msgstr "Bersiva Settingan nederbasdar e"
+
 msgid "Cannot encode system operation"
 msgstr "Nikare veavakirinê bixwîne"
 
@@ -987,6 +996,9 @@ msgstr "Lîsteya girêdanên VPN ne derbasdar e"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Lîsteya girêdanên VPN ne derbasdar e"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Amûra Wi-Fi tune ye. Guherbarê amûrê an firmware kontrol bike."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Berî scanê Wi-Fi veke"
@@ -1018,6 +1030,51 @@ msgstr "Di dîmenên girêdayî de moda bikarhêner tune ye"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Divê valahiyên pencreyan di navbera 0 û 128 piksel de bin"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Lêgerîna karûbarên Bluetooth sdptool dixwaze"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Amûra Bluetooth êdî ne berdest e"
+
+msgid "Device did not advertise a control channel"
+msgstr "Amûr guherîn piştrast nekir."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ne berdest e"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ne berdest e"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Amûra Bluetooth êdî ne berdest e"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Dem dema çaverêkirina bersiva amûrê derbas bû"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Bersiva amûrê ya naskirî tune ye"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ne berdest e"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Kontrola Bluetooth a ne piştgirîkirî"
+
+msgid "Device control channel is busy"
+msgstr "Demê kontrolên amûrê derbas bû"
+
+msgid "Could not connect to the device control channel"
+msgstr "Ne gengaz bû ku bi kanala kontrolê ya amûrê ve were girêdan"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Dem dema çaverêkirina rewşa guhdarxaneyan derbas bû"
+
+msgid "No valid earbud status received"
+msgstr "Rewşa derbasdar a guhdarxaneyan nehat wergirtin"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Amûr guherîn piştrast nekir."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Parastina hêzê, hevseng an performansê hilbijêre"
 
@@ -1030,16 +1087,65 @@ msgstr "Nîşandan an veşartina menuya bootê hilbijêre"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Ji boot_menu re menu an hidden hilbijêre"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Veavakirina bootê mijûl e"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ne berdest e"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Tor veşartî nehat dîtin. Nav, sînyal û rewşa radyoyê kontrol bike, paşê dîsa scan bike."
+msgstr ""
+"Tor veşartî nehat dîtin. Nav, sînyal û rewşa radyoyê kontrol bike, paşê dîsa "
+"scan bike."
 
 msgid "VPN is unavailable"
 msgstr "Deng ne berdest e"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · girêdana sînorkirî"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Tê girêdan bi {name} re"
+
+msgid "Audio unavailable"
+msgstr "Deng tune ye"
+
+msgid "Sound muted"
+msgstr "Deng"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ئاستی دەنگ {volume}%"
+
+msgid "External power"
+msgstr "Hêza derveyî"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Pîl {percent}% · tê barkirin"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Pîl {percent}% · vala dibe"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Pîl {percent}% · bi temamî barkirî"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Pîl {percent}% · nayê barkirin"
+
+msgid "Battery level unavailable"
+msgstr "Asta bateriyê tune ye"
 
 msgid "Incomplete split"
 msgstr "Dabeşandina ne temam"
@@ -1055,6 +1161,30 @@ msgstr "Rêzkirin dikare herî zêde 12 perçeyan hebe"
 
 msgid "Unexpected extra tiles"
 msgstr "Perçeyên zêde yên ne hêwirandî"
+
+msgid "Halves"
+msgstr "Nîv"
+
+msgid "Wide left"
+msgstr "Fireh li çepê"
+
+msgid "Wide right"
+msgstr "Jor rast"
+
+msgid "Thirds"
+msgstr "Sêyan"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Çaper"
+
+msgid "Stacked right"
+msgstr "Li aliyê rastê komkirî"
+
+msgid "Stacked left"
+msgstr "Vebijarka standard a paşxaneyê"
 
 msgid "Invalid activation sensitivity"
 msgstr "Hestiyariya çalakkirinê ne derbasdar e"
@@ -1206,11 +1336,41 @@ msgstr "Ne çalakiyeke VPN e"
 msgid "Boot configuration is busy"
 msgstr "Veavakirina bootê mijûl e"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Beşa bootê nehat dîtin, an bi tenê-xwendinê ve hatiye girêdan"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Tomarên boot li ser ayara kêmkirinê li hev nakin"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Tomarên boot behsa kêmkirinên CPU nakin"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Kanala ku dimeşe bêyî saziya sivikkirinê hate destpêkirin"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Tomarên boot li ser menuya bootê li hev nakin"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Hinekên bootê berî ku menu were veşartin hatin nivîsandin"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Tomarên boot ayara menuya bootê tomar nakin"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Li ser beşa bootê tu rêzikên bootê nehatin dîtin"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Amûrê veguhestin neqebûl kir"
+
 msgid "This boot loader has no menu to show"
 msgstr "Di vê boot loaderê de menuya nîşandanê tune ye"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Amûrê veguhestin neqebûl kir"
+
+msgid "The boot partition is missing"
+msgstr "Beşa bootê wenda ye"
 
 msgid "Monitor worker is unavailable"
 msgstr "Xebatkarê monitorê têk çû"
@@ -1227,6 +1387,9 @@ msgstr "Xebatkarê monitorê têk çû"
 msgid "Invalid monitor worker response"
 msgstr "Bersiva rastkirinê ne derbasdar e"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor demê bersiv neda"
+
 msgid "Monitor hardware access requires root"
 msgstr "Ji bo gihîna amûrên monitorê root pêwîst e"
 
@@ -1235,6 +1398,13 @@ msgstr "Mod nederbasdar e"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor rêjeya ronahiya ne derbasdar vegerand"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Dîmender lîsteya temam a şiyaran vegerand. Kontrolên asayî rasterast têne "
+"kontrol kirin."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor ji bo vê taybetmendiyê kontrola nivîsbar nîşan nade"
@@ -1262,6 +1432,9 @@ msgstr "Karûbarê mîhengan jixwe dimeşe"
 
 msgid "PC setup is not pending"
 msgstr "Sazkirina PCê li bendê nîne"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Profîla monîtorê nekarî were xwendin"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Ji bo amadekirina initramfs ya NVIDIA li ser x86_64 root pêwîst e"
@@ -1293,12 +1466,27 @@ msgstr "Tomarên bootê wek veavakirina UFlinux xuya nakin"
 msgid "The boot menu generator produced no entries"
 msgstr "Afanderê menuya bootê tu rêzik hilberandine"
 
+msgid "The package database is unreadable"
+msgstr "Daneyên pakêtê nayên xwendin"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Rêzika bootê ya NVIDIA Standard nehat dîtin"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "Di rêzikên bootê yên NVIDIA de armanca vekirina GPU ya ne derbasdar heye"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modula vekirina qfila GPU neçalak e"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modula vekirina qfila GPU nehat barkirin"
+
+msgid "The kernel log could not be read"
+msgstr "Nekarî tomarên bootê bixwîne."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kernel ji bo vê GPU vekirin ragihand"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ji bo vê operasyonê tu rêzika destûrê nehatiye diyarkirin"
@@ -1308,6 +1496,15 @@ msgstr "Destûra rêveber hate redkirin an betal kirin"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Divê karûbarê pergalê wek root bi D-Bus were çalakkirin"
+
+msgid "Invalid request"
+msgstr "Daxwaza nederbasdar"
+
+msgid "Request too large or service busy"
+msgstr "Daxwaz pir mezin e"
+
+msgid "Unknown typed operation"
+msgstr "Xebata nivîsandî ya nenas"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Berî saetê eyar bikî dema otomatîk vemelîne"
@@ -1327,6 +1524,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Operasyona nenas"
+
+msgid "System worker failed"
+msgstr "Xebatkarê pergalê serneket"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Herêma demê ya IANA ya sazkirî hilbijêre"
@@ -1436,9 +1636,6 @@ msgstr "UFlinux li ser vê kompûterê saz bike"
 
 #~ msgid "Refresh"
 #~ msgstr "Nûvekirin"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Parçeya boot divê FAT32 be"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC parçeyeke boot a PReP hewce dike"

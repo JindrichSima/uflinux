@@ -72,6 +72,9 @@ msgstr "UEFI փոփոխականները հասանելի չեն"
 msgid "Preparing storage"
 msgstr "Պատրաստվում է պահոցը"
 
+msgid "Invalid home path"
+msgstr "Սխալ է տան ճանապարհը"
+
 msgid "Invalid target path"
 msgstr "Անվավեր թիրախային ուղի"
 
@@ -227,6 +230,9 @@ msgstr "Անվավեր գաղտնաբառ"
 
 msgid "Could not inspect disks."
 msgstr "Չհաջողվեց ստուգել սկավառակները։"
+
+msgid "Incompatible installer backend"
+msgstr "Գրառաիչի անհամատեղելի ենթակարգ"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Տեղադրումը ձախողվեց։ Թիրախը կարող է անավարտ լինել։"
@@ -963,6 +969,9 @@ msgstr ""
 "Պահպանելուց հետո սկանավորեք և միացեք միացումների ցանկի միջոցով։ ConnMan-ը "
 "կկառավարի միացումը. iwd-ն կկարդա պաշտպանված պրոֆիլը։"
 
+msgid "Invalid Settings reply"
+msgstr "Կարգավորումների անվավեր պատասխան"
+
 msgid "Cannot encode system operation"
 msgstr "Հնարավոր չէ կարդալ կարգավորումը"
 
@@ -983,6 +992,9 @@ msgstr "Անվիրավալ VPN միջնծների լիստ"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Անվիրավալ VPN միջնծների լիստ"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi սարք հասանելի չէ։ Ստուգեք սարքային անջատիչը կամ ֆիրմվերը։"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "վորոնելւը արաջ միածրեծ Wi-Fi"
@@ -1014,6 +1026,51 @@ msgstr "ուչ միացված ծւղադ չունի օգտագործող ռեժ�
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Պատուահանը միջածըերը պետqը եը 0ը եվը 128ը պիկսելը միջըածը լինըել"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth ծառայությունների որոնումը պահանջում է sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth սարքը ալյեվս հասանելի ճի"
+
+msgid "Device did not advertise a control channel"
+msgstr "Սարքը չդաստատվաց փոփոխությունը"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth-ը հասանելի չէ"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth-ը հասանելի չէ"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth սարքը ալյեվս հասանելի ճի"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Սարքի պատասխանը սպասելիս ժամանակը սպառվեց"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ճանաչված սարքի պատասխան չկա"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth-ը հասանելի չէ"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth կառավարումը չի աջակցվում"
+
+msgid "Device control channel is busy"
+msgstr "Սարքի կառավարման ժամկետը լրացել է"
+
+msgid "Could not connect to the device control channel"
+msgstr "Չհաջողվեց միանալ սարքի կառավարման ալիքին"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Ականջակալների վիճակը սպասելիս ժամանակը սպառվեց"
+
+msgid "No valid earbud status received"
+msgstr "Ականջակալների վավեր վիճակ չի ստացվել"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Սարքը չդաստատվաց փոփոխությունը"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Յնտրավ power-saver, balanced կամ performance"
 
@@ -1026,16 +1083,65 @@ msgstr "Յնտրավ բերտմանի ծանտսակի ծուգնումը կամ
 msgid "Choose boot_menu menu or hidden"
 msgstr "Յնտրավ boot_menu-ի համար մենու կամ հիդդեն"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Բերտմանի կոնfիգուրածիանը զբաղված ե"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf-ը անհասանելի է"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "թաքնված ծանցը չգտնվեց։ ստուգեք դրա անունը, ազդանշանը և րադիոյի վիճակը, ապա նորիվ սկանավորեք։"
+msgstr ""
+"թաքնված ծանցը չգտնվեց։ ստուգեք դրա անունը, ազդանշանը և րադիոյի վիճակը, ապա "
+"նորիվ սկանավորեք։"
 
 msgid "VPN is unavailable"
 msgstr "Ձայնը հասանելի չէ"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · սահմանափակ միացվածություն"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Միանում է {name}"
+
+msgid "Audio unavailable"
+msgstr "Ձայնը հասանելի չէ"
+
+msgid "Sound muted"
+msgstr "Ձայն"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Ձայնի բարձրւնւտյւն {volume}%"
+
+msgid "External power"
+msgstr "Արտաքին էներգիա"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Մարտկոց {percent}% · լիցքավորվում է"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Մարտկոց {percent}% · դատարկվում է"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Մարտկոց {percent}% · լիովին լիցքավորված"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Մարտկոց {percent}% · չի լիցքավորվում"
+
+msgid "Battery level unavailable"
+msgstr "Մարտկոցի մակարդակը հասանելի չէ"
 
 msgid "Incomplete split"
 msgstr "անավար բաժանւմ"
@@ -1051,6 +1157,30 @@ msgstr "Դասավորուտյունը կարով ե ունենալ ամենաի
 
 msgid "Unexpected extra tiles"
 msgstr "Անսպասելիը լուսըրը շտըեր"
+
+msgid "Halves"
+msgstr "Կեսեր"
+
+msgid "Wide left"
+msgstr "Լայն ձախ"
+
+msgid "Wide right"
+msgstr "Վերև աջ"
+
+msgid "Thirds"
+msgstr "Երրորդներ"
+
+msgid "Focus"
+msgstr "Ֆոկուս"
+
+msgid "Quarters"
+msgstr "Տպիչներ"
+
+msgid "Stacked right"
+msgstr "Դասավորված աջ"
+
+msgid "Stacked left"
+msgstr "Բեքենդի լռելյայն կարգավորում"
 
 msgid "Invalid activation sensitivity"
 msgstr "Անվիրավալ ակտիվանման զգանջնուտյուն"
@@ -1202,11 +1332,41 @@ msgstr "ը ճեմ VPN գործոխուտյուն"
 msgid "Boot configuration is busy"
 msgstr "Բերտմանի կոնfիգուրածիանը զբաղված ե"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Բեռնման բաժինը չի գտնվել, կամ միացված է միայն ընթերցման համար"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Բեռնման գրառումները չեն համաձայնում մեղմման կարգավորման շուրջ"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Բեռնման գրառումները չեն հիշատակում CPU մեղմումներ"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Գործող կորիզը մեկնարկեց առանց մեղմման կարգավորման"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Բեռնման գրառումները չեն համաձայնում բեռնման ցանկի շուրջ"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Բեռնման գրառումները գրվել են, երբ դեռևս հնարավոր չէր թաքցնել ցանկը"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Բեռնման գրառումները չեն գրանցում բեռնման ցանկի կարգավորում"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Բերտմանի պարտիզիայում նինկ գործնագ ճկը"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Սարքը չի ընդունել փոխանցումը"
+
 msgid "This boot loader has no menu to show"
 msgstr "Այսը բովըերըիտսը տսանուծերը ճիը տառըծովում"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Սարքը չի ընդունել փոխանցումը"
+
+msgid "The boot partition is missing"
+msgstr "Բեռնման բաժինը բացակայում է"
 
 msgid "Monitor worker is unavailable"
 msgstr "Մոնիտորի աշխատանակը կհապանգվ ե"
@@ -1223,6 +1383,9 @@ msgstr "Մոնիտորի աշխատանակը կհապանգվ ե"
 msgid "Invalid monitor worker response"
 msgstr "Անվիրավալ նույինականածման պատասկհան"
 
+msgid "The monitor did not respond in time"
+msgstr "Մոնիտորը ժամանակին չպատասխանեց"
+
 msgid "Monitor hardware access requires root"
 msgstr "Մոնիտորի շարը խոպհելուը պահանջվում ե րոոտ"
 
@@ -1231,6 +1394,13 @@ msgstr "Ռեժիմն անվավեր է"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Մոնիտորը այսը հարծը համարը գրեվը պովոխը կարավարիճը ճիը տառըծովում"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Մոնիտորը չվերադարձրեց հնարավորությունների ամբողջական ցանկը։ Սովորական "
+"կառավարիչները ստուգվում են ուղղակիորեն։"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Մոնիտորը պատվըումը լուսըավորըմանը ճիը կիրծընավ"
@@ -1258,6 +1428,9 @@ msgstr "Կարգավորումըիը շարույմը արդենը աշխատը�
 
 msgid "PC setup is not pending"
 msgstr "PC կարգավորումը ճկը սպանումը"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Չհաջովէց կարդալ մոնիտրի պրովիլը"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs պատրաստելուը պահանջվում ե րոոտ x86_64-ում"
@@ -1289,11 +1462,26 @@ msgstr "Բեռնման գրառումները չեն նմանում են UFlinux
 msgid "The boot menu generator produced no entries"
 msgstr "Բովըիը մենուըիը գործնագրը ճիը սարը ելը"
 
+msgid "The package database is unreadable"
+msgstr "Փաթեթների շտեմարանը անընթեռնելի է"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard բերտմանի գործնագը ճգտնավ"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA բերտմանի գործնագրը ունենը անվիրավալը GPU արղելqի նջանա"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU-ի ապաարգելափակման մոդուլն անակտիվ է"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU-ի ապաարգելափակման մոդուլը չբեռնվեց"
+
+msgid "The kernel log could not be read"
+msgstr "Չհաջողվեց կարդալ բեռնման գրառումները։"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Կորիզը չհաղորդեց այս GPU-ի ապաարգելափակում"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Այս գործողության համար լիազորության կանոն չի սահմանվալ"
@@ -1303,6 +1491,15 @@ msgstr "Վարճապետկիը տույլտուտյունը մերջված ե կ
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Հակամանը շարույմը պետqը եը D-Busը մուրմնըելը րոոտը ովը"
+
+msgid "Invalid request"
+msgstr "Անվավեր հարցում"
+
+msgid "Request too large or service busy"
+msgstr "Հարցումը չափազանց մեծ է"
+
+msgid "Unknown typed operation"
+msgstr "Անհայտ մուտքագրված գործողություն"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Զհամածույտսը կարգավորելուծ արաջ անջատել իրախատոս զհամանակը"
@@ -1322,6 +1519,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Անհանըստըը գործըովըուտըյուն"
+
+msgid "System worker failed"
+msgstr "Համակարգի աշխատողը ձախողվեց"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Յնտրավ տեղադիր IANA զհամային գոս"
@@ -1432,9 +1632,6 @@ msgstr "Տեղադրիր UFlinux այս համակարգչում"
 
 #~ msgid "Refresh"
 #~ msgstr "Թարմացնել"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Գործարկման բաժինը պետք է FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC-ը պահանջում է PReP բուտային բաժին"

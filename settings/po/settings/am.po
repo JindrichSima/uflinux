@@ -599,6 +599,9 @@ msgstr "ሶፍትዌር"
 msgid "Graphics"
 msgstr "ግራፊክስ"
 
+msgid "Distribution"
+msgstr "ስር"
+
 msgid "Distribution version"
 msgstr "የስርጭት ስሪት"
 
@@ -1199,6 +1202,51 @@ msgstr "የፍለጋ ቅንብሮች"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "የመስኮት ክፍተቶች በ0 እና በ128 ፒክሰል መካከል መሆን አለባቸው"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "የብሉቱዝ አገልግሎት ፍለጋ sdptool ይፈልጋል"
+
+msgid "Bluetooth service lookup failed"
+msgstr "የBluetooth መሣሪያ ሕጂ አይገኝም"
+
+msgid "Device did not advertise a control channel"
+msgstr "መሣሪያው ለውጡን አረጋግጧልም።"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth አልተገኘም"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth አልተገኘም"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "የBluetooth መሣሪያ ሕጂ አይገኝም"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "የመሣሪያውን ምላሽ ለመጠበቅ ጊዜው አልፏል"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "የተለየ የመሣሪያ ምላሽ የለም"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth አልተገኘም"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "ያልተደገፈ የBluetooth ቁጥጥር"
+
+msgid "Device control channel is busy"
+msgstr "የመሣሪያ ቁጥጥሮች ጊዜው አልፏል"
+
+msgid "Could not connect to the device control channel"
+msgstr "ከመሣሪያው መቆጣጠሪያ መንገድ ጋር መገናኘት አልተቻለም"
+
+msgid "Timed out waiting for earbud status"
+msgstr "የጆሮ ማዳመጫ ሁኔታ ለመጠበቅ ጊዜው አልፏል"
+
+msgid "No valid earbud status received"
+msgstr "የተሟላ የጆሮ ማዳመጫ ሁኔታ አልተቀበለም"
+
+msgid "Earbuds did not confirm the change"
+msgstr "መሣሪያው ለውጡን አረጋግጧልም።"
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1323,6 +1371,9 @@ msgstr "የማስጀመሪያ ዝርዝር show ወይም hide ይምረጡ"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu menu ወይም hidden ይምረጡ"
 
+msgid "Boot configuration has not been read yet"
+msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
+
 msgid "Restart"
 msgstr "እንደገና ጀምር"
 
@@ -1331,6 +1382,9 @@ msgstr "ዝጋ"
 
 msgid "Cannot encode system operation"
 msgstr "የስርዓት ተግባርን ማኮድ አልተቻለም"
+
+msgid "Invalid system reply"
+msgstr "ልክ ያልሆነ የስርዓት ምላሽ"
 
 msgid "This Computer"
 msgstr "ይህ ኮምፒውተር"
@@ -1368,14 +1422,23 @@ msgstr "OpenDocument አቀራረብ"
 msgid "Request too large"
 msgstr "ጥያቄው በጣም ትልቅ ነው"
 
+msgid "Invalid typed system request"
+msgstr "ልክ ያልሆነ የተጻፈ የስርዓት ጥያቄ"
+
 msgid "Missing value"
 msgstr "የጎደለ እሴት"
+
+msgid "Invalid value"
+msgstr "ልክ ያልሆነ ዋጋ"
 
 msgid "Choose on or off"
 msgstr "በላይ ወይም ከታች ይምረጡ"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth የመሣሪያ መንገድ ይግለጹ"
+
+msgid "Invalid state"
+msgstr "ልክ ያልሆነ ሁኔታ"
 
 msgid "Missing control"
 msgstr "የጎደለ ቁጥጥር"
@@ -1395,6 +1458,9 @@ msgstr "አጠቃቀም: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "አጠቃቀም: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "ልክ ያልሆነ የተጻፈ ጥያቄ"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1408,6 +1474,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "የተጠቃሚ D-Bus ክፍለ ጊዜ አልተገኘም"
+
+msgid "Applications could not be loaded"
+msgstr "መተግበሪያዎች ሊጫኑ አልቻሉም"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3208,8 +3277,14 @@ msgstr "ምንጩ የዝቅተኛ ማህደረ ትውስታ ቅድመ እይታ 
 msgid "Unsupported capture format"
 msgstr "ያልተደገፈ የመያዣ ቅርጸት"
 
+msgid "Capture stopped"
+msgstr "መያዙ ቆሟል"
+
 msgid "Cannot allocate capture buffer"
 msgstr "የመያዣ ባፈር መመደብ አልተቻለም"
+
+msgid "Capture failed"
+msgstr "መያዝ አልተሳካም"
 
 msgid "Cannot map capture buffer"
 msgstr "የመያዣ ባፈርን ካርታ ማድረግ አልተቻለም"
@@ -3272,9 +3347,6 @@ msgstr "ወደ ተራ ሰንሰለት አስገባ"
 
 msgid "Open containing folder"
 msgstr "ያካተተውን ፎልደር ክፈት"
-
-msgid "Applications could not be loaded"
-msgstr "መተግበሪያዎች ሊጫኑ አልቻሉም"
 
 msgid "Searching…"
 msgstr "እየፈለግን ነው…"
@@ -3353,6 +3425,21 @@ msgstr "የሴሽን አስተዳዳሪ አይገኝም"
 msgid "Action could not be completed"
 msgstr "ተግባሩን ማጠናቀቅ አልተቻለም"
 
+msgid "Bass Up"
+msgstr "ባስ ጨምር"
+
+msgid "Bass Off"
+msgstr "ባስ ጠፋ"
+
+msgid "Voice"
+msgstr "ድምጽ"
+
+msgid "Heavy"
+msgstr "ከባድ"
+
+msgid "Classic"
+msgstr "ክላሲክ"
+
 msgid "Invalid address"
 msgstr "ልክ ያልሆነ አድራሻ"
 
@@ -3365,6 +3452,63 @@ msgstr "የሚዛመድ Samsung መልእክት የለም"
 msgid "No recognized device response"
 msgstr "የተለየ የመሣሪያ ምላሽ የለም"
 
+msgid "Left"
+msgstr "ግራ"
+
+msgid "Right"
+msgstr "ቀኝ"
+
+msgid "Case"
+msgstr "ሳጥኑ"
+
+msgid "Bass boost"
+msgstr "የባስ ጭማሪ"
+
+msgid "Smooth"
+msgstr "ለስላሳ"
+
+msgid "Clear"
+msgstr "አጽዳ"
+
+msgid "Treble boost"
+msgstr "የከፍተኛ ድምጽ ጭማሪ"
+
+msgid "Custom"
+msgstr "በእጅ የተመረጠ"
+
+msgid "Noise control with one earbud"
+msgstr "በአንድ ጆሮ ማዳመጫ ራዕይ መቆጣጠሪያ"
+
+msgid "Ambient level"
+msgstr "የአካባቢ ደረጃ"
+
+msgid "Voice detect"
+msgstr "ድምጽ ማገኛ"
+
+msgid "Resume after"
+msgstr "በኋላ አስቀጥል"
+
+msgid "Pause when removed"
+msgstr "ሲወገድ አቁም"
+
+msgid "Siren detection"
+msgstr "የሳይረን ማወቂያ"
+
+msgid "Ambient sound during calls"
+msgstr "በጥሪዎች ወቅት የአካባቢ ድምጽ"
+
+msgid "Calls"
+msgstr "ጥሪዎች"
+
+msgid "Seamless connection"
+msgstr "ያለ ምንጭር ግንኙነት"
+
+msgid "General"
+msgstr "አጠቃላይ"
+
+msgid "Neck stretch reminder"
+msgstr "የአንገት ዘርጋ ትዝታ"
+
 msgid "Firmware"
 msgstr "ፈርምዌር"
 
@@ -3376,6 +3520,9 @@ msgstr "ያልተደገፈ ትዕዛዝ"
 
 msgid "Unsupported value"
 msgstr "ያልተደገፈ እሴት"
+
+msgid "Sound through"
+msgstr "ድምጽ አወጣጥ"
 
 msgid "Battery read rejected"
 msgstr "የባትሪ ማንበብ ተውግዟል"
@@ -3392,14 +3539,65 @@ msgstr "የአካባቢ ድምፅ"
 msgid "Active noise filter"
 msgstr "ንቁ የድምፅ ማጣሪያ"
 
+msgid "Earbud battery"
+msgstr "የጆሮ ማዳመጫ ባትሪ"
+
 msgid "earbud"
 msgstr "የጆሮ ማዳመጫ"
 
 msgid "Unknown codec"
 msgstr "ያልታወቀ ኮዴክ"
 
+msgid "Automatic ear detection"
+msgstr "ራስ-ሰር የጆሮ ማዳመጫ ማወቂያ"
+
+msgid "Noise control with one AirPod"
+msgstr "በአንድ AirPod ራዕይ መቆጣጠሪያ"
+
+msgid "Swipe to change volume"
+msgstr "ድምጽ ለመቀየር ያንሸራትቱ"
+
+msgid "Personalized volume"
+msgstr "የተለየ ድምጽ መጠን"
+
+msgid "Conversation awareness"
+msgstr "የድርድር ግንዛቤ"
+
+msgid "Adaptive"
+msgstr "ተስማሚ"
+
 msgid "Noise control"
 msgstr "የድምፅ ቁጥጥር"
+
+msgid "Press speed"
+msgstr "የመግጨት ፍጥነት"
+
+msgid "Default"
+msgstr "መደበኛ"
+
+msgid "Slower"
+msgstr "በለጠ ቀስ ያለ"
+
+msgid "Slowest"
+msgstr "በጣም ቀርፋፋ"
+
+msgid "Hold duration"
+msgstr "የመያዝ ጊዜ"
+
+msgid "Shorter"
+msgstr "አጭር"
+
+msgid "Shortest"
+msgstr "በጣም አጭሩ"
+
+msgid "Swipe length"
+msgstr "የመንሸራተት ርዝመት"
+
+msgid "Longer"
+msgstr "ረጅም"
+
+msgid "Longest"
+msgstr "በጣም ረጅሙ"
 
 msgid "Adaptive reduction"
 msgstr "ተለዋዋጭ ቅነሳ"
@@ -3410,11 +3608,84 @@ msgstr "ያልተደገፈ ቅንብር"
 msgid "Unknown control"
 msgstr "ያልታወቀ መቆጣጠሪያ"
 
+msgid "Quiet"
+msgstr "ጸጥ ያለ"
+
+msgid "Aware"
+msgstr "ከግንዛቤ ጋር"
+
 msgid "Listening mode"
 msgstr "የማዳመጥ ሁነታ"
 
+msgid "Never"
+msgstr "በጭራሽ"
+
+msgid "1 hour"
+msgstr "1 ሰዓት"
+
+msgid "Still"
+msgstr "ማይንቀሳቀስ"
+
+msgid "Voice prompts"
+msgstr "የድምጽ መመሪያዎች"
+
+msgid "Standby timer"
+msgstr "የማቆያ ሰዓት ቆጣሪ"
+
+msgid "Multipoint"
+msgstr "ብዙ ነጥብ"
+
+msgid "Immersive audio"
+msgstr "ሙሉ ለሙሉ ድምጽ"
+
+msgid "Touch controls"
+msgstr "የንክኪ መቆጣጠሪያዎች"
+
+msgid "Single pinch"
+msgstr "አንድ ጨመት"
+
+msgid "Double pinch"
+msgstr "ድርብ መንካት"
+
+msgid "Triple pinch"
+msgstr "ሦስት እጥፍ መንካት"
+
+msgid "Pinch and hold"
+msgstr "ጨመት እና ይዙ"
+
+msgid "Double pinch during calls"
+msgstr "በጥሪዎች ወቅት ድርብ መንካት"
+
+msgid "Hold during calls"
+msgstr "በጥሪዎች ወቅት ይያዙ"
+
+msgid "Volume swipe"
+msgstr "የድምጽ መጠን መንሸራተት"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Gestures"
+msgstr "እንቅስቃሴዎች"
+
+msgid "360 audio"
+msgstr "360 ኦዲዮ"
+
+msgid "Head tracking"
+msgstr "የራስ ክትትል"
+
+msgid "Voice boost"
+msgstr "የድምጽ ጭማሪ"
+
+msgid "Volume normalization"
+msgstr "የድምጽ መጠን መደበኛነት"
+
 msgid "Ear tip fit"
 msgstr "የጆሮ ጫፍ ተስማሚነት"
+
+msgid "Left fit"
+msgstr "የግራ ተስማሚነት"
+
+msgid "Right fit"
+msgstr "የቀኝ ተስማሚነት"
 
 msgid "Adjust tip"
 msgstr "ጫፉን አስተካክል"
@@ -3425,8 +3696,20 @@ msgstr "ጥሩ"
 msgid "Test failed"
 msgstr "ሙከራው አልተሳካም"
 
+msgid "Ring briefly"
+msgstr "በአጭሩ ደውል"
+
+msgid "Stop"
+msgstr "አቁም"
+
 msgid "Find earbuds"
 msgstr "የጆሮ ማዳመጫዎችን ፈልግ"
+
+msgid "Low latency"
+msgstr "ዝቅተኛ መዘግየት"
+
+msgid "Spatial audio"
+msgstr "ቦታዊ ኦዲዮ"
 
 msgid "Malformed GATT tree"
 msgstr "የተበላሸ የGATT ዛፍ"
@@ -3476,6 +3759,15 @@ msgstr "የሰዓት ባትሪ"
 msgid "Speaker battery"
 msgstr "የድምፅ ማጉያ ባትሪ"
 
+msgid "Main"
+msgstr "መደበኛ"
+
+msgid "Bass Boost"
+msgstr "ባስ ጨምር"
+
+msgid "Flat"
+msgstr "ጠፍጣፋ"
+
 msgid "Unknown preset"
 msgstr "ያልታወቀ ቅድመ-ቅንብር"
 
@@ -3485,11 +3777,23 @@ msgstr "ኢኳላይዘር"
 msgid "Supported"
 msgstr "ይደገፋል"
 
+msgid "Ring"
+msgstr "ደወል"
+
 msgid "Find device"
 msgstr "መሣሪያ ፈልግ"
 
+msgid "Sync"
+msgstr "አመሳስል"
+
 msgid "Watch time"
 msgstr "የሰዓት ጊዜ"
+
+msgid "Model"
+msgstr "ሞዴል"
+
+msgid "Manufacturer"
+msgstr "አምራች"
 
 msgid "HID++ request timed out"
 msgstr "የHID++ ጥያቄ ጊዜው አልፏል"
@@ -3509,17 +3813,89 @@ msgstr "DPI ተውግዟል"
 msgid "Pointer DPI"
 msgstr "የጠቋሚ DPI"
 
+msgid "Middle"
+msgstr "መካከለኛ"
+
+msgid "Forward"
+msgstr "ወደፊት"
+
 msgid "Unavailable mapping"
 msgstr "ካርታ ማሰል ማድረግ አይገኝም"
 
 msgid "Unsupported mapping"
 msgstr "ያልተደገፈ ካርታ ማድረግ"
 
+msgid "Mouse buttons"
+msgstr "የአይጥ ቁልፎች"
+
+msgid "High-resolution scrolling"
+msgstr "ከፍተኛ ጥራት ያለው ማንሸራተት"
+
+msgid "Horizontal scrolling"
+msgstr "አግድም ማሸጋገር"
+
+msgid "Multi-touch"
+msgstr "ብዙ ንክኪ"
+
+msgid "Pressure"
+msgstr "ግፊት"
+
+msgid "Volume keys"
+msgstr "የድምጽ መጠን ቁልፎች"
+
+msgid "Playback keys"
+msgstr "የአጫዋች ቁልፎች"
+
+msgid "Side buttons"
+msgstr "የጎን ቁልፎች"
+
+msgid "Guide button"
+msgstr "የመመሪያ ቁልፍ"
+
+msgid "Stick clicks"
+msgstr "የዘንግ ንክኪዎች"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "አናሎግ ትሪገሮች"
+
+msgid "Test"
+msgstr "ፈትሽ"
+
 msgid "Vibration"
 msgstr "ንዝረት"
 
+msgid "Axis sample"
+msgstr "የዘንግ ናሙና"
+
 msgid "Input features"
 msgstr "የግቤት ባህሪያት"
+
+msgid "Blue"
+msgstr "ሰማያዊ"
+
+msgid "Mint"
+msgstr "ሚንት"
+
+msgid "Purple"
+msgstr "ቫዮሌት"
+
+msgid "Amber"
+msgstr "አምበር"
+
+msgid "Red"
+msgstr "ቀይ"
+
+msgid "Release"
+msgstr "ለቀቅ"
+
+msgid "Light"
+msgstr "ብሩህ"
+
+msgid "Firm"
+msgstr "ጠንካራ"
 
 msgid "Unsupported color"
 msgstr "ያልተደገፈ ቀለም"
@@ -3536,11 +3912,17 @@ msgstr "የብርሃን አሞሌ አዘጋጅ"
 msgid "Set trigger resistance"
 msgstr "የቀስቃሽ መቋቋም አዘጋጅ"
 
+msgid "Controller"
+msgstr "መቆጣጠሪያ"
+
 msgid "Invalid button order"
 msgstr "ልክ ያልሆነ የመጫኛ ቅደም ተከተል"
 
 msgid "No buttons"
 msgstr "መጫኛዎች የሉም"
+
+msgid "Swap"
+msgstr "ቀያይር"
 
 msgid "South and east buttons"
 msgstr "ደቡብ እና ምሥራቅ አዝራሮች"
@@ -3553,6 +3935,9 @@ msgstr "ማዕከል ከማድረግዎ በፊት ስቲኮቹን ልቀቁ"
 
 msgid "Release sticks first"
 msgstr "መጀመሪያ ስቲኮቹን ልቀቅ"
+
+msgid "Linux joystick applications"
+msgstr "የሊኑክ ጆይስቲክ መተግበሪያዎች"
 
 msgid "Cipher allocation failed"
 msgstr "የሳይፍር መመደብ አልተሳካም"
@@ -3590,8 +3975,17 @@ msgstr "የኦዲዮ የክስተት ሉህ ማስጀመር አልተቻለም"
 msgid "Cannot initialize audio client"
 msgstr "የኦዲዮ ደንበኛ ማስጀመር አልተቻለም"
 
+msgid "Audio connection failed"
+msgstr "የኦዲዮ ግንኙነት አልተሳካም"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "የኦዲዮ አገልጋዩ ይህን ለውጥ አረጋግጦታል"
+
+msgid "No default audio input"
+msgstr "የነባሪ ድምጽ ግብዓት የለም"
+
+msgid "No default audio output"
+msgstr "ነባሪ የኦዲዮ ውጤት የለም"
 
 msgid "PipeWire audio is unavailable"
 msgstr "የPipeWire ኦዲዮ አይገኝም"
@@ -3632,11 +4026,20 @@ msgstr "የሚዛመድ የኦዲዮ መሣሪያ የለም"
 msgid "Invalid BlueZ object list"
 msgstr "ልክ ያልሆነ የBlueZ ዕቃዎች ዝርዝር"
 
+msgid "Low Bluetooth battery"
+msgstr "ዝቅተኛ የብሉቱዝ ባትሪ"
+
+msgid "Bluetooth device"
+msgstr "ብሉቱዝ መሣሪያ"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth ጠፍቷል"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "ከመቃኘትዎ በፊት Bluetooth ያብሉ"
+
+msgid "Scan cancelled"
+msgstr "ፍለጋ ተሰርዟል"
 
 msgid "No pending pairing"
 msgstr "በመጠባበቅ ላይ ያለ ጥንድ ማጣመር የለም"
@@ -3734,6 +4137,15 @@ msgstr "የማሳያ ሁነታ ጠፍቷል"
 msgid "Invalid display orientation"
 msgstr "ልክ ያልሆነ የማሳያ አቀማመጥ"
 
+msgid "Output management ended"
+msgstr "የውጤት አስተዳደር ተጠናቋል"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "የማሳያ አንቀሳቃሹ ይህን ሁነታ፣ ልኬት ወይም VRR ቅንብር ውድቅ አድርጓል"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "በመተግበር ላይ እያለ ማሳያዎች ተቀይረዋል; ድገም በማለት እንደገና ሞክር"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "የNVIDIA ረዳት ሊነበብ የማይችል ሁኔታ ዘግብቷል"
 
@@ -3752,6 +4164,9 @@ msgstr "የማተሚያ ተግባርን ማኮድ አልተቻለም"
 msgid "Invalid printing system response"
 msgstr "ልክ ያልሆነ የማተሚያ ስርዓት ምላሽ"
 
+msgid "The broker reported an unreadable state"
+msgstr "አስተላላፊው ማንበብ የማይቻል ሁኔታ ዘግብሯል"
+
 msgid "The RDS broker is not reachable"
 msgstr "የRDS ብሮከር መድረስ አልተቻለም"
 
@@ -3763,6 +4178,9 @@ msgstr "የብሮከር ምላሽ በጣም ትልቅ ነው"
 
 msgid "The broker sent an unreadable reply"
 msgstr "ብሮከሩ ሊነበብ የማይችል ምላሽ ላከ"
+
+msgid "The broker refused the request"
+msgstr "አስተላላፊው ጥያቄውን ውድቅ አድርጓል"
 
 msgid "Unsupported broker operation"
 msgstr "ያልተደገፈ የብሮከር ክንውን"
@@ -3791,8 +4209,17 @@ msgstr "ያልታወቀ የክፍለ ጊዜ መለያ"
 msgid "A user login session is required"
 msgstr "የተጠቃሚ መግቢያ ክፍለ ጊዜ ያስፈልጋል"
 
+msgid "Invalid request"
+msgstr "ልክ ያልሆነ ጥያቄ"
+
+msgid "Unknown typed operation"
+msgstr "ያልታወቀ የተጻፈ ክንውን"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "ለMoonlight አገልግሎት ለውጥ ቀድሞውኑ በሂደት ላይ ነው"
+
+msgid "Wolf did not become ready in time"
+msgstr "ዎልፍ በጊዜው ዝግጁ አልሆነም"
 
 msgid "Invalid monitor inventory"
 msgstr "ልክ ያልሆነ የማሳያ ዝርዝር"
@@ -3833,6 +4260,11 @@ msgstr "ልክ ያልሆነ የማተሚያ ሁኔታ"
 msgid "Invalid NVIDIA state"
 msgstr "ልክ ያልሆነ የNVIDIA ሁኔታ"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr "የውጭ ስክሪን ብሩህነት አይገኝም። አንድ ንቁ የአካባቢ ክፍለ ጊዜ እና የDDC/CI ድጋፍ ያስፈልጋል።"
+
 msgid "Invalid boot state"
 msgstr "ልክ ያልሆነ የማስጀመሪያ ሁኔታ"
 
@@ -3857,6 +4289,9 @@ msgstr "የውጤት አስተዳደር አይገኝም"
 msgid "Pila supports SDR output only"
 msgstr "Pila የSDR ውጤት ብቻ ይደግፋል"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "ጠያቂው መተግበሪያ ተዘግቷል; የስክሪን ለውጡ ተመልሷል"
+
 msgid "Output management disappeared"
 msgstr "የውጤት አስተዳደር ጠፍቷል"
 
@@ -3880,6 +4315,15 @@ msgstr "የግድግዳ ምስሉ ከ16 ሜጋ ፒክሰል የማህደረ ት�
 
 msgid "Wallpaper worker failed"
 msgstr "የገጽታ ምስል ሠራተኛ ወድቋል"
+
+msgid "Enter the PIN shown on the device"
+msgstr "በመሣሪያው ላይ የታየውን ፒን ያስገቡ"
+
+msgid "Enter the six-digit passkey"
+msgstr "ባለ ስድስት አሃዝ የይለፍ ቁጥር ያስገቡ"
+
+msgid "Allow this device to pair?"
+msgstr "ይህ መሣሪያ እንዲጣመር ይፍቀድ?"
 
 msgid "Pairing request expired"
 msgstr "የጥንድ ማጣመር ጥያቄ ጊዜው አልፏል"
@@ -3968,6 +4412,24 @@ msgstr "ቀን አይገኝም"
 msgid "Time unavailable"
 msgstr "ሰዓት አይገኝም"
 
+msgid "Could not save the received file"
+msgstr "የተቀበለውን ፋይል መቀመጥ አልተቻለም"
+
+msgid "Not accepting this file"
+msgstr "ይህን ፋይል አይቀበልም"
+
+msgid "Bluetooth file request"
+msgstr "የብሉቱዝ ፋይል ጥያቄ"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "ፋይሉን ለመቀበል ወይም ለመደገፍ ብሉቱዝ ክፈት።"
+
+msgid "File transfer complete"
+msgstr "የፋይል ዝውውር ተጠናቀቀ"
+
+msgid "File transfer failed"
+msgstr "የፋይል ዝውውር አልተሳካም"
+
 msgid "Unknown sender"
 msgstr "ያልታወቀ ላኪ"
 
@@ -4049,6 +4511,9 @@ msgstr "የመስኮት አዛማጅ ጠፍቷል"
 msgid "unsupported decoration"
 msgstr "ያልተደገፈ ማስዋብ"
 
+msgid "Invalid Settings reply"
+msgstr "ልክ ያልሆነ የቅንብሮች ምላሽ"
+
 msgid "Invalid system response"
 msgstr "ልክ ያልሆነ የስርዓት ምላሽ"
 
@@ -4066,6 +4531,9 @@ msgstr "ልክ ያልሆነ የConnMan ቴክኖሎጂ ዝርዝር"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ልክ ያልሆነ የConnMan አገናኝ ዝርዝር"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "ምንም የዋይፋይ መሣሪያ የለም። የሃርድዌር ቀያሪውን ወይም ፊርዌሩን ይመልከቱ።"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "ከመቃኘትዎ በፊት Wi-Fi ያብሉ"
@@ -4105,6 +4573,48 @@ msgstr "የተደበቀ ኔትወርክ አልተገኘም። ስሙን፣ ም�
 msgid "VPN is unavailable"
 msgstr "VPN አይገኝም"
 
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · የተገደበ ግንኙነት"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "ከ{name} ጋር በመገናኘት ላይ"
+
+msgid "Audio unavailable"
+msgstr "ኦዲዮ አይገኝም"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "ድምፅ"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ድምጽ {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "ባትሪ {percent}% · በመሙላት ላይ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "ባትሪ {percent}% · በመውጣት ላይ"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "ባትሪ {percent}% · ሙሉ በሙሉ ተሞልቷል"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "ባትሪ {percent}% · አይሞላም"
+
+msgid "Battery level unavailable"
+msgstr "የባትሪ ደረጃ አይገኝም"
+
 msgid "Incomplete split"
 msgstr "ያልተጠናቀቀ መከፋፈል"
 
@@ -4119,6 +4629,30 @@ msgstr "አንድ ዕቅድ እስከ 12 ታይሎች ሊኖሩት ይችላል"
 
 msgid "Unexpected extra tiles"
 msgstr "ያልተጠበቀ ተጨማሪ ታይሎች"
+
+msgid "Halves"
+msgstr "ግማሾች"
+
+msgid "Wide left"
+msgstr "ሰፊ ግራ"
+
+msgid "Wide right"
+msgstr "ላይ ቀኝ"
+
+msgid "Thirds"
+msgstr "ሦስተኛዎች"
+
+msgid "Focus"
+msgstr "ትኩረት"
+
+msgid "Quarters"
+msgstr "ፕሪንተሮች"
+
+msgid "Stacked right"
+msgstr "ቀኝ ተደራራቢ"
+
+msgid "Stacked left"
+msgstr "የቤክንድ መደበኛ"
 
 msgid "Invalid activation sensitivity"
 msgstr "ልክ ያልሆነ የማግበር ስሜታዊነት"
@@ -4267,11 +4801,41 @@ msgstr "የVPN እርምጃ አይደለም"
 msgid "Boot configuration is busy"
 msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "የስርዓተ ጅምር ክፍሉ አልተገኘም፣ ወይም ለንባብ ብቻ ተቆጣጥሯል"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች ስለ ማስታገሻ ቅንብር ይጋጫሉ"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች ስለ CPU ማስታገሻዎች አይገልጹም"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "የሚሰራው ከርነል ያለ የመቀነሻ ቅንብር ተጀምሯል"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች ስለ ጭነት ዝርዝር ይጋጫሉ"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "የጀማሪ ምርጫዎቹ ዝርዝሩ ሊደበቅ በፊት ተጽፈዋል"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "የኮሙፕተር ጭነት መግቢያዎች የጭነት ዝርዝር ቅንብር አይዘረዝሩም"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "በማስጀመሪያ ክፍሉ ላይ የማስጀመሪያ ዝርዝሮች አልተገኙም"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "መሣሪያው ሽግግሩን አልተቀበለውም"
+
 msgid "This boot loader has no menu to show"
 msgstr "ይህ የማስጀመሪያ ጫኚ የሚያሳየው ዝርዝር የለውም"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "መሣሪያው ሽግግሩን አልተቀበለውም"
+
+msgid "The boot partition is missing"
+msgstr "የኮሙፕተር ጭነት ክፍል ጠፍቷል"
 
 msgid "Monitor worker is unavailable"
 msgstr "የማሳያ ሠራተኛ አይገኝም"
@@ -4288,6 +4852,9 @@ msgstr "የማሳያ ስራ ሠራተኛ ወድቋል"
 msgid "Invalid monitor worker response"
 msgstr "ልክ ያልሆነ የማሳያ ሠራተኛ ምላሽ"
 
+msgid "The monitor did not respond in time"
+msgstr "ማሳያው በጊዜው ምላሽ አልሰጠም"
+
 msgid "Monitor hardware access requires root"
 msgstr "የማሳያ አካል መዳረሻ root ይጠይቃል"
 
@@ -4296,6 +4863,11 @@ msgstr "ልክ ያልሆነ የማሳያ ጥያቄ"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "ማሳያው ልክ ያልሆነ የብሩህነት ክልል መልሷል"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "ክትትል ማሳያው ሙሉ የችል አዝማሚያ ዝርዝር አልመለሰም። የተለመዱ መቆጣጠሪያዎች በቀጥታ ይፈተሻሉ።"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ማሳያው ለዚህ ባህሪ ሊጻፍ የሚችል መቆጣጠሪያ አያቀርብም"
@@ -4323,6 +4895,9 @@ msgstr "የአሽከርካሪ ተግባር አስቀድሞ እየሰራ ነው"
 
 msgid "PC setup is not pending"
 msgstr "የPC ዝግጅት በመጠባበቅ ላይ አይደለም"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "የሞኒተር ፕሮፋይልን ማንበብ አልተቻለም"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
@@ -4354,11 +4929,26 @@ msgstr "የማስነሻ ዝርዝሮች እንደ UFlinux ቅንብር አይመ
 msgid "The boot menu generator produced no entries"
 msgstr "የማስጀመሪያ ዝርዝር ሠሪው ምንም ዝርዝር አላመረተም"
 
+msgid "The package database is unreadable"
+msgstr "የጥቅል መረጃ ማከማቻው ማንበብ አይቻልም"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "የNVIDIA Standard የማስጀመሪያ ዝርዝር ማግኘት አልተቻለም"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "የNVIDIA የማስጀመሪያ ዝርዝሮች ልክ ያልሆነ የGPU መክፈቻ ገቢ ይዘዋል"
+
+msgid "The GPU unlock module is inactive"
+msgstr "የGPU ነፃ ማውጫ ሞጁል አልተንቀሳቀሰም"
+
+msgid "The GPU unlock module did not load"
+msgstr "የGPU ነፃ ማውጫ ሞጁል አልገባም"
+
+msgid "The kernel log could not be read"
+msgstr "የማስነሻ ዝርዝሮችን ማንበብ አልተቻለም።"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "ከርነሉ ለዚህ GPU ነፃ ማውጣት አልዘገበም"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ለዚህ ተግባር ፍቃድ ደንብ አልተወሰነም"
@@ -4368,6 +4958,9 @@ msgstr "የአስተዳዳሪ ፍቃድ ተከልክሏል ወይም ተሰር�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "የስርዓቱ አገልግሎት እንደ root በD-Bus መነቃቃት አለበት"
+
+msgid "Request too large or service busy"
+msgstr "ጥያቄው በጣም ትልቅ ነው"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "ሰዓቱን ከማስቀመጥዎ በፊት በራስ-ሰር ጊዜን ያልግሉ"
@@ -4385,6 +4978,9 @@ msgstr "የ1–32 ባይት SSID እና የ8–63 ፊደል የይለፍ ሐረ�
 
 msgid "Unknown operation"
 msgstr "ያልታወቀ ተግባር"
+
+msgid "System worker failed"
+msgstr "የስርዓት ሠራተኛ አልተሳካም"
 
 msgid "Choose an installed IANA timezone"
 msgstr "የተጫነ IANA የሰዓት ዞን ይምረጡ"
@@ -4558,6 +5154,9 @@ msgstr "Bluetooth ያብሩ ወይም ያጥፉ"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth ኃይልን ለመቀየር ፈቃድ ያስፈልጋል"
+
+#~ msgid "Service "
+#~ msgstr "አገልግሎትን ያቁም"
 
 #~ msgid "Add Device…"
 #~ msgstr "መሣሪያ አክል…"

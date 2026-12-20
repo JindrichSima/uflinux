@@ -72,6 +72,9 @@ msgstr "UEFI ცვლადები ხელმისაწვდომი �
 msgid "Preparing storage"
 msgstr "საცავის მომზადება"
 
+msgid "Invalid home path"
+msgstr "მთავარი საქაღალდის გზა არასწორია"
+
 msgid "Invalid target path"
 msgstr "არასწორი მიმართულების გზა"
 
@@ -231,6 +234,9 @@ msgstr "პაროლი არასწორია"
 
 msgid "Could not inspect disks."
 msgstr "დისკების შემოწმება ვერ მოხერხდა."
+
+msgid "Incompatible installer backend"
+msgstr "დაყენების ბექენდი თავსებადი არ არის"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "დაყენება ვერ მოხერხდა. მიმართულება შესაძლოა არასრული იყოს."
@@ -972,6 +978,9 @@ msgstr ""
 "შენახვის შემდეგ, სკანირება და დაკავშირება შეგიძლიათ კავშირების სიაში. "
 "ConnMan მართავს კავშირს; iwd კითხულობს დაცულ პროფილს."
 
+msgid "Invalid Settings reply"
+msgstr "პარამეტრების არასწორი პასუხი"
+
 msgid "Cannot encode system operation"
 msgstr "კონფიგურაციის წაკითხვა შეუძლებელია"
 
@@ -992,6 +1001,11 @@ msgstr "არასწორი VPN კავშირების სია"
 
 msgid "Invalid ConnMan connection list"
 msgstr "არასწორი VPN კავშირების სია"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Wi-Fi მოწყობილობა ხელმიუწვდომელია. შეამოწმეთ ჰარდვერის გადამრთველი ან "
+"მიკროპროგრამა."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "სკანირებამდე ჩართეთ Wi-Fi"
@@ -1023,6 +1037,51 @@ msgstr "მიერთებულ ეკრანს არ აქვს გ�
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ფანჯრებს შორის სიგანე 0-სა და 128 პიქსელს შორის უნდა იყოს"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth სერვისების ძიებას სჭირდება sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth მოწყობილობა აღარ არის ხელმისაწვდომი"
+
+msgid "Device did not advertise a control channel"
+msgstr "მოწყობილობამ ცვლილება არ დაადასტურა."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth მიუწვდომელია"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth მიუწვდომელია"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth მოწყობილობა აღარ არის ხელმისაწვდომი"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "მოწყობილობის პასუხის ლოდინი დროში ამოიწურა"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "ამოცნობილი მოწყობილობის პასუხი არ არის"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth მიუწვდომელია"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "მხარდაუალი Bluetooth მართვის ელემენტი"
+
+msgid "Device control channel is busy"
+msgstr "მოწყობილობის კონტროლის დრო ამოიწურა"
+
+msgid "Could not connect to the device control channel"
+msgstr "მოწყობრლობის სამართავ არხთან დაკავშირება ვერ მოხერხდა"
+
+msgid "Timed out waiting for earbud status"
+msgstr "ყურსასმენების მდგომარეობის ლოდინი დროში ამოიწურა"
+
+msgid "No valid earbud status received"
+msgstr "ყურსასმენების სწორი მდგომარეობა ვერ მიღებულა"
+
+msgid "Earbuds did not confirm the change"
+msgstr "მოწყობილობამ ცვლილება არ დაადასტურა."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "აირჩიეთ ენერგიის დაზოგვა, გაბათილება ან წარმადობა"
 
@@ -1035,16 +1094,65 @@ msgstr "აირჩიეთ ჩატვირთვის მენიუს 
 msgid "Choose boot_menu menu or hidden"
 msgstr "აირჩიეთ boot_menu-სთვის menu ან hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "ჩატვირთვის კონფიგურაცია დაკავებულია"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf მიუწვდომელია"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "დამალული ქსელი ვერ მოიძებნა. შეამოწმეთ მისი სახელი, სიგნალი და რადიოს მდგომარეობა, შემდეგ კვლავ დაასკანირეთ."
+msgstr ""
+"დამალული ქსელი ვერ მოიძებნა. შეამოწმეთ მისი სახელი, სიგნალი და რადიოს "
+"მდგომარეობა, შემდეგ კვლავ დაასკანირეთ."
 
 msgid "VPN is unavailable"
 msgstr "აუდიო მიუწვდომელია"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · შეზღუდული კავშირი"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "მიერთება {name}"
+
+msgid "Audio unavailable"
+msgstr "ხმა მიუწვდომელია"
+
+msgid "Sound muted"
+msgstr "ხმა"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "ხმის სიძლიერე {volume}%"
+
+msgid "External power"
+msgstr "გარე კვება"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "ბატარეა {percent}% · იტენება"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "ბატარეა {percent}% · იცლება"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "ბატარეა {percent}% · სრულად დამუხტულია"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "ბატარეა {percent}% · არ იტენება"
+
+msgid "Battery level unavailable"
+msgstr "ბატარეის დონე მიუწვდომელია"
 
 msgid "Incomplete split"
 msgstr "გაყოფა არასრულია"
@@ -1060,6 +1168,30 @@ msgstr "განლაგებაში შეიძლება მაქს�
 
 msgid "Unexpected extra tiles"
 msgstr "მოულოდნელი დამატებითი კაფლები"
+
+msgid "Halves"
+msgstr "ნახევრები"
+
+msgid "Wide left"
+msgstr "განი მარცხნივ"
+
+msgid "Wide right"
+msgstr "ზედა მარჯვენა"
+
+msgid "Thirds"
+msgstr "მესამედები"
+
+msgid "Focus"
+msgstr "ფოკუსი"
+
+msgid "Quarters"
+msgstr "პრინტერები"
+
+msgid "Stacked right"
+msgstr "მარჯვნივ დაწყობილი"
+
+msgid "Stacked left"
+msgstr "ბექენდის ნაგულისხმევი"
 
 msgid "Invalid activation sensitivity"
 msgstr "არასწორი აქტივაციის მგრძნობელობა"
@@ -1211,11 +1343,42 @@ msgstr "ეს არ არის VPN-მოქმედება"
 msgid "Boot configuration is busy"
 msgstr "ჩატვირთვის კონფიგურაცია დაკავებულია"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "ჩატვირთვის დანაყოფი ვერ მოიძებნა, ან მხოლოდ-წაკითხვად არის მიერთებული"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "ჩატვირთვის ჩანაწერები არ დაეთანხმნენ შემსუბუქების პარამეტრს"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "ჩატვირთვის ჩანაწერები არ იხსენიებს CPU-ს შემსუბუქებებს"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "გაშვებული ბირთვის გაშვება შეამცირების პარამეტრის გარეშე მოხდა"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "ჩატვირთვის ჩანაწერები არ დაეთანხმნენ ჩატვირთვის მენიუს"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"ჩატვირთვის ჩანაწერები ჩაიწერა იმის წინ, სანამ მენიუს დამალვა შეიძლებოდა"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "ჩატვირთვის ჩანაწერები არ ნახავს ჩატვირთვის მენიუს პარამეტრს"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "ჩატვირთვის პარტიციაში ჩატვირთვის ჩანაწერები ვერ მოიძებნა"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "მოწყობილობამ გადაცემა არ მიიღო"
+
 msgid "This boot loader has no menu to show"
 msgstr "ამ ჩამტვირთავს საჩვენებელი მენიუ არ აქვს"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "მოწყობილობამ გადაცემა არ მიიღო"
+
+msgid "The boot partition is missing"
+msgstr "ჩატვირთვის დანაწევრება აკლია"
 
 msgid "Monitor worker is unavailable"
 msgstr "მონიტორის დამმუშავებელი ჩავარდა"
@@ -1232,6 +1395,9 @@ msgstr "მონიტორის დამმუშავებელი ჩ�
 msgid "Invalid monitor worker response"
 msgstr "არასწორი ავთენტიფიკაციის პასუხი"
 
+msgid "The monitor did not respond in time"
+msgstr "მონიტორმა დროულად არ უპასუხა"
+
 msgid "Monitor hardware access requires root"
 msgstr "მონიტორის ჰარდვეილზე წვდომას root სჭირდება"
 
@@ -1240,6 +1406,13 @@ msgstr "რეჟიმი არასწორია"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "მონიტორმა არასწორი სიკაშკავის დიაპაზონი დააბრუნა"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"მონიტორმა შესაძლებლობების სრული სია არ დააბრუნა. ჩვეულებრივი მართვის "
+"საშუალებები პირდაპირ შემოწმდება."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "მონიტორი ამ ფუნქციისთვის ჩასაწერ მართულს არ ავლენს"
@@ -1267,6 +1440,9 @@ msgstr "პარამეტრების სერვისი უკვე 
 
 msgid "PC setup is not pending"
 msgstr "კომპიუტერის მორიგება არ არის მოსალოდნელი"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "მონიტორის პროფილის წაკითხვა ვერ მოხერხდა"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs-ის მომზადებას x86_64-ზე root სჭირდება"
@@ -1298,12 +1474,27 @@ msgstr "ჩატვირთვის ჩანაწერები UFlinux-�
 msgid "The boot menu generator produced no entries"
 msgstr "ჩატვირთვის მენიუს გენერატორმა ჩანაწერები ვერ შექმნა"
 
+msgid "The package database is unreadable"
+msgstr "პაკეტების ბაზა წაუკითხავია"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-ის ჩატვირთვის ჩანაწერი ვერ მოიძებნა"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr ""
 "NVIDIA-ს ჩატვირთვის ჩანაწერებში არასწორი GPU-ს ჩაკეტვის მოხსნის სამიზნეა"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU-ის განბლოკვის მოდული არააქტიურია"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU-ის განბლოკვის მოდული არ ჩატვირთულა"
+
+msgid "The kernel log could not be read"
+msgstr "ტვირთვის ჩანაწერების წაკითხვა ვერ მოხერხდა."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "ბირთვმა ამ GPU-ს განბლოკვის შესახებ არ გააზიარა"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ამ ოპერაციისთვის ავტორიზაციის წესი არ არის განსაზღვრული"
@@ -1313,6 +1504,15 @@ msgstr "ადმინისტრატორის ავტორიზა�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "სისტემური სერვისი root-ად D-Bus-ით უნდა გააქტიურდეს"
+
+msgid "Invalid request"
+msgstr "არასწორი მოთხოვნა"
+
+msgid "Request too large or service busy"
+msgstr "მოთხოვნა ძალიან დიდია"
+
+msgid "Unknown typed operation"
+msgstr "უცნობი აკრეფილი ოპერაცია"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "საათის დაყენებამდე გამორთეთ ავტომატური დრო"
@@ -1332,6 +1532,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "უცნობი ოპერაცია"
+
+msgid "System worker failed"
+msgstr "სისტემის დამმუშავებელი ჩავარდა"
 
 msgid "Choose an installed IANA timezone"
 msgstr "აირჩიეთ დაინსტალირებული IANA დროის სარტყელი"
@@ -1444,9 +1647,6 @@ msgstr "UFlinux-ის დაყენება ამ კომპიუტე�
 
 #~ msgid "Refresh"
 #~ msgstr "განახლება"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "სტარტის პარტიცია უნდა იყოს FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC-ს საჭიროა PReP სტარტის პარტიცია"

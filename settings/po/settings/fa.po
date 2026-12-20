@@ -629,6 +629,9 @@ msgstr "نرم‌افزار"
 msgid "Graphics"
 msgstr "نگاشتار"
 
+msgid "Distribution"
+msgstr "توزیع"
+
 msgid "Distribution version"
 msgstr "نسخهٔ توزیع"
 
@@ -1270,6 +1273,51 @@ msgstr "جست‌وجوی تنظیمات"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "فاصلهٔ پنجره‌ها باید بین 0 و 128 پیکسل باشد"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "جست‌وجوی سرویس‌های بلوتوث به sdptool نیاز دارد"
+
+msgid "Bluetooth service lookup failed"
+msgstr "دستگاه Bluetooth دیگر در دسترس نیست"
+
+msgid "Device did not advertise a control channel"
+msgstr "دستگاه تغییر را تأیید نکرد."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth در دسترس نیست"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth در دسترس نیست"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "دستگاه Bluetooth دیگر در دسترس نیست"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "زمان انتظار برای پاسخ دستگاه به پایان رسید"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "پاسخ شناخته‌شده‌ای از دستگاه نیست"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth در دسترس نیست"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "کنترل Bluetooth پشتیبانی نمی‌شود"
+
+msgid "Device control channel is busy"
+msgstr "مهلت کنترل‌های دستگاه به پایان رسید"
+
+msgid "Could not connect to the device control channel"
+msgstr "اتصال به کانال کنترل دستگاه ممکن نشد"
+
+msgid "Timed out waiting for earbud status"
+msgstr "زمان انتظار برای وضعیت گوشی شنیداری به پایان رسید"
+
+msgid "No valid earbud status received"
+msgstr "وضعیت معتبر گوشی شنیداری دریافت نشد"
+
+msgid "Earbuds did not confirm the change"
+msgstr "دستگاه تغییر را تأیید نکرد."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1397,6 +1445,9 @@ msgstr "نمایش یا مخفی‌کردن را برای فهرست بوت ان
 msgid "Choose boot_menu menu or hidden"
 msgstr "برای boot_menu مقدار menu یا hidden را انتخاب کنید"
 
+msgid "Boot configuration has not been read yet"
+msgstr "پیکربندی بوت مشغول است"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "راه‌اندازی دوباره"
@@ -1406,6 +1457,9 @@ msgstr "خاموش کردن"
 
 msgid "Cannot encode system operation"
 msgstr "رمزگذاری عملیات سیستم ممکن نیست"
+
+msgid "Invalid system reply"
+msgstr "پاسخ نامعتبر سیستم"
 
 msgid "This Computer"
 msgstr "این رایانه"
@@ -1443,14 +1497,23 @@ msgstr "ارائه OpenDocument"
 msgid "Request too large"
 msgstr "درخواست بیش از حد بزرگ است"
 
+msgid "Invalid typed system request"
+msgstr "درخواست سیستمی تایپ‌شده نامعتبر"
+
 msgid "Missing value"
 msgstr "مقدار گم‌شده"
+
+msgid "Invalid value"
+msgstr "مقدار نامعتبر"
 
 msgid "Choose on or off"
 msgstr "انتخاب روشن یا خاموش"
 
 msgid "Specify a Bluetooth device path"
 msgstr "مسیر دستگاه Bluetooth را مشخص کنید"
+
+msgid "Invalid state"
+msgstr "وضعیت نامعتبر"
 
 msgid "Missing control"
 msgstr "کنترل گم‌شده"
@@ -1471,6 +1534,9 @@ msgstr "استفاده: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "استفاده: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "درخواست تایپ‌شده نامعتبر"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1484,6 +1550,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "نشست D-Bus کاربر در دسترس نیست"
+
+msgid "Applications could not be loaded"
+msgstr "امکان بارگذاری برنامه‌ها وجود ندارد"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3353,8 +3422,14 @@ msgstr "منبع از حد پیش‌نمایش در حافظه کم بزرگ‌�
 msgid "Unsupported capture format"
 msgstr "قالب ضبط پشتیبانی نمی‌شود"
 
+msgid "Capture stopped"
+msgstr "ضبط متوقف شد"
+
 msgid "Cannot allocate capture buffer"
 msgstr "نمی‌توان حافظه میانی گرفتن تصویر را اختصاص داد"
+
+msgid "Capture failed"
+msgstr "نماگرفت ناموفق بود"
 
 msgid "Cannot map capture buffer"
 msgstr "نمی‌توان حافظه میانی گرفتن تصویر را نگاشت کرد"
@@ -3417,9 +3492,6 @@ msgstr "سنجاق کردن به نوار وظیفه"
 
 msgid "Open containing folder"
 msgstr "باز کردن پوشهٔ حاوی"
-
-msgid "Applications could not be loaded"
-msgstr "امکان بارگذاری برنامه‌ها وجود ندارد"
 
 msgid "Searching…"
 msgstr "جست‌وجو کردن…"
@@ -3498,6 +3570,21 @@ msgstr "مدیر نشست در دسترس نیست"
 msgid "Action could not be completed"
 msgstr "امکان تکمیل عملیات وجود ندارد"
 
+msgid "Bass Up"
+msgstr "بمی بیشتر"
+
+msgid "Bass Off"
+msgstr "بمی خاموش"
+
+msgid "Voice"
+msgstr "گفتار"
+
+msgid "Heavy"
+msgstr "سنگین"
+
+msgid "Classic"
+msgstr "کلاسیک"
+
 msgid "Invalid address"
 msgstr "نشانی نامعتبر"
 
@@ -3510,6 +3597,65 @@ msgstr "پیام منطبق Samsung پیدا نشد"
 msgid "No recognized device response"
 msgstr "پاسخ شناخته‌شده‌ای از دستگاه نیست"
 
+msgid "Left"
+msgstr "چپ"
+
+msgid "Right"
+msgstr "راست"
+
+msgid "Case"
+msgstr "قاب"
+
+msgid "Bass boost"
+msgstr "تقویت بمی"
+
+msgid "Smooth"
+msgstr "نرم"
+
+msgid "Clear"
+msgstr "شفاف"
+
+msgid "Treble boost"
+msgstr "تقویت صدای زیر"
+
+msgid "Custom"
+msgstr "سفارشی"
+
+msgid "Noise control with one earbud"
+msgstr "کنترل نویز با یک هدفون"
+
+msgid "Ambient level"
+msgstr "سطح صدای محیط"
+
+msgid "Voice detect"
+msgstr "تشخیص گفتار"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "ادامه پس از"
+
+msgid "Pause when removed"
+msgstr "توقف هنگام درآوردن"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "تشخیص آژیر"
+
+msgid "Ambient sound during calls"
+msgstr "صدای محیط هنگام مکالمه‌ها"
+
+msgid "Calls"
+msgstr "تماس‌ها"
+
+msgid "Seamless connection"
+msgstr "اتصال یکپارچه"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Neck stretch reminder"
+msgstr "یادآور کشیدن گردن"
+
 msgid "Firmware"
 msgstr "میان‌افزار"
 
@@ -3521,6 +3667,9 @@ msgstr "فرمان پشتیبانی نمی‌شود"
 
 msgid "Unsupported value"
 msgstr "مقدار پشتیبانی نمی‌شود"
+
+msgid "Sound through"
+msgstr "صدا از طریق"
 
 msgid "Battery read rejected"
 msgstr "خواندن باتری رد شد"
@@ -3537,14 +3686,66 @@ msgstr "محیطی"
 msgid "Active noise filter"
 msgstr "فیلتر فعال نویز"
 
+msgid "Earbud battery"
+msgstr "باتری هدفون"
+
 msgid "earbud"
 msgstr "ایرباد"
 
 msgid "Unknown codec"
 msgstr "کدک ناشناخته است"
 
+msgid "Automatic ear detection"
+msgstr "تشخیص خودکار گوش"
+
+msgid "Noise control with one AirPod"
+msgstr "کنترل نویز با یک AirPod"
+
+msgid "Swipe to change volume"
+msgstr "بکشید تا بلندی صدا تغییر کند"
+
+msgid "Personalized volume"
+msgstr "بلندی صدای شخصی"
+
+msgid "Conversation awareness"
+msgstr "آگاهی از گفت‌وگو"
+
+msgid "Adaptive"
+msgstr "تطبیقی"
+
 msgid "Noise control"
 msgstr "کنترل نویز"
+
+msgid "Press speed"
+msgstr "سرعت فشار"
+
+msgid "Default"
+msgstr "پیش‌گزیده"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "آهسته‌تر"
+
+msgid "Slowest"
+msgstr "کندترین"
+
+msgid "Hold duration"
+msgstr "مدت نگه‌داشتن"
+
+msgid "Shorter"
+msgstr "کوتاه‌تر"
+
+msgid "Shortest"
+msgstr "کوتاه‌ترین"
+
+msgid "Swipe length"
+msgstr "طول کشیدن انگشت"
+
+msgid "Longer"
+msgstr "طولانی‌تر"
+
+msgid "Longest"
+msgstr "طولانی‌ترین"
 
 msgid "Adaptive reduction"
 msgstr "کاهش تطبیقی"
@@ -3555,11 +3756,83 @@ msgstr "تنظیم پشتیبانی نمی‌شود"
 msgid "Unknown control"
 msgstr "کنترل ناشناخته"
 
+msgid "Quiet"
+msgstr "ساکت"
+
+msgid "Aware"
+msgstr "هوشیار"
+
 msgid "Listening mode"
 msgstr "حالت شنیدن"
 
+msgid "Never"
+msgstr "هرگز"
+
+msgid "1 hour"
+msgstr "۱ ساعت"
+
+msgid "Still"
+msgstr "ساکن"
+
+msgid "Voice prompts"
+msgstr "پیام‌های گفتاری"
+
+msgid "Standby timer"
+msgstr "تایمر آماده‌به‌کار"
+
+msgid "Multipoint"
+msgstr "چند نقطه‌ای"
+
+msgid "Immersive audio"
+msgstr "صدای فراگیر"
+
+msgid "Touch controls"
+msgstr "کنترل‌های لمسی"
+
+msgid "Single pinch"
+msgstr "یک فشار"
+
+msgid "Double pinch"
+msgstr "فشار دوبل"
+
+msgid "Triple pinch"
+msgstr "فشار سه‌گانه"
+
+msgid "Pinch and hold"
+msgstr "فشار و نگه‌داشتن"
+
+msgid "Double pinch during calls"
+msgstr "فشار دوبل هنگام مکالمه‌ها"
+
+msgid "Hold during calls"
+msgstr "نگه‌داشتن هنگام مکالمه‌ها"
+
+msgid "Volume swipe"
+msgstr "کشیدن صدا"
+
+msgid "Gestures"
+msgstr "اشاره‌ها"
+
+msgid "360 audio"
+msgstr "صدای ۳۶۰"
+
+msgid "Head tracking"
+msgstr "ردیابی سر"
+
+msgid "Voice boost"
+msgstr "تقویت گفتار"
+
+msgid "Volume normalization"
+msgstr "یکسان‌سازی سطح صدا"
+
 msgid "Ear tip fit"
 msgstr "اندازه سری گوش"
+
+msgid "Left fit"
+msgstr "تناسب چپ"
+
+msgid "Right fit"
+msgstr "تناسب راست"
 
 msgid "Adjust tip"
 msgstr "تنظیم سری"
@@ -3571,8 +3844,20 @@ msgstr "خوب"
 msgid "Test failed"
 msgstr "آزمایش ناموفق بود"
 
+msgid "Ring briefly"
+msgstr "زنگ کوتاه"
+
+msgid "Stop"
+msgstr "توقف"
+
 msgid "Find earbuds"
 msgstr "یافتن ایربادها"
+
+msgid "Low latency"
+msgstr "تأخیر کم"
+
+msgid "Spatial audio"
+msgstr "صدای فضایی"
 
 msgid "Malformed GATT tree"
 msgstr "درخت GATT بدشکل"
@@ -3624,6 +3909,15 @@ msgstr "باتری ساعت"
 msgid "Speaker battery"
 msgstr "باتری بلندگو"
 
+msgid "Main"
+msgstr "معمولی"
+
+msgid "Bass Boost"
+msgstr "افزایش بمی"
+
+msgid "Flat"
+msgstr "تخت"
+
 msgid "Unknown preset"
 msgstr "پیش‌تنظیم ناشناخته"
 
@@ -3633,11 +3927,23 @@ msgstr "اکولایزر"
 msgid "Supported"
 msgstr "پشتیبانی‌شده"
 
+msgid "Ring"
+msgstr "زنگ"
+
 msgid "Find device"
 msgstr "یافتن دستگاه"
 
+msgid "Sync"
+msgstr "همگام‌سازی"
+
 msgid "Watch time"
 msgstr "زمان ساعت"
+
+msgid "Model"
+msgstr "مدل"
+
+msgid "Manufacturer"
+msgstr "تولیدکننده"
 
 msgid "HID++ request timed out"
 msgstr "مهلت درخواست HID++ به پایان رسید"
@@ -3658,17 +3964,90 @@ msgstr "DPI رد شد"
 msgid "Pointer DPI"
 msgstr "DPI نشانگر"
 
+msgid "Middle"
+msgstr "میانی"
+
+msgid "Forward"
+msgstr "جلو"
+
 msgid "Unavailable mapping"
 msgstr "نگاشت در دسترس نیست"
 
 msgid "Unsupported mapping"
 msgstr "نگاشت پشتیبانی نمی‌شود"
 
+msgid "Mouse buttons"
+msgstr "دکمه‌های ماوس"
+
+msgid "High-resolution scrolling"
+msgstr "غلتش با دقت بالا"
+
+msgid "Horizontal scrolling"
+msgstr "غلتش افقی"
+
+msgid "Multi-touch"
+msgstr "چندلمسی"
+
+msgid "Pressure"
+msgstr "فشار"
+
+msgid "Volume keys"
+msgstr "دکمه‌های صدا"
+
+msgid "Playback keys"
+msgstr "کلیدهای پخش"
+
+msgid "Side buttons"
+msgstr "دکمه‌های کناری"
+
+msgid "Guide button"
+msgstr "دکمه Guide"
+
+msgid "Stick clicks"
+msgstr "کلیک‌های آنالوگ"
+
+msgid "D-pad"
+msgstr "دی‌پد"
+
+msgid "Analog triggers"
+msgstr "محرک‌های آنالوگ"
+
+msgid "Test"
+msgstr "آزمون"
+
 msgid "Vibration"
 msgstr "لرزش"
 
+msgid "Axis sample"
+msgstr "نمونه محور"
+
 msgid "Input features"
 msgstr "ویژگی‌های ورودی"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "آبی"
+
+msgid "Mint"
+msgstr "نعنایی"
+
+msgid "Purple"
+msgstr "بنفش"
+
+msgid "Amber"
+msgstr "کهربایی"
+
+msgid "Red"
+msgstr "قرمز"
+
+msgid "Release"
+msgstr "رها"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Firm"
+msgstr "محکم"
 
 msgid "Unsupported color"
 msgstr "رنگ پشتیبانی نمی‌شود"
@@ -3685,11 +4064,17 @@ msgstr "تنظیم نوار نور"
 msgid "Set trigger resistance"
 msgstr "تنظیم مقاومت ماشه"
 
+msgid "Controller"
+msgstr "دسته"
+
 msgid "Invalid button order"
 msgstr "ترتیب دکمه‌ها نامعتبر است"
 
 msgid "No buttons"
 msgstr "دکمه‌ای وجود ندارد"
+
+msgid "Swap"
+msgstr "جابجایی"
 
 msgid "South and east buttons"
 msgstr "دکمه‌های پایین و راست"
@@ -3702,6 +4087,9 @@ msgstr "پیش از وسط‌چینی استیک‌ها را رها کنید"
 
 msgid "Release sticks first"
 msgstr "ابتدا استیک‌ها را رها کنید"
+
+msgid "Linux joystick applications"
+msgstr "برنامه‌های جوی‌استیک لینوکس"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3740,8 +4128,18 @@ msgstr "آماده‌سازی حلقهٔ رویدادهای صدا ممکن نی
 msgid "Cannot initialize audio client"
 msgstr "آماده‌سازی کلاینت صدا ممکن نیست"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "اتصال صوتی ناموفق بود"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "سرور صوتی این تغییر را تأیید نکرد"
+
+msgid "No default audio input"
+msgstr "ورودی صدای پیش‌فرض وجود ندارد"
+
+msgid "No default audio output"
+msgstr "خروجی صوتی پیش‌فرض وجود ندارد"
 
 msgid "PipeWire audio is unavailable"
 msgstr "صدای PipeWire در دسترس نیست"
@@ -3782,12 +4180,21 @@ msgstr "دستگاه صوتی منطبق پیدا نشد"
 msgid "Invalid BlueZ object list"
 msgstr "فهرست شیءهای BlueZ نامعتبر است"
 
+msgid "Low Bluetooth battery"
+msgstr "باتری بلوتوث کم است"
+
+msgid "Bluetooth device"
+msgstr "دستگاه بلوتوث"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth خاموش است"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "پیش از پویش، Bluetooth را روشن کنید"
+
+msgid "Scan cancelled"
+msgstr "پویش لغو شد"
 
 msgid "No pending pairing"
 msgstr "جفت‌سازی در انتظار وجود ندارد"
@@ -3886,6 +4293,15 @@ msgstr "حالت نمایشگر ناپدید شد"
 msgid "Invalid display orientation"
 msgstr "جهت نمایشگر نامعتبر"
 
+msgid "Output management ended"
+msgstr "مدیریت خروجی‌ها پایان یافت"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "راه‌انداز نمایشگر این حالت، مقیاس یا تنظیم VRR را رد کرد"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "هنگام اعمال، نمایشگرها تغییر کردند؛ نوسازی کنید و دوباره تلاش کنید"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "یاربر NVIDIA وضعیتی ناخوانا گزارش کرد"
 
@@ -3904,6 +4320,9 @@ msgstr "رمزگذاری عملیات چاپ ممکن نیست"
 msgid "Invalid printing system response"
 msgstr "پاسخ سیستم چاپ نامعتبر"
 
+msgid "The broker reported an unreadable state"
+msgstr "واسط وضعیتی ناخوانا گزارش کرد"
+
 msgid "The RDS broker is not reachable"
 msgstr "کارگزار RDS قابل دسترس نیست"
 
@@ -3915,6 +4334,9 @@ msgstr "پاسخ کارگزار بیش از حد بزرگ است"
 
 msgid "The broker sent an unreadable reply"
 msgstr "کارگزار پاسخ ناخوانا فرستاد"
+
+msgid "The broker refused the request"
+msgstr "واسط درخواست را رد کرد"
 
 msgid "Unsupported broker operation"
 msgstr "عملیات کارگزار پشتیبانی نمی‌شود"
@@ -3943,8 +4365,17 @@ msgstr "شناسه نشست ناشناخته"
 msgid "A user login session is required"
 msgstr "نشست ورود کاربر لازم است"
 
+msgid "Invalid request"
+msgstr "درخواست نامعتبر"
+
+msgid "Unknown typed operation"
+msgstr "عملیات تایپ‌شده ناشناخته"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "تغییر سرویس Moonlight در حال انجام است"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf به‌موقع آماده نشد"
 
 msgid "Invalid monitor inventory"
 msgstr "فهرست موجودی نمایشگر نامعتبر"
@@ -3985,6 +4416,13 @@ msgstr "وضعیت چاپ نامعتبر"
 msgid "Invalid NVIDIA state"
 msgstr "وضعیت NVIDIA نامعتبر"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"روشنایی نمایشگر بیرونی در دسترس نیست. یک نشست محلی فعال و پشتیبانی DDC/CI "
+"لازم است."
+
 msgid "Invalid boot state"
 msgstr "وضعیت بوت نامعتبر"
 
@@ -4009,6 +4447,9 @@ msgstr "مدیریت خروجی در دسترس نیست"
 msgid "Pila supports SDR output only"
 msgstr "Pila فقط از خروجی SDR پشتیبانی می‌کند"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "کاربردی که درخواست کرده بود بسته شد؛ تغییر نمایشگر بازگردانده شد"
+
 msgid "Output management disappeared"
 msgstr "مدیریت خروجی ناپدید شد"
 
@@ -4032,6 +4473,15 @@ msgstr "تصویر زمینه از محدودیت حافظه 16 مگاپیکسل
 
 msgid "Wallpaper worker failed"
 msgstr "کارگر تصویر زمینه شکست خورد"
+
+msgid "Enter the PIN shown on the device"
+msgstr "پین نمایش‌داده‌شده روی دستگاه را وارد کنید"
+
+msgid "Enter the six-digit passkey"
+msgstr "گذرواژهٔ شش‌رقمی را وارد کنید"
+
+msgid "Allow this device to pair?"
+msgstr "به این دستگاه اجازه همگام‌سازی داده شود؟"
 
 msgid "Pairing request expired"
 msgstr "درخواست جفت‌سازی منقضی شد"
@@ -4123,6 +4573,25 @@ msgstr "تاریخ در دسترس نیست"
 msgid "Time unavailable"
 msgstr "زمان در دسترس نیست"
 
+msgid "Could not save the received file"
+msgstr "ذخیره فایل دریافتی انجام نشد"
+
+msgid "Not accepting this file"
+msgstr "این فایل پذیرفته نمی‌شود"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "درخواست فایل بلوتوث"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "برای پذیرش یا رد فایل، بلوتوث را باز کنید."
+
+msgid "File transfer complete"
+msgstr "انتقال فایل کامل شد"
+
+msgid "File transfer failed"
+msgstr "انتقال فایل ناموفق بود"
+
 msgid "Unknown sender"
 msgstr "فرستندهٔ ناشناخته"
 
@@ -4204,6 +4673,9 @@ msgstr "تطبیق‌دهنده پنجره موجود نیست"
 msgid "unsupported decoration"
 msgstr "تزئین پشتیبانی نمی‌شود"
 
+msgid "Invalid Settings reply"
+msgstr "پاسخ نامعتبر تنظیمات"
+
 msgid "Invalid system response"
 msgstr "پاسخ سیستم نامعتبر"
 
@@ -4221,6 +4693,10 @@ msgstr "فهرست فناوری‌های ConnMan نامعتبر"
 
 msgid "Invalid ConnMan connection list"
 msgstr "فهرست اتصال‌های ConnMan نامعتبر"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"هیچ دستگاه وای‌فای در دسترس نیست. کلید سخت‌افزاری یا ریزافزار را بررسی کنید."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "پیش از پویش، Wi-Fi را روشن کنید"
@@ -4256,10 +4732,54 @@ msgstr "ConnMan در دسترس نیست"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "شبکه پنهان یافت نشد. نام، سیگنال و وضعیت رادیوی آن را بررسی کنید و دوباره پویش کنید."
+msgstr ""
+"شبکه پنهان یافت نشد. نام، سیگنال و وضعیت رادیوی آن را بررسی کنید و دوباره "
+"پویش کنید."
 
 msgid "VPN is unavailable"
 msgstr "VPN در دسترس نیست"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · اتصال محدود"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "در حال اتصال به {name}"
+
+msgid "Audio unavailable"
+msgstr "صوت در دسترس نیست"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "صدا"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "میزان صدا {volume}٪"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "باتری {percent}٪ · در حال شارژ"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "باتری {percent}٪ · در حال تخلیه"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "باتری {percent}٪ · کاملاً شارژ شده"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "باتری {percent}٪ · در حال شارژ نیست"
+
+msgid "Battery level unavailable"
+msgstr "سطح باتری در دسترس نیست"
 
 msgid "Incomplete split"
 msgstr "تقسیم ناقص"
@@ -4275,6 +4795,31 @@ msgstr "یک چیدمان می‌تواند حداکثر 12 کاشی داشته 
 
 msgid "Unexpected extra tiles"
 msgstr "کاشی‌های اضافی غیرمنتظره"
+
+msgid "Halves"
+msgstr "نیمه‌ها"
+
+msgid "Wide left"
+msgstr "عریض در چپ"
+
+msgid "Wide right"
+msgstr "بالا راست"
+
+msgid "Thirds"
+msgstr "یک‌سوم‌ها"
+
+msgid "Focus"
+msgstr "تمرکز"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "چاپگرها"
+
+msgid "Stacked right"
+msgstr "پشته راست"
+
+msgid "Stacked left"
+msgstr "پیش‌فرض بک‌اند"
 
 msgid "Invalid activation sensitivity"
 msgstr "حساسیت فعال‌سازی نامعتبر"
@@ -4423,11 +4968,41 @@ msgstr "این یک اقدام VPN نیست"
 msgid "Boot configuration is busy"
 msgstr "پیکربندی بوت مشغول است"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "تقسیم‌بندی بوت یافت نشد، یا فقط‌خواندنی سوار شده است"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "مدخل‌های بوت درباره تنظیم کاهش اختلاف دارند"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "مدخل‌های بوت کاهش‌های پردازنده را ذکر نمی‌کنند"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "هستهٔ در حال اجرا بدون تنظیم کاهش شروع شد"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "مدخل‌های بوت درباره منوی بوت اختلاف دارند"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "ورودی‌های بوت پیش از آنکه بتوان منو را پنهان کرد نوشته شده‌اند"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "مدخل‌های بوت تنظیم منوی بوت را ثبت نمی‌کنند"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "هیچ ورودی بوتی روی بخش بوت یافت نشد"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "دستگاه انتقال را نپذیرفت"
+
 msgid "This boot loader has no menu to show"
 msgstr "این بارکنندهٔ بوت فهرستی برای نمایش ندارد"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "دستگاه انتقال را نپذیرفت"
+
+msgid "The boot partition is missing"
+msgstr "تقسیم‌بندی بوت وجود ندارد"
 
 msgid "Monitor worker is unavailable"
 msgstr "کارگر نمایشگر در دسترس نیست"
@@ -4444,6 +5019,9 @@ msgstr "کارگر نمایشگر شکست خورد"
 msgid "Invalid monitor worker response"
 msgstr "پاسخ کارگر نمایشگر نامعتبر"
 
+msgid "The monitor did not respond in time"
+msgstr "نمایشگر به‌موقع پاسخ نداد"
+
 msgid "Monitor hardware access requires root"
 msgstr "دسترسی به سخت‌افزار نمایشگر به root نیاز دارد"
 
@@ -4452,6 +5030,13 @@ msgstr "درخواست نمایشگر نامعتبر"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "نمایشگر یک بازهٔ روشنایی نامعتبر برگرداند"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"نمایشگر فهرست کامل توانمندی‌ها را برنگرداند. کنترل‌های معمول مستقیم بررسی "
+"می‌شوند."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "نمایشگر کنترلی قابل نوشتن برای این ویژگی ارائه نمی‌کند"
@@ -4479,6 +5064,9 @@ msgstr "عملیات درایور در حال اجرا است"
 
 msgid "PC setup is not pending"
 msgstr "تنظیم رایانه در انتظار نیست"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "خواندن پروفایل مانیتور ممکن نشد"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "آماده‌سازی initramfs NVIDIA روی x86_64 به root نیاز دارد"
@@ -4510,11 +5098,26 @@ msgstr "ورودی‌های راه‌اندازی شبیه پیکربندی UFli
 msgid "The boot menu generator produced no entries"
 msgstr "تولیدکنندهٔ فهرست بوت هیچ ورودی‌ای تولید نکرد"
 
+msgid "The package database is unreadable"
+msgstr "پایگاه داده بسته‌ها ناخوانا است"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "ورودی بوت NVIDIA Standard یافت نشد"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "ورودی‌های بوت NVIDIA یک هدف قفل‌گشایی GPU نامعتبر دارند"
+
+msgid "The GPU unlock module is inactive"
+msgstr "ماژول قفل‌گشایی GPU غیرفعال است"
+
+msgid "The GPU unlock module did not load"
+msgstr "ماژول قفل‌گشایی GPU بارگذاری نشد"
+
+msgid "The kernel log could not be read"
+msgstr "خواندن ورودی‌های راه‌اندازی ممکن نبود."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "هسته برای این GPU قفل‌گشایی گزارش نکرد"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "هیچ قانون مجوزی برای این عملیات تعریف نشده است"
@@ -4524,6 +5127,9 @@ msgstr "مجوز مدیر رد یا لغو شد"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "سرویس سامانه باید به‌عنوان root از راه D-Bus فعال شود"
+
+msgid "Request too large or service busy"
+msgstr "درخواست بیش از حد بزرگ است"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "پیش از تنظیم ساعت، زمان خودکار را غیرفعال کنید"
@@ -4543,6 +5149,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "عملیات ناشناخته"
+
+msgid "System worker failed"
+msgstr "کارگر سیستم ناموفق بود"
 
 msgid "Choose an installed IANA timezone"
 msgstr "یک منطقهٔ زمانی IANA نصب‌شده انتخاب کنید"
@@ -4718,6 +5327,9 @@ msgstr "Bluetooth را روشن یا خاموش کنید"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "برای تغییر توان Bluetooth، مجوزدهی لازم است"
+
+#~ msgid "Service "
+#~ msgstr "توقف سرویس"
 
 #~ msgid "Add Device…"
 #~ msgstr "افزودن دستگاه…"

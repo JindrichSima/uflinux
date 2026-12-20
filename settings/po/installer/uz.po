@@ -74,6 +74,9 @@ msgstr "UEFI oʻzgaruvchilari mavjud emas"
 msgid "Preparing storage"
 msgstr "Saqlash joyini tayyorlash"
 
+msgid "Invalid home path"
+msgstr "Uy papkasi yoʻli notoʻgʻri"
+
 msgid "Invalid target path"
 msgstr "Maqsad yoʻli notoʻgʻri"
 
@@ -236,6 +239,9 @@ msgstr "Parol notoʻgʻri"
 
 msgid "Could not inspect disks."
 msgstr "Disklarni tekshirib boʻlmadi."
+
+msgid "Incompatible installer backend"
+msgstr "Mos kelmaydigan oʻrnatish orqa qismi"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
@@ -985,6 +991,9 @@ msgstr ""
 "Saqlagandan soʻng, ulanish roʻyxati orqali skanerlab, ulanish. ConnMan "
 "ulanishni boshqaradi; iwd himoyalangan profilni oʻqiydi."
 
+msgid "Invalid Settings reply"
+msgstr "Sozlamalarning notoʻgʻri javobi"
+
 msgid "Cannot encode system operation"
 msgstr "Sozlamani o‘qib bo‘lmaydi"
 
@@ -1005,6 +1014,10 @@ msgstr "VPN ulanishlari roʻyxati notoʻgʻri"
 
 msgid "Invalid ConnMan connection list"
 msgstr "VPN ulanishlari roʻyxati notoʻgʻri"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Wi-Fi qurilmasi mavjud emas. Apparat kalitini yoki firmware'ni tekshiring."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Qidirishdan oldin Wi-Fi ni yoqing"
@@ -1036,6 +1049,51 @@ msgstr "Ulangan ekranlarning hech birida ishlatish mumkin boʻlgan rejim yoʻq"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Deraza oraliqlari 0 dan 128 piksgacha boʻlishi kerak"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth xizmatlarini qidirish uchun sdptool kerak"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth qurilmasi endi mavjud emas"
+
+msgid "Device did not advertise a control channel"
+msgstr "Qurilma oʻzgarishni tasdiqlamadi."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth mavjud emas"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth mavjud emas"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth qurilmasi endi mavjud emas"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Qurilma javobini kutish vaqti tugadi"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Tushunarli qurilma javobi yo‘q"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth mavjud emas"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Qo‘llab-quvvatlanmaydigan Bluetooth boshqaruvi"
+
+msgid "Device control channel is busy"
+msgstr "Qurilma boshqaruvlari uchun kutilgan vaqt tugadi"
+
+msgid "Could not connect to the device control channel"
+msgstr "Qurilma boshqaruv kanaliga ulanib bo'lmadi"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Quloqchinlar holatini kutish vaqti tugadi"
+
+msgid "No valid earbud status received"
+msgstr "Quloqchinlarning yaroqli holati qabul qilinmadi"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Qurilma oʻzgarishni tasdiqlamadi."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver, balanced yoki performance ni tanlang"
 
@@ -1048,16 +1106,65 @@ msgstr "Yuklash menyusi uchun show yoki hide ni tanlang"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu uchun menu yoki hidden ni tanlang"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Yuklash konfiguratsiyasi band"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf mavjud emas"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Yashirin tarmoq topilmadi. Uning nomini, signalini va radio holatini tekshiring, soʻng qayta qidiring."
+msgstr ""
+"Yashirin tarmoq topilmadi. Uning nomini, signalini va radio holatini "
+"tekshiring, soʻng qayta qidiring."
 
 msgid "VPN is unavailable"
 msgstr "Audio mavjud emas"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · cheklangan ulanish"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} ga ulanmoqda"
+
+msgid "Audio unavailable"
+msgstr "Ovoz mavjud emas"
+
+msgid "Sound muted"
+msgstr "Tovush"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Ovoz balandligi {volume}%"
+
+msgid "External power"
+msgstr "Tashqi quvvat"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Batareya {percent}% · zaryadlanmoqda"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Batareya {percent}% · zaryadi kamaymoqda"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Batareya {percent}% · to'liq zaryadlangan"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Batareya {percent}% · zaryadlanmayapti"
+
+msgid "Battery level unavailable"
+msgstr "Batareya darajasi mavjud emas"
 
 msgid "Incomplete split"
 msgstr "Boʻlinish toʻliq emas"
@@ -1073,6 +1180,30 @@ msgstr "Bitta joylashuvda eng koʻpi bilan 12 plitka boʻlishi mumkin"
 
 msgid "Unexpected extra tiles"
 msgstr "Kutilmagan qoʻshimcha plitkalar"
+
+msgid "Halves"
+msgstr "Yarmalar"
+
+msgid "Wide left"
+msgstr "Chapga keng"
+
+msgid "Wide right"
+msgstr "Yuqori o'ng"
+
+msgid "Thirds"
+msgstr "Uchdan bir qismlar"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "Quarters"
+msgstr "Printerlar"
+
+msgid "Stacked right"
+msgstr "O'ngga terilgan"
+
+msgid "Stacked left"
+msgstr "Orqa qismning standart qiymati"
 
 msgid "Invalid activation sensitivity"
 msgstr "Faollashtirish sezgirligi notoʻgʻri"
@@ -1226,11 +1357,41 @@ msgstr "Bu VPN amali emas"
 msgid "Boot configuration is busy"
 msgstr "Yuklash konfiguratsiyasi band"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Yuklash bo'limi topilmadi, yoki faqat-o'qish uchun ulangan"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Yuklash yozuvlari yumshatish sozlamasi boʻyicha kelishmovchi"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Yuklash yozuvlari CPU yumshatuvlarini aytmaydi"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Ishlayotgan yadro yumshatish sozlamasiz ishga tushirildi"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Yuklash yozuvlari yuklash menyisi boʻyicha kelishmovchi"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Menyu yashirilishidan oldin yuklash yozuvlari yozilgan"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Yuklash yozuvlari yuklash menyisi sozlamasini qayd etmaydi"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Yuklash boʻlimida birorta yuklash yozuvi topilmadi"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Qurilma uzatishni qabul qilmadi"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ushbu yuklovchida koʻrsatiladigan menyusi yoʻq"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Qurilma uzatishni qabul qilmadi"
+
+msgid "The boot partition is missing"
+msgstr "Yuklash boʻlimi yoʻq"
 
 msgid "Monitor worker is unavailable"
 msgstr "Ekran yordamchisi xato berdi"
@@ -1247,6 +1408,9 @@ msgstr "Ekran yordamchisi xato berdi"
 msgid "Invalid monitor worker response"
 msgstr "Autentifikatsiya javobi notoʻgʻri"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor oʻz vaqtida javob bermadi"
+
 msgid "Monitor hardware access requires root"
 msgstr "Ekran apparaturasiga kirish uchun root kerak"
 
@@ -1255,6 +1419,13 @@ msgstr "Rejim noto‘g‘ri"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Ekran yorqinlikning notoʻgʻri oraligʻini qaytardi"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor imkoniyatlarning to'liq ro'yxatini qaytarmadi. Oddiy boshqaruvlar "
+"to'g'ridan-to'g'ri tekshiriladi."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
@@ -1283,6 +1454,9 @@ msgstr "Sozlamalar xizmati allaqachon ishlayapti"
 
 msgid "PC setup is not pending"
 msgstr "PC sozlashi kutilayotgan holatda emas"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Monitor profilini oʻqib boʻlmadi"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 da NVIDIA initramfs tayyorlash uchun root kerak"
@@ -1315,11 +1489,26 @@ msgstr "Yuklash yozuvlari UFlinux konfiguratsiyasiga oʻxshamaydi"
 msgid "The boot menu generator produced no entries"
 msgstr "Yuklash menyusi generatori birorta yozuv hosil qilmadi"
 
+msgid "The package database is unreadable"
+msgstr "Paketlar maʼlumotlar bazasi oʻqib boʻlmaydi"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard yuklash yozuvi topilmadi"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA yuklash yozuvlarida notoʻgʻri GPU blokdan chiqarish maqsadi bor"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU blokdan chiqarish moduli faol emas"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU blokdan chiqarish moduli yuklanmadi"
+
+msgid "The kernel log could not be read"
+msgstr "Yuklash yozuvlarini o‘qib bo‘lmadi."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Yadro ushbu GPU uchun blokdan chiqarishni xabar qilmadi"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ushbu amal uchun ruxsat qoidasi belgilanmagan"
@@ -1329,6 +1518,15 @@ msgstr "Administrator ruxsati rad etildi yoki bekor qilindi"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Tizim xizmati root sifatida D-Bus orqali faollashtirilishi kerak"
+
+msgid "Invalid request"
+msgstr "Notoʻgʻri soʻrov"
+
+msgid "Request too large or service busy"
+msgstr "Soʻrov haddan tashqari katta"
+
+msgid "Unknown typed operation"
+msgstr "Nomaʼlum kiritilgan amal"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Soatni sozlashdan oldin avtomatik vaqtni oʻchiring"
@@ -1348,6 +1546,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Nomaʼlum amal"
+
+msgid "System worker failed"
+msgstr "Tizim ishchisi amalga oshmadi"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Oʻrnatilgan IANA vaqt mintaqasini tanlang"
@@ -1462,9 +1663,6 @@ msgstr "UFlinux ni shu kompyuterga oʻrnatish"
 
 #~ msgid "Refresh"
 #~ msgstr "Yangilash"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Yuklash boʻlimi FAT32 formatda boʻlishi kerak"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC uchun PReP yuklash boʻlimi kerak"

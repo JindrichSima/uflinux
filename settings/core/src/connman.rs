@@ -320,10 +320,10 @@ impl Client {
                     .filter(|t| t.kind == "wifi")
                     .collect::<Vec<_>>();
                 if wifi.is_empty() {
-                    return Err(
-                        "No Wi-Fi device is available. Check the hardware switch or firmware."
-                            .into(),
-                    );
+                    return Err(crate::mark(
+                        "No Wi-Fi device is available. Check the hardware switch or firmware.",
+                    )
+                    .into());
                 }
                 for t in wifi {
                     bus::call(

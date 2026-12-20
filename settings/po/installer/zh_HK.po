@@ -72,6 +72,9 @@ msgstr "無法存取 UEFI 變數"
 msgid "Preparing storage"
 msgstr "正在準備儲存空間"
 
+msgid "Invalid home path"
+msgstr "家目錄路徑無效"
+
 msgid "Invalid target path"
 msgstr "目標路徑無效"
 
@@ -229,6 +232,9 @@ msgstr "密碼無效"
 
 msgid "Could not inspect disks."
 msgstr "無法檢查磁碟。"
+
+msgid "Incompatible installer backend"
+msgstr "安裝程式後端不相容"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "安裝失敗。目標磁碟上的系統可能尚未安裝完整。"
@@ -951,6 +957,9 @@ msgstr ""
 "儲存後，請在連線清單中掃描並連線。ConnMan 會管理連線，iwd 會讀取受保護的設定"
 "檔。"
 
+msgid "Invalid Settings reply"
+msgstr "設定回覆無效"
+
 msgid "Cannot encode system operation"
 msgstr "無法讀取設定"
 
@@ -971,6 +980,9 @@ msgstr "VPN 連線清單無效"
 
 msgid "Invalid ConnMan connection list"
 msgstr "VPN 連線清單無效"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "沒有可用的 Wi-Fi 裝置。請檢查硬體開關或韌體。"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "掃描前請先開啟 Wi-Fi"
@@ -1002,6 +1014,51 @@ msgstr "已連線的顯示器皆無可用模式"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "視窗間距必須介於 0 到 128 像素之間"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "尋找藍牙服務需要 sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "藍牙裝置已無法使用"
+
+msgid "Device did not advertise a control channel"
+msgstr "裝置未確認此變更。"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "藍牙無法使用"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "藍牙無法使用"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "藍牙裝置已無法使用"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "等待裝置回應逾時"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "無法辨識裝置回應"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "藍牙無法使用"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "不支援的藍牙控制項"
+
+msgid "Device control channel is busy"
+msgstr "裝置控制逾時"
+
+msgid "Could not connect to the device control channel"
+msgstr "無法連線到裝置控制通道"
+
+msgid "Timed out waiting for earbud status"
+msgstr "等待耳機狀態逾時"
+
+msgid "No valid earbud status received"
+msgstr "未收到有效的耳機狀態"
+
+msgid "Earbuds did not confirm the change"
+msgstr "裝置未確認此變更。"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "請選擇 power-saver、balanced 或 performance"
 
@@ -1014,6 +1071,9 @@ msgstr "請選擇顯示或隱藏開機選單"
 msgid "Choose boot_menu menu or hidden"
 msgstr "請為 boot_menu 選擇 menu 或 hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "開機設定值忙碌中"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf 無法使用"
 
@@ -1024,6 +1084,50 @@ msgstr "找不到隱藏網路。請確認其名稱、訊號與無線網路狀態
 
 msgid "VPN is unavailable"
 msgstr "音訊無法使用"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · 連線受限"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "正在連線到 {name}"
+
+msgid "Audio unavailable"
+msgstr "音訊無法使用"
+
+msgid "Sound muted"
+msgstr "音效"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "音量 {volume}%"
+
+msgid "External power"
+msgstr "外部電源"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "電池 {percent}% · 正在充電"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "電池 {percent}% · 正在放電"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "電池 {percent}% · 已充飽"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "電池 {percent}% · 未在充電"
+
+msgid "Battery level unavailable"
+msgstr "無法取得電量"
 
 msgid "Incomplete split"
 msgstr "分割不完整"
@@ -1039,6 +1143,30 @@ msgstr "一個版面配置最多可包含 12 個磁磚"
 
 msgid "Unexpected extra tiles"
 msgstr "有多餘的磁磚"
+
+msgid "Halves"
+msgstr "對半分"
+
+msgid "Wide left"
+msgstr "左側加寬"
+
+msgid "Wide right"
+msgstr "右上"
+
+msgid "Thirds"
+msgstr "三等分"
+
+msgid "Focus"
+msgstr "對焦"
+
+msgid "Quarters"
+msgstr "印表機"
+
+msgid "Stacked right"
+msgstr "右側堆疊"
+
+msgid "Stacked left"
+msgstr "後端預設值"
 
 msgid "Invalid activation sensitivity"
 msgstr "啟用敏感度無效"
@@ -1190,11 +1318,41 @@ msgstr "這不是 VPN 動作"
 msgid "Boot configuration is busy"
 msgstr "開機設定值忙碌中"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "找不到開機分割區，或以唯讀方式掛載"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "開机項目之間對緩解設定有分歧"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "開機項目未提及 CPU 緩解"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "執行中的核心啟動時未附帶減緩設定"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "開機項目之間對開機選單有分歧"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "開機選單項目已寫入，但選單尚未隱藏"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "開機項目未記錄開機選單設定"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "在開機分割區上找不到任何開機項目"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "裝置未接受該傳輸"
+
 msgid "This boot loader has no menu to show"
 msgstr "這個開機載入器沒有可顯示的選單"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "裝置未接受該傳輸"
+
+msgid "The boot partition is missing"
+msgstr "缺少開機分割區"
 
 msgid "Monitor worker is unavailable"
 msgstr "顯示器處理常式失敗"
@@ -1211,6 +1369,9 @@ msgstr "顯示器處理常式失敗"
 msgid "Invalid monitor worker response"
 msgstr "驗證回應無效"
 
+msgid "The monitor did not respond in time"
+msgstr "螢幕未在期限內回應"
+
 msgid "Monitor hardware access requires root"
 msgstr "存取顯示器硬體需要 root"
 
@@ -1219,6 +1380,11 @@ msgstr "模式無效"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "顯示器傳回無效的亮度範圍"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "顯示器未回傳完整的功能清單。將直接檢查常用控制項。"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "顯示器未提供這個功能可寫入的控制項"
@@ -1246,6 +1412,9 @@ msgstr "設定值服務已在執行"
 
 msgid "PC setup is not pending"
 msgstr "沒有待處理的電腦設定"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "無法讀取監視器設定檔"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "在 x86_64 上準備 NVIDIA initramfs 需要 root"
@@ -1277,11 +1446,26 @@ msgstr "開機項目看起來不是 UFlinux 設定值"
 msgid "The boot menu generator produced no entries"
 msgstr "開機選單產生器未產生任何項目"
 
+msgid "The package database is unreadable"
+msgstr "軟體套件資料庫無法讀取"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "找不到 NVIDIA Standard 開機項目"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA 開機項目包含無效的 GPU 解除鎖定目標"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU 解鎖模組未啟用"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU 解鎖模組未載入"
+
+msgid "The kernel log could not be read"
+msgstr "無法讀取開機項目。"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "核心未回報此 GPU 已解鎖"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "此操作未定義授權規則"
@@ -1291,6 +1475,15 @@ msgstr "管理員授權遭拒絕或已取消"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "系統服務必須以 root 身分經 D-Bus 啟動"
+
+msgid "Invalid request"
+msgstr "無效請求"
+
+msgid "Request too large or service busy"
+msgstr "請求過大"
+
+msgid "Unknown typed operation"
+msgstr "未知的型別化操作"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "設定時鐘前請先停用自動時間"
@@ -1308,6 +1501,9 @@ msgstr "請使用 1–32 位元組的 SSID 與 8–63 個字元的密碼，開�
 
 msgid "Unknown operation"
 msgstr "未知的作業"
+
+msgid "System worker failed"
+msgstr "系統工作程序失敗"
 
 msgid "Choose an installed IANA timezone"
 msgstr "請選擇已安裝的 IANA 時區"

@@ -49,8 +49,10 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let target = status.downgrade();
     app.bind_for(Surface::Full, &status, move |s| {
         if let Some(label) = target.upgrade() {
-            let text = settings_core::panel::network_status(s).1;
-            label.set_text(&tr(&text));
+            // The status sentence is composed by the service in English, so the parts it is built
+            // from are looked up here, before the network's name is put in.
+            let text = settings_core::panel::network_status_in(s, |part| tr(part).into());
+            label.set_text(&text.1);
         }
     });
     // No master Networking switch: each tab carries its own Wi-Fi/Ethernet

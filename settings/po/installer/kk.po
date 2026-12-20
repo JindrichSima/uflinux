@@ -72,6 +72,9 @@ msgstr "UEFI айнымалылар қолжетімсіз"
 msgid "Preparing storage"
 msgstr "Сақтау орнын дайындау"
 
+msgid "Invalid home path"
+msgstr "Үй қалтасының жолы жарамсыз"
+
 msgid "Invalid target path"
 msgstr "Жарамсыз мақсатты жол"
 
@@ -230,6 +233,9 @@ msgstr "Жарамсыз құпия сөз"
 
 msgid "Could not inspect disks."
 msgstr "Дискілерді тексеру мүмкін болмады."
+
+msgid "Incompatible installer backend"
+msgstr "Орнатушының бэкенді үйлесімсіз"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Орнату сәтсіз аяқталды. Мақсатты нысан толық емес болуы мүмкін."
@@ -971,6 +977,9 @@ msgstr ""
 "Сақтағаннан кейін сканерлеу және қосылымдар тізімін пайдаланып қосылу. "
 "ConnMan қосылымды басқарады; iwd қорғалған профильді оқиды."
 
+msgid "Invalid Settings reply"
+msgstr "Баптаулар жауабы жарамсыз"
+
 msgid "Cannot encode system operation"
 msgstr "Конфигурацияны оқу мүмкін емес"
 
@@ -991,6 +1000,11 @@ msgstr "VPN байланыстарының тізімі жарамсыз"
 
 msgid "Invalid ConnMan connection list"
 msgstr "VPN байланыстарының тізімі жарамсыз"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Wi-Fi құрылғысы жоқ. Аппарат ауыстырғышты немесе бағдарламалық жасақтаманы "
+"тексеріңіз."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Іздеу алдында Wi-Fi қосыңыз"
@@ -1022,6 +1036,51 @@ msgstr "Қосылған дисплейлердің ешқайсысында қ�
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Терезе алшақтығы 0 мен 128 пиксель аралығында болуы керек"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth қызметтерін іздеу үшін sdptool керек"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth құрылғысы енді қолжетімді емес"
+
+msgid "Device did not advertise a control channel"
+msgstr "Құрылғы өзгерісті растамады."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth қолжетімсіз"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth қолжетімсіз"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth құрылғысы енді қолжетімді емес"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Құрылғы жауабын күту уақыты бітті"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Танылған құрылғы жауабы жоқ"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth қолжетімсіз"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Қолдауы жоқ Bluetooth басқармасы"
+
+msgid "Device control channel is busy"
+msgstr "Құрылғыны басқару уақыты бітті"
+
+msgid "Could not connect to the device control channel"
+msgstr "Құрылғының басқару арнасына қосылу мүмкін болмады"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Құлақшын күйін күту уақыты бітті"
+
+msgid "No valid earbud status received"
+msgstr "Құлақшынның жарамды күйі алынбады"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Құрылғы өзгерісті растамады."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "қуат үнемдеу, тепе-теңдік немесе өнімділік режимін таңдаңыз"
 
@@ -1034,16 +1093,65 @@ msgstr "Жүктеу мәзірін көрсету немесе жасыруды
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu мәнін menu немесе hidden етіп таңдаңыз"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Жүктеу баптаулары бос емес"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf қолжетімсіз"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Жасырын желі табылмады. Атын, сигналын және радио күйін тексеріп, қайта іздеңіз."
+msgstr ""
+"Жасырын желі табылмады. Атын, сигналын және радио күйін тексеріп, қайта "
+"іздеңіз."
 
 msgid "VPN is unavailable"
 msgstr "Дыбыс қолжетімсіз"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · байланысы шектеулі"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} байланысуда"
+
+msgid "Audio unavailable"
+msgstr "Дыбыс қолжетімсіз"
+
+msgid "Sound muted"
+msgstr "Дыбыс"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Дыбыс деңгейі {volume}%"
+
+msgid "External power"
+msgstr "Сыртқы қуат көзі"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Батарея {percent}% · зарядталуда"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Батарея {percent}% · разрядталуда"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Батарея {percent}% · толық зарядталған"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Батарея {percent}% · зарядталмайды"
+
+msgid "Battery level unavailable"
+msgstr "Батарея деңгейі қолжетімсіз"
 
 msgid "Incomplete split"
 msgstr "Бөлу толық емес"
@@ -1059,6 +1167,30 @@ msgstr "Орналасуда ең көбі 12 плитка бола алады"
 
 msgid "Unexpected extra tiles"
 msgstr "Күтпеген қосымша плиткалар"
+
+msgid "Halves"
+msgstr "Жартылар"
+
+msgid "Wide left"
+msgstr "Солға кең"
+
+msgid "Wide right"
+msgstr "Жоғарғы оң жақ"
+
+msgid "Thirds"
+msgstr "Үштен бірлер"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "Quarters"
+msgstr "Принтерлер"
+
+msgid "Stacked right"
+msgstr "Оңға жиналған"
+
+msgid "Stacked left"
+msgstr "Бэкендтің әдепкі мәні"
 
 msgid "Invalid activation sensitivity"
 msgstr "Белсендіру сезімталдығы жарамсыз"
@@ -1210,11 +1342,41 @@ msgstr "Бұл VPN әрекеті емес"
 msgid "Boot configuration is busy"
 msgstr "Жүктеу баптаулары бос емес"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Бастау бөлімі табылмады, немесе тек оқу үшін тіркелген"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Жүктеу жазбалары жеңілдету баптауы туралы келіспейді"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Жүктеу жазбалары CPU жеңілдетулерін атамайды"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Жүріп тұрған ядро бәсеңдету параметрінсіз іске қосылды"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Жүктеу жазбалары жүктеу мәзірі туралы келіспейді"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Бастау жазбалары мәзірді жасыруға болмай тұрып жазылды"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Жүктеу жазбалары жүктеу мәзірі баптауын тіркемейді"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Жүктеу бөлімінде жүктеу жазбалары табылмады"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Құрылғы берілісті қабылдамады"
+
 msgid "This boot loader has no menu to show"
 msgstr "Бұл жүктегіштің көрсетілетін мәзірі жоқ"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Құрылғы берілісті қабылдамады"
+
+msgid "The boot partition is missing"
+msgstr "Жүктеу бөлімі жоқ"
 
 msgid "Monitor worker is unavailable"
 msgstr "Монитор процесі сәтсіз аяқталды"
@@ -1231,6 +1393,9 @@ msgstr "Монитор процесі сәтсіз аяқталды"
 msgid "Invalid monitor worker response"
 msgstr "Сәйкестендіру жауабы жарамсыз"
 
+msgid "The monitor did not respond in time"
+msgstr "Монитор уақытында жауап бермеді"
+
 msgid "Monitor hardware access requires root"
 msgstr "Монитор жабдығына қол жеткізу үшін root қажет"
 
@@ -1239,6 +1404,13 @@ msgstr "Режим жарамсыз"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор жарамсыз жарық диапазонын қайтарды"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Монитор мүмкіндіктердің толық тізімін қайтармады. Кәдімгі басқару "
+"элементтері тікелей тексеріледі."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор бұл мүмкіндік үшін жазылатын басқару элементін бермейді"
@@ -1266,6 +1438,9 @@ msgstr "Баптаулар қызметі бұрыннан жұмыс істеп
 
 msgid "PC setup is not pending"
 msgstr "Компьютерді баптау кезекте емес"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Монитор профилін оқу мүмкін болмады"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs дайындау үшін x86_64-те root қажет"
@@ -1297,11 +1472,26 @@ msgstr "Жүктеу жазбалары UFlinux баптауларына ұқс�
 msgid "The boot menu generator produced no entries"
 msgstr "Жүктеу мәзірін құрастырғыш жазба шығармады"
 
+msgid "The package database is unreadable"
+msgstr "Пакеттер дерекқоры оқылмайды"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard жүктеу жазбасы табылмады"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA жүктеу жазбаларында жарамсыз GPU бұғат ашу мақсаты бар"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU босату модулі сөндірулі"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU босату модулі жүктелмеді"
+
+msgid "The kernel log could not be read"
+msgstr "Жүктеу жазбаларын оқу мүмкін болмады."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Ядро бұл GPU үшін босатуды хабарламады"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Бұл амал үшін авторизация ережесі анықталмаған"
@@ -1311,6 +1501,15 @@ msgstr "Әкімші рұқсаты қабылданбады немесе бас
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Жүйелік қызмет root ретінде D-Bus арқылы іске қосылуы керек"
+
+msgid "Invalid request"
+msgstr "Сұраныс жарамсыз"
+
+msgid "Request too large or service busy"
+msgstr "Тым үлкен сұраныс"
+
+msgid "Unknown typed operation"
+msgstr "Белгісіз терілген амал"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Сағатты реттемес бұрын автоматты уақытты өшіріңіз"
@@ -1330,6 +1529,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Белгісіз операция"
+
+msgid "System worker failed"
+msgstr "Жүйелік жұмысшы сәтсіз"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Орнатылған IANA уақыт белдеуін таңдаңыз"
@@ -1441,9 +1643,6 @@ msgstr "Осы компьютерге UFlinux орнатыңыз"
 
 #~ msgid "Refresh"
 #~ msgstr "Жаңарту"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Жүктеу бөлімшесі FAT32 болуы керек"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC PReP жүктеу бөлімшесін қажет етеді"

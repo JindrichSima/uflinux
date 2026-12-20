@@ -221,21 +221,23 @@ pub fn run() -> Result<()> {
                     return;
                 }
                 let Some((raw,)) = parameters.get::<(String,)>() else {
-                    invocation
-                        .return_dbus_error("org.uflinux.Settings.Error.Invalid", "Invalid request");
+                    invocation.return_dbus_error(
+                        "org.uflinux.Settings.Error.Invalid",
+                        crate::mark("Invalid request"),
+                    );
                     return;
                 };
                 if raw.len() > MAX_REQUEST || live.get() >= 8 {
                     invocation.return_dbus_error(
                         "org.uflinux.Settings.Error.Busy",
-                        "Request too large or service busy",
+                        crate::mark("Request too large or service busy"),
                     );
                     return;
                 }
                 let Ok(operation) = serde_json::from_str::<SystemAction>(&raw) else {
                     invocation.return_dbus_error(
                         "org.uflinux.Settings.Error.Invalid",
-                        "Unknown typed operation",
+                        crate::mark("Unknown typed operation"),
                     );
                     return;
                 };
@@ -379,7 +381,7 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
         SystemAction::Printing{printing}=>crate::printing::execute(printing),
         SystemAction::Nvidia{nvidia}=>crate::nvidia::execute(&nvidia),
         _=>Err(crate::mark("Unknown operation").into()),
-    }).await.map_err(|_|"System worker failed".to_string())?
+    }).await.map_err(|_|crate::mark("System worker failed").to_string())?
 }
 fn status() -> DateTime {
     settings_core::clock::status()

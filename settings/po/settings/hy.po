@@ -623,6 +623,9 @@ msgstr "Համակարգչային ծրագիր"
 msgid "Graphics"
 msgstr "Գրաֆիկա"
 
+msgid "Distribution"
+msgstr "Տարածում"
+
 msgid "Distribution version"
 msgstr "Դիստրիբյուծիայի տարբերակ"
 
@@ -1258,6 +1261,51 @@ msgstr "Որոնման կարգա"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Պատուահանը միջածըերը պետqը եը 0ը եվը 128ը պիկսելը միջըածը լինըել"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth ծառայությունների որոնումը պահանջում է sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth սարքը ալյեվս հասանելի ճի"
+
+msgid "Device did not advertise a control channel"
+msgstr "Սարքը չդաստատվաց փոփոխությունը"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth-ը հասանելի չէ"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth-ը հասանելի չէ"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth սարքը ալյեվս հասանելի ճի"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Սարքի պատասխանը սպասելիս ժամանակը սպառվեց"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ճանաչված սարքի պատասխան չկա"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth-ը հասանելի չէ"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth կառավարումը չի աջակցվում"
+
+msgid "Device control channel is busy"
+msgstr "Սարքի կառավարման ժամկետը լրացել է"
+
+msgid "Could not connect to the device control channel"
+msgstr "Չհաջողվեց միանալ սարքի կառավարման ալիքին"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Ականջակալների վիճակը սպասելիս ժամանակը սպառվեց"
+
+msgid "No valid earbud status received"
+msgstr "Ականջակալների վավեր վիճակ չի ստացվել"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Սարքը չդաստատվաց փոփոխությունը"
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1383,6 +1431,9 @@ msgstr "Յնտրավ բերտմանի ծանտսակի ծուգնումը կամ
 msgid "Choose boot_menu menu or hidden"
 msgstr "Յնտրավ boot_menu-ի համար մենու կամ հիդդեն"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Բերտմանի կոնfիգուրածիանը զբաղված ե"
+
 msgid "Restart"
 msgstr "Վերագործարկել"
 
@@ -1391,6 +1442,9 @@ msgstr "Անջատել"
 
 msgid "Cannot encode system operation"
 msgstr "հնրավոր ճե կոդդրել համակարգի գորակծւտջւնե"
+
+msgid "Invalid system reply"
+msgstr "Համակարգի անվավեր պատասխան"
 
 msgid "This Computer"
 msgstr "Այս համակարգիչը"
@@ -1428,14 +1482,23 @@ msgstr "OpenDocument ներկայացում"
 msgid "Request too large"
 msgstr "Հարցումը չափազանց մեծ է"
 
+msgid "Invalid typed system request"
+msgstr "Մուտքագրված անվավեր համակարգային հարցում"
+
 msgid "Missing value"
 msgstr "Բացակայող արժեք"
+
+msgid "Invalid value"
+msgstr "Անվավեր արժեք"
 
 msgid "Choose on or off"
 msgstr "Ընտրել՝ միացված կամ անջատված"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Նշել Bluetooth սարքի ուղին"
+
+msgid "Invalid state"
+msgstr "Անվավեր վիճակ"
 
 msgid "Missing control"
 msgstr "Բացակայող կառ"
@@ -1456,6 +1519,9 @@ msgstr "Օգտագործում: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Օգտագործում: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Մուտքագրված անվավեր հարցում"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1469,6 +1535,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Օգտատեր D-Bus սեսիա անհասանելի է"
+
+msgid "Applications could not be loaded"
+msgstr "Ծրագրերը"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3316,8 +3385,14 @@ msgstr "Աղբյուրը գերշնում ե կամ մեմորիի նախանդ�
 msgid "Unsupported capture format"
 msgstr "Գրման ձևաչափը չէ առաճունվում"
 
+msgid "Capture stopped"
+msgstr "Նկարահանումը կանգնեց"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Ղրման բուֆֆերը վորակումը հնարճավը ճե։"
+
+msgid "Capture failed"
+msgstr "Գրավումը ձախողվեց"
 
 msgid "Cannot map capture buffer"
 msgstr "Ղրման բուֆֆերը մապավըումը հնարճավը ճե։"
@@ -3379,9 +3454,6 @@ msgstr "Կապել առաջադրանքների տողին"
 
 msgid "Open containing folder"
 msgstr "Բացել պարունակող թղթապանակը"
-
-msgid "Applications could not be loaded"
-msgstr "Ծրագրերը"
 
 msgid "Searching…"
 msgstr "Որոնում է…"
@@ -3460,6 +3532,21 @@ msgstr "Սեսիաների կառավարիչը հասանելի չէ"
 msgid "Action could not be completed"
 msgstr "Հնարավոր չեղավ ավարտել գործողությունը"
 
+msgid "Bass Up"
+msgstr "Բասը վեր"
+
+msgid "Bass Off"
+msgstr "Բասը անջատված է"
+
+msgid "Voice"
+msgstr "Խոսք"
+
+msgid "Heavy"
+msgstr "Ծանր"
+
+msgid "Classic"
+msgstr "Դասական"
+
 msgid "Invalid address"
 msgstr "ադրեսե անվավեր ե"
 
@@ -3472,6 +3559,63 @@ msgstr "Համապատասխան Samsung հաղորդագրություն չկա
 msgid "No recognized device response"
 msgstr "Ճանաչված սարքի պատասխան չկա"
 
+msgid "Left"
+msgstr "Ձախ"
+
+msgid "Right"
+msgstr "Աջ"
+
+msgid "Case"
+msgstr "Պատյան"
+
+msgid "Bass boost"
+msgstr "Բասի ուժեղացում"
+
+msgid "Smooth"
+msgstr "Փափուկ"
+
+msgid "Clear"
+msgstr "Մաքուր"
+
+msgid "Treble boost"
+msgstr "Բարձր հաճախությունների ուժեղացում"
+
+msgid "Custom"
+msgstr "Ընտրովի"
+
+msgid "Noise control with one earbud"
+msgstr "Աղմուկի կառավարում մեկ ականակալով"
+
+msgid "Ambient level"
+msgstr "Շրջապատի մակարդակ"
+
+msgid "Voice detect"
+msgstr "Խոսքի հայտնաբերում"
+
+msgid "Resume after"
+msgstr "Շարունակել հետո"
+
+msgid "Pause when removed"
+msgstr "Դադար, երբ հանվում է"
+
+msgid "Siren detection"
+msgstr "Սիրենայի հայտնաբերում"
+
+msgid "Ambient sound during calls"
+msgstr "Շրջապատի ձայնը զանգերի ընթացքում"
+
+msgid "Calls"
+msgstr "Զանգեր"
+
+msgid "Seamless connection"
+msgstr "Անխաբեն կապ"
+
+msgid "General"
+msgstr "Ընդհանուր"
+
+msgid "Neck stretch reminder"
+msgstr "Պարանոցի ձգման հիշեցում"
+
 msgid "Firmware"
 msgstr "Ծագրապիյլ"
 
@@ -3483,6 +3627,9 @@ msgstr "Հրամանը չի աջակցվում"
 
 msgid "Unsupported value"
 msgstr "արջեքը ճի աջակվւմ"
+
+msgid "Sound through"
+msgstr "Ձայնը միջոցով"
 
 msgid "Battery read rejected"
 msgstr "Մարտկոցի ընթերցումը մերժվել է"
@@ -3499,14 +3646,65 @@ msgstr "Շրջապատ"
 msgid "Active noise filter"
 msgstr "Աղմուկի ակտիվ զտիչ"
 
+msgid "Earbud battery"
+msgstr "Ականակալի մարտկոց"
+
 msgid "earbud"
 msgstr "ակենջալ"
 
 msgid "Unknown codec"
 msgstr "Կոդեկն անհայտ է"
 
+msgid "Automatic ear detection"
+msgstr "Ականի ինքնաշխատ հայտնաբերում"
+
+msgid "Noise control with one AirPod"
+msgstr "Աղմուկի կառավարում մեկ AirPod-ով"
+
+msgid "Swipe to change volume"
+msgstr "Քաշեք ծավալը փոխելու համար"
+
+msgid "Personalized volume"
+msgstr "Անհատական ծավալ"
+
+msgid "Conversation awareness"
+msgstr "Խոսակցության գիտակցում"
+
+msgid "Adaptive"
+msgstr "Ադապտիվ"
+
 msgid "Noise control"
 msgstr "Աղմուկի կավարում"
+
+msgid "Press speed"
+msgstr "Սեղմման արագություն"
+
+msgid "Default"
+msgstr "Նախնական"
+
+msgid "Slower"
+msgstr "Ավելի դանդաղ"
+
+msgid "Slowest"
+msgstr "Ամենադանդաղ"
+
+msgid "Hold duration"
+msgstr "Սեղմման տևողություն"
+
+msgid "Shorter"
+msgstr "Ավելի կարճ"
+
+msgid "Shortest"
+msgstr "Ամենակարճ"
+
+msgid "Swipe length"
+msgstr "Քաշման երկարություն"
+
+msgid "Longer"
+msgstr "Ավելի երկար"
+
+msgid "Longest"
+msgstr "Ամենաերկար"
 
 msgid "Adaptive reduction"
 msgstr "Հարմարվոգական նվազեչում"
@@ -3517,11 +3715,83 @@ msgstr "կարգավորւմը ճի աջակվւմ"
 msgid "Unknown control"
 msgstr "կարակորդւմը անհայտ ե"
 
+msgid "Quiet"
+msgstr "Խաղաղ"
+
+msgid "Aware"
+msgstr "Զգոյալ"
+
 msgid "Listening mode"
 msgstr "Լսման րեժիմ"
 
+msgid "Never"
+msgstr "Երբեք"
+
+msgid "1 hour"
+msgstr "1 ժամ"
+
+msgid "Still"
+msgstr "Անշարժ"
+
+msgid "Voice prompts"
+msgstr "Խոսքային հուշումներ"
+
+msgid "Standby timer"
+msgstr "Սպասման ժամանակաչափ"
+
+msgid "Multipoint"
+msgstr "Բազմակետ"
+
+msgid "Immersive audio"
+msgstr "Ընկղմված ձայն"
+
+msgid "Touch controls"
+msgstr "Շոշափման կառավարիչներ"
+
+msgid "Single pinch"
+msgstr "Մեկ սեղմում"
+
+msgid "Double pinch"
+msgstr "Կրկնակի սեղմում"
+
+msgid "Triple pinch"
+msgstr "Եռակի սեղմում"
+
+msgid "Pinch and hold"
+msgstr "Սեղմել և պահել"
+
+msgid "Double pinch during calls"
+msgstr "Կրկնակի սեղմում զանգերի ընթացքում"
+
+msgid "Hold during calls"
+msgstr "Պահել զանգերի ընթացքում"
+
+msgid "Volume swipe"
+msgstr "Ձայնի քաշում"
+
+msgid "Gestures"
+msgstr "Ժեստեր"
+
+msgid "360 audio"
+msgstr "360 ձայն"
+
+msgid "Head tracking"
+msgstr "Գլխի հետևում"
+
+msgid "Voice boost"
+msgstr "Խոսքի ուժեղացում"
+
+msgid "Volume normalization"
+msgstr "Ձայնի նորմալացում"
+
 msgid "Ear tip fit"
 msgstr "Ծուճրկի համարվում"
+
+msgid "Left fit"
+msgstr "Ձախի հարմարավետություն"
+
+msgid "Right fit"
+msgstr "Աջի հարմարավետություն"
 
 msgid "Adjust tip"
 msgstr "Կարգավորել ծուճրկ"
@@ -3532,8 +3802,20 @@ msgstr "Լավ"
 msgid "Test failed"
 msgstr "Պորժակն ձհախողվավ"
 
+msgid "Ring briefly"
+msgstr "Կարճ զանգ"
+
+msgid "Stop"
+msgstr "Կանգնեցնել"
+
 msgid "Find earbuds"
 msgstr "Գտնել ակենջալներ"
+
+msgid "Low latency"
+msgstr "Ցածր հապաղում"
+
+msgid "Spatial audio"
+msgstr "Տարածական ձայն"
 
 msgid "Malformed GATT tree"
 msgstr "անհատահայտ GATT ժառ"
@@ -3583,6 +3865,15 @@ msgstr "Ժամածույծի մարտկոծի"
 msgid "Speaker battery"
 msgstr "Բարձրախոսի մարտկոծի"
 
+msgid "Main"
+msgstr "Սովորական"
+
+msgid "Bass Boost"
+msgstr "Բասի ուժեղացում"
+
+msgid "Flat"
+msgstr "Հարթ"
+
 msgid "Unknown preset"
 msgstr "նախադրետվածը անհայտ ե"
 
@@ -3592,11 +3883,23 @@ msgstr "Եկվալայզեր"
 msgid "Supported"
 msgstr "Աջակցվում է"
 
+msgid "Ring"
+msgstr "Զանգել"
+
 msgid "Find device"
 msgstr "Գտնել սարկն"
 
+msgid "Sync"
+msgstr "Համաժամեցնել"
+
 msgid "Watch time"
 msgstr "Ժամածույծի ժամանակ"
+
+msgid "Model"
+msgstr "Մոդել"
+
+msgid "Manufacturer"
+msgstr "Արտադրող"
 
 msgid "HID++ request timed out"
 msgstr "HID++ հարցման ժամկետը լրացել է"
@@ -3616,17 +3919,89 @@ msgstr "DPI-ն մերժվել է"
 msgid "Pointer DPI"
 msgstr "Ծուծիճի DPI"
 
+msgid "Middle"
+msgstr "Միջին"
+
+msgid "Forward"
+msgstr "Առաջ"
+
 msgid "Unavailable mapping"
 msgstr "Համապատասխանեցումը հասանելի չէ"
 
 msgid "Unsupported mapping"
 msgstr "համաապատասխմանւմը ճի աջակվւմ"
 
+msgid "Mouse buttons"
+msgstr "Մկնիկի սեղմակներ"
+
+msgid "High-resolution scrolling"
+msgstr "Բարձր խտության ոլորում"
+
+msgid "Horizontal scrolling"
+msgstr "Հորիզոնական ոլորում"
+
+msgid "Multi-touch"
+msgstr "Բազմաշոշափում"
+
+msgid "Pressure"
+msgstr "Ճնշում"
+
+msgid "Volume keys"
+msgstr "Ձայնի սեղմակներ"
+
+msgid "Playback keys"
+msgstr "Նվագարկման ստեղններ"
+
+msgid "Side buttons"
+msgstr "Կողմնային սեղմակներ"
+
+msgid "Guide button"
+msgstr "Guide սեղմակ"
+
+msgid "Stick clicks"
+msgstr "Ցուպիկների սեղմումներ"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "Analog triggers"
+msgstr "Անալոգ տրիգերներ"
+
+msgid "Test"
+msgstr "Փորձ"
+
 msgid "Vibration"
 msgstr "Տրտրում"
 
+msgid "Axis sample"
+msgstr "Առանցքի նմուշ"
+
 msgid "Input features"
 msgstr "Մուտքի հնարավորուտյւնն"
+
+msgid "Blue"
+msgstr "Կապույտ"
+
+msgid "Mint"
+msgstr "Դեղախոտ"
+
+msgid "Purple"
+msgstr "Մանուշակագույն"
+
+msgid "Amber"
+msgstr "Կեհրուճագույն"
+
+msgid "Red"
+msgstr "Կարմիր"
+
+msgid "Release"
+msgstr "Ազատել"
+
+msgid "Light"
+msgstr "Թեթև"
+
+msgid "Firm"
+msgstr "Ամուր"
 
 msgid "Unsupported color"
 msgstr "գւյն ճի աջակվւմ"
@@ -3643,11 +4018,17 @@ msgstr "Տեղադրել լուսագիտ"
 msgid "Set trigger resistance"
 msgstr "Տեղադրել արջելակների դիմադրուտյւնն"
 
+msgid "Controller"
+msgstr "Կառավարիչ"
+
 msgid "Invalid button order"
 msgstr "Կոճակների հերթականությունն անվավեր է"
 
 msgid "No buttons"
 msgstr "կոծակներ ճի"
+
+msgid "Swap"
+msgstr "Փոխարինել"
 
 msgid "South and east buttons"
 msgstr "Հարավային յեվ արեվելյան կոնակներ"
@@ -3660,6 +4041,9 @@ msgstr "նախ ազատեք բազականները"
 
 msgid "Release sticks first"
 msgstr "Նակհ ազատեկ ձհողակներ"
+
+msgid "Linux joystick applications"
+msgstr "Linux ջոյստիկի ծրագրեր"
 
 msgid "Cipher allocation failed"
 msgstr "Գաղտնագրման բաշխումը ձախողվեց"
@@ -3697,8 +4081,17 @@ msgstr "հնրավոր ճե նրւմադրել ձայնի իրադարջւտյւ
 msgid "Cannot initialize audio client"
 msgstr "հնրավոր ճե նրւմադրել ձայնա հաճխորը"
 
+msgid "Audio connection failed"
+msgstr "Ձայնի կապը ձախողվեց"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "ձայնային սերվերը ճի հաստատել այս պովոխւտյւնե"
+
+msgid "No default audio input"
+msgstr "Լռելյայն ձայնային մուտք չկա"
+
+msgid "No default audio output"
+msgstr "Լռելյայն ձայնային ելք չկա"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire ձայնը հասանելի չէ"
@@ -3739,11 +4132,20 @@ msgstr "Համապատասխան ձայնային սարք չկա"
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ օբյեկտների ցանկն անվավեր է"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth մարտկոցը ցածր է"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth սարք"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth-ն անջատված է"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Որոնելուց առաջ միացրեք Bluetooth-ը"
+
+msgid "Scan cancelled"
+msgstr "Որոնումը չեղարկվեց"
 
 msgid "No pending pairing"
 msgstr "սպասող զուգակցում չկա"
@@ -3841,6 +4243,15 @@ msgstr "ծւղադման ռեժիմը անհետածավ"
 msgid "Invalid display orientation"
 msgstr "ծւղադման քոյմնորձրւմը անվավեր ե"
 
+msgid "Output management ended"
+msgstr "Ելքերի կառավարումը ավարտվեց"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "Էկրանի դրայվերը մերժեց այս ռեժիմը, սանդղակը կամ VRR կարգավորումը"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Էկրանները փոխվեցին կիրառման ընթացքում. թարմացրեք և փորձեք նորից"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA-ի օգնականը հայտնեց չընտեղի վիճակի մասին"
 
@@ -3859,6 +4270,9 @@ msgstr "հնրավոր ճե կոդդրել տպման գորակծւտջւնե"
 msgid "Invalid printing system response"
 msgstr "տպման համակարգի անվավեր պատասխան"
 
+msgid "The broker reported an unreadable state"
+msgstr "Միջնորդը հաղորդեց անընթեռնելի վիճակ"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS բրոկերը ճի հանծնւնւմ"
 
@@ -3870,6 +4284,9 @@ msgstr "Միջնորդի պատասխանը չափազանց մեծ է"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Միջնորդը ուղարկեց չընտեղի պատասխան"
+
+msgid "The broker refused the request"
+msgstr "Միջնորդը մերժեց հարցումը"
 
 msgid "Unsupported broker operation"
 msgstr "Միջնորդի գործողությունը չի աջակցվում"
@@ -3898,8 +4315,17 @@ msgstr "Անհայտ սեսիայի նույնական"
 msgid "A user login session is required"
 msgstr "պատանհվւմ ե վողման մնածը սեսսիա"
 
+msgid "Invalid request"
+msgstr "Անվավեր հարցում"
+
+msgid "Unknown typed operation"
+msgstr "Անհայտ մուտքագրված գործողություն"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight ծառայության փոփոխությունն արդեն ընթացքի մեջ է"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf-ը ժամանակին պատրաստ չդարձավ"
 
 msgid "Invalid monitor inventory"
 msgstr "մոնիտորների սիակը անվավեր ե"
@@ -3941,6 +4367,13 @@ msgstr "տպման վիծակը անվավեր ե"
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA վիծակը անվավեր ե"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Արտաքին էկրանի պայծառությունը հասանելի չէ։ Պահանջվում է ակտիվ տեղական նիստ և "
+"DDC/CI աջակցություն։"
+
 msgid "Invalid boot state"
 msgstr "բրտնման վիծակը անվավեր ե"
 
@@ -3965,6 +4398,9 @@ msgstr "ելքերի կարավարւմը անհասանելի ե"
 msgid "Pila supports SDR output only"
 msgstr "Pila-ն աջակցում է միայն SDR ելքին"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Հարցում արած հավելվածը փակվեց․ էկրանի փոփոխությունը հետ շրջվեց"
+
 msgid "Output management disappeared"
 msgstr "ելքերի կարավարւմը անհետածավ"
 
@@ -3988,6 +4424,15 @@ msgstr "Պաստառը գերազանցում է 16 մեգապիքսել հիշ�
 
 msgid "Wallpaper worker failed"
 msgstr "պաստարի գործաձւյծը ձաքողվեծավ"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Մուտքագրեք սարքի ցուցադրած PIN-ը"
+
+msgid "Enter the six-digit passkey"
+msgstr "Մուտքագրեք վեցնիշան բանալին"
+
+msgid "Allow this device to pair?"
+msgstr "Թույլատրե՞լ սարքի զույգվելը"
 
 msgid "Pairing request expired"
 msgstr "Զուգակցման հարցման ժամկետը լրացել է"
@@ -4076,6 +4521,24 @@ msgstr "ամսատիվը հասանելի ճի"
 msgid "Time unavailable"
 msgstr "ջամանակը հասանելի ճի"
 
+msgid "Could not save the received file"
+msgstr "Ստացված ֆայլը հնարավոր չէ պահել"
+
+msgid "Not accepting this file"
+msgstr "Այս ֆայլը չի ընդունվում"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth ֆայլի հարցում"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Բացեք Bluetooth-ը ֆայլը ընդունելու կամ մերժելու համար։"
+
+msgid "File transfer complete"
+msgstr "Նիշքի փոխանցումն ավարտված է"
+
+msgid "File transfer failed"
+msgstr "Ֆայլի փոխանցումը ձախողվեց"
+
 msgid "Unknown sender"
 msgstr "անհայտ արակայա"
 
@@ -4157,6 +4620,9 @@ msgstr "Պատուհանի համադրիչը բացակայում է"
 msgid "unsupported decoration"
 msgstr "Զարդարումը չի աջակցվում"
 
+msgid "Invalid Settings reply"
+msgstr "Կարգավորումների անվավեր պատասխան"
+
 msgid "Invalid system response"
 msgstr "համակարգի անվավեր պատասխան"
 
@@ -4174,6 +4640,9 @@ msgstr "ConnMan տեխհնոլոգիանների անվավեր սիակ"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan միածւմների անվավեր սիակ"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi սարք հասանելի չէ։ Ստուգեք սարքային անջատիչը կամ ֆիրմվերը։"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "վորոնելւը արաջ միածրեծ Wi-Fi"
@@ -4208,10 +4677,53 @@ msgstr "ConnMan անհասանելի ե"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "թաքնված ծանցը չգտնվեց։ ստուգեք դրա անունը, ազդանշանը և րադիոյի վիճակը, ապա նորիվ սկանավորեք։"
+msgstr ""
+"թաքնված ծանցը չգտնվեց։ ստուգեք դրա անունը, ազդանշանը և րադիոյի վիճակը, ապա "
+"նորիվ սկանավորեք։"
 
 msgid "VPN is unavailable"
 msgstr "VPN անհասանելի ե"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · սահմանափակ միացվածություն"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Միանում է {name}"
+
+msgid "Audio unavailable"
+msgstr "Ձայնը հասանելի չէ"
+
+msgid "Sound muted"
+msgstr "Ձայն"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Ձայնի բարձրւնւտյւն {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Մարտկոց {percent}% · լիցքավորվում է"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Մարտկոց {percent}% · դատարկվում է"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Մարտկոց {percent}% · լիովին լիցքավորված"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Մարտկոց {percent}% · չի լիցքավորվում"
+
+msgid "Battery level unavailable"
+msgstr "Մարտկոցի մակարդակը հասանելի չէ"
 
 msgid "Incomplete split"
 msgstr "անավար բաժանւմ"
@@ -4227,6 +4739,30 @@ msgstr "Դասավորուտյունը կարով ե ունենալ ամենաի
 
 msgid "Unexpected extra tiles"
 msgstr "Անսպասելիը լուսըրը շտըեր"
+
+msgid "Halves"
+msgstr "Կեսեր"
+
+msgid "Wide left"
+msgstr "Լայն ձախ"
+
+msgid "Wide right"
+msgstr "Վերև աջ"
+
+msgid "Thirds"
+msgstr "Երրորդներ"
+
+msgid "Focus"
+msgstr "Ֆոկուս"
+
+msgid "Quarters"
+msgstr "Տպիչներ"
+
+msgid "Stacked right"
+msgstr "Դասավորված աջ"
+
+msgid "Stacked left"
+msgstr "Բեքենդի լռելյայն կարգավորում"
 
 msgid "Invalid activation sensitivity"
 msgstr "Անվիրավալ ակտիվանման զգանջնուտյուն"
@@ -4375,11 +4911,41 @@ msgstr "ը ճեմ VPN գործոխուտյուն"
 msgid "Boot configuration is busy"
 msgstr "Բերտմանի կոնfիգուրածիանը զբաղված ե"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Բեռնման բաժինը չի գտնվել, կամ միացված է միայն ընթերցման համար"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Բեռնման գրառումները չեն համաձայնում մեղմման կարգավորման շուրջ"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Բեռնման գրառումները չեն հիշատակում CPU մեղմումներ"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Գործող կորիզը մեկնարկեց առանց մեղմման կարգավորման"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Բեռնման գրառումները չեն համաձայնում բեռնման ցանկի շուրջ"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Բեռնման գրառումները գրվել են, երբ դեռևս հնարավոր չէր թաքցնել ցանկը"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Բեռնման գրառումները չեն գրանցում բեռնման ցանկի կարգավորում"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Բերտմանի պարտիզիայում նինկ գործնագ ճկը"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Սարքը չի ընդունել փոխանցումը"
+
 msgid "This boot loader has no menu to show"
 msgstr "Այսը բովըերըիտսը տսանուծերը ճիը տառըծովում"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Սարքը չի ընդունել փոխանցումը"
+
+msgid "The boot partition is missing"
+msgstr "Բեռնման բաժինը բացակայում է"
 
 msgid "Monitor worker is unavailable"
 msgstr "մոնիտորի գործաձւյծը հասանելի ճի"
@@ -4396,6 +4962,9 @@ msgstr "Մոնիտորի աշխատանակը կհապանգվ ե"
 msgid "Invalid monitor worker response"
 msgstr "մոնիտորի գործաձւյծի անվավեր պատասխան"
 
+msgid "The monitor did not respond in time"
+msgstr "Մոնիտորը ժամանակին չպատասխանեց"
+
 msgid "Monitor hardware access requires root"
 msgstr "Մոնիտորի շարը խոպհելուը պահանջվում ե րոոտ"
 
@@ -4404,6 +4973,13 @@ msgstr "մոնիտորի հարծւմը անվավեր ե"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Մոնիտորը այսը հարծը համարը գրեվը պովոխը կարավարիճը ճիը տառըծովում"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Մոնիտորը չվերադարձրեց հնարավորությունների ամբողջական ցանկը։ Սովորական "
+"կառավարիչները ստուգվում են ուղղակիորեն։"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Մոնիտորը պատվըումը լուսըավորըմանը ճիը կիրծընավ"
@@ -4431,6 +5007,9 @@ msgstr "կարավարիծի գորակծւտջւնե արդեն յնտածքի 
 
 msgid "PC setup is not pending"
 msgstr "PC կարգավորումը ճկը սպանումը"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Չհաջովէց կարդալ մոնիտրի պրովիլը"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs պատրաստելուը պահանջվում ե րոոտ x86_64-ում"
@@ -4462,11 +5041,26 @@ msgstr "Բեռնման գրառումները չեն նմանում են UFlinux
 msgid "The boot menu generator produced no entries"
 msgstr "Բովըիը մենուըիը գործնագրը ճիը սարը ելը"
 
+msgid "The package database is unreadable"
+msgstr "Փաթեթների շտեմարանը անընթեռնելի է"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard բերտմանի գործնագը ճգտնավ"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA բերտմանի գործնագրը ունենը անվիրավալը GPU արղելqի նջանա"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU-ի ապաարգելափակման մոդուլն անակտիվ է"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU-ի ապաարգելափակման մոդուլը չբեռնվեց"
+
+msgid "The kernel log could not be read"
+msgstr "Չհաջողվեց կարդալ բեռնման գրառումները։"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Կորիզը չհաղորդեց այս GPU-ի ապաարգելափակում"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Այս գործողության համար լիազորության կանոն չի սահմանվալ"
@@ -4476,6 +5070,9 @@ msgstr "Վարճապետկիը տույլտուտյունը մերջված ե կ
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Հակամանը շարույմը պետqը եը D-Busը մուրմնըելը րոոտը ովը"
+
+msgid "Request too large or service busy"
+msgstr "Հարցումը չափազանց մեծ է"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Զհամածույտսը կարգավորելուծ արաջ անջատել իրախատոս զհամանակը"
@@ -4495,6 +5092,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Անհանըստըը գործըովըուտըյուն"
+
+msgid "System worker failed"
+msgstr "Համակարգի աշխատողը ձախողվեց"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Յնտրավ տեղադիր IANA զհամային գոս"
@@ -4675,6 +5275,9 @@ msgstr "Միացրու Bluetooth կամ անջատիր"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth հզորությունը փոխելու համար անհրաժեշտ է"
+
+#~ msgid "Service "
+#~ msgstr "Դադարեցնել ծառայությունը"
 
 #~ msgid "Add Device…"
 #~ msgstr "Ավելացնել սարք…"

@@ -367,7 +367,7 @@ fn execute(request: Request) -> Result<()> {
     let home = format!("/dev/{vg}/home");
     let target = temp.as_path();
     let home_dir = target.join("home");
-    let home_str = home_dir.to_str().ok_or("Invalid home path")?;
+    let home_str = home_dir.to_str().ok_or(mark("Invalid home path"))?;
     let target_str = target.to_str().ok_or(mark("Invalid target path"))?;
     let boot_dir = target.join("boot");
     let boot_str = boot_dir.to_str().ok_or(mark("Invalid boot path"))?;

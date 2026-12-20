@@ -613,6 +613,9 @@ msgstr "මෘදුකාංග"
 msgid "Graphics"
 msgstr "ග්‍රැෆික්ස්"
 
+msgid "Distribution"
+msgstr "ව්‍යාප්තිය"
+
 msgid "Distribution version"
 msgstr "ව්‍යාප්තියේ අනුවාදය"
 
@@ -1237,6 +1240,51 @@ msgstr "සෙවුම් සැකසීම්"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "කවුළු අවකාශ 0 සිට 128 පික්සල් දක්වා විය යුතුය"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth සේවා සෙවීම sdptool අවශ්‍ය වේ"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth උපාංගය තවදුරටත් ලබාගත නොහැක"
+
+msgid "Device did not advertise a control channel"
+msgstr "උපාංගය මෙම වෙනස තහවුරු කළේ නැත."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ලබාගත නොහැක"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ලබාගත නොහැක"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth උපාංගය තවදුරටත් ලබාගත නොහැක"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "උපාංගයේ ප්‍රතිචාරය සඳහා බලා සිටීම කල් ඉකුත් විය"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "හඳුනාගත් උපාංග ප්‍රතිචාරයක් නැත"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ලබාගත නොහැක"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth පාලනයට සහාය නොදක්වයි"
+
+msgid "Device control channel is busy"
+msgstr "උපාංග පාලන කාලය ඉක්මවා ගියේය"
+
+msgid "Could not connect to the device control channel"
+msgstr "උපාංගයේ පාලන නාලිකාවට සම්බන්ධ විය නොහැක"
+
+msgid "Timed out waiting for earbud status"
+msgstr "ඉයර්බඩ් තත්ත්වය සඳහා බලා සිටීම කල් ඉකුත් විය"
+
+msgid "No valid earbud status received"
+msgstr "ඉයර්බඩ් වල වලංගු තත්ත්වයක් ලැබුණේ නැත"
+
+msgid "Earbuds did not confirm the change"
+msgstr "උපාංගය මෙම වෙනස තහවුරු කළේ නැත."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1364,6 +1412,9 @@ msgstr "බූට් මෙනුව පෙන්වීම හෝ සඟවී�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu menu හෝ hidden තෝරන්න"
 
+msgid "Boot configuration has not been read yet"
+msgstr "බූට් වින්‍යාසය ව්‍යස්තයි"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "යළි අරඹන්න"
@@ -1373,6 +1424,9 @@ msgstr "වසා දමන්න"
 
 msgid "Cannot encode system operation"
 msgstr "පද්ධති මෙහෙයුම එන්කෝඩ් කළ නොහැක"
+
+msgid "Invalid system reply"
+msgstr "පද්ධතියේ වලංගු නොවන ප්‍රතිචාරය"
 
 msgid "This Computer"
 msgstr "මෙම පරිගණකය"
@@ -1410,14 +1464,23 @@ msgstr "OpenDocument ඉදිරිපත් කිරීම"
 msgid "Request too large"
 msgstr "ඉල්ලීම ඉතා විශාලය"
 
+msgid "Invalid typed system request"
+msgstr "වලංගු නොවන ටයිප් කළ පද්ධති ඉල්ලීම"
+
 msgid "Missing value"
 msgstr "අතුරුදහන් වූ අගය"
+
+msgid "Invalid value"
+msgstr "වලංගු නොවන අගය"
 
 msgid "Choose on or off"
 msgstr "ක්‍රියාත්මක/අක්‍රිය ලෙස තෝරන්න"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth උපාංග මාර්ගයක් දක්වන්න"
+
+msgid "Invalid state"
+msgstr "වලංගු නොවන තත්ත්වය"
 
 msgid "Missing control"
 msgstr "අතුරුදහන් වූ පාලනය"
@@ -1438,6 +1501,9 @@ msgstr "භාවිතය: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "භාවිතය: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "වලංගු නොවන ටයිප් කළ ඉල්ලීම"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1451,6 +1517,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "පරිශීලක D-Bus සැසියක් ලබා ගත නොහැක"
+
+msgid "Applications could not be loaded"
+msgstr "යෙදුම් පැටවිය නොහැකි විය"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3280,8 +3349,14 @@ msgstr "මූලාශ්‍රය අඩු මතක පූර්ව දර�
 msgid "Unsupported capture format"
 msgstr "නොසහෝලිත ග්‍රහණ ආකෘතිය"
 
+msgid "Capture stopped"
+msgstr "ග්‍රහණය නතර විය"
+
 msgid "Cannot allocate capture buffer"
 msgstr "ග්‍රහණ බෆරය වෙන් කර ගත නොහැක"
+
+msgid "Capture failed"
+msgstr "ග්‍රහණය අසාර්ථක විය"
 
 msgid "Cannot map capture buffer"
 msgstr "ග්‍රහණ බෆරය සිතියම්ගත කළ නොහැක"
@@ -3343,9 +3418,6 @@ msgstr "කාර්ය පුවරුවට පිහිටුවන්න"
 
 msgid "Open containing folder"
 msgstr "අඩංගු ෆෝල්ඩරය විවෘත කරන්න"
-
-msgid "Applications could not be loaded"
-msgstr "යෙදුම් පැටවිය නොහැකි විය"
 
 msgid "Searching…"
 msgstr "සොයමින්…"
@@ -3424,6 +3496,21 @@ msgstr "සෙෂන් කළමනාකරු ලබා ගත නොහැ�
 msgid "Action could not be completed"
 msgstr "ක්‍රියාව අවසන් කළ නොහැකි විය"
 
+msgid "Bass Up"
+msgstr "බේස් ඉහළට"
+
+msgid "Bass Off"
+msgstr "බේස් අක්‍රියයි"
+
+msgid "Voice"
+msgstr "හඬ"
+
+msgid "Heavy"
+msgstr "බර"
+
+msgid "Classic"
+msgstr "සම්භාව්‍ය"
+
 msgid "Invalid address"
 msgstr "ලිපිනය වලංගු නොවේ"
 
@@ -3436,6 +3523,63 @@ msgstr "ගැළපෙන Samsung පණිවිඩයක් නැත"
 msgid "No recognized device response"
 msgstr "හඳුනාගත් උපාංග ප්‍රතිචාරයක් නැත"
 
+msgid "Left"
+msgstr "වම"
+
+msgid "Right"
+msgstr "දකුණ"
+
+msgid "Case"
+msgstr "කේස්"
+
+msgid "Bass boost"
+msgstr "බේස් වැඩිකිරීම"
+
+msgid "Smooth"
+msgstr "මෘදු"
+
+msgid "Clear"
+msgstr "පැහැදිලි"
+
+msgid "Treble boost"
+msgstr "ඉහළ සංඛ්‍යාත වැඩිකිරීම"
+
+msgid "Custom"
+msgstr "අභිරුචි"
+
+msgid "Noise control with one earbud"
+msgstr "කන්හෙළි එකකින් ශෝර පාලනය"
+
+msgid "Ambient level"
+msgstr "පරිසර මට්ටම"
+
+msgid "Voice detect"
+msgstr "හඬ හඳුනාගැනීම"
+
+msgid "Resume after"
+msgstr "පසුව දිගටම"
+
+msgid "Pause when removed"
+msgstr "ඉවත් කළ විට නවතන්න"
+
+msgid "Siren detection"
+msgstr "සිරෙන් හඳුනාගැනීම"
+
+msgid "Ambient sound during calls"
+msgstr "කතාබස් අතර පරිසර ශබ්දය"
+
+msgid "Calls"
+msgstr "කතාබස්"
+
+msgid "Seamless connection"
+msgstr "නිරවුල් සම්බන්ධතාවය"
+
+msgid "General"
+msgstr "සාමාන්‍ය"
+
+msgid "Neck stretch reminder"
+msgstr "බෙල්ල දිගුකිරීම සිහිකිරීම"
+
 msgid "Firmware"
 msgstr "අන්තස්ථ දෘඪාංගය"
 
@@ -3447,6 +3591,9 @@ msgstr "විධානයට සහාය නොදක්වයි"
 
 msgid "Unsupported value"
 msgstr "සහාය නොදක්වන අගය"
+
+msgid "Sound through"
+msgstr "හඬ මාධ්‍යය"
 
 msgid "Battery read rejected"
 msgstr "බැටරි කියවීම ප්‍රතික්ෂේප විය"
@@ -3463,14 +3610,65 @@ msgstr "පරිසර"
 msgid "Active noise filter"
 msgstr "ක්‍රියාකාරී ශබ්ද පෙරහන"
 
+msgid "Earbud battery"
+msgstr "කන්හෙළි බැටරිය"
+
 msgid "earbud"
 msgstr "ඉයර්බඩ්"
 
 msgid "Unknown codec"
 msgstr "නොදන්නා කෝඩෙක් එකකි"
 
+msgid "Automatic ear detection"
+msgstr "කන ස්වයංක්‍රීය හඳුනාගැනීම"
+
+msgid "Noise control with one AirPod"
+msgstr "AirPod එකකින් ශෝර පාලනය"
+
+msgid "Swipe to change volume"
+msgstr "හඬ පරිමාව වෙනස් කිරීමට ඇදගන්න"
+
+msgid "Personalized volume"
+msgstr "පුද්ගලික හඬ පරිමාව"
+
+msgid "Conversation awareness"
+msgstr "කථාබස් දැනුවත්භාවය"
+
+msgid "Adaptive"
+msgstr "අන"
+
 msgid "Noise control"
 msgstr "ශබ්ද පාලනය"
+
+msgid "Press speed"
+msgstr "පීඩන වේගය"
+
+msgid "Default"
+msgstr "පෙරනිමි"
+
+msgid "Slower"
+msgstr "සෙමින්"
+
+msgid "Slowest"
+msgstr "සෙමින්ම"
+
+msgid "Hold duration"
+msgstr "තබාගැනීමේ කාලය"
+
+msgid "Shorter"
+msgstr "කෙටි"
+
+msgid "Shortest"
+msgstr "කෙටිම"
+
+msgid "Swipe length"
+msgstr "ස්වයිප් දිග"
+
+msgid "Longer"
+msgstr "දිගු"
+
+msgid "Longest"
+msgstr "වඩාත්ම දිගු"
 
 msgid "Adaptive reduction"
 msgstr "අනුවර්තී අඩු කිරීම"
@@ -3481,11 +3679,83 @@ msgstr "සහාය නොදක්වන සැකසුම"
 msgid "Unknown control"
 msgstr "නොදන්නා පාලනය"
 
+msgid "Quiet"
+msgstr "නිහතමානී"
+
+msgid "Aware"
+msgstr "සැලකිලිමත්"
+
 msgid "Listening mode"
 msgstr "සවන්දීමේ ප්‍රකාරය"
 
+msgid "Never"
+msgstr "කිසි විටෙකත්"
+
+msgid "1 hour"
+msgstr "1 පැය"
+
+msgid "Still"
+msgstr "ස්ථාවර"
+
+msgid "Voice prompts"
+msgstr "හඬ උපදෙස්"
+
+msgid "Standby timer"
+msgstr "නිශ්චල ටයිමරය"
+
+msgid "Multipoint"
+msgstr "බහු-ලක්ෂ්‍ය"
+
+msgid "Immersive audio"
+msgstr "ගිලිනෙන ශ්‍රව්‍යය"
+
+msgid "Touch controls"
+msgstr "ස්පර්ශ පාලක"
+
+msgid "Single pinch"
+msgstr "එක් ඔබීමක්"
+
+msgid "Double pinch"
+msgstr "ද්විත්ව පීඩනය"
+
+msgid "Triple pinch"
+msgstr "තුන්වන පීඩනය"
+
+msgid "Pinch and hold"
+msgstr "ඔබා තබාගන්න"
+
+msgid "Double pinch during calls"
+msgstr "කතාබස් අතර ද්විත්ව පීඩනය"
+
+msgid "Hold during calls"
+msgstr "කතාබස් අතර තබාගන්න"
+
+msgid "Volume swipe"
+msgstr "පරිමාණ ස්වයිප්"
+
+msgid "Gestures"
+msgstr "අंगුලික"
+
+msgid "360 audio"
+msgstr "360 ශ්‍රව්‍ය"
+
+msgid "Head tracking"
+msgstr "හිස ට්‍රැකිං"
+
+msgid "Voice boost"
+msgstr "හඬ වැඩිකිරීම"
+
+msgid "Volume normalization"
+msgstr "පරිමාණ සාමාන්‍යකරණය"
+
 msgid "Ear tip fit"
 msgstr "කන් කෙළ ගැලපීම"
+
+msgid "Left fit"
+msgstr "වම ගැලපීම"
+
+msgid "Right fit"
+msgstr "දකුණ ගැලපීම"
 
 msgid "Adjust tip"
 msgstr "කෙළ සකසන්න"
@@ -3496,8 +3766,20 @@ msgstr "හොඳ"
 msgid "Test failed"
 msgstr "පරීක්ෂාව අසාර්ථකයි"
 
+msgid "Ring briefly"
+msgstr "කෙටි නාදය"
+
+msgid "Stop"
+msgstr "නවත්වන්න"
+
 msgid "Find earbuds"
 msgstr "ඉයර්බඩ් සොයන්න"
+
+msgid "Low latency"
+msgstr "අඩු ප්‍රමාදය"
+
+msgid "Spatial audio"
+msgstr "අවකාශ ශ්‍රව්‍ය"
 
 msgid "Malformed GATT tree"
 msgstr "GATT ගස් ව්‍යුහය වලංගු නොවේ"
@@ -3547,6 +3829,15 @@ msgstr "ඔරලෝසු බැටරිය"
 msgid "Speaker battery"
 msgstr "කථක බැටරිය"
 
+msgid "Main"
+msgstr "ප්‍රධාන"
+
+msgid "Bass Boost"
+msgstr "බේස් වැඩි කිරීම"
+
+msgid "Flat"
+msgstr "හարිත"
+
 msgid "Unknown preset"
 msgstr "නොදන්නා පෙරසැකසුම"
 
@@ -3556,11 +3847,23 @@ msgstr "සමකරණය"
 msgid "Supported"
 msgstr "සහාය දක්වයි"
 
+msgid "Ring"
+msgstr "නාද කරන්න"
+
 msgid "Find device"
 msgstr "උපාංගය සොයන්න"
 
+msgid "Sync"
+msgstr "සමමුහුර්ත කරන්න"
+
 msgid "Watch time"
 msgstr "ඔරලෝසු කාලය"
+
+msgid "Model"
+msgstr "ආකෘතිය"
+
+msgid "Manufacturer"
+msgstr "නිෂ්පාදකයා"
 
 msgid "HID++ request timed out"
 msgstr "HID++ ඉල්ලීමේ කාලය ඉකුත් විය"
@@ -3580,6 +3883,12 @@ msgstr "DPI ප්‍රතික්ෂේප විය"
 msgid "Pointer DPI"
 msgstr "දර්ශක DPI"
 
+msgid "Middle"
+msgstr "මැද"
+
+msgid "Forward"
+msgstr "ඉදිරියට"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Unavailable mapping"
 msgstr "සිතියම්ගත කිරීම ලබාගත නොහැක"
@@ -3587,11 +3896,78 @@ msgstr "සිතියම්ගත කිරීම ලබාගත නොහැ
 msgid "Unsupported mapping"
 msgstr "සහාය නොදක්වන සිතියම්ගත කිරීම"
 
+msgid "Mouse buttons"
+msgstr "මූසික බොත්තම්"
+
+msgid "High-resolution scrolling"
+msgstr "ඉහළ-රෙසෝලියුෂන් අනුචලනය"
+
+msgid "Horizontal scrolling"
+msgstr "තිරස් අනුචලනය"
+
+msgid "Multi-touch"
+msgstr "බහු-ස්පර්ශ"
+
+msgid "Pressure"
+msgstr "පීඩනය"
+
+msgid "Volume keys"
+msgstr "පරිමාණ බොත්තම්"
+
+msgid "Playback keys"
+msgstr "ධ්වනි යතුරු"
+
+msgid "Side buttons"
+msgstr "පැති බොත්තම්"
+
+msgid "Guide button"
+msgstr "මාර්ගෝපදේශ බොත්තම"
+
+msgid "Stick clicks"
+msgstr "ස්ටික් ස්පර්ශ"
+
+msgid "D-pad"
+msgstr "D-පෑඩ්"
+
+msgid "Analog triggers"
+msgstr "ඇනලොග් උත්තේජක"
+
+msgid "Test"
+msgstr "පරීක්ෂාව"
+
 msgid "Vibration"
 msgstr "කම්පනය"
 
+msgid "Axis sample"
+msgstr "අක්ෂ නියැදිය"
+
 msgid "Input features"
 msgstr "නිවේශ විශේෂාංග"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "නිල්"
+
+msgid "Mint"
+msgstr "පුදිං"
+
+msgid "Purple"
+msgstr "දම්"
+
+msgid "Amber"
+msgstr "ඇම්බර්"
+
+msgid "Red"
+msgstr "රතු"
+
+msgid "Release"
+msgstr "හරින්න"
+
+msgid "Light"
+msgstr "එළිය"
+
+msgid "Firm"
+msgstr "දෘඪ"
 
 msgid "Unsupported color"
 msgstr "සහාය නොදක්වන වර්ණය"
@@ -3608,11 +3984,17 @@ msgstr "එළියම් තීරුව සකසන්න"
 msgid "Set trigger resistance"
 msgstr "ට්‍රිගර ප්‍රතිරෝධය සකසන්න"
 
+msgid "Controller"
+msgstr "පාලකය"
+
 msgid "Invalid button order"
 msgstr "බොත්තම් අනුපිළිවෙළ වලංගු නොවේ"
 
 msgid "No buttons"
 msgstr "බොත්තම් නැත"
+
+msgid "Swap"
+msgstr "මාරු කරන්න"
 
 msgid "South and east buttons"
 msgstr "දකුණු සහ නැඟෙනහිර බොත්තම්"
@@ -3625,6 +4007,9 @@ msgstr "මධ්‍යගත කිරීමට පෙර ස්ටික් �
 
 msgid "Release sticks first"
 msgstr "මුලින් ස්ටික් නිදහස් කරන්න"
+
+msgid "Linux joystick applications"
+msgstr "Linux joystick යෙදුම්"
 
 msgid "Cipher allocation failed"
 msgstr "Cipher සඳහා මතකය වෙන් කළ නොහැක"
@@ -3662,8 +4047,17 @@ msgstr "ශ්‍රව්‍ය සිදුවීම් ලූපය අරඹ
 msgid "Cannot initialize audio client"
 msgstr "ශ්‍රව්‍ය සේවා ග්‍රාහකයා අරඹා ගත නොහැක"
 
+msgid "Audio connection failed"
+msgstr "ශ්‍රව්‍ය සම්බන්ධතාවය අසාර්ථකයි"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "ශ්‍රව්‍ය සේවා මූර්තිය මෙම වෙනස පිළිගත්තේ නැත"
+
+msgid "No default audio input"
+msgstr "පෙරනිමි ශ්‍රව්‍ය ආදානයක් නැත"
+
+msgid "No default audio output"
+msgstr "පෙරනිමි ශ්‍රව්‍ය ප්‍රතිදානයක් නැත"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire ශ්‍රව්‍ය ලබාගත නොහැක"
@@ -3704,12 +4098,21 @@ msgstr "ගැළපෙන ශ්‍රව්‍ය උපාංගයක් න
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ වස්තු ලැයිස්තුව වලංගු නොවේ"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth බැටරි අඩුයි"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth උපාංගය"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth අක්‍රියයි"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "ස්කෑන් කිරීමට පෙර Bluetooth ක්‍රියාත්මක කරන්න"
+
+msgid "Scan cancelled"
+msgstr "පරීක්ෂාව අවලංගුයි"
 
 msgid "No pending pairing"
 msgstr "පොරොත්තුවෙන් සිටින යුගලනයක් නැත"
@@ -3807,6 +4210,15 @@ msgstr "තිර ප්‍රකාරය අතුරුදහන් විය
 msgid "Invalid display orientation"
 msgstr "තිරයේ වැරදි දිශානතිය"
 
+msgid "Output management ended"
+msgstr "ප්‍රතිදාන කළමනාකරණය අවසන්"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "දර්ශන ධාවකය මෙම ප්‍රකාරය, පරිමාණය හෝ VRR සැකසුම ප්‍රතික්ෂේප කළේය"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "යොදවන අතරතුර තිර වෙනස් විය; නවීකරණය කර නැවත උත්සාහ කරන්න"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA උපකාරකය කියවිය නොහැකි තත්‍තවයක් වාර්තා කළ"
 
@@ -3825,6 +4237,9 @@ msgstr "මුද්‍රණ මෙහෙයුම එන්කෝඩ් කළ
 msgid "Invalid printing system response"
 msgstr "මුද්‍රණ පද්ධති ප්‍රතිචාරය වලංගු නොවේ"
 
+msgid "The broker reported an unreadable state"
+msgstr "බ්‍රෝකර් කියවිය නොහැකි තත්ත්වයක් වාර්තා කළේය"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS නියෝජිතයා වෙත ළඟා විය නොහැක"
 
@@ -3836,6 +4251,9 @@ msgstr "බ්‍රෝකර්ගේ පිළිතුර ඉතා විශ
 
 msgid "The broker sent an unreadable reply"
 msgstr "බ්‍රෝකර් කියවිය නොහැකි පිළිතුරක් යවා ඇත"
+
+msgid "The broker refused the request"
+msgstr "බ්‍රෝකර් ඉල්ලීම ප්‍රතික්ෂේප කළේය"
 
 msgid "Unsupported broker operation"
 msgstr "බ්‍රෝකර් මෙහෙයුමට සහාය නොදක්වයි"
@@ -3864,8 +4282,17 @@ msgstr "නොදන්නා සැසි හැඳුනුම්පත"
 msgid "A user login session is required"
 msgstr "පරිශීලක පිවිසුම් සැසියක් අවශ්‍ය ය"
 
+msgid "Invalid request"
+msgstr "වලංගු නොවන ඉල්ලීම"
+
+msgid "Unknown typed operation"
+msgstr "නොදන්නා ටයිප් කළ මෙහෙයුම"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight සේවාවේ වෙනසක් දැනටමත් සිදුවෙමින් පවතී"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf කාලයට සූදානම් නොවීය"
 
 msgid "Invalid monitor inventory"
 msgstr "නිරීක්ෂක ලැයිස්තුව වලංගු නොවේ"
@@ -3906,6 +4333,11 @@ msgstr "මුද්‍රණ තත්ත්වය වලංගු නොවේ
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA තත්ත්වය වලංගු නොවේ"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr "බාහිර තිරයේ දීප්තිය ලබා ගත නොහැක. ක්‍රියාකාරී ස්ථානීය සැසියක් සහ DDC/CI සහාය අවශ්‍යයි."
+
 msgid "Invalid boot state"
 msgstr "බූට් තත්ත්වය වලංගු නොවේ"
 
@@ -3930,6 +4362,9 @@ msgstr "ප්‍රතිදාන කළමනාකරණය ලබාගත 
 msgid "Pila supports SDR output only"
 msgstr "Pila සහාය දක්වන්නේ SDR ප්‍රතිදානයට පමණි"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "ඉල්ලූ යෙදුම වැහිණි; තිර වෙනස ආපසු හැරවිණි"
+
 msgid "Output management disappeared"
 msgstr "ප්‍රතිදාන කළමනාකරණය අතුරුදහන් විය"
 
@@ -3953,6 +4388,15 @@ msgstr "බිතුපත මෙගාපික්සල් 16ක මතක ස
 
 msgid "Wallpaper worker failed"
 msgstr "බිතුපත් කාරකය අසාර්ථක විය"
+
+msgid "Enter the PIN shown on the device"
+msgstr "උපාංගයේ පෙන්වන PIN අතුල්ලන්න"
+
+msgid "Enter the six-digit passkey"
+msgstr "අංක 6 දිගු මුල් පදය ඇතුළත් කරන්න"
+
+msgid "Allow this device to pair?"
+msgstr "මෙම උපාංගය යුගලනයට ඉඩ දෙන්නද?"
 
 msgid "Pairing request expired"
 msgstr "යුගලන ඉල්ලීමේ කාලය ඉකුත් විය"
@@ -4041,6 +4485,25 @@ msgstr "දිනය ලබාගත නොහැක"
 msgid "Time unavailable"
 msgstr "වේලාව ලබාගත නොහැක"
 
+msgid "Could not save the received file"
+msgstr "ලැබුණු ගොනුව සුරැකිය නොහැක"
+
+msgid "Not accepting this file"
+msgstr "මෙම ගොනුව පිළිගනු නොලැබේ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "Bluetooth ගොනු ඉල්ලීම"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "ගොනුව පිළිගැනීමට හෝ ප්‍රතික්ෂේප කිරීමට Bluetooth විවෘත කරන්න."
+
+msgid "File transfer complete"
+msgstr "ගොනු මාරු කිරීම සම්පූර්ණයි"
+
+msgid "File transfer failed"
+msgstr "ගොනු මාරු කිරීම අසාර්ථකයි"
+
 msgid "Unknown sender"
 msgstr "නොදන්නා යවන්නා"
 
@@ -4122,6 +4585,9 @@ msgstr "කවුළු ගැළපුම නොමැත"
 msgid "unsupported decoration"
 msgstr "සැරසිලි සඳහා සහාය නොදක්වයි"
 
+msgid "Invalid Settings reply"
+msgstr "Settings වලංගු නොවන ප්‍රතිචාරය"
+
 msgid "Invalid system response"
 msgstr "පද්ධති ප්‍රතිචාරය වලංගු නොවේ"
 
@@ -4139,6 +4605,9 @@ msgstr "ConnMan තාක්ෂණ ලැයිස්තුව වලංගු �
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan සම්බන්ධතා ලැයිස්තුව වලංගු නොවේ"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi උපාංගයක් නොමැත. දෘඩාංග ස්විචය හෝ firmware පරීක්ෂා කරන්න."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "ස්කෑන් කිරීමට පෙර Wi-Fi ක්‍රියාත්මක කරන්න"
@@ -4173,10 +4642,54 @@ msgstr "ConnMan ලබාගත නොහැක"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "සඟවා ඇති ජාලය සොයා ගත නොහැකි විය. එහි නම, සංඥාව සහ රේඩියෝ තත්‍තවය පරීක්ෂා කර, නැවත ස්කෑන් කරන්න."
+msgstr ""
+"සඟවා ඇති ජාලය සොයා ගත නොහැකි විය. එහි නම, සංඥාව සහ රේඩියෝ තත්‍තවය පරීක්ෂා කර, නැවත "
+"ස්කෑන් කරන්න."
 
 msgid "VPN is unavailable"
 msgstr "VPN ලබාගත නොහැක"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · සීමිත සම්බන්ධතාව"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} වෙත සම්බන්ධ වෙමින්"
+
+msgid "Audio unavailable"
+msgstr "ශ්‍රව්‍ය නොමැත"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "ශබ්දය"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "හඬ පරිමාව {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "බැටරිය {percent}% · ආරෝපණය වෙමින්"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "බැටරිය {percent}% · විසර්ජනය වෙමින්"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "බැටරිය {percent}% · සම්පූර්ණයෙන් ආරෝපිතයි"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "බැටරිය {percent}% · ආරෝපණය නොවේ"
+
+msgid "Battery level unavailable"
+msgstr "බැටරි මට්ටම නොමැත"
 
 msgid "Incomplete split"
 msgstr "අසම්පූර්ණ බෙදීම"
@@ -4192,6 +4705,30 @@ msgstr "එක් පිරිසැලැස්මක උපරිමයෙන�
 
 msgid "Unexpected extra tiles"
 msgstr "අනපේක්ෂිත අතිරේක ටයිල්"
+
+msgid "Halves"
+msgstr "කොටස් දෙක"
+
+msgid "Wide left"
+msgstr "වමට පළල්"
+
+msgid "Wide right"
+msgstr "ඉහළ දකුණ"
+
+msgid "Thirds"
+msgstr "කොටස් තුන"
+
+msgid "Focus"
+msgstr "අවධානය"
+
+msgid "Quarters"
+msgstr "මුද්‍රණ යන්ත්‍ර"
+
+msgid "Stacked right"
+msgstr "දකුණට රාශි කළ"
+
+msgid "Stacked left"
+msgstr "බැකෙන්ඩ් මූලික සැකසුම"
 
 msgid "Invalid activation sensitivity"
 msgstr "වැරදි සක්‍රීයකරණ සංවේදීතාවක්"
@@ -4340,11 +4877,41 @@ msgstr "මෙය VPN ක්‍රියාවක් නොවේ"
 msgid "Boot configuration is busy"
 msgstr "බූට් වින්‍යාසය ව්‍යස්තයි"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "බූට් කොටස හමු නොවීය, නැතහොත් එය කියවීමට-පමණක් සවන්දවා ඇත"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "බූට් ප්‍රවේශයන් ශමන සැකසුම ගැන එකඟ නැත"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "බූට් ප්‍රවේශයන් CPU ශමන සඳහන් නොකරයි"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "ක්‍රියාත්මක වන කර්නලය ආශ්වාස සැකසුමකින් තොරව ආරම්භ විය"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "බූට් ප්‍රවේශයන් බූට් මෙනුව ගැන එකඟ නැත"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "මෙනුව සඟවා ගැනීමට පෙර බූට් ඇතුළත් ලියන ලදී"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "බූට් ප්‍රවේශයන් බූට් මෙනු සැකසුම සටහන් නොකරයි"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "බූට් කොටසේ බූට් ප්‍රවේශ හමු නොවීය"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "උපාංගය මාරුව පිළිගත්තේ නැත"
+
 msgid "This boot loader has no menu to show"
 msgstr "මෙම බූට් පූරකයට පෙන්වීමට මෙනුවක් නැත"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "උපාංගය මාරුව පිළිගත්තේ නැත"
+
+msgid "The boot partition is missing"
+msgstr "බූට් කොටස නැත"
 
 msgid "Monitor worker is unavailable"
 msgstr "නිරීක්ෂක කාරකය ලබාගත නොහැක"
@@ -4361,6 +4928,9 @@ msgstr "නිරීක්ෂක සේවකය අසාර්ථක විය
 msgid "Invalid monitor worker response"
 msgstr "නිරීක්ෂක කාරක ප්‍රතිචාරය වලංගු නොවේ"
 
+msgid "The monitor did not respond in time"
+msgstr "නිරීක්ෂකය කාලයට ප්‍රතිචාර දැක්වූයේ නැත"
+
 msgid "Monitor hardware access requires root"
 msgstr "නිරීක්ෂක දෘඩාංග ප්‍රවේශයට root අවශ්‍යයි"
 
@@ -4369,6 +4939,11 @@ msgstr "නිරීක්ෂක ඉල්ලීම වලංගු නොවේ
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "නිරීක්ෂකය වැරදි දීප්ති පරාසයක් ලබා දුන්නේය"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "තිරය සම්පූර්ණ හැකියා ලැයිස්තුවක් ආපසු නොලැබීය. සාමාන්‍ය පාලක සෘජුව පරීක්ෂා කෙරේ."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "නිරීක්ෂකය මෙම අංගය සඳහා ලිවිය හැකි පාලකයක් හෙළි නොකරයි"
@@ -4396,6 +4971,9 @@ msgstr "රියකරු මෙහෙයුමක් දැනටමත් ක
 
 msgid "PC setup is not pending"
 msgstr "පරිගණක සකස් කිරීම පොරොත්තුවෙන් නැත"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "මොනිටර පැතිකඩ කියවිය නොහැකි විය"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 හි NVIDIA initramfs සූදානම් කිරීමට root අවශ්‍යයි"
@@ -4427,11 +5005,26 @@ msgstr "ආරම්භක ඇතුළත් කිරීම් UFlinux සැ�
 msgid "The boot menu generator produced no entries"
 msgstr "බූට් මෙනු උත්පාදකය ප්‍රවේශ නිපදවා නැත"
 
+msgid "The package database is unreadable"
+msgstr "පැකේජ දත්ත සමුදාය කියවිය නොහැක"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard බූට් ප්‍රවේශය හමු නොවීය"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA බූට් ප්‍රවේශවල වැරදි GPU අගුළුදීම ඉලක්කයක් ඇත"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU අගුළුහැරීමේ පොඩිකෑල්ල අක්‍රියයි"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU අගුළුහැරීමේ මොඩියුලය පූරණය විය නැත"
+
+msgid "The kernel log could not be read"
+msgstr "ආරම්භක ඇතුළත් කිරීම් කියවිය නොහැකි විය."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "මෙම GPU සඳහා කර්නලය අගුළුහැරීමක් වාර්තා කළේ නැත"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "මෙම මෙහෙයුම සඳහා බලය නියමයක් නිර්වචනය කර නැත"
@@ -4441,6 +5034,9 @@ msgstr "පරිපාලක බලය ලබාදීම ප්‍රතික
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "පද්ධති සේවාව root ලෙස D-Bus මගින් සක්‍රීය විය යුතුය"
+
+msgid "Request too large or service busy"
+msgstr "ඉල්ලීම ඉතා විශාලය"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "ඔරලෝසුව සකස් කිරීමට පෙර ස්වයංක්‍රීය කාලය අක්‍රීය කරන්න"
@@ -4460,6 +5056,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "නොදන්නා මෙහෙයුම"
+
+msgid "System worker failed"
+msgstr "පද්ධති සේවකයා අසාර්ථකයි"
 
 msgid "Choose an installed IANA timezone"
 msgstr "ස්ථාපිත IANA වේලා කලාපයක් තෝරන්න"
@@ -4633,6 +5232,9 @@ msgstr "Bluetooth සක්‍රීය හෝ අක්‍රීය කරන�
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth බලය වෙනස් කිරීමට අවසරය අවශ්‍ය වේ"
+
+#~ msgid "Service "
+#~ msgstr "සේවාව නතර කරන්න"
 
 #~ msgid "Add Device…"
 #~ msgstr "උපාංගයක් එක් කරන්න…"

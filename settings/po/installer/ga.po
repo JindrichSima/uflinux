@@ -73,6 +73,9 @@ msgstr "Níl athróirí UEFI ar fáil"
 msgid "Preparing storage"
 msgstr "Ag ullmhú stórála"
 
+msgid "Invalid home path"
+msgstr "Conair bhaile neamhbhailí"
+
 msgid "Invalid target path"
 msgstr "Conair sprioc neamhbhailí"
 
@@ -233,6 +236,9 @@ msgstr "Focal faire neamhbhailí"
 
 msgid "Could not inspect disks."
 msgstr "Níorbh fhéidir na dioscanna a scrúdú."
+
+msgid "Incompatible installer backend"
+msgstr "Cúlcheann neamh-chomhoiriúnach an tSuiteálaí"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Theip ar an suiteáil. B'fhéidir nach bhfuil an sprioc iomlán."
@@ -987,6 +993,9 @@ msgstr ""
 "Tar éis sábháilte, scan agus ceangail ag baint úsáide as an liosta ceangal. "
 "Bainfidh ConnMan úsáid as an gceangal; léann iwd an phróifíl chosanta."
 
+msgid "Invalid Settings reply"
+msgstr "Freagra neamhbhailí ó Socruithe"
+
 msgid "Cannot encode system operation"
 msgstr "Ní féidir an chumraíocht a léamh"
 
@@ -1007,6 +1016,10 @@ msgstr "Liosta ceangal VPN neamhbhailí"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Liosta ceangal VPN neamhbhailí"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Níl aon ghléis Wi-Fi ar fáil. Seiceáil an lasc crua-earraí nó an firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Cuir Wi-Fi ar siúl sula ndéanann tú scanadh"
@@ -1038,6 +1051,51 @@ msgstr "Níl mód inúsáidthe ag aon taispeáint ceangailte"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ní mór d'bearnaí fuinneoga a bheith idir 0 agus 128 picteilín"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Teastaíonn sdptool chun seirbhísí Bluetooth a chuardach"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Níl an gléas Bluetooth ar fáil a thuilleadh"
+
+msgid "Device did not advertise a control channel"
+msgstr "Níor dhearbh an gléas an t-athrú."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Níl Bluetooth ar fáil"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Níl Bluetooth ar fáil"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Níl an gléas Bluetooth ar fáil a thuilleadh"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Thar am ag fanacht le freagra na gléise"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ní bhfuarthas freagra gléis a aithníodh"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Níl Bluetooth ar fáil"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Rialú Bluetooth nach dtacaítear leis"
+
+msgid "Device control channel is busy"
+msgstr "Chuaigh rialtáin an ghléis thar am"
+
+msgid "Could not connect to the device control channel"
+msgstr "Níorbh fhéidir ceangal le cainéal rialaithe an ghléis"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Thar am ag fanacht le stádas na gcluasán"
+
+msgid "No valid earbud status received"
+msgstr "Níor fuarthas stádas bailí na gcluasán"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Níor dhearbh an gléas an t-athrú."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Roghnaigh sábháil fuinnimh, cothromaithe nó feidhmíocht"
 
@@ -1050,16 +1108,65 @@ msgstr "Roghnaigh taispeáin nó folaigh don roghchlár tosaithe"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Roghnaigh boot_menu menu nó hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Tá cumraíocht tosaithe gnóthach"
+
 msgid "ConnMan unavailable"
 msgstr "Níl Wolf ar fáil"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Níor aimsíodh an líonra folaithe. Seiceáil a ainm, a chomhartha agus staid an raidió, ansin déan scanadh arís."
+msgstr ""
+"Níor aimsíodh an líonra folaithe. Seiceáil a ainm, a chomhartha agus staid "
+"an raidió, ansin déan scanadh arís."
 
 msgid "VPN is unavailable"
 msgstr "Níl an fhuaim ar fáil"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · nascacht theoranta"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Ag nascadh le {name}"
+
+msgid "Audio unavailable"
+msgstr "Níl fuaime ar fáil"
+
+msgid "Sound muted"
+msgstr "Fuaim"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Airde {volume}%"
+
+msgid "External power"
+msgstr "Cumhacht sheachtrach"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Ceallán {percent}% · á luchtú"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Ceallán {percent}% · á dhíluchtú"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Ceallán {percent}% · luchtaithe go hiomlán"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Ceallán {percent}% · gan luchtú"
+
+msgid "Battery level unavailable"
+msgstr "Níl leibhéal na cealláin ar fáil"
 
 msgid "Incomplete split"
 msgstr "Scoilteadh neamhiomlán"
@@ -1075,6 +1182,30 @@ msgstr "Is féidir suas le 12 tleac a bheith i leagan amach"
 
 msgid "Unexpected extra tiles"
 msgstr "Tleata breise gan choinne"
+
+msgid "Halves"
+msgstr "Leathanna"
+
+msgid "Wide left"
+msgstr "Leathan ar chlé"
+
+msgid "Wide right"
+msgstr "Barr deas"
+
+msgid "Thirds"
+msgstr "Triúin"
+
+msgid "Focus"
+msgstr "Fócas"
+
+msgid "Quarters"
+msgstr "Printéirí"
+
+msgid "Stacked right"
+msgstr "Cruach ar dheis"
+
+msgid "Stacked left"
+msgstr "Réamhshocrú cúlra"
 
 msgid "Invalid activation sensitivity"
 msgstr "Íogaireacht gníomhachtaithe neamhbhailí"
@@ -1226,11 +1357,41 @@ msgstr "Ní gníomh VPN é"
 msgid "Boot configuration is busy"
 msgstr "Tá cumraíocht tosaithe gnóthach"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Níor aimsíodh an deighilt tosaithe, nó tá sí gléasta inléite amháin"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Níl comhaontú ag na hiontrálacha buúta faoi shocrú na maolaithe"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Ní luann na hiontrálacha buúta maoluithe an CHP"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Seoladh an eithne atá ag rith gan socrú maolaithe"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Níl comhaontú ag na hiontrálacha buúta faoin roghchlár buúta"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Scríobhadh na taifead tosaithe sular féidir an roghchlár a fholú"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Ní thaifeadann na hiontrálacha buúta aon socrú roghchláir buúta"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Níor aimsíodh aon iontráil tosaithe ar an deighilt tosaithe"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Níor ghlac an gléas leis an aistriú"
+
 msgid "This boot loader has no menu to show"
 msgstr "Níl roghchlár le taispeáint ag an lódálaí tosaithe seo"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Níor ghlac an gléas leis an aistriú"
+
+msgid "The boot partition is missing"
+msgstr "Tá an deighilt buúta in easnamh"
 
 msgid "Monitor worker is unavailable"
 msgstr "Theip ar oibrí an mhonatóira"
@@ -1247,6 +1408,9 @@ msgstr "Theip ar oibrí an mhonatóira"
 msgid "Invalid monitor worker response"
 msgstr "Freagra fíordheimhniúcháin neamhbhailí"
 
+msgid "The monitor did not respond in time"
+msgstr "Níor fhreagair an monatóir in am"
+
 msgid "Monitor hardware access requires root"
 msgstr "Teastaíonn root chun rochtain a fháil ar chrua-earraí an mhonatóira"
 
@@ -1255,6 +1419,13 @@ msgstr "Mód neamhbhailí"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Thug an monatóir raon gile neamhbhailí ar ais"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Níor thug an monatóir liosta iomlán cumas ar ais. Seiceáil rialtáin "
+"coitianta go díreach."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Níl rialtán inscríofa ar fáil ag an monatóir don ghné seo"
@@ -1282,6 +1453,9 @@ msgstr "Tá seirbhís na socruithe ag rith cheana"
 
 msgid "PC setup is not pending"
 msgstr "Níl cumraíocht an PC ar feitheamh"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Níorbh fhéidir prófíl an mhonaitóra a léamh"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Teastaíonn root chun initramfs NVIDIA a ullmhú ar x86_64"
@@ -1313,11 +1487,26 @@ msgstr "Ní cosúil cumraíocht UFlinux iad na hiontrálacha tosaithe"
 msgid "The boot menu generator produced no entries"
 msgstr "Níor tháinig aon iontráil as gineadóir an roghchláir thosaithe"
 
+msgid "The package database is unreadable"
+msgstr "Tá bunachar sonraí na bpacáidí doléite"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Níorbh fhéidir iontráil tosaithe NVIDIA Standard a aimsiú"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Tá sprioc dhíghlasála GPU neamhbhailí in iontrálacha tosaithe NVIDIA"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Tá an modúl dígglasála GPU neamhghníomhach"
+
+msgid "The GPU unlock module did not load"
+msgstr "Níor lódáil an modúl dígglasála GPU"
+
+msgid "The kernel log could not be read"
+msgstr "Níorbh fhéidir na hiontrálacha tosaithe a léamh."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Níor thuairiscigh an t-eithne dígglasáil don GPU seo"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Níl aon riail údaraithe sainithe don oibríocht seo"
@@ -1327,6 +1516,15 @@ msgstr "Diúltaíodh cead riarthóra nó cealaíodh é"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Ní mór seirbhís an chórais a ghníomhachtú trí D-Bus mar root"
+
+msgid "Invalid request"
+msgstr "Iarratas neamhbhailí"
+
+msgid "Request too large or service busy"
+msgstr "Iarratas ró-mhór"
+
+msgid "Unknown typed operation"
+msgstr "Oibríocht chlóscríofa anaithnid"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Díchumasaigh an t-am uathoibríoch sula socraíonn tú an clog"
@@ -1346,6 +1544,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Oibríocht anaithnid"
+
+msgid "System worker failed"
+msgstr "Theip ar oibrí an chórais"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Roghnaigh crios ama IANA suiteáilte"
@@ -1457,9 +1658,6 @@ msgstr "Suiteáil UFlinux ar an ríomhaire seo"
 
 #~ msgid "Refresh"
 #~ msgstr "Nuashonraigh"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Caithfidh an roinn tosca a bheith FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "Tá roinn tosca PReP riachtanach do PowerPC"

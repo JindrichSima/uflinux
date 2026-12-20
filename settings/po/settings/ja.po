@@ -631,6 +631,9 @@ msgstr "ソフトウェア"
 msgid "Graphics"
 msgstr "グラフィック"
 
+msgid "Distribution"
+msgstr "ディストリビューション"
+
 msgid "Distribution version"
 msgstr "ディストリビューション バージョン"
 
@@ -1283,6 +1286,51 @@ msgstr "設定を検索"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ウィンドウの間隔は0から128ピクセルの間である必要があります"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth サービスの検索には sdptool が必要です"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth デバイスはもう利用できません"
+
+msgid "Device did not advertise a control channel"
+msgstr "デバイスが変更を承認しませんでした。"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth を利用できません"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth を利用できません"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth デバイスはもう利用できません"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "デバイスの応答待ちでタイムアウトしました"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "認識できるデバイス応答がありません"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth を利用できません"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth コントロールに対応していません"
+
+msgid "Device control channel is busy"
+msgstr "デバイス制御がタイムアウトしました"
+
+msgid "Could not connect to the device control channel"
+msgstr "デバイスの制御チャネルに接続できませんでした"
+
+msgid "Timed out waiting for earbud status"
+msgstr "イヤホンの状態待ちでタイムアウトしました"
+
+msgid "No valid earbud status received"
+msgstr "イヤホンの正しい状態を取得できませんでした"
+
+msgid "Earbuds did not confirm the change"
+msgstr "デバイスが変更を承認しませんでした。"
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1412,6 +1460,9 @@ msgstr "ブートメニューを表示するか隠すかを選択してくださ
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menuにはmenuまたはhiddenを選択してください"
 
+msgid "Boot configuration has not been read yet"
+msgstr "ブート設定は使用中です"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "再起動"
@@ -1421,6 +1472,9 @@ msgstr "シャットダウン"
 
 msgid "Cannot encode system operation"
 msgstr "システム操作をエンコードできません"
+
+msgid "Invalid system reply"
+msgstr "システムからの応答が無効です"
 
 msgid "This Computer"
 msgstr "このコンピューター"
@@ -1458,14 +1512,23 @@ msgstr "OpenDocumentプレゼンテーション"
 msgid "Request too large"
 msgstr "リクエストが大きすぎます"
 
+msgid "Invalid typed system request"
+msgstr "タイプ指定のシステム要求が無効です"
+
 msgid "Missing value"
 msgstr "値がありません"
+
+msgid "Invalid value"
+msgstr "値が無効です"
 
 msgid "Choose on or off"
 msgstr "オンまたはオフを選択してください"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth デバイスパスを指定してください"
+
+msgid "Invalid state"
+msgstr "状態が無効です"
 
 msgid "Missing control"
 msgstr "コントロールがありません"
@@ -1486,6 +1549,9 @@ msgstr "使用法: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "使用法: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "タイプ指定の要求が無効です"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1499,6 +1565,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "ユーザーの D-Bus セッションがありません"
+
+msgid "Applications could not be loaded"
+msgstr "アプリケーションを読み込めませんでした"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3376,8 +3445,14 @@ msgstr "ソースが低メモリ時のプレビュー上限を超えています
 msgid "Unsupported capture format"
 msgstr "対応していないキャプチャ形式"
 
+msgid "Capture stopped"
+msgstr "キャプチャが停止しました"
+
 msgid "Cannot allocate capture buffer"
 msgstr "キャプチャバッファを確保できません"
+
+msgid "Capture failed"
+msgstr "キャプチャに失敗しました"
 
 msgid "Cannot map capture buffer"
 msgstr "キャプチャバッファをマッピングできません"
@@ -3440,9 +3515,6 @@ msgstr "タスクバーにピン留め"
 
 msgid "Open containing folder"
 msgstr "含まれるフォルダを開く"
-
-msgid "Applications could not be loaded"
-msgstr "アプリケーションを読み込めませんでした"
 
 msgid "Searching…"
 msgstr "検索中…"
@@ -3522,6 +3594,21 @@ msgstr "セッションマネージャーが利用できません"
 msgid "Action could not be completed"
 msgstr "操作を完了できませんでした"
 
+msgid "Bass Up"
+msgstr "低音を上げる"
+
+msgid "Bass Off"
+msgstr "低音オフ"
+
+msgid "Voice"
+msgstr "音声"
+
+msgid "Heavy"
+msgstr "重め"
+
+msgid "Classic"
+msgstr "クラシック"
+
 msgid "Invalid address"
 msgstr "アドレスが無効です"
 
@@ -3534,6 +3621,65 @@ msgstr "一致する Samsung メッセージがありません"
 msgid "No recognized device response"
 msgstr "認識できるデバイス応答がありません"
 
+msgid "Left"
+msgstr "左"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Case"
+msgstr "ケース"
+
+msgid "Bass boost"
+msgstr "低音強調"
+
+msgid "Smooth"
+msgstr "滑らか"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Treble boost"
+msgstr "高音強調"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "Noise control with one earbud"
+msgstr "イヤホン 1 個でのノイズコントロール"
+
+msgid "Ambient level"
+msgstr "外音取り込みレベル"
+
+msgid "Voice detect"
+msgstr "音声検出"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "〜後に再開"
+
+msgid "Pause when removed"
+msgstr "外したら一時停止"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "サイレン検出"
+
+msgid "Ambient sound during calls"
+msgstr "通話中の周囲の音"
+
+msgid "Calls"
+msgstr "通話"
+
+msgid "Seamless connection"
+msgstr "シームレス接続"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Neck stretch reminder"
+msgstr "首のストレッチのリマインダー"
+
 msgid "Firmware"
 msgstr "ファームウェア"
 
@@ -3545,6 +3691,9 @@ msgstr "コマンドに対応していません"
 
 msgid "Unsupported value"
 msgstr "値に対応していません"
+
+msgid "Sound through"
+msgstr "音声出力先"
 
 msgid "Battery read rejected"
 msgstr "バッテリーの読み取りが拒否されました"
@@ -3561,14 +3710,66 @@ msgstr "外音取り込み"
 msgid "Active noise filter"
 msgstr "アクティブノイズフィルター"
 
+msgid "Earbud battery"
+msgstr "イヤホンのバッテリー"
+
 msgid "earbud"
 msgstr "イヤホン"
 
 msgid "Unknown codec"
 msgstr "不明なコーデックです"
 
+msgid "Automatic ear detection"
+msgstr "耳の自動検出"
+
+msgid "Noise control with one AirPod"
+msgstr "AirPod 1 個でのノイズコントロール"
+
+msgid "Swipe to change volume"
+msgstr "スワイプで音量を変更"
+
+msgid "Personalized volume"
+msgstr "個人別音量"
+
+msgid "Conversation awareness"
+msgstr "会話検出"
+
+msgid "Adaptive"
+msgstr "適応型"
+
 msgid "Noise control"
 msgstr "ノイズコントロール"
+
+msgid "Press speed"
+msgstr "押下速度"
+
+msgid "Default"
+msgstr "既定"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "ゆっくり"
+
+msgid "Slowest"
+msgstr "最低速"
+
+msgid "Hold duration"
+msgstr "長押しの時間"
+
+msgid "Shorter"
+msgstr "短め"
+
+msgid "Shortest"
+msgstr "最短"
+
+msgid "Swipe length"
+msgstr "スワイプの長さ"
+
+msgid "Longer"
+msgstr "長め"
+
+msgid "Longest"
+msgstr "最長"
 
 msgid "Adaptive reduction"
 msgstr "アダプティブ低減"
@@ -3579,11 +3780,83 @@ msgstr "設定に対応していません"
 msgid "Unknown control"
 msgstr "不明なコントロールです"
 
+msgid "Quiet"
+msgstr "静か"
+
+msgid "Aware"
+msgstr "Aware"
+
 msgid "Listening mode"
 msgstr "リスニングモード"
 
+msgid "Never"
+msgstr "なし"
+
+msgid "1 hour"
+msgstr "1時間"
+
+msgid "Still"
+msgstr "静止"
+
+msgid "Voice prompts"
+msgstr "音声ガイダンス"
+
+msgid "Standby timer"
+msgstr "スタンバイタイマー"
+
+msgid "Multipoint"
+msgstr "マルチポイント"
+
+msgid "Immersive audio"
+msgstr "没入型オーディオ"
+
+msgid "Touch controls"
+msgstr "タッチ操作"
+
+msgid "Single pinch"
+msgstr "1 回摘む"
+
+msgid "Double pinch"
+msgstr "ダブルプッシュ"
+
+msgid "Triple pinch"
+msgstr "トリプルプッシュ"
+
+msgid "Pinch and hold"
+msgstr "摘まんで保持"
+
+msgid "Double pinch during calls"
+msgstr "通話中のダブルプッシュ"
+
+msgid "Hold during calls"
+msgstr "通話中の長押し"
+
+msgid "Volume swipe"
+msgstr "音量スワイプ"
+
+msgid "Gestures"
+msgstr "ジェスチャー"
+
+msgid "360 audio"
+msgstr "360 度オーディオ"
+
+msgid "Head tracking"
+msgstr "ヘッドトラッキング"
+
+msgid "Voice boost"
+msgstr "音声強調"
+
+msgid "Volume normalization"
+msgstr "音量の正規化"
+
 msgid "Ear tip fit"
 msgstr "イヤーピースの装着状態"
+
+msgid "Left fit"
+msgstr "左側の装着"
+
+msgid "Right fit"
+msgstr "右側の装着"
 
 msgid "Adjust tip"
 msgstr "イヤーピースを調整"
@@ -3594,8 +3867,20 @@ msgstr "良好"
 msgid "Test failed"
 msgstr "テストに失敗しました"
 
+msgid "Ring briefly"
+msgstr "短く鳴らす"
+
+msgid "Stop"
+msgstr "停止"
+
 msgid "Find earbuds"
 msgstr "イヤホンを探す"
+
+msgid "Low latency"
+msgstr "低遅延"
+
+msgid "Spatial audio"
+msgstr "空間オーディオ"
 
 msgid "Malformed GATT tree"
 msgstr "不正な構造の GATT ツリー"
@@ -3647,6 +3932,15 @@ msgstr "ウォッチのバッテリー"
 msgid "Speaker battery"
 msgstr "スピーカーのバッテリー"
 
+msgid "Main"
+msgstr "標準"
+
+msgid "Bass Boost"
+msgstr "低音を強調"
+
+msgid "Flat"
+msgstr "フラット"
+
 msgid "Unknown preset"
 msgstr "不明なプリセットです"
 
@@ -3656,11 +3950,23 @@ msgstr "イコライザー"
 msgid "Supported"
 msgstr "対応済み"
 
+msgid "Ring"
+msgstr "ならす"
+
 msgid "Find device"
 msgstr "デバイスを探す"
 
+msgid "Sync"
+msgstr "同期"
+
 msgid "Watch time"
 msgstr "ウォッチの時刻"
+
+msgid "Model"
+msgstr "モデル"
+
+msgid "Manufacturer"
+msgstr "製造元"
 
 msgid "HID++ request timed out"
 msgstr "HID++ リクエストがタイムアウトしました"
@@ -3681,17 +3987,89 @@ msgstr "DPI が拒否されました"
 msgid "Pointer DPI"
 msgstr "ポインター DPI"
 
+msgid "Middle"
+msgstr "中央"
+
+msgid "Forward"
+msgstr "進む"
+
 msgid "Unavailable mapping"
 msgstr "マッピングを利用できません"
 
 msgid "Unsupported mapping"
 msgstr "マッピングに対応していません"
 
+msgid "Mouse buttons"
+msgstr "マウスボタン"
+
+msgid "High-resolution scrolling"
+msgstr "高解像度スクロール"
+
+msgid "Horizontal scrolling"
+msgstr "水平スクロール"
+
+msgid "Multi-touch"
+msgstr "マルチタッチ"
+
+msgid "Pressure"
+msgstr "圧力"
+
+msgid "Volume keys"
+msgstr "音量ボタン"
+
+msgid "Playback keys"
+msgstr "再生キー"
+
+msgid "Side buttons"
+msgstr "サイドボタン"
+
+msgid "Guide button"
+msgstr "ガイドボタン"
+
+msgid "Stick clicks"
+msgstr "スティックのクリック音"
+
+msgid "D-pad"
+msgstr "方向キー"
+
+msgid "Analog triggers"
+msgstr "アナログトリガー"
+
+msgid "Test"
+msgstr "テスト"
+
 msgid "Vibration"
 msgstr "バイブレーション"
 
+msgid "Axis sample"
+msgstr "軸のサンプル"
+
 msgid "Input features"
 msgstr "入力機能"
+
+msgid "Blue"
+msgstr "青"
+
+msgid "Mint"
+msgstr "ミント"
+
+msgid "Purple"
+msgstr "パープル"
+
+msgid "Amber"
+msgstr "アンバー"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Release"
+msgstr "ゆるめ"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Firm"
+msgstr "強"
 
 msgid "Unsupported color"
 msgstr "色に対応していません"
@@ -3708,11 +4086,17 @@ msgstr "ライトバーを設定"
 msgid "Set trigger resistance"
 msgstr "トリガー抵抗を設定"
 
+msgid "Controller"
+msgstr "コントローラー"
+
 msgid "Invalid button order"
 msgstr "ボタンの順序が無効です"
 
 msgid "No buttons"
 msgstr "ボタンがありません"
+
+msgid "Swap"
+msgstr "入れ替え"
 
 msgid "South and east buttons"
 msgstr "南と東のボタン"
@@ -3725,6 +4109,9 @@ msgstr "中央に戻す前にスティックを離す"
 
 msgid "Release sticks first"
 msgstr "先にスティックを離す"
+
+msgid "Linux joystick applications"
+msgstr "Linux のジョイスティックアプリ"
 
 msgid "Cipher allocation failed"
 msgstr "暗号の割り当てに失敗しました"
@@ -3762,8 +4149,17 @@ msgstr "オーディオイベントループを初期化できません"
 msgid "Cannot initialize audio client"
 msgstr "オーディオクライアントを初期化できません"
 
+msgid "Audio connection failed"
+msgstr "音声の接続に失敗しました"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "オーディオサーバーがこの変更を承認しませんでした"
+
+msgid "No default audio input"
+msgstr "既定の音声入力がありません"
+
+msgid "No default audio output"
+msgstr "既定の音声出力がありません"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire オーディオを利用できません"
@@ -3804,11 +4200,20 @@ msgstr "一致するオーディオデバイスがありません"
 msgid "Invalid BlueZ object list"
 msgstr "BlueZ オブジェクト一覧が無効です"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth バッテリー残量低下"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth デバイス"
+
 msgid "Bluetooth is off"
 msgstr "Bluetooth はオフです"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "スキャンする前に Bluetooth をオンにしてください"
+
+msgid "Scan cancelled"
+msgstr "スキャンをキャンセルしました"
 
 msgid "No pending pairing"
 msgstr "保留中のペアリングがありません"
@@ -3906,6 +4311,15 @@ msgstr "ディスプレイモードが消失しました"
 msgid "Invalid display orientation"
 msgstr "ディスプレイの向きが無効です"
 
+msgid "Output management ended"
+msgstr "出力の管理を終了しました"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "ディスプレイドライバがこのモード、スケール、VRR 設定を拒否しました"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "適用中に表示が変更されました。更新して再試行してください"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA ヘルパーが読み取れない状態を報告しました"
 
@@ -3924,6 +4338,9 @@ msgstr "印刷操作をエンコードできません"
 msgid "Invalid printing system response"
 msgstr "印刷システムの応答が無効です"
 
+msgid "The broker reported an unreadable state"
+msgstr "ブローカーが判読できない状態を報告しました"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS ブローカーに接続できません"
 
@@ -3935,6 +4352,9 @@ msgstr "ブローカーの応答が大きすぎます"
 
 msgid "The broker sent an unreadable reply"
 msgstr "ブローカーが読み取れない応答を送信しました"
+
+msgid "The broker refused the request"
+msgstr "ブローカーが要求を拒否しました"
 
 msgid "Unsupported broker operation"
 msgstr "ブローカー操作に対応していません"
@@ -3963,8 +4383,17 @@ msgstr "不明なセッション識別子です"
 msgid "A user login session is required"
 msgstr "ユーザーのログインセッションが必要です"
 
+msgid "Invalid request"
+msgstr "要求が無効です"
+
+msgid "Unknown typed operation"
+msgstr "不明なタイプ指定の操作"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight サービスの変更がすでに進行中です"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf が時間内に準備できませんでした"
 
 msgid "Invalid monitor inventory"
 msgstr "モニターの情報が無効です"
@@ -3985,7 +4414,8 @@ msgid "Invalid brightness adjustment"
 msgstr "明るさの調整が無効です"
 
 msgid "No controllable brightness device"
-msgstr "制御可能なバックライト、または DDC/CI 対応ディスプレイは検出されませんでした"
+msgstr ""
+"制御可能なバックライト、または DDC/CI 対応ディスプレイは検出されませんでした"
 
 msgid "Display confirmation expired or belongs to another window"
 msgstr "ディスプレイの確認期限が切れたか、別のウィンドウのものです"
@@ -4004,6 +4434,13 @@ msgstr "印刷状態が無効です"
 
 msgid "Invalid NVIDIA state"
 msgstr "NVIDIA 状態が無効です"
+
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"外部ディスプレイの明るさは使用できません。アクティブなローカルセッションと "
+"DDC/CI サポートが必要です。"
 
 msgid "Invalid boot state"
 msgstr "ブート状態が無効です"
@@ -4029,6 +4466,9 @@ msgstr "出力管理が利用できません"
 msgid "Pila supports SDR output only"
 msgstr "Pila は SDR 出力のみ対応しています"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "要求元のアプリが終了したため、ディスプレイの変更を取り消しました"
+
 msgid "Output management disappeared"
 msgstr "出力管理が消失しました"
 
@@ -4052,6 +4492,15 @@ msgstr "壁紙が 16 メガピクセルのメモリ上限を超えています"
 
 msgid "Wallpaper worker failed"
 msgstr "壁紙のワーカーが失敗しました"
+
+msgid "Enter the PIN shown on the device"
+msgstr "デバイスに表示されている PIN を入力してください"
+
+msgid "Enter the six-digit passkey"
+msgstr "6桁のパスキーを入力してください"
+
+msgid "Allow this device to pair?"
+msgstr "このデバイスのペアリングを許可しますか?"
 
 msgid "Pairing request expired"
 msgstr "ペアリングのリクエスト期限が切れました"
@@ -4140,6 +4589,24 @@ msgstr "日付が利用できません"
 msgid "Time unavailable"
 msgstr "時刻が利用できません"
 
+msgid "Could not save the received file"
+msgstr "受信したファイルを保存できませんでした"
+
+msgid "Not accepting this file"
+msgstr "このファイルは受け付けていません"
+
+msgid "Bluetooth file request"
+msgstr "Bluetooth ファイルの要求"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "ファイルを受け入れるか拒否するには Bluetooth を開いてください。"
+
+msgid "File transfer complete"
+msgstr "ファイル転送が完了しました"
+
+msgid "File transfer failed"
+msgstr "ファイルの転送に失敗しました"
+
 msgid "Unknown sender"
 msgstr "不明な送信元です"
 
@@ -4221,6 +4688,9 @@ msgstr "ウィンドウマッチャーがありません"
 msgid "unsupported decoration"
 msgstr "装飾に対応していません"
 
+msgid "Invalid Settings reply"
+msgstr "設定からの応答が無効です"
+
 msgid "Invalid system response"
 msgstr "システムの応答が無効です"
 
@@ -4238,6 +4708,11 @@ msgstr "ConnMan のテクノロジー一覧が無効です"
 
 msgid "Invalid ConnMan connection list"
 msgstr "ConnMan の接続一覧が無効です"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Wi-Fi デバイスがありません。ハードウェアスイッチまたはファームウェアを確認し"
+"てください。"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "スキャンする前に Wi-Fi をオンにしてください"
@@ -4273,10 +4748,54 @@ msgstr "ConnMan が利用できません"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "非公開ネットワークが見つかりません。名称、電波強度、無線の状態を確認してから、もう一度スキャンしてください。"
+msgstr ""
+"非公開ネットワークが見つかりません。名称、電波強度、無線の状態を確認してか"
+"ら、もう一度スキャンしてください。"
 
 msgid "VPN is unavailable"
 msgstr "VPN が利用できません"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · 接続制限あり"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} に接続中"
+
+msgid "Audio unavailable"
+msgstr "音声を利用できません"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "サウンド"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "音量 {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "バッテリ {percent}% · 充電中"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "バッテリ {percent}% · 放電中"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "バッテリ {percent}% · 満充電"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "バッテリ {percent}% · 充電されていません"
+
+msgid "Battery level unavailable"
+msgstr "バッテリー残量を取得できません"
 
 msgid "Incomplete split"
 msgstr "分割が不完全です"
@@ -4292,6 +4811,31 @@ msgstr "レイアウトに配置できるタイルは最大12個です"
 
 msgid "Unexpected extra tiles"
 msgstr "予期しない追加のタイルがあります"
+
+msgid "Halves"
+msgstr "2分割"
+
+msgid "Wide left"
+msgstr "左広め"
+
+msgid "Wide right"
+msgstr "右上"
+
+msgid "Thirds"
+msgstr "3分割"
+
+msgid "Focus"
+msgstr "フォーカス"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "プリンター"
+
+msgid "Stacked right"
+msgstr "右に積み重ね"
+
+msgid "Stacked left"
+msgstr "バックエンドの既定値"
 
 msgid "Invalid activation sensitivity"
 msgstr "有効化の感度が無効です"
@@ -4441,11 +4985,41 @@ msgstr "VPNの操作ではありません"
 msgid "Boot configuration is busy"
 msgstr "ブート設定は使用中です"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "起動パーティションが見つからないか、読み取り専用でマウントされています"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "ブートエントリ間で緩和設定が一致しません"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "ブートエントリに CPU の緩和設定がありません"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "実行中のカーネルは低減設定なしで起動しました"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "ブートエントリ間でブートメニューの設定が一致しません"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "メニューを隠す前に起動エントリが書き込まれていました"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "ブートエントリにブートメニューの設定が記録されていません"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "ブートパーティションにブートエントリが見つかりません"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "デバイスが転送を受け付けませんでした"
+
 msgid "This boot loader has no menu to show"
 msgstr "このブートローダーには表示できるメニューがありません"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "デバイスが転送を受け付けませんでした"
+
+msgid "The boot partition is missing"
+msgstr "ブートパーティションがありません"
 
 msgid "Monitor worker is unavailable"
 msgstr "モニターのワーカーが利用できません"
@@ -4462,6 +5036,9 @@ msgstr "モニターのワーカーが失敗しました"
 msgid "Invalid monitor worker response"
 msgstr "モニターのワーカーの応答が無効です"
 
+msgid "The monitor did not respond in time"
+msgstr "モニターが時間内に応答しませんでした"
+
 msgid "Monitor hardware access requires root"
 msgstr "モニターのハードウェアアクセスにはroot権限が必要です"
 
@@ -4470,6 +5047,13 @@ msgstr "モニターの要求が無効です"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "モニターが無効な明度の範囲を返しました"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"モニターから完全な能力リストが返されませんでした。一般的な操作は直接確認され"
+"ます。"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "モニターはこの機能の書き込み可能な制御を公開していません"
@@ -4497,6 +5081,9 @@ msgstr "ドライバー操作がすでに実行中です"
 
 msgid "PC setup is not pending"
 msgstr "PCのセットアップは保留されていません"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "モニターのプロファイルを読み込めませんでした"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIAのinitramfsの準備にはx86_64でroot権限が必要です"
@@ -4528,11 +5115,26 @@ msgstr "ブートエントリーは UFlinux の設定のように見えません
 msgid "The boot menu generator produced no entries"
 msgstr "ブートメニューのジェネレーターがエントリを生成しませんでした"
 
+msgid "The package database is unreadable"
+msgstr "パッケージデータベースを読み取れません"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standardのブートエントリが見つかりません"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIAのブートエントリに無効なGPUロック解除の対象が含まれています"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU 解除モジュールが有効ではありません"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU 解除モジュールを読み込めませんでした"
+
+msgid "The kernel log could not be read"
+msgstr "ブートエントリーを読み取れませんでした。"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "カーネルはこの GPU の解除を報告しませんでした"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "この操作に対する認可ルールが定義されていません"
@@ -4542,6 +5144,9 @@ msgstr "管理者の承認が拒否されたか、取り消されました"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "システムサービスはrootとしてD-Bus経由で有効にする必要があります"
+
+msgid "Request too large or service busy"
+msgstr "リクエストが大きすぎます"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "時計を設定する前に自動時刻を無効にしてください"
@@ -4561,6 +5166,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "不明な操作です"
+
+msgid "System worker failed"
+msgstr "システムワーカーが失敗しました"
 
 msgid "Choose an installed IANA timezone"
 msgstr "インストール済みのIANAタイムゾーンを選択してください"
@@ -4739,6 +5347,9 @@ msgstr "Bluetoothをオンまたはオフにします"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetoothの電源を変更するには認可が必要です"
+
+#~ msgid "Service "
+#~ msgstr "サービスの停止"
 
 #~ msgid "Add Device…"
 #~ msgstr "デバイスを追加…"

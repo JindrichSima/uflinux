@@ -82,8 +82,8 @@ impl Client {
         let id = self.agent.next.get() + 1;
         self.agent.next.set(id);
         let message = match method {
-            "RequestPinCode" => "Enter the PIN shown on the device".into(),
-            "RequestPasskey" => "Enter the six-digit passkey".into(),
+            "RequestPinCode" => crate::mark("Enter the PIN shown on the device").into(),
+            "RequestPasskey" => crate::mark("Enter the six-digit passkey").into(),
             "RequestConfirmation" => {
                 format!("Do the codes match?  {:06}", args.child_get::<u32>(1))
             }
@@ -93,7 +93,7 @@ impl Client {
             ),
             "DisplayPinCode" => format!("Type {} on the device", args.child_get::<String>(1)),
             "AuthorizeService" => format!("Allow service {}?", args.child_get::<String>(1)),
-            _ => "Allow this device to pair?".into(),
+            _ => crate::mark("Allow this device to pair?").into(),
         };
         let display = method.starts_with("Display");
         if display {

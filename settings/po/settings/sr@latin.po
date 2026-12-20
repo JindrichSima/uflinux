@@ -632,6 +632,9 @@ msgstr "Programi"
 msgid "Graphics"
 msgstr "Grafika"
 
+msgid "Distribution"
+msgstr "Distribucija"
+
 msgid "Distribution version"
 msgstr "Verzija distribucije"
 
@@ -1006,7 +1009,7 @@ msgid "Nobody is connected right now."
 msgstr "Niko nije povezan trenutno."
 
 msgid "Connected"
-msgstr "Povezani ste"
+msgstr "Povezano"
 
 msgid "Waiting for reconnect"
 msgstr "Čeka se ponovno povezivanje"
@@ -1277,6 +1280,51 @@ msgstr "Podešavanje pretrage"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Razmaci između prozora moraju biti od 0 do 128 piksela"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Pretraga Bluetooth usluga zahteva sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth uređaj više nije dostupan"
+
+msgid "Device did not advertise a control channel"
+msgstr "Uređaj nije potvrdio promenu."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth nije dostupan"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth nije dostupan"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth uređaj više nije dostupan"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Isteklo je vreme čekanja na odgovor ureђaja"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Nema prepoznatog odgovora uređaja"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth nije dostupan"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Kontrola Bluetooth nije podržana"
+
+msgid "Device control channel is busy"
+msgstr "Isteklo je vreme čekanja na kontrole uređaja"
+
+msgid "Could not connect to the device control channel"
+msgstr "Povezivanje sa kanalom za upravljanje ureђaja nije uspelo"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Isteklo je vreme čekanja na stanje slušalica"
+
+msgid "No valid earbud status received"
+msgstr "Nije primljeno ispravno stanje slušalica"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Uređaj nije potvrdio promenu."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1406,6 +1454,9 @@ msgstr "Izaberite prikazivanje ili skrivanje menija za podizanje"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Izaberite boot_menu menu ili hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Podešavanje podizanja je zauzeto"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Restart"
 msgstr "Ponovo pokreni"
@@ -1415,6 +1466,9 @@ msgstr "Isključi"
 
 msgid "Cannot encode system operation"
 msgstr "Nije moguće kodirati radnju sistema"
+
+msgid "Invalid system reply"
+msgstr "Nevažeći odgovor sistema"
 
 msgid "This Computer"
 msgstr "Ovaj računar"
@@ -1452,14 +1506,23 @@ msgstr "OpenDokument prezentacija"
 msgid "Request too large"
 msgstr "Zahtev je prelijep"
 
+msgid "Invalid typed system request"
+msgstr "Nevažeći uneti zahtev sistema"
+
 msgid "Missing value"
 msgstr "Nedostaje vrednost"
+
+msgid "Invalid value"
+msgstr "Linuks aplikacije za džojstik"
 
 msgid "Choose on or off"
 msgstr "Izaberite uključeno ili isključeno"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Navedite putanju uređaja Bluetooth"
+
+msgid "Invalid state"
+msgstr "Nevažeće stanje"
 
 msgid "Missing control"
 msgstr "Nedostaje kontrola"
@@ -1480,6 +1543,9 @@ msgstr "Korišćenje: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "Korišćenje: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "Nevažeći uneti zahtev"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1493,6 +1559,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "Korisnička D-Bus sesija nije dostupna"
+
+msgid "Applications could not be loaded"
+msgstr "Programi nisu mogli da se učitaju"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -2407,7 +2476,7 @@ msgid "Connection failed"
 msgstr "Povezivanje nije uspelo"
 
 msgid "Disconnected"
-msgstr "Odvojeno"
+msgstr "Isključeno"
 
 #, rust-format
 msgid ""
@@ -3378,8 +3447,14 @@ msgstr "Izvor premašuje ograničenje pregleda pri malo memorije"
 msgid "Unsupported capture format"
 msgstr "Nepodržan format snimanja"
 
+msgid "Capture stopped"
+msgstr "Hvatanje je zaustavljeno"
+
 msgid "Cannot allocate capture buffer"
 msgstr "Nije moguće dodeliti međumemoriju snimanja"
+
+msgid "Capture failed"
+msgstr "Hvatanje nije uspelo"
 
 msgid "Cannot map capture buffer"
 msgstr "Nije moguće mapirati međumemoriju snimanja"
@@ -3442,9 +3517,6 @@ msgstr "Zakači na traku zadataka"
 
 msgid "Open containing folder"
 msgstr "Otvori nadređeni folder"
-
-msgid "Applications could not be loaded"
-msgstr "Programi nisu mogli da se učitaju"
 
 msgid "Searching…"
 msgstr "Tražim…"
@@ -3522,6 +3594,21 @@ msgstr "Menadžer sesija nije dostupan"
 msgid "Action could not be completed"
 msgstr "Radnja nije mogla da se završi"
 
+msgid "Bass Up"
+msgstr "Basovi gore"
+
+msgid "Bass Off"
+msgstr "Basovi isključeni"
+
+msgid "Voice"
+msgstr "Glas"
+
+msgid "Heavy"
+msgstr "Teško"
+
+msgid "Classic"
+msgstr "Klasično"
+
 msgid "Invalid address"
 msgstr "Nevažeća adresa"
 
@@ -3534,6 +3621,65 @@ msgstr "Nema odgovarajuće Samsung poruke"
 msgid "No recognized device response"
 msgstr "Nema prepoznatog odgovora uređaja"
 
+msgid "Left"
+msgstr "Levo"
+
+msgid "Right"
+msgstr "Desno"
+
+msgid "Case"
+msgstr "Kutijica"
+
+msgid "Bass boost"
+msgstr "Pojačanje basova"
+
+msgid "Smooth"
+msgstr "Glatko"
+
+msgid "Clear"
+msgstr "Bistar"
+
+msgid "Treble boost"
+msgstr "Pojačanje visokih tonova"
+
+msgid "Custom"
+msgstr "Prilagoђeno"
+
+msgid "Noise control with one earbud"
+msgstr "Kontrola buke sa jednom slušalicom"
+
+msgid "Ambient level"
+msgstr "Nivo ambijenta"
+
+msgid "Voice detect"
+msgstr "Otkrivanje glasa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "Nastavi nakon"
+
+msgid "Pause when removed"
+msgstr "Pauziraj kada se ukloni"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "Otkrivanje sirene"
+
+msgid "Ambient sound during calls"
+msgstr "Zvuk okruženja tokom poziva"
+
+msgid "Calls"
+msgstr "Pozivi"
+
+msgid "Seamless connection"
+msgstr "Besprekorna veza"
+
+msgid "General"
+msgstr "Opšte"
+
+msgid "Neck stretch reminder"
+msgstr "Podsetnik na istezanje vrata"
+
 msgid "Firmware"
 msgstr "Firmver"
 
@@ -3545,6 +3691,9 @@ msgstr "Komanda nije podržana"
 
 msgid "Unsupported value"
 msgstr "Vrednost nije podržana"
+
+msgid "Sound through"
+msgstr "Zvuk preko"
 
 msgid "Battery read rejected"
 msgstr "Čitanje baterije je odbijeno"
@@ -3561,14 +3710,66 @@ msgstr "Okolina"
 msgid "Active noise filter"
 msgstr "Aktivni filter buke"
 
+msgid "Earbud battery"
+msgstr "Baterija slušalice"
+
 msgid "earbud"
 msgstr "slušalica"
 
 msgid "Unknown codec"
 msgstr "Nepoznat kodek"
 
+msgid "Automatic ear detection"
+msgstr "Samostalno prepoznavanje uva"
+
+msgid "Noise control with one AirPod"
+msgstr "Kontrola buke sa jednim AirPod-om"
+
+msgid "Swipe to change volume"
+msgstr "Prevucite za promenu jačine zvuka"
+
+msgid "Personalized volume"
+msgstr "Prilagoђena jačina zvuka"
+
+msgid "Conversation awareness"
+msgstr "Svest o razgovoru"
+
+msgid "Adaptive"
+msgstr "Adaptivno"
+
 msgid "Noise control"
 msgstr "Kontrola buke"
+
+msgid "Press speed"
+msgstr "Brzina pritiska"
+
+msgid "Default"
+msgstr "Podrazumevano"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "Sporije"
+
+msgid "Slowest"
+msgstr "Najsporije"
+
+msgid "Hold duration"
+msgstr "Trajanje držanja"
+
+msgid "Shorter"
+msgstr "Kraće"
+
+msgid "Shortest"
+msgstr "Najkraće"
+
+msgid "Swipe length"
+msgstr "Dužina prevlačenja"
+
+msgid "Longer"
+msgstr "Duže"
+
+msgid "Longest"
+msgstr "Najduže"
 
 msgid "Adaptive reduction"
 msgstr "Prilagodljivo smanjenje"
@@ -3579,11 +3780,83 @@ msgstr "Podešavanje nije podržano"
 msgid "Unknown control"
 msgstr "Nepoznata kontrola"
 
+msgid "Quiet"
+msgstr "Tiho"
+
+msgid "Aware"
+msgstr "Pažljiv"
+
 msgid "Listening mode"
 msgstr "Režim slušanja"
 
+msgid "Never"
+msgstr "Nikada"
+
+msgid "1 hour"
+msgstr "1 sat"
+
+msgid "Still"
+msgstr "Nepokretno"
+
+msgid "Voice prompts"
+msgstr "Glasovna uputstva"
+
+msgid "Standby timer"
+msgstr "Tajmer pripravnosti"
+
+msgid "Multipoint"
+msgstr "Višestruko povezivanje"
+
+msgid "Immersive audio"
+msgstr "Imerzivni zvuk"
+
+msgid "Touch controls"
+msgstr "Kontrole dodira"
+
+msgid "Single pinch"
+msgstr "Jedan stisak"
+
+msgid "Double pinch"
+msgstr "Dvostruki pritisak"
+
+msgid "Triple pinch"
+msgstr "Trostruki pritisak"
+
+msgid "Pinch and hold"
+msgstr "Stisni i drži"
+
+msgid "Double pinch during calls"
+msgstr "Dvostruki pritisak tokom poziva"
+
+msgid "Hold during calls"
+msgstr "Držanje tokom poziva"
+
+msgid "Volume swipe"
+msgstr "Prevlačenje jačine zvuka"
+
+msgid "Gestures"
+msgstr "Pokreti"
+
+msgid "360 audio"
+msgstr "360-stepenski zvuk"
+
+msgid "Head tracking"
+msgstr "Pratenje glave"
+
+msgid "Voice boost"
+msgstr "Pojačanje glasa"
+
+msgid "Volume normalization"
+msgstr "Izjednačavanje jačine zvuka"
+
 msgid "Ear tip fit"
 msgstr "Tesnost nastavka"
+
+msgid "Left fit"
+msgstr "Levo pristajanje"
+
+msgid "Right fit"
+msgstr "Desno pristajanje"
 
 msgid "Adjust tip"
 msgstr "Prilagodi nastavak"
@@ -3595,8 +3868,20 @@ msgstr "Dobro"
 msgid "Test failed"
 msgstr "Test nije uspeo"
 
+msgid "Ring briefly"
+msgstr "Kratko zvon"
+
+msgid "Stop"
+msgstr "Zaustavi"
+
 msgid "Find earbuds"
 msgstr "Pronađi slušalice"
+
+msgid "Low latency"
+msgstr "Malo kašnjenje"
+
+msgid "Spatial audio"
+msgstr "Prostorni zvuk"
 
 msgid "Malformed GATT tree"
 msgstr "Nevažeće stablo GATT"
@@ -3648,6 +3933,15 @@ msgstr "Baterija sata"
 msgid "Speaker battery"
 msgstr "Baterija zvučnika"
 
+msgid "Main"
+msgstr "Glavni"
+
+msgid "Bass Boost"
+msgstr "Pojačanje basova"
+
+msgid "Flat"
+msgstr "Neutralno"
+
 msgid "Unknown preset"
 msgstr "Nepoznato unapred podešavanje"
 
@@ -3657,11 +3951,23 @@ msgstr "Ekvilajzer"
 msgid "Supported"
 msgstr "Podržano"
 
+msgid "Ring"
+msgstr "Zvoni"
+
 msgid "Find device"
 msgstr "Pronađi uređaj"
 
+msgid "Sync"
+msgstr "Uskladi"
+
 msgid "Watch time"
 msgstr "Vreme na satu"
+
+msgid "Model"
+msgstr "Mustra"
+
+msgid "Manufacturer"
+msgstr "Proizvoђač"
 
 msgid "HID++ request timed out"
 msgstr "Isteklo je vreme zahteva HID++"
@@ -3682,17 +3988,90 @@ msgstr "DPI je odbijen"
 msgid "Pointer DPI"
 msgstr "DPI kursora"
 
+msgid "Middle"
+msgstr "Srednje"
+
+msgid "Forward"
+msgstr "Napred"
+
 msgid "Unavailable mapping"
 msgstr "Mapiranje nije dostupno"
 
 msgid "Unsupported mapping"
 msgstr "Mapiranje nije podržano"
 
+msgid "Mouse buttons"
+msgstr "Dugmići miša"
+
+msgid "High-resolution scrolling"
+msgstr "Klizanje visoke rezolucije"
+
+msgid "Horizontal scrolling"
+msgstr "Horizontalno klizanje"
+
+msgid "Multi-touch"
+msgstr "Višedodirno"
+
+msgid "Pressure"
+msgstr "Pritisak"
+
+msgid "Volume keys"
+msgstr "Dugmići za jačinu"
+
+msgid "Playback keys"
+msgstr "Tasteri za puštanje"
+
+msgid "Side buttons"
+msgstr "Bočni dugmići"
+
+msgid "Guide button"
+msgstr "Dugme Guide"
+
+msgid "Stick clicks"
+msgstr "Klikovi drških"
+
+msgid "D-pad"
+msgstr "D-tasteri"
+
+msgid "Analog triggers"
+msgstr "Analogni okidači"
+
+msgid "Test"
+msgstr "Test"
+
 msgid "Vibration"
 msgstr "Vibriranje"
 
+msgid "Axis sample"
+msgstr "Uzork ose"
+
 msgid "Input features"
 msgstr "Funkcije ulaza"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "Plava"
+
+msgid "Mint"
+msgstr "Nana"
+
+msgid "Purple"
+msgstr "LJubičasta"
+
+msgid "Amber"
+msgstr "Ćilibar"
+
+msgid "Red"
+msgstr "Crvena"
+
+msgid "Release"
+msgstr "Opusti"
+
+msgid "Light"
+msgstr "Svetla"
+
+msgid "Firm"
+msgstr "Čvrsto"
 
 msgid "Unsupported color"
 msgstr "Boja nije podržana"
@@ -3709,11 +4088,17 @@ msgstr "Postavi svetlosnu traku"
 msgid "Set trigger resistance"
 msgstr "Postavi otpor okidača"
 
+msgid "Controller"
+msgstr "Kontroler"
+
 msgid "Invalid button order"
 msgstr "Nevažeći redosled dugmadi"
 
 msgid "No buttons"
 msgstr "Nema dugmadi"
+
+msgid "Swap"
+msgstr "Zameni"
 
 msgid "South and east buttons"
 msgstr "Južno i istočno dugme"
@@ -3726,6 +4111,9 @@ msgstr "Pustite palice pre centriranja"
 
 msgid "Release sticks first"
 msgstr "Prvo pustite palice"
+
+msgid "Linux joystick applications"
+msgstr "Linyks aplikacije za džojstik"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3764,8 +4152,18 @@ msgstr "Zvučna petlja događaja ne može biti pokrenuta"
 msgid "Cannot initialize audio client"
 msgstr "Zvučni klijent ne može biti pokrenut"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "Povezivanje zvuka nije uspelo"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "Zvučni server nije potvrdio ovu promenu"
+
+msgid "No default audio input"
+msgstr "Nema zadatog audio ulaza"
+
+msgid "No default audio output"
+msgstr "Nema podrazumevanog zvučnog izlaza"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire zvuk nije dostupan"
@@ -3806,12 +4204,21 @@ msgstr "Nema odgovarajućeg audio uređaja"
 msgid "Invalid BlueZ object list"
 msgstr "Nevažeća lista BlueZ objekata"
 
+msgid "Low Bluetooth battery"
+msgstr "Niska Bluetooth baterija"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth ureђaj"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth je isključen"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "Uključite Bluetooth pre skeniranja"
+
+msgid "Scan cancelled"
+msgstr "Skeniranje je otkazano"
 
 msgid "No pending pairing"
 msgstr "Nema uparivanja na čekanju"
@@ -3909,6 +4316,16 @@ msgstr "Režim ekrana je nestao"
 msgid "Invalid display orientation"
 msgstr "Nevažeći položaj ekrana"
 
+msgid "Output management ended"
+msgstr "Upravljanje izlazom je završeno"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr ""
+"Upravljački program ekrana je odbio ovaj režim, razmeru ili VRR podešavanje"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "Ekrani su se promenili tokom primene; osveži i pokušaj ponovo"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "Pomoćna usluga NVIDIA javila je nečitljivo stanje"
 
@@ -3927,6 +4344,9 @@ msgstr "Nije moguće kodirati radnju štampanja"
 msgid "Invalid printing system response"
 msgstr "Nevažeći odgovor sistema štampanja"
 
+msgid "The broker reported an unreadable state"
+msgstr "Posrednik je prijavio nečitljivo stanje"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS posrednik nije dostižan"
 
@@ -3938,6 +4358,9 @@ msgstr "Odgovor posrednika je prevelik"
 
 msgid "The broker sent an unreadable reply"
 msgstr "Posrednik je poslao nečitljiv odgovor"
+
+msgid "The broker refused the request"
+msgstr "Posrednik je odbio zahtev"
 
 msgid "Unsupported broker operation"
 msgstr "Operacija posrednika nije podržana"
@@ -3966,8 +4389,17 @@ msgstr "Nepoznat identifikator sesije"
 msgid "A user login session is required"
 msgstr "Potrebna je korisnička prijavna sesija"
 
+msgid "Invalid request"
+msgstr "Nevažeći zahtev"
+
+msgid "Unknown typed operation"
+msgstr "Nepoznata uneta radnja"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Promena usluge Moonlight je već u toku"
+
+msgid "Wolf did not become ready in time"
+msgstr "Vulf nije bio spreman na vreme"
 
 msgid "Invalid monitor inventory"
 msgstr "Nevažeći inventar monitora"
@@ -4008,6 +4440,13 @@ msgstr "Nevažeće stanje štampanja"
 msgid "Invalid NVIDIA state"
 msgstr "Nevažeće NVIDIA stanje"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr ""
+"Osvetljenost spoljnog ekrana nije dostupna. Potrebna je aktivna lokalna "
+"sesija i podrška za DDC/CI."
+
 msgid "Invalid boot state"
 msgstr "Nevažeće stanje pokretanja"
 
@@ -4032,6 +4471,9 @@ msgstr "Upravljanje izlazima nije dostupno"
 msgid "Pila supports SDR output only"
 msgstr "Pila podržava samo SDR izlaz"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "Aplikacija koja je tražila je zatvorena; promena ekrana je vraćena"
+
 msgid "Output management disappeared"
 msgstr "Upravljanje izlazima je nestalo"
 
@@ -4055,6 +4497,15 @@ msgstr "Pozadina premašuje ograničenje memorije od 16 megapiksela"
 
 msgid "Wallpaper worker failed"
 msgstr "Radni proces pozadine nije uspeo"
+
+msgid "Enter the PIN shown on the device"
+msgstr "Unesite PIN prikazan na ureђaju"
+
+msgid "Enter the six-digit passkey"
+msgstr "Unesite ključ od šest cifara"
+
+msgid "Allow this device to pair?"
+msgstr "Dozvoliti uparivanje ureђaja?"
 
 msgid "Pairing request expired"
 msgstr "Zahtev za uparivanje je istekao"
@@ -4144,6 +4595,25 @@ msgstr "Datum nije dostupan"
 msgid "Time unavailable"
 msgstr "Vreme nije dostupno"
 
+msgid "Could not save the received file"
+msgstr "Nisam mogao da sačuvam primljenu datoteku"
+
+msgid "Not accepting this file"
+msgstr "Ova datoteka se ne prihvata"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "Zahtev za Bluetooth datoteku"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "Otvorite Bluetooth da prihvatite ili odbijete datoteku."
+
+msgid "File transfer complete"
+msgstr "Prenos datoteke je završen"
+
+msgid "File transfer failed"
+msgstr "Prenos datoteke nije uspeo"
+
 msgid "Unknown sender"
 msgstr "Nepoznat pošiljalac"
 
@@ -4225,6 +4695,9 @@ msgstr "nedostaje podudaranje prozora"
 msgid "unsupported decoration"
 msgstr "dekoracija nije podržana"
 
+msgid "Invalid Settings reply"
+msgstr "Nevažeći odgovor podešavanja"
+
 msgid "Invalid system response"
 msgstr "Nevažeći odgovor sistema"
 
@@ -4242,6 +4715,11 @@ msgstr "Nevažeći spisak tehnologija ConnMan"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Nevažeći spisak veza ConnMan"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Nije dostupan nijedan bežični ureђaj. Proverite hardverski prekidač ili "
+"firmver."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Uključite Wi-Fi pre skeniranja"
@@ -4277,10 +4755,54 @@ msgstr "ConnMan nije dostupan"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Skrivena mreža nije pronađena. Proverite njeno ime, signal i stanje radija, pa ponovo skenirajte."
+msgstr ""
+"Skrivena mreža nije pronađena. Proverite njeno ime, signal i stanje radija, "
+"pa ponovo skenirajte."
 
 msgid "VPN is unavailable"
 msgstr "VPN nije dostupan"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · ograničena povezanost"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Povezujem se sa {name}"
+
+msgid "Audio unavailable"
+msgstr "Zvuk nije dostupan"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Zvuk"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Jačina zvuka {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterija {percent}% · puni se"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterija {percent}% · prazni se"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterija {percent}% · potpuno napunjena"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterija {percent}% · ne puni se"
+
+msgid "Battery level unavailable"
+msgstr "Nivo baterije nije dostupan"
 
 msgid "Incomplete split"
 msgstr "Nepotpuna podela"
@@ -4296,6 +4818,31 @@ msgstr "Raspored može imati najviše 12 pločica"
 
 msgid "Unexpected extra tiles"
 msgstr "Neočekivane dodatne pločice"
+
+msgid "Halves"
+msgstr "Polovine"
+
+msgid "Wide left"
+msgstr "Široko levo"
+
+msgid "Wide right"
+msgstr "Gornji desni"
+
+msgid "Thirds"
+msgstr "Trećine"
+
+msgid "Focus"
+msgstr "Fokus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "Štampači"
+
+msgid "Stacked right"
+msgstr "Složeno desno"
+
+msgid "Stacked left"
+msgstr "Podrazumevano pozadinskog"
 
 msgid "Invalid activation sensitivity"
 msgstr "Nevažeća osetljivost aktiviranja"
@@ -4444,11 +4991,43 @@ msgstr "Ovo nije radnja VPN-a"
 msgid "Boot configuration is busy"
 msgstr "Podešavanje podizanja je zauzeto"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Particija za pokretanje nije pronaђena ili je prikačena samo za čitanje"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Stavke podizanja se ne slažu oko podešavanja ublažavanja"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Stavke podizanja ne pominju ublažavanja procesora"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Radno jezgro je pokrenuto bez postavke ublažavanja"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Stavke podizanja se ne slažu oko menija za podizanje"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr ""
+"Stavke za pokretanje su zapisane pre nego što je meni mogao biti sakriven"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Stavke podizanja ne beleže podešavanje menija za podizanje"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Nisu pronađene stavke za podizanje na particiji za podizanje"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Uređaj nije prihvatio prenos"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ovaj podiznik nema meni za prikaz"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Uređaj nije prihvatio prenos"
+
+msgid "The boot partition is missing"
+msgstr "Nedostaje particija za podizanje"
 
 msgid "Monitor worker is unavailable"
 msgstr "Radni proces monitora nije dostupan"
@@ -4465,6 +5044,9 @@ msgstr "Radni proces monitora nije uspeo"
 msgid "Invalid monitor worker response"
 msgstr "Nevažeći odgovor radnog procesa monitora"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitor nije odgovorio na vreme"
+
 msgid "Monitor hardware access requires root"
 msgstr "Pristup hardveru monitora zahteva root"
 
@@ -4473,6 +5055,13 @@ msgstr "Nevažeći zahtev monitora"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor je vratio nevažeći opseg osvetljenja"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitor nije vratio potpun spisak mogućnosti. Uobičajene kontrole se "
+"proveravaju direktno."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor ne otkriva upisivu kontrolu za ovu mogućnost"
@@ -4500,6 +5089,9 @@ msgstr "Radnja upravljačkog programa je već u toku"
 
 msgid "PC setup is not pending"
 msgstr "Podešavanje računara nije na čekanju"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Nije moguće pročitati profil monitora"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Priprema NVIDIA initramfs zahteva root na x86_64"
@@ -4532,11 +5124,26 @@ msgstr "Unosi za pokretanje ne izgledaju kao konfiguracija UFlinux"
 msgid "The boot menu generator produced no entries"
 msgstr "Generator menija za podizanje nije napravio nijednu stavku"
 
+msgid "The package database is unreadable"
+msgstr "Baza paketa je nečitljiva"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Stavka za podizanje NVIDIA Standard nije pronađena"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "Stavke za podizanje NVIDIA sadrže nevažeći cilj otključavanja GPU-a"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Modul za otključavanje GPU-a je neaktivan"
+
+msgid "The GPU unlock module did not load"
+msgstr "Modul za otključavanje GPU-a nije učitan"
+
+msgid "The kernel log could not be read"
+msgstr "Unosi za pokretanje nisu mogli da se pročitaju."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Jezgro nije prijavilo otključavanje za ovaj GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nije definisano pravilo ovlašćenja za ovu operaciju"
@@ -4546,6 +5153,9 @@ msgstr "Ovlašćenje administratora je odbijeno ili otkazano"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistemska služba mora biti aktivirana preko D-Bus-a kao root"
+
+msgid "Request too large or service busy"
+msgstr "Zahtev je prelijep"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Isključite automatsko vreme pre postavljanja sata"
@@ -4565,6 +5175,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Nepoznata operacija"
+
+msgid "System worker failed"
+msgstr "Sistemski radnik nije uspeo"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Izaberite instaliranu IANA vremensku zonu"
@@ -4744,6 +5357,9 @@ msgstr "Uključivanje ili isključivanje Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Potrebna je ovlašćenja za promenu napajanja Bluetooth"
+
+#~ msgid "Service "
+#~ msgstr "Zaustavi uslugu"
 
 #~ msgid "Add Device…"
 #~ msgstr "Dodaj uređaj…"

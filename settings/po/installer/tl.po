@@ -75,6 +75,9 @@ msgstr "Hindi available ang mga UEFI variables"
 msgid "Preparing storage"
 msgstr "Inihahanda ang storage"
 
+msgid "Invalid home path"
+msgstr "Hindi wastong path ng home"
+
 msgid "Invalid target path"
 msgstr "Hindi wastong target path"
 
@@ -233,6 +236,9 @@ msgstr "Hindi wastong password"
 
 msgid "Could not inspect disks."
 msgstr "Hindi ma-inspect ang mga disk."
+
+msgid "Incompatible installer backend"
+msgstr "Hindi tugmang installer backend"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Hindi tagumpay ang pag-install. Maaaring hindi kumpleto ang target."
@@ -974,6 +980,9 @@ msgstr ""
 "Pagkatapos i-save, i-scan at kumonekta gamit ang listahan ng koneksyon. Ang "
 "ConnMan ang pamamahala ng koneksyon; binabasa ng iwd ang protected profile."
 
+msgid "Invalid Settings reply"
+msgstr "Di-wastong sagot ng Settings"
+
 msgid "Cannot encode system operation"
 msgstr "Hindi mabasa ang configuration"
 
@@ -994,6 +1003,10 @@ msgstr "Di-wastong listahan ng VPN connection"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Di-wastong listahan ng VPN connection"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Walang available na Wi-Fi device. Tingnan ang hardware switch o firmware."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "I-on ang Wi-Fi bago mag-scan"
@@ -1025,6 +1038,51 @@ msgstr "Walang nakakonektang display na may magagamit na mode"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ang puwang ng bintana ay dapat nasa pagitan ng 0 at 128 pixel"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Kailangan ng sdptool sa paghanap ng serbisyo ng Bluetooth"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Hindi na available ang Bluetooth device"
+
+msgid "Device did not advertise a control channel"
+msgstr "Hindi kumpirmahin ng kagamitan ang pagbabago."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Hindi available ang Bluetooth"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Hindi available ang Bluetooth"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Hindi na available ang Bluetooth device"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Timed out sa paghihintay ng sagot ng device"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Walang kinikilalang tugon ng device"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Hindi available ang Bluetooth"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Hindi suportado ang kontrol ng Bluetooth"
+
+msgid "Device control channel is busy"
+msgstr "Nag-time out ang mga kontrol ng kagamitan"
+
+msgid "Could not connect to the device control channel"
+msgstr "Hindi makakonekta sa control channel ng device"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Timed out sa paghihintay ng status ng earbud"
+
+msgid "No valid earbud status received"
+msgstr "Hindi nakatanggap ng wastong status ng earbud"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Hindi kumpirmahin ng kagamitan ang pagbabago."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Pumili ng power-saver, balanced o performance"
 
@@ -1037,16 +1095,65 @@ msgstr "Pumili ng ipakita o itago ng boot menu"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Pumili ng boot_menu menu o hidden"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Abala ang boot configuration"
+
 msgid "ConnMan unavailable"
 msgstr "Hindi magamit ang Wolf"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Walang natagpuang hidden network. Suriin ang pangalan, signal at kalagayan ng radio, tapos muling mag-scan."
+msgstr ""
+"Walang natagpuang hidden network. Suriin ang pangalan, signal at kalagayan "
+"ng radio, tapos muling mag-scan."
 
 msgid "VPN is unavailable"
 msgstr "Hindi available ang audio"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · limitadong koneksiyon"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Kumokonekta sa {name}"
+
+msgid "Audio unavailable"
+msgstr "Walang available na audio"
+
+msgid "Sound muted"
+msgstr "Tunog"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Lakas ng tunog {volume}%"
+
+msgid "External power"
+msgstr "Panlabas na suplay ng kuryente"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterya {percent}% · nagcha-charge"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterya {percent}% · nagdi-discharge"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterya {percent}% · puno na"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterya {percent}% · hindi nagcha-charge"
+
+msgid "Battery level unavailable"
+msgstr "Walang available na antas ng baterya"
 
 msgid "Incomplete split"
 msgstr "Di-kumpletong paghahati"
@@ -1063,6 +1170,30 @@ msgstr "Ang isang layout ay maaaring magkaroon ng hanggang 12 tiles"
 
 msgid "Unexpected extra tiles"
 msgstr "Di-inaasahang karagdagang tile"
+
+msgid "Halves"
+msgstr "Kalahati"
+
+msgid "Wide left"
+msgstr "Malapad sa kaliwa"
+
+msgid "Wide right"
+msgstr "Itaas na kanan"
+
+msgid "Thirds"
+msgstr "Tatlong bahagi"
+
+msgid "Focus"
+msgstr "Pokus"
+
+msgid "Quarters"
+msgstr "Mga Printer"
+
+msgid "Stacked right"
+msgstr "Nakapila sa kanan"
+
+msgid "Stacked left"
+msgstr "Default ng backend"
 
 msgid "Invalid activation sensitivity"
 msgstr "Di-wastong activation sensitivity"
@@ -1215,11 +1346,42 @@ msgstr "Hindi ito VPN action"
 msgid "Boot configuration is busy"
 msgstr "Abala ang boot configuration"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr ""
+"Hindi mahanap ang partition ng boot, o naka-mount bilang pagbasa lamang"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Magkasalungat ang mga boot entry sa setting ng mitigasyon"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Hindi binanggit ng mga boot entry ang mitigasyon ng CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Ang running kernel ay sinimulan nang walang setting ng mitigasyon"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Magkasalungat ang mga boot entry sa boot menu"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Nasulat ang mga entry ng boot bago pa mailihim ang menu"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Hindi tinala ng mga boot entry ang setting ng boot menu"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Walang nahanap na boot entry sa boot partition"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Hindi tinanggap ng device ang paglilipat"
+
 msgid "This boot loader has no menu to show"
 msgstr "Walang menu na ipapakita ang boot loader na ito"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Hindi tinanggap ng device ang paglilipat"
+
+msgid "The boot partition is missing"
+msgstr "Wala ang boot partition"
 
 msgid "Monitor worker is unavailable"
 msgstr "Nabigo ang monitor worker"
@@ -1236,6 +1398,9 @@ msgstr "Nabigo ang monitor worker"
 msgid "Invalid monitor worker response"
 msgstr "Di-wastong sagot sa authentication"
 
+msgid "The monitor did not respond in time"
+msgstr "Hindi sumagot ang monitor sa tamang oras"
+
 msgid "Monitor hardware access requires root"
 msgstr "Kailangan ng root para ma-access ang monitor hardware"
 
@@ -1244,6 +1409,13 @@ msgstr "Di-wastong mode"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Bumigay ang monitor ng di-wastong hanay ng liwanag"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Hindi ibinalik ng monitor ang kumpletong listahan ng katangian. Direktang "
+"sinusuri ang mga karaniwang kontrol."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
@@ -1272,6 +1444,9 @@ msgstr "Tumatakbo na ang Settings service"
 
 msgid "PC setup is not pending"
 msgstr "Hindi nakabinbin ang setup ng PC"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Hindi mabasa ang profile ng monitor"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Kailangan ng root sa x86_64 para ihanda ang NVIDIA initramfs"
@@ -1303,11 +1478,26 @@ msgstr "Hindi mukhang configuration ng UFlinux ang mga entry sa pag-boot"
 msgid "The boot menu generator produced no entries"
 msgstr "Walang nagawa na entry ang boot menu generator"
 
+msgid "The package database is unreadable"
+msgstr "Di-mabasa ang database ng package"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Hindi mahanap ang NVIDIA Standard boot entry"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "May di-wastong target ng GPU unlock sa mga NVIDIA boot entry"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Di-aktibo ang module ng pag-unlock ng GPU"
+
+msgid "The GPU unlock module did not load"
+msgstr "Hindi na-load ang module ng pag-unlock ng GPU"
+
+msgid "The kernel log could not be read"
+msgstr "Hindi mabasa ang mga entry sa pag-boot."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Hindi iniulat ng kernel ang pag-unlock para sa GPU na ito"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Walang nakatakdang tuntunin ng awtorisasyon para sa operasyong ito"
@@ -1317,6 +1507,15 @@ msgstr "Tinanggihan o kinansela ang awtorisasyon ng administrator"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Ang system service ay dapat i-activate sa D-Bus bilang root"
+
+msgid "Invalid request"
+msgstr "Di-wastong hiling"
+
+msgid "Request too large or service busy"
+msgstr "Malaki ang request"
+
+msgid "Unknown typed operation"
+msgstr "Di-nakilalang typed na operasyon"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "I-disable ang awtomatikong oras bago itakda ang orasan"
@@ -1336,6 +1535,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Hindi kilalang operasyon"
+
+msgid "System worker failed"
+msgstr "Nabigo ang worker ng system"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Pumili ng naka-install na IANA timezone"
@@ -1448,9 +1650,6 @@ msgstr "I-install ang UFlinux sa kompyuter na ito"
 
 #~ msgid "Refresh"
 #~ msgstr "I-refresh"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Ang boot partition ay dapat FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "Kailangan ng PowerPC ng PReP boot partition"

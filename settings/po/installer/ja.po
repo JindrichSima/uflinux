@@ -74,6 +74,9 @@ msgstr "UEFI 変数を利用できません"
 msgid "Preparing storage"
 msgstr "ストレージの準備中"
 
+msgid "Invalid home path"
+msgstr "ホームのパスが無効です"
+
 msgid "Invalid target path"
 msgstr "無効なターゲットパス"
 
@@ -236,6 +239,9 @@ msgstr "パスワードが無効です"
 
 msgid "Could not inspect disks."
 msgstr "ディスクを検査できませんでした。"
+
+msgid "Incompatible installer backend"
+msgstr "インストーラーのバックエンドに互換性がありません"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "インストールに失敗しました。ターゲットが不完全である可能性があります。"
@@ -979,6 +985,9 @@ msgstr ""
 "保存後、接続リストからスキャンして接続してください。ConnMan が接続を管理し、"
 "iwd が保護プロファイルを読み取ります。"
 
+msgid "Invalid Settings reply"
+msgstr "設定からの応答が無効です"
+
 msgid "Cannot encode system operation"
 msgstr "設定を読み取れません"
 
@@ -999,6 +1008,11 @@ msgstr "VPN接続の一覧が無効です"
 
 msgid "Invalid ConnMan connection list"
 msgstr "VPN接続の一覧が無効です"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Wi-Fi デバイスがありません。ハードウェアスイッチまたはファームウェアを確認し"
+"てください。"
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "スキャンする前に Wi-Fi をオンにしてください"
@@ -1030,6 +1044,51 @@ msgstr "接続中のディスプレイに使用可能なモードがありませ
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ウィンドウの間隔は0から128ピクセルの間である必要があります"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth サービスの検索には sdptool が必要です"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth デバイスはもう利用できません"
+
+msgid "Device did not advertise a control channel"
+msgstr "デバイスが変更を承認しませんでした。"
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth を利用できません"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth を利用できません"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth デバイスはもう利用できません"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "デバイスの応答待ちでタイムアウトしました"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "認識できるデバイス応答がありません"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth を利用できません"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth コントロールに対応していません"
+
+msgid "Device control channel is busy"
+msgstr "デバイス制御がタイムアウトしました"
+
+msgid "Could not connect to the device control channel"
+msgstr "デバイスの制御チャネルに接続できませんでした"
+
+msgid "Timed out waiting for earbud status"
+msgstr "イヤホンの状態待ちでタイムアウトしました"
+
+msgid "No valid earbud status received"
+msgstr "イヤホンの正しい状態を取得できませんでした"
+
+msgid "Earbuds did not confirm the change"
+msgstr "デバイスが変更を承認しませんでした。"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver、balanced、performanceのいずれかを選択してください"
 
@@ -1042,16 +1101,65 @@ msgstr "ブートメニューを表示するか隠すかを選択してくださ
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menuにはmenuまたはhiddenを選択してください"
 
+msgid "Boot configuration has not been read yet"
+msgstr "ブート設定は使用中です"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf は使用できません"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "非公開ネットワークが見つかりません。名称、電波強度、無線の状態を確認してから、もう一度スキャンしてください。"
+msgstr ""
+"非公開ネットワークが見つかりません。名称、電波強度、無線の状態を確認してか"
+"ら、もう一度スキャンしてください。"
 
 msgid "VPN is unavailable"
 msgstr "オーディオを利用できません"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · 接続制限あり"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} に接続中"
+
+msgid "Audio unavailable"
+msgstr "音声を利用できません"
+
+msgid "Sound muted"
+msgstr "サウンド"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "音量 {volume}%"
+
+msgid "External power"
+msgstr "外部電源"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "バッテリ {percent}% · 充電中"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "バッテリ {percent}% · 放電中"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "バッテリ {percent}% · 満充電"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "バッテリ {percent}% · 充電されていません"
+
+msgid "Battery level unavailable"
+msgstr "バッテリー残量を取得できません"
 
 msgid "Incomplete split"
 msgstr "分割が不完全です"
@@ -1067,6 +1175,30 @@ msgstr "レイアウトに配置できるタイルは最大12個です"
 
 msgid "Unexpected extra tiles"
 msgstr "予期しない追加のタイルがあります"
+
+msgid "Halves"
+msgstr "2分割"
+
+msgid "Wide left"
+msgstr "左広め"
+
+msgid "Wide right"
+msgstr "右上"
+
+msgid "Thirds"
+msgstr "3分割"
+
+msgid "Focus"
+msgstr "フォーカス"
+
+msgid "Quarters"
+msgstr "プリンター"
+
+msgid "Stacked right"
+msgstr "右に積み重ね"
+
+msgid "Stacked left"
+msgstr "バックエンドの既定値"
 
 msgid "Invalid activation sensitivity"
 msgstr "有効化の感度が無効です"
@@ -1218,11 +1350,41 @@ msgstr "VPNの操作ではありません"
 msgid "Boot configuration is busy"
 msgstr "ブート設定は使用中です"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "起動パーティションが見つからないか、読み取り専用でマウントされています"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "ブートエントリ間で緩和設定が一致しません"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "ブートエントリに CPU の緩和設定がありません"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "実行中のカーネルは低減設定なしで起動しました"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "ブートエントリ間でブートメニューの設定が一致しません"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "メニューを隠す前に起動エントリが書き込まれていました"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "ブートエントリにブートメニューの設定が記録されていません"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "ブートパーティションにブートエントリが見つかりません"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "デバイスが転送を受け付けませんでした"
+
 msgid "This boot loader has no menu to show"
 msgstr "このブートローダーには表示できるメニューがありません"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "デバイスが転送を受け付けませんでした"
+
+msgid "The boot partition is missing"
+msgstr "ブートパーティションがありません"
 
 msgid "Monitor worker is unavailable"
 msgstr "モニターのワーカーが失敗しました"
@@ -1239,6 +1401,9 @@ msgstr "モニターのワーカーが失敗しました"
 msgid "Invalid monitor worker response"
 msgstr "認証への応答が無効です"
 
+msgid "The monitor did not respond in time"
+msgstr "モニターが時間内に応答しませんでした"
+
 msgid "Monitor hardware access requires root"
 msgstr "モニターのハードウェアアクセスにはroot権限が必要です"
 
@@ -1247,6 +1412,13 @@ msgstr "モードが無効です"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "モニターが無効な明度の範囲を返しました"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"モニターから完全な能力リストが返されませんでした。一般的な操作は直接確認され"
+"ます。"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "モニターはこの機能の書き込み可能な制御を公開していません"
@@ -1274,6 +1446,9 @@ msgstr "設定サービスはすでに実行中です"
 
 msgid "PC setup is not pending"
 msgstr "PCのセットアップは保留されていません"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "モニターのプロファイルを読み込めませんでした"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIAのinitramfsの準備にはx86_64でroot権限が必要です"
@@ -1305,11 +1480,26 @@ msgstr "ブートエントリーは UFlinux の設定のように見えません
 msgid "The boot menu generator produced no entries"
 msgstr "ブートメニューのジェネレーターがエントリを生成しませんでした"
 
+msgid "The package database is unreadable"
+msgstr "パッケージデータベースを読み取れません"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standardのブートエントリが見つかりません"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIAのブートエントリに無効なGPUロック解除の対象が含まれています"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU 解除モジュールが有効ではありません"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU 解除モジュールを読み込めませんでした"
+
+msgid "The kernel log could not be read"
+msgstr "ブートエントリーを読み取れませんでした。"
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "カーネルはこの GPU の解除を報告しませんでした"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "この操作に対する認可ルールが定義されていません"
@@ -1319,6 +1509,15 @@ msgstr "管理者の承認が拒否されたか、取り消されました"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "システムサービスはrootとしてD-Bus経由で有効にする必要があります"
+
+msgid "Invalid request"
+msgstr "要求が無効です"
+
+msgid "Request too large or service busy"
+msgstr "リクエストが大きすぎます"
+
+msgid "Unknown typed operation"
+msgstr "不明なタイプ指定の操作"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "時計を設定する前に自動時刻を無効にしてください"
@@ -1338,6 +1537,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "不明な操作です"
+
+msgid "System worker failed"
+msgstr "システムワーカーが失敗しました"
 
 msgid "Choose an installed IANA timezone"
 msgstr "インストール済みのIANAタイムゾーンを選択してください"
@@ -1451,9 +1653,6 @@ msgstr "このコンピューターに UFlinux をインストール"
 
 #~ msgid "Refresh"
 #~ msgstr "更新"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "ブートパーティションは FAT32 である必要があります"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC には PReP ブートパーティションが必要です"

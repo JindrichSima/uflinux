@@ -72,6 +72,9 @@ msgstr "UEFI متغیرونه نه شته"
 msgid "Preparing storage"
 msgstr "ذخیره چمتو کول"
 
+msgid "Invalid home path"
+msgstr "ناسم کور لار"
+
 msgid "Invalid target path"
 msgstr "ناسم هدف لار"
 
@@ -226,6 +229,9 @@ msgstr "ناوړه پاسورډ"
 
 msgid "Could not inspect disks."
 msgstr "نشو کولای ډیسکونه وڅیړو."
+
+msgid "Incompatible installer backend"
+msgstr "د انسټالر ناساز بیک انډ"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "نصب ناکام شو. ممکن هدف نیمګړی وي."
@@ -958,6 +964,9 @@ msgstr ""
 "له خوندي کولو وروسته، سکن کړئ او د نښلونو له لیست څخه کار اخیستلو سره "
 "ونښلوئ. ConnMan به نښلونه مدیریت کړي؛ iwd به خوندي شوی پروفایل ولولي."
 
+msgid "Invalid Settings reply"
+msgstr "د Settings ناسم ځواب"
+
 msgid "Cannot encode system operation"
 msgstr "تنظیمات لوستل کېدای نه شي"
 
@@ -978,6 +987,9 @@ msgstr "د VPN اړیکو ناسم لیست"
 
 msgid "Invalid ConnMan connection list"
 msgstr "د VPN اړیکو ناسم لیست"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "هیڅ Wi-Fi وسیله شتون نلري. سختوالي سویچ یا فرموییر وګورئ."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "له سکین مخکې Wi-Fi چالان کړئ"
@@ -1009,6 +1021,51 @@ msgstr "هیڅ نښلېدلی ښودونکی کارېدونکی حالت نلر�
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "د کړکۍ واټنونه باید د 0 او 128 پکسلونو ترمنځ وي"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "د Bluetooth خدمتونو لټون sdptool غواړي"
+
+msgid "Bluetooth service lookup failed"
+msgstr "د Bluetooth وسیله بیا شتون نلري"
+
+msgid "Device did not advertise a control channel"
+msgstr "وسیلې بدلون تایید نه دی کړی."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth شتون نه لري"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth شتون نه لري"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "د Bluetooth وسیله بیا شتون نلري"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "د وسیلې د ځواب تمه پای ته ورسېده"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "د وسیلې پېژندل شوی ځواب نشته"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth شتون نه لري"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "د Bluetooth کنټرول ملاتړ نه کېږي"
+
+msgid "Device control channel is busy"
+msgstr "د وسیلې د کنټرولونو وخت پای ته ورسېد"
+
+msgid "Could not connect to the device control channel"
+msgstr "د وسیلې د کنټرول چینل سره اړیکه ونه شوه"
+
+msgid "Timed out waiting for earbud status"
+msgstr "د غوږ نیونکو د حالت تمه پای ته ورسېده"
+
+msgid "No valid earbud status received"
+msgstr "د غوږ نیونکو سم حالت ترلاسه نه شو"
+
+msgid "Earbuds did not confirm the change"
+msgstr "وسیلې بدلون تایید نه دی کړی."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver، balanced یا performance وټاکئ"
 
@@ -1021,16 +1078,65 @@ msgstr "د بوټ‌مینو ښودل یا پټول وټاکئ"
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu menu یا hidden وټاکئ"
 
+msgid "Boot configuration has not been read yet"
+msgstr "د بوټ جوړښت بوخت دی"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf شتون نه لري"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "پټه شبکه ونه موندل شوه. د هغې نوم، سګنال او د راډیو حالت وګوره، بیا بیا سکین کړئ."
+msgstr ""
+"پټه شبکه ونه موندل شوه. د هغې نوم، سګنال او د راډیو حالت وګوره، بیا بیا سکین "
+"کړئ."
 
 msgid "VPN is unavailable"
 msgstr "غږ شتون نه لري"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · محدود اړیکه"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "له {name} سره نښلېږي"
+
+msgid "Audio unavailable"
+msgstr "غږ شتون نلري"
+
+msgid "Sound muted"
+msgstr "غږ"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "د غږ کچه {volume}٪"
+
+msgid "External power"
+msgstr "بهرنۍ بریښنا"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "بیټرۍ {percent}٪ · په چارج کېدو"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "بیټرۍ {percent}٪ · په خاليېدو"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "بیټرۍ {percent}٪ · په بشپړ ډول چارҷ شوې"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "بیټرۍ {percent}٪ · نه چارج کیږي"
+
+msgid "Battery level unavailable"
+msgstr "د بیټرۍ کچه شتون نلري"
 
 msgid "Incomplete split"
 msgstr "نیمګړی وېش"
@@ -1046,6 +1152,30 @@ msgstr "یوه ترتیبه کولی شي تر 12 ټایلونه ولري"
 
 msgid "Unexpected extra tiles"
 msgstr "ناڅاپي اضافي ټایلونه"
+
+msgid "Halves"
+msgstr "نیمایي"
+
+msgid "Wide left"
+msgstr "کیڼ لوري ته پلن"
+
+msgid "Wide right"
+msgstr "پورته ښي"
+
+msgid "Thirds"
+msgstr "درېیمې"
+
+msgid "Focus"
+msgstr "تمرکز"
+
+msgid "Quarters"
+msgstr "پرنټرونه"
+
+msgid "Stacked right"
+msgstr "په ښي اړخ کې راټول"
+
+msgid "Stacked left"
+msgstr "د بیک انډ ډیفالټ"
 
 msgid "Invalid activation sensitivity"
 msgstr "د فعالېدو ناسم حساسیت"
@@ -1197,11 +1327,41 @@ msgstr "دا د VPN کړنه نه ده"
 msgid "Boot configuration is busy"
 msgstr "د بوټ جوړښت بوخت دی"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "د بوت وېش موندل شوی نه دی، یا یوازې-د لوستلو ډول نښلول شوی"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "د بوټ ثبتونه د کمولو په ترتیب کې اختلاف لري"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "د بوټ ثبتونه د CPU کمولو یادونه نه کوي"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "روان کرنله د کمولو پرته له تنظیماتو پیل شوه"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "د بوټ ثبتونه د بوټ په مینو کې اختلاف لري"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "د بوت ثبتونه د دې مخکې ولیکل شول چې غورنۍ پټه کړای شي"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "د بوټ ثبتونه د بوټ مینو ترتیب نه لیکنکوي"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "د بوټ پارټیشن کې هیڅ بوټ‌ننوتنه ونه موندل شوه"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "وسیله لېږد ونه مانه"
+
 msgid "This boot loader has no menu to show"
 msgstr "دې بوټ‌لوډر ته د ښودلو مینو نلري"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "وسیله لېږد ونه مانه"
+
+msgid "The boot partition is missing"
+msgstr "د بوټ برخه ورکه ده"
 
 msgid "Monitor worker is unavailable"
 msgstr "د څارونکي کاري‌رونده ناکامه شوه"
@@ -1218,6 +1378,9 @@ msgstr "د څارونکي کاري‌رونده ناکامه شوه"
 msgid "Invalid monitor worker response"
 msgstr "د تصدیق ناسم ځواب"
 
+msgid "The monitor did not respond in time"
+msgstr "مانیټر په وخت کې ځواب ورنکړ"
+
 msgid "Monitor hardware access requires root"
 msgstr "د څارونکي سخت‌افزايي لاسرسي ته root پکار دی"
 
@@ -1226,6 +1389,13 @@ msgstr "حالت ناسم دی"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "څارونکي د روڼوالي ناسمه لړه ورکړه"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"مونږور د وړتیاوو بشپړ لیست ور نه ګرځوله. عادي کنټرولونه په مستقیم ډول کتل "
+"کیږي."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "څارونکی د دې ځانګړنې لپاره د لیکلو وړ کنټرول نه ورکوي"
@@ -1253,6 +1423,9 @@ msgstr "د تنظیماتو خدمت لا دمخه روان دی"
 
 msgid "PC setup is not pending"
 msgstr "د PC برابرول ځنډول شوي نه دي"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "د ښودونکي پروفایل ونه لوستل شو"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "په x86_64 کې د NVIDIA initramfs برابرولو ته root پکار دی"
@@ -1284,11 +1457,26 @@ msgstr "د بوټ ننوتنې د UFlinux د جوړښت په څېر نه ښکا�
 msgid "The boot menu generator produced no entries"
 msgstr "د بوټ‌مینو جوړونکي هیڅ ننوتنه نه ده جوړه کړې"
 
+msgid "The package database is unreadable"
+msgstr "د بستو ډیټابیس د لوستلو وړ نه دی"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "د NVIDIA Standard بوټ‌ننوتنه ونه موندل شوه"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "د NVIDIA بوټ‌ننوتنو کې د GPU خلاصولو ناسمه موخه ده"
+
+msgid "The GPU unlock module is inactive"
+msgstr "د GPU قلاتړی ماډل غیر فعال دی"
+
+msgid "The GPU unlock module did not load"
+msgstr "د GPU قلاتړی ماډل نه پورته شو"
+
+msgid "The kernel log could not be read"
+msgstr "د بوټ ننوتنې ونه لوستل شوې."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "کرنله د دې GPU لپاره قلاتړی راپور نه کړ"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "د دې عملیاتو لپاره د واکمنولو قانون نه دی ټاکل شوی"
@@ -1298,6 +1486,15 @@ msgstr "د مدیریت واکمنول رد شول یا لغوه شول"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "د سیسټم خدمت باید د root په توګه د D-Bus له لارې فعال شي"
+
+msgid "Invalid request"
+msgstr "ناسمه غوښتنه"
+
+msgid "Request too large or service busy"
+msgstr "غوښتنه ډېره لویه ده"
+
+msgid "Unknown typed operation"
+msgstr "نامعلوم ټایپ شوی عملیه"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "د ساعت له ټاکلو مخکې اتوماتیک وخت غیرفعال کړئ"
@@ -1317,6 +1514,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "نامعلوم عملیات"
+
+msgid "System worker failed"
+msgstr "د سیسټم کارونکي ناکامه"
 
 msgid "Choose an installed IANA timezone"
 msgstr "نصب شوې د IANA وخت‌سیمه وټاکئ"
@@ -1425,9 +1625,6 @@ msgstr "UFlinux په دې کمپیوټر کې نصب کړئ"
 
 #~ msgid "Refresh"
 #~ msgstr "تازه کړئ"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "د بوټ پارټیشن باید FAT32 وي"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC د PReP بوټ پارټیشن ته اړتیا لري"

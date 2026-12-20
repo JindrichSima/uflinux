@@ -72,6 +72,9 @@ msgstr "UEFI aldagaiak ez daude eskuragarri"
 msgid "Preparing storage"
 msgstr "Biltegiratzea prestatzen"
 
+msgid "Invalid home path"
+msgstr "Karpeta nagusiaren bide baliogabea"
+
 msgid "Invalid target path"
 msgstr "Balioz gabeko helburu-bidea"
 
@@ -234,6 +237,9 @@ msgstr "Pasahitz baliogabea"
 
 msgid "Could not inspect disks."
 msgstr "Ezin izan dira diskoak aztertu."
+
+msgid "Incompatible installer backend"
+msgstr "Instalatzailearen atzeko-zerbitzua ez da bateragarria"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "Instalazioak huts egin du. Helburua osatu gabe egon daiteke."
@@ -983,6 +989,9 @@ msgstr ""
 "Gordeta, eskaneatu eta konektatu konektatze-zerrendaren bidez. ConnMan-ek "
 "kudeatuko du konektatzea; iwd-k irakurriko du profila babestua."
 
+msgid "Invalid Settings reply"
+msgstr "Ezarpenen erantzun baliogabea"
+
 msgid "Cannot encode system operation"
 msgstr "Ezin da konfigurazioa irakurri"
 
@@ -1003,6 +1012,11 @@ msgstr "VPN konexioen zerrenda baliogabea"
 
 msgid "Invalid ConnMan connection list"
 msgstr "VPN konexioen zerrenda baliogabea"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Ez dago Wi-Fi gailurik erabilgarri. Egiaztatu hardware-etengailua edo "
+"firmware-a."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Piztu Wi-Fi bilatu aurretik"
@@ -1034,6 +1048,51 @@ msgstr "Konektatutako pantaila batek ere ez du erabilgarri den modurik"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Leihoen arteko tarteek 0 eta 128 pixel artekoak izan behar dute"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth zerbitzu bilaketak sdptool behar du"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth gailua ez dago erabilgarri jada"
+
+msgid "Device did not advertise a control channel"
+msgstr "Gailuak ez du aldaketa berretsi."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ez dago erabilgarri"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ez dago erabilgarri"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth gailua ez dago erabilgarri jada"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Denbora gainditu da gailuaren erantzuna zain"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ez da gailuaren erantzunik ezagutu"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ez dago erabilgarri"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Onartzen ez den Bluetooth kontrola"
+
+msgid "Device control channel is busy"
+msgstr "Gailuaren kontrolek denbora-muga gainditu dute"
+
+msgid "Could not connect to the device control channel"
+msgstr "Ezin izan da gailuaren aginte kanalera konektatu"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Denbora gainditu da entzungailuen egoera zain"
+
+msgid "No valid earbud status received"
+msgstr "Ez da entzungailuen egoera baliozkorik jaso"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Gailuak ez du aldaketa berretsi."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Aukeratu energia aurreztea, orekatua edo errendimendua"
 
@@ -1046,16 +1105,65 @@ msgstr "Aukeratu abio-menua erakustea edo ezkutatzea"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Aukeratu menu edo hidden boot_menu-rako"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Abio-konfigurazioa okupatuta dago"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ez dago erabilgarri"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Ezkutuko sarea ez da aurkitu. Egiaztatu haren izena, seinalea eta erradioaren egoera, eta bilatu berriro."
+msgstr ""
+"Ezkutuko sarea ez da aurkitu. Egiaztatu haren izena, seinalea eta "
+"erradioaren egoera, eta bilatu berriro."
 
 msgid "VPN is unavailable"
 msgstr "Soinua ez dago erabilgarri"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · konektibitate mugatua"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name}(e)ra konektatzen"
+
+msgid "Audio unavailable"
+msgstr "Audioa ez dago erabilgarri"
+
+msgid "Sound muted"
+msgstr "Soinua"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Bolumena {volume}%"
+
+msgid "External power"
+msgstr "Kanpoko energia"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Bateria {percent}% · kargatzen"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Bateria {percent}% · deskargatzen"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Bateria {percent}% · guztiz kargatuta"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Bateria {percent}% · ez da kargatzen"
+
+msgid "Battery level unavailable"
+msgstr "Bateria maila ez dago erabilgarri"
 
 msgid "Incomplete split"
 msgstr "Zatiketa osatu gabea"
@@ -1071,6 +1179,30 @@ msgstr "Diseinu batek gehienez 12 lauza izan ditzake"
 
 msgid "Unexpected extra tiles"
 msgstr "Ustekabeko lauza gehigarriak"
+
+msgid "Halves"
+msgstr "Erdiak"
+
+msgid "Wide left"
+msgstr "Zabal ezkerraldean"
+
+msgid "Wide right"
+msgstr "Goiko eskuineko"
+
+msgid "Thirds"
+msgstr "Hirurenak"
+
+msgid "Focus"
+msgstr "Fokoa"
+
+msgid "Quarters"
+msgstr "Inprimagailuak"
+
+msgid "Stacked right"
+msgstr "Pila eskuinean"
+
+msgid "Stacked left"
+msgstr "Atzeko-zerbitzuko lehenetsia"
 
 msgid "Invalid activation sensitivity"
 msgstr "Aktibazio-sentsibilitate baliogabea"
@@ -1224,11 +1356,41 @@ msgstr "Ez da VPN-ekintza bat"
 msgid "Boot configuration is busy"
 msgstr "Abio-konfigurazioa okupatuta dago"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Abio partizioa ez da aurkitu, edo irakurtzeko moduan muntatuta dago"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Abio-sarrerak ez daude ados mitigazioaren ezarpenarekin"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Abio-sarrerak ez dute CPUren mitigaziorik aipatzen"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Exekutatzen ari den kernela arintze konfiguraziorik gabe abiarazi da"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Abio-sarrerak ez daude ados abio-menuarekin"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Abio sarrerak menua ezkutatu ahal izan baino lehenago idatzi ziren"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Abio-sarrerak ez dute abio-menuaren ezarpenik erregistratzen"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Ez da abio-sarrerarik aurkitu abioko partizioan"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Gailuak ez du transferentzia onartu"
+
 msgid "This boot loader has no menu to show"
 msgstr "Abio-kargatzaile honek ez du erakusteko menurik"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Gailuak ez du transferentzia onartu"
+
+msgid "The boot partition is missing"
+msgstr "Abio-partizioa falta da"
 
 msgid "Monitor worker is unavailable"
 msgstr "Monitore-prozesuak huts egin du"
@@ -1245,6 +1407,9 @@ msgstr "Monitore-prozesuak huts egin du"
 msgid "Invalid monitor worker response"
 msgstr "Autentifikazio-erantzun baliogabea"
 
+msgid "The monitor did not respond in time"
+msgstr "Monitoreak ez du denboran erantzun"
+
 msgid "Monitor hardware access requires root"
 msgstr "Monitorearen hardwarera sartzeko root behar da"
 
@@ -1253,6 +1418,13 @@ msgstr "Modu baliogabea"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitoreak distira-tarte baliogabea itzuli du"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Monitoreak ez zuen gaitasun zerrenda osoa itzuli. Aginte ohikoak zuzenean "
+"egiaztatzen dira."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitoreak ez du eginbide honetarako kontrol idazgarririk eskaintzen"
@@ -1280,6 +1452,9 @@ msgstr "Ezarpenen zerbitzua dagoeneko martxan dago"
 
 msgid "PC setup is not pending"
 msgstr "Ordenagailuaren konfigurazioa ez dago egiteke"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Ezin izan da monitorearen profila irakurri"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs prestatzeak root behar du x86_64-n"
@@ -1311,11 +1486,26 @@ msgstr "Abioko sarrerak ez dira UFlinux konfigurazio baten antzera"
 msgid "The boot menu generator produced no entries"
 msgstr "Abio-menuaren sortzaileak ez du sarrerarik sortu"
 
+msgid "The package database is unreadable"
+msgstr "Paketeen datu-basea irakurtezina da"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ezin izan da NVIDIA Standard abio-sarrera aurkitu"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA abio-sarrerek GPU desblokeatzeko helburu baliogabea dute"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU desblokeo modulua ez dago gaituta"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU desblokeo modulua ez da kargatu"
+
+msgid "The kernel log could not be read"
+msgstr "Ezin izan dira abioko sarrerak irakurri."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kernelak ez zuen GPU honen desblokeorik jakinarazi"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ez da baimen-araurik zehaztu eragiketa honetarako"
@@ -1325,6 +1515,15 @@ msgstr "Administratzailearen baimena ukatu edo bertan behera utzi da"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistema-zerbitzua D-Bus bidez aktibatu behar da root gisa"
+
+msgid "Invalid request"
+msgstr "Eskaera baliogabea"
+
+msgid "Request too large or service busy"
+msgstr "Eskaera handiegia"
+
+msgid "Unknown typed operation"
+msgstr "Idatzitako eragiketa ezezaguna"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Desgaitu ordu automatikoa erlojua ezarri aurretik"
@@ -1344,6 +1543,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Eragiketa ezezaguna"
+
+msgid "System worker failed"
+msgstr "Sistemako langileak huts egin du"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Aukeratu instalatutako IANA ordu-eremu bat"
@@ -1457,9 +1659,6 @@ msgstr "Instalatu UFlinux ordenagailu honetan"
 
 #~ msgid "Refresh"
 #~ msgstr "Freskatu"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Abio-partizioak FAT32 izan behar du"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC-k PReP abio-partizioa behar du"

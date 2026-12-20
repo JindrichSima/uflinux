@@ -615,6 +615,9 @@ msgstr "సాఫ్ట్‍వేర్‌"
 msgid "Graphics"
 msgstr "రేఖాచిత్రాలు"
 
+msgid "Distribution"
+msgstr "డిస్ట్రిబ్యూషన్"
+
 msgid "Distribution version"
 msgstr "పంపిణీ వెర్షన్"
 
@@ -1240,6 +1243,51 @@ msgstr "శోధన సెట్టింగ్లు"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "విండో గ్యాప్‌లు 0 నుండి 128 పిక్సెల్ల మధ్య ఉండాలి"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Bluetooth సేవల శోధనకు sdptool అవసరం"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth పరికరం ఇప్పుడు అందుబాటులో లేదు"
+
+msgid "Device did not advertise a control channel"
+msgstr "మార్పును పరికరం ధృవీకరించలేదు."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth అందుబాటులో లేదు"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth అందుబాటులో లేదు"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth పరికరం ఇప్పుడు అందుబాటులో లేదు"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "పరికర స్పందన కోసం వేచి చూడటం కాలం ముగిసింది"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "గుర్తించబడిన పరికర ప్రతిస్పందన లేదు"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth అందుబాటులో లేదు"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth నియంత్రణకు మద్దతు లేదు"
+
+msgid "Device control channel is busy"
+msgstr "పరికర నియంత్రణలు టైమ్ అవుట్ అయ్యాయి"
+
+msgid "Could not connect to the device control channel"
+msgstr "పరికర నియంత్రణ చానల్‌కు కనెక్ట్ కాలేదు"
+
+msgid "Timed out waiting for earbud status"
+msgstr "ఇయర్‌బడ్ స్థితి కోసం వేచి చూడటం కాలం ముగిసింది"
+
+msgid "No valid earbud status received"
+msgstr "ఇయర్‌బడ్‌ల చెల్లుబాటు స్థితి రాలేదు"
+
+msgid "Earbuds did not confirm the change"
+msgstr "మార్పును పరికరం ధృవీకరించలేదు."
+
 msgid "PNG"
 msgstr "PNG"
 
@@ -1366,6 +1414,9 @@ msgstr "బూట్ మెనూ చూపించు లేదా దాచ�
 msgid "Choose boot_menu menu or hidden"
 msgstr "boot_menu కోసం menu లేదా hidden ఎంచుకోండి"
 
+msgid "Boot configuration has not been read yet"
+msgstr "బూట్ కాన్ఫిగరేషన్ బిజీగా ఉంది"
+
 msgid "Restart"
 msgstr "పునఃప్రారంభించు"
 
@@ -1374,6 +1425,9 @@ msgstr "షట్ డౌన్ చేయి"
 
 msgid "Cannot encode system operation"
 msgstr "సిస్టం ఆపరేషన్‌ను ఎన్‌కోడ్ చేయలేరు"
+
+msgid "Invalid system reply"
+msgstr "వ్యవస్థ యొక్క తప్పుడు స్పందన"
 
 msgid "This Computer"
 msgstr "ఈ కంప్యూటర్"
@@ -1411,14 +1465,23 @@ msgstr "OpenDocument ప్రెజెంటేషన్"
 msgid "Request too large"
 msgstr "అభ్యర్థన చాలా పెద్దది"
 
+msgid "Invalid typed system request"
+msgstr "టైప్ చేసిన తప్పుడు వ్యవస్థ అభ్యర్థన"
+
 msgid "Missing value"
 msgstr "విలువ లేదు"
+
+msgid "Invalid value"
+msgstr "తప్పుడు విలువ"
 
 msgid "Choose on or off"
 msgstr "ఆన్ లేదా ఆఫ్ ఎంచుకోండి"
 
 msgid "Specify a Bluetooth device path"
 msgstr "Bluetooth పరికర మార్గాన్ని నిర్దిష్టం చేయండి"
+
+msgid "Invalid state"
+msgstr "తప్పుడు స్థితి"
 
 msgid "Missing control"
 msgstr "నియంత్రణ లేదు"
@@ -1439,6 +1502,9 @@ msgstr "వినియోగం: uflinux-settingsctl mitigations status|on|off"
 msgid "Usage: uflinux-settingsctl boot-menu status|show|hide"
 msgstr "వినియోగం: uflinux-settingsctl boot-menu status|show|hide"
 
+msgid "Invalid typed request"
+msgstr "టైప్ చేసిన తప్పుడు అభ్యర్థన"
+
 msgid ""
 "Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
@@ -1452,6 +1518,9 @@ msgstr ""
 
 msgid "No user D-Bus session is available"
 msgstr "వినియోగదారు D-Bus సెషన్ అందుబాటులో లేదు"
+
+msgid "Applications could not be loaded"
+msgstr "అప్లికేషన్లను లోడ్ చేయలేకపోయాము"
 
 #, rust-format
 msgid "Could not open Settings: {error}"
@@ -3285,8 +3354,14 @@ msgstr "మూలం తక్కువ-మెమరీ ప్రివ్యూ
 msgid "Unsupported capture format"
 msgstr "మద్దతు లేని క్యాప్చర్ ఫార్మాట్"
 
+msgid "Capture stopped"
+msgstr "క్యాప్చర్ ఆపివేయబడింది"
+
 msgid "Cannot allocate capture buffer"
 msgstr "క్యాప్చర్ బఫర్‌ను కేటాయించలేము"
+
+msgid "Capture failed"
+msgstr "క్యాప్చర్ విఫలమైంది"
 
 msgid "Cannot map capture buffer"
 msgstr "క్యాప్చర్ బఫర్‌ను మ్యాప్ చేయలేము"
@@ -3348,9 +3423,6 @@ msgstr "టాస్క్‌బార్‌కు పిన్ చేయి"
 
 msgid "Open containing folder"
 msgstr "పెట్టెను తెరవండి"
-
-msgid "Applications could not be loaded"
-msgstr "అప్లికేషన్లను లోడ్ చేయలేకపోయాము"
 
 msgid "Searching…"
 msgstr "వెతుకుతోంది..."
@@ -3429,6 +3501,21 @@ msgstr "సెషన్ మేనేజర్ అందుబాటులో ల
 msgid "Action could not be completed"
 msgstr "చర్యను పూర్తి చేయలేకపోయాము"
 
+msgid "Bass Up"
+msgstr "బాస్ పైకి"
+
+msgid "Bass Off"
+msgstr "బాస్ ఆఫ్"
+
+msgid "Voice"
+msgstr "ధ్వని"
+
+msgid "Heavy"
+msgstr "భారీ"
+
+msgid "Classic"
+msgstr "క్లాసిక్"
+
 msgid "Invalid address"
 msgstr "చెల్లని చిరునామా"
 
@@ -3440,6 +3527,65 @@ msgstr "సరిపోలే Samsung సందేశం లేదు"
 
 msgid "No recognized device response"
 msgstr "గుర్తించబడిన పరికర ప్రతిస్పందన లేదు"
+
+msgid "Left"
+msgstr "ఎడమ"
+
+msgid "Right"
+msgstr "కుడి"
+
+msgid "Case"
+msgstr "కేస్"
+
+msgid "Bass boost"
+msgstr "బాస్ బూస్ట్"
+
+msgid "Smooth"
+msgstr "మృదువు"
+
+msgid "Clear"
+msgstr "స్పష్టం"
+
+msgid "Treble boost"
+msgstr "ట్రెబిల్ బూస్ట్"
+
+msgid "Custom"
+msgstr "అనుకూలం"
+
+msgid "Noise control with one earbud"
+msgstr "ఒక ఇయర్‌బడ్ తో శోర్ నియంత్రణ"
+
+msgid "Ambient level"
+msgstr "పరిసర స్థాయి"
+
+msgid "Voice detect"
+msgstr "ధ్వని గుర్తింపు"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Resume after"
+msgstr "తర్వాత కొనసాగించండి"
+
+msgid "Pause when removed"
+msgstr "తీసినప్పుడు ఆపివేయండి"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Siren detection"
+msgstr "సైరెన్ గుర్తింపు"
+
+msgid "Ambient sound during calls"
+msgstr "కాల్‌ల సమయంలో పరిసర ధ్వని"
+
+msgid "Calls"
+msgstr "కాల్‌లు"
+
+msgid "Seamless connection"
+msgstr "అంతరాయం లేని కనెక్షన్"
+
+msgid "General"
+msgstr "సాధారణం"
+
+msgid "Neck stretch reminder"
+msgstr "మెడ సాగింపు గుర్తుచేసేది"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Firmware"
@@ -3453,6 +3599,9 @@ msgstr "కమాండ్‌కు మద్దతు లేదు"
 
 msgid "Unsupported value"
 msgstr "మద్దతు లేని విలువ"
+
+msgid "Sound through"
+msgstr "ధ్వని ద్వారా"
 
 msgid "Battery read rejected"
 msgstr "బ్యాటరీ రీడింగ్ తిరస్కరించబడింది"
@@ -3469,14 +3618,66 @@ msgstr "పరిసర"
 msgid "Active noise filter"
 msgstr "క్రియాశీల శబ్ద వడపోత"
 
+msgid "Earbud battery"
+msgstr "ఇయర్‌బడ్ బ్యాటరీ"
+
 msgid "earbud"
 msgstr "ఇయర్‌బడ్"
 
 msgid "Unknown codec"
 msgstr "తెలియని కోడెక్"
 
+msgid "Automatic ear detection"
+msgstr "చెవి స్వయంచాలక గుర్తింపు"
+
+msgid "Noise control with one AirPod"
+msgstr "ఒక AirPod తో శోర్ నియంత్రణ"
+
+msgid "Swipe to change volume"
+msgstr "స్థాయి మార్చడానికి స్వైప్ చేయండి"
+
+msgid "Personalized volume"
+msgstr "వ్యక్తిగత స్థాయి"
+
+msgid "Conversation awareness"
+msgstr "సంభాషణ అవగాహన"
+
+msgid "Adaptive"
+msgstr "అనుసరణాత్మక"
+
 msgid "Noise control"
 msgstr "శబ్ద నియంత్రణ"
+
+msgid "Press speed"
+msgstr "నొక్కే వేగం"
+
+msgid "Default"
+msgstr "డిఫాల్ట్"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Slower"
+msgstr "నెమ్మదిగా"
+
+msgid "Slowest"
+msgstr "అత్యంత నెమ్మది"
+
+msgid "Hold duration"
+msgstr "పట్టిఉండే కాలవ్యవధి"
+
+msgid "Shorter"
+msgstr "చిన్నది"
+
+msgid "Shortest"
+msgstr "అతి చిన్నది"
+
+msgid "Swipe length"
+msgstr "స్వైప్ పొడవు"
+
+msgid "Longer"
+msgstr "పొడవుగా"
+
+msgid "Longest"
+msgstr "అతి పొడవు"
 
 msgid "Adaptive reduction"
 msgstr "అనుకూల తగ్గింపు"
@@ -3487,11 +3688,85 @@ msgstr "మద్దతు లేని సెట్టింగ్"
 msgid "Unknown control"
 msgstr "తెలియని నియంత్రణ"
 
+msgid "Quiet"
+msgstr "ప్రశాంతం"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Aware"
+msgstr "తెలివిగా"
+
 msgid "Listening mode"
 msgstr "వినే మోడ్"
 
+msgid "Never"
+msgstr "ఎప్పటికీ లేదు"
+
+msgid "1 hour"
+msgstr "1 గంట"
+
+msgid "Still"
+msgstr "స్థిరం"
+
+msgid "Voice prompts"
+msgstr "వాయిస్ ప్రాంప్ట్‌లు"
+
+msgid "Standby timer"
+msgstr "స్టాండ్‌బై టైమర్"
+
+msgid "Multipoint"
+msgstr "బహుళ-బిందు"
+
+msgid "Immersive audio"
+msgstr "మునిగే ధ్వని"
+
+msgid "Touch controls"
+msgstr "స్పర్శ నియంత్రణలు"
+
+msgid "Single pinch"
+msgstr "ఒక నొక్కు"
+
+msgid "Double pinch"
+msgstr "ద్వి నొక్కడం"
+
+msgid "Triple pinch"
+msgstr "త్రిత్వ నొక్కడం"
+
+msgid "Pinch and hold"
+msgstr "నొక్కి ఉంచండి"
+
+msgid "Double pinch during calls"
+msgstr "కాల్‌ల సమయంలో ద్వి నొక్కడం"
+
+msgid "Hold during calls"
+msgstr "కాల్‌ల సమయంలో పట్టిఉంచడం"
+
+msgid "Volume swipe"
+msgstr "వాల్యూమ్ స్వైప్"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Gestures"
+msgstr "సంకేతాలు"
+
+msgid "360 audio"
+msgstr "360 ఆడియో"
+
+msgid "Head tracking"
+msgstr "తల ట్రాకింగ్"
+
+msgid "Voice boost"
+msgstr "ధ్వని బూస్ట్"
+
+msgid "Volume normalization"
+msgstr "వాల్యూమ్ సామాన్యీకరణ"
+
 msgid "Ear tip fit"
 msgstr "చెవి చిట్కా అమరిక"
+
+msgid "Left fit"
+msgstr "ఎడమ సరిపోలిక"
+
+msgid "Right fit"
+msgstr "కుడి సరిపోలిక"
 
 msgid "Adjust tip"
 msgstr "చిట్కాను సర్దుబాటు చేయి"
@@ -3503,8 +3778,20 @@ msgstr "బాగుంది"
 msgid "Test failed"
 msgstr "పరీక్ష విఫలమైంది"
 
+msgid "Ring briefly"
+msgstr "కొద్దిసేపు మోగించండి"
+
+msgid "Stop"
+msgstr "ఆపండి"
+
 msgid "Find earbuds"
 msgstr "ఇయర్‌బడ్‌లను కనుగొను"
+
+msgid "Low latency"
+msgstr "తక్కువ ఆలస్యం"
+
+msgid "Spatial audio"
+msgstr "ప్రాదేశిక ఆడియో"
 
 msgid "Malformed GATT tree"
 msgstr "చెల్లని GATT చెట్టు"
@@ -3554,6 +3841,15 @@ msgstr "వాచ్ బ్యాటరీ"
 msgid "Speaker battery"
 msgstr "స్పీకర్ బ్యాటరీ"
 
+msgid "Main"
+msgstr "ప్రధానం"
+
+msgid "Bass Boost"
+msgstr "బాస్ పెంపు"
+
+msgid "Flat"
+msgstr "స్థిరం"
+
 msgid "Unknown preset"
 msgstr "తెలియని ప్రీసెట్"
 
@@ -3563,11 +3859,23 @@ msgstr "ఈక్వలైజర్"
 msgid "Supported"
 msgstr "మద్దతు ఉంది"
 
+msgid "Ring"
+msgstr "మోగించు"
+
 msgid "Find device"
 msgstr "పరికరాన్ని కనుగొను"
 
+msgid "Sync"
+msgstr "సమకూర్చు"
+
 msgid "Watch time"
 msgstr "వాచ్ సమయం"
+
+msgid "Model"
+msgstr "రకము"
+
+msgid "Manufacturer"
+msgstr "తయారీదారు"
 
 msgid "HID++ request timed out"
 msgstr "HID++ అభ్యర్థన గడువు ముగిసింది"
@@ -3588,17 +3896,91 @@ msgstr "DPI తిరస్కరించబడింది"
 msgid "Pointer DPI"
 msgstr "పాయింటర్ DPI"
 
+msgid "Middle"
+msgstr "మధ్యం"
+
+msgid "Forward"
+msgstr "ముందుకు"
+
 msgid "Unavailable mapping"
 msgstr "మ్యాపింగ్ అందుబాటులో లేదు"
 
 msgid "Unsupported mapping"
 msgstr "మద్దతు లేని మ్యాపింగ్"
 
+msgid "Mouse buttons"
+msgstr "మౌస్ బటన్లు"
+
+msgid "High-resolution scrolling"
+msgstr "అధిక-రిజల్యూషన్ స్క్రోల్"
+
+msgid "Horizontal scrolling"
+msgstr "అడ్డంగా స్క్రోల్"
+
+msgid "Multi-touch"
+msgstr "బహుళ-స్పర్శ"
+
+msgid "Pressure"
+msgstr "పీడనం"
+
+msgid "Volume keys"
+msgstr "వాల్యూమ్ బటన్లు"
+
+msgid "Playback keys"
+msgstr "ప్లేబ్యాక్ కీలు"
+
+msgid "Side buttons"
+msgstr "పార్శ్వ బటన్లు"
+
+msgid "Guide button"
+msgstr "మార్గదర్శక బటన్"
+
+msgid "Stick clicks"
+msgstr "స్టిక్ క్లిక్‌లు"
+
+msgid "D-pad"
+msgstr "డి-ప్యాడ్"
+
+msgid "Analog triggers"
+msgstr "అనలాగ్ ట్రిగ్గర్లు"
+
+msgid "Test"
+msgstr "పరీక్ష"
+
 msgid "Vibration"
 msgstr "కంపనం"
 
+msgid "Axis sample"
+msgstr "అక్ష నమూనా"
+
 msgid "Input features"
 msgstr "ఇన్‌పుట్ లక్షణాలు"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "నీలం"
+
+msgid "Mint"
+msgstr "పుదీనా"
+
+msgid "Purple"
+msgstr "ఊదా"
+
+msgid "Amber"
+msgstr "అంబర్"
+
+msgid "Red"
+msgstr "ఎరుపు"
+
+msgid "Release"
+msgstr "వదిలేయండి"
+
+msgid "Light"
+msgstr "లైట్"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Firm"
+msgstr "కఠినం"
 
 msgid "Unsupported color"
 msgstr "మద్దతు లేని రంగు"
@@ -3615,11 +3997,17 @@ msgstr "లైట్ బార్‌ను అమర్చు"
 msgid "Set trigger resistance"
 msgstr "ట్రిగ్గర్ నిరోధాన్ని అమర్చు"
 
+msgid "Controller"
+msgstr "కంట్రోలర్"
+
 msgid "Invalid button order"
 msgstr "చెల్లని బటన్ క్రమం"
 
 msgid "No buttons"
 msgstr "బటన్లు లేవు"
+
+msgid "Swap"
+msgstr "మార్చు"
 
 msgid "South and east buttons"
 msgstr "దక్షిణ మరియు తూర్పు బటన్లు"
@@ -3632,6 +4020,9 @@ msgstr "సెంటర్ చేసే ముందు స్టిక్‌ల
 
 msgid "Release sticks first"
 msgstr "ముందుగా స్టిక్‌లను వదలండి"
+
+msgid "Linux joystick applications"
+msgstr "Linux జాయ్‌స్టిక్ అనువర్తనాలు"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Cipher allocation failed"
@@ -3670,8 +4061,18 @@ msgstr "ఆడియో ఈవెంట్ లూప్‌ను ప్రార
 msgid "Cannot initialize audio client"
 msgstr "ఆడియో క్లయింట్‌ను ప్రారంభించలేరు"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Audio connection failed"
+msgstr "ఆడియో కనెక్షన్ విఫలమైంది"
+
 msgid "The audio server did not acknowledge this change"
 msgstr "ఆడియో సర్వర్ ఈ మార్పును ఆమోదించలేదు"
+
+msgid "No default audio input"
+msgstr "డిఫాల్ట్ ఆడియో ఇన్‌పుట్ లేదు"
+
+msgid "No default audio output"
+msgstr "డిఫాల్ట్ ఆడియో అవుట్‌పుట్ లేదు"
 
 msgid "PipeWire audio is unavailable"
 msgstr "PipeWire ఆడియో అందుబాటులో లేదు"
@@ -3712,12 +4113,21 @@ msgstr "సరిపోలే ఆడియో పరికరం లేదు"
 msgid "Invalid BlueZ object list"
 msgstr "చెల్లని BlueZ ఆబ్జెక్ట్ జాబితా"
 
+msgid "Low Bluetooth battery"
+msgstr "Bluetooth బ్యాటరీ తక్కువ"
+
+msgid "Bluetooth device"
+msgstr "Bluetooth పరికరం"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Bluetooth is off"
 msgstr "Bluetooth ఆఫ్‌లో ఉంది"
 
 msgid "Turn Bluetooth on before scanning"
 msgstr "స్కాన్ చేయడానికి ముందు Bluetooth ఆన్ చేయండి"
+
+msgid "Scan cancelled"
+msgstr "స్కాన్ రద్దు చేయబడింది"
 
 msgid "No pending pairing"
 msgstr "పెండింగ్\\u200cలో ఉన్న జతచేయడం ఏమీ లేదు"
@@ -3815,6 +4225,15 @@ msgstr "స్క్రీన్ మోడ్ కనిపించడం మా
 msgid "Invalid display orientation"
 msgstr "చెల్లని ప్రదర్శన దిశ"
 
+msgid "Output management ended"
+msgstr "అవుట్‌పుట్ నిర్వహణ ముగిసింది"
+
+msgid "The display driver rejected this mode, scale or VRR setting"
+msgstr "ప్రదర్శన డ్రైవర్ ఈ మోడ్, స్కేల్ లేదా VRR సెట్టింగ్‌ను తిరస్కరించింది"
+
+msgid "Displays changed while applying; refresh and try again"
+msgstr "వర్తించేటప్పుడు స్క్రీన్‌లు మారాయి; తాజాగా చేసి మళ్లీ ప్రయత్నించండి"
+
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "NVIDIA సహాయకం చదవలేని స్థితిని నివేదించింది"
 
@@ -3833,6 +4252,9 @@ msgstr "ప్రింటింగ్ ఆపరేషన్‌ను ఎన్�
 msgid "Invalid printing system response"
 msgstr "చెల్లని ప్రింటింగ్ సిస్టమ్ స్పందన"
 
+msgid "The broker reported an unreadable state"
+msgstr "బ్రోకర్ చదవలేని స్థితిని నివేదించింది"
+
 msgid "The RDS broker is not reachable"
 msgstr "RDS బ్రోకర్‌ను చేరలేరు"
 
@@ -3844,6 +4266,9 @@ msgstr "బ్రోకర్ సమాధానం చాలా పెద్ద
 
 msgid "The broker sent an unreadable reply"
 msgstr "బ్రోకర్ చదవలేని సమాధానాన్ని పంపింది"
+
+msgid "The broker refused the request"
+msgstr "బ్రోకర్ అభ్యర్థనను తిరస్కరించింది"
 
 msgid "Unsupported broker operation"
 msgstr "బ్రోకర్ చర్యకు మద్దతు లేదు"
@@ -3872,8 +4297,17 @@ msgstr "తెలియని సెషన్ గుర్తింపుకర�
 msgid "A user login session is required"
 msgstr "వినియోగదారు లాగిన్ సెషన్ అవసరం"
 
+msgid "Invalid request"
+msgstr "తప్పుడు అభ్యర్థన"
+
+msgid "Unknown typed operation"
+msgstr "తెలియని టైప్ చేసిన కార్యాచరణ"
+
 msgid "A Moonlight service change is already in progress"
 msgstr "Moonlight సేవ మార్పు ఇప్పటికే కొనసాగుతోంది"
+
+msgid "Wolf did not become ready in time"
+msgstr "Wolf సమయానికి సిద్ధం కాలేదు"
 
 msgid "Invalid monitor inventory"
 msgstr "చెల్లని మానిటర్ జాబితా"
@@ -3914,6 +4348,11 @@ msgstr "చెల్లని ప్రింటింగ్ స్థితి"
 msgid "Invalid NVIDIA state"
 msgstr "చెల్లని NVIDIA స్థితి"
 
+msgid ""
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
+msgstr "బాహ్య-ప్రదర్శన ప్రకాశం అందుబాటులో లేదు. క్రియాశీల స్థానిక సెషన్ మరియు DDC/CI మద్దతు అవసరం."
+
 msgid "Invalid boot state"
 msgstr "చెల్లని బూట్ స్థితి"
 
@@ -3938,6 +4377,9 @@ msgstr "అవుట్‌పుట్ నిర్వహణ అందుబా�
 msgid "Pila supports SDR output only"
 msgstr "Pila SDR అవుట్‌పుట్‌ను మాత్రమే మద్దతిస్తుంది"
 
+msgid "The requesting application closed; the display change was reverted"
+msgstr "అభ్యర్థించిన యాప్ మూతబడింది; ప్రదర్శన మార్పు వెనక్కి తీసుకోబడింది"
+
 msgid "Output management disappeared"
 msgstr "అవుట్‌పుట్ నిర్వహణ కనిపించడం మానేసింది"
 
@@ -3961,6 +4403,15 @@ msgstr "వాల్‌పేపర్ 16 మెగాపిక్సెల్ �
 
 msgid "Wallpaper worker failed"
 msgstr "వాలపేపర్ వర్కర్ విఫలమైంది"
+
+msgid "Enter the PIN shown on the device"
+msgstr "పరికరంపై చూపిన పిన్ నమోదు చేయండి"
+
+msgid "Enter the six-digit passkey"
+msgstr "ఆరు అంకెల పాస్‌కీ నమోదు చేయండి"
+
+msgid "Allow this device to pair?"
+msgstr "ఈ పరికరాన్ని జతచేయడానికి అనుమతించాలా?"
 
 msgid "Pairing request expired"
 msgstr "జతచేయడం అభ్యర్థన గడువు ముగిసింది"
@@ -4050,6 +4501,25 @@ msgstr "తేదీ అందుబాటులో లేదు"
 msgid "Time unavailable"
 msgstr "సమయం అందుబాటులో లేదు"
 
+msgid "Could not save the received file"
+msgstr "అందుకున్న ఫైల్‌ను సేవ్ చేయలేకపోయాము"
+
+msgid "Not accepting this file"
+msgstr "ఈ ఫైల్‌ను స్వీకరించడం లేదు"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Bluetooth file request"
+msgstr "Bluetooth ఫైల్ అభ్యర్థన"
+
+msgid "Open Bluetooth to accept or decline the file."
+msgstr "ఫైల్‌ను స్వీకరించడానికి లేదా తిరస్కరించడానికి Bluetooth తెరవండి."
+
+msgid "File transfer complete"
+msgstr "ఫైల్ బదిలీ పూర్తయింది"
+
+msgid "File transfer failed"
+msgstr "ఫైల్ బదిలీ విఫలమైంది"
+
 msgid "Unknown sender"
 msgstr "తెలియని పంపేవారు"
 
@@ -4131,6 +4601,9 @@ msgstr "విండో మ్యాచర్ లేదు"
 msgid "unsupported decoration"
 msgstr "మద్దతులేని డెకరేషన్"
 
+msgid "Invalid Settings reply"
+msgstr "సెట్టింగ్‌ల తప్పుడు స్పందన"
+
 msgid "Invalid system response"
 msgstr "చెల్లని సిస్టమ్ స్పందన"
 
@@ -4148,6 +4621,9 @@ msgstr "చెల్లని ConnMan సాంకేతికతల జాబ�
 
 msgid "Invalid ConnMan connection list"
 msgstr "చెల్లని ConnMan కనెక్షన్ల జాబితా"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Wi-Fi పరికరం అందుబాటులో లేదు. హార్డ్‌వేర్ స్విచ్ లేదా ఫర్మ్‌వేర్ తనిఖీ చేయండి."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "స్కాన్ చేయడానికి ముందు Wi-Fi ఆన్ చేయండి"
@@ -4183,10 +4659,54 @@ msgstr "ConnMan అందుబాటులో లేదు"
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "దాచిన నెట్\\u200cవర్క్\\u200cను కనుగొనలేదు. దాని పేరు, సిగ్నల్, రేడియో స్థితిని సరిచూసి, మళ్ళీ స్కాన్ చేయండి."
+msgstr ""
+"దాచిన నెట్\\u200cవర్క్\\u200cను కనుగొనలేదు. దాని పేరు, సిగ్నల్, రేడియో స్థితిని సరిచూసి, మళ్ళీ స్కాన్ "
+"చేయండి."
 
 msgid "VPN is unavailable"
 msgstr "VPN అందుబాటులో లేదు"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · పరిమిత కనెక్టివిటీ"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "{name} కు కనెక్ట్ అవుతోంది"
+
+msgid "Audio unavailable"
+msgstr "ఆడియో అందుబాటులో లేదు"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "శబ్దము"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "శబ్ద స్థాయి {volume}%"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "బ్యాటరీ {percent}% · ఛార్జ్ అవుతోంది"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "బ్యాటరీ {percent}% · డిస్ఛార్జ్ అవుతోంది"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "బ్యాటరీ {percent}% · పూర్తిగా ఛార్జ్"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "బ్యాటరీ {percent}% · ఛార్జ్ కావడం లేదు"
+
+msgid "Battery level unavailable"
+msgstr "బ్యాటరీ స్థాయి అందుబాటులో లేదు"
 
 msgid "Incomplete split"
 msgstr "అసంపూర్ణ విభజన"
@@ -4202,6 +4722,31 @@ msgstr "ఒక లేఅవుట్‌లో గరిష్టంగా 12 ట
 
 msgid "Unexpected extra tiles"
 msgstr "ఆశించని అదనపు టైల్స్"
+
+msgid "Halves"
+msgstr "సగంలు"
+
+msgid "Wide left"
+msgstr "ఎడమవైపు వెడల్పు"
+
+msgid "Wide right"
+msgstr "కుడి పై"
+
+msgid "Thirds"
+msgstr "మూడు భాగాలు"
+
+msgid "Focus"
+msgstr "ఫోకస్"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Quarters"
+msgstr "ముద్రకాలు"
+
+msgid "Stacked right"
+msgstr "కుడివైపు పోగు"
+
+msgid "Stacked left"
+msgstr "బ్యాకెండ్ డిఫాల్ట్"
 
 msgid "Invalid activation sensitivity"
 msgstr "చెల్లని యాక్టివేషన్ సెన్సిటివిటీ"
@@ -4350,11 +4895,41 @@ msgstr "VPN చర్య కాదు"
 msgid "Boot configuration is busy"
 msgstr "బూట్ కాన్ఫిగరేషన్ బిజీగా ఉంది"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "బూట్ విభాగం దొరకలేదు, లేదా అది కేవలం-చదవడం మౌంట్"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "బూట్ నివేదికలు శమన సెట్టింగ్‌పై అంగీకారంలో లేవు"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "బూట్ నివేదికలు CPU శమనాలను ప్రస్తావించవు"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "నడుస్తున్న కర్నల్ తగ్గింపు సెట్టింగ్ లేకుండా ప్రారంభమైంది"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "బూట్ నివేదికలు బూట్ మెనూపై అంగీకారంలో లేవు"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "మెనూ దాచగలగాక ముందే బూట్ ఇన్‌ట్రీలు రాశాయి"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "బూట్ నివేదికలు బూట్ మెనూ సెట్టింగ్‌ను నమోదు చేయవు"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "బూట్ పార్టిషన్‌లో బూట్ ఎంట్రీలు దొరకలేదు"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "పరికరం బదిలీని అంగీకరించలేదు"
+
 msgid "This boot loader has no menu to show"
 msgstr "ఈ బూట్ లోడర్‌లో చూపించే మెనూ లేదు"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "పరికరం బదిలీని అంగీకరించలేదు"
+
+msgid "The boot partition is missing"
+msgstr "బూట్ విభాగం కనిపించడం లేదు"
 
 msgid "Monitor worker is unavailable"
 msgstr "మానిటర్ వర్కర్ అందుబాటులో లేదు"
@@ -4371,6 +4946,9 @@ msgstr "మానిటర్ వర్కర్ విఫలమైంది"
 msgid "Invalid monitor worker response"
 msgstr "చెల్లని మానిటర్ వర్కర్ స్పందన"
 
+msgid "The monitor did not respond in time"
+msgstr "మానిటర్ సమయానికి స్పందించలేదు"
+
 msgid "Monitor hardware access requires root"
 msgstr "మానిటర్ హార్డ్‌వేర్ ప్రాప్యతకు root అవసరం"
 
@@ -4379,6 +4957,11 @@ msgstr "చెల్లని మానిటర్ అభ్యర్థన"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "మానిటర్ చెల్లని ప్రకాశ పరిధిని ఇచ్చింది"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr "మానిటర్ పూర్తి సామర్థ్యాల జాబితా తిరిగి ఇవ్వలేదు. సాధారణ నియంత్రణలను నేరుగా తనిఖీ చేస్తారు."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ఈ ఫీచర్‌కు మానిటర్ రాయదగిన నియంత్రణను ఇవ్వడం లేదు"
@@ -4406,6 +4989,9 @@ msgstr "డ్రైవర్ ఆపరేషన్ ఇప్పటికే న
 
 msgid "PC setup is not pending"
 msgstr "PC సెటప్ పెండింగ్‌లో లేదు"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "మోనిటర్ ప్రొఫైల్‌ను చదవడం సాధ్యపడలేదు"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs సిద్ధం చేయడానికి x86_64 పై root అవసరం"
@@ -4437,11 +5023,26 @@ msgstr "బూట్ ఎంట్రీలు UFlinux విన్యాసం �
 msgid "The boot menu generator produced no entries"
 msgstr "బూట్ మెనూ జనరేటర్ ఎంట్రీలను ఇవ్వలేదు"
 
+msgid "The package database is unreadable"
+msgstr "ప్యాకేజీ డేటాబేస్ చదవలేనిది"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard బూట్ ఎంట్రీ దొరకలేదు"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA బూట్ ఎంట్రీలలో చెల్లని GPU అన్‌లాక్ లక్ష్యం ఉంది"
+
+msgid "The GPU unlock module is inactive"
+msgstr "GPU అన్‌లాక్ మాడ్యూల్ నిష్క్రియం"
+
+msgid "The GPU unlock module did not load"
+msgstr "GPU అన్‌లాక్ మాడ్యూల్ లోడ్ కాలేదు"
+
+msgid "The kernel log could not be read"
+msgstr "బూట్ ఎంట్రీలను చదవడం సాధ్యం కాలేదు."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "ఈ GPU కోసం కర్నల్ అన్‌లాక్ నివేదించలేదు"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ఈ ఆపరేషన్‌కు అనుమతి నియమం నిర్వచించబడలేదు"
@@ -4451,6 +5052,9 @@ msgstr "అడ్మినిస్ట్రేటర్ అనుమతి న�
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "సిస్టమ్ సేవను root గా D-Bus ద్వారా ప్రారంభించాలి"
+
+msgid "Request too large or service busy"
+msgstr "అభ్యర్థన చాలా పెద్దది"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "గడియారాన్ని సెట్ చేయడానికి ముందు ఆటోమేటిక్ సమయాన్ని ఆఫ్ చేయండి"
@@ -4468,6 +5072,9 @@ msgstr "1–32 బైట్ల SSID, 8–63 అక్షరాల పాస్�
 
 msgid "Unknown operation"
 msgstr "తెలియని ఆపరేషన్"
+
+msgid "System worker failed"
+msgstr "వ్యవస్థ కార్యకరుడు విఫలమైంది"
 
 msgid "Choose an installed IANA timezone"
 msgstr "ఇన్‌స్టాల్ చేసిన IANA సమయ మండలాన్ని ఎంచుకోండి"
@@ -4641,6 +5248,9 @@ msgstr "Bluetoothను ఆన్ లేదా ఆఫ్ చేయండి"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth పవర్‌ను మార్చడానికి అధికారం అవసరం"
+
+#~ msgid "Service "
+#~ msgstr "సేవను ఆపండి"
 
 #~ msgid "Add Device…"
 #~ msgstr "పరికరాన్ని జోడించు…"

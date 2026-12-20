@@ -72,6 +72,9 @@ msgstr "UEFI variabloj ne estas disponeblaj"
 msgid "Preparing storage"
 msgstr "Pretigado de stokado"
 
+msgid "Invalid home path"
+msgstr "Nevalida vojo al la hejmdosierujo"
+
 msgid "Invalid target path"
 msgstr "Malvalida celpado"
 
@@ -234,6 +237,9 @@ msgstr "Nevalida pasvorto"
 
 msgid "Could not inspect disks."
 msgstr "Ne eblis inspekti diskojn."
+
+msgid "Incompatible installer backend"
+msgstr "Nekongrua malantaŭa sistemo de la instalilo"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr "La instalado malsukcesis. La celo povas esti nekompleta."
@@ -975,6 +981,9 @@ msgstr ""
 "Post konservado, skanu kaj konektiĝu per la listo de konektoj. ConnMan "
 "administros la konekton; iwd legos la protektitan profilon."
 
+msgid "Invalid Settings reply"
+msgstr "Nevalida respondo de Agordoj"
+
 msgid "Cannot encode system operation"
 msgstr "Ne eblas legi la agordon"
 
@@ -995,6 +1004,11 @@ msgstr "Nevalida listo de VPN-konektoj"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Nevalida listo de VPN-konektoj"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr ""
+"Neniu Wi-Fi-aparato disponeblas. Kontrolu la aparatan ŝaltilon aŭ la "
+"firmvaron."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Ŝaltu Wi-Fi antaŭ ol serĉi"
@@ -1026,6 +1040,51 @@ msgstr "Neniu konektita ekrano havas uzeblan reĝimon"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Fenestraj spacoj devas esti inter 0 kaj 128 pikseloj"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Serĉo de Bluetooth-servoj postulas sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth-aparato ne plu haveblas"
+
+msgid "Device did not advertise a control channel"
+msgstr "La aparato ne konfirmis la ŝanĝon."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth ne haveblas"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth ne haveblas"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth-aparato ne plu haveblas"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Tempolimo atendante respondon de la aparato"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Neniu rekonita respondo de la aparato"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth ne haveblas"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Nesubtenata Bluetooth-regilo"
+
+msgid "Device control channel is busy"
+msgstr "Aparataj regiloj tempolimiĝis"
+
+msgid "Could not connect to the device control channel"
+msgstr "Ne eblis konekti al la regkanalo de la aparato"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Tempolimo atendante staton de la aŭdiloj"
+
+msgid "No valid earbud status received"
+msgstr "Ne ricevis validan staton de la aŭdiloj"
+
+msgid "Earbuds did not confirm the change"
+msgstr "La aparato ne konfirmis la ŝanĝon."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Elektu energioŝparon, ekvilibron aŭ plenumforton"
 
@@ -1038,16 +1097,65 @@ msgstr "Elektu montri aŭ kaŝi la praŝargan menuon"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Elektu menu aŭ hidden por boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "La praŝarga agordo estas okupata"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ne haveblas"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Kaŝita reto ne troviĝis. Kontrolu ĝian nomon, signalon kaj radian staton, kaj serĉu denove."
+msgstr ""
+"Kaŝita reto ne troviĝis. Kontrolu ĝian nomon, signalon kaj radian staton, "
+"kaj serĉu denove."
 
 msgid "VPN is unavailable"
 msgstr "Sono ne haveblas"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · limigita konekteco"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Konektas al {name}"
+
+msgid "Audio unavailable"
+msgstr "Sono ne disponeblas"
+
+msgid "Sound muted"
+msgstr "Sono"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Laŭto {volume}%"
+
+msgid "External power"
+msgstr "Ekstera elektroprovizo"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Baterio {percent}% · ŝargasante"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Baterio {percent}% · malŝargasante"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Baterio {percent}% · plene ŝargita"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Baterio {percent}% · ne ŝargasante"
+
+msgid "Battery level unavailable"
+msgstr "Bateria nivelo ne disponeblas"
 
 msgid "Incomplete split"
 msgstr "Nekompleta divido"
@@ -1063,6 +1171,30 @@ msgstr "Aranĝo povas havi ĝis 12 kahelojn"
 
 msgid "Unexpected extra tiles"
 msgstr "Neatenditaj kromaj kaheloj"
+
+msgid "Halves"
+msgstr "Duonoj"
+
+msgid "Wide left"
+msgstr "Larĝe maldekstre"
+
+msgid "Wide right"
+msgstr "Supre dekstre"
+
+msgid "Thirds"
+msgstr "Trionoj"
+
+msgid "Focus"
+msgstr "Foko"
+
+msgid "Quarters"
+msgstr "Presiloj"
+
+msgid "Stacked right"
+msgstr "Amasigite dekstre"
+
+msgid "Stacked left"
+msgstr "Defaŭlto de la malantaŭa servilo"
 
 msgid "Invalid activation sensitivity"
 msgstr "Nevalida aktiviĝa sentemo"
@@ -1214,11 +1346,41 @@ msgstr "Ne VPN-ago"
 msgid "Boot configuration is busy"
 msgstr "La praŝarga agordo estas okupata"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "La praŝarĝa subdisko ne troviĝis, aŭ ĝi estas muntita nur-lege"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "La praŝargaj enskriboj ne konsentas pri la agordo de mildigoj"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "La praŝargaj enskriboj ne mencias mildigojn de CPU"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "La kuranta kerno ekfunkciis sen mildiga agordo"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "La praŝargaj enskriboj ne konsentas pri la praŝarga menuo"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "La praŝarĝaj eroj estis skribitaj antaŭ ol la menuo povis kaŝiĝi"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "La praŝargaj enskriboj ne registras agordon de la praŝarga menuo"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Neniuj praŝargaj enskriboj troviĝis sur la praŝarga subdisko"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "La aparato ne akceptis la transdonon"
+
 msgid "This boot loader has no menu to show"
 msgstr "Ĉi tiu praŝargilo ne havas menuon montrandan"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "La aparato ne akceptis la transdonon"
+
+msgid "The boot partition is missing"
+msgstr "La praŝarga subdisko mankas"
 
 msgid "Monitor worker is unavailable"
 msgstr "La laborproceso de la monitoro malsukcesis"
@@ -1235,6 +1397,9 @@ msgstr "La laborproceso de la monitoro malsukcesis"
 msgid "Invalid monitor worker response"
 msgstr "Nevalida aŭtentiga respondo"
 
+msgid "The monitor did not respond in time"
+msgstr "La ekrano ne respondis ĝustatempe"
+
 msgid "Monitor hardware access requires root"
 msgstr "Aliro al monitora aparataro bezonas root"
 
@@ -1243,6 +1408,13 @@ msgstr "Nevalida reĝimo"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "La monitoro redonis nevalidan intervalon de heleco"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"La ekrano ne redonis kompletan liston de kapabloj. Kutimaj regiloj estas "
+"kontrolataj rekte."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "La monitoro ne donas skribeblan regilon por ĉi tiu eblo"
@@ -1270,6 +1442,9 @@ msgstr "La servo de Agordoj jam funkcias"
 
 msgid "PC setup is not pending"
 msgstr "Agordo de la komputilo ne atendas"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Ne eblis legi la monitoran profilon"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Preparado de NVIDIA-initramfs bezonas root sur x86_64"
@@ -1301,11 +1476,26 @@ msgstr "La lanĉeroj ne aspektas kiel UFlinux-agordo"
 msgid "The boot menu generator produced no entries"
 msgstr "La praŝarga menugeneratoro ne produktis enskribojn"
 
+msgid "The package database is unreadable"
+msgstr "La paka datumbazo estas nelegebla"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "La NVIDIA Standard praŝarga enskribo ne troviĝis"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "La NVIDIA-praŝargaj enskriboj enhavas nevalidan celon de GPU-malŝloso"
+
+msgid "The GPU unlock module is inactive"
+msgstr "La modulo por malŝlosi GPU estas neaktiva"
+
+msgid "The GPU unlock module did not load"
+msgstr "La modulo por malŝlosi GPU ne ŝargiĝis"
+
+msgid "The kernel log could not be read"
+msgstr "Ne eblis legi la lanĉerojn."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "La kerno ne raportis malŝlosadon por ĉi tiu GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Neniu aŭtoriza regulo estas difinita por ĉi tiu operacio"
@@ -1315,6 +1505,15 @@ msgstr "Aŭtorizo de administranto estis rifuzita aŭ nuligita"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "La sistema servo devas esti aktivigata per D-Bus kiel root"
+
+msgid "Invalid request"
+msgstr "Nevalida peto"
+
+msgid "Request too large or service busy"
+msgstr "Peto tro granda"
+
+msgid "Unknown typed operation"
+msgstr "Nekonata tajpita operacio"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Malaktivigu aŭtomatan tempon antaŭ ŝanĝi la horloĝon"
@@ -1334,6 +1533,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Nekonata operacio"
+
+msgid "System worker failed"
+msgstr "La sistema laboristo malsukcesis"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Elektu instalitan IANA-temponzonon"
@@ -1444,9 +1646,6 @@ msgstr "Instalu UFlinux sur ĉi tiu komputilo"
 
 #~ msgid "Refresh"
 #~ msgstr "Renovi"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "La starta particio devas esti FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC postulas PReP startan particion"

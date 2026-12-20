@@ -355,9 +355,9 @@ impl Dispatch<ZwlrOutputManagerV1, ()> for State {
             }
             zwlr_output_manager_v1::Event::Finished => {
                 state.manager = None;
-                let _ = state
-                    .events
-                    .send_blocking(Event::Unavailable("Output management ended".into()));
+                let _ = state.events.send_blocking(Event::Unavailable(
+                    crate::mark("Output management ended").into(),
+                ));
             }
             _ => {}
         }
@@ -484,14 +484,16 @@ impl Dispatch<ZwlrOutputConfigurationV1, ()> for State {
                 let _ = pending.reply.send_blocking(Ok(()));
             }
             zwlr_output_configuration_v1::Event::Failed => {
-                let _ = pending.reply.send_blocking(Err(
-                    "The display driver rejected this mode, scale or VRR setting".into(),
-                ));
+                let _ = pending.reply.send_blocking(Err(crate::mark(
+                    "The display driver rejected this mode, scale or VRR setting",
+                )
+                .into()));
             }
             _ => {
-                let _ = pending.reply.send_blocking(Err(
-                    "Displays changed while applying; refresh and try again".into(),
-                ));
+                let _ = pending.reply.send_blocking(Err(crate::mark(
+                    "Displays changed while applying; refresh and try again",
+                )
+                .into()));
             }
         }
     }

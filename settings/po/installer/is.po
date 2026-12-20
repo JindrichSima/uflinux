@@ -76,6 +76,9 @@ msgstr "UEFI breytur eru ótil"
 msgid "Preparing storage"
 msgstr "Undirbúi geymslu"
 
+msgid "Invalid home path"
+msgstr "Ógild slóð á heimamöppu"
+
 msgid "Invalid target path"
 msgstr "Ógild markslóð"
 
@@ -236,6 +239,9 @@ msgstr "Ógilt lykilorð"
 
 msgid "Could not inspect disks."
 msgstr "Ekki tókst að skoða diska."
+
+msgid "Incompatible installer backend"
+msgstr "Ósamhæfður bakendi uppsetningarforrits"
 
 msgid "Installation failed. The target may be incomplete."
 msgstr ""
@@ -982,6 +988,9 @@ msgstr ""
 "Eftir vistun, skannaðu og tengdu með tengingalistanum. ConnMan stýrir "
 "tengingunni; iwd les verndaða prófílinn."
 
+msgid "Invalid Settings reply"
+msgstr "Ógilt svar frá Stillingum"
+
 msgid "Cannot encode system operation"
 msgstr "Ekki er hægt að lesa stillingarnar"
 
@@ -1002,6 +1011,9 @@ msgstr "Ógildur listi yfir VPN-tengingar"
 
 msgid "Invalid ConnMan connection list"
 msgstr "Ógildur listi yfir VPN-tengingar"
+
+msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
+msgstr "Ekkert Wi-Fi-tæki í boði. Athugaðu vélbúnaðarrofann eða fastbúnaðinn."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Kveiktu á Wi-Fi áður en skannað er"
@@ -1033,6 +1045,51 @@ msgstr "Ekkert tengt skjá hefur nothæfan skjáham"
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Bil milli glugga verða að vera milli 0 og 128 myndpunkta"
 
+msgid "Bluetooth service lookup requires sdptool"
+msgstr "Leit að Bluetooth-þjónum krefst sdptool"
+
+msgid "Bluetooth service lookup failed"
+msgstr "Bluetooth-tækið er ekki lengur tiltækt"
+
+msgid "Device did not advertise a control channel"
+msgstr "Tækið staðfesti breitinguna ekki."
+
+msgid "Required Bluetooth service unavailable"
+msgstr "Bluetooth er ekki tiltækt"
+
+msgid "Required Bluetooth characteristic unavailable"
+msgstr "Bluetooth er ekki tiltækt"
+
+msgid "Bluetooth input device is not ready or accessible"
+msgstr "Bluetooth-tækið er ekki lengur tiltækt"
+
+msgid "Timed out waiting for the device to respond"
+msgstr "Rann út á bið eftir svari tækisins"
+
+msgid "Unrecognized device response or unsupported firmware"
+msgstr "Ekkert þekkt svar frá tæki"
+
+msgid "Bluetooth adapter unavailable for controls"
+msgstr "Bluetooth er ekki tiltækt"
+
+msgid "Could not open a Bluetooth control socket"
+msgstr "Bluetooth-stýring er ekki studd"
+
+msgid "Device control channel is busy"
+msgstr "Tímamörk tækisstýringar runnu út"
+
+msgid "Could not connect to the device control channel"
+msgstr "Ekki tókst að tengjast stýrirás tækisins"
+
+msgid "Timed out waiting for earbud status"
+msgstr "Rann út á bið eftir stöðu heyrnartóla"
+
+msgid "No valid earbud status received"
+msgstr "Fékk ekki gilda stöðu heyrnartóla"
+
+msgid "Earbuds did not confirm the change"
+msgstr "Tækið staðfesti breitinguna ekki."
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Veldu power-saver, balanced eða performance"
 
@@ -1045,16 +1102,65 @@ msgstr "Veldu að birta eða fela ræsivalmynd"
 msgid "Choose boot_menu menu or hidden"
 msgstr "Veldu menu eða hidden fyrir boot_menu"
 
+msgid "Boot configuration has not been read yet"
+msgstr "Ræsingarstilling er uppteken"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ekki í boði"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Falið netkerfi fannst ekki. Athugaðu nafn þess, merki og stöðu útsendingar og skannaðu svo aftur."
+msgstr ""
+"Falið netkerfi fannst ekki. Athugaðu nafn þess, merki og stöðu útsendingar "
+"og skannaðu svo aftur."
 
 msgid "VPN is unavailable"
 msgstr "Hljóð er ekki tiltækt"
+
+#, rust-format
+msgid "{name} · limited connectivity"
+msgstr "{name} · takmörkuð tenging"
+
+#, rust-format
+msgid "{name} · VPN"
+msgstr "{name} · VPN"
+
+#, rust-format
+msgid "Connecting to {name}"
+msgstr "Tengist við {name}"
+
+msgid "Audio unavailable"
+msgstr "Hljóð ekki tiltækt"
+
+msgid "Sound muted"
+msgstr "Hljóð"
+
+#, rust-format
+msgid "Volume {volume}%"
+msgstr "Hljóðstyrkur {volume}%"
+
+msgid "External power"
+msgstr "Ytri orka"
+
+#, rust-format
+msgid "Battery {percent}% · charging"
+msgstr "Rafhlaða {percent}% · hleðst"
+
+#, rust-format
+msgid "Battery {percent}% · discharging"
+msgstr "Rafhlaða {percent}% · tæmist"
+
+#, rust-format
+msgid "Battery {percent}% · fully charged"
+msgstr "Rafhlaða {percent}% · fullhlaðin"
+
+#, rust-format
+msgid "Battery {percent}% · not charging"
+msgstr "Rafhlaða {percent}% · hleðst ekki"
+
+msgid "Battery level unavailable"
+msgstr "Rafhlaðastig ekki tiltækt"
 
 msgid "Incomplete split"
 msgstr "Ófullkláruð skipting"
@@ -1070,6 +1176,30 @@ msgstr "Framsetning getur haft allt að 12 reiti"
 
 msgid "Unexpected extra tiles"
 msgstr "Óvæntir auka reitir"
+
+msgid "Halves"
+msgstr "Helftar"
+
+msgid "Wide left"
+msgstr "Breitt til vinstri"
+
+msgid "Wide right"
+msgstr "Efri hægri"
+
+msgid "Thirds"
+msgstr "Þriðjungar"
+
+msgid "Focus"
+msgstr "Fókus"
+
+msgid "Quarters"
+msgstr "Prentarar"
+
+msgid "Stacked right"
+msgstr "Stöfluð til hægri"
+
+msgid "Stacked left"
+msgstr "Sjálfgefið bakenda"
 
 msgid "Invalid activation sensitivity"
 msgstr "Ógilt viðnám virkjunar"
@@ -1221,11 +1351,41 @@ msgstr "Ekki VPN-aðgerð"
 msgid "Boot configuration is busy"
 msgstr "Ræsingarstilling er uppteken"
 
+msgid "The boot partition could not be found, or it is mounted read-only"
+msgstr "Ræsingardisksneið fannst ekki, eða hún er sett upp sem aðeins lesanleg"
+
+msgid "The boot entries disagree about the mitigation setting"
+msgstr "Ræsifærslurnar eru ósáttar um stillingu úrbóta"
+
+msgid "The boot entries do not mention CPU mitigations"
+msgstr "Ræsifærslurnar nefna ekki úrbætur örgjörva"
+
+msgid "The running kernel was started without a mitigation setting"
+msgstr "Kjarninn í keyrslu var ræstur án stillingar um úrbætur"
+
+msgid "The boot entries disagree about the boot menu"
+msgstr "Ræsifærslurnar eru ósáttar um ræsivalmyndina"
+
+msgid "The boot entries were written before the menu could be hidden"
+msgstr "Ræsingarfærslurnar voru skrifaðar áður en hægt var að fela valmyndina"
+
+msgid "The boot entries do not record a boot menu setting"
+msgstr "Ræsifærslurnar skrá enga stillingu ræsivalmyndar"
+
 msgid "No boot entries were found on the boot partition"
 msgstr "Engin ræsingarfærð fannst á ræsingardiskenum"
 
+msgid "The boot loader did not accept the mitigation setting"
+msgstr "Tækið samþykkti ekki sendinguna"
+
 msgid "This boot loader has no menu to show"
 msgstr "Þessi ræsir hefur enga valmynd til að birta"
+
+msgid "The boot loader did not accept the boot menu setting"
+msgstr "Tækið samþykkti ekki sendinguna"
+
+msgid "The boot partition is missing"
+msgstr "Ræsiskipanin vantar"
 
 msgid "Monitor worker is unavailable"
 msgstr "Skjávinna bilaði"
@@ -1242,6 +1402,9 @@ msgstr "Skjávinna bilaði"
 msgid "Invalid monitor worker response"
 msgstr "Ógilt svar við auðkenningu"
 
+msgid "The monitor did not respond in time"
+msgstr "Skjárinn svaraði ekki innan tíma"
+
 msgid "Monitor hardware access requires root"
 msgstr "Aðgangur að vélbúnaði skjás krefst root"
 
@@ -1250,6 +1413,13 @@ msgstr "Ógild stilling"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Skjárinn skilaði ógildu bili birtustigs"
+
+msgid ""
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
+msgstr ""
+"Skjárinn skilaði ekki fullum lista yfir hæfni. Venjulegar stjórnir eru "
+"athugaðar beint."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Skjárinn býður ekki upp á skrifanlega stýringu fyrir þennan eiginleika"
@@ -1277,6 +1447,9 @@ msgstr "Stillingaþjónustan er nú þegar í gangi"
 
 msgid "PC setup is not pending"
 msgstr "Uppsetning tölvunnar er ekki í bið"
+
+msgid "Could not read the NVIDIA boot kernel version"
+msgstr "Ekki tókst að lesa sniðmát skjás"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Undirbúningur NVIDIA-initramfs krefst root á x86_64"
@@ -1308,11 +1481,26 @@ msgstr "Ræsifærslurnar líta ekki út eins og UFlinux-stilling"
 msgid "The boot menu generator produced no entries"
 msgstr "Framleiðandi ræsivalmyndar gaf engar færðir"
 
+msgid "The package database is unreadable"
+msgstr "Pakkagrunnurinn er ólesanlegur"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-ræsingarfærð fannst ekki"
 
 msgid "The NVIDIA boot entries contain an invalid GPU unlock target"
 msgstr "NVIDIA-ræsingarfærðir innihalda ógilt mark fyrir GPU-aflásn"
+
+msgid "The GPU unlock module is inactive"
+msgstr "Eining fyrir GPU-aflásingu er óvirk"
+
+msgid "The GPU unlock module did not load"
+msgstr "Eining fyrir GPU-aflásingu hlaðist ekki"
+
+msgid "The kernel log could not be read"
+msgstr "Ekki tókst að lesa ræsifærslurnar."
+
+msgid "The kernel did not report an unlock for this GPU"
+msgstr "Kjarninn tilkynnti ekki aflásingu fyrir þetta GPU"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Engin heimildaregla er skilgreind fyrir þessa aðgerð"
@@ -1322,6 +1510,15 @@ msgstr "Heimild stjórnanda var hafnað eða hætt við"
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "Kerfisþjónustan verður að virkja með D-Bus sem root"
+
+msgid "Invalid request"
+msgstr "Ógild beiðni"
+
+msgid "Request too large or service busy"
+msgstr "Beiðin of stór"
+
+msgid "Unknown typed operation"
+msgstr "Óþekkt innsláttuaðgerð"
 
 msgid "Disable automatic time before setting the clock"
 msgstr "Slökktu á sjálfvirkum tíma áður en klukkan er stillt"
@@ -1341,6 +1538,9 @@ msgstr ""
 
 msgid "Unknown operation"
 msgstr "Óþekkt aðgerð"
+
+msgid "System worker failed"
+msgstr "Kerfisvinnill mistókst"
 
 msgid "Choose an installed IANA timezone"
 msgstr "Veldu uppsett IANA-tímabelti"
@@ -1451,9 +1651,6 @@ msgstr "Setja UFlinux inn á þessari tölvu"
 
 #~ msgid "Refresh"
 #~ msgstr "Endurlesa"
-
-#~ msgid "The boot partition must be FAT32"
-#~ msgstr "Ræsisneiðin verður að vera FAT32"
 
 #~ msgid "PowerPC requires a PReP boot partition"
 #~ msgstr "PowerPC krefst PReP-ræsisneiðar"
