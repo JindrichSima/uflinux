@@ -27,6 +27,14 @@ from kernel_packages import (KEY as KERNEL_KEY, LIVE_TARGET, kernel_index, kerne
                              kernel_fingerprint, live_flavor, stage_kernels)
 
 PROJECT = Path(__file__).resolve().parents[1]
+# Which origins the apps repository publishes is the publisher's decision, and media may
+# install a package from any of them: config/firmware-packages.txt names
+# linux-firmware-nouveau, which apps extracts from NVIDIA's driver. The filter that copies
+# the published apps index into an image therefore reads that set from repository/feed.py
+# rather than keeping a list of its own, which is how media came to ask for a firmware
+# package that its own copy of the apps index had filtered out.
+sys.path.insert(0, str(PROJECT / "repository"))
+from feed import APP_ORIGINS  # noqa: E402
 LOCK = json.loads((PROJECT / "config/sources.lock.json").read_text())
 ARCHES = json.loads((PROJECT / "config/architectures.json").read_text())
 DEVICES = json.loads((PROJECT / "config/devices.json").read_text())
@@ -925,10 +933,8 @@ class Builder:
         self.chroot("apk", "--keys-dir", "/index-trust", "verify", "/unified.adb")
         data = json.loads(self.chroot("apk", "adbdump", "--format", "json", "/unified.adb",
                                       stdout=subprocess.PIPE).stdout)
-        origins = {"hylki", "mission-center", "uflinux-files", "uflinux-hardinfo2", "uflinux-rds",
-                   "uflinux-rds-moonlight", "uflinux-software", "uflinux-webbrowser"}
         files = [p["name"] + "-" + p["version"] + ".apk" for p in data["packages"]
-                 if p.get("origin", p["name"]) in origins]
+                 if p.get("origin", p["name"]) in APP_ORIGINS]
         if not files:
             raise RuntimeError("Missing desktop applications in unified index")
         # This temporary key signs only the build's filtered index.
