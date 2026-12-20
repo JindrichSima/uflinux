@@ -15,7 +15,9 @@ HORIZON_PACKAGES = {'horizonmc', 'horizonmc-client'}
 # FFmpeg shards also publish their bundled dependencies. Older snapshots can
 # omit these origins, and rockchip-mpp is built only for aarch64.
 FFMPEG_ORIGINS = {'ffmpeg', 'libvmaf', 'openapv', 'zvbi', 'rockchip-mpp'}
-APP_ORIGINS = APPS | {HORIZON_ORIGIN} | FFMPEG_ORIGINS
+# Nouveau firmware first shipped after the original feed was seeded.
+# Accept it from apps without requiring it in previous snapshots.
+APP_ORIGINS = APPS | {HORIZON_ORIGIN, 'linux-firmware-nouveau'} | FFMPEG_ORIGINS
 KEY = 'uflinux-2026.ec384.pub'
 URL = 'https://repo.uflinux.org/apk/v3.25/uflinux'
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_+.~-]*\.apk')
