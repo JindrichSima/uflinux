@@ -157,6 +157,21 @@ RETRIES = 3
 RETRY_DELAY = 10
 
 
+def fresh(url, key):
+    """The published manifest or index under a cache key of this preflight's own.
+
+    The origin serves an index that the CDN then holds for hours, so a release
+    started just after a publication can be told for hours that the publication
+    has not happened: every read answers from the copy cached before it. The
+    publisher already works around exactly this when it verifies its own upload
+    (check_https() in repository/publish.py), and the key is the published
+    manifest's id, so a new publication is a new key and a stale edge copy can
+    never answer for it. Only the three names a publication rewrites are asked
+    this way; the packages beside them are content addressed and cache well.
+    """
+    return url + ("&" if "?" in url else "?") + "snapshot=" + key
+
+
 def fetch(url):
     for attempt in range(RETRIES):
         try:
@@ -346,9 +361,12 @@ def snapshot(destination):
     url = apps["url"]
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
+        # The id is not known until the manifest has been read, so the first read
+        # asks with a key no earlier run used; the index reads beside it use the id.
+        nonce = str(time.time_ns())
         for suffix in ("json", "sig"):
             name = "manifest." + suffix
-            (root / name).write_bytes(fetch(url + "/" + name))
+            (root / name).write_bytes(fetch(fresh(url + "/" + name, nonce)))
         subprocess.run(["openssl", "dgst", "-sha256", "-verify", APPS_BUNDLED_KEY,
                         "-signature", root / "manifest.sig", root / "manifest.json"], check=True)
         manifest = json.loads((root / "manifest.json").read_bytes())
@@ -370,7 +388,10 @@ def snapshot(destination):
             else:
                 path = name
             target = directory / filename
-            target.write_bytes(fetch(f"{url}/{path}"))
+            # The index is the one file here whose name does not change with its
+            # content, so it is the one that has to be asked for afresh.
+            target.write_bytes(fetch(fresh(f"{url}/{path}", manifest["id"])
+                                     if filename == "Packages.adb" else f"{url}/{path}"))
             if sha(target) != digest:
                 raise ValueError("Application snapshot changed, retry the preflight")
         if not (directory / "Packages.adb").is_file():
@@ -397,7 +418,9 @@ def main():
                 for line in result:
                     print(line)
     if stage in ("all", "apps"):
-        catalog = snapshot(args.snapshot) if args.snapshot else json.loads(fetch(apps["url"] + "/manifest.json"))["catalog"]
+        catalog = (snapshot(args.snapshot) if args.snapshot else
+                   json.loads(fetch(fresh(apps["url"] + "/manifest.json",
+                                          str(time.time_ns()))))["catalog"])
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             keys = pool.submit(check_keys)
             futures = {arch: pool.submit(check_apps, arch, catalog) for arch in apps["arches"]}
