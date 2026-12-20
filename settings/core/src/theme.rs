@@ -40,7 +40,10 @@ pub fn load_appearance(settings: Option<&gio::Settings>) -> Appearance {
     }
     appearance.color_scheme = effective(settings).into();
     appearance.text_scale = settings
-        .filter(|s| s.settings_schema().is_some_and(|schema| schema.has_key("text-scaling-factor")))
+        .filter(|s| {
+            s.settings_schema()
+                .is_some_and(|schema| schema.has_key("text-scaling-factor"))
+        })
         .map_or(1.0, |s| s.double("text-scaling-factor"));
     appearance
 }

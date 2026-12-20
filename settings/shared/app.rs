@@ -541,10 +541,13 @@ impl App {
         if !self.loaded.get() || previous.appearance.color_scheme != state.appearance.color_scheme {
             widgets::apply_color_scheme(&state.appearance.color_scheme);
         }
-        if (!self.loaded.get() || previous.appearance.font_rendering != state.appearance.font_rendering)
+        if (!self.loaded.get()
+            || previous.appearance.font_rendering != state.appearance.font_rendering)
             && let Some(settings) = gtk::Settings::default()
         {
-            settings.set_gtk_hint_font_metrics(state.appearance.font_rendering == FontRenderingPreset::Sharp);
+            settings.set_gtk_hint_font_metrics(
+                state.appearance.font_rendering == FontRenderingPreset::Sharp,
+            );
         }
         if self.desktop_mode && (!self.loaded.get() || previous.appearance != state.appearance) {
             if let Some(request) = self.background_request.borrow().as_ref() {

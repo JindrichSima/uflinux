@@ -498,7 +498,10 @@ impl Session {
         });
         if let Some(theme) = &theme {
             let weak = Rc::downgrade(&app);
-            if theme.settings_schema().is_some_and(|s| s.has_key(fonts::SCALE)) {
+            if theme
+                .settings_schema()
+                .is_some_and(|s| s.has_key(fonts::SCALE))
+            {
                 let weak = weak.clone();
                 theme.connect_changed(Some(fonts::SCALE), move |settings, _| {
                     if let Some(app) = weak.upgrade() {
@@ -517,7 +520,10 @@ impl Session {
                 });
                 app.view.borrow_mut().appearance.text_scale = theme.double(fonts::SCALE);
             }
-            if theme.settings_schema().is_some_and(|s| s.has_key("font-name")) {
+            if theme
+                .settings_schema()
+                .is_some_and(|s| s.has_key("font-name"))
+            {
                 let weak = weak.clone();
                 theme.connect_changed(Some("font-name"), move |_, _| {
                     if let Some(app) = weak.upgrade() {

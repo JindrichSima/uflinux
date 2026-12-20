@@ -182,7 +182,10 @@ impl App {
         if let Some(button) = &button {
             button.set_sensitive(false);
         }
-        let connecting = matches!(action, Action::Connect { .. } | Action::ConnectHidden { .. });
+        let connecting = matches!(
+            action,
+            Action::Connect { .. } | Action::ConnectHidden { .. }
+        );
         if connecting {
             self.connecting.set(self.connecting.get() + 1);
             self.publish_attempt();

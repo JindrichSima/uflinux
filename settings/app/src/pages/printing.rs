@@ -89,7 +89,9 @@ fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
     body.set_visible(false);
     group.append(&body);
 
-    let enable = adw::SwitchRow::builder().title(tr("Enable printing")).build();
+    let enable = adw::SwitchRow::builder()
+        .title(tr("Enable printing"))
+        .build();
     let updating = Rc::new(Cell::new(false));
     let weak = Rc::downgrade(app);
     let guard = updating.clone();

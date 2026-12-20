@@ -262,7 +262,9 @@ fn ensure_cups_admin() -> Result<bool> {
     }
     command("/usr/sbin/addgroup", &["root", "lpadmin"], 15)?;
     if !has_root() {
-        return Err(crate::mark("Could not grant the printing service administrator access").into());
+        return Err(
+            crate::mark("Could not grant the printing service administrator access").into(),
+        );
     }
     Ok(true)
 }

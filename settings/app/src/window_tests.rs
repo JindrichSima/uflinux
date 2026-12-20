@@ -228,9 +228,12 @@ fn settings_window() {
             capture(page);
             if page == "appearance" {
                 use adw::prelude::ComboRowExt;
-                let rendering = find(&root, &|w| w.downcast_ref::<adw::ComboRow>()
-                    .is_some_and(|row| row.title() == "Font rendering"))
-                    .and_downcast::<adw::ComboRow>().unwrap();
+                let rendering = find(&root, &|w| {
+                    w.downcast_ref::<adw::ComboRow>()
+                        .is_some_and(|row| row.title() == "Font rendering")
+                })
+                .and_downcast::<adw::ComboRow>()
+                .unwrap();
                 assert_eq!(rendering.selected(), 1);
                 let mut changed = snapshot.clone();
                 changed.appearance.font_rendering = FontRenderingPreset::Sharp;
