@@ -332,28 +332,17 @@ for manifest in ("settings/ui/Cargo.toml", "settings/desktop/Cargo.toml", "setti
     linked = {name for name, spec in dependencies.items()
               if "adwaita" in name or "adwaita" in str(spec)}
     check(not linked, f"{manifest} must not depend on libadwaita, links {linked}")
-# Every image upgrades its package manager to this recipe, and the bootstrap that makes
-# an old system able to read this feed installs the asset the toolchain builds, so the
-# recipe, the toolchain, the bootstrap script and the shared fetcher have to name one
-# version. The source lock is the one place that version is written down.
 apk_tools = (ROOT / "aports/apk-tools/APKBUILD").read_text()
 for variable, key in (("pkgver", "version"), ("pkgrel", "revision")):
     check(f'{variable}={lock["apk-tools"][key]}\n' in apk_tools, \
         f"apk-tools {variable} differs from the source lock")
 check(f'/apk-tools-$pkgver-r$pkgrel/' in apk_tools, \
     "the recipe must name its release asset with its own revision, not a literal one")
-toolchain = (ROOT / "repository/toolchain/package.sh").read_text()
-check('lock_value apk-tools version' in toolchain and 'apk-tools-v$pkgver.tar.gz' in toolchain, \
-    "the bootstrap toolchain must take its version from the source lock")
-check(f'apk-tools-v{lock["apk-tools"]["version"]}.tar.gz' \
-    in (ROOT / "repository/toolchain/SHA512SUMS").read_text(), \
-    "the bootstrap toolchain checksums must cover the locked apk-tools archive")
-check(f'version={lock["apk-tools"]["version"]}-r{lock["apk-tools"]["revision"]}\n' \
-    in (ROOT / "repository/toolchain/bootstrap.sh").read_text(), \
-    "the bootstrap script installs another apk-tools than the recipe builds")
 import apk3
-check(apk3.VERSION == f'{lock["apk-tools"]["version"]}-r{lock["apk-tools"]["revision"]}', \
-    "the shared fetcher downloads another apk-tools than the recipe builds")
+check(f"version={apk3.VERSION}\n" in (ROOT / "repository/toolchain/bootstrap.sh").read_text(),
+      "manual and CI bootstrap clients must use the same signed seed")
+check('VERSION="$pkgver-r$pkgrel" sh "$srcdir/build.sh"' in apk_tools,
+      "apk-tools must build the locked package version")
 check(apk3.FINGERPRINT == lock["apps"]["repository_key_sha256"], \
     "the shared fetcher pins another key than the source lock does")
 # The apps repository ships this same file to sign its own packages; it is a copy, not a
@@ -364,17 +353,6 @@ if apps_apk3.is_file():
         "apps/scripts/apk3.py must stay identical to scripts/apk3.py")
 else:
     skip("apps/scripts/apk3.py: the apps repository is not checked out beside this one")
-# The workflow publishes the asset this recipe downloads. package.sh takes the version, the
-# revision and the Alpine series from this lock, so the workflow has to read the lock too: a
-# bump that edits the lock and leaves the workflow alone publishes the new binary under the
-# old tag, and --verify-tag then verifies the wrong one.
-workflow = (ROOT / ".github/workflows/apk-tools.yml").read_text()
-check("config/sources.lock.json" in workflow,
-      "apk-tools.yml must name its release from the source lock, not from a copy of the version")
-check(not re.search(r"apk-tools-3\.[0-9]", workflow),
-      "apk-tools.yml hardcodes an apk-tools version the lock already states")
-check('"$PWD/config:/config:ro"' in workflow,
-      "apk-tools.yml must mount config: package.sh reads the source lock inside the container")
 musl = (ROOT / "aports/musl/APKBUILD").read_text()
 for variable, key in (("pkgver", "version"), ("pkgrel", "revision"), ("_upstreamver", "upstream_version"),
                       ("_mimallocver", "mimalloc_version"),

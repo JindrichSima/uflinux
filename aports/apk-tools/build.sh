@@ -5,9 +5,7 @@ export CC=clang-23 CC_LD=lld AR=/usr/lib/llvm23/bin/llvm-ar
 export RANLIB=/usr/lib/llvm23/bin/llvm-ranlib NM=/usr/lib/llvm23/bin/llvm-nm
 export CFLAGS="${CFLAGS:-} -O3 -flto=full"
 export LDFLAGS="${LDFLAGS:-} -O3 -flto=full -fuse-ld=lld"
-# The version this recipe publishes. The copy of this script in repository/toolchain is
-# the bootstrap, and stays at the version its published assets were signed under.
-export VERSION=3.0.13-r100
+: "${VERSION:?missing apk-tools package version}"
 configure() {
     meson setup --auto-features=disabled --buildtype=release --prefix=/usr --bindir=/sbin \
         -Dhelp=enabled -Dlua_version=5.5 -Darch="$(apk --print-arch)" -Dzstd=enabled -Doptimization=3 \

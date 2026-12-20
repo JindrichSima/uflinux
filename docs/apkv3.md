@@ -17,6 +17,10 @@ The script checks the new key, the detached SHA-384 signature of the bootstrap m
 
 ## Maintenance
 
-The protected GitHub environment `apk-signing` in each of uflinux, apps, kernel and uflinux-webbrowser holds the same P-384 key pair. Keep the private key out of build artifacts and the origin. Create the new toolchain tag first, then run the apk-tools workflow for that immutable version before changing the version pin in the consumers. Update the main aport, kernel tool builder and bootstrap manifest together, including the Alpine source checksums.
+The protected GitHub environment `apk-signing` in each of uflinux, apps, kernel and uflinux-webbrowser holds the same P-384 key pair. Keep the private key out of build artifacts and the origin.
+
+The regular OS matrix builds apk-tools, libapk and apk-tools-static for each architecture. The image job extracts its client from the signed static APK. Version tags publish the packages to the unified feed and attach the four static clients, public key, `apk-tools.SHA256SUMS` and its detached SHA-384 signature to the OS release.
+
+The initial compiler environment uses a previously verified client. Keep its version and manifest digest independent of the recipe. When rotating the seed, verify the OS release manifest against the pinned key first, then update the release URL, manifest filenames and digest in both copies of `scripts/apk3.py` and the URL and filenames in `repository/toolchain/bootstrap.sh`. Test with an empty cache before merging.
 
 All build targets use Clang 23, LLD, -O3 and full LTO. The UFLinux release package provides the virtual capability `uflinux-apk-zstd`, which is exactly what a stock package manager lacks, and the recipe tracks Alpine's own apk-tools version with the revision that marks it ours: an image upgrades its package manager from whichever feed offers the newest one, and an apk without the decoder cannot read this feed's index. The recipe's source is the upstream tag archive mirrored as a release asset named `apk-tools-<version>-r100`, uploaded before the recipe is bumped, because GitLab refuses archive downloads from the build runners and Alpine's distfiles mirror carries a version only days after its release.
