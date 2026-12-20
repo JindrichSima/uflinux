@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as work:
                 os.link(folder / name, link)
             require(link.samefile(folder / name), 'stale staging link')
         kernels = seed / 'kernel' / arch
-        if arch != 'ppc64le':
+        if arch != 'ppc64le' or any(kernels.glob('*.apk')):
             require(all(owner(p) == 'kernel' for p in
                     index(kernels, keys, Path(work) / ('kernel-' + arch + '.adb'))['packages']),
                     'wrong kernel namespace')

@@ -79,6 +79,10 @@ def describe(release):
                            and not name[len(prefix):].startswith("modules-")
                            and not (driver and name.startswith(driver))), None)
             if kernel is None:
+                # Releases predating the PPC64LE flavor are still used by pinned images.
+                if target == "ppc64le" and not any(name.startswith(prefix) and name.endswith(".apk")
+                                                  for name in assets):
+                    continue
                 raise RuntimeError(f"Kernel release {tag} has no {arch}/{target} package")
             modules = prefix + "modules-" + kernel[len(prefix):]
             if modules not in assets:
@@ -98,7 +102,8 @@ def describe(release):
                 if package is not None:
                     entries[target]["nvidia"] = {"name": package,
                                                  "sha256": _digest(assets, tag, package)}
-        packages[arch] = entries
+        if entries:
+            packages[arch] = entries
     return {"tag": tag,
             "base": f"https://github.com/{REPOSITORY}/releases/download/{tag}",
             "key": CONFIG["key"],

@@ -91,6 +91,11 @@ class KernelResolutionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no aarch64/rpi modules package"):
             describe(release_document(no_modules=("rpi",)))
 
+    def test_old_releases_can_omit_ppc64le_but_new_packages_need_both_halves(self):
+        self.assertNotIn("ppc64le", describe(release_document(skip=("ppc64le",)))["packages"])
+        with self.assertRaisesRegex(RuntimeError, "no ppc64le/ppc64le modules package"):
+            describe(release_document(no_modules=("ppc64le",)))
+
     def test_a_release_without_a_digest_is_refused(self):
         with self.assertRaisesRegex(RuntimeError, "no checksum for linux-uflinux-rpi"):
             describe(release_document(blind=("rpi",)))

@@ -99,8 +99,33 @@ with tempfile.TemporaryDirectory(dir='/test') as work:
     for path in ('release.txt', 'releases.json', 'kernels.json'):
         (root / path).unlink()
         os.link(live / path, root / path)
-    for project in ('apps', 'kernel', 'uflinux'):
+    for project in ('apps', 'uflinux'):
         publish.merge(root, keys, project, seed / project, manifest)
     assert feed.metadata(root, manifest['catalog']) == manifest['files']
+    if not any((seed / 'kernel/ppc64le').glob('*.apk')):
+        try:
+            publish.merge(root, keys, 'kernel', seed / 'kernel', manifest)
+        except ValueError as error:
+            assert str(error) == 'missing architecture ppc64le'
+        else:
+            raise AssertionError('New kernel publication accepted without PPC64LE')
+        fresh = base / 'kernel-with-ppc64le'
+        shutil.copytree(seed / 'kernel', fresh, copy_function=os.link)
+        ppc = fresh / 'ppc64le'
+        ppc.mkdir(exist_ok=True)
+        payload = base / 'kernel-fixture'
+        payload.mkdir()
+        (payload / 'fixture').touch()
+        for name in ('linux-uflinux-ppc64le', 'linux-uflinux-ppc64le-modules'):
+            sp.run(['apk', 'mkpkg', '--compression', 'zstd:9', '--sign-key', private,
+                    '--info', 'name:' + name, '--info', 'version:1.0-r0', '--info', 'arch:ppc64le',
+                    '--files', payload, '--output', ppc / (name + '-1.0-r0.apk')], check=True)
+        publish.merge(root, keys, 'kernel', fresh, manifest)
+        ppc_packages = feed.catalog(root, keys, private)['ppc64le']
+        assert {info['name'] for info in ppc_packages.values() if info['project'] == 'kernel'} == {
+            'linux-uflinux-ppc64le', 'linux-uflinux-ppc64le-modules'}
+    else:
+        publish.merge(root, keys, 'kernel', seed / 'kernel', manifest)
+        assert feed.metadata(root, manifest['catalog']) == manifest['files']
     shutil.copyfile(live / 'manifest.json', '/test/checked.json')
     print('All four architectures passed. Stale publication rejected.')

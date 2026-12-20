@@ -60,8 +60,7 @@ def merge(root, keys, project, fresh, old):
         new = list(folder.glob('*.apk'))
         previous = old['catalog'][arch]
         if not new:
-            require(project == 'apps' or (arch == 'ppc64le' and project == 'kernel'),
-                    'missing architecture ' + arch)
+            require(project == 'apps', 'missing architecture ' + arch)
             continue
         records = index(folder, keys, root / 'incoming.adb')['packages']
         incoming[arch] = records

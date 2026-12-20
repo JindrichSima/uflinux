@@ -129,9 +129,11 @@ def catalog(root, keys, private=None):
         names = {p['name'] for p in items}
         require({'uflinux-release', 'uflinux-defaults', 'musl', 'apk-tools', 'libapk', 'apk-tools-static'} <= names, 'missing OS packages')
         require(('uflinux-nvidia' in names) == (arch == 'x86_64'), 'wrong NVIDIA userland')
+        kernels = {p['name'] for p in items if p['project'] == 'kernel'}
         targets = {'x86_64': ['x86_64', 'virt-x86_64', 'nvidia'],
                    'aarch64': ['aarch64', 'virt-aarch64', 'dragon-q6a', 'rpi'],
-                   'riscv64': ['riscv64', 'orangepi-rv2'], 'ppc64le': []}[arch]
+                   'riscv64': ['riscv64', 'orangepi-rv2'],
+                   'ppc64le': ['ppc64le'] if kernels else []}[arch]
         expected = set()
         for target in targets:
             kernel = 'linux-uflinux-' + target
@@ -142,8 +144,7 @@ def catalog(root, keys, private=None):
                             'kernel/module mismatch')
         if arch == 'x86_64':
             expected.add('linux-uflinux-nvidia-nvidia-open')
-        require({p['name'] for p in items if p['project'] == 'kernel'} == expected,
-                f'incorrect kernel set {arch}')
+        require(kernels == expected, f'incorrect kernel set {arch}')
     validate_horizon({arch: entries.values() for arch, entries in result.items()})
     return result
 
