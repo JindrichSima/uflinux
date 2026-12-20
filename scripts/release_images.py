@@ -76,9 +76,12 @@ def github(url, method='GET', data=None):
     req.add_unredirected_header('Authorization', 'Bearer ' + os.environ['GH_TOKEN'])
     if isinstance(data, Path):
         req.add_header('Content-Type', 'application/octet-stream')
-        req.add_header('Content-Length', str(data.stat().st_size))
-        with data.open('rb') as stream, urllib.request.urlopen(req, stream, timeout=600) as response:
-            return json.load(response)
+        with data.open('rb') as stream:
+            # Request.data clears Content-Length. Set it last to avoid chunked uploads.
+            req.data = stream
+            req.add_header('Content-Length', str(data.stat().st_size))
+            with urllib.request.urlopen(req, timeout=600) as response:
+                return json.load(response)
     if data is not None:
         req.add_header('Content-Type', 'application/json')
         req.data = json.dumps(data).encode()

@@ -19,6 +19,23 @@ import activate
 backed_up = runpy.run_path(str(ROOT / 'scripts/archive-images.py'))['backed_up']
 
 
+class UploadTransport(unittest.TestCase):
+    def test_stream_keeps_content_length(self):
+        def receive(request, data=None, **options):
+            # urlopen sets req.data when given a separate body argument.
+            if data is not None:
+                request.data = data
+            self.assertEqual(request.get_header("Content-length"), "9")
+            self.assertEqual(request.data.read(), b"old media")
+            return io.BytesIO(b'{"state":"uploaded"}')
+
+        with tempfile.TemporaryDirectory() as work, patch.dict(images.os.environ, GH_TOKEN="test"):
+            path = Path(work) / "image.iso"
+            path.write_bytes(b"old media")
+            with patch.object(images.urllib.request, "urlopen", side_effect=receive):
+                self.assertEqual(images.github("https://example.org/", "POST", path)["state"], "uploaded")
+
+
 class Delivery(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
