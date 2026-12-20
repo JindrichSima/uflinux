@@ -118,6 +118,33 @@ msgstr "Mai târziu"
 msgid "Log out"
 msgstr "Termină sesiunea"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Fundalul ecranului de autentificare"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Alege o imagine PNG, JPEG sau WebP de maximum 32 MiB și 16 megapixeli."
+
+msgid "Save"
+msgstr "_Salvează"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Toată lumea poate vedea această imagine la autentificarea locală și Moonlight. O copie este salvată pe acest dispozitiv."
+
+msgid "Choose Picture…"
+msgstr "Alege imagine…"
+
+msgid "Choose wallpaper"
+msgstr "Alege fundalul"
+
+msgid "Restore default wallpaper"
+msgstr "Restaurează fundalul implicit"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Imaginea salvată depășește 32 MiB. Alegeți o imagine mai mică."
+
 msgid "Monitor controls"
 msgstr "Controale monitor"
 
@@ -229,7 +256,6 @@ msgstr "Acest profil este pentru alt monitor"
 msgid "Restore monitor profile?"
 msgstr "Se restaurează profilul monitorului?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Au fost aplicate {applied} controale înainte ca restaurarea să se oprească. "
@@ -306,7 +332,6 @@ msgstr "Elimină driverul și revino la nucleul standard"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Nu a fost detectată nicio placă video NVIDIA pe acest calculator."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -321,7 +346,6 @@ msgstr ""
 "A fost detectată o placă video NVIDIA, dar nu există niciun driver NVIDIA "
 "publicat pentru acest calculator."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -341,26 +365,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Driverul este instalat. Repornește pentru a finaliza."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " pe {count} placă grafică"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " pe {count} plăci grafice"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Driverul NVIDIA{version} este în uz{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Driverul este instalat, dar modulele sale de nucleu nu sunt încărcate."
 
-#, rust-format
 msgid " version {version}"
 msgstr " versiunea {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Plăcile care trebuie să rămână la nouveau: {ids}."
 
@@ -442,11 +461,9 @@ msgstr "Următoarea repornire va sări meniul."
 msgid "The boot entries could not be read."
 msgstr "Intrările de pornire nu au putut fi citite."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Configurat: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -454,7 +471,6 @@ msgstr ""
 "Configurat: {state}. Sistemul funcționează în continuare cu soluțiile "
 "alternative {running}; reporniți pentru a aplica modificarea."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -525,7 +541,6 @@ msgstr "Servere de rețea și de rezervă"
 msgid "No time server is currently configured."
 msgstr "Momentan nu este configurat niciun server de timp."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -605,9 +620,6 @@ msgstr "Ecran"
 msgid "Add Picture…"
 msgstr "Adaugă imagine…"
 
-msgid "Choose wallpaper"
-msgstr "Alege fundalul"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Alege o imagine locală cu un nume de fișier lizibil"
 
@@ -616,9 +628,6 @@ msgstr "Culoare uniformă…"
 
 msgid "Solid Color"
 msgstr "Culoare uniformă"
-
-msgid "Restore default wallpaper"
-msgstr "Restaurează fundalul implicit"
 
 msgid "Hardware"
 msgstr "Hardware"
@@ -666,6 +675,27 @@ msgstr ""
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
 "Tipărirea este activată la pornire, dar serviciul nu rulează chiar acum."
+
+msgid "no printers are configured"
+msgstr "nicio imprimantă nu este configurată"
+
+msgid "1 printer is configured"
+msgstr "1 imprimantă configurată"
+
+msgid "{count} printers are configured"
+msgstr "{count} imprimante configurate"
+
+msgid "no scanners detected"
+msgstr "niciun scaner detectat"
+
+msgid "1 scanner detected"
+msgstr "1 scaner detectat"
+
+msgid "{count} scanners detected"
+msgstr "{count} scanere detectate"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Imprimarea este activată, {printers}, {scanners}."
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -715,7 +745,6 @@ msgstr "Setează ca implicită"
 msgid "Remove"
 msgstr "Elimină"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -738,6 +767,12 @@ msgstr ""
 
 msgid "Network discovery"
 msgstr "Descoperirea rețelei"
+
+msgid "Running"
+msgstr "În execuție"
+
+msgid "Stopped"
+msgstr "Oprit"
 
 msgid "Share printers on this network"
 msgstr "Partajează imprimantele în această rețea"
@@ -845,7 +880,6 @@ msgstr "Actualizează cererile de asociere"
 msgid "Refresh status"
 msgstr "Reîmprospătare stare"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -868,7 +902,6 @@ msgstr "Moonlight este oprit"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Instalează uflinux-rds-moonlight pentru a folosi Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Cerere de împerechere de la {client}"
 
@@ -878,14 +911,12 @@ msgstr "PIN afișat în Moonlight"
 msgid "Enter client PIN"
 msgstr "Introdu codul PIN al clientului"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Revocă clientul {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Serviciul Calculator la distanță nu este instalat pe acest sistem."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Desktopul la distanță este activ și acceptă conexiuni pe portul {port}."
@@ -989,7 +1020,6 @@ msgstr "Permite RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Accelerare hardware"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Encoder hardware detectat: {device}."
 
@@ -1033,7 +1063,6 @@ msgstr "Încheie sesiunea"
 msgid "Native client"
 msgstr "Client nativ"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · conectat de {since}"
 
@@ -1133,7 +1162,6 @@ msgstr "Motor de înregistrare"
 msgid "GPU screen recorder"
 msgstr "Înregistrator de ecran GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1218,6 +1246,9 @@ msgstr "Acest lucru va elimina aranjamentele personalizate."
 msgid "Restore"
 msgstr "Restaurează"
 
+msgid "{layout} options"
+msgstr "Opțiuni {layout}"
+
 msgid "Move earlier"
 msgstr "Mută înainte"
 
@@ -1267,11 +1298,170 @@ msgstr "Poziție (%)"
 msgid "Reset"
 msgstr "Restabilește"
 
-msgid "Save"
-msgstr "_Salvează"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Aranjamentele s-au modificat. Redeschide acest editor."
+
+msgid "My Account"
+msgstr "Contul meu"
+
+msgid "Manage"
+msgstr "Gestionează"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Alți utilizatori"
+
+msgid "Add User"
+msgstr "Adaugă utilizator"
+
+msgid "Sign-in screen"
+msgstr "Ecran de autentificare"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Se aplică la autentificarea locală și Moonlight pentru toată lumea. Deblocarea afișează în continuare utilizatorul curent."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Ascunde conturile de utilizator pe ecranul de autentificare"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "No local profile"
+msgstr "Niciun profil local"
+
+msgid "This session is not using a local user account."
+msgstr "Această sesiune nu folosește un cont local de utilizator."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Adaugă un utilizator pentru a-i oferi cuiva propriul desktop și propriile fișiere."
+
+msgid "Edit Profile"
+msgstr "Editează profilul"
+
+msgid "Full name and account type"
+msgstr "Nume complet și tip cont"
+
+msgid "Change Password"
+msgstr "Schimbă parola"
+
+msgid "Manage User"
+msgstr "Gestionează utilizatorul"
+
+msgid "Create User"
+msgstr "Creează utilizator"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Nume complet"
+
+msgid "Username"
+msgstr "Nume de utilizator"
+
+msgid "Account type"
+msgstr "Tip cont"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Administratorii pot instala aplicații, pot gestiona utilizatorii și pot modifica preferințele sistemului."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Utilizatorii standard pot folosi aplicații și își pot gestiona propriile fișiere și preferințe."
+
+msgid "Reset Password"
+msgstr "Resetează parola"
+
+msgid "Remove User…"
+msgstr "Elimină utilizatorul…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Folosiți maximum 31 de litere mici, cifre, underscore sau cratime. Începeți cu o literă sau un underscore."
+
+msgid "That username is already taken."
+msgstr "Acest nume de utilizator este deja folosit."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Elimină utilizatorul"
+
+msgid "Delete home folder"
+msgstr "Șterge dosarul personal"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Lăsați dezactivat pentru a păstra fișierele în /home/.uflinux-removed/, unde un administrator le poate recupera."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Introduceți un nume de maximum 128 de caractere, fără virgule sau două puncte."
+
+msgid "Use at least eight characters for your password."
+msgstr "Folosiți cel puțin opt caractere pentru parolă."
+
+msgid "Current password"
+msgstr "Parola actuală"
+
+msgid "New password"
+msgstr "Parola nouă"
+
+msgid "Repeat password"
+msgstr "Repetă parola"
+
+msgid "Enter your current password."
+msgstr "Introduceți parola actuală."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Folosiți între 8 și 1024 de caractere, fără două puncte sau sfârșituri de linie."
+
+msgid "Passwords do not match."
+msgstr "Parolele nu coincid."
+
+msgid "The current password is too long."
+msgstr "Parola actuală este prea lungă."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Eliminarea lui {user} va șterge definitiv și dosarul personal al acestuia, cu tot cu conținut."
+
+msgid "Permanently delete these files?"
+msgstr "Ștergeți definitiv aceste fișiere?"
+
+msgid "Delete Files"
+msgstr "Șterge fișierele"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "Un administrator poate recupera fișierele din {path}."
+
+msgid "User removed"
+msgstr "Utilizator eliminat"
+
+msgid "Done"
+msgstr "Gata"
+
+msgid "User created."
+msgstr "Utilizator creat."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Cont actualizat. Noul rol se aplică la următoarea autentificare."
+
+msgid "Account updated."
+msgstr "Cont actualizat."
+
+msgid "Password changed."
+msgstr "Parola a fost schimbată."
+
+msgid "User removed."
+msgstr "Utilizator eliminat."
+
+msgid "Could not contact the account service."
+msgstr "Nu s-a putut contacta serviciul de conturi."
 
 msgid "No Results"
 msgstr "Niciun rezultat"
@@ -1438,9 +1628,6 @@ msgstr "Inactiv"
 msgid "Printing"
 msgstr "Se imprimă"
 
-msgid "Stopped"
-msgstr "Oprit"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Necunoscut"
@@ -1580,7 +1767,6 @@ msgstr "Nu este disponibilă nicio sesiune D-Bus de utilizator"
 msgid "Applications could not be loaded"
 msgstr "Aplicațiile nu au putut fi încărcate"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Setările nu au putut fi deschise: {error}"
 
@@ -1591,6 +1777,9 @@ msgstr "Necesită autentificare"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Autentificare"
+
+msgid "Continue"
+msgstr "Continuă"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1642,6 +1831,9 @@ msgstr "Închide notificarea"
 msgid "Expand"
 msgstr "Extinde"
 
+msgid "Collapse"
+msgstr "Restrânge"
+
 msgid "Mute banners from this app"
 msgstr "Ascunde bannerele acestei aplicații"
 
@@ -1654,7 +1846,6 @@ msgstr "Caută aplicații"
 msgid "Show 1 hidden icon"
 msgstr "Afișează 1 pictogramă ascunsă"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Afișează {count} pictograme ascunse"
 
@@ -1664,7 +1855,6 @@ msgstr "Nu s-au putut salva lansatoarele din bara de activități"
 msgid "Application unavailable"
 msgstr "Aplicație indisponibilă"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} nu a putut fi găsit. Faceți clic dreapta pe pictogramă pentru a-l "
@@ -1678,6 +1868,12 @@ msgstr "Fereastră nouă"
 
 msgid "Activate"
 msgstr "Activează"
+
+msgid "Unpin from taskbar"
+msgstr "Detașează de bara de activități"
+
+msgid "Pin to taskbar"
+msgstr "Fixează în bara de activități"
 
 msgid "Close all windows"
 msgstr "Închide toate ferestrele"
@@ -1709,7 +1905,6 @@ msgstr "Bluetooth oprit"
 msgid "Bluetooth on"
 msgstr "Bluetooth pornit"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} conectate"
 
@@ -1735,7 +1930,6 @@ msgid "Starting…"
 msgstr "Pornire…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "Software  {time}"
 
@@ -1788,6 +1982,9 @@ msgstr "Aplicații implicite"
 
 msgid "Language & Region"
 msgstr "Limbă și regiune"
+
+msgid "Users"
+msgstr "Utilizatori"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1848,7 +2045,6 @@ msgstr ""
 "Serviciul de setări nu a putut porni. Verificați D-Bus sesiunii și pachetul "
 "serviciului."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Agentul de autorizare a desktopului nu a putut fi pornit: {error}"
 
@@ -2008,11 +2204,9 @@ msgstr "Modulul radio este oprit · verifică modul avion"
 msgid "No devices connected"
 msgstr "Niciun dispozitiv conectat"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Dispozitive conectate · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} dispozitiv conectat"
@@ -2028,7 +2222,6 @@ msgstr "Oprește primirea"
 msgid "Receive Files"
 msgstr "Primește fișiere"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Se asociază cu {device}"
 
@@ -2107,7 +2300,6 @@ msgstr "Titlu și previzualizare"
 msgid "Show"
 msgstr "Arată"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul de dispozitiv · {module}"
 
@@ -2141,7 +2333,6 @@ msgstr "Elimină asocierea"
 msgid "Send via Bluetooth"
 msgstr "Trimite prin Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Alegeți un dispozitiv împerecheat pentru {count} fișier(e)"
 
@@ -2205,7 +2396,6 @@ msgstr "Asociază"
 msgid "Presets"
 msgstr "Setări predefinite"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Ultima conexiune · {time}"
 
@@ -2378,7 +2568,6 @@ msgid "No controllable backlight or DDC/CI display detected."
 msgstr ""
 "Nu s-a detectat nicio lumină de fundal controlabilă și niciun display DDC/CI."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2497,7 +2686,6 @@ msgstr "Conectare nereușită"
 msgid "Disconnected"
 msgstr "Deconectat"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2523,7 +2711,6 @@ msgstr "Configurația trebuie să fie text UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fișierul de configurare este prea mare"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2582,7 +2769,6 @@ msgstr "Nu s-au găsit rețele Wi-Fi"
 msgid "No wired connections"
 msgstr "Nu există conexiuni cu fir"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Încă {count} rețea nu este listată"
@@ -2592,7 +2778,6 @@ msgstr[2] "Încă {count} de rețele nu sunt listate"
 msgid "Wi-Fi authentication"
 msgstr "Autentificare Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Conectează-te la {network}"
 
@@ -2618,7 +2803,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Conexiune"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2695,7 +2879,6 @@ msgstr "Rute suplimentare…"
 msgid "Forget this connection"
 msgstr "Elimină această conexiune salvată"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2772,14 +2955,12 @@ msgstr "Metrică"
 msgid "Remove route"
 msgstr "Elimină ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} prin {gateway} · metrică {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nu există rute active pentru această interfață."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3142,6 +3323,18 @@ msgstr "Dată și oră reglate manual"
 
 msgid "clock calendar set time"
 msgstr "setare ceas calendar oră"
+
+msgid "edit profile password change name"
+msgstr "profil editare parola schimbare nume"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "gestionare adaugă elimină conturi utilizator administrator standard rol"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "autentificare confidențialitate ascunde conturi nume de utilizator ecran de blocare Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "autentificare tapeturi imagini ecran de bun venit"
 
 msgid "theme dark light color scheme"
 msgstr "temă întunecată luminoasă schemă de culori"
@@ -3528,12 +3721,6 @@ msgstr "Caută aplicații…"
 msgid "New window"
 msgstr "Fereastră nouă"
 
-msgid "Unpin from taskbar"
-msgstr "Detașează de bara de activități"
-
-msgid "Pin to taskbar"
-msgstr "Fixează în bara de activități"
-
 msgid "Open containing folder"
 msgstr "Deschide folderul conținător"
 
@@ -3614,6 +3801,51 @@ msgstr "Managerul de sesiuni nu este disponibil"
 
 msgid "Action could not be completed"
 msgstr "Acțiunea nu a putut fi finalizată"
+
+msgid "Checking…"
+msgstr "Se verifică…"
+
+msgid "Sign in"
+msgstr "Autentificare"
+
+msgid "Preview only"
+msgstr "Doar previzualizare"
+
+msgid "Could not unlock. Try again."
+msgstr "Nu s-a putut debloca. Încercați din nou."
+
+msgid "Could not sign in. Try again."
+msgstr "Autentificarea a eșuat. Încercați din nou."
+
+msgid "Switch user"
+msgstr "Schimbă utilizatorul"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Blocat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Alt utilizator"
+
+msgid "Power action unavailable"
+msgstr "Acțiune de alimentare indisponibilă"
+
+msgid "Welcome"
+msgstr "Bine ați venit"
+
+msgid "Wi-Fi password"
+msgstr "Parola Wi-Fi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "Conectarea a eșuat. Încercați din nou."
+
+msgid "Wired"
+msgstr "Prin cablu"
+
+msgid "Secured"
+msgstr "Protejat"
 
 msgid "Bass Up"
 msgstr "Bas în sus"
@@ -4787,15 +5019,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN nu este disponibil"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · conectivitate limitată"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Se conectează la {name}"
 
@@ -4806,23 +5035,18 @@ msgstr "Audio indisponibil"
 msgid "Sound muted"
 msgstr "Sunet"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterie {percent}% · se încarcă"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterie {percent}% · se descarcă"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterie {percent}% · încărcată complet"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterie {percent}% · nu se încarcă"
 
@@ -4889,6 +5113,9 @@ msgstr "Duplicați o presetare pentru a o modifica"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Împărțiți dispunerea în cel puțin două dale"
+
+msgid "Could not read local accounts."
+msgstr "Nu s-au putut citi conturile locale."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Alegeți un procent între 0 și 100"
@@ -5179,6 +5406,9 @@ msgstr "Nu este definită nicio regulă de autorizare pentru această operație"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Autorizația de administrator a fost refuzată sau anulată"
 
+msgid "Invalid sign-in image."
+msgstr "Imagine de autentificare nevalidă."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Serviciul de sistem trebuie activat prin D-Bus ca root"
 
@@ -5312,6 +5542,45 @@ msgstr "Nu s-a primit confirmarea rutei"
 msgid "An equivalent route already exists"
 msgstr "Există deja o rută echivalentă"
 
+msgid "Invalid account request."
+msgstr "Cerere de cont nevalidă."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Acest utilizator este autentificat sau are sarcini în execuție. Închideți-i sesiunea mai întâi."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Acest cont s-a modificat. Redeschideți-l și încercați din nou."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Nu s-a putut actualiza contul. Verificați lista de utilizatori și încercați din nou."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Dosarul personal nu poate fi mutat în condiții de securitate. Cereți unui administrator să îl verifice."
+
+msgid "Another account change is in progress."
+msgstr "O altă modificare a contului este în desfășurare."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Nu s-a putut modifica parola dumneavoastră. Verificați parola actuală și încercați din nou."
+
+msgid "The new password was rejected."
+msgstr "Parola nouă a fost respinsă."
+
+msgid "That username or home folder already exists."
+msgstr "Acest nume de utilizator sau dosarul personal există deja."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Nu vă puteți elimina propriul cont și nici renunța la drepturile de administrator."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Păstrați cel puțin un administrator care se poate autentifica."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Utilizatorul a fost eliminat, dar câteva fișiere au rămas în /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Gestionează rețeaua, ecranele, sunetul și preferințele UFlinux"
 
@@ -5335,6 +5604,24 @@ msgid "Authentication is required to change power-button settings"
 msgstr ""
 "Este necesară autentificarea pentru a modifica setările butonului de "
 "alimentare"
+
+msgid "Manage local user accounts"
+msgstr "Gestionează conturile locale de utilizator"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Este necesară aprobarea administratorului pentru a gestiona conturile locale de utilizator"
+
+msgid "Change the sign-in background"
+msgstr "Schimbă fundalul ecranului de autentificare"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Este necesară aprobarea administratorului pentru a schimba fundalul ecranului de autentificare"
+
+msgid "Change sign-in screen privacy"
+msgstr "Schimbă confidențialitatea ecranului de autentificare"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Este necesară autentificarea pentru a modifica confidențialitatea ecranului de autentificare"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

@@ -118,6 +118,33 @@ msgstr "Nanti"
 msgid "Log out"
 msgstr "Log keluar"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Latar belakang masuk"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Pilih gambar PNG, JPEG, atau WebP hingga 32 MiB dan 16 megapiksel."
+
+msgid "Save"
+msgstr "_Simpan"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Semua orang dapat melihat gambar ini saat masuk lokal maupun Moonlight. Salinannya disimpan di perangkat ini."
+
+msgid "Choose Picture…"
+msgstr "Pilih Gambar…"
+
+msgid "Choose wallpaper"
+msgstr "Pilih wallpaper"
+
+msgid "Restore default wallpaper"
+msgstr "Pulihkan wallpaper bawaan"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Gambar tersimpan melebihi 32 MiB. Pilih gambar yang lebih kecil."
+
 msgid "Monitor controls"
 msgstr "Kontrol monitor"
 
@@ -228,7 +255,6 @@ msgstr "Profil ini untuk monitor lain"
 msgid "Restore monitor profile?"
 msgstr "Pulihkan profil monitor?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "{applied} kontrol diterapkan sebelum pemulihan berhenti. {error}"
 
@@ -303,7 +329,6 @@ msgstr "Hapus driver dan kembali ke kernel bawaan"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Tidak ada kartu grafik NVIDIA yang terdeteksi di mesin ini."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -318,7 +343,6 @@ msgstr ""
 "Kartu grafik NVIDIA terdeteksi, tetapi tidak ada driver NVIDIA yang "
 "diterbitkan untuk komputer ini."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -339,26 +363,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Driver telah dipasang. Mulai ulang untuk menyelesaikan."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " pada {count} kartu grafis"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " pada {count} kartu grafis"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Driver NVIDIA{version} sedang digunakan{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Driver telah dipasang tetapi modul kernelnya tidak dimuat."
 
-#, rust-format
 msgid " version {version}"
 msgstr " versi {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kartu yang harus tetap menggunakan nouveau: {ids}."
 
@@ -440,11 +459,9 @@ msgstr "Mulai ulang berikutnya akan melewati menu."
 msgid "The boot entries could not be read."
 msgstr "Entri boot tidak dapat dibaca."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Dikonfigurasi: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -452,7 +469,6 @@ msgstr ""
 "Dikonfigurasi: {state}. Sistem masih berjalan dengan solusi sementara "
 "{running}; mulai ulang untuk menerapkan perubahan."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -522,7 +538,6 @@ msgstr "Server jaringan dan cadangan"
 msgid "No time server is currently configured."
 msgstr "Belum ada server waktu yang dikonfigurasi."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -602,9 +617,6 @@ msgstr "Tampilan"
 msgid "Add Picture…"
 msgstr "Tambahkan Gambar…"
 
-msgid "Choose wallpaper"
-msgstr "Pilih wallpaper"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Pilih gambar lokal dengan nama file yang terbaca"
 
@@ -613,9 +625,6 @@ msgstr "Warna Solid…"
 
 msgid "Solid Color"
 msgstr "Warna Solid"
-
-msgid "Restore default wallpaper"
-msgstr "Pulihkan wallpaper bawaan"
 
 msgid "Hardware"
 msgstr "Perangkat Keras"
@@ -664,6 +673,27 @@ msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
 "Pencetakan diaktifkan saat boot, tetapi layanannya sedang tidak berjalan."
 
+msgid "no printers are configured"
+msgstr "tidak ada printer yang dikonfigurasi"
+
+msgid "1 printer is configured"
+msgstr "1 printer dikonfigurasi"
+
+msgid "{count} printers are configured"
+msgstr "{count} printer dikonfigurasi"
+
+msgid "no scanners detected"
+msgstr "tidak ada pemindai terdeteksi"
+
+msgid "1 scanner detected"
+msgstr "1 pemindai terdeteksi"
+
+msgid "{count} scanners detected"
+msgstr "{count} pemindai terdeteksi"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Pencetakan aktif, {printers}, {scanners}."
+
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
 "Document Scanner shortcut take effect at the next sign-in."
@@ -711,7 +741,6 @@ msgstr "Jadikan bawaan"
 msgid "Remove"
 msgstr "Hapus"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -732,6 +761,12 @@ msgstr "Temukan pencetak di dekat Anda dan bagikan milik Anda di jaringan ini."
 
 msgid "Network discovery"
 msgstr "Penemuan jaringan"
+
+msgid "Running"
+msgstr "Berjalan"
+
+msgid "Stopped"
+msgstr "Berhenti"
 
 msgid "Share printers on this network"
 msgstr "Bagikan pencetak di jaringan ini"
@@ -838,7 +873,6 @@ msgstr "Segarkan permintaan berpasangan"
 msgid "Refresh status"
 msgstr "Muat ulang status"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -861,7 +895,6 @@ msgstr "Moonlight mati"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Pasang uflinux-rds-moonlight untuk menggunakan Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Permintaan pemasangan dari {client}"
 
@@ -871,14 +904,12 @@ msgstr "PIN yang ditampilkan di Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN klien Enter"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Cabut akses klien {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Layanan destop jauh tidak terpasang di sistem ini."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Desktop Jarak Jauh aktif dan menerima koneksi pada port {port}."
 
@@ -982,7 +1013,6 @@ msgstr "Izinkan RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Akselerasi perangkat keras"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Pengode perangkat keras terdeteksi: {device}."
 
@@ -1025,7 +1055,6 @@ msgstr "Akhiri sesi"
 msgid "Native client"
 msgstr "Klien asli"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · terhubung sejak {since}"
 
@@ -1123,7 +1152,6 @@ msgstr "Sistem pemrosesan"
 msgid "GPU screen recorder"
 msgstr "Perekam layar GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1206,6 +1234,9 @@ msgstr "Ini akan menghapus tata letak khusus Anda."
 msgid "Restore"
 msgstr "Pulihkan"
 
+msgid "{layout} options"
+msgstr "Opsi {layout}"
+
 msgid "Move earlier"
 msgstr "Pindahkan lebih awal"
 
@@ -1252,11 +1283,170 @@ msgstr "Posisi (%)"
 msgid "Reset"
 msgstr "Atur ulang"
 
-msgid "Save"
-msgstr "_Simpan"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Tata letak telah berubah. Buka kembali penyunting ini."
+
+msgid "My Account"
+msgstr "Akun Saya"
+
+msgid "Manage"
+msgstr "Kelola"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Pengguna lain"
+
+msgid "Add User"
+msgstr "Tambah Pengguna"
+
+msgid "Sign-in screen"
+msgstr "Layar masuk"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Berlaku untuk masuk lokal maupun Moonlight bagi semua orang. Membuka kunci tetap menampilkan pengguna saat ini."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Sembunyikan akun pengguna pada layar masuk"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "Standard"
+msgstr "Standar"
+
+msgid "No local profile"
+msgstr "Tidak ada profil lokal"
+
+msgid "This session is not using a local user account."
+msgstr "Sesi ini tidak menggunakan akun pengguna lokal."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Tambah pengguna agar seseorang memiliki desktop dan berkasnya sendiri."
+
+msgid "Edit Profile"
+msgstr "Ubah Profil"
+
+msgid "Full name and account type"
+msgstr "Nama lengkap dan tipe akun"
+
+msgid "Change Password"
+msgstr "Ubah Kata Sandi"
+
+msgid "Manage User"
+msgstr "Kelola Pengguna"
+
+msgid "Create User"
+msgstr "Buat Pengguna"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Nama lengkap"
+
+msgid "Username"
+msgstr "Nama Pengguna"
+
+msgid "Account type"
+msgstr "Tipe akun"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Administrator dapat memasang perangkat lunak, mengelola pengguna, dan mengubah pengaturan sistem."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Pengguna standar dapat memakai aplikasi dan mengelola berkas serta preferensi mereka sendiri."
+
+msgid "Reset Password"
+msgstr "Atur Ulang Kata Sandi"
+
+msgid "Remove User…"
+msgstr "Hapus Pengguna…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Gunakan hingga 31 huruf kecil, angka, garis bawah, atau tanda hubung. Diawali dengan huruf atau garis bawah."
+
+msgid "That username is already taken."
+msgstr "Nama pengguna itu sudah dipakai."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Hapus Pengguna"
+
+msgid "Delete home folder"
+msgstr "Hapus folder rumah"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Biarkan tidak aktif agar berkas tetap di /home/.uflinux-removed/ untuk dipulihkan administrator."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Masukkan nama hingga 128 karakter tanpa koma atau titik dua."
+
+msgid "Use at least eight characters for your password."
+msgstr "Gunakan minimal delapan karakter untuk kata sandi Anda."
+
+msgid "Current password"
+msgstr "Kata sandi saat ini"
+
+msgid "New password"
+msgstr "Kata sandi baru"
+
+msgid "Repeat password"
+msgstr "Ulangi kata sandi"
+
+msgid "Enter your current password."
+msgstr "Masukkan kata sandi Anda saat ini."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Gunakan 8 hingga 1024 karakter tanpa titik dua atau baris baru."
+
+msgid "Passwords do not match."
+msgstr "Kata sandi tidak cocok."
+
+msgid "The current password is too long."
+msgstr "Kata sandi saat ini terlalu panjang."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Menghapus {user} juga akan menghapus folder rumah mereka beserta seluruh isinya secara permanen."
+
+msgid "Permanently delete these files?"
+msgstr "Hapus berkas ini secara permanen?"
+
+msgid "Delete Files"
+msgstr "Hapus Berkas"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "Administrator dapat memulihkan berkas dari {path}."
+
+msgid "User removed"
+msgstr "Pengguna dihapus"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "User created."
+msgstr "Pengguna dibuat."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Akun diperbarui. Peran baru berlaku pada masuk berikutnya."
+
+msgid "Account updated."
+msgstr "Akun diperbarui."
+
+msgid "Password changed."
+msgstr "Kata sandi diubah."
+
+msgid "User removed."
+msgstr "Pengguna dihapus."
+
+msgid "Could not contact the account service."
+msgstr "Tidak dapat menghubungi layanan akun."
 
 msgid "No Results"
 msgstr "Tidak Ada Hasil"
@@ -1424,9 +1614,6 @@ msgstr "Menganggur"
 msgid "Printing"
 msgstr "Sedang mencetak"
 
-msgid "Stopped"
-msgstr "Berhenti"
-
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
@@ -1565,7 +1752,6 @@ msgstr "Sesi D-Bus pengguna tidak tersedia"
 msgid "Applications could not be loaded"
 msgstr "Aplikasi tidak dapat dimuat"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Tidak dapat membuka Pengaturan: {error}"
 
@@ -1575,6 +1761,9 @@ msgstr "Autentikasi Diperlukan"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Autentikasi"
+
+msgid "Continue"
+msgstr "Lanjutkan"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr "Desktop tidak dapat mendaftarkan agen polkit-nya untuk sesi ini."
@@ -1626,6 +1815,9 @@ msgstr "Tutup notifikasi"
 msgid "Expand"
 msgstr "Ekspansi"
 
+msgid "Collapse"
+msgstr "Ciutkan"
+
 msgid "Mute banners from this app"
 msgstr "Bisukan banner dari aplikasi ini"
 
@@ -1638,7 +1830,6 @@ msgstr "Cari aplikasi"
 msgid "Show 1 hidden icon"
 msgstr "Tampilkan 1 ikon tersembunyi"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Tampilkan {count} ikon tersembunyi"
 
@@ -1648,7 +1839,6 @@ msgstr "Tidak dapat menyimpan peluncur bar tugas"
 msgid "Application unavailable"
 msgstr "Aplikasi tidak tersedia"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} tidak ditemukan. Klik kanan ikonnya untuk melepas sematan."
 
@@ -1660,6 +1850,12 @@ msgstr "Jendela baru"
 
 msgid "Activate"
 msgstr "Aktifkan jendela"
+
+msgid "Unpin from taskbar"
+msgstr "Lepas dari bilah tugas"
+
+msgid "Pin to taskbar"
+msgstr "Sematkan ke bilah tugas"
 
 msgid "Close all windows"
 msgstr "Tutup semua jendela"
@@ -1691,7 +1887,6 @@ msgstr "Bluetooth nonaktif"
 msgid "Bluetooth on"
 msgstr "Bluetooth aktif"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} terhubung"
 
@@ -1717,7 +1912,6 @@ msgid "Starting…"
 msgstr "Memulai…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "Perangkat Lunak  {time}"
 
@@ -1770,6 +1964,9 @@ msgstr "Aplikasi Bawaan"
 
 msgid "Language & Region"
 msgstr "Bahasa & Wilayah"
+
+msgid "Users"
+msgstr "Pengguna"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1830,7 +2027,6 @@ msgid ""
 msgstr ""
 "Layanan pengaturan tidak dapat dimulai. Periksa D-Bus sesi dan paket layanan."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Tidak dapat memulai agen otorisasi desktop: {error}"
 
@@ -1990,11 +2186,9 @@ msgstr "Radio mati · periksa mode pesawat"
 msgid "No devices connected"
 msgstr "Tidak ada perangkat terhubung"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Terhubung · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} perangkat terhubung"
@@ -2008,7 +2202,6 @@ msgstr "Hentikan Penerimaan"
 msgid "Receive Files"
 msgstr "Terima Berkas"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Mempasangkan dengan {device}"
 
@@ -2085,7 +2278,6 @@ msgstr "Judul dan pratinjau"
 msgid "Show"
 msgstr "Tampilkan"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul Perangkat · {module}"
 
@@ -2119,7 +2311,6 @@ msgstr "Lupakan Perangkat"
 msgid "Send via Bluetooth"
 msgstr "Kirim via Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Pilih perangkat yang dipasangkan untuk {count} file"
 
@@ -2183,7 +2374,6 @@ msgstr "Pasangkan"
 msgid "Presets"
 msgstr "Preset"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Terakhir terhubung · {time}"
 
@@ -2357,7 +2547,6 @@ msgstr ""
 "Tidak ada lampu latar yang dapat dikendalikan atau layar DDC/CI yang "
 "terdeteksi."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2471,7 +2660,6 @@ msgstr "Koneksi gagal"
 msgid "Disconnected"
 msgstr "Terputus"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2497,7 +2685,6 @@ msgstr "Konfigurasi harus berupa teks UTF-8"
 msgid "The configuration file is too large"
 msgstr "File konfigurasi terlalu besar"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2555,7 +2742,6 @@ msgstr "Tidak ada jaringan Wi-Fi yang ditemukan"
 msgid "No wired connections"
 msgstr "Tidak ada koneksi kabel"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} jaringan lainnya tidak ditampilkan"
@@ -2563,7 +2749,6 @@ msgstr[0] "{count} jaringan lainnya tidak ditampilkan"
 msgid "Wi-Fi authentication"
 msgstr "autentikasi Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Hubungkan ke {network}"
 
@@ -2589,7 +2774,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Koneksi"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2667,7 +2851,6 @@ msgstr "Rute tambahan…"
 msgid "Forget this connection"
 msgstr "Lupakan koneksi ini"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2744,14 +2927,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Hapus rute"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Tidak ada rute aktif untuk antarmuka ini."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3115,6 +3296,18 @@ msgstr "Tanggal dan waktu manual"
 
 msgid "clock calendar set time"
 msgstr "jam kalender atur waktu"
+
+msgid "edit profile password change name"
+msgstr "ubah profil kata sandi ganti nama"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "kelola tambah hapus akun pengguna administrator standar peran"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "masuk privasi sembunyikan akun nama pengguna layar terkunci Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "masuk latar belakang gambar layar masuk"
 
 msgid "theme dark light color scheme"
 msgstr "tema gelap terang skema warna"
@@ -3501,12 +3694,6 @@ msgstr "Cari aplikasi…"
 msgid "New window"
 msgstr "Jendela Baru"
 
-msgid "Unpin from taskbar"
-msgstr "Lepas dari bilah tugas"
-
-msgid "Pin to taskbar"
-msgstr "Sematkan ke bilah tugas"
-
 msgid "Open containing folder"
 msgstr "Buka folder yang berisi"
 
@@ -3586,6 +3773,51 @@ msgstr "Manajer sesi tidak tersedia"
 
 msgid "Action could not be completed"
 msgstr "Tindakan tidak dapat diselesaikan"
+
+msgid "Checking…"
+msgstr "Memeriksa…"
+
+msgid "Sign in"
+msgstr "Masuk"
+
+msgid "Preview only"
+msgstr "Hanya pratinjau"
+
+msgid "Could not unlock. Try again."
+msgstr "Tidak dapat membuka kunci. Coba lagi."
+
+msgid "Could not sign in. Try again."
+msgstr "Tidak dapat masuk. Coba lagi."
+
+msgid "Switch user"
+msgstr "Ganti pengguna"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Terkunci"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Pengguna lain"
+
+msgid "Power action unavailable"
+msgstr "Tindakan daya tidak tersedia"
+
+msgid "Welcome"
+msgstr "Selamat datang"
+
+msgid "Wi-Fi password"
+msgstr "Kata sandi Wi-Fi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "Koneksi gagal. Coba lagi."
+
+msgid "Wired"
+msgstr "Kabel"
+
+msgid "Secured"
+msgstr "Terlindungi"
 
 msgid "Bass Up"
 msgstr "Bass naik"
@@ -4753,15 +4985,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN tidak tersedia"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektivitas terbatas"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Menyambung ke {name}"
 
@@ -4772,23 +5001,18 @@ msgstr "Audio tidak tersedia"
 msgid "Sound muted"
 msgstr "Suara"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterai {percent}% · sedang diisi"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterai {percent}% · sedang dikuras"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterai {percent}% · terisi penuh"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterai {percent}% · tidak mengisi"
 
@@ -4855,6 +5079,9 @@ msgstr "Duplikat preset untuk mengubahnya"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Bagi tata letak menjadi minimal dua ubin"
+
+msgid "Could not read local accounts."
+msgstr "Tidak dapat membaca akun lokal."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Pilih persentase dari 0 hingga 100"
@@ -5139,6 +5366,9 @@ msgstr "Tidak ada aturan otorisasi yang didefinisikan untuk operasi ini"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Otorisasi administrator ditolak atau dibatalkan"
 
+msgid "Invalid sign-in image."
+msgstr "Gambar masuk tidak valid."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Layanan sistem harus diaktifkan lewat D-Bus sebagai root"
 
@@ -5273,6 +5503,45 @@ msgstr "Konfirmasi rute tidak diterima"
 msgid "An equivalent route already exists"
 msgstr "Rute yang setara sudah ada"
 
+msgid "Invalid account request."
+msgstr "Permintaan akun tidak valid."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Pengguna ini sedang masuk atau memiliki tugas yang berjalan. Keluarkan pengguna ini terlebih dahulu."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Akun ini telah berubah. Buka ulang akun dan coba lagi."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Tidak dapat memperbarui akun. Periksa daftar pengguna dan coba lagi."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Folder rumah tidak dapat dipindahkan dengan aman. Mohon administrator memeriksanya."
+
+msgid "Another account change is in progress."
+msgstr "Perubahan akun lain sedang berlangsung."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Tidak dapat mengubah kata sandi Anda. Periksa kata sandi Anda saat ini dan coba lagi."
+
+msgid "The new password was rejected."
+msgstr "Kata sandi baru ditolak."
+
+msgid "That username or home folder already exists."
+msgstr "Nama pengguna atau folder rumah itu sudah ada."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Anda tidak dapat menghapus akun Anda sendiri atau melepas hak administrator Anda."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Sisakan setidaknya satu administrator yang dapat masuk."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Pengguna telah dihapus, tetapi beberapa berkas tetap ada di /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Kelola jaringan, tampilan, suara, dan preferensi UFlinux"
 
@@ -5294,6 +5563,24 @@ msgstr "Konfigurasikan perilaku tombol daya fisik"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "Autentikasi diperlukan untuk mengubah pengaturan tombol daya"
+
+msgid "Manage local user accounts"
+msgstr "Kelola akun pengguna lokal"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Persetujuan administrator diperlukan untuk mengelola akun pengguna lokal"
+
+msgid "Change the sign-in background"
+msgstr "Ubah latar belakang masuk"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Persetujuan administrator diperlukan untuk mengubah latar belakang masuk"
+
+msgid "Change sign-in screen privacy"
+msgstr "Ubah privasi layar masuk"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Autentikasi diperlukan untuk mengubah privasi layar masuk"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

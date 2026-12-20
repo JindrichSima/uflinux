@@ -115,6 +115,33 @@ msgstr "稍后"
 msgid "Log out"
 msgstr "登出"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "登录背景"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "选择不超过 32 MiB 且不超过 1600 万像素的 PNG、JPEG 或 WebP 图片。"
+
+msgid "Save"
+msgstr "保存(_S)"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "所有人都能在本地和 Moonlight 登录时看到此图片。此设备上保存了一份副本。"
+
+msgid "Choose Picture…"
+msgstr "选择图片…"
+
+msgid "Choose wallpaper"
+msgstr "选择壁纸"
+
+msgid "Restore default wallpaper"
+msgstr "恢复默认壁纸"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "保存的图片超过 32 MiB。请选择较小的图片。"
+
 msgid "Monitor controls"
 msgstr "显示器控制"
 
@@ -223,7 +250,6 @@ msgstr "此配置文件适用于另一台显示器"
 msgid "Restore monitor profile?"
 msgstr "恢复显示器配置文件？"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "恢复停止前已应用 {applied} 个控件。{error}"
 
@@ -297,7 +323,6 @@ msgstr "移除驱动程序并返回默认内核"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "未在此计算机上检测到 NVIDIA 显卡。"
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -308,7 +333,6 @@ msgid ""
 "this computer."
 msgstr "检测到 NVIDIA 显卡，但没有为此计算机发布 NVIDIA 驱动。"
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -327,26 +351,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "驱动程序已安装。重启以完成。"
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " 在 {count} 块显卡上"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " 在 {count} 块显卡上"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA 驱动{version}正在使用{cards}。"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "驱动程序已安装，但其内核模块未加载。"
 
-#, rust-format
 msgid " version {version}"
 msgstr " 版本 {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " 必须留在 nouveau 上的显卡：{ids}。"
 
@@ -419,17 +438,14 @@ msgstr "下次重启将跳过菜单。"
 msgid "The boot entries could not be read."
 msgstr "无法读取启动项。"
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "已配置：{state}。{detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
 msgstr "已配置：{state}。系统仍在以 {running} 变通措施运行；重启以应用更改。"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "已配置：{state}。系统正以 {running} 变通措施运行。"
@@ -500,7 +516,6 @@ msgstr "网络与备用服务器"
 msgid "No time server is currently configured."
 msgstr "当前未配置时间服务器。"
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -578,9 +593,6 @@ msgstr "显示"
 msgid "Add Picture…"
 msgstr "添加图片…"
 
-msgid "Choose wallpaper"
-msgstr "选择壁纸"
-
 msgid "Choose a local image with a readable file name"
 msgstr "选择文件名可读取的本地图像"
 
@@ -589,9 +601,6 @@ msgstr "纯色…"
 
 msgid "Solid Color"
 msgstr "纯色"
-
-msgid "Restore default wallpaper"
-msgstr "恢复默认壁纸"
 
 msgid "Hardware"
 msgstr "硬件"
@@ -635,6 +644,27 @@ msgstr "打印已关闭。没有打印服务在运行，也没有端口处于开
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "打印已随启动启用，但服务当前未运行。"
+
+msgid "no printers are configured"
+msgstr "未配置打印机"
+
+msgid "1 printer is configured"
+msgstr "已配置 1 台打印机"
+
+msgid "{count} printers are configured"
+msgstr "已配置 {count} 台打印机"
+
+msgid "no scanners detected"
+msgstr "未检测到扫描仪"
+
+msgid "1 scanner detected"
+msgstr "检测到 1 台扫描仪"
+
+msgid "{count} scanners detected"
+msgstr "检测到 {count} 台扫描仪"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "打印功能已开启，{printers}，{scanners}。"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -682,7 +712,6 @@ msgstr "设为默认"
 msgid "Remove"
 msgstr "移除"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -702,6 +731,12 @@ msgstr "查找附近的打印机，并在此网络上共享您的打印机。"
 
 msgid "Network discovery"
 msgstr "网络发现"
+
+msgid "Running"
+msgstr "正在运行"
+
+msgid "Stopped"
+msgstr "已停止"
 
 msgid "Share printers on this network"
 msgstr "在此网络上共享打印机"
@@ -805,7 +840,6 @@ msgstr "刷新配对请求"
 msgid "Refresh status"
 msgstr "刷新状态"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -828,7 +862,6 @@ msgstr "Moonlight 已关闭"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "安装 uflinux-rds-moonlight 以使用 Moonlight。"
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "来自 {client} 的配对请求"
 
@@ -838,14 +871,12 @@ msgstr "Moonlight 中显示的 PIN 码"
 msgid "Enter client PIN"
 msgstr "输入客户端 PIN 码"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "撤销客户端 {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "此系统未安装远程桌面服务。"
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "远程桌面已开启，正在端口 {port} 上接受连接。"
 
@@ -939,7 +970,6 @@ msgstr "允许 RemoteFX"
 msgid "Hardware acceleration"
 msgstr "硬件加速"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "检测到硬件编码器: {device}."
 
@@ -977,7 +1007,6 @@ msgstr "结束会话"
 msgid "Native client"
 msgstr "原生客户端"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · 已连接 {since}"
 
@@ -1072,7 +1101,6 @@ msgstr "后端"
 msgid "GPU screen recorder"
 msgstr "GPU 屏幕录制"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1150,6 +1178,9 @@ msgstr "这将移除您的自定义布局。"
 msgid "Restore"
 msgstr "恢复"
 
+msgid "{layout} options"
+msgstr "{layout} 个选项"
+
 msgid "Move earlier"
 msgstr "前移"
 
@@ -1197,11 +1228,170 @@ msgstr "位置（%）"
 msgid "Reset"
 msgstr "重置"
 
-msgid "Save"
-msgstr "保存(_S)"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "布局已更改。请重新打开此编辑器。"
+
+msgid "My Account"
+msgstr "我的账户"
+
+msgid "Manage"
+msgstr "管理"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "其他用户"
+
+msgid "Add User"
+msgstr "添加用户"
+
+msgid "Sign-in screen"
+msgstr "登录屏幕"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "适用于所有人的本地和 Moonlight 登录。解锁时仍会显示当前用户。"
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "在登录屏幕上隐藏用户账户"
+
+msgid "Administrator"
+msgstr "管理员"
+
+msgid "Standard"
+msgstr "标准"
+
+msgid "No local profile"
+msgstr "没有本地个人资料"
+
+msgid "This session is not using a local user account."
+msgstr "此会话未使用本地用户账户。"
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "添加用户，让对方拥有自己的桌面和文件。"
+
+msgid "Edit Profile"
+msgstr "编辑个人资料"
+
+msgid "Full name and account type"
+msgstr "全名和账户类型"
+
+msgid "Change Password"
+msgstr "更改密码"
+
+msgid "Manage User"
+msgstr "管理用户"
+
+msgid "Create User"
+msgstr "创建用户"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "全名"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Account type"
+msgstr "账户类型"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "管理员可以安装软件、管理用户和更改系统设置。"
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "标准用户可以使用应用，并管理自己的文件和偏好设置。"
+
+msgid "Reset Password"
+msgstr "重置密码"
+
+msgid "Remove User…"
+msgstr "移除用户…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "最多使用 31 个小写字母、数字、下划线或连字符。首字符必须是字母或下划线。"
+
+msgid "That username is already taken."
+msgstr "该用户名已被占用。"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "移除用户"
+
+msgid "Delete home folder"
+msgstr "删除主目录"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "关闭此选项可将文件保留在 /home/.uflinux-removed/，供管理员恢复。"
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "输入名称，最多 128 个字符，且不能包含逗号或冒号。"
+
+msgid "Use at least eight characters for your password."
+msgstr "密码至少需要 8 个字符。"
+
+msgid "Current password"
+msgstr "当前密码"
+
+msgid "New password"
+msgstr "新密码"
+
+msgid "Repeat password"
+msgstr "再次输入密码"
+
+msgid "Enter your current password."
+msgstr "输入当前密码。"
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "使用 8 到 1024 个字符，不能包含冒号或换行符。"
+
+msgid "Passwords do not match."
+msgstr "两次输入的密码不一致。"
+
+msgid "The current password is too long."
+msgstr "当前密码过长。"
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "移除 {user} 也会永久删除其主目录及其中的所有内容。"
+
+msgid "Permanently delete these files?"
+msgstr "要永久删除这些文件吗？"
+
+msgid "Delete Files"
+msgstr "删除文件"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "管理员可以从 {path} 恢复文件。"
+
+msgid "User removed"
+msgstr "用户已移除"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "User created."
+msgstr "用户已创建。"
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "账户已更新。新角色将在下次登录时生效。"
+
+msgid "Account updated."
+msgstr "账户已更新。"
+
+msgid "Password changed."
+msgstr "密码已更改。"
+
+msgid "User removed."
+msgstr "用户已移除。"
+
+msgid "Could not contact the account service."
+msgstr "无法联系账户服务。"
 
 msgid "No Results"
 msgstr "无结果"
@@ -1368,9 +1558,6 @@ msgstr "空闲"
 msgid "Printing"
 msgstr "打印"
 
-msgid "Stopped"
-msgstr "已停止"
-
 msgid "Unknown"
 msgstr "未知"
 
@@ -1508,7 +1695,6 @@ msgstr "没有可用的用户 D-Bus 会话"
 msgid "Applications could not be loaded"
 msgstr "无法加载应用程序"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "无法打开“设置”：{error}"
 
@@ -1519,6 +1705,9 @@ msgstr "需要认证"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "认证"
+
+msgid "Continue"
+msgstr "继续"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr "桌面无法为此会话注册 polkit 代理。"
@@ -1568,6 +1757,9 @@ msgstr "关闭通知"
 msgid "Expand"
 msgstr "展开"
 
+msgid "Collapse"
+msgstr "收起"
+
 msgid "Mute banners from this app"
 msgstr "静音此应用程序的通知横幅"
 
@@ -1580,7 +1772,6 @@ msgstr "搜索应用"
 msgid "Show 1 hidden icon"
 msgstr "显示 1 个隐藏图标"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "显示 {count} 个隐藏图标"
 
@@ -1590,7 +1781,6 @@ msgstr "无法保存任务栏启动器"
 msgid "Application unavailable"
 msgstr "应用不可用"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "找不到 {id}。右键点击其图标可将其取消固定。"
 
@@ -1602,6 +1792,12 @@ msgstr "新建窗口"
 
 msgid "Activate"
 msgstr "激活"
+
+msgid "Unpin from taskbar"
+msgstr "从任务栏取消固定"
+
+msgid "Pin to taskbar"
+msgstr "固定到任务栏"
 
 msgid "Close all windows"
 msgstr "关闭所有窗口"
@@ -1635,7 +1831,6 @@ msgstr "Bluetooth 已关闭"
 msgid "Bluetooth on"
 msgstr "Bluetooth 已开启"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · 已连接 {count}"
 
@@ -1662,7 +1857,6 @@ msgid "Starting…"
 msgstr "正在启动…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "软件编码  {time}"
 
@@ -1715,6 +1909,9 @@ msgstr "默认应用程序"
 
 msgid "Language & Region"
 msgstr "语言和区域"
+
+msgid "Users"
+msgstr "用户"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1774,7 +1971,6 @@ msgid ""
 "package."
 msgstr "无法启动设置服务。请检查会话 D-Bus 和服务软件包。"
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "无法启动桌面授权代理：{error}"
 
@@ -1934,11 +2130,9 @@ msgstr "无线电已关闭 · 请检查飞行模式"
 msgid "No devices connected"
 msgstr "没有已连接的设备"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "已连接 · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "已连接 {count} 个设备"
@@ -1952,7 +2146,6 @@ msgstr "停止接收"
 msgid "Receive Files"
 msgstr "接收文件"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "正在与 {device} 配对"
 
@@ -2027,7 +2220,6 @@ msgstr "标题和预览"
 msgid "Show"
 msgstr "显示"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "设备模块 · {module}"
 
@@ -2059,7 +2251,6 @@ msgstr "忘记设备"
 msgid "Send via Bluetooth"
 msgstr "通过 Bluetooth 发送"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "为 {count} 个文件选择已配对的设备"
 
@@ -2123,7 +2314,6 @@ msgstr "配对"
 msgid "Presets"
 msgstr "预设"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "上次连接 · {time}"
 
@@ -2292,7 +2482,6 @@ msgstr "亮度"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "未检测到可控背光或 DDC/CI 显示器。"
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2401,7 +2590,6 @@ msgstr "连接失败"
 msgid "Disconnected"
 msgstr "已断开"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2426,7 +2614,6 @@ msgstr "配置必须是 UTF-8 文本"
 msgid "The configuration file is too large"
 msgstr "配置文件过大"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2481,7 +2668,6 @@ msgstr "未找到 Wi-Fi 网络"
 msgid "No wired connections"
 msgstr "没有有线连接"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 个网络未列出"
@@ -2489,7 +2675,6 @@ msgstr[0] "另有 {count} 个网络未列出"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身份验证"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "连接到 {network}"
 
@@ -2513,7 +2698,6 @@ msgstr "对于开放网络，请留空密码。需要准确的网络名称。"
 msgid "Connection"
 msgstr "连接"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2589,7 +2773,6 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘记此连接"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2662,14 +2845,12 @@ msgstr "跃点数"
 msgid "Remove route"
 msgstr "移除路由"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 经由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此接口没有活动路由。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3016,6 +3197,18 @@ msgstr "手动日期和时间"
 
 msgid "clock calendar set time"
 msgstr "时钟 日历 设置时间"
+
+msgid "edit profile password change name"
+msgstr "编辑个人资料 密码 更改 名称"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "管理 添加 移除 用户 账户 管理员 标准 角色"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "登录 隐私 隐藏账户 用户名 锁屏 Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "登录 壁纸 图片 欢迎界面"
 
 msgid "theme dark light color scheme"
 msgstr "主题 深色 浅色 配色方案"
@@ -3402,12 +3595,6 @@ msgstr "搜索应用程序…"
 msgid "New window"
 msgstr "新窗口"
 
-msgid "Unpin from taskbar"
-msgstr "从任务栏取消固定"
-
-msgid "Pin to taskbar"
-msgstr "固定到任务栏"
-
 msgid "Open containing folder"
 msgstr "打开所在文件夹"
 
@@ -3486,6 +3673,51 @@ msgstr "会话管理器不可用"
 
 msgid "Action could not be completed"
 msgstr "无法完成操作"
+
+msgid "Checking…"
+msgstr "正在检查…"
+
+msgid "Sign in"
+msgstr "登录"
+
+msgid "Preview only"
+msgstr "仅预览"
+
+msgid "Could not unlock. Try again."
+msgstr "无法解锁。请重试。"
+
+msgid "Could not sign in. Try again."
+msgstr "无法登录。请重试。"
+
+msgid "Switch user"
+msgstr "切换用户"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "已锁定"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "其他用户"
+
+msgid "Power action unavailable"
+msgstr "电源操作不可用"
+
+msgid "Welcome"
+msgstr "欢迎"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi 密码"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "连接失败。请重试。"
+
+msgid "Wired"
+msgstr "有线"
+
+msgid "Secured"
+msgstr "已安全"
 
 msgid "Bass Up"
 msgstr "低音调高"
@@ -4648,15 +4880,12 @@ msgstr "未找到隐藏网络。请确认其名称、信号和无线电状态，
 msgid "VPN is unavailable"
 msgstr "VPN 不可用"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 连接受限"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "正在连接到 {name}"
 
@@ -4667,23 +4896,18 @@ msgstr "音频不可用"
 msgid "Sound muted"
 msgstr "声音"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "电池 {percent}% · 正在充电"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "电池 {percent}% · 正在放电"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "电池 {percent}% · 已充满"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "电池 {percent}% · 未在充电"
 
@@ -4749,6 +4973,9 @@ msgstr "请复制预设后再编辑"
 
 msgid "Split the layout into at least two tiles"
 msgstr "请将布局至少拆分为两个磁贴"
+
+msgid "Could not read local accounts."
+msgstr "无法读取本地账户。"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "请选择 0 到 100 之间的百分比"
@@ -5032,6 +5259,9 @@ msgstr "此操作未定义授权规则"
 msgid "Administrator authorization was denied or canceled"
 msgstr "管理员授权被拒绝或已取消"
 
+msgid "Invalid sign-in image."
+msgstr "登录图片无效。"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "系统服务必须以 root 身份通过 D-Bus 激活"
 
@@ -5160,6 +5390,45 @@ msgstr "未收到路由确认"
 msgid "An equivalent route already exists"
 msgstr "已存在等效的路由"
 
+msgid "Invalid account request."
+msgstr "账户请求无效。"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "该用户已登录或有正在运行的任务。请先将其登出。"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "此账户已更改。请重新打开并重试。"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "无法更新账户。请检查用户列表并重试。"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "无法安全地移动主目录。请让管理员检查。"
+
+msgid "Another account change is in progress."
+msgstr "正在进行其他账户更改。"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "无法更改密码。请检查当前密码并重试。"
+
+msgid "The new password was rejected."
+msgstr "新密码未通过验证。"
+
+msgid "That username or home folder already exists."
+msgstr "该用户名或主目录已存在。"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "您不能移除自己的账户，也不能放弃自己的管理员权限。"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "请至少保留一个可以登录的管理员。"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "用户已移除，但 /home/.uflinux-removed/ 中仍有一些文件。"
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "管理 UFlinux 网络、显示、声音和偏好设置"
 
@@ -5181,6 +5450,24 @@ msgstr "配置物理电源按钮行为"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "更改电源按钮设置需要身份验证"
+
+msgid "Manage local user accounts"
+msgstr "管理本地用户账户"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "需要管理员批准才能管理本地用户账户"
+
+msgid "Change the sign-in background"
+msgstr "更改登录背景"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "需要管理员批准才能更改登录背景"
+
+msgid "Change sign-in screen privacy"
+msgstr "更改登录屏幕的隐私设置"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "需要进行身份验证才能更改登录屏幕的隐私设置"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

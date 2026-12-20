@@ -637,7 +637,6 @@ msgstr "Atsijungta"
 msgid "Remove"
 msgstr "Pašalinti"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -666,7 +665,6 @@ msgstr "Konfigūracija turi būti UTF-8 tekstas"
 msgid "The configuration file is too large"
 msgstr "Konfigūracijos failas per didelis"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -730,7 +728,6 @@ msgstr "Wi-Fi tinklų nerasta"
 msgid "No wired connections"
 msgstr "Laidinių ryšių nėra"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tinklas daugiau sąraše neišvardytas"
@@ -740,7 +737,6 @@ msgstr[2] "{count} tinklų daugiau sąraše neišvardyta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tapatybės patvirtinimas"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Prisijungti prie {network}"
 
@@ -763,7 +759,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Ryšys"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -840,7 +835,6 @@ msgstr "Papildomos maršrutizacijos…"
 msgid "Forget this connection"
 msgstr "Pamiršti šį prisijungimą"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -915,14 +909,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Pašalinti maršrutizaciją"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} per {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Šiam sąsajai nėra aktyvių maršrutizacijų."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1117,15 +1109,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Garsas neprieinamas"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · apribotas ryšys"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Jungiama prie {name}"
 
@@ -1135,26 +1124,21 @@ msgstr "Garsas neprieinamas"
 msgid "Sound muted"
 msgstr "Garsas"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Garsumas {volume}%"
 
 msgid "External power"
 msgstr "Išorinis maitinimas"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterija {percent}% · įkraunama"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterija {percent}% · iškraunama"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterija {percent}% · pilnai įkrauta"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterija {percent}% · nekraunama"
 
@@ -1220,6 +1204,9 @@ msgstr "Kad galėtumėte redaguoti, dubliuokite išankstinį nustatymą"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Padalinkite išdėstymą bent į du langelius"
+
+msgid "Could not read local accounts."
+msgstr "Nepavyko nuskaityti vietinių paskyrų."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Pasirinkite procentus nuo 0 iki 100"
@@ -1510,6 +1497,9 @@ msgstr "Šiam veiksmui neapibrėžta leidimo taisyklė"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Administratoriaus leidimas atmestas arba atšauktas"
 
+msgid "Invalid sign-in image."
+msgstr "Netinkamas prisijungimo vaizdas."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistemos tarnyba turi būti aktyvuota per D-Bus kaip root"
 
@@ -1649,6 +1639,45 @@ msgstr "Negautas maršruto patvirtinimas"
 
 msgid "An equivalent route already exists"
 msgstr "Tokas pats maršrutas jau yra"
+
+msgid "Invalid account request."
+msgstr "Netinkamas paskyros prašymas."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Šis naudotojas yra prisijungęs arba turi vykdomų užduočių. Pirmiausia jį atjunkite."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Ši paskyra pasikeitė. Vėl ją atidarykite ir bandykite dar kartą."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Nepavyko atnaujinti paskyros. Patikrinkite naudotojų sąrašą ir bandykite dar kartą."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Namų katalogo saugiai perkelti nepavyksta. Paprašykite administratoriaus, kad jį patikrintų."
+
+msgid "Another account change is in progress."
+msgstr "Vykdomas kitas paskyros keitimas."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Nepavyko pakeisti slaptažodžio. Patikrinkite dabartinį slaptažodį ir bandykite dar kartą."
+
+msgid "The new password was rejected."
+msgstr "Naujas slaptažodis atmestas."
+
+msgid "That username or home folder already exists."
+msgstr "Toks naudotojo vardas arba namų katalogas jau yra."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Negalite pašalinti savo paskyros ar atsisakyti savo administratoriaus teisių."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Palikite bent vieną administratorių, kuris gali prisijungti."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Naudotojas pašalintas, tačiau kai kurie failai liko /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Įdiegti UFlinux šiame kompiuteryje"

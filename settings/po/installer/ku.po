@@ -626,7 +626,6 @@ msgstr "Jêgirêdayî"
 msgid "Remove"
 msgstr "Rake"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -655,7 +654,6 @@ msgstr "Veavakirin divê nivîsa UTF-8 be"
 msgid "The configuration file is too large"
 msgstr "Pelê veavakirinê pir mezin e"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -720,7 +718,6 @@ msgstr "Ti torên Wi-Fi nehatin dîtin"
 msgid "No wired connections"
 msgstr "Ti girêdanên têlî tune"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tora din nehatiye lîstekirin"
@@ -729,7 +726,6 @@ msgstr[1] "{count} torên din nehatiye lîstekirin"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi piştrastkirina nasnameyê"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Bi {network} ve girêdibe"
 
@@ -750,7 +746,6 @@ msgstr "Ji bo tora vekirî şîfre vala bihêle. Navê rastîn ê torê pêwîst
 msgid "Connection"
 msgstr "پەیوەندی"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -827,7 +822,6 @@ msgstr "Rêyên zêde…"
 msgid "Forget this connection"
 msgstr "Vê girêdanê ji bîr bike"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,14 +896,12 @@ msgstr "مێتریک"
 msgid "Remove route"
 msgstr "Rê rake"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} bi rêya {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ji bo vê navrûyê tu rêyên çalak tune."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1103,15 +1095,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Deng ne berdest e"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · girêdana sînorkirî"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Tê girêdan bi {name} re"
 
@@ -1121,26 +1110,21 @@ msgstr "Deng tune ye"
 msgid "Sound muted"
 msgstr "Deng"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ئاستی دەنگ {volume}%"
 
 msgid "External power"
 msgstr "Hêza derveyî"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pîl {percent}% · tê barkirin"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pîl {percent}% · vala dibe"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pîl {percent}% · bi temamî barkirî"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pîl {percent}% · nayê barkirin"
 
@@ -1206,6 +1190,9 @@ msgstr "Ji bo edîtekirinê pêşveavakirinê kopî bike"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Rêzkirinê bi kêmî ve bike du perçe"
+
+msgid "Could not read local accounts."
+msgstr "Hesabên herêmî nehate xwendin."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Rêjeyek ji 0 heta 100 hilbijêre"
@@ -1494,6 +1481,9 @@ msgstr "Ji bo vê operasyonê tu rêzika destûrê nehatiye diyarkirin"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Destûra rêveber hate redkirin an betal kirin"
 
+msgid "Invalid sign-in image."
+msgstr "Wêneya têketinê nederbasdar e."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Divê karûbarê pergalê wek root bi D-Bus were çalakkirin"
 
@@ -1630,6 +1620,45 @@ msgstr "Erêkirina rêyê nehat wergirtin"
 
 msgid "An equivalent route already exists"
 msgstr "Rêyeke wekhev berê heye"
+
+msgid "Invalid account request."
+msgstr "Daxwaza hesabê nederbasdar e."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Ev bikarhêner têketî ye an erkên wê/wî yên dixebitin hene. Pêşî derxîne."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Ev hesab guheriya. Dîsa veke û biceribîne."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Hesab nehate nûvekirin. Lîsteya bikarhêneran kontrol bike û dîsa biceribîne."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Peldanka malê bi ewlehî nayê guhaztin. Ji rêveber re bê ku kontrol bike."
+
+msgid "Another account change is in progress."
+msgstr "Guhertineke din a hesabê tê meşandin."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Şîfreya te nehate guhertin. Şîfreya xwe ya heyî kontrol bike û dîsa biceribîne."
+
+msgid "The new password was rejected."
+msgstr "Şîfreya nû hate redkirin."
+
+msgid "That username or home folder already exists."
+msgstr "Ev navê bikarhêner an peldanka malê jixwe heye."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Tu nikarî hesaba xwe rake an jî mafê xwe yê rêveberiyê ji dest bidî."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Bi kêmî ve rêveberê ku dikare têkeve yek bihêle."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Bikarhêner hate rakirin, lê hin pel li /home/.uflinux-removed/ man."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux li ser vê kompûterê saz bike"

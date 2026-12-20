@@ -622,7 +622,6 @@ msgstr "การเชื่อมต่อถูกตัด"
 msgid "Remove"
 msgstr "ลบออก"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -650,7 +649,6 @@ msgstr "การกำหนดค่าต้องเป็นข้อคว
 msgid "The configuration file is too large"
 msgstr "ไฟล์การกำหนดค่ามีขนาดใหญ่เกินไป"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -711,7 +709,6 @@ msgstr "ไม่พบเครือข่าย Wi-Fi"
 msgid "No wired connections"
 msgstr "ไม่มีการเชื่อมต่อแบบมีสาย"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "เครือข่ายอีก {count} เครือข่ายไม่อยู่ในรายการ"
@@ -719,7 +716,6 @@ msgstr[0] "เครือข่ายอีก {count} เครือข่า
 msgid "Wi-Fi authentication"
 msgstr "การยืนยันตัวตน Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "เชื่อมต่อกับ {network}"
 
@@ -740,7 +736,6 @@ msgstr "เว้นรหัสผ่านว่างไว้สำหรั
 msgid "Connection"
 msgstr "การเชื่อมต่อ"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -816,7 +811,6 @@ msgstr "เส้นทางเพิ่มเติม…"
 msgid "Forget this connection"
 msgstr "ลืมการเชื่อมต่อนี้"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -891,14 +885,12 @@ msgstr "เมตริก"
 msgid "Remove route"
 msgstr "ลบเส้นทางออก"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} ผ่าน {gateway} · เมตริก {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ไม่มีเส้นทางที่ใช้งานอยู่สำหรับอินเทอร์เฟซนี้"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1089,15 +1081,12 @@ msgstr "ไม่พบเครือข่ายที่ซ่อนอยู
 msgid "VPN is unavailable"
 msgstr "เสียงไม่พร้อมใช้งาน"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · การเชื่อมต่อจำกัด"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "กำลังเชื่อมต่อกับ {name}"
 
@@ -1107,26 +1096,21 @@ msgstr "ไม่มีเสียงใช้งาน"
 msgid "Sound muted"
 msgstr "เสียง"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ระดับเสียง {volume}%"
 
 msgid "External power"
 msgstr "ไฟภายนอก"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "แบตเตอรี่ {percent}% · กำลังชาร์จ"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "แบตเตอรี่ {percent}% · กำลังคายประจุ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "แบตเตอรี่ {percent}% · ชาร์จเต็ม"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "แบตเตอรี่ {percent}% · ไม่ได้ชาร์จ"
 
@@ -1192,6 +1176,9 @@ msgstr "ทำสำเนาค่าตั้งไว้ล่วงหน้
 
 msgid "Split the layout into at least two tiles"
 msgstr "แบ่งรูปแบบออกเป็นอย่างน้อยสองช่อง"
+
+msgid "Could not read local accounts."
+msgstr "อ่านบัญชีในเครื่องไม่ได้"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "เลือกเปอร์เซ็นต์ตั้งแต่ 0 ถึง 100"
@@ -1477,6 +1464,9 @@ msgstr "ยังไม่ได้กำหนดกฎการอนุญา
 msgid "Administrator authorization was denied or canceled"
 msgstr "การอนุญาตผู้ดูแลระบบถูกปฏิเสธหรือยกเลิก"
 
+msgid "Invalid sign-in image."
+msgstr "รูปภาพเข้าสู่ระบบไม่ถูกต้อง."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "ต้องเปิดใช้บริการระบบผ่าน D-Bus ในฐานะ root"
 
@@ -1610,6 +1600,45 @@ msgstr "ไม่ได้รับการตอบรับเส้นทา
 
 msgid "An equivalent route already exists"
 msgstr "มีเส้นทางที่เทียบเท่าอยู่แล้ว"
+
+msgid "Invalid account request."
+msgstr "คำขอบัญชีไม่ถูกต้อง."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "ผู้ใช้นี้เข้าสู่ระบบอยู่หรือมีงานกำลังทำงานอยู่. ออกจากระบบก่อน."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "บัญชีนี้เปลี่ยนไปแล้ว. เปิดอีกครั้งแล้วลองใหม่."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "ปรับปรุงบัญชีไม่ได้. ตรวจสอบรายชื่อผู้ใช้แล้วลองอีกครั้ง."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "ย้ายโฟลเดอร์บ้านอย่างปลอดภัยไม่ได้. ขอให้ผู้ใช้ดูแลระบบตรวจสอบ."
+
+msgid "Another account change is in progress."
+msgstr "การเปลี่ยนบัญชีอื่นกำลังดำเนินการอยู่"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "เปลี่ยนรหัสผ่านของคุณไม่ได้. ตรวจสอบรหัสผ่านปัจจุบันแล้วลองอีกครั้ง."
+
+msgid "The new password was rejected."
+msgstr "รหัสผ่านใหม่ไม่ได้รับการยอมรับ."
+
+msgid "That username or home folder already exists."
+msgstr "ชื่อผู้ใช้หรือโฟลเดอร์บ้านนี้มีอยู่แล้ว."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "คุณลบบัญชีของตนเองหรือสละสิทธิ์ผู้ดูแลระบบของตนเองไม่ได้."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "ให้มีผู้ดูแลระบบที่เข้าสู่ระบบได้อย่างน้อยหนึ่งคน."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "ลบผู้ใช้แล้ว แต่ยังมีไฟล์บางส่วนเหลืออยู่ใน /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "ติดตั้ง UFlinux บนคอมพิวเตอร์เครื่องนี้"

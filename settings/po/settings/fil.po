@@ -118,6 +118,32 @@ msgstr "Mamaya"
 msgid "Log out"
 msgstr "Mag-log out"
 
+msgid "Sign-in background"
+msgstr "Background ng pag-sign in"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Pumili ng larawang PNG, JPEG o WebP na hanggang 32 MiB at 16 megapixels lamang."
+
+msgid "Save"
+msgstr "I-save"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Makikita ng lahat ang larawang ito sa lokal at Moonlight na pag-sign in. Ang kopya ay naka-save sa device na ito."
+
+msgid "Choose Picture…"
+msgstr "Pumili ng Larawan…"
+
+msgid "Choose wallpaper"
+msgstr "Pumili ng wallpaper"
+
+msgid "Restore default wallpaper"
+msgstr "Ibalik ang default na wallpaper"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Lumampas sa 32 MiB ang naka-save na imahe. Pumili ng mas maliit na larawan."
+
 msgid "Monitor controls"
 msgstr "Mga kontrol ng monitor"
 
@@ -228,7 +254,6 @@ msgstr "Para sa ibang monitor ang profile na ito"
 msgid "Restore monitor profile?"
 msgstr "I-restore ang profile ng monitor?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Inilapat ang {applied} kontrol bago huminto ang pagpapanumbalik. {error}"
@@ -305,7 +330,6 @@ msgstr "Tanggalin ang driver at ibalik sa stock kernel"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Walang nakitang NVIDIA graphics card sa makina na ito."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -320,7 +344,6 @@ msgstr ""
 "May nakitang NVIDIA graphics card, pero walang NVIDIA driver na inilathala "
 "para sa computer na ito."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -341,15 +364,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Naka-install na ang driver. Mag-restart para matapos."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " sa {count} graphics card"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " sa {count} graphics card"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Ginagamit ang NVIDIA driver{version}{cards}."
 
@@ -358,11 +378,9 @@ msgstr ""
 "Naka-install na ang driver pero hindi pa nilo-load ang mga kernel module "
 "nito."
 
-#, rust-format
 msgid " version {version}"
 msgstr " bersyon {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Mga card na kailangang manatili sa nouveau: {ids}."
 
@@ -444,11 +462,9 @@ msgstr "Lalaktawan ang menu sa susunod na pag-restart."
 msgid "The boot entries could not be read."
 msgstr "Hindi mabasa ang mga boot entry."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Na-configure: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -456,7 +472,6 @@ msgstr ""
 "Na-configure: {state}. Tumatakbo pa rin ang system gamit ang mga workaround "
 "na {running}; i-restart para mailapat ang pagbabago."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -526,7 +541,6 @@ msgstr "Mga network at fallback server"
 msgid "No time server is currently configured."
 msgstr "Walang naka-configure na time server sa ngayon."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -604,9 +618,6 @@ msgstr "Display"
 msgid "Add Picture…"
 msgstr "Magdagdag ng Larawan…"
 
-msgid "Choose wallpaper"
-msgstr "Pumili ng wallpaper"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Pumili ng lokal na larawan na may nababasang pangalan ng file"
 
@@ -615,9 +626,6 @@ msgstr "Iisang Kulay…"
 
 msgid "Solid Color"
 msgstr "Iisang Kulay"
-
-msgid "Restore default wallpaper"
-msgstr "Ibalik ang default na wallpaper"
 
 msgid "Hardware"
 msgstr "Hardware"
@@ -664,6 +672,27 @@ msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
 "Pinagana ang pagpi-print sa boot pero hindi tumatakbo ngayon ang serbisyo."
 
+msgid "no printers are configured"
+msgstr "Walang naka-configure na printer"
+
+msgid "1 printer is configured"
+msgstr "May 1 printer na naka-configure"
+
+msgid "{count} printers are configured"
+msgstr "May {count} printer na naka-configure"
+
+msgid "no scanners detected"
+msgstr "Walang scanner na natukoy"
+
+msgid "1 scanner detected"
+msgstr "May 1 scanner na natukoy"
+
+msgid "{count} scanners detected"
+msgstr "May {count} scanner na natukoy"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Naka-on ang pagpaprint, {printers}, {scanners}."
+
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
 "Document Scanner shortcut take effect at the next sign-in."
@@ -708,7 +737,6 @@ msgstr "Gawing default"
 msgid "Remove"
 msgstr "Alisin"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -731,6 +759,12 @@ msgstr ""
 
 msgid "Network discovery"
 msgstr "Pagtuklas ng network"
+
+msgid "Running"
+msgstr "Gumagana"
+
+msgid "Stopped"
+msgstr "Natigil"
 
 msgid "Share printers on this network"
 msgstr "Ibahagi ang mga printer sa network na ito"
@@ -835,7 +869,6 @@ msgstr "I-refresh ang mga kahilingan sa pagpapa-pair"
 msgid "Refresh status"
 msgstr "I-refresh ang status"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -858,7 +891,6 @@ msgstr "Naka-off ang Moonlight"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "I-install ang uflinux-rds-moonlight para magamit ang Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Kahilingan sa pagpapares mula sa {client}"
 
@@ -868,14 +900,12 @@ msgstr "PIN na ipinapakita sa Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN ng Enter client"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Bawiin ang access ng client na {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Hindi naka-install ang Remote Desktop service sa system na ito."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Naka-on ang Remote Desktop at tumatanggap ng koneksyon sa port {port}."
 
@@ -978,7 +1008,6 @@ msgstr "Payagan ang RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Pagpapabilis gamit ang hardware"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Natukoy ang hardware encoder: {device}."
 
@@ -1020,7 +1049,6 @@ msgstr "Tapusin ang sesyon"
 msgid "Native client"
 msgstr "Native client"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · nakakonekta noong {since}"
 
@@ -1114,7 +1142,6 @@ msgstr "Backend"
 msgid "GPU screen recorder"
 msgstr "Pangrekord ng screen ng GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1197,6 +1224,9 @@ msgstr "Aalisin nito ang iyong mga custom layout."
 msgid "Restore"
 msgstr "Ibalik"
 
+msgid "{layout} options"
+msgstr "Mga opsyon ng {layout}"
+
 msgid "Move earlier"
 msgstr "Ilipat sa nauna"
 
@@ -1244,11 +1274,167 @@ msgstr "Posisyon (%)"
 msgid "Reset"
 msgstr "I-reset"
 
-msgid "Save"
-msgstr "I-save"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Nagbago ang mga layout. Buksan muli ang editor na ito."
+
+msgid "My Account"
+msgstr "Aking Account"
+
+msgid "Manage"
+msgstr "Pamahalaan"
+
+msgid "Other users"
+msgstr "Ibang mga user"
+
+msgid "Add User"
+msgstr "Idagdag ang User"
+
+msgid "Sign-in screen"
+msgstr "Screen ng pag-sign in"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Naaangkop sa lokal at Moonlight na pag-sign in ng lahat. Ipinapakita pa rin ang kasalukuyang user sa pag-unlock."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Itago ang mga account ng user sa screen ng pag-sign in"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "Standard"
+msgstr "Karaniwan"
+
+msgid "No local profile"
+msgstr "Walang lokal na profile"
+
+msgid "This session is not using a local user account."
+msgstr "Hindi gumagamit ng lokal na account ng user ang sesyong ito."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Magdagdag ng user para magkaroon ng sariling desktop at mga file ang isang tao."
+
+msgid "Edit Profile"
+msgstr "I-edit ang Profile"
+
+msgid "Full name and account type"
+msgstr "Buong pangalan at uri ng account"
+
+msgid "Change Password"
+msgstr "Baguhin ang Password"
+
+msgid "Manage User"
+msgstr "Pamahalaan ang User"
+
+msgid "Create User"
+msgstr "Gumawa ng User"
+
+msgid "Full name"
+msgstr "Buong pangalan"
+
+msgid "Username"
+msgstr "Pangalan ng user"
+
+msgid "Account type"
+msgstr "Uri ng account"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Maaaring mag-install ng software, pamahalaan ang mga user, at baguhin ang mga setting ng system ang mga administrator."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Maaaring gumamit ng mga app at pamahalaan ang kanilang sariling mga file at kagustuhan ang mga karaniwang user."
+
+msgid "Reset Password"
+msgstr "I-reset ang Password"
+
+msgid "Remove User…"
+msgstr "Alisin ang User…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Gumamit ng hanggang 31 maliliit na letra, numero, underscore o hyphen. Magsimula sa letra o underscore."
+
+msgid "That username is already taken."
+msgstr "Ginagamit na ang pangalan ng user na iyan."
+
+msgid "Remove User"
+msgstr "Alisin ang User"
+
+msgid "Delete home folder"
+msgstr "Burahin ang folder ng tahanan"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Iwanang naka-off upang manatili ang mga file sa /home/.uflinux-removed/ para maibalik ng administrator."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Maglagay ng pangalang hanggang 128 character na walang kuwit o kolon."
+
+msgid "Use at least eight characters for your password."
+msgstr "Gumamit ng hindi bababa sa walong character para sa password mo."
+
+msgid "Current password"
+msgstr "Kasalukuyang password"
+
+msgid "New password"
+msgstr "Bagong password"
+
+msgid "Repeat password"
+msgstr "Ulitin ang password"
+
+msgid "Enter your current password."
+msgstr "Ilagay ang kasalukuyang password mo."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Gumamit ng 8 hanggang 1024 character na walang kolon o line break."
+
+msgid "Passwords do not match."
+msgstr "Hindi magkatugma ang mga password."
+
+msgid "The current password is too long."
+msgstr "Masyadong mahaba ang kasalukuyang password."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Sa pag-aalis kay {user}, mabubura rin nang permanente ang folder ng kanyang tahanan at lahat ng nasa loob nito."
+
+msgid "Permanently delete these files?"
+msgstr "Burahin nang permanente ang mga file na ito?"
+
+msgid "Delete Files"
+msgstr "Burahin ang Mga File"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "Maaaring maibalik ng administrator ang mga file mula sa {path}."
+
+msgid "User removed"
+msgstr "Inalis ang user"
+
+msgid "Done"
+msgstr "Tapos na"
+
+msgid "User created."
+msgstr "Nagawa ang user."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Na-update ang account. Magkakabisa ang bagong papel sa susunod na pag-sign in."
+
+msgid "Account updated."
+msgstr "Na-update ang account."
+
+msgid "Password changed."
+msgstr "Nabago ang password."
+
+msgid "User removed."
+msgstr "Inalis ang user."
+
+msgid "Could not contact the account service."
+msgstr "Hindi magawang maabot ang serbisyo ng account."
 
 msgid "No Results"
 msgstr "Walang Resulta"
@@ -1411,9 +1597,6 @@ msgstr "Walang aktibidad"
 msgid "Printing"
 msgstr "Nagpaprint"
 
-msgid "Stopped"
-msgstr "Natigil"
-
 msgid "Unknown"
 msgstr "Hindi alam"
 
@@ -1549,7 +1732,6 @@ msgstr "Walang available na D-Bus session ng user"
 msgid "Applications could not be loaded"
 msgstr "Hindi ma-load ang mga application"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Hindi mabuksan ang Settings: {error}"
 
@@ -1558,6 +1740,9 @@ msgstr "Kailangan ng Pagpapatunay"
 
 msgid "Authenticate"
 msgstr "Ipatunay"
+
+msgid "Continue"
+msgstr "Magpatuloy"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1607,6 +1792,9 @@ msgstr "Isara ang abiso"
 msgid "Expand"
 msgstr "Palawakin"
 
+msgid "Collapse"
+msgstr "I-collapse"
+
 msgid "Mute banners from this app"
 msgstr "I-mute ang mga banner mula sa app na ito"
 
@@ -1619,7 +1807,6 @@ msgstr "Maghanap ng mga app"
 msgid "Show 1 hidden icon"
 msgstr "Ipakita ang 1 nakatagong icon"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Ipakita ang {count} nakatagong icon"
 
@@ -1629,7 +1816,6 @@ msgstr "Hindi masave ang mga launcher sa taskbar"
 msgid "Application unavailable"
 msgstr "Hindi available ang application"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Hindi makita ang {id}. I-right-click ang icon nito para alisin sa pagkaka-"
@@ -1643,6 +1829,12 @@ msgstr "Bagong window"
 
 msgid "Activate"
 msgstr "I-activate ang window"
+
+msgid "Unpin from taskbar"
+msgstr "Tanggalin mula sa taskbar"
+
+msgid "Pin to taskbar"
+msgstr "I-pin sa taskbar"
 
 msgid "Close all windows"
 msgstr "Isara ang lahat ng bintana"
@@ -1674,7 +1866,6 @@ msgstr "Nakasara ang Bluetooth"
 msgid "Bluetooth on"
 msgstr "Bukas ang Bluetooth"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} nakakonekta"
 
@@ -1699,7 +1890,6 @@ msgstr "I-pause ang pagrekord"
 msgid "Starting…"
 msgstr "Nagsisimula…"
 
-#, rust-format
 msgid "Software  {time}"
 msgstr "Software  {time}"
 
@@ -1747,6 +1937,9 @@ msgstr "Default na mga Aplikasyon"
 
 msgid "Language & Region"
 msgstr "Wika at Rehiyon"
+
+msgid "Users"
+msgstr "Mga User"
 
 msgid "Appearance"
 msgstr "Anyo"
@@ -1804,7 +1997,6 @@ msgstr ""
 "Hindi masimulan ang settings service. Tingnan ang session D-Bus at ang "
 "package ng serbisyo."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Hindi masimulan ang desktop authorization agent: {error}"
 
@@ -1963,11 +2155,9 @@ msgstr "Radio off · suriin ang airplane mode"
 msgid "No devices connected"
 msgstr "Walang konektadong device"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Konektado · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} na kagamitan ang konektado"
@@ -1982,7 +2172,6 @@ msgstr "Ihinto ang Pagtanggap"
 msgid "Receive Files"
 msgstr "Tanggapin ang mga File"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Nagpapa-pair sa {device}"
 
@@ -2058,7 +2247,6 @@ msgstr "Pamagat at preview"
 msgid "Show"
 msgstr "Ipakita"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modyul ng kagamitan · {module}"
 
@@ -2092,7 +2280,6 @@ msgstr "Kalimutan ang Kagamitan"
 msgid "Send via Bluetooth"
 msgstr "Ipadala gamit ang Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Pumili ng nakapares na device para sa {count} file"
 
@@ -2156,7 +2343,6 @@ msgstr "Ipares"
 msgid "Presets"
 msgstr "Mga Preset"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Huling nakakonekta · {time}"
 
@@ -2325,7 +2511,6 @@ msgstr "Liwanag"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Walang na-detect na kontrolableng backlight o DDC/CI na display."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2440,7 +2625,6 @@ msgstr "Hindi nakonekta"
 msgid "Disconnected"
 msgstr "Nakawala ang koneksyon"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2466,7 +2650,6 @@ msgstr "Dapat UTF-8 text ang configuration"
 msgid "The configuration file is too large"
 msgstr "Masyadong malaki ang configuration file"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2525,7 +2708,6 @@ msgstr "Walang natagpuang Wi-Fi networks"
 msgid "No wired connections"
 msgstr "Walang mga wired connection"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Hindi nakalista ang {count} pang network"
@@ -2534,7 +2716,6 @@ msgstr[1] "Hindi nakalista ang {count} pang network"
 msgid "Wi-Fi authentication"
 msgstr "Pagpapatunay sa Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Kumonekta sa {network}"
 
@@ -2560,7 +2741,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Koneksyon"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2637,7 +2817,6 @@ msgstr "Mga karagdagang ruta…"
 msgid "Forget this connection"
 msgstr "Kalimutan ang koneksyong ito"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2713,14 +2892,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Alisin ang ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} sa pamamagitan ng {gateway} · metriko {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Walang aktibong ruta para sa interface na ito."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3081,6 +3258,18 @@ msgstr "Manual na Petsa at Oras"
 
 msgid "clock calendar set time"
 msgstr "orasan kalendaryo itakda ang oras"
+
+msgid "edit profile password change name"
+msgstr "i-edit profile baguhin password pangalan"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "pamahalaan idagdag alisin mga account ng user administrator karaniwan role"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "pag-sign in privacy itago mga account pangalan ng user lock screen Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "pag-sign in wallpaper mga larawan screen ng pag-sign in"
 
 msgid "theme dark light color scheme"
 msgstr "tema madilim maliwanag kulay na iskema"
@@ -3463,12 +3652,6 @@ msgstr "Maghanap ng mga application…"
 msgid "New window"
 msgstr "Bagong bintana"
 
-msgid "Unpin from taskbar"
-msgstr "Tanggalin mula sa taskbar"
-
-msgid "Pin to taskbar"
-msgstr "I-pin sa taskbar"
-
 msgid "Open containing folder"
 msgstr "Buksan ang nagsasamahan na folder"
 
@@ -3547,6 +3730,48 @@ msgstr "Hindi available ang session manager"
 
 msgid "Action could not be completed"
 msgstr "Hindi ma-completa ang aksyon"
+
+msgid "Checking…"
+msgstr "Sinusuri…"
+
+msgid "Sign in"
+msgstr "Mag-sign in"
+
+msgid "Preview only"
+msgstr "Preview lamang"
+
+msgid "Could not unlock. Try again."
+msgstr "Hindi ma-unlock. Subukang muli."
+
+msgid "Could not sign in. Try again."
+msgstr "Hindi makapag-sign in. Subukang muli."
+
+msgid "Switch user"
+msgstr "Palitan ang user"
+
+msgid "Locked"
+msgstr "Naka-lock"
+
+msgid "Other user"
+msgstr "Ibang user"
+
+msgid "Power action unavailable"
+msgstr "Hindi magagamit ang aksyon ng kuryente"
+
+msgid "Welcome"
+msgstr "Maligayang pagdating"
+
+msgid "Wi-Fi password"
+msgstr "Password ng Wi-Fi"
+
+msgid "Connection failed. Try again."
+msgstr "Nabigo ang koneksyon. Subukang muli."
+
+msgid "Wired"
+msgstr "Kable"
+
+msgid "Secured"
+msgstr "Naka-secure"
 
 msgid "Bass Up"
 msgstr "Pataas ang bass"
@@ -4701,15 +4926,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Hindi available ang VPN"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · limitadong koneksiyon"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kumokonekta sa {name}"
 
@@ -4719,23 +4941,18 @@ msgstr "Walang available na audio"
 msgid "Sound muted"
 msgstr "Tunog"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Lakas ng tunog {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterya {percent}% · nagcha-charge"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterya {percent}% · nagdi-discharge"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterya {percent}% · puno na"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterya {percent}% · hindi nagcha-charge"
 
@@ -4802,6 +5019,9 @@ msgstr "Pagdublehin ang preset upang i-edit ito"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Hatiin ang layout sa hindi bababa sa dalawang tile"
+
+msgid "Could not read local accounts."
+msgstr "Hindi magawang mabasa ang mga lokal na account."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Pumili ng porsyento mula 0 hanggang 100"
@@ -5091,6 +5311,9 @@ msgstr "Walang nakatakdang tuntunin sa awtorisasyon para sa operasyong ito"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Tinanggihan o kinansela ang awtorisasyon ng administrator"
 
+msgid "Invalid sign-in image."
+msgstr "Di-wastong imahe ng pag-sign in."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Dapat i-activate sa D-Bus bilang root ang serbisyo ng sistema"
 
@@ -5225,6 +5448,45 @@ msgstr "Walang natanggap na pagkilala ng route"
 msgid "An equivalent route already exists"
 msgstr "May katumbas nang route"
 
+msgid "Invalid account request."
+msgstr "Di-wastong kahilingan sa account."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Naka-sign in ang user na ito o may tumatakbong gawain. I-log out muna siya."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Nagbago ang account na ito. Buksan muli ito at subukang muli."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Hindi magawang i-update ang account. Tingnan ang listahan ng mga user at subukang muli."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Hindi ligtas na mailipat ang folder ng tahanan. Hilingan ang administrator na suriin ito."
+
+msgid "Another account change is in progress."
+msgstr "May isa pang pagbabago sa account na isinasagawa."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Hindi magawang baguhin ang password mo. Tingnan ang kasalukuyang password mo at subukang muli."
+
+msgid "The new password was rejected."
+msgstr "Tinanggihan ang bagong password."
+
+msgid "That username or home folder already exists."
+msgstr "Umiiral na ang pangalan ng user na iyan o ang folder ng tahanan."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Hindi mo maaaring alisin ang account mo o iwan ang sarili mong access ng administrator."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Panatilihin ang hindi bababa sa isang administrator na makakapag-sign in."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Inalis ang user, ngunit may mga file na natira sa /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Pamahalaan ang network, display, tunog, at mga preference ng UFlinux"
 
@@ -5247,6 +5509,24 @@ msgstr "I-configure ang pag-uugali ng pisikal na power button"
 msgid "Authentication is required to change power-button settings"
 msgstr ""
 "Kailangan ng pagpapatunay upang baguhin ang mga setting ng power button"
+
+msgid "Manage local user accounts"
+msgstr "Pamahalaan ang mga lokal na account ng user"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Kailangan ng pahintulot ng administrator upang pamahalaan ang mga lokal na account ng user"
+
+msgid "Change the sign-in background"
+msgstr "Baguhin ang background ng pag-sign in"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Kailangan ng pahintulot ng administrator upang baguhin ang background ng pag-sign in"
+
+msgid "Change sign-in screen privacy"
+msgstr "Baguhin ang privacy ng screen ng pag-sign in"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Kailangan ng pagpapatotoo upang baguhin ang privacy ng screen ng pag-sign in"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

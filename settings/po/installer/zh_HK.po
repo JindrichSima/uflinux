@@ -622,7 +622,6 @@ msgstr "已中斷連線"
 msgid "Remove"
 msgstr "移除"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -650,7 +649,6 @@ msgstr "設定必須是 UTF-8 文字"
 msgid "The configuration file is too large"
 msgstr "設定檔太大"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -711,7 +709,6 @@ msgstr "未找到 Wi-Fi 網路"
 msgid "No wired connections"
 msgstr "沒有有線連線"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 個網路未列入清單"
@@ -719,7 +716,6 @@ msgstr[0] "另有 {count} 個網路未列入清單"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身分驗證"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "連線到 {network}"
 
@@ -740,7 +736,6 @@ msgstr "若是開放網路，請將密碼欄位留空。網路名稱必須完全
 msgid "Connection"
 msgstr "連線"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -816,7 +811,6 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘記此連線"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -888,14 +882,12 @@ msgstr "躍點數"
 msgid "Remove route"
 msgstr "移除路由"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 經由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此介面沒有活動路由。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1085,15 +1077,12 @@ msgstr "找不到隱藏網路。請確認其名稱、訊號與無線網路狀態
 msgid "VPN is unavailable"
 msgstr "音訊無法使用"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 連線受限"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "正在連線到 {name}"
 
@@ -1103,26 +1092,21 @@ msgstr "音訊無法使用"
 msgid "Sound muted"
 msgstr "音效"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
 msgid "External power"
 msgstr "外部電源"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "電池 {percent}% · 正在充電"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "電池 {percent}% · 正在放電"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "電池 {percent}% · 已充飽"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "電池 {percent}% · 未在充電"
 
@@ -1188,6 +1172,9 @@ msgstr "請複製預設值後再編輯"
 
 msgid "Split the layout into at least two tiles"
 msgstr "請將版面配置至少分成兩個磁磚"
+
+msgid "Could not read local accounts."
+msgstr "無法讀取本機帳號。"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "請選擇 0 到 100 之間的百分比"
@@ -1473,6 +1460,9 @@ msgstr "此操作未定義授權規則"
 msgid "Administrator authorization was denied or canceled"
 msgstr "管理員授權遭拒絕或已取消"
 
+msgid "Invalid sign-in image."
+msgstr "無效的登入畫面圖片。"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "系統服務必須以 root 身分經 D-Bus 啟動"
 
@@ -1606,6 +1596,45 @@ msgstr "未收到路由確認"
 
 msgid "An equivalent route already exists"
 msgstr "已存在等效的路由"
+
+msgid "Invalid account request."
+msgstr "無效的帳號要求。"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "此使用者已登入或有執行中的工作。請先將其登出。"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "此帳號已變更。請重新開啟後再試一次。"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "無法更新帳號。請檢查使用者清單，然後再試一次。"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "無法安全地移動家目錄。請管理員檢查。"
+
+msgid "Another account change is in progress."
+msgstr "正在進行另一項帳號變更。"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "無法變更您的密碼。請檢查目前的密碼，然後再試一次。"
+
+msgid "The new password was rejected."
+msgstr "新密碼遭到拒絕。"
+
+msgid "That username or home folder already exists."
+msgstr "該使用者名稱或家目錄已存在。"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "您無法移除自己的帳號，也不能放棄自己的管理員權限。"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "請至少保留一個可以登入的管理員。"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "已移除使用者，但 /home/.uflinux-removed/ 中仍有部分檔案。"
 
 msgid "Install UFlinux on this computer"
 msgstr "在此電腦上安裝 UFlinux"

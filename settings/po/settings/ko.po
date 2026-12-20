@@ -117,6 +117,33 @@ msgstr "나중에"
 msgid "Log out"
 msgstr "로그아웃"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "로그인 배경"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "32 MiB 이하, 1600만 화소 이하의 PNG, JPEG 또는 WebP 이미지를 선택하세요."
+
+msgid "Save"
+msgstr "저장"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "이 그림은 모든 사용자의 로컬 및 Moonlight 로그인 화면에 표시됩니다. 사본이 이 기기에 저장됩니다."
+
+msgid "Choose Picture…"
+msgstr "이미지 선택…"
+
+msgid "Choose wallpaper"
+msgstr "배경 화면 선택"
+
+msgid "Restore default wallpaper"
+msgstr "기본 배경 화면 복원"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "저장된 이미지가 32 MiB를 넘습니다. 더 작은 그림을 선택하세요."
+
 msgid "Monitor controls"
 msgstr "모니터 제어"
 
@@ -226,7 +253,6 @@ msgstr "이 프로필은 다른 모니터용입니다"
 msgid "Restore monitor profile?"
 msgstr "모니터 프로필을 복원하시겠습니까?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "복원이 중지되기 전에 제어 항목 {applied}개를 적용했습니다. {error}"
 
@@ -300,7 +326,6 @@ msgstr "드라이버를 제거하고 표준 커널로 복귀"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "이 컴퓨터에서 NVIDIA 그래픽 카드를 감지하지 못했습니다."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -315,7 +340,6 @@ msgstr ""
 "NVIDIA 그래픽 카드를 감지했지만 이 컴퓨터용 NVIDIA 드라이버는 공개되지 않았습"
 "니다."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -335,26 +359,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "드라이버가 설치되었습니다. 다시 시작하여 완료하세요."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " 그래픽 카드 {count}개에서"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " 그래픽 카드 {count}개에서"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA 드라이버{version}을(를) 사용 중입니다{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "드라이버가 설치되었지만 커널 모듈이 로드되지 않았습니다."
 
-#, rust-format
 msgid " version {version}"
 msgstr " 버전 {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau를 계속 사용해야 하는 카드: {ids}."
 
@@ -433,11 +452,9 @@ msgstr "다음 재시작에서는 메뉴를 건너뜁니다."
 msgid "The boot entries could not be read."
 msgstr "부팅 항목을 읽을 수 없습니다."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "구성됨: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -445,7 +462,6 @@ msgstr ""
 "구성됨: {state}. 시스템은 여전히 우회 방법 {running}(으)로 실행 중입니다. 변"
 "경 사항을 적용하려면 다시 시작하세요."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "구성됨: {state}. 시스템이 우회 방법 {running}(으)로 실행 중입니다."
@@ -516,7 +532,6 @@ msgstr "네트워크 및 대체 서버"
 msgid "No time server is currently configured."
 msgstr "현재 구성된 시간 서버가 없습니다."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -595,9 +610,6 @@ msgstr "디스플레이"
 msgid "Add Picture…"
 msgstr "그림 추가…"
 
-msgid "Choose wallpaper"
-msgstr "배경 화면 선택"
-
 msgid "Choose a local image with a readable file name"
 msgstr "읽을 수 있는 파일 이름이 있는 로컬 이미지를 선택하세요"
 
@@ -606,9 +618,6 @@ msgstr "단색…"
 
 msgid "Solid Color"
 msgstr "단색"
-
-msgid "Restore default wallpaper"
-msgstr "기본 배경 화면 복원"
 
 msgid "Hardware"
 msgstr "하드웨어"
@@ -653,6 +662,27 @@ msgstr ""
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "부팅 시 인쇄가 활성화되지만 지금은 서비스가 실행 중이지 않습니다."
+
+msgid "no printers are configured"
+msgstr "설정된 프린터 없음"
+
+msgid "1 printer is configured"
+msgstr "프린터 1대 설정됨"
+
+msgid "{count} printers are configured"
+msgstr "프린터 {count}대 설정됨"
+
+msgid "no scanners detected"
+msgstr "감지된 스캐너 없음"
+
+msgid "1 scanner detected"
+msgstr "스캐너 1대 감지됨"
+
+msgid "{count} scanners detected"
+msgstr "스캐너 {count}대 감지됨"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "인쇄 사용 중, {printers}, {scanners}."
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -700,7 +730,6 @@ msgstr "기본으로 설정"
 msgid "Remove"
 msgstr "제거"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -720,6 +749,12 @@ msgstr "이 네트워크에서 가까운 프린터를 찾고 내 프린터를 �
 
 msgid "Network discovery"
 msgstr "네트워크 검색"
+
+msgid "Running"
+msgstr "실행 중"
+
+msgid "Stopped"
+msgstr "중지됨"
 
 msgid "Share printers on this network"
 msgstr "이 네트워크에서 프린터 공유"
@@ -824,7 +859,6 @@ msgstr "페어링 요청 새로고침"
 msgid "Refresh status"
 msgstr "상태 새로고침"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -847,7 +881,6 @@ msgstr "Moonlight 꺼짐"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight를 사용하려면 uflinux-rds-moonlight를 설치하세요."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client}의 페어링 요청"
 
@@ -857,14 +890,12 @@ msgstr "Moonlight에 표시된 PIN"
 msgid "Enter client PIN"
 msgstr "Enter 클라이언트 PIN"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "클라이언트 {client} 신뢰 해제"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "원격 데스크톱 서비스가 이 시스템에 설치되어 있지 않습니다."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "원격 데스크톱이 켜져 있으며 포트 {port}에서 연결을 받고 있습니다."
 
@@ -967,7 +998,6 @@ msgstr "RemoteFX 허용"
 msgid "Hardware acceleration"
 msgstr "하드웨어 가속"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "하드웨어 인코더를 발견했습니다: {device}."
 
@@ -1007,7 +1037,6 @@ msgstr "세션 종료"
 msgid "Native client"
 msgstr "네이티브 클라이언트"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since} 전 연결됨"
 
@@ -1103,7 +1132,6 @@ msgstr "백엔드"
 msgid "GPU screen recorder"
 msgstr "GPU 화면 녹화"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1183,6 +1211,9 @@ msgstr "사용자 지정 레이아웃이 제거됩니다."
 msgid "Restore"
 msgstr "복원"
 
+msgid "{layout} options"
+msgstr "{layout} 옵션"
+
 msgid "Move earlier"
 msgstr "이른 때로 이동"
 
@@ -1230,11 +1261,170 @@ msgstr "위치(%)"
 msgid "Reset"
 msgstr "초기화"
 
-msgid "Save"
-msgstr "저장"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "레이아웃이 변경되었습니다. 이 편집기를 다시 열어야 합니다."
+
+msgid "My Account"
+msgstr "내 계정"
+
+msgid "Manage"
+msgstr "관리"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "다른 사용자"
+
+msgid "Add User"
+msgstr "사용자 추가"
+
+msgid "Sign-in screen"
+msgstr "로그인 화면"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "모든 사용자의 로컬 및 Moonlight 로그인에 적용됩니다. 잠금 해제 화면에는 현재 사용자가 계속 표시됩니다."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "로그인 화면에서 사용자 계정 숨기기"
+
+msgid "Administrator"
+msgstr "관리자"
+
+msgid "Standard"
+msgstr "표준"
+
+msgid "No local profile"
+msgstr "로컬 프로필 없음"
+
+msgid "This session is not using a local user account."
+msgstr "이 세션은 로컬 사용자 계정을 사용하지 않습니다."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "사용자를 추가하면 각자 고유의 데스크톱과 파일을 사용할 수 있습니다."
+
+msgid "Edit Profile"
+msgstr "프로필 편집"
+
+msgid "Full name and account type"
+msgstr "전체 이름 및 계정 유형"
+
+msgid "Change Password"
+msgstr "비밀번호 변경"
+
+msgid "Manage User"
+msgstr "사용자 관리"
+
+msgid "Create User"
+msgstr "사용자 만들기"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "전체 이름"
+
+msgid "Username"
+msgstr "사용자 이름"
+
+msgid "Account type"
+msgstr "계정 유형"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "관리자는 소프트웨어를 설치하고, 사용자를 관리하고, 시스템 설정을 변경할 수 있습니다."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "표준 사용자는 앱을 사용하고 자신의 파일과 환경설정을 관리할 수 있습니다."
+
+msgid "Reset Password"
+msgstr "비밀번호 재설정"
+
+msgid "Remove User…"
+msgstr "사용자 제거…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "영소문자, 숫자, 밑줄 또는 하이픈을 최대 31자까지 사용하세요. 문자나 밑줄로 시작해야 합니다."
+
+msgid "That username is already taken."
+msgstr "이미 사용 중인 사용자 이름입니다."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "사용자 제거"
+
+msgid "Delete home folder"
+msgstr "홈 폴더 삭제"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "끄면 파일이 /home/.uflinux-removed/에 보관되어 관리자가 복구할 수 있습니다."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "쉼표와 콜론을 제외한 128자 이하의 이름을 입력하세요."
+
+msgid "Use at least eight characters for your password."
+msgstr "비밀번호를 8자 이상으로 입력하세요."
+
+msgid "Current password"
+msgstr "현재 비밀번호"
+
+msgid "New password"
+msgstr "새 비밀번호"
+
+msgid "Repeat password"
+msgstr "비밀번호 재입력"
+
+msgid "Enter your current password."
+msgstr "현재 비밀번호를 입력하세요."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "콜론과 줄바꿈을 제외한 8~1024자를 사용하세요."
+
+msgid "Passwords do not match."
+msgstr "비밀번호가 일치하지 않습니다."
+
+msgid "The current password is too long."
+msgstr "현재 비밀번호가 너무 깁니다."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "{user}을(를) 제거하면 홈 폴더와 안의 모든 파일도 완전히 삭제됩니다."
+
+msgid "Permanently delete these files?"
+msgstr "이 파일을 완전히 삭제하시겠습니까?"
+
+msgid "Delete Files"
+msgstr "파일 삭제"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "관리자가 {path}에서 파일을 복구할 수 있습니다."
+
+msgid "User removed"
+msgstr "사용자 제거됨"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "User created."
+msgstr "사용자가 생성되었습니다."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "계정이 업데이트되었습니다. 새 역할은 다음 로그인부터 적용됩니다."
+
+msgid "Account updated."
+msgstr "계정이 업데이트되었습니다."
+
+msgid "Password changed."
+msgstr "비밀번호가 변경되었습니다."
+
+msgid "User removed."
+msgstr "사용자가 제거되었습니다."
+
+msgid "Could not contact the account service."
+msgstr "계정 서비스에 연결할 수 없습니다."
 
 msgid "No Results"
 msgstr "결과 없음"
@@ -1401,9 +1591,6 @@ msgstr "대기중"
 msgid "Printing"
 msgstr "인쇄"
 
-msgid "Stopped"
-msgstr "중지됨"
-
 msgid "Unknown"
 msgstr "알 수 없음"
 
@@ -1541,7 +1728,6 @@ msgstr "사용자 D-Bus 세션이 없습니다"
 msgid "Applications could not be loaded"
 msgstr "프로그램을 로드할 수 없습니다"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "설정을 열 수 없습니다: {error}"
 
@@ -1551,6 +1737,9 @@ msgstr "인증 필요"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "인증"
+
+msgid "Continue"
+msgstr "계속"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr "데스크톱이 이 세션의 polkit 에이전트를 등록할 수 없습니다."
@@ -1601,6 +1790,9 @@ msgstr "알림 닫기"
 msgid "Expand"
 msgstr "확장"
 
+msgid "Collapse"
+msgstr "접기"
+
 msgid "Mute banners from this app"
 msgstr "이 앱의 배너 음소거"
 
@@ -1613,7 +1805,6 @@ msgstr "앱 검색"
 msgid "Show 1 hidden icon"
 msgstr "숨겨진 아이콘 1개 표시"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "숨겨진 아이콘 {count}개 표시"
 
@@ -1623,7 +1814,6 @@ msgstr "작업 표시줄 실행기를 저장할 수 없습니다"
 msgid "Application unavailable"
 msgstr "앱을 사용할 수 없음"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id}을(를) 찾을 수 없습니다. 고정을 해제하려면 아이콘을 마우스 오른쪽 버튼으"
@@ -1637,6 +1827,12 @@ msgstr "새 창"
 
 msgid "Activate"
 msgstr "활성화"
+
+msgid "Unpin from taskbar"
+msgstr "작업 표시줄에서 고정 해제"
+
+msgid "Pin to taskbar"
+msgstr "작업 표시줄에 고정"
 
 msgid "Close all windows"
 msgstr "모든 창 닫기"
@@ -1670,7 +1866,6 @@ msgstr "Bluetooth 끄기"
 msgid "Bluetooth on"
 msgstr "Bluetooth 켜기"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count}개 연결됨"
 
@@ -1697,7 +1892,6 @@ msgid "Starting…"
 msgstr "시작 중…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "소프트웨어  {time}"
 
@@ -1750,6 +1944,9 @@ msgstr "기본 프로그램"
 
 msgid "Language & Region"
 msgstr "언어 & 지역"
+
+msgid "Users"
+msgstr "사용자"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1810,7 +2007,6 @@ msgid ""
 msgstr ""
 "설정 서비스를 시작할 수 없습니다. 세션 D-Bus와 서비스 패키지를 확인하십시오."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "데스크톱 인증 에이전트를 시작할 수 없습니다: {error}"
 
@@ -1971,11 +2167,9 @@ msgstr "무선 비활성 · 비행기 모드 확인"
 msgid "No devices connected"
 msgstr "연결된 기기가 없습니다"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "연결됨 · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count}개 장치 연결됨"
@@ -1989,7 +2183,6 @@ msgstr "수신 중지"
 msgid "Receive Files"
 msgstr "파일 수신"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}과 페어링 중"
 
@@ -2065,7 +2258,6 @@ msgstr "제목 및 미리보기"
 msgid "Show"
 msgstr "보이기"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "장치 모듈 · {module}"
 
@@ -2097,7 +2289,6 @@ msgstr "기기 잊기"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth(으)로 보내기"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count}개 파일을 전송할 페어링된 기기 선택"
 
@@ -2161,7 +2352,6 @@ msgstr "페어링"
 msgid "Presets"
 msgstr "프리셋"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "마지막 연결 · {time}"
 
@@ -2331,7 +2521,6 @@ msgstr "밝기"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "제어 가능한 백라이트 또는 DDC/CI 디스플레이를 찾지 못했습니다."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2441,7 +2630,6 @@ msgstr "연결 실패"
 msgid "Disconnected"
 msgstr "연결 끊김"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2467,7 +2655,6 @@ msgstr "구성은 UTF-8 텍스트여야 합니다"
 msgid "The configuration file is too large"
 msgstr "구성 파일이 너무 큽니다"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2525,7 +2712,6 @@ msgstr "Wi-Fi 네트워크를 찾을 수 없음"
 msgid "No wired connections"
 msgstr "유선 연결 없음"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
@@ -2533,7 +2719,6 @@ msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 인증"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}에 연결"
 
@@ -2559,7 +2744,6 @@ msgstr ""
 msgid "Connection"
 msgstr "연결"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2635,7 +2819,6 @@ msgstr "추가 경로…"
 msgid "Forget this connection"
 msgstr "이 연결 잊기"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2712,14 +2895,12 @@ msgstr "메트릭"
 msgid "Remove route"
 msgstr "경로 제거"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{gateway}을(를) 통해 {destination}/{prefix} · 메트릭 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "이 인터페이스에 활성 경로가 없습니다."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3072,6 +3253,18 @@ msgstr "수동 날짜 및 시간"
 
 msgid "clock calendar set time"
 msgstr "시계 캘린더 시간 설정"
+
+msgid "edit profile password change name"
+msgstr "프로필 편집 비밀번호 변경 이름"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "관리 추가 제거 사용자 계정 관리자 표준 역할"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "로그인 개인 정보 계정 숨기기 사용자 이름 잠금 화면 Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "로그인 배경 화면 그림 환영 화면"
 
 msgid "theme dark light color scheme"
 msgstr "테마 다크 라이트 색상 스킴"
@@ -3458,12 +3651,6 @@ msgstr "프로그램 검색…"
 msgid "New window"
 msgstr "새 창"
 
-msgid "Unpin from taskbar"
-msgstr "작업 표시줄에서 고정 해제"
-
-msgid "Pin to taskbar"
-msgstr "작업 표시줄에 고정"
-
 msgid "Open containing folder"
 msgstr "포함된 폴더 열기"
 
@@ -3542,6 +3729,50 @@ msgstr "세션 관리자를 사용할 수 없습니다"
 
 msgid "Action could not be completed"
 msgstr "작업을 완료할 수 없습니다"
+
+msgid "Checking…"
+msgstr "확인 중…"
+
+msgid "Sign in"
+msgstr "로그인"
+
+msgid "Preview only"
+msgstr "미리보기 전용"
+
+msgid "Could not unlock. Try again."
+msgstr "잠금을 해제할 수 없습니다. 다시 시도하세요."
+
+msgid "Could not sign in. Try again."
+msgstr "로그인할 수 없습니다. 다시 시도하세요."
+
+msgid "Switch user"
+msgstr "사용자 전환"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "잠김"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "다른 사용자"
+
+msgid "Power action unavailable"
+msgstr "전원 작업을 사용할 수 없음"
+
+msgid "Welcome"
+msgstr "환영합니다"
+
+msgid "Wi-Fi password"
+msgstr "와이파이 비밀번호"
+
+msgid "Connection failed. Try again."
+msgstr "연결에 실패했습니다. 다시 시도하세요."
+
+msgid "Wired"
+msgstr "유선"
+
+msgid "Secured"
+msgstr "보호됨"
 
 msgid "Bass Up"
 msgstr "저음 올림"
@@ -4702,15 +4933,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN을 사용할 수 없습니다"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 연결 제한됨"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}에 연결 중"
 
@@ -4721,23 +4949,18 @@ msgstr "오디오를 사용할 수 없음"
 msgid "Sound muted"
 msgstr "소리"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "음량 {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "배터리 {percent}% · 충전 중"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "배터리 {percent}% · 방전 중"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "배터리 {percent}% · 완전히 충전됨"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "배터리 {percent}% · 충전되지 않음"
 
@@ -4803,6 +5026,9 @@ msgstr "편집하려면 사전 설정을 복제하십시오"
 
 msgid "Split the layout into at least two tiles"
 msgstr "레이아웃을 최소 두 개의 타일로 분할하십시오"
+
+msgid "Could not read local accounts."
+msgstr "로컬 계정을 읽을 수 없습니다."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "0에서 100 사이의 비율을 선택하십시오"
@@ -5087,6 +5313,9 @@ msgstr "이 작업에 대한 인증 규칙이 정의되지 않았습니다"
 msgid "Administrator authorization was denied or canceled"
 msgstr "관리자 인증이 거부되거나 취소되었습니다"
 
+msgid "Invalid sign-in image."
+msgstr "올바르지 않은 로그인 이미지입니다."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "시스템 서비스는 root로 D-Bus 활성화되어야 합니다"
 
@@ -5219,6 +5448,45 @@ msgstr "경로 확인 응답을 받지 못했습니다"
 msgid "An equivalent route already exists"
 msgstr "동일한 경로를 이미 사용하고 있습니다"
 
+msgid "Invalid account request."
+msgstr "올바르지 않은 계정 요청입니다."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "이 사용자가 로그인 중이거나 실행 중인 작업이 있습니다. 먼저 로그아웃하세요."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "이 계정이 변경되었습니다. 다시 연 후 시도하세요."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "계정을 업데이트할 수 없습니다. 사용자 목록을 확인한 후 다시 시도하세요."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "홈 폴더를 안전하게 이동할 수 없습니다. 관리자에게 확인을 요청하세요."
+
+msgid "Another account change is in progress."
+msgstr "다른 계정 변경 작업이 진행 중입니다."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인한 후 다시 시도하세요."
+
+msgid "The new password was rejected."
+msgstr "새 비밀번호가 거부되었습니다."
+
+msgid "That username or home folder already exists."
+msgstr "해당 사용자 이름 또는 홈 폴더가 이미 존재합니다."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "자신의 계정을 제거하거나 관리자 권한을 없앨 수 없습니다."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "로그인할 수 있는 관리자를 최소 한 명 남겨 두세요."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "사용자가 제거되었지만 일부 파일이 /home/.uflinux-removed/에 남아 있습니다."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinux 네트워크, 디스플레이, 사운드 및 환경 설정 관리"
 
@@ -5240,6 +5508,24 @@ msgstr "물리적 전원 버튼 동작 설정"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "전원 버튼 설정을 변경하려면 인증이 필요합니다"
+
+msgid "Manage local user accounts"
+msgstr "로컬 사용자 계정 관리"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "로컬 사용자 계정을 관리하려면 관리자 승인이 필요합니다"
+
+msgid "Change the sign-in background"
+msgstr "로그인 배경 변경"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "로그인 배경을 변경하려면 관리자 승인이 필요합니다"
+
+msgid "Change sign-in screen privacy"
+msgstr "로그인 화면 개인 정보 설정 변경"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "로그인 화면 개인 정보 설정을 변경하려면 인증이 필요합니다"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

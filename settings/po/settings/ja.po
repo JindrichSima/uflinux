@@ -119,6 +119,33 @@ msgstr "後で"
 msgid "Log out"
 msgstr "ログアウト"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "ログイン画面の背景"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "32 MiB、16 メガピクセルまでの PNG、JPEG、WebP 画像を選択してください。"
+
+msgid "Save"
+msgstr "保存(_S)"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "この画像はローカルと Moonlight のログイン画面で全員に表示されます。コピーはこのデバイスに保存されます。"
+
+msgid "Choose Picture…"
+msgstr "画像を選択…"
+
+msgid "Choose wallpaper"
+msgstr "壁紙を選択"
+
+msgid "Restore default wallpaper"
+msgstr "既定の壁紙を復元"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "保存された画像は 32 MiB を超えています。より小さい画像を選択してください。"
+
 msgid "Monitor controls"
 msgstr "モニタ制御"
 
@@ -228,7 +255,6 @@ msgstr "このプロファイルは別のモニター用です"
 msgid "Restore monitor profile?"
 msgstr "モニターのプロファイルを復元しますか?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "復元が停止する前に{applied}個のコントロールを適用しました。{error}"
 
@@ -303,7 +329,6 @@ msgstr "ドライバーを削除して標準カーネルに戻す"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "このマシンでは NVIDIA グラフィックカードが検出されませんでした。"
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -318,7 +343,6 @@ msgstr ""
 "NVIDIA グラフィックカードが検出されましたが、このコンピューター向けの NVIDIA "
 "ドライバーは公開されていません。"
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -339,15 +363,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ドライバーはインストール済みです。再起動して完了してください。"
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " （グラフィックスカード{count}枚）"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " （グラフィックスカード{count}枚）"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIAドライバー{version}を使用中です{cards}。"
 
@@ -356,11 +377,9 @@ msgstr ""
 "ドライバーはインストールされていますが、カーネルモジュールが読み込まれていま"
 "せん。"
 
-#, rust-format
 msgid " version {version}"
 msgstr " バージョン{version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveauを使い続ける必要があるカード: {ids}。"
 
@@ -442,11 +461,9 @@ msgstr "次回の再起動ではメニューは表示されません。"
 msgid "The boot entries could not be read."
 msgstr "ブートエントリーを読み取れませんでした。"
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "設定済み: {state}。{detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -454,7 +471,6 @@ msgstr ""
 "設定済み: {state}。システムは引き続き回避策{running}を適用して動作していま"
 "す。変更を適用するには再起動してください。"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "設定済み: {state}。システムは回避策{running}を適用して動作しています。"
@@ -525,7 +541,6 @@ msgstr "ネットワークとフォールバックサーバー"
 msgid "No time server is currently configured."
 msgstr "時刻サーバーが設定されていません。"
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -605,9 +620,6 @@ msgstr "ディスプレイ"
 msgid "Add Picture…"
 msgstr "画像を追加…"
 
-msgid "Choose wallpaper"
-msgstr "壁紙を選択"
-
 msgid "Choose a local image with a readable file name"
 msgstr "ファイル名が読めるローカルの画像を選択してください"
 
@@ -616,9 +628,6 @@ msgstr "単色…"
 
 msgid "Solid Color"
 msgstr "単色"
-
-msgid "Restore default wallpaper"
-msgstr "既定の壁紙を復元"
 
 msgid "Hardware"
 msgstr "ハードウェア"
@@ -664,6 +673,27 @@ msgstr ""
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "印刷は起動時に有効ですが、現在はサービスが実行されていません。"
+
+msgid "no printers are configured"
+msgstr "プリンターは設定されていません"
+
+msgid "1 printer is configured"
+msgstr "プリンターを 1 台設定済み"
+
+msgid "{count} printers are configured"
+msgstr "{count} 台のプリンターを設定済み"
+
+msgid "no scanners detected"
+msgstr "スキャナーは検出されていません"
+
+msgid "1 scanner detected"
+msgstr "スキャナーを 1 台検出"
+
+msgid "{count} scanners detected"
+msgstr "{count} 台のスキャナーを検出"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "印刷は有効です。{printers}、{scanners}。"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -713,7 +743,6 @@ msgstr "デフォルトにする"
 msgid "Remove"
 msgstr "削除"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -734,6 +763,12 @@ msgstr ""
 
 msgid "Network discovery"
 msgstr "ネットワーク探索"
+
+msgid "Running"
+msgstr "実行中"
+
+msgid "Stopped"
+msgstr "停止"
 
 msgid "Share printers on this network"
 msgstr "このネットワーク上でプリンターを共有"
@@ -843,7 +878,6 @@ msgstr "ペアリング要求を更新"
 msgid "Refresh status"
 msgstr "ステータスを更新"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -867,7 +901,6 @@ msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr ""
 "Moonlight を使用するには uflinux-rds-moonlight をインストールしてください。"
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} からペアリング要求があります"
 
@@ -877,7 +910,6 @@ msgstr "Moonlight に表示された PIN"
 msgid "Enter client PIN"
 msgstr "Enter クライアントの PIN"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "クライアント {client} の信頼を取り消す"
 
@@ -885,7 +917,6 @@ msgid "The Remote Desktop service is not installed on this system."
 msgstr ""
 "リモートデスクトップ サービスがこのシステムにインストールされていません。"
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "リモートデスクトップは有効で、ポート{port}で接続を受け付けています。"
 
@@ -988,7 +1019,6 @@ msgstr "RemoteFX を許可"
 msgid "Hardware acceleration"
 msgstr "ハードウェアアクセラレーション"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "ハードウェア エンコーダーを検出しました: {device}。"
 
@@ -1028,7 +1058,6 @@ msgstr "セッションを終了"
 msgid "Native client"
 msgstr "ネイティブ クライアント"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since}前に接続"
 
@@ -1125,7 +1154,6 @@ msgstr "バックエンド"
 msgid "GPU screen recorder"
 msgstr "GPU 画面収録"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1206,6 +1234,9 @@ msgstr "カスタムレイアウトは削除されます。"
 msgid "Restore"
 msgstr "復元"
 
+msgid "{layout} options"
+msgstr "{layout} のオプション"
+
 msgid "Move earlier"
 msgstr "より前に移動"
 
@@ -1255,11 +1286,170 @@ msgstr "位置（%）"
 msgid "Reset"
 msgstr "リセット"
 
-msgid "Save"
-msgstr "保存(_S)"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "レイアウトが変更されました。このエディタを再開してください。"
+
+msgid "My Account"
+msgstr "自分のアカウント"
+
+msgid "Manage"
+msgstr "管理"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "その他のユーザー"
+
+msgid "Add User"
+msgstr "ユーザーを追加"
+
+msgid "Sign-in screen"
+msgstr "ログイン画面"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "すべてのユーザーのローカルログインと Moonlight ログインに適用されます。ロック解除時は現在のユーザーが表示されます。"
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "ログイン画面にユーザーアカウントを表示しない"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "No local profile"
+msgstr "ローカルプロフィールはありません"
+
+msgid "This session is not using a local user account."
+msgstr "このセッションはローカルユーザーアカウントを使用していません。"
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "ユーザーを追加すると、その人に専用のデスクトップとファイルが与えられます。"
+
+msgid "Edit Profile"
+msgstr "プロフィールを編集"
+
+msgid "Full name and account type"
+msgstr "氏名とアカウントの種類"
+
+msgid "Change Password"
+msgstr "パスワードを変更"
+
+msgid "Manage User"
+msgstr "ユーザーを管理"
+
+msgid "Create User"
+msgstr "ユーザーを作成"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "氏名"
+
+msgid "Username"
+msgstr "ユーザー名"
+
+msgid "Account type"
+msgstr "アカウントの種類"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "管理者はソフトウェアのインストール、ユーザーの管理、システム設定の変更ができます。"
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "標準のユーザーは、アプリの使用や自分のファイルと設定の管理ができます。"
+
+msgid "Reset Password"
+msgstr "パスワードをリセット"
+
+msgid "Remove User…"
+msgstr "ユーザーを削除…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "英小文字、数字、下線、ハイフンを 31 文字まで使用できます。英字または下線で始めてください。"
+
+msgid "That username is already taken."
+msgstr "このユーザー名は既に使われています。"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "ユーザーを削除"
+
+msgid "Delete home folder"
+msgstr "ホームフォルダーを削除"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "オフにすると、ファイルは /home/.uflinux-removed/ に残され、管理者が復元できます。"
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "コンマとコロンを含まない 128 文字までの名前を入力してください。"
+
+msgid "Use at least eight characters for your password."
+msgstr "パスワードは 8 文字以上で設定してください。"
+
+msgid "Current password"
+msgstr "現在のパスワード"
+
+msgid "New password"
+msgstr "新しいパスワード"
+
+msgid "Repeat password"
+msgstr "パスワードを再入力"
+
+msgid "Enter your current password."
+msgstr "現在のパスワードを入力してください。"
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "コロンと改行を含まない 8〜1024 文字を使用してください。"
+
+msgid "Passwords do not match."
+msgstr "パスワードが一致しません。"
+
+msgid "The current password is too long."
+msgstr "現在のパスワードは長すぎます。"
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "{user} を削除すると、その人のホームフォルダーとその中のすべてのものも完全に削除されます。"
+
+msgid "Permanently delete these files?"
+msgstr "これらのファイルを完全に削除しますか?"
+
+msgid "Delete Files"
+msgstr "ファイルを削除"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "管理者は {path} からファイルを復元できます。"
+
+msgid "User removed"
+msgstr "ユーザーを削除しました"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "User created."
+msgstr "ユーザーを作成しました。"
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "アカウントを更新しました。新しい役割は次回ログイン時に適用されます。"
+
+msgid "Account updated."
+msgstr "アカウントを更新しました。"
+
+msgid "Password changed."
+msgstr "パスワードを変更しました。"
+
+msgid "User removed."
+msgstr "ユーザーを削除しました。"
+
+msgid "Could not contact the account service."
+msgstr "アカウントサービスに接続できませんでした。"
 
 msgid "No Results"
 msgstr "結果なし"
@@ -1427,9 +1617,6 @@ msgstr "アイドル"
 msgid "Printing"
 msgstr "印刷中"
 
-msgid "Stopped"
-msgstr "停止"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "不明"
@@ -1569,7 +1756,6 @@ msgstr "ユーザーの D-Bus セッションがありません"
 msgid "Applications could not be loaded"
 msgstr "アプリケーションを読み込めませんでした"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "設定を開けませんでした: {error}"
 
@@ -1580,6 +1766,9 @@ msgstr "認証が必要です"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "認証"
+
+msgid "Continue"
+msgstr "続行"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1632,6 +1821,9 @@ msgstr "通知を閉じる"
 msgid "Expand"
 msgstr "展開"
 
+msgid "Collapse"
+msgstr "折りたたむ"
+
 msgid "Mute banners from this app"
 msgstr "このアプリのバナーをミュート"
 
@@ -1644,7 +1836,6 @@ msgstr "アプリを検索"
 msgid "Show 1 hidden icon"
 msgstr "非表示アイコン 1 個を表示"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} 個の非表示アイコンを表示"
 
@@ -1654,7 +1845,6 @@ msgstr "タスクバーのランチャーを保存できませんでした"
 msgid "Application unavailable"
 msgstr "アプリケーションを利用できません"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id}が見つかりません。ピン留めを解除するにはアイコンを右クリックしてくださ"
@@ -1668,6 +1858,12 @@ msgstr "新しいウィンドウ"
 
 msgid "Activate"
 msgstr "アクティベート"
+
+msgid "Unpin from taskbar"
+msgstr "タスクバーからピン留め解除"
+
+msgid "Pin to taskbar"
+msgstr "タスクバーにピン留め"
 
 msgid "Close all windows"
 msgstr "すべてのウィンドウを閉じる"
@@ -1699,7 +1895,6 @@ msgstr "Bluetooth オフ"
 msgid "Bluetooth on"
 msgstr "Bluetooth オン"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} 台接続中"
 
@@ -1726,7 +1921,6 @@ msgid "Starting…"
 msgstr "開始しています…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "ソフトウェア  {time}"
 
@@ -1779,6 +1973,9 @@ msgstr "既定のアプリケーション"
 
 msgid "Language & Region"
 msgstr "言語と地域"
+
+msgid "Users"
+msgstr "ユーザー"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1839,7 +2036,6 @@ msgstr ""
 "設定サービスを開始できませんでした。セッションの D-Bus とサービスパッケージを"
 "確認してください。"
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "デスクトップ認証エージェントを起動できませんでした: {error}"
 
@@ -2000,11 +2196,9 @@ msgstr "無線オフ · 機内モードを確認"
 msgid "No devices connected"
 msgstr "接続されたデバイスがありません"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "接続済み · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} 台のデバイスが接続されています"
@@ -2018,7 +2212,6 @@ msgstr "受信を停止"
 msgid "Receive Files"
 msgstr "ファイルを受信"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device} とペアリング中"
 
@@ -2096,7 +2289,6 @@ msgstr "タイトルとプレビュー"
 msgid "Show"
 msgstr "表示"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "デバイスモジュール · {module}"
 
@@ -2129,7 +2321,6 @@ msgstr "デバイスを忘れる"
 msgid "Send via Bluetooth"
 msgstr "Bluetoothで送信"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} 個のファイルのペアリング済みデバイスを選択してください"
 
@@ -2193,7 +2384,6 @@ msgstr "ペアリング"
 msgid "Presets"
 msgstr "プリセット"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "最終接続 · {time}"
 
@@ -2367,7 +2557,6 @@ msgstr ""
 "制御可能なバックライト、または DDC/CI 対応ディスプレイは検出されませんでし"
 "た。"
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2477,7 +2666,6 @@ msgstr "接続失敗"
 msgid "Disconnected"
 msgstr "切断されました"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2503,7 +2691,6 @@ msgstr "設定はUTF-8テキストである必要があります"
 msgid "The configuration file is too large"
 msgstr "設定ファイルが大きすぎます"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2560,7 +2747,6 @@ msgstr "Wi-Fiネットワークが見つかりません"
 msgid "No wired connections"
 msgstr "有線接続がありません"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ほか {count} 件のネットワークは一覧に表示されていません"
@@ -2568,7 +2754,6 @@ msgstr[0] "ほか {count} 件のネットワークは一覧に表示されてい
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 認証"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} に接続"
 
@@ -2594,7 +2779,6 @@ msgstr ""
 msgid "Connection"
 msgstr "接続"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2671,7 +2855,6 @@ msgstr "追加ルート…"
 msgid "Forget this connection"
 msgstr "この接続を忘れる"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2748,14 +2931,12 @@ msgstr "メトリック"
 msgid "Remove route"
 msgstr "ルートを削除"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · メトリック {metric}"
 
 msgid "No active routes for this interface."
 msgstr "このインターフェースにはアクティブなルートがありません。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3119,6 +3300,18 @@ msgstr "日付と時刻の手動設定"
 
 msgid "clock calendar set time"
 msgstr "時計、カレンダー、時刻設定"
+
+msgid "edit profile password change name"
+msgstr "プロフィール 編集 パスワード 変更 名前"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "管理 追加 削除 ユーザー アカウント 管理者 標準 役割"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "ログイン プライバシー アカウントを表示しない ユーザー名 ロック画面 Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "ログイン 壁紙 画像 グリーター"
 
 msgid "theme dark light color scheme"
 msgstr "テーマ、ダーク、ライト、カラースキーム"
@@ -3507,12 +3700,6 @@ msgstr "アプリケーションを検索…"
 msgid "New window"
 msgstr "新しいウィンドウ"
 
-msgid "Unpin from taskbar"
-msgstr "タスクバーからピン留め解除"
-
-msgid "Pin to taskbar"
-msgstr "タスクバーにピン留め"
-
 msgid "Open containing folder"
 msgstr "含まれるフォルダを開く"
 
@@ -3593,6 +3780,50 @@ msgstr "セッションマネージャーが利用できません"
 
 msgid "Action could not be completed"
 msgstr "操作を完了できませんでした"
+
+msgid "Checking…"
+msgstr "確認中…"
+
+msgid "Sign in"
+msgstr "ログイン"
+
+msgid "Preview only"
+msgstr "プレビューのみ"
+
+msgid "Could not unlock. Try again."
+msgstr "ロックを解除できませんでした。もう一度お試しください。"
+
+msgid "Could not sign in. Try again."
+msgstr "ログインできませんでした。もう一度お試しください。"
+
+msgid "Switch user"
+msgstr "ユーザーを切り替え"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "ロックされています"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "その他のユーザー"
+
+msgid "Power action unavailable"
+msgstr "電源操作は利用できません"
+
+msgid "Welcome"
+msgstr "ようこそ"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi パスワード"
+
+msgid "Connection failed. Try again."
+msgstr "接続できませんでした。もう一度お試しください。"
+
+msgid "Wired"
+msgstr "有線"
+
+msgid "Secured"
+msgstr "保護されています"
 
 msgid "Bass Up"
 msgstr "低音を上げる"
@@ -4755,15 +4986,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN が利用できません"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 接続制限あり"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} に接続中"
 
@@ -4774,23 +5002,18 @@ msgstr "音声を利用できません"
 msgid "Sound muted"
 msgstr "サウンド"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "バッテリ {percent}% · 充電中"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "バッテリ {percent}% · 放電中"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "バッテリ {percent}% · 満充電"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "バッテリ {percent}% · 充電されていません"
 
@@ -4857,6 +5080,9 @@ msgstr "プリセットを複製して編集してください"
 
 msgid "Split the layout into at least two tiles"
 msgstr "レイアウトを少なくとも2つのタイルに分割してください"
+
+msgid "Could not read local accounts."
+msgstr "ローカルアカウントを読み取れませんでした。"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "0から100までの割合を選択してください"
@@ -5142,6 +5368,9 @@ msgstr "この操作に対する認可ルールが定義されていません"
 msgid "Administrator authorization was denied or canceled"
 msgstr "管理者の承認が拒否されたか、取り消されました"
 
+msgid "Invalid sign-in image."
+msgstr "無効なログイン画像です。"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "システムサービスはrootとしてD-Bus経由で有効にする必要があります"
 
@@ -5277,6 +5506,45 @@ msgstr "ルートの確認応答が届きませんでした"
 msgid "An equivalent route already exists"
 msgstr "同じルートがすでに存在します"
 
+msgid "Invalid account request."
+msgstr "無効なアカウント要求です。"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "このユーザーはログイン中か、実行中のタスクがあります。先にログアウトさせてください。"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "このアカウントは変更されています。開き直してもう一度お試しください。"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "アカウントを更新できませんでした。ユーザー一覧を確認してもう一度お試しください。"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "ホームフォルダーを安全に移動できません。管理者に確認を依頼してください。"
+
+msgid "Another account change is in progress."
+msgstr "他のアカウントの変更が進行中です。"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "パスワードを変更できませんでした。現在のパスワードを確認してもう一度お試しください。"
+
+msgid "The new password was rejected."
+msgstr "新しいパスワードは拒否されました。"
+
+msgid "That username or home folder already exists."
+msgstr "そのユーザー名またはホームフォルダーは既に存在します。"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "自分のアカウントを削除したり、自分自身の管理者権限を解除したりはできません。"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "ログインできる管理者を少なくとも 1 人残してください。"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "ユーザーは削除されましたが、一部のファイルが /home/.uflinux-removed/ に残っています。"
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinuxのネットワーク、ディスプレイ、サウンド、設定を管理"
 
@@ -5298,6 +5566,24 @@ msgstr "物理的な電源ボタンの動作を設定"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "電源ボタンの設定を変更するには認証が必要です"
+
+msgid "Manage local user accounts"
+msgstr "ローカルユーザーアカウントを管理"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "ローカルユーザーアカウントを管理するには管理者の承認が必要です"
+
+msgid "Change the sign-in background"
+msgstr "ログイン画面の背景を変更"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "ログイン画面の背景を変更するには管理者の承認が必要です"
+
+msgid "Change sign-in screen privacy"
+msgstr "ログイン画面のプライバシーを変更"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "ログイン画面のプライバシー設定を変更するには認証が必要です"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

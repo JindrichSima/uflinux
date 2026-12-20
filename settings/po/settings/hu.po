@@ -118,6 +118,33 @@ msgstr "Később"
 msgid "Log out"
 msgstr "Kijelentkezés"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Bejelentkezési háttér"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Válassz PNG, JPEG vagy WebP képet legfeljebb 32 MiB méretben és 16 megapixel felbontásban."
+
+msgid "Save"
+msgstr "_Mentés"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Mindenki láthatja ezt a képet a helyi és a Moonlight bejelentkezéskor. Ennek egy példánya ezen az eszközön kerül mentésre."
+
+msgid "Choose Picture…"
+msgstr "Kép kiválasztása…"
+
+msgid "Choose wallpaper"
+msgstr "Háttérkép kiválasztása"
+
+msgid "Restore default wallpaper"
+msgstr "Alapértelmezett háttérkép visszaállítása"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "A mentett kép nagyobb mint 32 MiB. Válassz kisebb képet."
+
 msgid "Monitor controls"
 msgstr "Monitorvezérlők"
 
@@ -230,7 +257,6 @@ msgstr "Ez a profil egy másik monitorhoz tartozik"
 msgid "Restore monitor profile?"
 msgstr "Visszaállítja a monitorprofilt?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "A visszaállítás leállása előtt {applied} vezérlőelem alkalmazva. {error}"
@@ -307,7 +333,6 @@ msgstr "Vezérlő eltávolítása és a gyári kernelre való visszatérés"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Ebben a gépben nem érzékelhető NVIDIA grafikus kártya."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -322,7 +347,6 @@ msgstr ""
 "Észleltek NVIDIA grafikus kártyát, de nincs ehhez a számítógéphez közzétett "
 "NVIDIA vezérlő."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -342,26 +366,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "A vezérlő telepítve van. Indítsa újra a befejezéshez."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} grafikus kártyán"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} grafikus kártyán"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Az NVIDIA{version} illesztőprogram használatban van{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "A vezérlő telepítve van, de a kernelmoduljai nincsenek betöltve."
 
-#, rust-format
 msgid " version {version}"
 msgstr " {version} verzió"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " A nouveau-t használni kénytelen kártyák: {ids}."
 
@@ -443,11 +462,9 @@ msgstr "A következő újraindítás kihagyja a menüt."
 msgid "The boot entries could not be read."
 msgstr "A rendszerindítási bejegyzések nem olvashatók."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Beállítva: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -455,7 +472,6 @@ msgstr ""
 "Beállítva: {state}. A rendszer továbbra is a kerülő megoldásokkal fut: "
 "{running}; a módosítás alkalmazásához indítsa újra."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Beállítva: {state}. A rendszer a kerülő megoldásokkal fut: {running}."
@@ -525,7 +541,6 @@ msgstr "Hálózati és tartalékkiszolgálók"
 msgid "No time server is currently configured."
 msgstr "Jelenleg nincs beállítva időkiszolgáló."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -604,9 +619,6 @@ msgstr "Megjelenítés"
 msgid "Add Picture…"
 msgstr "Kép hozzáadása…"
 
-msgid "Choose wallpaper"
-msgstr "Háttérkép kiválasztása"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Válasszon egy helyi képet olvasható fájlnévvel"
 
@@ -615,9 +627,6 @@ msgstr "Egyszínű…"
 
 msgid "Solid Color"
 msgstr "Egyszínű"
-
-msgid "Restore default wallpaper"
-msgstr "Alapértelmezett háttérkép visszaállítása"
 
 msgid "Hardware"
 msgstr "Hardver"
@@ -664,6 +673,27 @@ msgstr ""
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
 "A nyomtatás indításkor engedélyezett, de a szolgáltatás jelenleg nem fut."
+
+msgid "no printers are configured"
+msgstr "nincs beállítva nyomtató"
+
+msgid "1 printer is configured"
+msgstr "1 nyomtató van beállítva"
+
+msgid "{count} printers are configured"
+msgstr "{count} nyomtató van beállítva"
+
+msgid "no scanners detected"
+msgstr "nincs észlelve szkenner"
+
+msgid "1 scanner detected"
+msgstr "1 szkenner észlelve"
+
+msgid "{count} scanners detected"
+msgstr "{count} szkenner észlelve"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "A nyomtatás be van kapcsolva, {printers}, {scanners}."
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -712,7 +742,6 @@ msgstr "Alapértelmezettként beállítás"
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -734,6 +763,12 @@ msgstr ""
 
 msgid "Network discovery"
 msgstr "Hálózatfelfedezés"
+
+msgid "Running"
+msgstr "Fut"
+
+msgid "Stopped"
+msgstr "Megállt"
 
 msgid "Share printers on this network"
 msgstr "Nyomtatók megosztása ezen a hálózaton"
@@ -840,7 +875,6 @@ msgstr "Párosítási kérések frissítése"
 msgid "Refresh status"
 msgstr "Státusz frissítése"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -863,7 +897,6 @@ msgstr "A Moonlight ki van kapcsolva"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Telepítse az uflinux-rds-moonlight csomagot a Moonlight használatához."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Párosítási kérelem ettől: {client}"
 
@@ -873,14 +906,12 @@ msgstr "A Moonlight-ban megjelenő PIN-kód"
 msgid "Enter client PIN"
 msgstr "Enter kliens PIN-kódja"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "A {client} ügyfél visszavonása"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "A Távoli asztal szolgáltatás nincs telepítve erre a rendszerre."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "A távoli asztal be van kapcsolva, és a(z) {port} porton fogad kapcsolatokat."
@@ -985,7 +1016,6 @@ msgstr "RemoteFX engedélyezése"
 msgid "Hardware acceleration"
 msgstr "Hardveres gyorsítás"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hardveres kódoló észlelve: {device}."
 
@@ -1027,7 +1057,6 @@ msgstr "Munkamenet befejezése"
 msgid "Native client"
 msgstr "Natív kliens"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · kapcsolódva {since} óta"
 
@@ -1127,7 +1156,6 @@ msgstr "Háttérszoftver"
 msgid "GPU screen recorder"
 msgstr "GPU-s képernyőrögzítő"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} képformátum, {codecs} kodek, {containers} konténer"
@@ -1208,6 +1236,9 @@ msgstr "Ez eltávolítja az egyedi elrendezéseit."
 msgid "Restore"
 msgstr "Visszaállítás"
 
+msgid "{layout} options"
+msgstr "{layout} beállításai"
+
 msgid "Move earlier"
 msgstr "Mozgatás korábbra"
 
@@ -1257,11 +1288,170 @@ msgstr "Pozíció (%)"
 msgid "Reset"
 msgstr "Visszaállítás"
 
-msgid "Save"
-msgstr "_Mentés"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Az elrendezések megváltoztak. Nyissa újra ezt a szerkesztőt."
+
+msgid "My Account"
+msgstr "Saját fiók"
+
+msgid "Manage"
+msgstr "Kezelés"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Egyéb felhasználók"
+
+msgid "Add User"
+msgstr "Felhasználó hozzáadása"
+
+msgid "Sign-in screen"
+msgstr "Bejelentkezési képernyő"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Mindenkire vonatkozik a helyi és a Moonlight bejelentkezésnél. A feloldás továbbra is az aktuális felhasználót mutatja."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Felhasználói fiókok elrejtése a bejelentkezési képernyőn"
+
+msgid "Administrator"
+msgstr "Rendszergazda"
+
+msgid "Standard"
+msgstr "Szabványos"
+
+msgid "No local profile"
+msgstr "Nincs helyi profil"
+
+msgid "This session is not using a local user account."
+msgstr "Ez a munkamenet nem használ helyi felhasználói fiókot."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Adj hozzá felhasználót, hogy valakinek saját asztala és fájljai legyenek."
+
+msgid "Edit Profile"
+msgstr "Profil szerkesztése"
+
+msgid "Full name and account type"
+msgstr "Teljes név és fiók típusa"
+
+msgid "Change Password"
+msgstr "Jelszó módosítása"
+
+msgid "Manage User"
+msgstr "Felhasználó kezelése"
+
+msgid "Create User"
+msgstr "Felhasználó létrehozása"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Teljes név"
+
+msgid "Username"
+msgstr "Felhasználónév"
+
+msgid "Account type"
+msgstr "Fiók típusa"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "A rendszergazdák telepíthetnek szoftvereket, kezelhetnek felhasználókat és módosíthatják a rendszerbeállításokat."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "A szabványos felhasználók használhatják az alkalmazásokat, és kezelhetik saját fájljaikat és beállításaikat."
+
+msgid "Reset Password"
+msgstr "Jelszó alaphelyzetbe állítása"
+
+msgid "Remove User…"
+msgstr "Felhasználó eltávolítása…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Használj legfeljebb 31 kisbetűt, számot, alulhúzást vagy kötőjelet. Betűvel vagy alulhúzással kezdődjön."
+
+msgid "That username is already taken."
+msgstr "Ez a felhasználónév már foglalt."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Felhasználó eltávolítása"
+
+msgid "Delete home folder"
+msgstr "Saját mappa törlése"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Hagyd kikapcsolva, hogy a fájlok a /home/.uflinux-removed/ mappában maradjanak, ahonnan egy rendszergazda visszaállíthatja őket."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Adj meg legfeljebb 128 karakteres nevet vesszők és kettőspontok nélkül."
+
+msgid "Use at least eight characters for your password."
+msgstr "A jelszavadhoz használj legalább nyolc karaktert."
+
+msgid "Current password"
+msgstr "Jelenlegi jelszó"
+
+msgid "New password"
+msgstr "Új jelszó"
+
+msgid "Repeat password"
+msgstr "Jelszó újra"
+
+msgid "Enter your current password."
+msgstr "Add meg a jelenlegi jelszavadat."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Használj 8 és 1024 karakter közötti szöveget kettőspontok és sortörések nélkül."
+
+msgid "Passwords do not match."
+msgstr "A jelszavak nem egyeznek."
+
+msgid "The current password is too long."
+msgstr "A jelenlegi jelszó túl hosszú."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "{user} eltávolítása véglegesen törli a saját mappáját és minden tartalmát."
+
+msgid "Permanently delete these files?"
+msgstr "Törli véglegesen ezeket a fájlokat?"
+
+msgid "Delete Files"
+msgstr "Fájlok törlése"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "A rendszergazda visszaállíthatja a fájlokat innen: {path}."
+
+msgid "User removed"
+msgstr "Felhasználó eltávolítva"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "User created."
+msgstr "A felhasználó létrejött."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "A fiók frissült. Az új szerep a következő bejelentkezéstől lép életbe."
+
+msgid "Account updated."
+msgstr "A fiók frissült."
+
+msgid "Password changed."
+msgstr "A jelszó megváltozott."
+
+msgid "User removed."
+msgstr "A felhasználó eltávolításra került."
+
+msgid "Could not contact the account service."
+msgstr "Nem sikerült elérni a fiókszolgáltatást."
 
 msgid "No Results"
 msgstr "Nincs találat"
@@ -1428,9 +1618,6 @@ msgstr "Alszik"
 msgid "Printing"
 msgstr "Nyomtatás"
 
-msgid "Stopped"
-msgstr "Megállt"
-
 msgid "Unknown"
 msgstr "Ismeretlen"
 
@@ -1568,7 +1755,6 @@ msgstr "Nem érhető el felhasználói D-Bus munkamenet"
 msgid "Applications could not be loaded"
 msgstr "Az alkalmazások nem tölthetők be"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "A Beállítások nem nyitható meg: {error}"
 
@@ -1579,6 +1765,9 @@ msgstr "Hitelesítés szükséges"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Hitelesítés"
+
+msgid "Continue"
+msgstr "Folytatás"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1632,6 +1821,9 @@ msgstr "Értesítés elvetése"
 msgid "Expand"
 msgstr "Kibontás"
 
+msgid "Collapse"
+msgstr "Összecsukás"
+
 msgid "Mute banners from this app"
 msgstr "Ez az alkalmazás felugró ablakainak némítása"
 
@@ -1644,7 +1836,6 @@ msgstr "Alkalmazások keresése"
 msgid "Show 1 hidden icon"
 msgstr "1 rejtett ikon megjelenítése"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} rejtett ikon megjelenítése"
 
@@ -1654,7 +1845,6 @@ msgstr "Nem sikerült menteni a feladatsor indítóit"
 msgid "Application unavailable"
 msgstr "Az alkalmazás nem érhető el"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "A(z) {id} nem található. A rögzítés feloldásához kattintson jobb gombbal az "
@@ -1668,6 +1858,12 @@ msgstr "Új ablak"
 
 msgid "Activate"
 msgstr "Aktiválás"
+
+msgid "Unpin from taskbar"
+msgstr "Kitűzés eltávolítása a tálcáról"
+
+msgid "Pin to taskbar"
+msgstr "Kitűzés a tálcára"
 
 msgid "Close all windows"
 msgstr "Minden ablak bezárása"
@@ -1699,7 +1895,6 @@ msgstr "Bluetooth ki"
 msgid "Bluetooth on"
 msgstr "Bluetooth be"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} kapcsolódva"
 
@@ -1726,7 +1921,6 @@ msgid "Starting…"
 msgstr "Indítás…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "Szoftver  {time}"
 
@@ -1779,6 +1973,9 @@ msgstr "Alapértelmezett alkalmazások"
 
 msgid "Language & Region"
 msgstr "Nyelv és régió"
+
+msgid "Users"
+msgstr "Felhasználók"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1840,7 +2037,6 @@ msgstr ""
 "A beállítások szolgáltatás nem tudott elindulni. Ellenőrizze a munkamenet D-"
 "Bus kapcsolatát és a szolgáltatás csomagját."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Az asztali hitelesítési ügynök nem indítható el: {error}"
 
@@ -2000,11 +2196,9 @@ msgstr "Rádió kikapcsolva · ellenőrizze a repülőgép módot"
 msgid "No devices connected"
 msgstr "Nincs csatlakoztatott eszköz"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Csatlakoztatva · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} eszköz csatlakoztatva"
@@ -2019,7 +2213,6 @@ msgstr "Fogadás leállítása"
 msgid "Receive Files"
 msgstr "Fájlok fogadása"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Párosítás a(z) {device}-val"
 
@@ -2097,7 +2290,6 @@ msgstr "Cím és előnézet"
 msgid "Show"
 msgstr "Megjelenítés"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Eszköz modul · {module}"
 
@@ -2131,7 +2323,6 @@ msgstr "Eszköz elfelejtése"
 msgid "Send via Bluetooth"
 msgstr "Küldés a(z) Bluetooth-val"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Válasszon párosított eszközt {count} fájlhoz"
 
@@ -2195,7 +2386,6 @@ msgstr "Párosítás"
 msgid "Presets"
 msgstr "Előbeállítások"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Utolsó kapcsolat · {time}"
 
@@ -2367,7 +2557,6 @@ msgstr "Fényerő"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nem található vezérelhető háttérvilágítású vagy DDC/CI kijelző."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2485,7 +2674,6 @@ msgstr "Kapcsolódás meghiúsult"
 msgid "Disconnected"
 msgstr "Kapcsolat bontva"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2511,7 +2699,6 @@ msgstr "A konfigurációnak UTF-8 kódolású szövegnek kell lennie"
 msgid "The configuration file is too large"
 msgstr "A konfigurációs fájl túl nagy"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2570,7 +2757,6 @@ msgstr "Nem található Wi-Fi hálózat"
 msgid "No wired connections"
 msgstr "Nincsenek vezetékes kapcsolatok"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} további hálózat nem szerepel a listán"
@@ -2579,7 +2765,6 @@ msgstr[1] "{count} további hálózat nem szerepel a listán"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi hitelesítés"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Csatlakozás a(z) {network} hálózathoz"
 
@@ -2605,7 +2790,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Kapcsolat"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2682,7 +2866,6 @@ msgstr "További útvonalak…"
 msgid "Forget this connection"
 msgstr "Ez a kapcsolat elfelejtése"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2760,14 +2943,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Útvonal eltávolítása"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} a {gateway} keresztül · metrika: {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nincs aktív útvonal ehhez a felülethez."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3133,6 +3314,18 @@ msgstr "Kézi dátum és idő"
 
 msgid "clock calendar set time"
 msgstr "óra naptár idő beállítása"
+
+msgid "edit profile password change name"
+msgstr "profil szerkesztése jelszó módosítása név"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "kezelés hozzáadás eltávolítás felhasználó fiókok rendszergazda szabványos szerep"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "bejelentkezés adatvédelem fiókok elrejtése felhasználónév zárolási képernyő Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "bejelentkezés háttérképek képek üdvözlőképernyő"
 
 msgid "theme dark light color scheme"
 msgstr "téma sötét világos színvilág"
@@ -3519,12 +3712,6 @@ msgstr "Alkalmazások keresése…"
 msgid "New window"
 msgstr "Új ablak"
 
-msgid "Unpin from taskbar"
-msgstr "Kitűzés eltávolítása a tálcáról"
-
-msgid "Pin to taskbar"
-msgstr "Kitűzés a tálcára"
-
 msgid "Open containing folder"
 msgstr "Tartalmazó mappa megnyitása"
 
@@ -3606,6 +3793,50 @@ msgstr "A munkamenetkezelő nem érhető el"
 
 msgid "Action could not be completed"
 msgstr "A művelet nem fejezhető be"
+
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+msgid "Sign in"
+msgstr "Bejelentkezés"
+
+msgid "Preview only"
+msgstr "Csak előnézet"
+
+msgid "Could not unlock. Try again."
+msgstr "Nem sikerült feloldani. Próbáld újra."
+
+msgid "Could not sign in. Try again."
+msgstr "Nem sikerült bejelentkezni. Próbáld újra."
+
+msgid "Switch user"
+msgstr "Felhasználóváltás"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Zárolva"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Másik felhasználó"
+
+msgid "Power action unavailable"
+msgstr "Az energiagazdálkodási művelet nem érhető el"
+
+msgid "Welcome"
+msgstr "Üdvözlünk"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-jelszó"
+
+msgid "Connection failed. Try again."
+msgstr "A kapcsolat sikertelen. Próbáld újra."
+
+msgid "Wired"
+msgstr "Kábeles"
+
+msgid "Secured"
+msgstr "Biztosított"
 
 msgid "Bass Up"
 msgstr "Basszus fel"
@@ -4770,15 +5001,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "A VPN nem érhető el"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · korlátozott kapcsolat"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kapcsolódás: {name}"
 
@@ -4789,23 +5017,18 @@ msgstr "A hang nem érhető el"
 msgid "Sound muted"
 msgstr "Hang"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hangerő {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akkumulátor {percent}% · töltés"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akkumulátor {percent}% · merülés"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akkumulátor {percent}% · teljesen feltöltve"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akkumulátor {percent}% · nem töltődik"
 
@@ -4871,6 +5094,9 @@ msgstr "A szerkesztéshez másolja ki az előbeállítást"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Ossza fel az elrendezést legalább két csempére"
+
+msgid "Could not read local accounts."
+msgstr "Nem sikerült beolvasni a helyi fiókokat."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Válasszon 0 és 100 közötti százalékos értéket"
@@ -5165,6 +5391,9 @@ msgstr "Ehhez a művelethez nincs megadva jogosultsági szabály"
 msgid "Administrator authorization was denied or canceled"
 msgstr "A rendszergazdai engedélyt megtagadták vagy megszakították"
 
+msgid "Invalid sign-in image."
+msgstr "Érvénytelen bejelentkezési kép."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr ""
 "A rendszerszolgáltatásnak root jogosultsággal, D-Bus aktiválással kell "
@@ -5300,6 +5529,45 @@ msgstr "Nem érkezett útvonal-visszaigazolás"
 msgid "An equivalent route already exists"
 msgstr "Megfelelő útvonal már létezik"
 
+msgid "Invalid account request."
+msgstr "Érvénytelen fiókkérelem."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Ez a felhasználó be van jelentkezve, vagy futó feladatai vannak. Előbb jelentkeztetned kell."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Ez a fiók megváltozott. Nyisd újra, és próbáld újra."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Nem sikerült frissíteni a fiókot. Ellenőrizd a felhasználólistát, és próbáld újra."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "A saját mappa nem helyezhető át biztonságosan. Kérd meg egy rendszergazdát, hogy ellenőrizze."
+
+msgid "Another account change is in progress."
+msgstr "Egy másik fiókmódosítás már folyamatban van."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Nem sikerült megváltoztatni a jelszavadat. Ellenőrizd a jelenlegi jelszavadat, és próbáld újra."
+
+msgid "The new password was rejected."
+msgstr "A rendszer elutasította az új jelszót."
+
+msgid "That username or home folder already exists."
+msgstr "Ez a felhasználónév vagy saját mappa már létezik."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Nem távolíthatod el a saját fiókodat, és nem adhatod fel a saját rendszergazdai jogosultságodat."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Legalább egy bejelentkezni tudó rendszergazdának meg kell maradnia."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "A felhasználó eltávolításra került, de egyes fájlok megmaradtak a /home/.uflinux-removed/ mappában."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinux hálózat, kijelzők, hang és beállítások kezelése"
 
@@ -5321,6 +5589,24 @@ msgstr "A fizikai távgomb viselkedésének beállítása"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "A távgomb beállításainak módosításához hitelesítés szükséges"
+
+msgid "Manage local user accounts"
+msgstr "Helyi felhasználói fiókok kezelése"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "A helyi felhasználói fiókok kezeléséhez rendszergazdai jóváhagyás szükséges"
+
+msgid "Change the sign-in background"
+msgstr "Bejelentkezési háttér módosítása"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "A bejelentkezési háttér módosításához rendszergazdai jóváhagyás szükséges"
+
+msgid "Change sign-in screen privacy"
+msgstr "A bejelentkezési képernyő adatvédelmének módosítása"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "A bejelentkezési képernyő adatvédelmének módosításához hitelesítés szükséges"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

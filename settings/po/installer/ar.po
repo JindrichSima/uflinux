@@ -629,7 +629,6 @@ msgstr "غير متصل"
 msgid "Remove"
 msgstr "أزل"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -658,7 +657,6 @@ msgstr "يجب أن يكون الإعداد نصًا بترميز UTF-8"
 msgid "The configuration file is too large"
 msgstr "ملف الإعداد كبير جدًا"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -719,7 +717,6 @@ msgstr "لم يتم العثور على شبكات Wi-Fi"
 msgid "No wired connections"
 msgstr "لا توجد اتصالات سلكية"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} شبكة إضافية غير مُدرجة"
@@ -732,7 +729,6 @@ msgstr[5] "{count} شبكة إضافية غير مُدرجة"
 msgid "Wi-Fi authentication"
 msgstr "مصادقة Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "الاتصال بـ {network}"
 
@@ -753,7 +749,6 @@ msgstr "اترك كلمة المرور فارغة للشبكة المفتوحة.
 msgid "Connection"
 msgstr "الاتصال"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -828,7 +823,6 @@ msgstr "مسارات إضافية…"
 msgid "Forget this connection"
 msgstr "نسيان هذا الاتصال"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -903,14 +897,12 @@ msgstr "المقياس"
 msgid "Remove route"
 msgstr "إزالة المسار"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} عبر {gateway} · المعيار {metric}"
 
 msgid "No active routes for this interface."
 msgstr "لا توجد مسارات نشطة لهذا الواجهة."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1104,15 +1096,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "الصوت غير متاح"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · اتصال محدود"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "جارٍ الاتصال بـ {name}"
 
@@ -1122,26 +1111,21 @@ msgstr "الصوت غير متاح"
 msgid "Sound muted"
 msgstr "الصوت"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "مستوى الصوت {volume}٪"
 
 msgid "External power"
 msgstr "طاقة خارجية"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "البطارية {percent}٪ · قيد الشحن"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "البطارية {percent}٪ · قيد التفريغ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "البطارية {percent}٪ · مشحونة بالكامل"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "البطارية {percent}٪ · لا تشحن"
 
@@ -1207,6 +1191,9 @@ msgstr "ضاعف الإعداد المسبق لتعديله"
 
 msgid "Split the layout into at least two tiles"
 msgstr "قسّم التخطيط إلى بلاطتين على الأقل"
+
+msgid "Could not read local accounts."
+msgstr "تعذّر قراءة الحسابات المحلية."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "اختر نسبة من 0 إلى 100"
@@ -1492,6 +1479,9 @@ msgstr "لا توجد قاعدة تفويض محددة لهذه العملية"
 msgid "Administrator authorization was denied or canceled"
 msgstr "رُفض تفويض المدير أو أُلغي"
 
+msgid "Invalid sign-in image."
+msgstr "صورة تسجيل دخول غير صالحة."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "يجب تنشيط خدمة النظام عبر D-Bus بصلاحيات root"
 
@@ -1628,6 +1618,45 @@ msgstr "لم يصل تأكيد المسار"
 
 msgid "An equivalent route already exists"
 msgstr "يوجد مسار مكافئ بالفعل"
+
+msgid "Invalid account request."
+msgstr "طلب حساب غير صالح."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "هذا المستخدم مسجَّل الدخول أو لديه مهام قيد التشغيل. سجّل خروجه أولًا."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "تغيّر هذا الحساب. أعد فتحه وحاول مرة أخرى."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "تعذّر تحديث الحساب. تحقق من قائمة المستخدمين وحاول مرة أخرى."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "لا يمكن نقل المجلد الرئيسي بأمان. اطلب من مدير فحصه."
+
+msgid "Another account change is in progress."
+msgstr "هناك تغيير آخر في الحساب قيد التنفيذ."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "تعذّر تغيير كلمة سرك. تحقق من كلمة سرك الحالية وحاول مرة أخرى."
+
+msgid "The new password was rejected."
+msgstr "رُفضت كلمة السر الجديدة."
+
+msgid "That username or home folder already exists."
+msgstr "اسم المستخدم أو المجلد الرئيسي موجودان بالفعل."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "لا يمكنك إزالة حسابك أو التخلي عن صلاحية المدير الخاصة بك."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "أبقِ مديرًا واحدًا على الأقل قادرًا على تسجيل الدخول."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "أُزيل المستخدم، لكن بقيت بعض الملفات في /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "ثبت UFlinux على هذا الحاسوب"

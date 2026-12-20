@@ -118,6 +118,33 @@ msgstr "Neskôr"
 msgid "Log out"
 msgstr "Odhlásiť sa"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Pozadie pri prihlásení"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Vyberte obrázok PNG, JPEG alebo WebP s veľkosťou do 32 MiB a rozlíšením do 16 megapixelov."
+
+msgid "Save"
+msgstr "_Uložiť"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Tento obrázok uvidia všetci pri lokálnom prihlásení aj pri prihlásení cez Moonlight. Kópia je uložená v tomto zariadení."
+
+msgid "Choose Picture…"
+msgstr "Vybrať obrázok…"
+
+msgid "Choose wallpaper"
+msgstr "Vybrať tapetu"
+
+msgid "Restore default wallpaper"
+msgstr "Obnoviť predvolenú tapetu"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Uložený obrázok je väčší ako 32 MiB. Vyberte menší obrázok."
+
 msgid "Monitor controls"
 msgstr "Ovládanie monitora"
 
@@ -228,7 +255,6 @@ msgstr "Tento profil patrí inému monitoru"
 msgid "Restore monitor profile?"
 msgstr "Obnoviť profil monitora?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Pred zastavením obnovovania sa použilo {applied} ovládacích prvkov. {error}"
@@ -305,7 +331,6 @@ msgstr "Odstrániť ovládač a vrátiť sa k štandardnému jadru"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "V tomto počítači sa nenašla žiadna grafická karta NVIDIA."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -320,7 +345,6 @@ msgstr ""
 "Zistila sa grafická karta NVIDIA, ale pre tento počítač nie je publikovaný "
 "žiadny ovládač NVIDIA."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -340,26 +364,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Ovládač je nainštalovaný. Reštartujte pre dokončenie."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " na {count} grafickej karte"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " na {count} grafických kartách"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Používa sa ovládač NVIDIA{version}{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Ovládač je nainštalovaný, ale jeho moduly jadra nie sú zavedené."
 
-#, rust-format
 msgid " version {version}"
 msgstr " verzia {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Karty, ktoré musia zostať na nouveau: {ids}."
 
@@ -441,11 +460,9 @@ msgstr "Pri ďalšom reštarte sa menu vynechá."
 msgid "The boot entries could not be read."
 msgstr "Záznamy zavádzania sa nepodarilo načítať."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Nakonfigurované: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -453,7 +470,6 @@ msgstr ""
 "Nakonfigurované: {state}. Systém stále beží s náhradnými riešeniami "
 "{running}; reštartujte ho, aby sa zmena uplatnila."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -524,7 +540,6 @@ msgstr "Sietové a záložné servery"
 msgid "No time server is currently configured."
 msgstr "Momentálne nie je nakonfigurovaný žiadny časový server."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -604,9 +619,6 @@ msgstr "Displej"
 msgid "Add Picture…"
 msgstr "Pridať obrázok…"
 
-msgid "Choose wallpaper"
-msgstr "Vybrať tapetu"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Vyberte lokálny obrázok s čitateľným názvom súboru"
 
@@ -615,9 +627,6 @@ msgstr "Jednotlivá farba…"
 
 msgid "Solid Color"
 msgstr "Jednotlivá farba"
-
-msgid "Restore default wallpaper"
-msgstr "Obnoviť predvolenú tapetu"
 
 msgid "Hardware"
 msgstr "Hardvér"
@@ -663,6 +672,27 @@ msgstr ""
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Tlač je povolená pri spustení, ale služba práve teraz nebeží."
+
+msgid "no printers are configured"
+msgstr "Nie sú nastavené žiadne tlačiarne"
+
+msgid "1 printer is configured"
+msgstr "Je nastavená 1 tlačiareň"
+
+msgid "{count} printers are configured"
+msgstr "Nastavené tlačiarne: {count}"
+
+msgid "no scanners detected"
+msgstr "Nezistil sa žiadny skener"
+
+msgid "1 scanner detected"
+msgstr "Je zistený 1 skener"
+
+msgid "{count} scanners detected"
+msgstr "Zistené skenery: {count}"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Tlač je zapnutá, {printers}, {scanners}."
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -711,7 +741,6 @@ msgstr "Nastaviť ako predvolenú"
 msgid "Remove"
 msgstr "Odstrániť"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -732,6 +761,12 @@ msgstr "Nájdite tlačiarne v okolí a zdieľajte svoju na tejto sieti."
 
 msgid "Network discovery"
 msgstr "Vyhľadávanie v sieti"
+
+msgid "Running"
+msgstr "Spustené"
+
+msgid "Stopped"
+msgstr "Zastavené"
 
 msgid "Share printers on this network"
 msgstr "Zdieľať tlačiarne v tejto sieti"
@@ -837,7 +872,6 @@ msgstr "Obnoviť požiadavky na spárovanie"
 msgid "Refresh status"
 msgstr "Obnoviť stav"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -860,7 +894,6 @@ msgstr "Moonlight je vypnutý"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Nainštalujte uflinux-rds-moonlight pre používanie Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Žiadosť o párovanie od {client}"
 
@@ -870,14 +903,12 @@ msgstr "PIN zobrazený v Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN klienta Enter"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Odvolať klienta {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Služba Vzdialená pracovná plocha nie je nainštalovaná v tomto systéme."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Vzdialená plocha je zapnutá a prijíma spojenia na porte {port}."
 
@@ -979,7 +1010,6 @@ msgstr "Povoliť RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hardvérové zrýchlenie"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Zistil sa hardvérový kodér: {device}."
 
@@ -1021,7 +1051,6 @@ msgstr "Ukončiť reláciu"
 msgid "Native client"
 msgstr "Natívny klient"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · pripojené {since}"
 
@@ -1120,7 +1149,6 @@ msgstr "Mechanizmus nahrávania"
 msgid "GPU screen recorder"
 msgstr "Záznam obrazovky cez GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1204,6 +1232,9 @@ msgstr "Tým sa odstránia vaše vlastné rozloženia."
 msgid "Restore"
 msgstr "Obnoviť"
 
+msgid "{layout} options"
+msgstr "Možnosti {layout}"
+
 msgid "Move earlier"
 msgstr "Posunúť skôr"
 
@@ -1251,11 +1282,170 @@ msgstr "Poloha (%)"
 msgid "Reset"
 msgstr "Obnoviť"
 
-msgid "Save"
-msgstr "_Uložiť"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Rozloženia boli zmenené. Opäť otvorte tento editor."
+
+msgid "My Account"
+msgstr "Môj účet"
+
+msgid "Manage"
+msgstr "Spravovať"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Iní používatelia"
+
+msgid "Add User"
+msgstr "Pridať používateľa"
+
+msgid "Sign-in screen"
+msgstr "Obrazovka pri prihlásení"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Platí pre všetkých pri lokálnom prihlásení aj pri prihlásení cez Moonlight. Odomykanie stále zobrazuje aktuálneho používateľa."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Skryť účty používateľov na obrazovke pri prihlásení"
+
+msgid "Administrator"
+msgstr "Správca"
+
+msgid "Standard"
+msgstr "Štandardná"
+
+msgid "No local profile"
+msgstr "Žiadny lokálny profil"
+
+msgid "This session is not using a local user account."
+msgstr "Táto relácia nepoužíva lokálny účet používateľa."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Pridajte používateľa, aby mal vlastnú plochu a súbory."
+
+msgid "Edit Profile"
+msgstr "Upraviť profil"
+
+msgid "Full name and account type"
+msgstr "Celé meno a typ účtu"
+
+msgid "Change Password"
+msgstr "Zmeniť heslo"
+
+msgid "Manage User"
+msgstr "Spravovať používateľa"
+
+msgid "Create User"
+msgstr "Vytvoriť používateľa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Celé meno"
+
+msgid "Username"
+msgstr "Meno používateľa"
+
+msgid "Account type"
+msgstr "Typ účtu"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Správcovia môžu inštalovať softvér, spravovať používateľov a meniť systémové nastavenia."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Štandardní používatelia môžu používať aplikácie a spravovať svoje súbory a predvoľby."
+
+msgid "Reset Password"
+msgstr "Obnoviť heslo"
+
+msgid "Remove User…"
+msgstr "Odstrániť používateľa…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Použite maximálne 31 malých písmen, číslic, podčiarkovníkov alebo pomlčiek. Začnite písmenom alebo podčiarkovníkom."
+
+msgid "That username is already taken."
+msgstr "Toto meno používateľa je už obsadené."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Odstrániť používateľa"
+
+msgid "Delete home folder"
+msgstr "Odstrániť domovský priečinok"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Nechajte to vypnuté, aby súbory ostali v /home/.uflinux-removed/ a správca ich mohol obnoviť."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Zadajte názov s maximálne 128 znakmi bez čiastok a dvojbodiek."
+
+msgid "Use at least eight characters for your password."
+msgstr "Použite vo svojom hesle aspoň osem znakov."
+
+msgid "Current password"
+msgstr "Súčasné heslo"
+
+msgid "New password"
+msgstr "Nové heslo"
+
+msgid "Repeat password"
+msgstr "Zopakujte heslo"
+
+msgid "Enter your current password."
+msgstr "Zadajte svoje súčasné heslo."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Použite 8 až 1024 znakov bez dvojbodiek a konce riadkov."
+
+msgid "Passwords do not match."
+msgstr "Heslá sa nezhodujú."
+
+msgid "The current password is too long."
+msgstr "Súčasné heslo je príliš dlhé."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Odstránením používateľa {user} sa trvalo odstráni aj jeho domovský priečinok a všetko v ňom."
+
+msgid "Permanently delete these files?"
+msgstr "Trvalo odstrániť tieto súbory?"
+
+msgid "Delete Files"
+msgstr "Odstrániť súbory"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "Správca môže súbory obnoviť z {path}."
+
+msgid "User removed"
+msgstr "Používateľ bol odstránený"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "User created."
+msgstr "Používateľ bol vytvorený."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Účet bol aktualizovaný. Nová rola sa uplatní pri ďalšom prihlásení."
+
+msgid "Account updated."
+msgstr "Účet bol aktualizovaný."
+
+msgid "Password changed."
+msgstr "Heslo bolo zmenené."
+
+msgid "User removed."
+msgstr "Používateľ bol odstránený."
+
+msgid "Could not contact the account service."
+msgstr "Nepodarilo sa spojiť so službou účtov."
 
 msgid "No Results"
 msgstr "Žiadne výsledky"
@@ -1422,9 +1612,6 @@ msgstr "Nečinnosť"
 msgid "Printing"
 msgstr "Tlač"
 
-msgid "Stopped"
-msgstr "Zastavené"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Neznámy"
@@ -1564,7 +1751,6 @@ msgstr "Používateľská relácia D-Bus nie je k dispozícii"
 msgid "Applications could not be loaded"
 msgstr "Aplikácie sa nepodarilo načítať"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nastavenia sa nepodarilo otvoriť: {error}"
 
@@ -1574,6 +1760,9 @@ msgstr "Autentifikácia je vyžadovaná"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Overiť totožnosť"
+
+msgid "Continue"
+msgstr "Pokračovať"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1627,6 +1816,9 @@ msgstr "Zavrieť oznámenie"
 msgid "Expand"
 msgstr "Rozbaliť"
 
+msgid "Collapse"
+msgstr "Zbaliť"
+
 msgid "Mute banners from this app"
 msgstr "Stlmiť bannery z tejto aplikácie"
 
@@ -1639,7 +1831,6 @@ msgstr "Vyhľadať aplikácie"
 msgid "Show 1 hidden icon"
 msgstr "Zobraziť 1 skrytú ikonu"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Zobraziť {count} skrytých ikon"
 
@@ -1649,7 +1840,6 @@ msgstr "Nepodarilo sa uložiť spúšťače na paneli úloh"
 msgid "Application unavailable"
 msgstr "Aplikácia nie je dostupná"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} sa nepodarilo nájsť. Kliknutím pravým tlačidlom na jeho ikonu ho "
@@ -1663,6 +1853,12 @@ msgstr "Nové okno"
 
 msgid "Activate"
 msgstr "Aktivovať"
+
+msgid "Unpin from taskbar"
+msgstr "Odopnúť z panela úloh"
+
+msgid "Pin to taskbar"
+msgstr "Pripnúť na panel úloh"
 
 msgid "Close all windows"
 msgstr "Zavrieť všetky okná"
@@ -1694,7 +1890,6 @@ msgstr "Bluetooth je vypnuté"
 msgid "Bluetooth on"
 msgstr "Bluetooth je zapnuté"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} pripojené"
 
@@ -1721,7 +1916,6 @@ msgid "Starting…"
 msgstr "Spúšťanie…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "Softvérovo  {time}"
 
@@ -1774,6 +1968,9 @@ msgstr "Predvolené aplikácie"
 
 msgid "Language & Region"
 msgstr "Jazyk a región"
+
+msgid "Users"
+msgstr "Používatelia"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1833,7 +2030,6 @@ msgstr ""
 "Nepodarilo sa spustiť službu nastavení. Skontrolujte D-Bus relácie a balík "
 "služby."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Nepodarilo sa spustiť agenta autorizácie plochy: {error}"
 
@@ -1993,11 +2189,9 @@ msgstr "Vysielač vypnutý · skontrolujte režim lietadla"
 msgid "No devices connected"
 msgstr "Nepripojené zariadenia"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Pripojené · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Pripojené {count} zariadenie"
@@ -2013,7 +2207,6 @@ msgstr "Zastaviť prijímanie"
 msgid "Receive Files"
 msgstr "Prijímať súbory"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Spárujem s {device}"
 
@@ -2091,7 +2284,6 @@ msgstr "Titulok a náhľad"
 msgid "Show"
 msgstr "Zobraziť"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul zariadenia · {module}"
 
@@ -2127,7 +2319,6 @@ msgstr "Zabudnúť zariadenie"
 msgid "Send via Bluetooth"
 msgstr "Odoslať cez Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vyberte spárované zariadenie pre {count} súbor(ov)"
 
@@ -2191,7 +2382,6 @@ msgstr "Spárovať"
 msgid "Presets"
 msgstr "Predvolené nastavenia"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Naposledy pripojené · {time}"
 
@@ -2364,7 +2554,6 @@ msgstr "Jas"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nebolo zistené zariadenie s ovládateľným podsvietením ani DDC/CI."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2483,7 +2672,6 @@ msgstr "Pripojenie zlyhalo"
 msgid "Disconnected"
 msgstr "Odpojené"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2509,7 +2697,6 @@ msgstr "Konfigurácia musí byť text UTF-8"
 msgid "The configuration file is too large"
 msgstr "Konfiguračný súbor je príliš veľký"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2567,7 +2754,6 @@ msgstr "Nenašli sa žiadne siete Wi-Fi"
 msgid "No wired connections"
 msgstr "Žiadne káblové pripojenia"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ešte {count} sieť nie je v zozname"
@@ -2577,7 +2763,6 @@ msgstr[2] "Ešte {count} sietí nie je v zozname"
 msgid "Wi-Fi authentication"
 msgstr "Autentifikácia Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Pripojiť sa k {network}"
 
@@ -2602,7 +2787,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Pripojenie"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2679,7 +2863,6 @@ msgstr "Ďalšie trasy…"
 msgid "Forget this connection"
 msgstr "Zabudnúť toto pripojenie"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2757,14 +2940,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odstrániť trasu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} cez {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pre toto rozhranie neexistujú žiadne aktívne trasy."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3129,6 +3310,18 @@ msgstr "Manuálny dátum a čas"
 
 msgid "clock calendar set time"
 msgstr "hodiny kalendár nastavenie času"
+
+msgid "edit profile password change name"
+msgstr "upraviť profil heslo zmena meno"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "spravovať pridať odstrániť používatelia účty správca štandardná rola"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "prihlásenie súkromie skryť účty meno používateľa obrazovka uzamknutia Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "prihlásenie tapety obrázky uvítanie"
 
 msgid "theme dark light color scheme"
 msgstr "motív tmavý svetlý farebná schéma"
@@ -3516,12 +3709,6 @@ msgstr "Hľadať aplikácie…"
 msgid "New window"
 msgstr "Nové okno"
 
-msgid "Unpin from taskbar"
-msgstr "Odopnúť z panela úloh"
-
-msgid "Pin to taskbar"
-msgstr "Pripnúť na panel úloh"
-
 msgid "Open containing folder"
 msgstr "Otvoriť obsahujúci priečinok"
 
@@ -3603,6 +3790,51 @@ msgstr "Správca relácií nie je k dispozícii"
 
 msgid "Action could not be completed"
 msgstr "Akciu sa nepodarilo dokončiť"
+
+msgid "Checking…"
+msgstr "Kontroluje sa…"
+
+msgid "Sign in"
+msgstr "Prihlásiť sa"
+
+msgid "Preview only"
+msgstr "Len ukážka"
+
+msgid "Could not unlock. Try again."
+msgstr "Nepodarilo sa odomknúť. Skúste to znova."
+
+msgid "Could not sign in. Try again."
+msgstr "Nepodarilo sa prihlásiť. Skúste to znova."
+
+msgid "Switch user"
+msgstr "Prepnúť používateľa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Uzamknuté"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Iný používateľ"
+
+msgid "Power action unavailable"
+msgstr "Akcia napájania nie je dostupná"
+
+msgid "Welcome"
+msgstr "Vitajte"
+
+msgid "Wi-Fi password"
+msgstr "Heslo Wi-Fi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "Pripojenie zlyhalo. Skúste to znova."
+
+msgid "Wired"
+msgstr "Káblová sieť"
+
+msgid "Secured"
+msgstr "Zabezpečené"
 
 msgid "Bass Up"
 msgstr "Basy hore"
@@ -4768,15 +5000,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN nie je dostupný"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · obmedzené pripojenie"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Pripája sa k {name}"
 
@@ -4787,23 +5016,18 @@ msgstr "Zvuk nie je dostupný"
 msgid "Sound muted"
 msgstr "Zvuk"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hlasitosť {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batéria {percent}% · nabíja sa"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batéria {percent}% · vybíja sa"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batéria {percent}% · úplne nabitá"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batéria {percent}% · nenabíja sa"
 
@@ -4870,6 +5094,9 @@ msgstr "Duplikujte prednastavenie, aby ste ho upravili"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Rozdeľte rozloženie aspoň na dve dlaždice"
+
+msgid "Could not read local accounts."
+msgstr "Nepodarilo sa prečítať lokálne účty."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Vyberte percento od 0 do 100"
@@ -5154,6 +5381,9 @@ msgstr "Pre túto operáciu nie je definované pravidlo autorizácie"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Autorizácia správcu bola zamietnutá alebo zrušená"
 
+msgid "Invalid sign-in image."
+msgstr "Neplatný obrázok pri prihlásení."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systémová služba musí byť aktivovaná cez D-Bus ako root"
 
@@ -5288,6 +5518,45 @@ msgstr "Neprišlo potvrdenie trasy"
 msgid "An equivalent route already exists"
 msgstr "Ekvivalentná trasa už existuje"
 
+msgid "Invalid account request."
+msgstr "Neplatná požiadavka účtu."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Tento používateľ je prihlásený alebo má spustené úlohy. Najprv ho odhláste."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Tento účet sa zmenil. Znova ho otvorte a skúste to."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Nepodarilo sa aktualizovať účet. Skontrolujte zoznam používateľov a skúste to znova."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Domovský priečinok sa nedá bezpečne presunúť. Požiadajte správcu, aby ho skontroloval."
+
+msgid "Another account change is in progress."
+msgstr "Prebieha zmena iného účtu."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Nepodarilo sa zmeniť vaše heslo. Skontrolujte súčasné heslo a skúste to znova."
+
+msgid "The new password was rejected."
+msgstr "Nové heslo bolo zamietnuté."
+
+msgid "That username or home folder already exists."
+msgstr "Toto meno používateľa alebo domovský priečinok už existuje."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Nemôžete odstrániť svoj účet ani sa vzdať vlastných práv správcu."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Nechajte aspoň jedného správcu, ktorý sa môže prihlásiť."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Používateľ bol odstránený, ale v /home/.uflinux-removed/ zostalo niekoľko súborov."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Spravovať sieť, displeje, zvuk a nastavenia UFlinux"
 
@@ -5309,6 +5578,24 @@ msgstr "Nakonfigurujte správanie fyzického tlačidla napájania"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "Na zmenu nastavení tlačidla napájania je potrebné overenie"
+
+msgid "Manage local user accounts"
+msgstr "Správa lokálnych účtov používateľov"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Na správu lokálnych účtov používateľov je potrebný súhlas správcu"
+
+msgid "Change the sign-in background"
+msgstr "Zmeniť pozadie pri prihlásení"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Na zmenu pozadia pri prihlásení je potrebný súhlas správcu"
+
+msgid "Change sign-in screen privacy"
+msgstr "Zmeniť súkromie obrazovky pri prihlásení"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Na zmenu súkromia obrazovky pri prihlásení je potrebné overenie totožnosti"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

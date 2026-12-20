@@ -629,7 +629,6 @@ msgstr "Bağlantı kəsildi"
 msgid "Remove"
 msgstr "Yığışdır"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -658,7 +657,6 @@ msgstr "Konfiqurasiya UTF-8 mətni olmalıdır"
 msgid "The configuration file is too large"
 msgstr "Konfiqurasiya faylı çox böyükdür"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -723,7 +721,6 @@ msgstr "Wi-Fi şəbəkəsi tapılmadı"
 msgid "No wired connections"
 msgstr "Simli bağlantı yoxdur"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Daha {count} şəbəkə siyahıda göstərilmir"
@@ -732,7 +729,6 @@ msgstr[1] "Daha {count} şəbəkə siyahıda göstərilmir"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikasiyası"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} şəbəkəsinə bağlan"
 
@@ -753,7 +749,6 @@ msgstr "Açıq şəbəkə üçün parolu boş buraxın. Dəqiq şəbəkə adı t
 msgid "Connection"
 msgstr "Qoşulma"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -831,7 +826,6 @@ msgstr "Əlavə marşrutlar…"
 msgid "Forget this connection"
 msgstr "Bu bağlantını unut"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -906,14 +900,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Marşrutu yığışdır"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} vasitəsilə {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Bu interfeys üçün aktiv marşrutlar yoxdur."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1109,15 +1101,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Səs əlçatan deyil"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · məhdud qoşulma"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} qoşulur"
 
@@ -1127,26 +1116,21 @@ msgstr "Səs əlçatan deyil"
 msgid "Sound muted"
 msgstr "Səs"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Səs səviyyəsi {volume}%"
 
 msgid "External power"
 msgstr "Xarici güc"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batareya {percent}% · yüklənir"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batareya {percent}% · boşalır"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batareya {percent}% · tam yüklü"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batareya {percent}% · yüklənmir"
 
@@ -1212,6 +1196,9 @@ msgstr "Redaktə etmək üçün hazır konfiqurasiyanı kopyalayın"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Yerləşməni ən azı iki plakaya bölün"
+
+msgid "Could not read local accounts."
+msgstr "Yerli hesabları oxumaq mümkün olmadı."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "0 ilə 100 arasında faiz seçin"
@@ -1499,6 +1486,9 @@ msgstr "Bu əməliyyat üçün icazə qaydası müəyyən edilməyib"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Administrator icazəsi rədd edildi və ya ləğv edildi"
 
+msgid "Invalid sign-in image."
+msgstr "Yanlış giriş şəkli."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistem xidməti root kimi D-Bus ilə aktivləşdirilməlidir"
 
@@ -1636,6 +1626,45 @@ msgstr "Marşrut təsdiqi alınmadı"
 
 msgid "An equivalent route already exists"
 msgstr "Ekvivalent marşrut artıq mövcuddur"
+
+msgid "Invalid account request."
+msgstr "Yanlış hesab sorğusu."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Bu istifadəçi sistemə daxil olub və ya işləyən tapşırıqları var. Əvvəlcə onun iclasını sonlandırın."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Bu hesab dəyişib. Onu yenidən açıb cəhd edin."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Hesab yenilənə bilmədi. İstifadəçi siyahısını yoxlayıb yenidən cəhd edin."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Ev qovluğunu təhlükəsiz köçürmək mümkün deyil. Administratorndan yoxlamağı xahiş edin."
+
+msgid "Another account change is in progress."
+msgstr "Başqa bir hesab dəyişikliyi aparılır."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Şifrəniz dəyişdirilə bilmədi. Cari şifrənizi yoxlayıb yenidən cəhd edin."
+
+msgid "The new password was rejected."
+msgstr "Yeni şifrə qəbul edilmədi."
+
+msgid "That username or home folder already exists."
+msgstr "Belə istifadəçi adı və ya ev qovluğu artıq mövcuddur."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Hesabınızı yığışdıra və öz administrator imtiyazınızdan imtina edə bilməzsiniz."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Giriş edə bilən ən azı bir administrator saxlayın."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "İstifadəçi yığışdırıldı, lakin bəzi fayllar /home/.uflinux-removed/ qovluğunda qaldı."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux-u bu kompüterə quraşdır"

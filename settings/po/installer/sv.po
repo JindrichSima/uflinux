@@ -631,7 +631,6 @@ msgstr "Frånkopplad"
 msgid "Remove"
 msgstr "Ta bort"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -660,7 +659,6 @@ msgstr "Konfigurationen måste vara UTF-8-text"
 msgid "The configuration file is too large"
 msgstr "Konfigurationsfilen är för stor"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -724,7 +722,6 @@ msgstr "Inga Wi-Fi-nätverk hittades"
 msgid "No wired connections"
 msgstr "Inga trådbundna anslutningar"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ytterligare {count} nätverk visas inte"
@@ -733,7 +730,6 @@ msgstr[1] "Ytterligare {count} nätverk visas inte"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentisering"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Anslut till {network}"
 
@@ -755,7 +751,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Anslutning"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -832,7 +827,6 @@ msgstr "Ytterligare rutter…"
 msgid "Forget this connection"
 msgstr "Glöm denna anslutning"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -907,14 +901,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Ta bort rutt"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Inga aktiva rutter för denna gränssnitt."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1110,15 +1102,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ljud är inte tillgängligt"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · begränsad anslutning"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ansluter till {name}"
 
@@ -1128,26 +1117,21 @@ msgstr "Ljud är inte tillgängligt"
 msgid "Sound muted"
 msgstr "Ljud"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volym {volume}%"
 
 msgid "External power"
 msgstr "Extern ström"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteri {percent}% · laddar"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteri {percent}% · urladdning"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteri {percent}% · fulladdat"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteri {percent}% · laddar inte"
 
@@ -1213,6 +1197,9 @@ msgstr "Duplicera en förinställning för att redigera den"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Dela layouten i minst två plattor"
+
+msgid "Could not read local accounts."
+msgstr "Lokala konton kunde inte läsas."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Välj en procentsats mellan 0 och 100"
@@ -1501,6 +1488,9 @@ msgstr "Ingen auktoriseringsregel har definierats för den här åtgärden"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Behörighet som administratör nekad eller avbruten"
 
+msgid "Invalid sign-in image."
+msgstr "Ogiltig bild till inloggningsskärmen."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systemtjänsten måste startas via D-Bus som root"
 
@@ -1640,6 +1630,45 @@ msgstr "Inget kvitto på rutten mottogs"
 
 msgid "An equivalent route already exists"
 msgstr "En motsvarande rutt finns redan"
+
+msgid "Invalid account request."
+msgstr "Ogiltig kontobegäran."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Användaren är inloggad eller har pågående uppgifter. Logga ut användaren först."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Kontot har ändrats. Öppna det igen och försök igen."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Det gick inte att uppdatera kontot. Kontrollera användarlistan och försök igen."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Hemmappen kan inte flyttas på ett säkert sätt. Be en administratör att kontrollera den."
+
+msgid "Another account change is in progress."
+msgstr "En annan kontoförändring pågår."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Det gick inte att byta ditt lösenord. Kontrollera ditt nuvarande lösenord och försök igen."
+
+msgid "The new password was rejected."
+msgstr "Det nya lösenordet avvisades."
+
+msgid "That username or home folder already exists."
+msgstr "Det användarnamnet eller hemmappen finns redan."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Du kan inte ta bort ditt eget konto eller ge upp din egen administratörsbehörighet."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Behåll minst en administratör som kan logga in."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Användaren togs bort, men vissa filer finns kvar i /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Installera UFlinux på denna dator"

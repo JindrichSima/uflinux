@@ -620,7 +620,6 @@ msgstr "جلا شوی"
 msgid "Remove"
 msgstr "ړنګول"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -649,7 +648,6 @@ msgstr "سازونه باید د UTF-8 متن وي"
 msgid "The configuration file is too large"
 msgstr "د سازونې فایل ډېر لوی دی"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -712,7 +710,6 @@ msgstr "هیڅ Wi-Fi شبکې ونه موندل شوې"
 msgid "No wired connections"
 msgstr "هیڅ تار لرونکي اړیکې نشته"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} بله شبکه په لیست کې نشته"
@@ -721,7 +718,6 @@ msgstr[1] "{count} نورې شبکې په لیست کې نشته"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi تصدیق"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "له {network} سره ونښلوه"
 
@@ -742,7 +738,6 @@ msgstr "د خلاصې شبکې لپاره پاسورډ خالي پرېږده. د
 msgid "Connection"
 msgstr "اړیکه"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -818,7 +813,6 @@ msgstr "اضافي لارې…"
 msgid "Forget this connection"
 msgstr "دا نښلونه هېر کړئ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -893,14 +887,12 @@ msgstr "میټریک"
 msgid "Remove route"
 msgstr "لاره لرې کړئ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} د {gateway} له لارې · میټریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "د دې انټرفیس لپاره هیڅ فعالې لارې نشته."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1094,15 +1086,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "غږ شتون نه لري"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · محدود اړیکه"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "له {name} سره نښلېږي"
 
@@ -1112,26 +1101,21 @@ msgstr "غږ شتون نلري"
 msgid "Sound muted"
 msgstr "غږ"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "د غږ کچه {volume}٪"
 
 msgid "External power"
 msgstr "بهرنۍ بریښنا"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "بیټرۍ {percent}٪ · په چارج کېدو"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "بیټرۍ {percent}٪ · په خاليېدو"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "بیټرۍ {percent}٪ · په بشپړ ډول چارҷ شوې"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "بیټرۍ {percent}٪ · نه چارج کیږي"
 
@@ -1197,6 +1181,9 @@ msgstr "د سمولو لپاره د چمتو‌جوړښت کاپي جوړه کړ
 
 msgid "Split the layout into at least two tiles"
 msgstr "ترتیبه لږ تر لږه دوو ټایلونو ووېشئ"
+
+msgid "Could not read local accounts."
+msgstr "ځایی حسابونه ولوستل نه شول."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "له 0 تر 100 پورې سلنه وټاکئ"
@@ -1484,6 +1471,9 @@ msgstr "د دې عملیاتو لپاره د واکمنولو قانون نه د
 msgid "Administrator authorization was denied or canceled"
 msgstr "د مدیریت واکمنول رد شول یا لغوه شول"
 
+msgid "Invalid sign-in image."
+msgstr "د ننوتلو انځور ناسم دی."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "د سیسټم خدمت باید د root په توګه د D-Bus له لارې فعال شي"
 
@@ -1619,6 +1609,45 @@ msgstr "د لارې تائید ترلاسه نه شو"
 
 msgid "An equivalent route already exists"
 msgstr "ورته لار لا دمخه شته"
+
+msgid "Invalid account request."
+msgstr "د حساب غوښتنه ناسمه ده."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "دا کارونکی ننوتلی دی یا روانې دندې لري. لومړی یې له لاسلیک وباسئ."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "دا حساب بدل شوی دی. بیا یې پرانیزئ او هڅه وکړئ."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "حساب تازه نه شو. د کارونکو لیست وګورئ او بیا هڅه وکړئ."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "د کور فولډر په خوندي ډول نه شي انتقالیدای. له مدیر وغواړئ چې و یې وګوري."
+
+msgid "Another account change is in progress."
+msgstr "د حساب بل بدلون پرمخ ځي."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "ستاسو پاسورډ ونه بدلېد. خپل اوسنی پاسورډ وګورئ او بیا هڅه وکړئ."
+
+msgid "The new password was rejected."
+msgstr "نوی پاسورډ ونه منل شو."
+
+msgid "That username or home folder already exists."
+msgstr "دا د کارن نوم یا د کور فولډر لا دمخه شته."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "تاسو نشئ کول خپل حساب ړنګ کړئ یا خپل د مدیر لاسرسی پریږدئ."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "لږ تر لږه داسې یو مدیر وساتئ چې ننوتلی شي."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "کارونکی ړنګ شو، خو ځینې دوتنې په /home/.uflinux-removed/ کې پاتې دي."
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux په دې کمپیوټر کې نصب کړئ"

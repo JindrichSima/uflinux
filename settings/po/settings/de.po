@@ -117,6 +117,33 @@ msgstr "Später"
 msgid "Log out"
 msgstr "Abmelden"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Anmeldebild"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Wählen Sie ein PNG-, JPEG- oder WebP-Bild mit höchstens 32 MiB und 16 Megapixel."
+
+msgid "Save"
+msgstr "_Speichern"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Dieses Bild ist für alle bei lokaler Anmeldung und Moonlight-Anmeldung sichtbar. Eine Kopie wird auf diesem Gerät gespeichert."
+
+msgid "Choose Picture…"
+msgstr "Bild auswählen…"
+
+msgid "Choose wallpaper"
+msgstr "Hintergrundbild wählen"
+
+msgid "Restore default wallpaper"
+msgstr "Standardhintergrundbild wiederherstellen"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Das gespeicherte Bild ist größer als 32 MiB. Wählen Sie ein kleineres Bild."
+
 msgid "Monitor controls"
 msgstr "Monitorsteuerungen"
 
@@ -228,7 +255,6 @@ msgstr "Dieses Profil gehört zu einem anderen Monitor"
 msgid "Restore monitor profile?"
 msgstr "Monitorprofil wiederherstellen?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Vor dem Abbruch der Wiederherstellung wurden {applied} Steuerelemente "
@@ -306,7 +332,6 @@ msgstr "Treiber entfernen und zum Standard-Kernel zurückkehren"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Es wurde keine NVIDIA-Grafikkarte in diesem Rechner erkannt."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -321,7 +346,6 @@ msgstr ""
 "Eine NVIDIA-Grafikkarte wurde erkannt, aber für diesen Computer ist kein "
 "NVIDIA-Treiber verfügbar."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -342,15 +366,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Der Treiber ist installiert. Starten Sie neu, um abzuschließen."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " auf {count} Grafikkarte"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " auf {count} Grafikkarten"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Der NVIDIA-Treiber{version} ist in Verwendung{cards}."
 
@@ -358,11 +379,9 @@ msgid "The driver is installed but its kernel modules are not loaded."
 msgstr ""
 "Der Treiber ist installiert, aber seine Kernel-Module sind nicht geladen."
 
-#, rust-format
 msgid " version {version}"
 msgstr " Version {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Karten, die auf nouveau bleiben müssen: {ids}."
 
@@ -444,11 +463,9 @@ msgstr "Beim nächsten Neustart wird das Menü übersprungen."
 msgid "The boot entries could not be read."
 msgstr "Die Starteinträge konnten nicht gelesen werden."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Eingerichtet: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -456,7 +473,6 @@ msgstr ""
 "Eingerichtet: {state}. Das System läuft weiterhin mit den Absicherungen "
 "{running}; starten Sie neu, um die Änderung anzuwenden."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -527,7 +543,6 @@ msgstr "Netzwerk- und Ersatzserver"
 msgid "No time server is currently configured."
 msgstr "Derzeit ist kein Zeitserver eingerichtet."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -607,9 +622,6 @@ msgstr "Anzeige"
 msgid "Add Picture…"
 msgstr "Bild hinzufügen…"
 
-msgid "Choose wallpaper"
-msgstr "Hintergrundbild wählen"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Wählen Sie ein lokales Bild mit einem lesbaren Dateinamen"
 
@@ -618,9 +630,6 @@ msgstr "Einfarbiger Hintergrund…"
 
 msgid "Solid Color"
 msgstr "Einfarbiger Hintergrund"
-
-msgid "Restore default wallpaper"
-msgstr "Standardhintergrundbild wiederherstellen"
 
 msgid "Hardware"
 msgstr "Hardware"
@@ -666,6 +675,27 @@ msgstr ""
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
 "Das Drucken ist beim Start aktiviert, der Dienst läuft aber derzeit nicht."
+
+msgid "no printers are configured"
+msgstr "es sind keine Drucker konfiguriert"
+
+msgid "1 printer is configured"
+msgstr "1 Drucker ist konfiguriert"
+
+msgid "{count} printers are configured"
+msgstr "{count} Drucker sind konfiguriert"
+
+msgid "no scanners detected"
+msgstr "keine Scanner erkannt"
+
+msgid "1 scanner detected"
+msgstr "1 Scanner erkannt"
+
+msgid "{count} scanners detected"
+msgstr "{count} Scanner erkannt"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Drucken ist aktiviert, {printers}, {scanners}."
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -714,7 +744,6 @@ msgstr "Als Standard festlegen"
 msgid "Remove"
 msgstr "Entfernen"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -736,6 +765,12 @@ msgstr ""
 
 msgid "Network discovery"
 msgstr "Netzwerkerkennung"
+
+msgid "Running"
+msgstr "Läuft"
+
+msgid "Stopped"
+msgstr "Gestoppt"
 
 msgid "Share printers on this network"
 msgstr "Drucker in diesem Netzwerk freigeben"
@@ -840,7 +875,6 @@ msgstr "Paarungsanfragen aktualisieren"
 msgid "Refresh status"
 msgstr "Status aktualisieren"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -863,7 +897,6 @@ msgstr "Moonlight ist aus"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installieren Sie uflinux-rds-moonlight, um Moonlight zu nutzen."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Kopplungsanfrage von {client}"
 
@@ -873,7 +906,6 @@ msgstr "In Moonlight angezeigte PIN"
 msgid "Enter client PIN"
 msgstr "Client-PIN eingeben"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Client {client} widerrufen"
 
@@ -881,7 +913,6 @@ msgid "The Remote Desktop service is not installed on this system."
 msgstr ""
 "Der Dienst für den Fernzugriff ist auf diesem System nicht installiert."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Der Remoteschreibtisch ist aktiv und akzeptiert Verbindungen auf Port {port}."
@@ -985,7 +1016,6 @@ msgstr "RemoteFX erlauben"
 msgid "Hardware acceleration"
 msgstr "Hardwarebeschleunigung"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hardware-Kodierer erkannt: {device}."
 
@@ -1027,7 +1057,6 @@ msgstr "Sitzung beenden"
 msgid "Native client"
 msgstr "Nativer Client"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · verbunden {since}"
 
@@ -1124,7 +1153,6 @@ msgstr "Backend"
 msgid "GPU screen recorder"
 msgstr "GPU-Bildschirmaufnahme"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1208,6 +1236,9 @@ msgstr "Dadurch werden Ihre eigenen Layouts entfernt."
 msgid "Restore"
 msgstr "Wiederherstellen"
 
+msgid "{layout} options"
+msgstr "{layout}-Optionen"
+
 msgid "Move earlier"
 msgstr "Früher anordnen"
 
@@ -1257,11 +1288,170 @@ msgstr "Position (%)"
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-msgid "Save"
-msgstr "_Speichern"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Layouts geändert. Editor erneut öffnen."
+
+msgid "My Account"
+msgstr "Mein Konto"
+
+msgid "Manage"
+msgstr "Verwalten"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Andere Benutzer"
+
+msgid "Add User"
+msgstr "Benutzer hinzufügen"
+
+msgid "Sign-in screen"
+msgstr "Anmeldebildschirm"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Gilt für alle bei lokaler Anmeldung und Moonlight-Anmeldung. Beim Entsperren wird weiterhin der aktuelle Benutzer angezeigt."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Benutzerkonten auf dem Anmeldebildschirm ausblenden"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "No local profile"
+msgstr "Kein lokales Profil"
+
+msgid "This session is not using a local user account."
+msgstr "Diese Sitzung verwendet kein lokales Benutzerkonto."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Fügen Sie einen Benutzer hinzu, damit die Person einen eigenen Desktop und eigene Dateien erhält."
+
+msgid "Edit Profile"
+msgstr "Profil bearbeiten"
+
+msgid "Full name and account type"
+msgstr "Vollständiger Name und Kontotyp"
+
+msgid "Change Password"
+msgstr "Passwort ändern"
+
+msgid "Manage User"
+msgstr "Benutzer verwalten"
+
+msgid "Create User"
+msgstr "Benutzer anlegen"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Vollständiger Name"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Account type"
+msgstr "Kontotyp"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Administratoren können Software installieren, Benutzer verwalten und Systemeinstellungen ändern."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Standardbenutzer können Apps verwenden und ihre eigenen Dateien und Einstellungen verwalten."
+
+msgid "Reset Password"
+msgstr "Passwort zurücksetzen"
+
+msgid "Remove User…"
+msgstr "Benutzer entfernen…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Verwenden Sie bis zu 31 Kleinbuchstaben, Ziffern, Unterstriche oder Bindestriche. Beginnen Sie mit einem Buchstaben oder Unterstrich."
+
+msgid "That username is already taken."
+msgstr "Dieser Benutzername ist bereits vergeben."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Benutzer entfernen"
+
+msgid "Delete home folder"
+msgstr "Persönlichen Ordner löschen"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Lassen Sie dies deaktiviert, damit Dateien in /home/.uflinux-removed/ erhalten bleiben und von einem Administrator wiederhergestellt werden können."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Geben Sie einen Namen mit bis zu 128 Zeichen ohne Kommas oder Doppelpunkte ein."
+
+msgid "Use at least eight characters for your password."
+msgstr "Verwenden Sie mindestens acht Zeichen für Ihr Passwort."
+
+msgid "Current password"
+msgstr "Aktuelles Passwort"
+
+msgid "New password"
+msgstr "Neues Passwort"
+
+msgid "Repeat password"
+msgstr "Passwort wiederholen"
+
+msgid "Enter your current password."
+msgstr "Geben Sie Ihr aktuelles Passwort ein."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Verwenden Sie 8 bis 1024 Zeichen ohne Doppelpunkte oder Zeilenumbrüche."
+
+msgid "Passwords do not match."
+msgstr "Die Passwörter stimmen nicht überein."
+
+msgid "The current password is too long."
+msgstr "Das aktuelle Passwort ist zu lang."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Wenn {user} entfernt wird, wird auch der persönliche Ordner mit allem Inhalt endgültig gelöscht."
+
+msgid "Permanently delete these files?"
+msgstr "Diese Dateien endgültig löschen?"
+
+msgid "Delete Files"
+msgstr "Dateien löschen"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "Ein Administrator kann die Dateien aus {path} wiederherstellen."
+
+msgid "User removed"
+msgstr "Benutzer entfernt"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "User created."
+msgstr "Benutzer angelegt."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Konto aktualisiert. Die neue Rolle wird beim nächsten Anmelden wirksam."
+
+msgid "Account updated."
+msgstr "Konto aktualisiert."
+
+msgid "Password changed."
+msgstr "Passwort geändert."
+
+msgid "User removed."
+msgstr "Der Benutzer wurde entfernt."
+
+msgid "Could not contact the account service."
+msgstr "Der Kontendienst konnte nicht erreicht werden."
 
 msgid "No Results"
 msgstr "Keine Ergebnisse"
@@ -1429,9 +1619,6 @@ msgstr "Leerlauf"
 msgid "Printing"
 msgstr "Drucken"
 
-msgid "Stopped"
-msgstr "Gestoppt"
-
 msgid "Unknown"
 msgstr "Unbekannt"
 
@@ -1569,7 +1756,6 @@ msgstr "Keine D-Bus-Benutzersitzung verfügbar"
 msgid "Applications could not be loaded"
 msgstr "Anwendungen konnten nicht geladen werden"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Die Einstellungen konnten nicht geöffnet werden: {error}"
 
@@ -1579,6 +1765,9 @@ msgstr "Authentifizierung erforderlich"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Anmelden"
+
+msgid "Continue"
+msgstr "Fortfahren"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1632,6 +1821,9 @@ msgstr "Benachrichtigung verwerfen"
 msgid "Expand"
 msgstr "Ausklappen"
 
+msgid "Collapse"
+msgstr "Einklappen"
+
 msgid "Mute banners from this app"
 msgstr "Banner dieser App stumm schalten"
 
@@ -1644,7 +1836,6 @@ msgstr "Anwendungen suchen"
 msgid "Show 1 hidden icon"
 msgstr "1 verstecktes Symbol anzeigen"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} versteckte Symbole anzeigen"
 
@@ -1654,7 +1845,6 @@ msgstr "Die Starter der Taskleiste konnten nicht gespeichert werden"
 msgid "Application unavailable"
 msgstr "Anwendung nicht verfügbar"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} wurde nicht gefunden. Klicken Sie mit der rechten Maustaste auf das "
@@ -1668,6 +1858,12 @@ msgstr "Neues Fenster"
 
 msgid "Activate"
 msgstr "Aktivieren"
+
+msgid "Unpin from taskbar"
+msgstr "Von Taskleiste lösen"
+
+msgid "Pin to taskbar"
+msgstr "An Taskleiste anheften"
 
 msgid "Close all windows"
 msgstr "Alle Fenster schließen"
@@ -1699,7 +1895,6 @@ msgstr "Bluetooth aus"
 msgid "Bluetooth on"
 msgstr "Bluetooth an"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} verbunden"
 
@@ -1725,7 +1920,6 @@ msgstr "Aufnahme pausieren"
 msgid "Starting…"
 msgstr "Starten…"
 
-#, rust-format
 msgid "Software  {time}"
 msgstr "Software  {time}"
 
@@ -1777,6 +1971,9 @@ msgstr "Standardanwendungen"
 
 msgid "Language & Region"
 msgstr "Sprache & Region"
+
+msgid "Users"
+msgstr "Benutzer"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1837,7 +2034,6 @@ msgstr ""
 "Der Einstellungsdienst konnte nicht starten. Prüfen Sie den D-Bus der "
 "Sitzung und das Dienstpaket."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr ""
 "Der Autorisierungsagent des Schreibtischs konnte nicht gestartet werden: "
@@ -1999,11 +2195,9 @@ msgstr "Funk aus · Flugmodus prüfen"
 msgid "No devices connected"
 msgstr "Keine Geräte verbunden"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Verbunden · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} Gerät verbunden"
@@ -2018,7 +2212,6 @@ msgstr "Empfang stoppen"
 msgid "Receive Files"
 msgstr "Dateien empfangen"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Kopplung mit {device}"
 
@@ -2098,7 +2291,6 @@ msgstr "Titel und Vorschau"
 msgid "Show"
 msgstr "Anzeigen"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Gerätemodul · {module}"
 
@@ -2132,7 +2324,6 @@ msgstr "Gerät vergessen"
 msgid "Send via Bluetooth"
 msgstr "Über Bluetooth senden"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Gekoppeltes Gerät für {count} Datei(en) auswählen"
 
@@ -2196,7 +2387,6 @@ msgstr "Koppeln"
 msgid "Presets"
 msgstr "Voreinstellungen"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Zuletzt verbunden · {time}"
 
@@ -2369,7 +2559,6 @@ msgstr "Helligkeit"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Kein steuerbares Hintergrundlicht oder kein DDC/CI-Bildschirm erkannt."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2489,7 +2678,6 @@ msgstr "Verbindung fehlgeschlagen"
 msgid "Disconnected"
 msgstr "Getrennt"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2515,7 +2703,6 @@ msgstr "Die Konfiguration muss UTF-8-Text sein"
 msgid "The configuration file is too large"
 msgstr "Die Konfigurationsdatei ist zu groß"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2574,7 +2761,6 @@ msgstr "Keine WLAN-Netzwerke gefunden"
 msgid "No wired connections"
 msgstr "Keine kabelgebundenen Verbindungen"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} weiteres Netzwerk ist nicht aufgelistet"
@@ -2583,7 +2769,6 @@ msgstr[1] "{count} weitere Netzwerke sind nicht aufgelistet"
 msgid "Wi-Fi authentication"
 msgstr "WLAN-Authentifizierung"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Mit {network} verbinden"
 
@@ -2609,7 +2794,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Verbindung"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2686,7 +2870,6 @@ msgstr "Zusätzliche Routen…"
 msgid "Forget this connection"
 msgstr "Diese Verbindung vergessen"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2766,14 +2949,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Route entfernen"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} über {gateway} · Metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Keine aktiven Routen für diese Schnittstelle."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3137,6 +3318,18 @@ msgstr "Manuelles Datum und Uhrzeit"
 
 msgid "clock calendar set time"
 msgstr "Uhr Kalender Zeit einstellen"
+
+msgid "edit profile password change name"
+msgstr "profil bearbeiten passwort ändern name"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "verwalten hinzufügen entfernen benutzer konten administrator standard rolle"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "anmeldung privatsphäre konten ausblenden benutzername sperrbildschirm Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "anmeldung hintergrundbilder bilder anmeldebildschirm"
 
 msgid "theme dark light color scheme"
 msgstr "Thema Dunkel Hell Farbschema"
@@ -3523,12 +3716,6 @@ msgstr "Anwendungen suchen …"
 msgid "New window"
 msgstr "Neues Fenster"
 
-msgid "Unpin from taskbar"
-msgstr "Von Taskleiste lösen"
-
-msgid "Pin to taskbar"
-msgstr "An Taskleiste anheften"
-
 msgid "Open containing folder"
 msgstr "Enthaltenden Ordner öffnen"
 
@@ -3610,6 +3797,50 @@ msgstr "Sitzungsverwaltung nicht verfügbar"
 
 msgid "Action could not be completed"
 msgstr "Aktion konnte nicht abgeschlossen werden"
+
+msgid "Checking…"
+msgstr "Wird überprüft…"
+
+msgid "Sign in"
+msgstr "Anmelden"
+
+msgid "Preview only"
+msgstr "Nur Vorschau"
+
+msgid "Could not unlock. Try again."
+msgstr "Entsperren fehlgeschlagen. Bitte erneut versuchen."
+
+msgid "Could not sign in. Try again."
+msgstr "Anmeldung fehlgeschlagen. Bitte erneut versuchen."
+
+msgid "Switch user"
+msgstr "Benutzer wechseln"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Gesperrt"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Anderer Benutzer"
+
+msgid "Power action unavailable"
+msgstr "Energieaktion nicht verfügbar"
+
+msgid "Welcome"
+msgstr "Willkommen"
+
+msgid "Wi-Fi password"
+msgstr "WLAN-Passwort"
+
+msgid "Connection failed. Try again."
+msgstr "Verbindung fehlgeschlagen. Bitte erneut versuchen."
+
+msgid "Wired"
+msgstr "Kabelgebunden"
+
+msgid "Secured"
+msgstr "Gesichert"
 
 msgid "Bass Up"
 msgstr "Mehr Bass"
@@ -4780,15 +5011,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN ist nicht verfügbar"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · eingeschränkte Verbindung"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Verbindung mit {name} wird hergestellt"
 
@@ -4799,23 +5027,18 @@ msgstr "Audio nicht verfügbar"
 msgid "Sound muted"
 msgstr "Audio"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Lautstärke {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akku {percent}% · wird geladen"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akku {percent}% · wird entladen"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akku {percent}% · vollständig geladen"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akku {percent}% · lädt nicht"
 
@@ -4881,6 +5104,9 @@ msgstr "Duplizieren Sie eine Vorgabe, um sie zu bearbeiten"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Teilen Sie das Layout in mindestens zwei Kacheln"
+
+msgid "Could not read local accounts."
+msgstr "Lokale Konten konnten nicht gelesen werden."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Wählen Sie einen Prozentsatz von 0 bis 100"
@@ -5180,6 +5406,9 @@ msgstr "Für diesen Vorgang ist keine Autorisierungsregel definiert"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Ein Administrator wurde angefragt oder die Anfrage wurde abgebrochen"
 
+msgid "Invalid sign-in image."
+msgstr "Ungültiges Anmeldebild."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Der Systemdienst muss über D-Bus als root aktiviert werden"
 
@@ -5315,6 +5544,45 @@ msgstr "Keine Routen-Bestätigung empfangen"
 msgid "An equivalent route already exists"
 msgstr "Eine gleichwertige Route existiert bereits"
 
+msgid "Invalid account request."
+msgstr "Ungültige Kontenanfrage."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Dieser Benutzer ist angemeldet oder hat laufende Aufgaben. Melden Sie ihn zuerst ab."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Das Konto hat sich geändert. Öffnen Sie es erneut und versuchen Sie es noch einmal."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Das Konto konnte nicht aktualisiert werden. Überprüfen Sie die Benutzerliste und versuchen Sie es erneut."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Der persönliche Ordner kann nicht sicher verschoben werden. Bitten Sie einen Administrator, ihn zu prüfen."
+
+msgid "Another account change is in progress."
+msgstr "Eine andere Kontenänderung ist bereits im Gange."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Ihr Passwort konnte nicht geändert werden. Überprüfen Sie Ihr aktuelles Passwort und versuchen Sie es erneut."
+
+msgid "The new password was rejected."
+msgstr "Das neue Passwort wurde abgelehnt."
+
+msgid "That username or home folder already exists."
+msgstr "Dieser Benutzername oder persönliche Ordner existiert bereits."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Sie können Ihr eigenes Konto nicht entfernen und Ihre Administratorrechte nicht abgeben."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Behalten Sie mindestens einen Administrator, der sich anmelden kann."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Der Benutzer wurde entfernt, aber einige Dateien verbleiben in /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinux-Netzwerk, Anzeigen, Ton und Einstellungen verwalten"
 
@@ -5338,6 +5606,24 @@ msgid "Authentication is required to change power-button settings"
 msgstr ""
 "Authentifizierung ist erforderlich, um die Einstellungen der Ein-/"
 "Ausschalttaste zu ändern"
+
+msgid "Manage local user accounts"
+msgstr "Lokale Benutzerkonten verwalten"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Zur Verwaltung lokaler Benutzerkonten ist die Bestätigung eines Administrators erforderlich"
+
+msgid "Change the sign-in background"
+msgstr "Anmeldebild ändern"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Zur Änderung des Anmeldebilds ist die Bestätigung eines Administrators erforderlich"
+
+msgid "Change sign-in screen privacy"
+msgstr "Privatsphäre-Einstellungen des Anmeldebildschirms ändern"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Zum Ändern der Privatsphäre-Einstellungen des Anmeldebildschirms ist eine Authentifizierung erforderlich"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

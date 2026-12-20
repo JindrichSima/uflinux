@@ -121,6 +121,33 @@ msgstr "Més endavant"
 msgid "Log out"
 msgstr "Ix"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Fons de la pantalla d'inici de sessió"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Tria una imatge PNG, JPEG o WebP de fins a 32 MiB i 16 megapíxels."
+
+msgid "Save"
+msgstr "De_sa"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Tothom pot veure aquesta imatge a l'inici de sessió local i de Moonlight. Se'n desa una còpia en aquest dispositiu."
+
+msgid "Choose Picture…"
+msgstr "Tria una imatge…"
+
+msgid "Choose wallpaper"
+msgstr "Tria el fons de pantalla"
+
+msgid "Restore default wallpaper"
+msgstr "Restaura el fons de pantalla predeterminat"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "La imatge desada supera 32 MiB. Tria una imatge més petita."
+
 msgid "Monitor controls"
 msgstr "Controls del monitor"
 
@@ -232,7 +259,6 @@ msgstr "Aquest perfil és per a un altre monitor"
 msgid "Restore monitor profile?"
 msgstr "Restaurar el perfil del monitor?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "S'han aplicat {applied} controls abans que la restauració s'aturés. {error}"
@@ -310,7 +336,6 @@ msgstr "Suprimeix el controlador i torna al nucli original"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "No s'ha detectat cap targeta gràfica NVIDIA en aquest equip."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -325,7 +350,6 @@ msgstr ""
 "S'ha detectat una targeta gràfica NVIDIA, però no hi ha cap controlador "
 "NVIDIA publicat per a aquest ordinador."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -346,15 +370,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "El controlador està instal·lat. Torna a iniciar per acabar."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " a {count} targeta gràfica"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " a {count} targetes gràfiques"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "El controlador NVIDIA{version} és en ús{cards}."
 
@@ -363,11 +384,9 @@ msgstr ""
 "El controlador està instal·lat, però els seus mòduls de nucli no s'han "
 "carregat."
 
-#, rust-format
 msgid " version {version}"
 msgstr " versió {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Targetes que han de continuar a nouveau: {ids}."
 
@@ -450,11 +469,9 @@ msgstr "El proper reinici ignorarà el menú."
 msgid "The boot entries could not be read."
 msgstr "No s'han pogut llegir les entrades d'arrencada."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Configurat: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -462,7 +479,6 @@ msgstr ""
 "Configurat: {state}. El sistema encara s'executa amb les solucions "
 "provisionals {running}; reinicieu-lo per aplicar el canvi."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
@@ -535,7 +551,6 @@ msgstr "Servidors de xarxa i de reserva"
 msgid "No time server is currently configured."
 msgstr "Ara mateix no hi ha cap servidor d'hora configurat."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -616,9 +631,6 @@ msgstr "Pantalla"
 msgid "Add Picture…"
 msgstr "Afegeix una imatge…"
 
-msgid "Choose wallpaper"
-msgstr "Tria el fons de pantalla"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Tria una imatge local amb un nom de fitxer llegible"
 
@@ -627,9 +639,6 @@ msgstr "Color sòlid…"
 
 msgid "Solid Color"
 msgstr "Color sòlid"
-
-msgid "Restore default wallpaper"
-msgstr "Restaura el fons de pantalla predeterminat"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Hardware"
@@ -680,6 +689,27 @@ msgstr ""
 "La impressió s'activa a l'arrencada, però el servei no s'està executant ara "
 "mateix."
 
+msgid "no printers are configured"
+msgstr "no hi ha cap impressora configurada"
+
+msgid "1 printer is configured"
+msgstr "1 impressora configurada"
+
+msgid "{count} printers are configured"
+msgstr "Hi ha {count} impressores configurades"
+
+msgid "no scanners detected"
+msgstr "no s'ha detectat cap escàner"
+
+msgid "1 scanner detected"
+msgstr "1 escàner detectat"
+
+msgid "{count} scanners detected"
+msgstr "S'han detectat {count} escàners"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "La impressió està activada, {printers}, {scanners}."
+
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
 "Document Scanner shortcut take effect at the next sign-in."
@@ -728,7 +758,6 @@ msgstr "Fes-la predeterminada"
 msgid "Remove"
 msgstr "Suprimeix"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -750,6 +779,12 @@ msgstr "Troba impressores properes i comparteix les teves en aquesta xarxa."
 # Matched against installed GNOME translation catalogs.
 msgid "Network discovery"
 msgstr "Descobriment de la xarxa"
+
+msgid "Running"
+msgstr "En execució"
+
+msgid "Stopped"
+msgstr "Aturat"
 
 msgid "Share printers on this network"
 msgstr "Comparteix les impressores en aquesta xarxa"
@@ -858,7 +893,6 @@ msgstr "Actualitza les sol·licituds d'aparellament"
 msgid "Refresh status"
 msgstr "Actualitzar estat"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -881,7 +915,6 @@ msgstr "El Moonlight està apagat"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Instal·la uflinux-rds-moonlight per fer servir Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Sol·licitud d’associació de {client}"
 
@@ -891,14 +924,12 @@ msgstr "PIN mostrat a Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN del client Enter"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Revoca el client {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "El servei d’escriptori remot no està instal·lat en aquest sistema."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "L'escriptori remot és actiu, accepta connexions al port {port}."
 
@@ -1003,7 +1034,6 @@ msgstr "Permet RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Acceleració per maquinari"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "S'ha detectat un codificador de maquinari: {device}."
 
@@ -1046,7 +1076,6 @@ msgstr "Finalitza la sessió"
 msgid "Native client"
 msgstr "Client natiu"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · connectat {since}"
 
@@ -1147,7 +1176,6 @@ msgstr "Motor"
 msgid "GPU screen recorder"
 msgstr "Enregistrador de pantalla amb GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1232,6 +1260,9 @@ msgstr "Això eliminarà les vostres disposicions personalitzades."
 msgid "Restore"
 msgstr "Restaura"
 
+msgid "{layout} options"
+msgstr "Opcions de {layout}"
+
 msgid "Move earlier"
 msgstr "Mou abans"
 
@@ -1282,11 +1313,171 @@ msgstr "Posició (%)"
 msgid "Reset"
 msgstr "Reinicia"
 
-msgid "Save"
-msgstr "De_sa"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "S'han modificat les disposicions. Reobriu aquest editor."
+
+msgid "My Account"
+msgstr "El meu compte"
+
+msgid "Manage"
+msgstr "Gestiona"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Altres usuaris"
+
+msgid "Add User"
+msgstr "Afegeix un usuari"
+
+msgid "Sign-in screen"
+msgstr "Pantalla d'inici de sessió"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "S'aplica a l'inici de sessió local i de Moonlight per a tothom. El desbloqueig continua mostrant l'usuari actual."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Amaga els comptes d'usuari a la pantalla d'inici de sessió"
+
+msgid "Administrator"
+msgstr "Administrador"
+
+msgid "Standard"
+msgstr "Estàndard"
+
+msgid "No local profile"
+msgstr "Sense perfil local"
+
+msgid "This session is not using a local user account."
+msgstr "Aquesta sessió no utilitza un compte d'usuari local."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Afegeix un usuari perquè algú tingui el seu propi escriptori i fitxers."
+
+msgid "Edit Profile"
+msgstr "Edita el perfil"
+
+msgid "Full name and account type"
+msgstr "Nom complet i tipus de compte"
+
+msgid "Change Password"
+msgstr "Canvia la contrasenya"
+
+msgid "Manage User"
+msgstr "Gestiona l'usuari"
+
+msgid "Create User"
+msgstr "Crea un usuari"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Nom complet"
+
+msgid "Username"
+msgstr "Nom d'usuari"
+
+msgid "Account type"
+msgstr "Tipus de compte"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Els administradors poden instal·lar programari, gestionar usuaris i canviar els paràmetres del sistema."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Els usuaris estàndard poden utilitzar aplicacions i gestionar els seus propis fitxers i preferències."
+
+msgid "Reset Password"
+msgstr "Restableix la contrasenya"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User…"
+msgstr "Suprimeix l'usuari…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Fes servir fins a 31 lletres minúscules, números, subratllats o guions. Comença amb una lletra o un subratllat."
+
+msgid "That username is already taken."
+msgstr "Aquest nom d'usuari ja està en ús."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Suprimeix l'usuari"
+
+msgid "Delete home folder"
+msgstr "Suprimeix la carpeta d'inici"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Deixa-ho desactivat per conservar els fitxers a /home/.uflinux-removed/ perquè un administrador els recuperi."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Introdueix un nom de fins a 128 caràcters sense comes ni dos punts."
+
+msgid "Use at least eight characters for your password."
+msgstr "Fes servir almenys vuit caràcters per a la contrasenya."
+
+msgid "Current password"
+msgstr "Contrasenya actual"
+
+msgid "New password"
+msgstr "Contrasenya nova"
+
+msgid "Repeat password"
+msgstr "Repeteix la contrasenya"
+
+msgid "Enter your current password."
+msgstr "Introdueix la contrasenya actual."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Fes servir entre 8 i 1024 caràcters sense dos punts ni salts de línia."
+
+msgid "Passwords do not match."
+msgstr "Les contrasenyes no coincideixen."
+
+msgid "The current password is too long."
+msgstr "La contrasenya actual és massa llarga."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Si se suprimeix {user}, també se suprimiran definitivament la seva carpeta d'inici i tot el seu contingut."
+
+msgid "Permanently delete these files?"
+msgstr "Vols suprimir definitivament aquests fitxers?"
+
+msgid "Delete Files"
+msgstr "Suprimeix els fitxers"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "Un administrador pot recuperar els fitxers des de {path}."
+
+msgid "User removed"
+msgstr "Usuari suprimit"
+
+msgid "Done"
+msgstr "Fet"
+
+msgid "User created."
+msgstr "S'ha creat l'usuari."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "El compte s'ha actualitzat. El nou rol s'aplicarà en el següent inici de sessió."
+
+msgid "Account updated."
+msgstr "El compte s'ha actualitzat."
+
+msgid "Password changed."
+msgstr "S'ha canviat la contrasenya."
+
+msgid "User removed."
+msgstr "L'usuari s'ha suprimit."
+
+msgid "Could not contact the account service."
+msgstr "No s'ha pogut contactar amb el servei de comptes."
 
 msgid "No Results"
 msgstr "Sense resultats"
@@ -1453,9 +1644,6 @@ msgstr "Inactiu"
 msgid "Printing"
 msgstr "Imprimint"
 
-msgid "Stopped"
-msgstr "Aturat"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Desconegut"
@@ -1595,7 +1783,6 @@ msgstr "No hi ha cap sessió D-Bus d'usuari disponible"
 msgid "Applications could not be loaded"
 msgstr "No s'han pogut carregar les aplicacions"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "No s'ha pogut obrir Configuració: {error}"
 
@@ -1606,6 +1793,9 @@ msgstr "Cal autenticació"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Autentica"
+
+msgid "Continue"
+msgstr "Continua"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1659,6 +1849,9 @@ msgstr "Descarta la notificació"
 msgid "Expand"
 msgstr "Expandeix"
 
+msgid "Collapse"
+msgstr "Replega"
+
 msgid "Mute banners from this app"
 msgstr "Silencia les bandes d'aquesta aplicació"
 
@@ -1671,7 +1864,6 @@ msgstr "Cerca aplicacions"
 msgid "Show 1 hidden icon"
 msgstr "Mostra 1 icona amagada"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Mostra {count} icones amagades"
 
@@ -1681,7 +1873,6 @@ msgstr "No s'han pogut desar els iniciadors de la barra de tasques"
 msgid "Application unavailable"
 msgstr "Aplicació no disponible"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "No s'ha trobat {id}. Feu clic dret a la seva icona per desenganxar-la."
 
@@ -1693,6 +1884,12 @@ msgstr "Finestra nova"
 
 msgid "Activate"
 msgstr "Activa"
+
+msgid "Unpin from taskbar"
+msgstr "Desenganxa de la barra de tasques"
+
+msgid "Pin to taskbar"
+msgstr "Enganxa a la barra de tasques"
 
 msgid "Close all windows"
 msgstr "Tanca totes les finestres"
@@ -1724,7 +1921,6 @@ msgstr "Bluetooth desactivat"
 msgid "Bluetooth on"
 msgstr "Bluetooth activat"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} connectats"
 
@@ -1751,7 +1947,6 @@ msgid "Starting…"
 msgstr "Iniciant…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "Programari  {time}"
 
@@ -1805,6 +2000,9 @@ msgstr "Aplicacions per defecte"
 
 msgid "Language & Region"
 msgstr "Idioma i regió"
+
+msgid "Users"
+msgstr "Usuaris"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1866,7 +2064,6 @@ msgstr ""
 "El servei de configuració no s’ha pogut iniciar. Comproveu el D-Bus de la "
 "sessió i el paquet del servei."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "No s'ha pogut iniciar l'agent d'autorització de l'escriptori: {error}"
 
@@ -2026,11 +2223,9 @@ msgstr "Radio desactivat · comprova el mode avió"
 msgid "No devices connected"
 msgstr "No hi ha dispositius connectats"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Connectat · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} dispositiu connectat"
@@ -2046,7 +2241,6 @@ msgstr "Atura la recepció"
 msgid "Receive Files"
 msgstr "Rebre fitxers"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Emparellant amb {device}"
 
@@ -2125,7 +2319,6 @@ msgstr "Títol i previsualització"
 msgid "Show"
 msgstr "Mostra"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Mòdul del dispositiu · {module}"
 
@@ -2160,7 +2353,6 @@ msgstr "Oblida el dispositiu"
 msgid "Send via Bluetooth"
 msgstr "Envia mitjançant Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Trieu un dispositiu associat per a {count} fitxer(s)"
 
@@ -2224,7 +2416,6 @@ msgstr "Aparella"
 msgid "Presets"
 msgstr "Preestablerts"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Última connexió · {time}"
 
@@ -2397,7 +2588,6 @@ msgstr "Brillantor"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "No s'ha detectat cap llum de fons controlable ni cap pantalla DDC/CI."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2517,7 +2707,6 @@ msgstr "Ha fallat la connexió"
 msgid "Disconnected"
 msgstr "Desconnectat"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2543,7 +2732,6 @@ msgstr "La configuració ha de ser text UTF-8"
 msgid "The configuration file is too large"
 msgstr "El fitxer de configuració és massa gran"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2602,7 +2790,6 @@ msgstr "No s'han trobat xarxes Wi-Fi"
 msgid "No wired connections"
 msgstr "No hi ha connexions cablejades"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} xarxa més no es llista"
@@ -2612,7 +2799,6 @@ msgstr[2] "{count} xarxes més no es listen"
 msgid "Wi-Fi authentication"
 msgstr "Autenticació Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Connectiu a {network}"
 
@@ -2639,7 +2825,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Connexió"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2717,7 +2902,6 @@ msgstr "Rutes addicionals…"
 msgid "Forget this connection"
 msgstr "Obvia aquesta connexió"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2795,14 +2979,12 @@ msgstr "Mètrica"
 msgid "Remove route"
 msgstr "Suprimeix la ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · mètrica {metric}"
 
 msgid "No active routes for this interface."
 msgstr "No hi ha rutes actives per a aquesta interfície."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3168,6 +3350,18 @@ msgstr "Data i hora manuals"
 
 msgid "clock calendar set time"
 msgstr "rellotge calendari establir l'hora"
+
+msgid "edit profile password change name"
+msgstr "perfil contrasenya canviar nom edició"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "gestiona afegeix suprimeix comptes d'usuari administrador estàndard rol"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "inici de sessió privadesa amaga comptes nom d'usuari pantalla de bloqueig Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "inici sessió fons d'escriptori imatges pantalla de benvinguda"
 
 msgid "theme dark light color scheme"
 msgstr "tema fosc clar esquema de colors"
@@ -3557,12 +3751,6 @@ msgstr "Cerca aplicacions…"
 msgid "New window"
 msgstr "Finestra nova"
 
-msgid "Unpin from taskbar"
-msgstr "Desenganxa de la barra de tasques"
-
-msgid "Pin to taskbar"
-msgstr "Enganxa a la barra de tasques"
-
 msgid "Open containing folder"
 msgstr "Obre la carpeta que conté"
 
@@ -3642,6 +3830,51 @@ msgstr "El gestor de sessions no està disponible"
 
 msgid "Action could not be completed"
 msgstr "No s'ha pogut completar l'acció"
+
+msgid "Checking…"
+msgstr "S'està comprovant…"
+
+msgid "Sign in"
+msgstr "Inicia la sessió"
+
+msgid "Preview only"
+msgstr "Només previsualització"
+
+msgid "Could not unlock. Try again."
+msgstr "No s'ha pogut desbloquejar. Torna-ho a provar."
+
+msgid "Could not sign in. Try again."
+msgstr "No s'ha pogut iniciar sessió. Torna-ho a provar."
+
+msgid "Switch user"
+msgstr "Canvia d'usuari"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Blocat"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Un altre usuari"
+
+msgid "Power action unavailable"
+msgstr "Acció d'energia no disponible"
+
+msgid "Welcome"
+msgstr "Benvingut/da"
+
+msgid "Wi-Fi password"
+msgstr "Contrasenya del Wi-Fi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "La connexió ha fallat. Torna-ho a provar."
+
+msgid "Wired"
+msgstr "Per cable"
+
+msgid "Secured"
+msgstr "Protegit"
 
 msgid "Bass Up"
 msgstr "Greus amunt"
@@ -4382,10 +4615,13 @@ msgid "Output management ended"
 msgstr "La gestió de la sortida s'ha acabat"
 
 msgid "The display driver rejected this mode, scale or VRR setting"
-msgstr "El controlador de pantalla ha rebutjat aquest mode, escala o configuració VRR"
+msgstr ""
+"El controlador de pantalla ha rebutjat aquest mode, escala o configuració VRR"
 
 msgid "Displays changed while applying; refresh and try again"
-msgstr "Les pantalles han canviat mentre s'aplicaven els canvis; actualitzeu i torneu-ho a provar"
+msgstr ""
+"Les pantalles han canviat mentre s'aplicaven els canvis; actualitzeu i "
+"torneu-ho a provar"
 
 msgid "The NVIDIA helper reported an unreadable state"
 msgstr "L'ajudant d'NVIDIA ha informat d'un estat illegible"
@@ -4505,7 +4741,9 @@ msgstr "Estat de NVIDIA no vàlid"
 msgid ""
 "External-display brightness is unavailable. An active local session and DDC/"
 "CI support are required."
-msgstr "La brillantor de la pantalla externa no és disponible. Cal una sessió local activa i compatibilitat amb DDC/CI."
+msgstr ""
+"La brillantor de la pantalla externa no és disponible. Cal una sessió local "
+"activa i compatibilitat amb DDC/CI."
 
 msgid "Invalid boot state"
 msgstr "Estat d'arrencada no vàlid"
@@ -4532,7 +4770,8 @@ msgid "Pila supports SDR output only"
 msgstr "Pila només admet la sortida SDR"
 
 msgid "The requesting application closed; the display change was reverted"
-msgstr "L'aplicació sol·licitant s'ha tancat; el canvi de pantalla s'ha revertit"
+msgstr ""
+"L'aplicació sol·licitant s'ha tancat; el canvi de pantalla s'ha revertit"
 
 msgid "Output management disappeared"
 msgstr "La gestió de sortides ha desaparegut"
@@ -4779,7 +5018,9 @@ msgid "Invalid ConnMan connection list"
 msgstr "Llista de connexions de ConnMan no vàlida"
 
 msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
-msgstr "No hi ha cap dispositiu Wi-Fi disponible. Comproveu l'interruptor físic o el microprogramari."
+msgstr ""
+"No hi ha cap dispositiu Wi-Fi disponible. Comproveu l'interruptor físic o el "
+"microprogramari."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Activeu el Wi-Fi abans de cercar"
@@ -4823,15 +5064,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "La VPN no està disponible"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · connectivitat limitada"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "S'està connectant a {name}"
 
@@ -4842,23 +5080,18 @@ msgstr "L'àudio no és disponible"
 msgid "Sound muted"
 msgstr "So"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · s'està carregant"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · s'està descarregant"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · carregada del tot"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · no es carrega"
 
@@ -4925,6 +5158,9 @@ msgstr "Dupliqueu un preajust per editar-lo"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Dividiu la disposició en almenys dos mosaics"
+
+msgid "Could not read local accounts."
+msgstr "No s'han pogut llegir els comptes locals."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Trieu un percentatge de 0 a 100"
@@ -5057,10 +5293,13 @@ msgid "Boot configuration is busy"
 msgstr "La configuració d'arrencada està ocupada"
 
 msgid "The boot partition could not be found, or it is mounted read-only"
-msgstr "No s'ha trobat la partició d'arrencada, o està muntada en només lectura"
+msgstr ""
+"No s'ha trobat la partició d'arrencada, o està muntada en només lectura"
 
 msgid "The boot entries disagree about the mitigation setting"
-msgstr "Les entrades d'arrencada no coincideixen pel que fa a la configuració de mitigació"
+msgstr ""
+"Les entrades d'arrencada no coincideixen pel que fa a la configuració de "
+"mitigació"
 
 msgid "The boot entries do not mention CPU mitigations"
 msgstr "Les entrades d'arrencada no mencionen les mitigacions de la CPU"
@@ -5069,13 +5308,16 @@ msgid "The running kernel was started without a mitigation setting"
 msgstr "El nucli en execució s'ha iniciat sense cap opció de mitigació"
 
 msgid "The boot entries disagree about the boot menu"
-msgstr "Les entrades d'arrencada no coincideixen pel que fa al menú d'arrencada"
+msgstr ""
+"Les entrades d'arrencada no coincideixen pel que fa al menú d'arrencada"
 
 msgid "The boot entries were written before the menu could be hidden"
-msgstr "Les entrades d'arrencada es van escriure abans que es pogués ocultar el menú"
+msgstr ""
+"Les entrades d'arrencada es van escriure abans que es pogués ocultar el menú"
 
 msgid "The boot entries do not record a boot menu setting"
-msgstr "Les entrades d'arrencada no registren cap configuració del menú d'arrencada"
+msgstr ""
+"Les entrades d'arrencada no registren cap configuració del menú d'arrencada"
 
 msgid "No boot entries were found on the boot partition"
 msgstr "No s'ha trobat cap entrada d'arrencada a la partició d'arrencada"
@@ -5122,7 +5364,9 @@ msgstr "El monitor ha retornat un interval de lluminositat no vàlid"
 msgid ""
 "The monitor did not return a complete capabilities list. Common controls are "
 "checked directly."
-msgstr "El monitor no ha tornat una llista completa de capacitats. Els controls habituals es comproven directament."
+msgstr ""
+"El monitor no ha tornat una llista completa de capacitats. Els controls "
+"habituals es comproven directament."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "El monitor no exposa un control editable per a aquesta funcionalitat"
@@ -5213,6 +5457,9 @@ msgstr "No hi ha cap regla d'autorització definida per a aquesta operació"
 
 msgid "Administrator authorization was denied or canceled"
 msgstr "S'ha denegat o cancel·lat l'autorització d'administrador"
+
+msgid "Invalid sign-in image."
+msgstr "La imatge d'inici de sessió no és vàlida."
 
 msgid "The system service must be D-Bus activated as root"
 msgstr "El servei del sistema s'ha d'activar per D-Bus com a root"
@@ -5347,6 +5594,45 @@ msgstr "No s'ha rebut cap confirmació de la ruta"
 msgid "An equivalent route already exists"
 msgstr "Ja existeix una ruta equivalent"
 
+msgid "Invalid account request."
+msgstr "La sol·licitud de compte no és vàlida."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Aquest usuari té la sessió oberta o tasques en execució. Tanca-li la sessió primer."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Aquest compte ha canviat. Torna'l a obrir i prova-ho de nou."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "No s'ha pogut actualitzar el compte. Comprova la llista d'usuaris i torna-ho a provar."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "La carpeta d'inici no es pot moure de manera segura. Demana a un administrador que la comprovi."
+
+msgid "Another account change is in progress."
+msgstr "S'està realitzant un altre canvi de compte."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "No s'ha pogut canviar la contrasenya. Comprova la contrasenya actual i torna-ho a provar."
+
+msgid "The new password was rejected."
+msgstr "S'ha rebutjat la contrasenya nova."
+
+msgid "That username or home folder already exists."
+msgstr "Aquest nom d'usuari o carpeta d'inici ja existeix."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "No pots suprimir el teu compte ni renunciar als teus propis permisos d'administrador."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Mantén almenys un administrador que pugui iniciar sessió."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "L'usuari s'ha suprimit, però alguns fitxers romanen a /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Gestiona la xarxa, les pantalles, el so i les preferències de UFlinux"
 
@@ -5368,6 +5654,24 @@ msgstr "Configura el comportament del botó físic d'enceniment"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "Cal autenticació per canviar la configuració del botó d'enceniment"
+
+msgid "Manage local user accounts"
+msgstr "Gestiona els comptes d'usuari locals"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Cal l'aprovació d'un administrador per gestionar els comptes d'usuari locals"
+
+msgid "Change the sign-in background"
+msgstr "Canvia el fons de la pantalla d'inici de sessió"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Cal l'aprovació d'un administrador per canviar el fons de la pantalla d'inici de sessió"
+
+msgid "Change sign-in screen privacy"
+msgstr "Canvia la privadesa de la pantalla d'inici de sessió"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Cal autenticar-se per canviar la privadesa de la pantalla d'inici de sessió"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

@@ -632,7 +632,6 @@ msgstr "Đã ngắt kết nối"
 msgid "Remove"
 msgstr "Xóa"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -661,7 +660,6 @@ msgstr "Cấu hình phải là văn bản UTF-8"
 msgid "The configuration file is too large"
 msgstr "Tệp cấu hình quá lớn"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -722,7 +720,6 @@ msgstr "Không tìm thấy mạng Wi-Fi nào"
 msgid "No wired connections"
 msgstr "Không có kết nối có dây"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Còn {count} mạng khác không được liệt kê"
@@ -730,7 +727,6 @@ msgstr[0] "Còn {count} mạng khác không được liệt kê"
 msgid "Wi-Fi authentication"
 msgstr "Xác thực Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Kết nối đến {network}"
 
@@ -751,7 +747,6 @@ msgstr "Để trống mật khẩu cho mạng mở. Tên mạng chính xác là 
 msgid "Connection"
 msgstr "Kết nối"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -827,7 +822,6 @@ msgstr "Tuyến đường bổ sung…"
 msgid "Forget this connection"
 msgstr "Quên kết nối này"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,14 +896,12 @@ msgstr "Metric"
 msgid "Remove route"
 msgstr "Xóa tuyến đường"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} qua {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Không có tuyến đường hoạt động nào cho giao diện này."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1104,15 +1096,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Âm thanh không khả dụng"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · kết nối bị giới hạn"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Đang kết nối với {name}"
 
@@ -1122,26 +1111,21 @@ msgstr "Âm thanh không khả dụng"
 msgid "Sound muted"
 msgstr "Âm thanh"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Âm lượng {volume}%"
 
 msgid "External power"
 msgstr "Nguồn điện bên ngoài"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pin {percent}% · đang sạc"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pin {percent}% · đang xả"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pin {percent}% · đã sạc đầy"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pin {percent}% · không sạc"
 
@@ -1207,6 +1191,9 @@ msgstr "Hãy nhân bản một cấu hình sẵn để chỉnh sửa"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Hãy chia bố cục thành ít nhất hai ô"
+
+msgid "Could not read local accounts."
+msgstr "Không thể đọc tài khoản cục bộ."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Hãy chọn tỷ lệ phần trăm từ 0 đến 100"
@@ -1494,6 +1481,9 @@ msgstr "Chưa có quy tắc ủy quyền nào được định nghĩa cho thao t
 msgid "Administrator authorization was denied or canceled"
 msgstr "Quyền ủy quyền quản trị đã bị từ chối hoặc hủy"
 
+msgid "Invalid sign-in image."
+msgstr "Ảnh đăng nhập không hợp lệ."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Dịch vụ hệ thống phải được kích hoạt qua D-Bus với quyền root"
 
@@ -1631,6 +1621,45 @@ msgstr "Không nhận được xác nhận định tuyến"
 
 msgid "An equivalent route already exists"
 msgstr "Đã tồn tại một định tuyến tương đương"
+
+msgid "Invalid account request."
+msgstr "Yêu cầu tài khoản không hợp lệ."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Người dùng này đang đăng nhập hoặc có tác vụ đang chạy. Hãy đăng xuất họ trước."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Tài khoản này đã thay đổi. Hãy mở lại và thử lại."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Không thể cập nhật tài khoản. Hãy kiểm tra danh sách người dùng và thử lại."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Không thể di chuyển thư mục riêng một cách an toàn. Hãy nhờ quản trị viên kiểm tra."
+
+msgid "Another account change is in progress."
+msgstr "Một thay đổi tài khoản khác đang được thực hiện."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Không thể đổi mật khẩu. Hãy kiểm tra mật khẩu hiện tại và thử lại."
+
+msgid "The new password was rejected."
+msgstr "Mật khẩu mới bị từ chối."
+
+msgid "That username or home folder already exists."
+msgstr "Tên người dùng hoặc thư mục riêng này đã tồn tại."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Bạn không thể xóa tài khoản của mình hoặc từ bỏ quyền quản trị viên của chính mình."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Hãy giữ lại ít nhất một quản trị viên có thể đăng nhập."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Đã xóa người dùng, nhưng vẫn còn một số tập tin trong /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Cài đặt UFlinux trên máy tính này"

@@ -622,7 +622,6 @@ msgstr "מנותק"
 msgid "Remove"
 msgstr "הסרה"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -650,7 +649,6 @@ msgstr "ההגדרות חייבות להיות טקסט UTF-8"
 msgid "The configuration file is too large"
 msgstr "קובץ ההגדרות גדול מדי"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -711,7 +709,6 @@ msgstr "לא נמצאו רשתות Wi-Fi"
 msgid "No wired connections"
 msgstr "אין חיבורים כבולים"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "עוד {count} רשת אינה מופיעה ברשימה"
@@ -721,7 +718,6 @@ msgstr[2] "עוד {count} רשתות אינן מופיעות ברשימה"
 msgid "Wi-Fi authentication"
 msgstr "אימות Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "התחברות ל{network}"
 
@@ -742,7 +738,6 @@ msgstr "השאירו את הסיסמה ריקה עבור רשת פתוחה. נד
 msgid "Connection"
 msgstr "חיבור"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -819,7 +814,6 @@ msgstr "מסלולים נוספים…"
 msgid "Forget this connection"
 msgstr "שכחה של חיבור זה"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -894,14 +888,12 @@ msgstr "מטרי"
 msgid "Remove route"
 msgstr "הסרת מסלול"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} דרך {gateway} · מדד {metric}"
 
 msgid "No active routes for this interface."
 msgstr "אין מסלולים פעילים לממשק זה."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1092,15 +1084,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "השמע אינו זמין"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · קישוריות מוגבלת"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "מתחבר אל {name}"
 
@@ -1110,26 +1099,21 @@ msgstr "השמע אינו זמין"
 msgid "Sound muted"
 msgstr "צליל"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "עצמת קול {volume}٪"
 
 msgid "External power"
 msgstr "הזנה חיצונית"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "סוללה {percent}٪ · בטעינה"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "סוללה {percent}٪ · בפריקה"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "סוללה {percent}٪ · טעונה במלואה"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "סוללה {percent}٪ · לא נטענת"
 
@@ -1195,6 +1179,9 @@ msgstr "יש לשכפל תבנית מוכנה כדי לערוך אותה"
 
 msgid "Split the layout into at least two tiles"
 msgstr "יש לפצל את הפריסה לשני אריחים לפחות"
+
+msgid "Could not read local accounts."
+msgstr "לא ניתן לקרוא את החשבונות המקומיים."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "יש לבחור אחוז מ־0 עד 100"
@@ -1480,6 +1467,9 @@ msgstr "לא מוגדר כלל הרשאה עבור פעולה זו"
 msgid "Administrator authorization was denied or canceled"
 msgstr "הרשאת המנהל נדחתה או בוטלה"
 
+msgid "Invalid sign-in image."
+msgstr "תמונת כניסה בלתי־תקינה."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "שירות המערכת חייב להיות מופעל ב־D-Bus כ־root"
 
@@ -1614,6 +1604,45 @@ msgstr "לא התקבל אישור מסלול"
 
 msgid "An equivalent route already exists"
 msgstr "מסלול מקביל כבר קיים"
+
+msgid "Invalid account request."
+msgstr "בקשת חשבון בלתי־תקינה."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "משתמש זה מחובר או שיש לו משימות פועלות. יש לנתק אותו תחילה."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "החשבון הזה השתנה. יש לפתוח אותו מחדש ולנסות שוב."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "לא ניתן לעדכן את החשבון. נא לבדוק את רשימת המשתמשים ולנסות שוב."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "לא ניתן להעביר את תיקיית הבית באופן בטוח. יש לבקש ממנהל לבדוק אותה."
+
+msgid "Another account change is in progress."
+msgstr "שינוי חשבון אחר כבר מתבצע."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "לא ניתן לשנות את הססמה שלך. נא לבדוק את הססמה הנוכחית ולנסות שוב."
+
+msgid "The new password was rejected."
+msgstr "הססמה החדשה נדחתה."
+
+msgid "That username or home folder already exists."
+msgstr "שם המשתמש או תיקיית הבית האלה כבר קיימים."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "לא ניתן להסיר את החשבון שלך או לוותר על הרשאות הניהול שלך."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "יש לשמור על לפחות מנהל אחד שיכול להיכנס למערכת."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "המשתמש הוסר, אך חלק מהקבצים נותרו ב־/home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "התקנת UFlinux במחשב זה"

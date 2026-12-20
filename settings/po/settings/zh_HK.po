@@ -115,6 +115,33 @@ msgstr "稍後"
 msgid "Log out"
 msgstr "登出"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "登入背景"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "請選擇大小不超過 32 MiB、1600 萬像素的 PNG、JPEG 或 WebP 圖片。"
+
+msgid "Save"
+msgstr "儲存(_S)"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "所有人在本機與 Moonlight 登入時都能看到這張圖片。此裝置上會儲存一份複本。"
+
+msgid "Choose Picture…"
+msgstr "選擇圖片…"
+
+msgid "Choose wallpaper"
+msgstr "選擇桌布"
+
+msgid "Restore default wallpaper"
+msgstr "恢復預設桌布"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "儲存的圖片超過 32 MiB。請選擇較小的圖片。"
+
 msgid "Monitor controls"
 msgstr "顯示器控制"
 
@@ -224,7 +251,6 @@ msgstr "此設定檔適用於其他監視器"
 msgid "Restore monitor profile?"
 msgstr "還原監視器設定檔？"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "還原停止前已套用 {applied} 個控件。{error}"
 
@@ -296,7 +322,6 @@ msgstr "移除驅動程式並改回原有核心"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "未在此電腦上檢測到 NVIDIA 顯示卡。"
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -307,7 +332,6 @@ msgid ""
 "this computer."
 msgstr "偵測到 NVIDIA 顯示卡，但沒有為此電腦發佈 NVIDIA 驅動程式。"
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -326,26 +350,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "驅動程式已安裝。重新開機即可完成。"
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " 在 {count} 張顯示卡上"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " 在 {count} 張顯示卡上"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA 驅動程式{version}使用中{cards}。"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "驅動程式已安裝，但其核心模組尚未載入。"
 
-#, rust-format
 msgid " version {version}"
 msgstr " 版本 {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " 必須留在 nouveau 上的顯示卡：{ids}。"
 
@@ -420,17 +439,14 @@ msgstr "下次重新開機時會跳過選單。"
 msgid "The boot entries could not be read."
 msgstr "無法讀取開機項目。"
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "已設定：{state}。{detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
 msgstr "已設定：{state}。系統仍以 {running} 變通方法執行；重新開機以套用變更。"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "已設定：{state}。系統正以 {running} 變通方法執行。"
@@ -501,7 +517,6 @@ msgstr "網路與備援伺服器"
 msgid "No time server is currently configured."
 msgstr "目前未設定時間伺服器。"
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -579,9 +594,6 @@ msgstr "顯示"
 msgid "Add Picture…"
 msgstr "新增圖片…"
 
-msgid "Choose wallpaper"
-msgstr "選擇桌布"
-
 msgid "Choose a local image with a readable file name"
 msgstr "選擇檔名可讀取的本機影像"
 
@@ -590,9 +602,6 @@ msgstr "純色…"
 
 msgid "Solid Color"
 msgstr "純色"
-
-msgid "Restore default wallpaper"
-msgstr "恢復預設桌布"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Hardware"
@@ -638,6 +647,27 @@ msgstr "列印已關閉。沒有列印服務在執行，也沒有開啟任何通
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "列印會在開機時啟用，但服務目前未執行。"
+
+msgid "no printers are configured"
+msgstr "未設定任何印表機"
+
+msgid "1 printer is configured"
+msgstr "已設定 1 台印表機"
+
+msgid "{count} printers are configured"
+msgstr "已設定 {count} 台印表機"
+
+msgid "no scanners detected"
+msgstr "未偵測到任何掃描器"
+
+msgid "1 scanner detected"
+msgstr "偵測到 1 台掃描器"
+
+msgid "{count} scanners detected"
+msgstr "偵測到 {count} 台掃描器"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "列印功能已開啟，{printers}，{scanners}。"
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -685,7 +715,6 @@ msgstr "設為預設"
 msgid "Remove"
 msgstr "移除"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -706,6 +735,12 @@ msgstr "查詢附近的印表機，並在此網路上共享您的印表機。"
 # Matched against installed GNOME translation catalogs.
 msgid "Network discovery"
 msgstr "網路探索"
+
+msgid "Running"
+msgstr "執行中"
+
+msgid "Stopped"
+msgstr "已停止"
 
 msgid "Share printers on this network"
 msgstr "在此網路上共享印表機"
@@ -809,7 +844,6 @@ msgstr "重新整理配對請求"
 msgid "Refresh status"
 msgstr "重新整理狀態"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -833,7 +867,6 @@ msgstr "Moonlight 已關閉"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "安裝 uflinux-rds-moonlight 以使用 Moonlight。"
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "來自 {client} 的配對要求"
 
@@ -843,14 +876,12 @@ msgstr "Moonlight 中顯示的 PIN 碼"
 msgid "Enter client PIN"
 msgstr "輸入用戶端的 PIN"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "撤銷用戶端 {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "此系統未安裝遠端桌面服務。"
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "遠端桌面已開啟，正在通訊埠 {port} 接受連線。"
 
@@ -945,7 +976,6 @@ msgstr "允許 RemoteFX"
 msgid "Hardware acceleration"
 msgstr "硬體加速"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "偵測到硬體編碼器: {device}."
 
@@ -984,7 +1014,6 @@ msgstr "結束會話"
 msgid "Native client"
 msgstr "原生用戶端"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · 已連線 {since}"
 
@@ -1076,7 +1105,6 @@ msgstr "後端"
 msgid "GPU screen recorder"
 msgstr "GPU 螢幕錄製"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1155,6 +1183,9 @@ msgstr "這會移除您自訂的佈局。"
 msgid "Restore"
 msgstr "恢復"
 
+msgid "{layout} options"
+msgstr "{layout} 選項"
+
 msgid "Move earlier"
 msgstr "往前移"
 
@@ -1203,11 +1234,169 @@ msgstr "位置（%）"
 msgid "Reset"
 msgstr "重設"
 
-msgid "Save"
-msgstr "儲存(_S)"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "佈局已更改。請重新開啟此編輯器。"
+
+msgid "My Account"
+msgstr "我的帳號"
+
+msgid "Manage"
+msgstr "管理"
+
+msgid "Other users"
+msgstr "其他使用者"
+
+msgid "Add User"
+msgstr "加入使用者"
+
+msgid "Sign-in screen"
+msgstr "登入畫面"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "適用於所有人的本機與 Moonlight 登入。解鎖時仍會顯示目前的使用者。"
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "在登入畫面隱藏使用者帳號"
+
+msgid "Administrator"
+msgstr "管理員"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "No local profile"
+msgstr "無本機設定檔"
+
+msgid "This session is not using a local user account."
+msgstr "此工作階段未使用本機使用者帳號。"
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "加入使用者，讓對方擁有自己的桌面與檔案。"
+
+msgid "Edit Profile"
+msgstr "編輯資料"
+
+msgid "Full name and account type"
+msgstr "全名與帳號類型"
+
+msgid "Change Password"
+msgstr "變更密碼"
+
+msgid "Manage User"
+msgstr "管理使用者"
+
+msgid "Create User"
+msgstr "建立使用者"
+
+msgid "Full name"
+msgstr "全名"
+
+msgid "Username"
+msgstr "使用者名稱"
+
+msgid "Account type"
+msgstr "帳號類型"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "管理員可以安裝軟體、管理使用者並變更系統設定。"
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "標準使用者可以使用應用程式，並管理自己的檔案與偏好設定。"
+
+msgid "Reset Password"
+msgstr "重設密碼"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User…"
+msgstr "移除使用者…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "請使用不超過 31 個小寫英文字母、數字、底線或連字號，並以字母或底線開頭。"
+
+msgid "That username is already taken."
+msgstr "該使用者名稱已有人使用。"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "移除使用者"
+
+msgid "Delete home folder"
+msgstr "刪除家目錄"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "保持關閉可將檔案保留在 /home/.uflinux-removed/，供管理員還原。"
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "請輸入不超過 128 個字元、不含逗號或冒號的名稱。"
+
+msgid "Use at least eight characters for your password."
+msgstr "密碼請至少使用八個字元。"
+
+msgid "Current password"
+msgstr "目前密碼"
+
+msgid "New password"
+msgstr "新密碼"
+
+msgid "Repeat password"
+msgstr "再次輸入密碼"
+
+msgid "Enter your current password."
+msgstr "請輸入您目前的密碼。"
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "請使用 8 到 1024 個字元，不含冒號或換行。"
+
+msgid "Passwords do not match."
+msgstr "密碼不一致。"
+
+msgid "The current password is too long."
+msgstr "目前的密碼太長。"
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "移除 {user} 也會永久刪除其家目錄及其中的所有內容。"
+
+msgid "Permanently delete these files?"
+msgstr "要永久刪除這些檔案嗎？"
+
+msgid "Delete Files"
+msgstr "刪除檔案"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "管理員可以從 {path} 還原這些檔案。"
+
+msgid "User removed"
+msgstr "使用者已移除"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "User created."
+msgstr "使用者已建立。"
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "帳號已更新。新的角色會在下次登入時生效。"
+
+msgid "Account updated."
+msgstr "帳號已更新。"
+
+msgid "Password changed."
+msgstr "密碼已變更。"
+
+msgid "User removed."
+msgstr "使用者已移除。"
+
+msgid "Could not contact the account service."
+msgstr "無法連線到帳號服務。"
 
 msgid "No Results"
 msgstr "無結果"
@@ -1371,9 +1560,6 @@ msgstr "空閒"
 msgid "Printing"
 msgstr "列印"
 
-msgid "Stopped"
-msgstr "已停止"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "不明"
@@ -1515,7 +1701,6 @@ msgstr "沒有使用者 D-Bus 工作階段可用"
 msgid "Applications could not be loaded"
 msgstr "無法載入應用程式"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "無法開啟「設定」：{error}"
 
@@ -1526,6 +1711,9 @@ msgstr "要求核對"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "核對"
+
+msgid "Continue"
+msgstr "繼續"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr "桌面無法為此會話註冊 polkit 代理程式。"
@@ -1573,6 +1761,9 @@ msgstr "關閉通知"
 msgid "Expand"
 msgstr "擴展"
 
+msgid "Collapse"
+msgstr "收合"
+
 msgid "Mute banners from this app"
 msgstr "靜音此應用程式的通知橫幅"
 
@@ -1585,7 +1776,6 @@ msgstr "搜尋應用程式"
 msgid "Show 1 hidden icon"
 msgstr "顯示 1 個隱藏圖示"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "顯示 {count} 個隱藏圖示"
 
@@ -1595,7 +1785,6 @@ msgstr "無法儲存工作列啟動器"
 msgid "Application unavailable"
 msgstr "應用程式無法使用"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "找不到 {id}。右鍵點擊其圖示即可取消釘選。"
 
@@ -1607,6 +1796,12 @@ msgstr "新增視窗"
 
 msgid "Activate"
 msgstr "啟用"
+
+msgid "Unpin from taskbar"
+msgstr "從工作列取消固定"
+
+msgid "Pin to taskbar"
+msgstr "固定至工作列"
 
 msgid "Close all windows"
 msgstr "關閉所有視窗"
@@ -1641,7 +1836,6 @@ msgstr "Bluetooth 已關閉"
 msgid "Bluetooth on"
 msgstr "Bluetooth 已開啟"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · 已連線 {count}"
 
@@ -1668,7 +1862,6 @@ msgid "Starting…"
 msgstr "正在啟動…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "軟體編碼  {time}"
 
@@ -1722,6 +1915,9 @@ msgstr "預設應用程式"
 
 msgid "Language & Region"
 msgstr "語言和區域"
+
+msgid "Users"
+msgstr "使用者"
 
 msgid "Appearance"
 msgstr "外觀"
@@ -1777,7 +1973,6 @@ msgid ""
 "package."
 msgstr "無法啟動設定服務。請檢查會話 D-Bus 和服務套件。"
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "無法啟動桌面授權代理程式：{error}"
 
@@ -1936,11 +2131,9 @@ msgstr "無線電已關閉 · 請檢查飛航模式"
 msgid "No devices connected"
 msgstr "沒有已連線的裝置"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "已連接 · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "已連接 {count} 部裝置"
@@ -1954,7 +2147,6 @@ msgstr "停止接收"
 msgid "Receive Files"
 msgstr "接收檔案"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "正在與 {device} 配對"
 
@@ -2026,7 +2218,6 @@ msgstr "標題與預覽"
 msgid "Show"
 msgstr "顯示"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "裝置模組 · {module}"
 
@@ -2059,7 +2250,6 @@ msgstr "將該裝置遺忘"
 msgid "Send via Bluetooth"
 msgstr "透過 Bluetooth 傳送"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "為 {count} 個檔案選擇已配對的裝置"
 
@@ -2123,7 +2313,6 @@ msgstr "配對"
 msgid "Presets"
 msgstr "預設"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "上次連線 · {time}"
 
@@ -2292,7 +2481,6 @@ msgstr "亮度"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "未偵測到可控制背光或 DDC/CI 顯示器。"
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2400,7 +2588,6 @@ msgstr "連線失敗"
 msgid "Disconnected"
 msgstr "已斷開"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2425,7 +2612,6 @@ msgstr "設定必須是 UTF-8 文字"
 msgid "The configuration file is too large"
 msgstr "設定檔過大"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2480,7 +2666,6 @@ msgstr "未找到 Wi-Fi 網路"
 msgid "No wired connections"
 msgstr "沒有有線連線"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 個網路未列入清單"
@@ -2488,7 +2673,6 @@ msgstr[0] "另有 {count} 個網路未列入清單"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身分驗證"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "連線到 {network}"
 
@@ -2513,7 +2697,6 @@ msgstr "若是開放網路，請將密碼欄位留空。網路名稱必須完全
 msgid "Connection"
 msgstr "連線"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2589,7 +2772,6 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘記此連線"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2664,14 +2846,12 @@ msgstr "躍點數"
 msgid "Remove route"
 msgstr "移除路由"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 經由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此介面沒有活動路由。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3021,6 +3201,18 @@ msgstr "手動日期和時間"
 
 msgid "clock calendar set time"
 msgstr "時鐘 日曆 設定時間"
+
+msgid "edit profile password change name"
+msgstr "編輯 資料 密碼 變更 名稱"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "管理 加入 移除 使用者 帳號 管理員 標準 角色"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "登入 隱私 隱藏 帳號 使用者名稱 鎖定畫面 Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "登入 桌布 圖片 登入畫面"
 
 msgid "theme dark light color scheme"
 msgstr "主題 深色 淺色 配色方案"
@@ -3405,12 +3597,6 @@ msgstr "搜尋應用程式…"
 msgid "New window"
 msgstr "新視窗"
 
-msgid "Unpin from taskbar"
-msgstr "從工作列取消固定"
-
-msgid "Pin to taskbar"
-msgstr "固定至工作列"
-
 msgid "Open containing folder"
 msgstr "開啟所在資料夾"
 
@@ -3490,6 +3676,50 @@ msgstr "會話管理器不可用"
 
 msgid "Action could not be completed"
 msgstr "無法完成操作"
+
+msgid "Checking…"
+msgstr "正在驗證…"
+
+msgid "Sign in"
+msgstr "登入"
+
+msgid "Preview only"
+msgstr "僅供預覽"
+
+msgid "Could not unlock. Try again."
+msgstr "無法解鎖。請再試一次。"
+
+msgid "Could not sign in. Try again."
+msgstr "無法登入。請再試一次。"
+
+msgid "Switch user"
+msgstr "切換使用者"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "已鎖定"
+
+msgid "Other user"
+msgstr "其他使用者"
+
+msgid "Power action unavailable"
+msgstr "電源操作無法使用"
+
+msgid "Welcome"
+msgstr "歡迎"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi 密碼"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "連線失敗。請再試一次。"
+
+msgid "Wired"
+msgstr "有線網路"
+
+msgid "Secured"
+msgstr "已保護"
 
 msgid "Bass Up"
 msgstr "低音調高"
@@ -4668,15 +4898,12 @@ msgstr "找不到隱藏網路。請確認其名稱、訊號與無線網路狀態
 msgid "VPN is unavailable"
 msgstr "VPN 無法使用"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 連線受限"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "正在連線到 {name}"
 
@@ -4687,23 +4914,18 @@ msgstr "音訊無法使用"
 msgid "Sound muted"
 msgstr "音效"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "電池 {percent}% · 正在充電"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "電池 {percent}% · 正在放電"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "電池 {percent}% · 已充飽"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "電池 {percent}% · 未在充電"
 
@@ -4770,6 +4992,9 @@ msgstr "請複製預設值後再編輯"
 
 msgid "Split the layout into at least two tiles"
 msgstr "請將版面配置至少分成兩個磁磚"
+
+msgid "Could not read local accounts."
+msgstr "無法讀取本機帳號。"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "請選擇 0 到 100 之間的百分比"
@@ -5055,6 +5280,9 @@ msgstr "此操作未定義授權規則"
 msgid "Administrator authorization was denied or canceled"
 msgstr "管理員授權遭拒絕或已取消"
 
+msgid "Invalid sign-in image."
+msgstr "無效的登入畫面圖片。"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "系統服務必須以 root 身分經 D-Bus 啟動"
 
@@ -5183,6 +5411,45 @@ msgstr "未收到路由確認"
 msgid "An equivalent route already exists"
 msgstr "已存在等效的路由"
 
+msgid "Invalid account request."
+msgstr "無效的帳號要求。"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "此使用者已登入或有執行中的工作。請先將其登出。"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "此帳號已變更。請重新開啟後再試一次。"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "無法更新帳號。請檢查使用者清單，然後再試一次。"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "無法安全地移動家目錄。請管理員檢查。"
+
+msgid "Another account change is in progress."
+msgstr "正在進行另一項帳號變更。"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "無法變更您的密碼。請檢查目前的密碼，然後再試一次。"
+
+msgid "The new password was rejected."
+msgstr "新密碼遭到拒絕。"
+
+msgid "That username or home folder already exists."
+msgstr "該使用者名稱或家目錄已存在。"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "您無法移除自己的帳號，也不能放棄自己的管理員權限。"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "請至少保留一個可以登入的管理員。"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "已移除使用者，但 /home/.uflinux-removed/ 中仍有部分檔案。"
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "管理 UFlinux 網路、顯示、聲音和偏好設定"
 
@@ -5204,6 +5471,24 @@ msgstr "配置物理電源按鈕行為"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "更改電源按鈕設定需要身分驗證"
+
+msgid "Manage local user accounts"
+msgstr "管理本機使用者帳號"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "管理本機使用者帳號需要管理員核准"
+
+msgid "Change the sign-in background"
+msgstr "變更登入背景"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "變更登入背景需要管理員核准"
+
+msgid "Change sign-in screen privacy"
+msgstr "變更登入畫面隱私"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "變更登入畫面的隱私設定需要驗證身分"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

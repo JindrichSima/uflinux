@@ -612,7 +612,6 @@ msgstr "ተለያየ"
 msgid "Remove"
 msgstr "አስወግድ (_R)"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -639,7 +638,6 @@ msgstr "ቅንብሩ UTF-8 ጽሑፍ መሆን አለበት"
 msgid "The configuration file is too large"
 msgstr "የቅንብር ፋይሉ በጣም ትልቅ ነው"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -700,7 +698,6 @@ msgstr "ምንም Wi-Fi ኔትወርኮች አልተገኙም"
 msgid "No wired connections"
 msgstr "የሽቦ ግንኙነቶች የሉም"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ተጨማሪ {count} ኔትወርክ አልተካተተም"
@@ -709,7 +706,6 @@ msgstr[1] "ተጨማሪ {count} ኔትወርኮች አልተካተቱም"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ማረጋገጫ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "ከ{network} ጋር ተገናኝ"
 
@@ -730,7 +726,6 @@ msgstr "ለክፍት ኔትወርክ የይለፍ ቃሉን ባዶ አትተው�
 msgid "Connection"
 msgstr "ግንኙነት"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -805,7 +800,6 @@ msgstr "ተጨማሪ መንገዶች…"
 msgid "Forget this connection"
 msgstr "ይህን ግንኙነት ርህራሄ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -880,14 +874,12 @@ msgstr "ሜትሪክ"
 msgid "Remove route"
 msgstr "መንገድ ያስወግድ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} በ{gateway} በኩል · መለኪያ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ለዚህ በይነገጽ ንቁ መንገዶች የሉም።"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1077,15 +1069,12 @@ msgstr "የተደበቀ ኔትወርክ አልተገኘም። ስሙን፣ ም�
 msgid "VPN is unavailable"
 msgstr "ኦዲዮ አይገኝም"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · የተገደበ ግንኙነት"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "ከ{name} ጋር በመገናኘት ላይ"
 
@@ -1095,26 +1084,21 @@ msgstr "ኦዲዮ አይገኝም"
 msgid "Sound muted"
 msgstr "ድምፅ"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ድምጽ {volume}%"
 
 msgid "External power"
 msgstr "ውጫዊ ኃይል"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ባትሪ {percent}% · በመሙላት ላይ"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ባትሪ {percent}% · በመውጣት ላይ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ባትሪ {percent}% · ሙሉ በሙሉ ተሞልቷል"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ባትሪ {percent}% · አይሞላም"
 
@@ -1180,6 +1164,9 @@ msgstr "አንድን ቅድመ ቅንብር ለማስተካከል ይባዙት"
 
 msgid "Split the layout into at least two tiles"
 msgstr "ዕቅዱን ወደ ቢያንስ ሁለት ታይሎች ይክፈሉ"
+
+msgid "Could not read local accounts."
+msgstr "የአካባቢ መለያዎችን ማንበብ አልተሳካም።"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "ከ0 እስከ 100 የሚሆን መቶኛ ይምረጡ"
@@ -1465,6 +1452,9 @@ msgstr "ለዚህ ተግባር ፍቃድ ደንብ አልተወሰነም"
 msgid "Administrator authorization was denied or canceled"
 msgstr "የአስተዳዳሪ ፍቃድ ተከልክሏል ወይም ተሰርዟል"
 
+msgid "Invalid sign-in image."
+msgstr "ልክ ያልሆነ የመግቢያ ምስል።"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "የስርዓቱ አገልግሎት እንደ root በD-Bus መነቃቃት አለበት"
 
@@ -1598,6 +1588,45 @@ msgstr "የመንገድ መቀበል መረጃ አልተሰጠም"
 
 msgid "An equivalent route already exists"
 msgstr "እኩል የሆነ መንገድ ቀድሞ አለ"
+
+msgid "Invalid account request."
+msgstr "ልክ ያልሆነ የመለያ ጥያቄ።"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "ይህ ተጠቃሚ ገብቷል ወይም በሂደት ላይ ያሉ ተግባራት አሉት። መጀመሪያ ያስወጡት።"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "ይህ መለያ ተቀይሯል። እንደገና ክፈቱትና ይሞክሩ።"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "መለያውን ማዘመን አልተሳካም። የተጠቃሚዎችን ዝርዝር ፈትለው እንደገና ይሞክሩ።"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "የመኖሪያ አቃጪውን በደህና ማዛወር አልተቻለም። አስተዳዳሪ እንዲፈትሸው ይጠይቁ።"
+
+msgid "Another account change is in progress."
+msgstr "ሌላ የመለያ ለውጥ በሂደት ላይ ነው።"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "የእርስዎ የይለፍ ቃል መቀየር አልተሳካም። የአሁኑን የይለፍ ቃል ፈትሰው እንደገና ይሞክሩ።"
+
+msgid "The new password was rejected."
+msgstr "አዲሱ የይለፍ ቃል ተመልሷል።"
+
+msgid "That username or home folder already exists."
+msgstr "ይህ የተጠቃሚ ስም ወይም መኖሪያ አቃጪ ቀድሞ አለ።"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "መለያዎን ማስወገድ ወይም የራስዎን የአስተዳዳሪ ችሎታ መልቀቅ አይችሉም።"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "መግባት የሚችል ቢያንስ አንድ አስተዳዳሪ ይኑር።"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "ተጠቃሚው ተወግዷል፣ ግን አንዳንድ ፋይሎች በ/home/.uflinux-removed/ ውስጥ ቀርተዋል።"
 
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux በ"

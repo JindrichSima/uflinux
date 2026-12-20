@@ -638,7 +638,6 @@ msgstr "接続解除済み"
 msgid "Remove"
 msgstr "削除"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -667,7 +666,6 @@ msgstr "設定は UTF-8 テキストである必要があります"
 msgid "The configuration file is too large"
 msgstr "設定ファイルが大きすぎます"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -731,7 +729,6 @@ msgstr "Wi-Fiネットワークが見つかりません"
 msgid "No wired connections"
 msgstr "有線接続がありません"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ほか {count} 件のネットワークは一覧に表示されていません"
@@ -739,7 +736,6 @@ msgstr[0] "ほか {count} 件のネットワークは一覧に表示されてい
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 認証"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} に接続"
 
@@ -762,7 +758,6 @@ msgstr ""
 msgid "Connection"
 msgstr "接続"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -839,7 +834,6 @@ msgstr "追加ルート…"
 msgid "Forget this connection"
 msgstr "この接続を忘れる"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -914,14 +908,12 @@ msgstr "メトリック"
 msgid "Remove route"
 msgstr "ルートを削除"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · メトリック {metric}"
 
 msgid "No active routes for this interface."
 msgstr "このインターフェースにはアクティブなルートがありません。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1117,15 +1109,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "オーディオを利用できません"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 接続制限あり"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} に接続中"
 
@@ -1135,26 +1124,21 @@ msgstr "音声を利用できません"
 msgid "Sound muted"
 msgstr "サウンド"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
 msgid "External power"
 msgstr "外部電源"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "バッテリ {percent}% · 充電中"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "バッテリ {percent}% · 放電中"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "バッテリ {percent}% · 満充電"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "バッテリ {percent}% · 充電されていません"
 
@@ -1220,6 +1204,9 @@ msgstr "プリセットを複製して編集してください"
 
 msgid "Split the layout into at least two tiles"
 msgstr "レイアウトを少なくとも2つのタイルに分割してください"
+
+msgid "Could not read local accounts."
+msgstr "ローカルアカウントを読み取れませんでした。"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "0から100までの割合を選択してください"
@@ -1507,6 +1494,9 @@ msgstr "この操作に対する認可ルールが定義されていません"
 msgid "Administrator authorization was denied or canceled"
 msgstr "管理者の承認が拒否されたか、取り消されました"
 
+msgid "Invalid sign-in image."
+msgstr "無効なログイン画像です。"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "システムサービスはrootとしてD-Bus経由で有効にする必要があります"
 
@@ -1647,6 +1637,45 @@ msgstr "ルートの確認応答が届きませんでした"
 
 msgid "An equivalent route already exists"
 msgstr "同じルートがすでに存在します"
+
+msgid "Invalid account request."
+msgstr "無効なアカウント要求です。"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "このユーザーはログイン中か、実行中のタスクがあります。先にログアウトさせてください。"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "このアカウントは変更されています。開き直してもう一度お試しください。"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "アカウントを更新できませんでした。ユーザー一覧を確認してもう一度お試しください。"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "ホームフォルダーを安全に移動できません。管理者に確認を依頼してください。"
+
+msgid "Another account change is in progress."
+msgstr "他のアカウントの変更が進行中です。"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "パスワードを変更できませんでした。現在のパスワードを確認してもう一度お試しください。"
+
+msgid "The new password was rejected."
+msgstr "新しいパスワードは拒否されました。"
+
+msgid "That username or home folder already exists."
+msgstr "そのユーザー名またはホームフォルダーは既に存在します。"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "自分のアカウントを削除したり、自分自身の管理者権限を解除したりはできません。"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "ログインできる管理者を少なくとも 1 人残してください。"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "ユーザーは削除されましたが、一部のファイルが /home/.uflinux-removed/ に残っています。"
 
 msgid "Install UFlinux on this computer"
 msgstr "このコンピューターに UFlinux をインストール"

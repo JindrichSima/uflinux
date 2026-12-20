@@ -622,7 +622,6 @@ msgstr "បាន​ផ្ដាច់"
 msgid "Remove"
 msgstr "យកចេញ"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -651,7 +650,6 @@ msgstr "ការកំណត់ត្រូវតែជាអក្សរ UTF-8
 msgid "The configuration file is too large"
 msgstr "ឯកសារការកំណត់ធំពេក"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -712,7 +710,6 @@ msgstr "មិនបានរកឃើញបណ្តាញ Wi-Fi ទេ"
 msgid "No wired connections"
 msgstr "គ្មានការតភ្ជាប់ខ្សែ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង្ហាញក្នុងបញ្ជី"
@@ -720,7 +717,6 @@ msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "ភ្ជាប់ទៅ {network}"
 
@@ -741,7 +737,6 @@ msgstr "ទុកពាក្យសម្ងាត់ឱ្យទទេសម្
 msgid "Connection"
 msgstr "ការតភ្ជាប់"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -817,7 +812,6 @@ msgstr "ផ្លូវបន្ថែម…"
 msgid "Forget this connection"
 msgstr "បំភ្លេចការភ្ជាប់នេះ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -892,14 +886,12 @@ msgstr "ម៉ែត្រ"
 msgid "Remove route"
 msgstr "លុបផ្លូវ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} តាមរយៈ {gateway} · មេទ្រិក {metric}"
 
 msgid "No active routes for this interface."
 msgstr "គ្មានផ្លូវសកម្មសម្រាប់អ៊ីនធឺហ្វេសនេះទ"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1091,15 +1083,12 @@ msgstr "រកមិនឃើញបណ្តាញលាក់ទេ។ សូ�
 msgid "VPN is unavailable"
 msgstr "សំឡេង មិនអាចប្រើបាន"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ការតភ្ជាប់មានកម្រិត"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "កំពុងតភ្ជាប់ទៅ {name}"
 
@@ -1109,26 +1098,21 @@ msgstr "អូឌីយ៉ូគ្មានទេ"
 msgid "Sound muted"
 msgstr "សំឡេង"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "មាត្រដ្ឋានសំឡេង {volume}%"
 
 msgid "External power"
 msgstr "ថាមពលខាងក្រៅ"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ថ្ម {percent}% · កំពុងសាក"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ថ្ម {percent}% · កំពុងបញ្ចេញ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ថ្ម {percent}% · សាកពេញ"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ថ្ម {percent}% · មិនកំពុងសាក"
 
@@ -1194,6 +1178,9 @@ msgstr "ចម្លងការកំណត់ជាមុន ដើម្ប�
 
 msgid "Split the layout into at least two tiles"
 msgstr "បំបែកការរៀបចំជាយ៉ាងតិចពីរក្រឡា"
+
+msgid "Could not read local accounts."
+msgstr "មិនអាចអានគណនីក្នុងម៉ាស៊ីនបានទេ។"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "ជ្រើសរើសភាគរយពី 0 ដល់ 100"
@@ -1479,6 +1466,9 @@ msgstr "គ្មានបទបញ្ញត្តិអនុញ្ញាតត
 msgid "Administrator authorization was denied or canceled"
 msgstr "ការអនុញ្ញាតពីអ្នកគ្រប់គ្រងត្រូវបានបដិសេធ ឬបោះបង់"
 
+msgid "Invalid sign-in image."
+msgstr "រូបភាពចូលមិនត្រឹមត្រូវ។"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "សេវាកម្មប្រព័ន្ធត្រូវបានបើកដំណើរការតាម D-Bus ជា root"
 
@@ -1612,6 +1602,45 @@ msgstr "មិនទទួលបានការបញ្ជាក់គន្ល
 
 msgid "An equivalent route already exists"
 msgstr "គន្លងសមមូលមានរួចហើយ"
+
+msgid "Invalid account request."
+msgstr "សំណើគណនីមិនត្រឹមត្រូវ។"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "អ្នកប្រើប្រាស់នេះកំពុងចូល ឬមានកិច្ចការកំពុងដំណើរការ។ សូមឱ្យពួកគេចេញជាមុនសិន។"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "គណនីនេះត្រូវបានផ្លាស់ប្ដូរ។ សូមបើកវាឡើងវិញ រួចព្យាយាមម្ដងទៀត។"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "មិនអាចធ្វើបច្ចុប្បន្នភាពគណនីបានទេ។ សូមពិនិត្យបញ្ជីអ្នកប្រើប្រាស់ រួចព្យាយាមម្ដងទៀត។"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "មិនអាចផ្លាស់ទីស្រោមឯកសារដើមដោយសុវត្ថិភាពបានទេ។ សូមអ្នកគ្រប់គ្រងពិនិត្យមើល។"
+
+msgid "Another account change is in progress."
+msgstr "ការផ្លាស់ប្ដូរគណនីមួយទៀតកំពុងដំណើរការ។"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "មិនអាចផ្លាស់ប្ដូរពាក្យសម្ងាត់របស់អ្នកបានទេ។ សូមពិនិត្យពាក្យសម្ងាត់បច្ចុប្បន្ន រួចព្យាយាមម្ដងទៀត។"
+
+msgid "The new password was rejected."
+msgstr "ពាក្យសម្ងាត់ថ្មីត្រូវបានបដិសេធ។"
+
+msgid "That username or home folder already exists."
+msgstr "ឈ្មោះអ្នកប្រើ ឬស្រោមឯកសារដើមនោះមានស្រាប់។"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "អ្នកមិនអាចយកគណនីរបស់អ្នកចេញ ឬបោះបង់សិទ្ធិអ្នកគ្រប់គ្រងរបស់ខ្លួនឯងបានទេ។"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "សូមរក្សាអ្នកគ្រប់គ្រងយ៉ាងតិចម្នាក់ដែលអាចចូលបាន។"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "អ្នកប្រើប្រាស់ត្រូវបានយកចេញ ប៉ុន្តែឯកសារមួយចំនួននៅសល់ក្នុង /home/.uflinux-removed/។"
 
 msgid "Install UFlinux on this computer"
 msgstr "ដំឡើង UFlinux នៅលើកុំព្យូទ័រនេះ"

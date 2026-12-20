@@ -641,7 +641,6 @@ msgstr "Deconectat"
 msgid "Remove"
 msgstr "Elimină"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -670,7 +669,6 @@ msgstr "Configurația trebuie să fie text UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fișierul de configurare este prea mare"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -735,7 +733,6 @@ msgstr "Nu s-au găsit rețele Wi-Fi"
 msgid "No wired connections"
 msgstr "Nu există conexiuni cu fir"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Încă {count} rețea nu este listată"
@@ -745,7 +742,6 @@ msgstr[2] "Încă {count} de rețele nu sunt listate"
 msgid "Wi-Fi authentication"
 msgstr "Autentificare Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Conectează-te la {network}"
 
@@ -768,7 +764,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Conexiune"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -845,7 +840,6 @@ msgstr "Rute suplimentare…"
 msgid "Forget this connection"
 msgstr "Elimină această conexiune salvată"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -920,14 +914,12 @@ msgstr "Metrică"
 msgid "Remove route"
 msgstr "Elimină ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} prin {gateway} · metrică {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nu există rute active pentru această interfață."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1123,15 +1115,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audio nu este disponibil"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · conectivitate limitată"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Se conectează la {name}"
 
@@ -1141,26 +1130,21 @@ msgstr "Audio indisponibil"
 msgid "Sound muted"
 msgstr "Sunet"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
 msgid "External power"
 msgstr "Alimentare externă"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterie {percent}% · se încarcă"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterie {percent}% · se descarcă"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterie {percent}% · încărcată complet"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterie {percent}% · nu se încarcă"
 
@@ -1226,6 +1210,9 @@ msgstr "Duplicați o presetare pentru a o modifica"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Împărțiți dispunerea în cel puțin două dale"
+
+msgid "Could not read local accounts."
+msgstr "Nu s-au putut citi conturile locale."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Alegeți un procent între 0 și 100"
@@ -1518,6 +1505,9 @@ msgstr "Nu este definită nicio regulă de autorizare pentru această operație"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Autorizația de administrator a fost refuzată sau anulată"
 
+msgid "Invalid sign-in image."
+msgstr "Imagine de autentificare nevalidă."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Serviciul de sistem trebuie activat prin D-Bus ca root"
 
@@ -1656,6 +1646,45 @@ msgstr "Nu s-a primit confirmarea rutei"
 
 msgid "An equivalent route already exists"
 msgstr "Există deja o rută echivalentă"
+
+msgid "Invalid account request."
+msgstr "Cerere de cont nevalidă."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Acest utilizator este autentificat sau are sarcini în execuție. Închideți-i sesiunea mai întâi."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Acest cont s-a modificat. Redeschideți-l și încercați din nou."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Nu s-a putut actualiza contul. Verificați lista de utilizatori și încercați din nou."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Dosarul personal nu poate fi mutat în condiții de securitate. Cereți unui administrator să îl verifice."
+
+msgid "Another account change is in progress."
+msgstr "O altă modificare a contului este în desfășurare."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Nu s-a putut modifica parola dumneavoastră. Verificați parola actuală și încercați din nou."
+
+msgid "The new password was rejected."
+msgstr "Parola nouă a fost respinsă."
+
+msgid "That username or home folder already exists."
+msgstr "Acest nume de utilizator sau dosarul personal există deja."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Nu vă puteți elimina propriul cont și nici renunța la drepturile de administrator."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Păstrați cel puțin un administrator care se poate autentifica."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Utilizatorul a fost eliminat, dar câteva fișiere au rămas în /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Instalați UFlinux pe acest calculator"

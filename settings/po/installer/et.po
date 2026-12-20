@@ -635,7 +635,6 @@ msgstr "Ühendus katkestatud"
 msgid "Remove"
 msgstr "Eemalda"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -664,7 +663,6 @@ msgstr "Seadistus peab olema UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Seadistusfail on liiga suur"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -729,7 +727,6 @@ msgstr "Wi-Fi võrgu ei leitud"
 msgid "No wired connections"
 msgstr "Ühendusi pole"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Veel {count} võrk ei ole nimekirjas"
@@ -738,7 +735,6 @@ msgstr[1] "Veel {count} võrku ei ole nimekirjas"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentimine"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Ühendu võrguga {network}"
 
@@ -759,7 +755,6 @@ msgstr "Ava võrgu jaoks jäta parool tühjaks. Täpne võrgu nimi on nõutav."
 msgid "Connection"
 msgstr "Ühendus"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -836,7 +831,6 @@ msgstr "Lisarooted…"
 msgid "Forget this connection"
 msgstr "Unusta see ühendus"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -911,14 +905,12 @@ msgstr "Mõõdik"
 msgid "Remove route"
 msgstr "Eemalda marsruut"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · meeter {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Selle liidesel pole aktiivseid marsruute."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1114,15 +1106,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Heli pole saadaval"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · piiratud ühendus"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ühendamine: {name}"
 
@@ -1132,26 +1121,21 @@ msgstr "Heli pole saadaval"
 msgid "Sound muted"
 msgstr "Heli"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Helitugevus {volume}%"
 
 msgid "External power"
 msgstr "Väline toide"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Aku {percent}% · laadimine"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Aku {percent}% · tühjenemine"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Aku {percent}% · täielikult laetud"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Aku {percent}% · ei lae"
 
@@ -1217,6 +1201,9 @@ msgstr "Redigeerimiseks dubleeri eelseadistus"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Jaga paigutus vähemalt kaheks paaniks"
+
+msgid "Could not read local accounts."
+msgstr "Kohalikke kasutajakontosid ei saanud lugeda."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Vali protsent vahemikus 0 kuni 100"
@@ -1506,6 +1493,9 @@ msgstr "Selle toiming jaoks pole volituse reeglit määratletud"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Administraatori volitus keelduti või tühistati"
 
+msgid "Invalid sign-in image."
+msgstr "Vigane sisselogimise pilt."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Süsteemiteenus tuleb aktiveerida D-Bus kaudu õigusega root"
 
@@ -1645,6 +1635,45 @@ msgstr "Marsruudi kinnitus jäi saamata"
 
 msgid "An equivalent route already exists"
 msgstr "Vastav marsruut on juba olemas"
+
+msgid "Invalid account request."
+msgstr "Vigane kontopäring."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "See kasutaja on sisse loginud või tal on töös ülesanded. Enne seda peab ta välja logima."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Seda kontot on muudetud. Ava see uuesti ja proovi veelkord."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Konto uuendamine ebaõnnestus. Kontrolli kasutajate loendit ja proovi uuesti."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Kodukataloogi ei saa turvaliselt liigutada. Palu administraatoril seda kontrollida."
+
+msgid "Another account change is in progress."
+msgstr "Teine konto muutmine on käsil."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Parooli muutmine ebaõnnestus. Kontrolli praegust parooli ja proovi uuesti."
+
+msgid "The new password was rejected."
+msgstr "Uus parool lükati tagasi."
+
+msgid "That username or home folder already exists."
+msgstr "Selline kasutajanimi või kodukataloog on juba olemas."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Sa ei saa eemaldada oma kontot ega loobuda administraatori õigustest."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Jäta alles vähemalt üks administraator, kes saab sisse logida."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Kasutaja eemaldati, kuid mõned failid jäid kohta /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Paigalda UFlinux sellele arvutile"

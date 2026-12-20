@@ -282,7 +282,7 @@ impl Page {
         let menu = gtk::MenuButton::builder()
             .icon_name("view-more-symbolic")
             .has_frame(false)
-            .tooltip_text(format!("{} options", layout.name))
+            .tooltip_text(crate::widgets::tr("{layout} options").replace("{layout}", &layout.name))
             .build();
         let pop = gtk::Popover::new();
         let list = gtk::Box::new(gtk::Orientation::Vertical, 2);

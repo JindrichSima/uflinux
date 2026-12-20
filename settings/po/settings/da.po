@@ -116,6 +116,33 @@ msgstr "Senere"
 msgid "Log out"
 msgstr "Log ud"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Baggrund på loginskærmen"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Vælg et PNG-, JPEG- eller WebP-billede på højst 32 MiB og 16 megapixels."
+
+msgid "Save"
+msgstr "_Gem"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Billedet kan ses af alle ved lokal logind og Moonlight-logind. En kopi gemmes på denne enhed."
+
+msgid "Choose Picture…"
+msgstr "Vælg billede…"
+
+msgid "Choose wallpaper"
+msgstr "Vælg baggrundsbillede"
+
+msgid "Restore default wallpaper"
+msgstr "Gendan standardbaggrundsbillede"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Det gemte billede er større end 32 MiB. Vælg et mindre billede."
+
 msgid "Monitor controls"
 msgstr "Skærmkontroller"
 
@@ -224,7 +251,6 @@ msgstr "Denne profil hører til en anden skærm"
 msgid "Restore monitor profile?"
 msgstr "Gendan skærmprofil?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Der blev anvendt {applied} kontroller, før genoprettelsen stoppede. {error}"
@@ -299,7 +325,6 @@ msgstr "Fjern driver og vend tilbage til standardkernen"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Der blev ikke registreret noget NVIDIA-grafikkort på denne maskine."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -314,7 +339,6 @@ msgstr ""
 "Et NVIDIA-grafikkort blev fundet, men der findes ingen NVIDIA-driver til "
 "denne computer."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -334,26 +358,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Driveren er installeret. Genstart for at færdiggøre."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " på {count} grafikkort"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " på {count} grafikkort"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA-driveren{version} er i brug{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Driveren er installeret, men dens kernelmoduler er ikke indlæst."
 
-#, rust-format
 msgid " version {version}"
 msgstr " version {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Kort, som skal blive på nouveau: {ids}."
 
@@ -435,11 +454,9 @@ msgstr "Menuen springes over ved næste genstart."
 msgid "The boot entries could not be read."
 msgstr "Opstartsindgangene kunne ikke læses."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Konfigureret: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -447,7 +464,6 @@ msgstr ""
 "Konfigureret: {state}. Systemet kører stadig med omgåelserne {running}; "
 "genstart for at anvende ændringen."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Konfigureret: {state}. Systemet kører med omgåelserne {running}."
@@ -517,7 +533,6 @@ msgstr "Netværks- og reserveservere"
 msgid "No time server is currently configured."
 msgstr "Der er i øjeblikket ikke konfigureret en tidsserver."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -596,9 +611,6 @@ msgstr "Visning"
 msgid "Add Picture…"
 msgstr "Tilføj billede…"
 
-msgid "Choose wallpaper"
-msgstr "Vælg baggrundsbillede"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Vælg et lokalt billede med et læsbart filnavn"
 
@@ -607,9 +619,6 @@ msgstr "Enfarvet…"
 
 msgid "Solid Color"
 msgstr "Enfarvet"
-
-msgid "Restore default wallpaper"
-msgstr "Gendan standardbaggrundsbillede"
 
 msgid "Hardware"
 msgstr "Hardware"
@@ -657,6 +666,27 @@ msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
 "Udskrivning er aktiveret ved opstart, men tjenesten kører ikke i øjeblikket."
 
+msgid "no printers are configured"
+msgstr "ingen printere er konfigureret"
+
+msgid "1 printer is configured"
+msgstr "1 printer er konfigureret"
+
+msgid "{count} printers are configured"
+msgstr "{count} printere er konfigureret"
+
+msgid "no scanners detected"
+msgstr "ingen scannere fundet"
+
+msgid "1 scanner detected"
+msgstr "1 scanner fundet"
+
+msgid "{count} scanners detected"
+msgstr "{count} scannere fundet"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Udskrift er aktiveret, {printers}, {scanners}."
+
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
 "Document Scanner shortcut take effect at the next sign-in."
@@ -702,7 +732,6 @@ msgstr "Gør til standard"
 msgid "Remove"
 msgstr "Fjern"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -723,6 +752,12 @@ msgstr "Find nærliggende printere og del dine på dette netværk."
 
 msgid "Network discovery"
 msgstr "Netværkssøgning"
+
+msgid "Running"
+msgstr "Kører"
+
+msgid "Stopped"
+msgstr "Stoppet"
 
 msgid "Share printers on this network"
 msgstr "Del printere på dette netværk"
@@ -828,7 +863,6 @@ msgstr "Opdater parningsanmodninger"
 msgid "Refresh status"
 msgstr "Opdater status"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -851,7 +885,6 @@ msgstr "Moonlight er slukket"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installér uflinux-rds-moonlight for at bruge Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Parringsanmodning fra {client}"
 
@@ -861,14 +894,12 @@ msgstr "PIN vist i Moonlight"
 msgid "Enter client PIN"
 msgstr "Enter klient-PIN"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Tilbagekald klient {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Tjenesten Fjernskrivebord er ikke installeret på dette system."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Fjernskrivebord er slået til og accepterer forbindelser på port {port}."
@@ -973,7 +1004,6 @@ msgstr "Tillad RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hardwareacceleration"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hardware-koder fundet: {device}."
 
@@ -1012,7 +1042,6 @@ msgstr "Afslut session"
 msgid "Native client"
 msgstr "Native klient"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · forbundet {since}"
 
@@ -1111,7 +1140,6 @@ msgstr "Motor"
 msgid "GPU screen recorder"
 msgstr "GPU-skærmoptager"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1191,6 +1219,9 @@ msgstr "Dette fjerner dine egne layout."
 msgid "Restore"
 msgstr "Gendan"
 
+msgid "{layout} options"
+msgstr "Indstillinger for {layout}"
+
 msgid "Move earlier"
 msgstr "Flyt tidligere"
 
@@ -1240,11 +1271,170 @@ msgstr "Position (%)"
 msgid "Reset"
 msgstr "Nulstil"
 
-msgid "Save"
-msgstr "_Gem"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Layouterne er blevet ændret. Åbn editoren igen."
+
+msgid "My Account"
+msgstr "Min konto"
+
+msgid "Manage"
+msgstr "Administrér"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Andre brugere"
+
+msgid "Add User"
+msgstr "Tilføj bruger"
+
+msgid "Sign-in screen"
+msgstr "Loginskærm"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Gælder alle ved lokal logind og Moonlight-logind. Når skærmen låses op, vises den aktuelle bruger stadig."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Skjul brugerkonti på loginskærmen"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "No local profile"
+msgstr "Ingen lokal profil"
+
+msgid "This session is not using a local user account."
+msgstr "Denne session bruger ikke en lokal brugerkonto."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Tilføj en bruger for at give vedkommende sit eget skrivebord og sine filer."
+
+msgid "Edit Profile"
+msgstr "Rediger profil"
+
+msgid "Full name and account type"
+msgstr "Fulde navn og kontotype"
+
+msgid "Change Password"
+msgstr "Skift adgangskode"
+
+msgid "Manage User"
+msgstr "Administrér bruger"
+
+msgid "Create User"
+msgstr "Opret bruger"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Fulde navn"
+
+msgid "Username"
+msgstr "Brugernavn"
+
+msgid "Account type"
+msgstr "Kontotype"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Administratorer kan installere software, administrere brugere og ændre systemindstillinger."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Standardbrugere kan bruge apps og administrere deres egne filer og indstillinger."
+
+msgid "Reset Password"
+msgstr "Nulstil adgangskode"
+
+msgid "Remove User…"
+msgstr "Fjern bruger…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Brug op til 31 små bogstaver, tal, understregninger eller bindestreger. Start med et bogstav eller en understregning."
+
+msgid "That username is already taken."
+msgstr "Brugernavnet er allerede i brug."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Fjern bruger"
+
+msgid "Delete home folder"
+msgstr "Slet hjemmemappe"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Hold den fra for at beholde filerne i /home/.uflinux-removed/, så en administrator kan gendanne dem."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Indtast et navn på op til 128 tegn uden kommaer eller koloner."
+
+msgid "Use at least eight characters for your password."
+msgstr "Brug mindst otte tegn i din adgangskode."
+
+msgid "Current password"
+msgstr "Nuværende adgangskode"
+
+msgid "New password"
+msgstr "Ny adgangskode"
+
+msgid "Repeat password"
+msgstr "Gentag adgangskode"
+
+msgid "Enter your current password."
+msgstr "Indtast din nuværende adgangskode."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Brug 8 til 1024 tegn uden koloner eller linjeskift."
+
+msgid "Passwords do not match."
+msgstr "Adgangskoderne er ikke ens."
+
+msgid "The current password is too long."
+msgstr "Den nuværende adgangskode er for lang."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Når {user} fjernes, slettes brugerens hjemmemappe og alt indhold i den permanent."
+
+msgid "Permanently delete these files?"
+msgstr "Slet filerne permanent?"
+
+msgid "Delete Files"
+msgstr "Slet filer"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "En administrator kan gendanne filerne fra {path}."
+
+msgid "User removed"
+msgstr "Bruger fjernet"
+
+msgid "Done"
+msgstr "Færdig"
+
+msgid "User created."
+msgstr "Bruger oprettet."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Kontoen er opdateret. Den nye rolle træder i kraft ved næste logind."
+
+msgid "Account updated."
+msgstr "Kontoen er opdateret."
+
+msgid "Password changed."
+msgstr "Adgangskoden er ændret."
+
+msgid "User removed."
+msgstr "Brugeren er fjernet."
+
+msgid "Could not contact the account service."
+msgstr "Kontotjenesten kunne ikke nås."
 
 msgid "No Results"
 msgstr "Ingen resultater"
@@ -1411,9 +1601,6 @@ msgstr "Tomgang"
 msgid "Printing"
 msgstr "Udskrift"
 
-msgid "Stopped"
-msgstr "Stoppet"
-
 msgid "Unknown"
 msgstr "Ukendt"
 
@@ -1551,7 +1738,6 @@ msgstr "Ingen D-Bus-brugersession er tilgængelig"
 msgid "Applications could not be loaded"
 msgstr "Programmerne kunne ikke indlæses"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Indstillinger kunne ikke åbnes: {error}"
 
@@ -1561,6 +1747,9 @@ msgstr "Godkendelse kræves"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Godkend"
+
+msgid "Continue"
+msgstr "Fortsæt"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr "Skrivebordet kunne ikke registrere sin polkit-agent for denne session."
@@ -1612,6 +1801,9 @@ msgstr "Afvis notifikation"
 msgid "Expand"
 msgstr "Udvid"
 
+msgid "Collapse"
+msgstr "Fold sammen"
+
 msgid "Mute banners from this app"
 msgstr "Slå bannere fra fra denne app"
 
@@ -1624,7 +1816,6 @@ msgstr "Find programmer"
 msgid "Show 1 hidden icon"
 msgstr "Vis 1 skjult ikon"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Vis {count} skjulte ikoner"
 
@@ -1634,7 +1825,6 @@ msgstr "Kunne ikke gemme opgavelinje-startprogrammer"
 msgid "Application unavailable"
 msgstr "Programmet er ikke tilgængeligt"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} kunne ikke findes. Højreklik på dets ikon for at frigøre det."
 
@@ -1646,6 +1836,12 @@ msgstr "Nyt vindue"
 
 msgid "Activate"
 msgstr "Aktivér"
+
+msgid "Unpin from taskbar"
+msgstr "Frigør fra opgavelinjen"
+
+msgid "Pin to taskbar"
+msgstr "Fastgør til opgavelinjen"
 
 msgid "Close all windows"
 msgstr "Luk alle vinduer"
@@ -1677,7 +1873,6 @@ msgstr "Bluetooth slukket"
 msgid "Bluetooth on"
 msgstr "Bluetooth tændt"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} forbundet"
 
@@ -1704,7 +1899,6 @@ msgid "Starting…"
 msgstr "Starter…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "Programmel  {time}"
 
@@ -1757,6 +1951,9 @@ msgstr "Standardprogrammer"
 
 msgid "Language & Region"
 msgstr "Sprog og region"
+
+msgid "Users"
+msgstr "Brugere"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1818,7 +2015,6 @@ msgstr ""
 "Indstillingstjenesten kunne ikke starte. Tjek sessionens D-Bus og "
 "tjenstepakken."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Skrivebordets godkendelsesagent kunne ikke startes: {error}"
 
@@ -1978,11 +2174,9 @@ msgstr "Radio slukket · tjek flytilstand"
 msgid "No devices connected"
 msgstr "Ingen enheder forbundet"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Forbundet · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} enhed forbundet"
@@ -1997,7 +2191,6 @@ msgstr "Stop modtagelse"
 msgid "Receive Files"
 msgstr "Modtag filer"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Parret med {device}"
 
@@ -2075,7 +2268,6 @@ msgstr "Titel og forhåndsvisning"
 msgid "Show"
 msgstr "Vis"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Enhedsmodul · {module}"
 
@@ -2107,7 +2299,6 @@ msgstr "Glem enhed"
 msgid "Send via Bluetooth"
 msgstr "Send via Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vælg en parret enhed til {count} fil(er)"
 
@@ -2171,7 +2362,6 @@ msgstr "Par"
 msgid "Presets"
 msgstr "Forudindstillinger"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Sidst tilsluttet · {time}"
 
@@ -2342,7 +2532,6 @@ msgstr "Lysstyrke"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Intet styrbart baggrundslys eller DDC/CI-skærm fundet."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2461,7 +2650,6 @@ msgstr "Forbindelse mislykkedes"
 msgid "Disconnected"
 msgstr "Afbrudt"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2487,7 +2675,6 @@ msgstr "Konfigurationen skal være UTF-8-tekst"
 msgid "The configuration file is too large"
 msgstr "Konfigurationsfilen er for stor"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2546,7 +2733,6 @@ msgstr "Ingen Wi-Fi-netværk fundet"
 msgid "No wired connections"
 msgstr "Ingen kablede forbindelser"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Yderligere {count} netværk vises ikke"
@@ -2555,7 +2741,6 @@ msgstr[1] "Yderligere {count} netværk vises ikke"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentificering"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Forbind til {network}"
 
@@ -2581,7 +2766,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Forbindelse"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2658,7 +2842,6 @@ msgstr "Yderligere ruter…"
 msgid "Forget this connection"
 msgstr "Glem denne forbindelse"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2735,14 +2918,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Fjern rute"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ingen aktive ruter for denne grænseflade."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3103,6 +3284,18 @@ msgstr "Manuel dato og tid"
 
 msgid "clock calendar set time"
 msgstr "ur kalender sæt tid"
+
+msgid "edit profile password change name"
+msgstr "rediger profil adgangskode skift navn"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "administrer tilføj fjern bruger konti administrator standard rolle"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "logind privatliv skjul konti brugernavn låseskærm Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "logind baggrundsbilleder billeder loginskærm"
 
 msgid "theme dark light color scheme"
 msgstr "tema mørk lys farveskema"
@@ -3489,12 +3682,6 @@ msgstr "Søg efter programmer…"
 msgid "New window"
 msgstr "Ny vindue"
 
-msgid "Unpin from taskbar"
-msgstr "Frigør fra opgavelinjen"
-
-msgid "Pin to taskbar"
-msgstr "Fastgør til opgavelinjen"
-
 msgid "Open containing folder"
 msgstr "Åbn indeholdende mappe"
 
@@ -3574,6 +3761,51 @@ msgstr "Sessionshåndtering utilgængelig"
 
 msgid "Action could not be completed"
 msgstr "Handlingen kunne ikke fuldføres"
+
+msgid "Checking…"
+msgstr "Kontrollerer…"
+
+msgid "Sign in"
+msgstr "Log ind"
+
+msgid "Preview only"
+msgstr "Kun forhåndsvisning"
+
+msgid "Could not unlock. Try again."
+msgstr "Kunne ikke låse op. Prøv igen."
+
+msgid "Could not sign in. Try again."
+msgstr "Logind mislykkedes. Prøv igen."
+
+msgid "Switch user"
+msgstr "Skift bruger"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Låst"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Anden bruger"
+
+msgid "Power action unavailable"
+msgstr "Strømfunktion ikke tilgængelig"
+
+msgid "Welcome"
+msgstr "Velkommen"
+
+msgid "Wi-Fi password"
+msgstr "Wi-fi-adgangskode"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "Forbindelsen mislykkedes. Prøv igen."
+
+msgid "Wired"
+msgstr "Kablet"
+
+msgid "Secured"
+msgstr "Sikret"
 
 msgid "Bass Up"
 msgstr "Mere bas"
@@ -4737,15 +4969,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN er ikke tilgængelig"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · begrænset tilslutning"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Opretter forbindelse til {name}"
 
@@ -4756,23 +4985,18 @@ msgstr "Lyd ikke tilgængelig"
 msgid "Sound muted"
 msgstr "Lyd"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Lydstyrke {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteri {percent}% · oplader"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteri {percent}% · aflader"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteri {percent}% · fuldt opladet"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteri {percent}% · oplader ikke"
 
@@ -4838,6 +5062,9 @@ msgstr "Duplikér en forudindstilling for at redigere den"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Opdel layoutet i mindst to fliser"
+
+msgid "Could not read local accounts."
+msgstr "Lokale konti kunne ikke læses."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Vælg en procentdel fra 0 til 100"
@@ -5124,6 +5351,9 @@ msgstr "Der er ikke defineret nogen autorisationsregel for denne handling"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Administratorgodkendelse blev afvist eller annulleret"
 
+msgid "Invalid sign-in image."
+msgstr "Ugyldigt logindbillede."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systemtjenesten skal aktiveres via D-Bus som root"
 
@@ -5258,6 +5488,45 @@ msgstr "Der blev ikke modtaget nogen kvittering for ruten"
 msgid "An equivalent route already exists"
 msgstr "En tilsvarende rute findes allerede"
 
+msgid "Invalid account request."
+msgstr "Ugyldig kontoforespørgsel."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Brugeren er logget ind eller har kørende opgaver. Log brugeren ud først."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Kontoen er ændret. Åbn den igen og prøv igen."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Kontoen kunne ikke opdateres. Tjek brugerlisten og prøv igen."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Hjemmemappen kan ikke flyttes sikkert. Få en administrator til at tjekke den."
+
+msgid "Another account change is in progress."
+msgstr "En anden ændring af kontoen er i gang."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Din adgangskode kunne ikke ændres. Tjek din nuværende adgangskode og prøv igen."
+
+msgid "The new password was rejected."
+msgstr "Den nye adgangskode blev afvist."
+
+msgid "That username or home folder already exists."
+msgstr "Brugernavnet eller hjemmemappen findes allerede."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Du kan ikke fjerne din egen konto eller opgive dine administratorrettigheder."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Behold mindst én administrator, der kan logge ind."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Brugeren er fjernet, men nogle filer ligger tilbage i /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Administrer UFlinux-netværk, visninger, lyd og indstillinger"
 
@@ -5279,6 +5548,24 @@ msgstr "Konfigurér opførsel for den fysiske strømknap"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "Autentificering er påkrævet for at ændre indstillinger for strømknap"
+
+msgid "Manage local user accounts"
+msgstr "Administrér lokale brugerkonti"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Administratorgodkendelse kræves for at administrere lokale brugerkonti"
+
+msgid "Change the sign-in background"
+msgstr "Ændr baggrunden på loginskærmen"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Administratorgodkendelse kræves for at ændre baggrunden på loginskærmen"
+
+msgid "Change sign-in screen privacy"
+msgstr "Ændr privatliv på loginskærmen"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Autentificering kræves for at ændre privatliv på loginskærmen"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

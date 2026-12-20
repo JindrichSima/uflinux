@@ -625,7 +625,6 @@ msgstr "डिस्कनेक्ट किया गया"
 msgid "Remove"
 msgstr "हटाएं"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -654,7 +653,6 @@ msgstr "कॉन्फ़िगरेशन UTF-8 पाठ होना चा
 msgid "The configuration file is too large"
 msgstr "कॉन्फ़िगरेशन फ़ाइल बहुत बड़ी है"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -718,7 +716,6 @@ msgstr "कोई Wi-Fi नेटवर्क नहीं मिला"
 msgid "No wired connections"
 msgstr "कोई वायर्ड कनेक्शन नहीं"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "होर {count} नेटवर्क सूची में नहीं है"
@@ -727,7 +724,6 @@ msgstr[1] "होर {count} नेटवर्क सूची में नह
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi प्रमाणीकरण"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} से कनेक्ट करें"
 
@@ -748,7 +744,6 @@ msgstr "खुले नेटवर्क के लिए पासवर्�
 msgid "Connection"
 msgstr "कनेक्शन"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -825,7 +820,6 @@ msgstr "अतिरिक्त राउट…"
 msgid "Forget this connection"
 msgstr "इस कनेक्शन को भूल जाएं"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,14 +894,12 @@ msgstr "मेट्रिक"
 msgid "Remove route"
 msgstr "राउट हटाएं"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} गेटवे {gateway} से · मेट्रिक {metric}"
 
 msgid "No active routes for this interface."
 msgstr "इस इंटरफ़ेस के लिए कोई सक्रिय राउट नहीं है।"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1098,15 +1090,12 @@ msgstr "गुप्त नेटवर्क नहीं मिला। इ�
 msgid "VPN is unavailable"
 msgstr "ऑडियो उपलब्ध नहीं है"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · सीमित कनेक्टिविटी"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} से जुड़ रहा है"
 
@@ -1116,26 +1105,21 @@ msgstr "ध्वनि अनुपलब्ध"
 msgid "Sound muted"
 msgstr "ध्वनि"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "आवाज़ {volume}%"
 
 msgid "External power"
 msgstr "बाहरी बिजली"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "बैटरी {percent}% · चार्ज हो रही है"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "बैटरी {percent}% · डिस्चार्ज हो रही है"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "बैटरी {percent}% · पूरी तरह चार्ज"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "बैटरी {percent}% · चार्ज नहीं हो रही"
 
@@ -1201,6 +1185,9 @@ msgstr "इसे संपादित करने के लिए प्र�
 
 msgid "Split the layout into at least two tiles"
 msgstr "लेआउट को कम से कम दो टाइल में बांटें"
+
+msgid "Could not read local accounts."
+msgstr "स्थानीय खाते नहीं पढ़े जा सके।"
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "0 से 100 के बीच प्रतिशत चुनें"
@@ -1486,6 +1473,9 @@ msgstr "इस कार्रवाई के लिए कोई प्रा�
 msgid "Administrator authorization was denied or canceled"
 msgstr "प्रशासक अनुमोदन अस्वीकृत या रद्द किया गया"
 
+msgid "Invalid sign-in image."
+msgstr "अमान्य साइन-इन छवि।"
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "सिस्टम सेवा को root के रूप में D-Bus से सक्रिय होना चाहिए"
 
@@ -1620,6 +1610,45 @@ msgstr "रूट स्वीकृति नहीं मिली"
 
 msgid "An equivalent route already exists"
 msgstr "समकक्ष रूट पहले से मौजूद है"
+
+msgid "Invalid account request."
+msgstr "अमान्य खाता अनुरोध।"
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "यह उपयोगकर्ता साइन इन है या उनके चल रहे कार्य हैं। पहले उन्हें लॉग आउट कराएँ।"
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "यह खाता बदल गया है। इसे फिर से खोलें और फिर कोशिश करें।"
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "खाता अद्यतन नहीं किया जा सका। उपयोक्ता सूची जाँचें और फिर कोशिश करें।"
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "गृह फ़ोल्डर को सुरक्षित रूप से नहीं ले जाया जा सकता। प्रशासक से इसे जाँचने कहें।"
+
+msgid "Another account change is in progress."
+msgstr "दूसरा खाता परिवर्तन चल रहा है।"
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "आपका पासवर्ड नहीं बदला जा सका। अपना वर्तमान पासवर्ड जाँचें और फिर कोशिश करें।"
+
+msgid "The new password was rejected."
+msgstr "नया पासवर्ड अस्वीकृत कर दिया गया।"
+
+msgid "That username or home folder already exists."
+msgstr "यह उपयोक्तानाम या गृह फ़ोल्डर पहले से मौजूद है।"
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "आप अपना खाता नहीं हटा सकते या अपना प्रशासक अधिकार नहीं छोड़ सकते।"
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "कम से कम एक ऐसा प्रशासक रखें जो साइन इन कर सके।"
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "उपयोगकर्ता हटाया गया, लेकिन कुछ फ़ाइलें /home/.uflinux-removed/ में बची हैं।"
 
 msgid "Install UFlinux on this computer"
 msgstr "इस कंप्यूटर पर UFlinux इंस्टॉल करें"

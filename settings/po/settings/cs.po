@@ -113,6 +113,34 @@ msgstr "Později"
 msgid "Log out"
 msgstr "Odhlásit se"
 
+msgid "Sign-in background"
+msgstr "Pozadí přihlašovací obrazovky"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Vyberte obrázek PNG, JPEG nebo WebP do 32 MiB a 16 megapixelů."
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr ""
+"Tento obrázek uvidí všichni při místním přihlášení i v Moonlightu. Kopie se "
+"uloží do tohoto zařízení."
+
+msgid "Choose Picture…"
+msgstr "Vybrat obrázek…"
+
+msgid "Choose wallpaper"
+msgstr "Vybrat tapetu"
+
+msgid "Restore default wallpaper"
+msgstr "Obnovit výchozí tapetu"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Ukládaný obrázek přesahuje 32 MiB. Vyberte menší obrázek."
+
 msgid "Monitor controls"
 msgstr "Ovládání monitoru"
 
@@ -221,7 +249,6 @@ msgstr "Tento profil patří jinému monitoru"
 msgid "Restore monitor profile?"
 msgstr "Obnovit profil monitoru?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Obnova se zastavila po použití {applied} ovládání. {error}"
 
@@ -295,7 +322,6 @@ msgstr "Odebrat ovladač a vrátit se k původnímu jádru"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "V tomto počítači nebyla zjištěna žádná grafická karta NVIDIA."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -310,7 +336,6 @@ msgstr ""
 "Byl zjištěn grafický čip NVIDIA, ale pro tento počítač není publikován žádný "
 "ovladač NVIDIA."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -330,26 +355,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Ovladač je nainstalován. Restartujte pro dokončení."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " na {count} grafické kartě"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " na {count} grafických kartách"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Ovladač NVIDIA{version} se používá{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Ovladač je nainstalován, ale jeho kernel moduly nejsou zavedeny."
 
-#, rust-format
 msgid " version {version}"
 msgstr " verze {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Karty, které musí zůstat u ovladače nouveau: {ids}."
 
@@ -429,11 +449,9 @@ msgstr "Příští restart nabídku přeskočí."
 msgid "The boot entries could not be read."
 msgstr "Záznamy spouštěcí nabídky nelze načíst."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Nastaveno: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -441,7 +459,6 @@ msgstr ""
 "Nastaveno: {state}. Systém stále běží s obejitími {running}; změnu projevíte "
 "restartem."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Nastaveno: {state}. Systém běží s ochranou {running}."
@@ -509,7 +526,6 @@ msgstr "Síťové a záložní servery"
 msgid "No time server is currently configured."
 msgstr "Není nastaven žádný časový server."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -586,9 +602,6 @@ msgstr "Monitor"
 msgid "Add Picture…"
 msgstr "Přidat obrázek…"
 
-msgid "Choose wallpaper"
-msgstr "Vybrat tapetu"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Vyberte místní obrázek s čitelným názvem souboru"
 
@@ -597,9 +610,6 @@ msgstr "Jednolitá barva…"
 
 msgid "Solid Color"
 msgstr "Jednolitá barva"
-
-msgid "Restore default wallpaper"
-msgstr "Obnovit výchozí tapetu"
 
 msgid "Hardware"
 msgstr "Hardware"
@@ -644,6 +654,27 @@ msgstr ""
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Tisk je při startu povolen, ale služba právě neběží."
 
+msgid "no printers are configured"
+msgstr "Nejsou nakonfigurovány žádné tiskárny"
+
+msgid "1 printer is configured"
+msgstr "Je nakonfigurována 1 tiskárna"
+
+msgid "{count} printers are configured"
+msgstr "Počet nakonfigurovaných tiskáren: {count}"
+
+msgid "no scanners detected"
+msgstr "Nebyly rozpoznány žádné skenery"
+
+msgid "1 scanner detected"
+msgstr "Byl rozpoznán 1 skener"
+
+msgid "{count} scanners detected"
+msgstr "Počet rozpoznaných skenerů: {count}"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Tisk je zapnutý, {printers}, {scanners}."
+
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
 "Document Scanner shortcut take effect at the next sign-in."
@@ -687,7 +718,6 @@ msgstr "Nastavit jako výchozí"
 msgid "Remove"
 msgstr "Odebrat"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -708,6 +738,12 @@ msgstr "Vyhledejte okolní tiskárny a sdílejte vlastní v této síti."
 
 msgid "Network discovery"
 msgstr "Vyhledávání v síti"
+
+msgid "Running"
+msgstr "Probíhá"
+
+msgid "Stopped"
+msgstr "Zastavena"
 
 msgid "Share printers on this network"
 msgstr "Sdílet tiskárny v této síti"
@@ -812,7 +848,6 @@ msgstr "Obnovit žádosti o spárování"
 msgid "Refresh status"
 msgstr "Obnovit stav"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -835,7 +870,6 @@ msgstr "Moonlight je vypnutý"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Pro použití Moonlight nainstalujte uflinux-rds-moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Žádost o párování od {client}"
 
@@ -845,14 +879,12 @@ msgstr "PIN zobrazený v aplikaci Moonlight"
 msgid "Enter client PIN"
 msgstr "Zadejte PIN klienta"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Odebrat klienta {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Služba Vzdálená plocha není na tomto systému nainstalována."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Vzdálená plocha je zapnutá a přijímá připojení na portu {port}."
 
@@ -953,7 +985,6 @@ msgstr "Povolit RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hardwarová akcelerace"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Zjištěn hardwarový kodér: {device}."
 
@@ -993,7 +1024,6 @@ msgstr "Ukončit relaci"
 msgid "Native client"
 msgstr "Nativní klient"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · připojeno {since}"
 
@@ -1083,7 +1113,6 @@ msgstr "Nahrávací program"
 msgid "GPU screen recorder"
 msgstr "Záznam obrazovky přes GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1161,6 +1190,9 @@ msgstr "Tím se odstraní vaše vlastní rozvržení."
 msgid "Restore"
 msgstr "Obnovit"
 
+msgid "{layout} options"
+msgstr "Volby rozložení {layout}"
+
 msgid "Move earlier"
 msgstr "Posunout dříve"
 
@@ -1208,11 +1240,179 @@ msgstr "Poloha (%)"
 msgid "Reset"
 msgstr "Obnovit"
 
-msgid "Save"
-msgstr "Uložit"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Rozložení se změnila. Otevřete editor znovu."
+
+msgid "My Account"
+msgstr "Můj účet"
+
+msgid "Manage"
+msgstr "Správa"
+
+msgid "Other users"
+msgstr "Ostatní uživatelé"
+
+msgid "Add User"
+msgstr "Přidat uživatele"
+
+msgid "Sign-in screen"
+msgstr "Přihlašovací obrazovka"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr ""
+"Platí pro všechny při místním přihlášení i při přihlášení přes Moonlight. "
+"Při odemykání se stále zobrazuje aktuální uživatel."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Skrýt uživatelské účty na přihlašovací obrazovce"
+
+msgid "Administrator"
+msgstr "Správce"
+
+msgid "Standard"
+msgstr "Standardní"
+
+msgid "No local profile"
+msgstr "Žádný místní profil"
+
+msgid "This session is not using a local user account."
+msgstr "Tato relace nepoužívá místní uživatelský účet."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Přidejte uživatele, aby měl vlastní plochu a soubory."
+
+msgid "Edit Profile"
+msgstr "Upravit profil"
+
+msgid "Full name and account type"
+msgstr "Celé jméno a typ účtu"
+
+msgid "Change Password"
+msgstr "Změnit heslo"
+
+msgid "Manage User"
+msgstr "Spravovat uživatele"
+
+msgid "Create User"
+msgstr "Vytvořit uživatele"
+
+msgid "Full name"
+msgstr "Celé jméno"
+
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+msgid "Account type"
+msgstr "Typ účtu"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr ""
+"Správci mohou instalovat software, spravovat uživatele a měnit nastavení "
+"systému."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr ""
+"Standardní uživatelé mohou používat aplikace a spravovat vlastní soubory a "
+"předvolby."
+
+msgid "Reset Password"
+msgstr "Nastavit nové heslo"
+
+msgid "Remove User…"
+msgstr "Odebrat uživatele…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr ""
+"Použijte nejvýše 31 malých písmen bez diakritiky, číslic, podtržítek nebo "
+"spojovníků. Začněte písmenem nebo podtržítkem."
+
+msgid "That username is already taken."
+msgstr "Toto uživatelské jméno je již obsazené."
+
+msgid "Remove User"
+msgstr "Odebrat uživatele"
+
+msgid "Delete home folder"
+msgstr "Smazat domovskou složku"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr ""
+"Pokud tuto možnost nezapnete, soubory zůstanou v /home/.uflinux-removed/ a "
+"správce je bude moci obnovit."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Zadejte jméno o délce nejvýše 128 znaků bez čárek a dvojteček."
+
+msgid "Use at least eight characters for your password."
+msgstr "Heslo musí mít alespoň osm znaků."
+
+msgid "Current password"
+msgstr "Současné heslo"
+
+msgid "New password"
+msgstr "Nové heslo"
+
+msgid "Repeat password"
+msgstr "Zopakujte heslo"
+
+msgid "Enter your current password."
+msgstr "Zadejte současné heslo."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Použijte 8 až 1024 znaků bez dvojteček a zalomení řádků."
+
+msgid "Passwords do not match."
+msgstr "Hesla se neshodují."
+
+msgid "The current password is too long."
+msgstr "Současné heslo je příliš dlouhé."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr ""
+"Odebráním uživatele {user} se trvale smaže i jeho domovská složka a veškerý "
+"její obsah."
+
+msgid "Permanently delete these files?"
+msgstr "Trvale smazat tyto soubory?"
+
+msgid "Delete Files"
+msgstr "Smazat soubory"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "Správce může soubory obnovit z umístění {path}."
+
+msgid "User removed"
+msgstr "Uživatel byl odebrán"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "User created."
+msgstr "Uživatel byl vytvořen."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Účet byl aktualizován. Nová role se projeví při příštím přihlášení."
+
+msgid "Account updated."
+msgstr "Účet byl aktualizován."
+
+msgid "Password changed."
+msgstr "Heslo bylo změněno."
+
+msgid "User removed."
+msgstr "Uživatel byl odebrán."
+
+msgid "Could not contact the account service."
+msgstr "Nepodařilo se spojit se službou účtů."
 
 msgid "No Results"
 msgstr "Nic nenalezeno"
@@ -1373,9 +1573,6 @@ msgstr "Nečinná"
 msgid "Printing"
 msgstr "Tisk"
 
-msgid "Stopped"
-msgstr "Zastavena"
-
 msgid "Unknown"
 msgstr "Neznámý stav"
 
@@ -1511,7 +1708,6 @@ msgstr "Uživatelská relace D-Bus není dostupná"
 msgid "Applications could not be loaded"
 msgstr "Aplikace se nepodařilo načíst"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nastavení nelze otevřít: {error}"
 
@@ -1520,6 +1716,9 @@ msgstr "Vyžadováno ověření"
 
 msgid "Authenticate"
 msgstr "Ověřit"
+
+msgid "Continue"
+msgstr "Pokračovat"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1568,6 +1767,9 @@ msgstr "Zavřít oznámení"
 msgid "Expand"
 msgstr "Rozbalit"
 
+msgid "Collapse"
+msgstr "Sbalit"
+
 msgid "Mute banners from this app"
 msgstr "Skrýt oznamovací bannery této aplikace"
 
@@ -1580,7 +1782,6 @@ msgstr "Hledat aplikace"
 msgid "Show 1 hidden icon"
 msgstr "Zobrazit 1 skrytou ikonu"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Zobrazit skryté ikony ({count})"
 
@@ -1590,7 +1791,6 @@ msgstr "Spouštěče na hlavním panelu se nepodařilo uložit"
 msgid "Application unavailable"
 msgstr "Aplikace není dostupná"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "Aplikaci {id} nelze najít. Ikonu odepnete kliknutím pravým tlačítkem."
 
@@ -1602,6 +1802,12 @@ msgstr "Nové okno"
 
 msgid "Activate"
 msgstr "Aktivovat"
+
+msgid "Unpin from taskbar"
+msgstr "Odepnout z hlavního panelu"
+
+msgid "Pin to taskbar"
+msgstr "Připnout na hlavní panel"
 
 msgid "Close all windows"
 msgstr "Zavřít všechna okna"
@@ -1633,7 +1839,6 @@ msgstr "Bluetooth vypnuto"
 msgid "Bluetooth on"
 msgstr "Bluetooth zapnuto"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} připojeno"
 
@@ -1658,7 +1863,6 @@ msgstr "Pozastavit nahrávání"
 msgid "Starting…"
 msgstr "Spouštění…"
 
-#, rust-format
 msgid "Software  {time}"
 msgstr "Softwarově  {time}"
 
@@ -1706,6 +1910,9 @@ msgstr "Výchozí aplikace"
 
 msgid "Language & Region"
 msgstr "Jazyk a oblast"
+
+msgid "Users"
+msgstr "Uživatelé"
 
 msgid "Appearance"
 msgstr "Vzhled"
@@ -1762,7 +1969,6 @@ msgstr ""
 "Službu nastavení se nepodařilo spustit. Zkontrolujte D-Bus relace a balíček "
 "služby."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Agenta autorizace prostředí nelze spustit: {error}"
 
@@ -1919,11 +2125,9 @@ msgstr "Rádio je vypnuté · zkontrolujte režim letadlo"
 msgid "No devices connected"
 msgstr "Žádné připojené zařízení"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Připojeno · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Připojeno {count} zařízení"
@@ -1939,7 +2143,6 @@ msgstr "Ukončit příjem"
 msgid "Receive Files"
 msgstr "Přijímat soubory"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Párování se zařízením {device}"
 
@@ -2013,7 +2216,6 @@ msgstr "Titulek a náhled"
 msgid "Show"
 msgstr "Zobrazit"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul zařízení · {module}"
 
@@ -2047,7 +2249,6 @@ msgstr "Zapomenout zařízení"
 msgid "Send via Bluetooth"
 msgstr "Odeslat přes Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vyberte spárované zařízení pro {count} soubor(ů)"
 
@@ -2111,7 +2312,6 @@ msgstr "Spárovat"
 msgid "Presets"
 msgstr "Předvolby"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Naposledy připojeno · {time}"
 
@@ -2279,7 +2479,6 @@ msgstr "Jas"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nebyl zjištěn monitor s říditelným podsvícením ani DDC/CI."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2395,7 +2594,6 @@ msgstr "Připojení selhalo"
 msgid "Disconnected"
 msgstr "Odpojeno"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2421,7 +2619,6 @@ msgstr "Konfigurace musí být text v kódování UTF-8"
 msgid "The configuration file is too large"
 msgstr "Soubor s konfigurací je příliš velký"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2479,7 +2676,6 @@ msgstr "Nebyly nalezeny žádné sítě Wi-Fi"
 msgid "No wired connections"
 msgstr "Žádná kabelová připojení"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Není uvedena {count} další síť"
@@ -2489,7 +2685,6 @@ msgstr[2] "Není uvedeno {count} dalších sítí"
 msgid "Wi-Fi authentication"
 msgstr "Ověření Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Připojit k síti {network}"
 
@@ -2513,7 +2708,6 @@ msgstr "U otevřené sítě ponechte heslo prázdné. Zadejte přesný název s�
 msgid "Connection"
 msgstr "Připojení"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2590,7 +2784,6 @@ msgstr "Další trasy…"
 msgid "Forget this connection"
 msgstr "Zapomenout toto připojení"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2665,14 +2858,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odebrat trasu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} přes {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pro toto rozhraní nejsou žádné aktivní trasy."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3025,6 +3216,19 @@ msgstr "Ruční nastavení data a času"
 
 msgid "clock calendar set time"
 msgstr "hodiny kalendář nastavit čas"
+
+msgid "edit profile password change name"
+msgstr "upravit profil heslo změna jméno"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "správa spravovat přidat odebrat uživatel účty správce standardní role"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr ""
+"přihlášení soukromí skrýt účty uživatelské jméno zamykací obrazovka Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "přihlášení tapety obrázky přihlašovací obrazovka"
 
 msgid "theme dark light color scheme"
 msgstr "motiv tmavý světlý barevné schéma"
@@ -3407,12 +3611,6 @@ msgstr "Hledat aplikace…"
 msgid "New window"
 msgstr "Nové okno"
 
-msgid "Unpin from taskbar"
-msgstr "Odepnout z hlavního panelu"
-
-msgid "Pin to taskbar"
-msgstr "Připnout na hlavní panel"
-
 msgid "Open containing folder"
 msgstr "Otevřít nadřazenou složku"
 
@@ -3490,6 +3688,48 @@ msgstr "Správce relací není dostupný"
 
 msgid "Action could not be completed"
 msgstr "Akci se nepodařilo dokončit"
+
+msgid "Checking…"
+msgstr "Ověřování…"
+
+msgid "Sign in"
+msgstr "Přihlásit se"
+
+msgid "Preview only"
+msgstr "Pouze náhled"
+
+msgid "Could not unlock. Try again."
+msgstr "Odemknutí se nezdařilo. Zkuste to znovu."
+
+msgid "Could not sign in. Try again."
+msgstr "Přihlášení se nezdařilo. Zkuste to znovu."
+
+msgid "Switch user"
+msgstr "Přepnout uživatele"
+
+msgid "Locked"
+msgstr "Zamčeno"
+
+msgid "Other user"
+msgstr "Jiný uživatel"
+
+msgid "Power action unavailable"
+msgstr "Akce napájení není dostupná"
+
+msgid "Welcome"
+msgstr "Vítejte"
+
+msgid "Wi-Fi password"
+msgstr "Heslo k Wi-Fi"
+
+msgid "Connection failed. Try again."
+msgstr "Připojení se nezdařilo. Zkuste to znovu."
+
+msgid "Wired"
+msgstr "Drátové připojení"
+
+msgid "Secured"
+msgstr "Zabezpečeno"
 
 msgid "Bass Up"
 msgstr "Zesílené basy"
@@ -4644,15 +4884,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN není dostupná"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · omezené připojení"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Připojování k {name}"
 
@@ -4662,23 +4899,18 @@ msgstr "Zvuk není dostupný"
 msgid "Sound muted"
 msgstr "Zvuk"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hlasitost {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterie {percent}% · nabíjí se"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterie {percent}% · vybíjí se"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterie {percent}% · plně nabitá"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterie {percent}% · nenabíjí se"
 
@@ -4744,6 +4976,9 @@ msgstr "Předvolbu zduplikujte, abyste ji mohli upravit"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Rozdělte rozvržení na nejméně dvě dlaždice"
+
+msgid "Could not read local accounts."
+msgstr "Místní účty se nepodařilo načíst."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Zvolte procento od 0 do 100"
@@ -5028,6 +5263,9 @@ msgstr "Pro tuto operaci není definováno pravidlo autorizace"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Ověření správcem bylo zamítnuto nebo zrušeno"
 
+msgid "Invalid sign-in image."
+msgstr "Neplatný obrázek přihlašovací obrazovky."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systémová služba musí být aktivována přes D-Bus jako root"
 
@@ -5160,6 +5398,53 @@ msgstr "Nebylo přijato potvrzení trasy"
 msgid "An equivalent route already exists"
 msgstr "Ekvivalentní trasa již existuje"
 
+msgid "Invalid account request."
+msgstr "Neplatný požadavek na změnu účtu."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr ""
+"Tento uživatel je přihlášen nebo má spuštěné úlohy. Nejprve jej odhlaste."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Tento účet se změnil. Znovu jej otevřete a zkuste to znovu."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr ""
+"Účet se nepodařilo aktualizovat. Zkontrolujte seznam uživatelů a zkuste to "
+"znovu."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr ""
+"Domovskou složku nelze bezpečně přesunout. Požádejte správce, aby ji "
+"zkontroloval."
+
+msgid "Another account change is in progress."
+msgstr "Právě probíhá jiná změna účtu."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr ""
+"Heslo se nepodařilo změnit. Zkontrolujte současné heslo a zkuste to znovu."
+
+msgid "The new password was rejected."
+msgstr "Nové heslo bylo odmítnuto."
+
+msgid "That username or home folder already exists."
+msgstr "Toto uživatelské jméno nebo domovská složka již existuje."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr ""
+"Nemůžete odebrat vlastní účet ani se vzdát vlastních oprávnění správce."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Ponechte alespoň jednoho správce, který se může přihlásit."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr ""
+"Uživatel byl odebrán, ale některé soubory zůstaly v /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Nastavení sítě, monitorů, zvuku a dalších předvoleb UFlinuxu"
 
@@ -5181,6 +5466,24 @@ msgstr "Nastavit chování fyzického vypínače"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "Změna nastavení vypínače vyžaduje ověření"
+
+msgid "Manage local user accounts"
+msgstr "Spravovat místní uživatelské účty"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Správa místních uživatelských účtů vyžaduje souhlas správce"
+
+msgid "Change the sign-in background"
+msgstr "Změnit pozadí přihlašovací obrazovky"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Změna pozadí přihlašovací obrazovky vyžaduje souhlas správce"
+
+msgid "Change sign-in screen privacy"
+msgstr "Změnit soukromí přihlašovací obrazovky"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Změna soukromí přihlašovací obrazovky vyžaduje ověření"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"
@@ -5238,288 +5541,3 @@ msgstr "Zapnutí nebo vypnutí Bluetooth vyžaduje oprávnění"
 
 #~ msgid "Add Device…"
 #~ msgstr "Přidat zařízení…"
-
-msgid "Sign-in screen"
-msgstr "Přihlašovací obrazovka"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Unlocking still shows the current user."
-msgstr "Platí pro všechny při místním přihlášení i při přihlášení přes Moonlight. Při odemykání se stále zobrazuje aktuální uživatel."
-
-msgid "Hide user accounts on the sign-in screen"
-msgstr "Skrýt uživatelské účty na přihlašovací obrazovce"
-
-msgid "Checking…"
-msgstr "Ověřování…"
-
-msgid "Sign in"
-msgstr "Přihlásit se"
-
-msgid "Continue"
-msgstr "Pokračovat"
-
-msgid "Username"
-msgstr "Uživatelské jméno"
-
-msgid "Switch user"
-msgstr "Přepnout uživatele"
-
-msgid "Locked"
-msgstr "Zamčeno"
-
-msgid "Other user"
-msgstr "Jiný uživatel"
-
-msgid "Welcome"
-msgstr "Vítejte"
-
-msgid "Wi-Fi password"
-msgstr "Heslo k Wi-Fi"
-
-msgid "Connection failed. Try again."
-msgstr "Připojení se nezdařilo. Zkuste to znovu."
-
-msgid "Wired"
-msgstr "Drátové připojení"
-
-msgid "Secured"
-msgstr "Zabezpečeno"
-
-msgid "Change sign-in screen privacy"
-msgstr "Změnit soukromí přihlašovací obrazovky"
-
-msgid "Authentication is required to change sign-in screen privacy"
-msgstr "Změna soukromí přihlašovací obrazovky vyžaduje ověření"
-
-msgid "Could not sign in. Try again."
-msgstr "Přihlášení se nezdařilo. Zkuste to znovu."
-
-msgid "Could not unlock. Try again."
-msgstr "Odemknutí se nezdařilo. Zkuste to znovu."
-
-msgid "Preview only"
-msgstr "Pouze náhled"
-
-msgid "Power action unavailable"
-msgstr "Akce napájení není dostupná"
-
-msgid "My Account"
-msgstr "Můj účet"
-
-msgid "Other users"
-msgstr "Ostatní uživatelé"
-
-msgid "Add User"
-msgstr "Přidat uživatele"
-
-msgid "Add a user to give someone their own desktop and files."
-msgstr "Přidejte uživatele, aby měl vlastní plochu a soubory."
-
-msgid "Administrator"
-msgstr "Správce"
-
-msgid "Standard"
-msgstr "Standardní"
-
-msgid "Manage User"
-msgstr "Spravovat uživatele"
-
-msgid "Create User"
-msgstr "Vytvořit uživatele"
-
-msgid "Full name"
-msgstr "Celé jméno"
-
-msgid "Account type"
-msgstr "Typ účtu"
-
-msgid "Administrators can install software, manage users and change system settings."
-msgstr "Správci mohou instalovat software, spravovat uživatele a měnit nastavení systému."
-
-msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "Standardní uživatelé mohou používat aplikace a spravovat vlastní soubory a předvolby."
-
-msgid "Change Password"
-msgstr "Změnit heslo"
-
-msgid "Reset Password"
-msgstr "Nastavit nové heslo"
-
-msgid "Remove User…"
-msgstr "Odebrat uživatele…"
-
-msgid "Enter a name of up to 128 characters without commas or colons."
-msgstr "Zadejte jméno o délce nejvýše 128 znaků bez čárek a dvojteček."
-
-msgid "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with a letter or underscore."
-msgstr "Použijte nejvýše 31 malých písmen bez diakritiky, číslic, podtržítek nebo spojovníků. Začněte písmenem nebo podtržítkem."
-
-msgid "That username is already taken."
-msgstr "Toto uživatelské jméno je již obsazené."
-
-msgid "Remove User"
-msgstr "Odebrat uživatele"
-
-msgid "Delete home folder"
-msgstr "Smazat domovskou složku"
-
-msgid "Leave off to keep files in /home/.uflinux-removed/ for an administrator to recover."
-msgstr "Pokud tuto možnost nezapnete, soubory zůstanou v /home/.uflinux-removed/ a správce je bude moci obnovit."
-
-msgid "Use at least eight characters for your password."
-msgstr "Heslo musí mít alespoň osm znaků."
-
-msgid "Current password"
-msgstr "Současné heslo"
-
-msgid "New password"
-msgstr "Nové heslo"
-
-msgid "Repeat password"
-msgstr "Zopakujte heslo"
-
-msgid "Enter your current password."
-msgstr "Zadejte současné heslo."
-
-msgid "Use 8 to 1024 characters without colons or line breaks."
-msgstr "Použijte 8 až 1024 znaků bez dvojteček a zalomení řádků."
-
-msgid "Passwords do not match."
-msgstr "Hesla se neshodují."
-
-msgid "The current password is too long."
-msgstr "Současné heslo je příliš dlouhé."
-
-msgid "Permanently delete these files?"
-msgstr "Trvale smazat tyto soubory?"
-
-msgid "Removing {user} will also permanently delete their home folder and everything in it."
-msgstr "Odebráním uživatele {user} se trvale smaže i jeho domovská složka a veškerý její obsah."
-
-msgid "Delete Files"
-msgstr "Smazat soubory"
-
-msgid "User removed"
-msgstr "Uživatel byl odebrán"
-
-msgid "An administrator can recover the files from {path}."
-msgstr "Správce může soubory obnovit z umístění {path}."
-
-msgid "Done"
-msgstr "Hotovo"
-
-msgid "User created."
-msgstr "Uživatel byl vytvořen."
-
-msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "Účet byl aktualizován. Nová role se projeví při příštím přihlášení."
-
-msgid "Account updated."
-msgstr "Účet byl aktualizován."
-
-msgid "Password changed."
-msgstr "Heslo bylo změněno."
-
-msgid "User removed."
-msgstr "Uživatel byl odebrán."
-
-msgid "Could not contact the account service."
-msgstr "Nepodařilo se spojit se službou účtů."
-
-msgid "Invalid account request."
-msgstr "Neplatný požadavek na změnu účtu."
-
-msgid "This account has changed. Reopen it and try again."
-msgstr "Tento účet se změnil. Znovu jej otevřete a zkuste to znovu."
-
-msgid "Could not update the account. Check the user list and try again."
-msgstr "Účet se nepodařilo aktualizovat. Zkontrolujte seznam uživatelů a zkuste to znovu."
-
-msgid "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Domovskou složku nelze bezpečně přesunout. Požádejte správce, aby ji zkontroloval."
-
-msgid "Another account change is in progress."
-msgstr "Právě probíhá jiná změna účtu."
-
-msgid "Could not change your password. Check your current password and try again."
-msgstr "Heslo se nepodařilo změnit. Zkontrolujte současné heslo a zkuste to znovu."
-
-msgid "The new password was rejected."
-msgstr "Nové heslo bylo odmítnuto."
-
-msgid "That username or home folder already exists."
-msgstr "Toto uživatelské jméno nebo domovská složka již existuje."
-
-msgid "You cannot remove your account or give up your own administrator access."
-msgstr "Nemůžete odebrat vlastní účet ani se vzdát vlastních oprávnění správce."
-
-msgid "Keep at least one administrator who can sign in."
-msgstr "Ponechte alespoň jednoho správce, který se může přihlásit."
-
-msgid "This user is signed in or has running tasks. Sign them out first."
-msgstr "Tento uživatel je přihlášen nebo má spuštěné úlohy. Nejprve jej odhlaste."
-
-msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Uživatel byl odebrán, ale některé soubory zůstaly v /home/.uflinux-removed/."
-
-msgid "Could not read local accounts."
-msgstr "Místní účty se nepodařilo načíst."
-
-msgid "Users"
-msgstr "Uživatelé"
-
-msgid "edit profile password change name"
-msgstr "upravit profil heslo změna jméno"
-
-msgid "manage add remove user accounts administrator standard role"
-msgstr "správa spravovat přidat odebrat uživatel účty správce standardní role"
-
-msgid "login privacy hide accounts username lock screen Moonlight"
-msgstr "přihlášení soukromí skrýt účty uživatelské jméno zamykací obrazovka Moonlight"
-
-msgid "Manage local user accounts"
-msgstr "Spravovat místní uživatelské účty"
-
-msgid "Administrator approval is required to manage local user accounts"
-msgstr "Správa místních uživatelských účtů vyžaduje souhlas správce"
-
-msgid "Manage"
-msgstr "Správa"
-
-msgid "Edit Profile"
-msgstr "Upravit profil"
-
-msgid "Full name and account type"
-msgstr "Celé jméno a typ účtu"
-
-msgid "No local profile"
-msgstr "Žádný místní profil"
-
-msgid "This session is not using a local user account."
-msgstr "Tato relace nepoužívá místní uživatelský účet."
-
-msgid "Sign-in background"
-msgstr "Pozadí přihlašovací obrazovky"
-
-msgid "login wallpapers pictures greeter"
-msgstr "přihlášení tapety obrázky přihlašovací obrazovka"
-
-msgid "Everyone can see this picture at local and Moonlight sign-in. A copy is saved on this device."
-msgstr "Tento obrázek uvidí všichni při místním přihlášení i v Moonlightu. Kopie se uloží do tohoto zařízení."
-
-msgid "Choose Picture…"
-msgstr "Vybrat obrázek…"
-
-msgid "Invalid sign-in image."
-msgstr "Neplatný obrázek přihlašovací obrazovky."
-
-msgid "Change the sign-in background"
-msgstr "Změnit pozadí přihlašovací obrazovky"
-
-msgid "Administrator approval is required to change the sign-in background"
-msgstr "Změna pozadí přihlašovací obrazovky vyžaduje souhlas správce"
-
-msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "Vyberte obrázek PNG, JPEG nebo WebP do 32 MiB a 16 megapixelů."
-
-msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
-msgstr "Ukládaný obrázek přesahuje 32 MiB. Vyberte menší obrázek."

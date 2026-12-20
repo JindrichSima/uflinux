@@ -1075,9 +1075,9 @@ impl Panel {
             column.append(&launch);
 
             let pin = gtk::Button::with_label(if group.pinned {
-                "Unpin from taskbar"
+                crate::tr("Unpin from taskbar").as_str()
             } else {
-                "Pin to taskbar"
+                crate::tr("Pin to taskbar").as_str()
             });
             pin.set_halign(gtk::Align::Fill);
             pin.add_css_class("flat");

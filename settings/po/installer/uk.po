@@ -640,7 +640,6 @@ msgstr "Відключено"
 msgid "Remove"
 msgstr "Вилучити"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -669,7 +668,6 @@ msgstr "Конфігурація має бути текстом UTF-8"
 msgid "The configuration file is too large"
 msgstr "Файл конфігурації завеликий"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -733,7 +731,6 @@ msgstr "Не знайдено мереж Wi-Fi"
 msgid "No wired connections"
 msgstr "Немає дротових з’єднань"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ще {count} мережу не показано в списку"
@@ -743,7 +740,6 @@ msgstr[2] "Ще {count} мереж не показано в списку"
 msgid "Wi-Fi authentication"
 msgstr "Автентифікація Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Підключитися до {network}"
 
@@ -766,7 +762,6 @@ msgstr ""
 msgid "Connection"
 msgstr "З'єднання"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -844,7 +839,6 @@ msgstr "Додаткові маршрути…"
 msgid "Forget this connection"
 msgstr "Забути це з'єднання"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -919,14 +913,12 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Вилучити маршрут"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} через {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Немає активних маршрутів для цього інтерфейсу."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1121,15 +1113,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Аудіо недоступне"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · обмежене з'єднання"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "З'єднання з {name}"
 
@@ -1139,26 +1128,21 @@ msgstr "Звук недоступний"
 msgid "Sound muted"
 msgstr "Звук"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Гучність {volume}%"
 
 msgid "External power"
 msgstr "Зовнішнє живлення"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · заряджається"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · розряджається"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · повністю заряджена"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · не заряджається"
 
@@ -1224,6 +1208,9 @@ msgstr "Створіть копію передвстановлення, щоб �
 
 msgid "Split the layout into at least two tiles"
 msgstr "Розділіть макет принаймні на дві плитки"
+
+msgid "Could not read local accounts."
+msgstr "Не вдалося прочитати локальні облікові записи."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Виберіть відсоток від 0 до 100"
@@ -1513,6 +1500,9 @@ msgstr "Для цієї дії не визначено правила автор
 msgid "Administrator authorization was denied or canceled"
 msgstr "Дозвіл адміністратора відхилено або скасовано"
 
+msgid "Invalid sign-in image."
+msgstr "Некоректне зображення для екрана входу."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Системну службу має активувати через D-Bus від імені root"
 
@@ -1652,6 +1642,45 @@ msgstr "Не отримано підтвердження маршруту"
 
 msgid "An equivalent route already exists"
 msgstr "Еквівалентний маршрут уже існує"
+
+msgid "Invalid account request."
+msgstr "Некоректний запит щодо облікового запису."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Цей користувач увійшов або має запущені завдання. Спершу завершіть його сеанс."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Цей обліковий запис змінився. Перевідкрийте його та спробуйте ще раз."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Не вдалося оновити обліковий запис. Перевірте список користувачів і спробуйте ще раз."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Домашню теку не можна безпечно перемістити. Попросіть адміністратора перевірити її."
+
+msgid "Another account change is in progress."
+msgstr "Виконується інша зміна облікового запису."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Не вдалося змінити пароль. Перевірте поточний пароль і спробуйте ще раз."
+
+msgid "The new password was rejected."
+msgstr "Новий пароль відхилено."
+
+msgid "That username or home folder already exists."
+msgstr "Таке ім'я користувача або домашня тека вже існує."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Не можна вилучити власний обліковий запис або позбутися власних адміністративних прав."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Залиште принаймні одного адміністратора, який може входити в систему."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Користувача вилучено, але деякі файли лишилися в /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Встановити UFlinux на цей комп’ютер"

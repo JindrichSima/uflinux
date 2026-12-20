@@ -634,7 +634,6 @@ msgstr "Isključeno"
 msgid "Remove"
 msgstr "Ukloni"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -663,7 +662,6 @@ msgstr "Konfiguracija mora biti UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Datoteka konfiguracije je prevelika"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -726,7 +724,6 @@ msgstr "Nije pronađen nijedan Wi-Fi mreža"
 msgid "No wired connections"
 msgstr "Nema kablovskih povezivanja"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Još {count} mreža nije na listi"
@@ -736,7 +733,6 @@ msgstr[2] "Još {count} mreža nije na listi"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikacija"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Povezi se na {network}"
 
@@ -758,7 +754,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Veza"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -835,7 +830,6 @@ msgstr "Dodatne rute…"
 msgid "Forget this connection"
 msgstr "Zaboravi ovu vezu"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -910,14 +904,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Ukloni rutu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} preko {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nema aktivnih ruta za ovo sučelje."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1113,15 +1105,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Zvuk nije dostupan"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ograničena povezanost"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Povezujem se sa {name}"
 
@@ -1131,26 +1120,21 @@ msgstr "Zvuk nije dostupan"
 msgid "Sound muted"
 msgstr "Zvuk"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Jačina zvuka {volume}%"
 
 msgid "External power"
 msgstr "Spoljašnje napajanje"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterija {percent}% · puni se"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterija {percent}% · prazni se"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterija {percent}% · potpuno napunjena"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterija {percent}% · ne puni se"
 
@@ -1216,6 +1200,9 @@ msgstr "Umnožite postavku da biste je uredili"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Podelite raspored na najmanje dve pločice"
+
+msgid "Could not read local accounts."
+msgstr "Nisam mogao da pročitam lokalne naloge."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Izaberite procenat od 0 do 100"
@@ -1506,6 +1493,9 @@ msgstr "Nije definisano pravilo ovlašćenja za ovu operaciju"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Ovlašćenje administratora je odbijeno ili otkazano"
 
+msgid "Invalid sign-in image."
+msgstr "Nevažeća slika prijavljivanja."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Sistemska služba mora biti aktivirana preko D-Bus-a kao root"
 
@@ -1644,6 +1634,45 @@ msgstr "Potvrda rute nije primljena"
 
 msgid "An equivalent route already exists"
 msgstr "Ekvivalentna ruta već postoji"
+
+msgid "Invalid account request."
+msgstr "Nevažeći zahtev naloga."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Korisnik je prijavljen ili ima zadataka u izvršavanju. Prvo ga odjavi."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Ovaj nalog je promenjen. Ponovo ga otvori i pokušaj ponovo."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Nisam mogao da ažuriram nalog. Proveri spisak korisnika i pokušaj ponovo."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Lična fascikla ne može bezbedno da se premesti. Traži od administratora da je proveri."
+
+msgid "Another account change is in progress."
+msgstr "Još jedna izmena naloga je u toku."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Nisam mogao da promenim tvoju lozinku. Proveri trenutnu lozinku i pokušaj ponovo."
+
+msgid "The new password was rejected."
+msgstr "Nova lozinka je odbijena."
+
+msgid "That username or home folder already exists."
+msgstr "To korisničko ime ili lična fascikla već postoji."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Ne možeš ukloniti sopstveni nalog niti se odreći administratorskih prava."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Zadrži bar jednog administratora koji može da se prijavi."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Korisnik je uklonjen, ali neke datoteke ostaju u /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Instaliraj UFlinux na ovom računaru"

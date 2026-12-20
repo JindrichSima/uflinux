@@ -636,7 +636,6 @@ msgstr "Yhteys katkaistu"
 msgid "Remove"
 msgstr "Poista"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -665,7 +664,6 @@ msgstr "Kokoonpanon on oltava UTF-8-tekstiä"
 msgid "The configuration file is too large"
 msgstr "Kokoonpanotiedosto on liian suuri"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -730,7 +728,6 @@ msgstr "Wi-Fi-verkkoyhteyksiä ei löytynyt"
 msgid "No wired connections"
 msgstr "Ei kaapeliliittymiä"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} verkko lisää ei ole luettelossa"
@@ -739,7 +736,6 @@ msgstr[1] "{count} verkkoa lisää ei ole luettelossa"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-todennus"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Yhdistä {network}:een"
 
@@ -761,7 +757,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Yhteys"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -838,7 +833,6 @@ msgstr "Lisäreitit…"
 msgid "Forget this connection"
 msgstr "Unohda tämä yhteys"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -913,14 +907,12 @@ msgstr "Mittari"
 msgid "Remove route"
 msgstr "Poista reitti"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} reitin {gateway} kautta · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ei aktiivisia reittejä tälle liitännäiselle."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1115,15 +1107,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ääni ei ole käytettävissä"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · rajoitettu yhteys"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Yhdistetään: {name}"
 
@@ -1133,26 +1122,21 @@ msgstr "Ääni ei ole käytettävissä"
 msgid "Sound muted"
 msgstr "Ääni"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Äänenvoimakkuus {volume} %"
 
 msgid "External power"
 msgstr "Ulkoisvirta"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akku {percent} % · latautuu"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akku {percent} % · purkautuu"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akku {percent} % · täynnä"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akku {percent} % · ei lataudu"
 
@@ -1218,6 +1202,9 @@ msgstr "Monista esiasetus muokataksesi sitä"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Jaa asettelu vähintään kahteen laattaan"
+
+msgid "Could not read local accounts."
+msgstr "Paikallisia tilejä ei voitu lukea."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Valitse prosentti väliltä 0–100"
@@ -1506,6 +1493,9 @@ msgstr "Tälle toiminnolle ei ole määritelty valtuutussääntöä"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Järjestelmänvalvojan valtuutus hylättiin tai peruttiin"
 
+msgid "Invalid sign-in image."
+msgstr "Virheellinen kirjautumisruudun kuva."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Järjestelmäpalvelu on aktivoitava D-Busin kautta root-käyttäjänä"
 
@@ -1645,6 +1635,45 @@ msgstr "Reittivastausta ei vastaanotettu"
 
 msgid "An equivalent route already exists"
 msgstr "Vastaava reitti on jo olemassa"
+
+msgid "Invalid account request."
+msgstr "Virheellinen tilipyyntö."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Käyttäjä on kirjautuneena tai hänellä on käynnissä olevia tehtäviä. Kirjaa hänet ensin ulos."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Tiliä on muutettu. Avaa se uudelleen ja yritä uudelleen."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Tilin päivitys ei onnistunut. Tarkista käyttäjäluettelo ja yritä uudelleen."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Kotikansiota ei voida siirtää turvallisesti. Pyydä järjestelmänvalvojaa tarkistamaan se."
+
+msgid "Another account change is in progress."
+msgstr "Toinen tilamuutos on käynnissä."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Salasanan vaihto ei onnistunut. Tarkista nykyinen salasanasi ja yritä uudelleen."
+
+msgid "The new password was rejected."
+msgstr "Uusi salasana hylättiin."
+
+msgid "That username or home folder already exists."
+msgstr "Tämä käyttäjätunnus tai kotikansio on jo olemassa."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Et voi poistaa omaa tiliäsi etkä luopua omista järjestelmänvalvojan oikeuksistasi."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Pidä vähintään yksi järjestelmänvalvoja, joka voi kirjautua."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Käyttäjä poistettiin, mutta joitakin tiedostoja on jäljellä polussa /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Asenna UFlinux tähän tietokoneeseen"

@@ -623,7 +623,6 @@ msgstr "Аерылган"
 msgid "Remove"
 msgstr "Бетерү"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -652,7 +651,6 @@ msgstr "Конфигурация UTF-8 текст булырга тиеш"
 msgid "The configuration file is too large"
 msgstr "Конфигурация файлы бик зур"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +715,6 @@ msgstr "Wi-Fi рәсәйләре табылмады"
 msgid "No wired connections"
 msgstr "Кабельле тоташулар юк"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Тагын {count} челтәр исемлектә күрсәтелмәгән"
@@ -725,7 +722,6 @@ msgstr[0] "Тагын {count} челтәр исемлектә күрсәтелм
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификациясе"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} рәсәенә тоташу"
 
@@ -746,7 +742,6 @@ msgstr "Ачык рәсәй өчен парольне буш калдырыгы�
 msgid "Connection"
 msgstr "Тоташу"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -823,7 +818,6 @@ msgstr "Өстәмә юллар…"
 msgid "Forget this connection"
 msgstr "Бу тоташуны оныту"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -898,14 +892,12 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Юлны бетерү"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} аша · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Бу интерфейс өчен актив юллар юк."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1099,15 +1091,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Тавыш мөмкин түгел"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · чикләнгән тоташу"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} тоташтырыла"
 
@@ -1117,26 +1106,21 @@ msgstr "Тавыш кулланылышта түгел"
 msgid "Sound muted"
 msgstr "Тавыш"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Тавыш дәрәҗәсе {volume}%"
 
 msgid "External power"
 msgstr "Тышкы энергия"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · корыла"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · бушый"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · тулысынча корылган"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · корылмый"
 
@@ -1202,6 +1186,9 @@ msgstr "Әзер көйләүне күчереп алып, аны үзгәрте
 
 msgid "Split the layout into at least two tiles"
 msgstr "Урнашу тәртибен кимендә ике табачыкка бүлегез"
+
+msgid "Could not read local accounts."
+msgstr "Җирле хисап язмаларын укып булмады."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "0 дән 100 гә кадәр процент сайлагыз"
@@ -1491,6 +1478,9 @@ msgstr "Бу гамәл өчен рөхсәт кагыйдәсе билгелә�
 msgid "Administrator authorization was denied or canceled"
 msgstr "Администратор рөхсәте кире кагылды яки башкарылмады"
 
+msgid "Invalid sign-in image."
+msgstr "Керү рәсеме дөрес түгел."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Система хезмәтен root буларак D-Bus аша активлаштырырга кирәк"
 
@@ -1629,6 +1619,45 @@ msgstr "Маршрут раслауы алынмады"
 
 msgid "An equivalent route already exists"
 msgstr "Тиң маршрут инде бар"
+
+msgid "Invalid account request."
+msgstr "Хисап язмасы соравы дөрес түгел."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Бу кулланучы системага кергән яки аның эшләре бара. Башта системадан чыгарыгыз."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Бу хисап язмасы үзгәрде. Аны яңадан ачып карагыз."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Хисап язмасын яңартып булмады. Кулланучылар исемлеген тикшереп, кабатлап карагыз."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Өй папкасын куркынычсыз күчереп булмый. Администратордан тикшерүен сорагыз."
+
+msgid "Another account change is in progress."
+msgstr "Башка хисап язмасын үзгәртү бара."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Парольне үзгәртеп булмады. Хәзерге парольне тикшереп, кабатлап карагыз."
+
+msgid "The new password was rejected."
+msgstr "Яңа пароль кире кагылды."
+
+msgid "That username or home folder already exists."
+msgstr "Бу кулланучы исеме яки өй папкасы инде бар."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Үз хисап язмагызны чыгара яки үз администратор рөхсәтегездән баш тарта алмыйсыз."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Керә ала торган кимендә бер администратор калдырыгыз."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Кулланучы чыгарылды, ләкин /home/.uflinux-removed/ урынында кайбер файллар калды."
 
 msgid "Install UFlinux on this computer"
 msgstr "Бу компьютерга UFlinux урнаштыру"

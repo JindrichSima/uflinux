@@ -56,18 +56,20 @@ fn status(app: &Rc<App>, headline: &gtk::Label) -> (Group, gtk::Box) {
                 tr("Printing is enabled at boot but the service is not running right now.").into()
             } else {
                 let printers = match printing.queues.len() {
-                    0 => "no printers are configured".to_string(),
-                    1 => "1 printer is configured".to_string(),
-                    count => format!("{count} printers are configured"),
-                };
-                format!(
-                    "Printing is on, {printers}, {}.",
-                    match printing.scanners.len() {
-                        0 => "no scanners detected".to_string(),
-                        1 => "1 scanner detected".to_string(),
-                        count => format!("{count} scanners detected"),
+                    0 => tr("no printers are configured").into(),
+                    1 => tr("1 printer is configured").into(),
+                    count => {
+                        tr("{count} printers are configured").replace("{count}", &count.to_string())
                     }
-                )
+                };
+                let scanners = match printing.scanners.len() {
+                    0 => tr("no scanners detected").into(),
+                    1 => tr("1 scanner detected").into(),
+                    count => tr("{count} scanners detected").replace("{count}", &count.to_string()),
+                };
+                tr("Printing is on, {printers}, {scanners}.")
+                    .replace("{printers}", &printers)
+                    .replace("{scanners}", &scanners)
             });
         }
         if let Some(label) = trouble.upgrade() {
@@ -309,11 +311,12 @@ fn discovery_section(app: &Rc<App>) -> Group {
     app.bind_for(Surface::Full, &group, move |state| {
         if let Some(label) = target.upgrade() {
             highlight_icon(&label, state.printing.discovery);
-            label.set_subtitle(if state.printing.discovery {
-                "Running"
+            let discovery = if state.printing.discovery {
+                tr("Running")
             } else {
-                "Stopped"
-            });
+                tr("Stopped")
+            };
+            label.set_subtitle(discovery.as_str());
         }
     });
     toggle(

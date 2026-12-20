@@ -116,6 +116,33 @@ msgstr "Senare"
 msgid "Log out"
 msgstr "Logga ut"
 
+# Matched against installed GNOME translation catalogs.
+msgid "Sign-in background"
+msgstr "Inloggningsbakgrund"
+
+msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
+msgstr "Välj en PNG-, JPEG- eller WebP-bild på upp till 32 MiB och 16 megapixlar."
+
+msgid "Save"
+msgstr "_Spara"
+
+msgid ""
+"Everyone can see this picture at local and Moonlight sign-in. A copy is "
+"saved on this device."
+msgstr "Alla kan se den här bilden vid lokal inloggning och Moonlight-inloggning. En kopia sparas på den här enheten."
+
+msgid "Choose Picture…"
+msgstr "Välj bild…"
+
+msgid "Choose wallpaper"
+msgstr "Välj bakgrundsbild"
+
+msgid "Restore default wallpaper"
+msgstr "Återställ standardbakgrund"
+
+msgid "The saved image exceeds 32 MiB. Choose a smaller picture."
+msgstr "Den sparade bilden är större än 32 MiB. Välj en mindre bild."
+
 msgid "Monitor controls"
 msgstr "Skärmkontroller"
 
@@ -226,7 +253,6 @@ msgstr "Profilen är för en annan skärm"
 msgid "Restore monitor profile?"
 msgstr "Återställ skärmprofil?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "{applied} kontroller tillämpades innan återställningen avbröts. {error}"
@@ -303,7 +329,6 @@ msgstr "Ta bort drivrutin och återgå till standardkärnan"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Inget NVIDIA-grafikkort upptäcktes i den här datorn."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -318,7 +343,6 @@ msgstr ""
 "Ett NVIDIA-grafikkort upptäcktes, men ingen NVIDIA-drivrutin publiceras för "
 "den här datorn."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -338,26 +362,21 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Drivrutinen är installerad. Starta om för att slutföra."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " på {count} grafikkort"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " på {count} grafikkort"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA-drivrutinen{version} används{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Drivrutinen är installerad men dess kärnmoduler är inte laddade."
 
-#, rust-format
 msgid " version {version}"
 msgstr " version {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Grafikkort som måste fortsätta använda nouveau: {ids}."
 
@@ -439,11 +458,9 @@ msgstr "Vid nästa omstart hoppas menyn över."
 msgid "The boot entries could not be read."
 msgstr "Det gick inte att läsa startposterna."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Konfigurerat: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -451,7 +468,6 @@ msgstr ""
 "Konfigurerat: {state}. Systemet kör fortfarande med lösningarna {running}; "
 "starta om för att tillämpa ändringen."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Konfigurerat: {state}. Systemet kör med lösningarna {running}."
@@ -520,7 +536,6 @@ msgstr "Nätverksservrar och reservservrar"
 msgid "No time server is currently configured."
 msgstr "Ingen tidsserver är konfigurerad."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -599,9 +614,6 @@ msgstr "Grafik"
 msgid "Add Picture…"
 msgstr "Lägg till bild…"
 
-msgid "Choose wallpaper"
-msgstr "Välj bakgrundsbild"
-
 msgid "Choose a local image with a readable file name"
 msgstr "Välj en lokal bild med ett läsbart filnamn"
 
@@ -610,9 +622,6 @@ msgstr "Enfärgad…"
 
 msgid "Solid Color"
 msgstr "Enfärgad"
-
-msgid "Restore default wallpaper"
-msgstr "Återställ standardbakgrund"
 
 msgid "Hardware"
 msgstr "Hårdvara"
@@ -657,6 +666,27 @@ msgstr ""
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Skrivning aktiveras vid start men tjänsten körs inte just nu."
+
+msgid "no printers are configured"
+msgstr "inga skrivare konfigurerade"
+
+msgid "1 printer is configured"
+msgstr "1 skrivare konfigurerad"
+
+msgid "{count} printers are configured"
+msgstr "{count} skrivare konfigurerade"
+
+msgid "no scanners detected"
+msgstr "inga skannrar identifierade"
+
+msgid "1 scanner detected"
+msgstr "1 skanner identifierad"
+
+msgid "{count} scanners detected"
+msgstr "{count} skannrar identifierade"
+
+msgid "Printing is on, {printers}, {scanners}."
+msgstr "Skrivning är på, {printers}, {scanners}."
 
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
@@ -705,7 +735,6 @@ msgstr "Gör till standard"
 msgid "Remove"
 msgstr "Ta bort"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -726,6 +755,12 @@ msgstr "Hitta närliggande skrivare och dela dina på det här nätverket."
 
 msgid "Network discovery"
 msgstr "Nätverksdetektering"
+
+msgid "Running"
+msgstr "Körs"
+
+msgid "Stopped"
+msgstr "Stoppat"
 
 msgid "Share printers on this network"
 msgstr "Dela skrivare på det här nätverket"
@@ -832,7 +867,6 @@ msgstr "Uppdatera parningsbegäranden"
 msgid "Refresh status"
 msgstr "Uppdatera status"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -855,7 +889,6 @@ msgstr "Moonlight är av"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installera uflinux-rds-moonlight för att använda Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Parningsförfrågan från {client}"
 
@@ -865,14 +898,12 @@ msgstr "PIN visas i Moonlight"
 msgid "Enter client PIN"
 msgstr "Klientens PIN Enter"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Återkalla klient {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Tjänsten Fjärrskrivbord är inte installerad på det här systemet."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Fjärrskrivbord är på och tar emot anslutningar på port {port}."
 
@@ -976,7 +1007,6 @@ msgstr "Tillåt RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hårdvaruacceleration"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hårdvarukodek hittades: {device}."
 
@@ -1016,7 +1046,6 @@ msgstr "Avsluta session"
 msgid "Native client"
 msgstr "Nativ klient"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · ansluten i {since}"
 
@@ -1117,7 +1146,6 @@ msgstr "Bakände"
 msgid "GPU screen recorder"
 msgstr "Skärminspelning via GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1199,6 +1227,9 @@ msgstr "Detta tar bort dina anpassade layouter."
 msgid "Restore"
 msgstr "Återställ"
 
+msgid "{layout} options"
+msgstr "Alternativ för {layout}"
+
 msgid "Move earlier"
 msgstr "Flytta tidigare"
 
@@ -1248,11 +1279,170 @@ msgstr "Position (%)"
 msgid "Reset"
 msgstr "Återställ"
 
-msgid "Save"
-msgstr "_Spara"
-
 msgid "Layouts changed. Reopen this editor."
 msgstr "Layouten har ändrats. Öppna om denna redigerare."
+
+msgid "My Account"
+msgstr "Mitt konto"
+
+msgid "Manage"
+msgstr "Hantera"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other users"
+msgstr "Andra användare"
+
+msgid "Add User"
+msgstr "Lägg till användare"
+
+msgid "Sign-in screen"
+msgstr "Inloggningsskärm"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
+"the current user."
+msgstr "Gäller lokal inloggning och Moonlight-inloggning för alla. Upplåsningen visar fortfarande aktuell användare."
+
+msgid "Hide user accounts on the sign-in screen"
+msgstr "Dölj användarkonton på inloggningsskärmen"
+
+msgid "Administrator"
+msgstr "Administratör"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "No local profile"
+msgstr "Ingen lokal profil"
+
+msgid "This session is not using a local user account."
+msgstr "Den här sessionen använder inte ett lokalt användarkonto."
+
+msgid "Add a user to give someone their own desktop and files."
+msgstr "Lägg till en användare för att ge någon ett eget skrivbord och egna filer."
+
+msgid "Edit Profile"
+msgstr "Redigera profil"
+
+msgid "Full name and account type"
+msgstr "Fullständigt namn och kontotyp"
+
+msgid "Change Password"
+msgstr "Byt lösenord"
+
+msgid "Manage User"
+msgstr "Hantera användare"
+
+msgid "Create User"
+msgstr "Skapa användare"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Full name"
+msgstr "Fullständigt namn"
+
+msgid "Username"
+msgstr "Användarnamn"
+
+msgid "Account type"
+msgstr "Kontotyp"
+
+msgid ""
+"Administrators can install software, manage users and change system settings."
+msgstr "Administratörer kan installera program, hantera användare och ändra systeminställningar."
+
+msgid "Standard users can use apps and manage their own files and preferences."
+msgstr "Standardanvändare kan använda appar och hantera sina egna filer och inställningar."
+
+msgid "Reset Password"
+msgstr "Återställ lösenord"
+
+msgid "Remove User…"
+msgstr "Ta bort användare…"
+
+msgid ""
+"Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
+"a letter or underscore."
+msgstr "Använd upp till 31 gemener, siffror, understreck eller bindestreck. Börja med en bokstav eller ett understreck."
+
+msgid "That username is already taken."
+msgstr "Det användarnamnet används redan."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Remove User"
+msgstr "Ta bort användare"
+
+msgid "Delete home folder"
+msgstr "Ta bort hemmapp"
+
+msgid ""
+"Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
+"recover."
+msgstr "Ha den avstängd för att filerna ska finnas kvar i /home/.uflinux-removed/ så att en administratör kan återställa dem."
+
+msgid "Enter a name of up to 128 characters without commas or colons."
+msgstr "Ange ett namn på upp till 128 tecken utan kommatecken eller kolon."
+
+msgid "Use at least eight characters for your password."
+msgstr "Använd minst åtta tecken i ditt lösenord."
+
+msgid "Current password"
+msgstr "Nuvarande lösenord"
+
+msgid "New password"
+msgstr "Nytt lösenord"
+
+msgid "Repeat password"
+msgstr "Upprepa lösenord"
+
+msgid "Enter your current password."
+msgstr "Ange ditt nuvarande lösenord."
+
+msgid "Use 8 to 1024 characters without colons or line breaks."
+msgstr "Använd 8 till 1024 tecken utan kolon eller radbrytningar."
+
+msgid "Passwords do not match."
+msgstr "Lösenorden överensstämmer inte."
+
+msgid "The current password is too long."
+msgstr "Det nuvarande lösenordet är för långt."
+
+msgid ""
+"Removing {user} will also permanently delete their home folder and "
+"everything in it."
+msgstr "Om du tar bort {user} raderas också deras hemmapp med allt sitt innehåll permanent."
+
+msgid "Permanently delete these files?"
+msgstr "Ta bort de här filerna permanent?"
+
+msgid "Delete Files"
+msgstr "Ta bort filer"
+
+msgid "An administrator can recover the files from {path}."
+msgstr "En administratör kan återställa filerna från {path}."
+
+msgid "User removed"
+msgstr "Användaren borttagen"
+
+msgid "Done"
+msgstr "Klart"
+
+msgid "User created."
+msgstr "Användaren har skapats."
+
+msgid "Account updated. The new role takes effect at the next sign-in."
+msgstr "Kontot har uppdaterats. Den nya rollen gäller från och med nästa inloggning."
+
+msgid "Account updated."
+msgstr "Kontot har uppdaterats."
+
+msgid "Password changed."
+msgstr "Lösenordet har bytts."
+
+msgid "User removed."
+msgstr "Användaren har tagits bort."
+
+msgid "Could not contact the account service."
+msgstr "Kontotjänsten kunde inte nås."
 
 msgid "No Results"
 msgstr "Inga resultat"
@@ -1419,9 +1609,6 @@ msgstr "Sysslolös"
 msgid "Printing"
 msgstr "Skrivning"
 
-msgid "Stopped"
-msgstr "Stoppat"
-
 msgid "Unknown"
 msgstr "Okänd"
 
@@ -1559,7 +1746,6 @@ msgstr "Ingen användar-D-Bus-session är tillgänglig"
 msgid "Applications could not be loaded"
 msgstr "Program kunde inte laddas"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Det gick inte att öppna Inställningar: {error}"
 
@@ -1570,6 +1756,9 @@ msgstr "Autentisering krävs"
 # Matched against installed GNOME translation catalogs.
 msgid "Authenticate"
 msgstr "Autentisera"
+
+msgid "Continue"
+msgstr "Fortsätt"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
@@ -1621,6 +1810,9 @@ msgstr "Ignorera avisering"
 msgid "Expand"
 msgstr "Expandera"
 
+msgid "Collapse"
+msgstr "Fäll ihop"
+
 msgid "Mute banners from this app"
 msgstr "Tysta banderoller från den här appen"
 
@@ -1633,7 +1825,6 @@ msgstr "Sök program"
 msgid "Show 1 hidden icon"
 msgstr "Visa 1 dold ikon"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Visa {count} dolda ikoner"
 
@@ -1643,7 +1834,6 @@ msgstr "Kunde inte spara aktivitetsfältsstartare"
 msgid "Application unavailable"
 msgstr "Programmet är inte tillgängligt"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Det gick inte att hitta {id}. Högerklicka på ikonen för att ta bort den från "
@@ -1657,6 +1847,12 @@ msgstr "Nytt fönster"
 
 msgid "Activate"
 msgstr "Aktivera"
+
+msgid "Unpin from taskbar"
+msgstr "Lossa från aktivitetsfältet"
+
+msgid "Pin to taskbar"
+msgstr "Fäst vid aktivitetsfältet"
 
 msgid "Close all windows"
 msgstr "Stäng alla fönster"
@@ -1688,7 +1884,6 @@ msgstr "Bluetooth är av"
 msgid "Bluetooth on"
 msgstr "Bluetooth är på"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} anslutna"
 
@@ -1715,7 +1910,6 @@ msgid "Starting…"
 msgstr "Startar…"
 
 # Matched against installed GNOME translation catalogs.
-#, rust-format
 msgid "Software  {time}"
 msgstr "Mjukvara  {time}"
 
@@ -1768,6 +1962,9 @@ msgstr "Standardprogram"
 
 msgid "Language & Region"
 msgstr "Språk och region"
+
+msgid "Users"
+msgstr "Användare"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Appearance"
@@ -1829,7 +2026,6 @@ msgstr ""
 "Inställningstjänsten kunde inte starta. Kontrollera sessionens D-Bus och "
 "tjänstepaketet."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Det gick inte att starta skrivbordets auktoriseringsagent: {error}"
 
@@ -1989,11 +2185,9 @@ msgstr "Radio av · kontrollera flygplansläge"
 msgid "No devices connected"
 msgstr "Inga enheter anslutna"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Ansluten · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} enhet ansluten"
@@ -2008,7 +2202,6 @@ msgstr "Stoppa mottagning"
 msgid "Receive Files"
 msgstr "Motta filer"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Paras med {device}"
 
@@ -2086,7 +2279,6 @@ msgstr "Titel och förhandsvisning"
 msgid "Show"
 msgstr "Visa"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Enhetsmodul · {module}"
 
@@ -2118,7 +2310,6 @@ msgstr "Glöm enhet"
 msgid "Send via Bluetooth"
 msgstr "Skicka via Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Välj en parade enhet för {count} fil(er)"
 
@@ -2182,7 +2373,6 @@ msgstr "Paringssamordna"
 msgid "Presets"
 msgstr "Förinställningar"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Senast ansluten · {time}"
 
@@ -2353,7 +2543,6 @@ msgstr "Ljusstyrka"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Ingen styrbar bakgrundsbelysning eller DDC/CI-skärm hittades."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2472,7 +2661,6 @@ msgstr "Anslutningen misslyckades"
 msgid "Disconnected"
 msgstr "Frånkopplad"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2498,7 +2686,6 @@ msgstr "Konfigurationen måste vara UTF-8-text"
 msgid "The configuration file is too large"
 msgstr "Konfigurationsfilen är för stor"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2556,7 +2743,6 @@ msgstr "Inga Wi-Fi-nätverk hittades"
 msgid "No wired connections"
 msgstr "Inga trådbundna anslutningar"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ytterligare {count} nätverk visas inte"
@@ -2565,7 +2751,6 @@ msgstr[1] "Ytterligare {count} nätverk visas inte"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentisering"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Anslut till {network}"
 
@@ -2590,7 +2775,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Anslutning"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2667,7 +2851,6 @@ msgstr "Ytterligare rutter…"
 msgid "Forget this connection"
 msgstr "Glöm denna anslutning"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2744,14 +2927,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Ta bort rutt"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Inga aktiva rutter för denna gränssnitt."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3111,6 +3292,18 @@ msgstr "Manuellt datum och tid"
 
 msgid "clock calendar set time"
 msgstr "klocka kalender ställ in tid"
+
+msgid "edit profile password change name"
+msgstr "redigera profil lösenord byta namn"
+
+msgid "manage add remove user accounts administrator standard role"
+msgstr "hantera lägg till ta bort användarkonton administratör standard roll"
+
+msgid "login privacy hide accounts username lock screen Moonlight"
+msgstr "inloggning sekretess dölj konton användarnamn låsskärm Moonlight"
+
+msgid "login wallpapers pictures greeter"
+msgstr "inloggning bakgrundsbilder bilder inloggningsskärm"
 
 msgid "theme dark light color scheme"
 msgstr "tema mörk ljus färgschema"
@@ -3497,12 +3690,6 @@ msgstr "Sök program…"
 msgid "New window"
 msgstr "Ny fönster"
 
-msgid "Unpin from taskbar"
-msgstr "Lossa från aktivitetsfältet"
-
-msgid "Pin to taskbar"
-msgstr "Fäst vid aktivitetsfältet"
-
 msgid "Open containing folder"
 msgstr "Öppna innehållande mapp"
 
@@ -3582,6 +3769,51 @@ msgstr "Sessionshanterare tillgänglig ej"
 
 msgid "Action could not be completed"
 msgstr "Åtgärden kunde inte slutföras"
+
+msgid "Checking…"
+msgstr "Kontrollerar…"
+
+msgid "Sign in"
+msgstr "Logga in"
+
+msgid "Preview only"
+msgstr "Endast förhandsvisning"
+
+msgid "Could not unlock. Try again."
+msgstr "Det gick inte att låsa upp. Försök igen."
+
+msgid "Could not sign in. Try again."
+msgstr "Det gick inte att logga in. Försök igen."
+
+msgid "Switch user"
+msgstr "Byt användare"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Locked"
+msgstr "Låst"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Other user"
+msgstr "Annan användare"
+
+msgid "Power action unavailable"
+msgstr "Strömfunktion inte tillgänglig"
+
+msgid "Welcome"
+msgstr "Välkommen"
+
+msgid "Wi-Fi password"
+msgstr "Lösenord för trådlöst nätverk"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Connection failed. Try again."
+msgstr "Anslutningen misslyckades. Försök igen."
+
+msgid "Wired"
+msgstr "Trådburen"
+
+msgid "Secured"
+msgstr "Säkrad"
 
 msgid "Bass Up"
 msgstr "Bas upp"
@@ -4747,15 +4979,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN är inte tillgängligt"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · begränsad anslutning"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ansluter till {name}"
 
@@ -4766,23 +4995,18 @@ msgstr "Ljud är inte tillgängligt"
 msgid "Sound muted"
 msgstr "Ljud"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volym {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteri {percent}% · laddar"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteri {percent}% · urladdning"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteri {percent}% · fulladdat"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteri {percent}% · laddar inte"
 
@@ -4848,6 +5072,9 @@ msgstr "Duplicera en förinställning för att redigera den"
 
 msgid "Split the layout into at least two tiles"
 msgstr "Dela layouten i minst två plattor"
+
+msgid "Could not read local accounts."
+msgstr "Lokala konton kunde inte läsas."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "Välj en procentsats mellan 0 och 100"
@@ -5134,6 +5361,9 @@ msgstr "Ingen auktoriseringsregel har definierats för den här åtgärden"
 msgid "Administrator authorization was denied or canceled"
 msgstr "Behörighet som administratör nekad eller avbruten"
 
+msgid "Invalid sign-in image."
+msgstr "Ogiltig bild till inloggningsskärmen."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Systemtjänsten måste startas via D-Bus som root"
 
@@ -5268,6 +5498,45 @@ msgstr "Inget kvitto på rutten mottogs"
 msgid "An equivalent route already exists"
 msgstr "En motsvarande rutt finns redan"
 
+msgid "Invalid account request."
+msgstr "Ogiltig kontobegäran."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Användaren är inloggad eller har pågående uppgifter. Logga ut användaren först."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Kontot har ändrats. Öppna det igen och försök igen."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Det gick inte att uppdatera kontot. Kontrollera användarlistan och försök igen."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Hemmappen kan inte flyttas på ett säkert sätt. Be en administratör att kontrollera den."
+
+msgid "Another account change is in progress."
+msgstr "En annan kontoförändring pågår."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Det gick inte att byta ditt lösenord. Kontrollera ditt nuvarande lösenord och försök igen."
+
+msgid "The new password was rejected."
+msgstr "Det nya lösenordet avvisades."
+
+msgid "That username or home folder already exists."
+msgstr "Det användarnamnet eller hemmappen finns redan."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Du kan inte ta bort ditt eget konto eller ge upp din egen administratörsbehörighet."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Behåll minst en administratör som kan logga in."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Användaren togs bort, men vissa filer finns kvar i /home/.uflinux-removed/."
+
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "Hantera UFlinux-nätverk, skärmar, ljud och inställningar"
 
@@ -5289,6 +5558,24 @@ msgstr "Konfigurera beteendet för den fysiska strömbrytaren"
 
 msgid "Authentication is required to change power-button settings"
 msgstr "Autentisering krävs för att ändra inställningar för strömbrytaren"
+
+msgid "Manage local user accounts"
+msgstr "Hantera lokala användarkonton"
+
+msgid "Administrator approval is required to manage local user accounts"
+msgstr "Administratörsgodkännande krävs för att hantera lokala användarkonton"
+
+msgid "Change the sign-in background"
+msgstr "Ändra bakgrunden på inloggningsskärmen"
+
+msgid "Administrator approval is required to change the sign-in background"
+msgstr "Administratörsgodkännande krävs för att ändra bakgrunden på inloggningsskärmen"
+
+msgid "Change sign-in screen privacy"
+msgstr "Ändra sekretessen på inloggningsskärmen"
+
+msgid "Authentication is required to change sign-in screen privacy"
+msgstr "Autentisering krävs för att ändra sekretessen på inloggningsskärmen"
 
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"

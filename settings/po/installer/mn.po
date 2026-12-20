@@ -629,7 +629,6 @@ msgstr "Салсан"
 msgid "Remove"
 msgstr "Устга"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -658,7 +657,6 @@ msgstr "Тохиргоо UTF-8 текст байх ёстой"
 msgid "The configuration file is too large"
 msgstr "Тохиргооны файл хэтэрхий том"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -723,7 +721,6 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
@@ -732,7 +729,6 @@ msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-тэй холбогдох"
 
@@ -755,7 +751,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Холболт"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -833,7 +828,6 @@ msgstr "Нэмэлт замууд…"
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,14 +902,12 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Замыг устгах"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway}-ээр · метрик {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Энэ интерфейсийн хувьд идэвхтэй зам байхгүй."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -1109,15 +1101,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Аудио боломжгүй"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · хязгаарлагдмал холболт"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}- холбогдож байна"
 
@@ -1127,26 +1116,21 @@ msgstr "Дуу боломжгүй"
 msgid "Sound muted"
 msgstr "Аудио"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Дууны чимээ {volume}%"
 
 msgid "External power"
 msgstr "Гадаад тэжээл"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарей {percent}% · цэнэглэж байна"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарей {percent}% · цэнэг алдаж байна"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарей {percent}% · бүрэн цэнэглэгдсэн"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарей {percent}% · цэнэглэгдэхгүй байна"
 
@@ -1212,6 +1196,9 @@ msgstr "Засахын тулд урьдчилсан тохиргоог хуул
 
 msgid "Split the layout into at least two tiles"
 msgstr "Хээг дор хаяж хоёр хавтангад хуваана уу"
+
+msgid "Could not read local accounts."
+msgstr "Орон нутгийн данснуудыг уншиж чадсангүй."
 
 msgid "Choose a percentage from 0 to 100"
 msgstr "0-ээс 100 хоорондын хувь сонгоно уу"
@@ -1499,6 +1486,9 @@ msgstr "Энэ үйлдэлд зөвшөөрлийн дүрэм тодорхой
 msgid "Administrator authorization was denied or canceled"
 msgstr "Администраторын зөвшөөрлийг татгалзсан эсвэл цуцалсан"
 
+msgid "Invalid sign-in image."
+msgstr "Нэвтрэх зураг буруу."
+
 msgid "The system service must be D-Bus activated as root"
 msgstr "Системийн үйлчилгээг root болгож D-Bus-аар идэвхжүүлэх ёстой"
 
@@ -1636,6 +1626,45 @@ msgstr "Замын зөвшөөрлийн баталгаа аваагүй"
 
 msgid "An equivalent route already exists"
 msgstr "Ижил чиглэлын зам аль хэдийн байна"
+
+msgid "Invalid account request."
+msgstr "Дансны хүсэлт буруу."
+
+msgid "This user is signed in or has running tasks. Sign them out first."
+msgstr "Энэ хэрэглэгч нэвтэрсэн эсвэл ажиллаж буй даалгавартай. Эхлээд хэрэглэгчийг гаргана уу."
+
+msgid "This account has changed. Reopen it and try again."
+msgstr "Энэ данс өөрчлөгдсөн. Дахин нээгээд оролдоно уу."
+
+msgid "Could not update the account. Check the user list and try again."
+msgstr "Дансыг шинэчилж чадсангүй. Хэрэглэгчийн жагсаалтыг шалгаад дахин оролдоно уу."
+
+msgid ""
+"The home folder cannot be moved safely. Ask an administrator to check it."
+msgstr "Үндсэн хавтасыг аюулгүй зөөх боломжгүй. Администратораас шалгуулна уу."
+
+msgid "Another account change is in progress."
+msgstr "Өөр нэг дансны өөрчлөлт явагдаж байна."
+
+msgid ""
+"Could not change your password. Check your current password and try again."
+msgstr "Таны нууц үгийг өөрчилж чадсангүй. Одоогийн нууц үгээ шалгаад дахин оролдоно уу."
+
+msgid "The new password was rejected."
+msgstr "Шинэ нууц үг хүлээн зөвшөөрөгдсөнгүй."
+
+msgid "That username or home folder already exists."
+msgstr "Тэр хэрэглэгчийн нэр эсвэл үндсэн хавтас аль хэдийн байна."
+
+msgid ""
+"You cannot remove your account or give up your own administrator access."
+msgstr "Та өөрийн дансаа устгах эсвэл администраторын эрхээсээ татгалзах боломжгүй."
+
+msgid "Keep at least one administrator who can sign in."
+msgstr "Нэвтрэх боломжтой дор хаяж нэг администратор үлдээгээрэй."
+
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
+msgstr "Хэрэглэгч устгагдсан ч зарим файл /home/.uflinux-removed/ дээр үлдсэн."
 
 msgid "Install UFlinux on this computer"
 msgstr "Энэ компьютерт UFlinux суулга"
