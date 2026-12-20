@@ -111,7 +111,6 @@ jobs:
     needs: checks
     strategy:
       fail-fast: false
-      max-parallel: 8
       matrix: ${{ fromJSON(needs.checks.outputs.packages) }}
     runs-on: ${{ matrix.runner }}
     # GitHub's own ceiling for one job: the emulated builds need every minute of it.
@@ -200,7 +199,6 @@ jobs:
       !cancelled() && needs.checks.result == 'success' && needs.compile.result == 'success' && needs.published-apps.result == 'success'
     strategy:
       fail-fast: false
-      max-parallel: 4
       matrix: ${{ fromJSON(needs.checks.outputs.matrix) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 350
@@ -290,7 +288,6 @@ jobs:
     needs: [checks, images]
     strategy:
       fail-fast: false
-      max-parallel: 2
       matrix: ${{ fromJSON(needs.checks.outputs.vm) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 350
@@ -350,7 +347,6 @@ jobs:
       !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.images.result == 'success'
     strategy:
       fail-fast: false
-      max-parallel: 4
       matrix: ${{ fromJSON(needs.checks.outputs.devices) }}
     runs-on: ${{ matrix.runner }}
     # Experimental targets are not allowed to fail a release; their logs and any
