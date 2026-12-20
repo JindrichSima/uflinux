@@ -325,7 +325,7 @@ for query, result, target in [
              'Delay result did not focus the spin control')
         command('wtype', '-k', 'Down' if step == 1 else 'Up')
         wait(lambda:state()['screen_capture']['delay_seconds'] == delay, 'Delay was not restored')
-search_for('codec','Advanced recording')
+search_for('codec','Codecs')
 command('wtype','-k','Down','-s','100','-k','Return')
 wait(lambda:find('Video quality'), 'Second codec result did not reach Screen Capture')
 search_for('microphone','Microphone')
