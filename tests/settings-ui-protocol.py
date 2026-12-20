@@ -238,12 +238,22 @@ def search_for(text, result):
         if attempt == 2:
             raise AssertionError('Ctrl+F did not focus search: '+diagnostics())
     assert search.queryEditableText().setTextContents(text)
-    wait(lambda:find(result), 'Search did not return '+result)
+    # Cached content pages can expose the same label before the debounced
+    # search has populated its list. Enter needs the visible, selected hit.
+    def result_ready():
+        if result == 'No Results':
+            return any(a.name == result and a.getState().contains(pyatspi.STATE_SHOWING)
+                       for a in tree())
+        row = sidebar_row(result)
+        return row is not None and row.getState().contains(pyatspi.STATE_SELECTED)
+    wait(result_ready, lambda:'Search did not select '+result+' '+diagnostics())
+    pila_window('focus', app_id='org.uflinux.Settings')
+    assert search_focused(), 'Search lost keyboard focus: '+diagnostics()
 
 search_for('clock','Automatic date and time')
 assert find('Connections') is not None, 'Typing changed the current page'
 command('wtype','-k','Return')
-wait(date_page_shown, 'Activating clock did not select Date & Time')
+wait(date_page_shown, lambda:'Activating clock did not select Date & Time '+diagnostics())
 search_for('xyzzy','No Results')
 command('wtype','-k','Escape')
 wait(date_page_shown, 'Escape did not restore the page list')
