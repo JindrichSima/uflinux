@@ -763,11 +763,12 @@ impl Center {
                     if let Some(label) = label.upgrade() {
                         label.set_lines(if expanded { -1 } else { 3 });
                     }
-                    button.set_label(if expanded {
-                        crate::tr("Collapse").as_str()
+                    let text = if expanded {
+                        crate::tr("Collapse")
                     } else {
-                        crate::tr("Expand").as_str()
-                    });
+                        crate::tr("Expand")
+                    };
+                    button.set_label(&text);
                 });
                 outer.append(&body);
                 outer.append(&expand);

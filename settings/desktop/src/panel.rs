@@ -1074,11 +1074,12 @@ impl Panel {
             });
             column.append(&launch);
 
-            let pin = gtk::Button::with_label(if group.pinned {
-                crate::tr("Unpin from taskbar").as_str()
+            let pin_label = if group.pinned {
+                crate::tr("Unpin from taskbar")
             } else {
-                crate::tr("Pin to taskbar").as_str()
-            });
+                crate::tr("Pin to taskbar")
+            };
+            let pin = gtk::Button::with_label(&pin_label);
             pin.set_halign(gtk::Align::Fill);
             pin.add_css_class("flat");
             pin.add_css_class("uflinux-task-row");
