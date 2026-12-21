@@ -177,11 +177,16 @@ pub fn install(
         }
         *waiting.borrow_mut() = Some(text);
         let due = waiting.clone();
+        let timer = armed.clone();
         let answer = answer.clone();
         *armed.borrow_mut() = Some(glib::timeout_add_local_once(
             std::time::Duration::from_millis(120),
             move || {
-                if let Some(text) = due.borrow_mut().take() {
+                // GLib retires this one-shot source when the callback returns.
+                // Clear its handle before rendering can trigger another search.
+                timer.borrow_mut().take();
+                let query = due.borrow_mut().take();
+                if let Some(text) = query {
                     answer(&text);
                 }
             },
@@ -207,7 +212,11 @@ pub fn install(
     let answer = run.clone();
     search.connect_activate(move |_| {
         // Enter is the end of the query, not another keystroke.
-        if let Some(text) = waiting.borrow_mut().take() {
+        if let Some(id) = scheduled.borrow_mut().take() {
+            id.remove();
+        }
+        let query = waiting.borrow_mut().take();
+        if let Some(text) = query {
             answer(&text);
         }
         if let Some(list) = rows.upgrade()
