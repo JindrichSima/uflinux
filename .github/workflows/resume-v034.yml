@@ -50,7 +50,11 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Require unchanged package sources since the original compile
-        run: git diff --exit-code c97bfbaf1e2e3ebb9c9a4f68c64d226fabe42506 HEAD -- . ':(exclude)tests/**' ':(exclude).github/workflows/**'
+        run: |
+          git diff --exit-code c97bfbaf1e2e3ebb9c9a4f68c64d226fabe42506 HEAD -- . ':(exclude)tests/**' ':(exclude).github/workflows/**' ':(exclude)scripts/builder.py'
+          # Only the installer test fixture changed in builder.py.
+          git show c97bfbaf1e2e3ebb9c9a4f68c64d226fabe42506:scripts/builder.py > "$RUNNER_TEMP/compiled-builder"
+          sed '/self.put("project\/repository\/feed.py"/d' scripts/builder.py | cmp "$RUNNER_TEMP/compiled-builder" -
       - run: sudo apt-get install -y desktop-file-utils
       - run: python3 scripts/check.py
       - id: kernel

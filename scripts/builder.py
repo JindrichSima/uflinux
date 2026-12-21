@@ -2011,6 +2011,7 @@ class Builder:
                                       stdout=subprocess.PIPE).stdout.decode()
         if "libadwaita" in shell_libraries:
             raise RuntimeError("The resident desktop shell links libadwaita")
+        self.put("project/repository/feed.py", (PROJECT / "repository/feed.py").read_text())
         self.chroot("python3", "-m", "unittest", "discover", "-s", "/project/tests", "-p", "test_installer*.py")
         self.chroot("python3", "/project/tests/power-acpid-smoke.py")
         self.chroot("scanelf", "--needed", "/usr/bin/uflinux-desktop", stdout=(report / "elf.txt").open("w"))
