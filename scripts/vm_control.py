@@ -262,11 +262,17 @@ def auth_controls(frame, dialog):
     width, height = map(int, dimensions.split())
     if magic != b"P6" or maximum != b"255" or len(pixels) != width * height * 3:
         raise RuntimeError("Unexpected authorization screenshot format")
-    left, top = dialog["x"], dialog["y"]
-    right, bottom = left + dialog["width"], top + dialog["height"]
+    overlay = dialog.get("overlay")
+    if overlay:
+        # auth.rs centers a 380px GTK layer with a left-aligned action row.
+        left, top = width // 2 - 190, height // 2
+        right, bottom = left + 380, top + 160
+    else:
+        left, top = dialog["x"], dialog["y"]
+        right, bottom = left + dialog["width"], top + dialog["height"]
     # Restrict detection to the bottom button row. Ignore thin focus outlines.
     rows = []
-    for y in range(max(top, bottom - 67, 0), min(bottom - 12, height)):
+    for y in range(max(top if overlay else bottom - 67, top, 0), min(bottom - 12, height)):
         xs = []
         for x in range(max(left + 90, 0), min(right - 18, width)):
             i = (y * width + x) * 3
@@ -279,6 +285,11 @@ def auth_controls(frame, dialog):
         return None
     y = rows[len(rows) // 2][0]
     x = sorted(row[1] for row in rows)[len(rows) // 2]
+    if overlay:
+        if not (20 <= len(rows) <= 52 and rows[-1][0] - rows[0][0] < 55
+                and left + 110 <= x <= left + 240):
+            return None
+        dialog.update(x=left, width=380)
     # The entry sits one control height and an 8px gap above the buttons.
     return (x, y - len(rows) - 8, width, height), (x, y, width, height)
 

@@ -813,7 +813,7 @@ def main():
                 dialog = json.loads(re.search(r"AUTH_DIALOG:(\{[^\r\n]*\})", reply).group(1))
                 frame = (out / f"authorization-{action}.ppm").resolve()
                 with qmp(state) as request:
-                    for _ in range(24):
+                    for _ in range(72):
                         request("screendump", {"filename": str(frame)})
                         controls = auth_controls(frame.read_bytes(), dialog)
                         if controls:

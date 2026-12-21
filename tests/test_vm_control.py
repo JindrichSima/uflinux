@@ -14,6 +14,13 @@ from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, 
 
 
 class GreeterTests(unittest.TestCase):
+    def test_layer_shell_prompt_requires_painted_action(self):
+        dialog = dict(overlay=True)
+        self.assertIsNone(auth_controls(self.frame(password=True, button=False), dialog))
+        entry, button = auth_controls(self.frame(password=True), dialog)
+        self.assertEqual(button, (190, 184, 300, 230))
+        self.assertEqual(dialog["x"], -40)
+
     def test_masked_length_ignores_blinking_caret(self):
         for background in (30, 240):
             pixels = bytearray([background] * (380 * 40 * 3))

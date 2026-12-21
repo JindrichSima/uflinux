@@ -28,7 +28,8 @@ def wait_prompt(record):
     env = environment()
     prompts = {('org.uflinux.Desktop', 'Authentication Required'),
                ('org.uflinux.Settings', 'Administrator authorization')}
-    deadline = time.monotonic() + 40
+    started = time.monotonic()
+    deadline = started + 40
     previous = None
     while time.monotonic() < deadline:
         if record.exists():
@@ -38,6 +39,11 @@ def wait_prompt(record):
         windows = json.loads(data)['windows']
         focused = next((w for w in windows if w['focused']), {})
         prompt = next((w for w in windows if (w.get('app_id'), w.get('title')) in prompts), None)
+        # With no parent the desktop agent takes exclusive keyboard focus
+        # on a layer-shell surface. Pila only lists xdg toplevels. Have
+        # the host verify the painted controls before sending any input.
+        if not focused and not prompt and time.monotonic() - started > 3:
+            return {"overlay": True}
         if prompt and not prompt['focused']:
             subprocess.run(['pila', 'msg', 'focus', prompt['id']], env=env,
                            preexec_fn=demote, timeout=5, check=True)
