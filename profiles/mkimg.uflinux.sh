@@ -141,5 +141,17 @@ create_image_iso() {
 	if [ "${UFLINUX_COMPRESSED_LIVE:-1}" = 1 ]; then
 		APKROOT="$APKROOT" ARCH="$ARCH" sh /project/profiles/compressed-live.sh "$DESTDIR" "$DESTDIR/boot/initramfs-$flavor" || return 1
 	fi
-	/usr/lib/uflinux/grub/bin/grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)"
+	# GRUB 2.14's CHRP template omits the separator between the empty
+	# partition field and the filename. Open Firmware then passes a path
+	# where GRUB expects a partition number (Alpine grub patch 0012).
+	if [ "$ARCH" = ppc64le ]; then
+		local chrp=/usr/lib/uflinux/grub/lib/grub/powerpc-ieee1275/bootinfo.txt
+		sed -i 's|device;:\\boot|device;:,\\boot|' "$chrp" || return 1
+		grep -Fq '&device;:,\boot\grub\powerpc.elf' "$chrp" || return 1
+	fi
+	/usr/lib/uflinux/grub/bin/grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)" || return 1
+	if [ "$ARCH" = ppc64le ]; then
+		xorriso -osirrox on -indev "${OUTDIR}/${output_filename}" -extract /ppc/bootinfo.txt /tmp/uflinux-bootinfo.txt || return 1
+		cmp "$chrp" /tmp/uflinux-bootinfo.txt || return 1
+	fi
 }

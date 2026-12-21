@@ -34,7 +34,7 @@ def collect(out, arch, version, ananicy=None):
             if origin == 'uflinux-settings':
                 expected = ['6fb39305d9039971e92e5de22ddc0e6de6d27e18', 1797866593]
             elif origin == 'uflinux':
-                expected = [os.environ['GITHUB_SHA'], int(os.environ['SOURCE_DATE_EPOCH'])]
+                expected = ['72bcc69de3b83a12b676fd8d6fd3c13cf1688c07', 1797878765]
             else:
                 expected = ['c97bfbaf1e2e3ebb9c9a4f68c64d226fabe42506', 1797819380]
             if version != '0.3.4' or current_identity[:2] != expected:
@@ -125,7 +125,7 @@ def collect(out, arch, version, ananicy=None):
         shutil.copytree(shard / 'inputs' / arch, target)
     merged = dict(records['uflinux'] if restore else next(iter(records.values())))
     if restore:
-        merged.update(package_sources=revisions, restored_runs=[50768448538, 50833221223])
+        merged.update(package_sources=revisions, restored_runs=[50768448538, 50833221223, 50872834578])
     merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, ananicy_sources=ananicy, files={
         'packages/' + arch + '/' + name: {'sha256': sha(package), 'bytes': package.stat().st_size}
         for name, package in packages.items()})
