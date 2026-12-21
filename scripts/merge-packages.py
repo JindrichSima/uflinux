@@ -21,6 +21,8 @@ def collect(out, arch, version, ananicy=None):
         raise ValueError('All package shards are required')
     keys, packages, records, baseline, reused = {}, {}, {}, {}, []
     identity = None
+    restore = os.getenv("RESTORE_V034") == "50768448538"
+    revisions = {}
     for origin, expected_names in ((name, PACKAGE_NAMES[name]) for name in origins_for(arch)):
         shard = shards / origin
         source = shard / 'packages' / arch
@@ -28,6 +30,15 @@ def collect(out, arch, version, ananicy=None):
         if (record['arch'], record['version'], record['package'], record['sources']) != (arch, version, origin, LOCK):
             raise ValueError('Mismatched build inputs in shard ' + origin)
         current_identity = [record[key] for key in ('source_commit', 'source_date_epoch', 'repository_url')]
+        if restore:
+            if origin == 'uflinux-settings':
+                expected = [os.environ['GITHUB_SHA'], int(os.environ['SOURCE_DATE_EPOCH'])]
+            else:
+                expected = ['c97bfbaf1e2e3ebb9c9a4f68c64d226fabe42506', 1797819380]
+            if version != '0.3.4' or current_identity[:2] != expected:
+                raise ValueError('Unexpected source revision for ' + origin)
+            revisions[origin] = dict(zip(('source_commit', 'source_date_epoch'), expected))
+            current_identity = current_identity[2:]
         if identity is not None and current_identity != identity:
             raise ValueError('Package shards come from different builds')
         identity = current_identity
@@ -110,7 +121,9 @@ def collect(out, arch, version, ananicy=None):
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(shard / 'inputs' / arch, target)
-    merged = dict(next(iter(records.values())))
+    merged = dict(records['uflinux-settings'] if restore else next(iter(records.values())))
+    if restore:
+        merged.update(package_sources=revisions, restored_run=50768448538)
     merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, ananicy_sources=ananicy, files={
         'packages/' + arch + '/' + name: {'sha256': sha(package), 'bytes': package.stat().st_size}
         for name, package in packages.items()})
