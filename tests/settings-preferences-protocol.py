@@ -54,6 +54,21 @@ def wait(predicate, check_alive=True):
         time.sleep(.1)
     raise AssertionError('Preferences or drawn wallpaper did not converge: '+json.dumps(last))
 previous=call('GetState')['appearance']
+if os.environ.get('UFLINUX_TEST_RELOAD_BACKGROUND') == '1':
+    # On a cold emulated desktop the compositor can miss the first texture
+    # import deadline. Retarget the output once after startup, and require a
+    # real Pila import of the original wallpaper in desktop-smoke.sh.
+    wait(lambda: on_output() is not None)
+    if on_output()['renderer'] == 'gtk':
+        solid = dict(previous, solid_backgrounds={'HEADLESS-1': '#804020'})
+        try:
+            call('Execute', {'action': 'set-appearance', 'appearance': solid})
+            wait(lambda: (entry := on_output()) and entry['file'] is None and entry['color'] == '#804020')
+        finally:
+            call('Execute', {'action': 'set-appearance', 'appearance': previous})
+        wait(lambda: call('GetState')['appearance'] == previous)
+    raise SystemExit(0)
+
 # The shared preference applies to native Alt+Tab immediately and persists.
 for enabled in (False, True):
     changed = dict(previous, window_previews=enabled)
