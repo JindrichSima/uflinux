@@ -542,7 +542,7 @@ try:
             powered = any(t['kind'] == 'wifi' and t['powered'] for t in n['technologies'])
             can_scan = (powered and n['available'] and not n['offline'] and not n.get('authentication')
                         and not n['wifi_hardware_blocked'] and not n['wifi_software_blocked'])
-            assert shown('Refresh') == can_scan, 'Wi-Fi refresh visibility did not match radio state'
+            wait(lambda: shown('Scan') == can_scan, 'Wi-Fi scan visibility did not match radio state')
             if can_scan:
                 assert shown('More options'), 'Missing Wi-Fi actions menu'
         elif panel == 'bluetooth':
