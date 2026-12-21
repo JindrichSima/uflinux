@@ -228,6 +228,8 @@ def graphical_login(child, state):
 
 def graphical_unlock(child, state, out):
     """Lock through Pila and verify that PAM returns to the same desktop."""
+    guest(child, 'test "$(stat -c %U:%G:%a /etc/shadow)" = root:shadow:640')
+    guest(child, 'test ! -r /etc/shadow', admin=False)
     desktop = "pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon'"
     locker = "pgrep -u alice -f '^/usr/bin/uflinux-lockscreen --lock$'"
     marker = '/run/user/$(id -u alice)/uflinux-locked'

@@ -28,13 +28,15 @@ def collect(out, arch, version, ananicy=None):
         source = shard / 'packages' / arch
         record = json.loads((shard / 'metadata' / arch / 'compile.json').read_text())
         expected_lock = LOCK
-        if restore and origin != 'apk-tools':
+        if restore and origin not in ('apk-tools', 'uflinux-install'):
             expected_lock = {**LOCK, 'apk-tools': {'version': '3.0.13', 'revision': '100'}}
         if (record['arch'], record['version'], record['package'], record['sources']) != (arch, version, origin, expected_lock):
             raise ValueError('Mismatched build inputs in shard ' + origin)
         current_identity = [record[key] for key in ('source_commit', 'source_date_epoch', 'repository_url')]
         if restore:
             if origin == 'apk-tools':
+                expected = ['976270d6bdea9d4f3d485fdbb1f2084cd59d3352', 1797881407]
+            elif origin == 'uflinux-install':
                 expected = [os.environ['GITHUB_SHA'], int(os.environ['SOURCE_DATE_EPOCH'])]
             elif origin == 'uflinux-settings':
                 expected = ['6fb39305d9039971e92e5de22ddc0e6de6d27e18', 1797866593]
@@ -128,9 +130,9 @@ def collect(out, arch, version, ananicy=None):
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(shard / 'inputs' / arch, target)
-    merged = dict(records['apk-tools'] if restore else next(iter(records.values())))
+    merged = dict(records['uflinux-install'] if restore else next(iter(records.values())))
     if restore:
-        merged.update(package_sources=revisions, restored_runs=[50768448538, 50833221223, 50872834578])
+        merged.update(package_sources=revisions, restored_runs=[50768448538, 50833221223, 50872834578, 50881049474])
     merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, ananicy_sources=ananicy, files={
         'packages/' + arch + '/' + name: {'sha256': sha(package), 'bytes': package.stat().st_size}
         for name, package in packages.items()})

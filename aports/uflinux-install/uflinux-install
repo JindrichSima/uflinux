@@ -941,6 +941,10 @@ def install(args, plan, password):
                 run("chroot", str(target), "addgroup", args.user, group)
         run("chroot", str(target), "chpasswd", input=f"{args.user}:{password}\n")
     run("chroot", str(target), "passwd", "-l", "root", stdout=subprocess.DEVNULL)
+    # Keep the overlay root-only during setup. Once account creation is done,
+    # restore Alpine's ownership for the setgid shadow PAM helper.
+    run("chroot", str(target), "chown", "root:shadow", "/etc/shadow")
+    run("chroot", str(target), "chmod", "0640", "/etc/shadow")
     write(target, "etc/sudoers.d/uflinux-owner", "%wheel ALL=(ALL:ALL) ALL\n", 0o440)
     write(target, "etc/doas.d/uflinux.conf", "permit persist :wheel as root\n", 0o600)
     # All persistent login settings come from the installed defaults package.
