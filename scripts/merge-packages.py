@@ -27,11 +27,16 @@ def collect(out, arch, version, ananicy=None):
         shard = shards / origin
         source = shard / 'packages' / arch
         record = json.loads((shard / 'metadata' / arch / 'compile.json').read_text())
-        if (record['arch'], record['version'], record['package'], record['sources']) != (arch, version, origin, LOCK):
+        expected_lock = LOCK
+        if restore and origin != 'apk-tools':
+            expected_lock = {**LOCK, 'apk-tools': {'version': '3.0.13', 'revision': '100'}}
+        if (record['arch'], record['version'], record['package'], record['sources']) != (arch, version, origin, expected_lock):
             raise ValueError('Mismatched build inputs in shard ' + origin)
         current_identity = [record[key] for key in ('source_commit', 'source_date_epoch', 'repository_url')]
         if restore:
-            if origin == 'uflinux-settings':
+            if origin == 'apk-tools':
+                expected = [os.environ['GITHUB_SHA'], int(os.environ['SOURCE_DATE_EPOCH'])]
+            elif origin == 'uflinux-settings':
                 expected = ['6fb39305d9039971e92e5de22ddc0e6de6d27e18', 1797866593]
             elif origin == 'uflinux':
                 expected = ['72bcc69de3b83a12b676fd8d6fd3c13cf1688c07', 1797878765]
@@ -123,7 +128,7 @@ def collect(out, arch, version, ananicy=None):
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(shard / 'inputs' / arch, target)
-    merged = dict(records['uflinux'] if restore else next(iter(records.values())))
+    merged = dict(records['apk-tools'] if restore else next(iter(records.values())))
     if restore:
         merged.update(package_sources=revisions, restored_runs=[50768448538, 50833221223, 50872834578])
     merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, ananicy_sources=ananicy, files={
