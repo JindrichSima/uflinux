@@ -392,7 +392,7 @@ SUPPORTED_ARCHES = {*EFI_ARCH, "ppc64le"}
 
 
 def kernel_flavor(arch):
-    return {"x86_64": "uflinux-x86_64", "aarch64": "uflinux-aarch64", "riscv64": "uflinux-riscv64"}.get(arch, "lts")
+    return "uflinux-" + arch if arch in SUPPORTED_ARCHES else "lts"
 
 
 def install_arm64_efi_hook(target, flavor):

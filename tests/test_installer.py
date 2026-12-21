@@ -420,6 +420,7 @@ class InstallerTests(unittest.TestCase):
 
         self.assertIn("zstd", world_for("aarch64"))
         self.assertIn("zstd", world_for("ppc64le"))
+        self.assertEqual(installer.kernel_flavor("ppc64le"), "uflinux-ppc64le")
         self.assertNotIn("zstd", world_for("x86_64"))
 
     def test_gpt_bios_validates_a_dedicated_partition(self):

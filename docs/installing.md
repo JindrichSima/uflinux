@@ -210,8 +210,7 @@ firmware. Repeat `--suite` to request downloads, for example
 The dry run lists the suites and any automatic NVIDIA installation.
 
 The live ISO and fresh installation use the matching UFlinux project kernel
-on x86_64, aarch64 and riscv64. PowerPC uses
-Alpine's `linux-lts`. The SpacemiT K1 device image uses the Orange Pi RV2
+on x86_64, aarch64, riscv64 and ppc64le. The SpacemiT K1 device image uses the Orange Pi RV2
 kernel. Each ISO includes its kernel package, with the modules package the
 kernel depends on, for offline installations.
 

@@ -91,6 +91,11 @@ class KernelResolutionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no aarch64/rpi modules package"):
             describe(release_document(no_modules=("rpi",)))
 
+    def test_live_kernel_is_a_configured_target_on_every_architecture(self):
+        for arch, targets in CONFIG["targets"].items():
+            self.assertIn(arch, targets)
+            self.assertEqual(kernel_packages.live_flavor(arch), "uflinux-" + arch)
+
     def test_old_releases_can_omit_ppc64le_but_new_packages_need_both_halves(self):
         self.assertNotIn("ppc64le", describe(release_document(skip=("ppc64le",)))["packages"])
         with self.assertRaisesRegex(RuntimeError, "no ppc64le/ppc64le modules package"):
