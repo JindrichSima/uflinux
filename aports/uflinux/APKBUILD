@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=101
+pkgrel=102
 pkgdesc="Minimal Alpine desktop with Pila"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="all"
@@ -301,7 +301,7 @@ desktop() {
 	esac
 	depends="$depends $vaapi_drivers"
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
-	depends="$depends uflinux-files>=0.1.0-r45 uflinux-files-desktop>=0.1.0-r45 uflinux-files-searchd uflinux-software>=0.1.0-r21
+	depends="$depends uflinux-files>=0.1.0-r48 uflinux-files-desktop>=0.1.0-r48 uflinux-files-searchd uflinux-software>=0.1.0-r21
 		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -311,7 +311,7 @@ desktop() {
 	# the binaries until the user enables the service in Settings, and
 	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder as a separate
 	# package so that a system that never enables RDP can drop it.
-	depends="$depends uflinux-rds>=0.1.0-r17 uflinux-rds-vaapi uflinux-rds-moonlight>=2026.12-r6"
+	depends="$depends uflinux-rds>=0.1.0-r20 uflinux-rds-vaapi uflinux-rds-moonlight>=2026.12-r6"
 	# Printing and scanning (CUPS + SANE). Everything is installed but inert:
 	# cupsd and avahi-daemon are in no runlevel and the Document Scanner stays
 	# hidden until the "Enable printing" toggle in Settings turns the stack on.

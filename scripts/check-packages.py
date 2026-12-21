@@ -49,6 +49,8 @@ required.update({"autoconf", "automake", "dbus-dev", "glib-dev", "libmnl-dev", "
 required.update({"cmake", "zlib-dev", "zstd-dev", "ffmpeg", "libva",
                  "llvm23", "llvm23-dev", "llvm23-static", "llvm23-gtest", "clang23", "samurai",
                  "libxml2-dev", "coreutils", "font-dejavu"})
+required.update({"fmt-dev", "spdlog-dev", "nlohmann-json", "pcre2-dev", "bpftool", "libbpf-dev",
+                 "lld23", "pkgconf", "bash"})
 
 # Packages built from this repository's own aports tree are not in the Alpine
 # repositories; they are compiled by the build jobs before the image is assembled.

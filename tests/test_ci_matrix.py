@@ -130,9 +130,10 @@ class MatrixTests(unittest.TestCase):
     def test_each_architecture_has_the_origins_that_exist_on_it(self):
         # Every architecture compiles the portable origins and only its own
         # device-specific graphics packages.
-        portable={'apk-tools','pila','musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-grub','uflinux-lockscreen','uflinux-setup-cage','uflinux-settings','uflinux-install','uflinux-oobe','uflinux'}
-        for event,ref,full,count in [('pull_request','refs/heads/main',False,14),
-                                     ('workflow_dispatch','refs/heads/main',True,54)]:
+        portable={'apk-tools','pila','musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-grub','uflinux-lockscreen','uflinux-setup-cage','uflinux-settings','uflinux-install','uflinux-oobe','uflinux',
+                  'uflinux-ananicy'}
+        for event,ref,full,count in [('pull_request','refs/heads/main',False,15),
+                                     ('workflow_dispatch','refs/heads/main',True,58)]:
             result=ci.configuration(event,ref,full)
             jobs=result['packages']['include']
             self.assertEqual(len(jobs),count)

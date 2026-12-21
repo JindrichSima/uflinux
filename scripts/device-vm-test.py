@@ -68,6 +68,7 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
                            'printf "UFLINUX_%s\\n" SETUP_OK')
             guest.expect("UFLINUX_SETUP_OK")
             guest.sendline(f'test "$(uname -r)" = "{abi}" && test -b /dev/vda && '
+                           'test -e /run/openrc/started/ananicy-cpp && '
                            f'test "$(findmnt -no FSTYPE /)" = {filesystem} && test "$(findmnt -no FSTYPE -M /home)" = xfs && '
                            f'read total free < /run/uflinux-pool && test "$total" -gt {original_mib} && printf "UFLINUX_%s\\n" BOOT_OK')
             guest.expect("UFLINUX_BOOT_OK")

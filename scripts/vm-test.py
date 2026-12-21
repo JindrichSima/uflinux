@@ -651,6 +651,7 @@ def main():
             check_boot_errors(Path(log.name).read_text())
             guest(child, "df -h /; df -i /")
             guest(child, "test -e /run/uflinux-live; test $(id -un) = root; ! rc-service sshd status")
+            guest(child, "rc-service ananicy-cpp status")
             if args.mode == "uefi":
                 guest(child, "rc-service hwclock status; hwclock --show")
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
@@ -768,6 +769,8 @@ def main():
             try:
                 handoff_seconds = time.monotonic() - installed_start
                 panel_seconds = graphical_login(child, state)
+                transfer(child, ROOT / "tests/ananicy-vm.py", "/run/uflinux-ananicy-test.py")
+                guest(child, "python3 /run/uflinux-ananicy-test.py", timeout=60)
                 collect_idle(child, out / "session-idle-512m.json")
                 graphical_unlock(child, state, out)
                 transfer(child, ROOT / "tests/settings-installed.py", "/run/uflinux-settings-installed.py")

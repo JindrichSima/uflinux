@@ -7,11 +7,12 @@ from pathlib import Path
 import shutil
 import tempfile
 
+import ananicy_sources
 from builder import ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, LOCK, PROFILE_ARCHES, PACKAGE_NAMES, link_or_copy, origins_for, package_revision, package_version, sha, unsigned_digest
 from sbom import apk_metadata
 
 
-def collect(out, arch, version):
+def collect(out, arch, version, ananicy=None):
     out = Path(out).resolve()
     retain = os.environ.get("RETAIN_REBUILD_INPUTS", "true") == "true"
     shards = out / 'package-shards' / arch
@@ -30,8 +31,15 @@ def collect(out, arch, version):
         if identity is not None and current_identity != identity:
             raise ValueError('Package shards come from different builds')
         identity = current_identity
+        recorded_sources = record.get("ananicy_sources")
+        if origin == ananicy_sources.PACKAGE or (ananicy is None and recorded_sources is not None):
+            ananicy_sources.validate(recorded_sources)
+        if ananicy is None:
+            ananicy = recorded_sources
+        if recorded_sources is not None and recorded_sources != ananicy:
+            raise ValueError('Mismatched Ananicy sources in shard ' + origin)
         revision = package_revision(origin)
-        upstream = package_version(origin, version)
+        upstream = package_version(origin, version, ananicy)
         names, payloads = set(), {}
         key = (source / BUILD_KEY).read_text()
         for package in sorted(source.glob('*.apk')):
@@ -103,7 +111,7 @@ def collect(out, arch, version):
             shutil.rmtree(target)
         shutil.copytree(shard / 'inputs' / arch, target)
     merged = dict(next(iter(records.values())))
-    merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, files={
+    merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, ananicy_sources=ananicy, files={
         'packages/' + arch + '/' + name: {'sha256': sha(package), 'bytes': package.stat().st_size}
         for name, package in packages.items()})
     (metadata / 'compile.json').write_text(json.dumps(merged, indent=2) + '\n')
@@ -122,8 +130,11 @@ def main():
     parser.add_argument('--arch', choices=ARCHES, required=True)
     parser.add_argument('--version', required=True)
     parser.add_argument('--outdir', default='out')
+    parser.add_argument('--ananicy-inputs', type=Path)
     args = parser.parse_args()
-    collect(args.outdir, args.arch, args.version)
+    directory = args.ananicy_inputs or os.environ.get("UFLINUX_ANANICY_INPUTS")
+    manifest = ananicy_sources.read_bundle(Path(directory)) if directory else None
+    collect(args.outdir, args.arch, args.version, manifest)
 
 
 if __name__ == '__main__':

@@ -64,11 +64,12 @@ After each compile the Cargo and compiler caches are made world-readable: abuild
 leaves them owned by uid 1000 with mode 640, and the host user that archives or
 restores a cache directory cannot read those files otherwise.
 
-GitHub compiles ten independent origins per architecture. These include `connman`,
+GitHub compiles fourteen portable origins per architecture. These include `connman`,
 `gpu-screen-recorder`, `musl`, `pila`, `simp1e-cursors`, `uflinux`,
 `uflinux-install`, `uflinux-oobe`, `uflinux-lockscreen` and `uflinux-settings`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
-architecture alone. PR/main builds schedule eleven compile jobs (x86_64 only).
+architecture alone, and `uflinux-rv2-powervr` on riscv64. PR/main builds schedule
+fifteen compile jobs on x86_64.
 A release tag or a full-matrix manual run schedules one job per architecture and
 origin, with at most eight compile jobs running together.
 Each origin has its own VM, development signing key, timeout and cache. Heavy Rust
@@ -86,13 +87,49 @@ sudo --preserve-env=APK_REPOSITORY_URL python3 scripts/reproducibility.py \
   --arch x86_64 --version 0.1.0 --package uflinux-settings
 ```
 
-Repeat independently for the other origins. There are eleven in total on x86_64 and ten elsewhere.
+Repeat independently for the other origins.
 `--package` automatically uses
 `.state/ORIGIN` and `.cache/build/ORIGIN`, writing below
 `out/package-shards/ARCH/ORIGIN`. Explicit work/cache directory overrides must
 remain distinct for concurrent builds. Shards support only `packages`/`bootstrap`
 and never receive release keys. The ordinary `--stage all` command retains its
 existing sequential local-build behavior.
+
+New desktop images and installations include `uflinux-ananicy`, which bundles
+Ananicy C++, the OpenRC service, and both rule sets. The build selects the latest
+stable releases of Ananicy C++ and the CachyOS rules. All jobs use the same
+source bundle. The APK version contains both release numbers, and package reuse
+also checks the signed record of both commits and archive checksums.
+
+To share a source selection between independent local builds, run
+`python3 scripts/ananicy_sources.py --output /path/to/ananicy-sources` once and pass
+`--ananicy-inputs /path/to/ananicy-sources` to the build, reuse, merge, and clean
+rebuild commands. The Actions run retains this bundle as the `ananicy-sources`
+artifact. Keep the bundle to rebuild with the same upstream sources later.
+
+Existing desktop installations can opt in with `doas apk add uflinux-ananicy`.
+Place local overrides under `/etc/ananicy.d/90-local/` and apply changes with
+`doas rc-service ananicy-cpp restart`. First installation enables the service
+for the next boot. Use `doas rc-update del ananicy-cpp default` to disable it at
+boot.
+
+Ananicy uses eBPF process events when available on x86_64, aarch64 and riscv64.
+It falls back to Netlink events and then to a process scan every two seconds.
+Rules can use PCRE2, explicit CPU affinity, and latency hints on kernels that
+support them. UFLinux controls cgroup placement and OOM behavior.
+
+| Processes | Nice |
+| --- | ---: |
+| Pila | -5 |
+| Lockscreen | -4 |
+| Desktop shell and Cage | -3 |
+| Desktop apps, Files provider, RDP session, Wolf, and VA-API encoder | -2 |
+| Greetd and desktop portals | 0 |
+| Bulk file indexing and software catalog refresh | +5 |
+
+Bulk indexing and catalog refresh also use best-effort I/O priority 6. The
+Files and RDS packages give the index worker and VA-API encoder distinct
+process names so their rules target those workers.
 
 The [Pila package](pila.md) uses the same profile archive and replay option
 as ConnMan and GPU Screen Recorder on native x86_64 and aarch64 builders.
@@ -147,7 +184,8 @@ An origin is reusable only when the published release history
 `name-version-rN` the current sources describe. Since the version comes from the tag
 or `config/sources.lock.json`, the signal for "this origin changed" is the `pkgrel`
 in `aports/ORIGIN/APKBUILD`: bumping it makes the origin ineligible until the new
-build is published. Anything else counts as unchanged.
+build is published. The `uflinux-ananicy` version comes from the build's source
+bundle. Its APK also carries both selected upstream source identities.
 
 The download is checked before it is kept: the APK must carry the expected origin,
 version and architecture, its embedded signature must verify against the published
@@ -169,7 +207,7 @@ compiling, and skips the compiler cache, the musl profiling tools, the compile a
 the clean-rebuild steps when the fetch produced a complete shard. Every job still
 uploads a shard, so image assembly is unaffected.
 
-The build produces 43 custom APKs per architecture and 48 on x86_64.
+The build produces 52 portable custom APKs, 57 in total on x86_64 and 53 on riscv64.
 These include ConnMan (7), Pila (3), musl (5), uflinux-lockscreen (1), the Simp1e
 cursors (2), gpu-screen-recorder (4), Settings (8), the distribution packages
 (11), `uflinux-install` (1) and `uflinux-oobe` (1).

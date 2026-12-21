@@ -213,7 +213,10 @@ enable_service boot lvm localmount hwclock modules sysctl hostname bootmisc sysl
 enable_service default uflinux-splash-stop dbus elogind iwd connman uflinux-bluetooth tlp uflinux-acpid uflinux-routes greetd
 mkdir -p /etc/runlevels/tty
 for service in /etc/runlevels/default/*; do
-	[ "${service##*/}" = greetd ] || cp -P "$service" /etc/runlevels/tty/
+	case "${service##*/}" in
+		greetd|ananicy-cpp) ;;
+		*) cp -P "$service" /etc/runlevels/tty/ ;;
+	esac
 done
 enable_service shutdown killprocs mount-ro
 
