@@ -6,12 +6,14 @@ use serde_json::{Value, json};
 use std::{
     io::{BufRead, BufReader, Read, Write},
     os::unix::{fs::OpenOptionsExt, net::UnixStream},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 fn request(msg: Value) -> Option<Value> {
     let mut socket = UnixStream::connect(std::env::var_os("PILA_SOCKET")?).ok()?;
-    let timeout = Some(Duration::from_millis(300));
+    // This IPC runs off the GTK thread. A cold software renderer can take
+    // several frames to finish importing a full output texture.
+    let timeout = Some(Duration::from_secs(3));
     socket.set_read_timeout(timeout).ok()?;
     socket.set_write_timeout(timeout).ok()?;
     writeln!(socket, "{msg}").ok()?;
@@ -114,18 +116,27 @@ fn submit(
         msg["op"] = json!("load-cache");
         msg["key"] = json!(key);
     }
-    for _ in 0..30 {
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while Instant::now() < deadline {
         let Some(reply) = request(msg.clone()) else {
+            eprintln!(
+                "Pila wallpaper request failed on {output} during {}",
+                msg["op"]
+            );
             break;
         };
         if reply["ready"] == true {
             return Some(id);
         }
         if reply["pending"] != true {
+            eprintln!("Pila could not import the wallpaper texture on {output}");
             break;
         }
         msg["op"] = json!("status");
         std::thread::sleep(Duration::from_millis(40));
+    }
+    if Instant::now() >= deadline {
+        eprintln!("Pila wallpaper import timed out on {output}");
     }
     clear(output, &id);
     None

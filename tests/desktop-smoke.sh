@@ -279,11 +279,6 @@ alive "$panel" 'Resident desktop' "$results/desktop.log"
 kill -0 "$terminal"
 # The shell draws the wallpaper itself, so the desktop being alive is only half
 # of it: the appearance the service published has to be on the output.
-case "$(uname -m)" in
-	ppc64le|riscv64)
-		UFLINUX_TEST_RELOAD_BACKGROUND=1 python3 /project/tests/settings-preferences-protocol.py
-		;;
-esac
 background_ready=0
 for _attempt in $(seq 1 60); do
 	alive "$panel" 'Resident desktop' "$results/desktop.log"
