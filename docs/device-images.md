@@ -301,8 +301,9 @@ zstd -d < uflinux-0.1.0-rpi-aarch64.img.zst | sudo dd of=/dev/sdX bs=8M oflag=di
 sync
 ```
 
-The uncompressed image is 6144 MiB, so any larger card, eMMC
-or disk works. Verify the checksum sidecar and the
+Every uncompressed disk image is exactly 8 GB (8,000,000,000 bytes).
+Check the actual capacity before flashing. Some cards sold as 8 GB
+provide fewer usable bytes. Verify the checksum sidecar and the
 GitHub attestation first:
 
 ```sh

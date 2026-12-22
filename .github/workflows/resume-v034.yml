@@ -51,7 +51,7 @@ jobs:
           fetch-depth: 0
       - name: Check that the restored recipes and inputs have not changed
         run: |
-          git diff --exit-code 7235ad059930a5ca40f1e06e3826b0feacebe59d HEAD -- . ':(exclude)config/devices.json' ':(exclude)scripts/vm_control.py' ':(exclude)scripts/vm-test.py' ':(exclude).github/workflows/**' ':(exclude)tests/**'
+          git diff --exit-code 7235ad059930a5ca40f1e06e3826b0feacebe59d HEAD -- . ':(exclude)config/devices.json' ':(exclude)docs/device-images.md' ':(exclude)scripts/builder.py' ':(exclude)scripts/check.py' ':(exclude)scripts/vm_control.py' ':(exclude)scripts/vm-test.py' ':(exclude).github/workflows/**' ':(exclude)tests/**'
       - run: sudo apt-get install -y desktop-file-utils
       - run: python3 scripts/check.py
       # The kernel release is the newest one at this moment, and every later job

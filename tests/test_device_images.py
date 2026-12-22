@@ -50,16 +50,18 @@ def tearDownModule():
 
 class DeviceLayoutTests(unittest.TestCase):
     def test_geometry_is_sector_aligned(self):
-        layout = device_partitions(6144)
+        layout = device_partitions(8_000_000_000)
         self.assertEqual(layout["esp_start"], builder.ESP_START)
         self.assertEqual(layout["root_start"], builder.ESP_START + builder.ESP_SECTORS)
-        self.assertEqual(layout["total"], 6144 * 2048)
+        self.assertEqual(layout["total"], 15_625_000)
         self.assertEqual(layout["esp_size"], builder.ESP_SECTORS)
         # A 1 MiB backup GPT is reserved at the end of the disk.
         self.assertEqual(layout["root_size"], layout["total"] - layout["root_start"] - 2048)
         self.assertLess(layout["root_start"] + layout["root_size"], layout["total"])
         with self.assertRaises(ValueError):
-            device_partitions(256)
+            device_partitions(256 << 20)
+        with self.assertRaises(ValueError):
+            device_partitions(8_000_000_001)
 
     def test_uuids_are_stable_and_well_formed(self):
         first = device_uuids("0.1.0:rpi:aarch64")
@@ -75,7 +77,7 @@ class DeviceLayoutTests(unittest.TestCase):
 
     def test_partition_script_pins_guids_and_types(self):
         uuids = device_uuids("0.1.0:rpi:aarch64")
-        script = device_partition_script(device_partitions(6144), uuids)
+        script = device_partition_script(device_partitions(8_000_000_000), uuids)
         self.assertIn("label: gpt", script)
         self.assertIn("label-id: " + uuids["disk"], script)
         self.assertIn("type=" + builder.GPT_ESP_TYPE, script)
@@ -83,7 +85,7 @@ class DeviceLayoutTests(unittest.TestCase):
         self.assertIn("uuid=" + uuids["esp"], script)
         self.assertIn("uuid=" + uuids["root"], script)
         self.assertIn("name=ESP", script)
-        pc = device_partition_script(device_partitions(6144, bios=True), uuids, bios=True)
+        pc = device_partition_script(device_partitions(8_000_000_000, bios=True), uuids, bios=True)
         self.assertIn("type=" + builder.GPT_BIOS_TYPE, pc)
         self.assertIn("name=LVM", pc)
 
@@ -302,7 +304,7 @@ class DeviceImageCheckTests(unittest.TestCase):
                disk_mbr=b"bootstrap"):
         """Run the checker against a synthetic disk whose ESP is faked."""
         uuids = device_uuids("0.1.0:check:" + boot)
-        layout = device_partitions(1024, bios=boot == "pc")
+        layout = device_partitions(1 << 30, bios=boot == "pc")
         with tempfile.TemporaryDirectory() as temporary:
             image = Path(temporary) / "disk"
             body = b"\0" * 512 + b"LABELONE"
@@ -525,7 +527,7 @@ class DeviceImageCheckTests(unittest.TestCase):
 
     def test_geometry_drift_is_rejected(self):
         uuids = device_uuids("0.1.0:check:drift")
-        layout = device_partitions(1024)
+        layout = device_partitions(1 << 30)
         with tempfile.TemporaryDirectory() as temporary:
             image = Path(temporary) / "disk"
             image.write_bytes(b"")

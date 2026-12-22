@@ -89,11 +89,11 @@ def device_uuids(seed):
     return {"disk": uuid("disk"), "esp": uuid("esp"), "root": uuid("root"), "serial": serial}
 
 
-def device_partitions(size_mib, bios=False):
+def device_partitions(size_bytes, bios=False):
     """ESP and LVM partition geometry in 512 byte sectors."""
-    total = size_mib * (1024 * 1024 // SECTOR)
-    if size_mib * 1024 * 1024 % SECTOR or total < ESP_SECTORS + 4096:
-        raise ValueError(f"invalid image size {size_mib} MiB")
+    total, remainder = divmod(size_bytes, SECTOR)
+    if remainder or total <= ESP_SECTORS + 4096 + (2048 if bios else 0):
+        raise ValueError(f"invalid image size {size_bytes} bytes")
     bios_start = ESP_START + ESP_SECTORS
     root_start = bios_start + (2048 if bios else 0)
     return {"esp_start": ESP_START, "esp_size": ESP_SECTORS, "root_start": root_start,
@@ -1713,7 +1713,7 @@ class Builder:
                  "lvm2", "thin-provisioning-tools", "xfsprogs"]
         self.tools(*tools)
         uuids = device_uuids(f"{self.args.version}:{name}:{arch}")
-        layout = device_partitions(device["img_size_mib"], bios=device["boot"] == "pc")
+        layout = device_partitions(device["img_size_bytes"], bios=device["boot"] == "pc")
         args = argparse.Namespace(**vars(self.args))
         args.workdir = str(Path(self.args.workdir).resolve() / "device" / name)
         # The device rootfs pulls kernels and firmware that no other stage uses;
@@ -1763,7 +1763,7 @@ class Builder:
             device_snapshot(root.root, staging, rootfs=True)
             device_snapshot(root.root / DEVICE_ESP.lstrip("/"), esp)
         disk = snapshot / "disk"
-        run(["truncate", "-s", f"{device['img_size_mib']}M", disk])
+        run(["truncate", "-s", str(device["img_size_bytes"]), disk])
         is_pc = device["boot"] == "pc"
         run(["sfdisk", "--quiet", "--force", str(disk)],
             input=device_partition_script(layout, uuids, bios=is_pc), text=True)

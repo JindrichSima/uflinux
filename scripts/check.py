@@ -126,7 +126,7 @@ for device_id, device in devices.items():
         f"{device_id} must use a supported initramfs compression")
     check(device["packages"] and all(re.fullmatch(r"[a-z0-9][a-z0-9+.-]*", p) for p in device["packages"]), \
         f"{device_id} needs a list of Alpine package names")
-    check(isinstance(device["img_size_mib"], int) and device["img_size_mib"] > 512, f"{device_id} needs a usable image size")
+    check(device["img_size_bytes"] == 8_000_000_000, f"{device_id} must have an 8 GB disk image")
     check(re.fullmatch(r"tty[A-Z]*[0-9]+", device["serial"]), f"{device_id} needs a serial console device")
     check(isinstance(device["nura"], bool), f"{device_id} must state whether the Nura repository is used")
     # mkinitfs copies custom_files verbatim from the rootfs root, so the paths are

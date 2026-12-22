@@ -95,11 +95,9 @@ class DevicesConfigTests(unittest.TestCase):
                 self.assertIn("grub-bios", device["packages"], device_id)
                 self.assertIn("grub-efi", device["packages"], device_id)
 
-    def test_images_leave_room_for_the_root_filesystem(self):
+    def test_all_disk_images_are_decimal_8_gb(self):
         for device_id, device in devices.items():
-            # Retain headroom for first-boot driver installation.
-            floor = 6144 if device["boot"] == "pc" else 4096
-            self.assertGreaterEqual(device["img_size_mib"], floor, device_id)
+            self.assertEqual(device["img_size_bytes"], 8_000_000_000, device_id)
 
     def test_all_devices_use_xfs(self):
         for device in devices.values():
