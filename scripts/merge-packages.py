@@ -21,33 +21,13 @@ def collect(out, arch, version, ananicy=None):
         raise ValueError('All package shards are required')
     keys, packages, records, baseline, reused = {}, {}, {}, {}, []
     identity = None
-    restore = os.getenv("RESTORE_V034") == "50768448538"
-    revisions = {}
     for origin, expected_names in ((name, PACKAGE_NAMES[name]) for name in origins_for(arch)):
         shard = shards / origin
         source = shard / 'packages' / arch
         record = json.loads((shard / 'metadata' / arch / 'compile.json').read_text())
-        expected_lock = LOCK
-        if restore and origin not in ('apk-tools', 'uflinux-install'):
-            expected_lock = {**LOCK, 'apk-tools': {'version': '3.0.13', 'revision': '100'}}
-        if (record['arch'], record['version'], record['package'], record['sources']) != (arch, version, origin, expected_lock):
+        if (record['arch'], record['version'], record['package'], record['sources']) != (arch, version, origin, LOCK):
             raise ValueError('Mismatched build inputs in shard ' + origin)
         current_identity = [record[key] for key in ('source_commit', 'source_date_epoch', 'repository_url')]
-        if restore:
-            if origin == 'apk-tools':
-                expected = ['976270d6bdea9d4f3d485fdbb1f2084cd59d3352', 1797881407]
-            elif origin == 'uflinux-install':
-                expected = [os.environ['GITHUB_SHA'], int(os.environ['SOURCE_DATE_EPOCH'])]
-            elif origin == 'uflinux-settings':
-                expected = ['6fb39305d9039971e92e5de22ddc0e6de6d27e18', 1797866593]
-            elif origin == 'uflinux':
-                expected = ['72bcc69de3b83a12b676fd8d6fd3c13cf1688c07', 1797878765]
-            else:
-                expected = ['c97bfbaf1e2e3ebb9c9a4f68c64d226fabe42506', 1797819380]
-            if version != '0.3.4' or current_identity[:2] != expected:
-                raise ValueError('Unexpected source revision for ' + origin)
-            revisions[origin] = dict(zip(('source_commit', 'source_date_epoch'), expected))
-            current_identity = current_identity[2:]
         if identity is not None and current_identity != identity:
             raise ValueError('Package shards come from different builds')
         identity = current_identity
@@ -130,9 +110,7 @@ def collect(out, arch, version, ananicy=None):
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(shard / 'inputs' / arch, target)
-    merged = dict(records['uflinux-install'] if restore else next(iter(records.values())))
-    if restore:
-        merged.update(package_sources=revisions, restored_runs=[50768448538, 50833221223, 50872834578, 50881049474])
+    merged = dict(next(iter(records.values())))
     merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, ananicy_sources=ananicy, files={
         'packages/' + arch + '/' + name: {'sha256': sha(package), 'bytes': package.stat().st_size}
         for name, package in packages.items()})
