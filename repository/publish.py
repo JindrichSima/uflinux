@@ -11,8 +11,10 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-from feed import (ARCHES, PROJECTS, EXTRA, NAME, KEY, URL, DIGEST, catalog, filename,
-                  index, metadata, owner, require, sha, validate_horizon, verify_manifest)
+from feed import (APP_PROJECTS, APPS_EXTRA, ARCHES, EXTRA_APP_ORIGINS, HORIZON_ORIGIN,
+                  LEGACY_PROJECTS, PROJECTS, EXTRA, NAME, KEY, URL, DIGEST, catalog,
+                  filename, horizon_paths, index, metadata, owner, require, sha,
+                  validate_extra_apps, validate_horizon, validate_horizon_upgrade, verify_manifest)
 
 
 def sftp(commands, optional=False):
@@ -50,6 +52,9 @@ def read_base(root, keys, cache):
 
 
 def merge(root, keys, project, fresh, old):
+    extras_active = project == APPS_EXTRA or APPS_EXTRA in old['versions']
+    first_extra_release = project == APPS_EXTRA and APPS_EXTRA not in old['versions']
+    transferring = horizon_paths(old) if first_extra_release else set()
     for name in EXTRA[project]:
         # Base files are hard links into the cache shared across retries.
         (root / name).unlink()
@@ -63,30 +68,44 @@ def merge(root, keys, project, fresh, old):
             require(project == 'apps', 'missing architecture ' + arch)
             continue
         records = index(folder, keys, root / 'incoming.adb')['packages']
-        incoming[arch] = records
+        incoming[arch] = []
         origins = set()
+        accepted = set()
         for item in records:
-            require(owner(item) == project, 'unexpected owner for ' + filename(item))
-            origins.add(item.get('origin', item['name']))
-        for name, item in previous.items():
-            if item['project'] != project:
+            name = filename(item)
+            origin = item.get('origin', item['name'])
+            # An apps build started before the handoff can finish after it.
+            if project == 'apps' and extras_active and origin == HORIZON_ORIGIN:
                 continue
-            if project != 'apps' or item.get('origin', item['name']) in origins:
+            require(owner(item, extras_active) == project, 'unexpected owner for ' + name)
+            origins.add(origin)
+            accepted.add(name)
+            incoming[arch].append(item)
+        for name, item in previous.items():
+            if f'{arch}/{name}' in transferring or (item['project'] == project and
+                    (project not in APP_PROJECTS or item.get('origin', item['name']) in origins)):
                 (root / arch / name).unlink()
         for package in new:
+            if package.name not in accepted:
+                continue
             dest = root / arch / package.name
             require(not dest.exists(), 'package collision')
             shutil.copyfile(package, dest)
-    if project == 'apps':
+    if project == APPS_EXTRA:
+        origins = {item.get('origin', item['name']) for rows in incoming.values() for item in rows}
+        validate_extra_apps(incoming, EXTRA_APP_ORIGINS if first_extra_release else origins)
+        if first_extra_release:
+            validate_horizon_upgrade(old, incoming)
+    elif project == 'apps':
         validate_horizon(incoming)
 
 
 def sign(root, keys, private, project, old, revision, epoch):
-    records = catalog(root, keys, private)
     versions = old['versions'].copy() if old else {
-        p: {'epoch': 0, 'revision': 'seed'} for p in PROJECTS}
-    require(epoch >= versions[project]['epoch'], 'older project revision')
+        p: {'epoch': 0, 'revision': 'seed'} for p in LEGACY_PROJECTS}
+    require(epoch >= versions.get(project, {'epoch': 0})['epoch'], 'older project revision')
     versions[project] = {'epoch': epoch, 'revision': revision}
+    records = catalog(root, keys, private, extras_active=APPS_EXTRA in versions)
     manifest = {'id': uuid.uuid4().hex, 'project': project, 'base': old['id'] if old else None,
                 'versions': versions, 'files': metadata(root, records), 'catalog': records}
     (root / 'manifest.json').write_text(json.dumps(manifest, sort_keys=True) + '\n')

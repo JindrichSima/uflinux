@@ -18,8 +18,8 @@ packages and preserves their signatures. GitHub hosts the release notes, checksu
 Use a separate Ed25519 key pair for each publishing repository. Store each
 complete OpenSSH private key as its own repository secret
 `REPO_SFTP_PRIVATE_KEY`. Install only its public half for the matching SFTP user.
-Use the protected environment `apk-signing` on all four repositories, including
-the browser. Limit it to main and release tags. Store the shared P-384 PEM pair
+Use the protected environment `apk-signing` on each publishing repository.
+Limit it to main and release tags. Store the shared P-384 PEM pair
 as `APK_SIGNING_PRIVATE_KEY` and `APK_SIGNING_PUBLIC_KEY`. Never give the
 production key to a compile job. See [APK bootstrap](apkv3.md).
 
@@ -27,7 +27,7 @@ Set the following repository variables on each project.
 
 | Variable | Value |
 |---|---|
-| REPO_SFTP_USER | `repo-uflinux`, `repo-apps` or `repo-kernel` respectively |
+| REPO_SFTP_USER | `repo-uflinux`, `repo-apps`, `repo-kernel` or `repo-apps-extra` |
 | REPO_SFTP_HOST | The literal IPv6 address of the origin |
 | REPO_SFTP_PORT | `22` |
 | REPO_SFTP_KNOWN_HOSTS | Complete verified Ed25519 known_hosts entry for the address |
@@ -46,11 +46,11 @@ run with Publish enabled goes directly to the pinned SFTP publisher. A failed
 build shard leaves its previous packages in place. Pull requests, branch
 smoke tests and manual validation runs do not sign or publish packages.
 
-With the three repositories
-checked out side by side, run `python3 uflinux/repository/pin.py` at the
-published uflinux commit. Commit both caller updates. Repeat the pinning step
-when adopting a new publisher. Keep publisher code, host policy and client
-trust keys in sync when adding packages or targets.
+With `uflinux`, `apps`, `kernel` and `apps-extra` checked out side by side,
+run `python3 uflinux/repository/pin.py` at the published uflinux commit.
+Commit the workflow pin updates and set `APK_REPOSITORY_PUBLISHER_SHA` to that
+commit in the three external callers. Keep publisher code, host policy and
+client trust keys in sync when adding packages or targets.
 
 Trusted releases submit an artifact called `repository-input`. The shared
 workflow reads the active signed manifest, verifies packages, replaces only
@@ -59,6 +59,29 @@ changed blobs. A final SFTP rename signals completion. The VM rechecks every
 signature and package set, compares independently rebuilt indexes and switches
 `live/current` atomically. Concurrent writers refresh their base and retry.
 The workflow checks the receipt and verifies the public HTTPS response.
+
+## Apps Extra cutover
+
+1. Create the public `UFlinux-project/apps-extra` repository and push its
+   `main` branch. Create a dedicated SFTP deploy key. Save the private half
+   under the existing local deployment configuration as `apps-extra` and
+   install its public half on the origin as
+   `/etc/uflinux-repo/apps-extra.pub`.
+2. Deploy the shared publisher and run the origin provisioning script to add
+   the `repo-apps-extra` account and install the new validator. Configure the
+   GitHub variables and deploy credential with
+   `python3 repository/configure-github.py --project apps-extra`. Configure
+   `apk-signing` and repin the existing publisher workflows to the deployed
+   implementation before the first Apps Extra upload.
+3. Build the full Apps Extra matrix on `main`. Dispatch the workflow with the
+   package selection empty and **Publish** enabled for the first release.
+   The origin accepts the complete Craft catalog and transfers the matching
+   HorizonMC pair in one snapshot. The existing feed stays live while the
+   release builds and validates.
+4. Verify the signed manifest lists `apps-extra` and the four public indexes
+   resolve both upgraded HorizonMC APKs. Land the removal of the HorizonMC
+   build and updater from `apps`. Set `APPS_EXTRA_UPDATES_ENABLED=true` on
+   `apps-extra` to resume daily HorizonMC updates.
 
 ## Release downloads
 
@@ -85,8 +108,8 @@ the corresponding GitHub release. The workflow can also be run manually.
 ## Origin maintenance
 
 On the dedicated Alpine VM, keep `feed.py` and the contents of
-`repository/server/` under `/etc/uflinux-repo`. Install the three deploy
-public keys as `uflinux.pub`, `apps.pub` and `kernel.pub` there and the single
+`repository/server/` under `/etc/uflinux-repo`. Install the four deploy
+public keys as `uflinux.pub`, `apps.pub`, `kernel.pub` and `apps-extra.pub` there and the single
 `uflinux-2026.ec384.pub` under `keys/`. Install the verified x86_64 static
 client from the bootstrap release as `/etc/uflinux-repo/bin/apk` (mode 0755).
 Run `sh provision.sh` from that directory as root.

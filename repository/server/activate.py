@@ -11,8 +11,9 @@ import time
 import traceback
 from pathlib import Path
 
-from feed import (ARCHES, PROJECTS, EXTRA, NAME, DIGEST, catalog, metadata, require,
-                  sha, verify_manifest)
+from feed import (APPS_EXTRA, ARCHES, EXTRA_APP_ORIGINS, LEGACY_PROJECTS, PROJECTS,
+                  EXTRA, NAME, DIGEST, catalog, horizon_paths, metadata, require, sha,
+                  validate_extra_apps, validate_horizon_upgrade, verify_manifest)
 
 BASE = Path('/srv/uflinux')
 LIVE = BASE / 'live'
@@ -42,8 +43,42 @@ def allowed(path):
     return arch in ARCHES and (name == 'Packages.adb' or NAME.fullmatch(name))
 
 
-def unchanged(files, project):
-    return {path: value for path, value in files.items() if value[0] not in (project, 'index')}
+def unchanged(files, project, omit=()):
+    return {path: value for path, value in files.items()
+            if value[0] not in (project, 'index') and path not in omit}
+
+
+def verify_transition(old, manifest, project):
+    before, after = old['versions'], manifest['versions']
+    first_extra_release = project == APPS_EXTRA and APPS_EXTRA not in before
+    expected_projects = set(before) | {project}
+    require(set(before) in (set(LEGACY_PROJECTS), set(PROJECTS)) and set(after) == expected_projects,
+            'invalid projects')
+    for other in before:
+        if other != project:
+            require(before[other] == after[other], 'changed other revision')
+    require(after[project]['epoch'] >= before.get(project, {'epoch': 0})['epoch'], 'older revision')
+    transferring = horizon_paths(old) if first_extra_release else ()
+    require(unchanged(manifest['files'], project) == unchanged(old['files'], project, transferring),
+            'foreign changes')
+    return first_extra_release
+
+
+def verify_extras(old, records, files, first_extra_release):
+    packages = {arch: [item for item in entries.values() if item['project'] == APPS_EXTRA]
+                for arch, entries in records.items()}
+    if first_extra_release:
+        validate_extra_apps(packages, EXTRA_APP_ORIGINS)
+        validate_horizon_upgrade(old, packages)
+        return
+    changed = set()
+    for snapshot in (old['catalog'], records):
+        for arch, entries in snapshot.items():
+            for name, item in entries.items():
+                path = f'{arch}/{name}'
+                if item['project'] == APPS_EXTRA and files.get(path) != old['files'].get(path):
+                    changed.add(item.get('origin', item['name']))
+    validate_extra_apps(packages, changed)
 
 
 def activate(project, job, staging):
@@ -61,16 +96,12 @@ def activate(project, job, staging):
     if manifest['base'] != (old['id'] if old else None):
         return 'conflict'
     files = manifest['files']
+    first_extra_release = False
     if old:
-        require(unchanged(files, project) == unchanged(old['files'], project), 'foreign changes')
-        before, after = old['versions'], manifest['versions']
-        require(set(after) == set(PROJECTS), 'invalid projects')
-        for other in PROJECTS:
-            if other != project:
-                require(before[other] == after[other], 'changed other revision')
-        require(after[project]['epoch'] >= before[project]['epoch'], 'older revision')
+        first_extra_release = verify_transition(old, manifest, project)
     else:
         require(project == 'uflinux', 'only uflinux can initialize')
+        require(set(manifest['versions']) == set(LEGACY_PROJECTS), 'invalid seed projects')
         seed = json.loads((BASE / 'seed-v3/seed.json').read_text())
         expected = {p.split('/', 1)[1]: [p.split('/')[0], h] for p, h in seed.items() if not p.startswith('uflinux/')}
         require({p: v for p, v in files.items() if v[0] in ('apps', 'kernel')} == expected, 'seed mismatch')
@@ -88,9 +119,11 @@ def activate(project, job, staging):
             tmp.chmod(0o644)
             tmp.rename(obj)
         os.link(obj, staging / path)
-    records = catalog(staging, KEYS)
+    records = catalog(staging, KEYS, extras_active=APPS_EXTRA in manifest['versions'])
     require(records == manifest['catalog'] and metadata(staging, records) == files,
             'catalog, ownership or content mismatch')
+    if project == APPS_EXTRA:
+        verify_extras(old, records, files, first_extra_release)
     history = json.loads((staging / 'releases.json').read_bytes())
     if not old:
         require(len(history) == 1, 'migration must start a fresh history')

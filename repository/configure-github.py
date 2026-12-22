@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Set repository-scoped SFTP credentials from the local keyring, without logging values."""
 import base64
+import argparse
 import json
 from ipaddress import IPv6Address
 import subprocess
@@ -13,7 +14,12 @@ from nacl.public import PublicKey, SealedBox
 from feed import PROJECTS, URL
 
 directory = Path.home() / '.config/uflinux-repo'
-if sys.argv[1:] == ['--stdin']:
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--stdin', action='store_true', help='Read the GitHub token from stdin')
+parser.add_argument('--project', choices=PROJECTS, action='append',
+                    help='Configure only this publishing repository (repeatable)')
+args = parser.parse_args()
+if args.stdin:
     token = sys.stdin.read().strip()
 else:
     token = subprocess.run(['secret-tool', 'lookup', 'service', 'github-uflinux',
@@ -35,7 +41,7 @@ def api(path, method='GET', data=None):
         raise SystemExit(f'{project} {method} {path}: HTTP {error.code}') from None
 
 
-for project in PROJECTS:
+for project in args.project or PROJECTS:
     base = f'https://api.github.com/repos/UFlinux-project/{project}/actions/'
     pub = api('secrets/public-key')
     box = SealedBox(PublicKey(base64.b64decode(pub['key'])))

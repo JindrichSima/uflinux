@@ -9,12 +9,12 @@ test -x "$conf/bin/apk"
 test -s "$conf/keys/uflinux-2026.ec384.pub"
 id repo-publish >/dev/null 2>&1 || adduser -S -D -H -s /sbin/nologin repo-publish
 grep -q "^repo-read:" /etc/group || addgroup -S repo-read
-addgroup repo-publish repo-read
+id -Gn repo-publish | tr ' ' '\n' | grep -Fxq repo-read || addgroup repo-publish repo-read
 for dir in live objects status; do
     mkdir -p "$base/$dir"
     chown repo-publish "$base/$dir"
 done
-for project in uflinux apps kernel; do
+for project in uflinux apps kernel apps-extra; do
     account=repo-$project
     id "$account" >/dev/null 2>&1 || adduser -D -H -h "/incoming/$project" -s /sbin/nologin "$account"
     mkdir -p "$base/incoming/$project"
@@ -29,7 +29,7 @@ done
 # End the global config with a Match block. Alpine includes drop-ins before
 # its global Subsystem line, where a Match block would invalidate the file.
 cat > "$conf/sftp.conf" <<'END'
-Match User repo-uflinux,repo-apps,repo-kernel
+Match User repo-uflinux,repo-apps,repo-kernel,repo-apps-extra
     ChrootDirectory /srv/uflinux
     AuthorizedKeysFile /etc/uflinux-repo/%u.authorized
     AuthenticationMethods publickey

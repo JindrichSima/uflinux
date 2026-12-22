@@ -156,6 +156,11 @@ def main():
                     if (nvidia.get("kernel_release") != kernels()["tag"] or
                             nvidia.get("nvidia_egl") is not True or nvidia.get("software_egl") is not True):
                         raise ValueError("Missing NVIDIA package compatibility check for the release kernel")
+                    assets = kernels()["packages"].get(arch, {}).get("nvdriver", {}).get("driver_assets", {})
+                    nvdriver = check.get("nvdriver", {})
+                    if assets and (nvdriver.get("kernel_release") != kernels()["tag"] or
+                                   nvdriver.get("egl") is not True or nvdriver.get("software_egl") is not True):
+                        raise ValueError("Missing NVDRIVER package compatibility check for the release kernel")
                     proof = json.loads((out / "metadata" / arch / "reproducibility.json").read_text())
                     payloads = {p.name: unsigned_digest(p) for p in (out / "repository" / arch).glob("*.apk")}
                     if not proof.get("matched") or proof.get("baseline") != payloads or proof.get("rebuilt") != payloads:
