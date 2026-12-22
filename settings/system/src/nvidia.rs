@@ -38,16 +38,16 @@
 
 use crate::boot::{self, Kind, command_line};
 use crate::operations::command;
+mod switch;
 mod unlock;
 
 use serde_json::{Value, json};
-use settings_core::{NvidiaSystemAction, NvidiaUnlock, Result, files, nvidia::scan_pci};
+use settings_core::{NvidiaDriver, NvidiaSystemAction, NvidiaUnlock, Result, files, nvidia::scan_pci};
 use std::{
     fs,
     io::{Read, Seek, SeekFrom},
+    os::{fd::AsRawFd, unix::fs::OpenOptionsExt},
     path::{Path, PathBuf},
-    sync::atomic::AtomicBool,
-    sync::atomic::Ordering,
 };
 
 /// The only package this module knows about. Its name is a constant, never an
@@ -110,25 +110,41 @@ const ID_PREFIX: &str = "uflinux-";
 const HOTKEY: &str = "--hotkey=";
 const INITRD: &str = "initrd ";
 
+#[derive(Clone, Copy)]
+struct DriverBoot {
+    flavour: &'static str,
+    kernel: &'static str,
+    initramfs: &'static str,
+    begin: &'static str,
+    end: &'static str,
+    label: &'static str,
+}
+
+const NVIDIA: DriverBoot = DriverBoot {
+    flavour: FLAVOUR, kernel: KERNEL, initramfs: INITRAMFS,
+    begin: BEGIN, end: END, label: "NVIDIA",
+};
+const NVDRIVER: DriverBoot = DriverBoot {
+    flavour: "nvdriver", kernel: "vmlinuz-uflinux-nvdriver", initramfs: "initramfs-uflinux-nvdriver",
+    begin: "# uflinux-nvdriver begin", end: "# uflinux-nvdriver end", label: "NVDRIVER",
+};
+
 /// Two overlapping apk transactions would corrupt the package database, and the
 /// service happily runs up to eight requests at once, so the verbs are guarded
 /// rather than serialised: waiting behind a five minute install would look like
 /// a hang, while a refusal says exactly what to do about it.
-static BUSY: AtomicBool = AtomicBool::new(false);
-
-/// Releases the guard even if the transaction panics, so a failure can never
-/// wedge the page.
-struct Guard;
-impl Drop for Guard {
-    fn drop(&mut self) {
-        BUSY.store(false, Ordering::SeqCst);
+fn acquired() -> Result<fs::File> {
+    let file = fs::OpenOptions::new().write(true).create(true).mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW).open("/run/uflinux-settings-graphics.lock")
+        .map_err(|error| error.to_string())?;
+    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+        return Err(crate::mark("A driver operation is already running").into());
     }
+    Ok(file)
 }
 
-fn acquired() -> Result<Guard> {
-    BUSY.compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
-        .map(|_| Guard)
-        .map_err(|_| crate::mark("A driver operation is already running").to_string())
+pub fn synchronize_nvdriver() -> Result<()> {
+    switch::synchronize()
 }
 
 fn pc_image() -> bool {
@@ -151,8 +167,8 @@ pub fn setup() -> Result<()> {
 
 /// Read the release from the x86 bzImage setup header. The kernel on the boot
 /// partition can be older than the one just unpacked by apk at /boot.
-fn driver_abi(kernel: &Path) -> Result<String> {
-    let invalid = crate::mark("Could not read the NVIDIA boot kernel version");
+fn driver_abi(kernel: &Path, driver: DriverBoot) -> Result<String> {
+    let invalid = crate::mark("Could not read the graphics driver boot kernel version");
     let mut image = fs::File::open(kernel).map_err(|error| error.to_string())?;
     let mut header = [0; 14];
     image.seek(SeekFrom::Start(0x202)).map_err(|_| invalid)?;
@@ -175,7 +191,7 @@ fn driver_abi(kernel: &Path) -> Result<String> {
         .and_then(|bytes| std::str::from_utf8(bytes).ok())
         .filter(|value| {
             value.starts_with(|first: char| first.is_ascii_digit())
-                && value.ends_with("-uflinux-nvidia")
+                && value.ends_with(&format!("-uflinux-{}", driver.flavour))
                 && value
                     .bytes()
                     .all(|byte| byte.is_ascii_alphanumeric() || b"._+-".contains(&byte))
@@ -192,15 +208,15 @@ pub fn prepare_installer_initramfs() -> Result<()> {
     if !Path::new(STAGING).join(KERNEL).is_file() {
         return Err(crate::mark("The NVIDIA kernel is missing").into());
     }
-    prepare_initramfs(&Path::new(STAGING).join(INITRAMFS))
+    prepare_initramfs(&Path::new(STAGING).join(INITRAMFS), NVIDIA)
 }
 
-fn prepare_initramfs(destination: &Path) -> Result<()> {
-    let version = driver_abi(&destination.with_file_name(KERNEL))?;
+fn prepare_initramfs(destination: &Path, driver: DriverBoot) -> Result<()> {
+    let version = driver_abi(&destination.with_file_name(driver.kernel), driver)?;
     let modules = Path::new("/lib/modules").join(&version);
     if !modules.is_dir() {
         return Err(format!(
-            "The NVIDIA boot kernel {version} has no matching installed modules"
+            "The boot kernel {version} has no matching installed modules"
         ));
     }
     command("depmod", &["-a", &version], INSTALL_TIMEOUT)?;
@@ -212,7 +228,7 @@ fn prepare_initramfs(destination: &Path) -> Result<()> {
     let temp =
         destination.with_extension(format!("new-{}-{}", std::process::id(), files::unique()));
     let result = (|| {
-        let feature_available = ["modules", "files"].iter().all(|extension| {
+        let feature_available = driver.flavour == FLAVOUR && ["modules", "files"].iter().all(|extension| {
             Path::new(&format!("/etc/mkinitfs/features.d/gpu-unlock.{extension}")).is_file()
         }) && Path::new("/lib/firmware/gpu-unlock").is_dir()
             && modules
@@ -247,9 +263,9 @@ esac
             ],
             INSTALL_TIMEOUT,
         )?;
-        let image = fs::File::open(&temp).map_err(|_| crate::mark("Missing NVIDIA initramfs"))?;
+        let image = fs::File::open(&temp).map_err(|_| crate::mark("Missing graphics driver initramfs"))?;
         if image.metadata().map_err(|error| error.to_string())?.len() == 0 {
-            return Err(crate::mark("Missing NVIDIA initramfs").into());
+            return Err(crate::mark("Missing graphics driver initramfs").into());
         }
         image.sync_all().map_err(|error| error.to_string())?;
         fs::rename(&temp, destination).map_err(|error| error.to_string())
@@ -285,7 +301,7 @@ fn update_gpu_unlock(requested: Option<&str>) -> Result<()> {
     validate_grub(&updated)?;
     if unlock::configured(&updated).is_some_and(|targets| !targets.is_empty()) {
         // The new image can also boot the old entries if writing GRUB fails.
-        prepare_initramfs(&root.join(directory).join(INITRAMFS))?;
+        prepare_initramfs(&root.join(directory).join(INITRAMFS), NVIDIA)?;
     }
     if updated != original {
         write(&config, &updated)?;
@@ -314,6 +330,10 @@ fn package_installed() -> bool {
 pub fn execute(action: &NvidiaSystemAction) -> Result<Value> {
     match action {
         NvidiaSystemAction::Status {} => Ok(status()),
+        NvidiaSystemAction::SelectDriver { driver } => {
+            switch::select(*driver)?;
+            Ok(status())
+        }
         NvidiaSystemAction::SetGpuUnlock { enabled } => {
             if !package_installed() {
                 return Err(
@@ -329,6 +349,10 @@ pub fn execute(action: &NvidiaSystemAction) -> Result<Value> {
             Ok(status())
         }
         NvidiaSystemAction::Install {} => {
+            if switch::nvdriver_installed() {
+                switch::select(NvidiaDriver::Nvidia)?;
+                return Ok(status());
+            }
             let _guard = acquired()?;
             let existing = package_installed();
             let install = || -> Result<()> {
@@ -380,7 +404,7 @@ fn install_boot() -> Result<()> {
     let _lock = boot::lock()?;
     prepare_installer_initramfs()?;
     let directory = boot::locate(true)?;
-    install_at(directory.root())
+    install_at(directory.root(), NVIDIA, None)
 }
 
 /// Adds the driver's boot entry and puts the kernel it points at where the boot
@@ -389,7 +413,7 @@ fn install_boot() -> Result<()> {
 ///
 /// Writing is idempotent, so an earlier attempt that stopped partway is repaired
 /// by the next one rather than offered twice.
-fn install_at(root: &Path) -> Result<()> {
+fn install_at(root: &Path, driver: DriverBoot, previous_unlock: Option<&str>) -> Result<()> {
     let Some(directory) = layout(root) else {
         return Err(crate::mark("No boot entries were found on the boot partition").to_string());
     };
@@ -399,9 +423,9 @@ fn install_at(root: &Path) -> Result<()> {
     let (ucode, arguments) = stock_entry(&base, Kind::Grub).ok_or(crate::mark(
         "The boot entries do not look like a UFlinux configuration",
     ))?;
-    let kernel = format!("/{KERNEL}");
+    let kernel = format!("/{}", driver.kernel);
     let mut initrds = ucode;
-    initrds.push(format!("/{INITRAMFS}"));
+    initrds.push(format!("/{}", driver.initramfs));
     let initrds = initrds.join(" ");
     let submenu = base.lines().any(|line| line == PRIMARY);
     let generated = command(
@@ -412,29 +436,43 @@ fn install_at(root: &Path) -> Result<()> {
             "",
             arguments.as_str(),
             directory,
-            if submenu { "driver-block" } else { "legacy" },
+            if !submenu { "legacy" } else if driver.flavour == FLAVOUR {
+                "driver-block"
+            } else {
+                "nvdriver-block"
+            },
         ],
         MENU_TIMEOUT,
     )?;
-    let block = if submenu {
+    let mut block = if submenu {
         // The generator supplies one removable block defining both the
         // main action and the function invoked inside Advanced options.
-        if !generated.starts_with(BEGIN) || !generated.trim_end().ends_with(END) {
+        if !generated.starts_with(driver.begin) || !generated.trim_end().ends_with(driver.end) {
             return Err(crate::mark("The boot menu generator produced no entries").into());
         }
         generated.lines().map(String::from).collect()
     } else {
-        entry_block(&generated)
+        entry_block(&generated, driver)
     };
     if block.is_empty() {
         return Err(crate::mark("The boot menu generator produced no entries").to_string());
     }
-    let updated = unlock::update(
-        &insert_block(&base, &block),
-        unlock::existing_targets(&text),
-    )?;
+    if driver.flavour == NVDRIVER.flavour {
+        // A hidden experimental-driver boot still needs time for Escape to
+        // expose the stock entry, even on systems using the old flat menu.
+        block.splice(1..1, [
+            "if [ \"$uflinux_menu\" != 1 ]; then",
+            "    set timeout_style=hidden",
+            "    set timeout=5",
+            "fi",
+        ].map(str::to_string));
+    }
+    let mut updated = insert_block(&base, &block);
+    if driver.flavour == FLAVOUR {
+        updated = unlock::update(&updated, previous_unlock.or_else(|| unlock::existing_targets(&text)))?;
+    }
     validate_grub(&updated)?;
-    for name in [KERNEL, INITRAMFS] {
+    for name in [driver.kernel, driver.initramfs] {
         copy_onto(name, root, directory)?;
     }
     write(&config, &updated)
@@ -539,15 +577,16 @@ fn insert_block(text: &str, block: &[String]) -> String {
 /// for byte however the block was placed in it.
 fn strip_block(text: &str) -> String {
     let mut kept = String::with_capacity(text.len());
-    let mut inside = false;
+    let mut end = None;
     let mut first = true;
     for line in text.split('\n') {
-        if !inside && line.trim_end() == BEGIN {
-            inside = true;
+        if end.is_none() {
+            end = [NVIDIA, NVDRIVER].into_iter()
+                .find(|driver| line.trim_end() == driver.begin).map(|driver| driver.end);
         }
-        if inside {
-            if line.trim_end() == END {
-                inside = false;
+        if let Some(marker) = end {
+            if line.trim_end() == marker {
+                end = None;
             }
             continue;
         }
@@ -564,7 +603,7 @@ fn strip_block(text: &str) -> String {
 /// Everything else in the output is dropped: the preamble would be a second
 /// copy of settings already at the top of the file, and the firmware and memtest
 /// entries would be second copies of entries the menu already offers.
-fn entry_block(text: &str) -> Vec<String> {
+fn entry_block(text: &str, driver: DriverBoot) -> Vec<String> {
     let mut block = Vec::new();
     let mut inside = false;
     for line in text.split('\n') {
@@ -572,7 +611,7 @@ fn entry_block(text: &str) -> Vec<String> {
             if line == "}" {
                 inside = false;
                 block.push(line.to_string());
-                block.push(END.to_string());
+                block.push(driver.end.to_string());
             } else {
                 block.push(line.to_string());
             }
@@ -580,8 +619,8 @@ fn entry_block(text: &str) -> Vec<String> {
         }
         if line.starts_with(ENTRY) {
             inside = true;
-            block.push(BEGIN.to_string());
-            block.push(rebrand(line));
+            block.push(driver.begin.to_string());
+            block.push(rebrand(line, driver));
         }
     }
     block
@@ -591,8 +630,8 @@ fn entry_block(text: &str) -> Vec<String> {
 /// the id gains the driver's name, the hotkey is dropped, and the label says
 /// which kernel it boots. The generator separates words with single spaces, so
 /// rebuilding the line from its words loses nothing.
-fn rebrand(line: &str) -> String {
-    let labelled = line.replacen("UFLinux (", "UFLinux (NVIDIA driver, ", 1);
+fn rebrand(line: &str, driver: DriverBoot) -> String {
+    let labelled = line.replacen("UFLinux (", &format!("UFLinux ({} driver, ", driver.label), 1);
     let mut words = Vec::new();
     let mut identifier = false;
     for word in labelled.split_whitespace() {
@@ -602,7 +641,7 @@ fn rebrand(line: &str) -> String {
         if identifier {
             identifier = false;
             words.push(match word.strip_prefix(ID_PREFIX) {
-                Some(mode) => format!("{ID_PREFIX}nvidia-{mode}"),
+                Some(mode) => format!("{ID_PREFIX}{}-{mode}", driver.flavour),
                 None => word.to_string(),
             });
             continue;
@@ -659,9 +698,8 @@ fn status() -> Value {
         .as_deref()
         .and_then(|text| apk_version(text, PACKAGE));
     let installed = recorded.is_some();
-    let kernel_flavour = fs::read_to_string(OS_RELEASE)
-        .ok()
-        .and_then(|text| kernel_flavour(&text));
+    let osrelease = fs::read_to_string(OS_RELEASE).ok();
+    let kernel_flavour = osrelease.as_deref().and_then(kernel_flavour);
     let modules_loaded = fs::read_to_string(PROC_MODULES)
         .ok()
         .is_some_and(|text| modules_loaded(&text));
@@ -677,6 +715,9 @@ fn status() -> Value {
     });
     if database.is_none() {
         state["error"] = json!(crate::mark("The package database is unreadable"));
+    }
+    if let Some(selection) = switch::status(database.as_deref(), osrelease.as_deref()) {
+        state["driver_selection"] = json!(selection);
     }
     if installed {
         let cmdline = fs::read_to_string("/proc/cmdline").unwrap_or_default();
@@ -786,9 +827,9 @@ mod tests {
         let release = b"7.3.6-uflinux-nvidia (builder@uflinux)";
         image[0x300..0x300 + release.len()].copy_from_slice(release);
         fs::write(&path, &image).unwrap();
-        assert_eq!(driver_abi(&path).unwrap(), "7.3.6-uflinux-nvidia");
+        assert_eq!(driver_abi(&path, NVIDIA).unwrap(), "7.3.6-uflinux-nvidia");
         fs::write(&path, b"not a kernel").unwrap();
-        assert!(driver_abi(&path).is_err());
+        assert!(driver_abi(&path, NVIDIA).is_err());
         fs::remove_file(path).unwrap();
     }
 
@@ -910,7 +951,7 @@ mod tests {
             "mitigations=off quiet splash",
             "mitigations=off modules=nvme,ahci quiet splash",
         );
-        let text = insert_block(GRUB, &entry_block(&generated));
+        let text = insert_block(GRUB, &entry_block(&generated, NVIDIA));
         let enabled = unlock::update(&text, None).unwrap();
         assert_eq!(enabled.matches("gpu_unlock.targets=all").count(), 1);
         assert!(enabled.contains("modules=nvme,ahci,gpu_unlock gpu_unlock.targets=all"));
@@ -925,7 +966,7 @@ mod tests {
 
     #[test]
     fn migration_promotes_a_legacy_target_and_clears_the_bypass_entry() {
-        let text = insert_block(GRUB, &entry_block(GENERATED)).replace(
+        let text = insert_block(GRUB, &entry_block(GENERATED, NVIDIA)).replace(
             "rc_runlevel=tty",
             "rc_runlevel=tty modules=gpu_unlock,xfs gpu_unlock.targets=0000:01:00.0",
         );
@@ -966,7 +1007,7 @@ mod tests {
 
     #[test]
     fn only_the_generated_entries_are_kept() {
-        let block = entry_block(GENERATED);
+        let block = entry_block(GENERATED, NVIDIA);
         assert_eq!(block.first().map(String::as_str), Some(BEGIN));
         assert_eq!(block.last().map(String::as_str), Some(END));
         let text = block.join("\n");
@@ -992,12 +1033,12 @@ mod tests {
 
     #[test]
     fn a_generated_config_with_no_entries_yields_no_block() {
-        assert!(entry_block("set default=0\n}\n").is_empty());
+        assert!(entry_block("set default=0\n}\n", NVIDIA).is_empty());
     }
 
     #[test]
     fn a_new_entry_becomes_the_default_and_leaves_no_trace_when_removed() {
-        let block = entry_block(GENERATED);
+        let block = entry_block(GENERATED, NVIDIA);
         let updated = insert_block(GRUB, &block);
         // The block goes in under the installer's own preamble, so the `set
         // default=0` the installer wrote now selects the driver kernel while the
@@ -1021,7 +1062,7 @@ mod tests {
     #[test]
     fn a_config_without_recognisable_entries_still_takes_the_block() {
         // The fallback keeps the block valid, and it still round-trips.
-        let block = entry_block(GENERATED);
+        let block = entry_block(GENERATED, NVIDIA);
         let updated = insert_block("set default=0\n", &block);
         assert!(updated.starts_with("set default=0\n"));
         assert!(contains_block(&updated));
@@ -1032,7 +1073,7 @@ mod tests {
     fn a_block_between_entries_is_removed_without_merging_the_file() {
         let text = format!(
             "set default=0\n{}\nmenuentry 'Other' {{ }}\n",
-            entry_block(GENERATED).join("\n")
+            entry_block(GENERATED, NVIDIA).join("\n")
         );
         assert_eq!(strip_block(&text), "set default=0\nmenuentry 'Other' { }\n");
     }
@@ -1050,7 +1091,7 @@ mod tests {
         assert_eq!(clean(&root), Ok(()));
         assert_eq!(fs::read_to_string(&config).unwrap(), GRUB);
 
-        let updated = insert_block(GRUB, &entry_block(GENERATED));
+        let updated = insert_block(GRUB, &entry_block(GENERATED, NVIDIA));
         fs::write(&config, &updated).unwrap();
         for name in [KERNEL, INITRAMFS] {
             fs::write(root.join("boot").join(name), "x").unwrap();

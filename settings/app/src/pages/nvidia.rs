@@ -1,6 +1,6 @@
 use super::*;
-use settings_core::NvidiaUnlockStatus;
-use std::{cell::RefCell, rc::Rc};
+use settings_core::{NvidiaDriver, NvidiaDriverSelection, NvidiaUnlockStatus};
+use std::{cell::{Cell, RefCell}, rc::Rc};
 
 /// UFLinux ships the NVIDIA open kernel module as an opt-in package
 /// that also pulls in the kernel flavour carrying it, so the page has to say
@@ -15,7 +15,9 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         parent,
         "Graphics driver",
         "applications-graphics-symbolic",
-        |s| s.nvidia.modules_loaded,
+        |s| s.nvidia.modules_loaded || s.nvidia.driver_selection.as_ref().is_some_and(|driver| {
+            driver.running == Some(NvidiaDriver::Nvdriver)
+        }),
     );
     let (status_group, body) = status(app, &headline);
     let cards = card_section(app);
@@ -34,11 +36,11 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         let nvidia = &state.nvidia;
         let shown = relevant(nvidia);
         cards_widget.set_visible(shown);
-        body.set_visible(shown);
+        body.set_visible(shown || nvidia.driver_selection.is_some());
         // Removal ignores `relevant`: a machine that has the package must always
         // be able to get rid of it, even after the card was pulled or detection
         // failed, or the driver and its kernel flavour would be stranded.
-        removal_widget.set_visible(nvidia.installed);
+        removal_widget.set_visible(nvidia.installed && nvidia.driver_selection.is_none());
     });
 }
 
@@ -61,20 +63,23 @@ fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
     app.bind_for(Surface::Full, &group, move |state| {
         let nvidia = &state.nvidia;
         if let Some(label) = target.upgrade() {
-            label.set_text(&headline(nvidia));
+            label.set_text(&nvidia.driver_selection.as_ref()
+                .map_or_else(|| headline(nvidia), selection_headline));
         }
         if let Some(label) = trouble.upgrade() {
             label.set_text(&nvidia.error.clone().unwrap_or_default());
             label.set_visible(nvidia.error.is_some());
         }
         if let Some(label) = no_card_target.upgrade() {
-            label.set_visible(!nvidia.available && nvidia.gpus.is_empty());
+            label.set_visible(!nvidia.available && nvidia.gpus.is_empty() && nvidia.driver_selection.is_none());
         }
     });
 
     let body = column();
     body.set_visible(false);
     group.append(&body);
+
+    body.append(&selector(app));
 
     // The switch lives in a box of its own: GTK4 inherits insensitivity down
     // the tree, so dimming the box dims the row and its label together.
@@ -97,6 +102,7 @@ fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
     let switch_target = switch_box.downgrade();
     app.bind_for(Surface::Full, &switch_box, move |state| {
         if let Some(box_row) = switch_target.upgrade() {
+            box_row.set_visible(state.nvidia.driver_selection.is_none());
             box_row.set_sensitive(install_sensitive(&state.nvidia));
         }
     });
@@ -109,7 +115,7 @@ fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
     let reason_target = reason.downgrade();
     app.bind_for(Surface::Full, &reason, move |state| {
         if let Some(label) = reason_target.upgrade() {
-            label.set_visible(!state.nvidia.open_compatible);
+            label.set_visible(state.nvidia.driver_selection.is_none() && !state.nvidia.open_compatible);
         }
     });
 
@@ -121,10 +127,89 @@ fn status(app: &Rc<App>, headline_label: &gtk::Label) -> (Group, gtk::Box) {
     let restart_target = restart.downgrade();
     app.bind_for(Surface::Full, &restart, move |state| {
         if let Some(label) = restart_target.upgrade() {
-            label.set_visible(state.nvidia.reboot_required);
+            label.set_visible(state.nvidia.driver_selection.as_ref()
+                .map_or(state.nvidia.reboot_required, |selection| selection.reboot_required));
         }
     });
     (group, body)
+}
+
+const DRIVERS: [NvidiaDriver; 3] = [NvidiaDriver::Nouveau, NvidiaDriver::Nvidia, NvidiaDriver::Nvdriver];
+
+fn selection_headline(selection: &NvidiaDriverSelection) -> String {
+    let running = match selection.running {
+        Some(NvidiaDriver::Nouveau) => "Nouveau",
+        Some(NvidiaDriver::Nvidia) => "NVIDIA",
+        Some(NvidiaDriver::Nvdriver) => "NVDRIVER",
+        None => return tr("No graphics driver is bound to the detected NVIDIA cards.").into(),
+    };
+    tr("{driver} is in use.").replace("{driver}", running)
+}
+
+fn selector(app: &Rc<App>) -> gtk::Box {
+    let row = column();
+    row.set_visible(false);
+    let picker = combo_row(&row, "Driver for the next boot", &["Nouveau", "NVIDIA", "NVDRIVER"], 0);
+    let choice = picker.clone();
+    let apply = button(app, "Apply driver selection", move || Action::NvidiaSystem {
+        operation: NvidiaSystemAction::SelectDriver { driver: DRIVERS[choice.selected() as usize] },
+    });
+    apply.set_halign(gtk::Align::Start);
+    row.append(&apply);
+    let detail = muted("");
+    row.append(&detail);
+    let current = Cell::new(None);
+    let row_ref = row.downgrade();
+    let picker_ref = picker.downgrade();
+    let apply_ref = apply.downgrade();
+    let detail_ref = detail.downgrade();
+    app.bind_for(Surface::Full, &row, move |state| {
+        let (Some(row), Some(picker), Some(apply), Some(detail)) =
+            (row_ref.upgrade(), picker_ref.upgrade(), apply_ref.upgrade(), detail_ref.upgrade())
+        else { return };
+        let selection = state.nvidia.driver_selection.as_ref();
+        row.set_visible(selection.is_some());
+        if let Some(selection) = selection {
+            if current.replace(Some(selection.selected)) != Some(selection.selected) {
+                let index = DRIVERS.iter().position(|driver| *driver == selection.selected).unwrap_or_default();
+                picker.set_selected(index as u32);
+            }
+            update_selector(&state.nvidia, &picker, &apply, &detail);
+        }
+    });
+    let app_ref = Rc::downgrade(app);
+    let apply_ref = apply.downgrade();
+    let detail_ref = detail.downgrade();
+    picker.connect_selected_notify(move |picker| {
+        if let (Some(app), Some(apply), Some(detail)) = (app_ref.upgrade(), apply_ref.upgrade(), detail_ref.upgrade()) {
+            update_selector(&app.state.borrow().nvidia, picker, &apply, &detail);
+        }
+    });
+    row
+}
+
+fn update_selector(nvidia: &Nvidia, picker: &Combo, apply: &gtk::Button, detail: &gtk::Label) {
+    let Some(selection) = nvidia.driver_selection.as_ref() else { return };
+    let Some(&wanted) = DRIVERS.get(picker.selected() as usize) else {
+        apply.set_sensitive(false);
+        return;
+    };
+    let (available, message) = match wanted {
+        NvidiaDriver::Nvidia if !nvidia.open_compatible || nvidia.gpus.is_empty() =>
+            (false, tr("NVIDIA does not support every detected NVIDIA graphics card.").into()),
+        NvidiaDriver::Nvdriver if !selection.nvdriver_compatible =>
+            (false, tr("NVDRIVER has not been qualified for every detected NVIDIA graphics card.").into()),
+        NvidiaDriver::Nvdriver if selection.nvdriver_available == Some(false) =>
+            (false, tr("NVDRIVER is temporarily unavailable from the package repository.").into()),
+        NvidiaDriver::Nvdriver => (true, selection.nvdriver_version.as_ref().map_or_else(
+            || tr("NVDRIVER is experimental. The stock kernel is available in Advanced options.").into(),
+            |version| tr("NVDRIVER version {version}").replace("{version}", version))),
+        _ => (true, String::new()),
+    };
+    let cleanup = wanted == NvidiaDriver::Nouveau && (nvidia.installed || selection.nvdriver_version.is_some());
+    apply.set_sensitive(available && (wanted != selection.selected || cleanup));
+    detail.set_text(&message);
+    detail.set_visible(!message.is_empty());
 }
 
 fn gpu_unlock_control(app: &Rc<App>) -> gtk::Box {
@@ -180,7 +265,9 @@ fn gpu_unlock_control(app: &Rc<App>) -> gtk::Box {
     let switch_target = switch.downgrade();
     let restart_target = restart.downgrade();
     app.bind_for(Surface::Full, &body, move |state| {
-        let policy = state.nvidia.gpu_unlock.as_ref();
+        let policy = state.nvidia.gpu_unlock.as_ref().filter(|_| {
+            state.nvidia.driver_selection.as_ref().is_none_or(|selection| selection.selected == NvidiaDriver::Nvidia)
+        });
         if let Some(body) = target.upgrade() {
             body.set_visible(policy.is_some());
         }
@@ -237,7 +324,7 @@ fn gpu_row(gpu: &NvidiaGpu) -> adw::ExpanderRow {
             tr(if gpu.open_compatible {
                 mark("Supports the NVIDIA open kernel module")
             } else {
-                mark("Nouveau recommended")
+                mark("Legacy NVIDIA graphics")
             })
             .as_str(),
         )
@@ -382,19 +469,11 @@ fn pre_turing(nvidia: &Nvidia) -> String {
 
 /// Secondary text inside a card row: the machine's own data, so not translated.
 fn gpu_detail(gpu: &NvidiaGpu) -> String {
-    let pci = if gpu.pci_address.is_empty() {
+    if gpu.pci_address.is_empty() {
         format!("PCI id {}", gpu.device_id)
     } else {
         format!("PCI {} · device ID {}", gpu.pci_address, gpu.device_id)
-    };
-    format!(
-        "{pci} · {}",
-        if gpu.open_compatible {
-            "open driver supported"
-        } else {
-            "nouveau recommended"
-        }
-    )
+    }
 }
 
 const NO_CARD_NOTE: &str = mark(
@@ -594,11 +673,11 @@ mod tests {
     fn a_card_row_names_the_recommended_driver() {
         assert_eq!(
             gpu_detail(&gpu("1b80", false)),
-            "PCI id 1b80 · nouveau recommended"
+            "PCI id 1b80"
         );
         assert_eq!(
             gpu_detail(&gpu("2204", true)),
-            "PCI id 2204 · open driver supported"
+            "PCI id 2204"
         );
     }
 }

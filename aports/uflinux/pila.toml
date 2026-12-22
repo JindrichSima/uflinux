@@ -24,6 +24,10 @@ hot-corner = false
 [cursor]
 theme = "simp1e-cursors-adw-dark"
 shake-to-find = false
+[input.mouse]
+accel-profile = "flat"
+[input.trackball]
+accel-profile = "flat"
 [xwayland]
 enabled = true
 idle-timeout = 60
@@ -72,14 +76,14 @@ enabled = true
 "Print" = "spawn uflinux-screencapture"
 "Shift+Print" = "spawn uflinux-screencapture --record"
 "Ctrl+Print" = "spawn uflinux-screencapture --record"
-"XF86AudioRaiseVolume" = { action = "spawn uflinux-settingsctl volume 5", allow-when-locked = true, repeat = true }
-"XF86AudioLowerVolume" = { action = "spawn uflinux-settingsctl volume -5", allow-when-locked = true, repeat = true }
-"XF86AudioMute" = { action = "spawn uflinux-settingsctl mute", on-release = true, allow-when-locked = true }
-"XF86AudioMicMute" = { action = "spawn uflinux-settingsctl mic-mute", on-release = true }
+"XF86AudioRaiseVolume" = { action = "spawn uflinux-settingsctl volume 5 --osd", allow-when-locked = true, repeat = true }
+"XF86AudioLowerVolume" = { action = "spawn uflinux-settingsctl volume -5 --osd", allow-when-locked = true, repeat = true }
+"XF86AudioMute" = { action = "spawn uflinux-settingsctl mute --osd", on-release = true, allow-when-locked = true }
+"XF86AudioMicMute" = { action = "spawn uflinux-settingsctl mic-mute --osd", on-release = true }
 "XF86AudioPlay" = { action = "spawn playerctl --no-messages play-pause", on-release = true }
 "XF86AudioPause" = { action = "spawn playerctl --no-messages pause", on-release = true }
 "XF86AudioPrev" = { action = "spawn playerctl --no-messages previous", on-release = true }
 "XF86AudioNext" = { action = "spawn playerctl --no-messages next", on-release = true }
 "XF86AudioStop" = { action = "spawn playerctl --no-messages stop", on-release = true }
-"XF86MonBrightnessUp" = { action = "spawn uflinux-settingsctl brightness 5", allow-when-locked = true, repeat = true }
-"XF86MonBrightnessDown" = { action = "spawn uflinux-settingsctl brightness -5", allow-when-locked = true, repeat = true }
+"XF86MonBrightnessUp" = { action = "spawn uflinux-settingsctl brightness 5 --osd", allow-when-locked = true, repeat = true }
+"XF86MonBrightnessDown" = { action = "spawn uflinux-settingsctl brightness -5 --osd", allow-when-locked = true, repeat = true }

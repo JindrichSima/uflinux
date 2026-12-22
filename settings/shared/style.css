@@ -1,24 +1,12 @@
 .settings-sidebar { background: var(--sidebar-bg-color); color: var(--sidebar-fg-color); }
 .uflinux-settings .sidebar { background: alpha(@theme_fg_color, 0.04); padding: 12px 6px; }
-.uflinux-settings .page-title { font-size: 1.55em; font-weight: 600; margin-bottom: 12px; }
-.uflinux-settings .section-title { font-weight: 600; margin-top: 16px; margin-bottom: 6px; }
 .uflinux-settings .settings-row { padding: 10px 12px; border-bottom: 1px solid alpha(@theme_fg_color, 0.08); }
-.uflinux-settings .settings-group { border: 1px solid alpha(@theme_fg_color, 0.14); border-radius: 8px; }
-/* One secondary-text size and one error tint in both interfaces; the start menu
-   carries the same pair. */
-.uflinux-settings .description { opacity: 0.75; font-size: 0.95em; font-weight: 400; }
-.uflinux-settings .error { color: @theme_fg_color; background: alpha(@error_color, 0.18); border-radius: 6px; padding: 8px; opacity: 1; }
-/* A confirmation rather than a failure: the same strip in the accent tint, and it
-   withdraws itself, so it never reads as a problem left standing. Both backends
-   put this class on the strip that carries the note. */
-.uflinux-settings .notice { background: alpha(@theme_selected_bg_color, 0.18); }
-.uflinux-settings .quick { padding: 0; }
 .uflinux-settings.status-shell { background: transparent; }
-.uflinux-settings.status-shell.software-renderer .uflinux-popup-card { box-shadow: none; }
-.uflinux-settings .quick .settings-row { padding: 5px 0; }
-.uflinux-settings .quick .section-title { margin-top: 6px; }
-.uflinux-settings .suggested-action { background: @theme_selected_bg_color; color: @theme_selected_fg_color; }
-.uflinux-settings .network-name { font-weight: 600; }
+.uflinux-settings.status-shell.software-renderer .uflinux-popup-card {
+    box-shadow: none;
+    outline: 1px solid var(--border-color);
+    outline-offset: -1px;
+}
 /* One rail for every settings slider, in both interfaces: the pages set this
    class instead of a pixel width of their own. The status menu's rail is
    deliberately narrower and does not carry the class. */
@@ -41,11 +29,7 @@ label.settings-slider { min-width: 96px; }
     padding: 8px;
 }
 
-/* Bluetooth uses the same component tiles in both Settings and the shell. The
-   battery tints are the one thing the two draw differently, so those stay inside
-   the shell's card here and the window owns its copy in app/src/settings.css:
-   one rule per surface. The card's own background, `.bt-list` included, comes
-   from the `.quick` group rule below. */
+/* Bluetooth component meters are shared with full Settings. */
 .bt-device { padding: 3px 6px; border-radius: 12px; }
 .bt-device + .bt-device { border-top: 1px solid alpha(currentColor, 0.075); }
 .bt-device button.flat { padding: 6px 8px; border-radius: 10px; }
@@ -60,153 +44,27 @@ label.settings-slider { min-width: 96px; }
 .bt-secondary { font-size: 0.92em; }
 .bt-device .numeric { font-feature-settings: "tnum"; }
 
-/* Quick settings share the desktop card. Keep these rules inside the card
-   since the same pages also build the libadwaita Settings window. */
-.uflinux-settings.status-shell .uflinux-popup-card {
-    outline: 1px solid alpha(currentColor, 0.09);
-    outline-offset: -1px;
-}
-.uflinux-settings .quick .quick-header { min-height: 34px; padding-left: 4px; }
-.uflinux-settings .quick .quick-title { font-size: 1.18em; font-weight: 600; }
-.uflinux-settings .quick .quick-caption { font-weight: 600; opacity: 0.8; margin: 0 4px; }
-.uflinux-settings .quick .quick-group,
-.uflinux-settings .quick .bt-list,
-.uflinux-settings .quick .settings-group {
-    background: alpha(currentColor, 0.055);
-    border: none;
-    border-radius: 12px;
-}
-.uflinux-settings .quick .quick-row,
-.uflinux-settings .quick .settings-row {
-    min-height: 34px;
-    padding: 6px 10px;
-    border: none;
-}
-.uflinux-settings .quick .quick-selector + .quick-row,
-.uflinux-settings .quick .quick-row + .quick-row,
-.uflinux-settings .quick .settings-row + .settings-row,
-.uflinux-settings .quick listview.quick-group > row + row,
-.uflinux-settings .quick list.quick-group > row + row {
-    border-top: 1px solid alpha(currentColor, 0.075);
-}
-.uflinux-settings .quick list.quick-group > row,
-.uflinux-settings .quick listview.quick-group > row { padding: 0; background: transparent; }
-.uflinux-settings .quick listview.quick-group > row .settings-row { padding: 9px 10px; }
+/* Native cards, lists and controls own their own borders and focus states.
+   Only compound rows need spacing inside their shared surface. */
+.uflinux-settings .quick .quick-row { padding: 6px 12px; }
+.uflinux-settings .quick .settings-row { padding: 9px 10px; border: 0; }
 .uflinux-settings .quick .device-icon.icon-active {
-    color: @accent_color;
-    background: alpha(@theme_selected_bg_color, 0.14);
+    color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-bg-color) 12%, transparent);
 }
-.uflinux-settings .quick .bt-device { padding: 2px 6px; border-radius: 0; }
-.uflinux-settings .quick .bt-device button.flat { padding: 4px; }
-.uflinux-settings .quick .quick-icon,
-.uflinux-settings .quick .quick-menu > button {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 8px;
-    min-width: 32px;
-    min-height: 32px;
-    padding: 0;
-}
-/* Adwaita no longer ships process-working-symbolic on every installation. */
-.uflinux-settings .quick .wifi-refresh:disabled { opacity: 1; }
-.uflinux-settings .quick .wifi-refresh spinner:checked {
-    -gtk-icon-source: none;
-    border: 2px solid @theme_fg_color;
-    border-right-color: transparent;
-    border-radius: 50%;
-    opacity: 1;
-}
-.uflinux-settings .quick button.quick-selector {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 12px 12px 0 0;
-    padding: 6px 12px;
-    min-height: 32px;
-}
-.uflinux-settings .quick button.quick-selector:hover,
-.uflinux-settings .quick .quick-icon:hover,
-.uflinux-settings .quick .quick-menu > button:hover { background: alpha(currentColor, 0.10); }
-.uflinux-settings .quick .quick-icon:checked,
-.uflinux-settings .quick .quick-menu > button:checked {
-    background: alpha(@theme_selected_bg_color, 0.16);
-    color: @accent_color;
-}
-.uflinux-settings .quick .suggested-action:hover { background: shade(@theme_selected_bg_color, 1.1); }
-.uflinux-settings .quick stackswitcher {
-    background: alpha(currentColor, 0.06);
-    border-radius: 10px;
-    padding: 3px;
-}
-.uflinux-settings .quick stackswitcher > button {
-    min-width: 0;
-    min-height: 30px;
-    padding: 0 8px;
-    margin: 0;
-    font-weight: 600;
-    background: transparent;
-    box-shadow: none;
-    border: none;
-    border-radius: 8px;
-}
-.uflinux-settings .quick stackswitcher > button:hover { background: alpha(currentColor, 0.08); }
-.uflinux-settings .quick stackswitcher > button:checked {
-    background: @theme_selected_bg_color;
-    color: @theme_selected_fg_color;
-}
-.uflinux-settings .quick .quick-percent { padding: 6px 2px; font-feature-settings: "tnum"; }
-.uflinux-settings .quick .quick-percent value { min-width: 2.8em; }
-.uflinux-settings .quick .quick-percent trough,
-.uflinux-settings .quick .quick-percent highlight { min-height: 5px; border-radius: 4px; }
-/* Keyboard focus has to be visible on every control the quick panel holds, not on
-   the two whose theme drawing happens to show it. A slider, check button, entry or
-   spin button that takes focus in silence reads as a panel that has stopped
-   answering, and jumping between visible and invisible focus is worse than none. */
-.uflinux-settings .quick button:focus-visible,
-.uflinux-settings .quick switch:focus-visible,
-.uflinux-settings .quick checkbutton:focus-visible,
-.uflinux-settings .quick check:focus-visible,
-.uflinux-settings .quick radiobutton:focus-visible,
-.uflinux-settings .quick slider:focus-visible,
-.uflinux-settings .quick entry:focus-visible,
-.uflinux-settings .quick spinbutton:focus-visible,
-.uflinux-settings .quick dropdown:focus-visible,
-.uflinux-settings .quick expander:focus-visible,
-.uflinux-settings .quick row:focus-visible {
-    outline: 2px solid @theme_selected_bg_color;
-    outline-offset: 1px;
-}
+.uflinux-settings .quick .card listview { background: transparent; }
+.uflinux-settings .quick .wifi-refresh:disabled { opacity: 1; color: var(--window-fg-color); }
 
-/* The rails share the buttons' hit areas, including the space between stops. */
-.uflinux-settings .power-modes { padding: 9px 12px 6px; border-spacing: 4px; }
-.uflinux-settings .power-step {
-    min-height: 38px;
-    padding: 0;
-    border: none;
-    box-shadow: none;
-    background: transparent;
-}
-.uflinux-settings .power-step image {
-    background: alpha(currentColor, 0.085);
-    border-radius: 50%;
+/* Power mode keeps the circular stops on a single, clickable rail. */
+.quick .power-modes { padding: 10px 12px; }
+.quick .power-modes toggle-group > separator { margin: 0; min-width: 0; }
+.quick .power-modes toggle > box > separator { margin: 0; min-height: 4px; background: var(--border-color); }
+.quick .power-modes toggle > box > image {
     padding: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 12%, transparent);
 }
-.uflinux-settings .power-step:hover image { background: alpha(currentColor, 0.18); }
-.uflinux-settings .power-step .power-rail {
-    min-height: 4px;
-    background: alpha(@theme_fg_color, 0.16);
-}
-.uflinux-settings .power-step:checked image {
-    color: @theme_selected_fg_color;
-    background: @theme_selected_bg_color;
-}
-.uflinux-settings .power-step:checked:hover image { background: shade(@theme_selected_bg_color, 1.1); }
-
-.uflinux-settings .quick listview.audio-devices > row { border-radius: 0; }
-.uflinux-settings .quick listview.audio-devices > row:hover { background: alpha(currentColor, 0.075); }
-.uflinux-settings .quick listview.audio-devices > row:focus-visible {
-    outline: 2px solid @theme_selected_bg_color;
-    outline-offset: -2px;
-}
-.uflinux-settings .quick listview.audio-devices image { color: @accent_color; }
+.quick .power-modes toggle:checked { background: transparent; }
+.quick .power-modes toggle:checked image.success { background: var(--success-bg-color); color: var(--success-fg-color); }
+.quick .power-modes toggle:checked image.accent { background: var(--accent-bg-color); color: var(--accent-fg-color); }
+.quick .power-modes toggle:checked image.error { background: var(--error-bg-color); color: var(--error-fg-color); }

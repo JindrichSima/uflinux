@@ -16,6 +16,7 @@ Installed systems use the unified repository. Image builds stage their pinned ke
 import hashlib
 import json
 import os
+import re
 import struct
 import time
 import urllib.error
@@ -64,24 +65,29 @@ def describe(release):
     assets = {asset["name"]: asset for asset in release.get("assets", [])}
     packages = {}
     drivers = CONFIG.get("driver", {})
+    optional = CONFIG.get("optional", {})
     for arch, targets in CONFIG["targets"].items():
         entries = {}
         for target in targets:
             prefix = f"linux-uflinux-{target}-"
             driver = drivers.get(target)
+            bundle = optional.get(target, [])
             # The modules package shares the prefix, so the kernel is whichever
             # asset is not it; the modules name is then built from the version
             # rather than guessed at, which keeps both lookups exact. A driver
             # package is named after the kernel it was built for, so it shares
             # the prefix as well and is excluded here too.
             kernel = next((name for name in assets
-                           if name.startswith(prefix) and name.endswith(".apk")
-                           and not name[len(prefix):].startswith("modules-")
+                           if name.startswith(prefix)
+                           and re.fullmatch(r"[0-9][0-9.]*(?:_rc[0-9]+)?-r[0-9]+\.apk", name[len(prefix):])
                            and not (driver and name.startswith(driver))), None)
             if kernel is None:
-                # Releases predating the PPC64LE flavor are still used by pinned images.
-                if target == "ppc64le" and not any(name.startswith(prefix) and name.endswith(".apk")
-                                                  for name in assets):
+                # Pinned releases may predate a flavor.
+                if (target == "ppc64le" or bundle) and not any(
+                    name.endswith(".apk") and (name.startswith(prefix) or
+                                               any(name.startswith(pkg + "-") for pkg in bundle))
+                    for name in assets
+                ):
                     continue
                 raise RuntimeError(f"Kernel release {tag} has no {arch}/{target} package")
             modules = prefix + "modules-" + kernel[len(prefix):]
@@ -102,6 +108,16 @@ def describe(release):
                 if package is not None:
                     entries[target]["nvidia"] = {"name": package,
                                                  "sha256": _digest(assets, tag, package)}
+            found = {pkg: [name for name in assets if re.fullmatch(
+                     rf"{re.escape(pkg)}-[0-9][0-9.]*-r[0-9]+\.apk", name)] for pkg in bundle}
+            if any(found.values()):
+                if (not all(len(names) == 1 for names in found.values()) or
+                        len({names[0].removeprefix(pkg + "-") for pkg, names in found.items()}) != 1):
+                    raise RuntimeError(f"Kernel release {tag} has an incomplete {target} driver stack")
+                entries[target]["driver_assets"] = {
+                    pkg: {"name": names[0], "sha256": _digest(assets, tag, names[0])}
+                    for pkg, names in found.items()
+                }
         if entries:
             packages[arch] = entries
     return {"tag": tag,
@@ -137,7 +153,7 @@ def kernel_fingerprint():
     existing workdir look stale the moment the kernel repository publishes.
     """
     return {"repository": REPOSITORY, "key": CONFIG["key"], "targets": CONFIG["targets"],
-            "driver": CONFIG.get("driver", {})}
+            "driver": CONFIG.get("driver", {}), "optional": CONFIG.get("optional", {})}
 
 
 def live_flavor(arch):
@@ -152,6 +168,16 @@ def kernel_index(source, arch):
     another name and another format.
     """
     return f"{source}/{arch}/Packages.adb"
+
+
+def kernel_assets(target, item):
+    package = "linux-uflinux-" + target
+    yield package, item
+    yield package + "-modules", item["modules"]
+    if "nvidia" in item:
+        asset = item["nvidia"]
+        yield asset["name"].removesuffix(".apk").rsplit("-", 2)[0], asset
+    yield from item.get("driver_assets", {}).items()
 
 
 def stage_kernels(builder, arch, directory, targets=None, *, signing_key=None):
@@ -174,8 +200,7 @@ def stage_kernels(builder, arch, directory, targets=None, *, signing_key=None):
         # to land in the same repository or the install is unresolvable, and a
         # driver staged anywhere else could never be pulled in with the kernel
         # it was built for, so the three travel together.
-        driver = item.get("nvidia")
-        for asset in [item, item["modules"]] + ([driver] if driver else []):
+        for _, asset in kernel_assets(target, item):
             name = asset["name"]
             source = builder.cache / "downloads" / "kernels" / index["tag"] / name
             download_pinned(f"{index['base']}/{name}", asset["sha256"], "sha256", source)

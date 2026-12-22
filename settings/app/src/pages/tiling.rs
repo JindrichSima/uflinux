@@ -222,6 +222,7 @@ impl Page {
         alert.add_response("cancel", &crate::widgets::tr("Cancel"));
         alert.add_response("confirm", &crate::widgets::tr(label));
         alert.set_response_appearance("confirm", adw::ResponseAppearance::Destructive);
+        alert.set_default_response(Some("cancel"));
         alert.set_close_response("cancel");
         let weak = Rc::downgrade(self);
         alert.connect_response(Some("confirm"), move |_, _| {

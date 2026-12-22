@@ -6,6 +6,7 @@ pub const SESSION_XML: &str = r#"<node><interface name="org.uflinux.Settings1">
 <method name="GetCachedState"><arg type="s" direction="out"/></method>
 <method name="GetState"><arg type="s" direction="out"/></method>
 <method name="Execute"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
+<method name="ExecuteHotkey"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
 <signal name="Changed"><arg type="s"/></signal>
 </interface></node>"#;
 pub const SYSTEM_XML: &str = r#"<node><interface name="org.uflinux.Settings.System1">
@@ -42,6 +43,7 @@ pub fn timeout_for(action: &crate::Action) -> i32 {
 /// `SystemAction` rather than the session-level `Action`.
 pub fn timeout_for_system(operation: &crate::SystemAction) -> i32 {
     match operation {
+        crate::SystemAction::Nvidia { nvidia: crate::NvidiaSystemAction::SelectDriver { .. } } => 1_560_000,
         crate::SystemAction::Nvidia {
             nvidia:
                 crate::NvidiaSystemAction::Install {}
@@ -284,17 +286,33 @@ pub async fn session_with_timeout(
     let bus = gio::bus_get_future(gio::BusType::Session)
         .await
         .map_err(|e| e.to_string())?;
+    let reply = session_call(&bus, method, request, timeout)
+        .await
+        .map_err(|e| e.message().to_string())?;
+    session_reply(&reply)
+}
+
+async fn session_call(
+    bus: &gio::DBusConnection,
+    method: &str,
+    request: Option<&str>,
+    timeout: i32,
+) -> std::result::Result<glib::Variant, glib::Error> {
     let args = request.map(|s| (s,).to_variant());
-    let reply = call_with_timeout(
-        &bus,
-        SESSION_NAME,
+    bus.call_future(
+        Some(SESSION_NAME),
         SESSION_PATH,
         SESSION_NAME,
         method,
         args.as_ref(),
+        None,
+        gio::DBusCallFlags::NONE,
         timeout,
     )
-    .await?;
+    .await
+}
+
+fn session_reply(reply: &glib::Variant) -> Result<String> {
     reply
         .get::<(String,)>()
         .map(|v| v.0)
@@ -305,6 +323,22 @@ pub async fn execute(action: &crate::Action) -> Result<serde_json::Value> {
     let result = session_with_timeout("Execute", Some(&raw), timeout_for(action)).await?;
     serde_json::from_str(&result).map_err(|e| e.to_string())
 }
+pub async fn execute_hotkey(action: &crate::Action) -> Result<serde_json::Value> {
+    let raw = serde_json::to_string(action).map_err(|e| e.to_string())?;
+    let bus = gio::bus_get_future(gio::BusType::Session)
+        .await
+        .map_err(|e| e.to_string())?;
+    let timeout = timeout_for(action);
+    let reply = match session_call(&bus, "ExecuteHotkey", Some(&raw), timeout).await {
+        Err(e) if e.matches(gio::DBusError::UnknownMethod) => {
+            session_call(&bus, "Execute", Some(&raw), timeout).await
+        }
+        reply => reply,
+    }
+    .map_err(|e| e.message().to_string())?;
+    serde_json::from_str(&session_reply(&reply)?).map_err(|e| e.to_string())
+}
+
 pub async fn execute_system(
     connection: &gio::DBusConnection,
     operation: &crate::SystemAction,

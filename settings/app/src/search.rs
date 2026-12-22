@@ -289,6 +289,11 @@ fn find(root: &gtk::Widget, name: &str) -> Option<gtk::Widget> {
     {
         return Some(root.clone());
     }
+    if let Some(stack) = root.downcast_ref::<adw::ViewStack>() {
+        return stack
+            .visible_child()
+            .and_then(|current| find(&current, name));
+    }
     if let Some(stack) = root.downcast_ref::<gtk::Stack>() {
         return stack
             .visible_child()
@@ -319,7 +324,7 @@ pub fn reveal(app: &Rc<App>) {
     }
     app.destination.set(None);
     if dest.target == "Variable refresh rate"
-        && let Some(monitors) = find(&body, "monitors").and_downcast::<gtk::Stack>()
+        && let Some(monitors) = find(&body, "monitors").and_downcast::<adw::ViewStack>()
         && let Some(name) = vrr_monitor(
             &app.state.borrow().displays,
             monitors.visible_child_name().as_deref(),
@@ -327,7 +332,7 @@ pub fn reveal(app: &Rc<App>) {
     {
         monitors.set_visible_child_name(name);
     }
-    if let Some(tabs) = find(&body, "page-tabs").and_downcast::<gtk::Stack>() {
+    if let Some(tabs) = find(&body, "page-tabs").and_downcast::<adw::ViewStack>() {
         let tab = match dest.target {
             "Device profiles" | "Applications" | "Mute output" => "output",
             "Mute microphone" => "input",
@@ -335,9 +340,10 @@ pub fn reveal(app: &Rc<App>) {
             name => name,
         };
         if let Some(child) = tabs.child_by_name(tab)
+            && child.is_visible()
             && tabs.page(&child).is_visible()
         {
-            tabs.set_visible_child_name(tab);
+            tabs.set_visible_child(&child);
         }
     }
     if dest.target.is_empty() {
@@ -350,7 +356,14 @@ pub fn reveal(app: &Rc<App>) {
         body.child_focus(gtk::DirectionType::TabForward);
         return;
     }
-    let Some(target) = find(&body, dest.target) else {
+    let target = find(&body, dest.target).or_else(|| {
+        if matches!(dest.target, "bluetooth-scan" | "bluetooth-receive") {
+            find(&body, "bluetooth-power").or_else(|| find(&body, "Bluetooth"))
+        } else {
+            None
+        }
+    });
+    let Some(target) = target else {
         app.toast(mark("This setting is unavailable on this device."));
         return;
     };

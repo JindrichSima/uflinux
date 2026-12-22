@@ -43,11 +43,9 @@ def ticks(pid):
 command('--hide')
 wait(lambda: status()['ready'] and status()['popup'] is None, 'Desktop did not prepare its hidden menus')
 maps = Path(f'/proc/{desktop}/maps').read_text()
-# The session Settings service, and with it the audio backend, runs inside the
-# shell, so libpulse belongs in this address space; what has to stay out is the
-# window toolkit. The shell lives for the whole session and draws its own plain
-# GTK4 panels, while libadwaita belongs to the Settings window, a separate process.
-assert 'libadwaita' not in maps, 'Desktop shell links libadwaita'
+# The resident process draws the quick panels. Measure the library's
+# resident cost in the baseline, before constructing any panel.
+assert 'libadwaita' in maps, 'Missing native Quick Settings toolkit'
 baseline = pss(desktop)
 # The log holds GTK warnings with multi-byte characters, so the byte offset
 # must slice bytes, not the decoded text, or the marker loses its prefix.

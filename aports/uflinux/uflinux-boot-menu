@@ -69,7 +69,7 @@ grub_entry() {
 	@debug) title='"$debug_title"' ;;
 	@tty) title='"$tty_title"' ;;
 	esac
-	if [ "$driver" = nvidia- ]; then
+	if [ -n "$driver" ]; then
 		key=""
 		if [ "$mode" = standard ]; then
 			key=" --hotkey=s"
@@ -110,17 +110,17 @@ VIDEO
 
 # A single removable block supplies the default and registers a function
 # for its two recovery entries. The stock configuration stays byte-identical.
-nvidia_entries() {
-	local kernel="$1" initrds="$2" dtb="" options="$3"
-	echo '# uflinux-nvidia begin'
+driver_entries() {
+	local kernel="$1" initrds="$2" dtb="" options="$3" driver="$4" label="$5"
+	echo "# uflinux-$driver begin"
 	echo 'set uflinux_nvidia=1'
 	echo 'export uflinux_nvidia'
-	grub_entry standard 'Start UFlinux' nvidia-
+	grub_entry standard 'Start UFlinux' "$driver-"
 	echo 'function uflinux_driver_modes {'
-	grub_entry debug 'Debug mode (NVIDIA)' nvidia-
-	grub_entry tty 'Console only (NVIDIA)' nvidia-
+	grub_entry debug "Debug mode ($label)" "$driver-"
+	grub_entry tty "Console only ($label)" "$driver-"
 	echo '}'
-	echo '# uflinux-nvidia end'
+	echo "# uflinux-$driver end"
 }
 
 grub_firmware() {
@@ -203,7 +203,7 @@ CONFIG
 		;;
 	*)
 		if [ "$variant" = nvidia ]; then
-			nvidia_entries /vmlinuz-uflinux-nvidia "${initrds%/*}/initramfs-uflinux-nvidia" "$options"
+			driver_entries /vmlinuz-uflinux-nvidia "${initrds%/*}/initramfs-uflinux-nvidia" "$options" nvidia NVIDIA
 		fi
 		echo '# uflinux-primary'
 		echo 'function uflinux_stock {'
@@ -244,9 +244,9 @@ CONFIG
 }
 
 if [ "${0##*/}" = uflinux-boot-menu ]; then
-	if [ "${6-}" = driver-block ]; then
-		nvidia_entries "$1" "$2" "$4"
-	else
-		grub_menu "$@"
-	fi
+	case "${6-}" in
+		driver-block) driver_entries "$1" "$2" "$4" nvidia NVIDIA ;;
+		nvdriver-block) driver_entries "$1" "$2" "$4" nvdriver NVDRIVER ;;
+		*) grub_menu "$@" ;;
+	esac
 fi

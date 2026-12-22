@@ -40,10 +40,18 @@ class DevicePcProfileTests(unittest.TestCase):
         checker = shutil.which("grub-script-check") or shutil.which("grub2-script-check")
         if not checker:
             self.skipTest("GRUB script checker unavailable")
-        for variant in ("live", "installed", "nvidia", "legacy", "driver-block"):
+        for variant in ("live", "installed", "nvidia", "legacy", "driver-block", "nvdriver-block"):
             with self.subTest(variant=variant):
                 config = self.menu("root=UUID=abc rw", variant=variant)
                 subprocess.run([checker], input=config, text=True, check=True)
+
+    def test_nvdriver_boot_block_uses_distinct_entries(self):
+        config = self.menu("root=UUID=abc rw", variant="nvdriver-block")
+        self.assertTrue(config.startswith("# uflinux-nvdriver begin\n"))
+        self.assertTrue(config.endswith("# uflinux-nvdriver end\n"))
+        for mode in ("standard", "debug", "tty"):
+            self.assertIn(f"--id uflinux-nvdriver-{mode}", config)
+        self.assertNotIn("gpu_unlock", config)
 
     def test_all_modes_keep_root_and_microcode(self):
         initrds = "/boot/amd-ucode.img /boot/intel-ucode.img /boot/initramfs"

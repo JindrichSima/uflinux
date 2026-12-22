@@ -8,7 +8,7 @@
 //! that no longer exists cannot stay on screen showing the values it had.
 
 use crate::{app::App, widgets::*};
-use gtk::prelude::*;
+use adw::prelude::*;
 use std::rc::Rc;
 
 /// `title` asks the question, `body` names the thing at stake, `action` is the
@@ -22,39 +22,35 @@ pub fn confirm(
     action: &str,
     on_confirm: impl FnOnce(&Rc<App>) + 'static,
 ) {
-    let (window, parent) = sheet(app, title);
-    parent.append(&description(body));
-    let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-    buttons.set_halign(gtk::Align::End);
-    buttons.set_hexpand(true);
-    let cancel = gtk::Button::with_label(&tr("Cancel"));
-    cancel.add_css_class("flat");
-    let closed = window.downgrade();
-    cancel.connect_clicked(move |_| {
-        if let Some(window) = closed.upgrade() {
-            window.close();
-        }
-    });
-    let answer = gtk::Button::with_label(&tr(action));
-    answer.add_css_class("destructive-action");
-    window.set_default(&answer);
-    let closed = window.downgrade();
+    let dialog = adw::AlertDialog::builder()
+        .heading(tr(title))
+        .body(tr(body))
+        .build();
+    dialog.add_response("cancel", &tr("Cancel"));
+    dialog.add_response("confirm", &tr(action));
+    dialog.set_response_appearance("confirm", adw::ResponseAppearance::Destructive);
+    dialog.set_default_response(Some("cancel"));
+    dialog.set_close_response("cancel");
     let target = Rc::downgrade(app);
-    // A button answers more than once until the sheet is gone, and the caller's
-    // follow-up is a `FnOnce`, so it is taken rather than called.
     let on_confirm = std::cell::Cell::new(Some(on_confirm));
-    answer.connect_clicked(move |_| {
-        // Away first: the caller's own dialog may be about to lose the thing it
-        // was showing details of.
-        if let Some(window) = closed.upgrade() {
-            window.close();
-        }
+    dialog.connect_response(Some("confirm"), move |_, _| {
         if let (Some(app), Some(on_confirm)) = (target.upgrade(), on_confirm.take()) {
             on_confirm(&app);
         }
     });
-    buttons.append(&cancel);
-    buttons.append(&answer);
-    parent.append(&buttons);
-    window.present();
+    #[cfg(not(uflinux_setup))]
+    if app.quick_window().is_some() {
+        // The confirmation may use a separate window. Keep its flyout open
+        // while focus is in the dialog.
+        app.quick_confirmation.set(Some(&dialog));
+        let target = Rc::downgrade(app);
+        dialog.connect_closed(move |dialog| {
+            if let Some(app) = target.upgrade()
+                && app.quick_confirmation.upgrade().as_ref() == Some(dialog)
+            {
+                app.quick_confirmation.set(None);
+            }
+        });
+    }
+    dialog.present(app.parent().as_ref());
 }

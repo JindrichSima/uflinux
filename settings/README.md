@@ -2,15 +2,11 @@
 
 See [Bluetooth](../docs/bluetooth.md) for radio activation, supported models, the module protocol and test instructions.
 
-Rust, and two interfaces of one codebase: the window is libadwaita, the taskbar
-popups are plain GTK4. Neither pulls in a webview or a GNOME settings daemon, and
-the window exits when its last page closes.
-
-The window (`app/`) and the library the resident desktop shell links (`ui/`)
-compile the same page sources (`shared/`) twice, against two widget backends of
-one contract in `widgets.rs`. That is what keeps libadwaita out of the process
-that lives for a whole login session: a feature could not, because cargo unifies
-features across the dependency graph, so the boundary had to be a crate boundary.
+The Settings window (`app/`) and desktop quick panels (`ui/`) share Rust
+page sources and libadwaita controls in `shared/`. The standalone window
+owns search, navigation and detailed pages. The resident desktop builds
+quick panels on demand and keeps a bounded cache of hidden panels.
+The same quick controls support the standalone `--panel` path.
 
 A separate GLib/GIO service maintains user-session
 state, ConnMan authentication and display rollback. The privileged system helper
@@ -110,12 +106,8 @@ the verified distribution source with `python3 scripts/settings-source.py --upda
 from the repository root after editing sources. Hardware and memory claims require
 the integration/VM tests; a successful compile is not hardware certification.
 
-The window keeps its navigation sidebar visible at all times and puts the settings
-search field in the header bar, with minimize, maximize and close. The libadwaita
-header takes that button layout from the desktop's `button-layout` setting rather
-than hard-coding it, so the image sets the layout in its GSettings override; the
-plain GTK shell, which has no such convention to follow, pins the same layout in
-code.
+The window uses a collapsible sidebar and a header bar with search. The
+desktop's `button-layout` preference supplies the window button layout.
 The application icon is the themed `preferences-system` gear, so it follows the
 user's icon theme (Papirus-Dark by default) instead of branded artwork; the UFLinux
 leaf logo remains on the taskbar Start button and the boot splash, with its source

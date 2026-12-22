@@ -2,7 +2,7 @@
 """Send real key events to Pila and observe the desktop and audio effects."""
 from contextlib import ExitStack
 import json
-from pila_control import _request, headless_key, output as hotplug_output, window as pila_window
+from pila_control import _request, headless_key, output as hotplug_output, primary_size, window as pila_window
 import os
 from pathlib import Path
 import select
@@ -28,13 +28,13 @@ def key(name, *modifiers):
     command('wtype', *before, '-k', name, *after)
 
 
-def wait(predicate, message):
-    deadline = time.monotonic() + 15
+def wait(predicate, message, timeout=15):
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         while GLib.MainContext.default().pending():
             GLib.MainContext.default().iteration(False)
-        if predicate():
-            return
+        if result := predicate():
+            return result
         time.sleep(.025)
     raise AssertionError(message)
 
@@ -44,6 +44,91 @@ def mute_state():
         command('pactl', 'get-sink-mute', sink).endswith('yes'),
         command('pactl', 'get-source-mute', source).endswith('yes'),
     )
+
+
+def osd_windows():
+    return [window for app in pyatspi.Registry.getDesktop(0) if app.name == 'uflinux-desktop'
+            for window in app if window and window.name == 'On-screen display']
+
+
+def osd_with(*labels):
+    windows = osd_windows()
+    assert len(windows) <= 1, 'Multiple OSD windows are open'
+    if not windows:
+        return None
+    names = set()
+    queue = list(windows)
+    while queue:
+        node = queue.pop()
+        try:
+            if node.getState().contains(pyatspi.STATE_SHOWING):
+                names.add(node.name)
+                queue.extend(child for child in node if child)
+        except (GLib.Error, RuntimeError):
+            return None
+    return windows[0] if names.issuperset(labels) else None
+
+
+def volume_osd():
+    reference = Gtk.Window(title='OSD focus and pointer probe')
+    button = Gtk.Button(label='Pointer probe')
+    clicks = []
+    button.connect('clicked', lambda *_: clicks.append(True))
+    reference.set_child(button)
+    reference.maximize()
+    reference.present()
+    try:
+        wait(reference.is_active, 'OSD reference window did not take focus')
+        wait(reference.is_maximized, 'OSD reference window did not maximize')
+        command('pactl', 'set-sink-volume', sink, '50%')
+        assert not osd_windows(), 'An external volume change opened the OSD'
+
+        key('XF86AudioRaiseVolume')
+        window = wait(lambda: osd_with('Volume', '55%'), 'Missing applied 55% volume')
+        width, height = primary_size()
+        _request({'cmd': 'move', 'x': width // 2, 'y': height - 65})
+        _request({'cmd': 'button', 'button': 'left'})
+        wait(lambda: clicks, 'The OSD intercepted a click on the window behind it')
+
+        key('XF86AudioRaiseVolume')
+        key('XF86AudioRaiseVolume')
+        updated = wait(lambda: osd_with('Volume', '65%'), 'OSD lost rapid volume steps')
+        assert updated == window, 'Rapid volume steps replaced the OSD window'
+        assert reference.is_active(), 'The OSD took keyboard focus'
+        wait(lambda: not osd_windows(), 'Volume OSD did not dismiss')
+
+        command('uflinux-settingsctl', 'volume', '-5')
+        assert not osd_windows(), 'A quiet CLI adjustment opened the OSD'
+        rejected = subprocess.run(['uflinux-settingsctl', 'volume', '101', '--osd'],
+                                  capture_output=True, timeout=10)
+        assert rejected.returncode and not osd_windows(), 'A failed change opened the OSD'
+    finally:
+        reference.destroy()
+
+
+def osd_output_removal():
+    hotplug_output(True)
+    connected = True
+    try:
+        def find_output():
+            return next((output for output in json.loads(
+                command('pila', 'msg', '--json', 'outputs'))['outputs']
+                if output['name'] == 'UF-TEST'), None)
+
+        output = wait(find_output, 'OSD test output was not added')
+        _request({'cmd': 'move', 'x': output['x'] + 100, 'y': output['y'] + 100})
+        wait(lambda: find_output()['focused'], 'Pointer did not reach the OSD test output')
+        key('XF86AudioRaiseVolume')
+        wait(lambda: osd_with('Volume', '65%'), 'OSD did not open on the test output')
+        hotplug_output(False)
+        connected = False
+        wait(lambda: not osd_windows(), 'Output removal left an OSD open', timeout=1)
+        key('XF86AudioLowerVolume')
+        wait(lambda: osd_with('Volume', '60%'), 'OSD did not recover after output removal')
+        wait(lambda: not osd_windows(), 'Recovered OSD did not dismiss')
+    finally:
+        if connected:
+            hotplug_output(False)
 
 
 def audio_hotkeys(cleanup):
@@ -71,17 +156,24 @@ def audio_hotkeys(cleanup):
                    for kind, name in (('output', sink), ('input', source)))
 
     wait(defaults_ready, 'Settings did not observe the test speaker and microphone')
-    for symbol, muted in (
-        ('XF86AudioMute', (True, False)), ('XF86AudioMicMute', (False, True)),
+    volume_osd()
+    osd_output_removal()
+    for symbol, muted, muted_text, restored_text in (
+        ('XF86AudioMute', (True, False), ('Sound muted', '60%'), ('Volume', '60%')),
+        ('XF86AudioMicMute', (False, True), ('Microphone', 'Off'), ('Microphone', 'On')),
     ):
+        wait(lambda: not osd_windows(), 'Previous OSD did not dismiss')
         with subprocess.Popen(['wtype', '-P', symbol, '-s', '1200', '-p', symbol]) as held:
             time.sleep(.9)
             assert held.poll() is None, f'{symbol} was released before the hold check'
             assert mute_state() == (False, False), f'{symbol} fired while held'
+            assert not osd_windows(), f'{symbol} showed the OSD while held'
             assert held.wait(timeout=5) == 0
         wait(lambda: mute_state() == muted, f'{symbol} did not toggle its device once')
+        wait(lambda: osd_with(*muted_text), f'{symbol} did not show the muted state')
         key(symbol)
         wait(lambda: mute_state() == (False, False), f'{symbol} did not toggle back')
+        wait(lambda: osd_with(*restored_text), f'{symbol} did not show the restored state')
 
     # The old request payload still targets the speaker. Overlapping requests
     # must each read the state left behind by the previous request.
@@ -104,6 +196,13 @@ def audio_hotkeys(cleanup):
     overlapping('volume', '5')
     assert '60%' in command('pactl', 'get-sink-volume', sink), 'Rapid volume steps were lost'
 
+    # Match the UFLinux lock wrapper's marker while using swaylock's test handshake.
+    key('XF86AudioRaiseVolume')
+    wait(lambda: osd_with('Volume', '65%'), 'Volume OSD did not open before locking')
+    marker = Path(os.environ['XDG_RUNTIME_DIR']) / 'uflinux-locked'
+    marker.mkdir()
+    cleanup.callback(marker.rmdir)
+    wait(lambda: not osd_windows(), 'The OSD did not close when locking', timeout=1)
     read_fd, write_fd = os.pipe()
     with os.fdopen(read_fd, 'rb', buffering=0) as ready:
         try:
@@ -120,9 +219,10 @@ def audio_hotkeys(cleanup):
             headless_key('XF86AudioMute')
             wait(lambda: mute_state() == (True, False), 'Locked speaker mute or mic policy failed')
             headless_key('XF86AudioLowerVolume')
-            wait(lambda: '55%' in command('pactl', 'get-sink-volume', sink),
+            wait(lambda: '60%' in command('pactl', 'get-sink-volume', sink),
                  'Speaker volume did not change under the lock')
             assert desktop_popup() is None, 'Start opened while locked'
+            assert not osd_windows(), 'An OSD opened while locked'
             assert mute_state() == (True, False), 'Microphone toggled while locked'
         finally:
             if locker.poll() is None:
@@ -170,6 +270,15 @@ def media_hotkeys():
 
 def desktop_popup():
     return json.loads(command('uflinux-desktop', '--status'))['popup']
+
+
+def unavailable_brightness_osd():
+    state = json.loads(command('uflinux-settingsctl', 'status', '--cached'))
+    if state['displays']['brightness']:
+        return
+    request = subprocess.run(['uflinux-settingsctl', 'brightness', '5', '--osd'],
+                             capture_output=True, timeout=10)
+    assert request.returncode and not osd_windows(), 'Unavailable brightness opened the OSD'
 
 
 def search_text(expected):
@@ -327,6 +436,7 @@ with ExitStack() as cleanup:
             subprocess.run(['pactl', *args], timeout=5)
         raise
 media_hotkeys()
+unavailable_brightness_osd()
 desktop_hotkeys()
 personal_override()
-print('Audio hotkeys, lock policy, media playback, window shortcuts, Start and personal overrides passed')
+print('Audio hotkeys and OSD, lock policy, media playback, window shortcuts, Start and personal overrides passed')

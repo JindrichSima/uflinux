@@ -8,6 +8,11 @@
     <message>Authorization is required to change the power profile</message>
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
   </action>
+  <action id="org.uflinux.settings.power-limits">
+    <description>Change device power limits</description>
+    <message>Authorization is required to change device power limits</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
   <action id="org.uflinux.settings.power-admin">
     <description>Configure physical power-button behavior</description>
     <message>Authentication is required to change power-button settings</message>
@@ -54,7 +59,7 @@
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
   </action>
   <action id="org.uflinux.settings.nvidia">
-    <description>Install or remove the NVIDIA graphics driver</description>
+    <description>Select a graphics driver for an NVIDIA GPU</description>
     <message>Authentication is required to change the graphics driver</message>
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
   </action>

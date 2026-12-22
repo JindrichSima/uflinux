@@ -66,6 +66,7 @@ impl App {
     fn evict_quicks(&self) {
         if self.authorization_active.get()
             || self.submenu_open.get()
+            || self.quick_confirmation.upgrade().is_some()
             || self.quick_operations.get() != 0
             || self.state.borrow().network.authentication.is_some()
         {
@@ -243,6 +244,7 @@ impl App {
                         && !window.is_active()
                         && !app.submenu_open.get()
                         && !app.authorization_active.get()
+                        && app.quick_confirmation.upgrade().is_none()
                     {
                         window.close();
                     }

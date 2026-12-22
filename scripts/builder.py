@@ -1852,7 +1852,7 @@ class Builder:
             run(["openssl", "ecparam", "-name", "secp384r1", "-genkey", "-noout", "-out", private])
             run(["openssl", "pkey", "-in", private, "-pubout", "-out",
                  self.root / "etc/apk/keys/verify-kernels.pub"])
-            stage_kernels(self, arch, directory, {"nvidia"},
+            stage_kernels(self, arch, directory, {"nvidia", "nvdriver"},
                           signing_key="/" + private.relative_to(self.root).as_posix())
 
         mesa = self.chroot("apk", "query", "--installed", "--format", "json", "--fields", "version",
@@ -1877,6 +1877,28 @@ class Builder:
         self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "mesa")
         return {"driver": driver, "mesa": installed["mesa"], "kernel_release": release["tag"],
                 "kernel_modules": expected, "nvidia_egl": True, "software_egl": True}
+
+    def verify_nvdriver(self):
+        arch = self.args.arch
+        assets = kernels()["packages"].get(arch, {}).get("nvdriver", {}).get("driver_assets", {})
+        if not assets:
+            return {"available": False}
+        index = ("--repository", f"/repo/{arch}/Packages.adb",
+                 "--repository", kernel_index("/verify-kernels", arch))
+        # This runs after verify_nvidia in the same disposable installation.
+        # Exercise the package solver swap used by Settings and then remove it.
+        self.chroot("apk", "add", "--no-scripts", *index, "uflinux-nvdriver", "!uflinux-nvidia")
+        for package, asset in assets.items():
+            version = asset["name"].removeprefix(package + "-").removesuffix(".apk")
+            self.chroot("apk", "info", "-e", f"{package}={version}")
+        env = {"LD_LIBRARY_PATH": "/usr/lib/uflinux-nvidia"}
+        self.chroot("ldd", "/usr/lib/libcuda.so.1", extra_env=env)
+        self.chroot("ldd", "/usr/lib/libnvidia-ml.so.1", extra_env=env)
+        self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "nvidia", extra_env=env)
+        self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "mesa")
+        self.chroot("apk", "del", "--no-scripts", "uflinux-nvdriver", "uflinux-nvidia")
+        self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "mesa")
+        return {"available": True, "kernel_release": kernels()["tag"], "egl": True, "software_egl": True}
 
     def verify_installed(self):
         (self.out / "checks" / self.args.arch / "verified.json").unlink(missing_ok=True)
@@ -2004,18 +2026,15 @@ class Builder:
             results = self.root / "tmp/uflinux-settings-smoke-results"
             if results.exists():
                 shutil.copytree(results, report / "settings", dirs_exist_ok=True)
-        # The desktop shell is resident for a whole session and draws plain GTK4
-        # panels, so libadwaita must not reach its address space; only the
-        # Settings window, which the user opens and closes, pays for it.
-        shell_libraries = self.chroot("ldd", "/usr/bin/uflinux-desktop",
-                                      stdout=subprocess.PIPE).stdout.decode()
-        if "libadwaita" in shell_libraries:
-            raise RuntimeError("The resident desktop shell links libadwaita")
         self.put("project/repository/feed.py", (PROJECT / "repository/feed.py").read_text())
         self.chroot("python3", "-m", "unittest", "discover", "-s", "/project/tests", "-p", "test_installer*.py")
         self.chroot("python3", "/project/tests/power-acpid-smoke.py")
         self.chroot("scanelf", "--needed", "/usr/bin/uflinux-desktop", stdout=(report / "elf.txt").open("w"))
-        self.chroot("ldd", "/usr/bin/uflinux-desktop", stdout=(report / "libraries.txt").open("w"))
+        shell_libraries = self.chroot("ldd", "/usr/bin/uflinux-desktop",
+                                      stdout=subprocess.PIPE).stdout.decode()
+        (report / "libraries.txt").write_text(shell_libraries)
+        if "libadwaita" not in shell_libraries:
+            raise RuntimeError("The desktop is missing libadwaita for Quick Settings")
         binary = self.root / "usr/bin/uflinux-desktop"
         header = binary.read_bytes()[:64]
         if header[:4] != b"\x7fELF":
@@ -2044,7 +2063,9 @@ class Builder:
                 raise RuntimeError("The desktop application does not link libadwaita")
             (report / (path.name + "-libraries.txt")).write_text(libraries)
             settings_binaries[path.name] = {"sha256": sha(path), "bytes": path.stat().st_size}
-        nvidia = {"nvidia": self.verify_nvidia()} if self.args.arch == "x86_64" else {}
+        nvidia = {}
+        if self.args.arch == "x86_64":
+            nvidia = {"nvidia": self.verify_nvidia(), "nvdriver": self.verify_nvdriver()}
         (report / "verified.json").write_text(json.dumps({"arch": self.args.arch, "version": self.args.version,
             "desktop": "headless smoke passed", "desktop_bytes": binary.stat().st_size, "elf_machine": machine,
             "signature_rejection": True, "configuration_preserved_on_reinstall": True, "binary_sha256": sha(binary),

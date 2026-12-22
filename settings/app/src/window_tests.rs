@@ -1,6 +1,6 @@
 //! Run in an isolated graphical session with no daemon or hardware.
 use super::*;
-use adw::prelude::PreferencesRowExt;
+use adw::prelude::{ComboRowExt, PreferencesRowExt};
 use std::time::Duration;
 
 #[path = "../../shared/test_snapshot.rs"]
@@ -14,9 +14,102 @@ fn settle() {
     main.run();
 }
 
+fn check_switcher(root: &gtk::Widget, ids: &[&str]) -> adw::InlineViewSwitcher {
+    let switcher = find(root, &|widget| widget.is::<adw::InlineViewSwitcher>())
+        .and_downcast::<adw::InlineViewSwitcher>()
+        .unwrap();
+    assert!(switcher.has_css_class("round"));
+    assert_eq!(
+        switcher.display_mode(),
+        adw::InlineViewSwitcherDisplayMode::Both
+    );
+    for role in [gtk::AccessibleRole::TabList, gtk::AccessibleRole::Tab] {
+        assert!(
+            find(switcher.upcast_ref(), &|widget| widget.accessible_role()
+                == role)
+            .is_some()
+        );
+    }
+    let stack = switcher.stack().unwrap();
+    let theme = gtk::IconTheme::for_display(&switcher.display());
+    for id in ids {
+        let page = stack.page(&stack.child_by_name(id).unwrap());
+        assert!(page.is_visible());
+        assert!(page.title().is_some_and(|title| !title.is_empty()));
+        assert!(theme.has_icon(&page.icon_name().unwrap()));
+    }
+    switcher
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn settings_power_limits() {
+    use settings_core::power_limits::{Request, Status};
+
+    adw::init().unwrap();
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestPowerLimits")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let mut app = App::for_desktop(&application);
+    Rc::get_mut(&mut app).unwrap().desktop_mode = false;
+    let writes = Rc::new(RefCell::new(Vec::new()));
+    let requests = writes.clone();
+    app.local_action.replace(Some(Rc::new(move |action| {
+        let mut reply = serde_json::Value::Null;
+        if let Action::System {
+            operation: SystemAction::PowerLimits { request },
+        } = action
+            && let Request::Restore { id } = request
+        {
+            requests.borrow_mut().push(id);
+            let mut status = test_snapshot::power_limits();
+            status.limits[1].current_uw = 25_000_000;
+            reply = serde_json::to_value(status).unwrap();
+        }
+        Box::pin(async move { Ok(reply) })
+    })));
+    let mut state = test_snapshot::fixture();
+    state.power_limits = Some(test_snapshot::power_limits());
+    app.receive_snapshot(&state);
+    app.open_page("power");
+    settle();
+    let window = app.full.borrow().clone().unwrap().upcast::<gtk::Widget>();
+    let group = find(&window, &|widget| widget.widget_name() == "Power limits").unwrap();
+    let cpu = find(&group, &|widget| {
+        widget
+            .downcast_ref::<adw::ActionRow>()
+            .is_some_and(|row| row.title() == "CPU package 0")
+    })
+    .unwrap();
+    let restore = find(&cpu, &|widget| {
+        widget
+            .downcast_ref::<gtk::Button>()
+            .is_some_and(|button| button.icon_name().as_deref() == Some("edit-undo-symbolic"))
+    })
+    .and_downcast::<gtk::Button>()
+    .unwrap();
+    let scale = find(&cpu, &|widget| widget.is::<gtk::Scale>())
+        .and_downcast::<gtk::Scale>()
+        .unwrap();
+    assert_eq!(scale.value(), 18.);
+    assert!(restore.is_sensitive());
+    restore.emit_clicked();
+    settle();
+    assert_eq!(writes.borrow().as_slice(), &["cpu"]);
+    assert_eq!(scale.value(), 25.);
+    assert!(!restore.is_sensitive());
+
+    state.power_limits = Some(Status::default());
+    app.receive_snapshot(&state);
+    assert!(find(&group, &|widget| widget.is::<gtk::Scale>()).is_none());
+}
+
 #[test]
 #[ignore = "requires a private GTK display"]
 fn settings_window() {
+    use adw::prelude::{AdwApplicationWindowExt, AdwDialogExt, AlertDialogExt};
+
     gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
     adw::init().unwrap();
     let application = gtk::Application::builder()
@@ -25,8 +118,22 @@ fn settings_window() {
     application.register(gio::Cancellable::NONE).unwrap();
     let mut app = App::for_desktop(&application);
     Rc::get_mut(&mut app).unwrap().desktop_mode = false;
-    app.local_action.replace(Some(Rc::new(|_| {
-        Box::pin(async { Ok(serde_json::Value::Null) })
+    let actions = Rc::new(std::cell::RefCell::new(Vec::new()));
+    let reject_power = Rc::new(Cell::new(false));
+    app.local_action.replace(Some(Rc::new({
+        let actions = actions.clone();
+        let reject_power = reject_power.clone();
+        move |action| {
+            let rejected = reject_power.get() && matches!(action, Action::SetPowerProfile { .. });
+            actions.borrow_mut().push(action);
+            Box::pin(async move {
+                if rejected {
+                    Err("Power mode change denied".into())
+                } else {
+                    Ok(serde_json::Value::Null)
+                }
+            })
+        }
     })));
     let css = gtk::CssProvider::new();
     css.load_from_string(concat!(
@@ -82,6 +189,44 @@ fn settings_window() {
             open_compatible: true,
         });
     }
+    use settings_core::pointing::{Control as PointingControl, Device as PointingDevice, Kind};
+    snapshot.pointing.devices = Some(vec![
+        PointingDevice {
+            kind: Kind::Mouse,
+            connection_id: Some("connection-a".into()),
+            profile_id: Some("a0".into()),
+            name: "Studio mouse".into(),
+            controls: vec![PointingControl::AccelProfile, PointingControl::AccelSpeed],
+        },
+        PointingDevice {
+            kind: Kind::GraphicsTablet,
+            connection_id: None,
+            profile_id: None,
+            name: "Studio pen tablet".into(),
+            controls: vec![],
+        },
+    ]);
+    snapshot.displays.available = true;
+    let mode = Mode {
+        width: 1920,
+        height: 1080,
+        refresh: 60_000,
+        preferred: true,
+    };
+    snapshot.displays.outputs = ["HDMI-1", "DP-1"]
+        .into_iter()
+        .enumerate()
+        .map(|(index, name)| Output {
+            name: name.into(),
+            enabled: true,
+            x: index as i32 * 1920,
+            scale: 1.0,
+            adaptive_sync_control: name == "DP-1",
+            current: Some(mode.clone()),
+            modes: vec![mode.clone()],
+            ..Default::default()
+        })
+        .collect();
     let buds = &mut snapshot.bluetooth.devices[0];
     buds.name = "Zařízení Buds4 uživatele Studio".into();
     buds.icon = "audio-headset".into();
@@ -118,6 +263,12 @@ fn settings_window() {
             let stack = app.stack.borrow().clone().unwrap();
             assert_eq!(stack.visible_child_name().as_deref(), Some(page));
             let root = stack.visible_child().unwrap();
+            let reveal = |target| {
+                app.destination
+                    .set(Some(search_index::Destination { page, target }));
+                crate::search::reveal(&app);
+                settle();
+            };
             let privacy = || {
                 find(&root, &|widget| {
                     widget.downcast_ref::<adw::SwitchRow>().is_some_and(|row| {
@@ -130,7 +281,300 @@ fn settings_window() {
                 assert!(privacy().is_none());
             }
             if page == "network" {
+                let switcher = check_switcher(&root, &["wifi", "ethernet", "vpn"]);
+                let tabs = switcher.stack().unwrap();
                 check_name(&root, &snapshot.network.services[1].name);
+                actions.borrow_mut().clear();
+                reveal("ethernet");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("ethernet"));
+                let mut network_change = snapshot.clone();
+                network_change
+                    .network
+                    .technologies
+                    .retain(|tech| tech.kind == "wifi");
+                network_change.vpn = Vpn::default();
+                app.receive_snapshot(&network_change);
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("wifi"));
+                assert!(!switcher.is_mapped());
+                network_change.network.technologies.clear();
+                network_change.vpn = snapshot.vpn.clone();
+                app.receive_snapshot(&network_change);
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("vpn"));
+                settle();
+                assert!(
+                    !actions
+                        .borrow()
+                        .iter()
+                        .any(|action| matches!(action, Action::VpnActivate {}))
+                );
+                network_change.vpn = Vpn::default();
+                app.receive_snapshot(&network_change);
+                assert!(tabs.visible_child_name().is_none());
+                app.receive_snapshot(&snapshot);
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("wifi"));
+                reveal("vpn");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("vpn"));
+                assert!(
+                    actions
+                        .borrow()
+                        .iter()
+                        .any(|action| matches!(action, Action::VpnActivate {}))
+                );
+                reveal("wifi");
+                let radio = find(&root, &|w| {
+                    w.downcast_ref::<adw::SwitchRow>()
+                        .is_some_and(|row| row.title() == "Wi-Fi")
+                })
+                .and_downcast::<adw::SwitchRow>()
+                .unwrap();
+                let scan = || {
+                    find(&root, &|w| {
+                        w.downcast_ref::<gtk::Button>()
+                            .is_some_and(|button| button.label().as_deref() == Some("Scan"))
+                    })
+                };
+                assert!(radio.is_sensitive() && scan().is_some());
+                let mut blocked = snapshot.clone();
+                blocked.network.wifi_hardware_blocked = true;
+                app.receive_snapshot(&blocked);
+                assert!(!radio.is_sensitive() && scan().is_none());
+                assert!(!radio.is_active());
+                blocked.network.wifi_hardware_blocked = false;
+                blocked.network.wifi_software_blocked = true;
+                app.receive_snapshot(&blocked);
+                assert!(radio.is_sensitive() && scan().is_none());
+                app.receive_snapshot(&snapshot);
+                assert!(scan().is_some());
+            }
+            if page == "audio" {
+                let switcher = check_switcher(&root, &["output", "input"]);
+                let tabs = switcher.stack().unwrap();
+                reveal("Mute microphone");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("input"));
+                reveal("Mute output");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("output"));
+                let mute = find(&root, &|w| {
+                    w.downcast_ref::<adw::SwitchRow>()
+                        .is_some_and(|row| row.title() == "Mute output")
+                })
+                .unwrap();
+                let picker = find(&root, &|w| {
+                    w.downcast_ref::<adw::ComboRow>()
+                        .is_some_and(|row| row.title() == "Choose output device")
+                })
+                .unwrap();
+                let mut audio_change = snapshot.clone();
+                audio_change.audio.default_output.clear();
+                app.receive_snapshot(&audio_change);
+                assert!(picker.is_sensitive());
+                assert!(!mute.is_sensitive());
+                audio_change.audio.outputs.clear();
+                app.receive_snapshot(&audio_change);
+                assert!(!mute.is_mapped());
+                assert!(
+                    find(&root, &|w| w
+                        .downcast_ref::<adw::StatusPage>()
+                        .is_some_and(|status| status.title() == "No output devices"))
+                    .is_some()
+                );
+                audio_change.audio.available = false;
+                app.receive_snapshot(&audio_change);
+                assert!(!switcher.is_mapped());
+                app.receive_snapshot(&snapshot);
+                assert!(switcher.is_mapped() && mute.is_sensitive());
+            }
+            if page == "displays" {
+                let switcher = check_switcher(&root, &["HDMI-1", "DP-1"]);
+                let tabs = switcher.stack().unwrap();
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("HDMI-1"));
+                reveal("Variable refresh rate");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("DP-1"));
+                let mut unplugged = snapshot.clone();
+                unplugged.displays.outputs.pop();
+                app.receive_snapshot(&unplugged);
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("HDMI-1"));
+                assert!(!switcher.is_mapped());
+                app.receive_snapshot(&snapshot);
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("HDMI-1"));
+            }
+            if page == "pointing-devices" {
+                app.open_page("mouse");
+                let switcher = check_switcher(&root, &["mouse", "graphics-tablet"]);
+                let tabs = switcher.stack().unwrap();
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("mouse"));
+                assert!(
+                    !tabs
+                        .page(&tabs.child_by_name("trackball").unwrap())
+                        .is_visible()
+                );
+                reveal("graphics-tablet");
+                assert_eq!(
+                    tabs.visible_child_name().as_deref(),
+                    Some("graphics-tablet")
+                );
+                let mut with_custom = snapshot.clone();
+                let devices = with_custom.pointing.devices.as_mut().unwrap();
+                for (kind, name) in [
+                    (Kind::Touchpad, "Studio touchpad"),
+                    (Kind::Trackpoint, "Studio pointing stick"),
+                    (Kind::Trackball, "Studio trackball"),
+                ] {
+                    devices.push(PointingDevice {
+                        connection_id: None,
+                        profile_id: None,
+                        kind,
+                        name: name.into(),
+                        controls: vec![],
+                    });
+                }
+                app.receive_snapshot(&with_custom);
+                assert_eq!(
+                    tabs.visible_child_name().as_deref(),
+                    Some("graphics-tablet")
+                );
+                let theme = gtk::IconTheme::for_display(&switcher.display());
+                for id in [
+                    "mouse",
+                    "graphics-tablet",
+                    "touchpad",
+                    "trackpoint",
+                    "trackball",
+                ] {
+                    let page = tabs.page(&tabs.child_by_name(id).unwrap());
+                    assert!(page.is_visible());
+                    let icon = page.icon_name().unwrap();
+                    assert!(theme.has_icon(&icon));
+                    let resolved = theme.lookup_icon(
+                        &icon,
+                        &[],
+                        20,
+                        1,
+                        switcher.direction(),
+                        gtk::IconLookupFlags::empty(),
+                    );
+                    let file = resolved.file().unwrap();
+                    let uri = file.uri();
+                    assert!(uri.contains("-symbolic."));
+                    if matches!(id, "trackpoint" | "trackball") {
+                        assert!(uri.starts_with("resource:///org/uflinux/Settings/icons/"));
+                        assert!(uri.ends_with(&format!("uflinux-{id}-symbolic.svg")));
+                    } else if theme.theme_name().starts_with("Papirus") {
+                        let file = file.path().unwrap();
+                        assert!(
+                            file.components().any(|part| part
+                                .as_os_str()
+                                .to_string_lossy()
+                                .starts_with("Papirus"))
+                        );
+                    }
+                }
+                reveal("mouse");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("mouse"));
+                let mut both = snapshot.clone();
+                let mut second = both.pointing.devices.as_ref().unwrap()[0].clone();
+                second.connection_id = Some("connection-b".into());
+                second.profile_id = Some("b0".into());
+                both.pointing.devices.as_mut().unwrap().push(second);
+                both.pointing.mice.insert(
+                    "b0".into(),
+                    settings_core::pointing::ProfileSettings {
+                        accel_speed: Some(-0.3),
+                        ..Default::default()
+                    },
+                );
+                app.receive_snapshot(&both);
+                settle();
+                let picker = find(&root, &|widget| widget.widget_name() == "connected-mice")
+                    .and_downcast::<gtk::FlowBox>()
+                    .unwrap();
+                for (index, name) in ["Studio mouse (1)", "Studio mouse (2)"].iter().enumerate() {
+                    let card = picker.child_at_index(index as i32).unwrap();
+                    assert_eq!(card.tooltip_text().as_deref(), Some(*name));
+                }
+                let scale = || {
+                    find(&root, &|widget| widget.is::<gtk::Scale>())
+                        .and_downcast::<gtk::Scale>()
+                        .unwrap()
+                };
+                actions.borrow_mut().clear();
+                scale().set_value(0.35);
+                picker.select_child(&picker.child_at_index(1).unwrap());
+                settle();
+                assert_eq!(scale().value(), -0.3);
+                assert!(matches!(actions.borrow().as_slice(),
+                    [Action::SetMouse { mouse, setting: settings_core::pointing::Setting::AccelSpeed(Some(value)) }]
+                    if mouse.profile_id == "a0" && *value == 0.35));
+                actions.borrow_mut().clear();
+                scale().set_value(0.65);
+                let reset = find(&root, &|widget| {
+                    widget
+                        .downcast_ref::<gtk::Button>()
+                        .is_some_and(|button| button.label().as_deref() == Some("Restore Defaults"))
+                })
+                .and_downcast::<gtk::Button>()
+                .unwrap();
+                reset.emit_clicked();
+                settle();
+                assert!(matches!(actions.borrow().as_slice(),
+                    [Action::ResetMouse { mouse }] if mouse.profile_id == "b0"));
+                let mut ambiguous = both.clone();
+                ambiguous
+                    .pointing
+                    .devices
+                    .as_mut()
+                    .unwrap()
+                    .last_mut()
+                    .unwrap()
+                    .profile_id = None;
+                app.receive_snapshot(&ambiguous);
+                settle();
+                assert_eq!(picker.selected_children()[0].index(), 1);
+                assert!(!scale().is_sensitive());
+                let mut first_only = both.clone();
+                first_only.pointing.devices.as_mut().unwrap().pop();
+                app.receive_snapshot(&first_only);
+                settle();
+                assert!(picker.child_at_index(1).is_none());
+                assert_eq!(picker.selected_children()[0].index(), 0);
+                assert_eq!(scale().value(), 0.0);
+                let mut unplugged = snapshot.clone();
+                unplugged.pointing.devices.as_mut().unwrap().remove(0);
+                app.receive_snapshot(&unplugged);
+                assert!(
+                    !tabs
+                        .page(&tabs.child_by_name("mouse").unwrap())
+                        .is_visible()
+                );
+                assert_eq!(
+                    tabs.visible_child_name().as_deref(),
+                    Some("graphics-tablet")
+                );
+                let mut empty = snapshot.clone();
+                empty.pointing.devices = Some(vec![]);
+                app.receive_snapshot(&empty);
+                assert!(!tabs.is_visible());
+                assert!(!switcher.is_mapped());
+                let status = find(&root, &|widget| widget.is::<adw::StatusPage>())
+                    .and_downcast::<adw::StatusPage>()
+                    .unwrap();
+                assert_eq!(status.title(), "No pointing devices connected");
+                empty.pointing.devices = None;
+                app.receive_snapshot(&empty);
+                assert_eq!(
+                    status.title(),
+                    "Local pointing devices are unavailable in this session"
+                );
+                app.receive_snapshot(&snapshot);
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("mouse"));
+                assert!(
+                    find(&root, &|widget| widget
+                        .downcast_ref::<gtk::Button>()
+                        .is_some_and(
+                            |button| button.label().as_deref() == Some("Replay")
+                        ))
+                    .is_none()
+                );
+                settle();
             }
             if page == "nvidia" {
                 assert!(
@@ -171,9 +615,71 @@ fn settings_window() {
                 assert!(!profile.has_css_class("icon-active"));
                 app.receive_snapshot(&snapshot);
                 assert!(profile.has_css_class("icon-active"));
+                let performance = find(&root, &|w| {
+                    w.downcast_ref::<adw::ActionRow>()
+                        .is_some_and(|row| row.title() == "Performance")
+                })
+                .unwrap();
+                let option = find(&performance, &|w| w.is::<gtk::CheckButton>())
+                    .and_downcast::<gtk::CheckButton>()
+                    .unwrap();
+                reject_power.set(true);
+                option.set_active(true);
+                assert!(option.is_active());
                 settle();
+                assert!(!option.is_active());
+                assert!(profile.has_css_class("icon-active"));
+                reject_power.set(false);
             }
             if page == "bluetooth" {
+                for id in ["bluetooth-scan", "bluetooth-receive"] {
+                    reveal(id);
+                    assert!(
+                        find(&root, &|w| w.widget_name() == id
+                            && w.has_css_class("search-target"))
+                        .is_some()
+                    );
+                }
+                let power = find(&root, &|w| w.widget_name() == "bluetooth-power")
+                    .and_downcast::<gtk::Switch>()
+                    .unwrap();
+                let mut blocked = snapshot.clone();
+                blocked.bluetooth.blocked = true;
+                blocked.bluetooth.powered = false;
+                app.receive_snapshot(&blocked);
+                assert!(!power.is_sensitive());
+                assert!(!power.is_active());
+                reveal("bluetooth-scan");
+                assert!(power.has_css_class("search-target"));
+                app.receive_snapshot(&snapshot);
+                assert!(power.is_sensitive());
+                let confirmed = Rc::new(Cell::new(false));
+                let result = confirmed.clone();
+                crate::widgets::confirm(
+                    &app,
+                    "Forget Device?",
+                    "Studio Buds",
+                    "Forget Device",
+                    move |_| result.set(true),
+                );
+                settle();
+                let alert = app
+                    .parent()
+                    .and_downcast::<adw::ApplicationWindow>()
+                    .unwrap()
+                    .visible_dialog()
+                    .and_downcast::<adw::AlertDialog>()
+                    .unwrap();
+                assert_eq!(alert.default_response().as_deref(), Some("cancel"));
+                assert_eq!(alert.close_response(), "cancel");
+                let cancel = alert
+                    .default_widget()
+                    .and_downcast::<gtk::Button>()
+                    .unwrap();
+                assert_eq!(cancel.label().as_deref(), Some("Cancel"));
+                cancel.emit_clicked();
+                settle();
+                assert!(!confirmed.get());
                 for device in &snapshot.bluetooth.devices {
                     check_name(&root, &device.name);
                 }
@@ -227,7 +733,6 @@ fn settings_window() {
             };
             capture(page);
             if page == "appearance" {
-                use adw::prelude::ComboRowExt;
                 let rendering = find(&root, &|w| {
                     w.downcast_ref::<adw::ComboRow>()
                         .is_some_and(|row| row.title() == "Font rendering")
@@ -253,18 +758,10 @@ fn settings_window() {
                     .unwrap()
                     .downcast::<adw::ApplicationWindow>()
                     .unwrap();
-                let tabs = find(&root, &|w| w.is::<adw::ToggleGroup>())
-                    .and_downcast::<adw::ToggleGroup>()
+                let tabs = check_switcher(&root, &["My Account", "Manage"])
+                    .stack()
                     .unwrap();
-                let reveal = |target| {
-                    app.destination.set(Some(search_index::Destination {
-                        page: "users",
-                        target,
-                    }));
-                    crate::search::reveal(&app);
-                    settle();
-                };
-                assert_eq!(tabs.active_name().as_deref(), Some("My Account"));
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("My Account"));
                 let users = settings_core::users::local().unwrap();
                 let uid = unsafe { libc::getuid() };
                 let account_rows = |root: &gtk::Widget| {
@@ -302,7 +799,7 @@ fn settings_window() {
                         settle();
                     }
                 }
-                tabs.set_active(1);
+                tabs.set_visible_child_name("Manage");
                 settle();
                 let row = privacy().unwrap();
                 assert!(!row.is_active());
@@ -418,12 +915,12 @@ fn settings_window() {
                 dialog.close();
                 settle();
                 reveal("My Account");
-                assert_eq!(tabs.active(), 0);
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("My Account"));
                 assert!(privacy().is_none());
                 reveal("Sign-in screen");
-                assert_eq!(tabs.active_name().as_deref(), Some("Manage"));
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("Manage"));
                 assert!(privacy().is_some());
-                tabs.set_active(0);
+                tabs.set_visible_child_name("My Account");
                 settle();
             }
         }

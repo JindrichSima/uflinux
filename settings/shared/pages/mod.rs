@@ -6,9 +6,8 @@ pub(crate) use flyout::{panel_height, scroll as quick_scroll};
 mod network;
 pub(crate) mod network_addresses;
 mod power;
-// The pages below only ever appear in the full Settings window, so they are
-// compiled by that application alone, with libadwaita. The desktop shell's copy
-// of this module has no `full` and therefore no libadwaita at all.
+mod power_limits;
+// Only the standalone Settings application includes the full page catalog.
 #[cfg(uflinux_adwaita)]
 #[path = "../../app/src/pages/mod.rs"]
 mod full;
@@ -16,13 +15,8 @@ use crate::{
     app::{App, Surface},
     widgets::*,
 };
-// The libadwaita prelude re-exports the GTK one, so a page has the traits of
-// whichever toolkit this binary links.
-#[cfg(uflinux_adwaita)]
 use adw::prelude::*;
 pub use displays::confirmation as display_confirmation;
-#[cfg(not(uflinux_adwaita))]
-use gtk::prelude::*;
 pub use network::authentication as network_auth;
 use settings_core::*;
 use std::rc::Rc;

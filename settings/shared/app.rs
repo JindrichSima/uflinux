@@ -1,4 +1,5 @@
 use crate::{auth, pages, widgets};
+use adw::prelude::AdwDialogExt;
 use glib::variant::ToVariant;
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
@@ -37,6 +38,7 @@ pub struct App {
     quick_operations: Cell<usize>,
     pub submenu_open: Cell<bool>,
     pub submenu_epoch: Cell<u64>,
+    pub(crate) quick_confirmation: glib::WeakRef<adw::AlertDialog>,
     #[cfg(uflinux_adwaita)]
     pub destination: Cell<Option<search_index::Destination>>,
     full: RefCell<Option<gtk::Window>>,
@@ -123,6 +125,7 @@ pub mod search_index;
 pub const PAGES: &[(&str, &str, bool)] = &[
     ("network", mark("Network"), true),
     ("bluetooth", mark("Bluetooth"), false),
+    ("pointing-devices", mark("Pointing Devices"), false),
     ("displays", mark("Displays"), true),
     ("audio", mark("Sound"), false),
     ("power", mark("Power"), true),
@@ -159,6 +162,17 @@ pub fn quick_panel(name: &str) -> Option<&'static str> {
     };
     QUICK_PANELS.into_iter().find(|panel| *panel == name)
 }
+fn init_controls() {
+    adw::init().expect("initialize libadwaita");
+    gio::resources_register_include!("quick-icons.gresource").expect("Quick Settings icons");
+    if let Some(display) = gtk::gdk::Display::default() {
+        gtk::IconTheme::for_display(&display).add_resource_path("/org/uflinux/Quick/icons");
+    }
+    widgets::apply_color_scheme(settings_core::theme::effective(
+        settings_core::theme::settings().as_ref(),
+    ));
+}
+
 pub fn run() {
     let began = Instant::now();
     let application = gtk::Application::builder()
@@ -168,11 +182,7 @@ pub fn run() {
     let controller: Rc<RefCell<Option<Rc<App>>>> = Rc::new(RefCell::new(None));
     let slot = controller.clone();
     application.connect_startup(move |application| {
-        #[cfg(uflinux_adwaita)]
-        adw::init().expect("initialize libadwaita");
-        widgets::apply_color_scheme(settings_core::theme::effective(
-            settings_core::theme::settings().as_ref(),
-        ));
+        init_controls();
         let css = gtk::CssProvider::new();
         #[cfg(uflinux_adwaita)]
         let style = concat!(
@@ -202,6 +212,7 @@ pub fn run() {
             quick_operations: Cell::new(0),
             submenu_open: Cell::new(false),
             submenu_epoch: Cell::new(0),
+            quick_confirmation: glib::WeakRef::new(),
             #[cfg(uflinux_adwaita)]
             destination: Cell::new(None),
             full: RefCell::new(None),
@@ -349,6 +360,7 @@ impl App {
     /// Create quick controls inside the desktop's GTK process. Full Settings
     /// remains an independently launched application.
     pub fn for_desktop(application: &gtk::Application) -> Rc<Self> {
+        init_controls();
         let began = Instant::now();
         let css = gtk::CssProvider::new();
         css.load_from_string(include_str!("style.css"));
@@ -368,6 +380,7 @@ impl App {
             quick_operations: Cell::new(0),
             submenu_open: Cell::new(false),
             submenu_epoch: Cell::new(0),
+            quick_confirmation: glib::WeakRef::new(),
             #[cfg(uflinux_adwaita)]
             destination: Cell::new(None),
             full: RefCell::new(None),
@@ -426,6 +439,7 @@ impl App {
     pub fn hide_quick(self: &Rc<Self>) {
         let window = self.quick.borrow_mut().take();
         if let Some(window) = window {
+            self.dismiss_quick_confirmation();
             if self.desktop_mode {
                 window.set_visible(false);
                 self.park_quick();
@@ -463,6 +477,13 @@ impl App {
             .as_ref()
             .filter(|w| w.is_visible())
             .cloned()
+    }
+
+    fn dismiss_quick_confirmation(&self) {
+        if let Some(dialog) = self.quick_confirmation.upgrade() {
+            self.quick_confirmation.set(None);
+            dialog.close();
+        }
     }
 
     pub fn quick_details(&self) -> Option<(String, String)> {
@@ -830,6 +851,15 @@ impl App {
         button: Option<gtk::Widget>,
         done: impl FnOnce(&Rc<Self>, bool) + 'static,
     ) {
+        self.execute_with_reply(action, button, move |app, result| done(app, result.is_ok()));
+    }
+
+    pub(crate) fn execute_with_reply(
+        self: &Rc<Self>,
+        action: Action,
+        button: Option<gtk::Widget>,
+        done: impl FnOnce(&Rc<Self>, Result<serde_json::Value>) + 'static,
+    ) {
         if let Some(widget) = &button {
             widget.set_sensitive(false);
             // Insensitive alone reads as a control the user cannot reach. Busy
@@ -886,11 +916,15 @@ impl App {
                 if desktop_mode {
                     app.quick_operations.set(app.quick_operations.get() - 1);
                 }
-                let success = result.is_ok();
-                match result {
-                    Err(error) => app.error(&error),
+                match &result {
+                    Err(error) => app.error(error),
                     Ok(value) => {
-                        if let Some(message) = confirmation(&action) {
+                        // Quick Settings already shows the selected profile. A success
+                        // banner would shift the controls during consecutive changes.
+                        if let Some(message) = confirmation(&action)
+                            && !(matches!(action, Action::SetPowerProfile { .. })
+                                && app.quick_window().is_some())
+                        {
                             app.toast_from(origin.as_ref(), message);
                         }
                         if matches!(action, Action::ApplyDisplays { .. }) {
@@ -900,7 +934,7 @@ impl App {
                         }
                     }
                 }
-                done(&app, success);
+                done(&app, result);
             }
         });
     }
@@ -937,6 +971,7 @@ impl App {
         }
     }
     pub fn open_page(self: &Rc<Self>, page: &str) {
+        let page = if page == "mouse" { "pointing-devices" } else { page };
         if self.desktop_mode {
             self.launch_settings(["--page", page]);
             return;
@@ -1155,6 +1190,7 @@ impl App {
         }
         let previous = self.quick.borrow_mut().take();
         if let Some(window) = previous {
+            self.dismiss_quick_confirmation();
             window.close();
             if *self.quick_output.borrow() == output && *self.quick_panel.borrow() == panel {
                 return;
@@ -1295,9 +1331,9 @@ impl App {
                 active.set(true);
             } else if active.get()
                 && !dismissing.get()
-                && !application
-                    .upgrade()
-                    .is_some_and(|app| app.submenu_open.get())
+                && !application.upgrade().is_some_and(|app| {
+                    app.submenu_open.get() || app.quick_confirmation.upgrade().is_some()
+                })
             {
                 // GtkWindow destruction hides the window and can emit this
                 // notification. Never recursively close it from its hide path.
@@ -1307,9 +1343,10 @@ impl App {
                 glib::idle_add_local_once(move || {
                     if let Some(window) = target.upgrade() {
                         if !closing.get()
-                            && !application
-                                .upgrade()
-                                .is_some_and(|app| app.authorization_active.get())
+                            && !application.upgrade().is_some_and(|app| {
+                                app.authorization_active.get()
+                                    || app.quick_confirmation.upgrade().is_some()
+                            })
                             && !window.is_active()
                             && window.is_visible()
                         {
@@ -1324,6 +1361,7 @@ impl App {
             closing.set(true);
             if let Some(app) = weak.upgrade() {
                 app.quick.borrow_mut().take();
+                app.dismiss_quick_confirmation();
                 app.quick_auth.borrow_mut().take();
                 app.quick_bindings.borrow_mut().clear();
                 app.submenu_open.set(false);

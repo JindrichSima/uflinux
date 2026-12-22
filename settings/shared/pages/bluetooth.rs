@@ -38,14 +38,15 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         app,
         surface,
         &tr("Bluetooth"),
-        |s| s.bluetooth.enabled,
+        |s| s.bluetooth.enabled && !s.bluetooth.blocked,
         |enabled| Action::BluetoothPower { enabled },
     );
+    power.set_widget_name("bluetooth-power");
     let status = if quick {
         let slot = flyout::header(app, parent, "bluetooth");
         slot.append(&power);
         let status = flyout::label("");
-        status.add_css_class("description");
+        status.add_css_class("dim-label");
         toolbar.append(&status);
         parent.append(&toolbar);
         status
@@ -69,6 +70,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
     let controls = column();
     parent.append(&controls);
     let add = gtk::Button::with_label(&crate::widgets::tr("Search for Devices…"));
+    add.set_widget_name("bluetooth-scan");
     add.add_css_class("suggested-action");
     let weak = Rc::downgrade(app);
     add.connect_clicked(move |_| {
@@ -81,6 +83,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         }
     });
     let receive = gtk::Button::new();
+    receive.set_widget_name("bluetooth-receive");
     let weak = Rc::downgrade(app);
     receive.connect_clicked(move |_| {
         if let Some(app) = weak.upgrade() {
@@ -216,6 +219,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         }
         let old = last.get_or_insert_default();
         power.set_visible(b.available);
+        power.set_sensitive(b.available && !b.blocked);
         let has_devices = !quick || b.devices.iter().any(|d| d.display_name().is_some());
         controls.set_visible(
             b.powered
@@ -225,7 +229,6 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         if let Some(menu) = &more {
             add.set_visible(b.powered);
             menu.set_visible(b.powered);
-            power.set_sensitive(!b.blocked);
         }
         let text = if !b.available {
             tr("No Bluetooth adapter found").to_string()
@@ -483,7 +486,7 @@ fn module_controls(
                     }));
                     dialog.present();
                 });
-                group.append_row(&row("Watch key", &b));
+                group.add(&row("Watch key", &b));
             }
             continue;
         }
@@ -501,7 +504,7 @@ fn module_controls(
                         alerts(&app, &d)
                     }
                 });
-                group.append_row(&row("Watch notifications", &b));
+                group.add(&row("Watch notifications", &b));
             }
             continue;
         }
@@ -520,7 +523,7 @@ fn module_controls(
                 .width_request(176)
                 .build();
             meter.set_fraction(((n as f64 - min as f64) / (max as f64 - min as f64)).clamp(0., 1.));
-            group.append_row(&row(&c.label, &meter));
+            group.add(&row(&c.label, &meter));
             updates.insert(
                 c.id.clone(),
                 Box::new(move |value| {
@@ -533,7 +536,11 @@ fn module_controls(
                 }),
             );
         } else if c.choices == ["Off", "On"] && c.choices.contains(&c.value) {
-            let toggle = gtk::Switch::builder().active(c.value == "On").build();
+            let toggle = adw::SwitchRow::builder()
+                .title(tr(&c.label))
+                .use_markup(false)
+                .active(c.value == "On")
+                .build();
             let weak = Rc::downgrade(app);
             let handler = toggle.connect_active_notify(move |w| {
                 if let Some(app) = weak.upgrade() {
@@ -547,7 +554,7 @@ fn module_controls(
                     );
                 }
             });
-            group.append_row(&row(&c.label, &toggle));
+            group.add(&toggle);
             updates.insert(
                 c.id.clone(),
                 Box::new(move |value| {
@@ -611,7 +618,7 @@ fn module_controls(
                     },
                 )));
             });
-            group.append_row(&row(&c.label, &scale));
+            group.add(&row(&c.label, &scale));
             let labels = c.choices.clone();
             updates.insert(
                 c.id.clone(),
@@ -627,7 +634,7 @@ fn module_controls(
             );
         } else if c.choices.is_empty() {
             let label = description(&c.value);
-            group.append_row(&row(&c.label, &label));
+            group.add(&row(&c.label, &label));
             updates.insert(
                 c.id.clone(),
                 Box::new(move |value| label.set_text(&tr(value))),
@@ -639,7 +646,7 @@ fn module_controls(
                 id: id.clone(),
                 value: value.clone(),
             });
-            group.append_row(&row(&c.label, &action));
+            group.add(&row(&c.label, &action));
         } else if c.style.as_ref().is_some_and(|s| s.kind == "action") {
             let menu = gtk::MenuButton::builder()
                 .label(crate::widgets::tr("Choose…"))
@@ -665,98 +672,117 @@ fn module_controls(
             }
             popover.set_child(Some(&items));
             menu.set_popover(Some(&popover));
-            group.append_row(&row(&c.label, &menu));
-        } else if c.choices.len() <= 3
-            && c.choices.iter().map(|c| c.chars().count()).sum::<usize>() <= 24
-        {
-            let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-            buttons.add_css_class("linked");
-            let mut first = None;
-            let mut options = Vec::new();
-            for choice in &c.choices {
-                // The name the button shows comes from the service; the value it sends stays English.
-                let b = gtk::ToggleButton::with_label(&tr(choice));
-                b.set_group(first.as_ref());
-                first.get_or_insert_with(|| b.clone());
-                b.set_active(*choice == c.value);
-                let weak = Rc::downgrade(app);
-                let (device, id, value) = (dev.clone(), id.clone(), choice.clone());
-                b.connect_clicked(move |b| {
-                    if b.is_active()
-                        && let Some(app) = weak.upgrade()
-                    {
-                        app.execute(
-                            Action::BluetoothControl {
-                                device: device.clone(),
-                                id: id.clone(),
-                                value: value.clone(),
-                            },
-                            None,
-                        )
-                    }
-                });
-                buttons.append(&b);
-                options.push((choice.clone(), b));
-            }
-            updates.insert(
-                c.id.clone(),
-                Box::new(move |value| {
-                    for (choice, button) in &options {
-                        button.set_active(choice == value);
-                    }
-                }),
-            );
-            group.append_row(&row(&c.label, &buttons));
+            group.add(&row(&c.label, &menu));
         } else {
-            let choices = c.choices.clone();
-            // The list shows the translated names; the position still selects the English value
-            // the service was asked for.
-            let shown = choices
-                .iter()
-                .map(|c| tr(c).to_string())
-                .collect::<Vec<_>>();
-            let drop =
-                gtk::DropDown::from_strings(&shown.iter().map(String::as_str).collect::<Vec<_>>());
-            drop.set_selected(
-                choices
-                    .iter()
-                    .position(|v| v == &c.value)
-                    .map(|i| i as u32)
-                    .unwrap_or(gtk::INVALID_LIST_POSITION),
-            );
-            let weak = Rc::downgrade(app);
-            let handler = drop.connect_selected_notify(move |w| {
-                if let Some(value) = choices.get(w.selected() as usize)
-                    && let Some(app) = weak.upgrade()
-                {
-                    app.execute(
-                        Action::BluetoothControl {
-                            device: dev.clone(),
-                            id: id.clone(),
-                            value: value.clone(),
-                        },
-                        None,
-                    )
-                }
-            });
-            group.append_row(&row(&c.label, &drop));
-            let choices = c.choices.clone();
-            updates.insert(
-                c.id.clone(),
-                Box::new(move |value| {
-                    let index = choices
-                        .iter()
-                        .position(|v| v == value)
-                        .map_or(gtk::INVALID_LIST_POSITION, |i| i as u32);
-                    drop.block_signal(&handler);
-                    drop.set_selected(index);
-                    drop.unblock_signal(&handler);
-                }),
-            );
+            choice_control(app, &group, c, dev, updates);
         }
     }
     card.append(&group);
     card
+}
+
+fn choices_fit(group: &Group, labels: &[glib::GString]) -> bool {
+    if labels.len() > 3 {
+        return false;
+    }
+    let layout = group.create_pango_layout(None);
+    let attributes = gtk::pango::AttrList::new();
+    attributes.insert(gtk::pango::AttrInt::new_weight(gtk::pango::Weight::Bold));
+    layout.set_attributes(Some(&attributes));
+    // Reserve room for the rounded track and the padding around each label.
+    let width: i32 = labels
+        .iter()
+        .map(|label| {
+            layout.set_text(label);
+            layout.pixel_size().0 + 24
+        })
+        .sum();
+    width + 6 <= 180
+}
+
+fn choice_control(
+    app: &Rc<App>,
+    group: &Group,
+    control: &BluetoothControl,
+    device: String,
+    updates: &mut ControlUpdates,
+) {
+    let choices = Rc::new(control.choices.clone());
+    let labels: Vec<_> = choices.iter().map(|choice| tr(choice)).collect();
+    let select = {
+        let choices = choices.clone();
+        let weak = Rc::downgrade(app);
+        let id = control.id.clone();
+        move |index: u32| {
+            if let (Some(value), Some(app)) = (choices.get(index as usize), weak.upgrade()) {
+                app.execute(
+                    Action::BluetoothControl {
+                        device: device.clone(),
+                        id: id.clone(),
+                        value: value.clone(),
+                    },
+                    None,
+                );
+            }
+        }
+    };
+    let index = move |value: &str| {
+        choices
+            .iter()
+            .position(|choice| choice == value)
+            .map_or(gtk::INVALID_LIST_POSITION, |index| index as u32)
+    };
+    let selected = index(&control.value);
+    if choices_fit(group, &labels) {
+        let toggles = adw::ToggleGroup::builder()
+            .can_shrink(true)
+            .css_classes(["round"])
+            .build();
+        for label in labels {
+            toggles.add(
+                adw::Toggle::builder()
+                    .label(label.as_str())
+                    .tooltip(label)
+                    .build(),
+            );
+        }
+        toggles.set_active(selected);
+        let label = tr(&control.label);
+        toggles.update_property(&[gtk::accessible::Property::Label(&label)]);
+        let handler = toggles.connect_active_notify(move |toggles| select(toggles.active()));
+        group.add(&row(&control.label, &toggles));
+        updates.insert(
+            control.id.clone(),
+            Box::new(move |value| {
+                toggles.block_signal(&handler);
+                toggles.set_active(index(value));
+                toggles.unblock_signal(&handler);
+            }),
+        );
+    } else {
+        let model = gtk::StringList::new(
+            &labels
+                .iter()
+                .map(|label| label.as_str())
+                .collect::<Vec<_>>(),
+        );
+        let combo = adw::ComboRow::builder()
+            .title(tr(&control.label))
+            .use_markup(false)
+            .model(&model)
+            .selected(selected)
+            .build();
+        let handler = combo.connect_selected_notify(move |combo| select(combo.selected()));
+        group.add(&combo);
+        updates.insert(
+            control.id.clone(),
+            Box::new(move |value| {
+                combo.block_signal(&handler);
+                combo.set_selected(index(value));
+                combo.unblock_signal(&handler);
+            }),
+        );
+    }
 }
 fn alerts(app: &Rc<App>, d: &BluetoothDevice) {
     let (dialog, body) = dialog(app, "Watch Notifications");
@@ -835,30 +861,29 @@ fn manage(app: &Rc<App>, d: &BluetoothDevice) {
     ));
     let path = d.path.clone();
     let target = dialog.downgrade();
+    let device_name = name(d).to_owned();
     let forget = gtk::Button::with_label(&crate::widgets::tr("Forget Device…"));
     let weak = Rc::downgrade(app);
     forget.connect_clicked(move |_| {
         let Some(app) = weak.upgrade() else { return };
-        if let Some(d) = target.upgrade() {
-            d.close();
-        }
-        let (confirm, body) = crate::widgets::dialog(&app, "Forget Device?");
-        body.append(&description(
-            "This removes pairing and saved preferences. You will need to pair again.",
-        ));
-        let target = confirm.downgrade();
+        let body = format!(
+            "{device_name}\n\n{}",
+            tr("This removes pairing and saved preferences. You will need to pair again.")
+        );
         let path = path.clone();
-        let remove = button(&app, "Forget Device", move || {
-            if let Some(w) = target.upgrade() {
-                w.close();
-            }
-            Action::BluetoothUnpair {
-                device: path.clone(),
-            }
-        });
-        remove.add_css_class("destructive-action");
-        body.append(&remove);
-        confirm.present();
+        let target = target.clone();
+        confirm(
+            &app,
+            flyout::mark("Forget Device?"),
+            &body,
+            flyout::mark("Forget Device"),
+            move |app| {
+                if let Some(dialog) = target.upgrade() {
+                    dialog.close();
+                }
+                app.execute(Action::BluetoothUnpair { device: path }, None);
+            },
+        );
     });
     forget.add_css_class("destructive-action");
     body.append(&forget);

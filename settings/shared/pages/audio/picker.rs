@@ -25,8 +25,7 @@ struct Choice {
 /// Both directions share a picker. The volume page stays alive behind it so
 /// going back preserves the tab, sliders and per-application controls.
 pub(super) struct Picker {
-    pages: glib::WeakRef<gtk::Stack>,
-    origin: RefCell<glib::WeakRef<gtk::Button>>,
+    pages: glib::WeakRef<adw::NavigationView>,
     input: Cell<bool>,
     title: gtk::Label,
     model: gio::ListStore,
@@ -34,14 +33,14 @@ pub(super) struct Picker {
 }
 
 impl Picker {
-    pub(super) fn new(app: &Rc<App>, pages: &gtk::Stack) -> Rc<Self> {
+    pub(super) fn new(app: &Rc<App>, pages: &adw::NavigationView) -> Rc<Self> {
         let page = column();
         let header = flyout::line();
         header.add_css_class("quick-header");
-        let back = flyout::icon_button("go-previous-symbolic", &tr("Back"));
+        let back = flyout::back_button();
         header.append(&back);
-        let title = flyout::name_label("");
-        title.add_css_class("quick-title");
+        let title = flyout::name_label(&title(false));
+        title.add_css_class("title-3");
         header.append(&title);
         page.append(&header);
         let model = gio::ListStore::new::<glib::BoxedAnyObject>();
@@ -79,43 +78,18 @@ impl Picker {
             Some(factory),
         );
         view.set_single_click_activate(true);
-        view.add_css_class("quick-group");
+        view.set_show_separators(true);
         view.add_css_class("audio-devices");
-        page.append(&flyout::scroll(&view));
-        pages.add_named(&page, Some("devices"));
+        page.append(&flyout::list_scroll(&view));
+        let devices = adw::NavigationPage::new(&page, title.text().as_str());
+        devices.set_tag(Some("devices"));
+        pages.add(&devices);
         let picker = Rc::new(Self {
             pages: pages.downgrade(),
-            origin: Default::default(),
             input: Cell::new(false),
             title,
             model,
             view,
-        });
-        let target = Rc::downgrade(&picker);
-        back.connect_clicked(move |_| {
-            if let Some(picker) = target.upgrade() {
-                picker.back();
-            }
-        });
-        let keys = gtk::EventControllerKey::new();
-        let target = Rc::downgrade(&picker);
-        keys.connect_key_pressed(move |_, key, _, _| {
-            if key == gtk::gdk::Key::Escape
-                && let Some(picker) = target.upgrade()
-            {
-                picker.back();
-                return glib::Propagation::Stop;
-            }
-            glib::Propagation::Proceed
-        });
-        page.add_controller(keys);
-        let target = Rc::downgrade(&picker);
-        // Hidden is not gone: the picker survives the panel closing, and the
-        // list it opened from is discarded with the page.
-        pages.connect_destroy(move |_| {
-            if let Some(picker) = target.upgrade() {
-                picker.back();
-            }
         });
         let weak = Rc::downgrade(app);
         let target = Rc::downgrade(&picker);
@@ -145,7 +119,10 @@ impl Picker {
         let target = Rc::downgrade(&picker);
         app.bind_for(Surface::Quick, &page, move |s| {
             if let Some(picker) = target.upgrade()
-                && picker.origin.borrow().upgrade().is_some()
+                && picker
+                    .pages
+                    .upgrade()
+                    .is_some_and(|p| p.visible_page_tag().as_deref() == Some("devices"))
             {
                 picker.refresh(&s.audio);
             }
@@ -154,13 +131,8 @@ impl Picker {
     }
 
     fn back(&self) {
-        if let Some(origin) = self.origin.take().upgrade()
-            && let Some(pages) = self.pages.upgrade()
-        {
-            pages.set_visible_child_name("levels");
-            if pages.is_mapped() && !origin.grab_focus() {
-                pages.child_focus(gtk::DirectionType::TabForward);
-            }
+        if let Some(pages) = self.pages.upgrade() {
+            pages.pop();
         }
     }
 
@@ -168,11 +140,15 @@ impl Picker {
         let Some(pages) = self.pages.upgrade() else {
             return;
         };
-        self.origin.replace(origin.downgrade());
+        // NavigationView restores the focused control on pop, including pointer activation.
+        origin.grab_focus();
         self.input.set(input);
         self.title.set_label(&title(input));
         if let Some(index) = self.refresh(audio) {
-            pages.set_visible_child_name("devices");
+            if let Some(page) = pages.find_page("devices") {
+                page.set_title(&title(input));
+                pages.push(&page);
+            }
             self.view
                 .scroll_to(index, gtk::ListScrollFlags::FOCUS, None);
         }

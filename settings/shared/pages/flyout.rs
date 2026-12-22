@@ -1,4 +1,4 @@
-//! Compact GTK controls shared by the shell and the standalone --panel path.
+//! Compact controls shared by the shell and the standalone --panel path.
 #![cfg_attr(uflinux_setup, allow(dead_code, unused_imports))]
 use super::*;
 use gtk::glib;
@@ -14,9 +14,68 @@ pub(super) fn line() -> gtk::Box {
     gtk::Box::new(gtk::Orientation::Horizontal, 8)
 }
 
+/// Homogeneous pages keep controls stationary while switching views.
+pub(super) fn tabs() -> (adw::ViewStack, adw::InlineViewSwitcher) {
+    let stack = adw::ViewStack::builder()
+        .enable_transitions(false)
+        .hhomogeneous(true)
+        .vhomogeneous(true)
+        .build();
+    let switcher = inline_switcher(&stack);
+    (stack, switcher)
+}
+
+pub(super) fn inline_switcher(stack: &adw::ViewStack) -> adw::InlineViewSwitcher {
+    adw::InlineViewSwitcher::builder()
+        .stack(stack)
+        .homogeneous(true)
+        .can_shrink(true)
+        .display_mode(adw::InlineViewSwitcherDisplayMode::Both)
+        .css_classes(["round"])
+        .build()
+}
+
+#[cfg(not(uflinux_setup))]
+pub(super) fn scrolling_tabs(switcher: &adw::InlineViewSwitcher) -> gtk::ScrolledWindow {
+    switcher.set_halign(gtk::Align::Center);
+    switcher.set_homogeneous(false);
+    switcher.set_can_shrink(false);
+    gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Automatic)
+        .vscrollbar_policy(gtk::PolicyType::Never)
+        .child(switcher)
+        .build()
+}
+
+#[cfg(not(uflinux_setup))]
+pub(super) fn navigation(root: &gtk::Box, title: &str) -> adw::NavigationView {
+    let view = adw::NavigationView::builder()
+        .animate_transitions(false)
+        .vhomogeneous(false)
+        .build();
+    view.add(&adw::NavigationPage::new(root, title));
+    view
+}
+
+#[cfg(not(uflinux_setup))]
+pub(super) fn back_button() -> gtk::Button {
+    let back = icon_button("go-previous-symbolic", &tr("Back"));
+    back.set_action_name(Some("navigation.pop"));
+    back
+}
+
+pub(super) fn empty_state(icon: &str, message: &str) -> adw::StatusPage {
+    adw::StatusPage::builder()
+        .icon_name(icon)
+        .title(message)
+        .css_classes(["compact"])
+        .vexpand(true)
+        .build()
+}
+
 pub(super) fn group() -> gtk::Box {
     let group = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    group.add_css_class("quick-group");
+    group.add_css_class("card");
     group
 }
 
@@ -26,7 +85,7 @@ pub(super) fn compound_list(parent: &gtk::Box) -> gtk::ListBox {
     let list = gtk::ListBox::builder()
         .selection_mode(gtk::SelectionMode::None)
         .build();
-    list.add_css_class("quick-group");
+    list.add_css_class("boxed-list");
     parent.append(&list);
     list
 }
@@ -68,7 +127,7 @@ pub(super) fn named(widget: &impl IsA<gtk::Widget>, name: &str) {
 pub(super) fn icon_button(icon: &str, name: &str) -> gtk::Button {
     let button = gtk::Button::from_icon_name(icon);
     button.add_css_class("flat");
-    button.add_css_class("quick-icon");
+    button.add_css_class("circular");
     named(&button, name);
     button
 }
@@ -108,7 +167,7 @@ pub(super) fn header(app: &Rc<App>, parent: &gtk::Box, panel: &str) -> gtk::Box 
     symbol.set_pixel_size(20);
     bar.append(&symbol);
     let heading = label(&title);
-    heading.add_css_class("quick-title");
+    heading.add_css_class("title-3");
     bar.append(&heading);
     let slot = line();
     slot.set_valign(gtk::Align::Center);
@@ -174,7 +233,7 @@ pub(super) fn percent(scale: &gtk::Scale) {
     scale.set_value_pos(gtk::PositionType::Right);
     scale
         .set_format_value_func(|_, value| format!("{}%", uflinux_locale::format::number(value, 0)));
-    scale.add_css_class("quick-percent");
+    scale.add_css_class("numeric");
 }
 
 /// Names distinguish devices that often share a long prefix. Let the row grow
@@ -187,6 +246,13 @@ pub(super) fn name_label(text: &str) -> gtk::Label {
         .hexpand(true)
         .xalign(0.)
         .build()
+}
+
+pub(super) fn list_scroll(view: &gtk::ListView) -> gtk::ScrolledWindow {
+    let scroll = scroll(view);
+    scroll.add_css_class("card");
+    scroll.set_overflow(gtk::Overflow::Hidden);
+    scroll
 }
 
 /// Only the outer card has a height budget. Inner lists contribute their
@@ -261,7 +327,8 @@ pub(super) fn more(app: &Rc<App>, items: &[&gtk::Button]) -> gtk::MenuButton {
         .icon_name("view-more-symbolic")
         .popover(&popover)
         .build();
-    menu.add_css_class("quick-menu");
+    menu.add_css_class("flat");
+    menu.add_css_class("circular");
     named(&menu, &tr("More options"));
     menu
 }

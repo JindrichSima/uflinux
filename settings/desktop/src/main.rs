@@ -14,6 +14,7 @@ mod login_refresh;
 #[path = "../../start-menu/src/menu.rs"]
 mod menu;
 mod notifications;
+mod osd;
 mod panel;
 #[path = "../../shared/popup.rs"]
 mod popup;

@@ -314,7 +314,13 @@ fn run() -> Result<()> {
             println!("{}", execute_system(operation).await?);
             return Ok(());
         }
-        let result=bus::execute(&action).await?;
+        let show_osd = args.last().is_some_and(|arg| arg == "--osd")
+            && matches!(args.first().map(String::as_str), Some("volume" | "mute" | "mic-mute" | "brightness"));
+        let result = if show_osd {
+            bus::execute_hotkey(&action).await?
+        } else {
+            bus::execute(&action).await?
+        };
         writeln!(std::io::stdout(),"{result}").map_err(|e|e.to_string())
     })
 }

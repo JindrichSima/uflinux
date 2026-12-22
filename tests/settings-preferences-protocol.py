@@ -6,6 +6,7 @@ from pathlib import Path
 import signal
 import subprocess
 import time
+import tomllib
 from gi.repository import Gio,GLib
 bus=Gio.bus_get_sync(Gio.BusType.SESSION)
 results=Path(os.environ.get('UFLINUX_SMOKE_RESULTS','/tmp/uflinux-settings-smoke-results'))
@@ -94,6 +95,22 @@ except GLib.Error as error:
     assert Gio.DBusError.get_remote_error(error)=='org.uflinux.Settings.Error.Failed',error
 assert call('GetState')['appearance']==wallpaper
 assert showing(wallpaper)
+# The managed layer is written independently of other desktop preferences.
+pointing = Path(os.environ['XDG_CONFIG_HOME'])/'pila/uflinux-pointing.toml'
+call('Execute', {'action': 'set-pointing', 'kind': 'mouse',
+                 'setting': {'control': 'accel-profile', 'value': 'adaptive'}})
+call('Execute', {'action': 'set-pointing', 'kind': 'trackball',
+                 'setting': {'control': 'scroll-factor', 'value': 2.0}})
+profiles = {'mouse': {'accel-profile': 'adaptive'}, 'trackball': {'scroll-factor': 2.0}}
+assert tomllib.loads(pointing.read_text()) == {'input': profiles}
+try:
+    call('Execute', {'action': 'set-pointing', 'kind': 'mouse',
+                     'setting': {'control': 'accel-speed', 'value': 2.0}})
+    raise AssertionError('Out-of-range pointer speed was accepted')
+except GLib.Error as error:
+    assert Gio.DBusError.get_remote_error(error) == 'org.uflinux.Settings.Error.Failed', error
+assert tomllib.loads(pointing.read_text()) == {'input': profiles}
+
 # Leave a real display change unconfirmed before crashing the shell. Pila
 # keeps the candidate layout until the replacement Settings service reverts it.
 layout = call('GetState')['displays']
@@ -131,6 +148,14 @@ try:
     wait(lambda: call('GetState')['appearance']==wallpaper and showing(wallpaper))
     wait(lambda: any(output['name'] == original['name'] and output['scale'] == original['scale']
                      for output in call('GetState')['displays']['outputs']))
+    current = call('GetState')['pointing']
+    assert current['devices'] is None, current
+    assert {kind: {k: v for k, v in values.items() if v is not None}
+            for kind, values in current['profiles'].items()} == profiles
+    call('Execute', {'action': 'reset-pointing', 'kind': 'mouse'})
+    assert tomllib.loads(pointing.read_text()) == {'input': {'trackball': profiles['trackball']}}
+    call('Execute', {'action': 'reset-pointing', 'kind': 'trackball'})
+    assert not call('GetState')['pointing']['profiles']
     print('Wallpaper persistence and unconfirmed display rollback after shell recovery passed')
 finally:
     call('Execute', {'action':'set-appearance','appearance':previous})

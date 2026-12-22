@@ -1,13 +1,10 @@
 # UFLinux Settings
 
-Settings is a Rust workspace that draws one set of pages two ways. The window uses
-libadwaita at the same API floor as the file manager: `AdwPreferencesGroup` cards of
-`AdwActionRow`s inside an `AdwNavigationSplitView`, `AdwDialog` for the questions a
-page asks halfway through, and the user's GTK theme throughout. The taskbar popups
-and the resident desktop shell compile the same page sources against a plain GTK4
-backend with application-local CSS, so the process that stays up for a whole session
-links no Adwaita; the split is by crate, because a cargo feature cannot keep a
-dependency out of a library another crate in the same build already pulls in.
+The Settings window and the four taskbar panels share native libadwaita
+controls. The full window uses a collapsible navigation sidebar, preference
+groups and dialogs. The desktop builds each quick panel on first use and
+releases hidden panels under memory pressure. Network and Sound use rounded
+inline tabs with symbolic icons and translated labels.
 Neither interface depends on GNOME Settings or GNOME Settings Daemon. Super+I
 opens the Settings window. The split sidebar collapses at narrow widths.
 Use Back to return from a detail page or reveal the sidebar.
@@ -74,7 +71,8 @@ connection names wrap, and switching tabs keeps the panel size stable.
   Opening the Wi-Fi tab or switching the radio on starts a scan. Existing
   results stay visible. When the spinner stops, select **Refresh** to scan
   again. Use **More options** to join hidden or enterprise networks.
-  A VPN connection's menu includes **Remove**.
+  A VPN connection's menu includes **Remove**. To import a WireGuard
+  configuration, open **Network Settings → VPN**.
 * **Bluetooth** puts the radio switch beside the title. Choose **Add Device**
   to scan, **More options** to receive files or a device name to see its controls.
   While open, the panel refreshes every two seconds. Device details can use
@@ -85,9 +83,25 @@ connection names wrap, and switching tabs keeps the panel size stable.
   icon to mute that device or application. Applications appear while they
   have active audio streams.
 * **Power** shows battery levels and brightness for controllable displays.
-  When power modes are available, select the leaf for **Power saver**, the
-  scales for **Balanced** or the speedometer for **Performance**. The
-  highlighted icon shows the active mode.
+  Under **Power mode**, choose the green leaf for **Power saver**, the
+  scales for **Balanced** or the red speedometer for **Performance**.
+  The filled circle and the name above the controls identify the active mode.
+  A **Power limit** slider appears when hardware exposes an adjustable cap.
+  It defaults to the CPU, and a picker switches between devices on systems
+  with more than one limit.
+
+**Power → Power limits** shows the current cap in watts for each supported
+device. Drag the slider or use its arrow keys to change the cap. The restore
+button returns a device to its driver default or to the value recorded before
+its first change during this boot. Firmware, sleep, reboots, or a power-mode
+change can reset a limit. UFLinux reads the current hardware value when you
+open the controls and after waking with the controls open.
+
+Support includes writable hwmon power caps, Intel RAPL sustained package caps,
+and compatible GPUs using the official NVIDIA driver. On a Ryzen APU without
+a hwmon package cap, install the optional `ryzenadj` package and load a
+compatible `ryzen_smu` module built for the running kernel. A device appears
+when its driver reports an adjustable power limit.
 
 `--quick-settings` is an alias for the Network panel. In the Sound device list
 and Bluetooth details, **Back** or Escape returns to the main panel. Escape
@@ -175,8 +189,17 @@ started markers. Driver packages such as `hplip` or `gutenprint` are not
 shipped and install on demand.
 
 On compatible x86_64 hardware the installer downloads `uflinux-nvidia` when
-online. The NVIDIA Graphics switch in Settings also lets you install it later.
-The package depends on the bootable `linux-uflinux-nvidia` kernel and pins
+online. On an installed PC, **Settings → Graphics driver** selects the driver
+for the next boot. **Nouveau** uses the stock kernel. **NVIDIA** uses the open
+NVIDIA kernel modules. **NVDRIVER** uses its own kernel and matching NVIDIA
+userspace. It is experimental and offered for selected PCI IDs, including
+Maxwell, Pascal, Volta, and GSP-based devices. Its packages come from the signed
+kernel feed. If the stack is unavailable, the page reports it and retains the
+current selection. Apply the selection and restart to use it.
+If the GRUB menu is hidden, press Escape during NVDRIVER's five-second boot
+countdown to reach the stock kernel.
+
+The `uflinux-nvidia` package depends on the bootable `linux-uflinux-nvidia` kernel and pins
 `linux-uflinux-nvidia-nvidia-open` to the userspace driver version. The NVIDIA
 session uses a private GLVND dispatcher with NVIDIA's EGL and GLX libraries.
 Alpine's `mesa-gbm` provides the GBM loader for NVIDIA's backend. For a desktop
@@ -201,8 +224,8 @@ removal, since a machine left on the stock kernel with the package gone is a
 working machine. The page lists each detected card with its PCI id and says
 whether the open module supports it. The open kernel module only drives Turing
 and newer GPUs, so a Maxwell, Pascal or Volta card is matched against a
-vendored denylist of PCI device ids, the page recommends staying on nouveau,
-and the switch is disabled. The NVIDIA kernel package also carries the
+vendored denylist of PCI device ids and the NVIDIA choice is disabled. The
+NVDRIVER choice uses a separate PCI ID list. The NVIDIA kernel package carries the
 `gpu-unlock` module for supported GeForce GPUs. UFLinux includes the module and
 firmware in the NVIDIA initramfs and requests `gpu_unlock.targets=all` in the
 default NVIDIA entry. **Debug mode (NVIDIA)** and **Console only (NVIDIA)**
@@ -430,6 +453,31 @@ UFLinux enables reduced motion for new profiles. In **Settings → Desktop**,
 choose **Automatic** to follow the renderer or **Off** to enable animations.
 The preference applies to Pila, the desktop shell, and applications that use
 the GTK or desktop portal animation setting.
+
+## Pointing Devices
+
+Open **Settings → Pointing Devices** or run `uflinux-settings --page mouse`.
+Only device types connected to the current Pila session appear. In **Mouse**,
+select a card under **Connected mice** to configure that device. The other tabs
+still share their settings by device type. Mouse and trackball acceleration
+defaults to **Flat**.
+
+Mouse profiles follow a device with a unique hardware identifier. A mouse
+identified by its connection path needs to return to the same port. UFlinux
+shows the shared defaults when it cannot identify a mouse separately.
+
+Graphics tablets appear with their device names. This release reports tablet
+presence; native stylus input is unavailable in Pila. Trackballs identified
+by udev or by a name containing “trackball” get a Trackball tab. A local udev
+rule can tag other models with `UFLINUX_INPUT_TRACKBALL=1`. Hardware without
+either hint appears under Mouse.
+
+The session service saves profiles to `pila/uflinux-pointing.toml` under
+`$XDG_CONFIG_HOME`. Existing `[input.mouse]` entries supply the shared baseline.
+Individual overrides are stored as `[input.mice."<profile-id>"]` and apply over
+that baseline. A personal `pila/config.toml` entry for the same profile and
+setting takes precedence. **Restore Defaults** clears the selected mouse’s
+overrides so it inherits the shared baseline again.
 
 ## Window Tiling
 

@@ -1,7 +1,4 @@
-//! Pages the taskbar popups never reach. Only the full Settings window compiles
-//! them, which is what lets them use libadwaita while the resident desktop
-//! shell keeps its controls free of it. Spliced into `shared/pages/mod.rs`, so
-//! the prelude is the one every page already sees.
+//! Detailed pages compiled only by the standalone Settings application.
 use super::*;
 
 // Flags a label that reaches a helper translating it later, so the extractor
@@ -15,6 +12,7 @@ mod language;
 pub(super) mod monitors;
 mod nvidia;
 mod performance;
+mod pointing;
 mod preferences;
 mod printing;
 mod remote_desktop;
@@ -27,6 +25,7 @@ mod users;
 pub fn page(app: &Rc<App>, page: &str, parent: &gtk::Box) -> bool {
     match page {
         "performance" => performance::page(app, parent),
+        "pointing-devices" => pointing::page(app, parent),
         "default-apps" => preferences::defaults(app, parent),
         "language" => language::page(app, parent),
         "datetime" => preferences::datetime(app, parent),

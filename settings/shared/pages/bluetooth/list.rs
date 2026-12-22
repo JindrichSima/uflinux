@@ -1,21 +1,21 @@
 use super::*;
 
 pub(super) struct Navigation {
-    stack: glib::WeakRef<gtk::Stack>,
+    stack: glib::WeakRef<adw::NavigationView>,
     detail: gtk::Box,
-    focus: RefCell<glib::WeakRef<gtk::Button>>,
     device: RefCell<Option<String>>,
     timer: RefCell<Option<glib::SourceId>>,
     reading: std::cell::Cell<bool>,
 }
 impl Navigation {
     pub fn new(app: &Rc<App>, parent: &gtk::Box, list: &gtk::Box) -> Rc<Self> {
-        let stack = gtk::Stack::builder().vhomogeneous(false).build();
+        let stack = flyout::navigation(list, &tr("Bluetooth"));
         let detail = column();
-        stack.add_named(list, Some("list"));
-        stack.add_named(&detail, Some("detail"));
+        let page = adw::NavigationPage::new(&detail, &tr("Bluetooth"));
+        page.set_tag(Some("detail"));
+        stack.add(&page);
         parent.append(&stack);
-        stack.connect_visible_child_name_notify(|stack| {
+        stack.connect_visible_page_tag_notify(|stack| {
             let Some(scroll) = stack
                 .ancestor(gtk::ScrolledWindow::static_type())
                 .and_downcast::<gtk::ScrolledWindow>()
@@ -27,7 +27,7 @@ impl Navigation {
                 .and_then(|n| n.surface())
                 .and_then(|s| s.display().monitor_at_surface(&s))
             {
-                let detail = stack.visible_child_name().as_deref() == Some("detail");
+                let detail = stack.visible_page_tag().as_deref() == Some("detail");
                 scroll.set_max_content_height(flyout::panel_height(
                     monitor.geometry().height(),
                     detail,
@@ -37,7 +37,6 @@ impl Navigation {
         let nav = Rc::new(Self {
             stack: stack.downgrade(),
             detail,
-            focus: Default::default(),
             device: Default::default(),
             timer: Default::default(),
             reading: Default::default(),
@@ -56,24 +55,13 @@ impl Navigation {
                 nav.sync_poll(&app, &s.bluetooth);
             }
         });
-        let keys = gtk::EventControllerKey::new();
-        let n = nav.clone();
-        keys.connect_key_pressed(move |_, key, _, _| {
-            if key == gtk::gdk::Key::Escape && n.detail.first_child().is_some() {
-                n.back();
-                glib::Propagation::Stop
-            } else {
-                glib::Propagation::Proceed
-            }
-        });
-        stack.add_controller(keys);
         let n = nav.clone();
         stack.connect_unmap(move |_| n.stop_poll());
-        // Closing the panel only hides this window, and the page is rebuilt from
-        // the snapshot when it opens again, so the opened device is dropped with
-        // the widgets rather than with the visibility.
         let n = nav.clone();
-        stack.connect_destroy(move |_| n.back());
+        stack.connect_popped(move |_, _| {
+            n.device.take();
+            clear(&n.detail);
+        });
         nav
     }
 
@@ -122,35 +110,22 @@ impl Navigation {
     }
 
     pub fn back(&self) {
-        self.device.take();
         if let Some(stack) = self.stack.upgrade() {
-            stack.set_visible_child_name("list");
-            if stack.is_mapped()
-                && let Some(b) = self.focus.take().upgrade()
-            {
-                b.grab_focus();
-            }
+            stack.pop();
         }
-        clear(&self.detail);
     }
     fn open(self: &Rc<Self>, app: &Rc<App>, path: &str, button: &gtk::Button) {
         let Some(stack) = self.stack.upgrade() else {
             return;
         };
-        self.focus.replace(button.downgrade());
+        button.grab_focus();
         clear(&self.detail);
-        let back = flyout::icon_button("go-previous-symbolic", &tr("Back"));
-        let n = Rc::downgrade(self);
-        back.connect_clicked(move |_| {
-            if let Some(n) = n.upgrade() {
-                n.back()
-            }
-        });
+        let back = flyout::back_button();
         let header = flyout::line();
         header.add_css_class("quick-header");
         header.append(&back);
         let heading = flyout::name_label("");
-        heading.add_css_class("quick-title");
+        heading.add_css_class("title-3");
         header.append(&heading);
         self.detail.append(&header);
         let body = column();
@@ -165,7 +140,7 @@ impl Navigation {
         });
         header.append(&more);
         self.device.replace(Some(path.to_owned()));
-        stack.set_visible_child_name("detail");
+        stack.push_by_tag("detail");
         back.grab_focus();
         let n = Rc::downgrade(self);
         bind_detail(app, &body, path, Surface::Quick, Some(heading), move || {

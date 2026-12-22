@@ -1,4 +1,5 @@
 //! Event-driven PulseAudio protocol client, connected to pipewire-pulse.
+use crate::HotkeyFeedback;
 use futures_util::lock::Mutex;
 use libpulse_binding as pulse;
 use pulse::{
@@ -321,7 +322,7 @@ impl Client {
                 .move_sink_input_by_index(index, sink, None);
         }
     }
-    pub async fn execute(self: &Rc<Self>, action: &Action) -> Result<()> {
+    pub async fn execute(self: &Rc<Self>, action: &Action) -> Result<Option<HotkeyFeedback>> {
         // Include queue time in the deadline so a stalled PipeWire request
         // cannot make subsequent hotkey requests outlive their D-Bus callers.
         glib::future_with_timeout(Duration::from_secs(20), async {
@@ -405,7 +406,7 @@ impl Client {
         receive.recv().await.ok()
     }
 
-    async fn execute_change(self: &Rc<Self>, action: &Action) -> Result<()> {
+    async fn execute_change(self: &Rc<Self>, action: &Action) -> Result<Option<HotkeyFeedback>> {
         if !self.ready() {
             return Err(crate::mark("PipeWire audio is unavailable").into());
         }
@@ -414,21 +415,32 @@ impl Client {
             let _ = send.try_send(success);
         };
         let mut introspect = self.context.borrow().introspect();
+        let mut feedback = None;
         match action {
             Action::AdjustVolume { delta } => {
                 if !delta.is_finite() || delta.abs() > 100. {
                     return Err(crate::mark("Invalid volume adjustment").into());
                 }
-                let (index, mut volume, _) = self.default_device(false).await?;
+                let (index, mut volume, muted) = self.default_device(false).await?;
                 volume.scale(value(percent(&volume) + delta));
                 introspect.set_sink_volume_by_index(index, &volume, Some(Box::new(callback)));
+                feedback = Some(HotkeyFeedback::Volume {
+                    percent: percent(&volume),
+                    muted,
+                });
             }
             Action::ToggleMute { input } => {
-                let (index, _, muted) = self.default_device(*input).await?;
+                let (index, volume, muted) = self.default_device(*input).await?;
+                let muted = !muted;
                 if *input {
-                    introspect.set_source_mute_by_index(index, !muted, Some(Box::new(callback)));
+                    introspect.set_source_mute_by_index(index, muted, Some(Box::new(callback)));
+                    feedback = Some(HotkeyFeedback::Microphone { muted });
                 } else {
-                    introspect.set_sink_mute_by_index(index, !muted, Some(Box::new(callback)));
+                    introspect.set_sink_mute_by_index(index, muted, Some(Box::new(callback)));
+                    feedback = Some(HotkeyFeedback::Volume {
+                        percent: percent(&volume),
+                        muted,
+                    });
                 }
             }
             Action::SetVolume {
@@ -554,7 +566,7 @@ impl Client {
             return Err(crate::mark("The audio server rejected this change").into());
         }
         self.schedule();
-        Ok(())
+        Ok(feedback)
     }
     pub fn device(&self, input: bool, requested: &str) -> Result<String> {
         let view = self.view.borrow();

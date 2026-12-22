@@ -6,12 +6,15 @@
     "sha256": "c0889f8c7cf1fcc23effb93bf58eba4673334ffa8bf238fb42f8f647d42718c5"
   },
   "targets": {
-    "x86_64": ["x86_64", "virt-x86_64", "nvidia"],
+    "x86_64": ["x86_64", "virt-x86_64", "nvidia", "nvdriver"],
     "aarch64": ["aarch64", "virt-aarch64", "dragon-q6a", "rpi"],
     "ppc64le": ["ppc64le"],
     "riscv64": ["riscv64", "orangepi-rv2"]
   },
   "driver": {
     "nvidia": "linux-uflinux-nvidia-nvidia-open-"
+  },
+  "optional": {
+    "nvdriver": ["linux-uflinux-nvdriver-driver", "uflinux-nvdriver", "uflinux-nvdriver-firmware-pre-gsp"]
   }
 }

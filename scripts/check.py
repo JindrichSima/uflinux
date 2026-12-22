@@ -268,6 +268,7 @@ check(pila["direct-scanout"] and pila["render-late"] and not pila["tearing"])
 check(not pila["shadow"]["enabled"] and not pila["animations"]["enabled"])
 check(pila["dynamic-workspaces"] is False and pila["workspaces"] == 1)
 check(not pila["overview"]["hot-corner"])
+check(all(pila["input"][device]["accel-profile"] == "flat" for device in ("mouse", "trackball")))
 check(pila["bindings"]["Super+Tab"] == "overview")
 for key in ("Super+s", "XF86Search"):
     check(pila["bindings"][key]["action"] == "spawn uflinux-desktop --search")
@@ -282,7 +283,7 @@ for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux
              "uflinux-native-gles.patch", "uflinux-redraw.patch", "uflinux-motion.patch",
              "uflinux-uploads.patch", "uflinux-window-events.patch", "uflinux-workspaces.patch",
              "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
-             "uflinux-vulkan.patch", "uflinux-blur-budget.patch", "uflinux-wallpaper.patch", "uflinux-fonts.patch", "vulkan-probe.c"):
+             "uflinux-vulkan.patch", "uflinux-blur-budget.patch", "uflinux-wallpaper.patch", "uflinux-fonts.patch", "uflinux-pointing.patch", "vulkan-probe.c"):
     check(pila_sources.count(name) == 1, f"List {name} once in Pila's source array")
     digest = hashlib.sha512((ROOT / "aports/pila" / name).read_bytes()).hexdigest()
     check(f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}")
@@ -325,15 +326,14 @@ check('launchable type="desktop-id">org.uflinux.Settings.desktop<' in metainfo, 
     "the AppStream catalogue must point at the launcher the recipe installs")
 check('<translation type="gettext">uflinux-settings</translation>' in metainfo, \
     "the AppStream catalogue must name the gettext domain the catalogues are installed under")
-# The Settings window requires libadwaita at the same API floor as the file
-# manager, the library the resident desktop shell links stays free of it, and so
-# do the daemon and the privileged helper.
-settings_lock = (ROOT / "settings/Cargo.lock").read_text()
-check("libadwaita" in settings_lock, "the Settings window must depend on libadwaita")
-check('features = ["v1_9", "gtk_v4_20"]' in (ROOT / "settings/app/Cargo.toml").read_text(), \
-    "the Settings window must keep the file manager's libadwaita API floor")
-for manifest in ("settings/ui/Cargo.toml", "settings/desktop/Cargo.toml", "settings/daemon/Cargo.toml",
-                 "settings/system/Cargo.toml"):
+# Both graphical interfaces share native controls. The desktop links them
+# through settings-ui. Headless services must remain independent of the toolkit.
+for manifest in ("settings/ui/Cargo.toml", "settings/app/Cargo.toml"):
+    adw = tomllib.loads((ROOT / manifest).read_text())["dependencies"]["adw"]
+    check(adw["package"] == "libadwaita" and "v1_9" in adw["features"],
+          f"{manifest} must support the shared libadwaita controls")
+for manifest in ("settings/daemon/Cargo.toml", "settings/system/Cargo.toml",
+                 "settings/supervisor/Cargo.toml"):
     dependencies = tomllib.loads((ROOT / manifest).read_text()).get("dependencies", {})
     linked = {name for name, spec in dependencies.items()
               if "adwaita" in name or "adwaita" in str(spec)}

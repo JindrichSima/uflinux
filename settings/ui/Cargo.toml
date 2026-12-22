@@ -6,10 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 build = "build.rs"
 
-# The controls the resident desktop shell draws: quick panels, the Start menu's
-# neighbours and the polkit prompt. Deliberately free of libadwaita, so the
-# process that stays resident for the whole session does not map it; the full
-# Settings window (../app) is the libadwaita interface.
+# Resident quick panels share libadwaita with the standalone Settings interface.
 [lib]
 name = "settings_ui"
 path = "src/lib.rs"
@@ -24,6 +21,7 @@ serde.workspace = true
 serde_json.workspace = true
 libc.workspace = true
 gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_9", "gtk_v4_20"] }
 gtk4-layer-shell = "0.8"
 gdk-pixbuf = "0.22"
 

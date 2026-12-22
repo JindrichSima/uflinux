@@ -85,11 +85,9 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let draft = Rc::new(RefCell::new(Vec::<OutputConfig>::new()));
     let dirty = gtk::ActionBar::new();
     dirty.set_revealed(false);
-    let monitors = gtk::Stack::new();
+    let monitors = adw::ViewStack::builder().enable_transitions(false).build();
     monitors.set_widget_name("monitors");
-    let switcher = gtk::StackSwitcher::new();
-    switcher.set_stack(Some(&monitors));
-    switcher.set_halign(gtk::Align::Center);
+    let switcher = flyout::scrolling_tabs(&flyout::inline_switcher(&monitors));
     type PositionControls = std::collections::BTreeMap<
         String,
         (
@@ -327,10 +325,10 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         while let Some(w) = group.first_child() {
             group.remove(&w);
         }
-        switcher.set_visible(s.displays.outputs.len() > 1);
+        switcher.set_visible(s.displays.available && outputs.len() > 1);
         controls.borrow_mut().clear();
         if !s.displays.available {
-            group.add_child(&empty("Display configuration unavailable"));
+            group.add(&empty("Display configuration unavailable"));
             return;
         }
         configurations.replace(s.displays.outputs.iter().map(Output::config).collect());
@@ -544,7 +542,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             } else {
                 format!("{} · {}", index + 1, output.name)
             };
-            group.add_titled(&form, Some(&output.name), &title);
+            group.add_titled_with_icon(&form, Some(&output.name), &title, "video-display-symbolic");
         }
         if let Some(selected) = selected
             && group.child_by_name(&selected).is_some()
@@ -607,7 +605,7 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
     let quick = matches!(surface, Surface::Quick);
     let group = if quick {
         let heading = flyout::label(&tr("Brightness"));
-        heading.add_css_class("quick-caption");
+        heading.add_css_class("heading");
         container.append(&heading);
         flyout::group()
     } else {

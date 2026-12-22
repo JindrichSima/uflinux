@@ -1,6 +1,5 @@
 //! Reusable Settings controls for the desktop and full Settings applications.
-//! The same sources compile a second time, with libadwaita, as the Settings
-//! window; see ../app/src/main.rs.
+//! Only the standalone application includes full Settings pages and search.
 #[path = "../../shared/app.rs"]
 pub mod app;
 #[path = "../../shared/append.rs"]

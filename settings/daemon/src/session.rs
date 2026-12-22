@@ -1,7 +1,12 @@
 mod bluetooth_rules;
 mod fonts;
+mod pointing;
+mod power_limits;
 mod tiling;
-use crate::{audio, bluetooth, capture, devices, display, network, nvidia, printing, rdp, vpn};
+use crate::{
+    DesktopEvent, HotkeyFeedback, audio, bluetooth, capture, devices, display, network, nvidia,
+    printing, rdp, vpn,
+};
 use futures_util::future::join3;
 use gio::prelude::*;
 use glib::variant::ToVariant;
@@ -22,6 +27,58 @@ struct Pending {
     previous: Vec<OutputConfig>,
     caller: String,
 }
+
+fn brightness_connector<'a>(displays: &'a Displays, device: &Brightness) -> Option<&'a str> {
+    if device.ddc {
+        return displays
+            .monitors
+            .iter()
+            .find(|monitor| monitor.id == device.id)?
+            .connector
+            .as_deref();
+    }
+
+    let mut internal = displays.outputs.iter().filter(|output| {
+        output.enabled
+            && ["eDP-", "LVDS-", "DSI-"]
+                .iter()
+                .any(|prefix| output.name.starts_with(prefix))
+    });
+    let first = internal.next()?;
+    internal.next().is_none().then_some(first.name.as_str())
+}
+
+#[test]
+fn brightness_feedback_identifies_only_known_connectors() {
+    let output = |name: &str| Output {
+        name: name.into(),
+        enabled: true,
+        ..Default::default()
+    };
+    let mut displays = Displays {
+        outputs: vec![output("DP-1"), output("eDP-1")],
+        monitors: vec![MonitorInfo {
+            id: "studio".into(),
+            connector: Some("DP-1".into()),
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let backlight = Brightness::default();
+    let external = Brightness {
+        id: "studio".into(),
+        ddc: true,
+        ..Default::default()
+    };
+    assert_eq!(brightness_connector(&displays, &external), Some("DP-1"));
+    assert_eq!(brightness_connector(&displays, &backlight), Some("eDP-1"));
+    displays.outputs.push(output("DSI-1"));
+    assert_eq!(brightness_connector(&displays, &backlight), None);
+    displays.outputs[1].enabled = false;
+    assert_eq!(brightness_connector(&displays, &backlight), Some("DSI-1"));
+    displays.monitors[0].connector = None;
+    assert_eq!(brightness_connector(&displays, &external), None);
+}
 struct Applying<'a>(&'a Cell<bool>);
 impl Drop for Applying<'_> {
     fn drop(&mut self) {
@@ -33,6 +90,10 @@ struct App {
     system: gio::DBusConnection,
     view: RefCell<Snapshot>,
     local_change: Option<Change>,
+    desktop_event: Option<Box<dyn Fn(DesktopEvent)>>,
+    lock_marker: PathBuf,
+    /// Invalidates feedback from operations that were in flight when the screen locked.
+    lock_generation: Cell<u64>,
     network: RefCell<Option<Rc<network::Client>>>,
     bluetooth: RefCell<Option<Rc<bluetooth::Client>>>,
     vpn: RefCell<Option<Rc<vpn::Client>>>,
@@ -49,6 +110,8 @@ struct App {
     refreshing: RefCell<std::collections::HashSet<String>>,
     restored: Cell<bool>,
     brightness_pending: Cell<bool>,
+    /// Relative adjustments use the target published by the preceding write.
+    brightness_changes: futures_util::lock::Mutex<()>,
     ddc_requested: Cell<bool>,
     ddc_pending: Cell<bool>,
     ddc_busy: Cell<bool>,
@@ -65,6 +128,9 @@ struct App {
     power_pending: Cell<bool>,
     /// A power event arrived while a read was in flight.
     power_dirty: Cell<bool>,
+    power_limits_lock: futures_util::lock::Mutex<()>,
+    power_limits_epoch: Cell<u64>,
+    power_limits_reads: Cell<u64>,
     /// A boot-entry read is in flight; the boot partition may have to be mounted.
     boot_pending: Cell<bool>,
     /// A boot event arrived while a read was in flight.
@@ -78,6 +144,7 @@ pub struct Session {
     registration: Option<gio::RegistrationId>,
     _power_monitors: Vec<gio::FileMonitor>,
     _devices: Option<devices::Monitor>,
+    pointing_watch: glib::JoinHandle<()>,
     _theme: Option<gio::Settings>,
     _subscriptions: [gio::SignalSubscription; 2],
 }
@@ -92,10 +159,12 @@ impl Session {
     pub async fn start(
         connection: gio::DBusConnection,
         local_change: Option<Change>,
+        desktop_event: Option<Box<dyn Fn(DesktopEvent)>>,
     ) -> Result<Self> {
         let runtime = std::env::var_os("XDG_RUNTIME_DIR")
             .ok_or(crate::mark("A user login session is required"))?;
-        let display_journal = PathBuf::from(runtime).join(format!(
+        let runtime = PathBuf::from(runtime);
+        let display_journal = runtime.join(format!(
             "uflinux-unconfirmed-display-{}.json",
             connection.guid()
         ));
@@ -117,10 +186,14 @@ impl Session {
             bus: connection.clone(),
             system,
             local_change,
+            desktop_event,
+            lock_marker: runtime.join("uflinux-locked"),
+            lock_generation: Cell::new(0),
             view: RefCell::new(Snapshot {
                 appearance,
                 hide_accounts: greeter::Policy::load().hide_accounts,
                 window_tiling: tiling::load(),
+                pointing: pointing::load(),
                 screen_capture,
                 localization: files::read_json(&files::config_dir().join("localization.json")),
                 idle: files::read_json(&files::config_dir().join("idle.json")),
@@ -142,6 +215,7 @@ impl Session {
             refreshing: RefCell::default(),
             restored: Cell::new(false),
             brightness_pending: Cell::new(false),
+            brightness_changes: futures_util::lock::Mutex::new(()),
             ddc_requested: Cell::new(false),
             ddc_pending: Cell::new(false),
             ddc_busy: Cell::new(false),
@@ -154,6 +228,9 @@ impl Session {
             moonlight_generation: Cell::new(0),
             power_pending: Cell::new(false),
             power_dirty: Cell::new(false),
+            power_limits_lock: Default::default(),
+            power_limits_epoch: Cell::new(0),
+            power_limits_reads: Cell::new(0),
             boot_pending: Cell::new(false),
             boot_dirty: Cell::new(false),
         });
@@ -182,7 +259,7 @@ impl Session {
                     ));
                     return;
                 }
-                if method != "Execute" {
+                if !matches!(method, "Execute" | "ExecuteHotkey") {
                     invocation.return_dbus_error(
                         "org.freedesktop.DBus.Error.UnknownMethod",
                         "Unknown operation",
@@ -210,9 +287,26 @@ impl Session {
                     );
                     return;
                 };
+                let hotkey = method == "ExecuteHotkey";
+                if hotkey
+                    && !matches!(
+                        action,
+                        Action::AdjustVolume { .. }
+                            | Action::ToggleMute { .. }
+                            | Action::AdjustBrightness { .. }
+                    )
+                {
+                    invocation.return_dbus_error(
+                        "org.uflinux.Settings.Error.Invalid",
+                        crate::mark("Unknown typed operation"),
+                    );
+                    return;
+                }
+                let feedback = (hotkey && app.desktop_event.is_some() && !app.lock_marker.exists())
+                    .then(|| app.lock_generation.get());
                 let sender = sender.unwrap_or_default().to_string();
                 glib::MainContext::default().spawn_local(async move {
-                    let result = app.perform(action, &sender).await;
+                    let result = app.perform(action, &sender, feedback).await;
                     match result {
                         Ok(value) => {
                             invocation.return_value(Some(&(value.to_string(),).to_variant()))
@@ -390,16 +484,21 @@ impl Session {
             }
         });
         let mut power_monitors = Vec::new();
-        if let Ok(monitor) = gio::File::for_path(glib::user_runtime_dir().join("uflinux-locked"))
+        if let Ok(monitor) = gio::File::for_path(&app.lock_marker)
             .monitor_file(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE)
         {
             let weak = Rc::downgrade(&app);
             monitor.connect_changed(move |_, _, _, event| {
                 if event == gio::FileMonitorEvent::Created
                     && let Some(app) = weak.upgrade()
-                    && let Some(bt) = app.bluetooth.borrow().as_ref()
                 {
-                    bt.lock();
+                    app.lock_generation.set(app.lock_generation.get().wrapping_add(1));
+                    if let Some(bt) = app.bluetooth.borrow().as_ref() {
+                        bt.lock();
+                    }
+                    if let Some(event) = &app.desktop_event {
+                        event(DesktopEvent::Locked);
+                    }
                 }
             });
             power_monitors.push(monitor);
@@ -437,6 +536,9 @@ impl Session {
                 if event.backlight || event.drm {
                     app.queue_brightness(event.drm);
                 }
+                if event.drm {
+                    app.invalidate_power_limits();
+                }
                 if event.bluetooth
                     && let Some(bt) = app.bluetooth.borrow().as_ref()
                 {
@@ -464,6 +566,7 @@ impl Session {
                     if let Some(app) = weak.upgrade() {
                         app.queue_brightness(true);
                         app.refresh_power();
+                        app.invalidate_power_limits();
                         if let Some(bt) = app.bluetooth.borrow().as_ref() {
                             bt.refresh();
                         }
@@ -551,11 +654,23 @@ impl Session {
         app.sync_theme(theme.as_ref());
         app.refresh_power();
         app.publish();
+        let weak = Rc::downgrade(&app);
+        let pointing_watch = glib::spawn_future_local(pointing::watch(move |devices| {
+            if let Some(app) = weak.upgrade() {
+                let mut view = app.view.borrow_mut();
+                if view.pointing.devices != devices {
+                    view.pointing.devices = devices;
+                    drop(view);
+                    app.publish();
+                }
+            }
+        }));
         Ok(Self {
             app,
             registration: Some(registration),
             _power_monitors: power_monitors,
             _devices: _device_monitor,
+            pointing_watch,
             _theme: theme,
             _subscriptions: [owner_subscription, resume_subscription],
         })
@@ -567,12 +682,13 @@ impl Session {
 
     pub async fn execute(&self, action: Action) -> Result<serde_json::Value> {
         let caller = self.app.bus.unique_name().unwrap_or_default();
-        self.app.perform(action, caller.as_str()).await
+        self.app.perform(action, caller.as_str(), None).await
     }
 }
 
 impl Drop for Session {
     fn drop(&mut self) {
+        self.pointing_watch.abort();
         if let Some(registration) = self.registration.take() {
             let _ = self.app.bus.unregister_object(registration);
         }
@@ -585,7 +701,7 @@ pub fn run_headless() -> Result<()> {
         let connection = gio::bus_get_future(gio::BusType::Session)
             .await
             .map_err(|error| error.to_string())?;
-        Session::start(connection, None).await
+        Session::start(connection, None, None).await
     })?;
     let main_loop = glib::MainLoop::new(Some(&context), false);
     for signal in [libc::SIGTERM, libc::SIGINT] {
@@ -959,7 +1075,14 @@ impl App {
                     Err(_) => power::status(),
                 };
                 if app.view.borrow().power != state {
+                    let invalidate = {
+                        let view = app.view.borrow();
+                        view.power.on_battery != state.on_battery || view.power.profile != state.profile
+                    };
                     app.view.borrow_mut().power = state;
+                    if invalidate {
+                        app.invalidate_power_limits();
+                    }
                     app.publish();
                 }
                 // An event raised while this read ran still needs fresh values, so
@@ -1065,15 +1188,20 @@ impl App {
         let state = nvidia::query(&self.system).await;
         self.view.borrow_mut().nvidia = state;
     }
-    async fn perform(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
+    async fn perform(
+        self: &Rc<Self>,
+        action: Action,
+        caller: &str,
+        feedback: Option<u64>,
+    ) -> Result<serde_json::Value> {
         // These reads also run automatically. Report failures to their caller
         // without clearing or replacing a different panel's error banner.
         if matches!(action, Action::BluetoothPoll { .. } | Action::Scan {}) {
-            return self.execute(action, caller).await;
+            return self.execute(action, caller, feedback).await;
         }
         self.view.borrow_mut().error = None;
         self.publish();
-        let result = self.execute(action, caller).await;
+        let result = self.execute(action, caller, feedback).await;
         if let Err(error) = &result {
             self.view.borrow_mut().error = Some(error.clone());
             self.publish();
@@ -1081,7 +1209,12 @@ impl App {
         result
     }
 
-    async fn execute(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
+    async fn execute(
+        self: &Rc<Self>,
+        action: Action,
+        caller: &str,
+        feedback: Option<u64>,
+    ) -> Result<serde_json::Value> {
         match &action {
             Action::SetLocalization { preferences } => {
                 if !preferences.validate() {
@@ -1171,6 +1304,7 @@ impl App {
                     .await?;
                 self.view.borrow_mut().power = serde_json::from_value(value)
                     .map_err(|_| crate::mark("Invalid power state"))?;
+                self.invalidate_power_limits();
                 self.publish();
             }
             Action::Networking { .. }
@@ -1260,15 +1394,19 @@ impl App {
             | Action::AdjustVolume { .. }
             | Action::ToggleMute { .. } => {
                 let audio = self.wait_for_audio().await?;
-                audio.execute(&action).await?;
+                if let Some(applied) = audio.execute(&action).await? {
+                    self.hotkey_feedback(feedback, applied);
+                }
             }
             Action::Brightness { id, percent } => {
+                let _change = self.brightness_changes.lock().await;
                 self.brightness(id, *percent).await?;
             }
             Action::AdjustBrightness { delta } => {
                 if !delta.is_finite() || delta.abs() > 100. {
                     return Err(crate::mark("Invalid brightness adjustment").into());
                 }
+                let _change = self.brightness_changes.lock().await;
                 let b = self
                     .view
                     .borrow()
@@ -1277,8 +1415,21 @@ impl App {
                     .first()
                     .cloned()
                     .ok_or(crate::mark("No controllable brightness device"))?;
-                self.brightness(&b.id, (b.percent + delta).clamp(1., 100.))
+                let percent = self
+                    .brightness(&b.id, (b.percent + delta).clamp(1., 100.))
                     .await?;
+                if feedback.is_some() {
+                    let connector =
+                        brightness_connector(&self.view.borrow().displays, &b).map(str::to_owned);
+                    self.hotkey_feedback(
+                        feedback,
+                        HotkeyFeedback::Brightness {
+                            percent,
+                            connector,
+                            display: b.ddc.then(|| b.label()),
+                        },
+                    );
+                }
             }
             Action::ApplyDisplays { outputs, hdr } => {
                 return self.apply_displays(outputs.clone(), *hdr, caller).await;
@@ -1314,6 +1465,60 @@ impl App {
             }
             Action::SetAppearance { appearance } => {
                 self.set_appearance(appearance.clone()).await?;
+            }
+            Action::SetPointing { kind, setting } => {
+                let mut profiles = self.view.borrow().pointing.profiles.clone();
+                let profile = profiles.entry(*kind).or_default();
+                profile.set(*kind, *setting)?;
+                if *profile == Default::default() {
+                    profiles.remove(kind);
+                }
+                let mut view = self.view.borrow_mut();
+                pointing::save(&profiles, &view.pointing.mice)?;
+                view.pointing.profiles = profiles;
+                drop(view);
+                self.publish();
+            }
+            Action::ResetPointing { kind } => {
+                let mut profiles = self.view.borrow().pointing.profiles.clone();
+                if profiles.remove(kind).is_some() {
+                    let mut view = self.view.borrow_mut();
+                pointing::save(&profiles, &view.pointing.mice)?;
+                view.pointing.profiles = profiles;
+                drop(view);
+                    self.publish();
+                }
+            }
+            Action::SetMouse { mouse, setting } => {
+                let mut view = self.view.borrow_mut();
+                let device = view.pointing.mouse(mouse)
+                    .ok_or(crate::mark("The selected mouse is no longer available"))?;
+                if !device.controls.contains(&setting.control()) {
+                    return Err(crate::mark("This setting is unavailable for this device type").into());
+                }
+                let mut mice = view.pointing.mice.clone();
+                let profile = mice.entry(mouse.profile_id.clone()).or_default();
+                profile.set(settings_core::pointing::Kind::Mouse, *setting)?;
+                if *profile == Default::default() {
+                    mice.remove(&mouse.profile_id);
+                }
+                pointing::save(&view.pointing.profiles, &mice)?;
+                view.pointing.mice = mice;
+                drop(view);
+                self.publish();
+            }
+            Action::ResetMouse { mouse } => {
+                let mut view = self.view.borrow_mut();
+                if view.pointing.mouse(mouse).is_none() {
+                    return Err(crate::mark("The selected mouse is no longer available").into());
+                }
+                let mut mice = view.pointing.mice.clone();
+                if mice.remove(&mouse.profile_id).is_some() {
+                    pointing::save(&view.pointing.profiles, &mice)?;
+                    view.pointing.mice = mice;
+                    drop(view);
+                    self.publish();
+                }
             }
             Action::SetTiling { .. } | Action::ResetTiling {} => {
                 let settings = match action {
@@ -1485,16 +1690,18 @@ impl App {
                 return Ok(value);
             }
             Action::NvidiaSystem { operation } => {
-                // Install and Remove are apk transactions and can take a while;
-                // unlike the printer spooler there is nothing to poll, so the
-                // probe simply re-reads once after the helper has returned.
-                let value = nvidia::system(&self.system, operation).await?;
+                // A failed switch can leave the stock entry selected for
+                // recovery. Refresh the view even when the helper returns an error.
+                let result = nvidia::system(&self.system, operation).await;
                 let state = nvidia::query(&self.system).await;
                 self.view.borrow_mut().nvidia = state;
                 self.publish();
-                return Ok(value);
+                return result;
             }
             Action::System { operation } => {
+                if let SystemAction::PowerLimits { request } = operation {
+                    return self.power_limits(request).await;
+                }
                 if matches!(operation, SystemAction::DdcDiscover {}) {
                     self.ddc_requested.set(true);
                     self.queue_brightness(true);
@@ -1525,6 +1732,9 @@ impl App {
                 ) {
                     self.view.borrow_mut().power = serde_json::from_value(value.clone())
                         .map_err(|_| crate::mark("Invalid power state"))?;
+                    if matches!(operation, SystemAction::SetPowerProfile { .. }) {
+                        self.invalidate_power_limits();
+                    }
                     self.publish();
                 }
                 if matches!(operation, SystemAction::SetLoginPrivacy { .. }) {
@@ -1559,9 +1769,18 @@ impl App {
         }
         Ok(serde_json::json!({"ok":true}))
     }
-    async fn brightness(self: &Rc<Self>, id: &str, percent: f64) -> Result<()> {
+    fn hotkey_feedback(&self, generation: Option<u64>, applied: HotkeyFeedback) {
+        if generation == Some(self.lock_generation.get())
+            && let Some(event) = &self.desktop_event
+            && !self.lock_marker.exists()
+        {
+            event(DesktopEvent::Hotkey(applied));
+        }
+    }
+
+    async fn brightness(self: &Rc<Self>, id: &str, percent: f64) -> Result<f64> {
         validate::percent(percent)?;
-        let actual = if self
+        let (target, applied) = if self
             .view
             .borrow()
             .displays
@@ -1575,7 +1794,11 @@ impl App {
                     percent,
                 })
                 .await?;
-            response["percent"].as_f64().unwrap_or(percent)
+            let actual = response["percent"]
+                .as_f64()
+                .ok_or(crate::mark("Invalid system response"))?;
+            validate::percent(actual)?;
+            (actual, actual)
         } else {
             let device = id
                 .strip_prefix("backlight:")
@@ -1591,6 +1814,7 @@ impl App {
             )
             .ok()
             .and_then(|s| s.trim().parse::<u32>().ok())
+            .filter(|value| *value > 0)
             .ok_or(crate::mark("Invalid backlight range"))?;
             let value = ((percent * maximum as f64 / 100.).round() as u32).clamp(1, maximum);
             bus::call(
@@ -1602,7 +1826,9 @@ impl App {
                 Some(&("backlight", device, value).to_variant()),
             )
             .await?;
-            percent
+            // Keep the requested percentage for successive relative steps.
+            // The feedback reports the hardware step that logind accepted.
+            (percent, f64::from(value) / f64::from(maximum) * 100.)
         };
         if let Some(b) = self
             .view
@@ -1612,10 +1838,10 @@ impl App {
             .iter_mut()
             .find(|b| b.id == id)
         {
-            b.percent = actual;
+            b.percent = target;
         }
         self.publish();
-        Ok(())
+        Ok(applied)
     }
     async fn apply_displays(
         self: &Rc<Self>,

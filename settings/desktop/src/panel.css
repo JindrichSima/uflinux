@@ -148,16 +148,31 @@ popover.uflinux-preview-popup > contents {
 }
 
 .uflinux-notification-window,
-.uflinux-notification-list {
+.uflinux-notification-list,
+.uflinux-osd-window {
     background: transparent;
 }
 
-.uflinux-notification-card {
+.uflinux-notification-card,
+.uflinux-osd-card {
     background: var(--window-bg-color, @theme_bg_color);
     color: var(--window-fg-color, @theme_fg_color);
     border-radius: 14px;
     padding: 10px 12px;
 }
+
+.uflinux-osd-value { font-variant-numeric: tabular-nums; }
+.uflinux-osd-card progressbar trough {
+    min-height: 5px;
+    background: alpha(currentColor, 0.13);
+    border-radius: 6px;
+}
+.uflinux-osd-card progressbar progress {
+    min-height: 5px;
+    background: var(--accent-bg-color, @theme_selected_bg_color);
+    border-radius: 6px;
+}
+.uflinux-osd-window.muted progressbar progress { opacity: 0.45; }
 
 .uflinux-notification-list .uflinux-notification-card {
     background: alpha(currentColor, 0.07);

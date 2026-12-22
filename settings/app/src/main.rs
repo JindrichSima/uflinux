@@ -1,7 +1,4 @@
-//! The full Settings window. The module tree below is the same set of sources
-//! the desktop shell compiles, with libadwaita available: `pages` is
-//! `shared/pages/mod.rs`, which pulls in `app/src/pages/mod.rs` for the pages
-//! only this window draws, and `widgets` is this crate's libadwaita backend.
+//! Standalone Settings window and the shared Quick Settings panels.
 #[path = "../../shared/app.rs"]
 pub mod app;
 #[path = "../../shared/append.rs"]

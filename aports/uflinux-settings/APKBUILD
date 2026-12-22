@@ -1,18 +1,19 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=89
+pkgrel=94
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
-license="GPL-3.0-only"
-# Only the Settings window links libadwaita.
+license="GPL-3.0-only AND CC-BY-SA-3.0"
+# The desktop and the standalone window both use native Adwaita controls.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
-	libadwaita"
+	libadwaita>=1.9 pila>=0.15.0-r15"
 makedepends="linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
 checkdepends="icu-data-full xkeyboard-config pax-utils"
 install="$pkgname-system.post-upgrade"
+triggers="$pkgname-system.trigger=/lib/modules/*-uflinux-nvdriver:/lib/firmware/nvdriver/*:/lib/firmware/nvidia-rs/*"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
 	$pkgname-system-openrc:system_openrc uflinux-desktop:desktop uflinux-screencapture:screencapture"
 options="net"
@@ -113,6 +114,7 @@ package() {
 	install -Dm644 data/uflinux-power.json "$pkgdir/etc/uflinux/power.json"
 	install -Dm644 data/uflinux-boot.conf "$pkgdir/etc/uflinux/boot.conf"
 	install -Dm644 data/nvidia-noopen-pciids.txt "$pkgdir/usr/share/uflinux/nvidia-noopen-pciids.txt"
+	install -Dm644 data/nvdriver-pciids.txt "$pkgdir/usr/share/uflinux/nvdriver-pciids.txt"
 	install -Dm644 data/uflinux-tlp-balanced.conf "$pkgdir/etc/tlp.d/10-uflinux-balanced.conf"
 	install -Dm644 data/uflinux-tlp.confd "$pkgdir/etc/conf.d/tlp"
 	ln -s /run/uflinux-tlp-governors.conf "$pkgdir/etc/tlp.d/11-uflinux-governors.conf"
@@ -124,8 +126,8 @@ package() {
 }
 desktop() {
 	pkgdesc="UFlinux panel, session settings, desktop portals and notifications"
-	license="GPL-3.0-only AND LGPL-2.1-only"
-	depends="$pkgname-system=$pkgver-r$pkgrel icu-data-full xkeyboard-config xkeyboard-config-lang font-noto-emoji dbus dconf libsecret gsettings-desktop-schemas elogind mesa-vulkan-ati gtk4.0>=4.24 xdg-desktop-portal uflinux-files-picker=1"
+	license="GPL-3.0-only AND LGPL-2.1-only AND CC-BY-SA-3.0"
+	depends="$pkgname-system=$pkgver-r$pkgrel icu-data-full xkeyboard-config xkeyboard-config-lang font-noto-emoji dbus dconf libsecret gsettings-desktop-schemas elogind mesa-vulkan-ati gtk4.0>=4.24 libadwaita>=1.9 xdg-desktop-portal uflinux-files-picker=1"
 	case "$CARCH" in
 		x86_64) depends="$depends mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-virtio" ;;
 		aarch64) depends="$depends mesa-vulkan-asahi mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-imagination mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-panfrost mesa-vulkan-virtio" ;;
@@ -147,6 +149,7 @@ desktop() {
 	# from the recipe's directory, not from the unpacked source.
 	install -Dm644 "$builddir/portal/LICENSE" \
 		"$subpkgdir/usr/share/licenses/uflinux-desktop/portal-LICENSE"
+	install -Dm644 "$builddir/NOTICE" "$subpkgdir/usr/share/licenses/uflinux-desktop/NOTICE"
 	amove usr/share/locale/*/LC_MESSAGES/uflinux-settings.mo
 	amove usr/share/locale/*/LC_MESSAGES/uflinux-portal.mo
 }

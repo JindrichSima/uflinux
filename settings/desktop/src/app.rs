@@ -41,6 +41,7 @@ pub struct App {
     pub quick: Rc<settings_ui::app::App>,
     pub refresh: Rc<crate::login_refresh::Refresh>,
     pub notifications: Rc<crate::notifications::Center>,
+    osd: Rc<crate::osd::Osd>,
     portal: RefCell<Option<uflinux_portal::Service>>,
     session_settings: RefCell<Option<Rc<uflinux_settings_daemon::Session>>>,
     activation: RefCell<Instant>,
@@ -55,25 +56,6 @@ pub struct App {
     trim_scheduled: Rc<std::cell::Cell<bool>>,
 }
 
-fn apply_shell_theme(scheme: &str) {
-    if let Some(settings) = gtk::Settings::default() {
-        let (name, mode) = if scheme == settings_core::theme::LIGHT {
-            ("adw-gtk3", gtk::InterfaceColorScheme::Light)
-        } else {
-            ("adw-gtk3-dark", gtk::InterfaceColorScheme::Dark)
-        };
-        if matches!(
-            settings.gtk_theme_name().as_deref(),
-            Some("adw-gtk3" | "adw-gtk3-dark")
-        ) && settings.gtk_theme_name().as_deref() != Some(name)
-        {
-            settings.set_gtk_theme_name(Some(name));
-        }
-        if settings.gtk_interface_color_scheme() != mode {
-            settings.set_gtk_interface_color_scheme(mode);
-        }
-    }
-}
 pub fn run() {
     tune_allocator();
     // GDK queries the Settings portal during startup. This process hosts that
@@ -93,7 +75,6 @@ pub fn run() {
         hold.replace(Some(application.hold()));
         let theme = settings_core::theme::settings();
         let appearance = settings_core::theme::load_appearance(theme.as_ref());
-        apply_shell_theme(&appearance.color_scheme);
         let css = gtk::CssProvider::new();
         css.load_from_string(&format!(
             "{}\n{}\n{}",
@@ -119,6 +100,7 @@ pub fn run() {
             quick: settings_ui::app::App::for_desktop(application),
             refresh: Rc::default(),
             notifications: crate::notifications::Center::new(application),
+            osd: Rc::default(),
             portal: RefCell::new(None),
             activation: RefCell::new(Instant::now()),
             output: RefCell::new(String::new()),
@@ -196,6 +178,7 @@ pub fn run() {
                 return;
             };
             let on_change = weak.clone();
+            let on_event = shell.clone();
             let idle = crate::idle::Idle::default();
             let result = uflinux_settings_daemon::Session::start(
                 connection,
@@ -204,9 +187,19 @@ pub fn run() {
                         refresh.network(&state.network);
                         idle.update(&state.idle, state.power.on_battery);
                     }
-                    apply_shell_theme(&state.appearance.color_scheme);
                     if let Some(quick) = on_change.upgrade() {
                         quick.receive_snapshot(state);
+                    }
+                })),
+                Some(Box::new(move |event| {
+                    use uflinux_settings_daemon::DesktopEvent;
+                    if let Some(app) = on_event.upgrade() {
+                        match event {
+                            DesktopEvent::Hotkey(feedback) => {
+                                app.osd.show(&app.application, feedback);
+                            }
+                            DesktopEvent::Locked => app.osd.dismiss(),
+                        }
                     }
                 })),
             )

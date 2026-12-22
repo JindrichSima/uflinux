@@ -38,9 +38,11 @@ XDG `settings.ini` files and matching GSettings schema defaults. GTK3 on Wayland
 reads the desktop schemas when installed, taking precedence over `settings.ini`;
 the packaged schema override keeps the theme, icons, cursor and font consistent and
 selects the dark color scheme. User GSettings preferences for GTK3 and personal
-`settings.ini` files for GTK4 still take precedence. This is a CSS theme;
-UFLinux Settings draws its window with libadwaita and its taskbar popups with plain
-GTK4, both from one set of pages, and both follow this theme rather than their own.
+`settings.ini` files for GTK4 still take precedence. The Settings window and desktop quick panels
+use libadwaita and follow the session colour scheme. The inline tabs use the icon
+theme, with five Papirus symbolic fallbacks bundled for minimal installations.
+The Power mode selector bundles the Papirus leaf and speedometer
+alongside GNOME’s Adwaita scales for Balanced.
 No global `GTK_THEME` override is set,
 so personal themes and accessibility preferences can take precedence. The theme
 package version and hashes are recorded with the image's resolved APK inventory.

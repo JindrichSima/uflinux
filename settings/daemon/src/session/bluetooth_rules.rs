@@ -79,7 +79,10 @@ impl App {
                 glib::MainContext::default().spawn_local(async move {
                     let Some(app) = weak.upgrade() else { return };
                     if !locked() && connected(&app.view.borrow().bluetooth, &path) {
-                        if let Err(e) = app.execute(Action::SetPowerProfile { profile }, "").await {
+                        if let Err(e) = app
+                            .execute(Action::SetPowerProfile { profile }, "", None)
+                            .await
+                        {
                             app.view.borrow_mut().error = Some(e);
                             app.publish();
                         }
@@ -172,7 +175,7 @@ impl App {
                     }
                 }
                 if let Err(e) = app
-                    .execute(Action::BluetoothPreset { device, name }, "")
+                    .execute(Action::BluetoothPreset { device, name }, "", None)
                     .await
                 {
                     app.view.borrow_mut().error = Some(e);

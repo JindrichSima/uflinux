@@ -13,6 +13,7 @@ use std::{collections::BTreeSet, fs, path::Path};
 /// Vendored denylist of pre-Turing NVIDIA PCI device ids, AGPL-3.0, shipped by
 /// `uflinux-settings-system`.
 pub const DENYLIST: &str = "/usr/share/uflinux/nvidia-noopen-pciids.txt";
+pub const NVDRIVER_PCI_IDS: &str = "/usr/share/uflinux/nvdriver-pciids.txt";
 /// NVIDIA's PCI vendor id, as sysfs reports it.
 const VENDOR: u16 = 0x10de;
 
@@ -95,6 +96,10 @@ fn hex_id(text: &str) -> Option<u16> {
 /// `Nvidia::available` is what says there was nothing to install a driver for.
 pub fn all_compatible(gpus: &[NvidiaGpu]) -> bool {
     gpus.iter().all(|gpu| gpu.open_compatible)
+}
+
+pub fn nvdriver_compatible(gpus: &[NvidiaGpu], ids: &BTreeSet<u16>) -> bool {
+    !gpus.is_empty() && gpus.iter().all(|gpu| hex_id(&gpu.device_id).is_some_and(|id| ids.contains(&id)))
 }
 
 #[cfg(test)]
@@ -227,6 +232,22 @@ mod tests {
             vec![("1b00", false), ("2204", true)]
         );
         assert!(!all_compatible(&gpus));
+    }
+
+    #[test]
+    fn nvdriver_has_its_own_eligibility_list() {
+        let root = temp_sysfs("nvdriver");
+        fake_device(&root, "0000:01:00.0", "0x10de", "0x17fd");
+        fake_device(&root, "0000:02:00.0", "0x10de", "0x1cb3");
+        fake_device(&root, "0000:03:00.0", "0x10de", "0x1dba");
+        let ids = parse_denylist(include_str!("../../data/nvdriver-pciids.txt"));
+        let gpus = scan_pci(&root);
+        assert!(nvdriver_compatible(&gpus, &ids));
+        assert!(!all_compatible(&gpus));
+        fake_device(&root, "0000:04:00.0", "0x10de", "0x0fc0");
+        assert!(!nvdriver_compatible(&scan_pci(&root), &ids));
+        assert!(!nvdriver_compatible(&[], &ids));
+        fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

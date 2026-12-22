@@ -137,8 +137,8 @@ records['first_usable_frame_ms']={name:[int(n) for n in re.findall(r'UFLINUX_FIR
 records['search_ready_us']=[int(n) for n in re.findall(r'UFLINUX_SEARCH_READY_US=(\d+)',(directory/'ui.log').read_text())]
 Path(sys.argv[3]).write_text(json.dumps(records,indent=2)+'\n')
 maps=Path('/proc',sys.argv[1],'maps').read_text()
-assert 'libgtk-4' in maps and 'libadwaita' not in maps
-# The window is the one process in this test that does draw libadwaita.
+# The session service lives in the desktop which also draws the quick panels.
+assert 'libgtk-4' in maps and 'libadwaita' in maps
 assert 'libadwaita' in Path('/proc',sys.argv[2],'maps').read_text()
 PY
 uflinux-desktop --panel network --output HEADLESS-1

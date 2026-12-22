@@ -96,8 +96,7 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
         }
     });
     let profiles = group(parent, "Power mode");
-    let guard = Rc::new(Cell::new(false));
-    let mut first = None;
+    let mut options = Vec::new();
     for (profile, subtitle, symbol) in [
         (
             PowerProfile::PowerSaver,
@@ -117,35 +116,39 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
     ] {
         let row = info(profile.label(), subtitle, symbol);
         let option = gtk::CheckButton::new();
-        if let Some(first) = &first {
+        if let Some((_, first)) = options.first() {
             option.set_group(Some(first));
-        } else {
-            first = Some(option.clone());
         }
         row.add_suffix(&option);
         row.set_activatable_widget(Some(&option));
         profiles.add(&row);
-        let weak = Rc::downgrade(app);
-        let syncing = guard.clone();
         let target = row.downgrade();
         option.connect_toggled(move |check| {
             if let Some(row) = target.upgrade() {
                 highlight_icon(&row, check.is_active());
             }
-            if !syncing.get()
-                && check.is_active()
-                && let Some(app) = weak.upgrade()
-            {
-                app.execute(Action::SetPowerProfile { profile }, None);
-            }
         });
-        let syncing = guard.clone();
-        let target = option.downgrade();
-        app.bind_for(Surface::Full, &option, move |s| {
-            if let Some(check) = target.upgrade() {
-                syncing.set(true);
-                check.set_active(s.power.profile == Some(profile));
-                syncing.set(false);
+        options.push((profile, option));
+    }
+    let targets: Vec<_> = options
+        .iter()
+        .map(|(profile, option)| (*profile, option.downgrade()))
+        .collect();
+    let selection = ProfileSelection::new(move |selected| {
+        for (profile, option) in &targets {
+            if let Some(option) = option.upgrade() {
+                option.set_active(selected == Some(*profile));
+            }
+        }
+    });
+    for (profile, option) in options {
+        let target = Rc::downgrade(&selection);
+        let weak = Rc::downgrade(app);
+        option.connect_toggled(move |option| {
+            if option.is_active()
+                && let (Some(selection), Some(app)) = (target.upgrade(), weak.upgrade())
+            {
+                selection.choose(&app, profile);
             }
         });
     }
@@ -155,6 +158,7 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
             group.set_sensitive(s.power.available);
             let unavailable = (!s.power.available).then(|| tr("Power profiles are unavailable."));
             group.set_description(unavailable.as_deref());
+            selection.sync(s.power.profile);
         }
     });
 }
@@ -164,6 +168,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     overview(app, parent);
     #[cfg(not(uflinux_adwaita))]
     profile(app, parent, Surface::Full);
+    #[cfg(uflinux_adwaita)]
+    super::power_limits::page(app, parent);
     let controls = group_box("Power button");
     parent.append(&controls);
     // Marked, not translated here: both backends translate an option's label when
@@ -441,10 +447,9 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
     let status = gtk::Label::builder()
         .ellipsize(gtk::pango::EllipsizeMode::End)
         .build();
-    status.add_css_class("description");
+    status.add_css_class("dim-label");
     slot.append(&status);
-    let batteries = flyout::group();
-    parent.append(&batteries);
+    let batteries = flyout::compound_list(parent);
     let target = batteries.downgrade();
     let last = std::cell::RefCell::new(None);
     app.bind_for(Surface::Quick, &batteries, move |s| {
@@ -462,22 +467,20 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
         }
         last.replace(Some(power.batteries.clone()));
         group.set_visible(!power.batteries.is_empty());
-        clear(&group);
+        group.remove_all();
         for battery in &power.batteries {
-            let row = flyout::line();
-            row.add_css_class("quick-row");
-            let name = flyout::label(&battery.name);
-            name.add_css_class("heading");
-            row.append(&name);
-            let state = flyout::label(&match battery.status.as_str() {
+            let state = match battery.status.as_str() {
                 "Charging" => tr("Charging"),
                 "Discharging" => tr("Discharging"),
                 "Full" => tr("Full"),
                 "Not charging" => tr("Not charging"),
                 other => tr(other),
-            });
-            state.add_css_class("description");
-            row.append(&state);
+            };
+            let row = adw::ActionRow::builder()
+                .title(&battery.name)
+                .subtitle(state)
+                .use_markup(false)
+                .build();
             if let Some(percent) = battery.percent {
                 let meter = gtk::ProgressBar::builder()
                     .fraction(f64::from(percent) / 100.)
@@ -488,21 +491,21 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
                 if percent <= 15 {
                     meter.add_css_class("bt-low");
                 }
-                row.append(&meter);
-                row.append(&gtk::Label::new(Some(&format!("{percent}%"))));
+                row.add_suffix(&meter);
+                row.add_suffix(&gtk::Label::new(Some(&format!("{percent}%"))));
             } else {
-                row.append(&gtk::Label::new(Some(&tr("Unknown charge"))));
+                row.add_suffix(&gtk::Label::new(Some(&tr("Unknown charge"))));
             }
             group.append(&row);
         }
     });
     displays::brightness(app, parent, Surface::Quick);
+    super::power_limits::quick(app, parent);
     profile(app, parent, Surface::Quick);
 }
 
 struct ProfileSelection {
-    action: gio::SimpleAction,
-    label: gtk::Label,
+    display: Box<dyn Fn(Option<PowerProfile>)>,
     selected: Cell<Option<PowerProfile>>,
     reported: Cell<Option<PowerProfile>>,
     writing: Cell<bool>,
@@ -510,12 +513,19 @@ struct ProfileSelection {
 }
 
 impl ProfileSelection {
+    fn new(display: impl Fn(Option<PowerProfile>) + 'static) -> Rc<Self> {
+        Rc::new(Self {
+            display: Box::new(display),
+            selected: Cell::new(None),
+            reported: Cell::new(None),
+            writing: Cell::new(false),
+            settle: Cell::new(None),
+        })
+    }
+
     fn show(&self, mode: Option<PowerProfile>) {
         if self.selected.replace(mode) != mode {
-            self.action
-                .set_state(&mode.map_or("", PowerProfile::name).to_variant());
-            self.label
-                .set_label(&tr(mode.map_or("", PowerProfile::label)));
+            (self.display)(mode);
         }
     }
 
@@ -589,22 +599,23 @@ fn profile(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
     let modes = [
         (
             PowerProfile::PowerSaver,
-            tr("Power saver"),
-            "power-profile-power-saver-symbolic",
+            "uflinux-power-saver-symbolic",
+            "success",
         ),
         (
             PowerProfile::Balanced,
-            tr("Balanced"),
-            "power-profile-balanced-symbolic",
+            "uflinux-balanced-symbolic",
+            "accent",
         ),
         (
             PowerProfile::Performance,
-            tr("Performance"),
-            "power-profile-performance-symbolic",
+            "uflinux-performance-symbolic",
+            "error",
         ),
     ];
     let group = flyout::group();
     group.add_css_class("power-modes");
+    group.set_spacing(6);
     parent.append(&group);
     let heading = flyout::line();
     let title = flyout::label(&tr("Power mode"));
@@ -612,76 +623,73 @@ fn profile(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
     heading.append(&title);
     let current = flyout::label("");
     current.set_xalign(1.);
-    current.add_css_class("description");
+    current.add_css_class("dim-label");
     heading.append(&current);
     group.append(&heading);
-    let steps = gtk::Box::builder()
+    let steps = adw::ToggleGroup::builder()
         .homogeneous(true)
-        .accessible_role(gtk::AccessibleRole::RadioGroup)
+        .css_classes(["round", "flat"])
         .build();
     steps.update_relation(&[gtk::accessible::Relation::LabelledBy(&[title.upcast_ref()])]);
-    group.append(&steps);
-
-    let action =
-        gio::SimpleAction::new_stateful("profile", Some(glib::VariantTy::STRING), &"".to_variant());
-    let actions = gio::SimpleActionGroup::new();
-    actions.add_action(&action);
-    steps.insert_action_group("power", Some(&actions));
-    let weak = Rc::downgrade(app);
-    let selection = Rc::new(ProfileSelection {
-        action,
-        label: current,
-        selected: Cell::new(None),
-        reported: Cell::new(None),
-        writing: Cell::new(false),
-        settle: Cell::new(None),
-    });
-    let target = Rc::downgrade(&selection);
-    selection.action.connect_activate(move |_, value| {
-        if let (Some(app), Some(selection), Some(profile)) = (
-            weak.upgrade(),
-            target.upgrade(),
-            value
-                .and_then(|v| v.str())
-                .and_then(|name| PowerProfile::parse(name).ok()),
-        ) {
-            selection.choose(&app, profile);
-        }
-    });
-
+    // Each half of the rail belongs to its neighbouring toggle, so the
+    // entire width remains clickable and the group handles keyboard navigation.
     let rail = || {
-        let line = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        line.set_hexpand(true);
-        line.set_valign(gtk::Align::Center);
-        line.add_css_class("power-rail");
-        line
+        gtk::Separator::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .hexpand(true)
+            .valign(gtk::Align::Center)
+            .build()
     };
-    for (mode, name, icon) in modes {
-        let step = gtk::ToggleButton::builder()
-            .accessible_role(gtk::AccessibleRole::Radio)
-            .build();
-        step.add_css_class("flat");
-        step.add_css_class("power-step");
-        if let Some(first) = steps.first_child() {
-            step.set_group(first.downcast_ref::<gtk::ToggleButton>());
-        }
-        flyout::named(&step, &name);
-        step.set_action_target_value(Some(&mode.name().to_variant()));
-        step.set_action_name(Some("power.profile"));
+    for (mode, icon, color) in modes {
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         if mode != PowerProfile::PowerSaver {
             row.append(&rail());
         }
-        let symbol = gtk::Image::from_icon_name(icon);
-        symbol.set_pixel_size(18);
-        symbol.set_valign(gtk::Align::Center);
+        let symbol = gtk::Image::builder()
+            .icon_name(icon)
+            .pixel_size(18)
+            .valign(gtk::Align::Center)
+            .css_classes([color])
+            .build();
         row.append(&symbol);
         if mode != PowerProfile::Performance {
             row.append(&rail());
         }
-        step.set_child(Some(&row));
-        steps.append(&step);
+        let name = tr(mode.label());
+        steps.add(
+            adw::Toggle::builder()
+                .name(mode.name())
+                .label(name.as_str())
+                .child(&row)
+                .tooltip(name)
+                .build(),
+        );
     }
+    steps.set_active_name(None);
+    group.append(&steps);
+    let modes = steps.downgrade();
+    let label = current.downgrade();
+    let selection = ProfileSelection::new(move |mode| {
+        if let Some(modes) = modes.upgrade() {
+            modes.set_active_name(mode.map(PowerProfile::name));
+        }
+        if let Some(label) = label.upgrade() {
+            label.set_label(&tr(mode.map_or("", PowerProfile::label)));
+        }
+    });
+    let target = Rc::downgrade(&selection);
+    let weak = Rc::downgrade(app);
+    steps.connect_active_name_notify(move |steps| {
+        if let (Some(app), Some(selection), Some(profile)) = (
+            weak.upgrade(),
+            target.upgrade(),
+            steps
+                .active_name()
+                .and_then(|name| PowerProfile::parse(&name).ok()),
+        ) {
+            selection.choose(&app, profile);
+        }
+    });
 
     let target = group.downgrade();
     app.bind_for(surface, &group, move |s| {

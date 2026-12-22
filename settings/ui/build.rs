@@ -1,10 +1,9 @@
 include!("../shared/build.rs");
 
 fn main() {
-    // The shared page sources ask for the Adwaita-only pages; this crate is the
-    // one that does not have them. Declaring the cfg keeps `cargo check` quiet
-    // about it in both interfaces.
+    // This cfg selects full Settings pages, independent of toolkit initialization.
     println!("cargo::rustc-check-cfg=cfg(uflinux_adwaita)");
     println!("cargo::rustc-check-cfg=cfg(uflinux_setup)");
     polkit_agent();
+    quick_icons();
 }

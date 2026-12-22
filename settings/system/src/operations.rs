@@ -121,6 +121,10 @@ async fn authorized(
         | SystemAction::PowerStatus {}
         | SystemAction::BootStatus {}
         | SystemAction::GetRoutes { .. } => return Ok(()),
+        SystemAction::PowerLimits { request } => match request {
+            settings_core::power_limits::Request::Status {} => return Ok(()),
+            _ => "org.uflinux.settings.power-limits",
+        },
         SystemAction::SetMitigations { .. } | SystemAction::SetBootMenu { .. } => {
             "org.uflinux.settings.boot-options"
         }
@@ -404,6 +408,7 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
     gio::spawn_blocking(move||match operation {
         SystemAction::Status {}=>serde_json::to_value(status()).map_err(|e|e.to_string()),
         SystemAction::PowerStatus {}=>serde_json::to_value(settings_core::power::status()).map_err(|e|e.to_string()),
+        SystemAction::PowerLimits { request } => serde_json::to_value(crate::power_limits::execute(request)?).map_err(|e|e.to_string()),
         SystemAction::SetLoginPrivacy { hide } => {
             files::save_json(Path::new(greeter::POLICY), &greeter::Policy { hide_accounts: hide }, 0o644)?;
             Ok(serde_json::Value::Bool(hide))

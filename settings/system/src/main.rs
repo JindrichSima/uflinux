@@ -3,6 +3,7 @@ mod monitor;
 mod nvidia;
 mod operations;
 mod power;
+mod power_limits;
 mod printing;
 mod routes;
 mod users;
@@ -22,6 +23,7 @@ fn main() {
             nvidia::prepare_installer_initramfs()
         }
         [argument] if argument == "--migrate-nvidia-unlock" => nvidia::migrate_gpu_unlock(),
+        [argument] if argument == "--synchronize-nvdriver" => nvidia::synchronize_nvdriver(),
         [argument] if argument == "--repair-printing" => printing::repair_running_service(),
         _ => operations::run(),
     };

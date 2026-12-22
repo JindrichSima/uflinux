@@ -554,7 +554,7 @@ try:
                 assert shown('Audio is unavailable or still starting.')
                 assert not shown('Choose output device')
                 continue
-            # The quick sound panel is a GtkStack that opens on Output, and GTK
+            # The quick sound panel opens on Output, and GTK
             # prunes a hidden page's accessibles entirely, so the input controls
             # are only reachable after selecting the Input tab. The panel lives
             # in the resident desktop, so switch back afterwards: later tests

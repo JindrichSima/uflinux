@@ -11,32 +11,25 @@ fn me() -> u32 {
 }
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
-    let modes = adw::ToggleGroup::builder()
-        .homogeneous(true)
-        .halign(gtk::Align::Center)
-        .css_classes(["round"])
-        .build();
-    let tabs = gtk::Stack::builder()
+    let tabs = adw::ViewStack::builder()
         .vhomogeneous(false)
-        .transition_type(gtk::StackTransitionType::Crossfade)
+        .enable_transitions(true)
         .transition_duration(150)
         .build();
     tabs.set_widget_name("page-tabs");
+    let modes = flyout::inline_switcher(&tabs);
+    modes.set_halign(gtk::Align::Center);
     let mine = gtk::Box::new(gtk::Orientation::Vertical, 24);
     let manage = gtk::Box::new(gtk::Orientation::Vertical, 24);
-    for (name, body) in [(mark("My Account"), &mine), (mark("Manage"), &manage)] {
-        modes.add(adw::Toggle::builder().name(name).label(tr(name)).build());
+    for (name, body, icon) in [
+        (mark("My Account"), &mine, "avatar-default-symbolic"),
+        (mark("Manage"), &manage, "system-users-symbolic"),
+    ] {
         body.set_widget_name(name);
         // Leave room inside the stack for the last card’s shadow.
         body.set_margin_bottom(6);
-        tabs.add_named(body, Some(name));
+        tabs.add_titled_with_icon(body, Some(name), &tr(name), icon);
     }
-    // Search also selects stack children. Keep the switch in sync in both directions.
-    modes
-        .bind_property("active-name", &tabs, "visible-child-name")
-        .bidirectional()
-        .sync_create()
-        .build();
     parent.append(&modes);
     parent.append(&tabs);
 

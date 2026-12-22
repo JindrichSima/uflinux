@@ -6,9 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 build = "build.rs"
 
-# The full Settings window. libadwaita belongs here and nowhere else in this
-# workspace: the same page sources are compiled a second time, without it, for
-# the resident desktop shell (../ui), which links no Adwaita at all.
+# The full Settings window and the standalone --panel path.
 [dependencies]
 uflinux-locale = { path = "../locale" }
 gettext-rs = { version = "0.7", features = ["gettext-system"] }

@@ -157,8 +157,8 @@ time.sleep(.3)
 # Every page tab must be a visible control, and switching tabs must not resize
 # the window (the stack keeps one homogeneous size request).
 def tab(label):
-    # GtkStackSwitcher exposes its buttons as AT-SPI page tabs, not toggle
-    # buttons. A transient session-bus failure can also leave the resident UI
+    # AdwInlineViewSwitcher exposes its buttons as AT-SPI page tabs.
+    # A transient session-bus failure can also leave the resident UI
     # on its empty startup snapshot with no Changed to recover it, so
     # re-activate the page and ask the daemon to re-publish between rounds,
     # and dump the daemon state plus the AT-SPI tree on failure.
@@ -166,7 +166,7 @@ def tab(label):
         for _ in range(20):
             while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
             try:
-                found=next((a for a in tree() if a.name==label and a.getRoleName() in ('page tab','toggle button')),None)
+                found=next((a for a in tree() if a.name==label and a.getRoleName()=='page tab'),None)
                 if found:return found
             except (RuntimeError,LookupError,AttributeError,GLib.GError):pass
             time.sleep(.05)

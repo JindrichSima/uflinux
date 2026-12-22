@@ -31,6 +31,8 @@ pub struct Snapshot {
     pub datetime: DateTime,
     #[serde(default)]
     pub power: Power,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub power_limits: Option<crate::power_limits::Status>,
     #[serde(default)]
     pub idle: crate::power::IdlePolicy,
     #[serde(default)]
@@ -41,6 +43,8 @@ pub struct Snapshot {
     pub hide_accounts: bool,
     #[serde(default)]
     pub window_tiling: WindowTiling,
+    #[serde(default)]
+    pub pointing: crate::pointing::State,
     #[serde(default)]
     pub screen_capture: ScreenCapture,
     /// Probed from the capture backend at startup; runtime-only and never persisted.
@@ -1406,6 +1410,8 @@ pub struct Nvidia {
     /// Saved boot policy and whether a restart is needed to apply it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gpu_unlock: Option<NvidiaUnlock>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub driver_selection: Option<NvidiaDriverSelection>,
     /// Last helper or backend failure, shown verbatim on the page.
     pub error: Option<String>,
 }
@@ -1423,9 +1429,29 @@ impl Default for Nvidia {
             modules_loaded: false,
             reboot_required: false,
             gpu_unlock: None,
+            driver_selection: None,
             error: None,
         }
     }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum NvidiaDriver {
+    Nouveau,
+    Nvidia,
+    Nvdriver,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NvidiaDriverSelection {
+    pub selected: NvidiaDriver,
+    pub running: Option<NvidiaDriver>,
+    pub reboot_required: bool,
+    pub nvdriver_compatible: bool,
+    /// Unknown when the signed repository could not be contacted.
+    pub nvdriver_available: Option<bool>,
+    pub nvdriver_version: Option<String>,
 }
 
 /// One NVIDIA PCI function, as sysfs reports it.
@@ -1667,6 +1693,20 @@ pub enum Action {
         settings: WindowTiling,
     },
     ResetTiling {},
+    SetPointing {
+        kind: crate::pointing::Kind,
+        setting: crate::pointing::Setting,
+    },
+    ResetPointing {
+        kind: crate::pointing::Kind,
+    },
+    SetMouse {
+        mouse: crate::pointing::MouseTarget,
+        setting: crate::pointing::Setting,
+    },
+    ResetMouse {
+        mouse: crate::pointing::MouseTarget,
+    },
     SetScreenCapture {
         screen_capture: ScreenCapture,
     },
@@ -1798,6 +1838,9 @@ pub enum RdpSystemAction {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "operation", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum NvidiaSystemAction {
+    SelectDriver {
+        driver: NvidiaDriver,
+    },
     SetGpuUnlock {
         enabled: bool,
     },
@@ -1818,6 +1861,9 @@ pub enum SystemAction {
     },
     Status {},
     PowerStatus {},
+    PowerLimits {
+        request: crate::power_limits::Request,
+    },
     SetPowerProfile {
         profile: PowerProfile,
     },
@@ -2547,6 +2593,7 @@ mod nvidia_tests {
             modules_loaded: false,
             reboot_required: true,
             gpu_unlock: None,
+            driver_selection: None,
             error: None,
         };
         let json = serde_json::to_string(&nvidia).unwrap();

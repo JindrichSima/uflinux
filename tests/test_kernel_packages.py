@@ -101,6 +101,23 @@ class KernelResolutionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no ppc64le/ppc64le modules package"):
             describe(release_document(no_modules=("ppc64le",)))
 
+    def test_nvdriver_can_be_absent_and_a_published_stack_must_be_complete(self):
+        old = describe(release_document(skip=("nvdriver",)))
+        self.assertNotIn("nvdriver", old["packages"]["x86_64"])
+        release = release_document()
+        names = CONFIG["optional"]["nvdriver"]
+        bundle = [{"name": f"{package}-0.4.0-r7.apk", "digest": DRIVER_DIGEST}
+                  for package in names]
+        self.assertNotIn("driver_assets", describe(release)["packages"]["x86_64"]["nvdriver"])
+        release["assets"].extend(bundle)
+        index = describe(release)["packages"]["x86_64"]["nvdriver"]
+        self.assertEqual(list(index["driver_assets"]), names)
+        self.assertEqual(dict(kernel_packages.kernel_assets("nvdriver", index))["uflinux-nvdriver"]["name"],
+                         "uflinux-nvdriver-0.4.0-r7.apk")
+        release["assets"].pop()
+        with self.assertRaisesRegex(RuntimeError, "incomplete nvdriver driver stack"):
+            describe(release)
+
     def test_a_release_without_a_digest_is_refused(self):
         with self.assertRaisesRegex(RuntimeError, "no checksum for linux-uflinux-rpi"):
             describe(release_document(blind=("rpi",)))

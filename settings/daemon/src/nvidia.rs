@@ -19,7 +19,7 @@ use glib::variant::ToVariant;
 use serde::Deserialize;
 use serde_json::Value;
 use settings_core::{
-    Nvidia, NvidiaSystemAction, NvidiaUnlock, NvidiaUnlockStatus, Result, bus,
+    Nvidia, NvidiaDriverSelection, NvidiaSystemAction, NvidiaUnlock, NvidiaUnlockStatus, Result, bus,
     nvidia::all_compatible,
 };
 use std::{collections::BTreeMap, fs, path::Path};
@@ -60,6 +60,7 @@ struct Observed {
     kernel_flavour: Option<String>,
     modules_loaded: Option<bool>,
     gpu_unlock: Option<NvidiaUnlock>,
+    driver_selection: Option<NvidiaDriverSelection>,
     gpu_unlock_cards: BTreeMap<String, NvidiaUnlockStatus>,
     /// Optional human-readable card names keyed by the same four-digit device
     /// id sysfs reported; sysfs has no names and the helper may have lspci.
@@ -89,7 +90,7 @@ pub async fn query(system: &gio::DBusConnection) -> Nvidia {
     let Ok(state) = gio::spawn_blocking(local_state).await else {
         return Nvidia::default();
     };
-    if state.gpus.is_empty() {
+    if state.gpus.is_empty() && !state.installed && state.driver_selection.is_none() {
         return state;
     }
     match observe(system).await {
@@ -103,14 +104,24 @@ pub async fn query(system: &gio::DBusConnection) -> Nvidia {
 
 fn local_state() -> Nvidia {
     let gpus = settings_core::nvidia::scan_pci(Path::new(SYSFS));
-    if gpus.is_empty() {
+    let version = |package| std::fs::File::open(APK_DB)
+        .ok()
+        .and_then(|file| version_from(std::io::BufReader::new(file), package));
+    let nvdriver_version = version("uflinux-nvdriver");
+    let version = version(PACKAGE);
+    if gpus.is_empty() && version.is_none() && nvdriver_version.is_none() {
         // No card means nothing to install a driver for: report the default
         // "not installed, nothing detected" state without touching the bus.
         return Nvidia::default();
     }
-    let version = std::fs::File::open(APK_DB)
-        .ok()
-        .and_then(|file| version_from(std::io::BufReader::new(file), PACKAGE));
+    let driver_selection = nvdriver_version.map(|version| NvidiaDriverSelection {
+        selected: settings_core::NvidiaDriver::Nvdriver,
+        running: None,
+        reboot_required: false,
+        nvdriver_compatible: false,
+        nvdriver_available: None,
+        nvdriver_version: Some(version),
+    });
     let open_compatible = all_compatible(&gpus);
     let mut state = Nvidia {
         available: PUBLISHED,
@@ -120,6 +131,7 @@ fn local_state() -> Nvidia {
         gpus,
         open_compatible,
         modules_loaded: modules_loaded(),
+        driver_selection,
         ..Default::default()
     };
     state.reboot_required = reboot_required(&state);
@@ -141,6 +153,7 @@ fn apply(mut state: Nvidia, mut observed: Observed) -> Nvidia {
     state.kernel_flavour = observed.kernel_flavour.or(state.kernel_flavour);
     state.modules_loaded = observed.modules_loaded.unwrap_or(state.modules_loaded);
     state.gpu_unlock = observed.gpu_unlock;
+    state.driver_selection = observed.driver_selection.or(state.driver_selection);
     for gpu in state.gpus.iter_mut() {
         gpu.unlock = observed.gpu_unlock_cards.remove(&gpu.pci_address);
         if gpu.name.is_none() {

@@ -1,7 +1,7 @@
 # UFLinux
 
 A minimal Alpine Linux desktop with Pila and a Windows 10-inspired taskbar built in
-plain GTK4. The initial source baseline is Alpine **3.25.0**.
+GTK4 with libadwaita quick settings. The initial source baseline is Alpine **3.25.0**.
 
 The repository builds Alpine packages and ISO images for `x86_64`, `aarch64`,
 `ppc64le`, and `riscv64`.
@@ -50,7 +50,7 @@ The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre,
 Hardinfo2, Mission Center, Loupe, htop, Fragments, Celluloid, GNOME Disks,
 File Roller, GNOME Text Editor, GNOME Snapshot, GNOME Calculator, GNOME Characters,
 GNOME Fonts, Amberol, GNOME Papers, Hylki, ConnMan with iwd,
-PipeWire with pipewire-pulse, WirePlumber, and UFLinux Settings in Rust and plain GTK4. ConnMan's
+PipeWire with pipewire-pulse, WirePlumber, and UFLinux Settings in Rust with libadwaita. ConnMan's
 SNTP client handles time synchronization. The taskbar has dedicated Network, Sound and Power menus.
 [Bluetooth](docs/bluetooth.md) appears on systems with a radio and starts off
 on new installations. Its menu includes pairing and connected device controls. The desktop shows notification cards above the clock at the bottom

@@ -1,4 +1,4 @@
-//! Device and status symbols shared by the GTK shell and libadwaita window.
+//! Device and status symbols shared by the desktop and Settings window.
 use gtk::gio;
 use gtk::prelude::*;
 

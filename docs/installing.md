@@ -289,9 +289,10 @@ battery status where available and a bolt on desktops.
 - The display key or Super+P opens Displays. The WLAN key opens Network Settings.
   The screen-lock key locks the session. These hardware shortcuts depend on the
   Linux key events the keyboard reports.
-- Speaker mute, volume and display brightness work while locked. The microphone
-  mute key toggles the default input while unlocked. Playback keys control a
-  running MPRIS-compatible player, such as Celluloid or a supported browser.
+- The volume, speaker mute, microphone mute and display brightness keys show
+  their current state briefly above the taskbar. Speaker mute, volume and
+  display brightness also work while locked. Playback keys control a running
+  MPRIS-compatible player, such as Celluloid or a supported browser.
 - Print Screen opens the screenshot and recording tool. Shift or Ctrl plus
   Print Screen starts a screen recording.
 

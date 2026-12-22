@@ -148,3 +148,32 @@ pub fn check_name(card: &gtk::Widget, name: &str) {
         "{name} clipped"
     );
 }
+
+pub fn power_limits() -> settings_core::power_limits::Status {
+    use settings_core::power_limits::{Kind, Limit, MICROWATTS_PER_WATT as WATT, Status};
+    Status {
+        limits: vec![
+            Limit {
+                id: "gpu".into(),
+                kind: Kind::Gpu,
+                name: "Studio GPU".into(),
+                current_uw: 80 * WATT,
+                min_uw: 40 * WATT,
+                max_uw: 100 * WATT,
+                restore_uw: Some(100 * WATT),
+                factory_default: true,
+            },
+            Limit {
+                id: "cpu".into(),
+                kind: Kind::Cpu,
+                name: "0".into(),
+                current_uw: 18 * WATT,
+                min_uw: 9 * WATT,
+                max_uw: 25 * WATT,
+                restore_uw: Some(25 * WATT),
+                factory_default: false,
+            },
+        ],
+        error: None,
+    }
+}
