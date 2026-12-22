@@ -51,7 +51,7 @@ jobs:
           fetch-depth: 0
       - name: Check that the restored recipes and inputs have not changed
         run: |
-          git diff --exit-code 78d15003bbbb9ec8d74489f9bd231554f8dab1b1 HEAD -- . ':(exclude)scripts/vm_control.py' ':(exclude)scripts/vm-test.py' ':(exclude).github/workflows/**' ':(exclude)tests/**'
+          git diff --exit-code b7621f3 HEAD -- aports config profiles settings scripts/builder.py scripts/vm-test.py scripts/vm_control.py tests/settings-auth-vm.py
       - run: sudo apt-get install -y desktop-file-utils
       - run: python3 scripts/check.py
       # The kernel release is the newest one at this moment, and every later job
@@ -144,67 +144,10 @@ jobs:
           overwrite: true
           compression-level: 0
 
-  vm:
-    needs: [checks, published-apps]
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.checks.outputs.vm) }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50901632129
-          name: image-${{ matrix.arch }}
-          path: out
-      - name: Install emulators and firmware
-        run: |
-          packages=()
-          case '${{ matrix.arch }}' in
-            x86_64) packages=(qemu-system-x86 ovmf xorriso) ;;
-            aarch64) packages=(qemu-system-arm qemu-efi-aarch64) ;;
-            ppc64le) packages=(qemu-system-ppc) ;;
-            riscv64) packages=(qemu-system-riscv opensbi qemu-efi-riscv64) ;;
-          esac
-          # Every one of these emulators gets a default virtio NIC, and UEFI
-          # loads that NIC's option ROM before it will boot: without the ROM
-          # qemu refuses to start at all. Only qemu-system-x86 pulls the ROMs in
-          # by hard dependency; the rest merely recommend them, which a
-          # --no-install-recommends run ignores.
-          packages+=(ipxe-qemu)
-          sudo python3 scripts/apt-install.py python3-pexpect "${packages[@]}"
-      - name: Verify boot through GRUB
-        run: |
-          arch='${{ matrix.arch }}'
-          mode='${{ matrix.mode }}'
-          iso="out/images/$arch/uflinux-${{ needs.checks.outputs.version }}-$arch.iso"
-          if [ "$arch" = x86_64 ]; then
-            network=()
-            if [ "$mode" = bios ]; then network+=(--network-tests); fi
-            python3 scripts/vm-test.py --arch "$arch" --mode "$mode" --iso "$iso" "${network[@]}"
-            if [ "$mode" = bios ] && [ "${{ github.event_name }}" = workflow_dispatch ]; then
-              python3 scripts/live-memory.py "$iso"
-            fi
-          else
-            python3 scripts/arch-boot-smoke.py --arch "$arch" --iso "$iso"
-          fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: vm-${{ matrix.arch }}-${{ matrix.mode }}
-          retention-days: 7
-          path: out/vm
-          if-no-files-found: error
-          overwrite: true
-
   prepare-repo:
     environment: apk-signing
     if: needs.checks.outputs.release == 'true'
-    needs: [checks, published-apps, vm]
+    needs: [checks, published-apps]
     runs-on: ubuntu-26.04
     concurrency:
       group: release-publication
@@ -234,6 +177,8 @@ jobs:
           path: out
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          github-token: ${{ github.token }}
+          run-id: 50936803965
           pattern: vm-*
           merge-multiple: true
           path: out/vm

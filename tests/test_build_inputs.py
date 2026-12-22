@@ -218,6 +218,15 @@ class PublicationTests(unittest.TestCase):
         info = {"pkgname": "uflinux-installer", "pkgver": "0.3.0-r49"}
         self.assertFalse(publisher.allowed_archive(info, "uflinux-installer-0.3.0-r49.apk"))
 
+    def test_regreet_only_allowed_for_known_rollback_snapshots(self):
+        info = {"pkgname": "uflinux-regreet", "pkgver": "0.2.0-r3"}
+        name = "uflinux-regreet-0.2.0-r3.apk"
+        self.assertFalse(publisher.allowed_archive(info, name))
+        for version in ("0.3.2", "0.3.3"):
+            self.assertTrue(publisher.allowed_archive(info, name, retained_version=version))
+        self.assertFalse(publisher.allowed_archive(info, name, retained_version="0.3.4"))
+        self.assertFalse(publisher.allowed_archive(dict(info, pkgver="0.2.0-r4"), name, retained_version="0.3.3"))
+
     def test_retention_keeps_current_and_two_previous_generations(self):
         packages = {arch: ["uflinux-0.1.0-r0.apk"] for arch in publisher.ARCHES}
         history = [{"version": version, "packages": dict(packages, x86=[], armv7=[])}

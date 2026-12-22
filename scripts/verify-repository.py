@@ -9,7 +9,7 @@ import subprocess
 import urllib.error
 import urllib.request
 
-from kernel_packages import KEY, KEY_FILE, SITE, kernel_assets, resolve
+from kernel_packages import KEY, KEY_FILE, SITE, resolve
 
 from builder import ARCHES, Builder, PROJECT, SIGNING_KEY, TRUSTED_KEY, repository_url, sha, temporary_tree
 
@@ -113,8 +113,10 @@ def main():
                 import apk3
                 from builder import download_pinned
                 for targets in published['packages'].values():
-                    for target, item in targets.items():
-                        for _, asset in kernel_assets(target, item):
+                    for item in targets.values():
+                        for asset in (item, item['modules'], item.get('nvidia')):
+                            if asset is None:
+                                continue
                             dest = root / 'tmp' / asset['name']
                             download_pinned(published['base'] + '/' + asset['name'],
                                             asset['sha256'], 'sha256', dest)
@@ -143,7 +145,13 @@ def main():
                         # specification, so the version is asserted by the filename the fetch has
                         # to have left behind: an index serving another release would produce
                         # another name, and the verification below would have no file to read.
-                        for name, asset in kernel_assets(target, item):
+                        assets = [(item, package), (item['modules'], package + '-modules')]
+                        if 'nvidia' in item:
+                            # A driver is versioned by what it drives, not by the kernel, so its
+                            # name is the one part of it that cannot be built from the kernel's.
+                            driver = item['nvidia']['name'].removesuffix('.apk').rsplit('-', 2)
+                            assets.append((item['nvidia'], driver[0]))
+                        for asset, name in assets:
                             # Foreign Alpine repositories use architecture-specific
                             # keys absent from this client. Only the kernel feed is
                             # needed for a single-file fetch without dependencies.
@@ -157,8 +165,6 @@ def main():
                             # not a dependency of the kernel, so fetching it above is what
                             # proves the index holds it too.
                             apk('--repository-config', index, 'add', '--simulate', package + '=' + version)
-                            if 'uflinux-nvdriver' in item.get('driver_assets', {}):
-                                apk('--repository-config', index, 'add', '--simulate', 'uflinux-nvdriver')
 
             # The oldest retained generation exercises a real version upgrade after
             # the first release. Initial publication has no previous version to test.

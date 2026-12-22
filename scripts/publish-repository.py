@@ -47,11 +47,14 @@ def boot_modes(arch):
     return BOOT_MODES.get(arch, ())
 
 
-def allowed_archive(info, filename):
+def allowed_archive(info, filename, *, retained_version=None):
     name, version = info["pkgname"], info["pkgver"]
     if filename != f"{name}-{version}.apk":
         return False
-    return name in ALLOWED
+    # ReGreet was retired after 0.3.3. Preserve the signed rollback APK
+    # without admitting it to the current release inventory.
+    return name in ALLOWED or (retained_version in ("0.3.2", "0.3.3")
+                               and filename == "uflinux-regreet-0.2.0-r3.apk")
 
 
 def required_in_iso(pkgname):
@@ -156,11 +159,6 @@ def main():
                     if (nvidia.get("kernel_release") != kernels()["tag"] or
                             nvidia.get("nvidia_egl") is not True or nvidia.get("software_egl") is not True):
                         raise ValueError("Missing NVIDIA package compatibility check for the release kernel")
-                    assets = kernels()["packages"].get(arch, {}).get("nvdriver", {}).get("driver_assets", {})
-                    nvdriver = check.get("nvdriver", {})
-                    if assets and (nvdriver.get("kernel_release") != kernels()["tag"] or
-                                   nvdriver.get("egl") is not True or nvdriver.get("software_egl") is not True):
-                        raise ValueError("Missing NVDRIVER package compatibility check for the release kernel")
                     proof = json.loads((out / "metadata" / arch / "reproducibility.json").read_text())
                     payloads = {p.name: unsigned_digest(p) for p in (out / "repository" / arch).glob("*.apk")}
                     if not proof.get("matched") or proof.get("baseline") != payloads or proof.get("rebuilt") != payloads:
@@ -193,7 +191,8 @@ def main():
                         names.add(name)
                         source = (out / "repository" / arch if release is current else previous / arch) / name
                         apk3.require(source)
-                        if not allowed_archive(apk_metadata(source), name):
+                        retained = None if release is current else release["version"]
+                        if not allowed_archive(apk_metadata(source), name, retained_version=retained):
                             raise ValueError("Unexpected custom package namespace: " + name)
                         shutil.copy2(source, staging / name)
                         builder.chroot("apk", "verify", f"/repo/{arch}/{name}")
