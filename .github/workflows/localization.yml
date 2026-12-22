@@ -73,3 +73,12 @@ jobs:
         run: |
           python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" --require-complete \
             --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe --domain uflinux-install
+      - name: Reject a row written in the wrong script
+        run: |
+          # A filled row can still be written in the wrong alphabet, and `msgfmt`, `msgcmp` and the
+          # coverage tool all accept it: a translation platform or a machine pass occasionally
+          # writes one letter of a row from another script, or a whole answer in another language.
+          # 184 rows are known damage this checkout carries, a sixth of them Tibetan, and none of
+          # them is a row a translation round here wrote. The ceiling is a floor on the repair, not
+          # a licence: a round that fixes rows lowers it, and only a new locale raising it is honest.
+          python3 scripts/localization-script-audit.py --max-foreign 184

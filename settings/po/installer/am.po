@@ -1420,9 +1420,6 @@ msgstr "የቅንብሮች አገልግሎት አስቀድሞ እየሰራ ነ�
 msgid "PC setup is not pending"
 msgstr "የPC ዝግጅት በመጠባበቅ ላይ አይደለም"
 
-msgid "Could not read the NVIDIA boot kernel version"
-msgstr "የሞኒተር ፕሮፋይልን ማንበብ አልተቻለም"
-
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
 
@@ -1434,9 +1431,6 @@ msgstr "ልክ ያልሆነ የእቃ አገልግሎት ወይም አድራሻ"
 
 msgid "Invalid initramfs path"
 msgstr "ልክ ያልሆነ የእቃ አገልግሎት ወይም አድራሻ"
-
-msgid "Missing NVIDIA initramfs"
-msgstr "የNVIDIA initramfs ጠፍቷል"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "የNVIDIA የማስጀመሪያ ዝርዝሮችን ማዛወር root ይጠይቃል"
@@ -1662,45 +1656,62 @@ msgstr "ተጠቃሚው ተወግዷል፣ ግን አንዳንድ ፋይሎች �
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux በ"
 
-#~ msgid "Refresh"
-#~ msgstr "እንደገና አዘምን"
+msgid "This setting is unavailable for this device type"
+msgstr "ይህ ቅንብር ለዚህ የመሣሪያ ዓይነት አይገኝም"
 
-#~ msgid "PowerPC requires a PReP boot partition"
-#~ msgstr "PowerPC PReP የቡት ክፍፍል ይፈልጋል"
+msgid "Pointer speed is out of range"
+msgstr "የማመልከቻ ፍጥነት ከክልል ውጭ ነው"
 
-#~ msgid "The drive has no compatible BIOS boot layout"
-#~ msgstr "ድራይቭው ተኳኋኝ BIOS የመጀመሪያ ማስጀመሪያ አቀማመጥ የለውም"
+msgid "Scroll speed is out of range"
+msgstr "የመሸብለል ፍጥነት ከክልል ውጭ ነው"
 
-#~ msgid ""
-#~ "Select separate compatible root and boot partitions on the selected disk"
-#~ msgstr "በተመረጠው ዲስክ ላይ የተለያዩ ተኳኋኝ የሮት እና የቡት ክፍፍሎችን ይምረጡ"
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "የግራፊክስ አሽከርካሪ ማስጀመሪያ ከርነል ስሪት ማንበብ አልተቻለም"
 
-#~ msgid "Select a prepared root partition"
-#~ msgstr "የተዘጋጀ የሮት ክፍፍል ይምረጡ"
+msgid "Missing graphics driver initramfs"
+msgstr "የጠፋ የግራፊክስ አሽከርካሪ initramfs"
 
-#~ msgid "Root filesystem"
-#~ msgstr "የራውት ፋይል ሲስተም"
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "የግራፊክስ አሽከርካሪ መቀያየር የተጫነ x86_64 ስርዓት ይጠይቃል"
 
-#~ msgid "Root and boot"
-#~ msgstr "ሮት እና ቡት"
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ሁሉንም የተገኙ NVIDIA ግራፊክስ ካርዶች አይደግፍም።"
 
-#~ msgid "Root partition"
-#~ msgstr "የሩት ክፍል"
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ለተገኙት NVIDIA ግራፊክስ ካርዶች ሁሉ አልተረጋገጠም።"
 
-#~ msgid "Boot partition"
-#~ msgstr "የቡት ክፍል"
+msgid "The selected graphics driver is temporarily unavailable from the package repository"
+msgstr "የተመረጠው የግራፊክስ አሽከርካሪ ለጊዜው ከጥቅልል መጋዘን አይገኝም"
 
-#~ msgid "Boot files and bootloader sectors may be replaced."
-#~ msgstr "የቡት ፋይሎች እና የቡትሎደር ሴክተሮች ሊተኩ ይችላሉ።"
+msgid "The driver refused the power limit"
+msgstr "አሽከርካሪው የኃይል ገደቡን ውድቅ አደረገው"
 
-#~ msgid "Use prepared partitions"
-#~ msgstr "የተዘጋጁትን ፓርቲሽኖች ተጠቀም"
+msgid "Could not read back the power limit"
+msgstr "የኃይል ገደቡን መልሶ ማንበብ አልተቻለም"
 
-#~ msgid "Type here to test your keyboard"
-#~ msgstr "ኪቦርድህን ለመፈተሽ እዚህ ጽፍ"
+msgid "The hardware did not keep the requested power limit"
+msgstr "ሃርድዌየር የተጠየቀውን የኃይል ገደብ አልጠበቀም"
 
-#~ msgid "Scan for networks"
-#~ msgstr "ለኔትወርኮች ፍለጋ አድርግ"
+msgid "Power limits are busy"
+msgstr "የኃይል ገደቦች ቢዝ ናቸው"
 
-#~ msgid "Power Off"
-#~ msgstr "ማጥፋት"
+msgid "This power limit is no longer available"
+msgstr "ይህ የኃይል ገደብ ወደፊት አይገኝም"
+
+msgid "There is no original power limit to restore"
+msgstr "ለማስገኘት ምንም የመጀመሪያ የኃይል ገደብ የለም"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "የተጠየቀው የኃይል ገደብ ከሚስተካከለው ክልል ውጭ ነው"
+
+msgid "Could not save the original power limit"
+msgstr "የመጀመሪያውን የኃይል ገደብ መጠበቅ አልተቻለም"
+
+msgid "The power management tool failed"
+msgstr "የኃይል አስተዳደሪያው መሣሪያ ወድቋል"
+
+msgid "The power management tool timed out"
+msgstr "የኃይል አስተዳደሪያ መሣሪያ ጊዜ አልቋል"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "ሆ Ryzen SMU አሽከርካሪ አይገኝም"

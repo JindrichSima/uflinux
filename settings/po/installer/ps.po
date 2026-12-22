@@ -1141,7 +1141,7 @@ msgstr "بیټرۍ {percent}٪ · په خاليېدو"
 
 #, rust-format
 msgid "Battery {percent}% · fully charged"
-msgstr "بیټرۍ {percent}٪ · په بشپړ ډول چارҷ شوې"
+msgstr "بیټرۍ {percent}٪ · په بشپړ ډول چارج شوې"
 
 #, rust-format
 msgid "Battery {percent}% · not charging"
@@ -1439,9 +1439,6 @@ msgstr "د تنظیماتو خدمت لا دمخه روان دی"
 msgid "PC setup is not pending"
 msgstr "د PC برابرول ځنډول شوي نه دي"
 
-msgid "Could not read the NVIDIA boot kernel version"
-msgstr "د ښودونکي پروفایل ونه لوستل شو"
-
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "په x86_64 کې د NVIDIA initramfs برابرولو ته root پکار دی"
 
@@ -1453,9 +1450,6 @@ msgstr "د توکي ناسم خدمت یا لار"
 
 msgid "Invalid initramfs path"
 msgstr "د توکي ناسم خدمت یا لار"
-
-msgid "Missing NVIDIA initramfs"
-msgstr "د NVIDIA initramfs نشته"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "د NVIDIA بوټ‌ننوتنو لېږدولو ته root پکار دی"
@@ -1684,46 +1678,62 @@ msgstr "کارونکی ړنګ شو، خو ځینې دوتنې په /home/.uflinu
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux په دې کمپیوټر کې نصب کړئ"
 
-#~ msgid "Refresh"
-#~ msgstr "تازه کړئ"
+msgid "This setting is unavailable for this device type"
+msgstr "دا تنظیم د دې وسیلې ډول لپاره شتون نلري"
 
-#~ msgid "PowerPC requires a PReP boot partition"
-#~ msgstr "PowerPC د PReP بوټ پارټیشن ته اړتیا لري"
+msgid "Pointer speed is out of range"
+msgstr "د اشاره‌ګر چټکتیا له حد بهر ده"
 
-#~ msgid "The drive has no compatible BIOS boot layout"
-#~ msgstr "ډرایو کې د BIOS سره مطابق بوټ جوړښت نشته"
+msgid "Scroll speed is out of range"
+msgstr "د سکرول چټکتیا له حد بهر ده"
 
-#~ msgid ""
-#~ "Select separate compatible root and boot partitions on the selected disk"
-#~ msgstr ""
-#~ "په غوره شوي ډیسک کې جلا، مطابقت لرونکي روټ او بوټ پارټیشنونه غوره کړئ"
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "د گرافیک چلوونکي د بوت کرنل نسخه نه شو لوستل"
 
-#~ msgid "Select a prepared root partition"
-#~ msgstr "چمتو شوی روټ پارټیشن غوره کړئ"
+msgid "Missing graphics driver initramfs"
+msgstr "د گرافیک چلوونکی initramfs ورک شوی"
 
-#~ msgid "Root filesystem"
-#~ msgstr "روټ فایل سیستم"
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "د گرافیک د چلوونکو بدلول د نصب شوي x86_64 سیسټم غواړي"
 
-#~ msgid "Root and boot"
-#~ msgstr "روټ او بوټ"
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA د کشف شویو ټولو NVIDIA گرافیک کارتونه نه پیاوړي کوي"
 
-#~ msgid "Root partition"
-#~ msgstr "د روټ پارټیشن"
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER لا د کشف شویو هر NVIDIA گرافیک کارت لپاره وړ نه دی ګرځیدلی"
 
-#~ msgid "Boot partition"
-#~ msgstr "د بوټ پارټیشن"
+msgid "The selected graphics driver is temporarily unavailable from the package repository"
+msgstr "ټاکلی گرافیک چلوونکی د بستې له زېخ ځایه لنډمهاله شتون نلري"
 
-#~ msgid "Boot files and bootloader sectors may be replaced."
-#~ msgstr "د بوټ فایلونه او د بوټلوډر سیکټرونه کېدای شي بدل شي."
+msgid "The driver refused the power limit"
+msgstr "چلوونکي د ځواک حد رد کړ"
 
-#~ msgid "Use prepared partitions"
-#~ msgstr "چمتو شوې پارټیشنونه وکاروئ"
+msgid "Could not read back the power limit"
+msgstr "د ځواک حد بیا نه شو لوستل"
 
-#~ msgid "Type here to test your keyboard"
-#~ msgstr "دلته لیکنه وکړئ ترڅو خپل کیبورډ وازموئئ"
+msgid "The hardware did not keep the requested power limit"
+msgstr "هاردوییر غوښتل شوی د ځواک حد ونه نیوه"
 
-#~ msgid "Scan for networks"
-#~ msgstr "د شبکو لپاره سکن کول"
+msgid "Power limits are busy"
+msgstr "د ځواک حدونه بوخت دي"
 
-#~ msgid "Power Off"
-#~ msgstr "بند کړئ"
+msgid "This power limit is no longer available"
+msgstr "دا د ځواک حد نور شتون نلري"
+
+msgid "There is no original power limit to restore"
+msgstr "د بېرته راوستلو لپاره اصلي د ځواک حد نشته"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "غوښتل شوی د ځواک د تنظیم وړ حد څخه بهر دی"
+
+msgid "Could not save the original power limit"
+msgstr "اصلي د ځواک حد نه شو خوندي کول"
+
+msgid "The power management tool failed"
+msgstr "د ځواک د مدیریت وسیله ناکامه شوه"
+
+msgid "The power management tool timed out"
+msgstr "د ځواک د مدیریت وسیله وخت پای ته ورسېده"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "د Ryzen SMU چلوونکی شتون نلري"

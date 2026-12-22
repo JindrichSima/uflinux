@@ -1432,9 +1432,6 @@ msgstr "บริการการตั้งค่าทำงานอยู
 msgid "PC setup is not pending"
 msgstr "ไม่มีการตั้งค่าพีซีค้างอยู่"
 
-msgid "Could not read the NVIDIA boot kernel version"
-msgstr "อ่านโปรไฟล์จอภาพไม่ได้"
-
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "การเตรียม initramfs ของ NVIDIA ต้องใช้ root บน x86_64"
 
@@ -1446,9 +1443,6 @@ msgstr "บริการหรือเส้นทางของรายก
 
 msgid "Invalid initramfs path"
 msgstr "บริการหรือเส้นทางของรายการไม่ถูกต้อง"
-
-msgid "Missing NVIDIA initramfs"
-msgstr "ไม่มี initramfs ของ NVIDIA"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "การย้ายรายการบูต NVIDIA ต้องใช้ root"
@@ -1674,45 +1668,62 @@ msgstr "ลบผู้ใช้แล้ว แต่ยังมีไฟล�
 msgid "Install UFlinux on this computer"
 msgstr "ติดตั้ง UFlinux บนคอมพิวเตอร์เครื่องนี้"
 
-#~ msgid "Refresh"
-#~ msgstr "รีเฟรช"
+msgid "This setting is unavailable for this device type"
+msgstr "การตั้งค่านี้ใช้งานไม่ได้กับอุปกรณ์ประเภทนี้"
 
-#~ msgid "PowerPC requires a PReP boot partition"
-#~ msgstr "PowerPC ต้องการพาร์ติชันบูต PReP"
+msgid "Pointer speed is out of range"
+msgstr "ความเร็วตัวชี้ย่านอกขอบเขต"
 
-#~ msgid "The drive has no compatible BIOS boot layout"
-#~ msgstr "ไดรฟ์ไม่มีโครงสร้างการบูต BIOS ที่เข้ากันได้"
+msgid "Scroll speed is out of range"
+msgstr "ความเร็วการเลื่อนย่านอกขอบเขต"
 
-#~ msgid ""
-#~ "Select separate compatible root and boot partitions on the selected disk"
-#~ msgstr "เลือกพาร์ติชันรากและบูตที่เข้ากันได้แยกกันบนดิสก์ที่เลือก"
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "อ่านเวอร์ชันคอร์เนลบูตของไดรเวอร์กราฟิกไม่ได้"
 
-#~ msgid "Select a prepared root partition"
-#~ msgstr "เลือกพาร์ติชันรากที่เตรียมไว้แล้ว"
+msgid "Missing graphics driver initramfs"
+msgstr "ขาด initramfs ของไดรเวอร์กราฟิก"
 
-#~ msgid "Root filesystem"
-#~ msgstr "ระบบไฟล์ราก"
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "การเปลี่ยนไดรเวอร์กราฟิกต้องใช้ระบบ x86_64 ที่ติดตั้งแล้ว"
 
-#~ msgid "Root and boot"
-#~ msgstr "รากและการบูต"
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ไม่รองรับการ์ดกราฟิก NVIDIA ทุกใบที่ตรวจพบ"
 
-#~ msgid "Root partition"
-#~ msgstr "พาร์ทิชันราก"
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ยังไม่ได้รับการรับรองสำหรับการ์ดกราฟิก NVIDIA ทุกใบที่ตรวจพบ"
 
-#~ msgid "Boot partition"
-#~ msgstr "พาร์ทิชันบูต"
+msgid "The selected graphics driver is temporarily unavailable from the package repository"
+msgstr "ไดรเวอร์กราฟิกที่เลือกไม่พร้อมใช้งานชั่วคราวจากที่เก็บแพ็กเกจ"
 
-#~ msgid "Boot files and bootloader sectors may be replaced."
-#~ msgstr "ไฟล์บูตและเซกเตอร์ของโปรแกรมบูตอาจถูกแทนที่"
+msgid "The driver refused the power limit"
+msgstr "ไดรเวอร์ปฏิเสธขีดจำกัดกำลังไฟ"
 
-#~ msgid "Use prepared partitions"
-#~ msgstr "ใช้พาร์ติชันที่เตรียมไว้"
+msgid "Could not read back the power limit"
+msgstr "อ่านขีดจำกัดกำลังไฟย้อนกลับไม่ได้"
 
-#~ msgid "Type here to test your keyboard"
-#~ msgstr "พิมพ์ที่นี่เพื่อทดสอบแป้นพิมพ์ของคุณ"
+msgid "The hardware did not keep the requested power limit"
+msgstr "ฮาร์ดแวร์ไม่คงขีดจำกัดกำลังไฟที่ขอ"
 
-#~ msgid "Scan for networks"
-#~ msgstr "สแกนเครือข่าย"
+msgid "Power limits are busy"
+msgstr "ขีดจำกัดกำลังไฟกำลังถูกใช้งาน"
 
-#~ msgid "Power Off"
-#~ msgstr "ปิดเครื่อง"
+msgid "This power limit is no longer available"
+msgstr "ขีดจำกัดกำลังไฟนี้ไม่พร้อมใช้งานอีกต่อไป"
+
+msgid "There is no original power limit to restore"
+msgstr "ไม่มีขีดจำกัดกำลังไฟเดิมให้คืนค่า"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "ขีดจำกัดกำลังไฟที่อยู่นอกขอบเขตที่ปรับได้"
+
+msgid "Could not save the original power limit"
+msgstr "บันทึกขีดจำกัดกำลังไฟเดิมไม่ได้"
+
+msgid "The power management tool failed"
+msgstr "เครื่องมือจัดการพลังงานล้มเหลว"
+
+msgid "The power management tool timed out"
+msgstr "เครื่องมือจัดการพลังงานหมดเวลา"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "ไดรเวอร์ Ryzen SMU ไม่พร้อมใช้งาน"
