@@ -826,25 +826,29 @@ def main():
                         # Click the first button in the same row, without a global shortcut.
                         click(request, (dialog["x"] + 60, *authenticate[1:]))
                     else:
-                        click(request, entry)
-                        time.sleep(0.5)
+                        # The agent explicitly focuses the password entry. Use
+                        # its default widget just like the greeter and locker.
                         password = "uflinux-test-password"
-                        for character in password:
-                            press_key(request, "minus" if character == "-" else character)
-                            time.sleep(0.1)
-                        # Keep frames containing input out of the uploaded diagnostics.
                         private = (state / "input.ppm").resolve()
-                        for _ in range(20):
-                            time.sleep(0.3)
-                            request("screendump", {"filename": str(private)})
-                            length = masked_length(private.read_bytes(), dialog, entry)
-                            private.unlink()
-                            if length == len(password):
-                                break
-                        else:
-                            # Pixel counts vary with GTK rendering. The grant and policy checks below are definitive.
-                            print(f"GTK field showed {length} marks for {len(password)} characters", flush=True)
-                        click(request, authenticate)
+                        lengths = []
+                        for i, character in enumerate(password, 1):
+                            key = "minus" if character == "-" else character
+                            # Queue both edges together so a stalled runner
+                            # cannot leave the key down past auto-repeat.
+                            request("input-send-event", {"events": [
+                                {"type": "key", "data": {"down": down,
+                                 "key": {"type": "qcode", "data": key}}}
+                                for down in (True, False)]})
+                            for _ in range(5):
+                                time.sleep(0.15)
+                                request("screendump", {"filename": str(private)})
+                                length = masked_length(private.read_bytes(), dialog, entry)
+                                private.unlink()
+                                if length >= i:
+                                    break
+                            lengths.append(length)
+                        print("GTK masked character counts:", lengths, flush=True)
+                        press_key(request, "ret")
                 guest(child, command_line + "check-" + action)
             transfer(child, ROOT / "tests/settings-power-vm.py", "/run/uflinux-settings-power.py")
             power = guest(child, "python3 /run/uflinux-settings-power.py")
