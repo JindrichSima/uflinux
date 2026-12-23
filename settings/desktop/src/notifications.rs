@@ -874,6 +874,7 @@ impl Center {
                 .ellipsize(gtk::pango::EllipsizeMode::End)
                 .selectable(in_history)
                 .build();
+            outer.append(&body);
             if entry.sender == HAPTICS {
                 body.set_lines(-1);
                 body.set_wrap_mode(gtk::pango::WrapMode::WordChar);
@@ -893,10 +894,7 @@ impl Center {
                     };
                     button.set_label(&text);
                 });
-                outer.append(&body);
                 outer.append(&expand);
-            } else {
-                outer.append(&body);
             }
         }
         if let Some(progress) = entry.progress {
@@ -1075,6 +1073,26 @@ fn haptics_notification_lifetime() {
         .build();
     window.present();
     settle(500);
+    fn shows_client(widget: &gtk::Widget, client: &str) -> bool {
+        if widget
+            .downcast_ref::<gtk::Label>()
+            .is_some_and(|label| label.is_mapped() && label.text().as_str() == client)
+        {
+            return true;
+        }
+        let mut next = widget.first_child();
+        while let Some(child) = next {
+            if shows_client(&child, client) {
+                return true;
+            }
+            next = child.next_sibling();
+        }
+        false
+    }
+    assert!(shows_client(
+        history.upcast_ref(),
+        state.client.as_deref().unwrap()
+    ));
     assert_eq!(center.history.borrow().as_ref().unwrap().1.n_items(), 1);
     assert_eq!(center.unread.get(), 0);
 
