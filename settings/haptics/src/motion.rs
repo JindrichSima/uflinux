@@ -57,6 +57,14 @@ fn level(f: &Feature, m: &Mapping, value: f64) -> f64 {
     }
     m.level(value)
 }
+// Match the unsigned hardware command's rounding. A low nonzero UI
+// percentage can still mean motor step zero on a 20-step vibrator.
+fn single_motor_idle(d: &Device, request: &Request) -> bool {
+    let ([f], Request::Output(t)) = (d.outputs.as_slice(), request) else {
+        return false;
+    };
+    f.kind == "Vibrate" && f.min == 0 && f.max > 0 && (t.value * f64::from(f.max)).round() == 0.
+}
 impl Motion {
     pub fn forget(&mut self, id: &DeviceId) {
         self.sweeps.remove(id);
@@ -87,14 +95,14 @@ impl Motion {
             sweeps.retain(|s| s.feature.index != f.index);
         }
         let value = level(f, &d.output_map(f), value);
-        // A zero vibration level is idle on a single-motor peripheral.
-        if d.outputs.len() == 1 && f.kind == "Vibrate" && value == 0. {
+        let request = target(&id, f, value, ms);
+        if single_motor_idle(d, &request) {
             self.forget(&id);
         } else {
             self.expires
                 .insert(id.clone(), now + Duration::from_secs(30));
         }
-        Ok(target(&id, f, value, ms))
+        Ok(request)
     }
     pub fn signal(
         &mut self,
@@ -104,6 +112,11 @@ impl Motion {
         ms: u32,
         now: Instant,
     ) -> Vec<Request> {
+        // An unrelated group signal must not cancel the 30-second deadline
+        // of a manual command on a device with no linked outputs.
+        if !d.outputs.iter().any(|f| d.output_map(f).linked) {
+            return Vec::new();
+        }
         if value == 0. && !g.position {
             return vec![self.stop(d)];
         }
@@ -157,7 +170,7 @@ impl Motion {
         if !sweeps.is_empty() {
             self.sweeps.insert(id.clone(), sweeps);
         }
-        if !out.is_empty() {
+        if out.first().is_some_and(|r| !single_motor_idle(d, r)) {
             self.expires.insert(id, now + Duration::from_secs(30));
         }
         out
@@ -244,6 +257,48 @@ mod tests {
             });
         }
         d
+    }
+    #[test]
+    fn unlinked_group_member_keeps_its_manual_deadline() {
+        let mut d = combo();
+        d.outputs.truncate(1);
+        d.profile
+            .outputs
+            .insert(d.outputs[0].key(), Mapping::default());
+        let mut motion = Motion::default();
+        let start = Instant::now();
+        motion.output(&d, &d.outputs[0], 0.5, 0, start).unwrap();
+        let later = start + Duration::from_secs(10);
+        for value in [0.8, 0.] {
+            assert!(
+                motion
+                    .signal(&d, &Group::default(), value, 0, later)
+                    .is_empty()
+            );
+            assert!(motion.active(&device_id(&d), later));
+        }
+        assert_eq!(
+            motion.tick(start + Duration::from_secs(30)),
+            vec![Request::Stop(device_id(&d))]
+        );
+    }
+    #[test]
+    fn idle_vibration_follows_the_mapped_hardware_step() {
+        let mut d = combo();
+        d.outputs.truncate(1);
+        d.outputs[0].max = 20;
+        let mut motion = Motion::default();
+        let now = Instant::now();
+        for (value, active) in [(0.03, true), (0.02, false), (0.05, true), (0., false)] {
+            motion.output(&d, &d.outputs[0], value, 0, now).unwrap();
+            assert_eq!(motion.active(&device_id(&d), now), active);
+            let group = Group {
+                position: true,
+                ..Default::default()
+            };
+            assert_eq!(motion.signal(&d, &group, value, 0, now).len(), 1);
+            assert_eq!(motion.active(&device_id(&d), now), active);
+        }
     }
     #[test]
     fn mix_and_hotplug() {
