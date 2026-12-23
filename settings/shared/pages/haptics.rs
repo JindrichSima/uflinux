@@ -23,6 +23,36 @@ fn htr(text: &str) -> glib::GString {
         localized
     }
 }
+fn symbol(name: &str, size: i32) -> gtk::Image {
+    let image = gtk::Image::from_icon_name(name);
+    image.set_pixel_size(size);
+    image.set_valign(gtk::Align::Center);
+    image
+}
+fn feature_symbol(f: &Feature) -> &'static str {
+    match f.kind.as_str() {
+        "Vibrate" => "uflinux-haptic-vibration-symbolic",
+        "Rotate" => "uflinux-haptic-rotation-symbolic",
+        "Oscillate" => "uflinux-haptic-stroke-symbolic",
+        "HwPositionWithDuration" | "Position" => "uflinux-haptic-position-symbolic",
+        "Button" | "TouchMode" | "Contact" => "input-touchpad-symbolic",
+        _ => "uflinux-haptic-pulse-symbolic",
+    }
+}
+pub(super) fn device_symbol(d: &Device) -> &'static str {
+    d.outputs
+        .iter()
+        .find(|f| f.kind == "Oscillate" || f.kind == "Rotate")
+        .or_else(|| d.outputs.first())
+        .map_or("uflinux-haptic-pulse-symbolic", feature_symbol)
+}
+fn device_icon(d: &Device) -> gtk::Image {
+    let image = symbol(device_symbol(d), 22);
+    image.add_css_class("device-icon");
+    image.add_css_class("icon-active");
+    image.add_css_class("accent");
+    image
+}
 fn hint(text: &str) -> gtk::Label {
     let label = description(crate::widgets::NO_TEXT);
     label.set_text(&htr(text));
@@ -61,6 +91,127 @@ fn line() -> gtk::Box {
 }
 fn column() -> gtk::Box {
     gtk::Box::new(gtk::Orientation::Vertical, 8)
+}
+fn inset(w: &impl IsA<gtk::Widget>, x: i32, y: i32) {
+    w.set_margin_start(x);
+    w.set_margin_end(x);
+    w.set_margin_top(y);
+    w.set_margin_bottom(y);
+}
+
+// A PreferencesGroup separates non-row children from its boxed list, even
+// interleaving them in a different order. Use actual rows for custom controls.
+fn add_row(group: &adw::PreferencesGroup, content: &gtk::Box) {
+    inset(content, 16, 13);
+    group.add(&super::flyout::compound_row(content));
+}
+fn card(parent: &gtk::Box) -> gtk::Box {
+    let outer = super::flyout::group();
+    let inner = column();
+    inset(&inner, 12, 11);
+    outer.append(&inner);
+    parent.append(&outer);
+    inner
+}
+fn heading(text: &str) -> gtk::Label {
+    let label = gtk::Label::builder()
+        .label(text)
+        .xalign(0.)
+        .hexpand(true)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .build();
+    label.add_css_class("heading");
+    label
+}
+fn icon_button(button: &gtk::Button, name: &str) {
+    let label = button.label().unwrap_or_default();
+    button.set_icon_name(name);
+    button.set_tooltip_text(Some(&label));
+    button.update_property(&[gtk::accessible::Property::Label(&label)]);
+    button.add_css_class("flat");
+}
+fn display_name(app: &App, d: &Device) -> String {
+    super::bluetooth::haptic_name(&app.state.borrow(), d)
+}
+fn info(app: &Rc<App>, d: &Device, compact: bool) -> gtk::Box {
+    let wrap = line();
+    wrap.set_spacing(12);
+    let known = app.state.borrow();
+    let bt = known
+        .bluetooth
+        .devices
+        .iter()
+        .find(|peer| !d.path.is_empty() && peer.path == d.path);
+    let level = d
+        .battery
+        .or_else(|| bt.and_then(|b| b.batteries().first().map(|p| p.percent)));
+    let name = bt
+        .and_then(|b| b.display_name())
+        .filter(|n| n.starts_with("LVS-"));
+    let meta = column();
+    meta.set_spacing(3);
+    if !compact {
+        wrap.append(&device_icon(d));
+        meta.append(&heading(&super::bluetooth::haptic_name(&known, d)));
+    }
+    if let Some(name) = name {
+        let id = caption(name);
+        id.add_css_class(if compact { "heading" } else { "dim-label" });
+        meta.append(&id);
+    }
+    if compact {
+        wrap.append(&device_icon(d));
+        let transport = caption(if bt.is_some() {
+            "Bluetooth LE"
+        } else {
+            &d.name
+        });
+        transport.add_css_class("dim-label");
+        transport.add_css_class("caption");
+        meta.append(&transport);
+    }
+    wrap.append(&meta);
+    if level.is_some() || d.inputs.iter().any(|f| f.kind == "Battery") {
+        let meter = column();
+        meter.set_spacing(6);
+        meter.set_valign(gtk::Align::Center);
+        meter.add_css_class("haptic-meter");
+        let text = line();
+        let symbol = symbol("uflinux-haptic-battery-symbolic", 18);
+        text.append(&symbol);
+        if !compact {
+            let b = gtk::Label::new(Some(&htr("Battery")));
+            b.add_css_class("dim-label");
+            text.append(&b);
+        }
+        let value = gtk::Label::new(Some(&level.map_or_else(|| "—".into(), |v| format!("{v}%"))));
+        value.add_css_class("numeric");
+        value.add_css_class("heading");
+        text.append(&value);
+        meter.append(&text);
+        meter.set_tooltip_text(Some(&htr("Battery")));
+        if let Some(v) = level {
+            let progress = gtk::ProgressBar::new();
+            progress.set_fraction(f64::from(v.min(100)) / 100.);
+            progress.set_widget_name("haptics-charge");
+            progress.update_property(&[gtk::accessible::Property::Label(&htr("Battery"))]);
+            if v <= 10 {
+                meter.add_css_class("critical");
+            } else if v <= 20 {
+                meter.add_css_class("low");
+            }
+            meter.append(&progress);
+        }
+        wrap.append(&meter);
+        if d.inputs.iter().any(|f| f.kind == "Battery") {
+            let id = d.id.clone();
+            let refresh = action(app, "Refresh", move || Command::Battery { id: id.clone() });
+            icon_button(&refresh, "view-refresh-symbolic");
+            wrap.append(&refresh);
+        }
+    }
+    wrap
 }
 fn caption(text: &str) -> gtk::Label {
     let l = gtk::Label::new(Some(text));
@@ -108,13 +259,33 @@ fn mapped(
     parent.append(&body);
     let target = body.downgrade();
     let weak = Rc::downgrade(app);
-    let previous = RefCell::new(None::<State>);
+    let previous = RefCell::new(None);
     app.bind_for(surface, &body, move |s| {
         let state = &s.haptics;
-        if previous.borrow().as_ref() == Some(state) {
+        // The Bluetooth alias and fallback battery can change independently
+        // of the worker. Ignore unrelated radio updates and RSSI churn.
+        let peers = s
+            .bluetooth
+            .devices
+            .iter()
+            .filter(|b| state.devices.iter().any(|d| d.path == b.path))
+            .map(|b| {
+                (
+                    b.path.clone(),
+                    b.name.clone(),
+                    b.alias.clone(),
+                    b.batteries(),
+                )
+            })
+            .collect::<Vec<_>>();
+        if previous
+            .borrow()
+            .as_ref()
+            .is_some_and(|(old, linked)| old == state && linked == &peers)
+        {
             return;
         }
-        previous.replace(Some(state.clone()));
+        previous.replace(Some((state.clone(), peers)));
         if let (Some(app), Some(body)) = (weak.upgrade(), target.upgrade()) {
             clear(&body);
             build(&app, &body, state);
@@ -138,8 +309,10 @@ fn open(app: &Rc<App>) -> gtk::Button {
 pub fn discovery(app: &Rc<App>, parent: &gtk::Box, wired: bool) {
     let exp = gtk::Expander::new(Some(&htr("Connect a haptic device")));
     let content = column();
+    content.set_margin_top(10);
     exp.set_child(Some(&content));
-    parent.append(&exp);
+    let tile = card(parent);
+    tile.append(&exp);
     let buttons = line();
     for (transport, title) in if wired {
         vec![("usb", "Lovense USB"), ("serial", hmark("Serial port"))]
@@ -163,6 +336,14 @@ pub fn discovery(app: &Rc<App>, parent: &gtk::Box, wired: bool) {
         }
         for c in &s.candidates {
             let item = line();
+            item.append(&symbol(
+                if c.serial {
+                    "drive-removable-media-symbolic"
+                } else {
+                    "uflinux-haptic-pulse-symbolic"
+                },
+                18,
+            ));
             item.append(&caption(&c.name));
             let select = c
                 .serial
@@ -188,23 +369,28 @@ pub fn detail(app: &Rc<App>, parent: &gtk::Box, path: &str, surface: Surface) {
     let path = path.to_string();
     mapped(app, parent, surface, move |app, body, s| {
         if let Some(d) = s.devices.iter().find(|d| d.path == path) {
+            body.set_spacing(9);
+            card(body).append(&info(app, d, true));
+            for f in &d.outputs {
+                output(app, &card(body), d, f, true);
+            }
+            if d.inputs.iter().any(Feature::sensor) {
+                readings(app, &card(body), d);
+            }
+            if let Some(group) = &d.profile.group {
+                signal(app, &card(body), group);
+            }
             let top = line();
-            top.append(&open(app));
-            top.append(&stop(app, Some(d.id.clone())));
+            let settings = open(app);
+            settings.set_hexpand(true);
+            top.append(&settings);
+            let halt = stop(app, Some(d.id.clone()));
+            halt.set_hexpand(true);
+            top.append(&halt);
             if s.devices.len() > 1 {
                 top.append(&stop(app, None))
             }
             body.append(&top);
-            if let Some(b) = d.battery {
-                body.append(&caption(&format!("{}  {b}%", htr("Battery"))))
-            }
-            for f in &d.outputs {
-                output(app, body, d, f, true);
-            }
-            readings(app, body, d);
-            if let Some(group) = &d.profile.group {
-                signal(app, body, group);
-            }
         } else if let Some(d) = app
             .state
             .borrow()
@@ -230,16 +416,23 @@ pub fn detail(app: &Rc<App>, parent: &gtk::Box, path: &str, surface: Surface) {
 
 fn signal(app: &Rc<App>, body: &gtk::Box, name: &str) {
     let row = line();
+    row.append(&symbol("uflinux-haptic-group-symbolic", 20));
     row.append(&caption(name));
     row.append(&stop(app, Some(group_id(name))));
     body.append(&row);
-    let name = name.to_owned();
-    scale(app, body, false, move |value| Command::Signal {
-        group: name.clone(),
+    let group = name.to_owned();
+    scale(app, body, name, false, move |value| Command::Signal {
+        group: group.clone(),
         value: value as u8,
     });
 }
-fn scale(app: &Rc<App>, parent: &gtk::Box, signed: bool, op: impl Fn(i16) -> Command + 'static) {
+fn scale(
+    app: &Rc<App>,
+    parent: &gtk::Box,
+    label: &str,
+    signed: bool,
+    op: impl Fn(i16) -> Command + 'static,
+) {
     let s = gtk::Scale::with_range(
         gtk::Orientation::Horizontal,
         if signed { -100. } else { 0. },
@@ -249,18 +442,28 @@ fn scale(app: &Rc<App>, parent: &gtk::Box, signed: bool, op: impl Fn(i16) -> Com
     s.set_value(0.);
     s.set_hexpand(true);
     s.set_digits(0);
-    s.set_draw_value(true);
-    s.set_value_pos(gtk::PositionType::Right);
+    s.set_draw_value(false);
+    s.update_property(&[gtk::accessible::Property::Label(label)]);
+    let row = line();
+    row.add_css_class("haptic-channel");
+    row.append(&s);
+    let percent = gtk::Label::new(Some("0%"));
+    percent.add_css_class("numeric");
+    percent.add_css_class("dim-label");
+    percent.set_width_chars(if signed { 6 } else { 5 });
+    percent.set_xalign(1.);
+    row.append(&percent);
     let weak = Rc::downgrade(app);
     s.connect_value_changed(move |slider| {
+        percent.set_text(&format!("{:.0}%", slider.value()));
         if let Some(app) = weak.upgrade() {
             send(&app, op(slider.value().round() as i16))
         }
     });
-    parent.append(&s);
+    parent.append(&row);
 }
 
-fn feature_name(f: &Feature) -> String {
+fn feature_name(peers: &[Feature], f: &Feature) -> String {
     let name = match f.kind.as_str() {
         "Vibrate" => htr("Vibration"),
         "Rotate" => htr("Rotation"),
@@ -279,24 +482,32 @@ fn feature_name(f: &Feature) -> String {
     };
     // Upstream descriptions are English prose, even in translated sessions.
     // Use a localized control name and stable channel number in both panels.
-    format!("{name} · {}", f.index + 1)
+    if peers.iter().filter(|other| other.kind == f.kind).count() > 1 {
+        format!("{name} · {}", f.index + 1)
+    } else {
+        name.to_string()
+    }
 }
 fn output(app: &Rc<App>, parent: &gtk::Box, d: &Device, f: &Feature, quick: bool) {
-    let heading = line();
-    heading.append(&caption(&feature_name(f)));
+    let heading_row = line();
+    let label = feature_name(&d.outputs, f);
+    let icon = symbol(feature_symbol(f), 20);
+    icon.add_css_class("accent");
+    heading_row.append(&icon);
+    heading_row.append(&heading(&label));
     let duration = f
         .duration
         .map(|(min, max)| spin(min as f64, max.min(60000) as f64, 1000.));
     if let Some(ms) = &duration {
-        heading.append(ms);
-        heading.append(&gtk::Label::new(Some("ms")))
+        heading_row.append(ms);
+        heading_row.append(&gtk::Label::new(Some("ms")))
     }
-    parent.append(&heading);
+    parent.append(&heading_row);
     let id = d.id.clone();
     let generation = d.generation;
     let feature = f.key();
     let reverse = f.max <= 0;
-    scale(app, parent, f.min < 0 && f.max > 0, move |value| {
+    scale(app, parent, &label, f.min < 0 && f.max > 0, move |value| {
         Command::Set {
             id: id.clone(),
             generation,
@@ -323,6 +534,7 @@ fn mapping(app: &Rc<App>, body: &gtk::Box, d: &Device, f: &Feature, input: bool)
         hmark("Output mapping")
     })));
     let box_ = column();
+    box_.set_margin_top(10);
     exp.set_child(Some(&box_));
     body.append(&exp);
     let linked = gtk::CheckButton::with_label(&htr("Follow group and gamepad"));
@@ -378,7 +590,8 @@ fn readings(app: &Rc<App>, parent: &gtk::Box, d: &Device) {
     let mut labels = Vec::new();
     for f in d.inputs.iter().filter(|f| f.sensor()) {
         let r = line();
-        r.append(&caption(&feature_name(f)));
+        r.append(&symbol(feature_symbol(f), 18));
+        r.append(&caption(&feature_name(&d.inputs, f)));
         let v = gtk::Label::new(Some("—"));
         r.append(&v);
         parent.append(&r);
@@ -446,7 +659,8 @@ fn server(app: &Rc<App>, body: &gtk::Box, state: &State) {
     let on = toggle(state.server, app, |enabled| Command::Server { enabled });
     on.set_widget_name("haptics-server");
     let row = setting("Buttplug WebSocket", &on);
-    row.set_subtitle(&format!("ws://127.0.0.1:{PORT}"));
+    row.add_prefix(&symbol("uflinux-haptic-server-symbolic", 22));
+    row.set_subtitle(&format!("ws://localhost:{PORT}"));
     group.add(&row);
     if let Some(client) = &state.client {
         let token = state.token;
@@ -463,6 +677,8 @@ fn server(app: &Rc<App>, body: &gtk::Box, state: &State) {
             },
         );
         let row = setting(client, &deny);
+        row.set_title_lines(0);
+        row.add_prefix(&symbol("applications-internet-symbolic", 20));
         row.set_subtitle(&htr(if state.approved {
             hmark("Connected")
         } else {
@@ -504,7 +720,7 @@ fn groups(app: &Rc<App>, body: &gtk::Box, s: &State) {
     let r = line();
     r.append(&name);
     r.append(&add);
-    group.add(&r);
+    add_row(&group, &r);
     for (name, g) in &s.groups {
         let row = adw::ExpanderRow::builder()
             .title(name)
@@ -514,8 +730,9 @@ fn groups(app: &Rc<App>, body: &gtk::Box, s: &State) {
             .devices
             .iter()
             .filter(|d| d.profile.group.as_ref() == Some(name))
-            .map(|d| d.name.as_str())
+            .map(|d| display_name(app, d))
             .collect::<Vec<_>>();
+        row.add_prefix(&symbol("uflinux-haptic-group-symbolic", 20));
         row.set_subtitle(&devices.join(", "));
         let inner = column();
         if !devices.is_empty() {
@@ -549,7 +766,8 @@ fn groups(app: &Rc<App>, body: &gtk::Box, s: &State) {
             config: None,
         }));
         inner.append(&r);
-        row.add_row(&inner);
+        inset(&inner, 16, 14);
+        row.add_row(&super::flyout::compound_row(&inner));
         group.add(&row);
     }
 }
@@ -574,22 +792,19 @@ fn selected_group(dropdown: &gtk::DropDown, names: &[String]) -> Option<String> 
         .cloned()
 }
 fn device(app: &Rc<App>, body: &gtk::Box, d: &Device, s: &State) {
-    let outer = section(body, &d.name);
+    let outer = section(body, "");
+    let summary = column();
+    let summary_header = info(app, d, false);
+    summary.append(&summary_header);
     let bar = line();
-    if d.inputs.iter().any(|f| f.kind == "Battery") {
-        let charge = d.battery.map_or_else(|| "—".into(), |v| format!("{v}%"));
-        bar.append(&caption(&format!("{}  {charge}", htr("Battery"))));
-        let id = d.id.clone();
-        bar.append(&action(app, "Refresh", move || Command::Battery {
-            id: id.clone(),
-        }));
-    }
+    bar.set_halign(gtk::Align::End);
     let id = d.id.clone();
     bar.append(&action(app, "Disconnect", move || Command::Disconnect {
         id: id.clone(),
     }));
     bar.append(&stop(app, Some(d.id.clone())));
-    outer.add(&bar);
+    summary.append(&bar);
+    add_row(&outer, &summary);
     let (pick, names) = choose_group(s, &d.profile.group, "None");
     let weak = Rc::downgrade(app);
     let id = d.id.clone();
@@ -607,7 +822,9 @@ fn device(app: &Rc<App>, body: &gtk::Box, d: &Device, s: &State) {
             );
         }
     });
-    outer.add(&setting(&htr("Group"), &pick));
+    let row = setting(&htr("Group"), &pick);
+    row.add_prefix(&symbol("uflinux-haptic-group-symbolic", 19));
+    outer.add(&row);
     if d.profile.group.is_none() {
         let id = d.id.clone();
         let p = d.profile.clone();
@@ -618,25 +835,29 @@ fn device(app: &Rc<App>, body: &gtk::Box, d: &Device, s: &State) {
                 ..p.clone()
             },
         });
-        outer.add(&setting(&htr("Virtual controller"), &sw));
+        let row = setting(&htr("Virtual controller"), &sw);
+        row.add_prefix(&symbol("input-gaming-symbolic", 19));
+        outer.add(&row);
     }
     if s.controllers.contains(&d.endpoint()) {
-        outer.add(&hint("Controller connected"))
+        let row = line();
+        row.append(&hint("Controller connected"));
+        add_row(&outer, &row)
     }
     for f in &d.outputs {
         let inner = column();
         output(app, &inner, d, f, false);
-        outer.add(&inner);
+        add_row(&outer, &inner);
     }
     if d.inputs.iter().any(Feature::sensor) {
         let inputs = column();
         inputs.append(&hint("Inputs"));
         readings(app, &inputs, d);
         for f in d.inputs.iter().filter(|f| f.sensor() && !f.button()) {
-            inputs.append(&caption(&feature_name(f)));
+            inputs.append(&caption(&feature_name(&d.inputs, f)));
             mapping(app, &inputs, d, f, true);
         }
-        outer.add(&inputs);
+        add_row(&outer, &inputs);
     }
 }
 
@@ -674,7 +895,9 @@ fn link_controls(app: &Rc<App>, body: &gtk::Box, s: &State) {
     let group = section(body, &htr("Gamepad"));
     let refresh = action(app, "Refresh", || Command::Gamepads {});
     let Some(first) = s.pads.first() else {
-        group.add(&setting(&htr("No gamepad connected"), &refresh));
+        let row = setting(&htr("No gamepad connected"), &refresh);
+        row.add_prefix(&symbol("input-gaming-symbolic", 20));
+        group.add(&row);
         return;
     };
     let config = s.link.clone().unwrap_or_else(|| Link {
@@ -693,7 +916,9 @@ fn link_controls(app: &Rc<App>, body: &gtk::Box, s: &State) {
     let top = line();
     top.append(&select);
     top.append(&refresh);
-    group.add(&top);
+    top.prepend(&symbol("input-gaming-symbolic", 20));
+    select.set_hexpand(true);
+    add_row(&group, &top);
     let mirror = gtk::CheckButton::with_label(&htr("Mirror gamepad vibration"));
     mirror.set_active(config.mirror);
     mirror.set_sensitive(pads[select.selected() as usize].rumble);
@@ -707,10 +932,10 @@ fn link_controls(app: &Rc<App>, body: &gtk::Box, s: &State) {
         }
     });
     let (target, names) = choose_group(s, &config.group, "All connected devices");
-    let r = line();
+    let r = column();
     r.append(&mirror);
     r.append(&target);
-    group.add(&r);
+    add_row(&group, &r);
     let mut routes = vec![];
     for d in &s.devices {
         for f in d.inputs.iter().filter(|f| f.sensor()) {
@@ -740,10 +965,14 @@ fn link_controls(app: &Rc<App>, body: &gtk::Box, s: &State) {
                 }
             });
             let r = line();
-            r.append(&caption(&format!("{}  ·  {}", d.name, feature_name(f))));
+            r.append(&caption(&format!(
+                "{}  ·  {}",
+                display_name(app, d),
+                feature_name(&d.inputs, f)
+            )));
             r.append(&menu);
             r.append(&toggle);
-            group.add(&r);
+            add_row(&group, &r);
             routes.push((d.id.clone(), key, menu, toggle, options));
         }
     }
@@ -780,7 +1009,7 @@ fn link_controls(app: &Rc<App>, body: &gtk::Box, s: &State) {
             row.append(&caption(&htr("Connected")))
         }
     }
-    group.add(&row);
+    add_row(&group, &row);
 }
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
@@ -788,7 +1017,11 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         if !s.visible() {
             return;
         }
+        body.set_spacing(18);
         let top = line();
+        let pulse = symbol("uflinux-haptic-pulse-symbolic", 24);
+        pulse.add_css_class("accent");
+        top.append(&pulse);
         let heading = caption(&htr("Buttplug"));
         heading.add_css_class("title-2");
         top.append(&heading);
@@ -803,10 +1036,126 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             "Set safe limits before use. Outputs expire after 30 seconds without a new command.",
         ));
         server(app, body, s);
-        groups(app, body, s);
-        link_controls(app, body, s);
         for d in &s.devices {
             device(app, body, d, s);
         }
+        groups(app, body, s);
+        link_controls(app, body, s);
     });
+}
+
+/// The resident desktop is present even when Settings has been closed or is
+/// behind the browser. Own a single prompt tied to this exact connection.
+pub(crate) fn sync_approval(app: &Rc<App>, state: &State) {
+    use gtk4_layer_shell::{KeyboardMode, Layer, LayerShell};
+    let pending = state
+        .client
+        .as_ref()
+        .filter(|_| state.visible() && state.server && !state.approved && state.token != 0);
+    if pending.is_some()
+        && app
+            .haptics_prompt
+            .borrow()
+            .as_ref()
+            .is_some_and(|(token, _)| *token == state.token)
+    {
+        return;
+    }
+    let old = app.haptics_prompt.take();
+    if let Some((_, window)) = old {
+        window.destroy();
+    }
+    let Some(client) = pending else { return };
+    let token = state.token;
+    let window = gtk::ApplicationWindow::builder()
+        .application(&app.application)
+        .title(htr("Buttplug"))
+        .default_width(390)
+        .decorated(false)
+        .resizable(false)
+        .build();
+    window.add_css_class("haptic-prompt");
+    if std::env::var_os("WAYLAND_DISPLAY").is_some() && gtk4_layer_shell::is_supported() {
+        window.init_layer_shell();
+        window.set_layer(Layer::Overlay);
+        window.set_namespace(Some("uflinux-haptics-approval"));
+        window.set_keyboard_mode(KeyboardMode::OnDemand);
+    }
+    let body = column();
+    body.set_spacing(14);
+    inset(&body, 22, 22);
+    let header = line();
+    let icon = symbol("uflinux-haptic-server-symbolic", 22);
+    icon.add_css_class("accent");
+    header.append(&icon);
+    let title = caption(&htr("Buttplug"));
+    title.add_css_class("heading");
+    header.append(&title);
+    body.append(&header);
+    let question = gtk::Label::builder()
+        .label(htr("Allow this application to control devices?"))
+        .wrap(true)
+        .max_width_chars(32)
+        .xalign(0.)
+        .css_classes(["title-3"])
+        .build();
+    body.append(&question);
+    let name = gtk::Label::builder()
+        .label(client)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .max_width_chars(34)
+        .xalign(0.)
+        .build();
+    name.set_widget_name("haptics-client");
+    body.append(&name);
+    let buttons = line();
+    buttons.set_homogeneous(true);
+    let deny = action(app, "Deny", move || Command::Approve {
+        token,
+        allow: false,
+    });
+    deny.set_widget_name("haptics-deny");
+    let allow = action(app, "Allow", move || Command::Approve {
+        token,
+        allow: true,
+    });
+    allow.set_widget_name("haptics-allow");
+    allow.add_css_class("suggested-action");
+    buttons.append(&deny);
+    buttons.append(&allow);
+    body.append(&buttons);
+    window.set_child(Some(&body));
+    let weak = Rc::downgrade(app);
+    window.connect_close_request(move |_| {
+        if let Some(app) = weak.upgrade() {
+            let pending =
+                app.state.borrow().haptics.token == token && !app.state.borrow().haptics.approved;
+            if pending {
+                send(
+                    &app,
+                    Command::Approve {
+                        token,
+                        allow: false,
+                    },
+                );
+            }
+        }
+        glib::Propagation::Proceed
+    });
+    let keys = gtk::EventControllerKey::new();
+    let cancel = deny.downgrade();
+    keys.connect_key_pressed(move |_, key, _, _| {
+        if key == gtk::gdk::Key::Escape
+            && let Some(button) = cancel.upgrade()
+        {
+            button.emit_clicked();
+            return glib::Propagation::Stop;
+        }
+        glib::Propagation::Proceed
+    });
+    window.add_controller(keys);
+    app.haptics_prompt.replace(Some((token, window.clone())));
+    window.present();
+    deny.grab_focus();
 }

@@ -2,7 +2,7 @@ mod audio;
 pub mod bluetooth;
 mod displays;
 mod flyout;
-mod haptics;
+pub(crate) mod haptics;
 pub(crate) use flyout::{panel_height, scroll as quick_scroll};
 mod network;
 pub(crate) mod network_addresses;

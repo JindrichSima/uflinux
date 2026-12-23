@@ -71,6 +71,7 @@ pub struct App {
     auth_id: Cell<u64>,
     pub quick_auth: RefCell<Option<gtk::Box>>,
     pub auth_window: RefCell<Option<widgets::Dialog>>,
+    pub(crate) haptics_prompt: RefCell<Option<(u64, gtk::ApplicationWindow)>>,
     activation: Cell<Instant>,
     first_frame: Cell<bool>,
     loaded: Cell<bool>,
@@ -242,6 +243,7 @@ pub fn run() {
             auth_id: Cell::new(0),
             quick_auth: RefCell::new(None),
             auth_window: RefCell::new(None),
+            haptics_prompt: RefCell::new(None),
             activation: Cell::new(began),
             first_frame: Cell::new(true),
             loaded: Cell::new(false),
@@ -412,6 +414,7 @@ impl App {
             auth_id: Cell::new(0),
             quick_auth: RefCell::new(None),
             auth_window: RefCell::new(None),
+            haptics_prompt: RefCell::new(None),
             activation: Cell::new(began),
             first_frame: Cell::new(true),
             loaded: Cell::new(false),
@@ -641,6 +644,9 @@ impl App {
         self.chrome_bindings.borrow_mut().extend(chrome);
         self.refresh_quick_bindings(state);
         self.error(state.error.as_deref().unwrap_or_default());
+        if self.desktop_mode {
+            pages::haptics::sync_approval(self, &state.haptics);
+        }
         if state.network.authentication.is_some() {
             // Answering the request can require polkit, so the agent has to be
             // registered before the passphrase is submitted.

@@ -287,11 +287,8 @@ impl DeviceRow {
             .is_none_or(|old| old.0 != key.0 || old.1 != key.1)
         {
             if let Some(h) = haptic {
-                if let Some(icon) = super::super::haptics::device_icon(h).gicon() {
-                    self.icon.set_from_gicon(&icon);
-                } else {
-                    self.icon.set_icon_name(Some("input-gaming-symbolic"));
-                }
+                self.icon
+                    .set_icon_name(Some(super::super::haptics::device_symbol(h)));
                 self.icon.add_css_class("accent");
             } else {
                 self.icon.remove_css_class("accent");
