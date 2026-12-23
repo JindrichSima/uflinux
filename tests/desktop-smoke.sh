@@ -5,7 +5,7 @@ unset UFLINUX_WALLPAPER_RENDERER
 if [ "${UFLINUX_TEST_BUS:-}" != 1 ]; then
 	exec dbus-run-session -- env UFLINUX_TEST_BUS=1 sh -x "$0"
 fi
-# Exercise the same POSIX shared memory path as grim under the smoke UID.
+# Exercise POSIX shared memory under the smoke UID.
 python3 - <<'PYSHM'
 import mmap
 from multiprocessing.shared_memory import SharedMemory
@@ -28,16 +28,14 @@ export GSK_RENDERER=cairo
 export UFLINUX_PREVIEW_LOW_MEMORY=1
 # The private session has no input method daemon for the keyboard compose test.
 export GTK_IM_MODULE=gtk-im-context-simple
-export UFLINUX_PILA_DEFAULTS=/etc/xdg/pila/uflinux.toml
 results=/tmp/uflinux-smoke-results
-mkdir -p "$results" "$XDG_CONFIG_HOME/pila"
-printf '[xwayland]\nenabled=false\n' >"$XDG_CONFIG_HOME/pila/config.toml"
+mkdir -p "$results"
 pids=""
 cleanup() {
 	status=$?
 	trap - EXIT HUP INT TERM
 	if [ "$status" -ne 0 ]; then
-		for log in "$results/desktop.log" "$results/pila.log"; do
+		for log in "$results/desktop.log" "$results/compositor.log"; do
 			if [ -f "$log" ]; then
 				printf '\n--- %s ---\n' "$log" >&2
 				tail -80 "$log" >&2 || :
@@ -92,19 +90,19 @@ popup_shown() {
 	done
 	return 1
 }
-# shellcheck source=aports/pila/headless.sh
-. /usr/libexec/pila-headless.sh
-pila_headless_start "$XDG_CONFIG_HOME/pila/config.toml" "$results/pila.log"
+# shellcheck source=aports/uflinux-compositor/headless.sh
+. /usr/libexec/uflinux-headless.sh
+uflinux_headless_start 1920x1080@60 "$results/compositor.log"
 pids="$pids $compositor"
 # D-Bus activates a desktop from the environment the session bus saved, not this
 # shell's. Without this a desktop that has to activate itself, because the
 # resident one is gone or not registered yet, opens with no display and the
 # client ends up running a whole second shell in the foreground.
-dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_SESSION_TYPE UFLINUX_COMPOSITOR_PID PILA_SOCKET GSK_RENDERER UFLINUX_PREVIEW_LOW_MEMORY XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_SESSION_TYPE UFLINUX_COMPOSITOR_PID UFLINUX_COMPOSITOR GSK_RENDERER UFLINUX_PREVIEW_LOW_MEMORY XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
 wayland-info > "$results/wayland.txt"
-grep -q zwlr_foreign_toplevel_manager_v1 "$results/wayland.txt"
+grep -q xdg_wm_base "$results/wayland.txt"
 # Start PipeWire before anything can D-Bus-activate the portals.
-# Pila publishes its own ScreenCast, Screenshot and GlobalShortcuts portals.
+# GNOME handles ScreenCast. The desktop handles screenshots and global shortcuts.
 # Alpine 3.25 removed the pipewire-launcher shim that stood here, so this starts
 # what the session's own autostart starts: the server, then the policy, then the
 # PulseAudio endpoint.
@@ -232,7 +230,7 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
                 --method org.uflinux.MissionCenter.Telemetry1.NetworkTotals 2>&1 || :
         } > "$results/mission-center-telemetry.txt"
     fi
-    # Wait until xdg-desktop-portal discovers the Pila backend.
+    # Wait until xdg-desktop-portal discovers the GNOME backend.
     screencast_ready=0
     for _attempt in $(seq 1 30); do
         if gdbus call --session --dest org.freedesktop.portal.Desktop \
@@ -246,7 +244,7 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
         echo 'ScreenCast portal interface was never exported' >&2
         exit 1
     fi
-    for backend in uflinux pila; do
+    for backend in uflinux gnome; do
         backend_ready=0
         for _attempt in $(seq 1 30); do
             if gdbus call --session --dest org.freedesktop.DBus \
@@ -264,13 +262,13 @@ fi
 ptyxis --standalone --title=UFLinux-Smoke -x 'sleep 600' > "$results/ptyxis.log" 2>&1 &
 terminal=$!; pids="$pids $terminal"
 for _attempt in $(seq 1 60); do
-	pila msg --json windows > "$results/toplevels.txt"
+	python3 "$(dirname "$0")/compositor_control.py" windows > "$results/toplevels.txt"
 	grep -q org.gnome.Ptyxis "$results/toplevels.txt" && break
 	sleep 1
 done
 grep -q org.gnome.Ptyxis "$results/toplevels.txt"
-python3 "$(dirname "$0")/pila_control.py" minimize org.gnome.Ptyxis
-python3 "$(dirname "$0")/pila_control.py" focus org.gnome.Ptyxis
+python3 "$(dirname "$0")/compositor_control.py" minimize org.gnome.Ptyxis
+python3 "$(dirname "$0")/compositor_control.py" focus org.gnome.Ptyxis
 if [ "$(uname -m)" = x86_64 ]; then
     python3 /project/tests/desktop-tiling.py
 fi
@@ -282,7 +280,7 @@ kill -0 "$terminal"
 background_ready=0
 for _attempt in $(seq 1 60); do
 	alive "$panel" 'Resident desktop' "$results/desktop.log"
-	if uflinux-desktop --status | python3 -c 'import json,sys; b=json.load(sys.stdin).get("background") or {}; entry=next((e for e in b.get("outputs",[]) if e["output"]=="HEADLESS-1"),{}); sys.exit(0 if entry.get("file")=="/usr/share/backgrounds/uflinux/Dark_Ivy.jpg" and entry.get("fit")=="fill" and entry.get("renderer")=="pila" and not b.get("failed") else 1)'; then
+	if uflinux-desktop --status | python3 -c 'import json,sys; b=json.load(sys.stdin).get("background") or {}; entry=next((e for e in b.get("outputs",[]) if e["output"]=="Meta-0"),{}); sys.exit(0 if entry.get("file")=="/usr/share/backgrounds/uflinux/Dark_Ivy.jpg" and entry.get("fit")=="fill" and entry.get("renderer")=="mutter" and not b.get("failed") else 1)'; then
 		background_ready=1
 		break
 	fi
@@ -297,12 +295,12 @@ notify-send --expire-time=3000 UFLinux 'Desktop validation passed'
 python3 /project/tests/desktop-notifications-protocol.py
 for menu_name in network sound power; do
     alive "$panel" 'Resident desktop' "$results/desktop.log"
-    uflinux-desktop --panel "$menu_name" --output HEADLESS-1
+    uflinux-desktop --panel "$menu_name" --output Meta-0
     popup_shown "$menu_name"
     uflinux-desktop --hide
 done
 alive "$panel" 'Resident desktop' "$results/desktop.log"
-uflinux-desktop --start-menu --output HEADLESS-1
+uflinux-desktop --start-menu --output Meta-0
 popup_shown start
 uflinux-desktop --hide
 UFLINUX_DESKTOP_PID=$panel UFLINUX_DESKTOP_LOG=$results/desktop.log \
@@ -312,6 +310,6 @@ if grep -Eiq 'panicked at|thread.*panicked|CRITICAL|assertion.*failed' "$results
     cat "$results/desktop.log" >&2
     exit 1
 fi
-grim "$results/desktop.png"
+python3 "$(dirname "$0")/compositor_control.py" screenshot "$results/desktop.png"
 ps -o pid,rss,args -p "$compositor","$panel","$terminal" > "$results/memory.txt"
 printf '%s\n' 'headless compositor, configuration, panel, terminal, toplevel controls, missing battery, audio volume changes and the notification service passed' > "$results/result.txt"

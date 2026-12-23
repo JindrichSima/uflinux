@@ -67,7 +67,7 @@ else:
         raise SystemExit("config/sources.lock.json does not pin apps.repository_key_sha256") from error
     notes = Path("out/release-notes.md")
     notes.write_text(
-        f"UFLinux {args.version}, based on Alpine {LOCK['alpine']['version']}, with Pila and UFLinux Desktop.\n\n"
+        f"UFLinux {args.version}, based on Alpine {LOCK['alpine']['version']}, with UFlinux Compositor and UFLinux Desktop.\n\n"
         "**Package upgrade required for existing installations.** UFLinux packages and indexes "
         "use APKv3 with Zstandard level 9 and a new shared P-384 key. Follow the "
         f"[verified bootstrap guide](https://github.com/{repository}/blob/{tag}/docs/apkv3.md) "

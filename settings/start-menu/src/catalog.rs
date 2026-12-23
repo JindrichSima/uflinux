@@ -4,12 +4,35 @@ use gio::prelude::*;
 #[path = "metadata.rs"]
 mod metadata;
 
-use std::sync::Arc;
+use std::{path::Path, sync::Arc};
 pub use uflinux_desktop::taskbar::Application as Entry;
 #[derive(Default)]
 pub struct Catalog {
     pub entries: Vec<Arc<Entry>>,
     pub favorites: Vec<Arc<Entry>>,
+    by_path: Vec<usize>,
+}
+
+impl Catalog {
+    fn new(entries: Vec<Arc<Entry>>, favorites: Vec<Arc<Entry>>) -> Self {
+        // Build on the catalog worker. Keep one index per entry, without
+        // duplicating paths or changing the display order of applications.
+        let mut by_path: Vec<_> = (0..entries.len()).collect();
+        by_path.sort_unstable_by_key(|&i| (&entries[i].path, i));
+        Self {
+            entries,
+            favorites,
+            by_path,
+        }
+    }
+
+    pub fn find_path(&self, path: &Path) -> Option<&Arc<Entry>> {
+        let first = self
+            .by_path
+            .partition_point(|&i| self.entries[i].path.as_deref() < Some(path));
+        let entry = &self.entries[*self.by_path.get(first)?];
+        (entry.path.as_deref() == Some(path)).then_some(entry)
+    }
 }
 fn entry(info: &gio::AppInfo) -> Option<Entry> {
     let id = info.id()?.to_string();
@@ -87,5 +110,32 @@ pub fn load() -> Catalog {
             );
         }
     }
-    Catalog { entries, favorites }
+    Catalog::new(entries, favorites)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn path_lookup_preserves_display_order_and_first_match() {
+        let entries = [Some("/z"), None, Some("/a"), Some("/z")]
+            .into_iter()
+            .map(|path| {
+                Arc::new(Entry {
+                    path: path.map(Into::into),
+                    ..Entry::default()
+                })
+            })
+            .collect();
+        let catalog = Catalog::new(entries, Vec::new());
+        for (path, i) in [("/z", 0), ("/a", 2)] {
+            assert!(Arc::ptr_eq(
+                catalog.find_path(Path::new(path)).unwrap(),
+                &catalog.entries[i]
+            ));
+        }
+        assert!(catalog.find_path(Path::new("/b")).is_none());
+        assert!(catalog.find_path(Path::new("/zz")).is_none());
+    }
 }

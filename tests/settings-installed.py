@@ -254,7 +254,7 @@ run('uflinux-settingsctl', 'volume', '-5')
 run('uflinux-settingsctl', 'mute')
 run('uflinux-settingsctl', 'mute')
 assert state()['audio']['available']
-assert list(processes('pila')) and desktop_pid() == desktop
+assert list(processes('uflinux-compositor')) and desktop_pid() == desktop
 messages = subprocess.check_output(['dmesg'], text=True)
 assert 'Out of memory' not in messages and 'Killed process' not in messages
 swaps = [line.split() for line in Path('/proc/swaps').read_text().splitlines()[1:]]

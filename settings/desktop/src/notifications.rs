@@ -634,7 +634,9 @@ impl Center {
             })
             .collect::<Vec<_>>();
         let window = self.window.borrow_mut().take();
-        if entries.is_empty() || !gtk4_layer_shell::is_supported() {
+        if entries.is_empty()
+            || (!gtk4_layer_shell::is_supported() && !uflinux_settings_daemon::compositor::active())
+        {
             if let Some(window) = window {
                 window.destroy();
             }
@@ -647,15 +649,17 @@ impl Center {
                 .decorated(false)
                 .resizable(false)
                 .build();
-            window.init_layer_shell();
-            window.set_namespace(Some("uflinux-notifications"));
-            window.set_layer(Layer::Overlay);
-            window.set_keyboard_mode(KeyboardMode::None);
-            window.set_anchor(Edge::Bottom, true);
-            window.set_anchor(Edge::Right, true);
-            window.set_margin(Edge::Bottom, 12);
-            window.set_margin(Edge::Right, 12);
-            window.set_exclusive_zone(0);
+            if gtk4_layer_shell::is_supported() {
+                window.init_layer_shell();
+                window.set_namespace(Some("uflinux-notifications"));
+                window.set_layer(Layer::Overlay);
+                window.set_keyboard_mode(KeyboardMode::None);
+                window.set_anchor(Edge::Bottom, true);
+                window.set_anchor(Edge::Right, true);
+                window.set_margin(Edge::Bottom, crate::popup::PANEL_GAP);
+                window.set_margin(Edge::Right, 12);
+                window.set_exclusive_zone(0);
+            }
             window.add_css_class("uflinux-notification-window");
             window
         });
@@ -673,7 +677,14 @@ impl Center {
             window.destroy();
             return;
         };
-        window.set_monitor(Some(&monitor));
+        if gtk4_layer_shell::is_supported() {
+            window.set_monitor(Some(&monitor));
+        } else {
+            window.set_title(Some(&format!(
+                "uflinux:banner:{}",
+                monitor.connector().unwrap_or_default()
+            )));
+        }
         let root = gtk::Box::new(gtk::Orientation::Vertical, 8);
         root.set_width_request(350);
         for entry in entries.iter().rev() {

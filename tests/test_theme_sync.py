@@ -26,7 +26,7 @@ class ThemeSync(unittest.TestCase):
                 result = subprocess.run(['sh', SCRIPT, scheme], env=env, timeout=5)
                 self.assertEqual(result.returncode, expected)
 
-            override = root / 'pila/uflinux-theme.toml'
+            override = root / 'uflinux/uflinux-theme.toml'
             run('prefer-dark', 0)
             self.assertIn('#303030', override.read_text())
             mtime = override.stat().st_mtime_ns

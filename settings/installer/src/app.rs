@@ -1,4 +1,4 @@
-//! Settings Network page host for the self-contained Cage sessions.
+//! Settings Network page host for the self-contained kiosk sessions.
 use crate::{Ui, Update, connectivity::Link, network_page, widgets};
 use adw::prelude::*;
 use gtk::{gio, glib};

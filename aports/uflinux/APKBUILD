@@ -1,8 +1,8 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=106
-pkgdesc="Minimal Alpine desktop with Pila"
+pkgrel=112
+pkgdesc="Minimal Alpine desktop with UFlinux Compositor"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="all"
 license="GPL-3.0-only"
@@ -24,9 +24,9 @@ source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
 	uflinux-motd.initd fastfetch-motd.jsonc leaf-ubuntu-mono.txt
 	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-storage storage-monitor.c uflinux-plymouth.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-rv2-graphics uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync
-	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE pila.toml
+	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
-	pila-portals.conf greetd-installed.toml greetd-live.toml greetd.pam
+	uflinux-portals.conf greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux-2026.ec384.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules uflinux-device-names.awk
 	UbuntuSans.ttf::https://raw.githubusercontent.com/canonical/Ubuntu-Sans-fonts/9554af00fb9d438a12c916df8451c10dcedc9b7e/fonts/variable/UbuntuSans%5Bwdth%2Cwght%5D.ttf
@@ -154,14 +154,7 @@ package() {
 	install -Dm644 "$backgrounds/COPYING_CCBYSA3" "$pkgdir/usr/share/licenses/uflinux-defaults/backgrounds-COPYING_CCBYSA3"
 	install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/uflinux-defaults/GPL-3.0"
 	install -Dm644 "$srcdir/artwork-NOTICE" "$pkgdir/usr/share/licenses/uflinux-defaults/artwork-NOTICE"
-	install -Dm644 "$srcdir/pila.toml" "$pkgdir/etc/xdg/pila/uflinux.toml"
-	if [ "$CARCH" = riscv64 ]; then
-		{
-			printf '%s\n' 'render-gpu = "/dev/dri/by-path/platform-7f700000.framebuffer-card"'
-			cat "$srcdir/pila.toml"
-		} > "$pkgdir/etc/xdg/pila/uflinux-rv2.toml"
-	fi
-	install -Dm644 "$srcdir/pila-portals.conf" "$pkgdir/etc/xdg/xdg-desktop-portal/pila-portals.conf"
+	install -Dm644 "$srcdir/uflinux-portals.conf" "$pkgdir/etc/xdg/xdg-desktop-portal/uflinux-portals.conf"
 	# The Firefox defaults go under both trees: an image installs firefox-esr,
 	# while anyone who later installs Alpine's firefox gets the same defaults.
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox/browser/defaults/preferences/uflinux.js"
@@ -229,10 +222,12 @@ mono() {
 }
 
 defaults() {
-	pkgdesc="UFlinux Pila desktop defaults"
+	pkgdesc="UFlinux desktop defaults"
 	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC0-1.0 AND CC-BY-4.0 AND LicenseRef-Ubuntu-Font-1.0"
 	depends="font-ubuntu-sans-variable=$pkgver-r$pkgrel font-ubuntu-sans-mono-variable=$pkgver-r$pkgrel
 		font-nerd-fonts-symbols font-noto font-noto-cjk font-noto-emoji font-noto-symbols
+		font-cantarell font-carlito font-dejavu font-eb-garamond font-jetbrains-mono-vf font-liberation
+		font-noto-hebrew font-noto-naskh-arabic font-noto-thai
 		shared-mime-info adw-gtk3 adwaita-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel
 		fastfetch openrc"
 	# Papirus alone has more entries than the live tmpfs has inodes on an
@@ -275,17 +270,17 @@ desktop() {
 	# transaction then needs both.
 	depends="desktop-file-utils uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel python3
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak pila>=0.15.0-r13 libnotify uflinux-desktop>=0.1.0-r92 uflinux-settings uflinux-screencapture gpu-screen-recorder
-		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak libnotify uflinux-desktop>=0.1.0-r100 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		xdg-desktop-portal xdg-desktop-portal-gnome ptyxis loupe htop gnome-text-editor amberol papers
 		snapshot gnome-calculator gnome-characters gnome-font-viewer
 		fragments celluloid gnome-disk-utility file-roller
 		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
 		xfsprogs btrfs-progs cryptsetup smartmontools
 		eudev eudev-openrc uflinux-hwdb=$pkgver-r$pkgrel elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
-		greetd greetd-openrc uflinux-lockscreen cage polkit-elogind polkit-elogind-libs
+		greetd greetd-openrc uflinux-lockscreen uflinux-compositor polkit-elogind polkit-elogind-libs
 		connman=2.0-r8 connman-openrc=2.0-r8 connman-vpn=2.0-r8 connman-vpn-openrc=2.0-r8
 		bluez bluez-openrc bluez-deprecated bluez-obexd pipewire-spa-bluez iwd iwd-openrc busybox-openrc tzdata wireguard-tools
-		pipewire pipewire-tools pipewire-pulse wireplumber wireplumber-logind upower simp1e-cursors-adw-dark
+		pipewire pipewire-tools pipewire-pulse gst-plugin-pipewire gstreamer-tools gst-plugins-base wireplumber wireplumber-logind upower simp1e-cursors-adw-dark
 		mesa-dri-gallium mesa-va-gallium libva-utils doas sudo"
 	# Hardware video encoding for gpu-screen-recorder needs a VA-API driver for
 	# the GPU; without one, recording fails with "no video codec available".
@@ -301,7 +296,7 @@ desktop() {
 	esac
 	depends="$depends $vaapi_drivers"
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
-	depends="$depends uflinux-files>=0.1.0-r48 uflinux-files-desktop>=0.1.0-r48 uflinux-files-searchd uflinux-software>=0.1.0-r21
+	depends="$depends uflinux-files>=0.1.0-r53 uflinux-files-desktop>=0.1.0-r53 uflinux-files-searchd uflinux-software>=0.1.0-r30
 		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -311,7 +306,7 @@ desktop() {
 	# the binaries until the user enables the service in Settings, and
 	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder as a separate
 	# package so that a system that never enables RDP can drop it.
-	depends="$depends uflinux-rds>=0.1.0-r20 uflinux-rds-vaapi uflinux-rds-moonlight>=2026.12-r6"
+	depends="$depends uflinux-rds>=0.1.0-r23 uflinux-rds-vaapi uflinux-rds-moonlight>=2026.12-r6"
 	# Printing and scanning (CUPS + SANE). Everything is installed but inert:
 	# cupsd and avahi-daemon are in no runlevel and the Document Scanner stays
 	# hidden until the "Enable printing" toggle in Settings turns the stack on.
@@ -329,7 +324,7 @@ live() {
 	pkgdesc="Ephemeral UFlinux live session setup; never install on disk"
 	depends="uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		greetd greetd-openrc uflinux-lockscreen eudev eudev-openrc uflinux-hwdb=$pkgver-r$pkgrel elogind elogind-openrc dbus dbus-openrc connman connman-openrc iwd iwd-openrc
-		mesa-dri-gallium uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r76 cage uflinux-setup-cage>=0.3.1-r0 dbus-x11"
+		mesa-dri-gallium uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r76 uflinux-compositor dbus-x11"
 	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console usr/libexec/uflinux-live-session
 }
 
@@ -426,41 +421,40 @@ b5af280d82e376cfd2ac743f89ace033c68f1c8e18c2769faf85c0ba313e0504577947b42be7e633
 01eba81eb3f11eb87fda6069c6005b1124b00449cd6e4008bf8e44bb493ee1de83bca84e86759879b78a822e4a7a5ddab208c24db926297d2ea64abdc4e56947  uflinux-splash.initd
 7059ae90b1368d64aecd3fe9692f8a0f43328da44806d2572e67a1845ecb9d6ab6dbd02cab526393263115a7c61deaf72b749ff20a8e404abc1a48476d50fd03  uflinux-splash-stop.initd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
-398505c82eb2f3125953e485a5f71583b517904ebfc008c0ec29c10d188ba9e978334c6279e3d9acfb82cdfbf31d6e9c9c56f600cd62fa2d9dbbe3e3d7c94480  uflinux-session
-422c258a6b4fcf32ce57ae807e23f028abd750b634fd94416a3c54425fdd0f4917f5b545c26b4b10920f4323542c76fdb26cd9f169cbe9ac7498eb5d6897ea7c  uflinux-compositor
-f152d2f7a1fb5e7a2ae16931416a0ff32511cc93fb60bd86df260db0f79966a3a7fa549cff38751b333ac3d7a486bfa481291bb27ec98caef1dbd846a83eece5  uflinux-rv2-graphics
+3558b3d5aa5273c28943f64cb9407ddc80b32d74971fa952cd84edc4c92324a201faaf2fda355afd18d8bc0facd5e3f795fede930ead598117953aafc374c4cc  uflinux-session
+7958fbad07d9df472c8f946303bdd9e666d101366c42ea61f9558ff42ac78c42edec013843e8e7bcf189922196b0de26a9926a52386a2e21693854e00c2de91e  uflinux-compositor
+754114aa698cc0da9f75ed11d8b3941dc319a0a933f028174e0e6c56a9771903ecf930bbe3d2133060984a6d1213c6a32aba7f5512505da92cd5c13efb1c0e95  uflinux-rv2-graphics
 6f63af7e1354355c53e4ed1719e7f863aea26a1c62c67d4576331adeb68ee663967746a0594b3dd192955e6933782bd7093b73f2a4f1bb8502d0403a864276b7  uflinux-prompt.sh
-1ca03ccb1ec4f73b9ed3f2b5939239f729cda5df5348b132858e3363abf901a48cff059273db3030c9eb74bce96ee2dca668374dd05af16301e6bd93225af641  uflinux-autostart
+e47becd6122373e668a248cb34c09da3ed70841af746108df21c2d3c948791ff646c55bbcef02103361a085b8f0a0b544b8aa72762149180daa2e38916f6dfec  uflinux-autostart
 95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
-e73d65b87c124d97284527af3b932b5cd7fa8f7dc2c656d636e4a5b8b7507102f3ba2664ed852ff9630a051a26fcd0ba42e81a7477df709a2c36ba00ab7610ce  uflinux-lock
+4b9072e214164c7a320223671aa612684776e3cb72a45d1efd5b4166a21d365b84894b97e668e36faaa101498626b0b90859797ba2b743559442f1caaa18ad41  uflinux-lock
 b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e52b35e5fb616f43535fb7522d92d0131fafc6e92022df0f7  uflinux-bluetooth.initd
 187da2f6d89a877a90fcb5e67082d25645b976464553a1baaef2467148d2260f5556b97a17f6d56978e72e40f8499063b2c0bc806d9684807c3f552112dbc426  uflinux-bluetooth-hotplug
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
-e9966eda42308b496bd4fe533284ea91c22a975addf602ce4071e19dba9be0def37357360f75e9453ea72a192507988a804583f18aca4749811e3cb6913f1f0a  uflinux-theme-sync
+1f9a033284fef20461f457b770c5a86f0a23f33dced42e5fae73f81c6ea46398a06303330877cda2f8f16c18e6bd1c36164fdd7d91a6c5fca7bd76d7bdc04839  uflinux-theme-sync
 52a0a1b275a9a831ad7b7ad4f756f78fbc6a8348171fed777731921d4822ea84bdd229210f19a489a033aa43ae55bc3277b07aea53d9360db1fc9f3f781d5953  uflinux-printing-sync
 8a8137b92aca40f6309ac9cb5cb4c352846a7e0bcb142c22a5dcfab78dc3a5cc8f56e2ebcf5e0c7ab2b8e478f8d6fc350aa6200b74ee2d310f1a02801a5a8516  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
-61d0e394b196d81fbb3783791fd049429a583aaf58cb63931cec30dbcc96c67a785fe4e2225a7cced84aabdd01e483dd7da4c7cc45472e49186062b0650c06cb  uflinux-live-session
-ed591ebab86b696a666ad198f28674ba00ebf9d2608795c50d60ad432e7023027c3da08a576dc38724d232e55c6e27ac048574f619dcebcda06933fa4e2987fa  uflinux_setup.py
+a254ea9e545027d28be632a06ee5089551f69d5ace9cff2c124eb177e1a9fe4c7a9b68d84b1ec420013347aec71cfd12ed05f036dac9b0ae1acac01909853c9a  uflinux-live-session
+fbefd24312bbbebb8b01246299fc5fde79d9f07b0c8f290a1bf0a9b54cae44145f975f11038ca1af3eded40c1fffb2ecc54557d3b87a32c6266f5a2db6eb4259  uflinux_setup.py
 d755cce2e951c6d67229873b41a77c26a069018e226e22c9f5ba30e168756019a2cfed0cfb35472c23b4bb0a4202742a06e369aad164b15f69e002ebef60e4a9  uflinux-device.initd
 13467747aab4284908f96ce0ceeca8bd825856f719c3b88b53e082e297234f57ea9980d2aabe1bd8b6837f2f28a8045f5f4d1204cc803595c15ae60fa75f1e94  uflinux-zram.initd
 3eb4ad627e4065fd14512b7894261f04155e904db79d8398faf8869083919ed30eaa726f870f48cb302a8467733658afae50fe7c60e55a127f4cfd93e1235436  uflinux-zram.confd
-254e0ffa702b41296e39d049e4a565e8fc938e00fbf8744cdfb8990de57a24d7d6f92cf7c5184b572512e1d32df242654b0ac1ea3ddc66f5e9cd66df1e06307e  uflinux.desktop
+2d0056c0049547a2e071092955a7951647779ab7cc846263c609525db804e6388f208d3403c4ff4838ab0e9b2f358d51081e651a853d6e0376bc5c5cb2626716  uflinux.desktop
 2c4bc926abc85b818305af2c8fcba0aff27d8c307d59fea20415c60c0c47874b63efc3cceccc95ba569587d748d607f54b94c768b66b9642f4e8c6089e180d13  uflinux-logo.svg
 5d99c027a1eb8043e67e99e9fd65000b980112bb635706d9b91911a9566af28578d66930d38df80ebe8dfac8e93e6835f33ee7aeb546f17ae93714e23e766fd0  artwork-NOTICE
-70648a11b5e4eeb7e53d7e86a569a1bac8cde7005f96b95900eec536344c6a4c7f151adf63a8e5ee139679914a7c42a9d24552c55c639eb6337f0b38bf43f936  pila.toml
-6c2089e56d30d6d3501bdd6830d9188daa82a0229938470b55c832f0bc6b5c23398974aeb21e3066f92fc8e26734df9819ae6e6715f23d8cb93b734065a20ff3  gtk-settings.ini
+3559ca1587bde6df1fed33d49ffebb3712541b886e7ba3b0beb2efa49665fafacca8c0c777bf0a97ad928af3876200536cec28cefbb726ab6bfbe3a53fcb09c5  gtk-settings.ini
 752cdb2f0f4774ac6966033edc989456764cf8fe9a2a97918c75ecfd47b2dacb567e98ede00168f780a8fc97ae6e413bb550ebd2323cb4aefb578469d9338a4d  flathub.flatpakrepo
 a3a818c30f8b64e87ceaf6782c410cc0a64cab43bfd284614309c171729c87fbb2e8f3bea7efe8675819400c14a3e0ff7d6518519acb7ed330283ca6cc02a3a3  flatpark.flatpakrepo
 c695c493550386d622db35d800616b5c7c748a2ec0907ac0dc3606d00aa682844115f757094ec3466a197097e97e1041550e3515b538eda18eed4117a3508270  uflinux-mimeapps.list
 4df98903c55a8587047a267a2fed42ac0ab19eb30e265572417f9a7cca8428ebd34733dca756d0c14bcf6e770a97d33da6a25f9074663ea230f30363fb473a9b  uflinux-alpine-package.xml
-d796a300f511a8c3b7deec207de9d09fff564e2b6dd4388a807e7b2bdc3f6d664af1605c348984c1922a8028ab2468b7a1b49ef78d8a414cfe27073f4f082b94  90-uflinux.gschema.override
+a4771b4313e80d927e7bb2d05925f6b438144926a920b36a525dc2e58d2b442f8ac598c5e45c44f6f4ecc626a71c2b6ada61d3d0e9b37ceeb752d755a3ace9cb  90-uflinux.gschema.override
 0233ac359f17c3ee19aa4cf6983216f821ab0f78660a0f3ff3f105139695cd10639163731ee99c2748d182daef1d6027e478e1587f639b5dfef05736e12c1a0a  45-uflinux-fonts.conf
 e66c6e8e3c9381090221eb26517651c62dae180f1df7afac010d9e900da1e552fa22aa7b759724ad1a12592c50a44c119f0ed2103baacc3befa381fdeaa5096c  firefox-defaults.js
-4f16c16b8e30e768b98fc4af98f634f2911486718557bda5e37e45fb1cde32f2217b6b070cd24d32636b17e1f699cf2ab57a8dc35301deef6fd2ea3b8886609e  pila-portals.conf
-9bed49324cb7a90b2d192ada16cc1840d83592e6d9d9e5d7022a9488c739bae7b69e333379cbc018ac0eef0d5d803e55b09a8c104b00d70388383b6f7851e556  greetd-installed.toml
-8ba54a434c708ebe0648d1ef8fbdf23e4d96f1dfcba9c4bd2dc73170ad4d969c8cd022a9f522f75ef135c0b649e765c6a994b08917d6a7b59ce454f9f67c4745  greetd-live.toml
-94f09ef68e96f39dcf70b5e27c8fc959198b2ec8d9fbb35e7311d4cb50a2728316eaa8e8d3e2df7cf2f9f37b9c53ee9fa6550e0b37117d20382a95a393c3e2b1  greetd.pam
+7f881f33c300407f4220a5069ac9dea310b26b023430be89fc53570f5e7b765511589c6b61effe297cf7f490ccbe4466af360c18abb68dc738b43ec21b377253  uflinux-portals.conf
+500f2d053dca7bad561db6243ea4dae415297d0d2fa6f013eb7c8da0e8f514941fffa7fc0433a614fcd44ab19848f920b7d07fbffdb8ecfe5076a43b94642fa5  greetd-installed.toml
+8e62b096b1fd9fbdff19d48c1fc6448b186abaa22708d65da0d4c80c45f2eeac305eeea95dc290ac5e7791a1429a7cb4699b95f4372e6dba588712ee96ef07b7  greetd-live.toml
+bbf0435b3dba10dc9950f1db4cf1e19ef99d445d1f23a2ca8fc0163007fa860ec405d9f92c9ac05f6a9dd72028b8fc7e0f6d8dfc492acc0850df806672093f73  greetd.pam
 00ecf66fa1124624f626d96f9f4f048da2b27c48fde5ad5342947550b7f85e7b9b868aa206cf558807176036bee1a151663e56ccc0377bef27b443150cce8132  connman.conf
 809b1b6cf29b8ccc451c5c2cdd52602d656b5ce7318ee88b1792a433513be0296730ad082d13e74b4884c7f62be820c5f3f3903c6e75fe59ff3d883f70da540d  connman.confd
 985899525dba39fd733e3750aff1dbf5037d7e3558926d6030697fdb764356f247b2255b6f1548b3ff88a7974d18c56e93b91069e1d9d3e241d325432e1f590c  iwd.conf

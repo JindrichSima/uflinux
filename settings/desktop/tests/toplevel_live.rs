@@ -1,5 +1,5 @@
 //! Run with `cargo test -p uflinux-desktop --test toplevel_live -- --ignored`
-//! inside a disposable Pila session with `foot` installed.
+//! inside a disposable UFlinux session with `foot` installed.
 use std::{
     process::{Child, Command as Process, Stdio},
     time::{Duration, Instant},

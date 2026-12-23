@@ -8,6 +8,7 @@ pub(super) const fn mark(text: &str) -> &str {
 }
 
 mod desktop;
+mod graphics;
 mod language;
 pub(super) mod monitors;
 mod nvidia;
@@ -32,6 +33,7 @@ pub fn page(app: &Rc<App>, page: &str, parent: &gtk::Box) -> bool {
         "users" => users::page(app, parent),
         "appearance" => preferences::appearance(app, parent),
         "desktop" => desktop::page(app, parent),
+        "graphics" => graphics::page(parent),
         "tiling" => tiling::page(app, parent),
         "screen-capture" => screen_capture::page(app, parent),
         "remote-desktop" => remote_desktop::page(app, parent),

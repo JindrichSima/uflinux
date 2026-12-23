@@ -1,0 +1,520 @@
+--- a/src/backends/meta-stream-window.c
++++ b/src/backends/meta-stream-window.c
+@@ -326,6 +326,31 @@
+   return stream_window->stream_height;
+ }
+ 
++/* A snapshot is consumed once and cannot outlive a resize. Avoid a
++ * monitor-sized frame with padding around the window. Keep the normal
++ * dimensions for resizable portal streams and remote input viewports. */
++void
++meta_stream_window_fit_snapshot (MetaStreamWindow *stream)
++{
++  MetaWindowActor *actor = meta_window_actor_from_window (stream->window);
++  MtkRectangle bounds;
++  int scale;
++
++  if (!actor || stream->logical_width <= 0)
++    return;
++
++  meta_screen_cast_window_get_buffer_bounds (META_SCREEN_CAST_WINDOW (actor),
++                                             &bounds);
++  if (bounds.width <= 0 || bounds.height <= 0)
++    return;
++
++  scale = MAX (1, stream->stream_width / stream->logical_width);
++  stream->stream_width = MIN (bounds.width, stream->stream_width);
++  stream->stream_height = MIN (bounds.height, stream->stream_height);
++  stream->logical_width = MAX (1, stream->stream_width / scale);
++  stream->logical_height = MAX (1, stream->stream_height / scale);
++}
++
+ MetaStreamWindow *
+ meta_stream_window_new (MetaBackend           *backend,
+                         MetaWindow            *window,
+--- a/src/backends/meta-stream-window.h
++++ b/src/backends/meta-stream-window.h
+@@ -39,3 +39,5 @@
+ int meta_stream_window_get_width  (MetaStreamWindow *window_stream);
+ 
+ int meta_stream_window_get_height (MetaStreamWindow *window_stream);
++
++void meta_stream_window_fit_snapshot (MetaStreamWindow *stream);
+--- a/src/backends/meta-screen-cast-session.c
++++ b/src/backends/meta-screen-cast-session.c
+@@ -629,6 +629,11 @@
+                                              error->message);
+       return G_DBUS_METHOD_INVOCATION_HANDLED;
+     }
++  gboolean snapshot = FALSE;
++  if (g_variant_lookup (properties_variant, "uflinux-snapshot", "b", &snapshot) &&
++      snapshot)
++    meta_stream_window_fit_snapshot (stream_window);
++
+   stream = META_STREAM (stream_window);
+ 
+   screen_cast_stream = meta_screen_cast_stream_new (session,
+--- a/src/wayland/meta-wayland-xdg-shell.c
++++ b/src/wayland/meta-wayland-xdg-shell.c
+@@ -607,6 +607,7 @@
+   MetaWaylandCompositor *wayland_compositor =
+     meta_context_get_wayland_compositor (context);
+ 
++  g_clear_weak_pointer (&xdg_popup->setup.parent_surface);
+   dismiss_popup (xdg_popup);
+   xdg_popup->resource = NULL;
+ 
+@@ -1341,7 +1342,7 @@
+   seat = xdg_popup->setup.grab_seat;
+   serial = xdg_popup->setup.grab_serial;
+ 
+-  xdg_popup->setup.parent_surface = NULL;
++  g_clear_weak_pointer (&xdg_popup->setup.parent_surface);
+   xdg_popup->setup.grab_seat = NULL;
+   xdg_popup->dismissed_by_client = FALSE;
+ 
+@@ -2342,37 +2343,23 @@
+   struct wl_resource *xdg_wm_base_resource = constructor->shell_client->resource;
+   struct wl_resource *xdg_surface_resource = constructor->resource;
+   MetaWaylandSurface *parent_surface;
+-  MetaWindow *parent_window;
+   MetaWaylandXdgPositioner *xdg_positioner;
+   MetaWaylandXdgPopup *xdg_popup;
+   MetaWaylandXdgSurface *xdg_surface;
+ 
+-  if (!parent_resource)
+-    {
+-      wl_resource_post_error (xdg_wm_base_resource,
+-                              XDG_WM_BASE_ERROR_INVALID_POPUP_PARENT,
+-                              "Parent surface is null but Mutter does not yet "
+-                              "support specifying parent surfaces via other "
+-                              "protocols");
+-      return;
+-    }
+-
+-  parent_surface = surface_from_xdg_surface_resource (parent_resource);
+-  if (!parent_surface || !META_IS_WAYLAND_XDG_SURFACE (parent_surface->role))
+-    {
+-      wl_resource_post_error (xdg_wm_base_resource,
+-                              XDG_WM_BASE_ERROR_INVALID_POPUP_PARENT,
+-                              "Invalid popup parent role");
+-      return;
+-    }
+-
+-  parent_window = meta_wayland_surface_get_window (parent_surface);
+-  if (!parent_window)
+-    {
+-      wl_resource_post_error (xdg_wm_base_resource,
+-                              XDG_WM_BASE_ERROR_INVALID_POPUP_PARENT,
+-                              "Invalid popup parent window");
+-      return;
++  /* Layer shell supplies its popup parent after get_popup and before
++   * the first commit. A null parent is never dereferenced on commit. */
++  parent_surface = NULL;
++  if (parent_resource)
++    {
++      parent_surface = surface_from_xdg_surface_resource (parent_resource);
++      if (!parent_surface || !META_IS_WAYLAND_XDG_SURFACE (parent_surface->role) ||
++          !meta_wayland_surface_get_window (parent_surface))
++        {
++          wl_resource_post_error (xdg_wm_base_resource, XDG_WM_BASE_ERROR_INVALID_POPUP_PARENT,
++                                  "Invalid popup parent");
++          return;
++        }
+     }
+ 
+   if (!meta_wayland_surface_assign_role (surface,
+@@ -2403,7 +2390,7 @@
+ 
+   xdg_positioner = wl_resource_get_user_data (positioner_resource);
+   xdg_popup->setup.xdg_positioner = *xdg_positioner;
+-  xdg_popup->setup.parent_surface = parent_surface;
++  g_set_weak_pointer (&xdg_popup->setup.parent_surface, parent_surface);
+ 
+   meta_wayland_xdg_surface_reset (xdg_surface);
+ }
+@@ -2921,3 +2908,20 @@
+                         compositor, bind_xdg_wm_base) == NULL)
+     g_error ("Failed to register a global xdg-shell object");
+ }
++
++gboolean uf_layer_popup (struct wl_resource *resource, MetaWaylandSurface *parent);
++
++gboolean
++uf_layer_popup (struct wl_resource *resource, MetaWaylandSurface *parent)
++{
++  MetaWaylandXdgPopup *popup;
++  if (!wl_resource_instance_of (resource, &xdg_popup_interface,
++                                &meta_wayland_xdg_popup_interface))
++    return FALSE;
++  popup = wl_resource_get_user_data (resource);
++  if (!popup || popup->setup.parent_surface || popup->parent_surface ||
++      !meta_wayland_surface_get_window (parent))
++    return FALSE;
++  g_set_weak_pointer (&popup->setup.parent_surface, parent);
++  return TRUE;
++}
+--- a/src/core/window.c
++++ b/src/core/window.c
+@@ -3760,7 +3760,9 @@
+ 
+       meta_stack_freeze (window->display->stack);
+ 
+-      meta_window_raise (window);
++      /* A client may request fullscreen before its first buffer is stacked. */
++      if (meta_window_is_in_stack (window))
++        meta_window_raise (window);
+       meta_stack_thaw (window->display->stack);
+ 
+       meta_window_recalc_features (window);
+@@ -8091,6 +8093,8 @@
+ {
+   g_return_val_if_fail (!window->unmanaging, FALSE);
+ 
++  if (g_object_get_data (G_OBJECT (window), "uf-no-keyboard"))
++    return FALSE;
+   return META_WINDOW_GET_CLASS (window)->is_focusable (window);
+ }
+ 
+@@ -8215,6 +8219,18 @@
+   MetaLogicalMonitor *main_monitor;
+ 
+   main_monitor = meta_window_get_main_logical_monitor (window);
++  /* During output removal, move_between_rects can configure the window
++   * before its main monitor is updated. Never look up a retired monitor's
++   * index in the new layout. */
++  if (main_monitor != window->target_monitor)
++    {
++      MetaBackend *backend = backend_from_window (window);
++      MetaMonitorManager *manager = meta_backend_get_monitor_manager (backend);
++      GList *monitors = meta_monitor_manager_get_logical_monitors (manager);
++
++      if (!g_list_find (monitors, main_monitor))
++        main_monitor = window->target_monitor;
++    }
+   if (main_monitor)
+     {
+       MtkRectangle work_area;
+--- a/src/x11/meta-x11-display.c
++++ b/src/x11/meta-x11-display.c
+@@ -1148,6 +1148,8 @@
+   x11_display->frames_client_cancellable = g_cancellable_new ();
+   x11_display->frames_client = meta_frame_launch_client (x11_display,
+                                                          display_name);
++  if (!x11_display->frames_client)
++    return;
+   g_subprocess_wait_async (x11_display->frames_client,
+                            x11_display->frames_client_cancellable,
+                            on_frames_client_died, x11_display);
+--- a/src/backends/meta-input-settings.c
++++ b/src/backends/meta-input-settings.c
+@@ -1288,6 +1288,10 @@
+                                     enabled);
+ }
+ 
++static void apply_device_settings (MetaInputSettings *, ClutterInputDevice *);
++#define UF_INPUT_IMPLEMENTATION
++#include "pointing.h"
++
+ static void
+ meta_input_settings_changed_cb (GSettings  *settings,
+                                 const char *key,
+@@ -1374,6 +1378,7 @@
+           strcmp (key, "delay") == 0)
+         update_keyboard_repeat (input_settings);
+     }
++  uf_input_override (input_settings, NULL);
+ }
+ 
+ static void
+@@ -1668,6 +1673,7 @@
+   update_middle_click_emulation (input_settings, priv->mouse_settings, device);
+   update_middle_click_emulation (input_settings, priv->touchpad_settings, device);
+   update_middle_click_emulation (input_settings, priv->trackball_settings, device);
++  uf_input_override (input_settings, device);
+ }
+ 
+ static void
+--- a/src/backends/native/meta-seat-impl.c
++++ b/src/backends/native/meta-seat-impl.c
+@@ -1165,6 +1165,9 @@
+    * To convert to Xi2 discrete step coordinate space, multiply the factor
+    * 1/10. */
+   scroll_factor = 1.0 / DISCRETE_SCROLL_STEP;
++  int per_mille = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (input_device), "uf-scroll"));
++  if (per_mille)
++    scroll_factor *= per_mille / 1000.0;
+ 
+   modifiers = xkb_state_serialize_mods (seat_impl->xkb, XKB_STATE_MODS_EFFECTIVE);
+ 
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -1014,9 +1014,12 @@
+   ['cursor-shape', 'staging', 1, ],
+   ['drm-lease', 'staging', 1, ],
+   ['ext-background-effect', 'staging', 1, ],
++  ['ext-session-lock', 'staging', 1, ],
++  ['ext-idle-notify', 'staging', 1, ],
+   ['fractional-scale', 'staging', 1, ],
+   ['fifo', 'staging', 1, ],
+   ['gtk-shell', 'private', ],
++  ['layer-shell', 'private', ],
+   ['idle-inhibit', 'unstable', 1, ],
+   ['keyboard-shortcuts-inhibit', 'unstable', 1, ],
+   ['linux-dmabuf', 'stable', 1, ],
+@@ -1146,16 +1149,17 @@
+   ],
+ )
+ 
+-mutter = executable('mutter',
++mutter = executable('uflinux-compositor',
+   sources: [
+-    files('core/mutter.c'),
++    files('uflinux.c'),
++    wayland_protocol_server_headers,
+   ],
+   include_directories: mutter_includes,
+   c_args: [
+     mutter_c_args,
+     '-DG_LOG_DOMAIN="mutter"',
+   ],
+-  dependencies: [libmutter_dep],
++  dependencies: [libmutter_dep, gvdb_dep],
+   install_dir: bindir,
+   install: true,
+ )
+@@ -1220,7 +1224,7 @@
+   install_dir: pcdir,
+ )
+ 
+-subdir('compositor/plugins')
++
+ if have_xwayland
+   subdir('frames')
+ endif
+--- a/src/wayland/meta-wayland-seat.c
++++ b/src/wayland/meta-wayland-seat.c
+@@ -569,6 +569,9 @@
+     meta_backend_get_clutter_backend (backend);
+   ClutterKeyFocus *key_focus;
+ 
++  if (g_object_get_data (G_OBJECT (seat->compositor), "uf-locked"))
++    surface = g_object_get_data (G_OBJECT (seat->compositor), "uf-lock-focus");
++
+   if (seat->input_focus == surface)
+     return;
+ 
+--- a/src/wayland/meta-wayland-input.c
++++ b/src/wayland/meta-wayland-input.c
+@@ -129,6 +129,14 @@
+                                                    handler->user_data);
+     }
+ 
++  if (g_object_get_data (G_OBJECT (input->seat->compositor), "uf-locked"))
++    {
++      if (CLUTTER_IS_KEY_FOCUS (focus))
++        surface = g_object_get_data (G_OBJECT (input->seat->compositor), "uf-lock-focus");
++      else if (surface && !g_object_get_data (G_OBJECT (surface), "uf-lock-surface"))
++        surface = NULL;
++    }
++
+   handler->iface->focus (handler,
+                          focus, surface,
+                          handler->user_data);
+--- a/src/backends/meta-monitor-manager.c
++++ b/src/backends/meta-monitor-manager.c
+@@ -2333,6 +2333,14 @@
+                              "supported-color-modes",
+                              generate_color_modes_variant (monitor));
+ 
++      MetaOutput *main_output = meta_monitor_get_main_output (monitor);
++      const MetaOutputInfo *info = meta_output_get_info (main_output);
++      unsigned int bpc;
++      if (info->max_bpc_min && info->max_bpc_min <= 6 && info->max_bpc_max >= 8)
++        g_variant_builder_add (&monitor_properties_builder, "{sv}",
++                               "uflinux-six-bpc",
++                               g_variant_new_boolean (meta_output_get_max_bpc (main_output, &bpc) && bpc == 6));
++
+       rgb_range = meta_monitor_get_rgb_range (monitor);
+       g_variant_builder_add (&monitor_properties_builder, "{sv}",
+                              "rgb-range",
+@@ -2678,6 +2686,17 @@
+                         &rgb_range_value))
+     rgb_range = rgb_range_value;
+ 
++  gboolean six = FALSE;
++  const MetaOutputInfo *info = meta_output_get_info (meta_monitor_get_main_output (monitor));
++  g_variant_lookup (properties_variant, "uflinux-six-bpc", "b", &six);
++  if (six && (!info->max_bpc_min || info->max_bpc_min > 6 ||
++              info->max_bpc_max < 8 || color_mode == META_COLOR_MODE_BT2100))
++    {
++      g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
++                           "6 bpc requires a supported SDR output");
++      return NULL;
++    }
++
+   monitor_spec = meta_monitor_spec_clone (meta_monitor_get_spec (monitor));
+ 
+   monitor_mode_spec = g_new0 (MetaMonitorModeSpec, 1);
+@@ -2688,6 +2707,8 @@
+     .monitor_spec = monitor_spec,
+     .mode_spec = monitor_mode_spec,
+     .enable_underscanning = enable_underscanning,
++    .has_max_bpc = info->max_bpc_min && info->max_bpc_min <= 6 && info->max_bpc_max >= 8,
++    .max_bpc = six ? 6 : info->max_bpc_max,
+     .color_mode = color_mode,
+     .rgb_range = rgb_range,
+   };
+--- a/src/backends/native/meta-renderer-native.c
++++ b/src/backends/native/meta-renderer-native.c
+@@ -1627,6 +1627,16 @@
+    * Check first hardware rendering devices, and if none found,
+    * then software rendering devices.
+    */
++  const char *preferred = g_getenv ("UFLINUX_RENDER_DEVICE");
++  if (preferred)
++    for (l = gpus; l; l = l->next)
++      {
++        MetaGpuKms *gpu = META_GPU_KMS (l->data);
++        if (g_str_equal (preferred, meta_gpu_kms_get_file_path (gpu)) &&
++            gpu_kms_is_hardware_rendering (renderer_native, gpu))
++          return gpu;
++      }
++
+   for (allow_sw = 0; allow_sw < 2; allow_sw++)
+     {
+       /* First check if one was explicitly configured. */
+--- a/clutter/clutter/clutter-frame-clock.c
++++ b/clutter/clutter/clutter-frame-clock.c
+@@ -100,6 +100,8 @@
+   gboolean got_measurements;
+ } Frame;
+ 
++#include "pacing.h"
++
+ struct _ClutterFrameClock
+ {
+   GObject parent;
+@@ -123,6 +125,9 @@
+ 
+   int64_t next_update_time_us;
+ 
++  gboolean adaptive;
++  gboolean immediate;
++  UfRecovery recovery;
+   Frame frame_pool[3];
+   Frame *prev_dispatch;
+   Frame *next_presentation;
+@@ -253,6 +258,9 @@
+ clutter_frame_clock_set_refresh_rate (ClutterFrameClock *frame_clock,
+                                       float              refresh_rate)
+ {
++  if (frame_clock->adaptive &&
++      fabsf (frame_clock->refresh_rate - refresh_rate) > 0.1f)
++    frame_clock->recovery = (UfRecovery) { 0 };
+   frame_clock->refresh_rate = refresh_rate;
+   frame_clock->refresh_interval_us =
+     (int64_t) (0.5 + G_USEC_PER_SEC / refresh_rate);
+@@ -751,6 +759,19 @@
+       presented_frame->presentation_flags = frame_info->flags;
+     }
+ 
++  if (frame_clock->adaptive &&
++      frame_clock->mode == CLUTTER_FRAME_CLOCK_MODE_FIXED &&
++      (frame_info->flags & CLUTTER_FRAME_INFO_FLAG_VSYNC))
++    {
++      uf_feedback (&frame_clock->recovery, frame_clock->refresh_interval_us,
++                   presented_frame->target_presentation_time_us,
++                   frame_info->presentation_time);
++      CLUTTER_NOTE (FRAME_TIMINGS, "%s recovery=%u target=%" G_GINT64_FORMAT
++                    " actual=%" G_GINT64_FORMAT, frame_clock->output_name,
++                    frame_clock->recovery.remaining,
++                    presented_frame->target_presentation_time_us,
++                    frame_info->presentation_time);
++    }
+   presented_frame->got_measurements = FALSE;
+   dispatch_time_us = presented_frame->dispatch_time_us;
+ 
+@@ -1270,6 +1291,14 @@
+             }
+         }
+ 
++      if (frame_clock->adaptive && !throttle &&
++          frame_clock->state < CLUTTER_FRAME_CLOCK_STATE_DISPATCHED_ONE &&
++          !(last_presentation->presentation_flags & CLUTTER_FRAME_INFO_FLAG_ZERO_COPY))
++        next_update_time_us = frame_clock->immediate ? now_us :
++          uf_dispatch (&frame_clock->recovery, now_us, next_update_time_us,
++                       next_presentation_time_us, refresh_interval_us,
++                       get_max_update_time_margin_us (frame_clock));
++
+       *out_next_update_time_us = next_update_time_us;
+       *out_next_presentation_time_us = next_presentation_time_us;
+       if (out_is_target_presentation_time)
+@@ -1795,6 +1824,7 @@
+   g_assert (frame_clock->mode != CLUTTER_FRAME_CLOCK_MODE_PASSIVE);
+ 
+   frame_clock->mode = mode;
++  frame_clock->recovery = (UfRecovery) { 0 };
+ 
+   switch (frame_clock->state)
+     {
+@@ -2210,6 +2240,10 @@
+   frame_clock->vblank_duration_us = vblank_duration_us;
+ 
+   frame_clock->output_name = g_strdup (output_name);
++  const char *policy = g_getenv ("UFLINUX_FRAME_SCHEDULER");
++  frame_clock->immediate = g_strcmp0 (policy, "immediate") == 0;
++  frame_clock->adaptive = vblank_duration_us > 0 &&
++    (frame_clock->immediate || g_strcmp0 (policy, "adaptive") == 0);
+ 
+   frame_clock->deferred_times = g_queue_new ();
+ 
+--- a/src/compositor/meta-window-drag.c
++++ b/src/compositor/meta-window-drag.c
+@@ -1256,7 +1256,10 @@
+            x < (logical_monitor->rect.x + logical_monitor->rect.width))
+     window_drag->preview_tile_mode = META_TILE_RIGHT;
+   else if (meta_window_can_maximize (window) &&
+-           y >= logical_monitor->rect.y && y <= work_area.y)
++           y >= logical_monitor->rect.y && y <= work_area.y &&
++           (!g_object_get_data (G_OBJECT (window), "uf-snap-radius") ||
++            ABS (x - logical_monitor->rect.x - logical_monitor->rect.width / 2) >
++              GPOINTER_TO_INT (g_object_get_data (G_OBJECT (window), "uf-snap-radius"))))
+     window_drag->preview_tile_mode = META_TILE_MAXIMIZED;
+   else
+     window_drag->preview_tile_mode = META_TILE_NONE;
+@@ -1338,6 +1341,11 @@
+   window = window_drag->effective_grab_window;
+   if (!window)
+     return;
++
++  /* The input-only drag grab consumes pointer motion before the stage
++   * captured-event signal. Deliver the frame-coalesced position directly. */
++  if (g_object_get_data (G_OBJECT (window), "uf-snap-radius"))
++    g_signal_emit_by_name (meta_window_get_display (window), "uf-snap-motion", x, y);
+ 
+   window_drag->latest_motion_x = x;
+   window_drag->latest_motion_y = y;
+@@ -1386,7 +1394,8 @@
+       window_drag->preview_tile_mode = META_TILE_NONE;
+       meta_window_config_set_tile_monitor_number (window->config, -1);
+     }
+-  else if (meta_prefs_get_edge_tiling () &&
++  else if ((meta_prefs_get_edge_tiling () ||
++            g_object_get_data (G_OBJECT (window), "uf-snap-radius")) &&
+            !meta_window_is_maximized (window) &&
+            !meta_window_is_tiled_side_by_side (window))
+     {
+@@ -1858,7 +1867,12 @@
+         }
+     }
+   window_drag->preview_tile_mode = META_TILE_NONE;
++  /* Distinguish a real drop from Escape, unmanage and interrupted grabs. */
++  g_object_ref (window);
++  g_object_set_data (G_OBJECT (window), "uf-snap-released", GINT_TO_POINTER (1));
+   meta_window_drag_end (window_drag);
++  g_object_set_data (G_OBJECT (window), "uf-snap-released", NULL);
++  g_object_unref (window);
+ }
+ 
+ static void

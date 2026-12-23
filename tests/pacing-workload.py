@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import time
 
-from pila_control import _request
+from compositor_control import _request
 
 
 def stop(*_):
@@ -56,8 +56,11 @@ def drag(kind):
         request('key', key='Super_L', state='press')
         request('button', button=button, state='press')
         try:
-            if request('state')['pointer']['grab'] != ('move' if kind == 'drag' else 'resize'):
-                raise RuntimeError('Expected a Super+button grab in the disposable session')
+            request('move', x=x+20, y=y+10)
+            time.sleep(.1)
+            changed = next(w['geometry'] for w in request('state')['windows'] if w['id'] == win['id'])
+            if changed == g:
+                raise RuntimeError('The fixture did not respond to the mouse grab')
             for offset in itertools.cycle((*range(100), *range(100, 0, -1))):
                 request('move', x=x + offset, y=y + offset // 2)
                 time.sleep(.005)
@@ -76,10 +79,8 @@ def main():
     signal.signal(signal.SIGTERM, stop)
     if kind in ('cpu', 'io'):
         load(kind)
-    # Pila exposes this socket only in private headless test sessions.
-    control = Path(os.environ['XDG_RUNTIME_DIR']) / (os.environ['WAYLAND_DISPLAY'] + '.control')
-    if not control.is_socket():
-        parser.error('Interactive loads require a disposable Pila test session')
+    # Only virtual test sessions provide the diagnostic methods.
+    request('state')
     if kind == 'pointer':
         size = request('state')['outputs'][0]['usable']
         center = size['x'] + size['w'] // 2, size['y'] + size['h'] // 2

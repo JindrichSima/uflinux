@@ -64,13 +64,13 @@ the regional settings page. Changing layouts clears the account password and
 its confirmation. Your other choices stay in the wizard.
 
 The live greetd initial session runs `uflinux-live-session` from the
-`uflinux-live` package. It starts `uflinux-installer --live-session` under Cage
-on a private D-Bus session. The installer signals [Plymouth](bootsplash.md)
-after its first frame. The desktop, panel and audio services start only when
+`uflinux-live` package. It starts `uflinux-installer --live-session` under `uflinux-compositor`
+on a private D-Bus session. The compositor signals [Plymouth](bootsplash.md)
+after presenting the installer. The desktop, panel and audio services start only when
 requested. If graphics initialization fails, the launcher tries software
 rendering before falling back to the desktop.
 
-**Try UFlinux** and **Continue live session** close Cage and open Pila in
+**Try UFlinux** and **Continue live session** close the setup compositor and open the desktop in
 the same login. Language, region and keyboard choices apply to the temporary
 live account. Reopen **Install UFlinux** from the application menu to install
 in a window. The desktop stays running. The BIOS and UEFI VM checks record
@@ -99,20 +99,29 @@ keeps what you type after it, so Ctrl-U clears the field first. The installation
 log stays visible during the install. Use Up and Down to scroll it during
 progress.
 
+### Software suites
+
 Choose the language, keyboard, time zone, drive and account. On **Software
 suites**, select any combination or leave everything unchecked. The installer
 downloads these optional packages after installing the base system.
 
 | Suite | Software |
 | --- | --- |
-| Office | LibreOffice, including Writer, Calc, Impress, Draw, Base and Math |
-| Graphics | GIMP and Inkscape |
+| Photography & Design | PhotoCraft, LightCraft and VectorCraft |
+| Layout and Publishing | DesignCraft, FigCraft and PDFCraft |
+| Video, Animation and Audio | FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio |
+| 3D CAD and Fabrication | CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender |
+| Office and Productivity | WordCraft, GridCraft, DeckCraft and NoteCraft |
 | Development | GNOME Builder, Git, GCC, G++, Make and other build tools |
 | HTPC | Kodi for Wayland |
 | Gaming | Steam and Discord from Flathub, installed system-wide on x86_64 only |
 | Virtualization | Virtual Machine Manager, libvirt and native QEMU/KVM tools |
 
-The five native suites use Alpine packages on all supported architectures.
+The APK suites use packages from UFlinux and Alpine. OBS Studio and Blender
+are included on x86_64, aarch64 and ppc64le. The Gaming download estimate
+allows about 1.5 GiB for Steam, Discord and typical shared runtimes on a fresh
+installation. The actual download depends on the runtimes already installed
+and the graphics driver.
 Virtualization enables libvirtd and adds the new account to the libvirt group.
 KVM acceleration requires hardware and kernel support. Download sizes are
 approximate and shared dependencies can reduce the total.
@@ -205,8 +214,10 @@ After checking the displayed devices, run the corresponding command without
 choose and repeat a password of at least eight characters. Optional flags:
 `--hostname NAME` and `--boot-mode uefi|bios|native|auto`. Use `bios` for legacy BIOS and `native` for PowerPC
 firmware. Repeat `--suite` to request downloads, for example
-`--suite office --suite graphics`. The available names are `office`,
-`graphics`, `development`, `htpc`, `virtualization` and, on x86_64, `gaming`.
+`--suite office-productivity --suite photography-design`. The available names
+are `photography-design`, `layout-publishing`, `video-animation-audio`,
+`3d-cad-fabrication`, `office-productivity`, `development`, `htpc`,
+`virtualization` and, on x86_64, `gaming`.
 The dry run lists the suites and any automatic NVIDIA installation.
 
 The live ISO and fresh installation use the matching UFlinux project kernel
@@ -272,8 +283,8 @@ Review `.apk-new` files after upgrades if you have edited system defaults.
 The shell prompt is one of those defaults: `/etc/profile.d/30-uflinux-prompt.sh`
 sets it for every account, and a personal `~/.profile` or `~/.ashrc` overrides it.
 
-Put personal compositor settings in `~/.config/pila/config.toml`. They override
-`/etc/xdg/pila/uflinux.toml` and the [imported settings](pila.md).
+Use Settings to configure [the compositor](compositor.md), displays and input devices.
+Legacy compositor preferences are ignored.
 The taskbar has separate Network, Sound and Power menus. The Power icon shows
 battery status where available and a bolt on desktops.
 

@@ -3,7 +3,7 @@
 import json
 import platform
 from pathlib import Path
-from pila_control import headless_key, pointer_click
+from compositor_control import headless_key, pointer_click
 import subprocess
 import tempfile
 import time
@@ -77,7 +77,7 @@ unloaded=False
 try:
     wait(lambda s:any(d['name']=='uflinux_alternate' for d in s['outputs']))
     # Exercise the taskbar selector through GTK, including its live selected marker.
-    subprocess.run(['uflinux-desktop','--panel','sound','--output','HEADLESS-1'],check=True)
+    subprocess.run(['uflinux-desktop','--panel','sound','--output','Meta-0'],check=True)
     def accessible_children(item):
         # A child accessible can be torn down between two hops of the walk, in
         # which case pyatspi reports it as None. Skip the gap instead of

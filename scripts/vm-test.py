@@ -151,8 +151,8 @@ def try_live_desktop(child, state, out, began):
     transfer(child, ROOT / "tests/live-session-sample.py", "/run/live-session-sample.py")
     installer = live_sample(child)
     names = set(installer["processes"])
-    if not {"cage", "uflinux-installer"} <= names or names & {
-            "pila", "uflinux-desktop", "uflinux-settingsd", "wireplumber", "pipewire", "pipewire-pulse"}:
+    if not {"uflinux-compositor", "uflinux-installer"} <= names or names & {
+            "uflinux-desktop", "uflinux-settingsd", "wireplumber", "pipewire", "pipewire-pulse"}:
         raise RuntimeError(f"Unexpected installer session: {installer}")
     with qmp(state) as request:
         frame = out / "live-installer.ppm"
@@ -173,7 +173,7 @@ def try_live_desktop(child, state, out, began):
     delay = time.monotonic() - start
     desktop = live_sample(child)
     names = set(desktop["processes"])
-    if not {"pila", "uflinux-desktop"} <= names or names & {"cage", "uflinux-installer"}:
+    if not {"uflinux-compositor", "uflinux-desktop"} <= names or names & {"uflinux-installer"}:
         raise RuntimeError(f"Unexpected desktop after Try UFlinux: {desktop}")
     if installer["pss_kib"] >= desktop["pss_kib"]:
         raise RuntimeError(f"Installer used as much memory as the desktop: {installer}, {desktop}")
@@ -227,7 +227,7 @@ def graphical_login(child, state):
 
 
 def graphical_unlock(child, state, out):
-    """Lock through Pila and verify that PAM returns to the same desktop."""
+    """Lock through UFlinux Compositor and verify that PAM returns to the same desktop."""
     guest(child, 'test "$(stat -c %U:%G:%a /etc/shadow)" = root:shadow:640')
     guest(child, 'test ! -r /etc/shadow', admin=False)
     desktop = "pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon'"
@@ -470,10 +470,10 @@ def guided_install_smoke(args, state, log, filesystem, method):
         disk.truncate(12 * 1024**3)
     with start(args, state, log) as child:
         login(child, "live", "live")
-        if method == "cage":
-            transfer(child, ROOT / "tests/cage-install-smoke.py", "/run/cage-install-smoke.py")
-            guest(child, "chmod 644 /run/cage-install-smoke.py")
-            wizard = "python3 /run/cage-install-smoke.py"
+        if method == "kiosk":
+            transfer(child, ROOT / "tests/kiosk-install-smoke.py", "/run/kiosk-install-smoke.py")
+            guest(child, "chmod 644 /run/kiosk-install-smoke.py")
+            wizard = "python3 /run/kiosk-install-smoke.py"
             guest(child, wizard, admin=False)
             with qmp(state) as request:
                 for _ in range(48):
@@ -493,9 +493,9 @@ def guided_install_smoke(args, state, log, filesystem, method):
                     request("screendump", {"filename": str(frame)})
                 if isinstance(failure, pexpect.TIMEOUT):
                     raise RuntimeError(f"Graphical installer did not return. Screenshot saved at {frame}") from failure
-                print("cage install reported no completion page:\n" + console_tail(log)[-1500:])
+                print("kiosk install reported no completion page:\n" + console_tail(log)[-1500:])
                 completion = False
-            guest(child, "pgrep -u live -x cage && ! pgrep -u live -x pila")
+            guest(child, "pgrep -u live -f ^/usr/bin/uflinux-compositor")
         else:
             transfer(child, ROOT / "tests/gui-install-smoke.py", "/run/gui-install-smoke.py")
             guest(child, f"python3 /run/gui-install-smoke.py {args.mode} {filesystem} {method}")
@@ -552,18 +552,18 @@ def splash_smoke(child, state, out):
     # capture two frames without inserting any artificial production boot delay.
     #
     # The greeter session owns the DRM master on tty1, and it only hands the
-    # console back when cage exits, which OpenRC does not wait for. Give the
+    # console back when kiosk exits, which OpenRC does not wait for. Give the
     # compositor a moment to leave, otherwise plymouthd loses the VT and the
     # re-open below fails for a reason unrelated to the boot splash itself.
     guest(child, SPLASH_HANDOFF + "rc-service greetd stop; "
-                 "for n in $(seq 1 15); do pgrep -x cage >/dev/null || pgrep -x pila >/dev/null || break; sleep 1; done; "
+                 "for n in $(seq 1 15); do pgrep -f ^/usr/bin/uflinux-compositor >/dev/null || break; sleep 1; done; "
                  "chvt 1 || :")
     # Every probe is individually tolerated: guest() runs the script under sh -e, so a
     # single unsupported path would abort the trace before the daemon log is printed.
     diagnostics = ("cat /proc/cmdline || :; ls -l /dev/dri /dev/fb[0-9] 2>&1 || :; "
                    "grep -w drm /proc/devices || :; cat /sys/class/vtconsole/vtcon*/name 2>&1 || :; "
-                   "loginctl list-sessions 2>&1 || :; pgrep -l -x plymouthd || :; pgrep -l -x cage || :; "
-                   "pgrep -l -x pila || :; dmesg | tail -40 || :; ls -l /run/uflinux-splash || :; "
+                   "loginctl list-sessions 2>&1 || :; pgrep -l -x plymouthd || :; pgrep -l -f ^/usr/bin/uflinux-compositor || :; "
+                   "dmesg | tail -40 || :; ls -l /run/uflinux-splash || :; "
                    "plymouth --ping || :; echo uflinux-splash-daemon-log:; "
                    "cat /run/uflinux-splash/daemon.log 2>&1 || :")
     restart = "/usr/libexec/uflinux-bootsplash start; test -f /run/uflinux-splash/started; plymouth --ping"
@@ -664,7 +664,7 @@ def main():
             guest(child, "connmanctl state; connmanctl services")
             guest(child, "for name in ntpd NetworkManager chronyd openntpd wpa_supplicant; do "
                          "if pgrep -x \"$name\"; then echo \"Unexpected service: $name\"; exit 1; fi; done")
-            guest(child, "for n in $(seq 1 30); do pgrep -x pila >/dev/null && pgrep -f '[u]flinux-desktop --daemon' >/dev/null && break; sleep 1; done; if ! pgrep -x pila || ! pgrep -f '[u]flinux-desktop --daemon'; then "
+            guest(child, "for n in $(seq 1 30); do pgrep -f '^/usr/bin/uflinux-compositor .*--role=desktop' >/dev/null && pgrep -f '[u]flinux-desktop --daemon' >/dev/null && break; sleep 1; done; if ! pgrep -f '^/usr/bin/uflinux-compositor .*--role=desktop' || ! pgrep -f '[u]flinux-desktop --daemon'; then "
                          "rc-status; cat /var/log/messages; "
                          "find /var/log -type f \\( -name '*greet*' \\) "
                          "-exec tail -80 {} ';'; dmesg | tail -100; exit 1; fi")
@@ -693,7 +693,7 @@ def main():
                                  "clock": json.loads(re.search(r"UFLINUX_CLOCK_VM:(\{[^\r\n]*\})", clock).group(1))}
                 (out / "network-clock.json").write_text(json.dumps(network_clock, indent=2) + "\n")
             # The boot splash test takes the console away from whatever session is
-            # logged in on tty1. The installer-to-Pila handoff is one greetd
+            # logged in on tty1. The installer-to-UFlinux Compositor handoff is one greetd
             # initial session. Restarting greetd returns to the greeter, so all
             # checks that require the desktop session must run before this.
             splash_report = splash_smoke(child, state, out)
@@ -881,9 +881,9 @@ def main():
             live_installer_console_smoke(args, state, log)
             grub_mode_smoke(args, state, log, installed=True, key="d",
                             expected="grep -qw debug_init /proc/cmdline; rc-service greetd status")
-            cage_completed = False
+            kiosk_completed = False
             if args.mode == "uefi":
-                cage_completed = guided_install_smoke(args, state, log, "xfs", "cage")
+                kiosk_completed = guided_install_smoke(args, state, log, "xfs", "kiosk")
                 guided_install_smoke(args, state, log, "xfs", "erase")
                 text_install_reboot_smoke(args, state, log)
                 oem_install_smoke(args, state, log)
@@ -903,7 +903,7 @@ def main():
             "iso_boot": True, "grub_usb_tty": True, "grub_installed_debug": True, "gui_install_reboot": True, "xfs_thin_install_reboot": True, "unrelated_partition_preserved": True,
             "text_installer_reboot": args.mode == "uefi",
             "oem_first_boot": args.mode == "uefi",
-            "cage_install_reboot": cage_completed,
+            "kiosk_install_reboot": kiosk_completed,
             "boot_menu_hidden_on_install": True, "boot_menu_restored_by_cli": True,
             "bootsplash": splash_report,
             "settings_512m": settings_metrics, "network_clock": network_clock, "power": power_report,

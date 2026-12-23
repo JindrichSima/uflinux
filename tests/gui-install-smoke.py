@@ -16,18 +16,27 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
 
 
+def discover_disk():
+    discovery = json.loads(subprocess.check_output(
+        ["su", "-s", "/bin/sh", "live", "-c", BACKEND + " --discover"]))
+    return next(item for item in discovery["disks"] if item["device"]["path"] == DISK)
+
+
 def main(mode):
-    # Seed old filesystem signatures to exercise the guided clearing path.
+    # Reinstall over the same active LVM thin layout left by a previous install.
     run("sfdisk", DISK, input="label: gpt\nsize=256M,type=L\ntype=L\n", text=True)
     run("udevadm", "settle")
     run("mkfs.ext4", "-F", DISK + "1")
-    # The review below has to describe the disk as the backend will find it, and
-    # udev is still writing the records of the partitions and filesystems that
-    # were just created. Settling here is what the live session's own installer
-    # gets for free from a person taking a few seconds to read the review.
+    vg = subprocess.check_output(
+        ["/usr/libexec/uflinux-storage", "create", DISK + "2"], text=True).strip()
+    run("mount", f"/dev/{vg}/root", "/mnt")
+    try:
+        assert discover_disk()["unavailable"] == "Drive contains mounted filesystems or live media"
+    finally:
+        run("umount", "/mnt")
     run("udevadm", "settle")
-    discovery = json.loads(subprocess.check_output(["su", "-s", "/bin/sh", "live", "-c", BACKEND + " --discover"]))
-    entry = next(item for item in discovery["disks"] if item["device"]["path"] == DISK)
+    entry = discover_disk()
+    assert entry["unavailable"] is None, entry["unavailable"]
     request = {
         "version": 5,
         "storage": {"mode": "erase", "disk": DISK,

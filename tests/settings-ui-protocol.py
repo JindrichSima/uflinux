@@ -2,7 +2,7 @@
 """Operate real GTK controls over AT-SPI and the private Wayland input protocol."""
 import atexit
 import json
-from pila_control import window as pila_window
+from compositor_control import window as compositor_window
 import os
 from pathlib import Path
 import select
@@ -150,9 +150,9 @@ def diagnostics():
         nodes='tree failed: '+repr(error)
     return json.dumps({'network':network,'atspi':nodes})
 
-pila_window('focus', app_id='org.uflinux.Settings')
+compositor_window('focus', app_id='org.uflinux.Settings')
 
-pila_window('maximize', app_id='org.uflinux.Settings')
+compositor_window('maximize', app_id='org.uflinux.Settings')
 time.sleep(.3)
 # Every page tab must be a visible control, and switching tabs must not resize
 # the window (the stack keeps one homogeneous size request).
@@ -232,7 +232,7 @@ def search_for(text, result):
     # put back before every round, the shortcut gets three rounds instead of one,
     # and the daemon state and the accessible tree are dumped when it still fails.
     for attempt in range(3):
-        pila_window('focus', app_id='org.uflinux.Settings')
+        compositor_window('focus', app_id='org.uflinux.Settings')
         command('wtype','-M','ctrl','-k','f','-m','ctrl')
         if search_focused(): break
         if attempt == 2:
@@ -247,7 +247,7 @@ def search_for(text, result):
         row = sidebar_row(result)
         return row is not None and row.getState().contains(pyatspi.STATE_SELECTED)
     wait(result_ready, lambda:'Search did not select '+result+' '+diagnostics())
-    pila_window('focus', app_id='org.uflinux.Settings')
+    compositor_window('focus', app_id='org.uflinux.Settings')
     assert search_focused(), 'Search lost keyboard focus: '+diagnostics()
 
 search_for('clock','Automatic date and time')
@@ -310,11 +310,11 @@ for query, result, target in [
                 except AssertionError:
                     if attempt == 2:
                         raise
-                    pila_window('focus', app_id='org.uflinux.Settings')
+                    compositor_window('focus', app_id='org.uflinux.Settings')
                     time.sleep(.5)
             assert preview_changed(), 'Window previews reverted before persistence'
-            config = Path(os.environ['XDG_CONFIG_HOME'], 'pila/uflinux-preferences.toml').read_text()
-            assert ('switcher-previews = ' + str(expected).lower()) in config
+            config = Path(os.environ['XDG_CONFIG_HOME'], 'uflinux/appearance.json').read_text()
+            assert json.loads(config)['window_previews'] == expected
     if query == 'delay':
         # Some libadwaita versions omit SpinRow from the accessibility tree.
         # Verify focus by editing it with the keyboard and restoring the value.
@@ -350,7 +350,6 @@ outputs=state()['displays']['outputs']
 first=next(o for o in outputs if o['enabled'])
 position=wait(lambda:find('Position','list item'),'Missing Position expander')
 assert not any(a.name.startswith(('Horizontal position','Vertical position','Drag displays to arrange'))
-               or a.name in ('High dynamic range','Pila currently supports SDR output only.')
                for a in tree() if a.getState().contains(pyatspi.STATE_SHOWING))
 scale=wait(lambda:find('Scale','slider'),'Missing stepped Scale slider')
 stops=sorted({step/4 for step in range(2,17)} | {outputs[0]['scale']})
@@ -391,7 +390,7 @@ x=int(rect.x+(rect.width-width*factor)/2+(first['x']+first['current']['width']/f
 y=int(rect.y+(rect.height-height*factor)/2+(first['y']+first['current']['height']/first['scale']*.4)*factor)
 command(driver,str(x),str(y),str(x+30),str(y+8),str(int(width)),str(int(height)))
 wait(lambda:field.queryValue().currentValue!=before,'Dragging did not update the numeric position control')
-# Pila puts the top-left display at the origin after a layout change.
+# Mutter puts the top-left display at the origin after a layout change.
 new_x=int(field.queryValue().currentValue) if len(outputs)>1 else 0
 click(find('Apply display settings','button'))
 wait(lambda:state()['displays']['pending'],'Dragging was not applied')

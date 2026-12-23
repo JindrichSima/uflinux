@@ -21,7 +21,7 @@ struct SuiteCard {
     id: &'static str,
     button: gtk::ToggleButton,
     tick: gtk::Image,
-    size: Option<gtk::Label>,
+    size: gtk::Label,
 }
 
 pub(super) fn watch_desktop(ui: &Ui) {
@@ -293,13 +293,18 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         .build();
     let mut cards = Vec::new();
     for suite in suites(&w.discovery.arch) {
+        let apps = tr(suite.description(&w.discovery.arch));
         let content = gtk::Box::new(gtk::Orientation::Vertical, 7);
         let header = gtk::Box::new(gtk::Orientation::Horizontal, 5);
         for id in suite.icons {
-            let icon = gtk::Image::from_file(format!(
-                "/usr/share/uflinux/{}-icons/{id}.svg",
-                if setup_process() { "oobe" } else { "installer" }
-            ));
+            let icon = if id.ends_with("-symbolic") {
+                gtk::Image::from_icon_name(id)
+            } else {
+                gtk::Image::from_file(format!(
+                    "/usr/share/uflinux/{}-icons/{id}.svg",
+                    if setup_process() { "oobe" } else { "installer" }
+                ))
+            };
             icon.set_pixel_size(28);
             icon.add_css_class("suite-icon");
             header.append(&icon);
@@ -316,12 +321,12 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         name.add_css_class("heading");
         name.set_hexpand(true);
         title.append(&name);
-        let badge = label(if suite.id == "gaming" { "Flatpak" } else { "" });
+        let badge = label("");
         badge.add_css_class("caption");
         badge.add_css_class("suite-badge");
         title.append(&badge);
         content.append(&title);
-        let description = label(&tr(suite.description));
+        let description = label(&apps);
         description.set_max_width_chars(29);
         description.add_css_class("welcome-description");
         description.add_css_class("dim-label");
@@ -333,7 +338,7 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         card.add_css_class("suite-card");
         card.update_property(&[
             gtk::accessible::Property::Label(&tr(suite.name)),
-            gtk::accessible::Property::Description(&tr(suite.description)),
+            gtk::accessible::Property::Description(&apps),
         ]);
         let link = Rc::downgrade(ui);
         card.connect_toggled(move |button| {
@@ -353,7 +358,7 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
             id: suite.id,
             button: card.clone(),
             tick,
-            size: (suite.id != "gaming").then_some(badge),
+            size: badge,
         };
         controls.update(&state);
         cards.push(controls);
@@ -377,12 +382,11 @@ impl SuiteCard {
         } else {
             "changes-prevent-symbolic"
         }));
-        if let Some(badge) = &self.size {
-            let size = state.wizard.sizes.get(self.id);
-            badge.set_visible(size.is_some());
-            if let Some(size) = size {
-                badge.set_text(&format!("≈ {} MiB", size[0].div_ceil(1 << 20)));
-            }
+        let size = state.wizard.suite_download_bytes(self.id);
+        self.size.set_visible(size.is_some());
+        if let Some(bytes) = size {
+            self.size
+                .set_text(&format!("≈ {} MiB", bytes.div_ceil(1 << 20)));
         }
     }
 }

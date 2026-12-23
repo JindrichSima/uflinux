@@ -40,7 +40,7 @@ def wait(predicate, message):
 name = '000 UFLinux Live Catalog Fixture'
 entry = Path(os.environ['XDG_DATA_HOME']) / 'applications/uflinux-catalog-fixture.desktop'
 try:
-    subprocess.run([os.environ['UFLINUX_DESKTOP_BIN'], '--start-menu', '--output', 'HEADLESS-1'],
+    subprocess.run([os.environ['UFLINUX_DESKTOP_BIN'], '--start-menu', '--output', 'Meta-0'],
                    check=True, timeout=5)
     browse = wait(lambda: find('All Applications'), 'All Applications was not available')
     assert browse.queryAction().doAction(0)

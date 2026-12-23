@@ -1,15 +1,15 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=94
+pkgrel=101
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="GPL-3.0-only AND CC-BY-SA-3.0"
 # The desktop and the standalone window both use native Adwaita controls.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
-	libadwaita>=1.9 pila>=0.15.0-r15"
-makedepends="linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
+	libadwaita>=1.9 vulkan-tools"
+makedepends="gstreamer-dev gst-plugins-base-dev linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
 checkdepends="icu-data-full xkeyboard-config pax-utils"
 install="$pkgname-system.post-upgrade"
@@ -25,7 +25,7 @@ case "$CARCH" in
 esac
 if [ "${UFLINUX_SETTINGS_PGO:-}" = 1 ]; then
 	makedepends="$makedepends llvm23 llvm23-dev llvm23-static llvm23-gtest clang23
-		cmake samurai zlib-dev zstd-dev libxml2-dev pila font-dejavu wtype dbus coreutils"
+		cmake samurai zlib-dev zstd-dev libxml2-dev uflinux-compositor font-dejavu dbus coreutils"
 	source="$source llvm-project-23.1.6.src.tar.xz"
 fi
 export CARGO_INCREMENTAL=0
@@ -82,6 +82,7 @@ package() {
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
 	install -Dm755 "$target/uflinux-settingsctl" "$pkgdir/usr/bin/uflinux-settingsctl"
+	install -Dm755 "$target/uflinux-gpu" "$pkgdir/usr/libexec/uflinux-gpu"
 	install -Dm755 "$target/devices" "$pkgdir/usr/libexec/uflinux-bluetooth/devices"
 	install -Dm644 data/bluetooth/devices.json "$pkgdir/usr/share/uflinux/bluetooth/devices.json"
 	install -Dm755 "$target/uflinux-settingsd" "$pkgdir/usr/bin/uflinux-settingsd"
@@ -136,7 +137,7 @@ desktop() {
 	provides="xdg-desktop-portal-gtk4=1.6.6-r3"
 	amove usr/lib/libuflinux-format.so.1
 	amove usr/bin/uflinux-desktop usr/bin/uflinux-supervisor usr/bin/uflinux-settingsd usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
-	amove usr/libexec/uflinux-bluetooth
+	amove usr/libexec/uflinux-bluetooth usr/libexec/uflinux-gpu
 	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
 	amove usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service
 	amove usr/share/xdg-desktop-portal/portals/uflinux.portal usr/share/xdg-desktop-portal/portals/gtk4.portal usr/share/uflinux
@@ -155,7 +156,7 @@ desktop() {
 }
 screencapture() {
 	pkgdesc="UFlinux screenshot and screen recording tool"
-	depends="gpu-screen-recorder>=6.1.7-r9"
+	depends="gpu-screen-recorder>=6.1.7-r13 gst-plugin-pipewire gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly"
 	amove usr/bin/uflinux-screencapture usr/share/applications/org.uflinux.ScreenCapture.desktop
 	amove usr/share/locale/*/LC_MESSAGES/uflinux-screencapture.mo
 }
@@ -168,6 +169,10 @@ system() {
 	pkgdesc="Authorized UFlinux system settings helper"
 	depends="shadow linux-pam polkit-elogind ddcutil tzdata openssl busybox-openrc lsblk tlp~1.11 tlp-openrc tlp-udev
 		!tlp-pd !power-profiles-daemon !acpid !acpid-openrc $pkgname-system-openrc=$pkgver-r$pkgrel"
+	# The x86 graphics driver helper builds initramfs images with mkinitfs -C zstd.
+	if [ "$CARCH" = x86_64 ]; then
+		depends="$depends zstd"
+	fi
 	amove usr/libexec/uflinux-settings-system usr/share/dbus-1/system-services usr/share/dbus-1/system.d
 	amove usr/share/polkit-1 usr/lib/modules-load.d
 	amove etc/uflinux etc/tlp.d etc/elogind etc/pam.d/uflinux-settings

@@ -35,15 +35,18 @@ impl Idle {
         if !live {
             args.extend(["lock", "/usr/libexec/uflinux-lock"].map(String::from));
         }
+        let power = {
+            (
+                "gdbus call --session --dest org.uflinux.Compositor1 --object-path /org/uflinux/Compositor1 --method org.uflinux.Compositor1.Power false",
+                "gdbus call --session --dest org.uflinux.Compositor1 --object-path /org/uflinux/Compositor1 --method org.uflinux.Compositor1.Power true",
+            )
+        };
         for (minutes, (action, resume)) in times.into_iter().zip([
             (
                 "brightnessctl -c backlight -s set 10%-",
                 "brightnessctl -c backlight -r",
             ),
-            (
-                "pila msg action power-off-monitors",
-                "pila msg action power-on-monitors",
-            ),
+            power,
             ("loginctl suspend", ""),
         ]) {
             if minutes == 0 {

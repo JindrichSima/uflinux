@@ -165,17 +165,6 @@ impl Ui {
                 tint.set_css_classes(&["setup-background"]);
             }
             window.present();
-            // A realized window can receive ticks before it is mapped.
-            if ui.mode == Mode::Local {
-                let first = Cell::new(true);
-                window.add_tick_callback(move |_, _| {
-                    if first.take() {
-                        return glib::ControlFlow::Continue;
-                    }
-                    let _ = fs::write("/run/uflinux-first-frame", b"greeter");
-                    glib::ControlFlow::Break
-                });
-            }
             if ui.page.get() == Page::Login {
                 ui.focus();
             }

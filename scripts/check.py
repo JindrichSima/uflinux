@@ -262,31 +262,13 @@ check("modules sysctl" in device_rootfs, \
 # shell pins the same layout the desktop installs above; the libadwaita window
 # asks the toolkit for the layout, which is why the image has to set it.
 settings_shell = (ROOT / "settings/shared/widgets.rs").read_text()
-pila = tomllib.loads((ROOT / "aports/uflinux/pila.toml").read_text())
-check(pila["button-layout"] == ":minimize,maximize,close")
-check(pila["direct-scanout"] and pila["render-late"] and not pila["tearing"])
-check(not pila["shadow"]["enabled"] and not pila["animations"]["enabled"])
-check(pila["dynamic-workspaces"] is False and pila["workspaces"] == 1)
-check(not pila["overview"]["hot-corner"])
-check(all(pila["input"][device]["accel-profile"] == "flat" for device in ("mouse", "trackball")))
-check(pila["bindings"]["Super+Tab"] == "overview")
-for key in ("Super+s", "XF86Search"):
-    check(pila["bindings"][key]["action"] == "spawn uflinux-desktop --search")
-check(pila["tiling"]["enabled"] and pila["bindings"]["Super+z"] == "show-snap-layouts")
-recipe = (ROOT / "aports/pila/APKBUILD").read_text()
-check((ROOT / "settings/core/src/tiling.rs").read_bytes() == (ROOT / "aports/pila/tiling.rs").read_bytes(), \
-    "Keep the Pila and Settings layout models in sync")
-for key in ("pila", "pila-vendor"):
-    check(lock["sources"][key]["sha512"] in recipe)
-pila_sources = shlex.split(re.search(r'^source="([^"]+)"', recipe, re.M).group(1))
-for name in ("headless.sh", "optimize.sh", "pgo-train.py", "tiling.rs", "uflinux-adaptive-vblank.patch", "uflinux-pacing.patch",
-             "uflinux-native-gles.patch", "uflinux-redraw.patch", "uflinux-motion.patch",
-             "uflinux-uploads.patch", "uflinux-window-events.patch", "uflinux-workspaces.patch",
-             "uflinux-desktop.patch", "uflinux-session.patch", "uflinux-tiling.patch",
-             "uflinux-vulkan.patch", "uflinux-blur-budget.patch", "uflinux-wallpaper.patch", "uflinux-fonts.patch", "uflinux-pointing.patch", "vulkan-probe.c"):
-    check(pila_sources.count(name) == 1, f"List {name} once in Pila's source array")
-    digest = hashlib.sha512((ROOT / "aports/pila" / name).read_bytes()).hexdigest()
-    check(f"{digest}  {name}" in recipe, f"Update the Pila checksum for {name}")
+compositor = ROOT / "aports/uflinux-compositor"
+recipe = (compositor / "APKBUILD").read_text()
+for flag in ("-flto=full", "-O3", "--default-library=static", "clang-23"):
+    check(flag in recipe, f"Missing compositor build option {flag}")
+check(not (ROOT / "aports/pila").exists(), "Do not ship the retired compositor")
+for path in ROOT.glob("aports/*/APKBUILD"):
+    check(not re.search(r"\bpila\b", path.read_text()), f"Legacy dependency in {path}")
 gtk_layout = ":minimize,maximize,close"
 gtk_settings = (ROOT / "aports/uflinux/gtk-settings.ini").read_text().splitlines()
 check(f"gtk-decoration-layout={gtk_layout}" in gtk_settings)
@@ -301,7 +283,7 @@ check("color-scheme='prefer-dark'" in override, \
     "the image must set the colour scheme AdwStyleManager and GTK both read")
 portal = (ROOT / "settings/desktop/data/uflinux.portal").read_text()
 check("DBusName=org.freedesktop.impl.portal.desktop.uflinux" in portal)
-check(len(re.findall(r"org.freedesktop.impl.portal.\w+;", portal)) == 13)
+check(len(re.findall(r"org.freedesktop.impl.portal.\w+;", portal)) == 15)
 cursors = (ROOT / "aports/simp1e-cursors/APKBUILD").read_text()
 for source in ("simp1e-cursors", "cursor-generator"):
     check(lock["sources"][source]["sha512"] in cursors, f"simp1e-cursors recipe must pin {source}")
@@ -326,9 +308,9 @@ check('launchable type="desktop-id">org.uflinux.Settings.desktop<' in metainfo, 
     "the AppStream catalogue must point at the launcher the recipe installs")
 check('<translation type="gettext">uflinux-settings</translation>' in metainfo, \
     "the AppStream catalogue must name the gettext domain the catalogues are installed under")
-# Both graphical interfaces share native controls. The desktop links them
-# through settings-ui. Headless services must remain independent of the toolkit.
-for manifest in ("settings/ui/Cargo.toml", "settings/app/Cargo.toml"):
+# The shell, quick panels and Settings use the same libadwaita API floor.
+# Headless services must remain independent of the toolkit.
+for manifest in ("settings/ui/Cargo.toml", "settings/app/Cargo.toml", "settings/desktop/Cargo.toml"):
     adw = tomllib.loads((ROOT / manifest).read_text())["dependencies"]["adw"]
     check(adw["package"] == "libadwaita" and "v1_9" in adw["features"],
           f"{manifest} must support the shared libadwaita controls")
@@ -372,7 +354,7 @@ check(glibc_string["sha512"] in musl, "musl must verify the locked glibc-string 
 check(glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
 ))
-for origin in ("uflinux-grub", "pila", "musl", "connman", "gpu-screen-recorder", "uflinux-lockscreen", "uflinux-setup-cage", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
+for origin in ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "uflinux-lockscreen", "uflinux-compositor", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
     check(recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix")
 for name, digest in lock["image"]["patches"].items():

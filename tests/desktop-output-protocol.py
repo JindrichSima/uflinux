@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exercise desktop panel creation and popup dismissal on monitor hotplug."""
 import json
-from pila_control import output as hotplug_output
+from compositor_control import output as hotplug_output
 import os
 import subprocess
 import time
@@ -38,8 +38,8 @@ def status():
 
 def open_popup(name):
     arguments = ['--start-menu'] if name == 'start' else ['--panel', name]
-    subprocess.run([desktop, *arguments, '--output', 'UF-TEST'], check=True, timeout=5)
-    wait(lambda: status()['popup'] == name and status()['output'] == 'UF-TEST',
+    subprocess.run([desktop, *arguments, '--output', 'Meta-1'], check=True, timeout=5)
+    wait(lambda: status()['popup'] == name and status()['output'] == 'Meta-1',
          f'{name} did not open on the new output')
 
 

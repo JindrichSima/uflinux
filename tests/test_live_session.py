@@ -1,4 +1,4 @@
-"""Run the actual greetd launcher with fake Cage and desktop processes."""
+"""Run the actual greetd launcher with fake compositor and desktop processes."""
 import os
 from pathlib import Path
 import subprocess
@@ -19,11 +19,11 @@ class LiveSessionTests(unittest.TestCase):
         (self.root / "live").touch()
         self.script = (SOURCE / "uflinux-live-session").read_text()
         for original, replacement in (
-            ("/run/uflinux-live", "live"), ("/usr/libexec/uflinux-setup/cage", "cage"), ("/usr/bin/uflinux-session", "desktop"),
+            ("/run/uflinux-live", "live"), ("/usr/bin/uflinux-compositor", "compositor"), ("/usr/bin/uflinux-session", "desktop"),
             ("/dev/dri/renderD128", "live"), ("/sys/class/drm", "drm"),
         ):
             self.script = self.script.replace(original, str(self.root / replacement))
-        self.fake("desktop", '''test -z "${UFLINUX_SETUP_KEYMAP_FD:-}${UFLINUX_LIVE_SESSION:-}${WLR_RENDERER:-}${GSK_RENDERER:-}${GDK_DISABLE:-}"
+        self.fake("desktop", '''test -z "${UFLINUX_SETUP_KEYMAP_FD:-}${UFLINUX_LIVE_SESSION:-}${LIBGL_ALWAYS_SOFTWARE:-}${GSK_RENDERER:-}${GDK_DISABLE:-}"
 test ! -e "$XDG_RUNTIME_DIR/bus"
 echo desktop''')
         self.fake("dbus-run-session", '''test "$1" = --
@@ -37,11 +37,10 @@ rm "$XDG_RUNTIME_DIR/bus"''')
         path.write_text("#!/bin/sh\nset -eu\n" + body + "\n")
         path.chmod(0o755)
 
-    def launch(self, cage, success=True):
-        self.fake("cage", '''test "$*" = "-s -mlast -d -- /usr/bin/uflinux-installer --live-session"
-test "$WLR_LIBINPUT_NO_DEVICES" = 1
-echo "${WLR_RENDERER:-auto} ${GSK_RENDERER:-default} ${XKB_DEFAULT_LAYOUT:-us}:${XKB_DEFAULT_VARIANT:-}"
-''' + cage)
+    def launch(self, compositor, success=True):
+        self.fake("compositor", '''test "$*" = "--wayland --no-x11 --role=installer -- /usr/bin/uflinux-installer --live-session"
+echo "${LIBGL_ALWAYS_SOFTWARE:-auto} ${GSK_RENDERER:-default} ${XKB_DEFAULT_LAYOUT:-us}:${XKB_DEFAULT_VARIANT:-}"
+''' + compositor)
         result = subprocess.run(["sh", "-c", self.script], text=True, capture_output=True,
                                 env={"PATH": str(self.root) + ":/usr/bin:/bin",
                                      "XDG_RUNTIME_DIR": str(self.runtime)}, timeout=4)
@@ -68,7 +67,7 @@ echo "${WLR_RENDERER:-auto} ${GSK_RENDERER:-default} ${XKB_DEFAULT_LAYOUT:-us}:$
         (node / "driver").symlink_to("/sys/bus/virtio/drivers/virtio_gpu")
         self.assertEqual(self.launch(
             'test "$GDK_DISABLE" = gl,vulkan; touch "$UFLINUX_LIVE_SESSION/desktop"'),
-            ["pixman cairo us:", "desktop"])
+            ["1 cairo us:", "desktop"])
 
     def test_setup_has_no_keyboard_restart_file(self):
         self.assertEqual(self.launch('''
@@ -77,22 +76,22 @@ touch "$UFLINUX_LIVE_SESSION/painted"
 test ! -e "$UFLINUX_LIVE_SESSION/resume"
 touch "$UFLINUX_LIVE_SESSION/desktop"'''), ["auto default us:", "desktop"])
 
-    def test_first_boot_only_runs_private_cage_while_pending(self):
+    def test_first_boot_only_runs_private_compositor_while_pending(self):
         launcher = SOURCE.parents[1] / "settings/oobe/data/uflinux-oobe-session"
         pending = self.root / "pending"
         script = launcher.read_text().replace("/var/lib/uflinux/oobe/pending", str(pending))
-        script = script.replace("/usr/libexec/uflinux-setup/cage", str(self.root / "cage"))
+        script = script.replace("/usr/bin/uflinux-compositor", str(self.root / "compositor"))
         script = script.replace("/usr/libexec/uflinux-rv2-graphics", str(SOURCE / "uflinux-rv2-graphics"))
-        self.fake("cage", '''test -z "${UFLINUX_SETUP_LAYOUT:-}"
-test "$*" = "-s -mlast -d -- /usr/bin/uflinux-oobe"
+        self.fake("compositor", '''test -z "${UFLINUX_SETUP_LAYOUT:-}"
+test "$*" = "--wayland --no-x11 --role=oobe -- /usr/bin/uflinux-oobe"
 echo setup''')
         self.assertEqual(subprocess.check_output(["sh", "-c", script]), b"")
         pending.touch()
         self.assertEqual(subprocess.check_output(["sh", "-c", script]), b"setup\n")
 
-    def test_renderer_retry_is_bounded_and_does_not_leak_into_pila(self):
+    def test_renderer_retry_is_bounded_and_does_not_leak_into_desktop(self):
         self.assertEqual(self.launch("exit 1"),
-                         ["auto default us:", "pixman cairo us:", "desktop"])
+                         ["auto default us:", "1 cairo us:", "desktop"])
 
     def test_exit_after_paint_never_replays_installation(self):
         self.assertEqual(self.launch('touch "$UFLINUX_LIVE_SESSION/painted"; exit 1'),

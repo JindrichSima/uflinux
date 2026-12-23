@@ -24,3 +24,5 @@ pub mod print;
 pub mod settings;
 #[cfg(feature = "usb")]
 pub mod usb;
+#[cfg(feature = "access")]
+pub mod compositor;

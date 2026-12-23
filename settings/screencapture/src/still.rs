@@ -10,6 +10,7 @@ use crate::wayland_capture::Client;
 pub struct Window {
     pub identifier: String,
     pub label: String,
+    pub app: String,
 }
 
 pub fn windows() -> Result<Vec<Window>, String> {
@@ -19,6 +20,7 @@ pub fn windows() -> Result<Vec<Window>, String> {
         .filter(|window| !window.identifier.is_empty())
         .map(|window| Window {
             identifier: window.identifier.clone(),
+            app: window.app.clone(),
             label: match (window.title.is_empty(), window.app.is_empty()) {
                 (false, false) => format!("{} — {}", window.title, window.app),
                 (false, true) => window.title.clone(),
@@ -135,4 +137,34 @@ unsafe extern "C" {
         output: *mut *mut u8,
     ) -> usize;
     fn WebPFree(pointer: *mut libc::c_void);
+}
+
+pub fn preview(id: &str, limit: (u32, u32)) -> Result<(i32, i32, Vec<u8>), String> {
+    let cancel = AtomicBool::new(false);
+    let mut client = Client::connect(&cancel)?;
+    let window = client
+        .windows()?
+        .find(|window| window.identifier == id)
+        .cloned()
+        .ok_or("Window closed")?;
+    client.window_frame(&window, false, Some(limit), &cancel)
+}
+
+pub async fn bounds(id: &str) -> Option<(i32, i32, i32, i32)> {
+    use glib::variant::ToVariant;
+    let bus = gio::bus_get_future(gio::BusType::Session).await.ok()?;
+    bus.call_future(
+        Some("org.uflinux.Compositor1"),
+        "/org/uflinux/Compositor1",
+        "org.uflinux.Compositor1",
+        "WindowBounds",
+        Some(&(id.parse::<u64>().ok()?,).to_variant()),
+        None,
+        gio::DBusCallFlags::NO_AUTO_START,
+        1000,
+    )
+    .await
+    .ok()?
+    .get::<((i32, i32, i32, i32),)>()
+    .map(|v| v.0)
 }

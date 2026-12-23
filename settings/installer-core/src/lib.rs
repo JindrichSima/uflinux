@@ -834,12 +834,15 @@ mod tests {
         assert!(w.acknowledgement);
         w.update_software(Software::default());
         assert!(w.acknowledgement);
-        assert_eq!(suites("x86_64").count(), 6);
+        assert_eq!(suites("x86_64").count(), 9);
         for arch in ["aarch64", "ppc64le", "riscv64"] {
-            assert_eq!(suites(arch).count(), 5);
+            assert_eq!(suites(arch).count(), 8);
             assert!(validate_suites(&BTreeSet::from(["gaming".into()]), arch).is_err());
         }
-        w.suites = BTreeSet::from(["office".into(), "gaming".into()]);
+        for id in ["office", "graphics"] {
+            assert!(validate_suites(&BTreeSet::from([id.into()]), "x86_64").is_err());
+        }
+        w.suites = BTreeSet::from(["office-productivity".into(), "gaming".into()]);
         assert_eq!(w.validate(5).unwrap_err(), OFFLINE);
         w.update_software(Software {
             connected: true,
@@ -865,6 +868,33 @@ mod tests {
         assert!(!w.request().unwrap().nvidia);
         w.suites.insert("arbitrary-package".into());
         assert!(w.request().is_err());
+    }
+
+    #[test]
+    fn software_details_reflect_architecture_and_gaming_download_size() {
+        for (arch, has_extras) in [
+            ("x86_64", true),
+            ("aarch64", true),
+            ("ppc64le", true),
+            ("riscv64", false),
+        ] {
+            for (id, extra) in [
+                ("video-animation-audio", "OBS Studio"),
+                ("3d-cad-fabrication", "Blender"),
+            ] {
+                let suite = suites(arch).find(|suite| suite.id == id).unwrap();
+                assert_eq!(suite.description(arch).contains(extra), has_extras);
+            }
+        }
+        let mut w = wizard();
+        w.suites = BTreeSet::from(["gaming".into(), "office-productivity".into()]);
+        w.sizes
+            .insert("office-productivity".into(), [64 << 20, 128 << 20]);
+        assert_eq!(w.suite_download_bytes("gaming"), Some(1536 << 20));
+        assert!(!w.sizes.contains_key("gaming"));
+        let summary = w.software_summary();
+        assert!(summary.contains("Download ≈ 1600 MiB"));
+        assert!(!summary.contains("Some sizes unavailable"));
     }
 
     #[test]

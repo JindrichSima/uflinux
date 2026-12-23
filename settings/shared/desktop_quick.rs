@@ -4,6 +4,7 @@ struct DesktopQuick {
     hidden: Option<Instant>,
     window: gtk::ApplicationWindow,
     card: gtk::Box,
+    fade: crate::popup::CardFade,
     scroll: gtk::ScrolledWindow,
 }
 
@@ -78,8 +79,9 @@ impl App {
         let expired: Vec<_> = panels
             .iter()
             .filter(|(_, q)| {
-                q.hidden
-                    .is_some_and(|t| pressure || Some(t) != newest || t.elapsed().as_secs() >= quick_grace())
+                q.hidden.is_some_and(|t| {
+                    pressure || Some(t) != newest || t.elapsed().as_secs() >= quick_grace()
+                })
             })
             .map(|(k, _)| k.clone())
             .collect();
@@ -173,7 +175,7 @@ impl App {
         card.set_valign(gtk::Align::End);
         card.set_margin_end(8);
         card.set_margin_start(8);
-        card.set_margin_bottom(48);
+        card.set_margin_bottom(crate::popup::PANEL_INSET);
         card.append(&scroll);
         root.add_overlay(&card);
         window.set_child(Some(&root));
@@ -258,6 +260,7 @@ impl App {
                 bindings,
                 window: window.clone(),
                 card,
+                fade: Default::default(),
                 scroll,
             },
         );
@@ -301,10 +304,12 @@ impl App {
             self.desktop_monitor.replace(Some((monitor, id)));
         }
         self.quick.replace(Some(window.clone()));
-        if let Some(quick) = self.desktop_quicks.borrow().get(panel) {
-            crate::popup::animate_card(&quick.card, self.state.borrow().appearance.desktop.popups);
-        }
         window.present();
+        if let Some(quick) = self.desktop_quicks.borrow().get(panel) {
+            quick
+                .fade
+                .play(&quick.card, self.state.borrow().appearance.desktop.popups);
+        }
         // Apply the newest snapshot before the first frame after a hidden interval.
         self.refresh_quick_bindings(&self.state.borrow());
         self.report_first_frame(&window);

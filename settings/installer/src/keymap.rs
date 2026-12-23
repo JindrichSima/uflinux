@@ -1,5 +1,5 @@
-//! Private setup Cage socket. Keep the primary client and its Wayland surface
-//! alive while wlroots switches the physical keyboards to the selected map.
+//! Private setup compositor socket. Keep the primary client and its Wayland surface
+//! alive while Mutter switches the physical keyboards to the selected map.
 use super::*;
 use gtk::gio;
 use std::os::fd::{FromRawFd, OwnedFd};
@@ -51,7 +51,7 @@ fn inherited_socket() -> Option<gio::Socket> {
         return None;
     }
     // SAFETY: fcntl checks the supplied number. Only take ownership of a
-    // successful duplicate. The original signals process exit to Cage, and
+    // successful duplicate. Keep the inherited descriptor private so
     // neither endpoint should survive exec of a helper.
     let owned = unsafe {
         if libc::fcntl(fd, libc::F_SETFD, libc::FD_CLOEXEC) < 0 {

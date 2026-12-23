@@ -14,7 +14,7 @@ python3 scripts/preflight.py --arch ppc64le
 
 `config/sources.lock.json` pins minirootfs hashes, commit archive hashes for the
 vendored sources (aports, ConnMan, gnome-backgrounds, gpu-screen-recorder and
-Pila), feature choices, and the default source epoch.
+Mutter), feature choices, and the default source epoch.
 Downloaded files are checked again on every reuse. Alpine's official package
 repositories remain on the named
 stable branch so security revisions can be incorporated. Their resolved package
@@ -65,7 +65,7 @@ leaves them owned by uid 1000 with mode 640, and the host user that archives or
 restores a cache directory cannot read those files otherwise.
 
 GitHub compiles fourteen portable origins per architecture. These include `connman`,
-`gpu-screen-recorder`, `musl`, `pila`, `simp1e-cursors`, `uflinux`,
+`gpu-screen-recorder`, `musl`, `uflinux-compositor`, `simp1e-cursors`, `uflinux`,
 `uflinux-install`, `uflinux-oobe`, `uflinux-lockscreen` and `uflinux-settings`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
 architecture alone, and `uflinux-rv2-powervr` on riscv64. PR/main builds schedule
@@ -120,9 +120,9 @@ support them. UFLinux controls cgroup placement and OOM behavior.
 
 | Processes | Nice |
 | --- | ---: |
-| Pila | -5 |
+| [UFlinux compositor](compositor.md) | -5 |
 | Lockscreen | -4 |
-| Desktop shell and Cage | -3 |
+| Desktop shell | -3 |
 | Desktop apps, Files provider, RDP session, Wolf, and VA-API encoder | -2 |
 | Greetd and desktop portals | 0 |
 | Bulk file indexing and software catalog refresh | +5 |
@@ -131,8 +131,8 @@ Bulk indexing and catalog refresh also use best-effort I/O priority 6. The
 Files and RDS packages give the index worker and VA-API encoder distinct
 process names so their rules target those workers.
 
-The [Pila package](pila.md) uses the same profile archive and replay option
-as ConnMan and GPU Screen Recorder on native x86_64 and aarch64 builders.
+The [compositor](compositor.md) links the private Mutter libraries with
+Clang 23, full LTO and `-O3`. Its headless backend hosts desktop training jobs.
 
 The ConnMan and GPU Screen Recorder aports use Clang 23 with `-O3`, full LTO,
 and instrumentation PGO on every package architecture. On x86_64 and aarch64,
@@ -207,10 +207,7 @@ compiling, and skips the compiler cache, the musl profiling tools, the compile a
 the clean-rebuild steps when the fetch produced a complete shard. Every job still
 uploads a shard, so image assembly is unaffected.
 
-The build produces 52 portable custom APKs, 57 in total on x86_64 and 53 on riscv64.
-These include ConnMan (7), Pila (3), musl (5), uflinux-lockscreen (1), the Simp1e
-cursors (2), gpu-screen-recorder (4), Settings (8), the distribution packages
-(11), `uflinux-install` (1) and `uflinux-oobe` (1).
+The package manifest lists the current APKs for each architecture.
 The x86_64 extra is the NVIDIA driver origin (five: meta, libraries, utilities,
 firmware and OpenCL), which is published but not on the ISO, so it reaches an
 installed system through the Settings app rather than the image.
@@ -334,7 +331,7 @@ symbols into the debug APKs. There is no `target-cpu=native` or host instruction
 
 For pushed release tags on native x86_64 and aarch64, the Settings origin builds
 the five trained executables with `opt-level=3`, fat LTO, PGO and BOLT. It trains the
-instrumented binaries on private D-Bus and headless Pila and uses the same
+instrumented binaries on private D-Bus and headless UFlinux and uses the same
 workloads to check the final executables. To run that package shard locally on
 the matching architecture, add `--settings-pgo` to the package-stage command.
 The compile artifact includes `settings-pgo-profiles.tar.gz`. The native x86_64

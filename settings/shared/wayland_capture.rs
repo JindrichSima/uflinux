@@ -54,20 +54,36 @@ struct State {
     failed: bool,
     transform: u32,
 }
+#[path = "mutter_capture.rs"]
+mod mutter;
+enum Transport {
+    Mutter(gio::DBusConnection),
+    Wayland(Connection, EventQueue<State>),
+}
 pub struct Client {
-    connection: Connection,
-    queue: EventQueue<State>,
+    transport: Transport,
     state: State,
 }
 
 impl Client {
     pub fn connect(cancel: &AtomicBool) -> Result<Self, String> {
+        if std::env::var("UFLINUX_COMPOSITOR").as_deref() == Ok("mutter") {
+            let bus = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE)
+                .map_err(|e| e.to_string())?;
+            let state = State {
+                windows: mutter::windows(&bus)?,
+                ..Default::default()
+            };
+            return Ok(Self {
+                transport: Transport::Mutter(bus),
+                state,
+            });
+        }
         let connection = Connection::connect_to_env().map_err(|e| e.to_string())?;
         let queue = connection.new_event_queue::<State>();
         connection.display().get_registry(&queue.handle(), ());
         let mut client = Self {
-            connection,
-            queue,
+            transport: Transport::Wayland(connection, queue),
             state: State::default(),
         };
         // Bind the registry globals, then read the output and toplevel metadata.
@@ -77,11 +93,22 @@ impl Client {
     }
 
     pub fn refresh(&mut self, cancel: &AtomicBool) -> Result<(), String> {
-        sync(&self.connection, &mut self.queue, &mut self.state, cancel)
+        match &mut self.transport {
+            Transport::Wayland(connection, queue) => {
+                sync(connection, queue, &mut self.state, cancel)
+            }
+            Transport::Mutter(bus) => {
+                self.state.windows = mutter::windows(bus)?;
+                Ok(())
+            }
+        }
     }
 
     pub fn windows(&self) -> Result<impl Iterator<Item = &Toplevel>, String> {
-        if self.state.list.is_none() || self.state.sources.is_none() || self.state.manager.is_none()
+        if matches!(self.transport, Transport::Wayland(..))
+            && (self.state.list.is_none()
+                || self.state.sources.is_none()
+                || self.state.manager.is_none())
         {
             return Err(mark("Window capture is unavailable on this compositor").into());
         }
@@ -95,6 +122,19 @@ impl Client {
         limit: Option<(u32, u32)>,
         cancel: &AtomicBool,
     ) -> Result<(i32, i32, Vec<u8>), String> {
+        let queue = match &self.transport {
+            Transport::Mutter(bus) => {
+                return mutter::frame(
+                    bus,
+                    mutter::Source::Window(&window.identifier),
+                    cursor,
+                    limit,
+                    None,
+                    cancel,
+                );
+            }
+            Transport::Wayland(_, queue) => queue,
+        };
         let sources = self
             .state
             .sources
@@ -104,7 +144,7 @@ impl Client {
             .proxy
             .as_ref()
             .ok_or(mark("The selected window was closed"))?;
-        let source = sources.create_source(target, &self.queue.handle(), ());
+        let source = sources.create_source(target, &queue.handle(), ());
         self.frame(source, cursor, limit, None, cancel)
     }
 
@@ -116,6 +156,19 @@ impl Client {
         crop: Option<Crop>,
         cancel: &AtomicBool,
     ) -> Result<(i32, i32, Vec<u8>), String> {
+        let queue = match &self.transport {
+            Transport::Mutter(bus) => {
+                return mutter::frame(
+                    bus,
+                    mutter::Source::Output(name),
+                    cursor,
+                    None,
+                    crop,
+                    cancel,
+                );
+            }
+            Transport::Wayland(_, queue) => queue,
+        };
         let sources = self
             .state
             .output_sources
@@ -127,7 +180,7 @@ impl Client {
             .iter()
             .find(|(_, connector)| connector == name)
             .ok_or(mark("The selected screen is unavailable"))?;
-        let source = sources.create_source(output, &self.queue.handle(), ());
+        let source = sources.create_source(output, &queue.handle(), ());
         self.frame(source, cursor, None, crop, cancel)
     }
 
@@ -139,7 +192,10 @@ impl Client {
         crop: Option<Crop>,
         cancel: &AtomicBool,
     ) -> Result<(i32, i32, Vec<u8>), String> {
-        let qh = self.queue.handle();
+        let Transport::Wayland(connection, queue) = &mut self.transport else {
+            unreachable!()
+        };
+        let qh = queue.handle();
         let manager = self
             .state
             .manager
@@ -163,8 +219,8 @@ impl Client {
         };
         let session = manager.create_session(&source, options, &qh, ());
         let result = capture(
-            &self.connection,
-            &mut self.queue,
+            connection,
+            queue,
             &mut self.state,
             cancel,
             &session,
@@ -280,6 +336,25 @@ pub fn rgba_pixels(
     convert(bytes, w, h, format, transform, limit, None)
 }
 
+fn crop_bounds(area: Crop, ow: u32, oh: u32) -> Option<(u32, u32, u32, u32)> {
+    let axis = |edge: i32, span: i32, pixels: u32, logical: i32| {
+        if logical <= 0 || span <= 0 {
+            return None;
+        }
+        let scale = |v: i32| {
+            (f64::from(v) * f64::from(pixels) / f64::from(logical))
+                .round()
+                .clamp(0., f64::from(pixels)) as u32
+        };
+        let start = scale(edge);
+        let end = scale(edge.checked_add(span)?);
+        (end > start).then_some((start, end - start))
+    };
+    let (x, width) = axis(area.origin.0, area.extent.0, ow, area.output.0)?;
+    let (y, height) = axis(area.origin.1, area.extent.1, oh, area.output.1)?;
+    Some((x, y, width, height))
+}
+
 fn convert(
     bytes: &[u8],
     w: u32,
@@ -312,22 +387,7 @@ fn convert(
         ));
     }
     let (left, top, ow, oh) = if let Some(area) = crop {
-        let axis = |edge: i32, span: i32, pixels: u32, logical: i32| {
-            if logical <= 0 || span <= 0 {
-                return None;
-            }
-            let scale = |v: i32| {
-                (f64::from(v) * f64::from(pixels) / f64::from(logical))
-                    .round()
-                    .clamp(0., f64::from(pixels)) as u32
-            };
-            let start = scale(edge);
-            let end = scale(edge.checked_add(span)?);
-            (end > start).then_some((start, end - start))
-        };
-        let (x, width) = axis(area.origin.0, area.extent.0, ow, area.output.0)?;
-        let (y, height) = axis(area.origin.1, area.extent.1, oh, area.output.1)?;
-        (x, y, width, height)
+        crop_bounds(area, ow, oh)?
     } else {
         (0, 0, ow, oh)
     };

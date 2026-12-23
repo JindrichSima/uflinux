@@ -12,6 +12,7 @@ mod recording;
 mod recording_bus;
 mod selection;
 mod shell;
+mod software;
 mod still;
 #[path = "../../shared/wayland_capture.rs"]
 mod wayland_capture;
@@ -39,14 +40,14 @@ Usage:
   uflinux-screencapture --record [options]       Start a recording
 
 Options:
-  --target screen|window|area   Window is for screenshots only (default: from settings)
+  --target screen|window|area   Choose a capture target (default: from settings)
   --delay SECONDS               Extra delay before capturing (max 30)
   --stop                        Stop the active recording
   --silent                      Do not show a notification on failure
   -h, --help                    Show this help
 
-Screenshots and recordings use the folder configured in Settings. With Window
-selected there, recording asks for an area. Control recording from the taskbar.",
+Screenshots and recordings use the folder configured in Settings.
+Control recording from the taskbar.",
 );
 
 /// What the process was asked to do.
@@ -105,7 +106,10 @@ fn main() -> ExitCode {
     if std::env::var_os("WAYLAND_DISPLAY").is_some() {
         gdk::set_allowed_backends("wayland");
     }
-    if gtk::init().is_err() || !gtk4_layer_shell::is_supported() {
+    if gtk::init().is_err()
+        || (!gtk4_layer_shell::is_supported()
+            && std::env::var("UFLINUX_COMPOSITOR").as_deref() != Ok("mutter"))
+    {
         return startup_error(
             mark("Screen capture requires a Wayland session with layer shell"),
             options.silent,
@@ -125,20 +129,22 @@ fn main() -> ExitCode {
     let mode = options.mode;
     let target = prefs.target;
     let loop_ref = main_loop.clone();
-    let monitor_for_choice = monitor.clone();
-    let on_choice = move |choice: overlay::Choice| {
+    let on_choice = move |choice: overlay::Choice,
+                          changes: overlay::Adjustments,
+                          monitor_for_choice: gdk::Monitor| {
         let silent = options.silent;
         if matches!(choice, overlay::Choice::Cancel) {
             loop_ref.quit();
             return;
         }
-        let (prefs, directory) = match refresh() {
+        let (mut prefs, directory) = match refresh() {
             Ok(state) => state,
             Err(error) => {
                 finish(&loop_ref, Outcome::Failed(error), None, silent);
                 return;
             }
         };
+        changes.apply(&mut prefs);
         match choice {
             overlay::Choice::Still(source) => run_still(
                 &loop_ref,
@@ -159,13 +165,6 @@ fn main() -> ExitCode {
         }
     };
 
-    let record_target_needs_choice = mode == Some(Mode::Record) && target == CaptureTarget::Window;
-    if record_target_needs_choice && options.target.is_some() {
-        return startup_error(
-            mark("Window recording is unavailable with this recorder. Choose Screen or Area."),
-            options.silent,
-        );
-    }
     let direct_recording = mode.map(|mode| mode == Mode::Record);
     if target == CaptureTarget::Screen
         && let Some(recording) = direct_recording
@@ -176,20 +175,20 @@ fn main() -> ExitCode {
         );
         // Start inside the loop so an immediate startup error can quit it.
         glib::idle_add_local_once(move || {
-            on_choice(if recording {
-                overlay::Choice::Video(source)
-            } else {
-                overlay::Choice::Still(source)
-            })
+            on_choice(
+                if recording {
+                    overlay::Choice::Video(source)
+                } else {
+                    overlay::Choice::Still(source)
+                },
+                overlay::Adjustments::default(),
+                monitor,
+            )
         });
     } else {
         overlay::show(
             &monitor,
-            if record_target_needs_choice {
-                CaptureTarget::Area
-            } else {
-                target
-            },
+            prefs,
             backend::backend_available(),
             direct_recording,
             on_choice,
@@ -265,7 +264,7 @@ async fn run_recording(
     target: Target,
     silent: bool,
 ) {
-    let controls = match recording::Controls::claim() {
+    let mut controls = match recording::Controls::claim() {
         Ok(controls) => controls,
         Err(message) => {
             finish(main_loop, Outcome::Failed(message), None, silent);
@@ -310,6 +309,15 @@ async fn run_recording(
     } else if prefs.container.as_deref() == Some("mp3") {
         prefs.container = None;
     }
+    if software::required() && prefs.container.as_deref() == Some("webm") {
+        prefs.container = None;
+        if !silent {
+            notify(
+                &tr("Screen recording"),
+                &tr("Saving as MP4 because no WebM hardware encoder is available."),
+            );
+        }
+    }
     let extension = container_extension(prefs.container.as_deref().unwrap_or("mp4"));
     let path = output::unique_path(directory, &output::filename(extension));
     let job = Job {
@@ -317,11 +325,19 @@ async fn run_recording(
         path,
         prefs,
     };
+    let node = match controls.open_stream(&job).await {
+        Ok(id) => id,
+        Err(error) => {
+            finish(main_loop, Outcome::Failed(error), None, silent);
+            return;
+        }
+    };
     let socket = output::socket_path();
     let loop_ref = main_loop.clone();
     let started = Recorder::start(
         &job,
         Some(&socket),
+        node,
         |software| {
             CONTROLS.with(|slot| {
                 if let Some(controls) = slot.borrow().as_ref() {
@@ -399,16 +415,17 @@ fn notify(title: &str, body: &str) {
 }
 
 /// Stops a running recording when the session manager terminates us. The
-/// recorder finishes the file on its own and outlives this process.
+/// main loop stays alive until the muxer has finalized the output.
 fn watch_shutdown_signals() {
     for signal in [libc::SIGINT, libc::SIGTERM] {
         glib_unix::unix_signal_add_local_once(signal, || {
             RECORDER.with(|slot| {
-                if let Some(recorder) = slot.borrow_mut().take() {
-                    recorder.terminate();
+                if let Some(recorder) = slot.borrow().as_ref() {
+                    recorder.stop();
+                } else {
+                    std::process::exit(0);
                 }
             });
-            std::process::exit(0);
         });
     }
 }

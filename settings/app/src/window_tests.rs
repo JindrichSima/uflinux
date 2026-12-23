@@ -926,3 +926,224 @@ fn settings_window() {
         }
     }
 }
+
+/// Exercise the real widgets on a private display without modifying live hardware.
+#[test]
+#[ignore = "requires a private GTK display and UFLINUX_SETTINGS_SCREENSHOTS"]
+fn compositor_gallery() {
+    adw::init().unwrap();
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestGallery")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let mut app = App::for_desktop(&application);
+    Rc::get_mut(&mut app).unwrap().desktop_mode = false;
+    app.local_action.replace(Some(Rc::new(|_| {
+        Box::pin(async { Ok(serde_json::Value::Null) })
+    })));
+    let css = gtk::CssProvider::new();
+    css.load_from_string(concat!(
+        include_str!("../../shared/setup.css"),
+        include_str!("settings.css")
+    ));
+    gtk::style_context_add_provider_for_display(
+        &gtk::gdk::Display::default().unwrap(),
+        &css,
+        gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+    );
+    let mut state = test_snapshot::fixture();
+    use settings_core::pointing::{Control, Device, Kind, ProfileSettings};
+    state.pointing.devices = Some(
+        ["Studio mouse", "Travel mouse"]
+            .into_iter()
+            .enumerate()
+            .map(|(index, name)| Device {
+                name: name.into(),
+                kind: Kind::Mouse,
+                connection_id: Some(format!("connection-{index}")),
+                profile_id: Some(format!("a{index}")),
+                controls: vec![
+                    Control::AccelProfile,
+                    Control::AccelSpeed,
+                    Control::ScrollFactor,
+                    Control::NaturalScroll,
+                    Control::LeftHanded,
+                    Control::MiddleEmulation,
+                ],
+            })
+            .collect(),
+    );
+    state.pointing.mice.insert(
+        "a1".into(),
+        ProfileSettings {
+            accel_speed: Some(-0.3),
+            ..Default::default()
+        },
+    );
+    state.displays.available = true;
+    state.appearance.desktop.reduced_motion = 2;
+    state.rdp.installed = true;
+    state.rdp.moonlight.installed = true;
+    state.appearance.desktop.dynamic = true;
+    state
+        .appearance
+        .desktop
+        .window_rules
+        .push(settings_core::desktop::WindowRule {
+            app: "org.gnome.TextEditor".into(),
+            placement: 1,
+            workspace: 2,
+            ..Default::default()
+        });
+    let mode = Mode {
+        width: 2560,
+        height: 1440,
+        refresh: 144_000,
+        preferred: true,
+    };
+    state.displays.outputs = vec![Output {
+        name: "DP-1".into(),
+        model: "Studio Display".into(),
+        enabled: true,
+        scale: 1.25,
+        adaptive_sync: true,
+        adaptive_sync_control: true,
+        hdr_control: true,
+        six_bpc_control: true,
+        current: Some(mode.clone()),
+        modes: vec![mode],
+        ..Default::default()
+    }];
+    app.create_full("displays");
+    let window = app.parent().unwrap();
+    let directory =
+        std::path::PathBuf::from(std::env::var_os("UFLINUX_SETTINGS_SCREENSHOTS").unwrap());
+    std::fs::create_dir_all(&directory).unwrap();
+    for (scheme, style) in [
+        (theme::DARK, adw::ColorScheme::ForceDark),
+        (theme::LIGHT, adw::ColorScheme::ForceLight),
+    ] {
+        state.appearance.color_scheme = scheme.into();
+        app.receive_snapshot(&state);
+        adw::StyleManager::default().set_color_scheme(style);
+        for page in [
+            "displays",
+            "desktop",
+            "tiling",
+            "pointing-devices",
+            "screen-capture",
+            "remote-desktop",
+        ] {
+            window.set_default_size(1100, 900);
+            app.open_page(page);
+            settle();
+            let root = app
+                .stack
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .visible_child()
+                .unwrap();
+            let scroll = root
+                .ancestor(gtk::ScrolledWindow::static_type())
+                .or_else(|| find(&root, &|w| w.is::<gtk::ScrolledWindow>()))
+                .and_then(|w| w.downcast::<gtk::ScrolledWindow>().ok());
+            let save = |suffix: &str| {
+                settle();
+                let paintable = gtk::WidgetPaintable::new(Some(&window));
+                let snap = gtk::Snapshot::new();
+                paintable.snapshot(&snap, window.width() as f64, window.height() as f64);
+                let node = snap.to_node().unwrap();
+                let texture = window.renderer().unwrap().render_texture(&node, None);
+                texture
+                    .save_to_png(directory.join(format!("{scheme}-{page}{suffix}.png")))
+                    .unwrap();
+            };
+            if page == "pointing-devices" {
+                let picker = find(&root, &|widget| widget.widget_name() == "connected-mice")
+                    .and_downcast::<gtk::FlowBox>()
+                    .unwrap();
+                picker.select_child(&picker.child_at_index(1).unwrap());
+            }
+            save("");
+            if let Some(scroll) = scroll {
+                let adj = scroll.vadjustment();
+                if adj.upper() > adj.page_size() + 10. {
+                    if page == "desktop" {
+                        adj.set_value((adj.upper() - adj.page_size()) / 2.);
+                        save("-motion");
+                    }
+                    adj.set_value(adj.upper() - adj.page_size());
+                    save("-more");
+                    if page == "displays" {
+                        for (title, suffix) in [
+                            ("High dynamic range (HDR)", "-hdr"),
+                            ("6-bit color (SDR only)", "-six-bit"),
+                        ] {
+                            let toggle = find(&root, &|widget| {
+                                widget
+                                    .downcast_ref::<adw::SwitchRow>()
+                                    .is_some_and(|row| row.title() == title)
+                            })
+                            .and_downcast::<adw::SwitchRow>()
+                            .unwrap();
+                            toggle.set_active(true);
+                            settle();
+                            adj.set_value(adj.upper() - adj.page_size());
+                            save(suffix);
+                            toggle.set_active(false);
+                        }
+                    }
+                    if page == "desktop" {
+                        let add = find(&root, &|w| {
+                            w.downcast_ref::<gtk::Button>()
+                                .is_some_and(|b| b.label().as_deref() == Some("New Rule"))
+                        })
+                        .unwrap();
+                        add.downcast::<gtk::Button>().unwrap().emit_clicked();
+                        save("-rule");
+                        let dialog =
+                            find(window.upcast_ref(), &|w| w.is::<adw::AlertDialog>()).unwrap();
+                        dialog.downcast::<adw::AlertDialog>().unwrap().close();
+                        settle();
+                        let label = find(&root, &|w| w.is::<adw::ShortcutLabel>()).unwrap();
+                        let row = label.ancestor(adw::ActionRow::static_type()).unwrap();
+                        row.downcast::<adw::ActionRow>().unwrap().activate();
+                        save("-shortcut");
+                        if let Some(dialog) =
+                            find(window.upcast_ref(), &|w| w.is::<adw::AlertDialog>())
+                        {
+                            dialog.downcast::<adw::AlertDialog>().unwrap().close();
+                        }
+                        settle();
+                    }
+                    adj.set_value(0.);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn gpu_menu_symbols_are_bundled_without_a_system_icon_theme() {
+    use crate::menu_icons::{choice, hardware};
+    use settings_core::graphics::{Kind, Preference};
+    let bytes = glib::Bytes::from_static(include_bytes!(concat!(
+        env!("OUT_DIR"),
+        "/quick-icons.gresource"
+    )));
+    let resource = gio::Resource::from_data(&bytes).unwrap();
+    for (group, name) in [
+        ("actions", choice(&[], &Preference::Automatic)),
+        ("status", choice(&[], &Preference::PowerSaving)),
+        ("status", choice(&[], &Preference::HighPerformance)),
+        ("actions", hardware(Kind::Integrated)),
+        ("actions", hardware(Kind::Discrete)),
+    ] {
+        let path = format!("/org/uflinux/Quick/icons/scalable/{group}/{name}.svg");
+        assert!(
+            resource.lookup_data(&path, gio::ResourceLookupFlags::NONE).is_ok(),
+            "Missing bundled symbol {name}"
+        );
+    }
+}

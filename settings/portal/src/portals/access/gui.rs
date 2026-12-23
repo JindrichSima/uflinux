@@ -111,6 +111,9 @@ impl AccessUi {
         // We use our CustomDialog which wraps a standard GtkWindow instead of a GtkDialog.
         // GtkDialog is deprecated in GTK4.
         let dialog = crate::gui::dialog::CustomDialog::new(&self.title, self.modal);
+        if self.choices.is_none() {
+            dialog.window.set_default_size(440, 220);
+        }
 
         let deny_label = self
             .deny_label

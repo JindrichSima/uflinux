@@ -176,7 +176,7 @@ impl DesktopIcons {
         Rc::new(icons)
     }
     pub fn connect(self: &Rc<Self>) {
-        if !gtk4_layer_shell::is_supported() {
+        if !gtk4_layer_shell::is_supported() && !uflinux_settings_daemon::compositor::active() {
             return;
         }
         let weak = Rc::downgrade(self);
@@ -517,7 +517,9 @@ impl DesktopIcons {
     fn update_input_regions(&self) {
         for output in self.outputs.borrow().iter() {
             if let Some(surface) = output.window.surface() {
-                output.window.set_keyboard_mode(KeyboardMode::OnDemand);
+                if gtk4_layer_shell::is_supported() {
+                    output.window.set_keyboard_mode(KeyboardMode::OnDemand);
+                }
                 surface.set_input_region(None);
             }
         }

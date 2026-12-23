@@ -1,4 +1,4 @@
-//! Full Settings only. Pila renders the actual picker.
+//! Full Settings only. UFlinux Compositor renders the actual picker.
 use super::*;
 use settings_core::tiling::{Layout, MAX_LAYOUTS, Tile, UNIT};
 use std::{
@@ -27,12 +27,12 @@ struct Page {
 
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let options = group(parent, "Window snapping");
-    options.set_description(Some(&crate::widgets::tr("Drag a window toward the top center of the screen and release it over a tile. The very top edge still maximizes.")));
+    options.set_description(Some(&crate::widgets::tr("Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize.")));
     let switches = [
         "Tiling flyout",
         "Show drag indicator",
         "Placement preview",
-        "Open with Super+Z",
+        "Enable keyboard shortcut",
     ]
     .map(|title| {
         let switch = adw::SwitchRow::builder().title(tr(title)).build();
@@ -50,7 +50,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let gap_row = row("Window gaps", &gaps);
     gap_row.set_property(
         "subtitle",
-        crate::widgets::tr("Space around snapped and maximized windows, in logical pixels"),
+        crate::widgets::tr("Space around snapped windows, in logical pixels"),
     );
     options.add(&gap_row);
 

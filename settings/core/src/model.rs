@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-/// The entire managed Pila tiling fragment. Pila owns the global gaps option.
+/// Window layouts and the gap shared by adjacent tiles.
 #[derive(Clone, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct WindowTiling {
@@ -338,7 +338,15 @@ pub struct Output {
     pub scale: f64,
     pub transform: u32,
     pub adaptive_sync: bool,
+    #[serde(default)]
+    pub hdr: bool,
+    #[serde(default)]
+    pub six_bpc: bool,
     pub adaptive_sync_control: bool,
+    #[serde(default)]
+    pub hdr_control: bool,
+    #[serde(default)]
+    pub six_bpc_control: bool,
     pub current: Option<Mode>,
     pub modes: Vec<Mode>,
 }
@@ -360,6 +368,8 @@ impl Output {
             scale: self.scale,
             transform: self.transform,
             adaptive_sync: self.adaptive_sync,
+            hdr: self.hdr,
+            six_bpc: self.six_bpc,
         }
     }
 }
@@ -381,6 +391,10 @@ pub struct OutputConfig {
     pub scale: f64,
     pub transform: u32,
     pub adaptive_sync: bool,
+    #[serde(default)]
+    pub hdr: bool,
+    #[serde(default)]
+    pub six_bpc: bool,
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Brightness {
@@ -760,7 +774,7 @@ impl CaptureTarget {
     pub fn label(self) -> &'static str {
         match self {
             Self::Screen => capture_label("Screen"),
-            Self::Window => capture_label("Window (screenshots only)"),
+            Self::Window => capture_label("Window"),
             Self::Area => capture_label("Area"),
         }
     }
@@ -817,10 +831,10 @@ pub enum AudioSource {
 impl AudioSource {
     pub fn label(self) -> &'static str {
         match self {
-            Self::None => ui_label("No audio"),
-            Self::Output => ui_label("System output"),
-            Self::Input => ui_label("Microphone"),
-            Self::OutputAndInput => ui_label("System output and microphone"),
+            Self::None => capture_label("No audio"),
+            Self::Output => capture_label("System output"),
+            Self::Input => capture_label("Microphone"),
+            Self::OutputAndInput => capture_label("System output and microphone"),
         }
     }
     /// The value for the backend's -a option, or None when nothing is captured.

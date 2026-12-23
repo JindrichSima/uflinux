@@ -298,7 +298,7 @@ pub(crate) fn scroll(child: &impl IsA<gtk::Widget>) -> gtk::ScrolledWindow {
 #[cfg(not(uflinux_setup))]
 pub(crate) fn panel_height(height: i32, full: bool) -> i32 {
     // Preserve the taskbar, the gap above it, top clearance and card padding.
-    let available = (height - crate::popup::PANEL_HEIGHT - 8 - 16).max(160);
+    let available = (height - crate::popup::PANEL_INSET - 16).max(160);
     let card = if full {
         available
     } else {

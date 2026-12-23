@@ -12,6 +12,28 @@ const fn mark(text: &str) -> &str {
     text
 }
 
+pub async fn logout() -> Result<()> {
+    {
+        let connection = gio::bus_get_future(gio::BusType::Session)
+            .await
+            .map_err(|error| error.to_string())?;
+        connection
+            .call_future(
+                Some("org.uflinux.Compositor1"),
+                "/org/uflinux/Compositor1",
+                "org.uflinux.Compositor1",
+                "Quit",
+                None,
+                None,
+                gio::DBusCallFlags::NO_AUTO_START,
+                2000,
+            )
+            .await
+            .map(|_| ())
+            .map_err(|error| error.to_string())
+    }
+}
+
 pub async fn session_action(method: &str) -> Result<()> {
     use glib::variant::ToVariant;
 

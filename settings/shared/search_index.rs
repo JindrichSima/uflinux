@@ -24,6 +24,7 @@ const fn mark(s: &str) -> &str {
 // Page id, displayed result, native row/group title or stack child, aliases.
 #[rustfmt::skip]
 pub const SETTINGS: &[(&str,&str,&str,&str)] = &[
+    ("graphics", mark("Graphics"), "", mark("gpu applications graphics card power saving high performance integrated discrete graphics prime offload")),
     ("network", mark("Wi-Fi"), "wifi", mark("wifi wireless internet scan hidden enterprise dns proxy routes addressing")),
     ("network", mark("Ethernet"), "ethernet", mark("wired lan internet dns proxy ip address routes")),
     ("bluetooth", mark("Search for Devices…"), "bluetooth-scan", mark("add device pair scan connect devices headphones earbuds radio noise cancelling anc")),

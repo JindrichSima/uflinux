@@ -76,6 +76,20 @@ if os.environ.get("UFLINUX_TEST_WATCH") == "1":
     assert any(c['id'] == 'alerts' for c in watch['controls'])
     assert any(c['id'] == 'activity' for c in watch['controls'])
     assert all(c['id'] not in ('steps', 'pulse') for c in watch['controls'])
+
+    # Service resolution can bounce while Connected stays true. The module must
+    # retry if its control transport becomes usable only after the first probe.
+    def watch_fixture(method):
+        bus.call_sync('org.bluez', device, 'org.uflinux.TestBlueZ', method, None, None, 0, 5000, None)
+
+    watch_fixture('RestartWatchServices')
+    watch = device_view(wait(lambda s: device_view(s)['module_error'], 'No probe after service restart'))
+    assert watch['connected'] and not watch['controls']
+    watch_fixture('RestoreWatchControls')
+    watch = device_view(wait(lambda s: device_view(s)['controls'], 'Controls did not recover automatically'))
+    assert watch['connected'] and not watch['module_error'] and 'module_error_reason' not in watch
+    assert {c['id'] for c in watch['controls']} >= {'activity', 'alerts'}
+
     call({'action': 'bluetooth-poll', 'device': device})
     assert not device_view(state())['busy']
     # A user request takes priority even when a background read is pending.

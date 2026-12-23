@@ -23,7 +23,7 @@ class PerformanceTests(unittest.TestCase):
     def test_compare_requires_matched_runs_and_checks_limits(self):
         rows = [dict(variant=name, setup=['device', 60], idle_cpu=.1, idle_pss_kib=10000,
                      settled_pss_kib=12000, p99_periods=1, missed_percent=0)
-                for name in ('labwc', 'pila', 'optimized') for _ in range(3)]
+                for name in ('labwc', 'mutter', 'optimized') for _ in range(3)]
         self.assertFalse(probe.compare(rows)['failures'])
         for row in rows[-2:]:
             row.update(p99_periods=1.3, missed_percent=.5, idle_cpu=.4, settled_pss_kib=20000)
@@ -54,7 +54,7 @@ class PerformanceTests(unittest.TestCase):
     def reports(self):
         return [dict(variant=side, pair=i, setup=['device', 'x86_64', 'kernel', 'hardware', 60, 3600, 60],
                      output='DP-1', presented=3600, session=['boot', i, side], workload=None,
-                     renderer='Zink' if side == 'baseline' else 'native', binary='pila',
+                     renderer='Zink' if side == 'baseline' else 'native', binary='mutter',
                      timing='default', idle_cpu=.1, idle_pss_kib=10000, settled_pss_kib=12000,
                      p99_periods=1, p999_periods=2, max_periods=2, consecutive_misses=1,
                      missed_percent=.3 if side == 'baseline' else .1, discarded=0,

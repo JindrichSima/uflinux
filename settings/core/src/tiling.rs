@@ -1,8 +1,8 @@
-//! Shared by Settings and the Pila package. No toolkit or compositor dependencies.
+//! Layout definitions shared by Settings and the session service. No toolkit or compositor dependencies.
 use serde::{Deserialize, Serialize};
 
 /// Marks a message for the message extractor. Settings looks these sentences up in its
-/// catalogue before showing them; Pila has no catalogues, so the call is a no-op there.
+/// catalogue before showing them.
 /// `po/settings/Makefile` extracts this file with `-kmark`.
 const fn mark(s: &str) -> &str {
     s

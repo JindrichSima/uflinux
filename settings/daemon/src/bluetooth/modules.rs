@@ -8,6 +8,11 @@ use serde::Deserialize;
 use std::os::unix::fs::MetadataExt;
 const REGISTRY: &str = "/usr/share/uflinux/bluetooth";
 const LIBEXEC: &str = "/usr/libexec/uflinux-bluetooth";
+const PROBE_RETRY_DELAYS: [Duration; 3] = [
+    Duration::from_secs(1),
+    Duration::from_secs(3),
+    Duration::from_secs(8),
+];
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Profile {
@@ -60,6 +65,8 @@ struct Active {
     identity: Identity,
     queue: std::collections::VecDeque<(String, String)>,
     initial: bool,
+    probe_retries: usize,
+    probe_retry: Option<glib::SourceId>,
     source: String,
     error: String,
     alerts: WatchAlerts,
@@ -81,9 +88,46 @@ impl Active {
             }
         }
     }
+
+    fn cancel_probe_retry(&mut self) {
+        if let Some(retry) = self.probe_retry.take() {
+            retry.remove();
+        }
+    }
+
+    fn schedule_probe_retry(&mut self, client: &Rc<Client>, path: &str) {
+        let Some(&delay) = PROBE_RETRY_DELAYS.get(self.probe_retries) else {
+            return;
+        };
+        self.probe_retries += 1;
+        let weak = Rc::downgrade(client);
+        let path = path.to_owned();
+        self.probe_retry = Some(glib::timeout_add_local_once(delay, move || {
+            let Some(client) = weak.upgrade() else { return };
+            let mut active = client.modules.active.borrow_mut();
+            let Some(a) = active.get_mut(&path) else {
+                return;
+            };
+            a.probe_retry.take();
+            let device = client
+                .view
+                .borrow()
+                .devices
+                .iter()
+                .find(|d| d.path == path && d.connected)
+                .cloned();
+            if let Some(d) = device
+                && run(&client, a, &d, serde_json::json!({"op":"probe"})).is_ok()
+            {
+                drop(active);
+                client.render();
+            }
+        }));
+    }
 }
 impl Drop for Active {
     fn drop(&mut self) {
+        self.cancel_probe_retry();
         if let Some(child) = self.child.take() {
             child.force_exit();
         }
@@ -202,7 +246,7 @@ impl Modules {
         let Some(a) = active.get_mut(&device.path) else {
             return;
         };
-        if a.child.is_some() || !a.queue.is_empty() || a.initial {
+        if a.child.is_some() || !a.queue.is_empty() || a.probe_retry.is_some() {
             return;
         }
         if run(client, a, device, serde_json::json!({"op":"probe"})).is_ok() {
@@ -505,6 +549,7 @@ fn run(
     msg["address"] = d.address.clone().into();
     msg["device"] = d.path.clone().into();
     let child = launch(a)?;
+    a.cancel_probe_retry();
     let path = d.path.clone();
     let token = a.token;
     let weak = Rc::downgrade(client);
@@ -521,18 +566,12 @@ fn run(
                 return;
             };
             a.child = None;
-            if std::mem::take(&mut a.polling) {
-                // A failed background read must not replace confirmed controls,
-                // post an error or advance a preset queue.
-                if let Ok(Ok(controls)) = result
-                    && !controls.is_empty()
+            if std::mem::take(&mut a.polling)
+                && !matches!(&result, Ok(Ok(controls)) if !controls.is_empty()
                     && !obex::locked()
-                    && controls != a.controls
-                {
-                    a.controls = controls;
-                    drop(active);
-                    client.render();
-                }
+                    && (a.initial || controls != &a.controls || !a.error.is_empty()))
+            {
+                // Keep the last confirmed state after a failed background read.
                 return;
             }
             if msg["op"] == "notify" {
@@ -557,7 +596,11 @@ fn run(
                     crate::mark("Device did not confirm the change."),
                 );
             }
-            let initial = std::mem::take(&mut a.initial);
+            if a.initial && !a.error.is_empty() && msg["op"] == "probe" {
+                // BlueZ can report the device ready before its control channel responds.
+                a.schedule_probe_retry(&client, &path);
+            }
+            let initial = a.error.is_empty() && std::mem::take(&mut a.initial);
             let d = client
                 .view
                 .borrow()

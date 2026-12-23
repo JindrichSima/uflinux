@@ -1,5 +1,5 @@
 #!/bin/sh
-# Exercise the unfinished desktop in an isolated headless pila session.
+# Exercise the unfinished desktop in an isolated headless UFlinux session.
 set -eu
 if [ "${UFLINUX_TEST_BUS:-}" != 1 ]; then
     exec dbus-run-session -- env UFLINUX_TEST_BUS=1 sh "$0"
@@ -13,7 +13,7 @@ mkdir -p "$XDG_RUNTIME_DIR/config"
 if [ "${UFLINUX_TEST_FILES_INTEGRATION:-0}" = 1 ] || [ "${UFLINUX_TEST_FILES_FALLBACK:-0}" = 1 ]; then
     export HOME="$XDG_RUNTIME_DIR/home"
     export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences" XDG_DATA_HOME="$HOME/.local/share" XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"
-    export XDG_CURRENT_DESKTOP=pila
+    export XDG_CURRENT_DESKTOP=UFlinux
     mkdir -p "$HOME/Desktop" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME/applications"
 fi
 if [ "${UFLINUX_TEST_CATALOG:-0}" = 1 ]; then
@@ -37,8 +37,8 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 # shellcheck disable=SC1091
-. /usr/libexec/pila-headless.sh
-pila_headless_start
+. /usr/libexec/uflinux-headless.sh
+uflinux_headless_start
 if [ "${UFLINUX_TEST_PANEL_INTERACTION:-0}" = 1 ]; then
     # The fixture needs a pinned terminal even on a fresh desktop profile.
     export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences"

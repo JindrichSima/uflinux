@@ -100,7 +100,7 @@ def run():
         wait('Networking disabled')
         bus.call_sync(NAME, PATH, NAME, 'SetOffline', GLib.Variant('(b)', (False,)), None, Gio.DBusCallFlags.NONE, 5000, None)
         wait('Disconnected')
-        subprocess.run([env['UFLINUX_DESKTOP_BIN'], '--panel', 'sound', '--output', 'HEADLESS-1'], check=True, timeout=5)
+        subprocess.run([env['UFLINUX_DESKTOP_BIN'], '--panel', 'sound', '--output', 'Meta-0'], check=True, timeout=5)
         bus.call_sync(NAME, PATH, NAME, 'SetStreams', GLib.Variant('(i)', (1,)), None, Gio.DBusCallFlags.NONE, 5000, None)
         first = wait_stream('Fixture stream 1')
         bus.call_sync(NAME, PATH, NAME, 'SetStreams', GLib.Variant('(i)', (2,)), None, Gio.DBusCallFlags.NONE, 5000, None)
@@ -111,7 +111,7 @@ def run():
         while stream('Fixture stream 2') and time.monotonic() < deadline: time.sleep(.05)
         assert not stream('Fixture stream 2'), 'Removed stream survived'
         assert not first.getState().contains(pyatspi.STATE_DEFUNCT), 'Existing stream widget was rebuilt on removal'
-        subprocess.run([env['UFLINUX_DESKTOP_BIN'], '--start-menu', '--output', 'HEADLESS-1'], check=True, timeout=5)
+        subprocess.run([env['UFLINUX_DESKTOP_BIN'], '--start-menu', '--output', 'Meta-0'], check=True, timeout=5)
         bus.call_sync(NAME, PATH, NAME, 'RequestAuth', None, None, Gio.DBusCallFlags.NONE, 5000, None)
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:

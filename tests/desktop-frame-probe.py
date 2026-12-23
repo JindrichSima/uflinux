@@ -82,7 +82,7 @@ def main():
     binary = os.environ['UFLINUX_DESKTOP_BIN']
 
     if args.input == 'pointer':
-        from pila_control import _request, primary_size
+        from compositor_control import _request, primary_size
         _, height = primary_size()
 
     def command(*arguments):
@@ -102,7 +102,7 @@ def main():
         elif button is not None:
             assert button.queryAction().doAction(0), f'Panel action failed for {menu}'
         else:
-            command(*arguments, '--output', 'HEADLESS-1')
+            command(*arguments, '--output', 'Meta-0')
         pattern = (r'UFLINUX_START_PAINT_US=(\d+)' if menu == 'start' else
                    r'UFLINUX_QUICK_PAINT_US=(\d+) panel=' + menu + r'\b')
         deadline = time.monotonic() + 10
@@ -164,7 +164,7 @@ def main():
                                for key, value in memory['cycled'].items()}
     finally:
         command('--hide')
-    source = {'cli': 'CLI startup', 'panel': 'AT-SPI action', 'pointer': 'Pila headless pointer dispatch'}
+    source = {'cli': 'CLI startup', 'panel': 'AT-SPI action', 'pointer': 'Mutter virtual pointer dispatch'}
     output = {'measurement': args.input + '-to-accessibility-after-paint-upper-bound', 'menus': results,
               'limitations': [f'Includes {source[args.input]} and accessibility observation overhead',
                               'Physical input latency and release readiness require separate tests']}

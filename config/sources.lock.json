@@ -95,17 +95,9 @@
       "url": "https://gitlab.com/cursors/cursor-generator/-/archive/dd4a730c4a45c73c580220658bd1f21f141f8a55/cursor-generator-dd4a730c4a45c73c580220658bd1f21f141f8a55.tar.gz",
       "sha512": "28bfd220b9b7ffa910068097169e3f050dab0904c5fe4efe6b3f56df568a6303fcdcf9f331a3c2ab1b38e365b4b8ad89c7f1033573f74bdc5c2b8bc1ad9d4c0e"
     },
-    "uflinux-setup-cage": {
-      "url": "https://codeload.github.com/cage-kiosk/cage/tar.gz/refs/tags/v0.3.1",
-      "sha512": "b220767df979e4315233643d8285c9a26925684f95ef1d0c3ad87e05042598c33e630ba960a5569e3ee971a2e86ff0f44ac7361f03dcc5dee78995faa8fa1189"
-    },
-    "pila": {
-      "url": "https://codeload.github.com/igalmarino/pila/tar.gz/d5653c5bd6cca39b2b871507f602c2feaabe9c75",
-      "sha512": "70328eb9be67eb8fcbfc91802cf78e5bb5ecf2ff8b09eecf16826a4975029ced43cccf7b8f54ba162a0ed37c3b13399bf28c67581c20b4fa4342f5755825cba7"
-    },
-    "pila-vendor": {
-      "url": "https://github.com/igalmarino/pila/releases/download/v0.15.0/pila-0.15.0-vendor.tar.xz",
-      "sha512": "566fa1353ebc6d7da0b46d262fe42100c0464c95b210046f9080ef541bf42c5d9a047223b1c996142a89da1b0f1978532d0954d62e66ec651df78ca445046fe5"
+    "uflinux-compositor": {
+      "url": "https://download.gnome.org/sources/mutter/51/mutter-51.2.tar.xz",
+      "sha512": "248e48582434469630ad20671e4489ced735df3a829a4d3efdd4e01912f671acf581393322e138c23499d7b975c8ed97d07a0b509a2163bcd4640374a1945d55"
     },
     "UbuntuSans": {
       "filename": "UbuntuSans.ttf",
@@ -206,8 +198,8 @@
       "phase": "openrc"
     }
   },
-  "uflinux-setup-cage": {
-    "version": "0.3.1"
+  "uflinux-compositor": {
+    "version": "51.2"
   },
   "gpu-screen-recorder": {
     "version": "6.1.7",
@@ -224,7 +216,10 @@
       "0010-Encoder-align-v4l2-m2m-capture-for-Qualcomm-venus.patch": "f54cbce46a8eab9396c4aed2f9ab7af6a8247ebf31ecf0b7f10b980fb74681e2f28a7abc0f977b397a08a6518990f83c953400d990dec65e8ccea90cebbe3060",
       "0011-Check-recording-video-output.patch": "54bb1c3610b9418ca8413ea18830f201684732f99c33f55f29fd0c23d90b0c400e08f7af7b1e2fd8dda6c0ab6ace653e1fde06c64cd7b115d03d104461b1bb06",
       "0013-portal-monitor-capture.patch": "0181307da011eb8d460ca8daaee3a915e724d34df17acd4bbaa9343ec2622f9d53369f62d8c04e1d7ae62cfec7abb51c7567232579641120e647ea1da7b2451c",
-      "0014-remember-portal-displays.patch": "684e4d01e03b7ab0887fa0bd7e0d01f25f8d94399002fe002f033c0e9402a5a23c770f1706be7ea7b46ccca08ececbf01beb5d9508292819d8f73bde1e65ac31"
+      "0014-remember-portal-displays.patch": "684e4d01e03b7ab0887fa0bd7e0d01f25f8d94399002fe002f033c0e9402a5a23c770f1706be7ea7b46ccca08ececbf01beb5d9508292819d8f73bde1e65ac31",
+      "0015-Fix-V4L2-mem2mem-screen-recording.patch": "06b0c3ad887b1411cf066a0a191e72a95b526fa87266aee466927974b9d7f1d89a1983791d16184553c955c51a15d22c32fe18fcaf928b3dcbf170e43d7c824c",
+      "0016-Prefer-HEVC-for-automatic-V4L2-recordings.patch": "c983a2790f73c7e9be323f95eecdd404a86c727934f5223b1f2ef3fe767bd7bbf680eed44f24c1ade02d89b2e56f95d707a2d530d778a0bc91acd6a0faf8c188",
+      "0017-uflinux-pipewire-stream.patch": "3e07e4afceff1ef121f7cda42d56f55ade93085d289eb13a38add1cd088da7f9e636fe29a59548692a529652ad0104d78dd1b0851502e1cc29972dd8006b6990"
     }
   },
   "simp1e-cursors": {
@@ -232,9 +227,12 @@
   },
   "uflinux-rv2-powervr": {
     "version": "26.3.2",
-    "sources": ["mesa-rv2", "rv2-powervr-firmware", "rv2-powervr-license", "rv2-ap6256-nvram", "rv2-ap6256-license"]
-  },
-  "pila": {
-    "version": "0.15.0"
+    "sources": [
+      "mesa-rv2",
+      "rv2-powervr-firmware",
+      "rv2-powervr-license",
+      "rv2-ap6256-nvram",
+      "rv2-ap6256-license"
+    ]
   }
 }

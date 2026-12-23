@@ -1,6 +1,6 @@
 #!/bin/sh
 # greetd owns this login until the live desktop exits. Run each compositor on
-# its own bus so that no installer services or renderer overrides reach Pila.
+# its own bus so that no installer services or renderer overrides reach UFlinux Compositor.
 set -eu
 [ -f /run/uflinux-live ] || exit 1
 : "${XDG_RUNTIME_DIR:?A PAM/elogind login session is required}"
@@ -15,7 +15,7 @@ trap 'exit 1' HUP INT TERM
 renderer=auto
 # On a software-only display avoid loading two copies of Mesa's JIT.
 # Virtio guests without 3D also expose a render node.
-if [ -z "${WLR_RENDERER:-}${GSK_RENDERER:-}" ]; then
+if [ -z "${LIBGL_ALWAYS_SOFTWARE:-}${GSK_RENDERER:-}" ]; then
 	if [ ! -e /dev/dri/renderD128 ]; then
 		renderer=software
 	else
@@ -35,7 +35,7 @@ fi
 
 run_installer() (
 	export UFLINUX_LIVE_SESSION="$state"
-	export WLR_LIBINPUT_NO_DEVICES=1 LIBSEAT_BACKEND=logind XDG_SESSION_TYPE=wayland
+	export XDG_SESSION_TYPE=wayland
 	export XCURSOR_THEME="${XCURSOR_THEME:-simp1e-cursors-adw-dark}"
 	if [ -d /sys/module/nvidia ] && [ -d /usr/lib/uflinux-nvidia ]; then
 		export LD_LIBRARY_PATH=/usr/lib/uflinux-nvidia${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
@@ -43,10 +43,10 @@ run_installer() (
 	if [ "$renderer" = software ]; then
 		# GTK can probe GL/Vulkan even with Cairo selected. Avoid
 		# initializing software GPU drivers in this process tree.
-		export WLR_RENDERER=pixman GSK_RENDERER=cairo
+		export LIBGL_ALWAYS_SOFTWARE=1 GSK_RENDERER=cairo
 		export GDK_DISABLE="${GDK_DISABLE:+$GDK_DISABLE,}gl,vulkan"
 	fi
-	exec dbus-run-session -- /usr/libexec/uflinux-setup/cage -s -mlast -d -- /usr/bin/uflinux-installer --live-session
+	exec dbus-run-session -- /usr/bin/uflinux-compositor --wayland --no-x11 --role=installer -- /usr/bin/uflinux-installer --live-session
 )
 
 while :; do

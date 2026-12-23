@@ -179,7 +179,7 @@ impl Background {
                     let entry = surface.entry.borrow().clone();
                     serde_json::json!({
                         "output": surface.output.borrow().clone(),
-                        "renderer": if surface.native.borrow().is_some() {"pila"} else {"gtk"},
+                        "renderer": if surface.native.borrow().is_some() {"mutter"} else {"gtk"},
                         "file": entry.as_ref().map(|entry| entry.0.clone()),
                         "fit": entry.as_ref().map(|entry| entry.1.clone()),
                         "color": &*surface.color.borrow(),
@@ -300,6 +300,11 @@ impl Background {
             // lets the panel keep its exclusive zone.
             window.set_exclusive_zone(0);
             window.set_keyboard_mode(KeyboardMode::OnDemand);
+        } else if uflinux_settings_daemon::compositor::active() {
+            if let Some(connector) = monitor.connector() {
+                window.set_title(Some(&format!("uflinux:wallpaper:{connector}")));
+                window.set_default_size(monitor.geometry().width(), monitor.geometry().height());
+            }
         }
         window.add_css_class("uf-wallpaper");
         let canvas = glib::Object::new::<Canvas>();
@@ -463,8 +468,18 @@ impl Surface {
         let (file, fit, width, height) = key.clone();
         glib::spawn_future_local(async move {
             let decoded = gio::spawn_blocking(move || {
-                let (w, h) = decode_target(&file, &fit, width, height)?;
-                let pixels = gdk_pixbuf::Pixbuf::from_file_at_scale(&file, w, h, false).ok()?;
+                let pixels = decode_target(&file, &fit, width, height)
+                    .and_then(|(w,h)| gdk_pixbuf::Pixbuf::from_file_at_scale(&file, w, h, false).ok())
+                    .or_else(|| {
+                        // Alpine can run without a working sandboxed pixbuf loader
+                        // during first login. Only use the direct decoder for our
+                        // own installed wallpapers.
+                        if !wallpaper_cache::eligible(&file) { return None; }
+                        let texture = gdk::Texture::from_filename(&file).ok()?;
+                        let (w, h) = decode_size((texture.width(), texture.height()), &fit, width, height);
+                        #[allow(deprecated)]
+                        gdk::pixbuf_get_from_texture(&texture)?.scale_simple(w, h, gdk_pixbuf::InterpType::Bilinear)
+                    })?;
                 Some((
                     pixels.read_pixel_bytes(),
                     pixels.has_alpha(),

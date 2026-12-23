@@ -142,7 +142,8 @@ class InstallerTests(unittest.TestCase):
                                           boot_mode="bios", boot_disk=None, dry_run=True), **overrides))
 
     def test_oem_cli_has_no_owner_or_software(self):
-        for conflict in (["--user", "alice"], ["--hostname", "pc"], ["--suite", "office"]):
+        for conflict in (["--user", "alice"], ["--hostname", "pc"],
+                         ["--suite", "office-productivity"]):
             with patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
                 installer.main(["--target", "/mnt", "--oem", *conflict])
         with patch.object(installer, "preflight", return_value={"oem": True}) as preflight, \
@@ -152,6 +153,15 @@ class InstallerTests(unittest.TestCase):
         self.assertIsNone(args.user)
         self.assertEqual(args.hostname, "uflinux")
         self.assertTrue(args.oem)
+
+    def test_cli_rejects_retired_suites(self):
+        for suite in ("office", "graphics"):
+            with self.subTest(suite=suite), patch("sys.stderr", io.StringIO()) as errors, \
+                    patch.object(installer, "preflight") as preflight:
+                with self.assertRaises(SystemExit):
+                    installer.main(["--target", "/mnt", "--user", "alice", "--suite", suite])
+                self.assertIn("invalid choice", errors.getvalue())
+                preflight.assert_not_called()
 
     def test_only_oem_targets_carry_setup(self):
         for oem in (False, True):
@@ -174,7 +184,7 @@ class InstallerTests(unittest.TestCase):
                 oobe.main([])
 
     def test_first_boot_can_retry_and_skip_individual_suites(self):
-        request = {"suites": ["office", "graphics", "htpc"]}
+        request = {"suites": ["office-productivity", "photography-design", "htpc"]}
         state = {"installed": []}
         progress = oobe.Progress(dict(nvidia=False, suites=request["suites"]), True)
         with tempfile.TemporaryDirectory() as directory, patch("sys.stdout", io.StringIO()), \
@@ -183,8 +193,9 @@ class InstallerTests(unittest.TestCase):
                 patch("sys.stderr", io.StringIO()):
             path = Path(directory) / "progress"
             oobe.setup_suites(request, "x86_64", state, path, progress)
-            self.assertEqual([call.args[0] for call in retry.call_args_list], ["office", "graphics"])
-            self.assertEqual(json.loads(path.read_text()), {"installed": ["office", "htpc"]})
+            self.assertEqual([call.args[0] for call in retry.call_args_list],
+                             ["office-productivity", "photography-design"])
+            self.assertEqual(json.loads(path.read_text()), {"installed": ["office-productivity", "htpc"]})
 
     def test_setup_restores_normal_local_and_serial_login(self):
         normal = ("tty2::respawn:/sbin/getty 38400 tty2\n"
@@ -200,8 +211,9 @@ class InstallerTests(unittest.TestCase):
                 self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o644)
 
     def test_resume_skips_installed_suites_without_saving_secrets(self):
-        request = {"suites": ["office", "graphics"], "account": {"password": "test-secret"}}
-        state = {"installed": ["office"]}
+        request = {"suites": ["office-productivity", "photography-design"],
+                   "account": {"password": "test-secret"}}
+        state = {"installed": ["office", "office-productivity"]}
         progress = installer.Progress(dict(nvidia=False, suites=request["suites"]), True)
         with tempfile.TemporaryDirectory() as directory, patch.object(oobe, "stream_command") as stream, \
                 patch.object(installer, "target_runtime") as mount, patch("sys.stdout", io.StringIO()):
@@ -210,9 +222,10 @@ class InstallerTests(unittest.TestCase):
             mount.assert_not_called()
             self.assertEqual(stream.call_count, 1)
             command = stream.call_args.args[0]
-            self.assertEqual(command[0], "apk")
-            self.assertIn("gimp", command)
-            self.assertEqual(json.loads(journal.read_text()), {"installed": ["office", "graphics"]})
+            self.assertEqual(command, ["apk", "--timeout", "25", "--progress", "--cache-predownload",
+                                       "add", "photocraft", "lightcraft", "vectorcraft"])
+            self.assertEqual(json.loads(journal.read_text()),
+                             {"installed": ["office", "office-productivity", "photography-design"]})
             self.assertEqual(stat.S_IMODE(journal.stat().st_mode), 0o600)
             oobe.setup_suites(request, "x86_64", state, journal, progress)
             self.assertEqual(stream.call_count, 1)
@@ -489,6 +502,14 @@ class SoftwareTests(unittest.TestCase):
             self.assertEqual(installer.media_repositories("x86_64", repos), f"{main}\n{kernel}\n")
 
     def test_only_allowlisted_suites_and_native_emulators(self):
+        expected = {
+            "photography-design": ("photocraft", "lightcraft", "vectorcraft"),
+            "layout-publishing": ("designcraft", "figcraft", "pdfcraft"),
+            "video-animation-audio": ("filmcraft", "anicraft", "effectcraft", "soundcraft", "loopcraft"),
+            "3d-cad-fabrication": ("cadcraft", "solidcraft", "stencilcraft", "texturecraft", "materialcraft"),
+            "office-productivity": ("wordcraft", "gridcraft", "deckcraft", "notecraft"),
+            "htpc": ("kodi-wayland",),
+        }
         for arch, emulator in [("x86_64", "x86_64"), ("aarch64", "aarch64"),
                                ("riscv64", "riscv64"), ("ppc64le", "ppc64")]:
             packages = installer.suite_packages("virtualization", arch)
@@ -496,9 +517,16 @@ class SoftwareTests(unittest.TestCase):
             self.assertIn("virt-manager", packages)
             self.assertCountEqual(installer.suite_packages("development", arch),
                                   ("gnome-builder", "git", "build-base"))
-            for name in ("graphics", "htpc", "office"):
-                self.assertEqual(installer.suite_packages(name, arch), installer.SUITES[name])
-            for bad in ["--allow-untrusted", "anything"] + (["gaming"] if arch != "x86_64" else []):
+            for name, packages in expected.items():
+                if arch != "riscv64" and name == "video-animation-audio":
+                    packages += ("obs-studio",)
+                if arch != "riscv64" and name == "3d-cad-fabrication":
+                    packages += ("blender",)
+                self.assertEqual(installer.suite_packages(name, arch), packages)
+            unsupported = ["--allow-untrusted", "anything", "office", "graphics"]
+            if arch != "x86_64":
+                unsupported.append("gaming")
+            for bad in unsupported:
                 with self.assertRaises(installer.InstallError):
                     installer.suite_packages(bad, arch)
 
@@ -608,7 +636,7 @@ class SoftwareTests(unittest.TestCase):
         run.assert_any_call("chroot", "/target", "addgroup", "alice", "libvirt")
 
     def test_optional_failure_retries_then_skips_and_continues(self):
-        plan = dict(suites=["office", "htpc"], arch="x86_64", nvidia=False)
+        plan = dict(suites=["office-productivity", "htpc"], arch="x86_64", nvidia=False)
         progress = installer.Progress(plan, True)
         with patch.object(installer, "target_runtime"), patch.object(installer, "clear_package_cache"), \
              patch.object(installer, "stream_command",
@@ -617,11 +645,11 @@ class SoftwareTests(unittest.TestCase):
             installer.optional_software(Path("/target"), plan, "alice", progress)
         self.assertEqual(command.call_count, 3)
         self.assertEqual(command.call_args.args[0][-1], "kodi-wayland")
-        self.assertEqual(progress.skipped, ["office"])
-        send.assert_any_call("skipped", "office")
+        self.assertEqual(progress.skipped, ["office-productivity"])
+        send.assert_any_call("skipped", "office-productivity")
 
     def test_progress_never_regresses_or_finishes_before_cleanup(self):
-        progress = installer.Progress(dict(suites=["office"], nvidia=True), True)
+        progress = installer.Progress(dict(suites=["office-productivity"], nvidia=True), True)
         with patch.object(progress, "send") as send, patch("time.monotonic", side_effect=range(20)):
             for stage in range(6):
                 progress.report(stage, .75)

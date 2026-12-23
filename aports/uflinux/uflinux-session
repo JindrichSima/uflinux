@@ -3,7 +3,8 @@ set -eu
 if { [ -d /sys/module/nvidia ] || [ -d /sys/module/nvidia_rs ]; } && [ -d /usr/lib/uflinux-nvidia ]; then
     export LD_LIBRARY_PATH=/usr/lib/uflinux-nvidia${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 fi
-export XDG_CURRENT_DESKTOP=pila XDG_SESSION_DESKTOP=pila XDG_SESSION_TYPE=wayland
+# Choose the portal configuration before starting the private bus.
+export XDG_CURRENT_DESKTOP=UFlinux XDG_SESSION_DESKTOP=UFlinux XDG_SESSION_TYPE=wayland
 export LIBSEAT_BACKEND=logind
 if [ -r /etc/uflinux-locale ]; then
 	IFS= read -r LANG < /etc/uflinux-locale || :

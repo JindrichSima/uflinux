@@ -15,7 +15,7 @@ import sys
 import time
 
 import pyatspi
-from pila_control import primary_size
+from compositor_control import primary_size
 
 
 def pump():

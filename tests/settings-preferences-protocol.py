@@ -17,7 +17,7 @@ def call(method,action=None):
     return json.loads(bus.call_sync('org.uflinux.Settings1','/org/uflinux/Settings','org.uflinux.Settings1',method,value,None,Gio.DBusCallFlags.NO_AUTO_START,timeout,None).unpack()[0])
 def drawn():
     return json.loads(subprocess.check_output(['uflinux-desktop','--status'],text=True,timeout=5)).get('background')
-def on_output(name='HEADLESS-1'):
+def on_output(name='Meta-0'):
     background=drawn()
     if not background:return None
     return next((entry for entry in background['outputs'] if entry['output']==name),None)
@@ -60,8 +60,8 @@ for enabled in (False, True):
     changed = dict(previous, window_previews=enabled)
     call('Execute', {'action':'set-appearance', 'appearance':changed})
     wait(lambda: call('GetState')['appearance'] == changed)
-    preferences = (Path(os.environ['XDG_CONFIG_HOME'])/'pila/uflinux-preferences.toml').read_text()
-    assert ('switcher-previews = ' + str(enabled).lower()) in preferences
+    preferences = (Path(os.environ['XDG_CONFIG_HOME'])/'uflinux/appearance.json').read_text()
+    assert json.loads(preferences)['window_previews'] == enabled
 call('Execute', {'action':'set-appearance', 'appearance':previous})
 wait(lambda: call('GetState')['appearance'] == previous)
 
@@ -80,7 +80,7 @@ assert json.loads(stored.read_text())==dict(wallpaper, color_scheme='default') a
 wait(lambda:showing(wallpaper))
 assert not drawn()['failed'],drawn()['failed']
 # An output-specific color hides its inherited wallpaper.
-solid = dict(wallpaper, solid_backgrounds={'HEADLESS-1': '#804020'})
+solid = dict(wallpaper, solid_backgrounds={'Meta-0': '#804020'})
 call('Execute', {'action': 'set-appearance', 'appearance': solid})
 wait(lambda: (entry := on_output()) and entry['file'] is None and entry['color'] == '#804020')
 assert call('GetState')['appearance'] == solid
@@ -96,7 +96,7 @@ except GLib.Error as error:
 assert call('GetState')['appearance']==wallpaper
 assert showing(wallpaper)
 # The managed layer is written independently of other desktop preferences.
-pointing = Path(os.environ['XDG_CONFIG_HOME'])/'pila/uflinux-pointing.toml'
+pointing = Path(os.environ['XDG_CONFIG_HOME'])/'uflinux/pointing.toml'
 call('Execute', {'action': 'set-pointing', 'kind': 'mouse',
                  'setting': {'control': 'accel-profile', 'value': 'adaptive'}})
 call('Execute', {'action': 'set-pointing', 'kind': 'trackball',
@@ -111,7 +111,7 @@ except GLib.Error as error:
     assert Gio.DBusError.get_remote_error(error) == 'org.uflinux.Settings.Error.Failed', error
 assert tomllib.loads(pointing.read_text()) == {'input': profiles}
 
-# Leave a real display change unconfirmed before crashing the shell. Pila
+# Leave a real display change unconfirmed before crashing the shell. Mutter
 # keeps the candidate layout until the replacement Settings service reverts it.
 layout = call('GetState')['displays']
 original = next(output for output in layout['outputs'] if output['enabled'])

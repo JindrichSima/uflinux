@@ -434,6 +434,7 @@ pub fn page_icon(id: &str) -> &'static str {
         "screen-capture" => "camera-photo-symbolic",
         "remote-desktop" => "preferences-desktop-remote-desktop-symbolic",
         "printing" => "printer-symbolic",
+        "graphics" => "uflinux-menu-gpu-symbolic",
         "nvidia" => "applications-graphics-symbolic",
         "about" => "help-about-symbolic",
         _ => "preferences-system-symbolic",

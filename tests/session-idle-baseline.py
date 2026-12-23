@@ -220,7 +220,7 @@ def environment():
     swaps = [row.split() for row in Path('/proc/swaps').read_text().splitlines()[1:]]
     return {'display': display_configuration(),
             'package_versions': sorted(p for p in packages.stdout.split()
-                                       if p.startswith(('uflinux-', 'pila-', 'mesa-', 'gtk4.0-'))),
+                                       if p.startswith(('uflinux-', 'mesa-', 'gtk4.0-'))),
             'swap_config': [[s[0], s[2], s[4]] for s in swaps],
             'kernel': os.uname().release, 'machine': os.uname().machine,
             'cmdline': re.sub(r'\broot=(PART)?UUID=[a-fA-F0-9-]+', r'root=\1UUID=<disk>',
@@ -234,7 +234,7 @@ def environment():
 def session_uid(processes):
     """The account that owns the compositor, or None with no graphical session."""
     for record in processes.values():
-        if record['identity'].endswith('/pila'):
+        if record['identity'].endswith('/uflinux-compositor'):
             return record['uid']
     return None
 

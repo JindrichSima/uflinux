@@ -125,6 +125,12 @@ impl Portal {
         add!(Email::new(session_manager.clone()));
         #[cfg(feature = "access")]
         add!(Access::new(proxy, session_manager.clone()));
+        #[cfg(feature = "access")]
+        {
+            use crate::portals::compositor::{Screenshot, Shortcuts};
+            add!(Screenshot(proxy.clone(), session_manager.clone()));
+            add!(Shortcuts::new(proxy.clone(), session_manager.clone()));
+        }
         #[cfg(feature = "account")]
         add!(Account::new(proxy, session_manager.clone()));
         #[cfg(feature = "notification")]

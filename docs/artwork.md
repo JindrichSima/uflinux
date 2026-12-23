@@ -29,8 +29,7 @@ community repositories, and Alpine's 49 scheme subpackages would be wasted
 space. The variant ships as its own `simp1e-cursors-adw-dark` package, which
 depends on the base `simp1e-cursors` package so that selecting the variant also
 pulls the scheme it extends. GTK and GSettings pick it up from the drop-ins
-below. Pila uses the `[cursor]` table in
-`/etc/xdg/pila/uflinux.toml`.
+below. The compositor launcher exports the matching cursor theme.
 
 GTK3 and GTK4 apps use `adw-gtk3-dark` from Alpine's signed `adw-gtk3` package.
 Both toolkit versions receive the theme name and dark preference through their
@@ -46,10 +45,8 @@ alongside GNOME’s Adwaita scales for Balanced.
 No global `GTK_THEME` override is set,
 so personal themes and accessibility preferences can take precedence. The theme
 package version and hashes are recorded with the image's resolved APK inventory.
-The session helper reads the GTK3 header colours and writes the Pila decoration
-colours to `~/.config/pila/uflinux-theme.toml` at login and on scheme changes.
-Use `~/.config/pila/config.toml` for personal overrides. Pila owns the window
-buttons and menus.
+GTK draws client-side header bars. Mutter handles server-side decorations
+for X11 windows through its frame helper.
 
 Six original GNOME 3.38 wallpapers are installed without image modifications in
 `/usr/share/backgrounds/uflinux/`: Dark Ivy, Cold Warm, Endless Shapes, Road and

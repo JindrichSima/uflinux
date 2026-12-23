@@ -115,11 +115,16 @@ impl Client {
         }
     }
 }
+mod mutter;
+
 fn worker(
     mut wake: UnixStream,
     rx: mpsc::Receiver<Command>,
     events: async_channel::Sender<Event>,
 ) -> Result<()> {
+    if crate::compositor::active() {
+        return mutter::worker(wake, rx, events);
+    }
     let connection =
         Connection::connect_to_env().map_err(|_| crate::mark("No Wayland session is available"))?;
     let mut queue = connection.new_event_queue::<State>();
@@ -400,7 +405,7 @@ impl Dispatch<ZwlrOutputHeadV1, ()> for State {
             zwlr_output_head_v1::Event::AdaptiveSync {
                 state: WEnum::Value(value),
             } => {
-                // Pila advertises v4 on every head but sends this event only on VRR outputs.
+                // Some output managers send this event only on VRR outputs.
                 head.view.adaptive_sync_control = true;
                 head.view.adaptive_sync = value == zwlr_output_head_v1::AdaptiveSyncState::Enabled;
             }

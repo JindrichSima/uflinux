@@ -1,5 +1,4 @@
-//! Only distribution wallpapers are eligible. The compositor resolves the
-//! two digests below in its own cache directory. No path crosses IPC.
+//! Only distribution wallpapers are eligible. No path crosses IPC.
 use super::Key;
 use std::{
     fs::{self, File, OpenOptions},
@@ -28,7 +27,7 @@ pub(super) fn eligible(path: &str) -> bool {
     ) && std::env::var("UFLINUX_WALLPAPER_CACHE").as_deref() != Ok("0")
 }
 
-fn checksum(file: File, len: u64, prefix: &[u8]) -> Option<String> {
+fn copy_and_hash(file: &File, len: u64, prefix: &[u8], mut output: impl Write) -> Option<String> {
     let mut sha = glib::Checksum::new(glib::ChecksumType::Sha256)?;
     sha.update(prefix);
     let mut buf = [0; 32768];
@@ -39,6 +38,10 @@ fn checksum(file: File, len: u64, prefix: &[u8]) -> Option<String> {
         if n == 0 {
             break;
         }
+        if count + n as u64 > len {
+            return None;
+        }
+        output.write_all(&buf[..n]).ok()?;
         sha.update(&buf[..n]);
         count += n as u64;
     }
@@ -100,7 +103,7 @@ impl Cache {
             }
         }
         let prefix = serde_json::to_vec(&("xrgb-v1", file, fit, color, w, h)).ok()?;
-        let key = checksum(source, meta.len(), &prefix)?;
+        let key = copy_and_hash(&source, meta.len(), &prefix, std::io::sink())?;
         Some(Self {
             dir,
             key,
@@ -109,7 +112,8 @@ impl Cache {
         })
     }
 
-    pub fn lookup(&self) -> Option<String> {
+    /// The caller discards the entire staging file on any failure.
+    pub fn copy_pixels(&self, output: impl Write) -> Option<()> {
         let prefix = format!("{}-", self.key);
         for entry in fs::read_dir(&self.dir).ok()?.flatten() {
             let name = entry.file_name();
@@ -128,12 +132,12 @@ impl Cache {
             if !meta.is_file()
                 || meta.len() != self.len
                 || meta.mode() & 0o077 != 0
-                || checksum(file.try_clone().ok()?, self.len, &[])? != token
+                || copy_and_hash(&file, self.len, &[], output)? != token
             {
                 return None;
             }
             let _ = file.set_modified(std::time::SystemTime::now());
-            return Some(token.into());
+            return Some(());
         }
         None
     }
@@ -221,9 +225,16 @@ mod tests {
             assert!(cache.store(&hash, data).is_some());
         }
         assert_eq!(fs::read_dir(&dir).unwrap().count(), MAX_FILES);
-        assert_eq!(cache.lookup().as_deref(), Some(hash.as_str()));
+        let mut bytes = Vec::new();
+        cache.copy_pixels(&mut bytes).unwrap();
+        assert_eq!(bytes, data);
+        assert!(cache.copy_pixels(&mut [0u8; 2][..]).is_none());
         fs::write(dir.join(format!("{}-{hash}.xrgb", cache.key)), b"oops").unwrap();
-        assert_eq!(cache.lookup(), None);
+        assert!(cache.copy_pixels(std::io::sink()).is_none());
+        for malformed in [b"abc".as_slice(), b"abcde"] {
+            fs::write(dir.join(format!("{}-{hash}.xrgb", cache.key)), malformed).unwrap();
+            assert!(cache.copy_pixels(std::io::sink()).is_none());
+        }
         assert!(cache.store(&hash, b"bad").is_none());
         let oversized = dir.join(format!("{}-{}.xrgb", "f".repeat(64), "e".repeat(64)));
         File::create(&oversized).unwrap().set_len(LIMIT).unwrap();

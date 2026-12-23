@@ -23,38 +23,12 @@ def environment():
 def demote():
     os.initgroups(user.pw_name,user.pw_gid);os.setgid(user.pw_gid);os.setuid(user.pw_uid)
 def wait_prompt(record):
-    # Both GTK agents present a password entry. Only send QMP input after
-    # the compositor reports the same focused dialog across two polls.
-    env = environment()
-    prompts = {('org.uflinux.Desktop', 'Authentication Required'),
-               ('org.uflinux.Settings', 'Administrator authorization')}
-    started = time.monotonic()
-    deadline = started + 40
-    previous = None
-    while time.monotonic() < deadline:
-        if record.exists():
-            raise AssertionError('Request finished before keyboard input: ' + record.read_text())
-        data = subprocess.check_output(['pila', 'msg', '--json', 'windows'],
-                                       env=env, preexec_fn=demote, timeout=5)
-        windows = json.loads(data)['windows']
-        focused = next((w for w in windows if w['focused']), {})
-        prompt = next((w for w in windows if (w.get('app_id'), w.get('title')) in prompts), None)
-        # With no parent the desktop agent takes exclusive keyboard focus
-        # on a layer-shell surface. Pila only lists xdg toplevels. Have
-        # the host verify the painted controls before sending any input.
-        if not focused and not prompt and time.monotonic() - started > 3:
-            return {"overlay": True}
-        if prompt and not prompt['focused']:
-            subprocess.run(['pila', 'msg', 'focus', prompt['id']], env=env,
-                           preexec_fn=demote, timeout=5, check=True)
-        if (focused.get('app_id'), focused.get('title')) in prompts:
-            if previous is not None and previous == focused['id']:
-                return {k: focused[k] for k in ('x', 'y', 'width', 'height')}
-            previous = focused['id']
-        else:
-            previous = None
-        time.sleep(0.5)
-    raise AssertionError('Authorization dialog did not acquire focus: ' + repr(focused))
+    # The installed desktop uses a centered exclusive layer for a request
+    # without a parent. The host checks its actual painted controls via QMP.
+    time.sleep(3)
+    if record.exists():
+        raise AssertionError('Request finished before keyboard input: ' + record.read_text())
+    return {"overlay": True}
 
 mode=sys.argv[1]
 record=Path('/run/uflinux-auth-'+('grant' if 'grant' in mode else 'cancel')+'.json')

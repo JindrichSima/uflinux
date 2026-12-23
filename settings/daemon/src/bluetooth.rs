@@ -291,8 +291,12 @@ impl Client {
                 let Ok(path) = ObjectPath::try_from(signal.object_path) else {
                     return;
                 };
+                // Service discovery can restart while another profile keeps the
+                // device connected. Observe the unresolved state before it clears.
+                urgent = ["Connected", "Powered", "ServicesResolved"]
+                    .iter()
+                    .any(|&key| values.contains_key(key) || invalid.iter().any(|k| k == key));
                 let props = objects.entry(path).or_default().entry(iface).or_default();
-                urgent = values.contains_key("Connected") || values.contains_key("Powered");
                 props.extend(values);
                 for k in invalid {
                     props.remove(&k);

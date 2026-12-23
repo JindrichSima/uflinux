@@ -134,8 +134,13 @@ fn rows(
         } else {
             continue;
         };
-        if let Some(icon) = row["icon"].as_str() {
-            if let Ok(icon) = gio::Icon::for_string(icon) {
+        if let Some(name) = row["icon"].as_str() {
+            // Prefer a bundled menu symbol, retaining Files' original themed
+            // name as fallback. Application and serialized file icons pass through.
+            if name.ends_with("-symbolic") && !name.contains(['/', ' ']) {
+                let bundled = format!("uflinux-menu-{name}");
+                item.set_icon(&gio::ThemedIcon::from_names(&[&bundled, name]));
+            } else if let Ok(icon) = gio::Icon::for_string(name) {
                 item.set_icon(&icon)
             }
         }

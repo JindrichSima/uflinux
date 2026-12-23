@@ -301,6 +301,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                             && a.make == b.make
                             && a.model == b.model
                             && a.adaptive_sync_control == b.adaptive_sync_control
+                            && a.hdr_control == b.hdr_control
+                            && a.six_bpc_control == b.six_bpc_control
                             && (changed.is_revealed()
                                 || (a.enabled == b.enabled
                                     && a.current == b.current
@@ -308,6 +310,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                                     && a.y == b.y
                                     && a.transform == b.transform
                                     && a.scale == b.scale
+                                    && a.hdr == b.hdr
+                                    && a.six_bpc == b.six_bpc
                                     && a.adaptive_sync == b.adaptive_sync))
                     })
             })
@@ -353,11 +357,11 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                         return format!("{} × {}", m.width, m.height);
                     }
                     format!(
-                        "{} × {} · {:.3} Hz{}",
+                        "{} × {} · {} Hz{}",
                         m.width,
                         m.height,
                         m.refresh as f64 / 1000.,
-                        if m.preferred { " · preferred" } else { "" }
+                        if m.preferred { " ★" } else { "" }
                     )
                 })
                 .collect::<Vec<_>>();
@@ -407,34 +411,75 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 ],
                 &output.transform.to_string(),
             );
-            if output.adaptive_sync_control {
+            let mut color_modes = Vec::new();
+            for (supported, active, label, set) in [
+                (
+                    output.adaptive_sync_control,
+                    output.adaptive_sync,
+                    flyout::mark("Variable refresh rate"),
+                    (|c: &mut OutputConfig, value| c.adaptive_sync = value)
+                        as fn(&mut OutputConfig, bool),
+                ),
+                (
+                    output.hdr_control,
+                    output.hdr,
+                    flyout::mark("High dynamic range (HDR)"),
+                    |c, value| c.hdr = value,
+                ),
+                (
+                    output.six_bpc_control,
+                    output.six_bpc,
+                    flyout::mark("6-bit color (SDR only)"),
+                    |c, value| c.six_bpc = value,
+                ),
+            ] {
+                if !supported {
+                    continue;
+                }
                 #[cfg(uflinux_adwaita)]
-                let vrr = {
+                let toggle = {
                     let switch = adw::SwitchRow::builder()
-                        .title(tr("Variable refresh rate"))
-                        .active(output.adaptive_sync)
+                        .title(tr(label))
+                        .active(active)
                         .build();
+                    if label.starts_with("6-bit") {
+                        switch.set_subtitle(&tr("Reduce color precision to allow higher resolutions or refresh rates on some displays."));
+                    }
                     form.append(&switch);
                     switch
                 };
                 #[cfg(not(uflinux_adwaita))]
-                let vrr = {
+                let toggle = {
                     let switch = gtk::Switch::builder()
-                        .active(output.adaptive_sync)
+                        .active(active)
                         .valign(gtk::Align::Center)
                         .build();
-                    form.append(&row("Variable refresh rate", &switch));
+                    form.append(&row(label, &switch));
                     switch
                 };
+                if label != "Variable refresh rate" {
+                    color_modes.push(toggle.clone());
+                }
                 let name = output.name.clone();
                 let state = configurations.clone();
                 let dirty = changed.clone();
-                vrr.connect_active_notify(move |switch| {
+                toggle.connect_active_notify(move |switch| {
                     if let Some(c) = state.borrow_mut().iter_mut().find(|c| c.name == name) {
-                        c.adaptive_sync = switch.is_active();
+                        set(c, switch.is_active());
                         dirty.set_revealed(true);
                     }
                 });
+            }
+            if let [hdr, reduced] = color_modes.as_slice() {
+                for (active, other) in [(hdr, reduced), (reduced, hdr)] {
+                    other.set_sensitive(!active.is_active());
+                    let weak = other.downgrade();
+                    active.connect_active_notify(move |s| {
+                        if let Some(other) = weak.upgrade() {
+                            other.set_sensitive(!s.is_active());
+                        }
+                    });
+                }
             }
             #[cfg(uflinux_adwaita)]
             let position = {
