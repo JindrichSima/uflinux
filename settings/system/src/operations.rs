@@ -1,4 +1,40 @@
 use crate::routes;
+use gio::prelude::*;
+
+async fn open_haptics(
+    conn: &gio::DBusConnection,
+    sender: &str,
+    params: glib::Variant,
+    invocation: &gio::DBusMethodInvocation,
+) -> Result<String> {
+    let invalid = crate::mark("Invalid controller connection");
+    if sender.is_empty() || params.get::<(glib::variant::Handle,)>().map(|h| h.0.0) != Some(0) {
+        return Err(invalid.into());
+    }
+    let fd = invocation
+        .message()
+        .unix_fd_list()
+        .filter(|l| l.length() == 1)
+        .ok_or(invalid)?
+        .get(0)
+        .map_err(|_| invalid)?;
+    check_permission(conn, sender, "org.uflinux.settings.haptics").await?;
+    let uid = bus::call(
+        conn,
+        "org.freedesktop.DBus",
+        "/org/freedesktop/DBus",
+        "org.freedesktop.DBus",
+        "GetConnectionUnixUser",
+        Some(&(sender,).to_variant()),
+    )
+    .await?
+    .get::<(u32,)>()
+    .ok_or(invalid)?
+    .0;
+    crate::haptics::serve(fd, uid)?;
+    Ok("ok".into())
+}
+
 use glib::variant::ToVariant;
 use settings_core::{bus, *};
 use sha2::{Digest, Sha256};
@@ -260,7 +296,8 @@ pub fn run() -> Result<()> {
             .register_object(SYSTEM_PATH, &info)
             .method_call(move |conn, sender, _, _, method, parameters, invocation| {
                 let background = method == "SetSignInBackground";
-                if background || method == "ManageUser" {
+                let haptics = method == "OpenHaptics";
+                if haptics || background || method == "ManageUser" {
                     if live.get() >= 8 {
                         invocation
                             .return_dbus_error("org.uflinux.Settings.Error.Busy", "Service busy");
@@ -271,7 +308,9 @@ pub fn run() -> Result<()> {
                     live.set(live.get() + 1);
                     let sender = sender.unwrap_or_default().to_owned();
                     glib::spawn_future_local(async move {
-                        let result = if background {
+                        let result = if haptics {
+                            open_haptics(&conn, &sender, parameters, &invocation).await
+                        } else if background {
                             set_sign_in_background(&conn, &sender, parameters.child_value(0)).await
                         } else {
                             crate::users::manage(&conn, &sender, parameters, &invocation).await
@@ -376,6 +415,7 @@ pub fn run() -> Result<()> {
         let quit = mainloop.clone();
         glib::timeout_add_local(Duration::from_secs(10), move || {
             if !resident
+                && !crate::haptics::active()
                 && active.get() == 0
                 && last.get().elapsed() > Duration::from_secs(45)
                 && !routes::configured()
