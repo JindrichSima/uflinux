@@ -514,7 +514,11 @@ impl Engine {
                 if allow {
                     self.state.approved = true;
                 } else {
-                    self.stop(None);
+                    // A pending browser has never been allowed to drive the
+                    // hardware. Denying it must not cancel an unrelated effect.
+                    if self.state.approved {
+                        self.stop(None);
+                    }
                     self.clear_client();
                 }
             }
@@ -604,7 +608,9 @@ impl Engine {
         }
         match event {
             server::Event::Client { name, token } => {
-                self.state.client = Some(label(&name));
+                // The server has validated the display string. Its approval gate
+                // compares the full origin and client label as well as the token.
+                self.state.client = Some(name);
                 self.state.approved = false;
                 self.state.token = token;
             }
@@ -923,6 +929,34 @@ mod tests {
         e.detach("one");
         assert!(e.retry.is_empty());
     }
+    #[test]
+    fn pending_web_client_cannot_interrupt_local_output() {
+        let (mut e, mut rx) = fixture();
+        e.state.server = true;
+        let name = format!("https://example.test · {}", "x".repeat(75));
+        e.remote(server::Event::Client {
+            name: name.clone(),
+            token: 22,
+        })
+        .unwrap();
+        assert_eq!(e.state.client.as_ref(), Some(&name));
+        assert!(
+            e.request(Command::Approve {
+                token: 21,
+                allow: true
+            })
+            .is_err()
+        );
+        assert!(!e.state.approved);
+        e.request(Command::Approve {
+            token: 22,
+            allow: false,
+        })
+        .unwrap();
+        assert!(rx.try_recv().is_err());
+        assert!(e.state.client.is_none());
+    }
+
     #[test]
     fn only_a_real_input_on_an_idle_generation_suppresses_a_preset() {
         let (mut e, mut rx) = fixture();
