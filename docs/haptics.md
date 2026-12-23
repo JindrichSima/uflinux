@@ -26,6 +26,10 @@ cannot guarantee that a disconnected peripheral receives a stop. A position
 move already accepted by firmware may run to completion. The session limits
 individual timed moves to one second.
 
+Device controls follow the desktop display language. The labels below use
+the English source strings. Device names, user-defined group names and
+protocol identifiers keep their original spelling.
+
 ## Groups and limits
 
 1. Open **Buttplug → Groups**, name a group and choose **Add**.
@@ -41,6 +45,12 @@ individual timed moves to one second.
    gain, inversion and whether to follow group and gamepad signals.
    These settings also scale direct controls. Unlinking excludes the output
    from common signals. An explicit device stop can still stop all channels.
+
+For example, Lovense Gemini exposes **Vibration · 1** and **Vibration · 2**.
+The two sliders work independently. To control both from one group, leave
+**Follow group and gamepad** enabled on both. Each motor can have its own
+gain and limit. With both channels unlinked, moving the group slider
+leaves the timeout of a manual command intact.
 
 Limits operate in the units that the device protocol exposes. In particular,
 on Lovense Solace Pro the oscillation level changes speed. The pinned
@@ -88,9 +98,32 @@ restores the live sensor value. Physical and mapped button presses combine
 with logical OR. Disconnecting the input clears its toggle.
 
 The pinned Buttplug revision exposes pressure and button inputs when present.
-The Linux mapping layer also accepts contact and position samples. The BLE
-profile for Mission 2 currently offers vibration and battery only. The OS
-does not infer touch position from motor commands or require a phone.
+The Linux mapping layer also accepts contact and position samples. A motor
+target is never treated as a measured position.
+
+### Physical buttons and built-in programs
+
+The firmware may run a preset when you press a button, even while the
+device is connected. A Bluetooth connection alone cannot disable presets.
+On devices that report a button press and support vibration, the worker
+requests a stop on the rising edge while PC output is idle.
+
+For a verified Lovense Mission 2 (model CA) connected directly over BLE,
+**Touch controls** exposes recognized `TouchMode` reports for local input
+mapping. Each report supplies a mode number, without a touch location or
+a button identity. This vendor-specific input stays local and is omitted
+from the standard Buttplug server. No phone is required.
+
+When PC output is idle, each valid Mission 2 report requests a single
+`Vibrate:0;` write, even if the previous level was already zero. The
+worker leaves active PC output alone. There is no timer that repeatedly
+sends zero, and battery reports never trigger suppression. An unreported
+button press can still start a preset. Keep the hardware controls accessible.
+
+In direct BLE tests a Mission 2 B press started vibration without a matching
+report. Solace Pro (model BA) also sent no input notifications for its four
+adjustment buttons, pattern selection or stopping. These buttons cannot
+currently be assigned to a gamepad through this connection.
 
 ## Local applications
 
