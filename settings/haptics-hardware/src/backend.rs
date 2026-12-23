@@ -428,6 +428,7 @@ impl Session {
         self.ready.store(true, Ordering::Release);
         let _ = self.events.send(Event::Connected(info.clone()));
         let mut queue = VecDeque::new();
+        let mut modes = std::collections::BTreeMap::new();
         let mut sensors = JoinSet::new();
         let read = |sensors: &mut JoinSet<Result<(), String>>, battery_only| {
             let device = device.clone();
@@ -467,10 +468,17 @@ impl Session {
                 _ = std::future::ready(()), if !queue.is_empty() => {
                     match queue.pop_front() {
                         Some(Request::Output(target)) => {
+                            // Different command types can drive the same axis. Stop
+                            // either active loop before changing modes, even for
+                            // direct commands sent rapidly by different clients.
+                            if let Some(reset) = switch_mode(&mut modes, &info, &target) {
+                                bounded(IO_TIME,features::write(&device,&info,&reset)).await?;
+                            }
                             bounded(IO_TIME,features::write(&device,&info,&target)).await?;
                         }
                         Some(Request::Stop(_) | Request::StopAll) => {
                             bounded(IO_TIME,device.stop_features(false,true)).await?;
+                            modes.clear();
                         }
                         Some(Request::ReadBattery(_)) if sensors.is_empty() => read(&mut sensors,true),
                         _ => (),
@@ -479,6 +487,33 @@ impl Session {
             }
         }
     }
+}
+
+fn switch_mode(
+    modes: &mut std::collections::BTreeMap<u32, bool>,
+    info: &crate::DeviceInfo,
+    target: &crate::Target,
+) -> Option<crate::Target> {
+    let osc = match target.kind.as_str() {
+        "Oscillate" => true,
+        "Position" | "HwPositionWithDuration" => false,
+        _ => return None,
+    };
+    let previous = modes.insert(target.feature_index, osc)?;
+    if osc == previous
+        || !info
+            .outputs
+            .iter()
+            .any(|f| f.feature_index == target.feature_index && f.kind == "Oscillate" && f.min == 0)
+    {
+        return None;
+    }
+    Some(crate::Target {
+        kind: "Oscillate".into(),
+        value: 0.,
+        duration_ms: None,
+        ..target.clone()
+    })
 }
 
 fn enqueue(queue: &mut VecDeque<Request>, request: Request) {

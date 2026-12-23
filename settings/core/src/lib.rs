@@ -8,6 +8,7 @@ pub mod connman;
 pub mod desktop;
 pub mod files;
 pub mod greeter;
+pub mod haptics;
 pub mod image;
 pub mod layout;
 pub mod memory;
